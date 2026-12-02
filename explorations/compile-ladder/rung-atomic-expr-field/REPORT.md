@@ -1,6 +1,6 @@
 # Rung A, rung-atomic-expr-field: atomic as an expression, and a var field inside a transaction
 
-- problem: the code generator refuses `Library/OneShotFlag.fss`'s `tryOnce`, 'Can't compile AtomicExpr' (ledger row 875), and `atomic do n := n + 1 end` on a field loses updates at four threads, 29,456 and 39,276 of 40,000 (ledger row 319; the batch record's section for this rung) — Library/OneShotFlag.fss:18
+- problem: the code generator refuses `Library/OneShotFlag.fss`'s `tryOnce`, 'Can't compile AtomicExpr' (ledger R-875), and `atomic do n := n + 1 end` on a field loses updates at four threads, 29,456 and 39,276 of 40,000 (ledger R-319; the batch record's section for this rung) — Library/OneShotFlag.fss:18
 - spec: an atomic expression's value is its body's, and its reads and writes are one step with respect to every thread outside — Specification/basic/expressions/atomic.tex:36-43; mutable locations are mutable variables and mutable fields of reference objects — Specification/basic/evaluation/memory-ops.tex:48-49
 - precedent: a top-level `var`, kept in a `MutableFValue` cell that its class's field holds, read and written through the transaction — ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java:313
 - deviation: none from the specification's spelling; from the precedent, the cell is reached through the object (`ALOAD 0`, `GETFIELD`) and is made in the object's constructor, not in a class initializer — ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java:216-235
@@ -62,7 +62,7 @@ So each of the three kinds of var field loses updates on the old code, and a fie
     BUILD SUCCESSFUL
     Total time: 7 minutes 2 seconds
 
-`compiler_tests/XXXTupleVarFieldCompiledRungC` (ledger row 397) is among them and still fails as expected: a tuple-typed var field's setter fails verification as before, on old and new alike (program PBoxKinds below).
+`compiler_tests/XXXTupleVarFieldCompiledRungC` (ledger R-397) is among them and still fails as expected: a tuple-typed var field's setter fails verification as before, on old and new alike (program PBoxKinds below).
 
 ## The atomic programs on the final tree
 
@@ -85,7 +85,7 @@ The loop of the skill's gate.md, "The atomic runs", with the batch's two new pro
 
 - `Specification/basic/expressions/atomic.tex:36-43`: the atomic expression's value and type are its body's; all its reads and writes appear as one step. It names no kind of location that is outside.
 - `Specification/basic/evaluation/memory-ops.tex:48-49`: mutable fields of reference objects are mutable locations, as mutable variables are.
-- `Specification/basic/objects.tex:35`, `:377`: a value object has no mutable field. The compiled path compiles one all the same (row 112, below).
+- `Specification/basic/objects.tex:35`, `:377`: a value object has no mutable field. The compiled path compiles one all the same (R-112, below).
 
 ## Programs run old against new
 
@@ -96,7 +96,7 @@ Each compiled and run by `old-fortress.sh` on the base build and by `bin/fortres
 | `compiler_tests/AtomicFieldCompiled` at four threads | above | FAIL, updates lost on each var field | PASS |
 | PFieldInTask | `fill(k) = for i <- 1#k do atomic do n := n + 1 end end` inside the object, on a var value parameter and a var body field, 40,000 each | `0` and `1` at one thread and at four | `40000` and `40001` at one thread and at four, as walk gives at four threads |
 | PFieldClosure | a function expression in a method reads and writes two var fields; a setter from outside, `c.n := 9` | `11 11 5 11 9` | `11 10 7 14 9` |
-| PBoxKinds | `Box[\T\](var val: T)` at `String`, at a tuple type and at an arrow type; a singleton object's var field; a tuple-typed var field with a setter | `b 7 8 4`, then `VerifyError` in `Pair.pr` (row 397) | the same five results |
+| PBoxKinds | `Box[\T\](var val: T)` at `String`, at a tuple type and at an arrow type; a singleton object's var field; a tuple-typed var field with a setter | `b 7 8 4`, then `VerifyError` in `Pair.pr` (R-397) | the same five results |
 | PValueVar | `value object V(var n: ZZ32)`: `V(1) === V(1)`, then `a.bump()` | `true false 2` | `false false 2` |
 
 ## The bytecode
@@ -136,13 +136,13 @@ None. `grep -rn 'row~875\|row~319' Specification --include=*.tex` prints nothing
 
 ## Points to report
 
-1. **The atomic expression as built, and what it shares with the block's code.** `CodeGen.java:1977-1984`. It shares all of it: the member emits no instruction of its own and calls `forAtomicBlock` on a block that holds the body. So the transaction's start, the commit, the exception-table entry written after the body, `leaveTransaction`, the delay and the retry are the block's, and a later change of the block's code reaches the expression. It also shares the block's limit: as a call's argument after the first it fails verification, as the block does (row 322, not this rung's).
+1. **The atomic expression as built, and what it shares with the block's code.** `CodeGen.java:1977-1984`. It shares all of it: the member emits no instruction of its own and calls `forAtomicBlock` on a block that holds the body. So the transaction's start, the commit, the exception-table entry written after the body, `leaveTransaction`, the delay and the retry are the block's, and a later change of the block's code reaches the expression. It also shares the block's limit: as a call's argument after the first it fails verification, as the block does (R-322, not this rung's).
 2. **A mutable field as built.** Above, "What changed" item 2 and "The bytecode". A var value parameter of a generic object: the same cell; the cast after a read names the type parameter.
 3. **Each test failing on the base and passing after at one thread and at four; the atomic programs.** Above.
 4. **The distance stage's shadow patch still applies.** `python3 explorations/coordinator/tools/distance/shadow-patch.py ProjectFortress/src/com/sun/fortress <scratch>` on `67b1030c48`: `shadow sources written to ...`, exit 0.
 5. **Sentences of the specification made false:** none.
 6. **The files edited, for STAGE_BLIND:** `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java`, and six test files: `ProjectFortress/compiler_tests/AtomicExprCompiled.fss`/`.test`, `AtomicFieldCompiled.fss`/`.test`, `VarFieldCapturedCompiled.fss`/`.test`. Neither stage was run: the section asks for none. **Beyond those named:** no file; inside `VarCodeGen.java`, one line of `MutableStaticBinding`, whose `pushCell` went from `private` to `protected` (`:325`), so that `MutableFieldVar` can give its own; and one test beyond the two named, `VarFieldCapturedCompiled`. In `CodeGen.java` the hunks are within the lines the batch record gives this rung (`:1868` and `:4813-4862` at the base); `AtomicExpr` is written by its full name in the new member, so that the import list, which other rungs may edit, is untouched.
-7. **Reserved points.** A model line: none changed. A change to an immutable field's code: none; an immutable field of an object's body is now made by `FieldVar`, not by `MutableFieldVar`, and the two emitted the same instructions; its JVM field keeps its flags. A change to a plain read or write of a variable outside `atomic`: none for a local or a top-level variable (their classes' code is unchanged; `pushCell`'s visibility is not bytecode of a program); a var field's plain read and write did change, from a bare `GETFIELD`/`PUTFIELD` to the check and the cell's `getValue`/`setValue`, which is the rung's subject and is what row 641 measures for the other variables.
+7. **Reserved points.** A model line: none changed. A change to an immutable field's code: none; an immutable field of an object's body is now made by `FieldVar`, not by `MutableFieldVar`, and the two emitted the same instructions; its JVM field keeps its flags. A change to a plain read or write of a variable outside `atomic`: none for a local or a top-level variable (their classes' code is unchanged; `pushCell`'s visibility is not bytecode of a program); a var field's plain read and write did change, from a bare `GETFIELD`/`PUTFIELD` to the check and the cell's `getValue`/`setValue`, which is the rung's subject and is what R-641 measures for the other variables.
 8. **Not asked for, and reached:** a loop body or a function expression inside an object's method now reads and writes the object's var field, where the base gave it a copy (above, item 3 of "What changed").
 
 ## The ladder subset
@@ -172,13 +172,13 @@ Each phase is that of `explorations/compile-ladder/climb-batch-32/gate/ladder/la
 
 ## Defects, each with its home
 
-1. Row 875, the atomic expression refused: home 1, repaired; `compiler_tests/AtomicExprCompiled`.
-2. Row 319, a var field outside the transaction: home 1, repaired; `compiler_tests/AtomicFieldCompiled`.
+1. R-875, the atomic expression refused: home 1, repaired; `compiler_tests/AtomicExprCompiled`.
+2. R-319, a var field outside the transaction: home 1, repaired; `compiler_tests/AtomicFieldCompiled`.
 3. Not in the ledger: a loop body or a function expression inside an object's method reads and writes a copy of the object's var field (PFieldInTask: `0` of 40,000 on the old code at one thread). Home 1, repaired; `compiler_tests/VarFieldCapturedCompiled`. No row: the change that measured it repairs it.
-4. Row 112, a value object with a var field: the compiled path compiles it too, and `V(1) === V(1)` went from `true` to `false`, since `SEQV` compares a value object field by field and a cell is equal only to itself (`nativeHelpers/equalityRule.java:83`). The specification forbids the program (`objects.tex:35`), and the row holds the gap; a note for it is in record.md. No test: the row's reproducer is `none`, and what the checker should say is not written anywhere.
-5. Row 397, a tuple-typed var field's setter: unchanged, its `XXX` test still an expected failure.
-6. Row 641, the check before every access: now also on a var field; the row's whole new line is in record.md. Not timed.
-7. Added by the rung's skeptic. Not in the ledger: the compiled checker carries no declared type into an atomic expression's body. `f(): ZZ32 = atomic if c then 1 else 0 end` is refused on the base and on this branch alike, 'NaturalNumeral cannot be written in a program except as a parameter's type.'; `f(): ZZ32 = atomic 1` was the code generator's wall on the base and now compiles to a class that fails verification, since the numeral's coercion is applied outside the expression with its function already on the stack (row 322's cause). `atomic do ... end` over the same bodies runs, and walk runs all of them. Home 2, deferred to the checker: `compiler_tests/XXXAtomicExprNumeralArms.test`, and `compiler_tests/AtomicExprNumeralBodyLink.test` with `compiler_tests/XXXAtomicExprNumeralBody.test`; the row is row 1043 in record.md.
+4. R-112, a value object with a var field: the compiled path compiles it too, and `V(1) === V(1)` went from `true` to `false`, since `SEQV` compares a value object field by field and a cell is equal only to itself (`nativeHelpers/equalityRule.java:83`). The specification forbids the program (`objects.tex:35`), and the row holds the gap; a note for it is in record.md. No test: the row's reproducer is `none`, and what the checker should say is not written anywhere.
+5. R-397, a tuple-typed var field's setter: unchanged, its `XXX` test still an expected failure.
+6. R-641, the check before every access: now also on a var field; the row's whole new line is in record.md. Not timed.
+7. Added by the rung's skeptic. Not in the ledger: the compiled checker carries no declared type into an atomic expression's body. `f(): ZZ32 = atomic if c then 1 else 0 end` is refused on the base and on this branch alike, 'NaturalNumeral cannot be written in a program except as a parameter's type.'; `f(): ZZ32 = atomic 1` was the code generator's wall on the base and now compiles to a class that fails verification, since the numeral's coercion is applied outside the expression with its function already on the stack (R-322's cause). `atomic do ... end` over the same bodies runs, and walk runs all of them. Home 2, deferred to the checker: `compiler_tests/XXXAtomicExprNumeralArms.test`, and `compiler_tests/AtomicExprNumeralBodyLink.test` with `compiler_tests/XXXAtomicExprNumeralBody.test`; the row is R-1043 in record.md.
 
 ## For FACTS
 

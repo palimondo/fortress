@@ -16,14 +16,14 @@ This is probe P2 of `explorations/reviews/open-asks-2026-10-16.md`, section 3.
 - **The full overloading check.** `OverloadingChecker`'s three loops were shadowed so that they admit every operator. The distance run then goes `DISTANCE UP 49 -> 249 (+200)`.
   - All 200 new errors come from the overloading check. They fall in 11 families, listed in the table of section 1.2.
   - String's four families are 40 of the 200.
-  - EmptyString's `||` (row 611) is 1, and FlatString's api duplicate (row 726) is 2.
+  - EmptyString's `||` (R-611) is 1, and FlatString's api duplicate (R-726) is 2.
   - The subscripts are 125, the integer power `^` 16 (P1's subject), the arrays' and vectors' `+` and `-` 9, Number's `=` 4, and `|_|` 3.
   - Nothing is gone.
 - **The export check.** It reads the same `isDeclaredName` (`ExportChecker.scala:275`). Admitting symbolic names there too adds 2 more export errors (total 251).
 - **Walk's own meet check.** With symbolic operators admitted, it refuses the library at load at EmptyString's `||` alone.
   - One declaration on that meet clears it.
-  - The whole walk folder then gives the base's verdicts, except that row 611's expected failure is refused at load as its keys name.
-  - The ranges' half of row 611 is already repaired (`b872d65a1`).
+  - The whole walk folder then gives the base's verdicts, except that R-611's expected failure is refused at load as its keys name.
+  - The ranges' half of R-611 is already repaired (`b872d65a1`).
 - **Juxtaposition's device on the four families.** Three top-level operators per family, with the meet declared, clear the 40 pair errors under the full check.
   - The device clears none of the three sites on today's distance.
   - Alone it moves the two `asString` errors to the new top-level declarations: distance 48 with F.
@@ -32,7 +32,7 @@ This is probe P2 of `explorations/reviews/open-asks-2026-10-16.md`, section 3.
 - **With all of them,** `DISTANCE DOWN 49 -> 46 (-3)`, exactly the three sites, with nothing new.
 - **What walk sees under the device.** Programs reach the String component's objects' own `||` only through String's abstract `opr ||(self, b:String)`.
   - Moving that member to the top level either changes what kind of string every concatenation builds (JCp) or needs String's api to declare the objects' `||` (JC, 5 lines).
-  - Keeping it (JH) is refused by the checker, whose meet must sit at the pair's self position (row 545).
+  - Keeping it (JH) is refused by the checker, whose meet must sit at the pair's self position (R-545).
 - **What moves under walk.**
   - Any form of the device makes walk refuse at load a program that declares `||` on a trait that does not exclude String. This is seen in `XXXFunctionalMethodMeetOperator`, whose refusal message changes.
   - The conversion makes `(1,2) || "s"`, `() || "s"` and `() // "s"` print where today they stop.
@@ -84,25 +84,25 @@ The run's `errors.tsv` was compared site by site with `explorations/compile-ladd
 |---|---|---|---|
 | `_[_]` subscript | 107 | 69 distinct pairs in 17 types: `Indexed`, the arrays, the ranges, the mapped and reversed generators, and `Maybe`. All but one pair are `Indexed`'s three subscripts or their overrides: `opr[i:I]`, `opr[r:Range[\I\]]` and `opr[_:TrivialOpenRange]` (`Library/FortressLibrary.fsi:1296`, `:1308`, `:1309`), with `I` unbounded (`:1259`), so none excludes another. The one other pair is `Maybe`'s `[i:ZZ32]` from `Condition` (`:922`) beside `Indexed`'s. | none |
 | `_[_]:=` | 18 | The same three shapes for assignment in `MutableIndexed` and `Array` (`:1385-1391`, `:1472-1474`). | none |
-| `^` | 16 | `MultiplicativeRing`'s `opr ^(self, other:ZZ64): T` (`:283`) beside each integer type's `opr ^(self, b:AnyIntegral): RR64` (`:472`, `:524`), beside `RR32`'s and `NN32`'s (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:110`, `:167`), and beside `Float`'s two (`FortressBuiltin.fss:158-161`). | P1; rows 438, 441, 445 |
-| `\|\|` | 11 | `String`'s `(a:Any, self)` beside `(self, b:Any)` (`FortressLibrary.fsi:2494-2495`, `.fss:4397-4398`) in String, FlatString, Balanceable, CatString, Concatenable, EmptyString and SubString, and in both FortressLibrary units: 10 errors. EmptyString's `(self, String)` beside Concatenable's `(self, EmptyString)` (`Library/String.fss:317`, `:36`): 1 error. | rows 585, 611 |
-| `\|\|` same parameter type | 2 | FlatString's api `opr \|\|(self, b:FlatString)` beside `opr \|\|(a:FlatString, self)` (`Library/FlatString.fsi:17`, `:20`). | row 726 |
-| `\|\|\|`, `//`, `///` | 10 each | The same pair as `\|\|`, in the same 10 places (`FortressLibrary.fsi:2501-2514`, `.fss:4403-4429`). | row 585 |
+| `^` | 16 | `MultiplicativeRing`'s `opr ^(self, other:ZZ64): T` (`:283`) beside each integer type's `opr ^(self, b:AnyIntegral): RR64` (`:472`, `:524`), beside `RR32`'s and `NN32`'s (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:110`, `:167`), and beside `Float`'s two (`FortressBuiltin.fss:158-161`). | P1; R-438, R-441, R-445 |
+| `\|\|` | 11 | `String`'s `(a:Any, self)` beside `(self, b:Any)` (`FortressLibrary.fsi:2494-2495`, `.fss:4397-4398`) in String, FlatString, Balanceable, CatString, Concatenable, EmptyString and SubString, and in both FortressLibrary units: 10 errors. EmptyString's `(self, String)` beside Concatenable's `(self, EmptyString)` (`Library/String.fss:317`, `:36`): 1 error. | R-585, R-611 |
+| `\|\|` same parameter type | 2 | FlatString's api `opr \|\|(self, b:FlatString)` beside `opr \|\|(a:FlatString, self)` (`Library/FlatString.fsi:17`, `:20`). | R-726 |
+| `\|\|\|`, `//`, `///` | 10 each | The same pair as `\|\|`, in the same 10 places (`FortressLibrary.fsi:2501-2514`, `.fss:4403-4429`). | R-585 |
 | `-`, `+` | 6 + 3 | `AdditiveGroup`'s `+` and `-` (`:267-268`) beside the top-level array-scalar `+` and `-` (`:2694-2700`): 6 errors. One fancy-rule error per name: a top-level Vector or Matrix `+`/`-` (`:1649-1656` or Matrix's) is more specific than a functional method. Which pair is named varies between runs; it was Vector's here and Matrix's in the C, JCp and JC runs. | none |
 | `=` | 4 | `Number`'s `opr =(self, other:Number)` (`:293`) beside `StandardPartialOrder`'s `opr =(self, other:T)` (`:180`), in `ZZ`, `Integral` and `BigNum`. | none |
 | `\|_\|` | 2 + 1 | `Maybe`: `Condition`'s (`:921`) beside `Indexed`'s (`:1294`). SubString in String's api: `DelegatedIndexed`'s (`:1365`) beside `String`'s (`:2444`). String's api lacks the component's `DelegatedIndexed` parent (`FortressLibrary.fsi:2430` against `.fss:4312`). Return type: `Float`'s `opr \|self\| : Number` (`FortressBuiltin.fss:79`) beside `RR64`'s `: RR64` (`fsi:364`). | none |
 
 By unit, String's four families fall in api FlatString (4), api FortressLibrary (8), api String (20) and component FortressLibrary (8).
 
-### 1.3 Rows 611, 726 and 727 among them
+### 1.3 R-611, R-726 and R-727 among them
 
-- **Row 611.** EmptyString's `||` is refused, 1 error.
+- **R-611.** EmptyString's `||` is refused, 1 error.
   - The ranges' `opr |self|` is not refused, because it is repaired: `CompactFullRange2D` and `CompactFullRange3D` declare their own (`Library/RangeInternals.fss:1400`, `:1437`), since `b872d65a1` (climb batch 11, rung L).
   - The device on the meet is F-81's: one line in EmptyString, `opr || (self, _:EmptyString): String = self` (after `Library/String.fss:317`).
   - On a probe of the same shape under the shadow (`EMeetBefore` and `EMeetAfter`, `fortress typecheck -compiler-lib`), the refusal "Invalid overloading of || in trait Es: (Conc, Es)->St ... and (Es, St)->St" goes away with that line.
   - Under walk, `EmptyString || EmptyString` answers an `EmptyString` before and after.
-- **Row 726.** FlatString's api pair is refused twice, as "There are multiple declarations of || with the same parameter type", once for `(FlatString)` and once for `(FlatString, FlatString)`. Dropping `opr ||(a:FlatString, self)` from the api clears both.
-- **Row 727.** The shadow does not change the mechanism: a component's bodiless functional methods stay unread (`OverloadingChecker.scala:83`). A scan of the library's one-line `opr` declarations finds no symbolic operator of that shape. It finds only `IntMap`'s `UNION`, `UPLUS` and `SYMDIFF`, and `Relation`'s `INVERSE`, which are word operators the check already reads.
+- **R-726.** FlatString's api pair is refused twice, as "There are multiple declarations of || with the same parameter type", once for `(FlatString)` and once for `(FlatString, FlatString)`. Dropping `opr ||(a:FlatString, self)` from the api clears both.
+- **R-727.** The shadow does not change the mechanism: a component's bodiless functional methods stay unread (`OverloadingChecker.scala:83`). A scan of the library's one-line `opr` declarations finds no symbolic operator of that shape. It finds only `IntMap`'s `UNION`, `UPLUS` and `SYMDIFF`, and `Relation`'s `INVERSE`, which are word operators the check already reads.
 
 ### 1.4 The export check's own skip
 
@@ -141,7 +141,7 @@ The shapes were checked with the shadow, under `fortress typecheck -compiler-lib
 | D: all three top-level, no functional `(self,S)` on `S` | accepted |
 | F: D, with `So` declaring its own functional `(self, b:S)` | accepted |
 
-The checker asks the pair's meet at the pair's self position (`meetRule`, `OverloadingChecker.scala:607-613`, `hsp == fsp`). So for `||` the device holds only if String itself no longer declares `opr ||(self, b:String)`. The text accepts A, since a functional method overloads with a function by the Meet Rule for functions (`Specification/advanced/overloading.tex:525-528`). That is row 545's mechanism.
+The checker asks the pair's meet at the pair's self position (`meetRule`, `OverloadingChecker.scala:607-613`, `hsp == fsp`). So for `||` the device holds only if String itself no longer declares `opr ||(self, b:String)`. The text accepts A, since a functional method overloads with a function by the Meet Rule for functions (`Specification/advanced/overloading.tex:525-528`). That is R-545's mechanism.
 
 ### 2.2 The ways, as shadow patches
 
@@ -281,7 +281,7 @@ Every other value stays: the 52 lines of `CatPins` (numbers, characters, `()`, 2
 - **The library's way.** It is concatenation with the empty string: `print(a:Any) = print("" a)`, "because the formulation with concat also works for tuples" (`Library/FortressLibrary.fss:4498-4501`). Juxtaposition's own `(a:Any, b:String)` is `(""||a) || b` (`:4462`).
 - **Where the chain ends.** That chain ends in `||(self, b:Any)` (`:4398`), which calls `asString` on an `Any`: the same site. Tuples of 2 to 6 elements and `()` get there through String's more specific members (`:4387-4396`).
 - **What reaches the bottom.** Only objects, functions and tuples of 7 or more elements reach the bottom. For it the library's devices are `assert`'s typecase on `Object` (`:306-316`) and `cast` (`:33-37`, which is that typecase with `throw CastError`). C, JC and JH use `cast[\Object\]`.
-- **Functions.** Nothing in the library prints a function (row 374), and nothing here changes that.
+- **Functions.** Nothing in the library prints a function (R-374), and nothing here changes that.
 - **Not taken, by reading.** Declaring the bottom at `Object` instead of `Any` would leave `"" || a` with `a: Any`, in `print`, juxtaposition and `|||`, with no applicable declaration. So the checker would refuse those bodies.
 
 ## 3. One question or two, and which part frees which site
@@ -296,13 +296,13 @@ They are two questions, and neither part frees a site of today's distance.
 - **Part (b): the device.** Under the full check it frees the four families' 40 pair errors and nothing else. Its forms differ in what they cost:
   - **JC** needs 5 lines of String's api.
   - **JCp** changes the kind of string walk builds.
-  - **JH** needs the checker's meet rule to accept a meet at another self position (row 545).
+  - **JH** needs the checker's meet rule to accept a meet at another self position (R-545).
   - **Every form** makes walk refuse a program that declares `||`, `|||`, `//` or `///` as a functional method of a trait not excluding String.
 - **The three sites.**
   - `FortressLibrary.fss:4397` and `:4398` are freed by the conversion (C), with or without the device. The device alone moves them.
-  - `FlatString.fss:12` is freed by F, FlatString's two api lines. F's first line is also what frees row 726's pair under the full check. F's second line costs one full-check error (FlatString's `|_|`, as SubString's), which aligning String's api header with its component's would remove; that was not measured.
+  - `FlatString.fss:12` is freed by F, FlatString's two api lines. F's first line is also what frees R-726's pair under the full check. F's second line costs one full-check error (FlatString's `|_|`, as SubString's), which aligning String's api header with its component's would remove; that was not measured.
 - **The order.** Part (b) matters only once part (a) is answered "check them". Part (a) does not depend on part (b).
-- **Walk.** Part (a) costs walk one line (EmptyString's meet) and promotes row 611's test.
+- **Walk.** Part (a) costs walk one line (EmptyString's meet) and promotes R-611's test.
 
 ## 4. Checks run
 
@@ -337,11 +337,11 @@ They are two questions, and neither part frees a site of today's distance.
 
 **Notes for rows.**
 
-- **Row 584**: with the checker's three loops admitting every operator, the distance's run goes 49 to 249: 200 errors in 11 families (this report, section 1.2). The export check's own `isDeclaredName` (`ExportChecker.scala:275`) adds 2.
-- **Row 585**: the device (three top-level operators per family) clears the 40 under the full check and none of the distance's string sites. For `||` its meet must delegate to the objects' own `||`, which String's api must then declare; otherwise walk runs the meet's own body. The hook-kept form is refused by the one-self-position meet (row 545).
-- **Row 611**: the ranges' half is repaired (`b872d65a1`, `RangeInternals.fss:1400`, `:1437`). The full check and walk's check, both admitting operators, refuse only EmptyString's `||`; `opr ||(self, _:EmptyString): String = self` clears both, with no value moved.
-- **Row 726**: dropping `opr ||(a:FlatString, self)` from FlatString's api clears both full-check errors and half of FlatString's export error.
-- **Row 727**: no symbolic-operator site of its shape in the library by a scan of the one-line declarations.
+- **R-584**: with the checker's three loops admitting every operator, the distance's run goes 49 to 249: 200 errors in 11 families (this report, section 1.2). The export check's own `isDeclaredName` (`ExportChecker.scala:275`) adds 2.
+- **R-585**: the device (three top-level operators per family) clears the 40 under the full check and none of the distance's string sites. For `||` its meet must delegate to the objects' own `||`, which String's api must then declare; otherwise walk runs the meet's own body. The hook-kept form is refused by the one-self-position meet (R-545).
+- **R-611**: the ranges' half is repaired (`b872d65a1`, `RangeInternals.fss:1400`, `:1437`). The full check and walk's check, both admitting operators, refuse only EmptyString's `||`; `opr ||(self, _:EmptyString): String = self` clears both, with no value moved.
+- **R-726**: dropping `opr ||(a:FlatString, self)` from FlatString's api clears both full-check errors and half of FlatString's export error.
+- **R-727**: no symbolic-operator site of its shape in the library by a scan of the one-line declarations.
 
 **Not traced.** With the export check admitting symbolic names, RangeInternals' `SCMP` and `PCMP` were reported missing though api and component match. This was seen in one run. No row is proposed until it reproduces.
 
@@ -349,7 +349,7 @@ They are two questions, and neither part frees a site of today's distance.
 
 - **The full check's count.**
   - Fact: admitting symbolic operators to the compiled overloading check takes the distance's run from 49 to 249: 200 errors in 11 families, String's four families 40 of them.
-  - What it means: answering row 584 "now" brings 157 errors outside item 38.
+  - What it means: answering R-584 "now" brings 157 errors outside item 38.
   - The number: 200, split as in section 1.2's table.
   - The command: the distance stage with the shadow of section 1.1, output `DISTANCE UP 49 -> 249 (+200)`.
   - Detail: section 1.2.
@@ -365,7 +365,7 @@ They are two questions, and neither part frees a site of today's distance.
   - Detail: section 2.4.
 - **Walk's own meet check.**
   - Fact: admitting symbolic operators to walk's meet check refuses only EmptyString's `||` in the library.
-  - What it means: one line clears it, and then the walk folder holds but for row 611's test, which becomes promotable.
+  - What it means: one line clears it, and then the walk folder holds but for R-611's test, which becomes promotable.
   - Detail: section 1.5.
 
 **Commands worked out.**
@@ -380,7 +380,7 @@ They are two questions, and neither part frees a site of today's distance.
 - **(a)** When the overloading check reads symbolic operators: before the switch-over, with 200 errors in 11 families, or later. There is no default on record (PLAN item 38).
 - **(b)** If (a) is answered "now", the four families' device, among these three:
   - JC: 5 String api lines.
-  - JH: the checker's meet at another self position, row 545.
+  - JH: the checker's meet at another self position, R-545.
   - JCp: walk's concatenations become `CatString`s.
   - Each form brings walk's new refusal of `||` declared on a trait that does not exclude String.
 - **(c)** Whether the conversion's `CastError` for `extendAny` waits on the new defect's repair, or the conversion waits.

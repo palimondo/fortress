@@ -60,12 +60,12 @@ Fortress changed, so the rung's stop condition did not arise.
 ## 2. Where the fix belongs
 
 The feature is the comment (`explorations/coordinator/map/spec-to-implementation.md:168`:
-`basic/lexical-structure.tex:700`, `Spacing.rats`, works on both paths, ledger row 217). A comment
+`basic/lexical-structure.tex:700`, `Spacing.rats`, works on both paths, ledger R-217). A comment
 is whitespace to the lexer (`Specification/basic/lexical-structure.tex:700-721` and :723-764; the
 grammar at `ProjectFortress/src/com/sun/fortress/parser/Spacing.rats:24-90`), so the site is simply
 the two library files at the four declarations, and the only way a comment can change the program
 is through its delimiters: `(*` inside a comment opens a nested one, `*)` closes it, and `(*)` is a
-comment to the end of the line (`Spacing.rats:46-88`; row 217 is the trap). The four texts contain
+comment to the end of the line (`Spacing.rats:46-88`; R-217 is the trap). The four texts contain
 no `(*` and no `*)` except as their own delimiters, which `comment-only-check.py` checks
 mechanically (section 5). The compiler's prelude (`CompilerLibrary`, `CompilerBuiltin`) does not
 import `FortressLibrary`, so the compiled path and the ladder cannot see these lines; the
@@ -132,9 +132,9 @@ checker-count stage is the one compile-path consumer of these two files.
    The "future one" use is already gated:
    `ProjectFortress/test_library/ArrayOperatorVocabulary.fsi:6-7` declares the plane-wise `+`
    between a `Matrix` and an `Array3`, and `ProjectFortress/tests/ArrayOperatorsBesideLibrary.fss:23-24`
-   checks it. The fixture declares two `+`, which is ledger row 341's trigger (two or more
+   checks it. The fixture declares two `+`, which is ledger R-341's trigger (two or more
    declarations of one name with a trait-typed operand in the non-self position,
-   `explorations/fortress-gap-ledger.md` row 341), so the interpreter does check the pair against the
+   `explorations/fortress-gap-ledger.md` R-341), so the interpreter does check the pair against the
    library's: on a cold cache it refuses it without the clause, against `AdditiveGroup`'s
    `+(self, other: T)` (.fss:333; `probes/skeptic/SkArray3Exclusion.txt` A2 and A4), and a warm
    cache passes it (A3, A5). The rung's first gated run (`probes/gated-tests-postedit.txt:16-26`)
@@ -207,7 +207,7 @@ recommitted; section 7 lists what each re-run showed.
   `-postedit.txt`). Four gated interpreter tests that use them, run singly after the edit
   (`ArrayScalarExtension`, `ArrayOperatorsBesideLibrary`, `ReplicaTest`, `array3test`), all exit 0
   with their expected output (`probes/gated-tests-postedit.txt`). Those runs used the worktree's
-  warm caches, which hide row 341's check (section 4, item 2); in the repair round
+  warm caches, which hide R-341's check (section 4, item 2); in the repair round
   `ArrayOperatorsBesideLibrary` was run once more on a cache directory created empty for the run,
   and it loads and prints the same nine lines with rc=0 (`probes/gated-cold-postrepair.txt`).
 - **The two suites were not run here** (decision 1 in section 9). What they will show at the gate
@@ -244,8 +244,8 @@ recommitted; section 7 lists what each re-run showed.
   `Specification/basic/operators/opr-overview.tex:234-236`, and the second is about spans of real
   numbers in intervals. The first is the nearest sentence, and it asks only that "the original
   source location information" be kept across concatenated files
-  (`Specification/basic/components/source-code.tex:37-40`). Row 359 (provisional 354), in `record.md`. Not repaired here: the parser is outside a comment-only rung.
-- **D2. Row 49 in argument position** (existing row, re-observed; its home stays row 49, with a
+  (`Specification/basic/components/source-code.tex:37-40`). R-359 (provisional 354), in `record.md`. Not repaired here: the parser is outside a comment-only rung.
+- **D2. R-49 in argument position** (existing row, re-observed; its home stays R-49, with a
   note). An array literal passed straight to an operator is not an array under `walk`:
   `Evaluator.forArrayElements` returns the unfinished paste, an `IUOTuple`
   (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:725-732`), which only
@@ -253,7 +253,7 @@ recommitted; section 7 lists what each re-run showed.
   (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/LHSEvaluator.java:120-150`), so
   `3 - [1 2]` fails dispatch with the argument shown as `(1,2): (Int,Int)`, while the same literal
   bound to `x: ZZ32[2]` gives `3 - x = [0#2][ 2 1 ]` (`probes/ArrayLiteralArg.fss`,
-  `probes/ArrayLiteralArg.txt`). Row 49's claim, "an array literal with no declared LHS type
+  `probes/ArrayLiteralArg.txt`). R-49's claim, "an array literal with no declared LHS type
   fails", already covers it; the note records the argument-position symptom and the governing
   prose, `Specification/basic/expressions/aggregate.tex:129-137` (the literal's type is
   `Array`k`[\T, 0, n0, …\]` with `T` the union of the element types), where the row cites the
@@ -263,11 +263,11 @@ recommitted; section 7 lists what each re-run showed.
   language's meaning, which is why it stays as the example.
   **Placed at the gather (2026-09-22), on the second skeptic's correction:**
   `ProjectFortress/tests/XXXArrayLiteralArgRungC.fss` asserts `3 - [1 2]` is `[2 1]` element by
-  element, the assert messages citing row 49 and `aggregate.tex:129-137`. An interpreter test needs
+  element, the assert messages citing R-49 and `aggregate.tex:129-137`. An interpreter test needs
   no `.test` file (`FileTests.java:711`, the `XXX` name alone sets `shouldFail`). On the merged
   tree after rungs L and C it dies at the `-` with the same `(1,2): (Int,Int)` dispatch failure and
   reports `OK Saw expected exception` under `SystemJUTest`; the same program with the literal bound
-  to `x: ZZ32[2]` first, which is what a repair of row 49 makes of it, prints `PASS` under `walk`
+  to `x: ZZ32[2]` first, which is what a repair of R-49 makes of it, prints `PASS` under `walk`
   and, run under the `XXX` name, `Missing expected failure`, Failures: 1
   (`explorations/compile-ladder/rung-library-comments/probes/gather/row49-xxx-harness.txt`; the
   control `probes/gather/ArrayLiteralArgDeclaredCtl.fss`). It adds one file to `testSystem`.
@@ -293,14 +293,14 @@ recommitted; section 7 lists what each re-run showed.
   a new test would break this rung's byte-identical obligation (decision 4).
 - **F3, the skeptic's: the gated fixture pins the clause only on a cold cache** (home 3). It is a
   property of the interpreter's cache and of the harness, on which the specification says nothing.
-  Captures: `probes/skeptic/SkArray3Exclusion.txt` A2-A5. It goes in as note 1 to row 341
+  Captures: `probes/skeptic/SkArray3Exclusion.txt` A2-A5. It goes in as note 1 to R-341
   (`record.md`). Whether `ant testSystem` gives the fixture a cold library cache was not measured.
 - **The skeptic's number pair, refused against the scalar block** (home 3; B1-B6). The
   specification does not settle it: its static-parameter sentence
   (`Specification/basic/overloading.tex:100-104`) would refuse the pair, the Subtype Rule read at an
   instantiation (`Specification/advanced/overloading.tex:161-166`) would admit it, and choosing
   between those readings is Pavol's (`explorations/coordinator/CLIMB-BATCH-3.md:164`). It goes in
-  as note 2 to row 341 (`record.md`), framed as that row's own over-strictness
+  as note 2 to R-341 (`record.md`), framed as that row's own over-strictness
   (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:498-500`).
 - **An unrepaired walk/compiled divergence with no ledger row** (the skeptic's
   `probes/skeptic/SkVecScalarRevC.fss`, capture `probes/skeptic/SkVecScalarC.txt`). The compiled
@@ -383,7 +383,7 @@ because of L's deletion. The `.fss` is L-free, so every `.fss` number here stand
    form; the alternative was the brief's quoted `.fss` form in both.
 3. **The `.fsi` scalar block gets the `.fss` block's header line**, so that "All eight" has a
    referent there; the alternative was a self-contained first sentence without a header.
-4. **No XXX test for row 49's argument-position form in this rung**, because adding any test breaks
+4. **No XXX test for R-49's argument-position form in this rung**, because adding any test breaks
    the rung's byte-identical obligation and the batch's declared suite arithmetic (`testSystem`
    384 → 385, `explorations/coordinator/CLIMB-BATCH-3.md:158`); the alternative was an `XXX` file in
    `ProjectFortress/tests/` and an undeclared rise to 386. Rung X of batch 2 left an `XXX` file
@@ -413,7 +413,7 @@ because of L's deletion. The `.fss` is L-free, so every `.fss` number here stand
    (`Specification/basic/types-vals-vars.tex:159-164`). Which path the interpreter takes to load B6
    was not traced, and nothing here depends on it: B1 alone makes the old sentence false. The
    report and the record carry the measurements B1-B6 and not a mechanism (`JUDGE.md` section 1).
-9. **Two corrections to the judge's instructions, against the primary source.** The row-341 note 2
+9. **Two corrections to the judge's instructions, against the primary source.** The R-341 note 2
    that `JUDGE.md` section 10 instruction 6 gives cites the scalar block as
    `Library/FortressLibrary.fss:4509-4516`; on this branch its eight declarations run from :4509 to
    :4519 (with the reversed `-` note at :4512-4514), so `record.md` says :4509-4519. And instruction 4d

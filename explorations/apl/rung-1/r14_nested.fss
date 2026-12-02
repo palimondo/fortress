@@ -3,7 +3,7 @@
    (a) its parameter type is Array1[\Array[\RR64,ZZ32\],0,s\], which cannot
        join the numeric overload family for the same reason a Char vector
        cannot (r07_edge.out), so it needs its own names -- one per primitive;
-   (b) the shipped SUM cannot reduce it: merged ledger row 44, SUM is sealed
+   (b) the shipped SUM cannot reduce it: merged ledger R-44, SUM is sealed
        [\T extends Number\] with an unwrap that is cast[\Number\]. *)
 component r14_nested
 import AplCore.{...}

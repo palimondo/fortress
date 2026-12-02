@@ -21,7 +21,7 @@ C's sub-pieces get one semantic reviewer besides. The chains run through
 all four chains have ended. A chain ends with a small *gate runner* that runs
 the suites the chain can affect (`testSystem` for all, `testFast` for C) and,
 for C, G and N, the distance measurement, and a *reader* that reads the
-per-site list by declaration with lines mapped through the diff (the row 577
+per-site list by declaration with lines mapped through the diff (the R-577
 caution). Then one *integrator* cherry-picks the four branches in the order W,
 C, G, N onto `main`'s tip in a fifth worktree, applies every chain's ledger
 delta in one pass, builds once, hands to the *merged gate* (`testFast`,
@@ -132,7 +132,7 @@ const CHAINS = [
     { id: 'G-b', tier: 'opus', effort: 'high', build: false, sites: 'reductions :3022-3777 (27)' },
     { id: 'G-a', tier: 'opus', effort: 'high', build: false, sites: 'generator support :1061-1419 (10), Maybe (1), Indexed/Deleg (2), generators of generators :4564-4695 (17)' } ] },
   { id: 'N', subs: [
-    { id: 'N-a', tier: 'opus', effort: 'high', build: false, sites: 'the drop (fail, builtinPrimitive, nullary BIG <|; 18 expected to clear), rows 590 and 602, FortressBuiltin (4), Writer (1)' },
+    { id: 'N-a', tier: 'opus', effort: 'high', build: false, sites: 'the drop (fail, builtinPrimitive, nullary BIG <|; 18 expected to clear), R-590 and R-602, FortressBuiltin (4), Writer (1)' },
     { id: 'N-b', tier: 'opus', effort: 'high', build: false, sites: 'equality/ordering (3), numeric hierarchy (11), LexicographicOrder/partition/__thrower (3), numeric primitives (18)' },
     { id: 'N-c', tier: 'opus', effort: 'high', build: false, sites: 'List.fsi/.fss (20)' } ] },
 ]
@@ -171,9 +171,9 @@ BOUNDS: touch only the files and declarations the brief gives your piece ("Files
 SPECIFICATION (rule 5, S1 form): every passage the brief lists for you: a labelled callout that prints in every build at the passage, original text kept, and the Appendix I entry with reason, original sentences quoted with path and line in Specification-1.0-frozen/, and route C; copy the shape of a neighbouring entry.
 DO NOT run ant testFast or ant testSystem or the distance measurement (a runner does, once, after you); do not wait more than four minutes between tool calls (a build is 40 s; poll anything longer).
 RETURN (schema): the commit, the tests with their record files, the ledger delta (close/open/notes with full row text; do NOT edit the ledger), what you left with a row, ${chain.id === 'N' ? 'the FACTS.md correction the drop implies, ' : ''}and your report section in Markdown: each repair as built with the way not taken${sub.crashes ? '; each crash: its cause, the minimal program, repaired or not and why' : ''}.
-${sub.id === 'W' ? 'W-SPECIFIC: before building the row 544 check, confirm String\'s four symbolic families have their meets (FortressLibrary.fss:4231, :4250, :4264, :4274) and that the check reads declared domains (Answer 9) and accepts covering declarations (Comprises at the level of values); for row 534 the restriction is on a WRITTEN Any only; for row 588 the upper end of the interval, never Bottom, F-bounded parameters untouched; the lone-parameter pin test passes before and after. After the build, load each of the twelve library components once by a one-line program importing it.' : ''}
-${sub.id === 'C-b' ? 'C-b-SPECIFIC: the varargs body type is the team\'s ImmutableArray[\\T, ZZ32\\] (Types.java:47-49, makeVarargsParamType); applicability per functions.tex "Function Applications"; row 605: find where the checker binds an object\'s names for its body before writing; row 593: measure the location first (Functionals.scala:296-402), the fix must take the narrowest candidate and keep "Conversions". Owed tests: five and six varargs arguments; a varargs parameter used as a sequence; the Link test for 593.' : ''}
-${sub.id === 'C-a' ? 'C-a-SPECIFIC: row 563 reuses ownStaticParamsApart (OverloadingChecker.scala:181-202); row 574 changes the message only, never a rule; row 597 either refuses the object expression with a message or returns a note saying what blocks it (the owed compile_err_contains test only when the error exists); note on row 561.' : ''}
+${sub.id === 'W' ? 'W-SPECIFIC: before building the R-544 check, confirm String\'s four symbolic families have their meets (FortressLibrary.fss:4231, :4250, :4264, :4274) and that the check reads declared domains (Answer 9) and accepts covering declarations (Comprises at the level of values); for R-534 the restriction is on a WRITTEN Any only; for R-588 the upper end of the interval, never Bottom, F-bounded parameters untouched; the lone-parameter pin test passes before and after. After the build, load each of the twelve library components once by a one-line program importing it.' : ''}
+${sub.id === 'C-b' ? 'C-b-SPECIFIC: the varargs body type is the team\'s ImmutableArray[\\T, ZZ32\\] (Types.java:47-49, makeVarargsParamType); applicability per functions.tex "Function Applications"; R-605: find where the checker binds an object\'s names for its body before writing; R-593: measure the location first (Functionals.scala:296-402), the fix must take the narrowest candidate and keep "Conversions". Owed tests: five and six varargs arguments; a varargs parameter used as a sequence; the Link test for 593.' : ''}
+${sub.id === 'C-a' ? 'C-a-SPECIFIC: R-563 reuses ownStaticParamsApart (OverloadingChecker.scala:181-202); R-574 changes the message only, never a rule; R-597 either refuses the object expression with a message or returns a note saying what blocks it (the owed compile_err_contains test only when the error exists); note on R-561.' : ''}
 ${sub.id === 'C-c' ? 'C-c-SPECIFIC: for each of the four crashes write a minimal program that crashes the checker the same way (fortress compile, 5 s); trace the cause to the lines; repair ONLY where the trace finds a few lines and the text says what the checker should report; otherwise the row with the trace and an XXX test keyed on the crash output where a small program shows it.' : ''}
 ${chain.id === 'G' || chain.id === 'N' ? 'LIBRARY-SPECIFIC: each repair the way the library writes the same thing elsewhere (read the precedents the brief lists first); every device states a meet the exclusion rule reads; Nothing[\\T\\] parametric; a repair that would change a value walk prints is NOT made (row instead); the owed "today\'s value" test calls each repaired declaration under walk and passes before and after (keep both records). You cannot measure the checker per site here; the chain\'s distance run will, and a fixup pass follows if sites in your scope survive — so name, per site, the error message you expect to vanish.' : ''}
 `
@@ -194,7 +194,7 @@ const gatePrompt = (chain, commit, what) => `
 Gate runner for chain ${chain.id} at ${ROOT}/${chain.id} (built at ${commit}; do NOT run ant compileAll). Source explorations/experiment/env.sh (clears /tmp/fortress*rats), check df. Take flock ${ROOT}/suite.lock around each suite. Run in the background and poll at most every 4 minutes: ${what.join(', ')}. Collect TEST-RESULTS/*.txt counts: ${what.includes('testSystem') ? 'the SUM of the four shards\' tests and failures; ' : ''}${what.includes('testFast') ? 'the four tracks\' tests and failures; ' : ''}${what.includes('distance') ? 'distance: run.sh to ' + ROOT + '/records/' + chain.id + '/distance/run.out with scratch there, then errors.py to sites.tsv and compare.sh against the base table; ' : ''}write a summary.txt in the records directory. Return green (zero failures) and the counts and table paths.`
 
 const readPrompt = (chain, commit, scope) => `
-Measurement reader for ${chain.id}. Inputs: the base per-site list ${args.baseSites}; this chain's ${ROOT}/records/${chain.id}/distance/sites.tsv; git diff <base>..${commit} -- Library ProjectFortress/LibraryBuiltin in ${ROOT}/${chain.id}. Map every base site's line through the diff's hunks to its new line and to the DECLARATION it is in (the class table's fixed line ranges misfile after an insertion, ledger row 577: never read the #class rows, derive the class from the declaration and message). Produce: cleared sites (in the base, not now); surviving sites IN SCOPE (${scope}); sites that appeared (unmasked behind a repaired crash or caused — say which, from the crash rows); a class table by this reading; the crash rows that went. Return the table as Markdown too.`
+Measurement reader for ${chain.id}. Inputs: the base per-site list ${args.baseSites}; this chain's ${ROOT}/records/${chain.id}/distance/sites.tsv; git diff <base>..${commit} -- Library ProjectFortress/LibraryBuiltin in ${ROOT}/${chain.id}. Map every base site's line through the diff's hunks to its new line and to the DECLARATION it is in (the class table's fixed line ranges misfile after an insertion, ledger R-577: never read the #class rows, derive the class from the declaration and message). Produce: cleared sites (in the base, not now); surviving sites IN SCOPE (${scope}); sites that appeared (unmasked behind a repaired crash or caused — say which, from the crash rows); a class table by this reading; the crash rows that went. Return the table as Markdown too.`
 
 // ---------- Phase: Base ----------
 phase('Base')
@@ -258,7 +258,7 @@ if (red.length || chains.length < 4) throw new Error('chains not green: ' + red.
 phase('Integrate')
 const deltas = chains.flatMap(c => c.done.map(d => ({ sub: d.sub.id, delta: d.impl.ledgerDelta, left: d.impl.leftWithRow, facts: d.impl.factsCorrection })))
 const integ = await run(`
-Integrator. Seed ${ROOT}/int from ${BASE} on branch batch10/int at main's tip (git fetch first; if main moved past ${base.baseCommit}, say so and rebase each chain branch on it before picking). Cherry-pick, in this order, every commit of batch10/W, batch10/C, batch10/G, batch10/N (git log <base>..batch10/X). Resolve conflicts only in Library/FortressLibrary.fss|.fsi (G's and N's adjacent hunks) and Specification/appendices/changes.tex (W's and C's entries) by the ownership map in ${BRIEF} section 3: keep every hunk of both sides, drop none. Then one landing commit: (a) the ledger: apply these deltas ${JSON.stringify(deltas)} — close rows with status FIXED and the test that closes them, number new rows from ${args.nextRow} in the order W, C, G, N, add the notes (rows 425, 561, 577, 488 if G says so, 560's first part per N); (b) the FACTS.md correction N returns; (c) nothing else yet (report and gate summary come after the gate). Build ONCE: ant compileAll, git checkout -- default_repository/caches/global.map, the five library components in order. Do not run any suite. Return the integration tip, the conflicts you resolved (file, declaration, how), and the row numbers assigned.`,
+Integrator. Seed ${ROOT}/int from ${BASE} on branch batch10/int at main's tip (git fetch first; if main moved past ${base.baseCommit}, say so and rebase each chain branch on it before picking). Cherry-pick, in this order, every commit of batch10/W, batch10/C, batch10/G, batch10/N (git log <base>..batch10/X). Resolve conflicts only in Library/FortressLibrary.fss|.fsi (G's and N's adjacent hunks) and Specification/appendices/changes.tex (W's and C's entries) by the ownership map in ${BRIEF} section 3: keep every hunk of both sides, drop none. Then one landing commit: (a) the ledger: apply these deltas ${JSON.stringify(deltas)} — close rows with status FIXED and the test that closes them, number new rows from ${args.nextRow} in the order W, C, G, N, add the notes (R-425, R-561, R-577, R-488 if G says so, 560's first part per N); (b) the FACTS.md correction N returns; (c) nothing else yet (report and gate summary come after the gate). Build ONCE: ant compileAll, git checkout -- default_repository/caches/global.map, the five library components in order. Do not run any suite. Return the integration tip, the conflicts you resolved (file, declaration, how), and the row numbers assigned.`,
   { label: 'integrate', model: MODEL.opus, effort: 'high', schema: { type: 'object', required: ['tip'], properties: { tip: { type: 'string' }, conflicts: { type: 'array' }, rows: { type: 'object' } } } })
 
 // ---------- Phase: Merged gate ----------
@@ -274,7 +274,7 @@ Attribute every cleared site to its piece (W cannot move the number); separate "
 // ---------- Phase: Land ----------
 phase('Land')
 const report = await run(`
-Report writer. In ${ROOT}/int write explorations/compile-ladder/climb-batch-10/REPORT.md and gate/summary.txt (counts of both suites with the shard sum, checker count, distance total and the class table BY DECLARATION, from ${JSON.stringify(mgate)} and this reading ${JSON.stringify(mread.tableMd)}); the report has one section per piece from these sections ${JSON.stringify(chains.map(c => c.done.map(d => d.impl.reportMd)))}, each piece's own distance reading, the sites left with rows, W's sets now refused and row 588's instance as built, C's crash rows with causes and what each repair unmasked, N's drop result and any walk value changed with before/after, and the revised specification passages. Commit tables and summary only — no run.out, no logs (rule 4). Amend the landing commit or add one; return the tip.`,
+Report writer. In ${ROOT}/int write explorations/compile-ladder/climb-batch-10/REPORT.md and gate/summary.txt (counts of both suites with the shard sum, checker count, distance total and the class table BY DECLARATION, from ${JSON.stringify(mgate)} and this reading ${JSON.stringify(mread.tableMd)}); the report has one section per piece from these sections ${JSON.stringify(chains.map(c => c.done.map(d => d.impl.reportMd)))}, each piece's own distance reading, the sites left with rows, W's sets now refused and R-588's instance as built, C's crash rows with causes and what each repair unmasked, N's drop result and any walk value changed with before/after, and the revised specification passages. Commit tables and summary only — no run.out, no logs (rule 4). Amend the landing commit or add one; return the tip.`,
   { label: 'report', model: MODEL.opus, effort: 'medium', schema: { type: 'object', required: ['tip'], properties: { tip: { type: 'string' } } } })
 const fin = await run(`
 Final check in ${ROOT}/int at ${report.tip}: git show --stat of the landing commit(s) names only the ledger, FACTS.md, the batch report folder (REPORT.md, gate/summary.txt, small tables); git status clean; default_repository/caches/global.map present; git log origin/main..batch10/int lists only this batch's commits; both suites green per ${JSON.stringify({ tf: mgate.testFast, ts: mgate.testSystem })}. ${args.land ? 'If all hold: in ' + BASE + ' git merge --ff-only batch10/int into main and git push origin main; if main moved, stop and report.' : 'Do not push; report ready-to-land.'}`,
@@ -287,7 +287,7 @@ return { tip: report.tip, landed: !!args.land && fin?.ok, chains: chains.map(c =
 | Agent | Count | Tier, effort | Reads | Output |
 |---|---|---|---|---|
 | Base | 1 | Sonnet, low | nothing but the build state | built base, four seeded worktrees, base TSV located |
-| Implementer W | 1 | Fable, high | brief piece W + sections 1, 3, 4; `OverloadedFunction.java`, `BuildEnvironments.java`, `EvaluatorBase.java`; `OverloadingChecker.scala:484-592`; `Formula.solveToBounds`; `overloading.tex`, `inference.tex`, `reductions.tex`, two `changes.tex` entries; rows 544, 534, 588, 425 | commit on `batch10/W`: 3 promoted + 2 owed tests, the two load checks, the interval change, 3 spec passages; ledger delta; report section |
+| Implementer W | 1 | Fable, high | brief piece W + sections 1, 3, 4; `OverloadedFunction.java`, `BuildEnvironments.java`, `EvaluatorBase.java`; `OverloadingChecker.scala:484-592`; `Formula.solveToBounds`; `overloading.tex`, `inference.tex`, `reductions.tex`, two `changes.tex` entries; R-544, R-534, R-588, R-425 | commit on `batch10/W`: 3 promoted + 2 owed tests, the two load checks, the interval change, 3 spec passages; ledger delta; report section |
 | Implementers C-b, C-a | 2 | Fable, high | piece C; `Functionals.scala`, `Types.java`, `NodeUtil.java`, the field-binding site; `AbstractMethodChecker.scala`, `OverloadingChecker.scala` (message, `ownStaticParamsApart`, `withoutSelf`), `TypeHierarchyChecker.scala`; `functions.tex`, `traits.tex`, `objects.tex`, `inference.tex` | commits on `batch10/C`: promoted tests (604, 605, 593 + Link; 563), owed tests (five/six varargs, sequence body, 574 message, 597 when the error exists), fixes, `functions.tex` callout + new entry, `:1257` Effect; deltas; reports |
 | Implementer C-c | 1 | Opus, high | piece C's four crashes; `FortressLibrary.fss:1285-1289`, `:2474-2588`, `:2847-2960`, `Stream`; the checker files the traces name | commit: four minimal programs (XXX where a small program shows it), repairs where few lines, four row texts, report |
 | Implementers G-b, G-a | 2 | Opus, high | piece G; its sections of `FortressLibrary.fss/.fsi`; the precedents the brief lists; base per-site messages for its sites | commits on `batch10/G`: repairs, one owed walk test (today's values), delta (rows for sites left), report with the way not taken |
@@ -324,9 +324,9 @@ shape.
   mechanical, high yield.
 - *A semantic reviewer on W, C-a and C-b only* (Opus). These three edits
   restate a rule that every test and every library type passes through:
-  W's row 544 check could refuse a covered pair or a `String` family; row 534
-  could catch an implicit `Any`; row 588 could touch an F-bounded parameter;
-  row 604's applicability could lose the "as many plain types" rule. A
+  W's R-544 check could refuse a covered pair or a `String` family; R-534
+  could catch an implicit `Any`; R-588 could touch an F-bounded parameter;
+  R-604's applicability could lose the "as many plain types" rule. A
   plausible-but-wrong version of any of these passes its own tests and fails
   only in the suite, where the diagnosis costs a Fable context. One reviewer
   with the passages in hand is the right price; a three-vote adversarial
@@ -344,7 +344,7 @@ shape.
   repair is seen to clear its site. One pass (20 min + an Opus fixup +
   4 min + 20 min) is bounded; a second is not worth its 45 minutes of the
   critical path — surviving sites then become rows, which the brief allows.
-- *Reading the measurement by declaration, not by the class table.* Row 577
+- *Reading the measurement by declaration, not by the class table.* R-577
   says the class table misfiles after an insertion; N's lowest edit is above
   every G declaration. Reading by declaration is the only honest reading.
 
@@ -358,7 +358,7 @@ shape.
   this tree): the S1 shape check and the neighbouring-entry comparison are
   enough for text whose reader is the director.
 - No judge panel of alternative designs: the brief has already decided every
-  design; the two open locations (rows 593 and 605) are found by reading
+  design; the two open locations (R-593 and R-605) are found by reading
   first, which one strong agent does better than three guessing.
 - No per-sub-piece suite run inside a chain: a red at the chain's end is
   bisected by sub-piece commit by the fixup agent, and the saving is 15 to
@@ -433,7 +433,7 @@ Decide:
    go red on it until the one library is the compiler's (the compiled tests
    use the prelude). The design treats the base per-site error plus the owed
    "today's value" walk test as rule 1's failing test for G's and N's 117
-   sites, and a promoted `XXX` test as it for rows 590 and 602. Confirm or
+   sites, and a promoted `XXX` test as it for R-590 and R-602. Confirm or
    rule otherwise; if rule 1 is read strictly, G and N cannot start.
 2. **Land automatically or stop at `batch10/int`** (`args.land`). The
    protocol has the director decide what reaches `main`; the default here is
@@ -472,7 +472,7 @@ Measure:
 12. **Whether `String`'s four families pass W's check by reading** before W
     is built: the meets exist (`FortressLibrary.fss:4231`, `:4250`, `:4264`,
     `:4274`), but the check must see `(self, b:String)` as covering
-    `(Any, String) ∩ (String, Any)`; if not, row 585 blocks W and must be
+    `(Any, String) ∩ (String, Any)`; if not, R-585 blocks W and must be
     decided first.
 13. **The harness's concurrency cap on this box** (two, per `machine.md`;
     the skill's formula gives the same) and whether a detached background

@@ -44,7 +44,7 @@ These are two small hand-written Java classes. Each holds the elements of one of
   - In 2-D, `val[(i - lower_x) * dim_y + (j - lower_y)]`, which is row-major.
   - A put is the same address with a store.
 - Bounds. The class checks nothing itself. The only check is the JVM's own array bounds check.
-  - A 2-D column index past the end of its row lands in the next row. [measured: in a 2×3 vector filled with `10 i + j`, `m[0,4]` returns `11`, the element at row 1, column 1. `m[4]` also returns `11`.]
+  - A 2-D column index past the end of its row lands in the next row. [measured: in a 2×3 vector filled with `10 i + j`, `m[0,4]` returns `11`, the element at R-1, column 1. `m[4]` also returns `11`.]
   - An index past the whole array throws a Java `ArrayIndexOutOfBoundsException`, not a Fortress exception, and the program ends. [measured: `v[3]` on a 3-element vector gives "Index 3 out of bounds for length 3" and exit 1.] FACTS.md:38 records the same fact about the bounds check. [cited]
 - Size queries (`:58-60`). `dim()` is `val.length`, the total element count. `rows()` is `dim_x`. `cols()` is `dim_y`, so it is 0 in 1-D. [read. Measured values are in section 2.]
 - Rendering. [read]
@@ -222,7 +222,7 @@ How the vectors differ [read]:
 
 What does not exist on the compiled path:
 
-- There is no vector of `RR64`, `ZZ64` or any other element type, and no generic array. `Array`, `Vector`, `Matrix` and `array[\T\]` are undefined there. [cited: ledger rows 72 and 305, `explorations/fortress-gap-ledger.md`]
+- There is no vector of `RR64`, `ZZ64` or any other element type, and no generic array. `Array`, `Vector`, `Matrix` and `array[\T\]` are undefined there. [cited: ledger R-72 and R-305, `explorations/fortress-gap-ledger.md`]
 - The interpreter's library works differently. [read]
   - Its arrays are generic Fortress types that carry sizes, such as `Array1[\T, nat b0, nat s0\]` (`Library/FortressLibrary.fss:2099`) and `__DefaultVector[\T, nat s0\]` (`:2210`).
   - They sit over one generic native store, `PrimitiveArray[\T, nat s0\]`. Its `get` and `put` are interpreter natives (`LibraryBuiltin/NativeArray.fss:18-26`).

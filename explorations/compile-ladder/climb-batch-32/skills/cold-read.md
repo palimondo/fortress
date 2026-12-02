@@ -39,33 +39,33 @@ Fix: restate. "When a declaration already fits, a conversion does not change whi
 
 **F2.** `compiler.md:112`. "A block at a declared return type that ends in a numeral after a local declaration, or in a tuple with a numeral element, dies at run time ... Bind the numeral to a typed variable first, and end the block with the variable."
 Kind: reads two ways. "after a local declaration" may or may not hold for the tuple case. The fix "end the block with the variable" does not fit a tuple: a worker does not know whether to bind the element or the whole tuple. Confidence: medium.
-Fix: restate. "The body block of a function with a declared return type dies at run time, with `NoClassDefFoundError: fortress/CompilerBuiltin$v`, in two cases: it ends in a numeral after a local declaration, or it ends in a tuple with a numeral element (ledger rows 1014, 1030). Bind each such numeral to a typed variable first, and write the variable in its place."
+Fix: restate. "The body block of a function with a declared return type dies at run time, with `NoClassDefFoundError: fortress/CompilerBuiltin$v`, in two cases: it ends in a numeral after a local declaration, or it ends in a tuple with a numeral element (ledger R-1014, R-1030). Bind each such numeral to a typed variable first, and write the variable in its place."
 
 **F3.** `compiler.md:116`. "A reference to a generic function with one declaration, as `count` in `useOne(count)` ... Write the static argument there, as `p(count[\ZZ32\])`."
 Kind: undefined term, and a gotcha left out. The example changes from `useOne` to `p` without a declaration of either. The passage says nothing of a generic function with several declarations, so a worker who passes an overloaded one does not know what happens. Confidence: medium.
 Fix: restate with one example, as "`p(count)` for `p(x: Any)`" and "`p(count[\ZZ32\])`", and add one sentence on a function with several declarations.
 
-**F4.** `compiler.md:117`. "An assignment to a top-level `var`, made while a later top-level variable is initialised, is not seen by a read before that variable's first use (ledger row 1011). Read the initialised variable before the state that its initialiser writes."
+**F4.** `compiler.md:117`. "An assignment to a top-level `var`, made while a later top-level variable is initialised, is not seen by a read before that variable's first use (ledger R-1011). Read the initialised variable before the state that its initialiser writes."
 Kind: reads two ways. "that variable" can be the `var` or the later variable. The passage rests on a fact that it does not state: when a top-level variable's initialiser runs on the compiled path. A worker cannot tell which read is wrong or in what order to write the program. Confidence: high.
-Fix: restate, if this reading is the right one. "On the compiled path, the initialiser of a top-level variable runs at the variable's first use, not in the order of the declarations. So where the initialiser of `b` assigns to a top-level `var a`, a read of `a` before the first use of `b` gives the old value (ledger row 1011). Use `b` before you read `a`."
+Fix: restate, if this reading is the right one. "On the compiled path, the initialiser of a top-level variable runs at the variable's first use, not in the order of the declarations. So where the initialiser of `b` assigns to a top-level `var a`, a read of `a` before the first use of `b` gives the old value (ledger R-1011). Use `b` before you read `a`."
 
 ### `references/gate.md`
 
-**F5.** `gate.md:40`. "In `ant testSystem`, `tests/XXXAtomicNestedReadsKeptWalk` can print `PASS` and fail with 'Missing expected failure': its expected failure depends on a race (ledger row 1004)."
+**F5.** `gate.md:40`. "In `ant testSystem`, `tests/XXXAtomicNestedReadsKeptWalk` can print `PASS` and fail with 'Missing expected failure': its expected failure depends on a race (ledger R-1004)."
 Kind: a gotcha left out. The sentence before it says that all three suites must have zero failures, and step 5 makes a suite with failures red. The passage does not say what the worker does: call the gate red, run the test again, or run the suite again. One worker reports a red gate for a known race. Another ignores a real failure. Confidence: high.
 Fix: restate. Add the action in one sentence, for example whether the worker runs the test again alone through `harness-one.sh` and how the summary then counts it.
 
 ### `references/interpreter.md`
 
-**F6.** `interpreter.md:16`. "Each application then infers its static arguments, where the rules give a static error (ledger row 1021)."
+**F6.** `interpreter.md:16`. "Each application then infers its static arguments, where the rules give a static error (ledger R-1021)."
 Kind: reads two ways, and a claim that the worker cannot check. "where" can mean "although" or "in the places where". No rule of `revival-changes.md` speaks of a generic function as a value, so the worker would search for "the rules". Confidence: high.
-Fix: restate. "Walk then infers the static arguments at each application. The checker refuses such a program, so do not rely on this in a program for both paths (ledger row 1021)."
+Fix: restate. "Walk then infers the static arguments at each application. The checker refuses such a program, so do not rely on this in a program for both paths (ledger R-1021)."
 
 **F7.** `interpreter.md:16`. "Departures:"
 Kind: reads two ways. The list departs from something unnamed: the rules, or the behaviour that the paragraph just gave. Confidence: low.
 Fix: restate. "Walk departs from this in three cases:".
 
-**F8.** `interpreter.md:18`. "An immutable top-level variable of arrow type keeps the generic value (ledger row 1019)."
+**F8.** `interpreter.md:18`. "An immutable top-level variable of arrow type keeps the generic value (ledger R-1019)."
 Kind: a gotcha left out. It gives no consequence and no way round, unlike the two bullets below it. Confidence: medium.
 Fix: restate. Add what then goes wrong and what to write, for example "Write the static argument, as `g: ... = half[\3\]`."
 
@@ -75,11 +75,11 @@ Fix: restate. Give the declaration, as "for `appT[\T\](f: T -> T, v: T)`, `appT(
 
 **F10.** `interpreter.md:20`. "A function declared in a block with static parameters of its own stops where it is declared: 'Missing type T'."
 Kind: reads two ways. "with static parameters of its own" can attach to the block or to the function. It also stands under the departures of a function passed as a value, so the worker cannot tell whether every generic local function stops, or only one that is passed. Confidence: medium.
-Fix: restate. "A generic function declared inside a block stops at its declaration, whether it is passed or not: 'Missing type T' (ledger row 1020). Declare it at the top level."
+Fix: restate. "A generic function declared inside a block stops at its declaration, whether it is passed or not: 'Missing type T' (ledger R-1020). Declare it at the top level."
 
-**F11.** `interpreter.md:28`. "A numeral beside a value whose static type is `Any` ... So `a = 0` is `true` for `a: Any` that holds a zero `NN32` (ledger row 1016). To compare as the rules do, bind the numeral first, as `z = 0`, then write `a = z`."
+**F11.** `interpreter.md:28`. "A numeral beside a value whose static type is `Any` ... So `a = 0` is `true` for `a: Any` that holds a zero `NN32` (ledger R-1016). To compare as the rules do, bind the numeral first, as `z = 0`, then write `a = z`."
 Kind: undefined term, and a claim that the worker cannot check. The same part says that walk has no static types, so "static type" needs "declared type". The passage does not give the rules' answer for `a = 0`. The lead of the list asks for an `XXX` test that asserts it, and the worker cannot derive it: dispatch is on run-time types, and the part does not say whether a `ZZ32` and an `NN32` compare by a declared `=`. Confidence: medium.
-Fix: restate. "A numeral in a call beside a variable declared `Any` converts by the value's run-time type, not to its default. So `a = 0` is `true` for `a: Any` that holds a zero `NN32`; the rules' answer is ... (ledger row 1016)."
+Fix: restate. "A numeral in a call beside a variable declared `Any` converts by the value's run-time type, not to its default. So `a = 0` is `true` for `a: Any` that holds a zero `NN32`; the rules' answer is ... (ledger R-1016)."
 
 **F12.** `interpreter.md:49`. "It keeps each choice of a declaration in a dispatch cache, except a choice that asked a program's own type for its numeral coercion: that coercion's `where` clause can take one numeral and refuse another. The cache's key (`Numerals.Keys`) tells a numeral from a value of its default type and from a negative constant. So if walk is wrong on one of these nodes, fix the evaluator, not the desugarer."
 Kind: detail that changes no action, and a broken sequence. The two new sentences state no action. They stand between the premise and its "So", and the "So" no longer follows from the sentence before it. Confidence: medium.
@@ -93,9 +93,9 @@ Fix: restate. "The element type is written before the generators, as in `SUM[\ZZ
 
 ### `references/revival-changes.md`
 
-**F14.** `revival-changes.md:68`. "in an object whose `T` stayed open, `pick((1, 2))` runs `pick(x: Any)` beside `pick(x: (T,T))` (row 663)."
+**F14.** `revival-changes.md:68`. "in an object whose `T` stayed open, `pick((1, 2))` runs `pick(x: Any)` beside `pick(x: (T,T))` (R-663)."
 Kind: undefined term. The sentence does not say that `pick` is a method of that object, or that `T` is the object's static parameter. Confidence: low.
-Fix: restate. "in a generic object `BoxU[\T\]` whose `T` stayed open, a call `pick((1, 2))` of its methods `pick(x: Any)` and `pick(x: (T,T))` runs the first (row 663)."
+Fix: restate. "in a generic object `BoxU[\T\]` whose `T` stayed open, a call `pick((1, 2))` of its methods `pick(x: Any)` and `pick(x: (T,T))` runs the first (R-663)."
 
 **F15.** `revival-changes.md:101`. "If one of them takes the call's numerals at their default, it runs instead"
 Kind: a gotcha left out. It does not say what happens where two of the tied declarations take the numerals at their default. Confidence: low.
@@ -105,13 +105,13 @@ Fix: restate. "If exactly one of them takes the call's numerals at their default
 Kind: lint hit (status, "at its default"), and reads two ways. The words are the numeral's default type, not a decision's status, so deletion would remove the rule. The sentence itself is the problem: "at its default" can attach to "fits" or to "leaves", "one" and "the first's" have far antecedents, and "own" in the heading contrasts with nothing. I could state the limit only from the examples. Confidence: high.
 Fix: restate, which also clears the hit. "**A numeral can run a more specific declaration than the one that fits its default type (P-46).** On both paths, a call with a numeral runs the declaration that takes the numeral as its default type, unless the numeral's coercion reaches another declaration and each declared parameter type of that one is a strict subtype of the first one's. Then the other runs."
 
-**F17.** `revival-changes.md:105`. "under walk, a numeral beside a value typed `Any` converts by the value's run-time type, not to its default (row 1016)"
+**F17.** `revival-changes.md:105`. "under walk, a numeral beside a value typed `Any` converts by the value's run-time type, not to its default (R-1016)"
 Kind: undefined term. Everywhere else in the part, "beside" joins two declarations. Here it joins two arguments of one call, and the part gives no example. Walk has no static types (line 132), so "typed `Any`" needs "declared `Any`". Confidence: medium.
-Fix: restate. "under walk, a numeral in a call whose other argument is a variable declared `Any` converts by that value's run-time type, as `a = 0` for `a: Any` (row 1016);".
+Fix: restate. "under walk, a numeral in a call whose other argument is a variable declared `Any` converts by that value's run-time type, as `a = 0` for `a: Any` (R-1016);".
 
-**F18.** `revival-changes.md:106`. "on both paths, `g(5)` runs `g[\T\](x: T)` beside `g(x: NN32)` (row 1017)."
+**F18.** `revival-changes.md:106`. "on both paths, `g(5)` runs `g[\T\](x: T)` beside `g(x: NN32)` (R-1017)."
 Kind: a claim that the worker cannot check. The passage does not say which declaration the rule gives. A worker cannot tell whether `NN32` is a strict subtype of an unbounded `T`, so it cannot write the `XXX` test's assertion. Confidence: medium.
-Fix: restate. "on both paths, `g(5)` runs `g[\T\](x: T)` beside `g(x: NN32)`, where the rule gives `g(x: NN32)` (row 1017)."
+Fix: restate. "on both paths, `g(5)` runs `g[\T\](x: T)` beside `g(x: NN32)`, where the rule gives `g(x: NN32)` (R-1017)."
 
 **F19.** `revival-changes.md:120`. "the body's type only where no expected type serves"
 Kind: reads two ways. "serves" can mean that no expected type exists, or that one exists and does not fit the bound. Confidence: medium.
@@ -125,13 +125,13 @@ Fix: restate. "A reduction whose bound does not name its parameter takes its bou
 Kind: a gotcha left out. Two sentences earlier, the checker takes the expected type, and "Static parameters" (line 74) says that the checker gives an argument the enclosing call's context. A worker would expect `f(SUM[j <- 0#n] g(j))` for `f(x: RR64)` to sum in `RR64` on the compiled path. The sentence contradicts that without saying so. Confidence: medium.
 Fix: restate. "A parameter's type is no expected type for a reduction: as a call's argument, a reduction sums in its body's type on both paths."
 
-**F22.** `revival-changes.md:122`. "Write both arguments of `BIG MIN_MAX`: the checker infers only a single static parameter (row 1007)."
+**F22.** `revival-changes.md:122`. "Write both arguments of `BIG MIN_MAX`: the checker infers only a single static parameter (R-1007)."
 Kind: undefined term. `BIG MIN_MAX` is first used here, with no word on what it is or what its two static arguments are, and no example of the written form. Confidence: low.
 Fix: restate. Add the form, as "`BIG MIN_MAX[\ZZ32, ...\][j <- 0#n] f(j)`", with the second argument named.
 
 ### `references/tests-writing.md`
 
-**F23.** `tests-writing.md:34`. "A superscript can follow a dotted access: `p.wq^T` is `(p.wq)^T`. ... `f(x)^T` is a static error, and `x[5]^2` fails on both paths (ledger rows 1 and 1005)."
+**F23.** `tests-writing.md:34`. "A superscript can follow a dotted access: `p.wq^T` is `(p.wq)^T`. ... `f(x)^T` is a static error, and `x[5]^2` fails on both paths (ledger R-1 and R-1005)."
 Kind: undefined term. "superscript" is not defined for a reader who knows no Fortress. "fails" does not say how: a refusal or a wrong value. Confidence: low.
 Fix: restate. "A superscript is `^` and what follows it, as the exponent in `x^2` or the transpose `^T`. ..." and name the failure of `x[5]^2`.
 

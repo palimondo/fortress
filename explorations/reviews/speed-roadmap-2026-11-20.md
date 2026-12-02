@@ -26,7 +26,7 @@ Speeds are against the Java baseline: 0.1 ms a step, batch 1, one thread, `doubl
 4. Decision B: where unboxed arithmetic happens.
 5. The transaction checks, after PLAN's explanation for him.
 6. The grains: Q523, Q500.
-7. The parallelism analyzer's repair: row 987, Q501.
+7. The parallelism analyzer's repair: R-987, Q501.
 8. New: Java kernels for the product, dot product and array `exp`.
 9. New: walk loads each kernel itself, or P-169's bend for the run time's own operations extends to them.
 10. New: FMA, one rounding for a multiply and an add, if it pays.
@@ -76,7 +76,7 @@ Paths are under `explorations/` unless they start with `Library/`, `ProjectFortr
 
 **Phase 5's decisions that stage 1 stands on.**
 - **A, how an array made through the library's generic traits gets its unboxed store. Consequential: it bends his lean (Q320).** Q320 is needed before microGPT compiles. Ways (AW §3): A1, the library's `typecase` on the element type with `cast`, checked and run on both paths on a probe's own trait, not the library's arrays (F-159), one cast for each array made; A2, a plain factory beside the generic one, which walk refuses; A3, a factory name per type, a model line each; A4, the class loader stamps a `double[]` class, the team's direction (`Unbox.java`, the loader's stub), unbuilt (F-18); A5, a type outside the specification. P-84 fixes `double[]`, P-85 leaves the way open, and Q320 holds his lean to A4. Proposal (this roadmap's): A1 now, A4 kept for stage 6, where Valhalla changes the loader anyway.
-- **The store and transactions (Q509). Consequential: his open question.** Ways (PF, "Questions"): (a) outside, which repeats row 953 under `atomic`; (b) a slot API for doubles; (c) one check per bulk operation. P-169's reason leans to (b). Proposal: (b) for one element, (c) for a kernel call, so a kernel asks once.
+- **The store and transactions (Q509). Consequential: his open question.** Ways (PF, "Questions"): (a) outside, which repeats R-953 under `atomic`; (b) a slot API for doubles; (c) one check per bulk operation. P-169's reason leans to (b). Proposal: (b) for one element, (c) for a kernel call, so a kernel asks once.
 
 ## 4. Stage 1: unboxed and lean
 
@@ -84,7 +84,7 @@ Paths are under `explorations/` unless they start with `Library/`, `ProjectFortr
 
 **Builds.**
 - Code generator: unboxed arithmetic by static type, decision B: `double` local slots, `dadd`, the helpers' `(DD)D` signatures called directly (HC §6; AD §4(b)). An accumulator in a JVM local, not in a cell (TW, Way 2b).
-- Code generator: no transaction check on a local that no closure captures (TW, Way 2). It clears the 64 % of the probe's array loop (row 641).
+- Code generator: no transaction check on a local that no closure captures (TW, Way 2). It clears the 64 % of the probe's array loop (R-641).
 - Library: a grain for `mul` (Q523) and for strided ranges (PR §6.2).
 - Run time: measure the class-file read of each call site (F-385), and add a cache only if the measure shows a cost, by his word of 2026-11-18: "If it's not measured as a performance critical thing, it doesn't matter." Measure F-264's casts and the instance rule (PLAN phase 6).
 - Specification, checker and model: no change.
@@ -130,7 +130,7 @@ Paths are under `explorations/` unless they start with `Library/`, `ProjectFortr
 
 **For.** His words: "vectorized operation (SIMD multiplications)". It must bring the batch-1 step in `double` to 75 µs or below. JB §5 measured 75 µs with vectors in the products and the rest at Java's scalar speed, so the target follows if this stage's sum and row kernels bring the rest there.
 
-**What Fortress as designed reaches.** The language has no vector type. The specification lets a generator group a reduction "in any way it likes consistent with its natural order" (`Specification/advanced/parallelism-locality/defining-generators.tex:61-66`) and adapt its traversal to a commutative monoid (`:384-388`), and it calls a float's `+` approximately associative (`advanced-lib/algebraic-constraints.tex:586-590`; unbuilt, row 37). So lanes in a sum need no new rule (B Q4). The JVM can't be told this: it never reorders a float sum (C §2 S6; C §11, item 13). So:
+**What Fortress as designed reaches.** The language has no vector type. The specification lets a generator group a reduction "in any way it likes consistent with its natural order" (`Specification/advanced/parallelism-locality/defining-generators.tex:61-66`) and adapt its traversal to a commutative monoid (`:384-388`), and it calls a float's `+` approximately associative (`advanced-lib/algebraic-constraints.tex:586-590`; unbuilt, R-37). So lanes in a sum need no new rule (B Q4). The JVM can't be told this: it never reorders a float sum (C §2 S6; C §11, item 13). So:
 - Sums and products need Java kernels behind P-58 bindings.
 - Elementwise loops over one index can be vectorised by C2 itself, as Adam's loop was in Java, 8 lanes (JB §5), if stage 1 gives counted loops over primitive arrays. Measured at this stage.
 
@@ -192,7 +192,7 @@ Paths are under `explorations/` unless they start with `Library/`, `ProjectFortr
 
 **Builds.**
 - Library: the function of steps 2 to 4, in the library's own pattern (P-27).
-- Code generator: the analyzer's repair, if its forks are to come from a call's arguments. Today it judges a call by where its function is declared (row 987).
+- Code generator: the analyzer's repair, if its forks are to come from a call's arguments. Today it judges a call by where its function is declared (R-987).
 - Model, after his yes: lines 81, 82 and 88 (M:81-88).
 - Specification, checker and run time: no change. The fork/join pool and `FORTRESS_THREADS` exist.
 
@@ -202,10 +202,10 @@ Paths are under `explorations/` unless they start with `Library/`, `ProjectFortr
 
 **Decisions.**
 - **The shape and the diff. Consequential: model lines (P-87).** Ways: (a) only raise `bsz` (lines 81 and 82) and let the library fork inside each operation at a coarse grain. It changes two lines, but F-356 says it loses until the batch is large; estimate B of 64 or more. (b) Slices that each run the whole step, and a weighted sum. It changes line 88 too. The record has neither; P-29's bar is passed once microGPT runs compiled. Proposal: (b). The probe's rungs (e) and (f) measure both shapes first.
-- **The analyzer's repair (row 987, Q501). His, by the row.** Row 987 leaves to him whether the analyzer is repaired before the switch-over; PLAN puts the repair in the first batch after it (PLAN.md:132). Q501 asks whether rung P's three readings stand; its ways are (a) as landed, (b) a group that cancels its arms on a JVM error, (c) the repair before the switch-over. Proposal: (a) now, with the repair in the first batch after the switch-over, as PLAN has it. Stage 4 needs it only for forks by call arguments; written with `do … also do` arms, the slices fork without it.
+- **The analyzer's repair (R-987, Q501). His, by the row.** R-987 leaves to him whether the analyzer is repaired before the switch-over; PLAN puts the repair in the first batch after it (PLAN.md:132). Q501 asks whether rung P's three readings stand; its ways are (a) as landed, (b) a group that cancels its arms on a JVM error, (c) the repair before the switch-over. Proposal: (a) now, with the repair in the first batch after the switch-over, as PLAN has it. Stage 4 needs it only for forks by call arguments; written with `do … also do` arms, the slices fork without it.
 - **B and T.** B sets the result; T doesn't, under (b) with fixed slices. Proposal: B of 16 in `run`, T from `FORTRESS_THREADS`. The check stays at batch 4.
 
-**Size.** 3 or 4 rungs, 1 batch: the library function 1, the analyzer 1 (row 987), the model diff 1.
+**Size.** 3 or 4 rungs, 1 batch: the library function 1, the analyzer 1 (R-987), the model diff 1.
 
 **Risks.**
 - Forks inside a slice compete with the slices: `rows` splits 64 rows into 4 forks (FA:140-165; JB §6: 7.4 to 14 µs at 4 threads). Early sign: T of 4 below 3 times T of 1 at B of 16.
@@ -225,7 +225,7 @@ Paths are under `explorations/` unless they start with `Library/`, `ProjectFortr
 
 **What Fortress as designed reaches.** `RR32` is a value object (P-178), a sibling that `RR64` converts from (F-139). P-84 puts its arrays in `float[]`. A numeral rounds once into `RR32` where it stands (P-173, P-172). `SUM[\RR64\]` over `RR32` elements converts each one (B Q4, by reading), and the specification's `Extended[\F\]`, a type wide enough for sums, is future work (`Specification/appendices/future.tex:77-86`). So the width is plain Fortress; only the `float` kernels need Java behind P-58 bindings, as in stage 3.
 
-**Gaps.** No `float[]` store (B Q1). `RR32` has `SQRT` but no `exp` or `log` in the one library (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:41-121`, against `Library/FortressLibrary.fsi:373-374` for `RR64`); row 1092 holds this, filed on 2026-11-20 from B's "Defects".
+**Gaps.** No `float[]` store (B Q1). `RR32` has `SQRT` but no `exp` or `log` in the one library (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:41-121`, against `Library/FortressLibrary.fsi:373-374` for `RR64`); R-1092 holds this, filed on 2026-11-20 from B's "Defects".
 
 **Builds.**
 - Run time and library: `FortressRR32ArrayStore` and its four helpers, a trait, one line of `NamingCzar`'s table and walk's side, by the `RR64` pattern (B Q6).
@@ -241,7 +241,7 @@ Paths are under `explorations/` unless they start with `Library/`, `ProjectFortr
 **Waits on.** Stages 3 and 4; Q37 fork 4; the goldens.
 
 **Decisions.**
-- **The width. Consequential: model lines (P-87) and his open fork (Q37).** Ways (AW §6): 5a `RR64` as now; 5b `RR32` throughout; 5c the model generic in its width, every constant a call; 5d a type alias that names the width once, but row 18 and the 2012 restart, which comments aliases out (AW §6), weigh against it (P-26); 5e `RR32` storage with `RR64` sums. A sixth way, `RR64` in the model and `float` inside the kernels, changes no line, but it breaks the specification's rounding of each `RR64` operation (`Specification/basic/operators/opr-overview.tex:179`, `:212`): not proposed. His premise is that language models train at 32 bits at most (AW §6). PyTorch defaults to `float32` (AW §6). The library's own float is `RR64` (`asFloat`). Proposal: 5b in the model and the vocabulary, with no 5e inside a step.
+- **The width. Consequential: model lines (P-87) and his open fork (Q37).** Ways (AW §6): 5a `RR64` as now; 5b `RR32` throughout; 5c the model generic in its width, every constant a call; 5d a type alias that names the width once, but R-18 and the 2012 restart, which comments aliases out (AW §6), weigh against it (P-26); 5e `RR32` storage with `RR64` sums. A sixth way, `RR64` in the model and `float` inside the kernels, changes no line, but it breaks the specification's rounding of each `RR64` operation (`Specification/basic/operators/opr-overview.tex:179`, `:212`): not proposed. His premise is that language models train at 32 bits at most (AW §6). PyTorch defaults to `float32` (AW §6). The library's own float is `RR64` (`asFloat`). Proposal: 5b in the model and the vocabulary, with no 5e inside a step.
 - **5e, read two ways. Consequential either way.** (i) Kernels that sum `RR32` data in `double` and round once depart from the specification's rounding of each `RR32` `+` (`opr-overview.tex:212`). (ii) Library declarations, such as a dot product of two `RR32` vectors that answers `RR64` (AW §6), are seen by the model's types, under P-87: the `DOT` lines M:22, M:25-27, M:29 and M:56, and the sums at M:23 and M:47. The roadmap proposes neither: the only wide sum is the one across slices, in stage 4's own function.
 - **P-9 and the APL program. Consequential: it bends P-9.** P-9 has each line of the APL program expand into the line that C4 writes by hand. With C4 at `RR32` and the APL program at `RR64` under walk, they no longer match; P-10 says nothing of the width. Ways: (a) both programs move to `RR32`, in one diff; (b) P-9 bends, and the APL program stays at `RR64`. Proposal: (a), so that P-9 holds.
 - **A `double` copy of the parameters.** The recipe for 16-bit training keeps one (C §3 S5). At 32 bits, Adam's steps are of the order of the learning rate, 0.01 (M:18), far above `float`'s unit roundoff, 6e-8 (AW §6), so few of them round away (estimate). Proposal: none, unless M4 shows drift.
@@ -322,8 +322,8 @@ PLAN numbers its items per section; the file line follows in parentheses.
 - Item 5 (:128), the timing against the baseline, Q524, then compiled parallelism: M1 and stage 4. It would change: the targets become the ladder's rungs, and the parallelism becomes slices of documents.
 - Item 6 (:129), the first compiled timing's profile: M5. Item 7 (:130), the class-file read: stage 1.
 - Item 8 (:131), the library's splits and Q523: stage 1. It would change: for unboxed stores the kernel replaces the split, so the product's grain matters for other element types only.
-- Item 9 (:132), parallel reductions, Q500, rows 982 and 987, Q501: stage 1 for the grain, stage 4 for the analyzer.
-- Item 10 (:133), the answers needed: it would add Q500, Q501, row 987, Q509, Q523, Q524 and the new asks of section 1.
+- Item 9 (:132), parallel reductions, Q500, R-982 and R-987, Q501: stage 1 for the grain, stage 4 for the analyzer.
+- Item 10 (:133), the answers needed: it would add Q500, Q501, R-987, Q509, Q523, Q524 and the new asks of section 1.
 
 **Phase 5 and the rest.**
 - Phase 5, item 2 (:110), the array design: P-85's three questions, decision A with the unboxed store, and the element width. Decision A and the store stay there, by P-33's order, and stage 1 stands on them. Only the width would move, to stage 5, by his words; the store's design still plans `float[]` (P-84).
@@ -331,4 +331,4 @@ PLAN numbers its items per section; the file line follows in parentheses.
 
 **Open items and rows it touches.**
 - Q22 and Q205 (stage 1; every probe here is shaped like microGPT's kernels, as Q205 asks); Q37 and Q320 (phase 5, stage 5); Q229 and Q230 (before the switch-over, by P-85); Q362 (stage 1's closures); Q500, Q501, Q509 and Q523 (phase 5, stages 1 and 4); Q524 (M1, with P-7). Q510, strong atomicity, isn't needed by microGPT.
-- Rows 18, 37, 305, 306, 641, 948, 953, 982, 987 and 1092. One row to file: `mul` has no grain (B, "Defects").
+- R-18, R-37, R-305, R-306, R-641, R-948, R-953, R-982, R-987 and R-1092. One row to file: `mul` has no grain (B, "Defects").

@@ -24,17 +24,17 @@ What I read: `CLAUDE.md`, the core (`.claude/skills/fortress-repo/SKILL.md`) and
 - I would never reason from declaration order. Walk compares declared domains first, then the instances that the call makes. When walk says "Cannot unify" on a trait's generic method, I would look for an argument outside a bound.
 - I would not change code just to pass walk's load check, and I would not take its acceptance as proof. First I would look the case up in `interpreter.md`, "What walk checks".
 - I would treat `f(self, y: S)` and `f(x: S, self)` as duplicates. Abstract declarations count. An object that inherits an abstract method from one trait and its body from another must declare the method itself (P-149).
-- If a trait of mine declares a functional `+`, `-`, `MIN` or `MAX`, I would add `excludes { Number }` or `excludes { HasRank }`, or declare the operator in an object. I would not trust the checker's acceptance of it against the library (row 918).
+- If a trait of mine declares a functional `+`, `-`, `MIN` or `MAX`, I would add `excludes { Number }` or `excludes { HasRank }`, or declare the operator in an object. I would not trust the checker's acceptance of it against the library (R-918).
 - Limits:
   - The section does not say whether walk also substitutes bounds as P-157 describes.
   - The `ident` example works only if `Round` lies below `Shape`, which it does not state.
 
 ### Traits and objects (26-70)
 
-- **Generic instantiations.** No type of mine would extend two instantiations of one generic trait. I would not copy the Working Draft's examples marked "Not allowed", and I would not expect walk to catch such a type. Under walk I would avoid overloads on two instantiations, such as `Tg[\3\]` beside `Tg[\4\]` (row 416).
+- **Generic instantiations.** No type of mine would extend two instantiations of one generic trait. I would not copy the Working Draft's examples marked "Not allowed", and I would not expect walk to catch such a type. Under walk I would avoid overloads on two instantiations, such as `Tg[\3\]` beside `Tg[\4\]` (R-416).
 - **`comprises`.** I would read a `comprises` clause as a statement about values. Several declarations, one for each listed type, can cover a meet together.
-- **`override`.** I would write `override` only to widen: only where the inherited parameter types are strictly narrower than mine. At the same parameter types I would declare the method again without `override`. In a program that must compile I would write no `override` at all (row 650).
-- **Inherited abstract methods.** I would cover one with a single body at its parameter types. I would use several narrower bodies only when neither the abstract method nor the bodies have static parameters (row 725). Walk does not check generic objects (row 665).
+- **`override`.** I would write `override` only to widen: only where the inherited parameter types are strictly narrower than mine. At the same parameter types I would declare the method again without `override`. In a program that must compile I would write no `override` at all (R-650).
+- **Inherited abstract methods.** I would cover one with a single body at its parameter types. I would use several narrower bodies only when neither the abstract method nor the bodies have static parameters (R-725). Walk does not check generic objects (R-665).
 - **Self-typed traits.** Inside the trait's bodies I would type `self` as `T[\X\]` met with `X`, with no cast. On the compiled path I would avoid three shapes:
   - a function expression or local function that returns `self` at `X`;
   - a conditional with `self` in one arm;
@@ -48,17 +48,17 @@ What I read: `CLAUDE.md`, the core (`.claude/skills/fortress-repo/SKILL.md`) and
 
 ### Static parameters, `where` clauses and sizes (72-91)
 
-- **Unfixed parameters.** I would expect a type parameter that a call does not fix to take its bound, not Scala's `Nothing`. Under walk, a parameter whose bound names itself stays `OPEN`. I would know the three cases in which walk gives `Bottom` (rows 591, 612, 587).
+- **Unfixed parameters.** I would expect a type parameter that a call does not fix to take its bound, not Scala's `Nothing`. Under walk, a parameter whose bound names itself stays `OPEN`. I would know the three cases in which walk gives `Bottom` (R-591, R-612, R-587).
 - **Generic calls as arguments.** Under walk I would write the static arguments of a generic call that is an argument of another call, as `mk[\ZZ64\]()` (P-51).
 - **`where` clauses.**
   - I would use only the three `where` forms. The checker reads any other `where` on an `extends` entry as unconditional, and says nothing.
-  - I would not rely on walk or the compiled runtime to enforce a conditional extension (row 774), or a method's condition on a dotted call (row 777).
-  - I would not compile a call to a function or method whose own clause introduces a `where`-clause variable (row 867).
+  - I would not rely on walk or the compiled runtime to enforce a conditional extension (R-774), or a method's condition on a dotted call (R-777).
+  - I would not compile a call to a function or method whose own clause introduces a `where`-clause variable (R-867).
 - **Sizes.**
   - I would write size expressions in one fixed order, because sizes are equal only when they are written alike (P-55).
   - I would expect a `typecase` arm on a numeral size to be reachable.
   - I would keep size powers at an exponent of 4096 or less, and never negative.
-- **Run-time sizes.** I would use run-time sizes, `reflect` from `NatReflect`, only under walk. In compiled code I would not pass a value of a trait like `NatParam`, mine included, where one of its listed types is expected (row 307).
+- **Run-time sizes.** I would use run-time sizes, `reflect` from `NatReflect`, only under walk. In compiled code I would not pass a value of a trait like `NatParam`, mine included, where one of its listed types is expected (R-307).
 
 ### Numbers (93-120)
 
@@ -81,13 +81,13 @@ What I read: `CLAUDE.md`, the core (`.claude/skills/fortress-repo/SKILL.md`) and
 
 ### Reductions and comprehensions (122-134)
 
-- **Writing the static argument.** In code for both paths I would write the static argument of `SUM`, `PROD`, `BIG MAX` and `BIG MIN` wherever the value lands in one of these places (row 1008):
+- **Writing the static argument.** In code for both paths I would write the static argument of `SUM`, `PROD`, `BIG MAX` and `BIG MIN` wherever the value lands in one of these places (R-1008):
   - a method's return;
   - a field;
   - a top-level variable;
   - an assignment.
 
-  I would always write both arguments of `BIG MIN_MAX` (row 1007).
+  I would always write both arguments of `BIG MIN_MAX` (R-1007).
 - **As an argument.** As a call's argument, I would expect a reduction to sum in its body's type.
 - **Diagnosing under walk.** I would read "body param 1" in `__bigOperator` as an element that does not convert to the instance.
 - **My own reductions.** In my own reduction I would declare `simpleJoin` at `R`, never at `Any` or untyped, and would not copy the team's tests.
@@ -98,7 +98,7 @@ What I read: `CLAUDE.md`, the core (`.claude/skills/fortress-repo/SKILL.md`) and
 ### Implementation limits (136-140)
 
 - I would never write a `Maybe` as an `if` condition.
-- I would write every parameter type, also where the api gives it, because walk fails on a method without types that implements an abstract one (row 405).
+- I would write every parameter type, also where the api gives it, because walk fails on a method without types that implements an abstract one (R-405).
 - Limits: the P-12 sentence changes nothing that I would do (3.1).
 
 ## 2. Passages that send a worker wrong, read two ways, or use a term the core does not give
@@ -108,7 +108,7 @@ What I read: `CLAUDE.md`, the core (`.claude/skills/fortress-repo/SKILL.md`) and
 - So for a rule like line 15 (walk chooses by declared types), line 32 (`override` widens) or line 120 (`/` gives `QQ`), the worker has nothing it may cite. The skill is not on the core's list.
 
 **2.2 (lines 63 and 70) `SEQV` on the compiled path.** Confidence: high.
-- Line 63 says "`SEQV` follows the specification on both paths". Line 70 says that until the switch-over the compiler's `===` compares by `=`, not by bits or identity (row 908).
+- Line 63 says "`SEQV` follows the specification on both paths". Line 70 says that until the switch-over the compiler's `===` compares by `=`, not by bits or identity (R-908).
 - These contradict each other for the compiled path today. A compiled test of `SEQV` on NaN, -0.0 or string identity, written from line 65-67, would be wrong.
 
 **2.3 (line 7 against lines 70, 91, 97, 114 and 118) The "Until the switch-over" convention does not hold.** Confidence: medium-high.
@@ -138,7 +138,7 @@ What I read: `CLAUDE.md`, the core (`.claude/skills/fortress-repo/SKILL.md`) and
 **2.8 (line 32) `override` reads two ways.** Confidence: medium.
 - "overrides an inherited declaration only where the inherited parameter types are strictly narrower" reads as a condition for writing `override`, or as the set of argument types where the override takes effect.
 - Neither reading says what changes at dispatch: does the wider body now run for arguments in the inherited, narrower domain?
-- With row 650, a compiled program cannot widen at all, and no way around it is given.
+- With R-650, a compiled program cannot widen at all, and no way around it is given.
 
 **2.9 (line 44) `StandardTotalOrder`'s `MIN` and `MAX`.** Confidence: medium-low.
 - (a) `Library/`, which I take to be the interpreter's library from the core's cache example, is not loaded by the compiled path before the switch-over. So is this failure live today, or a blocker of the switch-over?
@@ -175,9 +175,9 @@ What I read: `CLAUDE.md`, the core (`.claude/skills/fortress-repo/SKILL.md`) and
 - `HasRank` (line 24): its meaning, the array trait, comes only from context.
 
 **2.16 (line 107 against line 99) Walk at a declared return type.** Confidence: low-medium.
-- Line 107 says "The rule converts at a declared return type too, but walk does not (row 387)", right after "a value other than a numeral".
+- Line 107 says "The rule converts at a declared return type too, but walk does not (R-387)", right after "a value other than a numeral".
 - Line 99 lists a declared return type as a place that fixes a numeral, with no exception for walk.
-- So it is unclear whether row 387 also covers a numeral at a return type under walk.
+- So it is unclear whether R-387 also covers a numeral at a return type under walk.
 
 **2.17 (line 5) Papers over the specification.** Confidence: low-medium.
 - "Most rules follow the team's later type papers over the specification's early text (P-26)" can be read as a licence to settle a new conflict between them by preferring the papers.
@@ -231,12 +231,12 @@ What I read: `CLAUDE.md`, the core (`.claude/skills/fortress-repo/SKILL.md`) and
 
 **3.8 Narrow departures that the ledger search finds anyway.** Confidence: low.
 - The rows:
-  - row 551 (line 30);
-  - row 675 (line 89);
-  - row 663 and its `pick((1, 2))` example (line 74);
-  - row 806 (line 59);
-  - row 1017 (line 112);
-  - rows 716, 717 and 436 (lines 130-132).
+  - R-551 (line 30);
+  - R-675 (line 89);
+  - R-663 and its `pick((1, 2))` example (line 74);
+  - R-806 (line 59);
+  - R-1017 (line 112);
+  - R-716, R-717 and R-436 (lines 130-132).
 - Why: they change no code that a worker writes. They prevent a misdiagnosis only for the exact shape, and the core already makes a worker search the ledger before investigating a defect.
 - Suggestion: these could shrink to "see the ledger".
 

@@ -14,8 +14,8 @@ Words used below.
 ## The answer in short
 
 1. No limit that the walk-through boxes is fixed and left unused. Every one is open today. I ran each terse form under walk: each fails as its row says.
-2. Three limits are the language, not gaps: a call followed directly by `^T` (row 144), `/` on two integers giving an exact fraction (row 174), and a variable as a size (row 25).
-3. Climb batch 31 removes two: the tuple bindings of lines 17 to 19 (row 988) and `1.0 s` of line 82 (row 989).
+2. Three limits are the language, not gaps: a call followed directly by `^T` (R-144), `/` on two integers giving an exact fraction (R-174), and a variable as a size (R-25).
+3. Climb batch 31 removes two: the tuple bindings of lines 17 to 19 (R-988) and `1.0 s` of line 82 (R-989).
 4. The rest are 16 to 18 rungs. 13 to 14 of them are in the parser, walk or the library, and do not wait for the switch-over.
 5. Why C4 is not touched: your decisions P-87 (a model line changes only by a diff shown to you), P-85 (the array decisions return after the switch-over) and P-29 (no edit for speed before it compiles). No benchmark is behind it.
 6. One vector with nine views: this is Hsu's layout, taken on purpose (P-9, the Run C brief). The team's demos do not pack. The view objects themselves are the library's way.
@@ -23,7 +23,7 @@ Words used below.
 8. `replica`: the views do what the library promises. `replica` makes a fresh empty array of the same shape. `copy` copies. But all eight `replica` lines are redundant: the library's traits give the same body. C4 ran the same without them.
 9. `rows` and `tabulate`: `tabulate` calls a function at each index and gets one element. `rows` gets a whole row from a function. So one `tabulate` does not do it. But `rows` declares `r` and `c` and then reads the sizes at run time. That is a habit. With its own sizes it ran the same.
 10. `matCount` and `matOffset`: a matrix does have `|m|` and `m.sizes`. These two exist to place the views before any matrix exists. They go if the nine matrices are separate.
-11. `gather` is the embedding lookup. The library has none (F-156). The specification's form for it is an array comprehension, which is not built (row 50).
+11. `gather` is the embedding lookup. The library has none (F-156). The specification's form for it is an array comprehension, which is not built (R-50).
 12. Diffs right today: delete line 14; `SQRT headDim` in lines 59 and 66; in the vocabulary, `rows` and `gather` with their own sizes, and the eight `replica` lines out. Section 4.
 13. Seven questions for you are in section 6.
 
@@ -31,7 +31,7 @@ Words used below.
 
 For each: the line today, the line without the limit, the specification's sentence, the row's status, what the run under walk printed today, and what stands between.
 
-### 1.1 Lines 17 to 19: the tuple bindings (row 988)
+### 1.1 Lines 17 to 19: the tuple bindings (R-988)
 
 ```fortress
 (nEmbd, blockSize, nHead, headDim, vocabSize, bosId) = (16, 16, 4, 4, 27, 26)
@@ -39,11 +39,11 @@ For each: the line today, the line without the limit, the specification's senten
 
 - This line is already the terse form. The limit is on the compiled path only.
 - The specification allows it: `Specification/basic/variables.tex`, "Top-Level Variable Declarations".
-- Row 988: open, a gap of the checker. Row 474 is its second half.
+- R-988: open, a gap of the checker. R-474 is its second half.
 - Under walk it runs today.
 - Climb batch 31's rung D repairs both rows. No more is needed.
 
-### 1.2 Lines 27 to 34 and 51: arrays without sizes in their types (row 156, decision D)
+### 1.2 Lines 27 to 34 and 51: arrays without sizes in their types (R-156, decision D)
 
 ```fortress
 rmsn(x: Array[\RR64,ZZ32\]): Array[\RR64,ZZ32\] = x / SQRT (epsilon + (x DOT x) / |x|)
@@ -58,12 +58,12 @@ xp = rows(rmsn, x)
 ```
 
 - The specification: a function may carry "a nat parameter s0, which appears in both the parameter type and return type" (`Specification/basic/trait-parameters.tex:94-97`). And a reference to a generic function need not write its static arguments: "most identifier references do not include them; the static arguments are statically inferred from the context of the function call" (`Specification/basic/expressions/var-ref.tex:35-40`).
-- Row 156: open, a gap of walk. Row 758 is its twin in the checker, which crashes on a generic function passed as a value.
+- R-156: open, a gap of walk. R-758 is its twin in the checker, which crashes on a generic function passed as a value.
 - My run: `app(half[\3\], v)` printed `[0#3][ 1.0 1.0 1.0 ]`. `app(half, v)` died with a Java `NullPointerException`. So with the size written the form runs today, and without it it does not.
 - What stands between: walk gives a generic function value a type (1 rung). The checker infers the static argument from the parameter type that receives the function (1 to 2 rungs; the inference chapter does not describe this context yet, `Specification/basic/inference.tex:201-205`). Then decision D's diff, which is drafted and parked (`explorations/reviews/decision-d-diff.md`): 21 model lines out, 29 in.
 - Batch 31 does not touch it.
 
-### 1.3 Lines 21 to 24: `^T` declared in the model (row 133)
+### 1.3 Lines 21 to 24: `^T` declared in the model (R-133)
 
 ```fortress
 opr (m: Matrix[\RR64,r,c\])^T[\nat r, nat c\]: Matrix[\RR64,c,r\] = transpose(m)
@@ -71,11 +71,11 @@ opr (m: Matrix[\RR64,r,c\])^T[\nat r, nat c\]: Matrix[\RR64,c,r\] = transpose(m)
 
 - Without the limit, these four lines leave the model. The declaration stands once in `FlatArrays.fsi`, and the function `transpose` is not needed.
 - The specification allows it. Its grammar for an api's operator is `opr AbsValParam (Op | ExponentOp | ^)` (`Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:737-738`).
-- Row 133: open, a gap of the parser. The api's rule lacks one `/` that the component's rule has (`ProjectFortress/src/com/sun/fortress/parser/Parameter.rats:171` against `:141`).
+- R-133: open, a gap of the parser. The api's rule lacks one `/` that the component's rule has (`ProjectFortress/src/com/sun/fortress/parser/Parameter.rats:171` against `:141`).
 - My run: the declaration in a `.fsi` file gave `Syntax Error` at the next line's first column.
 - 1 rung, small. It is not against the specification. Batch 31 does not touch it.
 
-### 1.4 Lines 37 to 41: the layout table as `if` chains (row 142)
+### 1.4 Lines 37 to 41: the layout table as `if` chains (R-142)
 
 ```fortress
 matShape(i: ZZ32): (ZZ32, ZZ32) =
@@ -89,12 +89,12 @@ shape: ZZ32[9,2] = [27 16; 16 16; 27 16; 16 16; 16 16; 16 16; 16 16; 64 16; 16 6
 ```
 
 - The specification: "Array element expressions are enclosed in brackets", and the type "can be abbreviated as `T[n0, ..., n(k-1)]`" (`Specification/basic/expressions/aggregate.tex`, "Array Expressions").
-- Row 142: open, a gap of walk.
+- R-142: open, a gap of walk.
 - My run: `shp: ZZ32[3] = [27 16 27]` at the top level gave `Type mismatch binding (27,16,27): (ZZ32,ZZ32,ZZ32) ... to shp (type Array1[\ZZ32,0,3\])`. Without the type, `shp = [27 16; 16 16; 27 16]` binds a tuple of tuples, and `shp[2,0]` gave `Non-object receiver`.
 - 1 rung in walk. The table then holds numerals, not `vocabSize` and `nEmbd`, unless the elements may be names; that is one more thing to try in the rung.
 - Batch 31 does not touch it.
 
-### 1.5 Line 43: `SUM[\ZZ32\]` (row 731)
+### 1.5 Line 43: `SUM[\ZZ32\]` (R-731)
 
 ```fortress
 matOffset(i: ZZ32): ZZ32 = SUM[\ZZ32\][j <- 0#i] matCount(j)
@@ -103,12 +103,12 @@ matOffset(i: ZZ32): ZZ32 = SUM[\ZZ32\][j <- 0#i] matCount(j)
 Without the limit: `SUM[j <- 0#i] matCount(j)`.
 
 - The specification gives the form without the brackets (`Specification/basic/expressions/reductions.tex`).
-- Row 731: open, a gap of the checker. It is not fixed. Walk infers the type. The checker does not, because `SUM`'s bound names its own parameter.
+- R-731: open, a gap of the checker. It is not fixed. Walk infers the type. The checker does not, because `SUM`'s bound names its own parameter.
 - My run under walk: `off(4)` printed 60 and `off(0)` printed 0. C4's copy with the brackets removed printed the same five losses.
 - It is not a diff for today: your decision P-78 writes the argument until the checker is repaired, and PLAN places that repair before microGPT compiles (`explorations/coordinator/PLAN.md:106`).
 - 1 rung in the checker. Batch 31 does not touch it.
 
-### 1.6 Line 45 and the views: sizes through `reflect` (row 307)
+### 1.6 Line 45 and the views: sizes through `reflect` (R-307)
 
 ```fortress
 view[\nat s\](p: Vector[\RR64,s\], off: ZZ32, nr: ZZ32, nc: ZZ32): Array[\RR64,(ZZ32,ZZ32)\] =
@@ -118,39 +118,39 @@ view[\nat s\](p: Vector[\RR64,s\], off: ZZ32, nr: ZZ32, nc: ZZ32): Array[\RR64,(
 - `reflect(n)` turns an integer that is known only when the program runs into a size.
 - Without the limit, the line could stay. But the line needs no run-time size at all: section 2.3.
 - The specification now states the rule (`Specification/basic/trait-parameters.tex`, the sentence on a trait whose `comprises` clause lists a type at a `where`-clause size). The Working Draft was silent. The team's own comment in `ProjectFortress/LibraryBuiltin/NatReflect.fsi` describes the device.
-- Row 307: open. The checker accepts the call (F-270). The compiled code fails the JVM's verification.
+- R-307: open. The checker accepts the call (F-270). The compiled code fails the JVM's verification.
 - Under walk it runs today.
-- Batch 31's rung K only runs row 307's test after its own cast repair, and builds nothing more for it. Compiled programs also do not link `NatReflect` before the switch-over. So batch 31 does not remove this limit for C4. I estimate 1 rung after the switch-over, or none if the sizes become static.
+- Batch 31's rung K only runs R-307's test after its own cast repair, and builds nothing more for it. Compiled programs also do not link `NatReflect` before the switch-over. So batch 31 does not remove this limit for C4. I estimate 1 rung after the switch-over, or none if the sizes become static.
 
-### 1.7 The product of two rank-3 arrays, written in the vocabulary (row 292)
+### 1.7 The product of two rank-3 arrays, written in the vocabulary (R-292)
 
-- The walk-through's box names no row. It is row 292: the library gives an array with three indices no algebra at all.
+- The walk-through's box names no row. It is R-292: the library gives an array with three indices no algebra at all.
 - The specification promises matrices and vectors only (`aggregate.tex`, "Array Expressions"). So this is a library gap by your rule P-27, not a gap against the text.
 - 1 rung in the library, with the plane and its transpose.
 
-### 1.8 Line 70: `transpose(onehot(...))` where other lines write `^T` (rows 144 and 158)
+### 1.8 Line 70: `transpose(onehot(...))` where other lines write `^T` (R-144 and R-158)
 
 ```fortress
 gWTE = transpose(onehot(ids, vocabSize)) dX
 ```
 
-- `onehot(ids, vocabSize)^T dX` is refused by the language: "It is a static error if either the argument is not parenthesized, or the argument is immediately followed by a non-expression element" (`Specification-1.0-frozen/basic/operators/juxtameaning.tex:156-162`). Row 144 is a design limit, not a gap.
-- `(onehot(ids, vocabSize))^T dX` is allowed by the grammar. Row 158: open, a gap of walk.
+- `onehot(ids, vocabSize)^T dX` is refused by the language: "It is a static error if either the argument is not parenthesized, or the argument is immediately followed by a non-expression element" (`Specification-1.0-frozen/basic/operators/juxtameaning.tex:156-162`). R-144 is a design limit, not a gap.
+- `(onehot(ids, vocabSize))^T dX` is allowed by the grammar. R-158: open, a gap of walk.
 - My run: both forms gave `Syntax Error: ... should not be immediately followed by a non-expression element.`
-- The library's own method runs today in that place: `onehot(ids, vocabSize).t() dX` (row 301).
-- 1 rung in walk for row 158. Batch 31 does not touch it.
+- The library's own method runs today in that place: `onehot(ids, vocabSize).t() dX` (R-301).
+- 1 rung in walk for R-158. Batch 31 does not touch it.
 
-### 1.9 Line 82: `1.0 s` (rows 989 and 174)
+### 1.9 Line 82: `1.0 s` (R-989 and R-174)
 
 ```fortress
 learningRate(s: ZZ32): RR64 = lr0 (1 - (1.0 s) / nSteps)
 ```
 
-- `s / nSteps` is an exact fraction, a `QQ`. That is the language's rule (row 174, deliberate). So some conversion to a float is part of the line in any tree.
-- Row 989: open, a gap of the checker, which cannot choose between two products for `1.0 s`. Walk runs it.
-- Batch 31's rung N repairs row 989.
+- `s / nSteps` is an exact fraction, a `QQ`. That is the language's rule (R-174, deliberate). So some conversion to a float is part of the line in any tree.
+- R-989: open, a gap of the checker, which cannot choose between two products for `1.0 s`. Walk runs it.
+- Batch 31's rung N repairs R-989.
 
-### 1.10 Lines 88 to 90: the type on a mutable variable (row 177)
+### 1.10 Lines 88 to 90: the type on a mutable variable (R-177)
 
 ```fortress
 p: Array[\RR64,ZZ32\] := loadParams(weightsDir, matName, 9, nParams())
@@ -159,42 +159,42 @@ p: Array[\RR64,ZZ32\] := loadParams(weightsDir, matName, 9, nParams())
 Without the limit: `var p = loadParams(weightsDir, matName, 9, nParams())`.
 
 - The grammar allows it: `LocalVarDecl ::= [var] VarMayTypes = Expr` (`Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:1125-1128`).
-- Row 177: open, a gap of the parser's checks.
+- R-177: open, a gap of the parser's checks.
 - My run: `var p = 3` gave `The type of p is required.`
 - 1 rung. Batch 31 does not touch it.
 
-### 1.11 `FlatData`: its own float reader and line scanner (rows 140 and 141)
+### 1.11 `FlatData`: its own float reader and line scanner (R-140 and R-141)
 
-- Row 140: open, a bug of the library. My run: `strToFloat("-1.5")` printed `-28.5`, and a number of 17 digits died with `IntegerOverflow`.
-- Row 141: `split` on a string is not a tokenizer by its own api comment. My run: `"a b  c".split()` gave 0 pieces. The row's class is "deliberate". What is missing is a library function that cuts a string at spaces.
+- R-140: open, a bug of the library. My run: `strToFloat("-1.5")` printed `-28.5`, and a number of 17 digits died with `IntegerOverflow`.
+- R-141: `split` on a string is not a tokenizer by its own api comment. My run: `"a b  c".split()` gave 0 pieces. The row's class is "deliberate". What is missing is a library function that cuts a string at spaces.
 - The specification is silent on both.
 - 1 rung each, in the library. `parseFloat` then moves there (P-27).
 
-### 1.12 `SUM` in capitals, not `∑` (row 5)
+### 1.12 `SUM` in capitals, not `∑` (R-5)
 
 - The specification's grammar has `∑` as an accumulator (`Specification/basic/expressions/reductions.tex:20`).
-- Row 5: open, a gap of the parser. My run: `∑[i <- 1#3] i` gave `Operator prefix SUM is not defined.`
+- R-5: open, a gap of the parser. My run: `∑[i <- 1#3] i` gave `Operator prefix SUM is not defined.`
 - 1 rung, small.
 
 ### 1.13 Limits that the walk-through does not box, and that shape lines
 
-- **Array comprehensions (row 50).** The specification has them: `[(i, j) ↦ e | i ← ..., j ← ...]` (`Specification/basic/expressions/comprehensions.tex:101-115`), under the note "Array comprehensions are not yet supported." They would be the form of `mask` (line 29) and of the vocabulary's `gather`, `onehot` and `pick`. Open, on both paths. About 2 rungs.
-- **`^T` after a field (row 84).** `p.wq^T` is a `Syntax Error`. It matters for a C4 with its matrices as fields of an object. My run confirmed it. Open, a gap of the parser. 1 rung.
-- **A slice is not a vector (row 54).** `m[i,:]` is the library's row of a matrix, but it is an `Array1`, not a `Vector`, so `x DOT x` fails on it. My run confirmed it. This is why the vocabulary has its own `RowView`. A design limit of the library. 1 to 2 rungs.
-- **A variable as a size (row 25).** Section 2.3. This is the language.
+- **Array comprehensions (R-50).** The specification has them: `[(i, j) ↦ e | i ← ..., j ← ...]` (`Specification/basic/expressions/comprehensions.tex:101-115`), under the note "Array comprehensions are not yet supported." They would be the form of `mask` (line 29) and of the vocabulary's `gather`, `onehot` and `pick`. Open, on both paths. About 2 rungs.
+- **`^T` after a field (R-84).** `p.wq^T` is a `Syntax Error`. It matters for a C4 with its matrices as fields of an object. My run confirmed it. Open, a gap of the parser. 1 rung.
+- **A slice is not a vector (R-54).** `m[i,:]` is the library's row of a matrix, but it is an `Array1`, not a `Vector`, so `x DOT x` fails on it. My run confirmed it. This is why the vocabulary has its own `RowView`. A design limit of the library. 1 to 2 rungs.
+- **A variable as a size (R-25).** Section 2.3. This is the language.
 
 ### 1.14 The count
 
-- The language, no repair: rows 144, 174, 25.
-- Batch 31: rows 988 (with 474) and 989.
-- Parser: rows 133, 177, 5, 84. 4 rungs, each small.
-- Walk: rows 156, 142, 158. 3 rungs.
-- Library: rows 140, 141, 292, 54. 4 to 5 rungs.
-- Both paths: row 50. 2 rungs.
-- Checker: rows 731 and 758 with the inference of 1.2. 2 to 3 rungs.
-- After the switch-over: row 307. 1 rung, or none.
+- The language, no repair: R-144, R-174, R-25.
+- Batch 31: R-988 (with 474) and 989.
+- Parser: R-133, R-177, R-5, R-84. 4 rungs, each small.
+- Walk: R-156, R-142, R-158. 3 rungs.
+- Library: R-140, R-141, R-292, R-54. 4 to 5 rungs.
+- Both paths: R-50. 2 rungs.
+- Checker: R-731 and R-758 with the inference of 1.2. 2 to 3 rungs.
+- After the switch-over: R-307. 1 rung, or none.
 
-That is 16 to 18 rungs. The parser, walk and library ones, and row 50, are 13 to 14, and none of them waits for the switch-over.
+That is 16 to 18 rungs. The parser, walk and library ones, and R-50, are 13 to 14, and none of them waits for the switch-over.
 
 ## 2. Your points, one by one
 
@@ -203,7 +203,7 @@ That is 16 to 18 rungs. The parser, walk and library ones, and row 50, are 13 to
 - No. Each row above is open today, and each terse form failed in my runs.
 - Two things in C4 are forced by nothing: the import of line 14, and `1.0 headDim` in lines 59 and 66. Section 4.
 - What holds C4 still is three decisions of yours. P-87: a change of a model line is shown to you as a diff first, and nothing of decision D is applied before microGPT compiles. P-85: the array decisions return after the switch-over. P-29: C4 is not edited for speed before it runs compiled.
-- The plan's order is the switch-over (phase 4, live), then "microGPT compiles" (phase 5), where decision D and row 731 stand. So the notation's repairs are planned late. Question 1 of section 6 asks whether you want them first.
+- The plan's order is the switch-over (phase 4, live), then "microGPT compiles" (phase 5), where decision D and R-731 stand. So the notation's repairs are planned late. Question 1 of section 6 asks whether you want them first.
 
 ### 2.2 One parameter vector with nine views, against several arrays
 
@@ -242,10 +242,10 @@ That is 16 to 18 rungs. The parser, walk and library ones, and row 50, are 13 to
 
 **Two things the language does not give you.**
 
-- "The hyperparameters ... should propagate to matrix static dimensions via constant folding." A size is a static expression, and those are built from numerals, static parameters and operators (`Specification/basic/expressions/constant.tex`, "Static Expressions and Values": "Static parameters are static expressions"). A variable is not one. My run: with `(nEmbd, vocabSize) = (16, 27)`, the call `mk[\vocabSize, nEmbd\]()` gave `vocabSize is undefined.` Row 25 records this as a design limit of the specification. Folding works on numerals: `mk[\4 16, 16\]()` is a 64 by 16 matrix. So the hyperparameters that are sizes would be static parameters, written once as numerals: `train[\16, 4, 4, 27\]()`.
+- "The hyperparameters ... should propagate to matrix static dimensions via constant folding." A size is a static expression, and those are built from numerals, static parameters and operators (`Specification/basic/expressions/constant.tex`, "Static Expressions and Values": "Static parameters are static expressions"). A variable is not one. My run: with `(nEmbd, vocabSize) = (16, 27)`, the call `mk[\vocabSize, nEmbd\]()` gave `vocabSize is undefined.` R-25 records this as a design limit of the specification. Folding works on numerals: `mk[\4 16, 16\]()` is a 64 by 16 matrix. So the hyperparameters that are sizes would be static parameters, written once as numerals: `train[\16, 4, 4, 27\]()`.
 - Walk could not infer the batch size from `Vector[\ZZ32,B T\]`: the call without static arguments gave `Cannot unify __DefaultVector[\ZZ32,4\] with Vector[\ZZ32,B T\]`. A size that stands only inside a product is written at the call.
 
-**Verdict.** A chain of workarounds, plus a habit. Row 156 kept the four vector functions unsized. The unsized arrays then need the run-time factory, and the run-time factory is `reflect`. The habit: the vocabulary reads `m.sizes` where it already holds `r` and `c`. It is not carried from APL. The record has this way as D4 of `explorations/reviews/array-design-ways.md`, "every size static from the top", noted there as not measured.
+**Verdict.** A chain of workarounds, plus a habit. R-156 kept the four vector functions unsized. The unsized arrays then need the run-time factory, and the run-time factory is `reflect`. The habit: the vocabulary reads `m.sizes` where it already holds `r` and `c`. It is not carried from APL. The record has this way as D4 of `explorations/reviews/array-design-ways.md`, "every size static from the top", noted there as not measured.
 
 ### 2.4 `replica` in the views
 
@@ -297,12 +297,12 @@ array[\RR64\](n, d).tabulate(fn (i: ZZ32, j: ZZ32): RR64 => (rs[i])[j])
 ```
 
 - Both printed the right matrix for a function that doubles a row.
-- Both failed for `rmsn`: `m[i,:]` is a `Row`, not a `Vector`, so `x DOT x` found no overload (row 54). The vocabulary's `RowView` extends `Vector` for this reason. F-157 also holds a measurement under walk: the library's slice took five times as long as the six-line view (row 298).
-- `rs[i][j]` without the parentheses fails under walk (row 1).
+- Both failed for `rmsn`: `m[i,:]` is a `Row`, not a `Vector`, so `x DOT x` found no overload (R-54). The vocabulary's `RowView` extends `Vector` for this reason. F-157 also holds a measurement under walk: the library's slice took five times as long as the six-line view (R-298).
+- `rs[i][j]` without the parentheses fails under walk (R-1).
 
 **The loop.** `for` in Fortress is parallel. The library's own `fill` and `tabulate` are written the same way: `for i <- zeroIndices() do init0(i,f(toIndex(i))) end` (`FortressLibrary.fss:2585-2592`). Each task writes its own row, which the memory model allows.
 
-**Verdict.** You are right about the sizes and not about `tabulate`. `rows` declares `r` and `c`, ignores them, reads `m.sizes` and goes through the run-time factory. That part is a habit. `RowView` is a workaround for row 54. The loop is the library's way. With decision D the result type becomes `Matrix[\RR64,r,c\]`, and the function is this, which ran today with the same losses (the result type left as it is):
+**Verdict.** You are right about the sizes and not about `tabulate`. `rows` declares `r` and `c`, ignores them, reads `m.sizes` and goes through the run-time factory. That part is a habit. `RowView` is a workaround for R-54. The loop is the library's way. With decision D the result type becomes `Matrix[\RR64,r,c\]`, and the function is this, which ran today with the same losses (the result type left as it is):
 
 ```fortress
     out = matrix[\RR64,r,c\]()
@@ -329,7 +329,7 @@ gather[\T extends Number, nat r, nat c, nat k\](m: Matrix[\T,r,c\], ks: Vector[\
 - Your reading in note 7 is right: it copies the rows of `m` that the keys name, in the order of the keys, into a new matrix. In line 57 it is the embedding lookup. No bit mask is involved.
 - It is a matrix operation in its types already: it takes a `Matrix` and a `Vector` of keys. It uses `tabulate`.
 - The library has no such operation: F-156, "The interpreter's library declares no reshape, plane, gather, outer product or ravel over its arrays."
-- The specification's form is an array comprehension (row 50, not built):
+- The specification's form is an array comprehension (R-50, not built):
 
 ```fortress
 x = [(i, j) ↦ wte[ids[i], j] | i ← 0#(B T), j ← 0#E]
@@ -343,13 +343,13 @@ x = [(i, j) ↦ wte[ids[i], j] | i ← 0#(B T), j ← 0#E]
 - The library declares `+`, `-`, `DOT` and the products on `Vector` and `Matrix` only, with sizes that must agree: `opr DOT[\T, nat n, nat m, nat p\](me: Matrix[\T,n,m\], other: Matrix[\T,m,p\]): Matrix[\T,n,p\]`.
 - The demos write the sized types in their signatures: `RR64[n,n]`, `Vector[\ZZ32,n\]`, `ZZ32[8,8]`.
 - C4's model writes `Array[\RR64,ZZ32\]` and `Array[\RR64,(ZZ32,ZZ32)\]` everywhere. At run time each of these arrays is a `Vector` or a `Matrix` object (F-229), and walk dispatches on the object. So the program runs, and its types say less than its values are. The checker sees only the types and refuses the products: 15 of C4's own checker errors were this (`decision-d-diff.md`, section 5).
-- **Verdict.** A workaround for row 156 in the four functions passed to `rows`. Elsewhere a habit that walk does not punish. It is not from APL. Decision D is the repair.
+- **Verdict.** A workaround for R-156 in the four functions passed to `rows`. Elsewhere a habit that walk does not punish. It is not from APL. Decision D is the repair.
 
 ### 2.9 Other things in the vocabulary that the library already has
 
-- `transpose(m)` is `m.t()`. It exists only because of row 133.
+- `transpose(m)` is `m.t()`. It exists only because of R-133.
 - `vec`, `zeros`, `keys` and `mat` are one-line names for `array[\RR64\](n).tabulate(f)` and `.fill(0.0)`. With sizes they are the library's `vector[\RR64,n\]()` and `matrix[\RR64,r,c\]()`.
-- `×` on two vectors is the library's `pmul`. The library has none for matrices (row 109).
+- `×` on two vectors is the library's `pmul`. The library has none for matrices (R-109).
 - `flat` builds its result with a mutable offset and a sequential loop. It exists only for the one-vector layout.
 - `+`, `-` and `MAX` between an array and a number are already left to the library (P-88).
 
@@ -397,8 +397,8 @@ run(): () = train[\16, 4, 4, 27\]()     (* block, heads, head width, vocabulary 
 - Gone: `matName` as a layout, `matShape`, `matCount`, `matOffset`, `nParams`, `view`, `PView`, `flat`, every `reflect`, and the import of `NatReflect`.
 - New: Adam needs `+`, `-`, a scalar product, `×`, `/` and `SQRT` on `Params`, each written over nine fields, or one `adam` on a matrix called nine times. This is where the lines come back.
 - Ran small, with `rows(rmsn[\H D\], x)` and `step[\1,4,2,3,5\](...)`.
-- What it needs from the tree: row 156 for `rows(rmsn, x)` without the size; row 84 if the lines should read `x1 p.wq^T`; on the compiled path rows 731, 988 and 989, the dead sizes of the library's api (decision E's E3, in `decision-d-diff.md`, section 5), and the unboxed arrays.
-- It needs nothing of row 307.
+- What it needs from the tree: R-156 for `rows(rmsn, x)` without the size; R-84 if the lines should read `x1 p.wq^T`; on the compiled path R-731, R-988 and R-989, the dead sizes of the library's api (decision E's E3, in `decision-d-diff.md`, section 5), and the unboxed arrays.
+- It needs nothing of R-307.
 - Compiled speed, a guess: the best of the three. Each matrix is its own dense store, one class at each `get`, no offset, no copy of the gradient.
 - It changes P-9 in two places: the layout is no longer Hsu's, and the sizes leave the tuple of line 17. It also moves the target that the APL program expands into.
 
@@ -427,25 +427,25 @@ end
 This one changes the vocabulary and few model lines. It can go with either sketch above, or with C4 as it is.
 
 ```fortress
-(* in FlatArrays.fsi, once row 133 is repaired; lines 21 to 24 leave the model *)
+(* in FlatArrays.fsi, once R-133 is repaired; lines 21 to 24 leave the model *)
 opr (m: Matrix[\RR64,r,c\])^T[\nat r, nat c\]: Matrix[\RR64,c,r\]
 
-(* array comprehensions, once row 50 is built *)
+(* array comprehensions, once R-50 is built *)
 mask = [(i, j) ↦ (if j > i then -(10.0^10) else 0.0 end) | i ← 0#T, j ← 0#T]
 gather(m, ks) = [(i, j) ↦ m[ks[i], j] | i ← 0#k, j ← 0#c]
 
-(* a table, once row 142 is repaired *)
+(* a table, once R-142 is repaired *)
 name: String[9] = ["wte" "wpe" "lm_head" "attn_wq" "attn_wk" "attn_wv" "attn_wo" "mlp_fc1" "mlp_fc2"]
 
-(* line 70, once row 158 is repaired *)
+(* line 70, once R-158 is repaired *)
 gWTE = (onehot(ids, vocabSize))^T dX
 
-(* the row lift over the library's slice, once a slice is a Vector (row 54) *)
+(* the row lift over the library's slice, once a slice is a Vector (R-54) *)
 for i <- 0#r do (out[i,:]).assign(f(m[i,:])) end
 ```
 
 - Into the library by P-27: `gather`, `onehot`, `pick`, the rank-3 product with `plane`, `rows`, and a float reader that works.
-- What it needs: rows 133, 50, 142, 158, 54, 292, 140. All are parser, walk or library work.
+- What it needs: R-133, R-50, R-142, R-158, R-54, R-292, R-140. All are parser, walk or library work.
 - Compiled speed: no effect that I can name. A comprehension and a `tabulate` are the same loop.
 
 ## 4. Diffs that are right today
@@ -467,7 +467,7 @@ None is applied. Each ran under walk on a copy; the five losses were `3.36596694
 +     dVh = a^T dh; dS = rows(sm_b, a, dh vh^T) / SQRT headDim
 ```
 
-`1.0 headDim` has the shape that row 989 refuses on the compiled path. The checker was not run on `SQRT headDim`: walk only, by my brief.
+`1.0 headDim` has the shape that R-989 refuses on the compiled path. The checker was not run on `SQRT headDim`: walk only, by my brief.
 
 **Vocabulary, `rows` on a matrix (two declarations) and `gather`.** They use the sizes that they declare.
 
@@ -487,14 +487,14 @@ None is applied. Each ran under walk on a copy; the five losses were `3.36596694
 
 **Vocabulary, the eight `replica` lines** of `Diag`, `PView`, `RowView`, `Row3View`, `HeadsView`, `UnheadsView`, `PlaneView` and `Transposed3`: deleted. The traits' defaults give the same arrays.
 
-**Not right today:** `SUM` without `[\ZZ32\]` in line 43. It runs under walk, and P-78 keeps the argument until row 731 is repaired.
+**Not right today:** `SUM` without `[\ZZ32\]` in line 43. It runs under walk, and P-78 keeps the argument until R-731 is repaired.
 
 ## 5. For the record
 
 **Defects.** No new defect. Two additions to rows that are full, so each needs a rewrite of its row, not a note (`ledger.py note ... --check` refused both for length):
 
-- Row 142: an untyped literal is bound the same way. Top-level `shp = [27 16; 16 16; 27 16]`, then `shp[2,0]`, gives `Non-object receiver ((27,16),(16,16),(27,16))`.
-- Row 989: `MicroGptFlat.fss:59` and `:66` write `1.0 headDim`, the same shape as `:82`. Row 474 hides them from the checker today. This is by reading, not by a run.
+- R-142: an untyped literal is bound the same way. Top-level `shp = [27 16; 16 16; 27 16]`, then `shp[2,0]`, gives `Non-object receiver ((27,16),(16,16),(27,16))`.
+- R-989: `MicroGptFlat.fss:59` and `:66` write `1.0 headDim`, the same shape as `:82`. R-474 hides them from the checker today. This is by reading, not by a run.
 
 **Sentences of the specification made false.** None; nothing was changed.
 
@@ -504,7 +504,7 @@ None is applied. Each ran under walk on a copy; the five losses were `3.36596694
 
 - The eight `replica` methods of C4's view objects repeat the defaults of `Array1`, `Array2` and `Array3`; C4 gives the same five losses without them. Meaning: a view object over a `Vector`, `Matrix` or `Array3` at base 0 needs only `get`, `put` and `init0`. Shown by: a copy of C4 with the lines removed, run under walk, losses as in section 4. Detail: section 2.4.
 - A model with every array sized and no `reflect` runs under walk when its sizes are written as numerals at the top call; a variable is refused as a size (`vocabSize is undefined.`), and walk does not infer a size that stands only inside a product. Meaning: way D4 of `array-design-ways.md` is open under walk today. Shown by: the probe of section 2.3. Detail: sections 2.3 and 3.
-- Each limit boxed in the walk-through is open at `e472857685`; batch 31 as planned repairs rows 988, 474 and 989 only. Detail: section 1.
+- Each limit boxed in the walk-through is open at `e472857685`; batch 31 as planned repairs R-988, R-474 and R-989 only. Detail: section 1.
 
 **Commands.** A walk run with a private caches folder, from the folder that holds the program: `FORTRESS_CACHES=<dir> JAVA_FLAGS="-Xmx4g -Xss64m -Djava.io.tmpdir=<tmp> -Dfortress.caches=<dir>" $FORTRESS_HOME/bin/fortress P.fss`, after writing four zero bytes to `<dir>/global.map`, as `explorations/coordinator/tools/mg-run.sh` does.
 
@@ -512,10 +512,10 @@ None is applied. Each ran under walk on a copy; the five losses were `3.36596694
 
 Each is a decision not taken. "Today" names the alternative that keeps the current state.
 
-1. **Do the notation's repairs go before the switch-over's remaining work?** Sources: P-85 and P-87 (the array decisions and decision D after the switch-over), PLAN's phases 4 and 5, your words of 2026-11-15. Ways: (a) today: the switch-over first; (b) one batch now of the rungs that do not wait for it: rows 133, 142, 156 in walk, 158, 177, 5, 84, 140, 141, 292, and row 50 if you want comprehensions; (c) only the rungs that take lines out of the model: rows 133, 142, 156, 158, 177.
+1. **Do the notation's repairs go before the switch-over's remaining work?** Sources: P-85 and P-87 (the array decisions and decision D after the switch-over), PLAN's phases 4 and 5, your words of 2026-11-15. Ways: (a) today: the switch-over first; (b) one batch now of the rungs that do not wait for it: R-133, R-142, R-156 in walk, 158, 177, 5, 84, 140, 141, 292, and R-50 if you want comprehensions; (c) only the rungs that take lines out of the model: R-133, R-142, R-156, R-158, R-177.
 2. **One parameter vector, or nine matrices?** Sources: P-9 and the Run C brief (Hsu's layout, 2026-09); the team's demos, which do not pack; section 2.2. Ways: (a) today: the vector, with views; (b) sketch 2: the vector, with sized views made once; (c) sketch 1: nine sized matrices in an object. Way (c) changes P-9 and the target of the APL program.
 3. **Do the sizes become static from the top?** Sources: the specification's two factories and the demos (section 2.3); decision D as drafted, which keeps run-time sizes behind two `reflect` bridges (2026-09-27); D4 of `array-design-ways.md` (2026-09-29). Ways: (a) today: unsized types, `reflect`; (b) decision D as drafted; (c) every size a static parameter, written as numerals once. Way (c) takes the sizes out of line 17's tuple, which P-9 fixes as the form, and fixes the batch size at each call.
 4. **May decision D, or way (c) of question 3, be applied under walk before microGPT compiles?** P-87 says no today. The patched program ran 40 of 40 under walk on 2026-09-29.
 5. **The diffs of section 4.** Apply the two to the model? Apply the three to the vocabulary? Today: none applied.
 6. **Which vocabulary operations move into the library now?** P-27 says they belong there; none has moved. Candidates: `gather`, `onehot`, `pick`, `rows`, the rank-3 product with `plane`, the float reader. Today: all stay in `FlatArrays` and `FlatData`.
-7. **Line 70.** Keep `transpose(onehot(...)) dX` until row 158 is repaired, or write the library's method now, `onehot(ids, vocabSize).t() dX`? Today: `transpose(...)`.
+7. **Line 70.** Keep `transpose(onehot(...)) dX` until R-158 is repaired, or write the library's method now, `onehot(ids, vocabSize).t() dX`? Today: `transpose(...)`.

@@ -1,6 +1,6 @@
 # Rung Y: the 2012 reading of `comprises` in the checker (climb batch 7C, `rung-comprises-checker`)
 
-problem: the count stage's `FortressLibrary` api row of 2 is one error counted twice, the compiled checker's refusal of `AnyIntegral`'s clause at `Library/FortressLibrary.fsi:436` ("its immediate subtype Integral is not eligible to extend it"), which stops the api before its overloading and return-type checks (ledger row 459; `explorations/compile-ladder/rung-comprises-checker/probes/checker-count-preedit.txt:5`, `explorations/compile-ladder/rung-comprises-checker/probes/checker-count-preedit-errors.txt:7`)
+problem: the count stage's `FortressLibrary` api row of 2 is one error counted twice, the compiled checker's refusal of `AnyIntegral`'s clause at `Library/FortressLibrary.fsi:436` ("its immediate subtype Integral is not eligible to extend it"), which stops the api before its overloading and return-type checks (ledger R-459; `explorations/compile-ladder/rung-comprises-checker/probes/checker-count-preedit.txt:5`, `explorations/compile-ladder/rung-comprises-checker/probes/checker-count-preedit-errors.txt:7`)
 spec: `Documentation/Specification/Prose/Language/types.tick:384-390` with `:277-283` (the later Types chapter, cited beside `Specification/` where it covers a topic: POSITIONS 2026-09-26, the lineage note) and `Papers/Welterweight/grammar.tick:21-22`; `Specification/basic/` is against the edit in the draft note at `Specification/basic/traits.tex:236-240`, a `\note` that rung X revises, and reads the clause at the type level at `Specification/basic/types-vals-vars.tex:600-604` (on rung X's list); its rendered rule for a plain extender is kept, the `Molecule` example at `Specification/basic/traits.tex:264-280`
 precedent: `explorations/reviews/anyintegral-comprises-ways/shadow-thc.py:46-64`, the narrow form with its switch, itself verbatim from `explorations/perf-probes/nat/shadow.patch:911-938`; the rule it extends is Sukyoung Ryu's `isEligibleToExtend` (`360905925`), stated by the team at `ProjectFortress/compiler_tests/Compiled10.i.fss:13-21`
 deviation: the switch `aicwNarrow` is gone, so the disjunct reads `(!tt.getArgs.isEmpty && everyKnownSubtypeListed(tt, comprises, analyzer))` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala:261-262`); the shadow's provenance comment is replaced by a one-sentence doc comment (`:273-274`); the comment above `isEligibleToExtend` gains the rule's fourth case (`:252-255`); the shadow's two other switches (the broad form and the instance rule) and `extendsSomeInstance` are not taken (`explorations/compile-ladder/rung-comprises-checker/probes/shadow-vs-landed.txt`); against the specification's spelling, the rule applies to every generic subtrait, the decision's "generic child", not only to one "with static parameters the closed trait does not have", as the judgement's proposed text words it (`explorations/reviews/anyintegral-comprises-judgement.md:105`)
@@ -16,8 +16,8 @@ The harness refused this session's write of `REPORT.md`, so this text is the str
 
 Section 1 of the batch record asks one question, Q1, whether the batch runs alone or inside batch N's first run; it changes nothing here. Read from the record and followed:
 - the count is declared as measured on the base: 75, which is the prediction, 10 plus 65;
-- the hole a program's own integer type opens is a new row, home 3, its capture already on file (row 487, the number the gather kept);
-- row 459 closes.
+- the hole a program's own integer type opens is a new row, home 3, its capture already on file (R-487, the number the gather kept);
+- R-459 closes.
 
 ## 2. Where the fix belongs
 
@@ -35,8 +35,8 @@ The rule is Ryu's of 2009-04-17 (`360905925`, "[static checker] Implemented comp
 
 The tree admits an unlisted intermediate trait in four ways:
 1. **Case 3, the intermediate trait's own clause.** In `Compiled10.i.fss:29`, `trait S extends Ttt comprises { O, P }` is eligible because each entry of its own clause is. This is not open to `Integral`. The later Types chapter lets a generic trait's clause list only types it determines (`types.tick:277-283`), which for `Integral[\I\]` means its parameter.
-2. **The self-type idiom.** `comprises I`, with the filter at `TypeHierarchyChecker.scala:267` (`:262` on the base) dropping the type variable (Ryu's `3a8ad3b67`; the compiler library's `Library/CompilerAlgebra.fsi:16`, `:24`). Refused by route A (POSITIONS 2026-09-24), and it overflows walk (row 407).
-3. **The 2008 clause on `Integral[\I\]`.** Refused by the listed-type check at `:220-242`, five "does not extend Integral[\I\]" errors (row 459's text).
+2. **The self-type idiom.** `comprises I`, with the filter at `TypeHierarchyChecker.scala:267` (`:262` on the base) dropping the type variable (Ryu's `3a8ad3b67`; the compiler library's `Library/CompilerAlgebra.fsi:16`, `:24`). Refused by route A (POSITIONS 2026-09-24), and it overflows walk (R-407).
+3. **The 2008 clause on `Integral[\I\]`.** Refused by the listed-type check at `:220-242`, five "does not extend Integral[\I\]" errors (R-459's text).
 4. **Ryu's 2009 deletion of the clause**, leaving the "not yet" comment (`3d2849cef`; `.fsi:434`).
 
 The revival wrote the accommodation twice, both times as a shadow behind a switch:
@@ -45,7 +45,7 @@ The revival wrote the accommodation twice, both times as a shadow behind a switc
 
 The decision names the narrow form, and that is what was followed. The method body is character for character the shadow's (section 6).
 
-**Counting sites.** The eligibility rule is applied at one call site (`:204`) and one recursion (`:267`). The message is written once (`:206-208`). Two other rules in the same method are separate from this one and are not this rung's: the listed-type check (`:220-242`) and the ellipsis rule (`:209-212`, row 354). No second site in the file needs the same repair.
+**Counting sites.** The eligibility rule is applied at one call site (`:204`) and one recursion (`:267`). The message is written once (`:206-208`). Two other rules in the same method are separate from this one and are not this rung's: the listed-type check (`:220-242`) and the ellipsis rule (`:209-212`, R-354). No second site in the file needs the same repair.
 
 ## 4. What the specification settles
 
@@ -144,10 +144,10 @@ No switch or system property is left: the diff reads no `ProjectProperties`. The
 - It applies to every generic immediate subtrait, `tt` with static arguments (`:261`), including one the closed trait's clause could list. The decision's words, "a generic child", match this. The judgement's proposed wording, "a trait with static parameters the closed trait does not have", is narrower (`explorations/reviews/anyintegral-comprises-judgement.md:105`, repeated at `explorations/coordinator/CLIMB-BATCH-7C.md:133`).
 - The "types the checker knows" are the trait table's (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala:99-110`): the unit being checked and every api in its global environment, not another component.
 - "Extends it" means names it in its `extends` clause: an immediate extender, trait or object alike, since `TraitIndex` covers both (`ProperTraitIndex`, `ObjectTraitIndex`). The condition then holds of every type below, by transitivity.
-- The name is compared by its simple text (`:279`). The extenders of a trait of the same name in another api are counted too. It can refuse a true clause, and it can satisfy "at least one" for a generic subtrait nothing extends, when an unrelated trait of the same simple name in an api of the environment has an extender below a listed type (`explorations/compile-ladder/rung-comprises-checker/probes/skeptic/name-collision.txt`; row 490).
+- The name is compared by its simple text (`:279`). The extenders of a trait of the same name in another api are counted too. It can refuse a true clause, and it can satisfy "at least one" for a generic subtrait nothing extends, when an unrelated trait of the same simple name in an api of the environment has an extender below a listed type (`explorations/compile-ladder/rung-comprises-checker/probes/skeptic/name-collision.txt`; R-490).
 - "Below a listed type" is `comprisesContains`: a subtype of a trait type in the clause, under the extender's own static parameters. A type variable in the clause is skipped.
 
-The rule's result can only turn a refusal into an acceptance: it is a third disjunct, and `isEligibleToExtend`'s value feeds nothing but the error at `:204-208`. Its subtype queries are another matter: they move the body checker's errors on the distance stage, deterministically (section 8, row 488).
+The rule's result can only turn a refusal into an acceptance: it is a third disjunct, and `isEligibleToExtend`'s value feeds nothing but the error at `:204-208`. Its subtype queries are another matter: they move the body checker's errors on the distance stage, deterministically (section 8, R-488).
 
 ## 7. The count stage, before and after
 
@@ -232,7 +232,7 @@ The record expected by reading that H2's 2 would go and nothing else would move.
 
 So removing the H2 errors moves nothing else, and running the narrow rule's subtype queries in the hierarchy pass is what moves the body checker's errors. The families are the ones FACTS, "The true distance to the switch-over", records as moving between setups and not between repeated runs of one setup (`explorations/compile-ladder/rung-result-bounds/probes/distance-AB-any.txt`), and `explorations/coordinator/tools/distance/compare.sh:16-18` reads such a move as variation. The same sites differ on file: `explorations/compile-ladder/rung-tabulate/probes/distance-base-variation.txt:24-29`, `:52-53` (two runs of one tree in two directories, with `BIG ||`'s message and the `Comprehension` site) and `explorations/compile-ladder/rung-exclusion-remainder/probes/distance-variation-post.txt:26` (this same `UniqueItem` error in one of two runs whose libraries differed in two unrelated lines). The mechanism is not established; the candidate is the trait table's memos of `parents` and `excludesClause`, keyed by `TraitType` alone and shared across analyzers (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala:81-97`), the skeptic's section 8.
 
-It gets row 488, home 3.
+It gets R-488, home 3.
 
 ## 9. The ladder subset
 
@@ -246,14 +246,14 @@ Every name the two tests and the edit add was grepped in `ProjectFortress/tests/
 
 ## 11. Every measured defect and its home
 
-- **Row 459, the clause refused: repaired, home 1.** The assertions are `ComprisesGenericSubtrait.fss`'s three, which pass (`explorations/compile-ladder/rung-comprises-checker/probes/post-edit-tests.txt`), and the link that precedes them. The row closes.
+- **R-459, the clause refused: repaired, home 1.** The assertions are `ComprisesGenericSubtrait.fss`'s three, which pass (`explorations/compile-ladder/rung-comprises-checker/probes/post-edit-tests.txt`), and the link that precedes them. The row closes.
 - **The false list: not a defect but kept behaviour, guarded.** `XXXComprisesGenericUnlisted` is a gated expected failure that goes red if the rule is broadened (`explorations/compile-ladder/rung-comprises-checker/probes/broad-red.txt`).
-- **The hole, row 487: home 3.** A type declared in another unit below a generic subtrait of a closed trait is accepted. The probe and capture are already on file: `explorations/reviews/anyintegral-comprises-ways/probes/UserIntegralTrait.fss` and `explorations/reviews/anyintegral-comprises-ways/captures/probes/user-integral.txt`, with 0 errors on the tree and under both forms. It is not measured again.
+- **The hole, R-487: home 3.** A type declared in another unit below a generic subtrait of a closed trait is accepted. The probe and capture are already on file: `explorations/reviews/anyintegral-comprises-ways/probes/UserIntegralTrait.fss` and `explorations/reviews/anyintegral-comprises-ways/captures/probes/user-integral.txt`, with 0 errors on the tree and under both forms. It is not measured again.
 
   It is not home 2 although the specification's later word settles it. Every value of a closed trait belongs to a listed type (`types.tick:384-390`; `grammar.tick:21-22`). But no gated test can hold that answer today. An `XXX` compile test demands that the compile fail, which the checker does not yet do, and a plain test would pin the wrong answer (FACTS, "The XXX expected-failure mechanism in compiler_tests/ and library_tests/ can express a compile-stage failure only").
 
   The sound check is at an object declaration, where values are made: Welterweight's D-Object (`Papers/Welterweight/fig-wellformeddecls.tick:66-85`), whose premises state no `comprises` condition, so the check is a derived one. It is a candidate for batch 8 or later.
-- **The distance stage's BR move, row 488: home 3.** It is caused by the edit's `everyKnownSubtypeListed` queries, deterministically (section 8). The specification says nothing of whether a checker's diagnostics may depend on anything but the program. The captures are the three named in section 8 and the skeptic's `explorations/compile-ladder/rung-comprises-checker/probes/skeptic/distance-attribution.txt`.
+- **The distance stage's BR move, R-488: home 3.** It is caused by the edit's `everyKnownSubtypeListed` queries, deterministically (section 8). The specification says nothing of whether a checker's diagnostics may depend on anything but the program. The captures are the three named in section 8 and the skeptic's `explorations/compile-ladder/rung-comprises-checker/probes/skeptic/distance-attribution.txt`.
 
 The rung measured no other defect.
 
@@ -266,7 +266,7 @@ The rung measured no other defect.
 3. **The guard has two arms**: `zElig`'s shape, and a generic subtrait with a known object extender outside the list. This guards both conditions of `everyKnownSubtypeListed`, `nonEmpty` and `forall`. The alternative was `zElig` verbatim, which guards only `nonEmpty`.
 4. **The test's own names, and one file for both accepted shapes.** This follows the record's "and `zElig2`'s shape beside it". The alternative was two plain tests.
 5. **The ladder subset is one file**, the only one on file whose first error is this refusal.
-6. **Row 488 is opened for the BR move**, following rung D's decision (POSITIONS 2026-09-26) that an output difference the tree shows between runs is a ledger row. The alternative was to leave it to the FACTS sentence that records the families' variation.
+6. **R-488 is opened for the BR move**, following rung D's decision (POSITIONS 2026-09-26) that an output difference the tree shows between runs is a ledger row. The alternative was to leave it to the FACTS sentence that records the families' variation.
 7. **The header comment of `checkDeclComprises` (`:143-147`) is not edited.** It restates the rule's three cases and does not name the fourth. The record allows `isEligibleToExtend` with its comment and one method, and an edit outside them is a stop. The point goes to the review (`forPavol`). The team's own statement in `Compiled10.i.fss:15-21`, an existing test, is likewise left.
 
 ## 13. Stops
@@ -283,7 +283,7 @@ None met:
 
 - The Scala edit as a diff (section 6).
 - The count stage's move api by api: `FortressLibrary` 2 → 132 and nothing else, 10 → 75. The 66 by name against the ways note's list, identical (section 7).
-- The new rows 487 (the hole) and 488 (the BR move).
+- The new R-487 (the hole) and 488 (the BR move).
 
 All of this is also in `explorations/compile-ladder/rung-comprises-checker/probes/lists-for-pavol.txt`.
 

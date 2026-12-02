@@ -19,7 +19,7 @@ This is a measurement probe on the branch `wip/probe-where-clauses`, in the work
 |---|---|---|---|
 | `SUM`'s fusion pairs with `MAX` and `MIN` (433) | 6 | Four errors: `SumReduction` (bound `AdditiveGroup`) names `MaxReduction[\T\]`, `MinReduction[\T\]` and their pairs, whose bounds it does not meet. Two errors: the `distribute` overloads answer a pair over `Maybe[\T\]`, where the inherited `distribute` answers a pair over `T`. No bound fixes those two. | **Yes: removal.** Only the team's experimental `Generator2` reaches these declarations, and none of its answers change. A `where` clause would clear only 4 of the 6. |
 | `AnyList`'s `\|\|`, `addLeft`, `addRight`, and the list comprehension's unwrap (636) | 4 | `AnyList` and `AnyCovColl` are supertraits with no element type. Their bodies call functions that need a `List[\E\]` or a `CovariantCollection[\T\]`. | **Yes.** `\|\|` moves into `List[\E\]` through one private generic helper. `addLeft`/`addRight` become `singleton(e) \|\| self`. The unwrap takes `cast[\CovariantCollection[\T\]\]`. Walk prints the same 14 lines on a probe before and after. |
-| The identities' numeral fallback (436) | 2 | `else => 0` and `else => 1` answer a numeral where `T` is declared. | **Yes, for the checker:** `cast[\T\](0)` and `cast[\T\](1)`, the device the branches above already use. Row 436's own defect (an empty sum over a non-number group has no zero) stays. |
+| The identities' numeral fallback (436) | 2 | `else => 0` and `else => 1` answer a numeral where `T` is declared. | **Yes, for the checker:** `cast[\T\](0)` and `cast[\T\](1)`, the device the branches above already use. R-436's own defect (an empty sum over a non-number group has no zero) stays. |
 | `LexicographicOrder`'s `CMP` (634, list half) | 1 | `a CMP b` on values of the unbounded element type `E`. | **No.** Each device loses something the judgement on record weighed. Clearing it needs a list to be ordered exactly when its elements are: conditional extension. |
 
 - **Distance with all three edits: 49 to 37.** Exactly the twelve sites above go, and none appear.
@@ -30,11 +30,11 @@ This is a measurement probe on the branch `wip/probe-where-clauses`, in the work
 
 The sites are rows of `explorations/compile-ladder/gate/distance-sites.tsv`. Line numbers are `main`'s.
 
-**Row 433, six errors** (`Library/FortressLibrary.fss`):
+**R-433, six errors** (`Library/FortressLibrary.fss`):
 
 1. `wellformed`, `:3421`. `distribute(r: MaxReduction[\T\])` sits in `object SumReduction[\T extends AdditiveGroup[\T\]\]` (`:3417`). `MaxReduction`'s bound is `StandardMax[\T\]` (`:3456`).
 2. `wellformed`, `:3423`. The same with `MinReduction` (bound `StandardMin`, `:3447`).
-3. `wellformed`, reported at `:3405`, for the body `MaxSumReductionPair[\T\]` at `:3422`. The checker reports a call's unmet bound at the callee's declaration (ledger row 720).
+3. `wellformed`, reported at `:3405`, for the body `MaxSumReductionPair[\T\]` at `:3422`. The checker reports a call's unmet bound at the callee's declaration (ledger R-720).
 4. `wellformed`, reported at `:3411`, for `MinSumReductionPair[\T\]` at `:3424`.
 5. `return-type`, `:3421` against `:3233`. The overload answers `PossibleReductionPair[\Maybe[\T\]\]`. The inherited `distribute(r: Any)` of `ActualReduction[\R,L\]` answers `PossibleReductionPair[\T\]`. Static parameters are invariant, so the overload's result does not fit the inherited one.
 6. `return-type`, `:3423`. The same for the `MinReduction` overload.
@@ -53,29 +53,29 @@ Errors 5 and 6 do not depend on any bound. I wrote a scratch component of the sa
         return type of (Red[\T,T\], Any)->Pair[\T\] @ ...:11:5-47
     File LiftedPairReturn.fss has 1 error.
 
-So the ledger's designed fix, a `where` clause per overload (row 433's notes), would clear errors 1 to 4 and leave 5 and 6.
+So the ledger's designed fix, a `where` clause per overload (R-433's notes), would clear errors 1 to 4 and leave 5 and 6.
 
 The team saw the underlying problem: "This lifting type should be replaced with the type L of ReductionPair[\R, L\] returned by r.distribute(q). But, we do not have any way to capture the type L...." (`Library/Generator2.fss:170-173`, Emoto 2009, present at `a874948ac`).
 
-**Row 636, four errors** (`Library/List.fss`):
+**R-636, four errors** (`Library/List.fss`):
 
 7. `:88`, `app(self,f)` in `trait AnyList`. `self` and `f` are `AnyList`s, and `app` takes `List[\E\]` and `List[\F\]` (`:93`). The team's comment that would have said every `AnyList` is a `List[\E\]`, "comprises List[\E\] where [\E\]", remains a comment (`:87`; `List.fsi:56`, "Not yet").
 8. `:89`, `addL(e,self)`, for the same reason (`:102`).
 9. `:90`, `addR(self,e)`, for the same reason (`:105`).
 10. `:179`, `cc.toImmutableArray()` on an `AnyCovColl`. `toImmutableArray` belongs to `CovariantCollection[\T\]` (`Library/CovariantCollection.fss:71-78`, `:144-146`).
 
-**Row 436, two errors:**
+**R-436, two errors:**
 
 11. `FortressLibrary.fss:3367`, `additiveIdentity`: body type `OR(IntLiteral,T)`, from `else => 0` at `:3380`.
 12. `:3384`, `multiplicativeIdentity`: the same, from `else => 1` at `:3397`.
 
-**Row 634, list half, one error:**
+**R-634, list half, one error:**
 
 13. `FortressLibrary.fss:2063`, `fn(a:E,b:E): TotalComparison => a CMP b` in `LexicographicOrder[\T extends LexicographicOrder[\T,E\],E\]` (`:2058`). `E` is unbounded, and `List[\E\]` extends it at every `E` (`List.fss:112`).
 
 ## A.2 The edits, built as shadow patches
 
-### A.2.1 Row 433: remove the `MAX`/`MIN` fusion with `SUM`
+### A.2.1 R-433: remove the `MAX`/`MIN` fusion with `SUM`
 
 I removed these from `FortressLibrary.fss`:
 
@@ -106,7 +106,7 @@ None of them is in the api.
 - A per-type witness `typecase` can name `MaxSumReductionPair[\ZZ32\]`. But the method must still answer `PossibleReductionPair[\T\]`, so errors 5 and 6 stay, and a cast to that type would be false at run time.
 - The team's own attempt, `distribute[\K\](r: ActualReduction[\R,K\])`, is commented out beside "a hack to avoid the error of overloaded methods" (`:3232-3237`; also `Generator2.fss:75-84`).
 
-### A.2.2 Row 636: put `AnyList`'s bodies where the element type is known
+### A.2.2 R-636: put `AnyList`'s bodies where the element type is known
 
     @@ Library/List.fss, trait AnyList
     -    opr ||(self, f:AnyList): AnyList = app(self,f)
@@ -132,7 +132,7 @@ This is double dispatch through private generic methods. `List` already uses the
 - **What moves under walk.** Nothing. A probe of 14 values printed each list and which of `List[\ZZ32\]`/`Number`/`Object`/`Any` it is. The cases: heterogeneous `||`, `addLeft("y")` and `addRight(2.5)` on a `List[\ZZ32\]`, typed, untyped, empty and filtered comprehensions. The base and the edit print identical output (for example `e = <|1, 2, 2.5|> ZZ32:false Number:true Object:false Any:false`).
 - **Cost.** Two private abstract methods on `AnyList`, two bodies on `List`, one more dispatch on a heterogeneous `||`, and a run-time check in every list comprehension's unwrap. No test or probe trips that check.
 
-### A.2.3 Row 436: cast the fallback
+### A.2.3 R-436: cast the fallback
 
     -        else => 0
     +        else => cast[\T\](0)
@@ -143,13 +143,13 @@ This is double dispatch through private generic methods. `List` already uses the
 - **What moves under walk.** Only runs that reach the fallback, which means a non-number `T`. There the numeral was never a `T` anyway. `XXXEmptyGroupSumRungF` stays an expected failure: on the base it raises a `ProgramError` at `FortressLibrary.fss:1315`, on the edit `FortressException: CastError`; both report "OK Saw expected exception".
 - **What it leaves.** The empty sum's missing zero. Fixing that is `HasIdentity` (A.6, B.4).
 
-### A.2.4 Row 634's list half: no edit works
+### A.2.4 R-634's list half: no edit works
 
 I checked each device against `explorations/reviews/tuple-comparisons-judgement.md` section 2:
 
 - **Bound `LexicographicOrder`'s `E`** (its way 1c). Every `List[\E\]` would then need an ordered `E`, so lists of tuples, functions and `()` would be refused, against P-42, and the pins in `ResultBoundsRungB.fss:48-59` would stop.
 - **A `typecase` per element type** (way 7). It has no answer for user types or lists of lists.
-- **An `Any` fallback** (way 6). Either lists of floats are lost, or the declared `TotalComparison` breaks. The compiled dispatcher also dies on that shape (row 537).
+- **An `Any` fallback** (way 6). Either lists of floats are lost, or the declared `TotalComparison` breaks. The compiled dispatcher also dies on that shape (R-537).
 - **No place in the library holds `E`'s order** where a declaration could be moved to.
 
 ## A.3 Checks run (Part A)
@@ -170,7 +170,7 @@ I checked each device against `explorations/reviews/tuple-comparisons-judgement.
         class R3 2 -> 0; class F1 4 -> 0; class I3 2 -> 0; class NM 3 -> 2; class OT 12 -> 9
         unit component FortressLibrary 43 -> 35; unit component List 5 -> 1
 
-I also compared the run's `errors.tsv` with `distance-sites.tsv` site by site, with line numbers masked. Exactly the twelve sites of rows 433, 636 and 436 are gone, nothing is new, and site 18 (`CMP`) stays. The table reports `#crash none` and `#shadow every shadow edit matched`. The run took `#seconds 976`, alongside batch 16. That is not a timing to compare.
+I also compared the run's `errors.tsv` with `distance-sites.tsv` site by site, with line numbers masked. Exactly the twelve sites of R-433, R-636 and R-436 are gone, nothing is new, and site 18 (`CMP`) stays. The table reports `#crash none` and `#shadow every shadow edit matched`. The run took `#seconds 976`, alongside batch 16. That is not a timing to compare.
 
 ## A.5 The walk folder in one JVM
 
@@ -182,7 +182,7 @@ To keep to one JVM, I ran the folder as a single `SystemJUTest` instead of four 
 
 ## A.6 What the team left, and the smallest piece of language
 
-**Row 634's list half.** What the team left:
+**R-634's list half.** What the team left:
 
 - The grammar: `TraitTypeWhere(BaseType, Option<WhereClause>)` (`Fortress.ast:1697`).
 - A test that only parses the form, `tests/conditionalExtension.fss`. Per the curator, it is a superseded design.
@@ -194,9 +194,9 @@ The smallest piece of language is conditional extension of one trait: `List[\E\]
 
 **The other three groups, had the team's own design been wanted:**
 
-- **Row 433:** method `where` clauses, plus a way to name the pair's lifted type. For the second, the team left only the commented generic method and Emoto's comment.
-- **Row 636:** the comment `comprises List[\E\] where [\E\]` (`List.fsi:56`, `List.fss:87`), with the checker opening an `AnyList` as a `List[\E\]` at a fresh `E`. Today it opens only `nat`/`int` variables (F-121, F-146). The api adds: "This should not be necessary in the presence of true type inference." (`List.fsi:50-54`).
-- **Row 436:** `HasIdentity`'s `where { T coerces Identity[\ODOT\] }` (`algebraic-constraints.tex:772-797`), and the commented `Monoid` with `self.zero : T` (`FortressLibrary.fss:3189-3194`).
+- **R-433:** method `where` clauses, plus a way to name the pair's lifted type. For the second, the team left only the commented generic method and Emoto's comment.
+- **R-636:** the comment `comprises List[\E\] where [\E\]` (`List.fsi:56`, `List.fss:87`), with the checker opening an `AnyList` as a `List[\E\]` at a fresh `E`. Today it opens only `nat`/`int` variables (F-121, F-146). The api adds: "This should not be necessary in the presence of true type inference." (`List.fsi:50-54`).
+- **R-436:** `HasIdentity`'s `where { T coerces Identity[\ODOT\] }` (`algebraic-constraints.tex:772-797`), and the commented `Monoid` with `self.zero : T` (`FortressLibrary.fss:3189-3194`).
 
 ## A.7 The code generator and `NatParam`'s clause
 
@@ -222,7 +222,7 @@ A six-line component (`tmp/probe/np/NatParamWhere.fss`) compiles through the che
 I then built a scratch `CodeGen.java` that lets through a clause of bindings only (nothing tracked was changed):
 
 - `NatParamWhere` compiles and runs (`PASS`).
-- The gated `compiler_tests/XXXNatOpenRun.fss` compiles, then fails verification: `java.lang.VerifyError: Bad type on operand stack ... Type 'XXXNatOpenRun$NatParamT' ... is not assignable to 'XXXNatOpenRun$Nt?n#3?'`. The call passes the trait value with no class test and no size read: the open half of F-146 and row 307.
+- The gated `compiler_tests/XXXNatOpenRun.fss` compiles, then fails verification: `java.lang.VerifyError: Bad type on operand stack ... Type 'XXXNatOpenRun$NatParamT' ... is not assignable to 'XXXNatOpenRun$Nt?n#3?'`. The call passes the trait value with no class test and no size read: the open half of F-146 and R-307.
 
 So for `NatParam` the code generator needs two things: the guard relaxed for bindings-only clauses, and code that opens a value at a call.
 
@@ -230,9 +230,9 @@ So for `NatParam` the code generator needs two things: the guard relaxed for bin
 
 **Decisions** (no POSITIONS entry covers any of them):
 
-1. Row 433 by removal. No typecase can clear errors 5 and 6.
+1. R-433 by removal. No typecase can clear errors 5 and 6.
 2. `LiftedCommutativeMonoidReduction` removed too. Nothing else uses it, and the test cannot name it (walk: "Function LiftedCommutativeMonoidReduction is not defined.").
-3. Row 636 through private helpers rather than making `AnyList`'s methods abstract, which would touch `List.fsi`.
+3. R-636 through private helpers rather than making `AnyList`'s methods abstract, which would touch `List.fsi`.
 4. `cast[\T\](0)` rather than `throw`, matching the branches above it.
 5. The walk folder as one JVM, and microGPT's pair run sequentially; `mg-run.sh` starts both at once.
 
@@ -240,7 +240,7 @@ So for `NatParam` the code generator needs two things: the guard relaxed for bin
 
 **For FACTS.**
 
-- Two of row 433's errors are the overloading rule over invariant static parameters, not an unmet bound, so a method `where` clause clears 4 of the 6 (A.1, with its command and output).
+- Two of R-433's errors are the overloading rule over invariant static parameters, not an unmet bound, so a method `where` clause clears 4 of the 6 (A.1, with its command and output).
 - Twelve of the thirteen errors clear with library edits, taking the distance from 49 to 37 with nothing new (A.4).
 - The code generator refuses `NatParam`'s clause only at the trait guard; past it, opening a value at a call fails verification (A.7).
 
@@ -252,8 +252,8 @@ So for `NatParam` the code generator needs two things: the guard relaxed for bin
 
 **Questions for the curator.**
 
-- Row 433: remove the `MAX`/`MIN` fusion (every answer stays the same; the fast path goes), or keep it and wait for a design of `distribute`'s result type that nothing the team left supplies.
-- Row 436: does the missing zero wait for `HasIdentity`?
+- R-433: remove the `MAX`/`MIN` fusion (every answer stays the same; the fast path goes), or keep it and wait for a design of `distribute`'s result type that nothing the team left supplies.
+- R-436: does the missing zero wait for `HasIdentity`?
 
 ---
 
@@ -265,9 +265,9 @@ I built these by compiling the changed Scala and Java files with `scalac`/`javac
 
 | Form | Clears, with the team's spelling in the library | Soundness tests | Hole measured |
 |---|---|---|---|
-| 1. A type variable in a `comprises` clause, opened at a call (`AnyList`) | `app(self,f)`: 1 of row 636's 4 | escape refused; two values not taken as one; the Amin–Tate shape refused | none in this form |
-| 2. A `where` constraint read as a bound (row 677) | row 433's 4 `wellformed` errors; its 2 `return-type` errors stay, as A.1 predicted | calls with an unmet constraint on the function's own parameter are refused | a constraint on the enclosing trait's parameter is not checked at a dotted call |
-| 3. Conditional extension, by the accepted rule | row 634's `CMP` | lists of numbers and of strings compare; a list of functions does not; a vector of numbers adds, a vector of strings does not | a member checked under the condition stays callable where the condition fails |
+| 1. A type variable in a `comprises` clause, opened at a call (`AnyList`) | `app(self,f)`: 1 of R-636's 4 | escape refused; two values not taken as one; the Amin–Tate shape refused | none in this form |
+| 2. A `where` constraint read as a bound (R-677) | R-433's 4 `wellformed` errors; its 2 `return-type` errors stay, as A.1 predicted | calls with an unmet constraint on the function's own parameter are refused | a constraint on the enclosing trait's parameter is not checked at a dotted call |
+| 3. Conditional extension, by the accepted rule | R-634's `CMP` | lists of numbers and of strings compare; a list of functions does not; a vector of numbers adds, a vector of strings does not | a member checked under the condition stays callable where the condition fails |
 | 4. `HasIdentity` | not built: it needs a `coerces` constraint, a fourth kind of clause | — | — |
 
 **Distance runs:**
@@ -313,7 +313,7 @@ I built these by compiling the changed Scala and Java files with `scalac`/`javac
 - `addL`/`addR` stay, now on `(AnyList & {List[\E\]})`. Their element-type inference over `Any` fails as it does in Part A.
 - The comprehension stays. `AnyCovColl` has no clause, and the opening applies to arguments, not to method receivers.
 
-## B.2 A `where` constraint read as a bound (row 677)
+## B.2 A `where` constraint read as a bound (R-677)
 
 **Lines changed:**
 
@@ -323,7 +323,7 @@ I built these by compiling the changed Scala and Java files with `scalac`/`javac
 **Tests:**
 
 - `WhereBoundMethodChecker`: before, "No such method T.show."; after, `OK`.
-- `XXXWhereBoundChecker` (row 677's gated reproducer): before, "No such method U.f." After, the checker accepts it and the code generator refuses: "Don't know how to compile this kind of FnDecl. node = g[\U extends Object\](u:U):String". It is red, ready for promotion to a code-generator `XXX` test.
+- `XXXWhereBoundChecker` (R-677's gated reproducer): before, "No such method U.f." After, the checker accepts it and the code generator refuses: "Don't know how to compile this kind of FnDecl. node = g[\U extends Object\](u:U):String". It is red, ready for promotion to a code-generator `XXX` test.
 - `XXXWhereBoundCallChecker` (red, the hole):
   - `g("s")` is refused: "[\U extends Object Shows\]U->String is not applicable to an argument of type String".
   - `Holder[\String\]("s").showIt()`, whose method constrains its trait's `T`, is accepted. Before the `STypesUtil` fold, both calls were accepted.
@@ -367,7 +367,7 @@ In the specification's design, yes. Its one clause is `where { T coerces Identit
 
 I probed it with `tmp/probe/hi/HasIdentityProbe.fss`: `zeroOf[\T extends HasId[\T\]\](): T = Identity` gives "Function body has type Identity, but declared return type is T." The checker parses the clause and ignores it. I did not build it.
 
-## B.5 What the code generator would then need (row 701)
+## B.5 What the code generator would then need (R-701)
 
 - **Bindings-only clauses** (`NatParam`, `AnyList`): `forTraitDecl`'s guard (`CodeGen.java:5027`) relaxed. A.7 shows that suffices for the class.
 - **Opening a value at a call:** a test of the value's class, then its type or size argument read off its run-time descriptor. The dispatcher already does this when it calls a generic arm through its closure table (`OverloadSet.java:1029-1068`). Today the code generator emits a direct call that fails verification (A.7).
@@ -390,7 +390,7 @@ I probed it with `tmp/probe/hi/HasIdentityProbe.fss`: `zeroOf[\T extends HasId[\
 
 - An enclosing-parameter constraint is not checked at a dotted call (`XXXWhereBoundCallChecker`).
 - A member checked under the condition stays callable where the condition fails (`XXXCondExtendMemberChecker`).
-- Row 677's reproducer now reaches the code generator's FnDecl refusal (`XXXWhereBoundChecker`).
+- R-677's reproducer now reaches the code generator's FnDecl refusal (`XXXWhereBoundChecker`).
 
 **For FACTS.**
 

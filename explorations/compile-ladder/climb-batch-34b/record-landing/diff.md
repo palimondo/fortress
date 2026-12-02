@@ -10,7 +10,7 @@
 - C10, F-353, the pass: the raise strings' sentence scoped by "There" to the scratch tree, and on `main` a raise string names the simple name; "but for" now "except for", for the cold reader; +82, 79 the owed clause. Ground: the review, section 1.
 - C11, F-381, and C12, F-388, the pass: each Detail names rung C's report section that its new sentence comes from. Ground: rung C's `REPORT.md`.
 - C13, C14, F-390, the pass: the indices' agreement with `init` kept, the read-back with the verifier off to the report; 1965 to 1902. Ground: the review, section 1.
-- C15, C16, F-396, the pass: the title cut to "a program compiled against them can run ..., as one that prints a line does"; the departures from walk as the review lists them, rows 1091, 1099, 1098, 994, 1101, 1102, 1103; the stamp and the class path script to the report; +307, under the owed list and title. Ground: the review, section 1.
+- C15, C16, F-396, the pass: the title cut to "a program compiled against them can run ..., as one that prints a line does"; the departures from walk as the review lists them, R-1091, R-1099, R-1098, R-994, R-1101, R-1102, R-1103; the stamp and the class path script to the report; +307, under the owed list and title. Ground: the review, section 1.
 - C17, F-24, made false: a helper raises by the simple name, which walk reads back from the class name that `LibraryNames` gives; walk's answers unchanged. Ground: the review, finding 4; `StaticNativeApp.java:273-282`.
 - C18, F-312, made false: at a zero divisor each helper raises `DivisionByZero` by its simple name, which `LibraryNames` maps. Ground: finding 4.
 - C19, F-332, made false: "the prelude's exception" now "the exception of the library in use". Ground: finding 4.
@@ -30,19 +30,19 @@
 Lines at `00bde0ee4`.
 - Rewritten, stale, 17: C28 (`:9`), C30 to C33 (`:11`, `:12`, `:13`, `:57`), C38 (`:71`), C42 (`:101`), C45 (`:720`), C46 (`:885`), C48 (`:903`), C49's fix (`:908`), C50 (`:922`), C51 (`:926`), C52 to C55 (`:928` to `:931`).
 - Rewritten, made false, 1: C29 (`:10`).
-- Built, 6: C35 (`:64`), C36 (`:65`), C37 (`:70`), C39 (`:72`), C40 (`:73`); C34, new, climb batch 34b's phase line, homing rows 1099 and 1100.
+- Built, 6: C35 (`:64`), C36 (`:65`), C37 (`:70`), C39 (`:72`), C40 (`:73`); C34, new, climb batch 34b's phase line, homing R-1099 and R-1100.
 - New, 1: C56, run 2's forks, item 620.
 - Moved whole, 2: C47 (`:896`, item 597), C49 (`:905`, item 601).
 - Cut to a pointer: none.
 - C57, PLAN-history: "Climb batch 34b's landing, 2026-11-21", 37 lines under 8 headings.
-- To read: `:13`, "Next", and `:928`, row 1098 with no default.
+- To read: `:13`, "Next", and `:928`, R-1098 with no default.
 
 ## The review queue
 
-- C58, item 616, new, routine by the review if the dates confirm the principles: the export rule, the text's or the team note's (row 1098); no default on record; needed by item 2 of the list for the batch after.
-- C59, item 617, new, routine: `FValue.asString`'s typing in each set, fork C3 (rows 1101, 1102); default kept; needed by item 3.
-- C60, item 618, new, routine, told: fork B2's premise false (row 994); default row 994 first; needed by the batch after.
-- C61, item 619, new, routine, told: the reserved points (rows 1102, 1103); default as landed; needed by item 3.
+- C58, item 616, new, routine by the review if the dates confirm the principles: the export rule, the text's or the team note's (R-1098); no default on record; needed by item 2 of the list for the batch after.
+- C59, item 617, new, routine: `FValue.asString`'s typing in each set, fork C3 (R-1101, R-1102); default kept; needed by item 3.
+- C60, item 618, new, routine, told: fork B2's premise false (R-994); default R-994 first; needed by the batch after.
+- C61, item 619, new, routine, told: the reserved points (R-1102, R-1103); default as landed; needed by item 3.
 - C62, item 620, new, routine: forks C1, C2, C4, C5, C6; default as landed; needed by no planned work, set by the landing workflow.
 - C63, C65, C66, items 513, 597 and 601, to (a), "Answered by a landed fix or a closed row": 513 built by rung C (`f6469d96ec`); 597 moot, the fourteen compile to jars; 601 settled, `ZZ32` is `FZZ32` in every descriptor.
 - C64, item 521: built, open for his review as landed. C67, item 608: way 3 as landed, held in its first batch; open, consequential.
@@ -70,7 +70,7 @@ Lines at `00bde0ee4`.
 ## For the coordinator
 
 - The skill: false, `SKILL.md:80`, `build-and-caches.md:73`, `tests-writing.md:52`, `compiler.md:45`; false or short, `interpreter.md:152`, `tests-running.md:14`, `:116`, `compiler.md:21`, `:32` and its list of what does not compile, `library.md:54`, `SKILL.md`'s "The compiled runtime", `tests-writing.md:94` (finding 2, with a cold read).
-- Row 1098's default: a Sonnet scout dates the note and `coverOverloading`'s covering form; then C52's line and item 616 take the default.
+- R-1098's default: a Sonnet scout dates the note and `coverOverloading`'s covering form; then C52's line and item 616 take the default.
 - P-164: held, so its question goes to him in place of the told words.
 - The batch script and manual: process findings 2 to 7, findings 8 and 9; the measure's script retired or run without its patch.
 - The base build: a worktree at `295c215c2c`, without F-34's measure.

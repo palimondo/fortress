@@ -20,10 +20,10 @@ The count and distance tables in REPORT.md are those of the worker's head. No st
 5. **The tests.** One comment line each, named by topic, no citation of the specification by line.
 6. **My programs** (below).
 7. **The three homes.** The report's five defects have theirs. Two that my programs measure had none: fix 1.
-8. **The ledger and sibling sites.** `ledger.py find` with "Return Type Rule", "FunctionalMethod", "Missing type T", "generic dotted method beside": rows 723, 724 and 760 hold what `SkK` and `SkL` meet; rows 998 and 550 are rung V's.
+8. **The ledger and sibling sites.** `ledger.py find` with "Return Type Rule", "FunctionalMethod", "Missing type T", "generic dotted method beside": R-723, R-724 and R-760 hold what `SkK` and `SkL` meet; R-998 and R-550 are rung V's.
 9. **The report.** Each cited line opened. One citation was wrong and is corrected (fix 1): the count stage's `java` line is `explorations/coordinator/tools/checker-count/run.sh:95-97`, not `:104-106`. The whole-suite run is `ant testFast` on the head's code, `BUILD SUCCESSFUL`, 1624, 263 and 86 tests.
 10. **Competing declarations.** `grep -rn "meetingInstances\|castArmResultToRange\|armResultIsCastToRange" ProjectFortress/src/com/sun/fortress/` finds only the new members and their calls.
-11. **The failure mode.** Where the checker's refusal goes, the value is the result of the most specific declaration that takes the arguments, as the specification gives it, and walk prints the same lines. Two loud failures change place: a generic functional method beside a plain one on an object type, in an object, was refused by the rule and now stops the code generator (`ClassCastException: ... FunctionalMethod cannot be cast to ... Method`, row 724, which the base's code shows on a pair it accepts); a pair that the base's code accepted and that died at class load now runs (`SkU`).
+11. **The failure mode.** Where the checker's refusal goes, the value is the result of the most specific declaration that takes the arguments, as the specification gives it, and walk prints the same lines. Two loud failures change place: a generic functional method beside a plain one on an object type, in an object, was refused by the rule and now stops the code generator (`ClassCastException: ... FunctionalMethod cannot be cast to ... Method`, R-724, which the base's code shows on a pair it accepts); a pair that the base's code accepted and that died at class load now runs (`SkU`).
 
 ## My programs
 
@@ -43,9 +43,9 @@ In `tmp/rung-return-rule-object/skeptic/p/`. New code: `cd ProjectFortress && ..
 | `SkH`: `neg[\T\](x: T): T` beside `neg(p: Pt): Pt`, `Pt` a value object | refused | runs: `neg Pt`, `-3`, `neg generic`, `neg Pt`, `PASS` | the same |
 | `SkI`: `ident[\T\](x: T): T` beside `ident(x: ZZ32): ZZ32` | refused | refused, the same message | |
 | `SkJ`: `two[\T\](x: T): (T, T)` beside `two(x: Circle): (Circle, Circle)` | refused | runs: `two Circle`, `two generic`, `two Circle`, `PASS` | the same |
-| `SkK`: dotted `m[\T\](x: T): T` beside `m(x: Circle): Circle` in an object | refused | runs: `m Circle`, `m generic`, `m Circle`, `PASS` | 'Missing type T' (row 760) |
-| `SkL`: functional `fm[\T\](self, x: T): T` beside `fm(self, x: Circle): Circle` in an object | refused | the code generator stops (row 724) | 'Missing type T' (row 723) |
-| `SkL2`: the same with both returning `()` | the code generator stops (row 724) | the same | |
+| `SkK`: dotted `m[\T\](x: T): T` beside `m(x: Circle): Circle` in an object | refused | runs: `m Circle`, `m generic`, `m Circle`, `PASS` | 'Missing type T' (R-760) |
+| `SkL`: functional `fm[\T\](self, x: T): T` beside `fm(self, x: Circle): Circle` in an object | refused | the code generator stops (R-724) | 'Missing type T' (R-723) |
+| `SkL2`: the same with both returning `()` | the code generator stops (R-724) | the same | |
 | `SkM`: `ident[\T\](x: T): T` beside `ident(x: Q): Q`, `trait Q comprises { R }` | refused | refused | |
 | `SkN`: `g[\T, S\](x: T, y: S): T` beside `g(x: Circle, y: Square): Square` | refused | refused | |
 | `SkN2`: `g[\T, S\](x: T, y: S): S` beside the same | refused | runs: `g CS`, `g generic`, `g CS`, `PASS` | the same |
@@ -61,12 +61,12 @@ For the reserved points: the count stage on the base build and on the head gives
 
 ## Fix 1, a correction (commit 092490bfb8)
 
-**Finding.** The report names, in its deviation line and in its second question for the curator, valid pairs that the rule still refuses, and gives them no test and no row; row 542 closes, so they would leave the record. And the sentence the rung wrote in `Specification/appendices/changes.tex:3099-3106` said that the rule "counts only the instances ... whose parameter type meets the more specific declaration's in a type other than BottomType", which holds at an object type only: `SkV` is refused on the rung's code. Of the three kinds the question names, one is not valid: over an arrow type the pair breaks the rule, since `Any -> Circle` is a subtype of `Circle -> Circle` and the generic declaration's instance there returns that type (`Specification/basic/types-vals-vars.tex`, "Arrow Types": arrow types do not exclude each other). The report's citation `types-vals-vars.tex:537` is of the section "Function Types", the types of function values, not of a parameter's arrow type. Walk loads that invalid pair (`SkW`).
+**Finding.** The report names, in its deviation line and in its second question for the curator, valid pairs that the rule still refuses, and gives them no test and no row; R-542 closes, so they would leave the record. And the sentence the rung wrote in `Specification/appendices/changes.tex:3099-3106` said that the rule "counts only the instances ... whose parameter type meets the more specific declaration's in a type other than BottomType", which holds at an object type only: `SkV` is refused on the rung's code. Of the three kinds the question names, one is not valid: over an arrow type the pair breaks the rule, since `Any -> Circle` is a subtype of `Circle -> Circle` and the generic declaration's instance there returns that type (`Specification/basic/types-vals-vars.tex`, "Arrow Types": arrow types do not exclude each other). The report's citation `types-vals-vars.tex:537` is of the section "Function Types", the types of function values, not of a parameter's arrow type. Walk loads that invalid pair (`SkW`).
 
 **What the commit does.**
 - `ProjectFortress/compiler_tests/XXXOverloadReturnTupleDomain` (`.fss`, `.test`): the tuple pair, asserting the specification's answer, an expected failure. Settled by `Specification/advanced/overloading.tex:555-559` ("for every argument type other than BottomType to which d1 is applicable, and for every instance of d2 that is applicable to it") with `Specification/basic/types-vals-vars.tex:342-355` ("A tuple type excludes any non-tuple type other than Any and Index").
 - `Specification/appendices/changes.tex`: the sentence now speaks of an object type, and names the tuple pair as still refused. REPORT.md, "Sentences of the specification", carries the text as it stands.
-- `record.md`, "The skeptic's additions": row 1048 (the tuple pair), row 1049 (walk loads the invalid pair over an arrow type; row only, since rung V edits that check in this batch), one more sentence for F-75, and `SkU`'s change.
+- `record.md`, "The skeptic's additions": R-1048 (the tuple pair), R-1049 (walk loads the invalid pair over an arrow type; row only, since rung V edits that check in this batch), one more sentence for F-75, and `SkU`'s change.
 - REPORT.md: the citation of `run.sh`.
 
 **The test through the harness.** It comes with no fix, so it has no failing run; it is green on both codes, and red when the defect does not show.
@@ -91,5 +91,5 @@ For the reserved points: the count stage on the base build and on the head gives
 
 ## For the gather
 
-- row 1046 to row 1049 take their numbers; `changes.tex`'s new sentence names no row.
-- Row 542's close and F-75's rewriting are in `record.md`.
+- R-1046 to R-1049 take their numbers; `changes.tex`'s new sentence names no row.
+- R-542's close and F-75's rewriting are in `record.md`.

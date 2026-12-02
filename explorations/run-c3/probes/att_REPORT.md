@@ -49,7 +49,7 @@ Every digit agrees: `att_a.t1.out`, `att_b.t1.out`, `att_c.t1.out` and the
 three `.t4.out` files differ only in the timing lines (`diff` of the
 non-timing lines is empty in all six pairings). So the four-thread results
 equal the one-thread results for all three forms, and the three forms agree
-entry by entry — round one's ledger row 155 re-confirmed for two further
+entry by entry — round one's ledger R-155 re-confirmed for two further
 parallel shapes (a parallel `for` filling an `Array[\Any\]` of cell results,
 and a parallel `for` over planes).
 
@@ -140,7 +140,7 @@ third checksum block and agrees.)
   list (`att_f_staticparams.fss:5:29`, with `null` printed before it); in
   `att_a.fss` the same shape spread over two lines reported at the
   declaration's own column (`105:7`). Only the postfix `opr` form takes
-  static parameters there (ledger row 149). The fix used here is to declare
+  static parameters there (ledger R-149). The fix used here is to declare
   such a reporting function over the runtime type
   `Array[\RR64,(ZZ32,ZZ32)\]` instead of a `nat`-generic `Matrix`.
 - A top-level value may not share a name with a `nat` static parameter of
@@ -150,7 +150,7 @@ third checksum block and agrees.)
   (`att_g_staticname.fss:6:38`; in `att_a.fss` the same at `42:38` for
   `assignInto` and `59:35` for `smRowsB`). Renaming the static parameter
   (`nat s`) is the fix; renaming the data would have cost the Dyalog
-  correspondence. This is ledger row 147's rule reaching in the other
+  correspondence. This is ledger R-147's rule reaching in the other
   direction — the *static* parameter is what collides, and the collision is
   reported at the generic, not at the value.
 

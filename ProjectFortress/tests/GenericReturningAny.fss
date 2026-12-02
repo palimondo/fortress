@@ -1,7 +1,7 @@
 component GenericReturningAny
 export Executable
 
-(* A generic declaration declared to return Any is instantiated from its argument and runs, alone and beside a plain declaration (ledger row 157). *)
+(* A generic declaration declared to return Any is instantiated from its argument and runs, alone and beside a plain declaration (ledger R-157). *)
 
 trait Tag[\X\] end
 object Red end

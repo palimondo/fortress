@@ -7,7 +7,7 @@
 - Both rungs are in the spirit of the designers and of your decisions. Rung V makes `RR32` a sibling of `RR64`, as the specification and the team's compiler library have it. Rung E makes both paths refuse a size beyond `NN32`, makes walk's powers, binomials and unsigned `LCM` raise `IntegerOverflow`, and repairs the range bodies with your reorder.
 - The gate went red on one line of one test file. Rung V wrote its expected-failure run test with `run_out_contains=PASS`, which the harness fails outright. The rule every rung reads explains the harness without the line that decides this case. Its worker and skeptic followed that rule and never ran the file through the harness. The red cost 79 minutes and 1.2M tokens after the gate, a fifth of the run. Batch 7b launches next with four rungs, and only one of their briefings carries the fact that would have prevented it. The fix is three sentences in the shared rule.
 - After the review's repair had already fixed and verified that line, the script still sent the red gate to a second judge and a second repair. That second judge waited 30 minutes on a permission prompt while the session was in manual mode. The script still does this.
-- One item in the plan asks you to choose a repair you ruled out on 2026-09-21. Row 528 offers to add one declaration to the compiler's prelude now, "no default on record". Your decision then was that no declaration goes into the prelude. So the default is the switch-over.
+- One item in the plan asks you to choose a repair you ruled out on 2026-09-21. R-528 offers to add one declaration to the compiler's prelude now, "no default on record". Your decision then was that no declaration goes into the prelude. So the default is the switch-over.
 - At 10:52 rung V stopped every process on the box running a script named `count-run.sh`. Rung E's corpus passes ran under that same name, so rung V killed them. E recorded "the cause was not found", and no check traced it.
 - The VM restart at 14:35 cost 16 minutes and 0.32M tokens. The run resumed on its first attempt, with every finished stage kept.
 - Your rule of 2026-09-29 against rerunning the gate after a test-only repair held on its first use. It saved one full gate, 42 minutes at this run's load.
@@ -22,7 +22,7 @@
 ### 1. The gate went red on one test key, and the whole gate ran before it was caught
 
 - **What happened.**
-  - Rung V measured a compiled-path defect: the prelude's `RR32` has no `=`, so `a = b` compiles and dies with `AbstractMethodError` (row 528).
+  - Rung V measured a compiled-path defect: the prelude's `RR32` has no `=`, so `a = b` compiles and dies with `AbstractMethodError` (R-528).
   - It gated the defect as a link test and an `XXX` run test in `ProjectFortress/library_tests/`. The run test read `run_out_contains=PASS`. The program prints `REACHED`, then dies before `PASS`.
   - The harness fails a run test on an unmet `run_out_*` check before it reads the `XXX` flag (`ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java:534-539`, `:583-585`, before `:587`). So the file could never count as an expected failure.
   - The gate's `testFast` went red on `fast-library/LibraryJUTest`, 86 tests with 1 failure (`compile-ladder/climb-batch-6.5b/gate/summary.txt:3`).
@@ -106,25 +106,25 @@ The batch's own checks were these. E's first skeptic refused, then E had a judge
 - **Rung E, a value beyond its type's range: in the spirit.**
   - Your size's range is built on both paths, with the checker's own refusal device and walk's own negative-size check.
   - The natives raise by the specification's rule for integer results and rung O's devices. The range bodies take your reorder with the checked operators kept.
-  - The owed pairs of rows 447 and 505 are written in batch N's form and decide nothing of item 18.
+  - The owed pairs of R-447 and R-505 are written in batch N's form and decide nothing of item 18.
   - Its departures are recorded and listed for you. Its reorder of `CompactFullRange`'s `|self|` adds two distance sites, which nobody tied (finding 8).
 
 ### Rung V, `e455ccd98`
 
 **What landed.**
 - `value object RR32 extends { Number, StandardPartialOrder[\RR32\], StandardMinMax[\RR32\], AdditiveGroup[\RR32\], MultiplicativeRing[\RR32\] }` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:47-48`).
-- 48 api lines declare the operators its component defines, at `RR32` (`:69-116`). Its 30 natives take `b:RR32`, the argument they read, which closes row 435.
+- 48 api lines declare the operators its component defines, at `RR32` (`:69-116`). Its 30 natives take `b:RR32`, the argument they read, which closes R-435.
 - Its integer power is `narrow((asFloat(self))^b)` (`FortressBuiltin.fss:328`).
 - `Number comprises { RR64, RR32, QQ, AnyIntegral }`. `RR64 excludes { QQ, AnyIntegral, RR32 } comprises { Float, FloatLiteral }`, with `coerce(x: RR32) = asFloat(x)`. `Number`'s `=` gains an `RR32` clause in each arm (`Library/FortressLibrary.fsi:282`, `:291-296`; `.fss:359`, `:364-373`, `:387-392`).
 - The number chapter names ℝ32 in the S1 form: `Specification/basic-lib/numbers.tex:31`, `:43`, the callout at `:50-56`, and Appendix I's "The single-precision floating-point type" (`appendices/changes.tex:1714-1790`).
-- Rows 435 and 530 are closed. Rows 528, 529, 531 and 532 are opened.
+- R-435 and R-530 are closed. R-528, R-529, R-531 and R-532 are opened.
 
 **Standard 1, the specification.**
 - An `RR32` value is no longer an `RR64` value (`types-vals-vars.tex:536`).
 - Mixed arithmetic follows the worked example: an `RR32` with an `RR64` goes through `RR64`'s declaration after the coercion, and two `RR32` values through `RR32`'s own (`conversions-coercions.tex:904-912`). The example's `widens` is deferred by answer 8, as recorded.
 - The skeptic ran 11 programs of its own. Walk on the edit gives the specification's answers throughout (`rung-rr32-sibling/SKEPTIC.md` section 10).
-- The divergences from the compiled path are the prelude's (rows 528 and 529), except row 387's new instance, which is walk's: an `RR32` returned where `RR64` is declared stays an `RR32` under walk and converts on the compiled run.
-- Row 529, the compiled `RR32` with `RR32` answering `RR64`, is at home 3 because "the specification is silent on the declarations a library carries on ℝ32". Route A (POSITIONS 2026-09-24) says each number type carries its own algebra, so a decision covers it even where the text does not. It changes nothing: the row resolves when the prelude leaves.
+- The divergences from the compiled path are the prelude's (R-528 and R-529), except R-387's new instance, which is walk's: an `RR32` returned where `RR64` is declared stays an `RR32` under walk and converts on the compiled run.
+- R-529, the compiled `RR32` with `RR32` answering `RR64`, is at home 3 because "the specification is silent on the declarations a library carries on ℝ32". Route A (POSITIONS 2026-09-24) says each number type carries its own algebra, so a decision covers it even where the text does not. It changes nothing: the row resolves when the prelude leaves.
 
 **Standard 2, the team's built intent.**
 - The compiler library has had the two floats as siblings since Chase's `6896886fb` (2009). It has had `RR64`'s `coerce(x: RR32)` since at least `26718e298`, which is the gather's correction V1.
@@ -133,13 +133,13 @@ The batch's own checks were these. E's first skeptic refused, then E had a judge
 
 **Standard 3, the decisions.**
 - Route A and answer 8: built. Decision 2 of the conversion judgement: `RR32`'s own `MIN`, `MAX` and `MINMAX` at `RR32`. Decision 1: a declaration that fits runs unconverted (`SKEPTIC.md` section 13).
-- Rung D's stop: the `ReflectiveQuickCheckTest` timeout kept its verdict. The row it owes was opened at the gather as row 532, on the skeptic's recommendation.
-- The decision of 2026-09-21, "from now no declaration goes into the compiler's prelude" (POSITIONS 2026-09-21, the library route): V's point for you on row 528 offers exactly such a declaration as the first of two ways, with no default (finding 3).
-- Row 330, decided at 15:18 after V's commit: `floor` and `ceiling` on the floats keep the float, as V's api has them (`FortressBuiltin.fsi:111`, `:113`). V's api also declares `truncate`, `round` and the two bracket operators at `ZZ64` (`:112`, `:114-116`). These are four more sites for R1's tidying rung, the ℤ result. Part 3 routes them.
+- Rung D's stop: the `ReflectiveQuickCheckTest` timeout kept its verdict. The row it owes was opened at the gather as R-532, on the skeptic's recommendation.
+- The decision of 2026-09-21, "from now no declaration goes into the compiler's prelude" (POSITIONS 2026-09-21, the library route): V's point for you on R-528 offers exactly such a declaration as the first of two ways, with no default (finding 3).
+- R-330, decided at 15:18 after V's commit: `floor` and `ceiling` on the floats keep the float, as V's api has them (`FortressBuiltin.fsi:111`, `:113`). V's api also declares `truncate`, `round` and the two bracket operators at `ZZ64` (`:112`, `:114-116`). These are four more sites for R1's tidying rung, the ℤ result. Part 3 routes them.
 
 **What it left, and where.**
-- Row 528 is a parked line with the wrong default (finding 3). Row 531 is a parked line.
-- Rows 529 and 532 have no line (Part 3).
+- R-528 is a parked line with the wrong default (finding 3). R-531 is a parked line.
+- R-529 and R-532 have no line (Part 3).
 - The re-anchoring of `numbers.tex` and `changes.tex` citations was made at the gather by a line map: 33 in the records, and six test files by the rung.
 
 **Verdict: in the spirit.** Every device is the team's or the specification's. The one departure is in a point put to you, not in the code.
@@ -147,19 +147,19 @@ The batch's own checks were these. E's first skeptic refused, then E had a judge
 ### Rung E, `413f36ac0`
 
 **What landed.**
-- The checker refuses a literal size outside its kind's range. For a trait type the kind comes from the trait index, in both passes; for a written reference, from the declared schema after type checking. The refusal sits beside the team's arithmetic refusal in `TypeWellFormedChecker.scala:49-87`, with messages that name the kind (row 307's note).
+- The checker refuses a literal size outside its kind's range. For a trait type the kind comes from the trait index, in both passes; for a written reference, from the declared schema after type checking. The refusal sits beside the team's arithmetic refusal in `TypeWellFormedChecker.scala:49-87`, with messages that name the kind (R-307's note).
 - Walk reads a size exactly, refuses it at binding where the kind is known, and refuses static arithmetic that leaves `ZZ64` (`EvalType.java:449-455`, `:258-260`, `:270-273`, `:468-480`). `BaseEnv.putNat` makes the value by the numeral's rule (`:630`).
-- `^` and `CHOOSE` on the four fixed widths, and `LCM` on `NN32` and `NN64`, raise `IntegerOverflow` where the result does not fit. `CHOOSE` answers 0 for `k<0` or `k>n` (rows 519, 520, 347, 337).
-- The bodies of rows 450 and 451 are reordered, and their three tests promoted.
-- The owed pairs of rows 447 and 505 are written. Row 503's `XXX` walk test is written.
-- Rows 521 to 527 are opened: the compiled powers, the compiled `CHOOSE`'s table, the compiled `try` as an operand, the strided span, and walk's arrays beyond 2^31-1.
+- `^` and `CHOOSE` on the four fixed widths, and `LCM` on `NN32` and `NN64`, raise `IntegerOverflow` where the result does not fit. `CHOOSE` answers 0 for `k<0` or `k>n` (R-519, R-520, R-347, R-337).
+- The bodies of R-450 and R-451 are reordered, and their three tests promoted.
+- The owed pairs of R-447 and R-505 are written. R-503's `XXX` walk test is written.
+- R-521, R-522, R-523, R-524, R-525, R-526, R-527 are opened: the compiled powers, the compiled `CHOOSE`'s table, the compiled `try` as an operand, the strided span, and walk's arrays beyond 2^31-1.
 
 **Standard 1, the specification.**
 - A size's range is `trait-parameters.tex:82-90` read with your decision.
 - The natives follow "For integer results, overflow throws an `IntegerOverflow`" (`opr-overview.tex:154-155`), with `basic-integers.tex:527-529` and `:596-598`. `CHOOSE`'s 0 is `:598`.
 - The ranges follow `ranges.tex:61`, `:68-70`, `:78-79` and `:140-143`. The skeptic's 60 range forms show every form that answered on the base answering the same, and every form that raised now giving the specification's answer (`rung-size-range/SKEPTIC.md`, first judgement, section 13).
 - Static arithmetic in a size is the language's (`Specification/basic/expressions/constant.tex:123-133`). Walk refuses it only beyond `ZZ64` or the kind, the judge's decision, listed for you.
-- The compiled divergences the skeptics found are settled against the compiled path and gated at home 2: the powers (rows 523 to 525), `CHOOSE` past its table (521) and `try` as an operand (526).
+- The compiled divergences the skeptics found are settled against the compiled path and gated at home 2: the powers (R-523, R-524, R-525), `CHOOSE` past its table (521) and `try` as an operand (526).
 
 **Standard 2, the team's built intent.**
 - The refusal copies the team's own device and message family. Walk's refusal sits beside the team's negative-size check.
@@ -176,8 +176,8 @@ The batch's own checks were these. E's first skeptic refused, then E had a judge
 - A size's range (2026-09-27): built on both paths.
 - Item 25 (2026-09-28): the checker's `IntLiteral` is unchanged. Walk's size used as a value takes the numeral's rule, which is "as a numeral does" in walk's numeral model until Q-walk.
   - Where an oversized one is refused is still undecided (batch N's `JUDGE-review.md` section 2.3).
-  - The quiet `ZZ64` at a `ZZ32`-declared return is row 22's mechanism. It is listed for you, and rung Q meets it.
-- Row 334, row 379 and the unsigned types: built. The count of interpreter outputs the natives change is zero by value, four at frame positions only (`REPORT.md` section 11), so nothing is owed to you under row 379's condition.
+  - The quiet `ZZ64` at a `ZZ32`-declared return is R-22's mechanism. It is listed for you, and rung Q meets it.
+- R-334, R-379 and the unsigned types: built. The count of interpreter outputs the natives change is zero by value, four at frame positions only (`REPORT.md` section 11), so nothing is owed to you under R-379's condition.
 - The strided distance's reorder (2026-09-26): kept with the checked operators.
 - Batch N's first run (2026-09-29): the owed pairs written, the binding left open.
 - The stops (2026-09-27): four met, each lifted as reversible and listed (`RECORD.md:111`).
@@ -185,7 +185,7 @@ The batch's own checks were these. E's first skeptic refused, then E had a judge
 
 **What it left, and where.**
 - Every parked line is in PLAN's "Climb batch 6.5b, listed for his review" (`PLAN.md:353-366` at `eb907bed2`).
-- Row 503's six bodies go to batch 8's residue.
+- R-503's six bodies go to batch 8's residue.
 - **Walk's half of rung P's reserved stop is now built.** The overview's sentence that an unsigned `LCM` too large for its type throws is true under walk since `413f36ac0`. The parked line still says "until batch 6.5b's rung E makes it raise" (`PLAN.md:303`). Part 3.
 - The record asked the gather to check P's landed integer text against E's natives (`CLIMB-BATCH-6.5.md`, section 4, "The second run"). The gather's record does not mention it. By reading they agree: P's text rests on `opr-overview.tex:154-155` for `CHOOSE` and the power, and E's natives follow that sentence.
 
@@ -197,15 +197,15 @@ The batch's own checks were these. E's first skeptic refused, then E had a judge
   - Batch 7b, next.
     - Finding 1 applies to all four rungs, S, C, W and L. Only rung C's tail and briefing carry FACTS's `XXX` entry (`CLIMB-BATCH-7.md:815`, `:905`, `:1264`, `:1282`).
     - Rung L names `RR64` and `QQ` as the partial orders that also carry `StandardMinMax` (`CLIMB-BATCH-7.md:343`). Since V, `RR32` is a third (`FortressBuiltin.fsi:47-48`, `:79-81`). The record's re-anchoring to the landed tree, the boot note's next step, should add it.
-  - Batch N's second run, rung Q: it meets the quiet `ZZ64` face through row 387, and its PLAN line says so.
+  - Batch N's second run, rung Q: it meets the quiet `ZZ64` face through R-387, and its PLAN line says so.
   - Batch 8.
     - R9 gives `RR64` a `coerce` from `NN32`. Its line names "the specification's callout on answer 8 reworded" (`PLAN.md:85`). But the passage V just revised then says two false things: that ℝ64 coerces only from ℝ32, ℤ32 and integer numerals (`numbers.tex:43`), and that a conversion into ℝ64 from ℕ32 is explicit (`:46-49`). R9's rung needs that passage in its files (finding 10).
     - R1's rung meets V's four new rounding declarations (finding 11).
-    - Row 531, `avFlat`, has "batch 8's library work the nearest".
+    - R-531, `avFlat`, has "batch 8's library work the nearest".
   - The switch-over.
-    - Rows 528 and 529 retire with the prelude. The line "The compiler prelude's own range defects retire with it" (`PLAN.md:98`) is their natural home.
-    - The same line still says row 453's compiled test "waits on row 450's fix, batch 6.5b's rung E". That fix has landed.
-  - Phase 5: row 527, walk's arrays beyond 2^31-1, meets the array design's refusal where storage is made.
+    - R-528 and R-529 retire with the prelude. The line "The compiler prelude's own range defects retire with it" (`PLAN.md:98`) is their natural home.
+    - The same line still says R-453's compiled test "waits on R-450's fix, batch 6.5b's rung E". That fix has landed.
+  - Phase 5: R-527, walk's arrays beyond 2^31-1, meets the array design's refusal where storage is made.
 - **Built twice.** The size refusal is on both paths, by design, and both refuse the same programs (`SKEPTIC.md` section 13). Static arithmetic differs by design: the checker refuses all of it, and walk only the out-of-range results.
 - **The library's way.** Yes in both rungs. The exception is the record's two claims about the compiled helpers, which the rung copied and the skeptics corrected.
 - **What reached you.**
@@ -226,18 +226,18 @@ Ranked by what they cost or risk next. Each gives its home.
    - The review's repair role is given no gate lines (`climb-batch-workflow.js:2683`). Its runs are pushed as answering nothing (`:2700`). The red gate then goes to `judge:gate` whatever the repair did (`:2717`).
    - The six rules merged at 17:50 (`5cb418ac5`) do not change this path. Under the review judge's new `land` ruling the gate judge would still run.
    - Home: the script line (`PLAN.md:243`). When the gate that ran beside the review is red, the review's repair gets its failing lines, and `repairRerun` gets that gate. When every red line is answered by a passing run and no code path changed, no gate judge runs. A few lines, and one scenario in `checkn.js`. Unrouted.
-3. **Row 528's parked line re-asks the one-library decision.** Severity: a line of the plan that asks you a settled question (protocol principle 4).
+3. **R-528's parked line re-asks the one-library decision.** Severity: a line of the plan that asks you a settled question (protocol principle 4).
    - It offers "repair it now with the one prelude line ... or leave it to the switch-over. No default on record" (`PLAN.md:357`).
    - POSITIONS 2026-09-21: "from now no declaration goes into the compiler's prelude". The fix adds `opr =(self, other:RR32)` to `CompilerBuiltin.fss`. The nearest thing on record since then, batch 3.5's rung B, changed existing prelude bodies under your integer rules of 2026-09-22, binding four natives for them, and declared no new operator.
    - Rung V itself wrote "the prelude ... leaves at the switch-over" (`REPORT.md:223`). Its skeptic, the gather, both reviews and both judges passed the point. `JUDGE-review.md` section 5 calls it "Pavol's parked choice".
    - It is the third batch running in which an item says "no default on record" where the record gives one (batch 6.5's item 88, batch N's finding 3).
-   - Home: the line's default becomes the switch-over, by the decision of 2026-09-21, with the prelude line named only as an exception you could grant. Or move it to phase 4's line on the prelude's own defects (`PLAN.md:98`), with row 529.
+   - Home: the line's default becomes the switch-over, by the decision of 2026-09-21, with the prelude line named only as an exception you could grant. Or move it to phase 4's line on the prelude's own defects (`PLAN.md:98`), with R-529.
 4. **One rung killed the other rung's corpus passes, and the two rungs measured the same base twice.** Severity: a process hazard, found by no check.
    - At 10:52:17 rung V ran `ps -eo pid,args | grep -E 'count-run.sh|mg-run.sh|p-edit|mg-edit' | awk '{print $1}' | xargs -r kill`, to stop its own edit pass (the run's `agent-a4f7586da04357839.jsonl:639`).
    - Rung E's runner was also `count-run.sh`, a copy of the same earlier runner. E's two base passes, at 368 and 96 of 444 files, "ended without an exit line ... the cause was not found" (`rung-size-range/REPORT.md:13`). E renamed its runner and resumed at 11:04 in copies of the base tree.
    - Beside that, both rungs ran a base pair of the interpreter corpus on the same base, `382b9fe7f`: four base passes where two would serve both. At times three or four corpus passes ran at once on the 4-CPU box, at load 8 to 36.
      - V's edit pass took 74.5 minutes, against 25.3 minutes for its base B at a lower load.
-     - One test hit the 600 s cut (row 532), and E's count stage stopped at its 900 s limit on the first try (`rung-size-range/REPORT.md` section 11).
+     - One test hit the 600 s cut (R-532), and E's count stage stopped at its 900 s limit on the first try (`rung-size-range/REPORT.md` section 11).
    - The record planned the four passes: "they share the box, not a file" (`CLIMB-BATCH-6.5.md`, section 4).
    - Home: one prefix sentence, that an agent stops only processes under its own worktree's path, never by a script's name. And in the manual's "Preparing a batch record": when two rungs of a run compare the corpus on one base, one base pair serves both, with the edit passes staggered. The plan has held "stagger the rungs' comparison passes or cap concurrent JVMs" since batch 7C (`PLAN.md:247`), unbuilt. The kill is unrouted.
 5. **Nothing tells Pavol, or the coordinator, that a batch agent is waiting on a prompt.** Severity: a coordinator procedure; 30 minutes here.
@@ -248,15 +248,15 @@ Ranked by what they cost or risk next. Each gives its home.
    - Cost: a line and a check-in step. Unrouted.
 6. **A briefing's reason line asserted what its code did not do, and another named only part of what it printed.** Severity: planner-side, recurring (batch 6.5's measure 4).
    - The `intToIntPower` key's reason line asserted a checked power that nothing binds (`CLIMB-BATCH-6.5.md:559`). It produced items 135 and 142, a refusal and three new rows' worth of correction.
-   - The `forIntArg` key printed `EvalType.java:431-470`, which holds `forIntBinaryOp`. Its reason line named only "the line row 418 needs fixed" (`:544`). The sibling in the printed slice was missed (item 137).
+   - The `forIntArg` key printed `EvalType.java:431-470`, which holds `forIntBinaryOp`. Its reason line named only "the line R-418 needs fixed" (`:544`). The sibling in the printed slice was missed (item 137).
    - Batch 6.5's review measured the same shape as its items 73 and 74.
    - Home: measure 4 of batch 6.5's review on the script line (`PLAN.md:252`), with one addition: a reason line that says a function raises, or is a path's own device, names where it is bound, and the planner greps the binding.
 7. **Routing gaps.** Severity: lines of the plan. The list is in Part 3.
-   - Rows 529 and 532 have no line.
+   - R-529 and R-532 have no line.
    - P's reserved-stop line and phase 4's row-453 line describe the past.
    - The rungs' lists for you are not filed as "on file, not sent".
    - The second run's own section-1 default, the owed tests in E, is not on the defaults line.
-   - Phase 4's natives line does not name rows 521 and 523 to 525.
+   - Phase 4's natives line does not name R-521 and R-523, R-524, R-525.
    - Two script texts: the `atomic_runs` grep, and the `# repair-tests total` definition.
 8. **Rung E's reorder adds two distance sites, masked in the total, and no one tied the move.** Severity: a note.
    - The gate and its judge left the tie to this review ("that is for the post-batch review", `JUDGE-gate.md` section 4).
@@ -267,7 +267,7 @@ Ranked by what they cost or risk next. Each gives its home.
      - The class rows (I1 +4, I3 -1, OT -4) move with shifted lines, as `classify.py`'s fixed ranges do (batch N's record, `climb-batch-N/RECORD.md:228`).
    - Home: FACTS's entry on the true distance at the next consolidation, which the landing already left to it (`RECORD.md:176`).
 9. **The owed-test argument, a sixth batch running.** Severity: a note; routed.
-   - The gather filed row 442's new face, the prelude's missing `ZZ64` `^`, as a note without its test. It joined the face to older ones that batch 6.5's judge had parked.
+   - The gather filed R-442's new face, the prelude's missing `ZZ64` `^`, as a note without its test. It joined the face to older ones that batch 6.5's judge had parked.
    - The review listed it for you and routed it to the parked line on the older home-2 tests (`PLAN.md:306`).
    - The test would be two small files. The gather had a precedent: a judge had parked the older faces.
    - Home: as routed.
@@ -275,8 +275,8 @@ Ranked by what they cost or risk next. Each gives its home.
     - `numbers.tex:43` lists ℝ64's coercions, and `:46-49` names ℕ32 among the explicit conversions into ℝ64.
     - Home: R9's line (`PLAN.md:85`) names `Specification/basic-lib/numbers.tex:43` and `:46-49` as rung V left them. The rung revises them in the S1 form beside V's callout at `:50-56`.
 11. **R1's rung meets four rounding declarations that rung V added.** Severity: a note.
-    - `RR32`'s `truncate`, `round`, `|\self/|` and `|/self\|` are declared at `ZZ64` (`FortressBuiltin.fsi:112`, `:114-116`). Row 330's decision makes them ℤ.
-    - Home: a clause on R1's line (`PLAN.md:199`) or a note on row 330.
+    - `RR32`'s `truncate`, `round`, `|\self/|` and `|/self\|` are declared at `ZZ64` (`FortressBuiltin.fsi:112`, `:114-116`). R-330's decision makes them ℤ.
+    - Home: a clause on R1's line (`PLAN.md:199`) or a note on R-330.
 
 ## Part 2. Process measures
 
@@ -337,17 +337,17 @@ Means per agent, from `summary.txt`.
 
 Kind, who caught it, whether it was in the briefing, and whether it landed.
 - **Rung E, first pass:**
-  - 134. Four anchors off by a line, or base lines unmarked (`RangeInternals.fss:1394`, `:1375`, row 450's ranges, `NN32.java:231`). *Other: record.* First skeptic and judge; an anchor check over 181 citations corrected them.
-  - 135. The precedent called `intToIntPower` the compiled path's checked power, and the divergence said the compiled power raises `IntegerOverflow`. Nothing binds it, and the bound `^` throws uncatchably, saturates or adds. *The team's own code, by reading; in the briefing,* where the planner's key and reason line said so. First skeptic. Corrected; rows 523 to 525 and three pairs.
-  - 136. Provisional row 521 was the ledger's row 337, fix and all. *The ledger not searched; not in the briefing* (its ledger keys: 307, 334, 347, 418, 438, 441, 447, 450, 451, 503, 505). First skeptic. Row 337 closed.
-  - 137. `EvalType.forIntBinaryOp` wraps sizes written as arithmetic, three lines from the edit. *A sibling site; in the briefing* (the printed slice `:431-470`; the reason line named only row 418's line). First skeptic. Repaired at home 1 in the repair round.
-  - 138. The three array glue sites that read a size as an `int`, made live for 2^31 to 2^32-1 by the rung's `putNat`. *Sibling sites; not in the briefing.* First skeptic. Row 527, home 3.
-  - 139. Row 522's third site, `ScalarRange.check()`. *A sibling site; not in the briefing.* First skeptic. The row and its test extended.
+  - 134. Four anchors off by a line, or base lines unmarked (`RangeInternals.fss:1394`, `:1375`, R-450's ranges, `NN32.java:231`). *Other: record.* First skeptic and judge; an anchor check over 181 citations corrected them.
+  - 135. The precedent called `intToIntPower` the compiled path's checked power, and the divergence said the compiled power raises `IntegerOverflow`. Nothing binds it, and the bound `^` throws uncatchably, saturates or adds. *The team's own code, by reading; in the briefing,* where the planner's key and reason line said so. First skeptic. Corrected; R-523, R-524, R-525 and three pairs.
+  - 136. Provisional R-521 was the ledger's R-337, fix and all. *The ledger not searched; not in the briefing* (its ledger keys: 307, 334, 347, 418, 438, 441, 447, 450, 451, 503, 505). First skeptic. R-337 closed.
+  - 137. `EvalType.forIntBinaryOp` wraps sizes written as arithmetic, three lines from the edit. *A sibling site; in the briefing* (the printed slice `:431-470`; the reason line named only R-418's line). First skeptic. Repaired at home 1 in the repair round.
+  - 138. The three array glue sites that read a size as an `int`, made live for 2^31 to 2^32-1 by the rung's `putNat`. *Sibling sites; not in the briefing.* First skeptic. R-527, home 3.
+  - 139. R-522's third site, `ScalarRange.check()`. *A sibling site; not in the briefing.* First skeptic. The row and its test extended.
   - 140. The quiet `ZZ64` at a `ZZ32`-declared return was missing from the met stop's evidence. *A reserved stop's report.* First skeptic. Corrected.
 - **Rung E, repair round:**
   - 141. It listed "a size inside `NN32` or `ZZ32` that stops reading back" as not met, though the judge's chosen candidate meets it. *A reserved stop's report.* Second skeptic. Corrected at the gather.
 - **Rung E, second pass over the record's claim:**
-  - 142. The compiled `CHOOSE` raises `IntegerOverflow` only inside its tables, and dies with a raw `ArrayIndexOutOfBoundsException` past them. *The team's own code, by reading; in the briefing* (the `intOverflowingChoose` key and the record's `:106`). Second skeptic. Row 521; its pair placed at the gather.
+  - 142. The compiled `CHOOSE` raises `IntegerOverflow` only inside its tables, and dies with a raw `ArrayIndexOutOfBoundsException` past them. *The team's own code, by reading; in the briefing* (the `intOverflowingChoose` key and the record's `:106`). Second skeptic. R-521; its pair placed at the gather.
 - **Rung E's skeptic and judge:**
   - 143. The first skeptic called the place of walk's array refusal "silent". Your decision on a size's range places it where storage is made. *A decision not used; in the skeptic's slice* (`positions:2026-09-27 size's range`). The judge. The home stayed 3, for other reasons.
   - 144. The judge's spelling `unsigned(2)^unsigned(31)` does not parse, and the skeptic's reason for the `|0:MIN:MIN|` assertion does not hold by reading. *Other.* The repair round and the judge.
@@ -355,10 +355,10 @@ Kind, who caught it, whether it was in the briefing, and whether it landed.
   - 145. The `XXX` run test keyed on `PASS`, the harness model taken from the prefix, and the red shown on the program's output. *A rule on record (FACTS) not in the briefing, and the prefix incomplete.* The gate, with the review beside it. Repaired before the push.
   - 146. Its skeptic, the same. *Not in its slice either.* The gate and the review.
   - 147. The compiler library's coercion was dated to Chase's 2009 commit, which added none. *Provenance; the two facts were in the brief, fused.* Skeptic (V1).
-  - 148. The timeout, a run-to-run difference with its verdict kept, owed a ledger row by rung D's rule, and none was opened. *A ruling; in the briefing* (`positions:2026-09-26 rung D's stop`). Skeptic. Row 532.
+  - 148. The timeout, a run-to-run difference with its verdict kept, owed a ledger row by rung D's rule, and none was opened. *A ruling; in the briefing* (`positions:2026-09-26 rung D's stop`). Skeptic. R-532.
   - 149. The fold's re-anchoring list named one of three FACTS entries, and a base line was cited under the tree's rule. *Other.* Skeptic (V2, V3).
 - **The gather:**
-  - 150. It filed row 442's new face as a note without its test. *The owed-test rule, in the prefix.* The review, as an item for you. Landed without its test, on the parked line.
+  - 150. It filed R-442's new face as a note without its test. *The owed-test rule, in the prefix.* The review, as an item for you. Landed without its test, on the parked line.
   - 151. A FACTS entry left saying the range bodies raise, two provenance lines not ending on `file:line`, and the handover's paragraph for the review. *Other.* The two reviews.
   - 152. The record's check of P's integer text against E's natives is not recorded. *A step of the record not done.* This review, which finds by reading that they agree.
 - **The reviews, judges and commit stage:**
@@ -369,10 +369,10 @@ Kind, who caught it, whether it was in the briefing, and whether it landed.
 - **Found by this review:**
   - 155. The prefix's home-2 paragraph, the source of 145 and 146 (finding 1). *A rule, between batches.*
   - 156. The red gate's second judge and repair (finding 2). *A rule of the script.*
-  - 157. Row 528's point re-asks the decision of 2026-09-21; it escaped the skeptic, the gather, both reviews and both judges (finding 3). *A decision on record not used; not in V's briefing.*
+  - 157. R-528's point re-asks the decision of 2026-09-21; it escaped the skeptic, the gather, both reviews and both judges (finding 3). *A decision on record not used; not in V's briefing.*
   - 158. V's kill of E's passes, recorded by E as "cause not found" (finding 4). *Other: a hazard across worktrees.*
   - 159. The wait on a prompt, invisible to the check-ins (finding 5). *A procedure.*
-  - 160. Rows 529 and 532 without a line, two plan lines describing the past, the lists not filed, and two script texts (Part 3). *Routing.*
+  - 160. R-529 and R-532 without a line, two plan lines describing the past, the lists not filed, and two script texts (Part 3). *Routing.*
   - 161. E's two distance sites, untied (finding 8). *Between batches.*
   - 162. 7b's rung L, and batch 8's R9 and R1, meeting what V landed (the global questions; findings 10 and 11). *Between batches.*
 
@@ -442,7 +442,7 @@ Each item with its home on `main` at `eb907bed2`. PLAN.md line numbers are at th
 - 521, 523, 524 and 525, the compiled `CHOOSE` table and powers: "Compiled defects that land gated and unrepaired" (`PLAN.md:360`), no batch named. The gather reads them as phase 4's natives half, but that half's line (`:93`) does not name them. The natives work binds the one library's natives to compiled helpers, and could bind the same `intExp`, `unsignedIntExp`, `unsignedLongExp` and table-bounded `CHOOSE` these rows gate. Home: a clause on `:93` naming the four rows and their pairs.
 - 522: its parked line (`:365`). 526: the `try` line (`:361`). 527: the "Loud to loud" line (`:363`). Each has a home, with no batch named.
 - 528: its parked line (`:357`). **The line needs changing** (finding 3).
-- 529, the compiled `RR32` with `RR32` answering `RR64`: **no line.** Home: phase 4's line on the prelude's own defects (`:98`), beside rows 453, 479 and 481, with 528.
+- 529, the compiled `RR32` with `RR32` answering `RR64`: **no line.** Home: phase 4's line on the prelude's own defects (`:98`), beside R-453, R-479 and R-481, with 528.
 - 531: its parked line (`:358`). It has a home.
 - 532, `ReflectiveQuickCheckTest`'s run time against the runners' 600 s cut: **no line.** E's note says E's three passes cut both QuickCheck tests. Home: the script line (`:243`), with the "stagger" item (`:247`). The runner's cut belongs with the load it measures.
 
@@ -452,7 +452,7 @@ Each item with its home on `main` at `eb907bed2`. PLAN.md line numbers are at th
 - 325: the notes on the quiet `ZZ64` return and the compiled numeral; the item 25 line (`:362`).
 - 442: the parked line on the older home-2 tests (`:306`).
 - 503: batch 8's residue from the distance table (`:79`), by the row's own note.
-- 453: phase 4 (`:98`). **The line describes the past** ("waits on row 450's fix, batch 6.5b's rung E"); the fix has landed.
+- 453: phase 4 (`:98`). **The line describes the past** ("waits on R-450's fix, batch 6.5b's rung E"); the fix has landed.
 - 387's new instance and 441's clause: filed.
 
 **Lines the batch made stale.**
@@ -462,14 +462,14 @@ Each item with its home on `main` at `eb907bed2`. PLAN.md line numbers are at th
 **The record's defaults and lists.**
 - Section 1's second-run default, "The tests batch N's first run owes go to E", is **not on the defaults line** (`:307`), which lists the first run's. The rest of section 1 is there.
 - The rungs' "What comes back to Pavol" lists were **not sent**, and **no line says so**. The landing message gave one line each (`fe616d40…jsonl:48656`).
-  - E's list: the refusal's message on each path; `NatRtBigSize`'s restated lines; the interpreter outputs the natives and bodies change (none by value); the owed pairs with their runs; walk's answer on row 325's `nat` face.
+  - E's list: the refusal's message on each path; `NatRtBigSize`'s restated lines; the interpreter outputs the natives and bodies change (none by value); the owed pairs with their runs; walk's answer on R-325's `nat` face.
   - V's list: the six changed outputs with their causes; no team test line restated.
   - Home: two lines of the form batch N's took (`:348-351`), "on file, not sent", citing `rung-size-range/probes/lists-for-pavol.txt` and `rung-rr32-sibling/probes/for-pavol.txt`. This is batch 7C's measure 4, still unbuilt (`:246`), missed a fourth time.
 
 **Items for Pavol, as the gather and review filed them.**
-- The rungs' 22 ids are in the ten parked lines and the row-441 clause (`:353-366`, `:259`). The review's review.1 is on `:306`. All are filed.
+- The rungs' 22 ids are in the ten parked lines and the R-441 clause (`:353-366`, `:259`). The review's review.1 is on `:306`. All are filed.
 - Checked against POSITIONS and INDEX by the rule in "After the landing":
-  - Row 528's line **fails**: it re-asks the decision of 2026-09-21 (finding 3).
+  - R-528's line **fails**: it re-asks the decision of 2026-09-21 (finding 3).
   - The item 25 line passes: batch N's judge ruled its place undecided, so "no default" is the record's.
   - The static-arithmetic line passes: a judge's decision under a silent point, with its default.
   - The rest pass.

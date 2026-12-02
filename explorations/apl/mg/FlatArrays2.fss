@@ -123,7 +123,7 @@ opr +[\nat p, nat n, nat d\](m: Matrix[\RR64,n,d\], t: Array3[\RR64,0,p,0,n,0,d\
 
 (* -------------------------------------------------- the row lift --------- *)
 (* a row of a matrix as a Vector, so the vector functions apply to it; the
-   library's m[i,:] is an Array1, not a Vector (row 54), and five times slower
+   library's m[i,:] is an Array1, not a Vector (R-54), and five times slower
    to build (review probe v20).  Private: no caller outside this component. *)
 object RowView[\nat r, nat c\](base: Matrix[\RR64,r,c\], i: ZZ32) extends Vector[\RR64,c\]
     get(j: ZZ32): RR64 = base.get(i, j)

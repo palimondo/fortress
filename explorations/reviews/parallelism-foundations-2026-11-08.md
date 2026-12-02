@@ -1,4 +1,4 @@
-<!-- A read-only review, 2026-11-08, of how Fortress runs code in parallel and keeps shared state safe, for Pavol's question of 2026-11-08: the fork/join pool, the two STMs and the code that joins them, on walk and on the compiled path. It has their provenance, 31 targeted programs at four threads on both paths, a cost measurement, the specification's answers, the JVM-side reading in the terms of Goetz and the Java Memory Model, microGPT's exposure, eight new defects and a rewrite of row 933 drafted in the ledger's form, and the curator's answer. Tree main at f5aa647de (the batch-28 landing); base 157323e51; nothing in the tree was changed. -->
+<!-- A read-only review, 2026-11-08, of how Fortress runs code in parallel and keeps shared state safe, for Pavol's question of 2026-11-08: the fork/join pool, the two STMs and the code that joins them, on walk and on the compiled path. It has their provenance, 31 targeted programs at four threads on both paths, a cost measurement, the specification's answers, the JVM-side reading in the terms of Goetz and the Java Memory Model, microGPT's exposure, eight new defects and a rewrite of R-933 drafted in the ledger's form, and the curator's answer. Tree main at f5aa647de (the batch-28 landing); base 157323e51; nothing in the tree was changed. -->
 
 # The foundations of Fortress's parallelism: fork/join, the two STMs, and what microGPT stands on
 
@@ -17,7 +17,7 @@
 - **Tasks.** `BaseTask extends RecursiveAction` (`BaseTask.java:21`). A child copies its parent's transaction when it is constructed (`:35`). So **the implicit threads of an `atomic` block share the block's transaction object**.
 - **`TupleTask`.** It is the unit for tuples, call arguments and `do … also` arms. `compute()` makes itself the current task, catches every `Exception` into `err` and nulls its transaction (`TupleTask.java:33-52`). `Evaluator.forDo` and `evalExprListParallel` save the current task, call `ForkJoinTask.invokeAll`, restore the current task, and only then rethrow the first recorded exception (`Evaluator.java:239-283`, `:336-362`). So **a group always waits for every arm, also when one arm throws or aborts**. That is the specification's fork-join rule (§4).
 - **Throttle.** Arguments and tuples fork only while `getSurplusQueuedTaskCount() <= 3` (`TupleTask.java:119-121`, `Evaluator.java:342`). `forDo` has no such check.
-- **`spawn`.** Each `spawn` makes a new one-thread pool (`interpreter/glue/prim/Thread.java:55-56`). `val()` and `wait()` busy-spin on a volatile flag (`SpawnTask.java:56-68`). A spawned task has no parent transaction (`SpawnTask` calls `super()`), so a `spawn` inside `atomic` runs outside the transaction. The specification forbids `spawn` inside `atomic` (`spawn.tex:28-31`), and nothing checks it. Row 938 is the spinning on an abrupt end.
+- **`spawn`.** Each `spawn` makes a new one-thread pool (`interpreter/glue/prim/Thread.java:55-56`). `val()` and `wait()` busy-spin on a volatile flag (`SpawnTask.java:56-68`). A spawned task has no parent transaction (`SpawnTask` calls `super()`), so a `spawn` inside `atomic` runs outside the transaction. The specification forbids `spawn` inside `atomic` (`spawn.tex:28-31`), and nothing checks it. R-938 is the spinning on an abrupt end.
 
 ### 1.2 Walk: the STM (`interpreter/evaluator/transactions/`, `interpreter/env/ReferenceCell.java`, `ValueNode.java`)
 
@@ -55,7 +55,7 @@
   - A top-level commit writes back, and a nested commit merges its reads and writes into its parent (`:312-344`, with the team's "This is subtle" comment at `:328`).
   - It releases the lock to the next even value (`:346`).
 - **Conflict policy.** The committer wins; there is no contention manager. The generated handler retries without bound and calls `delayTransaction` (`CodeGen.java:1774-1802`). That backs off only when `FORTRESS_EXP_BACKOFF` is set; its default is off, "no evidence that it helps" (`FortressExecutable.java:33`, `BaseTask.java:214-230`).
-- **Non-transactional access** is a plain volatile read or write of the cell (`MutableFValue.java:18-29`). Generated code chooses between the two at every access by calling `BaseTask.inATransaction()` (`VarCodeGen.java:326-362`, `:483-546`; row 641). So **atomicity is weak**: plain accesses neither take nor check the lock (defect N2).
+- **Non-transactional access** is a plain volatile read or write of the cell (`MutableFValue.java:18-29`). Generated code chooses between the two at every access by calling `BaseTask.inATransaction()` (`VarCodeGen.java:326-362`, `:483-546`; R-641). So **atomicity is weak**: plain accesses neither take nor check the lock (defect N2).
 - `TransactionRecord.java` is an unused placeholder: `TXAbort` throws "Placeholder for now" (`:34-36`).
 
 ### 1.5 Compiled: arrays inside transactions (`compiler/runtimeValues/FortressArrayStore.java`, batch 28)
@@ -66,11 +66,11 @@
 
 ### 1.6 The code generator's `atomic`
 
-`forAtomicBlock` registers its exception-table entry before it emits the body (`CodeGen.java:1783`), so an outer block's handler precedes an inner one's (rows 934, 937; row 888 is the same for `try`). Its other gaps:
+`forAtomicBlock` registers its exception-table entry before it emits the body (`CodeGen.java:1783`), so an outer block's handler precedes an inner one's (R-934, R-937; R-888 is the same for `try`). Its other gaps:
 
-- It catches only `TransactionAbortException` (`:1780`), so a Fortress exception leaves the transaction pushed (row 324).
-- It has no case for `AtomicExpr` or `TryAtomicExpr` (rows 875, 353).
-- Mutable fields bypass the transaction (`VarCodeGen.java:209`, `:220`; row 319).
+- It catches only `TransactionAbortException` (`:1780`), so a Fortress exception leaves the transaction pushed (R-324).
+- It has no case for `AtomicExpr` or `TryAtomicExpr` (R-875, R-353).
+- Mutable fields bypass the transaction (`VarCodeGen.java:209`, `:220`; R-319).
 
 ### 1.7 `ParallelismAnalyzer`
 
@@ -126,7 +126,7 @@ It is a syntactic heuristic: a node is worthy when at least `ARG_THRESHOLD = 2` 
 - Claire Alvis added backoff "disabled by default for now" (bc72d5c23, 2012-06-04).
 - The team's last commit is 2012-08-31 (`records.md`). The cut parent links can hide earlier commits (`research/authorship.md`, caveats); `TransactionRecord.java` appears in "mutable fields" (b6d8718a2, chmf, 2012-01-31).
 - Flood's own bio lists "software transactional memory, and compilation to a fork/join framework" (`research/authorship.md:46`).
-- The team never measured this path. In its text, every `inATransaction()` built a debug string, which cost about 34 % of a scalar loop (row 302, fixed by the revival).
+- The team never measured this path. In its text, every `inATransaction()` built a debug string, which cost about 34 % of a scalar loop (R-302, fixed by the revival).
 
 **Tasks.**
 - Flood wrote the walk tasks from 2007-01-16, then moved to "Doug Lea's latest and greatest jsr166y" (938f5d226, 2007-08-14) and a "New jsr166y" (b1344d278, 2009-02-05).
@@ -163,10 +163,10 @@ None of the 14 has an abort, an exception out of a block, two blocks nested in o
 | program (scratchpad name) | walk (157323e5) | compiled (f5aa647de; base 157323e5 where marked) |
 |---|---|---|
 | contended counters: top-level, local, array element (`WCounters`/`CCounters`) | exact: 2,000 each, ZZ32 and RR64 elements too | variables exact (20,000); `ZZ32Vector` element 19,448–19,895 (base 19,265–19,871): **N8** |
-| unguarded control | 1,935 to 2,000 | 17,130 to 19,749 (row 59) |
-| nested in one body (`*NestedSameBody`) | 400 | d 310, 337, 334 (row 934) |
-| own write, nested commit (`*OwnWriteNested`) | `y + w = 4` | exit 124 (row 933) |
-| own write under unrelated commits (`CContendedOwn`/`Ctl`) | — | 1,635 / 30,174 / 30,350 retries against 0 for the control (row 933, rewritten) |
+| unguarded control | 1,935 to 2,000 | 17,130 to 19,749 (R-59) |
+| nested in one body (`*NestedSameBody`) | 400 | d 310, 337, 334 (R-934) |
+| own write, nested commit (`*OwnWriteNested`) | `y + w = 4` | exit 124 (R-933) |
+| own write under unrelated commits (`CContendedOwn`/`Ctl`) | — | 1,635 / 30,174 / 30,350 retries against 0 for the control (R-933, rewritten) |
 | abort inside a fork (`*AbortInFork`) | c = 100, PASS | c = 100, PASS |
 | first arm throws (`*ArmThrows`) | flag 1, then 1 | "flag 0, a second later: flag 1" (also base): **N1** |
 | reduction beside a transaction (`*ReductionBeside`) | PASS; the sum saw the pre-state each time | PASS: 0 odd terms, x = 4000 |
@@ -174,11 +174,11 @@ None of the 14 has an abort, an exception out of a block, two blocks nested in o
 | threads of one block, others committing (`CSharedTxn2`) | — | `ConcurrentModificationException`, 3 of 3 (also base): **N3** |
 | nested block's view (`*OpacityNested`) | 0 inconsistent | 17, 18, 89 lines `INCONSISTENT` (base 45, 47, 111): **N4** |
 | SUM bodies at once (`CReductionPar`) | — | "SUM of 64 bodies: at most 1 at once; parallel for: at most 4 at once" (also base): **N5** |
-| tryatomic nested (`WTryAtomicNested`) | c = 374, 350, 359 of 400, 0 failures; nested `atomic` 400: **N6** | not compiled (row 353) |
+| tryatomic nested (`WTryAtomicNested`) | c = 374, 350, 359 of 400, 0 failures; nested `atomic` 400: **N6** | not compiled (R-353) |
 | store `init` race (`java/probe/InitRace`) | 0 of 200 rounds wrong (`WInitRace`) | both answered true in 935, 988, 964 of 1,000: **N7** |
-| exception out of a block (`*324`) | g = 100 | g = 7 (row 324) |
-| atomic block ending an arm (`C322`) | — | in arm 0: PASS; in arm 1: `VerifyError` (row 322, narrowed) |
-| `XXXNestedAtomicAbortCompiled` | — | FAIL, 3 of 3 (row 937) |
+| exception out of a block (`*324`) | g = 100 | g = 7 (R-324) |
+| atomic block ending an arm (`C322`) | — | in arm 0: PASS; in arm 1: `VerifyError` (R-322, narrowed) |
+| `XXXNestedAtomicAbortCompiled` | — | FAIL, 3 of 3 (R-937) |
 
 Walk passed every probe except tryatomic. The compiled path failed seven of the thirteen shapes it can express.
 
@@ -203,12 +203,12 @@ CCostFree t=1: round 3 : 176 ms               CCostFree t=4: round 3 : 66 ms
 | question | specification | walk | compiled |
 |---|---|---|---|
 | parallelism inside `atomic` | Implicit threads "will complete before the atomic expression itself does … will see one another's writes; they may synchronize with one another using nested atomic expressions" (`atomic.tex:77-81`). A nested block is atomic with respect to its siblings (`:72-75`; `memory-model.tex:416`). | children share the transaction; nested atomics synchronize them (400); tryatomic does not (N6) | the same sharing; a nested commit merges into the parent; the shared sets are unsafe (N3); nested validation is partial (N4) |
-| a task that blocks or joins inside a transaction | A group's thread is suspended until the group completes; `abort` may suspend (`parallelism.tex:149-157`, `transactions.tex:41-45`). `spawn` "cannot be run within the body of an atomic expression" (`spawn.tex:28-31`). | joins are ordinary; a busy wait progresses by aborts; `spawn` runs unchecked outside the transaction | joins are ordinary; a busy wait progresses at revalidation; `spawn` is not compiled (row 82) |
-| abort during a fork | `abort` "abandons execution of the innermost atomic expression" (`transactions.tex:16`). A group "completes abruptly" only after each thread has completed, not run, or ended early (`parallelism.tex:95-99`). | every arm is joined before the retry (PASS) | the retry happens with the other arms unjoined (N1); the innermost block is missed in one body (rows 934, 937) |
+| a task that blocks or joins inside a transaction | A group's thread is suspended until the group completes; `abort` may suspend (`parallelism.tex:149-157`, `transactions.tex:41-45`). `spawn` "cannot be run within the body of an atomic expression" (`spawn.tex:28-31`). | joins are ordinary; a busy wait progresses by aborts; `spawn` runs unchecked outside the transaction | joins are ordinary; a busy wait progresses at revalidation; `spawn` is not compiled (R-82) |
+| abort during a fork | `abort` "abandons execution of the innermost atomic expression" (`transactions.tex:16`). A group "completes abruptly" only after each thread has completed, not run, or ended early (`parallelism.tex:95-99`). | every arm is joined before the retry (PASS) | the retry happens with the other arms unjoined (N1); the innermost block is missed in one body (R-934, R-937) |
 | work stealing across transactions | silent | tasks carry their transaction; the current task is restored after `invokeAll`; the manager never waits, so a transaction buried under a helping join is never waited on (`GreedyManager.java:22-24`) | the current task is saved and restored around `join` (revival); there is no waiting except on the sequence lock during write-back |
 | plain access beside `atomic` | atomic "with respect to any action performed by any thread which is dynamically outside" (`atomic.tex:36-41`), explicitly including reads and writes outside atomic (`:100-106`); the memory model's predecessor and successor rule (`memory-model.tex:391-400`) | strong | weak (N2) |
-| exceptions | variables revert (`atomic.tex:59-70`) | revert (g = 100) | kept (row 324) |
-| gather | "Where feasible, reduction must be used in favor of updating a single shared object" (`memory-model.tex:90`); reduction variables in OpenMP style (`reduction.tex:67-79`), "not yet supported" (`:15`) | reductions are parallel and exact (row 60) | reductions run in sequence (N5) |
+| exceptions | variables revert (`atomic.tex:59-70`) | revert (g = 100) | kept (R-324) |
+| gather | "Where feasible, reduction must be used in favor of updating a single shared object" (`memory-model.tex:90`); reduction variables in OpenMP style (`reduction.tex:67-79`), "not yet supported" (`:15`) | reductions are parallel and exact (R-60) | reductions run in sequence (N5) |
 
 **The design is coherent: fork/join and STM fit together in it.** Its implicit threads inside a block are *closed nesting with parallel children*. Research systems built exactly that a few years later; each found it hard, and each answered with an ancestor-aware validation:
 
@@ -222,7 +222,7 @@ Strong atomicity in an STM costs barriers on plain accesses. Shpeisman et al., P
 
 The design's real weaknesses are three:
 1. Two commitments that are expensive to deliver: strong atomicity and parallel nesting.
-2. A programming discipline that nothing checks. The memory model's principles ask that "it must be possible to check that a program obeys the programming discipline" (`memory-model.tex:49-50`); no checker exists, and races are silent (row 59).
+2. A programming discipline that nothing checks. The memory model's principles ask that "it must be possible to check that a program obeys the programming discipline" (`memory-model.tex:49-50`); no checker exists, and races are silent (R-59).
 3. Its own gather tool, reduction variables, was never built.
 
 ## 5. The JVM side, in Goetz's and the JMM's terms
@@ -248,7 +248,7 @@ The design's real weaknesses are three:
   - N1 breaks it: an orphaned arm's writes have no happens-before edge to the code that follows the group.
 - *Volatile is stronger than the language needs.* Every plain access to a cell, and to an element of the `Object[]` store, is volatile (`MutableFValue.java:18`; `FortressArrayStore.java:47`, `:55`). The specification asks only indivisibility (`memory-model.tex:252-260`) and program order for accesses that "certainly access the same location" (`:285-286`). `VarHandle` opaque mode gives exactly that, bitwise atomic for `double` too and without fences; plain mode may tear a `double` (JLS 17.7). This matters for P-84's `double[]` store.
 - *The revival's changes.* The move from `jsr166y` to `java.util.concurrent` changed three behaviours:
-  - j.u.c's `join` helps by running other queued tasks. That broke the "current task" invariant, and the fix in `joinOrRun` saves and restores it (`BaseTask.java:150-177`). The fix is right for the forked branch. The unforked branch runs `compute()` inline and leaves the child as the current task (row 876). That drift stays consistent only while transactions nest along one thread, which holds today and should be made explicit by restoring there too.
+  - j.u.c's `join` helps by running other queued tasks. That broke the "current task" invariant, and the fix in `joinOrRun` saves and restores it (`BaseTask.java:150-177`). The fix is right for the forked branch. The unforked branch runs `compute()` inline and leaves the child as the current task (R-876). That drift stays consistent only while transactions nest along one thread, which holds today and should be made explicit by restoring there too.
   - j.u.c re-creates a rethrown exception in the joiner when it has a `(Throwable)` or no-argument constructor (the `DirectConstructorHandleAccessor.newInstance` frames in N3's trace). `FException` has neither, so Fortress exceptions keep their identity.
   - Compensation threads can lift the pool above `FORTRESS_THREADS` (`size = 5`, §3.3).
 
@@ -263,7 +263,7 @@ The design's real weaknesses are three:
 - **The pool and `do … also`.** Loops over views fork per arm. This is sound with disjoint writes (§5), but the one library splits to single elements with no grain size (`RangeInternals.fss:1324-1340`). Each split builds a task object even when it is not forked (`CodeGen.java:1667-1689`).
 - **Reductions.** They will run in sequence (N5). Every `SUM`, `DOT` and `BIG MAX` of the model loses its parallelism unless the code generator or the library changes.
 - **Abrupt completion.** Any exception in a forked arm, such as `IntegerOverflow`, an index fault in a view, or an `assert`, leaves sibling arms writing arrays after the caller has moved on (N1).
-- **The per-access transaction check.** It stays on mutable locals (row 641, F-12). For elements, the `Object[]` store checks the thread and the current transaction on every `get` and `put` (`FortressArrayStore.java:35-37`). Whether the unboxed store pays the same is undecided (§8, D1).
+- **The per-access transaction check.** It stays on mutable locals (R-641, F-12). For elements, the `Object[]` store checks the thread and the current transaction on every `get` and `put` (`FortressArrayStore.java:35-37`). Whether the unboxed store pays the same is undecided (§8, D1).
 - **The STM** is not reached, if the model keeps its shape.
 
 **The gather can be done by reductions alone, as the language intends.** Only a scatter-add, such as an embedding gradient indexed by token, would tempt `atomic`. Both programs avoid it with one-hot products. The library's own authors also chose sequence over atomic increments (`FortressLibrary.fss:3046`, `:3175-3177`). Parallelising the contraction axis needs a reduction, private partial results joined, not `atomic`. Given the cost in §3.3, an atomic gather would be slower than a sequential one.
@@ -272,7 +272,7 @@ The design's real weaknesses are three:
 
 ### 7.1 New rows, drafted (each checked with `ledger.py check --rows`: only the `?` number cell fails)
 
-N1, beside rows 322 and 497:
+N1, beside R-322 and R-497:
 
 | ? | on the compiled path a `do … also` group whose first arm completes abruptly does not wait for its other arms: they run on after the group has completed, so code after a `catch` around the group sees an arm's write arrive later | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/evaluation/parallelism.tex`, "Threads and Parallelism" | none | parallelism review | `CodeGen.genParallelExprs` forks arms 1 to n-1, runs arm 0 in place, then joins left to right on the normal path only (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:1662-1712`, at f5aa647de), so a throw in arm 0, or a join that rethrows, skips the later joins. Probe: `do boomArm() also do slowArm() end` in a `try`, `slowArm` setting `flag := 1` after 0.2 s: 'after the catch: flag 0, a second later: flag 1', 3 of 3 runs at four threads, at 157323e5 and f5aa647de. Walk joins every arm (`interpreter/evaluator/Evaluator.java:275`): flag 1, then 1. An aborted atomic block leaves its forked arms running the same way. |
 
@@ -286,21 +286,21 @@ N3:
 
 N4:
 
-| ? | on the compiled path a nested `atomic` block validates only its own reads, so it can see a state that no commit made: the outer block reads `x`, its nested block reads `y`, other blocks change `x` and `y` together, and the nested block sees them differ | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/expressions/atomic.tex`, "Atomic Expressions" | none | parallelism review | `TXValidateHelperNestedTransaction` checks the nested transaction's reads against its ancestors' writes and the committed values, never the ancestors' reads (`ProjectFortress/src/com/sun/fortress/runtimeSystem/Transaction.java:257-278`), and the read then takes a fresh snapshot (`:216-217`); the outer block aborts only at its own next validation, so the nested block computes, prints or throws on the mixed state meanwhile (a throw leaves by row 324's path). Probe of 3,000 outer blocks: 'INCONSISTENT x 15396 y 15398', 17 to 89 such lines at f5aa647de, 45 to 111 at 157323e5, three runs each at four threads; walk 0 in three runs of 300. |
+| ? | on the compiled path a nested `atomic` block validates only its own reads, so it can see a state that no commit made: the outer block reads `x`, its nested block reads `y`, other blocks change `x` and `y` together, and the nested block sees them differ | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/expressions/atomic.tex`, "Atomic Expressions" | none | parallelism review | `TXValidateHelperNestedTransaction` checks the nested transaction's reads against its ancestors' writes and the committed values, never the ancestors' reads (`ProjectFortress/src/com/sun/fortress/runtimeSystem/Transaction.java:257-278`), and the read then takes a fresh snapshot (`:216-217`); the outer block aborts only at its own next validation, so the nested block computes, prints or throws on the mixed state meanwhile (a throw leaves by R-324's path). Probe of 3,000 outer blocks: 'INCONSISTENT x 15396 y 15398', 17 to 89 such lines at f5aa647de, 45 to 111 at 157323e5, three runs each at four threads; walk 0 in three runs of 300. |
 
-N5, beside row 74 and F-19:
+N5, beside R-74 and F-19:
 
 | ? | on the compiled path a reduction runs its bodies one at a time: the prelude's `gen` passes its two halves as a call's arguments, which the code generator evaluates in order; 64 slow `SUM` bodies run at most 1 at once where a parallel `for` runs 4 | NEGATIVE-BOUNDED | implementation gap (codegen) | `basic/evaluation/parallelism.tex`, "Threads and Parallelism" | none | parallelism review | `CodeGen.evalArg` evaluates a tuple argument's elements in order, under the team's comment 'Why isn't this parallel???' (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:6935-6955`); `gen` differs from `seqgen` only by passing the halves as arguments (`Library/CompilerLibrary.fss:381-414`), and the one library's ranges do the same (`Library/RangeInternals.fss:1320`), so after the switch-over every `SUM`, `DOT` and `BIG MAX` would too. The specification allows it (`parallelism.tex:89-90`). 'SUM of 64 bodies: at most 1 at once; parallel for: at most 4 at once', 3 of 3 at 157323e5 and f5aa647de. Walk forks argument tuples (`interpreter/evaluator/Evaluator.java:342`). |
 
-N6, beside rows 352 and 353:
+N6, beside R-352 and R-353:
 
-| ? | under walk `tryatomic` inside an `atomic` block runs as plain code of the enclosing transaction, so that block's implicit threads lose updates through it: 400 iterations of `tryatomic do c := c + 1 end` in a parallel `for` inside `atomic` leave 350 to 374 and throw no `TryAtomicFailure` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/atomic.tex`, "Atomic Expressions" | none | parallelism review | `Evaluator.forTryAtomicExpr` evaluates the body directly when a transaction is open (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:205-214`), under the team's 'Why is this? It seems inconsistent ...' (`:210`); the threads share the enclosing transaction (`interpreter/evaluator/tasks/BaseTask.java:35`), and a cell that a transaction itself wrote is read and rewritten without conflict (`interpreter/env/ReferenceCell.java:151`, `:179-180`). By atomic.tex tryatomic acts as atomic does, and nested atomic expressions synchronize implicit threads; with `atomic` in its place, 400. `tests/nestedTransactions3.fss` asserts the flattening. Compiled: row 353. At 157323e5. |
+| ? | under walk `tryatomic` inside an `atomic` block runs as plain code of the enclosing transaction, so that block's implicit threads lose updates through it: 400 iterations of `tryatomic do c := c + 1 end` in a parallel `for` inside `atomic` leave 350 to 374 and throw no `TryAtomicFailure` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/atomic.tex`, "Atomic Expressions" | none | parallelism review | `Evaluator.forTryAtomicExpr` evaluates the body directly when a transaction is open (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:205-214`), under the team's 'Why is this? It seems inconsistent ...' (`:210`); the threads share the enclosing transaction (`interpreter/evaluator/tasks/BaseTask.java:35`), and a cell that a transaction itself wrote is read and rewritten without conflict (`interpreter/env/ReferenceCell.java:151`, `:179-180`). By atomic.tex tryatomic acts as atomic does, and nested atomic expressions synchronize implicit threads; with `atomic` in its place, 400. `tests/nestedTransactions3.fss` asserts the flattening. Compiled: R-353. At 157323e5. |
 
-N7, beside row 466 (the gap the batch-28 review flagged by reading as A.skeptic.3; batch 28's own line):
+N7, beside R-466 (the gap the batch-28 review flagged by reading as A.skeptic.3; batch 28's own line):
 
-| ? | on the compiled path two transactions that `init` the same empty element of an array store both answer true, and the later commit replaces the first value: in 935 to 988 of 1,000 rounds of two overlapping atomic blocks | NEGATIVE-VERIFIED | implementation gap (runtime) | `advanced/parallelism-locality/arrays-distributed.tex`, "Distributed Arrays" | none | parallelism review | siblings: 466. `FortressArrayStore.init` reads the slot through the transaction and writes it where the read found nothing (`ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressArrayStore.java:60-66`), but `TXReadLocation` records no read of an empty slot (`ProjectFortress/src/com/sun/fortress/runtimeSystem/Transaction.java:227`), so the second commit's validation has nothing to check. A Java probe on a `FortressTaskRunnerGroup(4)`, two tasks in `ArrayStoreJUTest`'s atomic protocol: 'both inits answered true 935, exactly one 65', then 988 and 964, at f5aa647de. Reached by compiled programs from the switch-over on. Walk: 0 of 200 rounds held neither value, three runs. |
+| ? | on the compiled path two transactions that `init` the same empty element of an array store both answer true, and the later commit replaces the first value: in 935 to 988 of 1,000 rounds of two overlapping atomic blocks | NEGATIVE-VERIFIED | implementation gap (runtime) | `advanced/parallelism-locality/arrays-distributed.tex`, "Distributed Arrays" | none | parallelism review | siblings: R-466. `FortressArrayStore.init` reads the slot through the transaction and writes it where the read found nothing (`ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressArrayStore.java:60-66`), but `TXReadLocation` records no read of an empty slot (`ProjectFortress/src/com/sun/fortress/runtimeSystem/Transaction.java:227`), so the second commit's validation has nothing to check. A Java probe on a `FortressTaskRunnerGroup(4)`, two tasks in `ArrayStoreJUTest`'s atomic protocol: 'both inits answered true 935, exactly one 65', then 988 and 964, at f5aa647de. Reached by compiled programs from the switch-over on. Walk: 0 of 200 rounds held neither value, three runs. |
 
-N8, beside row 305:
+N8, beside R-305:
 
 | ? | on the compiled path, until the switch-over, an element of the prelude's `ZZ32Vector` is outside the transaction: 20,000 `atomic do v[k] := v[k] + 1 end` from a parallel `for` leave 19,265 to 19,895 | NEGATIVE-VERIFIED | implementation gap (prelude) | `basic/memory-model.tex`, "Programming Discipline" | none | parallelism review | `FZZ32Vector` holds a plain `int[]` (`ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FZZ32Vector.java:18`) that `simpleIntVector.putIndexedValue` writes with no transaction check (`ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleIntVector.java:26-29`); a top-level and a local variable updated in the same iterations end exact, 20,000. Three runs at four threads at 157323e5 and at f5aa647de. The prelude goes at the switch-over, but an unboxed store of P-84 has the same shape unless it gets a slot API (P-169). |
 
@@ -331,11 +331,11 @@ N8, beside row 305:
 | block | verdict |
 |---|---|
 | fork/join pool and tasks, walk | **Mature enough.** Structured joins on every path; no grain size on `also`; `spawn` crude (a pool per spawn, spinning). |
-| fork/join pool and tasks, compiled | **Sound core, immature edges.** It scales on private work (2.0–2.7×). It drops joins on abrupt completion (N1), relies on the current-task pointer (row 876), and runs call arguments, and so reductions, in sequence (N5). |
+| fork/join pool and tasks, compiled | **Sound core, immature edges.** It scales on private work (2.0–2.7×). It drops joins on abrupt completion (N1), relies on the current-task pointer (R-876), and runs call arguments, and so reductions, in sequence (N5). |
 | library ranges and reductions | **Sound design.** Deterministic join trees, algebra by reduction objects, unchecked. Walk has no grain size; the compiled path runs reductions in sequence. |
 | walk STM | **Mature for an interpreter, and faithful to the specification.** Strong atomicity, closed parallel nesting, a never-wait manager chosen for work stealing. One defect (N6); costly by design. |
-| compiled STM | **An immature implementation of a sound algorithm family.** About two months old in 2012. Six runtime defects: rows 933 and 324's leak path, and N2, N3, N4, N7. No contention policy. It does not scale. |
-| code generator's `atomic` | **Immature.** Rows 322, 324, 353, 875, 934, 937 and 319. |
+| compiled STM | **An immature implementation of a sound algorithm family.** About two months old in 2012. Six runtime defects: R-933 and R-324's leak path, and N2, N3, N4, N7. No contention policy. It does not scale. |
+| code generator's `atomic` | **Immature.** R-322, R-324, R-353, R-875, R-934, R-937 and R-319. |
 | arrays inside transactions | walk: correct and costly. compiled: the `Object[]` slots are new (N7); unboxed stores have no transactional story (D1). |
 | the language design | **Coherent, and fork/join plus STM is compatible in it.** Its flaws are of commitment, not contradiction: strong atomicity and parallel nesting are expensive; the programming discipline is unchecked; its gather tool, reduction variables, is unbuilt. |
 
@@ -345,27 +345,27 @@ So the mistakes found are signs of immature blocks, not of a broken design. The 
 1. **N1.** Join every forked arm before a group completes abruptly, as walk does. Without it, an exception in parallel numeric code leaves writers running.
 2. **N5,** with a grain size in the one library's parallel range. Without it, the model's reductions run in sequence.
 3. **D1:** the unboxed store's stance on transactions, and its element access mode (opaque rather than volatile).
-4. **Row 641's check** kept off, or hoisted out of, the unboxed element path.
+4. **R-641's check** kept off, or hoisted out of, the unboxed element path.
 
 **Before anything relies on `atomic`:**
-- rows 933, 934/937/888 (one fix: register the handler after the body), 324, N4, N3 (per-task logs, or a lock on the shared sets), N7, 319 and 353;
+- R-933, R-934/R-937/R-888 (one fix: register the handler after the body), 324, N4, N3 (per-task logs, or a lock on the shared sets), N7, 319 and 353;
 - then D2 (strong atomicity) and a contention policy (backoff on, or a bound).
 
-**Can wait:** walk's costs (P-29), the dead `ReadSet` copy, N6 (a nested `doItOnce` even inside a transaction would fix it), `spawn` (row 82), N8 (it goes with the prelude), the statistics, and sharedness and regions.
+**Can wait:** walk's costs (P-29), the dead `ReadSet` copy, N6 (a nested `doItOnce` even inside a transaction would fix it), `spawn` (R-82), N8 (it goes with the prelude), the statistics, and sharedness and regions.
 
 ## Decisions
 
 1. **Compiled probes in a worktree at main, repeated on the base for attribution.** Every new compiled defect reproduces on 157323e5. So N1–N6 and N8 are the team's code; N7 is batch 28's own line. The alternative, the base alone, would not have reached the slot API. No decision of the curator covers this; I followed the brief.
 2. **The store's init race tested at Java level,** with `ArrayStoreJUTest`'s protocol, because no compiled program reaches the one library's arrays before the switch-over. The alternative, waiting for the switch-over, leaves A.skeptic.3 unmeasured.
 3. **No rows for the four reading-only findings (§7.3).** None is reproduced as a program-level defect. The alternative was rows marked NEGATIVE-BOUNDED.
-4. **A rewrite of row 933 rather than a sibling row.** It is one mechanism with two symptoms. The alternative is a new row, siblings 933.
+4. **A rewrite of R-933 rather than a sibling row.** It is one mechanism with two symptoms. The alternative is a new row, siblings 933.
 5. **Timing only on the compiled path** (P-29), at one and four threads, alone on the machine.
 
 ## Questions for the curator (decisions not taken)
 
 - **D1. Arrays of unboxed numbers and `atomic` (P-84, P-169).** P-169's own reason is that "a compiled atomic write into any array needs that keying". Today the slot API keys only `Object[]`, the `double[]` store "takes no part in a transaction", and N8 shows what an untracked store does under `atomic`. The options:
   - (a) Unboxed stores stay outside transactions. This is recorded as a departure in Appendix I. It contradicts P-169's reason.
-  - (b) A primitive slot API, `TXReadDouble` and `TXWriteDouble`, validated by raw bits (NaN and -0.0 make `!=` wrong), plus a per-element check of about 1–2 ns (row 641's rate).
+  - (b) A primitive slot API, `TXReadDouble` and `TXWriteDouble`, validated by raw bits (NaN and -0.0 make `!=` wrong), plus a per-element check of about 1–2 ns (R-641's rate).
   - (c) The library checks once per bulk operation, `fill`, `map` or `mul`, and picks a transactional or a plain loop.
 
   There is no default on record. microGPT needs none of (b) or (c) for correctness.
@@ -415,7 +415,7 @@ You asked whether Fortress's parallel foundation is firm. It is firm where micro
 **STM** (software transactional memory) runs an `atomic` block as a *transaction*. Its reads and writes take effect all at once, at *commit*, or are thrown away and the block *retried*, if another thread *conflicts*, that is, touches the same data. Fortress has two STMs.
 
 - **Walk's** grew from Sun Labs' own DSTM2 library (2006–2008). It records readers on each variable, so a conflicting writer can *abort* them at once. Plain reads and writes outside `atomic` also abort conflicting transactions. That is *strong atomicity*, which the specification requires. Its *contention manager*, the rule that picks who loses a conflict, always aborts the other side; the team removed DSTM2's waiting on purpose, writing that waiting interacts badly with work stealing. It passed every probe but one: `tryatomic` nested inside `atomic`.
-- **The compiled one** was written in spring 2012, months before the project stopped. It keeps writes private until commit, takes one global lock to commit, and *validates* by checking that values it read are unchanged. That is a known good published design, NOrec. Its implementation is young. It aborts blocks that read their own writes (row 933). Its nested blocks can see half-made states, which breaks *opacity*, the promise that even a doomed transaction sees a consistent world (N4). It crashes when parallel tasks inside one block validate at once (N3). Plain writes slip past it, so its atomicity is *weak* (N2). Contended counters run slower on four threads than on one. In Java memory model terms (the rules on when one thread's write is visible to another, through *volatile*, locks and *compare-and-set*), its lock protocol is right; the faults are shared state assumed private.
+- **The compiled one** was written in spring 2012, months before the project stopped. It keeps writes private until commit, takes one global lock to commit, and *validates* by checking that values it read are unchanged. That is a known good published design, NOrec. Its implementation is young. It aborts blocks that read their own writes (R-933). Its nested blocks can see half-made states, which breaks *opacity*, the promise that even a doomed transaction sees a consistent world (N4). It crashes when parallel tasks inside one block validate at once (N3). Plain writes slip past it, so its atomicity is *weak* (N2). Contended counters run slower on four threads than on one. In Java memory model terms (the rules on when one thread's write is visible to another, through *volatile*, locks and *compare-and-set*), its lock protocol is right; the faults are shared state assumed private.
 
 **Are fork/join and STM compatible?** Yes. The specification defines tasks inside a transaction coherently: they share it and synchronize through nested `atomic`. Research systems built exactly this a few years later and found it hard. The faults found are immature implementation, not a broken design. The design's costs are strong atomicity, parallel nesting, and a discipline that nothing checks.
 

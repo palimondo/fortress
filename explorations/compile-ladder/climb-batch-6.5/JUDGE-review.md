@@ -50,14 +50,14 @@ All five findings hold. One is narrowed: the repair of finding 1 changes the tes
     - `ZZ32`'s, `widen(self): ZZ64` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:269`, the
       trait coercing from `IntLiteral` at `:211`);
     - `NN32`'s, `widen(self): NN64` (`:328`, coercing at `:274`).
-  - `ZZ64` and `ZZ` declare no `widen` (`:147-209`, `:103-146`; row 349).
+  - `ZZ64` and `ZZ` declare no `widen` (`:147-209`, `:103-146`; R-349).
   - `IntLiteral` excludes `ZZ32` and `NN32` (`:390`), and `NN32` excludes `ZZ32` (`:273`). So neither
     declaration is applicable without coercion, and neither is more specific: neither type coerces to
     the other (the specification's definition, `Specification/basic/conversions-coercions.tex:494-501`).
   - The review's reading holds, and elimination makes it firmer than "by reading".
 - **Not established.**
   - Why the pick differs: whether it follows what the JVM checked earlier (the review's suggestion, by
-    analogy with row 488) or an iteration order. Nothing here traces it, and the repair does not need
+    analogy with R-488) or an iteration order. Nothing here traces it, and the repair does not need
     it.
 
 **The specification.**
@@ -83,7 +83,7 @@ All five findings hold. One is narrowed: the repair of finding 1 changes the tes
   `cast`, and that is unchanged.
 - **The one library's identity functions** (`Library/FortressLibrary.fss:3129`, `:3146`, and the
   `NN32`, `NN64` and `ZZ` branches beside them) are unambiguous on every path that reads them today:
-  - Walk makes the numeral a `ZZ32` (row 79).
+  - Walk makes the numeral a `ZZ32` (R-79).
   - The compiled checker's reading of the one library, the distance stage and the path after the
     switch-over, declares `object IntLiteral extends { ZZ32 }`
     (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:117`). There `widen(0)` is `ZZ32`'s without
@@ -101,7 +101,7 @@ All five findings hold. One is narrowed: the repair of finding 1 changes the tes
     argument. `ZZ32` excludes `ZZ64` (`CompilerBuiltin.fsi:210`), coerces to it (`:149`), and rejects
     it, because the one type coercing to `ZZ32`, `IntLiteral`, excludes `ZZ64` (`:390`;
     `conversions-coercions.tex:486-501`).
-  - Whether the compiled checker applies the rejects clause is row 391's question, not measured.
+  - Whether the compiled checker applies the rejects clause is R-391's question, not measured.
   - The repaired test does not call `unsigned`.
 
 **What G's report got wrong.**
@@ -134,7 +134,7 @@ All five findings hold. One is narrowed: the repair of finding 1 changes the tes
 - **Walk refuses both at declaration** (`rung-generic-runtime/probes/differential-after.txt:77`,
   `:113`).
 - **The deferral does not stand.** Rung G deferred the walk test to batch 7b's rung W because
-  `ProjectFortress/tests/` is not among its files (`REPORT.md:118`, `record.md:71`, row 159's note,
+  `ProjectFortress/tests/` is not among its files (`REPORT.md:118`, `record.md:71`, R-159's note,
   `PLAN.md:235`). That is the deferral the three rulings reject.
 - **Two files, not one.** If a walk rung repairs one pair and not the other, a single file would mask
   the progress.
@@ -147,27 +147,27 @@ All five findings hold. One is narrowed: the repair of finding 1 changes the tes
 - **Walk prints `hit 6`. The compiled class fails verification, on the base and on G's tree alike**
   (`rung-generic-runtime/probes/skeptic/try-in-arm.txt:6`, `:41`, `:74`).
 - **The skeptic called these shapes settled** (`SKEPTIC.md:138`) and then recommended home 3, a note
-  on row 322 (`SKEPTIC.md:225-228`). That is inconsistent. Home 2 is owed: a link test and an `XXX`
+  on R-322 (`SKEPTIC.md:225-228`). That is inconsistent. Home 2 is owed: a link test and an `XXX`
   run test, the shape of `XXXTaskArmLocalSlot`.
 - **Two rows.** Since G's fix binds every catch name (`REPORT.md:160`), the catch name is a local in
-  the task body. So the program also meets row 497's slot-0 defect. The test goes green only when both
+  the task body. So the program also meets R-497's slot-0 defect. The test goes green only when both
   rows are repaired, and its message cites both.
 
 ### 3.3 Finding 4: the code generator's `Error trying to close method scope`
 
-- **The skeptic's claim.** The same ASM failure occurs "without a coercion" in two shapes (row 340's
+- **The skeptic's claim.** The same ASM failure occurs "without a coercion" in two shapes (R-340's
   second note; `SKEPTIC.md:229-234`).
 - **The tuple shape holds.** In `SkTupleClauseSpread`, the `typecase` is inside a `do` block and its
   `else` answers a `String` (`rung-generic-runtime/probes/skeptic/SkTupleClauseSpread.fss:6-12`), so
   no coercion is involved.
 - **The task-operand shape is not shown to be "without a coercion".**
   - Both of its probes end in `else => 0` in a function declared `ZZ32`, whose body is the `typecase`
-    (`SkClauseTaskOps.fss:8-12`, `SkTypecaseTaskOps.fss:10-14`). That is row 340's own trigger: a
-    `typecase` function body whose value is coerced from `IntLiteral` (row 340's claim).
+    (`SkClauseTaskOps.fss:8-12`, `SkTypecaseTaskOps.fss:10-14`). That is R-340's own trigger: a
+    `typecase` function body whose value is coerced from `IntLiteral` (R-340's claim).
   - No control separates the two. The gather carried the claim into its recommended rows
     (`RECORD.md:37`).
-- **G's worker met row 340's own crash in this batch too.** Its first `TypecaseBindRungG` draft had
-  that `else` (`REPORT.md:75`), and row 340 has never had a gated test. The row itself says "It is
+- **G's worker met R-340's own crash in this batch too.** Its first `TypecaseBindRungG` draft had
+  that `else` (`REPORT.md:75`), and R-340 has never had a gated test. The row itself says "It is
   ungated, and cheaply gated".
 - **The specification settles all three shapes.**
   - A function body is any expression (`Specification/basic/functions.tex:46-48`).
@@ -178,7 +178,7 @@ All five findings hold. One is narrowed: the repair of finding 1 changes the tes
   - The per-clause named form that the tuple shape uses is the form rung G's own home-1 tests assert
     (`REPORT.md:41`).
 - **The repair first runs the split**, the task operands with a `ZZ32` `else`, and then writes:
-  - one `XXX` compile file for row 340's own shape, always;
+  - one `XXX` compile file for R-340's own shape, always;
   - one for the task-operand shape, only if the split shows that it crashes without the numeral;
   - one for the tuple shape, always.
 
@@ -201,7 +201,7 @@ All five findings hold. One is narrowed: the repair of finding 1 changes the tes
   fourth case with no test. P's report did the same (`REPORT.md:88`).
 - **The exact precedent is `XXXShiftDeclRungI`.** It is a prelude gap that the specification settles,
   gated by an `XXX` compile test with `compile_err_contains`, and promoted at the switch-over. The
-  batch 3.5 judge's repair made it (row 383). Batch 6b's judge rejected "the prelude leaves" as a
+  batch 3.5 judge's repair made it (R-383). Batch 6b's judge rejected "the prelude leaves" as a
   reason to defer.
 - **What the tests assert.**
   - They assert values inside each type's range only. The `NN` overflow half is P's reserved stop,
@@ -214,9 +214,9 @@ All five findings hold. One is narrowed: the repair of finding 1 changes the tes
 - **Three files, not one.** A partial declaration then turns its own test red instead of hiding behind
   another family's error.
 
-The review was right to leave out row 391's coercion-chain face. The specification's answer there is a
+The review was right to leave out R-391's coercion-chain face. The specification's answer there is a
 refused compile that today succeeds, and the harness has no test that is green today for that
-(row 391, "No gated test, by decision"). Finding 1's face is the same: no test is stable over a pick
+(R-391, "No gated test, by decision"). Finding 1's face is the same: no test is stable over a pick
 that varies.
 
 ## 4. Who was right
@@ -244,10 +244,10 @@ that varies.
 ## 5. Considered and not ordered
 
 These are older debts of the same kind, measured before this batch. The repair does not take them on.
-- Row 322's own shape, `atomic` as an arm's trailing expression, measured in batch 3's repair.
-- Row 442's batch-6 faces (`ZZ32` into `RR64`, and the others).
+- R-322's own shape, `atomic` as an arm's trailing expression, measured in batch 3's repair.
+- R-442's batch-6 faces (`ZZ32` into `RR64`, and the others).
 
-Row 340's own shape is the exception: this batch measured it again (section 3.3), so it is ordered.
+R-340's own shape is the exception: this batch measured it again (section 3.3), so it is ordered.
 
 ## 6. Instructions for the repair worker
 
@@ -295,7 +295,7 @@ These are the numbered instructions of the structured result, reproduced in orde
        by coercion alone, and the checker's pick differed between two compiles;
      - so `WitnessIdentityRungG` widens a typed `ZZ32` since the judge's repair
        (`compile-ladder/climb-batch-6.5/JUDGE-review.md` section 2).
-   - Append to ledger row 391's notes: the face, its citations (`CompilerBuiltin.fsi:211`, `:269`,
+   - Append to ledger R-391's notes: the face, its citations (`CompilerBuiltin.fsi:211`, `:269`,
      `:273-274`, `:328`, `:390`; `compile-ladder/climb-batch-6.5/merged-review/witness-identity-gate.txt`
      sections 1-3, and step 2's capture), "mechanism not traced", no gated home for the row's reason, the
      count of section 2 (four sites, one file, now none), and Pavol's numeral default
@@ -303,7 +303,7 @@ These are the numbered instructions of the structured result, reproduced in orde
    - Append one sentence to `FACTS.md`'s entry "The replacement for `SUM`'s and `PROD`'s catch-all,
      judged on both paths", after "The checker refinement was not needed.": the test's `ZZ64`
      branches widen a typed `ZZ32` binding, because over the compiled prelude `widen(0)` has two
-     candidates and the checker's pick varied (row 391).
+     candidates and the checker's pick varied (R-391).
    - In `PLAN.md:67`, after "with its five compiled tests", add that one of them should be the shape
      `cast[\ZZ64\](widen(0))` over the compiled prelude, whose pick varied between the gate's suite and
      a fresh compile (`compile-ladder/climb-batch-6.5/merged-review/witness-identity-gate.txt`).
@@ -312,7 +312,7 @@ These are the numbered instructions of the structured result, reproduced in orde
      `ProjectFortress/compiler_tests/DispatchRenamedArmRungG.fss` with its component name changed.
    - `XXXDispatchSwappedArmWalkRungG.fss` is the same for `DispatchSwappedArmRungG.fss`.
    - Each carries `println("REACHED")` first, the same assertions and messages (they cite
-     `overloading.tex:100-107`, `:262-276`; add row 159 to the first message of each), `println("PASS")`,
+     `overloading.tex:100-107`, `:262-276`; add R-159 to the first message of each), `println("PASS")`,
      and one comment line, `(* See explorations/compile-ladder/climb-batch-6.5/RECORD.md. *)`.
    - Run each through the testSystem harness in a scratch directory with
      `explorations/compile-ladder/rung-spec-integer-rules/probes/tests/harness-one.sh`. Each must show
@@ -320,14 +320,14 @@ These are the numbered instructions of the structured result, reproduced in orde
    - Then show each going red on a control: a copy named `XXX…` whose two arms use one parameter name
      (`X`, and `A,B`), which walk accepts (`REPORT.md:118`). The harness must say the expected failure
      is missing, and the control must print `PASS`, which shows the rest of the program runs under walk.
-   - If a control does not print `PASS`, record what walk answers as a note on row 159 and keep the
+   - If a control does not print `PASS`, record what walk answers as a note on R-159 and keep the
      test's assertions.
    - Captures go to `judge-repair/walk-dispatch-xxx.txt`.
 7. **Write the compiled run pair for finding 3** in `ProjectFortress/compiler_tests/`:
    - `XXXTryInArmRungG.fss` is the program of
      `explorations/compile-ladder/rung-generic-runtime/probes/skeptic/SkTryInArm.fss`, with
      `println("REACHED")` first in `run()` and `assert(hit, 6, "…")` in place of its `println`. The
-     message cites rows 322 and 497, `Specification/basic/expressions/also.tex:17-21` and
+     message cites R-322 and R-497, `Specification/basic/expressions/also.tex:17-21` and
      `Specification/basic/expressions/try.tex:56-60`. Then `println("PASS")` and the one comment line
      of step 6.
    - `XXXTryInArmRungG.test` holds `tests=XXXTryInArmRungG`, `run`, `run_out_contains=REACHED`.
@@ -344,20 +344,20 @@ These are the numbered instructions of the structured result, reproduced in orde
      no clause answers a numeral: `else => g(y)` in `SkTypecaseTaskOps`, where `y` is a parameter, and
      `else => g(Wrap(0))` in `SkClauseTaskOps`, where `v` is bound only in the named clause. Capture
      the four compiles to `judge-repair/task-ops-split.txt`.
-   - **Always** write `ProjectFortress/compiler_tests/XXXTypecaseBodyCoerceRungG.fss`. It is row 340's
+   - **Always** write `ProjectFortress/compiler_tests/XXXTypecaseBodyCoerceRungG.fss`. It is R-340's
      own shape from the row's claim: a trait `S` with objects `A` and `B` extending it, and
      `f(o: S): ZZ32 = typecase o of A => 1 else => 0 end`, asserted `f(A) = 1` and `f(B) = 0`. Its
      `.test` holds `compile` and `compile_exception_contains=Error trying to close method scope`,
      after the precedent `XXXObjExprRungS.test`.
    - **Only if** the numeral-free variant still crashes, also write `XXXClauseTaskOpsRungG.fss/.test`,
-     holding that variant, named and unnamed, with the same `.test` form. Otherwise correct row 340's
+     holding that variant, named and unnamed, with the same `.test` form. Otherwise correct R-340's
      skeptic note (this batch's own text) in place: the two probes end in `else => 0` in a function
      declared `ZZ32`, which is the row's own coercion trigger, and the numeral-free variants compile
      (cite the split capture). Correct the gather's line at `RECORD.md:37` the same way.
    - **Always** write `XXXTupleClauseSpreadRungG.fss/.test` from `SkTupleClauseSpread.fss`, with the
      same `.test` form.
    - Each program prints `REACHED`, asserts walk's answers (`7`, `s7`, `1`/`0`) with messages citing
-     row 340 and `Specification/basic/expressions/typecase.tex:88-99`, prints `PASS`, and has the one
+     R-340 and `Specification/basic/expressions/typecase.tex:88-99`, prints `PASS`, and has the one
      comment line.
    - Run each through `bin/fortress junit`: each must say it saw the expected exception. If
      `compile_exception_contains` does not match, find the harness key that matches the crash's text,
@@ -395,7 +395,7 @@ These are the numbered instructions of the structured result, reproduced in orde
       `.fss` and `.test` files.
     - A grep of the new compiled tests for a conversion applied directly to a numeral must be empty.
 11. **Record the homes.**
-    - Row 159: replace this batch's sentence "The gated walk half belongs in `ProjectFortress/tests/`,
+    - R-159: replace this batch's sentence "The gated walk half belongs in `ProjectFortress/tests/`,
       outside rung G's files; answer 9's walk rung owes it." with the two walk tests' names, "expected
       failures since the judge's repair of climb batch 6.5; answer 9's walk rung (batch 7b's rung W)
       promotes them". Do the same in `rung-generic-runtime/record.md:71`, and append the same to
@@ -406,9 +406,9 @@ These are the numbered instructions of the structured result, reproduced in orde
     - In the handover's rung G paragraph (`explorations/microgpt-run-c-handover.md:25`), write "walk's
       refusal of α-renamed generic pairs is gated as an expected failure; its fix goes to answer 9's
       walk rung".
-    - Row 322 and row 497: append the try-in-arm pair.
-    - Row 340: append the tests of step 8, and correct the note if step 8 says so.
-    - Rows 442 and 349: append the three tests of step 9, "promoted at the switch-over, as
+    - R-322 and R-497: append the try-in-arm pair.
+    - R-340: append the tests of step 8, and correct the note if step 8 says so.
+    - R-442 and R-349: append the three tests of step 9, "promoted at the switch-over, as
       `XXXShiftDeclRungI` is".
     - `rung-spec-integer-rules/REPORT.md:88`: append the same.
     - `PLAN.md`'s P.worker.2 line ("Two decisions … `narrow` is stated on `ZZ`"): add that
@@ -437,4 +437,4 @@ These are the numbered instructions of the structured result, reproduced in orde
   - The repair removes the numeral from the test and leaves the one library's identity functions as
     they are, since your numeral default of 2026-09-28 gives them the intended answer.
   - The checker's instability stays until batch N's rung I builds that default. It is recorded on
-    row 391 with no gated test, because no test is stable over a pick that varies.
+    R-391 with no gated test, because no test is stable over a pick that varies.

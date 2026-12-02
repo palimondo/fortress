@@ -33,14 +33,14 @@ read the same way: a `hit` is a row the ledger's `found by` credits to that run,
 its own table records meeting again. So is `run-c4`, whose hits are its own four rows
 (175-178) and the seven rows its design note names as adopted or met (21, 102, 130, 131,
 133, 152, 161), together with the ten rows of the vocabulary review of its own array api
-(292-301), whose `found by` is Run C4's; rows 144 and 158 are marked *avoided* there
+(292-301), whose `found by` is Run C4's; R-144 and R-158 are marked *avoided* there
 because C4 exported a `transpose` function from the start rather than meeting the error
 again. The thirteen rows of the four `perf-probes/` reports (288-291, 302-310) are marked
 `ours`: they probe the two execution paths rather than a port. The `apl`
 column is 126 hits: the 105 rows the quest contributed (179-256, its microGPT rung's
 257-265, and the feasibility study's 266-283) and the 17 existing
 rows its notes cite or that a folded APL row was merged into (7, 23, 30, 44, 47, 54, 55,
-89, 97, 98, 109, 131, 132, 145, 147, 157, and 1, which row 263 reaches from a library).
+89, 97, 98, 109, 131, 132, 145, 147, 157, and 1, which R-263 reaches from a library).
 
 | row | claim | ours | astra | blinded | run-b | run-b2 | run-c | run-c2 | run-c3 | run-c4 | apl |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -187,7 +187,7 @@ rows its notes cite or that a folded APL row was merged into (7, 23, 30, 44, 47,
 | 141 | `String.split()` is not a tokenizer: on a flat string it yields no pieces; it is the rope's structural subdivision | — | — | — | — | — | hit | — | — | — | — |
 | 142 | a typed array literal as a top-level declaration is bound as a tuple, while the same declaration inside a function body works | — | — | — | — | — | hit | — | — | — | — |
 | 143 | the wildcard `_` is not an assignment target: `(a, _) := pair()` is a Syntax Error; the tuple binding `(a, _) = pair()` works | — | — | — | — | — | hit | — | — | — | — |
-| 144 | a function call immediately followed by a postfix or superscript operator is the static error of row 4 | — | — | — | — | — | hit | hit | hit | avoided (transpose function) | — |
+| 144 | a function call immediately followed by a postfix or superscript operator is the static error of R-4 | — | — | — | — | — | hit | hit | hit | avoided (transpose function) | — |
 | 145 | `AND` and `OR` evaluate both operands; the conditional forms `AND:` and `OR:` short-circuit | — | — | — | — | — | hit | — | — | — | hit |
 | 146 | a `ZZ64` variable initialised from an integer literal holds a `ZZ32` and wraps at 2^31; from a `ZZ64` expression it does not | — | — | — | — | — | hit | — | — | — | — |
 | 147 | inside an object extending `Matrix`, a parameter named `t` collides with the inherited `t()`; a local `big` with `ZZ`'s `big` | — | — | — | — | — | hit | — | hit | — | hit |
@@ -210,7 +210,7 @@ rows its notes cite or that a folded APL row was merged into (7, 23, 30, 44, 47,
 | 165 | an operator is not a function value: `applyIt(opr ×, a, b)` is `Operator declarations are not allowed in … | — | — | — | — | — | — | — | hit | — | — |
 | 166 | static parameters placed after the value parameters of an ordinary function (`f(x: ZZ32)[\nat n\]`) are a … | — | — | — | — | — | — | — | hit | — | — |
 | 167 | a top-level value may not share its name with a `nat` static parameter of a function declared in the same … | — | — | — | — | — | — | — | hit | — | — |
-| 168 | row 92's rule holds inside api files too: an api that declares `rows(n: ZZ32): ZZ32` and `area(rows: ZZ32, … | — | — | — | — | — | — | — | hit | — | — |
+| 168 | R-92's rule holds inside api files too: an api that declares `rows(n: ZZ32): ZZ32` and `area(rows: ZZ32, … | — | — | — | — | — | — | — | hit | — | — |
 | 169 | a rank-2 indexed assignment takes two scalar indices only: `out[i, 0#cols] := y`, a vector into a row, is … | — | — | — | — | — | — | — | hit | — | — |
 | 170 | a vector is written into row *i* of a matrix by `Row(out, i).assign(y)`, and a matrix into a view of a flat … | — | — | — | — | — | — | — | hit | — | — |
 | 171 | overload resolution does distinguish declarations that differ only in the arrow type of a function parameter … | — | — | — | — | — | — | — | hit | — | — |
@@ -236,15 +236,15 @@ rows its notes cite or that a folded APL row was merged into (7, 23, 30, 44, 47,
 | 191 | `fortress parse FILE` checks the preparser and parser in ~0.6 s — the only fast check for a grammar api — but it … | — | — | — | — | — | — | — | — | — | hit |
 | 192 | Dyalog's matrix display falls out of the library: `BIG \|\|\|` per row, `BIG //` per matrix, each column padded … | — | — | — | — | — | — | — | — | — | hit |
 | 193 | a nonterminal's name may not be a word of two or more uppercase letters: such a word is an operator, not an iden … | — | — | — | — | — | — | — | — | — | hit |
-| 194 | a bare identifier can be a terminal of a sub-grammar after all — not by splicing an `Id` gap (gap row 182) but b … | — | — | — | — | — | — | — | — | — | hit |
+| 194 | a bare identifier can be a terminal of a sub-grammar after all — not by splicing an `Id` gap (gap R-182) but b … | — | — | — | — | — | — | — | — | — | hit |
 | 195 | with the name spelled, APL's assignment arrow works at user level: `v ← 9 2 6` is the book's own line, its value … | — | — | — | — | — | — | — | — | — | hit |
-| 196 | a template cannot expand to a declaration either, and the reason is sharper than gap row 186's: the template par … | — | — | — | — | — | — | — | — | — | hit |
+| 196 | a template cannot expand to a declaration either, and the reason is sharper than gap R-186's: the template par … | — | — | — | — | — | — | — | — | — | hit |
 | 197 | a `*`-repeated gap spliced with `` carries a list of arbitrary arity into the expansion, so a `;`-separated inde … | — | — | — | — | — | — | — | — | — | hit |
 | 198 | an enclosure and a vector of coordinate vectors in an index position can be absorbed by the grammar, so APL's sc … | — | — | — | — | — | — | — | — | — | hit |
 | 199 | the flat carrier's wall is the element type: `AplArr`'s elements are `RR64`, so no element can be an array, and … | — | — | — | — | — | — | — | — | — | hit |
 | 200 | a string literal has no `\u` escape (only `\b \t \n \f \r \" \\` and the curly quotes), so a glyph has to stand … | — | — | — | — | — | — | — | — | — | hit |
 | 201 | an `Id` gap does work spliced into a lambda parameter, the one binding position the design has, and the name is … | — | — | — | — | — | — | — | — | — | hit |
-| 202 | a name cannot be read through a gap, in any position: sharpening gap row 182 with a third distinct failure. As t … | — | — | — | — | — | — | — | — | — | hit |
+| 202 | a name cannot be read through a gap, in any position: sharpening gap R-182 with a third distinct failure. As t … | — | — | — | — | — | — | — | — | — | hit |
 | 203 | a terminal that is a valid identifier becomes a keyword of the whole language: it is made a `KeywordSymbol` and … | — | — | — | — | — | — | — | — | — | hit |
 | 204 | hygiene is implemented, and it is exactly what forbids an expander-written preamble: a binder written as a liter … | — | — | — | — | — | — | — | — | — | hit |
 | 205 | a template can expand to an assignment after all, if the left of `:=` is a literal name of the template rather t … | — | — | — | — | — | — | — | — | — | hit |
@@ -280,10 +280,10 @@ rows its notes cite or that a folded APL row was merged into (7, 23, 30, 44, 47,
 | 235 | a gap is greedy inside a delimited rule as well: `( a:AplE SPACE , SPACE b:AplE ) ⍴ r` never matches once the gr … | — | — | — | — | — | — | — | — | — | hit |
 | 236 | a rule whose left argument is parenthesised must stand above the plain rule for the same glyph: below it, `AplAt … | — | — | — | — | — | — | — | — | — | hit |
 | 237 | a component-level `opr` whose parameter types are exactly a library operator's but whose result type differs is … | — | — | — | — | — | — | — | — | — | hit |
-| 238 | row 228 widens with the glyph set: a line break fails to separate two statements whenever the next line begins w … | — | — | — | — | — | — | — | — | — | hit |
+| 238 | R-228 widens with the glyph set: a line break fails to separate two statements whenever the next line begins w … | — | — | — | — | — | — | — | — | — | hit |
 | 239 | a use of the expander cannot be an operand of a juxtaposition: `("" apl⦇ 5 ⦈)` is `Variable apl is not defined`, … | — | — | — | — | — | — | — | — | — | hit |
 | 240 | an overloaded function whose declared RESULT type is `Any` does not dispatch: every call is `Failed to find any … | — | — | — | — | — | — | — | — | — | hit |
-| 241 | rows 228 and 238 widen once more: a line break does not separate two statements when the next line can continue … | — | — | — | — | — | — | — | — | — | hit |
+| 241 | R-228 and R-238 widen once more: a line break does not separate two statements when the next line can continue … | — | — | — | — | — | — | — | — | — | hit |
 | 242 | `_` is not accepted by an `Id` gap: `_ ← e`, APL's throw-away name, is a Syntax Error where the same line with a … | — | — | — | — | — | — | — | — | — | hit |
 | 243 | a name in a template is a free Fortress identifier, and an unbound one is rejected before anything runs — a stat … | — | — | — | — | — | — | — | — | — | hit |
 | 244 | a line break inside a production's symbol sequence is not optional whitespace: it is a required line break at th … | — | — | — | — | — | — | — | — | — | hit |
@@ -295,11 +295,11 @@ rows its notes cite or that a folded APL row was merged into (7, 23, 30, 44, 47,
 | 250 | `\` and `.` are plain items of a production and REFUSE the backtick escape: neither is one of the macro language … | — | — | — | — | — | — | — | — | — | hit |
 | 251 | a tuple PATTERN in a parameter list is a Syntax Error: `f(g, (a, b, c): (Any, Any, Any))` does not parse, while … | — | — | — | — | — | — | — | — | — | hit |
 | 252 | tuples carry a strand of arrays: an overload family DISPATCHES on tuple arity, a tuple is a legal RESULT type of … | — | — | — | — | — | — | — | — | — | hit |
-| 253 | rows 228, 238 and 241 widen once more: a line break does not separate two NAMES either, so a strand rule over ev … | — | — | — | — | — | — | — | — | — | hit |
+| 253 | R-228, R-238 and R-241 widen once more: a line break does not separate two NAMES either, so a strand rule over ev … | — | — | — | — | — | — | — | — | — | hit |
 | 254 | the shipped library's `opr DOT` IS APL's inner product and works on runtime-built arrays in all four rank pairs … | — | — | — | — | — | — | — | — | — | hit |
-| 255 | row 218 reaches the assemblers: a comparison of two SCALARS is the host's `Boolean` and not APL's 0/1, so a dfn … | — | — | — | — | — | — | — | — | — | hit |
+| 255 | R-218 reaches the assemblers: a comparison of two SCALARS is the host's `Boolean` and not APL's 0/1, so a dfn … | — | — | — | — | — | — | — | — | — | hit |
 | 256 | a direct grammar rule that reaches a typed library entry costs 3.8x less than the same function through `aplCall … | — | — | — | — | — | — | — | — | — | hit |
-| 257 | a closed-set name may carry a digit after a capital (`B1 Lr0 M0 X1`) and an underscore (`rmsn_b`), so row 193  … | — | — | — | — | — | — | — | — | — | hit |
+| 257 | a closed-set name may carry a digit after a capital (`B1 Lr0 M0 X1`) and an underscore (`rmsn_b`), so R-193  … | — | — | — | — | — | — | — | — | — | hit |
 | 258 | `¨` whose cells are matrices of unequal shape cannot assemble into an array and are returned as a tuple (ariti … | — | — | — | — | — | — | — | — | — | hit |
 | 259 | a host lambda in the dfn calling shape, `h = fn (): Any => heads(aplOmega(), aplInt(Blk), …)`, called from APL … | — | — | — | — | — | — | — | — | — | hit |
 | 260 | a function declared with a tuple result type `(RR64, Array[\RR64,ZZ32\])` may have an `apl⦇ … ⦈` block as its  … | — | — | — | — | — | — | — | — | — | hit |
@@ -347,7 +347,7 @@ rows its notes cite or that a folded APL row was merged into (7, 23, 30, 44, 47,
 | 302 | the compiled path's 20 M-iteration scalar `RR64` loop (`bench1`) runs 156× slower than the same loop over prim … | hit | — | — | — | — | — | — | — | — | — |
 | 303 | bench1 rewritten as microGPT-shaped code would write it — the two float literals bound once before the loop, t … | hit | — | — | — | — | — | — | — | — | — |
 | 304 | the code generator cannot compile a local function: `Can't compile LetFn` (`CodeGen.sayWhat`, `CodeGen.java:15 … | hit | — | — | — | — | — | — | — | — | — |
-| 305 | G2 is wider than row 72 recorded: the compiler path has no `RR64` array type, not merely no `array[\T\]` const … | hit | — | — | — | — | — | — | — | — | — |
+| 305 | G2 is wider than R-72 recorded: the compiler path has no `RR64` array type, not merely no `array[\T\]` const … | hit | — | — | — | — | — | — | — | — | — |
 | 306 | in Java over the runtime's own box shape, boxing costs 6.3× (a 4192-element dot product), 6.5× (a 16×16 matrix … | hit | — | — | — | — | — | — | — | — | — |
 | 307 | the compile path's type checker does not implement `nat`-kinded static parameters at all: `STypesUtil.makeInfe … | hit | — | — | — | — | — | — | — | — | — |
 | 308 | with the interpreter's prelude made the compiler's prelude — the compiler's phase order over `FortressLibrary` … | hit | — | — | — | — | — | — | — | — | — |
@@ -362,15 +362,15 @@ three are library rather than interpreter defects:
 - **35** — the library ships none of the three matrix operators the spec promises
   (`M^T`, `M^k`, `‖M‖`). Every port had to declare its own transpose or work around its
   absence; two of them (astra, blinded) recorded it as impossible rather than declarable
-  (row 34). run-c2 and run-c3 met it again from the api side: an exponent postfix
-  operator cannot even be *declared* in an api (row 133), so each carries its `^T` in the
+  (R-34). run-c2 and run-c3 met it again from the api side: an exponent postfix
+  operator cannot even be *declared* in an api (R-133), so each carries its `^T` in the
   component that uses it.
 - **40** — a big-operator name admits exactly one declaration per program, so Σ is not
   extensible by addition. Five of the first six ports met the nullary-registration protocol;
-  three of them found the `except { opr BIG + }` replacement independently (row 41).
+  three of them found the `except { opr BIG + }` replacement independently (R-41).
   run-c is the exception, and so are its second round and run-c3: all three used only the
   shipped `SUM` over `RR64`, so none asked for a second declaration — run-c2 established
-  that the prefix form `SUM v` works there too (row 160).
+  that the prefix form `SUM v` works there too (R-160).
 
 Hit by five or more: **20** (an aggregate's element type comes from the elements'
 runtime class, so ascriptions are mandatory in plumbing code) and **40**, five each, and
@@ -379,7 +379,7 @@ four: **41**, **44** (the shipped `SUM` is sealed by `[\T extends Number\]` plus
 `cast[\Number\]`), **49** (an array literal with no declared type) and **57**
 (runtime-sized shapes need no `nat` gymnastics). Hit by three: **1**, **3** (chained
 subscripting and indexed power), **18**, **33**, **39**, **42**, **47**, **50**, **65**,
-**92**, **99**, **106**, **133**, **144**, **155**. Rows 35, 40, 44 and 20 are the four that
+**92**, **99**, **106**, **133**, **144**, **155**. R-35, R-40, R-44 and R-20 are the four that
 would have paid for themselves in every port so far; in the worklist they are fixes 8, 6,
 3 and 2/10.
 
@@ -388,7 +388,7 @@ would have paid for themselves in every port so far; in the worklist they are fi
 - **ours, 44 rows** — most of them the compiler-path rows (70-82) and the systematic
   probe arcs no port needed: dimensions and units (26, 27), multifix (29),
   the algebraic-constraints library (37), views and slices (54), `typecheck` as an
-  oracle (69). This is the fingerprint of surveying rather than porting — plus row 98, the
+  oracle (69). This is the fingerprint of surveying rather than porting — plus R-98, the
   cache-dependence of overload checking, which only a merge that re-ran other runs' probes
   could see.
 - **astra, 0 rows** — every gap Astra recorded was also met by someone else. Its table is
@@ -396,24 +396,24 @@ would have paid for themselves in every port so far; in the worklist they are fi
   collision, transpose, chained subscripting.
 - **blinded, 6 rows** — 14 (no exponent notation), 23 and 24 (`T[n]` and `T^n` type
   spellings), 63 (`opr ^(…)` typesetting), 67 (the 256 MB default heap), 83 (the
-  `nat`-through-an-API claim, still contested); rows 4 and 8 left this list when run-c
+  `nat`-through-an-API claim, still contested); R-4 and R-8 left this list when run-c
   met them too. The fingerprint of writing the notation first and the program second: it met
   the type-spelling and typesetting walls the others routed around, and it was the only
   port to build a graph big enough to exhaust the heap.
-- **run-b, 13 rows** — 85, 86, 94, 100, 101, 103-105, 109, 110, 126, 129, 139 (row 92 left
-  this list when run-c met it, rows 96 and 130 when run-c2 did, and row 102 when run-c3
+- **run-b, 13 rows** — 85, 86, 94, 100, 101, 103-105, 109, 110, 126, 129, 139 (R-92 left
+  this list when run-c met it, R-96 and R-130 when run-c2 did, and R-102 when run-c3
   did). The
   fingerprint of a *tape* engine with user carriers and a replaced Σ: it met the reduction
   and generator protocol (100-103), the row-and-column subscripts a tape needs (110), the
   silent unbound array (104), the lazily allocated adjoint (129), and — uniquely — measured
   why the functional shape it did not choose is exponential (139).
 - **run-b2, 26 rows** — 87-90, 93, 107, 111, 112, 114-117, 119-121, 123, 125, 127, 128,
-  131, 132, 134-138 (row 133 left this list when run-c2 and run-c3 met it). The
+  131, 132, 134-138 (R-133 left this list when run-c2 and run-c3 met it). The
   fingerprint of a *value-object* engine written as an article with contracts
   and tests: the whole value-object group (112, 114-117), the whole test-and-property
   chapter (119-123, 125), object-expression scoping (127, 128), `Map` as the gradient
   environment (134-137), and the API row (132).
-- **run-c, 11 rows** — 140-143, 145, 146, 149-151, 153, 154 (rows 144, 147, 152 and 155
+- **run-c, 11 rows** — 140-143, 145, 146, 149-151, 153, 154 (R-144, R-147, R-152 and R-155
   left this list when the second round and run-c3 met them). The fingerprint of a *flat-array* port after
   Hsu's "Designing Your Data": one `Array[\RR64,ZZ32\]` of 4192 parameters, every matrix
   a view into it, no graph and no user carrier. It met the two library string routines a
@@ -426,7 +426,7 @@ would have paid for themselves in every port so far; in the worklist they are fi
   four answers the first round never needed — `Any` in a generic signature is an
   interpreter bug (157), two generic `opr` declarations of one operator need an excluding
   pair (159), one declaration generic in the index type serves all three ranks (161), and
-  the prefix `SUM g` works where row 102's `BIG MAX g` does not (160). Row 163 is the
+  the prefix `SUM g` works where R-102's `BIG MAX g` does not (160). R-163 is the
   practical residue: what a rank-3 attention block costs against a loop over block views.
 - **run-c3, 11 rows** — 164-174. The fingerprint of an *independent* flat-array port
   written without sight of the others: it met the same row lift from the other side (164,
@@ -437,7 +437,7 @@ would have paid for themselves in every port so far; in the worklist they are fi
   173).
 
 Of the 56 rows the run-b/run-b2 merge added, run-b found 27 and run-b2 38; together they found 55 of
-them (row 98, the cache-dependence of overload checking, came out of the merge itself),
+them (R-98, the cache-dependence of overload checking, came out of the merge itself),
 and they overlap on only 10: 84, 95, 97, 99, 106, 108, 113, 118, 122, 124. Across the
 whole ledger the two runs share 17 rows out of 43 and 49. Two ports of the same program,
 run against the same interpreter, met almost disjoint halves of the language. run-c then
@@ -446,60 +446,60 @@ ports shared only the rows every port hits. The two flat-array rounds that follo
 the closest any two runs have come: of the 19 rows the run-c2/run-c3 merge added, run-c2
 found 8 and run-c3 14, and they agree on 3 of them (156, 158, 162) — a generic function is
 not a value, a parenthesised call may not carry a postfix operator, `fail` exits 1 — plus
-row 133, which both met and neither entered. Everything else is still disjoint.
+R-133, which both met and neither entered. Everything else is still disjoint.
 
 ## Rows a port avoided by a design choice the others did not make
 
-- **run-b and run-b2, rows 1 and 3** (chained subscripting, indexed power) — both put the
+- **run-b and run-b2, R-1 and R-3** (chained subscripting, indexed power) — both put the
   algebra on a carrier object with a single two-index subscript `opr[i,j]`, so no
   expression ever chains two subscripts. Ours, astra and blinded all hit it.
-- **run-b2, row 22 and 52** (`extends Number` and the library `Vector`/`Matrix`) — it
+- **run-b2, R-22 and R-52** (`extends Number` and the library `Vector`/`Matrix`) — it
   wrapped an `Array` in a `value object` and declared `+` and juxtaposition as functional
-  methods (row 117), so it never needed the illegal `extends Number` our arc leaned on,
+  methods (R-117), so it never needed the illegal `extends Number` our arc leaned on,
   nor the library's sealed carriers. run-b avoided the same rows with a plain user carrier.
-- **run-b and run-b2, rows 23 and 25** (`nat`-parameterised shapes) — both recover extents
+- **run-b and run-b2, R-23 and R-25** (`nat`-parameterised shapes) — both recover extents
   from the array at run time (`a.bounds.extent.get`), so neither needed a `nat` static
   parameter. Blinded, which spelled shapes as types, hit both.
-- **astra, row 47** (the generator protocol from `ZeroIndexed`) — its `Vec(n, f)` carrier
+- **astra, R-47** (the generator protocol from `ZeroIndexed`) — its `Vec(n, f)` carrier
   ranges over `0#x.n` explicitly, so it never asked for `u <- x`; ours, blinded and run-b
-  did, and run-b then hit the abstract-subscript defect behind it (row 100).
-- **astra, row 59** (updates lost in a parallel `for`) — it made the reverse pass
+  did, and run-b then hit the abstract-subscript defect behind it (R-100).
+- **astra, R-59** (updates lost in a parallel `for`) — it made the reverse pass
   deliberately sequential. run-b and run-b2 both ran at one thread, where the defect is
   invisible.
-- **astra, row 106** (matrix pasting) — it built concatenation out of `DIV`/`MOD`
+- **astra, R-106** (matrix pasting) — it built concatenation out of `DIV`/`MOD`
   arithmetic instead of an array literal, and never reached the paste. run-b and run-b2
   both hit it; run-b2 then routed around it with a `fill` over an index map.
-- **run-b2, rows 54 and 56** (views and range subscripts) — it splits and concatenates by
+- **run-b2, R-54 and R-56** (views and range subscripts) — it splits and concatenates by
   `fill`, so it needed neither a view that is a `Vector` nor the commented-out
-  pair-of-ranges subscripts; run-b hit both, and declared `Q[:, c]` itself (row 110).
-- **run-b2, row 96** (the covariant-collection join) — it builds parameter records by a
-  fold of `Map.union` (row 134); run-b wrote the comprehension and hit the failure.
-- **run-b, row 112** (a `value` object's mutable fields) — it used reference objects for
+  pair-of-ranges subscripts; run-b hit both, and declared `Q[:, c]` itself (R-110).
+- **run-b2, R-96** (the covariant-collection join) — it builds parameter records by a
+  fold of `Map.union` (R-134); run-b wrote the comprehension and hit the failure.
+- **run-b, R-112** (a `value` object's mutable fields) — it used reference objects for
   graph nodes throughout, so the unenforced valueness rule never touched it, though its
-  worker did hit the equality half (row 113).
-- **run-b2, row 100** (the abstract `opr[Range]` on `ZeroIndexed`) — its `Mat` implements
+  worker did hit the equality half (R-113).
+- **run-b2, R-100** (the abstract `opr[Range]` on `ZeroIndexed`) — its `Mat` implements
   `Generator` directly instead of mixing in `ZeroIndexed`/`DelegatedIndexed`.
-- **run-b and run-b2, row 62; run-b2, row 15** (Fortify double subscripts, `W_1`) — both
+- **run-b and run-b2, R-62; run-b2, R-15** (Fortify double subscripts, `W_1`) — both
   named their variables `xh`, `w1`, `d_k`, `x17` from the start, having the earlier runs'
   ledger to read; blinded and astra found the wall.
-- **run-c, row 59** (updates lost in a parallel `for`) — its parallel loop writes disjoint
+- **run-c, R-59** (updates lost in a parallel `for`) — its parallel loop writes disjoint
   blocks through views and accumulates nothing across iterations, so it ran at four
-  threads with no `atomic` and no loss (row 155). astra went sequential instead; run-b and
+  threads with no `atomic` and no loss (R-155). astra went sequential instead; run-b and
   run-b2 stayed at one thread, where the defect is invisible.
-- **run-c, row 83** (`nat` generics through an API) — its API signatures are all
+- **run-c, R-83** (`nat` generics through an API) — its API signatures are all
   runtime-sized (`Array[\RR64,ZZ32\]`), with the `nat` generics behind them, so the
-  contested mis-unification had no place to occur (row 151).
-- **run-c, row 139** (the exponential functional-backprop shape) — `step` is a pure
+  contested mis-unification had no place to occur (R-151).
+- **run-c, R-139** (the exponential functional-backprop shape) — `step` is a pure
   function with no graph, no tape and no cache, so neither shape exists in it; what it
-  measured instead is the interpreter's own product cost (row 154).
+  measured instead is the interpreter's own product cost (R-154).
 
 ## Run C — the flat-array port
 
 Run C ported microGPT a third time, in native Fortress arrays with the data laid out
 after Aaron Hsu: one flat parameter vector, every weight matrix a view into it, no
 graph, no user element type. It wrote **16 rows**; **15 entered the ledger** as new
-rows (140-147, 149-155) and **one was merged** — its row 148, `label` as a parameter
-name, is row 8's claim with a new diagnostic, and is now a note on row 8. The ledger's
+rows (R-140, R-141, R-142, R-143, R-144, R-145, R-146, R-147, R-149, R-150, R-151, R-152, R-153, R-154, R-155) and **one was merged** — its row 148, `label` as a parameter
+name, is R-8's claim with a new diagnostic, and is now a note on R-8. The ledger's
 numbering therefore skips 148 so that `run-c/gaps.md` still resolves. Alongside them
 Run C's artifacts confirm ten rows other ports had already found: 4, 8, 19, 25, 34, 35,
 55, 57, 92, 99.
@@ -516,23 +516,23 @@ what one would expect from a run that stayed inside the library instead of exten
 
 Three of them change what the next program can assume:
 
-- **`reflect` turns a run-time size into a `nat` (rows 150, 25).** A six-line object
+- **`reflect` turns a run-time size into a `nat` (R-150, R-25).** A six-line object
   extending `Matrix[\RR64,r,c\]` over a slice of a flat `Vector`, its `r` and `c`
   obtained from `reflect(rows)`/`reflect(cols)` through one hoisted generic — the
   library's own idiom at `FortressLibrary.fss:1922-1931` — is a **full `Matrix`**: the
   product in both spellings, `.t()`, `+`, scalar scaling, `map`, `ivmap`, `assign`, and
-  writes that reach the underlying vector. Row 25 said a `nat` static argument can never
-  be a value name and treated `reflect` as a workaround; row 150 shows it is enough to
+  writes that reach the underlying vector. R-25 said a `nat` static argument can never
+  be a value name and treated `reflect` as a workaround; R-150 shows it is enough to
   run an entire model whose shapes are read from a file. `import NatReflect.{...}` is
   required for `N[\n\]` even though `reflect` is already in scope.
-- **A parallel `for` over disjoint views is safe (row 155).** `for d <- 0#bsz,
+- **A parallel `for` over disjoint views is safe (R-155).** `for d <- 0#bsz,
   h <- 0#nHead` writing disjoint blocks of shared matrices through views, while reading
   shared matrices, gives results identical to the last digit at 4 threads and at 1 —
-  because nothing is accumulated across iterations. That is row 59's trap avoided by
+  because nothing is accumulated across iterations. That is R-59's trap avoided by
   construction rather than by `atomic`, and it is the first parallel speed-up any port
   has measured on real work: 2.6-3.0 s per batch-1 step against 7.7-7.9, and 353 s
   against 855 s for the whole check.
-- **Budget about 24 us per multiply-add (row 154).** The library's matrix product costs
+- **Budget about 24 us per multiply-add (R-154).** The library's matrix product costs
   tens of microseconds per multiply-add on the walk interpreter, and no hand-written
   spelling is faster: cost tracks the multiply-add count, not the shape. Re-measured
   during this merge the same probe gave about 13 us per multiply-add — a uniform factor
@@ -541,9 +541,9 @@ Three of them change what the next program can assume:
   and the program's size must be chosen from the multiply-add count before it is written.
 
 A fourth is worth naming because it touches the ledger's one contested row: Run C's
-`run-c/probes/api/` pair (row 151) exports `Executable` and an API on two lines and calls
+`run-c/probes/api/` pair (R-151) exports `Executable` and an API on two lines and calls
 runtime-typed API functions, whose bodies are `nat`-generic, at two different sizes,
-correctly. Row 83's claimed mis-unification still does not reproduce; what remains
+correctly. R-83's claimed mis-unification still does not reproduce; what remains
 untested is a `nat` static parameter in the API's own signatures.
 
 ## Run C2 and Run C3 — the second round and the independent third port
@@ -557,8 +557,8 @@ declarations per rank, and the attention block as rank-3 views with a batched pr
 It wrote 11 rows; **8 entered** (156-163) and **3 were merged** (its varargs row into 130,
 its top-level tuple binding into 152, its api `^T` into 133). What the round bought and
 what it cost are both in the ledger: 13 generic declarations replace 40-odd per-rank ones
-(row 161) and four Dyalog lines become six Fortress lines, but the rank-3 form costs about
-a third more than a loop over block views (row 163) — the walk interpreter charges for
+(R-161) and four Dyalog lines become six Fortress lines, but the rank-3 form costs about
+a third more than a loop over block views (R-163) — the walk interpreter charges for
 every extra view level. Three of its rows are the wall it hit on the way: a `nat`-generic
 function is not a value (156), `Any` in a generic signature is an interpreter bug (157),
 and two generic `opr` declarations of one operator need an excluding pair (159).
@@ -576,7 +576,7 @@ rank-2 range assignment the library never had and the view `assign` that replace
 numbers (172), and an object declared in an api and used through it by two components (173).
 
 The agreement between them is worth as much as the rows. Run C2 and Run C3 met three of
-the same gaps independently (156, 158, 162) and both met row 133, and every claim of both
+the same gaps independently (156, 158, 162) and both met R-133, and every claim of both
 reproduced at the merge. Where they differ is route, not verdict: Run C2 asked how much
 one generic declaration can carry, Run C3 asked how much overload resolution can tell
 apart.
@@ -604,10 +604,8 @@ as the 2009 paper describes it (204), the errors
 that point at the grammar api's line 1 instead of at the use site (213, 230, 243), and
 the four rows about a line break failing to separate two statements (228, 238, 241, 253),
 each widening the last. Where it does touch the language proper it lands beside the
-ports: rank overloading through `Vector`/`Matrix` (214) is row 23 answered from the
-library side, the shipped `DOT` as a four-rank inner product (254) is the operator row
-53's user carrier could not reach, and the `Any` result that kills dispatch (240) is row
-157 without a generic. The Meet Rule and its cache (97, 98) bit it as they bit the ports,
+ports: rank overloading through `Vector`/`Matrix` (214) is R-23 answered from the
+library side, the shipped `DOT` as a four-rank inner product (254) is the operator R-53's user carrier could not reach, and the `Any` result that kills dispatch (240) is R-157 without a generic. The Meet Rule and its cache (97, 98) bit it as they bit the ports,
 from the cold-cache side.
 
 The eighteen rows the column gained on 2026-09-15, **266-283**, are older than the ladder:
@@ -630,6 +628,6 @@ about the library the ports all stood on, not about C4's program. Thirteen are `
 two execution paths. Four ask whether `fortress compile` runs a user grammar (288-291),
 three measure where the compiled path and the interpreter spend their time (302, 303,
 306), and four ask why the compiler needs its own library (307-310); the two view-cost
-rows 298 and 299 are the vocabulary review's and sit in the `run-c4` column with the rest
+R-298 and R-299 are the vocabulary review's and sit in the `run-c4` column with the rest
 of it. The ports could not have found any of
 them: every one of the nine ran on the walk interpreter.

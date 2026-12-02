@@ -23,8 +23,7 @@ thinking.
    each). Reuse the last gate result and the last distance per-site list if their code is
    the base's. Otherwise run the distance once, detached. Start a run log that puts
    rule 3 into practice: a code id for every state, and one line per build or run.
-2. **Build: six implementers.** W. Piece C split by file ownership into **C-infer** (rows
-   593 and 604), **C-decl** (563, 574, 605 and 597's checker half) and **C-crash** (the
+2. **Build: six implementers.** W. Piece C split by file ownership into **C-infer** (R-593 and R-604), **C-decl** (563, 574, 605 and 597's checker half) and **C-crash** (the
    four crashes). C-crash repairs only in files it owns; for any other file it hands over
    a trace and a patch. Then **G** and **N**. Each works test first. The test is added or
    promoted and committed, run once on the seeded base, and seen failing; then comes the
@@ -74,7 +73,7 @@ thinking.
 **Tiers.**
 
 - **Fable** for C-infer only. Its rows have a decided type that collides with the
-  library route, and the place to fix row 593 is unmeasured. This is where a plausible
+  library route, and the place to fix R-593 is unmeasured. This is where a plausible
   but wrong repair is most likely and least visible to tests.
 - **Opus** for the other implementers, the reviewers and the fixers, whose work is
   judgement.
@@ -130,7 +129,7 @@ const A = args, T = A.tiers, S = A.scratch, B = A.brief, R = A.reportDir   // R 
 
 // ---------- result schemas ----------
 const ROW = { type: 'object', properties: {
-  id: { type: 'string' },                 // 'row 544', 'site FortressLibrary.fss:3089 (base line)', 'crash 2'
+  id: { type: 'string' },                 // 'R-544', 'site FortressLibrary.fss:3089 (base line)', 'crash 2'
   outcome: { type: 'string', enum: ['fixed', 'left-with-row', 'noted', 'traced', 'blocked'] },
   test: { type: 'string' }, failedAt: { type: 'string' }, passedAt: { type: 'string' },   // runlog line ids
   how: { type: 'string' }, wayNotTaken: { type: 'string' } }, required: ['id', 'outcome', 'how'] }
@@ -199,25 +198,25 @@ return. If it already says done, return it unchanged; if partial, you were resta
 const TASK = {
 W: `Piece W: ${B}/content.md lines 31-75; section 4 entries Standard, Comprises at the level of values, Implicit bound Any,
 Answer 9, Conversions, Instance rule, Late word, Changes recorded, S1 form. Also: repo-internals.md (two worlds, harness),
-ledger rows 544, 534, 588, 425, 584, 585; OverloadingChecker.scala functionalMethodsAtOnePosition (:563-592) and checkBoundAny
+ledger R-544, R-534, R-588, R-425, R-584, R-585; OverloadingChecker.scala functionalMethodsAtOnePosition (:563-592) and checkBoundAny
 (:484-490); Formula.solveToBounds; research/extracts/ParkPOPL2019-extract.md lines 170-200.
 1. Before any source edit: promote XXXFunctionalMethodMeetInherited, XXXOverloadSingleParamBoundAny, XXXInferContravariantWalk
    (git mv to plain topic names, keys as the brief gives); write the owed tests (the meet declared; two declarations below both
    covering it; the lone-parameter pin, Fruit/Fruit and Any/Any); commit; run each once on the seeded base: the promoted fail,
    the owed pass. Record.
-2. Rows 534 and 544 in OverloadedFunction.java and walk's load-time environment: refuse at load with the texts the keys name.
+2. R-534 and R-544 in OverloadedFunction.java and walk's load-time environment: refuse at load with the texts the keys name.
    534: a written Any only; a parameter with no extends clause stays allowed (the library's array1). 544: per providing type,
    accept a declaration on the meet or declarations that cover it. Before building, list every library type and overloaded
-   symbolic operator the check reaches: String's ||, |||, //, /// pairs (row 585) must keep loading. If the only way is to scope
-   the check as the checker scopes it (row 584), do so, say so, and open a row; never touch the library.
-3. Row 588 in EvaluatorBase: an interval with no lower end takes its upper end, never Bottom; F-bounded parameters nothing fixes
+   symbolic operator the check reaches: String's ||, |||, //, /// pairs (R-585) must keep loading. If the only way is to scope
+   the check as the checker scopes it (R-584), do so, say so, and open a row; never touch the library.
+3. R-588 in EvaluatorBase: an interval with no lower end takes its upper end, never Bottom; F-bounded parameters nothing fixes
    keep today's behaviour (line 73); the lone-parameter handling stays.
 4. Build; run the promoted, owed and must-keep tests (line 68) one at a time; then ant testSystem once, detached, on your final code.
 5. Specification in the S1 form: inference.tex box :187-201; reductions.tex callout :27-44; Appendix I entries and sentences per
    line 69: callout at each passage, original kept and quoted with path and line in Specification-1.0-frozen, reason, route C.
-6. Report ${R}/W.md: the sets walk now refuses, row 588's instance as built, the revised passages, each test's failing and passing run.`,
+6. Report ${R}/W.md: the sets walk now refuses, R-588's instance as built, the revised passages, each test's failing and passing run.`,
 
-'C-infer': `Piece C, rows 593 and 604 only: ${B}/content.md lines 79-118 on those rows; section 4 Standard, Late word, Instance rule,
+'C-infer': `Piece C, R-593 and R-604 only: ${B}/content.md lines 79-118 on those rows; section 4 Standard, Late word, Instance rule,
 Conversions, Library route, Count never red, Changes recorded, S1 form. You own impls/Functionals.scala, compiler/Types.java,
 NodeUtil.getParamType, Specification/basic/functions.tex and a new Appendix I entry on the varargs type; for any other checker file
 write the patch into handOver. Read the team's varargs type (Types.java :47-49, :99-101) and walk's value (NonPrimitive.java:229).
@@ -229,13 +228,13 @@ Order: promote XXXInferDependentBound (re-key InferDependentBoundLink's tests=) 
 tests (five and six varargs arguments; face 3); commit; see each fail on the base; repair; ant compileAll; library compile; run them
 and the must-keep tests near your code (InferBigOperatorUnwritten among them). No testFast: the group runs it once, merged.
 Spec: functions.tex :174-183 callout (HeapSequence kept; what both implementations bind) and the new Appendix I entry.
-Report ${R}/C-infer.md: each repair as built; the twelve sites row 604 should clear, listed, not measured.`,
+Report ${R}/C-infer.md: each repair as built; the twelve sites R-604 should clear, listed, not measured.`,
 
-'C-decl': `[summary] Rows 563, 574, 605 and 597's checker half (brief lines 79-118). Owns AbstractMethodChecker, OverloadingChecker
-(row 574's message only, never its rules), TypeHierarchyChecker, the file where the checker binds an object's names for its body
+'C-decl': `[summary] R-563, R-574, R-605 and R-597's checker half (brief lines 79-118). Owns AbstractMethodChecker, OverloadingChecker
+(R-574's message only, never its rules), TypeHierarchyChecker, the file where the checker binds an object's names for its body
 (named in the report), and the Appendix I entry 'The traits that extend a closed trait'. Precedents: ownStaticParamsApart and
-toFunctionalMethodArrows (row 561), withoutSelf. Per row: promote or write the test, commit, see it fail on the base, repair,
-rebuild, library compile, see it pass. Row 574: key the new test on the message the fix prints. Row 597: fix the error text
+toFunctionalMethodArrows (R-561), withoutSelf. Per row: promote or write the test, commit, see it fail on the base, repair,
+rebuild, library compile, see it pass. R-574: key the new test on the message the fix prints. R-597: fix the error text
 first, write the compile_err_contains test with it, see it fail on the base (the checker passes, codegen stops), then implement;
 if object expressions cannot be read without the team's planned lifting (AbstractMethodChecker :125-141), keep no test and write
 the row's note. Ledger: close 563, 574, 605 when their tests pass; note on 561; 597 closed or noted. Report ${R}/C-decl.md.`,
@@ -265,12 +264,12 @@ per site, which the measurement that follows checks.`,
 
 N: `[summary] Piece N (brief lines 159-195; section 4 Library practice, Instance rule, Implicit bound Any, Standard, Scalar ranges,
 Answer 8, Exclusion rule, Library route, Model, Count never red). Same method as G for the 60 sites, plus: the drop (the three
-written bounds go back to the team's unbounded declarations; the 18 sites are expected to clear, not predicted); rows 590 and 602
+written bounds go back to the team's unbounded declarations; the 18 sites are expected to clear, not predicted); R-590 and R-602
 test first, by promoting XXXTypecaseNoMatchUncheckedWalk and XXXStridedRange3DShiftWalk, seen failing as plain tests on the base;
 assert/deny's asDebugString on Any: list the library's own devices for reading an Any (narrowing to Object is not one);
 shouldRaise and __thrower: slip or checker limit, read against ForbiddenException(chain) and the library's bare throws; the tuple
 comparisons against the team's comment and the calls the library and team tests make; partition keeps ZZ32. Not yours: isLeftZero,
-strToInt, row 560's second part, String, the self-typed bodies (line 195). Value test (a tuple comparison, fail, a List
+strToInt, R-560's second part, String, the self-typed bodies (line 195). Value test (a tuple comparison, fail, a List
 comprehension). testSystem once. Report ${R}/N.md. handOver: the FACTS.md entry on the written bound Object stops holding.`,
 }
 
@@ -325,12 +324,12 @@ const REVIEW_W = COMMON('W-review', A.wt.W) + REVIEW_COMMON + `
 Piece W: brief lines 31-75 and its section 4 entries; git diff ${A.base}..b10/W; ${R}/W.md. Check: the refusals follow
 overloading.tex :469-529 and :134-160, cover by declarations accepted, the implicit bound not caught; nothing changes which
 declaration runs for a set walk loads today (Conversions), so look for dispatch paths the edit touches beyond the load check; the
-scope for symbolic operators stated and given a row; row 588 leaves F-bounded parameters alone; S1 form at every passage (a box
+scope for symbolic operators stated and given a row; R-588 leaves F-bounded parameters alone; S1 form at every passage (a box
 headed 'Revised by the 2026 revival' that prints in every build, not a \\note) and every Appendix I entry (sections, change,
 rationale, effect, original text with path and line in Specification-1.0-frozen/, route C); no file outside the piece's list.`
 const REVIEW_C = COMMON('C-review', A.wt.K) + REVIEW_COMMON + `
 [summary] Piece C: brief lines 79-118; git diff ${A.base}..b10/K; ${R}/C-*.md. Check: repairs principled (no library names
-special-cased); 563's renaming mirrors row 561's; 593 takes the narrowest candidate without moving other inferences; 604
+special-cased); 563's renaming mirrors R-561's; 593 takes the narrowest candidate without moving other inferences; 604
 applicability per functions.tex :245-281 and the body type as decided, the blocker reported honestly; no change to the
 overloading checker's rules; crash repairs small, each with a failing test; test keys follow the harness (an XXX compile test
 cannot hold an over-acceptance; a thrown CompilerError is keyed on tests= with compile_exception_contains); S1 form for functions.tex
@@ -340,14 +339,14 @@ const REVIEW_LIB = COMMON('Lib-review', A.wt.L) + REVIEW_COMMON + `
 against Library practice: the precedent it cites exists and is the same device; no cast round the checker; no team declaration
 removed; no exclusion false of a library type, and every device states a meet the exclusion rule reads; Nothing[\\T\\] spelling;
 nothing added to the compiler's prelude; no model line; ownership (lines 203-205) respected; the value tests' before and after
-outputs identical but for rows 590 and 602; exactly three bounds dropped; every site left has a row with its reason.`
+outputs identical but for R-590 and R-602; exactly three bounds dropped; every site left has a row with its reason.`
 const K_COLLECT = COMMON('K-collect', A.wt.K) + `Wait for K's testFast in the runlog (poll at most every 4 minutes; if the launch
 is not recorded yet, wait for it). Parse ProjectFortress/TEST-RESULTS: tests, failures, and for each failure its name and first
 diagnostic lines. Record the verdict in the runlog. Return RUN with testFast.`
 const L_COLLECT = COMMON('L-collect', A.wt.L) + `Wait for L's distance (poll at most every 4 minutes). Write the per-site list
 (errors.py). Write ${S}/tools/mapline.py, which maps a line of a library file at a given commit back to the base through the hunks of
 git diff -U0 ${A.base}..<commit> -- Library ProjectFortress/LibraryBuiltin; the gate reuses it. Compare L's sites with the base's
-${A.baseDistance.sites}; attribute each to G or N by owning declaration (brief lines 203-205), to C (row 604's and 563's halves) or
+${A.baseDistance.sites}; attribute each to G or N by owning declaration (brief lines 203-205), to C (R-604's and 563's halves) or
 to none. Put in 'missed' the sites that G.md or N.md predicted cleared. Run compare.sh for the verdict. Return RUN with distance.`
 const CHECKS = [
   CB.length && { label: 'K-launch', model: T.sonnet, effort: 'low', schema: RUN, prompt: COMMON('K-launch', A.wt.K) + K_LAUNCH },
@@ -450,7 +449,7 @@ worktrees and the scratch runs, after checking `git worktree list`.
 
 | Agent | Tier, effort | Reads | Prompt in one line | Output |
 |---|---|---|---|---|
-| W | Opus, high | brief W, section 4 entries, rows 544/534/588/425/584/585, OverloadedFunction, BuildEnvironments, EvaluatorBase, checker precedents, spec passages, Park extract | promote three tests, write two, see them fail; load refusals for 534 and 544 scoped to keep String loading; upper bound for 588; testSystem once; S1 text | branch b10/W, W.md, IMPL |
+| W | Opus, high | brief W, section 4 entries, R-544/R-534/R-588/R-425/R-584/R-585, OverloadedFunction, BuildEnvironments, EvaluatorBase, checker precedents, spec passages, Park extract | promote three tests, write two, see them fail; load refusals for 534 and 544 scoped to keep String loading; upper bound for 588; testSystem once; S1 text | branch b10/W, W.md, IMPL |
 | C-infer | **Fable**, high | brief C (593, 604), Functionals, Types, NodeUtil, NonPrimitive:229, functions.tex, inference.tex | probe the varargs type on the compiled path first; promote two tests, write the owed ones; repair applicability, body type, inference; S1 callout and new entry | b10/C-infer, C-infer.md, IMPL |
 | C-decl | Opus, high | brief C (563, 574, 605, 597), AbstractMethodChecker, OverloadingChecker, TypeHierarchyChecker, objects.tex, traits.tex | renaming apart, message, field binding, object expression against `comprises`, each test first | b10/C-decl, C-decl.md, IMPL |
 | C-crash | Opus, high | base distance output, the four crashed declarations, the checker code the traces name | trace each crash, minimal program, row, repair only small and only in owned files, else hand over | b10/C-crash, C-crash.md, IMPL |
@@ -481,7 +480,7 @@ worktrees and the scratch runs, after checking `git worktree list`.
 - **C in three agents, split by file.** As one agent, C would take about 4 to 5 hours and
   carry a context of more than 500 k tokens. Split by the files each part owns, the three
   merge without conflict. The one shared hot spot is `NodeUtil.getParamType`, which raises
-  both row 604's type and crash 1's "Type is not inferred". It is given to C-infer, and
+  both R-604's type and crash 1's "Type is not inferred". It is given to C-infer, and
   C-crash hands its patch over.
 - **G and N each one agent.** Their sizes are similar (about 60 sites). Splitting either
   would double the orientation reading and leave an odd number of jobs for two slots.
@@ -615,7 +614,7 @@ still costs about the in-flight agents' contexts written again (0.2 to 0.6 M tok
    base per-site list is the failing evidence for a library site, recorded by code id, and
    the walk value test is the test kept. That reading needs his word. The script passes it
    in as `libraryEvidence`.
-2. **Row 604's third face against the library route.** `Types.IMMUTABLE_HEAP_SEQ_NAME` is
+2. **R-604's third face against the library route.** `Types.IMMUTABLE_HEAP_SEQ_NAME` is
    resolved from `WellKnownNames.fortressLibrary()` when the class loads. On the compiled
    path that is `CompilerLibrary`, and none of `CompilerLibrary`, `CompilerBuiltin` or
    `CompilerAlgebra` declares `ImmutableArray` (checked by grep). Nothing may be added to
@@ -626,7 +625,7 @@ still costs about the in-flight agents' contexts written again (0.2 to 0.6 M tok
 3. **The scope of W's Meet Rule over symbolic operators.** `String`'s four families pair
    `(a:Any, self)` with `(self, b:Any)`, the shape the rule refuses, and the brief requires
    that they keep loading. The likely way is to skip symbolic operators as the checker does
-   (row 584). That gives walk the same blind spot on purpose. Confirm, or name another way.
+   (R-584). That gives walk the same blind spot on purpose. Confirm, or name another way.
 4. **Partial landing.** If one piece is blocked, may the other three land (the script's
    default), or does the step land whole or not at all?
 5. **Commit shape.** I propose one squashed commit for the step, as the finisher builds it,

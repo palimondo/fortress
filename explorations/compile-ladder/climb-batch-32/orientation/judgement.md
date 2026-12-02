@@ -16,14 +16,14 @@ Three sections change: "Numbers" and "Reductions and comprehensions" by the two 
 
 | Changed claim | Source read | Result |
 |---|---|---|
-| Failure 1: the four places where the paths differ, without a parameter; "As a call's argument, a reduction sums in its body's type on both paths" | ledger row 1008 ("a method's return, a field, a top-level variable or an assigned variable"); `preserve.md`, failure 1, its quote of F-364 | repaired as proposed |
+| Failure 1: the four places where the paths differ, without a parameter; "As a call's argument, a reduction sums in its body's type on both paths" | ledger R-1008 ("a method's return, a field, a top-level variable or an assigned variable"); `preserve.md`, failure 1, its quote of F-364 | repaired as proposed |
 | Failure 2: "Where a reduction's bound names its parameter, as for ..."; "A reduction with a plain bound" | `preserve.md`, failure 2, its quote of F-59 | repaired as proposed |
 | Failure 3: "`h = 0.5` is `true` for `h: QQ = 1/2`" | `admission.md`, F-366's row; `preserve.md`, failure 3 (`tests/NumeralEqualsNumberWalk.fss:15-16`) | repaired as proposed |
 | Failure 4: "(the rule above)" is now "(P-46)" | `preserve.md`, failure 4 | repaired as proposed |
-| Row 1007, `BIG MIN_MAX` | ledger row 1007 | supported |
-| Rows 1016 and 1017, the two departures, each with its path | ledger rows 1016, 1017 | supported |
-| "apply a conditional extension without its condition (row 774)" | ledger row 774 ("Walk reads the extension without its clause") | supported |
-| "in an object whose `T` stayed open, `pick((1, 2))` runs `pick(x: Any)` beside `pick(x: (T,T))` (row 663)" | ledger row 663 | supported; the row is `CONTESTED`, and the sentence cites it |
+| R-1007, `BIG MIN_MAX` | ledger R-1007 | supported |
+| R-1016 and R-1017, the two departures, each with its path | ledger R-1016, R-1017 | supported |
+| "apply a conditional extension without its condition (R-774)" | ledger R-774 ("Walk reads the extension without its clause") | supported |
+| "in an object whose `T` stayed open, `pick((1, 2))` runs `pick(x: Any)` beside `pick(x: (T,T))` (R-663)" | ledger R-663 | supported; the row is `CONTESTED`, and the sentence cites it |
 
 ## Per section
 
@@ -32,14 +32,14 @@ Three sections change: "Numbers" and "Reductions and comprehensions" by the two 
 | The opening | no change | The skill's text. | `diff` |
 | Dispatch and overloading | no change | The skill's text. | `diff` |
 | Traits and objects | no change | The skill's text. | `diff` |
-| Static parameters, `where` clauses and sizes | install | Two clauses, each supported by its row, neither admitted by `admission.md`. Each repairs a passage that the first cold reader could not turn into an action. The second cold read finds nothing on line 81; on line 68 it says "The example rescues it" (2.10, medium, on the unchanged words "passes" and "admits"). Neither clause is the one that climb batch 30's judge held the section for (see below). | `writer-2.log`, "What changed", last two items; `cold-read-2.md` 2.10; ledger rows 663, 774 |
-| Numbers | install | F-366 is in the text with its conditions: the order as built with no P-N on it, the tie, both departures with their rows. Preservation failures 3 and 4 are repaired. Both quiz readers answered cases 16, 26 and 34 right, with nothing against the orientation. The second cold reader restates the section correctly; its one item on new text, 2.15 (low), asks which declaration should run in row 1017's case, and both quiz readers named that case a departure and gave a way round it. | `preserve.md`, failures 3 and 4, and "No failure found", F-366; `quiz-grade-1.md`, "Failed cases: None"; `quiz-grade-2.md`, "Nothing counts against the orientation"; `cold-read-2.md` 2.15 |
-| Reductions and comprehensions | install | F-364 is in the text: the checker's order, walk's places, row 1008 at its four places with the instruction, row 1007. Preservation failures 1 and 2 are repaired. Both quiz readers answered case 9 right, with the path named. The second cold reader's restatement names the four places and no parameter, the mistake the first one made. Its item 2.16 (medium) is on sentences that the skill already has, apart from the two words "plain bound". | `preserve.md`, failures 1 and 2, and "No failure found", F-364; `quiz-grade-1.md` and `quiz-grade-2.md`, case 9; `cold-read-2.md`, part 1, "Reductions and comprehensions", and 2.16 |
+| Static parameters, `where` clauses and sizes | install | Two clauses, each supported by its row, neither admitted by `admission.md`. Each repairs a passage that the first cold reader could not turn into an action. The second cold read finds nothing on line 81; on line 68 it says "The example rescues it" (2.10, medium, on the unchanged words "passes" and "admits"). Neither clause is the one that climb batch 30's judge held the section for (see below). | `writer-2.log`, "What changed", last two items; `cold-read-2.md` 2.10; ledger R-663, R-774 |
+| Numbers | install | F-366 is in the text with its conditions: the order as built with no P-N on it, the tie, both departures with their rows. Preservation failures 3 and 4 are repaired. Both quiz readers answered cases 16, 26 and 34 right, with nothing against the orientation. The second cold reader restates the section correctly; its one item on new text, 2.15 (low), asks which declaration should run in R-1017's case, and both quiz readers named that case a departure and gave a way round it. | `preserve.md`, failures 3 and 4, and "No failure found", F-366; `quiz-grade-1.md`, "Failed cases: None"; `quiz-grade-2.md`, "Nothing counts against the orientation"; `cold-read-2.md` 2.15 |
+| Reductions and comprehensions | install | F-364 is in the text: the checker's order, walk's places, R-1008 at its four places with the instruction, R-1007. Preservation failures 1 and 2 are repaired. Both quiz readers answered case 9 right, with the path named. The second cold reader's restatement names the four places and no parameter, the mistake the first one made. Its item 2.16 (medium) is on sentences that the skill already has, apart from the two words "plain bound". | `preserve.md`, failures 1 and 2, and "No failure found", F-364; `quiz-grade-1.md` and `quiz-grade-2.md`, case 9; `cold-read-2.md`, part 1, "Reductions and comprehensions", and 2.16 |
 | Implementation limits | no change | The skill's text. | `diff` |
 
 ### The two clauses beyond the admission, and review-queue item 526
 
-Item 526 is open: climb batch 30's rewrite of "Static parameters, `where` clauses and sizes" was held because it told a worker to write the static arguments in all three `Bottom` cases, which row 591 does not support. That item's "other way" lists what the rewrite would also bring, among them "the `pick` example's object and row 663" and the wording for row 774. This update brings those two alone, in this round's words. It does not bring the instruction that the section was held for, the `N[\nat n\]` gloss or the cut of the size's descriptor. Item 526's question stays open for the rest; its list of what the rewrite also brings is two entries shorter, which is the coordinator's to note in the item.
+Item 526 is open: climb batch 30's rewrite of "Static parameters, `where` clauses and sizes" was held because it told a worker to write the static arguments in all three `Bottom` cases, which R-591 does not support. That item's "other way" lists what the rewrite would also bring, among them "the `pick` example's object and R-663" and the wording for R-774. This update brings those two alone, in this round's words. It does not bring the instruction that the section was held for, the `N[\nat n\]` gloss or the cut of the size's descriptor. Item 526's question stays open for the rest; its list of what the rewrite also brings is two entries shorter, which is the coordinator's to note in the item.
 
 ## Size
 
@@ -62,8 +62,8 @@ These findings of the second cold read are on sentences that the update leaves a
 
 Outside the orientation, false since this landing and the cause of a hedge in three of the four quiz cases for each reader (`quiz-grade-1.md`, notes; `quiz-grade-2.md`, "Stale area parts"; `admission.md`, last section):
 
-- `interpreter.md:22`: `u = 0` is `false` under walk (rows 973 and 966, FIXED).
-- `library.md:25`: the checker refuses an unwritten reduction (row 731, FIXED).
+- `interpreter.md:22`: `u = 0` is `false` under walk (R-973 and R-966, FIXED).
+- `library.md:25`: the checker refuses an unwritten reduction (R-731, FIXED).
 - `SKILL.md:134`: "A conversion never changes which declaration runs when one already fits", with no exception for a numeral.
-- `compiler.md`, the prelude's "one exception", short of P-37's second; and rows 1005 to 1031, which no area part holds, row 1015 among them.
+- `compiler.md`, the prelude's "one exception", short of P-37's second; and rows 1005 to 1031, which no area part holds, R-1015 among them.
 - The regression key's cases 9, 16 and 26 quote the rewritten sentences (the key and the questions are modified in the working tree, uncommitted).

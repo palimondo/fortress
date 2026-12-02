@@ -15,11 +15,11 @@ I fixed all 15 of the cold read's flags in one commit, `86acf04074`, and did not
 **`compiler.md`, "The checker's gaps"**
 - **"A pair of getters" was unclear.** It now reads: where a type redeclares an inherited getter, the checker applies the Return Type Rule, with each getter's receiver read as the type that declares it.
 - **Object expressions.** The text stated the gap without an action. It now says that `fortress typecheck` accepts a pair there that breaks the rule, so check such a pair yourself.
-- **The self-typed refusal.** A worker who met this refusal could not recognise it from a bare pointer. The sentence now states the refusal, then points to `revival-changes.md` and row 1094.
+- **The self-typed refusal.** A worker who met this refusal could not recognise it from a bare pointer. The sentence now states the refusal, then points to `revival-changes.md` and R-1094.
 - **The type-variable bound.** `Gen` and `n` were not introduced, and "bound `F` by the trait" read two ways. It now says that the trait `Gen` declares `n()`, and to write `F extends Gen` in place of `F extends H`.
 
 **`revival-changes.md`, "Traits and objects", the paragraph on `self`**
-- **Exception or departure.** The paragraph counted row 1094 both as an exception to the rule and as a departure from it, so a worker could not tell what the rule answers. It now names one exception, the exclusion test. Row 1094 is a departure, and the text says that the rule accepts the narrower return type. That is how F-394 states it.
+- **Exception or departure.** The paragraph counted R-1094 both as an exception to the rule and as a departure from it, so a worker could not tell what the rule answers. It now names one exception, the exclusion test. R-1094 is a departure, and the text says that the rule accepts the narrower return type. That is how F-394 states it.
 - **"That type" was ambiguous.** It now says that the intersection is the object's own type, so the two declarations have one domain, and the checker accepts them only with the same return type.
 - **What to write.** It now adds "with the object's type for `X`".
 - **The getter route.** It now says that the method is then called as `x.m`, not `x.m()`.
@@ -32,6 +32,6 @@ Sizes: `compiler.md` grew from 44,203 to 45,311 bytes and `revival-changes.md` f
 
 ## For the coordinator
 - **Orientation text edited outside its workflow.** The `revival-changes.md` paragraph was judged and quizzed as installed, and I changed four of its sentences. The next orientation update, and quiz cases 21 and 38, should read the new text.
-- **Fact repeated.** Row 1094's refusal is now stated in both `compiler.md` and `revival-changes.md`. The cold read asked for that, but it repeats one fact in two parts.
+- **Fact repeated.** R-1094's refusal is now stated in both `compiler.md` and `revival-changes.md`. The cold read asked for that, but it repeats one fact in two parts.
 ---
 session ed4ad157-a88c-4076-9417-f6658a508f1c turns 15 cache writes 27008 reads 1352386 output 11626 labels {'ephemeral_1h_input_tokens': 26982, 'ephemeral_5m_input_tokens': 0}

@@ -1,6 +1,6 @@
 # Climb batch 27: the repair after the merged-diff review
 
-Written 2026-11-07 on `main` above `bd7efb95b`, after the judge's ruling (`explorations/compile-ladder/climb-batch-27/JUDGE-review.md`, `b9635f0a7`), which chose the review's way (b): fix row 921 in walk, so that the team demo `turnersParaffins0` reaches its end as the team wrote it. The repair carries out the ruling's six steps in order, in `/home/user/fortress`, each call set up as `.claude/skills/fortress-repo/references/build-and-caches.md` says. Machine: nproc 4, openjdk 25.0.4.1; nothing was timed.
+Written 2026-11-07 on `main` above `bd7efb95b`, after the judge's ruling (`explorations/compile-ladder/climb-batch-27/JUDGE-review.md`, `b9635f0a7`), which chose the review's way (b): fix R-921 in walk, so that the team demo `turnersParaffins0` reaches its end as the team wrote it. The repair carries out the ruling's six steps in order, in `/home/user/fortress`, each call set up as `.claude/skills/fortress-repo/references/build-and-caches.md` says. Machine: nproc 4, openjdk 25.0.4.1; nothing was timed.
 
 ## 1. The test and the fix
 
@@ -14,7 +14,7 @@ On the merged tree before the fix, `explorations/compile-ladder/rung-inference-w
     	pick(x:Leaf):FortressLibrary.Stringtmp/repair-review/h1/tests/AsIfOverloadedMethodWalk.fss:8:5-46}:OverloadedFunction when invoking method pick given receiver (Leaf asif Named)
     Tests run: 1,  Failures: 1,  Errors: 0
 
-**The fix.** `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/DottedMethodApplication.java:96-97` and `:119-138`. In the `FAsIf` branch, when the name found in the assumed trait's members (or a trait it extends) is an `OverloadedFunction` that is not a `Method`, `asMethodOverloads` gathers its overloads into an `OverloadedMethod` (`OverloadedMethod.java:37`) in the environment `selfEnv` where they were found, blessed, so that the check at `:105-114` passes and `:116` builds the application. `OverloadedMethod.applyMethod` (`OverloadedMethod.java:54-65`) then chooses among that trait's overloads by the arguments, an assumed argument at its assumed type. If an overload is not a `MethodClosure` (a generic method), the `OverloadedFunction` is returned as it was and the old message stands. The `FObject` branch and the not-found error are unchanged, and no wrapper is stripped anywhere (row 919 stays open).
+**The fix.** `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/DottedMethodApplication.java:96-97` and `:119-138`. In the `FAsIf` branch, when the name found in the assumed trait's members (or a trait it extends) is an `OverloadedFunction` that is not a `Method`, `asMethodOverloads` gathers its overloads into an `OverloadedMethod` (`OverloadedMethod.java:37`) in the environment `selfEnv` where they were found, blessed, so that the check at `:105-114` passes and `:116` builds the application. `OverloadedMethod.applyMethod` (`OverloadedMethod.java:54-65`) then chooses among that trait's overloads by the arguments, an assumed argument at its assumed type. If an overload is not a `MethodClosure` (a generic method), the `OverloadedFunction` is returned as it was and the old message stands. The `FObject` branch and the not-found error are unchanged, and no wrapper is stripped anywhere (R-919 stays open).
 
 **The build.** `ant compileAll`: 'Caches /home/user/fortress/default_repository/caches started again, empty', 'BUILD SUCCESSFUL', 'Total time: 32 seconds'.
 
@@ -28,7 +28,7 @@ On the merged tree before the fix, `explorations/compile-ladder/rung-inference-w
      OK (time = 348ms)
     OK (5 tests)
 
-The three `XXX` files fail with their own messages, run directly from `ProjectFortress/` (`../bin/fortress tests/X.fss`): `XXXAsIfBoundWalk` the line above (row 919); `XXXAsIfTupleWalk` 'RHS does not yield a tuple' at `:14:5-41` (row 920); `XXXAsIfGenericMethodWalk` 'Unexpected Selection result in Juxt of FnRef of Selection, gm[\X extends FortressBuiltin.Object\](x:X)...' at `:14:17-43` (row 922).
+The three `XXX` files fail with their own messages, run directly from `ProjectFortress/` (`../bin/fortress tests/X.fss`): `XXXAsIfBoundWalk` the line above (R-919); `XXXAsIfTupleWalk` 'RHS does not yield a tuple' at `:14:5-41` (R-920); `XXXAsIfGenericMethodWalk` 'Unexpected Selection result in Juxt of FnRef of Selection, gm[\X extends FortressBuiltin.Object\](x:X)...' at `:14:17-43` (R-922).
 
 ## 2. The demos
 
@@ -44,14 +44,14 @@ The demo driver of `compile-ladder/rung-team-demos/REPORT.md`, section 13, saved
 
 ## 3. The record
 
-- Row 921 closed: `ledger.py close 921 --commit 4445d848b --test AsIfOverloadedMethodWalk`, its note citing the fix's lines.
-- Row 919 noted, open: the demo's keys reach `Library/Map.fss:165` wrapped, through the varargs tuples of `Map.fsi:100`, since `NonPrimitive.java:117-126` strips only top-level arguments.
+- R-921 closed: `ledger.py close 921 --commit 4445d848b --test AsIfOverloadedMethodWalk`, its note citing the fix's lines.
+- R-919 noted, open: the demo's keys reach `Library/Map.fss:165` wrapped, through the varargs tuples of `Map.fsi:100`, since `NonPrimitive.java:117-126` strips only top-level arguments.
 - F-283 set back to all 52 reaching their end, with the second driver run's line and `Generator2Demo`'s random stop.
 - `PLAN.md`: "Where we stand" on the demos; item 73 answered by the ruling; judge.1 under "Climb batch 27, listed for his review"; judge.2 is already that section's entry on the relayed user request.
 - `RECORD.md`: "The tests on the merged tree" and the items for the curator, with a paragraph on the repair.
 
 ## 4. Deviations
 
-1. **Row 919's note held no claim that the demo stops.** Step 5 asks to drop it from `explorations/fortress-gap-ledger.md:425`; that line, row 919, says nothing of the demo (the claim was in row 921's note, `:427`, which the close replaces). So nothing was dropped, and the demo's path was added as a note instead.
+1. **R-919's note held no claim that the demo stops.** Step 5 asks to drop it from `explorations/fortress-gap-ledger.md:425`; that line, R-919, says nothing of the demo (the claim was in R-921's note, `:427`, which the close replaces). So nothing was dropped, and the demo's path was added as a note instead.
 2. **Two commits, not one.** `ledger.py close` refuses a commit that is not in `HEAD`'s history (`explorations/coordinator/tools/ledger.py:928-933`, 'close a row after its fix has landed'). So the fix and its test are one commit, `4445d848b`, and the close with the other records a second.
 3. **The demo driver ran twice.** Its first run stopped at `Generator2Demo` on a random draw (section 2), which is not this repair's path; the second run gives the line that step 4 asks for. `ant testSystem`, which the skill asks for after an edit of walk (`references/tests-running.md`, "When to run a whole suite"), was not run: the brief says not to run the gate, and a changed path under `ProjectFortress/src/` reruns it after this repair.

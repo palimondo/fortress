@@ -34,9 +34,9 @@ Of the annotations in `MicroGptFlat.fss`, exactly one kind is necessary: the dec
 
 Everything else in the file is redundant to the interpreter and is kept for the reader alone.
 
-Return types on functions are redundant (A, and F keeps them only to isolate its own category), which is ledger row 21's `return types on functions/operators/methods can be omitted`, now confirmed on a whole program rather than a probe.
+Return types on functions are redundant (A, and F keeps them only to isolate its own category), which is ledger R-21's `return types on functions/operators/methods can be omitted`, now confirmed on a whole program rather than a probe.
 
-Lambda parameter and return annotations are redundant (D), which is ledger row 131.
+Lambda parameter and return annotations are redundant (D), which is ledger R-131.
 
 The two top-level immutable bindings `mask` and `corpus` need no declared type (D), even though the api declares `corpus: Corpus` — the component's own binding is inferred and still matches the api.
 
@@ -46,10 +46,10 @@ The open question about named functions with untyped parameters is answered twic
 
 The sharper half of that question — an untyped named function handed to a parameter of function type — is answered by B in the affirmative: `rows(rmsn, x)`, `rows(sm, …)`, `rows(rmsn_b, dX3, x2)` and `rows(sm_b, a, dh vh^T)` resolve to the right ones of FlatArrays' four `rows` overloads, which differ only in the arrow type of their function parameter, with all four functions declared untyped, and the losses come out bit-identical.
 
-That extends ledger row 171, which recorded that a *typed* lambda or a named function resolves such overloads, to a named function whose own parameters carry no types; the contrast with row 164, where an untyped *lambda* silently takes the first declared overload, therefore does not turn on the argument's lack of annotations but on its being a lambda — a named function is looked up as a declaration and carries an arrow type at dispatch even when its parameter types were inferred.
+That extends ledger R-171, which recorded that a *typed* lambda or a named function resolves such overloads, to a named function whose own parameters carry no types; the contrast with R-164, where an untyped *lambda* silently takes the first declared overload, therefore does not turn on the argument's lack of annotations but on its being a lambda — a named function is looked up as a declaration and carries an arrow type at dispatch even when its parameter types were inferred.
 
 G closes the account: every annotation in the model except the three mutable locals' can be deleted at once and the program still prints the five reference losses.
 
 ## Coordinator's correction
 
-The paragraph on B overstates what the run shows. C4's four `rows` overloads (`src/FlatArrays.fss`) differ in the number of array arguments and in their rank (a matrix or a rank-3 array), and the function parameter's arrow type never decides between them; so B does not extend ledger row 171, and says nothing about row 164. What B and C do show, and what the ledger lacked, is that a named function declared with untyped parameters, top-level or local, is accepted where a parameter of function type `Array[\RR64,ZZ32\] -> Array[\RR64,ZZ32\]` is declared, and runs to the same digits. The ledger rows below are written to that. The timing figures are noise: the coordinator's own check re-run overlapped every variant.
+The paragraph on B overstates what the run shows. C4's four `rows` overloads (`src/FlatArrays.fss`) differ in the number of array arguments and in their rank (a matrix or a rank-3 array), and the function parameter's arrow type never decides between them; so B does not extend ledger R-171, and says nothing about R-164. What B and C do show, and what the ledger lacked, is that a named function declared with untyped parameters, top-level or local, is accepted where a parameter of function type `Array[\RR64,ZZ32\] -> Array[\RR64,ZZ32\]` is declared, and runs to the same digits. The ledger rows below are written to that. The timing figures are noise: the coordinator's own check re-run overlapped every variant.

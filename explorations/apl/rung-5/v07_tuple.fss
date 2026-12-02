@@ -3,7 +3,7 @@
    two or three ordinary names side by side.  That rule is unusable, and this
    probe says why and what replaces it.
 
-   SPACE is optional whitespace and crosses a LINE BREAK (gaps row 68), so over
+   SPACE is optional whitespace and crosses a LINE BREAK (gaps R-68), so over
    AplName two ordinary names on consecutive lines merge into one strand.  Rung
    3's Ex 34 is exactly that shape --
 

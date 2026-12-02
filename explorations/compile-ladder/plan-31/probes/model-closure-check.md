@@ -11,7 +11,7 @@
     run.sh check <out> explorations/apl/mg      <tree>/Library/FortressLibrary.fss FlatArrays2.fss FlatData2.fss \
         AplMg.fss AplMgSyntax.fss MicroGptApl.fss
 
-A count below is of distinct sites: one error at one line and column, counted once however many stages report it. Each is a floor, since the checker stops a block at its first failing statement (row 474).
+A count below is of distinct sites: one error at one line and column, counted once however many stages report it. Each is a floor, since the checker stops a block at its first failing statement (R-474).
 
 ## 1. The counts
 
@@ -30,7 +30,7 @@ A count below is of distinct sites: one error at one line and column, counted on
 
 So C4's three files hold 42 sites, the APL program's four hold 54 and a crash, and the two library components that only the loaders import hold 25.
 
-Against the record: F-58 gave 26 for C4 on an earlier library. The rise is the index bound (P-156), which PLAN's phase 5 already names (item 61). `File` was 4 and is 1; `FileSupport` is 24, as it was. The numeral powers that row 533 names (`10.0^(-5)`) pass.
+Against the record: F-58 gave 26 for C4 on an earlier library. The rise is the index bound (P-156), which PLAN's phase 5 already names (item 61). `File` was 4 and is 1; `FileSupport` is 24, as it was. The numeral powers that R-533 names (`10.0^(-5)`) pass.
 
 ## 2. A line of the model that the checker refuses against the one library
 
@@ -55,7 +55,7 @@ Against the record: F-58 gave 26 for C4 on an earlier library. The rise is the i
     16
     4
 
-Behind that stop the code generator has no case either: `forVarDeclPrePass` throws "VarDecl … tupled lhs not handled" where the left side has more than one name (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:6475-6477`); the tolerant driver met it at the model's three lines. Row 474 holds the checker's typing of such names; no row holds the stop or the code generator's half, and PLAN's phase 5 names neither.
+Behind that stop the code generator has no case either: `forVarDeclPrePass` throws "VarDecl … tupled lhs not handled" where the left side has more than one name (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:6475-6477`); the tolerant driver met it at the model's three lines. R-474 holds the checker's typing of such names; no row holds the stop or the code generator's half, and PLAN's phase 5 names neither.
 
 ## 4. The checker's time for one program
 
@@ -69,7 +69,7 @@ One run each, at loads of 1.7 to 2.4. So once the library's apis are in the cach
 
 ## 5. Code generation, where it stopped
 
-With `run.sh full`, the code generator refuses `FortressLibrary` and `System` whole at the wrappers of the helper classes, row 874's wall, on today's tree:
+With `run.sh full`, the code generator refuses `FortressLibrary` and `System` whole at the wrappers of the helper classes, R-874's wall, on today's tree:
 
     java.lang.RuntimeException: Can't generate header for method loopChunk with jvm desc =I stripped = FortressLibrary$ZZ32
 
@@ -83,9 +83,9 @@ None taken. The reviewer chose the distance stage's driver over `fortress compil
 
 Two rows, each checked with `ledger.py check --rows` (only the `?` number cell fails), for the coordinator to file; the plan review's brief did not allow a write to the ledger.
 
-    | ? | on the compiled path a top-level tuple binding whose names are used, `(nEmbd, blockSize) = (16, 4)` with `println(nEmbd)`, stops the compile, '** bug! Result of typechecking still contains intermediate nodes.'; walk prints 16 and 4 | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/variables.tex`, "Top-Level Variable Declarations" | explorations/compile-ladder/plan-31/probes/model-closure/TupleTopPlain.fss | plan review of 2026-11-10 | siblings: 474, 175. Under the compiler's prelude, `fortress compile` at 832f7d0d91; the single-binding form `nEmbd = 16; blockSize = 4` compiles and runs (`SingleTop.fss` beside it). Behind the stop the code generator has no case: `forVarDeclPrePass` throws 'VarDecl … tupled lhs not handled' where the left side has more than one name (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:6475-6477`), seen under the distance stage's tolerant driver at `explorations/run-c4/src/MicroGptFlat.fss:17-19`, C4's hyperparameters, the form that P-9 keeps. Workaround: single bindings, which P-9 does not take for the model. |
+    | ? | on the compiled path a top-level tuple binding whose names are used, `(nEmbd, blockSize) = (16, 4)` with `println(nEmbd)`, stops the compile, '** bug! Result of typechecking still contains intermediate nodes.'; walk prints 16 and 4 | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/variables.tex`, "Top-Level Variable Declarations" | explorations/compile-ladder/plan-31/probes/model-closure/TupleTopPlain.fss | plan review of 2026-11-10 | siblings: R-474, R-175. Under the compiler's prelude, `fortress compile` at 832f7d0d91; the single-binding form `nEmbd = 16; blockSize = 4` compiles and runs (`SingleTop.fss` beside it). Behind the stop the code generator has no case: `forVarDeclPrePass` throws 'VarDecl … tupled lhs not handled' where the left side has more than one name (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:6475-6477`), seen under the distance stage's tolerant driver at `explorations/run-c4/src/MicroGptFlat.fss:17-19`, C4's hyperparameters, the form that P-9 keeps. Workaround: single bindings, which P-9 does not take for the model. |
 
-    | ? | against the one library the compiled checker refuses a float numeral times a `ZZ32` variable, `1.0 s`, as an ambiguous coercion between `RR64`'s and `QQ`'s juxtaposition; walk runs it at `RR64` | CONTESTED | implementation gap (checker) | `basic/conversions-coercions.tex`, "Coercion Resolution"; `basic/expressions/literals.tex`, "Literals" | explorations/compile-ladder/plan-31/probes/model-closure/NumeralLine.fss | plan review of 2026-11-10 | siblings: 533, 579, 973. At 832f7d0d91: 'Ambiguous coercion in call to operator juxtaposition: of the declarations applicable to an argument of type (RadixPointNumeral[\2,1,10,10\], ZZ32) only by coercion, none is more specific than every other: ((RR64 & {Float}), RR64)->RR64; (QQ, QQ)->QQ.' The two differ at the numeral's place and at the `ZZ32`'s, so the rule for declarations tied only at numerals does not reach it. It is `explorations/run-c4/src/MicroGptFlat.fss:82`, `(1.0 s) / nSteps`, and the form that the `fortress-repo` skill advises for a float quotient. Unsettled: whether the numeral's default breaks this tie (P-173). The prelude has no `QQ`, so no compiled test meets it. |
+    | ? | against the one library the compiled checker refuses a float numeral times a `ZZ32` variable, `1.0 s`, as an ambiguous coercion between `RR64`'s and `QQ`'s juxtaposition; walk runs it at `RR64` | CONTESTED | implementation gap (checker) | `basic/conversions-coercions.tex`, "Coercion Resolution"; `basic/expressions/literals.tex`, "Literals" | explorations/compile-ladder/plan-31/probes/model-closure/NumeralLine.fss | plan review of 2026-11-10 | siblings: R-533, R-579, R-973. At 832f7d0d91: 'Ambiguous coercion in call to operator juxtaposition: of the declarations applicable to an argument of type (RadixPointNumeral[\2,1,10,10\], ZZ32) only by coercion, none is more specific than every other: ((RR64 & {Float}), RR64)->RR64; (QQ, QQ)->QQ.' The two differ at the numeral's place and at the `ZZ32`'s, so the rule for declarations tied only at numerals does not reach it. It is `explorations/run-c4/src/MicroGptFlat.fss:82`, `(1.0 s) / nSteps`, and the form that the `fortress-repo` skill advises for a float quotient. Unsettled: whether the numeral's default breaks this tie (P-173). The prelude has no `QQ`, so no compiled test meets it. |
 
 ## For FACTS
 

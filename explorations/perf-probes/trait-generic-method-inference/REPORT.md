@@ -1,6 +1,6 @@
-<!-- Probe of 2026-10-17: the ways to make walk instantiate a generic dotted method that a trait declares by the checker's bound rules (ledger row 766), and the most direct one built and measured. Worktree `/home/user/fortress-probe-row766`, branch `wip/probe-row766`, commit `814c1300c` from main `5dd54b64b`; the patch is `way-a.patch` beside this report. Not landed, not pushed. The harness refused the worker a report file; this is its returned text, written here by the coordinator, with its diff moved to `way-a.patch` and section 7's draft row replaced by ledger row 772. -->
+<!-- Probe of 2026-10-17: the ways to make walk instantiate a generic dotted method that a trait declares by the checker's bound rules (ledger R-766), and the most direct one built and measured. Worktree `/home/user/fortress-probe-row766`, branch `wip/probe-row766`, commit `814c1300c` from main `5dd54b64b`; the patch is `way-a.patch` beside this report. Not landed, not pushed. The harness refused the worker a report file; this is its returned text, written here by the coordinator, with its diff moved to `way-a.patch` and section 7's draft row replaced by ledger R-772. -->
 
-# A trait's generic dotted method under walk (row 766): a probe
+# A trait's generic dotted method under walk (R-766): a probe
 
 ## In short
 - **Reproduced on the current tree** (`5dd54b64b`):
@@ -15,9 +15,9 @@
 - **Built: way A.** The inference reads a trait's method's bounds and coercions in the trait's method environment. The method's instances already evaluate their parameter types there. The patch is +27 −4 lines in two walk files: `way-a.patch` (commit `814c1300c`). It gives every value the checker gives, and the compiled values did not move.
 - **Tests.**
   - The 13 listed tests pass.
-  - The tests of rows 766 and 765 are promoted from `XXX`: red on the base code, green on the patch.
+  - The tests of R-766 and R-765 are promoted from `XXX`: red on the base code, green on the patch.
   - `ant testSystem` on the patch: 649 tests, 0 failures.
-- **Row 765 is repaired too.** An inherited generic functional method beside an object's own plain one is now chosen where only it fits.
+- **R-765 is repaired too.** An inherited generic functional method beside an object's own plain one is now chosen where only it fits.
 
 ## 1. Setup
 - **Worktree.** Seeded with `explorations/coordinator/tools/seed-worktree.sh /home/user/fortress-base17 /home/user/fortress-probe-row766 wip/probe-row766 5dd54b64b`. The script warned that the copied build was the base's.
@@ -74,7 +74,7 @@ Two lines were measured one at a time, each on its own build:
 - **The `:875` line, in `inferByUnification`, is left unchanged.** Reading the bounds there was built and measured.
   - It changed no value, and no result among the 13 listed tests.
   - It changed only the error for an argument outside the bound, `Picker.pick(5)`. Without it, the error is 'Unification error ... Cannot unify Int ... with Shape ... abm=K=(Int,Any)'. With it, the error is the function path's own InterpreterBug, '** bug! Meet(Int, Shape) not a singleton: []'.
-  - Its `testSystem` run gave 649 tests with 1 failure: row 765's `XXX` test.
+  - Its `testSystem` run gave 649 tests with 1 failure: R-765's `XXX` test.
 
 ## 5. Values, before and after
 Walk was run directly. The compiled path was compiled and run before the patch, then again after the build, the library order and a fresh compile.
@@ -101,7 +101,7 @@ After the patch, every trait row equals the object row and the function row. Thi
 ## 6. Tests
 All runs used `harness-one.sh`, except the suite.
 
-- **Row 766's test, unchanged, on the base code** (19:29:28Z): `FAIL: J5/0:other =/= J9/0:Box[ZZ64]; ...`, then ` OK Saw expected exception`.
+- **R-766's test, unchanged, on the base code** (19:29:28Z): `FAIL: J5/0:other =/= J9/0:Box[ZZ64]; ...`, then ` OK Saw expected exception`.
 - **Promoted to `ProjectFortress/tests/TraitGenericMethodInference.fss`.**
   - On the base code (19:34:40Z): red, with the same `FAIL` and `Tests run: 1,  Failures: 1`.
   - Three assertions added:
@@ -109,10 +109,10 @@ All runs used `harness-one.sh`, except the suite.
     - `Over.same(z, w)` gives `3:ZZ64,4:ZZ64`.
     - `Holder[\ZZ64\]().held()` gives `Empty[ZZ64]`, for `held[\T extends S\]` in `Holds[\S extends Number\]`.
   - No earlier assertion changed.
-- **Row 765's test, `XXXInheritedGenericFunctionalMethodBesidePlain`.**
+- **R-765's test, `XXXInheritedGenericFunctionalMethodBesidePlain`.**
   - It went red in the suite (` Missing expected failure`), so it was promoted to `ProjectFortress/tests/InheritedGenericFunctionalMethodBesidePlain.fss`.
   - On the base code (19:44:25Z): 'Failed to find any matching overload, args = (Square)'.
-  - On the patch without the `:875` line (19:45:48Z): `OK (2 tests)`. The bound read during the inference with coercion is what repairs row 765.
+  - On the patch without the `:875` line (19:45:48Z): `OK (2 tests)`. The bound read during the inference with coercion is what repairs R-765.
 - **Final test text on the base code** (19:49:01Z): `Tests run: 2,  Failures: 2,  Errors: 0`.
 - **Final patch, cold cache** (19:50:46Z): `OK (14 tests)`. The 14 tests:
   - `MethodStaticArgCases`, `MethodStaticArgDeclaredDomain`, `MethodStaticArgInference`, `MethodStaticArgInheritedGeneric` and `MethodStaticArgOverloadedReceiver`;
@@ -124,24 +124,24 @@ All runs used `harness-one.sh`, except the suite.
 - **Not run:** `testSpecData` and the compiled suites; microGPT (no line of the model changed); the listed tests on the base code (the base is taken as passing).
 
 ## 7. Defects and findings
-- **Row 766.** Repaired by the patch, and recorded as a plain test with its fix (way 1). The row is not closed: the patch has not landed.
-- **Row 765.** Repaired by the same patch, and its test promoted. Not closed.
+- **R-766.** Repaired by the patch, and recorded as a plain test with its fix (way 1). The row is not closed: the patch has not landed.
+- **R-765.** Repaired by the same patch, and its test promoted. Not closed.
 - **The compiled path, with no ledger row yet.**
   - `wrap` on a `ZZ32` and an `RR64` gives `Box[Object]`, with the `ZZ32` not converted. Walk gives `Box[\RR64\]`, and P-74 converts a `ZZ32` into `RR64`.
   - The compiler prelude's `trait RR64` declares `coerce` only from `FloatLiteral` and `RR32` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:433-435`).
   - SKEPTIC.md's `SkTraitU` shows the same value.
-  - Command, in a scratch folder: `bin/fortress compile CompRowProbe.fss && bin/fortress run CompRowProbe`, with `Maker.wrap(z, r)` classified by a `typecase`; output `trait wrap z r: Box[Object] v=ZZ32`. Not checked at a top-level function. Ledger row 772.
+  - Command, in a scratch folder: `bin/fortress compile CompRowProbe.fss && bin/fortress run CompRowProbe`, with `Maker.wrap(z, r)` classified by a `typecase`; output `trait wrap z r: Box[Object] v=ZZ32`. Not checked at a top-level function. Ledger R-772.
 
 ## 8. Sentences made false if the patch lands (none edited)
-- `Specification/basic/inference.tex:290-293` (row 765), `:299-304` (row 766) and `:422-424` (row 766, the bounded parameter of a method that a trait declares).
-- `Specification/appendices/changes.tex:2162-2164` (row 765) and `:2172-2177` (row 766).
+- `Specification/basic/inference.tex:290-293` (R-765), `:299-304` (R-766) and `:422-424` (R-766, the bounded parameter of a method that a trait declares).
+- `Specification/appendices/changes.tex:2162-2164` (R-765) and `:2172-2177` (R-766).
 - FACTS F-253's exception sentence.
 - The skill's `references/revival-changes.md:148`, its last sentence.
 
 ## 9. Decisions
 - **Way A over way D.** A changes only where the inference reads. D moves the environment of every trait method, which the team kept apart. No position of the curator covers this, and the way that lands is the curator's.
 - **The two measured lines.** The patch keeps `:491` and leaves `:875` unchanged, for the reasons measured in section 4.
-- **Tests.** Both `XXX` tests promoted, and three assertions added to row 766's test.
+- **Tests.** Both `XXX` tests promoted, and three assertions added to R-766's test.
 - **No push.** The patch is committed on `wip/probe-row766` and not pushed. The skill names no push for a probe, and earlier probe branches are on no remote. (The coordinator: its text is in `way-a.patch` on `main`.)
 
 ## 10. What was run, and what was only read

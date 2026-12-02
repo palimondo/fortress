@@ -23,29 +23,29 @@ Limits: the section does not say how to tell a departure from an undecided case 
 - Never take walk's load check as the verdict. Before changing code to get past it, look the case up in `interpreter.md`, "What walk checks".
 - Do not declare `f(self, y: S)` beside `f(x: S, self)`. Do not put an abstract and a concrete method with the same parameter types in one trait. When an object inherits an abstract functional method from one trait and its body from another, declare the method in the object.
 - Count abstract functional methods as overloads under the Meet Rule.
-- Give a program's trait that declares its own functional `+`, `-`, `MIN` or `MAX` the clause `excludes { Number }`, or `excludes { HasRank }` if it extends `Number`. Or declare the operator in an object. A compile that passes is no evidence here, because the checker accepts the overlap with the library's `+` (row 918) while walk refuses it at load.
+- Give a program's trait that declares its own functional `+`, `-`, `MIN` or `MAX` the clause `excludes { Number }`, or `excludes { HasRank }` if it extends `Number`. Or declare the operator in an object. A compile that passes is no evidence here, because the checker accepts the overlap with the library's `+` (R-918) while walk refuses it at load.
 
 Limit: for `h(self)` beside `h(x: String)` the section gives only the checker's verdict, not walk's.
 
 ### Traits and objects (26-64)
 
-- Never let a type extend two instantiations of one generic trait, and do not copy the Working Draft examples marked "Not allowed". Under walk, avoid overloads that differ only by instantiation, such as `Tg[\3\]` against `Tg[\4\]` (row 416).
+- Never let a type extend two instantiations of one generic trait, and do not copy the Working Draft examples marked "Not allowed". Under walk, avoid overloads that differ only by instantiation, such as `Tg[\3\]` against `Tg[\4\]` (R-416).
 - A `comprises` clause is about values. A generic trait below a listed type need not be listed itself, and several declarations together can cover a meet.
 - Use `override` only to widen the parameter types. To replace an inherited declaration at the same types, redeclare it without `override`. A Java-style `override` in the library stops every program under walk.
-- An object must cover each inherited abstract method. The checker does not accept several narrower bodies when static parameters are involved (row 725), and walk skips the check for generic objects (row 665).
-- In a self-typed trait, `self` is `T[\X\]` met with `X`, so return `self` at `X` without a cast. The object must be an `A` for every `T[\A\]` it extends. In a `typecase` that mixes `self` with another value, bind it first as `do r: X = self; r end` (row 1070). Before a compiled program relies on a call from a `T` body to a method on `X` in a generic object, write a compiled test of it (row 1052).
-- When an object redeclares an abstract dotted method of `T`, use `T`'s return type with the object's type for `X`, or declare both as getters (row 1094).
-- In a generic over an indexed type, write `I extends Index`. Only `ZZ32` indexes, so convert a `ZZ64` index with `asZZ32`. `m[i, j]` passes one pair index, and `()` is not an `Index`. The checker refuses a tuple expression at an `Index` parameter (row 805), so make that parameter `I extends Index`.
-- Compare pairs and triples only when every element type has `StandardPartialOrder`. Under walk, never compare tuples whose elements at one position are numbers of two run-time types (row 511). The checker gives a list of `RR64` no order.
-- Equality: a value object without its own `=` compares by `SEQV`, so its string fields compare by identity. Tuples of four or more elements fall back to `SEQV` (row 923). Give such value objects an `=`. Use `SEQV` or `===` for identity, never `EQV`, which is boolean equivalence only.
+- An object must cover each inherited abstract method. The checker does not accept several narrower bodies when static parameters are involved (R-725), and walk skips the check for generic objects (R-665).
+- In a self-typed trait, `self` is `T[\X\]` met with `X`, so return `self` at `X` without a cast. The object must be an `A` for every `T[\A\]` it extends. In a `typecase` that mixes `self` with another value, bind it first as `do r: X = self; r end` (R-1070). Before a compiled program relies on a call from a `T` body to a method on `X` in a generic object, write a compiled test of it (R-1052).
+- When an object redeclares an abstract dotted method of `T`, use `T`'s return type with the object's type for `X`, or declare both as getters (R-1094).
+- In a generic over an indexed type, write `I extends Index`. Only `ZZ32` indexes, so convert a `ZZ64` index with `asZZ32`. `m[i, j]` passes one pair index, and `()` is not an `Index`. The checker refuses a tuple expression at an `Index` parameter (R-805), so make that parameter `I extends Index`.
+- Compare pairs and triples only when every element type has `StandardPartialOrder`. Under walk, never compare tuples whose elements at one position are numbers of two run-time types (R-511). The checker gives a list of `RR64` no order.
+- Equality: a value object without its own `=` compares by `SEQV`, so its string fields compare by identity. Tuples of four or more elements fall back to `SEQV` (R-923). Give such value objects an `=`. Use `SEQV` or `===` for identity, never `EQV`, which is boolean equivalence only.
 
 Limit: equality, tuple ordering and `Index` sit under "Traits and objects". I would have looked for `=` under "Numbers".
 
 ### Static parameters, `where` clauses and sizes (66-85)
 
-- A type parameter that a call does not fix takes its bound, not `Nothing`. Under walk, a self-bounded parameter stays `OPEN`. Where walk gives `Bottom` (rows 591, 612, 587), write the static arguments.
-- Under walk, write the static arguments of a generic call that is itself an argument, as `mk[\ZZ64\]()` (row 705).
-- Use only the three `where` forms that are built. Do not rely on a conditional extension's condition, or on a method's own `where`, being checked at run time. On the compiled path, avoid calls whose own `where` introduces a variable (row 867).
+- A type parameter that a call does not fix takes its bound, not `Nothing`. Under walk, a self-bounded parameter stays `OPEN`. Where walk gives `Bottom` (R-591, R-612, R-587), write the static arguments.
+- Under walk, write the static arguments of a generic call that is itself an argument, as `mk[\ZZ64\]()` (R-705).
+- Use only the three `where` forms that are built. Do not rely on a conditional extension's condition, or on a method's own `where`, being checked at run time. On the compiled path, avoid calls whose own `where` introduces a variable (R-867).
 - Write each size in one canonical form, since `s0 s1` is not `s1 s0`. Keep size exponents at 4096 or below and never negative.
 - Sizes known only at run time, from `reflect`, work under walk only, even after the switch-over. Keep them out of compiled code.
 
@@ -53,7 +53,7 @@ Limit: the `OPEN` passage reads two ways (2.O).
 
 ### Numbers (87-116)
 
-- Never write `Int`, `Long`, `Float`, `BigNum` or `UnsignedLong`. Write a catch-all `typecase` arm as `x: Any =>`. Check the spelling of the types in a tuple arm: under walk, a misspelled name matches anything (row 1064).
+- Never write `Int`, `Long`, `Float`, `BigNum` or `UnsignedLong`. Write a catch-all `typecase` arm as `x: Any =>`. Check the spelling of the types in a tuple arm: under walk, a misspelled name matches anything (R-1064).
 - Never extend a number type. Declare a program's own number type below `Number`, as a value object with a numeral coercion that is generic over the numeral's numbers and bounded by a `where` clause. Add a coercion from the default type (`QQ`, `ZZ32`) if folded constants must reach the type. `array1` and `array2` give only a plain array at such a type.
 - Type each binding that should not take the default: `lr: RR64 = 1/1000`, because an untyped `1/1000` is a `QQ` under walk. Do not count on `x = 0.1` becoming a `QQ` later.
 - An expression of numerals alone folds exactly: `2147483647 + 1` does not overflow, and `0.1 + 0.2 = 0.3` is `true`. In a test of run-time arithmetic, give the expression a variable operand.
@@ -62,15 +62,15 @@ Limit: the `OPEN` passage reads two ways (2.O).
 - `/` on two integers gives a `QQ`. `DIV` truncates toward zero. For a float quotient, make one operand a float.
 - At a negative exponent, an integer power raises `IntegerOverflow` (or `DivisionByZero` at base 0) except at bases 1 and -1. Write `10.0^(-k)`.
 - `=` across number types holds only where a coercion exists. Otherwise it answers `false` silently, for example a `ZZ64` against an equal `RR64`. At known types, compare through `asFloat`.
-- A numeral argument can choose a narrower overload through its coercion: `k(5)` runs `k(x: NN32)`. Do not rely on `g(5)` beside a generic `g` (row 1017).
+- A numeral argument can choose a narrower overload through its coercion: `k(5)` runs `k(x: NN32)`. Do not rely on `g(5)` beside a generic `g` (R-1017).
 - Keep numeral coercion bodies pure: each place computes its value once, and on the compiled path before `run()`.
 
 Limits: the section does not say how compiled code with today's prelude converts to `RR64`. It does not say whether a folded constant written with radix points defaults to `RR64` or to `QQ` (2.G, 2.I).
 
 ### Reductions and comprehensions (118-130)
 
-- In a program for both paths, write the static argument of `SUM`, `PROD`, `BIG MAX` and `BIG MIN` wherever the value lands at a method's return type, a field, a top-level variable or an assignment, as in `SUM[\RR64\][...]` (row 1008).
-- Write both static arguments of `BIG MIN_MAX` (row 1007).
+- In a program for both paths, write the static argument of `SUM`, `PROD`, `BIG MAX` and `BIG MIN` wherever the value lands at a method's return type, a field, a top-level variable or an assignment, as in `SUM[\RR64\][...]` (R-1008).
+- Write both static arguments of `BIG MIN_MAX` (R-1007).
 - Under walk, give an empty `SUM` a declared type.
 - For a reduction of my own without an identity, extend `AssociativeReduction[\R\]` and declare `simpleJoin` at `R`, never at `Any` or untyped. Do not copy the team's tests.
 
@@ -92,7 +92,7 @@ Limits: the section does not say what an empty `BIG MAX` answers, or which reduc
 - line 122: "the two paths fix an unwritten static argument from different places"
 - line 134: "Walk has no static types."
 
-At line 122 the "rule" is that the two paths differ. Under line 7 a worker cannot tell what an `XXX` test of row 1008 should assert.
+At line 122 the "rule" is that the two paths differ. Under line 7 a worker cannot tell what an `XXX` test of R-1008 should assert.
 
 **C. Line 7, the "Until the switch-over" marker, is not applied consistently (medium).**
 - Line 89, "The compiler's prelude declares no QQ.", is such a limit but lacks the opener.
@@ -118,7 +118,7 @@ Read by the line 7 key, line 89 is not a limit and line 85 is a settled rule.
 
 **L. Line 91, an undefined name in a tuple arm (medium).** The text says the name "is still read as a binder that takes any element, on both paths". It then says the compiled checker refuses that arm as "unreachable". A pattern that takes any element would not be unreachable, so the two statements read as a contradiction. The useful action, to check the spelling of type names in tuple arms, is never stated.
 
-**M. Line 43, "such a pair" and "the valid pair" (medium).** These have no clear antecedent. They may mean the library's array-and-number `+` beside `AdditiveGroup`'s, or any pair that the exclusion test accepts through the intersection reading. That decides whether the two walk cases at row 999 can hit a program's own code.
+**M. Line 43, "such a pair" and "the valid pair" (medium).** These have no clear antecedent. They may mean the library's array-and-number `+` beside `AdditiveGroup`'s, or any pair that the exclusion test accepts through the intersection reading. That decides whether the two walk cases at R-999 can hit a program's own code.
 
 **N. Line 43, "Declare the object's method at T's return type, with the object's type for X" (low-medium).** This reads two ways: substitute the object's type for `X` in `T`'s return type, or pass the object's type as the static argument `X`. Without an example a reader has to work it out.
 
@@ -141,7 +141,7 @@ Read by the line 7 key, line 89 is not a limit and line 85 is a settled rule.
 - "`BIG //`" (line 130) is not glossed.
 - "Load" and "at load" are used as if defined; the core only says "its checks at load".
 
-**V. Line 95 against line 103 (low).** Line 95 lists "a declared return type" among the places where walk converts a numeral. Line 103 says walk does not convert other values at a return type (row 387). The text never contrasts the two, so a reader can carry one over to the other.
+**V. Line 95 against line 103 (low).** Line 95 lists "a declared return type" among the places where walk converts a numeral. Line 103 says walk does not convert other values at a return type (R-387). The text never contrasts the two, so a reader can carry one over to the other.
 
 **W. Placement (low).** `SEQV` and `=`, tuple ordering and `Index` sit under "Traits and objects", while cross-type `=` sits under "Numbers". Equality is split across two sections.
 
@@ -149,10 +149,10 @@ Read by the line 7 key, line 89 is not a limit and line 85 is a settled rule.
 
 ## 3. Repair history, or detail that changes no action and prevents no misunderstanding
 
-1. **Line 41 (medium).** "A compiled body of T that returns self at X runs, also from an arm of a conditional or a `case` expression, a function expression or a local function." This lists shapes that now work. A reader would not doubt them. Keep only the shape that fails (row 1070).
+1. **Line 41 (medium).** "A compiled body of T that returns self at X runs, also from an arm of a conditional or a `case` expression, a function expression or a local function." This lists shapes that now work. A reader would not doubt them. Keep only the shape that fails (R-1070).
 2. **Line 43 (medium).** "With the reading of the exclusion test …, the library's generic `+` and `-` between an array and a number are valid beside `AdditiveGroup`'s own." This justifies the library's design and gives a program writer nothing to do.
 3. **Line 130 (medium).** "lifts its elements to `Maybe[\R\]` inside the reduction" is mechanism, and "still answers `R`" is a trace of history. The only action is to declare `simpleJoin` at `R`.
-4. **Line 32 (medium).** "The code generator refuses some forms where static parameters take part (`compiler.md`, row 1106)." It names no form, so it changes no action.
+4. **Line 32 (medium).** "The code generator refuses some forms where static parameters take part (`compiler.md`, R-1106)." It names no form, so it changes no action.
 5. **Line 13, last two sentences (low).** Where the checker substitutes the meet of bounds, and that `T` in `Box[\T\]` stays: these are checker internals that a program writer cannot apply without an example.
 6. **Lines 89 and 95, error-message strings (low).** "Attempt to extend object type ZZ32", "Invalid type in extends clause", "Type mismatch binding" and "got arg" help a worker recognise an error, but each rule already states the refusal. Keep them only if workers grep for them.
 7. **Line 99, timing of numeral coercions (low).** "walk computes it at the place's first run, the compiled path when the class loads, before run() … Each run of that place reuses it" is implementation timing. The action behind it, to keep coercions pure and to expect their errors before `run()`, is not stated.

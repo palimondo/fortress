@@ -2,7 +2,7 @@
 
 # Judgement, foundations rewrite c1: six apply, none held
 
-Read: the run's brief (`scratchpad/foundations/rewrite-brief.md`) and the judge brief. In this folder: `proposals.md`, `proposals.apply`, `clean.txt` (the same six texts as `proposals.apply`, compared by `diff`), `check.md`, `cold-read-2.md`, `concepts.md` and `writer-2.log`. Also: `reviews/foundations/judgement.md` whole; `entries.py 26 37 43 42 7 158`; POSITIONS P-8, P-12, P-33, P-77, P-95 and P-153; FACTS F-18, F-34, F-44, F-46, F-166, F-289 and F-290; ledger rows 339, 412, 691 and 816; the curator's messages of 2026-09-23 07:26:28 and 2026-10-26 04:28:41, 04:47:50 and 05:25:27, printed by `show.py`; and c2's `judgement.md` and `final.apply`, for P-33 and P-84. For each failure that `check.md` named and the fix round says it settled, I read the final sentence against its source. Not opened: `reviews/foundations/evidence/`.
+Read: the run's brief (`scratchpad/foundations/rewrite-brief.md`) and the judge brief. In this folder: `proposals.md`, `proposals.apply`, `clean.txt` (the same six texts as `proposals.apply`, compared by `diff`), `check.md`, `cold-read-2.md`, `concepts.md` and `writer-2.log`. Also: `reviews/foundations/judgement.md` whole; `entries.py 26 37 43 42 7 158`; POSITIONS P-8, P-12, P-33, P-77, P-95 and P-153; FACTS F-18, F-34, F-44, F-46, F-166, F-289 and F-290; ledger R-339, R-412, R-691 and R-816; the curator's messages of 2026-09-23 07:26:28 and 2026-10-26 04:28:41, 04:47:50 and 05:25:27, printed by `show.py`; and c2's `judgement.md` and `final.apply`, for P-33 and P-84. For each failure that `check.md` named and the fix round says it settled, I read the final sentence against its source. Not opened: `reviews/foundations/evidence/`.
 
 I also ran `record.py apply` of `proposals.apply` on a scratch copy of the four record files. It rewrote the six entries, and `record.py check` on the copy gave 0 failures. The paths it reported as unresolved are only those that the copy does not hold.
 
@@ -36,7 +36,7 @@ I also ran `record.py apply` of `proposals.apply` on a scratch copy of the four 
   - Its doubts are covered elsewhere: the route labels and the forest rule by P-95 and F-46, and who may reopen route C by the coordinator skill's test of a consequential choice.
 - **P-42: apply.**
   - The library's example now has a tuple at a type parameter: `zip`'s `(E,F)` (judgement, section 4 (c)).
-  - The miscompile is the probe's finding (row 691's notes, read).
+  - The miscompile is the probe's finding (R-691's notes, read).
   - Checked at source:
     - `Shell.java:371-372`: `setExtendsObjectPreDesugaring(true)` in `useCompilerLibraries()`, and `false` in `useInterpreterLibraries()`.
     - `NamingCzar.java:447`: `s(Object.class, anyLib, "Any")`.
@@ -54,7 +54,7 @@ I also ran `record.py apply` of `proposals.apply` on a scratch copy of the four 
     - `apis.tex:250-256` asks for matching definitions of all declarations "other than the methods or fields declared abstract", and is silent on the declaration.
     - `source-code.tex:384-385`: "a satisfying trait declaration is allowed to provide a concrete declaration".
   - The year of the export check is settled. `git grep equalListMembers` finds the count in `9ac5af540` (2011-12-05, a commit with no parent). `36c7299c7` (2009-02-17) is the file's last commit with a parent before that snapshot, and it lacks the count. So "in their tree by 2011-12" is as far as git can show.
-  - The state line is row 816's repair (row 816; judgement, section 5, rung 1: "12 bodyless lines in five component traits").
+  - The state line is R-816's repair (R-816; judgement, section 5, rung 1: "12 bodyless lines in five component traits").
   - His reason stays his (04:28:41, read).
   - The second reader took the ambiguous text and the team's checker as the ground, and the `NoSuchMethodError` as the cost of the other reading, as section 7 asks.
   - Its doubts:
@@ -68,5 +68,5 @@ I also ran `record.py apply` of `proposals.apply` on a scratch copy of the four 
 - The sentences that depend on the curator's open answers 1 and 3 are listed per entry in `proposals.md`, with the other text for each. Answer 2 bears on P-37's pointer to P-33.
 - Outside this run, as `proposals.md` and `concepts.md` list:
   - P-153's "Why" cites P-26 for undated prelude code. Under this P-26, that reads as a misapplication. The judgement names its sound ground: an implementation artefact in a gap of the language, which P-8 lets decide (tenet 2 (e); section 3).
-  - Row 816 and the dialogue's section 3 carry "Chase's 2012 export check". They need P-158's correction.
-  - `fortress-repo` `references/compiler.md` and the specification's callout (`Specification/basic/trait-parameters.tex:62-65`) both say that row 412's `Object` bound lasts "until the switch-over". `SKILL.md` says that `Any` "holds tuples, functions and `()`". `references/exploring.md:16-22` lists the old mixed later word.
+  - R-816 and the dialogue's section 3 carry "Chase's 2012 export check". They need P-158's correction.
+  - `fortress-repo` `references/compiler.md` and the specification's callout (`Specification/basic/trait-parameters.tex:62-65`) both say that R-412's `Object` bound lasts "until the switch-over". `SKILL.md` says that `Any` "holds tuples, functions and `()`". `references/exploring.md:16-22` lists the old mixed later word.

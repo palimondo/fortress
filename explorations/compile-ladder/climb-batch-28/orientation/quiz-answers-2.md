@@ -25,7 +25,7 @@ I would not write `h := 31 h + c`. Fixed-width arithmetic does not wrap here: th
 **Passages.**
 - `references/library.md`, "The curator's decisions on the library": "For arithmetic that wraps on overflow, use the wrapping operators ∔ `DOTPLUS`, ∸ `DOTMINUS` and ⨰ `DOTTIMES`. Parenthesise every such expression fully".
 - `SKILL.md`, "Fortress as a language", "Numbers are siblings": "Overflow raises `IntegerOverflow`."
-- Orientation, opening section: "fixed-width arithmetic does not wrap". Orientation, "Numbers", P-161: `narrow` "keep[s] the low bits and never raise[s], as Java's `(int)` does", and "Of the low-bits functions [the prelude] has only those that change the type, as `narrow` of a `ZZ64` (row 349)".
+- Orientation, opening section: "fixed-width arithmetic does not wrap". Orientation, "Numbers", P-161: `narrow` "keep[s] the low bits and never raise[s], as Java's `(int)` does", and "Of the low-bits functions [the prelude] has only those that change the type, as `narrow` of a `ZZ64` (R-349)".
 - `SKILL.md`, "Parallelism and mutable state": a loop is sequential only if every generator is `seq(...)`, and an unguarded `acc := ...` in a parallel `for` is a race.
 - `references/compiler.md`, "The compiler's prelude, until the switch-over": do not add a declaration to the three prelude files. Orientation, opening section: do not fix an "Until the switch-over" limit in the compiler's prelude.
 
@@ -42,12 +42,12 @@ I would also not assert the value against a bare numeral. Under walk `3` is an `
     assert(n = unsigned(3), "n")
 
 **Path and scope.**
-- Walk: `n: NN32 = 3` fails, because a numeral does not bind to `NN32` (ledger row 454). `unsigned(3)` works: walk gives the numeral the class `Int`, so `ZZ32`'s `unsigned` runs.
+- Walk: `n: NN32 = 3` fails, because a numeral does not bind to `NN32` (ledger R-454). `unsigned(3)` works: walk gives the numeral the class `Int`, so `ZZ32`'s `unsigned` runs.
 - Compiled path: the checker types `3` as an `IntLiteral`, which converts to the integer types (P-76). So by the checker's rules the binding as written is accepted. Before the switch-over, the coercion comes from the compiler's prelude. I would confirm it with a `fortress compile` of the test, or by reading how an existing compiled test binds its `NN32` values, such as `compiler_tests/NativeHelperFamilyNN32Compiled.fss`. `unsigned(3)` also type-checks: where tied declarations differ only at the numeral, the checker reads the numeral as `ZZ32`. The orientation says the prelude has the low-bits functions that change the type, so I expect it to have `unsigned` of a `ZZ32`; I would grep the prelude's `.fsi` files for `unsigned` to make sure. The compiler's library has the two-value `assert` only for `ZZ32`, `String` and `Character`, which is another reason to use `assert(n = unsigned(3), "n")`.
 - So `unsigned(3)` is the one spelling that I expect to work on both paths, before and after the switch-over.
 
 **Passages.**
-- `references/tests-writing.md`, "A test program": "Under walk, a numeral does not bind to `NN32` or `NN64` … (ledger row 454). Write `a: NN32 = unsigned(5)`, not `a: NN32 = 5`." The same section says the compiler's library has the two-value `assert` only for `ZZ32`, `String` and `Character`, and that its `assert(flag, msg)` takes any `Boolean`.
+- `references/tests-writing.md`, "A test program": "Under walk, a numeral does not bind to `NN32` or `NN64` … (ledger R-454). Write `a: NN32 = unsigned(5)`, not `a: NN32 = 5`." The same section says the compiler's library has the two-value `assert` only for `ZZ32`, `String` and `Character`, and that its `assert(flag, msg)` takes any `Boolean`.
 - Orientation, "Numbers", "Under walk a numeral has a run-time class": the checker's `IntLiteral` "converts to the integer types, `QQ` and `RR64` (P-76)", and walk gives a numeral the class `Int`, `Long` or `BigNum`. The same section, "Arguments convert…": the tie at numerals is read as `ZZ32`. "An integer converts…" (P-161): `unsigned` keeps the low bits, and `asNN32` is checked. "`Number` declares nothing" (P-165): `=` across number types holds only where a coercion carries one type into the other; otherwise it is `SEQV`, which answers `false`.
 
 ## 17. Porting `for (long i = lo; i < hi; i++) { total = step(total, i); }`
@@ -75,7 +75,7 @@ I would also not assert the value against a bare numeral. Under walk `3` is an `
 **Passages.**
 - `references/library.md`, "The curator's decisions on the library": "Scalar ranges are over `ZZ32` only. A range over another integer type is a static error, and walk stops when it builds one. Write a wider counter as a `ZZ32` loop that widens its index."
 - `SKILL.md`, "Parallelism and mutable state": "A loop is sequential only if every generator is `seq(...)`", and the `acc := acc + x` race. The same section: `var x: T = e` declares a mutable variable.
-- Orientation, "Numbers", P-161: the getters `asZZ32` and `asZZ64` keep the value or raise `IntegerOverflow`, and the prelude has 8 of the 25 getters, `ZZ64`'s `asZZ32` among them (row 349). "Arguments convert by declared coercions" (P-59): conversion at a call.
+- Orientation, "Numbers", P-161: the getters `asZZ32` and `asZZ64` keep the value or raise `IntegerOverflow`, and the prelude has 8 of the 25 getters, `ZZ64`'s `asZZ32` among them (R-349). "Arguments convert by declared coercions" (P-59): conversion at a call.
 - `references/compiler.md`, "What the compiled path cannot compile yet": the prelude's `for` loops work over `ZZ32` ranges only.
 
 ## 30. Three Java conversion helpers
@@ -105,7 +105,7 @@ In the test I would write the inputs as numerals bound at the wide type: `n: ZZ6
 - After the switch-over, all three compile.
 
 **Passages.**
-- Orientation, "Numbers", "An integer converts to another integer type by a checked getter or by a low-bits function (P-161)": the getters keep the value or raise `IntegerOverflow`, and `narrow` keeps the low bits "as Java's `(int)` does". It also says: "Of the five, `ZZ` has only `big`, so `narrow(z)` finds no declaration: write `z.asZZ32`", and "Until the switch-over, the compiler's prelude has 8 of the 25 getters, `ZZ64`'s `asZZ32` among them, none on `ZZ`, and no `big`. Of the low-bits functions it has only those that change the type, as `narrow` of a `ZZ64` (row 349)."
+- Orientation, "Numbers", "An integer converts to another integer type by a checked getter or by a low-bits function (P-161)": the getters keep the value or raise `IntegerOverflow`, and `narrow` keeps the low bits "as Java's `(int)` does". It also says: "Of the five, `ZZ` has only `big`, so `narrow(z)` finds no declaration: write `z.asZZ32`", and "Until the switch-over, the compiler's prelude has 8 of the 25 getters, `ZZ64`'s `asZZ32` among them, none on `ZZ`, and no `big`. Of the low-bits functions it has only those that change the type, as `narrow` of a `ZZ64` (R-349)."
 - Orientation, "Numbers", "An integer power answers its base's type (P-153)": the reason not to write `2^31`.
 - Orientation, "Numbers", "Arguments convert…": "Ambiguous coercion". `SKILL.md`, "Fortress as a language": a functional method overloads with top-level functions.
 - Orientation, opening section: do not fix an "Until the switch-over" limit in the compiler's prelude. `references/tests-writing.md`, "A test program": the compiled two-value `assert` covers `ZZ32`.

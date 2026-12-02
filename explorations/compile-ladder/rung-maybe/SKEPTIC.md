@@ -1,4 +1,4 @@
-<!-- Numbering note added at the merged-diff review of 2026-09-19: this file was written before the gather assigned final ledger numbers, and every "row 329" below (`:185`, `:243`) means rung M's provisional first row, which landed as **row 331**. Row 329 in the ledger is rung F's. The verdict text is left exactly as the skeptic wrote it. -->
+<!-- Numbering note added at the merged-diff review of 2026-09-19: this file was written before the gather assigned final ledger numbers, and every "R-329" below (`:185`, `:243`) means rung M's provisional first row, which landed as **R-331**. R-329 in the ledger is rung F's. The verdict text is left exactly as the skeptic wrote it. -->
 
 # Skeptic: rung M, `rung-maybe`
 
@@ -130,14 +130,14 @@ under `bin/fortress walk` and under `bin/fortress compile` + `run`.
 | `SkIsNothing` — `Just[\ZZ32\](7).isNothing` | `Cannot find definition for method isNothing given receiver Just[\ZZ32\]`, rc=1 | `false`, rc=0 | divergence; specification settles it **against the interpreter** (`convenience.tex:47` declares `isNothing: Boolean` on `Maybe`). Rule 4, outcome 2 — a row is owed against the interpreter. Not in the report. |
 | `SkEqAbs` — `Just(7) = Just(7)` | `true` | static error, `Could not check call to operator =`, rc=255 | divergence; specification **silent** (`convenience.tex` declares no `opr =`). Precedent governs and `Option`'s `opr =` is commented out (`CompilerBuiltin.fss:1327`), so the rung's choice stands — but it is a member the interpreter's `Maybe` has and this one does not, and the deviation list does not say so. |
 | `SkAbs` — `|Just(7)|` | `1` | static error, rc=255 | same reading; `Option`'s `opr |self|` is commented at `CompilerBuiltin.fss:1314`. |
-| `SkNothingParam` — `Nothing[\ZZ32\]`, the corpus spelling, on both paths | `holds=false`, `asString=Nothing`, rc=0 | `Unexpected type for a singleton object reference`, rc=255 | the rung's own ledger row 329, now measured on both sides rather than one. Specification settles it against the interpreter and the corpus. |
+| `SkNothingParam` — `Nothing[\ZZ32\]`, the corpus spelling, on both paths | `holds=false`, `asString=Nothing`, rc=0 | `Unexpected type for a singleton object reference`, rc=255 | the rung's own ledger R-329, now measured on both sides rather than one. Specification settles it against the interpreter and the corpus. |
 | `SkBareNothing` / `SkNothingAsString` — `println(Nothing)`, `Nothing.asString` | `Non-object receiver ObjectDecl Nothing ... GenericSingleton`, rc=1 | **compiles rc=0**, then `java.lang.StackOverflowError` | the failure-mode finding; §6. |
 | `SkBareNone` — the same against the shipped `None` | — | identical `StackOverflowError` | control: the defect is inherited from the precedent, not introduced by this rung. |
 | `SkMaybeMembers` — `isEmpty`, `nonEmpty`, `map`, `filter`, `seq`, `reverse`, `mapReduce` on both cases, which the rung's test does not reach | — | `false/true/true/false`, `Just(8)`, `Nothing`, then `filter` throws `java.lang.AbstractMethodError` | the copied `map`, `seq`, `reverse`, `mapReduce`, `isEmpty`, `nonEmpty` are right; `filter` dies. |
 | `SkOptionFilter` — the same `filter` call against the shipped `Some` | — | identical `AbstractMethodError` | control: inherited, not introduced. |
 | `SkArrowSubtype` — `fn (x:ZZ32):Condition[\()\] => Just[\()\](())` called directly | `true` | compiles rc=0, `AbstractMethodError` | narrows it: the defect is any closure whose declared return type is a supertype of its body's type. Nothing to do with `Maybe` or with `filter`. Specification silent; a codegen defect, and a new one as far as I can see. |
 | `SkMaybeBigOp` — `SUM[x <- Just(7)] x` | `7` | `Could not check call to function __bigOperator` / `__generate` has overloads only for `Boolean` and `GeneratorZZ32`, rc=255 | pre-existing compiler-world limit, unrelated to this rung; recorded so the next collection rung does not rediscover it. |
-| `SkImportList` — `import List.{...}` | — | rc=255 on `LexicographicOrder`, `Comprehension`, `BigReduction`, `MonoidReduction` — **not** on `Maybe` or `HasRank` | this is gap-ledger row 71; §7. |
+| `SkImportList` — `import List.{...}` | — | rc=255 on `LexicographicOrder`, `Comprehension`, `BigReduction`, `MonoidReduction` — **not** on `Maybe` or `HasRank` | this is gap-ledger R-71; §7. |
 
 **The ladder cascade, re-run by me rather than read.** I recompiled all six
 subset files in this worktree (`tmp/skeptic/ladder.log`) and got the worker's
@@ -167,12 +167,12 @@ it, that program compiles `rc=0` and dies at run time with
 `jAsString`) → `stringOps.asString` (`stringOps.java:40`, `return a.toString()`)
 → `FValue.toString` (`FValue.java:25-27`, `this.asString().toString()`) → back.
 
-That is gap-ledger row 321 exactly, which already names all three of those
+That is gap-ledger R-321 exactly, which already names all three of those
 citations, and my control `SkBareNone` shows the shipped `None` does the same, so
 the rung **inherited** the defect faithfully rather than introducing it. What is
-new is its reach: row 321 now has a second prelude object, under a name the
+new is its reach: R-321 now has a second prelude object, under a name the
 specification and 22 corpus files both write, and the diagnosis for that name
-moved from compile time to run time. Row 321 is explicitly Pavol's decision
+moved from compile time to run time. R-321 is explicitly Pavol's decision
 ("The choice decides what every `println` of an unadorned object prints"), so the
 rung was right not to give `Nothing` its own `asString` on its own authority —
 but it was required to establish and report this, and it did not. `REPORT.md` has
@@ -182,7 +182,7 @@ no failure-mode section at all.
 
 The FACTS lines and the ledger row are, with the exceptions below, true as
 written and checkable: I verified every `file:line` in all four FACTS paragraphs
-and in row 329, and a reader six months out can follow them. The row is opened,
+and in R-329, and a reader six months out can follow them. The row is opened,
 not renumbered, and cites no row it moves. The three map corrections offered for
 `spec-to-implementation.md:332` are all real — the row does give
 `CompilerLibrary.fsi:194-204` (actual `:217-229`), `CompilerBuiltin.fsi:648-660`
@@ -193,22 +193,22 @@ What must change is listed in §8.
 
 ## 8. Required corrections
 
-1. **Row 71 must get an append; `record.md` currently says it needs none.**
-   `record.md` asserts "nothing either row claims has become false" of rows 71
-   and 138. Row 71's note reads: "`LexicographicOrder` and `Maybe` are still
+1. **R-71 must get an append; `record.md` currently says it needs none.**
+   `record.md` asserts "nothing either row claims has become false" of R-71
+   and R-138. R-71's note reads: "`LexicographicOrder` and `Maybe` are still
    missing, so `import List` still fails and this row stays open". Rung M makes
    half of that false. My probe `probes/skeptic/SkImportList.fss` (`import
    List.{...}` and nothing else) now fails on `LexicographicOrder`,
    `Comprehension`, `BigReduction` and `MonoidReduction` only — `Maybe` and
-   `HasRank` are gone from the list. Append to row 71 naming rung M, the date,
+   `HasRank` are gone from the list. Append to R-71 naming rung M, the date,
    and the four names that remain.
 
-2. **The failure-mode fact must be recorded, as an append to row 321.** §6. The
+2. **The failure-mode fact must be recorded, as an append to R-321.** §6. The
    append needs: that `Library/CompilerLibrary.fsi:234` / `.fss:580` adds a
    second member-less prelude object; that `println(Nothing)` and
    `Nothing.asString` compile `rc=0` and then `StackOverflowError`
    (`probes/skeptic/SkBareNothing.txt`, `SkNothingAsString.txt`); that the
-   shipped `None` does the same, so the defect is row 321's and not the rung's
+   shipped `None` does the same, so the defect is R-321's and not the rung's
    (`SkBareNone.txt`); and that for this name the diagnosis moved from compile
    time to run time. `REPORT.md` needs the same as a failure-mode section.
 
@@ -240,7 +240,7 @@ What must change is listed in §8.
    right; `record.md` and `REPORT.md` §6 disagree with it.
 
 6. **Two sentences overclaim and should be trimmed to what was measured.**
-   (a) Row 329 says `ExceptionScoping.fss` and `oddJuxt.fss` "would otherwise
+   (a) R-329 says `ExceptionScoping.fss` and `oddJuxt.fss` "would otherwise
    have passed". What is measured is that each now carries exactly one error and
    that it is this spelling; a zero-error compile is not a passing run, and the
    rung's own table says no file in the subset reaches `pass`. (b) The FACTS line

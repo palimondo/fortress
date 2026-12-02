@@ -227,7 +227,7 @@ timestamp	type	kind	turn	api_call	chars	output_tokens	head
 2026-09-18T17:52:13.825Z	attachment	attachment:total_tokens_reminder	7	34	105		<system-reminder> <total_tokens>14993229 tokens left</total_tokens> </system-reminder>
 2026-09-18T17:52:17.780Z	assistant	assistant thinking	7	35	0	283	
 2026-09-18T17:52:19.196Z	assistant	assistant tool call	7	35	335		Bash: Read the container section of FACTS.md and protocol section 5 :: sed -n '125,160p' explora
-2026-09-18T17:52:20.438Z	user	tool result	7	35	4235		- Direct rules cost 3.8× less than general forms with per-element frame pushes (row 256); with per-r
+2026-09-18T17:52:20.438Z	user	tool result	7	35	4235		- Direct rules cost 3.8× less than general forms with per-element frame pushes (R-256); with per-r
 2026-09-18T17:52:20.448Z	attachment	attachment:total_tokens_reminder	7	35	105		<system-reminder> <total_tokens>14992485 tokens left</total_tokens> </system-reminder>
 2026-09-18T17:52:29.416Z	assistant	assistant thinking	7	36	0	3641	
 2026-09-18T17:52:30.416Z	assistant	assistant text	7	36	160		Paths settled: doc in `explorations/coordinator/remote-container.md`, scripts beside it, pointers fr

@@ -9,14 +9,14 @@ Line numbers in PLAN are those at `257cae950`, as `owed.md` gives them. Every li
 - C92 | PLAN.md:9, "Runs" | rewritten: the walk check at both runs of climb batch 31 (run 2's at its commit stage), and 52 of 52 demos on both runs' merged trees | `RECORD.md:46`; the review, section 4.
 - C93 | PLAN.md:10, "The live thread" | rewritten: the last landed gate is climb batch 31b's (`00dd16a891`, gate on `4fdabc2ae8`), in the form that `update.py` parses; run 2's F-378, F-379, F-380; 373 of 401 bindings; the code generator's count 21 before run 2, none after, 17 expected | F-53, F-299, F-34; the review, section 3.
 - C94 | PLAN.md:11, "Landed" | rewritten: both runs of climb batch 31, phase 4's first twelve lines, 31b at `00dd16a891` | the review's header.
-- C95 | PLAN.md:12, "Probed" | rewritten: the one library's half built at `f6e24650e7` (F-379), the prelude's half in no run; 516, 518 and 519 landed at the defaults, open for his review; the part on items 371, 372 and 515 kept | F-379; row 1003.
-- C96 | PLAN.md:13, "Next" | rewritten: 31b landed, its review at `257cae950`, run 1's record-landing ended at 08:31; this run, then the skill step before the batch after; the measure (17 expected); the script's fixes; row 1049's test and the trace; the review's order 512, 577, 572; finding 1 holds nothing (item 101); items 528, 530 and 533 kept as in (a) | the review, "The steps due before the batch after", 4 to 9.
+- C95 | PLAN.md:12, "Probed" | rewritten: the one library's half built at `f6e24650e7` (F-379), the prelude's half in no run; 516, 518 and 519 landed at the defaults, open for his review; the part on items 371, 372 and 515 kept | F-379; R-1003.
+- C96 | PLAN.md:13, "Next" | rewritten: 31b landed, its review at `257cae950`, run 1's record-landing ended at 08:31; this run, then the skill step before the batch after; the measure (17 expected); the script's fixes; R-1049's test and the trace; the review's order 512, 577, 572; finding 1 holds nothing (item 101); items 528, 530 and 533 kept as in (a) | the review, "The steps due before the batch after", 4 to 9.
 - C97 | PLAN.md:53, climb batch 31's line | rewritten to point to the next line; a new line `- **Climb batch 31b**, phase 4's twelfth batch, landed 2026-11-17 at `00dd16a891`` added after it | the review's header and Part 1, "PLAN".
 - C98 | PLAN.md:54, the natives line | rewritten: "Since climb batch 31b's rung O, 373 of the 401" | F-299.
-- C99 | PLAN.md:66, F-34's line | rewritten: 21 in 6 kinds before run 2, by kind; 17 expected after run 2, not measured; rows 819, 992 and 832 closed by `06cd094706`; the clauses "its record expects 19 to 21", "due before run 2", "takes off 4", "row 992 is rung T's" and "row 832 stands beside row 992" gone | the review, section 3; rows.md rows 819, 992, 832.
-- C100 | PLAN.md:68, the rehearsal's walls | rewritten: row 992 closed by rung T; the five merged in the one library, the prelude's half and row 866 with fork H2; the 'IncompatibleClassChangeError' by reading; forks O1, O3, O4 at defaults, open | the review, Part 5, item 577.
+- C99 | PLAN.md:66, F-34's line | rewritten: 21 in 6 kinds before run 2, by kind; 17 expected after run 2, not measured; R-819, R-992 and R-832 closed by `06cd094706`; the clauses "its record expects 19 to 21", "due before run 2", "takes off 4", "R-992 is rung T's" and "R-832 stands beside R-992" gone | the review, section 3; rows.md R-819, R-992, R-832.
+- C100 | PLAN.md:68, the rehearsal's walls | rewritten: R-992 closed by rung T; the five merged in the one library, the prelude's half and R-866 with fork H2; the 'IncompatibleClassChangeError' by reading; forks O1, O3, O4 at defaults, open | the review, Part 5, item 577.
 - C101 | PLAN.md:69, the merge's line | rewritten: the one library's half built (`f6e24650e7`), what it closed, rewrote and noted; the prelude's half is fork H2, the whole of P-178 left; O1, O3, O4 at defaults, open | F-379; the record, "Cost and time", run 2's rows.
-- C102 | PLAN.md:82, the prelude's own defects | rewritten: row 528's second test `XXXNumeralEqualsRR32Compiled`, row 1059 with `XXXNumeralNotEqualsFloatCompiled`, and a pointer to item 101 | rows.md row 1059; the review, Part 4.
+- C102 | PLAN.md:82, the prelude's own defects | rewritten: R-528's second test `XXXNumeralEqualsRR32Compiled`, R-1059 with `XXXNumeralNotEqualsFloatCompiled`, and a pointer to item 101 | rows.md R-1059; the review, Part 4.
 - C104 | PLAN.md:95, his answers needed | rewritten: 518 and 519 landed at the defaults, open for his review; item 586 added | the review, Part 1.
 - C105 | PLAN.md:97, phase 4's closing paragraph | rewritten: both runs of climb batch 31 landed | the review's header.
 - C106 | PLAN.md:145, the heading of items 97 and 98 | rewritten: "Landed at the record's defaults with run 2 of climb batch 31, for his review" | the review, Part 1, "PLAN".
@@ -24,14 +24,14 @@ Line numbers in PLAN are those at `257cae950`, as `owed.md` gives them. Every li
 - C108 | PLAN.md:148, item 98 | rewritten: the merge did not wait; `NumberPrintTest.fss:31`, `:35` respelled, two arms never taken; item 519 open | the review, section 2, O4.
 - C109 | PLAN.md:152, item 99 | rewritten: "a fourth rung of run 2" gone; its place follows item 512 | the review, Part 5.
 - C110 | PLAN.md, "Pavol's answers" | added: a heading "Holding no launch, raised by climb batch 31b's post-batch review" and item 101, finding 1, pointer to review-queue item 586 | the review, Part 1, finding 1.
-- C112 | PLAN.md:284, climb batch 32's rows | rewritten: rows 1014, 1030 and 1031 taken out; rows 1013, 1028 and 1005 stay | rows.md, closed by `d3095ca77f`.
-- C113 | PLAN.md:300, row 959 | rewritten: it reaches the five removed names, its weight grows, second in the list for the batch after, item 519 | the review, Part 5, 2.
-- C114 | PLAN.md:303, item 18's candidates | rewritten: a sentence that row 697 now reaches the five types, pointing to item 589 | the review, Part 4.
-- C115 | PLAN.md:348, row 550 | moved to PLAN-history (built) | rows.md row 550, fixed by `f6e24650e`.
+- C112 | PLAN.md:284, climb batch 32's rows | rewritten: R-1014, R-1030 and R-1031 taken out; R-1013, R-1028 and R-1005 stay | rows.md, closed by `d3095ca77f`.
+- C113 | PLAN.md:300, R-959 | rewritten: it reaches the five removed names, its weight grows, second in the list for the batch after, item 519 | the review, Part 5, 2.
+- C114 | PLAN.md:303, item 18's candidates | rewritten: a sentence that R-697 now reaches the five types, pointing to item 589 | the review, Part 4.
+- C115 | PLAN.md:348, R-550 | moved to PLAN-history (built) | rows.md R-550, fixed by `f6e24650e`.
 - C116 | PLAN.md:659, climb batch 24's question 2 | rewritten: "three more bindings, `UnsignedLong`'s then and `NN64`'s since climb batch 31b's rung O" | F-308.
 - C117 | PLAN.md:824, climb batch 32's review-routed.2 | moved to PLAN-history (built by rung E, `d3095ca77f`) | `RECORD.md:264`.
-- C118 | PLAN.md:840, row 1043 | rewritten: rung E ran the three kin; rows 1043 and 340 keep their tests unchanged | `RECORD.md:72`.
-- C119 | PLAN.md:847, fork V4 | rewritten: rung O made `ZZ64` an object and promoted the test; row 550 fixed | rows.md row 550.
+- C118 | PLAN.md:840, R-1043 | rewritten: rung E ran the three kin; R-1043 and R-340 keep their tests unchanged | `RECORD.md:72`.
+- C119 | PLAN.md:847, fork V4 | rewritten: rung O made `ZZ64` an object and promoted the test; R-550 fixed | rows.md R-550.
 - C120 | PLAN.md:854, review-routed.2 | rewritten: owed by the batch after; run 2's gather did not hold it | `RECORD.md:265`.
 - C121 | PLAN.md:866, the 31b group's opening | rewritten in the form of run 1's opening (PLAN.md:833) | the review, Part 4.
 - C124 | PLAN.md:868 cut to a pointer; filed as item 579, (b), "Sizes and arrays" | the review, section 2, T.worker.1.
@@ -41,7 +41,7 @@ Line numbers in PLAN are those at `257cae950`, as `owed.md` gives them. Every li
 - C128 | PLAN.md:872 cut to a pointer; filed as item 583, (c), "How batches run" | the review, section 2, review.1.
 - C129 | new PLAN line in the 31b group; filed as item 584, (c), "Code generation and the run time" | the review, Part 4, its line word for word.
 - C130 | new PLAN line; filed as item 585, (c), "Walk's checks at load" | the review, Part 4.
-- C131 | new PLAN line for row 1059; filed as item 586, (b), "Numbers and numerals" | the review, Part 1, finding 1, and Part 4.
+- C131 | new PLAN line for R-1059; filed as item 586, (b), "Numbers and numerals" | the review, Part 1, finding 1, and Part 4.
 - C132 | new PLAN line; filed as item 587, (c), "Numbers and numerals" | the review, Part 4.
 - C133 | new PLAN line; filed as item 588, (c), "How batches run" | the review, section 2 and Part 4.
 - C134 | new PLAN line; filed as item 589, (c), "Walk's checks at load" | the review, section 2 and Part 1.
@@ -54,18 +54,18 @@ Line numbers in PLAN are those at `257cae950`, as `owed.md` gives them. Every li
 - C142 | review-queue item 572 and its line in the first section | rewritten: the integer types are value objects below the trait now (`FortressLibrary.fss:846`, `:951`, `:1063`, `:1170`); its place follows item 512; way 1b moot | the review, Part 5.
 - C143 | review-queue item 512 | rewritten: the review's three changes added; Home gains the review; Needed by unchanged | the review, Part 5.
 - C144 | review-queue item 563 | rewritten: rung E ran the three tests, each unchanged; the other way no longer names rung E; new Needed by | `RECORD.md:72`.
-- C145 | review-queue item 564 | rewritten: such pairs at the five types load unjudged now, `pick(a: ZZ64) = 2` | rows.md row 1044.
-- C146 | review-queue item 568 | rewritten: rung O made `ZZ64` an object, row 550 fixed; stays open on X1 | rows.md row 550.
+- C145 | review-queue item 564 | rewritten: such pairs at the five types load unjudged now, `pick(a: ZZ64) = 2` | rows.md R-1044.
+- C146 | review-queue item 568 | rewritten: rung O made `ZZ64` an object, R-550 fixed; stays open on X1 | rows.md R-550.
 - C147 | review-queue item 570 | rewritten: the test is owed by the batch after; run 2's gather did not hold it | `RECORD.md:265`.
 - C148 | review-queue item 544 | rewritten: N1's compiled tests written by rung E | `RECORD.md:264`.
-- C149 | review-queue item 513 | rewritten: F-360 is F-379 (twice); Landed: the one library no longer declares the five pairs, the prelude does; row 866 closes with the prelude's half (item 577) | F-379; rows.md row 866.
+- C149 | review-queue item 513 | rewritten: F-360 is F-379 (twice); Landed: the one library no longer declares the five pairs, the prelude does; R-866 closes with the prelude's half (item 577) | F-379; rows.md R-866.
 - C150 | review-queue item 515, in (a) | rewritten: built for the one library at `f6e24650e7`, the prelude's half not; F-360 is F-379; stays answered | F-379.
 - C151 | review-queue item 371, in (a) | rewritten: built for the one library; the prelude keeps its traits | F-379.
 - C152 | review-queue item 372, in (a) | rewritten: the five objects left `FortressBuiltin` and walk | F-379.
-- C153 | review-queue item 79, in (a) | rewritten: row 550 held the defect; rung O fixed it | rows.md row 550.
-- C154 | `CLIMB-BATCH-31.md:568`, item 4 | rewritten: rows 1054, 1055 and 1056 added | the review, Part 4 and Part 5, 4.
-- C155 | `CLIMB-BATCH-31.md:570`, item 6 | rewritten: row 1060 added | the review, Part 5, 6.
-- C156 | `CLIMB-BATCH-31.md:571`, item 7 | rewritten: "Row 1035; row 571 is fixed by run 1's rung M." | the review, Part 5, 7.
+- C153 | review-queue item 79, in (a) | rewritten: R-550 held the defect; rung O fixed it | rows.md R-550.
+- C154 | `CLIMB-BATCH-31.md:568`, item 4 | rewritten: R-1054, R-1055 and R-1056 added | the review, Part 4 and Part 5, 4.
+- C155 | `CLIMB-BATCH-31.md:570`, item 6 | rewritten: R-1060 added | the review, Part 5, 6.
+- C156 | `CLIMB-BATCH-31.md:571`, item 7 | rewritten: "R-1035; R-571 is fixed by run 1's rung M." | the review, Part 5, 7.
 
 ## The fix round
 
@@ -74,7 +74,7 @@ Line numbers in PLAN are those at `257cae950`, as `owed.md` gives them. Every li
 - C92 | PLAN.md:9 | the demos' source now cites both records, `compile-ladder/climb-batch-31/RECORD.md` and `compile-ladder/climb-batch-31b/RECORD.md`, so run 1's 52 of 52 keeps its source.
 - C93 | PLAN.md:10 | "where 17 is expected if rung T's four pass their next wall", with the review's condition.
 - C96 | PLAN.md:13 | the same condition on the 17.
-- C108 | PLAN.md:149, item 98 | the line now opens with the ask: is an arm at a removed name acceptable until row 959 is repaired, with the two respelled arms kept? It names the other way: row 959 first, and the two arms deleted.
+- C108 | PLAN.md:149, item 98 | the line now opens with the ask: is an arm at a removed name acceptable until R-959 is repaired, with the two respelled arms kept? It names the other way: R-959 first, and the two arms deleted.
 - C117 | this report | the move's line names the commit, `d3095ca77f`.
 
 These lines changed only text that this run wrote. Their texts at `257cae950` already stand in PLAN-history, so PLAN-history did not change.
@@ -85,7 +85,7 @@ Each is marked "(set by the landing workflow)".
 
 - 516, 579, 580, 581, 582, 583, 588 and 589: no planned work.
 - 518: no planned work; P-68's rung after the switch-over.
-- 519: when the batch after climb batch 31 is planned, with row 959.
+- 519: when the batch after climb batch 31 is planned, with R-959.
 - 563: no planned work.
 - 584: when the batch after climb batch 31 is planned, with item 4 of its list.
 - 585: no planned work; the next rung on walk's load check.

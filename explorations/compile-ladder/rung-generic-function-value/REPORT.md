@@ -1,6 +1,6 @@
 # Rung F (`rung-generic-function-value`): a generic function passed as a value under walk
 
-- problem: under walk a function with static parameters had no type as a value, so passing it failed with a unification error, a missing-type error or a Java `NullPointerException` (ledger row 156; the planner's probe `explorations/compile-ladder/plan-32/probes/P156.fss:5`).
+- problem: under walk a function with static parameters had no type as a value, so passing it failed with a unification error, a missing-type error or a Java `NullPointerException` (ledger R-156; the planner's probe `explorations/compile-ladder/plan-32/probes/P156.fss:5`).
 - spec: "An identifier reference which denotes a polymorphic function may include explicit static arguments [...] but most identifier references do not include them.; the static arguments are statically inferred from the context of the function call" (`Specification/basic/expressions/var-ref.tex:35-40`).
 - precedent: a direct call's inference, `EvaluatorBase.inferAndInstantiateGenericFunction` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java:72`), and the type of an overloaded function as a value, `FTypeOverloadedArrow` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTypeOverloadedArrow.java:59`).
 - deviation: walk has no static types, so the context it reads is the run-time arrow type of the parameter or local variable that receives the value, not the static context of the reference; one line more under "The rule as built" (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Fcn.java:74`).
@@ -61,7 +61,7 @@ The passing run, my last run after my last change of code (the code of `42fc9c66
      OK Saw expected exception
     OK (4 tests)
 
-Row 156's three failures, each on the base's code by a direct run in my worktree before the edit, and after it (`tmp/rung-generic-function-value/probes/`, run as `../../../bin/fortress F156x.fss`):
+R-156's three failures, each on the base's code by a direct run in my worktree before the edit, and after it (`tmp/rung-generic-function-value/probes/`, run as `../../../bin/fortress F156x.fss`):
 
 | program | the base's code | after |
 |---|---|---|
@@ -76,7 +76,7 @@ The `NullPointerException` needs an entry in the callee's cache of instances bef
 
 ## The tests
 
-- `ProjectFortress/tests/GenericFunctionAsValueWalk.fss` (plain): `app(half, v)`; `appN(plain, v)` then `appN(half, v)` and `appN(half, w)`; `appNM(half, v, w)` and `appNM(half, w, v)`; a function generic in one size (`size`), in two (`sizes`), in a type (`ident` at `ZZ32` and at `String`; `count` over `Box[\F\]`, row 758's program); a local variable of arrow type; `app(half[\3\], v)` as the guard; the overloaded `twice` at `ZZ32 -> ZZ32`, at a vector arrow and through a generic callee. In each the receiving arrow type fixes every static parameter.
+- `ProjectFortress/tests/GenericFunctionAsValueWalk.fss` (plain): `app(half, v)`; `appN(plain, v)` then `appN(half, v)` and `appN(half, w)`; `appNM(half, v, w)` and `appNM(half, w, v)`; a function generic in one size (`size`), in two (`sizes`), in a type (`ident` at `ZZ32` and at `String`; `count` over `Box[\F\]`, R-758's program); a local variable of arrow type; `app(half[\3\], v)` as the guard; the overloaded `twice` at `ZZ32 -> ZZ32`, at a vector arrow and through a generic callee. In each the receiving arrow type fixes every static parameter.
 - `ProjectFortress/tests/GenericFunctionRowLiftWalk.fss` (plain): `rows[\nat r, nat c\](f: Vector[\RR64,c\] -> Vector[\RR64,c\], m: Matrix[\RR64,r,c\])` called as `rows(half, m)` and as `rows(rmsn, x)` for `rmsn[\nat n\](x: Vector[\RR64,n\]): Vector[\RR64,n\]`, the callee's `c` fixed by the matrix. `rmsn` is written with the library's `scale` and `dot`, since the library's `Vector` has no `/` by a scalar; the model's line is not touched.
 - `ProjectFortress/tests/XXXGenericFunctionAtTypeParameterWalk.fss` (expected failure, defect 1). Shown through the harness as it is (`OK Saw expected exception`, 2026-11-15T23:39:00Z) and red on a deliberate fix, `appT(half[\3\], v)` for one run, then restored (`Missing expected failure`, `Tests run: 1,  Failures: 1`, 23:39:13Z).
 - `ProjectFortress/tests/XXXGenericFunctionTopLevelVariableWalk.fss` with its `.test` (expected failure, defect 2): green in the passing run above.
@@ -90,12 +90,12 @@ Each under walk on the code of `42fc9c6641`, as `../../../bin/fortress F156x.fss
 - **At `Any` and at a type parameter** (`F156l`): `appAny(ident, z)` and `appT(ident, z)` print `5`; `h = ident; h(z); h("ab")` prints `5` and `ab`.
 - **Instantiated at the binding, not at the call** (`F156o`): `k: Vector[\RR64,3\] -> Vector[\RR64,3\] = half; k(w)` for a `w` of size 2 is refused by the instance: `Closure/Constructor for half param 1 (x:Vector[\RR64,3\]) got arg __DefaultVector[\RR64,2\]`. `appK(kind, z)` for `kind[\T\](x: T): String`, a typecase on `x`, and `appK(f: ZZ64 -> String, x: ZZ32)` prints `ZZ64`, where the untyped local `g = kind; g(z)` prints `ZZ32` (`F156s`): the parameter received `kind[\ZZ64\]`, and its argument converted. A constructor's parameter receives too: `Holder(half).go(w)` for `object Holder(f: Vector[\RR64,3\] -> Vector[\RR64,3\])` is refused the same way (`F156s`).
 - **No instance** (`F156j`, `F156k`): `app2(half, w)` for `app2(f: Vector[\RR64,2\] -> Vector[\RR64,3\], ...)` and `appW(ident, z)` for `appW(f: ZZ32 -> ZZ64, ...)` are refused at the binding, `... got arg ident[\T\](x:T):T ... of type ident[\T\]`.
-- **Overloads that differ in an arrow type** (`F156q`, row 171's shape): `lift(half, v)` picks `lift(f: Vector[\RR64,3\] -> Vector[\RR64,3\], ...)` and `lift(norm2, v)` picks `lift(f: Vector[\RR64,3\] -> RR64, ...)`.
+- **Overloads that differ in an arrow type** (`F156q`, R-171's shape): `lift(half, v)` picks `lift(f: Vector[\RR64,3\] -> Vector[\RR64,3\], ...)` and `lift(norm2, v)` picks `lift(f: Vector[\RR64,3\] -> RR64, ...)`.
 - **An overloaded name as a local value** (`F156n`): `t = twice; t(v); t(3)` prints `[0#3][ 4.0 4.0 4.0 ]` and `6`.
 
 ## Where the fix belongs, and the precedent search
 
-The defect is in walk's values (`map/modules-and-phases.md`, "B.8 The interpreter tail": values from `evaluator/values/`, types from `evaluator/types/`); the compiled path's half is row 758, rung C's. The record holds no earlier repair of this defect (`ledger.py find 156`; `FACTS.md` has no entry on a generic function value); the team's own comment at `Fcn.java:58-66` on the base names the bug and leaves it. The precedent for the shape is `FTypeOverloadedArrow`, the one other type that stands for a function value without one arrow type: its `subtypeOf` asks each member, and its `unifyNonVar` tries each. Sites that check a value against a place's type and could receive: 9 by `grep -rn "typeMatch(" interpreter/` outside `Coercions.java` and `Numerals.java`; this rung receives at 2 (`NonPrimitive.java:256-273`, `BaseEnv.java:613`), and the other binding sites are in files of rungs B and N (defect 2).
+The defect is in walk's values (`map/modules-and-phases.md`, "B.8 The interpreter tail": values from `evaluator/values/`, types from `evaluator/types/`); the compiled path's half is R-758, rung C's. The record holds no earlier repair of this defect (`ledger.py find 156`; `FACTS.md` has no entry on a generic function value); the team's own comment at `Fcn.java:58-66` on the base names the bug and leaves it. The precedent for the shape is `FTypeOverloadedArrow`, the one other type that stands for a function value without one arrow type: its `subtypeOf` asks each member, and its `unifyNonVar` tries each. Sites that check a value against a place's type and could receive: 9 by `grep -rn "typeMatch(" interpreter/` outside `Coercions.java` and `Numerals.java`; this rung receives at 2 (`NonPrimitive.java:256-273`, `BaseEnv.java:613`), and the other binding sites are in files of rungs B and N (defect 2).
 
 ## What the specification settles
 
@@ -105,7 +105,7 @@ The defect is in walk's values (`map/modules-and-phases.md`, "B.8 The interprete
 
 ## Sentences that the change makes false
 
-None in `Specification/`: `grep -rniE "generic function.*(value|argument)|polymorphic function.*(value|passed)" Specification/appendices Specification/basic/functions.tex Specification/basic/inference.tex` prints nothing, and no Effect of Appendix I names row 156 (the section's own grep). In the record, row 758's notes say that walk refuses `useOne(count)` "as row 156 gives"; walk now runs it (`GenericFunctionAsValueWalk` asserts 1). Row 758 is rung C's to close.
+None in `Specification/`: `grep -rniE "generic function.*(value|argument)|polymorphic function.*(value|passed)" Specification/appendices Specification/basic/functions.tex Specification/basic/inference.tex` prints nothing, and no Effect of Appendix I names R-156 (the section's own grep). In the record, R-758's notes say that walk refuses `useOne(count)` "as R-156 gives"; walk now runs it (`GenericFunctionAsValueWalk` asserts 1). R-758 is rung C's to close.
 
 ## Suites and other checks
 
@@ -123,7 +123,7 @@ None. `ant testSystem` passed whole, and no test or `.test` file pins `of type n
 ## Points to report
 
 1. **The rule as built**: the section above.
-2. **Row 156's three failures**, a function generic in a type, in one size and in two, and an overloaded name with a generic declaration: the table above and `GenericFunctionAsValueWalk`.
+2. **R-156's three failures**, a function generic in a type, in one size and in two, and an overloaded name with a generic declaration: the table above and `GenericFunctionAsValueWalk`.
 3. **The two runs to report**: `F156e` and `F156l` above.
 4. **The row lift with sized functions**: `GenericFunctionRowLiftWalk`, `rows(half, m)` and `rows(rmsn, x)`.
 5. **Existing tests changed**: none.
@@ -145,11 +145,11 @@ No reserved point was reached: no model line changed, no direct call runs anothe
 
 ## Defects measured, each with its home
 
-1. **A generic function at an arrow type over the callee's own type parameter that a value fixes** (`appT(half, v)`): home 2, the gated expected failure `XXXGenericFunctionAtTypeParameterWalk`, and row 1018. The specification settles it (the reference's static arguments come from the context).
-2. **A top-level variable of arrow type, and an assignment, keep the generic function as it is**: home 2, the gated expected failure `XXXGenericFunctionTopLevelVariableWalk` (the top-level variable; a refusal while top-level variables are initialised counts as a refusal at load), and row 1019, whose notes hold the assignment's run (`F156r`: `k := half; k(w)` prints `[0#2][ 2.0 3.0 ]`).
-3. **Row 156 itself**: home 1, the assertions of `GenericFunctionAsValueWalk` and `GenericFunctionRowLiftWalk`.
-4. **`useAny(ident, z)` on the base: `** bug! This should have been an environment with a Top Level`** (`F156h`), a fourth face of row 156 that the row does not list (its history gives a unification error for a parameter typed `Any`): home 1; it runs now (`F156h` prints `5`, and `appAny(ident, z)` in `F156l`). It is in no test, since the checker's answer for a generic function at `Any` is rung C's refusal.
-5. **An array literal of generic functions, `[half half]`**: `Can't infer element type for array construction` (`F156n`, before the line was removed). An untyped array literal is row 49's; no new row.
+1. **A generic function at an arrow type over the callee's own type parameter that a value fixes** (`appT(half, v)`): home 2, the gated expected failure `XXXGenericFunctionAtTypeParameterWalk`, and R-1018. The specification settles it (the reference's static arguments come from the context).
+2. **A top-level variable of arrow type, and an assignment, keep the generic function as it is**: home 2, the gated expected failure `XXXGenericFunctionTopLevelVariableWalk` (the top-level variable; a refusal while top-level variables are initialised counts as a refusal at load), and R-1019, whose notes hold the assignment's run (`F156r`: `k := half; k(w)` prints `[0#2][ 2.0 3.0 ]`).
+3. **R-156 itself**: home 1, the assertions of `GenericFunctionAsValueWalk` and `GenericFunctionRowLiftWalk`.
+4. **`useAny(ident, z)` on the base: `** bug! This should have been an environment with a Top Level`** (`F156h`), a fourth face of R-156 that the row does not list (its history gives a unification error for a parameter typed `Any`): home 1; it runs now (`F156h` prints `5`, and `appAny(ident, z)` in `F156l`). It is in no test, since the checker's answer for a generic function at `Any` is rung C's refusal.
+5. **An array literal of generic functions, `[half half]`**: `Can't infer element type for array construction` (`F156n`, before the line was removed). An untyped array literal is R-49's; no new row.
 
 ## After this report: the skeptic's fix
 

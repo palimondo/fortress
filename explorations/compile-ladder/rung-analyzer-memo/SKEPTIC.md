@@ -1,6 +1,6 @@
 # Rung M: the skeptic's first judgement
 
-At the gather (2026-09-22) the provisional rows 354, 355, 356 and 357 this text cites became ledger rows 370, 371, 372 and 373.
+At the gather (2026-09-22) the provisional R-354, R-355, R-356 and R-357 this text cites became ledger R-370, R-371, R-372 and R-373.
 
 **Verdict: refused, on one citation in the provenance block.** The rung itself is sound, and nothing below argues otherwise. The memo changes no answer I could find. The pre-edit table is what the stock code prints. The post-edit table comes out again when I run it. Every differential I wrote gives the same answer with the memo on and off, at one thread and at four. What fails is brief item 0. The `problem:` line maps the JFR capture's `:786` to `TypeAnalyzer.scala:757`, and line 757 does not say what the block says it says. The brief makes that a refusal. The repair round is textual: that line and the three required corrections below. No source change is asked for.
 
@@ -53,13 +53,13 @@ No test file. The two tables are identical by design, and the "difference" the r
 ## 6. record.md
 
 - The FACTS line is true as written except for one count, which is required correction 2. "The prelude's 556 class files" is wrong: the worker's own unpacked comparison (`tmp/jcmp/on`) holds 556 *files*, of which 462 are `.class` and 94 are `.xlation`. My rebuild gives the same 462 `.class` entries in the five prelude jars (`probes/skeptic/prelude.txt`). The "2,049 class files" of the corpus comparison is right (`tmp/jcmp3/on`: 2,049 `.class` of 2,423 files). The "14 analyzed-cache files" I cannot reproduce. My prelude build leaves 15 files: 12 `.tfi`/`.tfs` at the top of `analyzed_cache/` and 3 under `depends/`. The line should say what it counted. Every other citation in the line opens to what it says.
-- The ledger note opens a new row (provisional 354). It renumbers nothing, has the ledger's eight columns and cites committed captures. A reader six months from now can check it: `timing.sh` and `stock-overlay.sh` both rerun from the tree. Its status "POSITIVE-VERIFIED (measurement)" has precedent in row 139. A note for the gather, not a correction: the ledger's cost rows live in §15 "Program shape and cost" (139, 154, 302, 303, 306), while the worker files this row under §10, where rows 307-310 are the WorldFlip checker rows. Either placement is defensible.
+- The ledger note opens a new row (provisional 354). It renumbers nothing, has the ledger's eight columns and cites committed captures. A reader six months from now can check it: `timing.sh` and `stock-overlay.sh` both rerun from the tree. Its status "POSITIVE-VERIFIED (measurement)" has precedent in R-139. A note for the gather, not a correction: the ledger's cost rows live in §15 "Program shape and cost" (139, 154, 302, 303, 306), while the worker files this row under §10, where R-307, R-308, R-309, R-310 are the WorldFlip checker rows. Either placement is defensible.
 - The handover line is accurate.
 - The worker says the launch had not created this worktree, and that it created it with the `remote-container.md:103-109` recipe. I cannot verify the history of that. I can say the worktree is registered, the branch is cut from `d610695c0`, and it is level with origin.
 
 ## 7. The three homes
 
-- **The rung's defect** (the checker re-instantiates a trait's clauses on every call): repaired here. Its home is the one the batch record assigns: the committed timing capture plus provisional row 354 (`CLIMB-BATCH-3.md:148`), because a wall-clock time cannot be a gated assertion. The assertion the gate can hold is the unchanged total. I re-measured both.
+- **The rung's defect** (the checker re-instantiates a trait's clauses on every call): repaired here. Its home is the one the batch record assigns: the committed timing capture plus provisional R-354 (`CLIMB-BATCH-3.md:148`), because a wall-clock time cannot be a gated assertion. The assertion the gate can hold is the unchanged total. I re-measured both.
 - **The span property of a memo hit** (the earlier caller's source spans): I went looking for it with `SkMemoSpan`, three objects that each reach `U[\ZZ32\]` through `Mid[\ZZ32\]` from different lines and columns. Every one of the 12 errors is located on its own declaration's line and columns, and the output is identical on and off. This is a property, not a defect, as the worker says.
 - **Two interpreter defects my differentials measured.** Neither is the rung's, and neither moves with the memo, because walk never runs this code. The specification settles both. Neither can be a gated XXX test, though. An XXX file means "expected to fail", and the correct behaviour here *is* failure, a rejection. Today walk accepts the first program, so an XXX file would be red today. And for the cycle it would pass both before and after a repair, because the program fails either way. So their record is the committed probes plus the two rows in recommendedRows, for the gather to open or refuse.
 
@@ -80,7 +80,7 @@ I wrote eight programs of my own. Every one ran under walk at `FORTRESS_THREADS=
 
 The compiled prelude built on and off gives identical unpacked bytecode (462 `.class` in five jars, plus `SkMemoTower`'s 44) and an identical `analyzed_cache` (16 files).
 
-**Rule 4 on the divergences.** The four programs that diverge are outcome 2: the specification settles it against the interpreter. `Specification/basic/traits.tex:218-222` says "If a trait T excludes a trait U, the two traits are mutually exclusive: neither can extend the other, and no trait can extend them both." `Specification/basic/types-vals-vars.tex:142-143` says "no value can have a type that is a subtype of two types that exclude each other". The compiled path's rejection is right, and walk accepts because it never runs `TypeHierarchyChecker` (`TypeHierarchyChecker.scala:181`), the same mechanism ledger row 22 records for `comprises`. The two cycle programs are not a divergence in outcome: both paths reject, as `traits.tex:191-194` requires ("This relation must form an acyclic hierarchy"). Walk rejects by overflowing the stack in `FTraitOrObject.visitTrait` (`FTraitOrObject.java:245-247` recurses on `getExtends()` with no in-progress mark). None of this involves the rung, whose code walk never runs. Both are in recommendedRows.
+**Rule 4 on the divergences.** The four programs that diverge are outcome 2: the specification settles it against the interpreter. `Specification/basic/traits.tex:218-222` says "If a trait T excludes a trait U, the two traits are mutually exclusive: neither can extend the other, and no trait can extend them both." `Specification/basic/types-vals-vars.tex:142-143` says "no value can have a type that is a subtype of two types that exclude each other". The compiled path's rejection is right, and walk accepts because it never runs `TypeHierarchyChecker` (`TypeHierarchyChecker.scala:181`), the same mechanism ledger R-22 records for `comprises`. The two cycle programs are not a divergence in outcome: both paths reject, as `traits.tex:191-194` requires ("This relation must form an acyclic hierarchy"). Walk rejects by overflowing the stack in `FTraitOrObject.visitTrait` (`FTraitOrObject.java:245-247` recurses on `getExtends()` with no in-progress mark). None of this involves the rung, whose code walk never runs. Both are in recommendedRows.
 
 **Thread counts.** Every probe ran at 1 and at 4, on both paths, both memo settings. The two columns agree everywhere. That is expected, because the memo lives in the single-threaded compiler, but the brief asks for both columns because the table is shared state, and I ran them.
 
@@ -94,7 +94,7 @@ The rung replaces no loud failure with a value. With the memo on, a throw inside
 2. **Count error in the record:** "556 class files" is 556 files, of which 462 are `.class` (REPORT.md:68, `probes/differential.txt:21`, the record.md FACTS line). The "14 analyzed-cache files" does not reproduce; my rebuild leaves 15.
 3. **Citation error:** REPORT.md's "Names added" paragraph gives `IntNat.java:41` (a use; the field is `:57`) and says "three interpreter classes" where fourteen files use the word.
 4. **Substance, no change asked:** the memo is sound on every axis the batch record names. The table is never mutated during its life, every rebuild is a new table, the key covers every input, the value is independent of `env`, there are no threads, and it is sound under rung P's relaxation.
-5. **Notes for the gather, not corrections:** "87%" is every `substitute` sample, and the two functions' lambdas are 86%. Row 354 could sit in §15 by the precedent of rows 139/302/303/306. `:62-69` includes `debugSubtype`.
+5. **Notes for the gather, not corrections:** "87%" is every `substitute` sample, and the two functions' lambdas are 86%. R-354 could sit in §15 by the precedent of R-139/R-302/R-303/R-306. `:62-69` includes `debugSubtype`.
 
 # Rung M: the skeptic's second judgement
 
@@ -150,8 +150,8 @@ I checked the worker's refined count of the word `memo` file by file. Twelve fil
 ## 6. record.md
 
 - **The FACTS line.** The counts are corrected: 462 class files (556 with the 94 `.xlation` files), and the analyzed-cache count is stated with what was enumerated. The 87%/86% restatement matches the capture, and every citation in the line opens to what it says.
-- **Row 354** is unchanged apart from the same restatement. It renumbers nothing.
-- **Rows 355 and 356.** Row 356 is the judge's appendix text byte for byte. Row 355 differs in one clause. "Outside rung M, which changes code walk never runs" became "whose two memoized functions walk never calls (`compiler/StaticChecker.java:166`)". That is the more accurate sentence, for the reason in §2.
+- **R-354** is unchanged apart from the same restatement. It renumbers nothing.
+- **R-355 and R-356.** R-356 is the judge's appendix text byte for byte. R-355 differs in one clause. "Outside rung M, which changes code walk never runs" became "whose two memoized functions walk never calls (`compiler/StaticChecker.java:166`)". That is the more accurate sentence, for the reason in §2.
 - **Citations in the rows.** I opened every one:
   - `TypeHierarchyChecker.scala:80-82`, `:119-121`, `:178-181` and `:187-189`
   - `FTraitOrObject.java:236-251` and `:245-247`, `Shell.java:420-424`, and `FileTests.java:932`, `:587`, `:654`, `:639-643`, `:534-539` and `:583-585`
@@ -167,12 +167,12 @@ I checked the worker's refined count of the word `memo` file by file. Twelve fil
 
 ## 7. The three homes
 
-- **The rung's defect** (the clauses re-instantiated on every call) was repaired here. Its home is the timing capture plus row 354, by the batch record's designation (`CLIMB-BATCH-3.md:148`). I re-measured it (§1).
-- **A and B** (walk accepts extension of mutually excluding traits, and walk overflows on a cyclic hierarchy) now have provisional rows 355 and 356 in `record.md`, plus the committed probes.
+- **The rung's defect** (the clauses re-instantiated on every call) was repaired here. Its home is the timing capture plus R-354, by the batch record's designation (`CLIMB-BATCH-3.md:148`). I re-measured it (§1).
+- **A and B** (walk accepts extension of mutually excluding traits, and walk overflows on a cyclic hierarchy) now have provisional R-355 and R-356 in `record.md`, plus the committed probes.
   - Both rows say why neither can be held in the second home: the specified behaviour is a rejection, and an `XXX` file cannot express that polarity (`FileTests.java:932`, `:587`, `:654`). A `.test` content check fails whatever the prefix (`:534-539`, `:583-585`).
   - I checked those lines, and the reasoning holds. The gap in the rule goes to Pavol through `record.md`'s decisions paragraph.
 - **The parenthesized-flag property** (§2) is a property, not a defect, like the span.
-- **The one new defect my probes measured** (below, "C") is walk's, and it is outside the rung. Its home is a ledger row plus the committed probes. That is the third home, and the reason is given with the row in recommendedRows. The specification's prose disagrees with itself on this point, the design paper settles it, and the settled behaviour is a rejection. So the second home is closed to it for row 355's reason.
+- **The one new defect my probes measured** (below, "C") is walk's, and it is outside the rung. Its home is a ledger row plus the committed probes. That is the third home, and the reason is given with the row in recommendedRows. The specification's prose disagrees with itself on this point, the design paper settles it, and the settled behaviour is a rejection. So the second home is closed to it for R-355's reason.
 
 ## The differentials of the second judgement, both thread columns
 
@@ -203,7 +203,7 @@ Two first versions were discarded, and both are recorded here.
 - **The literal rules accept the pair.** `basic/overloading.tex:100-108` and `advanced/overloading.tex:95-103` say that overloaded declarations have identical static parameters "up to α-equivalence" and that the rules ignore them. Read that way, `P[\T\]` and `Q[\T\]` exclude by the declared clause, and the Incompatibility Rule (`advanced/overloading.tex:214-216`) accepts the pair.
 - **The purpose and the guarantee reject it.** The rules exist "to eliminate the possibility of ambiguous calls at run time" (`advanced/overloading.tex:60-65`). The Incompatibility Rule rests on there being "no call to which two overloaded declarations are both applicable" (`:178-181`). Each declaration's static parameters are inferred for the call (`basic/overloading.tex:173-175`, `:292-295`). And among the applicable declarations one is more specific than all the others (`:288-291`). `o(Mixed)` is a call to which both declarations apply, with `T = ZZ32` for one and `T = String` for the other. Neither is more specific. `Mixed` itself is legal, because `P[\ZZ32\]` excludes only `Q[\ZZ32\]` (`types-vals-vars.tex:212-214`), and the compiled path reports no hierarchy error for it.
 - **The design paper decides.** It is the source the compiled checker follows (`explorations/coordinator/map/design-intent-sources.md:20`). A generic declaration's domain is the existential type over its own parameters (`Papers/Types/overloading-check.tick:30-39`), so `∃T.P[\T\]` and `∃T.Q[\T\]` overlap at `Mixed`.
-- **So the compiled rejection is right, and walk is wrong.** Walk's rule for two generic declarations requires an excluding pair (`interpreter/evaluator/values/OverloadedFunction.java:497-499`, message `:527`). It found one, which only holds if both declarations share one `T`, and it then dispatched `o(Mixed)` to the first declaration without a word, at both thread counts. That is the second outcome of rule 4, with the repair outside this rung. It sits beside row 159 (walk's same rule is too strict there) and row 355 (walk's other missing exclusion check).
+- **So the compiled rejection is right, and walk is wrong.** Walk's rule for two generic declarations requires an excluding pair (`interpreter/evaluator/values/OverloadedFunction.java:497-499`, message `:527`). It found one, which only holds if both declarations share one `T`, and it then dispatched `o(Mixed)` to the first declaration without a word, at both thread counts. That is the second outcome of rule 4, with the repair outside this rung. It sits beside R-159 (walk's same rule is too strict there) and R-355 (walk's other missing exclusion check).
 
 **Thread counts.** Every program ran at 1 and at 4, on both paths, with both memo settings, and the columns agree everywhere.
 
@@ -216,4 +216,4 @@ The rung turns no loud failure into a quiet value. A throw inside either memoize
 1. **Closed:** the first judgement's refusal ground, and its correction items 2 and 3. They are repaired as the judge instructed, and in two places more exactly than instructed.
 2. **Required correction 1:** `REPORT.md:45`, "Nothing else can differ", must also name the `parenthesized` flag. `nodes/TypeInfo.java:58-72` and `:81-87` leave it out of `equals` and `hashCode`, as they leave out the span, so a hit can return a substituted argument whose flag differs from the caller's. The conclusion stands, and the sentence should say it for both fields.
 3. **Recommended row (C):** walk accepts an overloading of two generic functions whose domains overlap, and it dispatches an ambiguous call silently. The row is in recommendedRows, with the probe and captures committed here.
-4. **For the gather:** folding rows 354-356 moves the ledger's "Counts by status" section.
+4. **For the gather:** folding R-354, R-355, R-356 moves the ledger's "Counts by status" section.

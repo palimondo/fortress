@@ -67,13 +67,13 @@ For the coordinator's plan on the numerics on the path to compilation. This is m
 **Per-class moves, walk** (`C/classes-T1.txt`; the sites' fates are in `C/transitions-T1-walk.txt`):
 - N1 340 → 0, from BP.
 - N2 24 → 1. 22 sites went. `List.fss:150` is now GB, "BottomType->CovariantCollection.AnyCovColl is not applicable…", the message the compile path's setting gives there (digest, part 5, item 9). The one left is `FortressLibrary.fss:169`, above.
-- R1 32 → 0 and R4 18 → 4, from R421. OT −4 are row 421's cascades (`List.fss:72`, `:75`, `:332`, `RangeInternals.fss:449`), and TS −1 is `List.fss:320`.
+- R1 32 → 0 and R4 18 → 4, from R421. OT −4 are R-421's cascades (`List.fss:72`, `:75`, `:332`, `RangeInternals.fss:449`), and TS −1 is `List.fss:320`.
 - I1 81 → 4. 69 went, and 8 sites are now I3 (numerals unmasked behind `+`). The 4 left are the unbounded `opr (x:I):[\I\]`, `openRange[\I\]()`, `opr (l:I)::[\I\]` and `opr ::[\I\](l:I,s:I)` (`FortressLibrary.fss:3921`, `:3946`, `:3957`, `:3966`).
 - I2 18 → 2. The device's 18 all went. The 2 new are `List.fss:322` and `:333`, `fill` on `ImmutableArray`: the misclassification of the digest's part 5, item 4, unmasked by R421.
 - I3 149 → 160: 2 went, 2 are now RG, 8 came from I1, and 7 are new sites (the extent helpers' `-` with a numeral at `RangeInternals.fss:1451`, `:1460`, `:1470`, and `:702`).
 - D2 18 → 20: +2 at `RightScalarRange` (`RangeInternals.fss:681`), unmasked by its new bound.
-- RG 29 → 31 (+2 from I3); X1 12 → 10 (row 358's two).
-- The rest move within the variation families only: OT −2 besides row 421's 4 (`FortressLibrary.fss:1317`, `:1320`, the ranges inferred at `IntLiteral`); V2 42 → 39; BR 11 → 10; O1 13 → 13 (one pair renamed); GB 7 → 8 (N2's).
+- RG 29 → 31 (+2 from I3); X1 12 → 10 (R-358's two).
+- The rest move within the variation families only: OT −2 besides R-421's 4 (`FortressLibrary.fss:1317`, `:1320`, the ranges inferred at `IntLiteral`); V2 42 → 39; BR 11 → 10; O1 13 → 13 (one pair renamed); GB 7 → 8 (N2's).
 
 **Per-class moves, `any`** (`C/classes-T1.txt` columns 3 and 4):
 - The same moves as walk's, with D1 12 → 12 (the compiled desugaring's abstract methods), X1 11 → 10, and V2 39 → 41 (3 gone, 5 new, the variation family).
@@ -118,7 +118,7 @@ For the coordinator's plan on the numerics on the path to compilation. This is m
 - **The integer family, I1 to I6: tree 1's 192 → 18 by class label.**
   - I3 160 → 8. 151 went, 34 of them hidden by the crash. One site is now OT: `List.fss:276` `0 # |self|` now checks the range and fails on the declared `ZeroIndexed[\ZZ32\]`. The 8 left are not range numerals:
     - rung G's `else => 0`/`1` at `FortressLibrary.fss:3108`, `:3121`;
-    - row 437's `:2718`;
+    - R-437's `:2718`;
     - `even`'s `self MOD 2` at `:658`;
     - `RangeInternals.fss:1129`, `CompactFullRange3D` called with 4 arguments where it takes 6;
     - rung V's `FortressBuiltin.fss:327`;
@@ -200,7 +200,7 @@ For the coordinator's plan on the numerics on the path to compilation. This is m
 - By integer type: ZZ64 5 (items 1, 2, 4, 5, 6); NN32 1 (3); ZZ 1 (7); NN64 0.
 - By form: `:` 6, `#` 1; `seq(a:b)` over such values 2 (4, 5); a `for` or generator over such a range 3 (4's `:21`, 6, 7).
 - **Interpreter tests among them.**
-  - 3 in `ProjectFortress/tests` (items 1 to 4, 5 lines), all expected-failure tests (`XXX`) that climb batch 6b's rung O added for gap ledger rows 450 to 452. `ant testSystem` runs them.
+  - 3 in `ProjectFortress/tests` (items 1 to 4, 5 lines), all expected-failure tests (`XXX`) that climb batch 6b's rung O added for gap ledger R-450, R-451, R-452. `ant testSystem` runs them.
   - 2 are specification examples (items 5, 6). `ant testSpecData` runs those under the interpreter (`build.xml:1139`); `testFast` excludes them (`build.xml:988`).
   - None of them is on the gate as a passing test.
 - **Nowhere else** [read]:

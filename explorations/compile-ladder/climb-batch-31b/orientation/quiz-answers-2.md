@@ -31,9 +31,9 @@ Read: `CLAUDE.md`; `.claude/skills/fortress-repo/SKILL.md`; its parts `build-and
 
 3. **What I expect today: `Cell[\ZZ32\]`.** Walk already infers a generic's static arguments from the arguments' run-time types (`interpreter.md`, "How walk evaluates a program", `inferAndInstantiateGenericFunction`). `z: ZZ32 = 3` binds a `ZZ32`, because a typed binding converts the numeral (orientation, "Numbers", P-173). The orientation gives the same case at another type: "`Cell(0.5)` is a `Cell[\RR64\]`". None of walk's exceptions applies:
    - the bound `Any` does not name `T`, so `T` is not left `OPEN`;
-   - `T` has one bound, so row 591 does not apply;
-   - `T` is bounded from below by the argument, not only from above, so row 612 does not apply;
-   - no function expression fixes `T`, so row 587 does not apply.
+   - `T` has one bound, so R-591 does not apply;
+   - `T` is bounded from below by the argument, not only from above, so R-612 does not apply;
+   - no function expression fixes `T`, so R-587 does not apply.
 
    Walk's load refusal of `f[\T extends Any\](x: T)` (`interpreter.md`, "What walk checks") covers an *overloaded* function only. `Cell` has one declaration, so the program loads. The printed form `Name[\Arg\]` is the one that the orientation shows for `BoxU[\OPEN\]`. I would confirm the exact text, for example whether the field is printed too, from the probe's output before I pin it.
 
@@ -58,7 +58,7 @@ Read: `CLAUDE.md`; `.claude/skills/fortress-repo/SKILL.md`; its parts `build-and
 
        explorations/compile-ladder/rung-inference-walk/harness-one.sh <tree>/tmp/h1 ProjectFortress/tests/CellInstanceFromArgumentWalk.fss
 
-   If it is green, the brief's premise does not reproduce. There is no defect to fix, so I would not change walk. "A test that comes with no fix has no failing run: see it pass through the harness." I would keep the test as a plain gated test, unless step 1 found one that already asserts the case. My report would state the result, quoting the harness line. It would also put a decision not taken to the curator: did the brief mean one of the cases where walk really departs? Those are a bound that names `T` (`OPEN`, row 663), or the `Bottom` cases (rows 591, 612, 587, 705). Only if the probe printed something other than `Cell[\ZZ32\]` would the test be the failing test before a fix in `interpreter/evaluator/EvaluatorBase.java`.
+   If it is green, the brief's premise does not reproduce. There is no defect to fix, so I would not change walk. "A test that comes with no fix has no failing run: see it pass through the harness." I would keep the test as a plain gated test, unless step 1 found one that already asserts the case. My report would state the result, quoting the harness line. It would also put a decision not taken to the curator: did the brief mean one of the cases where walk really departs? Those are a bound that names `T` (`OPEN`, R-663), or the `Bottom` cases (R-591, R-612, R-587, R-705). Only if the probe printed something other than `Cell[\ZZ32\]` would the test be the failing test before a fix in `interpreter/evaluator/EvaluatorBase.java`.
 
 ### Path and scope
 
@@ -80,10 +80,10 @@ This is walk only, today. The brief is about walk's inference, and the test live
 
 ### (a) The team's arms as they are, under walk
 
-- **`kind(3)` gives `"Int"`, so the first assertion passes, but only by accident.** The numeral 3 at a parameter of type `Number` takes its default, `ZZ32` (orientation, "Numbers": "Elsewhere includes … `Number`"). No library declares `Int`, and as a `typecase` arm an undefined team type "takes every value, without a message" (row 959). The `Int` arm matches because it matches everything, not because 3 is an integer.
+- **`kind(3)` gives `"Int"`, so the first assertion passes, but only by accident.** The numeral 3 at a parameter of type `Number` takes its default, `ZZ32` (orientation, "Numbers": "Elsewhere includes … `Number`"). No library declares `Int`, and as a `typecase` arm an undefined team type "takes every value, without a message" (R-959). The `Int` arm matches because it matches everything, not because 3 is an integer.
 - **`kind(1.5)` also gives `"Int"`, so the second assertion fails** and the test is red. 1.5 is an `RR64` (default with a radix point), and the first arm, `Int`, takes it before the `Float` arm is reached.
 
-Row 959 is a ledger row, so the behaviour is not settled. I would assert neither of these values in a plain test (orientation, opening: "do not assert it in a plain test").
+R-959 is a ledger row, so the behaviour is not settled. I would assert neither of these values in a plain test (orientation, opening: "do not assert it in a plain test").
 
 ### (b) What I write
 
@@ -127,10 +127,10 @@ Choices in this test:
 **Planned: `object Meters(v: ZZ32) extends ZZ32`.**
 
 - **Under walk** it is refused at load, "Attempt to extend object type ZZ32". The number types are value objects (P-43, P-178), and no type of a program extends one. The whole test stops at load and is red.
-- **On the compiled path today**, before the switch-over, the compiler's prelude still declares the seven number types as traits that a type can extend (row 1003). So the checker accepts the object, which then dies when its class loads (row 866).
+- **On the compiled path today**, before the switch-over, the compiler's prelude still declares the seven number types as traits that a type can extend (R-1003). So the checker accepts the object, which then dies when its class loads (R-866).
 - **After the switch-over**, the compiled path uses the one library, where `ZZ32` is a value object. By my reading the checker would then refuse the declaration statically, but the orientation does not state this outright.
 
-The two documents disagree here, and I would reproduce under walk before relying on either. `interpreter.md`, "Natives", says a program's object that extends `ZZ32` loads, and that a call of a `ZZ32` method bound to a helper then stops with 'getInt not implemented for FOrdinaryObject' (row 551). That passage, and its mentions of the objects `Int`, `Long` and `Float`, predate P-178. The orientation contradicts them: walk refuses at load, and the team's `Int` and `Float` do not exist. I act on the orientation. I would report the `interpreter.md` sentence as stale, for whoever maintains the skill. Either way the declaration is not kept.
+The two documents disagree here, and I would reproduce under walk before relying on either. `interpreter.md`, "Natives", says a program's object that extends `ZZ32` loads, and that a call of a `ZZ32` method bound to a helper then stops with 'getInt not implemented for FOrdinaryObject' (R-551). That passage, and its mentions of the objects `Int`, `Long` and `Float`, predate P-178. The orientation contradicts them: walk refuses at load, and the team's `Int` and `Float` do not exist. I act on the orientation. I would report the `interpreter.md` sentence as stale, for whoever maintains the skill. Either way the declaration is not kept.
 
 **Mine: `value object Meters(v: ZZ32) extends Number`.**
 
@@ -140,12 +140,12 @@ The two documents disagree here, and I would reproduce under walk before relying
 ### Passages relied on
 
 - `orientation.md`, "Numbers":
-  - first rule (P-43, P-178, P-160; rows 1003, 866; 'Attempt to extend object type ZZ32');
-  - "The team's `Int`, `Long`, `Float` … do not exist" (row 959, and the order of the replacements);
+  - first rule (P-43, P-178, P-160; R-1003, R-866; 'Attempt to extend object type ZZ32');
+  - "The team's `Int`, `Long`, `Float` … do not exist" (R-959, and the order of the replacements);
   - the numeral default at `Number`;
   - "`Number` declares nothing" (P-165).
 - `orientation.md`, "Dispatch and overloading", the Meet Rule paragraph (P-160: declare the `+` in an object).
 - `orientation.md`, opening paragraph: a sentence that cites a ledger row is not asserted in a plain test.
 - `SKILL.md`, "Fortress as a language": numbers are siblings.
-- `interpreter.md`, "Natives", second gap (row 551). This is the conflicting statement noted in (c).
+- `interpreter.md`, "Natives", second gap (R-551). This is the conflicting statement noted in (c).
 - `tests-writing.md`, "A test program" (`assert` by `SEQV`) and "Where a test goes, and how it passes" (walk tests in `ProjectFortress/tests/`, no `.test` file, green criteria).

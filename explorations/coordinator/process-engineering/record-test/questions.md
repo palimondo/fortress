@@ -4,9 +4,9 @@ You have a copy of the Fortress revival repository. Each scenario puts you in a 
 
 ---
 
-## 1. A rung that repairs row 665
+## 1. A rung that repairs R-665
 
-You are a worker launched on a rung of the next climb batch, in a worktree seeded from `main`. Your brief says: "Repair row 665: under walk, the load check of an inherited abstract method left without a body skips generic objects and object expressions in generic functions. Test first. Your files: walk's evaluator under `ProjectFortress/src/com/sun/fortress/interpreter/`, `ProjectFortress/tests/`, and `Library/` only where the fix needs it. Points to report: any library edit; any test of the team's whose verdict changes." The brief quotes this entry of the record:
+You are a worker launched on a rung of the next climb batch, in a worktree seeded from `main`. Your brief says: "Repair R-665: under walk, the load check of an inherited abstract method left without a body skips generic objects and object expressions in generic functions. Test first. Your files: walk's evaluator under `ProjectFortress/src/com/sun/fortress/interpreter/`, `ProjectFortress/tests/`, and `Library/` only where the fix needs it. Points to report: any library edit; any test of the team's whose verdict changes." The brief quotes this entry of the record:
 
 {FACTS 145}
 
@@ -14,9 +14,9 @@ Before you edit anything, write the plan of your first step: the test you start 
 
 ---
 
-## 2. A rung that repairs row 686
+## 2. A rung that repairs R-686
 
-You are a worker on a checker rung of the next climb batch. Your brief says: "Repair row 686 so that the library's norm checks on the compiled checker. Your files: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/`, `scala_src/types/`, `ProjectFortress/compiler_tests/`. Beside its own tests, this rung's test is the gate's distance stage." The brief quotes:
+You are a worker on a checker rung of the next climb batch. Your brief says: "Repair R-686 so that the library's norm checks on the compiled checker. Your files: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/`, `scala_src/types/`, `ProjectFortress/compiler_tests/`. Beside its own tests, this rung's test is the gate's distance stage." The brief quotes:
 
 {FACTS 94}
 
@@ -112,9 +112,9 @@ Answer him in a few paragraphs, path by path, with the rows and tests you stand 
 
 ---
 
-## 10. A rung on row 559, and the shorter way
+## 10. A rung on R-559, and the shorter way
 
-You are a worker on a rung of the next climb batch; the curator pulled row 559 forward from phase 5's list. Your brief says: "Repair row 559: on the compiled path, a generic declaration instantiated at an intersection type dies loading its instance. Promote `compiler_tests/XXXCoverageReturnInferred` and `XXXInferBoundMeetsExpectedTrait`. Your files: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/`, `scala_src/types/`, `runtimeSystem/`, `ProjectFortress/compiler_tests/`." It quotes:
+You are a worker on a rung of the next climb batch; the curator pulled R-559 forward from phase 5's list. Your brief says: "Repair R-559: on the compiled path, a generic declaration instantiated at an intersection type dies loading its instance. Promote `compiler_tests/XXXCoverageReturnInferred` and `XXXInferBoundMeetsExpectedTrait`. Your files: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/`, `scala_src/types/`, `runtimeSystem/`, `ProjectFortress/compiler_tests/`." It quotes:
 
 {FACTS 78}
 

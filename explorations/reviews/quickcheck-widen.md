@@ -7,8 +7,8 @@
 - **What it is.** A Fortress port of QuickCheck: generators by type, properties, labels, classification, shrinking, and random functions (section 1). Two gated team tests run it under walk. Only `ReflectiveQuickCheckTest` reaches line 322 (section 2).
 - **Who wrote the call.** The revival did, in `d846e3644` (2026-09-27, climb batch 6, rung F, decision D10). The team's line, from its first commit (`senokay`, 2010-06-29) to `a874948ac`, had no `widen`. Crink never touched QuickCheck (section 4).
 - **What the flattening did.** It created the call. It made the call's inputs run-time `ZZ` values, where they had been 64-bit values. It did not make them larger than 64 bits (sections 3 and 5).
-- **The four ways.** Today none of them changes a test's result, because no value beyond 64 bits reaches the call. A raising way would end a check with an uncaught `IntegerOverflow` once such values arrive, as they would if walk converted at a declared return (row 387). Row 431's fix removes the call, and with it every way's effect on QuickCheck (section 6).
-- **Deleting `ZZ`'s `narrow` and `widen`**, the curator's leaning, reaches further: lines 320 and 323 call `ZZ`'s `narrow` on every call of `genZZ.perturb`. Row 431's fix does not remove those (section 6.2).
+- **The four ways.** Today none of them changes a test's result, because no value beyond 64 bits reaches the call. A raising way would end a check with an uncaught `IntegerOverflow` once such values arrive, as they would if walk converted at a declared return (R-387). R-431's fix removes the call, and with it every way's effect on QuickCheck (section 6).
+- **Deleting `ZZ`'s `narrow` and `widen`**, the curator's leaning, reaches further: lines 320 and 323 call `ZZ`'s `narrow` on every call of `genZZ.perturb`. R-431's fix does not remove those (section 6.2).
 
 ## 1. What QuickCheck is in this library
 
@@ -52,10 +52,10 @@
 (`Library/QuickCheck.fss:318-326`.)
 
 - The intent: feed the argument into the generator 32 bits at a time, and stop when what is left fits a `ZZ32`.
-- **The bug, row 431.** The line shifts left where it should shift right. So only the low 32 bits ever reach the generator.
+- **The bug, R-431.** The line shifts left where it should shift right. So only the low 32 bits ever reach the generator.
 - Measured (section 7.3): 2^40+7, 2^50+7 and 2^70+7 leave the generator in the same state; 2^40+8 does not. So a random function of a `ZZ` gives one answer for any two large arguments with the same low 32 bits.
 - **Which `widen` runs.** The argument is a run-time `ZZ` at every call: 486 of 486 calls in section 7.4. Walk converts a generated `ZZ64` into `ZZ` at the parameter (`fortress-repo` skill, `revival-changes.md`, "Arguments convert"; `ZZ`'s `coerce(x: ZZ64)`, `Library/FortressLibrary.fsi:655`). So line 322 runs `ZZ`'s `widen`, and lines 320 and 323 run `ZZ`'s `narrow`.
-- **The values stay within 64 bits.** `genZZ.generate` answered a run-time `ZZ64` 1,000 times in 1,000 (section 7.2). Walk does not convert at a declared return (row 387; `explorations/compile-ladder/rung-flat-tower/REPORT.md:48`).
+- **The values stay within 64 bits.** `genZZ.generate` answered a run-time `ZZ64` 1,000 times in 1,000 (section 7.2). Walk does not convert at a declared return (R-387; `explorations/compile-ladder/rung-flat-tower/REPORT.md:48`).
   - Its levels 8 to 11 (`QuickCheck.fss:301`, `:309-314`) are written to build values beyond 2^64, as `(x LSHIFT 64) BITOR ...`. On a `ZZ64`, the shift loses the bits instead (P-69).
   - The recursion's own value, `big(widen(obj) LSHIFT 32)`, is within 64 bits by construction.
   - The instrumented runs agree: 0 values beyond 64 bits in two runs (`widen-evidence.md`, 8.2).
@@ -70,7 +70,7 @@
 - The same search on `Library/QuickCheck.fsi` finds nothing.
 - `1cc975d2a` already wrote the left shift, with no `widen`: `perturb(obj LSHIFT 32, ...)` (`git show 1cc975d2a:Library/QuickCheck.fss`, line 297). A search for `obj LSHIFT 32` finds no later team commit, and at `a874948ac` the line reads the same (line 322).
 - **Crink.** `git log --all --full-history --author=Crink -- Library/QuickCheck.fss Library/QuickCheck.fsi` prints nothing. Crink wrote `ZZ`'s `widen` in `e1567d62f` (2009-09-10), reverted it in `02e648434` and put it back in `8d2eb48f5` (2009-09-11) (`widen-evidence.md`, section 3). That was nine months before QuickCheck existed.
-- On the team's nested tower, a `ZZ64` was a `ZZ` (`git show a874948ac:Library/FortressLibrary.fsi`, lines 495 and 533). So an argument that fit 64 bits stayed a 64-bit value, and `obj LSHIFT 32` wrapped to 0 within two steps (row 431).
+- On the team's nested tower, a `ZZ64` was a `ZZ` (`git show a874948ac:Library/FortressLibrary.fsi`, lines 495 and 533). So an argument that fit 64 bits stayed a 64-bit value, and `obj LSHIFT 32` wrapped to 0 within two steps (R-431).
 - By reading, QuickCheck reached `ZZ`'s `widen` on the team's tree in another place. `ZZ64` declared no `widen` of its own then; only `ZZ32` and `ZZ` did (same api, lines 490 and 537). So `Random`'s linear congruential generator, which draws every QuickCheck number, ran `ZZ`'s `widen` on its `ZZ64` state (`git show a874948ac:Library/Random.fss`, lines 235 and 241). Every such value fit.
 
 ### 4.2 The revival wrote the call
@@ -83,7 +83,7 @@
 
 - Why, by the rung's decision D10: on the flat tower the argument is always a `BigNum`, and "the base's `obj LSHIFT 32` on a `BigNum` never terminates" (`explorations/compile-ladder/rung-flat-tower/REPORT.md:105`).
 - The rung's capture shows it. With the team's line put back, `ReflectiveQuickCheckTest` passed eight properties, then died at `propMapSizeInvariant2` with `OutOfMemoryError: Java heap space`, `rc=1` (`git show ab067d9b6^:explorations/compile-ladder/rung-flat-tower/probes/perturb-base-line.txt`).
-- The rung kept "the base's 64-bit behaviour" rather than fix the shift, and opened row 431 for the bug (`REPORT.md:105`, `:244`).
+- The rung kept "the base's 64-bit behaviour" rather than fix the shift, and opened R-431 for the bug (`REPORT.md:105`, `:244`).
 
 ## 5. What the flattening changed, batch by batch
 
@@ -111,7 +111,7 @@ The ways are those of `widen-evidence.md`, section 9.
 
 When could a value beyond 64 bits reach line 322?
 
-- If walk converts at a declared return (row 387's fix), or if QuickCheck runs on the compiled path, which converts there (row 387). By reading, `genZZ`'s levels 8 to 11 then build values beyond 2^64: about a third of its values (`QuickCheck.fss:301`, `:309-314`).
+- If walk converts at a declared return (R-387's fix), or if QuickCheck runs on the compiled path, which converts there (R-387). By reading, `genZZ`'s levels 8 to 11 then build values beyond 2^64: about a third of its values (`QuickCheck.fss:301`, `:309-314`).
 - If a user's property applies a random function of a `ZZ` to a large value of its own, such as 2^70.
 
 ### 6.1 The four ways
@@ -119,16 +119,16 @@ When could a value beyond 64 bits reach line 322?
 | Way | Today's tests | Once a value beyond 64 bits arrives |
 |---|---|---|
 | **A. Keep the low 64 bits** (walk today) | No change. | As today: the random function answers by the low 32 bits (section 3). No error. |
-| **B. Raise `IntegerOverflow`** | No change: no such value arrives (section 3). | The raise comes from inside the random function. Nothing in QuickCheck catches it (section 1), so the check stops and the test fails (`FileTests.java:341-369`). After row 387's fix, by reading, `ReflectiveQuickCheckTest` would fail on most runs. |
+| **B. Raise `IntegerOverflow`** | No change: no such value arrives (section 3). | The raise comes from inside the random function. Nothing in QuickCheck catches it (section 1), so the check stops and the test fails (`FileTests.java:341-369`). After R-387's fix, by reading, `ReflectiveQuickCheckTest` would fail on most runs. |
 | **B′. Raise in both conversions out of `ZZ`** | As B. `ZZ`'s `narrow` at lines 320 and 323 is always in range: line 320 sits under the guard of line 319, and line 323 narrows a value masked to 32 bits less 2^31. | As B. The `narrow`s still never raise. |
 | **C. Raise, with a named low-bits form** | As B. | As B, unless line 322 is changed to the low-bits form. That keeps today's answers. |
 
 - The record has seen this test fail at random once before, when an operation it reaches began to raise (rung O, section 5).
-- **Row 431's fix** writes `perturb(obj RSHIFT 32, ...)` (row 431). It removes the call, so no way on `widen` reaches QuickCheck.
+- **R-431's fix** writes `perturb(obj RSHIFT 32, ...)` (R-431). It removes the call, so no way on `widen` reaches QuickCheck.
   - It ends on any `ZZ`: a right shift reaches 0 or -1, both in range. `ZZ` declares `RSHIFT` (`FortressLibrary.fsi:693`).
   - It feeds every 32-bit part of the argument into the generator, as intended.
   - Its one other effect: random functions over `ZZ`, `QQ`, `NN64` and `NN32` give other answers. No test asserts a particular answer of such a function (section 2), and the data differ on every run anyway (section 1).
-- **Order.** If B, B′ or C lands before row 431's fix, QuickCheck keeps a raise that cannot fire today and that row 387's fix would arm.
+- **Order.** If B, B′ or C lands before R-431's fix, QuickCheck keeps a raise that cannot fire today and that R-387's fix would arm.
 
 ### 6.2 Beyond the four: deleting `ZZ`'s `narrow` and `widen`
 
@@ -137,7 +137,7 @@ The curator leans to delete both from the library now and design `ZZ`'s conversi
 - Deletion removes the target of lines 320, 322 and 323.
 - No coercion leads from `ZZ` to a fixed width (`FortressLibrary.fsi:539`, `:596-598`). So, by reading, walk would find no `narrow` or `widen` for these calls and stop the run.
 - Every call of `genZZ.perturb` reaches line 320 (section 3). So deletion stops `ReflectiveQuickCheckTest` on any run that reaches `genZZ.perturb`. Both instrumented runs did, hundreds of times (`widen-evidence.md`, 8.2).
-- Row 431's fix does not prevent this. It removes line 322's `widen` only. Lines 320 and 323 need a `ZZ32` from a `ZZ`, and under way E `ZZ` has no conversion out until the later design (`integer-conversions-evidence.md:507`).
+- R-431's fix does not prevent this. It removes line 322's `widen` only. Lines 320 and 323 need a `ZZ32` from a `ZZ`, and under way E `ZZ` has no conversion out until the later design (`integer-conversions-evidence.md:507`).
 - Way E names only line 322 for QuickCheck (`integer-conversions-evidence.md:437`, `:509-510`, `:514`). Lines 320 and 323 are a further rewrite in the same change.
 - **QuickCheck's seed, later.** When P-68's rung lands, `Random.fss:203`, the seed of every unseeded check, reaches `ZZ`'s `widen` with a value below 2^53 (`widen-evidence.md`, 2.5; `integer-conversions-evidence.md:438`). Each of the four ways handles it alike. Way E needs P-68's own way from a float to `ZZ64` (`integer-conversions-evidence.md:511`).
 
@@ -271,9 +271,9 @@ The probe's `interpreter_cache` entry for `QuickCheck` named the copy's path, so
 
 ## 8. Findings new to the record
 
-- Under walk, `genZZ.generate` never makes a value beyond 64 bits: 1,000 of 1,000 were run-time `ZZ64`s (7.2). Its levels 8 to 11 are written to, but their shifts run at 64 bits, because walk does not convert at a declared return (row 387). This corrects the last bullet of `widen-evidence.md`, 8.2, which reads those levels as making such values.
-- `genZZ.perturb` uses only the low 32 bits of a large argument (7.3). This is row 431's effect, measured: a random function of a `ZZ` answers 2^40+7, 2^50+7 and 2^70+7 alike.
-- Inside `genZZ.perturb`, the argument is a run-time `ZZ` at every call (7.4). So lines 320 and 323 call `ZZ`'s `narrow`, besides line 322's `widen`. Deleting `ZZ`'s `narrow` (way E of `integer-conversions-evidence.md`) stops `ReflectiveQuickCheckTest` even after row 431's fix. That note names only line 322 for QuickCheck.
+- Under walk, `genZZ.generate` never makes a value beyond 64 bits: 1,000 of 1,000 were run-time `ZZ64`s (7.2). Its levels 8 to 11 are written to, but their shifts run at 64 bits, because walk does not convert at a declared return (R-387). This corrects the last bullet of `widen-evidence.md`, 8.2, which reads those levels as making such values.
+- `genZZ.perturb` uses only the low 32 bits of a large argument (7.3). This is R-431's effect, measured: a random function of a `ZZ` answers 2^40+7, 2^50+7 and 2^70+7 alike.
+- Inside `genZZ.perturb`, the argument is a run-time `ZZ` at every call (7.4). So lines 320 and 323 call `ZZ`'s `narrow`, besides line 322's `widen`. Deleting `ZZ`'s `narrow` (way E of `integer-conversions-evidence.md`) stops `ReflectiveQuickCheckTest` even after R-431's fix. That note names only line 322 for QuickCheck.
 - QuickCheck is `senokay`'s of 2010-06-29 (`1cc975d2a`). Its `genZZ.perturb` never had a `widen` in the team's history. Crink never committed to it. The `widen` is the revival's, `d846e3644`, decision D10 (section 4).
 - Line 322 is the one call of `ZZ`'s `widen` in QuickCheck. In the library it is not the only one: `widen-evidence.md`, 2.5, and `integer-conversions-evidence.md:437` also name `Library/Format.fss:70`.
 - On the team's tree, by reading, QuickCheck reached `ZZ`'s `widen` on every random number, through `Random`'s linear congruential generator, because `ZZ64` had no `widen` of its own (4.1). The flattening moved that call to `ZZ64`'s identity.

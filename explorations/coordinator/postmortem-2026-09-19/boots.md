@@ -4,7 +4,7 @@ A boot turn runs from the first message Pavol typed after the boundary to the ne
 
 ## Boundary 2026-09-19T06:38:20.978Z (context before 273551 tokens); boot turn 2026-09-19T06:54:03.430Z .. 2026-09-19T07:16:57.351Z
 
-Pavol: I have insufficient context to take these decisions. Uh, I haven't located the candidate in row 321. I assume you mean in Fortress Gap Badger, but I couldn't find it there. Maybe I just looked wrong. And regarding the parallel run, concurrent as in test suite. I can understand that I have two options, leave it at this or let it run non-deterministically because in, in parallel runs we, we would at
+Pavol: I have insufficient context to take these decisions. Uh, I haven't located the candidate in R-321. I assume you mean in Fortress Gap Badger, but I couldn't find it there. Maybe I just looked wrong. And regarding the parallel run, concurrent as in test suite. I can understand that I have two options, leave it at this or let it run non-deterministically because in, in parallel runs we, we would at
 
 Next message from Pavol: Read FACTS whole, not just tail! Don't forget that you are a coordinator and you should preserve your fable reasoning tokens for high level work. So whenever you need to explore a repository, like finding where the STM goes, use a worker and get just a summary back. Let the worker deal with grabbing the repo, right?
 
@@ -23,11 +23,11 @@ Next message from Pavol: Read FACTS whole, not just tail! Don't forget that you 
 - 2026-09-19T06:55:10.985Z USAGE: context_in=83617 (input 32, cache_read 82724, cache_creation 861), output 164
 - 2026-09-19T06:55:11.429Z Read: /home/user/fortress/explorations/coordinator/next-climb.md  -> result 33795 chars 
 - 2026-09-19T06:55:15.152Z USAGE: context_in=96644 (input 32, cache_read 83585, cache_creation 13027), output 293
-- 2026-09-19T06:55:16.473Z Bash: Locate ledger row 321 and the ledger file :: grep -rn "^| *321\|^321\|row 321\|\b321\b" explorations/microgpt-port.md explorations/compile-ladder/repa  -> result 18985 chars 
+- 2026-09-19T06:55:16.473Z Bash: Locate ledger R-321 and the ledger file :: grep -rn "^| *321\|^321\|R-321\|\b321\b" explorations/microgpt-port.md explorations/compile-ladder/repa  -> result 18985 chars 
 - 2026-09-19T06:55:44.373Z USAGE: context_in=104310 (input 32, cache_read 96612, cache_creation 7666), output 1345
-- 2026-09-19T06:55:46.861Z Bash: Check ledger rows 319-328 as folded into the gap ledger :: echo ====LEDGER321 && grep -n "^| 321 " explorations/fortress-gap-ledger.md | cut -c1-600 &  -> result 5631 chars 
+- 2026-09-19T06:55:46.861Z Bash: Check ledger R-319, R-320, R-321, R-322, R-323, R-324, R-325, R-326, R-327, R-328 as folded into the gap ledger :: echo ====LEDGER321 && grep -n "^| 321 " explorations/fortress-gap-ledger.md | cut -c1-600 &  -> result 5631 chars 
 - 2026-09-19T06:56:00.997Z USAGE: context_in=108127 (input 32, cache_read 104278, cache_creation 3817), output 1206
-- 2026-09-19T06:56:04.100Z Bash: Check row 321 notes and every thread-count statement in R1's record and the gate :: echo ====321NOTES && sed -n 332p explorations/fortress-gap-ledger.  -> result 13076 chars 
+- 2026-09-19T06:56:04.100Z Bash: Check R-321 notes and every thread-count statement in R1's record and the gate :: echo ====321NOTES && sed -n 332p explorations/fortress-gap-ledger.  -> result 13076 chars 
 - 2026-09-19T06:56:25.546Z USAGE: context_in=114611 (input 32, cache_read 108095, cache_creation 6484), output 1560
 - 2026-09-19T06:56:27.262Z Bash: Read FACTS.md section headings and its tail :: echo ====FACTS-HEADINGS && grep -n "^## \|^# " explorations/coordinator/FACTS.md && echo ====FACTS-TAIL  -> result 23585 chars 
 - 2026-09-19T06:56:41.684Z USAGE: context_in=125745 (input 32, cache_read 114579, cache_creation 11134), output 1199

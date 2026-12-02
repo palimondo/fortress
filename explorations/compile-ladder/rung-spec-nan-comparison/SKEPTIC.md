@@ -1,4 +1,4 @@
-<!-- Skeptic's verdict on rung S of climb batch 26 (rung-spec-nan-comparison): the overview's comparison sentences revised to false at a NaN and at 0/0 (P-159, row 672). -->
+<!-- Skeptic's verdict on rung S of climb batch 26 (rung-spec-nan-comparison): the overview's comparison sentences revised to false at a NaN and at 0/0 (P-159, R-672). -->
 
 # Skeptic: rung S, rung-spec-nan-comparison
 
@@ -14,8 +14,8 @@ Head judged: `a53d55bcc`, the worker's. Verdict: approved, with no fix. The repo
 2. **Test first.** This rung edits prose and adds guards. The worker's transcript, call `gfTVqH` at 21:06:17, ran `harness-one.sh` on the base's code (`# harness-one 2026-11-05T21:06:17Z; tree 4d27fbcc5`) and printed `. interpret .../ComparisonAtNaNWalk` / `PASS` / ` OK (time = 596ms)` / `OK (3 tests)`. Its last run, call `ZL9YLQ` at 21:11, came after the last change and printed `OK (6 tests)`, with the three `TupleOrder*Refused` tests each `OK Saw expected refusal at load`, `XXXRationalUnorderedRungP` `OK Saw expected exception`, and `TupleOrderBounds` ` OK (time = 632ms)`. `tmp/rung-spec-nan-comparison/junit-nan.txt` holds `OK (4 tests)` for the two compiled helper tests, linked and run in one JVM. The guards pass on both sides, as a guard should. No failure is owed (P-102; the brief's fork 6).
 3. **The diff against P-159, P-96 and the section.**
    - The two sentences at `opr-overview.tex:284-291` state P-159's rule for floats: the four operators answer false, and `CMP` answers Unordered. For rationals they state the chapter's reading at `numbers.tex:372-378`: false at 0/0, and the infinities ordered. They cite `\secref{basic-rationals}`, the label at `numbers.tex:17`. The rule is stated no broader than the decision: `CMP` is named for floats only, as fork 5 gives it.
-   - The callout at `:292-300` has the form of the revival-conditional callout (`:308`, base `:296`) and names row 440.
-   - The Appendix I entry at `changes.tex:4550-4622` has all eight parts: affected section, change, rationale, effect with row 440 (`=`, `<=`, `>=`, and `EqualTo` for `CMP`), original text, route C, reversal and decision.
+   - The callout at `:292-300` has the form of the revival-conditional callout (`:308`, base `:296`) and names R-440.
+   - The Appendix I entry at `changes.tex:4550-4622` has all eight parts: affected section, change, rationale, effect with R-440 (`=`, `<=`, `>=`, and `EqualTo` for `CMP`), original text, route C, reversal and decision.
    - The original is quoted correctly: `Specification-1.0-frozen/basic/operators/opr-overview.tex:274-278`, by `grep -n` at `:274` and `:278`.
    - The citations hold, each opened:
      - `comparison.tex:119-124`, the fourth value `Unordered`;
@@ -44,8 +44,8 @@ Head judged: `a53d55bcc`, the worker's. Verdict: approved, with no fix. The repo
        C one<nan  false  one<=nan  false  one>nan  false  one>=nan  false
        C nan<=nan  false  nan>=nan  false  nan=nan  false
 
-   Every value matches the new text. The one departure is 0/0 against itself, true for `=`, `<=` and `>=` and `EqualTo` for `CMP`, which is row 440 as the Effect and the callout name it. The other pairs I ran beyond the worker's also agree: 0/0 against an infinity, a `ZZ32` against a NaN, and an RR32 NaN against itself.
-7. **Homes.** Row 672 is home 1, repaired by the text, and its test is `ComparisonAtNaNWalk`. Row 440 is home 2. Its `XXX` test stands, and its rewritten line passes `ledger.py check --rows`: '1 rows, 0 fail the template', on my extract of the line. No new defect.
+   Every value matches the new text. The one departure is 0/0 against itself, true for `=`, `<=` and `>=` and `EqualTo` for `CMP`, which is R-440 as the Effect and the callout name it. The other pairs I ran beyond the worker's also agree: 0/0 against an infinity, a `ZZ32` against a NaN, and an RR32 NaN against itself.
+7. **Homes.** R-672 is home 1, repaired by the text, and its test is `ComparisonAtNaNWalk`. R-440 is home 2. Its `XXX` test stands, and its rewritten line passes `ledger.py check --rows`: '1 rows, 0 fail the template', on my extract of the line. No new defect.
 8. **Ledger and siblings.** `ledger.py find NaN` gives 330, 440, 672 and 863. None of them bears on these sentences beyond 440 and 672.
 9. **Report.**
    - The provenance lines' citations open to what they claim.

@@ -146,7 +146,7 @@ The twenty bindings, with the line of each body:
 - **bit operations:** `BITAND` (788), `BITOR` (790), `BITXOR` (792), `BITNOT` (798);
 - **conversions:** `widen` (803), `unsigned` (807).
 
-Each is bound to the helper of its class A or B match (`natives-shape/count/classified.tsv`). The wrapping operators are bound to the wrapping helpers, the library's meaning, and not to the compiler prelude's saturating ones (row 348). For example, line 760 became `jIntOverflowingAdd(self, b)`.
+Each is bound to the helper of its class A or B match (`natives-shape/count/classified.tsv`). The wrapping operators are bound to the wrapping helpers, the library's meaning, and not to the compiler prelude's saturating ones (R-348). For example, line 760 became `jIntOverflowingAdd(self, b)`.
 
 Left out, because they are not a call on Java values today:
 

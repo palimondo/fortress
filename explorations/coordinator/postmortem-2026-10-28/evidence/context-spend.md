@@ -18,7 +18,7 @@ Context seen by the first and last call of the hour, growth over the hour, calls
 - 10-28 08h: 207K→225K, +21K, 14 calls. Bash 9, Agent 1 | 4 hand-backs | launched Write the account of…
 - 10-28 09h: 228K→231K, +4.2K, 2 calls. Agent 1 | 1 curator: “I think I…” | launched Recheck the scope…
 - 10-28 10h: 232K→270K, +39K, 18 calls. Bash 7, Agent 4, SendMessage 1, send_later 1 | 4 curator: “Aren't you now…”; “And did you…” | 5 hand-backs | launched Revise the account on… +3
-- 10-28 11h: 271K→308K, +39K, 26 calls. Bash 7, SendMessage 4, Agent 2, ReadNotif 1 | 9 curator: “Okay, so that…”; “That is roughly…” | 5 hand-backs | launched Recheck row 816's… +1
+- 10-28 11h: 271K→308K, +39K, 26 calls. Bash 7, SendMessage 4, Agent 2, ReadNotif 1 | 9 curator: “Okay, so that…”; “That is roughly…” | 5 hand-backs | launched Recheck R-816's… +1
 - 10-28 12h: 310K→331K, +24K, 16 calls. Bash 5, Agent 2, SendMessage 1 | 5 curator: “Okay, then I…”; “I stopped reading…” | 3 hand-backs | launched What the review's… +1
 - 10-28 13h to 19h: no calls.
 - 10-28 20h: 334K→347K, +15K, 11 calls. Bash 4, SendMessage 2 | 5 curator: “Yes, prepare the…”; “Yes… why the…” | 2 hand-backs

@@ -1,6 +1,6 @@
 # Questions for the prober, chunk c28
 
-## Row 24: what does `T^n` denote under walk?
+## R-24: what does `T^n` denote under walk?
 
 Question: under walk, does a parameter typed `RR64^3` accept a library vector, and does one typed `V^3`, for a user `V` that is not a `Number`, accept anything?
 
@@ -26,7 +26,7 @@ Outcomes:
 - `f` refused too: the claim is wrong in another way: `T^n` under walk is its own type, not the library's `Vector`; rewrite the claim to "a `T^n` parameter accepts no library array under walk", the same notes.
 - Both accepted: the defect is gone under walk; close with `none` and this run as the reason, after the compiled path is checked (`TypeNormalizer.java:144` desugars only a two-extent `T^(n BY m)` to `Matrix`).
 
-## Row 53: a user ring element type under the bound `{ Number, MultiplicativeRing[\T\] }`
+## R-53: a user ring element type under the bound `{ Number, MultiplicativeRing[\T\] }`
 
 The row was measured before `Vector`, `Matrix` and their operators were bounded by `T extends { Number, MultiplicativeRing[\T\] }` (`Library/FortressLibrary.fsi:1645`, `:1757`, `:1686`; F-151), and `Vector.dot` is now `SUM[\T\]` (`Library/FortressLibrary.fss:2555-2556`), not a `cast[\Number\]`. Question: under walk, with a user element type extending `MultiplicativeRing` and not `Number`, which of `+`, `scale`, `pmul`, `.t()`, `dot`, `DOT`, `mul`, `rmul` and `lmul` run, and how does the first refusal read?
 
@@ -40,7 +40,7 @@ Outcomes:
 - The same list as the row: rewrite only the notes' pins (`[\T extends { Number, MultiplicativeRing[\T\] }\]` at `fsi:1686-1701`, `:1786-1812`; `dot` at `fss:2555`).
 - Every operation runs: close with `none` and the run as reason.
 
-## Row 254: does a mismatched `DOT` still escape `catch`?
+## R-254: does a mismatched `DOT` still escape `catch`?
 
 The reproducer `explorations/apl/rung-6/w01_dot.fss` stops at load from its folder ("Could not find an implementation for API AplCore"), and its mismatch case is only a comment; the outputs it cites are gone. Question: under walk, is `m DOT n`, of a 2x3 by a 2x3 runtime-built matrix, still `Failed to find any matching overload` that `catch e Exception` does not take?
 
@@ -64,9 +64,9 @@ Command: `bin/fortress walk T254.fss`.
 
 Outcomes:
 - The run stops with "Failed to find any matching overload" and prints no "caught" or "after": the row holds; rewrite with reproducer `none`, this program and its output in the notes, the pins `Library/FortressLibrary.fsi:1686-1701` (vector forms), `:1786-1812` (matrix forms), `Vector.dot` at `:1653`, and the cited `.out` files dropped.
-- "caught:" is printed: the error is now catchable; close with `none` and the run as reason (the half "DOT works in all four rank pairs" is row 249/256's, POSITIVE).
+- "caught:" is printed: the error is now catchable; close with `none` and the run as reason (the half "DOT works in all four rank pairs" is R-249/256's, POSITIVE).
 - Another failure: rewrite the claim to the measured message.
 
 ## `XXX` tests that I believe now pass
 
-None. `XXXArrayInferredElementVectorWalk.fss` (row 721) ran green as an expected failure in the gate a12ab5c60, which holds for the base.
+None. `XXXArrayInferredElementVectorWalk.fss` (R-721) ran green as an expected failure in the gate a12ab5c60, which holds for the base.

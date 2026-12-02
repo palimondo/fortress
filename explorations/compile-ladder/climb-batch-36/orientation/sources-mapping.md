@@ -6,16 +6,16 @@ The update changes three passages. Each change deletes or corrects a sentence th
 
 ## A. "Dispatch and overloading", "Walk chooses by declared parameter types, never by the order of the declarations"
 
-- Change: three sentences deleted, from "In a departure" to "(row 1125)." The rule now holds for two generic dotted methods that differ only in their bounds.
-- Ground: F-405, F-26, F-253 as changed at climb batch 36's landing (rung G, `df5948e7b8`; record-landing `69750f4c24`). Ledger row 1125, FIXED at `df5948e7b`. `ProjectFortress/tests/GenericMethodBoundsDifferWalk.fss:10-12` and `:44` assert 3 for the `tk` shape.
-- Supersedes: `references/sources.md:1606` (walk keeps the first of the two methods, row 1125) and `:1616` (walk drops one at load; the `tk` example; `tests/XXXGenericMethodBoundsDifferWalk.fss`, since promoted).
+- Change: three sentences deleted, from "In a departure" to "(R-1125)." The rule now holds for two generic dotted methods that differ only in their bounds.
+- Ground: F-405, F-26, F-253 as changed at climb batch 36's landing (rung G, `df5948e7b8`; record-landing `69750f4c24`). Ledger R-1125, FIXED at `df5948e7b`. `ProjectFortress/tests/GenericMethodBoundsDifferWalk.fss:10-12` and `:44` assert 3 for the `tk` shape.
+- Supersedes: `references/sources.md:1606` (walk keeps the first of the two methods, R-1125) and `:1616` (walk drops one at load; the `tk` example; `tests/XXXGenericMethodBoundsDifferWalk.fss`, since promoted).
 
 ## B. "Dispatch and overloading", "Walk's load check is not the verdict of these rules"
 
-- Change: the example's last sentence deleted. The first round rewrote it to row 780's new form. The fix round dropped it, because the cold read found "first instance" undefined and the example adds no action to the pointer to `interpreter.md`, "What walk checks".
-- Ground: F-174, P-45 (row 780 clause, C43), and the row 780 clauses of F-26 and F-405. Ledger row 780 as rewritten (NEGATIVE-VERIFIED). `ProjectFortress/tests/XXXGenericTraitFunctionalMethodsNestedWalk.fss`. The message comes from `interpreter/evaluator/values/OverloadedFunction.java:601`. `reviews/batch-36-review.md`, section 5.
-- Supersedes: `references/sources.md:1274`, the clause "row 780 'at each call, not at load'".
-- Owed elsewhere: `references/interpreter.md:68` still says "at each call" for row 780. Rewrite only its row 780 clause: the valid pair stops when walk first makes an instance of an object that extends the trait. Keep its first two sentences for plain functional methods (P-45, F-26), or that departure leaves the skill (`preserve.md`).
+- Change: the example's last sentence deleted. The first round rewrote it to R-780's new form. The fix round dropped it, because the cold read found "first instance" undefined and the example adds no action to the pointer to `interpreter.md`, "What walk checks".
+- Ground: F-174, P-45 (R-780 clause, C43), and the R-780 clauses of F-26 and F-405. Ledger R-780 as rewritten (NEGATIVE-VERIFIED). `ProjectFortress/tests/XXXGenericTraitFunctionalMethodsNestedWalk.fss`. The message comes from `interpreter/evaluator/values/OverloadedFunction.java:601`. `reviews/batch-36-review.md`, section 5.
+- Supersedes: `references/sources.md:1274`, the clause "R-780 'at each call, not at load'".
+- Owed elsewhere: `references/interpreter.md:68` still says "at each call" for R-780. Rewrite only its R-780 clause: the valid pair stops when walk first makes an instance of an object that extends the trait. Keep its first two sentences for plain functional methods (P-45, F-26), or that departure leaves the skill (`preserve.md`).
 
 ## C. "Numbers", "A numeral converts where it stands (P-173)", the coercion paragraph
 

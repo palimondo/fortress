@@ -37,18 +37,18 @@ Each claim reads: number, [kind], {subject}, sentence.
 - Claims:
   1. [property] {the library: array algebra} `Vector` and `Matrix` are the only array traits with an algebra, `AdditiveGroup`, and their element must be a `Number`.
   2. [property] {the library: array algebra} They inherit `+`, `-`, unary `-` and `zero`, and nothing from another algebraic trait.
-  3. [defect] {the library: array algebra} `Array3` has no algebra (row 292).
-  4. [property] {the library: array algebra} `×` reaches no array, by design: juxtaposition is the inner product (rows 109, 293).
-  5. [defect] {walk: excludes check} Walk accepts unchecked a carrier that extends both `Matrix` and `MultiplicativeRing`, and its `+` then fails (row 371).
-  6. [defect] {the library: array algebra} The specification's `T^n` denotes these traits (row 24), and neither path takes it.
+  3. [defect] {the library: array algebra} `Array3` has no algebra (R-292).
+  4. [property] {the library: array algebra} `×` reaches no array, by design: juxtaposition is the inner product (R-109, R-293).
+  5. [defect] {walk: excludes check} Walk accepts unchecked a carrier that extends both `Matrix` and `MultiplicativeRing`, and its `+` then fails (R-371).
+  6. [defect] {the library: array algebra} The specification's `T^n` denotes these traits (R-24), and neither path takes it.
   7. [pointer] Detail in `reviews/array-design-ways.md`, section 2.
 - Overlaps:
   - 1, 2: F-119 (scalar extension bounded by `AdditiveGroup`), F-277 (`AdditiveGroup`'s `+` and `-` against the scalar block) [AdditiveGroup]; F-151 claim 1.
   - 3: none found [Array3: F-158, F-233, F-279 name `Array3` for other questions].
-  - 4: none found [row 109, row 293].
-  - 5: none found [row 371].
-  - 6: none found [T^n, row 24].
-- Checks: rows 24, 109, 292, 293, 371 NEGATIVE-VERIFIED, agree (scout 4). No stale finding.
+  - 4: none found [R-109, R-293].
+  - 5: none found [R-371].
+  - 6: none found [T^n, R-24].
+- Checks: R-24, R-109, R-292, R-293, R-371 NEGATIVE-VERIFIED, agree (scout 4). No stale finding.
 - Shape: one subject (the library: array algebra), mostly defects by row.
 - Title: states the algebra's reach; the body serves it, with a walk defect (5) on another question.
 
@@ -58,33 +58,33 @@ Each claim reads: number, [kind], {subject}, sentence.
   1. [property] {the library: array products and shapes} The library declares its matrix and vector products with shared `nat` size parameters, as `m` in `DOT` and in the juxtaposition of two matrices.
   2. [property] {walk: shape mismatch} Under walk a product of the wrong shapes stops at dispatch, "Failed to find any matching overload", a `ProgramError` that no `catch` takes.
   3. [property] {walk: shape mismatch} A declaration that is not overloaded fails instead with a unification error that names the size; no library product is such.
-  4. [history] {walk: shape mismatch} Observed for a mismatched `DOT` (row 254) and in a probe of the model's sized declarations, where a `try` caught nothing.
+  4. [history] {walk: shape mismatch} Observed for a mismatched `DOT` (R-254) and in a probe of the model's sized declarations, where a `try` caught nothing.
   5. [pointer] Detail in `apl/mg/NOTES-swap.md`.
 - Overlaps:
-  - 2: F-20 ("product ... whose inner sizes differ, is a `ProgramError`, 'Failed to find any matching overload', that no `catch` takes (row 254)") [row 254, Failed to find any matching overload].
+  - 2: F-20 ("product ... whose inner sizes differ, is a `ProgramError`, 'Failed to find any matching overload', that no `catch` takes (R-254)") [R-254, Failed to find any matching overload].
   - 1, 3: none found [shared `nat`].
-- Checks: row 254 NEGATIVE-VERIFIED, agrees; the heading has an added ": the mismatch probe" not matched (scout 1, 4). No stale finding.
+- Checks: R-254 NEGATIVE-VERIFIED, agrees; the heading has an added ": the mismatch probe" not matched (scout 1, 4). No stale finding.
 - Shape: several subjects: the library: array products and shapes; walk: shape mismatch.
 - Title: states the declaration and its consequence; the body serves it.
 
 ## F-155, "Under walk, two plain declarations of one name that differ only in the element type are refused at load ..."
 
 - Claims:
-  1. [defect] {walk: overload check at load} Walk refuses at load two plain declarations of one name that differ only in an instance's static argument, "are unrelated" (row 416).
+  1. [defect] {walk: overload check at load} Walk refuses at load two plain declarations of one name that differ only in an instance's static argument, "are unrelated" (R-416).
   2. [property] {walk: overload check at load} Two generic ones, `h[\I\]` over `Array[\RR64,I\]` beside `h[\J\]` over `Array[\ZZ32,J\]`, load and run (F-252).
   3. [property] {walk: overload check at load} A rank-specialised declaration beside an index-generic one, `k` over `Array` beside `k` over `Vector`, loads and dispatches.
-  4. [history] {walk: overload check at load} The probe's rank-specialised `×` passes its own pair, then is refused beside the library's `MultiplicativeRing.×` (row 341).
+  4. [history] {walk: overload check at load} The probe's rank-specialised `×` passes its own pair, then is refused beside the library's `MultiplicativeRing.×` (R-341).
   5. [defect] {walk: overload check at load} Walk checks as one family the overloads of one name that two imported apis declare, and an import alias does not separate them, so two such vocabularies cannot stand in one component.
   6. [pointer] Detail in `apl/mg/NOTES-swap.md` items 5 and 6; `rung-walk-generic-pairs/REPORT.md` section 5.
 - Overlaps:
-  - 1: F-252 ("so two plain declarations so typed are refused (row 416)"), F-44, F-91 [row 416].
+  - 1: F-252 ("so two plain declarations so typed are refused (R-416)"), F-44, F-91 [R-416].
   - 2, 3: F-252 (title and "Two declarations with static parameters of their own so typed load"), F-27, F-257 [F-252].
-  - 4: F-269 ("It refuses the `Matrix`-specialised elementwise `×` of `apl/mg/elemwise_nat_probe.fss` (F-155)") [row 341, elemwise_nat_probe].
+  - 4: F-269 ("It refuses the `Matrix`-specialised elementwise `×` of `apl/mg/elemwise_nat_probe.fss` (F-155)") [R-341, elemwise_nat_probe].
   - 5: none found [two imported apis, import alias, vocabularies].
 - Checks:
   - 2: beyond its support: no test writes the `h` pair; one walk run observed it; F-155 and F-252 cite each other; the cited section 5 shows the pair refused (stale, F-155, from pilot/pilot.md, F-252, finding 1).
-  - 4: row 341 is FIXED and the entry does not say so: a ledger row's status disagrees (stale, F-155, from scout).
-  - 1: row 416 NEGATIVE-VERIFIED, agrees (scout 4).
+  - 4: R-341 is FIXED and the entry does not say so: a ledger row's status disagrees (stale, F-155, from scout).
+  - 1: R-416 NEGATIVE-VERIFIED, agrees (scout 4).
 - Shape: one subject (walk: overload check at load).
 - Title: states three load verdicts; the body serves it, with the two-api family rule (5) on another question.
 
@@ -109,14 +109,14 @@ Each claim reads: number, [kind], {subject}, sentence.
   1. [property] {the library: array views} An array is a trait with `get` and `put`, and a view is an object that implements it over other storage, as `TransposedMatrix` is.
   2. [property] {walk: array views} Under walk a subtype of `Matrix` that overrides `mul` gets its own product through the library's juxtaposition and `DOT`, with no api line.
   3. [history] {walk: array views} The override was measured under walk only.
-  4. [defect] {the library: array views} At `b176a4b79`, the row slice `m[i,:]` took five times as long as a six-line user view (row 298).
-  5. [defect] {the library: array views} The library's product with a plain `Matrix` diagonal view took 13 times a row-scaling operator at n = 16, and 58 to 63 times at n = 64 (row 299, which says 54).
+  4. [defect] {the library: array views} At `b176a4b79`, the row slice `m[i,:]` took five times as long as a six-line user view (R-298).
+  5. [defect] {the library: array views} The library's product with a plain `Matrix` diagonal view took 13 times a row-scaling operator at n = 16, and 58 to 63 times at n = 64 (R-299, which says 54).
   6. [pointer] Detail in `reviews/c4-flatarrays-review.md` and `run-c4/probes/vocabulary/diag-override.md`.
 - Overlaps:
   - 1: F-90 (names `TransposedMatrix` in the family) [TransposedMatrix]; none for the idiom.
   - 2: F-90 (`Matrix`'s `mul`) [mul`]; none for the override.
-  - 4, 5: none found [row 298, row 299].
-- Checks: commit and rows found; rows 298, 299 POSITIVE-VERIFIED; the entry notes row 299's 54 (scout 4). No stale finding.
+  - 4, 5: none found [R-298, R-299].
+- Checks: commit and rows found; R-298, R-299 POSITIVE-VERIFIED; the entry notes R-299's 54 (scout 4). No stale finding.
 - Shape: several subjects: the library: array views; walk: array views.
 - Title: states the idiom; the timings (4-5) answer what views cost, another question.
 
@@ -127,15 +127,15 @@ Each claim reads: number, [kind], {subject}, sentence.
   2. [property] {the library: fill and tabulate} `StandardMutableArrayType` and `ImmutableArray1`, the meet of the array diamond, define them.
   3. [pointer] It builds P-89.
   4. [property] {the library: fill and tabulate} `Vector` and `Matrix` redeclare them at their own type, with the meet's bodies (F-264).
-  5. [property] {the checker: Meet Rule} A method declared only in each leaf leaves the meet refused by the Meet Rule, so `copy` is declared on the meet too (row 467).
+  5. [property] {the checker: Meet Rule} A method declared only in each leaf leaves the meet refused by the Meet Rule, so `copy` is declared on the meet too (R-467).
   6. [detail] {the library: fill and tabulate} The factories are `tabulatedArray1` to `tabulatedArray3` and `tabulatedVector`.
   7. [tests] {the library: fill and tabulate} `tests/TabulateRungA.fss`.
   8. [pointer] Detail in `rung-tabulate/REPORT.md`, section 2.
 - Overlaps:
   - 1: F-49 ("The one library has no such pair: `fill` takes a value and `tabulate` a function (F-158)") [tabulate]; the skill's `library.md:27`.
   - 4: F-264 ("`Vector` and `Matrix` redeclare those two at their own type (F-158)").
-  - 5: F-81, F-82 (Meet Rule pairs in the library each with a meet declaration), F-80, F-142 [Meet Rule]; none for row 467.
-- Checks: test found; row 467 FIXED, consistent (scout 4). No stale finding.
+  - 5: F-81, F-82 (Meet Rule pairs in the library each with a meet declaration), F-80, F-142 [Meet Rule]; none for R-467.
+- Checks: test found; R-467 FIXED, consistent (scout 4). No stale finding.
 - Shape: one subject (the library: fill and tabulate), with one checker claim (5).
 - Title: states the two methods and where they are defined; the body serves it.
 
@@ -168,19 +168,19 @@ Each claim reads: number, [kind], {subject}, sentence.
   2. [property] {the library: array factories} Each branch builds the array at its type and returns it through `cast`, in `additiveIdentity`'s shape.
   3. [property] {the library: array factories} `Array1` and `Array2` are invariant, so a branch matches only its own number type exactly.
   4. [property] {the library: array element bound} `Number` and `AnyIntegral` get a plain array, since `Vector[\Number,n\]` is not well-formed (F-151).
-  5. [defect] {the specification: array expressions} The specification's "Array Expressions" makes an array of `Number` elements a vector (row 729, contested).
+  5. [defect] {the specification: array expressions} The specification's "Array Expressions" makes an array of `Number` elements a vector (R-729, contested).
   6. [property] {walk: generic instantiation} Under walk a type parameter inferred from a `ZZ32`, `ZZ64` or `RR64` value is that type, so it gets a vector.
-  7. [history] {the library: array factories} The witness is of the result type because a witness of the element type failed while walk's `ZZ32` values were of a native object `Int`, now gone (row 722).
+  7. [history] {the library: array factories} The witness is of the result type because a witness of the element type failed while walk's `ZZ32` values were of a native object `Int`, now gone (R-722).
   8. [tests] {the library: array factories} `ArrayInferredElementVectorWalk`, `ArrayFactoryNumberTypes`, `ArrayFactoryAbstractNumber`.
   9. [property] {the checker: distance stage} The distance stage measures the checker's acceptance; it reports and does not turn the gate red.
   10. [pointer] Detail in `rung-library-factories/REPORT.md`.
 - Overlaps:
   - 1, 2: F-151 ("`array1` and `array2` have no branch for `Number`"), F-159 ("take a witness of their result type"), F-57, F-59 [array1, witness]; the skill's `revival-changes.md:99`.
   - 4: F-151 claim 7 [Vector[\Number].
-  - 5: none found [row 729].
+  - 5: none found [R-729].
   - 6: F-74, F-344 (walk infers at the value object).
-  - 7: F-361, F-379 (`Int` removed) [Int`]; none for row 722.
-- Checks: tests found; row 729 CONTESTED, agrees with "contested"; row 722 FIXED, consistent (scout 4). No stale finding.
+  - 7: F-361, F-379 (`Int` removed) [Int`]; none for R-722.
+- Checks: tests found; R-729 CONTESTED, agrees with "contested"; R-722 FIXED, consistent (scout 4). No stale finding.
 - Shape: one subject (the library: array factories), with the bound (4) and a walk claim (6).
 - Title: states the factories' rule; the body serves it.
 
@@ -213,14 +213,14 @@ Each claim reads: number, [kind], {subject}, sentence.
 - Claims:
   1. [property] {walk: array slices} `Array2.subarray` and `Array3.subarray` hand their 0-based views the offset less the base, and `Array3`'s `[:]` passes its base, as `Array1`'s do.
   2. [detail] {walk: array slices} `FortressLibrary.fss:2999`, `:3401`, `:3380`, `:2711`, `:3083`.
-  3. [defect] {walk: array slices} `SubArray2`'s `subarray` subtracts the output base, so a slice of a shifted `Array2` reads the wrong elements (row 808).
-  4. [defect] {walk: array slices} A shift of a slice, column, row or shifted `Array2` ends in `ArrayIndexOutOfBoundsException` (row 808).
+  3. [defect] {walk: array slices} `SubArray2`'s `subarray` subtracts the output base, so a slice of a shifted `Array2` reads the wrong elements (R-808).
+  4. [defect] {walk: array slices} A shift of a slice, column, row or shifted `Array2` ends in `ArrayIndexOutOfBoundsException` (R-808).
   5. [tests] {walk: array slices} `Array2SliceAtNonzeroBase`, `Array3SliceAtNonzeroBase`, `XXXArray2ShiftedSlice`.
   6. [pointer] Detail in `rung-slices-list-equality/REPORT.md`.
 - Overlaps:
   - 1: F-35, F-68 (`subarray`'s size parameters, another subject) [subarray].
-  - 3, 4: none found [row 808, SubArray2].
-- Checks: all line cites hold; tests found; row 808 NEGATIVE-VERIFIED, agrees (scout 4). No stale finding.
+  - 3, 4: none found [R-808, SubArray2].
+- Checks: all line cites hold; tests found; R-808 NEGATIVE-VERIFIED, agrees (scout 4). No stale finding.
 - Shape: one subject (walk: array slices).
 - Title: states the rule and its exception; the body serves it.
 
@@ -260,16 +260,16 @@ Each claim reads: number, [kind], {subject}, sentence.
 - Claims:
   1. [history] {the library: number types as objects} In a scratch tree on `832f7d0d91`, the merge of five number traits with their objects kept the checker count and distance at 0 and microGPT's quick checks passing.
   2. [detail] {the library: number types as objects} The merge touched 12 files, the library and 78 lines of walk's Java, no checker or code generator file and no model line.
-  3. [history] {walk: overload check at load} Of 830 `testSystem` tests 829 passed, and `XXXGenericBesidePlainReturnParam` passed for a wrong reason (rows 550, 998).
-  4. [history] {walk: overload check at load} Two other gaps were widened: rows 997 and 542.
-  5. [history] {walk: typecase} On that code a `typecase` arm naming a removed object matched every value (row 959).
-  6. [property] {the library: number types as objects} On `main` the five are value objects (F-379), rows 998, 997, 542, 550 and 959 are fixed, and an arm at a removed name is refused (F-382).
+  3. [history] {walk: overload check at load} Of 830 `testSystem` tests 829 passed, and `XXXGenericBesidePlainReturnParam` passed for a wrong reason (R-550, R-998).
+  4. [history] {walk: overload check at load} Two other gaps were widened: R-997 and R-542.
+  5. [history] {walk: typecase} On that code a `typecase` arm naming a removed object matched every value (R-959).
+  6. [property] {the library: number types as objects} On `main` the five are value objects (F-379), R-998, R-997, R-542, R-550 and R-959 are fixed, and an arm at a removed name is refused (F-382).
   7. [history] {the library: number types as objects} Measured once; no test holds it; the compiled tests and `testFast` were not run.
   8. [pointer] Detail in `plan-31/probes/number-object-merge.md`.
 - Overlaps:
   - 1, 6: F-379 (the landed state), F-75 and F-375 ("With the five number types merged with their objects (P-178, F-379)") [merge, five number].
-  - 3, 4: F-375 (rows 998, 997, 550), F-75 (row 542) [row 998 ...].
-  - 5: F-379 ("'Int is undefined.' (row 959, fixed; F-382)"), F-382 [row 959].
+  - 3, 4: F-375 (R-998, R-997, R-550), F-75 (R-542) [R-998 ...].
+  - 5: F-379 ("'Int is undefined.' (R-959, fixed; F-382)"), F-382 [R-959].
 - Checks: the test `XXXGenericBesidePlainReturnParam` is not found; it is now `tests/GenericBesidePlainReturnParam.fss`: cites a thing that is gone or moved (stale, F-361). Rows all FIXED, agree with "fixed since" (scout 4).
 - Shape: mostly history or plan.
 - Title: states a probe's result and that its gaps are fixed; the body serves it; the present state (6) is F-379's.
@@ -282,17 +282,17 @@ Each claim reads: number, [kind], {subject}, sentence.
   3. [detail] {walk: array literals} `LazilyEvaluatedCell.getValueNull`, `BuildEnvironments.forVarDecl4`, `LHSEvaluator.topLevelArray`, `libraryArray`.
   4. [property] {walk: array literals} So a model table can be a top-level literal with a declared type, as `shp: ZZ32[9] = [...]`.
   5. [defect] {the code generator: unsupported constructs} The code generator compiles no array literal, so such a line does not compile.
-  6. [defect] {walk: array literals} The declared size is checked only at top level; a block binds a literal of another size (row 1022).
+  6. [defect] {walk: array literals} The declared size is checked only at top level; a block binds a literal of another size (R-1022).
   7. [property] {walk: array literals} A field declaration of an object takes the same code.
-  8. [defect] {walk: array literals} An untyped top-level literal stays a paste (row 49).
-  9. [defect] {walk: array literals} A `var` bound in a block to a literal is immutable (row 1024), and a literal assigned to a variable is not built (row 1025).
+  8. [defect] {walk: array literals} An untyped top-level literal stays a paste (R-49).
+  9. [defect] {walk: array literals} A `var` bound in a block to a literal is immutable (R-1024), and a literal assigned to a variable is not built (R-1025).
   10. [tests] {walk: array literals} Four tests, `ObjectFieldArrayLiteral` to `TopLevelArrayLiteralElement`.
   11. [pointer] Detail in `rung-toplevel-array-literal/REPORT.md`.
 - Overlaps:
   - 1, 2: F-398 ("An array literal inside a right side that is not a tuple expression") [array literal].
   - 5: F-181 (the skill's list of what the code generator has no case for); the skill's `compiler.md:42`.
-  - 6, 8, 9: none in FACTS [row 1022, row 49), row 1024]; the skill's `interpreter.md:34-35` holds rows 1024 and 1025 (scout 5).
-- Checks: tests and code found; rows 49, 1022, 1024, 1025 NEGATIVE-VERIFIED, agree (scout 4). No stale finding.
+  - 6, 8, 9: none in FACTS [R-1022, R-49), R-1024]; the skill's `interpreter.md:34-35` holds R-1024 and R-1025 (scout 5).
+- Checks: tests and code found; R-49, R-1022, R-1024, R-1025 NEGATIVE-VERIFIED, agree (scout 4). No stale finding.
 - Shape: one subject (walk: array literals), with four defects.
 - Title: states the build; the body serves it.
 
@@ -302,11 +302,11 @@ Each claim reads: number, [kind], {subject}, sentence.
   1. [property] {the library: number types as objects} The one library declares `ZZ32`, `ZZ64`, `ZZ`, `NN64` and `RR64` each as one value object.
   2. [property] {walk: native number values} Walk builds their native values from the glue classes of the same names, found by a table.
   3. [detail] {the library: number types as objects} `FortressLibrary.fss:384`, `:846`, `:951`, `:1063`, `:1170`; `BuildEnvironments.java:459-470`.
-  4. [property] {the library: number types as objects} No `Int`, `Long`, `Float`, `BigNum` or `UnsignedLong` is declared or used, and a `typecase` arm at one is refused on both paths (row 959, F-382).
+  4. [property] {the library: number types as objects} No `Int`, `Long`, `Float`, `BigNum` or `UnsignedLong` is declared or used, and a `typecase` arm at one is refused on both paths (R-959, F-382).
   5. [property] {the library: number types as objects} So `asif` at one of the five is the identity.
   6. [property] {walk: overload check at load} `object Mine extends ZZ32` is refused at load, 'Attempt to extend object type ZZ32'.
-  7. [property] {walk: overload check at load} Walk's load check reads pairs over the five as over objects, so a valid generic-beside-plain pair at `ZZ64` loads (row 550).
-  8. [defect] {walk: overload check at load} Two kinds of invalid pair load too: a plain declaration with no written return type beside a generic one (row 1044), and two plain lists against the Subtype Rule (row 697).
+  7. [property] {walk: overload check at load} Walk's load check reads pairs over the five as over objects, so a valid generic-beside-plain pair at `ZZ64` loads (R-550).
+  8. [defect] {walk: overload check at load} Two kinds of invalid pair load too: a plain declaration with no written return type beside a generic one (R-1044), and two plain lists against the Subtype Rule (R-697).
   9. [property] {the library: number types as objects} With `NN32` and `RR32`, seven of the eight number types are objects, `QQ` the trait; the prelude declares the same seven (F-388).
   10. [pointer] It builds P-178's one-library half.
   11. [tests] {the library: number types as objects} `NumberTypesAreObjectsWalk`, `NumberTypeExtendRefusedWalk`.
@@ -315,9 +315,9 @@ Each claim reads: number, [kind], {subject}, sentence.
   - 1, 9: F-388 (the prelude's seven value objects), F-396 (claim 5), F-74, F-344 [value object]; the skill's `revival-changes.md:89`.
   - 4: F-382 (title), F-361 claim 6 [F-382, Int`].
   - 5: F-325 (assumptions), none else [asif].
-  - 7, 8: F-375 (rows 550, 1044, 697) [row 1044, row 697].
+  - 7, 8: F-375 (R-550, R-1044, R-697) [R-1044, R-697].
   - 6: none found [Attempt to extend].
-- Checks: all lines, tests and table found; rows 959, 550 FIXED and 1044, 697 NEGATIVE-VERIFIED, agree (scout 4). No stale finding.
+- Checks: all lines, tests and table found; R-959, R-550 FIXED and 1044, 697 NEGATIVE-VERIFIED, agree (scout 4). No stale finding.
 - Shape: several subjects: the library: number types as objects; walk: native number values; walk: overload check at load.
 - Title: states the declaration and the refused extension; the load-check claims (7-8) serve another question, F-375's.
 
@@ -325,12 +325,12 @@ Each claim reads: number, [kind], {subject}, sentence.
 
 - Claims:
   1. [property] {the repository: two runtimes} Tasks and transactions are implemented twice, in `interpreter/evaluator/` and `runtimeSystem/`, independently.
-  2. [property] {the repository: two runtimes} A fix in one copy does not reach the other: row 302's fix is in the compiled copy only.
+  2. [property] {the repository: two runtimes} A fix in one copy does not reach the other: R-302's fix is in the compiled copy only.
   3. [pointer] Detail in `coordinator/map/modules-and-phases.md`, "B.11".
 - Overlaps:
   - 1: none in FACTS [runtimeSystem names it for other questions]; the skill's `SKILL.md:111` says it word for word (scout 5).
-  - 2: none found [row 302].
-- Checks: directories found; row 302 FIXED, consistent (scout 4). No stale finding.
+  - 2: none found [R-302].
+- Checks: directories found; R-302 FIXED, consistent (scout 4). No stale finding.
 - Shape: one subject (the repository: two runtimes).
 - Title: states the fact; the body serves it.
 
@@ -340,7 +340,7 @@ Each claim reads: number, [kind], {subject}, sentence.
   1. [defect] {walk: import java} `import java` is wired on walk through `ForeignComponentWrapper` and `ClosureMaker`, but four gaps stop it and no test uses it.
   2. [history] {walk: import java} In a probe, six Java patches closed the five gaps of the tree then, and a component with two `import java` declarations printed on walk what the compiled path prints.
   3. [property] {the checker: walk-world type table} Gap 1 is closed: in walk's world `NamingCzar.fortressTypeForForeignJavaType` reads a Java type as the one library's (F-298).
-  4. [defect] {walk: import java} So a component with one such import now stops at gap 3, 'Non-top-level reference to imported …' (row 845).
+  4. [defect] {walk: import java} So a component with one such import now stops at gap 3, 'Non-top-level reference to imported …' (R-845).
   5. [pointer] P-58 chose another way, a `builtinPrimitive` string naming a static helper; its compiled half is built (F-298), and so is walk's (F-299).
   6. [property] {the compiled runtime: helper raises} A helper raises a Fortress exception by naming a class of the compiled prelude, which walk has no class for.
   7. [property] {walk: helper raises} Walk's `builtinPrimitive` loader translates the raise (F-299), but through a written `import java` walk ends with a `FortressImplementationError` unless the probe's gap-5 patch is applied.
@@ -349,12 +349,12 @@ Each claim reads: number, [kind], {subject}, sentence.
   10. [pointer] Walk's loader refuses at load a binding whose declared type no Java type carries (F-299).
   11. [pointer] Detail in `perf-probes/prelude/natives-shape.md`, `natives-binding-probe.md`, `rung-natives-compiled/SKEPTIC.md`.
 - Overlaps:
-  - 1, 4: F-298 ("as walk reads a written `import java` (F-180; row 845)") [row 845]; the skill's `interpreter.md:141`.
+  - 1, 4: F-298 ("as walk reads a written `import java` (F-180; R-845)") [R-845]; the skill's `interpreter.md:141`.
   - 3: F-298, F-309 [import java].
   - 6: F-336 (the raise now names its exception by simple name through `LibraryNames`) [makeFortressException, LibraryNames]; this claim may be stale against F-336, not settled here.
   - 7: F-299 (cited).
   - 8: F-353 (`FZZ32Vector` links against the prelude by name) [FZZ32Vector].
-- Checks: `gap5-helper-raise.patch` is not found, and `nativeHelpers/simpleIntLiteralArith.java` exists only as a build `.class`: cites a thing that is gone or moved (stale, F-180). Row 845 NEGATIVE-VERIFIED, agrees (scout 4).
+- Checks: `gap5-helper-raise.patch` is not found, and `nativeHelpers/simpleIntLiteralArith.java` exists only as a build `.class`: cites a thing that is gone or moved (stale, F-180). R-845 NEGATIVE-VERIFIED, agrees (scout 4).
 - Shape: several subjects: walk: import java; the checker: walk-world type table; the compiled runtime: helper raises; walk: helper raises.
 - Title: states the wiring and the gaps; the body serves it, but claims 6-7 on helper raises and 5 on P-58 answer other questions.
 
@@ -362,28 +362,28 @@ Each claim reads: number, [kind], {subject}, sentence.
 
 - Claims:
   1. [property] {the code generator: where clauses and contracts} The code generator compiles a declaration that carries a `where` clause in its own header, emitting nothing for the clause.
-  2. [defect] {the code generator: where clauses and contracts} It refuses every function or method with a contract (row 701).
+  2. [defect] {the code generator: where clauses and contracts} It refuses every function or method with a contract (R-701).
   3. [property] {the checker: where clauses} The clause's constraints are the checker's.
-  4. [defect] {the checker: contracts} A trait's or object's contract is dropped by the disambiguator (row 781).
-  5. [pointer] F-255 says how each path reads a `where` clause on an `extends` entry (row 774).
+  4. [defect] {the checker: contracts} A trait's or object's contract is dropped by the disambiguator (R-781).
+  5. [pointer] F-255 says how each path reads a `where` clause on an `extends` entry (R-774).
   6. [property] {walk: contracts} Walk checks a function's `requires` clause and raises `CallerViolation`.
   7. [pointer] The skill's `compiler.md` gives the refusals and the constructs with no case.
   8. [defect] {the code generator: unsupported constructs} An array comprehension has no case either.
   9. [property] {the code generator: local functions} A local function compiles as a closure, except in the forms F-320 names.
   10. [property] {the code generator: where clauses and contracts} A trait whose `comprises` lists a type at a `where`-clause size compiles.
-  11. [defect] {the code generator: where clauses and contracts} A call that opens its value to the size fails verification (row 307).
-  12. [property] {the code generator: where clauses and contracts} Where a listed generic type gives a member's body, the member compiles (row 812, fixed; F-384).
-  13. [defect] {the code generator: where clauses and contracts} A function's own clause that introduces a `where`-clause variable compiles, and the call dies with `NoClassDefFoundError` (row 867).
+  11. [defect] {the code generator: where clauses and contracts} A call that opens its value to the size fails verification (R-307).
+  12. [property] {the code generator: where clauses and contracts} Where a listed generic type gives a member's body, the member compiles (R-812, fixed; F-384).
+  13. [defect] {the code generator: where clauses and contracts} A function's own clause that introduces a `where`-clause variable compiles, and the call dies with `NoClassDefFoundError` (R-867).
   14. [tests] {the code generator: where clauses and contracts} Five `WhereBound*`/`ComprisesWhere*` tests and three `XXX` tests or pairs.
   15. [pointer] Detail in `rung-codegen-where/REPORT.md`.
 - Overlaps:
   - 1, 3: F-250, F-256 (the checker reads `where` constraints), F-255, F-392 [where` clause].
-  - 4: F-255 ("drops every trait's and object's `throws` clause and contract ... (row 781)") [contract].
+  - 4: F-255 ("drops every trait's and object's `throws` clause and contract ... (R-781)") [contract].
   - 9: F-320 (cited).
-  - 11: F-129, F-270, F-377 (row 307) [row 307].
-  - 12: F-281 ("row 812, fixed; F-384") [row 812].
-  - 2, 6, 8, 13: none found [row 701, CallerViolation, row 867].
-- Checks: all tests found; rows 701, 781, 774, 307, 867 NEGATIVE-VERIFIED and 812 FIXED, agree (scout 4). No stale finding.
+  - 11: F-129, F-270, F-377 (R-307) [R-307].
+  - 12: F-281 ("R-812, fixed; F-384") [R-812].
+  - 2, 6, 8, 13: none found [R-701, CallerViolation, R-867].
+- Checks: all tests found; R-701, R-781, R-774, R-307, R-867 NEGATIVE-VERIFIED and 812 FIXED, agree (scout 4). No stale finding.
 - Shape: several subjects: the code generator: where clauses and contracts; the checker: contracts; walk: contracts; the code generator: unsupported constructs; the code generator: local functions.
 - Title: states the `where` compile and the contract refusal; the body serves it, with walk's contracts (6), comprehensions (8) and local functions (9) on other questions.
 
@@ -391,14 +391,14 @@ Each claim reads: number, [kind], {subject}, sentence.
 
 - Claims:
   1. [defect] {the checker: unbuilt declarations} Both paths refuse a `type` alias, a `test Id[gens] = Expr` declaration and a `property` declaration, in the index builder both run (`IndexBuilder.scala:187-189`).
-  2. [defect] {the checker: unbuilt declarations} At top level each stops with `** bug! Not yet implemented:` and the kind (rows 18, 121, 122).
+  2. [defect] {the checker: unbuilt declarations} At top level each stops with `** bug! Not yet implemented:` and the kind (R-18, R-121, R-122).
   3. [defect] {the checker: unbuilt declarations} Inside an object a `property` declaration stops with an uncaught `java.lang.Error`, and a `test` declaration does not parse.
   4. [history] {the checker: unbuilt declarations} The rows observe walk; compiled, the type alias was observed to stop alike, the other two by reading.
-  5. [property] {the harness and the gate: test functions} A function with the `test` modifier runs under `fortress test` (row 120).
+  5. [property] {the harness and the gate: test functions} A function with the `test` modifier runs under `fortress test` (R-120).
 - Overlaps:
-  - 1-3: none found [type` alias, property` declaration, IndexBuilder, row 121]; the skill's `SKILL.md:137` lists `property` declarations as not built.
+  - 1-3: none found [type` alias, property` declaration, IndexBuilder, R-121]; the skill's `SKILL.md:137` lists `property` declarations as not built.
   - 5: none found [fortress test].
-- Checks: `IndexBuilder.scala:187-189` found; rows 18, 121, 122 NEGATIVE-VERIFIED and 120 POSITIVE-VERIFIED, agree; the entry cites no report section (scout 1, 4). No stale finding.
+- Checks: `IndexBuilder.scala:187-189` found; R-18, R-121, R-122 NEGATIVE-VERIFIED and 120 POSITIVE-VERIFIED, agree; the entry cites no report section (scout 1, 4). No stale finding.
 - Shape: mostly a defect.
 - Title: states the refusals; the body serves it.
 
@@ -408,14 +408,14 @@ Each claim reads: number, [kind], {subject}, sentence.
   1. [property] {the compiled runtime: prelude vectors} The compiled path's only array-like types are `ZZ32Vector` and `StringVector`, hand-written Java classes declared only in its prelude and absent from the specification.
   2. [property] {the compiled runtime: prelude vectors} Each element access is boxed.
   3. [tests] {the compiled runtime: prelude vectors} No gated test makes or indexes a `ZZ32Vector` at run time; `DefaultRenderRungS` and `Compiled2` use a `StringVector`.
-  4. [defect] {the compiled runtime: prelude vectors} Passed to a generic object's constructor, either type fails at load: its descriptor class is `RTTIv` where stamped code asks for `RTTIc` (row 408 for `ZZ32Vector`).
+  4. [defect] {the compiled runtime: prelude vectors} Passed to a generic object's constructor, either type fails at load: its descriptor class is `RTTIv` where stamped code asks for `RTTIc` (R-408 for `ZZ32Vector`).
   5. [defect] {the compiled runtime: native helpers} A native helper cannot take a Java array, since the wrapper generator skips such methods.
   6. [pointer] Detail in `compiler-probes/vectors/vectors.md`.
 - Overlaps:
   - 1: F-353, F-180, F-321 (`FZZ32Vector`, `FStringVector`) [ZZ32Vector, StringVector]; the skill's `compiler.md:86`.
-  - 4: F-129 ("a `ZZ32Vector` passed to a generic constructor fails at load (row 408)") [row 408].
+  - 4: F-129 ("a `ZZ32Vector` passed to a generic constructor fails at load (R-408)") [R-408].
   - 5: F-106 (the wrapper generator skips constructors and others) [import java].
-- Checks: declarations and tests found; row 408 NEGATIVE-VERIFIED, agrees (scout 4). No stale finding.
+- Checks: declarations and tests found; R-408 NEGATIVE-VERIFIED, agrees (scout 4). No stale finding.
 - Shape: one subject (the compiled runtime: prelude vectors), with a helper claim (5).
 - Title: states the only array-like types; the body serves it. Under the one library (F-396) the claim that these are the compiled path's only array-like types holds only for the prelude; that scope is not stated, and no check marked it.
 
@@ -426,12 +426,12 @@ Each claim reads: number, [kind], {subject}, sentence.
   2. [detail] {the checker: bare generic references} `b: Box[\ZZ32\] = Box` fails as an ill-formed type, and a bare `Empty` as an argument or a field's default as `T is not in the kind env`.
   3. [defect] {walk: bare generic references} Walk fails on both.
   4. [property] {the checker: bare generic references} Writing the static argument avoids both.
-  5. [property] {the library: Maybe} So a bare `Nothing` compiles only against the prelude's own `Nothing` (row 331, P-90).
+  5. [property] {the library: Maybe} So a bare `Nothing` compiles only against the prelude's own `Nothing` (R-331, P-90).
   6. [pointer] Detail in `compiler-probes/maybe-inference/inference.md`.
 - Overlaps:
   - 1-3: none found [Box[\ZZ32\] = Box]; F-21 is the Working Draft's bare `Nothing`, another question.
-  - 5: F-47, F-167 ("`Nothing[\String\]` on the compiled prelude (row 331)") [row 331].
-- Checks: row 331 NEGATIVE-VERIFIED, agrees; the report cites no heading (scout 1, 4). No stale finding.
+  - 5: F-47, F-167 ("`Nothing[\String\]` on the compiled prelude (R-331)") [R-331].
+- Checks: R-331 NEGATIVE-VERIFIED, agrees; the report cites no heading (scout 1, 4). No stale finding.
 - Shape: mostly a defect.
 - Title: states the refusal; the body serves it.
 
@@ -513,9 +513,9 @@ Each claim reads: number, [kind], {subject}, sentence.
 - `fill` and `tabulate` at `Vector` and `Matrix`: F-158 (4) and F-264 (6), with F-49 outside.
 - Number types as objects: F-361 (6) and F-379, with F-375, F-382, F-388, F-75 outside; F-361 is the probe and F-379 the landed state.
 - Walk's overload check at load: F-155, F-379 (6-8), F-159 (6-7), with F-252, F-27, F-257, F-269, F-375 outside; F-155 and F-252 cite each other for the `h` pair.
-- Shape mismatch at dispatch: F-154 (2) and F-20 outside (row 254).
+- Shape mismatch at dispatch: F-154 (2) and F-20 outside (R-254).
 - Helper raises and `import java`: F-180 (6-7) with F-299, F-336 outside.
-- Prelude vectors: F-183 with F-129 (row 408), F-353, F-321 outside.
+- Prelude vectors: F-183 with F-129 (R-408), F-353, F-321 outside.
 - `where` clauses: F-181 with F-250, F-255, F-256, F-281, F-320 outside.
 - Array literals: F-368 (5) and F-181 (8) on constructs the code generator has no case for.
 - Unboxed per-type storage and decision A: F-159 (9) and F-317 (3), with F-18, F-333, F-270 outside.

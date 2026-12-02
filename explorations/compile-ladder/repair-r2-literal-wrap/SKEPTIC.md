@@ -151,7 +151,7 @@ assert what they asserted.
 
 ## 7. The claim that is false as written
 
-`record.md`, in the amendment to ledger row 317, and the handover paragraph both say:
+`record.md`, in the amendment to ledger R-317, and the handover paragraph both say:
 "`p37`, `p37a`, `p39`, `r2a` and `r2e` now give the same answer compiled as under `walk`".
 
 `p37` does not.  Measured on the tree as it is left
@@ -211,13 +211,13 @@ $2^{64}-1$ is inside `NN64`.  So the quiet answer is right.
 
 The diagnosability cost is nonetheless real and is worse than the general case, because the
 value **prints as `-1`**: `FNN64.toString` is signed (`runtimeValues/FNN64.java:20`), which
-is the rung's own proposed row 320.  The next person to meet this gets `-1` where they
-previously got an error naming the true value.  The rung has row 320 for the rendering and
+is the rung's own proposed R-320.  The next person to meet this gets `-1` where they
+previously got an error naming the true value.  The rung has R-320 for the rendering and
 records nothing about the transition; the two belong together.
 
 For completeness, the transitions in the other direction — quiet wrong value to loud
 failure — are three: `asZZ32`, `asZZ64` and `asNN32` now raise `Not in range for ...` where
-they silently truncated (the rung's row 319 covers this for annotated declarations);
+they silently truncated (the rung's R-319 covers this for annotated declarations);
 `asNN32` on a string-carried numeral now raises where it returned the `BOGUS` sentinel's low
 half (`probes/skeptic/s2`); and `p37` (finding 7), which the record misreports.
 
@@ -255,12 +255,12 @@ there, not here.
 
 This is adjacent to the rung, not inside it: the same missing guard is why
 `verifyChoose(-1257966796+j, 2)` passed silently before the rung bound `3037000500` at
-`ZZ64`, and the rung's proposed row 321 describes exactly that call.  Row 321 should carry
+`ZZ64`, and the rung's proposed R-321 describes exactly that call.  R-321 should carry
 the measurement.
 
 ## 10. The record, checked line by line
 
-Every `file:line` in `record.md` that I could check, I checked.  Row 317 exists in
+Every `file:line` in `record.md` that I could check, I checked.  R-317 exists in
 `fortress-gap-ledger.md` and 318 is the last row, so 319/320/321 are the next free
 numbers and nothing is renumbered or moved.  The stale-citation correction is right:
 `CompilerBuiltin.fss:557` is now the comment above `ceilingAverage` and the `ZZ64` coercion
@@ -294,7 +294,7 @@ about to be lost.
    a different route.
 
 2. **Correct the `p37` claim, in all three places, and open the row it hides.**
-   `record.md`'s row-317 amendment and its handover paragraph both assert that `p37` now
+   `record.md`'s R-317 amendment and its handover paragraph both assert that `p37` now
    answers compiled what it answers under `walk`; it does not — it throws
    `Not in range for ZZ64: 18446744073709551615` where `walk` prints three `false` lines
    (`probes/skeptic/p37.compiled.skeptic`, `p37.walk.skeptic`).  `REPORT.md`'s "it does not
@@ -323,11 +323,11 @@ about to be lost.
    `Error: Not in range for NN64: 18446744073709551615` to the value $2^{64}-1$ **printed as
    `-1`** (`probes/skeptic/s3`).  The value is specification-correct; the cost is that the
    error that named the true value is gone while the rendering is wrong.  Record it as a
-   fact, with the probe, and tie it to proposed row 320.
+   fact, with the probe, and tie it to proposed R-320.
 
 ## Recommended, not required
 
-Add the measurement to proposed row 321: `CHOOSE` at a negative first argument diverges
+Add the measurement to proposed R-321: `CHOOSE` at a negative first argument diverges
 between the paths (`walk` 1, compiled 0, `probes/skeptic/s8`), and the same missing guard in
 `interpreter/glue/prim/Int.java:287-290` makes the interpreter answer `1` for every
 $k > m \ge 0$ against the specification's own property at

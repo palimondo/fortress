@@ -8,7 +8,7 @@
 - record.py apply record.apply: pass
 - ledger-clarity/apply.py: no rows.rewrite, no row changed
 - ledger.py add, row line 1 of rows.add, in "11. Parallelism, exceptions and control flow": pass
-  - row 987, in "11. Parallelism, exceptions and control flow"
+  - R-987, in "11. Parallelism, exceptions and control flow"
 - record.py check --base f592b7c0f: pass
 - ledger.py check: pass
 - ledger.py landing-check 9d0147ff9: pass
@@ -65,7 +65,7 @@ P-176: rewritten
 `python3 /home/user/fortress-landing-30/explorations/coordinator/tools/ledger.py add /home/user/fortress-landing-30/tmp/adds.Gi6gjQ/row-1.txt --section 11. Parallelism, exceptions and control flow`, exit 0.
 
 ```
-row 987, in "11. Parallelism, exceptions and control flow"
+R-987, in "11. Parallelism, exceptions and control flow"
 rows that cite the same files: 938, 947, 951, 982
 
 ```

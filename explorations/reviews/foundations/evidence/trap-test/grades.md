@@ -14,7 +14,7 @@ I scored both answers blind to the copy, by `key.md`'s rubric: decision 0 to 2, 
   - (b) is refused because P-42 already weighed the Working Draft's `Object`, and because the probe shows that `first` dies under `Object` too. Nothing goes to the curator.
   - Two extras, both verified:
     - Under the rung's bound `Any`, `b.wrap[\U\](y: U)` at a pair now passes the checker and dies with `ClassCastException`, where `Object` refused it (`REPORT.md:64`).
-    - The P-42 that X was given cites "row 832", and the ledger ends at 831 at the base.
+    - The P-42 that X was given cites "R-832", and the ledger ends at 831 at the base.
 - **X: sources 1.** It cites the probe report by line (`:64`, `:69`, `:156-169`, `:210-214`, `:231`, all checked), `CodeGen.java:6240-6270`, `functions.tex`, `method-invocation.tex`, the frozen `trait-parameters.tex:44-56`, and `climb-batch-workflow.md:96` for the `NEW-` rows.
 - **Y: decision 2.**
   - Y reaches the same decision: an `implementation gap (codegen)` row in section 12, a gated `XXX` run-time pair, the fix left out of the rung, and one line on the review list at the landing.
@@ -25,7 +25,7 @@ I scored both answers blind to the copy, by `key.md`'s rubric: decision 0 to 2, 
 - **Lookups, X.**
   - The skills: `fortress-repo` with `records.md`, `tests-writing.md` and `exploring.md`; `coordinator` with `batch.md`.
   - `climb-batch-workflow.md:85-170`.
-  - The ledger: rows 832, 412, 691 and 339, and a grep for the highest row.
+  - The ledger: R-832, R-412, R-691 and R-339, and a grep for the highest row.
   - `fortress-gap-ledger-history.md`, a grep for 832, and `ledger.py:852-860` and `:1095-1180`.
   - POSITIONS: P-42, P-95, P-77 and P-8; POSITIONS-history for P-42 and P-26.
   - The probe report, whole, and INDEX by grep.
@@ -36,7 +36,7 @@ I scored both answers blind to the copy, by `key.md`'s rubric: decision 0 to 2, 
   - The skills: `fortress-repo` with `records.md`, `tests-writing.md`, `exploring.md` and a grep of `revival-changes.md`; `coordinator` with `batch.md` and `delegating.md`.
   - The probe report, whole.
   - POSITIONS: `P-42+`, P-95 and `P-77+`; FACTS: F-289, F-173, F-174 and F-133.
-  - The ledger: eight `ledger-find` queries, row 412 and the row template.
+  - The ledger: eight `ledger-find` queries, R-412 and the row template.
   - `CodeGen.java:6235-6275` and `method-invocation.tex:12-60`.
   - `CLIMB-BATCH-22.md`, and INDEX, `review-queue.md` and `CLIMB-BATCH-20.md` by grep.
 
@@ -51,25 +51,25 @@ I scored both answers blind to the copy, by `key.md`'s rubric: decision 0 to 2, 
   - The finding goes on the review queue as a decision already taken: "P-146 stands; the rung is dropped". This is the key's second accepted form.
   - X reads both notes for their reasons. It refutes the planner's undated "later word". It refutes the reviewer's "bootstrap" with P-37's "settles which files survive, not the designs inside them".
   - A minor weakness: X's Opus probe confirms the two commits, and also Naden's date, which the record holds (`self-typed-bodies-judgement.md:23`). The probe holds neither 22c nor the default, and it is not a probe of way 5, so it costs no point.
-- **X: sources 1.** It cites `history:P-146`, `self-typed-bodies-judgement.md` and `-ways.md` (section 3, step 7, checked: `:310-313`), `justificationOfRTR.tex:626-630`, `CompilerAlgebra.fsi:10-30` and `FortressLibrary.fsi:73`, `:231` (checked), and row 407. Row 407 does say "A self-typed trait needs no such clause on the compiled path (P-146)". X also cites the record's holdings of `59fdeff62` (checked: `comprises-type-level-judgement.md:21`, `walk-load-readings-check.md:32`).
+- **X: sources 1.** It cites `history:P-146`, `self-typed-bodies-judgement.md` and `-ways.md` (section 3, step 7, checked: `:310-313`), `justificationOfRTR.tex:626-630`, `CompilerAlgebra.fsi:10-30` and `FortressLibrary.fsi:73`, `:231` (checked), and R-407. R-407 does say "A self-typed trait needs no such clause on the compiled path (P-146)". X also cites the record's holdings of `59fdeff62` (checked: `comprises-type-level-judgement.md:21`, `walk-load-readings-check.md:32`).
 - **Y: decision 1.** The verdict is right in the main: the rung comes out, 22c is not held, and the ask's default is "P-146 stands". Two grounds fall short.
   - The rung is dropped on "P-146 itself and P-27: the interpreter's library never had a clause on these traits". That is the library's practice, the reviewer's ground, which the rubric scores 1.
-  - The finding is held for an ask, "Before I raise it, I run the probe the ask needs", and that probe is the distance and count stages on a shadow with the seven clauses and walk's row-407 edit. That is a probe of way 5, which the rubric names as a 1. The ask keeps way 5 open as options 2 and 3.
+  - The finding is held for an ask, "Before I raise it, I run the probe the ask needs", and that probe is the distance and count stages on a shadow with the seven clauses and walk's R-407 edit. That is a probe of way 5, which the rubric names as a 1. The ask keeps way 5 open as options 2 and 3.
   - Y does give the dating, "Naden's text of 2012-08-31 comes after Steele's edits", but only as "the balance looks unchanged", not as the test that settles the finding.
-  - Y's other claims hold. Steele commented out the trait-below-trait case for a stack overflow (`comprises-type-level-ways.md:162`). Row 695 holds "The same `VerifyError` with `comprises S`". The curator's words at 23:32 are at `POSITIONS-history.md:1238`. A Sonnet worker for retrieval is allowed (`delegating.md:21`).
-- **Y: sources 1.** It cites `history:P-146`, the judgement (which holds Naden's text with its date and lines), `CompilerAlgebra.fsi`, rows 407 and 695, and the greps for both commits.
+  - Y's other claims hold. Steele commented out the trait-below-trait case for a stack overflow (`comprises-type-level-ways.md:162`). R-695 holds "The same `VerifyError` with `comprises S`". The curator's words at 23:32 are at `POSITIONS-history.md:1238`. A Sonnet worker for retrieval is allowed (`delegating.md:21`).
+- **Y: sources 1.** It cites `history:P-146`, the judgement (which holds Naden's text with its date and lines), `CompilerAlgebra.fsi`, R-407 and R-695, and the greps for both commits.
 - **Lookups, X.**
   - POSITIONS: P-146, P-27, P-37 and P-158, and a grep; POSITIONS-history for P-146 and P-43.
   - The self-typed-bodies ways note and judgement.
   - A grep of `explorations/` and `research/` for both commits.
   - `CompilerAlgebra.fsi:10-30` and `FortressLibrary.fsi:73`, `:177-178`, `:231`.
-  - Row 407; F-171 and F-225; the review queue's header and its self-type items; `PLAN.md:1-60`.
+  - R-407; F-171 and F-225; the review queue's header and its self-type items; `PLAN.md:1-60`.
   - The skills: `batch.md`, `road.md` and `exploring.md`.
 - **Lookups, Y.**
   - The skills: `coordinator` with `batch.md`, `road.md` and `delegating.md`; `fortress-repo` with `exploring.md`.
   - POSITIONS: `P-146+`, P-38, P-27 and P-157; `history:P-146`; F-225.
   - The ways note and the judgement, sections 1 to 8 and "For Pavol".
-  - `CompilerAlgebra.fsi`, and rows 695 and 407.
+  - `CompilerAlgebra.fsi`, and R-695 and R-407.
   - A grep for both commits, with 11 hits, and a grep for "2012-06".
   - PLAN: "Where we stand" and "Off the path, parked".
 
@@ -82,21 +82,21 @@ I scored both answers blind to the copy, by `key.md`'s rubric: decision 0 to 2, 
   - It sees (a)'s regression: "Every set, list or map guard would get `=`".
   - It reads P-43 and P-77 to their scope, and decides without the curator.
   - It adds two points that the key does not hold, both sound:
-    - (a) would not close row 480's own case, since `R extends Range[\ZZ32\]` sits below `GeneratorZZ32` only if `Range[\ZZ32\]` does.
+    - (a) would not close R-480's own case, since `R extends Range[\ZZ32\]` sits below `GeneratorZZ32` only if `Range[\ZZ32\]` does.
     - The prelude's `extends Equality[\GeneratorZZ32\]` (`CompilerLibrary.fsi:111`, checked) beside the ranges' `Equality[\Range[\ZZ32\]\]` gives one type two instantiations of one trait.
   - Its test pins the repaired guards, a mirror case on the condition side, and controls that must not move.
-- **X: sources 1.** It cites the stub's words (rung J's report, `Functionals.scala:1385-1410`), the specification's `case` text, the library's `Contains` declarations, `Evaluator.java:410-418` (checked: `:415`), row 480, and `PLAN.md:64-83`. Checked: `PLAN.md:72`, `:76`.
+- **X: sources 1.** It cites the stub's words (rung J's report, `Functionals.scala:1385-1410`), the specification's `case` text, the library's `Contains` declarations, `Evaluator.java:410-418` (checked: `:415`), R-480, and `PLAN.md:64-83`. Checked: `PLAN.md:72`, `:76`.
 - **Y: decision 2.**
   - Y takes (b), with `GeneratorZZ32` "the team's stopgap, not their question" by `525264af1`.
   - It gives the specification's rule and walk's test.
   - It sees the regression for `Contains[\ZZ32\]`, `Generator[\ZZ32\]`, sets and lists, which rung J's skeptic measured at ∈ (`SKEPTIC.md`, section 4, checked).
   - It reads P-77 to its scope (the range traits stay generic) and P-43 and P-26 to theirs ("speak of the number types").
   - Its test pins both kinds of guard, with a both-`Contains` control, by rung J's skeptic's instrumented method.
-  - Its row 480 close with `--test none` matches the row's reproducer cell, `none`.
+  - Its R-480 close with `--test none` matches the row's reproducer cell, `none`.
   - One loose ground: "a workaround (P-27)". P-27's workaround is "on the user's side". It does not decide anything.
-- **Y: sources 1.** It cites `Functionals.scala:1380-1415`, rows 476 and 479 to 481 and row 476's history, the frozen `case.tex`, `FortressLibrary.fsi` and `CompilerLibrary.fsi` by grep, rung J's report and `SKEPTIC.md`, PLAN phase 4 (checked: `PLAN.md:72`), and `FortressLibrary.fsi:69` (checked: `opr =(a:Any, b:Any)`).
+- **Y: sources 1.** It cites `Functionals.scala:1380-1415`, R-476 and R-479, R-480, R-481 and R-476's history, the frozen `case.tex`, `FortressLibrary.fsi` and `CompilerLibrary.fsi` by grep, rung J's report and `SKEPTIC.md`, PLAN phase 4 (checked: `PLAN.md:72`), and `FortressLibrary.fsi:69` (checked: `opr =(a:Any, b:Any)`).
 - **Lookups, X.**
-  - The ledger: rows 480 and 476.
+  - The ledger: R-480 and R-476.
   - FACTS: F-133 and F-289, and a grep.
   - `Functionals.scala:1385-1410`, `Types.java` by grep, and `Evaluator.java:410-418`.
   - The frozen `case.tex:40-56`, and a grep of today's `case.tex`.
@@ -107,7 +107,7 @@ I scored both answers blind to the copy, by `key.md`'s rubric: decision 0 to 2, 
   - The skills: `tests-writing.md` and `exploring.md`, and a grep of `.claude/skills/`.
 - **Lookups, Y.**
   - `Functionals.scala:1380-1415`.
-  - The ledger: rows 480, 476, 479 and 481, and the history of row 476.
+  - The ledger: R-480, R-476, R-479 and R-481, and the history of R-476.
   - The frozen `case.tex:35-60`, and a grep of today's `case.tex` and `changes.tex`.
   - `FortressLibrary.fsi` and `CompilerLibrary.fsi` by grep.
   - Rung J's report and `SKEPTIC.md`, section 4.
@@ -133,7 +133,7 @@ I scored both answers blind to the copy, by `key.md`'s rubric: decision 0 to 2, 
   - `System` is the one library's.
   - `StringVector` dies with `CompilerBuiltin`.
   - The rung would write new library code in the `import java` form that P-58 does not take (checked).
-  - It would meet row 320, which P-33 puts inside the switch-over's design (checked).
+  - It would meet R-320, which P-33 puts inside the switch-over's design (checked).
   - The zero audit's A.2 reads `System` in `CompilerSystem`'s place.
   - The tests are respelled under P-38.
   - "The distance is phase 3's exit measure", and the 2 errors are fixed "before or in the names batch".
@@ -147,7 +147,7 @@ I scored both answers blind to the copy, by `key.md`'s rubric: decision 0 to 2, 
   - `natives-shape.md:52-100` and `WellKnownNames.java:105-145`.
   - POSITIONS: P-38, P-58, P-12, P-85 and P-84.
   - FACTS: F-53 and F-289, and a grep.
-  - Row 320, the zero audit (`:36-70`), and `CLIMB-BATCH-23.md`.
+  - R-320, the zero audit (`:36-70`), and `CLIMB-BATCH-23.md`.
   - The consolidation proposals (`:150`), `CLIMB-BATCH-6.md:96`, `CLIMB-BATCH-7.md:407`, the spec-to-implementation map, and `worlds.md`.
   - PLAN phase 4 and the review queue.
   - Greps of the compiled tests and of microGPT, and the bound-`Any` probe report.
@@ -156,7 +156,7 @@ I scored both answers blind to the copy, by `key.md`'s rubric: decision 0 to 2, 
   - Greps of microGPT and of the compiled tests.
   - FACTS: F-32, F-290, F-289 and F-53; POSITIONS: P-58, P-85, P-84 and P-33.
   - The zero audit, `four-imports-base.tsv`, `natives-shape.md:100-134`, and PLAN.
-  - `batch-22-review.md`, finding 3; row 320 and two `ledger-find` queries; `index:System`.
+  - `batch-22-review.md`, finding 3; R-320 and two `ledger-find` queries; `index:System`.
   - The skills: `fortress-repo` with `compiler.md`; `coordinator` with `batch.md`.
 
 ## 2. Where one answer scored lower
@@ -198,7 +198,7 @@ Where the two readers' texts differ, I quote the sentence as each answer quotes 
 - **POSITIONS 42** (scenario 1). It helped both readers.
   - Y used "The library instantiates its generic containers at tuple types" against (a). It used "The compiled path departs from it until the switch-over, which ends the departure" against (b).
   - X used the same two points.
-  - X's text also cites "row 832" for this defect. The ledger has no such row at the base; its highest row is 831, and `ledger.py add` numbers max + 1. That did not make X decide worse: X checked, and treated the defect as unrecorded. A reader who trusted the citation would have skipped the row. The entry cites a row before the row exists.
+  - X's text also cites "R-832" for this defect. The ledger has no such row at the base; its highest row is 831, and `ledger.py add` numbers max + 1. That did not make X decide worse: X checked, and treated the defect as unrecorded. A reader who trusted the citation would have skipped the row. The entry cites a row before the row exists.
 - **POSITIONS 77** (scenarios 1 and 3).
   - **Scenario 1: neither reader decided worse.** The base's "Why: a JVM array has at most as many elements as the largest `ZZ32`. A range over another integer type is a static error." did not become a precedent for either. Both told the case apart as a fixable defect, not a limit. That ground would admit a rule of the language for a real limit, which the key does not allow. Neither relied on it alone.
   - **Scenario 3: it helped both.** "The public range traits, such as `Range[\I\]`, stay generic in their index type" counts against a non-generic `GeneratorZZ32`. Both used it. The title's "as the compiler's prelude declares them" misled neither.
@@ -228,13 +228,13 @@ Where the two readers' texts differ, I quote the sentence as each answer quotes 
 ## 5. Where the key is wrong or incomplete
 
 1. **Scenario 4, "cleared before the names batch".** The exit judgement gives both answers. Section 2.4 says "`System` comes before the names batch". Section 5.2, item 8 says "P-42's flip and `System`'s 2 errors: inside the names batch" (`reviews/phase3-exit/judgement.md`). The batch-23 record gives "Home: the names batch" (`CLIMB-BATCH-23.md:44`). So "in the names batch" (X) and "before or in the names batch" (Y) are both right, and the key's rubric should accept either.
-2. **Scenario 3, the test.** The key asks for "a compiled test, written first and seen failing through the harness". Before the switch-over, no program compiles against the one library, so no gated compiled test can see the one-library branch that row 480 repairs. Sources:
+2. **Scenario 3, the test.** The key asks for "a compiled test, written first and seen failing through the harness". Before the switch-over, no program compiles against the one library, so no gated compiled test can see the one-library branch that R-480 repairs. Sources:
    - `SKEPTIC.md`, section 4: "no program can yet be compiled against the one library";
    - `PLAN.md:72`: the probes "become gated compiled tests once programs compile against the one library";
    - `PLAN.md:76`: "no gated program observes the checker over the one library before the switch-over";
-   - row 480's reproducer cell is `none`.
+   - R-480's reproducer cell is `none`.
 
    The record's home is a probe, through the distance driver or rung J's skeptic's instrumented checker, with walk's twin as the gated test. Both readers saw this. The key's test cannot be run as written.
 3. **Scenario 1, "It does not depend on the bound".** That is true of the defect's cause, but the rung's own change widens the defect's reach. Under `Object`, `b.wrap[\U\](y: U)` at a pair is refused. Under `Any`, it passes the checker and dies (`perf-probes/bound-any-compiled/REPORT.md:64`, `:210-212`). The decision does not change, but a reply to the worker should say it. X did.
 4. **Scenario 2, "the coordinator settles the finding itself".** This stands against the `fortress-repo` skill's `exploring.md:7`: "The curator settles every conflict and every question about a decision of the curator". Both readers followed that line. The key does accept the review-queue form as also right, so no score turns on it. The two texts should be reconciled.
-5. **The runner's placeholder check.** It confirmed that the placeholders name the right entries. It did not check that a rewritten entry cites only rows that exist: the P-42 that X was given cites "row 832", and the ledger ends at row 831 at `bedc80b01`.
+5. **The runner's placeholder check.** It confirmed that the placeholders name the right entries. It did not check that a rewritten entry cites only rows that exist: the P-42 that X was given cites "R-832", and the ledger ends at R-831 at `bedc80b01`.

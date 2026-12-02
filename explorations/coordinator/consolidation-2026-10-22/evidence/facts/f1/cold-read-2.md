@@ -52,7 +52,7 @@ Of the boxing and cell costs, the boxing report counts four allocations per iter
 
 **Conditions:** This holds on the compiled path only, and only at run time. These classes are never on disk (`SKILL.md`, "The compiled run time").
 
-**Consequence:** When debugging a compiled generic or sized declaration, look for the instantiated class by its name with the size in `⟦ ⟧`. Do not look for it in the jar. A failure while such a class loads can be a defect of the class loader, which the revival changed (`compiler.md`: read ledger rows 408, 417 and 559 first). A fix to this mechanism does not affect walk.
+**Consequence:** When debugging a compiled generic or sized declaration, look for the instantiated class by its name with the size in `⟦ ⟧`. Do not look for it in the jar. A failure while such a class loads can be a defect of the class loader, which the revival changed (`compiler.md`: read ledger R-408, R-417 and R-559 first). A fix to this mechanism does not affect walk.
 
 **Evidence:** `perf-probes/nat/java.md`, section 1, the probe component `pNatMeth`, and F-129 for the descriptor. The skill's "The compiled run time" describes the mechanism. The entry names no test.
 
@@ -92,18 +92,18 @@ Of the boxing and cell costs, the boxing report counts four allocations per iter
 
 **Established:** A size, meaning a static parameter of kind `nat` or `int`, exists as a value at run time. It is used to check that shapes match, and no optimization uses it (F-40, "what a size costs at run time").
 - On the compiled path, the checker checks sizes (F-67), and a sized program loads and runs (F-129).
-- Under walk, `Vector` and `Matrix` get their sizes from the array actually passed at run time. For example, `f[\nat s\](v: Vector[\RR64,s\])` called with `array[\RR64\](3)` gets `s = 3`. Overloads on `Vector` versus `Matrix` are chosen by the array's rank (row 214).
-- The array-type syntax `T[n]` with a `nat` parameter `n` does not match such a run-time array; it fails with "Cannot unify … with ArrayType". With a literal size, as in `T[3]`, it matches (row 23).
-- Walk matches sizes during dispatch. A mismatch is a `ProgramError`, "Failed to find any matching overload", which no Fortress `catch` can handle, so the run ends (row 254). The example is `DOT`, the library's inner product, applied to two 2×3 matrices, whose inner sizes (3 and 2) differ.
+- Under walk, `Vector` and `Matrix` get their sizes from the array actually passed at run time. For example, `f[\nat s\](v: Vector[\RR64,s\])` called with `array[\RR64\](3)` gets `s = 3`. Overloads on `Vector` versus `Matrix` are chosen by the array's rank (R-214).
+- The array-type syntax `T[n]` with a `nat` parameter `n` does not match such a run-time array; it fails with "Cannot unify … with ArrayType". With a literal size, as in `T[3]`, it matches (R-23).
+- Walk matches sizes during dispatch. A mismatch is a `ProgramError`, "Failed to find any matching overload", which no Fortress `catch` can handle, so the run ends (R-254). The example is `DOT`, the library's inner product, applied to two 2×3 matrices, whose inner sizes (3 and 2) differ.
 
 **Conditions:** The run-time value and the shape check hold on both paths. The details about `Vector`, `Matrix`, `T[n]` and the uncatchable mismatch are stated for walk. `compiler.md` says the compiled prelude has no array types, so these do not yet arise compiled. "No optimization uses them" is a statement about today's code.
 
 **Consequence:** Do not expect sizes to make code faster. Under walk, write a sized parameter as `Vector[\RR64,s\]` (or `Matrix`), not as `RR64[s]` with a `nat s`. A shape mismatch under walk ends the run and cannot be caught. A test of one must expect the run to fail, not catch the error.
 
-**Evidence:** Rows 214, 23 and 254, which I read as gap-ledger rows, and entries F-40, F-67 and F-129. The source given is `Specification/basic/trait-parameters.tex:97`. The entry does not say which claim that line supports, probably the definition of sizes as static parameters. No test is named in the entry.
+**Evidence:** R-214, R-23 and R-254, which I read as gap-ledger rows, and entries F-40, F-67 and F-129. The source given is `Specification/basic/trait-parameters.tex:97`. The entry does not say which claim that line supports, probably the definition of sizes as static parameters. No test is named in the entry.
 
 **Could not resolve:**
-- "row 214", "row 23", "row 254": unclear wording. The table is not named. Using `records.md`, I read them as gap-ledger rows.
+- "R-214", "R-23", "R-254": unclear wording. The table is not named. Using `records.md`, I read them as gap-ledger rows.
 - "they check shapes": unclear wording, minor. The phrase does not say who does the checking or when. The rest of the entry answers it: the compiled checker statically, and walk at dispatch.
 - "The array-type syntax `T[n]` ... does not unify": unclear which path. It sits in the walk sentences, and "Cannot unify" reads like walk's inference at dispatch, but the entry does not say.
 - "Source: `Specification/basic/trait-parameters.tex:97`": unclear which claim it supports.
@@ -114,21 +114,21 @@ Of the boxing and cell costs, the boxing report counts four allocations per iter
 
 **Established:** The Working Draft (`Specification-1.0-frozen/basic-lib/convenience.tex:40`) declares a single object `Nothing` that stands for every type `T`: `object Nothing extends Maybe[\T\] excludes Just[\T\] where {T extends Object}`. Neither path accepts it.
 - As written, both paths stop with a syntax error at `excludes`, because an object cannot have an `excludes` clause.
-- With the `excludes` clause removed, both paths report `T is undefined` at the `T` in `extends Maybe[\T\]`. A `where` clause on an object does not bind a type variable used in its `extends` clause. Row 17 records the same for a trait.
+- With the `excludes` clause removed, both paths report `T is undefined` at the `T` in `extends Maybe[\T\]`. A `where` clause on an object does not bind a type variable used in its `extends` clause. R-17 records the same for a trait.
 
 The current specification forbids this form anyway, by the rule that no type may extend two instantiations of one generic trait. It marks the bare form "Not allowed", next to the parametric `Nothing[\T\]` that the interpreter's library actually uses (F-167). The curator's position P-90 still treats the bare `Nothing` as future work that waits until such `where` clauses work, and is not to be tried before then. That disagreement with the current specification is review-queue item 224, awaiting the curator.
 
 **Conditions:** This holds on both paths, for the Working Draft's form with or without its `excludes` clause. The disagreement between P-90 and the current specification is open.
 
-**Consequence:** Do not implement or use the bare `Nothing`. Use the parametric `Nothing[\T\]`, as the library does. Do not try the bare form yourself, since P-90 defers it. Do not settle the P-90 conflict either; that is for the curator, through item 224. The `T is undefined` error is not a defect in the `Nothing` code. It follows from how `where` binds on an object or trait (row 17).
+**Consequence:** Do not implement or use the bare `Nothing`. Use the parametric `Nothing[\T\]`, as the library does. Do not try the bare form yourself, since P-90 defers it. Do not settle the P-90 conflict either; that is for the curator, through item 224. The `T is undefined` error is not a defect in the `Nothing` code. It follows from how `where` binds on an object or trait (R-17).
 
-**Evidence:** Measured: `reviews/spec-refused-examples.md`, E4. Detail: `compile-ladder/rung-maybe/REPORT.md`, section 5. Also cited: row 17, F-167, P-90, review-queue item 224, and the Working Draft line. The entry names no test.
+**Evidence:** Measured: `reviews/spec-refused-examples.md`, E4. Detail: `compile-ladder/rung-maybe/REPORT.md`, section 5. Also cited: R-17, F-167, P-90, review-queue item 224, and the Working Draft line. The entry names no test.
 
 **Could not resolve:**
 - "instantiation exclusion": a language concept, resolved from the skill. `SKILL.md`, "Traits and objects", says "No type may extend two instantiations of one generic trait. This exclusion rule ...". I took the term to mean that rule.
 - "waits for such `where` clauses": unclear wording, minor. I read "such" as "a `where` clause that binds a type variable of the `extends` clause".
 - "not tried before then": the subject is left out. I read it as the revival not attempting it.
-- "row 17": as in F-20, I read it as a gap-ledger row.
+- "R-17": as in F-20, I read it as a gap-ledger row.
 
 ---
 
@@ -146,7 +146,7 @@ The missing piece is in the repository: finding which component exports an api. 
 
 **Consequence:** For now, name every api after the component that implements it (`compiler.md` states the same rule). A "Could not find an implementation for API" error or a `NoClassDefFoundError` in this situation is this known gap, not a new defect. A fix for walk and `fortress link` must be the repository search, because forwarders alone do not help them. When the gap is fixed, the `XXX` test turns red and must be promoted.
 
-**Evidence:** The gated expected failure `compiler_tests/XXXExportVarRungXLinked.test` (row 320). The code sites `Linker.whoIsImplementingMyAPI` and `CodeGen.java`. The specification is `Specification/basic/components/overview.tex`. Detail: `compile-ladder/rung-export-var/REPORT.md`, "The measurement that separates them".
+**Evidence:** The gated expected failure `compiler_tests/XXXExportVarRungXLinked.test` (R-320). The code sites `Linker.whoIsImplementingMyAPI` and `CodeGen.java`. The specification is `Specification/basic/components/overview.tex`. Detail: `compile-ladder/rung-export-var/REPORT.md`, "The measurement that separates them".
 
 **Could not resolve:**
 - `LinkShell`, `alink`, `clink`: I lack these; they are not in the skill. The entry says only that they map an api to a component by hand. It does not say how to call them or whether a worker may use them.

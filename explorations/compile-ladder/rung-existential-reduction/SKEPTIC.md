@@ -98,7 +98,7 @@ The programs are under `tmp/rung-existential-reduction/skeptic/` (scratch).
 | `KFreeX`: `f[\T\](x: T, b: Box[\T\])` beside `f[\U\](x: ZZ32, b: Box[\U\])` | fails the Meet Rule | the same | the same | Invalid overloading of f | the same |
 | `KGenMixed`: `f[\T\](P[\T\], Box[\T\])` beside `f[\U\](Q[\String\], Box[\U\])` | fails the Meet Rule | the same | the same | Invalid overloading of f | the same |
 | `TPlainMixed`, `TSizeMixed`, `TObjTwo`, `KObjSubPlain` (trait parameter types, plain or generic) | fails the Meet Rule | the same | the same | Invalid overloading | the same |
-| `KWhere`: row 740's pair, the first with `where { T extends Object }` | fails the Meet Rule | the same | the same | Invalid overloading of o | accepted; the code generator stops, 'Don't know how to compile this kind of FnDecl' |
+| `KWhere`: R-740's pair, the first with `where { T extends Object }` | fails the Meet Rule | the same | the same | Invalid overloading of o | accepted; the code generator stops, 'Don't know how to compile this kind of FnDecl' |
 | `KSameObjPlain`: `g[\T\](x: Box[\T\], y: ZZ32)` beside `g(x: Box[\ZZ32\], y: Any)`, `Box` an object | `generic` (loads) | the same | the same | Invalid overloading of g | the same |
 | `KBoundObj2`: `h[\T extends R[\ZZ32\]\](x: Box[\T\], y: T)` beside `h[\U\](x: Box[\Ob[\U\]\], y: Ob[\U\])`, `Ob[\U\] extends R[\U\]` | `first` (loads) | the same | the same | Invalid overloading of h | the same |
 | `KObjOne`: `h[\T\](y: BoxR[\T\])` beside `h[\U\](y: R[\L[\U\]\])` | `first` (loads) | the same | the same | Invalid overloading of h | the same |
@@ -107,20 +107,20 @@ The programs are under `tmp/rung-existential-reduction/skeptic/` (scratch).
 | the probe's twelve shapes and the worker's four | as in REPORT section 5 | as in REPORT section 5 | the same as the head | as in REPORT section 5 | as in REPORT section 5 |
 
 - The worker's head column for these two was run on its walk code. I compiled `a93fb3bfd`'s `OverloadedFunction.java` into a scratch class folder and put it first on the class path, then ran `java ... -cp "$Q/classes:$CP" com.sun.fortress.Shell P.fss`. It printed `PASS` and `first`.
-- Row 759's departure: the checker accepts the pair only where T's bound is not written. I corrected Appendix I's sentence (`b9711575b`).
+- R-759's departure: the checker accepts the pair only where T's bound is not written. I corrected Appendix I's sentence (`b9711575b`).
 - Where the paths disagree, the specification answers. The pairs that walk loads above break the Meet Rule, so walk is wrong on them. Walk refuses the pair with the `where` clause, which by the existential reduction is valid, so walk is wrong on it too. Their homes are below.
 
 ## 5. Defects and their homes
 
 | defect | home | where |
 |---|---|---|
-| Row 740, both paths | 1 | the worker's tests |
-| Row 741, `copyOf` | 1 | the worker's test |
-| `tint`, row 786 | 3 | the worker's row |
+| R-740, both paths | 1 | the worker's tests |
+| R-741, `copyOf` | 1 | the worker's test |
+| `tint`, R-786 | 3 | the worker's row |
 | Walk loaded `KObjSub` after the change | 1 | `tests/GenericPairObjectSupertypeOverlapWalk`, with `tests/GenericPairForcedObjectApartWalk` for the fix's other half |
-| Walk refuses a pair with a `where` clause that the checker now accepts (walk reads none, `OverloadedFunction.java:943`) | 2 | `tests/XXXGenericPairWhereExcludesTogetherWalk`, row 787 |
-| Walk loads pairs through an object type over a static parameter read apart by its written types (base and head) | 2 | `tests/XXXGenericObjectInstanceBesidePlainWalk` and `XXXGenericBoundObjectOverlapWalk` (each keyed `fails the Meet Rule`, green while it loads), row 788; `KObjOne` as a note on row 697 |
-| The checker's 'V is not in the kind env' for `KBoundObj` (base and head) | 3 | row 789, reproducer none, its command and output in the notes |
+| Walk refuses a pair with a `where` clause that the checker now accepts (walk reads none, `OverloadedFunction.java:943`) | 2 | `tests/XXXGenericPairWhereExcludesTogetherWalk`, R-787 |
+| Walk loads pairs through an object type over a static parameter read apart by its written types (base and head) | 2 | `tests/XXXGenericObjectInstanceBesidePlainWalk` and `XXXGenericBoundObjectOverlapWalk` (each keyed `fails the Meet Rule`, green while it loads), R-788; `KObjOne` as a note on R-697 |
+| The checker's 'V is not in the kind env' for `KBoundObj` (base and head) | 3 | R-789, reproducer none, its command and output in the notes |
 
 - The three `XXX` tests run on the head and on the base: ` Saw expected failure: loaded and ran, not refused at load` (twice), ` OK Saw expected exception` (the `where` test, refused 'fails the Meet Rule'), and `OK (3 tests)` on each.
 - The first of them, with its `where` clause removed for one run and then restored (`cmp` equal), printed `PASS`, `FAILURES!!!` and `Tests run: 1,  Failures: 1`.
@@ -134,14 +134,14 @@ The programs are under `tmp/rung-existential-reduction/skeptic/` (scratch).
   - `record.md`'s team-source lines check at `a874948ac`: `OverloadingOracle.scala:190-195`, `TypeSchemaAnalyzer.scala:404`, and `OverloadedFunction.java:497-499`, the message at `:527`.
 - **`ownGeneric`'s comment** is the text of `climb-batch-17/JUDGE-review.md`, section 4, word for word. It is true of the code: `GenericFunctionalMethod.Own` extends `FGenericFunction`, not `GenericFunctionalMethod` (`GenericFunctionalMethod.java:151`), and `preferredDeclaration` is at `:2329-2335` at `a93fb3bfd` (now `:2367`).
 - **Specification.**
-  - The passage at `overloading.tex:585-586` says "or their elements at one position", which the brief's words do not. I keep it. A parameter type is the whole parameter, a tuple where there are several, so the brief's words alone would leave out row 740's own pair.
-  - The Effect's new sentence on rows 740 and 741 said both implementations read such pairs. It is false for walk where a declaration has a `where` clause. I added the departure with row 787 and made the `tint` sentence "They also differ" (`5f06c723b`).
+  - The passage at `overloading.tex:585-586` says "or their elements at one position", which the brief's words do not. I keep it. A parameter type is the whole parameter, a tuple where there are several, so the brief's words alone would leave out R-740's own pair.
+  - The Effect's new sentence on R-740 and R-741 said both implementations read such pairs. It is false for walk where a declaration has a `where` clause. I added the departure with R-787 and made the `tint` sentence "They also differ" (`5f06c723b`).
   - The specification builds: `genSource` and `tex` both end `BUILD SUCCESSFUL`, and the strict log grep prints 0.
   - Made false and left to the gather, as the worker lists: `future.tex:280-284`, F-238, F-252, P-45, P-152 and the skill's `revival-changes.md:56`, `:58`, `:61`.
-- **`record.md`** now carries the fix in its FACTS entry and its Revival change, the two new tests, rows 787 to 789 and the note on row 697.
+- **`record.md`** now carries the fix in its FACTS entry and its Revival change, the two new tests, R-787, R-788, R-789 and the note on R-697.
 - **Where I differ from the report.**
   - The report says the whole body of `domainsExcludeTogether` sits inside its `try` "so any exception answers 'not shown'". The method catches `FortressException` and `EmptyLatticeIntervalError`, as `genericMeetCovered` does. Any other exception still reaches the load check.
-  - The report's section 5 says the paths agree on every shape but `tint`. On the worker's head they also disagreed on `KObjSub`, which the fix removes, and they disagree on a pair with a `where` clause (row 787).
+  - The report's section 5 says the paths agree on every shape but `tint`. On the worker's head they also disagreed on `KObjSub`, which the fix removes, and they disagree on a pair with a `where` clause (R-787).
 - **Names.** `domainsExcludeTogether`, `emptyED` and `excludesAtMeet` are each declared once in `ProjectFortress/src/com/sun/fortress/`. Each new test component name is used by one file.
 - **The failure mode.** The change turns a refusal at load, or 'Invalid overloading', into a load. Walk's new reading answers false, the old refusal, on the exceptions it catches. Neither path makes a loud failure quiet.
 
@@ -151,7 +151,7 @@ The programs are under `tmp/rung-existential-reduction/skeptic/` (scratch).
 - No probe shape is given otherwise on either path, before or after my fix.
 - The count runs: the worker's 67.8 s and 75.4 s, mine 70.9 s and 61.3 s. There was no pass; `emptyED` has no profile sample.
 - No suite verdict moved beyond the promotions and the new tests.
-- `tint`: row 786.
+- `tint`: R-786.
 - The team lines changed are `OverloadingOracle.scala:326`. In walk, only revival lines changed, mine among them.
 - The specification sentences edited: `overloading.tex:584-606` (the worker's) and `changes.tex`'s Effect, the worker's and my two.
 - Files beyond those the brief names: my five walk test files. No library, desugaring or code-generator file is edited.

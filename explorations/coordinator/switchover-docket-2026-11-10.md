@@ -22,26 +22,26 @@ Terms used below:
 
 **2. Is "`NN32` converts into `RR64` implicitly" (P-75) withdrawn, or built? (items 281 and 21)**
 - Default: withdraw. His words of 2026-09-29 were firm: "if it fits, then there should be direct conversion. No question about it." So the withdrawal reverses his decision.
-- Built, it makes a `ZZ32` with an `NN32` ambiguous on both paths, against "mixed widths take the narrowest type that holds both" (P-74; row 575).
+- Built, it makes a `ZZ32` with an `NN32` ambiguous on both paths, against "mixed widths take the narrowest type that holds both" (P-74; R-575).
 - Gates: if P-75 stays, one library rung and two sentences of the specification before the names batch. If withdrawn, a record edit only.
-- Ready: `reviews/phase3-exit/judgement.md`, section 3.1, item 2; the three ways to build it in item 21; row 575's measurement.
+- Ready: `reviews/phase3-exit/judgement.md`, section 3.1, item 2; the three ways to build it in item 21; R-575's measurement.
 - Missing: nothing; the measurement is of 2026-10-02. microGPT: no line named.
 
 **3. Does way 4a stand under his decision on sizes? (items 30 and 229)**
 - Way 4a: the checker reads a size known only at run time as fixed for one call. Built by climb batch 13 at the judgement's default.
 - Default: as built. It reads anew "a size that inference leaves unknown is an error where it is used" (P-40).
 - Item 229 rides on it: does the third array question (a factory for a run-time size) still wait until after the switch-over (P-85)? Default: it waits.
-- Gates: the distance. Way 4a cleared ten library calls. Another way puts them back, and the names batch needs the distance at 0. Row 682's checker half hangs on it.
+- Gates: the distance. Way 4a cleared ten library calls. Another way puts them back, and the names batch needs the distance at 0. R-682's checker half hangs on it.
 - Ready: `reviews/array-fork3-judgement.md`, section 6 (ways 4a to 4e); `reviews/array-judgements-popl-check.md`, sections 3 and 7.
 - Missing: nothing. microGPT: two lines of the parked sized-types diff depend on it.
 
-**4. A call above a sized declaration's domain: where is it refused? (items 35 and 460, row 446)**
+**4. A call above a sized declaration's domain: where is it refused? (items 35 and 460, R-446)**
 - No default for item 35. Item 460's default: way (a), as climb batch 29 landed it.
 - Today the compiled run dies with a Java exception where the declaration reads its size.
 - Gates: the names batch's brief, if the one library holds such a call. The phase 3 exit judgement says it can wait for the array design if the names batch does not meet it.
-- Ready: the three candidates in row 446 and item 35; the three ways in item 460; the judgement's recommendation (section 5.2).
+- Ready: the three candidates in R-446 and item 35; the three ways in item 460; the judgement's recommendation (section 5.2).
 - Missing: a probe of whether a compiled program reaches such a call in the one library. One ways review that joins items 35 and 460 and the dead sizes of ask 6, since one candidate is the dead sizes' route.
-- Climb batch 30's landing narrows item 449 to rows 962 and 446, which this ask then carries.
+- Climb batch 30's landing narrows item 449 to R-962 and R-446, which this ask then carries.
 
 **5. How do the number traits read in the one library at the switch-over? (items 371 and 372)**
 - 371: `value trait ZZ32`, and the same for the other number traits. Default: decided with the names batch.
@@ -52,8 +52,8 @@ Terms used below:
 - Missing: a ways review, and a count of the programs that name one of the five objects.
 
 **6. The dead sizes, the linker row and walk's unknown size, as diffs (item 36)**
-- Nine api declarations declare a size that no type uses. Row 320: an api implemented by a component of another name does not link.
-- Default: left until the names batch's design. His rule is that these sizes go only by a diff shown to him (P-40's history), and row 320 is part of the switch-over's design (P-33).
+- Nine api declarations declare a size that no type uses. R-320: an api implemented by a component of another name does not link.
+- Default: left until the names batch's design. His rule is that these sizes go only by a diff shown to him (P-40's history), and R-320 is part of the switch-over's design (P-33).
 - Gates: the names batch's brief.
 - Missing: the names batch's design, which is not drafted, and the diffs. This ask goes with that design.
 
@@ -64,27 +64,27 @@ Terms used below:
 - Ready: `reviews/arrays-reminder-2026-11-10.md`, which he asked for today.
 - Missing: no review lists what more preparation could be.
 
-**8. D2: strong or weak atomicity on the compiled path (parallelism review; rows 948 and 984)**
-- Today a compiled `atomic` block is not atomic against a plain write outside `atomic`. Walk is. Row 984, from climb batch 30's rung X, is the same question one level down, in a nested block.
+**8. D2: strong or weak atomicity on the compiled path (parallelism review; R-948 and R-984)**
+- Today a compiled `atomic` block is not atomic against a plain write outside `atomic`. Walk is. R-984, from climb batch 30's rung X, is the same question one level down, in a nested block.
 - No default on record, and no queue item yet.
 - Gates: further rungs on the compiled transaction. From the switch-over, the one library's own `atomic` blocks run compiled.
 - Ready: the three options in `reviews/parallelism-foundations-2026-11-08.md`, "Questions for the curator"; both rows measured.
 - Missing: a ways review in the ask's form, with the primer that he asked for on transactional memory (PLAN, phase 6). The cost of the option that locks plain writes is not measured.
 - microGPT: it opens no transaction. One option adds a cost to every plain write of a mutable variable, so its speed can depend on the answer.
 
-**9. D1: arrays of unboxed numbers and `atomic` (parallelism review; row 953)**
+**9. D1: arrays of unboxed numbers and `atomic` (parallelism review; R-953)**
 - The compiled transaction tracks elements of the boxed store only. The `double[]` store takes no part.
 - His word of 2026-11-08, 02:1x: every number type's array must run unboxed (P-84), and the element tracking was chosen because "a compiled atomic write into any array needs that keying" (P-169). One option contradicts that reason.
 - No default on record. No queue item yet.
 - Gates: array decision A in phase 5, and the preparation of ask 7. Not the names batch: no factory chooses an unboxed store before decision A.
 - Ready: the three options in the same section of the review.
-- Missing: a ways review in the ask's form. The per-element check's cost is an estimate from row 641's rate.
+- Missing: a ways review in the ask's form. The per-element check's cost is an estimate from R-641's rate.
 - microGPT: needs none of it for correctness. Its speed depends on it.
 
 **10. The checker's third and fourth attempts at a call (item 2)**
 - His decision names two attempts (P-49). Four are built. No source says he saw the fourth.
 - Default: kept, as built. The judgement recommends it.
-- Gates: nothing under the default. A reversal refuses calls with an untyped function argument (row 507) and reopens the distance.
+- Gates: nothing under the default. A reversal refuses calls with an untyped function argument (R-507) and reopens the distance.
 - Ready: F-78, which gives all four.
 - Put it after climb batch 30b lands: its equality rung adds the numeral's case to P-49.
 
@@ -101,11 +101,11 @@ Terms used below:
 - microGPT: its speed, and its last bits if the value moves.
 
 **13. A compiled program initializes every used component before it starts (review, finding 2)**
-- Default: as landed; it closed rows 971 and 979.
+- Default: as landed; it closed R-971 and R-979.
 - Gates: nothing now. Missing: the start cost on the one library. Today it is about 40 ms.
 - microGPT: its start time.
 
-**14. A numeral with a radix point that rounds to an infinity where nothing fixes a type (row 980)**
+**14. A numeral with a radix point that rounds to an infinity where nothing fixes a type (R-980)**
 - Both paths give `Infinity`. The text refuses it only at a place that fixes a type.
 - No default on record. Gates: nothing.
 - Missing: a short ways note. The numeral dialogues hold no word of his on it.
@@ -121,14 +121,14 @@ Each goes on the review list.
 - **319**, `CompilerSystem`: deleted with the prelude, and its 28 programs import the one library's `System`. Ground: "one library" (P-37), and his words of 2026-10-29 that `System` is needed for the switch-over because of the compiler's tests. Named to him at the names batch's landing.
 - **339**, `char` of a code point out of range: the prelude's answer, an exception, kept through the switch-over. Ground: the prelude is the team's later word, and his principle of 2026-11-06 on the interpreter library's early ideas. The exception's type goes with the rows on a `Char` past U+FFFF.
 - **360**, walk refuses a helper parameter declared `String`: the step stays. The names batch brings the checker's table in line. No library binding has such a parameter.
-- **374**, a program's `+` beside the library's array `+` across an import (row 918): a gap of the checker. The POPL 2019 paper's Meet Rule, walk and the checker inside one component all refuse the pair (`reviews/meet-rule-popl2019-2026-11-08.md`, section 6). He was answered from that review on 2026-11-08.
+- **374**, a program's `+` beside the library's array `+` across an import (R-918): a gap of the checker. The POPL 2019 paper's Meet Rule, walk and the checker inside one component all refuse the pair (`reviews/meet-rule-popl2019-2026-11-08.md`, section 6). He was answered from that review on 2026-11-08.
 - **375** and **376**, the code generator under a type assumption: built where a declaration of the fourteen components needs it, since the library must emit before the prelude goes (P-37). The planner picks the route after the refusals are measured on the landed tree.
 - **477**, `Numeral` below `Number`: as landed. The team's `IntLiteral` extended `Number`, and by the repair he took on 2026-11-08 a numeral at `Number` takes its default type either way.
 - **The restart of a nested block in place of a throw** (review, rung X's second point): as landed. The specification is silent, and the exception was seen under reads that no longer hold. Rung Y of climb batch 30b builds on it.
 
 ## Part 3. Settled
 
-- **408**, the compiled transaction's livelock: climb batch 30's rung X repaired it. Row 933 is `FIXED` (`594da41299`). The landing moves the item out.
+- **408**, the compiled transaction's livelock: climb batch 30's rung X repaired it. R-933 is `FIXED` (`594da41299`). The landing moves the item out.
 - **450**, the class that holds a numeral's place at a generic type: "one value for each instance" (P-176) answers it. Rung C of climb batch 30b builds it (`CLIMB-BATCH-30.md`, fork C1). It closes when that batch lands.
 - **470**, the library's `=/=` at a numeral: his answer of 11:3x UTC today, that `u = 0` must be `true` (`HELD.md`, "Held in chat (2026-11-10)"). The equality rung of climb batch 30b gives `Equality` its `=/=`. It closes when that batch lands.
 - **The prelude's two coercions from an integer numeral** (review, Part 1, point 3): his exception for the numerals (P-37) covers them. Rung N landed them (`f36a651243`).
@@ -136,7 +136,7 @@ Each goes on the review list.
 ## What climb batch 30's landing touches
 
 - Leave the queue or change: 408 (answered); 449 (narrowed, so ask 4 grows); 470 with 487 (answered).
-- Get their first queue entries: asks 11, 12 and 13, row 984 and the restart. D1 and D2 get PLAN lines.
+- Get their first queue entries: asks 11, 12 and 13, R-984 and the restart. D1 and D2 get PLAN lines.
 - Reworded: P-175, P-174 and P-176, which asks 11 and 12 and items 450 and 477 cite.
 
 ## What I could not class
@@ -146,5 +146,5 @@ Each goes on the review list.
 Limits of this reading:
 - For items 39, 108, 360, 375 and 376 I read the item and the phase 3 exit judgement only, and searched no transcript for his words.
 - I did not read P-49's history for item 2, and for item 319 I rely on the item's account of P-33's history.
-- My search of the numeral dialogue files found no word of his on items 477 and 455 or row 980.
+- My search of the numeral dialogue files found no word of his on items 477 and 455 or R-980.
 - Ask 5 and item 339 are the closest calls. If his reading of 2026-11-06 held a wish, items 371 and 372 are his word to carry out, not asks.

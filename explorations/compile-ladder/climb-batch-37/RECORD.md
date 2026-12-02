@@ -57,7 +57,7 @@ The build of the merged tree: `ant compileAll`, 'BUILD SUCCESSFUL', 'Total time:
       ########## [o37] fortress junit, one JVM: OneLibraryComponents.test OneLibraryPureListImport.test XXXOneLibraryPureListRangeSubscript.test
       OK (16 tests)
 
-- Row 702's test, a unit test of testFast's misc track: `ant testOnly -DtestPattern=RatsTempDirJUTest`, '[junit] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0', 'BUILD SUCCESSFUL'.
+- R-702's test, a unit test of testFast's misc track: `ant testOnly -DtestPattern=RatsTempDirJUTest`, '[junit] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0', 'BUILD SUCCESSFUL'.
 
 - No whole track ran: the gate's `testFast` and `testSystem` run them on this code. The rows whose test is the checker count or the distance stage: none in this batch; each of K, A and P ran both stages on its own code (their REPORT.md files), and the gate's tables on the merged tree are their check.
 
@@ -84,8 +84,8 @@ Each placeholder is replaced by its number in the rung's REPORT.md and SKEPTIC.m
 
 ## Rows rewritten
 
-- Row 368 (G): its private half fixed; the row now states the refusal for a public method with an unmapped type, and that the message names no method (`ledger.py rewrite 368`, the line of G's record.md, "Ledger changes").
-- Row 837 (A): its notes name PureList's one-library compile stopping at `Library/PureList.fss:499`'s `ls` (`ledger.py rewrite 837`, the line of A's record.md, "Ledger").
+- R-368 (G): its private half fixed; the row now states the refusal for a public method with an unmapped type, and that the message names no method (`ledger.py rewrite 368`, the line of G's record.md, "Ledger changes").
+- R-837 (A): its notes name PureList's one-library compile stopping at `Library/PureList.fss:499`'s `ls` (`ledger.py rewrite 837`, the line of A's record.md, "Ledger").
 
 ## Rows closed
 
@@ -120,14 +120,14 @@ In `ee5ef67b05`, each by its rung's commit on `main` and its test, which passed 
 | 702 | P | `e3623bfec0` | none by the tool's rule, since the test is a unit test outside the test folders: `ProjectFortress/src/com/sun/fortress/syntax_abstractions/rats/RatsTempDirJUTest.java`, named in the close's note |
 | 1116 | P | `e3623bfec0` | none: a build file's edit (`build.xml`'s `testUntil` and `testCruiseControl`) |
 
-Row 368 stays open, rewritten (above). `ledger.py landing-check 44f8a2e307789f27f4b82be850d6521a29d548be` prints 'no finding'.
+R-368 stays open, rewritten (above). `ledger.py landing-check 44f8a2e307789f27f4b82be850d6521a29d548be` prints 'no finding'.
 
 ## FACTS entries
 
 Written with `record.py apply`, each from its rung's record.md, in its rung's commit:
 
-- K (`bdee2a4c65`): F-412 and F-413 added under "The checker and the one library"; F-282, F-288, F-294, F-297, F-374 and F-380 rewritten to the words record.md gives. F-380's words say that a `try` without a `finally` clause takes the default and name row 1156; F-413 points to SKEPTIC.md, "Findings and fixes", for the skeptic's `tupleJoin` cases.
-- G (`e0b8983dbc`): F-414 added under "Landed semantics"; F-39, F-129, F-268, F-315 and F-106 rewritten. F-268 names the nested element's crash, row 1158, which the skeptic measured.
+- K (`bdee2a4c65`): F-412 and F-413 added under "The checker and the one library"; F-282, F-288, F-294, F-297, F-374 and F-380 rewritten to the words record.md gives. F-380's words say that a `try` without a `finally` clause takes the default and name R-1156; F-413 points to SKEPTIC.md, "Findings and fixes", for the skeptic's `tupleJoin` cases.
+- G (`e0b8983dbc`): F-414 added under "Landed semantics"; F-39, F-129, F-268, F-315 and F-106 rewritten. F-268 names the nested element's crash, R-1158, which the skeptic measured.
 - A (`b465ba04ab`): F-415 added under "The library's arrays and algebra"; F-279, F-83, F-286, F-82, F-152, F-264, F-285 and F-225 rewritten.
 - P (`e3623bfec0`): F-416 added under "Landed semantics"; F-403 rewritten in the skeptic's corrected words (refused at load under walk, statically on the compiled path). F-416 points to SKEPTIC.md, "Fixes and corrections", for the `inTrait` save and the `forBlock` test.
 
@@ -138,32 +138,32 @@ Written with `record.py apply`, each from its rung's record.md, in its rung's co
 ### Rung K, `rung-checker-small-defects` (`bdee2a4c65`)
 
 - `170010fb1b`, a defect: `tupleJoin` had no `SAtomicExpr` or `STryAtomicExpr` case (`Functionals.scala:1405-1406` on the worker's head), so an untyped tuple binding of an atomic expression of numeral tuples was refused where `atomic do ... end` binds. Fixed, with new cases in `NumeralTupleBranchesUntypedCompiled` and `TryAtomicExprNumeralArms`.
-- `cf440893a7`, a correction: a home for the try-finally typing the skeptic's programs measured, `compiler_tests/XXXTryFinallyValueCompiled`, now row 1156.
-- `0d5bdd3bf6`, a correction of record.md: finding 4, the FACTS lines and F-380's words name `tupleJoin`'s atomic cases, and the Ledger section holds row 1156.
-- No contested ruling. The gather's work: row 1156 added (the skeptic's leftForGather item), its placeholder replaced in REPORT.md and SKEPTIC.md.
+- `cf440893a7`, a correction: a home for the try-finally typing the skeptic's programs measured, `compiler_tests/XXXTryFinallyValueCompiled`, now R-1156.
+- `0d5bdd3bf6`, a correction of record.md: finding 4, the FACTS lines and F-380's words name `tupleJoin`'s atomic cases, and the Ledger section holds R-1156.
+- No contested ruling. The gather's work: R-1156 added (the skeptic's leftForGather item), its placeholder replaced in REPORT.md and SKEPTIC.md.
 
 ### Rung G, `rung-codegen-runtime-small-defects` (`e0b8983dbc`)
 
-- `9d7a51457a`, a correction: the nested tuple or arrow element of an `extends` static argument still crashes the code generator (`CodeGen.java:6758`, `:6787`), on old and new code alike; recorded as row 1158 with `compiler_tests/XXXExtendsGenericAtNestedTuple`. REPORT.md's problem line cited one triage line for all six rows.
+- `9d7a51457a`, a correction: the nested tuple or arrow element of an `extends` static argument still crashes the code generator (`CodeGen.java:6758`, `:6787`), on old and new code alike; recorded as R-1158 with `compiler_tests/XXXExtendsGenericAtNestedTuple`. REPORT.md's problem line cited one triage line for all six rows.
 - `6961743cd2`, a correction: record.md's words for F-268 kept the crash that stays.
 - `5f4ef5ece2`, a correction: the five programs that moved to the one library in `explorations/compile-ladder/gate/suite-compiled.tsv` (`:57`, `:71`, `:74`, `:180`, `:206`) pass under the one library on the base too; REPORT.md and record.md say so.
-- No contested ruling. The gather's corrections (step 3), from REPORT.md section 8: the preamble's list of what is not built named "\KWD{opr} static parameters in compiled code", which no longer holds of the forms measured; it now reads "under the interpreter, an \KWD{opr} static parameter that names an operator method of its own object" (`Specification/fortress/preamble.tex:101-103`), as row 1157 and `tests/XXXOprParamMethodWalk.fss` show. Appendix I's Effect of "The features not yet supported" now names row 1157 (`Specification/appendices/changes.tex:6600-6603`).
+- No contested ruling. The gather's corrections (step 3), from REPORT.md section 8: the preamble's list of what is not built named "\KWD{opr} static parameters in compiled code", which no longer holds of the forms measured; it now reads "under the interpreter, an \KWD{opr} static parameter that names an operator method of its own object" (`Specification/fortress/preamble.tex:101-103`), as R-1157 and `tests/XXXOprParamMethodWalk.fss` show. Appendix I's Effect of "The features not yet supported" now names R-1157 (`Specification/appendices/changes.tex:6600-6603`).
 
 ### Rung A, `rung-library-arrays-strings` (`b465ba04ab`)
 
 - `aa679d2168`, a correction: REPORT.md's problem line cited `slice-5.md:39, :71, :72` for all eight rows; each row's own triage line is now cited.
-- No defect of the change and no contested ruling. The gather's work: row 1159 added, row 837 rewritten with its note.
+- No defect of the change and no contested ruling. The gather's work: R-1159 added, R-837 rewritten with its note.
 
 ### Rung P, `rung-front-end-build` (`e3623bfec0`)
 
 - `c7ae20e5f7`, a correction: the `forBlock` restore of `inBlock` (`SyntaxChecker.java:347-352`) had no test that reaches it; `compiler_tests/XXXLocalFnModifierAfterNestedBlock` now gates it.
 - `589c756fb6`, a defect: `forObjectExpr` left `inTrait` set, so an object expression in a trait's method had its `var` field refused as a trait's; fixed (`SyntaxChecker.java:170-181`), with `tests/ObjectExprVarFieldInTraitWalk.fss`.
 - `f78a1c1078`, a correction of record.md: F-403's words said walk and the compiled path both refuse at load; the compiled path refuses statically. The record now names the trait case and the new tests.
-- No contested ruling. The gather's work: row 1160 added.
+- No contested ruling. The gather's work: R-1160 added.
 
 ### Sentences of the specification
 
-K removed the sentences its change made false (`changes.tex`, the export Effect on rows 839 and 842, and the numeral clause on rows 1074 and 1075; K's REPORT.md, "Sentences of the specification made false"). G removed the row-366 clause of the features Effect; the gather corrected the preamble and named row 1157 (above). A and P: none (their REPORT.md files, sections 8 and "Sentences that my change makes false").
+K removed the sentences its change made false (`changes.tex`, the export Effect on R-839 and R-842, and the numeral clause on R-1074 and R-1075; K's REPORT.md, "Sentences of the specification made false"). G removed the R-366 clause of the features Effect; the gather corrected the preamble and named R-1157 (above). A and P: none (their REPORT.md files, sections 8 and "Sentences that my change makes false").
 
 ## Files written from the journal
 
@@ -175,10 +175,10 @@ None: every rung of this batch was approved and landed.
 
 ## Handover lines
 
-- Rung K: Rung K (climb batch 37) fixed the seven small checker defects of rows 842, 768, 839, 1074, 1075, 1043 and 1129, one commit each, test first, with Appendix I's two Effects corrected; ant testQuick green, the count and the distance unchanged at 0.
-- Rung G: Climb batch 37 rung G landed rows 790, 396, 413, 889 and 366 and row 368's private half on the compiled path, each with its promoted or new compiled test; walk's crash on an opr that names its own operator method is row 1157 (`tests/XXXOprParamMethodWalk`), and `Specification/fortress/preamble.tex:105-106`'s "\KWD{opr} static parameters in compiled code" no longer holds of the forms measured. The gather has since reworded that preamble item to walk's gap and named row 1157 in Appendix I's Effect.
-- Rung A: Rung A of climb batch 37 landed eight library fixes, one commit each (rows 808, 607, 603, 109, 824, 355, 674, 932), on `wip/rung-library-arrays-strings`, its code at `2aa88f5b6b` and its tests at `492acf7890`. Walk's suite, the onelibrary track and both stages are clean: count and distance 0, the same as climb batch 36b's gate. No program joins the compiled suite's list. It recorded one new defect that row 355's fix uncovered, PureList's api's missing subscripts (row 1159, `XXXOneLibraryPureListRangeSubscript`). Open for the curator: (1) row 932's test is a stop at load whose initializers catch each failure, since a plain walk test cannot catch a library `fail`, which prints `FAIL:`. Is that within X3, or does the row stay open? (2) PureList's component still stops a one-library compile at an untyped field (row 837). Should the library write that field's type, as CovariantCollection does, or wait for the checker's fix?
-- Rung P: Rung P landed rows 27, 128, 127, 1118, 702 and 1116 on `wip/rung-front-end-build`, each with its test (1116 a build-file edit, no test), and a fix in passing of the syntax check after a nested object expression; row 1160 records that the walk harness counts no syntax-check refusal as a refusal at load; suites, count and distance unchanged against climb batch 36b's gate.
+- Rung K: Rung K (climb batch 37) fixed the seven small checker defects of R-842, R-768, R-839, R-1074, R-1075, R-1043 and R-1129, one commit each, test first, with Appendix I's two Effects corrected; ant testQuick green, the count and the distance unchanged at 0.
+- Rung G: Climb batch 37 rung G landed R-790, R-396, R-413, R-889 and R-366 and R-368's private half on the compiled path, each with its promoted or new compiled test; walk's crash on an opr that names its own operator method is R-1157 (`tests/XXXOprParamMethodWalk`), and `Specification/fortress/preamble.tex:105-106`'s "\KWD{opr} static parameters in compiled code" no longer holds of the forms measured. The gather has since reworded that preamble item to walk's gap and named R-1157 in Appendix I's Effect.
+- Rung A: Rung A of climb batch 37 landed eight library fixes, one commit each (R-808, R-607, R-603, R-109, R-824, R-355, R-674, R-932), on `wip/rung-library-arrays-strings`, its code at `2aa88f5b6b` and its tests at `492acf7890`. Walk's suite, the onelibrary track and both stages are clean: count and distance 0, the same as climb batch 36b's gate. No program joins the compiled suite's list. It recorded one new defect that R-355's fix uncovered, PureList's api's missing subscripts (R-1159, `XXXOneLibraryPureListRangeSubscript`). Open for the curator: (1) R-932's test is a stop at load whose initializers catch each failure, since a plain walk test cannot catch a library `fail`, which prints `FAIL:`. Is that within X3, or does the row stay open? (2) PureList's component still stops a one-library compile at an untyped field (R-837). Should the library write that field's type, as CovariantCollection does, or wait for the checker's fix?
+- Rung P: Rung P landed R-27, R-128, R-127, R-1118, R-702 and R-1116 on `wip/rung-front-end-build`, each with its test (1116 a build-file edit, no test), and a fix in passing of the syntax check after a nested object expression; R-1160 records that the walk harness counts no syntax-check refusal as a refusal at load; suites, count and distance unchanged against climb batch 36b's gate.
 
 ## Points to report
 
@@ -186,12 +186,12 @@ Every point below is reversible and holds no push (`holdsPush` false, `cannotBeU
 
 ### Rung K
 
-- Each row's fix as made: `ExportChecker.scala:811`, `:851-853`, `:893-955` (row 842), `:671-691` (row 768), `:722-734` (row 839); `Functionals.scala:1407-1410` (the skeptic's `tupleJoin` atomic cases), `:1422-1436`, `:1453-1454`, `:1474-1481`, `:1499-1502` (rows 1074, 1075, 1043); `Misc.scala:907-908` (row 1129).
+- Each row's fix as made: `ExportChecker.scala:811`, `:851-853`, `:893-955` (R-842), `:671-691` (R-768), `:722-734` (R-839); `Functionals.scala:1407-1410` (the skeptic's `tupleJoin` atomic cases), `:1422-1436`, `:1453-1454`, `:1474-1481`, `:1499-1502` (R-1074, R-1075, R-1043); `Misc.scala:907-908` (R-1129).
 - Six expected failures promoted, each to its plain name: `XXXExportFieldByGetter`, `XXXExportBoolStaticArg`, `XXXNumeralEndsUntypedTryCompiled`, `XXXNumeralTupleBranchesUntypedCompiled`, `XXXAtomicExprNumeralArms`, `XXXAtomicExprNumeralBody`; junit.sh on the base 'Tests run: 16,  Failures: 16'; the skeptic's ant testQuick 'Tests run: 1866, Failures: 0'.
 - The lines of tests whose keys changed: the promoted `.test` files' keys (REPORT.md, "Points to report"), the skeptic's added cases in `ProjectFortress/compiler_tests/NumeralTupleBranchesUntypedCompiled.fss:1,20-22` and `TryAtomicExprNumeralArms.fss:1,11-13`; no asserted value changed; all revival tests.
 - The stages: count '#total 0' and distance 'DISTANCE SAME   0' on the worker's head; the skeptic's count, base 1m57.698s against head 2m0.672s, tables equal; both of `eaa269f9e7`, before the skeptic's `tupleJoin` cases.
 - The sentences of the specification made false: `Specification/appendices/changes.tex:4853-4856` and `:5594-5598` (`e331d24c28` on the branch).
-- The open rows that cite an edited file and stay (P-180; fork X3): REPORT.md, "Points to report"; and row 1156, which cites `Misc.scala:822-826`, outside the rung's lines.
+- The open rows that cite an edited file and stay (P-180; fork X3): REPORT.md, "Points to report"; and R-1156, which cites `Misc.scala:822-826`, outside the rung's lines.
 - Members edited beyond those named: `ExportChecker.scala:73-74` (the header comment), `:811` (`allAbstractsMadePublic`), `:851-853` (`handleOne` beyond its message).
 - A new ledger row: 1156 (above).
 - Reserved points of the section (a model line; a line of the library the checker now refuses; a team test's checked value or pinned message changed): none reached. The distance stays at 0, and every changed test is the revival's.
@@ -200,11 +200,11 @@ Every point below is reversible and holds no push (`holdsPush` false, `cannotBeU
 
 - Each row's fix as made: `NamingCzar.java:914-916` (790); `VarCodeGen.java:455-462`, `:560`, `:743` (396); `OverloadSet.java:1912-1922`, `:1941-1942` (413); `CodeGen.java:6693-6700`, `:6755-6756`, `:6784-6785`, `:6809` (889); `FortressMethodAdapter.java:262-264` (368); `MethodInstantiater.java:131-136` (366).
 - Each test failing on the base and passing after, the verifier on; six expected failures promoted (`XXXDuplicateExtendsEntry`, `XXXTupleLocalVarCompiledRungC`, `XXXNatBoundDisp`, `XXXTypeBoundDisp`, `XXXExtendsGenericAtTupleOfAny`, `XXXOprParamRungS` to `DuplicateExtendsEntry`, `TupleLocalVarCompiled`, `NatBoundDisp`, `TypeBoundDisp`, `ExtendsGenericAtTupleOfAny`, `OprParamOnlyObjectCompiled`); junit.sh on the base 'Tests run: 19,  Failures: 11,  Errors: 0'.
-- Row 368 not small in full: rewritten for its public-method half (G's record.md, "Ledger changes").
+- R-368 not small in full: rewritten for its public-method half (G's record.md, "Ledger changes").
 - The compiled tracks and the onelibrary track on `cc525a4713`: ant testQuick 'BUILD SUCCESSFUL', 1858/86/263 tests, 0 failures; ant testOneLibrary 'BUILD SUCCESSFUL', 62 tests.
-- The sentences of the specification: `changes.tex`'s row-366 clause removed, the bool clause kept; `Specification/fortress/preamble.tex` not edited by the rung, corrected by the gather (above).
+- The sentences of the specification: `changes.tex`'s R-366 clause removed, the bool clause kept; `Specification/fortress/preamble.tex` not edited by the rung, corrected by the gather (above).
 - The open rows that cite an edited file and stay (P-180; fork X3): REPORT.md section 9.
-- Files edited beyond those named: `ProjectFortress/tests/XXXOprParamMethodWalk.fss` (row 1157's home), `explorations/compile-ladder/gate/suite-compiled.tsv` (five programs from the prelude to the one library, `:57`, `:71`, `:74`, `:180`, `:206`), and the skeptic's `ProjectFortress/compiler_tests/XXXExtendsGenericAtNestedTuple.fss` and `.test` (row 1158's home).
+- Files edited beyond those named: `ProjectFortress/tests/XXXOprParamMethodWalk.fss` (R-1157's home), `explorations/compile-ladder/gate/suite-compiled.tsv` (five programs from the prelude to the one library, `:57`, `:71`, `:74`, `:180`, `:206`), and the skeptic's `ProjectFortress/compiler_tests/XXXExtendsGenericAtNestedTuple.fss` and `.test` (R-1158's home).
 - Reserved points of the section (a model line; a program of the compiled tracks that changes its verdict, besides the rung's tests): none reached. The five programs moved to the one library pass there on the base too (`old-fortress.sh` with `FORTRESS_LIBRARY=one`, compile and run of each, 'PASS', exit 0; REPORT.md section 6).
 
 ### Rung A
@@ -215,8 +215,8 @@ Every point below is reversible and holds no push (`holdsPush` false, `cannotBeU
 - The values walk prints that changed: `seq(...).map(f).reverse.asString` is now `mapped(...)`; string `rangeContains` and `IN` past the first occurrence; a native array's out-of-bounds subscript now prints 'FAIL: Index of dimension 1 out of bounds; got 5 which is not in 0#2' and raises `FailCalled`, where it printed a Java exception.
 - Walk's suite and the onelibrary track on the final tree: ant testSystem, four shards 220/233/230/230, 0 failures; ant testOneLibrary 'Tests run: 63, Failures: 0'; the count diff against `climb-batch-36b/gate/checker-count.txt` empty; distance 'DISTANCE SAME   0'.
 - The open rows that cite an edited file and stay (P-180; fork X3): REPORT.md section 9, 114 rows by triage class.
-- Files edited beyond those named: `ProjectFortress/tests/VectorMatrixCastsWalk.fss:89-92`, `:143-145`; `ProjectFortress/tests/NativeArraySubscriptBoundsWalk.test`; `ProjectFortress/one_library_tests/XXXOneLibraryPureListRangeSubscript.fss` and `.test` (row 1159).
-- A row's test that could not take the section's form (row 932): `ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java:384-385`; `Library/FortressLibrary.fss:54-57`; the precedent `tests/TrivialOpenRangeAtMostStop.test`. In `PLAN.md` (below).
+- Files edited beyond those named: `ProjectFortress/tests/VectorMatrixCastsWalk.fss:89-92`, `:143-145`; `ProjectFortress/tests/NativeArraySubscriptBoundsWalk.test`; `ProjectFortress/one_library_tests/XXXOneLibraryPureListRangeSubscript.fss` and `.test` (R-1159).
+- A row's test that could not take the section's form (R-932): `ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java:384-385`; `Library/FortressLibrary.fss:54-57`; the precedent `tests/TrivialOpenRangeAtMostStop.test`. In `PLAN.md` (below).
 - Reserved points of the section (a model line; a value that walk prints changed, beyond the lines named; a demo that no longer reaches its end): none reached. The printed values that changed are the named rows' own; all 52 demos reach their end on the merged tree.
 
 ### Rung P
@@ -226,7 +226,7 @@ Every point below is reversible and holds no push (`holdsPush` false, `cannotBeU
 - The build file's filesets before and after: `build.xml:1343` (`testUntil`) and `:1422` (`testCruiseControl`), quoted in REPORT.md, "The two filesets before and after".
 - Walk's suite and the compiled tracks on `589c756fb6`: ant testSystem 'BUILD SUCCESSFUL', 913 tests, 0 failures; ant testQuick 'BUILD SUCCESSFUL'; the worker's count and distance on `731c90a2bb`: diff prints nothing, 'DISTANCE SAME   0'; the skeptic's count base 1m58.551s, head 1m55.522s, tables equal.
 - The sentences of the specification made false: none.
-- The open rows that cite an edited file and stay (P-180; fork X3): rows 121, 177, 838, 92, 147, 167, 852, 50, 640 and 268, each with its triage class (REPORT.md, "Points to report").
+- The open rows that cite an edited file and stay (P-180; fork X3): R-121, R-177, R-838, R-92, R-147, R-167, R-852, R-50, R-640 and R-268, each with its triage class (REPORT.md, "Points to report").
 - Files edited beyond those named: the generated, tracked `ProjectFortress/src/com/sun/fortress/parser/Fortress.java` and `parser/templateparser/TemplateParser.java`; `compiler_tests/XXXObjectMethodAfterObjectExpr.fss` and `.test`; `compiler_tests/XXXLocalFnModifierAfterNestedBlock.fss` and `.test`.
 - Reserved point of the section, a line of the library or a team test that the parser, the syntax check or the disambiguator now refuses: none found (ant testSystem and testQuick pass on `589c756fb6`). A program that the base ran is now refused, filed below as P.reserved.1. A demo that no longer reaches its end: none, all 52 reach their end on the merged tree.
 
@@ -242,13 +242,13 @@ All are in `explorations/coordinator/PLAN.md`, "Off the path, parked", under the
 |---|---|
 | G.worker.1, G.skeptic.1, G.worker.2, G.skeptic.3 | "G.worker.1, G.skeptic.1, G.worker.2 and G.skeptic.3 of climb batch 37's rung G: after the rung the compiled path runs every `opr` form measured" |
 | G.worker.3, G.skeptic.2 | "G.worker.3 and G.skeptic.2 of climb batch 37's rung G, for the skill writer" |
-| A.worker.1, A.skeptic.1 | "A.worker.1 and A.skeptic.1 of climb batch 37's rung A (row 932, closed by the batch)" |
-| A.worker.2 | "A.worker.2 of climb batch 37's rung A (row 837)" |
-| A.worker.3 | "A.worker.3 of climb batch 37's rung A (row 1159)" |
-| P.worker.1, P.skeptic.1 | "P.worker.1 and P.skeptic.1 of climb batch 37's rung P (row 1160)" |
-| P.worker.2, P.skeptic.2 | "P.worker.2 and P.skeptic.2 of climb batch 37's rung P, for the skill writer (row 702, closed by the batch)" |
+| A.worker.1, A.skeptic.1 | "A.worker.1 and A.skeptic.1 of climb batch 37's rung A (R-932, closed by the batch)" |
+| A.worker.2 | "A.worker.2 of climb batch 37's rung A (R-837)" |
+| A.worker.3 | "A.worker.3 of climb batch 37's rung A (R-1159)" |
+| P.worker.1, P.skeptic.1 | "P.worker.1 and P.skeptic.1 of climb batch 37's rung P (R-1160)" |
+| P.worker.2, P.skeptic.2 | "P.worker.2 and P.skeptic.2 of climb batch 37's rung P, for the skill writer (R-702, closed by the batch)" |
 
-G.worker.2 and G.skeptic.3 asked the gather for work it has done (row 1157 named in the Effect; rows 1157 and 1158 numbered); their entry tells him so beside the preamble's rewording, which G.worker.1 and G.skeptic.1 asked about.
+G.worker.2 and G.skeptic.3 asked the gather for work it has done (R-1157 named in the Effect; R-1157 and R-1158 numbered); their entry tells him so beside the preamble's rewording, which G.worker.1 and G.skeptic.1 asked about.
 
 ### The gather's own points
 
@@ -268,7 +268,7 @@ None.
 
 **The change.** The team's compiled checker's export check (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala` at `a874948ac`) met an api's field only by a component field (`equalMember`, `:790-794`), listed `BoolArg` and `OpArg` among the static arguments "ignored for now" (`:73-76`) so that no declaration over such an argument matched (`equalStaticArgs`, `:636-643`, `case _ => false`), and compared an object's value parameters by their modifiers and types, not their names (`equalParams`, `:651-661`). The tree now meets a field that is not `hidden` by a getter of its name and type, and a `settable` or `var` one by a getter and a setter (`compiler_tests/ExportFieldByGetter`, `ExportFieldByGetterRead`, `ExportSettableFieldByAccessors`, `XXXExportSettableFieldGetterOnly`); matches two `bool` arguments of one value or name and two `opr` arguments of one operator (`ExportBoolStaticArg`, `ExportOprStaticArg`, `XXXExportBoolStaticArgDiffers`); and refuses an object whose value parameters are named otherwise, or in another order, than its api's (`XXXExportValueParameterNames`, `XXXExportValueParameterNamesSwapped`). The reason: `Specification/basic/components/source-code.tex`, "Export Statements": "A field declaration is satisfied by a (possibly implicit) getter and/or setter declaration, depending on whether the field is declared to be hidden and/or settable by the exported declaration"; a declaration over a `bool` static argument is satisfied by one "that is the same"; an object's value parameters name its fields, and a compiled client's `Np(3).a` against a component's `Np(z)` died with `NoSuchMethodError`. The team's checker also threw 'head of empty list' on an array literal whose every element failed (`impls/Misc.scala:876` at `a874948ac`); the tree reports each element's own error (`XXXArrayLiteralElementFailsCompiled`).
 
-**Provenance.** Climb batch 37, rung K: rows 842, 768, 839 and 1129 by fork K1 and K2's defaults of `explorations/coordinator/CLIMB-BATCH-37.md`, "Forks the batch takes", within P-180; the numeral joins (rows 1074, 1075, 1043) extend the revival's own joins of P-173 and differ from no team source.
+**Provenance.** Climb batch 37, rung K: R-842, R-768, R-839 and R-1129 by fork K1 and K2's defaults of `explorations/coordinator/CLIMB-BATCH-37.md`, "Forks the batch takes", within P-180; the numeral joins (R-1074, R-1075, R-1043) extend the revival's own joins of P-173 and differ from no team source.
 
 ### Rung G, `rung-codegen-runtime-small-defects`: a repeated extends entry, a tuple-typed local var, a bound dispatch arm, Any inside an extends tuple, private methods skipped by the wrapper generator, an all-opr object
 
@@ -283,7 +283,7 @@ None.
 
 #### Provenance
 
-Rows 790, 396, 413, 889, 368 (its private half) and 366, by fork G1 of the batch record (`explorations/coordinator/CLIMB-BATCH-37.md:487-502`, "G1. The code generator's six") and P-180; climb batch 37, rung G.
+R-790, R-396, R-413, R-889, R-368 (its private half) and 366, by fork G1 of the batch record (`explorations/coordinator/CLIMB-BATCH-37.md:487-502`, "G1. The code generator's six") and P-180; climb batch 37, rung G.
 
 ### Rung A, `rung-library-arrays-strings`: the library's shifted Array2 slice, rangeContains, the mapped sequential reverse, Matrix's pmul, PureList's subscript and api header, and native arrays' bounds
 
@@ -298,10 +298,10 @@ Rows 790, 396, 413, 889, 368 (its private half) and 366, by fork G1 of the batch
 - The team's api comment on `Indexed`'s range subscript advised `(bounds())[r]`, which reads `r` as positions. The tree's advises `self.bounds.narrowToRange(r)` (`Library/FortressLibrary.fsi:1446`, `.fss:2253`). The reason: `(5#3)[5#2]` stops walk, while `narrowToRange` takes indices (`tests/RangeSubscriptPositions.fss`).
 - The team's `ProjectFortress/LibraryBuiltin/NativeArray.fss` subscripted its three arrays at the raw index, so walk ended with Java's `ArrayIndexOutOfBoundsException`, 'Index 5 out of bounds for length 2'. The tree's subscript through `offset` (`:17`, `:19`, `:29`, `:39`) and raise `FailCalled`. Test: `tests/NativeArraySubscriptBoundsWalk.fss`. The reason: the api's `Array1` subscript checks its bounds in `offset` (`Library/FortressLibrary.fsi:1714-1716`), as the subscripts that these objects override do (`Library/FortressLibrary.fss:2384`, `:2457`).
 
-**Provenance.** Gap ledger rows 808, 607, 603, 109, 824, 355, 674 and 932, each classed small by the batch's triage, built by fork A1 of climb batch 37 (rangeContains by any index of the range; the three native arrays through `offset`; `Matrix`'s `pmul` dotted, with no overload, by P-27), under P-180; climb batch 37, rung A.
+**Provenance.** Gap ledger R-808, R-607, R-603, R-109, R-824, R-355, R-674 and R-932, each classed small by the batch's triage, built by fork A1 of climb batch 37 (rangeContains by any index of the range; the three native arrays through `offset`; `Matrix`'s `pmul` dotted, with no overload, by P-27), under P-180; climb batch 37, rung A.
 
 ### Rung P, `rung-front-end-build`: a dim without its default, an object expression's own members, an undeclared chain operator refused at load, the parser folder deleted, and the build's two sweeps
 
 **The change.** The team's parser refused a `dim` declaration without its `default` clause, 'null is not a valid unit name.' (`ProjectFortress/src/com/sun/fortress/parser/OtherDecl.rats:74-83` on the team's tree), though its grammar makes the clause optional (`Specification/advanced/defining-dimensions.tex:25`); the tree now parses it with no default unit (`tests/DimWithoutDefaultWalk.fss`). The team's syntax check refused a getter of an object expression at the end of a `do` block as a local function, 'getter cannot modify a local function' (`ProjectFortress/src/com/sun/fortress/parser_util/SyntaxChecker.java:170-174,340-344` on the team's tree), and lost the enclosing object after a nested object expression; the team's disambiguator took an object expression's fields for top-level variables, 'Top-level variable data is already declared.' (`ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/ExprDisambiguator.scala:308-313,329-348`). The tree now checks and names an object expression's members as the object's, also in a trait's method (`tests/ObjectExprGetterInBlockWalk.fss`, `tests/ObjectExprVarFieldInTraitWalk.fss`, `tests/ObjectExprFieldNamesWalk.fss`, `compiler_tests/XXXObjectMethodAfterObjectExpr.test`), as `Specification/basic/expressions/object.tex`, "Object Expressions", makes the members the object's own. Walk loaded a program that applies an undeclared operator as a link of a chain and stopped at the call with an internal error, '** bug! Expect all oprefs to be top level APPROX'; it now refuses it at load, 'Operator APPROX is not defined.', as the compiled path does (`tests/UndeclaredChainOperatorWalk.fss`), a name not in scope being a static error (`Specification/basic/declarations.tex`, "Reach and Scope of Declarations"). The team's grammar runs left a 5.8 MB parser folder in the temporary directory at every run (`ProjectFortress/src/com/sun/fortress/syntax_abstractions/rats/RatsUtil.java:138-145`); the tree deletes it when the JVM exits (`syntax_abstractions/rats/RatsTempDirJUTest.java`), since the folders once filled the disk allowance.
 
-**Provenance.** Ledger rows 27, 128, 127, 1118 and 702, each classed small in the triage of climb batch 37's plan (`compile-ladder/plan-37/triage/slice-1.md`, `slice-2.md`, `slice-3.md`); the defaults of fork P1 of `explorations/coordinator/CLIMB-BATCH-37.md`, "Forks the batch takes", within P-180; climb batch 37, rung P.
+**Provenance.** Ledger R-27, R-128, R-127, R-1118 and R-702, each classed small in the triage of climb batch 37's plan (`compile-ladder/plan-37/triage/slice-1.md`, `slice-2.md`, `slice-3.md`); the defaults of fork P1 of `explorations/coordinator/CLIMB-BATCH-37.md`, "Forks the batch takes", within P-180; climb batch 37, rung P.

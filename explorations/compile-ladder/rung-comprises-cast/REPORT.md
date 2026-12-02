@@ -1,6 +1,6 @@
 # Rung K, rung-comprises-cast: the compiled code casts `self` where it stands at a type below its trait
 
-- problem: row 991 of the gap ledger, `den(self)` in `trait Q comprises { R }` refused by the JVM's verifier, and row 695, `twin(self): S = self`; the library's site is `Library/FortressLibrary.fss:571`
+- problem: R-991 of the gap ledger, `den(self)` in `trait Q comprises { R }` refused by the JVM's verifier, and R-695, `twin(self): S = self`; the library's site is `Library/FortressLibrary.fss:571`
 - spec: the type of `self` in a trait with a `comprises` clause or a self-type parameter, `Specification/basic/expressions/var-ref.tex:64-76`; "every value of type T is a value of one of the listed types", `Specification/basic/traits.tex:248`
 - precedent: `conditionallyCastParameter`, which casts an argument where its static type and the declared type differ, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:7469`
 - deviation: the new cast is emitted only for a value that has self's type and only at a strict subtype of the trait, where the precedent casts at every difference of the two types; `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:7436-7459`
@@ -113,8 +113,8 @@ So the new cast is emitted nowhere in the compiler's library.
 
 ## The kin, by a run each
 
-- Row 307, `compiler_tests/XXXNatOpenRun`: unchanged. In the run `edit4` above: `. run ProjectFortress/compiler_tests/XXXNatOpenRun (262ms) REACHED`, `java.lang.VerifyError`, `Caused by: java.lang.VerifyError: Bad type on operand stack`, `Saw expected failure (Exit code != 0)`. The value is `mk(): NatParamT`, not `self`, and its trait lists a type at a `where`-clause size; the checker's type of the parameter is `Nt[\n#3\]`, which no class has. A cast there needs the value's own size at run time.
-- Row 815, `compiler_tests/XXXFunctionalMethodComprisedObject`: unchanged. `. run ... REACHED`, `java.lang.NoSuchMethodError`, `Saw expected failure (Exit code != 0)`. Its defect is a missing overload method, not a cast.
+- R-307, `compiler_tests/XXXNatOpenRun`: unchanged. In the run `edit4` above: `. run ProjectFortress/compiler_tests/XXXNatOpenRun (262ms) REACHED`, `java.lang.VerifyError`, `Caused by: java.lang.VerifyError: Bad type on operand stack`, `Saw expected failure (Exit code != 0)`. The value is `mk(): NatParamT`, not `self`, and its trait lists a type at a `where`-clause size; the checker's type of the parameter is `Nt[\n#3\]`, which no class has. A cast there needs the value's own size at run time.
+- R-815, `compiler_tests/XXXFunctionalMethodComprisedObject`: unchanged. `. run ... REACHED`, `java.lang.NoSuchMethodError`, `Saw expected failure (Exit code != 0)`. Its defect is a missing overload method, not a cast.
 
 ## The stages, the ladder, the shadow patch
 
@@ -132,19 +132,19 @@ The change's own ladder subset is empty: `grep -rlE 'Verify|not assignable|Bad r
 
 One sentence changed, in the Effect of the self-type entry of Appendix I, `Specification/appendices/changes.tex:4441-4447`.
 
-Before: "The code generator compiles a default body that returns `self` as the self parameter with no conversion to the type of the instance, so a program that runs such a body, which the compiled type checker now accepts, with the parameter at an object type fails the JVM's verification when the body's class is loaded (row 695 of the revival's gap ledger)."
+Before: "The code generator compiles a default body that returns `self` as the self parameter with no conversion to the type of the instance, so a program that runs such a body, which the compiled type checker now accepts, with the parameter at an object type fails the JVM's verification when the body's class is loaded (R-695 of the revival's gap ledger)."
 
-After: "The code generator converts `self` to the type of the instance where a default body returns it as the self parameter, passes it as a single argument, binds it or assigns it at that type, so a compiled program that runs such a body with the parameter at an object type runs. A function expression or a local function that returns `self` as the self parameter still fails the JVM's verification when its class is loaded (row 1050 of the revival's gap ledger)." The judge's repair of the merged-diff review then added to that last sentence the clause on the conditional arm, row 1051 (`explorations/compile-ladder/climb-batch-31/JUDGE-review.md`, "Instructions for the repair").
+After: "The code generator converts `self` to the type of the instance where a default body returns it as the self parameter, passes it as a single argument, binds it or assigns it at that type, so a compiled program that runs such a body with the parameter at an object type runs. A function expression or a local function that returns `self` as the self parameter still fails the JVM's verification when its class is loaded (R-1050 of the revival's gap ledger)." The judge's repair of the merged-diff review then added to that last sentence the clause on the conditional arm, R-1051 (`explorations/compile-ladder/climb-batch-31/JUDGE-review.md`, "Instructions for the repair").
 
 The specification was not built here; the gather builds it once.
 
-Sentences the change makes false: that one, now corrected. `changes.tex:1734` and `Specification/basic/inference.tex:509` name row 307 and stay true. No sentence of the specification names row 991. The skill's `references/revival-changes.md`, "Traits and objects", still says that a compiled body of a self-typed trait that returns `self` fails verification (row 695); it is not this rung's to edit.
+Sentences the change makes false: that one, now corrected. `changes.tex:1734` and `Specification/basic/inference.tex:509` name R-307 and stay true. No sentence of the specification names R-991. The skill's `references/revival-changes.md`, "Traits and objects", still says that a compiled body of a self-typed trait that returns `self` fails verification (R-695); it is not this rung's to edit.
 
 ## Points to report reached
 
 1. Each place where the cast is now emitted, and the test that decides: the table under "What changed and why"; the deciding test is conditions 1 to 4 (`CodeGen.java:7436-7459`).
-2. Row 991's reproducer and row 695's test, failing on the base and passing after: the runs above.
-3. Row 307's `XXXNatOpenRun` and row 815's case: unchanged, by the run `edit4`.
+2. R-991's reproducer and R-695's test, failing on the base and passing after: the runs above.
+3. R-307's `XXXNatOpenRun` and R-815's case: unchanged, by the run `edit4`.
 4. The bytecode of a call that needs no cast, before and after: identical (`KNoCast`, 336 lines of `javap`); the library's jars hold the same count of casts.
 5. The shadow patch still applies: exit 0.
 6. The specification's sentence, before and after: above.
@@ -154,7 +154,7 @@ Sentences the change makes false: that one, now corrected. `changes.tex:1734` an
 ## Decisions
 
 1. **The cast is emitted only for a value that has self's type, at a strict subtype of the trait.** Ways not taken: (a) K1 as written, a cast wherever the value's static type is not a subtype of the declared type by `extends`, which also casts a numeral's own type at a number type and any other place where the checker's types differ, and asks the analyzer a question at every single argument, one of which stopped a link that passes today (`BoolStaticArgRunLink`); (b) the precedent's test, a cast at every difference of the two types, which changes the bytecode of calls that verify today. Evidence: the first whole-suite run's 2 failures; probe D, which shows that the checker gives the reading to `self` only; the library's jars with the same count of casts. The choice is inside K1: every cast it emits is one that K1 emits.
-2. **No cast where the trait lists a type at a `where`-clause variable.** Way not taken: the cast at the checker's type, which moved `XXXNatOpenRun` from `VerifyError` to 'NumberFormatException: For input string: "n#3"'. Evidence: that run. Row 307 keeps its text.
+2. **No cast where the trait lists a type at a `where`-clause variable.** Way not taken: the cast at the checker's type, which moved `XXXNatOpenRun` from `VerifyError` to 'NumberFormatException: For input string: "n#3"'. Evidence: that run. R-307 keeps its text.
 3. **The returned value is cast in `generateActualMethodCode`, through a field that its three callers set.** Ways not taken: a new parameter of `generateActualMethodCode`, which changes four existing lines that other rungs' hunks could meet; the cast in `generateFunctionalBody` alone, as the section's file list reads, which reaches neither row's case, since a trait's default body goes through `generateTraitDefaultMethod`. Evidence: `CodeGen.java:3330-3336` (`generateTraitDefaultMethod` for a trait, `generateFunctionalBody` otherwise).
 4. **A closure's returned value is recorded, not built.** `forFnExpr` and `forLetFn` are outside the members the batch record gives this rung, and rung L compiles an `exit` from inside a function expression, so a line there could meet its hunk. Way not taken: one line in each. Evidence: probes B, G and H; the batch record's "The rule the rungs keep".
 5. **A conditional with `self` in one arm and a listed value in the other is recorded, not built.** The repair is a cast of each arm to the conditional's type, in `forIf`, a member outside this rung's. Evidence: `XXXComprisesValueAtConditionalArmRun`.
@@ -165,10 +165,10 @@ Sentences the change makes false: that one, now corrected. `changes.tex:1734` an
 
 | defect | home | where |
 |---|---|---|
-| `self` passed, bound, assigned or returned at a listed type fails verification (row 991) | 1, repaired | `compiler_tests/ComprisesValueAtListedTypeCompiled` |
-| a default body that returns `self` as the self-type parameter fails verification (row 695) | 1, repaired | `compiler_tests/SelfTypeReturnSelfRun` |
-| a function expression or a local function that returns `self` so fails verification | 2, deferred, the specification settles it | `compiler_tests/XXXComprisesValueFromClosureRun` with `ComprisesValueFromClosureRunLink`; row 1050 |
-| a conditional with `self` in one arm and a listed value in the other fails verification | 2, deferred, the specification settles it | `compiler_tests/XXXComprisesValueAtConditionalArmRun` with `ComprisesValueAtConditionalArmRunLink`; row 1051 |
+| `self` passed, bound, assigned or returned at a listed type fails verification (R-991) | 1, repaired | `compiler_tests/ComprisesValueAtListedTypeCompiled` |
+| a default body that returns `self` as the self-type parameter fails verification (R-695) | 1, repaired | `compiler_tests/SelfTypeReturnSelfRun` |
+| a function expression or a local function that returns `self` so fails verification | 2, deferred, the specification settles it | `compiler_tests/XXXComprisesValueFromClosureRun` with `ComprisesValueFromClosureRunLink`; R-1050 |
+| a conditional with `self` in one arm and a listed value in the other fails verification | 2, deferred, the specification settles it | `compiler_tests/XXXComprisesValueAtConditionalArmRun` with `ComprisesValueAtConditionalArmRunLink`; R-1051 |
 
 The first XXX test added, `XXXComprisesValueFromClosureRun`, was shown red on a changed program: with `fn (): R => R(1, 2)` and `me(): R = R(1, 2)` for one run, `junit.sh xxxred ... ComprisesValueFromClosureRunLink.test XXXComprisesValueFromClosureRun.test` printed `REACHED`, `PASS`, `Did not see expected failure`, `Tests run: 2,  Failures: 1,  Errors: 0`; restored, `Saw expected failure (Exit code != 0)` and `OK (4 tests)` with the second pair.
 

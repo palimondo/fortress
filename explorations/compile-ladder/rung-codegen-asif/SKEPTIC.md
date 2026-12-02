@@ -29,7 +29,7 @@ Under `tmp/rung-codegen-asif/skeptic/p/`, compiled and run on the rung's build (
 
 1. **A defect of the change: at a call with static arguments the assumption was dropped, and the override ran.** `forFunctionalRef` skipped `assumedArgumentsCall` whenever `decoration.length() > 0` (`CodeGen.java:4038` at `e5ed1fc01`), which a functional method of a generic trait always has (its trait's static arguments); `for_RewriteFnApp` sends a call with written static arguments through a closure (`useClosure`), which dispatches; and `forMethodInvocation`'s generic-method branch took the receiver's value and called the virtual method closure. So `GenMeth`, `GenFn` and `GenTraitFn` above compiled to the override's answer, where the old code refused loudly. Forks G1 and G2 name that answer as the way not taken ("a cast and the virtual call, which runs the override", "the assumption ignored at run time, which gives the override", `CLIMB-BATCH-27.md:584-585`). Fixed in `dad6b664d`; below.
 2. **`FnMethArg` stays refused, a reading I leave as the worker's.** The compiled path dispatches a functional method that an object overrides through a top-level overload set over every argument, so the worker's reading that every argument of such a call is dispatched holds on this path; the refusal is loud and its message names it. Not a fix.
-3. **A walk defect the rung's tests did not reach: row 922** (finding 1's `GenMeth` under walk). Home 2: `ProjectFortress/tests/XXXAsIfGenericMethodWalk.fss`; row in `record.md`.
+3. **A walk defect the rung's tests did not reach: R-922** (finding 1's `GenMeth` under walk). Home 2: `ProjectFortress/tests/XXXAsIfGenericMethodWalk.fss`; row in `record.md`.
 4. **The library holds `asif` sites beyond the section's 15.** `grep -n ' asif ' Library/*.fss` also prints `Library/ChunkedSparseArray.fss:124` (`csa(reflect(n),t asif T)`) and `Library/FortressAstUtil.fss:31`, `:36`, components outside the distance stage's fourteen. Neither is measured; `csa` with a generic callee is of the kind finding 1's fix refuses if it is overloaded.
 5. **Failure mode.** The worker's change turned a loud refusal ('Can't compile AsIfExpr') into a quiet wrong value at the three generic forms of finding 1; the fix turns two back into loud refusals and gives the third the specification's value. Elsewhere the rung's refusals stay loud.
 
@@ -56,7 +56,7 @@ Under `tmp/rung-codegen-asif/skeptic/p/`, compiled and run on the rung's build (
 
 ## The correction, `60c468612`
 
-`record.md`: row 818's new line and the FACTS entry name the two new refusals; row 922 added (lint: the number rule only, as the worker's rows).
+`record.md`: R-818's new line and the FACTS entry name the two new refusals; R-922 added (lint: the number rule only, as the worker's rows).
 
 ## Where I differ from the report
 

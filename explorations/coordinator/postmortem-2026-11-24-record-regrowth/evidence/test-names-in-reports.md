@@ -208,7 +208,7 @@ So 80 of the 213 reports already hold one section, headed with "test", that list
 
 Each example quotes the test sentence. The section sizes come from `measure.py`. The sizes for F-306, F-335 and F-363 were also checked with `facts-extract.sh --check`.
 
-1. **F-83, class A, one section headed "The test".** The test sentence reads: "Gated by `tests/StringPieces.fss`, which pins row 607's two wrong `false` answers." It has 83 characters. `compile-ladder/rung-string-slips/REPORT.md` names the test in its cited sections 4 and 8. It also names it in "7. The test", which has 1,135 characters.
+1. **F-83, class A, one section headed "The test".** The test sentence reads: "Gated by `tests/StringPieces.fss`, which pins R-607's two wrong `false` answers." It has 83 characters. `compile-ladder/rung-string-slips/REPORT.md` names the test in its cited sections 4 and 8. It also names it in "7. The test", which has 1,135 characters.
 2. **F-235, class A, JUnit tests under "Defects and their homes".** The test sentence reads: "Gated by `ReductionMemoJUTest`, `ExclusionMemoJUTest` and `TraitTableMemoJUTest`." It has 82 characters. `compile-ladder/rung-solver-speed/REPORT.md` names all three. The smallest section that holds them is "14. Defects and their homes", with 827 characters. The report has no section headed with "test" that holds them.
 3. **F-363, class B, the tests under "The tests", but the entry cites other sections.** The entry has six tests and a test sentence of 315 characters. It cites "Each form on the base and after (points to report)" and "The trees (points to report)" of `compile-ladder/rung-superscript-after/REPORT.md`. All six tests are in "The tests", with 1,501 characters (`facts-extract.sh --check` gives `REPORT.md:61-66 [1500 bytes]`).
 4. **F-335, class B.** The test sentence has 88 characters and names two tests. The entry cites "1. What changed and why" of `compile-ladder/rung-runtime-threads/REPORT.md`. The tests are in "2. The tests", with 5,082 characters (`REPORT.md:60-110 [5083 bytes]`).
@@ -277,7 +277,7 @@ Classes as defined above. "Named in cited reports" counts the entry's tests name
 | F-87 | C | 3 | 1 | 1 | 123 | named part in 1 section(s): "9. Defects, each with its home" 1190 |
 | F-88 | C | 1 | 0 | 0 | 37 | named part in 1 section(s): "12. Defects, and where each is recorded" 1809 |
 | F-89 | B | 1 | 1 | 1 | 38 | one section: "5. What the specification settles", 656 chars |
-| F-91 | A | 1 | 1 | 1 | 39 | one section: "1.4 Row 654: a full range narrowed to an open one (1 site)", 665 chars |
+| F-91 | A | 1 | 1 | 1 | 39 | one section: "1.4 R-654: a full range narrowed to an open one (1 site)", 665 chars |
 | F-92 | B | 1 | 1 | 1 | 30 | 1 section(s): "10. Defects and their homes" 1789 |
 | F-93 | A | 1 | 1 | 1 | 36 | one section: "12. Questions for the curator", 764 chars |
 | F-94 | C | 2 | 1 | 1 | 80 | named part in 1 section(s): "3. Whole suites" 1298 |

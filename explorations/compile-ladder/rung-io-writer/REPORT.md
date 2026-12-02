@@ -1,9 +1,9 @@
 # Rung W, climb batch 27: the writer objects over a Java-backed `JavaBufferedWriter` (P-164)
 
-- problem: every program's `println` writes through `stdOut`, a native object of glue classes that only walk can make (`Library/FortressLibrary.fss:4568-4571`, base `:4543-4546`; base `Library/Writer.fss:20-26`); the review's probes found `BufferedWriter`'s `asString` stopping and a missing file that no `catch` sees (`explorations/reviews/io-objects-carrier-2026-11-06.md:111-162`; rows 899, 902, 903).
+- problem: every program's `println` writes through `stdOut`, a native object of glue classes that only walk can make (`Library/FortressLibrary.fss:4568-4571`, base `:4543-4546`; base `Library/Writer.fss:20-26`); the review's probes found `BufferedWriter`'s `asString` stopping and a missing file that no `catch` sees (`explorations/reviews/io-objects-carrier-2026-11-06.md:111-162`; R-899, R-902, R-903).
 - spec: none; `grep -rln "FileWriteStream\|WriteStream\|BufferedWriter\|stdOut" Specification/` prints nothing.
 - precedent: the walk native object below a library trait, `value object Int extends ZZ32` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:369-376`); the glue's own registration of its constructor (`ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/Writer.java:30-33`); the prelude's trait (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:605-611`); the native over `FlatString` beside an overload over `String` that flattens (`Library/FortressLibrary.fss:4653-4669`, base `:4628-4644`); File's factories beside their objects (`Library/File.fss:20`, `:64`).
-- deviation: `FileWriteStream` stays on its glue, since an object of a native component cannot hold a field under walk (row 926; `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildNativeEnvironment.java:99-150`); `BufferedWriter` passes each write to `under` and buffers nothing of its own (`Library/Writer.fss:38-44`); the trait's excludes clause names `Char` for the prelude's `Character` (`Library/FortressLibrary.fss:1878`); the factories take the prelude's name `makeJavaBufferedWriter` and two new names (`Library/FortressLibrary.fsi:1222-1224`); the trait gains `write(s: String)`, which flattens (`Library/FortressLibrary.fss:1880-1883`); no `throws` clause (`Library/FortressLibrary.fsi:1210-1216`).
+- deviation: `FileWriteStream` stays on its glue, since an object of a native component cannot hold a field under walk (R-926; `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildNativeEnvironment.java:99-150`); `BufferedWriter` passes each write to `under` and buffers nothing of its own (`Library/Writer.fss:38-44`); the trait's excludes clause names `Char` for the prelude's `Character` (`Library/FortressLibrary.fss:1878`); the factories take the prelude's name `makeJavaBufferedWriter` and two new names (`Library/FortressLibrary.fsi:1222-1224`); the trait gains `write(s: String)`, which flattens (`Library/FortressLibrary.fss:1880-1883`); no `throws` clause (`Library/FortressLibrary.fsi:1210-1216`).
 - historical: Library/FortressLibrary.fsi, Library/FortressLibrary.fss, Library/Writer.fsi, Library/Writer.fss, ProjectFortress/LibraryBuiltin/FortressBuiltin.fss, ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java, ProjectFortress/src/com/sun/fortress/nativeHelpers/fileOps.java (`ProjectFortress/src/com/sun/fortress/interpreter/glue/StaticNativeApp.java` is the revival's).
 
 ## What changed and why
@@ -75,7 +75,7 @@ The printed lines under walk, the same on the base copies and on the edit (stand
 
 After the edit and the library order (07:20:41 UTC): `OK (2 tests)`, with 'PASS through jbwStdOut' and 'written through jbwStdErr' printed.
 
-`ProjectFortress/tests/XXXWriterCharSupplementaryWalk.fss`, the expected failure of row 927, through the harness as it is and with `w.write("😀")` in place of the character (`tmp/rung-io-writer/XXXWriterCharSupplementaryWalkRed.fss`), in one call at 07:33:12 UTC:
+`ProjectFortress/tests/XXXWriterCharSupplementaryWalk.fss`, the expected failure of R-927, through the harness as it is and with `w.write("😀")` in place of the character (`tmp/rung-io-writer/XXXWriterCharSupplementaryWalkRed.fss`), in one call at 07:33:12 UTC:
 
     . interpret tmp/h3/tests/XXXWriterCharSupplementaryWalkRed
      Missing expected failure
@@ -94,7 +94,7 @@ No test's verdict changed in either; F-299's refusal tests, `LongStringTests`, `
 
 ## Old against new
 
-`tmp/rung-io-writer/probe/WriterOldNew.fss`, under walk on the old code (`old-fortress.sh`) and on the edit: `println`, `stdOut.write` of `'é'` and of `char(119070)`, a write with no flush before a `println`, `stdErr.write` and `errorPrintln`, a file `Writer` with a character past U+FFFF read back, `print` without a newline, and a last write that nothing flushes. Standard output, standard error and the file are equal by `cmp`. Both drop the unflushed last lines and both write `char(119070)` as U+D11E (bytes `ed 84 9e`): row 927.
+`tmp/rung-io-writer/probe/WriterOldNew.fss`, under walk on the old code (`old-fortress.sh`) and on the edit: `println`, `stdOut.write` of `'é'` and of `char(119070)`, a write with no flush before a `println`, `stdErr.write` and `errorPrintln`, a file `Writer` with a character past U+FFFF read back, `print` without a newline, and a last write that nothing flushes. Standard output, standard error and the file are equal by `cmp`. Both drop the unflushed last lines and both write `char(119070)` as U+D11E (bytes `ed 84 9e`): R-927.
 
 ## Where the fix belongs, and the precedent search
 
@@ -111,32 +111,32 @@ The ladder subset of this change is empty: no file's first error in `exploration
 
 ## What the specification settles
 
-Nothing of the I/O objects: the specification names none of them (the grep above). Row 927's character is settled by `basic/lexical-structure.tex`, "Character Literals", as row 915 reads it.
+Nothing of the I/O objects: the specification names none of them (the grep above). R-927's character is settled by `basic/lexical-structure.tex`, "Character Literals", as R-915 reads it.
 
 ## Sentences made false
 
 - `Specification/appendices/changes.tex:4495`, "The other 143 still name a glue class": 132; the list before it (`:4470-4494`) lacks the writer's seven bindings.
 - F-32's 143 (`explorations/coordinator/FACTS.md:30`): 132; F-299's "306 of the one library's 449 live bindings" (`FACTS.md:134`): 7 more helper bindings, 11 fewer glue bindings, and its carriers lack `JavaBufferedWriter`.
 - The `fortress-repo` skill's `references/interpreter.md:93-96`, "Natives": the list of carriers lacks `JavaBufferedWriter` in `FortressBufferedWriter`.
-- PLAN's N4 writer line (`explorations/coordinator/PLAN.md:57`): `FileWriteStream` did not become a plain object (row 926).
-- Rows 899 and 903 (fixed here); row 902's notes (a note below).
+- PLAN's N4 writer line (`explorations/coordinator/PLAN.md:57`): `FileWriteStream` did not become a plain object (R-926).
+- R-899 and R-903 (fixed here); R-902's notes (a note below).
 - `ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi`'s comment on `builtinPrimitive` stays true.
 
 ## Points to report
 
 - Methods changed in `StaticNativeApp`: `javaFor`, `carried`, `unbox`, `box`, and the comment of `javaForSelf(String)`; the class added, `interpreter/glue/prim/JavaBufferedWriterObject.java` with its nested `Value`; the two table entries, `NamingCzar.java:490-491`.
 - The bindings moved and the two new helpers: the table above.
-- `Writer.fsi` as changed (`Library/Writer.fsi:18-21`); `File.fsi` and `File.fss` unchanged; the last step, `FileWriteStream` as a `WriteStream`, not taken, and `FileWriteStream` left on its glue with its 5 bindings (row 926).
+- `Writer.fsi` as changed (`Library/Writer.fsi:18-21`); `File.fsi` and `File.fss` unchanged; the last step, `FileWriteStream` as a `WriteStream`, not taken, and `FileWriteStream` left on its glue with its 5 bindings (R-926).
 - The tests before and after, the printed lines and `ConcurrentPrinting`: above.
 - The count and the distance tables: both equal to the landed gate's; `fileOps` read whole for the first time, no site came.
 - No printed line changed in my tests or programs; no test's verdict changed in `ant testSystem` or `ant testQuick`.
-- The review's section 2 defects: `BufferedWriter`'s `asString` repaired (row 899); the missing file through `Writer` repaired, and `FileNotFoundException` declared (row 903); a rope to `FileWriteStream` (row 900), its missing `flush` (row 901) and its missing file (row 902's note) stay, filed.
+- The review's section 2 defects: `BufferedWriter`'s `asString` repaired (R-899); the missing file through `Writer` repaired, and `FileNotFoundException` declared (R-903); a rope to `FileWriteStream` (R-900), its missing `flush` (R-901) and its missing file (R-902's note) stay, filed.
 - No file edited beyond those named; no edit of the reader side, of the prelude or of the run-time classes. `Library/File.fss` was edited for one probe and restored; `git diff ed8652dc0 -- Library/File.fss` prints nothing.
 
 ## Decisions
 
-1. `FileWriteStream` stays on its glue in this rung. Evidence: a probe `FileWriteStream` with the field `under: JavaBufferedWriter = makeJavaBufferedWriter(fileName)` inside `File` stopped, 'File.fss:67:56-62: undefined variable [$self]', since walk builds each object of a native component through a glue class and evaluates its fields once per constructor (row 926). Ways not taken: change `BuildNativeEnvironment` to build some objects of a native component as plain objects, an edit of walk outside the rung's files with no rule to tell them apart, since `Int` too has only helper bindings; move `FileWriteStream` into another component, which breaks `File`'s api; end `File`'s nativeness now, which needs `FileReadStream` off its glue, the reader rung's work (fork W3).
-2. The last step, `FileWriteStream` as a `WriteStream` with its `flush` (fork W5), not taken: it needs the object plain, or one more glue binding for `flush`. Rows 900 and 901 stay.
+1. `FileWriteStream` stays on its glue in this rung. Evidence: a probe `FileWriteStream` with the field `under: JavaBufferedWriter = makeJavaBufferedWriter(fileName)` inside `File` stopped, 'File.fss:67:56-62: undefined variable [$self]', since walk builds each object of a native component through a glue class and evaluates its fields once per constructor (R-926). Ways not taken: change `BuildNativeEnvironment` to build some objects of a native component as plain objects, an edit of walk outside the rung's files with no rule to tell them apart, since `Int` too has only helper bindings; move `FileWriteStream` into another component, which breaks `File`'s api; end `File`'s nativeness now, which needs `FileReadStream` off its glue, the reader rung's work (fork W3).
+2. The last step, `FileWriteStream` as a `WriteStream` with its `flush` (fork W5), not taken: it needs the object plain, or one more glue binding for `flush`. R-900 and R-901 stay.
 3. The factories are `makeJavaBufferedWriter(name: FlatString)`, the prelude's name (`CompilerBuiltin.fss:1184`), and `makeJavaBufferedStdOut()` and `makeJavaBufferedStdErr()`. Not taken: the review's sketch's `javaFileWriter` and `javaStdOut`, names that no source of the team uses.
 4. The native object is a private singleton, `JavaBufferedWriterObject`, whose constructor registers itself in its Java constructor, as the glue's `Writer` does. Not taken: registration in `makeNativeObject`, as `Int` and `FlatString` do, which waits for the singleton's evaluation; an object with value parameters that nothing passes. Its singleton holds no writer, since walk evaluates it at load (my first run's stop at `FortressBuiltin.fss:740`).
 5. The value class is nested in the constructor's file under `interpreter/glue/prim/`. Not taken: a class of its own under `interpreter/evaluator/values/`, beside `FString`, a second file for one use.
@@ -148,16 +148,16 @@ Nothing of the I/O objects: the specification names none of them (the grep above
 11. The excludes clause names `Char` where the prelude names `Character`, the one library's name for the type. Not taken: no clause.
 12. No `throws` clause on the trait's methods, as the library raises `IOFailure` and `CastError` without one. Not taken: the prelude's `throws IOException`, a type the one library lacks.
 13. `Writer(fileName: String)` flattens the name by a `typecase` and fails on a string that `asFlatString` leaves not flat, the library's form. Not taken: a factory over `String` in `FortressLibrary`, which adds a public name.
-14. The defect of a character past U+FFFF goes to home 2, an `XXX` walk test, since `lexical-structure.tex` settles what a `Char` is (row 915's citation). Not taken: home 3, a row only.
+14. The defect of a character past U+FFFF goes to home 2, an `XXX` walk test, since `lexical-structure.tex` settles what a `Char` is (R-915's citation). Not taken: home 3, a row only.
 
 ## Defects and their homes
 
-- `BufferedWriter`'s `asString` stops (row 899): home 1, `NativeHelperWriterWalk`'s assert of `b.asString`.
-- No `FileNotFoundException` in the one library, and a missing file through `Writer` that no `catch` sees (row 903; row 902's `Writer` half): home 1, the test's `catch`.
-- `FileWriteStream` cannot become a plain object while `File` is native (row 926): home 3, a row only, since no program shows it but an edit of the library.
-- A rope written to a `FileWriteStream`, and its missing `flush` (rows 900, 901): home 3, rows on record; the walk run stops, so no gated test can pass while they show. Row 901 takes a note.
-- A missing file through `FileWriteStream` (row 902's sibling): home 3, a note on row 902.
-- A `Char` past U+FFFF written through a `Writer` (row 927): home 2, `XXXWriterCharSupplementaryWalk`, and a row.
+- `BufferedWriter`'s `asString` stops (R-899): home 1, `NativeHelperWriterWalk`'s assert of `b.asString`.
+- No `FileNotFoundException` in the one library, and a missing file through `Writer` that no `catch` sees (R-903; R-902's `Writer` half): home 1, the test's `catch`.
+- `FileWriteStream` cannot become a plain object while `File` is native (R-926): home 3, a row only, since no program shows it but an edit of the library.
+- A rope written to a `FileWriteStream`, and its missing `flush` (R-900, R-901): home 3, rows on record; the walk run stops, so no gated test can pass while they show. R-901 takes a note.
+- A missing file through `FileWriteStream` (R-902's sibling): home 3, a note on R-902.
+- A `Char` past U+FFFF written through a `Writer` (R-927): home 2, `XXXWriterCharSupplementaryWalk`, and a row.
 
 ## The relayed request
 

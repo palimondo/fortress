@@ -53,7 +53,7 @@ Commands: `git log --all -- Library/FortressLibrary.fs?` (162 team commits), eac
   - In the component: `+trait Condition[\E\] extends { ZeroIndexed[\E\], SequentialGenerator[\E\] }` with results `Condition[...]` and `+opr [r:Range[\ZZ32\]]: Condition[\E\]`; `Maybe` became `extends { MaybeType, Condition[\T\] }`; `-opr[r:Range[\ZZ32\]]:Maybe[\T\]` was removed from `Just` and `-opr[r:Range[\ZZ32\]]: Nothing[\T\]` from `Nothing`.
   - All 130 later team versions keep these two forms; `UniqueItem` was added later on both sides alike.
 - **`2f26aeded`, 2008-10-08, jmaessen.** In the component: `-getter indices(): CompactFullRange[\ZZ32\] = self.bounds` became `+getter indices(): Generator[\ZZ32\] = self.bounds`, together with `Indexed`'s family moving to `Generator[\I\]`. The api's `Condition` was not touched.
-- **The team's compiler library.** `Library/CompilerLibrary.fsi:193-216` (`^5a68404fd`, David Chase, 2012-07-19) keeps a commented-out api-form copy of the component's `Condition`: `(*) trait Condition[\E extends Equality[\E\]\] (*) extends { ZeroIndexed[\E\], SequentialGenerator[\E\] }`, with `indexValuePairs(): Condition[\(ZZ32,E)\]`, `ivmap: Condition[\G\]`, `indices(): Generator[\ZZ32\]`. The compiler prelude has no `ZeroIndexed` (row 71), and its live `Condition` (`CompilerBuiltin.fsi:652`) is a `SequentialGenerator` only.
+- **The team's compiler library.** `Library/CompilerLibrary.fsi:193-216` (`^5a68404fd`, David Chase, 2012-07-19) keeps a commented-out api-form copy of the component's `Condition`: `(*) trait Condition[\E extends Equality[\E\]\] (*) extends { ZeroIndexed[\E\], SequentialGenerator[\E\] }`, with `indexValuePairs(): Condition[\(ZZ32,E)\]`, `ivmap: Condition[\G\]`, `indices(): Generator[\ZZ32\]`. The compiler prelude has no `ZeroIndexed` (R-71), and its live `Condition` (`CompilerBuiltin.fsi:652`) is a `SequentialGenerator` only.
 - **None of these is one of `exploring.md`'s late positions;** none speaks to this question. No later work after the repository was checked, since this is not a type rule.
 
 ### 2.2 The library's own ways on its other indexed types
@@ -152,7 +152,7 @@ In every row, the gate's other four sites stay: `BIG MIN` twice, the fused arm, 
 
 **How to read the rows:**
 - **A against A+:** the one error is `Boolean`'s. Through the api it inherits `Indexed`'s abstract range subscript (fsi:1319), which no api line covers. Condition's concrete one (fss:1533) shown in the api clears it. This is the same pattern as the 4h follow-on (`export-check-full/REPORT.md` §4.3).
-- **B against B+, my reading of B's stack overflow.** Under B a `Maybe` inherits bodies from both `Condition` and `Indexed`. Walk keeps one by its extends order (ledger row 735). Here it got Indexed's default pair: `indexValuePairs = SimpleIndexValuePairs(self)` (fss:1989-1990) and `indices = self.indexValuePairs.map(...)` (fss:2001-2002), whose `generate` reads `self.g.indices` (fss:3796). The stack alternates between fss:3752 and :3796. B+'s meets clear it: QuickCheckTest passes.
+- **B against B+, my reading of B's stack overflow.** Under B a `Maybe` inherits bodies from both `Condition` and `Indexed`. Walk keeps one by its extends order (ledger R-735). Here it got Indexed's default pair: `indexValuePairs = SimpleIndexValuePairs(self)` (fss:1989-1990) and `indices = self.indexValuePairs.map(...)` (fss:2001-2002), whose `generate` reads `self.g.indices` (fss:3796). The stack alternates between fss:3752 and :3796. B+'s meets clear it: QuickCheckTest passes.
 - **The stock check is silent on B and D's getter pairs.** Under B, the stock distance reports no error for Maybe's two inherited getters `indexValuePairs` and `indices` with unrelated results. Under D it reports `map` and `ivmap` but no getter, for `UniqueItem`. The api today has the same getter pair on `Maybe` (fsi:923 beside fsi:1291) unreported. I did not trace whether the overloading check reads getters (section 5).
 - **Walk under A, A+, A++, A' and R** is untouched by reading: walk runs the component. Under C and D it stays green on these 48 tests, though Boolean and the other `Condition`s stop being `ZeroIndexed` at run time.
 
@@ -161,7 +161,7 @@ In every row, the gate's other four sites stay: `BIG MIN` twice, the fused arm, 
 None recorded, and no ledger row written. Two observations, not reproduced in isolation:
 
 1. **The stock distance flags no inherited getter pair with unrelated result types.** This holds for Maybe's `indexValuePairs` (fsi:923 against fsi:1291) today, and for `Maybe` under B and `UniqueItem` under D, while it flags `map` and `ivmap` there. `ledger-find:getter*` and `ledger-find:getters` show no such row. Not traced.
-2. **B's walk stop** is ledger row 735's order rule meeting Indexed's mutually defined defaults. Row 735 holds the mechanism, so no new row.
+2. **B's walk stop** is ledger R-735's order rule meeting Indexed's mutually defined defaults. R-735 holds the mechanism, so no new row.
 
 ## 6. Sentences of the specification made false
 
@@ -195,7 +195,7 @@ None. Part IV changes in the api lines of section 3 for every way except B and E
    - Without the subscript line, `Boolean` in `FortressBuiltin` gets 1 `abstract-method` error (5→6).
    - Taking Just's and Nothing's api subscripts out as well (A++) gives 40 entries; Just's entry then names `SQCAP`.
    - Shown by: the stock distance stage and `harness-one.sh` on the 48 tests (§4).
-3. **The api's hierarchy written into the component (B) needs Maybe's meets.** Without them, walk's `QuickCheckTest` overflows the stack (row 735's order picks Indexed's default `indices` and `indexValuePairs` pair). With them (B+), distance 5, 40 entries, 48/48. Shown by: §4.
+3. **The api's hierarchy written into the component (B) needs Maybe's meets.** Without them, walk's `QuickCheckTest` overflows the stack (R-735's order picks Indexed's default `indices` and `indexValuePairs` pair). With them (B+), distance 5, 40 entries, 48/48. Shown by: §4.
 4. **`ZeroIndexed` on neither (C) costs 3 typecheck errors** in `String` and `FlatString`'s `splitWithOffsets`. On `UniqueItem` without meets (D), it costs 6 overloading errors. Shown by: §4.
 
 ## 9. Commands

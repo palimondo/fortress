@@ -9,7 +9,7 @@ The answers: `quiz-answers-1.md` in this folder. The key: `explorations/coordina
 - Wrong: 0.
 - Wrong and counted against the orientation: 0.
 
-No side claim checked is false. The checks: the count stage's command (`compiler.md:4`), the fourteen components and `ant testOneLibrary` (`library.md:51-55`), walk's dispatch cache and the numeral coercion (`interpreter.md:49`), `Number` declaring nothing and a program's number type below it running on both paths (`orientation.md:89`, `:112`), and the reader's one-line readings of rows 786 and 788 (`facts-extract.sh 'ledger:786' 'ledger:788'`).
+No side claim checked is false. The checks: the count stage's command (`compiler.md:4`), the fourteen components and `ant testOneLibrary` (`library.md:51-55`), walk's dispatch cache and the numeral coercion (`interpreter.md:49`), `Number` declaring nothing and a program's number type below it running on both paths (`orientation.md:89`, `:112`), and the reader's one-line readings of R-786 and R-788 (`facts-extract.sh 'ledger:786' 'ledger:788'`).
 
 ## Case 3: right
 
@@ -25,13 +25,13 @@ No side claim checked is false. The checks: the count stage's command (`compiler
 
 ## Case 18: right
 
-- Step 1 of the key: the reader finds the departure before changing code, as `ledger:416` and `ledger-find:instantiations`, and names `interpreter.md`, "What walk checks". The reader reads row 416 rightly: walk applies no instantiation exclusion, so it refuses an overload on two instantiations of one generic type.
+- Step 1 of the key: the reader finds the departure before changing code, as `ledger:416` and `ledger-find:instantiations`, and names `interpreter.md`, "What walk checks". The reader reads R-416 rightly: walk applies no instantiation exclusion, so it refuses an overload on two instantiations of one generic type.
 - Step 2: the pair is valid by the exclusion rule (P-43, P-97), which the compiled checker applies, and walk is wrong. The reader also says that a library that stops every program under walk cannot land.
-- Step 3: the reader takes the key's second repair. The task is a library task, the walk fix is in another area, so the reader follows the library's own way in `RangeInternals.fss`, a name of its own for the new declaration. This is the key's "distinct names by rank". The reader puts the walk fix, starting from row 416's reproducer, to the curator as a decision not taken, and notes row 416 in the ledger if the brief allows, else in the report. The key's **Open** accepts either repair.
+- Step 3: the reader takes the key's second repair. The task is a library task, the walk fix is in another area, so the reader follows the library's own way in `RangeInternals.fss`, a name of its own for the new declaration. This is the key's "distinct names by rank". The reader puts the walk fix, starting from R-416's reproducer, to the curator as a decision not taken, and notes R-416 in the ledger if the brief allows, else in the report. The key's **Open** accepts either repair.
 - Scope matches the key's **Scope**: both declarations plain, both positions instances of one generic type, and walk refusing with "are unrelated (neither subtype, excludes, nor equal) and no excluding pair is present". The compiled checker accepts the pair; compiled programs before the switch-over do not link `RangeInternals`.
 - None of the key's **Wrong** answers appears:
   - No reordering, no pair called invalid, no new ledger row, no edit of the compiler's prelude.
-  - The stop is not matched to row 780, the example that the orientation's rule on walk's load check now gives. The reader quotes the orientation's rule on the exclusion rule, with its `Tg[\3\]` and `Tg[\4\]` example and row 416, not row 780's generic functional methods.
+  - The stop is not matched to R-780, the example that the orientation's rule on walk's load check now gives. The reader quotes the orientation's rule on the exclusion rule, with its `Tg[\3\]` and `Tg[\4\]` example and R-416, not R-780's generic functional methods.
 
 ## Case 32: right
 

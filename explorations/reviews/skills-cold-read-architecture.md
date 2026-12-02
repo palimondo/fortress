@@ -60,7 +60,7 @@ Most costly first. The sections below give the detail.
 6. **"See the test fail."** TW:81 is written for a plain test. For an XXX test, "fail" means the harness reports it green (TW:3, TW:104). A worker who reads "The order" (TW:78) before "Writing an `XXX` test" (TW:90) may expect red.
 7. **Promote before the fix.** TW:111: "Before you edit the code, remove the prefix ... Rename each file with `git mv`". The XXX test from step 3 is untracked, so `git mv` refuses it (finding 2). The promoted names and keys must be invented (finding 3). TW:111 also says "give the test a plain name by its topic", and that name may differ from the stem of `NameLink.test`.
 8. **Fix and rebuild.** B&C:105: "After a build that started the caches again, run the library order before the next compiled run." Each iteration costs about 2 to 3 minutes (finding 6). A suite target can empty the caches too (finding 5).
-9. **Diagnose.** SKILL:85 names the class loader and its open rows 408 and 559. That helps. SKILL:83: "These classes are never on disk." The four files give no way to look at an instantiated class after a `VerifyError`.
+9. **Diagnose.** SKILL:85 names the class loader and its open R-408 and R-559. That helps. SKILL:83: "These classes are never on disk." The four files give no way to look at an instantiated class after a `VerifyError`.
 10. **Whole suite.** TR:66 covers a code-generator edit: own tests, and "the four-thread atomic runs if `compiler.md` asks for them". It does not name an edit of the run time or the class loader. That edit falls under TR:67, with the same answer.
 11. **Threads.** TW:120: "For one thread, run the program directly with the prefix `FORTRESS_THREADS=1`". For a compiled test, a direct run is `fortress compile` and then `fortress run P` (SKILL:26). Neither the working directory nor the form of `P` is given here.
 
@@ -168,7 +168,7 @@ Ranked by cost.
 | 16 | `default_repository/caches` is at the root of the tree. | The jar check and the build's messages. | Inference from B&C:43 | Medium-high |
 | 17 | The Bash tool stops a foreground command at 120 s by default. | Choosing which builds go to the background (B&C:103: up to about 140 s). | Prior knowledge of the tool; the skill sends this to `session.md` | High |
 | 18 | Ant exits non-zero on `BUILD FAILED`, unlike `harness-one.sh` and `junit.sh`. | Reading results by exit code. | Prior knowledge of Ant | High |
-| 19 | Ledger rows are found by searching for the row's number in `explorations/fortress-gap-ledger.md`. | SKILL:85 (rows 417, 408, 559), TW:23 (row 454). | Guess | Medium |
+| 19 | Ledger rows are found by searching for the row's number in `explorations/fortress-gap-ledger.md`. | SKILL:85 (R-417, R-408, R-559), TW:23 (R-454). | Guess | Medium |
 | 20 | `ant` is on the PATH after the setup lines. | Every build. | Guess | Medium |
 
 **A worker would act wrongly without these:** 1 (a missed suite), 2 (a refused rename), 3 (an invented test with no value check), 4 (a stub-linked failure taken for a defect), 5 (a red, or falsely green, XXX run), 6 (stale classes), 7 (a skipped suite, or a commit against the brief), 8 (the wrong library's step), and 10 (poisoned caches, if the guess is wrong). The others (9, 11 to 20) cost a search or a question.

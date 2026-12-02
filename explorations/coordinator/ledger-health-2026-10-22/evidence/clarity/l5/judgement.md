@@ -1,4 +1,4 @@
-<!-- Ledger clarity pass, chunk l5: the judge's verdict on each of the ten rewritten rows (665, 670, 682, 695, 697, 701, 713, 723, 726, 759) and on the chunk's closes, with the corrections made from the check's sources. -->
+<!-- Ledger clarity pass, chunk l5: the judge's verdict on each of the ten rewritten rows (R-665, R-670, R-682, R-695, R-697, R-701, R-713, R-723, R-726, R-759) and on the chunk's closes, with the corrections made from the check's sources. -->
 
 # Chunk l5: judgement
 
@@ -21,8 +21,8 @@ Result: 10 applied (7 as the check passed them, 3 with the check's corrections),
 
 ## Closes
 
-None proposed, none applied. Row 665's `override` half is fixed (`efd6bb2f2`), but its abstract half stands (`Constructor.java:263`, `:431`), so the row is rewritten, not closed.
+None proposed, none applied. R-665's `override` half is fixed (`efd6bb2f2`), but its abstract half stands (`Constructor.java:263`, `:431`), so the row is rewritten, not closed.
 
 ## The chunk's questions
 
-`questions.md` has no investigate question. Its two side questions (row 723's trait face under walk since `5262a2412`; row 697's shortcut against the library's `distribute` since row 433's fix) concern notes that the new lines pin to the commit where each was measured. The check's offered run for row 713 (walk on its pair at `HEAD`) is the same kind: the new line says the message is not measured since `14e91723f`. None is queued.
+`questions.md` has no investigate question. Its two side questions (R-723's trait face under walk since `5262a2412`; R-697's shortcut against the library's `distribute` since R-433's fix) concern notes that the new lines pin to the commit where each was measured. The check's offered run for R-713 (walk on its pair at `HEAD`) is the same kind: the new line says the message is not measured since `14e91723f`. None is queued.

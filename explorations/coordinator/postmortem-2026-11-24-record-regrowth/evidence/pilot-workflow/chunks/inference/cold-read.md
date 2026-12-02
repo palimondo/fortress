@@ -17,8 +17,8 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and term loo
 
 ## F-73 The compiled checker infers a generic's static arguments with coercion
 
-- **Established:** Suppose a type parameter is the whole declared type of every parameter it occurs in, as `T` in `pick[\T\](x: T, y: T)`. The compiled checker then sets it to the narrowest type that every argument converts into and that its bound allows. For example, a call with one `ZZ32` and one `ZZ64` argument is set at `ZZ64`. Walk gets the same answer from run-time types (F-137). A declaration that needs coercion ranks below one that needs none. A tie among declarations that need coercion is refused ("Ambiguous coercion"), except in three narrow cases. A tie that differs only at an argument where the call passes a numeral is settled by the checker's reading of the numeral (P-173, F-342). The coercion attempt refuses a call that has an untyped function argument (row 507), and a call with more than 64 combinations of candidate types (row 506).
-- **Conditions:** The compiled checker only, except the sentence about walk. The parameter must be the whole type at every place it occurs. Rows 506 and 507 are the limits.
+- **Established:** Suppose a type parameter is the whole declared type of every parameter it occurs in, as `T` in `pick[\T\](x: T, y: T)`. The compiled checker then sets it to the narrowest type that every argument converts into and that its bound allows. For example, a call with one `ZZ32` and one `ZZ64` argument is set at `ZZ64`. Walk gets the same answer from run-time types (F-137). A declaration that needs coercion ranks below one that needs none. A tie among declarations that need coercion is refused ("Ambiguous coercion"), except in three narrow cases. A tie that differs only at an argument where the call passes a numeral is settled by the checker's reading of the numeral (P-173, F-342). The coercion attempt refuses a call that has an untyped function argument (R-507), and a call with more than 64 combinations of candidate types (R-506).
+- **Conditions:** The compiled checker only, except the sentence about walk. The parameter must be the whole type at every place it occurs. R-506 and R-507 are the limits.
 - **Consequence:** A mixed-width call to such a generic gives the same instance on both paths, so a worker need not write the static argument there. Avoid untyped function arguments, and avoid calls with very many candidate types, where the coercion attempt is needed.
 - **Evidence:** `compiler_tests/InferCoercionShapes` and `XXXInferAmbiguousCoercion`; `compile-ladder/rung-inference-checker/REPORT.md` section 3.2.
 - **Could not resolve:**
@@ -35,13 +35,13 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and term loo
   3. coercion with the expected type;
   4. coercion without the expected type.
 
-  Attempts 1 and 3 follow the curator's decision P-49. A worker chose attempts 2 and 4 (decision D4). Attempt 2 accepts a call whose untyped function argument only the expected type fixes (row 507). An argument of intersection type fixes the parameter at the whole intersection (row 541). The run time has no class for an intersection type, so such an instance dies when its class loads (row 559).
+  Attempts 1 and 3 follow the curator's decision P-49. A worker chose attempts 2 and 4 (decision D4). Attempt 2 accepts a call whose untyped function argument only the expected type fixes (R-507). An argument of intersection type fixes the parameter at the whole intersection (R-541). The run time has no class for an intersection type, so such an instance dies when its class loads (R-559).
 - **Conditions:** The compiled checker. The attempt order applies only when an expected type exists. The run-time death applies to instances at intersection types.
 - **Consequence:** Attempts 2 and 4 are a worker's choice, not the curator's, and could be revisited. A program meant for the compiled path should not let a generic be instantiated at an intersection type, whether through several bounds or through an intersection-typed argument, because the run fails as the class loads.
 - **Evidence:** `compiler_tests/InferResultOnly*` and `InferContextKeepsFit`; `compile-ladder/rung-instance-bound/REPORT.md` sections 1 and 7; decision record D4.
 - **Could not resolve:**
-  - "such an instance" (row 559). It could mean the instance from row 541 (an intersection-typed argument), or also the instance that the title describes (the intersection of several upper bounds). If it means the second, every generic with two upper bounds and no fixing argument dies at run time on the compiled path. Read two ways; unclear wording.
-  - Row 507 appears here as something attempt 2 accepts, and in F-73 as something the coercion attempt refuses. The reader must work out that both are true, and it is unclear whether row 507 is still open. Unclear wording.
+  - "such an instance" (R-559). It could mean the instance from R-541 (an intersection-typed argument), or also the instance that the title describes (the intersection of several upper bounds). If it means the second, every generic with two upper bounds and no fixing argument dies at run time on the compiled path. Read two ways; unclear wording.
+  - R-507 appears here as something attempt 2 accepts, and in F-73 as something the coercion attempt refuses. The reader must work out that both are true, and it is unclear whether R-507 is still open. Unclear wording.
   - "kept when the result converts to it". "It" means the expected type. This is resolvable, but it takes a second reading.
   - "BottomType" here and "Bottom" in F-141. They are presumably the same empty type. Minor.
 
@@ -57,8 +57,8 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and term loo
 
 ## F-221 The compiled checker retries a call written as another call's argument
 
-- **Established:** Suppose the enclosing call is not accepted as written. The checker then retypes an inner call, written as its argument, against the parameter type of each declaration of the enclosing call. This implements P-51 under P-49, so a declaration that accepts the call as written is never skipped. A reduction is a call of `__bigOperator` with the big operator as an argument, so the retry gives the big operator the reduction's expected type (F-364). Suppose a multifix declaration accepts a chain `a OPLUS b OPLUS c` only through the retry. Then that multifix declaration runs, not the binary one. Walk gives such an argument no expected type (row 705).
-- **Conditions:** Only when the enclosing call fails without the retry. Compiled checker only; walk differs (row 705).
+- **Established:** Suppose the enclosing call is not accepted as written. The checker then retypes an inner call, written as its argument, against the parameter type of each declaration of the enclosing call. This implements P-51 under P-49, so a declaration that accepts the call as written is never skipped. A reduction is a call of `__bigOperator` with the big operator as an argument, so the retry gives the big operator the reduction's expected type (F-364). Suppose a multifix declaration accepts a chain `a OPLUS b OPLUS c` only through the retry. Then that multifix declaration runs, not the binary one. Walk gives such an argument no expected type (R-705).
+- **Conditions:** Only when the enclosing call fails without the retry. Compiled checker only; walk differs (R-705).
 - **Consequence:** An argument can get its static arguments from the enclosing call's parameter type on the compiled path, but not under walk. So a program for both paths should write the static arguments of a generic call nested as an argument whenever the call needs them.
 - **Evidence:** `compiler_tests/InferCallArgument*` and `InferBigOperatorExpectedType`; `compile-ladder/rung-argument-context/REPORT.md` sections 1, 5 and 8, and `SKEPTIC.md` finding 5.
 - **Could not resolve:**
@@ -74,18 +74,18 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and term loo
 - **Could not resolve:**
   - "`SUM e` over a collection `e`, and `x DOT y`, need no static argument". The entry does not say why: does the collection's element type supply the identity, or is the identity not needed? It also does not say on which path. Elsewhere F-364 says no `SUM` needs a written argument for the checker, so this sentence must mean something narrower, such as walk, or the library's own definitions. Read two ways; unclear wording.
   - "clause form". I take it to mean `SUM[j <- g] body`, as opposed to `SUM e`. Not defined in the skill; inferred from the contrast.
-  - "witness `typecase`". This is described, but not why a `() -> T` thunk is needed. I take it that the thunk carries `T` without a value, so that an empty reduction still knows its type. It also does not say what happens for a non-number `T`. library.md: `CastError`, row 436. Partly a language concept.
+  - "witness `typecase`". This is described, but not why a `() -> T` thunk is needed. I take it that the thunk carries `T` without a value, so that an empty reduction still knows its type. It also does not say what happens for a non-number `T`. library.md: `CastError`, R-436. Partly a language concept.
   - "its one clause-form sum". This implies C4 has other sums, in non-clause form. Their status is not stated.
 
 ## F-364 The compiled checker instantiates a reduction that writes no static argument by its expected type, else by its body's type
 
 - **Established:** If a reduction with no written static argument is accepted as written, nothing changes. A reduction is accepted as written where the big operator alone has an instance, that is, where its bound is plain or it has no static parameter. Otherwise, or where the result does not convert to the expected type, the checker tries two static arguments in turn: the expected type, then the body's type. It tries each only where it meets the big operator's bound, and keeps the first that is accepted and converts. A call's argument has no expected type where the call is accepted without one (P-51), so a reduction there runs at its body's type. So `SUM`, `PROD`, `BIG MIN` and `BIG MAX` need no written static argument for the checker.
 - **Conditions:**
-  - At a method's return type, a field, a top-level variable and an assignment, the two paths pick different instances (row 1008).
-  - A big operator with two or more static parameters is refused (row 1007).
-  - Where the bound names its parameter, a type error in the body is reported as the big operator's refusal (row 1015).
-- **Consequence:** For the compiled path alone, the static argument can be left out. A program for both paths must write it at a method return, a field, a top-level variable and an assignment. When a reduction is refused, suspect the body (row 1015).
-- **Evidence:** `compiler_tests/InferBigOperatorSelfBound`; `compile-ladder/rung-static-argument-inferred/REPORT.md`, "Step 1, row 731: the reduction".
+  - At a method's return type, a field, a top-level variable and an assignment, the two paths pick different instances (R-1008).
+  - A big operator with two or more static parameters is refused (R-1007).
+  - Where the bound names its parameter, a type error in the body is reported as the big operator's refusal (R-1015).
+- **Consequence:** For the compiled path alone, the static argument can be left out. A program for both paths must write it at a method return, a field, a top-level variable and an assignment. When a reduction is refused, suspect the body (R-1015).
+- **Evidence:** `compiler_tests/InferBigOperatorSelfBound`; `compile-ladder/rung-static-argument-inferred/REPORT.md`, "Step 1, R-731: the reduction".
 - **Could not resolve:**
   - "plain bound". I read it as a bound that does not name the parameter itself, unlike `T extends AdditiveGroup[\T\]`. Inferred from the contrast with "the bound names its parameter", and from F-285's "plain-bounded". Not defined; minor.
   - "the big operator alone has an instance". I read it as: the big operator's static parameter can be set from its bound alone. Unclear wording, but resolvable through the parenthesis that follows.
@@ -93,14 +93,14 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and term loo
 ## F-365 The compiled checker instantiates a reference to a generic function by the arrow type that receives it
 
 - **Established:** Take a name with a single declaration that has static parameters. Where it is referenced without static arguments at a place that expects an arrow type, the checker instantiates it from that arrow type. As a call's argument, it is retyped in the retry (F-221). A static parameter that the arrow type's domain does not fix, such as one that only the return type mentions, is refused with a message that names it. Applying the value of an untyped binding is refused.
-  - Refused or stopped: a name with several declarations of which one is generic (row 1009); an untyped binding that is never applied (row 1010).
-  - Accepted, then dead at run time: a reference where the expected type is not an arrow type, such as a parameter of type `Any` (row 1012); a generic trait's functional method passed as a value inside the trait (row 1013).
+  - Refused or stopped: a name with several declarations of which one is generic (R-1009); an untyped binding that is never applied (R-1010).
+  - Accepted, then dead at run time: a reference where the expected type is not an arrow type, such as a parameter of type `Any` (R-1012); a generic trait's functional method passed as a value inside the trait (R-1013).
   - Not compiled by any test: the model's row lift `rows(rmsn, x)`, where the generic callee's other argument fixes the sizes.
 - **Conditions:** One declaration, no static arguments written, an arrow type expected.
 - **Consequence:** On the compiled path, pass a generic function only at a fully determining arrow type, and give it a single declaration. Do not pass it at `Any`, and do not bind it untyped. Whether the model's row lift compiles is unknown.
-- **Evidence:** `compiler_tests/*GenericFunctionAsValue*Compiled`; `compile-ladder/rung-static-argument-inferred/REPORT.md`, "Step 2, row 758".
+- **Evidence:** `compiler_tests/*GenericFunctionAsValue*Compiled`; `compile-ladder/rung-static-argument-inferred/REPORT.md`, "Step 2, R-758".
 - **Could not resolve:**
-  - "The applied value of an untyped binding is refused", beside "an untyped binding never applied (row 1010)" under "Refused or stopped". Together they suggest every untyped binding of a generic function fails, whether applied or not. But which outcome is a refusal (a type error) and which a "stop" (a crash or a code-generator wall)? "Refused or stopped" does not pair outcomes with rows. Unclear wording.
+  - "The applied value of an untyped binding is refused", beside "an untyped binding never applied (R-1010)" under "Refused or stopped". Together they suggest every untyped binding of a generic function fails, whether applied or not. But which outcome is a refusal (a type error) and which a "stop" (a crash or a code-generator wall)? "Refused or stopped" does not pair outcomes with rows. Unclear wording.
   - "untyped binding". I take it to mean `f = g` with no type annotation. Not defined.
   - The row-lift sentence. It does not say whether the checker is expected to accept the row lift by the retry rule, or whether this is an open risk for compiling microGPT. "rmsn" is a model function that is not explained (presumably RMS norm). Unclear wording for the consequence.
 
@@ -111,12 +111,12 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and term loo
   - a local variable declared with an arrow type;
   - a variable of arrow type at an assignment, including a mutable top-level variable.
 
-  A generic callee's static parameters are fixed by its other arguments first, so `rows(rmsn, x)` runs with `rmsn` at the right sizes. At an open arrow type, at `Any`, at a type parameter and at an untyped place, the value stays generic, and each application infers its own static arguments (row 1021). Of these places, the compiled checker refuses the open arrow type and the untyped place, and accepts `Any`, whose compiled run dies (row 1012). An overloaded name's value keeps its generic declarations, so `pick(twice)` runs the `pick` declared over an arrow type, not `pick(x: Any)`. No test pins this.
-- **Conditions:** Walk. Defects: an immutable top-level variable keeps the generic value (row 1019); a callee's type parameter that only a value's run-time type fixes refuses the function (row 1018); a function declared in a block with its own static parameters does not run, whether called or passed (row 1020).
+  A generic callee's static parameters are fixed by its other arguments first, so `rows(rmsn, x)` runs with `rmsn` at the right sizes. At an open arrow type, at `Any`, at a type parameter and at an untyped place, the value stays generic, and each application infers its own static arguments (R-1021). Of these places, the compiled checker refuses the open arrow type and the untyped place, and accepts `Any`, whose compiled run dies (R-1012). An overloaded name's value keeps its generic declarations, so `pick(twice)` runs the `pick` declared over an arrow type, not `pick(x: Any)`. No test pins this.
+- **Conditions:** Walk. Defects: an immutable top-level variable keeps the generic value (R-1019); a callee's type parameter that only a value's run-time type fixes refuses the function (R-1018); a function declared in a block with its own static parameters does not run, whether called or passed (R-1020).
 - **Consequence:** The model's row lift works under walk. For both paths, pass generic functions at closed arrow types. Do not declare generic local functions. Do not depend on immutable top-level variables of arrow type being instantiated.
 - **Evidence:** `tests/GenericFunctionAsValueWalk`, `GenericFunctionRowLiftWalk`, `GenericFunctionAssignedWalk`; `compile-ladder/rung-generic-function-value/REPORT.md`, "The rule as built".
 - **Could not resolve:**
-  - Row 1021. It is unclear whether the value staying generic is a defect or the intended rule, since it is not listed under "Defects". Read two ways; unclear wording.
+  - R-1021. It is unclear whether the value staying generic is a defect or the intended rule, since it is not listed under "Defects". Read two ways; unclear wording.
   - "a callee's type parameter that only a value's run-time type fixes refuses the function". Who refuses: dispatch at the call? And "the function" means the generic function passed as a value? Unclear wording.
   - The `pick(twice)` example. It does not say what `twice` is (an overloaded name with generic declarations, presumably), or why that matters for choosing the overload of `pick`. Unclear wording.
 
@@ -125,13 +125,13 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and term loo
 - **Established:** Under walk, a type parameter that nothing at a call fixes takes its declared bound. A "lone" parameter (F-137) with no narrowest candidate takes its bound where every argument is below the bound, and otherwise the arguments' join.
   - A parameter that the parameter types mention only in function domains, an odd number of arrows deep and never inside a static argument (contravariant), is bounded by the arguments only from above. With nothing from below, it takes the meet of its declared bound and those upper bounds.
   - An F-bounded parameter stays open (F-143).
-  - A parameter that only another fixed parameter's bound mentions takes that parameter's instance (row 592).
+  - A parameter that only another fixed parameter's bound mentions takes that parameter's instance (R-592).
   - A lone parameter whose bound mentions a static parameter takes the arguments' narrowest common supertype, never its bound.
 - **Conditions:** Walk. Two of these defaults are a worker's choice (D3, D5); the rest implement P-48. Expected-failure defects:
-  - bounds walk cannot meet: two bounds (row 591), and two upper bounds from two function arguments (row 616);
-  - `Bottom` kept for a parameter bounded only from above whose bound mentions another static parameter (row 612);
-  - `Bottom` kept for a parameter that only an untyped function expression's result fixes (row 587);
-  - a generic passed over at dispatch when its arguments have several minimal common supertypes (row 589). A repair of this would change which declaration runs.
+  - bounds walk cannot meet: two bounds (R-591), and two upper bounds from two function arguments (R-616);
+  - `Bottom` kept for a parameter bounded only from above whose bound mentions another static parameter (R-612);
+  - `Bottom` kept for a parameter that only an untyped function expression's result fixes (R-587);
+  - a generic passed over at dispatch when its arguments have several minimal common supertypes (R-589). A repair of this would change which declaration runs.
 - **Consequence:** A worker can predict walk's instance for unfixed or contravariant parameters. In the defect cases, write the static arguments.
 - **Evidence:** `tests/Infer*Walk.fss`; `compile-ladder/rung-walk-instance/REPORT.md` section 2; `compile-ladder/rung-walk-meet/REPORT.md` section 1; decision record D3 and D5.
 - **Could not resolve:**
@@ -140,7 +140,7 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and term loo
   - "takes its bound where every argument is below it, else the arguments' join", against "takes its arguments' narrowest common supertype, never its bound". It is unclear whether "join" and "narrowest common supertype" are the same thing (the skill defines join as the least common supertype). The two sentences read as different rules for subtly different cases, and the difference is hard to state. Unclear wording.
   - "A worker chose two defaults (D3 and D5)". It does not say which of the listed rules they are, so a worker cannot tell which rules are the curator's (P-48) and which are open to revision. Unclear wording, because the information is missing.
   - "F-bounded". The skill describes it as a bound that names the parameter itself. Resolved.
-  - "two bounds (row 591)". This presumably means a parameter declared with two bounds. Unclear wording.
+  - "two bounds (R-591)". This presumably means a parameter declared with two bounds. Unclear wording.
 
 ## F-242 `SUM`'s fusion pairs with `MAX` and `MIN` hold no site of the distance
 
@@ -157,13 +157,13 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and term loo
 
 ## F-248 Under walk, the team's generic `distribute` over `K`, with no `distribute(r: Any)` beside it, keeps every fused answer
 
-- **Established:** Under walk, the generic `distribute` over `K` gives the same results for every fused reduction, with no catch-all `distribute(r: Any)` overload. A nested reduction with no fused pair also runs. `GeneratorDeclarations` and microGPT's quick pair keep their answers. `MAX` and `MIN` over `SUM`, and `SUM` over `PROD`, still fuse. A `SUM` of `SUM`s over a generator of generators runs, because walk infers a generic method's static arguments (F-253). Writing `r.distribute[\L1\](q)` explicitly stops every fused pair (row 744).
+- **Established:** Under walk, the generic `distribute` over `K` gives the same results for every fused reduction, with no catch-all `distribute(r: Any)` overload. A nested reduction with no fused pair also runs. `GeneratorDeclarations` and microGPT's quick pair keep their answers. `MAX` and `MIN` over `SUM`, and `SUM` over `PROD`, still fuse. A `SUM` of `SUM`s over a generator of generators runs, because walk infers a generic method's static arguments (F-253). Writing `r.distribute[\L1\](q)` explicitly stops every fused pair (R-744).
 - **Conditions:** Walk.
 - **Consequence:** Leave the generic `distribute` without an explicit static argument at its call, and do not add a `distribute(r: Any)` overload.
 - **Evidence:** `tests/NestedReductionFusion`; `GeneratorDeclarations` and the quick pair, as named. No "Gated by" line. `perf-probes/generic-distribute/REPORT.md` section 5.
 - **Could not resolve:**
   - "with no `distribute(r: Any)` beside it". It is unclear whether this describes the present library (such an overload was removed or never existed), or a variant that was tested. Read two ways.
-  - "stops every fused pair" (row 744). It could mean the fusion is no longer used (correct results, slower) or that fused pairs fail. Read two ways; unclear wording.
+  - "stops every fused pair" (R-744). It could mean the fusion is no longer used (correct results, slower) or that fused pairs fail. Read two ways; unclear wording.
   - "keeps every fused answer". Keeps compared with what: with a version that had the `Any` overload? Unclear wording.
   - It is unclear whether the explicit `r.distribute[\L1\](q)` is in the library today or was only a probe. Unclear wording.
   - "fused" and "fusion": the same lacking concept as in F-242.
@@ -176,7 +176,7 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and term loo
   - each `cond` call in `Condition`'s methods.
 
   `__bigOperator2`'s fused arm casts its result to `O0`. The unwritten ones are reductions over plain-bounded big operators (`BIG ||`, `BIG AND`, `BIG OR`), which the checker takes at their bound, or over `BIG LEXICO`, which has no static parameter. The checker could infer the unwritten arguments (F-364), but the sites stay written. A `cond` call writes the call's result type, such as `cond[\Maybe[\G\]\]`, because its branches answer a `Maybe`, a `Condition` or a `Generator`. The fused arm uses the library's cast for an arm whose type a `typecase` cannot show (F-264). So these declarations give no error site in the distance stage (F-53).
-- **Conditions:** Only the components that the distance stage checks. `PureList`, outside them, writes none at its strided subscript. Under walk, that subscript answers a list of objects at their elements' run-time types (row 824).
+- **Conditions:** Only the components that the distance stage checks. `PureList`, outside them, writes none at its strided subscript. Under walk, that subscript answers a list of objects at their elements' run-time types (R-824).
 - **Consequence:** Keep the written static arguments; do not remove them because the checker could infer them. When adding such a reduction, comprehension or `cond` call to these components, write its static argument. `PureList`'s strided subscript is a known gap.
 - **Evidence:** the distance stage; `tests/WrittenReductionArgumentsWalk`, `GeneratorDeclarations`; `compile-ladder/rung-body-arguments/REPORT.md`; `compile-ladder/rung-generator-slips/REPORT.md` section 5.
 - **Could not resolve:**
@@ -184,4 +184,4 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and term loo
   - "fused arm". This presumably means the branch of `__bigOperator2` that handles a fused pair. Library concept that I lack (see F-242). library.md says no desugaring calls `__bigOperator2`, so it is unclear when that arm runs.
   - "an arm whose type a `typecase` cannot show". This is unclear: does it mean the type cannot be established by a `typecase` clause? Unclear wording.
   - "`cond`" and "`Condition`". These are library names that the skill does not explain. Library concept.
-  - "answers a list of objects at their elements' run-time types" (row 824). This implies the list's element type is wrong, the join of run-time types instead of the declared element type. It is stated obliquely; unclear wording.
+  - "answers a list of objects at their elements' run-time types" (R-824). This implies the list's element type is wrong, the join of run-time types instead of the declared element type. It is stated obliquely; unclear wording.

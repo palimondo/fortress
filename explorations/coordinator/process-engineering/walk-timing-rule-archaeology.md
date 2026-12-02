@@ -145,7 +145,7 @@ The coordinator (Fable), 16:43:26.371: "Agreed, and I withdraw the suggestion. T
 
 **2026-09-19 18:32:48.384:** "And for the arrays, like I don't know we can sidestep the net NAT uh, issue. That is a central design point that they are using. And yes, we must go to double array for performance. There is again no question about this. If this should have been high performance language, it cannot be boxed."
 
-**2026-09-24 16:41:27.517** (excerpt, on the diagonal's ledger row 39): "But I don't understand what the diag is, how it was implemented, why it is now so much slower. Like, I, I need you to walk me through all of that." (He asks to be taught; no stance on measuring.)
+**2026-09-24 16:41:27.517** (excerpt, on the diagonal's ledger R-39): "But I don't understand what the diag is, how it was implemented, why it is now so much slower. Like, I, I need you to walk me through all of that." (He asks to be taught; no stance on measuring.)
 
 **2026-09-25 22:37:14.340 and 22:39:41.869:** in 1.1.
 

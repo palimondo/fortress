@@ -78,7 +78,7 @@ any magnitude, by the same three branches, chosen at load time. Two alternatives
   bodies: `CompilerBuiltin.fss:406` and `FortressLibrary.fss:4062`.
 - **F5 is right.** Walk's check is `EvalType.java:251-256`, and it prints `-1294967296` for
   3000000000.
-- **F6** is a note on row 21. **The overclaims in the record** (item 12 of the verdict) are real:
+- **F6** is a note on R-21. **The overclaims in the record** (item 12 of the verdict) are real:
   "loads, dispatches and runs compiled" and "value-position size compile and run" hold only outside
   closures and below 2^31.
 - **Everything else the skeptic confirmed** stands as confirmed: the provenance block, the recorded
@@ -95,7 +95,7 @@ any magnitude, by the same three branches, chosen at load time. Two alternatives
   (`TypeAnalyzer.scala:463`) adds no acceptance, as the skeptic confirmed with ZsDupSize and
   ZsExclAncBad. D4's home 2 (XXXNatExtendsTwice) is the right home.
 - **Wrong:** the precedent count of seven sites (FreeVarTypes is the eighth); the citation of one of
-  forIntLiteralExpr's three branches as the precedent; the FACTS entry's and row 307's claims
+  forIntLiteralExpr's three branches as the precedent; the FACTS entry's and R-307's claims
   without the closure and magnitude limits; and the entry's "Open:" list, which lacks F3 and F5.
 
 ## Where the repairs belong (rule 1) and their precedents (rule 2)
@@ -126,7 +126,7 @@ any magnitude, by the same three branches, chosen at load time. Two alternatives
 ## The homes after the repair round
 
 - **F1:** home 1, asserted by a new `compiler_tests/NatRtClosure`. No new ledger row: the rung's
-  capability never reached main, as with D1 and D2. It enters row 307's note.
+  capability never reached main, as with D1 and D2. It enters R-307's note.
 - **F2:** home 1, asserted by a new `compiler_tests/NatRtBigSize`. No new row, for the same reason.
 - **F3:** a ledger row, with the probes and captures already committed.
   - Not home 3's silence: the specification settles it. It gets a row because the gate's single
@@ -137,8 +137,8 @@ any magnitude, by the same three branches, chosen at load time. Two alternatives
 - **F4:** home 3, a row citing ZsJuxt; the gather first checks that no row already records it.
 - **F5:** a row against the interpreter. Its home 2, an XXX walk test in `ProjectFortress/tests/`, is
   owed, and cannot be written in this batch because rung D owns that directory. It is carried like the
-  worker's provisional row 413.
-- **F6:** a note on row 21.
+  worker's provisional R-413.
+- **F6:** a note on R-21.
 - **A size of 2^63 or more that fails before value position is reached** (a checker refusal, a crash
   or a type-position failure): if the repair round measures one, it gets home 2 (an XXX test citing
   `literals.tex:83-85`) and a row.
@@ -221,9 +221,9 @@ These are the numbered steps of the structured result, repeated here so the file
    - Re-run `run-subset.sh` over the rung's full regression set (`probes/junit-repair.txt`): every
      verdict as in `probes/junit-final.txt`. Also re-run RTTIsizeJUTest (6 OK), `ladder-compare.sh`
      (85/85 unmoved), the checker count (125, crash none) and the natreflect run.
-9. Re-measure row 400: SkDeadVal and DeadValWritten, as in `probes/row400-after.txt`, into
+9. Re-measure R-400: SkDeadVal and DeadValWritten, as in `probes/row400-after.txt`, into
    `probes/row400-repair.txt`. The loader's `Nat` operation now parses a `BigInteger`, so the
-   exception's text and line change. Update the row-400 note to the new shape.
+   exception's text and line change. Update the R-400 note to the new shape.
 10. The fallback. If a ZsVL shape or a NatRtClosure case still fails after step 6, for a cause outside
     `FreeVarTypes`:
     - move that case into `compiler_tests/XXXNatRtClosure.fss/.test`, asserting walk's answer and
@@ -246,18 +246,18 @@ These are the numbered steps of the structured result, repeated here so the file
         IntLiteral local is otherwise indistinguishable;
       - (13) the `XL_TYPE` tag kept for a size, the alternative being a separate size kind carried
         beside `fvts`.
-    - defectHomes: F1 and F2 home 1 with their tests; F3, F4 and F5 rows; F6 a note on row 21.
+    - defectHomes: F1 and F2 home 1 with their tests; F3, F4 and F5 rows; F6 a note on R-21.
     - Say that the three-homes rule has no gated home for a thread-count-only defect.
 13. Correct the record lines.
     - The FACTS entry: a size is read as a value, captured, or used to instantiate, in a loop body,
       a comprehension or a `fn` expression as elsewhere (NatRtClosure), and reads back at any
       magnitude (NatRtBigSize). Add F3's and F5's rows to its "Open:" list.
-    - Row 307's note: add the same two clauses and the two tests.
+    - R-307's note: add the same two clauses and the two tests.
     - New rows, cells as the skeptic's `recommendedRows` give them:
       - F3, the closure-class loader race, found by rung Z's skeptic;
       - F5, walk reads a nat as signed 32-bit, home 2 owed in `tests/`;
       - F4, String juxtaposition spacing, home 3.
-    - A note on row 21 for F6.
+    - A note on R-21 for F6.
     - Keep every other record line as the worker wrote it.
 14. Write REPORT.md and record.md under `explorations/compile-ladder/rung-size-runtime/`. If the
     harness refuses, say so and carry the full text in the structured result as before. The gather
@@ -284,4 +284,4 @@ These are the numbered steps of the structured result, repeated here so the file
 3. **One more 2012-tree file.** The F1 repair edits `compiler/codegen/FreeVarTypes.java`, which is not
    in the brief's file list. It is neither a stop file nor another rung's file.
 
-*Note added at the gather of climb batch 5 (2026-09-26):* the worker's provisional row 413 cited above is row 416 of the ledger; F3 is row 417 and F5 row 418. The repair round found F4 already recorded as row 76, which the specification settles against the compiled run (`Specification/basic/operators/intro.tex:66-70`), so F4 is a note on row 76 and not a new home-3 row; the second skeptic confirmed it.
+*Note added at the gather of climb batch 5 (2026-09-26):* the worker's provisional R-413 cited above is R-416 of the ledger; F3 is R-417 and F5 R-418. The repair round found F4 already recorded as R-76, which the specification settles against the compiled run (`Specification/basic/operators/intro.tex:66-70`), so F4 is a note on R-76 and not a new home-3 row; the second skeptic confirmed it.

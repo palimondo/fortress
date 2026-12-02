@@ -1,10 +1,10 @@
 <!--
-Every way to clear row 629 (PLAN item 45): library code that reads a size or an index from a value typed Generator, and Indexed's default indexValuePairs answering a Generator. Written 2026-10-09 by an Opus ways worker for the Fable judge who will recommend one way to Pavol; reading only, on main at f1f3e2694; nothing built, run or measured. The nine sites are those of compile-ladder/gate/distance-sites.tsv, written by climb batch 12's gate at 32b88cd3b; Library/ and Specification/ are unchanged from that commit to f1f3e2694 (git diff --stat prints nothing). Sources: the record the brief names (PLAN item 45; compile-ladder/rung-generator-slips/REPORT.md section 8; ledger row 629; POSITIONS, "The library's own practice is the standard."; reviews/ranges-and-index-types.md); Library/ (FortressLibrary, Generator2, GeneratorLibrary, List, PureList, Set, PrefixSet, Sparse, ChunkedSparseArray, RangeInternals, FileSupport, SkipList, CompilerLibrary); ProjectFortress/tests and not_working_library_tests/GenTest4.fss; Specification/ and Specification-1.0-frozen/; Papers/; the git history from 2007, with research/authorship.md for the logins; the peers' own sources, fetched 2026-10-09 (step 6).
+Every way to clear R-629 (PLAN item 45): library code that reads a size or an index from a value typed Generator, and Indexed's default indexValuePairs answering a Generator. Written 2026-10-09 by an Opus ways worker for the Fable judge who will recommend one way to Pavol; reading only, on main at f1f3e2694; nothing built, run or measured. The nine sites are those of compile-ladder/gate/distance-sites.tsv, written by climb batch 12's gate at 32b88cd3b; Library/ and Specification/ are unchanged from that commit to f1f3e2694 (git diff --stat prints nothing). Sources: the record the brief names (PLAN item 45; compile-ladder/rung-generator-slips/REPORT.md section 8; ledger R-629; POSITIONS, "The library's own practice is the standard."; reviews/ranges-and-index-types.md); Library/ (FortressLibrary, Generator2, GeneratorLibrary, List, PureList, Set, PrefixSet, Sparse, ChunkedSparseArray, RangeInternals, FileSupport, SkipList, CompilerLibrary); ProjectFortress/tests and not_working_library_tests/GenTest4.fss; Specification/ and Specification-1.0-frozen/; Papers/; the git history from 2007, with research/authorship.md for the logins; the peers' own sources, fetched 2026-10-09 (step 6).
 -->
 
-# A generator's size and index: every way (row 629, PLAN item 45)
+# A generator's size and index: every way (R-629, PLAN item 45)
 
-Nine of the 153 errors the compiled checker reports on the one library belong to row 629. Library code reads a size or an index from a value typed `Generator`, which declares neither. And `Indexed`'s default `indexValuePairs` answers a `Generator` where an `Indexed` is declared. Walk runs these bodies: it dispatches on run-time types, and the values are sized at run time (`compile-ladder/rung-generator-slips/REPORT.md`, section 8).
+Nine of the 153 errors the compiled checker reports on the one library belong to R-629. Library code reads a size or an index from a value typed `Generator`, which declares neither. And `Indexed`'s default `indexValuePairs` answers a `Generator` where an `Indexed` is declared. Walk runs these bodies: it dispatches on run-time types, and the values are sized at run time (`compile-ladder/rung-generator-slips/REPORT.md`, section 8).
 
 This note groups the sites by shape, lists every way, and takes the question through the nine steps (`explorations/protocol.md`, principle 2). It ends with a reading, marked as mine. It decides nothing.
 
@@ -18,7 +18,7 @@ This note groups the sites by shape, lists every way, and takes the question thr
 
 ## 1. The nine sites, by shape
 
-Row 629 cites these lines at `9c9e823d5`. The same lines are 18, 33 or −4 lines away today.
+R-629 cites these lines at `9c9e823d5`. The same lines are 18, 33 or −4 lines away today.
 
 **Shape A: a size read by `|·|` from a value typed `Generator` (5 sites).** The message is the same at all five: "Could not check call to operator |_| ... is not applicable to an argument of type Generator[\I\]" (or `[\E\]`, `[\F\]`).
 - A1. `DelegatedIndexed`'s `opr |self| : ZZ32 = |self.indices|` (`fss:1961`), 1 site. The `Generator` is `indices` (`fss:1859`, `fsi:1280`).
@@ -113,7 +113,7 @@ No way changes the checker. The checker's refusals are the static check that the
 - `SkipList` declares `|self|` (`Library/SkipList.fsi:19`) and neither extends nor excludes `Generator`. So the Meet Rule may ask for a declaration at their meet, or for an `excludes` clause.
 - An object that declares `|self|` without being a generator, such as `Char`, cannot be extended, so it excludes `Generator`.
 
-**One measurement to settle it.** The distance stage on the edit. It shows whether the eight rows go, how many rows the uncovered index adds at `:4658`, and whether any new `|_|` row appears. `SkipList` is outside the twelve units: walk's Meet Rule check at load (rows 647 to 649) reaches it only in a program that imports it.
+**One measurement to settle it.** The distance stage on the edit. It shows whether the eight rows go, how many rows the uncovered index adds at `:4658`, and whether any new `|_|` row appears. `SkipList` is outside the twelve units: walk's Meet Rule check at load (R-647, R-648, R-649) reaches it only in a program that imports it.
 
 ### Way 2: `indices` typed `Indexed[\I,I\]` and the relational target typed `Indexed[\E,ZZ32\]` (batch 10's third way)
 
@@ -409,7 +409,7 @@ B1's two `x.size` reads become the count of `x`. Its index stays.
 
 ### Way 0: leave the nine sites (today's behaviour)
 
-Row 629 stays `NEGATIVE-VERIFIED`. The nine rows stay in the distance, and phase 3 cannot reach a true zero while they do (PLAN item 45). Walk is unchanged.
+R-629 stays `NEGATIVE-VERIFIED`. The nine rows stay in the distance, and phase 3 cannot reach a true zero while they do (PLAN item 45). Walk is unchanged.
 
 ### Blocked or rejected
 
@@ -518,7 +518,7 @@ Each still needs its measurement.
   - `RelationalPredicateCondition`, with `target() : Generator[\E\]`, `x.size()` and `x[i]`. This is B1, ill-typed from its first line.
   - 2009-09-05, `c86b8a9c5` (Sukyoung Ryu) respells `x.size()` as `x.size`.
 - 2011-11-21, `299e4ee24` (Guy Steele): the restructured generators of `GenTest4.fss`, with no size on pairs and no naive `seq` (way 5).
-- 2026-10, climb batch 10's rung G repairs 30 slips around these sites and opens row 629 (REPORT section 8).
+- 2026-10, climb batch 10's rung G repairs 30 slips around these sites and opens R-629 (REPORT section 8).
 - So the nine sites have three origins:
   - four (A2, A3) are left over from moving the size off `Generator` in 2007;
   - two (A1, C1) are left over from retyping `indices` in 2008;

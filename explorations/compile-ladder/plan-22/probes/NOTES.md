@@ -8,7 +8,7 @@ Each command runs from the root of a worktree seeded from the base build, after 
 
 - `last5-edits.py`: the batch's library text as 21 named edits by exact text (19 taken, 2 measured variants); its header lists them and the batch's order. `python3 -I last5-edits.py <tree> [edit ...]`.
 - `last5-text.patch`: the 19 edits together, the text measured at distance 0. `rung-E.patch`, `rung-R.patch`, `rung-T.patch`: the same per rung; each applies to the base alone, and E, R and T applied in that order give `last5-text.patch` byte for byte.
-- `export-check-shadow-22.patch`: the export probe's shadow (`perf-probes/export-check-full/export-check-shadow.patch`) re-based on rung E's check of climb batch 21b. It drops its own `isAbstractMember` for the tracked one, takes 4i always, compares the component's abstract members with the api's member first, as row 802's fix does, and runs `equalListMembers` to its end, keeping the stock verdict's count. It prints one `#XDIFF` line per difference. It never lands.
+- `export-check-shadow-22.patch`: the export probe's shadow (`perf-probes/export-check-full/export-check-shadow.patch`) re-based on rung E's check of climb batch 21b. It drops its own `isAbstractMember` for the tracked one, takes 4i always, compares the component's abstract members with the api's member first, as R-802's fix does, and runs `equalListMembers` to its end, keeping the stock verdict's count. It prints one `#XDIFF` line per difference. It never lands.
 - `export-differences-base.tsv`: its 50 `#XDIFF` lines on the base, paths cut to the file name: 41 differences, 5 member-count stops and 4 component halves of api-side rows.
 - `export-check-alt4i.patch`: a shadow of the export check under 4i's first rule alone, for the record's question 1. Every api member counts against the component's, and an api member written `abstract` is matched by a component member of the same name and header, abstract or not (`equalFnHeaders(..., true)`). It never lands.
 - `checker-count-clean.patch`: the count stage's reading of a clean check, for the coordinator's change before the launch (the record's fork 19). It runs `WorldFlip -stop typecheck` and reads a run that reached the component's check and ended rc 0 with no error line as `#total 0`. Its canned case in `tools/checker-count/test_run.py` is not written.
@@ -54,7 +54,7 @@ Run on the base build, with `FORTRESS_HOME` the base build and the scratch folde
          -cp "$S/shadow-classes:$S/classes:$CP" DistanceMulti -order check -setting any tmp/p731/P731.fss
     grep '@@SC ERR' <its output>
 
-About 50 s. The component it checked, row 731's shapes:
+About 50 s. The component it checked, R-731's shapes:
 
     component P731
     import List.{...}
@@ -92,7 +92,7 @@ About 50 s. The component it checked, row 731's shapes:
     e = c.uncheckedSubstring(3#0); println("empty isBalanced " e.isBalanced); println("empty balanced [" e.balanced() "]")
     c2 = (a || b) || (a || b); s = c2[2#100]; println("in substring of cat: " ('Z' IN s))
 
-**Row 756's program**, by `bin/fortress typecheck -debug stacktrace`:
+**R-756's program**, by `bin/fortress typecheck -debug stacktrace`:
 
     component Row756Item
     export Executable

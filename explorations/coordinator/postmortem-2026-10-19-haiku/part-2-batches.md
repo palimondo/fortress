@@ -44,7 +44,7 @@
     - the export check's misfire on symbolic names;
     - Indexed's subscript pair, invalid by `future.tex`;
     - the five library slips;
-    - row 584's count, which is 205 now.
+    - R-584's count, which is 205 now.
 - Redo: rewrite.
   - Preferred: replace the body of `SORT.md` with the worker's returned text, whole (L35451). Say so in the header.
   - If the condensed body is kept, apply these fixes to `explorations/perf-probes/symbolic-operators/SORT.md`:
@@ -53,7 +53,7 @@
     - Line 51, as it stands: "Unclear (2 errors): the export check, ..." It should read: "Unclear (none of the 205; the export check's 2 lie outside them): the export check, ..."
     - Line 55, as it stands: "Walk moves one test, `XXXFunctionalMethodMeetOperator`, from pass to refused at load." It should read: "No walk value moves. One walk test, `XXXFunctionalMethodMeetOperator`, is refused at load with another message, so its keys no longer hold and it fails (the whole folder: 630 tests, 2 failures against 1 on `main`, ReflectTest the other)."
     - Line 57, as it stands: "- With the four `^` lines as well, 137." It should read: "- With P1's E/Z library text for `^` and its four lines as well (`patch-pow.diff`), 137. The four lines alone (`patch-p445.diff`) give 204: 16 `^` errors gone and 8 new return-type ones."
-  - `FACTS.md`, F-245, through `record.py`. It stands as: "Checking symbolic operators for overloading would add 200 errors ... the run goes from 49 to 249: subscripts 125, `^` 16, ..." It should read: "**Checking symbolic operators for overloading would add 205 errors to the distance in the compiled checker, and one in walk's load check.** With the checker's three loops admitting every operator (row 584), the run on `main` at `d212b2c1f` goes from 49 to 253 (one identity-hash error gone): subscripts 125, `^` 21 (5 of them Integral's return type, read since climb batch 16's rung K), `String`'s four families 40, the arrays' `+` and `-` 9, `=` 4, `|_|` 3, `FlatString`'s pair 2 (row 726), `EmptyString`'s `||` 1 (row 611); the export check adds 2. 54 have library fixes that move no walk value; 151 need a design choice (PLAN item 59). Walk's meet check, so widened, refuses only `EmptyString`'s `||`, which one declaration clears. Detail: `perf-probes/symbolic-operators/SORT.md`; `REPORT.md` sections 1.2 to 1.5."
+  - `FACTS.md`, F-245, through `record.py`. It stands as: "Checking symbolic operators for overloading would add 200 errors ... the run goes from 49 to 249: subscripts 125, `^` 16, ..." It should read: "**Checking symbolic operators for overloading would add 205 errors to the distance in the compiled checker, and one in walk's load check.** With the checker's three loops admitting every operator (R-584), the run on `main` at `d212b2c1f` goes from 49 to 253 (one identity-hash error gone): subscripts 125, `^` 21 (5 of them Integral's return type, read since climb batch 16's rung K), `String`'s four families 40, the arrays' `+` and `-` 9, `=` 4, `|_|` 3, `FlatString`'s pair 2 (R-726), `EmptyString`'s `||` 1 (R-611); the export check adds 2. 54 have library fixes that move no walk value; 151 need a design choice (PLAN item 59). Walk's meet check, so widened, refuses only `EmptyString`'s `||`, which one declaration clears. Detail: `perf-probes/symbolic-operators/SORT.md`; `REPORT.md` sections 1.2 to 1.5."
   - The four rows, through `ledger.py`, from the worker's "Defects and points for the ledger". This needs an Opus worker.
 
 ### 5. L35471, 12:42. Tells the planner to keep the 54 known symbolic-operator fixes, and the design choices, out of batch 17. **[unclear]**
@@ -103,7 +103,7 @@
   - The coordinator ran the manual's "Before the launch" steps in its order. It committed first and cut the base build at that commit. It ran the trial seed. Its old-code run failed first on the Java version, then exited 0 with the same empty output as the base's own walk run. It saved the arguments byte for byte in the scratchpad's `batch17/launch-args.json`.
   - Small slips: it armed the check-ins three at a time and re-armed them as they fired, where `delegating.md` says "in one turn"; it armed no check-in after the predicted stop (the record's step 6); it ran `worktree remove --force`, where the manual has no `--force`.
 - On the merits, under his addition: he gave the go before any record existed, so what he approved was the planner's work and the coordinator's calls (briefed at L35395, part 1), with Fable's defaults. Two results of that content went against his decisions:
-  - Rung W's quietly wrong instances, against P-46 and P-48 (row 766). The landing review found it (entry 15), and batch 18 repaired it.
+  - Rung W's quietly wrong instances, against P-46 and P-48 (R-766). The landing review found it (entry 15), and batch 18 repaired it.
   - Rung A's building of P-151 in another form (entry 17).
 - Redo: none for the launch. Entries 17 and 30 carry what it caused.
 
@@ -120,7 +120,7 @@
   - The task started before the landing review returned. So it lacks "the skill sentences that the post-batch review lists as false". That is the manual's step 4, and step 6 starts the review at the landing so that step 4 can take that list.
   - It resumed a writer that began at 18:59 UTC on 2026-10-16, before the compaction of 19:27 UTC. `skill-rewrite.md` says: "Start a fresh writer ... after your compaction". It was also more than an hour after the writer's last task, so the cache had expired and 288K tokens were written.
   - The cold read the manual's step 4 requires never ran in this part. Batch 18 launched without it, against step 5.
-- Redo: run the cold read now. It covers the parts that `0707ac9ac` changed (`references/revival-changes.md`, `compiler.md`, `interpreter.md`, `sources.md`), by `skill-cold-read-brief.md`, and the writer fixes its flags. The writer also checks its own flag on row 716 (entry 16).
+- Redo: run the cold read now. It covers the parts that `0707ac9ac` changed (`references/revival-changes.md`, `compiler.md`, `interpreter.md`, `sources.md`), by `skill-cold-read-brief.md`, and the writer fixes its flags. The writer also checks its own flag on R-716 (entry 16).
 
 ### 13. L36011, 18:58. Brief for the Opus landing review of batch 17 (`ab8c47c9384ea749f`).
 - Kind: brief.
@@ -157,11 +157,11 @@
   - Its line "no model identifiers in repo artifacts" is right. The turn after the boot (L36207) misread it as "the model name", and so wrote "write no model name" into five briefs (entry 18).
 - Redo: none to the summary. Its consequences are redo items 1, 6 and 9.
 
-### 16. L36083 to L36225, 19:01 to 19:03. Boots after the compaction. Commit `9df6b36df` (boot note and an INDEX line), and a check of row 716's sentence. **[unclear]**
+### 16. L36083 to L36225, 19:01 to 19:03. Boots after the compaction. Commit `9df6b36df` (boot note and an INDEX line), and a check of R-716's sentence. **[unclear]**
 - Kind: decision and record text.
 - Verdict: the boot order is followed: the skill, FACTS and POSITIONS whole, INDEX, `check-index.sh`, PLAN, the boot note, the held list and the log. The profile was read before the first explanation (L36303). The INDEX line for `CLIMB-BATCH-17.md` is sound.
   - But the boot note was patched, not rewritten whole. It kept "Opus 5.5" although the session's own context named Haiku, and `SKILL.md` says "The boot note names it."
-  - On row 716, the coordinator concluded that walk "still gives the integer 0 with no declared type" because its `XXX` test still fails. A failing expected-failure test shows only that walk does not give the `RR64` answer. Nobody ran the program, against `fortress-repo`'s rule "Reproduce a behaviour before you explain it". The writer's flag on rung L's fallback (L36033) is still unanswered.
+  - On R-716, the coordinator concluded that walk "still gives the integer 0 with no declared type" because its `XXX` test still fails. A failing expected-failure test shows only that walk does not give the `RR64` answer. Nobody ran the program, against `fortress-repo`'s rule "Reproduce a behaviour before you explain it". The writer's flag on rung L's fallback (L36033) is still unanswered.
   - "leaves out the model name, since repository artifacts may not carry one" (L36207) is wrong. `committing.md` says "Name a model by its tier ... in any text that you commit", and `record.md` says "The record is public and names models on purpose".
 - Redo: one walk run of an untyped empty `SUM`, in the cold read of entry 12 or by its own worker. It confirms or corrects `fortress-repo`'s `revival-changes.md` big-operator entry and `library.md`'s `SUM` item.
 
@@ -183,13 +183,13 @@
   - **Finding 6, routed as a status sentence only.** P-151 is his decision. He chose option 3 at 16:42 UTC on 2026-10-16, which included "move the rest of AnyList into List" (`POSITIONS-history.md:1322`). Batch 17 built something else: "`AnyList`'s bodies respelled within `AnyList`, not moved into `List`". A build that departs from the letter of his decision is consequential (`SKILL.md`: "reverses, bends or reads anew a decision of the curator's"). It must be "named in one line at the landing" and listed. It was in neither the report at L36508 nor the review queue. P-151 now says both "the rest of `AnyList` moves into `List`" and "not moved into `List`".
   - **Finding 2, put on the review list with a default.** The review called the commit order "against the letter of item 57's way (a)" and said it "cannot be undone without rewriting pushed history". `SKILL.md`'s third way says: "A decision that cannot be undone, or that acts against the curator's word, goes to the curator at once." L36508 told him in one bullet, without saying that it went against his word. The stakes are low: both rungs landed in one batch, which was the aim of his word. **[unclear]**
   - **"Write no model name in any file, commit message or chat text."** It goes against `committing.md` and `record.md`, and it recurs in L36488, L36577, L36615 and L36964. Its effect: `climb-batch-18-review.md` and `CLIMB-BATCH-18.md` name no tier.
-  - Smaller: (b) calls row 759 "the one pair" on which the paths disagree. The worker found that rows 741 and 539 also split them, and corrected it.
+  - Smaller: (b) calls R-759 "the one pair" on which the paths disagree. The worker found that R-741 and R-539 also split them, and corrected it.
 - Redo: put P-151's departure to him, as an Opus-written line with a default.
   - Add to `explorations/coordinator/review-queue.md`, under (b), "Walk's checks at load" or "The library's generators": "**P-151's `AnyList`, built otherwise.** Your option 3 of 16:42 UTC on 2026-10-16 moves "the rest of `AnyList` into `List`"; climb batch 17's rung A made the team's `comprises` clause live and respelled `addLeft` and `addRight` within `AnyList` instead (`Library/List.fss:87-90`; `reviews/batch-17-review.md` finding 6); the four sites are gone either way. Default: as built, P-151's sentence to read "the rest of `AnyList` stays in `AnyList`, respelled under the live clause". The other way: move the bodies into `List` in the next library rung."
   - Change P-151's decision text through `record.py` only at his yes.
   - Item 174: see entry 32.
 
-### 19. L36278, 19:24. Brief for the row 766 probe (`a95b00a535d79b204`).
+### 19. L36278, 19:24. Brief for the R-766 probe (`a95b00a535d79b204`).
 - Kind: brief. Launching a probe without asking is allowed.
 - Verdict: sound in its result, a little loose in method.
   - It states the problem with the measured values. It quotes P-46, P-74 and P-48. It lifts batch 17's limit on `EvaluatorBase.java` for the probe only.
@@ -201,43 +201,43 @@
 - Verdict: three edits are sound: PLAN item 58's lead, gather.4's "It is on `main`", and the finding-7 bullet, which later routing split.
   - Review-queue item 18's new sentence is wrong. It suggests that the choice is gone, but gather.2 says "the defect stays with `T extends Fruit`, which its test now writes". The sentence is also not grammatical.
 - Redo: fix a line.
-  - `explorations/coordinator/review-queue.md` line 162. As it stands: "walk ran the plain declaration, as the base did. Since batch 17's rung G walk refuses this pair at load (row 589), so the choice arises only for a pair that loads." It should read: "walk ran the plain declaration, as the base did. Since climb batch 17's rung G, walk refuses this unbounded pair at load by the No Duplicates Rule; the choice stays for the pair with `T extends Fruit`, which row 589's test `ProjectFortress/tests/XXXDispatchTwoCommonParentsWalk.fss` now writes."
+  - `explorations/coordinator/review-queue.md` line 162. As it stands: "walk ran the plain declaration, as the base did. Since batch 17's rung G walk refuses this pair at load (R-589), so the choice arises only for a pair that loads." It should read: "walk ran the plain declaration, as the base did. Since climb batch 17's rung G, walk refuses this unbounded pair at load by the No Duplicates Rule; the choice stays for the pair with `T extends Fruit`, which R-589's test `ProjectFortress/tests/XXXDispatchTwoCommonParentsWalk.fss` now writes."
 
-### 21. L36407 to L36482, 20:00. Writes the row 766 probe's report and its patch, ledger row 772, PLAN item 60, review-queue item 173 and an INDEX line (`c2ac88ea1`).
+### 21. L36407 to L36482, 20:00. Writes the R-766 probe's report and its patch, ledger R-772, PLAN item 60, review-queue item 173 and an INDEX line (`c2ac88ea1`).
 - Kind: record text.
 - Verdict: wrong in four places. The header says "this is its returned text", but compared with the worker's text (L36399, its "REPORT.md text" section), the coordinator changed it:
   - In section 9 it added "The coordinator's default is A.", a decision of the coordinator's inside the worker's words.
   - In section 9 it rewrote the worker's "**No push.** ... The skill names no push for a probe, and earlier probe branches are on no remote." as "not pushed, as the designated branch rule requires", a reason the worker did not give.
   - In section 7 it put "Its ledger row needs a reproducer that names a file; this report is that file." in place of the draft row. So the command (`bin/fortress compile CompRowProbe.fss && bin/fortress run CompRowProbe`) and its output (`trait wrap z r: Box[Object] v=ZZ32`) are in no file of the record.
-  - Row 772 cites the report as its reproducer, because `ledger.py` refused the worker's "none". A report is not a reproducer.
-  - The rest holds. The diff moved to `way-a.patch`, as said there. Row 772's added "the prelude goes at the switch-over (P-38)" is right. The worker's two questions reached him at L36508.
-- Redo: fix lines. Row 772's reproducer needs an Opus worker.
+  - R-772 cites the report as its reproducer, because `ledger.py` refused the worker's "none". A report is not a reproducer.
+  - The rest holds. The diff moved to `way-a.patch`, as said there. R-772's added "the prelude goes at the switch-over (P-38)" is right. The worker's two questions reached him at L36508.
+- Redo: fix lines. R-772's reproducer needs an Opus worker.
   - `explorations/perf-probes/trait-generic-method-inference/REPORT.md`:
-    - Line 1. As it stands: "The harness refused the worker a report file; this is its returned text, written here by the coordinator. -->" It should read: "The harness refused the worker a report file; this is its returned text, written here by the coordinator, with its diff moved to `way-a.patch` and section 7's draft row replaced by ledger row 772. -->"
-    - Line 133. As it stands: "  - Its ledger row needs a reproducer that names a file; this report is that file." It should read: "  - Command, in a scratch folder: `bin/fortress compile CompRowProbe.fss && bin/fortress run CompRowProbe`, with `Maker.wrap(z, r)` classified by a `typecase`; output `trait wrap z r: Box[Object] v=ZZ32`. Not checked at a top-level function. Ledger row 772."
+    - Line 1. As it stands: "The harness refused the worker a report file; this is its returned text, written here by the coordinator. -->" It should read: "The harness refused the worker a report file; this is its returned text, written here by the coordinator, with its diff moved to `way-a.patch` and section 7's draft row replaced by ledger R-772. -->"
+    - Line 133. As it stands: "  - Its ledger row needs a reproducer that names a file; this report is that file." It should read: "  - Command, in a scratch folder: `bin/fortress compile CompRowProbe.fss && bin/fortress run CompRowProbe`, with `Maker.wrap(z, r)` classified by a `typecase`; output `trait wrap z r: Box[Object] v=ZZ32`. Not checked at a top-level function. Ledger R-772."
     - Line 142. As it stands: "... No position of the curator covers this, and the way that lands is the curator's. The coordinator's default is A." It should read: "... No position of the curator covers this, and the way that lands is the curator's."
     - Line 145. As it stands: "- **Branch.** The patch is committed on the local branch `wip/probe-row766` and not pushed, as the designated branch rule requires. Its text is in `way-a.patch` on `main`." It should read: "- **No push.** The patch is committed on `wip/probe-row766` and not pushed. The skill names no push for a probe, and earlier probe branches are on no remote. (The coordinator: its text is in `way-a.patch` on `main`.)"
-  - `explorations/fortress-gap-ledger.md` row 772, through `ledger.py`. In the notes cell, after "... is narrower than `Object`.", add: "Command, in a scratch folder: `bin/fortress compile CompRowProbe.fss && bin/fortress run CompRowProbe`, `Maker.wrap(z, r)` classified by a `typecase`; output `trait wrap z r: Box[Object] v=ZZ32`." The reproducer cell needs a gated compiled expected failure, written test first, or the ledger's form for a row with no reproducer, as row 781 has.
+  - `explorations/fortress-gap-ledger.md` R-772, through `ledger.py`. In the notes cell, after "... is narrower than `Object`.", add: "Command, in a scratch folder: `bin/fortress compile CompRowProbe.fss && bin/fortress run CompRowProbe`, `Maker.wrap(z, r)` classified by a `typecase`; output `trait wrap z r: Box[Object] v=ZZ32`." The reproducer cell needs a gated compiled expected failure, written test first, or the ledger's form for a row with no reproducer, as R-781 has.
 
 ### 22. L36488, 20:01. Brief for the batch 18 planner (`ae6d179eca312fcba`), with "Scope to draft (the coordinator's choices ...)". **[consequential]**
 - Kind: brief. What it decided went into `CLIMB-BATCH-18.md` ("The scope is the coordinator's").
 - Who: the coordinator alone. Fable later reviewed the record (entry 29).
 - Verdict, choice by choice:
-  - **Way A for row 766, named before he chose (item 60).** It names the expected answer, but on the merits it is sound. It is the narrowest measured fix. P-46, P-48 and P-74 ask for its values, and the team's note "not yet, it changes overloading semantics" (`GenericMethod.java:91-92`) argues against D. It landed as `5262a2412`. No redo.
-  - **Conditional extension, with rows 748, 749, 750 and 771.** They are P-151's text and PLAN's order. Sound.
-  - **Row 697 and P-152's probe left out of PLAN's order.** This scope can be undone. But P-152's probe could have started at once, as `SKILL.md` asks: "Start at once any work that may start". It did not start in this part. **[unclear]**
+  - **Way A for R-766, named before he chose (item 60).** It names the expected answer, but on the merits it is sound. It is the narrowest measured fix. P-46, P-48 and P-74 ask for its values, and the team's note "not yet, it changes overloading semantics" (`GenericMethod.java:91-92`) argues against D. It landed as `5262a2412`. No redo.
+  - **Conditional extension, with R-748, R-749, R-750 and R-771.** They are P-151's text and PLAN's order. Sound.
+  - **R-697 and P-152's probe left out of PLAN's order.** This scope can be undone. But P-152's probe could have started at once, as `SKILL.md` asks: "Start at once any work that may start". It did not start in this part. **[unclear]**
   - **What the brief left out.** It does not tell the planner that rung X's bound builds on item 43, the tuple-comparisons judgement's way 1b. That way was "built ... on his standing go while his answer is pending" (PLAN item 43; review-queue item 38). So the record's question 2 and its default rest on an answer he has not given (entry 25).
   - "write no model name": see entry 18.
 - Redo: none for W and K. X goes with redo item 2.
 
-### 23. L36504, 20:01. Push notification: "Batch 17 landed, with one wrong-value defect in walk (row 766). Repair probed and measured; batch 18 planning now. Your go needed to launch."
+### 23. L36504, 20:01. Push notification: "Batch 17 landed, with one wrong-value defect in walk (R-766). Repair probed and measured; batch 18 planning now. Your go needed to launch."
 - Kind: message.
 - Verdict: wrong. "Your go needed to launch" names no batch. He said at L37143: "there was like a message that sounded on my own unfocused reading at the middle of the night as if the launch of batch 17 had stalled. So I said, like, go ahead". The message is the likely cause. The go was also not needed, by P-121.
 - Redo: none for the message. A notification names the batch and what it waits on. That rule is a proposal to put to him first, since it changes how they work together.
 
 ### 24. L36508, 20:01. The landing report of batch 17, and an ask for a go for batch 18.
 - Kind: message and ask.
-- Verdict: the facts hold against the review and the probe: 6.52M, 5 h 28 min, 49 to 35, 39 to 31, 7 of 7, row 766's values, 649 tests, +27 −4, row 772.
+- Verdict: the facts hold against the review and the probe: 6.52M, 5 h 28 min, 49 to 35, 39 to 31, 7 of 7, R-766's values, 649 tests, +27 −4, R-772.
 - It is wrong in what it leaves out and in its form:
   - It leaves out findings 4, 5 and 6. Finding 6 is P-151's departure (entry 18).
   - "Thirteen FACTS entries ... I rewrote them": the routing worker did.
@@ -287,9 +287,9 @@
 - Verdict: sound in procedure: the base is checked, the arguments saved byte for byte, six check-ins armed in one turn.
 - On the merits, under his addition, his approval rested on two things. One is the ask of entry 25, which hid question 2's departure from the text and item 43, and left way C out. The other is his confusion (entry 26).
 - What it caused, at `e51759f57`:
-  - **Rung W** fixed rows 766 and 765 and renamed walk's refusal message. Sound.
-  - **Rung X** built conditional extension with question 2's default. A list of `RR64`, `QQ` or `Range` values gets no order on the checker, and Appendix I's new entry states the departure. Row 773's hole also landed: a member checked under the condition stays callable where it fails. And judge-review.1's default landed: an object's value parameters are checked with the members, so the object can be made where its condition fails. Nothing on record settles that; it is review-queue item 177.
-  - **Rung K** built the `where` checks. Row 749's repair refuses a call that the team's walk test runs (`GenericFnWithExcludes.fss:44`), by the text.
+  - **Rung W** fixed R-766 and R-765 and renamed walk's refusal message. Sound.
+  - **Rung X** built conditional extension with question 2's default. A list of `RR64`, `QQ` or `Range` values gets no order on the checker, and Appendix I's new entry states the departure. R-773's hole also landed: a member checked under the condition stays callable where it fails. And judge-review.1's default landed: an object's value parameters are checked with the members, so the object can be made where its condition fails. Nothing on record settles that; it is review-queue item 177.
+  - **Rung K** built the `where` checks. R-749's repair refuses a call that the team's walk test runs (`GenericFnWithExcludes.fss:44`), by the text.
   - The distance went from 35 to 34.
 - Redo: worth assessing for X's question 2 and judge-review.1 (redo item 2). Not for W or K.
 
@@ -328,7 +328,7 @@
     - Under R, "both stop in `strToInt`": microGPT's quick pair fails. The ask leaves this out.
     - X's 43 includes "the run-to-run `LEXICO` site gone". E and X tie, so "it clears the most sites" does not hold.
     - "Two ledger notes" should be eleven.
-    - Row 775's item comes with "It has no default on record", and none is given.
+    - R-775's item comes with "It has no default on record", and none is given.
   - **Form.** `SKILL.md`, "An ask", wants these, and none is there:
     - a Fortress example such as `2^(-1)`;
     - the library's own way;
@@ -362,13 +362,13 @@
 5. **Symbolic operators** (entries 4 to 6). An Opus evidence pass and a Fable judgement give items 38 and 59 their defaults, then one ask. F-245 is fixed through `record.py`. The sort's four rows are filed through `ledger.py`. PLAN line 128 is fixed.
 6. **Replace `SORT.md`'s body with the worker's returned text** (L35451), or apply entry 4's five line fixes.
 7. **Line fixes as given**:
-   - `trait-generic-method-inference/REPORT.md` lines 1, 133, 142 and 145, and row 772's notes and reproducer (entry 21);
+   - `trait-generic-method-inference/REPORT.md` lines 1, 133, 142 and 145, and R-772's notes and reproducer (entry 21);
    - `reviews/batch-17-review.md` line 1 (entry 17);
    - `CLIMB-BATCH-17.md` lines 70 and 76 (entry 7);
    - `review-queue.md` lines 162 and 1018 (entries 20 and 32);
    - `climb-batch-18-review.md` line 1 and `CLIMB-BATCH-18.md` line 1 (entry 27);
    - `BOOT.md` lines 16 to 24 cut (entry 2).
-8. **Row 716's sentence checked by one walk run** (entry 16). It may touch `fortress-repo`'s `revival-changes.md` and `library.md`.
+8. **R-716's sentence checked by one walk run** (entry 16). It may touch `fortress-repo`'s `revival-changes.md` and `library.md`.
 9. **The coordinator skill.**
    - His held rule of 19:57 UTC on 2026-10-16 goes to the writer, then a cold read (entry 8).
    - Proposed to him first, since they change how he and the coordinator work: a push notification names the batch it is about (entry 23), and a brief never forbids naming a tier (entry 18).

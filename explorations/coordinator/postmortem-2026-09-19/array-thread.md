@@ -273,7 +273,7 @@ the document's own probe programs were compiled in a private cache and are not i
 **No prototyping branch exists.** Everything above is on `main`. The three `wip/` branches in
 the repository are climb batch 2's rungs, created at 05:29 on 09-20 from `8590d7a9e`.
 
-**Not yet ruled on**, from the reports: ledger row 342 (the interpreter caches a component
+**Not yet ruled on**, from the reports: ledger R-342 (the interpreter caches a component
 before it runs the overload check, so a rejection appears once and never again); that a single
 user declaration of a library operator name is never checked, which is what C4's two remaining
 declarations rest on; and which of microGPT's other invented families move into the library

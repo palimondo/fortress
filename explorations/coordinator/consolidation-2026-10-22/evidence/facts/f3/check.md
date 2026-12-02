@@ -14,19 +14,19 @@ Summary:
 | F-41 | static order generalised | "the test is" ambiguous | wording 2 |
 | F-42 | pass | "unit" | wording 1 (minor) |
 | F-43 | pass | "build order", the switch's form | wording 1 (minor) |
-| F-44 | "in three places" made exhaustive | row 416, `ANDCOND`, relational predicate | wording 3 |
+| F-44 | "in three places" made exhaustive | R-416, `ANDCOND`, relational predicate | wording 3 |
 | F-45 | a condition dropped from FACTS (`opr`, `nat`) | "its own static arguments", "lower", a shadow's result | wording 3; concept 1 (listed) |
 | F-46 | overflow measured off the tree's checker | "a return to it", the 25 pairs, "shadow checker" | uncertain fidelity 1 (settled); wording 2; concept 1 (new) |
 | F-47 | pass | "generic coercion" against "coercion in the generic trait", the alternatives' shapes | wording 3 |
-| F-48 | row 414's outcome and site folded into row 406's | the bool and symbolic gaps read as untested | wording 2 |
+| F-48 | R-414's outcome and site folded into R-406's | the bool and symbolic gaps read as untested | wording 2 |
 | F-49 | pass | `c[1] = 11` | wording 1 (minor) |
-| F-50 | "never checks symbolic operators" wider than row 584 | `CAP` shape, positional rule, open traits | wording 3; concept 1 (new) |
+| F-50 | "never checks symbolic operators" wider than R-584 | `CAP` shape, positional rule, open traits | wording 3; concept 1 (new) |
 | F-51 | pass | pass | pass |
-| F-?1 | row 405 stated as "the top-level case on both paths" | "there" | wording 2 |
+| F-?1 | R-405 stated as "the top-level case on both paths" | "there" | wording 2 |
 | F-?2 | pass | pass | pass |
 | F-?3 | pass | the checker's view | wording 1 (minor) |
 
-Two provenance slips in the apply file's note lines, outside the entries: F-50's note cites row 539 for the checker refusing a pair the paper accepts, and F-?1's calls row 405 "the top-level one" (both under their entries below).
+Two provenance slips in the apply file's note lines, outside the entries: F-50's note cites R-539 for the checker refusing a pair the paper accepts, and F-?1's calls R-405 "the top-level one" (both under their entries below).
 
 ## F-40
 
@@ -85,20 +85,20 @@ The drops are sound: "The checker checks a shape once per call site" was the fir
 
 **Fidelity.**
 - "The library meets it in three places" makes the list exhaustive. `multiple-instantiation-exclusion.md` section 5 gives four families where the rule refused the library: the numeric tower (13 declarations), the comparisons (4), `Maybe` (4) and the reductions (2). The tower met the rule by its flattening (P-43), and the reductions are now generic (`object SumReduction[\T extends AdditiveGroup[\T\]\]`, `FortressLibrary.fsi:1979`). The three named changes are those of `952892a00`; they are not all of how the library meets the rule. The old entry's "meets it through" listed them without the count.
-- The three changes themselves are right: `git show 952892a00` removes `StandardTotalOrder[\TotalComparison\]` and `Equality[\AnyMaybe\]`, and `andCondCombine` (`FortressLibrary.fss:4861-4867`) picks `andRelCond` by a `typecase`. `TotalComparison` extends `StandardMinMax[\TotalComparison\]` today (`.fsi:121-123`), added after that commit. The same commit also dropped `RelationalPredicateCondition`'s `excludes Condition[\()\]`, which is why the second `ANDCOND` had to go (row 458's notes); the entry does not need it.
-- "Walk does not apply the rule (row 416)": row 416 is walk's overloading check, which does not treat `Tg[\3\]` and `Tg[\4\]` as excluding; the review's section 3 adds that walk also accepts a type that extends two instantiations. The sentence is right; its pointer covers half of it.
+- The three changes themselves are right: `git show 952892a00` removes `StandardTotalOrder[\TotalComparison\]` and `Equality[\AnyMaybe\]`, and `andCondCombine` (`FortressLibrary.fss:4861-4867`) picks `andRelCond` by a `typecase`. `TotalComparison` extends `StandardMinMax[\TotalComparison\]` today (`.fsi:121-123`), added after that commit. The same commit also dropped `RelationalPredicateCondition`'s `excludes Condition[\()\]`, which is why the second `ANDCOND` had to go (R-458's notes); the entry does not need it.
+- "Walk does not apply the rule (R-416)": R-416 is walk's overloading check, which does not treat `Tg[\3\]` and `Tg[\4\]` as excluding; the review's section 3 adds that walk also accepts a type that extends two instantiations. The sentence is right; its pointer covers half of it.
 
-**Comprehension.** The reader read "Walk does not apply the rule" as "walk does not enforce it", which section 3 supports. The reader lacked `ANDCOND`, `andRelCond` and "relational predicate", and could not tell a program's call of `ANDCOND` from its own declaration (row 458: "a program's own `p1 ANDCOND p2`", a call). The reader asked why the consequence is under walk only: the one library runs only under walk before the switch-over, which the skill holds.
+**Comprehension.** The reader read "Walk does not apply the rule" as "walk does not enforce it", which section 3 supports. The reader lacked `ANDCOND`, `andRelCond` and "relational predicate", and could not tell a program's call of `ANDCOND` from its own declaration (R-458: "a program's own `p1 ANDCOND p2`", a call). The reader asked why the consequence is under walk only: the one library runs only under walk before the switch-over, which the skill holds.
 
 **Classes.**
 - wording (exhaustive count): "Besides the flat number tower of P-43, the library meets it by three changes of `952892a00`: ..."
-- wording (row 416): "Walk applies no instantiation exclusion: it accepts a type that extends two instantiations, and its overloading check does not count them as excluding (row 416; the review's section 3)."
-- wording (row 458): "So under walk, a program's `p1 ANDCOND p2` of two relational predicates, conditions built from a relation over a generator, which `filter` fuses, is no longer itself a relational predicate (row 458)."
+- wording (R-416): "Walk applies no instantiation exclusion: it accepts a type that extends two instantiations, and its overloading check does not count them as excluding (R-416; the review's section 3)."
+- wording (R-458): "So under walk, a program's `p1 ANDCOND p2` of two relational predicates, conditions built from a relation over a generator, which `filter` fuses, is no longer itself a relational predicate (R-458)."
 
 ## F-45
 
 **Fidelity.**
-- A condition leaves FACTS. "The call at the dispatcher's static arguments is built for template dispatchers only (F-136)." F-136 holds rows 495 and 496 but says "The arm's kinds are not checked", and nothing about a dispatcher with an `opr` or `nat` static parameter. `rung-generic-runtime/REPORT.md` section 9: "the change guards out a dispatcher that has one, by `KindType` at `OverloadSet.java:1350`", by reading, not measured, with functional methods in a top-level set also not covered. A reader who follows the pointer concludes that every template dispatcher has the call. The writer flagged this for F-136; until F-136 takes it, F-45 should keep it.
+- A condition leaves FACTS. "The call at the dispatcher's static arguments is built for template dispatchers only (F-136)." F-136 holds R-495 and R-496 but says "The arm's kinds are not checked", and nothing about a dispatcher with an `opr` or `nat` static parameter. `rung-generic-runtime/REPORT.md` section 9: "the change guards out a dispatcher that has one, by `KindType` at `OverloadSet.java:1350`", by reading, not measured, with functional methods in a top-level set also not covered. A reader who follows the pointer concludes that every template dispatcher has the call. The writer flagged this for F-136; until F-136 takes it, F-45 should keep it.
 - "Compiled, such a run dies with `IncompatibleClassChangeError`": `patents-forest-rule.md` section 3 ran `ForestTower` under the forest shadow (`-Dprobe.forest=fbound`). The tree's checker refuses such a program, so the condition matters to the sentence. The entry's "Alone, the forest rule" implies it but does not say that the run was a shadow's.
 - "Route C adds a return-type rule that closes the hole": `route-c-experiment.md` answer 1 credits C-full, the forest rule, the covariant reading, the return type rule over the chain and the call-site fix, "by refusal and completion". F-46 gives the whole; the sentence is acceptable with its pointer.
 - The definition of the hole is faithful to section 3 ("A caller the checker types at `X = Narrow` is promised a `Narrow` and gets `M`").
@@ -134,10 +134,10 @@ The drops are sound: "The checker checks a shape once per call site" was the fir
 
 ## F-47
 
-**Fidelity.** Pass. The route C sentence is bounded and marked as the note marks it (`spec-refused-examples.md:497-502`: "Route C would not rescue E1-E4 or E8 either ... [inferred from the forest rule as `FACTS.md` records it]"; "only E5 and E7 ... would read differently under route C"). The alternatives' scope matches "What was found" (`AltEmptyParam` and `AltCovariantBounded`, 0, 0, 0). Row 331's exception is F-167's. Row 389 is fixed for a coercion whose static parameters are the trait's own, so "walk applies such a coercion" holds today.
+**Fidelity.** Pass. The route C sentence is bounded and marked as the note marks it (`spec-refused-examples.md:497-502`: "Route C would not rescue E1-E4 or E8 either ... [inferred from the forest rule as `FACTS.md` records it]"; "only E5 and E7 ... would read differently under route C"). The alternatives' scope matches "What was found" (`AltEmptyParam` and `AltCovariantBounded`, 0, 0, 0). R-331's exception is F-167's. R-389 is fixed for a coercion whose static parameters are the trait's own, so "walk applies such a coercion" holds today.
 
 **Comprehension.** Matches, except:
-- "a generic coercion" (refused as a cyclic hierarchy) and "a coercion in the generic trait" (runs compiled) read as the same thing. They differ: the first is `coerce[\S extends T\](c: C[\S\])`, a coercion with its own static parameter between two instantiations (`AltCovariantCoerce`); the second a marker object with a `coerce` in `SList[\T\]` (`AltEmptyCoerce`). Row 389 itself draws the line: "one with its own static parameter is row 513".
+- "a generic coercion" (refused as a cyclic hierarchy) and "a coercion in the generic trait" (runs compiled) read as the same thing. They differ: the first is `coerce[\S extends T\](c: C[\S\])`, a coercion with its own static parameter between two instantiations (`AltCovariantCoerce`); the second a marker object with a `coerce` in `SList[\T\]` (`AltEmptyCoerce`). R-389 itself draws the line: "one with its own static parameter is R-513".
 - the alternatives' shapes are not given, so a worker cannot write them.
 - "would read differently": the note means that E5's and E7's original text would stand as route C's text ("needs to carry the original text of E5 and E7 as route C's text").
 - whether "Disjunctive Constraints" is one of E1 to E10: it is E8.
@@ -150,19 +150,19 @@ The drops are sound: "The checker checks a shape once per call site" was the fir
 
 ## F-48
 
-**Fidelity.** The split and the test's subject are right: `XXXNatExcludeChecker` checks only "Types Vec[\3\] and Vec[\4\] exclude each other", and `cP` (`TypeAnalyzer.scala:539-546`) compares `STypeArg` pairs and two `IntBase` literals, else `pFalse()`. One sentence folds row 414 into row 406:
-- "So `object F extends { Flag[\true\], Flag[\false\] }` passes the checker and dies in code generation" is row 406's outcome. Row 414's, `object O[\nat n\] extends { Vec[\n\], Vec[\3\] }`, passes and dies at load with `ClassFormatError` "Duplicate interface name". Row 414 also places its cause in `TypeHierarchyChecker`'s use of `definitelyExcludes` ("provably different", where the rule needs "not provably the same"), not only in `cP`, which the entry names as "The code".
-- Rows 406 and 414 each have an expected-failure test, `compiler_tests/XXXBoolExtendsTwice.test` and `XXXNatExtendsTwice.test`. The entry names neither.
+**Fidelity.** The split and the test's subject are right: `XXXNatExcludeChecker` checks only "Types Vec[\3\] and Vec[\4\] exclude each other", and `cP` (`TypeAnalyzer.scala:539-546`) compares `STypeArg` pairs and two `IntBase` literals, else `pFalse()`. One sentence folds R-414 into R-406:
+- "So `object F extends { Flag[\true\], Flag[\false\] }` passes the checker and dies in code generation" is R-406's outcome. R-414's, `object O[\nat n\] extends { Vec[\n\], Vec[\3\] }`, passes and dies at load with `ClassFormatError` "Duplicate interface name". R-414 also places its cause in `TypeHierarchyChecker`'s use of `definitelyExcludes` ("provably different", where the rule needs "not provably the same"), not only in `cP`, which the entry names as "The code".
+- R-406 and R-414 each have an expected-failure test, `compiler_tests/XXXBoolExtendsTwice.test` and `XXXNatExtendsTwice.test`. The entry names neither.
 
 **Comprehension.** The reader concluded that "a boolean or symbolic-size double instantiation ... fails later, in code generation", and that the boolean gap "has no test named". Both follow from the wording: the symbolic case dies at load, and both gaps have tests.
 
 **Classes.**
-- wording: "Two boolean arguments count as no exclusion: `object F extends { Flag[\true\], Flag[\false\] }` passes the checker and dies in code generation (row 406, `XXXBoolExtendsTwice`). Nor does a static parameter beside another argument: `object O[\nat n\] extends { Vec[\n\], Vec[\3\] }` passes and dies at load with `ClassFormatError` (row 414, `XXXNatExtendsTwice`; its cause in `TypeHierarchyChecker`'s extends check)."
+- wording: "Two boolean arguments count as no exclusion: `object F extends { Flag[\true\], Flag[\false\] }` passes the checker and dies in code generation (R-406, `XXXBoolExtendsTwice`). Nor does a static parameter beside another argument: `object O[\nat n\] extends { Vec[\n\], Vec[\3\] }` passes and dies at load with `ClassFormatError` (R-414, `XXXNatExtendsTwice`; its cause in `TypeHierarchyChecker`'s extends check)."
 - wording: "Gated by `compiler_tests/XXXNatExcludeChecker`, for the refusal of two literal sizes."
 
 ## F-49
 
-**Fidelity.** Pass. `fill-overloads-ways.md` section 2 holds walk's choice, `c[1] = 11` and `FillBoxAny`'s refusal; F-158 holds "`fill` takes a value and `tabulate` a function". The dropped diamond sentence was wrong on `copy` (`FortressLibrary.fsi:1518`, `:1528`; row 467 fixed) and is F-158's.
+**Fidelity.** Pass. `fill-overloads-ways.md` section 2 holds walk's choice, `c[1] = 11` and `FillBoxAny`'s refusal; F-158 holds "`fill` takes a value and `tabulate` a function". The dropped diamond sentence was wrong on `copy` (`FortressLibrary.fsi:1518`, `:1528`; R-467 fixed) and is F-158's.
 
 **Comprehension.** Matches. The reader could not tell what `c[1] = 11` shows.
 
@@ -171,9 +171,9 @@ The drops are sound: "The checker checks a shape once per call site" was the fir
 ## F-50
 
 **Fidelity.**
-- "the checker never checks symbolic operators (P-155, row 584)" is wider than its source. Row 584: "the compiled overloading checker never checks an overloaded operator whose name is not a word of capitals". The old entry said "never checks a pair of symbolic operators". The reader duly asked whether symbolic operators are type-checked at all.
+- "the checker never checks symbolic operators (P-155, R-584)" is wider than its source. R-584: "the compiled overloading checker never checks an overloaded operator whose name is not a word of capitals". The old entry said "never checks a pair of symbolic operators". The reader duly asked whether symbolic operators are type-checked at all.
 - "walk runs an arm whose size the call leaves unfixed" drops "with that parameter unbound" (the note's defect 4, `NatArmShowN`: "undefined variable [n]"; the entry's former text). The old wording "unbound" was unclear; the fact under it is worth keeping.
-- The new bound on "only" is right: F-75 holds row 542, and the positional rule is "a restriction of the compiled implementation" (`rung-return-type-rule/decision-record.md` section 2). The apply file's note and `proposals.md` cite row 539 as well, but row 539 is walk's refusal at load; on the compiled path that set links and dies at run time (row 537). Drop 539 from the note.
+- The new bound on "only" is right: F-75 holds R-542, and the positional rule is "a restriction of the compiled implementation" (`rung-return-type-rule/decision-record.md` section 2). The apply file's note and `proposals.md` cite R-539 as well, but R-539 is walk's refusal at load; on the compiled path that set links and dies at run time (R-537). Drop 539 from the note.
 
 **Comprehension.** Matches. The reader lacked:
 - "the `CAP` shape": the library's `CAP` on `ScalarRange[\I\]` beside `Range2D[\I,J\]` and `Range3D[\I,J,K\]`, whose domains exclude only through the rule and the bound (the note's section 2.1). It belongs to this entry alone.
@@ -182,7 +182,7 @@ The drops are sound: "The checker checks a shape once per call site" was the fir
 - "the 2011 model" against "the 2011 paper": one source, the OOPSLA 2011 paper (`Papers/Types/`), whose model the specification now states (F-174).
 
 **Classes.**
-- wording: "its overloading check never reads a pair of symbolic operators such as `+` (P-155, row 584)"; "and walk runs an arm whose size the call leaves unfixed, with the size unbound, where the checker drops the arm or refuses the call (F-69, row 400)".
+- wording: "its overloading check never reads a pair of symbolic operators such as `+` (P-155, R-584)"; "and walk runs an arm whose size the call leaves unfixed, with the size unbound, where the checker drops the arm or refuses the call (F-69, R-400)".
 - wording: "as the library's `CAP` on `ScalarRange[\I\]` beside `Range2D[\I,J\]` does"; "as the OOPSLA 2011 paper's model, which the specification states (F-174), does".
 - concept, new: **positional rule**. Where: `references/compiler.md`, beside the Return Type Rule.
 
@@ -197,14 +197,14 @@ The drops are sound: "The checker checks a shape once per call site" was the fir
 ## F-?1, split from F-42
 
 **Fidelity.**
-- "Row 405 holds the top-level case on both paths." Row 405: "a value parameter written without a type is refused on the compiled path wherever it appears, and under walk fails when its method implements an abstract declaration"; walk "runs a top-level function and a method implementing nothing". So row 405 is not the top-level case on both paths: walk runs that case. The apply note's "row 405 as the top-level one" has the same slip.
+- "R-405 holds the top-level case on both paths." R-405: "a value parameter written without a type is refused on the compiled path wherever it appears, and under walk fails when its method implements an abstract declaration"; walk "runs a top-level function and a method implementing nothing". So R-405 is not the top-level case on both paths: walk runs that case. The apply note's "R-405 as the top-level one" has the same slip.
 - "the specification does not describe inference of a parameter's type there". Appendix I's subsection (`changes.tex:3750-3775`): the specification asks for type inference over every construct that elides types, and does not yet describe it; the checker does not infer a parameter's type "at top level, in a trait or object, or local to an expression block". The entry's "there" limits it, and "does not describe" drops "asks for".
 - The rest holds: both tests expect "Missing parameter type for" (`i`, `k`); `STypeEnv.scala:75` refuses in `extendWithBindingsFromFnList`; `:200` is `extractNodeBindings`, which the history calls the top-level site and which binds any parameter.
 
 **Comprehension.** Matches, with the two points above unresolved by the reader.
 
 **Classes.**
-- wording: "Row 405 holds the case elsewhere: refused compiled wherever a parameter is untyped; under walk, a failure only when the method implements an abstract declaration."
+- wording: "R-405 holds the case elsewhere: refused compiled wherever a parameter is untyped; under walk, a failure only when the method implements an abstract declaration."
 - wording: "Write the type: the specification asks for inference of a type that a declaration leaves out, and does not describe it (Appendix I, ...)."
 
 ## F-?2, split from F-48

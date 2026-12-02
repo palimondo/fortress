@@ -38,9 +38,9 @@ Under walk only (the prelude has no `QQ`): `kq(1.5)`, `kq(3)` over `Any` and `QQ
 What the table shows beside the rule:
 
 - `k3(5)` differs between the paths, and so does `kc(5)` on the base's code: the prelude's `ZZ64` declares no coercion from `NN32` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:578-579`), the one library's does (`Library/FortressLibrary.fss:882`), so on the prelude the two declarations tie and the default's reading takes `ZZ64`. It is the prelude's limit and ends at the switch-over; no defect of the rung.
-- `s2(z, 0)` compiled is row 390's value case, which stays (fork N4).
+- `s2(z, 0)` compiled is R-390's value case, which stays (fork N4).
 - `x: ZZ32 = id2(5)` for `id2(x: Any): ZZ32` beside `id2(x: NN32): NN32` ran under walk on the base and now stops, 'RHS expression type NN32 is not assignable to LHS type ZZ32'; the checker refuses the pair of declarations on both codes ('the return type of NN32->NN32 ... should be a subtype'), so the program is not valid.
-- `(u, 0) = (0, u)` is `false` under walk on both codes: a numeral inside a tuple is not an argument of the call (rows 395 and 511).
+- `(u, 0) = (0, u)` is `false` under walk on both codes: a numeral inside a tuple is not an argument of the call (R-395 and R-511).
 
 ## 3. Findings and fixes
 
@@ -69,7 +69,7 @@ On the base's code the same key already gave `(z < 1) true`, `(z < -1) true` and
 I did not repair it: the repair reads declared parameter types in the checker's test for every call with a numeral at a generic declaration, a change of the checker's hot path that owes the count and distance stages and P-148's timing, which a skeptic's fix does not run. It changes no call of the rung's section, no library overload set (the report's list finds a bare type parameter only beside `ZZ32`), and no model line.
 
 - Home 2: `ProjectFortress/tests/XXXNumeralBesideTypeParameterWalk.fss`, which asserts `nn32`. Through the harness as it is: 'OK (1 test)'; with its expected answer set to `generic` for one run: 'Expected failure or exception, saw none', 'Tests run: 1,  Failures: 1'; then restored.
-- The row 1017 in `record.md`, and one sentence in the Effect of `revival-numerals` (`Specification/appendices/changes.tex:5312-5320`) beside the worker's sentence on row 1016. I did not build the specification after that sentence; it uses the macros of the sentences around it, and the gather builds it once.
+- The R-1017 in `record.md`, and one sentence in the Effect of `revival-numerals` (`Specification/appendices/changes.tex:5312-5320`) beside the worker's sentence on R-1016. I did not build the specification after that sentence; it uses the macros of the sentences around it, and the gather builds it once.
 - `record.md`'s FACTS entry gains the sentence on the cache key.
 - Commit `c40328220c`.
 
@@ -87,10 +87,10 @@ I did not repair it: the repair reads declared parameter types in the checker's 
 
 ## 5. The homes
 
-- Rows 973, 966, 975, 976, 989 and row 390's numeral case: home 1, the worker's tests.
-- Walk on a value typed `Any` or `Number`: home 2, `tests/XXXNumeralBesideAnyWalk.fss`, row 1016 (`m = 0` for `m: Number` answers `true` in my run, the same defect).
+- R-973, R-966, R-975, R-976, R-989 and R-390's numeral case: home 1, the worker's tests.
+- Walk on a value typed `Any` or `Number`: home 2, `tests/XXXNumeralBesideAnyWalk.fss`, R-1016 (`m = 0` for `m: Number` answers `true` in my run, the same defect).
 - The cache key: home 1, my assertions.
-- The bare type parameter: home 2, my expected failure, row 1017.
+- The bare type parameter: home 2, my expected failure, R-1017.
 
 ## 6. Verdict
 

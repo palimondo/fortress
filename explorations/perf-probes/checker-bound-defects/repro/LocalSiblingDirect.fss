@@ -1,4 +1,4 @@
-(* Row 680: a local function without a declared return type calls its sibling, and is called directly. *)
+(* R-680: a local function without a declared return type calls its sibling, and is called directly. *)
 component LocalSiblingDirect
 export Executable
 run(): () = do

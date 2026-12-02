@@ -89,8 +89,8 @@ Item 280 is wrong in two places:
 
 ## 6. Before he reads the texts
 
-- **P-158's present tense.** P-158 still says "The compiled export check refuses a component that leaves one out". The tree's check has skipped abstract api members since `031c38bbc` (row 816), and two cold readers took the sentence as the tree's state.
-  - The judge queued "must refuse" with row 816 outside the findings.
+- **P-158's present tense.** P-158 still says "The compiled export check refuses a component that leaves one out". The tree's check has skipped abstract api members since `031c38bbc` (R-816), and two cold readers took the sentence as the tree's state.
+  - The judge queued "must refuse" with R-816 outside the findings.
 - **Questions that wait on him.** P-26 is unchanged, with its five questions open. P-37 finding b and P-43 finding a are kept for his word (items 219, 220 and 241).
 - **Untracked files.** `p/writer-1.done` and `p/writer-2.done` are untracked, empty marker files. `ec2db3e24` committed the rest of `p/`.
 - **Spend.** The trap test wrote about 0.25M tokens: two readers and a grader. The run note estimated 0.5M to 0.8M for these three scenarios.

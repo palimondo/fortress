@@ -27,7 +27,7 @@ A structural fact first. Batch 3 ran on 2026-09-22, before most of what now gove
 
 Its manifest framed the checker's exclusion clause `checkP` as a checker defect the specification contradicts (`CLIMB-BATCH-3.md:79`). Rung P's stop showed it is the designers' rule, and route A kept it. So the questions here are mostly what later decisions did to what batch 3 left.
 
-The rungs carried decisions Pavol took by name: row 329 for R (`POSITIONS.md:48`), row 321 for S (`:50`), the closure comment and the approved scalar block for C (`:44`), and "Finish" for L's count (`:57`). M carried none; it was separable by his rider, which he did not take. P carried a fork reserved to him (`CLIMB-BATCH-3.md:18`). The review judges only what a rung decided inside itself as the rung's.
+The rungs carried decisions Pavol took by name: R-329 for R (`POSITIONS.md:48`), R-321 for S (`:50`), the closure comment and the approved scalar block for C (`:44`), and "Finish" for L's count (`:57`). M carried none; it was separable by his rider, which he did not take. P carried a fork reserved to him (`CLIMB-BATCH-3.md:18`). The review judges only what a rung decided inside itself as the rung's.
 
 Claims marked "by reading" were not run.
 
@@ -67,7 +67,7 @@ Each choice follows the team's own text:
 - `Condition[\G\]` is the component's type (`Library/FortressLibrary.fss:1228` at the time) and the compiler prelude's (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:663`);
 - the listed-plus-ellipsis form is the team's own test shape (`ProjectFortress/test_library/Compiled3.q.fsi:13`, `compiler_tests/Compiled10.pAPI.fsi:12`).
 
-L chose the narrow set of eleven declarations the checker names, not every `AnyIntegral` bound in the file, as the brief asked. The component's twins and the public range factories keep `AnyIntegral` (row 358).
+L chose the narrow set of eleven declarations the checker names, not every `AnyIntegral` bound in the file, as the brief asked. The component's twins and the public range factories keep `AnyIntegral` (R-358).
 
 ### Standard 3: the design record
 
@@ -86,8 +86,8 @@ No design source outside the specification speaks to these five. They keep the a
   - The `FortressLibrary` api still stops at its hierarchy errors before the overloading checker runs (`explorations/perf-probes/prelude/switch-over-distance.md:68`, `:200`). So no stage sees the error today, by reading.
   - The edit is right on its own grounds (standard 1). Only its gate is void.
 - **The other four edits** sit unchanged on the flat tower.
-- **Row 354** (the checker refuses any api trait that extends a trait whose `comprises` has `...`) no longer touches `FortressLibrary`: nothing there extends `QQ` now. It stays gated by the team's `XXX3q` and `XXX10p`.
-- **Built twice.** No. The bounds are half done: the component's helpers and the public factories keep `AnyIntegral` (row 358). W1's export row already counts that kind of api-component difference (`switch-over-distance.md:94`), so it is inside the measured distance.
+- **R-354** (the checker refuses any api trait that extends a trait whose `comprises` has `...`) no longer touches `FortressLibrary`: nothing there extends `QQ` now. It stays gated by the team's `XXX3q` and `XXX10p`.
+- **Built twice.** No. The bounds are half done: the component's helpers and the public factories keep `AnyIntegral` (R-358). W1's export row already counts that kind of api-component difference (`switch-over-distance.md:94`), so it is inside the measured distance.
 - **The library's way.** Yes, every edit.
 - **What reached Pavol.** The count (`POSITIONS.md:57`). The judge's "for Pavol" note on `Condition.map` asked the coordinator to put it beside P's fork (`JUDGE-review.md:44`, `:123`). Whether he was told is not on record.
 
@@ -105,7 +105,7 @@ Comment text only, 31 lines in the two library files:
 - The scalar block's header: the eight return the unsized `Array[\T,I\]`, and sized arrays under a compiler "need per-shape declarations beside these" (`.fss:4568-4573`, `.fsi:2572-2577`).
 - The reversed `-` (`.fss:4577-4579`, `.fsi:2581-2583`).
 
-At the gather it added `tests/XXXArrayLiteralArgRungC.fss` (row 49's argument-position form) and one re-anchored message. It opened row 359.
+At the gather it added `tests/XXXArrayLiteralArgRungC.fss` (R-49's argument-position form) and one re-anchored message. It opened R-359.
 
 ### Standard 1: the specification
 
@@ -113,7 +113,7 @@ A comment is whitespace to the lexer (`Specification/basic/lexical-structure.tex
 
 The closure note says what the grammar lacks: `comprises` takes trait types, not a where clause (`Specification/basic/traits.tex:76-88`).
 
-C found that the "neutral" claim is not quite true. A comment after a declaration that ends in an expression widens that declaration's span and its derived name (row 359; `FACTS.md:23`). C mapped positions back and showed no answer changed.
+C found that the "neutral" claim is not quite true. A comment after a declaration that ends in an expression widens that declaration's span and its derived name (R-359; `FACTS.md:23`). C mapped positions back and showed no answer changed.
 
 ### Standard 2: the team's built intent
 
@@ -153,8 +153,8 @@ It is the team's own voice in the team's own form, and the rung showed the edit 
 
 - One token in each float `round` native: `Math.round` → `(long) Math.rint` (`ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/Float.java:384`, `RR32.java:326`).
 - The gated test `tests/RoundHalfEvenRungR.fss` (21 assertions).
-- Two expected failures: `tests/XXXRoundNearTieNumeral.fss` (row 360) and `tests/XXXRadixTenPointNumeral.fss` (row 361, placed at the gather).
-- Rows 360-362 opened.
+- Two expected failures: `tests/XXXRoundNearTieNumeral.fss` (R-360) and `tests/XXXRadixTenPointNumeral.fss` (R-361, placed at the gather).
+- R-360, R-361, R-362 opened.
 
 ### Standard 1: the specification
 
@@ -175,19 +175,19 @@ IEEE 754's default is round half to even. Pavol's rule of 09-22 is to correct th
 
 ### The global questions
 
-- **Row 330** (`floor`/`ceiling`/`round`/`truncate` to the unbounded ℤ, after the switch-over): R's assertions compare with integer literals, so they survive that change. R did not change what NaN or an infinity gives: `(long) Math.rint` and `Math.round` agree there.
+- **R-330** (`floor`/`ceiling`/`round`/`truncate` to the unbounded ℤ, after the switch-over): R's assertions compare with integer literals, so they survive that change. R did not change what NaN or an infinity gives: `(long) Math.rint` and `Math.round` agree there.
 - **The switch-over.** `Float$Round` has a compiled twin, `doubleRound`. `RR32$Round` has none. It is one of phase 4's unbound natives (`PLAN.md:61`), and R adds nothing to that list.
 - **Numerals near a tie.**
   - R moved four `walk` answers away from the specification: `2.50000000000000001` 3 → 2, `0.50000000000000001` 1 → 0, `2.5 + 0.00000000000000001` 3 → 2, and a binary near tie 3 → 2. It moved one toward it.
-  - This is recorded (`explorations/compile-ladder/rung-round-half-even/REPORT.md:167-170`; row 360), and the specification's answers are gated as an expected failure.
+  - This is recorded (`explorations/compile-ladder/rung-round-half-even/REPORT.md:167-170`; R-360), and the specification's answers are gated as an expected failure.
   - No rule applied to the double can answer them all, since three of these numerals share the double `2.5`. The row is parked (`PLAN.md:121`).
-- **Row 360's fork has moved under it.**
-  - Its option (b) rests on "the interpreter has no coercion mechanism" and on ℚ being absent from the compiled prelude (`explorations/fortress-gap-ledger.md` row 360).
+- **R-360's fork has moved under it.**
+  - Its option (b) rests on "the interpreter has no coercion mechanism" and on ℚ being absent from the compiled prelude (`explorations/fortress-gap-ledger.md` R-360).
   - Since then walk coerces (batch 4, `b628871a2`), `QQ` is a sibling of `RR64` (batch 6, `d846e3644`), and ℚ reaches the compiled path at the switch-over.
   - The fork's options must be derived again before it is put to him.
 - **Stale citations in its tests.**
   - Batch 6's rung T moved the rounding rule from `numbers.tex:470-472` to `:445-447`.
-  - The 24 assertion messages of R's three test files still cite `:470-472`, which is now the hyperfloor text. Rows 329, 360 and 361 cite the same lines.
+  - The 24 assertion messages of R's three test files still cite `:470-472`, which is now the hyperfloor text. R-329, R-360 and R-361 cite the same lines.
 - **Built twice.** No.
 - **The library's way.** Yes. It is the compiled path's existing call.
 
@@ -202,8 +202,8 @@ It is the team's rule, now in all three places the team wrote rounding. The side
 - `trait Object`'s compiled default `asString` becomes `jDefaultAsString(self)` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:355`), with its import (`:287`).
 - The native `stringOps.defaultAsString`: a value whose Java class declares its own `toString` keeps it, and every other value renders its Fortress type name through `typeName` (`ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java:49-86`).
 - The gated test `compiler_tests/DefaultRenderRungS` (18 assertions).
-- The expected-failure pair `XXXFortToStringRungS` for row 321's open case, placed at the gather.
-- Rows 363-369 opened. Rows 374-377 were opened at the landing.
+- The expected-failure pair `XXXFortToStringRungS` for R-321's open case, placed at the gather.
+- R-363, R-364, R-365, R-366, R-367, R-368, R-369 opened. R-374, R-375, R-376, R-377 were opened at the landing.
 
 ### Standard 1: the specification
 
@@ -222,26 +222,26 @@ The spelling of a type name is not specified. It is Pavol's decision: the bare n
 
 ### Standard 3: the design record
 
-The default-rendering judgement and Pavol's row-27 decision. The team's own `// this can't be right! DRC` sat on the old body.
+The default-rendering judgement and Pavol's R-27 decision. The team's own `// this can't be right! DRC` sat on the old body.
 
 ### The global questions
 
-- **Row 321's open case becomes every object at the switch-over, by reading.**
+- **R-321's open case becomes every object at the switch-over, by reading.**
   - The one library's `trait Object` declares `getter toString(): String = self.asString (* deprecated *)` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:51`, `.fsi:38`). `toString` is the specification's own name for the method (`objects.tex:47`, `:122`).
   - Every object inherits that getter.
   - S's second skeptic measured that an object which "declares or inherits" a zero-argument Fortress `toString` still overflows under `defaultAsString`: `hasOwnToString` answers true, and the call re-enters the default (`REPORT.md:135`, item 13).
-  - S's report says it outright: the repair "is a precondition of adopting the interpreter's `trait Object` … at the switch-over" (`REPORT.md:175`; ledger row 321, `fortress-gap-ledger.md`).
+  - S's report says it outright: the repair "is a precondition of adopting the interpreter's `trait Object` … at the switch-over" (`REPORT.md:175`; ledger R-321, `fortress-gap-ledger.md`).
   - So if the switch-over binds walk's `ObjectPrims$ToString` (`FortressBuiltin.fss:40-41`) to `defaultAsString`, the helper the prelude binds today, every object with no `asString` overflows when printed, and `DefaultRenderRungS` goes red.
   - The same report names the other helper, `typeName`, as "the compiled counterpart that declaration will need" (`REPORT.md:70`). It calls no `toString`.
   - Every value type in the one library declares its own `asString` (`FortressBuiltin.fss`: `Float` :54, `FloatLiteral` :194, `RR32` :203, `Int` :369, `Long` :378, `NN32` :387, `UnsignedLong` :459, `IntLiteral` :470, `BigNum` :537, `Boolean` :547, `Char` :583). So the reflection half is not needed there.
   - Phase 4 lists natives by count only (`PLAN.md:61`). Neither this choice nor the precondition is in it.
 - **`asDebugString` at the switch-over.**
   - The one library's article form (`FortressBuiltin.fss:42-47`) reaches the compiled path.
-  - `not_working_library_tests/Comparison1.fss`, a file the ladder holds at `pass`, asserts the bare form (`CLIMB-BATCH-3.md:138`; row 363).
+  - `not_working_library_tests/Comparison1.fss`, a file the ladder holds at `pass`, asserts the bare form (`CLIMB-BATCH-3.md:138`; R-363).
   - The switch-over's respelling list (`PLAN.md:62`) does not name it.
-- **Built twice.** No. `typeName` is kept pure for row 363's future `ilkName`, which is the right foresight.
+- **Built twice.** No. `typeName` is kept pure for R-363's future `ilkName`, which is the right foresight.
 - **Unboxing.** Nothing.
-- **What reached Pavol.** Rows 374-377 went to the ledger at the landing. The switch-over precondition stopped at row 321 and never reached the plan.
+- **What reached Pavol.** R-374, R-375, R-376, R-377 went to the ledger at the landing. The switch-over precondition stopped at R-321 and never reached the plan.
 
 ### Verdict: in the spirit
 
@@ -320,10 +320,10 @@ Pavol's weighing of 09-23: the type group's late, implementation-informed word o
   - It calls "keep the rule" "against the spec and the decided route".
   - It closes "Not settled: the size of the call-site dispatch change; the three defects not yet in the ledger". The change was sized at 43 lines (`explorations/reviews/mie-probes/scope-call-site-dispatch.md:5`).
   - It says `MieDispatchSub` "compiles under every route". Under the stock checker, which route A keeps, the program is refused with four hierarchy errors (`mie-probes/MieDispatchSub.compiled.txt:1-11`), because `Sub[\X\] extends Tag[\X\]` makes `Mixed` a double member.
-- **Row 97.**
-  - P's proposed note to row 97 was never folded (`RECORD.md:96`).
-  - Row 97's first shape, `Array[\RR64,ZZ32\]` beside `Array[\RR64,(ZZ32,ZZ32)\]`, is two instantiations of one generic. Under instantiation exclusion as rung S states it, they exclude each other, so the pair is a valid overloading. Walk's refusal is then row 416's defect, not a design limit.
-  - Row 97 still reads "design limit" (`fortress-gap-ledger.md` row 97). It is the pair behind the APL program's workaround.
+- **R-97.**
+  - P's proposed note to R-97 was never folded (`RECORD.md:96`).
+  - R-97's first shape, `Array[\RR64,ZZ32\]` beside `Array[\RR64,(ZZ32,ZZ32)\]`, is two instantiations of one generic. Under instantiation exclusion as rung S states it, they exclude each other, so the pair is a valid overloading. Walk's refusal is then R-416's defect, not a design limit.
+  - R-97 still reads "design limit" (`fortress-gap-ledger.md` R-97). It is the pair behind the APL program's workaround.
 
 ### Two compiled dispatch defects that stayed out of every list
 
@@ -339,7 +339,7 @@ The dispatch probes that followed P's stop found two defects that need no double
 The route-A brief priced them as "the two side defects stay" (`exclusion-design-brief.md:86`). Neither has a ledger row. Neither is in the plan, batch 6's manifest or the overloading judgement.
 - The measured 43-line change fixes both inside template dispatchers. It does not fix them in non-template dispatchers or dotted methods (`scope-call-site-dispatch.md:65-67`).
 - Whether the one library's overload sets reach them was not checked; W1 compiled and did not run.
-- They sit beside batch 5's rows 417, 419 and 420 on the same path.
+- They sit beside batch 5's R-417, R-419 and R-420 on the same path.
 
 ### Verdict: the stop in the spirit; the ruling and the record not
 
@@ -355,7 +355,7 @@ Each has what it would take to fix.
    - `ScopeZZ32Sub` is legal under route A and answer 9, type-checks, and throws `ClassCastException`.
    - Fix:
      - Open two rows with `ScopeZZ32Sub` and `ScopeAlpha2` as expected-failure compile tests.
-     - Name them in the switch-over's design beside batch 5's rows 417, 419 and 420.
+     - Name them in the switch-over's design beside batch 5's R-417, R-419 and R-420.
      - Take the measured 43-line template change as a rung with a gate run. It fixes both inside templates only.
    - Cost: one small rung for the rows and tests, and one rung for the 43 lines. The non-template half is unmeasured.
 2. **At the switch-over, every object with no `asString` of its own would overflow the stack when printed.**
@@ -379,8 +379,8 @@ Each has what it would take to fix.
 
 - `FACTS.md:42` reads as if route A were undecided. It says `MieDispatchSub` compiles under every route, but the stock checker refuses it. Its "not settled" items are settled or sized. The line wants rewriting from route A and the two defects above.
 - `FACTS.md:58` describes `QQ`'s clause as rung L left it, and names a gate for `Condition.map` that route A voided. The full measurement after batch 6 (`POSITIONS.md:111`) could run once with `.fsi:852` reverted on a copy. If the error shows, that run is its gate. If not, the line says why it stays ungated.
-- Row 97's `Array` pair is row 416's walk defect under the revised rule, not a design limit. P's note was never folded.
-- Row 360's options were written when walk had no coercion and `QQ` sat under `RR64`. They are to be derived again before the row is put to Pavol. He has not been told that rung R moved four near-tie answers away from the specification (row 360 records it).
+- R-97's `Array` pair is R-416's walk defect under the revised rule, not a design limit. P's note was never folded.
+- R-360's options were written when walk had no coercion and `QQ` sat under `RR64`. They are to be derived again before the row is put to Pavol. He has not been told that rung R moved four near-tie answers away from the specification (R-360 records it).
 - Batches 5 and 6 edited the specification without re-anchoring the tree's citations of it. The assertion messages of seven batch-3 gated tests cite passages that moved:
   - `traits.tex:525-531` → `:562-563` (`XXXFlatStringSplitRungL`);
   - `objects.tex:117-122`, `:144-158` and `:161-188` → about `:122-126`, `:176-178` and `:196-224` (`XXXFortToStringRungS`, `XXXTupleSevenRungS`, `XXXTupleSeparatorRungS`);
@@ -389,14 +389,14 @@ Each has what it would take to fix.
   - A rung that edits the specification could grep the tree for citations of the file it moves.
 - Rung P's `record.md` and `JUDGE.md` cite `XXXExclusionRelaxRungP` as in the tree, and nothing in P's directory points to route A. The test must not land from the branch.
 - The scalar block's bodies call `+`, `-`, `MIN` and `MAX` on `T extends Number`, which the flat `Number` no longer declares. Walk is unaffected, but phase 3's component check will refuse them, by reading. The capability bounds Astra asked for on `Vector`/`Matrix` (`POSITIONS.md:101-104`) apply here too.
-- `Comparison1.fss` in the ladder asserts the compiled bare `asDebugString`. At the switch-over it meets the one library's article form (row 363) and is not on phase 4's respelling list.
+- `Comparison1.fss` in the ladder asserts the compiled bare `asDebugString`. At the switch-over it meets the one library's article form (R-363) and is not on phase 4's respelling list.
 - The judge-review's items "for Pavol, out of the loop" (`JUDGE-review.md` § 6, with `REPAIR-review.md` § 1's replacement): whether he was told is not on record.
 
 ## What went right, globally
 
 - P's stop worked as a stop should. The batch record had framed a designers' rule as a defect. The worker found the rule by name and the program that shows its purpose, and the judge held the stop. Route A stands on that evidence (`FACTS.md:42`; `POSITIONS.md:69`).
 - L corrected its brief against the specification twice (the ellipsis, and the narrow set of bounds), and argued every choice from the component, the prelude or the team's tests. Four of its five edits sit unchanged on the flat tower.
-- The judge's home-2 ruling closed a gap in the gather's own discipline. The repair then found that the judge's fix site for row 369 was wrong, and said so (`REPAIR-review.md` § 1).
+- The judge's home-2 ruling closed a gap in the gather's own discipline. The repair then found that the judge's fix site for R-369 was wrong, and said so (`REPAIR-review.md` § 1).
 - R recorded the side effect of Pavol's rule instead of letting a coincidence stand as correctness.
 - M halved the checker's time with the checker's own idiom, and every later count stage has run on it.
 

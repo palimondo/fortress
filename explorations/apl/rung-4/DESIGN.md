@@ -8,7 +8,7 @@ Target beyond the chapter: what `../reference/nydhal-dyalog/microgpt.apln` takes
 
 In: dfns as values, anonymous and named; `⍺ ⍵`; statements separated by `⋄` and line breaks inside `{ }`; default left argument `⍺ ← e`; guards `c: e`; recursion `∇`; `∘` with a bound left argument; `⊢ ⊣`; dyadic `⊃` pick from a simple vector (Ex 16); the rank operator `⍤1 ⍤2` in both valences; rank-3 arrays.
 
-Out, with a `note`: `⎕ ]` (Ex 1, 3, 5, …), characters and `⎕signal` (Ex 2, 20, 22, 24), nested arrays (Ex 27–29 `⊂`), modified and set assignment `+← ⊢←` on a name (Ex 19, 21; an APL name is a lambda parameter and cannot be reassigned, gap row 29), a local that re-binds a name bound in an enclosing block (Ex 17 `{a←¯99}` inside a dfn that bound `a`; row 29), n-wise reduction `2 (+/) ⍳10` and a reduction as a named value `sumred ← +/` (Ex 25, 26), dops `⍺⍺ ⍵⍵ ∇∇` (Ex 27–29), tacit (Ex 26). Ex 15 defines a function over undefined names and prints nothing: note it.
+Out, with a `note`: `⎕ ]` (Ex 1, 3, 5, …), characters and `⎕signal` (Ex 2, 20, 22, 24), nested arrays (Ex 27–29 `⊂`), modified and set assignment `+← ⊢←` on a name (Ex 19, 21; an APL name is a lambda parameter and cannot be reassigned, gap R-29), a local that re-binds a name bound in an enclosing block (Ex 17 `{a←¯99}` inside a dfn that bound `a`; R-29), n-wise reduction `2 (+/) ⍳10` and a reduction as a named value `sumred ← +/` (Ex 25, 26), dops `⍺⍺ ⍵⍵ ∇∇` (Ex 27–29), tacit (Ex 26). Ex 15 defines a function over undefined names and prints nothing: note it.
 
 ## The dfn: a zero-parameter lambda over a frame stack (u01–u04)
 
@@ -34,7 +34,7 @@ The body is an `AplStm` (rung 2's binding chain, `(fn n => rest)(e)`), extended 
 - `f:AplFnM SPACE r:AplE => <[ aplCall1((f), (r)) ]>` and `l:AplAtom SPACE f:AplFnD SPACE r:AplE => <[ aplCall((f), (l), (r)) ]>`, placed above the plain dyadic glyph rules but below `⍨` and `⍤`.
 - `∇`: `l:AplAtom SPACE ∇ SPACE r:AplE => <[ aplCall(aplSelf(), (l), (r)) ]>` and `∇ SPACE r:AplE => <[ aplCall1(aplSelf(), (r)) ]>`.
 - **Function names** are a second closed set, `AplFnName`, one line per name in the style of `AplName`, disjoint from it: `MyFirstFunction Sum sum Palinish foo` for the chapter, `f g h relu rmsnorm softmax` for beyond the chapter. A dfn is bound by the ordinary binding rule (`n:Id ← e`), so `sum ← {…}` needs nothing new.
-- `{` and `}` need the backtick escape (row 17); `AplDfn :Expr:= `{ SPACE b:AplStm SPACE `} => <[ fn () => (b) ]>`.
+- `{` and `}` need the backtick escape (R-17); `AplDfn :Expr:= `{ SPACE b:AplStm SPACE `} => <[ fn () => (b) ]>`.
 
 ## Operators
 
@@ -47,7 +47,7 @@ The body is an `AplStm` (rung 2's binding chain, `(fn n => rest)(e)`), extended 
 ## Rank 3 (u07, u08)
 
 - Carrier: `Array3[\RR64,0,a,0,b,0,c\]` as the parameter type (it reaches `Rank3` and excludes ranks 1, 2, `Number`, `String`), `Array[\RR64,(ZZ32,ZZ32,ZZ32)\]` as the result type; built with `array[\RR64\](x,y,z)` and `.fill` with a three-argument function (the library's `array3(f)` declares the wrong arity, record it as a gap row).
-- `(a,b,c)⍴x`: the three-atom rule beside the two-atom one (atoms, not `AplE`, row 60), `aplReshape3(a, b, c, x)` from scalar, vector, matrix, and from an `Array3`; `(a,b)⍴t` and `n⍴t` from an `Array3` (the program's `(n,NE)⍴1 0 2⍉H`). Flat row-major order throughout.
+- `(a,b,c)⍴x`: the three-atom rule beside the two-atom one (atoms, not `AplE`, R-60), `aplReshape3(a, b, c, x)` from scalar, vector, matrix, and from an `Array3`; `(a,b)⍴t` and `n⍴t` from an `Array3` (the program's `(n,NE)⍴1 0 2⍉H`). Flat row-major order throughout.
 - `1 0 2⍉t`: the grammar reads the three numerals, `aplPerm102(t)` returns the `AplPerm102` **view** (u08), which dispatches as rank 3; other permutations are out of scope with a note. Monadic `⍉` on rank 3 reverses all axes: out of scope unless free.
 - `aplShow` for rank 3: planes separated by one blank line, the APL display. `≢`, `⍴`, `,` (ravel), `⊃` on rank 3.
 - Elementwise `× ÷ + - *` and the six comparisons with `(T,T) (s,T) (T,s)` through `aplZipT` helpers as rung 3 did for matrices; `⌈ ⌊` too (`MAX/MIN`). `+⍤2` is covered by the rank operator, but the program also writes `dS_masked÷HD*0.5` directly.

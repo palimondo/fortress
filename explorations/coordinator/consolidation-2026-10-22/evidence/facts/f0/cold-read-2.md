@@ -34,15 +34,15 @@ The eight number types meet the bound. `Number` and `IntLiteral` do not, since n
 
 This holds for bases `ZZ32`, `ZZ64`, `NN32`, `NN64` and `ZZ`, with an exponent of any integer type, including a `ZZ` exponent wider than 64 bits. Under walk a numeral is `ZZ32` (F-74), so `2^(-1)` raises `IntegerOverflow`. For a fractional result, use a float or rational base: `2.0^(-1)` = 0.5, `(2/3)^(-1)` = 3/2. `QQ`'s power accepts an exponent of any integer type.
 
-`IntLiteral`, the compiled checker's type for an integer numeral (F-262), also denotes a zero value under walk. Its power follows the same rules but returns a `ZZ32`, not its declared `IntLiteral`. This is a walk gap (row 578). The compiled checker accepts the library's own calls of these powers. microGPT's only integer power is in `strToInt`, always with a nonnegative exponent.
+`IntLiteral`, the compiled checker's type for an integer numeral (F-262), also denotes a zero value under walk. Its power follows the same rules but returns a `ZZ32`, not its declared `IntLiteral`. This is a walk gap (R-578). The compiled checker accepts the library's own calls of these powers. microGPT's only integer power is in `strToInt`, always with a nonnegative exponent.
 
-The compiled path's own library differs. Its `ZZ32` power at a negative exponent gives 0 for every base except 0, 1 and -1, and throws a raw Java `RuntimeException` at base 0 (row 441). Its overflow either throws a raw Java exception that Fortress `catch` cannot see, or saturates silently (row 523). P-153 lists the compiled path's conformance as still to build.
+The compiled path's own library differs. Its `ZZ32` power at a negative exponent gives 0 for every base except 0, 1 and -1, and throws a raw Java `RuntimeException` at base 0 (R-441). Its overflow either throws a raw Java exception that Fortress `catch` cannot see, or saturates silently (R-523). P-153 lists the compiled path's conformance as still to build.
 
-**Conditions:** The rules hold under walk and the interpreter's library only. They do not hold on the compiled path until P-153's remaining work is built. `IntLiteral`'s result type is wrong under walk (row 578). The rules cover the five integer base types; `QQ` is covered only as to the exponent's type.
+**Conditions:** The rules hold under walk and the interpreter's library only. They do not hold on the compiled path until P-153's remaining work is built. `IntLiteral`'s result type is wrong under walk (R-578). The rules cover the five integer base types; `QQ` is covered only as to the exponent's type.
 
 **Consequence:** Never expect a fraction from an integer base with a negative exponent: write a float or `QQ` base. Under walk, code can catch `IntegerOverflow`/`DivisionByZero` from `^`. On the compiled path, do not rely on the power's behaviour at a negative exponent or on overflow. The expected-failure test records the gap. This entry implements P-153, so read P-153 for the decision itself. microGPT is unaffected.
 
-**Evidence:** `tests/IntegerPowerContractWalk.fss` and `tests/QQPowerExponent.fss` (walk). `compiler_tests/XXXIntegerPowerContractCompiled.test` (compiled path, expected failure). The "distance stage" (the checker's acceptance). Ledger rows 578, 441 and 523. `compile-ladder/rung-integer-power/REPORT.md` sections 1, 2 and 4. `perf-probes/integer-power/REPORT.md` section 1.6.
+**Evidence:** `tests/IntegerPowerContractWalk.fss` and `tests/QQPowerExponent.fss` (walk). `compiler_tests/XXXIntegerPowerContractCompiled.test` (compiled path, expected failure). The "distance stage" (the checker's acceptance). Ledger R-578, R-441 and R-523. `compile-ladder/rung-integer-power/REPORT.md` sections 1, 2 and 4. `perf-probes/integer-power/REPORT.md` section 1.6.
 
 **Could not resolve:**
 - "the distance stage": the skill defines only the "count stage" (`compiler.md`). I could not tell whether these are the same thing. Term not found in the skill.

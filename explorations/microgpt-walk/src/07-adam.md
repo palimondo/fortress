@@ -103,7 +103,7 @@ lr(0) = 0.01 lr(1) = 0.00999 lr(999) = 1.000000000000001E-5
 The schedule is made for 1,000 steps, the number that the reference program of Part 8 was run with. The loop below runs five.
 
 !!! limit
-`1.0 s` runs under walk. The compiled path's checker refuses it today when it checks against the interpreter's library: it finds two products that fit only after a conversion, of two floats and of two fractions, and cannot choose (the gap ledger's row 989).
+`1.0 s` runs under walk. The compiled path's checker refuses it today when it checks against the interpreter's library: it finds two products that fit only after a conversion, of two floats and of two fractions, and cannot choose (the gap ledger's R-989).
 !!!
 
 ## The training loop
@@ -123,11 +123,11 @@ Line 82 sets `bsz`, the batch's size, to one document.
 Lines 83 to 85 declare three variables that the loop changes. A declaration of the form `name: Type := value` makes a mutable variable. `loadParams`, a function of `FlatData.fss`, reads the nine files of starting values, in the order of the layout table, into one vector. `zeros(n)`, a function of `FlatArrays.fss`, makes a vector of `n` zeros.
 
 !!! limit
-The type in lines 83 to 85 is there because walk demands it. The grammar allows a mutable variable without a type, `var p = ...`, and the parser's checks refuse it: "The type of p is required" (the gap ledger's row 177). The project tested every other written type of the model: each can be left out and the five losses stay the same.
+The type in lines 83 to 85 is there because walk demands it. The grammar allows a mutable variable without a type, `var p = ...`, and the parser's checks refuse it: "The type of p is required" (the gap ledger's R-177). The project tested every other written type of the model: each can be left out and the five losses stay the same.
 !!!
 
 !!! limit
-`FlatData.fss` holds its own function that reads a float from text, and its own scan of a line for numbers. The library's `strToFloat` reads "-1.5" as -28.5 and fails on a number with 17 digits (the gap ledger's row 140, a defect of the library). The library's `split` on a string does not cut it at spaces (row 141).
+`FlatData.fss` holds its own function that reads a float from text, and its own scan of a line for numbers. The library's `strToFloat` reads "-1.5" as -28.5 and fails on a number with 17 digits (the gap ledger's R-140, a defect of the library). The library's `split` on a string does not cut it at spaces (R-141).
 !!!
 
 @src 86-92
@@ -196,8 +196,8 @@ The whole step on ``yuheng``, in numbers:
 - Every value in an Output box: runs under walk of `MicroGptFlat.fss` and of copies of it with print lines added.
 - Adam in Karpathy's program: [explorations/microgpt-port.md, line 10](src:explorations/microgpt-port.md#L10). The name's long form is the field's and is in no file of the repository.
 - The stored gradient: [explorations/run-c/goldens/grad_step0.txt](src:explorations/run-c/goldens/grad_step0.txt).
-- The order of the operations in line 74: [explorations/run-c4/tour.md, row 27](src:explorations/run-c4/tour.md).
-- `/` between two integers as a fraction: the gap ledger's row 174.
+- The order of the operations in line 74: [explorations/run-c4/tour.md, R-27](src:explorations/run-c4/tour.md).
+- `/` between two integers as a fraction: the gap ledger's R-174.
 - The 1,000 steps of the reference run: [explorations/experiment/run-c-goldens/make_goldens.py, line 21](src:explorations/experiment/run-c-goldens/make_goldens.py#L21).
 - `loadParams`: [FlatData.fss, lines 93 to 101](src:explorations/run-c4/src/FlatData.fss#L93).
 - The loop that makes names, in the project's port of Karpathy's program: [explorations/microgpt.fss, lines 262 to 289](src:explorations/microgpt.fss#L262).

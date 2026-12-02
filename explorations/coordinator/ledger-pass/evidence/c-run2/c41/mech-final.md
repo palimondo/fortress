@@ -1,6 +1,6 @@
 # Mechanical check of c41, the judge's files, base c124c6b65
 
-## Row 376, rewritten (1134 characters)
+## R-376, rewritten (1134 characters)
 - lengths: row 1134 of 1,200, claim 168 of 300, notes 695 of 700
 - reproducer `none`: exists
 - citations:
@@ -15,7 +15,7 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 376: row 376: rewritten (1134 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 376: R-376: rewritten (1134 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 1 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

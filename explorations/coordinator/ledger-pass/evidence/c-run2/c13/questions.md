@@ -1,6 +1,6 @@
 # c13 questions for the prober
 
-## Row 850 (CONTESTED): does the compiled checker refuse an extends clause of two covariant instantiations that the POPL 2019 rules admit?
+## R-850 (CONTESTED): does the compiled checker refuse an extends clause of two covariant instantiations that the POPL 2019 rules admit?
 
 Narrow question: under `trait C[\covariant S\]`, does `fortress compile` refuse `object D extends { C[\Dog\], C[\Animal\] }` with an exclusion error, and does it accept `f(x: C[\Dog\])` beside `f(x: C[\Cat\])` as excluding although `object DC extends C[\DogCat\]` is below both? The row is a reading of `TypeAnalyzer.scala:541-555` with no run.
 
@@ -53,4 +53,4 @@ Outcomes:
 
 ## XXX tests believed to pass now
 
-None. No evidence in this chunk shows an `XXX` test of these rows passing; row 366's fix (F-39) is measured but not landed.
+None. No evidence in this chunk shows an `XXX` test of these rows passing; R-366's fix (F-39) is measured but not landed.

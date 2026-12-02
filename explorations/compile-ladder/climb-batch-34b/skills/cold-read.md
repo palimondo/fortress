@@ -73,7 +73,7 @@ It printed nothing and exited 0. No hits.
 - Confidence: low.
 - Fix: restate: "If you change a class that `src-one` also holds, make the same change to its copy there."
 
-**F8. compiler.md:45.** "though a program that calls a varargs declaration does not run yet (ledger row 1091)"
+**F8. compiler.md:45.** "though a program that calls a varargs declaration does not run yet (ledger R-1091)"
 - Kind: detail that changes no action (the second question). The fact is stated twice.
 - Problem: The first item of the new list at line 49 states the same failure, with its message and the same ledger row.
 - Confidence: high.
@@ -97,7 +97,7 @@ It printed nothing and exited 0. No hits.
 - Confidence: medium.
 - Fix: restate: "Where several compiles share one JVM, as in `fortress junit` or `junit.sh` with `ONE_JVM=1`, compile `FortressLibrary` first. Compiled after another component, its `QQ`'s default methods fail verification: ..."
 
-**F12. compiler.md:157.** "So in `catch e IntegerOverflow => e SEQV IntegerOverflow`, the comparison is `false`. Walk gives `true` (ledger row 1103)."
+**F12. compiler.md:157.** "So in `catch e IntegerOverflow => e SEQV IntegerOverflow`, the comparison is `false`. Walk gives `true` (ledger R-1103)."
 - Kind: a gotcha that the passage leaves out.
 - Problem: The trap gives no form to write instead, unlike its neighbours. A worker that must test which exception a helper raised has no safe form.
 - Confidence: low.

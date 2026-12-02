@@ -1,6 +1,6 @@
 # Mechanical check of c24, the judge's files, base c124c6b65
 
-## Row 400, rewritten (1087 characters)
+## R-400, rewritten (1087 characters)
 - lengths: row 1087 of 1,200, claim 295 of 300, notes 562 of 700
 - reproducer `none`: exists
 - citations:
@@ -9,7 +9,7 @@
 - in the old line, not in the new: `052a7c3fe`, `compile-ladder/rung-unknown-size-arm/REPORT.md`, `d65892d34`
 - every check passes
 
-## Row 446, rewritten (1125 characters)
+## R-446, rewritten (1125 characters)
 - lengths: row 1125 of 1,200, claim 252 of 300, notes 674 of 700
 - reproducer `none`: exists
 - citations:
@@ -18,7 +18,7 @@
 - in the old line, not in the new: `052a7c3fe`, `compile-ladder/rung-unknown-size-arm/REPORT.md`
 - every check passes
 
-## Row 682, rewritten (1166 characters)
+## R-682, rewritten (1166 characters)
 - lengths: row 1166 of 1,200, claim 261 of 300, notes 681 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXNatOpenOverloadChecker.test`: exists
 - citations:
@@ -26,7 +26,7 @@
 - in the old line, not in the new: `ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:285-298`
 - every check passes
 
-## Row 713, rewritten (1136 characters)
+## R-713, rewritten (1136 characters)
 - lengths: row 1136 of 1,200, claim 283 of 300, notes 634 of 700
 - reproducer `ProjectFortress/tests/OverloadTwoBoundsClosedTraitExclusionWalk.fss`: exists
 - citations:
@@ -34,7 +34,7 @@
 - in the old line, not in the new: `OverloadedFunction.java:835`
 - every check passes
 
-## Row 770, rewritten (1189 characters)
+## R-770, rewritten (1189 characters)
 - lengths: row 1189 of 1,200, claim 282 of 300, notes 685 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXApiFunctionalMethodOfComprisedObject.test`: exists
 - citations:
@@ -43,7 +43,7 @@
 - in the old line, not in the new: `:138-160`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:137`
 - every check passes
 
-## Row 786, rewritten (1166 characters)
+## R-786, rewritten (1166 characters)
 - lengths: row 1166 of 1,200, claim 296 of 300, notes 663 of 700
 - reproducer `ProjectFortress/tests/GenericPairExcludingWalk.fss`: exists
 - citations:
@@ -51,7 +51,7 @@
 - in the old line, not in the new: `OverloadedFunction.java:1420`
 - every check passes
 
-## Row 803, rewritten (1092 characters)
+## R-803, rewritten (1092 characters)
 - lengths: row 1092 of 1,200, claim 293 of 300, notes 636 of 700
 - reproducer `explorations/perf-probes/self-type-exclusion/REPORT.md`: exists
 - citations:
@@ -62,7 +62,7 @@
 - in the old line, not in the new: `TypeAnalyzer.scala:779`
 - every check passes
 
-## Row 894, rewritten (1144 characters)
+## R-894, rewritten (1144 characters)
 - lengths: row 1144 of 1,200, claim 292 of 300, notes 635 of 700
 - reproducer `ProjectFortress/tests/GenericInsideTraitMethodWalk.fss`: exists
 - citations:
@@ -70,7 +70,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 752, rewritten (1130 characters)
+## R-752, rewritten (1130 characters)
 - lengths: row 1130 of 1,200, claim 298 of 300, notes 667 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXOpenTypeThroughSubtraitChecker.test`: exists
 - citations:
@@ -78,7 +78,7 @@
 - in the old line, not in the new: `ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:306-315`
 - every check passes
 
-## Row 893, rewritten (1031 characters)
+## R-893, rewritten (1031 characters)
 - lengths: row 1031 of 1,200, claim 282 of 300, notes 548 of 700
 - reproducer `ProjectFortress/tests/XXXSelfTypeExtenderOtherTypeWalk.fss`: exists
 - citations:
@@ -89,16 +89,16 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 400: row 400: rewritten (1087 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 446: row 446: rewritten (1125 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 682: row 682: rewritten (1166 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 713: row 713: rewritten (1136 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 770: row 770: rewritten (1189 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 786: row 786: rewritten (1166 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 803: row 803: rewritten (1092 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 894: row 894: rewritten (1144 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 752: row 752: rewritten (1130 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 893: row 893: rewritten (1031 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 400: R-400: rewritten (1087 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 446: R-446: rewritten (1125 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 682: R-682: rewritten (1166 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 713: R-713: rewritten (1136 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 770: R-770: rewritten (1189 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 786: R-786: rewritten (1166 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 803: R-803: rewritten (1092 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 894: R-894: rewritten (1144 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 752: R-752: rewritten (1130 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 893: R-893: rewritten (1031 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 10 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

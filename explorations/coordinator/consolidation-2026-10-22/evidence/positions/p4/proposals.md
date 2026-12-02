@@ -86,16 +86,16 @@ Meaning: unchanged.
 
 Sources:
 - The title, the overload and the three answers: 2026-10-09T15:10:56.122Z, "And you recommend to declare teams parameter total comparison, which takes the count to zero. Hey, let's do it.", to the coordinator's 14:56:40.919Z, way 1: "Declare the team's parameter `TotalComparison`. The team's answers are reached: `LessThan` and `GreaterThan` become `true`, as the mathematics says" (`P-57.md`, section 1; `judgement-c4.md`, "P-57").
-- `BIG LEXICO`, the two team declarations and the inherited one: `Library/FortressLibrary.fss:116-130` and `:3342-3346` (`ReductionWithZeroes`); gap-ledger row 582, "`isLeftZero(_:Comparison)` is never reached for a total comparison". "Combines comparisons in dictionary order" is the question's gloss, which he read back.
+- `BIG LEXICO`, the two team declarations and the inherited one: `Library/FortressLibrary.fss:116-130` and `:3342-3346` (`ReductionWithZeroes`); gap-ledger R-582, "`isLeftZero(_:Comparison)` is never reached for a total comparison". "Combines comparisons in dictionary order" is the question's gloss, which he read back.
 - The comparison types: `Library/FortressLibrary.fss:132-206`, `Comparison comprises { Unordered, TotalComparison }` and `TotalComparison comprises { LessThan, EqualTo, GreaterThan }`.
 - "Left zero": `LEXICO` answers its left side for `LessThan` and `GreaterThan`, and its right side for `EqualTo` (`Library/FortressLibrary.fss:159-214`).
 - The Why: the same message, "I like getting the checker counts to zero."; `ddd73d967`'s reason, "every api row is 0 and the count stays 1 from the component check's stop"; climb batch 12's count, `FortressLibrary 2` its only nonzero api row, and batch 13's, every api row 0, `#total 1` in both (`P-57.md`, section 2; `judgement-c4.md`, "P-57"; `check.md`, "P-57").
-- "Built": `9ba86f7da`; row 582 fixed.
+- "Built": `9ba86f7da`; R-582 fixed.
 
 Questions for the curator: none.
 
 Pointers elsewhere, for the coordinator:
-- The refusal of `isLeftZero(Unordered)` under walk left this entry in the audit's apply. Its queue item is now filed: review-queue item 211 (`329d866a9`), and the queue's settled line for row 582 names it. Nothing to do there.
+- The refusal of `isLeftZero(Unordered)` under walk left this entry in the audit's apply. Its queue item is now filed: review-queue item 211 (`329d866a9`), and the queue's settled line for R-582 names it. Nothing to do there.
 - `PLAN.md:382`, on climb batch 13's pins, says "the `isLeftZero` pins are answered by P-57". That holds for the three pins only, and could name item 211 for `Unordered` (`corrections-c4.md`, "P-57").
 
 ## P-58
@@ -168,11 +168,11 @@ Sources:
 
 Questions for the curator: none. Items 58 and 15 of the review queue hold the two defaults that the audit moved out.
 
-Pointers elsewhere: none to change. `review-queue.md` quotes the title's opening, which is kept. Astra's third point, that the proof holds only where closed traits are in fact closed (rows 487 and 551), has been absent since 2026-10-13; the audit named it for the coordinator and did not restore it (`corrections-c4.md`, "P-60", change 2).
+Pointers elsewhere: none to change. `review-queue.md` quotes the title's opening, which is kept. Astra's third point, that the proof holds only where closed traits are in fact closed (R-487 and R-551), has been absent since 2026-10-13; the audit named it for the coordinator and did not restore it (`corrections-c4.md`, "P-60", change 2).
 
 ## P-62
 
-> - P-62 **The `covariant` keyword is future work, off the path to microGPT.** The keyword, with `contravariant`, is the team's 2012 declaration-site variance: under `trait C[\covariant S\]`, a `C[\Dog\]` is a `C[\Animal\]`, as with Scala's `+S`. No library declaration and no line of microGPT uses it. Gap-ledger row 404 records the hole: the compiled checker accepts variance, but the compiled run dies with `IncompatibleClassChangeError`, and walk refuses the program. The future work is declaration-site variance, carried to run time on both paths. When it lands, a rung tries to bring back the specification's sign-refined number types as covariant static parameters. P-80 keeps their design word for word in the specification, marked superseded. Still to build: row 404's expected-failure tests, one on the compiled path and one under walk, owed in a batch rung. No PLAN line names them yet.
+> - P-62 **The `covariant` keyword is future work, off the path to microGPT.** The keyword, with `contravariant`, is the team's 2012 declaration-site variance: under `trait C[\covariant S\]`, a `C[\Dog\]` is a `C[\Animal\]`, as with Scala's `+S`. No library declaration and no line of microGPT uses it. Gap-ledger R-404 records the hole: the compiled checker accepts variance, but the compiled run dies with `IncompatibleClassChangeError`, and walk refuses the program. The future work is declaration-site variance, carried to run time on both paths. When it lands, a rung tries to bring back the specification's sign-refined number types as covariant static parameters. P-80 keeps their design word for word in the specification, marked superseded. Still to build: R-404's expected-failure tests, one on the compiled path and one under walk, owed in a batch rung. No PLAN line names them yet.
 
 Meaning: unchanged; the state written out.
 - The keyword, the hole and "off the path" are stated from the texts that he agreed to.
@@ -182,25 +182,25 @@ Meaning: unchanged; the state written out.
 
 Sources:
 - The title, the hole, the tests and the future work: 2026-09-26T08:18:07.238Z, "Agreed.", under the quoted heading "The two ledger entries the judgement proposes", to the coordinator's 08:05:53.363Z: not on the critical path, no library declaration or microGPT line uses the keyword, and a defect row "with expected-failure tests, one on the compiled path and one under walk"; that answered his 08:05:26.356Z question (`P-62.md`, section 1; `judgement-c4.md`, "P-62").
-- The keyword's meaning and the hole: gap-ledger row 404, binding a `CImpl[\Dog\]` to `a: C[\Animal\]` under `trait C[\covariant S\]` type-checks, the compiled run dies with `IncompatibleClassChangeError`, and walk refuses it.
+- The keyword's meaning and the hole: gap-ledger R-404, binding a `CImpl[\Dog\]` to `a: C[\Animal\]` under `trait C[\covariant S\]` type-checks, the compiled run dies with `IncompatibleClassChangeError`, and walk refuses it.
 - The attempt to bring back the sign-refined types: 2026-09-26T11:38:29.550Z, "when we get to covariant that we try this. Let me try to resurrect this.", to the coordinator's 11:21:27.012Z, answer 6 (`corrections-c4.md`, "P-62", change 2); `Specification/advanced-lib/numbers-advanced.tex:14-30`.
 - P-80's part: P-80, "`advanced-lib/numbers-advanced.tex` stays word for word, marked superseded in the S1 form (P-96), so that the original design stays on record".
-- "Still to build": no `XXX` variance test exists, and row 404's test column is "none" (`P-62.md`, sections 2 and 5).
+- "Still to build": no `XXX` variance test exists, and R-404's test column is "none" (`P-62.md`, sections 2 and 5).
 
 Questions for the curator: none.
 
 Pointers elsewhere, for the coordinator:
-- A PLAN line for the owed tests, beside row 404, would give them a rung; then the state line names it (`corrections-c4.md`, "P-62").
-- `fortress-gap-ledger.md`, row 404's note, still names "worklist item 12", which the ledger no longer holds.
+- A PLAN line for the owed tests, beside R-404, would give them a rung; then the state line names it (`corrections-c4.md`, "P-62").
+- `fortress-gap-ledger.md`, R-404's note, still names "worklist item 12", which the ledger no longer holds.
 - P-80 says "Their return with covariance is P-62's"; P-62 holds an attempt, not a return.
 
 ## P-147
 
-> - P-147 **An object defines an inherited abstract method when its bodies of that name at narrower parameter types together cover the abstract method's parameter types.** That is, each value of the abstract method's parameter types is a value of one body's parameter types. A `comprises` clause counts as the compiled checker reads it, which is P-60's reading: a closed trait is covered by its listed types. A body at the abstract method's own parameter types is the plain case. This is the team's rule of 2012, in Steele's abstract-method check of the compiled checker and in the Covered rule of the Welterweight calculus (`Papers/Welterweight/`). So the team's `Library/Pairs.fss` and `ProjectFortress/tests/FileConversion.fss` stay valid: an object in each defines an inherited abstract operator once for each type that a `comprises` clause lists. Walk applies the same rule at load, and its earlier allowance of any one narrower body goes. The traits chapter's sentence, which admitted no narrower body, is revised in the specification's revision form (P-96). Built (F-145). Still to build: the acceptance of some valid objects whose methods have static parameters of their own, which the checker (gap-ledger row 725) and walk (row 728) refuse, and walk's check of generic objects, which its load check skips (row 665).
+> - P-147 **An object defines an inherited abstract method when its bodies of that name at narrower parameter types together cover the abstract method's parameter types.** That is, each value of the abstract method's parameter types is a value of one body's parameter types. A `comprises` clause counts as the compiled checker reads it, which is P-60's reading: a closed trait is covered by its listed types. A body at the abstract method's own parameter types is the plain case. This is the team's rule of 2012, in Steele's abstract-method check of the compiled checker and in the Covered rule of the Welterweight calculus (`Papers/Welterweight/`). So the team's `Library/Pairs.fss` and `ProjectFortress/tests/FileConversion.fss` stay valid: an object in each defines an inherited abstract operator once for each type that a `comprises` clause lists. Walk applies the same rule at load, and its earlier allowance of any one narrower body goes. The traits chapter's sentence, which admitted no narrower body, is revised in the specification's revision form (P-96). Built (F-145). Still to build: the acceptance of some valid objects whose methods have static parameters of their own, which the checker (gap-ledger R-725) and walk (R-728) refuse, and walk's check of generic objects, which its load check skips (R-665).
 
 Meaning: unchanged; the state separated from the rule.
-- "Walk agrees with the checker" became "Walk applies the same rule at load", and the state line names the open rows 725 and 728, where some valid objects are still refused (`judgement-c5.md`, "P-147").
-- Fix round: the state line adds row 665. Walk's load check skips generic objects, so the rule does not reach them under walk (F-145, "A generic object is not checked (row 665)"; `check.md`, "P-147").
+- "Walk agrees with the checker" became "Walk applies the same rule at load", and the state line names the open R-725 and R-728, where some valid objects are still refused (`judgement-c5.md`, "P-147").
+- Fix round: the state line adds R-665. Walk's load check skips generic objects, so the rule does not reach them under walk (F-145, "A generic object is not checked (R-665)"; `check.md`, "P-147").
 - Fix round: "their objects define" became "an object in each defines". In `FileConversion` one object splits the operator by its listed types and the other defines it once, the plain case (`ProjectFortress/tests/FileConversion.fss:65-82`; `Library/Pairs.fss:78-99`).
 - Fix round: the reading of `comprises` is named as P-60's.
 - "Cover" and the reading of `comprises` are stated, with what `Pairs` and `FileConversion` do.
@@ -213,7 +213,7 @@ Sources:
 - P-60's reading: `Specification/basic/types-vals-vars.tex:607-611`; `59fdeff62`.
 - Steele's check: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala:96-112`; the reading of `comprises`, `59fdeff62`. Welterweight: `Papers/Welterweight/static.tick:27-47`, `fig-covered.tick` (`P-147.md`, section 2).
 - The revision: `Specification/basic/traits.tex`, the `revival-covering` callout; P-96.
-- "Built" and the open rows: `f9fe5c874`; F-145; gap-ledger rows 725, 728 and 665.
+- "Built" and the open rows: `f9fe5c874`; F-145; gap-ledger R-725, R-728 and R-665.
 
 Questions for the curator: none.
 

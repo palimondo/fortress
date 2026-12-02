@@ -41,7 +41,7 @@ else was opened. Line numbers below are the orientation's.
   declared types.
 - I would not change code just to pass walk's load check, nor treat its
   acceptance as proof; I would look the case up in `interpreter.md`, "What walk
-  checks", first (e.g. row 780: generic trait/object functional methods are
+  checks", first (e.g. R-780: generic trait/object functional methods are
   compared at each call, not at load).
 - No `f(self, y: S)` beside `f(x: S, self)`; no abstract and concrete method at
   one parameter type in one trait; an object that inherits an abstract
@@ -53,7 +53,7 @@ else was opened. Line numbers below are the orientation's.
   `excludes { Number }`, or `excludes { HasRank }` if it extends `Number`, or
   the operator goes in an object. Otherwise walk refuses the program at load
   ("fails the Meet Rule") even though the checker accepts it against the
-  library (row 918).
+  library (R-918).
 - "Cannot unify" from walk on a generic trait method means an argument is
   outside a bound.
 
@@ -61,64 +61,62 @@ else was opened. Line numbers below are the orientation's.
 
 - No type of mine extends two instantiations of one generic trait, even though
   walk runs it (P-43, P-97). Overloads on two instantiations such as
-  `Tg[\3\]`/`Tg[\4\]` are valid but walk refuses them (row 416). I would not
+  `Tg[\3\]`/`Tg[\4\]` are valid but walk refuses them (R-416). I would not
   copy specification examples marked "Not allowed".
 - `comprises` is about values (P-60): several declarations that together cover
   a meet suffice. Walk checks extenders only against the main component's
-  clauses (row 551), so walk's silence about an imported component proves
+  clauses (R-551), so walk's silence about an imported component proves
   nothing.
 - `override` only widens: use it only when the inherited parameter types are
   strictly narrower than mine. To replace at the same types, redeclare without
   `override`. A Java-style `override` is refused by both, and in the library it
-  stops every program. Gap: row 1037.
+  stops every program. Gap: R-1037.
 - An object covers each inherited abstract method with its own body or several
   covering bodies (P-147). Where the abstract or a covering method is generic,
-  use one body (row 725). Walk does not check generic objects (row 665).
+  use one body (R-725). Walk does not check generic objects (R-665).
 - Self-typed traits (definition lines 37-39): `self` is `T[\X\]` met with `X`,
   so no cast; a type extending `T[\A\]` must be an `A`. In compiled code, a
   `typecase` with `self` in one arm and another value in the other fails
-  verification (row 1070): bind `r: X = self` first. Before compiled code relies
+  verification (R-1070): bind `r: X = self` first. Before compiled code relies
   on a `T` body that calls a method on an `X` from a generic object listing `T`
-  first, write a compiled test (row 1052). An object that redeclares an
+  first, write a compiled test (R-1052). An object that redeclares an
   abstract dotted method of `T` at the same parameter types keeps `T`'s return
-  type with `X` := the object (row 1094), or uses getters when the method has no
+  type with `X` := the object (R-1094), or uses getters when the method has no
   parameters. Walk wrongly refuses valid pairs when `T` is self-typed only
-  through a parent, or the method has its own static parameters (row 999).
+  through a parent, or the method has its own static parameters (R-999).
 - Indexed types: write `I extends Index` in the library and in generic code
   checked against the interpreter's library (P-156); not in code compiled
   against the compiler's prelude until the switch-over. Only `ZZ32` is an
   `Index`; an all-`Index` tuple is an `Index`, `()` is not. To take a tuple
-  index, use a parameter `I extends Index`, not `Index` (row 805).
+  index, use a parameter `I extends Index`, not `Index` (R-805).
 - Tuple comparisons need `StandardPartialOrder` element types; `Unordered`
-  gives `false`. Walk refuses mixed number types at one position (row 511). A
-  `List[\RR64\]` has no order in the checker (P-154) though walk orders it (row
-  774).
+  gives `false`. Walk refuses mixed number types at one position (R-511). A
+  `List[\RR64\]` has no order in the checker (P-154) though walk orders it (R-774).
 - With no declared `=`, `=` is `SEQV` (P-168). I would give every value object
   holding strings or other reference objects its own `=`, never use `≡`/`EQV`
-  (write `<->`), and not rely on `=` for tuples of four or more (row 923).
+  (write `<->`), and not rely on `=` for tuples of four or more (R-923).
   Literals of one text are one object (P-171). The compiler's library today has
-  no `=` over `Any` or tuples, and its `===` compares by `=` (row 908).
+  no `=` over `Any` or tuples, and its `===` compares by `=` (R-908).
 
 ### Static parameters, `where` clauses and sizes (lines 66-85)
 
 - An unfixed type parameter takes its bound (P-48), not `Nothing`. Under walk I
-  would write the static arguments explicitly where walk gives `Bottom` (rows
-  591, 612, 587), and for a call written as an argument, such as
-  `mk[\ZZ64\]()` (P-51, row 705). `OPEN` in walk output means a self-bounded
-  parameter left open (row 663).
+  would write the static arguments explicitly where walk gives `Bottom` (R-591, R-612, R-587), and for a call written as an argument, such as
+  `mk[\ZZ64\]()` (P-51, R-705). `OPEN` in walk output means a self-bounded
+  parameter left open (R-663).
 - I would use only the three built `where` forms (P-151); any other `where` on
   an `extends` entry is silently unconditional. I would not rely on a `where`
-  condition at run time on either path (rows 774, 777; the compiled runtime
+  condition at run time on either path (R-774, R-777; the compiled runtime
   never checks one), and would keep `where [\nat n\]`-style clauses that
-  introduce a variable out of compiled code (row 867).
+  introduce a variable out of compiled code (R-867).
 - Sizes are equal only by written form after numeral arithmetic (P-55). A
   `typecase` arm on a numeral size is reachable from a parameter size. Size
   powers: exponent at most 4096; a negative exponent makes walk refuse and the
-  class loader throw a Java exception (row 675).
+  class loader throw a Java exception (R-675).
 - Run-time sizes come only from `reflect` (`NatReflect.fsi`), which runs only
   under walk, even after the switch-over. In compiled code I would never pass a
   value of a trait whose `comprises` lists a type at a `where`-clause size
-  where a listed type is expected (row 307).
+  where a listed type is expected (R-307).
 
 ### Numbers (lines 87-116)
 
@@ -130,7 +128,7 @@ else was opened. Line numbers below are the orientation's.
 - `Int`, `Long`, `Float`, `BigNum`, `UnsignedLong` become `ZZ32`, `ZZ64`,
   `RR64`, `ZZ`, `NN64`. A catch-all `typecase` arm is `x: Any =>`. I would check
   the spelling of every type in a tuple arm, since a misspelt one silently
-  matches anything (row 1064).
+  matches anything (R-1064).
 - Numerals are exact (P-173, P-174) and convert at a typed binding,
   assignment, field, parameter or declared return type; elsewhere they take
   their default (`ZZ32`/`ZZ64`/`ZZ`, `RR64` with a point), and the default
@@ -146,15 +144,15 @@ else was opened. Line numbers below are the orientation's.
   run-time arithmetic or concatenation needs a typed variable operand. Under
   walk `1/1000` is a `QQ`.
 - Walk converts arguments, bindings and assignments by run-time value, but not
-  at a return (row 387) and not between arrow types (row 1083): I would declare
+  at a return (R-387) and not between arrow types (R-1083): I would declare
   a function argument at the parameter's exact arrow type. A generic call
   promotes to the narrowest common coercion target (P-74); walk takes the join
-  for tuple and varargs elements (rows 395, 511).
+  for tuple and varargs elements (R-395, R-511).
 - A numeral may run a strictly more specific overload its coercion reaches
-  (P-46); departures rows 1016, 1017.
+  (P-46); departures R-1016, R-1017.
 - Integer conversion: checked getters `asZZ32` etc. (raise `IntegerOverflow`),
   or low-bits `narrow`/`widen`/`signed`/`unsigned`/`big` (silent). On `ZZ` only
-  `big` exists, so use `z.asZZ32`. Compiler's prelude: fewer (row 349).
+  `big` exists, so use `z.asZZ32`. Compiler's prelude: fewer (R-349).
 - `Number` declares nothing (P-165): write `asFloat(x)`, not `x.asRR64`
   (F-324); write no arithmetic in code generic over `Number`; expect `=` across
   number types without a coercion to answer `false` silently.
@@ -168,13 +166,13 @@ else was opened. Line numbers below are the orientation's.
 
 - In a program for both paths I would write the static argument of `SUM`,
   `PROD`, `BIG MAX`, `BIG MIN` wherever the value lands at a method's return
-  type, a field, a top-level variable or an assignment (row 1008), since the
+  type, a field, a top-level variable or an assignment (R-1008), since the
   checker uses the declared type there and walk does not. As a call argument,
   both paths sum in the body's type.
-- `BIG MIN_MAX` always gets both static arguments (row 1007).
-- Under walk, an untyped empty `SUM` gives integer 0 (row 716), a nested
-  comprehension takes run-time element types (row 717), and a non-number static
-  argument on an empty `SUM` gives `CastError` (row 436).
+- `BIG MIN_MAX` always gets both static arguments (R-1007).
+- Under walk, an untyped empty `SUM` gives integer 0 (R-716), a nested
+  comprehension takes run-time element types (R-717), and a non-number static
+  argument on an empty `SUM` gives `CastError` (R-436).
 - A reduction of my own without an identity declares `simpleJoin` at `R`, never
   at `Any` or untyped, and does not copy the team's tests.
 
@@ -184,7 +182,7 @@ else was opened. Line numbers below are the orientation's.
   `if` condition.
 - I would write every parameter type: the checker refuses a missing one unless
   the exported api gives it; walk refuses one in a method that implements an
-  abstract one (row 405).
+  abstract one (R-405).
 
 ## 2. Passages that send a worker wrong, read two ways, or use a term the core does not give
 
@@ -203,7 +201,7 @@ else was opened. Line numbers below are the orientation's.
 
 2. Line 57 vs line 64, `SEQV` (0.65). "`SEQV` follows the specification on
    both paths", then "Until the switch-over ... [the compiler's] `≣` ...
-   compares strings ... by `=`, not by bits or identity (row 908)". Read
+   compares strings ... by `=`, not by bits or identity (R-908)". Read
    literally, the first sentence is false on today's compiled path. Say "on
    walk and with the one library", or move the qualifier into the first
    sentence.
@@ -216,7 +214,7 @@ else was opened. Line numbers below are the orientation's.
    the F-N form either.
 
 4. Line 7, mixed classes (0.45). Several "Until the switch-over" sentences
-   also cite ledger rows (lines 64, 110, 114: rows 908, 349, 441, 523). One
+   also cite ledger rows (lines 64, 110, 114: R-908, R-349, R-441, R-523). One
    instruction says to assert the rules' answer in an `XXX` test, the other
    not to fix the compiler's prelude. Which wins for a compiled-path test is
    not said.
@@ -228,7 +226,7 @@ else was opened. Line numbers below are the orientation's.
 
 6. Line 122, a bold "rule" that is a divergence (0.5). The preamble says each
    bold sentence states the rule, but this one says only that the two paths
-   choose differently. Row 1008 marks the departure without saying which
+   choose differently. R-1008 marks the departure without saying which
    path's answer the rules give, so a worker cannot write the `XXX` test the
    preamble asks for. In the same paragraph, "takes its bound, or the expected
    type where the bound does not fit" reads two ways: fit what?
@@ -292,17 +290,17 @@ else was opened. Line numbers below are the orientation's.
 1. Line 41, "A compiled body of `T` that returns `self` at `X` runs, also from
    an arm of a conditional or a `case` expression, a function expression or a
    local function." A list of shapes that were repaired. Only the failing
-   shape (row 1070) and its workaround change an action. (0.5)
+   shape (R-1070) and its workaround change an action. (0.5)
 2. Line 43, "With the reading of the exclusion test and the bounds that the
    test reads ..., the library's generic `+` and `-` between an array and a
    number are valid beside `AdditiveGroup`'s own." A justification of the
-   library's validity. A worker acts the same without it; only the row-999
+   library's validity. A worker acts the same without it; only the R-999
    cases after it matter. (0.5)
 3. Line 134, "Walk has no static types" repeats the core (line 76). "Walk will
    run the checker only after the switch-over (P-12)" is a plan that changes
    nothing today. (0.45)
 4. Line 83, size-power limits: exponent 4096 except of 0, 1, -1, and the class
-   loader's Java exception on a negative exponent (row 675). Rarely met.
+   loader's Java exception on a negative exponent (R-675). Rarely met.
    Keep only the one-line warning that the class loader can throw here. (0.4)
 5. Line 15, "It infers a dotted generic method's static arguments from the
    arguments' run-time types, as for a generic function." What any reader

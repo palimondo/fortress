@@ -22,18 +22,18 @@ Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` (the core), and `expl
 ### Traits and objects (lines 26-53)
 - I would never make a type extend two instantiations of one generic trait (P-43, P-97), and I would not copy the specification examples marked "Not allowed".
 - I would read `comprises` as a statement about values (P-60). It need not list every direct subtype.
-- I would not write `override` in the Java way. It applies only when the declaration widens the inherited parameter types. To replace an inherited declaration at the same types, I would redeclare it without `override`. In compiled code I would avoid `override` entirely, because the code generator refuses it (row 650).
-- An object must cover each inherited abstract method with one body or with several narrower bodies (P-147). In compiled code I would not rely on a cover by several bodies when generics are involved (row 725).
-- In a self-typed trait, I would write `floor(self): I = self` without a cast. I would not compile a body of such a trait that returns `self` (row 695).
+- I would not write `override` in the Java way. It applies only when the declaration widens the inherited parameter types. To replace an inherited declaration at the same types, I would redeclare it without `override`. In compiled code I would avoid `override` entirely, because the code generator refuses it (R-650).
+- An object must cover each inherited abstract method with one body or with several narrower bodies (P-147). In compiled code I would not rely on a cover by several bodies when generics are involved (R-725).
+- In a self-typed trait, I would write `floor(self): I = self` without a cast. I would not compile a body of such a trait that returns `self` (R-695).
 - In generics over indexed types I would write `I extends Index` (P-156). I would pass a `ZZ32`, never a numeral or a `ZZ64`, where an `Index` is expected. I would not use `Index` in compiled programs before the switch-over.
 - I would order tuples only when every element type is a `StandardPartialOrder`. I would order lists only when `E extends StandardTotalOrder[\E\]` (P-154), so a list of `RR64` has no order.
 
 ### Static parameters, `where` clauses and sizes (lines 55-74)
-- I would expect an unfixed type parameter to take its bound, not `Nothing` (P-48). I would recognise `OPEN` in walk's output, and know the three cases that still give `Bottom` (rows 591, 612, 587).
+- I would expect an unfixed type parameter to take its bound, not `Nothing` (P-48). I would recognise `OPEN` in walk's output, and know the three cases that still give `Bottom` (R-591, R-612, R-587).
 - Under walk I would write static arguments on a call nested as an argument (`mk[\ZZ64\]()`), because only the checker passes context to it (P-51).
-- I would use only the three `where` forms that are built (P-151). In compiled code I would not rely on a `where` condition being checked, and would not call anything whose own clause introduces a variable such as `where [\nat n\]` (row 867).
+- I would use only the three `where` forms that are built (P-151). In compiled code I would not rely on a `where` condition being checked, and would not call anything whose own clause introduces a variable such as `where [\nat n\]` (R-867).
 - I would compare sizes by written form after numeral arithmetic. A static size is never known to differ from a numeral.
-- I would not compile a call that uses `reflect` or `NatParam`. I would not give my own trait a `comprises` that lists a type at a `where`-clause size if it must run compiled (row 307).
+- I would not compile a call that uses `reflect` or `NatParam`. I would not give my own trait a `comprises` that lists a type at a `where`-clause size if it must run compiled (R-307).
 
 ### Numbers (lines 76-86)
 - I would read "the tower" and "route A" in the record as flat siblings (P-43).
@@ -43,9 +43,9 @@ Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` (the core), and `expl
 - I would expect `7 / 2` to be a `QQ`. I would truncate with `DIV`, and get a float with `(1.0 s) / n` or with `asFloat`. In compiled code before the switch-over I would use `/` only at `RR64`.
 
 ### Reductions and comprehensions (lines 88-98)
-- I would write the static argument on every `SUM`, `PROD`, `BIG MAX` and `BIG MIN` in clause form (row 731).
+- I would write the static argument on every `SUM`, `PROD`, `BIG MAX` and `BIG MIN` in clause form (R-731).
 - Under walk, I would know that only a local variable's type or a function's return type directs the instance. An error in `__bigOperator` "body param 1" would tell me an element failed to convert.
-- I would not trust an empty `SUM` without a declared type (row 716).
+- I would not trust an empty `SUM` without a declared type (R-716).
 - I would not declare `simpleJoin` at `Any` or leave it untyped, and I would not copy the team's tests that do so.
 
 ### Implementation limits (lines 100-104)
@@ -68,7 +68,7 @@ Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` (the core), and `expl
 5. **Line 32, `override` (medium).** "only where the inherited parameter types are strictly narrower than its own" inverts the Java intuition, and the sentence is easy to misread. The section also does not say what to do about the library's own `override`s, given that "the code generator refuses every `override` modifier".
 6. **Line 39, "or by a self-typed trait that `T` extends at `X`" (medium).** It reads two ways. Is `X` bounded by `U[\X\]` where `T extends U[\X\]`? Or does `T` extend `U` at some other argument? An example would settle it.
 7. **Line 53, ordering (medium).** "Walk refuses another element type at the call" names walk only. It does not say whether this is the rule on both paths or a departure of walk. The row (511) is attached only to the next sentence. The checker's behaviour for tuples is not given.
-8. **Line 80, "Walk answers `IntLiteral`'s arithmetic as a `ZZ32` (row 578)" (medium).** The same paragraph says that under walk a numeral is `Int`, `Long` or `BigNum`, not `IntLiteral`. It is unclear what `IntLiteral` arithmetic means under walk. The paragraph's second half (`array1`/`array2`) falls outside its bold heading.
+8. **Line 80, "Walk answers `IntLiteral`'s arithmetic as a `ZZ32` (R-578)" (medium).** The same paragraph says that under walk a numeral is `Int`, `Long` or `BigNum`, not `IntLiteral`. It is unclear what `IntLiteral` arithmetic means under walk. The paragraph's second half (`array1`/`array2`) falls outside its bold heading.
 9. **Line 82, "Where the tied declarations differ only where the call passes a numeral" (low-medium).** It is unclear whether this means they differ only at the numeral's position, or only when a numeral is passed.
 10. **Line 98 (medium).** "BIG MAX over a generator still answers `R`" does not say what an empty `BIG MAX` gives. "The team's tests do so" could refer to either of the two preceding sentences.
 11. **Line 70, "compiles a declaration's own `where` clause and emits no code for it" (low).** "Compiles" reads as code being generated. "Accepts" is what seems to be meant.
@@ -82,7 +82,7 @@ Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` (the core), and `expl
     - "descriptor" (line 72): from the core, unexplained.
     - "declared domain": defined at line 11, then used.
     - "Ambiguous coercion" (line 82): fine, it is a message.
-13. **Line 48, row 364 (low).** Row 364 is cited here for walk accepting `f(3)`, and at line 80 for `Box[\Int\]`. That is plausibly one cause, but the text never says so.
+13. **Line 48, R-364 (low).** R-364 is cited here for walk accepting `f(3)`, and at line 80 for `Box[\Int\]`. That is plausibly one cause, but the text never says so.
 14. **Line 7, "fixed-width arithmetic does not wrap" (low).** The core's list of parts says `library.md` covers "wrapping". A worker who needs wrapping arithmetic gets no pointer here.
 15. **Line 48, density (low).** One paragraph holds about fifteen separate rules about `Index`. The two that matter most (pass a `ZZ32`, write `I extends Index`) are easy to lose.
 
@@ -93,6 +93,6 @@ Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` (the core), and `expl
 - **Line 43:** "the library's generic `+` and `-` between an array and a number are valid beside `AdditiveGroup`'s own". This is the evidence that motivated the rule, not a rule a worker applies.
 - **Line 13, last two sentences:** the meet-of-bounds substitution and "Inside a static argument ... the parameter stays". This is how the checker works inside. A worker writing overloads cannot act on it without an example of a pair that it admits or refuses.
 - **Line 74:** "After the switch-over, such a call still fails, for a second reason ...". This is forward-looking causal detail. The action is only "do not compile `reflect` calls, or `comprises` at a `where` size". The two-reasons story could shrink to that.
-- **Line 72:** "The checker refuses a size power above the exponent 4096, except of 0, 1 or -1." This is a limit almost no task meets. The class loader's Java exception (row 675) is similar.
+- **Line 72:** "The checker refuses a size power above the exponent 4096, except of 0, 1 or -1." This is a limit almost no task meets. The class loader's Java exception (R-675) is similar.
 - **Line 84:** the compiler-library power details ("At a base of 0 it throws a Java exception that no `catch` sees"). This is pre-switch-over detail that matters only to someone testing compiled powers, but it does prevent a misread failure. Borderline.
 - **Line 5:** "Most rules follow the team's later type papers ... (P-26; `exploring.md`)". This is the rationale for the rules. It is useful only when exploring, and could move to `exploring.md`.

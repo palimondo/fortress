@@ -70,22 +70,22 @@
   - The orientation no longer says that its form is one library's.
 - **Fix:** restore "with the one library's `asFloat`" at `:116`, or begin the `:112` departure "The one library departs".
 
-### 6. F-400: the checker's refusal is stated without row 1108, and the code generator's static-parameter condition reaches no part of the skill
+### 6. F-400: the checker's refusal is stated without R-1108, and the code generator's static-parameter condition reaches no part of the skill
 
-- **Old (`:32`):** "Walk refuses at load an `override` that, by this rule, overrides nothing, ... Two departures: the checker accepts such an `override` (row 653), and the code generator refuses every `override` modifier, so a program that writes one does not compile (row 650)."
+- **Old (`:32`):** "Walk refuses at load an `override` that, by this rule, overrides nothing, ... Two departures: the checker accepts such an `override` (R-653), and the code generator refuses every `override` modifier, so a program that writes one does not compile (R-650)."
 - **New (`:32`):** "Walk refuses at load, and the checker refuses statically, an `override` that, by this rule, overrides nothing." It says nothing of the code generator.
 - **Source (F-400):**
-  - The checker "does not check an override in an object expression (row 1108)". Row 1108 says that such an `override` "passes `fortress typecheck`, where walk refuses it at load".
-  - "Two forms stay code-generator walls: an override of or by a method with static parameters of its own, and one in a generic type whose parameter types name a static parameter (row 1106) ... So a program may write `override` on the compiled path wherever no static parameter is involved."
+  - The checker "does not check an override in an object expression (R-1108)". R-1108 says that such an `override` "passes `fortress typecheck`, where walk refuses it at load".
+  - "Two forms stay code-generator walls: an override of or by a method with static parameters of its own, and one in a generic type whose parameter types name a static parameter (R-1106) ... So a program may write `override` on the compiled path wherever no static parameter is involved."
 - **Destination:**
-  - The admission's "Points for the writer" ask for exactly the new sentence, and add no sentence for rows 1106 to 1109 (P-180, `403a0e60cb`). Rows 1106 to 1109 are named "for the coordinator". The ledger holds them (rows 1106 to 1109, checked).
-  - Inside the skill, the condition has no destination. The admission's item 4 for the skill writer says only "`references/compiler.md:89`: `override` is now compiled". `compiler.md:89` today says that the code generator refuses `override` (row 650). If it is corrected as item 4 words it, "wherever no static parameter is involved" is in no part.
+  - The admission's "Points for the writer" ask for exactly the new sentence, and add no sentence for R-1106, R-1107, R-1108, R-1109 (P-180, `403a0e60cb`). R-1106, R-1107, R-1108, R-1109 are named "for the coordinator". The ledger holds them (R-1106, R-1107, R-1108, R-1109, checked).
+  - Inside the skill, the condition has no destination. The admission's item 4 for the skill writer says only "`references/compiler.md:89`: `override` is now compiled". `compiler.md:89` today says that the code generator refuses `override` (R-650). If it is corrected as item 4 words it, "wherever no static parameter is involved" is in no part.
 - **Consequence for a worker:**
   - (a) A worker takes `fortress typecheck` passing an object expression's Java-style `override` as proof that it overrides something, though walk refuses that program at load.
-  - (b) A worker writes `override f[\U\](x: U)`, or an `override` in a generic trait at a static parameter, for the compiled path, expecting it to compile. It is refused (row 1106).
+  - (b) A worker writes `override f[\U\](x: U)`, or an `override` in a generic trait at a static parameter, for the compiled path, expecting it to compile. It is refused (R-1106).
 - **For the judge:** The writer followed the admission's wording, so this failure is the admission's call against F-400's exceptions. The two choices are these:
-  - qualify the sentence with "except in an object expression (row 1108)";
-  - or keep the sentence, and have the coordinator send rows 1106 and 1108 into `compiler.md:89`'s correction.
+  - qualify the sentence with "except in an object expression (R-1108)";
+  - or keep the sentence, and have the coordinator send R-1106 and R-1108 into `compiler.md:89`'s correction.
 
 ### 7. The departure sentence cites F-342 for walk's half and for the library's form, which F-342 does not hold
 
@@ -112,7 +112,7 @@
 
 ## What holds
 
-- **F-400, the main rule.** Rows 650 and 653 are FIXED in the ledger (`:1010`, `:527`), so deleting "Two departures" is right.
+- **F-400, the main rule.** R-650 and R-653 are FIXED in the ledger (`:1010`, `:527`), so deleting "Two departures" is right.
   - The checker's refusal matches F-400's message and its "equal parameter types included" (the rule's "strictly narrower").
   - Walk's own exceptions stay in `interpreter.md:93-97`, which this batch leaves unchanged.
 - **P-165.** These are kept, word for word or nearly:

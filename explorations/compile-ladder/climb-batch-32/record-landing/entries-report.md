@@ -26,9 +26,9 @@ Where an entry grew, its block says what it grew by and what moved out first.
 
 ### C1, F-53
 
-- Old: "Row 731's checker gap, which the library's text avoids, stays open for user programs and the team demos (F-285)."
+- Old: "R-731's checker gap, which the library's text avoids, stays open for user programs and the team demos (F-285)."
 - New: the sentence is cut. No other word changes.
-- Meaning: one false sentence removed. Ground: row 731 is FIXED by `d159b71975` (F-364).
+- Meaning: one false sentence removed. Ground: R-731 is FIXED by `d159b71975` (F-364).
 - Size: 1489 to 1376.
 
 ### C2, F-240
@@ -41,11 +41,11 @@ Where an entry grew, its block says what it grew by and what moved out first.
 
 ### C3, F-58
 
-- Old: "that was tied between `RR64`'s and `QQ`'s product until the numeral rule resolved it at `RR64` (F-366; row 989, closed), as at `MicroGptFlatQuick.fss:40`."
+- Old: "that was tied between `RR64`'s and `QQ`'s product until the numeral rule resolved it at `RR64` (F-366; R-989, closed), as at `MicroGptFlatQuick.fss:40`."
 - New: "which that tree's checker left tied between `RR64`'s and `QQ`'s product, as it left `MicroGptFlatQuick.fss:40`."
-- Old: "The top-level tuple bindings of lines 17 to 19 compile (F-369; row 988, closed), and with their names typed, line 77's `beta1 m` is a site that row 474 hid; the counts above are those before climb batch 32."
+- Old: "The top-level tuple bindings of lines 17 to 19 compile (F-369; R-988, closed), and with their names typed, line 77's `beta1 m` is a site that R-474 hid; the counts above are those before climb batch 32."
 - New: "No run has counted the sites since `832f7d0d91`, and two changes of the checker move `MicroGptFlat`'s. It now takes both numeral lines at `RR64`'s product (F-366). It now types the names of a top-level tuple binding, and lines 17 to 19 compile (F-369): by one run of that change alone, line 41's `if` of pairs is no longer a site, and line 77's `beta1 m`, an `RR64` times an unsized array, is a new one."
-- Old: "The checker stops a block at its first failing statement (row 474)."
+- Old: "The checker stops a block at its first failing statement (R-474)."
 - New: "The checker stops a block at its first failing statement, so each count is a floor."
 - New in the Detail: "`compile-ladder/rung-tuple-binding/REPORT.md`, "Programs run old against new"".
 - The title and every count stay.
@@ -54,7 +54,7 @@ Where an entry grew, its block says what it grew by and what moved out first.
 
 ### C4, F-59
 
-- Old: "(F-364; row 731, closed)". New: "(F-364)".
+- Old: "(F-364; R-731, closed)". New: "(F-364)".
 - Old: "Walk runs such a call: it instantiates the big operator". New: "Walk instantiates the big operator".
 - Meaning: unchanged. "Such a call" pointed to the refused call, which the entry no longer states.
 - Size: 1479 to 1441.
@@ -69,11 +69,11 @@ Where an entry grew, its block says what it grew by and what moved out first.
 
 ### C6, F-285
 
-- Old: "The library follows P-78's workaround for row 731:". New: "It follows P-78:".
-- Old: "So the distance holds no site of rows 731 and 632, and the checker now fixes an unwritten argument of such a big operator itself (F-364; row 731, closed)."
+- Old: "The library follows P-78's workaround for R-731:". New: "It follows P-78:".
+- Old: "So the distance holds no site of R-731 and R-632, and the checker now fixes an unwritten argument of such a big operator itself (F-364; R-731, closed)."
 - New: "So the distance holds no site of an unwritten argument or of the fused arm. The checker now fixes such an unwritten argument itself (F-364); the library's sites stay written."
 - Citations of `Library/FortressLibrary.fss`: `:4580`, `:4586` to `:4581`, `:4587`; `:2719`, `:3105`, `:3110` to `:2720`, `:3106`, `:3111`; `:4764`, `:4781` to `:4765`, `:4782`; `:1585` to `:1586`; `:2739` to `:2740`. I read each new line in the worktree.
-- Meaning: unchanged. Rows 731 and 632 are both FIXED, so the sentence names what each held, not its number.
+- Meaning: unchanged. R-731 and R-632 are both FIXED, so the sentence names what each held, not its number.
 - Size: 1696 to 1682.
 
 ### C7, F-341
@@ -91,11 +91,11 @@ Where an entry grew, its block says what it grew by and what moved out first.
 
 ### C10, F-362
 
-- Old: "and an infix or postfix use of either sign, and `opr ∑` in an import's list, is a `Syntax Error` (row 42)"
-- New: "and an infix or postfix use of either sign is a `Syntax Error`, as is `opr ∑` in an import's list, which is a gap (row 42)"
+- Old: "and an infix or postfix use of either sign, and `opr ∑` in an import's list, is a `Syntax Error` (R-42)"
+- New: "and an infix or postfix use of either sign is a `Syntax Error`, as is `opr ∑` in an import's list, which is a gap (R-42)"
 - Old: "It means that the model's sums and its `^T` can be written in the specification's form on both paths."
 - New: "So on both paths a model line can write `∑` for `SUM`, and the helper file's api can declare `^T`; no test applies the sign to an array."
-- Meaning: narrowed in two places. Row 42 holds only the import list's refusal, so the row's number now stands at that clause alone. The limit of the tests is new. Ground: the review, section 3, "The diffs that the landed tree makes possible".
+- Meaning: narrowed in two places. R-42 holds only the import list's refusal, so the row's number now stands at that clause alone. The limit of the tests is new. Ground: the review, section 3, "The diffs that the landed tree makes possible".
 - Size: 1004 to 1062. It grew by those two clauses.
 
 ### C11, F-363
@@ -108,25 +108,25 @@ Where an entry grew, its block says what it grew by and what moved out first.
 
 ### C12, F-364
 
-- Old: "P-78's workaround for row 731 stays in the library and the model."
+- Old: "P-78's workaround for R-731 stays in the library and the model."
 - New: "the library and the model still write it (F-285, F-59)."
-- Old: "A big operator with two or more static parameters is still refused (row 1007)."
-- New: the same, and ", and where the bound names its parameter, a type error in an unwritten reduction's body is reported as the big operator's refusal (row 1015)."
+- Old: "A big operator with two or more static parameters is still refused (R-1007)."
+- New: the same, and ", and where the bound names its parameter, a type error in an unwritten reduction's body is reported as the big operator's refusal (R-1015)."
 - Old: "The library's three sites unwritten give 3 errors on the base and 0 on the tree; `explorations/run-c4/src/MicroGptFlat.fss:43` unwritten, 43 errors on the base and 42 on the tree, the one gone at `:43`."
 - New: "Observed once, in copies with the argument removed: the library's two `BIG MIN` sites and its list comprehension (F-285), and `explorations/run-c4/src/MicroGptFlat.fss:43`, give no error."
 - The path of `Functionals.scala` loses its prefix.
 - Meaning: unchanged, with one open row named. The base's counts go to the history, by question 3; "5. Old against new" holds them.
-- Size: 1908 to 1987. It grew by the clause on row 1015.
+- Size: 1908 to 1987. It grew by the clause on R-1015.
 
 ### C13, F-365
 
 - Old: "So the compiled half of the model's row lift, `rows(rmsn, x)` with a sized `rmsn`, has its checker."
 - New: "The test passes a sized generic function to a callee that is not generic; no test compiles the form of the model's row lift, `rows(rmsn, x)`, a generic callee whose sizes its other argument fixes."
-- Old: "as at a parameter of type `Any` (row 1012)."
-- New: the same, and ", and a functional method of a generic trait passed as a value inside the trait (row 1013)."
+- Old: "as at a parameter of type `Any` (R-1012)."
+- New: the same, and ", and a functional method of a generic trait passed as a value inside the trait (R-1013)."
 - The path of `Functionals.scala` loses its prefix.
 - Meaning: narrowed. The old sentence let a reader conclude that the model's row lift compiles. Ground: the review, section 3, item 2: "No test compiles a generic function passed to a generic callee whose sizes the other argument fixes, the form of the row lift." `owed.md` does not name this sentence; the pass's scope check found it.
-- Size: 2265 to 2415. It grew by the clause on row 1013 and by the narrowed sentence.
+- Size: 2265 to 2415. It grew by the clause on R-1013 and by the narrowed sentence.
 
 ### C14, F-366
 
@@ -157,20 +157,20 @@ Where an entry grew, its block says what it grew by and what moved out first.
 
 ### C17, F-369
 
-- Old: "is a checker site against the one library that row 474 hid." New: "is a new checker site against the one library (F-58)."
-- Old: "a wildcard binds nothing, and a binding of wildcards alone never evaluates its right side (row 1011)."
-- New: "a wildcard binds nothing. Every compiled top-level variable is initialized at its first read, not at load as under walk, so a binding of wildcards alone never evaluates its right side (row 1011)."
-- Old: "is still unchecked (row 1029)."
-- New: the same, and ", and a typed tuple binding over an `if` with tuple branches stops the code generator (row 1031)."
+- Old: "is a checker site against the one library that R-474 hid." New: "is a new checker site against the one library (F-58)."
+- Old: "a wildcard binds nothing, and a binding of wildcards alone never evaluates its right side (R-1011)."
+- New: "a wildcard binds nothing. Every compiled top-level variable is initialized at its first read, not at load as under walk, so a binding of wildcards alone never evaluates its right side (R-1011)."
+- Old: "is still unchecked (R-1029)."
+- New: the same, and ", and a typed tuple binding over an `if` with tuple branches stops the code generator (R-1031)."
 - The paths of `Decls.scala` and `CodeGen.java` lose their prefix.
-- Meaning: unchanged, with row 1011's whole subject and row 1031 named.
+- Meaning: unchanged, with R-1011's whole subject and R-1031 named.
 - Size: 1668 to 1778. It grew by those two clauses.
 
 ### C18, F-280
 
 - Old title: "The library's `=/=` and three-argument `assert` see ...". New title: "The library's `=/=` over `Any` and its three-argument `assert` see ...".
 - Old: "(`Library/FortressLibrary.fss:98`, `:307`)". New: "(`Library/FortressLibrary.fss:98`, `:308`)".
-- New sentence, after the sentence on row 807: "A type that extends `Equality` reaches `Equality`'s own `=/=` before the one over `Any`: the negation of its `=` (`:102`; F-366)."
+- New sentence, after the sentence on R-807: "A type that extends `Equality` reaches `Equality`'s own `=/=` before the one over `Any`: the negation of its `=` (`:102`; F-366)."
 - Meaning: the scope of the title narrowed to the `=/=` over `Any`, and one fact added. Ground: `Library/FortressLibrary.fss:98-103`, read in the worktree. The sentence on the three-argument `assert` keeps its words.
 - Size: 723 to 868. It grew by the new sentence.
 
@@ -204,7 +204,7 @@ I searched only citations written in backticks with a line number. A citation wr
 
 ### C23, P-78
 
-- Old: "The compiled checker fixes it from neither the generators, the body nor a declared type that receives the value, and refuses every such `SUM` or `PROD` that leaves it out (row 731, a gap of the checker). Row 731's workaround is to write it in every clause form of `SUM` and `PROD`, as in `SUM[\ZZ32\][j <- 0#n] f(j)`."
+- Old: "The compiled checker fixes it from neither the generators, the body nor a declared type that receives the value, and refuses every such `SUM` or `PROD` that leaves it out (R-731, a gap of the checker). R-731's workaround is to write it in every clause form of `SUM` and `PROD`, as in `SUM[\ZZ32\][j <- 0#n] f(j)`."
 - New: "The compiled checker fixes it from the reduction's expected type, else from the type of its body, where a `SUM` or `PROD` leaves it out (F-364). It is written as in `SUM[\ZZ32\][j <- 0#n] f(j)`."
 - Not cut only: the first sentence has new words.
 - The decision, before and after: `SUM` and `PROD` are one generic reduction each over the library's algebra, and take their identity from the static argument.
@@ -214,8 +214,8 @@ I searched only citations written in backticks with a line number. A citation wr
 
 ### C24, P-79
 
-- Old: "The compiled checker refuses `trips.fss` (row 817), and the reductions that leave out the static argument of a big operator whose bound names its own static parameter, such as `SUM`; their repair writes the argument (row 731)."
-- New: "The compiled checker refuses `trips.fss` (row 817)."
+- Old: "The compiled checker refuses `trips.fss` (R-817), and the reductions that leave out the static argument of a big operator whose bound names its own static parameter, such as `SUM`; their repair writes the argument (R-731)."
+- New: "The compiled checker refuses `trips.fss` (R-817)."
 - Cut only.
 - The decision, before and after: every team demo is kept running as the tree changes.
 - Its reach, before and after: the programs in `ProjectFortress/demos/`.
@@ -225,7 +225,7 @@ I searched only citations written in backticks with a line number. A citation wr
 
 ### C25, P-46
 
-- Old: "Rows 973 and 966: walk answers `false` for `u = 0`, and `true` for `u =/= 0`, which follows `=`."
+- Old: "R-973 and R-966: walk answers `false` for `u = 0`, and `true` for `u =/= 0`, which follows `=`."
 - New: the sentence is cut.
 - Cut only.
 - The decision, before and after: a conversion only makes a call possible, except a numeral's own conversion at a call.
@@ -236,8 +236,8 @@ I searched only citations written in backticks with a line number. A citation wr
 
 ### C26, P-173
 
-- Old: "(P-46 gives the rule and its ground; rows 973 and 966 hold where walk departs)"
-- New: "(P-46 gives the rule and its ground; row 1016 holds where walk departs, and row 1017 where both paths do)"
+- Old: "(P-46 gives the rule and its ground; R-973 and R-966 hold where walk departs)"
+- New: "(P-46 gives the rule and its ground; R-1016 holds where walk departs, and R-1017 where both paths do)"
 - Not cut only.
 - The decision, before and after: a numeral converts where it stands, into the type that its place fixes, else into the machine default.
 - Its reach, before and after: every numeral, on both paths.
@@ -253,8 +253,8 @@ I searched only citations written in backticks with a line number. A citation wr
 - F-59 and F-285. "fixed" and "fixes" read as "repaired". Now: "before the checker inferred an unwritten argument (F-364)" and "The checker now infers such an unwritten argument itself (F-364)". Sizes: 1444 and 1683.
 - F-341. Now: "Dispatch fits it at its default, unless its own coercion reaches a declaration strictly below, which then runs (F-366), else by its own type's coercions only". The round 1 wording did not say which of the two runs; the checker remarked on it too. Size: 2272.
 - F-362. Now: "The build after a grammar edit regenerates the two tracked parsers, ..., and the edit's commit holds them." The reader read the old sentence three ways. Ground: `compile-ladder/rung-parser-declarations/REPORT.md:163`. Size: about 1106.
-- F-363. Now: "a superscript after a subscript that is a math item of its own, `x[5]^2` or `B.f()[5]^2`, still fails on both paths (row 1 under walk, row 1005 compiled); in `B.data[5]^2` the subscript is part of the dotted primary." The reader saw a contradiction between `B.data[5]^2`, which runs, and `B.f()[5]^2`, which fails. Ground: `compile-ladder/rung-superscript-after/REPORT.md:65`, `:124` and `:133`. Size: 1798.
-- F-364. Now: "where the big operator typed alone has an instance (a plain bound, or no static parameter)". Ground: the rung's report, "Step 1, row 731: the reduction", point 1. Size: 2033.
+- F-363. Now: "a superscript after a subscript that is a math item of its own, `x[5]^2` or `B.f()[5]^2`, still fails on both paths (R-1 under walk, R-1005 compiled); in `B.data[5]^2` the subscript is part of the dotted primary." The reader saw a contradiction between `B.data[5]^2`, which runs, and `B.f()[5]^2`, which fails. Ground: `compile-ladder/rung-superscript-after/REPORT.md:65`, `:124` and `:133`. Size: 1798.
+- F-364. Now: "where the big operator typed alone has an instance (a plain bound, or no static parameter)". Ground: the rung's report, "Step 1, R-731: the reduction", point 1. Size: 2033.
 - F-365. Now: "such as one that only the function's return type mentions". "Among them" had no referent. Size: 2423.
 - F-366, three passages. Size: 2633, still below the base's 2890.
   - "The order between the declaration that the default fits and one that the coercion reaches is subtyping on the declared parameter types".
@@ -270,7 +270,7 @@ Passages that the cold reader marked and that stay as they are:
 - F-341's "its own type's coercions" and "a store keeps its default alone"; F-368's "stays a paste"; F-285's "twelve components", which agrees with F-53's "twelve, and `List`'s two imports". No source that I read settles a better wording, and the batch did not touch them.
 - F-369's "not at load as under walk" beside F-368's "when the cell is first forced". The review states both (its section 1, "What the two paths still do differently"); F-368 tells how walk serves a reader above the declaration.
 
-For the skill writer, from the cold read: the `fortress-repo` skill's `references/library.md` still says that the checker refuses a reduction without its static argument (row 731). F-59 and F-364 now say the opposite. `owed.md` already lists this line under "For the coordinator".
+For the skill writer, from the cold read: the `fortress-repo` skill's `references/library.md` still says that the checker refuses a reduction without its static argument (R-731). F-59 and F-364 now say the opposite. `owed.md` already lists this line under "For the coordinator".
 
 ## Decisions not taken
 

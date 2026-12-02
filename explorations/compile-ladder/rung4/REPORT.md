@@ -34,9 +34,9 @@ Eight declarations in `Library/CompilerLibrary.fsi`, beside the Boolean forms, a
 
 Each body is the obvious one: `if x =/= y then fail(...)` for `assert`, `if x = y then fail(...)` for `deny`, on the concrete type, so the comparison goes through `CompilerBuiltin`'s own `opr =` and `opr =/=` for `ZZ32`, `String` and `Character` rather than through reference identity.
 
-The message is built with `||` and not with juxtaposition, which inserts a space on the compiled path (ledger row 76), and the two values are rendered with the component's own `debugString`, which is the compiler world's stand-in for the interpreter's `x.asDebugString`.
+The message is built with `||` and not with juxtaposition, which inserts a space on the compiled path (ledger R-76), and the two values are rendered with the component's own `debugString`, which is the compiler world's stand-in for the interpreter's `x.asDebugString`.
 
-A failing comparing `assert` prints the values and not the `"<function or long tuple>"` fallback: `probes/AssertMessage.fss` gives `FAIL:  3 =/= 4; n is not 4` (`probes/AssertMessage.out`). The doubled space after `FAIL:` is `fail`'s own juxtaposition at `CompilerLibrary.fss:73`, row 76 again, and is left alone.
+A failing comparing `assert` prints the values and not the `"<function or long tuple>"` fallback: `probes/AssertMessage.fss` gives `FAIL:  3 =/= 4; n is not 4` (`probes/AssertMessage.out`). The doubled space after `FAIL:` is `fail`'s own juxtaposition at `CompilerLibrary.fss:73`, R-76 again, and is left alone.
 
 All five compiler-world library components build clean with the eight declarations added. There is no overloading complaint against the existing `assert(Boolean, String)`, although `String`, `Boolean` and `ZZ32` declare no mutual `excludes` in `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi`.
 
@@ -91,11 +91,11 @@ Nothing moved down. The twelve that clear the name now stop later in the pipelin
 
 Each of the eight passing files was also run under `walk` and the output diffed against the compiled run (`interp/`). Seven are byte-identical.
 
-`tests/testCharLiteral.fss` prints `Now I know my  a b c s` compiled against `Now I know my abcs` interpreted: ledger row 76, string juxtaposition inserting a space on the compiled path, once per juxtaposed character. Not this rung's.
+`tests/testCharLiteral.fss` prints `Now I know my  a b c s` compiled against `Now I know my abcs` interpreted: ledger R-76, string juxtaposition inserting a space on the compiled path, once per juxtaposed character. Not this rung's.
 
 ## The new defect this rung uncovered
 
-`tests/ConditionalOpTruncation.fss` now reaches the link step and dies writing the jar: `java.util.zip.ZipException: duplicate entry: ConditionalOpTruncation$\=fn@20\!15.class`, from `ByteCodeWriter.writeJarredFile` (`ByteCodeWriter.java:40`) under `CodeGen.forFnExpr` (`CodeGen.java:3486`) under `CodeGen.forOpExpr`. The program declares three overloads of `opr OP` and writes `5 :OP: 6`; the two `()->ZZ32` thunks the coercion inserts are two distinct `FnExpr` nodes at one source position, and the generated class name is derived from that position, so the second dump collides with the first. Newly observable, because the file could not be code-generated at all before. Ledger row 315.
+`tests/ConditionalOpTruncation.fss` now reaches the link step and dies writing the jar: `java.util.zip.ZipException: duplicate entry: ConditionalOpTruncation$\=fn@20\!15.class`, from `ByteCodeWriter.writeJarredFile` (`ByteCodeWriter.java:40`) under `CodeGen.forFnExpr` (`CodeGen.java:3486`) under `CodeGen.forOpExpr`. The program declares three overloads of `opr OP` and writes `5 :OP: 6`; the two `()->ZZ32` thunks the coercion inserts are two distinct `FnExpr` nodes at one source position, and the generated class name is derived from that position, so the second dump collides with the first. Newly observable, because the file could not be code-generated at all before. Ledger R-315.
 
 ## What is next to this rung and is not in it
 

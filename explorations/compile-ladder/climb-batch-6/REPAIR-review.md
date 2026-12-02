@@ -54,7 +54,7 @@ No hunk is a page shift: the page count did not change and no break moved a line
 
 **Deviation 3: the exponent is parenthesized.** The ruling writes `q^e` with `e` = `widen(3)`, and the test `(1/2)^big(3)`. Written without parentheses, `q^widen(3)` is `(q^widen)(3)`. The specification puts superscripting in the group above tight juxtaposition (`Specification/basic/operators/precedence.tex:44-50`, then `:52-55`), and `walk` parses it that way: the first run's `q^widen(3)` reached `^` with the function `widen` as the exponent (`qq-power-walk-unparenthesized.txt`). The probe writes `q^(widen(3))`, and the test writes `(1/2)^(big(3))`.
 
-## 8. Row 445 and its test (step 8)
+## 8. R-445 and its test (step 8)
 
 `walk` refused the `ZZ` and the `NN64` exponents, so the ruling's second branch applies: NEGATIVE-VERIFIED, home 2, `ProjectFortress/tests/XXXQQPowerExponent.fss` asserting `(1/2)^(big(3))` and `(1/2)^(widen(unsigned(3)))` equal to `1/8`, each message `"row 445, numbers.tex:326-331"`, with its one comment line pointing at this file.
 
@@ -71,9 +71,9 @@ So "passing against a shadow api copy" cannot be shown. What `xxx-qq-power.sh` s
 - The harness with both fixes: "Missing expected failure", one failure, so the suite would go red (`:56-69`). This shows the new `XXX` file goes red on a deliberate local fix, as the shared prefix asks of a rung's first one.
 - The harness with the class overlay alone: the expected failure is still seen (`:70-76`).
 
-**The row.** Row 445 is after row 444 (`explorations/fortress-gap-ledger.md` row 445), in the eight columns, with the ruling's content. Its claim names the api's `ZZ64` against the component's `AnyIntegral` and the chapter's ℤ (pre-existing at `e5414f5bf`, `fsi:273`, `:398`; `fss:349`, `:578`), and `walk`'s two faces. Status: "NEGATIVE-VERIFIED (`walk`'s `ZZ` and unsigned exponents); by reading (the api's declarations)". The fix column gives the api's fix as ruled (`other: AnyIntegral` in both declarations, and why not `other: ZZ`), and a fix location for each `walk` face.
+**The row.** R-445 is after R-444 (`explorations/fortress-gap-ledger.md` R-445), in the eight columns, with the ruling's content. Its claim names the api's `ZZ64` against the component's `AnyIntegral` and the chapter's ℤ (pre-existing at `e5414f5bf`, `fsi:273`, `:398`; `fss:349`, `:578`), and `walk`'s two faces. Status: "NEGATIVE-VERIFIED (`walk`'s `ZZ` and unsigned exponents); by reading (the api's declarations)". The fix column gives the api's fix as ruled (`other: AnyIntegral` in both declarations, and why not `other: ZZ`), and a fix location for each `walk` face.
 
-**Deviation 5, a decision: one row, not three.** Walk's two faces could have been rows 446 and 447: the natives' refusal of a `ZZ` exponent, which also fails `(big(2))^(big(3))`, and the component's sign test on an unsigned exponent. They are in row 445, for two reasons. The ruling opened one row for the rational power's exponent, with one reproducer and one `XXX` test holding both `walk` exponents. And the three faces are what that power does with the exponents the chapter admits. The cost: the integer face `(big(2))^(big(3))` is recorded in the notes of a row about the rational power. Its gate is the test's first assertion, which cannot pass while that cause stands, and a later fix of the natives alone leaves the file failing on the second assertion (`xxx-qq-power.txt:37-44`), with row 445 still open for its other faces.
+**Deviation 5, a decision: one row, not three.** Walk's two faces could have been R-446 and R-447: the natives' refusal of a `ZZ` exponent, which also fails `(big(2))^(big(3))`, and the component's sign test on an unsigned exponent. They are in R-445, for two reasons. The ruling opened one row for the rational power's exponent, with one reproducer and one `XXX` test holding both `walk` exponents. And the three faces are what that power does with the exponents the chapter admits. The cost: the integer face `(big(2))^(big(3))` is recorded in the notes of a row about the rational power. Its gate is the test's first assertion, which cannot pass while that cause stands, and a later fix of the natives alone leaves the file failing on the second assertion (`xxx-qq-power.txt:37-44`), with R-445 still open for its other faces.
 
 **Afterwards.** `explorations/coordinator/FACTS.md:154` ("The ledger") re-anchored: `:772` to `:773` ("### Counts by kind") and `:632` to `:633` ("## Revival worklist, ordered by rows closed"), both opened after the insertion. `RECORD.md:149` reads "446 onward". No other citation of a ledger line at or after 456 exists in `FACTS.md`, the handover or the batch's records (grep).
 
@@ -94,16 +94,16 @@ The ruling's two examples are among them: `basic-integers.tex:384` to `:380` (`X
 
 - `RECORD.md`:
   - A new section, "The judge's ruling on the review, and its repair".
-  - Statement 7 (`:86`): the exponent is row 445.
-  - Statement 9 (`:88`): settled against the library by `basic-integers.tex:498`; rows 438 and 441 are its home.
+  - Statement 7 (`:86`): the exponent is R-445.
+  - Statement 9 (`:88`): settled against the library by `basic-integers.tex:498`; R-438 and R-441 are its home.
   - Statement 12 (`:91`) and correction 10 (`:77`): settled by route A and fixed in the chapter and I.1.12; the gather's own reading is kept as what it did.
   - `:93`: no mismatch is left without a fix in the text or a row.
   - "Re-anchored" (`:97`): the 25 older tests, re-anchored at the repair.
-  - "Final row numbers" (`:17`): row 445.
+  - "Final row numbers" (`:17`): R-445.
   - "For the gate" (`:160`): 413, since step 8 added a test.
   - The review's "Stops" (`:205`): the negation is not a stop.
   - `:149`: "446 onward".
-- T's `decision-record.md`, section 6: "the exponent is row 445" appended to statement 7's last cell, and the ruling's sentence to statement 12's.
+- T's `decision-record.md`, section 6: "the exponent is R-445" appended to statement 7's last cell, and the ruling's sentence to statement 12's.
 - T's `probes/list.txt`: one line appended to its corrections section, that L14's first item is fixed at this repair.
 - `explorations/microgpt-run-c-handover.md:27`: the clause replaced by the ruling's text, word for word.
 - `FACTS.md:123`: unchanged, the page count being 621 as before. `FACTS.md:154`: re-anchored (section 8).
@@ -111,10 +111,10 @@ The ruling's two examples are among them: `basic-integers.tex:384` to `:380` (`X
 ## 11. The homes of what this repair measured
 
 - **ℤ's negation entries typed ℚ**, fixed in the chapter (steps 1-3). It is a prose defect: "No test can go red for a prose edit" (`explorations/coordinator/CLIMB-BATCH-6.md:135`; `JUDGE-review.md:75`). The check is the rebuild, the text diff and the quote check. The behaviour the corrected text states, that ℤ's negation is a ℤ, is the library's already (`Library/FortressLibrary.fsi:434`).
-- **Row 445, the api's `ZZ64` exponent**: by reading. No gated form exists: `walk` reads the component, and the compiled path has no `QQ` (row 442). The row is its record, as for rows 438 and 439.
-- **Row 445, `walk`'s `ZZ` exponent** (`FBigNum.getLong` under the natives): home 2, `ProjectFortress/tests/XXXQQPowerExponent.fss:8`.
-- **Row 445, `walk`'s unsigned exponent** (the component's sign test): home 2, `XXXQQPowerExponent.fss:9`.
-- **The integer power with a `ZZ` exponent**, `(big(2))^(big(3))`: the first face's cause, recorded in row 445's notes. Its gate is `XXXQQPowerExponent.fss:8` (Deviation 5).
+- **R-445, the api's `ZZ64` exponent**: by reading. No gated form exists: `walk` reads the component, and the compiled path has no `QQ` (R-442). The row is its record, as for R-438 and R-439.
+- **R-445, `walk`'s `ZZ` exponent** (`FBigNum.getLong` under the natives): home 2, `ProjectFortress/tests/XXXQQPowerExponent.fss:8`.
+- **R-445, `walk`'s unsigned exponent** (the component's sign test): home 2, `XXXQQPowerExponent.fss:9`.
+- **The integer power with a `ZZ` exponent**, `(big(2))^(big(3))`: the first face's cause, recorded in R-445's notes. Its gate is `XXXQQPowerExponent.fss:8` (Deviation 5).
 - **`q^widen(3)` read as `(q^widen)(3)`**: not a defect. `walk` does what `precedence.tex:44-55` says.
 
 ## 12. Stops

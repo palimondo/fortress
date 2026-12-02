@@ -11,7 +11,7 @@
 - **The general rule is still needed, but not for the count.** Once a numeral stops being a `ZZ32` (your decision on a numeral's type), a numeral passed to a declared `ZZ32` parameter of any generic function is refused, because the checker never converts while it infers. microGPT has such calls. So the numeral switch and the rule go together, after the count's two knots.
 - **The rest is not one issue.** About half of the distance is overloading rules, exclusion, library slips and arrays. Batches 7 and 7b already attack most of it.
 - **What moves the needle most, in order:**
-  1. Batch 7, widened: the bound decision, two written bounds and row 421's four lines added to rungs H and A. Measured without H and A: 1,738 to 1,239; with them, by reading, about 850.
+  1. Batch 7, widened: the bound decision, two written bounds and R-421's four lines added to rungs H and A. Measured without H and A: 1,738 to 1,239; with them, by reading, about 850.
   2. A ranges batch: scalar ranges over `ZZ32`. Measured: about 230 more.
   3. Batch 7b's library rung L.
 - **What happens to the planned batches:**
@@ -41,7 +41,7 @@ Counts are walk's setting / the compile path's setting, from the triage's captur
   - The dummy `0 asif ZZ32` argument of the range operators (18) makes the checker infer the union `OR(ZZ32, I)`.
   - Four ranges over numerals are inferred at `IntLiteral`.
 - **Bound and declaration errors.**
-  - Row 358's bounds say `AnyIntegral` where the api says `Integral[\I\]` (81).
+  - R-358's bounds say `AnyIntegral` where the api says `Integral[\I\]` (81).
   - `|x|`, `narrow` and `partitionL` are declared on the integer types but not on `Integral` (15 and more).
   - Wrong static arguments written by hand (8).
   - Range objects implementing a family at their own types (18).
@@ -50,7 +50,7 @@ Counts are walk's setting / the compile path's setting, from the triage's captur
   - The range families among the overloading errors: `CAP`, `IN` and `openRangeHelper` (56), and part of the meet rule's 100.
 - **Why it is one knot.** Code generic over an integer type needs numbers of that type. The language offers no conversion into a type variable:
   - the compiled checker refuses a generic coercion as a cyclic hierarchy;
-  - walk does not apply a coercion declared in a generic trait (row 389).
+  - walk does not apply a coercion declared in a generic trait (R-389).
   The library has workarounds, but they are barely used:
   - the type's own `zero` and `one` (no call site reads `.one`);
   - the `() -> T` witness;
@@ -72,11 +72,11 @@ Counts are walk's setting / the compile path's setting, from the triage's captur
 
 - **The natives.** `builtinPrimitive[\T\](javaClass: String): T` has a type parameter only in its result: 340 / 0.
   - The call is written `f(x)`, where the checker drops the result's expected type, so `T` has nothing to be inferred from (digest B § 3.3).
-  - Writing `T extends Object` at its declaration clears all 340, measured. Writing `extends Any` clears none. The written bound works because a bounded parameter with no constraint is bound to `Bottom`: the count falls, and the program is not typed right (row 447's shape).
+  - Writing `T extends Object` at its declaration clears all 340, measured. Writing `extends Any` clears none. The written bound works because a bounded parameter with no constraint is bound to `Bottom`: the count falls, and the program is not typed right (R-447's shape).
   - 278 of the 340 sit inside the number types' own natives, which is why they sound numeric. The cause is not numeric.
 - **`fail`**, whose parameter is also only in its result, and three other calls: 24 / 0.
 - **A function argument inferred at `Bottom`** (7 / 8), and `Maybe`'s `__cond` (4 / 4).
-- **Measured, tree 1** (measurement C): the natives' and `fail`'s written bound, row 421's four lines, row 358's bounds and the dummy argument, on one library copy: 1,738 to 1,239 under walk's setting and 1,746 to 1,253 under the `Any` setting. The natives 340 to 0, `fail` 24 to 1, row 421's classes 50 to 4, row 358's 81 to 4, the dummy's 18 to 2; the numerals' class rises 149 to 160, unmasked. The library writes `extends Object` on no static parameter anywhere; only the specification's examples do.
+- **Measured, tree 1** (measurement C): the natives' and `fail`'s written bound, R-421's four lines, R-358's bounds and the dummy argument, on one library copy: 1,738 to 1,239 under walk's setting and 1,746 to 1,253 under the `Any` setting. The natives 340 to 0, `fail` 24 to 1, R-421's classes 50 to 4, R-358's 81 to 4, the dummy's 18 to 2; the numerals' class rises 149 to 160, unmasked. The library writes `extends Object` on no static parameter anywhere; only the specification's examples do.
 - **The implicit bound.** Under the compile path's setting every unbounded parameter gets `extends Object`, which refuses a tuple or `Any` as a static argument: 0 / 372.
   - Batch 7's question 1 decides this bound. Its default (a), the bound `Any`, removes the 372 and brings the natives' 340 back (1,747 measured).
 - None of this knot is numeric.
@@ -86,7 +86,7 @@ Counts are walk's setting / the compile path's setting, from the triage's captur
 
 - **`fill`:** the function form against the value form, and the array diamond, 302 / 58. Batch 7, rung A.
 - **Exclusion and the comparisons:** 40 by rung H's brief. By reading, `LEXICO`/`SQCAP` (15), `CMP` return types (17) and `Maybe` (7) as well.
-- **Row 421's slip:** `StandardMinMax` declares `MIN` and `MAX` returning `(T,T)`. It causes 52 errors, measured, and its fix is four lines. It sits in rung L.
+- **R-421's slip:** `StandardMinMax` declares `MIN` and `MAX` returning `(T,T)`. It causes 52 errors, measured, and its fix is four lines. It sits in rung L.
 - **The overload families of answer 9:** the non-range part of 85 / 78. Rung L.
 - **The meet rule:** 100, about half of them the range kinds. Batch 8, after probe P2.
 - **Arrays and sizes:** 97. The `Number` bound declares no arithmetic, sizes are lost in joins, and the checker has no arithmetic in a size. Phase 5, the array design.
@@ -99,9 +99,9 @@ Each step is a batch run of the existing workflow, gated as always. Where a coun
 
 1. **Batch 7, widened** (H, A and one small rung N).
    - H and A as planned.
-   - N7 writes `extends Object` on `builtinPrimitive`'s and `fail`'s result parameter (decision 2), and takes row 421's four lines out of rung L. The checker's own fix, keeping the expected type, goes to step 4 with the inference rule.
+   - N7 writes `extends Object` on `builtinPrimitive`'s and `fail`'s result parameter (decision 2), and takes R-421's four lines out of rung L. The checker's own fix, keeping the expected type, goes to step 4 with the inference rule.
    - Question 1 is taken at its default (a), the bound `Any`.
-   - It clears, walk's setting: natives 340 and `fail` 23, row 421 and row 358 with the dummy, measured together as 1,738 to 1,239 (tree 1, with the written bound standing in for N's checker fix); then `fill` about 300 and exclusion 40 to 80 by reading, to about 850. Under the compile path's setting, the 372 go with the bound.
+   - It clears, walk's setting: natives 340 and `fail` 23, R-421 and R-358 with the dummy, measured together as 1,738 to 1,239 (tree 1, with the written bound standing in for N's checker fix); then `fill` about 300 and exclusion 40 to 80 by reading, to about 850. Under the compile path's setting, the 372 go with the bound.
    - Cost: three rungs, one batch run.
 2. **The ranges batch.** Scalar ranges over `ZZ32` only, as the compiler library has them.
    - `RangeInternals` and the range operators lose their integer type parameter. Multi-dimensional ranges stay tuples of `ZZ32` ranges.
@@ -113,7 +113,7 @@ Each step is a batch run of the existing workflow, gated as always. Where a coun
 3. **Batch 7b's rung L,** with S, C and W beside it as planned. L repairs the overload families by the library's own devices: about 70 by reading.
    - S, C and W clear nothing on the count, and C may raise it. Probe P1 measures that first, as planned.
 4. **The numeral switch and the promotion rule.** Walk makes a numeral an `IntLiteral`.
-   - Once a numeral is no longer a `ZZ32`, three shapes need the rule: a numeral or a narrower number passed to a declared parameter of a generic function (rows 388 and 401; microGPT's `heads`, `unheads` and `onehot`, generic in their sizes, take `ZZ32` arguments, digest B § 7); a generic call over mixed widths (answer 8's promotion rule); and a container (row 388). None is in the library's count today, because a numeral is still a `ZZ32` there. All appear the moment the switch lands.
+   - Once a numeral is no longer a `ZZ32`, three shapes need the rule: a numeral or a narrower number passed to a declared parameter of a generic function (R-388 and R-401; microGPT's `heads`, `unheads` and `onehot`, generic in their sizes, take `ZZ32` arguments, digest B § 7); a generic call over mixed widths (answer 8's promotion rule); and a container (R-388). None is in the library's count today, because a numeral is still a `ZZ32` there. All appear the moment the switch lands.
    - So the switch lands together with the rule: the checker converts while it infers, choosing the narrowest type every argument converts into, and keeps the expected type; walk does the same at dispatch; the specification's inference chapter (a 27-line stub, `Specification/basic/inference.tex`) is written in the S1 form. One batch, before the switch-over, where walk and the compiled path must agree on every program.
    - This is batch 6.5's question 1, answered: after the ranges batch.
 5. **Batch 8:** the meet rule, then the residue one by one to a true zero.
@@ -123,14 +123,14 @@ Each step is a batch run of the existing workflow, gated as always. Where a coun
 
 - 6.5 E (a size beyond its range, `NN32`'s `LCM`): clears 0. Keep; not urgent.
 - 6.5 P (the integer rules and owed text): clears 0. Keep; not urgent.
-- 6.5 G (the compiled path's generics at run time; rows 417, 419, 420, 351, 426): clears 2. Needed before microGPT runs compiled, not before it compiles.
+- 6.5 G (the compiled path's generics at run time; R-417, R-419, R-420, R-351, R-426): clears 2. Needed before microGPT runs compiled, not before it compiles.
 - 6.5 V (`RR32` a sibling): clears 3. Completes the flat tower; not urgent.
 - 7 H (exclusion, `AnyIntegral`'s clause): clears 40, and about 70 more by reading. First.
 - 7 A (`fill` renamed `tabulate`): clears 302 / 58. First.
 - 7b S (the overloading chapters): clears 0. Beside L.
 - 7b C (the return-type rule over every instance, the positional rule): clears 0 and may raise the count. Beside L, after probe P1.
 - 7b W (walk's choice by declared domains): clears 0. Beside L.
-- 7b L (the library's overload families): about 70 by reading. Row 421's 52 move to batch 7.
+- 7b L (the library's overload families): about 70 by reading. R-421's 52 move to batch 7.
 
 ## 6. Your decisions
 
@@ -148,7 +148,7 @@ Each step is a batch run of the existing workflow, gated as always. Where a coun
      - Cost: two rungs.
      - Clears about 230, measured, and makes the numeral switch safe for ranges.
   2. Keep them generic and repair them with the library's own devices.
-     - Row 358's bounds and the dummy argument (85, measured).
+     - R-358's bounds and the dummy argument (85, measured).
      - `x.zero` and `x.one` for the numerals.
      - `|x|`, `narrow` and `partitionL` declared on `Integral`.
      - The slips fixed one by one.
@@ -166,7 +166,7 @@ Each step is a batch run of the existing workflow, gated as always. Where a coun
   - Batch 7's question 1 takes the bound `Any` for an unbounded parameter (its default (a)), which removes the 372.
   - Under `Any`, a native's result parameter is not inferred, because the checker drops the expected type at a call written `f(x)`. It keeps it at a method call and an operator.
 - **Options.**
-  1. Write `extends Object` on `builtinPrimitive`'s and `fail`'s result parameter, in a small library rung N7 of batch 7, with row 421's four lines. Measured with the rest of tree 1: 340 and 23 cleared. It works by binding the parameter to `Bottom` (row 447's shape), which is harmless for natives whose bodies the switch-over replaces (row 309).
+  1. Write `extends Object` on `builtinPrimitive`'s and `fail`'s result parameter, in a small library rung N7 of batch 7, with R-421's four lines. Measured with the rest of tree 1: 340 and 23 cleared. It works by binding the parameter to `Bottom` (R-447's shape), which is harmless for natives whose bodies the switch-over replaces (R-309).
   2. The checker keeps the expected type at `f(x)`, four tokens in `Operators.scala`. Measured: it also binds `Bottom` (340 and 10 cleared), and it refuses calls that pass today by converting the result, such as `a: ZZ64 = idt(3)`. It is right only inside the inference rule, with a retry without the expected type: batch N.
   3. Leave the natives to the switch-over.
 - **What a yes to 1 commits you to.** One more small library rung in the next batch; the checker's expected-type work goes into batch N.
@@ -187,8 +187,8 @@ Each step is a batch run of the existing workflow, gated as always. Where a coun
 - **Measured**, by the triage (captures under `perf-probes/prelude/distance-triage/`):
   - the class counts;
   - the natives' written bound (340);
-  - row 421 (52);
-  - row 358's bounds with the dummy argument (85);
+  - R-421 (52);
+  - R-358's bounds with the dummy argument (85);
   - the numeral switch's library half (+35);
   - the setting `Any` (1,747).
 - **By reading:**

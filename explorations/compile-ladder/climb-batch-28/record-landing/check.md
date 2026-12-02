@@ -6,7 +6,7 @@ Read against `owed.md`, the worktree's `git diff d3cd65a81 -- explorations/ ':!e
 
 ## FACTS: the pass on the batch's entries
 
-**C1, F-53: pass.** The gate's figures stand, 0 and 0 at climb batch 28's gate. Out to the history: climb batch 22's five cleared errors, "since climb batch 22c" and "since `36ec68cab`", accounts of how the fact came about; row 731's sentence stays, with "which the library's text avoids". The one sentence named false is C12's.
+**C1, F-53: pass.** The gate's figures stand, 0 and 0 at climb batch 28's gate. Out to the history: climb batch 22's five cleared errors, "since climb batch 22c" and "since `36ec68cab`", accounts of how the fact came about; R-731's sentence stays, with "which the library's text avoids". The one sentence named false is C12's.
 
 **C2, F-240: pass.** Kept; every figure as the commit stage wrote it (about 100 s, 205 s, `FortressLibrary` 135 s, load 3.42). Its history takes C27's note.
 
@@ -17,7 +17,7 @@ Read against `owed.md`, the worktree's `git diff d3cd65a81 -- explorations/ ':!e
 
 **C5, F-332: pass.** The bindings' move left; the carrier, the plain objects, the end-of-file rule and both paths' exceptions stand.
 
-**C6, F-333: pass.** Its sentence on a second initialisation agrees with row 466 as C58 rewrites it: ignored by walk's store and `FortressArrayStore`, written by the two RR64 stores.
+**C6, F-333: pass.** Its sentence on a second initialisation agrees with R-466 as C58 rewrites it: ignored by walk's store and `FortressArrayStore`, written by the two RR64 stores.
 
 **C7, F-334: 1 failure.**
 - form. Passage: "The change costs the count stage about 5 to 12 %, by the rung's runs of its base and its change, a small difference by P-148's measure." Source: `reviews/batch-28-review.md`, section 2: "Rung K's own runs: base 92.5 s, change 99.6 s, pass 103.6 s; its skeptic's base 92.2 s, head 96.9 s"; `rung-checker-partial-order/REPORT.md`, section 6, which names base `157323e5` and change `9dc409c3`. The figure is a one-time measurement, but the sentence does not say so and names no code that bounds it, only "the rung's", a handle of the batch; and the 5 % is the skeptic's pair, not the rung's. The record's rule: a count from one measurement says so, and the commit that bounds it stays in the entry. Correction: "Measured once, against its base `157323e5` (the Detail's section 6), the change costs the count stage about 5 to 12 %, a small difference by P-148's measure." The clause and the dropped site lines are otherwise as C7 owes; the Detail's section 6 holds the timings.
@@ -42,9 +42,9 @@ Read against `owed.md`, the worktree's `git diff d3cd65a81 -- explorations/ ':!e
 
 **C16, F-32: pass.** 52 of 424, 372 on helpers (RECORD.md, "The count of the bindings"); `IntLiteral`'s 8 as Fortress text (F-331), its other 21 for the reason the entry gave; the 42 as 7 on `arrayOps`, 5 and `printTaskTrace` on `runtime`, `getProgramArgsPrim` deleted, `Reflect`'s 28 on glue, 7 + 6 + 1 + 28 = 42; the Detail moved to climb batch 28's record. `FortressBuiltin.fss:549` opens `value object IntLiteral`. Grown by the clauses owed, the list of the 52 left to F-299.
 
-**C17, F-299: pass.** 372 of 424; the per-type deltas check against RECORD.md (V's six: `ZZ32` +1, `ZZ64` +2, `ZZ` +2, `NN64` +1; then 10, 7, 6, 2), 341 + 31 = 372; the 15 names as the review's section 6 has them; the 52 by kind. The two sentences that left (a helper parameter declared `String`, the loader's departures) are in the `fortress-repo` skill's `references/interpreter.md`, "Natives", rows 864, 551 and 846 each named there, and the entry points to that part.
+**C17, F-299: pass.** 372 of 424; the per-type deltas check against RECORD.md (V's six: `ZZ32` +1, `ZZ64` +2, `ZZ` +2, `NN64` +1; then 10, 7, 6, 2), 341 + 31 = 372; the 15 names as the review's section 6 has them; the 52 by kind. The two sentences that left (a helper parameter declared `String`, the loader's departures) are in the `fortress-repo` skill's `references/interpreter.md`, "Natives", R-864, R-551 and R-846 each named there, and the entry points to that part.
 
-**C18, F-34: pass.** Row 733's kind now "which F-338 fixes for a first supertrait and whose root stands at `methodsNamed` and in the dispatch generator (rows 940, 942)"; "with F-325's and F-338's changes, is not measured" stays (the review, section 6). Grown by that clause.
+**C18, F-34: pass.** R-733's kind now "which F-338 fixes for a first supertrait and whose root stands at `methodsNamed` and in the dispatch generator (R-940, R-942)"; "with F-325's and F-338's changes, is not measured" stays (the review, section 6). Grown by that clause.
 
 **C19, F-172: pass.** Read against `basic-integers.tex:39-98`: the getters keep the value or throw, the five names throw nothing, `narrow` on `ZZ64` and `NN64` only, "`ZZ` has neither `narrow` nor `widen`"; the power at `:562-574`. Grown by the clauses the chapter's new rules owe.
 
@@ -57,9 +57,9 @@ Read against `owed.md`, the worktree's `git diff d3cd65a81 -- explorations/ ':!e
 **C23, F-290: 1 failure.**
 - fidelity. Passage: "Since then `System`, checked alone on `ee14222d`, reads no error (F-321), and `File`, a plain component since F-332, is not measured again; neither is among the distance's fourteen components." Source: the entry's Detail is only `reviews/phase3-exit/zero-audit.md`, "A.2 Scope", climb batch 22's measurement; the new figures come from `compile-ladder/rung-system-natives/REPORT.md`, "The checker over System" ('@@PROBE checkApi System -> errors=0' on `ee14222d`) and `reviews/batch-28-review.md`, section 6 (`File` and `Reader` outside the fourteen, `tools/distance/run.sh:87-90`). F-321 holds neither the commit nor `File`. A claim extended to the landing's batch needs its source in the entry's Detail. Correction: "Detail: `reviews/phase3-exit/zero-audit.md`, "A.2 Scope"; `compile-ladder/rung-system-natives/REPORT.md`, "The checker over System"; `reviews/batch-28-review.md`, section 6."
 
-**C24, F-140: pass.** The message as row 527 now holds it, with its site, `NativeArray.fss:16`; rung A's "Programs run old against new" shows base and new.
+**C24, F-140: pass.** The message as R-527 now holds it, with its site, `NativeArray.fss:16`; rung A's "Programs run old against new" shows base and new.
 
-**C25, F-76: pass.** "typed by its first minimal candidate in the call's order of overloadings, which follows the build (row 935)", as `Functionals.scala:728-733` reads (`top.headOption.getOrElse(cs.head)`) and row 935 holds; "That narrower scope than P-60's is a default" stands.
+**C25, F-76: pass.** "typed by its first minimal candidate in the call's order of overloadings, which follows the build (R-935)", as `Functionals.scala:728-733` reads (`top.headOption.getOrElse(cs.head)`) and R-935 holds; "That narrower scope than P-60's is a default" stands.
 
 **C26, F-132: 1 failure.**
 - fidelity. Passage: "the low-bits conversions `narrow`, `widen`, `signed`, `unsigned` and `big`, which keep the bits (P-72; the checked `as…` getters raise, F-331)". Source: P-72: "The decision covers `narrow` from a `ZZ64` to a `ZZ32` and from an `NN64` to an `NN32`"; P-161: "`narrow`, `widen`, `unsigned`, `signed` and `big` keep the low bits, each declared on every type where it applies"; `owed.md`, C26, grounds the change on "F-331; P-161; `45868b113`". The pointer shows P-72 as the decision for four names that it does not cover. Correction: "(P-72, P-161; the checked `as…` getters raise, F-331)".
@@ -80,7 +80,7 @@ Each cited line read at the worktree at the symbol its sentence names.
 
 **C32, F-85: pass.** `.fss:1581` is the fused arm's `cast[\O0\]`.
 
-**C33, F-175: pass.** `changes.tex:3323-3519` is the subsection "Traits with comprises clauses read at the level of values"; `:1616-1619` row 487's sentence; `:3589-3596` rows 543, 540, 546 and 547.
+**C33, F-175: pass.** `changes.tex:3323-3519` is the subsection "Traits with comprises clauses read at the level of values"; `:1616-1619` R-487's sentence; `:3589-3596` R-543, R-540, R-546 and R-547.
 
 **C34, F-180: pass.** `NamingCzar.java:371-374`, the one-library type lookup.
 
@@ -106,7 +106,7 @@ Each cited line read at the worktree at the symbol its sentence names.
 
 **C45, F-306: pass.** `:867-976` and `:1082-1190`, traits `ZZ64` and `ZZ`; "trait `ZZ`'s 22" stays.
 
-**C46, F-307: pass.** The eight bindings at `FortressBuiltin.fss:392`, `:394`, `:529`, `:632`, `:634`, `:682`, `FortressLibrary.fss:1073`, `:4706`; `NamingCzar.java:375-386` the special names; row 856's pointer becomes "as a low-bits name does (F-331)".
+**C46, F-307: pass.** The eight bindings at `FortressBuiltin.fss:392`, `:394`, `:529`, `:632`, `:634`, `:682`, `FortressLibrary.fss:1073`, `:4706`; `NamingCzar.java:375-386` the special names; R-856's pointer becomes "as a low-bits name does (F-331)".
 
 **C47, F-310: pass.** `StaticNativeApp.java:65`, `RR32` to `float`.
 
@@ -122,21 +122,21 @@ Each cited line read at the worktree at the symbol its sentence names.
 
 **C52, P-169: pass.** Before: "`PrimImmutableRR64Array`'s two move onto a compiled `double[]` class ... (P-84, P-85)", "as the team's `nativeHelpers/runtime.java` is;", "`IntLiteral`'s 8 conversions and comparisons become Fortress text over its `asZZ` before the names batch", "`IntLiteral`'s 29 keep only walk's load check". After: "are on ... (P-84, P-85; F-333)", "is (F-335);", "are Fortress text over its `asZZ` (F-331)", "`IntLiteral`'s 21 keep only walk's load check". The 45, the three shapes, the 24 at the names batch and the tests on both paths are the same. The "29" to "21", which `owed.md` does not name, is a number that the tree made false (the 8 are Fortress text, not bindings), by the fewest words; the rule is unchanged. A change of what P-169 decides waits for item 406, and none is made.
 
-**C53, P-170: pass.** Before: "(row 895, on `systemOps`' `getArgs`)", "both fill." After: "(F-321)", "both fill (F-337)." The decision, its reach and its one static are the same; split 10 reads the letter as holding.
+**C53, P-170: pass.** Before: "(R-895, on `systemOps`' `getArgs`)", "both fill." After: "(F-321)", "both fill (F-337)." The decision, its reach and its one static are the same; split 10 reads the letter as holding.
 
-**C54, P-161: pass.** Cut only (words-subset: 0 add words): ", which closes row 502 and row 349's half on `narrow` of a `ZZ`" and " (rows 858 and 859)". "with their values unchanged" stands word for word (C55).
+**C54, P-161: pass.** Cut only (words-subset: 0 add words): ", which closes R-502 and R-349's half on `narrow` of a `ZZ`" and " (R-858 and R-859)". "with their values unchanged" stands word for word (C55).
 
 **C55, P-161: pass.** Writer none; the clause is unchanged, V.worker.1's question is item 409 (C97).
 
-**C56, P-40: pass.** Before: "under walk such an array dies with a raw Java exception (row 527)". After: "under walk such an array stops at its store's factory with walk's own error, which no catch sees (row 527)", as row 527 holds it. The JVM length check, its place with the array design, and the rest of P-40 are the same.
+**C56, P-40: pass.** Before: "under walk such an array dies with a raw Java exception (R-527)". After: "under walk such an array stops at its store's factory with walk's own error, which no catch sees (R-527)", as R-527 holds it. The JVM length check, its place with the array design, and the rest of P-40 are the same.
 
 **C57, P-33: pass.** Weight none; unchanged.
 
 ## The gap ledger
 
-**C58, row 466: pass.** Claim: "so does the compiled `Object[]` store, while the two RR64 stores keep the second", as `FortressRR64ArrayStore.java:24-27`, `ArrayOps.java:68-73` and the review's split 5 have it; no close; A.worker.2's question stays item 414.
+**C58, R-466: pass.** Claim: "so does the compiled `Object[]` store, while the two RR64 stores keep the second", as `FortressRR64ArrayStore.java:24-27`, `ArrayOps.java:68-73` and the review's split 5 have it; no close; A.worker.2's question stays item 414.
 
-**C59, row 543: pass.** "typed by its first minimal candidate"; siblings gain 935; the notes keep `Functionals.scala:718` bounded "at c124c6b65".
+**C59, R-543: pass.** "typed by its first minimal candidate"; siblings gain 935; the notes keep `Functionals.scala:718` bounded "at c124c6b65".
 
 **C60: pass.** Weight none for this run; item 427 asks the rows' half.
 
@@ -144,7 +144,7 @@ Each cited line read at the worktree at the symbol its sentence names.
 
 **C61, PLAN.md:9: pass.** 7 of 7 to climb batch 28 (the review, section 5), 52 of 52 at its gather (F-283).
 
-**C62, PLAN.md:10: pass.** Climb batch 28's gate at `f56d6516c`, no crash row (F-53, F-54, F-334); 372 of 424 and the 52 by kind; row 895 closed, `System` read whole on rung S's tree, `System`, `File` and `Reader` outside the fourteen (the review, section 6); row 733 by rung T; the merged tree not measured.
+**C62, PLAN.md:10: pass.** Climb batch 28's gate at `f56d6516c`, no crash row (F-53, F-54, F-334); 372 of 424 and the 52 by kind; R-895 closed, `System` read whole on rung S's tree, `System`, `File` and `Reader` outside the fourteen (the review, section 6); R-733 by rung T; the merged tree not measured.
 
 **C63, PLAN.md:11: pass.** 23 to 28, climb batch 28 at `f56d6516c`.
 
@@ -156,33 +156,33 @@ Each cited line read at the worktree at the symbol its sentence names.
 
 **C67, PLAN.md:49: pass.** Moved whole; the report names `45868b113`, F-331.
 
-**C68, PLAN.md:51: pass.** Row 931 joins the U+FFFF family (rows.md, row 931).
+**C68, PLAN.md:51: pass.** R-931 joins the U+FFFF family (rows.md, R-931).
 
 **C69, PLAN.md:53: 1 failure.**
 - routing. Passage: the report's "C69, PLAN.md:53: rewritten; the clause on `IntLiteral`'s 8 now says they moved in rung V (F-331), the 17 for N5 and the rest of the line stay; old text to PLAN-history." Source: `owed.md`, C69: "built by `45868b113` (F-331); the clause to history". The clause's move is "built", and its reason names no commit, in the report or in PLAN-history's opening paragraph ("N3's line on `IntLiteral`" among the rewritten). Correction: name `45868b113` in the report line: "... moved in rung V (`45868b113`; F-331) ...".
 
 **C70, PLAN.md:54: 1 failure.**
-- routing. Passage: the report's "C70, PLAN.md:54 (N4's reader rung): rewritten to one line, "N4's two rungs (P-164) are built ... (F-330) ... (F-332) ..."". Source: `owed.md`, C70: "built by `71d1018d1` (F-332; rows 926, 900 to 902 FIXED)". The move's reason names no commit in the report (PLAN-history's opening paragraph names `71d1018d1`). Correction: the report line names `c21780408` and `71d1018d1`. The N5 sentence kept in this line is the placement C70 leaves to the routing.
+- routing. Passage: the report's "C70, PLAN.md:54 (N4's reader rung): rewritten to one line, "N4's two rungs (P-164) are built ... (F-330) ... (F-332) ..."". Source: `owed.md`, C70: "built by `71d1018d1` (F-332; R-926, R-900, R-901, R-902 FIXED)". The move's reason names no commit in the report (PLAN-history's opening paragraph names `71d1018d1`). Correction: the report line names `c21780408` and `71d1018d1`. The N5 sentence kept in this line is the placement C70 leaves to the routing.
 
 **C71, PLAN.md:56: 1 failure.**
 - routing. Passage: the report's "C71, PLAN.md:56 (D2): cut to its open part, what climb batch 28 built in one sentence (F-333, F-335, P-170, F-337) ...". Source: `owed.md`, C71: "(`a6c884cd`, F-333), ... (`70c26e3fd`, F-335), ... (`8ff5cb7ff`, P-170)". The built half's reason names no commit, in the report or in PLAN-history's opening paragraph ("D2's line" among the rewritten). Correction: the report line names `a6c884cd`, `70c26e3fd` and `8ff5cb7ff`. The open part, `Reflect`'s 28 with Q4, its default and item 437, passes.
 
-**C72, PLAN.md:58: pass.** Row 733 closed by rung T, rows 940 and 942 at its root (F-338); climb batch 28's merged tree not measured.
+**C72, PLAN.md:58: pass.** R-733 closed by rung T, R-940 and R-942 at its root (F-338); climb batch 28's merged tree not measured.
 
 **C73, PLAN.md:63: 1 failure.**
-- routing. Passage: the report's "C73, PLAN.md:63 (row 929): moved to PLAN-history. Item 403 keeps its PLAN home at climb batch 27's list (C95)." Source: `owed.md`, C73: "row 929 FIXED by `a3eba5067`". The move states no reason (PLAN-history's opening paragraph has "row 929's fix (`a3eba5067`; F-334)"). Correction: "moved to PLAN-history: built, row 929 fixed by `a3eba5067` (F-334)".
+- routing. Passage: the report's "C73, PLAN.md:63 (R-929): moved to PLAN-history. Item 403 keeps its PLAN home at climb batch 27's list (C95)." Source: `owed.md`, C73: "R-929 FIXED by `a3eba5067`". The move states no reason (PLAN-history's opening paragraph has "R-929's fix (`a3eba5067`; F-334)"). Correction: "moved to PLAN-history: built, R-929 fixed by `a3eba5067` (F-334)".
 
 **C74, PLAN.md:65: pass.** The 31 dated, `System` read whole by S's probe and not by a gate stage, `File` unmeasured since R (the review, section 6); whether the distance gains them is left to the coordinator.
 
 **C75, PLAN.md:66: 1 failure.**
-- routing. Passage: the report's "C75, PLAN.md:66: `System`'s rung moved to PLAN-history; its half on row 896 stays as a line of its own ...". Source: `owed.md`, C75: "built by `8ff5cb7ff`, row 895 FIXED". The move states no reason (PLAN-history's opening paragraph has it). Correction: "moved to PLAN-history: built by `8ff5cb7ff`, row 895 closed". Row 896's line, with "since climb batch 28's rung S its binding names `stringOps.getProperty`", passes.
+- routing. Passage: the report's "C75, PLAN.md:66: `System`'s rung moved to PLAN-history; its half on R-896 stays as a line of its own ...". Source: `owed.md`, C75: "built by `8ff5cb7ff`, R-895 FIXED". The move states no reason (PLAN-history's opening paragraph has it). Correction: "moved to PLAN-history: built by `8ff5cb7ff`, R-895 closed". R-896's line, with "since climb batch 28's rung S its binding names `stringOps.getProperty`", passes.
 
 **C76, PLAN.md:67: 1 failure.**
 - routing. Passage: the report's "C76, PLAN.md:67: the half on `getProgramArgsPrim` removed, with a pointer that `systemOps` keeps `getProperty` and `getArgs` for `CompilerSystem` (fork S1) ...". Source: `owed.md`, C76: "built by `8ff5cb7ff` (F-337); that half to history". The removed half's reason names no commit in the report (PLAN-history's opening paragraph has "built by `8ff5cb7ff` (F-337)"). Correction: "the half on `getProgramArgsPrim`, answered by P-170 and built by `8ff5cb7ff` (F-337), to PLAN-history". Item 319's question stays, which passes.
 
 **C77, PLAN.md:75: pass.** Moved whole; the report names `45868b113`, F-331.
 
-**C78, PLAN.md:79: pass.** Writer none; plan-moves' LOOK line has `owed.md`'s reason to stay (item 91 closed, the line holds row 387's return conversion).
+**C78, PLAN.md:79: pass.** Writer none; plan-moves' LOOK line has `owed.md`'s reason to stay (item 91 closed, the line holds R-387's return conversion).
 
 **C79, PLAN.md:84: pass.** Items 408 and 437 join the list, as the queue's head has them.
 
@@ -195,9 +195,9 @@ Each cited line read at the worktree at the symbol its sentence names.
 
 **C83, PLAN.md, phase 4: pass.** The javadoc of `OWN_OPERATIONS` (`NativeApp.java:42-46`, read: "the library binds these over Any") holds for four of the eight (RECORD.md, "Left for the coordinator and the skill writer"); for the next rung that edits the table.
 
-**C84, PLAN.md, phase 3's candidates: pass.** Row 936, gated by `XXXComprisesCoverNestedWalk`, which the compiled checker accepts, as row 936 holds.
+**C84, PLAN.md, phase 3's candidates: pass.** R-936, gated by `XXXComprisesCoverNestedWalk`, which the compiled checker accepts, as R-936 holds.
 
-**C85, PLAN.md, phase 4: pass.** Rows 82 and 938: `Thread`'s four raise `FailCalled` until `spawn` compiles (F-335; P-169); under walk a thread that ends with an exception never becomes ready (row 938's `spawn do 1 DIV 0 end`); no rung named.
+**C85, PLAN.md, phase 4: pass.** R-82 and R-938: `Thread`'s four raise `FailCalled` until `spawn` compiles (F-335; P-169); under walk a thread that ends with an exception never becomes ready (R-938's `spawn do 1 DIV 0 end`); no rung named.
 
 ## PLAN: "Pavol's answers" and the lists for his review
 
@@ -211,15 +211,15 @@ Each cited line read at the worktree at the symbol its sentence names.
 
 **C90, PLAN.md:229: pass.** Answered by P-161, his option 6 of 05:51 UTC on 2026-11-06, which deletes `ZZ`'s `narrow`.
 
-**C91, PLAN.md:284: pass.** Row 527's line follows the row.
+**C91, PLAN.md:284: pass.** R-527's line follows the row.
 
 **C92, PLAN.md:667: pass.** Items 70 to 72 and 374 to 376 wait on him; 377 and 373 named as PLAN's items 68 and 69 whose defaults climb batch 28 built.
 
 **C93, PLAN.md:674: pass.** "Since climb batch 28's rung H a compiled helper's raise carries it and walk's does not (F-336)."
 
-**C94, PLAN.md:675: pass.** "`JavaBufferedWriter` or `JavaBufferedReader`", as row 928 holds.
+**C94, PLAN.md:675: pass.** "`JavaBufferedWriter` or `JavaBufferedReader`", as R-928 holds.
 
-**C95, PLAN.md:685: pass.** "(row 929, closed by climb batch 28's rung K, F-334)"; the line stays item 403's home.
+**C95, PLAN.md:685: pass.** "(R-929, closed by climb batch 28's rung K, F-334)"; the line stays item 403's home.
 
 **C96, PLAN.md:709: 1 failure.**
 - routing. Passage: the report's "C96, PLAN.md:709 (gather.4): moved to PLAN-history. Its citations `PLAN.md:10`, `:47`, `:130` ... go with it." Source: `owed.md`, C96: built, "this run's C12 to C22, C50, C62 to C77, C83, C88 and the skill's lines (For the coordinator); it moves once they land". The move states no reason in the report (PLAN-history's opening paragraph: "which this routing carried out"). Correction: "moved to PLAN-history: built, its list carried out by this run's C12 to C22, C50, C62 to C77, C83 and C88, its skill lines left to the skill update (`owed.md`, "For the coordinator"; the review, Part 3)".
@@ -242,7 +242,7 @@ Each cited line read at the worktree at the symbol its sentence names.
 
 **C105, PLAN.md:699: pass.** Item 417.
 
-**C106, PLAN.md:700: pass.** Item 418, left under row 466.
+**C106, PLAN.md:700: pass.** Item 418, left under R-466.
 
 **C107, PLAN.md:701: pass.** Item 419, no default on record, consequential.
 
@@ -250,9 +250,9 @@ Each cited line read at the worktree at the symbol its sentence names.
 
 **C109, PLAN.md:703: pass.** Item 421, needed by the next rung that edits `runtimeSystem/`.
 
-**C110, PLAN.md:704: pass.** Item 422, no default on record, before a rung repairs row 941, consequential.
+**C110, PLAN.md:704: pass.** Item 422, no default on record, before a rung repairs R-941, consequential.
 
-**C111, PLAN.md:705: pass.** Item 423, no default on record, before the code-generator rung that takes row 940.
+**C111, PLAN.md:705: pass.** Item 423, no default on record, before the code-generator rung that takes R-940.
 
 **C112, PLAN.md:706: pass.** Item 424, told.
 
@@ -293,7 +293,7 @@ Each cited line read at the worktree at the symbol its sentence names.
 
 **C129, item 384: pass.** The paths' divergence since rung H ('IOFailure [I/O failure:  Stream closed ]' compiled, none under walk; `Utility.java:28-31`, `StaticNativeApp.java:277-282`; F-336); open.
 
-**C130, item 403: pass.** Row 929 closed by `a3eba5067`, `#crash none`; the question stays his for later gates; "Needed by: before the next batch's gate".
+**C130, item 403: pass.** R-929 closed by `a3eba5067`, `#crash none`; the question stays his for later gates; "Needed by: before the next batch's gate".
 
 **C131, item 406: pass.** 21 of 45 built before his review (8 + 7 + 6), each rung named; the cost line "a reversal of their part costs each rung again"; "Needed by" moved to the names batch's 24, the item's own reason restated, unmarked, as the report says.
 
@@ -303,7 +303,7 @@ Each cited line read at the worktree at the symbol its sentence names.
 
 **C134, item 380: pass.** 372 of 424 in rung S's commit (`changes.tex:4627-4674`).
 
-**C135, item 385: pass.** Title and text add `JavaBufferedReader`, as row 928 holds. (Its Home's `Library/FortressLibrary.fss:1948` is a line the landing moved, now `:1983`; no change of the sort names it.)
+**C135, item 385: pass.** Title and text add `JavaBufferedReader`, as R-928 holds. (Its Home's `Library/FortressLibrary.fss:1948` is a line the landing moved, now `:1983`; no change of the sort names it.)
 
 **C136, the queue's head: 1 failure.**
 - fidelity. Passage (the group "Climb batch 28's defaults, for his review"): "- **434.** Rung S's forks S1 to S4, S3's departure named. Default: as landed." Source: as C116: the review's split 10, "No default departs"; item 434's own text. Correction: "- **434.** Rung S's forks S1 to S4, S3 named; no default departs. Default: as landed." The prose sentence, the counts (137 open, 55 consequential, 82 routine, the groups summing to 137, as queue-check.py counts) and the groups otherwise pass.

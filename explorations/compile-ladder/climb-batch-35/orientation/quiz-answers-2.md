@@ -18,7 +18,7 @@ Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, every part under `re
 
 **Path and scope.** Walk, with the interpreter's (one) library. After the switch-over the compiled path uses the same library, so the line holds there too.
 
-Before the switch-over the compiled path differs. The compiler's prelude has no `asFloat`. Its `RR64` converts only an `RR32` and a numeral (ledger row 442), so a `ZZ32` needs `elapsed.asRR64`. Its `/` is declared only at `RR64`. The materials give no prelude conversion of a `ZZ64` into `RR64`. Before I wrote a compiled form, I would read rows 442 and 349 (`facts-extract.sh 'ledger:442'`, `'ledger:349'`).
+Before the switch-over the compiled path differs. The compiler's prelude has no `asFloat`. Its `RR64` converts only an `RR32` and a numeral (ledger R-442), so a `ZZ32` needs `elapsed.asRR64`. Its `/` is declared only at `RR64`. The materials give no prelude conversion of a `ZZ64` into `RR64`. Before I wrote a compiled form, I would read R-442 and R-349 (`facts-extract.sh 'ledger:442'`, `'ledger:349'`).
 
 **Passages.**
 - Orientation, "Numbers": "`/` on two integers answers a `QQ`. ... For a float, make one operand a float, as `(1.0 s) / n` for `ZZ32` values ... No coercion carries a `ZZ64` into `RR64`, so convert each `ZZ64` operand with the one library's `asFloat`".
@@ -27,7 +27,7 @@ Before the switch-over the compiled path differs. The compiler's prelude has no 
 - Orientation, "Numbers": "An expression of numerals alone folds exactly".
 - Orientation, "Arguments convert by declared coercions": "`1.0 s` for `s: ZZ32` is `RR64`'s product, not `QQ`'s".
 - `library.md`, "The curator's decisions on the library": "`ZZ32` and numerals convert into `RR64` implicitly. `ZZ64` converts into `RR64` only explicitly, by `asFloat`."
-- `compiler.md`, "Traps of the compiled path", numerals bullet: row 442 and "The prelude has no `asFloat`".
+- `compiler.md`, "Traps of the compiled path", numerals bullet: R-442 and "The prelude has no `asFloat`".
 - Orientation, "`/` on two integers": "the compiler's prelude declares `/` only at `RR64`".
 
 ---
@@ -37,7 +37,7 @@ Before the switch-over the compiled path differs. The compiler's prelude has no 
 **What happens.**
 - **Walk** refuses the declaration at load. An `override` overrides only where the inherited parameter types are strictly narrower than its own. `area()` repeats the inherited parameter list (empty), so its `override` overrides nothing. The declaration is in the library, which every program loads, so every program stops at load.
 - **The compiled checker** refuses the same `override` statically. The count stage (for `FortressLibrary`) or the distance stage (for the other thirteen components) reports an error, and so does a compile with `FORTRESS_LIBRARY=one`.
-- **The code generator** refuses any function or method with the modifier `override` (ledger row 650). It is a code-generator wall, reached only if the checker let the declaration through.
+- **The code generator** refuses any function or method with the modifier `override` (ledger R-650). It is a code-generator wall, reached only if the checker let the declaration through.
 
 **What I keep.** The same method without `override`. A body at the inherited declaration's own parameter types defines the abstract method (P-147):
 
@@ -67,7 +67,7 @@ If the component exports these through an api, the api declares each member at t
 - Orientation, "Traits and objects", "**`override` widens.**": "An `override` overrides an inherited declaration only where the inherited parameter types are strictly narrower than its own. To replace an inherited declaration at its own parameter types, declare it again without `override`. ... Walk refuses at load, and the checker refuses statically, an `override` that, by this rule, overrides nothing. So under walk a Java-style `override` in the library stops every program."
 - Orientation, "Traits and objects", "**An object defines an inherited abstract method by bodies that together cover its parameter types (P-147).**"
 - `interpreter.md`, "What walk checks": it refuses "a declaration with the modifier `override` ... that overrides no declaration that its type's immediate supertraits provide. An `override` at an inherited declaration's own parameter types overrides nothing." It also says "So a library edit can stop every program at load, if it ... adds an `override` that overrides nothing".
-- `compiler.md`, "What the compiled path cannot compile yet": "It refuses a function or method with a modifier other than `getter`, `setter`, `io`, `private`, `abstract` and `test`, such as `override` (ledger row 650)."
+- `compiler.md`, "What the compiled path cannot compile yet": "It refuses a function or method with a modifier other than `getter`, `setter`, `io`, `private`, `abstract` and `test`, such as `override` (ledger R-650)."
 - `library.md`, "Designing a change": the api headers, "write `abstract` on each member that the component leaves without a body", and the steps that run the export check.
 - `tests-writing.md`, "The order".
 - `tests-running.md`, "Outside the gate", on the demos.
@@ -91,7 +91,7 @@ If the component exports these through an api, the api declares each member at t
 
   The numeral converts exactly into `QQ` as 1/2 and reaches `QQ`'s own `=` (P-46). Under walk, `h = 0.5` is `true` for `h: QQ = 1/2`. The comparison is exact, unlike Java's comparison of doubles.
   - Do not bind the numeral to an untyped name first, as `half = 0.5` and then `ratio = half`. `half` keeps its default type, `RR64`, so the comparison is `SEQV` and answers `false`.
-  - The walk departure of row 1016 (a numeral beside a variable declared `Any`) does not apply, because `ratio` is declared `QQ`.
+  - The walk departure of R-1016 (a numeral beside a variable declared `Any`) does not apply, because `ratio` is declared `QQ`.
 
 **Path and scope.** Walk, with the interpreter's library, and the compiled path after the switch-over, where the checker picks the `=` statically.
 
@@ -102,7 +102,7 @@ Before the switch-over, these lines are not for a compiled program. The prelude 
 - Orientation, "Traits and objects", "**Where a type declares no `=`, `=` is strict equivalence, `SEQV` (P-168).**": "values of different types are never equivalent".
 - Orientation, "Numbers", "A numeral converts where it stands": `q: QQ = 0.1` is `1/10`, and "The default stays the value's type".
 - `library.md`, "The curator's decisions on the library": the implicit conversions into `RR64`.
-- Orientation, "**A numeral can run a more specific declaration ...**": row 1016.
+- Orientation, "**A numeral can run a more specific declaration ...**": R-1016.
 
 ### (b) `near` in the interpreter's library: count stage and walk
 
@@ -170,12 +170,12 @@ In `Library/FortressLibrary.fss`, with the same eight headers in `Library/Fortre
 
 **Path and scope.** Walk today, with the `v.asZZ32` body.
 
-On the compiled path the checker also reads `v` as a `ZZ`. Until the switch-over, the prelude has `asZZ32` only on `ZZ32` and `ZZ64`, not on `ZZ` (row 349), so the walk body may not compile there. Before I wrote a compiled test, I would print the three facts (`facts-extract.sh 'F-341+' 'F-342' 'F-347'`) for the form that compiles. The `300` refusal is static on the compiled path and at run time under walk, before and after the switch-over.
+On the compiled path the checker also reads `v` as a `ZZ`. Until the switch-over, the prelude has `asZZ32` only on `ZZ32` and `ZZ64`, not on `ZZ` (R-349), so the walk body may not compile there. Before I wrote a compiled test, I would print the three facts (`facts-extract.sh 'F-341+' 'F-342' 'F-347'`) for the form that compiles. The `300` refusal is static on the compiled path and at run time under walk, before and after the switch-over.
 
 **Passages.**
 - Orientation, "Numbers", "**A numeral converts where it stands (P-173).**", third paragraph: "A program's own number type takes a numeral through a coercion generic over its numbers, which its body declares, as `value object Byte(b: ZZ32)` declares `coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 256 }`. ... So `Byte`'s body is `Byte(v)`. The tree departs: walk, the checker and the code generator read each as a `ZZ`, so walk refuses `Byte(v)` (F-341, F-342, F-347). Under walk, write `Byte(v.asZZ32)` today, as the one library does. The `where` clause bounds the numerals that the type takes. The checker refuses statically a numeral that breaks it, as `300` here: 'The numeral 300 does not meet the where clause of the coercion to Byte.' Walk refuses it when the binding runs. ... walk computes it at the place's first run, the compiled path at compile time or when the class loads. Each run of that place reuses it (P-176)."
 - Orientation, "**An expression of numerals alone folds exactly before the checker, on both paths (P-173).**": "Except for a negated numeral ..., a program's own type takes the constant only through a coercion from its default type, since coercions do not chain (P-174). So `h: Half = 10/20` needs `coerce(q: QQ)`; a numeral coercion is not enough."
 - Orientation, "**The number types are flat siblings (P-43).**": "Declare a program's own number type below `Number` (P-160)."
-- Orientation, "An integer converts to another integer type ... (P-161)": the prelude's getters (row 349).
+- Orientation, "An integer converts to another integer type ... (P-161)": the prelude's getters (R-349).
 - `compiler.md`, "What the code generator does": the coercion runs "in the component class's static initializer".
 - `tests-writing.md`, "Where a test goes, and how it passes": a failure while the top-level variables are initialised counts as a refusal at load.

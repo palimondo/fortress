@@ -1,6 +1,6 @@
-# Rung G of climb batch 12: the identity-less reductions' devices typed at the element type (row 628)
+# Rung G of climb batch 12: the identity-less reductions' devices typed at the element type (R-628)
 
-- problem: the 13 sites of row 628 in batch 11's landed per-site list, `explorations/compile-ladder/gate/distance-sites.tsv:2-9` (8 abstract-method), `:23-26` (4 at the generator bindings) and `:118` (1 at `MonoidReduction`'s `lift`)
+- problem: the 13 sites of R-628 in batch 11's landed per-site list, `explorations/compile-ladder/gate/distance-sites.tsv:2-9` (8 abstract-method), `:23-26` (4 at the generator bindings) and `:118` (1 at `MonoidReduction`'s `lift`)
 - spec: `Specification/basic/expressions/if.tex:49-52` (a generator binding's condition expression is a `Condition[\E\]`, which `AnyMaybe` is not); the reductions themselves, `Specification/basic/expressions/reductions.tex:76-79`, describe no lifting (`grep -rn 'AnyMaybe\|simpleJoin' Specification/` finds no sentence)
 - precedent: `Library/FortressLibrary.fsi:1869` and `:1908` (`lift(r:R)`), `Library/FortressLibrary.fsi:1979` and `:1987` (`simpleJoin(a:T, b:T): T`), `Library/Set.fss:134-136` (`Intersection`'s lifted type `Maybe[\Set[\E\]\]`), `Library/FortressLibrary.fss:3105` (the empty case's `Nothing[\R\]`)
 - deviation: the api's own `abstract simpleJoin(a:Any, b:Any): Any` is retyped too (`Library/FortressLibrary.fsi:1907`); every precedent line is already on the side the rung moves towards
@@ -16,7 +16,7 @@ The base is `7fa767d48`, and the worktree was seeded from `/home/user/fortress-b
 
 ## 1. What changed and why
 
-The identity-less reductions are `BIG MIN`, `BIG MAX`, `BIG MINMAX`, the four tuple forms, `BIG //` and `Set`'s `BIG INTERSECTION`. They carried three devices typed `Any` so that walk's reductions ran while walk gave an unwritten static argument `Bottom` (row 628). Since batch 11's rung W, walk leaves an F-bounded parameter open (FACTS, "Under `walk`, a type parameter whose bound mentions itself and that nothing at a call fixes is left open, ..."), so the devices can take the element type. The edit is all in `Library/`:
+The identity-less reductions are `BIG MIN`, `BIG MAX`, `BIG MINMAX`, the four tuple forms, `BIG //` and `Set`'s `BIG INTERSECTION`. They carried three devices typed `Any` so that walk's reductions ran while walk gave an unwritten static argument `Bottom` (R-628). Since batch 11's rung W, walk leaves an F-bounded parameter open (FACTS, "Under `walk`, a type parameter whose bound mentions itself and that nothing at a call fixes is left open, ..."), so the devices can take the element type. The edit is all in `Library/`:
 
 - `trait AssociativeReduction[\R\] extends ActualReduction[\R,Maybe[\R\]\]` with `join(a: Maybe[\R\], b: Maybe[\R\]): Maybe[\R\]`, `simpleJoin(a:R, b:R): R`, `lift(r:R): Maybe[\R\] = Just[\R\](r)` and `unlift(r:Maybe[\R\]): R` (`Library/FortressLibrary.fss:3104-3124`; api `Library/FortressLibrary.fsi:1904-1910`).
 - `LiftedCommutativeMonoidReduction[\R\] ... extends ActualReduction[\R,Maybe[\R\]\]`, with its `empty`, `join`, `lift` and `unlift` at `Maybe[\R\]` and `Just[\R\]` (`Library/FortressLibrary.fss:3129-3149`).
@@ -32,14 +32,14 @@ The identity-less reductions are `BIG MIN`, `BIG MAX`, `BIG MINMAX`, the four tu
   - `BIG //`: `Comprehension[\Any,String,String,Maybe[\String\]\]`;
   - `Set`'s `BIG INTERSECTION`: `Maybe[\Set[\R\]\]` (`Library/Set.fsi:65`, `Library/Set.fss:128-132`).
 - What names the lifted type follows it:
-  - the fusion pairs `MaxSumReductionPair` and `MinSumReductionPair` extend `ReductionPair[\T,Maybe[\T\]\]`, and `SumReduction`'s two `distribute` declare `PossibleReductionPair[\Maybe[\T\]\]` (`Library/FortressLibrary.fss:3248`, `:3254`, `:3263`, `:3265`); row 433's bounds are untouched;
+  - the fusion pairs `MaxSumReductionPair` and `MinSumReductionPair` extend `ReductionPair[\T,Maybe[\T\]\]`, and `SumReduction`'s two `distribute` declare `PossibleReductionPair[\Maybe[\T\]\]` (`Library/FortressLibrary.fss:3248`, `:3254`, `:3263`, `:3265`); R-433's bounds are untouched;
   - `Generator22D` calls `generateAT[\Maybe[\SomeMSS2DTuple[\R\]\]\]` (`Library/Generator22D.fss:207`).
 - The trait `AnyMaybe` stays: `Maybe` extends it and `HasRank` excludes it (`Library/FortressLibrary.fsi:947-964`, `:1195`). `Library/QuickCheck.fss:758` names the trait in a `typecase` and needs no change.
 
 Probe P2 measured why each completing edit is needed, on shadows, and the last point was measured again here:
 - With the types alone, walk's `Just(r)` builds `Just` at the run-time class of `r`, and walk's generics are invariant. So `BIG MIN`, `BIG MAX` and `BIG //` stop ('join param 1 (a:Maybe[\OPEN\]) got arg Just[\Int\]', P2).
 - With `ActualReduction`'s abstract `lift(r: Any)`, walk picks that abstract declaration over a typed `lift` (P2, `simpleSum.fss`).
-- `MinReduction`'s `simpleJoin(a, b)` has untyped parameters. Under walk these do not implement an abstract `simpleJoin(a:R, b:R)` (row 405's mechanism). Batch 10's rung G measured that stop (`explorations/compile-ladder/rung-generator-slips/REPORT.md` section 8).
+- `MinReduction`'s `simpleJoin(a, b)` has untyped parameters. Under walk these do not implement an abstract `simpleJoin(a:R, b:R)` (R-405's mechanism). Batch 10's rung G measured that stop (`explorations/compile-ladder/rung-generator-slips/REPORT.md` section 8).
 - A program's own reduction that declares `simpleJoin` at `Any` stops for the same reason. `RangePrototype.fss`, with `:336-337` respelled and `:213` left at `Any`, stops at 'MethodClosure simpleJoin(a:R,b:R):R Library/FortressLibrary.fss:3116:5-27 has neither body nor def' (my probe: `harness-one.sh` on a copy with `:213` restored, 2026-10-09T11:02:02Z).
 
 ## 2. The tests
@@ -96,8 +96,8 @@ That is 529 tests against batch 11's 526 (`explorations/compile-ladder/climb-bat
   - `BIG LEXICO[i <- 1#2] (i CMP 1)` is `GreaterThan`;
   - `Map`'s `BIG UNION` of `{[\ZZ32,ZZ32\] i |-> 10 i}` has 3 entries and `20` at `2`.
 
-  It also asserts row 628's `BIG MIN <|[\ZZ32\] 4, 2, 7 |>` is `2`. The ten operators P2 found stopping on the base stay out of it.
-- `ProjectFortress/tests/UnwrittenBigMinMaxWalk.fss` was promoted from `XXXUnwrittenBigMinMaxWalk.fss` (row 473's open half) by `git mv` in `17dfc355b`, before the edit. Its assertions are unchanged: `(0, 3)` over `0#4`.
+  It also asserts R-628's `BIG MIN <|[\ZZ32\] 4, 2, 7 |>` is `2`. The ten operators P2 found stopping on the base stay out of it.
+- `ProjectFortress/tests/UnwrittenBigMinMaxWalk.fss` was promoted from `XXXUnwrittenBigMinMaxWalk.fss` (R-473's open half) by `git mv` in `17dfc355b`, before the edit. Its assertions are unchanged: `(0, 3)` over `0#4`.
 - `ProjectFortress/tests/UnwrittenTupleMinMaxWalk.fss` is new. It fails on the base and passes on the edit: the four tuple forms, unwritten, over `(i MOD 2, i)` for `i` in `0#4`, answer `(0, 0)`, `(0, 2)`, `(1, 1)` and `(1, 3)`.
 - `ProjectFortress/tests/XXXUnwrittenSetBigOperatorsWalk.fss` is a new expected failure (section 8, 662). It was shown through the harness both ways:
 
@@ -113,13 +113,13 @@ That is 529 tests against batch 11's 526 (`explorations/compile-ladder/climb-bat
 - These tests kept their verdicts, in the 15-file run and in the suite:
   - `BigMinMax.fss`;
   - batch 11's rung W's `UnwrittenReductionWalk.fss` and `InferUnfixedFBoundedWalk.fss`;
-  - `XXXUnwrittenEmptyFloatSumWalk.fss` (row 645), 'OK Saw expected exception';
+  - `XXXUnwrittenEmptyFloatSumWalk.fss` (R-645), 'OK Saw expected exception';
   - `simpleSum.fss`, `setSum.fss`, `SetTest.fss`, `ListTest.fss` and `MapTest.fss`;
   - `GeneratorDeclarations.fss`, with its line 14 respelled. Its fused arm's three values (`fusedMax` 6, 4, 5) and the lifted sum's `Just(0)` and `Just(5)` are unchanged.
 
 ## 3. The count and the distance
 
-The count ran on the edit (`explorations/coordinator/tools/checker-count/run.sh tmp/rung-reduction-types/checker-count-postedit.txt tmp/rung-reduction-types/cc-post`). Its `diff` against `explorations/compile-ladder/climb-batch-11/gate/checker-count.txt` prints nothing: `#total 1` (`isLeftZero`, row 582), unchanged.
+The count ran on the edit (`explorations/coordinator/tools/checker-count/run.sh tmp/rung-reduction-types/checker-count-postedit.txt tmp/rung-reduction-types/cc-post`). Its `diff` against `explorations/compile-ladder/climb-batch-11/gate/checker-count.txt` prints nothing: `#total 1` (`isLeftZero`, R-582), unchanged.
 
 The distance, on the edit:
 
@@ -129,15 +129,15 @@ The distance, on the edit:
         kind typecheck              156 -> 151    (-5)
         unit component FortressLibrary    194 -> 181    (-13)
 
-Its class lines (`D1 -8`, `MB -4`, `OT -35`, `V1 +17`, `G1 +18`, `S1 +1`, `I1 -1`, `R4 -1`) are not read. The distance tools' classifier changed between the landed gate's commit `f9d3ec826` and the base: `git diff --name-only f9d3ec826 7fa767d48` lists `explorations/coordinator/tools/distance/classify.py`, `table.py` and `run.sh`. The class is not the row (row 577), so the sites are read by kind, unit and location: `tmp/rung-reduction-types/dist-post/errors.tsv` against `explorations/compile-ladder/gate/distance-sites.tsv`.
+Its class lines (`D1 -8`, `MB -4`, `OT -35`, `V1 +17`, `G1 +18`, `S1 +1`, `I1 -1`, `R4 -1`) are not read. The distance tools' classifier changed between the landed gate's commit `f9d3ec826` and the base: `git diff --name-only f9d3ec826 7fa767d48` lists `explorations/coordinator/tools/distance/classify.py`, `table.py` and `run.sh`. The class is not the row (R-577), so the sites are read by kind, unit and location: `tmp/rung-reduction-types/dist-post/errors.tsv` against `explorations/compile-ladder/gate/distance-sites.tsv`.
 
-- Gone, 13, all row 628's:
+- Gone, 13, all R-628's:
   - abstract-method at `FortressLibrary.fss:3289`, `:3298`, `:3307`, `:3338`, `:3358`, `:3378`, `:3398` and `:3496`;
   - typecheck at `:3107`, `:3119`, `:3133`, `:3144` and `:3162`.
 - Come: none.
 - Same site, message changed, 5:
-  - row 433's two `distribute` return-type sites (`FortressLibrary.fss:3075,3263` and `:3075,3265`) now read `PossibleReductionPair[\Maybe[\T\]\]` where they read `PossibleReductionPair[\AnyMaybe\]`; the site and its kind are unchanged;
-  - row 425's two `BIG MIN` sites (`:4194`, `:4200`, `String`'s `upto` and `beyond`) now print `BigReduction[\T,Maybe[\T\]\]`;
+  - R-433's two `distribute` return-type sites (`FortressLibrary.fss:3075,3263` and `:3075,3265`) now read `PossibleReductionPair[\Maybe[\T\]\]` where they read `PossibleReductionPair[\AnyMaybe\]`; the site and its kind are unchanged;
+  - R-425's two `BIG MIN` sites (`:4194`, `:4200`, `String`'s `upto` and `beyond`) now print `BigReduction[\T,Maybe[\T\]\]`;
   - the export site `FortressLibrary.fss:12` lists 44 unmatched declarations where it listed 45. `AssociativeReduction`'s `lift` now matches the api, and `ActualReduction` no longer names an abstract `lift` that the api does not declare (it stays listed for its other members).
 
 No table is committed: the gate's tables on the merged tree are the record.
@@ -147,15 +147,15 @@ No table is committed: the gate's tables on the merged tree are the record.
 The fix belongs in the library's reductions section and in its `Set` sibling, with no walk or checker edit. `explorations/coordinator/map/spec-to-implementation.md`, row "reductions and big operators", says the reductions are desugared to `__bigOperator` and `__generate` calls with the reduction objects of `Library/FortressLibrary.fsi`. The ways the language and the library offer:
 
 1. Type the devices at the element type, as the api and `Set`'s `Intersection` already write them. The api has `lift(r:R)` at `.fsi:1869`, `:1908` and `:1920`, and `simpleJoin(a:T, b:T): T` at `.fsi:1979` and `:1987`. `Intersection` has `Maybe[\Set[\E\]\]` (`Library/Set.fss:136`). Taken.
-2. Write the same types without the three completing edits (row 628's words alone). Not taken: under walk it stops `BIG MIN`, `BIG MAX` and `BIG //`, and 13 of the interpreter suite's 526 tests (P2).
-3. Keep `AnyMaybe` and the `Any` devices, and leave the 13 sites (the base). Not taken: the record's answer is the typing (row 628; the P1 judgement, section 5, "a later library rung").
+2. Write the same types without the three completing edits (R-628's words alone). Not taken: under walk it stops `BIG MIN`, `BIG MAX` and `BIG //`, and 13 of the interpreter suite's 526 tests (P2).
+3. Keep `AnyMaybe` and the `Any` devices, and leave the 13 sites (the base). Not taken: the record's answer is the typing (R-628; the P1 judgement, section 5, "a later library rung").
 4. Use `where` clauses or a non-generic `Nothing` (POSITIONS, "`Maybe`'s empty case"). Not taken: neither is built on either path.
 
 The library's own spelling of a `Maybe` value is `Just[\T\](x)` and `Nothing[\T\]`. After the edit, `Library/FortressLibrary.fss` writes `Just[\` at 31 places. It builds a bare `Just(...)` at one place only, `just(t:Any):AnyMaybe = Just(t)` (`:1483`), whose type is `AnyMaybe` on purpose. At the base, the five lifted bodies were the other bare ones.
 
 Two declarations with `Any` devices of the same kind are left in the reductions section:
 - `ActualReduction`'s `distribute(r: Any)`, which its comment calls "a hack to avoid the error of overloaded methods" (`:3074-3076`);
-- `MIMapReduceReduction` with `embiggen` (`:3542-3557`, row 631).
+- `MIMapReduceReduction` with `embiggen` (`:3542-3557`, R-631).
 
 The `Any` of `BIG ||`, `BIG |||` and `BIG //` is their documented input type, not a device.
 
@@ -182,7 +182,7 @@ Each program ran on the base build's code (`explorations/coordinator/tools/old-f
 | `List`'s and `PureList`'s `BIG CONCAT[i <- 0#3] <\|[\ZZ32\] i \|>` | 'join param 1 (a:List[\BOTTOM\]) got arg ArrayList[\ZZ32\]' (`PureList[\ZZ32\]`) | 'lift param 1 (r:List[\BOTTOM\]) got arg ...' |
 | `PrefixSet`'s `BIG UNION` | 'join param 1 (a:PrefixSet[\OPEN,BOTTOM\]) got arg fastPrefixSet[...]' | 'lift param 1 (r:PrefixSet[\OPEN,BOTTOM\]) ...' |
 | written forms: `BIG MINMAX[\ZZ32\]`, `BIG MIN_MIN[\ZZ32,ZZ32\]`, `BIG MAX_MAX[\ZZ32,ZZ32\]`, `BIG MIN[\ZZ32\]`, `BIG MAX[\ZZ32\]`, `BIG //`, `Set`'s `BIG INTERSECTION[\ZZ32\]` and `BIG UNION[\ZZ32\]` | `(0,3)`, `(0,0)`, `(1,3)`, `0`, `3`, `0` and `1` on two lines, `{1}`, `{0,1,2}` | the same |
-| `ProjectFortress/demos/HeapShakedown.fss` | 148 progress dots, then 'Type of expression, Ratio, not a subtype of RR64' at `:128` (row 449) | before `:99` was respelled: 48 dots, then 'generate param 1 (r:Reduction[\AnyMaybe\]) got arg TestReduction' at `:99`; respelled: 148 dots, then row 449's stop at `:128`, as on the base |
+| `ProjectFortress/demos/HeapShakedown.fss` | 148 progress dots, then 'Type of expression, Ratio, not a subtype of RR64' at `:128` (R-449) | before `:99` was respelled: 48 dots, then 'generate param 1 (r:Reduction[\AnyMaybe\]) got arg TestReduction' at `:99`; respelled: 148 dots, then R-449's stop at `:128`, as on the base |
 
 Every operator that stops on the edit stopped on the base too. Of P2's ten that stopped, the four tuple forms now answer. The seven that still stop now stop at the typed `lift` in `__bigOperator` (`Library/FortressLibrary.fss:1304`), not at `join` or at the abstract `simpleJoin`. `Set`'s two are recorded as 662 (section 8). The five with a `BOTTOM` parameter are D2's case (PLAN, "Climb batch 9, listed for his review", D2's entry), already on record.
 
@@ -204,10 +204,10 @@ The new files stop at `disambiguate` too ('Operator BIG MIN_MIN is not defined.'
 
 ## 8. Defects and their homes
 
-- Row 628, the 13 sites: home 1, repaired. The distance stage (13 sites gone, none come) and the guard `UnwrittenBigOperatorsWalk.fss` record it.
-- Row 473's open half, `BIG MINMAX` unwritten stopping at the abstract `simpleJoin(a:Any, b:Any)`: home 1, repaired. `UnwrittenBigMinMaxWalk.fss`, promoted, records it.
+- R-628, the 13 sites: home 1, repaired. The distance stage (13 sites gone, none come) and the guard `UnwrittenBigOperatorsWalk.fss` record it.
+- R-473's open half, `BIG MINMAX` unwritten stopping at the abstract `simpleJoin(a:Any, b:Any)`: home 1, repaired. `UnwrittenBigMinMaxWalk.fss`, promoted, records it.
 - The four tuple forms unwritten stopping on the base, by the same mechanism, measured by P2 and again here, and in no row: home 1, repaired. `UnwrittenTupleMinMaxWalk.fss` records it.
-- `Set`'s `BIG UNION` and `BIG INTERSECTION` unwritten stop under walk before and after, at `Set[\OPEN\]`, which admits no `NodeSet[\ZZ32\]`: home 2. The specification gives the value (`reductions.tex:76-79`), and a gated test can pass while the defect shows. It is recorded by `XXXUnwrittenSetBigOperatorsWalk.fss` and the new row 662 (`record.md`).
+- `Set`'s `BIG UNION` and `BIG INTERSECTION` unwritten stop under walk before and after, at `Set[\OPEN\]`, which admits no `NodeSet[\ZZ32\]`: home 2. The specification gives the value (`reductions.tex:76-79`), and a gated test can pass while the defect shows. It is recorded by `XXXUnwrittenSetBigOperatorsWalk.fss` and the new R-662 (`record.md`).
 - The plain-bounded monoid operators unwritten (`BIG SQCAP`, `BIG SQCUP`, `List`'s and `PureList`'s `BIG CONCAT`, `PrefixSet`'s `BIG UNION`) stop at a `BOTTOM` parameter before and after: D2's case, already on record (PLAN, "Climb batch 9, listed for his review", D2's entry). They get no new home; the stop moved from `join` to `lift`.
 - A program's own reduction that declares `simpleJoin` at `Any`, or names `AnyMaybe` as an identity-less reduction's lifted type, stops under walk after the edit. This is not a defect but the change's consequence, recorded as the revival change in `record.md`. The four test lines and the demo line are respelled (section 9).
 
@@ -218,14 +218,14 @@ The new files stop at `disambiguate` too ('Operator BIG MIN_MIN is not defined.'
   - The four tuple forms over `(i MOD 2, i)`: the same stop, then `(0, 0)`, `(0, 2)`, `(1, 1)` and `(1, 3)` (`UnwrittenTupleMinMaxWalk.fss:7-19`).
   - The seven operators that stop before and after print another stop message (section 6).
   - No value of a program that runs on the base changed: the guard test and the suite's 526 earlier tests keep their verdicts.
-- **Row 473's expected failure moving.** `XXXUnwrittenBigMinMaxWalk.fss` turned red on the edit and is promoted to `ProjectFortress/tests/UnwrittenBigMinMaxWalk.fss` (`17dfc355b`), after it was seen failing on the base (section 2). Row 433's two `distribute` sites did not move: they keep their site and kind, and their message now names `PossibleReductionPair[\Maybe[\T\]\]` (`Library/FortressLibrary.fss:3263`, `:3265`; section 3).
+- **R-473's expected failure moving.** `XXXUnwrittenBigMinMaxWalk.fss` turned red on the edit and is promoted to `ProjectFortress/tests/UnwrittenBigMinMaxWalk.fss` (`17dfc355b`), after it was seen failing on the base (section 2). R-433's two `distribute` sites did not move: they keep their site and kind, and their message now names `PossibleReductionPair[\Maybe[\T\]\]` (`Library/FortressLibrary.fss:3263`, `:3265`; section 3).
 - **A team test line changed.** Each keeps the value it checks:
   - `ProjectFortress/tests/HeapTest.fss:80` (the team's: Jan-Willem Maessen, `a9556395f`, 2008; `git blame` stops at the conversion's cut `^5a68404fd`): `(mn,sz,mx) = h.generate[\AnyMaybe\](TestReduction, sing).getDefault(0,0,0)` becomes `(mn,sz,mx) = h.generate[\Maybe[\(ZZ32,ZZ32,ZZ32)\]\](TestReduction, sing).getDefault(0,0,0)`.
   - `ProjectFortress/tests/RangePrototype.fss:213` (the team's: Jan-Willem Maessen, `ec62365b1`, 2008): `simpleJoin(l:Any,r:Any):Any = do` becomes `simpleJoin(l:(ZZ32,ZZ32,ZZ32),r:(ZZ32,ZZ32,ZZ32)):(ZZ32,ZZ32,ZZ32) = do`.
   - `ProjectFortress/tests/RangePrototype.fss:336-337` (the team's `generate[\AnyMaybe\]`, Jan-Willem Maessen, `ec62365b1`, 2008; the revival respelled its `strideUnit` call in `3be1fecd7`): `g = f.generate[\AnyMaybe\](StrideReduction(f),strideUnit(f))` and `gg = seq(f).generate[\AnyMaybe\](...)` become `generate[\Maybe[\(ZZ32,ZZ32,ZZ32)\]\](...)`.
   - `ProjectFortress/demos/HeapShakedown.fss:99` (the team's demo; the line Jan-Willem Maessen's, `28cb348b8`, 2008) is respelled like `HeapTest.fss:80`, as batch 6's rung O respelled the demo after its test twin (`explorations/coordinator/CLIMB-BATCH-6.md:193`). Without it the demo stops at `:99`, where it stopped at `:128` (section 6).
   - `ProjectFortress/tests/GeneratorDeclarations.fss:14` is the revival's (`a9b9933e6`), not the team's, but a test line the typing reaches: `__bigOperator2[\ZZ32,ZZ32,ZZ32,AnyMaybe,...` becomes `__bigOperator2[\ZZ32,ZZ32,ZZ32,Maybe[\ZZ32\],...`.
-- **An api declaration changed beyond the lifted type.** `AssociativeReduction`'s `abstract simpleJoin(a:Any, b:Any): Any` becomes `abstract simpleJoin(a:R, b:R): R` (`Library/FortressLibrary.fsi:1907`). The rung's section names it as row 628's first device (api `.fsi:1907`). Every other api line changed is the lifted type (`.fsi:1904`, `:1906`, `:1908`, `:1909`, `:1982`, `:1990`, `:1999`, `:2014`, `:2018`, `:2022`, `:2026`, `:2114`; `Library/Set.fsi:65`). It is listed because the point's words, "beyond the lifted type", cover it.
+- **An api declaration changed beyond the lifted type.** `AssociativeReduction`'s `abstract simpleJoin(a:Any, b:Any): Any` becomes `abstract simpleJoin(a:R, b:R): R` (`Library/FortressLibrary.fsi:1907`). The rung's section names it as R-628's first device (api `.fsi:1907`). Every other api line changed is the lifted type (`.fsi:1904`, `:1906`, `:1908`, `:1909`, `:1982`, `:1990`, `:1999`, `:2014`, `:2018`, `:2022`, `:2026`, `:2114`; `Library/Set.fsi:65`). It is listed because the point's words, "beyond the lifted type", cover it.
 - **A big operator whose unwritten clause form stops under walk after the typing.** None stops newly: each that stops on the edit stopped on the base. They are listed with the bound and the stop because the point's words cover them:
   - `Set`'s `BIG UNION` and `BIG INTERSECTION` (`R extends StandardTotalOrder[\R\]`): 'lift param 1 (r:Set[\OPEN\]) got arg NodeSet[\ZZ32\]', `Library/FortressLibrary.fss:1304`;
   - `BIG SQCAP` and `BIG SQCUP` (`T`, unbounded): 'lift param 1 (r:UniqueItem[\BOTTOM\]) got arg Just[\ZZ32\]';
@@ -235,16 +235,16 @@ The new files stop at `disambiguate` too ('Operator BIG MIN_MIN is not defined.'
 
 ## 10. Sentences made false
 
-Three sentences of the specification say that `BIG MINMAX` unwritten stops under walk (row 473). This rung's section has no specification edit, so the gather corrects them:
+Three sentences of the specification say that `BIG MINMAX` unwritten stops under walk (R-473). This rung's section has no specification edit, so the gather corrects them:
 
-- `Specification/basic/inference.tex:305-311`, the `revival-inference` box: "... but an empty such reduction takes the identity of \EXP{\mathbb{Z}32} whatever the type of the expression (row~645 of the revival's gap ledger), and \EXP{\OPR{BIG}\:\OPR{MINMAX}}, whose reduction joins pairs of elements, stops (row~473)."
-- `Specification/appendices/changes.tex:1065-1071`, the Effect of `revival-reductions`: "... an empty one gives the identity of \EXP{\mathbb{Z}32} whatever the type of the expression (row~645 of the revival's gap ledger), and \EXP{\OPR{BIG}\:\OPR{MINMAX}} still stops (row~473)."
-- `Specification/appendices/changes.tex:1916-1923`, the Effect of `revival-inference`: "... (row~645), and \EXP{\OPR{BIG}\:\OPR{MINMAX}}, whose reduction joins pairs of elements, still stops (row~473)."
+- `Specification/basic/inference.tex:305-311`, the `revival-inference` box: "... but an empty such reduction takes the identity of \EXP{\mathbb{Z}32} whatever the type of the expression (R-645 of the revival's gap ledger), and \EXP{\OPR{BIG}\:\OPR{MINMAX}}, whose reduction joins pairs of elements, stops (R-473)."
+- `Specification/appendices/changes.tex:1065-1071`, the Effect of `revival-reductions`: "... an empty one gives the identity of \EXP{\mathbb{Z}32} whatever the type of the expression (R-645 of the revival's gap ledger), and \EXP{\OPR{BIG}\:\OPR{MINMAX}} still stops (R-473)."
+- `Specification/appendices/changes.tex:1916-1923`, the Effect of `revival-inference`: "... (R-645), and \EXP{\OPR{BIG}\:\OPR{MINMAX}}, whose reduction joins pairs of elements, still stops (R-473)."
 
 In the skill and the record, for the gather:
-- `.claude/skills/fortress-repo/references/library.md:25`: "and `BIG MINMAX` stops (ledger row 473)".
-- `.claude/skills/fortress-repo/references/revival-changes.md:90`: "`BIG MINMAX` still stops (ledger row 473)".
-- FACTS, "Under `walk`, a type parameter whose bound mentions itself and that nothing at a call fixes is left open, ...". Its residues list `XXXUnwrittenBigMinMaxWalk.fss`, and it cites row 473 as the witness of "`(Int, Int)` is not below `(OPEN, OPEN)` at dispatch". By reading, the witness no longer shows it: the abstract `simpleJoin` now has the implementer's own signature, so dispatch has no second declaration to choose. The sentence itself is not measured here.
+- `.claude/skills/fortress-repo/references/library.md:25`: "and `BIG MINMAX` stops (ledger R-473)".
+- `.claude/skills/fortress-repo/references/revival-changes.md:90`: "`BIG MINMAX` still stops (ledger R-473)".
+- FACTS, "Under `walk`, a type parameter whose bound mentions itself and that nothing at a call fixes is left open, ...". Its residues list `XXXUnwrittenBigMinMaxWalk.fss`, and it cites R-473 as the witness of "`(Int, Int)` is not below `(OPEN, OPEN)` at dispatch". By reading, the witness no longer shows it: the abstract `simpleJoin` now has the implementer's own signature, so dispatch has no second declaration to choose. The sentence itself is not measured here.
 
 Outside the rung's files, these break by the change and are not edited:
 - `explorations/astra/worker/notation/NotationGenericBigSum.fss:9-20`, an exploration's program, declares `simpleJoin(x:Any,y:Any):Any` and `Comprehension[\T,T,T,AnyMaybe\]`. It stops under walk before and after the change, at load, on the same refusal: its `SUM` overloads the library's ("Overloading of BIG +[\T extends AdditiveGroup[\T\]\]():BigReduction[\T,T\] ... and BIG +[\T extends AdditiveGroup[\T\]\]():Comprehension...", `Library/FortressLibrary.fss:3269`), so the change does not reach it (the skeptic's run, `SKEPTIC.md`).
@@ -264,7 +264,7 @@ Outside the rung's files, these break by the change and are not edited:
    - Evidence: the rung's section ("it follows the lifted type's spelling where that type changes"); `GeneratorDeclarations.fss`'s fused-arm values are unchanged; the two sites stay (section 3).
 4. **`Generator22D.fss:207` at `Maybe[\SomeMSS2DTuple[\R\]\]`**, the lifted type of `MSS2DReductionAbove[\R\]`.
    - Not taken: `AnyMaybe`, which walk's invariance refuses, as it refused `HeapTest.fss:80`.
-   - Evidence: no test reaches the line, since `rects` cannot run under walk (row 468).
+   - Evidence: no test reaches the line, since `rects` cannot run under walk (R-468).
 5. **The respelled lines keep their values, in the library's spelling** (the skill's tests-writing.md, "Names, comments, citations").
    - Not taken: leaving them failing, or making them expected failures.
    - For `RangePrototype.fss:213`, the one declaration is retyped, since its body destructures triples. Not taken: `HeapTest.fss`'s shape, a second typed `simpleJoin` beside the `Any` one.
@@ -272,8 +272,8 @@ Outside the rung's files, these break by the change and are not edited:
 6. **`HeapShakedown.fss:99` respelled**, though the section names no demo.
    - Not taken: leaving the demo to stop at `:99`, earlier than its stop on the base.
    - Evidence: section 6; the precedent `explorations/coordinator/CLIMB-BATCH-6.md:193`.
-7. **The tests.** P2's program is the guard `UnwrittenBigOperatorsWalk.fss`, with `import List.{...}` for row 628's list form. The tuple forms are a separate new test.
-   - Not taken: adding them to the promoted `UnwrittenBigMinMaxWalk.fss`, which keeps row 473's reproducer as it was.
+7. **The tests.** P2's program is the guard `UnwrittenBigOperatorsWalk.fss`, with `import List.{...}` for R-628's list form. The tuple forms are a separate new test.
+   - Not taken: adding them to the promoted `UnwrittenBigMinMaxWalk.fss`, which keeps R-473's reproducer as it was.
 8. **`Set`'s unwritten operators: home 2**, an expected failure and a new row.
    - Not taken: home 3 (a row only).
    - Not taken: folding them into D2's case, whose parameters are plain-bounded at `BOTTOM`, where `Set`'s `R` is F-bounded and open.

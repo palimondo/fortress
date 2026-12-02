@@ -22,7 +22,7 @@
 
 Each has one reason. Section 1 of the record is the manifest's source. I did not edit it. Where a change of a rung's section needs the same change there, I say so.
 
-1. **Rung V, row 822's form (section 2, and section 4, V, step 1).** The record said that a `typecase` inside a generic function "whose arms name its type parameters" stops. Reason: my first reproducer of that description compiles and runs.
+1. **Rung V, R-822's form (section 2, and section 4, V, step 1).** The record said that a `typecase` inside a generic function "whose arms name its type parameters" stops. Reason: my first reproducer of that description compiles and runs.
    - `pick[\T, E extends T, F extends T\](a: Bx[\E\], b: Bx[\F\])` with arms `(a': Bx[\T\], b': Bx[\T\]) => "both T"`: compiles, prints `both T`, as walk.
    - The same with the arm `=> a'.same(b')`, which reads the bound value: the compile stops, 'E is not in the kind env [][]', at the function's first parameter (`:11:40`). Walk prints `same`.
    - The same function without a `typecase`, calling `a.joinR[\F\](b)`: compiles and runs.
@@ -36,7 +36,7 @@ Each has one reason. Section 1 of the record is the manifest's source. I did not
 8. **Rung D, "Specification".** The record named no rule of the team's that refuses the program, and rung D refuses programs that load today. The rule is `Specification/basic/declarations.tex:571-572`: "it is a static error for a reference to a name to occur where it is not in scope in the appropriate namespace".
 9. **Rung N, "Files":** `methodCall` (`:624`) is the member at `:611`; `:624` is the line inside it that the probe edits. The probe's patch also adds a field and a helper at `:231-233` and a line in the private constructor (`:367`), which the list did not name.
 10. **"The rule the rungs keep", run 2:** "N's lowest edited line is `methodCall` (`:624`)". By the probe's patch it is `:233`. The order N, R is unchanged.
-11. **Rung N, step 6, row 566.** Finding B3: two hash modes that pass do not settle the cause. The step now asks for the same two runs on the base's code and for the name that the failing cast holds.
+11. **Rung N, step 6, R-566.** Finding B3: two hash modes that pass do not settle the cause. The step now asks for the same two runs on the base's code and for the name that the failing cast holds.
 12. **"For the record-landing workflow", after run 2:** P-33 added before "P-178 and P-37 stay true". Reason: finding C1.
 
 The record's header has one new history line that names this review.
@@ -44,8 +44,8 @@ The record's header has one new history line that names this review.
 ## B. Points for the coordinator before the launch
 
 1. **Rung N's half for the one library lands without a test that can fail (fork N4).** The rule of the work is the test first. The record's check is the measure, which "writes no class that runs" (PROBES, section 5). The names table that follows the selector, `LibraryNames`, is read only when a value is made at a run. So after run 2 nothing gated shows that `fortress.FortressLibrary$ZZ32` is found, or that its class loads over `FZZ32`. The record's other way, the prelude's seven first and the one library's in a later rung, costs a second pass over the same files. Decide which; either can be undone. If N4 stays, say in N's brief that this half is unverified at the run, and give the batch after's first rung its test.
-2. **Run 2's sections name V's landed code.** Row 812 (V, run 1) and row 1061 (R, run 2) stop in one call: `analyzer.lteq(tt2, tt)` in `STypesUtil.removeIdenticallyCoveredMethods` (`STypesUtil.scala:1587`), reached from `CodeGen`'s constructor (`CodeGen.java:488`). V may not edit `STypesUtil.scala`, so its repair is in how the constructor makes the analyzer. R's root is in the entries that reach the same call. They are in two runs, so the gather has no conflict. When R's section is read again on run 1's tree, name V's change at that site in it.
-3. **Row 566.** The record gives N two hash modes. That is two orders, not a cause. The row's message names an instance stamped `fortress|CompilerBuiltin%ZZ32`. That is the two-names fault that fork N3 removes. So form 2 may repair the row, and the order may have nothing to do with it. Change 11 gives N the base's runs and the trace.
+2. **Run 2's sections name V's landed code.** R-812 (V, run 1) and R-1061 (R, run 2) stop in one call: `analyzer.lteq(tt2, tt)` in `STypesUtil.removeIdenticallyCoveredMethods` (`STypesUtil.scala:1587`), reached from `CodeGen`'s constructor (`CodeGen.java:488`). V may not edit `STypesUtil.scala`, so its repair is in how the constructor makes the analyzer. R's root is in the entries that reach the same call. They are in two runs, so the gather has no conflict. When R's section is read again on run 1's tree, name V's change at that site in it.
+3. **R-566.** The record gives N two hash modes. That is two orders, not a cause. The row's message names an instance stamped `fortress|CompilerBuiltin%ZZ32`. That is the two-names fault that fork N3 removes. So form 2 may repair the row, and the order may have nothing to do with it. Change 11 gives N the base's runs and the trace.
 4. **The estimate of run 2.** Run 2 of climb batch 31 wrote 0.89 million for a rung with its skeptic, and 1.25 million in the fixed roles. Rung N is larger than any rung of that run: the prelude, seven run-time classes, the code generator, both suites, the measure. By those figures run 2 is about 3.1 to 3.4 million without a ruling. The record says 2.6, with a range to 4.0. Run 1's 4.1 million sits between the two runs' rates (3.6 million by run 1's, 5.7 by run 2's); its range of 3.6 to 5.6 nearly holds both.
 5. **microGPT under the selector.** The curator's section did not say how far the batch brings microGPT. I tried it once (last section): the checker refuses `FlatArrays` with 17 errors, F-58's. Change 5 says so. Nothing to decide; the figure is his to read before the go.
 
@@ -59,17 +59,17 @@ None would change one. One touches an entry's words.
 
 ### 1. Citations, run 1
 
-Read at `main`'s code. Right: `Shell.java:373-379`; `parser/DelimitedExpr.rats:241-248`; `Library/FortressLibrary.fss:291-294`, and the four integer objects at `:846`, `:951`, `:1063`, `:1170`; `Library/List.fss:93` and `:252`; `CodeGen.java` `:1023`, `:2524`, `:3867`, `:3941`, `:4485`, `:4822`, `:7028`, `:7630`; `MethodInstantiater.java:269`; `TypeAnalyzer.scala:1102`; `TraitTable.scala:79-84`; `FZZ32.java:14-15`; `STypesUtil.scala:1584-1588`; rows 959, 812, 822, 1051, 1050, 1052, 1005, 1028, 1029, 1060 and 1061; F-34 (17, printed 18, 742 emitted, 5 kinds); F-353; item 572; climb batch 31b's gate counts. Wrong: `CodeGen.java:624` for `methodCall` (change 9); the fixed roles' figure (change 6).
+Read at `main`'s code. Right: `Shell.java:373-379`; `parser/DelimitedExpr.rats:241-248`; `Library/FortressLibrary.fss:291-294`, and the four integer objects at `:846`, `:951`, `:1063`, `:1170`; `Library/List.fss:93` and `:252`; `CodeGen.java` `:1023`, `:2524`, `:3867`, `:3941`, `:4485`, `:4822`, `:7028`, `:7630`; `MethodInstantiater.java:269`; `TypeAnalyzer.scala:1102`; `TraitTable.scala:79-84`; `FZZ32.java:14-15`; `STypesUtil.scala:1584-1588`; R-959, R-812, R-822, R-1051, R-1050, R-1052, R-1005, R-1028, R-1029, R-1060 and R-1061; F-34 (17, printed 18, 742 emitted, 5 kinds); F-353; item 572; climb batch 31b's gate counts. Wrong: `CodeGen.java:624` for `methodCall` (change 9); the fixed roles' figure (change 6).
 
 ### 2. Reproducers, run 1
 
 One worktree, `/home/user/fortress-chk33`, seeded from the base build and removed. Each program ran once; I ran two `run` steps a second time to read a message that my first command cut.
 
 - **S.** `Half.fss` (`q: QQ = 1/2`), `fortress compile`: 'QQ is undefined.', with and without `FORTRESS_LIBRARY=one`. As the record says. With the selector's two lines built: `HelloOne` exit 0, `Half` exit 0, `Arr` 'Not in the trait table: Array1'.
-- **D.** `v: Any = 2.5`, an arm `Int`: prints `an Int` under walk and compiled. Row 959's own test loads and prints 'the undefined arm'. As the record says.
-- **V.** `ComprisesWhereFunctionalMethodChecker` compiled: 'E is not in the kind env [][]'; walk prints `PASS`. As the record says. Row 822's form: change 1.
+- **D.** `v: Any = 2.5`, an arm `Int`: prints `an Int` under walk and compiled. R-959's own test loads and prints 'the undefined arm'. As the record says.
+- **V.** `ComprisesWhereFunctionalMethodChecker` compiled: 'E is not in the kind env [][]'; walk prints `PASS`. As the record says. R-822's form: change 1.
 - **Q.** The record's `Tord` program: compiles; the run dies, 'VerifyError: Bad return type'; walk prints 5. `XXXComprisesValueAtConditionalArmRun` and `XXXComprisesValueFromClosureRun`: 'VerifyError: Bad return type'. `XXXSelfTypeParameterReceiverRun`: 'ClassCircularityError: ...$Pt'. The three links pass. As the record says.
-- **C.** Row 1060's program: compiles; the run dies, 'NoClassDefFoundError: fortress/CompilerBuiltin$v'; walk prints 4. `XXXSubscriptThenSuperscriptCompiled`: 'Result of typechecking still contains intermediate nodes'. `XXXTopLevelVarByAssignExport`: 'due to different modifiers'. `XXXLocalTupleBindingMixedTypes`: 'ClassCastException', `FZZ32` to `FZZ64`. As the record says.
+- **C.** R-1060's program: compiles; the run dies, 'NoClassDefFoundError: fortress/CompilerBuiltin$v'; walk prints 4. `XXXSubscriptThenSuperscriptCompiled`: 'Result of typechecking still contains intermediate nodes'. `XXXTopLevelVarByAssignExport`: 'due to different modifiers'. `XXXLocalTupleBindingMixedTypes`: 'ClassCastException', `FZZ32` to `FZZ64`. As the record says.
 
 No rung's test fails for another reason than its gap.
 
@@ -78,7 +78,7 @@ No rung's test fails for another reason than its gap.
 - **S** builds P-33's selector. It changes nothing without the selection.
 - **D** refuses programs that load today. The team's rule: `declarations.tex:571-572` (change 8). No library, test, demo or model line has an arm at one of the five removed names (`grep` of `Library`, `LibraryBuiltin`, the tests, the demos and microGPT's folders).
 - **V** and **Q**: the checker passes each program and walk runs it; the code generator's stop or the JVM's refusal is the defect. P-146 and P-60 give `self` its type.
-- **C**: each row cites its section. Row 1028: `variables.tex`, `var` is optional with `:=`. Row 1029's repair refuses `(e: String, f) = two()`, which compiles today and prints 7; walk refuses it, and the rung's reserved point names such a program. Row 1060 follows P-173.
+- **C**: each row cites its section. R-1028: `variables.tex`, `var` is optional with `:=`. R-1029's repair refuses `(e: String, f) = two()`, which compiles today and prints 7; walk refuses it, and the rung's reserved point names such a program. R-1060 follows P-173.
 
 ### 4. Decisions
 
@@ -105,7 +105,7 @@ Of the 21, none is consequential. In one line each: B1, B2, B3 order the work an
 ### 7. Measures and estimate
 
 - F-34's count is taken on a patched scratch tree, once; the record's gate section says so. The count of programs that compile under the selector: I measured the same on the selector alone (check 2). The planner's own figures for it were taken over form 2 (PROBES, section 6).
-- Row 566: point B3. The estimates: point B4.
+- R-566: point B3. The estimates: point B4.
 
 ### 8. The section for the curator
 

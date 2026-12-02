@@ -1,5 +1,5 @@
 <!-- Repair R2 of the repair batch of 2026-09-18, the integer-literal wrap in the code
-generator.  Ledger row 317; the verdict was established before the rung began, in
+generator.  Ledger R-317; the verdict was established before the rung began, in
 coordinator/REPAIR-BATCH.md section R2.  One line per paragraph. -->
 
 # R2: the integer literal wrap in the code generator
@@ -187,7 +187,7 @@ performed at `ZZ64` (`LibraryBuiltin/CompilerBuiltin.fss:837-842`, rung 6's repa
 `FIntLiteral.asZZ64` throws for a string-carried numeral (`FIntLiteral.java:74-77`).  `walk`
 prints three `false` lines, which `literals.tex:83-86` requires; before the repair the
 compiled run printed `true`, silently wrong.  Loud and wrong-in-shape is better than quiet
-and wrong in value, so the repair stands and ledger row 328 is opened for the comparison
+and wrong in value, so the repair stands and ledger R-328 is opened for the comparison
 site; the probes are `probes/skeptic/p37.walk.skeptic` and `p37.compiled.skeptic`, and
 `p37a`, whose numerals are inside `ZZ64`, agrees on both paths.
 
@@ -331,15 +331,15 @@ exact value and $2^{64}-1$ is inside `NN64` -- so the quiet answer is right wher
 failure was wrong.  The cost is nonetheless real and is the reason this belongs with the
 rendering row rather than beside it: the error that *named* the true value is gone, and what
 replaces it prints as `-1`, because `FNN64.toString` is signed (`runtimeValues/FNN64.java:20`).
-That is ledger row 326, and the two facts are one situation.  `walk` has no counterpart: it
+That is ledger R-326, and the two facts are one situation.  `walk` has no counterpart: it
 refuses the coercion outright (`probes/skeptic/s3.walk`, "RHS expression type Long is not
 assignable to LHS type NN64").
 
 In the other direction -- a quiet wrong value becoming a loud failure -- there are four:
 `asZZ32`, `asZZ64` and `asNN32` now raise `Not in range for ...` where they silently
-truncated, which row 325 records for annotated declarations; `asNN32` on a string-carried
+truncated, which R-325 records for annotated declarations; `asNN32` on a string-carried
 numeral now raises where it returned the `BOGUS` sentinel's low half
-(`probes/skeptic/s2`); and `p37`'s comparison, row 328.
+(`probes/skeptic/s2`); and `p37`'s comparison, R-328.
 
 ## Divergences between `walk` and the compiled run
 
@@ -350,7 +350,7 @@ numeral now raises where it returned the `BOGUS` sentinel's low half
 | `r2g`, `r2h` bit-pattern numeral at a signed type | walk refuses; compiled silently `-1` | both refuse | `literals.tex:104-108`: against the compiled run; repaired, and the four sites that relied on it repaired with it |
 | `r2b` `NN32`/`NN64` rendering | walk refuses the coercion; compiled prints `-1` for both | unchanged | not settled by this rung's reading; a ledger row is owed, see below |
 | `r2c`, `r2d`, `r2f` out-of-range coercions | walk refuses; compiled silently truncates | walk refuses; compiled raises `Not in range for ...` | the paths now agree in outcome and differ only in whether the diagnostic is static or dynamic; recorded, not repaired |
-| `p37` comparison of a numeral of bit length 64 | walk three `false` lines; compiled `true` | walk unchanged; compiled raises `Not in range for ZZ64: 18446744073709551615` | `literals.tex:83-86`: against the compiled run both before and after -- a quiet wrong answer became a loud one, and the comparison site is ledger row 328, outside this rung |
+| `p37` comparison of a numeral of bit length 64 | walk three `false` lines; compiled `true` | walk unchanged; compiled raises `Not in range for ZZ64: 18446744073709551615` | `literals.tex:83-86`: against the compiled run both before and after -- a quiet wrong answer became a loud one, and the comparison site is ledger R-328, outside this rung |
 
 `r2b` is the one divergence this rung leaves unchanged; `p37` and the `r2c`/`r2d`/`r2f`
 class it changes without closing, as the table above records.  The compiled `NN32` and

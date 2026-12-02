@@ -54,7 +54,7 @@ The inherited-code account also needs precision. `AdditiveGroup` declares `+` an
 
 ## 3. Equivalent-looking spellings can have different applicability
 
-Rung C already documents **row 388**: an inferred generic function can fail to accept a coercion even when one parameter's target type is known. Both paths have permanent expected-failure tests. This is not a new discovery here. [C1, C2]
+Rung C already documents **R-388**: an inferred generic function can fail to accept a coercion even when one parameter's target type is known. Both paths have permanent expected-failure tests. This is not a new discovery here. [C1, C2]
 
 The compiler explicitly separates static inference from the coercion-capable fixed-domain path. Inference constrains arguments by subtyping; failure does not trigger a generic-with-coercion retry. The interpreter likewise infers before calling a generic, and its fallback coercion pass skips generic overloads. Explicit static arguments can avoid this boundary; rung C already has a successful explicit-instantiation differential. [C3, C4]
 
@@ -79,7 +79,7 @@ The smallest useful check needs no matrix storage or runtime sizes. Reuse rung C
 - `acceptBox[\Wide\](b,n)`;
 - `acceptBox(b,n)`.
 
-Use explicitly typed variables `b:Box[Wide]` and `n:Narrow`, and inspect the same returned `Wide` value. The prediction is that the first two convert and the third fails inference. It extends row 388 with a container-constrained type variable; it should not become a duplicate ledger defect. The real `m.scale(i)`/`m i` pair follows once the relevant library and size prerequisites are available.
+Use explicitly typed variables `b:Box[Wide]` and `n:Narrow`, and inspect the same returned `Wide` value. The prediction is that the first two convert and the third fails inference. It extends R-388 with a container-constrained type variable; it should not become a duplicate ledger defect. The real `m.scale(i)`/`m i` pair follows once the relevant library and size prerequisites are available.
 
 This matters to evaluation of notation: delegation to one body establishes a relationship between implementations, but equivalent applicability also depends on each spelling's inference and coercion boundary.
 
@@ -98,13 +98,13 @@ These are proposals, not tests run by this review. Each isolates an obligation; 
 | Check | What it distinguishes | Where it belongs |
 |---|---|---|
 | Check a generic `T + T -> T` body under `T extends Number`, then under an appropriate algebra bound; retain concrete `RR64` and integer controls | A surviving type name versus sufficient evidence for the body; old deficiency versus changed behavior | Flattening/library-body checking |
-| The three `Box` calls above, then actual matrix method/operator calls | Declared coercion versus inferred generic applicability | Existing row 388; matrix integration after prerequisites |
+| The three `Box` calls above, then actual matrix method/operator calls | Declared coercion versus inferred generic applicability | Existing R-388; matrix integration after prerequisites |
 | Empty and nonempty `SUM` over `ZZ32` and `RR64`, `matOffset(0)`, and a dot product whose result is assigned to its declared element type | Correct identity value, result type and nonempty accumulation | Pending `SUM` replacement |
 | A tiny `PView`/transpose product, with ordinary matrix and integer-key controls; retain the landed diagonal dispatch check | Shared library bodies, scalar closure, preserved integer containers and specialised dispatch | Library integration, reusing existing diagonal evidence |
 
 For the final product check, two rows and a few columns with exactly representable values suffice. First verify component-body checking; only then treat execution as evidence for those checked declarations. Existing C4 goldens remain useful integration evidence, but cannot substitute for the missing static obligations.
 
-**Requested follow-through:** attach these obligations to the flattening and reduction briefs, and relate the container test to row 388. Keep the already approved route and batch order. No new ledger row, source repair, changed model line, or launch is authorized by this report itself.
+**Requested follow-through:** attach these obligations to the flattening and reduction briefs, and relate the container test to R-388. Keep the already approved route and batch order. No new ledger row, source repair, changed model line, or launch is authorized by this report itself.
 
 ## Evidence map
 
@@ -121,7 +121,7 @@ Source line references use baseline `c5eada1b27dcc9c925cbace6c960e48b201dd1f3`; 
 - **[A3]** [Flat tower sketch](mie-probes/keep/flat-tower-sketch.fsi), 26–48, 77–81. It explicitly labels itself an excerpt, not a compilable API; it is a proposed contract, not landed source.
 - **[A4]** [complex_ring.fss](../../explorations/complex_ring.fss), 8–15.
 - **[R1]** [FortressLibrary.fss](https://github.com/palimondo/fortress/blob/c5eada1b27dcc9c925cbace6c960e48b201dd1f3/Library/FortressLibrary.fss#L3031-L3070): `SumReduction.empty`, its `Number` result, and generic `SUM` 3053–3057.
-- **[C1]** [Landed coercion report](../compile-ladder/rung-interp-coercion/REPORT.md), §§ 1, 8–9; [ledger](../fortress-gap-ledger.md), row 388. Known limitations remain distinct from the agreed runtime/static selection divergence.
+- **[C1]** [Landed coercion report](../compile-ladder/rung-interp-coercion/REPORT.md), §§ 1, 8–9; [ledger](../fortress-gap-ledger.md), R-388. Known limitations remain distinct from the agreed runtime/static selection divergence.
 - **[C2]** Permanent witnesses: [interpreter generic coercion test](../../ProjectFortress/tests/XXXCoercionGenericFnRungC.fss), [compiled counterpart](../../ProjectFortress/compiler_tests/XXXCoercionGenericFnCompiledRungC.fss). Existing successful explicit-instantiation differential: [SkGenericInst.fss](../compile-ladder/rung-interp-coercion/probes/skeptic/SkGenericInst.fss), 18–27; [capture](../compile-ladder/rung-interp-coercion/probes/skeptic/diff-1.txt), 184–209.
 - **[C3]** Compiler [Functionals.scala](https://github.com/palimondo/fortress/blob/c5eada1b27dcc9c925cbace6c960e48b201dd1f3/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala), 160–163, 224–258, 285–291, 441–448, 645–648; [STypesUtil.scala](https://github.com/palimondo/fortress/blob/c5eada1b27dcc9c925cbace6c960e48b201dd1f3/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala), 933–946, 1017, 1038–1061.
 - **[C4]** Interpreter [OverloadedFunction.java](https://github.com/palimondo/fortress/blob/c5eada1b27dcc9c925cbace6c960e48b201dd1f3/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java), 790–792, 826, 871–889; `GenericFunctionOrConstructor.java` 51–57, `EvaluatorBase.java` 134–177, `NonPrimitive.java` 171–176 and 256–258 in the same interpreter tree.

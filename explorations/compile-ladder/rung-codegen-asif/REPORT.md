@@ -1,6 +1,6 @@
-# Rung G, rung-codegen-asif: the code generator's type assumption (row 818)
+# Rung G, rung-codegen-asif: the code generator's type assumption (R-818)
 
-- problem: the code generator has no case for `AsIfExpr` and stops in `defaultCase`, 'Can't compile AsIfExpr' (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:1675-1677` at `ed8652dc0`); it refused 7 declarations of the one library at 13 sites (row 818; `explorations/perf-probes/codegen-distance/REPORT.md:147`)
+- problem: the code generator has no case for `AsIfExpr` and stops in `defaultCase`, 'Can't compile AsIfExpr' (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:1675-1677` at `ed8652dc0`); it refused 7 declarations of the one library at 13 sites (R-818; `explorations/perf-probes/codegen-distance/REPORT.md:147`)
 - spec: `Specification/basic/expressions/type-annotation.tex:32-53`, "Type Assumption"
 - precedent: the static call of a trait's body through its `DefaultTraitMethods` class, `self` first, in `generateForwardingFor` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:781-874` at `ed8652dc0`); an overload's own body under its `?`-tagged name, `nonCollidingSingleName` (`CodeGen.java:3784-3790` at `ed8652dc0`)
 - deviation: a dispatched call with an assumption at only some dispatched arguments is refused, where the specification gives it a meaning (fork G2); an assumption at a call of another component's overloaded function, and at a functional method whose `self` is not first, are refused with messages of their own (`CodeGen.java:6568`, `:6579`); none from the precedent's spelling
@@ -60,7 +60,7 @@ Suites: none. The edit is the code generator's only, so the tracks are the gate'
 
 ## 3. Where the fix belongs, and the precedent search
 
-The feature's map row (`explorations/coordinator/map/spec-to-implementation.md:259`) gives the code generator's cell as "desugared away by `desugarer/TypeAscriptionDesugarer.java:21`"; that desugarer handles `AsExpr` only (`compiler/desugarer/TypeAscriptionDesugarer.java:16-21`), and `grep -rln AsIfExpr compiler/ scala_src/` names only `CodeGen.java`, the generated `FortressAst.scala` and the checker's `Misc.scala`. So the assumption reaches the code generator, and the fix is there. No earlier change repaired this wall; the ledger holds no other `asif` row (`ledger.py find asif`: rows 248 and 818). The emission follows the code generator's own forms: the static body through `DefaultTraitMethods` is the call that `generateForwardingFor` emits for a forwarder (one site, `CodeGen.java:867` at the base), and the resolved overload's body is the name that `nonCollidingSingleName` gives it where its name and signature are a dispatch method's (`:3784-3790`; javap of a probe's jar: `who(Named)` the dispatch method and `who?(Named)` the body, `who(Leaf)` the other body). The ways the language offers, and the one taken, are fork G1's and G2's (section 9).
+The feature's map row (`explorations/coordinator/map/spec-to-implementation.md:259`) gives the code generator's cell as "desugared away by `desugarer/TypeAscriptionDesugarer.java:21`"; that desugarer handles `AsExpr` only (`compiler/desugarer/TypeAscriptionDesugarer.java:16-21`), and `grep -rln AsIfExpr compiler/ scala_src/` names only `CodeGen.java`, the generated `FortressAst.scala` and the checker's `Misc.scala`. So the assumption reaches the code generator, and the fix is there. No earlier change repaired this wall; the ledger holds no other `asif` row (`ledger.py find asif`: R-248 and R-818). The emission follows the code generator's own forms: the static body through `DefaultTraitMethods` is the call that `generateForwardingFor` emits for a forwarder (one site, `CodeGen.java:867` at the base), and the resolved overload's body is the name that `nonCollidingSingleName` gives it where its name and signature are a dispatch method's (`:3784-3790`; javap of a probe's jar: `who(Named)` the dispatch method and `who?(Named)` the body, `who(Leaf)` the other body). The ways the language offers, and the one taken, are fork G1's and G2's (section 9).
 
 ## 4. What the specification settles
 
@@ -78,16 +78,16 @@ Neither ran. The paths the change adds or edits (`git diff --name-only ed8652dc0
 
 ## 7. Defects, each with its home
 
-- The code generator compiled no assumption (row 818): home 1 for the compiled forms, `AsIfCallsCompiled`; home 2 for the partial call, whose meaning the specification gives, `XXXAsIfPartialCallCompiled`, with row 818 rewritten to it (record.md).
-- Walk keeps an assumption on a bound value and on an `if` branch's value, so later calls dispatch at the assumed type (row 919): home 2, `tests/XXXAsIfBoundWalk.fss`. A probe: `n = Leaf asif Named`; `println(n.name)`, `println(who(n))` printed `Named`, `Named`. A parameter drops the wrapper: `caption(Leaf asif Named)` printed `caption Leaf`.
-- Walk cannot take apart a tuple under an assumption, "RHS does not yield a tuple" (`interpreter/evaluator/BuildLetEnvironments.java:106`) (row 920): home 2, `tests/XXXAsIfTupleWalk.fss`.
-- Walk cannot call an overloaded method on an assumed receiver, 'Unexpected method value {...}:OverloadedFunction when invoking method pick given receiver (Leaf asif Named)' (`interpreter/evaluator/values/DottedMethodApplication.java:106`) (row 921): home 2, `tests/XXXAsIfOverloadedMethodWalk.fss`.
+- The code generator compiled no assumption (R-818): home 1 for the compiled forms, `AsIfCallsCompiled`; home 2 for the partial call, whose meaning the specification gives, `XXXAsIfPartialCallCompiled`, with R-818 rewritten to it (record.md).
+- Walk keeps an assumption on a bound value and on an `if` branch's value, so later calls dispatch at the assumed type (R-919): home 2, `tests/XXXAsIfBoundWalk.fss`. A probe: `n = Leaf asif Named`; `println(n.name)`, `println(who(n))` printed `Named`, `Named`. A parameter drops the wrapper: `caption(Leaf asif Named)` printed `caption Leaf`.
+- Walk cannot take apart a tuple under an assumption, "RHS does not yield a tuple" (`interpreter/evaluator/BuildLetEnvironments.java:106`) (R-920): home 2, `tests/XXXAsIfTupleWalk.fss`.
+- Walk cannot call an overloaded method on an assumed receiver, 'Unexpected method value {...}:OverloadedFunction when invoking method pick given receiver (Leaf asif Named)' (`interpreter/evaluator/values/DottedMethodApplication.java:106`) (R-921): home 2, `tests/XXXAsIfOverloadedMethodWalk.fss`.
 - Not a defect: walk refuses at load a top-level `opr TIMES(a: Named, b: Named)` beside the library's `MultiplicativeRing` `BY`, 'with generic type, at least one pair of parameters must have excluding types'; `Named` does not exclude `MultiplicativeRing`, so the Meet Rule asks for a cover, and the tests use `opr ODOT`.
 
 ## 8. Sentences the change makes false
 
-- `explorations/coordinator/FACTS.md:31`, F-34: "Each kind left has a ledger row or a plan line, among them varargs (row 624), `asif` (row 818) ...": the `asif` kind is now the partial call only, and the 38 refusals are not measured again.
-- `explorations/fortress-gap-ledger.md:887`, row 818's claim and notes: rewritten in record.md.
+- `explorations/coordinator/FACTS.md:31`, F-34: "Each kind left has a ledger row or a plan line, among them varargs (R-624), `asif` (R-818) ...": the `asif` kind is now the partial call only, and the 38 refusals are not measured again.
+- `explorations/fortress-gap-ledger.md:887`, R-818's claim and notes: rewritten in record.md.
 - `explorations/perf-probes/codegen-distance/REPORT.md:169`, "The code generator has no visitor for `AsIfExpr`", and `:239`, "the code generator has no case for `AsIfExpr`".
 - `explorations/coordinator/map/spec-to-implementation.md:259`, the code generator's cell, "desugared away by `desugarer/TypeAscriptionDesugarer.java:21`": false for `asif` already on the base; the code generator now compiles it.
 - The skill's `compiler.md` does not list the assumption among the code generator's refusals (`grep -rn asif .claude/skills/` prints nothing), so none of its sentences is false; the gather may add the partial call to "What the compiled path cannot compile yet".

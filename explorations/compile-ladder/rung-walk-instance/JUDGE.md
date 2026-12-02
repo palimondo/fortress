@@ -14,7 +14,7 @@ Judged head: `bfb9eaa59` (the skeptic's commit on `8f5ac2199`). The last commit 
   - The parameter keeps `BottomType`. The skeptic's `SkTwoBoundW` on the head prints `two bounds: ZZ32 clause (T is BottomType)`.
 - As a lone parameter, it falls under `selfBounded` (`:369`). The bounded join puts the first bound, `Red`, as the instance (`:112-122`), and the recheck of `Round` fails. `SkTwoBoundLone` on the head prints `Cannot unify Red(...) with Round(...) abm=T=(Red,Red)`.
 - What the specification settles. Both cases are fixed by the chapter's rule. The first is a type parameter that nothing fixes; the second is a lone parameter with no narrowest candidate, since neither `Red` nor `Round` satisfies both bounds. Either way the parameter "takes the intersection of its upper bounds", and "Inference never instantiates a static parameter at BottomType" (`Specification/basic/inference.tex`, section "The Static Arguments of a Call", `:89-107`). `extends { Red, Round }` declares two bounds (`Specification/basic/trait-parameters.tex`, the type parameter's `extends` clause). The program is valid.
-- The bound mentions no type parameter, so this falls inside the rung's half of row 424, as record section 3, rung W's answers line, draws it. It is also a residue of row 555.
+- The bound mentions no type parameter, so this falls inside the rung's half of R-424, as record section 3, rung W's answers line, draws it. It is also a residue of R-555.
 - Walk has no intersection type to instantiate at (`FType.meet` answers a set of named types). Building one is beyond `FType.join` and `TypeLatticeOps`, the files the record gives W. So the home is 2: an expected failure and a new row.
 - What the text overclaims:
   - the box sentence at `inference.tex:260-262` ("instantiates a type parameter of a function that nothing at a call fixes at its bound");
@@ -31,18 +31,18 @@ Judged head: `bfb9eaa59` (the skeptic's commit on `8f5ac2199`). The last commit 
   - The compiled path prints `ap BoxU[Any]` and `apF BoxU[Fruit]` (`SkThroughBound.out`).
   - The worker concedes the literal reading (`decision-record.md`, D3).
 - Why D3 is kept. The worker's reason is real: with the bound, `CovariantCollection.APPCOV` (`Library/CovariantCollection.fss:27`) builds its result at `Any`, and `booleanGuard` and `RangePrototype` failed (worker REPORT section 6.1). Walk has no expected type to supply what the compiled path takes from the static types. That is the same limit POSITIONS accepts for coercions ("Walk chooses coercions on the value, for now").
-  - Row 157's fix does not cover this case. That fix is `MakeInferenceSpecific.forAnyType`, for `Any` in a generic's return type (ledger row 157's last note).
-  - So D3 is a departure taken by decision, and the specification settles the answer. The home is 2, as the worker itself gave row 589, its D1 departure: an expected failure asserting the chapter's answer, a new row, and a sentence in the box.
+  - R-157's fix does not cover this case. That fix is `MakeInferenceSpecific.forAnyType`, for `Any` in a generic's return type (ledger R-157's last note).
+  - So D3 is a departure taken by decision, and the specification settles the answer. The home is 2, as the worker itself gave R-589, its D1 departure: an expected failure asserting the chapter's answer, a new row, and a sentence in the box.
 - It is also a stop met ("... bound to anything but its declared bound"), reversible. It is listed for Pavol, who decides whether walk moves when it gains an expected type.
 
-### 1.3 Part (c), F3: row 587's home is 2, not 3. The skeptic is right.
+### 1.3 Part (c), F3: R-587's home is 2, not 3. The skeptic is right.
 
 - The worker's reason for home 3 is that an elided return type is inferred over the whole program, which the chapter does not yet describe (`Specification/basic/inference.tex`, the list after "A Numeral Whose Conversions Tie"; `Specification/basic/components/type-inference.tex`).
 - That leaves the elided type undescribed, but it does not leave open the one fact the pin asserts, the instance `BottomType`:
   - "No value in Fortress has BottomType" (`Specification/basic/types-vals-vars.tex`, section "Special Types", `:507-512`). So `fn () => Apple`, which returns an `Apple`, has a return type that holds an `Apple`.
   - The type of a function expression is the arrow to its return type (`Specification/basic/expressions/function.tex`, section "Function Expressions", `:39-42`), and arrow types are covariant in the return type (`types-vals-vars.tex:412`). So the `T` that `g: () -> T` fixes is a supertype of `Apple`.
   - The chapter also says without condition that "Inference never instantiates a static parameter at BottomType" (`inference.tex:104-105`).
-  - The worker applies that same sentence to row 588 (its divergences list) but not to row 587.
+  - The worker applies that same sentence to R-588 (its divergences list) but not to R-587.
 - The compiled path gives `BoxU[Apple]` for `thunk` and `thunkF` (`SkLambda.out`).
 - So `ProjectFortress/tests/InferUntypedLambdaResultWalk.fss:21` pins what the specification forbids. It becomes an expected failure.
 - The specification settles only "a supertype of `Apple`", not exactly `Apple`, which would need the undescribed inference of the elided type. So the assertion asserts exactly that (section 3, decision J1).
@@ -53,7 +53,7 @@ Judged head: `bfb9eaa59` (the skeptic's commit on `8f5ac2199`). The last commit 
    - `narrowest` is called with the supertypes for a parameter in `rechecks` (`EvaluatorBase.java:369-371`);
    - the bound is taken only when `!selfBounded` (`:373`).
    So a lone parameter whose bound mentions a static parameter, itself or another, still takes the narrowest named common supertype of the arguments' run-time types (D5). A parameter of F1's kind fails instead. The box must say both.
-2. The Rationale says "The type parameters it still erases are of two kinds" (`changes.tex:1694`). The Change paragraph names three (`changes.tex:1643-1651`), the box names three plus row 21 (`inference.tex:263-271`), and F1 and D3 add two more departures.
+2. The Rationale says "The type parameters it still erases are of two kinds" (`changes.tex:1694`). The Change paragraph names three (`changes.tex:1643-1651`), the box names three plus R-21 (`inference.tex:263-271`), and F1 and D3 add two more departures.
 3. Decision record D2's Cost cites "the suite's trace on `0244b0ce4` records none". The trace cannot see a big operator: `bounds` is false for one (`EvaluatorBase.java:162`), and both trace calls lie under it (`:167-171`, `:175-185`). The claim has no evidence.
 4. The worker's REPORT section 1 omits that `2b734f9cb` adds assertions together with the code. `git show --stat 2b734f9cb` lists `InferTwoCommonParentsWalk.fss` (+6), `InferUnfixedBoundWalk.fss` (+2), `TypecaseNoMatchWalk.fss` (+7), the two functional-method tests (+1 each), and the new `InferUntypedLambdaResultWalk.fss`. They were seen failing on the base only by probes (`probes/base-walk2.txt`). Each file had failed through the harness on the base before the first edit (`h-base.txt`, 23:15:43Z). So the test-first order holds per file, as the skeptic says, and the skeptic does not refuse for it.
 5. `inference.tex:260-262` and `changes.tex:1788-1789` overclaim, as 1.1 and 1.2 say.
@@ -62,7 +62,7 @@ Judged head: `bfb9eaa59` (the skeptic's commit on `8f5ac2199`). The last commit 
 
 The skeptic's differentials confirm each of these, and I do not disturb them:
 - the five repaired rows (424's plain half, 516's walk half, 555, 558 and 567), each matching the compiled path and the chapter (`SkUnfixed`, `SkLone`, `SkJoin`, `SkMatch`, `SkFnMeth*`);
-- D1, the bound at instantiation only, with row 589 gated;
+- D1, the bound at instantiation only, with R-589 gated;
 - D2, big operators, a reversible stop listed;
 - D4, D6 and D7;
 - the test-first order, as 1.4 item 4 qualifies it;
@@ -72,7 +72,7 @@ The skeptic's differentials confirm each of these, and I do not disturb them:
 
 - **The trace switch.** It includes an eager `typesOf(args)` at `EvaluatorBase.java:170` and `:183`, evaluated only when a bound is taken. It is code beyond the tests, but inert. Removing it now would make a new code state, which costs a build and a second suite run.
   - It stays. It is listed for Pavol with D8, and one edit removes it.
-- **`FTraitOrObjectOrGeneric.java:120-122`.** The record lets the rung name "the file of walk's generic-method instantiation" for row 567 (record section 3, rung W, Files). The registration line is part of that instantiation.
+- **`FTraitOrObjectOrGeneric.java:120-122`.** The record lets the rung name "the file of walk's generic-method instantiation" for R-567 (record section 3, rung W, Files). The registration line is part of that instantiation.
   - Whether rung K names the same file as its load-time file is for the gather, which sees both branches. I do not read K's worktree.
   - The worker already lists it for Pavol.
 - **The uncaught `MatchFailure`'s message.** It no longer names the matched type. The specification asks only that `MatchFailure` be thrown (`Specification/basic/expressions/typecase.tex`, section "Typecase Expressions", `:99-100`), and the compiled path's message does not name it either.
@@ -85,7 +85,7 @@ The skeptic's differentials confirm each of these, and I do not disturb them:
 - **F3.** Settled that the instance is a supertype of `Apple`, so never `BottomType` (`types-vals-vars.tex`, "Special Types"; `function.tex`, "Function Expressions"; `inference.tex:104-105`). Silent on which supertype, since the elided return type's inference is not yet described. Home 2, asserting only the settled part.
 - **The compiled `depS`.** `depS[\S extends Number, U extends BoxU[\S\]\](s: S)` called on a `ZZ32` gives `S = Number` (`SkDep4.compiled.out`). The chapter gives a lone parameter the narrowest candidate its bounds permit, `ZZ32`, as `idS` gets. Nothing in the chapter changes that because another parameter's bound mentions `S`. Settled, home 2.
 - **The compiled `tag`.** `tag[\R\](x: R, self)` compiles and dies with `NoSuchMethodError`. A functional method's `self` may be at "an arbitrary position" (`Specification/basic/traits.tex`, section "Method Declarations", `:543-545`). A linkage failure of an accepted program is settled under every reading. Home 2.
-- **Row 565's object-override form.** The same duplicate wrapper as row 565, whose test already gates it. A note, not a new home.
+- **R-565's object-override form.** The same duplicate wrapper as R-565, whose test already gates it. A note, not a new home.
 
 ## 3. Decisions I took
 
@@ -156,15 +156,15 @@ The steps are in `instructions` of the structured result, which the repair worke
    - The link tests pass and the run tests count as expected failures. The `XXXInferDependentBound` run must fail at the `depS` assertion, and `XXXGenericFunctionalMethodSelfSecond` with `NoSuchMethodError`.
    - Then run stand-ins in `tmp/rung-walk-instance/standin9c/`, same names, into `j8-standin.txt`. The stand-ins are `depS[\ZZ32, BoxU[\ZZ32\]\](z)`, and a `tag2[\R extends Any\](self, x: R)` called `tag2(Ci, "t")` in place of `tag`. The harness must fail each XXX run test as one that succeeds.
    - Nothing else is compiled or run.
-9. **Commit the five new test programs, their four `.test` files and the rename alone**, and push. The message names rows 591 to 594 as provisional and quotes no tmp path.
+9. **Commit the five new test programs, their four `.test` files and the rename alone**, and push. The message names R-591, R-592, R-593, R-594 as provisional and quotes no tmp path.
 10. **Edit the first interpreter box** (`Specification/basic/inference.tex:178-186`) in the S1 form. Keep the sentence that walk gives a lone type parameter with no narrowest candidate its declared bound, and qualify both it and the following "It does the same ..." sentence with two exceptions:
     - one whose bound mentions a static parameter, itself or another, which walk binds, as before, to the narrowest named common supertype of the arguments' run-time types that the bounds permit;
-    - one declared with several bounds that no named type below them all meets, for which the call fails (row~591 of the revival's gap ledger).
+    - one declared with several bounds that no named type below them all meets, for which the call fails (R-591 of the revival's gap ledger).
 11. **Edit the second interpreter box** (`inference.tex:260-271`). After "at that bound with their instances", add two exceptions:
-    - walk instantiates a type parameter that only the bound of a type parameter the arguments fix mentions, as \EXP{A \KWD{extends} T} mentions T, at the arguments' type rather than its bound, having no expected type to fix it (row~592);
-    - it erases to BottomType a type parameter declared with several bounds that no named type below them all meets (row~591).
+    - walk instantiates a type parameter that only the bound of a type parameter the arguments fix mentions, as \EXP{A \KWD{extends} T} mentions T, at the arguments' type rather than its bound, having no expected type to fix it (R-592);
+    - it erases to BottomType a type parameter declared with several bounds that no named type below them all meets (R-591).
 
-    Keep the rest, row 587's sentence included.
+    Keep the rest, R-587's sentence included.
 12. **Edit Appendix I's entry** "The inference of a call's static arguments" (`Specification/appendices/changes.tex`):
     - **Change** (`:1632-1651`): describe each box as steps 10 and 11 leave it.
     - **Rationale** (`:1691-1703`): replace "The type parameters it still erases are of two kinds" and what follows to `:1703` with an account of each departure the boxes name, each with its reason:
@@ -181,7 +181,7 @@ The steps are in `instructions` of the structured result, which the repair worke
 13. **Edit `explorations/compile-ladder/rung-walk-instance/decision-record.md`:**
     - **Sections 1.1 to 1.3:** the "Now" texts match steps 10 to 12.
     - **D2 Cost:** replace "No program in the corpora or the library calls one so (the suite's trace on `0244b0ce4` records none)" with "Unmeasured: the trace does not see a big operator (`EvaluatorBase.java:162`, `:167-171`)".
-    - **D3:** add a Departure line. The chapter, the decision's words and the compiled path give `T` its bound (`BoxU[Any]`; `BoxU[Fruit]` for `apF`). Gated by `XXXInferThroughBoundWalk.fss`, row 592.
+    - **D3:** add a Departure line. The chapter, the decision's words and the compiled path give `T` its bound (`BoxU[Any]`; `BoxU[Fruit]` for `apF`). Gated by `XXXInferThroughBoundWalk.fss`, R-592.
     - **D5:** say that it covers a lone parameter whose bound mentions any static parameter, not only itself, and that a parameter with several bounds without a named meet falls among the same `rechecks` (`EvaluatorBase.java:312-313`).
 
     Commit steps 10 to 13 together and push.
@@ -190,35 +190,35 @@ The steps are in `instructions` of the structured result, which the repair worke
     - **Section 2:** the exceptions of steps 10 and 11.
     - **Section 5:** a new 5.7 with steps 7 and 8, quoting each run's verdict lines and the command.
     - **Section 5.6's table:**
-      - row 587 at home 2 (`XXXInferUntypedLambdaResultWalk.fss`);
-      - rows 591 (F1), 592 (D3) and 593 (compiled `depS`), each at home 2;
-      - row 594 (compiled `tag`) at home 2;
-      - a note on row 565.
+      - R-587 at home 2 (`XXXInferUntypedLambdaResultWalk.fss`);
+      - R-591 (F1), 592 (D3) and 593 (compiled `depS`), each at home 2;
+      - R-594 (compiled `tag`) at home 2;
+      - a note on R-565.
     - **Section 8:** add the stops D3 and F1 meet.
     - **Section 9:** add the forPavol entries of this ruling.
     - **The typecase message:** one sentence on the uncaught `MatchFailure`'s message.
     - **A closing section, "The repair round":** what `JUDGE.md` ruled and what was done.
 15. **Write `record.md`** from `tmp/rung-walk-instance/worker-record.md`:
-    - **The FACTS entry:** names the two exceptions (rows 591 and 592) and row 587 as an expected failure.
-    - **Row 424's note:** a parameter with several declared bounds stays at `BottomType` (row 591).
-    - **Row 555's note:** the several-bounds case is row 591.
-    - **Row 587:** NEGATIVE-VERIFIED, home 2. Spec citation `inference.tex` "The Static Arguments of a Call", `types-vals-vars.tex` "Special Types" and `function.tex` "Function Expressions"; test `ProjectFortress/tests/XXXInferUntypedLambdaResultWalk.fss`.
-    - **New rows 591 to 594,** in the table's columns, each with its probe's two to five lines and its command:
+    - **The FACTS entry:** names the two exceptions (R-591 and R-592) and R-587 as an expected failure.
+    - **R-424's note:** a parameter with several declared bounds stays at `BottomType` (R-591).
+    - **R-555's note:** the several-bounds case is R-591.
+    - **R-587:** NEGATIVE-VERIFIED, home 2. Spec citation `inference.tex` "The Static Arguments of a Call", `types-vals-vars.tex` "Special Types" and `function.tex` "Function Expressions"; test `ProjectFortress/tests/XXXInferUntypedLambdaResultWalk.fss`.
+    - **New R-591, R-592, R-593, R-594,** in the table's columns, each with its probe's two to five lines and its command:
       - 591, F1;
       - 592, D3's departure, class "interpreter departure kept by decision D3";
       - 593, compiled `depS`;
       - 594, compiled `tag`.
-    - **A note for row 565,** the object-override form: `SkFnMeth`, `ZipException: duplicate entry ... $conv`.
-    - **The handover line** names rows 587 to 594.
-    - **The citations:** say that the specification cites the provisional rows 587, 588, 589, 591 and 592.
+    - **A note for R-565,** the object-override form: `SkFnMeth`, `ZipException: duplicate entry ... $conv`.
+    - **The handover line** names R-587, R-588, R-589, R-590, R-591, R-592, R-593, R-594.
+    - **The citations:** say that the specification cites the provisional R-587, R-588, R-589, R-591 and R-592.
 16. **Commit `REPORT.md` and `record.md`** and push. If the harness refuses either write, say so and carry the full text in the structured result.
 17. **Run no build, no suite, no stage and no demo.** The code is that of `0244b0ce4`, whose suite run stands.
 
 ## 5. For Pavol
 
-- **D3**, now gated (row 592, `XXXInferThroughBoundWalk.fss`). Walk keeps the arguments' type for a type parameter that only another parameter's bound mentions, because the library's `APPCOV` builds its result from it and walk has no expected type. The chapter, the decision and the compiled path give the bound. Should walk move once it has an expected type? Evidence: `Library/CovariantCollection.fss:27`, `EvaluatorBase.java:194`.
-- **F1** (row 591, `XXXInferSeveralBoundsWalk.fss`). Walk has no intersection type, so a parameter with several declared bounds and no named meet stays at `BottomType` where nothing fixes it, and the call fails where it is a lone parameter. Should walk's lattice gain intersections, or does the expected failure suffice until the switch-over? Evidence: `TypeLatticeOps.java:38-44`, `EvaluatorBase.java:312-313`, `:233-238`.
+- **D3**, now gated (R-592, `XXXInferThroughBoundWalk.fss`). Walk keeps the arguments' type for a type parameter that only another parameter's bound mentions, because the library's `APPCOV` builds its result from it and walk has no expected type. The chapter, the decision and the compiled path give the bound. Should walk move once it has an expected type? Evidence: `Library/CovariantCollection.fss:27`, `EvaluatorBase.java:194`.
+- **F1** (R-591, `XXXInferSeveralBoundsWalk.fss`). Walk has no intersection type, so a parameter with several declared bounds and no named meet stays at `BottomType` where nothing fixes it, and the call fails where it is a lone parameter. Should walk's lattice gain intersections, or does the expected failure suffice until the switch-over? Evidence: `TypeLatticeOps.java:38-44`, `EvaluatorBase.java:312-313`, `:233-238`.
 - **J2.** Two compiled-path tests are placed in `ProjectFortress/compiler_tests/`, outside the file list section 4 gives W. No rung of the batch edits that directory.
 - **D5's reach.** It covers a lone parameter whose bound mentions another static parameter, not only an F-bounded one, keeping the narrowest named common supertype there. Unmeasured by a program.
 - **The trace switch** `fortress.inference.trace` (D8) stays in a 2012 file. It is inert, apart from an eager list built when a bound is taken (`EvaluatorBase.java:170`, `:183`). Removing it is one edit and a suite run.
-- **Row 587's home** moves from 3 to 2. The specification settles that the instance is a supertype of `Apple` (J1).
+- **R-587's home** moves from 3 to 2. The specification settles that the instance is a supertype of `Apple` (J1).

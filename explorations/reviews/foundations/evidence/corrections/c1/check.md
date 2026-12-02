@@ -67,7 +67,7 @@ Proposed "Why": "Why: the team's later texts point, if weakly, toward the rule, 
 3. The entry no longer calls the prelude's code the later word: pass. The judge's next step, that P-8 lets an implementation fact decide in a gap of the language's texts, is the judge's reasoning only, so it is rightly a question, not text. Until he answers, the "Why" gives an implementation fact as a reason and does not say how it may weigh.
 
 **Comprehension.** These points are in unchanged sentences and outside this pass:
-- "Row 441: the same rule on the compiled path, ...": the sentence has no verb, and the reader saw two readings. The source: row 441 is the compiled path's departure from the rule, NEGATIVE-VERIFIED. Class: wording: "Row 441 tracks the compiled path's departure from this rule: its own powers give 0 at a negative exponent and a raw Java exception at a base of 0. Row 523 tracks their overflow, silent or a raw Java exception."
+- "R-441: the same rule on the compiled path, ...": the sentence has no verb, and the reader saw two readings. The source: R-441 is the compiled path's departure from the rule, NEGATIVE-VERIFIED. Class: wording: "R-441 tracks the compiled path's departure from this rule: its own powers give 0 at a negative exponent and a raw Java exception at a base of 0. R-523 tracks their overflow, silent or a raw Java exception."
 - The exponent's type: the interpreter's library declares each integer type's `^` at `AnyIntegral` and at `IntLiteral` (`Library/FortressLibrary.fss:802-804`, `:895-897`, `:978`), so any integer or numeral exponent. The prelude declares it at the base's type. Class: wording: "Each integer type's `^` takes any integer or numeral exponent and returns its own type".
 
 ## P-154

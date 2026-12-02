@@ -100,6 +100,6 @@ Declaring `Equality` in `Library/CompilerLibrary.fss` and `.fsi` instead does no
 
 ## Files
 
-`ProjectFortress/library_tests/EqualityRung1.fss` and `EqualityRung1.test` (the `.test` moved back from `not_working_library_tests/`), the four edits, this directory (`REPORT.md`, `run-subset.sh`, `subset.txt`, `results.tsv`, `raw/`, `test-before.out`, `test-after.out`), one line in `explorations/coordinator/FACTS.md`, one sentence in `explorations/microgpt-run-c-handover.md`, and ledger row 311.
+`ProjectFortress/library_tests/EqualityRung1.fss` and `EqualityRung1.test` (the `.test` moved back from `not_working_library_tests/`), the four edits, this directory (`REPORT.md`, `run-subset.sh`, `subset.txt`, `results.tsv`, `raw/`, `test-before.out`, `test-after.out`), one line in `explorations/coordinator/FACTS.md`, one sentence in `explorations/microgpt-run-c-handover.md`, and ledger R-311.
 
-No existing ledger row is closed: the compiler prelude's missing `Equality` has no row of its own, and row 71 is about `Maybe`, `HasRank` and `LexicographicOrder` in `List.fsi`, which this does not touch.
+No existing ledger row is closed: the compiler prelude's missing `Equality` has no row of its own, and R-71 is about `Maybe`, `HasRank` and `LexicographicOrder` in `List.fsi`, which this does not touch.

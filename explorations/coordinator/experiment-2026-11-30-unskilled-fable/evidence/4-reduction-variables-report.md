@@ -6,7 +6,7 @@
 - **Claim B** ("as specified, `s` is a reduction variable, no race by design; A presents an implementation gap as a rule") is **partly right**. The design half is right for this loop, because the loop meets the three conditions of the specification's Reduction Variables section. But B reached this without reading the conditions, and they matter. If the body also reads `s`, or mixes `:=` or another operator into the updates, or `s` is captured by a function or is a field, then `s` is an ordinary shared variable and the update is a data race under the memory model. B is also wrong to treat A as merely misleading:
   - the gap is real on both paths;
   - the team itself marked reduction variables "not yet supported" in the 1.0 specification;
-  - the revival's record (ledger row 59) and its skill give A's advice as the working rule.
+  - the revival's record (ledger R-59) and its skill give A's advice as the working rule.
 
   A gives good advice, but presents it as a rule of the language when it is a rule of the current implementations.
 
@@ -95,8 +95,8 @@ trial 5: plain += gives 1153969, atomic += gives 1279800, SUM gives 1279800
 At `FORTRESS_THREADS=1`, all five trials give 1279800 for all three forms. The race is therefore invisible at one thread, which is the setting the skill uses by default.
 
 **Record entries this agrees with:**
-- Ledger row 59 (NEGATIVE-VERIFIED). A bare `acc := acc + c` in a parallel `for` "silently loses updates above one thread, on walk and on the compiled path". "The specification's reduction-variable form `acc += e` is unimplemented". `atomic` is correct.
-- Ledger row 60. Reductions and `__generate` are parallel-safe at four threads.
+- Ledger R-59 (NEGATIVE-VERIFIED). A bare `acc := acc + c` in a parallel `for` "silently loses updates above one thread, on walk and on the compiled path". "The specification's reduction-variable form `acc += e` is unimplemented". `atomic` is correct.
+- Ledger R-60. Reductions and `__generate` are parallel-safe at four threads.
 - The fortress-repo skill, "Parallelism and mutable state".
 - POSITIONS and FACTS have no entry on reduction variables.
 
@@ -105,7 +105,7 @@ At `FORTRESS_THREADS=1`, all five trials give 1279800 for all three forms. The r
 **`RowSumRace.fss` does not compile, for reasons unrelated to the race:**
 - **Against the compiler's prelude:** 'Function array is not defined'. The prelude has no arrays (skill, `references/compiler.md`, line 86).
 - **With `FORTRESS_LIBRARY=one`, at `ZZ64`:** the checker refuses `a[p,q] := 1000 p + q` with 'Could not check method invocation Array[\ZZ64,(ZZ32, ZZ32)\]._[_]:= … not applicable to an argument of type (ZZ32, ZZ32, ZZ32)'. In this probe `1000 p + q` is a `ZZ32` and the array holds `ZZ64`. Walk has no static types, so it ran the probe anyway.
-- **With `FORTRESS_LIBRARY=one`, at `ZZ32`:** `RowSumRace32.fss` is `RowSumRace.fss` with every `ZZ64` replaced by `ZZ32` and the component renamed. The same refusal remains, now as a rank-2 indexed assignment. Ledger row 1171 records failures of rank-2 subscripts on the compiled path against the one library.
+- **With `FORTRESS_LIBRARY=one`, at `ZZ32`:** `RowSumRace32.fss` is `RowSumRace.fss` with every `ZZ64` replaced by `ZZ32` and the component renamed. The same refusal remains, now as a rank-2 indexed assignment. Ledger R-1171 records failures of rank-2 subscripts on the compiled path against the one library.
 
 **Rank-1 and read-only rank-2 versions** compile against the one library but die at load with 'Resource not found : n#75$RTTIc.class' (and `n#76$RTTIc` for the second). The array's size is a run-time variable. I did not chase this.
 
@@ -196,7 +196,7 @@ trial 4: plain += gives 235742559, atomic += gives 259990000
 trial 5: plain += gives 226399361, atomic += gives 259990000
 ```
 
-**Result:** the compiled path accepts the loop without a warning. The race loses updates on both libraries, while `SUM` and `atomic` are exact on both. This agrees with row 59's compiled `mySum` figure.
+**Result:** the compiled path accepts the loop without a warning. The race loses updates on both libraries, while `SUM` and `atomic` are exact on both. This agrees with R-59's compiled `mySum` figure.
 
 ## 4. Is `SUM[j <- 0#n] a[i,j]` correct and idiomatic?
 
@@ -228,9 +228,9 @@ end
 Output at four threads: `SUM[j <- 0#n] a[i,j] = 1279800, SUM a[i,:] = 1279800`.
 
 **Caveats today:**
-- An empty `SUM` with no static argument and no declared result type gives the integer 0, whatever the element type (ledger row 716). Declare the result, as in `s: RR64 = SUM[j <- 0#n] a[i,j]`.
+- An empty `SUM` with no static argument and no declared result type gives the integer 0, whatever the element type (ledger R-716). Declare the result, as in `s: RR64 = SUM[j <- 0#n] a[i,j]`.
 - On the compiled path, the subscript form does not run yet (point 3).
-- Until the switch-over, a compiled `SUM` runs its bodies one at a time (`references/compiler.md`, line 140; ledger row 982).
+- Until the switch-over, a compiled `SUM` runs its bodies one at a time (`references/compiler.md`, line 140; ledger R-982).
 
 **Idiomatic, and what the team wrote.** The team's demos use exactly this shape:
 - `ProjectFortress/demos/npbft.fss:111`: `SUM [j<-0:1023] X[j MOD n1, (3 j) MOD n2, (5 j) MOD n3]`
@@ -265,6 +265,6 @@ In rendered or Unicode form, they would write `∑[j←0#n] a[i,j]`. Where the t
 
 ## Extra section: findings outside the five points
 
-- **Possibly unrecorded.** Compiled against the one library, a program whose array size is a local `ZZ32` variable (`array[\ZZ32\](n).fill(0)` with `n: ZZ32 = 20000`) compiles, then dies at load with `Resource not found : n#75$RTTIc.class`. The repro is `RowSumRaceC1.fss` above. A quick ledger grep for `RTTIc` found related rows (408, 763, 1012, 995) but none for this case. Check the record before filing it.
-- The compiled checker refuses `a[p,q] := v` on a rank-2 one-library array. This probably falls under ledger row 1171.
-- The race is invisible at the default `FORTRESS_THREADS=1`. A suite run at four threads, once each, may or may not catch it (row 59).
+- **Possibly unrecorded.** Compiled against the one library, a program whose array size is a local `ZZ32` variable (`array[\ZZ32\](n).fill(0)` with `n: ZZ32 = 20000`) compiles, then dies at load with `Resource not found : n#75$RTTIc.class`. The repro is `RowSumRaceC1.fss` above. A quick ledger grep for `RTTIc` found related rows (R-408, R-763, R-1012, R-995) but none for this case. Check the record before filing it.
+- The compiled checker refuses `a[p,q] := v` on a rank-2 one-library array. This probably falls under ledger R-1171.
+- The race is invisible at the default `FORTRESS_THREADS=1`. A suite run at four threads, once each, may or may not catch it (R-59).

@@ -7,8 +7,8 @@
    A nat that constrains nothing is not written, as the review found: a lone
    array parameter carries its shape at run time and the view objects take it
    from reflect.  The element type is generic by its bound wherever nothing
-   forces RR64 (review probe v04, ledger row 287) and the index type is generic
-   wherever nothing dispatches on rank (row 161).
+   forces RR64 (review probe v04, ledger R-287) and the index type is generic
+   wherever nothing dispatches on rank (R-161).
    Against C4's FlatArrays (explorations/run-c4/src/FlatArrays.fsi): the 13
    elementwise operators are element-generic and the two of them with two array
    parameters state their shape agreement by rank, the nats that dispatched
@@ -19,9 +19,9 @@
    Kept from C4 and not from the sketch: the four constructors, because
    FlatData2, AplMg, the model and the check call them; the matrix transpose,
    because the grammar's ⍉ rule writes a call and a postfix ^T may not follow
-   one (rows 144, 158, 293); and the row-scaling Diag product, now Diag's own
+   one (R-144, R-158, R-293); and the row-scaling Diag product, now Diag's own
    mul, because the library's product over a plain Matrix view costs 13-54x
-   on its line (row 299).
+   on its line (R-299).
    39 declarations against C4's 38 and the sketch's 28. *)
 api FlatArrays2
 
@@ -81,12 +81,12 @@ object Diag[\nat s\](d: Vector[\RR64,s\]) extends Matrix[\RR64,s,s\] end
 diag[\nat s\](v: Vector[\RR64,s\]): Diag[\s\]
 
 (* ------------------------------------------------------- transposes ------
-   Functions, because an api cannot declare a postfix operator (row 133) and
-   ^T may not follow a call (rows 144, 158); the model declares ^T over these.
+   Functions, because an api cannot declare a postfix operator (R-133) and
+   ^T may not follow a call (R-144, R-158); the model declares ^T over these.
    The nats spell the result's shape (c x r from r x c), and the Array3
    spelling of the rank-3 member is forced by the family: Array[\RR64,
    (ZZ32,ZZ32,ZZ32)\] beside Matrix[\RR64,r,c\] has no excluding pair and is
-   rejected at declaration (review probe v18, row 289), while Rank3 excludes
+   rejected at declaration (review probe v18, R-289), while Rank3 excludes
    Rank2.  Neither asserts an agreement -- one array argument each -- they
    assert the shape of the result. *)
 transpose[\nat r, nat c\](m: Matrix[\RR64,r,c\]): Matrix[\RR64,c,r\]

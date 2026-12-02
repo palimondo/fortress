@@ -1,6 +1,6 @@
 # Rung O of climb batch 13: the tuple orders, `isLeftZero` over `TotalComparison`, and `IntMap`'s `genComb`
 
-- problem: the 19 sites of rows 634 (tuple half) and 582 in the landed per-site list, `explorations/compile-ladder/gate/distance-sites.tsv` (the `isLeftZero` pair at `FortressLibrary.fsi:93` and `FortressLibrary.fss:123`; the 17 "Could not check call to operator CMP" sites at `FortressLibrary.fss:4459`, `:4469`, `:4479`, `:4489`, `:4499` twice, `:4511` twice, `:4521` twice, `:4531` twice, `:4541` twice, `:4551` three times), the count's last error (`explorations/compile-ladder/climb-batch-12/gate/checker-count.txt:5`, `FortressLibrary 2`), and row 667's walk stop at `Library/IntMap.fss:112` at the base
+- problem: the 19 sites of R-634 (tuple half) and 582 in the landed per-site list, `explorations/compile-ladder/gate/distance-sites.tsv` (the `isLeftZero` pair at `FortressLibrary.fsi:93` and `FortressLibrary.fss:123`; the 17 "Could not check call to operator CMP" sites at `FortressLibrary.fss:4459`, `:4469`, `:4479`, `:4489`, `:4499` twice, `:4511` twice, `:4521` twice, `:4531` twice, `:4541` twice, `:4551` three times), the count's last error (`explorations/compile-ladder/climb-batch-12/gate/checker-count.txt:5`, `FortressLibrary 2`), and R-667's walk stop at `Library/IntMap.fss:112` at the base
 - spec: `Specification/advanced-lib/comparison.tex:65-81` (trait `Fortress.Standard.TotalComparison`: the `LEXICO` table, and `isLeftZero` "returns false for EqualTo and true for all other total comparison values") and `:168-186` (trait `Fortress.Standard.Comparison`: the `LEXICO` table with `Unordered`); tuples: none, `Specification/basic/operators/opr-overview.tex:276-295` (subsection "Comparisons Operators") names numbers, characters, strings and lists, no tuple; `IntMap`, `genComb`, `Reflect`: none, `grep -rn "IntMap\|genComb\|members()" Specification --include=*.tex` prints nothing
 - precedent: `PCMP` and `SCMP`, bounded per element by the team (`Integral` per element, `0948c2b1c`, `Library/RangeInternals.fss:125-128` in that commit) and typed `ZZ32` per element by the revival (`Library/RangeInternals.fss:99-121`); the tuple reductions' per-element bounds (`Library/FortressLibrary.fsi:2014-2030`, `:2011-2027` at the base); the strict and lazy `LEXICO` arms of `TotalComparison` and `EqualTo` (`Library/FortressLibrary.fss:176-177`, `:210-211` at the base) and the team's compiler prelude's lazy `LEXICO` on `Comparison` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:704`); for `genComb`, `Map`'s `combine` on its empty and node objects (`Library/Map.fss:260-266`, `:421-436`) and `IntMap`'s own `union`, `addU`, `add`, `UNION` and `intersectionOp` on the same three objects (`Library/IntMap.fss:191`, `:300-302`, `:455-457`, `:488-489`, `:514-521` at the base); for `Reflect`'s `members`, `ReflectiveQuickCheck`'s list over the same members (`Library/ReflectiveQuickCheck.fss:293-297`)
 - deviation: the triple headers wrap after the static parameters (`Library/FortressLibrary.fss:4513-4514`, `:4525-4526`, `:4537-4538`, `:4549-4550`, `:4561-4562`), as the team's 2008 `PCMP` header did, and the pair headers stay on one line; the 2008 comment "Shouldn't these operators have to extend something? A,B,C?" (`Library/FortressLibrary.fss:4448` at the base) is removed; the refusal tests key on walk's own message, "Failed to find any matching overload, args = ...", not "Cannot unify" (decision 4); `Library/Reflect.fss:10`, `:137-146`, outside the brief's files, builds its members as a list (decision 6)
@@ -13,13 +13,13 @@ Branch `wip/rung-tuple-orders`, base `a1a75716a`. Commits: the tests `f7bd159a1`
 ## 1. What changed, and why
 
 The answers followed:
-- row 582's decision (POSITIONS, "`LexicographicReduction.isLeftZero` takes `TotalComparison`, so the team's answers are reached (row 582).");
+- R-582's decision (POSITIONS, "`LexicographicReduction.isLeftZero` takes `TotalComparison`, so the team's answers are reached (R-582).");
 - item 43 at the default of `explorations/reviews/tuple-comparisons-judgement.md`, way 1b, on the curator's standing go, listed for his review;
-- row 667, by PLAN's line for it.
+- R-667, by PLAN's line for it.
 
-All 19 sites are gone, row 488's site at `:130` went with them, and no site came. The distance falls from 153 to 133. The count's table reads 0 for every api, but its total stays 1 (section 3).
+All 19 sites are gone, R-488's site at `:130` went with them, and no site came. The distance falls from 153 to 133. The count's table reads 0 for every api, but its total stays 1 (section 3).
 
-### 1.1 Row 634's tuple half, under Q43 (17 sites)
+### 1.1 R-634's tuple half, under Q43 (17 sites)
 
 - The ten order operators on pairs and triples bound each element type: `[\A extends StandardPartialOrder[\A\], B extends StandardPartialOrder[\B\]\]`, and `C extends StandardPartialOrder[\C\]` on the triples. This is in the api (`Library/FortressLibrary.fsi:2628-2632`, `:2634-2638`) and the component (`Library/FortressLibrary.fss:4457`, `:4468`, `:4479`, `:4490`, `:4501`, `:4513`, `:4525`, `:4537`, `:4549`, `:4561`). The two `=` operators stay unbounded (`.fsi:2627`, `:2633`; `.fss:4451`, `:4507`).
 - Each of the eight `typecase`s gains `Unordered => false` (`.fss:4464`, `:4475`, `:4486`, `:4497`, `:4521`, `:4533`, `:4545`, `:4557`). That is what `RR64`'s own `<`, `<=`, `>` and `>=` answer for a NaN (`.fss:442-445` on the rung's tree, `:439-442` at the base). It is also what the specification gives `QQ`'s five comparisons at 0/0, "for compatibility with floating-point arithmetic" (`Specification/basic-lib/numbers.tex:372-376`).
@@ -42,11 +42,11 @@ Under walk the thunks that `LEXICO:` builds do not reach the two arms. Walk type
 
 A function expression whose declared return type is `Comparison` is typed `()->Comparison`, and does reach the two arms. At the base no declaration took it, and walk stopped: `EqualTo LEXICO (fn (): Comparison => Unordered)` is now `Unordered`, and `LessThan LEXICO` of it is `LessThan` (the skeptic's `ProjectFortress/tests/ComparisonLazyLexico.fss`).
 
-### 1.3 Row 582 (2 sites)
+### 1.3 R-582 (2 sites)
 
 `LexicographicReduction`'s `isLeftZero(_:Comparison)` is now declared over `TotalComparison` (`.fss:123`, `.fsi:93`), so the inherited `ReductionWithZeroes.isLeftZero(l:TotalComparison)` (`.fss:3189` on the rung's tree) no longer shadows it. `LessThan` and `GreaterThan` answer `true` and `EqualTo` answers `false`, which are the specification's answers (`Specification/advanced-lib/comparison.tex:78-81`). The pin changes (section 6).
 
-### 1.4 Row 667: `genComb` in `IntMap`'s three objects (no site)
+### 1.4 R-667: `genComb` in `IntMap`'s three objects (no site)
 
 `IntMap`'s abstract `genComb` (`Library/IntMap.fss:125`), which `combine` calls (`:112`), gets a body in each object, in the shapes named in the provenance:
 
@@ -93,12 +93,12 @@ Written first (`f7bd159a1`), each named by topic:
   - `(1, 0.0/0.0) CMP (2, 0.0/0.0)` is `LessThan`;
   - each of the four order operators on a pair, and on a triple, whose deciding elements are unordered is `false`, and `CMP` is `Unordered`;
   - the lazy `LEXICO` of `Unordered`, `LessThan` and `EqualTo`;
-  - a float against a NaN, today's value, for row 672 (added in `4f84f330a`).
+  - a float against a NaN, today's value, for R-672 (added in `4f84f330a`).
 - `TupleOrderNestedRefused.fss` with its `.test`: the top-level `nested: Boolean = ((1,2),3) < ((1,3),0)`.
 - `TupleOrderUnitRefused.fss` with its `.test`: the top-level `unitPair: Boolean = (1,()) < (2,())`, the second shape the judgement names (decision 3).
 - `IntMapCombine.fss`: `combine` over empty, one-entry and many-entry maps in both orders. The function answers a sum or `Nothing`, and the two map functions keep, drop or map. One case is a one-entry map on a key below all of a many-entry map's keys. Each result's `check()` is compared with the map built directly.
 - The pins `LibraryMeetDeclarations.fss:33` and `NumberOrderListDeclarations.fss:41` (section 6).
-- `IntMapSymdiffSingleton.fss` (`2c7b5d1f8`), a test of today's values for row 671, with no fix. It passes on the base and on the edit.
+- `IntMapSymdiffSingleton.fss` (`2c7b5d1f8`), a test of today's values for R-671, with no fix. It passes on the base and on the edit.
 
 The failing run, the final test files on the base's code:
 
@@ -165,14 +165,14 @@ The distance, `explorations/coordinator/tools/distance/run.sh tmp/rung-tuple-ord
 
 The three crash rows are the same three crashes, three lines down.
 
-The sites were read by row, not by class (row 577). Each location of `dist-post/errors.tsv` was mapped to the base's line through the diff of `Library/FortressLibrary.fss` and `.fsi`. The rows were then compared with the per-site list by kind, unit, stage, location and message:
+The sites were read by row, not by class (R-577). Each location of `dist-post/errors.tsv` was mapped to the base's line through the diff of `Library/FortressLibrary.fss` and `.fsi`. The rows were then compared with the per-site list by kind, unit, stage, location and message:
 
 - Gone:
   - the `isLeftZero` pair, in the api (`FortressLibrary.fsi:1927,FortressLibrary.fsi:93`) and the component (`FortressLibrary.fss:123,FortressLibrary.fss:3186`);
   - the 17 `CMP` sites at `FortressLibrary.fss:4459`, `:4469`, `:4479`, `:4489`, `:4499` (2), `:4511` (2), `:4521` (2), `:4531` (2), `:4541` (2), `:4551` (3);
-  - `FortressLibrary.fss:130`, "Function body has type TotalComparison, but declared return type is BigReduction[\..\]" (row 488's site, point 5).
+  - `FortressLibrary.fss:130`, "Function body has type TotalComparison, but declared return type is BigReduction[\..\]" (R-488's site, point 5).
 - Come: none.
-- G1's one row left is `LexicographicOrder`'s `a CMP b` (`FortressLibrary.fss:1935`, `:1932` at the base). It is row 634's list half, waiting for the `where`-clause line.
+- G1's one row left is `LexicographicOrder`'s `a CMP b` (`FortressLibrary.fss:1935`, `:1932` at the base). It is R-634's list half, waiting for the `where`-clause line.
 
 ## 4. The interpreter suite and the ladder subset
 
@@ -186,7 +186,7 @@ On `636d687b3` (the library edit):
 On `069f2f0b4` (the last code edit):
 - `BUILD SUCCESSFUL`, `Total time: 4 minutes 49 seconds`; shards `Tests run: 141, Failures: 0`, `133, 0`, `141, 0`, `143, 0` (558 tests).
 - The tests the brief keeps answer as before: `NumberOrderListDeclarations`, `ResultBoundsRungB`, `RangeKindBodies`, `LibraryMeetDeclarations`, `IntMapTest`, `mapCombine` and `ExclusionRemainderRungH` are OK.
-- `XXXLexicoUnorderedRungH` reports "OK Saw expected exception": row 457's strict `LEXICO` is untouched.
+- `XXXLexicoUnorderedRungH` reports "OK Saw expected exception": R-457's strict `LEXICO` is untouched.
 - `IntMapSymdiffSingleton` and the NaN line were added after this run, as tests only. They pass through the harness (section 2).
 
 The ladder subset (`gate.md`, "The ladder regression") ran with the drivers copied under `tmp/rung-tuple-orders/ladder/`. By the rule no file qualifies: the compiled path reads none of the edited declarations. Its programs link the compiler's library, and a program importing `IntMap` or `Reflect` stops at the api's names, which the rung does not touch.
@@ -242,10 +242,10 @@ Unchanged in both runs:
 - `BIG LEXICO [i <- 0#3] (i CMP 1)` is `LessThan`, and `LessThan LEXICO: Unordered` is `LessThan`.
 
 Measured by the skeptic, old code against the rung's tree, and not in the table above (`SKEPTIC.md`):
-- `(1,2) < (1,2.5)`, `(1,2) < (1.5,2)`, `(1,2.5) <= (1,3)` and `(1,2,3) < (1,2,3.5)` go from `true` to a refusal, `(1,2) CMP (1,2.5)` from `LessThan`, and `(1,2) < (widen(1),2)` from `false`: walk takes the element type of a position whose numbers have two run-time types at their join, which is no partial order (row 511). `TupleOrderMixedRefused` pins the first. Operands declared with one type, `p: (ZZ32,RR64) = (1,2)`, compare as before.
+- `(1,2) < (1,2.5)`, `(1,2) < (1.5,2)`, `(1,2.5) <= (1,3)` and `(1,2,3) < (1,2,3.5)` go from `true` to a refusal, `(1,2) CMP (1,2.5)` from `LessThan`, and `(1,2) < (widen(1),2)` from `false`: walk takes the element type of a position whose numbers have two run-time types at their join, which is no partial order (R-511). `TupleOrderMixedRefused` pins the first. Operands declared with one type, `p: (ZZ32,RR64) = (1,2)`, compare as before.
 - `(1,2,(3,4)) < (1,3,(0,0))` goes from `true`, and `(1,(2,3)) CMP (2,(0,0))` from `LessThan`, to a refusal: a pair as the last or the second element, of the nested pair's kind.
 - `(1, fn (x:ZZ32) => x) < (2, fn (x:ZZ32) => x)` and `(1, Nothing[\ZZ32\]) < (2, Nothing[\ZZ32\])` go from `true` to a refusal: a function and a `Maybe` as an element, of the `()` kind.
-- `LexicographicReduction.isLeftZero(Unordered)` goes from `true` to a refusal, "Failed to find any matching overload, args = (Unordered)": the reduction's `isLeftZero` is now declared over `TotalComparison` only, as the curator's decision on row 582 says, and the team's `Comparison` overload answered `true`.
+- `LexicographicReduction.isLeftZero(Unordered)` goes from `true` to a refusal, "Failed to find any matching overload, args = (Unordered)": the reduction's `isLeftZero` is now declared over `TotalComparison` only, as the curator's decision on R-582 says, and the team's `Comparison` overload answered `true`.
 - `EqualTo LEXICO (fn (): Comparison => Unordered)` goes from a stop, "Failed to find any matching overload, args = (EqualTo,FnExpr ... ()->Comparison ...)", to `Unordered`, and `LessThan LEXICO` of it from the same stop to `LessThan`: a thunk declared to return `Comparison` reaches the new arms (section 1.2). `ComparisonLazyLexico` asserts these.
 
 The pins are both the revival's lines (climb batch 8 rung M; climb batch 10 rung N), not the team's:
@@ -259,11 +259,11 @@ The pins are both the revival's lines (climb batch 8 rung M; climb batch 10 rung
 
 ## 7. What the specification settles, and the sentences made false
 
-`Specification/advanced-lib/comparison.tex` settles row 582's answers (`:78-81`) and the lazy `LEXICO`'s (`:65-76`, `:168-180`). The text is silent on tuple comparisons (`opr-overview.tex:276-295`) and on `IntMap`.
+`Specification/advanced-lib/comparison.tex` settles R-582's answers (`:78-81`) and the lazy `LEXICO`'s (`:65-76`, `:168-180`). The text is silent on tuple comparisons (`opr-overview.tex:276-295`) and on `IntMap`.
 
 No sentence of the specification is made false. The grep in the provenance's spec line prints nothing for `IntMap`, `genComb` and `members()`, and no `\revision` box or Appendix I Effect names tuple comparisons, `isLeftZero` or `Reflect`.
 
-One sentence was already false before the rung, measured in passing on both paths: `Specification/basic/operators/opr-overview.tex:286-287`, "Comparison of floating-point values throws \TYP{FloatingComparisonError} if either argument is a \TYP{NaN}" (row 672).
+One sentence was already false before the rung, measured in passing on both paths: `Specification/basic/operators/opr-overview.tex:286-287`, "Comparison of floating-point values throws \TYP{FloatingComparisonError} if either argument is a \TYP{NaN}" (R-672).
 
 Part IV renders the three new `LEXICO` api lines and the ten new headers when the PDF is rebuilt.
 
@@ -278,7 +278,7 @@ Part IV renders the three new `LEXICO` api lines and the ten new headers when th
 2. New api declarations: the three `LEXICO` lines (`Library/FortressLibrary.fsi:105`, `:135`, `:167`) and none beyond. `isLeftZero`'s parameter type changed (`:93`). No team declaration was removed; the team's comment at `Library/FortressLibrary.fss:4448` (base) was.
 3. Walk's load check of the three `LEXICO` arms: walk loads the library with them, since every suite test ran. The overloading stage's answer: `@@PROBE checkApi FortressLibrary -> errors=0` and the distance's `kind overloading 0`.
 4. The count's total stays 1 while its api rows are all 0. Once the api is clean, the count reaches the component check, whose first error is `FortressLibrary.fss:1307:10` "Missing parameter type for i" (`:1304` at the base; PLAN item 47). See section 3.
-5. Row 488's site at `:130` moved: "Function body has type TotalComparison, but declared return type is BigReduction[\..\]" is gone from the distance (section 3). Row 488 says the checker's errors in big operators' bodies depend on what it queried earlier in the run, and that one build's runs agree. The edit adds the `LEXICO` declarations the checker queries. No site came behind the 17.
+5. R-488's site at `:130` moved: "Function body has type TotalComparison, but declared return type is BigReduction[\..\]" is gone from the distance (section 3). R-488 says the checker's errors in big operators' bodies depend on what it queried earlier in the run, and that one build's runs agree. The edit adds the `LEXICO` declarations the checker queries. No site came behind the 17.
 6. A library caller that compares a triple with an unordered element: `Reflect`'s `members` (`Library/Reflect.fss:135-145` at the base). The interpreter suite found it through `ReflectTest` and `ReflectiveQuickCheckTest`, and it is repaired in `Reflect.fss` (section 1.5), a file outside the brief's list. No suite test compares a pair of pairs.
 7. Each `genComb` body's precedent line: section 1.4. Walk now runs `EmptyIM.genComb`, `SingletonIM.genComb` and `NodeIM.genComb` for `combine`, where it stopped. No other `IntMap` dispatch changes (`IntMapTest` and `mapCombine` are green).
 8. A team test line changed: none. The two pins changed are the revival's.
@@ -290,7 +290,7 @@ Part IV renders the three new `LEXICO` api lines and the ten new headers when th
    - Not taken: way 1c's `StandardTotalOrder`, which refuses floats; bounding only the first element, which leaves `b1 < b2` refused; leaving the operators and the 17 sites (the judgement's other ways).
    - Evidence: `explorations/reviews/tuple-comparisons-judgement.md` section 3; `0948c2b1c`'s `PCMP`.
 2. **`Unordered => false`**, the default.
-   - Not taken: keeping today's stop (a `MatchFailure`), which the judgement names for the curator; throwing `FloatingComparisonError` as `opr-overview.tex:286-287` says of floats, which the library's `RR64` does not do (row 672).
+   - Not taken: keeping today's stop (a `MatchFailure`), which the judgement names for the curator; throwing `FloatingComparisonError` as `opr-overview.tex:286-287` says of floats, which the library's `RR64` does not do (R-672).
    - Evidence: `RR64`'s `<` (`.fss:442`), `numbers.tex:372-376`.
 3. **A second refusal test**, `TupleOrderUnitRefused`, beyond the brief's list. The judgement read a pair with `()` as "a stop either way", but the base answers `true` (section 6), so the change of value needed a pin.
    - Not taken: reporting it without a test.
@@ -313,29 +313,29 @@ Part IV renders the three new `LEXICO` api lines and the ten new headers when th
    - Not taken: one line everywhere (the component's triples ran past 150 characters).
 9. **The count and the distance not rerun after the last edit.** The last code edit (`Reflect.fss`) is outside both stages' inputs (section 3).
    - Not taken: a second distance run (20 minutes of one core) on identical input.
-10. **Two pins of today's values for two defects met in passing** (rows 671 and 672), home 3.
+10. **Two pins of today's values for two defects met in passing** (R-671 and R-672), home 3.
     - Not taken: repairing `NodeIM`'s `SYMDIFF` here (not the rung's row); leaving them unrecorded.
 
 ## 10. Defects and their homes
 
-- Row 634's tuple half (17 sites): home 1, repaired; tested by `TupleOrderBounds`, `TupleOrderNestedRefused`, `TupleOrderUnitRefused` and the distance. The row gets a note and stays open for the list half.
-- Row 582: home 1, repaired; tested at `LibraryMeetDeclarations.fss:33-35`. It closes.
-- Row 667: home 1, repaired; tested by `IntMapCombine`. It closes.
-- `Unordered LEXICO: x` stopped walk, since no declaration took a thunk with `Unordered` on the left, and so did any comparison on the left of a thunk declared to return `Comparison`: home 1, repaired by the lazy `LEXICO`; tested by `TupleOrderBounds` (`lexico()`) and the skeptic's `ComparisonLazyLexico`. No row: it is part of row 634's repair.
+- R-634's tuple half (17 sites): home 1, repaired; tested by `TupleOrderBounds`, `TupleOrderNestedRefused`, `TupleOrderUnitRefused` and the distance. The row gets a note and stays open for the list half.
+- R-582: home 1, repaired; tested at `LibraryMeetDeclarations.fss:33-35`. It closes.
+- R-667: home 1, repaired; tested by `IntMapCombine`. It closes.
+- `Unordered LEXICO: x` stopped walk, since no declaration took a thunk with `Unordered` on the left, and so did any comparison on the left of a thunk declared to return `Comparison`: home 1, repaired by the lazy `LEXICO`; tested by `TupleOrderBounds` (`lexico()`) and the skeptic's `ComparisonLazyLexico`. No row: it is part of R-634's repair.
 - `Reflect`'s members refused under the bound: home 1, made by this change and repaired in it; tested by `ReflectTest` and `ReflectiveQuickCheckTest`. No row.
 - `NodeIM`'s `SYMDIFF` with a `SingletonIM` keeps only the singleton nearest the other key. Under walk, `{0,1,2} SYMDIFF {5}` is `{2,5}` and `{0,1,2} SYMDIFF {1}` is `{}` (old code, probe `ProbeSymdiff.fss`); the cause is `Library/IntMap.fss:544-545` at the base, `self.seek(other.key) SYMDIFF other`.
   - Home 3: the specification is silent on `IntMap`.
-  - `IntMapSymdiffSingleton` pins today's values beside the reverse order's right ones; row 671.
+  - `IntMapSymdiffSingleton` pins today's values beside the reverse order's right ones; R-671.
 - A float compared with a NaN answers `false` on both paths: walk, and the compiled `NanLess` probe ("nan < 1.0 is  false", "nan >= 1.0 is  false"). But `opr-overview.tex:286-287` says the comparison throws `FloatingComparisonError`, while `numbers.tex:372-376` gives `QQ`'s 0/0 `false` "for compatibility with floating-point arithmetic".
   - Home 3: the two passages disagree.
-  - `TupleOrderBounds` pins `nan < 1.0` as `false`; row 672.
+  - `TupleOrderBounds` pins `nan < 1.0` as `false`; R-672.
 
 ## 11. Programs run old against new
 
 - The probe `ProbeTupleOrder.fss` (section 6), on the old code and on the rung's tree.
 - The rung's seven test files through the harness: old (`Tests run: 7, Failures: 5`) and new (`OK (7 tests)`).
-- `ProbeSymdiff.fss` on the old code (row 671).
-- `NanLess.fss` under walk and compiled, on the rung's tree (row 672; the compiled path does not read the edited files).
+- `ProbeSymdiff.fss` on the old code (R-671).
+- `NanLess.fss` under walk and compiled, on the rung's tree (R-672; the compiled path does not read the edited files).
 
 ## 12. Commands worked out
 

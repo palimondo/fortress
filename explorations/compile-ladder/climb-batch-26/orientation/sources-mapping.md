@@ -6,9 +6,9 @@
 
 "Traits and objects", the self-typed trait's second paragraph, last sentence.
 
-- Old: "Walk loads the library's pairs, but refuses such a pair where a program's own component declares both (row 804)."
+- Old: "Walk loads the library's pairs, but refuses such a pair where a program's own component declares both (R-804)."
 - New: "Walk reads `self` in the same way, so it loads such a pair in the library and in a program's own component. Walk still refuses the pair in two cases:", then a list of two items: `T` is self-typed only through another self-typed trait that it extends; the method has static parameters of its own.
-- Sources: F-318; F-277 (changed); P-157, P-152; row 804, FIXED (`c41c3d2b0`, `explorations/fortress-gap-ledger.md:414`); `explorations/compile-ladder/rung-walk-vector-scalar/REPORT.md:104-111`; `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:814-817` (`traitMethod`: no static parameters of its own), `:845-867` (`selfTypeParameter`: a directly self-typed trait only).
+- Sources: F-318; F-277 (changed); P-157, P-152; R-804, FIXED (`c41c3d2b0`, `explorations/fortress-gap-ledger.md:414`); `explorations/compile-ladder/rung-walk-vector-scalar/REPORT.md:104-111`; `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:814-817` (`traitMethod`: no static parameters of its own), `:845-867` (`selfTypeParameter`: a directly self-typed trait only).
 
 ## Changed in the fix round
 
@@ -16,7 +16,7 @@ Each change is from `cold-read.md`, section 2 (item numbers below). Meaning is u
 
 - "Traits and objects", walk's two refusals (item 2): framed as walk's load check, not the verdict. They cite no ledger row, and the checker's definition of a self-typed trait takes both branches.
 - "Traits and objects", the definition's second branch (item 6): "a self-typed trait that `T` extends at `X`" becomes an example, `trait T[\X extends U[\X\]\] extends U[\X\]`. Source: `OverloadedFunction.java:836-844`, the comment of `selfTypeParameter`.
-- "Traits and objects", the exclusion rule under walk (item 4): "applies no instantiation exclusion" becomes "does not apply the rule", and the refusal is read as "not excluding". Row 416.
+- "Traits and objects", the exclusion rule under walk (item 4): "applies no instantiation exclusion" becomes "does not apply the rule", and the refusal is read as "not excluding". R-416.
 - "Numbers", the tied declarations (item 9): "differ only at the positions of the call's numerals".
 - "Static parameters", the code generator and `where` (item 11): "compiles" becomes "accepts".
 - "Reductions", `simpleJoin` (item 10): "The team's tests declare `simpleJoin` so".
@@ -31,5 +31,5 @@ Replace the line for "Traits and objects", the self type in the exclusion test (
 
 ## Not placed here
 
-- Rows 893 and 894, walk's new departures: `interpreter.md`, "What walk checks", as the admission says.
+- R-893 and R-894, walk's new departures: `interpreter.md`, "What walk checks", as the admission says.
 - The scratch demonstration with `Number`'s `comprises` clause removed: evidence only, for `sources.md` if anywhere.

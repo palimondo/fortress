@@ -14,9 +14,9 @@ Result: 12 applied (8 as the check passed them, 4 with the check's corrections),
 | 364 | apply, corrected | The check's one failure: `EvaluatorBase.java:601-602` reads each argument's run-time type and unifies nothing. Confirmed: `:601-602` is `for (FValue a : args) { FType at = a.type();`; a lone `T`'s argument is set aside (`:625-632`) and takes `narrowest(...)` (`:645`); the unification (`:637`) is for a type that only mentions `T`. Correction, the check's in substance, reworded to fit: "By reading: the inference takes each argument's run-time type (`interpreter/evaluator/EvaluatorBase.java:602` at d4d454f9d); a lone `T` takes the narrowest (`:645`)." The check's own wording, with "and" added, ran to 1,201 characters. Line 1,191. |
 | 369 | apply | The check passes it. Spot-checked: `FortressLibrary.fss:4402`, `:4410`, `:4412` (`cast[\Object\](b).asString`) and `:4513`. |
 | 371 | apply | The check passes it. Spot-checked: `TypeHierarchyChecker.scala:298-300` and `:307-308` hold the two messages. |
-| 374 | apply | The check passes it; its citations are row 369's. |
+| 374 | apply | The check passes it; its citations are R-369's. |
 | 405 | apply | The check passes it. Spot-checked: `STypeEnv.scala:72-75` and `:200` throw "Missing parameter type for". Its spec cell `silent` beside `NEGATIVE-VERIFIED` is review-queue item 265, already open; the verdict does not wait on it. |
-| 407 | apply | The check passes it. Spot-checked: `SymbolicType.java:80`, `FType.java:209`. Spec `silent`: item 265, as for row 405. |
+| 407 | apply | The check passes it. Spot-checked: `SymbolicType.java:80`, `FType.java:209`. Spec `silent`: item 265, as for R-405. |
 | 416 | apply | The check passes it. Spot-checked: `OverloadedFunction.java:587-602` raises "... are unrelated (neither subtype, excludes, nor equal) ...". |
 | 430 | apply | The check passes it. Spot-checked: `Constructor.java:182-183` builds the `GHashMap`, `:348-349` iterates it. |
 | 436 | apply, corrected | The check's one failure: the two fallbacks' lines were one off. Confirmed: `FortressLibrary.fss:3394` is `else => cast[\T\](0)` and `:3411` is `else => cast[\T\](1)`, the same at `d4d454f9d`; `:3393` is the `RR64` clause's `cast[\T\](v)`. Correction: "(`:3393`)" to "(`:3394`)", "(`:3410`)" to "(`:3411`)". Line 1,191. |
@@ -27,4 +27,4 @@ None proposed, none applied. The seven `XXX` reproducers that `closes.txt` names
 
 ## The chunk's questions
 
-`questions.md` has no investigate question. Its items 1 and 3 are probes that could later confirm a measurement; the new lines state no more than the records hold (row 340's last shape now says walk is unmeasured; row 436 cuts the `Vector[\RR64,3\]` case). Its item 4 is review-queue item 265. None is queued.
+`questions.md` has no investigate question. Its items 1 and 3 are probes that could later confirm a measurement; the new lines state no more than the records hold (R-340's last shape now says walk is unmeasured; R-436 cuts the `Vector[\RR64,3\]` case). Its item 4 is review-queue item 265. None is queued.

@@ -1,4 +1,4 @@
-<!-- Conformance review of compile-path ladder rungs 5 to 8 (9373985b4, 54861b62a, 2027f519b, 40216550c), asked for by Pavol on 2026-09-17 through the coordinator: did these rungs fill their gaps in the spirit of the original team's design, or are they point solutions that make tests pass. Written by a review worker that read the commit diffs, the rung reports, the specification, the interpreter library, the compiler prelude and the compiler's own phases; no source file, ledger, or configuration was edited, nothing was built, and nothing was run. Rungs 1 to 4 are another worker's. The brief's original framing treated the rungs' record-and-continue choice on ledger row 317 as a discipline failure; Pavol challenged that, the coordinator withdrew it, and the sections on that question were rewritten against row 317's actual contents rather than caveated. -->
+<!-- Conformance review of compile-path ladder rungs 5 to 8 (9373985b4, 54861b62a, 2027f519b, 40216550c), asked for by Pavol on 2026-09-17 through the coordinator: did these rungs fill their gaps in the spirit of the original team's design, or are they point solutions that make tests pass. Written by a review worker that read the commit diffs, the rung reports, the specification, the interpreter library, the compiler prelude and the compiler's own phases; no source file, ledger, or configuration was edited, nothing was built, and nothing was run. Rungs 1 to 4 are another worker's. The brief's original framing treated the rungs' record-and-continue choice on ledger R-317 as a discipline failure; Pavol challenged that, the coordinator withdrew it, and the sections on that question were rewritten against R-317's actual contents rather than caveated. -->
 
 # Rungs 5 to 8 against the specification, the team's built intent, and the design record
 
@@ -36,7 +36,7 @@ The interpreter implements the four forms at `Library/FortressLibrary.fss:4057-4
 
 The compiler prelude's `trait String` collapses the interpreter's `(self, a:String)` and `(self, a:Any)` pairs into a single `(self, b:Object)` for `||`, `|||` and `juxtaposition` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:387-389`), so the rung's single `(self, b:Object)` at `:390` follows the file's own collapse and is not the rung's invention.
 
-Two narrowings remain, both named in the commit message and in ledger row 316: the prefix `//(self)` and the left-operand-at-`Any` form `(a:Any, self)` are not supplied, so `5 // "x"` and a leading `// s` are still undefined on the compiled path; and the separator is `makeCharacter(10)`, that is LF, where the interpreter uses the platform's `lineSeparator`.
+Two narrowings remain, both named in the commit message and in ledger R-316: the prefix `//(self)` and the left-operand-at-`Any` form `(a:Any, self)` are not supplied, so `5 // "x"` and a leading `// s` are still undefined on the compiled path; and the separator is `makeCharacter(10)`, that is LF, where the interpreter uses the platform's `lineSeparator`.
 
 `Object` is strictly below `Any` in this world (`CompilerBuiltin.fss:337`, `trait Object extends Any`; `AnyType.fss:15`, `trait Any end`), so the collapse is not literally total, but it is the collapse the team already made for `||` in the same trait, which is the relevant precedent.
 
@@ -122,7 +122,7 @@ One thing the spec is not silent about, and which matters below: wrapping is a n
 
 It sits three lines below `:472-481`, which rung 6 cited by line number the same day. The rung read the file, took the lines above the comment, and did the thing the comment forbids without mentioning that the comment exists.
 
-Its precondition is unmet: coercion is not implemented. Ledger row 19 is NEGATIVE-VERIFIED, "coercion declarations parse and are then ignored by both walk and typecheck", and the rung's own framing says the same thing from the other side — "because an applicable `IntLiteral` overload is always found, coercion to `ZZ32` or `ZZ64` never runs". Filling the bodies makes the precondition permanently unmeetable for these operators.
+Its precondition is unmet: coercion is not implemented. Ledger R-19 is NEGATIVE-VERIFIED, "coercion declarations parse and are then ignored by both walk and typecheck", and the rung's own framing says the same thing from the other side — "because an applicable `IntLiteral` overload is always found, coercion to `ZZ32` or `ZZ64` never runs". Filling the bodies makes the precondition permanently unmeetable for these operators.
 
 The mechanism the team built for compiled literal arithmetic is the folding phase, not a run-time helper: `IntegerLiteralFoldingVisitor.java:64-69` folds `+ BOXPLUS DOTPLUS` and `- BOXMINUS DOTMINUS` and `BY BOXCROSS DOTCROSS DOT BOXDOT juxtaposition` in `BigInteger`, `:143-158` folds prefix `-` and `|_|`, and `:70-76` even carries the division-by-zero cases into `Infinity`, `NegativeInfinity` and `UndefinedNumber`.
 
@@ -130,7 +130,7 @@ Rung 7's helper covers `add`, `sub`, `mul`, `neg` — a strict subset of the fol
 
 The helper's own shape is only half the team's. The interpreter's `IntLiteral` glue holds a `BigInteger` in the value and reads it with `getLit()` (`interpreter/glue/prim/IntLiteral.java:40-42`); rung 7's `simpleIntLiteralArith.java:25-27` does `new BigInteger(a.toString())` on every operand of every operation and formats back on the way out.
 
-That is forced by the compiler world's `FIntLiteral` representation (`compiler/runtimeValues/FIntLiteral.java:21-37`, the "store-the-relevant-form-in-one-field trick"), so it is not a free choice — but its consequence is that all untyped-literal integer arithmetic on the compiled path now goes through a decimal parse and a decimal format per operation, which is the same defect class as ledger row 302's finding that the `FFloatLiteral` decimal round trip is about 30 % of the compiled scalar loop's gap, and which `PLAN.md` step 2 names as one of the two runtime defects to remove.
+That is forced by the compiler world's `FIntLiteral` representation (`compiler/runtimeValues/FIntLiteral.java:21-37`, the "store-the-relevant-form-in-one-field trick"), so it is not a free choice — but its consequence is that all untyped-literal integer arithmetic on the compiled path now goes through a decimal parse and a decimal format per operation, which is the same defect class as ledger R-302's finding that the `FFloatLiteral` decimal round trip is about 30 % of the compiled scalar loop's gap, and which `PLAN.md` step 2 names as one of the two runtime defects to remove.
 
 One point in the rung's favour, which its report does not make and which matters: the folder is exact, so the compiler world's own design already answers literal arithmetic in arbitrary precision, and the compiler world's `ZZ32` arithmetic is **checked**, not wrapping — `nativeHelpers/simpleIntArith.java:74-76,94-98`, `intOverflowingMul` throws `fortress.CompilerBuiltin$IntegerOverflow`.
 
@@ -182,7 +182,7 @@ That is the strongest possible standard-2 evidence: the team built the reduction
 
 The interpreter's version is `opr SUM[\T extends Number\](): Comprehension[\T,Number,Number,Number\]` and `opr SUM[\T extends Number\](g: Generator[\T\]): Number` (`Library/FortressLibrary.fsi:1820-1822`, bodies `.fss:3041-3045`) over `SumReduction`, which extends `CommutativeMonoidReduction[\Number\]` and declares `DistributesOver` relations to the max and min reductions (`FortressLibrary.fss:3021-3040`).
 
-So the generic form is a real destination and the monomorphic form is a stopgap — but it is the team's own stopgap, the same one they took for `BIG MAX`, `ReductionZZ32`, `ReductionString` and `GeneratorZZ32` throughout `CompilerLibrary`, and undoing it means building the generator tower, which is precisely the half of ledger row 74 the rung left open and said it was leaving open.
+So the generic form is a real destination and the monomorphic form is a stopgap — but it is the team's own stopgap, the same one they took for `BIG MAX`, `ReductionZZ32`, `ReductionString` and `GeneratorZZ32` throughout `CompilerLibrary`, and undoing it means building the generator tower, which is precisely the half of ledger R-74 the rung left open and said it was leaving open.
 
 One unverified consequence worth a probe rather than a claim: the interpreter's `SUM` returns `Number` while the rung's returns `ZZ32`, and the compiler world's `ZZ32` addition is checked (`simpleIntArith.java:62-72,94-98`), so a sum that overflows 32 bits may throw compiled where the interpreter answers. No test in the tree covers it.
 
@@ -196,7 +196,7 @@ The rung does not weaken any of this; it uses the mechanism as the team left it.
 
 ### Verdict: in the spirit
 
-Four lines in the team's own idiom, over the team's own unused reduction object, in the parser's own spelling, with the residual scope named in the commit and in ledger row 74.
+Four lines in the team's own idiom, over the team's own unused reduction object, in the parser's own spelling, with the residual scope named in the commit and in ledger R-74.
 
 The monomorphic form is a stopgap that will need undoing when the generator tower lands, and the rung says so.
 
@@ -258,27 +258,27 @@ I looked for an in-scope containment and there is none. The wrap is in the emitt
 
 So rung 6 had exactly two moves: land the comparisons with a verified row naming the defect and its fix, or refuse the rung. POSITIONS.md (2026-09-17) rules out the second. It made the only correct one.
 
-Row 317 is the artefact that makes that judgement stand, and it meets the standard a deferred defect has to meet: NEGATIVE-VERIFIED; a specification citation, `basic/expressions/literals.tex:83-85`; probes kept both ways with outputs committed under `compile-ladder/rung6/probes/`; the exact location of the fix and the exact form of it, "the two narrow branches need to test the signed range rather than `bitLength`"; the statement that no library edit reaches it; and the consequence in the row's own words, "Surfaced by rung 6 ..., which turned the loud half of it into a quiet one". A row a later rung can execute from without rediscovering anything is the ledger working, not a rung evading.
+R-317 is the artefact that makes that judgement stand, and it meets the standard a deferred defect has to meet: NEGATIVE-VERIFIED; a specification citation, `basic/expressions/literals.tex:83-85`; probes kept both ways with outputs committed under `compile-ladder/rung6/probes/`; the exact location of the fix and the exact form of it, "the two narrow branches need to test the signed range rather than `bitLength`"; the statement that no library edit reaches it; and the consequence in the row's own words, "Surfaced by rung 6 ..., which turned the loud half of it into a quiet one". A row a later rung can execute from without rediscovering anything is the ledger working, not a rung evading.
 
-Rung 7's widening of the row is the same call on the same reasoning and I judge it the same way. The finding against rung 7 in this review is not about row 317 and does not depend on it.
+Rung 7's widening of the row is the same call on the same reasoning and I judge it the same way. The finding against rung 7 in this review is not about R-317 and does not depend on it.
 
 ### Does the specification settle it, and what follows for process
 
 It settles it, against the implementation, and that matters for what the correct process response is.
 
-Row 317 already carries `literals.tex:83-85`, which fixes the numeral's value as `v` interpreted in radix ten. The second half is not in the row and should be: `basic-lib/basic-integers.tex:369-370` and `:400-401` give wrapping and saturating their own operator spellings and say ordinary operations "never need to wrap or saturate", so a silent wrap is not an implementation liberty in this language, and the compiler world's own `ZZ32` throws `IntegerOverflow` rather than wrap (`simpleIntArith.java:74-76,94-98`).
+R-317 already carries `literals.tex:83-85`, which fixes the numeral's value as `v` interpreted in radix ten. The second half is not in the row and should be: `basic-lib/basic-integers.tex:369-370` and `:400-401` give wrapping and saturating their own operator spellings and say ordinary operations "never need to wrap or saturate", so a silent wrap is not an implementation liberty in this language, and the compiler world's own `ZZ32` throws `IntegerOverflow` rather than wrap (`simpleIntArith.java:74-76,94-98`).
 
 Because the spec settles it, this is not the case POSITIONS.md (2026-09-17) is about. That position governs "a divergence the specification does not settle". This is a plain conformance defect with a known site and a known fix, so the response owed is not a fork, not a halt and not a deeper architectural pass — it is a verified row and a scheduled rung, which is what exists.
 
-What follows is about ranking rather than about either rung: a NEGATIVE-VERIFIED row that violates the specification, is silent, has a known two-site fix and is the third member of a class the ledger already annotates "The most dangerous item here" (row 79) should outrank further library rungs on the same trait. Which rung comes next is the coordinator's call and not the worker's, which is the subject of the next section.
+What follows is about ranking rather than about either rung: a NEGATIVE-VERIFIED row that violates the specification, is silent, has a known two-site fix and is the third member of a class the ledger already annotates "The most dangerous item here" (R-79) should outrank further library rungs on the same trait. Which rung comes next is the coordinator's call and not the worker's, which is the subject of the next section.
 
 ### The reporting question, about the loop and not the rungs
 
 The decision to keep climbing over a known silent divergence was taken inside the loop, written into a ledger row and two rung reports, and never put to Pavol as a decision at the time. I think that is a defect of the loop's reporting surface, and it is separable from the rungs' engineering, which was correct.
 
-The rungs discharged what a rung can discharge. Row 317 is complete; both commit messages state the consequence in their opening paragraphs rather than burying it; the probes are committed both ways. Nothing was concealed and nothing was under-recorded.
+The rungs discharged what a rung can discharge. R-317 is complete; both commit messages state the consequence in their opening paragraphs rather than burying it; the probes are committed both ways. Nothing was concealed and nothing was under-recorded.
 
-What has no owner is the step above. POSITIONS.md says "A decision made inside a worker's report and recorded in one line is a decision not made; flag it to him at the time", and nothing in the loop carries a row of this class out of the ledger and into a message. The ledger is an accumulator, not an alarm: rows 79, 317 and the unrecorded `2147483647 · 2` case are three members of one class — the compiled path silently answering differently from the interpreter — and no mechanism ranks that class, raises it, or reports that it grew twice in one day.
+What has no owner is the step above. POSITIONS.md says "A decision made inside a worker's report and recorded in one line is a decision not made; flag it to him at the time", and nothing in the loop carries a row of this class out of the ledger and into a message. The ledger is an accumulator, not an alarm: R-79, R-317 and the unrecorded `2147483647 · 2` case are three members of one class — the compiled path silently answering differently from the interpreter — and no mechanism ranks that class, raises it, or reports that it grew twice in one day.
 
 The concrete gap, stated so it can be fixed: there is no rule that opening or widening a NEGATIVE-VERIFIED row of the silent-divergence class is surfaced at the time, and no derived view that lists that class. Both are cheap. That is my answer to whether the non-surfacing was a rung failure: it was not, and looking for it in the rungs is looking in the wrong place.
 
@@ -294,11 +294,11 @@ That makes this a small codegen-plus-runtime rung with its own test, not a two-c
 
 The rung 6 repair agent's claim is correct and is narrower than the truth.
 
-`ZZ64.coerce(x: IntLiteral) = x.asZZ64` was at `CompilerBuiltin.fss:557` when rung 6 cited it and is at `:562` now, because rung 7 inserted a five-line `import java` block above it; ledger row 317's citation of `:557` is stale as of `2027f519b`.
+`ZZ64.coerce(x: IntLiteral) = x.asZZ64` was at `CompilerBuiltin.fss:557` when rung 6 cited it and is at `:562` now, because rung 7 inserted a five-line `import java` block above it; ledger R-317's citation of `:557` is stale as of `2027f519b`.
 
 There are five coercions out of `IntLiteral`, and every one of them reads the value after the wrap has already happened, because the wrap is in the emitted constant and not in any getter.
 
-`ZZ.coerce(x: IntLiteral) = x.asZZ` (`CompilerBuiltin.fss:501`) goes through `FIntLiteral.asZZ()`, which is `FZZ.make(this.toString())` (`FIntLiteral.java:92-94`), and `toString()` renders the wrapped `smallerVal`. So `a: ZZ = 4294967295` is `-1` in the type the spec defines as "all finite integers" (`basic-lib/basic-integers.tex:16-17`). This is the worst of the five and is not called out in row 317.
+`ZZ.coerce(x: IntLiteral) = x.asZZ` (`CompilerBuiltin.fss:501`) goes through `FIntLiteral.asZZ()`, which is `FZZ.make(this.toString())` (`FIntLiteral.java:92-94`), and `toString()` renders the wrapped `smallerVal`. So `a: ZZ = 4294967295` is `-1` in the type the spec defines as "all finite integers" (`basic-lib/basic-integers.tex:16-17`). This is the worst of the five and is not called out in R-317.
 
 `ZZ64.coerce` (`:562`) returns the wrapped `long` for both affected ranges.
 
@@ -316,7 +316,7 @@ Since the folder emits `makeIntLiteralExpr` with a `BigInteger` result (`Integer
 
 ## Genuine defects found, ranked
 
-1. **`CodeGen.forIntLiteralExpr`'s two off-by-one range tests** (`CodeGen.java:3864,3874`) — a specification violation against `literals.tex:83-85` and `basic-lib/basic-integers.tex:369-370`, silent, reaching five coercion paths and the folder's output, with the `ZZ32` range check defeated as a side effect. Correctly deferred by rungs 6 and 7 to a codegen rung and correctly recorded as row 317; the finding here is what the row still lacks — the `ZZ` half, the defeated `ZZ32` check, the second spec citation, and that the repair is coupled to `FIntLiteral.asNN32`/`asNN64`. It should be the next rung on this trait.
+1. **`CodeGen.forIntLiteralExpr`'s two off-by-one range tests** (`CodeGen.java:3864,3874`) — a specification violation against `literals.tex:83-85` and `basic-lib/basic-integers.tex:369-370`, silent, reaching five coercion paths and the folder's output, with the `ZZ32` range check defeated as a side effect. Correctly deferred by rungs 6 and 7 to a codegen rung and correctly recorded as R-317; the finding here is what the row still lacks — the `ZZ` half, the defeated `ZZ32` check, the second spec citation, and that the repair is coupled to `FIntLiteral.asNN32`/`asNN64`. It should be the next rung on this trait.
 
 2. **The compiled path now answers a literal expression two different ways depending on whether the operands are named** — folded and correct for `println (4294967295 + 1)`, run-time and wrong for `p39`'s variable form. New with rung 7, unrecorded anywhere, reasoned from `IntegerLiteralFoldingVisitor.java:162-168` and `PhaseOrder.java:142` and not yet run.
 
@@ -324,9 +324,9 @@ Since the folder emits `makeIntLiteralExpr` with a `BigInteger` result (`Integer
 
 4. **`ProjectFortress/compiler_tests/IntegerLiteralsFolding.fss` has no `.test` file**, so the team's only test of the folding phase is dark (`map/test-coverage.md:112`). Writing the missing `.test` file is the smallest possible rung, and had it been written first it would have led the climb to the folder before rung 7 built a second one.
 
-5. **Rung 7 introduced a decimal round trip per arithmetic operation** on the compiled path (`simpleIntLiteralArith.java:25-31`), the same defect class as ledger row 302's `FFloatLiteral` re-parse, on the path `PLAN.md` step 2 is trying to make fast. Forced by `FIntLiteral`'s representation, so it is a design consequence rather than a mistake, but it belongs on the performance record.
+5. **Rung 7 introduced a decimal round trip per arithmetic operation** on the compiled path (`simpleIntLiteralArith.java:25-31`), the same defect class as ledger R-302's `FFloatLiteral` re-parse, on the path `PLAN.md` step 2 is trying to make fast. Forced by `FIntLiteral`'s representation, so it is a design consequence rather than a mistake, but it belongs on the performance record.
 
-6. **Ledger row 317 cites `CompilerBuiltin.fss:557` for `ZZ64.coerce`**, which rung 7 shifted to `:562` five hours later. Small, but it is the citation the row rests on.
+6. **Ledger R-317 cites `CompilerBuiltin.fss:557` for `ZZ64.coerce`**, which rung 7 shifted to `:562` five hours later. Small, but it is the citation the row rests on.
 
 7. **Rung 5's LF against the interpreter's `lineSeparator`** (`CompilerBuiltin.fss:390` against `Library/String.fss:557`) is a latent compiled-against-interpreted output divergence on any platform whose line separator is not LF. Invisible here, real elsewhere, and not in the ledger.
 
@@ -336,9 +336,9 @@ Since the folder emits `makeIntLiteralExpr` with a `BigInteger` result (`Integer
 
 I have added nothing. These are proposals.
 
-**Amend row 317**, four additions: that `ZZ.coerce(x: IntLiteral) = x.asZZ` (`CompilerBuiltin.fss:501`) puts `-1` into the type the spec defines as all finite integers, which is the row's strongest single statement and is currently absent; that `ZZ32.coerce` defeats `FIntLiteral.asZZ32`'s own range check rather than merely returning a wrong value; that the repair is `l <= 31` and `l <= 63` at `CodeGen.java:3864,3874` **coupled** to `FIntLiteral.asNN32`/`asNN64` learning to read `largerVal`, because those two currently depend on the wrap; and that the `ZZ64.coerce` citation is now `:562`.
+**Amend R-317**, four additions: that `ZZ.coerce(x: IntLiteral) = x.asZZ` (`CompilerBuiltin.fss:501`) puts `-1` into the type the spec defines as all finite integers, which is the row's strongest single statement and is currently absent; that `ZZ32.coerce` defeats `FIntLiteral.asZZ32`'s own range check rather than merely returning a wrong value; that the repair is `l <= 31` and `l <= 63` at `CodeGen.java:3864,3874` **coupled** to `FIntLiteral.asNN32`/`asNN64` learning to read `largerVal`, because those two currently depend on the wrap; and that the `ZZ64.coerce` citation is now `:562`.
 
-**Amend row 317's spec column** to add `basic-lib/basic-integers.tex:369-370,400-401`, which is what makes this a violation rather than an unaddressed case: wrapping in Fortress has its own operator spellings, so silent wrapping is not an implementation liberty.
+**Amend R-317's spec column** to add `basic-lib/basic-integers.tex:369-370,400-401`, which is what makes this a violation rather than an unaddressed case: wrapping in Fortress has its own operator spellings, so silent wrapping is not an implementation liberty.
 
 **Open a new row** for the folded-against-run-time disagreement: the same literal arithmetic answers `4294967296` when written as two literals and `0` when written through two variables, `IntegerLiteralFoldingVisitor.java:162-168` against `compile-ladder/rung7/probes/p39.*`. Status should be UNVERIFIED until someone runs the two-line probe; I did not run it.
 
@@ -346,7 +346,7 @@ I have added nothing. These are proposals.
 
 **Open a small row** for the dark `compiler_tests/IntegerLiteralsFolding.fss`: the team's own test of a phase that is wired into `compilerPhaseOrder` and has never been run in this lineage.
 
-**Amend row 316** with one sentence: the separator is LF where the interpreter's is `lineSeparator`, so the two backends' output differs on any platform whose separator is not LF.
+**Amend R-316** with one sentence: the separator is LF where the interpreter's is `lineSeparator`, so the two backends' output differs on any platform whose separator is not LF.
 
 ---
 

@@ -1,6 +1,6 @@
 # Questions for the prober, chunk c26
 
-## Row 390: does the compiled run still die with `NoSuchMethodError`?
+## R-390: does the compiled run still die with `NoSuchMethodError`?
 
 Since the row was written, `checkApplication` was rewritten (`Functionals.scala:579-631` at c124c6b65, now `typedApplication`): an attempt by subtyping "counts only the candidates that fit without a coercion the call needs", so the checker may now choose `p(Any)` alone, and the XXX test may fail at another place (the assert, or a different link error) or pass. The gate holding for the base says only that the XXX test still fails, not how.
 

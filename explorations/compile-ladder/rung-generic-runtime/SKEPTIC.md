@@ -4,15 +4,15 @@
 
 The corrections are to the record. It overstates the reach of two fixes and misses one ledger row:
 - The dispatch change moves the compiled answer for a class of arm pairs the report does not name.
-- The row 351 fix does not reach a clause inside a `do … also` arm.
+- The R-351 fix does not reach a clause inside a `do … also` arm.
 - The report says a pattern-bound name is desugarer-only, which is untrue.
-- Row 460 still says the compiled run cannot read a clause binding.
+- R-460 still says the compiled run cannot read a clause binding.
 
 Five defects I measured that the rung does not repair are in section 12 as recommended rows.
 
 Every capture below is under `explorations/compile-ladder/rung-generic-runtime/probes/skeptic/` unless a path says otherwise. Machine for every capture: nproc 4, Intel(R) Xeon(R) Processor @ 2.10GHz, 2100.000 MHz, JDK 25.0.4, the load at start in each capture's first line (1.39 to 3.14). The other rung of the batch shared the box. The drivers are `sk.sh`, `threads-32.sh`, `junit-catch-tests.sh`, `junit-integer.sh` and `junit-rung-tests.sh`.
 
-"Base" is the rung's tree run with a classpath shadow of the base's three edited Java files (`git show b797d8037:…`, compiled ahead of the build). So "base" means the base's code generator and loader over the rung's library cache. For row 417 I used a loader-only shadow instead.
+"Base" is the rung's tree run with a classpath shadow of the base's three edited Java files (`git show b797d8037:…`, compiled ahead of the build). So "base" means the base's code generator and loader over the rung's library cache. For R-417 I used a loader-only shadow instead.
 
 ## 1. The recorded failure
 
@@ -66,8 +66,8 @@ It does not check that the arm and the dispatcher relate by position. So it chan
 
 ## 4. The precedent search
 
-It is sound for rows 417, 419 and 426, and for the dispatch change. It misses one sibling in the file it cites.
-- For row 419 the report names `forFnExpr`'s device as the precedent for making a class from an expression (`CodeGen.java:3479-3489`).
+It is sound for R-417, R-419 and R-426, and for the dispatch change. It misses one sibling in the file it cites.
+- For R-419 the report names `forFnExpr`'s device as the precedent for making a class from an expression (`CodeGen.java:3479-3489`).
 - The same method's `apply` reserves local slot 0 for `this` (`cg.mv.reserveSlot0()`, `CodeGen.java:3509`).
 - The task's `compute`, the other class `delegate` makes, does not: `generateTaskCompute` (`CodeGen.java:4739-4763`) calls `visitCode` at `:4742` and never reserves the slot.
 - So the first local of a task body lands on `this`. The rung's clause binding makes exactly such a local, so a bound clause inside a `do … also` arm meets this defect (finding 2).
@@ -108,33 +108,33 @@ Where the rung writes state, both thread columns are given (`writesState`: the l
 
 | program (what it adds to the rung's tests) | base 1 / 4 | rung 1 / 4 | walk 1 / 4 | verdict |
 |---|---|---|---|---|
-| `SkFirstLoad32`: 32 instantiations and three first-load routes (dispatch to a generic arm, a generic function called from generic code, a tuple over an instantiation); 5 runs at 4 threads each way | 1: PASS; 4: 5 of 5 `"cl" is null` (`threads-32.txt:9-13`) | 1: PASS; 4: 5 of 5 PASS, 1,047-1,132 ms, no timeout (`:4-8`) | PASS | row 417 fixed |
-| `SkTaskTuple`: a tuple's two components as tasks in a generic function | `NoSuchMethodError` (`task-shapes-split.txt:6`) | `stringstring zz32zz32` (`:12`, `:14`) | same | fixed (row 419) |
+| `SkFirstLoad32`: 32 instantiations and three first-load routes (dispatch to a generic arm, a generic function called from generic code, a tuple over an instantiation); 5 runs at 4 threads each way | 1: PASS; 4: 5 of 5 `"cl" is null` (`threads-32.txt:9-13`) | 1: PASS; 4: 5 of 5 PASS, 1,047-1,132 ms, no timeout (`:4-8`) | PASS | R-417 fixed |
+| `SkTaskTuple`: a tuple's two components as tasks in a generic function | `NoSuchMethodError` (`task-shapes-split.txt:6`) | `stringstring zz32zz32` (`:12`, `:14`) | same | fixed (R-419) |
 | `SkTaskHs`: a size read as a value in task operands of a generic method | `NoClassDefFoundError: CONST` (`:98`) | `7` (`:108`, `:110`) | `7` | fixed |
-| `SkTaskHt`: object and method parameters in `also` arms and a closure argument | `U$RTTIc` (`:119`) | `stringzz32zz32zz32` (`:130`, `:132`) | same | fixed (row 420) |
+| `SkTaskHt`: object and method parameters in `also` arms and a closure argument | `U$RTTIc` (`:119`) | `stringzz32zz32zz32` (`:130`, `:132`) | same | fixed (R-420) |
 | `SkTaskFor`: a parallel `for` over `T` | `8` | `8` | `8` | unchanged |
-| `SkRenamed3`: three renamed arms, a generic caller, `ZZ32` | `ClassCastException` `Marker⟦Y⟧` (`dispatch-renamed.txt:6`, `:9`) | right, all eight answers (`:12-13`, `:16-17`) | refused (row 159) | fixed (row 493) |
-| `SkRenamedTwo`: a two-parameter renamed arm, one parameter used as a value type (`dispatch-renamed-two.txt`; the block in `dispatch-renamed.txt` is a first spelling the parser refused) | `subtwo two` | `subtwo two` | refused (row 159) | unchanged |
+| `SkRenamed3`: three renamed arms, a generic caller, `ZZ32` | `ClassCastException` `Marker⟦Y⟧` (`dispatch-renamed.txt:6`, `:9`) | right, all eight answers (`:12-13`, `:16-17`) | refused (R-159) | fixed (R-493) |
+| `SkRenamedTwo`: a two-parameter renamed arm, one parameter used as a value type (`dispatch-renamed-two.txt`; the block in `dispatch-renamed.txt` is a first spelling the parser refused) | `subtwo two` | `subtwo two` | refused (R-159) | unchanged |
 | `SkPosBox`: `f[\T\](x: T)` beside `f[\U\](x: Box[\U\])`, reached through `viaT[\T\](x: T) = f(x)` | `box` (`dispatch-pos.txt:6`, `:11`) | `any` (`:17`, `:22`) | `any` (`:27`, `:32`); and `any` for the direct call, where compiled says `box` (`:26` vs `:5`) | answer changed, finding 1 |
-| `SkPosFixed`: `grab[\X\](t: Tag[\X\])` beside `grab[\Y\](t: Fixed[\Y\])`, `Fixed[\Y\] extends Tag[\Blue\]` | `fixed` (`:38`, `:41`) | `tag` (`:45`, `:48`) | refused (row 159) | answer changed, finding 1 |
+| `SkPosFixed`: `grab[\X\](t: Tag[\X\])` beside `grab[\Y\](t: Fixed[\Y\])`, `Fixed[\Y\] extends Tag[\Blue\]` | `fixed` (`:38`, `:41`) | `tag` (`:45`, `:48`) | refused (R-159) | answer changed, finding 1 |
 | `SkClauseKinds`: clause bindings at `Boolean`, `ZZ64`, `RR64`, `Box[\3\]`, an arrow; catch reading a field, two catch clauses, nested catch, a catch name captured by a `fn`, catch with `finally` | `VerifyError` (`clause-kinds.txt:5`, `:22`) | `T 14 0.5 box3 7 27` / `8 107 207 15 1007` / `fin 8` (`:40-42`, `:44-46`) | same (`:48-54`) | fixed |
 | `SkTupleNamed`: a named tuple clause, bound and passed on | `ClassFormatError` (`tuple-named.txt:5`) | `matched a tuple` (`:16`) | same | fixed |
 | `SkClauseOperand`: a named typecase as a `\|\|` operand | `NoClassDefFoundError $w` | `6#9` (`clause-in-task-split.txt:16`, `:18`) | `6#9` | fixed |
 | `SkArrowMethodBind`: `andCondCombine`'s binding at an arrow over the generic's own parameter, at two instantiations, inside a 64-iteration parallel `for` | `NoClassDefFoundError $rp` (`arrow-method-bind.txt:6`) | `rel1rel2 cond rel11rel12`, `hits 64` (`:16-17`, `:19-20`) | same | fixed |
 | `SkClauseInTask`: a named clause inside a `do … also` arm reading a captured variable | `NoClassDefFoundError $w` | `VerifyError`, `locals: { Wrap }` (`clause-in-task.txt:33-34`) | `a7!` (`:50`, `:54`) | not reached, finding 2 |
 | `SkCatchInArm`: a catch inside a `do … also` arm | `VerifyError` (inconsistent stack map; `clause-in-task-split.txt:27`) | `VerifyError`, bad type (`:62`) | `a5?` (`:95`, `:97`) | not reached, finding 2 |
-| `SkTaskLocalSlot`: a plain `j: ZZ32 = 2` in an `also` arm, no generics, no clause | not run | `VerifyError`, `locals: { FZZ32 }` (`task-local-slot.txt:5`, `:14`) | `12` | pre-existing, recommended row 1 |
+| `SkTaskLocalSlot`: a plain `j: ZZ32 = 2` in an `also` arm, no generics, no clause | not run | `VerifyError`, `locals: { FZZ32 }` (`task-local-slot.txt:5`, `:14`) | `12` | pre-existing, recommended R-1 |
 | `SkTaskNestedPlain`, `SkTaskNested`: a local in an arm read by a nested `also` | `VerifyError` | `VerifyError` (`task-nested-plain.txt:6`, `:41`) | right | the same defect |
-| `SkTryInArm`: `try … catch` in an arm, reading nothing captured | inconsistent stack map (`try-in-arm.txt:6`) | inconsistent stack map (`:41`) | `hit 6` | pre-existing, recommended row 2 |
+| `SkTryInArm`: `try … catch` in an arm, reading nothing captured | inconsistent stack map (`try-in-arm.txt:6`) | inconsistent stack map (`:41`) | `hit 6` | pre-existing, recommended R-2 |
 | `SkPatternBind`: a program's own pattern clause, `Leaf(i) => i` | `NoClassDefFoundError $i` (`pattern-bind.txt:6`) | same (`:17`) | "undefined variable [i]" (`:27`) | pre-existing, finding 3 |
-| `SkClauseTaskOps`, `SkTypecaseTaskOps`: a clause body `g(v) + h(v)`, named or not | code generator dies (`clause-task-ops.txt:5`; `typecase-task-ops.txt:4`) | same (`clause-task-ops.txt:26`; `typecase-task-ops.txt:17`) | `7` | pre-existing, recommended row 3 |
-| `SkTupleClauseSpread`: a named tuple clause spread into a two-parameter call | code generator dies (`tuple-clause-spread.txt:4`) | same (`:21`) | `s7` | pre-existing, recommended row 3 |
+| `SkClauseTaskOps`, `SkTypecaseTaskOps`: a clause body `g(v) + h(v)`, named or not | code generator dies (`clause-task-ops.txt:5`; `typecase-task-ops.txt:4`) | same (`clause-task-ops.txt:26`; `typecase-task-ops.txt:17`) | `7` | pre-existing, recommended R-3 |
+| `SkTupleClauseSpread`: a named tuple clause spread into a two-parameter call | code generator dies (`tuple-clause-spread.txt:4`) | same (`:21`) | `s7` | pre-existing, recommended R-3 |
 | `SkIdentityWalk`: the base's and the rung's two branches beside the library's `SUM` and `PROD`, value and run-time type | n/a | n/a | identical at every leaf: `0 : ZZ32`, `0.0 : FloatLiteral`, `1 : ZZ32`, `1.0 : FloatLiteral` (`identity-walk.txt:3-14`, `:20-31`) | "its values stay what they are" holds |
 
-- **Thread counts.** Every compiled differential ran at `FORTRESS_THREADS=1` and `4`, and every walk run too. No program's two columns disagree, except `SkFirstLoad32` under the base loader, which is row 417 itself.
+- **Thread counts.** Every compiled differential ran at `FORTRESS_THREADS=1` and `4`, and every walk run too. No program's two columns disagree, except `SkFirstLoad32` under the base loader, which is R-417 itself.
 - **Walk against the compiled run, by rule 4:**
   - For the fixed shapes, the specification settles against the base's compiled run, and the rung now agrees with walk.
-  - For `SkPosBox` and `SkPosFixed`, the chapter gives both answers (finding 1). Walk's `any` for `SkPosBox`'s direct call is walk's own; row 159 and answer 9's walk rung own it.
+  - For `SkPosBox` and `SkPosFixed`, the chapter gives both answers (finding 1). Walk's `any` for `SkPosBox`'s direct call is walk's own; R-159 and answer 9's walk rung own it.
   - For the task-arm, pattern and ASM-frame shapes, the specification settles against both compiled trees, and the repair lies outside this rung's fixes (the fourth outcome).
 
 ## 9. Findings, and the corrections they require
@@ -150,12 +150,12 @@ Where the rung writes state, both thread columns are given (`writesState`: the l
 - Answer 9's narrow rule refuses both pairs once built (`explorations/coordinator/POSITIONS.md:108`). The change assumes that rule, which the checker does not yet enforce.
 - The 43 generic-overload tests are unchanged, so no gated verdict moves. The report's "Reach" is true as far as it goes.
 
-**Finding 2: the row 351 fix does not reach a clause inside a `do … also` arm.**
+**Finding 2: the R-351 fix does not reach a clause inside a `do … also` arm.**
 - A named typecase clause or a `catch` in an arm whose body then reads a captured variable fails verification after the fix (`SkClauseInTask`, `SkCatchInArm`); walk is right.
-- The cause is not row 351's own. `generateTaskCompute` never reserves slot 0 (section 4), so any local in an arm clobbers `this`: `SkTaskLocalSlot` fails with a plain `ZZ32` local and no clause.
-- A `catch` in an arm also fails by row 322's mechanism (`SkTryInArm`, base and rung).
+- The cause is not R-351's own. `generateTaskCompute` never reserves slot 0 (section 4), so any local in an arm clobbers `this`: `SkTaskLocalSlot` fails with a plain `ZZ32` local and no clause.
+- A `catch` in an arm also fails by R-322's mechanism (`SkTryInArm`, base and rung).
 - A typecase used as a `||` operand works (`SkClauseOperand`).
-- Row 351 can close, but the record must say what the fix does not reach, and the slot-0 defect needs a row.
+- R-351 can close, but the record must say what the fix does not reach, and the slot-0 defect needs a row.
 
 **Finding 3: the report and the record say a pattern-bound name is produced "only by the coercion desugarer". A program may write one.**
 - The parser takes a pattern in a typecase clause (`MayNewlineHeader.rats:35-40`, `:54-57`). The pattern desugarer keeps it (`PatternMatchingDesugarer.scala:668-671`).
@@ -163,7 +163,7 @@ Where the rung writes state, both thread columns are given (`writesState`: the l
 - `SkPatternBind` fails on both paths, before and after.
 - The chapter defers patterns (`Specification/basic/expressions/typecase.tex:15`), so for this the specification is silent.
 
-**Finding 4: row 460 still says the compiled run "cannot read its binding (row 351)"** (`explorations/fortress-gap-ledger.md` row 460). The record appends nothing to it.
+**Finding 4: R-460 still says the compiled run "cannot read its binding (R-351)"** (`explorations/fortress-gap-ledger.md` R-460). The record appends nothing to it.
 
 **Finding 5: home 3 for the non-template dispatcher shows no grep, and its departure from the record is not listed as a decision.**
 - The batch record plans home 2 for both remainders "where the rung shows it failing" (`explorations/coordinator/CLIMB-BATCH-6.5.md:188`). The report argues home 3 in its section 9 but lists no decision in section 12.
@@ -200,12 +200,12 @@ None met.
    - Add the class it changes: "An arm in the more-specific relation that is not the dispatcher's by position is now tested at the call's instantiation. For `f[\T\](x: T)` beside `f[\U\](x: Box[\U\])` reached through a generic caller, and for `grab[\Y\](t: Fixed[\Y\])` with `Fixed[\Y\] extends Tag[\Blue\]`, the compiled answer moved from the more specific arm to the less specific one."
    - Cite the evidence: `compile-ladder/rung-generic-runtime/probes/skeptic/dispatch-pos.txt:6`, `:17`, `:38`, `:45`.
    - Say where each answer comes from: the chapter gives the new answer by `Specification/basic/overloading.tex:100-107` with `:136-138`, and the old one by `:173-175` and `:292-295`. Answer 9's narrow rule refuses both pairs once built (POSITIONS 2026-09-26, answer 9).
-2. **Row 351's reach** (finding 2). In REPORT.md section 1 item 6 and section 10, in the FACTS line's "What it does not reach", and in row 351's closing note, add: "A named clause or a `catch` inside a `do … also` arm whose body then reads a captured variable still fails verification. A local in a task body takes `this`'s slot (the new row). A `catch` there also meets row 322's mechanism." Cite `compile-ladder/rung-generic-runtime/probes/skeptic/clause-in-task.txt:33-34`, `:50`, `clause-in-task-split.txt:62`, `:95`, `try-in-arm.txt:41`.
+2. **R-351's reach** (finding 2). In REPORT.md section 1 item 6 and section 10, in the FACTS line's "What it does not reach", and in R-351's closing note, add: "A named clause or a `catch` inside a `do … also` arm whose body then reads a captured variable still fails verification. A local in a task body takes `this`'s slot (the new row). A `catch` there also meets R-322's mechanism." Cite `compile-ladder/rung-generic-runtime/probes/skeptic/clause-in-task.txt:33-34`, `:50`, `clause-in-task-split.txt:62`, `:95`, `try-in-arm.txt:41`.
 3. **Pattern-bound names** (finding 3).
-   - Where it occurs, remove "which only the coercion desugarer produces": REPORT.md section 5 (row 351's second bullet) and section 10 (the last row), the FACTS line's "What it does not reach", and row 351's closing note.
+   - Where it occurs, remove "which only the coercion desugarer produces": REPORT.md section 5 (R-351's second bullet) and section 10 (the last row), the FACTS line's "What it does not reach", and R-351's closing note.
    - In its place write: "a name bound inside a clause's pattern, which the coercion desugarer produces and a program may write (`Leaf(i) => i`; the team's ungated `ProjectFortress/compiler_tests/patternMatching1.fss:39-43`), is still unbound on the compiled path, and walk refuses it too".
    - Cite `compile-ladder/rung-generic-runtime/probes/skeptic/pattern-bind.txt:6`, `:17`, `:27`.
-4. **Row 460** (finding 4). The record appends to row 460: "Climb batch 6.5 rung G (`<commit>`): the compiled run reads the clause-binding form `rp:T =>` (row 351). The shorthand form's narrowing and the binding form `typecase x = e of` are unchanged."
+4. **R-460** (finding 4). The record appends to R-460: "Climb batch 6.5 rung G (`<commit>`): the compiled run reads the clause-binding form `rp:T =>` (R-351). The shorthand form's narrowing and the binding form `typecase x = e of` are unchanged."
 5. **Home 3's grep and the decision** (finding 5).
    - REPORT.md section 9's paragraph on a dispatcher that is not a template shows the grep behind "the specification is silent", with section 9's result lines.
    - REPORT.md section 12 lists as a decision the choice of home 3 over the batch record's home 2 for that remainder (`explorations/coordinator/CLIMB-BATCH-6.5.md:188`). The alternative to name is an `XXX` test asserting only that the call does not throw and answers one of the two declarations. It was not taken, because the chapter as committed forbids the pair.
@@ -222,11 +222,11 @@ None met.
    - Status: NEGATIVE-VERIFIED. Class: implementation gap (code generation).
    - The fix is `mv.reserveSlot0()` after `visitCode`, with the compiler library's jars compared, since a library task with a local would renumber.
    - Home 2: an `XXX` compiled pair in `compiler_tests/`, a link test and an `XXX` run test (FACTS, "The `XXX` expected-failure mechanism in `compiler_tests/` and `library_tests/` can express a compile-stage failure only, and a run-time defect needs two `.test` files").
-2. **A note on row 322: `try … catch` in a `do … also` arm fails verification by the same mechanism as `atomic`.**
+2. **A note on R-322: `try … catch` in a `do … also` arm fails verification by the same mechanism as `atomic`.**
    - The task's `this` sits on the operand stack across the arm's body, and the handler clears the stack: "Inconsistent stackmap frames".
    - The base and rung trees fail alike, while walk prints `hit 6`: `compile-ladder/rung-generic-runtime/probes/skeptic/SkTryInArm.fss`, `try-in-arm.txt:6`, `:41`, `:74`.
    - The row's general statement extends from `forAtomicBlock` to `forTry`.
-3. **A note on row 340: the same ASM stack-map failure without a coercion.**
+3. **A note on R-340: the same ASM stack-map failure without a coercion.**
    - The symptom is `Error trying to close method scope`, from `ArrayIndexOutOfBoundsException` in `Frame.merge`. Two shapes reach it:
      - a typecase clause whose body has operands the analyzer runs as tasks (`v: Wrap => g(v) + h(v)`), with or without a name (`compile-ladder/rung-generic-runtime/probes/skeptic/SkClauseTaskOps.fss`, `SkTypecaseTaskOps.fss`; `clause-task-ops.txt:5`, `:26`, `:46`; `typecase-task-ops.txt:4`, `:17`, `:33`);
      - a named tuple clause spread into a two-parameter call (`SkTupleClauseSpread.fss`, `tuple-clause-spread.txt:4`, `:21`, `:41`).
@@ -237,11 +237,11 @@ None met.
    - The checker accepts it, and the pattern desugarer keeps the pattern (`ProjectFortress/src/com/sun/fortress/compiler/PatternMatchingDesugarer.scala:668-671`).
    - Home 3: the chapter defers patterns (`Specification/basic/expressions/typecase.tex:15`).
    - Probe: `compile-ladder/rung-generic-runtime/probes/skeptic/SkPatternBind.fss`, `pattern-bind.txt:6`, `:17`, `:27`. The team's ungated `ProjectFortress/compiler_tests/patternMatching1.fss:39-43` has the shape.
-5. **New row, or a note on provisional row 493: until answer 9's narrow rule is built, the compiled checker accepts generic arms in the more-specific relation that do not agree position by position.**
+5. **New row, or a note on provisional R-493: until answer 9's narrow rule is built, the compiled checker accepts generic arms in the more-specific relation that do not agree position by position.**
    - Since rung G the compiled dispatcher answers them at the call's instantiation, where it answered by value inference before: `box` → `any`, `fixed` → `tag`.
    - Probes: `compile-ladder/rung-generic-runtime/probes/skeptic/SkPosBox.fss`, `SkPosFixed.fss`, `dispatch-pos.txt:5-6`, `:17`, `:26-27`, `:38`, `:45`.
    - The chapter gives both answers (`Specification/basic/overloading.tex:100-107` with `:136-138`, against `:173-175` and `:292-295`).
-   - Walk answers `SkPosBox` with the less specific declaration even for the direct call, where compiled answers `box`, and refuses `SkPosFixed` (row 159).
+   - Walk answers `SkPosBox` with the less specific declaration even for the direct call, where compiled answers `box`, and refuses `SkPosFixed` (R-159).
    - It closes when answer 9's checker rung refuses the pairs (POSITIONS 2026-09-26, answer 9). Home 3 until then, the passages disagreeing.
 
 ## 13. For Pavol
@@ -251,16 +251,16 @@ None met.
   - The chapter's two passages give the two answers (`Specification/basic/overloading.tex:100-107`, `:173-175`).
   - No gated verdict moves (the worker's `probes/compare-generic-overload.txt`).
   - Reversible. For his review, not a hold.
-- The worker's two points stand: `compile-ladder/rung-generic-runtime/probes/for-pavol.txt:2` (a dispatcher that is not a template) and `:3` (walk's row 159 refusal of α-renamed pairs).
+- The worker's two points stand: `compile-ladder/rung-generic-runtime/probes/for-pavol.txt:2` (a dispatcher that is not a template) and `:3` (walk's R-159 refusal of α-renamed pairs).
 
 ## 14. Where each defect this skeptic measured lives
 
-- **Row 417:** home 1, `compiler_tests/FirstLoadThreadsRungG` in the gate's four-thread stage. My 32-instantiation variant is `SkFirstLoad32` (`threads-32.txt`).
-- **Rows 419 and 420:** home 1, `NatRtTask` and `NatRtMethBoth`. My variants `SkTaskTuple`, `SkTaskHs` and `SkTaskHt` pass after (`task-shapes-split.txt`).
-- **Dispatch rows 493 and 494:** home 1, the three `Dispatch*RungG` tests. My `SkRenamed3` passes after.
-- **Rows 351 and 426:** home 1, the rung's typecase, cast, witness and catch tests. My `SkClauseKinds`, `SkTupleNamed`, `SkClauseOperand` and `SkArrowMethodBind` pass after.
-- **The slot-0 defect of task bodies:** recommended row 1, home 2 owed.
-- **`try` in an arm:** recommended row 2, a note on row 322.
-- **The ASM frame shapes:** recommended row 3, a note on row 340.
-- **Pattern-bound names:** recommended row 4, home 3, the specification silent (`typecase.tex:15`).
-- **The interim dispatch answer:** recommended row 5, home 3, the passages disagreeing.
+- **R-417:** home 1, `compiler_tests/FirstLoadThreadsRungG` in the gate's four-thread stage. My 32-instantiation variant is `SkFirstLoad32` (`threads-32.txt`).
+- **R-419 and R-420:** home 1, `NatRtTask` and `NatRtMethBoth`. My variants `SkTaskTuple`, `SkTaskHs` and `SkTaskHt` pass after (`task-shapes-split.txt`).
+- **Dispatch R-493 and R-494:** home 1, the three `Dispatch*RungG` tests. My `SkRenamed3` passes after.
+- **R-351 and R-426:** home 1, the rung's typecase, cast, witness and catch tests. My `SkClauseKinds`, `SkTupleNamed`, `SkClauseOperand` and `SkArrowMethodBind` pass after.
+- **The slot-0 defect of task bodies:** recommended R-1, home 2 owed.
+- **`try` in an arm:** recommended R-2, a note on R-322.
+- **The ASM frame shapes:** recommended R-3, a note on R-340.
+- **Pattern-bound names:** recommended R-4, home 3, the specification silent (`typecase.tex:15`).
+- **The interim dispatch answer:** recommended R-5, home 3, the passages disagreeing.

@@ -1,11 +1,11 @@
 # Rung W, walk's choice of declaration (`rung-walk-dispatch`, climb batch 7b)
 
-*Gather's note (climb batch 7b): written at the gather from the worker's `reportText`. The provisional rows 534 to 536 are cited by their final numbers, 548 to 550. The gather opened each file:line of the provenance block below: the probes' lines and captures hold what the block says, the specification lines are the base's (rung S rewrote those passages; `Specification/basic/overloading.tex:292-295` is the sentence it replaced), and the historical line names the rung's three files of the 2012 tree. Corrected at the gather on the skeptic's corrections 3 and 7: the visitor's count in section 3 and `SkPosBox`'s compiled column in section 7.*
+*Gather's note (climb batch 7b): written at the gather from the worker's `reportText`. The provisional R-534, R-535, R-536 are cited by their final numbers, 548 to 550. The gather opened each file:line of the provenance block below: the probes' lines and captures hold what the block says, the specification lines are the base's (rung S rewrote those passages; `Specification/basic/overloading.tex:292-295` is the sentence it replaced), and the historical line names the rung's three files of the 2012 tree. Corrected at the gather on the skeptic's corrections 3 and 7: the visitor's count in section 3 and `SkPosBox`'s compiled column in section 7.*
 
 - problem: `explorations/reviews/overload-static-params-ways/probes/GenPlainSub.fss:10-11` (walk prints `generic` three times, `explorations/reviews/overload-static-params-ways/captures/GenPlainSub.txt:1-5`); `explorations/reviews/option-2-soundness/captures/O2Z64.walk-stock.txt:2-6`; `explorations/compile-ladder/rung-ranges-zz32/probes/rangeoperators/BoundBoundedFirstSameName.txt:3-7`; `explorations/reviews/plain-beside-generic-ways/captures/both-paths.txt:38-41`; `ProjectFortress/tests/XXXComprisesMeetWalk.fss:13-20` at the base
 - spec: `Specification/basic/overloading.tex:256-295` (Overloading Resolution: the declaration applicable at run time that no other applicable one is more specific than); `Specification/advanced/overloading.tex:149-166` (the Subtype Rule, strict) and `:224-307` (the Meet Rule and its `comprises` example)
 - precedent: `explorations/compile-ladder/plan-7b/probes/P4/P4Probe.java:69-126` (the declared-domain relation, inference from values that carry only types); `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:838-859` at the base (`bestMatchWithCoercion`'s per-position coercions); `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FType.java:280-296` (walk reading transitive `comprises` clauses); `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/MakeInferenceSpecific.java:66-70` (`forTraitType`, a no-op)
-- deviation: the comparison follows answer 9 (POSITIONS 2026-09-26, answer 9) where `Specification/basic/overloading.tex:292-295` still says static parameters are inferred before the parameter types are compared, the sentence rung S rewrites; the return-type rule of the lifted pairs reads the generic declaration's range with its type parameters standing for themselves, stricter than "over every instance" where the range mentions a parameter (section 5.3; row 550, `ProjectFortress/tests/XXXGenericBesidePlainReturnParam.fss`); generic dotted methods and generic functional methods keep today's comparison on the instance (section 11, decision 2); the coercion pass is not changed (section 11, decision 4)
+- deviation: the comparison follows answer 9 (POSITIONS 2026-09-26, answer 9) where `Specification/basic/overloading.tex:292-295` still says static parameters are inferred before the parameter types are compared, the sentence rung S rewrites; the return-type rule of the lifted pairs reads the generic declaration's range with its type parameters standing for themselves, stricter than "over every instance" where the range mentions a parameter (section 5.3; R-550, `ProjectFortress/tests/XXXGenericBesidePlainReturnParam.fss`); generic dotted methods and generic functional methods keep today's comparison on the instance (section 11, decision 2); the coercion pass is not changed (section 11, decision 4)
 - historical: `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericFunctionOrMethod.java`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/MakeInferenceSpecific.java`
 
 ## 0. What I inherited
@@ -14,11 +14,11 @@ Nothing. The worktree `/home/user/fortress-dispatch` and the branch `wip/rung-wa
 
 ## 1. Summary
 
-Walk now chooses between a generic declaration and another on their declared domains, so the order they are written in no longer decides. It hands the chosen generic declaration to rung K's inference as before, and when that instance converts an argument, it dispatches the converted call again. Where today's check refuses a generic declaration beside a plain one, it reads the pair on declared domains, which loads `O2Z64`'s and `O2Meet`'s shapes. It loads the Meet Rule's `comprises` example by a coverage search, local to the load check, that reads the clauses (row 492's walk half). It keys its shared symbolic instantiation by each static parameter's bound as well as its name (row 478), and it instantiates a generic declaration declared to return `Any` (row 157). The walk test of a lone type parameter now tests the written bound, and the unbounded case is a new expected failure (row 516). Row 159's renamed and swapped pairs stay refused, since under Q4 = (1) the load check of two generic declarations is kept (section 11, decision 1). Three source files change: 453 lines added and 5 removed, all but 18 in `OverloadedFunction.java`. The interpreter corpus keeps every verdict: `SystemJUTest` over `ProjectFortress/tests/` in two shards, `OK (232 tests)` and `OK (230 tests)`.
+Walk now chooses between a generic declaration and another on their declared domains, so the order they are written in no longer decides. It hands the chosen generic declaration to rung K's inference as before, and when that instance converts an argument, it dispatches the converted call again. Where today's check refuses a generic declaration beside a plain one, it reads the pair on declared domains, which loads `O2Z64`'s and `O2Meet`'s shapes. It loads the Meet Rule's `comprises` example by a coverage search, local to the load check, that reads the clauses (R-492's walk half). It keys its shared symbolic instantiation by each static parameter's bound as well as its name (R-478), and it instantiates a generic declaration declared to return `Any` (R-157). The walk test of a lone type parameter now tests the written bound, and the unbounded case is a new expected failure (R-516). R-159's renamed and swapped pairs stay refused, since under Q4 = (1) the load check of two generic declarations is kept (section 11, decision 1). Three source files change: 453 lines added and 5 removed, all but 18 in `OverloadedFunction.java`. The interpreter corpus keeps every verdict: `SystemJUTest` over `ProjectFortress/tests/` in two shards, `OK (232 tests)` and `OK (230 tests)`.
 
 ## 2. Where the fix belongs
 
-`explorations/coordinator/map/spec-to-implementation.md:213` (multiple dispatch, overload resolution) gives the interpreter site: `values/OverloadedFunction.java` `bestMatch`, which reads run-time types. The load-time check is `finishInitializingSecondPart` in the same file (`OverloadedFunction.java:185-268` at the base). The map's `modules-and-phases.md` A.2.2 places run-time dispatch in `evaluator/values/` and the run-time type objects in `evaluator/types/`. The symbolic instantiation row 478 names is built in `FGenericFunction.getSymbolic` and `GenericConstructor.getSymbolic`. Both are keyed through one comparer, `GenericFunctionOrMethod.GenericComparer`, so the key is changed there, once. Row 157's visitor is `MakeInferenceSpecific`, which `EvaluatorBase` runs on the declared return type in both of its inference paths (`EvaluatorBase.java:195-197`, `:465-467`). Nothing of the change is in the checker, the code generator or the library, and none of it is reached on the compiled path.
+`explorations/coordinator/map/spec-to-implementation.md:213` (multiple dispatch, overload resolution) gives the interpreter site: `values/OverloadedFunction.java` `bestMatch`, which reads run-time types. The load-time check is `finishInitializingSecondPart` in the same file (`OverloadedFunction.java:185-268` at the base). The map's `modules-and-phases.md` A.2.2 places run-time dispatch in `evaluator/values/` and the run-time type objects in `evaluator/types/`. The symbolic instantiation R-478 names is built in `FGenericFunction.getSymbolic` and `GenericConstructor.getSymbolic`. Both are keyed through one comparer, `GenericFunctionOrMethod.GenericComparer`, so the key is changed there, once. R-157's visitor is `MakeInferenceSpecific`, which `EvaluatorBase` runs on the declared return type in both of its inference paths (`EvaluatorBase.java:195-197`, `:465-467`). Nothing of the change is in the checker, the code generator or the library, and none of it is reached on the compiled path.
 
 ## 3. Precedent search
 
@@ -31,11 +31,11 @@ Walk now chooses between a generic declaration and another on their declared dom
   - The compiled checker's `normConjunct` (`scala_src/types/TypeAnalyzer.scala:645-655`) is the one-clause case of the distribution the comprises judgement describes (`explorations/reviews/comprises-type-level-judgement.md` section 6).
   - `overlapPieces` (`OverloadedFunction.java:901-945`) distributes the same way and drops excluding pairs. It is a private helper of the load check, not `FType.meet`, whose callers include walk's inference lattice (`TypeLatticeOps.java:41`).
 - **Naming a type's static parameters.** `staticParamsNamed` (`OverloadedFunction.java:768-790`) copies the visitor of `EvaluatorBase.mentions` (`EvaluatorBase.java:223-245`).
-- **Row 157.** `forTraitType` is the no-op precedent (`MakeInferenceSpecific.java:66-70`). The same defect elsewhere in that file:
+- **R-157.** `forTraitType` is the no-op precedent (`MakeInferenceSpecific.java:66-70`). The same defect elsewhere in that file:
   - The visitor had cases for 6 of the AST's 18 concrete type classes (`TraitType`, `VarType`, `ArrayType`, `ArrowType`, `MatrixType`, `TupleType`); it now has `AnyType` too.
   - The 11 left are `BottomType`, `FixedPointType`, `IntersectionType`, `LabelType`, `ObjectExprType`, `TaggedDimType`, `TaggedUnitType`, `TraitSelfType`, `UnionType`, `UnknownType` and `_InferenceVarType` (`ProjectFortress/astgen/Fortress.ast:1015-1168`; the skeptic's correction 3).
   - Of these, only the two dimension forms can be written as a return type, and walk has no dimensions. They are counted and not repaired.
-- **Row 478.** The team's note at the cache: "TODO This is not quite right, because we risk identifying two functions whose where clauses are interpreted differently in two different environments" (`FGenericFunction.java:49-51`). The key now holds each static parameter's kind and bounds (`GenericFunctionOrMethod.java:57-68`). They are compared by `NodeComparator.traitTypeListComparer`, the list comparer the tree already has for bound lists (`NodeComparator.java:110-117`). A `where` clause is not in the key. That is what the TODO names, and no test or library declaration reaches it.
+- **R-478.** The team's note at the cache: "TODO This is not quite right, because we risk identifying two functions whose where clauses are interpreted differently in two different environments" (`FGenericFunction.java:49-51`). The key now holds each static parameter's kind and bounds (`GenericFunctionOrMethod.java:57-68`). They are compared by `NodeComparator.traitTypeListComparer`, the list comparer the tree already has for bound lists (`NodeComparator.java:110-117`). A `where` clause is not in the key. That is what the TODO names, and no test or library declaration reaches it.
 
 ## 4. The tests, first, and their failure on the base
 
@@ -81,7 +81,7 @@ What is new: when that instance does not take the arguments without a coercion, 
 
 Two cases keep the promoted instance:
 - An overloaded method, because `OverloadedMethod.getApplicableMethod` casts the choice to a `MethodClosure` (`OverloadedMethod.java:47-53`).
-- A position whose coercion `Coercions.coercionFor` does not find, such as a tuple converted element by element (row 395's mechanism).
+- A position whose coercion `Coercions.coercionFor` does not find, such as a tuple converted element by element (R-395's mechanism).
 
 `bestMatchWithCoercion` and `EvaluatorBase` are unchanged.
 
@@ -100,9 +100,9 @@ The return-type rule. My first build compared the plain declaration's return typ
 - **The defect.** With it, walk accepted `GenPlainRTR`, the Types paper's `baz` pair (`ident[\T extends Shape\](x: T): T` beside `ident(x: Round): Round`), which the rule over every instance refuses. At `T = Circle` the generic declaration promises a `Circle`, and the plain one, which runs, returns a `Round`. I measured it on my own probe run: "static type Circle kept", in `tmp/rung-walk-dispatch/probes-walk-edit.txt`.
 - **The repair.** Before commit `adc6505c1` the rule reads the generic's range with its type parameters standing for themselves (`:714`).
 - **The test.** The refusal is pinned in `ProjectFortress/tests/XXXGenericBesidePlainReturnRule.fss`, an expected failure in the form of the team's `XXXGenericOverload2`: a program that must be refused at load, refused before the rung and after.
-- **The cost.** That reading is sound for every instance but conservative. `pickFirst[\T extends Number\](a: T, b: T): T` beside `pickFirst(a: ZZ64, b: ZZ64): ZZ64`, valid over every instance, stays refused, as it is today. Its home is 2: `ProjectFortress/tests/XXXGenericBesidePlainReturnParam.fss`, asserting the answers, refused at load before and after; row 550. `O2Z64`'s and `O2Meet`'s declarations return `String`.
+- **The cost.** That reading is sound for every instance but conservative. `pickFirst[\T extends Number\](a: T, b: T): T` beside `pickFirst(a: ZZ64, b: ZZ64): ZZ64`, valid over every instance, stays refused, as it is today. Its home is 2: `ProjectFortress/tests/XXXGenericBesidePlainReturnParam.fss`, asserting the answers, refused at load before and after; R-550. `O2Z64`'s and `O2Meet`'s declarations return `String`.
 
-### 5.4 Row 492's walk half: covering declarations read through the `comprises` clauses (item 26 = (1))
+### 5.4 R-492's walk half: covering declarations read through the `comprises` clauses (item 26 = (1))
 
 When today's check refuses two plain declarations because a parameter pair is "unrelated", neither a subtype of the other nor excluding, `overlapCovered` (`OverloadedFunction.java:799-808`) looks for declarations that cover the overlap.
 
@@ -123,24 +123,24 @@ The contract is rung C's:
 
 The search refuses when it does not settle: a cycle on its path (`:925`), a step bound of 10,000 (`:902`), more than 4,096 combinations (`:837`), a symbolic type, or an exception from the type objects. When the part is the two parameter types themselves, neither subtype and neither closed, no declaration below both can hold it, so a case the clauses do not settle stays refused. The search is not used for functional or dotted methods, whose Meet Rule is another (`:803-806`). No dispatch rule is added: walk chooses by the values' object types, and the covering declaration is the most specific.
 
-Assignment and ordinary subtyping are untouched. `FType.meet`, `FType.subtypeOf` and `FTypeTuple.meet` are not changed, and the helpers are private to the load check. `SkBetweenAssign` keeps its walk verdict (`PASS` before and after). Dispatch neither repairs closure nor proves coverage. A value of a type declared in another component, outside every listed type of a closed trait (row 487), is the case the proof does not cover, and this rung does not repair it.
+Assignment and ordinary subtyping are untouched. `FType.meet`, `FType.subtypeOf` and `FTypeTuple.meet` are not changed, and the helpers are private to the load check. `SkBetweenAssign` keeps its walk verdict (`PASS` before and after). Dispatch neither repairs closure nor proves coverage. A value of a type declared in another component, outside every listed type of a closed trait (R-487), is the case the proof does not cover, and this rung does not repair it.
 
-### 5.5 Row 478: the cache key gains the bounds
+### 5.5 R-478: the cache key gains the bounds
 
 `GenericComparer` (`GenericFunctionOrMethod.java:44-72`) compares the name and the static parameters' names as before, then each parameter's kind and bound list. Two overloads whose parameters share a name but not a bound now each get their own symbolic instantiation. Two with equal names and bounds still share one, as the cache intends. Generic functional methods are keyed by their trait's parameters, so their key takes those parameters' bounds too.
 
-### 5.6 Row 157: `forAnyType`
+### 5.6 R-157: `forAnyType`
 
 `MakeInferenceSpecific.forAnyType` (`MakeInferenceSpecific.java:72-75`) is a no-op like `forTraitType`. `peekLone[\X\](t: Tag[\X\]): Any` runs at `X = Red`. Beside `peekBeside(a: Any): Any`, the generic declaration is chosen for a `Tag[\Red\]`. The catch in `bestMatchInternal` is not touched.
 
-### 5.7 Row 516, the lone parameter, and the paper's instance rule
+### 5.7 R-516, the lone parameter, and the paper's instance rule
 
 - **The written bound.** `XXXInferLoneUnionWalk.fss` is renamed `InferLoneBoundWalk.fss` and rewritten to `pickU[\T extends Number\](a: T, b: T)`. It asserts `BoxU[\Number\]` for a `ZZ64` and an `RR64`, the written bound, which walk already takes. It passes on the base and after, and the assertion that pinned the union is gone.
 - **The unbounded case.** `XXXInferLoneUnboundedWalk.fss` keeps it: `pickU[\T\]`, asserting `BoxU[\Any\]`, the bound the text now gives. Walk answers `BoxU[\Number\]`, the arguments' common supertype, on the base and after.
 
 No interpreter source is changed for either: under the paper's instance rule this is walk's limit, since walk has no static return type.
 
-### 5.8 Row 159's renamed and swapped pairs
+### 5.8 R-159's renamed and swapped pairs
 
 They are not promoted, and both expected failures keep their verdicts. Walk still refuses `grab[\X\](t: Tag[\X\])` beside `grab[\Y\](t: Sub[\Y\])`, and the swapped `pair`, with "at least one pair of parameters must have excluding types". Section 11, decision 1 gives the reason.
 
@@ -170,12 +170,12 @@ That run was on the committed source, `adc6505c1`'s. It came before the last thr
 | `O2Z64` | refused at load | `op(z, w)`, `op(w, w)` plain64[ZZ64,ZZ64]; `op(z, z)` generic[ZZ32,ZZ32]; `op[ZZ64](z, w)`, `op[ZZ64](w, w)` generic[ZZ64,ZZ64] | the same, but `op[ZZ64](…)` plain64 |
 | `O2Meet`, `O2MeetRev` | refused at load | meet, meet, generic[ZZ64,ZZ64], z32any | the same (`O2Meet`) |
 | `O2MeetNo` (no meet) | refused | refused | (on file: refused) |
-| row 478's four probes | `BoundBoundedFirstSameName` refused, the others `integer pair / string pair / triple` | all four `integer pair / string pair / triple` | `AnyIntegral is undefined` (the compiler library declares no `AnyIntegral`) |
+| R-478's four probes | `BoundBoundedFirstSameName` refused, the others `integer pair / string pair / triple` | all four `integer pair / string pair / triple` | `AnyIntegral is undefined` (the compiler library declares no `AnyIntegral`) |
 | `XXXDispatchRenamedArmWalkRungG`, `…SwappedArm…` | refused | refused | (rung G: the compiled answers) |
 | `PbgLone` | `Missing visitor for class com.sun.fortress.nodes.AnyType` | `Marker[Red]` | `Marker[Red]` |
 | `PbgRetObject` | `Marker[Red]` (generic) | `Marker[Red]` | `Marker[Red]` |
-| `PlainBesideZZ32` | the Any declaration | `Marker[ZZ32]` (generic) | run exit 1 (row 496) |
-| `PlainBesideRet` | `Marker[Red]` | `Marker[Red]` | run exit 1 (row 496) |
+| `PlainBesideZZ32` | the Any declaration | `Marker[ZZ32]` (generic) | run exit 1 (R-496) |
+| `PlainBesideRet` | `Marker[Red]` | `Marker[Red]` | run exit 1 (R-496) |
 | `MieDispatchAny` | peek ×3: Red (the Any declaration) | peek: Marker[Red], Marker[Red], Marker[Blue] | (on file) |
 | `MeetExample`, `SkMeetSingle` | refused, "unrelated" | `f(g) = 3` | (rung C's) |
 | `MeetViaExclusion` | refused | `PASS` | `PASS` |
@@ -184,8 +184,8 @@ That run was on the committed source, `adc6505c1`'s. It came before the last thr
 | `CoverageReturnBad` | refused, "unrelated" | refused, on the return-type rule | (rung C's) |
 | `BetweenTwoClosed` | refused, "unrelated" | `f(g) = 3` | (on file: refused by the hierarchy check) |
 | `SkBetweenAssign` | `PASS` | `PASS` | (on file: refused) |
-| `SkPosBox` (row 499) | any, any, any, any | box, box, box, any | box for the direct call, any for the three `viaT` calls (row 499) |
-| `SkPosFixed` (row 499) | refused (row 159) | refused | (on file: tag) |
+| `SkPosBox` (R-499) | any, any, any, any | box, box, box, any | box for the direct call, any for the three `viaT` calls (R-499) |
+| `SkPosFixed` (R-499) | refused (R-159) | refused | (on file: tag) |
 | `GenPlainRTR` | refused | refused | (rung C's defect 2) |
 | `RetParamBesidePlain` (`pickFirst`'s shape) | refused | refused | — |
 | `XXXGenericOverload2`, `XXXGenericOverload3` | refused | refused | — |
@@ -198,12 +198,12 @@ Walk and the compiled run now agree on every program of the table that both run,
 
 Refused before and loaded after, each one of the shapes the brief names:
 - a generic declaration beside a plain one, read on declared domains: `O2Z64`, `O2Meet` and `O2MeetRev`, and this rung's `DispatchConvertedAgain`, `DispatchMeetBesideGeneric` and `DispatchWrittenStaticArgWalk`;
-- row 478: `BoundBoundedFirstSameName` and `GenericOverloadBoundsApart`;
-- row 492: `MeetExample`, `SkMeetSingle`, `MeetViaExclusion`, `CoverageReturnGood` in both orders, `BetweenTwoClosed`, and the tests `ComprisesMeetWalk`, `ComprisesMeetViaExclusion` and `ComprisesCoverReturn`.
+- R-478: `BoundBoundedFirstSameName` and `GenericOverloadBoundsApart`;
+- R-492: `MeetExample`, `SkMeetSingle`, `MeetViaExclusion`, `CoverageReturnGood` in both orders, `BetweenTwoClosed`, and the tests `ComprisesMeetWalk`, `ComprisesMeetViaExclusion` and `ComprisesCoverReturn`.
 
 Loaded before and refused after: none. The lifts only accept, and the corpus shows no verdict change.
 
-Still refused: row 159's pairs, `XXXGenericOverload2`, `XXXGenericOverload3`, `O2MeetNo`, `MeetViaExclusionNoV`, `CoverageReturnBad` (now on the return-type rule), `GenPlainRTR` and `pickFirst`'s pair.
+Still refused: R-159's pairs, `XXXGenericOverload2`, `XXXGenericOverload3`, `O2MeetNo`, `MeetViaExclusionNoV`, `CoverageReturnBad` (now on the return-type rule), `GenPlainRTR` and `pickFirst`'s pair.
 
 ## 9. What the specification settles
 
@@ -218,20 +218,20 @@ Still refused: row 159's pairs, `XXXGenericOverload2`, `XXXGenericOverload3`, `O
 
 | defect | home | where |
 |---|---|---|
-| defect 1, walk's order-dependent choice between a generic and a plain declaration (row 548) | 1 | `ProjectFortress/tests/DispatchDeclaredDomain.fss`, both orders |
+| defect 1, walk's order-dependent choice between a generic and a plain declaration (R-548) | 1 | `ProjectFortress/tests/DispatchDeclaredDomain.fss`, both orders |
 | the converted call not dispatched again (the conversion decision's item 3), and `O2Z64`'s set refused at load | 1 | `DispatchConvertedAgain.fss` |
 | `O2Meet`'s set refused at load | 1 | `DispatchMeetBesideGeneric.fss` |
-| row 478 | 1 | `GenericOverloadBoundsApart.fss` |
-| row 157 | 1 | `GenericReturningAny.fss` |
-| row 492, walk's half | 1 | `ComprisesMeetWalk.fss` (renamed, no assertion changed), `ComprisesMeetViaExclusion.fss`, `ComprisesCoverReturn.fss` (the addendum's acceptance program in both orders) |
+| R-478 | 1 | `GenericOverloadBoundsApart.fss` |
+| R-157 | 1 | `GenericReturningAny.fss` |
+| R-492, walk's half | 1 | `ComprisesMeetWalk.fss` (renamed, no assertion changed), `ComprisesMeetViaExclusion.fss`, `ComprisesCoverReturn.fss` (the addendum's acceptance program in both orders) |
 | coverage must not admit an uncovered overlap, or a covering result that breaks the return-type rule | 1, as refusals | `XXXComprisesMeetUncovered.fss`, `XXXComprisesCoverReturnWrong.fss`: expected failures in the form of the team's `XXXGenericOverload2`, programs that must be refused at load and would print `PASS` if loaded |
 | my first build's one-instance return rule, which accepted `GenPlainRTR` (measured and repaired in this rung before commit) | 1, as a refusal | `XXXGenericBesidePlainReturnRule.fss` |
-| the lifted check's return rule, stricter than "over every instance" where the generic's range mentions a parameter (row 550) | 2 | `XXXGenericBesidePlainReturnParam.fss`, refused at load before and after |
-| row 516, walk's unbounded lone parameter at `Number` where the text gives `Any` | 2 | `XXXInferLoneUnboundedWalk.fss`, seen red on the stand-in |
-| row 159's renamed and swapped pairs | 2, kept | `XXXDispatchRenamedArmWalkRungG.fss`, `XXXDispatchSwappedArmWalkRungG.fss` |
-| a generic dotted method beside a plain one of one name is refused at load, `Missing type T` (the type form of row 21's size note) | 2 | `XXXDispatchGenericMethodBesidePlain.fss`, asserting the declared-domain answers in both orders |
-| a written static argument on a name with a generic and a plain declaration: walk runs the generic instance, the compiled run dispatches to the plain one | 3, the text is silent (`overloading.tex:137-138`) | `DispatchWrittenStaticArgWalk.fss` pins walk's answer; a note on row 504 |
-| walk loads a generic and a plain declaration whose declared domains are equal (`tie[\T extends Wide\](a: T, b: T)` beside `tie(a: Wide, b: Wide)`), which the Subtype Rule's strictness refuses; a call that needs a coercion is then `Ambiguous coercion` | the ledger row alone (row 549), by decision (section 11, decision 6) | the output below |
+| the lifted check's return rule, stricter than "over every instance" where the generic's range mentions a parameter (R-550) | 2 | `XXXGenericBesidePlainReturnParam.fss`, refused at load before and after |
+| R-516, walk's unbounded lone parameter at `Number` where the text gives `Any` | 2 | `XXXInferLoneUnboundedWalk.fss`, seen red on the stand-in |
+| R-159's renamed and swapped pairs | 2, kept | `XXXDispatchRenamedArmWalkRungG.fss`, `XXXDispatchSwappedArmWalkRungG.fss` |
+| a generic dotted method beside a plain one of one name is refused at load, `Missing type T` (the type form of R-21's size note) | 2 | `XXXDispatchGenericMethodBesidePlain.fss`, asserting the declared-domain answers in both orders |
+| a written static argument on a name with a generic and a plain declaration: walk runs the generic instance, the compiled run dispatches to the plain one | 3, the text is silent (`overloading.tex:137-138`) | `DispatchWrittenStaticArgWalk.fss` pins walk's answer; a note on R-504 |
+| walk loads a generic and a plain declaration whose declared domains are equal (`tie[\T extends Wide\](a: T, b: T)` beside `tie(a: Wide, b: Wide)`), which the Subtype Rule's strictness refuses; a call that needs a coercion is then `Ambiguous coercion` | the ledger row alone (R-549), by decision (section 11, decision 6) | the output below |
 
 The `CoerceTie` output, on the base and after (`tmp/rung-walk-dispatch/walk.sh edit tmp/rung-walk-dispatch/probes/CoerceTie.fss`):
 
@@ -245,12 +245,12 @@ The `MethGenPlain` output, on the base and after:
 
 ## 11. Decisions
 
-1. **Row 159's pairs stay refused.** The candidates:
+1. **R-159's pairs stay refused.** The candidates:
    - (a) keep today's load check for two generic declarations;
    - (b) key the symbolic instantiation by position instead of by name, which identifies `X` with `Y` and accepts the renamed and swapped pairs through today's check;
    - (c) read such pairs on declared domains.
 
-   Under (b), today's check read positionally is the positional rule with the domain condition, which is Q4 = (2)'s reading (`explorations/coordinator/CLIMB-BATCH-7.md` section 1, Q4). (c) accepts `XXXGenericOverload2`, "Should not compile" (probe P4). The answers line is Q4 = (1), and the record says the load check of two generic declarations "stays as it is", so I took (a). The two tests stay expected failures, and row 159 gets a note.
+   Under (b), today's check read positionally is the positional rule with the domain condition, which is Q4 = (2)'s reading (`explorations/coordinator/CLIMB-BATCH-7.md` section 1, Q4). (c) accepts `XXXGenericOverload2`, "Should not compile" (probe P4). The answers line is Q4 = (1), and the record says the load check of two generic declarations "stays as it is", so I took (a). The two tests stay expected failures, and R-159 gets a note.
 2. **What reads declared domains.** Generic functions and constructors do (`ownGeneric`, `OverloadedFunction.java:1248-1250`).
    - A functional method of a generic trait keeps its instance, as in P4: it is instantiated from its self argument, and its symbolic trait parameters carry only the declaring trait's bound (`explorations/compile-ladder/plan-7b/probes/P4.md` section 1).
    - I also left out generic dotted methods, which P4 read. Walk has no symbolic instantiation for them: `GenericMethod.finishInitializing` evaluates their parameter types in the declaring environment (`GenericMethod.java:126-140`). Walk also refuses such a method beside a plain one at load (`MethGenPlain`, section 10), so no call reaches the comparison.
@@ -258,7 +258,7 @@ The `MethGenPlain` output, on the base and after:
 4. **The coercion pass is not changed.** Its candidates need a coercion, and its result is already a converted call dispatched again, which reaches `bestMatchInternal`'s declared-domain comparison. The one tie that pass could meet between a generic instance and a plain declaration of the same domain is `CoerceTie`'s. Its declared domains are equal, so the fault is in the set, not in the pass (decision 6).
 5. **The load-check lifts run only where today's check refuses.** The alternative was to read every pair with a generic declaration on declared domains, as P4's verdict did. P4 found no loaded set whose verdict that changes, but by construction the lift-only form cannot refuse a set walk loads today, and that refusal is a stop of this rung. For the same reason:
    - the coverage search runs only where today's check reports an unrelated parameter pair, and not where it finds each declaration better in some parameter and no exact meet (`meetExistsIn`);
-   - the return rule reads the generic's range symbolically. That is sound and conservative, and the case it refuses is gated as row 550's expected failure.
+   - the return rule reads the generic's range symbolically. That is sound and conservative, and the case it refuses is gated as R-550's expected failure.
 6. **`CoerceTie`'s home.** The Subtype Rule settles that equal declared domains make no valid overloading, so its home would be 2. But walk's harness gates only a failure that a program shows:
    - an `XXX` program that walk wrongly loads fails on its call today and would still fail once walk refuses it, so it could never go red;
    - a plain test would assert an invalid program's answer;
@@ -270,14 +270,14 @@ The `MethGenPlain` output, on the base and after:
 
 ## 12. What comes back to Pavol
 
-- **The load-time verdicts that moved:** section 8. `O2Z64`'s, `O2Meet`'s, row 478's and row 492's shapes were refused before and load after. None moved the other way.
-- **Row 395's tests (item 16's second point).** The rung does not move row 395.
-  - `XXXCoercionTupleOverloadRungC` keeps its verdict ("Failed to find any matching overload"). Its listing of the two overloads changed order between my base and edit runs, which the untouched tree already does from run to run (row 430).
+- **The load-time verdicts that moved:** section 8. `O2Z64`'s, `O2Meet`'s, R-478's and R-492's shapes were refused before and load after. None moved the other way.
+- **R-395's tests (item 16's second point).** The rung does not move R-395.
+  - `XXXCoercionTupleOverloadRungC` keeps its verdict ("Failed to find any matching overload"). Its listing of the two overloads changed order between my base and edit runs, which the untouched tree already does from run to run (R-430).
   - `XXXCoercionStaticRungC` and `XXXCoercionStaticNarrowRungC` print the same before and after.
   - `XXXCoercionAnyOverloadRungC` is a compiled test this rung cannot reach.
 - **`PlainBesideZZ32` and `PlainBesideRet` (item 30):** before, the `Any` declaration and `Marker[Red]`; after, `Marker[ZZ32]` and `Marker[Red]`. Walk now runs the generic declaration for both.
-- **Row 492's walk outcome:** repaired. `ComprisesMeetWalk.fss` passes, renamed without the prefix.
-- **Row 491's two programs:** `SkBetweenAssign` prints `PASS` before and after. `BetweenTwoClosed` was refused before and prints `f(g) = 3` after, since every value of its `G` there is a `V`.
+- **R-492's walk outcome:** repaired. `ComprisesMeetWalk.fss` passes, renamed without the prefix.
+- **R-491's two programs:** `SkBetweenAssign` prints `PASS` before and after. `BetweenTwoClosed` was refused before and prints `f(g) = 3` after, since every value of its `G` there is a `V`.
 - **The lone-parameter tests:** `InferLoneBoundWalk` passes before and after. `XXXInferLoneUnboundedWalk` fails before and after at `BoxU[Number]`.
 - **For the gather:** the renamed `ComprisesMeetWalk.fss` keeps its message's citation of `Specification/advanced/overloading.tex:282-307`, which rung S's edit may move.
 

@@ -24,8 +24,8 @@ The first mention is in `3924e7ec3` (2026-09-26 16:14 UTC), climb batch 5's rung
 
 Two passages of that commit carry the practice; I read both at `3924e7ec3`:
 
-- The brief, `explorations/coordinator/CLIMB-BATCH-5.md:118`, for the where-clause callout: one sentence on the `covariant` modifier "and a pointer to the decision record and ledger row 404". This is an instruction to put a ledger row into a callout of the specification. It became `trait-parameters.tex:472`, still at HEAD: "the revival's decision record and row~404 of its gap ledger say what is known of it".
-- The rung's decision record, `explorations/compile-ladder/rung-spec-route-a/decision-record.md:521`: "The size-exclusion effect stated by the ledger row (row 402) rather than as done or not done, so that the text is true whether or not rung Z lands."
+- The brief, `explorations/coordinator/CLIMB-BATCH-5.md:118`, for the where-clause callout: one sentence on the `covariant` modifier "and a pointer to the decision record and ledger R-404". This is an instruction to put a ledger row into a callout of the specification. It became `trait-parameters.tex:472`, still at HEAD: "the revival's decision record and R-404 of its gap ledger say what is known of it".
+- The rung's decision record, `explorations/compile-ladder/rung-spec-route-a/decision-record.md:521`: "The size-exclusion effect stated by the ledger row (R-402) rather than as done or not done, so that the text is true whether or not rung Z lands."
 
 The second line is the reason, and it explains the practice. The rung changed the text while another rung, Z, changed the checker in the same batch. To keep the Effect true whichever landed, the rung wrote the implementation's state as a pointer to the tracker that holds it. The pointer solved a sequencing problem of one batch. It put a changing status into the most lasting text of the project.
 
@@ -48,7 +48,7 @@ The purpose that the part gives the form, `specification.md:19`: "so that no dis
 
 Climb batch 9's review found its one blocking finding in an Effect made false. `explorations/reviews/batch-9-review.md:114`: the Effect of "The traits that extend a closed trait" said "The interpreter does not check comprises clauses", and rung K's change to walk made it false; `:115`, "K could not edit the specification, and its report named no sentence it made false." The skill's answer (`sources.md:461`) was a new item in every report, `fortress-repo` `references/records.md:16`, "Sentences of the specification made false. ... Such a sentence says what walk or the compiled path does. It is in the effect of an Appendix I entry ..., or in a `\revision` or `\note{}` box". The rule took the implementation's sentences in the specification as normal, and added a duty to keep them true.
 
-From climb batch 11 to 37, every batch brief carries such items, per rung (`grep -c` of "**Specification.**" or "made false" gives 4 to 21 lines per brief; the items cover FACTS sentences too, so the count is an upper bound). Batch 24's briefs show the load: `CLIMB-BATCH-24.md:163`, `:197`, `:264`, `:298`, each a rung's sentence of an Appendix I Effect that its fix makes false and that the gather rewrites. Later briefs found and edited sentences by their row numbers (`spec-sources.md` 2.6: batches 10, 11, 14, 18, 19, 24): `CLIMB-BATCH-18.md:212`, "the clauses on row 771 ... and on row 753 ... become false as each row is repaired: edit them in the revision form".
+From climb batch 11 to 37, every batch brief carries such items, per rung (`grep -c` of "**Specification.**" or "made false" gives 4 to 21 lines per brief; the items cover FACTS sentences too, so the count is an upper bound). Batch 24's briefs show the load: `CLIMB-BATCH-24.md:163`, `:197`, `:264`, `:298`, each a rung's sentence of an Appendix I Effect that its fix makes false and that the gather rewrites. Later briefs found and edited sentences by their row numbers (`spec-sources.md` 2.6: batches 10, 11, 14, 18, 19, 24): `CLIMB-BATCH-18.md:212`, "the clauses on R-771 ... and on R-753 ... become false as each row is repaired: edit them in the revision form".
 
 ### Why no step stopped it
 
@@ -132,8 +132,8 @@ Not run tonight. The pass faces these kinds. The construct counts, the closed ro
 
 | Kind | About | Example | What the pass does |
 |---|---|---|---|
-| A present departure of walk or the compiled path, with its row | 165 | `parallelism.tex:20`, "On the compiled path a spawned thread has no methods (row~82 ...)" | By Q1, way (b): cut the sentence. First check that the row's spec cell cites the passage; if not, rewrite the row's cell (the allowed direction). By way (a): cut the parenthesis only. |
-| A dated history of a repair | 36 | `changes.tex:2693`, "Until 9~October 2026 it gave none there (row~644)." | Cut the sentence: git and the ledger's history hold it. |
+| A present departure of walk or the compiled path, with its row | 165 | `parallelism.tex:20`, "On the compiled path a spawned thread has no methods (R-82 ...)" | By Q1, way (b): cut the sentence. First check that the row's spec cell cites the passage; if not, rewrite the row's cell (the allowed direction). By way (a): cut the parenthesis only. |
+| A dated history of a repair | 36 | `changes.tex:2693`, "Until 9~October 2026 it gave none there (R-644)." | Cut the sentence: git and the ledger's history hold it. |
 | A sentence of the language whose ground was a defect | some of the 27 sentences that name no implementation | `advanced/overloading.tex:337` (R-492, `FIXED`), `:651` (R-398, `FIXED`) | Keep the sentence, cut the pointer. The reasoning is in the decision record. |
 | A row paired with a test, or "gated as an expected failure" | 16 | `conversions-coercions.tex:734-736` | Cut with the departure; 10 `XXX` names in 2 files go with it. |
 | A row paired with the decision record or the worklist | 5 | `trait-parameters.tex:472`, `numbers-advanced.tex:30`, `changes.tex:296`, `:1095` (R-404, worklist item 12) | Keep the decision record by Q2; cut the row and the worklist item. |

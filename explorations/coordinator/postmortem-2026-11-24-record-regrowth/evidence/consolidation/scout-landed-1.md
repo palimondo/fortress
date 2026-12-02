@@ -23,7 +23,7 @@ Conventions. Report paths are under `explorations/`; test names are under `Proje
 2 Commit: a74f5a2b7.
 3 Cited by: F-269, F-151, F-317 (no POSITIONS, no skill).
 4 Exists: `tests/ArrayScalarExtension.fss`, `tests/ArrayOperatorsBesideLibrary.fss` found; `test_library/ArrayOperatorVocabulary` (.fss, .fsi) found. No ledger row.
-5 Elsewhere: F-269 "which C4 dropped when F-119's scalar extension took its place (row 341)"; F-318 "walk loads and runs `BooleanOps`, `ArrayScalarExtension`, `ArrayOperatorsBesideLibrary`…". Skills: no hit for "scalar extension".
+5 Elsewhere: F-269 "which C4 dropped when F-119's scalar extension took its place (R-341)"; F-318 "walk loads and runs `BooleanOps`, `ArrayScalarExtension`, `ArrayOperatorsBesideLibrary`…". Skills: no hit for "scalar extension".
 6 Words: none.
 
 ## F-120
@@ -31,14 +31,14 @@ Conventions. Report paths are under `explorations/`; test names are under `Proje
 2 Commit: a74f5a2b7.
 3 Cited by: no FACTS, POSITIONS or skill entry.
 4 Exists: `compiler_tests/ExportVarRungX.test`, `XXXExportVarRungXFrozen.test` found. No ledger row.
-5 Elsewhere: F-22 "Gated by the expected failure `compiler_tests/XXXExportVarRungXLinked.test` (row 320)" (same rung's neighbour). Skills: no hit.
+5 Elsewhere: F-22 "Gated by the expected failure `compiler_tests/XXXExportVarRungXLinked.test` (R-320)" (same rung's neighbour). Skills: no hit.
 6 Words: none.
 
 ## F-121
 1 Sources: coordinator/process-engineering/facts-slice-2.md "Points for the checker" (point 1 at :145): OK. perf-probes/anyintegral-comprises-where/REPORT.md sec 1 "The variants and the stages", sec 5 "Defects and findings (none is in the ledger)": OK.
 2 Commit: a74f5a2b7; 7 blocks, last 2026-11-16 06:44Z.
 3 Cited by: F-171 (no POSITIONS or skill line).
-4 Exists: row 831 NEGATIVE-VERIFIED "the front end of both paths refuses, 'X is undefined.'…": agrees. F-62, F-146, F-251, P-44, P-151 named. `TypeAnalyzer.scala:1032` is inside `parents(t).flatMap` of `ancestors` (found).
+4 Exists: R-831 NEGATIVE-VERIFIED "the front end of both paths refuses, 'X is undefined.'…": agrees. F-62, F-146, F-251, P-44, P-151 named. `TypeAnalyzer.scala:1032` is inside `parents(t).flatMap` of `ancestors` (found).
 5 Elsewhere: F-171 "Whether the team's commented `comprises Integral[\I\] where [\I\]` is valid is open (F-121)." revival-changes.md:30 "so a generic trait need not be listed if every type below it is below a listed type, as `Integral[\I\]` below `AnyIntegral`."
 6 Words: history line 1198 "No decision of the curator settles whether the team's spelling is a valid clause"; scrape 2026-10-22 12:37Z.
 
@@ -54,15 +54,15 @@ Conventions. Report paths are under `explorations/`; test names are under `Proje
 1 Sources: compile-ladder/rung-default-rendering/REPORT.md "Defects and their homes": OK.
 2 Commit: a74f5a2b7; 7 blocks.
 3 Cited by: no FACTS, POSITIONS or skill entry.
-4 Exists: `compiler_tests/DefaultRenderRungS`, `compiler_tests/LiteralDefaultCompiled`, `tests/LanguageTypeInstancesWalk` found. Rows 321 and 363 both NEGATIVE-VERIFIED: agree ("open" in the entry). F-341, F-342, F-344 named.
-5 Elsewhere: F-183 "assert its rendering (`compiler_tests/DefaultRenderRungS`)". Skills: compiler.md:50-51 list other `asString` failures (rows 1101, 1102), not this one.
+4 Exists: `compiler_tests/DefaultRenderRungS`, `compiler_tests/LiteralDefaultCompiled`, `tests/LanguageTypeInstancesWalk` found. R-321 and R-363 both NEGATIVE-VERIFIED: agree ("open" in the entry). F-341, F-342, F-344 named.
+5 Elsewhere: F-183 "assert its rendering (`compiler_tests/DefaultRenderRungS`)". Skills: compiler.md:50-51 list other `asString` failures (R-1101, R-1102), not this one.
 6 Words: scrape 2026-10-22 12:37Z.
 
 ## F-124
 1 Sources: compile-ladder/rung-int-semantics-compiled/REPORT.md sec 1 "What the rung did": OK.
 2 Commit: a74f5a2b7; 3 blocks.
 3 Cited by: no FACTS, POSITIONS or skill entry.
-4 Exists: `compiler_tests/IntSemanticsRungB.fss`, `library_tests/Integer3.fss` found. Row 386 FIXED ("on the compiled path, the unbounded `ZZ`'s `<<<` raised a raw `java.lang.ArithmeticException`…"): the entry states the repaired behaviour, agrees. `Math.multiplyExact` on `ZZ64`: found in `nativeHelpers/simpleLongArith.java`.
+4 Exists: `compiler_tests/IntSemanticsRungB.fss`, `library_tests/Integer3.fss` found. R-386 FIXED ("on the compiled path, the unbounded `ZZ`'s `<<<` raised a raw `java.lang.ArithmeticException`…"): the entry states the repaired behaviour, agrees. `Math.multiplyExact` on `ZZ64`: found in `nativeHelpers/simpleLongArith.java`.
 5 Elsewhere: F-125 and F-132 state the walk counterpart ("`LSHIFT` gives 0 and `RSHIFT` the sign"); F-327 "keep `LSHIFT`, `RSHIFT` and `^` over `AnyIntegral`". Skills: none.
 6 Words: none.
 
@@ -86,15 +86,15 @@ Conventions. Report paths are under `explorations/`; test names are under `Proje
 1 Sources: compile-ladder/rung-interp-coercion/REPORT.md sec 1 "What changed", sec 5 "Decisions", sec 9 "Defect homes and the rows": OK. compile-ladder/rung-closure-name-once/SKEPTIC.md ("3. My programs"): file OK, a "## 3" heading not checked.
 2 Commit: a74f5a2b7; 8 blocks.
 3 Cited by: no FACTS or POSITIONS line; sources.md:795, :1190, :1193, :1467.
-4 Exists: `tests/Coercion*RungC.fss` found (CoercionBindRungC, CoercionCallRungC, CoercionGenericFnRungC, …; more in `compiler_tests/`). Rows 387, 395, 513, 1083, 1084 all NEGATIVE-VERIFIED: agree with "not converted"; row 1084 text "dies when called" agrees with "not to a function type of no parameters". F-341 named.
-5 Elsewhere: interpreter.md:30 "A body with a declared return type is not converted by coercion, except a numeral … (ledger row 387)"; revival-changes.md:103 "Walk converts a value other than a numeral at a call, a typed binding and an assignment, and chooses the coercion by the run-time value".
+4 Exists: `tests/Coercion*RungC.fss` found (CoercionBindRungC, CoercionCallRungC, CoercionGenericFnRungC, …; more in `compiler_tests/`). R-387, R-395, R-513, R-1083, R-1084 all NEGATIVE-VERIFIED: agree with "not converted"; R-1084 text "dies when called" agrees with "not to a function type of no parameters". F-341 named.
+5 Elsewhere: interpreter.md:30 "A body with a declared return type is not converted by coercion, except a numeral … (ledger R-387)"; revival-changes.md:103 "Walk converts a value other than a numeral at a call, a typed binding and an assignment, and chooses the coercion by the run-time value".
 6 Words: scrape 2026-10-22 12:37Z.
 
 ## F-129
 1 Sources: compile-ladder/rung-size-runtime/REPORT.md sec 1 "What changed", sec 9 "Defect homes and the rows": OK.
 2 Commit: a74f5a2b7; 6 blocks.
 3 Cited by: F-18, F-20, F-36, F-40 (F-135 is cited by it); P-41 (POSITIONS line 40); sources.md:794.
-4 Exists: `compiler_tests/NatRt*` found (NatRtBigSize, NatRtCase, …); `tests/NatReflectTest.fss` found. `runtimeSystem/MethodInstantiater.java:225-237` found (natMethod branch, comment "a size read as a value is a ZZ32 (P-173)"). Rows 307, 408, 413, 414 NEGATIVE-VERIFIED: agree. Row 962 is CONTESTED; the entry cites it without saying contested (F-140 says "contested"). Row 416 named; not looked up.
+4 Exists: `compiler_tests/NatRt*` found (NatRtBigSize, NatRtCase, …); `tests/NatReflectTest.fss` found. `runtimeSystem/MethodInstantiater.java:225-237` found (natMethod branch, comment "a size read as a value is a ZZ32 (P-173)"). R-307, R-408, R-413, R-414 NEGATIVE-VERIFIED: agree. R-962 is CONTESTED; the entry cites it without saying contested (F-140 says "contested"). R-416 named; not looked up.
 5 Elsewhere: SKILL.md:90 "a size as a descriptor from `RTTIsize.of`"; revival-changes.md:83 "the runtime carries each as a descriptor"; F-36 "which takes its descriptor from `RTTIsize.of` (F-129)".
 6 Words: scrape 2026-10-22 12:37Z.
 
@@ -102,7 +102,7 @@ Conventions. Report paths are under `explorations/`; test names are under `Proje
 1 Sources: compile-ladder/rung-wrap-operators/REPORT.md sec 2 "What changed on the branch": OK. reviews/wrap-dependent-code.md: file OK.
 2 Commit: a74f5a2b7; 4 blocks.
 3 Cited by: F-132 (no POSITIONS line; entry names P-73).
-4 Exists: `tests/WrapOperatorsRungD.fss` found. Rows 348 and 700 NEGATIVE-VERIFIED: agree.
+4 Exists: `tests/WrapOperatorsRungD.fss` found. R-348 and R-700 NEGATIVE-VERIFIED: agree.
 5 Elsewhere: library.md:24 "For arithmetic that wraps on overflow, use the wrapping operators ∔ `DOTPLUS`, ∸ `DOTMINUS` and ⨰ `DOTTIMES`."; F-132 "the wrapping operators (F-130)".
 6 Words: scrape 2026-10-22 12:37Z.
 
@@ -110,7 +110,7 @@ Conventions. Report paths are under `explorations/`; test names are under `Proje
 1 Sources: compile-ladder/rung-flat-tower/REPORT.md sec 5 "The edit: the tower and the coercions", sec 17 "Defects measured, and their homes": OK.
 2 Commit: a74f5a2b7; 7 blocks.
 3 Cited by: F-61, F-168 (no POSITIONS line; entry names P-43, P-74, P-75); sources.md:795, :1090, :1190.
-4 Exists: `tests/FlatTowerRungF.fss` found. Row 436 NEGATIVE-VERIFIED ("an empty or filtered `SUM` over an additive group that is not a number type ends in `CastError`"): agrees. F-79, F-139, F-324, F-341, F-342, F-344 named.
+4 Exists: `tests/FlatTowerRungF.fss` found. R-436 NEGATIVE-VERIFIED ("an empty or filtered `SUM` over an additive group that is not a number type ends in `CastError`"): agrees. F-79, F-139, F-324, F-341, F-342, F-344 named.
 5 Elsewhere: SKILL.md:134 "`ZZ32`, `ZZ64`, `NN32`, `NN64`, `ZZ`, `QQ`, `RR32` and `RR64` are siblings under `Number`. None is a subtype of another"; revival-changes.md:89 "**The number types are flat siblings (P-43).**"; F-168 "The eight number types are siblings under `Number` (F-131)."
 6 Words: scrape 2026-10-22 12:37Z; history line 4075 "how to build it waits for the curator's choice" (P-75, older text).
 
@@ -118,7 +118,7 @@ Conventions. Report paths are under `explorations/`; test names are under `Proje
 1 Sources: compile-ladder/rung-overflow-natives/REPORT.md sec 13 "Defects and their homes": OK. compile-ladder/rung-size-range/REPORT.md sec 12 "Every defect measured, and its home": OK.
 2 Commit: a74f5a2b7; 6 blocks.
 3 Cited by: F-24, F-316; P-73 (POSITIONS line 90); sources.md:1137.
-4 Exists: `tests/FixedWidthOverflowRungB.fss`, `tests/PowChooseLcmRungE.fss` found. Rows 453, 523, 524, 525 NEGATIVE-VERIFIED: agree. F-125, F-130, F-305, F-331 named.
+4 Exists: `tests/FixedWidthOverflowRungB.fss`, `tests/PowChooseLcmRungE.fss` found. R-453, R-523, R-524, R-525 NEGATIVE-VERIFIED: agree. F-125, F-130, F-305, F-331 named.
 5 Elsewhere: SKILL.md:134 "Overflow raises `IntegerOverflow`, but an expression of numerals alone folds exactly"; revival-changes.md:101 "`2147483647 + 1` is the `ZZ64` 2147483648, not an `IntegerOverflow`". F-124 and F-125 state the shift part.
 6 Words: scrape 2026-10-22 12:37Z.
 
@@ -126,7 +126,7 @@ Conventions. Report paths are under `explorations/`; test names are under `Proje
 1 Sources: compile-ladder/rung-ranges-zz32/REPORT.md sec 4 "The edit", sec 10 "Every measured defect and its home": OK.
 2 Commit: a74f5a2b7; 4 blocks.
 3 Cited by: no FACTS or skill entry; POSITIONS none (entry names P-77).
-4 Exists: `tests/RangeZZ32RungJ.fss`, `RangeBoundsRungO.fss`, `SeqRangeTopRungO.fss`, `RangeEmptyHashRungO.fss` found. Rows 479, 480, 481, 514, 522 NEGATIVE-VERIFIED: agree.
+4 Exists: `tests/RangeZZ32RungJ.fss`, `RangeBoundsRungO.fss`, `SeqRangeTopRungO.fss`, `RangeEmptyHashRungO.fss` found. R-479, R-480, R-481, R-514, R-522 NEGATIVE-VERIFIED: agree.
 5 Elsewhere: library.md:22 "Scalar ranges are over `ZZ32` only. A range over another integer type is a static error, and walk stops when it builds one."; F-90 "a strided range `a:b:c` is declared `Range[\ZZ32\]`, which is no generator".
 6 Words: scrape 2026-10-22 12:37Z.
 
@@ -134,7 +134,7 @@ Conventions. Report paths are under `explorations/`; test names are under `Proje
 1 Sources: compile-ladder/rung-generic-runtime/REPORT.md sec 1 "What is fixed", sec 10 "Every measured defect and its home": OK.
 2 Commit: a74f5a2b7; 4 blocks.
 3 Cited by: F-71 (no POSITIONS, no skill).
-4 Exists: `compiler_tests/TypecaseBindRungG`, `CastBindRungG`, `TaskArmLocalSlot`, `TryInArmRungG`, `library_tests/ClauseBindingRungB` found. Rows 340 and 498 NEGATIVE-VERIFIED: agree ("open").
+4 Exists: `compiler_tests/TypecaseBindRungG`, `CastBindRungG`, `TaskArmLocalSlot`, `TryInArmRungG`, `library_tests/ClauseBindingRungB` found. R-340 and R-498 NEGATIVE-VERIFIED: agree ("open").
 5 Elsewhere: F-71 "So write the clause-binding form, as the library does (F-134)". Skills: no hit for "TypecaseBind" or "CastBind".
 6 Words: none.
 
@@ -150,7 +150,7 @@ Conventions. Report paths are under `explorations/`; test names are under `Proje
 1 Sources: compile-ladder/rung-generic-runtime/REPORT.md sec 7 "The edits", sec 9 "The dispatch change's reach and its remainder": OK.
 2 Commit: a74f5a2b7; 5 blocks.
 3 Cited by: F-45, F-46 (no POSITIONS, no skill).
-4 Exists: `compiler_tests/Dispatch*ArmRungG` found (DispatchRenamedArmRungG, DispatchMethodArmRungGLink, …); `GenericBesidePlainZZ32.test` found. Rows 493, 494 FIXED: agree ("both are fixed"). Rows 495, 496, 499 NEGATIVE-VERIFIED: agree. F-45, F-388 named.
+4 Exists: `compiler_tests/Dispatch*ArmRungG` found (DispatchRenamedArmRungG, DispatchMethodArmRungGLink, …); `GenericBesidePlainZZ32.test` found. R-493, R-494 FIXED: agree ("both are fixed"). R-495, R-496, R-499 NEGATIVE-VERIFIED: agree. F-45, F-388 named.
 5 Elsewhere: F-45 "The call at the dispatcher's static arguments is built for template dispatchers (F-136)". Skills: SKILL.md:90 describes the template class, not the dispatcher.
 6 Words: scrape 2026-10-22 12:37Z.
 
@@ -158,7 +158,7 @@ Conventions. Report paths are under `explorations/`; test names are under `Proje
 1 Sources: compile-ladder/rung-inference-walk/REPORT.md sec 2 "What changed", sec 9 "Every measured defect's home": OK.
 2 Commit: a74f5a2b7; 6 blocks.
 3 Cited by: F-51, F-55, F-141 (no POSITIONS line names F-137; entry names P-46, P-74, P-76; no skill).
-4 Exists: `tests/InferCoercionRungK.fss` found. Rows 509, 510, 511 NEGATIVE-VERIFIED: agree. F-141, F-228, F-341, F-342 named.
+4 Exists: `tests/InferCoercionRungK.fss` found. R-509, R-510, R-511 NEGATIVE-VERIFIED: agree. F-141, F-228, F-341, F-342 named.
 5 Elsewhere: F-55 "So a mixed-width call takes the narrowest type into which its arguments convert, as P-74 decides. F-73 gives the checker's rule and F-137 walk's"; revival-changes.md:103 "Promotion instantiates a generic declaration at the narrowest type into which all its arguments coerce (P-74)."
 6 Words: 2026-10-22 22:14Z (history line 4145), "applied at the curator's word of 22:12 UTC on 2026-10-22, \"apply all the improvements drafted\", without his review of each change"; line 4099 (older) "a default that waits for the curator's review (review-queue item 85, named in P-46)"; scrape 12:37Z.
 
@@ -166,7 +166,7 @@ Conventions. Report paths are under `explorations/`; test names are under `Proje
 1 Sources: compile-ladder/rung-integer-minmax/REPORT.md sec 1 "What changed", sec 9 "The compiled path, and the one divergence": OK.
 2 Commit: a74f5a2b7; 3 blocks.
 3 Cited by: no FACTS, POSITIONS or skill entry (entry names P-47).
-4 Exists: `tests/IntegerMinMaxRungM.fss`, `tests/IntegerMaxNumMinNum.fss`, `tests/NumeralWithNN32.fss` found. Row 442 NEGATIVE-VERIFIED ("…`^` on `ZZ64`, shifts, `GCD` and `LCM` on `NN32`/`NN64`"): the text I read does not name MIN or MAX or "NN32 with ZZ32 answers ZZ"; I did not find that claim in the row's first 330 characters.
+4 Exists: `tests/IntegerMinMaxRungM.fss`, `tests/IntegerMaxNumMinNum.fss`, `tests/NumeralWithNN32.fss` found. R-442 NEGATIVE-VERIFIED ("…`^` on `ZZ64`, shifts, `GCD` and `LCM` on `NN32`/`NN64`"): the text I read does not name MIN or MAX or "NN32 with ZZ32 answers ZZ"; I did not find that claim in the row's first 330 characters.
 5 Elsewhere: none (grep "MAXNUM", "IntegerMinMaxRungM": 0 in FACTS and skills).
 6 Words: none.
 
@@ -174,7 +174,7 @@ Conventions. Report paths are under `explorations/`; test names are under `Proje
 1 Sources: compile-ladder/rung-rr32-sibling/REPORT.md sec 1 "What changed", sec 11 "Every defect measured, and its home": OK.
 2 Commit: a74f5a2b7; 4 blocks.
 3 Cited by: F-131 (no POSITIONS, no skill line naming F-139).
-4 Exists: `tests/RR32SiblingRungV.fss` found. Rows 387, 528, 529 NEGATIVE-VERIFIED: agree. F-79 named by F-131.
+4 Exists: `tests/RR32SiblingRungV.fss` found. R-387, R-528, R-529 NEGATIVE-VERIFIED: agree. F-79 named by F-131.
 5 Elsewhere: F-131 "`RR64` converts from `RR32` too (F-139)"; F-79 "`RR64` and `RR32` from both by one rounding"; SKILL.md:134 and revival-changes.md:89 list `RR32` among the siblings.
 6 Words: none.
 
@@ -182,15 +182,15 @@ Conventions. Report paths are under `explorations/`; test names are under `Proje
 1 Sources: compile-ladder/rung-size-range/REPORT.md sec 6 "The edit", sec 12 "Every defect measured, and its home": OK.
 2 Commit: a74f5a2b7; 6 blocks.
 3 Cited by: F-74, F-222; P-40 (POSITIONS line 39); sources.md:1190, :1193.
-4 Exists: `tests/NatBigSizeWalk.fss`, `XXXNatBeyondNN32Walk`, `XXXIntBeyondZZ32Walk`, `XXXIntBelowZZ32Walk`, `XXXNatArithProductWalk`, `XXXNatArithSumWalk` found; `compiler_tests/XXXNatRangeChecker`, `XXXNatArithRangeChecker`, `NatRtBigSize` found. Rows 527, 675 NEGATIVE-VERIFIED, 962 CONTESTED: agree ("contested" stated). F-222, F-342, P-173 named.
-5 Elsewhere: F-129 states the row 962 error ("a `java.lang.Error` at run time that no `catch` sees"); F-146 "The compiled class loader can make a size outside its kind's range, as a `nat` above 4294967295, where walk refuses it (row 675)."
+4 Exists: `tests/NatBigSizeWalk.fss`, `XXXNatBeyondNN32Walk`, `XXXIntBeyondZZ32Walk`, `XXXIntBelowZZ32Walk`, `XXXNatArithProductWalk`, `XXXNatArithSumWalk` found; `compiler_tests/XXXNatRangeChecker`, `XXXNatArithRangeChecker`, `NatRtBigSize` found. R-527, R-675 NEGATIVE-VERIFIED, 962 CONTESTED: agree ("contested" stated). F-222, F-342, P-173 named.
+5 Elsewhere: F-129 states the R-962 error ("a `java.lang.Error` at run time that no `catch` sees"); F-146 "The compiled class loader can make a size outside its kind's range, as a `nat` above 4294967295, where walk refuses it (R-675)."
 6 Words: none.
 
 ## F-141
 1 Sources: compile-ladder/rung-walk-instance/REPORT.md sec 2 "The rule as built under walk": OK. Same rung's decision-record.md sec 2 "The decisions taken inside the rung": OK. compile-ladder/rung-walk-elements/REPORT.md sec 1 "What changed and why": OK. compile-ladder/rung-walk-meet/REPORT.md sec 1 "What changed": OK.
 2 Commit: a74f5a2b7; 5 blocks.
 3 Cited by: F-137 (no POSITIONS; entry names P-48); sources.md:794.
-4 Exists: `tests/Infer*Walk.fss` found (InferContravariantWalk, InferLoneBoundWalk, …). Rows 587, 589, 591, 592, 612, 616 NEGATIVE-VERIFIED: agree ("defects"). F-137, F-143, F-228 named.
+4 Exists: `tests/Infer*Walk.fss` found (InferContravariantWalk, InferLoneBoundWalk, …). R-587, R-589, R-591, R-592, R-612, R-616 NEGATIVE-VERIFIED: agree ("defects"). F-137, F-143, F-228 named.
 5 Elsewhere: revival-changes.md:68 "**A type parameter that a call does not fix takes its bound, not Scala's `Nothing` (P-48).**"; F-137 "With no narrowest candidate, the parameter takes its bound where every argument is below the bound (F-141)"; F-228 "where an F-bounded parameter stays open".
 6 Words: history line 4105 (older text) names "the curator's review" for review-queue items 210, 80 and 18 ("the curator's to decide"); scrape 12:37Z.
 
@@ -198,39 +198,39 @@ Conventions. Report paths are under `explorations/`; test names are under `Proje
 1 Sources: compile-ladder/rung-walk-meet/REPORT.md sec 1 "What changed", sec 7 "Every measured defect and its home": OK. `references/interpreter.md` = the skill file: exists.
 2 Commit: a74f5a2b7; 4 blocks.
 3 Cited by: F-7, F-245, F-145; sources.md:855.
-4 Exists: `tests/FunctionalMethodMeet*` found (FunctionalMethodMeetGenericObjectExpressionWalk, …; more in `compiler_tests/`). Row 611 NEGATIVE-VERIFIED: agrees. F-145, F-245, F-281 named; `d212b2c1f` not checked.
-5 Elsewhere: F-7 "F-142 (the Meet Rule for Functional Methods)"; F-145 "its check of the Meet Rule for Functional Methods is F-142's"; interpreter.md:68-69 on walk's load checks of functional methods (row 779).
+4 Exists: `tests/FunctionalMethodMeet*` found (FunctionalMethodMeetGenericObjectExpressionWalk, …; more in `compiler_tests/`). R-611 NEGATIVE-VERIFIED: agrees. F-145, F-245, F-281 named; `d212b2c1f` not checked.
+5 Elsewhere: F-7 "F-142 (the Meet Rule for Functional Methods)"; F-145 "its check of the Meet Rule for Functional Methods is F-142's"; interpreter.md:68-69 on walk's load checks of functional methods (R-779).
 6 Words: none.
 
 ## F-143
 1 Sources: compile-ladder/rung-walk-open-param/REPORT.md sec 1 "What changed and why", sec 11 "Defects, each with its home": OK. Same rung's SKEPTIC.md sec 3 "Finding, and what I did with it" item 3 (the open-dispatch probe): OK. compile-ladder/rung-body-arguments/SKEPTIC.md sec 3: OK.
 2 Commit: a74f5a2b7; 5 blocks.
 3 Cited by: F-59, F-114, F-141, F-228; sources.md:794, :810, :1311.
-4 Exists: `tests/InferUnfixedFBoundedWalk.fss`, `OpenTupleDispatchWalk.fss`, `OpenParameterListComprehensionWalk.fss` found. `Library/List.fss:179` is the `cast[\CovariantCollection[\T\]\](cc)` line. Rows 663, 825 CONTESTED, 716 NEGATIVE-VERIFIED: agree ("contested" stated for 663 and 825).
-5 Elsewhere: revival-changes.md:68 "Under walk, a parameter whose bound names itself stays open, printed `OPEN`, as in `BoxU[\OPEN\]`."; F-114 "they pass only because walk leaves that parameter open (F-143; row 424, fixed)".
+4 Exists: `tests/InferUnfixedFBoundedWalk.fss`, `OpenTupleDispatchWalk.fss`, `OpenParameterListComprehensionWalk.fss` found. `Library/List.fss:179` is the `cast[\CovariantCollection[\T\]\](cc)` line. R-663, R-825 CONTESTED, 716 NEGATIVE-VERIFIED: agree ("contested" stated for 663 and 825).
+5 Elsewhere: revival-changes.md:68 "Under walk, a parameter whose bound names itself stays open, printed `OPEN`, as in `BoxU[\OPEN\]`."; F-114 "they pass only because walk leaves that parameter open (F-143; R-424, fixed)".
 6 Words: none.
 
 ## F-144
 1 Sources: compile-ladder/rung-reduction-types/REPORT.md sec 1 "What changed and why", sec 8 "Defects and their homes": OK. compile-ladder/rung-walk-elements/REPORT.md sec 7 "Old against new": OK.
 2 Commit: a74f5a2b7; 3 blocks.
 3 Cited by: F-85; sources.md:796.
-4 Exists: `tests/UnwrittenBigMinMaxWalk`, `UnwrittenTupleMinMaxWalk`, `UnwrittenBigOperatorsWalk`, `UnwrittenComprehensionElementsWalk`, `ReductionSimpleJoinAtAnyWalk` found. Row 665 NEGATIVE-VERIFIED: its text is about the load check of an inherited abstract method that "skips generic objects" (same row F-145 cites for generic objects); the entry cites it for a reduction with static parameters that "stops at its first join".
-5 Elsewhere: revival-changes.md:130 "extend `AssociativeReduction[\R\]`, whose `simpleJoin` takes and answers `R`."; F-85 "how the reductions without an identity are typed at their element type (row 628)".
+4 Exists: `tests/UnwrittenBigMinMaxWalk`, `UnwrittenTupleMinMaxWalk`, `UnwrittenBigOperatorsWalk`, `UnwrittenComprehensionElementsWalk`, `ReductionSimpleJoinAtAnyWalk` found. R-665 NEGATIVE-VERIFIED: its text is about the load check of an inherited abstract method that "skips generic objects" (same row F-145 cites for generic objects); the entry cites it for a reduction with static parameters that "stops at its first join".
+5 Elsewhere: revival-changes.md:130 "extend `AssociativeReduction[\R\]`, whose `simpleJoin` takes and answers `R`."; F-85 "how the reductions without an identity are typed at their element type (R-628)".
 6 Words: none.
 
 ## F-145
 1 Sources: compile-ladder/rung-walk-coverage/REPORT.md sec 1 "What changed and why", sec 6 "What walk now refuses and accepts": OK. compile-ladder/rung-duplicates-coverage/REPORT.md sec 1 "What changed, and why", sec 8 "Points to report": OK.
 2 Commit: a74f5a2b7; 6 blocks.
 3 Cited by: F-7, F-142; sources.md:793 (entry names P-147).
-4 Exists: `tests/AbstractMethod*Walk` found (AbstractMethodCoverUnsettledWalk, AbstractMethodCoveredWalk, …); `compiler_tests/AbstractMethodCoveredPairs` found. Rows 665, 725, 728 NEGATIVE-VERIFIED: agree.
-5 Elsewhere: revival-changes.md:34 "Walk refuses at load an object without static parameters that leaves one uncovered. Walk skips this check for a generic object (row 665)."; F-7 "F-145 (uncovered abstract methods and `override`)"; F-142 "Meet Rule" cross-reference.
+4 Exists: `tests/AbstractMethod*Walk` found (AbstractMethodCoverUnsettledWalk, AbstractMethodCoveredWalk, …); `compiler_tests/AbstractMethodCoveredPairs` found. R-665, R-725, R-728 NEGATIVE-VERIFIED: agree.
+5 Elsewhere: revival-changes.md:34 "Walk refuses at load an object without static parameters that leaves one uncovered. Walk skips this check for a generic object (R-665)."; F-7 "F-145 (uncovered abstract methods and `override`)"; F-142 "Meet Rule" cross-reference.
 6 Words: none.
 
 ## F-146
 1 Sources: compile-ladder/rung-size-expressions/REPORT.md sec 1 "What changed and why", sec 12 "Defects and their homes": OK. The quoted "Item 15, 15a with its part (b)" is bold text at line 16 inside sec 1, not a heading.
 2 Commit: a74f5a2b7; 5 blocks.
 3 Cited by: F-67, F-251, F-121, F-176; P-55 (POSITIONS line 54).
-4 Exists: `compiler_tests/NatArith*` found (NatArithBeyondRun, NatArithClass, …). Rows 675, 767 NEGATIVE-VERIFIED, 683 CONTESTED: agree. F-176, row 675, P-55 named.
+4 Exists: `compiler_tests/NatArith*` found (NatArithBeyondRun, NatArithClass, …). R-675, R-767 NEGATIVE-VERIFIED, 683 CONTESTED: agree. F-176, R-675, P-55 named.
 5 Elsewhere: F-176 "**The specification allows arithmetic in a size, and two size arguments are identical when they are written alike once each operation…**"; revival-changes.md:83 "**Sizes are compared by their written form (P-55).**"
 6 Words: none.
 
@@ -238,7 +238,7 @@ Conventions. Report paths are under `explorations/`; test names are under `Proje
 1 Sources: compile-ladder/rung-walk-override/REPORT.md sec 1 "What changed, and why": OK. `references/interpreter.md` = the skill file: exists. `Specification/basic/traits.tex:585-589`: lines found, text "…is equal to the parameter type of a method declaration".
 2 Commit: a74f5a2b7; 3 blocks.
 3 Cited by: F-145; sources.md:793.
-4 Exists: `tests/Override*Walk.fss` found; `AbstractOverrideUndefinedWalk`, `OverrideGenericInstanceEqualTypesWalk` found. Rows 614, 649 FIXED (entry cites them as the refusal's evidence, agrees); row 693 NEGATIVE-VERIFIED: agrees.
+4 Exists: `tests/Override*Walk.fss` found; `AbstractOverrideUndefinedWalk`, `OverrideGenericInstanceEqualTypesWalk` found. R-614, R-649 FIXED (entry cites them as the refusal's evidence, agrees); R-693 NEGATIVE-VERIFIED: agrees.
 5 Elsewhere: interpreter.md:89 "override` at an inherited declaration's own parameter types overrides nothing."; revival-changes.md:32 "**`override` widens.** An `override` overrides an inherited declaration only where the inherited parameter types are strictly narrower than its own."; F-400 "the checker refuses an `override` that overrides nothing".
 6 Words: none.
 

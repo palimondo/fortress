@@ -32,10 +32,10 @@ Each device below is one the library already uses. The probes behind each choice
 - **Sized results, one declaration per rank, sizes shared where two shapes must agree.** This is how the library declares `+`, `-` and the products on `Vector` and `Matrix`, and what the focused APL base's `FlatArrays2` already states (FACTS § The library's arrays and algebra). The row lift is an example: `rows[\nat r, nat c\](f: Vector[\RR64,c\] -> Vector[\RR64,c\], m: Matrix[\RR64,r,c\]): Matrix[\RR64,r,c\]`.
 - **Sized results built by the library's sized factories.** These are `vector[\RR64,s\](f)`, `matrix[\RR64,r,c\]()` and `array3[\RR64,a,b,c\]()`. At run time they make the same objects `array[\RR64\](…)` made, since that factory calls them.
 - **A size that no argument carries comes as a witness `N[\n\]`.** The witness is the library's NatReflect device (`ProjectFortress/LibraryBuiltin/NatReflect.fsi`). A witness fixes such a size on both paths. The expected type fixes it on the checker only: walk has no static context, and the program dies with `Missing value: s0` (`probes/PMain.fss`, p1 and p2). The vocabulary reads a witness's number with the library's own `N[\n\].toZZ`.
-- **A size known only at run time enters through `reflect`.** It goes into a function generic in its sizes, and the public face keeps the unsized `Array`. This is exactly the library's `array[\E\](x) = __arr1(__thrower[\E\], reflect(x))` (`Library/FortressLibrary.fss:2024-2034`) and ledger row 25's "sanctioned escape". Here `step` keeps its signature and calls `stepN` with the seven sizes reflected, and `adam` calls `adamN`. So the check program and `run()` are untouched.
+- **A size known only at run time enters through `reflect`.** It goes into a function generic in its sizes, and the public face keeps the unsized `Array`. This is exactly the library's `array[\E\](x) = __arr1(__thrower[\E\], reflect(x))` (`Library/FortressLibrary.fss:2024-2034`) and ledger R-25's "sanctioned escape". Here `step` keeps its signature and calls `stepN` with the seven sizes reflected, and `adam` calls `adamN`. So the check program and `run()` are untouched.
 - **Per-shape scalar operators beside the library's scalar extension.** The library's own comment asks for them: its generic `+ - MIN MAX` against a scalar return the unsized `Array`, and "sized arrays under a compiler need per-shape declarations beside these" (`Library/FortressLibrary.fsi:2572-2577`). The vocabulary declares the two the model needs and walk accepts, a vector minus a scalar and a scalar `MAX` a matrix. The third, a vector plus a scalar, is refused by walk (section 6).
-- **A generic function passed to the row lift is written with its size, `rows(rmsn[\E\], x)`.** Both paths refuse a generic function as a value (ledger row 156; `probes/PMain.fss`, p3). Written with its size it passes on both (`probes/P3b.fss`).
-- **A generic method's size is written out: `corpus.tokens[\R\](b, 0)`.** Walk does not infer a generic method's static argument, even from a witness (ledger row 21; `probes/walk-drafts.txt`, draft 2).
+- **A generic function passed to the row lift is written with its size, `rows(rmsn[\E\], x)`.** Both paths refuse a generic function as a value (ledger R-156; `probes/PMain.fss`, p3). Written with its size it passes on both (`probes/P3b.fss`).
+- **A generic method's size is written out: `corpus.tokens[\R\](b, 0)`.** Walk does not infer a generic method's static argument, even from a witness (ledger R-21; `probes/walk-drafts.txt`, draft 2).
 
 ## 4. The model's lines, before and after
 
@@ -202,7 +202,7 @@ Why three `DOT`s still fail: the library's api declares its `Vector` and `Matrix
   - before the diff, `adam`'s body was never checked past its first line (measured: no error there in `measure/base.own.txt`, two at its first line in `measure/base-split.own.txt`; a planted error shows the same stop in the draft's `adamN`, run d1x of `probes/checker.txt`); `learningRate` and `run` apply operators to the same variables and are silent by the same mechanism (read); with the tuples split, both check clean;
   - `matShape`'s "body has type `((), ())`" error, counted as small, is this defect, not the model's;
   - after the diff, `stepN` is checked through its first seven lines and stops silently at `a = rows(sm[\T\], mask + (qh kh^T) / SQRT (1.0 headDim))`, and the `step` bridge's refusal is hidden by `reflect(4 nEmbd)`. These were located by planted errors on the first draft, whose `stepN` body is the same from its second line (the two planted-error runs at the end of `probes/checker.txt`).
-- To see what the silence hides, the measurement was repeated on a diagnostic copy that writes the three top-level tuples as single bindings on the same lines (`make-variants.py split`, ledger row 175's form). This is not part of the diff and is not proposed as a model change:
+- To see what the silence hides, the measurement was repeated on a diagnostic copy that writes the three top-level tuples as single bindings on the same lines (`make-variants.py split`, ledger R-175's form). This is not part of the diff and is not proposed as a model change:
   - before the diff: 24 → 25. `matShape`'s error goes, and `adam`'s first line shows two refusals;
   - after the diff: 12 → 15. The `step` bridge shows, and the forward pass of `stepN` checks clean through `pr = rows(sm[\V\], x4 lm^T)`. The loss line's `vm DOT …` is refused (the dead sizes) and ends the block. `adamN`'s first line shows the dead sizes twice.
 - The same split copy against a library copy without the 17 dead sizes (`d-split-e3`) gives 10. The whole of `stepN` checks, and so do `rmsn`, `sm`, `rmsn_b` and `sm_b`. A run with two planted errors, one after `stepN`'s last statement and one inside `rmsn_b`, reports both, so the check reached the end (`measure/d-split-e3-plant.own.txt`). The 10 are:
@@ -218,8 +218,8 @@ Why three `DOT`s still fail: the library's api declares its `Vector` and `Matrix
 - Not run: the four-thread check.
 - Walk refused two earlier drafts, and the patch answers both (`probes/walk-drafts.txt`):
   - the sized vector-plus-scalar `+` (section 6);
-  - a witness on the corpus's generic methods (ledger row 21).
-- Ledger row 83 (CONTESTED) claims that `nat`-generic functions mis-unify on a second instantiation through an exported api, and names as untested "a `nat` static parameter appearing in the API's own signatures". The patched vocabulary is that case: `rows`, `view`, `onehot`, `mat` and the elementwise operators, called through the api at several sizes. It runs clean under walk, which is evidence against the claim.
+  - a witness on the corpus's generic methods (ledger R-21).
+- Ledger R-83 (CONTESTED) claims that `nat`-generic functions mis-unify on a second instantiation through an exported api, and names as untested "a `nat` static parameter appearing in the API's own signatures". The patched vocabulary is that case: `rows`, `view`, `onehot`, `mat` and the elementwise operators, called through the api at several sizes. It runs clean under walk, which is evidence against the claim.
 
 ## 8. The ranges decision and the numeral switch
 
@@ -230,7 +230,7 @@ Why three `DOT`s still fail: the library's api declares its `Vector` and `Matrix
 - **The numeral switch with the inference rule (POSITIONS 2026-09-27, decision 3), by reading the rule's shadow patch (`reviews/inference-rule-shadow/rule.patch`, in flight).** It changes none of my lines.
   - The witnesses stay because walk has no expected type, and walk's half of the rule infers from arguments, which a result-only size lacks.
   - `rmsn[\E\]` stays because the rule does not infer a generic function passed as a value. The specification says it should (`Specification/basic/expressions/var-ref.tex:35-40`, pointing to the unwritten inference chapter). Only a rule for identifier references would give back `rows(rmsn, x)`.
-  - `corpus.tokens[\R\]` stays, for the same result-only reason and row 21.
+  - `corpus.tokens[\R\]` stays, for the same result-only reason and R-21.
   - The ranges that start with a numeral, `0#n` and `0#np` in the row lifts and the rank-3 product, are among the 13 C4 declarations the switch refuses. The diff neither adds nor removes any of them.
 
 ## 9. What is left, and what this found
@@ -238,14 +238,14 @@ Why three `DOT`s still fail: the library's api declares its `Vector` and `Matrix
 - For microGPT to pass the checker after this diff, by what the measurement shows:
   - decision E's E3 (17 api lines on this path);
   - the checker's rule for a size known only at run time (the team's `comprises N[\n\]` comment);
-  - the vector-plus-scalar `+` in the library, with walk's family check (ledger row 475);
-  - the tuple-binding defect (ledger row 474);
+  - the vector-plus-scalar `+` in the library, with walk's family check (ledger R-475);
+  - the tuple-binding defect (ledger R-474);
   - the `Character` crash (FACTS 42);
   - `fail[\T\]` (face C);
   - `codePoint`, the varargs `SUM` and export, and `numbersOf`'s discarded count.
-- Ledger rows, found here and not in the ledger (`fortress-gap-ledger.md` searched), opened as rows 474 and 475:
-  - (a) row 474: the compiled checker types the variables of a top-level tuple binding so that they are accepted anywhere, and an operator on one ends its block's check without an error (`probes/PHyp.fss`, `PLoc.fss`, `PSilent.fss`, `PBeta.fss`);
-  - (b) row 475: walk cannot hold a sized `+` beside the library's generic scalar extension once a second user `+` exists (`probes/walk-drafts.txt`, draft 1), the library's own comment notwithstanding.
+- Ledger rows, found here and not in the ledger (`fortress-gap-ledger.md` searched), opened as R-474 and R-475:
+  - (a) R-474: the compiled checker types the variables of a top-level tuple binding so that they are accepted anywhere, and an operator on one ends its block's check without an error (`probes/PHyp.fss`, `PLoc.fss`, `PSilent.fss`, `PBeta.fss`);
+  - (b) R-475: walk cannot hold a sized `+` beside the library's generic scalar extension once a second user `+` exists (`probes/walk-drafts.txt`, draft 1), the library's own comment notwithstanding.
 - Kept for Pavol to judge:
   - the mask's move into the step (item 3 of section 4), against leaving it top-level with an unsized `+`;
   - the upper-case size names E, V, T, D, F, R, P, chosen to read as the formulas do and to avoid the model's own lower-case names (`v`, `q`, `t`, `p` are values in the step).

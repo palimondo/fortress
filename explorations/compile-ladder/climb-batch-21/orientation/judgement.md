@@ -2,7 +2,7 @@
 
 # Climb batch 21's update of the orientation: the judgement
 
-Mode: update. Read, in this folder: `orientation.md` (the final text), `admission.md`, `sources-mapping.md`, `preserve.md`, `cold-read.md`, `cold-read-2.md`, `quiz-grade-1.md`, `quiz-grade-2.md`, and the two writer logs. Also read: the current part, `.claude/skills/fortress-repo/references/revival-changes.md`, unchanged since `66ed71f52` (`git log 66ed71f52..HEAD -- .claude/skills/fortress-repo/` prints nothing), and its `diff` against `orientation.md`; `SKILL.md`; `compiler.md:3-4` and `:77`; `library.md:32`; FACTS F-225, F-277 and F-278, and POSITIONS P-146, P-149, P-156 and P-157 (`facts-extract.sh`); ledger rows 364, 695, 713, 786, 804, 805 and 806 (`ledger.py show`); `explorations/perf-probes/self-type-exclusion/REPORT.md`, "In short"; `explorations/compile-ladder/rung-index-bound/REPORT.md:70-75`; `Library/FortressLibrary.fsi:530-536`, `:1243-1250`, `:1268-1271`, `:2170-2178`, `:2243`, `:2700-2709`; `Library/Random.fsi:260`; `ProjectFortress/LibraryBuiltin/` (no `Index`, by `grep`); `scala_src/disambiguator/SelfParamDisambiguator.scala:46-120`; `scala_src/typechecker/OverloadingChecker.scala:550-562`; `compiler_tests/XXXFunctionalMethodMeetTopLevelAbstract.fss` and its `.test`. The preservation check read the first text (17,024 characters). So I read its three failures against the final text, and each sentence that the fix round added against its source. I ran only reads, greps, `ledger.py`, `facts-extract.sh`, and `skills-lint.py` on a scratch copy of `orientation.md` laid out as the part (it passes, as the current part does).
+Mode: update. Read, in this folder: `orientation.md` (the final text), `admission.md`, `sources-mapping.md`, `preserve.md`, `cold-read.md`, `cold-read-2.md`, `quiz-grade-1.md`, `quiz-grade-2.md`, and the two writer logs. Also read: the current part, `.claude/skills/fortress-repo/references/revival-changes.md`, unchanged since `66ed71f52` (`git log 66ed71f52..HEAD -- .claude/skills/fortress-repo/` prints nothing), and its `diff` against `orientation.md`; `SKILL.md`; `compiler.md:3-4` and `:77`; `library.md:32`; FACTS F-225, F-277 and F-278, and POSITIONS P-146, P-149, P-156 and P-157 (`facts-extract.sh`); ledger R-364, R-695, R-713, R-786, R-804, R-805 and R-806 (`ledger.py show`); `explorations/perf-probes/self-type-exclusion/REPORT.md`, "In short"; `explorations/compile-ladder/rung-index-bound/REPORT.md:70-75`; `Library/FortressLibrary.fsi:530-536`, `:1243-1250`, `:1268-1271`, `:2170-2178`, `:2243`, `:2700-2709`; `Library/Random.fsi:260`; `ProjectFortress/LibraryBuiltin/` (no `Index`, by `grep`); `scala_src/disambiguator/SelfParamDisambiguator.scala:46-120`; `scala_src/typechecker/OverloadingChecker.scala:550-562`; `compiler_tests/XXXFunctionalMethodMeetTopLevelAbstract.fss` and its `.test`. The preservation check read the first text (17,024 characters). So I read its three failures against the final text, and each sentence that the fix round added against its source. I ran only reads, greps, `ledger.py`, `facts-extract.sh`, and `skills-lint.py` on a scratch copy of `orientation.md` laid out as the part (it passes, as the current part does).
 
 Line numbers are those of the final `orientation.md`. "Old line" is the current part's.
 
@@ -30,26 +30,26 @@ The whole text installs: it is the current part with the changes of the two sect
 ### Traits and objects: install
 
 The changes (`sources-mapping.md`):
-- Change A, line 42 (F-225, F-277, P-146, P-157). Signatures keep `T[\X\]` for every overloading rule except the exclusion test. That test reads `self` as `T[\X\] & X` and reads the declared bounds. With both readings, the library's generic `+` and `-` between an array and a number are valid beside `AdditiveGroup`'s own. Walk refuses such a pair in a program's own component (row 804).
+- Change A, line 42 (F-225, F-277, P-146, P-157). Signatures keep `T[\X\]` for every overloading rule except the exclusion test. That test reads `self` as `T[\X\] & X` and reads the declared bounds. With both readings, the library's generic `+` and `-` between an array and a number are valid beside `AdditiveGroup`'s own. Walk refuses such a pair in a program's own component (R-804).
 - Change B, lines 44-47 (F-278, P-156). This is a new rule: an indexed type's index parameter is bounded by `Index`.
 - Three fixes of old text:
   - lines 35-38: the definition of a self-typed trait is now a list of two conditions (`cold-read.md` H);
   - line 40: "The checker refuses" an extender at another type (A; P-146);
-  - line 40: "A compiled body of `T`" (I; row 695).
+  - line 40: "A compiled body of `T`" (I; R-695).
 
 **Preservation:**
 - **Failure 1 is fixed.** Line 42 names both readings, and "With both readings" replaces the "So" that put the pairs down to the self type alone. Probe A1 bears this out: the self reading alone clears 0 of the 8 pairs, the bounds alone clear 4, and both together clear all 8 (`perf-probes/self-type-exclusion/REPORT.md`, "In short").
   - The bound reading goes against the admission, which kept it out of the orientation (its F-277 row). It is one of the two fixes that `preserve.md` offers, and I accept it. Without it the sentence is false, and P-157's own title names both readings. The clause says no more than P-157 ("its existential reduction reads the static parameters' bounds").
   - F-277's narrower "at the top of the two domains' meet" goes to `compiler.md:77`, as the admission says (install step 1). This verdict depends on that step: as `compiler.md:77` stands, it says the opposite of line 42.
-- **Failure 2 is fixed.** Line 44 says "To the checker a numeral is an `IntLiteral`, so it is no `Index`; walk takes it (row 364)". These are F-278's own words. Rung B's report cites row 364 for walk's half (`rung-index-bound/REPORT.md:75`).
+- **Failure 2 is fixed.** Line 44 says "To the checker a numeral is an `IntLiteral`, so it is no `Index`; walk takes it (R-364)". These are F-278's own words. Rung B's report cites R-364 for walk's half (`rung-index-bound/REPORT.md:75`).
 - **Failure 3 is met by the install.** Three clauses of admitted entries belong in area parts that do not yet hold them. This verdict depends on install steps 2 and 3.
 - **The fix round's other sentences hold against their sources:**
   - the prelude clause: `ProjectFortress/LibraryBuiltin/` declares no `Index`;
-  - row 805's "takes one at a parameter of a type `I extends Index`": the row's notes say "A generic `[\I extends Index\](x: I)` takes the tuple";
+  - R-805's "takes one at a parameter of a type `I extends Index`": the row's notes say "A generic `[\I extends Index\](x: I)` takes the tuple";
   - "`Range` excludes `Index`": `FortressLibrary.fsi:2174-2175`;
   - the checker's refusal of an extender at another type: P-146;
   - the two conditions of lines 37-38: in `SelfParamDisambiguator.scala:72-80`, a `comprises` clause that lists any type gives the union self type, and otherwise the F-bound gives it (`:103-110`);
-  - "Walk loads the library's pairs": row 804, "The library's own pairs ... load".
+  - "Walk loads the library's pairs": R-804, "The library's own pairs ... load".
 
 **Quiz.** Cases 12, 18, 21 and 22 are right in both rounds, and no case fails. Case 21 is change A and case 22 is change B. Reader 2 used the fix round's prelude clause in both 22(a) and 22(b), which closes reader 1's gap at 22(b). The P-157 clause misled neither reader on case 12.
 
@@ -98,15 +98,15 @@ Nothing changed in the opening, "Static parameters, `where` clauses and sizes", 
 
 For the coordinator and the skill writer:
 
-1. **`compiler.md:77`.** This step is a condition of the Traits verdict. Replace the overloads bullet's first two sentences with the admission's text (its F-258 row): the checker reads each static parameter at the top of the meet as its declared bounds (P-157). It still refuses `tint`, because `Box[\Bottom\]` lies in both domains (row 786, `CONTESTED`). Keep the bullet's sentence on row 759.
+1. **`compiler.md:77`.** This step is a condition of the Traits verdict. Replace the overloads bullet's first two sentences with the admission's text (its F-258 row): the checker reads each static parameter at the top of the meet as its declared bounds (P-157). It still refuses `tint`, because `Box[\Bottom\]` lies in both domains (R-786, `CONTESTED`). Keep the bullet's sentence on R-759.
 2. **`interpreter.md`.** This step is a condition of the Traits verdict (`preserve.md`, failure 3).
    - Walk refuses a program's own top-level type named `Index` or `Indexed` as ambiguous: "Type name may refer to: Index, FortressLibrary.Index" (F-278).
-   - In "What walk checks": row 713's pair, which the checker accepts and runs and walk refuses at load (F-277).
+   - In "What walk checks": R-713's pair, which the checker accepts and runs and walk refuses at load (F-277).
 3. **`library.md`.** This step is a condition of the Traits verdict (`preserve.md`, failure 3). `BoundedRange`'s `atMost(n: I): FullRange[\I\] where { I extends Index }` (`FortressLibrary.fsi:2243`), because the open range stays a range over `Any` (P-56). `UniformDistribution[\T extends Index\]` (`Random.fsi:260`) (P-156).
 4. **The part.** Install `orientation.md` whole as `references/revival-changes.md`. Add `sources-mapping.md` to `references/sources.md`.
 5. **The cold read.** Then the cold read of the installed part (the workflow's README).
 
-The admission names homes for the ten entries that it did not admit. They are the coordinator's to route, and no verdict here depends on them. One of them makes a line of a skill part false now: `tests-writing.md:32`, on `assert` under walk (F-280, row 807).
+The admission names homes for the ten entries that it did not admit. They are the coordinator's to route, and no verdict here depends on them. One of them makes a line of a skill part false now: `tests-writing.md:32`, on `assert` under walk (F-280, R-807).
 
 ## Findings on unchanged text, for the next update
 
@@ -123,9 +123,9 @@ None of these is a hold, because the update does not touch them, and a hold woul
 3. **"Which checker?"** The text needs one sentence: before the switch-over, the checker's verdicts on the interpreter's library come from the count stage (`compiler.md:3-4`), and `fortress compile` uses the compiler's prelude.
 4. **Wording in "Traits and objects".**
    - Line 37: drop "open", as F-225 reads, "one that lists only `...`".
-   - Line 40: row 695's condition, "where `X` is an object type". The consolidation's judgement noted this too.
+   - Line 40: R-695's condition, "where `X` is an object type". The consolidation's judgement noted this too.
    - Line 44: the numeral clause scoped "at a parameter declared `Index`".
-   - Line 44: walk's acceptance of a numeral at an `Index` parameter cites row 364, the row that rung B's report names. No row holds the acceptance itself (`ledger.py find numeral Index`).
+   - Line 44: walk's acceptance of a numeral at an `Index` parameter cites R-364, the row that rung B's report names. No row holds the acceptance itself (`ledger.py find numeral Index`).
 5. **Line 53, the `pick` example.** It names neither `pick`'s static parameter nor its self-naming bound (`cold-read-2.md`, medium-high). The consolidation's judgement found that a reader reads it rightly. It is now flagged a second time.
 
 ## Outside the text

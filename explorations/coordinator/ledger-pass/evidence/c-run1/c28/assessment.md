@@ -43,8 +43,8 @@ Marks: scope, present meaning, evidence, comprehension, ownership, consistency. 
 - Repinned, naming the declaration's comment that gives the trade; probe paths written whole. Dropped, for the notes limit: Jan's margin note `two or more -- Jan: I continue to disbelieve` (home: the spec citation, `aggregate.tex:153`, and the history) and "unary `-`" from `AdditiveGroup`'s list (home: `fsi:1650`, `:1762`).
 
 ## 293: rewrite
-- scope pass; present meaning pass; evidence as 54; comprehension FAIL: exclusion pins `fsi:1602-1604`, `:1720-1722` moved to `:1647`, `:1759`; ownership: the walk half (unchecked `excludes`, dead `+`) is row 371's defect, written to `pairs.txt`; consistency pass.
-- Repinned; probe paths written whole; the unchecked exclusion now points to row 371; "compiled checker" shortened to "checker" and the instantiation clause condensed, for the notes limit. Nothing dropped.
+- scope pass; present meaning pass; evidence as 54; comprehension FAIL: exclusion pins `fsi:1602-1604`, `:1720-1722` moved to `:1647`, `:1759`; ownership: the walk half (unchecked `excludes`, dead `+`) is R-371's defect, written to `pairs.txt`; consistency pass.
+- Repinned; probe paths written whole; the unchecked exclusion now points to R-371; "compiled checker" shortened to "checker" and the instantiation clause condensed, for the notes limit. Nothing dropped.
 
 ## 729: rewrite
 - scope pass; present meaning pass (CONTESTED, PLAN L.worker.1 unsettled, so the status stays); evidence pass (plain gated test pins today's plain array); comprehension FAIL: pins `fsi:1613`, `fss:2572-2586`, `:2953-2965` moved (now `fsi:1645`, `:1757`; `fss:2597-2608`, `:2984-2995`); notes FAIL: "Since a0f839ad7 ... the base built an ill-formed `Vector[\Number,2\]`" tells the change; ownership, consistency pass (FACTS.md:237, F-151).

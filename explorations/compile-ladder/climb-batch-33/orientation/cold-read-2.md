@@ -50,58 +50,58 @@ was opened. Line numbers are the orientation's.
   functional `+`, `-`, `MIN` or `MAX`: declare `excludes { Number }`, or
   `excludes { HasRank }` where the trait extends `Number`, or put the operator in
   an object. Limit: against the library's `+`, the checker does not catch it
-  (row 918); walk refuses at load with "fails the Meet Rule".
+  (R-918); walk refuses at load with "fails the Meet Rule".
 
 ### Traits and objects (lines 26-64)
 
 - Never extend two instantiations of one generic trait, and never copy the
   examples that the specification marks "Not allowed". Under walk, avoid
   overloads on two instantiations (`Tg[\3\]`, `Tg[\4\]`), which walk refuses
-  (row 416).
+  (R-416).
 - Not list every subtype in a `comprises` clause: it speaks of values. Several
   declarations may together cover a meet. Walk checks extenders only against the
-  main component's clauses (row 551).
+  main component's clauses (R-551).
 - Write `override` only to widen: my parameter types strictly wider than the
   inherited declaration's. To replace an inherited declaration at its own types,
   declare it again without `override`. Never write a Java-style `override` (the
   same types) in the library, since walk then refuses every program at load. Never
-  write `override` in a program that must compile (row 650). Limit: the text does
+  write `override` in a program that must compile (R-650). Limit: the text does
   not say whether the library may hold `override` after the switch-over (2.6).
 - Cover an inherited abstract method with one body, or several narrower bodies
   that together cover it, `comprises` clauses read. Where the abstract or a
   covering method has static parameters, write one body: the checker refuses a
-  cover by several (row 725). Walk does not check a generic object's cover
-  (row 665).
+  cover by several (R-725). Walk does not check a generic object's cover
+  (R-665).
 - Self-typed traits: write `trait T[\X extends T[\X\]\]` with no `comprises`
   (or only `...`), return `self` at `X` with no cast, and extend it only as
   `object A extends T[\A\]`. In compiled code, avoid a `typecase` with `self` in
   one arm and another value in another, or bind `self` at the returned type
   (`do r: R = self; r end`). Limit: the scope of that failure is unclear (2.7).
   Expect walk to refuse a valid pair where `T` is self-typed only through another
-  trait, or where the method has static parameters of its own (row 999).
+  trait, or where the method has static parameters of its own (R-999).
 - Indexed types: write `I extends Index` in the library and in code that runs
   under walk. Leave the bound out of code that compiles against the prelude
   today. Index with `ZZ32` only: no other integer type is an `Index`. A tuple of
   `Index` types is an `Index` (`m[i, j]`), and `()` is not. Never count on an
   overload over `Index` excluding one over a tuple of `Index` types. In compiled
   code, pass a tuple expression only at a parameter typed `I extends Index`
-  (row 805).
+  (R-805).
 - Compare pairs and triples only where each element type extends
   `StandardPartialOrder`. Under walk, never with two number types at one position
-  (row 511). In compiled code, never order a `List[\RR64\]`.
+  (R-511). In compiled code, never order a `List[\RR64\]`.
 - Equality: for a value object that declares no `=`, `=` is `SEQV`, field by
   field, with strings by identity. So I would give a value object that holds
   strings or computed values its own `=`, or compare its parts. For tuples longer
   than three, compare the parts. Never write `EQV` or `≡` on booleans: write
   `<->`. In a test, build strings at run time, since equal literals are one
   object and `||` of literals folds. In compiled code today, `===` compares
-  strings and four number types by `=` (row 908).
+  strings and four number types by `=` (R-908).
 
 ### Static parameters, `where` clauses and sizes (lines 66-85)
 
 - Expect a type parameter that no call fixes to take its bound. Under walk,
   expect a self-bounded parameter to stay `OPEN`: it accepts every value, but it
-  compares at overloads as `Bottom` (row 663). In the three `Bottom` cases (two
+  compares at overloads as `Bottom` (R-663). In the three `Bottom` cases (two
   unrelated bounds, an upper bound naming another parameter, a function
   expression's result alone) I would write the static argument. That action is
   my inference: the text gives none (2.19).
@@ -110,18 +110,18 @@ was opened. Line numbers are the orientation's.
 - Use only the three built `where` forms. Never write another `where` clause on an
   `extends` entry: the checker drops its condition without a message. Never
   count on a `where` condition at run time on either path. In compiled code,
-  never introduce a `where`-clause variable in a function's own clause (row 867).
+  never introduce a `where`-clause variable in a function's own clause (R-867).
 - Write each size product in one order everywhere: sizes are equal only when
   written alike after numeral arithmetic.
 - Use `reflect` and `NatParam` only under walk, also after the switch-over. In
   compiled code, never pass a value of a trait whose `comprises` lists a type at a
-  `where`-clause size where a listed type is expected (row 307).
+  `where`-clause size where a listed type is expected (R-307).
 
 ### Numbers (lines 87-116)
 
 - Never extend a number type. Declare my own number type as a value object below
   `Number`. Do not trust the checker's acceptance of `extends ZZ32` on the
-  compiled path: the object dies when its class loads (row 866).
+  compiled path: the object dies when its class loads (R-866).
 - Translate the team's `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` to
   `ZZ32`, `ZZ64`, `RR64`, `ZZ` and `NN64`. Write a catch-all `typecase` arm as
   `x: Any =>`, never `x =>`. Never write an undefined name in a tuple arm.
@@ -141,13 +141,13 @@ was opened. Line numbers are the orientation's.
   own type takes a folded constant only through a coercion from the constant's
   default type.
 - Expect walk to convert non-numeral arguments at calls, typed bindings and
-  assignments by the run-time value, but not at return types (row 387). A generic
+  assignments by the run-time value, but not at return types (R-387). A generic
   call promotes to the narrowest common type, but walk takes the join of tuple and
   varargs elements. Expect "Ambiguous coercion" where only coercions apply and
   none is more specific.
 - Expect a numeral to run a strictly more specific overload that its coercion
   reaches (`k(5)` runs `NN32` over `Any`), but not a sibling's (`f(1.5)` runs
-  `RR64`, not `RR32`). Rows 1016 and 1017 are the exceptions.
+  `RR64`, not `RR32`). R-1016 and R-1017 are the exceptions.
 - Convert integers with the checked getters (`asZZ32` and the others) or the
   low-bits functions (`narrow`, `widen`, `signed`, `unsigned`, `big`), knowing
   that `narrow` wraps silently. On a `ZZ`, write `z.asZZ32`, not `narrow(z)`.
@@ -164,11 +164,11 @@ was opened. Line numbers are the orientation's.
 
 - In a program for both paths, write the static argument of `SUM`, `PROD`,
   `BIG MAX` and `BIG MIN` where the value lands in a method's return type, a
-  field, a top-level variable or an assignment (row 1008). Always write both
-  arguments of `BIG MIN_MAX` (row 1007). As a call's argument, a reduction sums
+  field, a top-level variable or an assignment (R-1008). Always write both
+  arguments of `BIG MIN_MAX` (R-1007). As a call's argument, a reduction sums
   at its body's type on both paths.
-- Under walk, give an empty `SUM` a declared type (row 716). Expect a nested
-  comprehension to be built at run-time types (row 717).
+- Under walk, give an empty `SUM` a declared type (R-716). Expect a nested
+  comprehension to be built at run-time types (R-717).
 - For my own reduction without an identity, extend `AssociativeReduction[\R\]` and
   declare `simpleJoin` at `R`, never at `Any` or untyped. Do not copy the team's
   tests.
@@ -187,7 +187,7 @@ The difference rests on "as correct" and on "beside the row", which is not
 defined: in the same file, or with the row cited in a comment? Worse, a sentence
 that cites a row does not say whether it is a departure from a rule (so an `XXX`
 test) or a case that no rule decides (so a plain test). Example: "with no
-declared type, an empty `SUM` gives the integer 0 (row 716)". So the worker
+declared type, an empty `SUM` gives the integer 0 (R-716)". So the worker
 cannot pick the test form from the sentence. Fix: mark each row sentence as a
 departure or as undecided, or say how to tell.
 
@@ -197,7 +197,7 @@ limits ("Until the switch-over, the compiler's prelude declares neither `TIMES`
 ..."; "Until the switch-over, the compiler's library has integer powers ...").
 The core says the prelude is three files of the compiler's library. So "do not
 fix it in the compiler's prelude" leaves open whether the compiler library's
-other files may be fixed. A worker may also take row 1003 (line 89), a prelude
+other files may be fixed. A worker may also take R-1003 (line 89), a prelude
 limit that cites a row and does not open "Until the switch-over", as something to
 fix in the prelude.
 
@@ -214,7 +214,7 @@ citation suggests the second.
 definition of the original tree names only `Specification/`, so it is not clear
 whether the frozen copy is team material or a revival copy.
 
-2.5. Line 32, "self-typed" (confidence 0.3). Row 1037's sentence uses
+2.5. Line 32, "self-typed" (confidence 0.3). R-1037's sentence uses
 "self-typed" four paragraphs before line 36 defines it.
 
 2.6. Line 32, `override` and the switch-over (confidence 0.5). "The code generator
@@ -225,7 +225,7 @@ The text does not say whether the library may hold an `override`, or how a
 program for both paths widens. A worker who edits the library may add one that
 walk needs and break the switch-over, or remove one and break walk.
 
-2.7. Line 41, row 1070 and `comprises { R }` (confidence 0.7). The section defines
+2.7. Line 41, R-1070 and `comprises { R }` (confidence 0.7). The section defines
 a self-typed trait as one with no `comprises` clause, or one that lists only
 `...`. Yet the row's test returns `self` at `R`, "the type that its trait's
 `comprises { R }` lists". That trait is not self-typed, so the reader cannot tell
@@ -233,7 +233,7 @@ whether the verification failure belongs to self-typed traits, to traits with a
 `comprises` clause, or to any trait. "In that arm" does not say which arm, the
 `self` arm or the other.
 
-2.8. Line 41, row 1052 (confidence 0.6). "A compiled body that `T` gives one of its
+2.8. Line 41, R-1052 (confidence 0.6). "A compiled body that `T` gives one of its
 methods can call a method on a value of type `X`." "Can" reads as "is allowed
 to" or as "works". The next sentence says no test covers a generic object that
 lists `T` first and that it "may fail". It gives no action: avoid listing `T`
@@ -291,7 +291,7 @@ text does not say what an empty `BIG MAX` answers or raises.
 2.18. Line 81, `where`-clause variables (confidence 0.5). Of the three built forms,
 the second is "a condition of a function or method on its own static
 parameters". A function's clause that introduces a variable (`where [\nat n\]`)
-fits none of the three, yet the checker passes it and row 867 records a run-time
+fits none of the three, yet the checker passes it and R-867 records a run-time
 death. It is not clear whether this is a built form with a defect or an unbuilt
 form that the checker fails to refuse. "Checked at a call" (line 78) beside "the
 compiled runtime does not check it" also leaves open who checks: the checker,
@@ -348,7 +348,7 @@ action, and it confuses the reader (2.7). Replace it with the scope of the
 failing shape. Confidence 0.75.
 
 3.2. Line 41, "For a generic object that lists `T` first in its `extends` clause,
-no test runs such a body, and it may fail when the class loads (row 1052)." This
+no test runs such a body, and it may fail when the class loads (R-1052)." This
 is the state of test coverage. Turn it into an action or cut it (2.8).
 Confidence 0.6.
 
@@ -356,7 +356,7 @@ Confidence 0.6.
 overloading'), the library's generic `+` and `-` between an array and a number
 are valid beside `AdditiveGroup`'s own." This justifies P-157 by the library case
 it was decided for. A worker does nothing with it. The next sentence ("Walk reads
-`self` in the same way ...") is needed only as the lead-in to row 999.
+`self` in the same way ...") is needed only as the lead-in to R-999.
 Confidence 0.6.
 
 3.4. Line 13, the last two sentences (P-157: the meet of a static parameter's
@@ -368,11 +368,11 @@ Confidence 0.5.
 3.5. Line 83, "The checker refuses a size power above the exponent 4096, except of
 0, 1 or -1. Walk refuses a negative exponent. The class loader computes a size
 without checking its kind, and stops on a negative exponent with a Java exception
-(row 675)." These are edge limits that ordinary work does not meet; they belong
+(R-675)." These are edge limits that ordinary work does not meet; they belong
 in `compiler.md` and `interpreter.md`. Confidence 0.5.
 
 3.6. Line 17, "For example, walk compares two functional methods of a generic trait
-or object at each call, not at load (row 780)." This is one instance of the rule
+or object at each call, not at load (R-780)." This is one instance of the rule
 already stated, which points to `interpreter.md` for the list. Confidence 0.4.
 
 3.7. Line 64, "A float numeral converts where `RR64` is declared ('Numbers'), so

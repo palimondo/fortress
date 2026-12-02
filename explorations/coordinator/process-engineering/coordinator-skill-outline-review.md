@@ -25,7 +25,7 @@ Each point gives the evidence and the fix.
 6. **One held point is in the wrong part.** HELD 80, "Unsure about PLAN.md, the big plan file, as the place", is sent to Part 3 as "what PLAN holds". Its context (HELD 73 to 81) is the ledger's regrouping proposal, and "the place" is PLAN as the home of the regrouped rows. Fix: Part 4, beside HELD 81 (no go on re-deriving the views).
 7. **The evicted entries leave POSITIONS too early.** Section 3.2, point 2, sends them to the history once the skill holds them and the check against the kept list (step 7) has read them. From step 7 to step 12 the coordinator still boots on the old skill and the protocol and reads POSITIONS whole; the new skill is not in use until his reading is done and the old homes are retired. For those five steps the conduct rules would be in no file the boot reads. Fix: the evicted entries leave with the protocol at step 12, "Retire the old homes", each to `POSITIONS-history.md` with one line naming its home. Decision 17 changes with it (section 4).
 8. **One entry's fate is left open.** POSITIONS 61, "The separate analysis session's scope.", goes to Part 1 "if that session is over, to the history instead". Neither BOOT nor PLAN names such a session now. Fix: Part 1 holds the general rule, a second session contributes reviews and their commits on a branch of its own, not a batch or a change of route. The entry goes to the history. The consolidation checks whether the session still runs before it does.
-9. **A fact about the original tree would leave FACTS.** FACTS 192 holds the leak's mechanism with its file and lines (`RatsUtil.java:138-145`, 5.8 MB each, never deleted) and sends the whole entry out on the strength of row 702. Fix: a check, not a move. Before the entry leaves, the consolidation reads row 702. If the row holds the mechanism with its lines, the entry leaves as the outline says. If not, the first two sentences stay as a FACTS entry of the tree.
+9. **A fact about the original tree would leave FACTS.** FACTS 192 holds the leak's mechanism with its file and lines (`RatsUtil.java:138-145`, 5.8 MB each, never deleted) and sends the whole entry out on the strength of R-702. Fix: a check, not a move. Before the entry leaves, the consolidation reads R-702. If the row holds the mechanism with its lines, the entry leaves as the outline says. If not, the first two sentences stay as a FACTS entry of the tree.
 10. **Section 3.3 misses four decisions the outline changes.** It names decision 23 only. Decisions 6, 17, 18 and 22 change too (section 4 below).
 11. **Point 2 of the writer's brief contradicts the outline.** It gives the writer POSITIONS's conduct sections "as consolidated". The outline's section 3.2, point 2, does not rewrite them. Fix: "as they stand".
 
@@ -72,7 +72,7 @@ Each is loaded when the coordinator switches into its work. Several can be loade
 10. FACTS 201, 208 and 209: Part 1 only. Part 2 points.
 11. "What belongs in which skill": Core 5 only. Part 5 points.
 12. The evicted POSITIONS entries leave at step 12, not after step 7 (section 3.2, point 2, of the note).
-13. FACTS 192 leaves after a check of row 702; otherwise its mechanism stays.
+13. FACTS 192 leaves after a check of R-702; otherwise its mechanism stays.
 14. The counts: "How we work" keeps 5 of 35, two whole and three in part, in "The suites and the gate"; "The one library and the compiled checker" keeps 25 of 26.
 
 ## 4. The writer's brief, and the plan's decisions

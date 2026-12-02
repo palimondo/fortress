@@ -12,7 +12,7 @@ Written 2026-10-10 for the curator and the coordinating session. It re-makes the
 - **ITE**: input-token equivalents, the cost model of `testing-practices.md` (a cache write 1.25, a cache read 0.05 for each later turn). It weighs text that stays in a long context.
 - **Rung**: one change to Fortress that a batch makes, with its worker, skeptic and share of the fixed roles; 1.1M to 1.4M written in batches 11 to 13.
 - **Relearning**: calls that read a script, a driver or a build file to find out how to run something, or that write a shell script to run it (`testing-practices.md`'s practices).
-- **Handle**: a short internal reference that a reader without the record cannot resolve: "row 582", "item 43", "Q4", "NEW-W-1", "coldread.2", a commit hash.
+- **Handle**: a short internal reference that a reader without the record cannot resolve: "R-582", "item 43", "Q4", "NEW-W-1", "coldread.2", a commit hash.
 - **Curator's queue**: what the batches list for the curator's word, in `PLAN.md`'s "listed for his review" sections and "Pavol's answers".
 
 ## 1. The verdicts in short

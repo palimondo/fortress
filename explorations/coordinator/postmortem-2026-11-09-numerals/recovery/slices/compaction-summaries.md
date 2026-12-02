@@ -37,14 +37,14 @@ Summary:
    - **FloatLiteral:**
      - It isn't in the specification. The Working Draft makes compound numerals exact rationals; the revised text asks for one rounding (`literals.tex:187-190`).
      - The prelude has a separate `trait FloatLiteral excludes {RR32, RR64}`; the interpreter's library has `value object FloatLiteral extends RR64`.
-     - Decision 1(a): FloatLiteral a separate type holding the exact value; QQ converts exactly; RR64 and RR32 convert with one rounding; walk converts where RR64 is declared (F-d); the compiled one-rounding fix covers row 862.
-   - **Row 364:** walk instantiates generics at the native class (Int, Long, BigNum, Float, UnsignedLong) while printing ZZ32 (F-328). Way A is about 40–50 lines in EvaluatorBase.java:602, :782-785, :936, one walk rung; it breaks LongStringTests.fss:121,141 (`Generator⟦Int⟧`).
+     - Decision 1(a): FloatLiteral a separate type holding the exact value; QQ converts exactly; RR64 and RR32 convert with one rounding; walk converts where RR64 is declared (F-d); the compiled one-rounding fix covers R-862.
+   - **R-364:** walk instantiates generics at the native class (Int, Long, BigNum, Float, UnsignedLong) while printing ZZ32 (F-328). Way A is about 40–50 lines in EvaluatorBase.java:602, :782-785, :936, one walk rung; it breaks LongStringTests.fss:121,141 (`Generator⟦Int⟧`).
    - **Parallelism:**
      - Doug Lea's ForkJoinPool on both paths.
      - Walk's STM came from Sun Labs' DSTM2 (strong atomicity, closed nesting, a never-wait contention manager chosen for work stealing).
      - The compiled STM is NOrec-like, written in spring 2012, and immature.
-     - Code generator's forAtomicBlock registers the outer handler before the body: rows 934 and 937 (lost updates), row 888 for try.
-     - Transaction.TXRead puts its own write into the read set: livelock, row 933.
+     - Code generator's forAtomicBlock registers the outer handler before the body: R-934 and R-937 (lost updates), R-888 for try.
+     - Transaction.TXRead puts its own write into the read set: livelock, R-933.
      - All are the team's code; checked against a874948ac.
    - **Defects N1–N8 (parallelism review):**
      - N1: an abrupt arm exit doesn't join the other arms;
@@ -74,7 +74,7 @@ Summary:
        - "Waiting on him": the asks, in order:
          1. String literals: answered, recorded as P-171 at 8f0bfb2f6.
          2. Float numerals: asked at 12:2x, waiting. He has since answered 1(a); the boot note doesn't say so yet.
-         3. Integer numerals: I-a with I-b (row 364 way A) against I-c.
+         3. Integer numerals: I-a with I-b (R-364 way A) against I-c.
          4. D3 with N1.
          5. D1.
          6. D2.
@@ -86,7 +86,7 @@ Summary:
        - 07:15, his rule: a page item shows the skill's current text, with later changes folded in;
        - 07:01;
        - 07:45, read up to change 38;
-       - 07:51, row 364 as a walk defect to fix.
+       - 07:51, R-364 as a walk defect to fix.
      - Added under "Held in chat (2026-11-08)": 07:5x, the literals request.
      - The record writer added: "12:1x His answer on string literals ... recorded as P-171."
    - **explorations/reviews/** (all committed):
@@ -178,14 +178,14 @@ Summary:
      - Then switch the model to Fable.
      - Then say "Boot light".
      - Budget note: the all-models limit binds (52%, run-out warning Tuesday). A Fable token costs about 3.5 Opus tokens of it. Keep Fable to the asks and planning; workers stay Opus; back to Opus for the batch run. Batch 28 cost about 16M (about 16%), so about one batch fits at this pace.
-   - The float-numeral record writer (Opus, launched about 12:4x) is running. It writes a new POSITIONS entry (likely P-172) beside P-76, a PLAN line for a climb batch 29 rung, a review-list line (row 360; 2.5 against 2.50 printing), and the held list, then pushes. At the boot, check its commit with `git log` and update the boot note's "Waiting on him" to show ask 2 answered.
+   - The float-numeral record writer (Opus, launched about 12:4x) is running. It writes a new POSITIONS entry (likely P-172) beside P-76, a PLAN line for a climb batch 29 rung, a review-list line (R-360; 2.5 against 2.50 printing), and the held list, then pushes. At the boot, check its commit with `git log` and update the boot note's "Waiting on him" to show ask 2 answered.
    - Asks 3–7, one per message. Re-read each review's sections fresh first, and read the profile once after the boot:
-     3. integer numerals: I-a with I-b (row 364 way A) against I-c;
+     3. integer numerals: I-a with I-b (R-364 way A) against I-c;
      4. D3 with N1;
      5. D1;
      6. D2;
      7. item 409 (`genZZ.perturb`), Q4 (Reflect's 28, item 437), items 373 and 377, PLAN 69–72, the ledger pass review.
-   - Climb batch 29's planning after the asks, sized to the budget. My proposal: N1 and N5 first, P-171's rung, the 1(a) rung, then the atomic repairs (rows 933, 934, 937, 888, N2–N4, N7).
+   - Climb batch 29's planning after the asks, sized to the budget. My proposal: N1 and N5 first, P-171's rung, the 1(a) rung, then the atomic repairs (R-933, R-934, R-937, R-888, N2–N4, N7).
    - Skill fixes through the coordinator's own writer:
      - cloud-container `container-loss.md`: the shallow clone after a rebuild and `git fetch --unshallow origin main`; matplotlib plus `--ignore-installed pillow`;
      - fortress-repo size budgets: revival-changes.md 25K against 8–12K; compiler.md 1 character under 30K;
@@ -205,7 +205,7 @@ Summary:
    - After he says "Boot light":
      - Run the light boot: model check, which should show Fable; the backup check; PLAN's first section; BOOT; HELD; git log.
      - Check the float-numeral record writer's commit, and update the boot note's ask 2 to answered.
-     - Then put ask 3 (integer numerals with row 364) from a fresh read of `explorations/reviews/literals-2026-11-08.md` section 6.3 and `explorations/reviews/row-364-walk-generics-2026-11-08.md`.
+     - Then put ask 3 (integer numerals with R-364) from a fresh read of `explorations/reviews/literals-2026-11-08.md` section 6.3 and `explorations/reviews/row-364-walk-generics-2026-11-08.md`.
 
 If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: /root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d.jsonl
 Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
@@ -274,7 +274,7 @@ Summary:
      - the judgement;
      - "He said yes at 23:3x…";
      - the record writer running;
-     - the chain for climb batch 29's overnight run: the planner writes coordinator/CLIMB-BATCH-29.md from PLAN's phase 4 lines, the prototype's patch, the judgement's 42 tests and the row 364 probe, with N1/N5 left out; base /home/user/fortress-base29 (8cde0b2c4f); the Fable review; "his go of 23:3x: "pre-approved after the Fable review." Launch when the review is applied, with no further word of his.";
+     - the chain for climb batch 29's overnight run: the planner writes coordinator/CLIMB-BATCH-29.md from PLAN's phase 4 lines, the prototype's patch, the judgement's 42 tests and the R-364 probe, with N1/N5 left out; base /home/user/fortress-base29 (8cde0b2c4f); the Fable review; "his go of 23:3x: "pre-approved after the Fable review." Launch when the review is applied, with no further word of his.";
      - "say nothing about the running batch until it lands or fails";
      - the model line: Fable 5.1 since 13:2x;
      - the pages: fortress-repo page v18 (1794152851-ba9d), next change 69; drafts page v26 (1794152944-d233), item 34 unread, next item 35.
@@ -289,17 +289,17 @@ Summary:
      - 23:3x: "pre-approved after the Fable review."
    - **Reviews committed:**
      - explorations/reviews/literals-one-picture-2026-11-08.md (855d8c1c9; INDEX 21aa96837);
-     - literal-fork-2026-11-08.md (731487975; row 946 and INDEX 856dd870b);
+     - literal-fork-2026-11-08.md (731487975; R-946 and INDEX 856dd870b);
      - literal-design-judgement-2026-11-08.md (b0e6b8970; INDEX pending with the record writer).
    - **The prototype:** explorations/compile-ladder/plan-29/probes/literal-default.md and literal-default.patch (ecf918d41).
      - Built: FloatLiteral apart; the checker default; the fold; IntLiteral's 21 bindings removed; step 5, a numeral's own default ranks as no coercion.
      - Lines: checker +219 −25, fold +206 −5, library +39 −139.
      - Its section 11 holds five questions.
    - **Gap ledger:**
-     - rows 943, 944, 945 (9aa65eed0);
-     - row 946;
-     - row 362 rewritten for the bare float asString NPE (7b372460f).
-   - **F-326** now cites row 943. PLAN names rows 943–945 (2dac82be0).
+     - R-943, R-944, R-945 (9aa65eed0);
+     - R-946;
+     - R-362 rewritten for the bare float asString NPE (7b372460f).
+   - **F-326** now cites R-943. PLAN names R-943, R-944, R-945 (2dac82be0).
    - **Skills:**
      - fortress-repo: revival-changes.md, interpreter.md and compiler.md de-mixed (6ec749a8e, 6d7a9b1ad);
      - coordinator: SKILL.md "Pages" and skill-rewrite.md step 7, the folded-item rule (71272d748, 624b7a79e).
@@ -318,7 +318,7 @@ Summary:
    - **Piecewise asks.** He objected: "I'm getting piecewise proposal for fixes... not seeing the unified holistic vision". Fixed with the recovery scout, the one-picture review, and the big-picture message on the three mixed layers.
    - **"I refuse the answer".** The A/B fork was put before the full context was in my own context. Fixed by reading the evidence and the page items whole myself.
    - **"no commit" for the prototype.** He said probe patches are committed, as others were. Corrected; the rule went on the held list for the skill writer (exploring.md and committing.md).
-   - **The defect parked in the boot note** instead of the ledger. He said: "Why didn't you note it in the gap ledger... Is that the way we keep records around here? Load the Fortress repo record keeping and coordinate record keeping... What the fuck?" I reloaded both record parts and launched a writer, which found row 362 and rewrote it. Lesson: run ledger-find before writing anywhere.
+   - **The defect parked in the boot note** instead of the ledger. He said: "Why didn't you note it in the gap ledger... Is that the way we keep records around here? Load the Fortress repo record keeping and coordinate record keeping... What the fuck?" I reloaded both record parts and launched a writer, which found R-362 and rewrote it. Lesson: run ledger-find before writing anywhere.
    - **Wrong claim about the frozen spec.** He was partly right. A scout fetched the source and I gave what each side got right.
    - **"0.1_2 SEQV 0.5 and 0.1 = 0.1_16 false".** The sentence read as both false; he caught it. I had never written "is true" for the first case.
    - **Overstating that the team walked away from nat types.** He noted nat on the compiled path is the revival's work (F-67, F-129). I corrected myself.
@@ -358,7 +358,7 @@ Summary:
    - "Now, one more thing for our testing examples. The radix point numeral... Could one define, like, hexadecimal notation for numbers using this?"
    - "No, but like my reading is different when the specification promises that the radix point numeral is a compile time conversion... You will never get radix point numeral or natural numeral at runtime..."
    - "What stops you from testing on the compiled path the radix numeral? Do we have only one working tree?"
-   - "Why didn't you note it in the gap ledger, either by amending the row 318 or filing a new one? What does it help us in the boot note? Is that the way we keep records around here? Load the Fortress repo record keeping and coordinate record keeping if you don't have them loaded yet. What the fuck?"
+   - "Why didn't you note it in the gap ledger, either by amending the R-318 or filing a new one? What does it help us in the boot note? Is that the way we keep records around here? Load the Fortress repo record keeping and coordinate record keeping if you don't have them loaded yet. What the fuck?"
    - "So what did we learn now?... why does 1.1 convert into 1.5?... I need a refresh, a primer on numeric notation. And just for me, numeral is like a numeric literal..."
    - "Okay, but still, the specification promises this type for converting to custom number types... Is this custom conversion working now on both walk and run?..."
    - "Are you sure about the radix equality with the strictly equal? I'm not getting that case."
@@ -417,7 +417,7 @@ Summary:
      It commits by named paths and does not push.
      When it ends: push; tell him the POSITIONS changes, the two new entries and the four reworded, with old and new first sentences.
    - **Then climb batch 29, per the batch skill part** (`references/batch.md`):
-     - the planner writes CLIMB-BATCH-29.md from PLAN, the prototype's patch (with the rename to the Draft's names), the judgement's 42 tests, and the row 364 probe; N1 and N5 out; base /home/user/fortress-base29;
+     - the planner writes CLIMB-BATCH-29.md from PLAN, the prototype's patch (with the rename to the Draft's names), the judgement's 42 tests, and the R-364 probe; N1 and N5 out; base /home/user/fortress-base29;
      - the Fable review of the record;
      - launch when the review is applied, per his pre-approval;
      - stay silent during the batch.
@@ -481,7 +481,7 @@ Summary:
      - N: library numeral types and walk's numerals.
      - C: the checker's default.
      - F: the fold on both paths, numeral$coercion static fields.
-     - G: row 364's way A.
+     - G: R-364's way A.
      - S: string literals interned.
      - T: the specification.
    - **Forks landed at their Fable defaults:** N1 (value objects with fields), N4 (`RadixPointNumeral` declares `asFloat`), F5–F7 (compiled pieces deferred to the switch-over), C2, C4 (narrow step 5), F4, N3.
@@ -704,7 +704,7 @@ Summary:
        - neither runs a coercion body at compile time;
        - the library has a `Numeral` trait with four getters, plus `asString`, `asFloat` and `=`;
        - walk builds the numeral object at run time, once per site, and calls the coercion at the site's first evaluation;
-       - the compiled path folds numerals at built-in types; at a program's own type it still uses the prelude's `IntLiteral` and `FloatLiteral`, without the four numbers, and calls the coercion once per site in the static initializer, except at a generic type (row 957).
+       - the compiled path folds numerals at built-in types; at a program's own type it still uses the prelude's `IntLiteral` and `FloatLiteral`, without the four numbers, and calls the coercion once per site in the static initializer, except at a generic type (R-957).
    - **The Fable reviewer's answers (transcript lines 6344 and 6366):**
      - It leaned to option 3, then 2;
      - it claimed "he said this while arguing for the Draft's static-parameter form, which he then gave up";

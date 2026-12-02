@@ -1,7 +1,7 @@
 component InferLoneUnboundedWalk
 export Executable
 
-(* A lone type parameter whose arguments have no narrowest type takes its declared bound, Any if it has none, not their common supertype (ledger row 516). *)
+(* A lone type parameter whose arguments have no narrowest type takes its declared bound, Any if it has none, not their common supertype (ledger R-516). *)
 
 object BoxU[\T\]() end
 

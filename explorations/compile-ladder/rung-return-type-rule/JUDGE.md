@@ -1,6 +1,6 @@
 # Judge: rung C's refusal (climb batch 7b, `rung-return-type-rule`)
 
-*Gather's note (climb batch 7b): the provisional ledger rows 534 to 541 are cited by their final numbers, 536 to 543, as the gather assigned them in manifest order. The provisional row 542 of instruction 5's fallback was not opened, since the repair round took home 1.*
+*Gather's note (climb batch 7b): the provisional ledger R-534, R-535, R-536, R-537, R-538, R-539, R-540, R-541 are cited by their final numbers, 536 to 543, as the gather assigned them in manifest order. The provisional R-542 of instruction 5's fallback was not opened, since the repair round took home 1.*
 
 **Decision: repair.** The skeptic's one refusal ground (D1) is right and is repaired in the rung, with a test (home 1). Each of the five defects the skeptic measured and left without a home gets one below: D4 is repaired (home 1, with a fallback to home 2), and D2, D3, D5 and D6 are gated as expected failures (home 2), each with a provisional ledger row. Three statements of the record are corrected. No stop is met, and none is met by the repair as instructed.
 
@@ -91,7 +91,7 @@ The precedent line `OverloadingOracle.scala:92-100` means rung N's `escaped` blo
 - **The measurements match.** The count is 75 → 77 and the distance 624 → 626, both the `cond` pair.
 - **The judgement's construction was chosen over the team's commented-out theorem**, which refuses the prelude's `nest` (P1).
 - **The positional rule's scope** (as many static parameters of their own) is within answer 9's words, "Java's overriding rule", which compares methods with as many type parameters. The worker put it to Pavol.
-- **The expected-failure pairs** of defect 3, rows 496 and 499, the paper's instance and the unbounded lone parameter, and the rewrite of `XXXInferLoneBoundUnion` to the written bound.
+- **The expected-failure pairs** of defect 3, R-496 and R-499, the paper's instance and the unbounded lone parameter, and the rewrite of `XXXInferLoneBoundUnion` to the written bound.
 
 ## 2. What the specification settles
 
@@ -130,7 +130,7 @@ The precedent line `OverloadingOracle.scala:92-100` means rung N's `escaped` blo
 5. **Repair D4** in `coversOverlap`'s `listed` (`OverloadingOracle.scala:206-214`). Add one case that reads a `TraitSelfType` by its named trait, for instance `case ts: TraitSelfType => listed(ts.getNamed)`, so that the named trait's clause is read, its static arguments substituted, by the same `comprisesClause` path. Change nothing else in the search.
    - Update the comment at `OverloadingChecker.scala:524-526` only if its wording then needs it.
    - **Fallback to home 2.** Revert the case if, with it, any of these holds: `ComprisesMeetFunctionalMethod` does not compile, link and run printing `tag(s) = 3` and `PASS`; the control is accepted; any test whose verdict was settled before this round changes.
-     - Then rename the program to `XXXComprisesMeetFunctionalMethod` with a compile test pinned by `compile_err_contains=Invalid overloading of tag`, and open a provisional row 542 for it (checker gap, home 2).
+     - Then rename the program to `XXXComprisesMeetFunctionalMethod` with a compile test pinned by `compile_err_contains=Invalid overloading of tag`, and open a provisional R-542 for it (checker gap, home 2).
      - Narrow the scope to "functions, and functional methods whose closed traits sit at a parameter other than self" in the comment at `OverloadingChecker.scala:524-526`, in the decision record's section 3, in the second FACTS entry of `record.md` and in the report.
 
 6. **Write the home-2 tests of D2, D3, D5 and D6** in `ProjectFortress/compiler_tests/`, each an `XXX` compile test over a program that asserts the specification's answer and prints `PASS`, with one comment line.
@@ -149,7 +149,7 @@ The precedent line `OverloadingOracle.scala:92-100` means rung N's `escaped` blo
 
 8. **Measure once on the final build.** Run the checker count (`explorations/coordinator/tools/checker-count/run.sh`) and the distance stage (`explorations/coordinator/tools/distance/run.sh`, setting `any`), each once, in the background with `run_bg` and `wait_for`, into `tmp/rung-return-type-rule/repair/`.
    - Compare each with the gate's tables and per-site list (`explorations/compile-ladder/climb-batch-6.5b/gate/`) and with the worker's after (77 and 626).
-   - **By my reading neither D1 nor D4 can newly refuse anything.** D1 turns an internal error into the rule's verdict, and D4 turns refusals into acceptances. So any move is a library pair newly accepted by D4, or the variation family BR (row 488).
+   - **By my reading neither D1 nor D4 can newly refuse anything.** D1 turns an internal error into the rule's verdict, and D4 turns refusals into acceptances. So any move is a library pair newly accepted by D4, or the variation family BR (R-488).
    - Name each newly accepted library pair with its covering declaration. Tie every other moved site to an edit, or quote it as the BR family's variation.
    - A library declaration newly refused other than the `cond` pair is a stop. So is a stack overflow in the meet search.
    - The ladder is not re-run. Every ladder file compiles today, and the repair only turns refusals into acceptances or an internal error into the rule's verdict. Say so in the report.
@@ -163,7 +163,7 @@ The precedent line `OverloadingOracle.scala:92-100` means rung N's `escaped` blo
      - replace "No library pair is newly accepted" by the measured result of step 8.
    - **New provisional rows** in the ledger table's format:
      - 540: D2, code generation, `CodeGen.java:6236`, home 2, phase 5's list.
-     - 541: D3, checker inference on an intersection-typed argument, home 2, beside rows 515 and 518.
+     - 541: D3, checker inference on an intersection-typed argument, home 2, beside R-515 and R-518.
      - 542: D5, the Return Type Rule's construction stricter than the paper on object domains, home 2, for Pavol. Its reproducers are `XXXOverloadReturnObjectDomain` and the `SkPosIdiom` shape, quoted in the row: `f[\T\](x: T): T` beside `f[\U\](x: Box[\U\]): Box[\U\]` with `object Box[\U\]`.
      - 543: D6, the intersection typing's scope, home 2, for Pavol.
      - Each row states the base's behaviour as the skeptic measured it: D2 refused, D3 refused by order, D5 compiled and died with `VerifyError: Bad return type`, D6 refused.

@@ -15,13 +15,13 @@ It is contested under clause (c) only: it touches `Driver.java`, which the rung'
 
 ## 2. The ruling: uphold
 
-1. **The defect is row 648's own claim, still true on the worker's head.** The row reads "a top-level variable initialized with an object expression stops the program at load" (`explorations/fortress-gap-ledger.md:242`). The helper's `libChooser: Chooser = object extends Chooser end` (`ProjectFortress/test_library/ObjectExpressionVariableLib.fss:8`) is such a variable. On the worker's head, the skeptic's run of the test stopped at that very line (`SKEPTIC.md:94-98`):
+1. **The defect is R-648's own claim, still true on the worker's head.** The row reads "a top-level variable initialized with an object expression stops the program at load" (`explorations/fortress-gap-ledger.md:242`). The helper's `libChooser: Chooser = object extends Chooser end` (`ProjectFortress/test_library/ObjectExpressionVariableLib.fss:8`) is such a variable. On the worker's head, the skeptic's run of the test stopped at that very line (`SKEPTIC.md:94-98`):
 
        explorations/compile-ladder/rung-inference-walk/harness-one.sh $PWD/tmp/rung-walk-load-checks/skeptic/h-xc ProjectFortress/tests/ObjectExpressionImportedVariableWalk.fss
        Missing value: *objectexpr_ObjectExpr at ProjectFortress/test_library/ObjectExpressionVariableLib.fss:8.23 in environment:
        Tests run: 1,  Failures: 1,  Errors: 0
 
-   Closing row 648 on 8803d2f45 alone would record as fixed a claim that a gated program still shows.
+   Closing R-648 on 8803d2f45 alone would record as fixed a claim that a gated program still shows.
 
 2. **The specification draws no component boundary here.**
    - "Object expressions denote object values" (`Specification/basic/expressions/object.tex:31`).
@@ -48,16 +48,16 @@ It is contested under clause (c) only: it touches `Driver.java`, which the rung'
    - `ant testSystem` on c17cff594 printed "BUILD SUCCESSFUL" and ran shards of 131, 137, 138 and 134 tests, 540 in all, with no failure (`SKEPTIC.md:133-140`).
    - `ant testSpecData` is the gate's.
 
-7. **Reverting would cost more and leave a known defect open.** The test would go with the revert. The residue would need a gated expected failure and a new row, and row 648 would close while its claim holds (`SKEPTIC.md:154`). The goal is one tree with everything running (POSITIONS, "The specification stays the standard, the Types chapter beside it."). Nothing on record asks walk to keep this stop.
+7. **Reverting would cost more and leave a known defect open.** The test would go with the revert. The residue would need a gated expected failure and a new row, and R-648 would close while its claim holds (`SKEPTIC.md:154`). The goal is one tree with everything running (POSITIONS, "The specification stays the standard, the Types chapter beside it."). Nothing on record asks walk to keep this stop.
 
 ## 3. What each side had right
 
 - **The worker** was right that `Driver.java` is not in the section's file list (`CLIMB-BATCH-12.md:187-192`). It was right that it had not measured the cross-component case (`REPORT.md:209`). Its repair is correct for one component. But a file missing from the list is not a file the section rules out: the list's exclusions are the library, the checker and the harness (`:192`). An unmeasured case is a reason to measure it, which the skeptic did. It is not a reason to leave the row's claim true.
-- **The skeptic** was right on each point it argued. The case is measured, on the base and on the worker's head (`SKEPTIC.md:76-77`). Row 648's claim still holds for the imported component's own variable (point 1). Pass 4 only binds variables and forces singletons (point 3). The suite passes at 540 (point 6). A revert needs a row and an expected failure (point 7). One correction to its citation: the pass-4 sites it gives, `BuildEnvironments.java:310`, `:448`, `:657`, `:819`, are the `case 4` dispatches. The bodies that show what pass 4 does are at `:287-288`, `:610-631`, `:731-800` and `:885-886`.
+- **The skeptic** was right on each point it argued. The case is measured, on the base and on the worker's head (`SKEPTIC.md:76-77`). R-648's claim still holds for the imported component's own variable (point 1). Pass 4 only binds variables and forces singletons (point 3). The suite passes at 540 (point 6). A revert needs a row and an expected failure (point 7). One correction to its citation: the pass-4 sites it gives, `BuildEnvironments.java:310`, `:448`, `:657`, `:819`, are the `case 4` dispatches. The bodies that show what pass 4 does are at `:287-288`, `:610-631`, `:731-800` and `:885-886`.
 
 ## 4. For the gather
 
 The rung lands as the branch holds it. Three things follow from upholding the fix. All of them are already in the branch's record or are the gather's own steps, and none needs a repair round.
 - The commit's `historical:` line names `ProjectFortress/src/com/sun/fortress/interpreter/Driver.java` beside the files that REPORT.md's provenance block lists (`REPORT.md:10`). The file is the team's (its last change before the revival's is 5a68404fd, 2012).
 - REPORT.md's decision 6 (`REPORT.md:209`) gives the cross-component binding as a way not taken. This ruling supersedes that: the binding is taken, in c17cff594. SKEPTIC.md section 7 (`:154`) already records the difference.
-- Row 648 closes as `record.md:24` writes it. Its note names c17cff594 and `tests/ObjectExpressionImportedVariableWalk.fss` for the importing component's variable. The FACTS entry already states the driver's loop (`record.md:11`).
+- R-648 closes as `record.md:24` writes it. Its note names c17cff594 and `tests/ObjectExpressionImportedVariableWalk.fss` for the importing component's variable. The FACTS entry already states the driver's loop (`record.md:11`).

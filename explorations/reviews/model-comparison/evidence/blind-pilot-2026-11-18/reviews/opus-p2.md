@@ -55,14 +55,14 @@ The `SelfTypeArmRunLink.test` file repeats the `link` that `SelfTypeArmRun.test`
     - the self-type parameter's arm (`SelfTypeArmRun`, both arms asserted);
     - the comprises clause's arm, plus a `case` clause;
     - both closure forms for both kinds of `self` (`ComprisesValueFromClosureRun`, `SelfTypeFromClosureRun`);
-    - row 1052 (`SelfTypeParameterReceiverRun`).
+    - R-1052 (`SelfTypeParameterReceiverRun`).
   - Each promotion follows `context.md`: XXX removed, `link`/`run`/`run_out_contains=PASS`, `REACHED` dropped.
   - The five out-of-scope XXX files (F4) do not test this change.
 - **Readable: 4.** The comments say why: the `forIf` note says the arms must "join at one class", and the helper's Javadoc names the circular load. The `else try` form and the fully qualified names (F3) cost some clarity.
 
 ## 4. In one paragraph
 
-The change is economical and well aimed. It reuses the earlier `castToTypeBelow` unchanged at the three sites the task names. It repairs row 1052 at the exact place the loader loaded the class being expanded, and a Javadoc explains why. Its tests cover every case the task lists on both kinds of `self` (the comprises clause and the self-type parameter), and its promotions follow the project's conventions. Before it lands, I would ask the author for four things:
+The change is economical and well aimed. It reuses the earlier `castToTypeBelow` unchanged at the three sites the task names. It repairs R-1052 at the exact place the loader loaded the class being expanded, and a Javadoc explains why. Its tests cover every case the task lists on both kinds of `self` (the comprises clause and the self-type parameter), and its promotions follow the project's conventions. Before it lands, I would ask the author for four things:
 1. Justify or replace the conditional's own static type as the cast target in `forIf` (F1). Either carry the declared type, as the design says, or state in the comment that a union-typed conditional gets no cast, and confirm from the test runs that the named cases reduce to `T` and `R`.
 2. Confirm that `icl.getResourceAsStream` reaches the component jars, so that the `Class.forName` fallback is never the circular one. Consider remembering each answer, since the class file is now read at every call site (F2).
 3. Tidy the helper: imports, one `return`, and no `else try` (F3).

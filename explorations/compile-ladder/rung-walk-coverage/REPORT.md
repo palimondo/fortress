@@ -1,6 +1,6 @@
 # Climb batch 14, rung W (`rung-walk-coverage`): walk's coverage rule for an inherited abstract method
 
-- problem: P-147's "Still to build: batch 14's walk rung, which first repairs rows 668 and 669, then closes row 666", on the review's measurement that the coverage rule refuses the library without the two repairs: `explorations/reviews/walk-load-readings-check.md:54-62`; row 666, `explorations/fortress-gap-ledger.md:257`.
+- problem: P-147's "Still to build: batch 14's walk rung, which first repairs R-668 and R-669, then closes R-666", on the review's measurement that the coverage rule refuses the library without the two repairs: `explorations/reviews/walk-load-readings-check.md:54-62`; R-666, `explorations/fortress-gap-ledger.md:257`.
 - spec: `Specification/basic/traits.tex:579-581` on the base, "An abstract method declaration declares an abstract method; any object inheriting an abstract method must define a body expression for the method", read with the covering words of `Specification/basic/functions.tex:431-434`.
 - precedent: `OverloadedFunction.overlapCoveredBy`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:880-940`; `Library/Random.fss:186-187` (the proxy's `perturbed` delegating to `gen`), `Library/Random.fss:236` (`LinearCongruential`'s `reseed` returning `self`), `Library/Random.fss:241` (`perturbed` at `Generator[\ZZ32\]`); `Library/QuickCheck.fss:119` (`Gen`'s default `perturb`).
 - deviation:
@@ -14,7 +14,7 @@
 
 P-147 decides that an object defines an inherited abstract method when its bodies of that name at narrower parameter types together cover the abstract method's parameter types, with `comprises` clauses read as the compiled checker reads them. Walk's allowance of any one narrower body goes. The rule refuses two library sites that leaned on the allowance (the review's section 2.6). So the rung repairs them first, each test first. Then it changes walk's check, then the text.
 
-**Row 668, `Library/Random.fss` and `.fsi`** (commit `8673192c2`).
+**R-668, `Library/Random.fss` and `.fsi`** (commit `8673192c2`).
 - `SeededRandomGenWithDistribution` is the proxy that `SeededRandomGen.distributed` returns. It defined no body for the abstract `getter seedSize()` and `reseed(seedvec: Indexed[\Seed,ZZ32\])` (`Library/Random.fss:88`, `:99`). It now has:
   - `getter seedSize(): ZZ32 = gen.seedSize`;
   - `reseed(seedvec:Indexed[\Seed,ZZ32\]): SeededRandomGen[\U,Seed\] = do gen.reseed(seedvec); self end`.
@@ -23,13 +23,13 @@ P-147 decides that an object defines an inherited abstract method when its bodie
 - `MersenneTwisterInit` defined `perturbed` only at `Indexed[\ZZ32,ZZ32\]`, under the abstract `perturbed(perturbvec: Generator[\ZZ32\])` (`:126`). Its body only iterates `seq(perturbvec)`. So it now takes the abstract declaration's type, as `LinearCongruential`'s and `MersenneTwister`'s do (`Library/Random.fss:241`, `:315`). The edited line is `:345`, api `Library/Random.fsi:242`.
 - `MersenneTwister`'s `perturbed` hands its `Generator` to `MersenneTwisterInit`'s (`:318`), so it too stopped walk for a generator that is not indexed. It no longer does (section 5).
 
-**Row 669, `Library/QuickCheck.fss` and `.fsi`** (commit `e26f13335`).
+**R-669, `Library/QuickCheck.fss` and `.fsi`** (commit `e26f13335`).
 - `AnyGen`, "A version of `Gen[\T\]` without static parameters", declared `perturb(obj: Any, g: AnySeededRandomGen)` abstract.
 - Every generator defines `perturb` only at its element type: through `Gen`'s default `perturb(obj: T, g) = g` (`Library/QuickCheck.fss:119`), or its own.
 - `AnyGen`'s `perturb` now has the body that `Gen`'s default has, `= g` (`Library/QuickCheck.fss:82`). Its api line, `Library/QuickCheck.fsi:60`, is no longer `abstract`.
 - A generator given a value of its own type perturbs as before. Given a value of another type, it returns the random number generator as it is, where walk stopped.
 
-**Row 666, walk's check** (commit `fb6ce967e`).
+**R-666, walk's check** (commit `fb6ce967e`).
 - `Constructor.checkForDef` (`Constructor.java:413-454`) passed an inherited abstract declaration when `definedBelow` found one body of its name and self position at or below its parameter types.
 - `definedBelow` (`Constructor.java:462-540`) now gathers every such body. A body at the abstract declaration's own parameter types is the plain case, and defines it at once.
 - Otherwise `coverParts` (`:542-574`) splits each parameter position into parts through `comprises` clauses. A part is split only while some gathered body's type at that position does not hold it and the part has a clause.
@@ -81,12 +81,12 @@ The passing runs are all on the final code (`fb6ce967e`, built at 02:12):
 
 - **The place.** Walk's load check of inherited abstract methods is `Constructor.checkForDef` and `definedBelow` alone (F-145; the skill's `interpreter.md`, "What walk checks"). The compiled checker's coverage rule (`AbstractMethodChecker.scala:81-122`) is P-147's model, and is not this rung's.
 - **The shape.** Walk's own coverage reader is the Meet Rule check's: `overlapCoveredBy` (`OverloadedFunction.java:880-940`) and `meetProvided` (`:1268-1322`). They split each position into parts, and ask that each combination lie inside one declaration's domain. The new check follows that shape, and shares `someBelow` and the two bounds.
-- **Row 668's precedents** are in its own file.
+- **R-668's precedents** are in its own file.
   - Every other `SeededRandomGen` object defines `seedSize` and `reseed`: `LinearCongruential`, `MersenneTwister` and `MersenneTwisterInit`, 3 sites.
   - Every other `perturbed` is at `Generator[\ZZ32\]`: `LinearCongruential`, `MersenneTwister` and the proxy, 3 sites.
   - `grep -n 'perturbed(perturbvec:Indexed' Library/*.fss Library/*.fsi` prints nothing now.
-- **Row 669's precedent** is `Gen`'s own default (`Library/QuickCheck.fss:119`).
-  - Row 628 retired the same `Any` device for `simpleJoin` by typing it at the implementer's static parameter (`aadd02f23`). `AnyGen` has no static parameter.
+- **R-669's precedent** is `Gen`'s own default (`Library/QuickCheck.fss:119`).
+  - R-628 retired the same `Any` device for `simpleJoin` by typing it at the implementer's static parameter (`aadd02f23`). `AnyGen` has no static parameter.
   - In `Library/QuickCheck.fss` no other abstract declaration takes `Any` as a parameter type. Its only other abstract declaration that mentions `Any` is `AnyGen`'s `generate`, and that one takes a `TestContext`.
 
 ## 4. What the specification settles, and the text
@@ -103,7 +103,7 @@ The passing runs are all on the final code (`fb6ce967e`, built at 02:12):
   - The traits chapter's section joins the Affected sections.
   - The Change gains the amendment.
   - The Rationale gains the decision of 13 October 2026 and its reasons: the checker, Welterweight, the chapter's sentence on functional methods, `Pairs` and `FileConversion`. It points to the review for the full reasoning.
-  - The Effect gains what walk now accepts and refuses, and its two limits: row 665, and a search that does not settle.
+  - The Effect gains what walk now accepts and refuses, and its two limits: R-665, and a search that does not settle.
   - The Original text gains `Specification-1.0-frozen/basic/traits.tex:510-512`.
   - The Route C item stays true. So do the box at `functions.tex:435-445` and the Effect's sentence on the compiled checker.
 - **No decision record is written.** The brief asks for one only where the section does. The full reasoning is the review that the Appendix entry cites, `explorations/reviews/walk-load-readings-check.md`, section 2.
@@ -150,13 +150,13 @@ The results:
 - **Refusals with no body below at all,** the same as on the base:
   - `AbstractMethodUndefinedWalk`, `AbstractMethodUndefinedObjectExpressionWalk`, `AbstractOverrideUndefinedWalk` and `XXXUnimplementedMethod` (the team's);
   - `ReductionSimpleJoinAtAnyWalk`, whose `simpleJoin` is only at `Any`, above;
-  - in the demos, row 670's three: `FileBasedReadList` under `nextRange()` (`GenomeUtil1z.fss:68`, `GenomeUtil2a.fss:74`), and `npbft.fss`'s `Complex` under `asFloat`.
+  - in the demos, R-670's three: `FileBasedReadList` under `nextRange()` (`GenomeUtil1z.fss:68`, `GenomeUtil2a.fss:74`), and `npbft.fss`'s `Complex` under `asFloat`.
 - **Nothing moved.** No library type, team test, demo or specification example is newly refused or newly accepted.
-  - Without the repairs of rows 668 and 669, the rule would refuse `MersenneTwisterInit`, and the 14 generators without static parameters in `QuickCheck` and `ReflectiveQuickCheck` (the review's section 2.6).
+  - Without the repairs of R-668 and R-669, the rule would refuse `MersenneTwisterInit`, and the 14 generators without static parameters in `QuickCheck` and `ReflectiveQuickCheck` (the review's section 2.6).
   - With them, seven tests keep their verdicts: `LibraryMeetDeclarations`, `QuickCheckTest`, `RandomTest`, `ReflectiveNumberTypes`, `ReflectiveQuickCheckTest`, `UniformDistributionStridedRange` and `XXXUniformDistributionRangeType`. The values they assert are unchanged, since the suite is green.
 - **No search failed to settle.** By reading, a search fails to settle only in these cases, and in each the object is not refused (decision 2):
   - a parameter type that walk cannot read (a `FortressException` in `getDomain` or `subtypeOf`);
-  - a symbolic type in a domain, which needs static parameters (generic objects are not checked, row 665);
+  - a symbolic type in a domain, which needs static parameters (generic objects are not checked, R-665);
   - a cyclic `comprises` clause;
   - more than 10,000 steps or 4,096 combinations.
 - **Getters.** `MethodClosure.getDomain` of a getter is empty, so any body of its name with no parameters defines an abstract getter, as before.
@@ -192,10 +192,10 @@ The rung changed library files (`Library/Random.*`, `Library/QuickCheck.*`), and
 
 - **In the specification: none left.** The change made one sentence false of walk, `Specification/basic/traits.tex:579-581` on the base, and that sentence is the one revised. The Appendix I entry's Effect now says what walk does. `Specification/basic/functions.tex:435-445` and the entry's Effect on the compiled checker stay true. `objects.tex:149-154` stays true in the sense that the box gives.
 - **Outside the specification,** for the gather. These are not edited here, as the brief asks:
-  - F-145 (`explorations/coordinator/FACTS.md:137`): "A check of them would refuse `Random`'s `SeededRandomGenWithDistribution`, which defines no `seedSize` or `reseed` (row 668). A body at narrower parameter types passes (row 666), which `Pairs` and the QuickCheck generators need (row 669)."
+  - F-145 (`explorations/coordinator/FACTS.md:137`): "A check of them would refuse `Random`'s `SeededRandomGenWithDistribution`, which defines no `seedSize` or `reseed` (R-668). A body at narrower parameter types passes (R-666), which `Pairs` and the QuickCheck generators need (R-669)."
   - The skill's `references/interpreter.md`, "What walk checks": "an object or object expression without static parameters that inherits an abstract method and provides no declaration with a body of its name at or below its parameter types", and "leaves an inherited abstract method without a body at or below its parameter types".
   - The skill's `references/revival-changes.md`, entry "An abstract method without a body, and an `override` that overrides nothing, under walk":
-    - its Resolution's sentences from "A declaration with a body of the method's name ..." to "(ledger rows 668 and 669)";
+    - its Resolution's sentences from "A declaration with a body of the method's name ..." to "(ledger R-668 and R-669)";
     - its Reason's sentences on `Pairs`, `QuickCheck` and `MersenneTwisterInit`.
 
     `record.md`, "Revival change", gives the new text.
@@ -240,13 +240,13 @@ The rung changed library files (`Library/Random.*`, `Library/QuickCheck.*`), and
 3. **Sharing the helpers.**
    - Chosen: `someBelow`, `OVERLAP_STEPS` and `OVERLAP_PARTS` lose `private`, giving package access; `Constructor` is in the same package. This is what the brief asks: "by widening their access, not by a copy".
    - Not taken: a new coverage helper in `OverloadedFunction.java`, a walk edit there beyond access; a copy of `someBelow`.
-4. **Row 669's repair: `AnyGen`'s `perturb` gets `Gen`'s default body.**
+4. **R-669's repair: `AnyGen`'s `perturb` gets `Gen`'s default body.**
    - Not taken:
      - A covering `perturb(obj: Any, g) = g` in `Gen[\T\]`. At `Gen[\Any\]`, the type of `ReflectiveQuickCheck`'s `genAnyOf'`, `genAnyLifted` and `genStaticArgs` (`Library/ReflectiveQuickCheck.fss:80`, `:97`, `:242`), it would give two bodies at `(Any, AnySeededRandomGen)`. This is by reading, not run.
      - Removing `AnyGen`'s `perturb`. It removes a team api declaration; no library caller goes through `AnyGen`, but the api declares it.
      - A `perturb(obj: Any, g)` in each of the 14 generators: 14 edits, where `Gen` already has the default.
    - With the chosen way, at `Gen[\Any\]` `Gen`'s own `perturb` has `AnyGen`'s parameter types, so `AnyGen`'s is not inherited (`traits.tex:530-536`).
-5. **Row 668's repair: delegate, and return the proxy itself.**
+5. **R-668's repair: delegate, and return the proxy itself.**
    - Not taken:
      - `reseed` returning `gen.reseed(seedvec).distributed(dist)`, a new proxy. That goes against "Return itself (not a copy of itself)" (`Library/Random.fss:95`).
      - A constant `seedSize` of 1. It is wrong for `MersenneTwister`, whose seed size is its degree (`:275`).
@@ -260,9 +260,9 @@ The rung changed library files (`Library/Random.*`, `Library/QuickCheck.*`), and
 
 ## 12. Defects and their homes
 
-- Row 668, both parts, and its face through `MersenneTwister.perturbed`: home 1, repaired; `ProjectFortress/tests/SeededRandomGenAbstractMethods.fss`.
-- Row 669: home 1, repaired; `ProjectFortress/tests/AnyGenPerturbOtherType.fss`.
-- Row 666: home 1, repaired; `ProjectFortress/tests/AbstractMethodPartlyDefinedWalk.fss` (promoted) and `AbstractMethodNotCoveredWalk.fss`. `AbstractMethodCoveredWalk.fss` guards the covered shape.
+- R-668, both parts, and its face through `MersenneTwister.perturbed`: home 1, repaired; `ProjectFortress/tests/SeededRandomGenAbstractMethods.fss`.
+- R-669: home 1, repaired; `ProjectFortress/tests/AnyGenPerturbOtherType.fss`.
+- R-666: home 1, repaired; `ProjectFortress/tests/AbstractMethodPartlyDefinedWalk.fss` (promoted) and `AbstractMethodNotCoveredWalk.fss`. `AbstractMethodCoveredWalk.fss` guards the covered shape.
 - No new defect was measured, and no new row was written.
 
 Noticed, not measured:

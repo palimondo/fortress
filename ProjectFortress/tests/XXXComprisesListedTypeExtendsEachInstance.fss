@@ -1,7 +1,7 @@
 component XXXComprisesListedTypeExtendsEachInstance
 export Executable
 
-(* A type listed in the comprises clause of a trait with static parameters must extend each instantiation of that trait, so objects listed by Expr[\T\] that extend only Expr[\ZZ32\] and Expr[\Boolean\] are refused at load (row 598); Specification/basic/traits.tex, section "Trait Declarations". *)
+(* A type listed in the comprises clause of a trait with static parameters must extend each instantiation of that trait, so objects listed by Expr[\T\] that extend only Expr[\ZZ32\] and Expr[\Boolean\] are refused at load (R-598); Specification/basic/traits.tex, section "Trait Declarations". *)
 
 trait Expr[\T\] comprises { IntE, BoolE } end
 object IntE extends Expr[\ZZ32\] end

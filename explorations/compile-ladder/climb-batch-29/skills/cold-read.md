@@ -18,7 +18,7 @@ Output: none. Exit code 0. No lint hits.
 - `compiler.md`, "What the code generator does" (line 65): I expect a program's coercion from a numeral to run once, when the component class loads, and a coercion that raises to stop the program before `run()`. Limit: line 108 makes an exception for a program's own generic type, but line 65 does not mention it.
 - `compiler.md`, "Traps of the compiled path", the `||` bullet (line 105): I do not write `c || s` with a `Character` first in compiled code. The part does not say what to write instead.
 - `compiler.md`, "Traps of the compiled path", the numeral bullets (lines 107-112): I bind a numeral at a program's own generic type once, at a top-level variable. I assert no value for a size of 2^31 or more. I bind a `typecase` selector before the `typecase`. I give each binder of a tuple pattern a type. I could not act on "Read the size by dispatch on `Box[\n\]`".
-- `interpreter.md`, "How walk evaluates a program" (lines 18-26): I write an `XXX` test that asserts the rules' answer for six departures. For row 962 I assert nothing. I write `NOT (u = 0)`, and I write a return value at its declared type. For row 968 I cannot tell what the rules' answer is.
+- `interpreter.md`, "How walk evaluates a program" (lines 18-26): I write an `XXX` test that asserts the rules' answer for six departures. For R-962 I assert nothing. I write `NOT (u = 0)`, and I write a return value at its declared type. For R-968 I cannot tell what the rules' answer is.
 - `interpreter.md`, "Natives", the `CatString` paragraph (line 127): in a test that needs a `CatString`, I join a literal with a variable.
 - `library.md`, "Designing a change" (line 56): no change of action. The example of a glue class is now `Reflect`, which the part does not locate.
 - `revival-changes.md`, the `Index` rule (line 48): I take `f(3)` as valid for `f(x: Index)`.
@@ -27,7 +27,7 @@ Output: none. Exit code 0. No lint hits.
 - `revival-changes.md`, the fold (line 93): I use a variable operand in any test of run-time arithmetic or concatenation. I expect `1/1000` with no declared type to be a `QQ` under walk. Limit: the compiled answer for a quotient of numerals is not given.
 - `revival-changes.md`, "Arguments convert by declared coercions" (line 95): I expect walk not to convert a non-numeral value at a declared return type, and both paths to read a numeral as its default where tied declarations differ only at its positions.
 - `revival-changes.md`, "`Number` declares nothing" and "`/` on two integers" (lines 99, 103): I call `asFloat` on a numeral type. I convert a `ZZ64` operand with `asFloat`, because no coercion does it.
-- `revival-changes.md`, "Reductions and comprehensions" (line 112): no change of action. Row 20 was dropped from a citation.
+- `revival-changes.md`, "Reductions and comprehensions" (line 112): no change of action. R-20 was dropped from a citation.
 - `tests-writing.md`, "A test program" (line 34): I give each test of run-time arithmetic a non-literal operand.
 - `tests-writing.md`, the `.test` keys (line 63): I use `run_exits_nonzero=true` for a program that must exit non-zero. I cannot tell whether its output must still contain `PASS`.
 
@@ -68,7 +68,7 @@ On the second question, one passage holds detail that changes no action: flag R6
 - Fix: add: "No `catch` of the program sees the exception. A test of it sets `run_exits_nonzero=true` (`tests-writing.md`)."
 
 **C3.** `compiler.md:105`
-- Passage: "The prelude's `||` takes the string first only, so `c || s` for a `Character` value `c` is refused (ledger row 965)."
+- Passage: "The prelude's `||` takes the string first only, so `c || s` for a `Character` value `c` is refused (ledger R-965)."
 - Kind: gotcha left out.
 - Problem: the sentence says what is refused but not what to write instead, so a worker who must join a character before a string in compiled code must search.
 - Confidence: medium.
@@ -82,11 +82,11 @@ On the second question, one passage holds detail that changes no action: flag R6
 - Fix: restate the lead: "Numerals and sizes depart from `revival-changes.md`, "Numbers", in these ways:". Restate line 111: "As a `typecase`'s selector, a numeral keeps the type `IntLiteral`, so ..."
 
 **C5.** `compiler.md:109`
-- Passage: "A negative numeral at a program's own number type reaches its coercion signed, not as `-` on the coercion's result (ledger row 961)."
+- Passage: "A negative numeral at a program's own number type reaches its coercion signed, not as `-` on the coercion's result (ledger R-961)."
 - Kind: gotcha left out; claim that a worker could not check.
-- Problem: `revival-changes.md`, "Numbers", states no rule for a negative numeral at a program's own number type, and its fold (line 93) folds `-3` into one numeral, which is what this departure does. So a worker cannot tell what an `XXX` test of row 961 asserts, or whether its own `coerce(x: IntLiteral)` must take a negative value. "Signed" can also be read as a Java signed type.
+- Problem: `revival-changes.md`, "Numbers", states no rule for a negative numeral at a program's own number type, and its fold (line 93) folds `-3` into one numeral, which is what this departure does. So a worker cannot tell what an `XXX` test of R-961 asserts, or whether its own `coerce(x: IntLiteral)` must take a negative value. "Signed" can also be read as a Java signed type.
 - Confidence: high.
-- Fix: state the rule once, in `revival-changes.md`, "Numbers", for example: "A negative numeral at a program's own number type is that type's unary `-` on the coercion of the numeral's magnitude." Restate here: "A negative numeral at a program's own number type reaches its coercion with its sign, as -3, not as `-` on the coercion of 3 (ledger row 961)."
+- Fix: state the rule once, in `revival-changes.md`, "Numbers", for example: "A negative numeral at a program's own number type is that type's unary `-` on the coercion of the numeral's magnitude." Restate here: "A negative numeral at a program's own number type reaches its coercion with its sign, as -3, not as `-` on the coercion of 3 (ledger R-961)."
 
 **C6.** `compiler.md:110`
 - Passage: "Which answer is right is open, so assert none."
@@ -112,7 +112,7 @@ On the second question, one passage holds detail that changes no action: flag R6
 ### interpreter.md
 
 **I1.** `interpreter.md:20`
-- Passage: "A float numeral to the left of an `RR32` operand runs `RR64`'s operator: for `a: RR32`, `2.5 + a` is an `RR64`, and `a + 2.5` an `RR32` (ledger row 958)."
+- Passage: "A float numeral to the left of an `RR32` operand runs `RR64`'s operator: for `a: RR32`, `2.5 + a` is an `RR64`, and `a + 2.5` an `RR32` (ledger R-958)."
 - Kind: gotcha left out.
 - Problem: the bullets beside it give the form to write ("Write `NOT (u = 0)`"), but this one does not, so a worker who needs an `RR32` result under walk must find the form itself.
 - Confidence: low.
@@ -133,11 +133,11 @@ On the second question, one passage holds detail that changes no action: flag R6
 - Fix: delete "Which answer is right is open, so". Restate the bullet's end: "Assert no value for it in a test." Restate the lead: "A test of one of these cases asserts the rules' answer, as an `XXX` test (`tests-writing.md`), unless the case says otherwise."
 
 **I4.** `interpreter.md:25`
-- Passage: "A negative integer constant at a program's own number type reaches its `coerce(x: NaturalNumeral)` as a natural numeral of negative value (ledger row 968)."
+- Passage: "A negative integer constant at a program's own number type reaches its `coerce(x: NaturalNumeral)` as a natural numeral of negative value (ledger R-968)."
 - Kind: term not defined ("integer constant"); gotcha left out.
 - Problem: "integer constant" is not defined, and it differs from "negative numeral" in `compiler.md:109`, which reads as the same behaviour. So a worker cannot tell if `0 - 3` or a named constant is meant. The rules' answer, which the lead says the `XXX` test asserts, is not stated in `revival-changes.md` (see C5).
 - Confidence: medium.
-- Fix: restate: "A negative numeral at a program's own number type reaches its `coerce(x: NaturalNumeral)` with its sign, as -3, not as the type's `-` on the coercion of 3 (ledger row 968)." Then state the rule in `revival-changes.md`, as C5 proposes.
+- Fix: restate: "A negative numeral at a program's own number type reaches its `coerce(x: NaturalNumeral)` with its sign, as -3, not as the type's `-` on the coercion of 3 (ledger R-968)." Then state the rule in `revival-changes.md`, as C5 proposes.
 
 **I5.** `interpreter.md:127`
 - Passage: "A `||` of literals folds into one flat literal, so a test that needs a `CatString` joins a literal with a variable."
@@ -179,11 +179,11 @@ On the second question, one passage holds detail that changes no action: flag R6
 - Fix: restate: "..., by walk when the binding runs, with `<exception>`, which a `catch` sees." (The writer fills in the name.)
 
 **R4.** `revival-changes.md:89`
-- Passage: "A size of 2^31 or more, used as a value, is a `ZZ64` under walk and raises compiled (row 962)."
+- Passage: "A size of 2^31 or more, used as a value, is a `ZZ64` under walk and raises compiled (R-962)."
 - Kind: sentence that breaks the register.
 - Problem: "raises compiled" is a clipped phrase. "A size" and "a `nat` or `int` parameter", in the sentence before, name one thing in two words.
 - Confidence: low.
-- Fix: restate: "A `nat` or `int` parameter of 2^31 or more, used as a value, is a `ZZ64` under walk, and raises an error on the compiled path (row 962)."
+- Fix: restate: "A `nat` or `int` parameter of 2^31 or more, used as a value, is a `ZZ64` under walk, and raises an error on the compiled path (R-962)."
 
 **R5.** `revival-changes.md:91`
 - Passage: "A program's own number type receives a numeral through its own `coerce(x: NaturalNumeral)` or `coerce(x: RadixPointNumeral)`."
@@ -193,7 +193,7 @@ On the second question, one passage holds detail that changes no action: flag R6
 - Fix: add a sentence that names the methods: "Its body reads the numeral's value with `<method>`." (The writer fills in the methods.)
 
 **R6.** `revival-changes.md:91`
-- Passage: "Other departures from these rules are rows 958, 960, 966 and 968 under walk, and rows 957, 961 and 963 compiled."
+- Passage: "Other departures from these rules are R-958, R-960, R-966 and R-968 under walk, and R-957, R-961 and R-963 compiled."
 - Kind: detail that changes no action (second question).
 - Problem: a worker cannot act on a list of row numbers, and the list goes stale as each row is fixed. The next sentence holds the pointer that the worker needs.
 - Confidence: low.
@@ -235,11 +235,11 @@ On the second question, one passage holds detail that changes no action: flag R6
 - Fix: restate: "A test of run-time arithmetic or concatenation needs an operand that is a variable, not a literal: write `m: ZZ32 = 2147483647`, then `m + 1`, or `t: String = "ab"`, then `t || "c"`."
 
 **R12.** `revival-changes.md:95`
-- Passage: "Walk converts a value other than a numeral at a call, a typed binding and an assignment, but not at a declared return type (row 387), and chooses the coercion by the run-time value; the checker chooses it statically (P-59)."
+- Passage: "Walk converts a value other than a numeral at a call, a typed binding and an assignment, but not at a declared return type (R-387), and chooses the coercion by the run-time value; the checker chooses it statically (P-59)."
 - Kind: sentence that reads two ways.
 - Problem: line 7 says that a sentence that cites a ledger row states a departure. So a worker can take the whole sentence, the choice by the run-time value included, as a departure that a test must not assert. The sentence also does not say that the rule converts at a declared return type.
 - Confidence: medium.
-- Fix: restate as two sentences: "Walk converts a value other than a numeral at a call, a typed binding and an assignment, and chooses the coercion by the run-time value; the checker chooses it statically (P-59). The rule converts at a declared return type too, but walk does not (row 387)."
+- Fix: restate as two sentences: "Walk converts a value other than a numeral at a call, a typed binding and an assignment, and chooses the coercion by the run-time value; the checker chooses it statically (P-59). The rule converts at a declared return type too, but walk does not (R-387)."
 
 ### tests-writing.md
 

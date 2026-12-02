@@ -1,18 +1,18 @@
-# Rung P: a postfix exponent operator declared in an api, and the signs for sum and product as accumulators (rows 133 and 5)
+# Rung P: a postfix exponent operator declared in an api, and the signs for sum and product as accumulators (R-133 and R-5)
 
-- problem: an api's `opr (x: ZZ32)^T: ZZ32` was a `Syntax Error` at column 1 of the next line, and `∑[\ZZ32\][i <- 1#3] i` a `Syntax Error` or `Operator prefix SUM is not defined.` (gap ledger rows 133 and 5; `explorations/compile-ladder/plan-32/PROBES.md:32-38`)
+- problem: an api's `opr (x: ZZ32)^T: ZZ32` was a `Syntax Error` at column 1 of the next line, and `∑[\ZZ32\][i <- 1#3] i` a `Syntax Error` or `Operator prefix SUM is not defined.` (gap ledger R-133 and R-5; `explorations/compile-ladder/plan-32/PROBES.md:32-38`)
 - spec: `Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:737-738` (`AbsOpHeaderFront`: `opr AbsValParam (Op | ExponentOp | ^)`); `Specification/basic/expressions/reductions.tex:20` (`Accumulator ::= ∑ | ∏ | BIG (Encloser | Op)`)
 - precedent: the component's rule, `ProjectFortress/src/com/sun/fortress/parser/Parameter.rats:141-143`; for the signs, the exclusion of the words `SUM` and `PROD` from the operator names, `ProjectFortress/src/com/sun/fortress/nodes_util/NodeUtil.java:1471`
-- deviation: none for row 133. For row 5 one: the words are kept out of the operators in Java (`NodeUtil.validOp`), the signs in the grammar (`ProjectFortress/src/com/sun/fortress/parser/Symbol.rats:177-181`), because a sign is a `singleOp`, which never passes through `validOp`.
+- deviation: none for R-133. For R-5 one: the words are kept out of the operators in Java (`NodeUtil.validOp`), the signs in the grammar (`ProjectFortress/src/com/sun/fortress/parser/Symbol.rats:177-181`), because a sign is a `singleOp`, which never passes through `validOp`.
 - historical: `ProjectFortress/src/com/sun/fortress/parser/Parameter.rats`, `ProjectFortress/src/com/sun/fortress/parser/Symbol.rats`, and the two parsers the build generates from them, `ProjectFortress/src/com/sun/fortress/parser/Fortress.java` and `ProjectFortress/src/com/sun/fortress/parser/templateparser/TemplateParser.java`
 
 The rung is one code commit, `285255aa77`, on `wip/rung-parser-declarations`, cut from `db352c1776`.
 
 ## What changed and why
 
-**Row 133.** `AbsOpHeaderFront`, the api's rule for an operator's header, read its postfix alternative as `(Op / ExponentOp caret …)`: an `ExponentOp` had to be followed by a caret, which `^T` never is. The component's rule has `(Op / ExponentOp / caret …)`. The edit adds the missing `/` (`parser/Parameter.rats:171`). `parser/MethodParam.rats:82-97` changes only the first alternative of the rule and inherits the others, so the same edit gives an api's trait its `opr (self)^T`.
+**R-133.** `AbsOpHeaderFront`, the api's rule for an operator's header, read its postfix alternative as `(Op / ExponentOp caret …)`: an `ExponentOp` had to be followed by a caret, which `^T` never is. The component's rule has `(Op / ExponentOp / caret …)`. The edit adds the missing `/` (`parser/Parameter.rats:171`). `parser/MethodParam.rats:82-97` changes only the first alternative of the rule and inherits the others, so the same edit gives an api's trait its `opr (self)^T`.
 
-**Row 5.** Three edits of `parser/Symbol.rats`:
+**R-5.** Three edits of `parser/Symbol.rats`:
 
 - `SUM` matches the word `SUM` or U+2211, and `PROD` the word `PROD` or U+220F (`:255`, `:257`). Both still build `BIG +` and `BIG juxtaposition`. Every production that names `SUM`, `PROD` or `Accumulator` gets the signs with no edit of its own: `FlowExpr` (`parser/Expression.rats:700`), `SingleOp` (`parser/Parameter.rats:129-131`), and through it `OpHeaderFront` and `AbsOpHeaderFront` of functions and methods.
 - `singleOp` no longer takes U+2211 or U+220F (`:177-181`). This is where the sign was taken as an operator first: `ExprFront` tries `OpExpr` before `FlowExpr` (`parser/Expression.rats:45-49`), `OpExpr` reaches `Op`, and `Op` took the sign as a `singleOp` because `PrecedenceMap.isOperator` knows it (`parser_util/precedence_resolver/Operators.java:2080-2082`). The word `SUM` never got that far, because `NodeUtil.validOp` answers false for it. The planner's trial (`PROBES.md`, section 3) added the alternative to `SUM` alone and met a `Syntax Error` at the `[` after the sign for this reason.
@@ -43,7 +43,7 @@ Compiled, on the base's code, before the first build of the edit:
     File SumSignAccumulatorCompiled.fss has 19 errors.
     Tests run: 6,  Failures: 6,  Errors: 0
 
-After those runs and before the passing ones the tests changed in three ways, none of which changes why they failed: the superscript after `(Sized[\7\]())` became one after a name, since walk refuses a superscript after a parenthesised call (row 158, rung S's); `SumSignAccumulator` imports `List` for its `<| |>`; and the api gained a trait with `opr (self)^T`.
+After those runs and before the passing ones the tests changed in three ways, none of which changes why they failed: the superscript after `(Sized[\7\]())` became one after a name, since walk refuses a superscript after a parenthesised call (R-158, rung S's); `SumSignAccumulator` imports `List` for its `<| |>`; and the api gained a trait with `opr (self)^T`.
 
 After the edit, the same two commands:
 
@@ -74,7 +74,7 @@ The helper api and component of the walk test are in `test_library/`, not beside
 
 The parser is phase 1 of both paths (`explorations/coordinator/map/modules-and-phases.md`, "B.2 Rats! parsing"), and both gaps are in the grammar of the real parser, `Fortress`. Three more grammars have their own copies of `SUM` and `Accumulator`: the pre-parser (`parser/preparser/PreSymbol.rats:222-232`), the import collector (`parser/import_collector/Symbol.rats:225-234`) and, by inheritance from `Symbol.rats`, the template parser. The pre-parser runs only to give readable syntax errors and the import collector reads only imports (the map, "B.2 Rats! parsing"); both accept the programs of the tests, so neither is edited. The template parser is generated from the same `Symbol.rats` and gets the edit.
 
-Row 133's precedent is the component's rule, one site; the api's rule was its only other copy (`parser/Parameter.rats:141`, `:171`; `MethodParam.rats` inherits both). Row 5's precedent, the exclusion of a big operator's spelling from the operators, has one site, `NodeUtil.validOp` (`NodeUtil.java:1471`), with its mirror in `validId` (`:1455`).
+R-133's precedent is the component's rule, one site; the api's rule was its only other copy (`parser/Parameter.rats:141`, `:171`; `MethodParam.rats` inherits both). R-5's precedent, the exclusion of a big operator's spelling from the operators, has one site, `NodeUtil.validOp` (`NodeUtil.java:1471`), with its mirror in `validId` (`:1455`).
 
 ## What the specification settles
 
@@ -82,13 +82,13 @@ Both. The api's header is `opr AbsValParam (Op | ExponentOp | ^) (StaticParams)?
 
 ## Programs run old against new
 
-The old results are the record's: rows 133, 5 and 42, and `PROBES.md`, section 3. Nothing was run on the base again beside the tests' failing runs. On the edit, under walk:
+The old results are the record's: R-133, R-5 and R-42, and `PROBES.md`, section 3. Nothing was run on the base again beside the tests' failing runs. On the edit, under walk:
 
 - The planner's `P5.fss`, `P5b.fss`, `P5c.fss`, `P5d.fss` (`explorations/compile-ladder/plan-32/probes/`): each prints `6` on every line. Before: `Syntax Error` (`PROBES.md`, section 3).
 - `opr ∑(x: ZZ32): ZZ32 = x + 1`, then `∑ y` and `SUM y` for `y: ZZ32 = 3`: both print `4`. A program's own prefix `∑` is now a declaration of `BIG +` at its parameter type, an overload of the library's `SUM`, and the word applies it too.
 - `opr ∑(x: ZZ32, y: ZZ32)` applied as `y ∑ y`: `Syntax Error` at the sign, 4:39. The sign is no infix operator.
 - Added by the skeptic's check, run on the base's code and on the edit, under walk and compiled: `opr ∑(x: ZZ32): ZZ32 = 2 x`, then `∑ y + 10` for `y: ZZ32 = 3`, printed `16` before and prints `26` now, with no message, since the sign's operand is now the whole expression to its right, as a reduction's body is; the infix `y ∑ y` above printed its value before; and `opr BIG ∑(x: ZZ32)` applied as `BIG ∑ y` printed its value before and is a `Syntax Error` at the application now, as `BIG SUM y` is on both trees.
-- `import FortressLibrary.{...} except { opr ∑ }` (row 42's probe `RvwExceptSigma.fss`): `Syntax Error` at 2:43. Before, it parsed (row 42). It now meets what `except { opr SUM }` meets.
+- `import FortressLibrary.{...} except { opr ∑ }` (R-42's probe `RvwExceptSigma.fss`): `Syntax Error` at 2:43. Before, it parsed (R-42). It now meets what `except { opr SUM }` meets.
 - A sign in a string, a character literal and a comment: unchanged, printed as written.
 - `2 + ∑[\ZZ32\][i <- 1#3] i`: `Syntax Error`, as `2 + SUM[\ZZ32\][i <- 1#3] i` is on the same code; with parentheses around the reduction, `8`. `∑[\ZZ32\][i <- 1#3] ∏[\ZZ32\][j <- 1#i] j` prints `9`.
 
@@ -109,7 +109,7 @@ A grammar edit reaches every program on both paths, so both suites ran once, at 
     [junit] Tests run: 207, Failures: 1, Errors: 0, …
     BUILD FAILED
 
-The one failure of the 832 is `tests/XXXAtomicNestedReadsKeptWalk`, row 985's expected failure, which this time did not fail: `PASS`, then `Missing expected failure`. The test counts lost updates of a race among `atomic` blocks, and the program's text holds nothing the grammar edit reaches. Run alone three times on the same code through `harness-one.sh`, it gave `Saw expected failure` each time. It is defect 3 below. The suite was not run again: one run for one code state.
+The one failure of the 832 is `tests/XXXAtomicNestedReadsKeptWalk`, R-985's expected failure, which this time did not fail: `PASS`, then `Missing expected failure`. The test counts lost updates of a race among `atomic` blocks, and the program's text holds nothing the grammar edit reaches. Run alone three times on the same code through `harness-one.sh`, it gave `Saw expected failure` each time. It is defect 3 below. The suite was not run again: one run for one code state.
 
 ## The count and the distance
 
@@ -155,8 +155,8 @@ None. A grep of `Specification/` (the frozen draft aside) for the signs, for `ro
 ## Points to report reached
 
 1. Each form failing on the base and passing after, under walk and compiled: the runs above.
-2. Row 5, the productions changed: `SUM`, `PROD` and `singleOp` (`parser/Symbol.rats:177-181`, `:255-260`). What a program of its own meets: a prefix `opr ∑` or `opr ∏` declares `BIG +` or `BIG juxtaposition`, and `SUM` or `PROD` applies it too; every other use of the sign as an operator (infix, postfix, in an import's or `except` list, wherever the grammar reads `Op`) is a `Syntax Error`. Lines reached: none in the tree.
-3. `except { opr ∑ }` parsed before and is a `Syntax Error` now (row 42's whole new line is in record.md). Reversible: an alternative in `parser/Identifier.rats:95-104` would give it back, and with it `except { opr SUM }`, which is row 42's own repair and outside this rung's files.
+2. R-5, the productions changed: `SUM`, `PROD` and `singleOp` (`parser/Symbol.rats:177-181`, `:255-260`). What a program of its own meets: a prefix `opr ∑` or `opr ∏` declares `BIG +` or `BIG juxtaposition`, and `SUM` or `PROD` applies it too; every other use of the sign as an operator (infix, postfix, in an import's or `except` list, wherever the grammar reads `Op`) is a `Syntax Error`. Lines reached: none in the tree.
+3. `except { opr ∑ }` parsed before and is a `Syntax Error` now (R-42's whole new line is in record.md). Reversible: an alternative in `parser/Identifier.rats:95-104` would give it back, and with it `except { opr SUM }`, which is R-42's own repair and outside this rung's files.
 4. No pinned message changed; no team test's line changed.
 5. The count and distance tables on `285255aa77`: 0 and 0, `#crash none`.
 6. Sentences made false: none.
@@ -165,7 +165,7 @@ None. A grep of `Specification/` (the frozen draft aside) for the signs, for `ro
 ## Decisions
 
 1. **The sign is kept out of `singleOp` in the grammar.** Ways not taken: (a) `FlowExpr` before `OpExpr` in `ExprFront`, which reorders every expression's parse and still leaves the sign an operator in a declaration's `SingleOp` (`Op` is tried before `SUM` there); (b) removing the two characters from `Operators.java`, which is generated from Unicode data by `ant operatorsGen` and feeds other tables; (c) a test in `PrecedenceMap.isOperator`, which other callers use. Evidence: `NodeUtil.java:1471` does the same for the words; the planner's trial without it failed.
-2. **The signs are not added to the import's `SimpleName`.** Ways not taken: add `SUM / PROD` there, which changes what `opr SUM` in ASCII parses to in an import (a reserved point) and is row 42; add the signs alone, which would make `∑` work where `SUM` does not, against fork P1's "wherever SUM and PROD are".
+2. **The signs are not added to the import's `SimpleName`.** Ways not taken: add `SUM / PROD` there, which changes what `opr SUM` in ASCII parses to in an import (a reserved point) and is R-42; add the signs alone, which would make `∑` work where `SUM` does not, against fork P1's "wherever SUM and PROD are".
 3. **The pre-parser and the import collector are not edited.** Way not taken: the same three edits in each. Evidence: all four tests pass through both.
 4. **The walk test's helpers are in `test_library/`.** Way not taken: beside the test, where they would run as tests.
 5. **The generated parsers are committed.** Way not taken: leaving them to the gather, which leaves the branch with grammars newer than its parsers; the build decides by file dates, so a fresh checkout would run the base's parser.
@@ -174,10 +174,10 @@ None. A grep of `Specification/` (the frozen draft aside) for the signs, for `ro
 
 ## Defects and their homes
 
-1. An api refuses a postfix exponent operator (row 133): home 1, `tests/ApiPostfixExponentOp.fss` and `compiler_tests/ApiPostfixExponentOpCompiled.test`.
-2. The signs for sum and product are prefix operators (row 5): home 1, `tests/SumSignAccumulator.fss` and `compiler_tests/SumSignAccumulatorCompiled.test`.
-3. Row 985's `XXX` test can pass in a loaded run of the suite and turn it red: home 3, the ledger row 1004 only, since no gated test can pass while it shows. The specification is silent on a test's stability.
-4. `except { opr ∑ }` is now a syntax error as `except { opr SUM }` is: home 3, row 42's new line; no test, since the row's repair is outside the rung and a plain test of a `Syntax Error` would pin a gap.
+1. An api refuses a postfix exponent operator (R-133): home 1, `tests/ApiPostfixExponentOp.fss` and `compiler_tests/ApiPostfixExponentOpCompiled.test`.
+2. The signs for sum and product are prefix operators (R-5): home 1, `tests/SumSignAccumulator.fss` and `compiler_tests/SumSignAccumulatorCompiled.test`.
+3. R-985's `XXX` test can pass in a loaded run of the suite and turn it red: home 3, the ledger R-1004 only, since no gated test can pass while it shows. The specification is silent on a test's stability.
+4. `except { opr ∑ }` is now a syntax error as `except { opr SUM }` is: home 3, R-42's new line; no test, since the row's repair is outside the rung and a plain test of a `Syntax Error` would pin a gap.
 
 ## Commands worked out
 

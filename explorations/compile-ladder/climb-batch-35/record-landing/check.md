@@ -2,7 +2,7 @@
 
 # The check of climb batch 35's record-landing, round 1
 
-Read: `owed.md`; `entries-report.md`, `routing-report.md`, `record.apply`, `rows.rewrite`, `rows.add`; `mech-1.md`; `git -C /home/user/fortress-landing-35 diff efb603dce -- explorations/ ':!explorations/coordinator/PLAN-history.md'` (word diffs of FACTS, POSITIONS, the ledger, PLAN and the queue); the history blocks of the changed entries; the review (`reviews/batch-35-review.md`, Parts 1, 4 and 5, sections 2, 3 and 6, "The steps due before run 2"); `REPAIR-gate.md`, "The site", "Tests" and "Deviations from the ruling"; `RECORD.md`'s lines on row 594; the rung reports' lines on R.worker.1 and W.reserved.4. Code read at the landing, `git show 0a83a70498:<file>`, for every re-anchored citation.
+Read: `owed.md`; `entries-report.md`, `routing-report.md`, `record.apply`, `rows.rewrite`, `rows.add`; `mech-1.md`; `git -C /home/user/fortress-landing-35 diff efb603dce -- explorations/ ':!explorations/coordinator/PLAN-history.md'` (word diffs of FACTS, POSITIONS, the ledger, PLAN and the queue); the history blocks of the changed entries; the review (`reviews/batch-35-review.md`, Parts 1, 4 and 5, sections 2, 3 and 6, "The steps due before run 2"); `REPAIR-gate.md`, "The site", "Tests" and "Deviations from the ruling"; `RECORD.md`'s lines on R-594; the rung reports' lines on R.worker.1 and W.reserved.4. Code read at the landing, `git show 0a83a70498:<file>`, for every re-anchored citation.
 
 Totals: 232 changes; 223 pass; 9 fail, with 11 failures: form 5, fidelity 4, coverage 1, routing 1.
 
@@ -63,13 +63,13 @@ F-397. Added "a folded `+` takes its value's digits. A worker chose this at a de
 F-398. Added: "Where such a right side does not convert to the names' types, walk's message names the temporary, not the name, as 'Type mismatch binding (5,6) ... to *tuple_<span> (type (NN32,String))'; a worker left it so at a default." Source: `rung-walk-subscript-tuple-binding/JUDGE.md:57` ("Where a typed tuple binding's right side is not a tuple expression and does not convert, the message names the temporary"); "such a right side" takes "any other right side" of the sentence before, which is that condition. The entry grew by that clause only (+222).
 
 ### C19: pass
-F-399. "with self in local 0 ... order.", "the dispatch method", "It does not reach two forms:". Meaning unchanged; row 594's clause kept (RECORD, "Left for the coordinator").
+F-399. "with self in local 0 ... order.", "the dispatch method", "It does not reach two forms:". Meaning unchanged; R-594's clause kept (RECORD, "Left for the coordinator").
 
 ### C20: pass
-F-400. One sentence of four rows is now three sentences; each clause is kept, the row-1107 clause word for word as the repair narrowed it.
+F-400. One sentence of four rows is now three sentences; each clause is kept, the R-1107 clause word for word as the repair narrowed it.
 
 ### C21: pass
-F-401. "so such a late exit also commits the atomic blocks it passes (row 1041)": a statement of the tree, no word of his; the question is item 562's (C95).
+F-401. "so such a late exit also commits the atomic blocks it passes (R-1041)": a statement of the tree, no word of his; the question is item 562's (C95).
 
 ### C22: pass
 Weight none, writer none. P-165 is unchanged in the diff.
@@ -78,7 +78,7 @@ Weight none, writer none. P-165 is unchanged in the diff.
 Weight none, writer none. P-174 changes only in its last sentence (C24).
 
 ### C24: fail
-P-174, its last sentence. After the change: "Row 981 holds where the tree departs: walk running a numeral type written in a `comprises` clause. The tree departs too, with no row yet, where the numeral coercions of the one library and of many tests call a getter on the four numbers, as `v.asZZ32`, and where the checker and the literals chapter read each of the four as a `ZZ` value wherever it stands (F-342, F-345)."
+P-174, its last sentence. After the change: "R-981 holds where the tree departs: walk running a numeral type written in a `comprises` clause. The tree departs too, with no row yet, where the numeral coercions of the one library and of many tests call a getter on the four numbers, as `v.asZZ32`, and where the checker and the literals chapter read each of the four as a `ZZ` value wherever it stands (F-342, F-345)."
 
 What he decided, where it applies and what it requires, before and after (unchanged; only the pointer to the departures grows):
 - Decided, before and after: "A numeral's type exists only at compile time: the Working Draft's `NaturalNumeral` or, with a radix point, `RadixPointNumeral`, below `Numeral`, with its four numbers as static parameters".
@@ -113,10 +113,10 @@ F-324. After: "It builds P-160's second step and P-165, but for P-165's name: th
 - **form.** Passage: "(no row yet)". As C24. Correction: "(no row)".
 
 ### C31: pass
-F-396. Before: "The library's compile depends on what its JVM compiled before (row 1100), so the track compiles it first." After: "The track compiles the fourteen first since its programs use them. The checker's choice at a tie among the most specific declarations follows the JVM's identity-hash order (row 935), but a tie that self's type makes in a trait whose `comprises` clause lists types keeps the trait's own declaration in any order (row 1100)." The sort's two facts; the third clause names the tie that "the checker's other ties" excepts (REPAIR, "The repair"), so the growth (+217) is the change's own.
+F-396. Before: "The library's compile depends on what its JVM compiled before (R-1100), so the track compiles it first." After: "The track compiles the fourteen first since its programs use them. The checker's choice at a tie among the most specific declarations follows the JVM's identity-hash order (R-935), but a tie that self's type makes in a trait whose `comprises` clause lists types keeps the trait's own declaration in any order (R-1100)." The sort's two facts; the third clause names the tie that "the checker's other ties" excepts (REPAIR, "The repair"), so the growth (+217) is the change's own.
 
 ### C32: pass
-F-354's history only. "a second instance": the review's Part 1, "Corrections owed" ("the red gate is its second instance") and section 3 ("as F-354 foresaw"). The note keeps the site, the checker's tie, apart from row 996's order. The entry's text is unchanged.
+F-354's history only. "a second instance": the review's Part 1, "Corrections owed" ("the red gate is its second instance") and section 3 ("as F-354 foresaw"). The note keeps the site, the checker's tie, apart from R-996's order. The entry's text is unchanged.
 
 ### C33: pass
 F-281, `OverloadingChecker.scala:766-773` to `:828-831`: at `0a83a70498` those lines hold `def isCheckedName` and its cases (read).
@@ -141,18 +141,18 @@ The new row in section 5 (`rows.add`).
   The claim, the class, the citation and "Neither library has such a pair" (Deviations 3: "No such pair is in either library's tie sites") stand.
 
 ### C38: fail
-Row 815, row 1195, notes 688. Added after the workaround: "Workaround: call through a value typed as the trait. Since `b7b5b0c02b` so does a call on `self` in the trait: '\=width{...}(SelfGetterValueProbe$Solid)' (`climb-batch-35/REPAIR-gate.md`, "Deviations from the ruling", 4)."
+R-815, row 1195, notes 688. Added after the workaround: "Workaround: call through a value typed as the trait. Since `b7b5b0c02b` so does a call on `self` in the trait: '\=width{...}(SelfGetterValueProbe$Solid)' (`climb-batch-35/REPAIR-gate.md`, "Deviations from the ruling", 4)."
 - **fidelity.** Passage: "Since `b7b5b0c02b` so does a call on `self` in the trait". It does not say that the call dies, and after the workaround and "it runs ... through a `Q`-typed value" it can read as a second form that runs. Source: owed C38 and REPAIR, "Deviations", 4: the probe "died ... 'java.lang.NoSuchMethodError: ... `\=width{...}(SelfGetterValueProbe$Solid)`'". Correction: "Since `b7b5b0c02b` a call on `self` in the trait dies too: '\=width{...}(SelfGetterValueProbe$Solid)' (...)" (row 1196, notes 689).
 The cut sentence "So did the one library's QQ and Ratio `denominator`: `(Ratio)` once FortressLibrary was compiled again alone, a VerifyError in `isFinite`." is right to go: since `b7b5b0c02b` that tie keeps `QQ`'s declaration in every order (REPAIR, "The repair"), so its `(Ratio)` and its `VerifyError` no longer occur; the history keeps it.
 
 ### C39: pass
-Row 935, notes 691. "a tie keeps the first minimal candidate in it (`Functionals.scala:831-836`, row 929), but one that self's type makes in a trait that comprises types keeps the trait's own (row 1100, since `b7b5b0c02b`)": the ground's exception. The shuffle numbers and the base build's path are condensed with the history marker. Aside, not this round's: `Functionals.scala:831-836` holds a doc comment at `13f4fdea7` and at the landing alike (the batch did not move it), not the tie's code; a re-anchor for the record's upkeep.
+Row 935, notes 691. "a tie keeps the first minimal candidate in it (`Functionals.scala:831-836`, R-929), but one that self's type makes in a trait that comprises types keeps the trait's own (R-1100, since `b7b5b0c02b`)": the ground's exception. The shuffle numbers and the base build's path are condensed with the history marker. Aside, not this round's: `Functionals.scala:831-836` holds a doc comment at `13f4fdea7` and at the landing alike (the batch did not move it), not the tie's code; a re-anchor for the record's upkeep.
 
 ### C40: pass
-Row 594, notes 693. "Not the dispatch method's site: since its fix (`1db0e878c8`, row 573) the reproducer dies with the same message." RECORD:190 ("still failing, with the same `NoSuchMethodError`, at a site other than the dispatch method").
+Row 594, notes 693. "Not the dispatch method's site: since its fix (`1db0e878c8`, R-573) the reproducer dies with the same message." RECORD:190 ("still failing, with the same `NoSuchMethodError`, at a site other than the dispatch method").
 
 ### C41: pass
-Twelve rows re-anchored, each read at `0a83a70498`: row 406 `CodeGen.java:6795-6817` (the `BoolArg` branch to the throw), 526 `:2478` (`forTry`), 724 `:4989`, `:5331`, `:8682`, 889 `:6760`, 983 `:5563` (`getFreeVars`), 995 `:6388-6394`, 1088 `:7291-7316` (`emitBodyGivenBy`), 1103 `:5182-5188` (`forClinit`), 119 `DesugarerVisitor.java:1576`, `:1594-1598`, 470 `Functionals.scala:1774`, 764 `:1735`, 835 `OverloadingChecker.scala:910-914`. Rows 377, 480, 876 and 1043 are kept with a reason (entries-report): each citation stands in a sentence bounded "at c124c6b65" or "at c1ce2a35e1" (read in the rows).
+Twelve rows re-anchored, each read at `0a83a70498`: R-406 `CodeGen.java:6795-6817` (the `BoolArg` branch to the throw), 526 `:2478` (`forTry`), 724 `:4989`, `:5331`, `:8682`, 889 `:6760`, 983 `:5563` (`getFreeVars`), 995 `:6388-6394`, 1088 `:7291-7316` (`emitBodyGivenBy`), 1103 `:5182-5188` (`forClinit`), 119 `DesugarerVisitor.java:1576`, `:1594-1598`, 470 `Functionals.scala:1774`, 764 `:1735`, 835 `OverloadingChecker.scala:910-914`. R-377, R-480, R-876 and R-1043 are kept with a reason (entries-report): each citation stands in a sentence bounded "at c124c6b65" or "at c1ce2a35e1" (read in the rows).
 
 ### C42: pass
 Weight none, writer none.
@@ -166,7 +166,7 @@ Weight none, writer none.
 "Runs.": climb batch 35's run 1 added to the walk check (the review, section 6) and to the demos' merged trees (RECORD:43).
 
 ### C45: pass
-"The live thread.": the last landed gate is climb batch 35's (`0a83a70498`, run 1 of `coordinator/CLIMB-BATCH-35.md`, its gate on `b7b5b0c02b`), distance 0 and count 0, no crash row, `compile-ladder/climb-batch-35/gate/`; what run 1 built, F-397 to F-401; the eight rows closed and row 1100 fixed, not closed. Item 295's clause became "the export check's comparison ... is landed and not consequential (F-294)". The section 1 pointer, "What the two paths still do differently after this run", stands at `reviews/batch-35-review.md:47`.
+"The live thread.": the last landed gate is climb batch 35's (`0a83a70498`, run 1 of `coordinator/CLIMB-BATCH-35.md`, its gate on `b7b5b0c02b`), distance 0 and count 0, no crash row, `compile-ladder/climb-batch-35/gate/`; what run 1 built, F-397 to F-401; the eight rows closed and R-1100 fixed, not closed. Item 295's clause became "the export check's comparison ... is landed and not consequential (F-294)". The section 1 pointer, "What the two paths still do differently after this run", stands at `reviews/batch-35-review.md:47`.
 
 ### C46: pass
 "Landed.": phase 4's first seventeen lines, the last at `0a83a70498` on 2026-11-23.
@@ -175,25 +175,25 @@ Weight none, writer none.
 "Probed": the clause on item 521 is gone. The writer also brought item 514's and items 516 and 518's clauses in line; each is in the queue's part (a) since the triage (514 settled by item 513; 516 not consequential, F-379; 518 settled by P-68), so the edits are grounded. `mech-1.md` LOOK `PLAN.md:12` (items 371, 372, 512, 513, 515, 577): owed C47 gives the reason the line stays; the line names each as answered or in part (a).
 
 ### C48: pass
-"Next.": the run 1 landing on his go of 08:4x UTC, the review `efb603dce1`, the steps before run 2 as owed lists them, the list for the batch after as phase 4's climb batch 35 line with row 1098's default before it, item 608 held in two batches; the clauses on items 265, 267, 518, 572 and 597 gone; items 586, 592, 525 and 529 kept.
+"Next.": the run 1 landing on his go of 08:4x UTC, the review `efb603dce1`, the steps before run 2 as owed lists them, the list for the batch after as phase 4's climb batch 35 line with R-1098's default before it, item 608 held in two batches; the clauses on items 265, 267, 518, 572 and 597 gone; items 586, 592, 525 and 529 kept.
 
 ### C49: pass
 Phase 3's zero: "landed, and not consequential, since the three principles point one way; F-294 states it, and P-180 makes the text's departure a repair". The triage's verdict on item 295; nothing is stated as his word.
 
 ### C50: pass
-Climb batch 35's line after climb batch 34b's, in the form owed gives; its list for the batch after is the review's Part 5 word for word ("Climb batch 34b's list stands, ...: rows 994 and 1091, then `Arr` and `Dot` as run tests, then rows 1098 to 1103, without row 1100"; then rows 1105 with 1104, 1110 and 1111, row 935's order with row 996's, 1106 to 1109, review-routed.1's test, row 594). Rows 1104, 1108, 1109, 1110 and 1111 have their home.
+Climb batch 35's line after climb batch 34b's, in the form owed gives; its list for the batch after is the review's Part 5 word for word ("Climb batch 34b's list stands, ...: R-994 and R-1091, then `Arr` and `Dot` as run tests, then R-1098, R-1099, R-1100, R-1101, R-1102, R-1103, without R-1100"; then R-1105 with 1104, 1110 and 1111, R-935's order with R-996's, 1106 to 1109, review-routed.1's test, R-594). R-1104, R-1108, R-1109, R-1110 and R-1111 have their home.
 
 ### C51: pass
-Climb batch 34b's line: row 1100 "left the list, fixed by climb batch 35's gate repair (`b7b5b0c02b`)".
+Climb batch 34b's line: R-1100 "left the list, fixed by climb batch 35's gate repair (`b7b5b0c02b`)".
 
 ### C52: pass
-F-34's line: the refusals are rows 1091 and 1099, row 1100 fixed by `b7b5b0c02b`.
+F-34's line: the refusals are R-1091 and R-1099, R-1100 fixed by `b7b5b0c02b`.
 
 ### C53: pass
-The rehearsal's line: row 1100 fixed; item 522 replaced by row 996 in the list for the batch after; items 516 and 518 replaced by F-379 (O1) and P-68 with row 1000 (O3); items 572 and 577 kept as built and answered.
+The rehearsal's line: R-1100 fixed; item 522 replaced by R-996 in the list for the batch after; items 516 and 518 replaced by F-379 (O1) and P-68 with R-1000 (O3); items 572 and 577 kept as built and answered.
 
 ### C54: pass
-The merge's line: item 578 replaced by F-372 to F-377, items 516 and 518 by F-379 and row 1000; item 577 kept as answered.
+The merge's line: item 578 replaced by F-372 to F-377, items 516 and 518 by F-379 and R-1000; item 577 kept as answered.
 
 ### C55: pass
 The names line: the pointer to item 360 is gone, F-322 stays.
@@ -205,13 +205,13 @@ Fork N11's line stays; "Review-queue item 475." is gone.
 Items 80 and 81 left the Q-walk line's list. `mech-1.md` LOOK `PLAN.md:97` (item 91): the line stays as the Q-walk line, which owed C57 names as the home, and it names item 91 as "closed at the cleanup of 2026-11-05: settled", as owed C57 quotes it.
 
 ### C58: pass
-Item 390's clause became "row 921 is fixed (`4445d848b`; F-283)", the verdict's own words.
+Item 390's clause became "R-921 is fixed (`4445d848b`; F-283)", the verdict's own words.
 
 ### C59: pass
 "His answers needed before the switch-over" lists 2, 21, 30, 35, 36, 39, 212, 229, 230, 281, 319, 339, 374, 450, 455, 460 and 477, the seventeen of the queue's "Before the switch-over"; the clause on item 572 is gone.
 
 ### C60: pass
-Rows 571 and 573 left phase 5's list: row 571 fixed (F-372), row 573 closed by rung S (`1db0e878c8`; F-399); row 815 named as climb batch 35b's rung M's.
+R-571 and R-573 left phase 5's list: R-571 fixed (F-372), R-573 closed by rung S (`1db0e878c8`; F-399); R-815 named as climb batch 35b's rung M's.
 
 ### C61: pass
 Item 58 is gone. The writer added item 545, which the queue's "Before microGPT compiles" holds (its twelfth item); grounded.
@@ -223,7 +223,7 @@ Item 71 moved; stale by P-180, the triage's verdict on item 375.
 Item 72 moved; stale by P-180, the triage's verdict on item 376.
 
 ### C64: pass
-Item 96 moved, built by `1db0e878c8` (rows 573 and 1038 closed; F-399), with its group line, under which no item stayed.
+Item 96 moved, built by `1db0e878c8` (R-573 and R-1038 closed; F-399), with its group line, under which no item stayed.
 
 ### C65: pass
 Weight none, writer none: item 100 already points to item 562.
@@ -235,7 +235,7 @@ Items 91 to 95 moved, answered, by his words cited with their times in owed C66 
 Writer none. `mech-1.md` LOOK `PLAN.md:241` (`40302280cd`): owed C67 gives the reason the line stays, the commit built the rung worker's resume only and the gather's half waits for his word.
 
 ### C68: pass
-The strided range (parked): "Review-queue item 108." is gone; "row 661's repair, which P-180 makes due".
+The strided range (parked): "Review-queue item 108." is gone; "R-661's repair, which P-180 makes due".
 
 ### C69: pass
 The fortress operations (parked): "Review-queue items 554 and 555." is gone; his words of 13:12 UTC on 2026-11-16 answered both.
@@ -244,40 +244,40 @@ The fortress operations (parked): "Review-queue items 554 and 555." is gone; his
 Walk's conditional extension: item 76 left the list of items that wait on the rung; items 153, 224 and 246 stay.
 
 ### C71: pass
-Item 18's other candidates: the pointer to the climb batch 31b line and item 589 became "row 697 holds the reserved points that rung O reached, whose repair P-180 makes due".
+Item 18's other candidates: the pointer to the climb batch 31b line and item 589 became "R-697 holds the reserved points that rung O reached, whose repair P-180 makes due".
 
 ### C72: pass
-`where` clauses: the pointer to item 178 is gone; row 773 and item 177 stay.
+`where` clauses: the pointer to item 178 is gone; R-773 and item 177 stay.
 
 ### C73: pass
-Climb batch 11's `override` question moved, built by `d56eb8a882` (row 650 closed; F-400).
+Climb batch 11's `override` question moved, built by `d56eb8a882` (R-650 closed; F-400).
 
 ### C74: pass
-Q2 of climb batch 12's rung W moved, built by `d56eb8a882` (row 653 closed; F-400).
+Q2 of climb batch 12's rung W moved, built by `d56eb8a882` (R-653 closed; F-400).
 
 ### C75: pass
-N.worker.3 (row 981) moved, stale: item 503 settled by P-180 and his go of 08:4x UTC; row 981 and CB35's rung L hold the work.
+N.worker.3 (R-981) moved, stale: item 503 settled by P-180 and his go of 08:4x UTC; R-981 and CB35's rung L hold the work.
 
 ### C76: pass
 Climb batch 30's forks moved, stale: item 508 not consequential (F-348, F-350, F-351); items 489 and 503 settled.
 
 ### C77: pass
-Moved, built by `f8b05668eb` (row 1026 closed; F-398), with rows 1029 and 152.
+Moved, built by `f8b05668eb` (R-1026 closed; F-398), with R-1029 and R-152.
 
 ### C78: pass
 Moved, stale: items 532, 535, 541 settled and 544 not consequential.
 
 ### C79: pass
-Moved, built by `e8b20935d5` (row 1039 closed; F-401).
+Moved, built by `e8b20935d5` (R-1039 closed; F-401).
 
 ### C80: pass
-Row 1053's line moved, stale: item 576 settled, climb batch 35b's rung M repairs it.
+R-1053's line moved, stale: item 576 settled, climb batch 35b's rung M repairs it.
 
 ### C81: pass
 Climb batch 31's forks of run 1 moved, stale: item 578 not consequential (F-372 to F-377).
 
 ### C82: pass
-Rows 1057 and 1058's line moved, stale: item 585 settled, climb batch 35b's rung L repairs them.
+R-1057 and R-1058's line moved, stale: item 585 settled, climb batch 35b's rung L repairs them.
 
 ### C83: pass
 Climb batch 33's forks of run 1 moved, stale: item 595 not consequential; items 571, 590 and 594 too.
@@ -286,7 +286,7 @@ Climb batch 33's forks of run 1 moved, stale: item 595 not consequential; items 
 Weight none, writer none.
 
 ### C85: pass
-W.judge.1: "Default: as landed, row 1105 open with its expected failure, its repair first in the list for the batch after, by P-180 (phase 4, climb batch 35's line)". The review's Part 4 and Part 5.
+W.judge.1: "Default: as landed, R-1105 open with its expected failure, its repair first in the list for the batch after, by P-180 (phase 4, climb batch 35's line)". The review's Part 4 and Part 5.
 
 ### C86: pass
 Weight none, writer none.
@@ -295,7 +295,7 @@ Weight none, writer none.
 Weight none, writer none; the team's note at `traits.tex:15-16` is in owed's "For the coordinator".
 
 ### C88: pass
-O.worker.2 rewritten as told: P-151 settles it, the checker's refusal a gap that P-180 repairs, row 1107 in the list for the batch after with rows 1106, 1108 and 1109. The review's Part 1, finding 4, and section 2 (P-151's words). P-151 is cited as a decision, not as his word on this item.
+O.worker.2 rewritten as told: P-151 settles it, the checker's refusal a gap that P-180 repairs, R-1107 in the list for the batch after with R-1106, R-1108 and R-1109. The review's Part 1, finding 4, and section 2 (P-151's words). P-151 is cited as a decision, not as his word on this item.
 
 ### C89: pass
 A.worker.1 cut to a line: what is asked ("Keep the commit as part of the answer on `exit`, or discard the writes?"), its default ("as landed, the commit") and its home (review-queue item 562, with item 100); its old text is in PLAN-history.
@@ -313,26 +313,26 @@ Weight none, writer none.
 judge-gate.2 moved, stale: the briefs are the coordinator's (the review, section 2, citing the `coordinator` skill's `references/batch.md`, "The workflow"); the coordinator's choice is in both reports' "For the coordinator".
 
 ### C94: pass
-judge-gate.3: "P-180 makes the remaining orders a rung (review-queue item 574, in part (a)): row 935's order by the declarations' spans, with rows 499, 1046 and 1047's tests, and row 996's order beside it. Default: that rung, in the list for the batch after". Item 574's verdict and the review's Part 5; no default invented.
+judge-gate.3: "P-180 makes the remaining orders a rung (review-queue item 574, in part (a)): R-935's order by the declarations' spans, with R-499, R-1046 and R-1047's tests, and R-996's order beside it. Default: that rung, in the list for the batch after". Item 574's verdict and the review's Part 5; no default invented.
 
 ### C95: pass
 Item 562 gains A.worker.1 in its text, "Landed", "The other way", "Its cost" ("not sized by any source") and "Home", and its head line; default "as landed, the commit included"; "Needed by" unchanged ("no planned work; one of climb batch 35's forks that wait for him"). It stays open in (b).
 
 ### C96: pass
-Item 592's "Home" gains rows 964 and 963, with CB35's "After the landing".
+Item 592's "Home" gains R-964 and R-963, with CB35's "After the landing".
 
 ### C97: pass
 Weight none, writer none.
 
 ### C98: pass
-Item 473: "Since climb batch 35's rung R, both paths keep a radix-point numeral's digits as written (`6f0e48f187`; row 960 closed; F-397)"; "Home" now "rows 960 and 969, both closed". Its question stands.
+Item 473: "Since climb batch 35's rung R, both paths keep a radix-point numeral's digits as written (`6f0e48f187`; R-960 closed; F-397)"; "Home" now "R-960 and R-969, both closed". Its question stands.
 
 ### C99: pass
 Item 608's "Landed" gains its second batch (the review, section 4); its head line "held in its first two batches"; it stays open.
 
 ### C100: fail
 The queue's head group is now "The batch after climb batch 35b" (PLAN, "Next", and phase 4's climb batch 35 line).
-- **routing.** Passage, item 616 in (b): "Needed by: the batch after climb batch 34b, whose item 2 is row 1098 once it has its default (PLAN, "Where we stand", "Next"; `reviews/batch-34b-review.md`, Part 5, item 2)." Climb batch 35 was the batch after climb batch 34b, and it landed without row 1098; the review's Part 5 carries climb batch 34b's list, row 1098 in it, to the batch after climb batch 35b, and PLAN's "Next" no longer numbers it "item 2". So the item's "Needed by" names a batch that has passed and disagrees with its group in the head. (Owed C100 said to leave the item as it was; the review it cites gives otherwise.) Correction: "Needed by: the batch after climb batch 35b, whose list holds row 1098 once it has its default (PLAN, "Where we stand", "Next", and phase 4, climb batch 35's line; `reviews/batch-35-review.md`, Part 5)."
+- **routing.** Passage, item 616 in (b): "Needed by: the batch after climb batch 34b, whose item 2 is R-1098 once it has its default (PLAN, "Where we stand", "Next"; `reviews/batch-34b-review.md`, Part 5, item 2)." Climb batch 35 was the batch after climb batch 34b, and it landed without R-1098; the review's Part 5 carries climb batch 34b's list, R-1098 in it, to the batch after climb batch 35b, and PLAN's "Next" no longer numbers it "item 2". So the item's "Needed by" names a batch that has passed and disagrees with its group in the head. (Owed C100 said to leave the item as it was; the review it cites gives otherwise.) Correction: "Needed by: the batch after climb batch 35b, whose list holds R-1098 once it has its default (PLAN, "Where we stand", "Next", and phase 4, climb batch 35's line; `reviews/batch-35-review.md`, Part 5)."
 
 ### C101: pass
 Weight none, writer none. Its choice, no queue items for the forks and the eleven entries, is named for the coordinator in both reports.
@@ -348,7 +348,7 @@ Weight none, writer none.
 
 ### C105: fail
 PLAN-history's new section "## Climb batch 35's landing, 2026-11-23": `plan-moves.py` passes (175 lines out of PLAN, each under its own heading).
-- **fidelity.** Passage, the section's opening list: "Moved whole: the lines that the batch built (item 96 under "Pavol's answers"; the batch 11 question on `override`; Q2 of climb batch 12's rung W; the lines on rows 1026 and 1039; T.worker.2 of climb batch 28; gather.1 of climb batch 31)". Climb batch 35 did not build the last two: T.worker.2 of climb batch 28 (`PLAN.md:751` at AT) was built by climb batch 33b's rung R (`90ee716db`; F-391), and gather.1 of climb batch 31 (`PLAN.md:858`) by climb batch 33's rung Q (`1f6c166b0d`; F-385). Source: owed C149 and C199, the triage's verdicts on items 423 and 572. Correction: take "T.worker.2 of climb batch 28; gather.1 of climb batch 31" out of that parenthesis; the list's last clause, "each line of the lists "listed for his review" whose own review-queue item left at the triage", already holds both.
+- **fidelity.** Passage, the section's opening list: "Moved whole: the lines that the batch built (item 96 under "Pavol's answers"; the batch 11 question on `override`; Q2 of climb batch 12's rung W; the lines on R-1026 and R-1039; T.worker.2 of climb batch 28; gather.1 of climb batch 31)". Climb batch 35 did not build the last two: T.worker.2 of climb batch 28 (`PLAN.md:751` at AT) was built by climb batch 33b's rung R (`90ee716db`; F-391), and gather.1 of climb batch 31 (`PLAN.md:858`) by climb batch 33's rung Q (`1f6c166b0d`; F-385). Source: owed C149 and C199, the triage's verdicts on items 423 and 572. Correction: take "T.worker.2 of climb batch 28; gather.1 of climb batch 31" out of that parenthesis; the list's last clause, "each line of the lists "listed for his review" whose own review-queue item left at the triage", already holds both.
 
 ## The PLAN lines whose queue item left at the triage
 

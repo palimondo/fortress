@@ -1,6 +1,6 @@
 # Rung B of climb batch 36b: OPLUS, NAND, NOR and majority of booleans in the one library
 
-- problem: ledger row 1121; walk on the base refuses `t OPLUS f`, 'Operator OPLUS is not defined.' (`explorations/compile-ladder/plan-36/probes/fixes-36.md:17`)
+- problem: ledger R-1121; walk on the base refuses `t OPLUS f`, 'Operator OPLUS is not defined.' (`explorations/compile-ladder/plan-36/probes/fixes-36.md:17`)
 - spec: `Specification/basic-lib/booleans.tex:122`, `:128-129`, `:131` (trait `Boolean`'s `⊕`, `⊼`, `⊽` and `majority`), with the properties `:134`, `:137-138` and the entries `:241-247`, `:284-294`, `:305-309`
 - precedent: `opr EQV` and `opr NEQV` beside `opr <->`, `Library/FortressLibrary.fsi:2792-2794`, `Library/FortressLibrary.fss:4922-4924` (F-403)
 - deviation: the four are top-level declarations over booleans, not methods of `Boolean` with `self` as the specification (`booleans.tex:122-131`) and the prelude (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:464`, `:469-470`) write them: `Library/FortressLibrary.fsi:2795-2798`
@@ -10,7 +10,7 @@
 
 ## What changed and why
 
-The specification gives the trait `Boolean` the operators `⊕` (`OPLUS`), `⊼` (`NAND`) and `⊽` (`NOR`) and the method `majority` (`Specification/basic-lib/booleans.tex:122`, `:128-129`, `:131`). The compiler's prelude declares the three operators as methods of its `Boolean` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:464`, `:469-470`) and no `majority`; the one library declared none of the four. So walk, and the compiled path under the one library, refused `t OPLUS f`, and the switch-over would drop the prelude's three (row 1121).
+The specification gives the trait `Boolean` the operators `⊕` (`OPLUS`), `⊼` (`NAND`) and `⊽` (`NOR`) and the method `majority` (`Specification/basic-lib/booleans.tex:122`, `:128-129`, `:131`). The compiler's prelude declares the three operators as methods of its `Boolean` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:464`, `:469-470`) and no `majority`; the one library declared none of the four. So walk, and the compiled path under the one library, refused `t OPLUS f`, and the switch-over would drop the prelude's three (R-1121).
 
 The one library now declares, beside `opr <->`, `EQV` and `NEQV` (fork B1):
 
@@ -39,7 +39,7 @@ Walk, on the base's library (before the library edit):
         Operator OPLUS is not defined.
     Tests run: 1,  Failures: 1,  Errors: 0
 
-The run prints 'Operator OPLUS is not defined.', 'Operator NAND is not defined.', 'Operator NOR is not defined.' and 'Variable majority is not defined.', each at several sites: the failure expected, and the four names that row 1121 lists.
+The run prints 'Operator OPLUS is not defined.', 'Operator NAND is not defined.', 'Operator NOR is not defined.' and 'Variable majority is not defined.', each at several sites: the failure expected, and the four names that R-1121 lists.
 
 The one library, on the base's library (the run ended at about 18:51:45Z, before the library edit):
 
@@ -102,7 +102,7 @@ The edit changes no checker code, so the checker's time section of `compiler.md`
 
 ## Where the fix belongs, and the precedent
 
-`explorations/coordinator/map/spec-to-implementation.md:322` puts `Boolean` in `Library/FortressLibrary.fsi` for the one library and in `CompilerBuiltin.fsi:453` for the prelude, which P-37 closes to new declarations. The one library writes every boolean operator top-level over two booleans: `XOR`, `OR`, `AND` (two forms each for the last two), `NOT`, `->` (two forms), `<->`, `EQV` and `NEQV`, eleven declarations at `Library/FortressLibrary.fsi:2784-2794`, none a method of `Boolean`, whose declaration `value object Boolean` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:184`) holds no operator. Climb batch 35b's rung E repaired the sibling row 184 in that form (F-403), at two sites (`EQV`, `NEQV`); this rung adds the four of row 1121 in the same form, and no other site of row 1121 exists: before the edit, none of `OPLUS`, `NAND`, `NOR` and `majority` was declared over booleans anywhere in `Library/` or `ProjectFortress/LibraryBuiltin/` outside the prelude (the competing-name grep below). Other entries of the specification's list (`booleans.tex:111-132`) that the one library may lack, as juxtaposition of two booleans, are outside row 1121 and were not checked.
+`explorations/coordinator/map/spec-to-implementation.md:322` puts `Boolean` in `Library/FortressLibrary.fsi` for the one library and in `CompilerBuiltin.fsi:453` for the prelude, which P-37 closes to new declarations. The one library writes every boolean operator top-level over two booleans: `XOR`, `OR`, `AND` (two forms each for the last two), `NOT`, `->` (two forms), `<->`, `EQV` and `NEQV`, eleven declarations at `Library/FortressLibrary.fsi:2784-2794`, none a method of `Boolean`, whose declaration `value object Boolean` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:184`) holds no operator. Climb batch 35b's rung E repaired the sibling R-184 in that form (F-403), at two sites (`EQV`, `NEQV`); this rung adds the four of R-1121 in the same form, and no other site of R-1121 exists: before the edit, none of `OPLUS`, `NAND`, `NOR` and `majority` was declared over booleans anywhere in `Library/` or `ProjectFortress/LibraryBuiltin/` outside the prelude (the competing-name grep below). Other entries of the specification's list (`booleans.tex:111-132`) that the one library may lack, as juxtaposition of two booleans, are outside R-1121 and were not checked.
 
 ## Competing declarations
 
@@ -121,7 +121,7 @@ The four names, their operands and their values: `⊕` the same as `⊻` (`boole
       t AND f: false
       t OPLUS f: true, t NAND t: false, f NOR f: true, majority(t, f, t): true
 
-  `AplCore` declares none of the four names (`grep -n "⍲\|⍱\|⊕\|⊼\|⊽\|NAND\|NOR\b\|OPLUS" explorations/apl/base/*.fs*` prints nothing); its own `∧` and `∨` are over `RR64` arrays (`explorations/apl/base/AplCore.fsi:383-395`). A first form of the program, which applied `AplCore`'s `∧` to two vectors, stopped in `AplCore`'s own `aplVec`, 'Unification error: Closure/Constructor for fill param 1 (v:RR64) got arg FnExpr ...' at `explorations/apl/base/AplCore.fss:52`: row 1117, held already, and not reached by the edit.
+  `AplCore` declares none of the four names (`grep -n "⍲\|⍱\|⊕\|⊼\|⊽\|NAND\|NOR\b\|OPLUS" explorations/apl/base/*.fs*` prints nothing); its own `∧` and `∨` are over `RR64` arrays (`explorations/apl/base/AplCore.fsi:383-395`). A first form of the program, which applied `AplCore`'s `∧` to two vectors, stopped in `AplCore`'s own `aplVec`, 'Unification error: Closure/Constructor for fill param 1 (v:RR64) got arg FnExpr ...' at `explorations/apl/base/AplCore.fss:52`: R-1117, held already, and not reached by the edit.
 
 ## Sentences of the specification made false
 
@@ -148,9 +148,9 @@ No step taken cannot be undone or acts against a decision on record.
 
 ## Defects and their homes
 
-- Row 1121, the four missing: home 1, repaired; `ProjectFortress/tests/BooleanOplusNandNorMajorityWalk.fss` and `one_library_tests/OneLibraryBooleanOplusNandNorMajority.test`. Row 1121 rewritten (reproducer the promoted test, notes as they stand now) for the gather to close.
-- Row 1117, `AplCore`'s `fill` with a function: met in passing, already held; no new record.
-- The NOR sentence (`booleans.tex:293-294`): held in row 1121's notes and item E.skeptic.3; kept in the rewritten row's notes.
+- R-1121, the four missing: home 1, repaired; `ProjectFortress/tests/BooleanOplusNandNorMajorityWalk.fss` and `one_library_tests/OneLibraryBooleanOplusNandNorMajority.test`. R-1121 rewritten (reproducer the promoted test, notes as they stand now) for the gather to close.
+- R-1117, `AplCore`'s `fill` with a function: met in passing, already held; no new record.
+- The NOR sentence (`booleans.tex:293-294`): held in R-1121's notes and item E.skeptic.3; kept in the rewritten row's notes.
 
 No new row.
 

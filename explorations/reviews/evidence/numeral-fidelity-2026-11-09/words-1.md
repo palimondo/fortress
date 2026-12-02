@@ -41,7 +41,7 @@ How they weigh:
 - Option 1 keeps your rule and removes the cost you accepted with it. It agrees with every team source that speaks about literals. Computed strings stay reference objects.
 - Option 2 follows the restart's wording and the team's code more closely, but it undoes a decision you made on the specification's rule.
 - Option 3 costs nothing now and keeps the surprise you named.
-- Strings showing up as `FlatString` in generics (`Cell("s")` is a `Cell[\FlatString\]`) is a separate fix. It comes with the row 364 ask.
+- Strings showing up as `FlatString` in generics (`Cell("s")` is a `Cell[\FlatString\]`) is a separate fix. It comes with the R-364 ask.
 
 The argument is in section 6.1: https://github.com/palimondo/fortress/blob/main/explorations/reviews/literals-2026-11-08.md
 
@@ -125,8 +125,8 @@ Option 1(a) fits that:
 - Where `RR64` is declared, the numeral converts once, to the nearest double. Walk already gets this right, because it rounds from the written text.
 
 Two additions are needed to meet your "maximum precision" fully:
-- The compiled path rounds two or three times today, so a numeral of 16 or 17 digits can land on the neighbouring double (row 862). The same rung should fix it to one rounding.
-- `round` of a numeral near a tie rounds the double, not the rational the numeral stands for (row 360). That case is narrow and can wait.
+- The compiled path rounds two or three times today, so a numeral of 16 or 17 digits can land on the neighbouring double (R-862). The same rung should fix it to one rounding.
+- `round` of a numeral near a tie rounds the double, not the rational the numeral stands for (R-360). That case is narrow and can wait.
 
 Option 1(b) doesn't fit, because it makes every numeral a double when walk evaluates it, and so loses the exact value.
 

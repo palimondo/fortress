@@ -13,18 +13,18 @@ P-103 has the gate run the interpreter's suite on the compiled path: each progra
 ## The counts
 
 - **Prelude:** 188 of the 888 pass (193 of the 919 that the baseline's whole set holds today). All 85 of the old list still pass, and 108 programs are new, 30 of them `XXX` tests. The other 700 stop at: parse 3, disambiguate 303, typecheck 320, codegen 38, link 16, run 20.
-- **One library:** 82 of the 888 pass (84 of the 919). 34 of the old 85 fail here, since the 85 were measured on the prelude: 10 at row 1099 (a reduction over a range), 9 at row 1091 (varargs), 11 at `println` or `print` of a number (row 1098), `atomic0` at row 994, `emptyLoop` at typecheck, `Comparison1` at disambiguate, `Comparison2` at run. 33 programs pass here that the 85 do not hold. The other 806 stop at: parse 3, disambiguate 10, typecheck 417, codegen 50, link 308, run 18.
+- **One library:** 82 of the 888 pass (84 of the 919). 34 of the old 85 fail here, since the 85 were measured on the prelude: 10 at R-1099 (a reduction over a range), 9 at R-1091 (varargs), 11 at `println` or `print` of a number (R-1098), `atomic0` at R-994, `emptyLoop` at typecheck, `Comparison1` at disambiguate, `Comparison2` at run. 33 programs pass here that the 85 do not hold. The other 806 stop at: parse 3, disambiguate 10, typecheck 417, codegen 50, link 308, run 18.
 - **By the program's own verdict:** three of the prelude's passes and six of the one library's have a `.test` file that expects a refusal at load, so by their own verdict they fail: 185 pass under the prelude and 76 under the one library. `analysis.txt` names them ("pass of which refusal key").
 
 ## Where the rest stop
 
-- Prelude, the most common first errors: 'ImmutableArray is undefined.' at `CovariantCollection.fsi:19` (93 programs; row 71); 'Could not check call to function assert' (27; row 314); the checker's crash 'head of empty list' on an array literal (22; row 1129).
-- One library: 'Duplicate method name copy' in `ImmutableArray1` (196; row 1091; 208 with `Vector`'s and `Matrix`'s `-` and `List`'s `=`); 'Duplicate method name narrowToRange' (36; row 1099); 'Any has no getter called asString' (19; 17 of them row 1128).
+- Prelude, the most common first errors: 'ImmutableArray is undefined.' at `CovariantCollection.fsi:19` (93 programs; R-71); 'Could not check call to function assert' (27; R-314); the checker's crash 'head of empty list' on an array literal (22; R-1129).
+- One library: 'Duplicate method name copy' in `ImmutableArray1` (196; R-1091; 208 with `Vector`'s and `Matrix`'s `-` and `List`'s `=`); 'Duplicate method name narrowToRange' (36; R-1099); 'Any has no getter called asString' (19; 17 of them R-1128).
 
 ## Defects found
 
-- Row 1128: the compiled checker types a variable that a `typecase` without a binding narrows at its original type, not at its intersection with the arm's type (`Specification/basic/expressions/typecase.tex`, "Typecase Expressions"). With `v: Any`, the arm `ZZ32 => v.asString` is refused; walk runs it. Reproduced under both libraries: `repro/TypecaseNarrowAsString.fss`, and the same body at `v: ZZ32`, which compiles, `repro/TypecaseNarrowAsStringZZ.fss`.
-- Row 1129: under the prelude, the compiled checker crashes, 'head of empty list', on an array literal whose element fails to check (`scala_src/typechecker/impls/Misc.scala:907` takes `dims.head` of an empty list); under the one library the same 22 programs get a located refusal.
+- R-1128: the compiled checker types a variable that a `typecase` without a binding narrows at its original type, not at its intersection with the arm's type (`Specification/basic/expressions/typecase.tex`, "Typecase Expressions"). With `v: Any`, the arm `ZZ32 => v.asString` is refused; walk runs it. Reproduced under both libraries: `repro/TypecaseNarrowAsString.fss`, and the same body at `v: ZZ32`, which compiles, `repro/TypecaseNarrowAsStringZZ.fss`.
+- R-1129: under the prelude, the compiled checker crashes, 'head of empty list', on an array literal whose element fails to check (`scala_src/typechecker/impls/Misc.scala:907` takes `dims.head` of an empty list); under the one library the same 22 programs get a located refusal.
 
 ## The classifier's verdict
 

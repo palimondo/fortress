@@ -37,9 +37,9 @@ Each claim reads: number, sentence, then subject and kind.
    - C1. `build.xml`'s `fastTrack` and `systemShard` macros pin `FORTRESS_THREADS=4` for `testFast` and `testSystem` (P-125). Subject: the harness and the gate: threads and heaps. Kind: property.
    - C2. Without the pin the suites take the caller's count: half the CPUs if unset, or 1 under `env.sh` (F-203). Subject: the harness and the gate: threads and heaps. Kind: property.
    - C3. `fastTrack` pins `JAVA_FLAGS` to `-Xmx4g -Xss64m` because a compiled test's run step takes its heap and stacks from it. Subject: the harness and the gate: threads and heaps. Kind: property.
-   - C4. With `JAVA_FLAGS` unset, `bin/run` gives 1 MB stacks, and `TimingRungT` overflowed in 8 of 12 runs (row 640). Subject: the harness and the gate: threads and heaps. Kind: defect (row 640).
-2. Overlaps: C1-C2: F-203 [`FORTRESS_THREADS=1`], F-19 [`FORTRESS_THREADS` sizes the pool]; P-125; skill `tests-running.md:33`, `interpreter.md:157` (pilot). C3: F-107 [testFast gives 4 GB with 64 MB stacks]. C4: none found (searched "row 640", "TimingRungT").
-3. Checks: sound (pilot: `build.xml:1257`, `:1508`; row 640 NEGATIVE-BOUNDED). Not run: the 8 of 12 (pilot).
+   - C4. With `JAVA_FLAGS` unset, `bin/run` gives 1 MB stacks, and `TimingRungT` overflowed in 8 of 12 runs (R-640). Subject: the harness and the gate: threads and heaps. Kind: defect (R-640).
+2. Overlaps: C1-C2: F-203 [`FORTRESS_THREADS=1`], F-19 [`FORTRESS_THREADS` sizes the pool]; P-125; skill `tests-running.md:33`, `interpreter.md:157` (pilot). C3: F-107 [testFast gives 4 GB with 64 MB stacks]. C4: none found (searched "R-640", "TimingRungT").
+3. Checks: sound (pilot: `build.xml:1257`, `:1508`; R-640 NEGATIVE-BOUNDED). Not run: the 8 of 12 (pilot).
 4. Shape: one subject (threads and heaps). Title: the pin is in the build file; the body serves it.
 
 ### F-100, "`ant compileAll` deletes the caches folders ... when the implementation changed ..."
@@ -117,36 +117,36 @@ Each claim reads: number, sentence, then subject and kind.
 1. Claims
    - C1. The native-wrapper generator wraps every method, private ones too, of a class that `import java` names. Subject: the code generator: native wrappers. Kind: property.
    - C2. It skips constructors, static initializers and methods with Java `byte`, `short` or array types. Subject: the code generator: native wrappers. Kind: property.
-   - C3. A wrapped method with a type that has no Fortress counterpart makes it refuse the whole import (row 368). Subject: the code generator: native wrappers. Kind: defect (row 368).
+   - C3. A wrapped method with a type that has no Fortress counterpart makes it refuse the whole import (R-368). Subject: the code generator: native wrappers. Kind: defect (R-368).
    - C4. So a helper class that `import java` names needs signatures that map to Fortress, private or not. Subject: the code generator: native wrappers. Kind: property.
    - C5. A class that no `import java` names is not bound, as `systemHelper.setFinalStatic` shows. Subject: the code generator: native wrappers. Kind: detail.
    - C6. Observed when a private helper with a `Class<?>` parameter broke the rebuild. Kind: history.
-2. Overlaps: C1-C4: F-309 [`ForeignJava` reads every public method, api reader; the pilot notes the two scopes can read as a conflict], F-301, F-298 [`import java`]. Searched "row 368", "SignatureParser": only F-106. Skill `compiler.md:129` holds C1, C3, C4, not C2 (pilot).
-3. Checks: sound (pilot: `FortressMethodAdapter.java:260-264`, `SignatureParser.java:52-55`; row 368 NEGATIVE-VERIFIED).
+2. Overlaps: C1-C4: F-309 [`ForeignJava` reads every public method, api reader; the pilot notes the two scopes can read as a conflict], F-301, F-298 [`import java`]. Searched "R-368", "SignatureParser": only F-106. Skill `compiler.md:129` holds C1, C3, C4, not C2 (pilot).
+3. Checks: sound (pilot: `FortressMethodAdapter.java:260-264`, `SignatureParser.java:52-55`; R-368 NEGATIVE-VERIFIED).
 4. Shape: one subject (native wrappers). Title matches.
 
 ### F-107, "Three heaps run the interpreter ..."
 
 1. Claims
    - C1. Three heaps run the interpreter, and a gated test can pass at two and die at the third. Subject: the harness and the gate: threads and heaps. Kind: property.
-   - C2. `bin/fortress` gives walk 256 MB unless `JAVA_FLAGS` is set (row 67: a 2M-element array exhausts it). Subject: the harness and the gate: threads and heaps. Kind: defect (row 67).
+   - C2. `bin/fortress` gives walk 256 MB unless `JAVA_FLAGS` is set (R-67: a 2M-element array exhausts it). Subject: the harness and the gate: threads and heaps. Kind: defect (R-67).
    - C3. The harness runs walk tests in its JUnit JVM at 768 MB. Subject: the harness and the gate: threads and heaps. Kind: property.
    - C4. `env.sh` and the setup lines set 4 GB with 64 MB stacks. Subject: the harness and the gate: threads and heaps. Kind: property.
    - C5. Measure a claim about a walk failure near a memory limit at 256 MB. Subject: the harness and the gate: threads and heaps. Kind: property.
    - C6. A compiled run gets 1536 MB from `bin/run` unless `JAVA_FLAGS` is set, and `testFast` gives its run step 4 GB (F-99). Subject: the harness and the gate: threads and heaps. Kind: property.
    - C7. `IntSemanticsRungI.fss`, before its repair, passed at 4 GB and 768 MB and died at 256 MB. Kind: history.
-2. Overlaps: C1-C5: F-99 [`JAVA_FLAGS`, 4 GB], F-203 [`env.sh` sets `JAVA_FLAGS`]; F-140, F-146, F-222 [row 67]. Skill `interpreter.md:156` nearly whole; `tests-running.md:33` (pilot). C6: F-99; not in the skill (pilot).
-3. Checks: sound (pilot: `bin/fortress:28-29`, `build.xml:141`, `env.sh:8`, `bin/run:33-34`; row 67 agrees).
+2. Overlaps: C1-C5: F-99 [`JAVA_FLAGS`, 4 GB], F-203 [`env.sh` sets `JAVA_FLAGS`]; F-140, F-146, F-222 [R-67]. Skill `interpreter.md:156` nearly whole; `tests-running.md:33` (pilot). C6: F-99; not in the skill (pilot).
+3. Checks: sound (pilot: `bin/fortress:28-29`, `build.xml:141`, `env.sh:8`, `bin/run:33-34`; R-67 agrees).
 4. Shape: one subject (threads and heaps). Title matches.
 
 ### F-108, "The interpreter's overload-ambiguity message names its two declarations in an order that is not a property of the program."
 
 1. Claims
-   - C1. Walk's overload-ambiguity message names its two declarations in an order that varies from run to run as `bin/fortress` and the suites run walk. Subject: walk: ambiguity message order. Kind: defect (row 430).
+   - C1. Walk's overload-ambiguity message names its two declarations in an order that varies from run to run as `bin/fortress` and the suites run walk. Subject: walk: ambiguity message order. Kind: defect (R-430).
    - C2. With three JVM flags set together the order is fixed for a given library, and a library edit can flip it. Subject: walk: ambiguity message order. Kind: property.
    - C3. Which of the three fixes the order is not known. Subject: walk: ambiguity message order. Kind: property.
    - C4. The harness reads only that the `XXX` test fails, and no gate stage compares the message (P-103). Subject: the harness and the gate: XXX tests. Kind: property.
-2. Overlaps: C1: F-232 [row 430, walk's `_WrappedFValue` identity hash]. Searched "ambiguity": only F-108. Skill `interpreter.md:109` (pilot).
+2. Overlaps: C1: F-232 [R-430, walk's `_WrappedFValue` identity hash]. Searched "ambiguity": only F-108. Skill `interpreter.md:109` (pilot).
 3. Checks: sound; consistency fails with the skill, whose `interpreter.md:109` names one core as the cause (pilot; stale's skill list: the skill is wrong).
 4. Shape: one subject (ambiguity message order). Title matches.
 
@@ -205,9 +205,9 @@ Each claim reads: number, sentence, then subject and kind.
    - C1. `ant testSpecData` runs 130 of the specification's 133 extracted examples under walk, as a gate step, and all pass. Subject: the harness and the gate: specification examples. Kind: property.
    - C2. `SpecDataJUTest` runs `basic`, `preliminaries` and `advanced`, not `library/`'s three, and `testFast` excludes it. Subject: the harness and the gate: specification examples. Kind: property.
    - C3. It builds P-124. Kind: pointer.
-   - C4. Five examples write no static argument on a generic big operator with an F-bound and pass only because walk leaves it open (F-143; row 424 fixed). Subject: walk: open F-bounded parameters. Kind: property.
+   - C4. Five examples write no static argument on a generic big operator with an F-bound and pass only because walk leaves it open (F-143; R-424 fixed). Subject: walk: open F-bounded parameters. Kind: property.
    - C5. The count and time are in the last gate's `summary.txt`. Kind: pointer.
-2. Overlaps: C1-C2: F-170 [`ant testSpecData`, a gate step, runs both ZZ64 range examples]; P-124; skill `tests-running.md:24` (pilot). C4: F-143 [F-bound left open], F-228 [join of run-time types, F-bounded stays open]. Searched "row 424": only F-114.
+2. Overlaps: C1-C2: F-170 [`ant testSpecData`, a gate step, runs both ZZ64 range examples]; P-124; skill `tests-running.md:24` (pilot). C4: F-143 [F-bound left open], F-228 [join of run-time types, F-bounded stays open]. Searched "R-424": only F-114.
 3. Checks: C1-C2 false today: 135 examples, five in `library/`, since `73213e4be4`; the 130 run still holds (stale; pilot). C4 unsettled: not checked again, may pass by F-228's join now (stale; followups "Open"). P-124 says every example must pass while `library/`'s five run in no suite (followups "Open").
 4. Shape: one subject (specification examples) with C4 beside it. Title: 130 of 133 pass; false today in the 133.
 
@@ -242,11 +242,11 @@ Each claim reads: number, sentence, then subject and kind.
    - C1. The 52 programs of `DemoTests` each exit 0 under walk and print no "fail", within 600 s on an empty input. Subject: walk: team demos. Kind: property.
    - C2. `wordcount2` runs from the tree's root and `tennisRanking` gets three files. Kind: detail.
    - C3. The demos run in no suite, so a batch that changes walk or its library runs them again (P-79). Subject: the harness and the gate: outside the gate. Kind: pointer.
-   - C4. `Generator2Demo`'s random arrays can overflow in `PROD`, and one such stop is not a regression (row 986). Subject: walk: team demos. Kind: defect (row 986).
-   - C5. The compiled checker still refuses `trips.fss` (row 817). Subject: the checker: team demos. Kind: defect (row 817).
+   - C4. `Generator2Demo`'s random arrays can overflow in `PROD`, and one such stop is not a regression (R-986). Subject: walk: team demos. Kind: defect (R-986).
+   - C5. The compiled checker still refuses `trips.fss` (R-817). Subject: the checker: team demos. Kind: defect (R-817).
    - C6. No gated test; the driver's output on `4445d848b` is 'demos: 52 run, 52 reached their end'. Kind: detail.
-2. Overlaps: none in FACTS (searched "DemoTests", "row 986", "row 817"); P-79; skill `tests-running.md:58-63` (pilot).
-3. Checks: sound (pilot: rows 986 and 817 NEGATIVE-BOUNDED agree; batch 36's gather printed the same line).
+2. Overlaps: none in FACTS (searched "DemoTests", "R-986", "R-817"); P-79; skill `tests-running.md:58-63` (pilot).
+3. Checks: sound (pilot: R-986 and R-817 NEGATIVE-BOUNDED agree; batch 36's gather printed the same line).
 4. Shape: one subject (team demos) with a compiled defect beside it. Title matches.
 
 ### F-295, "The distance stage counts each api's own errors and crashes ..."
@@ -265,12 +265,12 @@ Each claim reads: number, sentence, then subject and kind.
 
 1. Claims
    - C1. Two compiles of one source by different builds of the compiler need not give the same bytes, so a jar comparison cannot show a change left the code as it was. Subject: the code generator: order of emitted code. Kind: property.
-   - C2. The code generator orders a class's methods and a dispatcher's tests by the JVM's identity hashes (row 996). Subject: the code generator: order of emitted code. Kind: defect (row 996).
+   - C2. The code generator orders a class's methods and a dispatcher's tests by the JVM's identity hashes (R-996). Subject: the code generator: order of emitted code. Kind: defect (R-996).
    - C3. Two cold compiles of the prelude by one build give equal classes, 590 of 590, as the default identity hash repeats. Subject: the code generator: order of emitted code. Kind: property.
    - C4. Under another hash mode 18 of `CompilerBuiltin`'s 312 classes differ. Kind: detail.
    - C5. So the tests, not the bytes, show that a compiler change left the prelude undisturbed, and an order-dependent result can come and go between builds. Subject: the code generator: order of emitted code. Kind: property.
    - C6. Measured once on `832f7d0d91`'s code. Kind: detail.
-2. Overlaps: C2: F-232 [identity hashes of the syntax tree and `DeclaredFunction`s], F-408 [the checker takes declarations in the order of their places]. Searched "row 996": only F-354.
+2. Overlaps: C2: F-232 [identity hashes of the syntax tree and `DeclaredFunction`s], F-408 [the checker takes declarations in the order of their places]. Searched "R-996": only F-354.
 3. Checks: C3 beyond its support: the source shows it for the base build's code, and shows this tree's `CompilerBuiltin` compiled twice with 16 of 312 differing (stale; pilot).
 4. Shape: one subject. Title matches; C3 is stated wider than its evidence.
 
@@ -335,7 +335,7 @@ Each claim reads: number, sentence, then subject and kind.
 - The stages: F-111, F-295, F-53, F-54, F-66, F-289.
 - Specification examples and open parameters: F-114, F-170, F-143, F-228.
 - Native wrappers: F-106, F-309, F-301, F-298.
-- Identity hashes and order: F-354, F-232, F-408, F-108 (row 430 in F-232 and F-108's row).
+- Identity hashes and order: F-354, F-232, F-408, F-108 (R-430 in F-232 and F-108's row).
 - Nearly every entry of this chunk is repeated by a skill part (pilot: 19 of 24); those are listed per entry above and are not FACTS overlaps.
 
 ## Entries that the search could not settle

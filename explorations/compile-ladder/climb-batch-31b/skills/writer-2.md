@@ -5,19 +5,19 @@ I fixed 15 of the cold reader's 19 flags and left 4, and committed the fixes as 
 **`revival-changes.md`**
 - **The opening:** a worker who met a ledger case that the rules do not decide found three different instructions. The text now says: where the rules do not decide, a plain test asserts today's behaviour beside the row (`tests-writing.md`, "How a defect is recorded").
 - **"Dispatch and overloading":** "for a number type below `Number`" could be read as one of the library's number types. It now says "where the trait itself extends `Number`".
-- **"Traits and objects":** a worker who met the refusal of row 1037 had nowhere to look. The sentence now points to `compiler.md`, "The checker's gaps", which gives the form.
+- **"Traits and objects":** a worker who met the refusal of R-1037 had nowhere to look. The sentence now points to `compiler.md`, "The checker's gaps", which gives the form.
 - **"Numbers", first change:** "Seven are value objects" read as true on both paths, but the compiler's prelude still declares the seven as traits. It now opens "In the interpreter's library". "No type of a program extends a number type" read as either a fact or a rule. It is now an instruction: "Do not extend a number type in a program."
-- **"Numbers", second change:** the sentences on the team's removed type names named no path. They now say "On both paths". The message comes from the type disambiguator (`TypeDisambiguator.java:376`), which both paths run, and row 959 covers both paths.
+- **"Numbers", second change:** the sentences on the team's removed type names named no path. They now say "On both paths". The message comes from the type disambiguator (`TypeDisambiguator.java:376`), which both paths run, and R-959 covers both paths.
 - **"Numbers", third change:** "write `ZZ32`, `ZZ64`, … in that order" could be read as the order in which to write `typecase` arms. It now pairs each name: `ZZ32` for `Int`, `ZZ64` for `Long`, `RR64` for `Float`, `ZZ` for `BigNum` and `NN64` for `UnsignedLong`.
 
 **`compiler.md`, "Traps of the compiled path"**
 - **The tuple parameter:** "Read a `VerifyError` … with this in mind" named no step, and "still" was repair history. It now says that the method's descriptor in a `VerifyError` lists each element of a tuple parameter as a parameter of its own (F-378).
 - **An object whose one value parameter is a pair:** "a second value parameter" could mean splitting the pair. It now gives the row's working form, `object Holder(n: ZZ32, var pr: (ZZ32, ZZ32))`.
 - **A generic operator applied to a pair:** the passage had no example and no action. It now gives the row's example, `pr!!` for `opr (x: T)!![\T\] : T = x`, and says to write no such call in a compiled program.
-- **A block that ends in a numeral:** it was unclear what is bound without a type and which use fails. It now says that the variable without a declared type is bound to the block. The failing conversion is shown as `y: ZZ32 = x`, from row 1060.
+- **A block that ends in a numeral:** it was unclear what is bound without a type and which use fails. It now says that the variable without a declared type is bound to the block. The failing conversion is shown as `y: ZZ32 = x`, from R-1060.
 
 **`interpreter.md`**
-- **"What walk checks", row 697:** "every parameter … is an object type" did not say in which list. It now says "in one of them", as the row and `OverloadedFunction.java:511` have it.
+- **"What walk checks", R-697:** "every parameter … is an object type" did not say in which list. It now says "in one of them", as the row and `OverloadedFunction.java:511` have it.
 - **"Natives":**
   - The refusal in a method of a type that walk cannot carry now says "a type whose `self` walk does not carry".
   - "the lists" pointed to a list that no longer exists. It is now "the list above".

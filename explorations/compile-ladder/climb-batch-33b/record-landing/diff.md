@@ -4,12 +4,12 @@
 
 ## FACTS
 
-- C33, F-34, made false: on `ba3c7c876d`'s code 1 refused, `__bigOperator2` (row 1076), 753 emitted; the earlier counts and the caveats kept. Ground: `measure-ba3c7c876d.txt:1` (`3fbce96856`); the review, section 3.
-- C34, F-352, made false: rows 315 fixed and 624 under the selection (F-390); row 995 now the carried types other than the seven, row 866 fixed, the one library's seven not yet over the payload classes; row 942 fixed, its search kept and untested (F-391). Ground: rows.md; the batch file; the review, Part 1.
-- C35, F-136, made false: row 496's form still dies at a program's object; at `ZZ32` it runs, one name by the payload class (F-388; `GenericBesidePlainZZ32`). Ground: the review, Part 1, miss 1324; row 496.
+- C33, F-34, made false: on `ba3c7c876d`'s code 1 refused, `__bigOperator2` (R-1076), 753 emitted; the earlier counts and the caveats kept. Ground: `measure-ba3c7c876d.txt:1` (`3fbce96856`); the review, section 3.
+- C34, F-352, made false: R-315 fixed and 624 under the selection (F-390); R-995 now the carried types other than the seven, R-866 fixed, the one library's seven not yet over the payload classes; R-942 fixed, its search kept and untested (F-391). Ground: rows.md; the batch file; the review, Part 1.
+- C35, F-136, made false: R-496's form still dies at a program's object; at `ZZ32` it runs, one name by the payload class (F-388; `GenericBesidePlainZZ32`). Ground: the review, Part 1, miss 1324; R-496.
 - C36, F-353, stale: the scratch tree's sentence in the past; `main`'s seven need no second set, payload classes over `FValue` under the object classes written for the prelude, not yet for the one library. Ground: the batch file; the review, Part 1; `FZZ32.java:22`; `LibraryNames.java:25-31`.
 - C37, F-181, made false: "the four forms" becomes "the forms". Ground: F-320.
-- C21, C25, C39, F-390, the pass and stale: under the selection the library's varargs declarations compile; by reading a run there would fail at the array, `FZZ32.make` raising `LibraryNames`' `Error`, and no run shows it (row 1062). Ground: the review, section 2, G.worker.1; `CodeGen.java:7900-7905`; `LibraryNames.java:30-45`.
+- C21, C25, C39, F-390, the pass and stale: under the selection the library's varargs declarations compile; by reading a run there would fail at the array, `FZZ32.make` raising `LibraryNames`' `Error`, and no run shows it (R-1062). Ground: the review, section 2, G.worker.1; `CodeGen.java:7900-7905`; `LibraryNames.java:30-45`.
 - C11, C28, C38, F-315, the pass and stale: `stringifyChars` is emitted in F-34's measure on the landed code, not on the rung's scratch copy. Ground: `measure-ba3c7c876d.txt`.
 - C20, C24, F-389, the pass: the title one sentence; the forms that share a span as found, not as all. Ground: `rung-closure-name-once/REPORT.md` section 4 and `SKEPTIC.md` section 3.
 - C3, C31, F-86; C4, C27, F-128; C8, C29, F-301; C9, F-302; C12, C30, F-320; C15, F-338, the pass: the batch's drafts brought to form, each shorter. Ground: entries.md.
@@ -17,14 +17,14 @@
 ## POSITIONS
 
 - C40, P-33, made false: "one build serving both by a second set of the run time's value classes (F-353)," becomes "one build serving both (F-381),"; decision unchanged. Ground: F-381's one set of run-time classes; F-388 (rung N, `75f9f2fbf`); the review, Part 1; his rule of 2026-10-31.
-- C41, P-178, made false: "the compiler prelude's open trait lets a program's object extend `ZZ32` ... (row 866, such a program compiles and dies when it runs)" becomes "... let ... (row 866, such a program compiled and died when it ran)"; decision unchanged. Ground: row 866 fixed, `75f9f2fbf`; F-388.
+- C41, P-178, made false: "the compiler prelude's open trait lets a program's object extend `ZZ32` ... (R-866, such a program compiles and dies when it runs)" becomes "... let ... (R-866, such a program compiled and died when it ran)"; decision unchanged. Ground: R-866 fixed, `75f9f2fbf`; F-388.
 
 ## The ledger
 
-- C44, row 1089, new, section 12, `NEGATIVE-VERIFIED`, implementation gap (prelude): a string comparison at an assumption of the prelude's `String` answers `false`, from its placeholder bodies (`CompilerBuiltin.fss:393-398`); reproducer none until C111's test; until the switch-over (P-38). Ground: the review, Part 1, finding 1; `rung-api-method-index/SKEPTIC.md:26`.
-- C45, row 546, made false: the functional-method family runs (row 566). Ground: `75f9f2fbf`; `ComprisesMeetGenericTrait.test`.
-- C46, row 604, stale: "Codegen: row 624." becomes "Codegen: F-390.". Ground: row 624 fixed, `e9bc2ed3e`.
-- C47, row 1017, stale: "(compiled: row 624)" becomes "(compiled: F-390; under the selection it does not run, row 1062)". Ground: F-390; row 1062.
+- C44, R-1089, new, section 12, `NEGATIVE-VERIFIED`, implementation gap (prelude): a string comparison at an assumption of the prelude's `String` answers `false`, from its placeholder bodies (`CompilerBuiltin.fss:393-398`); reproducer none until C111's test; until the switch-over (P-38). Ground: the review, Part 1, finding 1; `rung-api-method-index/SKEPTIC.md:26`.
+- C45, R-546, made false: the functional-method family runs (R-566). Ground: `75f9f2fbf`; `ComprisesMeetGenericTrait.test`.
+- C46, R-604, stale: "Codegen: R-624." becomes "Codegen: F-390.". Ground: R-624 fixed, `e9bc2ed3e`.
+- C47, R-1017, stale: "(compiled: R-624)" becomes "(compiled: F-390; under the selection it does not run, R-1062)". Ground: F-390; R-1062.
 
 ## PLAN
 
@@ -37,14 +37,14 @@
 
 ## The review queue
 
-- C82, item 598, new, consequential: refuse as unreachable a `typecase` clause that the selector's type excludes (row 1081)?; default as landed, the refusal kept; needed by no planned work, set by the landing workflow.
-- C83, item 599, new, consequential: what a number type's name denotes as a value (row 1082); default (c), the code generator's wall as landed, its status the judge's; needed by no planned work, set by the landing workflow.
+- C82, item 598, new, consequential: refuse as unreachable a `typecase` clause that the selector's type excludes (R-1081)?; default as landed, the refusal kept; needed by no planned work, set by the landing workflow.
+- C83, item 599, new, consequential: what a number type's name denotes as a value (R-1082); default (c), the code generator's wall as landed, its status the judge's; needed by no planned work, set by the landing workflow.
 - C84, item 600, new, routine, told: rung N's reserved points with fork N6; default as landed; needed by no planned work, set by the landing workflow.
 - C85, item 601, new, routine, told: the varargs indices and the numeral sites with fork N4; default in fork N4's rung, item 1; needed by that rung, set by the landing workflow.
-- C86, item 602, new, routine, told: a spread argument dropped, fork G3 (row 1085); default as landed until item 5; needed by the batch after's planning, set by the landing workflow.
-- C87, item 603, new, routine, told: rung R's reserved points, rows 1088 and 1089; default as landed; needed by no planned work, set by the landing workflow.
+- C86, item 602, new, routine, told: a spread argument dropped, fork G3 (R-1085); default as landed until item 5; needed by the batch after's planning, set by the landing workflow.
+- C87, item 603, new, routine, told: rung R's reserved points, R-1088 and R-1089; default as landed; needed by no planned work, set by the landing workflow.
 - C88, item 604, new, routine: run 2's forks that no other item holds; default as landed; needed by no planned work, set by the landing workflow.
-- C91, item 423, stays open in (c): rows 940 and 942 fixed once in `gatherMethods` by rung R (`90ee716db`); default as landed; needed by no planned work, set by the landing workflow.
+- C91, item 423, stays open in (c): R-940 and R-942 fixed once in `gatherMethods` by rung R (`90ee716db`); default as landed; needed by no planned work, set by the landing workflow.
 - C90, C92 to C97: the head (258 open), two groups' leads, and items 6, 323, 513, 514, 521 and 561 brought in line.
 - Moved to (a): none.
 
@@ -61,14 +61,14 @@
 
 - P-33 and P-178 changed under his rule of 2026-10-31, their old and new words above (C114). The entries writer's question: should P-33 name how one build serves both libraries, as the review proposed ("the seven number types by the run time's payload classes ... and each other carried type by its own rung (review-queue item 521)"), or only that it does, as it reads now?
 - His word: items 598 and 599, consequential, the kinds the review's; 600 to 604 routine, the review's. No kind set by the workflow.
-- "Needed by" set by the workflow: 598, 599, 600, 603 and 604, no planned work; 601, fork N4's rung; 602, the batch after's planning, item 5; 423, no planned work, where it read "before the code-generator rung that takes row 940".
+- "Needed by" set by the workflow: 598, 599, 600, 603 and 604, no planned work; 601, fork N4's rung; 602, the batch after's planning, item 5; 423, no planned work, where it read "before the code-generator rung that takes R-940".
 - Defaults the record does not hold: 601's and 602's other ways, the review's consequences; 603's "None asked"; 599's (c), a status the judge took; 423's "as landed", where it read "no default on record".
 - Moved to "Answered by a decision of his": none.
 
 ## For the coordinator
 
 - C102 to C110: the skill writer's sentences in `fortress-repo` (the review, Part 3).
-- C111: a code worker for R.reserved.2's compiled `XXX` test, row 1089's reproducer once it lands.
+- C111: a code worker for R.reserved.2's compiled `XXX` test, R-1089's reproducer once it lands.
 - C112: the orientation call below. C113: the orientation key's case 36 (`key.md:488-546`), made false by rung N.
 - C114: P-33's and P-178's old and new words to him.
 - C115: the boot note: run 2 landed, its review `8c13a52ec6`, the measure `3fbce96856`; this run, the orientation update, the skill step, C111's worker; the batch after waits for its plan, item 597.
@@ -83,8 +83,8 @@
 - words-subset.py: no cut-only.txt.
 - words-subset.py, P-33 and P-178: exit 1, information: C40's and C41's words.
 - record.py apply final.apply: pass, 16 entries.
-- ledger-clarity/apply.py final.rewrite: pass, rows 546, 604 and 1017.
-- ledger.py add: pass, row 1089 in section 12.
+- ledger-clarity/apply.py final.rewrite: pass, R-546, R-604 and R-1017.
+- ledger.py add: pass, R-1089 in section 12.
 - record.py check --base: pass, 0 failures; P-169's history reported, from before the base.
 - ledger.py check: pass.
 - ledger.py landing-check c79985147: pass, no finding.

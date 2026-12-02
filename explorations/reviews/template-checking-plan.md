@@ -25,7 +25,7 @@ What later phases were expected to do with it.
 Nothing special: the later phases see a macro-free AST.
 The template bodies stored in the api are a different matter, and the paper is explicit that checking them was never done: "Type checking macros is an interesting future direction … The goal of type checking macros would be to provide the static guarantee that if a macro definition is well typed then there is no type error at the use sites of the macro" (§9, p10).
 That is the missing piece: a template body is quoted syntax with placeholders, and no phase in the design is responsible for checking it as code.
-The paper also wants definition-site name resolution, "Syntactic abstractions can refer to types, variables, and functions declared in the API, and the references they produce in client components are resolved based on the components the client is linked to" (§8.2, p10); the implementation resolves template free names at the use site instead (ledger row 270). That is a separate, larger gap and this plan leaves it where it is.
+The paper also wants definition-site name resolution, "Syntactic abstractions can refer to types, variables, and functions declared in the API, and the references they produce in client components are resolved based on the components the client is linked to" (§8.2, p10); the implementation resolves template free names at the use site instead (ledger R-270). That is a separate, larger gap and this plan leaves it where it is.
 
 The code agrees with the paper on the placement.
 The bytecode compiler and the walk interpreter share one phase list with GRAMMAR in it (`compiler/phases/PhaseOrder.java:125-147`), but GRAMMAR is "Grammar Rewriting", the rewriting of grammar *definitions* in apis (`PhaseOrder.java:35-40`), and `GrammarPhase.execute` touches only apis and passes `previous.components()` through untouched (`compiler/phases/GrammarPhase.java:39-48`).
@@ -61,7 +61,7 @@ Confirmed for the template bodies in the api, which is where the errors actually
 All three failures are raised while checking the **api**, not the using program.
 Two of the three are in the recorded stacks and error spans: the `ClassCastException` stack is `assertAfterTypeChecking` ← `StaticChecker.checkCompilationUnit:264` ← `checkApis:126` ← `TypeCheckPhase.execute:43` (`16-shim2-rules-split.out`), and `checkApis` is the api loop (`compiler/StaticChecker.java:119-137`); `Unbound type: ZZ32` is reported at `G_lamp.fsi:1:10-12` and `:1:17-19`, the api file, and it is reported identically for `fortress compile G_lamp.fss` (the api's stub) and for `fortress compile u_lamp.fss` (the using program), because compiling the using program first re-analyzes the api graph (`refreshGraph`, `GraphRepository.java:492`) and dies there before the component is looked at (`TypeCheckPhase.java:43-47`: apis first, `MultipleStaticError` on failure).
 The template bodies are the only code in the api that DISAMBIGUATE never saw, exactly as the hypothesis says, but for the reason that they were strings at that phase, not because of the order of GRAMMAR relative to DISAMBIGUATE.
-Moving GRAMMAR before DISAMBIGUATE would make the disambiguator walk into the templates and either error on the gaps or resolve template free names at the definition site, which flips row 270; a re-run after GRAMMAR would do the second.
+Moving GRAMMAR before DISAMBIGUATE would make the disambiguator walk into the templates and either error on the gaps or resolve template free names at the definition site, which flips R-270; a re-run after GRAMMAR would do the second.
 Neither is what the design asks for; the design asks that the checker not read templates as code.
 
 The three failures, exactly.
@@ -88,7 +88,7 @@ Had the assertion survived, `StaticChecker.java:264-266` would have reported "Re
 
 Why the interpreter never noticed.
 The interpreter runs the same phase list on the api (`PhaseOrder.java:125-135`, TYPECHECK included) but `checkCompilationUnit` returns the AST untouched when type checking is off (`StaticChecker.java:166, 295-297`), the interpreter's environment builder ignores `GrammarDecl` (`BuildEnvironments.java:1030-1032`), and names in the expanded component are resolved at run time by environment lookup (`interpreter/evaluator/Evaluator.java:1446-1460`, `forVarRef` → `getValueNull`).
-Both mechanisms of rows 270 and 285 therefore print their numbers on the interpreter (`02b-interpreter-usefn.out`).
+Both mechanisms of R-270 and R-285 therefore print their numbers on the interpreter (`02b-interpreter-usefn.out`).
 
 Where the evidence is thin.
 No component with a template-written function name or typed lambda has ever reached the component checker on the compile path, because the api check dies first; that the expansion then checks cleanly is inferred from the mechanism (expansion before phases) and from `a02p_twice`, not observed.
@@ -127,7 +127,7 @@ What is deliberately not touched.
 `PhaseOrder.java`: both orders stay as they are; GRAMMAR's position is irrelevant to components.
 `compiler/Disambiguator.java`, `ExprDisambiguator.scala`, `TypeDisambiguator.java`: nothing to add; the disambiguator is already the pass that makes an expansion indistinguishable from written code, because it runs on the component after expansion. (It is also tolerant of a second run, `ExprDisambiguator.scala:464-486` re-disambiguates an `FnRef`, but no second run is needed.)
 `scala_src/typechecker/` otherwise: no `TemplateGap`/`_SyntaxTransformation` cases are needed, because `checkFullyTransformed` guarantees none reach a component (`Transform.java:791-803`), and the api's templates are skipped, not checked.
-Row 270's use-site resolution: unchanged. Definition-site resolution (the paper's §8.2 and §9) is a different project; see (g).
+R-270's use-site resolution: unchanged. Definition-site resolution (the paper's §8.2 and §9) is a different project; see (g).
 
 The later api phases need nothing.
 `PreTypeCheckDesugarer.desugarApis` and `Desugarer.desugarApis` (`compiler/phases/PreTypeCheckDesugarPhase.java:37`, `DesugarPhase.java:37`, `compiler/Desugarer.java:67`) are shared by both worlds and already ran over the lambda-bearing and function-naming templates on the interpreter path (`02b-interpreter-usefn.out`); `OverloadRewritingPhase` and `IntegerLiteralFoldingPhase` pass apis through (`:39`, `:37`); `CodeGenerationPhase` generates only for foreign apis (`:78-94`).
@@ -141,17 +141,17 @@ The real edit is one rung on the modernization ladder's terms: the same four fil
 No AST change, so no astgen regeneration and no generated-source churn.
 
 Rows.
-Row 270 (a template naming a function declared in the using component) becomes true on the compile path: the api no longer crashes, and the component's expansion disambiguates `mydoublec` to an `FnRef` like written code.
-Row 285 (a typed lambda written whole inside one template, applied and passed as a function value) becomes true on the compile path: `ZZ32` in the template is no longer checked in the api, and in the expansion it is disambiguated to a `TraitType`.
-Both are stated as expectations from the mechanism; the probe's `u_dblp`, `u_lamp`, `u_app` (and the `q` variants) are the runs that will say so, still behind row 288's prelude shims.
-Row 282 (the APL sub-language) does not follow from this alone: `AplMgSyntax` needs `FortressSyntax`/`FortressAst` in the compiler's world (row 288) and its vocabulary is `nat`-typed, which the Scala checker does not implement (`explorations/coordinator/FACTS.md:29`).
+R-270 (a template naming a function declared in the using component) becomes true on the compile path: the api no longer crashes, and the component's expansion disambiguates `mydoublec` to an `FnRef` like written code.
+R-285 (a typed lambda written whole inside one template, applied and passed as a function value) becomes true on the compile path: `ZZ32` in the template is no longer checked in the api, and in the expansion it is disambiguated to a `TraitType`.
+Both are stated as expectations from the mechanism; the probe's `u_dblp`, `u_lamp`, `u_app` (and the `q` variants) are the runs that will say so, still behind R-288's prelude shims.
+R-282 (the APL sub-language) does not follow from this alone: `AplMgSyntax` needs `FortressSyntax`/`FortressAst` in the compiler's world (R-288) and its vocabulary is `nat`-typed, which the Scala checker does not implement (`explorations/coordinator/FACTS.md:29`).
 This plan removes the template obstacle only; the prelude and the `nat` obstacles stand in front of 282 independently.
 
 ## (e) The gate
 
 - `ant testFast` zero failures and `ant testSystem` 382 pass, 0 fail, 0 skip, on a clean build (`explorations/protocol.md` §6).
 - The shipped syntax-abstraction tests on the interpreter path as today: `SyntaxAbstractionJUTestAll` (`syntax_abstractions/SyntaxAbstractionJUTestAll.java:33-58`) runs every `*Use.fss` under `interpreterPhaseOrder`, `SXX*` expected to fail.
-- The same tests through `fortress compile`. No shipped syntax-abstraction test has ever gone through the compile path or even through the checker: the fast suite's only entry is `ForUse.fss` with "type checking disabled" (`ProjectFortress/TEST-RESULTS/fast-misc/TEST-com.sun.fortress.syntax_abstractions.SyntaxAbstractionJUTest.txt:1-4`; `SyntaxAbstractionJUTest.java`, the list "trimmed to keep testing time quick"; `StaticTestSuite.java:334-335` forces `interpreterPhaseOrder`), and the `transformer/` directory does not parse at all (ledger row 268). Until a compiler-world `FortressSyntax` exists (row 288) this leg runs only behind the probe's prelude shims, and several of those tests use library names the shims do not supply; the gate for this rung is therefore the probe's own matrix, and the shipped tests join it when row 288 is closed.
+- The same tests through `fortress compile`. No shipped syntax-abstraction test has ever gone through the compile path or even through the checker: the fast suite's only entry is `ForUse.fss` with "type checking disabled" (`ProjectFortress/TEST-RESULTS/fast-misc/TEST-com.sun.fortress.syntax_abstractions.SyntaxAbstractionJUTest.txt:1-4`; `SyntaxAbstractionJUTest.java`, the list "trimmed to keep testing time quick"; `StaticTestSuite.java:334-335` forces `interpreterPhaseOrder`), and the `transformer/` directory does not parse at all (ledger R-268). Until a compiler-world `FortressSyntax` exists (R-288) this leg runs only behind the probe's prelude shims, and several of those tests use library names the shims do not supply; the gate for this rung is therefore the probe's own matrix, and the shipped tests join it when R-288 is closed.
 - The grammar-compile probe re-run behind its shims: `m01`–`m07` all `rc=0` printing `42`; `G_dblp`, `G_lamp`, `G_app` and the `q` variants compile with `rc=0`; `u_*` compile, and `fortress run u_*` prints what `fortress u_*.fss` prints on the interpreter for the same file; the assertion at `StaticChecker.java:264` reports nothing.
 - `explorations/apl/probes-4b/` (`y01`–`y03`) through `fortress compile`: blocked today by `nat`-typed `FlatArrays` and the prelude, so their re-cut in `ZZ32` (the probe's `G_*`/`u_*`) stands in for them until then.
 - The focused base `explorations/apl/mg/` compiled and `MicroGptAplCheck` 40 of 40 through the compiled path once the prelude and the `nat` checking exist; the goldens are `apl/mg/checks/` (40 of 40 at pool sizes 1 and 4) and the losses in `apl/mg/REPORT.md`.
@@ -171,7 +171,7 @@ The real edit afterwards, file by file, flagged at commit time as edits under th
 - `ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala`, the `NodeTransformer` case and the `node` return in `outFinder`.
 - `ProjectFortress/src/com/sun/fortress/nodes_util/ExprFactory.java`, the two `makeInParentheses` cases.
 - `ProjectFortress/src/com/sun/fortress/syntax_abstractions/phases/Transform.java`, the flag carried over in `forTemplateGapOnly` and `defaultTransformationNodeCase`.
-- `explorations/fortress-gap-ledger.md`: rows 290 and 291 get their new status; row 288 stays.
+- `explorations/fortress-gap-ledger.md`: R-290 and R-291 get their new status; R-288 stays.
 - `explorations/repo-internals.md`, "The pipeline, phase by phase": one line saying that expansion is a parse-time step (`syntaxExpand`) and that GRAMMAR rewrites apis only.
 No test file needs adding for the gate; `SyntaxAbstractionJUTest`'s trimmed list could be widened later, separately.
 
@@ -185,7 +185,7 @@ Racket's `syntax-parse` checks the pattern side of a macro at definition time; F
 Scala 3 inline and quoted macros.
 An `inline def` or a quoted macro body is type-checked at its definition site, with gaps typed as `Expr[T]`, and expansion happens after the typer on typed trees, the result being re-typed.
 That is the paper's §9 "future direction", definition-site checking, and it needs types on gaps; Fortress gaps carry only a nonterminal kind (`Expr`, `Id`).
-It settles what this plan does not attempt: no checking of templates, because there is nothing to check them against, and pursuing it would also move name resolution to the definition site, which flips row 270 and changes every APL grammar in `explorations/apl/`.
+It settles what this plan does not attempt: no checking of templates, because there is nothing to check them against, and pursuing it would also move name resolution to the definition site, which flips R-270 and changes every APL grammar in `explorations/apl/`.
 
 Template Haskell.
 Splices run during type checking of the module, in declaration-group order; a splice's output is then renamed (Haskell's disambiguation) and type-checked exactly as if the programmer had written it. Quotes resolve names at the quote site (referential transparency), with `mkName` as the deliberate escape for use-site capture.

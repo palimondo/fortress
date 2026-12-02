@@ -31,17 +31,17 @@ Counts: keep 5 (F-64, F-179, F-103, F-104, F-108); reword 3 (F-279, F-286, F-102
 ## Per entry
 
 ### F-374 — reorganize
-- Scope: pass. Title's two clauses each match the body; rows 319, 875 FIXED, 112, 322, 1043 NEGATIVE-VERIFIED, 641 NEGATIVE-BOUNDED agree (scout).
+- Scope: pass. Title's two clauses each match the body; R-319, R-875 FIXED, 112, 322, 1043 NEGATIVE-VERIFIED, 641 NEGATIVE-BOUNDED agree (scout).
 - Present meaning: pass. States the current code shape; the planner's choice is marked as not the curator's.
 - Evidence: pass. Report sections "What changed and why" and "The bytecode" found; `Lazy.fss` found; three tests named.
 - Comprehension: fail. Two subjects joined in one paragraph, and the second "So" sentence has an unclear referent: "So a change of the transaction's variable code reaches fields with no second edit, and a new kind of nested context must capture a var field's cell as it does a top-level `var`'s." It follows the `atomic e` sentence, though it concludes from the cell design two sentences earlier.
-- Ownership: fail. The atomic-expression claims belong to F-351's subject (compiled transactions and atomic expressions): "`atomic e` is compiled by `CodeGen.forAtomicBlock` on the block that holds `e` (row 875, fixed), with the block's limits (row 322); a numeral as its value at a place of declared type is refused or fails verification, since the checker carries no declared type into it (row 1043)." "(row 319, fixed)" is history.
-- Consistency: pass. F-12 and F-358 on row 641 agree (scout).
-- Action: move the `atomic e` sentence and row 1043 to F-351; keep the var-field cell, its check cost (row 641) and the `value`-object equivalence gap (row 112); move "row 319, fixed" to the history.
+- Ownership: fail. The atomic-expression claims belong to F-351's subject (compiled transactions and atomic expressions): "`atomic e` is compiled by `CodeGen.forAtomicBlock` on the block that holds `e` (R-875, fixed), with the block's limits (R-322); a numeral as its value at a place of declared type is refused or fails verification, since the checker carries no declared type into it (R-1043)." "(R-319, fixed)" is history.
+- Consistency: pass. F-12 and F-358 on R-641 agree (scout).
+- Action: move the `atomic e` sentence and R-1043 to F-351; keep the var-field cell, its check cost (R-641) and the `value`-object equivalence gap (R-112); move "R-319, fixed" to the history.
 
 ### F-351 — reorganize
 - Scope: pass. Title and body agree on the compiled path.
-- Present meaning: pass. Current behaviour; row 984 open.
+- Present meaning: pass. Current behaviour; R-984 open.
 - Evidence: fail (cites moved). "`compiler/codegen/CodeGen.java:2148-2180` (`forAtomicBlock`), `:2490-2494` (`forTry`)": `forAtomicBlock` is now at `:2155` (helper `:2142`), `forTry` at `:2485` (checked). `ArrayStoreJUTest` is at `compiler/runtimeValues/ArrayStoreJUTest.java`, not among `compiler_tests/`, which the list reads as. The claims are supported by the report (scout).
 - Comprehension: fail. One sentence carries five branches: "it ends the block's transaction, starts the block again for an abort that names that transaction or names none (or any abort at the outermost block), commits the transaction on an exit, a `LabelExit`, and throws the exit on, or takes the abort path where that commit fails (F-401), and throws everything else on, after a nested transaction has handed its reads to its parent."
 - Ownership: fail. The exception-table ordering is a code-generator fact for F-373's subject: "The exception-table entry of a block or a `try` follows its body's code, so a nested one is taken first." Line-numbered sources are detail for the report.
@@ -50,8 +50,8 @@ Counts: keep 5 (F-64, F-179, F-103, F-104, F-108); reword 3 (F-279, F-286, F-102
 
 ### F-279 — reword
 - Scope: fail. The title names one exception, but the body names more failures: title "except a shifted `Array2`"; body "a shift of a slice, a column, a row or a shifted `Array2` ends in Java's `ArrayIndexOutOfBoundsException`".
-- Present meaning: pass. Current walk behaviour, row 808 open.
-- Evidence: pass. Line cites hold; three tests found; row 808 NEGATIVE-VERIFIED (scout).
+- Present meaning: pass. Current walk behaviour, R-808 open.
+- Evidence: pass. Line cites hold; three tests found; R-808 NEGATIVE-VERIFIED (scout).
 - Comprehension: pass, narrowly ("hand their 0-based views the offset less the base" is technical but restatable).
 - Ownership: pass. One subject (walk: array slices at a nonzero base). The line numbers are detail and may go to the report.
 - Consistency: pass.
@@ -60,11 +60,11 @@ Counts: keep 5 (F-64, F-179, F-103, F-104, F-108); reword 3 (F-279, F-286, F-102
 ### F-157 — reorganize
 - Scope: pass. Override scoped "under walk only"; timings scoped to `b176a4b79`.
 - Present meaning: pass. Timings are explicitly bounded measurements.
-- Evidence: pass. Rows 298, 299 POSITIVE-VERIFIED; report sections found; the 54 vs 58-63 discrepancy is stated.
+- Evidence: pass. R-298, R-299 POSITIVE-VERIFIED; report sections found; the 54 vs 58-63 discrepancy is stated.
 - Comprehension: pass.
-- Ownership: fail. Three questions that change apart: the view idiom (title), the walk `mul` override, and the cost of library views: "In two measurements under walk at `b176a4b79`, views through the library cost more. On lifting a function over the rows ... (row 298). The library's product with a diagonal ... (row 299, which says 54)." The timings answer what views cost, not what a view is.
+- Ownership: fail. Three questions that change apart: the view idiom (title), the walk `mul` override, and the cost of library views: "In two measurements under walk at `b176a4b79`, views through the library cost more. On lifting a function over the rows ... (R-298). The library's product with a diagonal ... (R-299, which says 54)." The timings answer what views cost, not what a view is.
 - Consistency: pass. F-90 names `TransposedMatrix` alike.
-- Action: keep the idiom and the walk override; let rows 298 and 299 carry the timings, with a pointer, or split the cost into its own entry.
+- Action: keep the idiom and the walk override; let R-298 and R-299 carry the timings, with a pointer, or split the cost into its own entry.
 
 ### F-63 — investigate
 - Scope: pass. "The one library's api" names its scope.
@@ -72,7 +72,7 @@ Counts: keep 5 (F-64, F-179, F-103, F-104, F-108); reword 3 (F-279, F-286, F-102
 - Evidence: unresolved. The `QQ` form holds in the tree (`FortressLibrary.fsi:397` `comprises { ... }`; `.fss:628` `comprises { Ratio }`, checked). But the scout's check marks "no test gates that edit" false in part today, and the ground of the `Condition.map` error (override rule or export check) unsettled: "The `Condition.map` error was seen only under a checker change that did not land; otherwise it is read from the export check's comparison of return types, and no test gates that edit."
 - Comprehension: fail. "read the same count" has no named count; "that edit" has a far referent.
 - Ownership: fail. Four separate api repairs (`split` pair, `zip`, `Condition.map`, `QQ`); the `split` pair is F-286's subject, the `QQ`/F-64 sentence F-72's.
-- Consistency: unresolved. Same claim as F-286 and F-297 for the `split` pair; rows 355 and 357, open per scout, are not named.
+- Consistency: unresolved. Same claim as F-286 and F-297 for the `split` pair; R-355 and R-357, open per scout, are not named.
 - Question: Does any test or the distance stage's per-site list now gate `Condition.map`'s return type `Condition[\G\]`, and does the api's earlier form fail by the export check's return-type comparison or by the override rule? Answer it, then split by subject.
 
 ### F-286 — reword
@@ -87,16 +87,16 @@ Counts: keep 5 (F-64, F-179, F-103, F-104, F-108); reword 3 (F-279, F-286, F-102
 ### F-297 — reorganize
 - Scope: pass.
 - Present meaning: pass.
-- Evidence: pass. `ExportChecker.scala:831`, `:863-875`, `traits.tex:722-723` agree; rows 841, 842 NEGATIVE-VERIFIED; five tests found (scout).
+- Evidence: pass. `ExportChecker.scala:831`, `:863-875`, `traits.tex:722-723` agree; R-841, R-842 NEGATIVE-VERIFIED; five tests found (scout).
 - Comprehension: pass.
 - Ownership: fail. F-282 states the rule nearly whole ("It asks the component to declare each api member written `abstract`, at its header, with a body or without one, and an abstract getter also by a field ..."); this entry adds the code tour and the library list: "The 12 members the component's traits lacked (`String`'s `depth`, ... `AnyMaybe`'s `holds`) are declared bodyless; the compiler's prelude declares its 85." Line numbers and the member list are report detail; the library's match is F-286's subject.
 - Consistency: pass. Counts differ from F-286 but by stated scope (the members lacked).
-- Action: keep the rule, the getter-by-field case, rows 842 and 841 and the tests; move line numbers and the 12-member list to the report; point to F-282 and F-286.
+- Action: keep the rule, the getter-by-field case, R-842 and R-841 and the tests; move line numbers and the 12-member list to the report; point to F-282 and F-286.
 
 ### F-64 — keep
 - Scope: pass. "every type that an api declares ... whether the clause lists it or not", limited to the api check.
-- Present meaning: pass. Row 354 open.
-- Evidence: pass. Row 354 NEGATIVE-VERIFIED; `XXX3q`, `XXX10p` found; `traits.tex` heading found (scout).
+- Present meaning: pass. R-354 open.
+- Evidence: pass. R-354 NEGATIVE-VERIFIED; `XXX3q`, `XXX10p` found; `traits.tex` heading found (scout).
 - Comprehension: pass.
 - Ownership: pass. The specification sentence is the ground that makes the refusal a defect, kept beside the claim; it is not a separate subject here.
 - Consistency: pass. F-63's "No api-declared type extends `QQ`" and F-72 agree.
@@ -131,7 +131,7 @@ Counts: keep 5 (F-64, F-179, F-103, F-104, F-108); reword 3 (F-279, F-286, F-102
 ### F-179 — keep
 - Scope: pass. Two directories named.
 - Present meaning: pass.
-- Evidence: pass. Map section "B.11 The runtime" found; row 302 FIXED (scout). Evidence kind (the territory map's reading) is implied by the pointer.
+- Evidence: pass. Map section "B.11 The runtime" found; R-302 FIXED (scout). Evidence kind (the territory map's reading) is implied by the pointer.
 - Comprehension: pass.
 - Ownership: pass.
 - Consistency: pass. The skill's `SKILL.md:111` says it alike (scout).
@@ -176,4 +176,4 @@ Counts: keep 5 (F-64, F-179, F-103, F-104, F-108); reword 3 (F-279, F-286, F-102
 - Evidence: pass. Observed, `JUDGE.md` sections 3 to 5.
 - Comprehension: pass.
 - Ownership: pass. The harness sentence is the consequence for the work.
-- Consistency: pass among entries (F-232 on row 430). Outside FACTS: the skill's `fortress-repo/references/interpreter.md` says "On one core, the order is fixed", which claims more than this entry's evidence (which of three flags fixes it is not known). The skill needs the correction, not the entry.
+- Consistency: pass among entries (F-232 on R-430). Outside FACTS: the skill's `fortress-repo/references/interpreter.md` says "On one core, the order is fixed", which claims more than this entry's evidence (which of three flags fixes it is not known). The skill needs the correction, not the entry.

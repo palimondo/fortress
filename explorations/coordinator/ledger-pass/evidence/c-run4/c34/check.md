@@ -26,7 +26,7 @@ d846e3644 is in the base's history; at the base `trait RR64 extends { Number, St
 
 ## 436, rewrite: pass
 
-`:3447` `empty(): T = additiveIdentity[\T\]()`, `:3408` `else => cast[\T\](0)`, `:3425` `else => cast[\T\](1)` hold at the base. Dropped tokens: `:3394`, `:3411`, `:3433` (repinned), `compile-ladder/rung-library-distribute/REPORT.md` and "its `where` a `coerces` constraint" (history, row 436; B.4 pointer kept). F-243's "clears 2" is about distance sites, not the bug: the writer's reading holds. Cold read's "why filtered" item: a worker fixing the fallback fixes both cases; not a failure.
+`:3447` `empty(): T = additiveIdentity[\T\]()`, `:3408` `else => cast[\T\](0)`, `:3425` `else => cast[\T\](1)` hold at the base. Dropped tokens: `:3394`, `:3411`, `:3433` (repinned), `compile-ladder/rung-library-distribute/REPORT.md` and "its `where` a `coerces` constraint" (history, R-436; B.4 pointer kept). F-243's "clears 2" is about distance sites, not the bug: the writer's reading holds. Cold read's "why filtered" item: a worker fixing the fallback fixes both cases; not a failure.
 
 ## 479, keep: pass
 

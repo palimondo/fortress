@@ -7,7 +7,7 @@ Applied 12, held 0.
 - 806, keep: apply (the line stays); the check passes it.
 - 102, close: apply; d846e3644 makes `RR64` extend `StandardMinMax[\RR64\]`, and `ProjectFortress/tests/FlatTowerRungF.fss:182` asserts `BIG MAX` over an `RR64` array.
 - 436, rewrite: apply as written; the check passes it.
-- 479, keep: apply (the line stays). FACTS.md:189's "`=` always `false`" is owed a FACTS correction (row 481), not a row change.
+- 479, keep: apply (the line stays). FACTS.md:189's "`=` always `false`" is owed a FACTS correction (R-481), not a row change.
 - 481, rewrite: apply as written; the check passes it.
 - 603, rewrite: apply, with the check's two corrections: "the api does not export it," became "the api does not export `MappedGenerator`,"; "Its parallel twin ... (`Library/FortressLibrary.fss:3771-3772`) prints" gained "extends it and" before "prints". silent: defect.
 - 609, rewrite: apply, with the check's correction to the claim: "is completed anchored at the subscripted axis's right end" became "is completed by counting back from `b` in steps of `c`" (per `Library/RangeInternals.fss:872-873`, `atMost`).

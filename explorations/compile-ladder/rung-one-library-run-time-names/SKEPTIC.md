@@ -16,11 +16,11 @@ Head judged: b5008c3f38 (the worker's). Head after: the commit of this file. One
    - `SkLoopRaise` (200000 throws and catches of an exception with a concatenating asString): new 'time 1.747s', old 'time 1.830s' on the worker's code; 'time 1.481s' after my fix.
    - `SkAsStrRaises` (a throw of an exception whose asString fails, caught): see the finding.
    - `SkUncaughtOdd` (the same exception, uncaught): see the fix.
-7. Homes. Rows 1101, 1102 and 1103: home 1 the promoted and new tests the report names. The defect below: home 1 `one_library_tests/OneLibraryThrowRunsNoAsString.test` and `OneLibraryUncaughtAsStringFails.test`; it never landed on main, so it has no row.
-8. Ledger and siblings: `ledger.py find asString` gives rows 321, 363, 872 and 1140 near the rung, none repaired by it; row 1140 stays, as the section says. The other payload classes are covered (`SkGenAsStr`).
+7. Homes. R-1101, R-1102 and R-1103: home 1 the promoted and new tests the report names. The defect below: home 1 `one_library_tests/OneLibraryThrowRunsNoAsString.test` and `OneLibraryUncaughtAsStringFails.test`; it never landed on main, so it has no row.
+8. Ledger and siblings: `ledger.py find asString` gives R-321, R-363, R-872 and R-1140 near the rung, none repaired by it; R-1140 stays, as the section says. The other payload classes are covered (`SkGenAsStr`).
 9. The report's provenance lines, opened: `objects.tex:213-217`, `CodeGen.java:5184-5196`, `NamingCzar.java:131`, `FortressLibrary.fsi:2590`, `FortressLibrary.fss:2039-2041`, `CompilerBuiltin.fss:673`, `Utility.java` at 5a68404fdf (2012-07-19, `getConstructor()` at :47), `compiler.md:50`, `:51`, `:153`: each says what is claimed. No sentence of the specification names the three rows.
 10. Competing declarations: the new component names and `singletonException` occur nowhere else; `interface String` in the stub stands beside the prelude's in `src/fortress/CompilerBuiltin.java`, in another class.
-11. Failure modes: row 1101 turns a NoSuchMethodError into the number's text; row 1102 turns a placeholder into the exception's text; my fix reports an asString that raises at the report as '(its asString threw ...)', and the run still exits non-zero.
+11. Failure modes: R-1101 turns a NoSuchMethodError into the number's text; R-1102 turns a placeholder into the exception's text; my fix reports an asString that raises at the report as '(its asString threw ...)', and the run still exits non-zero.
 
 ## Finding, and its fix (settled)
 
@@ -66,7 +66,7 @@ Walk prints REACHED, true, AFTER for the same program. It is settled by `Specifi
 
 My programs on the fix: `SkAsStrRaises` 'REACHED', 'CAUGHT', 'AFTER'; `SkUserEx`, `SkTopLevelFail` and `SkParFail` (threads 4) report as before the fix, the exception's own text. The fix changes only the second set's `FException`, so the prelude's runs and walk are untouched; the whole suite it reaches is the onelibrary track, run above.
 
-Commits: 546aa43fb2 (the fix and its two tests), 2a2a2c2d2c (record.md: finding 2, the FACTS entry, the row-1102 note and finding 4 name the text taken at the report, the new tests, and testOneLibrary on the final code).
+Commits: 546aa43fb2 (the fix and its two tests), 2a2a2c2d2c (record.md: finding 2, the FACTS entry, the R-1102 note and finding 4 name the text taken at the report, the new tests, and testOneLibrary on the final code).
 
 ## Where I differ from REPORT.md
 

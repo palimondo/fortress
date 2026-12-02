@@ -7,7 +7,7 @@ Marks: scope, present meaning, evidence, comprehension, ownership, consistency. 
 - Only a run can say what each path does now: `questions.md`, with the line each outcome gives.
 
 ## 565: rewrite
-- scope, present meaning, comprehension, ownership pass; evidence FAIL: "`SkFnMeth.fss`" cites a path that never was tracked; consistency: `CodeGen.java:3212` still holds the `genericMethodName` call inside `functionalMethodWrapper` (pinned now at c124c6b65); "Walk runs both since row 567's fix" is a repair story.
+- scope, present meaning, comprehension, ownership pass; evidence FAIL: "`SkFnMeth.fss`" cites a path that never was tracked; consistency: `CodeGen.java:3212` still holds the `genericMethodName` call inside `functionalMethodWrapper` (pinned now at c124c6b65); "Walk runs both since R-567's fix" is a repair story.
 - Change: probe named `SkFnMeth` with its full SKEPTIC path; pin at the base; `siblings: 594` added (594 points here). Dropped: nothing.
 
 ## 594: rewrite
@@ -23,14 +23,14 @@ Marks: scope, present meaning, evidence, comprehension, ownership, consistency. 
 
 ## 539: rewrite
 - present meaning pass (the gated XXX test still fails as it asserts; the batch 18 and 19 refused notes are already in the line: 'fails the Meet Rule', domainsExcludeTogether); evidence pass; consistency FAIL: pins at d4d454f9d now point elsewhere (`:1294` is a parameter list, `:936` a brace): matchApart is at :1374, called from genericMeetCovered at :1251; domainsExcludeTogether at :1006. FACTS:211, :213, :255 and POSITIONS:42 agree with the row. commit-says-fixed signal 4c4b14c23: a renamed refusal file, not a fix.
-- Change: pins re-read and named by function; the compiled half shortened to "Compiled: row 537." (537 holds it). Dropped: nothing else.
+- Change: pins re-read and named by function; the compiled half shortened to "Compiled: R-537." (537 holds it). Dropped: nothing else.
 
 ## 550: rewrite
 - consistency FAIL: `:790` no longer starts validOnDeclaredDomains (now :772); `:1085` (returnRuleAtEveryInstance) is now :1165, and the mechanical check read it against the test file. Batch 18's refused note ('fails the Return Type Rule') is in the claim already.
 - Change: pins at c124c6b65; wording cut to fit. Dropped: "For a generic beside a plain declaration" (the claim states that case).
 
 ## 723: rewrite
-- evidence FAIL: "(at 317fc0ef5)" pins the trait case to a commit not in the base's history; `OverloadedFunction.java:161` is inside finishInitializingFirstPart, the call to finishInitializing is at :163. Batch 17's refused note ("The dotted sibling is row 760") is in.
+- evidence FAIL: "(at 317fc0ef5)" pins the trait case to a commit not in the base's history; `OverloadedFunction.java:161` is inside finishInitializingFirstPart, the call to finishInitializing is at :163. Batch 17's refused note ("The dotted sibling is R-760") is in.
 - Change: pins at c124c6b65, the 317fc0ef5 pin dropped (the trait case's observation stays). Dropped: nothing.
 
 ## 744: rewrite

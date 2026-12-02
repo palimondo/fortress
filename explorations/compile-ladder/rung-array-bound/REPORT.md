@@ -1,6 +1,6 @@
-# Rung V (climb batch 13): a bound list that names a closed trait (a crash), a tight juxtaposition's expected type (row 660), and fork 2's library half, held
+# Rung V (climb batch 13): a bound list that names a closed trait (a crash), a tight juxtaposition's expected type (R-660), and fork 2's library half, held
 
-problem: the fork 2 judgement's measurement of the array family's two-trait bound on a library copy, three `#crash` stage rows 'class com.sun.fortress.nodes.UnionType cannot be cast to class com.sun.fortress.nodes.BaseType' and the 23 arithmetic and block sites (`explorations/reviews/array-fork2-judgement.md:116-142`; `explorations/compile-ladder/gate/distance-sites.tsv`), and row 660 with its expected failure `XXXInferTightJuxtContext` (`explorations/fortress-gap-ledger.md:189`)
+problem: the fork 2 judgement's measurement of the array family's two-trait bound on a library copy, three `#crash` stage rows 'class com.sun.fortress.nodes.UnionType cannot be cast to class com.sun.fortress.nodes.BaseType' and the 23 arithmetic and block sites (`explorations/reviews/array-fork2-judgement.md:116-142`; `explorations/compile-ladder/gate/distance-sites.tsv`), and R-660 with its expected failure `XXXInferTightJuxtContext` (`explorations/fortress-gap-ledger.md:189`)
 spec: a type parameter's `extends` clause (`Specification/basic/trait-parameters.tex:44-50`), and a set of overloaded declarations with static parameters checked by three rules over the instances that their bounds allow (`Specification/advanced/overloading.tex:531-559`); the expected type of a call written by tight juxtaposition or as an operator application (`Specification/basic/inference.tex:149-151`)
 precedent: the loose juxtaposition and the repeated operator in the same file. Each tries the multifix application without the expected type and keeps the expected type's check where that check succeeds. Each gives the expected type to the left-associated fallback (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Operators.scala:176-197`, `:390-403`). A bound list is kept element by element, each a `BaseType`, in the team's overloading and abstract-method checkers (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:212`, `AbstractMethodChecker.scala:143`). For the held library half: `MaxSumReductionPair`'s two-trait bound (`Library/FortressLibrary.fss:3262`).
 deviation: `boundsSubstitution` no longer meets a bound list into one type. It keeps the list without `Any` and duplicates, where the team's code kept the conjuncts of the meet. It checks a variable against each bound in turn and takes a bound that the variable was itself given as proved (`ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala:471-495`)
@@ -10,19 +10,19 @@ historical: ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnaly
 
 ## 1. What changed, and why
 
-- **The crash (row 684).** `TypeSchemaAnalyzer.boundsSubstitution` (David Chase, 2012, "TODO: FIX THIS FOR OPS") built each image variable's bound list from `conjuncts(imageTa.meet(e))` and cast every conjunct to `BaseType` (`TypeSchemaAnalyzer.scala:474-477` at a1a75716a). Take a bound list in which one bound is a trait with a `comprises` clause and another bound excludes one of its listed types. The analyzer's meet of that list is a union of intersections. So the cast threw whenever the overloading checker compared two overloads that carry such a list (`reduceED` `:421`, `normalizeED` `:216`, `subtypeEDInner` `:171`).
+- **The crash (R-684).** `TypeSchemaAnalyzer.boundsSubstitution` (David Chase, 2012, "TODO: FIX THIS FOR OPS") built each image variable's bound list from `conjuncts(imageTa.meet(e))` and cast every conjunct to `BaseType` (`TypeSchemaAnalyzer.scala:474-477` at a1a75716a). Take a bound list in which one bound is a trait with a `comprises` clause and another bound excludes one of its listed types. The analyzer's meet of that list is a union of intersections. So the cast threw whenever the overloading checker compared two overloads that carry such a list (`reduceED` `:421`, `normalizeED` `:216`, `subtypeEDInner` `:171`).
   - The bounds are now kept as the list they are, each already a `BaseType`, without `Any` and duplicates (`:471-480`).
   - The final check asks, bound by bound, that each variable's image is below each of its bounds' images. It asks no proof for a bound that the image variable was itself given (`:482-495`).
   - The revival's earlier change in this method, which keeps the size parameters as they are (3f297441c), stays.
-- **Row 660.** The `SMathPrimary` case gives its expected type to a tight juxtaposition of items none of which is a function (`impls/Operators.scala:362-386`).
+- **R-660.** The `SMathPrimary` case gives its expected type to a tight juxtaposition of items none of which is a function (`impls/Operators.scala:362-386`).
   - The multifix application is tried without the expected type. Where it applies, it is checked again with the expected type, and that check is kept if it succeeds.
   - Otherwise the binary applications are left-associated. The inner ones are checked as before, and the outermost with the expected type.
   - This is the loose juxtaposition's form since climb batch 11's rung E, and the repeated operator's since batch 12's rung C.
 - **Fork 2's library half, built and held (Q13.2).** It was built as the judgement's default (d3d31b5b2): `T extends { Number, MultiplicativeRing[\T\] }` on 29 lines of `Library/FortressLibrary.fss` and 32 of `.fsi`, a bound per operator on the scalar block (8 and 8 lines), and `v.zero` off the diagonal in `matrix(v)`. It was measured, then taken back (816251130).
   - With the crash gone, the api's overloading check runs. Over the two-trait bound it takes about 17 minutes of a full core, where the base takes seconds, and the checker-count stage stops at 900 s (section 7).
-  - The cause is in `TypeAnalyzer.scala`, rung N's file this batch. Every subtype query on a variable with that bound list expands `Number`'s `comprises` clause (row 688).
-  - So the 23 sites and row 437 stay. The curator's question is in section 10.
-- **The specification.** Appendix I's entry "The contexts that give a call an expected type" now says that the checker gives the tight juxtaposition its expected type, with the date and row 660 (`Specification/appendices/changes.tex:2077-2088`).
+  - The cause is in `TypeAnalyzer.scala`, rung N's file this batch. Every subtype query on a variable with that bound list expands `Number`'s `comprises` clause (R-688).
+  - So the 23 sites and R-437 stay. The curator's question is in section 10.
+- **The specification.** Appendix I's entry "The contexts that give a call an expected type" now says that the checker gives the tight juxtaposition its expected type, with the date and R-660 (`Specification/appendices/changes.tex:2077-2088`).
 
 ## 2. The tests first: the failing runs and the passing runs
 
@@ -55,7 +55,7 @@ All failing runs ran on the base's code. The tree held the base's seeded build u
       ProjectFortress/compiler_tests/InferTightJuxtContext.fss:15:25-30:
           Right-hand side has type BoxV[\Object\], but declared type is BoxV[\String\].
 
-- `XXXInferCallerTwoBoundsClosedTrait` (the brief's second test, written with a container argument like the norm's) and `XXXCoerceTwoBoundsClosedTrait` (a third, which the probes found). The brief's own form of the second test, `g[\T extends { K, R[\T\] }\](x: T): T = h(x)`, is not refused but crashes in `Formula.slv`, on the base and after the fix (the probe `ProbeGH` at 16:44 UTC); the skeptic added it as `XXXCallerParamTwoBoundsClosedTrait` (row 689, `SKEPTIC.md`).
+- `XXXInferCallerTwoBoundsClosedTrait` (the brief's second test, written with a container argument like the norm's) and `XXXCoerceTwoBoundsClosedTrait` (a third, which the probes found). The brief's own form of the second test, `g[\T extends { K, R[\T\] }\](x: T): T = h(x)`, is not refused but crashes in `Formula.slv`, on the base and after the fix (the probe `ProbeGH` at 16:44 UTC); the skeptic added it as `XXXCallerParamTwoBoundsClosedTrait` (R-689, `SKEPTIC.md`).
   - Both are green on the base ('Saw expected failure' in runs `base` and `base2` above).
   - Both are still green after the fix, so their causes are elsewhere. Each keeps a row (section 9).
   - `XXXInferCallerTwoBoundsClosedTrait` was shown red on a deliberate fix: `h[\T\](x)` written, `junit.sh redcheck` at 18:44:04Z, 'Saw wrong failure. compile'. Then it was restored.
@@ -100,7 +100,7 @@ The passing runs, on the final code (816251130):
   - The map's section B.7 sends the compiled path's overloading check through the type checker's oracle (`explorations/coordinator/map/modules-and-phases.md:365-375`). The stack runs `OverloadingChecker.checkOverloading` (`OverloadingChecker.scala:440-441`), then `OverloadingOracle.equiv` (`OverloadingOracle.scala:74`), then `TypeSchemaAnalyzer.subtypeED` (`:157`).
   - The checker's Scala holds eight casts to `BaseType`. Only this one cast the conjuncts of a meet. The other cast in its file (`:465`) casts bound images, each a `BaseType` by construction.
   - No row, FACTS entry or earlier rung repaired this method. The judgement read the fix (`array-fork2-judgement.md:162`).
-- **Row 660.** Its site is the `SMathPrimary` case (the feature table's row for juxtaposition, `explorations/coordinator/map/spec-to-implementation.md:277`). `Operators.scala` tries a multifix application in three places:
+- **R-660.** Its site is the `SMathPrimary` case (the feature table's row for juxtaposition, `explorations/coordinator/map/spec-to-implementation.md:277`). `Operators.scala` tries a multifix application in three places:
   - the loose juxtaposition (`:182-184`), given the expected type by rung E;
   - the repeated operator (`:400-403`), given it by rung C;
   - this one (`:370-372`), the last.
@@ -114,10 +114,10 @@ The passing runs, on the final code (816251130):
 
 ## 5. What the specification settles, and the text changed
 
-- **The crash.** A type parameter may have an `extends` clause (`trait-parameters.tex:44-50`). A set of overloaded declarations with static parameters is checked by the No Duplicates, Meet and Return Type rules, over the instances that its bounds allow (`overloading.tex:531-559`). So the checker must decide such a pair, not crash on it, and row 684 is a gap repaired.
-- **Row 660.** A call written by tight juxtaposition or as an operator application has the expected type (`inference.tex:149-151`). A tight juxtaposition of items none of which is a function is the application of the juxtaposition operator (`Specification/basic/operators/juxtameaning.tex:145-175`). So row 660 is a gap repaired.
+- **The crash.** A type parameter may have an `extends` clause (`trait-parameters.tex:44-50`). A set of overloaded declarations with static parameters is checked by the No Duplicates, Meet and Return Type rules, over the instances that its bounds allow (`overloading.tex:531-559`). So the checker must decide such a pair, not crash on it, and R-684 is a gap repaired.
+- **R-660.** A call written by tight juxtaposition or as an operator application has the expected type (`inference.tex:149-151`). A tight juxtaposition of items none of which is a function is the application of the juxtaposition operator (`Specification/basic/operators/juxtameaning.tex:145-175`). So R-660 is a gap repaired.
 - **Fork 2.** The specification's elements of vectors and matrices are numbers (`Specification/basic/expressions/aggregate.tex:152-170`; `Specification/preliminaries/overview.tex:917`). The library's bounds are the library's. With the half held, nothing there changes.
-- **The text changed.** Appendix I's entry "The contexts that give a call an expected type", its Effect, in the S1 form of the entry's earlier amendments (`changes.tex:2077-2088`). The sentence that the checker 'still gives none to the juxtaposition operator application that a tight juxtaposition ... stands for (row 660)' now states what the checker does. It ends 'Until 9 October 2026 it gave none there (row 660)' and names this report.
+- **The text changed.** Appendix I's entry "The contexts that give a call an expected type", its Effect, in the S1 form of the entry's earlier amendments (`changes.tex:2077-2088`). The sentence that the checker 'still gives none to the juxtaposition operator application that a tight juxtaposition ... stands for (R-660)' now states what the checker does. It ends 'Until 9 October 2026 it gave none there (R-660)' and names this report.
   - The chapter's own sentence already gave the tight juxtaposition the expected type, so no callout changes, and the front matter's paragraph stays true.
   - The specification build (`./ant genSource && ./ant tex`) ended 'BUILD SUCCESSFUL' twice. It wrote the PDF, and its log holds no LaTeX warning of an undefined reference, a multiply defined label or an undefined control sequence.
 
@@ -134,10 +134,10 @@ The passing runs, on the final code (816251130):
   | `ZZ32` | `0 : Int` | `0 : Int` |
   | `ZZ` | `0 : BigNum` | `0 : BigNum` |
   | `RR32` | refused: 'Unification error ... (v:RR32) got arg 0: ZZ32 of type Int' | `0.0 : RR32` |
-  | `NN32` | refused (row 437) | `0 : NN32` |
-  | `NN64` | refused (row 437) | `0 : UnsignedLong` |
+  | `NN32` | refused (R-437) | `0 : NN32` |
+  | `NN64` | refused (R-437) | `0 : UnsignedLong` |
 
-  The half is held, so none of these lands. They are what it changes when it does. `RR32` is refused on the base too, which row 437 does not name.
+  The half is held, so none of these lands. They are what it changes when it does. `RR32` is refused on the base too, which R-437 does not name.
 - **The eight programs of the ladder subset (section 8),** compiled on the old code and on the new: every error message is the same in each file.
 
 ## 7. The checker count and the distance
@@ -151,7 +151,7 @@ The passing runs, on the final code (816251130):
   - Another agent's distance stage started during the run.
   - The three `#crash decl` rows are the landed ones (`:1304`, `:2500`, `:2899`). No `#crash` stage row came.
   - `explorations/coordinator/tools/distance/compare.sh explorations/compile-ladder/climb-batch-12/gate/distance.txt tmp/rung-array-bound/distance-postedit.txt` prints 'DISTANCE SAME   153'.
-  - By row, `tmp/rung-array-bound/dist-post/errors.tsv` against `explorations/compile-ladder/gate/distance-sites.tsv`, keyed by location and message (row 577): 0 gone, 0 come. Keyed by location and the whole message: 0 and 0 as well. No site moved. In particular `:2399` did not come, and the factory sites `:2454` and `:2831` are unchanged.
+  - By row, `tmp/rung-array-bound/dist-post/errors.tsv` against `explorations/compile-ladder/gate/distance-sites.tsv`, keyed by location and message (R-577): 0 gone, 0 come. Keyed by location and the whole message: 0 and 0 as well. No site moved. In particular `:2399` did not come, and the factory sites `:2454` and `:2831` are unchanged.
 - **The held library half (d3d31b5b2's library files on the final checker).** The count stage's own checker command was run without its 900 s limit, with the stage's overloading memo off (`explorations/coordinator/tools/checker-count/run.sh:54`, `:70`); a compile with the memo on was not timed. Its commands are `checker-count/run.sh:61-71`, with `timeout -k 10 3600` in place of `900`.
   - First run, 17:47:05 to 18:05:06 UTC: `checkApi FortressLibrary` from 17:47:1x to between 18:03:39 and 18:04:09. The load was 5 to 13, from other agents' suites.
   - Second run, with the library half reapplied for it and then taken back, 18:45:06 to 19:03:11 UTC: `checkApi FortressLibrary` from 18:45:1x to 19:02:2x. The JVM held a full core: 'ELAPSED 17:15 TIME 00:17:29'.
@@ -171,18 +171,18 @@ The passing runs, on the final code (816251130):
 
 ## 9. Defects, each with its home
 
-- **Row 684**, the crash in `boundsSubstitution`: home 1, repaired; `OverloadTwoBoundsClosedTrait`.
-- **Row 660**, the tight juxtaposition: home 1, repaired; `InferTightJuxtContext`.
-- **Row 686**, a refused call, 'not applicable to an argument of type Box[\T\]'. The call's argument carries the caller's own two-bound type parameter: the form of the norm's call at `Library/FortressLibrary.fss:2483` on the judgement's library copy.
+- **R-684**, the crash in `boundsSubstitution`: home 1, repaired; `OverloadTwoBoundsClosedTrait`.
+- **R-660**, the tight juxtaposition: home 1, repaired; `InferTightJuxtContext`.
+- **R-686**, a refused call, 'not applicable to an argument of type Box[\T\]'. The call's argument carries the caller's own two-bound type parameter: the form of the norm's call at `Library/FortressLibrary.fss:2483` on the judgement's library copy.
   - Home 2, `XXXInferCallerTwoBoundsClosedTrait`. The specification settles that the call is applicable: some instance within the bounds applies (`inference.tex:56-58`). The program runs once the static argument is written.
   - Its cause is not `boundsSubstitution`: the refusal stands after the fix, at `Functionals.scala:721`.
-- **Row 687**, a crash in `Formula.slv` (`Formula.scala:593`), 'Applied a substitution to an And and got an Or', on a call that converts a numeral beside such a parameter. Home 2, `XXXCoerceTwoBoundsClosedTrait`, for the same reason. `Formula.scala` is rung N's file.
-- **Row 689** (the skeptic's), a crash in `Formula.slv` on a call whose argument is the caller's own two-bound type parameter, the brief's form of the second test: home 2, `XXXCallerParamTwoBoundsClosedTrait`.
-- **Row 690** (the skeptic's), a valid overloading refused: a generic declaration with the bound list beside a declaration on the closed trait with the same return type gets a false Return Type Rule error where the base crashed: home 2, `XXXReturnRuleTwoBoundsClosedTrait`.
-- **Row 691** (the skeptic's, the base's defect), a generic function's call with more arguments than parameters accepted and the extra ones dropped, a tight juxtaposition of four items among them: home 3, a row only, since a refusal the program should get cannot be an expected failure while the program compiles.
-- **Row 688**, the analyzer's cost on a variable bounded by `{ Number, MultiplicativeRing[\T\] }`, with the overloading memo off as the count stage runs it: home 3, a row only, since no gated test can wait 17 minutes. Its notes give the command and the times. `TypeAnalyzer.scala` is rung N's file.
-- **Row 685**, the two factory sites (`Library/FortressLibrary.fss:2454`, `:2831`): home 3, a row, as the brief gives it. Its reproducer is the distance stage's per-site list. `TypeWellFormedChecker.scala` is rung N's file. Not traced further.
-- **Row 437**, `matrix(v)`: stays open with the library half. A note adds that `RR32` is refused too.
+- **R-687**, a crash in `Formula.slv` (`Formula.scala:593`), 'Applied a substitution to an And and got an Or', on a call that converts a numeral beside such a parameter. Home 2, `XXXCoerceTwoBoundsClosedTrait`, for the same reason. `Formula.scala` is rung N's file.
+- **R-689** (the skeptic's), a crash in `Formula.slv` on a call whose argument is the caller's own two-bound type parameter, the brief's form of the second test: home 2, `XXXCallerParamTwoBoundsClosedTrait`.
+- **R-690** (the skeptic's), a valid overloading refused: a generic declaration with the bound list beside a declaration on the closed trait with the same return type gets a false Return Type Rule error where the base crashed: home 2, `XXXReturnRuleTwoBoundsClosedTrait`.
+- **R-691** (the skeptic's, the base's defect), a generic function's call with more arguments than parameters accepted and the extra ones dropped, a tight juxtaposition of four items among them: home 3, a row only, since a refusal the program should get cannot be an expected failure while the program compiles.
+- **R-688**, the analyzer's cost on a variable bounded by `{ Number, MultiplicativeRing[\T\] }`, with the overloading memo off as the count stage runs it: home 3, a row only, since no gated test can wait 17 minutes. Its notes give the command and the times. `TypeAnalyzer.scala` is rung N's file.
+- **R-685**, the two factory sites (`Library/FortressLibrary.fss:2454`, `:2831`): home 3, a row, as the brief gives it. Its reproducer is the distance stage's per-site list. `TypeWellFormedChecker.scala` is rung N's file. Not traced further.
+- **R-437**, `matrix(v)`: stays open with the library half. A note adds that `RR32` is refused too.
 
 ## 10. Decisions, and the questions left
 
@@ -192,7 +192,7 @@ The passing runs, on the final code (816251130):
    - Evidence: `normConjunct` expands a closed conjunct only where another conjunct excludes one of its listed types (`TypeAnalyzer.scala:648-656`).
 2. **The crash test's calls pass a typed `ZZ32`.**
    - Chosen: `f(A, z)` with `z: ZZ32`.
-   - Not taken: `f(A, 1)`, which crashes earlier, in `Formula.slv`, on the base and after the fix (row 687, which has its own test); `f[\A\](A, 1)`, which hides the inference.
+   - Not taken: `f(A, 1)`, which crashes earlier, in `Formula.slv`, on the base and after the fix (R-687, which has its own test); `f[\A\](A, 1)`, which hides the inference.
    - Evidence: the probes `ProbeCallB` (checks) and `ProbeCallC` (crashes) on the base.
 3. **`boundsSubstitution` never meets the list (way (b)).**
    - Not taken: (a) the meet with a fallback. It was built first and was green in `ant testQuick`, but it forms two meets of a closed trait per reduction, and the slow run's thread dumps showed its meet check among the hot frames.
@@ -204,18 +204,18 @@ The passing runs, on the final code (816251130):
    - Not taken: building the whole fold and checking it once with the expected type, as the loose juxtaposition does. The team's per-step loop is kept, and only its last step changes.
    - Evidence: `InferTightJuxtContext`'s `a(a)(a)`.
 5. **Fork 2's library half is held.** This is a deviation from the brief, which builds it at the default.
-   - Chosen: the library files stay the base's. The built half stays in the branch's history (d3d31b5b2). The 23 sites, the `:2399` site and row 437 stay.
+   - Chosen: the library files stay the base's. The built half stays in the branch's history (d3d31b5b2). The 23 sites, the `:2399` site and R-437 stay.
    - Not taken: (i) landing it. That takes the checker-count stage past its 900 s limit, so the batch's gate and every later one would have no count. It would also take the distance stage's FortressLibrary to about 3,800 s, by the 09-29 measurement, near the stage's 5,400 s limit (`explorations/coordinator/tools/distance/run.sh:119`).
    - Not taken: (ii) landing only the scalar block's bounds or only `matrix(v)`. The block's bounds are two-trait bounds with `Number` on `+`, `-`, `MIN` and `MAX`, whose overload sets are larger than the family's, so the same expansion would follow. `v.zero` under `T extends Number` names a getter that `Number` does not declare.
    - Evidence: section 7.
-   - It can be undone by reapplying d3d31b5b2's library diff once row 688 is repaired.
+   - It can be undone by reapplying d3d31b5b2's library diff once R-688 is repaired.
 6. **`ArrayElementAlgebra` keeps only what the base runs.**
-   - Not taken: an `XXX` walk test for row 437. The row's specification citation is silent and walk stops on the program, so its home is the row only (`tests-writing.md`, "How a defect is recorded", item 3).
+   - Not taken: an `XXX` walk test for R-437. The row's specification citation is silent and walk stops on the program, so its home is the row only (`tests-writing.md`, "How a defect is recorded", item 3).
 
 Questions for the curator (decisions not taken):
 
 - **Q-V1. Fork 2's library half waits on the analyzer.**
-  - The question: land the family's two-trait bound now and accept a count stage that cannot finish; or first wait for a checker rung that repairs row 688 in `TypeAnalyzer.scala`, so that a subtype query on a variable does not expand its bounds' `comprises` clauses again at every query; or choose another bound.
+  - The question: land the family's two-trait bound now and accept a count stage that cannot finish; or first wait for a checker rung that repairs R-688 in `TypeAnalyzer.scala`, so that a subtype query on a variable does not expand its bounds' `comprises` clauses again at every query; or choose another bound.
   - The sources: the judgement of 2026-10-08 (`array-fork2-judgement.md` section 4), which read that the crash fix would remove the 09-29 cost; this rung's measurement of 2026-10-09 (section 7), which shows that the cost is the analyzer's, not `boundsSubstitution`'s; and the 09-29 measurement (`array-design-ways.md:324`).
   - The solutions: (1) a checker rung on `TypeAnalyzer.scala`'s normalization first, then d3d31b5b2's library diff unchanged; (2) land the diff now, raise the count stage's limit, and accept a gate about an hour longer; (3) a bound without `Number`, which walk's load check refused on 09-29 (`array-design-ways.md` section 7).
   - (1) keeps the current behaviour until then.
@@ -226,12 +226,12 @@ Questions for the curator (decisions not taken):
 - **The norm's call at `FortressLibrary.fss:2483` still refused after the fix, with its trace.** Reached in its test form, `XXXInferCallerTwoBoundsClosedTrait`.
   - After the fix, `bin/fortress compile -debug stacktrace XXXInferCallerTwoBoundsClosedTrait.fss` prints 'Could not check call to function h - [\T extends K R[\T\]\]Box[\T\]->T is not applicable to an argument of type Box[\T\].'
   - The trace: at `ApplicationErrorFactory.makeApplicationError(ApplicationError.scala:89)`, `Functionals.typedApplication(Functionals.scala:721)`, `Functionals.typedApplicationOfArg(Functionals.scala:584)`, `Functionals.checkExprFunctionals(Functionals.scala:1051)`.
-  - The library line itself is not a site while the half is held. Row 686.
+  - The library line itself is not a site while the half is held. R-686.
 - **The stage's FortressLibrary time against 739 s.**
   - Final code: 666 s (section 7).
   - With the held half: the count stage's checker alone spends about 17 minutes in `checkApi FortressLibrary`.
 - **A value that walk prints changes, `matrix(v)` for `NN32` and `NN64` among them.** Measured on the held half only (section 6). Nothing of it lands.
-- **Fork 2's library half built and taken back** (d3d31b5b2, 816251130): the brief's 23 sites, `:2399` and row 437 are unchanged. A point of the same kind as the brief's list, since it departs from the rung's planned scope. It is reversible.
+- **Fork 2's library half built and taken back** (d3d31b5b2, 816251130): the brief's 23 sites, `:2399` and R-437 are unchanged. A point of the same kind as the brief's list, since it departs from the rung's planned scope. It is reversible.
 - **Not reached:**
   - No compiled test's verdict changed other than by the rung's intent (section 3), and no ladder file moved (section 8).
   - No `#crash` stage row came, and no site came (section 7).
@@ -241,10 +241,10 @@ Questions for the curator (decisions not taken):
 
 ## 12. Sentences of the specification that this change makes false
 
-- `Specification/appendices/changes.tex:2077-2081` at the base, the Effect of "The contexts that give a call an expected type": 'It still gives none to the \KWD{juxtaposition} operator application that a tight juxtaposition of items none of which is a function stands for ... (row~660).' It is amended here (`changes.tex:2077-2088`).
+- `Specification/appendices/changes.tex:2077-2081` at the base, the Effect of "The contexts that give a call an expected type": 'It still gives none to the \KWD{juxtaposition} operator application that a tight juxtaposition of items none of which is a function stands for ... (R-660).' It is amended here (`changes.tex:2077-2088`).
 - No other. `grep -rn 'row~660\|tight juxtaposition' Specification/` finds only that entry, the chapter's sentence that this change makes true (`inference.tex:149-151`), the entry's quotation of it (`changes.tex:2104`), another entry's sentence on the chapter's rule (`changes.tex:1627`) and the juxtaposition chapter.
 - No sentence names `boundsSubstitution`, a bound list's crash or the arrays' bound.
-- One FACTS sentence is made false, and record.md rewrites it: "The compiled checker gives a call its expected type ...", on the tight juxtaposition. The FACTS entry "Route A's generic container obligations still need body-level checks" omits `RR32` from row 437's types.
+- One FACTS sentence is made false, and record.md rewrites it: "The compiled checker gives a call its expected type ...", on the tight juxtaposition. The FACTS entry "Route A's generic container obligations still need body-level checks" omits `RR32` from R-437's types.
 
 ## 13. Commands worked out
 

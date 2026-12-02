@@ -1,6 +1,6 @@
 # Mechanical check of c15, the judge's files, base c124c6b65
 
-## Row 355, rewritten (1193 characters)
+## R-355, rewritten (1193 characters)
 - lengths: row 1193 of 1,200, claim 275 of 300, notes 695 of 700
 - reproducer `none`: exists
 - citations:
@@ -14,7 +14,7 @@
 - in the old line, not in the new: `Library/List.fsi:67-68`, `List.fsi`, `PureList.fsi`, `PureList.fsi:75`, `PureList.fss`
 - every check passes
 
-## Row 611, rewritten (1172 characters)
+## R-611, rewritten (1172 characters)
 - lengths: row 1172 of 1,200, claim 221 of 300, notes 698 of 700
 - reproducer `ProjectFortress/tests/XXXFunctionalMethodMeetOperator.fss`: exists
 - citations:
@@ -23,7 +23,7 @@
 - in the old line, not in the new: `OverloadedFunction.java`, `OverloadedFunction.java:1990-1994`, `b872d65a1`, `row 584`, `row 585`
 - every check passes
 
-## Row 395, rewritten (1174 characters)
+## R-395, rewritten (1174 characters)
 - lengths: row 1174 of 1,200, claim 287 of 300, notes 642 of 700
 - reproducer `ProjectFortress/tests/XXXCoercionTupleOverloadRungC.fss`: exists
 - citations:
@@ -33,7 +33,7 @@
 - in the old line, not in the new: `coercionFor`
 - every check passes
 
-## Row 397, rewritten (1082 characters)
+## R-397, rewritten (1082 characters)
 - lengths: row 1082 of 1,200, claim 275 of 300, notes 563 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXTupleVarFieldCompiledRungC.test`: exists
 - citations:
@@ -42,7 +42,7 @@
 - in the old line, not in the new: `:826-831`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:784`
 - every check passes
 
-## Row 722, rewritten (876 characters)
+## R-722, rewritten (876 characters)
 - lengths: row 876 of 1,200, claim 265 of 300, notes 408 of 700
 - reproducer `ProjectFortress/tests/XXXOpenRangeInferredIndexWalk.fss`: exists
 - citations:
@@ -51,7 +51,7 @@
 - in the old line, not in the new: `:4077:23-58`, `Library/FortressLibrary.fss:4075-4080`
 - every check passes
 
-## Row 773, rewritten (1059 characters)
+## R-773, rewritten (1059 characters)
 - lengths: row 1059 of 1,200, claim 270 of 300, notes 646 of 700
 - reproducer `none`: exists
 - citations:
@@ -59,7 +59,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 774, rewritten (1132 characters)
+## R-774, rewritten (1132 characters)
 - lengths: row 1132 of 1,200, claim 233 of 300, notes 700 of 700
 - reproducer `ProjectFortress/tests/XXXConditionalExtensionTypeTestWalk.fss`: exists
 - citations:
@@ -68,7 +68,7 @@
 - in the old line, not in the new: `Library/List.fsi:67`
 - every check passes
 
-## Row 342, rewritten (1057 characters)
+## R-342, rewritten (1057 characters)
 - lengths: row 1057 of 1,200, claim 209 of 300, notes 698 of 700
 - reproducer `none`: exists
 - citations:
@@ -80,7 +80,7 @@
 - in the old line, not in the new: `:197-201`, `interpreter_parsed_cache/FortressLibrary*`
 - every check passes
 
-## Row 384, rewritten (997 characters)
+## R-384, rewritten (997 characters)
 - lengths: row 997 of 1,200, claim 185 of 300, notes 695 of 700
 - reproducer `none`: exists
 - citations:
@@ -93,15 +93,15 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 355: row 355: rewritten (1193 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 611: row 611: rewritten (1172 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 395: row 395: rewritten (1174 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 397: row 397: rewritten (1082 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 722: row 722: rewritten (876 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 773: row 773: rewritten (1059 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 774: row 774: rewritten (1132 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 342: row 342: rewritten (1057 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 384: row 384: rewritten (997 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 355: R-355: rewritten (1193 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 611: R-611: rewritten (1172 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 395: R-395: rewritten (1174 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 397: R-397: rewritten (1082 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 722: R-722: rewritten (876 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 773: R-773: rewritten (1059 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 774: R-774: rewritten (1132 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 342: R-342: rewritten (1057 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 384: R-384: rewritten (997 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 9 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

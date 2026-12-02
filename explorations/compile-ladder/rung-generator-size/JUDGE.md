@@ -17,7 +17,7 @@ For bounds that start at 0, the two lines give the same answer on every slice th
 2. **The api's contract is relative to `bounds()`.** It says "Indexing. %i IN bounds()% must hold." (`Library/FortressLibrary.fsi:1289`). For ranges it says a range subscript is written "in order to narrow and bounds check the range %r%", and that the results are 0-based (`fsi:1292-1301`). The `(bounds())[r]` in that comment is advice on how to write the subscript, and the advice does what the contract asks only when the bounds start at 0:
    - A range subscripted by a range reads positions: `f = self.bounds.narrowToRange(r)` (`Library/RangeInternals.fss:1117-1121`).
    - A range's own bounds are its positions, `0` to `size-1` (`RangeInternals.fss:1008`).
-   - So `(5#3)[r]` checks `r` against `[0,1,2]`. This is row 674, asserted by `ProjectFortress/tests/RangeSubscriptPositions.fss`.
+   - So `(5#3)[r]` checks `r` against `[0,1,2]`. This is R-674, asserted by `ProjectFortress/tests/RangeSubscriptPositions.fss`.
 3. **The library never follows that advice.** It narrows by index (POSITIONS, **The library's own practice is the standard.**):
    - No library body writes `(bounds)[r]`. The only two occurrences are the comments themselves (`fss:1883`, `fsi:1299`).
    - Every range subscript of a value whose bounds may start above 0 narrows with `self.bounds.narrowToRange(r)`: the rank-1 arrays (`fss:2257`, `:2315`), rank 2 (`:2537`), rank 3 (`:2948`), `String` (`:4211`) and `Condition` (`:1405`).

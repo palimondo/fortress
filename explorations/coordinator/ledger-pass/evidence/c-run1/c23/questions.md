@@ -1,6 +1,6 @@
 # Questions for the prober, chunk c23
 
-## Row 853 (CONTESTED): does the compiled checker accept a pair nested only at a `Bottom` instance?
+## R-853 (CONTESTED): does the compiled checker accept a pair nested only at a `Bottom` instance?
 
 Question: does `fortress compile` accept, as a valid overload set, `f(g: Blue -> ZZ32)` beside `f[\T extends Red\](g: T -> ZZ32)` with `Red` and `Blue` objects, a pair that neither nests (except at `T = Bottom`) nor excludes, and that has no meet declaration?
 
@@ -31,4 +31,4 @@ Outcomes:
 
 ## `XXX` tests believed to pass now
 
-None. Row 871 notes that the `where` pair it describes runs compiled; no `XXX` test exists for it.
+None. R-871 notes that the `where` pair it describes runs compiled; no `XXX` test exists for it.

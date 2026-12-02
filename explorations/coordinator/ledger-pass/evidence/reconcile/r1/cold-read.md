@@ -1,20 +1,20 @@
-# Cold read: reconcile r1, clean.txt (rows 349, 71, 442, 732)
+# Cold read: reconcile r1, clean.txt (R-349, R-71, R-442, R-732)
 
 Read with `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` and its `references/` (records.md, compiler.md, tests-writing.md, library.md) only. The status words are listed in `records.md`, but their definitions live in the ledger's row template, which a cold reader may not open. I read `NEGATIVE-VERIFIED` as "the gap was reproduced and is open". That applies to all four rows.
 
-## Row 349
+## R-349
 
 - **Defect:** On the compiled path, the prelude has no `widen` on `ZZ64` and no `widen` or `narrow` on `ZZ`. The checker refuses `widen` of a `ZZ64` and `narrow` of a `ZZ`, while walk runs both. One thing does work: `narrow` of a `ZZ32` (43) compiles, because the argument is coerced to `ZZ64` and `ZZ64`'s `narrow` runs. It gives 43 on both paths.
 - **Where:** Compiled path only. The prelude is `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:103-145` (`trait ZZ`) and `:147-208` (`trait ZZ64`, which has only `narrow`); the coercion is `CompilerBuiltin.fss:580`. Walk's declarations are `Library/FortressLibrary.fsi:646` and `:698-699`, at de6d905f5.
-- **Reproduce:** Run `ProjectFortress/compiler_tests/XXXZZNarrowRungP.test` through `harness-one.sh` or `junit.sh`. Its name suggests it covers only the `narrow`-of-`ZZ` half. Nothing says which test holds the `widen`-of-`ZZ64` half. The likeliest reading is row 442's tests or the skeptic probe `SK3Tower.fss`, read with `git show ab067d9b6^:explorations/compile-ladder/rung-int-conversions/probes/skeptic/SK3Tower.fss`.
-- **Status:** Leave it. Do not add the methods to the prelude (compiler.md bans prelude declarations). The `narrow` half waits on P-161 landing. The `widen` half closes at the switch-over, together with row 442.
+- **Reproduce:** Run `ProjectFortress/compiler_tests/XXXZZNarrowRungP.test` through `harness-one.sh` or `junit.sh`. Its name suggests it covers only the `narrow`-of-`ZZ` half. Nothing says which test holds the `widen`-of-`ZZ64` half. The likeliest reading is R-442's tests or the skeptic probe `SK3Tower.fss`, read with `git show ab067d9b6^:explorations/compile-ladder/rung-int-conversions/probes/skeptic/SK3Tower.fss`.
+- **Status:** Leave it. Do not add the methods to the prelude (compiler.md bans prelude declarations). The `narrow` half waits on P-161 landing. The `widen` half closes at the switch-over, together with R-442.
 - **Could not resolve:**
   - "P-161 (not yet landed) deletes `ZZ`'s `narrow` and `widen`". This is unclear wording, and it matters. The claim says the prelude's `ZZ` already lacks both, so the deletion must be in walk's library (`FortressLibrary.fsi:698-699`). That would close the gap by taking the methods out of walk, not by adding them to the compiled path. The row does not say which library, or what the specification says about `narrow` and `widen` on `ZZ`. A worker cannot tell whether `XXXZZNarrowRungP` asserts the specification's answer, as an `XXX` test must, or an answer that P-161 will make wrong.
-  - "its probe": unclear wording. "its" can refer to row 442 or to the `widen` half.
+  - "its probe": unclear wording. "its" can refer to R-442 or to the `widen` half.
   - "rung W's skeptic" against the test suffix `RungP`: provenance only, and it does not block.
-  - "full text: history, row 349": clear. It points to the history file.
+  - "full text: history, R-349": clear. It points to the history file.
 
-## Row 71
+## R-71
 
 - **Defect:** On the compiled path, `import List` fails. `Library/List.fsi` and `Library/CovariantCollection.fsi`, which `List.fsi` imports, name eight types that the compiler's prelude does not declare: `ZeroIndexed`, `LexicographicOrder`, `Comprehension`, `BigReduction`, `MonoidReduction`, `Indexed`, `ImmutableArray` and `Array`. Walk runs the same program to `PASS`. `HasRank` and `Maybe` are declared, so they are not part of the gap.
 - **Where:** Compiled path, at the checker. The refusals are raised inside the two apis, at the cited lines: 6 in `CovariantCollection.fsi` and 6 in `List.fsi`, which matches the 12 errors.
@@ -25,7 +25,7 @@ Read with `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` and its `referenc
   - `tests/` is an unclear path: no root is given.
   - Otherwise clear.
 
-## Row 442
+## R-442
 
 - **Defect:** The compiled path's prelude lacks number conversions and operations that the specification states:
   - coercions of `ZZ32` and integer literals into `RR64`, and of `NN32` into `ZZ64`;
@@ -48,11 +48,11 @@ Read with `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` and its `referenc
   - "promotion" of an `NN32` with a `ZZ32": a concept the skill does not cover. The skill describes the number types as siblings with `coerce`, but says nothing of a promotion rule or a join of number types.
   - "the revised number chapters": unclear wording. Revised by whom, and when? The cells cite `Specification/`, not a revision.
   - Citing "Rational Numbers" in `numbers.tex` for conversions into `RR64` reads oddly. It may be the right section, but the row does not say why.
-  - The class: this row is `implementation gap (prelude)`, while row 349 is `library gap vs spec (prelude)`, for the same kind of gap. It is unclear what the difference tells a worker.
-  - The `widen` of `ZZ64` that row 349 hands to this row is not in this row's list.
+  - The class: this row is `implementation gap (prelude)`, while R-349 is `library gap vs spec (prelude)`, for the same kind of gap. It is unclear what the difference tells a worker.
+  - The `widen` of `ZZ64` that R-349 hands to this row is not in this row's list.
   - "Also gated:" is clear: these tests also record the row.
 
-## Row 732
+## R-732
 
 - **Defect:** An object can extend a trait from an imported api, where the method body lives in the component that implements the api, and where that trait is not first in the object's `extends` clause. The code generator then gives the object no forwarder for that method. A call such as `pick(O)` dies at run time with `AbstractMethodError`. With the trait first in the clause, the method is inherited through the JVM class hierarchy and the call works. Walk works in either order.
 - **Where:** Compiled path, in the code generator: `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:968` (`dumpMethodChaining` forwards only declarations with a body, and the api's declaration has none) and `:934-940` (the first trait goes through the class hierarchy), at c124c6b65.

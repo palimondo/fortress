@@ -18,7 +18,7 @@ Then the global questions:
 - Did the rung use the library's own way for the same family, or a local device?
 - Did anything that should have reached him stop in a report?
 
-**A structural fact first.** Every rung of both batches builds a decision Pavol took by name: batch 3.5 builds rows 335, 334, 333 and 346 (`POSITIONS.md:53-56`) with the riders of `:59`; batch 4 builds route A's first rung (`:69`), the `nat` plan (`:46`, `:70`), row 379's count (`:65`) and rows 380 and 381 (`:66`). So the review separates what he decided from what a rung decided inside itself, and judges only the second as the rung's.
+**A structural fact first.** Every rung of both batches builds a decision Pavol took by name: batch 3.5 builds R-335, R-334, R-333 and R-346 (`POSITIONS.md:53-56`) with the riders of `:59`; batch 4 builds route A's first rung (`:69`), the `nat` plan (`:46`, `:70`), R-379's count (`:65`) and R-380 and R-381 (`:66`). So the review separates what he decided from what a rung decided inside itself, and judges only the second as the rung's.
 
 **One decision is not yet on record.** The brief for this review carries Pavol's decision of 2026-09-27 on a size's range: a `nat` is an ℕ32 value, as `Specification/basic/trait-parameters.tex:82-90` says. `POSITIONS.md` at `595c5fdec` does not hold it yet. It is used below as the brief states it.
 
@@ -40,7 +40,7 @@ Claims marked "by reading" were not run. Nothing was built and no program was ru
 - `LSHIFT`/`RSHIFT` on the compiler prelude's `ZZ32` and `ZZ64` call four new natives with the smart-shift rule: `intBitLeftShift`/`intBitRightShift` (`ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleIntArith.java:353-362`) and the `long` twins (`simpleLongArith.java:322-331`). They are bound at `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:72-73` and `:198-199` and called from the bodies at `:647-648` and `:736-737`.
 - All sixteen `x == -x` guards are gone. Twelve test the minimum (`simpleIntArith.java:80`, `:85`, `:90`, `:274`, `:279`, `:284`; `simpleLongArith.java:80`, `:85`, `:90`, `:249`, `:254`, `:259`). The two long multiplies are `Math.multiplyExact` (`simpleLongArith.java:72`, `:241`).
 - `ZZ64.narrow` and `NN64.narrow` keep the low 32 bits, through the wrapping natives the prelude already imported. Rung W's five throw assertions are reversed.
-- Test: `ProjectFortress/compiler_tests/IntSemanticsRungB.fss`. At the review's repair, the compiled `ZZ`'s `<<<` refuses an unrepresentable shift before allocating it (`simpleArbitraryPrecisionArith.java:93-102`, row 386).
+- Test: `ProjectFortress/compiler_tests/IntSemanticsRungB.fss`. At the review's repair, the compiled `ZZ`'s `<<<` refuses an unrepresentable shift before allocating it (`simpleArbitraryPrecisionArith.java:93-102`, R-386).
 
 ### Standard 1: the specification
 
@@ -69,7 +69,7 @@ No finding against the specification.
 - **Built twice.** By design: the batch was split by path because that was the only split with disjoint files (`CLIMB-BATCH-3.5.md:13`), and one shared table makes the paths agree. The review measured 22 further cases agreeing on the merged tree (`climb-batch-3.5/RECORD.md:69`).
 - **The library's way.** Yes.
 - **What reached Pavol.** B's report says that `NN64` is left with no checked narrowing on the compiled path (`REPORT.md` section 7). That stayed in the report. The wider fact is below, finding 4: after the switch-over nothing in the library narrows with a check.
-- **One switch-over note.** `IntSemanticsRungB.fss:132-134` pins `DOTCROSS` saturating, the prelude's reversed spelling. The file is on the respelling list of row 348 (`explorations/reviews/wrap-dependent-code.md:171`). But the one library declares no saturating family yet (`POSITIONS.md:81`, "The saturating family waits for a step of its own"), so those lines need a home when that step comes, not only a respelling.
+- **One switch-over note.** `IntSemanticsRungB.fss:132-134` pins `DOTCROSS` saturating, the prelude's reversed spelling. The file is on the respelling list of R-348 (`explorations/reviews/wrap-dependent-code.md:171`). But the one library declares no saturating family yet (`POSITIONS.md:81`, "The saturating family waits for a step of its own"), so those lines need a home when that step comes, not only a respelling.
 
 ### Verdict: in the spirit
 
@@ -81,12 +81,12 @@ Every rule is Pavol's, each native follows a team precedent in its own file, and
 
 - The four fixed widths' shifts reverse on a negative count (`Int.java:180-192`, `Long.java:192-205`, and the `NN32` and `UnsignedLong` pairs). The count is read once, by the class of its value (`Int.shiftCount`, `Int.java:261-272`).
 - ℤ's shift count is exact at any size. An unrepresentable left shift raises a catchable `IntegerOverflow`, refused by a bit-length check before the JVM allocates it (`BigNum.java:240-254`, the check at `:247`).
-- `GCD` and `LCM` are nonnegative, with a catchable overflow (`Int.java:134-148`, `:274-284`; `Long.java:148-162`; `BigNum$Lcm`). At the repair, `NN32` and `NN64` `0 LCM 0` answer 0 (row 385).
+- `GCD` and `LCM` are nonnegative, with a catchable overflow (`Int.java:134-148`, `:274-284`; `Long.java:148-162`; `BigNum$Lcm`). At the repair, `NN32` and `NN64` `0 LCM 0` answer 0 (R-385).
 - `ZZ64.narrow` truncates (`Long.java:248-252`).
 - A native can raise a Fortress exception: `Int.overflow()` (`Int.java:256-259`), with the name as a `WellKnownNames` constant (`ProjectFortress/src/com/sun/fortress/compiler/WellKnownNames.java:86`).
 - The specification's `shift(self, k:AnyIntegral): ZZ` is declared on `trait ZZ` (`Library/FortressLibrary.fsi:605`, body `Library/FortressLibrary.fss:983`). The 49 parameters and one local named `shift` in the library are renamed `amount`.
 - `BigNum.toB` reads an `NN64` of 2^63 or more exactly. Two lines of the team's `ProjectFortress/tests/RangePrototype.fss` (`:66`, `:171`) compute the signed stride explicitly.
-- Test: `ProjectFortress/tests/IntSemanticsRungI.fss`. At the repair: row 379's expected failure `ProjectFortress/tests/XXXFixedWidthOverflowRungB.fss` and row 383's `ProjectFortress/compiler_tests/XXXShiftDeclRungI.fss`.
+- Test: `ProjectFortress/tests/IntSemanticsRungI.fss`. At the repair: R-379's expected failure `ProjectFortress/tests/XXXFixedWidthOverflowRungB.fss` and R-383's `ProjectFortress/compiler_tests/XXXShiftDeclRungI.fss`.
 
 ### Standard 1: the specification
 
@@ -111,7 +111,7 @@ Every device is one the file or the tree already has:
 ### The global questions
 
 - **Later phases: the flattening.** Batch 6 kept I's declarations. `shift` is declared on ℤ only. On the flat tower a `ZZ32` receiver reaches it by coercion (ℤ coerces from the four fixed widths, `Library/FortressLibrary.fsi:594-600`), which the gated `IntSemanticsRungI.fss:104` still asserts.
-- **Later phases: the switch-over.** `shift` becomes a reserved name on the compiled path then (`POSITIONS.md:67`), and row 383's gated file is to be promoted. That file builds its receiver with `(3).asZZ` (`XXXShiftDeclRungI.fss:8`), a getter of the compiler prelude that the one library does not declare. So at the switch-over it fails on that name before it can be promoted. One respelled line. The compiled helpers for I's rules are B's section above.
+- **Later phases: the switch-over.** `shift` becomes a reserved name on the compiled path then (`POSITIONS.md:67`), and R-383's gated file is to be promoted. That file builds its receiver with `(3).asZZ` (`XXXShiftDeclRungI.fss:8`), a getter of the compiler prelude that the one library does not declare. So at the switch-over it fails on that name before it can be promoted. One respelled line. The compiled helpers for I's rules are B's section above.
 - **Pavol's choices.** None taken by the rung beyond what the brief left it: the renames are the specification's, and the ℤ overflow was left to the rung (`CLIMB-BATCH-3.5.md:43`).
 - **Built twice.** By design, as for B.
 - **The library's way.** Yes, throughout.
@@ -134,7 +134,7 @@ The batch built the rules for `LSHIFT`, `RSHIFT` and `narrow` and the overflow o
 
 - Under walk, a value that its declared type's lifted `coerce_` accepts is converted in three places: a single function's, constructor's, method's or native's parameter; an overloaded call once no overload applies without coercion; a typed binding or assignment, a tuple element by element.
 - The overloaded case sits at the team's TODO: `bestMatch` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:787-802`) calls `bestMatchWithCoercion` (`:821-852`). The converted arguments are dispatched as an ordinary call (`Coercions.java:199` onward).
-- A new file, `Coercions.java` (271 lines). Twelve interpreter tests and four compiled ones, eleven rows (387-397).
+- A new file, `Coercions.java` (271 lines). Twelve interpreter tests and four compiled ones, eleven rows (R-387, R-388, R-389, R-390, R-391, R-392, R-393, R-394, R-395, R-396, R-397).
 
 ### Standard 1: the specification
 
@@ -159,7 +159,7 @@ Route A needs walk to convert before the tower is flattened (`POSITIONS.md:69`).
 ### The global questions
 
 - **Later phases.**
-  - Answer 8 waits on row 388, a generic function's parameter not converted: C skips generic overloads in its pass (`OverloadedFunction.java:826`). That is phase 3 work, as answer 8 says (`POSITIONS.md:107`).
+  - Answer 8 waits on R-388, a generic function's parameter not converted: C skips generic overloads in its pass (`OverloadedFunction.java:826`). That is phase 3 work, as answer 8 says (`POSITIONS.md:107`).
   - Answer 9's walk rung, dispatch by declared domains (`POSITIONS.md:108`), rewrites the same `bestMatch` C extended. The coercion pass has to be carried into it.
   - If the checker is ever run on walk's programs (`POSITIONS.md:15`), static resolution replaces C's run-time choice and route A's price with it. Nothing to undo now.
 - **Built twice.** The specificity relation now exists once per path (`Coercions.noLessSpecific` beside `CoercionOracle`). That is inherent to two paths.
@@ -167,7 +167,7 @@ Route A needs walk to convert before the tower is flattened (`POSITIONS.md:69`).
 - **What reached Pavol.** C's judge sent four points (`explorations/compile-ladder/rung-interp-coercion/JUDGE.md:85-110`).
   - The stop (1) was answered: "(a), push" (`POSITIONS.md:80`).
   - Route A's price in its general form (2) and the judge's scope for tuples (3 in the report, 4 in the judge) went to the plan's parked list as one line each (`PLAN.md:122`; `explorations/coordinator/open-items-2026-09-26.md:119-123`, which itself says such a decision is to be flagged to him). The tuple scope is a judge's decision. By `POSITIONS.md:124`, a decision recorded in one line is not made. Finding 2.
-  - The specification's own ZZ32/ZZ64/ZZ128 coercion example (3), row 394, was sent "for rung S's record". Neither rung S nor rung T made it. The example still contradicts the definition it illustrates (`conversions-coercions.tex:555-582` against `:477-484`), though T edited that file (`d9c415395`). Finding 3.
+  - The specification's own ZZ32/ZZ64/ZZ128 coercion example (3), R-394, was sent "for rung S's record". Neither rung S nor rung T made it. The example still contradicts the definition it illustrates (`conversions-coercions.tex:555-582` against `:477-484`), though T edited that file (`d9c415395`). Finding 3.
 - **One wrong premise of the batch record,** that overloaded methods share the per-argument cache, was caught and noted at the gather (`climb-batch-4/RECORD.md:106`).
 
 ### Verdict: in the spirit
@@ -212,14 +212,14 @@ Each piece copies a team shape:
 - **Later phases: the size-arithmetic fork.** This is the finding of this review for phase 3 and phase 5.
   - The minimal design refuses a product of sizes. The one library's own storage for rank 2 and rank 3 is declared with one: `__DefaultArray2` (`Library/FortressLibrary.fss:2517-2519`), `__DefaultMatrix` (`:2665-2667`) and `__DefaultArray3` (`:2888-2890`), each with `mem: PrimitiveArray[\T, (s0 s1)\]` or `(s0 (s1 s2))`.
   - W1 measured 11 errors of this kind ("Arithmetic on nat static arguments is not supported", `explorations/perf-probes/prelude/switch-over-distance.md:93`).
-  - The array-design review called the choice "a decision, not a default": teach the checker the arithmetic, or rewrite the storing objects (`explorations/reviews/array-design-review.md:57-63`). Pavol's row-40 answer carried three of that review's findings to the array design, not this one (`POSITIONS.md:76`).
+  - The array-design review called the choice "a decision, not a default": teach the checker the arithmetic, or rewrite the storing objects (`explorations/reviews/array-design-review.md:57-63`). Pavol's R-40 answer carried three of that review's findings to the array design, not this one (`POSITIONS.md:76`).
   - Phase 3 drives the full measurement down before the switch-over (`POSITIONS.md:111`), and its list names no item for these errors (`PLAN.md:53-55`). The draft of batch 7, phase 3's first batch, does not name them either (`explorations/coordinator/CLIMB-BATCH-7.md` on the branch `plan-batch-7`, `7090f9595`).
   - microGPT's matrices are this storage: its vocabulary makes them with `array2` (`explorations/run-c4/src/FlatArrays.fss:40`, `:59`).
   - Finding 1.
 - **Later decisions: the size range of 2026-09-27.** N's checker accepts a literal size of any magnitude: there is no range case beside the arithmetic refusal, and `nEq` compares literals exactly (`Formula.scala:100-105`). The checker also types a size read as a value `IntLiteral` (the team's `KindEnv.getType`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala:64-70`), not ℕ32 or ℤ32. Both now go against the decision. Rung Z built on the second (batch 5's review, finding 3). No new decision is needed. It is one small rung, finding 5.
 - **Built twice.** No.
 - **The library's way.** Yes.
-- **One detail.** Since the grammar has no negative literal, an `int` size can only be negative through another parameter, and the named error says `nat` for an `int` parameter (row 307's note). For the record.
+- **One detail.** Since the grammar has no negative literal, an `int` size can only be negative through another parameter, and the named error says `nat` for an `int` parameter (R-307's note). For the record.
 
 ### Verdict: in the spirit
 
@@ -251,13 +251,13 @@ It is the library's own contract, two declarations, no Java.
 
 ### What the stop left
 
-- **In the tree.** No source. `XXXFixedWidthOverflowRungB.fss` stays row 379's expected failure; the rename was made and undone on the branch (`climb-batch-4/RECORD.md:119`). The 42 files of `explorations/compile-ladder/rung-walk-overflow/` came in, among them `natives.patch`. Batch 6's follow-up takes that patch as the signed half's shape (`explorations/coordinator/CLIMB-BATCH-6.md:187`).
-- **In the record.** Row 403, the library's reliance on wrapping, opened on the judge's advice. Notes on rows 379 and 146. `FACTS.md:97` with its superseded note. A handover paragraph.
+- **In the tree.** No source. `XXXFixedWidthOverflowRungB.fss` stays R-379's expected failure; the rename was made and undone on the branch (`climb-batch-4/RECORD.md:119`). The 42 files of `explorations/compile-ladder/rung-walk-overflow/` came in, among them `natives.patch`. Batch 6's follow-up takes that patch as the signed half's shape (`explorations/coordinator/CLIMB-BATCH-6.md:187`).
+- **In the record.** R-403, the library's reliance on wrapping, opened on the judge's advice. Notes on R-379 and R-146. `FACTS.md:97` with its superseded note. A handover paragraph.
 - **The glyph.** O's `REPORT.md` still writes the wraparound product as "⊙̇" (`:104`, `:106`, `:124`). The judge corrects it to ⨰ (`DOTTIMES`) (`JUDGE.md:56`). That is the method's way of keeping a worker's text, and `record.md` was corrected.
 
 ### The three standards
 
-- **The specification** settles row 379 against walk (`opr-overview.tex:155`, `:196`) and gives code that means to wrap its own operators (`:172-176`, `:205-209`). The judge said exactly this (`JUDGE.md:14-17`).
+- **The specification** settles R-379 against walk (`opr-overview.tex:155`, `:196`) and gives code that means to wrap its own operators (`:172-176`, `:205-209`). The judge said exactly this (`JUDGE.md:14-17`).
 - **The team's built intent.** The judge found the 2011 prelude's wrapping set as the team's precedent (`JUDGE.md:57-61`).
 - **The design record.** The judge made the global point that keeping walk wrapping only postpones the repair to the switch-over, because the compiled path already throws (`JUDGE.md:52-55`).
 
@@ -276,38 +276,38 @@ Each has what it would take to fix.
    - The ways: (a) the checker compares a size expression by its structure, folding literal products, which by reading covers the three fields; (b) the storage objects are rewritten to carry the product at run time, a departure from the library's text; (c) full arithmetic in the checker.
    - Cost: (a) is one small checker rung in phase 3 and leaves the array design free to replace the store later. (b) belongs to the array design, after the switch-over. (c) is larger.
    - Default: (a), in phase 3.
-2. **Two of rung C's points reached you only as a line each in the parked list.** One: walk and the compiled run pick different overloads whenever an argument's static type needs a coercion but its value already matches another overload (`XXXCoercionStaticNarrowRungC`). Two: the judge chose to convert plain tuple bindings and leave an overloaded function's tuple parameter and tuple-typed fields unconverted (row 395).
+2. **Two of rung C's points reached you only as a line each in the parked list.** One: walk and the compiled run pick different overloads whenever an argument's static type needs a coercion but its value already matches another overload (`XXXCoercionStaticNarrowRungC`). Two: the judge chose to convert plain tuple bindings and leave an overloaded function's tuple parameter and tuple-typed fields unconverted (R-395).
    - Fix: one message each, best with phase 3's walk dispatch rung, which rewrites the same code.
    - Default: take both as landed.
-3. **The specification is behind these batches in two places.** The integer rules of 2026-09-22 (the smart shift, the reversed negative count, `narrow` truncating, the overflow of an unrepresentable ℤ shift) are written in no specification text and no api comment. And row 394, the specification's own coercion example that contradicts its definition, was sent to rung S and never revised.
+3. **The specification is behind these batches in two places.** The integer rules of 2026-09-22 (the smart shift, the reversed negative count, `narrow` truncating, the overflow of an unrepresentable ℤ shift) are written in no specification text and no api comment. And R-394, the specification's own coercion example that contradicts its definition, was sent to rung S and never revised.
    - Fix: comments on `Integral`'s shift pair and the `narrow`/`widen` declarations in `Library/FortressLibrary.fsi` (the specification's library chapter is generated from them), or one passage in `basic-integers.tex` in the S1 form; and the `excludes` clauses added to the example at `conversions-coercions.tex:555-582` with a callout.
    - Cost: one small specification rung with a PDF rebuild. No code.
 4. **After the switch-over nothing in the library narrows with a check.** `narrow` truncates on every width on both paths (`Long.java:248-252`, `UnsignedLong.java:241-244`, `BigNum.java:286-289`), as you decided. The one checked spelling, the 2011 prelude's `asZZ32` getter (`CompilerBuiltin.fsi:150`, body `CompilerBuiltin.fss:581`), leaves with the prelude. Five compiled test files call such getters.
    - Fix: a checked narrowing in the library's own form, a getter that throws or a method that returns `Maybe` as `RR64.check` does (`Library/FortressLibrary.fsi:301-304`), chosen with the switch-over's respelling.
    - Cost: a few declarations and natives.
    - Default: carry the 2011 prelude's checked getters into the one library at the switch-over.
-5. **Your size-range decision of today needs a small rung, and a line in POSITIONS.** The checker accepts a literal size of any magnitude and types a size read as a value as `IntLiteral`. Rung Z's test gates sizes up to 2^64-1, and walk's row 418 is framed around 32-bit reading.
-   - Fix: refuse a literal size outside ℕ32 (ℤ32 for `int`) beside the arithmetic refusal. Type a size value as ℕ32 or ℤ32 in `KindEnv.getType`. Change `NatRtBigSize`'s expectations, and re-state row 418.
+5. **Your size-range decision of today needs a small rung, and a line in POSITIONS.** The checker accepts a literal size of any magnitude and types a size read as a value as `IntLiteral`. Rung Z's test gates sizes up to 2^64-1, and walk's R-418 is framed around 32-bit reading.
+   - Fix: refuse a literal size outside ℕ32 (ℤ32 for `int`) beside the arithmetic refusal. Type a size value as ℕ32 or ℤ32 in `KindEnv.getType`. Change `NatRtBigSize`'s expectations, and re-state R-418.
    - Cost: one small rung across the checker, the loader's value emission and three tests. No new decision.
 
 ## Smaller findings, for the record
 
 - Two judges' observations have no ledger row: the tuple shifts of `Library/RangeInternals.fss:663`, `:667`, `:783`, `:787`, `:1355`, `:1359`, and `NN32$Lcm`'s sign-extended operands (`NN32.java:147`; by hand, `2147483648 LCM 7` gives 2147483646). A probe and a row each. The second fix is `Unsigned.toLong` on both operands, as `NN32$Gcd` does at `:141`.
 - For the switch-over's native list: B's shift natives take a primitive count while K's pair takes `AnyIntegral`; `GCD`/`LCM` have no compiled helper; the unsigned shifts have none with I's rules. `PLAN.md:61`'s counts predate batch 3.5.
-- Row 383's gated file uses the prelude getter `(3).asZZ` (`XXXShiftDeclRungI.fss:8`) and needs one respelled line before it can be promoted at the switch-over.
+- R-383's gated file uses the prelude getter `(3).asZZ` (`XXXShiftDeclRungI.fss:8`) and needs one respelled line before it can be promoted at the switch-over.
 - `IntSemanticsRungB.fss:132-134` asserts saturation, a family the one library does not declare yet. It needs a home when that step comes.
 - Answer 9's checker rung rewrites `satisfiesReturnTypeRule`, where rung N's decision 2 sits (`OverloadingOracle.scala:90-106`).
 - Rung I changed two lines of the team's `RangePrototype.fss` without listing them for Pavol, the values kept.
 - Rung O's count could have been a planning probe (`POSITIONS.md:51`; `CLIMB-BATCH-4.md:27`).
 - `FACTS.md:92` cites the shift declarations at their pre-flattening lines (`Library/FortressLibrary.fss:688-691`, `.fsi:491-492`, `:431-432`, `:530-531`, `:544`). They are `.fss:740-743`, `.fsi:537-538`, `:454-455`, `:586-587` and `:605` today.
-- An `int` size cannot be negative except through another parameter, and the refusal's message says `nat` for `int` (row 307's note).
+- An `int` size cannot be negative except through another parameter, and the refusal's message says `nat` for `int` (R-307's note).
 
 ## What went right, globally
 
 - Batch 3.5's shared table made the two paths agree by construction, and the review found 22 more cases agreeing (`climb-batch-3.5/RECORD.md:69`).
 - Rung O's stop worked as designed. Its judge saw past the rung to the switch-over and to the team's 2011 precedent, and Pavol chose the specification's own spelling from that.
 - Rung C's stop held the batch's push until Pavol answered.
-- The batch-level judges enforced the three-homes rule over rung-level reasons (rows 379 and 383 gated, rows 385 and 386 repaired).
+- The batch-level judges enforced the three-homes rule over rung-level reasons (R-379 and R-383 gated, R-385 and R-386 repaired).
 - Rung K and rung N were built from the library's and the checker's own shapes. Rung N's one consequential decision reached Pavol and stands.
 
 ## What I did not do

@@ -60,7 +60,7 @@
 1. Sources: compile-ladder/rung-spec-ranges/decision-record.md sections 2 and 3 (found: "## 2. What the revision states..." :16, "## 3. Per passage" :26).
 2. Commit: 1st a74f5a2b7; rewritten 17c6052bb.
 3. Cited by: F-169.
-4. Exists: Specification/basic/expressions/ranges.tex found; `testSpecData` target found at build.xml:1457. Row 485 FIXED (agrees: entry says "fixed").
+4. Exists: Specification/basic/expressions/ranges.tex found; `testSpecData` target found at build.xml:1457. R-485 FIXED (agrees: entry says "fixed").
 5. Said elsewhere: grep 'a#n|range of ZZ32|ranges over' in R/revival-changes.md, R/library.md: no hit. F-114 named by entry (not checked).
 6. Curator: none.
 
@@ -68,7 +68,7 @@
 1. Sources: compile-ladder/rung-spec-comprises/decision-record.md section 2 (:11-20), found.
 2. Commit: 1st a74f5a2b7; rewritten d8e0cd28e.
 3. Cited by: F-62.
-4. Exists: Specification/basic/traits.tex found. Rows 407, 487, 489, 490 all NEGATIVE-VERIFIED (agree: departures/open). F-121 named (not checked).
+4. Exists: Specification/basic/traits.tex found. R-407, R-487, R-489, R-490 all NEGATIVE-VERIFIED (agree: departures/open). F-121 named (not checked).
 5. Said elsewhere: R/revival-changes.md:30 "**A `comprises` clause speaks of values (P-60).** Every value of the trait that declares it is a value of a listed type. So a generic trait need not be listed if every type below it is below a listed type, ..."; F-175 (FACTS.md:338).
 6. Curator: none.
 
@@ -84,7 +84,7 @@
 1. Sources: compile-ladder/rung-instance-bound/REPORT.md (found, :1-192); Specification/basic/inference.tex (found).
 2. Commit: 1st a74f5a2b7; rewritten f54ffac90; later rewrites 7daf51fe8, 567c36dad, 7858d0e97 (2026-11-17).
 3. Cited by: F-169, F-273.
-4. Exists: ProjectFortress/compiler_tests/XXXInferPromoteNN32.{fss,test}, InferLoneBound*.fss/.test (compiler_tests), tests/InferLone{BoundMentionsParamWalk,BoundWalk,UnboundedWalk}.fss: all found. Row 442 NEGATIVE-VERIFIED (prelude lacks NN32 to ZZ64; agrees); row 587 NEGATIVE-VERIFIED (BottomType for function expression; agrees). P-46, P-48, P-49 named.
+4. Exists: ProjectFortress/compiler_tests/XXXInferPromoteNN32.{fss,test}, InferLoneBound*.fss/.test (compiler_tests), tests/InferLone{BoundMentionsParamWalk,BoundWalk,UnboundedWalk}.fss: all found. R-442 NEGATIVE-VERIFIED (prelude lacks NN32 to ZZ64; agrees); R-587 NEGATIVE-VERIFIED (BottomType for function expression; agrees). P-46, P-48, P-49 named.
 5. Said elsewhere: R/revival-changes.md:68 "**A type parameter that a call does not fix takes its bound, not Scala's `Nothing` (P-48).** The checker takes the intersection of its upper bounds, ..."; F-141 (FACTS.md:237).
 6. Curator: none.
 
@@ -92,7 +92,7 @@
 1. Sources: compile-ladder/rung-spec-overloading/decision-record.md sections 3 and 4 (:76-84, :86-91), found; Specification/advanced/overloading.tex found.
 2. Commit: 1st a74f5a2b7; rewritten 576b4c287; later 7858d0e97, 61b50cd34 (2026-11-24 08:12Z).
 3. Cited by: F-50; R/sources.md:792, :1652 (maintenance file).
-4. Exists: OverloadingChecker.scala (checkBoundAny) found at ProjectFortress/src/com/sun/fortress/scala_src/typechecker/. Rows: 398 FIXED, 534 FIXED (agree: "fixed", "since row 534's fix"); 1048, 537, 539, 779, 780 NEGATIVE-VERIFIED (agree).
+4. Exists: OverloadingChecker.scala (checkBoundAny) found at ProjectFortress/src/com/sun/fortress/scala_src/typechecker/. Rows: 398 FIXED, 534 FIXED (agree: "fixed", "since R-534's fix"); 1048, 537, 539, 779, 780 NEGATIVE-VERIFIED (agree).
 5. Said elsewhere: R/revival-changes.md:13 "Where a declaration has static parameters, exclusion is read over the whole tuple of parameter types (P-152)."; F-27 (FACTS.md:21) walk load check.
 6. Curator: none.
 
@@ -100,7 +100,7 @@
 1. Sources: compile-ladder/rung-spec-overloading/decision-record.md sections 8 and 9 (:118-138; :140-145), found; Specification/appendices/changes.tex found (lines :3486-3681 not re-read).
 2. Commit: 1st a74f5a2b7; rewritten 576b4c287; many later rewrites, commits f56d6516c, 7daf51fe8, d89fc0fda, 567c36dad, 7858d0e97.
 3. Cited by: none in FACTS/POSITIONS; R/sources.md:793 (maintenance file).
-4. Exists: rows 487 NEGATIVE-VERIFIED (agrees); 546 NEGATIVE-VERIFIED (agrees); 547 CONTESTED (entry states it as a departure without saying contested). P-60 named.
+4. Exists: R-487 NEGATIVE-VERIFIED (agrees); 546 NEGATIVE-VERIFIED (agrees); 547 CONTESTED (entry states it as a departure without saying contested). P-60 named.
 5. Said elsewhere: R/revival-changes.md:30 (P-60) "A `comprises` clause speaks of values"; F-171 (FACTS.md:334).
 6. Curator: none.
 
@@ -108,7 +108,7 @@
 1. Sources: none (no report holds it; history says Appendix I's entry "When two sizes are the same" is the source). Specification/basic/types-vals-vars.tex and Specification/appendices/grammars/concrete-syntax.tex found.
 2. Commit: 1st a74f5a2b7; cut to form c01b3bf30.
 3. Cited by: none; R/sources.md:794 (maintenance file).
-4. Exists: ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/IntNat.java found; `unifyStaticArg` at :127 (cited :126-147; the method ends near :146). Row 767 NEGATIVE-VERIFIED (agrees). F-146, F-222 named (F-146 at FACTS.md:242).
+4. Exists: ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/IntNat.java found; `unifyStaticArg` at :127 (cited :126-147; the method ends near :146). R-767 NEGATIVE-VERIFIED (agrees). F-146, F-222 named (F-146 at FACTS.md:242).
 5. Said elsewhere: R/revival-changes.md:83 "**Sizes are compared by their written form (P-55).** The checker checks sizes against their kind, ... Two sizes are equal when they are written alike after ..."; F-146.
 6. Curator: none.
 
@@ -132,7 +132,7 @@
 1. Sources: compile-ladder/rung-spec-integer-rules/decision-record.md section 4 decision 6 (:37-51), found; Specification/basic/conversions-coercions.tex found (lines :558-574, :641 not re-read; history says lines moved 2026-11-09).
 2. Commit: added 2026-10-22 12:13Z (split from F-172); rewritten 7daf51fe8 (2026-11-09).
 3. Cited by: none.
-4. Exists: ProjectFortress/tests/CoercionMostSpecificRungC.fss found (no .test file listed by ls tests/CoercionMostSpecificRungC*). Row 394 FIXED (agrees: "fixed").
+4. Exists: ProjectFortress/tests/CoercionMostSpecificRungC.fss found (no .test file listed by ls tests/CoercionMostSpecificRungC*). R-394 FIXED (agrees: "fixed").
 5. Said elsewhere: none found (grep ZZ128|CoercionMostSpecific in FACTS and R/revival-changes.md: only F-272).
 6. Curator: none.
 
@@ -140,7 +140,7 @@
 1. Sources: compile-ladder/rung-spec-overloading/decision-record.md sections 5 and 6 (:93-101, :103-111), found; Specification/basic/overloading.tex found (:312-349 not re-read).
 2. Commit: added 2026-10-22 12:13Z (clarity pass, split from F-175).
 3. Cited by: none.
-4. Exists: compiler_tests/XXXGenericInstanceUnfixed.{fss,test} found. Rows 538, 496 NEGATIVE-VERIFIED (agree).
+4. Exists: compiler_tests/XXXGenericInstanceUnfixed.{fss,test} found. R-538, R-496 NEGATIVE-VERIFIED (agree).
 5. Said elsewhere: F-173 (FACTS.md:336) states the first half of the rule (declaration the static call selected); P-48.
 6. Curator: none.
 
@@ -156,7 +156,7 @@
 1. Sources: compile-ladder/rung-spec-nan-comparison/REPORT.md sections 1, 2, 7 (:12-23, :25-76, :98-106), found.
 2. Commit: added 2026-11-05 21:37Z; d7a03f34f (2026-11-06); rewritten again 2026-11-23.
 3. Cited by: P-159.
-4. Exists: tests/ComparisonAtNaNWalk.fss (no .test by ls); compiler_tests/NativeHelperFamilyFloatCompiled and NativeHelperFamilyRR32Compiled (.fss/.test) found; Documentation/Specification/Prose/Language/Operators/operator-overview.tick found. Row 440 NEGATIVE-VERIFIED (agrees: walk departs at 0/0). Specification/basic/operators/opr-overview.tex found.
+4. Exists: tests/ComparisonAtNaNWalk.fss (no .test by ls); compiler_tests/NativeHelperFamilyFloatCompiled and NativeHelperFamilyRR32Compiled (.fss/.test) found; Documentation/Specification/Prose/Language/Operators/operator-overview.tick found. R-440 NEGATIVE-VERIFIED (agrees: walk departs at 0/0). Specification/basic/operators/opr-overview.tex found.
 5. Said elsewhere: grep 'NaN|0/0' in R/revival-changes.md, R/library.md: no hit; F-52, F-90 mention NaN in other contexts.
 6. Curator: none.
 
@@ -180,6 +180,6 @@
 1. Sources: reviews/omitted-types-intent-2026-11-16.md "What the designers' texts and code say" (:284-322) and "The team's own examples that leave types out" (:235-282), found.
 2. Commit: added 2026-11-16 12:29Z, a55274470.
 3. Cited by: none.
-4. Exists: row 405 NEGATIVE-VERIFIED (agrees: gap named). F-169 named.
+4. Exists: R-405 NEGATIVE-VERIFIED (agrees: gap named). F-169 named.
 5. Said elsewhere: F-370 (FACTS.md:175) "The compiled checker takes each type that a component's declaration leaves out from the exported api's declaration of it."; F-266 (FACTS.md:122).
 6. Curator: none.

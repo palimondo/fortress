@@ -21,10 +21,10 @@ One fix rests only on reading a declaration: the form `("" || c) || s` for compi
   - The `typecase` workaround is now concrete: bind `x = 7`, then write `typecase x of ...`.
 
 **`interpreter.md`**
-- **The lead and row 962.** The lead told the worker to write an `XXX` test for every case, but the row 962 bullet said to assert nothing. The lead now adds "unless the case says otherwise", and the bullet says "Assert no value for it in a test".
-- **Row 958.** It now gives the form to write: `c: RR32 = 2.5`, then `c + a`.
-- **Row 960.** "Counts 2" could mean digits or zeros. It now says "its `digits` getter gives 2 for `00.5`, not 3".
-- **Row 968.** "Integer constant" was not defined. It now says "A negative constant, as `-3` or `5 - 8`", which reaches the coercion "with its sign, as a natural numeral of value -3".
+- **The lead and R-962.** The lead told the worker to write an `XXX` test for every case, but the R-962 bullet said to assert nothing. The lead now adds "unless the case says otherwise", and the bullet says "Assert no value for it in a test".
+- **R-958.** It now gives the form to write: `c: RR32 = 2.5`, then `c + a`.
+- **R-960.** "Counts 2" could mean digits or zeros. It now says "its `digits` getter gives 2 for `00.5`, not 3".
+- **R-968.** "Integer constant" was not defined. It now says "A negative constant, as `-3` or `5 - 8`", which reaches the coercion "with its sign, as a natural numeral of value -3".
 - **"Natives".** "Flat literal" was not defined, and "a `||` of literals" was wider than the rule. It now says "A `||` of string literals folds into one literal, a `FlatString`".
 
 **`library.md`**
@@ -33,7 +33,7 @@ One fix rests only on reading a declaration: the form `("" || c) || s` for compi
 **`revival-changes.md`**
 - **The `Index` rule.** "There" had no clear referent. It now says "A numeral at a parameter of type `Index`".
 - **Walk's refusal of an out-of-range numeral.** A worker could not choose the test's key. The text now says walk refuses it when the binding runs, "with 'Type mismatch binding' and the numeral". This is the message in `NumeralOutOfRangeWalk.test`.
-- **Row 962.** "Raises compiled" was clipped, and "a size" was a second word for the parameter. It now says "Such a parameter of 2^31 or more ... raises an error on the compiled path".
+- **R-962.** "Raises compiled" was clipped, and "a size" was a second word for the parameter. It now says "Such a parameter of 2^31 or more ... raises an error on the compiled path".
 - **A program's own number type.**
   - The text did not say how a coercion's body reads the numeral. It now names the getters `digits`, `fractionDigits`, `radix` and `digitValue` (`FortressLibrary.fsi:454-462`).
   - No rule said what a negative numeral does at such a type. It now says: "A negative constant, as `-3`, reaches it as the type's prefix `-` on the coercion's result for `3`, so a type without `-` refuses it". The ground is `Specification/basic/expressions/literals.tex:215-218`.
@@ -43,7 +43,7 @@ One fix rests only on reading a declaration: the form `("" || c) || s` for compi
   - The type of a quotient that is not whole was not given. It now says that such a quotient "stays `n / d` in lowest terms and defaults to a `QQ`". I checked this in the folding code.
   - The rule for character literals in a `||` chain is now one plain sentence.
   - "Typed operand" could mean declared with a type or not a literal. It now says "variable operand".
-- **Row 387.** The sentence that cites row 387 could make a worker treat the whole sentence as a departure. The rule is now one sentence, and walk's departure at a declared return type is a second.
+- **R-387.** The sentence that cites R-387 could make a worker treat the whole sentence as a departure. The rule is now one sentence, and walk's departure at a declared return type is a second.
 
 **`tests-writing.md`**
 - "Typed operand" is now "a variable operand, not a literal".

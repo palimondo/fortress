@@ -1,7 +1,7 @@
-<!-- Climb batch 21, rung B: the index bound with the tuple rule (P-156; row 783), on both paths and in the specification. -->
+<!-- Climb batch 21, rung B: the index bound with the tuple rule (P-156; R-783), on both paths and in the specification. -->
 # Rung B: the index bound with the tuple rule
 
-problem: the full check of symbolic operators gives 124 errors at the subscripts over the library's generic index types, the subscript pair invalid at an unbounded `I` (F-245; row 783; `explorations/perf-probes/symbolic-operators-2/REPORT.md:97`)
+problem: the full check of symbolic operators gives 124 errors at the subscripts over the library's generic index types, the subscript pair invalid at an unbounded `I` (F-245; R-783; `explorations/perf-probes/symbolic-operators-2/REPORT.md:97`)
 spec: `Specification/basic/types-vals-vars.tex:335-351` ("Tuple Types", as revised here; the base's `:314-324`), with the team's wish at `Specification/appendices/future.tex:200-207`
 precedent: `trait Object extends Any` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:32`) for `Index` outside `Object`; `SumReduction`'s `distribute` with its method condition (`Library/FortressLibrary.fss:3441`) for `atMost`; the probe's `subscripts-index-bound.patch` and `walk-tupleindex.patch` and the planner's `checker-tupleindex-exclusion.patch`; the checker's tuple-against-tuple case (`ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:329-330`)
 deviation: `trait Index extends Any end` with a doc comment of its own, before `Indexed`'s comment, where the patch put a bare `trait Index end` after it (`Library/FortressLibrary.fsi:1241-1245`)
@@ -72,7 +72,7 @@ The ways the language and the library offer, for each choice, are in section 9.
 - The bound: the team's wish (`Specification-1.0-frozen/appendices/future.tex:200-203`), and the overloading rules at every instance (`Specification/advanced/overloading.tex`, "Overloading with Static Parameters").
 - The rule: no text of the team's allows it; the Working Draft and the 2012 Types chapter forbid it (`Specification-1.0-frozen/basic/types-vals-vars.tex:215-216`, `:272-273`; `Documentation/Specification/Prose/Language/types.tick:341`, `:424`). P-156 decides it; the judgement (`explorations/reviews/type-decisions-review/judgement.md`, V2) asks that it be recorded as the revival's departure, which the Appendix I entry does.
 - `Index` outside `Object`: question 1's answer, with the team's trait of all tuples declared outside `Object` (`Specification/basic-lib/objects.tex:176-186`).
-- A tuple expression at a function over `Index`: the rule and the call rules accept it; the checker refuses it (row 805, section 10). A numeral at a parameter of type `Index`: the checker types it `IntLiteral`, which only `ZZ32`'s coercion takes and `Index` does not (fork 8: only `ZZ32` extends `Index`); walk, whose numerals are `ZZ32` values (row 364), takes it; the test passes typed values.
+- A tuple expression at a function over `Index`: the rule and the call rules accept it; the checker refuses it (R-805, section 10). A numeral at a parameter of type `Index`: the checker types it `IntLiteral`, which only `ZZ32`'s coercion takes and `Index` does not (fork 8: only `ZZ32` extends `Index`); walk, whose numerals are `ZZ32` values (R-364), takes it; the test passes typed values.
 
 ## 5. The stages, the suites and the time
 
@@ -92,7 +92,7 @@ Every run below is on the code of `23623dee6` (the later commits change a test f
     landed 5 now 5
     export 'are not matched by the declarations': landed 43 entries, now 43
 
-Site by site, by row (row 577): the export error at `FortressLibrary.fss:12`; the two `BIG MIN` sites at `FortressLibrary.fss:4392` and `:4398` (the landed `:4386` and `:4392`, six lines down by `Index`'s declaration); `FortressLibrary.fss:1465` 'Function body has type OR(I0,O0), but declared return type is O0.'; `List.fss:146`. No site came, none of the 73 bound errors that the checker's rule prevents.
+Site by site, by row (R-577): the export error at `FortressLibrary.fss:12`; the two `BIG MIN` sites at `FortressLibrary.fss:4392` and `:4398` (the landed `:4386` and `:4392`, six lines down by `Index`'s declaration); `FortressLibrary.fss:1465` 'Function body has type OR(I0,O0), but declared return type is O0.'; `List.fss:146`. No site came, none of the 73 bound errors that the checker's rule prevents.
 
 **The full check** (`explorations/perf-probes/symbolic-operators-2/run-shadow.sh <out> <scratch> catch`), against the planner's base table:
 
@@ -154,12 +154,12 @@ So the new code shows no gain to take and the pass changed nothing; a `pass` run
   - `takesIndex(p)` for `p: (ZZ32, ZZ32)`, `viaBound(p)` for `viaBound[\I extends Index\](x: I)`, `ident((i, j))`, `ident(3)`, `ident((1, 2))`, and `takesIndex(x)` inside `viaBound`: accepted. `takesObject(p)`: 'Object->ZZ32 is not applicable to an argument of type (ZZ32, ZZ32).'
   - `takesObject(x)` for `x: I` with `I extends Index`: 'Object->ZZ32 is not applicable to an argument of type I.', so `Index` is no `Object` in the checker; `takesObject(s)` and `takesIndex(s)` for an object `Slot extends Index`, and `takesIndex(p)` for `p: (Slot, ZZ32)`: accepted.
   - `unboundedOver[\I\](a: Array[\RR64,I\])`: 'Ill-formed type: Array[\RR64,I\] The static argument I does not satisfy the corresponding bound Index.'; `boundedOver[\I extends Index\]`: accepted.
-  - `takesIndex((i, j))` and `takesIndex((i, j, i))` for `i, j: ZZ32`: 'Index->ZZ32 is not applicable to an argument of type (ZZ32, ZZ32).' (row 805).
+  - `takesIndex((i, j))` and `takesIndex((i, j, i))` for `i, j: ZZ32`: 'Index->ZZ32 is not applicable to an argument of type (ZZ32, ZZ32).' (R-805).
   - `takesIndex(3)` and `oneIndex(3)`: 'Index->ZZ32 is not applicable to an argument of type IntLiteral.'
 
 ## 7. The specification's text
 
-In the S1 form: the Appendix I entry "The index type of a subscript" (`Specification/appendices/changes.tex:4062-4205`, `\seclabel{revival-index}`), with the rule recorded as the revival's departure from the designers' tuple-type text, the Working Draft and `types.tick` quoted, the team's "magic to convert" quoted, S5 and W3 named as the ways kept open, and its effect naming row 805, row 364 and row 701; a box at each changed passage; and `explorations/compile-ladder/rung-index-bound/decision-record.md`. The preamble's paragraph on the revision stays true (`Specification/fortress/preamble.tex:54-64`).
+In the S1 form: the Appendix I entry "The index type of a subscript" (`Specification/appendices/changes.tex:4062-4205`, `\seclabel{revival-index}`), with the rule recorded as the revival's departure from the designers' tuple-type text, the Working Draft and `types.tick` quoted, the team's "magic to convert" quoted, S5 and W3 named as the ways kept open, and its effect naming R-805, R-364 and R-701; a box at each changed passage; and `explorations/compile-ladder/rung-index-bound/decision-record.md`. The preamble's paragraph on the revision stays true (`Specification/fortress/preamble.tex:54-64`).
 
 Sentences edited:
 - `Specification/basic/types-vals-vars.tex:151-159`: the immediate subtypes of `Any` gain `Index`; a box.
@@ -177,7 +177,7 @@ For the gather:
 - `Specification/basic-lib/objects.tex:21-22`: "The immediate subtypes of the trait Any are Object, Tuple, and ()": `Index` is one too.
 - `Specification/preliminaries/overview.tex:1061-1062`: "Traits in Fortress exist in a multiple inheritance hierarchy rooted at trait Object": rooted at `Object` and `Index`.
 - `Specification/appendices/changes.tex:432-433`, in the entry on `Object`'s declaration: "Tuple's declaration is not refused by the rule, since no tuple type extends a trait": a tuple of indices is now a subtype of the trait `Index`; the entry's point stands, since `Index` is not generic, but its reason's wording reads otherwise.
-- The record: F-245's "132 wait on two designs ... a bound on the subscripts' index type (124 errors)" and "the subscripts over a generic `Indexed` (124)": the 124 are cleared; row 783's claim: no index parameter is unbounded now.
+- The record: F-245's "132 wait on two designs ... a bound on the subscripts' index type (124 errors)" and "the subscripts over a generic `Indexed` (124)": the 124 are cleared; R-783's claim: no index parameter is unbounded now.
 - The skill: no sentence of `SKILL.md` or its parts is made false that I found (`grep -n -i 'tuple'` and ``grep -n '`Object`'`` over `.claude/skills/fortress-repo/`); "An unbounded type parameter is bounded by `Any`, which holds tuples, functions and `()`, as `Object` does not" (`SKILL.md:132`) stays true. The skill has no sentence yet on `Index`, the tuple rule, or a type that extends only `Index`; record.md's "Revival change" carries them.
 
 ## 9. Decisions
@@ -193,8 +193,8 @@ For the gather:
 9. **A type that extends only `Index` extends `Object` too.** Ways not taken: the planner's line alone (`object Slot(n: ZZ32) extends Index end` would be no `Object`, lack `Object`'s methods, and break the traits chapter's rule that every trait but the three extends `Object`); a rule in walk only. Evidence: fork 8 asks programs with index types of their own to declare them `Index`; `TupleIndexBoundWalk`'s `Slot` assertions; the checker probe. The bare text `Index` is read here, since names are not resolved before disambiguation; a clause naming a program's own `Index`, already an `Object`, gains a redundant `Object` at worst.
 10. **`atMost` kept under `where { I extends Index }`** (question 2, option 2, P-156). Ways not taken: the drop (option 1), unconditional with `FullRange` unbounded (option 3). Evidence: P-156.
 11. **`UniformDistribution[\T extends Index\]`**, a file beyond the brief's. Ways not taken: leave it unbounded; file a row. Evidence: the checker's refusal of the same shape (section 6); every caller in the tree passes `ZZ32` (`ProjectFortress/tests/RandomTest.fss:53`, `UniformDistributionStridedRange.fss:8`, `LibraryMeetDeclarations.fss:91`, `SeededRandomGenAbstractMethods.fss:8`); `XXXUniformDistributionRangeType.fss:8` passes `ZZ64` to be refused and stays an expected failure in the suite.
-12. **Row 805 filed, not repaired.** Ways not taken: a case in `Functionals.checkApplicableWithoutInference` beside the domain-`Any` case (`Functionals.scala:480-483`), with its kin in the inference and coercion paths. Evidence: no library line makes the call (the stages moved nothing); the repair is in the application check, outside this rung's files.
-13. **The test passes typed indices to the function over `Index`.** Way not taken: numerals (the test would assert walk's numeral departure, row 364). Evidence: the checker's 'Index->ZZ32 is not applicable to an argument of type IntLiteral.'
+12. **R-805 filed, not repaired.** Ways not taken: a case in `Functionals.checkApplicableWithoutInference` beside the domain-`Any` case (`Functionals.scala:480-483`), with its kin in the inference and coercion paths. Evidence: no library line makes the call (the stages moved nothing); the repair is in the application check, outside this rung's files.
+13. **The test passes typed indices to the function over `Index`.** Way not taken: numerals (the test would assert walk's numeral departure, R-364). Evidence: the checker's 'Index->ZZ32 is not applicable to an argument of type IntLiteral.'
 14. **No speed change.** Way not taken: an optimisation elsewhere in the checker, outside the new code that P-148 names. Evidence: the profile (section 5).
 15. **No compiled test.** Way not taken: a compiled test of a program's own `Index` (fork 6 makes the rule ignore it). Evidence: the prelude declares no `Index`.
 16. **The ladder subset is the 61 baseline files whose first error names a touched name.** Way not taken: the gate's 85 passing programs (the gate runs them). Evidence: the skill's `gate.md`, end of "The ladder regression".
@@ -204,8 +204,8 @@ No decision of the curator covers 5, 6, 7, 8, 9, 11, 12, 13 and 14 to 17; I acte
 
 ## 10. Defects measured, each with its home
 
-- **Row 783**, the subscript pair invalid at an unbounded index type: home 1, repaired; `TupleIndexBoundWalk` and the full check's site list (124 gone, none come).
-- **Row 805**, the checker refuses a tuple expression of indices at a function whose one parameter's type is `Index`: home 3's row-only form. The specification settles it, but no gated test can hold it: compiled tests use the prelude, which has no `Index`, and walk runs the call. Its row is in record.md.
+- **R-783**, the subscript pair invalid at an unbounded index type: home 1, repaired; `TupleIndexBoundWalk` and the full check's site list (124 gone, none come).
+- **R-805**, the checker refuses a tuple expression of indices at a function whose one parameter's type is `Index`: home 3's row-only form. The specification settles it, but no gated test can hold it: compiled tests use the prelude, which has no `Index`, and walk runs the call. Its row is in record.md.
 - **The skill's check of the specification's log** counts 44 trace lines as warnings on this tree (section 5): not a defect of the tree; noted for the skill writer.
 
 ## 11. Points to report

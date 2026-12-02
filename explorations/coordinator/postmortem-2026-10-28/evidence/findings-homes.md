@@ -44,7 +44,7 @@ Of the 30 findings, 8 belong in the entry's text, 7 in its history, 6 in FACTS (
 
 **P-42**
 - (a) "Functions": the texts disagree, and his yes rested on tuples. Text, cut one word. The entry claims more than the sources agree on. Item 218 closes at his review. Run: cut it.
-- (b) "The switch-over ends the departure" is false: one line of `Shell.java` sets `Object`. Text: replace the clause with a pointer to F-289 (row 412). A reader would wait for the switch-over to fix it. The tree's detail stays in F-289 and F-291. Run: changed the text, three sentences with rows 339 and 832.
+- (b) "The switch-over ends the departure" is false: one line of `Shell.java` sets `Object`. Text: replace the clause with a pointer to F-289 (R-412). A reader would wait for the switch-over to fix it. The tree's detail stays in F-289 and F-291. Run: changed the text, three sentences with R-339 and R-832.
 - (c) The grounds are missing: POPL 2019 and the Working Draft's instantiation sentence. History. The bound and its reason stand. Run: changed the text, a "Why" sentence.
 - (d) The example "arrays indexed by pairs" is stale since P-156. Text, swap the example. A false example misleads. Run: swapped it for `zip`.
 
@@ -146,7 +146,7 @@ One test: does the finding change what a reader of the entry decides or does in 
 - P-146 (b): minor. F-225 holds the dates.
 - P-153: minor. The power's rule stands. The wrong ground misleads only as P-26 (a) does.
 - P-154: minor. The list rule stands on his acceptance.
-- P-155: consequential. Whether the export check reads symbolic operators changes a rung's work (row 782).
+- P-155: consequential. Whether the export check reads symbolic operators changes a rung's work (R-782).
 - P-158 (a): consequential. The false sentence hides a departure from the specification's export rule. That departure needs a revision recorded (P-95) or his word against it (item 280).
 - P-158 (b): minor. The decision stands. The date bears on item 280.
 

@@ -1,7 +1,7 @@
 component XXXInferAboveTwoBoundsWalk
 export Executable
 
-(* A type parameter that two function arguments bound only from above, by Red and by Round, takes the intersection of those bounds, so the call returns, under walk (row 616). *)
+(* A type parameter that two function arguments bound only from above, by Red and by Round, takes the intersection of those bounds, so the call returns, under walk (R-616). *)
 
 trait Fruit end
 trait Red extends Fruit end

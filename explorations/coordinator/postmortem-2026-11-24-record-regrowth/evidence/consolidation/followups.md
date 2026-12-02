@@ -5,7 +5,7 @@
 ## harness (applied `b1149bfbdb`)
 
 Skill sentences to change (`fortress-repo`):
-- `interpreter.md:109`: "On one core, the order is fixed for a given library" becomes "With three JVM flags set together, `-XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=1`, the order is fixed for a given library, but a library edit can change it; which flag fixes it is not known." Then F-108 leaves, and row 430's note "F-108's three JVM flags" points to the skill.
+- `interpreter.md:109`: "On one core, the order is fixed for a given library" becomes "With three JVM flags set together, `-XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=1`, the order is fixed for a given library, but a library edit can change it; which flag fixes it is not known." Then F-108 leaves, and R-430's note "F-108's three JVM flags" points to the skill.
 - `build-and-caches.md:113`: "At its end, the build keeps each of the three caches folders, `default_repository/caches`, `default_repository/caches-one` and `local_repository/caches`, only if the build's sources and build are as the last build left them and the folder holds that build's stamp, and empties it if not."
 - `build-and-caches.md:114`: "`ant cleanCache` deletes the three folders, whatever their stamp, and starts each again, empty, with the build's stamp." After both, F-100 leaves.
 - `tests-running.md:24`: "runs 130 of the specification's 135 extracted examples (...) under walk; the five of `SpecData/examples/library/` run in no suite." F-114 stays (P-124 points to it).
@@ -50,6 +50,6 @@ Pointers:
 - P-162's "(F-301, F-301)": done.
 - F-253's "(F-252)" for the instance comparison should name F-26.
 - F-24 is kept short only because F-306 and F-312 cite it; it can leave once they cite `interpreter.md`, "Natives".
-- Skill `sources.md` lines 933 and 1521 (F-24), 1652 (F-26, row 780) and 824 (F-350, row 982) cite claims now only in the history.
+- Skill `sources.md` lines 933 and 1521 (F-24), 1652 (F-26, R-780) and 824 (F-350, R-982) cite claims now only in the history.
 
 Not re-checked: F-19's "walk makes each block a task"; F-348's two clauses on top-level initializers and unnamed imports.

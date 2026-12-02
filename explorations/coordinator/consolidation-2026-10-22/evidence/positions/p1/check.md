@@ -29,7 +29,7 @@ Sources read: `entries.py 7 8 9 10 11 17 19 25 26` (the record at `HEAD` and the
 
 **Fidelity: pass, with one gloss that misleads (doubt 1).** Checked:
 - "that program expands into the lines that C4 writes by hand": this is in the present tense. `explorations/apl/mg/MicroGptApl.fss:1-11` states it for today: "every APL line expands to C4's own line". It uses `FlatArrays2`, which is C4's `FlatArrays` with the sizes in the types. The claim is true as that file states it.
-- The tuple-binding clause states the sub-language's rule (row 80, `AplMgSyntax.fsi:276`). The APL program writes its own hyperparameters as host lines (`MicroGptApl.fss:22-28`). The clause does not say otherwise. That is right.
+- The tuple-binding clause states the sub-language's rule (R-80, `AplMgSyntax.fsi:276`). The APL program writes its own hyperparameters as host lines (`MicroGptApl.fss:22-28`). The clause does not say otherwise. That is right.
 - The semicolon form: his 09-14 20:12:12, "This doesn't have any reasonable application for the APL macros/DSL. Right?", which the coordinator confirmed.
 
 **Comprehension.** The reader went wrong on two points and had four doubts:

@@ -54,9 +54,9 @@ From `owed.md, "For the coordinator", its bullets that name the skill`:
 - C50, P-164, made false: "gains the two entries with the first binding moved onto `fileOps`" becomes "holds the two entries (F-330)"; "Their 36 glue bindings go, so F-32's count of bindings on glue classes falls by 36. The writer side, with `stdOut`, moves before the reader side." becomes "Their 36 glue bindings are gone (F-330, F-332)."; decision unchanged. Ground: `c21780408`, `71d1018d1`.
 - C51, P-167, made false: "holds a table of the two names" becomes "holds a table of eight names, these two among them (F-335)"; decision unchanged. Ground: `70c26e3fd`.
 - C52, P-169, made false: "move onto" becomes "are on", with "; F-333"; "is;" becomes "is (F-335);"; "become Fortress text over its `asZZ` before the names batch" becomes "are Fortress text over its `asZZ` (F-331)"; "`IntLiteral`'s 29 keep only walk's load check" becomes "`IntLiteral`'s 21 ..."; decision unchanged. Ground: `45868b113`, `a6c884cd`, `70c26e3fd`.
-- C53, P-170, stale: "(row 895, on `systemOps`' `getArgs`)" becomes "(F-321)"; "both fill." becomes "both fill (F-337)."; decision unchanged. Ground: `8ff5cb7ff`.
-- C54, P-161, made false, cut only: ", which closes row 502 and row 349's half on `narrow` of a `ZZ`" and " (rows 858 and 859)" go; decision unchanged. Ground: `45868b113`.
-- C56, P-40, made false: "dies with a raw Java exception" becomes "stops at its store's factory with walk's own error, which no catch sees"; decision unchanged. Ground: row 527.
+- C53, P-170, stale: "(R-895, on `systemOps`' `getArgs`)" becomes "(F-321)"; "both fill." becomes "both fill (F-337)."; decision unchanged. Ground: `8ff5cb7ff`.
+- C54, P-161, made false, cut only: ", which closes R-502 and R-349's half on `narrow` of a `ZZ`" and " (R-858 and R-859)" go; decision unchanged. Ground: `45868b113`.
+- C56, P-40, made false: "dies with a raw Java exception" becomes "stops at its store's factory with walk's own error, which no catch sees"; decision unchanged. Ground: R-527.
 
 ### The orientation update
 

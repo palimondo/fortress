@@ -99,7 +99,7 @@ The same steps, by other hands: FACTS before the review (`b5103253a`); the orien
 
 - The record's diff against the base: each entry added, changed or removed, with its history blocks and who wrote each (the gather, the merged-diff review, the commit stage).
 - The ledger's changed rows: opened, closed, rewritten, noted.
-- Each other entry, PLAN line, queue item and INDEX line that names a changed row or entry. At climb batch 24 this finds the three POSITIONS sentences that the landing made false: P-73 names row 521, and P-151 and P-156 name row 701. It finds one more, F-129, which names row 307 and which the sort must judge (my count).
+- Each other entry, PLAN line, queue item and INDEX line that names a changed row or entry. At climb batch 24 this finds the three POSITIONS sentences that the landing made false: P-73 names R-521, and P-151 and P-156 name R-701. It finds one more, F-129, which names R-307 and which the sort must judge (my count).
 - `record.py check --base` (the entries over 600, the sources that do not resolve), `ledger.py check` and `landing-check BASE`, and `check-index.sh`.
 - Applying an apply file with `record.py`, and a row file with `ledger.py`; a commit by named paths.
 - Checking that each line taken out of PLAN stands word for word in PLAN-history; the queue's numbers and section counts; that a cut only deletes words (`words-subset.py`); each changed entry's length before and after.
@@ -243,7 +243,7 @@ One Opus agent, with `judge.md`.
 Three lines of such a diff, as climb batch 24's landing would have given them:
 
 - F-34, made false: the 52 refusals become a measurement of climb batch 22's code; four stopped first at a header `where` clause, which the code generator compiles since rung G. Ground: the review's Part 4.
-- P-73, made false, cut only: "and at `CHOOSE` (row 521)" goes; decision unchanged. Ground: rung K closed row 521.
+- P-73, made false, cut only: "and at `CHOOSE` (R-521)" goes; decision unchanged. Ground: rung K closed R-521.
 - Queue item 326, new, consequential: the hard set at way 2b, with the cost that the checker no longer checks which helper a binding names; default as landed; needed by the next batch that moves a binding over `NN32`, `NN64` or `Char`.
 
 ### What the coordinator reads, and what it no longer reads

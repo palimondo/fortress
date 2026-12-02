@@ -12,12 +12,12 @@ By `../sorting-map/brief-pilot-checks.md`, role "checker", and the clarity workf
 |---|---|---|---|
 | 1 | F-374 | split, atomic expression to F-351 | pass |
 | 1 | F-351 | takes F-374's claims 7, 8 | pass |
-| 1 | F-279 | defect to row 808 | pass |
-| 1 | F-157 | measurements to rows 298, 299 | **fail** |
+| 1 | F-279 | defect to R-808 | pass |
+| 1 | F-157 | measurements to R-298, R-299 | **fail** |
 | 1 | F-63 | sorted to F-286, F-64, history | pass |
 | 1 | F-286 | takes F-297's claim 2, F-63's claim 1 | pass |
 | 1 | F-297 | detail to report | pass |
-| 1 | F-64 | claims to row 354, F-171 | **fail** |
+| 1 | F-64 | claims to R-354, F-171 | **fail** |
 | 1 | F-171 | takes F-64's claim 4 | pass |
 | 1 | F-240 | log to history | pass |
 | 1 | F-111 | stale claim reworded | pass |
@@ -82,27 +82,27 @@ Smallest fix: "Gated by `tests/Unwritten*Walk` and, for the refusal, `tests/Redu
 
 ### Round 2, F-143 (merged): two claims that do not stand where the report sends them
 
-(a) Claim 6: "ends in `CastError` at its unwrap's cast, `cast[\CovariantCollection[\T\]\](cc)` (`Library/List.fss:179`)". `round-2.md` sends `List.fss:179` "to row 825, which names another cast". Row 825 names `upward`'s cast at `Library/CovariantCollection.fss:17`, and nothing at `List.fss:179`. `List.fss:179` does hold `cast[\CovariantCollection[\T\]\](cc)` today. So the report sends a claim to a row that contradicts it. The writer lists the conflict under "Claims to investigate", but the move cannot stand as written.
+(a) Claim 6: "ends in `CastError` at its unwrap's cast, `cast[\CovariantCollection[\T\]\](cc)` (`Library/List.fss:179`)". `round-2.md` sends `List.fss:179` "to R-825, which names another cast". R-825 names `upward`'s cast at `Library/CovariantCollection.fss:17`, and nothing at `List.fss:179`. `List.fss:179` does hold `cast[\CovariantCollection[\T\]\](cc)` today. So the report sends a claim to a row that contradicts it. The writer lists the conflict under "Claims to investigate", but the move cannot stand as written.
 
-(b) Claim 3: "an empty `SUM` or `PROD` that no declared type directs, which takes `ZZ32`'s identity whatever its body's type (row 716)". F-228 now says "so an empty `SUM` takes `ZZ32`'s zero (row 716)". Row 716 names `SUM` and `additiveIdentity` only. The `PROD` half (`multiplicativeIdentity`, `ZZ32`'s one) now stands in neither.
+(b) Claim 3: "an empty `SUM` or `PROD` that no declared type directs, which takes `ZZ32`'s identity whatever its body's type (R-716)". F-228 now says "so an empty `SUM` takes `ZZ32`'s zero (R-716)". R-716 names `SUM` and `additiveIdentity` only. The `PROD` half (`multiplicativeIdentity`, `ZZ32`'s one) now stands in neither.
 
-Smallest fix: (a) keep "(`Library/List.fss:179`, the cast that the scout found; row 825 names `upward`'s)" in F-141's row-825 clause until the conflict is settled, or settle it by a run before the merge lands. (b) In F-228: "so an empty `SUM` or `PROD` takes `ZZ32`'s identity whatever its body's type (row 716)", if a run confirms `PROD`. If not, add it to the row's notes.
+Smallest fix: (a) keep "(`Library/List.fss:179`, the cast that the scout found; R-825 names `upward`'s)" in F-141's R-825 clause until the conflict is settled, or settle it by a run before the merge lands. (b) In F-228: "so an empty `SUM` or `PROD` takes `ZZ32`'s identity whatever its body's type (R-716)", if a run confirms `PROD`. If not, add it to the row's notes.
 
-### Round 2, F-141: the curator's open decision on row 589 is left with no home
+### Round 2, F-141: the curator's open decision on R-589 is left with no home
 
-New: "a generic passed over at dispatch when its arguments have several minimal common supertypes, whose repair changes which declaration runs (row 589)."
+New: "a generic passed over at dispatch when its arguments have several minimal common supertypes, whose repair changes which declaration runs (R-589)."
 
-What fails: the old claim 14, that row 589's repair is "the curator's to decide", is cut "as a status", and the report says that row 589's notes hold it. They do not: they say "F-141 holds the repair for the curator", a pointer back to the entry that no longer says it. Until the proposed rewording of row 589 lands, no text outside the history says that this decision waits on the curator. A second point in the same entry is unsettled, not failed: "Five of the specification's extracted examples ... pass only because walk leaves the parameter open" (from F-114). The writer notes that this may be stale since F-228's join rule.
+What fails: the old claim 14, that R-589's repair is "the curator's to decide", is cut "as a status", and the report says that R-589's notes hold it. They do not: they say "F-141 holds the repair for the curator", a pointer back to the entry that no longer says it. Until the proposed rewording of R-589 lands, no text outside the history says that this decision waits on the curator. A second point in the same entry is unsettled, not failed: "Five of the specification's extracted examples ... pass only because walk leaves the parameter open" (from F-114). The writer notes that this may be stale since F-228's join rule.
 
-Smallest fix: land row 589's proposed notes ("so it waits for the curator's decision (F-141)") with the merge. Otherwise keep "whose repair, which changes which declaration runs, is the curator's to decide (row 589)".
+Smallest fix: land R-589's proposed notes ("so it waits for the curator's decision (F-141)") with the merge. Otherwise keep "whose repair, which changes which declaration runs, is the curator's to decide (R-589)".
 
-### Round 1, F-64: a claim sent to row 354 that the row holds only by implication
+### Round 1, F-64: a claim sent to R-354 that the row holds only by implication
 
 Old: "The refusal runs only when the checker checks an api, so a component's types may extend such a trait."
 
-What fails: `round-1.md` and the history block say that row 354 "holds both". Row 354 says that the refusal "is a test of `isApi` and the ellipsis alone" and gives "Workaround: declare the extender in the component". A reader can infer the claim from these, but the row does not state it.
+What fails: `round-1.md` and the history block say that R-354 "holds both". R-354 says that the refusal "is a test of `isApi` and the ellipsis alone" and gives "Workaround: declare the extender in the component". A reader can infer the claim from these, but the row does not state it.
 
-Smallest fix: in row 354's notes, after "the ellipsis alone": "so a component's own types may extend such a trait".
+Smallest fix: in R-354's notes, after "the ellipsis alone": "so a component's own types may extend such a trait".
 
 ### Round 1, F-102: a decision stated as a fact, wider than its source
 
@@ -114,19 +114,19 @@ Smallest fix: "... and, by P-103, no gate stage compares what a test prints with
 
 ### Round 1, F-157: a range that drops the sizes it was measured at
 
-New: "its product through a diagonal held as a plain `Matrix` view 13 to 63 times a row-scaling operator (row 299, whose 54 the probe's timings correct)".
+New: "its product through a diagonal held as a plain `Matrix` view 13 to 63 times a row-scaling operator (R-299, whose 54 the probe's timings correct)".
 
-What fails: the old text tied each ratio to its size: 13 times at n = 16, and 58 to 63 times at n = 64. "13 to 63 times" drops that condition, so it reads as a spread at one size. Row 299 still says 13-54×, so no target holds the corrected pair with its sizes until the proposed row text lands. The probe's "Timings against row 299" table does hold 13x at n = 16, and 63x and 58x at n = 64.
+What fails: the old text tied each ratio to its size: 13 times at n = 16, and 58 to 63 times at n = 64. "13 to 63 times" drops that condition, so it reads as a spread at one size. R-299 still says 13-54×, so no target holds the corrected pair with its sizes until the proposed row text lands. The probe's "Timings against R-299" table does hold 13x at n = 16, and 63x and 58x at n = 64.
 
-Smallest fix: "13 times a row-scaling operator at n = 16 and 58 to 63 times at n = 64 (row 299, whose 54 the probe's timings correct)".
+Smallest fix: "13 times a row-scaling operator at n = 16 and 58 to 63 times at n = 64 (R-299, whose 54 the probe's timings correct)".
 
 ## Checked and found to hold (selected)
 
 - Rows that took claims hold them: 112 (`V(1) === V(1)`, `SEQV`, `Lazy`), 641, 322, 1043, 984, 808 (claim 4 word for word), 298, 354 (claim 2), 357, 355, 430, 607, 841, 842 in round 1; 510 (F-55's claim 4 whole), 506 (the numeral's one choice), 436, 663 (the `pick` example), 665 ("skips generic objects"), 21 (FIXED, nested reductions run), 744, 538 and 442 (their reproducers), 718 (its test) in round 2.
-- The code: the memo key at `OverloadingChecker.scala:580-581` holds the four inputs F-43 names, and the memo is on by default (`:79`). Both stages pass `overload.cache=false`. The count stage runs `WorldFlip -stop check` (F-111). `generalTestFailed` builds `pfx + which + "_WIcontains"` (F-98's generalisation). `interpreter/evaluator/tasks/` and `transactions/` exist (F-179). Row 302 is the eager debug message. The `distribute` overloads carry `where { T extends StandardMax[\T\] }` and `StandardMin` (`FortressLibrary.fss:3704`, `:3706`; F-242). `SpecData/examples` holds 71 + 43 + 16 = 130 run examples and 5 in `library/` (F-114's 135).
+- The code: the memo key at `OverloadingChecker.scala:580-581` holds the four inputs F-43 names, and the memo is on by default (`:79`). Both stages pass `overload.cache=false`. The count stage runs `WorldFlip -stop check` (F-111). `generalTestFailed` builds `pfx + which + "_WIcontains"` (F-98's generalisation). `interpreter/evaluator/tasks/` and `transactions/` exist (F-179). R-302 is the eager debug message. The `distribute` overloads carry `where { T extends StandardMax[\T\] }` and `StandardMin` (`FortressLibrary.fss:3704`, `:3706`; F-242). `SpecData/examples` holds 71 + 43 + 16 = 130 run examples and 5 in `library/` (F-114's 135).
 - The reports: `rung-inference-checker` section 3.2 holds F-73's claim 2. `rung-static-argument-inferred` names the two guards in sections 2 and 6, the runs in section 5, and `instantiatedReference`, `retypable`, `carriesOwnStaticParams` and `CoercionOracle.scala:292-293` in "Step 2". `measure-D.md` 1.2 holds F-56's claim 2. `where-clauses` A.4 holds the twelve. `rung-abstract-declared` holds the 2009 comparison (`:7`) and the 85 (`:89`). `Papers/Variance/README.md` holds each of F-300's claims. Every test that left an entry is named in the report or row given, except the four that `round-2.md` lists and `ExportAbstractGetterField`, which round 1 lists.
 
 ## Cross-cutting
 
-- The ledger's back-pointers to merged entries dangle until `round-2.md`'s row proposals land: row 510 "(F-55)", rows 663 and 716 "(F-143)", row 663 "(F-144)" for `simpleJoin`, row 825 "(F-59)", and row 589's "F-141 holds the repair". Each round's merge should land with its row edits in the same commit.
+- The ledger's back-pointers to merged entries dangle until `round-2.md`'s row proposals land: R-510 "(F-55)", R-663 and R-716 "(F-143)", R-663 "(F-144)" for `simpleJoin`, R-825 "(F-59)", and R-589's "F-141 holds the repair". Each round's merge should land with its row edits in the same commit.
 - F-351's `compiler_tests/*Atomic*Compiled` and F-367's `tests/GenericFunction*Walk.fss` match more tests than the entries named (F-367's matches `GenericFunctionalMethodWalk`). Each pattern gates a wider set, and no claim is lost.

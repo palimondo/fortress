@@ -18,7 +18,7 @@ Read: `owed.md`, `entries-report.md`, `routing-report.md`, `mech-1.md`, `record.
 
 **C6, F-396.** Pass.
 
-**C7, F-396.** Pass. Rows 1149 and 1151 join the list, each with a few words that match its row's claim (`ledger.py show 1149`, `1151`). The departures sentence is now 682 characters. `entries-report.md` keeps it by question 1 ("a program that meets one fails").
+**C7, F-396.** Pass. R-1149 and R-1151 join the list, each with a few words that match its row's claim (`ledger.py show 1149`, `1151`). The departures sentence is now 682 characters. `entries-report.md` keeps it by question 1 ("a program that meets one fails").
 
 **C8, F-401.** Pass. `Evaluator.java:229-231` is cited.
 
@@ -55,18 +55,18 @@ Read: `owed.md`, `entries-report.md`, `routing-report.md`, `mech-1.md`, `record.
 
 ## The gap ledger
 
-**C31, row 579.** Pass. The claim is back to `Integral`'s api, the brackets and `round` of a `ZZ32`. The numeral's and the `RR64`'s `round` go to row 1000. It closes no row.
+**C31, R-579.** Pass. The claim is back to `Integral`'s api, the brackets and `round` of a `ZZ32`. The numeral's and the `RR64`'s `round` go to R-1000. It closes no row.
 
-**C32, row 1000.** Pass. The claim adds the refusal of `round` of an `RR64` and of a radix-point numeral. The reproducer is `XXXOneLibraryRoundNumeral.test`, with the message 'QQ->ZZ; RR32->ZZ64'.
+**C32, R-1000.** Pass. The claim adds the refusal of `round` of an `RR64` and of a radix-point numeral. The reproducer is `XXXOneLibraryRoundNumeral.test`, with the message 'QQ->ZZ; RR32->ZZ64'.
 
-**C33, row 1150.** Pass. Owed asks for `NEGATIVE-VERIFIED`, citing `source-code.tex`; both are done. The notes give the program and its output. The `XXX` test is named as left, with its reason (the record writes no test), in `entries-report.md`, "For the coordinator". The class goes to `checker`; the report lists this under "Decisions not taken".
+**C33, R-1150.** Pass. Owed asks for `NEGATIVE-VERIFIED`, citing `source-code.tex`; both are done. The notes give the program and its output. The `XXX` test is named as left, with its reason (the record writes no test), in `entries-report.md`, "For the coordinator". The class goes to `checker`; the report lists this under "Decisions not taken".
 
-**C34, row 237.** Pass. It is now walk's departure from the No Duplicates Rule, with `source-code.tex:257-259` and `overloading.tex:548-549`.
+**C34, R-237.** Pass. It is now walk's departure from the No Duplicates Rule, with `source-code.tex:257-259` and `overloading.tex:548-549`.
 
-**C35, row 1151.** Pass. `NEGATIVE-VERIFIED` for the `RR64` case, by P-173. The `QQ[3]` case is named as the open part. The `XXX` test is left, with its reason.
+**C35, R-1151.** Pass. `NEGATIVE-VERIFIED` for the `RR64` case, by P-173. The `QQ[3]` case is named as the open part. The `XXX` test is left, with its reason.
 
-**C36, new row (row 1152).** Fail.
-- fidelity. Row 1152 has status `NEGATIVE-VERIFIED` but its notes say "By reading; no program has run it." and "The specification does not say how a `QQ` rounds". The template defines `NEGATIVE-VERIFIED` as "the specification settles it and the reproducer confirms it" (`fortress-gap-ledger.md:14`), and here neither holds. `NEGATIVE-BOUNDED` also needs "the failure reproduces" (`:15`). Correction: if a run is allowed, convert one rational whose numerator and denominator both pass 2^1024 once under walk, put the command and its output in the notes, and set `NEGATIVE-BOUNDED`. Otherwise set `CONTESTED`, with notes saying that the defect stands on the team's note and on reading alone, unreproduced.
+**C36, new row (R-1152).** Fail.
+- fidelity. R-1152 has status `NEGATIVE-VERIFIED` but its notes say "By reading; no program has run it." and "The specification does not say how a `QQ` rounds". The template defines `NEGATIVE-VERIFIED` as "the specification settles it and the reproducer confirms it" (`fortress-gap-ledger.md:14`), and here neither holds. `NEGATIVE-BOUNDED` also needs "the failure reproduces" (`:15`). Correction: if a run is allowed, convert one rational whose numerator and denominator both pass 2^1024 once under walk, put the command and its output in the notes, and set `NEGATIVE-BOUNDED`. Otherwise set `CONTESTED`, with notes saying that the defect stands on the team's note and on reading alone, unreproduced.
 - fidelity. The spec citation `basic-lib/numbers.tex`, "Rational Numbers" contradicts the row's own notes ("does not say how a `QQ` rounds"). The template asks for `silent` where the specification does not say (`fortress-gap-ledger.md:21`). Correction: spec citation `silent`.
 
 **C37.** Pass (weight none).
@@ -82,19 +82,19 @@ Read: `owed.md`, `entries-report.md`, `routing-report.md`, `mech-1.md`, `record.
 **C41, PLAN.md:13.** Pass. "his go of 17:0x UTC that day" is his go of 2026-11-29, for this run and the next batch: the review, line 428, quotes "The second batch, second run of the last batch, and the next one".
 
 **C42, PLAN.md, the new line for climb batch 36b.** Fail.
-- coverage. The line names the new row only as "the row for `QQ`'s getter `asRR64`". The row now exists as row 1152 (`mech-1.md`, "ledger.py add": "row 1152"). PLAN-history's lead does the same for C47 ("now the ledger row for `QQ`'s getter `asRR64`"). Correction: write "row 1152, `QQ`'s getter `asRR64`, ..." on the new line, and "now row 1152" in the lead's line for F.worker.2.
+- coverage. The line names the new row only as "the row for `QQ`'s getter `asRR64`". The row now exists as R-1152 (`mech-1.md`, "ledger.py add": "R-1152"). PLAN-history's lead does the same for C47 ("now the ledger row for `QQ`'s getter `asRR64`"). Correction: write "R-1152, `QQ`'s getter `asRR64`, ..." on the new line, and "now R-1152" in the lead's line for F.worker.2.
 
 **C43, PLAN.md:61.** Pass.
 
 **C44, PLAN.md:60.** Fail.
-- fidelity. "(rows 1101 to 1103, 1110, 1111 and 1121, and P-165's getter, which it built, `c1e4e30855`)": "which it built" reads as the getter's alone. The ground is that run 2 built all of them: rows.md closes the six rows `FIXED`, and owed asks for "a few words that run 2 built them". Correction: "(rows 1101 to 1103, 1110, 1111 and 1121, and P-165's getter; it built them all, `c1e4e30855`)".
+- fidelity. "(R-1101, R-1102, R-1103, R-1110, R-1111 and R-1121, and P-165's getter, which it built, `c1e4e30855`)": "which it built" reads as the getter's alone. The ground is that run 2 built all of them: rows.md closes the six rows `FIXED`, and owed asks for "a few words that run 2 built them". Correction: "(R-1101, R-1102, R-1103, R-1110, R-1111 and R-1121, and P-165's getter; it built them all, `c1e4e30855`)".
 
 **C45 to C54.** Pass. Each move has its reason in PLAN-history's lead:
 - C45: built, by `8b4f8167fa` and `e22f1d8516`.
 - C46 and C49: not consequential, closed as landed, named in the landing's one line.
 - C47: a defect by the team's note, homed in the new row.
 - C48: stale by P-173, a decision of his. It is not his word on this item, and the item goes to no "answered" group.
-- C50: settled by the specification's text, rows 1150 and 237.
+- C50: settled by the specification's text, R-1150 and R-237.
 - C51 and C52: routed work, onto the new line.
 - C53: written by C24.
 - C54: the group's heading and lead go with its items.

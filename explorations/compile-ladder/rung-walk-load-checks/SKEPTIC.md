@@ -1,10 +1,10 @@
-<!-- Climb batch 12, rung W (rung-walk-load-checks): the skeptic's check of the worker's head 8803d2f45 on wip/rung-walk-load-checks, its corrections (ffd2792be, a5f72a93a, a9b7323ef), its one fix (c17cff594, contested) and its verdict. The placeholders NEW-W-1 to NEW-W-6 are rows 665 to 670, numbered by `ledger.py add` at the gather and put in here and in REPORT.md. -->
+<!-- Climb batch 12, rung W (rung-walk-load-checks): the skeptic's check of the worker's head 8803d2f45 on wip/rung-walk-load-checks, its corrections (ffd2792be, a5f72a93a, a9b7323ef), its one fix (c17cff594, contested) and its verdict. The placeholders NEW-W-1 to NEW-W-6 are R-665, R-666, R-667, R-668, R-669, R-670, numbered by `ledger.py add` at the gather and put in here and in REPORT.md. -->
 
 # The skeptic's verdict on rung W of climb batch 12
 
-Verdict: **contested**. The change does what the section asks, and its Java is right where it reads what it says it reads. Walk refuses at load an object or object expression without static parameters that leaves an inherited abstract method without a body (row 649), an `override` that overrides nothing (row 653's walk half), and a generic trait, object or object expression that breaks the Meet Rule for Functional Methods (row 647). It binds a component's object expressions before that component's top-level variables (row 648).
+Verdict: **contested**. The change does what the section asks, and its Java is right where it reads what it says it reads. Walk refuses at load an object or object expression without static parameters that leaves an inherited abstract method without a body (R-649), an `override` that overrides nothing (R-653's walk half), and a generic trait, object or object expression that breaks the Meet Rule for Functional Methods (R-647). It binds a component's object expressions before that component's top-level variables (R-648).
 
-Row 648's repair stopped at the component boundary. A top-level variable that reads an imported component's object expression still stopped at load with "Missing value: *objectexpr_ObjectExpr". Fixing it needs `Driver.java`, which the section does not give the rung, so the fix c17cff594 is contested. The other findings are corrections:
+R-648's repair stopped at the component boundary. A top-level variable that reads an imported component's object expression still stopped at load with "Missing value: *objectexpr_ObjectExpr". Fixing it needs `Driver.java`, which the section does not give the rung, so the fix c17cff594 is contested. The other findings are corrections:
 - a test of a shape the rung repairs but did not gate;
 - three expected failures for shapes the record did not name;
 - the report's provenance lines;
@@ -32,12 +32,12 @@ Row 648's repair stopped at the component boundary. A top-level variable that re
 6. **The differential**: section 2.
 7. **The homes**: section 3.
 8. **The ledger and the sibling sites.**
-   - `facts-extract.sh 'ledger-find:dotted Meet walk'`, `'ledger-find:dotted methods walk'` and `'ledger-find:object expression'` find rows 444, 572, 127, 375, 597 and 648. Rows 444 and 572 bear on the diamond (section 3, finding 3).
-   - The sibling of row 648's repair across components is finding 1. Its sibling in a singleton object's field is finding 2.
-   - On the other path, the compiled checker refuses both diamonds and cannot compile an object expression (row 375).
+   - `facts-extract.sh 'ledger-find:dotted Meet walk'`, `'ledger-find:dotted methods walk'` and `'ledger-find:object expression'` find R-444, R-572, R-127, R-375, R-597 and R-648. R-444 and R-572 bear on the diamond (section 3, finding 3).
+   - The sibling of R-648's repair across components is finding 1. Its sibling in a singleton object's field is finding 2.
+   - On the other path, the compiled checker refuses both diamonds and cannot compile an object expression (R-375).
 9. **The report.** Each provenance line was opened with `sed -n`. Three cited the wrong lines (corrected in a9b7323ef):
-   - `rung-walk-open-param/SKEPTIC.md:60` names row 647 only;
-   - `rung-checker-overloading/SKEPTIC.md:61` is a sub-line of row 653's finding at `:58-62`;
+   - `rung-walk-open-param/SKEPTIC.md:60` names R-647 only;
+   - `rung-checker-overloading/SKEPTIC.md:61` is a sub-line of R-653's finding at `:58-62`;
    - `BuildEnvironments.java:1037` is the `else return null` before the `opr` skip at `:1038-1040`, and the symbolic skip is at `OverloadedFunction.java:1105`, `:1170`.
 
    The other citations of sections 1, 4 and 6 hold: `Constructor.java:261`, `:267`, `:428-429`, `:466`, `:527`, `:555`, `:615`; `BuildEnvironments.java:874`, `:1032`, `:1278-1280`; `FortressLibrary.fss:3116`, `:3496`, `:379`; `QuickCheck.fss:82`, `:119`; `Random.fss:88`, `:99`, `:126`, `:171`, `:341`; `IntMap.fss:112`, `:125`, `:142`, `:259`, `:406`; the demos' and the team tests' lines.
@@ -72,19 +72,19 @@ The probes were run from `tmp/rung-walk-load-checks/skeptic/p/`:
 | `GenTraitOverrideObj`: the same and `object O extends G[\ZZ32\]` | "f=G" | "Invalid override of f in G: ... has the modifier override and does not override any inherited declaration" | not run |
 | `AbsObjExprGenericFn`: `mk[\T\](x: T): S = object extends S end`, `S` abstract `tag` | "made", then "has neither body nor def" | the same | not run |
 | `AbsInGenericMethodObjExpr`: the object expression in a method of a singleton | "made", then "has neither body nor def" | "Object *objectexpr_ObjectExpr at ... does not define an abstract method declared in type S:" | not run |
-| `SingletonFieldObjExpr`: `object H v: A = object extends A end end`, `pick(H.v)` | "Missing value: *objectexpr_ObjectExpr at .../SingletonFieldObjExpr.fss:7.10", also at 4 threads | "pick=A", also at 4 threads | "Can't compile ObjectExpr" (row 375) |
-| `CrossCompVar`: imports `LibOE`, whose `mk(): A = object extends A end` and `lv: A = object extends A end`; `v = mk()` | "Missing value: *objectexpr_ObjectExpr at .../LibOE.fss:6.11" | the same on the worker's head; on the fix's build, "pick v=A", "pick lv=A" | not run (row 375) |
-| `CrossCompLv`: imports `LibOE`; `w = lv` | "Missing value: *objectexpr_ObjectExpr at .../LibOE.fss:7.9" | the same on the worker's head; on the fix's build, "pick w=A" | not run (row 375) |
+| `SingletonFieldObjExpr`: `object H v: A = object extends A end end`, `pick(H.v)` | "Missing value: *objectexpr_ObjectExpr at .../SingletonFieldObjExpr.fss:7.10", also at 4 threads | "pick=A", also at 4 threads | "Can't compile ObjectExpr" (R-375) |
+| `CrossCompVar`: imports `LibOE`, whose `mk(): A = object extends A end` and `lv: A = object extends A end`; `v = mk()` | "Missing value: *objectexpr_ObjectExpr at .../LibOE.fss:6.11" | the same on the worker's head; on the fix's build, "pick v=A", "pick lv=A" | not run (R-375) |
+| `CrossCompLv`: imports `LibOE`; `w = lv` | "Missing value: *objectexpr_ObjectExpr at .../LibOE.fss:7.9" | the same on the worker's head; on the fix's build, "pick w=A" | not run (R-375) |
 | `GenProv`: `FunctionalMethodMeetGenericProviderWalk` renamed, at `FORTRESS_THREADS=4` | "A", "A" | "Invalid overloading of pick in G: ..." | not run |
 
 The diff writes no Fortress state and no `atomic` block. The stand-in instantiates generic supertypes into walk's memo at load, so three probes ran at 4 threads too, with the answers above.
 
 ## 3. Findings and what was done
 
-1. **Row 648's repair stops at the component boundary: a defect of the change, fixed in c17cff594 (contested).**
+1. **R-648's repair stops at the component boundary: a defect of the change, fixed in c17cff594 (contested).**
    - `CUWrapper.initVars` binds a component's object expressions before its own variables (`CUWrapper.java:284` at 8803d2f45). But `Driver.evalComponent` initializes the components' variables one component after another (`ProjectFortress/src/com/sun/fortress/interpreter/Driver.java:243-245`).
    - So an importing component's top-level variable that reads an imported component's object expression still stops at load. This holds both for the imported component's own top-level variable (`CrossCompLv`) and for a function that evaluates one (`CrossCompVar`).
-   - Row 648's claim, "a top-level variable initialized with an object expression stops the program at load", holds for the imported component's `lv`.
+   - R-648's claim, "a top-level variable initialized with an object expression stops the program at load", holds for the imported component's `lv`.
    - The fix: `CUWrapper.initObjectExprs` binds a component's constructors once (`CUWrapper.java:272-284`), and `Driver.evalComponent` calls it for every component before the loop of `initVars` (`Driver.java:243-245`). `initVars` still calls it, a no-op once done, for a component the driver did not reach. Pass 4 only binds variables and forces singletons (`BuildEnvironments.java:310`, `:448`, `:657`, `:819`), so no binding needs another component's pass 4.
    - The ways weighed:
      - (a) this one;
@@ -102,15 +102,15 @@ The diff writes no Fortress state and no `atomic` block. The stand-in instantiat
    - `ProjectFortress/tests/ObjectExpressionSingletonFieldWalk.fss`.
    - On the base's code (`FORTRESS_HOME=/home/user/fortress-base12 /home/user/fortress-base12/explorations/compile-ladder/rung-inference-walk/harness-one.sh $PWD/tmp/rung-walk-load-checks/skeptic/old-harness ...`, 12:45:28Z): " UNEXPECTED exception", "Missing value: *objectexpr_ObjectExpr at .../ObjectExpressionSingletonFieldWalk.fss:11.10 in environment:", "Tests run: 4,  Failures: 1,  Errors: 0".
    - On the head (12:45:55Z): "PASS", " OK (time = 239ms)", "OK (4 tests)".
-3. **The abstract-method check depends on the order of the extends clause: no fix; row 444's class, gated, a5f72a93a.**
+3. **The abstract-method check depends on the order of the extends clause: no fix; R-444's class, gated, a5f72a93a.**
    - `checkForDef` reads the abstract declaration in walk's method map. The map keeps the one declaration of a signature met first (`Constructor.java:182-183`, `SingleFcn.signatureEquivalence`; `putIfAbsent` at `:669`, `:677`, `:682`). `definedBelow` sees only that map's keys.
    - So `DottedDiamondAbsFirst` is refused at load and `DottedDiamondConcFirst` runs `T2`'s `g`.
    - Decision 2 states the rule "any declaration with a body, of its name and self position, whose parameter types are each at or below the abstract one's". By that rule, `T2`'s `g()` defines `T1`'s, and both orders would pass the check. The chapter read literally refuses both.
-   - Both programs break the Meet Rule for Dotted Methods. Neither `(T1, ())` nor `(T2, ())` is below the other, and `O` provides no `g` on their meet. The compiled checker refuses both, and row 572 reads the functional twin as a static error.
-   - So the refusal of the first order is right by the specification, though the message is another rule's. Accepting the second is row 444's gap (walk does not check the Meet Rule for dotted methods), not the rung's.
+   - Both programs break the Meet Rule for Dotted Methods. Neither `(T1, ())` nor `(T2, ())` is below the other, and `O` provides no `g` on their meet. The compiled checker refuses both, and R-572 reads the functional twin as a static error.
+   - So the refusal of the first order is right by the specification, though the message is another rule's. Accepting the second is R-444's gap (walk does not check the Meet Rule for dotted methods), not the rung's.
    - Making both orders pass the check would leave the first to run `T1`'s abstract `g` and stop at the call. Making the map prefer a body would change which declaration walk runs. Neither is taken.
    - Home 2: `ProjectFortress/tests/XXXDottedMethodMeetInheritedWalk.fss` (the second order), keyed "Invalid overloading of g". Green on the base (12:45:28Z) and on the head (12:45:55Z): "3", " Saw expected failure: loaded and ran, not refused at load".
-   - The record's FACTS entry now states the map's order, and row 444 gets a note (a9b7323ef).
+   - The record's FACTS entry now states the map's order, and R-444 gets a note (a9b7323ef).
 4. **665's residue is wider than its row: corrections, a5f72a93a and a9b7323ef.**
    - A generic trait's `override` that overrides nothing loads when no object without static parameters extends one of its instances (`GenTraitOverrideAlone`). Where one does, the object is refused (`GenTraitOverrideObj`).
    - An object expression in a generic function that leaves an abstract method undefined loads, and the call stops as before (`AbsObjExprGenericFn`).
@@ -125,8 +125,8 @@ The worker's homes for 667 to 669 (rows only, decision 8) follow `tests-writing.
 ## 4. The failure-mode question
 
 The rung turns no loud failure into a quiet value outside the specification.
-- Rows 649 and 653 and the generic Meet Rule turn a crash at the call ("has neither body nor def"), or a run of one provider's declaration ("A"), into a refusal at load.
-- Row 648 and the skeptic's fix turn "Missing value" at load into the object, the value "Object Expressions" gives.
+- R-649 and R-653 and the generic Meet Rule turn a crash at the call ("has neither body nor def"), or a run of one provider's declaration ("A"), into a refusal at load.
+- R-648 and the skeptic's fix turn "Missing value" at load into the object, the value "Object Expressions" gives.
 - Where walk cannot read a parameter type, the new checks accept quietly: `definedBelow` and `unreadable` catch `FortressException` (`Constructor.java:480-482`, `:579-587`). Such a program behaves as on the base.
 - Decision 2's allowance (666) accepts a program the chapter refuses. Its call outside the narrower types stops as on the base.
 

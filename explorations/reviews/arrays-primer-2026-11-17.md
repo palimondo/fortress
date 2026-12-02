@@ -65,7 +65,7 @@ s is an Array1[\String,0,2\], no vector
 
 - Spaces separate the elements of a row. A semicolon or a new line separates rows, and two semicolons separate the planes of a 3-dimensional array.
 - `ZZ32[3,3]` is the specification’s shorthand for `Array2[\ZZ32, 0, 3, 0, 3\]`: for each dimension, a lowest index, 0, and a size, 3. That’s the notation on the number type that you saw.
-- `A[1,0]` is row 1, column 0, counted from 0.
+- `A[1,0]` is R-1, column 0, counted from 0.
 - One literal syntax gave a matrix, a `Vector` and a plain `Array1`. The specification lets the context decide. The library’s factory decides, by testing the element type against the eight number types.
 - The overview’s `RR^3`, a vector of 3, isn’t built. Walk reads it as a type of its own. Today `v: RR64^3 = [1.0 2.0 3.0]` bound, and the `println(v)` after it stopped: “Couldn’t figure out Matrix [\RR64\]^(3) <: Object”.
 
@@ -74,7 +74,7 @@ s is an Array1[\String,0,2\], no vector
 1. The literal, its type and the shorthand: [aggregate.tex](https://github.com/palimondo/fortress/blob/main/Specification/basic/expressions/aggregate.tex#L117-L137), lines 117 to 137; the example, [Expr.Array.a.fss](https://github.com/palimondo/fortress/blob/main/SpecData/examples/basic/Expr.Array.a.fss).
 2. The context decides, and `T^n`: [overview.tex](https://github.com/palimondo/fortress/blob/main/Specification/preliminaries/overview.tex#L735-L773), lines 735 to 773 and 934 to 938; [Overview.Expression.aggregate.a.fss](https://github.com/palimondo/fortress/blob/main/SpecData/examples/preliminaries/Overview.Expression.aggregate.a.fss), [Overview.Moving.fss](https://github.com/palimondo/fortress/blob/main/SpecData/examples/preliminaries/Overview.Moving.fss).
 3. The factory’s test: [FortressLibrary.fss](https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L2842-L2856), lines 2842 to 2856; FACTS F-229.
-4. `T^n` under walk: gap ledger row 24. The stopped `println` is today’s run, a shape that the row doesn’t name.
+4. `T^n` under walk: gap ledger R-24. The stopped `println` is today’s run, a shape that the row doesn’t name.
 5. The run: `Literal.fss`, by `bin/fortress` in a worktree seeded from the base build at `c3b16ef2d1`, whose library equals `main`’s at `9f2ff9b04e`.
 
 ## 3. The syntax is the language’s, the types are the library’s
@@ -103,7 +103,7 @@ In your frames: Swift’s `[Double]` is shorthand for the standard library’s `
 
 1. The types and factories: [FortressLibrary.fsi](https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fsi#L1612-L1637), lines 1612 to 1637, 1704 to 1816, 1851, 1893 and 1960; the subscript: [FortressLibrary.fss](https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L2384), line 2384.
 2. The two names: [WellKnownNames.java](https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/WellKnownNames.java#L30-L35), lines 30 to 35; [LHSEvaluator.java](https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/LHSEvaluator.java#L119-L151), lines 119 to 151; the library’s word “enshrined”, [FortressLibrary.fsi](https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fsi#L1787-L1793), lines 1787 to 1793.
-3. A literal with no declared type: gap ledger row 49. `FortressLibrary` as the prelude: POSITIONS P-37.
+3. A literal with no declared type: gap ledger R-49. `FortressLibrary` as the prelude: POSITIONS P-37.
 
 ## 4. How the sizes ride in the type
 
@@ -188,7 +188,7 @@ The declared type holds no size. Inside the factory, `reflect(n)` makes a value 
 2. Walk: [EvalType.java](https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvalType.java#L251-L262), lines 251 to 262; FACTS F-20.
 3. The checker: FACTS F-67, gated by `compiler_tests/XXXNatMismatchChecker`, which refuses `dot(Mat[\2,3\](6), Mat[\4,5\](7))`; F-146; POSITIONS P-55 and P-40.
 4. The run time: section 6.
-5. A run-time size: [FortressLibrary.fss](https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L2490-L2499), lines 2490 to 2499; [NatReflect.fsi](https://github.com/palimondo/fortress/blob/main/ProjectFortress/LibraryBuiltin/NatReflect.fsi); FACTS F-270; gap ledger row 307; the model’s factories, [FlatArrays.fsi](https://github.com/palimondo/fortress/blob/main/explorations/run-c4/src/FlatArrays.fsi#L9-L12), lines 9 to 12.
+5. A run-time size: [FortressLibrary.fss](https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L2490-L2499), lines 2490 to 2499; [NatReflect.fsi](https://github.com/palimondo/fortress/blob/main/ProjectFortress/LibraryBuiltin/NatReflect.fsi); FACTS F-270; gap ledger R-307; the model’s factories, [FlatArrays.fsi](https://github.com/palimondo/fortress/blob/main/explorations/run-c4/src/FlatArrays.fsi#L9-L12), lines 9 to 12.
 6. The runs: `Shapes.fss` and `RunSize.fss`, as in section 2.
 
 ## 5. Where the elements live today
@@ -228,8 +228,8 @@ The store works, and the factory doesn’t pick it. How a factory picks each ele
 
 1. The objects: [FortressLibrary.fss](https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fss#L2807-L2813), lines 2807 to 2813, 2527 to 2542 and 3202 to 3208; [NativeArray.fss](https://github.com/palimondo/fortress/blob/main/ProjectFortress/LibraryBuiltin/NativeArray.fss), lines 15 to 46.
 2. The stores: FACTS F-333; POSITIONS P-169; [FortressArrayStore.java](https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressArrayStore.java); [FortressRR64ArrayStore.java](https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressRR64ArrayStore.java). The team’s: `NativeArray.fss` at `a874948ac`, line 43.
-3. No array type on `main`: gap ledger row 305; [probe-y.md](https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-31/probes/probe-y.md), section 1.
-4. The prelude’s vectors: [CompilerBuiltin.fsi](https://github.com/palimondo/fortress/blob/main/ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi#L529-L556), lines 529 to 556; [vectors.md](https://github.com/palimondo/fortress/blob/main/explorations/compiler-probes/vectors/vectors.md), sections 7 and 8; FACTS F-129, row 408; their deletion: POSITIONS P-37.
+3. No array type on `main`: gap ledger R-305; [probe-y.md](https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-31/probes/probe-y.md), section 1.
+4. The prelude’s vectors: [CompilerBuiltin.fsi](https://github.com/palimondo/fortress/blob/main/ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi#L529-L556), lines 529 to 556; [vectors.md](https://github.com/palimondo/fortress/blob/main/explorations/compiler-probes/vectors/vectors.md), sections 7 and 8; FACTS F-129, R-408; their deletion: POSITIONS P-37.
 
 ## Part 2. The compiled path
 
@@ -516,10 +516,10 @@ Read the number as a timing from a Swift debug build. It shows that the code run
 
 **References**
 
-1. The rehearsal: [switch-rehearsal.md](https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-31/probes/switch-rehearsal.md), sections 1, 4 and 5; FACTS F-352; the two walls: gap ledger rows 992 and 732, closed.
+1. The rehearsal: [switch-rehearsal.md](https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-31/probes/switch-rehearsal.md), sections 1, 4 and 5; FACTS F-352; the two walls: gap ledger R-992 and R-732, closed.
 2. Probe Y: [probe-y.md](https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-31/probes/probe-y.md), section 1; FACTS F-353; the setting: F-381, commit `c7ba100d14`.
 3. The timing: FACTS F-358; [plan-review-2026-11-10.md](https://github.com/palimondo/fortress/blob/main/explorations/reviews/plan-review-2026-11-10.md), 7.3; [java-baseline/REPORT.md](https://github.com/palimondo/fortress/blob/main/explorations/java-baseline/REPORT.md), section 7, with the fill.
-4. The transaction check: gap ledger row 641. The profile: [PLAN.md](https://github.com/palimondo/fortress/blob/main/explorations/coordinator/PLAN.md), phase 6. The runs: `Arr.fss`, `Dot.fss`, under walk and in the scratch tree; no timing taken.
+4. The transaction check: gap ledger R-641. The profile: [PLAN.md](https://github.com/palimondo/fortress/blob/main/explorations/coordinator/PLAN.md), phase 6. The runs: `Arr.fss`, `Dot.fss`, under walk and in the scratch tree; no timing taken.
 
 ## 10. The ways to an unboxed store, and to unboxed arithmetic
 
@@ -558,8 +558,8 @@ So the element lives bare, and each read makes a box at layer 6, which the JIT c
 2. Decision A’s ways: [array-design-ways.md](https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-ways.md), section 3, with the probes `WayACast`, `WayACastSized` and `WayASpec`; Maessen, commit `353818213`.
 3. Decision B’s ways: [array-design-review.md](https://github.com/palimondo/fortress/blob/main/explorations/reviews/array-design-review.md), section 3, B1 to B3, and “Serious 4”.
 4. What the team left: [InstantiatingClassloader.java](https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java#L163-L176), lines 163 to 176, first in `4179cee84`; [Unbox.java](https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/optimization/Unbox.java#L21-L28), lines 21 to 28, first in `bce8b45ae`; the descriptors’ comment, [NamingCzar.java](https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java#L262-L281), lines 262 to 281; FACTS F-18.
-5. The store and its lacks: [FortressRR64ArrayStore.java](https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressRR64ArrayStore.java); FACTS F-333; gap ledger rows 874 and 995. The wrapper: `javap -c -p` of `nativewrapper_cache`, in the scratch tree.
-6. How a number type’s class holds a bare value: [carriers-ways-2026-11-13.md](https://github.com/palimondo/fortress/blob/main/explorations/reviews/carriers-ways-2026-11-13.md), “Way C”, “Way D”, “Way H” and “Way I”; as built for the prelude: FACTS F-388, gap ledger row 995.
+5. The store and its lacks: [FortressRR64ArrayStore.java](https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressRR64ArrayStore.java); FACTS F-333; gap ledger R-874 and R-995. The wrapper: `javap -c -p` of `nativewrapper_cache`, in the scratch tree.
+6. How a number type’s class holds a bare value: [carriers-ways-2026-11-13.md](https://github.com/palimondo/fortress/blob/main/explorations/reviews/carriers-ways-2026-11-13.md), “Way C”, “Way D”, “Way H” and “Way I”; as built for the prelude: FACTS F-388, gap ledger R-995.
 
 ## 11. From `main` to an array program that runs compiled
 
@@ -567,7 +567,7 @@ A rung is one change, which one worker builds and a second checks. A run is one 
 
 **Run 1 of climb batch 33, landed on 17 November.** `FORTRESS_LIBRARY=one` makes the compile command read the one library. A `println` program then compiles, and doesn’t run: the library has no bytecode yet. After it, `Arr` still stopped in the code generator: “Not in the trait table: Array1”, since a method entry named the trait without its interface file.
 
-**Run 2, which the record calls climb batch 33b, landed on 18 November, at `ba3c7c876d`.** Rung R finds a trait’s methods by the interface file that declares it, so `Arr` compiles. Its test, `OneLibraryArray1`, is `Arr` with an `assert` for its print, and every gate compiles it. Rung G compiles a varargs parameter, one that takes any number of arguments, such as the last parameter of the library’s `assert`. Rung W gives two hidden functions on one line two class names, and rung N makes the prelude’s number types value objects (section 8). Nine programs now compile against the one library, in the gate’s track for `FORTRESS_LIBRARY=one`. None runs: the one library has no jars yet, so a run dies at its first library class, “NoClassDefFoundError: fortress/FortressLibrary$String” (row 1062). No rung of run 2 answers an array question: the array design’s questions and decisions A, B and D stay open (section 13).
+**Run 2, which the record calls climb batch 33b, landed on 18 November, at `ba3c7c876d`.** Rung R finds a trait’s methods by the interface file that declares it, so `Arr` compiles. Its test, `OneLibraryArray1`, is `Arr` with an `assert` for its print, and every gate compiles it. Rung G compiles a varargs parameter, one that takes any number of arguments, such as the last parameter of the library’s `assert`. Rung W gives two hidden functions on one line two class names, and rung N makes the prelude’s number types value objects (section 8). Nine programs now compile against the one library, in the gate’s track for `FORTRESS_LIBRARY=one`. None runs: the one library has no jars yet, so a run dies at its first library class, “NoClassDefFoundError: fortress/FortressLibrary$String” (R-1062). No rung of run 2 answers an array question: the array design’s questions and decisions A, B and D stay open (section 13).
 
 A varargs parameter is an array. In
 
@@ -580,7 +580,7 @@ count(xs: ZZ32...): ZZ32 = |xs|
 **The batch after, wall by wall, in the classes of section 7:**
 
 1. **The carriers.** A carrier is the Java class that holds a built-in type’s values. The wrapper for `arrayOps` can’t be written, since nothing carries `JavaArrayStore`: `FortressArrayStore` is a plain Java class, outside the Fortress types. Each built-in type needs its class for the one library: the two stores, `Boolean`, `Char`, the flat string, the reader, the writer, and the seven number types by rung N’s form. The wrapper also needs converters for a helper’s Java `String` and `Object`: `arrayOps.get` returns an `Object`, which must arrive as `Any`. And the run time’s 105 exception names still name the prelude.
-2. **The declarations that the code generator refuses.** One refused declaration stops its component’s jar. The measure counts them, with hacks that pass the carriers and `NN32`’s getters: 13 before run 2, and 1 after it, on `ba3c7c876d`. The one left is `__bigOperator2` (row 1076), the library’s function for one big operator nested in another, where a generic method is called on a value whose type is a type variable. `Generator2` and `CatString` now compile. `NN32`’s two getters, declared at `Number`, still stop `FortressBuiltin` (row 993). Then the 14 compiles write the library’s jars, and `Hello` runs under the gate.
+2. **The declarations that the code generator refuses.** One refused declaration stops its component’s jar. The measure counts them, with hacks that pass the carriers and `NN32`’s getters: 13 before run 2, and 1 after it, on `ba3c7c876d`. The one left is `__bigOperator2` (R-1076), the library’s function for one big operator nested in another, where a generic method is called on a value whose type is a type variable. `Generator2` and `CatString` now compile. `NN32`’s two getters, declared at `Number`, still stop `FortressBuiltin` (R-993). Then the 14 compiles write the library’s jars, and `Hello` runs under the gate.
 3. **The run tests** of varargs and of the class names.
 4. **The walls only a running program shows**, in the order the rehearsal met them:
    - the dispatch method `FortressLibrary⚙$seq⟦FZZ32⟧` names its component without the package `fortress`, so the first `for` dies, “NoClassDefFoundError: FortressLibrary”;
@@ -599,14 +599,14 @@ Then the switch-over ends: the compiled tests move, and the prelude is deleted. 
 - the build passed, and the one library’s 14 components compiled, each with exit 0;
 - the tolerant code generator left 11 declarations out: `assert`, `deny`, `__filter`, `__bigOperator2` and `Generator2` of `FortressLibrary`; `List`, `app` and `<|_|>` of `List`; `concatAndBalanceIfNecessary` and `stringifyChars` of `String`; `APPCOV`;
 - `Arr` and `Dot` compiled, and ran with the verifier off;
-- with the verifier on, `Arr` dies as `FortressLibrary`’s class loads: “VerifyError: Bad local variable type”, in `simplestRationalBetween`, a function with `label` and `exit`, which the code generator compiles since the rehearsal. Row 1078 now records it.
+- with the verifier on, `Arr` dies as `FortressLibrary`’s class loads: “VerifyError: Bad local variable type”, in `simplestRationalBetween`, a function with `label` and `exit`, which the code generator compiles since the rehearsal. R-1078 now records it.
 
 No other wall stopped it.
 
 **References**
 
 1. [CLIMB-BATCH-33.md](https://github.com/palimondo/fortress/blob/main/explorations/coordinator/CLIMB-BATCH-33.md), section 2: “Run 1, rung by rung”, “Run 2, rung by rung”, “The measures”, “What still stands before the first program runs on the one library”, “For the batch after, in this order”. Run 2 as landed: [batch-33b-review.md](https://github.com/palimondo/fortress/blob/main/explorations/reviews/batch-33b-review.md), “For the curator”; FACTS F-388 to F-391; the selector, F-381. The measure: [measure-ba3c7c876d.txt](https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-33/probes/measure-ba3c7c876d.txt), against `measure-d3747846c1.txt` beside it.
-2. Gap ledger rows 1062, no run yet; 874, the carriers; 993, `NN32`’s getters; 994, the dispatch’s package; 995, the two names; 307, the cast; 1076, `__bigOperator2`; 1078, the verifier’s refusal; and, closed, 1061, `Arr`’s stop, 624, varargs, 315, the class names, and 81, `label`. The tests: `one_library_tests/OneLibraryArray1` and `OneLibraryVarargsCount`. The factory: [FortressLibrary.fsi](https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fsi#L1795-L1798), lines 1795 to 1798. The phases: POSITIONS P-33.
+2. Gap ledger R-1062, no run yet; 874, the carriers; 993, `NN32`’s getters; 994, the dispatch’s package; 995, the two names; 307, the cast; 1076, `__bigOperator2`; 1078, the verifier’s refusal; and, closed, 1061, `Arr`’s stop, 624, varargs, 315, the class names, and 81, `label`. The tests: `one_library_tests/OneLibraryArray1` and `OneLibraryVarargsCount`. The factory: [FortressLibrary.fsi](https://github.com/palimondo/fortress/blob/main/Library/FortressLibrary.fsi#L1795-L1798), lines 1795 to 1798. The phases: POSITIONS P-33.
 3. The run’s walls: [switch-rehearsal.md](https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-31/probes/switch-rehearsal.md), W2, W6, W7, W11 and W12; [probe-y.md](https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-31/probes/probe-y.md), sections 3 and 4; [plan-33/PROBES.md](https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-33/PROBES.md), sections 6 and 11.
 4. The scratch tree: [probe-y.patch](https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-31/probes/probe-y.patch), applied with its three library files left out and redone as above; the verifier’s refusal, `bin/fortress run Arr` without the rehearsal’s flags.
 
@@ -622,7 +622,7 @@ The parallelism review explains the two transaction systems and what they cost. 
 **References**
 
 1. [parallelism-foundations-2026-11-08.md](https://github.com/palimondo/fortress/blob/main/explorations/reviews/parallelism-foundations-2026-11-08.md), sections 1.4, 1.5, 3.3 and “Questions for the curator”, D1.
-2. The check on a variable: gap ledger row 641; FACTS F-12; [MutableFValue.java](https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/MutableFValue.java); [BaseTask.java](https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java#L255-L262), lines 255 to 262.
+2. The check on a variable: gap ledger R-641; FACTS F-12; [MutableFValue.java](https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/MutableFValue.java); [BaseTask.java](https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java#L255-L262), lines 255 to 262.
 3. The check on an element: [FortressArrayStore.java](https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FortressArrayStore.java#L35-L58), lines 35 to 58; [Transaction.java](https://github.com/palimondo/fortress/blob/main/ProjectFortress/src/com/sun/fortress/runtimeSystem/Transaction.java#L211-L297), lines 211 to 297; POSITIONS P-169.
 
 ## Closing. Your decisions, and the reports to read
@@ -677,10 +677,10 @@ Each was checked today against the tree and the record.
 **References**
 
 1. The sketch: POSITIONS P-37; FACTS F-67, F-333, F-151, F-18, F-11.
-2. Built at defaults: P-55 and F-146; F-270; F-151; the crash, gap ledger row 684, closed. The count of 0: [CLIMB-BATCH-33.md](https://github.com/palimondo/fortress/blob/main/explorations/coordinator/CLIMB-BATCH-33.md), “The measures”. The compiled call: row 307.
+2. Built at defaults: P-55 and F-146; F-270; F-151; the crash, gap ledger R-684, closed. The count of 0: [CLIMB-BATCH-33.md](https://github.com/palimondo/fortress/blob/main/explorations/coordinator/CLIMB-BATCH-33.md), “The measures”. The compiled call: R-307.
 3. The diff: POSITIONS P-87, the patch in the parent of `84aef6a4f`; the unused sizes, P-40 and review-queue item 36; the run-time size, F-270.
 4. The vectors: [CompilerBuiltin.fsi](https://github.com/palimondo/fortress/blob/main/ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi#L529-L556), lines 529 to 556, cited there as 563 to 587; F-333.
-5. The kernels: gap ledger row 302, closed, the eager debug message; POSITIONS P-174, no numeral at run time.
+5. The kernels: gap ledger R-302, closed, the eager debug message; POSITIONS P-174, no numeral at run time.
 6. The rehearsal and probe Y: POSITIONS P-178; this page’s scratch tree, section 11.
 
 Written on 17 November 2026 for the curator, from the record and the tree at `main` `9f2ff9b04e`. Part 1’s programs ran under walk in a scratch worktree seeded from the base build at `c3b16ef2d1`, removed after. Part 2’s compiled code came from a second scratch worktree seeded from the same base build, with probe Y’s selector and the rehearsal’s marked hacks, nothing of it on `main`, removed after. No timing was taken. Part 2 was brought up to date on 18 November 2026, after climb batch 33b’s landing, from the record at `main` `4bcc1d8b81`; nothing was run for it. The same text, as a note for the record: `arrays-primer.md`.

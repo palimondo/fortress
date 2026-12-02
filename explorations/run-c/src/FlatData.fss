@@ -1,6 +1,6 @@
 (* FlatData -- the loaders of Run C: a float parser (the library's strToFloat
-   mishandles a sign and overflows on a long mantissa, ledger row 140), a
-   whitespace tokenizer (String.split is a rope subdivision, row 141), text
+   mishandles a sign and overflows on a long mantissa, ledger R-140), a
+   whitespace tokenizer (String.split is a rope subdivision, R-141), text
    files as lines, vectors and matrices, and the corpus as one padded integer
    matrix with a length per document.  The check and the model share these. *)
 component FlatData

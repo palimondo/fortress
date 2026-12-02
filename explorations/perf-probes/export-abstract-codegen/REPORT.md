@@ -1,17 +1,17 @@
-<!-- This is the probe report on ledger row 816's third way: reading (1) of the export check kept, with the code generator closing the run-time failure, measured on the compiled path with the compiler's own prelude. Probe worker, 2026-10-24. Worktree `/home/user/fortress-probe816`, seeded from `/home/user/fortress-base22` (detached at `08c95c708`; `git diff --stat 08c95c708 4d131544b -- ProjectFortress/src ProjectFortress/astgen build.xml` is empty, so its compiler code is `main`'s). Nothing in the main tree changed and nothing was committed. The worktree is left in place: the shadow edit is uncommitted, the four test files are marked intent-to-add (`git add -N`, so that `git diff` shows them), the build is the shadow's and the caches hold the shadow's library order. Machine: nproc 4, Intel Xeon @ 2.10 GHz, openjdk 25.0.4.1. No timings are given. -->
+<!-- This is the probe report on ledger R-816's third way: reading (1) of the export check kept, with the code generator closing the run-time failure, measured on the compiled path with the compiler's own prelude. Probe worker, 2026-10-24. Worktree `/home/user/fortress-probe816`, seeded from `/home/user/fortress-base22` (detached at `08c95c708`; `git diff --stat 08c95c708 4d131544b -- ProjectFortress/src ProjectFortress/astgen build.xml` is empty, so its compiler code is `main`'s). Nothing in the main tree changed and nothing was committed. The worktree is left in place: the shadow edit is uncommitted, the four test files are marked intent-to-add (`git add -N`, so that `git diff` shows them), the build is the shadow's and the caches hold the shadow's library order. Machine: nproc 4, Intel Xeon @ 2.10 GHz, openjdk 25.0.4.1. No timings are given. -->
 
-# Row 816's third way: the export check's reading (1), with the code generator closing the failure
+# R-816's third way: the export check's reading (1), with the code generator closing the failure
 
 ## In short
 
-- **Row 816's program dies even when `O` defines `f`.** The client's call is `invokeinterface P816Api$T.f()`. The interface `P816Api$T` is the component's class, and it declares only the members of the component's trait, so JVM resolution fails before the receiver's class `O` is looked at.
+- **R-816's program dies even when `O` defines `f`.** The client's call is `invokeinterface P816Api$T.f()`. The interface `P816Api$T` is the component's class, and it declares only the members of the component's trait, so JVM resolution fails before the receiver's class `O` is looked at.
 - **The smallest change is in the code generator.** The component's trait interface also declares, abstract, every method that the exported api's trait of the same name declares and the component's trait does not. That is about 30 lines in `CodeGen.java`, and the patch is at the end.
   - The new compiled test `ExportAbstractMemberCall` failed through the harness on the base and passed with the shadow.
   - `ant testQuick`: compiler 1317, library 86, othercompiler 263, with no failures (the base's gate had 1315 / 86 / 263; the two extra tests are the new test's link and run).
   - The shadow adds no method to any class of the compiler's prelude.
 - **The change closes 5 of the 9 failing shapes I measured.** These are: a plain method, a getter, a generic trait, a body from a sub-trait, and a body from a second trait in the `extends` list.
 - **It leaves 4 shapes failing:**
-  - `AbstractMethodError` when no object defines the member (row 816's own program, which the checker accepts);
+  - `AbstractMethodError` when no object defines the member (R-816's own program, which the checker accepts);
   - `AbstractMethodError` when the component's trait declares the member at another header;
   - `AbstractMethodError` when the object narrows the return type, because no bridge method is emitted;
   - `NoSuchMethodError` for a functional method, because no static wrapper is emitted.
@@ -22,7 +22,7 @@
   - The third way would close `String`'s 7 and `Range`'s `isEmpty`.
   - It would not close `ReadableArray`'s `opr[_:TrivialOpenRange]`: the objects narrow its return type, which is the bridge case above.
 
-## 1. Row 816's program on the compiled path
+## 1. R-816's program on the compiled path
 
 **The programs.** They are the brief's: `tmp/p1/P816Api.fsi`, `P816Api.fss` and `P816.fss`. The api is `trait T abstract f(): ZZ32 end` with `mk(): T`. The component is `trait T end`, `object O extends T f(): ZZ32 = 3 end` and `mk(): T = O`. The client is `println(mk().f())`.
 
@@ -57,7 +57,7 @@ So the run dies with `NoSuchMethodError` even though `O` defines `f`.
 - The client's code generator emits a plain dotted call through `methodCall` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:6230-6236`).
 - It picks `INVOKEINTERFACE` because the receiver's type constructor is a `TraitDecl` (`CodeGen.java:608-613`).
 - It names the owner `NamingCzar.jvmTypeDesc(receiverType, ...)`, the static type `P816Api.T` → `P816Api$T` (`CodeGen.java:614-615`).
-- The api has no classes of its own (section 2). `P816Api$T` is the component's interface, because a component has its api's name (compiler.md, "Traps"; ledger row 320).
+- The api has no classes of its own (section 2). `P816Api$T` is the component's interface, because a component has its api's name (compiler.md, "Traps"; ledger R-320).
 
 **Why resolution fails.** Interface method resolution (JVMS §5.4.3.4) looks for `f:()FZZ32` in the named interface `P816Api$T`, then in `java.lang.Object`, then in the superinterfaces (`fortress.CompilerBuiltin$Object`). None declares it, so the result is `NoSuchMethodError`. Selection on the receiver's class (§5.4.6), which would find `O.f()`, comes only after resolution succeeds. That is why `O`'s definition does not help.
 
@@ -124,7 +124,7 @@ The base is `explorations/compile-ladder/climb-batch-22/gate/summary.txt`: 1315,
 
 | shape | old | new |
 |---|---|---|
-| V2: row 816's own program, `O` leaves `f` out | NSME `V2Api$T.f()` | AME: "Receiver class V2Api$O does not define or inherit an implementation of the resolved method 'abstract ... f()' of interface V2Api$T" |
+| V2: R-816's own program, `O` leaves `f` out | NSME `V2Api$T.f()` | AME: "Receiver class V2Api$O does not define or inherit an implementation of the resolved method 'abstract ... f()' of interface V2Api$T" |
 | V3: component's `T` declares `f(): String = "other header"` | NSME | AME |
 | V4: `abstract getter g(): ZZ32`, object `getter g` | NSME `V4Api$T.g()` | prints 4 |
 | V5: functional `abstract h(self): ZZ32`, object `h(self)` | NSME `V5Api.h(V5Api$T)` | the same NSME |
@@ -181,8 +181,8 @@ I read `main`'s library, which holds the batch-22 landing. All 12 are public mem
 
 ## Defects
 
-- **Row 816 is wider than its notes say.** This is not a new row. The program dies identically when the object defines the member, and also for a getter, a generic trait, a body from a sub-trait or a second trait, a narrowed return type, and a functional method (`V5Api.h(V5Api$T)`). Walk returns the component's other-header value (V3, 'other header'). It is recorded by row 816 (CONTESTED, `design limit (specification)`), which needs a test of today's behaviour and a ledger row: way 3 of `tests-writing.md`, "How a defect is recorded".
-- **Text for a note on row 816** (I write no ledger): "With `O` defining `f` the run dies the same way: the client's `invokeinterface P$T.f()` names the component's interface, which declares only the component's trait's members (`CodeGen.java:5089`, `:6799-6841`). A getter, a generic trait, a sub-trait's body, a narrowed return and a functional method die alike. A member inherited from a parent that declares it at the same header resolves. Walk runs every case where the object defines it, and returns the component's value at another header. Probe: `perf-probes/export-abstract-codegen/REPORT.md`."
+- **R-816 is wider than its notes say.** This is not a new row. The program dies identically when the object defines the member, and also for a getter, a generic trait, a body from a sub-trait or a second trait, a narrowed return type, and a functional method (`V5Api.h(V5Api$T)`). Walk returns the component's other-header value (V3, 'other header'). It is recorded by R-816 (CONTESTED, `design limit (specification)`), which needs a test of today's behaviour and a ledger row: way 3 of `tests-writing.md`, "How a defect is recorded".
+- **Text for a note on R-816** (I write no ledger): "With `O` defining `f` the run dies the same way: the client's `invokeinterface P$T.f()` names the component's interface, which declares only the component's trait's members (`CodeGen.java:5089`, `:6799-6841`). A getter, a generic trait, a sub-trait's body, a narrowed return and a functional method die alike. A member inherited from a parent that declares it at the same header resolves. Walk runs every case where the object defines it, and returns the component's value at another header. Probe: `perf-probes/export-abstract-codegen/REPORT.md`."
 - The shadow's residual failures (V2, V3, V8 `AbstractMethodError`; V5 `NoSuchMethodError`) are measurements of the third way, not defects of the tree.
 
 ## Decisions
@@ -226,7 +226,7 @@ I read `main`'s library, which holds the batch-22 landing. All 12 are public mem
 1. **Reading (1) as landed.**
    - Tree: nothing.
    - Rungs: 0.
-   - Effect: all 9 failing shapes die with `NoSuchMethodError` (P816 and V2 to V9), and so would 9 of the library's 12 members once compiled. Row 816 stays open.
+   - Effect: all 9 failing shapes die with `NoSuchMethodError` (P816 and V2 to V9), and so would 9 of the library's 12 members once compiled. R-816 stays open.
 2. **Reading (1) with the code generator closing the failure (the third way).**
    - Tree: `CodeGen.java`, about 30 lines, plus a gated compiled test of four files.
    - Rungs: one code-generator rung, with no checker change. So the distance and the count stay at 0 by construction (not run through the count stage).
@@ -244,7 +244,7 @@ I read `main`'s library, which holds the batch-22 landing. All 12 are public mem
 
 ## Question for the curator (mine)
 
-**Row 816: is the third way a candidate beside readings (1) and (2)?**
+**R-816: is the third way a candidate beside readings (1) and (2)?**
 
 - Under it, the export check stays as landed, and the code generator makes the component's trait interface declare the api's abstract members.
 - It closes the run-time failure only where the objects define the member at the api's own descriptor.

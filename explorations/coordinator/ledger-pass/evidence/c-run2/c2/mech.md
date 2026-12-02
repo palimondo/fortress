@@ -1,6 +1,6 @@
 # Mechanical check of c2, the writer's files, base c124c6b65
 
-## Row 318, rewritten (1001 characters)
+## R-318, rewritten (1001 characters)
 - lengths: row 1001 of 1,200, claim 297 of 300, notes 608 of 700
 - reproducer `none`: exists
 - citations:
@@ -9,7 +9,7 @@
 - in the old line, not in the new: `NamingCzar.fortressTypeForForeignJavaType`, `ProjectFortress/library_tests/IntLiteralArithRung7.test`, `ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleIntLiteralArith.java`, `opr -(self)`, `row 19`, `trait IntLiteral`
 - every check passes
 
-## Row 453, rewritten (1069 characters)
+## R-453, rewritten (1069 characters)
 - lengths: row 1069 of 1,200, claim 230 of 300, notes 642 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXSeqMidpointRungO.fss`: exists
 - citations:
@@ -27,8 +27,8 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 318: row 318: rewritten (1001 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 453: row 453: rewritten (1069 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 318: R-318: rewritten (1001 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 453: R-453: rewritten (1069 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 2 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

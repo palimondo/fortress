@@ -6,11 +6,11 @@
 
 - C1, C2, C3, F-34, stale: on `285efad802`'s code none of the fourteen components' declarations refused, by the script (754 emitted, no component failure) and by `String`'s real compile without the patch; on `ba3c7c876d` 2, the script's 1; the caveats kept; the patch needed until the one library's seven have `payloadObjects` rows; the counts of `d3747846c1` and `c3b16ef2d1` to the history; 3015 to 2469 characters. Ground: `measure-285efad802.txt` (`8f7604e42c`); the review, section 4.
 - C6, F-240's history, noted: this gate's machine after the VM restart of 17:06 UTC (2.30 to 2.10 GHz; `testFast` 11 min 45 s against 7 min 53 s), so no stage time compares with climb batch 33b's; F-240 unchanged. Ground: the review, section 5.
-- C10, C11, F-325, the pass: the title names each compiled form and, by the check's correction, the partial calls that stay refused; the refused forms by message; the seven `XXX` names to row 818's pointer; +53, within the title's owed clause. Ground: the review, section 1, P; `CodeGen.java:7266-7366`; row 818.
+- C10, C11, F-325, the pass: the title names each compiled form and, by the check's correction, the partial calls that stay refused; the refused forms by message; the seven `XXX` names to R-818's pointer; +53, within the title's owed clause. Ground: the review, section 1, P; `CodeGen.java:7266-7366`; R-818.
 - C14, C15, F-392, the pass: the title names the code generator; the `where` clause the calling method's; the second Detail section cut; +10, within the title's actor. Ground: rung T's report, "What changed and why".
-- C16, C17, F-393, the pass: the verifier's result bounded to one run on a scratch copy with `rehearsal-34.patch` less row 1078's stand-in, and given whole (2 refused, in `RangeInternals`, row 1054; 1,092 template classes skipped); +117, within the owed bound. Ground: rung L's `REPORT.md:85-118`.
-- C18, C19, C20, F-394, made false: the title bounded to a getter declared in a trait or an object, not in an object expression (row 1097; row 375 stops it); the library's half of rung G in one clause; the dotted method's reading named a departure from P-146 and P-157; the "before" and the walk effects to the history; +121 after a move of about 330. Ground: row 1097; the review, section 1, G.
-- C23, F-225, made false: the signatures keep the plain type save in the exclusion test and in the Return Type check of a dotted method redeclared below the trait (row 1094), a departure from P-146 and P-157; a getter so redeclared reads the plain type (F-394); the prelude's dates and row 710 to the history; +242, the owed clause and the check's correction. Ground: the review, Part 1, finding 4; row 1094.
+- C16, C17, F-393, the pass: the verifier's result bounded to one run on a scratch copy with `rehearsal-34.patch` less R-1078's stand-in, and given whole (2 refused, in `RangeInternals`, R-1054; 1,092 template classes skipped); +117, within the owed bound. Ground: rung L's `REPORT.md:85-118`.
+- C18, C19, C20, F-394, made false: the title bounded to a getter declared in a trait or an object, not in an object expression (R-1097; R-375 stops it); the library's half of rung G in one clause; the dotted method's reading named a departure from P-146 and P-157; the "before" and the walk effects to the history; +121 after a move of about 330. Ground: R-1097; the review, section 1, G.
+- C23, F-225, made false: the signatures keep the plain type save in the exclusion test and in the Return Type check of a dotted method redeclared below the trait (R-1094), a departure from P-146 and P-157; a getter so redeclared reads the plain type (F-394); the prelude's dates and R-710 to the history; +242, the owed clause and the check's correction. Ground: the review, Part 1, finding 4; R-1094.
 
 ## POSITIONS
 
@@ -26,7 +26,7 @@
 - Rewritten, stale, 10: C29 (`:9`), C31 (`:11`), C33 (`:13`), C38 (`:74`), C40 (`:101`), C42 and C43 (items 71 and 72, `:143-144`), C45 (`:876`, `:907`), C48 (`:912`), C77 (`:99`).
 - Rewritten, made false, 1: C30 (`:10`).
 - Built, 3: C35 (`:70`) and C36 (`:72`) in place; C34, new, climb batch 34's line (`:57`), with C47.
-- New, 3: C46, row 1092 parked (`:296`); C50, run 1's forks, item 606 (`:921`); C51, finding A1, item 608 (`:922`).
+- New, 3: C46, R-1092 parked (`:296`); C50, run 1's forks, item 606 (`:921`); C51, finding A1, item 608 (`:922`).
 - Answered, 1: C49, G.worker.1 told (`:915`), item 610.
 - Item numbers added, 7 lines: C62 to C68 (`:914` to `:920`).
 - Stale, cut to a pointer, moved whole: none.
@@ -38,12 +38,12 @@
 - C59, item 606, new, routine: run 1's forks that no other item holds; default as landed; needed by no planned work, set by the landing workflow.
 - C61, item 608, new, consequential: the form of his rule "state the expected failure, then run it"; default way 1, as built; needed by before run 2's briefs, the review's; holds no launch.
 - C62, item 609, new, routine, told: a partial call whose dispatch would hold a functional method (P.judge.1, fork P2); default refused; needed by item 3 of the list for the batch after, set by the landing workflow.
-- C63, item 610, new, routine, told: the dotted method below a self-typed trait refused (row 1094); default refused until its repair; needed by item 3, set by the landing workflow.
-- C64, item 611, new, routine: `Random`'s and `Sparse`'s widening getters (row 1095); default left; needed by a stage that checks the other components, set by the landing workflow.
+- C63, item 610, new, routine, told: the dotted method below a self-typed trait refused (R-1094); default refused until its repair; needed by item 3, set by the landing workflow.
+- C64, item 611, new, routine: `Random`'s and `Sparse`'s widening getters (R-1095); default left; needed by a stage that checks the other components, set by the landing workflow.
 - C65, item 612, new, routine, told: rung G's reserved point, fork G2; default as landed; needed by no planned work, set by the landing workflow.
-- C66, item 613, new, routine, told: the run over the 40 other components (row 1096); default not run; needed by a stage that checks them, set by the landing workflow.
+- C66, item 613, new, routine, told: the run over the 40 other components (R-1096); default not run; needed by a stage that checks them, set by the landing workflow.
 - C67, item 614, new, routine, told: item 71 restated (gather.1); default as landed; needed by with item 375, set by the landing workflow.
-- C68, item 615, new, routine, told: Appendix I's Effect names row 1094 (gather.2); default as landed; needed by no planned work, set by the landing workflow.
+- C68, item 615, new, routine, told: Appendix I's Effect names R-1094 (gather.2); default as landed; needed by no planned work, set by the landing workflow.
 - C60, item 607, new, in (a): fork L1, answered by his word.
 - C53, item 375: restated to the forms that stay refused; fork P1 (`bd933455e3`) and P2 in its "Landed:"; its Home by member; needed by item 3, set by the landing workflow, where it read "before the switch-over"; moved to climb batch 34's group.
 - C54, C55, C56, C57, C58: items 376, 400, 584, 602, 603 and 597 brought in line (597: until climb batch 34b's landing, set by the landing workflow).
@@ -63,7 +63,7 @@
 - His word asked: item 608, consequential by the review, before run 2's briefs.
 - Kind set by the workflow: item 606's B1 to B3, routine.
 - "Needed by" set by the workflow: 375, 609, 610, item 3 of climb batch 34's list for the batch after; 584, its items 2 and 3; 602, its item 3; 597, until climb batch 34b's landing; 611, 613, a stage that checks the other components; 614, with 375; 606, 612, 615, no planned work.
-- Defaults the record does not hold: row 1092's "parked, with that step"; 610's, 612's and 615's "None asked"; 611's "Repaired now"; 614's "Item 71 closed by him".
+- Defaults the record does not hold: R-1092's "parked, with that step"; 610's, 612's and 615's "None asked"; 611's "Repaired now"; 614's "Item 71 closed by him".
 - Moved to "Answered by a decision of his": item 607, fork L1, his words of 14:36:33 UTC on 2026-11-20: "Regarding the choice. I don't care. Test first is not a dogmatic religion, but a pragmatic practice. Deal with it! Go to launch".
 - Item 610 is answered by P-146 and P-157 and stays open as told: only its repair's batch is open.
 

@@ -1,4 +1,4 @@
-(* An override whose return type names its own static parameters in the other order does not correspond position by position to the declaration it overrides; ledger row 398. *)
+(* An override whose return type names its own static parameters in the other order does not correspond position by position to the declaration it overrides; ledger R-398. *)
 component XXXOverloadPermutedStaticParams
 export Executable
 

@@ -20,31 +20,31 @@ Line numbers below are the orientation's.
 - I would never rely on the order of declarations. Under walk, a trait's generic method called with an argument outside a bound fails with "Cannot unify".
 - I would not take walk's load check as proof in either direction. I would look the case up in `interpreter.md`, "What walk checks", first.
 - Functional methods with equivalent parameter types are duplicates wherever `self` stands. One trait must not hold an abstract and a concrete method at the same types. An object that inherits the abstract method from one trait and the body from another must declare the method itself (P-149).
-- If a program's trait has its own functional `+`, `-`, `MIN` or `MAX`, I would add `excludes { Number }`, or `excludes { HasRank }` when the trait extends `Number`, or I would declare the operator in an object. The checker will not catch the overlap with the library (row 918). Walk refuses it at load with "fails the Meet Rule".
+- If a program's trait has its own functional `+`, `-`, `MIN` or `MAX`, I would add `excludes { Number }`, or `excludes { HasRank }` when the trait extends `Number`, or I would declare the operator in an object. The checker will not catch the overlap with the library (R-918). Walk refuses it at load with "fails the Meet Rule".
 - Limit: the section does not say whether my own self-typed trait needs this fix (2.5).
 
 ### Traits and objects (lines 26-64)
 
-- I would never let a type extend two instantiations of one generic trait: the checker refuses it, even though walk runs it. Under walk I would not overload on two instantiations (row 416), and I would not copy the specification's examples marked "Not allowed".
-- A `comprises` clause speaks of values, so several declarations can together cover a meet. Walk checks only the clauses of the main component (row 551).
+- I would never let a type extend two instantiations of one generic trait: the checker refuses it, even though walk runs it. Under walk I would not overload on two instantiations (R-416), and I would not copy the specification's examples marked "Not allowed".
+- A `comprises` clause speaks of values, so several declarations can together cover a meet. Walk checks only the clauses of the main component (R-551).
 - `override` only widens. To replace an inherited declaration at the same parameter types, I redeclare it without `override`. I would never write a Java-style `override`: in the library, it stops every program under walk.
-- An object without static parameters must cover each inherited abstract method. Walk does not catch the gap in a generic object (row 665). I would avoid a cover by several bodies when static parameters take part (row 725).
+- An object without static parameters must cover each inherited abstract method. Walk does not catch the gap in a generic object (R-665). I would avoid a cover by several bodies when static parameters take part (R-725).
 - Self-typed traits:
   - Only an `A` may extend `T[\A\]`.
-  - In a `typecase` arm that returns `self`, I bind `self` first: `do r: X = self; r end` (row 1070).
-  - Before a generic object relies on a body of `T` that calls a method on an `X`, I write a compiled test of it (row 1052).
-  - When an object redeclares an abstract dotted method of `T`, I keep `T`'s return type with the object's type for `X`, or I use getters (row 1094).
+  - In a `typecase` arm that returns `self`, I bind `self` first: `do r: X = self; r end` (R-1070).
+  - Before a generic object relies on a body of `T` that calls a method on an `X`, I write a compiled test of it (R-1052).
+  - When an object redeclares an abstract dotted method of `T`, I keep `T`'s return type with the object's type for `X`, or I use getters (R-1094).
 - `Index`: I bound index parameters with `I extends Index` in the library and in code that runs under walk, but not in code compiled against today's prelude. I index only with `ZZ32` and convert other types first. `m[i, j]` passes a single tuple index.
-- Ordering: a tuple compares only where each element type is a `StandardPartialOrder`. Under walk I would not compare positions that hold numbers of two types (row 511). In the checker, a list of `RR64` has no order (P-154).
-- Equality: a value object without its own `=` compares the strings inside it by identity. I would give an `=` to every value object that is compared by content. Tuples longer than three fall back to `SEQV` (row 923). `EQV` is boolean logic, not identity.
-- Limit: until the switch-over, the compiler's `===` compares by `=` (row 908), so a compiled test of `SEQV` today checks something else.
+- Ordering: a tuple compares only where each element type is a `StandardPartialOrder`. Under walk I would not compare positions that hold numbers of two types (R-511). In the checker, a list of `RR64` has no order (P-154).
+- Equality: a value object without its own `=` compares the strings inside it by identity. I would give an `=` to every value object that is compared by content. Tuples longer than three fall back to `SEQV` (R-923). `EQV` is boolean logic, not identity.
+- Limit: until the switch-over, the compiler's `===` compares by `=` (R-908), so a compiled test of `SEQV` today checks something else.
 
 ### Static parameters, `where` clauses and sizes (lines 66-85)
 
-- A type parameter that the call does not fix takes its bound in the checker. Under walk, it stays `OPEN`, or becomes `Bottom` in the three listed cases. Under walk I would write the static arguments of a generic call that is itself an argument, as `mk[\ZZ64\]()` (row 705).
-- I would use only the three built `where` forms. Any other `where` on an `extends` entry silently becomes unconditional. I would never rely on a `where` clause being checked at run time: compiled code checks none, and walk does not check a dotted call's condition (row 777). In compiled code I would avoid a `where [\nat n\]` variable (row 867).
+- A type parameter that the call does not fix takes its bound in the checker. Under walk, it stays `OPEN`, or becomes `Bottom` in the three listed cases. Under walk I would write the static arguments of a generic call that is itself an argument, as `mk[\ZZ64\]()` (R-705).
+- I would use only the three built `where` forms. Any other `where` on an `extends` entry silently becomes unconditional. I would never rely on a `where` clause being checked at run time: compiled code checks none, and walk does not check a dotted call's condition (R-777). In compiled code I would avoid a `where [\nat n\]` variable (R-867).
 - I would write each size in one form, since `s0 s1` is not equal to `s1 s0`. A `typecase` arm on a size stays reachable. A size exponent must be between 0 and 4096.
-- `reflect` and `NatParam` work only under walk, also after the switch-over. The same holds for my own trait whose `comprises` clause lists a type at a `where`-clause size (row 307).
+- `reflect` and `NatParam` work only under walk, also after the switch-over. The same holds for my own trait whose `comprises` clause lists a type at a `where`-clause size (R-307).
 
 ### Numbers (lines 87-116)
 
@@ -53,7 +53,7 @@ Line numbers below are the orientation's.
 - A numeral converts only at a place that fixes a type. An untyped binding fixes the default: after `x = 0.1`, `x` is an `RR64` and `q: QQ = x` is refused.
 - I would use a numeral type only as the parameter type of a coercion or an operator.
 - An expression of numerals alone folds exactly: `lr = 1/1000` is a `QQ`, and `2147483647 + 1` does not overflow. To test run-time arithmetic, I use an operand that is a typed variable.
-- Walk converts arguments at calls, typed bindings and assignments, but not at a declared return type (row 387), and it does not convert a function argument to the parameter's arrow type (row 1083). I would declare a function argument at the parameter's arrow type.
+- Walk converts arguments at calls, typed bindings and assignments, but not at a declared return type (R-387), and it does not convert a function argument to the parameter's arrow type (R-1083). I would declare a function argument at the parameter's arrow type.
 - Conversions:
   - `.asZZ32` and the other getters are checked and raise `IntegerOverflow`;
   - `narrow`, `widen`, `signed`, `unsigned` and `big` keep the low bits;
@@ -65,8 +65,8 @@ Line numbers below are the orientation's.
 
 ### Reductions and comprehensions (lines 118-130)
 
-- I would write the static argument of `SUM`, `PROD`, `BIG MAX` and `BIG MIN` wherever the value lands in a method's return, a field, a top-level variable or an assignment (row 1008). I would write both arguments of `BIG MIN_MAX` everywhere (row 1007).
-- Under walk, I would declare a type for an empty `SUM` (row 716). I would write the argument of an empty `SUM` only as a number type (row 436).
+- I would write the static argument of `SUM`, `PROD`, `BIG MAX` and `BIG MIN` wherever the value lands in a method's return, a field, a top-level variable or an assignment (R-1008). I would write both arguments of `BIG MIN_MAX` everywhere (R-1007).
+- Under walk, I would declare a type for an empty `SUM` (R-716). I would write the argument of an empty `SUM` only as a number type (R-436).
 - A reduction of my own that has no identity extends `AssociativeReduction[\R\]`, with `simpleJoin` declared at `R`, never at `Any` or untyped. I would not copy the team's tests.
 - Limit: the section does not say what an empty `BIG MAX` gives.
 
@@ -79,10 +79,10 @@ Line numbers below are the orientation's.
 ## 2. Passages that would send a worker wrong, read two ways, or use a term the core does not give
 
 2.1 **One statement can carry two markers, and the opening's scheme sorts it two ways** (lines 7, 64, 89, 93, 110, 114).
-- Line 110 opens "Until the switch-over" and also cites row 349. Under the scheme, the first marker means a limit to leave alone and the second means a departure to test.
+- Line 110 opens "Until the switch-over" and also cites R-349. Under the scheme, the first marker means a limit to leave alone and the second means a departure to test.
 - Some statements describe the compiler's library without opening "Until the switch-over":
-  - line 114: "Its `ZZ32` power gives 0 ...", "At a base of 0 it throws ..." (rows 441, 523);
-  - line 64: "Its own `≣` ... (row 908)";
+  - line 114: "Its `ZZ32` power gives 0 ...", "At a base of 0 it throws ..." (R-441, R-523);
+  - line 64: "Its own `≣` ... (R-908)";
   - line 89: "The compiler's prelude declares no `QQ`.";
   - line 93: "follows the same design (P-37)".
 - So a worker cannot tell whether to write an `XXX` test against the compiled path, fix the prelude, or leave it.
@@ -94,7 +94,7 @@ Confidence: high.
 - Some bold sentences are not rules:
   - "Walk's load check is not the verdict ..." (line 17);
   - "Walk has no static types." (line 134);
-  - line 122 states a divergence, "the two paths fix an unwritten static argument from different places". Line 124 then cites the same divergence as unsettled (row 1008), so a worker cannot tell which path an `XXX` test should assert.
+  - line 122 states a divergence, "the two paths fix an unwritten static argument from different places". Line 124 then cites the same divergence as unsettled (R-1008), so a worker cannot tell which path an `XXX` test should assert.
 
 Confidence: medium-high.
 
@@ -139,7 +139,7 @@ Confidence: medium.
 
 Confidence: medium-low.
 
-2.8 **Row 923 (line 64).**
+2.8 **R-923 (line 64).**
 - `(s, 1, 2, 3) = (t, 1, 2, 3)` is `false`. If `=` falls back to `SEQV`, the bullets just above give `false` too: tuples compare element by element, and strings by identity.
 - The passage does not say what the rule's answer is, so a worker cannot write the `XXX` test that line 7 asks for.
 
@@ -151,7 +151,7 @@ Confidence: medium-low.
 
 Confidence: low-medium.
 
-2.10 **Row 962 (line 97).** A `nat` parameter of 2^31 or more is a `ZZ64` under walk and an error when compiled. The rule makes such a parameter a `ZZ32`, which cannot hold the value, so the rule's answer, and with it the `XXX` assertion, is not given.
+2.10 **R-962 (line 97).** A `nat` parameter of 2^31 or more is a `ZZ64` under walk and an error when compiled. The rule makes such a parameter a `ZZ32`, which cannot hold the value, so the rule's answer, and with it the `XXX` assertion, is not given.
 
 Confidence: low.
 
@@ -187,12 +187,12 @@ Confidence: low.
 
 ## 3. Repair history, or detail that changes no action and prevents no misunderstanding
 
-- **Line 41**, "A compiled body of `T` that returns `self` at `X` runs, also from an arm of a conditional or a `case` expression, a function expression or a local function." This reads as a list of shapes that were fixed. A worker would write those shapes anyway. Only the failing shape (row 1070) changes an action. Confidence: medium.
+- **Line 41**, "A compiled body of `T` that returns `self` at `X` runs, also from an arm of a conditional or a `case` expression, a function expression or a local function." This reads as a list of shapes that were fixed. A worker would write those shapes anyway. Only the failing shape (R-1070) changes an action. Confidence: medium.
 - **Line 43**, "With the reading of the exclusion test and the bounds that the test reads ..., the library's generic `+` and `-` between an array and a number are valid beside `AdditiveGroup`'s own." This justifies why the library is valid and changes nothing a worker does. The next sentence also creates the ambiguity in 2.5. Confidence: medium.
 - **Line 13**, the last two sentences (P-157), on which places the checker fills with the meet of a parameter's bounds. These are internals of the checker's exclusion test. They matter to a worker who edits that test, not to one who writes overloads. Confidence: low-medium.
 - **Line 15**, "It infers a dotted generic method's static arguments from the arguments' run-time types, as for a generic function." This looks like a repaired case, stated as working. It changes no action. Confidence: low.
 - **Line 64**, the two `SEQV` chains: `("a" || "b") SEQV "ab"`, and `y: RR64 = 0.5` being `SEQV` a computed 0.5. These are edge cases with no action outside a test of `SEQV` itself. Confidence: low.
-- **Line 83**, "The class loader computes a size without checking its kind, and stops on a negative exponent with a Java exception (row 675)." The action, to write no negative size exponent, is already given by walk's refusal. Confidence: low.
-- **Line 91**, the compiled symptom of row 1064 ("... is unreachable"). It adds a message and no action, and it creates the confusion in 2.7. Confidence: low.
+- **Line 83**, "The class loader computes a size without checking its kind, and stops on a negative exponent with a Java exception (R-675)." The action, to write no negative size exponent, is already given by walk's refusal. Confidence: low.
+- **Line 91**, the compiled symptom of R-1064 ("... is unreachable"). It adds a message and no action, and it creates the confusion in 2.7. Confidence: low.
 - **Line 93**, "The compiler's prelude follows the same design (P-37)." It changes no action. Confidence: low.
-- **Line 114**, "At a base of 0 it throws a Java exception that no `catch` sees (rows 441, 523)." This is a prelude limit that ends at the switch-over, and the worker is told not to fix it. Confidence: low.
+- **Line 114**, "At a base of 0 it throws a Java exception that no `catch` sees (R-441, R-523)." This is a prelude limit that ends at the switch-over, and the worker is told not to fix it. Confidence: low.

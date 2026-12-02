@@ -1,6 +1,6 @@
 # Mechanical check of c10, the judge's files, base c124c6b65
 
-## Row 900, rewritten (989 characters)
+## R-900, rewritten (989 characters)
 - lengths: row 989 of 1,200, claim 269 of 300, notes 608 of 700
 - reproducer `none`: exists
 - citations:
@@ -12,7 +12,7 @@
 - in the old line, not in the new: `File.fss`, `File.fss:79`, `s.writeOn(self)`, `write(s:String)`
 - every check passes
 
-## Row 901, rewritten (681 characters)
+## R-901, rewritten (681 characters)
 - lengths: row 681 of 1,200, claim 211 of 300, notes 358 of 700
 - reproducer `none`: exists
 - citations:
@@ -22,7 +22,7 @@
 - in the old line, not in the new: `o = FileWriteStream("tmp/review-rows/flush-out.txt"); o.write("x\n"); o.flush()`, `tmp/review-rows/flush-out.txt`
 - every check passes
 
-## Row 747, rewritten (1049 characters)
+## R-747, rewritten (1049 characters)
 - lengths: row 1049 of 1,200, claim 204 of 300, notes 698 of 700
 - reproducer `explorations/perf-probes/integer-power/REPORT.md`: exists
 - citations:
@@ -31,7 +31,7 @@
 - in the old line, not in the new: `Library/FortressLibrary.fss:4544-4548`
 - every check passes
 
-## Row 49, rewritten (1149 characters)
+## R-49, rewritten (1149 characters)
 - lengths: row 1149 of 1,200, claim 258 of 300, notes 669 of 700
 - reproducer `ProjectFortress/tests/XXXArrayLiteralArgRungC.fss`: exists
 - citations:
@@ -40,7 +40,7 @@
 - in the old line, not in the new: `Array`, `Evaluator.java:725-733`, `LHSEvaluator.java:139-145`, `[\T, 0, n0, …\]`
 - every check passes
 
-## Row 106, rewritten (1032 characters)
+## R-106, rewritten (1032 characters)
 - lengths: row 1032 of 1,200, claim 180 of 300, notes 689 of 700
 - reproducer `none`: exists
 - citations:
@@ -52,7 +52,7 @@
 - in the old line, not in the new: `run-b2/probes/g1d_hcat.fss`
 - every check passes
 
-## Row 142, rewritten (1129 characters)
+## R-142, rewritten (1129 characters)
 - lengths: row 1129 of 1,200, claim 214 of 300, notes 696 of 700
 - reproducer `none`: exists
 - citations:
@@ -63,12 +63,12 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 900: row 900: rewritten (989 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 901: row 901: rewritten (681 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 747: row 747: rewritten (1049 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 49: row 49: rewritten (1149 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 106: row 106: rewritten (1032 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 142: row 142: rewritten (1129 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 900: R-900: rewritten (989 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 901: R-901: rewritten (681 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 747: R-747: rewritten (1049 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 49: R-49: rewritten (1149 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 106: R-106: rewritten (1032 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 142: R-142: rewritten (1129 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 6 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

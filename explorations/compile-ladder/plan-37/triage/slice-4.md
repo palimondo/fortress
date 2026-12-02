@@ -42,7 +42,7 @@ Paths: W walk, C the compiled path, B both. Line numbers in the "checked" cell a
 | 871, `where` constraint not read as a bound by the overloading check | C | medium | read P-151's `where` bounds in the overloading check | | |
 | 894, `checkFancyRule` refuses a generic function inside a functional method's domain | C | decision | whether the rule is the language's (CONTESTED; `reviews/popl2019-rules-map.md` §18) | | |
 | 918, checker over the one library accepts a trait's `+` beside the library's array `+` | C | medium | the checker's cross-component overloading check of a program's functional method against an imported one | | |
-| 1009, overloaded generic name as a value refused | C | medium | `instantiatedReference` for several declarations; behind it row 448 | | |
+| 1009, overloaded generic name as a value refused | C | medium | `instantiatedReference` for several declarations; behind it R-448 | | |
 | 1037, generic diamond with a redeclared method refused | C | decision | which answer the traits chapter gives is not decided (the row's notes) | | |
 | 1048, Return Type Rule refuses a tuple-of-objects domain | C | medium | `meetingInstances` (`OverloadingOracle.scala`) to read `T` against a tuple domain; `XXXOverloadReturnTupleDomain.test` | | |
 | 1054, object's dotted method overloaded at a pair: `VerifyError` | C | medium | the dispatch method of `generateTopLevelOverloads` to unpack the tuple value for the pair arm; `XXXOverloadedMethodTupleParameterCompiled.test` | | |
@@ -106,9 +106,9 @@ Paths: W walk, C the compiled path, B both. Line numbers in the "checked" cell a
 | 908, prelude `===` on floats by `=` | C | goes | P-38/P-167, switch-over | | |
 | 956, fold leaves an expression where no operator is written | B | medium | `IntegerLiteralFoldingVisitor` to make its own operator reference for prefix minus and `/`; `tests/XXXNumeralFoldNoPrefixMinusWalk.fss` | | |
 | 957, numeral at a generic place coerced at each evaluation | C | medium | a static field per instantiation, filled at class load (`CodeGen.numeralCoercionSiteDesc`); `XXXNumeralGenericPlaceCompiled.test` | | |
-| 963, numeral `typecase` selector keeps its numeral type | C | medium | give the selector its default in `Misc.scala`'s `typecase` case; changes `XXX5r.test` and `XXXPatternMatchingc.test` (then row 964); `XXXNumeralTypecaseSelector.test` | | |
+| 963, numeral `typecase` selector keeps its numeral type | C | medium | give the selector its default in `Misc.scala`'s `typecase` case; changes `XXX5r.test` and `XXXPatternMatchingc.test` (then R-964); `XXXNumeralTypecaseSelector.test` | | |
 | 980, radix-point numeral rounding to infinity at its default | B | decision | whether the default refuses it (CONTESTED, the curator's) | | |
-| 1000, `RR64`'s `round` only in the component | W | goes | P-68's rung (row 330) | | |
+| 1000, `RR64`'s `round` only in the component | W | goes | P-68's rung (R-330) | | |
 | 1016, walk converts a numeral beside an `Any` value by its run-time type | W | goes | P-12/P-59: walk runs the checker after the switch-over | | |
 | 1017, numeral beside an unbounded type parameter | B | medium | both paths read the declared `T`, not the instance (`Functionals.scala` `open`, `OverloadedFunction.belowByNumerals`); `tests/XXXNumeralBesideTypeParameterWalk.fss` | | |
 | 1059, prelude has no `=/=` on floats | C | goes | P-37, switch-over | | |

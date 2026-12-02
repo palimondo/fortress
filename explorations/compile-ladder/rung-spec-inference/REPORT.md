@@ -40,7 +40,7 @@ Rung I builds that rule into the compiled checker. Without this chapter the chec
 The passages left that matter:
 - The overloading chapter's three sentences, the implicit bound of `Specification/basic/trait-parameters.tex:49-50` and the naked-Any rule of `Specification/advanced/overloading.tex:114-127`. All three are batch 7b's rung S's (answer 9; `explorations/reviews/overloading-judgement.md` section 10, item 4), and the chapter's first callout and "Passages not yet revised" name them.
 - The coercion chapter's cross-reference (rung S's).
-- The reductions callout (rows 424, 425).
+- The reductions callout (R-424, R-425).
 - `Empty`'s callout.
 - The Effect of "The number types" (`Specification/appendices/changes.tex:478-481`), whose "until" is now met.
 
@@ -61,7 +61,7 @@ The passages left that matter:
 - Three callouts (`:26-51`, `:149-160`, `:211-224`), and the team's second note kept (`:226-236`).
 
 **The other passages:**
-- `Specification/basic/expressions/ranges.tex:46-58`: "a `nat` or `int` parameter (§ natparams) used as a component converts to ℤ32 as an integer numeral does", with its callout (item 25; row 485).
+- `Specification/basic/expressions/ranges.tex:46-58`: "a `nat` or `int` parameter (§ natparams) used as a component converts to ℤ32 as an integer numeral does", with its callout (item 25; R-485).
 - `Specification/basic-lib/basic-integers.tex:90-94`: answer 8's rule now "infers ... by the rule of \chapref{type-inference}". The line count is kept.
 - `Specification/appendices/changes.tex`:
   - the new entry I.1.25 (`:1549-1711`): the affected sections, the change, the rationale, the effect, route C, and the originals quoted (the chapter from `Specification-1.0-frozen/basic/inference.tex:12-27`, the revival's sentences from `git show bce66f1fa:<path>`);
@@ -117,12 +117,12 @@ This rung followed rung U and reused its build scripts (`probes/build/specbuild.
 ## 8. The three homes
 
 - **F1 to F4 and F7** of `SKEPTIC.md`, the first pass's own text errors: not program defects. Their home is the text's correction, made in this round (section 11). No test can hold a sentence of prose.
-- **M1**, the compiled path has no strided range: `seq(0:10:3)` is refused compiled and gives 4 elements under walk, and `Specification/basic/expressions/ranges.tex:68-76` settles it. Home 2, owed in this run. The rung may add no test (its brief), so `probes/owed/XXXStridedRangeRungT.fss` and its `.test` are prepared and captured (`probes/owed/XXXStridedRangeRungT-base.txt`); row 514 (504 provisionally). The gather places it in `ProjectFortress/compiler_tests/` and shows it red on a deliberate local fix.
-- **F5**, the compiled checker lets the expected type change which declaration runs (`probes/skeptic/SkExpRunTop-base.txt:21-23`). The specification and decision 1 settle it against the checker. Home 2, provisional row 505, folded at the gather into rung I's row 508, the same mechanism: the skeptic's `probes/skeptic/owed/XXXExpectedTypeChoiceRungT.fss` with its control and its guard, which the gather places after running `SkExpRunTop.fss` on the merged tree (record.md).
-- **F10**, walk's `BoxT[\Int\]` binding (row 364's mechanism), settled by `inference.tex:83-98`. Home 2: `probes/skeptic/owed/XXXInferredIntBindingRungT.fss`, for `ProjectFortress/tests/`; a note to row 364.
-- **F11**, row 21's walk half, a generic method's own static argument, settled by `inference.tex:15-25` and `:75-79`. Home 2: `probes/skeptic/owed/XXXMethodStaticArgRungT.fss`, for `ProjectFortress/tests/`; row 21 is reclassified.
-- **M2**, measured in this round: walk never fixes a type parameter by the expected type (`probes/repair/walk-contexts-base.txt`). Row 21 held it in home 3 while the chapter was a placeholder. The chapter now settles it (`inference.tex:80-82`, `:109-116`), so its home is 2: `probes/repair/owed/XXXExpectedTypeFixRungT.fss`, which fails under walk and passes compiled (`probes/repair/owed/XXXExpectedTypeFixRungT-base.txt`), for `ProjectFortress/tests/`; a note to row 21. Rung K does not reach it.
-- **A size above ℤ32 as a range component**: rows 325 and 418, notes only (`probes/skeptic/SkRange-base.txt:5`, `:17`, `:70`).
+- **M1**, the compiled path has no strided range: `seq(0:10:3)` is refused compiled and gives 4 elements under walk, and `Specification/basic/expressions/ranges.tex:68-76` settles it. Home 2, owed in this run. The rung may add no test (its brief), so `probes/owed/XXXStridedRangeRungT.fss` and its `.test` are prepared and captured (`probes/owed/XXXStridedRangeRungT-base.txt`); R-514 (504 provisionally). The gather places it in `ProjectFortress/compiler_tests/` and shows it red on a deliberate local fix.
+- **F5**, the compiled checker lets the expected type change which declaration runs (`probes/skeptic/SkExpRunTop-base.txt:21-23`). The specification and decision 1 settle it against the checker. Home 2, provisional R-505, folded at the gather into rung I's R-508, the same mechanism: the skeptic's `probes/skeptic/owed/XXXExpectedTypeChoiceRungT.fss` with its control and its guard, which the gather places after running `SkExpRunTop.fss` on the merged tree (record.md).
+- **F10**, walk's `BoxT[\Int\]` binding (R-364's mechanism), settled by `inference.tex:83-98`. Home 2: `probes/skeptic/owed/XXXInferredIntBindingRungT.fss`, for `ProjectFortress/tests/`; a note to R-364.
+- **F11**, R-21's walk half, a generic method's own static argument, settled by `inference.tex:15-25` and `:75-79`. Home 2: `probes/skeptic/owed/XXXMethodStaticArgRungT.fss`, for `ProjectFortress/tests/`; R-21 is reclassified.
+- **M2**, measured in this round: walk never fixes a type parameter by the expected type (`probes/repair/walk-contexts-base.txt`). R-21 held it in home 3 while the chapter was a placeholder. The chapter now settles it (`inference.tex:80-82`, `:109-116`), so its home is 2: `probes/repair/owed/XXXExpectedTypeFixRungT.fss`, which fails under walk and passes compiled (`probes/repair/owed/XXXExpectedTypeFixRungT-base.txt`), for `ProjectFortress/tests/`; a note to R-21. Rung K does not reach it.
+- **A size above ℤ32 as a range component**: R-325 and R-418, notes only (`probes/skeptic/SkRange-base.txt:5`, `:17`, `:70`).
 
 The rung places none of these tests, and none is yet shown going red on a deliberate fix: the brief forbids the rung a test file, and the judge gave placing them to the gather (`JUDGE.md` section 3, F8). The gather's list is in record.md.
 
@@ -148,12 +148,12 @@ Each of the judge's steps (`JUDGE.md` section 5), with what was done and its evi
   - Evidence: `probes/skeptic/SkBoolParam-base.txt:3-6`, `:15-16`; `probes/skeptic/SkIntParam-base.txt:3-4`, `:9-10`; `ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:551-552`, `:556`, `:565-567` (the named refusal for `bool`, `dim` and `unit`; `:553-555` gives an operator parameter an inference variable, not measured); re-run, `probes/repair/reverify-base.txt:2-34`. Decision 15; L26.
 - **C2, the third callout (step 5).**
   - It now says the compiled checker binds a type parameter that only the return type mentions to `BottomType`, except that it refuses a call with no expected type when the parameter is declared `extends Any` (`:211-217`). The interpreter clause and the rows are kept.
-  - It adds (`:218-224`) that neither implementation infers a `bool` parameter yet: the checker refuses a `bool`, `dim` or `unit` one by name, and the interpreter does not unify a `bool` one (rows 21 and 307). It also says the example of `\secref{boolparams}` can be applied only if its argument fixes that parameter.
+  - It adds (`:218-224`) that neither implementation infers a `bool` parameter yet: the checker refuses a `bool`, `dim` or `unit` one by name, and the interpreter does not unify a `bool` one (R-21 and R-307). It also says the example of `\secref{boolparams}` can be applied only if its argument fixes that parameter.
   - Evidence: `probes/skeptic/SkResultOnly-base.txt:8-12`, `:24-30`, `:36-41`; `probes/skeptic/SkROAnymeth-javap.txt`; re-run, `probes/repair/reverify-base.txt:35-92`.
-  - The decision record's statement 11, record.md's FACTS entry and row 447's note follow it.
+  - The decision record's statement 11, record.md's FACTS entry and R-447's note follow it.
 - **C3, Appendix I's rationale (step 7).** `changes.tex:1616-1623` now says:
   - the numeral's default "is what the interpreter did before this change", with the clause on the narrowest of ℤ32, ℤ64 and ℤ and the clause on `\library` declaring the numeral type below ℤ32 kept;
-  - "the compiled path, whose library declares its numeral type beside ℤ32 and excluding it, took one of the declarations that a numeral left tied, and not always the same one (row 391)". No declaration order is named, since `widen(0)`'s pick varied (row 391's batch 6.5 note). The Java sentence is kept.
+  - "the compiled path, whose library declares its numeral type beside ℤ32 and excluding it, took one of the declarations that a numeral left tied, and not always the same one (R-391)". No declaration order is named, since `widen(0)`'s pick varied (R-391's batch 6.5 note). The Java sentence is kept.
   - Evidence: `probes/skeptic/SkNumTie-base.txt:3-4`, `:9-20`, re-run at `probes/repair/reverify-base.txt:125-134`; `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:390`; `ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:117`.
 - **C4, the contexts (step 6).** `inference.tex:109-112` adds "the right-hand side of a variable or field declaration that declares its type" and "the right-hand side of an assignment to a variable whose type is declared", and nothing else: a field assignment was not measured. Evidence: `probes/skeptic/SkCtx-base.txt:16-19`; re-run, `probes/repair/reverify-base.txt:105-109`, `:120-124`. Decision 6 no longer says "as the checker has them".
 - **Step 8, the entry's Change** (`changes.tex:1555-1592`): it now names the kinds, a type parameter fixed by the expected type, the two added contexts, and the third box on the `bool` parameters that neither implementation infers.
@@ -162,7 +162,7 @@ Each of the judge's steps (`JUDGE.md` section 5), with what was done and its evi
   - Statement 13: `XXXNatBoolChecker`'s verdict is unchanged, and `SkIntParam` prints 7 and 7 on both paths.
   - Statement 11 is corrected (C2).
   - The decision record's sections 2 and 4 follow the text, and L26 and decision 15 are added.
-- **C6, the ledger notes (steps 10 to 12).** Notes to rows 20, 21 (reclassified for its method half), 96, 307, 400, 405, 364, 325, 418 and 447. The correction to the FACTS entry keeps the sentence naming the passages that point into the chapter, updated. Provisional row 505 for F5 sits beside 504 for M1 (at the gather, row 508 and row 514).
+- **C6, the ledger notes (steps 10 to 12).** Notes to R-20, R-21 (reclassified for its method half), 96, 307, 400, 405, 364, 325, 418 and 447. The correction to the FACTS entry keeps the sentence naming the passages that point into the chapter, updated. Provisional R-505 for F5 sits beside 504 for M1 (at the gather, R-508 and R-514).
 - **C7, the provenance block (step 14).** The problem line cites `Specification/basic/inference.tex:15` at `bce66f1fa`, and the spec line adds `Specification/basic/conversions-coercions.tex:417-432`.
 - **C8, the gather's list (step 13).** In record.md, "For the gather":
   - where each owed test goes: the three compiler tests in `ProjectFortress/compiler_tests/`, the three walk-failing ones in `ProjectFortress/tests/` only;
@@ -181,8 +181,8 @@ Three changes go beyond the judge's steps, each recorded as a decision:
 
 The points are in `probes/for-pavol.txt`, each with its evidence:
 - the stop the first pass met, and the narrowing of the kinds (the judge's decision, decision 15);
-- F5, the compiled checker's expected type choosing a converted declaration (row 508, provisionally 505, statement 12);
-- row 21's walk half, now settled against walk;
+- F5, the compiled checker's expected type choosing a converted declaration (R-508, provisionally 505, statement 12);
+- R-21's walk half, now settled against walk;
 - F10, walk's `BoxT[\Int\]` binding;
 - M2, walk never using the expected type;
 - the first pass's points: the lone parameter's candidates and union, the contexts, the dispatch callout, answer 12's rule, M1, L19, the callouts naming a date and not a rung, and the Effect's one word.

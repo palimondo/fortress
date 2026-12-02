@@ -1,6 +1,6 @@
 # Mechanical check of c1, the writer's files, base c124c6b65
 
-## Row 188, rewritten (918 characters)
+## R-188, rewritten (918 characters)
 - lengths: row 918 of 1,200, claim 220 of 300, notes 607 of 700
 - reproducer `none`: exists
 - citations:
@@ -10,7 +10,7 @@
 - in the old line, not in the new: `0ff5eae27~1`, `Cannot find definition for method narrow given receiver 7: ZZ64`, `Cannot find definition for method truncate given receiver 7.0`, `Library/FortressLibrary.fsi:332`, `RR64 → ZZ32`, `RR64.truncate()`, `explorations/apl/v1/base`, `narrow`, `p01c_numfmt.fss`
 - every check passes
 
-## Row 283, rewritten (970 characters)
+## R-283, rewritten (970 characters)
 - lengths: row 970 of 1,200, claim 232 of 300, notes 642 of 700
 - reproducer `none`: exists
 - citations:
@@ -21,7 +21,7 @@
 - in the old line, not in the new: `:415`, `Cannot find definition for method narrow given receiver 3: ZZ64`, `Library/FortressLibrary.fsi:529`, `Library/FortressLibrary.fss`, `Library/FortressLibrary.fss:762`, `explorations/coordinator/tools/old-fortress.sh`, `narrow(self): ZZ32`, `opr \|\self/\| : ZZ`, `row 281`, `while`
 - every check passes
 
-## Row 866, rewritten (1199 characters)
+## R-866, rewritten (1199 characters)
 - lengths: row 1199 of 1,200, claim 276 of 300, notes 697 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXObjectExtendsZZ32Compiled.test`: exists
 - citations:
@@ -31,7 +31,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 698, rewritten (1156 characters)
+## R-698, rewritten (1156 characters)
 - lengths: row 1156 of 1,200, claim 260 of 300, notes 679 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXOverloadZZ32BesideUserTrait.test`: exists
 - citations:
@@ -43,10 +43,10 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 188: row 188: rewritten (918 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 283: row 283: rewritten (970 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 866: row 866: rewritten (1199 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 698: row 698: rewritten (1156 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 188: R-188: rewritten (918 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 283: R-283: rewritten (970 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 866: R-866: rewritten (1199 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 698: R-698: rewritten (1156 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 4 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

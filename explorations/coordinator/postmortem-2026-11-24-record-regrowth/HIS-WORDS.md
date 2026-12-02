@@ -168,7 +168,7 @@
 
 **2.12 — 2 times (09-29, 11-08).** A defect goes to the gap ledger: a note on its row, or a new row.
 
-- 2026-11-08T20:46 [C]: "Why didn't you note it in the gap ledger, either by amending the row 318 or filing a new one? What does it help us in the boot note?"
+- 2026-11-08T20:46 [C]: "Why didn't you note it in the gap ledger, either by amending the R-318 or filing a new one? What does it help us in the boot note?"
 - 2026-09-29T20:48:40Z [A]: "if we discover new issues along it, they go to the onto the ledger."
 
 **2.13 — 2 times (10-12, 11-24).** The held list keeps his points so that they come back. The coordinator never deletes a point on its own. It may move a point to the review queue. Each line points to the transcript by its time.

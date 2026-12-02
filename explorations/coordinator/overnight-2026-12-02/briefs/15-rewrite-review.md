@@ -13,7 +13,7 @@ A script rewrote every citation of a gap-ledger row in the repository from the f
 The gap ledger, `explorations/fortress-gap-ledger.md`, is the project's list of known defects and findings, one numbered row each. Other files cite its rows by number.
 
 - `keep`: the old text cites one or more rows of the gap ledger, and the new text cites the same rows, each as `R-N`, with the sentence still reading right.
-- `revert`: "row" means anything else: a row of another list or ledger, such as `explorations/apl/gaps.md` ("apl gap row 29"); a row of a table, a matrix, an array or a grid; a row index in a program; a line of a file or of output; the form itself described or quoted as an example; text inside code or data that a program reads. In a source or test file (`.fss`, `.fsi`, `.java`, `.scala`, `.py`, `.js`, `.sh`, `.rats`, `.test`, `.tex`), anything outside a comment or a docstring is a `revert`.
+- `revert`: "row" means anything else: a row of another list or ledger, such as `explorations/apl/gaps.md` ("apl gap R-29"); a row of a table, a matrix, an array or a grid; a row index in a program; a line of a file or of output; the form itself described or quoted as an example; text inside code or data that a program reads. In a source or test file (`.fss`, `.fsi`, `.java`, `.scala`, `.py`, `.js`, `.sh`, `.rats`, `.test`, `.tex`), anything outside a comment or a docstring is a `revert`.
 - `revert` too when the new text cites the right rows but breaks the sentence, for example a range rewritten wrongly. Say what broke.
 - `unsure`: the context allows both readings. Say which two.
 

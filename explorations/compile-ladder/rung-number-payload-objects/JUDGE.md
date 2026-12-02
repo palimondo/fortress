@@ -19,7 +19,7 @@ Decision: **stands**. The skeptic's one contested fix, `eabbfc918b`, is upheld, 
       === SkObjectValue old compile
           Variable 'ZZ32' not found.
 
-So without the fix, the rung turns a program that the base refused at the compile into one that compiles and then dies when it runs. P-178 gives exactly that shape as its reason for the change: "the compiler prelude's open trait lets a program's object extend `ZZ32` ... (row 866, such a program compiles and dies when it runs)". A rung that carries out P-178 should not land a new case of it.
+So without the fix, the rung turns a program that the base refused at the compile into one that compiles and then dies when it runs. P-178 gives exactly that shape as its reason for the change: "the compiler prelude's open trait lets a program's object extend `ZZ32` ... (R-866, such a program compiles and dies when it runs)". A rung that carries out P-178 should not land a new case of it.
 
 ## Why the refusal, of the four ways
 
@@ -38,7 +38,7 @@ So without the fix, the rung turns a program that the base refused at the compil
 
   So the gather's order N, W, G, R meets no conflict here.
 - **The prelude only.** `payloadObjectClass` matches only the rows of `payloadObjects`, and every row is `CompilerBuiltin`'s (`ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java:615-623`, `:634-638`, `:665-673`). Under the selector, the one library's number types have no row (fork N4), so the one library's compile does not change. The two stages that the worker ran on `6465bd6678` still describe the landed code: 'DISTANCE SAME 0' (`SKEPTIC.md`, "What I checked", item 1).
-- **No reserved point.** The refused program never ran on the base, where the checker refused it. No gated `.test` pins a number type refused as a variable: `grep -rn "Variable '\(ZZ32\|...\|RR64\)'"` over the test folders prints nothing. The worker's whole tracks on the head showed one failure only, the row-496 test that the change repaired (`SKEPTIC.md`, item 9), so no suite program ran into the field that is missing. All of the rung's tests passed together after the fix:
+- **No reserved point.** The refused program never ran on the base, where the checker refused it. No gated `.test` pins a number type refused as a variable: `grep -rn "Variable '\(ZZ32\|...\|RR64\)'"` over the test folders prints nothing. The worker's whole tracks on the head showed one failure only, the R-496 test that the change repaired (`SKEPTIC.md`, item 9), so no suite program ran into the field that is missing. All of the rung's tests passed together after the fix:
 
       ONE_JVM=1 explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh skeptic-fix ProjectFortress/compiler_tests XXXNumberTypeAsValueCompiled.test ... XXXTypecaseArmExcludedRefused.test
       . compile ProjectFortress/compiler_tests/XXXNumberTypeAsValueCompiled com.sun.fortress.exceptions.CompilerError:
@@ -61,14 +61,14 @@ So without the fix, the rung turns a program that the base refused at the compil
 - Right that nothing on record says what the name denotes.
 - One claim is loose: "it moves the failure back to compile time, as on the base". It holds for the timing only. The base's failure was the checker's 'Variable 'ZZ32' not found.', while the fix gives a code generator's wall.
 - The test's comment line says that the name "compiles, since ZZ32 is a value object without value parameters, a singleton declaration". This holds of the text: `Specification/basic/objects.tex`, section "Object Declarations" (read at `:204-224`), says "A singleton declaration declares a sole, stand-alone, singleton object. It may have static parameters but it does not have a list of value parameters". P-178 gives each of the seven that form, and the checker accepts the name. But the singleton sentence does not fit a type with many values, and the library chapter still says "Here we present only the trait \EXP{\mathbb{Z}}" (`Specification/basic-lib/basic-integers.tex:106`). Neither `CompilerBuiltin` nor `FortressLibrary` is a `native` component (`CompilerBuiltin.fss:12`, `Library/FortressLibrary.fss:12`), so `Specification/basic/components/source-code.tex`, "Native Components", does not make the meaning implementation dependent.
-- The test asserts only that the name compiles, and row 1082 leaves its value open ("Which value the name denotes is not settled."). I keep the test and the row as the skeptic homed them, home 2 and `NEGATIVE-VERIFIED`. That is a decision taken where nothing on record settles it, so it is listed for the curator below.
+- The test asserts only that the name compiles, and R-1082 leaves its value open ("Which value the name denotes is not settled."). I keep the test and the row as the skeptic homed them, home 2 and `NEGATIVE-VERIFIED`. That is a decision taken where nothing on record settles it, so it is listed for the curator below.
 
 ## For the curator
 
 - **What a built-in number type's name denotes as a value**, as in `x: Object = ZZ32`. Nothing on record settles it. The ways:
-  - (a) A static error on both paths: a type whose values are native is no singleton. This follows the library chapter's "the trait ℤ" (`basic-integers.tex:106`). It is a checker rung and a walk rung. `XXXNumberTypeAsValueCompiled` would become a refusal test, and row 1082 would become `CONTESTED` until then.
+  - (a) A static error on both paths: a type whose values are native is no singleton. This follows the library chapter's "the trait ℤ" (`basic-integers.tex:106`). It is a checker rung and a walk rung. `XXXNumberTypeAsValueCompiled` would become a refusal test, and R-1082 would become `CONTESTED` until then.
   - (b) The type's zero on both paths, as walk gives it (`BuildEnvironments.java:454-475`). The code generator would then write a sole instance for each payload object.
   - (c) The code generator's wall stays until (a) or (b) is chosen. Taken here, since it is reversible and lands no run-time death.
 
   The cost of (a) or (b) is one rung. Undoing (c) is one revert of `eabbfc918b`.
-- **Row 1082's status:** `NEGATIVE-VERIFIED`, as the skeptic wrote it, reading `objects.tex`'s singleton sentence as making the name a value. It would be `CONTESTED` if the curator reads a native-valued object as no singleton, as in way (a).
+- **R-1082's status:** `NEGATIVE-VERIFIED`, as the skeptic wrote it, reading `objects.tex`'s singleton sentence as making the name a value. It would be `CONTESTED` if the curator reads a native-valued object as no singleton, as in way (a).

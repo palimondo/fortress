@@ -14,7 +14,7 @@
 # letter capitalized; a check is marked on its entry. The forks: the record's one forks key, REC "Forks the batch
 # takes", section 3's forks whole, in every briefing once, as a check. Run 2's lists were brought in line again on
 # 2026-11-17, when its sections were read again against run 1's landed tree (7858d0e97b) before run 2's launch: T
-# gained rung K's cast, O rows 785 and 1044, and E P-50 and rows 1043 and 340.
+# gained rung K's cast, O R-785 and R-1044, and E P-50 and R-1043 and R-340.
 # lists(ids) gives the lists of the rungs ids, a rung left out by --without dropping from the block; LISTS and REASONS
 # are lists(IDS).
 # `python3 -B lists31.py [--run 1|2]` checks every key with facts-extract.sh --check (each must match exactly one

@@ -1,4 +1,4 @@
-<!-- Climb batch 24, rung S (rung-natives-small): the small rest's eight native bindings moved from walk's glue classes onto their static helpers of nativeHelpers, with a walk guard, a compiled guard and two tests of today's behaviour (rows 856 and 857). -->
+<!-- Climb batch 24, rung S (rung-natives-small): the small rest's eight native bindings moved from walk's glue classes onto their static helpers of nativeHelpers, with a walk guard, a compiled guard and two tests of today's behaviour (R-856 and R-857). -->
 
 # Rung S: the small rest, eight bindings onto their helpers
 
@@ -31,7 +31,7 @@ Each helper computes what its glue class computed:
 
 Walk carries `NN32` and `Char` in an `int` and `NN64` in a `long`, and answers each by the declared result (`ProjectFortress/src/com/sun/fortress/interpreter/glue/StaticNativeApp.java:205-224`; F-299). So `char` answers a `Char`, and `signed` a `ZZ32` or `ZZ64`, as their glue classes did. The checker reads `int` as `NN32` or `Char`, and `long` as `NN64`, only for the six special names (`ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java:373-384`, `:494-503`). That is why the four bindings over those types name them.
 
-Left on their glue classes, as the brief says: `printlnWithThread` and `getProperty`, declared over `String` (Question 1, row 846); `FlatString`'s 5 (fork 17); and every other binding of these types.
+Left on their glue classes, as the brief says: `printlnWithThread` and `getProperty`, declared over `String` (Question 1, R-846); `FlatString`'s 5 (fork 17); and every other binding of these types.
 
 ## The runs
 
@@ -73,8 +73,8 @@ The tests:
   - `char` then `codePoint` at 65, 0 and 128512 (U+1F600).
   
   It asserts nothing above the signed range or outside the code points.
-- `ProjectFortress/tests/SignedAboveSignedRangeWalk.fss`, today's behaviour (home 3, row 856): `signed(unsigned(-1))` is -1 on `NN32` and on `NN64`, and `signed` of the `NN32` 2^31 is -2147483648.
-- `ProjectFortress/tests/CharCodePointOutOfRangeWalk.fss`, today's behaviour (home 3, row 857): `char(-1).codePoint` is -1, and `char(1114112).codePoint` is 1114112.
+- `ProjectFortress/tests/SignedAboveSignedRangeWalk.fss`, today's behaviour (home 3, R-856): `signed(unsigned(-1))` is -1 on `NN32` and on `NN64`, and `signed` of the `NN32` 2^31 is -2147483648.
+- `ProjectFortress/tests/CharCodePointOutOfRangeWalk.fss`, today's behaviour (home 3, R-857): `char(-1).codePoint` is -1, and `char(1114112).codePoint` is 1114112.
 - `ProjectFortress/compiler_tests/NativeHelperFamilySmallCompiled.fss` with its `.test` (`link`, `run`, `run_out_contains=PASS`), the compiled guard. It has six top-level declarations, one per helper of the 8, since `longToString` and `toString` each serve two getters:
   - `smallLongToString(x:ZZ64):JavaString`
   - `smallBigToString(x:ZZ):JavaString`
@@ -154,7 +154,7 @@ The precedent is climb batch 23's move. On the base, 21 strings name a helper, 1
 
 ## What the specification settles
 
-Nothing of the binding: the specification names no native mechanism outside the revival's Appendix I entry (grep above). Of the values, it names only `narrow`'s wrap among the integer conversions (`basic-lib/basic-integers.tex`, "Integers"), and no conversion from an integer to a `Char`. So it is silent on `signed` above the signed half and on `char` outside the code points, and their tests are home 3 (rows 856, 857).
+Nothing of the binding: the specification names no native mechanism outside the revival's Appendix I entry (grep above). Of the values, it names only `narrow`'s wrap among the integer conversions (`basic-lib/basic-integers.tex`, "Integers"), and no conversion from an integer to a `Char`. So it is silent on `signed` above the signed half and on `char` outside the code points, and their tests are home 3 (R-856, R-857).
 
 ## Programs run old against new
 
@@ -202,7 +202,7 @@ Each of these is reversible, and none holds the push.
 - The two guards on the base and on the text, through the harness and junit.sh: passing both times (above).
 - The distance table and the count table on the final tree: 0 and 0, equal to climb batch 23's except the distance's `#seconds` and `#machine` rows. No site comes. The count stage took 181 s.
 - Walk values that move: none (`ValSmall`, 47 lines, `diff` empty).
-- Defects met: rows 856 and 857, each with its test of today's behaviour. The team's two libraries disagree on `char` out of range; that question goes to the curator (below).
+- Defects met: R-856 and R-857, each with its test of today's behaviour. The team's two libraries disagree on `char` out of range; that question goes to the curator (below).
 - Sentences made false: the four above.
 - A file edited beyond those named: none. `git diff --name-only b0f6cd6b7` lists the two library files, the four test files and the `.test`. This folder's two files are written from the journal.
 
@@ -214,18 +214,18 @@ Each of these is reversible, and none holds the push.
 4. **The walk guard calls the library's own members** (the getters, `signed`, `char`, `codePoint` and `|c|`), not the helpers. The compiled guard binds the helpers through functions, one per helper: six for the eight bindings. Ways not taken: one compiled declaration per binding (two duplicate pairs); methods on the prelude's types, which a program cannot declare (fork 5). Precedent: `NativeHelperFamilyZZ32Walk.fss` and `NativeHelperBindingCompiled.fss`.
 5. **Two values beyond the brief's list in the walk guard.** One is `|'A'|`, because `Char`'s `opr |self|` is `self.codePoint` (`FortressBuiltin.fss:618`). The other is `char(65) = 'A'`, which checks that `char` answers a `Char` the library compares. Way not taken: the brief's list alone. Both hold on the base and on the text.
 6. **One control run of the distance stage.** Two strings were pointed at the wrong helpers and then restored, so that the claim that the stages read these eight bindings rests on this tree, not only on the planner's control of `Float`'s `<`. Way not taken: no control. Cost: one stage run (209 s). The four tests ran again after the restore.
-7. **The compiled path measured for rows 856 and 857** with a scratch probe, so that the rows say which paths show the defect (the skill's `SKILL.md`, "How a program runs"). Way not taken: rows left walk-only. The rows' status and class stay as filed.
+7. **The compiled path measured for R-856 and R-857** with a scratch probe, so that the rows say which paths show the defect (the skill's `SKILL.md`, "How a program runs"). Way not taken: rows left walk-only. The rows' status and class stay as filed.
 8. **No ladder subset run**, since none of its files names what the rung touched (above). Way not taken: running the 85 and the 18 anyway; the gate's step 7 runs them on the merged tree.
 9. **No whole suite** (fork 9): the edit is library text only.
 
 ## Questions for the curator
 
-- Row 857: walk's `char` passes a code point outside 0 to 1114111 (`Library/FortressLibrary.fss:4540`, `nativeHelpers/simpleChar.java:63`). The compiler's prelude's `makeCharacter` raises `IntegerOverflow` there, with the comment "Really should be IndexOutOfRange" (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1058-1062`). The specification names no such conversion. Which answer does the one library take: keep the value (today's behaviour), raise `IntegerOverflow` as the compiler's prelude does, or raise another exception? Default until asked: today's behaviour, pinned by `CharCodePointOutOfRangeWalk`, until the decision.
+- R-857: walk's `char` passes a code point outside 0 to 1114111 (`Library/FortressLibrary.fss:4540`, `nativeHelpers/simpleChar.java:63`). The compiler's prelude's `makeCharacter` raises `IntegerOverflow` there, with the comment "Really should be IndexOutOfRange" (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1058-1062`). The specification names no such conversion. Which answer does the one library take: keep the value (today's behaviour), raise `IntegerOverflow` as the compiler's prelude does, or raise another exception? Default until asked: today's behaviour, pinned by `CharCodePointOutOfRangeWalk`, until the decision.
 
 ## Defects and their homes
 
-- Row 856: `signed` above the signed half wraps (both paths, measured). Home 3: `ProjectFortress/tests/SignedAboveSignedRangeWalk.fss` is its reproducer, and the row's line is rewritten in `record.md`.
-- Row 857: `char` out of range passes under walk. Home 3: `ProjectFortress/tests/CharCodePointOutOfRangeWalk.fss` is its reproducer, and the row's line is rewritten in `record.md`. The libraries' disagreement is the question above.
+- R-856: `signed` above the signed half wraps (both paths, measured). Home 3: `ProjectFortress/tests/SignedAboveSignedRangeWalk.fss` is its reproducer, and the row's line is rewritten in `record.md`.
+- R-857: `char` out of range passes under walk. Home 3: `ProjectFortress/tests/CharCodePointOutOfRangeWalk.fss` is its reproducer, and the row's line is rewritten in `record.md`. The libraries' disagreement is the question above.
 - No new defect, so no new row.
 
 ## For FACTS

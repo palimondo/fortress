@@ -169,13 +169,13 @@ line. All correct — and more accurate than the shared prefix's own numbers, wh
 224 `XXX*.test` in `compiler_tests/`, 223 driving `compile`, one driving `link`, none
 driving `run`.
 
-The ledger note opens one row, provisional 343 — **landed as row 351**, the manifest order
+The ledger note opens one row, provisional 343 — **landed as R-351**, the manifest order
 having given 343-344 to rung X and 345-350 to rung W, so every "343" in this section means
-rung B's provisional number and not the landed row 343, which is rung X's (final number
+rung B's provisional number and not the landed R-343, which is rung X's (final number
 supplied here by the merged-diff review of 2026-09-20). The highest number in
 `explorations/fortress-gap-ledger.md` today is 342, so 343 renumbers and moves nothing, and
-the note says the gather assigns the final number in manifest order. It cites rows 319, 320,
-322 and 324 only to say they were not touched, which is true of the diff. A reader six
+the note says the gather assigns the final number in manifest order. It cites R-319, R-320,
+R-322 and R-324 only to say they were not touched, which is true of the diff. A reader six
 months out can check every claim in it from the committed captures: I did.
 
 ## 7. The three homes
@@ -233,8 +233,8 @@ mutable variable; all outputs were identical at both counts. Sources and capture
 | `SkepTryAtomicVal` — `x: ZZ32 = tryatomic do 1 + 1 end` | `2` | `Can't compile TryAtomicExpr`, `CodeGen.defaultCase(CodeGen.java:1669)` | the codegen wall, confirmed independently |
 | `SkepTryAtomicState` — `tryatomic do n += 1 end` in a `try`, mutable `n`, at 1 and 4 threads | `res=COMMITTED`, `n=1` | same wall, reached through `CodeGen.forTry(CodeGen.java:2030)` | as above; the transaction commits under walk at both thread counts |
 | `SkepUncaught` — uncaught `throw TryAtomicFailure` out of `run()` | `BEFORE`, then file:line and `TryAtomicFailure`, exit 1 | `BEFORE`, then `FortressException: class fortress.CompilerLibrary$TryAtomicFailure with string Try/atomic failure` and a Fortress-level stack, exit 1 | both loud, both name the exception |
-| `SkepJuxtSpace` — `println("[" "a" "b" "]")` | `[ab]` | `[ a b ]` | **ledger row 76** re-measured at this commit |
-| `SkepTypecaseBind` — a clause binding read, and the same clause with no binding, over an `Object` parameter | `ZZ32, binding absent` / `7` | `other` / `other` — quietly, exit 0 | **ledger row 79**, narrowed below |
+| `SkepJuxtSpace` — `println("[" "a" "b" "]")` | `[ab]` | `[ a b ]` | **ledger R-76** re-measured at this commit |
+| `SkepTypecaseBind` — a clause binding read, and the same clause with no binding, over an `Object` parameter | `ZZ32, binding absent` / `7` | `other` / `other` — quietly, exit 0 | **ledger R-79**, narrowed below |
 | `XXXSkepMechCheck` — my own expected-failure mechanism check | — | `Did not see expected failure`, suite red | home 2's gate is a real check |
 
 Two of these need the four-outcome question answered explicitly.
@@ -246,14 +246,14 @@ thrown by any subexpression … other than those listed in the `throws` clause".
 does it, so this is not a walk-versus-compiled divergence at all — it is a conformance gap
 both paths share, which `map/spec-to-implementation.md:269` records as behaviour ("ignored"
 on the interpreter, "accepted since 2011 … for functions" on the compiler) with an empty
-ledger column. Outside this rung's scope; recommended row 1. It also retires a worry about
+ledger column. Outside this rung's scope; recommended R-1. It also retires a worry about
 the rung's own test: its `throwTryAtomicFailure(): ZZ32` has no `throws` clause and links
 clean, which the report notes and which my probe explains.
 
 **`SkepTypecaseBind` / `SkepTypecaseKinds`.** The first looked like a new and serious
 defect: a `typecase` over an `Object`-typed parameter fell to `else` for `7` on the compiled
 path, silently, whether or not a binding was read, while walk matched `ZZ32`. It is not new,
-and the second probe pins it to exactly what ledger row 79 already records. With four
+and the second probe pins it to exactly what ledger R-79 already records. With four
 scrutinees through one `typecase x: Object`:
 
 | value | walk | compiled |
@@ -264,11 +264,11 @@ scrutinees through one `typecase x: Object`:
 | a singleton object | `Wrap` | `Wrap` |
 
 So the type test itself is sound on the compiled path for every kind but an integer
-literal, which is carried as `IntLiteral` and not as `ZZ32` — row 79's own sentence
+literal, which is carried as `IntLiteral` and not as `ZZ32` — R-79's own sentence
 ("an integer literal is carried as `IntLiteral`, not `ZZ32`. The most dangerous item here").
 Outcome: the specification settles it against the compiled run, the repair is far outside
 this rung, and the row exists; I recommend an append with this narrowing, not a new row
-(recommended row 3). It also explains why the worker's `TypecaseBindingRef` reached the
+(recommended R-3). It also explains why the worker's `TypecaseBindingRef` reached the
 clause body at all — its scrutinee was a `ZZ32` local widened to `Object`, which matches.
 
 One by-product worth a sentence, since it came out of differential 2: the two worlds'
@@ -335,7 +335,7 @@ declaration and moves three lines.
    (`probes/skeptic/skepshadow.txt`), where before this rung the same component compiled.
    The specification sanctions it (`Specification/basic/declarations.tex:528-533`, "No other
    shadowing is permitted in a Fortress program"), the walk world has always behaved this
-   way against `FortressLibrary`, ledger row 262 is the existing authority, and the corpus
+   way against `FortressLibrary`, ledger R-262 is the existing authority, and the corpus
    has zero such declarations. Add the clause to the rung's FACTS line in `record.md`, with
    the citation, so the next rung that revives a name from that dormant block knows the
    rule and the cost.

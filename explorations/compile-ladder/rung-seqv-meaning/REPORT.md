@@ -1,6 +1,6 @@
 # Rung E, rung-seqv-meaning: what SEQV means on both paths
 
-- problem: walk answers `SEQV` across number types and `true` for value objects without body fields, and the compiled helper compares every value by reference (`explorations/coordinator/CLIMB-BATCH-27.md:1333` and `:1345`, probes 16 and 17; rows 113, 906 to 911).
+- problem: walk answers `SEQV` across number types and `true` for value objects without body fields, and the compiled helper compares every value by reference (`explorations/coordinator/CLIMB-BATCH-27.md:1333` and `:1345`, probes 16 and 17; R-113, R-906, R-907, R-908, R-909, R-910, R-911).
 - spec: `Specification/basic/objects.tex:433` ("Object Equivalence"), and the list of kinds at `Specification/basic/objects.tex:22`.
 - precedent: walk's own `FChar.seqv`, one class and its value (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FChar.java:108`); `FTupleLike.seqv`'s identity-first element test (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FTupleLike.java:78`); the compiled binding of a helper in a test's own declarations (`ProjectFortress/compiler_tests/NativeHelperBindingCompiled.fss:8`); the revision form of `Specification/appendices/changes.tex:4644`.
 - deviation: the tuple test of `equality.sEquiv` reads a generated tuple class by its superclass's name, `AnyConcreteTuple`, and its `size()` and `get(int)` by reflection, since no fixed Java type names a tuple (`ProjectFortress/src/com/sun/fortress/nativeHelpers/equalityRule.java:66`); none other.
@@ -13,11 +13,11 @@ Branch `wip/rung-seqv-meaning`, cut from `ed8652dc0`. Commits: `30093c7be` (the 
 P-168: `SEQV` is the specification's rule on both paths, with no special case for any type. P-166: `ZZ`'s and `QQ`'s values are value objects, and the specification's list follows.
 
 Walk (`interpreter/evaluator/values/`):
-- `FInt.java:53`, `FLong.java:54`, `FBigNum.java:60`, `FIntLiteral.java:78`, `FNN32.java:55`, `FNN64.java:57`: each `seqv` answers `false` for a value of another class, and compares the value within its own class. Before, `FInt` and `FLong` took each other and `FFloat`/`FFloatLiteral` by `getFloat()`, `FBigNum` and `FIntLiteral` took the floats, `FNN32` took `FNN64` and `FNN64` took `FNN32` (row 909).
+- `FInt.java:53`, `FLong.java:54`, `FBigNum.java:60`, `FIntLiteral.java:78`, `FNN32.java:55`, `FNN64.java:57`: each `seqv` answers `false` for a value of another class, and compares the value within its own class. Before, `FInt` and `FLong` took each other and `FFloat`/`FFloatLiteral` by `getFloat()`, `FBigNum` and `FIntLiteral` took the floats, `FNN32` took `FNN64` and `FNN64` took `FNN32` (R-909).
 - `FFloat.java:42`, `FFloatLiteral.java:43`, `FRR32.java:45`: their own class only, by raw bits. Before, `FFloat` and `FFloatLiteral` took each other, and all three took the integer classes by `==` on doubles.
 - `FString.java:35`: `false`; `AnyPrim.sequiv` (`interpreter/glue/prim/AnyPrim.java:23-26`) has already answered identity. Before: text equality.
 - `FOrdinaryObject.java:55`: each field through `AnyPrim.sequiv`, identity first, so a value object whose field holds a reference object is equivalent to one holding the same object; one import line added (`:17`).
-- `interpreter/evaluator/types/FTypeObject.java:63-67`: the value parameters join `fields` once, after the loop over the members. Before they joined only inside the `VarDecl` branch, so an object whose body declares no field compared no fields at all (row 113), and an object with two body fields got its parameters twice.
+- `interpreter/evaluator/types/FTypeObject.java:63-67`: the value parameters join `fields` once, after the loop over the members. Before they joined only inside the `VarDecl` branch, so an object whose body declares no field compared no fields at all (R-113), and an object with two body fields got its parameters twice.
 
 The compiled path:
 - `compiler/runtimeValues/ValueObjectMark.java`, new: an empty interface.
@@ -28,7 +28,7 @@ The compiled path:
 The library: `Library/FortressLibrary.fss:664` `value object Ratio(num: ZZ, den: ZZ) extends { QQ }`; `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:196` `value object FloatLiteral extends RR64` and `:486` `value object IntLiteral extends Number`, with `FortressBuiltin.fsi:44` and `:179`. No refusal met the modifier: `ant testSystem` has no failure, the count and the distance are 0.
 
 Tests:
-- `ProjectFortress/tests/StrictEquivalenceRuleWalk.fss`, new: the review's 14 cases at the rule's answers, each value bound at a declared type, and 1/2 against 2/4, a float numeral bound to `RR64` against `1.5 + 1.5`, `VBox(p)` twice, `Just`, `char(66560)` against `char(1024)`; and the tuple limit (row 923): pairs and triples of equal strings built apart `=` `true`, a 4-tuple `false`.
+- `ProjectFortress/tests/StrictEquivalenceRuleWalk.fss`, new: the review's 14 cases at the rule's answers, each value bound at a declared type, and 1/2 against 2/4, a float numeral bound to `RR64` against `1.5 + 1.5`, `VBox(p)` twice, `Just`, `char(66560)` against `char(1024)`; and the tuple limit (R-923): pairs and triples of equal strings built apart `=` `true`, a 4-tuple `false`.
 - `ProjectFortress/tests/ValueObjectCC64Walk.fss`, new: the curator's `value object CC64` by `=`, `SEQV`, `=/=` and the three-argument `assert`; `object RC64` equal only to itself.
 - `ProjectFortress/compiler_tests/StrictEquivalenceRuleCompiled.fss` and `.test`, new: `equality.sEquiv` bound at `Any` in the program's own declarations (fork E9), the brief's 16 cases.
 - `ProjectFortress/tests/sequivTest.fss`, the team's: eight lines from `equiv` to `nequiv`.
@@ -86,9 +86,9 @@ Walk's `SEQV` is `AnyPrim.sequiv`, identity, then the value's own `seqv` (`inter
 ## Sentences made false
 
 - `Specification/basic/objects.tex:15`, `\note{Value objects and properties are not yet supported.}`: false for value objects, which both paths now read for `SEQV`; the note's other boxes in the chapter (`:75`, `:77`, `:275`, `:306`, `:345`) are untouched by this change.
-- The claims of rows 113, 906, 907, 909, 910 and 911 (closed by this rung) and row 908 (narrowed; record.md).
-- Rung N's new Appendix I entry, `revival-asfloat`, where its effect names row 909 for a mixed `=` that no pair carries: on the merged tree such an `=` answers `false` (fork 7; the gather corrects it).
-- `.claude/skills/fortress-repo/references/tests-writing.md:32`, "Otherwise they compare by identity (ledger row 807)": false for a value object, which compares field by field.
+- The claims of R-113, R-906, R-907, R-909, R-910 and R-911 (closed by this rung) and R-908 (narrowed; record.md).
+- Rung N's new Appendix I entry, `revival-asfloat`, where its effect names R-909 for a mixed `=` that no pair carries: on the merged tree such an `=` answers `false` (fork 7; the gather corrects it).
+- `.claude/skills/fortress-repo/references/tests-writing.md:32`, "Otherwise they compare by identity (ledger R-807)": false for a value object, which compares field by field.
 - `.claude/skills/fortress-repo/references/compiler.md:62`, "The `value` modifier has no effect on the representation.": the class now carries a mark interface; its fields are unchanged.
 - `explorations/coordinator/PLAN.md:50`, "so `CC64(1,2) = CC64(1,2)` is true and `CC64(1,2) = CC64(1,3)` false, on both paths": on the compiled path the `=` is a static error until the switch-over (probe 19; fork E9), and the helper answers so now.
 - The string-equivalence review's walk answers (`explorations/reviews/string-equivalence-2026-11-06.md:79-90`) and the any-carrier review's table (`explorations/reviews/any-carrier-2026-11-06.md:120-135`), as statements of today.
@@ -102,7 +102,7 @@ Walk's `SEQV` is `AnyPrim.sequiv`, identity, then the value's own `seqv` (`inter
 - `TransposedMatrixAndFreeze.fss`: `:19` before `assert((words.mutability, |words|, words[0], words[2]), ("(immutable)", 3, "v7", "v7"), …)`, after `:19` `assert(words.mutability, "(immutable)", …)` and `:20` `assert((|words|, words[0], words[2]), (3, "v7", "v7"), …)`; and, beyond the named line, `:22` before `assert((frozen.mutability, |frozen|, frozen[0], frozen[1], frozen[2]), ("(immutable)", 3, 0, 10, 20), …)`, after `:23` `assert(frozen.mutability, "(immutable)", …)` and `:24` `assert((|frozen|, frozen[0], (frozen[1], frozen[2])), (3, 0, (10, 20)), …)`: a 5-tuple that holds the same string, which `fail`'s stop at `:19` hid from probe 18. Every value is still checked.
 - `compiler_regressions/seqv.fss:22`: unchanged on both paths, as above.
 - The tests before and after, above; the 14 cases and `CC64` on each path.
-- The revised lists (`Specification/basic/objects.tex:39-63`), the callout (`:56-63`) and the Appendix I entry (`Specification/appendices/changes.tex:3935-4017`), whose effect names: the walk float numeral bound to `RR64` as the numeral object (fork E1); the numeral a `ZZ32`, `ZZ64` or `ZZ` by its magnitude under walk and an `IntLiteral` to the checker (F-57); the prelude's `===` family until the switch-over, with row 908; and row 923. The build: both 'BUILD SUCCESSFUL', warnings 0.
+- The revised lists (`Specification/basic/objects.tex:39-63`), the callout (`:56-63`) and the Appendix I entry (`Specification/appendices/changes.tex:3935-4017`), whose effect names: the walk float numeral bound to `RR64` as the numeral object (fork E1); the numeral a `ZZ32`, `ZZ64` or `ZZ` by its magnitude under walk and an `IntLiteral` to the checker (F-57); the prelude's `===` family until the switch-over, with R-908; and R-923. The build: both 'BUILD SUCCESSFUL', warnings 0.
 - The count and distance tables on the final code: 0 and 0, no site.
 - The suites' verdicts: only the four files above changed.
 - Files beyond those named: `nativeHelpers/equalityRule.java` (the class beside the helper that the brief allows), `FOrdinaryObject.java:17` (an import for `AnyPrim`), `TransposedMatrixAndFreeze.fss:22`. No edit of walk's loader, the prelude or the checker. No other line of a team test.
@@ -117,17 +117,17 @@ Walk's `SEQV` is `AnyPrim.sequiv`, identity, then the value's own `seqv` (`inter
 6. Tuples are recognised by their superclass name `AnyConcreteTuple` and read by `size()` and `get(int)`, which `InstantiatingClassloader.instantiateAnyConcreteTuple` generates (`runtimeSystem/InstantiatingClassloader.java:1705-1780`). Ways not taken: the per-arity `AnyTuple⟦N⟧` interface, a type known only at run time; the typed getters `e1…eN`.
 7. A marked object's non-`Any` fields compare by `equals`, its `Any` fields by `sEquiv`; static fields are skipped.
 8. `TransposedMatrixAndFreeze.fss`: the string pulled out of each long tuple and compared alone; the rest kept as a triple (`:20`) and as a triple nesting a pair (`:24`), so no tuple longer than three remains. Ways not taken: the whole 4-tuple kept and the strings compared apart (it still fails); every element asserted alone.
-9. Row 923's home is 3 (the specification is silent on a tuple's `=`): a row and an assertion of today's answer in `StrictEquivalenceRuleWalk`, class `design limit (library)`. Way not taken: `library gap vs spec`, which needs a passage that the library departs from.
+9. R-923's home is 3 (the specification is silent on a tuple's `=`): a row and an assertion of today's answer in `StrictEquivalenceRuleWalk`, class `design limit (library)`. Way not taken: `library gap vs spec`, which needs a passage that the library departs from.
 10. The specification's list: "integers of every precision, and rational numbers are value objects", "Reference objects include strings and aggregates such as arrays, lists and sets" (forks E5, E4). Way not taken: the list silent on strings.
 11. The ladder subset as the 20 corpus files with a value object or `SEQV`, since no first error names what the change touched.
 12. No decision record: the section asks for none; the Appendix I entry cites the two reviews for the reasoning.
 
 ## Defects and their homes
 
-- Row 909, walk's equivalence across types: home 1, `StrictEquivalenceRuleWalk`.
-- Row 113, walk's value objects without body fields: home 1, `StrictEquivalenceRuleWalk` and `ValueObjectCC64Walk`.
-- Rows 906 and 907, the compiled value modifier and tuples: home 1, `StrictEquivalenceRuleCompiled`.
-- Row 908, compiled floats by `=`: the helper's half home 1 (`StrictEquivalenceRuleCompiled`); the prelude's half stays a row until the switch-over (P-38), narrowed.
-- Rows 910 and 911, the literals and `Ratio`: home 1, `StrictEquivalenceRuleWalk` (the float literal and the QQ cases).
-- Row 923, a tuple of four or more compares by `SEQV`: home 3, a row and today's answer asserted in `StrictEquivalenceRuleWalk`.
+- R-909, walk's equivalence across types: home 1, `StrictEquivalenceRuleWalk`.
+- R-113, walk's value objects without body fields: home 1, `StrictEquivalenceRuleWalk` and `ValueObjectCC64Walk`.
+- R-906 and R-907, the compiled value modifier and tuples: home 1, `StrictEquivalenceRuleCompiled`.
+- R-908, compiled floats by `=`: the helper's half home 1 (`StrictEquivalenceRuleCompiled`); the prelude's half stays a row until the switch-over (P-38), narrowed.
+- R-910 and R-911, the literals and `Ratio`: home 1, `StrictEquivalenceRuleWalk` (the float literal and the QQ cases).
+- R-923, a tuple of four or more compares by `SEQV`: home 3, a row and today's answer asserted in `StrictEquivalenceRuleWalk`.
 - A value object with a tuple field, constructed with a tuple argument, fails compiled with a `ClassCastException` (probe `SeqvGenP`): the planner's second row filed by plan (probe 20), not a new row.

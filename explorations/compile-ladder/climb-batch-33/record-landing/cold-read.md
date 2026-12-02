@@ -7,9 +7,9 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these r
 - **Established:** By default, `fortress typecheck` checks a program against the compiled path's own library, not the interpreter's library that walk runs. So its verdict on a walk program means little. Setting `FORTRESS_LIBRARY=one` makes it check against the one library instead. Walk cannot run the checker on its own programs today: walk switches type checking off, the Scala checker is not wired into it, the old Java checker is gone, and walk's evaluator has no case for the `CoercionInvocation` nodes that the checker inserts.
 - **Conditions:** It holds for the default selection. The claim about `CoercionInvocation` rests on reading the code, not on a run.
 - **Consequence:** Do not use `fortress typecheck`'s default verdict as a type check of a walk program. Before P-12 can be built, walk needs the checker switched on and a case for `CoercionInvocation`.
-- **Evidence:** `Shell.java` calls `useCompilerLibraries()` for the command (F-381); row 69 (`f(i: Index)` passes); `compiler/StaticChecker.java:228-229`; row 833, by reading.
+- **Evidence:** `Shell.java` calls `useCompilerLibraries()` for the command (F-381); R-69 (`f(i: Index)` passes); `compiler/StaticChecker.java:228-229`; R-833, by reading.
 - **Could not resolve:**
-  - "under it, `f(i: Index)` passes the check (row 69)": unclear wording. "it" can be the default compiler library or the `one` selection. The entry also does not say why passing matters: is the acceptance wrong, or does it show that the check is too weak?
+  - "under it, `f(i: Index)` passes the check (R-69)": unclear wording. "it" can be the default compiler library or the `one` selection. The entry also does not say why passing matters: is the acceptance wrong, or does it show that the check is too weak?
   - "the compiler's library, `Library/CompilerLibrary.fsi`": unclear wording. The skill (`compiler.md`, "The compiler's prelude") makes the prelude three files, F-293 calls `CompilerSystem` "a fourth file of the compiler's library", and P-12 says "the compiler's prelude" for the same fact. Naming one file as "the compiler's library" conflicts with both.
   - "the Java checker is gone": I lack the background. The skill does not say that a Java checker existed, but the meaning (it no longer exists) is clear.
 
@@ -23,7 +23,7 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these r
   - Each code was measured once.
   - No test checks the count, because the gate's distance stage does no code generation.
 - **Consequence:** After the switch-over, the code generator is still an obstacle between the one library and bytecode, mainly varargs (9), the closure class written twice (2) and `WriteStream` (1). To take the count again, patch a scratch worktree as `compile-ladder/plan-31/PROBES.md` gives, then run `explorations/compile-ladder/plan-31/probes/planner/codegen-measure.sh <scratch-worktree> <out-dir>`.
-- **Evidence:** One measured run on `c3b16ef2d1` (`measure-c3b16ef2d1.txt`); one run each on `18d5b51578` (15 refused, 5 kinds) and `e0a5274db2` (16 refused, 4 kinds); reading for `d3747846c1`; rows 874, 624, 822, 812, 315, 540; `PROBES.md` section 3; `reviews/batch-33-review.md` section 3.
+- **Evidence:** One measured run on `c3b16ef2d1` (`measure-c3b16ef2d1.txt`); one run each on `18d5b51578` (15 refused, 5 kinds) and `e0a5274db2` (16 refused, 4 kinds); reading for `d3747846c1`; R-874, R-624, R-822, R-812, R-315, R-540; `PROBES.md` section 3; `reviews/batch-33-review.md` section 3.
 - **Could not resolve:**
   - "the checker's failures caught per declaration, and the bound `Any`": unclear wording. I cannot tell which bound is set to `Any`, or on what. One reading is that unbounded type parameters are read at `Any`. Another is that generic extensions are compiled with `Any` as the static argument (`compiler.md` says that a trait extending a generic trait compiles with `Any`). F-53 is not given.
   - Which declarations make up which kind: unclear wording. The entry names `ArrayList`, `APPCOV`, `__filter`, `app` and `__bigOperator2` as the five that the repairs reach, but does not assign them to the 4 and 1. So I cannot check why the kind-environment repair alone left 15 declarations in 5 kinds and not 4. That would mean a new kind appeared, which the entry does not name.
@@ -36,14 +36,14 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these r
   - The compiled checker accepts the specification's `comprises` example of the Meet Rule. It does this with a coverage check: several declarations below two overloads count as their meet if together they cover it, as the `comprises` clause lists. The coverage check is used only in overload checking, not in the subtype test.
   - Some calls tie: the argument's static type lies below closed traits but above the types that they list, and several most-specific declarations fit without coercion. The checker types such a call by the intersection of those declarations' return types.
 - **Conditions:**
-  - Coverage refuses a pair when a declaration that it compares has static parameters (row 546).
-  - In an accepted family that has another generic declaration, such a call takes the first minimal candidate in build-dependent order, not the intersection (rows 935, 543).
-  - The comprises check looks only at immediate subtypes, so a type in another component below a generic subtrait escapes it (row 487).
-  - The verdict can depend on what the same JVM compiled before (row 547).
+  - Coverage refuses a pair when a declaration that it compares has static parameters (R-546).
+  - In an accepted family that has another generic declaration, such a call takes the first minimal candidate in build-dependent order, not the intersection (R-935, R-543).
+  - The comprises check looks only at immediate subtypes, so a type in another component below a generic subtrait escapes it (R-487).
+  - The verdict can depend on what the same JVM compiled before (R-547).
 - **Consequence:**
   - Expect intersection-typed call results.
   - On the compiled path, a method call on such a value runs on the conjunct with the chosen declaration (F-386).
-  - A generic declaration instantiated at an intersection dies at load (row 559), so do not instantiate one there.
+  - A generic declaration instantiated at an intersection dies at load (R-559), so do not instantiate one there.
   - Do not rely on a deterministic type when the family holds other generics.
 - **Evidence:** It builds P-60; gated by `compiler_tests/*Comprises*` and `*CoverageReturn*`; `compile-ladder/rung-return-type-rule/decision-record.md` sections 3 and 4.
 - **Could not resolve:**
@@ -59,16 +59,16 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these r
   - An array comprehension has no code-generator case either.
 - **Conditions:**
   - A local function compiles as a closure, except in the four forms that F-320 names.
-  - A trait whose `comprises` lists a type at a `where`-clause size (`NatParam`'s shape) compiles, but a certain call on its value fails verification (row 307).
-  - Where a listed generic type gives a member's body, the member now compiles (row 812, fixed; F-384).
-  - A function's or method's own `where`-clause variable compiles, but the compiled call dies with `NoClassDefFoundError` (row 867).
+  - A trait whose `comprises` lists a type at a `where`-clause size (`NatParam`'s shape) compiles, but a certain call on its value fails verification (R-307).
+  - Where a listed generic type gives a member's body, the member now compiles (R-812, fixed; F-384).
+  - A function's or method's own `where`-clause variable compiles, but the compiled call dies with `NoClassDefFoundError` (R-867).
 - **Consequence:** Write no contract on a compiled function or method. Expect `where` constraints to be enforced only statically on the compiled path. For a call that introduces a `where`-clause variable, copy the form of the `XXXWhereVariableCallCompiled` pair, and expect it to die at run time.
-- **Evidence:** Rows 701, 781, 774, 307, 812, 867; tests `WhereBoundFunctionCompiled`, `WhereBoundMethodCompiled`, `WhereBoundObjectCompiled`, `WhereBoundTraitMethodCompiled`, `ComprisesWhereFunctionalMethodCompiled`, `XXXFunctionContractCodeGeneration`, `XXXNatOpenRun`, `XXXWhereVariableCallCompiled`; `rung-codegen-where/REPORT.md` sections 1, 2 and 5.
+- **Evidence:** R-701, R-781, R-774, R-307, R-812, R-867; tests `WhereBoundFunctionCompiled`, `WhereBoundMethodCompiled`, `WhereBoundObjectCompiled`, `WhereBoundTraitMethodCompiled`, `ComprisesWhereFunctionalMethodCompiled`, `XXXFunctionContractCodeGeneration`, `XXXNatOpenRun`, `XXXWhereVariableCallCompiled`; `rung-codegen-where/REPORT.md` sections 1, 2 and 5.
 - **Could not resolve:**
   - "a call that opens its value to the size": unclear wording. `compiler.md` ("The checker's gaps") gives it as a call that passes a value of such a trait where a listed type is expected. I could not have read it from the entry alone.
   - "such a clause" in "a generic type that such a clause lists": unclear wording. The clause was just introduced at a size (`NatParam`), but a listed generic type needs a type variable (`AnyList`'s shape).
-  - "the four forms that F-320 names": `compiler.md` ("What the compiled path cannot compile yet") lists three refused forms of local function (row 304). I cannot tell whether F-320 adds a fourth or counts differently.
-  - `compiler.md` still says that the code generator crashes for row 812. The entry says that row 812 is fixed, so the skill is stale there.
+  - "the four forms that F-320 names": `compiler.md` ("What the compiled path cannot compile yet") lists three refused forms of local function (R-304). I cannot tell whether F-320 adds a fourth or counts differently.
+  - `compiler.md` still says that the code generator crashes for R-812. The entry says that R-812 is fixed, so the skill is stale there.
 
 ## F-225
 
@@ -81,11 +81,11 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these r
   - Walk has no such rule and loads what the checker refuses.
   - Compiled default bodies that return `self` at the self-type parameter run (F-377), and so do those that call a method on a value of that parameter (F-385).
 - **Conditions:**
-  - The rule refuses `PureList`'s `List` (row 355), rightly.
+  - The rule refuses `PureList`'s `List` (R-355), rightly.
   - A generic object that lists the trait first may still fail (F-385).
   - The prelude's `comprises T` spelling on `StandardTotalOrder` and `Equality` is not followed for the one library. Naden's text puts the self type in bounds only, and Steele's commit message gives the same meet that the F-bound gives.
 - **Consequence:** Make each extender of a self-typed trait `C[\A\]` an `A`. In method bodies you may use `self` as an `X`. Callers see `self` at `C[\X\]`. Do not copy the prelude's `comprises T` spelling into the one library.
-- **Evidence:** It builds P-146; rows 695, 1050, 1051, 1052, 355, 710; `Library/CompilerAlgebra.fsi:16`, `:24`; commits `655e65d53` and `59fdeff62`; `Papers/Types/journal/justificationOfRTR.tex:626-630`; gated by `compiler_tests/SelfType*` and `XXXSelfType*`; `rung-self-type/REPORT.md` sections 1, 2, 4 and 7; `rung-self-type-exclusion/REPORT.md` section 1.
+- **Evidence:** It builds P-146; R-695, R-1050, R-1051, R-1052, R-355, R-710; `Library/CompilerAlgebra.fsi:16`, `:24`; commits `655e65d53` and `59fdeff62`; `Papers/Types/journal/justificationOfRTR.tex:626-630`; gated by `compiler_tests/SelfType*` and `XXXSelfType*`; `rung-self-type/REPORT.md` sections 1, 2, 4 and 7; `rung-self-type-exclusion/REPORT.md` section 1.
 - **Could not resolve:**
   - "The checker also takes a parameter bounded by a self-typed trait that the trait extends at that parameter, as the team's `Containment` mixins are": unclear wording. I read it as `trait D[\X extends C[\X\]\] extends C[\X\]`, which is also treated as self-typed. "takes" could also mean "accepts". `Containment` is not explained.
   - "a default of the coordinator's": the skill does not define "default", and it names the coordinator only as a session role. I read it as an undecided choice, but I cannot tell whether a worker may depart from it.
@@ -100,11 +100,11 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these r
   - With all of this on, both the distance stage's total and the count stage's total are 0, with no crash.
   - Imports:
     - An on-demand import adds an api's declarations once, and leaves out the names in its `except`.
-    - The check still reads an on-demand api's declaration of a name that the component imports by name from another api (row 813).
-    - An `except` that lists an operator leaves the operator imported, on both paths (row 814).
+    - The check still reads an on-demand api's declaration of a name that the component imports by name from another api (R-813).
+    - An `except` that lists an operator leaves the operator imported, on both paths (R-814).
   - Outside its trait, a self type whose `comprises` lists types at a `where`-clause variable is read as the trait type, so `AnyList`'s `||` is checked.
 - **Conditions:**
-  - The import gaps of rows 813 and 814 stand.
+  - The import gaps of R-813 and R-814 stand.
   - The zero holds for the one library as the stages check it.
 - **Consequence:**
   - The distance stage is now a full overloading check. A new operator overload in the one library that breaks the rules will show in the stages.
@@ -122,19 +122,19 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these r
   - The compiled export check matches api members to component members in these ways:
     - a member by name and header;
     - a field by name, type and its modifiers other than `var`;
-    - an object's value parameter by type and its modifiers other than `var`, but not by name (row 839);
+    - an object's value parameter by type and its modifiers other than `var`, but not by name (R-839);
     - a top-level variable by type, mutability (`var` or `:=`) and its other modifiers.
   - An api member written `abstract` must be declared by the component at its header, with or without a body. An abstract getter may also be met by a field of that name and type that is neither `hidden` nor `private`.
   - `FortressLibrary.fsi` now states its component's members at the component's headers (66 `abstract` members, `String`'s nine among them). It leaves out subscripts that were never built.
   - Where the api's type is the agreed type, the component takes it: `RR64`'s `truncate` returns `ZZ64`.
   - `String`'s api marks as `abstract` the members that its trait leaves without a body or does not declare, and it shares the component's `excludes`.
   - The export check finds no difference, so the distance stage holds no export error, with every api member counted.
-- **Conditions:** It covers the members that the export check reads. A value parameter's name is not compared (row 839), and `compiler.md` gives the `NoSuchMethodError` that follows.
+- **Conditions:** It covers the members that the export check reads. A value parameter's name is not compared (R-839), and `compiler.md` gives the `NoSuchMethodError` that follows.
 - **Consequence:**
   - Give each value parameter the api's name, because nothing checks it.
   - When changing an api of the one library, keep members at the component's headers, and write `abstract` where the component gives no body.
   - Walk's values of the moved members are held by a walk test.
-- **Evidence:** Rows 839, 1028; F-297, F-286, F-287; tests `XXXExportMemberName`, `XXXExportFieldName`, `ExportVarFieldMatchesField`, `ExportComprisesEllipsisAbstract`, `ExportAbstractMemberDefined`, `XXXExportAbstractMemberAbsent`, `XXXExportAbstractMemberOtherHeader`, `ExportAbstractMemberBodyless`, `ExportAbstractGetterField`, `ExportVarObjectParameter`, `TopLevelVarByAssignExport`, `ProjectFortress/tests/ExportAlignedMembersWalk.fss`; the distance stage's per-site list; five report sections.
+- **Evidence:** R-839, R-1028; F-297, F-286, F-287; tests `XXXExportMemberName`, `XXXExportFieldName`, `ExportVarFieldMatchesField`, `ExportComprisesEllipsisAbstract`, `ExportAbstractMemberDefined`, `XXXExportAbstractMemberAbsent`, `XXXExportAbstractMemberOtherHeader`, `ExportAbstractMemberBodyless`, `ExportAbstractGetterField`, `ExportVarObjectParameter`, `TopLevelVarByAssignExport`, `ProjectFortress/tests/ExportAlignedMembersWalk.fss`; the distance stage's per-site list; five report sections.
 - **Could not resolve:**
   - "Where the api's type is the contract": unclear wording. In F-181 and in `compiler.md`, "contract" means `requires`/`ensures`/`invariant`. Here it seems to mean "the type that both sides must agree on". The two readings clash.
   - "it compares the component's abstract members against the api's": unclear wording. The entry does not say what the comparison refuses, for example a member that is abstract in the component but not in the api.
@@ -171,8 +171,8 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these r
   - A compiled program has run against the interpreter's library only in a scratch tree with twelve marked hacks, on the code of `832f7d0d91`. In that tree, two lines of `Shell.useCompilerLibraries()` point the compiled path at the one library. The library's fourteen components were compiled to bytecode by name, in about 200 s.
   - Three programs ran there and printed walk's output: a line print, an `Array1` build and read, and a dot product in the program's own loop.
   - The runs met sixteen walls of two kinds:
-    - walls that a prelude-compiled test can also show (rows 624, 81, 315, 990, 991, 992, 732). Of these, 624 and 315 still stand;
-    - walls that only a tree switched onto the one library shows (rows 874, 995, 866, 942, 994, 993).
+    - walls that a prelude-compiled test can also show (R-624, R-81, R-315, R-990, R-991, R-992, R-732). Of these, 624 and 315 still stand;
+    - walls that only a tree switched onto the one library shows (R-874, R-995, R-866, R-942, R-994, R-993).
   - The verifier was off, so the number of verifier refusals is unknown.
   - A program's check takes about 1 s under either library on warm caches, and 17 s against the one library on cold caches.
 - **Conditions:** Each figure was measured once. Nothing of the scratch tree landed, and no test holds its runs. On `main`, compile reads the prelude unless `FORTRESS_LIBRARY=one` is set (F-381).
@@ -182,7 +182,7 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these r
   - Rerun with the verifier on before trusting the emitted code.
 - **Evidence:** One run each; `compile-ladder/plan-31/probes/switch-rehearsal.md` sections 2, 4 and 6; `model-closure-check.md` section 4; F-58 for microGPT.
 - **Could not resolve:**
-  - "sixteen walls of two kinds": unclear wording. The entry names seven rows of the first kind and six of the second, 13 in all. I cannot tell how 16 is counted: some rows may hold several walls, or rows 874, 995 and 866 may be one wall.
+  - "sixteen walls of two kinds": unclear wording. The entry names seven rows of the first kind and six of the second, 13 in all. I cannot tell how 16 is counted: some rows may hold several walls, or R-874, R-995 and R-866 may be one wall.
   - "which run-time class carries each built-in type, a choice that reaches the code generator's naming": readable, but I cannot tell whether this is one wall or three.
 
 ## F-353
@@ -208,16 +208,16 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these r
 - **Established:**
   - On the code of `832f7d0d91`, a scratch tree merged the five number traits (`ZZ32`, `ZZ64`, `ZZ`, `NN64`, `RR64`) with their objects into value objects. The change touched 12 files (library text and 78 lines of walk's Java), with no checker, code-generator or model change.
   - In that tree, the checker count and the distance stayed 0, and microGPT's quick checks passed.
-  - Of `ant testSystem`'s 830 tests, all behaved as expected except one: `XXXGenericBesidePlainReturnParam` passed for a wrong reason, because walk's load check loses a refusal at an object type (rows 550, 998).
-  - The merge widened three gaps to the five types (rows 998, 997, 542).
-  - A `typecase` arm naming a removed object such as `Int` matched every value silently (row 959).
-  - On `main`, the five are value objects in both the one library and walk (F-379). Rows 998, 997, 542, 550 and 959 are fixed, and such an arm is now refused (F-382).
+  - Of `ant testSystem`'s 830 tests, all behaved as expected except one: `XXXGenericBesidePlainReturnParam` passed for a wrong reason, because walk's load check loses a refusal at an object type (R-550, R-998).
+  - The merge widened three gaps to the five types (R-998, R-997, R-542).
+  - A `typecase` arm naming a removed object such as `Int` matched every value silently (R-959).
+  - On `main`, the five are value objects in both the one library and walk (F-379). R-998, R-997, R-542, R-550 and R-959 are fixed, and such an arm is now refused (F-382).
 - **Conditions:** Measured once, in a scratch tree that landed nothing. No test holds it. The compiled tests and `ant testFast` were not run there.
 - **Consequence:** Mostly history. The merge is on `main` and its gaps are fixed. The entry shows that merging number traits into value objects needs no checker or code-generator work.
-- **Evidence:** One run on `832f7d0d91`; row 542 by reading; `compile-ladder/plan-31/probes/number-object-merge.md`, "Measurements" and "Obstacles, in the order met".
+- **Evidence:** One run on `832f7d0d91`; R-542 by reading; `compile-ladder/plan-31/probes/number-object-merge.md`, "Measurements" and "Obstacles, in the order met".
 - **Could not resolve:**
   - "widens three gaps ... to the five types": unclear wording. I read it as "gaps that applied to object types now also apply to the five number types, because they became objects".
-  - "row 997, passed in the scratch tree by one line of walk": unclear wording. I read it as a one-line change to walk's Java that worked around it.
+  - "R-997, passed in the scratch tree by one line of walk": unclear wording. I read it as a one-line change to walk's Java that worked around it.
   - "a removed object, such as `Int`": the skill does not say what `Int` was, or which names the merge removed.
 
 ## F-363
@@ -227,7 +227,7 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these r
   - `f(x)^T` and `f(x)^2` stay static errors on both paths, and the entry quotes both messages.
   - The parser reads a dotted primary as the front of the math items that follow it, so a subscript, a parenthesised item or a tight identifier after a dotted method call also parses.
   - A selector after a superscript (`B.data^T.v`) is a syntax error.
-  - A superscript after a subscript that is its own math item (`x[5]^2`, `B.f()[5]^2`) compiles (F-387) but fails under walk (row 1). In `B.data[5]^2`, the subscript belongs to the dotted primary.
+  - A superscript after a subscript that is its own math item (`x[5]^2`, `B.f()[5]^2`) compiles (F-387) but fails under walk (R-1). In `B.data[5]^2`, the subscript belongs to the dotted primary.
 - **Conditions:** Neither the checker nor the code generator changed. The parser builds the same node kind that the parenthesised spelling built. Walk evaluates a parenthesised operand as one expression.
 - **Consequence:** A model line may write `p.wq^T x` and `(onehot(ks, 5))^T dx`. For both paths, parenthesise a call or a separate subscript before `^`.
 - **Evidence:** `parser/Expression.rats:386-400`; `interpreter/evaluator/Evaluator.java:965-970`; tests `tests/SuperscriptAfterDottedAccess.fss`, `SuperscriptAfterParenthesisedCall.fss`, `SuperscriptAfterCallRefused.fss` with its `.test`, and three compiled `.test` files; `compiler_tests/SubscriptThenSuperscriptCompiled`; `rung-superscript-after/REPORT.md`.
@@ -242,9 +242,9 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these r
   - A top-level tuple binding compiles. Each name becomes a top-level variable of its element's type, and the right side is evaluated once, at the first read of any name.
   - The checker gives the rebuilt tuple its tuple type. Where only some names declare a type and the right side is not a tuple expression of matching size, the checker checks the right side again against each name's type.
   - The code generator keeps the value in a hidden class `<Component>$tuple$<first name>`, with one class per name. A wildcard binds nothing.
-  - Compiled top-level variables are initialised at first read, so an all-wildcard binding never runs its right side (row 1011).
-  - Under walk, the right side runs once per name plus once more (row 1026).
-  - Local tuple bindings with mixed typed and untyped names are checked the same way (row 1029, fixed). A typed tuple binding over an `if` with tuple branches compiles (row 1031, fixed).
+  - Compiled top-level variables are initialised at first read, so an all-wildcard binding never runs its right side (R-1011).
+  - Under walk, the right side runs once per name plus once more (R-1026).
+  - Local tuple bindings with mixed typed and untyped names are checked the same way (R-1029, fixed). A typed tuple binding over an `if` with tuple branches compiles (R-1031, fixed).
 - **Conditions:** The run-count difference between paths stands under walk.
 - **Consequence:**
   - Model lines of this form compile as written.
@@ -267,13 +267,13 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these r
     - each arm of a conditional or a `case`;
     - the conditional's type;
     - a function expression's or local function's result, also where the value is a typecase whose arms all have self's type.
-  - So `den(self)`, `twin(self): S = self` and `mx` in a self-typed trait verify and run (rows 991, 695, 1050, 1051), as `QQ comprises { Ratio }` and `StandardTotalOrder`'s `MIN`, `MAX` and `MINMAX` need.
+  - So `den(self)`, `twin(self): S = self` and `mx` in a self-typed trait verify and run (R-991, R-695, R-1050, R-1051), as `QQ comprises { Ratio }` and `StandardTotalOrder`'s `MIN`, `MAX` and `MINMAX` need.
   - Only `self` gets this reading: a variable declared at the trait is refused where a listed type is expected.
   - No cast is added where the value's type is below the declared type by `extends`.
 - **Conditions:**
-  - A typecase that mixes `self` with another value gets no cast (row 1070).
-  - A trait listing a type at a `where`-clause variable gets none (row 307).
-  - An outside assignment to a `var` field of a strict-subtype value fails with `NoSuchMethodError`, also for `c.r := self` (row 1053).
+  - A typecase that mixes `self` with another value gets no cast (R-1070).
+  - A trait listing a type at a `where`-clause variable gets none (R-307).
+  - An outside assignment to a `var` field of a strict-subtype value fails with `NoSuchMethodError`, also for `c.r := self` (R-1053).
   - Two casts that the verifier does not need are undecided by the curator: one at a declared trait type strictly below self's trait (a planner's default), and the `checkcast R` at a `self` arm when the conditional's type is a trait type (a worker's choice).
 - **Consequence:**
   - Rely on the casts at the listed places.
@@ -287,20 +287,20 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these r
 
 ## F-380
 
-- **Established:** On the compiled path, a numeral converts where it stands in these cases: a numeral that ends a block after a local declaration, and each numeral element of a tuple. Where the place has a declared type (a return type, a typed binding, a parameter, an `if`'s other branch), the checker converts the numeral by the type's own coercion, and the code generator folds it into a constant. A numeral outside the type's range is a static error. Where the place fixes no type, such a numeral takes a numeral's default type (row 1060, fixed).
-- **Conditions:** A `try` that ends in numerals keeps the numeral's own type and is refused (row 1074). So is a `case` or `try` whose branches are numeral tuples at an untyped tuple binding (row 1075).
+- **Established:** On the compiled path, a numeral converts where it stands in these cases: a numeral that ends a block after a local declaration, and each numeral element of a tuple. Where the place has a declared type (a return type, a typed binding, a parameter, an `if`'s other branch), the checker converts the numeral by the type's own coercion, and the code generator folds it into a constant. A numeral outside the type's range is a static error. Where the place fixes no type, such a numeral takes a numeral's default type (R-1060, fixed).
+- **Conditions:** A `try` that ends in numerals keeps the numeral's own type and is refused (R-1074). So is a `case` or `try` whose branches are numeral tuples at an untyped tuple binding (R-1075).
 - **Consequence:** A block or tuple ending in numerals is now safe at a typed place and at an untyped one, except the `try` and `case` forms above. Bind those at a declared type.
 - **Evidence:** Tests `NumeralEndsBlockAfterDeclarationCompiled`, `BlockEndsInTupleOfNumeralCompiled`, `TupleBindingIfBranchesCompiled`, `NumeralJoinBeyondRange.fss` with `XXXNumeralJoinBeyondRange.test`, `NumeralEndsUntypedBlockCompiled`; `rung-numeral-block-end/REPORT.md`, "What changed and why"; `SKEPTIC.md`, "Findings and fixes".
 - **Could not resolve:**
   - "a numeral's default type": a language concept that I lack. It is defined in `revival-changes.md`, "Numbers", which a cold reader may not open. I guess `ZZ32` for an integer numeral and `RR64` for one with a radix point.
   - "an `if`'s other branch": unclear wording. I read it as the branch whose type is fixed by the other branch, but the entry does not say "other" than what.
   - "keeps the numeral's own type there": unclear wording. "there" can be "at a place that fixes no type" or any place.
-  - The skill's `compiler.md` ("Traps of the compiled path") still gives row 1060 as a run-time `NoClassDefFoundError` and says to declare the variable's type. This entry says that row 1060 is fixed, so the skill is stale.
+  - The skill's `compiler.md` ("Traps of the compiled path") still gives R-1060 as a run-time `NoClassDefFoundError` and says to declare the variable's type. This entry says that R-1060 is fixed, so the skill is stale.
 
 ## F-381
 
 - **Established:** The compile command reads the one library when `FORTRESS_LIBRARY=one` or `-Dfortress.library=one` is set, and then keeps its caches in `default_repository/caches-one`. The selection is read once per JVM (`ProjectProperties.compiledPathUsesOneLibrary`), and `Shell.useCompilerLibraries()` follows it. The two class path scripts follow only the environment variable. Unset, every command reads the prelude as before.
-- **Conditions:** A program compiled under the selection does not run yet, because the one library has no jars (F-34; row 1062).
+- **Conditions:** A program compiled under the selection does not run yet, because the one library has no jars (F-34; R-1062).
 - **Consequence:**
   - Use the environment variable, not the property, when the class path scripts matter.
   - Do not expect a run under the selection.
@@ -310,11 +310,11 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these r
 
 ## F-382
 
-- **Established:** On both paths, a `typecase` arm whose name names no type is a static error, 'X is undefined.' This covers a bare `Id =>` and a name in an arrow type or static argument inside the arm. The disambiguator, which both paths run, resolves arm types as it resolves any other type. An arm at a type parameter in scope tests against its static argument. Only an element of a tuple of names, as in `(x, y) =>`, still binds, so an undefined name there matches any value (row 1064).
+- **Established:** On both paths, a `typecase` arm whose name names no type is a static error, 'X is undefined.' This covers a bare `Id =>` and a name in an arrow type or static argument inside the arm. The disambiguator, which both paths run, resolves arm types as it resolves any other type. An arm at a type parameter in scope tests against its static argument. Only an element of a tuple of names, as in `(x, y) =>`, still binds, so an undefined name there matches any value (R-1064).
 - **Conditions:** The tuple-of-names exception stands as the team's binding form.
 - **Consequence:** Write a catch-all binder as `x: Any =>`. Expect an undefined name inside a tuple pattern to bind, not to be refused.
 - **Evidence:** `compiler/disambiguator/TypeDisambiguator.java`; tests `tests/TypecaseUndefinedArmWalk.fss`, `TypecaseUndefinedNameInArmTypeWalk.fss` and `TypecaseTypeParamArmWalk.fss`, each with a compiled twin in `compiler_tests/`; `rung-typecase-unbound-arm/REPORT.md` section 1.
-- **Could not resolve:** Nothing in the entry. One related point: the skill's `compiler.md` ("Traps of the compiled path", row 964) says that an untyped binder in a tuple pattern stops the code generator, while F-384 says that tuple-pattern names are now bound. The entry does not say which forms still hit row 964.
+- **Could not resolve:** Nothing in the entry. One related point: the skill's `compiler.md` ("Traps of the compiled path", R-964) says that an untyped binder in a tuple pattern stops the code generator, while F-384 says that tuple-pattern names are now bound. The entry does not say which forms still hit R-964.
 
 ## F-383
 
@@ -334,14 +334,14 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these r
     - a type's inherited methods are read with the type's static parameters and `where` clause;
     - a generic function's or method's body is compiled with its own.
   - `forTypecase` binds each name of a clause's tuple pattern to its element.
-  - So these compile and run (rows 812, 822, 1066):
+  - So these compile and run (R-812, R-822, R-1066):
     - a generic trait's member under a `where`-clause `comprises`;
     - a call of such a member in a generic body;
     - a `typecase` of the one library's `app` form whose arms call no method on an intersection-typed name.
 - **Conditions:**
   - A method call on an intersection-typed name compiles by F-386's cast, but no test does it on a tuple pattern's name, which is the form of `app`'s arms 2 and 3.
-  - A clause name bound at a trait above the selector's object type fails verification at a method call on it (row 1067).
-- **Consequence:** These forms are now usable in compiled code. `app`'s arms 2 and 3 are untested, and row 1067 still stands. F-34 gives the one-library measure after this repair.
+  - A clause name bound at a trait above the selector's object type fails verification at a method call on it (R-1067).
+- **Consequence:** These forms are now usable in compiled code. `app`'s arms 2 and 3 are untested, and R-1067 still stands. F-34 gives the one-library measure after this repair.
 - **Evidence:** `compiler/codegen/CodeGen.java`; tests `ComprisesWhereMemberCompiled.test`, `TypecaseGenericArmsCompiled.test`, `TypecaseTupleNamesCompiled.test`; `rung-kind-env-generic/REPORT.md`, two sections.
 - **Could not resolve:**
   - "kind environment": a compiled-path term that the skill does not define. I read it as the code generator's map of type variables in scope, which matches the 'V is not in the kind env' crash in `compiler.md`.
@@ -351,10 +351,10 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these r
 
 - **Established:**
   - Take an instantiated template that calls a method by `invokeinterface` on a type that becomes a plain class name. `MethodInstantiater.visitMethodInsn` reads `ACC_INTERFACE` from the class file that the loader would define for that name, without loading the owner, and uses `invokevirtual` when the owner is a class.
-  - So an object that lists a self-typed trait first, whose JVM superclass is that trait's default methods at the object, runs a default body that calls a method on a value of the self-type parameter (row 1052, fixed).
+  - So an object that lists a self-typed trait first, whose JVM superclass is that trait's default methods at the object, runs a default body that calls a method on a value of the self-type parameter (R-1052, fixed).
 - **Conditions:** These two limits are known by reading only; neither is measured or tested:
   - The read keeps no cache, so every such call site of every expansion reads a class file.
-  - A class that the loader generates, such as a generic object's, has no class file. The loader loads it as before, so a generic object listing a self-typed trait first may still fail as row 1052 did.
+  - A class that the loader generates, such as a generic object's, has no class file. The loader loads it as before, so a generic object listing a self-typed trait first may still fail as R-1052 did.
 - **Consequence:** Expect a possible load-time cost, and the generic-object gap. Test a generic object that lists a self-typed trait first before relying on it.
 - **Evidence:** `runtimeSystem/MethodInstantiater.java`; test `compiler_tests/SelfTypeParameterReceiverRun`; `rung-self-arm-closure/REPORT.md` section 1, item 3; `reviews/batch-33-review.md` section 2.
 - **Could not resolve:**
@@ -371,8 +371,8 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these r
   - On the one library, this emits `__filter`.
 - **Conditions:**
   - No test calls a method on a two-instance intersection; that point rests on reading.
-  - The checker refuses a method of a type parameter's bound on such a value when a conjunct is that parameter (row 1072).
-- **Consequence:** Method calls on intersection-typed values are usable in compiled code, except row 1072's form.
+  - The checker refuses a method of a type parameter's bound on such a value when a conjunct is that parameter (R-1072).
+- **Consequence:** Method calls on intersection-typed values are usable in compiled code, except R-1072's form.
 - **Evidence:** Tests `compiler_tests/CoverageReturnMethodCall.test`, `compiler_tests/TypecaseBinderMethodCall.test`; `rung-intersection-receiver/REPORT.md` sections 1 and 5.
 - **Could not resolve:** "the most specific where several qualify, else the first in the intersection's order": unclear wording. "else" can mean "where no single most specific conjunct exists among several", or "where fewer than several qualify". Under the second reading, a single qualifying conjunct would not be chosen if it is not first.
 
@@ -382,7 +382,7 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these r
   - The compiled path compiles a primary whose math items each apply in turn to its front: `x[5]^2` is `(x[5])^2`, and `g[1][2]` is `(g[1])[2]`.
   - It also compiles a subscript used as a math item before a tightly juxtaposed item: `x[5]k` is `(x[5]) k`.
   - The checker checks the one application left after this reassociation, at the expected type, and writes each subscript as a call of the subscript operator's method.
-  - Walk still fails on these forms (row 1).
+  - Walk still fails on these forms (R-1).
 - **Conditions:** Only the compiled path has this.
 - **Consequence:** For a program that both paths run, write `(x[5])^2`.
 - **Evidence:** `scala_src/typechecker/impls/Operators.scala`; test `compiler_tests/SubscriptThenSuperscriptCompiled.test`; `rung-checker-small-gaps/REPORT.md`, "What changed and why", item 2.

@@ -1,8 +1,8 @@
 # Rung O, judge on the first skeptic's refusal: repair
 
-*The gather of climb batch 8 corrected the provisional row numbers to the final ones, each two higher: 559 to 568 are rows 561 to 570. The second skeptic's recommended rows R1 to R4 are rows 571 to 574.*
+*The gather of climb batch 8 corrected the provisional row numbers to the final ones, each two higher: 559 to 568 are R-561, R-562, R-563, R-564, R-565, R-566, R-567, R-568, R-569, R-570. The second skeptic's recommended rows R1 to R4 are R-571, R-572, R-573, R-574.*
 
-**Ruling: repair.** The skeptic is right on its two refusal grounds, and both repairs fit within the rung's files. The worker's approach is sound and stays: the rule at the top level, the per-provider check as the place where the meet is asked, the capture fix, the memo key, and the fixes for rows 557 and 477. What fails is that the per-provider check, which now carries the Meet Rule for Functional Methods by itself, misses two cases:
+**Ruling: repair.** The skeptic is right on its two refusal grounds, and both repairs fit within the rung's files. The worker's approach is sound and stays: the rule at the top level, the per-provider check as the place where the meet is asked, the capture fix, the memo key, and the fixes for R-557 and R-477. What fails is that the per-provider check, which now carries the Meet Rule for Functional Methods by itself, misses two cases:
 - in a component it reads nothing a type inherits from an api (finding 1);
 - it compares the meet as if the self parameter were always first (finding 2).
 
@@ -53,7 +53,7 @@ The `implemented` filter (`:149-154`) is applied as before. The component's own 
 - A trait compares parameter types "not including the type of the self parameter" when it decides what it inherits (`traits.tex:520-527`).
 - Read together, the self parameter of a functional method takes the receiver's role wherever it sits. `SkSelfAtOne` must therefore have the verdict of `SkSelfAtZero`. The rung's own promoted test, `FunctionalMethodMeetPerProvider`, fixes that verdict as valid.
 
-**Why this rung repairs it.** The defect is older than the rung: the base refused `SkSelfAtOne` in trait `C` too. Even so, row 556's repair is the per-provider check's rule, and without this repair:
+**Why this rung repairs it.** The defect is older than the rung: the base refused `SkSelfAtOne` in trait `C` too. Even so, R-556's repair is the per-provider check's rule, and without this repair:
 - it holds at self position 0 only;
 - the 26 per-provider `IN` sites with self second cannot be cleared by a declaration on the meet (`SKEPTIC.md`, section 2), so the worker's line for Pavol, "Each wants a library device of rung M's kind", is false for them.
 
@@ -69,15 +69,15 @@ The record asks for "one new test whose verdict the memo hides" and allows the c
 
 ## 4. The capture's functional-method branch has no assertion. The skeptic is right.
 
-The capture is repaired in both branches (`OverloadingChecker.scala:142-146`, `:162-166`, `:173-192`), but only the dotted branch has a test (`InheritedMethodStaticParamSameName`). `SkCapFmGen` is refused on the base with the captured arrow, "[\R extends Object\](Gen[\Pair[\R\]\], Pair[\R\], Pair[\R\]->R)->R". At the head it passes the checker and stops at code generation on row 565's defect (`SKEPTIC.md`, section 6).
+The capture is repaired in both branches (`OverloadingChecker.scala:142-146`, `:162-166`, `:173-192`), but only the dotted branch has a test (`InheritedMethodStaticParamSameName`). `SkCapFmGen` is refused on the base with the captured arrow, "[\R extends Object\](Gen[\Pair[\R\]\], Pair[\R\], Pair[\R\]->R)->R". At the head it passes the checker and stops at code generation on R-565's defect (`SKEPTIC.md`, section 6).
 - A `typecheck` test asserts the checker's verdict without reaching code generation. `typecheck` is one of the harness's commands (`FileTests.java:1044-1046`), used by `compiler_tests/VarianceTest.test` and `AfterTypeChecking.test`.
-- The skeptic's fallback, an XXX compile test keyed on "duplicate entry", would tie the capture's test to row 565. It is used only if `typecheck` does not run the overloading checker (step 6).
+- The skeptic's fallback, an XXX compile test keyed on "duplicate entry", would tie the capture's test to R-565. It is used only if `typecheck` does not run the overloading checker (step 6).
 
 ## 5. Where the skeptic was wrong, and what stands
 
 **Wrong: "`OverloadingChecker.scala:201` at the base should be `:200`."** At `493b4076f`, line 201 is `checkFunctionOverloading(kindAndName, f, set, globalOracle)`, and line 200 is the comment `// debugging probe`. The worker's citation is right, and the repair round does not change it.
 
-**Both right: row 546's verdict change**, a reversible stop. Under the Meet Rule for Functional Methods, `V[\X\]` is the only type that provides both declarations, and it provides its own `tag` (`overloading.tex:469-485`), so the program is valid. The new run-time failure has a home 2 test pair:
+**Both right: R-546's verdict change**, a reversible stop. Under the Meet Rule for Functional Methods, `V[\X\]` is the only type that provides both declarations, and it provides its own `tag` (`overloading.tex:469-485`), so the program is valid. The new run-time failure has a home 2 test pair:
 - `XXXComprisesMeetGenericTrait.test`, which uses `run_out_does_not_contain=PASS`. That key goes red the day the program prints `PASS`, the same signal as the prefix's `REACHED` form.
 - `ComprisesMeetGenericTraitLink.test`.
 
@@ -86,8 +86,8 @@ It stays in `stopsMet` with `liftedBy` POSITIONS, "Reversible stops do not hold 
 **Both right: the walk test in `ProjectFortress/tests/`.** It is a new, distinct file that section 4 of the record does not name, so it is not a stop. The gather is told that it moves the `testSystem` shards (the shared prefix, "A file added to `ProjectFortress/tests/` moves the testSystem shards").
 
 **Worker right, skeptic confirming.** None of these changes:
-- row 557's fix (`TypeAnalyzer.scala:438`, `:760-774`; the skeptic's `SkKindEnvSub` agrees with walk);
-- row 477's fix (`Types.java:65`, `:79`, `:86`);
+- R-557's fix (`TypeAnalyzer.scala:438`, `:760-774`; the skeptic's `SkKindEnvSub` agrees with walk);
+- R-477's fix (`Types.java:65`, `:79`, `:86`);
 - the capture's renaming;
 - the memo's key (`OverloadingChecker.scala:484-498`);
 - the counts 89 and 568 on the first pass.

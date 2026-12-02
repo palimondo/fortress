@@ -35,7 +35,7 @@ Counts: keep 5, reword 6, reorganize 1, investigate 0. Each fail below has a res
 
 - **Scope: pass.** It names the command, the library and the consequence.
 - **Present meaning: pass.**
-- **Evidence: pass.** `Shell.java:453-456` calls `useCompilerLibraries()` and `setTypeChecking(true)` for `typecheck`. Row 69 holds the same.
+- **Evidence: pass.** `Shell.java:453-456` calls `useCompilerLibraries()` and `setTypeChecking(true)` for `typecheck`. R-69 holds the same.
 - **Comprehension: pass.** "No oracle" is plain enough with "for walk programs".
 - **Ownership: pass.**
 - **Consistency: pass.** P-12 agrees ("it is no check of walk's programs"), and so does F-7. Note: `useCompilerLibraries()` also swaps in `CompilerBuiltin`, so "the compiler's library" means the whole compiler prelude (P-37's three files). This does not mislead.
@@ -44,7 +44,7 @@ Counts: keep 5, reword 6, reorganize 1, investigate 0. Each fail below has a res
 ## F-11, boxing on the compiled path
 
 - **Scope: pass.** The title's claim on array code rests on Java models, and the body's second sentence says so. `perf-probes/kernels/REPORT.md` section 4 draws the same conclusion from the same models. Its reason is that array element results escape, so the JIT cannot scalar-replace them.
-- **Present meaning: pass.** "No such kernel compiles yet" is current (row 305, NEGATIVE-VERIFIED; F-183).
+- **Present meaning: pass.** "No such kernel compiles yet" is current (R-305, NEGATIVE-VERIFIED; F-183).
 - **Evidence: pass.** Section 2's tables give 6.26×, 6.53× and 2.59× for "boxed as the runtime boxes". Note: the cited skill part, "The compiled run time", says that a number is a boxed `FRR64`, but not that the loop holds no `dadd`. `perf-probes/boxing/REPORT.md` section 4 shows that in `javap` ("No `dmul`, no `dadd`, no `dload`"). The sentence follows from the skill's statement, so this is no fail.
 - **Comprehension: pass.**
 - **Ownership: pass.**
@@ -56,9 +56,9 @@ Counts: keep 5, reword 6, reorganize 1, investigate 0. Each fail below has a res
 - **Scope: pass.** The title bounds the times to one pair timed in one session.
 - **Present meaning: pass.** The measurement is stated as a measurement.
 - **Evidence: fail.** Quoted: "Two costs remain." The cited section, `compile-ladder/rung0/REPORT.md` "The four timings", holds only the timings (0.7384 s and 13.0566 s). The remaining costs come from `perf-probes/boxing/REPORT.md` section 5 and `perf-probes/kernels/REPORT.md` section 3. The 10-13 rewrite dropped that source (history, "the representational rest ... to the boxing report's section 5 and F-11"). Section 5 lists more than boxing in what remains: "the volatile transacted cell, the four allocations, the interface hop ... and the `checkcast`s".
-- **Comprehension: fail.** Quoted: "The compiled scalar `RR64` loop `bench1t` runs in 0.74 s, against 13.06 s without the fixes of rows 302 and 303". `bench1t` is not defined: 20 M iterations of `acc := acc a + b` over `RR64`, with both float literals in the loop. The rows have no subject. Row 302 is the debug string that `BaseTask.inATransaction` builds on every call. Row 303 is the float literal that is parsed again at each use.
-- **Ownership: fail.** Quoted: "The 9.34 s of the boxing and kernels reports is the unfixed tree in another session, so compare only a pair timed in one session." The entry mixes three things. One is what the repair of rows 302 and 303 bought (its before and after). One is a note that reconciles the reports' numbers. One is the current claim: what the compiled loop still costs. The first two belong in the history and the rung's report.
-- **Consistency: fail.** F-40 counts "boxing and a transaction check per local variable" at about 31 ns per element. `perf-probes/nat/size-cost.md:89` says that each read and write of a mutable local asks `BaseTask.inATransaction`, six times per iteration. That is after the fix of row 302, which removed only the debug string. F-12 names only the generator and boxing as what remains.
+- **Comprehension: fail.** Quoted: "The compiled scalar `RR64` loop `bench1t` runs in 0.74 s, against 13.06 s without the fixes of R-302 and R-303". `bench1t` is not defined: 20 M iterations of `acc := acc a + b` over `RR64`, with both float literals in the loop. The rows have no subject. R-302 is the debug string that `BaseTask.inATransaction` builds on every call. R-303 is the float literal that is parsed again at each use.
+- **Ownership: fail.** Quoted: "The 9.34 s of the boxing and kernels reports is the unfixed tree in another session, so compare only a pair timed in one session." The entry mixes three things. One is what the repair of R-302 and R-303 bought (its before and after). One is a note that reconciles the reports' numbers. One is the current claim: what the compiled loop still costs. The first two belong in the history and the rung's report.
+- **Consistency: fail.** F-40 counts "boxing and a transaction check per local variable" at about 31 ns per element. `perf-probes/nat/size-cost.md:89` says that each read and write of a mutable local asks `BaseTask.inATransaction`, six times per iteration. That is after the fix of R-302, which removed only the debug string. F-12 names only the generator and boxing as what remains.
 - **Disposition: reorganize.** Keep the current property: the compiled scalar loop runs in about 0.74 s for 20 M iterations in one session's measurement. Name its remaining costs: the generator `countedseqloop`, boxing (F-11), and the transaction check on each mutable local (F-40). Cite the boxing report's section 5. Move the before figure and the note on the reports' other session to the history and to rung 0's report.
 
 ## F-17, an empty bytecode cache after a library order
@@ -93,13 +93,13 @@ Counts: keep 5, reword 6, reorganize 1, investigate 0. Each fail below has a res
 
 ## F-20, sizes at run time
 
-- **Scope: fail.** Quoted: "Under walk, a `nat` parameter does not unify with an array built at run time, while a literal size does (row 23)." Row 23 holds this for the `T[n]` array-type syntax only. Row 214 (POSITIVE-VERIFIED, reproducer `explorations/apl/rung-1/r02a_rankover.fss`) is stated as a sharpening of row 23: "the `T[n]` array-type syntax does not unify with a runtime-built array, but `Vector[\RR64,s\]` does". `explorations/apl/rung-1/REPORT.md:77-81` says the same. The entry drops that condition.
+- **Scope: fail.** Quoted: "Under walk, a `nat` parameter does not unify with an array built at run time, while a literal size does (R-23)." R-23 holds this for the `T[n]` array-type syntax only. R-214 (POSITIVE-VERIFIED, reproducer `explorations/apl/rung-1/r02a_rankover.fss`) is stated as a sharpening of R-23: "the `T[n]` array-type syntax does not unify with a runtime-built array, but `Vector[\RR64,s\]` does". `explorations/apl/rung-1/REPORT.md:77-81` says the same. The entry drops that condition.
 - **Present meaning: pass.**
-- **Evidence: pass.** `trait-parameters.tex:97` supports the first sentence ("instantiated at runtime with numeric values"). Rows 254 and 23 support the rest as each row states it. Row 23's probe is no longer in the tree.
+- **Evidence: pass.** `trait-parameters.tex:97` supports the first sentence ("instantiated at runtime with numeric values"). R-254 and R-23 support the rest as each row states it. R-23's probe is no longer in the tree.
 - **Comprehension: fail.** "while a literal size does" has no clear referent: an array type written with a literal size, such as `T[3]`. "Sizes ... check shapes only" makes the sizes do the checking.
 - **Ownership: pass.** One subject, sizes at run time.
-- **Consistency: fail.** Row 214, and the model program's use of `Vector[\RR64,n\]` and `Matrix` parameters on arrays built at run time (F-151's family), contradict the sentence as it is written.
-- **Disposition: reword.** Under walk, only the `T[n]` array-type syntax fails to unify with an array built at run time (row 23). `Vector` and `Matrix` take their sizes from such an array, and dispatch on them (row 214).
+- **Consistency: fail.** R-214, and the model program's use of `Vector[\RR64,n\]` and `Matrix` parameters on arrays built at run time (F-151's family), contradict the sentence as it is written.
+- **Disposition: reword.** Under walk, only the `T[n]` array-type syntax fails to unify with an array built at run time (R-23). `Vector` and `Matrix` take their sizes from such an array, and dispatch on them (R-214).
 
 ## F-21, the specification's bare `Nothing`
 
@@ -108,7 +108,7 @@ Counts: keep 5, reword 6, reorganize 1, investigate 0. Each fail below has a res
 - **Evidence: fail.** Quoted: "stops at `excludes`: an object has no `excludes` clause." The cited `compile-ladder/rung-maybe/REPORT.md` section 5 measured the declaration without `excludes` (`probes/WhereClauseNothing.fss`). The stop at `excludes` is in `reviews/spec-refused-examples.md`, E4 ("both paths stop at a syntax error there **[measured, `SpecNothing`]**"). The 10-13 rewrite dropped that source. The `T is undefined` half is supported.
 - **Comprehension: fail.** "The Working Draft" is not identified: the February 2011 Working Draft, `Specification-1.0-frozen/basic-lib/convenience.tex:40`.
 - **Ownership: pass.** One subject. Note: F-47 already says "The where-clause examples stop earlier on both paths, at `T is undefined`". F-21 is that case for E4, so the writer may merge it into F-47.
-- **Consistency: fail.** F-167 (P-97) says that the specification now refuses the bare `Nothing` by instantiation exclusion and bars a `where`-clause variable from an `extends` clause's static arguments. F-21's "the reason is name resolution" and its comparison with row 17, a defect, suggest that a fix of name resolution would let the declaration compile. F-21 points only to P-90, and P-90's "future work" conflicts with the specification. Review-queue item 224 holds that conflict for the curator, and item 41 the bar's wording. F-21 states neither.
+- **Consistency: fail.** F-167 (P-97) says that the specification now refuses the bare `Nothing` by instantiation exclusion and bars a `where`-clause variable from an `extends` clause's static arguments. F-21's "the reason is name resolution" and its comparison with R-17, a defect, suggest that a fix of name resolution would let the declaration compile. F-21 points only to P-90, and P-90's "future work" conflicts with the specification. Review-queue item 224 holds that conflict for the curator, and item 41 the bar's wording. F-21 states neither.
 - **Disposition: reword.** The title should name the Working Draft's bare `Nothing`. Give both stops: the grammar refuses `excludes` on an object, and without it name resolution leaves `T` undefined. Say that today's specification refuses the form by instantiation exclusion (F-167). Point to item 224 for P-90's open question. Cite E4 for the stop at `excludes`. The facts do not wait for the curator's answer on P-90.
 
 ## F-22, an api implemented by a component of another name
@@ -118,12 +118,12 @@ Counts: keep 5, reword 6, reorganize 1, investigate 0. Each fail below has a res
 - **Evidence: pass.** `compiler_tests/XXXExportVarRungXLinked.test` asserts `link_err_contains=Could not find an implementation for API ExportVarRungXLibApi`. `compile-ladder/rung-export-var/REPORT.md`, "The measurement that separates them", gives the probes and `Linker.whoIsImplementingMyAPI`.
 - **Comprehension: fail.** Quoted: "the failure is the repository's, not codegen's". "Repository" here means the Fortress component repository that the linker consults (`GraphRepository`, `Linker`), not this git repository. The entry does not say so.
 - **Ownership: pass.**
-- **Consistency: fail.** Row 320, which the entry cites, has the class "implementation gap (codegen)". Its notes say that `functionalRefToPackageClassAndMethod` and `NamingCzar.jvmClassForToplevelDecl` resolve a reference to the api's name. The report names two fixes: a scan of the source path in `whoIsImplementingMyAPI`, or the api-named forwarder that the team reserved in `CodeGen.java`. "Not codegen's" leaves out the second, and the row's class contradicts it.
+- **Consistency: fail.** R-320, which the entry cites, has the class "implementation gap (codegen)". Its notes say that `functionalRefToPackageClassAndMethod` and `NamingCzar.jvmClassForToplevelDecl` resolve a reference to the api's name. The report names two fixes: a scan of the source path in `whoIsImplementingMyAPI`, or the api-named forwarder that the team reserved in `CodeGen.java`. "Not codegen's" leaves out the second, and the row's class contradicts it.
 - **Disposition: reword.** Title: when a component's name differs from the api it exports, neither path finds the component. Say that the linker's repository looks only under the api's name, and that the code generator names references after the api, so either side can hold the fix (report). Name the "repository" plainly. Point out the row's class, or correct it in the ledger.
 
 ## F-23, a comment widens the span of the declaration before it
 
-- **Scope: pass.** It is bounded to declarations that end in an expression or a type. Row 359 is NEGATIVE-BOUNDED and says that "which productions consume it was not traced". The entry claims no more than that rule.
+- **Scope: pass.** It is bounded to declarations that end in an expression or a type. R-359 is NEGATIVE-BOUNDED and says that "which productions consume it was not traced". The entry claims no more than that rule.
 - **Present meaning: pass.**
 - **Evidence: pass.** `Fortress.rats:145-157` steps back over `' '` only. The report's section 6, D1, gives the probe's spans (`4:1~5:63`, and `9:1~11:2` for the declaration that ends in `end`).
 - **Comprehension: pass.** Note: the report adds that "Nothing but diagnostics and location-derived names depends on it". The entry implies this ("maps positions back first") but does not say it.
@@ -135,8 +135,8 @@ Counts: keep 5, reword 6, reorganize 1, investigate 0. Each fail below has a res
 
 - **Scope: pass.** "Under `walk`" is the condition.
 - **Present meaning: pass.**
-- **Evidence: pass.** `Int.overflow()` returns a `FortressError` that holds the library's `IntegerOverflow` object (`Int.java:258-261`). `FunctionClosure.applyInnerPossiblyGeneric` rethrows a `FortressException` and wraps any other `RuntimeException` in a `ProgramError` (`FunctionClosure.java:188-193`). `Int$Div` and `Int$Rem` still end in a bare `x / y` and `x % y` (`Int.java:123-133`), as row 336 says. `tests/IntSemanticsRungI.fss` has 26 `overflows(` assertions.
-- **Comprehension: pass.** Note: "row 347, fixed" carries no subject (the narrowing checks `Int.rc` and `NN32.rc`, now catchable). The claim does not need it.
+- **Evidence: pass.** `Int.overflow()` returns a `FortressError` that holds the library's `IntegerOverflow` object (`Int.java:258-261`). `FunctionClosure.applyInnerPossiblyGeneric` rethrows a `FortressException` and wraps any other `RuntimeException` in a `ProgramError` (`FunctionClosure.java:188-193`). `Int$Div` and `Int$Rem` still end in a bare `x / y` and `x % y` (`Int.java:123-133`), as R-336 says. `tests/IntSemanticsRungI.fss` has 26 `overflows(` assertions.
+- **Comprehension: pass.** Note: "R-347, fixed" carries no subject (the narrowing checks `Int.rc` and `NN32.rc`, now catchable). The claim does not need it.
 - **Ownership: pass.**
-- **Consistency: pass.** F-132 and rows 336 and 347 agree, and so does F-20's `ProgramError`. `Int.divisionByZero()` exists and is used only by the power natives (`Int.java:291`, `UnsignedLong.java:342`, `BigNum.java:320`). It does not change row 336.
+- **Consistency: pass.** F-132 and R-336 and R-347 agree, and so does F-20's `ProgramError`. `Int.divisionByZero()` exists and is used only by the power natives (`Int.java:291`, `UnsignedLong.java:342`, `BigNum.java:320`). It does not change R-336.
 - **Disposition: keep.**

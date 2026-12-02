@@ -4,28 +4,28 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and the ski
 
 ## 1. F-34
 
-**Established:** On the source of commit `832f7d0d91`, once a patch is applied, the code generator refuses 24 declarations and emits 745, across the fourteen library components that the distance stage checks. The compiled checker accepts all 24, and no component fails as a whole. Without the patch, the code generator stops three components (`FortressLibrary`, `FortressBuiltin`, `FlatString`) whole, at the wrappers that it makes for their helper classes (row 874). So the measure needs a patched scratch tree. The patch adds naming tables and converters for the one library's built-in types, a search of the trait table over two prelude apis (row 942), and `NN32`'s two getters typed at `NN32` (row 993). The 24, each counted at the first wall that it meets: varargs 8 (row 624); `label` 4 (row 81, fixed since); a type variable missing from the kind environment 4 (rows 822, 812); the range operators over pairs and triples 4 (row 819, fixed since); a closure class written twice 2 (row 315); an intersection type as a receiver 1 (row 540); `atomic` as an expression 1 (row 875, fixed since). Some declarations have a second wall behind the first: behind `SubString`'s `label` is the partial type assumption (row 818). On `7858d0e97b`, where rows 81 and 875 are fixed, the count was 21: varargs 10 (two of them are declarations that met `label` or `atomic` first), the kind environment 4, the range operators 4, the closure class 2, the intersection 1.
+**Established:** On the source of commit `832f7d0d91`, once a patch is applied, the code generator refuses 24 declarations and emits 745, across the fourteen library components that the distance stage checks. The compiled checker accepts all 24, and no component fails as a whole. Without the patch, the code generator stops three components (`FortressLibrary`, `FortressBuiltin`, `FlatString`) whole, at the wrappers that it makes for their helper classes (R-874). So the measure needs a patched scratch tree. The patch adds naming tables and converters for the one library's built-in types, a search of the trait table over two prelude apis (R-942), and `NN32`'s two getters typed at `NN32` (R-993). The 24, each counted at the first wall that it meets: varargs 8 (R-624); `label` 4 (R-81, fixed since); a type variable missing from the kind environment 4 (R-822, R-812); the range operators over pairs and triples 4 (R-819, fixed since); a closure class written twice 2 (R-315); an intersection type as a receiver 1 (R-540); `atomic` as an expression 1 (R-875, fixed since). Some declarations have a second wall behind the first: behind `SubString`'s `label` is the partial type assumption (R-818). On `7858d0e97b`, where R-81 and R-875 are fixed, the count was 21: varargs 10 (two of them are declarations that met `label` or `atomic` first), the kind environment 4, the range operators 4, the closure class 2, the intersection 1.
 
-**Conditions:** Two commits only: `832f7d0d91`, measured twice with the same result, and `7858d0e97b`, measured once. No count was taken on later code. Row 819 has been fixed since, and so have rows 81 and 875, so today's count is lower by an amount that nobody has measured. The measure skips dispatch methods. It cannot see a class that is emitted and then fails when it loads. The four such walls on that code (rows 990, 991, 992, 732) are fixed since. No emitted class is run, so "emitted" does not mean "runs". The counting setting is the distance stage's (F-53).
+**Conditions:** Two commits only: `832f7d0d91`, measured twice with the same result, and `7858d0e97b`, measured once. No count was taken on later code. R-819 has been fixed since, and so have R-81 and R-875, so today's count is lower by an amount that nobody has measured. The measure skips dispatch methods. It cannot see a class that is emitted and then fails when it loads. The four such walls on that code (R-990, R-991, R-992, R-732) are fixed since. No emitted class is run, so "emitted" does not mean "runs". The counting setting is the distance stage's (F-53).
 
 **Consequence:** The switch-over alone does not take the library to bytecode: the code generator still refuses declarations of these kinds, varargs most of all. No test or gate stage watches this count, because the gate's distance stage runs no code generation, so a regression would not be seen. To measure it, run `explorations/compile-ladder/plan-31/probes/planner/codegen-measure.sh <scratch-worktree> <out-dir>` in a scratch worktree.
 
 **Evidence:** That script, run twice on `832f7d0d91` and once on `7858d0e97b`. Detail: `plan-31/PROBES.md` section 3, `switch-rehearsal.md` section 3, `batch-31b-review.md` section 3.
 
 **Could not resolve:**
-- "in 8 kinds" (title): the body lists seven kinds, and they sum to the 24 (8+4+4+4+2+1+1). Rows 822 and 812 may count as two kinds, but the body gives them one count. This is unclear wording or a miscount.
+- "in 8 kinds" (title): the body lists seven kinds, and they sum to the 24 (8+4+4+4+2+1+1). R-822 and R-812 may count as two kinds, but the body gives them one count. This is unclear wording or a miscount.
 - "the checker's failures caught per declaration, and the bound `Any`": I cannot tell what "the bound `Any`" sets. It may be the bound given to an unbounded type parameter, or an option of the checker. Unclear wording; I do not have F-53.
-- "the count can be taken only on a patched tree": this is stated in the present tense, but the entry shows it only for `832f7d0d91`. It does not say whether rows 874, 942 and 993 are still open, so I cannot tell whether the patch is still needed today. Unclear wording.
+- "the count can be taken only on a patched tree": this is stated in the present tense, but the entry shows it only for `832f7d0d91`. It does not say whether R-874, R-942 and R-993 are still open, so I cannot tell whether the patch is still needed today. Unclear wording.
 - "naming tables and converters", "the trait table's search over its two prelude apis", "`NN32`'s two getters at `NN32`": I cannot tell which tables, whose two prelude apis, or which getters. The skill names `NamingCzar` but has no "naming tables". Unclear wording.
 - "after the switch-over the code generator still stands between the library and bytecode": SKILL.md says the switch-over waits for natives only. The entry does not say whether any later step waits on these 24 walls. Unclear wording.
 
 ## 2. F-229
 
-**Established:** The library factories `array1` and `array2` give a `Vector` or a `Matrix` only when the element type is exactly one of the eight number types (`ZZ32`, `ZZ64`, `NN32`, `NN64`, `ZZ`, `QQ`, `RR32`, `RR64`). At any other element type, `Number` and `AnyIntegral` included, they give a plain array. The choice is a `typecase` with one branch for each number type, over a "witness" of the result type. Each branch builds the array at its type and returns it through `cast`, as `additiveIdentity` does. `Array1` and `Array2` are invariant, so a branch matches only its own type exactly. `Number` and `AnyIntegral` cannot get a vector, because `Vector[\Number,n\]` is ill-formed under the element bound of `Vector` and `Matrix` (F-151). The specification's section "Array Expressions" says that an array of `Number` elements is a vector. That disagreement is row 729, contested. Under walk, a type parameter inferred from a `ZZ32`, `ZZ64` or `RR64` value is that type, so such a call gets a vector.
+**Established:** The library factories `array1` and `array2` give a `Vector` or a `Matrix` only when the element type is exactly one of the eight number types (`ZZ32`, `ZZ64`, `NN32`, `NN64`, `ZZ`, `QQ`, `RR32`, `RR64`). At any other element type, `Number` and `AnyIntegral` included, they give a plain array. The choice is a `typecase` with one branch for each number type, over a "witness" of the result type. Each branch builds the array at its type and returns it through `cast`, as `additiveIdentity` does. `Array1` and `Array2` are invariant, so a branch matches only its own type exactly. `Number` and `AnyIntegral` cannot get a vector, because `Vector[\Number,n\]` is ill-formed under the element bound of `Vector` and `Matrix` (F-151). The specification's section "Array Expressions" says that an array of `Number` elements is a vector. That disagreement is R-729, contested. Under walk, a type parameter inferred from a `ZZ32`, `ZZ64` or `RR64` value is that type, so such a call gets a vector.
 
-**Conditions:** Gated under walk only. On the compiled path, the distance stage measures only whether the checker accepts the code; it reports and does not turn the gate red. The conflict with the specification (row 729) is open.
+**Conditions:** Gated under walk only. On the compiled path, the distance stage measures only whether the checker accepts the code; it reports and does not turn the gate red. The conflict with the specification (R-729) is open.
 
-**Consequence:** Do not expect a vector at an abstract element type or at a program's own number type. A program that needs vector operations must use one of the eight types. Changing what `Number` arrays give waits for the curator, because row 729 is contested. The witness is of the result type and not the element type for a reason: a witness of the element type failed when walk's `ZZ32` values were of the native object `Int` (row 722). `Int` is gone (F-379), but the entry does not say whether a witness of the element type would work now.
+**Consequence:** Do not expect a vector at an abstract element type or at a program's own number type. A program that needs vector operations must use one of the eight types. Changing what `Number` arrays give waits for the curator, because R-729 is contested. The witness is of the result type and not the element type for a reason: a witness of the element type failed when walk's `ZZ32` values were of the native object `Int` (R-722). `Int` is gone (F-379), but the entry does not say whether a witness of the element type would work now.
 
 **Evidence:** `tests/ArrayFactoryNumberTypes`, `ArrayFactoryAbstractNumber`, `ArrayInferredElementVectorWalk`. Detail: `rung-library-factories/REPORT.md` sections 1, 3 and 4.
 
@@ -33,7 +33,7 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and the ski
 - "a witness of their result type": the skill does not define "witness". From "`() -> Int` matched the `ZZ32` branch", I take a witness to be a function value typed at the type under test. This is a library concept that I lack.
 - "in `additiveIdentity`'s shape": a library idiom that I cannot see from here. Unclear wording.
 - "a type parameter inferred from a `ZZ32`, `ZZ64` or `RR64` value is that type": the entry does not say why only these three of the eight. Either walk infers otherwise for the other five, or the test covers only these three. Two readings.
-- "(row 722, the same cast in `openRange`)": this can mean that `openRange` failed the same way, or that it uses the same cast today. Unclear wording.
+- "(R-722, the same cast in `openRange`)": this can mean that `openRange` failed the same way, or that it uses the same cast today. Unclear wording.
 - "The distance stage measures the compiled checker's acceptance": I take it to mean acceptance of the factories' declarations, but the entry does not name the object. Unclear wording.
 
 ## 3. F-299
@@ -46,7 +46,7 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and the ski
 
 For 15 names, walk loads no helper and runs its own operation instead: 8 through the table `OWN_OPERATIONS` (`stringOps.typeName`, `equality.sEquiv`, and `runtime`'s six), and `arrayOps`' 7 by one rule. The library's own `FlatString` carries `self` in a Java `String`. A program's own type named `FlatString` or `JavaString` carries none. The entry breaks the 373 down by type. The breakdown sums to 373 only if `fromRawBits` is counted apart from `RR64`'s 61.
 
-**Conditions:** Walk only; F-298 gives the compiled half. The 15 names that use walk's own operations are counted among the 373 that "name a helper", but walk does not call a helper for them. The loader's departures from the rules are rows 864, 551 and 846 (`interpreter.md`, "Natives").
+**Conditions:** Walk only; F-298 gives the compiled half. The 15 names that use walk's own operations are counted among the 373 that "name a helper", but walk does not call a helper for them. The loader's departures from the rules are R-864, R-551 and R-846 (`interpreter.md`, "Natives").
 
 **Consequence:** It builds P-58 ("Every native binding is a ..."). A new native is a helper, which both paths run. A binding that names a missing or ill-fitting helper stops every program at load. Only the 28 glue bindings of `Reflect` remain. After a change of bindings, run the listed walk tests and the refusal tests.
 
@@ -86,7 +86,7 @@ Private converters keep the old glue's behaviour: `shiftCount32`, `shiftCount64`
 
 The rest is the history of how the bindings moved. At `a1f8c4b8b`, before any binding moved, there were 449 bindings:
 - 154 whose operation the compiler's prelude already binds to a helper at the same owner and signature; only the string had to change (P-58).
-- 59 whose helper exists, but which no binding names under that name and signature. 23 of them are under a name that the prelude gives to another helper, such as the 12 wrapping operators (row 348).
+- 59 whose helper exists, but which no binding names under that name and signature. 23 of them are under a name that the prelude gives to another helper, such as the 12 wrapping operators (R-348).
 - 158 that needed a new helper.
 - 78 that needed more: 36 methods of native I/O objects, and 42 with no compiled analogue.
 
@@ -112,33 +112,33 @@ The rest is the history of how the bindings moved. At `a1f8c4b8b`, before any bi
 **Established:** This is a one-off experiment on `832f7d0d91`'s code, in a scratch tree that landed nothing. It merged the five number traits (`ZZ32`, `ZZ64`, `ZZ`, `NN64`, `RR64`) with their objects, making each a value object. The merge touched 12 files: the library's text and 78 lines of walk's Java. It touched no checker or code-generator file and no model line. Results:
 - The checker count and the distance stayed 0.
 - MicroGPT's quick checks passed.
-- Of the 830 tests of `ant testSystem`, 829 passed. `XXXGenericBesidePlainReturnParam` passed where a failure was expected, so it was red, and for a wrong reason: walk's load check lost a refusal (row 998).
+- Of the 830 tests of `ant testSystem`, 829 passed. `XXXGenericBesidePlainReturnParam` passed where a failure was expected, so it was red, and for a wrong reason: walk's load check lost a refusal (R-998).
 
 The merge widened three gaps to all five types:
-- row 998;
-- row 997, a type parameter bounded by a value type through a trait's generic method (one line of walk fixed it in the scratch tree);
-- row 542, the checker's refusal of a valid generic-beside-plain pair over an object domain. This one was established by reading the code, not by a run.
+- R-998;
+- R-997, a type parameter bounded by a value type through a trait's generic method (one line of walk fixed it in the scratch tree);
+- R-542, the checker's refusal of a valid generic-beside-plain pair over an object domain. This one was established by reading the code, not by a run.
 
-It also found that a `typecase` arm that names a removed object, such as `Int`, matches every value without a message (row 959). On `main` the merge has since landed (F-379), and rows 998, 997, 542 and 550 are fixed.
+It also found that a `typecase` arm that names a removed object, such as `Int`, matches every value without a message (R-959). On `main` the merge has since landed (F-379), and R-998, R-997, R-542 and R-550 are fixed.
 
 **Conditions:** Measured once, on `832f7d0d91` only. The compiled tests and `ant testFast` were not run. No test holds the result.
 
-**Consequence:** This is the history of a merge that has landed since; F-379 gives the present state. A worker can take from it that the merge needs no checker, code-generator or model change. Row 959 is not said to be fixed here, and F-379 says that it still holds.
+**Consequence:** This is the history of a merge that has landed since; F-379 gives the present state. A worker can take from it that the merge needs no checker, code-generator or model change. R-959 is not said to be fixed here, and F-379 says that it still holds.
 
 **Evidence:** `plan-31/probes/number-object-merge.md`, "Measurements" and "Obstacles, in the order met".
 
 **Could not resolve:**
-- "widens three gaps ... to the five types": I read it as "a gap that showed at some of the types now shows at all five". From "the other two gaps", I take the three to be rows 998, 997 and 542. Rows 550 and 959 are also named, so the count of three is not certain. Unclear wording.
+- "widens three gaps ... to the five types": I read it as "a gap that showed at some of the types now shows at all five". From "the other two gaps", I take the three to be R-998, R-997 and R-542. R-550 and R-959 are also named, so the count of three is not certain. Unclear wording.
 - What this entry is for today, now that F-379 holds the present state: it gives no consequence in the present tense. An unclear purpose, not a missing language concept.
 
 ## 7. F-375
 
-**Established:** Walk's load check now judges a generic declaration beside a plain one by the Return Type Rule on their declared domains (`OverloadedFunction.returnRuleAtObjectArguments`). This applies where the plain declaration's domain lies inside the generic one's declared domain and the two parameter lists differ only at object types. Before, the team's shortcut took two different object types to exclude each other. Now such a pair loads if the plain declaration's result lies below the generic one's by one of three readings, which the report gives. If none of the three holds, the pair is refused in the rule's name (row 998, fixed). These are left out:
-- A plain declaration that writes no return type is not judged (row 1044).
-- No `comprises` clause is read. Row 550's pair at `ZZ64` is fixed only because `ZZ64` is now an object.
-- Two plain lists keep the team's shortcut (row 697).
+**Established:** Walk's load check now judges a generic declaration beside a plain one by the Return Type Rule on their declared domains (`OverloadedFunction.returnRuleAtObjectArguments`). This applies where the plain declaration's domain lies inside the generic one's declared domain and the two parameter lists differ only at object types. Before, the team's shortcut took two different object types to exclude each other. Now such a pair loads if the plain declaration's result lies below the generic one's by one of three readings, which the report gives. If none of the three holds, the pair is refused in the rule's name (R-998, fixed). These are left out:
+- A plain declaration that writes no return type is not judged (R-1044).
+- No `comprises` clause is read. R-550's pair at `ZZ64` is fixed only because `ZZ64` is now an object.
+- Two plain lists keep the team's shortcut (R-697).
 
-Separately, `FTraitOrObject.enforceValueness` refuses a declared type that is not a value type when it lies below a value type, and it passes the symbolic type of a type parameter (row 997, fixed). With the five number types merged (P-178, F-379), every generic-beside-plain pair over them is read on its declared domains. Walk's suite loads every pair that it loaded before. No expected-failure test moves between a refusal at load and a failure at run time.
+Separately, `FTraitOrObject.enforceValueness` refuses a declared type that is not a value type when it lies below a value type, and it passes the symbolic type of a type parameter (R-997, fixed). With the five number types merged (P-178, F-379), every generic-beside-plain pair over them is read on its declared domains. Walk's suite loads every pair that it loaded before. No expected-failure test moves between a refusal at load and a failure at run time.
 
 **Conditions:** Walk only, at load. None of these choices is the curator's decision. The coordinator chose to read no `comprises` clause and to leave a declaration without a return type unjudged. A worker chose the three readings and the check of value types.
 
@@ -150,7 +150,7 @@ Separately, `FTraitOrObject.enforceValueness` refuses a declared type that is no
 - "an own generic's declared domain": I cannot tell what "own" means here: a generic declaration of the same name, or one with static parameters of its own. Unclear wording.
 - "by one of three readings that the report gives": the entry does not state the readings, so a worker cannot predict which pairs load without opening the report. Missing content.
 - "The coordinator chose": the skill defines no coordinator role; it names only the curator and workers. I take it to mean the coordinating session. Unclear wording.
-- Conflict with the skill: `interpreter.md`, "What walk checks", still lists row 550 as an open departure, with `pickFirst` over `ZZ64` refused because `ZZ64` comprises the object `Long`. This entry says that row 550 is fixed. I took the entry as the newer of the two.
+- Conflict with the skill: `interpreter.md`, "What walk checks", still lists R-550 as an open departure, with `pickFirst` over `ZZ64` refused because `ZZ64` comprises the object `Long`. This entry says that R-550 is fixed. I took the entry as the newer of the two.
 
 ## 8. F-378
 
@@ -164,7 +164,7 @@ Two bridges join the two shapes:
 
 A dotted call passes the tuple boxed where the receiver's type holds only such declarations. So the shape of the one library's arrays of rank 2 and 3 compiles and runs against the prelude. That shape is a generic trait's methods over its index parameter, given bodies at a pair or a triple. The one library's own arrays run compiled only after the switch-over.
 
-**Conditions:** Compiled path. Three shapes still fail: an object's method overloaded at a pair (row 1054), an object with one pair as its value parameter (row 1055), and a generic operator applied to a pair (row 1056).
+**Conditions:** Compiled path. Three shapes still fail: an object's method overloaded at a pair (R-1054), an object with one pair as its value parameter (R-1055), and a generic operator applied to a pair (R-1056).
 
 **Consequence:** A compiled program can rely on index methods at pairs and triples in this shape. Avoid the three failing shapes, or record them as `XXX` tests.
 
@@ -180,11 +180,11 @@ A dotted call passes the tuple boxed where the receiver's type holds only such d
 **Established:** In the one library and in walk, `ZZ32`, `ZZ64`, `ZZ`, `NN64` and `RR64` are each one `value object` (`Library/FortressLibrary.fss:384`, `:846`, `:951`, `:1063`, `:1170`). Walk builds their native values from a glue class that it finds by a table of the five names (`BuildEnvironments.java:459-470`). The library no longer declares the old objects `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong`, and walk's Java does not use them. What follows from this:
 - `asif` at one of the five is the identity.
 - A program's `object Mine extends ZZ32` is refused at load: 'Attempt to extend object type ZZ32'.
-- A `typecase` arm that names one of the old objects matches every value (row 959).
+- A `typecase` arm that names one of the old objects matches every value (R-959).
 
-Walk's load check reads a pair over the five as a pair over object types. So a valid generic-beside-plain pair at `ZZ64` loads (row 550, fixed). Two kinds of invalid pair load too: a plain declaration with no written return type beside a generic one (row 1044), and two plain lists that break "the Subtype Rule" (row 697). Seven of the eight number types are objects; `QQ` is a trait. The compiler's prelude keeps its open traits (row 1003).
+Walk's load check reads a pair over the five as a pair over object types. So a valid generic-beside-plain pair at `ZZ64` loads (R-550, fixed). Two kinds of invalid pair load too: a plain declaration with no written return type beside a generic one (R-1044), and two plain lists that break "the Subtype Rule" (R-697). Seven of the eight number types are objects; `QQ` is a trait. The compiler's prelude keeps its open traits (R-1003).
 
-**Conditions:** The one library and walk. The compiler's prelude keeps its traits until the switch-over. Rows 959, 1044, 697 and 1003 are open.
+**Conditions:** The one library and walk. The compiler's prelude keeps its traits until the switch-over. R-959, R-1044, R-697 and R-1003 are open.
 
 **Consequence:** Do not write `Int`, `Long`, `Float`, `BigNum` or `UnsignedLong` in a program or in the library: a `typecase` arm at those names silently matches everything. A program cannot extend the five. This entry builds the one-library half of P-178.
 
@@ -204,9 +204,9 @@ Walk's load check reads a pair over the five as a pair over object types. So a v
 
 ## 10. F-380
 
-**Established:** On the compiled path, the checker now converts two kinds of numeral where a declared type fixes the target: a numeral that ends a block after a local declaration, and each numeral element of a tuple. The places that fix a type are a return type, a typed binding, a parameter, and the other branch of an `if`. The checker converts the numeral by the target type's own coercion, so the code generator folds it into a constant. A numeral outside the type's range is refused statically. Where no type is fixed, a block that ends in a numeral after a local declaration keeps the numeral's own type, and a later conversion of "the variable" dies at run time (row 1060).
+**Established:** On the compiled path, the checker now converts two kinds of numeral where a declared type fixes the target: a numeral that ends a block after a local declaration, and each numeral element of a tuple. The places that fix a type are a return type, a typed binding, a parameter, and the other branch of an `if`. The checker converts the numeral by the target type's own coercion, so the code generator folds it into a constant. A numeral outside the type's range is refused statically. Where no type is fixed, a block that ends in a numeral after a local declaration keeps the numeral's own type, and a later conversion of "the variable" dies at run time (R-1060).
 
-**Conditions:** Compiled path only. Row 1060 is open.
+**Conditions:** Compiled path only. R-1060 is open.
 
 **Consequence:** A compiled program can now end a typed body in a numeral after a local declaration, or in a tuple with numeral elements. Where no type is fixed, bind the numeral to a typed variable first.
 
@@ -214,7 +214,7 @@ Walk's load check reads a pair over the five as a pair over object types. So a v
 
 **Could not resolve:**
 - "a later conversion of the variable dies": the entry names no variable before this. I take it to be a variable bound to the block's value. Unclear wording.
-- Conflict with the skill: `compiler.md`, "Traps of the compiled path", says that a body block with a declared return type dies with `NoClassDefFoundError: fortress/CompilerBuiltin$v` when it ends in a numeral after a local declaration or in a tuple with a numeral element (rows 1014, 1030). It tells a worker to bind the numeral first. This entry says that these cases now convert. I took the entry as newer, but neither source says that rows 1014 and 1030 are closed.
+- Conflict with the skill: `compiler.md`, "Traps of the compiled path", says that a body block with a declared return type dies with `NoClassDefFoundError: fortress/CompilerBuiltin$v` when it ends in a numeral after a local declaration or in a tuple with a numeral element (R-1014, R-1030). It tells a worker to bind the numeral first. This entry says that these cases now convert. I took the entry as newer, but neither source says that R-1014 and R-1030 are closed.
 
 ## 11. F-257
 
@@ -228,11 +228,11 @@ The check reads a pair on its declared domains in three cases:
 - That check finds a plain declaration inside an own generic's declared domain, excluding it only at object types (F-375).
 - The check orders the pair only for the No Duplicates Rule (F-274).
 
-The Return Type and Meet messages contain the words "not found", because walk's reading is narrower than the rules: rows 539, 779 and 1058 are valid pairs that walk refuses. Every other pair keeps the parameter check's message, such as "with generic type, at least one pair of parameters must have excluding types". These are the pairs with a varargs parameter, parameter lists of different lengths, or an error while their instances are read. They are also the pairs of no kind above, such as two functional methods of generic traits, and the pair of instances that an explicit instantiation such as `f[\A, B\]` makes (`XXXGenericOverload2`). The message does not decide which pairs load.
+The Return Type and Meet messages contain the words "not found", because walk's reading is narrower than the rules: R-539, R-779 and R-1058 are valid pairs that walk refuses. Every other pair keeps the parameter check's message, such as "with generic type, at least one pair of parameters must have excluding types". These are the pairs with a varargs parameter, parameter lists of different lengths, or an error while their instances are read. They are also the pairs of no kind above, such as two functional methods of generic traits, and the pair of instances that an explicit instantiation such as `f[\A, B\]` makes (`XXXGenericOverload2`). The message does not decide which pairs load.
 
 **Conditions:** Walk, at load. This entry concerns the message only, not the verdict.
 
-**Consequence:** A test can match these messages with `load_exception_contains`. A refusal whose message contains "not found" may be a false refusal (rows 539, 779, 1058).
+**Consequence:** A test can match these messages with `load_exception_contains`. A refusal whose message contains "not found" may be a false refusal (R-539, R-779, R-1058).
 
 **Evidence:** `tests/GenericReturnRuleInvariantWalk`, `GenericReturnRuleOuterParamWalk`, `GenericBesidePlainReturnRuleWalk`, `GenericOverloadInstancesApartWalk`, `GenericBoundsNoMeetWalk`, `GenericBesidePlainNoMeetWalk`, `NoDuplicatesRuleWalk`, `NoDuplicatesRuleSizeWalk`. Detail: `rung-walk-trait-method-bounds/REPORT.md` sections 1 and 3.
 
@@ -273,9 +273,9 @@ This holds in "the twelve components the distance checks". It follows P-78. The 
 - `<|[\E\] self[i] | i <- r |>` in `List`'s range subscript (`Library/List.fss:151`);
 - the arguments that were already written: `SUM[\T\]` at `:2804`, `:3190`, `:3195`, `SUM[\ZZ32\]` at `:4849`, `:4866`, and the team's `transpose` (`List.fss:504`).
 
-Some clause forms stay unwritten: those of big operators with a plain bound (`BIG ||`, `BIG AND`, `BIG OR`), which the checker takes at their bound, and those of `BIG LEXICO`, which has no static parameter. `__bigOperator2`'s "fused arm" (`:1670`) casts its result to `O0` with the library's cast device, because the `typecase` cannot show that arm's type (F-264). `__builtinFactory1`'s `N[\0\]` arm (`:2824`) does the same. So the distance reports no error at an unwritten argument or at the fused arm. The checker now infers such an argument itself (F-364), but the library's sites stay written. Under walk, the written comprehension makes `List`'s strided subscript return a `List[\E\]`. `PureList`'s strided subscript (`Library/PureList.fss:73`) returns a list of objects at their elements' run-time types, and a list of `ZZ32` or `String` at its element type (row 824).
+Some clause forms stay unwritten: those of big operators with a plain bound (`BIG ||`, `BIG AND`, `BIG OR`), which the checker takes at their bound, and those of `BIG LEXICO`, which has no static parameter. `__bigOperator2`'s "fused arm" (`:1670`) casts its result to `O0` with the library's cast device, because the `typecase` cannot show that arm's type (F-264). `__builtinFactory1`'s `N[\0\]` arm (`:2824`) does the same. So the distance reports no error at an unwritten argument or at the fused arm. The checker now infers such an argument itself (F-364), but the library's sites stay written. Under walk, the written comprehension makes `List`'s strided subscript return a `List[\E\]`. `PureList`'s strided subscript (`Library/PureList.fss:73`) returns a list of objects at their elements' run-time types, and a list of `ZZ32` or `String` at its element type (R-824).
 
-**Conditions:** The library's components that the distance checks. Under walk, row 824 is open for `PureList`.
+**Conditions:** The library's components that the distance checks. Under walk, R-824 is open for `PureList`.
 
 **Consequence:** In library code, write the static argument of a big operator whose bound names its parameter, and of a list comprehension (P-78; `library.md` says the same for `SUM`). Do not remove the written ones, even though the checker can now infer them. Use the cast device for a `typecase` arm whose type cannot be shown, as the fused arm does.
 
@@ -294,35 +294,35 @@ Some clause forms stay unwritten: those of big operators with a plain bound (`BI
 1. The Return Type Rule, over every instance of the pair, with one exception. Where the less specific declaration has a type parameter as a whole parameter type, and the more specific one has an object type in that place, the rule leaves out the instances of the less specific declaration whose domain cannot meet the other's.
 2. A positional rule. When two generic declarations, one more specific than the other, declare the same number of static parameters of their own, those parameters must agree in kind, position by position. The more specific return type must be a subtype of the other's, once the other's static parameters are read as its own by position.
 
-So `ident[\T\](x: T): T` beside `ident(x: Circle): Circle`, where `Circle` is an object, is accepted and runs (row 542, fixed; F-376). At a tuple of object types the rule still compares the instances that cannot meet, so it wrongly refuses `ident(x: (Circle, Circle)): (Circle, Circle)` (row 1048). In the interpreter's library, with the number types merged with their objects (P-178, F-379), neither rule refuses a pair: the distance holds no return-type or overloading error (F-53). This builds P-45.
+So `ident[\T\](x: T): T` beside `ident(x: Circle): Circle`, where `Circle` is an object, is accepted and runs (R-542, fixed; F-376). At a tuple of object types the rule still compares the instances that cannot meet, so it wrongly refuses `ident(x: (Circle, Circle)): (Circle, Circle)` (R-1048). In the interpreter's library, with the number types merged with their objects (P-178, F-379), neither rule refuses a pair: the distance holds no return-type or overloading error (F-53). This builds P-45.
 
 **Conditions:** The compiled checker. Three choices are not the curator's decisions: the scope of equal counts and the comparison of kinds (the rung's choices), and the width of the exception (a worker's). The type group's 2011 paper sets aside every instance whose domain is `Bottom`.
 
-**Consequence:** A program can declare a generic beside a plain declaration at an object type. Avoid a domain that is a tuple of object types (row 1048). The three choices above are open to new evidence, which is a reason to explore.
+**Consequence:** A program can declare a generic beside a plain declaration at an object type. Avoid a domain that is a tuple of object types (R-1048). The three choices above are open to new evidence, which is a reason to explore.
 
-**Evidence:** `compiler_tests/OverloadGeneric*`, `OverloadBoundNamesForced`, `OverloadReturnObjectDomain`; the `XXX` tests that pin the right refusals and row 1048's wrong one. Detail: `rung-return-type-rule/decision-record.md` sections 1 and 2, `rung-return-rule-object/REPORT.md`.
+**Evidence:** `compiler_tests/OverloadGeneric*`, `OverloadBoundNamesForced`, `OverloadReturnObjectDomain`; the `XXX` tests that pin the right refusals and R-1048's wrong one. Detail: `rung-return-type-rule/decision-record.md` sections 1 and 2, `rung-return-rule-object/REPORT.md`.
 
 **Could not resolve:**
 - "the rung's choices": the skill does not define "rung". The compile ladder in `gate.md` records phases, not rungs. I read a rung as the unit of work that made the change, so its choices are not the curator's. Unclear wording.
 - The title says "save those whose domain cannot meet an object type", but the body gives a narrower condition: only where the less specific declaration has a type parameter as a whole parameter type. The title alone would mislead a reader. Unclear wording.
-- "The type group's 2011 paper (`Papers/Types/`) sets aside every instance whose domain is `Bottom`": the entry does not say whether this agrees with the narrower exception that is built. The paper's rule looks broader, and it would set aside row 1048's tuple case. The entry does not say whether this is a conflict for the curator. Unclear wording.
+- "The type group's 2011 paper (`Papers/Types/`) sets aside every instance whose domain is `Bottom`": the entry does not say whether this agrees with the narrower exception that is built. The paper's rule looks broader, and it would set aside R-1048's tuple case. The entry does not say whether this is a conflict for the curator. Unclear wording.
 - "`XXX…` which pin the two rules' right refusals": `tests-writing.md` defines an `XXX` test as one that asserts the specification's answer and fails today. Here the `XXX` prefix marks a refusal that is correct. I read the prefix as "the compile must fail". The skill does not explain this convention.
 
 ## 15. F-139
 
-**Established:** `RR32` is a sibling of `RR64` under `Number`, and `RR64` converts from `RR32` by coercion. Nothing converts into `RR32`. Under walk, an operation on two `RR32`s gives an `RR32`. An `RR32` with an `RR64`, a float numeral or a `ZZ32` gives an `RR64`. A typed binding converts an `RR32`, but a declared return type does not (row 387). On the compiled path, `=` at the prelude's `RR32` overflows the stack (row 528), and an operation on two `RR32`s gives an `RR64` (row 529).
+**Established:** `RR32` is a sibling of `RR64` under `Number`, and `RR64` converts from `RR32` by coercion. Nothing converts into `RR32`. Under walk, an operation on two `RR32`s gives an `RR32`. An `RR32` with an `RR64`, a float numeral or a `ZZ32` gives an `RR64`. A typed binding converts an `RR32`, but a declared return type does not (R-387). On the compiled path, `=` at the prelude's `RR32` overflows the stack (R-528), and an operation on two `RR32`s gives an `RR64` (R-529).
 
-**Conditions:** Walk's results are with the one library. The compiled results are with the compiler's prelude, which stays until the switch-over. Rows 387, 528 and 529 are open.
+**Conditions:** Walk's results are with the one library. The compiled results are with the compiler's prelude, which stays until the switch-over. R-387, R-528 and R-529 are open.
 
 **Consequence:** Do not compare `RR32` values with `=` on the compiled path. Under walk, convert an `RR32` explicitly at a return. Expect an `RR64` when `RR32` is mixed with another type.
 
-**Evidence:** `tests/RR32SiblingRungV.fss` (walk). Detail: `rung-rr32-sibling/REPORT.md` sections 1 and 11. No test is named for the compiled rows 528 and 529.
+**Evidence:** `tests/RR32SiblingRungV.fss` (walk). Detail: `rung-rr32-sibling/REPORT.md` sections 1 and 11. No test is named for the compiled R-528 and R-529.
 
 **Could not resolve:**
 - "Nothing converts into `RR32`": a numeral does convert into `RR32` (`compiler.md`: "`RR32` only a numeral"). So "nothing" must mean "no other number type". Unclear wording.
 - "answer": I read "two `RR32`s answer an `RR32`" as "an arithmetic operation on two `RR32`s gives an `RR32`". The entry does not say which operators. Unclear wording.
 - "A typed binding converts an `RR32`": the entry does not give the target type. I take it to be a binding typed `RR64`. Unclear wording.
-- The entry does not say whether rows 528 and 529, which are at the prelude's `RR32`, end with the switch-over.
+- The entry does not say whether R-528 and R-529, which are at the prelude's `RR32`, end with the switch-over.
 
 ## 16. F-140
 
@@ -330,13 +330,13 @@ So `ident[\T\](x: T): T` beside `ident(x: Circle): Circle`, where `Circle` is an
 - by the compiled checker, when the size is a literal or folded from literals. The ranges are 0 to 4294967295 for `nat`, and `ZZ32`'s range for `int`;
 - by walk, at run time, when it binds the size to a static parameter.
 
-Walk reads and computes sizes exactly, with no wrap. A size used as a value is a `ZZ32` up to 2^31-1 and a `ZZ64` above. The checker types such a value `ZZ32` (P-173, F-342). The compiled class loader checks no size that it computes at instantiation: `next[\nat k\]()`, which builds a `Box[\k + 1\]`, gives 4294967296 at `k = 4294967295` (row 675; F-222). This builds P-40.
+Walk reads and computes sizes exactly, with no wrap. A size used as a value is a `ZZ32` up to 2^31-1 and a `ZZ64` above. The checker types such a value `ZZ32` (P-173, F-342). The compiled class loader checks no size that it computes at instantiation: `next[\nat k\]()`, which builds a `Box[\k + 1\]`, gives 4294967296 at `k = 4294967295` (R-675; F-222). This builds P-40.
 
 **Conditions:** The checker refuses only sizes that are literals or folded from literals. Two gaps are open:
-- Under walk, an array of a static size from 2^31 to 2^32-1 stops at its store's factory with an error that no `catch` sees (row 527).
-- Row 962, contested: a `nat` or `int` size of 2^31 or more, read as a value, raises a `java.lang.Error` on the compiled path that no `catch` sees. Under walk it is a `ZZ64`, although P-173 makes it a `ZZ32`. No decision says where such a size is refused. Under walk, a return declared `ZZ32` passes such a size on as a `ZZ64`.
+- Under walk, an array of a static size from 2^31 to 2^32-1 stops at its store's factory with an error that no `catch` sees (R-527).
+- R-962, contested: a `nat` or `int` size of 2^31 or more, read as a value, raises a `java.lang.Error` on the compiled path that no `catch` sees. Under walk it is a `ZZ64`, although P-173 makes it a `ZZ32`. No decision says where such a size is refused. Under walk, a return declared `ZZ32` passes such a size on as a `ZZ64`.
 
-**Consequence:** Assert no value for a size of 2^31 or more (`compiler.md` and `interpreter.md` say the same). Do not rely on the class loader to check a size that it computes. Row 962 is contested, so it waits for the curator.
+**Consequence:** Assert no value for a size of 2^31 or more (`compiler.md` and `interpreter.md` say the same). Do not rely on the class loader to check a size that it computes. R-962 is contested, so it waits for the curator.
 
 **Evidence:** `tests/NatBigSizeWalk` for walk's reading. The refusals are gated by `compiler_tests/XXXNatRangeChecker`, `XXXNatArithRangeChecker` and `NatRtBigSize`, and by `tests/XXXNatBeyondNN32Walk`, `XXXIntBeyondZZ32Walk`, `XXXIntBelowZZ32Walk`, `XXXNatArithProductWalk` and `XXXNatArithSumWalk`. Each `XXX` test passes because its program is refused. Detail: `rung-size-range/REPORT.md` sections 6 and 12.
 
@@ -351,7 +351,7 @@ Walk reads and computes sizes exactly, with no wrap. A size used as a value is a
 
 **Applies:** The library's declarations of these operations on the float types, on both paths, once the switch-over has happened.
 
-**Requires:** The change is one library rung, held by row 330, after the switch-over. The rung first counts the interpreter tests whose output changes. Then it makes the brackets, `round` and `truncate` return `ZZ` in each of the library's declarations of them. I infer that a worker must not change these return types before the switch-over, but the position does not say so directly.
+**Requires:** The change is one library rung, held by R-330, after the switch-over. The rung first counts the interpreter tests whose output changes. Then it makes the brackets, `round` and `truncate` return `ZZ` in each of the library's declarations of them. I infer that a worker must not change these return types before the switch-over, but the position does not say so directly.
 
 **Unfinished:** All of it. Today `truncate` is `ZZ64` on both paths, the brackets are `ZZ64` under walk and `RR64` on the compiled path, and `round` is `ZZ64`.
 
@@ -376,7 +376,7 @@ Walk reads and computes sizes exactly, with no wrap. A size used as a value is a
 - "is revised": this can mean already revised or to be revised. Two readings.
 - "`SEQV` converting each into its bits and comparing those": I cannot tell how an unbounded integer or a rational converts "into its bits", or whether this describes today's `SEQV` or the intended one. Unclear wording.
 - "the curator's rule": the position does not say which rule. P-165 states a different rule. Unclear wording.
-- On the compiled path: `compiler.md` says that the compiled `SEQV` reads the mark that `value` adds, but the compiler's prelude keeps its number traits until the switch-over (F-379, row 1003). I cannot tell whether this position holds on the compiled path before then.
+- On the compiled path: `compiler.md` says that the compiled `SEQV` reads the mark that `value` adds, but the compiler's prelude keeps its number traits until the switch-over (F-379, R-1003). I cannot tell whether this position holds on the compiled path before then.
 
 ## 19. P-162
 
@@ -473,10 +473,10 @@ The compiled path's text changes at about 2K code points, and walk's at every co
 | F-327 | Mostly clear. "Bare binding" and "walk guard" are undefined; the saturation and the sign-and-parity rules are not stated. |
 | F-32 | Blocked in part. It does not say whether `Reflect`'s 28 glue bindings hold up the switch-over; 449 does not reconcile with 401; no test or command is given. |
 | F-361 | Clear as history. Which three gaps are meant is unsure; it states no present-day consequence. |
-| F-375 | Blocked in part. The "three readings" are not stated; "own generic" and "coordinator" are unclear; it conflicts with the skill's `interpreter.md` on row 550. |
+| F-375 | Blocked in part. The "three readings" are not stated; "own generic" and "coordinator" are unclear; it conflicts with the skill's `interpreter.md` on R-550. |
 | F-378 | Clear after rereading. The sentence on the second bridge has an elided verb and an ambiguous "one"; "such declarations" is ambiguous. |
 | F-379 | Clear, but conflicts with the skill (`interpreter.md`, `compiler.md` and `library.md` still name `Int`, `Long`, `UnsignedLong`, `BigNum` and `Float`). "The Subtype Rule" is undefined; "glue class of the type's name" has two readings. |
-| F-380 | Clear, but conflicts with `compiler.md`'s trap for rows 1014 and 1030. "The variable" has no antecedent. |
+| F-380 | Clear, but conflicts with `compiler.md`'s trap for R-1014 and R-1030. "The variable" has no antecedent. |
 | F-257 | Mostly clear. The place of "not found" in the messages is unclear. |
 | F-240 | Blocked in part. "Its" and "it" can mean either stage, resolved only by arithmetic; the "check stopped at `Char`" is opaque. |
 | F-285 | Blocked in part. "Clause form", the "fused arm" and `O0` are undefined; "twelve components" conflicts with the distance's fourteen. |

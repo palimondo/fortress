@@ -1,6 +1,6 @@
 (* u06: a dfn GUARD needs a colon in the production -- APL writes
-   { ⍵ < 0 : ¯1 ⋄ 1 }.  gaps.md row 17 says `:` is one of the macro language's
-   SpecialChars and needs the backtick escape, and row 3 says the escape itself
+   { ⍵ < 0 : ¯1 ⋄ 1 }.  gaps.md R-17 says `:` is one of the macro language's
+   SpecialChars and needs the backtick escape, and R-3 says the escape itself
    is only readable when an APL glyph stands above it in the file.  U06Syn.fsi
    is rung 3's working T02Syn.fsi with two top-level alternatives added, one
    spelled with the escaped colon and one with a doubled escaped colon. *)

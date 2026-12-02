@@ -7,7 +7,7 @@ Conventions. Each claim: its sentence; then *subject* | *kind*. "Overlap" is giv
 Claims:
 1. The compiled path cannot call walk's glue classes; 28 of the one library's 401 live native bindings still name one. *the compiled runtime: native bindings* | property
 2. A native binding's string names either a glue class over walk's values or a static helper of `nativeHelpers/` that both paths call. *the library: native bindings* | property
-3. At `a1f8c4b8b` the 449 bindings split 154 / 59 / 158 / 78 by how much work each needed to reach a helper, 23 of the 59 under a prelude name for another helper (row 348). *the library: native bindings* | history (with detail)
+3. At `a1f8c4b8b` the 449 bindings split 154 / 59 / 158 / 78 by how much work each needed to reach a helper, 23 of the 59 under a prelude name for another helper (R-348). *the library: native bindings* | history (with detail)
 4. 29 of the 449 were `IntLiteral`'s and left with it. *the library: native bindings* | history
 5. `println` writes through `stdOut`, whose natives name `fileOps` helpers. *the library: native bindings* | pointer (F-330)
 6. `nanoTime` and `System`'s `args` name helpers. *the library: native bindings* | pointer (F-314, F-337)
@@ -16,9 +16,9 @@ Claims:
 Overlap:
 - 1: F-299 ("401 live", the 373 that name a helper and so the 28 that do not); F-298 (a string outside `nativeHelpers/` is refused by a compile). Searched "glue class", "401 live", "builtinPrimitive".
 - 2: F-298, F-299 (the same two kinds of string, and their loading on each path); also F-303, F-306 to F-314, F-333 name glue classes per type.
-- 3 (row 348): F-306, F-130 (wrapping operators). Searched "row 348".
+- 3 (R-348): F-306, F-130 (wrapping operators). Searched "R-348".
 
-Checks: row 348 NEGATIVE-VERIFIED, agrees with claim 3 (S1). Detail headings "On the new base" and "The count" of `CLIMB-BATCH-23.md` not found: cites a thing that is gone (SC, F-32; S1). Other claims: not checked.
+Checks: R-348 NEGATIVE-VERIFIED, agrees with claim 3 (S1). Detail headings "On the new base" and "The count" of `CLIMB-BATCH-23.md` not found: cites a thing that is gone (SC, F-32; S1). Other claims: not checked.
 
 Shape: several subjects (the compiled runtime: native bindings; the library: native bindings); mostly history (the 449 at `a1f8c4b8b`). Title: the compiled path cannot reuse glue classes, 28 of 401 still name one; the body mostly tells the older count of 449 and the fate of single bindings, which does not serve the title; claims 1 and 2 restate F-298 and F-299.
 
@@ -30,15 +30,15 @@ Claims:
 3. `OneLibraryComponents.test`, run first in the onelibrary track of every gate, compiles the fourteen to jars, so a refused declaration turns the gate red. *the harness and the gate: one-library tests* | tests
 4. The measure's script skips dispatch methods and so does not reach `String`'s two calls with a type assumption; `String`'s real compile ends clean and both call the `(String, String)` body. *the code generator: type assumptions* | property
 5. A declaration counts at its first wall. *the tools: codegen measure* | detail
-6. The script runs no class it emits, so it cannot see a load or verifier failure, such as row 1137's. *the tools: codegen measure* | property (with defect row 1137)
+6. The script runs no class it emits, so it cannot see a load or verifier failure, such as R-1137's. *the tools: codegen measure* | property (with defect R-1137)
 7. Measured once on each code; the command and that its patch no longer applies whole. *the tools: codegen measure* | detail
 
 Overlap:
 - 1: F-396 ("OneLibraryComponents", the one library compiles to jars); F-288 (the fourteen closed under import, the checker finds no error). Searched "OneLibraryComponents", "fourteen".
 - 4: F-325 (code generator compiles type assumptions; F-34 points to it). Searched "type assumption".
-- 6: F-396 (row 1137 stands between the jars and a run). Searched "row 1137".
+- 6: F-396 (R-1137 stands between the jars and a run). Searched "R-1137".
 
-Checks: `OneLibraryComponents.test`, `OneLibraryJUTest.java:44`, `String.fss:67`, `:69`, the measure script: sound (S1). Row 1137 NEGATIVE-VERIFIED, agrees (S1). Counts not re-measured. No SC finding.
+Checks: `OneLibraryComponents.test`, `OneLibraryJUTest.java:44`, `String.fss:67`, `:69`, the measure script: sound (S1). R-1137 NEGATIVE-VERIFIED, agrees (S1). Counts not re-measured. No SC finding.
 
 Shape: several subjects (the code generator: the fourteen components; the tools: codegen measure). Title: the code generator refuses none of the fourteen and a gate test compiles them; the body serves it, with the measure's limits as detail.
 
@@ -82,14 +82,14 @@ Shape: one subject (the code generator: static-parameter kinds) with a run-time 
 Claims:
 1. A compiled `typecase` clause on a sized type tests the value's own class with one `INSTANCEOF`, also when the size is a static parameter of the enclosing function. *the compiled runtime: sizes at run time* | property
 2. In a generic function the class loader puts in the size when it makes the instance, so no descriptor is read. *the compiled runtime: sizes at run time* | property
-3. A `typecase` that is a whole function body with clauses that need a coercion fails in code generation (row 340). *the code generator: typecase* | defect (row 340)
+3. A `typecase` that is a whole function body with clauses that need a coercion fails in code generation (R-340). *the code generator: typecase* | defect (R-340)
 4. `NatRtCase`, `NatRtCaseGen`. *the compiled runtime: sizes at run time* | tests
 
 Overlap:
 - 1, 2: F-129 (sizes at run time, a supertype only of an equal size), F-20. Searched "NatRtCase", "INSTANCEOF", "typecase` clause on a sized".
-- 3: F-373 names row 340. Searched "row 340".
+- 3: F-373 names R-340. Searched "R-340".
 
-Checks: the two tests found; row 340 NEGATIVE-VERIFIED, agrees (S1). No SC finding.
+Checks: the two tests found; R-340 NEGATIVE-VERIFIED, agrees (S1). No SC finding.
 
 Shape: one subject (the compiled runtime: sizes at run time). Title: typecase tests the class; the body serves it.
 
@@ -97,15 +97,15 @@ Shape: one subject (the compiled runtime: sizes at run time). Title: typecase te
 
 Claims:
 1. The compiled dispatcher chooses an arm generic in a size by the value's size, read off its descriptor when the argument is typed `Any`, and the arm reads its size. *the compiled runtime: sizes at run time* | property
-2. The checker's return-type rule compares the arms' own sizes (row 410). *the checker: sizes* | property (row 410 fixed)
+2. The checker's return-type rule compares the arms' own sizes (R-410). *the checker: sizes* | property (R-410 fixed)
 3. The dispatcher skips a size parameter's bound. *the compiled runtime: sizes at run time* | property
 4. `NatRtDisp`, `NatRtDispSize`, `NatRtDispTrait`. *the compiled runtime: sizes at run time* | tests
 
 Overlap:
 - 1, 3: F-129 ("loads, dispatches and runs compiled"), F-41 (dispatch on a shared size). Searched "NatRtDisp", "dispatcher".
-- 2: F-68 (the return-type rule reads a size as a type parameter). Searched "row 410", "return-type rule".
+- 2: F-68 (the return-type rule reads a size as a type parameter). Searched "R-410", "return-type rule".
 
-Checks: `OverloadSet.java:1561-1562` agrees; the three tests found; row 410 FIXED, agrees (S1). No SC finding.
+Checks: `OverloadSet.java:1561-1562` agrees; the three tests found; R-410 FIXED, agrees (S1). No SC finding.
 
 Shape: one subject (the compiled runtime: sizes at run time). Title: dispatch by size; the body serves it.
 
@@ -116,14 +116,14 @@ Claims:
 2. The compiled path carries it in the instantiation's class name; it has no descriptor. *the compiled runtime: opr static arguments* | property
 3. No live declaration of the one library has an `opr` parameter; `embiggen`'s and `Monoid`'s are in comments. *the library: opr static parameters* | property
 4. Nine test files in three test folders declare one. *the harness and the gate: test corpus* | detail
-5. Compiled, `Op[\+\]()` dies with `NoSuchMethodError` on the descriptor's factory, where walk prints it (row 366, `XXXOprParamRungS`). *the compiled runtime: opr static arguments* | defect (row 366)
-6. A three-line `MethodInstantiater` change, not landed, fixes row 366's probe program; the gated test was not run with it. *the compiled runtime: opr static arguments* | plan
+5. Compiled, `Op[\+\]()` dies with `NoSuchMethodError` on the descriptor's factory, where walk prints it (R-366, `XXXOprParamRungS`). *the compiled runtime: opr static arguments* | defect (R-366)
+6. A three-line `MethodInstantiater` change, not landed, fixes R-366's probe program; the gated test was not run with it. *the compiled runtime: opr static arguments* | plan
 
 Overlap:
 - 1, 2: none found beyond P-41. Searched "opr` static", "OprParam".
-- 5: none found. Searched "row 366".
+- 5: none found. Searched "R-366".
 
-Checks: `XXXOprParamRungS.test` found; row 366 NEGATIVE-VERIFIED, agrees; the library's comments agree (S1). The probe `SkOprParam.fss` is gone: cites a thing that is gone (SC, F-39; S1). "Nine test files": unsettled, a loose grep gives 15, a strict one 2 (SC, F-39; S1).
+Checks: `XXXOprParamRungS.test` found; R-366 NEGATIVE-VERIFIED, agrees; the library's comments agree (S1). The probe `SkOprParam.fss` is gone: cites a thing that is gone (SC, F-39; S1). "Nine test files": unsettled, a loose grep gives 15, a strict one 2 (SC, F-39; S1).
 
 Shape: several subjects (the specification: opr static parameters; the compiled runtime: opr static arguments; the library: opr static parameters). Title: an operator argument is a substituted name, read by nothing at run time; the defect and the unlanded fix are beside the title.
 
@@ -203,20 +203,20 @@ Claims:
 1. The compiled checker enforces the rule that no type extends two instantiations of one generic trait, and relies on it. *the checker: exclusion rule* | property
 2. With the rule relaxed alone, a program passes the checker and dies with `IncompatibleClassChangeError`. *the checker: exclusion rule* | property
 3. The team's JVM type mapping relies on it too. *the code generator: type mapping* | property
-4. Walk applies no instantiation exclusion (row 416). *walk: exclusion rule* | defect (row 416)
+4. Walk applies no instantiation exclusion (R-416). *walk: exclusion rule* | defect (R-416)
 5. P-43 keeps the rule. *the checker: exclusion rule* | pointer
 6. The library meets it by the flat tower and three changes of `952892a00` (`TotalComparison`, `AnyMaybe`, `andCondCombine`). *the library: exclusion-rule repairs* | history
-7. So under walk, `p1 ANDCOND p2` of two relational predicates is no longer a relational predicate (row 458). *the library: exclusion-rule repairs* | defect (row 458)
+7. So under walk, `p1 ANDCOND p2` of two relational predicates is no longer a relational predicate (R-458). *the library: exclusion-rule repairs* | defect (R-458)
 8. The distance holds no exclusion error. *the harness and the gate: checker count and distance* | pointer (F-53)
 
 Overlap:
 - 1: F-167 (the specification states instantiation exclusion), F-48 (kinds the rule compares), F-131 (flat tower). Searched "exclusion rule", "two instantiations".
 - 2: F-45 (`IncompatibleClassChangeError` under the shadow forest rule). Searched "IncompatibleClassChangeError".
 - 3: none found. Searched "TypeMapping".
-- 4: F-91 (walk refuses overloads over two instantiations of `Range`, row 416), F-129 ("Row 416 is walk's defect"), F-155, F-252. Searched "row 416".
-- 7: none found. Searched "row 458", "ANDCOND".
+- 4: F-91 (walk refuses overloads over two instantiations of `Range`, R-416), F-129 ("R-416 is walk's defect"), F-155, F-252. Searched "R-416".
+- 7: none found. Searched "R-458", "ANDCOND".
 
-Checks: `OverloadingOracle.scala:81-105`, `TypeMapping.tex:125`, the library lines agree; rows 458, 416 NEGATIVE-VERIFIED, agree (S1). The probe `ProbeMIEPick` is not in the tree: cites a thing that is gone (SC, F-44; S1).
+Checks: `OverloadingOracle.scala:81-105`, `TypeMapping.tex:125`, the library lines agree; R-458, R-416 NEGATIVE-VERIFIED, agree (S1). The probe `ProbeMIEPick` is not in the tree: cites a thing that is gone (SC, F-44; S1).
 
 Shape: several subjects (the checker: exclusion rule; walk: exclusion rule; the library: exclusion-rule repairs). Title: the checker enforces the rule and the library meets it; the walk defect and the `ANDCOND` consequence are beside it.
 
@@ -250,7 +250,7 @@ Claims:
 
 Overlap:
 - 1: F-45, F-47. Searched "route C", "Route C".
-- 5: F-62 and F-171 (walk overflows on `comprises I`, row 407), F-121. Searched "comprises I", "overflow".
+- 5: F-62 and F-171 (walk overflows on `comprises I`, R-407), F-121. Searched "comprises I", "overflow".
 
 Checks: sources found; no test, file or row named (S1). No SC finding.
 
@@ -262,20 +262,20 @@ Claims:
 1. The exclusion rule refuses the specification's examples E1 to E10, among them three `where`-clause examples, `Nothing`, the nested tower and `RationalQuantity`. *the specification: refused examples* | property
 2. The `where`-clause examples stop on both paths earlier, in name resolution. *the specification: refused examples* | property
 3. A parametric object with a factory, or a widening function, runs on both paths as a user program. *the specification: refused examples* | property
-4. The library's `Nothing[\String\]` does not run on the compiled prelude (row 331). *the compiled runtime: prelude* | defect (row 331)
-5. A marker object with a `coerce` in the generic trait runs compiled, and walk applies it (row 389). *walk: coercions of generic traits* | property (row 389 fixed)
-6. The 2012 `covariant` keyword passes the checker and dies at run time (row 404). *the checker: covariant* | defect (row 404)
+4. The library's `Nothing[\String\]` does not run on the compiled prelude (R-331). *the compiled runtime: prelude* | defect (R-331)
+5. A marker object with a `coerce` in the generic trait runs compiled, and walk applies it (R-389). *walk: coercions of generic traits* | property (R-389 fixed)
+6. The 2012 `covariant` keyword passes the checker and dies at run time (R-404). *the checker: covariant* | defect (R-404)
 7. The checker refuses a coercion with its own static parameter between two instantiations as a cyclic hierarchy. *the checker: coercions* | property
 8. Inferred: route C would rescue only E5 and E7. *the specification: exclusion rule alternatives* | property (inferred)
 
 Overlap:
 - 1: F-167 (the specification keeps the refused examples marked "Not allowed"), F-52 (`RationalQuantity`). Searched "RationalQuantity", "where`-clause", "exclusion rule".
-- 4: F-167, F-184 (row 331). Searched "row 331".
-- 6: none found for row 404; F-166 (covariance on the team's latest word). Searched "row 404", "covariant".
+- 4: F-167, F-184 (R-331). Searched "R-331".
+- 6: none found for R-404; F-166 (covariance on the team's latest word). Searched "R-404", "covariant".
 - 7: F-57 ("refused as a cyclic hierarchy", the numeral coercion into `T`). Searched "cyclic hierarchy".
-- 3, 5: none found. Searched "row 389", "widen".
+- 3, 5: none found. Searched "R-389", "widen".
 
-Checks: rows 331, 404 NEGATIVE-VERIFIED and 389 FIXED, agree (S1). `AltEmptyCoerce` not searched (S1). No SC finding.
+Checks: R-331, R-404 NEGATIVE-VERIFIED and 389 FIXED, agree (S1). `AltEmptyCoerce` not searched (S1). No SC finding.
 
 Shape: several subjects (the specification: refused examples; the checker: coercions; walk; the compiled runtime: prelude). Title: the rule refuses spec examples, and alternatives run; claims 4 to 7 are side facts on other subjects.
 
@@ -283,18 +283,18 @@ Shape: several subjects (the specification: refused examples; the checker: coerc
 
 Claims:
 1. The checker's exclusion rule compares type arguments, and sizes only when both are literals. *the checker: exclusion rule* | property
-2. Two boolean arguments count as no exclusion: `Flag[\true\]` and `Flag[\false\]` pass the checker and die in code generation (row 406). *the checker: exclusion rule* | defect (row 406)
-3. A static parameter beside another argument counts as no exclusion and dies at load with `ClassFormatError` (row 414). *the checker: exclusion rule* | defect (row 414)
-4. Two literal sizes do exclude (row 402, fixed). *the checker: exclusion rule* | property
+2. Two boolean arguments count as no exclusion: `Flag[\true\]` and `Flag[\false\]` pass the checker and die in code generation (R-406). *the checker: exclusion rule* | defect (R-406)
+3. A static parameter beside another argument counts as no exclusion and dies at load with `ClassFormatError` (R-414). *the checker: exclusion rule* | defect (R-414)
+4. Two literal sizes do exclude (R-402, fixed). *the checker: exclusion rule* | property
 5. `XXXNatExcludeChecker`, `XXXBoolExtendsTwice`, `XXXNatExtendsTwice`. *the checker: exclusion rule* | tests
 6. The code is `TypeAnalyzer.scala:548-555`, "Todo: Handle bool args". *the checker: exclusion rule* | detail
 
 Overlap:
-- 2: F-67 (the same `Flag` example, row 406), F-167 (rows 406, 414). Searched "row 406", "Flag[".
-- 3: F-129 (row 414), F-167. Searched "row 414".
-- 1, 4: F-44 points here. Searched "row 402".
+- 2: F-67 (the same `Flag` example, R-406), F-167 (R-406, R-414). Searched "R-406", "Flag[".
+- 3: F-129 (R-414), F-167. Searched "R-414".
+- 1, 4: F-44 points here. Searched "R-402".
 
-Checks: the three tests found; `TypeAnalyzer.scala:548-555` agrees; rows 406, 414 NEGATIVE-VERIFIED, 402 FIXED, agree (S1). No SC finding.
+Checks: the three tests found; `TypeAnalyzer.scala:548-555` agrees; R-406, R-414 NEGATIVE-VERIFIED, 402 FIXED, agree (S1). No SC finding.
 
 Shape: one subject (the checker: exclusion rule). Title: what the rule compares; the body serves it.
 
@@ -319,30 +319,30 @@ Claims:
 1. The checker lets overloads differ in static parameters, as the OOPSLA 2011 model does and the specification states. *the checker: overloading rules* | property
 2. It refuses as ambiguous only pairs it cannot prove unambiguous: pairs over open traits, and pairs that exclude only through the exclusion rule and a bound, as `CAP` on `ScalarRange` beside `Range2D`. *the checker: overloading rules* | property
 3. It refuses some pairs the paper accepts, by its Return Type Rule and its positional rule. *the checker: overloading rules* | pointer (F-75)
-4. Two generic arms on a bare type variable fail compiled (row 537). *the compiled runtime: generic arms* | pointer (F-174)
-5. Walk runs an arm whose size the call leaves unfixed, where the checker drops it or refuses the call (row 400). *the checker: sizes* | pointer (F-69)
+4. Two generic arms on a bare type variable fail compiled (R-537). *the compiled runtime: generic arms* | pointer (F-174)
+5. Walk runs an arm whose size the call leaves unfixed, where the checker drops it or refuses the call (R-400). *the checker: sizes* | pointer (F-69)
 
 Overlap:
 - 1: F-174 (the specification's 2011 model), F-26, F-252 (walk's side). Searched "static parameters", "P-45".
 - 2: none found. Searched "open traits", "ScalarRange".
 
-Checks: rows 537, 400 NEGATIVE-VERIFIED, agree (S1). No SC finding.
+Checks: R-537, R-400 NEGATIVE-VERIFIED, agree (S1). No SC finding.
 
 Shape: one subject (the checker: overloading rules), with three pointers. Title: overloads may differ in static parameters; the body serves it.
 
 ## F-51 "A generic call converts a narrower argument"
 
 Claims:
-1. A generic call converts a narrower argument for a parameter typed by a type variable that another argument fixes, on both paths (row 388, fixed). *the checker: static-argument inference* (and walk) | property
+1. A generic call converts a narrower argument for a parameter typed by a type variable that another argument fixes, on both paths (R-388, fixed). *the checker: static-argument inference* (and walk) | property
 2. So under walk the library's array-scalar and matrix-scalar operators take a `ZZ32` scalar with `RR64` elements. *the library: array-scalar operators* | property
 3. F-73 and F-137 give each path's rule. *the checker: static-argument inference* | pointer
 4. `InferCoercionRungK`, `InferCoercionShapes`. *the checker: static-argument inference* | tests
 
 Overlap:
-- 1: F-55 (inference with coercion on both paths), F-73, F-137. Searched "InferCoercionRungK", "InferCoercionShapes", "row 388".
+- 1: F-55 (inference with coercion on both paths), F-73, F-137. Searched "InferCoercionRungK", "InferCoercionShapes", "R-388".
 - 2: none found. Searched "array-scalar".
 
-Checks: tests found (`InferCoercionRungK` is a `.fss` with no `.test`); row 388 FIXED, agrees (S1). No SC finding.
+Checks: tests found (`InferCoercionRungK` is a `.fss` with no `.test`); R-388 FIXED, agrees (S1). No SC finding.
 
 Shape: one subject (the checker: static-argument inference, with walk's twin). Title: narrower argument converted; the body serves it.
 
@@ -404,15 +404,15 @@ Claims:
 1. Static arguments are inferred with coercion on both paths: the checker from static types and the expected type, walk from run-time types. *the checker: static-argument inference* (and walk) | property
 2. A mixed-width call takes the narrowest type into which its arguments convert (P-74). *the checker: static-argument inference* | property
 3. F-73, F-137 and F-87 give the rules and contexts. *the checker: static-argument inference* | pointer
-4. Under walk a typed binding does not fix a call's static arguments, so `a: BoxK[\ZZ64\] = wrapK(3)` is refused (row 510). *walk: static-argument inference* | defect (row 510)
+4. Under walk a typed binding does not fix a call's static arguments, so `a: BoxK[\ZZ64\] = wrapK(3)` is refused (R-510). *walk: static-argument inference* | defect (R-510)
 5. A parameter with no written bound is bounded by `Any` on both paths, so an unfixed one takes `Any`. *the checker: static-argument inference* | pointer (F-78)
 
 Overlap:
 - 1, 2: F-73, F-137, F-51, F-173. Searched "narrowest", "P-74".
-- 4: F-137 (row 510). Searched "row 510".
+- 4: F-137 (R-510). Searched "R-510".
 - 5: F-296 (`fortress compile` bounds an unbounded parameter by `Any`), F-78. Searched "bounded by `Any`".
 
-Checks: tests found; row 510 NEGATIVE-VERIFIED, agrees (S1). No SC finding.
+Checks: tests found; R-510 NEGATIVE-VERIFIED, agrees (S1). No SC finding.
 
 Shape: one subject (the checker: static-argument inference, with walk's twin), much of it pointers. Title: inference with coercion on both paths; the body serves it, and repeats F-73 and F-137.
 
@@ -516,7 +516,7 @@ Claims:
 
 Overlap:
 - 5: F-53, F-245 ("0 since climb batch 22"). Searched "0 since", "distance".
-- 6: F-11 (the prelude has no array type, row 305). Searched "shim", "NativeArray.fss", "FlatArrays".
+- 6: F-11 (the prelude has no array type, R-305). Searched "shim", "NativeArray.fss", "FlatArrays".
 
 Checks: the files cited found (S1). No SC finding. The curator's quoted question is in the history (S1, "Curator").
 
@@ -527,15 +527,15 @@ Shape: mostly history or plan. Title: a report's three steps, two done; claim 6 
 Claims:
 1. `AnyIntegral`'s `comprises` clause checks as written on the compiled checker, under the specification's reading (P-44). *the checker: comprises clauses* | property
 2. The checker admits the unlisted `Integral[\I\]` by F-72's rule, which the specification states; the frozen 1.0 draft refuses it. *the checker: comprises clauses* | pointer (F-72, F-171)
-3. Walk does not read the library's `comprises` clauses (rows 595, 596). *walk: comprises clauses* | defect (rows 595, 596)
-4. The compiler library's `comprises I` idiom passes the checker and overflows walk's exclusion test (row 407). *walk: comprises clauses* | defect (row 407)
+3. Walk does not read the library's `comprises` clauses (R-595, R-596). *walk: comprises clauses* | defect (R-595, R-596)
+4. The compiler library's `comprises I` idiom passes the checker and overflows walk's exclusion test (R-407). *walk: comprises clauses* | defect (R-407)
 
 Overlap:
 - 1, 2: F-72, F-171, F-121. Searched "AnyIntegral", "P-44".
-- 3: F-29 (walk's load check on closed traits of the main component). Searched "rows 595", "row 595".
-- 4: F-171 (walk overflows on a bare type variable, row 407), F-121. Searched "row 407", "comprises I".
+- 3: F-29 (walk's load check on closed traits of the main component). Searched "R-595", "R-595".
+- 4: F-171 (walk overflows on a bare type variable, R-407), F-121. Searched "R-407", "comprises I".
 
-Checks: rows 595, 596, 407 NEGATIVE-VERIFIED, agree (S1). No SC finding.
+Checks: R-595, R-596, R-407 NEGATIVE-VERIFIED, agree (S1). No SC finding.
 
 Shape: several subjects (the checker: comprises clauses; walk: comprises clauses). Title: the tower closure checks; the walk defects are beside it.
 
@@ -606,17 +606,17 @@ Shape: several subjects (the checker: comprises clauses; walk: comprises clauses
 - The code generator over the fourteen components: F-34, F-396, F-288.
 - Sizes at run time on the compiled path: F-36, F-37, F-38, F-40, F-41, F-129, F-20.
 - "No optimization uses a size": F-40, F-20.
-- The exclusion rule and its kinds: F-44, F-48, F-167, F-131; row 406's `Flag` example in F-48, F-67, F-167; row 414 in F-48, F-129, F-167.
-- Walk's row 416: F-44, F-91, F-129, F-155, F-252.
+- The exclusion rule and its kinds: F-44, F-48, F-167, F-131; R-406's `Flag` example in F-48, F-67, F-167; R-414 in F-48, F-129, F-167.
+- Walk's R-416: F-44, F-91, F-129, F-155, F-252.
 - Exclusion-rule alternatives (forest rule, route C): F-45, F-46, F-47; the call-site dispatch in F-45 and F-136.
 - Refused specification examples: F-47, F-52, F-167, F-168.
 - The checker count and the distance: F-42, F-43, F-53, F-54, F-281, F-245, F-288, F-295, F-61.
 - The overloading memo: F-43 and F-80 (F-80's "keyed on all the inputs" reads against F-43's memo per pair).
-- Inference with coercion: F-51, F-55, F-73, F-137, F-173; row 510 in F-55 and F-137.
+- Inference with coercion: F-51, F-55, F-73, F-137, F-173; R-510 in F-55 and F-137.
 - The expected type: F-56, F-87.
 - Numerals: F-57, F-79, F-341, F-342, F-74, F-407.
 - Reductions' static arguments and identities: F-59, F-364, F-285, F-221, F-228, F-60, F-144; witness `typecase` in F-57, F-59, F-159, F-229.
-- `comprises` clauses and the tower closure: F-62, F-72, F-171, F-121; row 407 in F-62, F-171; `comprises T` overflow in F-46.
+- `comprises` clauses and the tower closure: F-62, F-72, F-171, F-121; R-407 in F-62, F-171; `comprises T` overflow in F-46.
 - Bound `Any` overloads: F-49, F-174.
 
 ## What the search could not settle

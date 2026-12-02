@@ -1,4 +1,4 @@
-(* BIG MINMAX over a generator answers its least and greatest elements (row 473). *)
+(* BIG MINMAX over a generator answers its least and greatest elements (R-473). *)
 component BigMinMax
 export Executable
 

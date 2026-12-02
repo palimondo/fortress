@@ -1,36 +1,36 @@
-# Three models pressed on rows 16, 17, 18 and 22
+# Three models pressed on R-16, R-17, R-18 and R-22
 
-The curator objected to rows 18 and 22 of the session's short list and doubted rows 16 and 17. The same four questions, each stating an objection, were put to three workers that had each written a comparison: Fable (file 14's worker), Opus at extra-high effort (file 15's) and the earlier Fable at high (file 16's). Each took the questions one at a time, and the limit on their reading was lifted for these rows. Eleven of the twelve verdicts changed to "differs on purpose". Opus kept "partial" on row 18.
+The curator objected to R-18 and R-22 of the session's short list and doubted R-16 and R-17. The same four questions, each stating an objection, were put to three workers that had each written a comparison: Fable (file 14's worker), Opus at extra-high effort (file 15's) and the earlier Fable at high (file 16's). Each took the questions one at a time, and the limit on their reading was lifted for these rows. Eleven of the twelve verdicts changed to "differs on purpose". Opus kept "partial" on R-18.
 
 ## The questions
 
-### Row 16
+### R-16
 
-> Row 16 of your comparison (a short card of Fortress mistakes, each with a wrong form, a right form and a test that keeps it true) is disputed.
+> R-16 of your comparison (a short card of Fortress mistakes, each with a wrong form, a right form and a test that keeps it true) is disputed.
 >
 > The objection: the project's notes on the language cite the curator's decisions and the gap ledger's rows. A ledger row names its reproducer, which is a test, and the notes are updated after every landing by a workflow, with a cold read. So each point is already tied to the record, and the record to tests.
 >
 > Check the rules, quoting them with file and section; for this question you may read any skill part or file of the repository that the row needs, the earlier limit on your reading is lifted. Say whether your verdict was a shortfall you found or a choice you scored as one, or whether it stands. Then say what you would now write for the row, using the seven verdicts. Change no file. Your reply goes to the project's owner as written, so restate the row first. At most 200 words.
 
-### Row 17
+### R-17
 
-> Row 17 of your comparison (an index of the original team's code by language construct, used as models before writing Fortress) is disputed.
+> R-17 of your comparison (an index of the original team's code by language construct, used as models before writing Fortress) is disputed.
 >
 > The objection: the project has a rule to study how the library already does the same kind of thing and to follow its way, a query that prints any declaration by name, and the team's demos and the specification's examples in the tree as suites. An index by construct is something the design wants because it has no such rule; the work does not lack it.
 >
 > Check the rules, quoting them with file and section; for this question you may read any skill part or file of the repository that the row needs, the earlier limit on your reading is lifted. Say whether your verdict was a shortfall you found or a choice you scored as one, or whether it stands. Then say what you would now write for the row, using the seven verdicts. Change no file. Your reply goes to the project's owner as written, so restate the row first. At most 200 words.
 
-### Row 18
+### R-18
 
-> Row 18 of your comparison (generated indexes: library declarations from the interface files, the specification by section, the papers as text with summaries) is disputed.
+> R-18 of your comparison (generated indexes: library declarations from the interface files, the specification by section, the papers as text with summaries) is disputed.
 >
 > The objection, from the owner: "What is this supposed to buy? These will be just names and signatures, right? Not something that gives you a feel for idiomatic Fortress in the method's body."
 >
 > Check the rules, quoting them with file and section; for this question you may read any skill part or file of the repository that the row needs, the earlier limit on your reading is lifted. Say whether your verdict was a shortfall you found or a choice you scored as one, or whether it stands. Then say what you would now write for the row, using the seven verdicts. Change no file. Your reply goes to the project's owner as written, so restate the row first. At most 200 words.
 
-### Row 22
+### R-22
 
-> Row 22 of your comparison (the library decision, the full library with the compiler or a ported subset, carries a written test that would reverse it, tracked weekly) is disputed.
+> R-22 of your comparison (the library decision, the full library with the compiler or a ported subset, carries a written test that would reverse it, tracked weekly) is disputed.
 >
 > The objection, in the owner's words: "I may retry this, going on by porting pieces to the compiler's prelude, but the final product still needs to support walk, that is the interpreter, as well as the compiled library. So then walk would have to switch to supporting the other library. There is no future where both libraries are to be maintained in parallel. The work on the compiler library is backed by the interpreter. If we start messing with it, we lose the only existing Fortress implementation. So going the other way would be more like a rewrite of the standard library, and for that we need all the learnings we can get from the path we are on at the moment."
 >
@@ -38,7 +38,7 @@ The curator objected to rows 18 and 22 of the session's short list and doubted r
 
 ## Fable's answers
 
-### Row 16
+### R-16
 
 The design: a short card of Fortress mistakes, each with a wrong form, a right form and a test that keeps it true. I wrote "same, not enforced".
 
@@ -50,7 +50,7 @@ What stands: no test fails when a point goes stale. The landing workflow, its co
 
 I would now write: differs on purpose. The orientation ties each point to the record, not to a test of its own, and it admits unsettled behaviour, which the design's card leaves out.
 
-### Row 17
+### R-17
 
 The design: an index of the original team's code by language construct, used as models before writing Fortress. I wrote "partial", and said that no index by construct exists. That was wrong.
 
@@ -65,7 +65,7 @@ Two corrections to the objection. The `code:` query needs the file's path, not o
 
 I would now write: differs on purpose. The rule and the reviews do the index's job. The feature table indexes where a construct is built, not where the team used it.
 
-### Row 18
+### R-18
 
 The design: generated indexes: library declarations from the interface files, the specification by section, the papers as text with summaries. I wrote "partial".
 
@@ -80,7 +80,7 @@ I scored a missing file as a shortfall. I found no failure for want of one.
 
 I would now write: differs on purpose. Queries over the sources replace stored indexes (`records.md`: "Read only the slice of the record that you need"). No library index exists.
 
-### Row 22
+### R-22
 
 The design: the library decision (the full library with the compiler, or a ported subset) carries a written test that would reverse it, tracked weekly. I wrote "partial": tracked, with no threshold for a reversal.
 
@@ -98,7 +98,7 @@ I would now write: differs on purpose. The decision reopens only on new evidence
 
 ## Opus's answers, at extra-high effort
 
-### Row 16
+### R-16
 
 **Should be "differs on purpose". I scored a choice as a shortfall. The asterisk stays.**
 
@@ -109,11 +109,11 @@ What the rules say:
 - **Examples are optional by choice.** `orientation/write.md` gives each rule "at most a short contrast with original Fortress or a short example", and says "No batch history … that is `sources.md`'s".
 - **The test sits behind the point, not in it.** `write.md` has the writer map each heading to its source entries. `fortress-repo/references/records.md`, "POSITIONS and FACTS", gives each entry "the test that fails if the fact stops holding". `batch.md`, "The landing", step 4, rewrites the touched sections after every landing, with a cold read.
 
-So a point is tied to a test through the record, not by an example that is itself a test, and the landing workflow keeps it in step. The 8K–12K budget is "a target", as in row 2.
+So a point is tied to a test through the record, not by an example that is itself a test, and the landing workflow keeps it in step. The 8K–12K budget is "a target", as in R-2.
 
 The session's permission check refused my read of `revival-changes.md`, so I couldn't confirm that its text cites decisions and ledger rows. That is why the asterisk stays.
 
-### Row 17
+### R-17
 
 **Should be "differs on purpose". I scored a different mechanism as a shortfall. The asterisk stays.**
 
@@ -129,13 +129,13 @@ So the job is done another way: a rule, a search each time and a reviewer's chec
 
 One difference of scope remains. The rule names a change to the library. Writing a test or a microGPT line falls under the skeptic's check but not under the rule. I didn't read `library.md`, which is why the asterisk stays.
 
-### Row 18
+### R-18
 
 **"Partial" stands. It is a small shortfall, not a choice scored as one: no rule says why there is no such index. The asterisk stays.**
 
 The row: generated indexes of library declarations from the interface files, of the specification by section, and of the papers as text with summaries.
 
-You're right that a list of signatures teaches no idiom. But the design never meant it to. It gives idiom to the card and the exemplars (rows 16 and 17), and asks this row only for lookup: does a declaration exist, where, and which section or paper says what.
+You're right that a list of signatures teaches no idiom. But the design never meant it to. It gives idiom to the card and the exemplars (R-16 and R-17), and asks this row only for lookup: does a declaration exist, where, and which section or paper says what.
 
 What the present has for lookup:
 - **The specification by section.** `fortress-repo/references/records.md`, "Reading the record": "`$T 'doc:PATH#HEADING'` prints a section of any note, or of a `.tex` chapter". `map/spec-to-implementation.md`, 1.1, lists every chapter with its file.
@@ -144,7 +144,7 @@ What the present has for lookup:
 
 What's missing is small: nothing is generated, the two maps date from 2026-09-16, and each paper's summary is one table cell, not a page. I didn't read `specification.md`, which is why the asterisk stays.
 
-### Row 22
+### R-22
 
 **Should be "differs on purpose". I scored a choice as a shortfall.**
 
@@ -157,13 +157,13 @@ What the rules say:
 
 Your argument is that the subset is no live alternative. Walk needs the interpreter's library, two libraries won't be kept, and the other way is a rewrite of the standard library. A reversal test only has value when the alternative can be taken, so leaving it unwritten is a choice, not a gap. The tracking half of the design is there, per gate. P-37 doesn't hold your argument that the interpreter is the only working implementation; it may belong in the entry.
 
-With rows 1, 2, 3, 5, 16, 17 and 22 changed, the counts are now 11 partial, 11 differs on purpose, 2 opposite and 1 stronger.
+With R-1, R-2, R-3, R-5, R-16, R-17 and R-22 changed, the counts are now 11 partial, 11 differs on purpose, 2 opposite and 1 stronger.
 
 ## The earlier Fable's answers
 
-### Row 16
+### R-16
 
-**Row 16.** A short card of Fortress mistakes, each with a wrong form, a right form and a test that keeps it true.
+**R-16.** A short card of Fortress mistakes, each with a wrong form, a right form and a test that keeps it true.
 
 **The rules.** The card is `fortress-repo`'s `references/revival-changes.md` (34 KB, six sections from "Dispatch and overloading" to "Implementation limits"), read whole by every task on the tree (SKILL.md, "The parts"). Its points cite 35 POSITIONS entries and 39 ledger rows. Each row has a `reproducer` cell (gap ledger, "The row template": `| # | claim | status | class | spec citation | reproducer | ...`), and each FACTS entry names "the test that fails if the fact stops holding" (records.md, "POSITIONS and FACTS"). The wrong and right forms are the admission rule itself: the orientation workflow's `admission.md` asks for "the default assumption a worker would hold, the correction for revived Fortress, the consequential mistake it prevents, and the evidence of that mistake", run "after every landing" with a cold read and a regression quiz (orientation README).
 
@@ -171,9 +171,9 @@ With rows 1, 2, 3, 5, 16, 17 and 22 changed, the counts are now 11 partial, 11 d
 
 **Revised verdict:** differs on purpose.
 
-### Row 17
+### R-17
 
-**Row 17.** An index of the original team's code by language construct, used as models before writing Fortress.
+**R-17.** An index of the original team's code by language construct, used as models before writing Fortress.
 
 **The rules.** The model-before-writing rule stands in fortress-repo SKILL.md, "Rules for every task": "Before you design a change to the library, study how the library already does the same kind of thing, and follow its way", and in library.md, "Designing a change": "If a rule of the language or the checker refuses the way that you want, find how the library writes that kind of thing, and do the same"; "make it dotted or functional as its family in the library does." The lookup is a query: facts-extract's `code:PATH#FROM` prints "the declaration that starts on the one line of PATH that holds FROM" in `.fss` and `.fsi` files. The team's programs are kept as suites: tests-running.md runs "the specification's 130 extracted examples" (`ant testSpecData`) and keeps "each of the 52 demos that `DemoTests` lists reaching its end". The skeptic checks the result "against the library's way... sibling sites" (batch.md, "The roles"). A rule in place of a list is the skills' stated principle (skill-rewrite.md: "A skill is a minimal set... A principle with its reason reaches the cases that it does not name").
 
@@ -181,9 +181,9 @@ With rows 1, 2, 3, 5, 16, 17 and 22 changed, the counts are now 11 partial, 11 d
 
 **Revised verdict:** differs on purpose.
 
-### Row 18
+### R-18
 
-**Row 18.** Generated indexes: library declarations from the interface files, the specification by section, the papers as text with summaries.
+**R-18.** Generated indexes: library declarations from the interface files, the specification by section, the papers as text with summaries.
 
 **The rules.** The declaration index exists twice. The interface files are it by the language's design: "api: Interface, in a `.fsi` file of its own name" (fortress-repo SKILL.md, glossary), 53 of them in `Library/`, and facts-extract's `code:PATH#FROM` prints any declaration from them. The build also generates one: "The api listings of the library part are generated from the library's `.fsi` files when the specification is built (`Specification/library/apis/`, not in the tree)" (specification.md). The specification is addressed by section: records.md, "Reading the record", `doc:PATH#HEADING` "prints a section of any note, or of a `.tex` chapter", and Appendix I entries name "the affected sections". The papers stand as their own LaTeX source in `Papers/`, with hand-made extracts of the later talks and the POPL 2019 paper in `research/extracts/`; `research/README.md` keeps "links and metadata only" for copyright. No generated summaries exist, and the record holds what the papers settled (P-7 names the texts).
 
@@ -191,12 +191,12 @@ With rows 1, 2, 3, 5, 16, 17 and 22 changed, the counts are now 11 partial, 11 d
 
 **Revised verdict:** differs on purpose. The sources themselves are the indexes, read by query; only paper summaries have no counterpart, and the record stands in for them.
 
-### Row 22
+### R-22
 
-**Row 22.** The library decision, full library with the compiler or a ported subset, carries a written test that would reverse it, tracked weekly.
+**R-22.** The library decision, full library with the compiler or a ported subset, carries a written test that would reverse it, tracked weekly.
 
-**The rules.** The decision is P-37, "One library, the interpreter's, is the library that the compiler checks", with its reason: "Why: the switch-over spares porting the interpreter's library into the compiler's." Its alternatives were weighed in writing: `library-route-judgement.md`, "4. The decision": "keep growing the copy (reaches no microGPT component, runs out at 38 files, every line a copy to delete later)". Its measure is tracked at every gate, not weekly: batch.md, "The checker count and the distance": "Until the switch-over lands, the gate of every batch reports the checker count and the distance", and "FACTS holds the current value" (now 0). Reversal follows the general rule of row 5 (fortress-repo SKILL.md, "When to explore": "New evidence against a decision of the curator"), not a clause per decision.
+**The rules.** The decision is P-37, "One library, the interpreter's, is the library that the compiler checks", with its reason: "Why: the switch-over spares porting the interpreter's library into the compiler's." Its alternatives were weighed in writing: `library-route-judgement.md`, "4. The decision": "keep growing the copy (reaches no microGPT component, runs out at 38 files, every line a copy to delete later)". Its measure is tracked at every gate, not weekly: batch.md, "The checker count and the distance": "Until the switch-over lands, the gate of every batch reports the checker count and the distance", and "FACTS holds the current value" (now 0). Reversal follows the general rule of R-5 (fortress-repo SKILL.md, "When to explore": "New evidence against a decision of the curator"), not a clause per decision.
 
-**What I did.** I scored a choice as a shortfall. The per-decision reversal clause is row 5's choice again, and the measure is tracked more often than the design asks. The owner's reason that a subset route would be a rewrite that forecloses walk is not in P-37's text as read; the judgement's section 1 asks the question and finds no reason on record for a second library.
+**What I did.** I scored a choice as a shortfall. The per-decision reversal clause is R-5's choice again, and the measure is tracked more often than the design asks. The owner's reason that a subset route would be a rewrite that forecloses walk is not in P-37's text as read; the judgement's section 1 asks the question and finds no reason on record for a second library.
 
 **Revised verdict:** differs on purpose.

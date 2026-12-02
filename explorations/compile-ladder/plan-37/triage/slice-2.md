@@ -6,15 +6,15 @@ The section holds 84 open rows (`ledger.py section "2. Types: generics, static p
 
 Runs made for this table, under walk or compiled on the main tree's build at `f9d6b40514`, programs in the gitignored `tmp/triage2/` (each cited row's reproducer):
 
-- row 27, `dim Length` (the row's probe `q3_bare_dim.fss`, from `e879b6a44^`): 'null is not a valid unit name.'; `dim Length default meter` with `unit meter: Length` prints its line, so the program loads once the clause is optional.
-- row 18, `p2_alias_minimal.fss`: '** bug! Not yet implemented: TypeAlias'.
-- row 23, `f[\nat n\](a: RR64[n])` on `array[\RR64\](3).fill(1.5)`: 'Cannot unify __DefaultVector[\RR64,3\] ... with ArrayType'.
-- row 471, `k((1, 2))` for `k[\T extends Object\]`: '** bug! Meet((ZZ32,ZZ32), Object) not a singleton: []'.
-- row 1077: prints `bound`, then '** bug! Couldn't figure out Matrix [\RR64\]^(3) <: Object'.
-- row 761, `tests/XXXBoolStaticArgMethod.fss`: 'subtypeCompareTo(class ...BoolArg class ...BoolArg) is not implemented!'; the same two calls as top-level functions print 7 and 8.
-- row 1019, `tests/XXXGenericFunctionTopLevelVariableWalk.fss`: prints `done` (its `.test` wants a load exception: still red as a plain test, so the `XXX` test still holds the defect).
-- rows 1020, 387, 755, 843: their `XXX` walk tests stop as their rows say ('Missing type T', 'Cannot find definition for method big given receiver NarrowOf', 'Missing type E', 'Cannot unify (ZZ32,String)->String').
-- rows 366 and 396, compiled: `XXXOprParamRungS` prints `REACHED`, then 'NoSuchMethodError: ... XXXOprParamRungS$Op?+?$RTTIc.factory()'; `XXXTupleLocalVarCompiledRungC` dies 'ClassFormatError: Illegal class name "LXXXTupleLocalVarCompiledRungC$Wide;"'.
+- R-27, `dim Length` (the row's probe `q3_bare_dim.fss`, from `e879b6a44^`): 'null is not a valid unit name.'; `dim Length default meter` with `unit meter: Length` prints its line, so the program loads once the clause is optional.
+- R-18, `p2_alias_minimal.fss`: '** bug! Not yet implemented: TypeAlias'.
+- R-23, `f[\nat n\](a: RR64[n])` on `array[\RR64\](3).fill(1.5)`: 'Cannot unify __DefaultVector[\RR64,3\] ... with ArrayType'.
+- R-471, `k((1, 2))` for `k[\T extends Object\]`: '** bug! Meet((ZZ32,ZZ32), Object) not a singleton: []'.
+- R-1077: prints `bound`, then '** bug! Couldn't figure out Matrix [\RR64\]^(3) <: Object'.
+- R-761, `tests/XXXBoolStaticArgMethod.fss`: 'subtypeCompareTo(class ...BoolArg class ...BoolArg) is not implemented!'; the same two calls as top-level functions print 7 and 8.
+- R-1019, `tests/XXXGenericFunctionTopLevelVariableWalk.fss`: prints `done` (its `.test` wants a load exception: still red as a plain test, so the `XXX` test still holds the defect).
+- R-1020, R-387, R-755, R-843: their `XXX` walk tests stop as their rows say ('Missing type T', 'Cannot find definition for method big given receiver NarrowOf', 'Missing type E', 'Cannot unify (ZZ32,String)->String').
+- R-366 and R-396, compiled: `XXXOprParamRungS` prints `REACHED`, then 'NoSuchMethodError: ... XXXOprParamRungS$Op?+?$RTTIc.factory()'; `XXXTupleLocalVarCompiledRungC` dies 'ClassFormatError: Illegal class name "LXXXTupleLocalVarCompiledRungC$Wide;"'.
 
 No row was found stale: every reproducer run above still shows its defect, and the code that each `small` row names is still there.
 
@@ -27,7 +27,7 @@ Paths: W walk, C the compiled path, B both.
 | 18 | `type` alias stops the component | B | large | index builder refuses `TypeAlias`; the checker's expansion unreachable, walk has none: both paths' alias support | | right |
 | 23 | `T[n]` parameter refuses a run-time array under walk | W | medium | `FType.unify` of an `ArrayType` against a library array instance (`interpreter/evaluator/types/FType.java`); no `XXX` test | | right (reproduced) |
 | 24 | `T^n` parameter takes no library array under walk | W (C refuses `T^n`) | medium | read `T^n` as the library's `Vector`/`Array1` in `EvalType.java:594-601`; no test | | right |
-| 25 | `nat` static argument cannot be a run-time value; `reflect` escape | B | large | design limit of static sizes; compiled half is row 307 | | right |
+| 25 | `nat` static argument cannot be a run-time value; `reflect` escape | B | large | design limit of static sizes; compiled half is R-307 | | right |
 | 26 | dimensions and units not built | B | large | the feature is unbuilt (spec marks it so) | | right |
 | 27 | `dim X` without `default` refused at parse, 'null is not a valid unit name.' | B (parser) | small | in the `dim` rule, take an absent `a3` as no default unit: `Option.none` for `null`, log only a non-`Id` | `ProjectFortress/src/com/sun/fortress/parser/OtherDecl.rats:74-80` today: `if ( a3 instanceof Id ) ... else { log(span, a3 + " is not a valid unit name."); unitId = NodeFactory.bogusId(span); }`, then `Option.<Id>wrap(unitId)`. No test asserts the message (grep of the test folders); `tests/dimensionUnitDecl.fss` writes `dim` with clauses only. New test: a walk test with `dim Length` that prints. Parser edit: rebuild. | lines 75-83 now 74-80 |
 | 83 | `nat` generic mis-unifies through an api | W | decision | CONTESTED: no reproducer; whether to retire it is the curator's | | right |
@@ -46,7 +46,7 @@ Paths: W walk, C the compiled path, B both.
 | 414 | declaration rule unchecked when an extended argument is a static parameter | C | medium | a declaration-rule check of its own at `TypeHierarchyChecker.scala:297`; `XXXNatExtendsTwice` | | right |
 | 416 | walk applies no instantiation exclusion in overloading | W | medium | a case for two instances of one generic in `FType.excludesOther`; `tests/XXXNatSizeExclusionWalk.fss` | | right |
 | 470 | checker does not check a written static argument of a top-level call against its bound | C | medium | bound and `where` check in `staticInstantiation` (`STypesUtil.scala`), as the dotted call does; no gated test (F-70) | | right |
-| 471 | walk: tuple/`()`/arrow at an `Object`-bounded parameter is an `InterpreterBug` | W | medium | turn the empty meet into a type error at the call; the same `meet` bug serves rows 591, 616, so the change is shared | | `EvaluatorBase.java:907` is now `:585`/`:989` (reproduced) |
+| 471 | walk: tuple/`()`/arrow at an `Object`-bounded parameter is an `InterpreterBug` | W | medium | turn the empty meet into a type error at the call; the same `meet` bug serves R-591, R-616, so the change is shared | | `EvaluatorBase.java:907` is now `:585`/`:989` (reproduced) |
 | 506 | checker's coercion attempt capped at 64 combinations | C | medium | choose lone parameters one at a time where the expected type allows (`impls/Functionals.scala:394`); `XXXInferComboCap` | | right |
 | 507 | checker's coercion attempt refuses an untyped function argument | C | medium | run argument inference inside `checkApplicableWithCoercion` (`Functionals.scala:296-305`); `XXXInferLambdaArg` | | right |
 | 509 | paths run one generic body at different instances where static type is wider | B | goes | deliberate: walk promotes by run-time types until it runs the checker (P-59, P-12) | | right |
@@ -61,11 +61,11 @@ Paths: W walk, C the compiled path, B both.
 | 591 | walk: two unrelated bounds give `BottomType` | W | large | walk has no intersection type (P-48 gives the intersection); `tests/XXXInferSeveralBoundsWalk.fss` | | right |
 | 592 | walk: a parameter fixed through another's bound takes its instance | W | decision | deliberate (F-141); the row: "Open for the curator: whether walk moves once it has one" | | right |
 | 612 | walk: above-bounded parameter whose bound names another stays `BottomType` | W | medium | meet `boundAtInstances` with the interval's upper end in `instanceOf`'s last loop (`EvaluatorBase.java:375`, `:397-399` at c124c6b65); `tests/XXXInferAboveBoundMentionsParamWalk.fss` | | right |
-| 616 | walk: two upper bounds from function arguments it cannot meet | W | large | needs an intersection type in walk (row 591); `tests/XXXInferAboveTwoBoundsWalk.fss` | | right |
+| 616 | walk: two upper bounds from function arguments it cannot meet | W | large | needs an intersection type in walk (R-591); `tests/XXXInferAboveTwoBoundsWalk.fss` | | right |
 | 675 | class loader computes a size beyond its kind (`prev[\0\]` is -1) | C | medium | a kind check in `Naming.foldSize`, which needs `nat`/`int` told apart (one spelling `XL_INTNAT`); `NatArithBeyondRun.test` asserts today's value and changes | | right |
 | 683 | checker counts two size parameters as different | C | decision | CONTESTED: which reading of "Types" is the curator's | | right |
 | 691 | checker accepts extra arguments to a generic call, code drops them | C | medium | arity check in the generic application path of the checker; no test | | right |
-| 705 | walk: an argument call gets no expected type | W | large | walk fixes no static argument by an expected type; tied to row 510's decision; `tests/XXXInferCallArgumentWalk.fss` | | right |
+| 705 | walk: an argument call gets no expected type | W | large | walk fixes no static argument by an expected type; tied to R-510's decision; `tests/XXXInferCallArgumentWalk.fss` | | right |
 | 712 | checker refuses a call over a caller's parameter with a closed trait and a ground bound | C | medium | `normConjunct`/`pNorm` distribution (`TypeAnalyzer.scala:776-800`) traced; the fix itself not given; `XXXInferCallerTwoGroundBoundsClosedTrait` | | right |
 | 714 | checker refuses an unfixed self-bounded parameter | C | large | not traced; the rule for such a bound is not described; `XXXInferUnfixedSelfBoundedParam` | | right |
 | 717 | walk: nested comprehension built at its elements' run-time types | W | large | an expected type for the inner clause form, which walk does not carry; `tests/XXXNestedComprehensionObjectElementsWalk.fss` | | right |
@@ -79,7 +79,7 @@ Paths: W walk, C the compiled path, B both.
 | 764 | checker: method's written `bool` static argument, `ClassCastException` | C | medium | keep a `bool` parameter a `BoolRef` in `FnNameInfo.normalizedSchema` (`compiler/codegen/FnNameInfo.java:168-206`, F-36); `XXXBoolStaticArgMethodWritten` | | right |
 | 767 | neither path infers a parameter written inside size arithmetic | B | large | a solver of size arithmetic; `XXXNatArithInferFromSum`, `tests/XXXNatArithInferFromSumWalk.fss` | | right |
 | 772 | compiled: `wrap` on `ZZ32` and `RR64` infers `Any` | C | goes | the prelude's `RR64` has no `coerce(x: ZZ32)`; waits for the one library (P-38) | | right |
-| 773 | checker lets a conditionally-extended member be called where the condition fails | C | medium | check the extension's `where` at a dotted call, as row 748's fix does for a method's own clause; no test | | right |
+| 773 | checker lets a conditionally-extended member be called where the condition fails | C | medium | check the extension's `where` at a dotted call, as R-748's fix does for a method's own clause; no test | | right |
 | 774 | walk and compiled run time read a conditional extension unconditionally | B | medium | read the clause in `Constructor.boundsUnread` (walk) and the run-time type test; changes walk's `<` on lists of tuples and floats (P-154); `tests/XXXConditionalExtensionTypeTestWalk.fss` | | right |
 | 776 | checker reports only the inner of two nested calls' ill-formed types | C | medium | key messages by the call's span (`TypeWellFormedChecker.scala:50-56`), which changes printed spans; `XXXStaticArgBoundNestedCall` | | right |
 | 777 | walk runs a dotted call that breaks a method's `where` on its object's parameter | W | medium | check the constraint at the dotted call; `tests/XXXWhereBoundDottedCallWalk.fss` | | right |
@@ -89,7 +89,7 @@ Paths: W walk, C the compiled path, B both.
 | 831 | front end refuses a comprises-where trait that declares a coercion | B | medium | `CoercionLifter.makeLiftedCoercion`'s return type (`CoercionLifter.scala:156`); a 12-line probe fix in `perf-probes/anyintegral-comprises-where/REPORT.md`; no test | | right |
 | 843 | walk: `List.map` over tuple elements cannot infer `G` | W | medium | walk's unify of a tuple-domain arrow with `E->G`; `tests/XXXListMapPairFunctionWalk.fss` | | right (reproduced) |
 | 850 | checker's exclusion reads parameters as invariant under `covariant` | C | decision | CONTESTED; variance is future work (P-62) | | right |
-| 854 | checker does not check bound order of static parameters | C | decision | CONTESTED; settled by phase 5's dispatcher design (row 538) | | right |
+| 854 | checker does not check bound order of static parameters | C | decision | CONTESTED; settled by phase 5's dispatcher design (R-538) | | right |
 | 868 | walk: a method's own where-clause variable, 'Missing type n' | W | medium | bind where-clause variables for methods as for top-level functions; `tests/XXXWhereVariableMethodWalk.fss` | | right |
 | 869 | walk: an object's or trait's own where-clause variable refused at use | W | medium | the same for object and trait clauses; `tests/XXXWhereVariableObjectWalk.fss` | | right |
 | 962 | compiled: a size of 2^31 or more read as a value raises `java.lang.Error` | C | decision | CONTESTED: refuse at load, raise `IntegerOverflow`, or not a `ZZ32` | | right |
@@ -103,7 +103,7 @@ Paths: W walk, C the compiled path, B both.
 | 1019 | walk: immutable top-level variable of arrow type keeps the generic function | W | small | in `Coercions.coerceToDeclared`, return `Fcn.received(ft, v)` where `ft.typeMatch(v)` holds, so the lazy cell of a typed top-level variable receives the instance; test `tests/XXXGenericFunctionTopLevelVariableWalk.fss` | `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Coercions.java:342-357` today, `if (ft.typeMatch(v)) return v;` at :346; its only caller is `env/LazilyEvaluatedCell.java:75`, the cell that `BuildEnvironments.forVarDecl1` makes with the declared type (:714-716); `Fcn.received` at `values/Fcn.java:74-78` changes only a generic function at an arrow type. The mutable top-level form already receives (`BaseEnv.java:333`, `:614`). Changes: `XXXGenericFunctionTopLevelVariableWalk` promoted (prints `done` today). | the repair is in `Coercions.coerceToDeclared`, which the cell calls, not in `forVarDecl4`'s check |
 | 1020 | walk: a local generic function, 'Missing type T' | W | medium | bind a local function's static parameters where its header is evaluated; `tests/XXXLocalGenericFunctionWalk.fss` | | right (reproduced) |
 | 1021 | walk: an unreceived generic function reference runs, instantiated per application | W | goes | design limit: it ends when walk runs the checker (P-12) | | right |
-| 1036 | walk: generic function at a declared arrow return type or arrow field stays generic | W | medium | the return form needs row 387's return conversion; the field form a `Fcn.received` at the field's binding; `tests/XXXGenericFunctionArrowReturnWalk.fss` | | right |
+| 1036 | walk: generic function at a declared arrow return type or arrow field stays generic | W | medium | the return form needs R-387's return conversion; the field form a `Fcn.received` at the field's binding; `tests/XXXGenericFunctionArrowReturnWalk.fss` | | right |
 | 1077 | walk: printing a `T^n` variable, 'Couldn't figure out ... <: Object' | W | medium | `FTypeMatrix.subtypeOf` against `Object` (`types/FTypeMatrix.java:42-43`); which value carries the type not traced; sibling of 24; no test | | right (reproduced) |
 | 1083 | walk does not coerce a function argument's arrow type | W | medium | arrow case in walk's coercions, as `CoercionDesugarer.scala:184` wraps; `tests/XXXArrowCoercionFnArgument.fss` | | right |
 | 1084 | compiled: arrow coercion of a `() -> T` function dies, `NoClassDefFoundError` | C | medium | the wrapper's parameter at domain `()` (`CoercionDesugarer.scala:165`, `:184`); not traced further; `XXXArrowCoercionThunk` | | right |
@@ -111,15 +111,15 @@ Paths: W walk, C the compiled path, B both.
 
 ## The `small` rows, by the file their fix edits
 
-- `ProjectFortress/src/com/sun/fortress/parser/OtherDecl.rats`: row 27 (the `dim` rule, :74-80).
-- `ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java`: row 366 (`rttiReference`, :114-132).
-- `ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java`: row 396 (`LocalMutableVar.pushValue` :550, `MutableTaskVarCodeGen.pushValue` :733).
-- `ProjectFortress/src/com/sun/fortress/nodes_util/NodeComparator.java`: row 761 (`subtypeCompareTo(StaticArg, StaticArg)`, :410-428).
-- `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Coercions.java`: row 1019 (`coerceToDeclared`, :346).
+- `ProjectFortress/src/com/sun/fortress/parser/OtherDecl.rats`: R-27 (the `dim` rule, :74-80).
+- `ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java`: R-366 (`rttiReference`, :114-132).
+- `ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java`: R-396 (`LocalMutableVar.pushValue` :550, `MutableTaskVarCodeGen.pushValue` :733).
+- `ProjectFortress/src/com/sun/fortress/nodes_util/NodeComparator.java`: R-761 (`subtypeCompareTo(StaticArg, StaticArg)`, :410-428).
+- `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Coercions.java`: R-1019 (`coerceToDeclared`, :346).
 
 ## The rows found `stale`
 
-None. The reproducers run (rows 18, 23, 27, 366, 387, 396, 471, 755, 761, 843, 1019, 1020, 1077) all still show their defects, as quoted above; the others were judged by reading.
+None. The reproducers run (R-18, R-23, R-27, R-366, R-387, R-396, R-471, R-755, R-761, R-843, R-1019, R-1020, R-1077) all still show their defects, as quoted above; the others were judged by reading.
 
 ## The rows whose text is wrong or too wide
 

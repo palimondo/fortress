@@ -678,7 +678,7 @@ object ExportChecker {
         equalBoolExprs(boolL, boolR) && liftedL == liftedR
       case (SOpArg(_, liftedL, opL), SOpArg(_, liftedR, opR)) =>
         equalIdOrOps(opL, opR) && liftedL == liftedR
-      // dimension and unit arguments are not built (ledger row 26)
+      // dimension and unit arguments are not built (ledger R-26)
       case _ => false
     }
 

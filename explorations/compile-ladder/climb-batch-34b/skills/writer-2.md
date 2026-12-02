@@ -53,7 +53,7 @@ I fixed 19 of the cold read's 21 flags and left 2, in one commit, `e8091fa2a4`. 
 ## Each flag
 
 - **Fixed:** F1, F2, F3, F4, F5, F6, F7, F8, F9, F11, F12, F13, F14, F15, F16, F18, F19, F20, F21. F15 was fixed as the flag proposes, with the `library.md` bullet kept.
-- **Left, F10** (does a `for` loop or a comprehension over a range also fail?). Ledger row 1099 and F-396 say "a reduction over a range" only. No test shows a loop failing, so the record does not settle it.
+- **Left, F10** (does a `for` loop or a comprehension over a range also fail?). Ledger R-1099 and F-396 say "a reduction over a range" only. No test shows a loop failing, so the record does not settle it.
 - **Left, F17** ("It is the longest track, so it sets the total time"). The task lets me edit another sentence only where my fix makes it false, and this one was not touched by my fixes. I cannot check whether it still holds: the gate's summary gives no time for each track.
 
 ## Decisions not taken

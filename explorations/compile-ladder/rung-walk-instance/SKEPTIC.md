@@ -6,13 +6,13 @@ Judged head: `5ff5ebf73` (branch `wip/rung-walk-instance`). The repair round's c
 
 ## 1. The refusal, part by part
 
-**F1, several declared bounds (home 2, row 591).** `ProjectFortress/tests/XXXInferSeveralBoundsWalk.fss` asserts the intersection for `witnessRed`, `witnessRound` and `pick2(Apple, Cherry)`. Through `harness-one.sh` on the worktree's build it fails at its first assertion, 'FAIL: J4/0:ZZ32 =/= J3/0:Red; ...' / ' OK Saw expected exception' (REPORT.md section 5.7; run at 01:32:55Z). The copy with the static arguments written prints 'PASS' / ' Missing expected failure' (REPORT.md section 5.7), so the key goes red on a fix. The copy also puts `Apple` and `Cherry` under a trait `Both`, as the ruling ordered, so that `pick2[\Both\]` exists. My `SkTwoBoundW` and `SkTwoBoundLone`, run again at `5ff5ebf73`, print what they printed at `8f5ac2199`: 'two bounds: ZZ32 clause (T is BottomType)' / 'one bound: Red clause', and 'Cannot unify Red ... with Round ... abm=T=(Red,Red)'.
+**F1, several declared bounds (home 2, R-591).** `ProjectFortress/tests/XXXInferSeveralBoundsWalk.fss` asserts the intersection for `witnessRed`, `witnessRound` and `pick2(Apple, Cherry)`. Through `harness-one.sh` on the worktree's build it fails at its first assertion, 'FAIL: J4/0:ZZ32 =/= J3/0:Red; ...' / ' OK Saw expected exception' (REPORT.md section 5.7; run at 01:32:55Z). The copy with the static arguments written prints 'PASS' / ' Missing expected failure' (REPORT.md section 5.7), so the key goes red on a fix. The copy also puts `Apple` and `Cherry` under a trait `Both`, as the ruling ordered, so that `pick2[\Both\]` exists. My `SkTwoBoundW` and `SkTwoBoundLone`, run again at `5ff5ebf73`, print what they printed at `8f5ac2199`: 'two bounds: ZZ32 clause (T is BottomType)' / 'one bound: Red clause', and 'Cannot unify Red ... with Round ... abm=T=(Red,Red)'.
 
-**F2, decision D3 (home 2, row 592).** `XXXInferThroughBoundWalk.fss` binds `ap(Apple)` and `apF(Apple)` without declared types and asserts `BoxU[Any]` and `BoxU[Fruit]`. It fails with 'FAIL: J11/0:BoxU[Apple] =/= J9/0:BoxU[Any]' and ' OK Saw expected exception', and its stand-in `ap[\Any, Apple\]`, `apF[\Fruit, Apple\]` passes. My `SkThroughBound` at the head still prints 'ap BoxU[Apple]' / 'apF BoxU[Apple]'. D3 now has its Departure line in `decision-record.md`, and the second box names it.
+**F2, decision D3 (home 2, R-592).** `XXXInferThroughBoundWalk.fss` binds `ap(Apple)` and `apF(Apple)` without declared types and asserts `BoxU[Any]` and `BoxU[Fruit]`. It fails with 'FAIL: J11/0:BoxU[Apple] =/= J9/0:BoxU[Any]' and ' OK Saw expected exception', and its stand-in `ap[\Any, Apple\]`, `apF[\Fruit, Apple\]` passes. My `SkThroughBound` at the head still prints 'ap BoxU[Apple]' / 'apF BoxU[Apple]'. D3 now has its Departure line in `decision-record.md`, and the second box names it.
 
-**F3, row 587 (home 2).** The pin was moved by `git mv` to `XXXInferUntypedLambdaResultWalk.fss`. The typed assertion stays first, and the untyped one asserts a supertype of `Apple` through `holdsApple`, whose four clauses are every supertype `Apple` has here. That is the judge's J1. It fails with 'FAIL: J2/0:no =/= J3/0:yes' and ' OK Saw expected exception', and its stand-in `thunk[\Apple\]` passes. My `SkLambda` at the head still prints 'untyped other' / 'untypedF other'.
+**F3, R-587 (home 2).** The pin was moved by `git mv` to `XXXInferUntypedLambdaResultWalk.fss`. The typed assertion stays first, and the untyped one asserts a supertype of `Apple` through `holdsApple`, whose four clauses are every supertype `Apple` has here. That is the judge's J1. It fails with 'FAIL: J2/0:no =/= J3/0:yes' and ' OK Saw expected exception', and its stand-in `thunk[\Apple\]` passes. My `SkLambda` at the head still prints 'untyped other' / 'untypedF other'.
 
-**J2, the two compiled pairs (rows 593, 594).** These are `XXXInferDependentBound` and `XXXGenericFunctionalMethodSelfSecond`, each with a link test and an XXX run test keyed on `REACHED`, never `PASS`. Run through `junit.sh` in the base copy, the links pass. The run tests print 'REACHED' and then 'FAIL:  BoxU[Number] =/= BoxU[ZZ32]' (the control `idS` passes first) or 'NoSuchMethodError', each followed by 'Saw expected failure' (REPORT.md section 5.7). Their stand-ins print 'PASS' / 'Did not see expected failure' (REPORT.md section 5.7).
+**J2, the two compiled pairs (R-593, R-594).** These are `XXXInferDependentBound` and `XXXGenericFunctionalMethodSelfSecond`, each with a link test and an XXX run test keyed on `REACHED`, never `PASS`. Run through `junit.sh` in the base copy, the links pass. The run tests print 'REACHED' and then 'FAIL:  BoxU[Number] =/= BoxU[ZZ32]' (the control `idS` passes first) or 'NoSuchMethodError', each followed by 'Saw expected failure' (REPORT.md section 5.7). Their stand-ins print 'PASS' / 'Did not see expected failure' (REPORT.md section 5.7).
 
 **Order.** The harness runs (01:32:55 to 01:34:30) came before the tests-only commit `211610c19` (01:34:59), and that commit came before any text edit (the first `inference.tex` edit is at 01:37:01, transcript `agent-a9a28e9d6896a7f91`). The round built nothing. Its own probes ran walk on this build and in the base copy (`RpInside`, `RpInside2`, `RpInside3`, `RpFJoin`).
 
@@ -54,9 +54,9 @@ No team test line and no demo is touched. The five repaired rows keep their home
 ## 4. Findings, none a refusal ground
 
 - The Rationale of Appendix I's entry names three kinds of departure by decision and three as defects. It leaves out D5, which the first box names: a lone parameter whose bound mentions a static parameter keeps the arguments' narrowest named common supertype, not its bound. The same holds for `decision-record.md` section 1.3. Required correction.
-- record.md's FACTS entry lists what stays at `BottomType` without row 588, which the first box names. Required correction.
+- record.md's FACTS entry lists what stays at `BottomType` without R-588, which the first box names. Required correction.
 - Moving the typed control `thunk(fn (): Apple => Apple)` into an XXX file leaves it ungated: an XXX file fails as expected whichever assertion fails. It was a control, not a repaired defect, and the ruling ordered it kept first, so this is not a correction.
-- `RpFJoin`: a lone F-bounded parameter over arguments with several minimal supertypes fails on the base and on the head, but the failure changed from the join's `InterpreterBug` to a unification error. D5's text says keeping the supertypes "keeps that case unchanged without P1". The verdict is unchanged; the failure is not. The round records it as a note on row 555 (home 3, decision R2). I list it as a stop below, so that Pavol sees it.
+- `RpFJoin`: a lone F-bounded parameter over arguments with several minimal supertypes fails on the base and on the head, but the failure changed from the join's `InterpreterBug` to a unification error. D5's text says keeping the supertypes "keeps that case unchanged without P1". The verdict is unchanged; the failure is not. The round records it as a note on R-555 (home 3, decision R2). I list it as a stop below, so that Pavol sees it.
 
 ---
 
@@ -69,7 +69,7 @@ Judged head: `8f5ac2199` (branch `wip/rung-walk-instance`). The last commit that
 **The one thing that must change.** Walk still departs from the instance rule in three cases, and none of them has a home or a sentence in the interpreter's boxes:
 - (a) A type parameter with several declared bounds whose meet walk cannot form. Unfixed, it is still `BottomType`. As a lone parameter over two arguments with several minimal supertypes, the call still fails.
 - (b) Decision D3. A type parameter that only another parameter's bound mentions takes the arguments' type. The chapter and the compiled path give it its bound.
-- (c) Row 587. It is pinned as home 3, but the chapter settles it.
+- (c) R-587. It is pinned as home 3, but the chapter settles it.
 
 Each needs a home 2 expected-failure test, shown through `harness-one.sh`, a provisional ledger row, and the corrected sentences in both boxes and in Appendix I (section 5). The repair needs no code change and no build.
 
@@ -119,20 +119,20 @@ All are my own programs, under `tmp/rung-walk-instance/skeptic/`, run at one thr
 | program | walk, head | walk, base | compiled | verdict |
 |---|---|---|---|---|
 | `SkUnfixed`: `mkS[\T extends String\]()`, `mkF[\T extends Fruit\]()`, `half("s")` (T unfixed beside a fixed S), `ovl(3)` (generic beside a plain overload), `Cell()` (a generic object's constructor) | String, Fruit, Number, Number, `Cell[Number]` | all `other` (BOTTOM) | String, Fruit, Number, Number, `Cell[Number]` | head = compiled = chapter |
-| `SkDep`: `dep[\S extends Number, U extends BoxU[\S\]\](z)` | `BoxU[\BoxU[\Int\]\]` | `BoxU[\BOTTOM\]` | `BoxU[BoxU[Number]]` (`SkDep3`) | head follows the chapter (walk's run-time `Int` for S). The compiled checker instantiates S at its bound Number: `idS(z)` is `BoxU[ZZ32]` but `depS(z)` is `BoxU[Number]` (`SkDep4.compiled.out`). That is a compiled defect against the chapter's narrowest rule: recommended row 3 |
+| `SkDep`: `dep[\S extends Number, U extends BoxU[\S\]\](z)` | `BoxU[\BoxU[\Int\]\]` | `BoxU[\BOTTOM\]` | `BoxU[BoxU[Number]]` (`SkDep3`) | head follows the chapter (walk's run-time `Int` for S). The compiled checker instantiates S at its bound Number: `idS(z)` is `BoxU[ZZ32]` but `depS(z)` is `BoxU[Number]` (`SkDep4.compiled.out`). That is a compiled defect against the chapter's narrowest rule: recommended R-3 |
 | `SkLone`: `pickU(Apple, Banana)`, `pickF(…)`, `pickU(Apple, Apple)`, `pickU(z, w)`, `pickU("s", z)`, `pick3(Apple, Banana, Apple)` | Any, Fruit, Apple, ZZ64, Any, Any | Fruit, Fruit, Apple, ZZ64, other, Fruit | Any, Fruit, Apple, ZZ64, Any, Any | head = compiled = chapter on all six |
 | `SkJoin`: `tup((Apple, Cherry))`, `tupR` (bound Red), `res` (two arrow results) | Any, Red, Any | the join InterpreterBug | Any, Red, `other` (not Apple, Cherry, Red, Round or Any) | tuple: head = compiled. Arrow results: the chapter does not say which supertype; the rung's box states walk's choice |
 | `SkJoinSib`: `<|Apple, Cherry|>`, `twoB(Apple)` | `<|Apple, Cherry|>`, ran | the join InterpreterBug | not run | the list literal is repaired too (its `opr <|[\E\] xs: E... |>` joins the varargs) |
-| `SkTwoBoundW`: `witness[\T extends { Red, Round }\]()` against `witnessOne[\T extends Red\]()` | `ZZ32 clause (T is BottomType)`, `Red clause` | BottomType, BottomType | refused (the compiled `ForbiddenException` takes an argument); `SkTwoBoundC` dies loading `Intersection??` (row 559), so the compiled path instantiates at the intersection | **finding F1** |
-| `SkTwoBoundLone`: `pick2[\T extends { Red, Round }\](Apple, Cherry)` | `Unification error … Cannot unify Red … with Round … abm=T=(Red,Red)` | the join InterpreterBug | dies at `Intersection??` (row 559) | **finding F1**: still fails under walk; the chapter gives Red ∩ Round |
+| `SkTwoBoundW`: `witness[\T extends { Red, Round }\]()` against `witnessOne[\T extends Red\]()` | `ZZ32 clause (T is BottomType)`, `Red clause` | BottomType, BottomType | refused (the compiled `ForbiddenException` takes an argument); `SkTwoBoundC` dies loading `Intersection??` (R-559), so the compiled path instantiates at the intersection | **finding F1** |
+| `SkTwoBoundLone`: `pick2[\T extends { Red, Round }\](Apple, Cherry)` | `Unification error … Cannot unify Red … with Round … abm=T=(Red,Red)` | the join InterpreterBug | dies at `Intersection??` (R-559) | **finding F1**: still fails under walk; the chapter gives Red ∩ Round |
 | `SkThroughBound`: `ap[\T, A extends T\](Apple)`, `apF[\T extends Fruit, A extends T\](Apple)` | Apple, Apple | Apple, Apple | Any, Fruit | **finding F2** (D3): head departs from the chapter and the compiled path, unstated |
 | `SkLambda`: `thunk(fn () => Apple)`, `thunkF[\T extends Fruit\](fn () => Apple)` | `other`, `other` (BOTTOM) | same | `BoxU[Apple]`, `BoxU[Apple]` | **finding F3**: the chapter's "never BottomType" settles it |
-| `SkMatch`: tuple typecase with no match, caught as `MatchFailure`; inside `try … finally`; caught as `CheckedException` | caught; caught + finally; caught as CheckedException | the ProgramError `typecase match failure given (Int,FlatString)` | caught; caught + finally; dies, `CompilerLibrary$MatchFailure` | head = compiled for MatchFailure. The `CheckedException` difference is row 590, gated |
+| `SkMatch`: tuple typecase with no match, caught as `MatchFailure`; inside `try … finally`; caught as `CheckedException` | caught; caught + finally; caught as CheckedException | the ProgramError `typecase match failure given (Int,FlatString)` | caught; caught + finally; dies, `CompilerLibrary$MatchFailure` | head = compiled for MatchFailure. The `CheckedException` difference is R-590, gated |
 | `SkMatchUncaught` | `…SkMatchUncaught.fss:4:24-6:4: MatchFailure`, exit 1 | `typecase match failure given Int`, exit 1 | `FortressException: class fortress.CompilerLibrary$MatchFailure …` | still loud; the matched type is no longer named |
-| `SkFnMethPlain`: an override in an object, an inherited default, written R, self in the second position (`tag(x: R, self)`), an own parameter nothing fixes (`mk[\R extends Number\](self)`) | 14, 11, 24, `t`, `BoxU[Number]` | `Missing type R` | 14, 11, 24, then `NoSuchMethodError … \=tag?1??…` | head right on all five. Compiled `tag`: recommended row 4 |
-| `SkFnMeth`: the above plus a generic trait's abstract generic functional method overridden in an object of `Holder[\String\]` | all six run, `conv h!` | `Missing type R` | `ZipException: duplicate entry … $conv…` | compiled: row 565's defect also for an override in an object: recommended row 5 |
-| `SkFnMeth2`: two traits each declaring `pick[\R\](self, …)`; `both[\R\](self, x: E, y: R)` of `Gen[\ZZ32\]` and `Gen[\String\]` | `Aa's pick`, `Bb's pick`, `3 r`, `s 4` | `Missing type R` | picks run; `both` `NoSuchFieldError` (row 564) | head right |
-| `SkDotted`: `Maker.mk[\Number\]()`, `Maker.id[\ZZ32\](3)` written; `Maker.id(3)` inferred | written run; inferred `** bug! Symbolic type T … is being matched to value 3` | same | runs | unchanged by the rung (row 21), as the box says |
+| `SkFnMethPlain`: an override in an object, an inherited default, written R, self in the second position (`tag(x: R, self)`), an own parameter nothing fixes (`mk[\R extends Number\](self)`) | 14, 11, 24, `t`, `BoxU[Number]` | `Missing type R` | 14, 11, 24, then `NoSuchMethodError … \=tag?1??…` | head right on all five. Compiled `tag`: recommended R-4 |
+| `SkFnMeth`: the above plus a generic trait's abstract generic functional method overridden in an object of `Holder[\String\]` | all six run, `conv h!` | `Missing type R` | `ZipException: duplicate entry … $conv…` | compiled: R-565's defect also for an override in an object: recommended R-5 |
+| `SkFnMeth2`: two traits each declaring `pick[\R\](self, …)`; `both[\R\](self, x: E, y: R)` of `Gen[\ZZ32\]` and `Gen[\String\]` | `Aa's pick`, `Bb's pick`, `3 r`, `s 4` | `Missing type R` | picks run; `both` `NoSuchFieldError` (R-564) | head right |
+| `SkDotted`: `Maker.mk[\Number\]()`, `Maker.id[\ZZ32\](3)` written; `Maker.id(3)` inferred | written run; inferred `** bug! Symbolic type T … is being matched to value 3` | same | runs | unchanged by the rung (R-21), as the box says |
 | `SkEmpty`, `SkEmpty2`, `SkE_*`: `<| |>`, `<| |>.addRight(3)`, `(<| |>) || <|1, 2|>`, `{}`, `{}.add("a", 1)`, `{} UNION {"b" |-> 2}`, `SUM[i <- <| |>] i` | `<||>`, `<|3|>`, `<|1, 2|>`, `{a|->1}`; UNION fails (`EmptyMap[\Any,Any\]`); `CastError` | the same, except `{}.add` fails (`k:BOTTOM`) and UNION fails on `EmptyMap[\BOTTOM,BOTTOM\]` | not run | no regression; one idiom repaired |
 
 ## 5. Findings
@@ -148,8 +148,8 @@ All are my own programs, under `tmp/rung-walk-instance/skeptic/`, run at one thr
       one bound: Red clause
 
 - As a lone parameter over an `Apple` and a `Cherry`, the call still fails, now with `Unification error: … Cannot unify Red(class …FTypeTrait) with Round(class …VarType) abm=T=(Red,Red)` (`SkTwoBoundLone.out`).
-- What the specification gives: the intersection of the upper bounds, "never BottomType" (`inference.tex`, section "The Static Arguments of a Call"). The compiled path instantiates at the intersection and dies loading it (row 559).
-- The bound mentions no type parameter, so this is the rung's half of row 424 and a residue of row 555. Walk has no intersection type to give, so it is home 2.
+- What the specification gives: the intersection of the upper bounds, "never BottomType" (`inference.tex`, section "The Static Arguments of a Call"). The compiled path instantiates at the intersection and dies loading it (R-559).
+- The bound mentions no type parameter, so this is the rung's half of R-424 and a residue of R-555. Walk has no intersection type to give, so it is home 2.
 - Text overclaims:
   - The box's "The interpreter instantiates a type parameter of a function that nothing at a call fixes at its bound" (`inference.tex:260-262`) is false for this case.
   - Appendix I's Effect "a call whose arguments have several minimal common supertypes runs where it stopped the interpreter" (`changes.tex:1788-1789`) is false for this case.
@@ -164,7 +164,7 @@ All are my own programs, under `tmp/rung-walk-instance/skeptic/`, run at one thr
   - neither box mentions it. The box at `inference.tex:260-262` says such a parameter takes its bound, without this exception.
 - The specification settles it, so it is home 2. Whether walk should move is Pavol's call (forPavol).
 
-**F3: row 587's home is 2, not 3 (refusal, part c).**
+**F3: R-587's home is 2, not 3 (refusal, part c).**
 - `InferUntypedLambdaResultWalk.fss:21` pins that `thunk(fn () => Apple)` instantiates at `BottomType` under walk.
 - The worker gives home 3 because the specification leaves an elided return type to whole-program inference. But the chapter states without condition that "Inference never instantiates a static parameter at BottomType" (`inference.tex`, section "The Static Arguments of a Call"), and the decision says "never Bottom".
 - The compiled path gives `BoxU[Apple]` for both `thunk` and `thunkF[\T extends Fruit\]` (`SkLambda.out`).
@@ -181,12 +181,12 @@ All are my own programs, under `tmp/rung-walk-instance/skeptic/`, run at one thr
 ## 7. The decisions on record (check 12)
 
 - **A type parameter the arguments do not fix takes its bound, never `Bottom`.** Built for the plain bound (`SkUnfixed`, `SkLone`, `SkJoin`, all equal to the compiled path).
-  - Not built: big operators (D2), F2 (D3), F1, and row 587. D2 and D3 are reversible stops, and the worker lists them.
+  - Not built: big operators (D2), F2 (D3), F1, and R-587. D2 and D3 are reversible stops, and the worker lists them.
   - F1 and F3 are cases the decision names ("never Bottom") that the landed text states wrongly or not at all. They are folded into the refusal.
   - The F-bounded half is not this rung's (P1 = not answered, `CLIMB-BATCH-9.md`, rung W's answers line). `XXXUnwrittenSumRungF.fss` keeps its expected failure (`h7.txt`).
 - **The implicit bound of an unbounded type parameter is `Any`.** Followed (`pickU`, `mkU`, `tup`).
 - **Walk chooses coercions on the value, for now.** Unchanged in the probes.
-- **Conversions never change which declaration runs.** Choice without coercion is the base's (D1). The coercion pass now finds a generic applicable at its bound (`either`, a reversible stop). Row 589, the base's wrong choice, is gated.
+- **Conversions never change which declaration runs.** Choice without coercion is the base's (D1). The coercion pass now finds a generic applicable at its bound (`either`, a reversible stop). R-589, the base's wrong choice, is gated.
 
 ## 8. Precedent, competing declarations, count, ledger (checks 5, 7, 10, 11)
 
@@ -194,9 +194,9 @@ All are my own programs, under `tmp/rung-walk-instance/skeptic/`, run at one thr
 - **Competing declarations (check 7).** I grepped every new Java name, the property and the ten test names across `src/com/sun/fortress/`, `compiler_tests/`, `library_tests/`, `tests/` and `Library/`. Each is found only in its own file. The exceptions are unrelated: `bigOperator` (the string constant in `DesugarerUtil.java` and `WellKnownNames.java`) and `instanceOf` (a Fortress function in three tests).
 - **Count (check 10).** The rung declares no count and names no table. `git diff --name-only fa14a190c...HEAD` lists no path outside `explorations/`, `Specification/`, `ProjectFortress/tests/` and `interpreter/evaluator/`.
 - **Ledger (check 11).** I searched for `not a singleton`, `Meet(`, `BOTTOM`, `functional method` and `EvaluatorBase`.
-  - Row 471 (walk's `Meet … not a singleton` for a tuple argument at an `Object` bound) is F1's sibling. It is not repaired, and it keeps its home 3.
-  - Row 511 is not moved by the rung.
-  - No existing row covers F1, F2 or recommended rows 3 to 5.
+  - R-471 (walk's `Meet … not a singleton` for a tuple argument at an `Object` bound) is F1's sibling. It is not repaired, and it keeps its home 3.
+  - R-511 is not moved by the rung.
+  - No existing row covers F1, F2 or recommended R-3, R-4, R-5.
 - **A possible overlap with rung K.** `FTraitOrObjectOrGeneric.java` is outside section 4's list for W, which names "the file of walk's generic-method instantiation". If K names it as its load-time file, the stop "any rung editing … a file section 4 of the record names as another rung's" is met. The worker flags it; the gather decides it at the merge.
 
 ## 9. The failure-mode question

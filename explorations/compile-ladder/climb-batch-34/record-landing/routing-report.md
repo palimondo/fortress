@@ -10,18 +10,18 @@ PLAN lines are numbered as at `f7c6c2cae`. New queue items are 606 to 615. This 
 - C30 | `PLAN.md:10`, "The live thread." | rewritten: the last landed gate is climb batch 34's (`285efad802`, its gate on `3ccd236f01`); a sentence on what run 1 built (F-392, F-393, F-325, F-394, F-395) and the rows it closed (993, 1076, 1078, 1090); the code generator refuses no declaration; the assumption forms gain rung P's partial call; "what the two paths still do differently" points at `reviews/batch-34-review.md`, section 1 | the review, Part 4 and section 4.
 - C31 | `PLAN.md:11`, "Landed." | rewritten: phase 4's first fifteen lines, the last at `285efad802` on 2026-11-20 | C34.
 - C33 | `PLAN.md:13`, "Next." | rewritten: run 1 landed, its review `2ea1ad1648`, the measure `8f7604e42c` with none refused; run 2, climb batch 34b, rung C, after the orientation and skill updates and the manifest worker; the rehearsal patch's pieces still to name; his word on A1 before run 2's briefs (item 608), holding no launch; item 597's default stands. The line's text from "Finding 1 of climb batch 33's review" on is unchanged | the review, Part 4, Part 5 and "The steps due".
-- C34, C47 | `PLAN.md`, new line 57, phase 4 | added: climb batch 34's line, in the form that `update.py` parses; rows 1093, 1094 and 1097 and P.judge.1's form join item 3 of the list for the batch after | the review, Part 4 and Part 5.
-- C35 | `PLAN.md:69`, F-34's line | rewritten: no declaration refused on `285efad802`, 754 emitted, against 1 on climb batch 33b's (row 1076, closed by rung T's `8e4cc0c16d`) and 13 on climb batch 33's run 1; the second zero reached on the patched scratch tree, row 874 the one wall, which climb batch 34b takes. The figure for climb batch 31b's run left the line | `measure-285efad802.txt`; the review, section 4.
-- C36 | `PLAN.md:71`, the rehearsal's walls | rewritten: row 993 leaves the list of walls; the last sentence says that rung G closed it (`51d6c49eb`), that row 874 goes with climb batch 34b, and that row 994 is item 1 of climb batch 34's list | rows.md, row 993.
-- C38 | `PLAN.md:73`, row 304 | rewritten: "beside F-34's kinds" cut, since F-34 has no kinds now | F-34 after C2.
+- C34, C47 | `PLAN.md`, new line 57, phase 4 | added: climb batch 34's line, in the form that `update.py` parses; R-1093, R-1094 and R-1097 and P.judge.1's form join item 3 of the list for the batch after | the review, Part 4 and Part 5.
+- C35 | `PLAN.md:69`, F-34's line | rewritten: no declaration refused on `285efad802`, 754 emitted, against 1 on climb batch 33b's (R-1076, closed by rung T's `8e4cc0c16d`) and 13 on climb batch 33's run 1; the second zero reached on the patched scratch tree, R-874 the one wall, which climb batch 34b takes. The figure for climb batch 31b's run left the line | `measure-285efad802.txt`; the review, section 4.
+- C36 | `PLAN.md:71`, the rehearsal's walls | rewritten: R-993 leaves the list of walls; the last sentence says that rung G closed it (`51d6c49eb`), that R-874 goes with climb batch 34b, and that R-994 is item 1 of climb batch 34's list | rows.md, R-993.
+- C38 | `PLAN.md:73`, R-304 | rewritten: "beside F-34's kinds" cut, since F-34 has no kinds now | F-34 after C2.
 - C40 | `PLAN.md:100`, the closing paragraph | rewritten: climb batch 34's run 1 landed; run 2, climb batch 34b, is planned (`CLIMB-BATCH-34.md`, section 4, rung C) | owed.md gave "section C"; the record's rungs are its section 4.
 - C77 | `PLAN.md:98`, his answers before the switch-over | rewritten: "374 to 376" is now "374, 376" | C53.
 - C42 | `PLAN.md:142`, item 71 | rewritten to the review's text, word for word | the review, section 2.
 - C43 | `PLAN.md:143`, item 72 | rewritten: "It is item 71's kind of question, and may merge with it." No merge made | the review, section 2 (:61).
-- C45 | `PLAN.md:874` and `:905` | rewritten: rows 1055 and 1056 with item 3 of climb batch 34's list, row 1054 with its item 2; row 1088 with item 3 | `CLIMB-BATCH-34.md`, "For the batch after, in this order".
-- C46 | `PLAN.md`, new line 296, "Off the path, parked" | added: row 1092, with the speed roadmap's `float` step, beside item 4; default parked | the review, Part 4 (:347); `ledger:1092`.
+- C45 | `PLAN.md:874` and `:905` | rewritten: R-1055 and R-1056 with item 3 of climb batch 34's list, R-1054 with its item 2; R-1088 with item 3 | `CLIMB-BATCH-34.md`, "For the batch after, in this order".
+- C46 | `PLAN.md`, new line 296, "Off the path, parked" | added: R-1092, with the speed roadmap's `float` step, beside item 4; default parked | the review, Part 4 (:347); `ledger:1092`.
 - C48 | `PLAN.md:910`, the group's opening | rewritten: names the lines that the review added, and that each line ends with its queue item and its old text is in PLAN-history | climb batch 33b's opening at `:898`.
-- C49 | `PLAN.md:913`, G.worker.1 | rewritten as told: the departure from P-146 and P-157 at row 1094, older than the batch; its repair with item 3; a getter so redeclared compiles (F-394); review-queue item 610 | the review, section 2 and Part 1, finding 3.
+- C49 | `PLAN.md:913`, G.worker.1 | rewritten as told: the departure from P-146 and P-157 at R-1094, older than the batch; its repair with item 3; a getter so redeclared compiles (F-394); review-queue item 610 | the review, section 2 and Part 1, finding 3.
 - C50 | `PLAN.md`, new line under "Climb batch 34, listed for his review" | added: the record's forks of run 1 that no other item holds, item 606 | the review, Part 4 (:349).
 - C51 | `PLAN.md`, new line under the same heading | added: finding A1, its three ways, the review's recommendation, default way 1, item 608 | the review, Part 1, A1.
 - C62 to C68 | `PLAN.md:912`, `:914` to `:918` | rewritten: each line gains its review-queue item (609, 611, 613, 612, 614, 615). `:917`'s evidence `PLAN.md:142` is repointed to "Pavol's answers", item 71 | checks.md, the one citation by line number.
@@ -30,7 +30,7 @@ PLAN lines are numbered as at `f7c6c2cae`. New queue items are 606 to 615. This 
 - C54 | queue item 376 | rewritten: one sentence, "It is item 375's kind of question, and may merge with it."; its default and Needed by unchanged.
 - C55 | queue item 400 | rewritten: one sentence on fork P1; it stays open as landed.
 - C56 | queue items 584 and 602, and the two group paragraphs | rewritten: 584's default and Needed by to items 2 and 3 of climb batch 34's list; 602's default, its head line and Needed by to item 3; the paragraph of climb batch 31b's group for 584; the paragraph of climb batch 33's group for 597, 601 and 602.
-- C57 | queue item 603 | rewritten: "Its cost" now places row 1088 with item 3 of climb batch 34's list.
+- C57 | queue item 603 | rewritten: "Its cost" now places R-1088 with item 3 of climb batch 34's list.
 - C58 | queue item 597 | rewritten: Needed by, "until climb batch 34b's landing, when it goes to part (a) if the fourteen components then compile to jars (set by the landing workflow)".
 - C59 | queue | filed as item 606, (c), "How batches run".
 - C60 | queue | filed as item 607, in (a), "Answered by a decision of his".
@@ -58,7 +58,7 @@ The review's "For the curator" (`reviews/batch-34-review.md:409`) still gives 14
 ## The "Needed by" lines that I set
 
 Each is marked "(set by the landing workflow)" in the queue. Their sources are owed.md's grounds.
-- 375 and 609: when item 3 of climb batch 34's list for the batch after is planned, with row 818's other forms.
+- 375 and 609: when item 3 of climb batch 34's list for the batch after is planned, with R-818's other forms.
 - 584: when the batch after climb batch 34 is planned, with items 2 and 3 of its list.
 - 597: until climb batch 34b's landing, when it goes to part (a) if the fourteen components then compile to jars.
 - 602: when the batch after climb batch 34 is planned, with item 3 of its list.
@@ -79,7 +79,7 @@ Item 608's "Needed by" is the review's ("The steps due before the batch after", 
 
 ## Defaults that the record does not hold
 
-- Row 1092's parked line: "Default: parked, with that step." The section's opening gives parking as the default of every line there; no source names a default for the row.
+- R-1092's parked line: "Default: parked, with that step." The section's opening gives parking as the default of every line there; no source names a default for the row.
 - Items 610, 612 and 615, "The other way": "None asked". The record gives no other way for them.
 - Item 611, "The other way: Repaired now", from the question's own words. Item 614, "Item 71 closed by him", from gather.1's default, "restated or closed by him".
 

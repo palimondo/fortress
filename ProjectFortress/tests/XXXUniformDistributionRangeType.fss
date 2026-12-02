@@ -1,4 +1,4 @@
-(* Must be refused: a uniform distribution's type parameter is its range's element type, so a ZZ64 distribution over the ZZ32 range 1:3 is not built (row 483). *)
+(* Must be refused: a uniform distribution's type parameter is its range's element type, so a ZZ64 distribution over the ZZ32 range 1:3 is not built (R-483). *)
 component XXXUniformDistributionRangeType
 import Random.{...}
 export Executable

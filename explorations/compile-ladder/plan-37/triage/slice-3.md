@@ -8,15 +8,15 @@ Counts by class: small 12, medium 57, large 12, decision 21, goes 2, stale 1.
 
 Runs of this triage (walk, `FORTRESS_THREADS=1`, at `120f21792c`, programs under the worker's `tmp/slice3/`, not committed):
 
-- row 127, `g4b_two_same.fss` from `22ea0cd90^`: `Top-level variable data is already declared.` at `:13:5-7`.
-- row 128, `g4b_capture.fss` from `22ea0cd90^`: `getter cannot modify a local function, data` at `:12` and `:20`.
-- row 372, `trait X extends Y end` with `trait Y extends X end`: `StackOverflowError`, 1023 frames of `FTraitOrObject.visitTrait(FTraitOrObject.java:253)`.
-- row 1118, `println(a APPROX b)` for two `Pt(1)`: `InterpreterBug ... ** bug! Expect all oprefs to be top level APPROX`.
-- row 1121, `t OPLUS f` for booleans: `Operator OPLUS is not defined.`
-- row 920, `(a, k) = (Leaf, 3) asif (Named, ZZ32)`: `RHS does not yield a tuple`.
-- row 878, `component FlatString export Executable` run alone in its folder: `java.lang.NullPointerException`.
-- rows 77 and 78, `bin/fortress compile` of `p20.fss` and `p10.fss` from `c69cb2064^`: `No such method Tree.tsum.` three times; `Could not check call to function tsum`, `Leaf->RR64 is not applicable to an argument of type Tree.`
-- row 297, the row's reduced copy (no `FlatArrays2`, `fill` made `tabulate`, rank-3 body `t`), with an empty private cache (`FORTRESS_CACHES` a new folder, 25 MB filled by the run): prints `(1) m^T = [0#3,0#2]` and `(2) t^T = [0#2,0#2,0#3]`, rc 0.
+- R-127, `g4b_two_same.fss` from `22ea0cd90^`: `Top-level variable data is already declared.` at `:13:5-7`.
+- R-128, `g4b_capture.fss` from `22ea0cd90^`: `getter cannot modify a local function, data` at `:12` and `:20`.
+- R-372, `trait X extends Y end` with `trait Y extends X end`: `StackOverflowError`, 1023 frames of `FTraitOrObject.visitTrait(FTraitOrObject.java:253)`.
+- R-1118, `println(a APPROX b)` for two `Pt(1)`: `InterpreterBug ... ** bug! Expect all oprefs to be top level APPROX`.
+- R-1121, `t OPLUS f` for booleans: `Operator OPLUS is not defined.`
+- R-920, `(a, k) = (Leaf, 3) asif (Named, ZZ32)`: `RHS does not yield a tuple`.
+- R-878, `component FlatString export Executable` run alone in its folder: `java.lang.NullPointerException`.
+- R-77 and R-78, `bin/fortress compile` of `p20.fss` and `p10.fss` from `c69cb2064^`: `No such method Tree.tsum.` three times; `Could not check call to function tsum`, `Leaf->RR64 is not applicable to an argument of type Tree.`
+- R-297, the row's reduced copy (no `FlatArrays2`, `fill` made `tabulate`, rank-3 body `t`), with an empty private cache (`FORTRESS_CACHES` a new folder, 25 MB filled by the run): prints `(1) m^T = [0#3,0#2]` and `(2) t^T = [0#2,0#2,0#3]`, rc 0.
 
 ## The table
 
@@ -24,19 +24,19 @@ Runs of this triage (walk, `FORTRESS_THREADS=1`, at `120f21792c`, programs under
 |---|---|---|---|---|---|
 | 68, component name must equal file name | both | decision | none: the specification's own note requires it (`Specification/basic/components/intro.tex:29`, `Specification-1.0-frozen/basic/components/intro.tex:19`); retiring the row is the curator's | | not a gap against the text: the note it cites states the rule |
 | 77, checker: dotted call on a closed trait of a method only its listed types declare | compiled | decision | P-60 gives coverage to the overloading rules only, "not in its general subtype test"; the call needs it there | | still shows (run above); the row does not name P-60's limit |
-| 78, checker: call on a closed trait whose overloads cover only its listed types | compiled | decision | as row 77: applicability at `Tree` is the subtype test that P-60 leaves out | | still shows (run above); does not name P-60 |
+| 78, checker: call on a closed trait whose overloads cover only its listed types | compiled | decision | as R-77: applicability at `Tree` is the subtype test that P-60 leaves out | | still shows (run above); does not name P-60 |
 | 112, `value object` with a `var` field | both | medium | refuse a `var` field in a value object (syntax check or checker, and walk), and redesign `Library/Lazy.fss:18`'s value object; no `XXX` test | | |
 | 124, fields before methods in an object body | both | decision | none: the grammar orders them (`GoInAnObject`); retiring is the curator's | | records the grammar's own rule, not a gap |
-| 125, a `property` after a method refused by the ordering check | both | small | `ProjectFortress/src/com/sun/fortress/nodes_util/NodeUtil.java`, `isFieldLike`: drop `d instanceof PropertyDecl`; no `XXX` test | `isFieldLike` is at `:1529-1534` with the `PropertyDecl` clause at `:1533`; `checkMembers` at `:1552-1569`, its only caller; the test can assert only that the message is no longer the ordering one, as properties then stop at row 122 | |
+| 125, a `property` after a method refused by the ordering check | both | small | `ProjectFortress/src/com/sun/fortress/nodes_util/NodeUtil.java`, `isFieldLike`: drop `d instanceof PropertyDecl`; no `XXX` test | `isFieldLike` is at `:1529-1534` with the `PropertyDecl` clause at `:1533`; `checkMembers` at `:1552-1569`, its only caller; the test can assert only that the message is no longer the ordering one, as properties then stop at R-122 | |
 | 126, a method cannot reach a getter by its naked name | walk | decision | none: `Specification/basic/traits.tex:438-439` says getters are called as `receiver.getterName`; retiring is the curator's | | records the text's rule, not a gap |
 | 127, object-expression fields registered as top-level names | both | small | `ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/ExprDisambiguator.scala`, the `SObjectExpr` case: save `inTraitOrObject`, set it true while walking `decls`, restore it; no `XXX` test | `SObjectExpr` case at `:329-348` never sets `inTraitOrObject`; `SVarDecl` case `:308-313` adds to `topVars` when it is false; the same flag keeps the object expression's methods out of `topFns` (`:287`), so the fix also stops its methods colliding with top-level names | |
 | 128, getter in an object expression inside a `do` block refused | both | small | `ProjectFortress/src/com/sun/fortress/parser_util/SyntaxChecker.java`, `forObjectExpr`: save `inBlock`, set it false for the object's members, restore it (and make `forBlock` restore, not clear); no `XXX` test | `forObjectExpr` `:170-174` sets only `inObject`; `forFnDecl` tests `inBlock` first (`:285-288`); `forBlock` `:340-344` sets `inBlock` false at its end, not to its old value | |
 | 313, singleton object's field initializer lazy compiled, eager under walk | both | medium | the code generator initialises a top-level object's fields in the component's initialisation order, not in its own `<clinit>`; no `XXX` test | | |
 | 320, api implemented by a component of another name does not link | both | large | the linker's api-to-component map (`Linker.whoIsImplementingMyAPI`) and the code generator's naming; several rungs | | |
-| 323, walk: object field initializer reads a later mutable top-level variable | walk | medium | force the `LazilyEvaluatedCell` where a reference reads it (`BuildEnvironments.java`), with rows 1023 and 1027, one mechanism; no `XXX` test for this form | | |
+| 323, walk: object field initializer reads a later mutable top-level variable | walk | medium | force the `LazilyEvaluatedCell` where a reference reads it (`BuildEnvironments.java`), with R-1023 and R-1027, one mechanism; no `XXX` test for this form | | |
 | 343, walk: exported top-level variable named like a library name (`shared`) is undefined | walk | medium | `BuildApiEnvironment.forVarDecl` binds the component's own declaration first; the static error of two declarations needs the checker too | | |
 | 354, checker refuses every api extender of a `comprises { ..., ... }` trait | compiled | medium | `TypeHierarchyChecker.scala` `:338-341`: two parts, (a) spare a listed extender, (b) refuse an unlisted one outside the component exporting the api (`rung-library-defects/REPORT.md`); `XXX3q.test`, `XXX10p.test` | | |
-| 357, `Library/IntMap.fsi` extends a trait whose clause is `{ ... }` alone | compiled | small | `Library/IntMap.fsi:20-22`: clause `comprises { NonEmptyIntMap[\Val\], ... }`; only after row 354 part (a) lands; no `XXX` test | clause at `IntMap.fsi:20-22`, extender at `:64`; the component's clause at `IntMap.fss:26`, as the row says (not re-run: no gated test compiles `IntMap`) | its capture is gone |
+| 357, `Library/IntMap.fsi` extends a trait whose clause is `{ ... }` alone | compiled | small | `Library/IntMap.fsi:20-22`: clause `comprises { NonEmptyIntMap[\Val\], ... }`; only after R-354 part (a) lands; no `XXX` test | clause at `IntMap.fsi:20-22`, extender at `:64`; the component's clause at `IntMap.fss:26`, as the row says (not re-run: no gated test compiles `IntMap`) | its capture is gone |
 | 371, walk: `excludes` not checked against `extends` | walk | medium | run the checker's two exclusion checks under walk at load (`FTraitOrObject`, or `TypeHierarchyChecker`'s rule ported); no `XXX` test | | |
 | 372, walk: cyclic trait hierarchy overflows the stack | walk | small | `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTraitOrObject.java`, `visitTrait`: an in-progress set, and a `ProgramError` 'Cyclic type hierarchy' at a type met again; no `XXX` test | `visitTrait` is at `:242-257`, recursing at `:253` with no mark (the run above: 1023 frames there); not checked whether the generic forms (`X[\T\] extends Y[\T\]`, `T[\X extends N\] extends T[\N\]`) overflow at the same frame | line numbers old (`:237-252`, `:245-247`) |
 | 375, compiled path cannot compile an object expression | compiled | large | lift object expressions to declarations before code generation (`Shell.getObjExprDesugaring`) or a `forObjectExpr`; `XXXObjExprRungS.test` | | |
@@ -44,7 +44,7 @@ Runs of this triage (walk, `FORTRESS_THREADS=1`, at `120f21792c`, programs under
 | 487, checker reads `comprises` at immediate subtypes only | compiled | large | a sound check at object declarations across units; P-44 and P-60 bound it | | |
 | 489, checker reads a subtrait's clause in its own variable names | compiled | decision | the row: the repair changes approved code (P-44, P-60), so it is the curator's | | |
 | 490, checker finds extenders by the simple text of a name | compiled | medium | `TypeHierarchyChecker.scala:410`: compare declarations (qualified names), not `getText`; no `XXX` test; the probes are gone | | |
-| 551, walk: `comprises` outside the main component not checked | walk | medium | `checkComprisesClauses` reads every unit's clauses (`BuildEnvironments.java`); blocked by the decisions of rows 595 and 596, which a fix would turn into load refusals; `XXXComprisesLibraryTraitUnlistedExtender.fss` | | |
+| 551, walk: `comprises` outside the main component not checked | walk | medium | `checkComprisesClauses` reads every unit's clauses (`BuildEnvironments.java`); blocked by the decisions of R-595 and R-596, which a fix would turn into load refusals; `XXXComprisesLibraryTraitUnlistedExtender.fss` | | |
 | 595, `Reflect[\T\]` below none of `Type`'s listed types | both | decision | the row: the repair is the curator's (`Reflect` below a listed type, or `Type`'s clause revised) | | |
 | 596, team tests extend `Exception` directly | both | decision | the row: a team-test edit, the curator's | | |
 | 597, walk: object expression not read against `comprises` | walk | medium | `ComprisesCheck.check` (`BuildEnvironments.java`) reads lifted object expressions' `extends` clauses; `XXXComprisesObjectExpressionUnlisted.fss` | | |
@@ -66,7 +66,7 @@ Runs of this triage (walk, `FORTRESS_THREADS=1`, at `120f21792c`, programs under
 | 841, walk compares no component with its apis | walk | goes | the row's home is P-12's step: walk runs the compiled checker, with its export check, after the switch-over | | |
 | 842, export check refuses a getter standing for an api field | compiled | small | `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala`, `equalMember` (or `handleOne` in `equalListMembers`): match an api's immutable `SVarDecl` by a component getter of its name, no parameters and its type (a `var` field by a getter and a setter); `compiler_tests/XXXExportFieldByGetter.test` | `equalMember` `:878-891` matches a field only by a field; `equalAbstractMember` `:862-875` has the reverse case to copy; `handleOne` `:835-851` emits 'different field'; the `XXX` test asserts that text and is promoted at the fix; a client's compiled read of the field through the getter is not tested | |
 | 844, export check drops `var` on an object parameter | compiled | decision | CONTESTED: whether the rule compares that `var` | | |
-| 870, walk: generic method's `where` on the trait's parameter, `ClassCastException` | walk | medium | `SingleFcn.createSymbolicInstantiation` (`:231`) reads a where clause on an enclosing parameter, with row 762; `XXXGenericMethodTraitWhereWalk.fss` | | |
+| 870, walk: generic method's `where` on the trait's parameter, `ClassCastException` | walk | medium | `SingleFcn.createSymbolicInstantiation` (`:231`) reads a where clause on an enclosing parameter, with R-762; `XXXGenericMethodTraitWhereWalk.fss` | | |
 | 878, walk: a program named like a library component, `NullPointerException` | walk | small | `ProjectFortress/src/com/sun/fortress/interpreter/Driver.java`, `injectTraitMembersForDesugaring`: where `getExportedCW` answers null, raise a `ProgramError` that names the clash (component X takes the name of api X, which it does not export); no `XXX` test | `api_cw = from_cw.getExportedCW(from_apiname)` at `:282`, dereferenced at `:316` (`getTopLevelRewriteNames`); `commandLineComponent` at `:476` puts the program's wrapper under its own name (`:494`); the run above gives the NPE | the dereference is at `:316`, not `:315` |
 | 928, walk: a program's object extends `JavaBufferedWriter` | walk | large | a design: `comprises` clauses naming private natives, or a refusal; nobody has chosen | | |
 | 1023, walk: typed top-level initializer reads a later mutable variable | walk | medium | with 323 and 1027: force the cell at a plain reference (`BuildEnvironments.java:722-723`); `XXXTopLevelVarForwardRead.fss` | | |
@@ -85,7 +85,7 @@ Runs of this triage (walk, `FORTRESS_THREADS=1`, at `120f21792c`, programs under
 | 216, `,` takes no operator declaration, `⌈ ⌊` are enclosers | both | decision | the APL design's note on the grammar; no defect named | | an APL design note, not a defect |
 | 255, a comparison of two scalars is a `Boolean` | walk | decision | APL design; the workaround is in place in `explorations/apl/base/AplCore.fss` | | not a defect of the tree |
 | 280, `⌈ ⌉ ⌊ ⌋` are enclosers | both | decision | as the Working Draft's operator appendix states; no defect named | | an APL design note, not a defect |
-| 297, `Array[\RR64,(ZZ32,ZZ32,ZZ32)\]` beside `Matrix` refused | walk | stale | none: the pair loads cold today (run above) | | the row says so itself; close it as found (the rank-2 pair is row 416) |
+| 297, `Array[\RR64,(ZZ32,ZZ32,ZZ32)\]` beside `Matrix` refused | walk | stale | none: the pair loads cold today (run above) | | the row says so itself; close it as found (the rank-2 pair is R-416) |
 | 342, walk caches a component before the overload check | walk | medium | `ComponentWrapper.populateOne`: run the check before the cache write (`:112`, `:121`) and on a cache hit; no `XXX` test | | |
 | 384, walk stringifies a rejected generic candidate's self argument | walk | small | `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java`, `inferAndInstantiateGenericFunction`: name the argument's type, not the value, in the 'Non-generic-instance type for self argument' message; no `XXX` test | the `else return error(errorMsg("Non-generic-instance type for self argument ", selfArg, ...))` is at `:959-962`; `errorMsg` concatenates eagerly (`ProgramError.java:48-54`); no test matches the text | line numbers old (`:876-879`) |
 | 430, walk's ambiguity message order varies | walk | medium | order the pair canonically (by source position) where the overload check iterates, or at each of its messages (`OverloadedFunction.java:601`, `:619`, `:1023`, `:1030`, `:2216`); `XXXInheritedOverload.fss` | | |
@@ -93,7 +93,7 @@ Runs of this triage (walk, `FORTRESS_THREADS=1`, at `120f21792c`, programs under
 | 465, walk: a component-only overload is callable through its api | walk | medium | cause not located | | |
 | 539, walk refuses the POPL 2019 overload set | walk | medium | `matchApart` reads supertypes (`OverloadedFunction.java`); `XXXOverloadExistentialMeetWalk.fss` | | |
 | 589, walk: generic not applicable at several minimal common supertypes | walk | decision | F-141 holds the repair for the curator | | |
-| 697, walk counts object-typed parameter lists as excluding | walk | medium | remove the shortcut (`OverloadedFunction.java:511`) with row 785's fix; `XXXReturnRuleObjectParamWalk.fss` | | |
+| 697, walk counts object-typed parameter lists as excluding | walk | medium | remove the shortcut (`OverloadedFunction.java:511`) with R-785's fix; `XXXReturnRuleObjectParamWalk.fss` | | |
 | 706, walk: generic reached only by its return type runs at its bound | walk | goes | P-12: walk gains the checker's static types after the switch-over | | |
 | 723, walk: generic functional method beside a plain one, 'Missing type T' | walk | medium | `GenericMethod.finishInitializing` (`GenericMethod.java:138-153`) reads parameter types with the method's own static parameters bound symbolically, as `FGenericFunction` does; one fix with 760; `XXXGenericFunctionalMethodBesidePlainWalk.fss` | | |
 | 735, walk keeps the first trait's inherited dotted declaration | walk | medium | refuse the pair (Meet Rule, P-181) in `Constructor` instead of `putIfAbsent`; `XXXDottedMethodMeetInheritedWalk.fss` | | |
@@ -105,15 +105,15 @@ Runs of this triage (walk, `FORTRESS_THREADS=1`, at `120f21792c`, programs under
 | 787, walk: pair excluding together refused where one has a `where` clause | walk | medium | read the where clause in `domainsExcludeTogether` (`:1013`) and `genericMeetCovered`; `XXXGenericPairWhereExcludesTogetherWalk.fss` | | |
 | 788, walk: object type over a static parameter read as excluding | walk | medium | withdraw the exclusion for a generic beside a plain declaration (`FType.excludesOtherSimply`, `OverloadedFunction.java:441`, `:470`); `XXXGenericObjectInstanceBesidePlainWalk.fss` | | |
 | 806, walk: function over `Index` beside one over a pair | walk | medium | compare lists of different lengths through the tuple rule (`OverloadedFunction.java:381`); `XXXIndexBesideTupleOverloadWalk` | | |
-| 807, walk: `=/=` and `assert` compare by identity a program's own `=` | walk | large | a library's call reaching a program's functional method: the cross-component dispatch of row 30 | | |
+| 807, walk: `=/=` and `assert` compare by identity a program's own `=` | walk | large | a library's call reaching a program's functional method: the cross-component dispatch of R-30 | | |
 | 893, walk: extender of a self-typed trait at a type it is not | walk | medium | the extender rule of P-146 at load; `XXXSelfTypeExtenderOtherTypeWalk.fss` | | |
 | 919, walk: a type assumption outlives its call | walk | medium | drop the `FAsIf` wrapper at a binding and at a branch's value (`BuildLetEnvironments`, `Evaluator`); `XXXAsIfBoundWalk.fss` | | |
-| 920, walk: binding a tuple under a type assumption | walk | small | `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildLetEnvironments.java`, `forLocalVarDecl`: unwrap an `FAsIf` (`getValue()`) before the `instanceof FTuple` test and bind the plain elements; `XXXAsIfTupleWalk.fss` | the test `if (!(val instanceof FTuple))` and the error are at `:105-106`; `FAsIf.getValue()` exists (`values/FAsIf.java`); the `XXX` test asserts `a.name` is "Leaf", so the elements must be bound unwrapped (as row 919's rule asks), not each wrapped at its assumed type | |
+| 920, walk: binding a tuple under a type assumption | walk | small | `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildLetEnvironments.java`, `forLocalVarDecl`: unwrap an `FAsIf` (`getValue()`) before the `instanceof FTuple` test and bind the plain elements; `XXXAsIfTupleWalk.fss` | the test `if (!(val instanceof FTuple))` and the error are at `:105-106`; `FAsIf.getValue()` exists (`values/FAsIf.java`); the `XXX` test asserts `a.name` is "Leaf", so the elements must be bound unwrapped (as R-919's rule asks), not each wrapped at its assumed type | |
 | 922, walk: generic method on an assumed receiver | walk | medium | the `Juxt` of a `Selection` on an `FAsIf` receiver (`Evaluator`); `XXXAsIfGenericMethodWalk.fss` | | |
 | 923, `=` declared on pairs and triples only | walk | decision | a library design: declare `=` on longer tuples or not; the plain test `StrictEquivalenceRuleWalk.fss` asserts today's `false` | | |
 | 936, walk: cover through a further `comprises` clause refused | walk | medium | the cover reads nested clauses (F-27); `XXXComprisesCoverNestedWalk.fss` | | |
 | 999, walk: two self-typed cases refused | walk | medium | `selfTypeParameter`, `traitMethod` in `OverloadedFunction.java`; no `XXX` test | | NEGATIVE-BOUNDED, by reading |
-| 1044, walk: plain declaration without a return type beside a generic | walk | medium | judge it by the Return Type Rule (`writesReturnType`, `OverloadedFunction.java:862`), with row 785; `XXXGenericBesidePlainObjectNoReturnTypeWalk.fss` | | |
+| 1044, walk: plain declaration without a return type beside a generic | walk | medium | judge it by the Return Type Rule (`writesReturnType`, `OverloadedFunction.java:862`), with R-785; `XXXGenericBesidePlainObjectNoReturnTypeWalk.fss` | | |
 | 1049, walk: Return Type Rule over an arrow type | walk | medium | the generic's instance at an arrow type in the load check; no test | | |
 | 1064, `typecase` tuple arm with an undefined name binds | both | decision | CONTESTED | | |
 | 1073, checker accepts two inherited getters of one name | compiled | medium | `OverloadingChecker.toMethodArrows` (`:210`) keeps getters; can change the library's verdicts; no `XXX` test | | |
@@ -138,11 +138,11 @@ Runs of this triage (walk, `FORTRESS_THREADS=1`, at `120f21792c`, programs under
 - `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala`: 768, 839, 842.
 - `ProjectFortress/src/com/sun/fortress/interpreter/Driver.java`: 878.
 - `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildLetEnvironments.java`: 920.
-- `Library/IntMap.fsi`: 357, only after row 354's part (a).
+- `Library/IntMap.fsi`: 357, only after R-354's part (a).
 
 ## The stale rows
 
-- 297: the row's reduced program loads and runs cold on `120f21792c`, `(1) m^T = [0#3,0#2]`, `(2) t^T = [0#2,0#2,0#3]`, rc 0, with an empty private cache. The row itself says so; it can close by that run. The rank-2 `Array` beside the rank-3 one is row 416.
+- 297: the row's reduced program loads and runs cold on `120f21792c`, `(1) m^T = [0#3,0#2]`, `(2) t^T = [0#2,0#2,0#3]`, rc 0, with an empty private cache. The row itself says so; it can close by that run. The rank-2 `Array` beside the rank-3 one is R-416.
 
 ## The rows whose text is wrong or too wide
 

@@ -1,7 +1,7 @@
-<!-- Climb batch 22c, rung A (rung-abstract-declared): row 816's repair by P-158; the export check counts every api member again, the components declare the 12 members their apis write abstract, and the specification's export rule is revised. -->
-# Rung A: an api member written abstract is declared in the component (P-158; row 816)
+<!-- Climb batch 22c, rung A (rung-abstract-declared): R-816's repair by P-158; the export check counts every api member again, the components declare the 12 members their apis write abstract, and the specification's export rule is revised. -->
+# Rung A: an api member written abstract is declared in the component (P-158; R-816)
 
-- problem: a compiled client's call of a member that an api writes `abstract` and the exporting component leaves out dies with `NoSuchMethodError`, which the export check passed (row 816, `explorations/fortress-gap-ledger.md:314`; `explorations/perf-probes/export-abstract-codegen/REPORT.md:5-23`); the planner's run a0, the check alone over the twelve: 'export 1', five entries (`explorations/coordinator/CLIMB-BATCH-22c.md:330`).
+- problem: a compiled client's call of a member that an api writes `abstract` and the exporting component leaves out dies with `NoSuchMethodError`, which the export check passed (R-816, `explorations/fortress-gap-ledger.md:314`; `explorations/perf-probes/export-abstract-codegen/REPORT.md:5-23`); the planner's run a0, the check alone over the twelve: 'export 1', five entries (`explorations/coordinator/CLIMB-BATCH-22c.md:330`).
 - spec: `Specification/basic/components/source-code.tex:381-399`, subsection "Export Statements", as this rung revises it; before, `Specification-1.0-frozen/basic/components/source-code.tex:380-385`.
 - precedent: the compiler prelude's `GeneratorZZ32`, which restates each method its api writes `abstract` bodyless (`Library/CompilerLibrary.fss:301-312` against `Library/CompilerLibrary.fsi:110-120`); the team's count, `5a68404fd:ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:767`; the team's `ignoreAbstract`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:606-619`.
 - deviation: an abstract api member is matched with the `abstract` modifier ignored, as the team's 2009 comparison did (`edb516dba`). The team's 2012 snapshot compared the modifiers whole (`5a68404fd:ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:790-801`). The rung follows P-158's "with a body or without one" (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:821-828`).
@@ -105,7 +105,7 @@ The Working Draft's export rule asks a satisfying declaration only "for each fie
   - the change;
   - the rationale: P-158, with the prelude (`CompilerLibrary.fsi:110-120`, `.fss:301-312`) and the team's check of 2009 and 2012;
   - the way back;
-  - the effect: the compiled checker's two messages, and walk's departure (row 841, which the gather numbers: `changes.tex:4361`);
+  - the effect: the compiled checker's two messages, and walk's departure (R-841, which the gather numbers: `changes.tex:4361`);
   - the original text, quoted from `Specification-1.0-frozen/basic/components/source-code.tex:380-385`;
   - route C: the same.
 - **The front matter's paragraph** (`Specification/fortress/preamble.tex:54-64`) speaks of the revisions in general and stays true.
@@ -199,7 +199,7 @@ Two programs in scratch, each an api, its component and a client:
 | `WalkAbsentApi` | `bin/fortress compile WalkAbsentApi.fss` | rc 0 | rc 255, 'due to missing members of the trait/object in the component' |
 | `WalkAbsent` | `compile WalkAbsent.fss`, then `run WalkAbsent` | compile rc 0; run rc 1, 'java.lang.NoSuchMethodError: 'com.sun.fortress.compiler.runtimeValues.FZZ32 WalkAbsentApi$T.f()'' | not reached: its api's component is refused |
 
-So walk loads and runs both components, the second answering a `String` where the api says `ZZ32` (row 841). The compiled path now refuses at compile time where it died at run time (row 816). The old code ran through `explorations/coordinator/tools/old-fortress.sh /home/user/fortress-base23 <tree>/tmp/old-caches`; the new code ran with a private copy of my tree's caches.
+So walk loads and runs both components, the second answering a `String` where the api says `ZZ32` (R-841). The compiled path now refuses at compile time where it died at run time (R-816). The old code ran through `explorations/coordinator/tools/old-fortress.sh /home/user/fortress-base23 <tree>/tmp/old-caches`; the new code ran with a private copy of my tree's caches.
 
 The compiled tests ran under `junit.sh` on the base's code and on the change (section 2).
 
@@ -208,12 +208,12 @@ The compiled tests ran under `junit.sh` on the base's code and on the change (se
 - In the specification: `Specification/basic/components/source-code.tex:380-385` (the base's lines), which this rung revises (section 4). No other.
 - In the record and the skill, for the gather and the skill writer (record.md, "Revival change"):
   - F-282 (`explorations/coordinator/FACTS.md:119`): "asks no definition for an api member written `abstract`"; "So a component may leave out, or declare at another header, a member its api writes `abstract`, and a client's call of it dies at run time"; and "That zero rests on the reading of `abstract` above, which P-158 replaces". Its test list names `ExportAbstractMemberAbsent`, now `XXXExportAbstractMemberAbsent`.
-  - F-286 (`FACTS.md:121`): "The component's trait ... declares 7 of them, none with a body, and leaves out `depth`, `isBalanced`, `verify`, `rangeContains`, `balanced`, `splitWithOffsets` and `split`", and "A compiled client's call of one of the seven members the component's trait does not declare is row 816's case."
+  - F-286 (`FACTS.md:121`): "The component's trait ... declares 7 of them, none with a body, and leaves out `depth`, `isBalanced`, `verify`, `rangeContains`, `balanced`, `splitWithOffsets` and `split`", and "A compiled client's call of one of the seven members the component's trait does not declare is R-816's case."
   - F-294 (`FACTS.md:128`): "asks a component to declare each field and non-abstract method ..., not its abstract methods", and "no revision note records it (P-95)". The text now asks for the declaration, in the revision form.
-  - F-53 (`FACTS.md:48`): "The export check's zero rests on its reading of `abstract` (row 816)".
+  - F-53 (`FACTS.md:48`): "The export check's zero rests on its reading of `abstract` (R-816)".
   - The skill's `references/library.md:44`: "It requires no component member for an api member written `abstract`."
   - The skill's `references/compiler.md:74`, the second trap of the compiled path: "The export check passes the exporting component."
-  - Row 816 (`explorations/fortress-gap-ledger.md:314`): its claim, which the gather closes.
+  - R-816 (`explorations/fortress-gap-ledger.md:314`): its claim, which the gather closes.
 
 ## 9. Points to report
 
@@ -223,7 +223,7 @@ The compiled tests ran under `junit.sh` on the base's code and on the change (se
 - Component traits or objects that the export check now refuses: in the compiler's prelude, none (the library order compiles all five, rc 0). In the compiled tests, only `ExportAbstractMemberAbsent`'s, turned to `XXXExportAbstractMemberAbsent` (`ant testQuick`, 0 failures).
 - Walk values and test verdicts: no walk test changes its verdict (683 and 130, no failure). Among the compiled tests, only `ExportAbstractMemberAbsent`'s verdict turns.
 - The specification's revised passage (`source-code.tex:381-399`), its Appendix I entry (`changes.tex:4301-4374`) and the decision record; every other sentence made false is listed in section 8.
-- Row 816 closes by `733d73574` with `XXXExportAbstractMemberAbsent`; the new row 841 is in record.md; `ExportAbstractMemberAbsent` was turned in commit `5eb595b66`.
+- R-816 closes by `733d73574` with `XXXExportAbstractMemberAbsent`; the new R-841 is in record.md; `ExportAbstractMemberAbsent` was turned in commit `5eb595b66`.
 - A file edited beyond those named: none. Within the named files, `source-code.tex` gains the label `\seclabel{export-statements}` (`:289`), which the Appendix I entry cites. The guard has a client component: `ExportAbstractMemberBodylessApi.fsi` and `.fss` stand beside `ExportAbstractMemberBodyless.fss` and `.test`, all in `ProjectFortress/compiler_tests/`.
 
 ## 10. Decisions
@@ -239,14 +239,14 @@ The compiled tests ran under `junit.sh` on the base's code and on the change (se
    - Mine; it changes no behaviour.
 4. **The guard `ExportAbstractMemberBodyless` is an api, its component and a client**, where the brief's shape puts `run()` in the exporting component.
    - Not taken: the single component.
-   - Evidence: row 816's death is a client's call compiled against the api (`explorations/fortress-gap-ledger.md:314`), which is the layout of ExportPrivateAbstractMember (`ProjectFortress/compiler_tests/ExportPrivateAbstractMember.fss`). The call is the same `invokeinterface` either way. Mine, reversible.
+   - Evidence: R-816's death is a client's call compiled against the api (`explorations/fortress-gap-ledger.md:314`), which is the layout of ExportPrivateAbstractMember (`ProjectFortress/compiler_tests/ExportPrivateAbstractMember.fss`). The call is the same `invokeinterface` either way. Mine, reversible.
 5. **The revised sentence adds a clause to the team's sentence and keeps the team's next sentence.**
    - Not taken: rewriting both sentences.
    - Evidence: the revision form keeps the original readable beside the change. Mine.
 6. **A label for the subsection**, `\seclabel{export-statements}`, so that the Appendix I entry cites it by `\secref`.
    - Not taken: naming the subsection in words, as `revival-covering` does.
    - Mine.
-7. **Row 841 with reproducer `none`**, its notes my walk runs.
+7. **R-841 with reproducer `none`**, its notes my walk runs.
    - Not taken: a gated `XXX` walk test with a `load_exception_contains` key. Walk has no message for the refusal yet, the test would need an api in `ProjectFortress/test_library/` (a file beyond those the brief names), and the row's home is P-12's step.
    - The brief allows either.
 8. **No speed-pass change**: the profile shows no gain in this rung's functions (section 5).
@@ -260,9 +260,9 @@ The compiled tests ran under `junit.sh` on the base's code and on the change (se
 
 ## 11. Defects, each with its home
 
-- **Row 816**: the export check accepted a component that leaves out an api's abstract member or declares it at another header, and the compiled client died with `NoSuchMethodError`. Home 1, repaired: asserted by `XXXExportAbstractMemberAbsent` and `XXXExportAbstractMemberOtherHeader`, guarded by `ExportAbstractMemberBodyless` and `ExportAbstractMemberDefined`.
+- **R-816**: the export check accepted a component that leaves out an api's abstract member or declares it at another header, and the compiled client died with `NoSuchMethodError`. Home 1, repaired: asserted by `XXXExportAbstractMemberAbsent` and `XXXExportAbstractMemberOtherHeader`, guarded by `ExportAbstractMemberBodyless` and `ExportAbstractMemberDefined`.
 - **The library's 12 undeclared members.** Home 1, repaired by the 12 lines: asserted by the distance stage (export 0) and the count stage.
-- **row 841**: walk compares no component with its apis. Home 3 in the brief's form: a ledger row with reproducer `none`, its notes the walk runs of section 7. The text settles the question (the export rule), but walk has no refusal to assert yet, and the row's home is P-12's step.
+- **R-841**: walk compares no component with its apis. Home 3 in the brief's form: a ledger row with reproducer `none`, its notes the walk runs of section 7. The text settles the question (the export rule), but walk has no refusal to assert yet, and the row's home is P-12's step.
 
 ## 12. For FACTS, commands, questions
 

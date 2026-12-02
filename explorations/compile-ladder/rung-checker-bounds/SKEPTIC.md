@@ -7,11 +7,11 @@ The change is the checker probe's two patches in `ProjectFortress/src/com/sun/fo
 - `normConjunct` (`:708-735`): a closed trait is expanded only against a conjunct that names no variable.
 - `pSubInner` (`:165-180`): two cases come before the union rule.
 
-The change does what the report says: rows 686, 687, 689 and 690 and 711 are repaired. Row 680's line was held by the record's own rule, and `impls/Decls.scala` is back at the base's text.
+The change does what the report says: R-686, R-687, R-689 and R-690 and R-711 are repaired. R-680's line was held by the record's own rule, and `impls/Decls.scala` is back at the base's text.
 
 My programs found four things that the record did not hold:
 
-1. Row 686's claim has a face that stays refused (712). It is a ground second bound with a `Box[\T\]` argument, and in it the checker still builds a union that holds the type variable. So the sentence "the change keeps every union the checker builds free of variables" is false as a general statement.
+1. R-686's claim has a face that stays refused (712). It is a ground second bound with a `Box[\T\]` argument, and in it the checker still builds a union that holds the type variable. So the sentence "the change keeps every union the checker builds free of variables" is false as a general statement.
 2. An overloading verdict moves, from accepted to refused (713). Appendix I lists the question behind it as not settled.
 3. Four faces that the change repairs had no test.
 4. One older defect (714) now refuses where the base used to crash.
@@ -30,7 +30,7 @@ Each of them now has a test and, where it needs one, a row in record.md.
       # seconds 378
 
   The table is the same as `explorations/compile-ladder/climb-batch-14/gate/checker-count.txt`: `diff` prints nothing.
-- Count, the whole component, with `body(i: I)` for that run only and row 680's line in (the worker's run 2, 11:13:23Z, load 3.13 at the start):
+- Count, the whole component, with `body(i: I)` for that run only and R-680's line in (the worker's run 2, 11:13:23Z, load 3.13 at the start):
 
       #total	43
       #locations	40
@@ -46,12 +46,12 @@ Each of them now has a test and, where it needs one, a row in record.md.
           class OT                     15 -> 14     (-1)  other body errors (one-off library slips and checker limits)
 
   The per-site `diff` against `distance-sites.tsv` differs only in the `squaredNorm` row at `FortressLibrary.fss:2493`.
-- Row 680's line was held by the record's rule ("If it prints no total or takes more than 690 s, do not land row 680's line", `explorations/coordinator/CLIMB-BATCH-15.md:154`), since 809 s > 690 s.
+- R-680's line was held by the record's rule ("If it prints no total or takes more than 690 s, do not land R-680's line", `explorations/coordinator/CLIMB-BATCH-15.md:154`), since 809 s > 690 s.
 
 **Test first (check 2).** I checked this in the worker's transcript.
 
 - The failing run, through `junit.sh base`, started 10:56:40Z and ended at 10:56:57Z. The first build of the edit (`ant compileAll`) started at 10:58:02Z. The run printed the lines that `recordedFailure` quotes and `Tests run: 30,  Failures: 18,  Errors: 0`.
-- The worker's last change of code was the revert of row 680's line, built from 11:28:14Z. The passing run, `junit.sh final` at 11:31:06Z, printed `OK (30 tests)`.
+- The worker's last change of code was the revert of R-680's line, built from 11:28:14Z. The passing run, `junit.sh final` at 11:31:06Z, printed `OK (30 tests)`.
 - `ant testQuick` ran from 11:38:23Z on the same code:
   - `Tests run: 1190, Failures: 0`, `86, 0` and `263, 0`;
   - `BUILD SUCCESSFUL`;
@@ -82,7 +82,7 @@ Each of them now has a test and, where it needs one, a row in record.md.
 - in `ProjectFortress/` (`.fss`, `.fsi`, `.test`, `.java` and `.scala` files);
 - on rungs B, L and O's branches.
 
-**The specification (check 9).** No sentence is made false by the code change. I grepped `Specification/` for rows 680 and 686 to 690 and for the three crash messages. The only hit is the rationale of `revival-paramtype` (`appendices/changes.tex:3324-3329`), which is history.
+**The specification (check 9).** No sentence is made false by the code change. I grepped `Specification/` for R-680 and R-686, R-687, R-688, R-689, R-690 and for the three crash messages. The only hit is the rationale of `revival-paramtype` (`appendices/changes.tex:3324-3329`), which is history.
 
 The sentence nearest my 713 is in "Passages not yet revised" (`appendices/changes.tex:3639-3644`). It lists the question as not settled. It describes the compiled checker's exclusion where a forced static argument fails a bound. It says nothing about an exclusion through a `comprises` expansion over a variable, so it stays true.
 
@@ -103,7 +103,7 @@ Walk is not changed by the rung.
 | ground bound `{K, Q}`, numeral converted (`f(A, 1)`) | PASS | `** bug! Applied a substitution to an And and got an Or` | PASS |
 | ground bound, Return Type Rule beside `f(x: K)` | PASS | `the return type of [\T extends K Q\]T->String ... should be a subtype of the` | PASS |
 | caller `T extends {K, Q}`, `Box[\T\]` argument, callee bound `K` alone | n/a | `[\T extends K\]Box[\T\]->T is not applicable to an argument of type Box[\T\].` | compiles |
-| caller and callee `{K, Q}`, `Box[\T\]` argument (row 686's ground face) | PASS | `... is not applicable to an argument of type Box[\T\].` | **the same refusal** |
+| caller and callee `{K, Q}`, `Box[\T\]` argument (R-686's ground face) | PASS | `... is not applicable to an argument of type Box[\T\].` | **the same refusal** |
 | `h(C)` with `C` outside the second bound, F-bounded and ground | Unification error (refused at run time) | `** bug! Applied a substitution to an And and got an Or` | `[\T extends K Q\]T->T is not applicable to an argument of type C.` |
 | `f[\T extends {K, R[\T\]}\](x: T)` beside `f(x: Z)`, `Z excludes {A, B}`, `C extends {K, Z}` | refused at load: `at least one pair of parameters must have excluding types` | PASS | **`Invalid overloading of f`** |
 | the same with the ground bound `{K, Q}` | PASS | PASS | PASS |
@@ -112,7 +112,7 @@ Walk is not changed by the rung.
 | `mk[\T extends R[\T\]\](x: K): Box[\T\]` (control) | PASS | `... is not applicable to an argument of type A.` | the same |
 | `z: A = h(A)` and `h(B)` at top level, ground bound | PASS | PASS | PASS |
 
-**The ground face of row 686 stays refused, and the checker builds a union holding the variable.** I traced it on the new build:
+**The ground face of R-686 stays refused, and the checker builds a union holding the variable.** I traced it on the new build:
 
     JAVA_FLAGS="... -Dfortress.debug.analyzer.subtype=true" bin/fortress compile SkGroundBoxMin.fss
     psub > (T, OR(AND(T,A),AND(T,B)), false), env=[T -> KindBinding(T,T extends K Q)][][]
@@ -125,7 +125,7 @@ Walk is not changed by the rung.
 - `pNorm` distributes their meet into `OR(AND(T,A),AND(T,B))` (`TypeAnalyzer.scala:696-699`), a union that holds `T`.
 - `T` is not found below that union.
 
-So the change keeps every union free of variables only over a bound that names the parameter. Row 686's claim ("a bound excluding one of its listed types") covers this face, and the brief and the probe both say that this face is still open. With the callee's bound `K` alone, the call checks.
+So the change keeps every union free of variables only over a bound that names the parameter. R-686's claim ("a bound excluding one of its listed types") covers this face, and the brief and the probe both say that this face is still open. With the callee's bound `K` alone, the call checks.
 
 I did not repair it, for two reasons:
 
@@ -151,7 +151,7 @@ So the head follows the paper that `advanced/overloading.tex`, section "Declarat
 ## 3. Where I differ from the worker's account
 
 - **Decision 2** argues that unkeyed expected failures "would stay green across the repair and not show it". That holds for the recursive compile test, which still fails after the repair, though with a refusal. It does not hold for the two typecheck tests: an `XXX` typecheck test whose typecheck succeeds is red. The keys are harmless, so I changed nothing.
-- **The recursive case is not home 2.** Its key asserts today's crash. The specification gives no answer for a cycle (`type-inference.tex` asks for inference over every elided type, and describes none). So the case is a test of today's behaviour under row 680, home 3 in form. Row 680's corrected claim spoke only of a sibling. In record.md it now covers a call of the function itself.
+- **The recursive case is not home 2.** Its key asserts today's crash. The specification gives no answer for a cycle (`type-inference.tex` asks for inference over every elided type, and describes none). So the case is a test of today's behaviour under R-680, home 3 in form. R-680's corrected claim spoke only of a sibling. In record.md it now covers a call of the function itself.
 - **The report's §1 and record.md** said that the change keeps the unions it builds free of variables. That holds for a bound that names the parameter, and not for a ground bound met with the parameter. I corrected record.md.
 
 ## 4. Corrections, each with its finding and its runs
@@ -159,7 +159,7 @@ So the head follows the paper that `advanced/overloading.tex`, section "Declarat
 None of my commits changes code. The old-code runs used `old-fortress.sh /home/user/fortress-base15 /home/user/fortress-bounds/tmp/old-caches junit <worktree>/ProjectFortress/compiler_tests/X.test ...`. The head runs used `ONE_JVM=1 explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh <label> ProjectFortress/compiler_tests ...`.
 
 1. **`c5570ada6`**: home-1 tests for four faces that the change repairs and that no test gated:
-   - `CoerceTwoGroundBoundsClosedTrait` and `ReturnRuleTwoGroundBoundsClosedTrait` (the ground faces of rows 687 and 690);
+   - `CoerceTwoGroundBoundsClosedTrait` and `ReturnRuleTwoGroundBoundsClosedTrait` (the ground faces of R-687 and R-690);
    - `InferCallerTwoGroundBoundsToClosedTrait` (a callee bounded by the closed trait alone);
    - `XXXCallOutsideTwoBoundsClosedTrait` (a call outside the bounds, where the base crashes).
 
@@ -182,9 +182,9 @@ None of my commits changes code. The old-code runs used `old-fortress.sh /home/u
 5. **`95a6ac9de`**: `XXXInferUnfixedSelfBoundedParam`, home 2 for 714. It reports `Saw expected failure` on the old code and on the head. Walk runs the program. `mk[\A\](A)` compiles and runs.
 6. **`7841ea0c8`**: record.md and REPORT.md.
    - The FACTS hand-over's union sentence is narrowed. It names the face that stays refused and the exclusion verdict that moves.
-   - Row 686 closes with its claim narrowed (297 characters).
-   - Row 680's corrected claim covers the recursive case (285 characters).
-   - Rows 712, 713 and 714 are added in the row template; each passes `ledger.py check --rows` but for its `?` number.
+   - R-686 closes with its claim narrowed (297 characters).
+   - R-680's corrected claim covers the recursive case (285 characters).
+   - R-712, R-713 and R-714 are added in the row template; each passes `ledger.py check --rows` but for its `?` number.
    - The handover and the revival change are corrected.
    - In REPORT.md: `fig-subtype.tick` has 133 lines, and section 10 gives the new homes.
 
@@ -194,10 +194,10 @@ Each correction is settled by the skill's "How a defect is recorded" (`tests-wri
 
 ## 5. Points to report
 
-- **Both count tables and their times; whether row 680's line landed.**
+- **Both count tables and their times; whether R-680's line landed.**
   - On the final code: count 1 in 378 s.
   - Over the whole component: 43 errors in 809 s, of which about 263 s went to the apis.
-  - Row 680's line did not land.
+  - R-680's line did not land.
 - **No patch changed from the probe's.** `InferUnionInstanceArg` is `PASS`.
 - **Sites.** No site comes or goes beyond `:2493`. The crash row stays, since the line is held.
 - **No checker file is edited beyond `TypeAnalyzer.scala`, and nothing in the library or walk.**
@@ -213,4 +213,4 @@ Each correction is settled by the skill's "How a defect is recorded" (`tests-wri
 - **712.** May the analyzer's normal form change so that a variable met with a ground bound's expansion stops making a union that holds the variable? No decision covers the normal form. The two ways are:
   - drop a union conjunct that another conjunct is below, before distributing (`TypeAnalyzer.scala:696-699`);
   - stop expanding ground meets, which the probe measured as clearing five of its programs but never ran through the tracks.
-- **The worker's two items stand.** Row 680's line is held on one measure under load, and F-53's rise waits on that line.
+- **The worker's two items stand.** R-680's line is held on one measure under load, and F-53's rise waits on that line.

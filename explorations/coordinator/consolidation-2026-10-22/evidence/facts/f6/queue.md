@@ -6,4 +6,4 @@ None. The judge held no entry. `proposals.md` puts no question to the curator fo
 
 ## Note on an item already in the queue
 
-- Item 58 (typing a call between two closed traits by the intersection is limited to families with no static parameters, row 543) stands. Applied F-76 now calls that limit a default that waits for the curator's review and points to item 58, where the record before called it "deliberate". If he takes the other way, the proof addendum's boundary, F-76's sentence on row 543 changes with the code. Item 58's "Home" can add FACTS F-76.
+- Item 58 (typing a call between two closed traits by the intersection is limited to families with no static parameters, R-543) stands. Applied F-76 now calls that limit a default that waits for the curator's review and points to item 58, where the record before called it "deliberate". If he takes the other way, the proof addendum's boundary, F-76's sentence on R-543 changes with the code. Item 58's "Home" can add FACTS F-76.

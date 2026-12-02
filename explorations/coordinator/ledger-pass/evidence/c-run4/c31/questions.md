@@ -1,6 +1,6 @@
 # Questions for the prober, chunk c31
 
-## Row 691: does the compiled path still drop a generic call's extra arguments, now that `fortress compile` bounds an unbounded type parameter by `Any`?
+## R-691: does the compiled path still drop a generic call's extra arguments, now that `fortress compile` bounds an unbounded type parameter by `Any`?
 
 The row's numbers were measured on a1a75716a, under the bound `Object`. Commit 1bc0a9083 (2026-10-30) moved `fortress compile` to the bound `Any` and rewrote the row from the tuple case only (`compile-ladder/rung-bound-any/REPORT.md` row `IdTuple`); the four-argument call itself was not run again, and the row's reproducer is `none`.
 
@@ -29,7 +29,7 @@ Outcomes:
 - the compile refuses `g(a, a, a, a)` (not applicable / arity): the generic half is fixed by 1bc0a9083 or a later commit; rewrite the claim to the juxtaposition half alone (`a(b)(c)(d)` on a generic ternary `opr juxtaposition`), which then needs its own run, or close if it too is refused.
 - anything else (crash, a different number): rewrite the claim to what it does.
 
-## Row 751: does the compiled checker still accept `apply2(g)` after 396e4ed8d (where-clause constraints checked in a comprises clause's opening) and 372b9bf6a?
+## R-751: does the compiled checker still accept `apply2(g)` after 396e4ed8d (where-clause constraints checked in a comprises clause's opening) and 372b9bf6a?
 
 Measured on 3aea3da53 and rung A's tree (2026-10-17); the checker's opening code changed after (396e4ed8d, 372b9bf6a, 5b11849c6, 108ab82d6, 1bc0a9083), and the reproducer is `none`.
 
@@ -61,4 +61,4 @@ Outcomes:
 
 ## XXX tests that may now pass
 
-- none believed to pass. The XXX tests of rows 592 (`tests/XXXInferThroughBoundWalk.fss`), 712, 714 and 776 (`compiler_tests/XXXInferCallerTwoGroundBoundsClosedTrait.test`, `XXXInferUnfixedSelfBoundedParam.test`, `XXXStaticArgBoundNestedCall.test`) are gated; the newest gate a12ab5c60 holds for the base, so each still fails as it asserts.
+- none believed to pass. The XXX tests of R-592 (`tests/XXXInferThroughBoundWalk.fss`), 712, 714 and 776 (`compiler_tests/XXXInferCallerTwoGroundBoundsClosedTrait.test`, `XXXInferUnfixedSelfBoundedParam.test`, `XXXStaticArgBoundNestedCall.test`) are gated; the newest gate a12ab5c60 holds for the base, so each still fails as it asserts.

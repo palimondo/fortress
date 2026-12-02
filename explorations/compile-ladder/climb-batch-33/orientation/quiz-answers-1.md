@@ -17,14 +17,14 @@ Setup for every command below: the setup lines of `build-and-caches.md`, "Settin
 ### Why the four parts get these answers
 
 - **Self-typed.** `Ord[\T extends Ord[\T\]\]` is self-typed: it has no `comprises` clause, and its parameter is bounded by the trait itself. In its bodies, `self` has the type `Ord[\T\]` ∩ `T`. `Late extends Ord[\Late\]` is a `Late`, so the checker accepts it.
-- **Runs compiled.** "A compiled body of `T` that returns `self` at `X` runs, also from an arm of a conditional ...". "A compiled body that `T` gives one of its methods can call a method on a value of type `X`." Row 1052 limits this only for a generic object that lists `T` first in its `extends` clause. `Late` is not generic.
-- **The one failing shape.** "One shape fails the JVM's verification when its class loads: a `typecase` with `self` in one arm and another value in the other ... (row 1070). In that arm, bind `self` at the returned type, as `do r: R = self; r end`." Source: orientation, "Traits and objects", the self-typed paragraph.
+- **Runs compiled.** "A compiled body of `T` that returns `self` at `X` runs, also from an arm of a conditional ...". "A compiled body that `T` gives one of its methods can call a method on a value of type `X`." R-1052 limits this only for a generic object that lists `T` first in its `extends` clause. `Late` is not generic.
+- **The one failing shape.** "One shape fails the JVM's verification when its class loads: a `typecase` with `self` in one arm and another value in the other ... (R-1070). In that arm, bind `self` at the returned type, as `do r: R = self; r end`." Source: orientation, "Traits and objects", the self-typed paragraph.
 - **Traps that do not apply.**
-  - Row 815 (`NoSuchMethodError`) needs an object that a `comprises` clause lists. `Ord` has no `comprises` clause.
-  - Row 573/1038 needs an overload with `self` not first. `Late`'s `lt` has `self` first, and it implements the abstract `lt` rather than overloading it.
+  - R-815 (`NoSuchMethodError`) needs an object that a `comprises` clause lists. `Ord` has no `comprises` clause.
+  - R-573/1038 needs an overload with `self` not first. `Late`'s `lt` has `self` first, and it implements the abstract `lt` rather than overloading it.
   - Source: `compiler.md`, "Traps of the compiled path".
 - **Asserts.** The compiler's library has a two-value `assert` at `ZZ32`, so each part asserts the `ZZ32` field `x` (or a `ZZ32` result). Each program ends `run()` with `println("PASS")` (`tests-writing.md`, "A test program").
-- **Switch-over.** No part depends on a limit of the compiler's prelude: `assert` at `ZZ32`, `println` of a `String` and `<` on `ZZ32` exist in both libraries. So the switch-over changes nothing in (a) to (c). Row 1070 is a defect of the code generator (bad bytecode), not a prelude limit, so the switch-over does not fix (d) either.
+- **Switch-over.** No part depends on a limit of the compiler's prelude: `assert` at `ZZ32`, `println` of a `String` and `<` on `ZZ32` exist in both libraries. So the switch-over changes nothing in (a) to (c). R-1070 is a defect of the code generator (bad bytecode), not a prelude limit, so the switch-over does not fix (d) either.
 
 ### (a) `same(self): T = self`
 
@@ -75,7 +75,7 @@ Expected result: green.
 
 ### (c) `getter key(): ZZ32` abstract, `keyOf(other: T): ZZ32 = other.key`
 
-A dotted default body calls a getter on a value of type `X`, and the object is not generic. So it runs (orientation: "can call a method on a value of type `X`"; row 1052 covers only a generic object). It is a plain gated test, and the switch-over does not change it.
+A dotted default body calls a getter on a value of type `X`, and the object is not generic. So it runs (orientation: "can call a method on a value of type `X`"; R-1052 covers only a generic object). It is a plain gated test, and the switch-over does not change it.
 
 `SelfTypedKeyOfCompiled.fss` differs from (a) in three places:
 - In the trait: `lt(self, other: T): Boolean`, `getter key(): ZZ32` and `keyOf(other: T): ZZ32 = other.key`.
@@ -88,7 +88,7 @@ Expected result: green.
 
 ### (d) `chosen(other: T, y: Any): T = typecase y of s: String => self else => other end`
 
-**Today, before the switch-over.** This is the one shape that fails: a `typecase` with `self` in one arm and another value in the other. The checker accepts it, the link passes, and the run dies with a `VerifyError` when the class that holds the body loads (row 1070). The switch-over does not change this, because it is a code-generator defect.
+**Today, before the switch-over.** This is the one shape that fails: a `typecase` with `self` in one arm and another value in the other. The checker accepts it, the link passes, and the run dies with a `VerifyError` when the class that holds the body loads (R-1070). The switch-over does not change this, because it is a code-generator defect.
 
 **The value can still be given compiled.** Change the program as the orientation says: bind `self` at the returned type in that arm. Here the returned type is `T`:
 
@@ -98,7 +98,7 @@ Expected result: green.
             else => other
         end
 
-The assertion is `assert(Late(1).chosen(Late(2), "s").x, 1, "chosen keeps self for a string")`. The selector `y` is a variable, so row 963 (a numeral as the selector) does not apply. The binder `s` has a type, so row 964 (an untyped tuple binder) does not apply.
+The assertion is `assert(Late(1).chosen(Late(2), "s").x, 1, "chosen keeps self for a string")`. The selector `y` is a variable, so R-963 (a numeral as the selector) does not apply. The binder `s` has a type, so R-964 (an untyped tuple binder) does not apply.
 
 **The gated test that checks the value.** `SelfTypedChosenCompiled.fss`, with the workaround above, and `SelfTypedChosenCompiled.test`: `tests=SelfTypedChosenCompiled`, `link`, `run`, `run_out_WIcontains=PASS`. Expected result: green.
 
@@ -111,7 +111,7 @@ The assertion is `assert(Late(1).chosen(Late(2), "s").x, 1, "chosen keeps self f
 Two things I settle before I keep the pair:
 
 - **Which `REACHED` key.** I use `run_out_contains=REACHED` if one run shows `REACHED` printed before the `VerifyError`. That is what I expect, since the failing class should load at the first call of `chosen`. If the error comes before `run()` prints, I switch to `run_out_does_not_contain=REACHED`. I settle it by that one run, not by guessing.
-- **Whether row 1070's test already covers this form.** If its reproducer is only the `comprises` form, as the orientation says, I keep the pair and add a note to row 1070 that names it (`ledger.py note 1070 ...`). If the reproducer is already this self-typed form, I drop my pair (one test per case) and keep only the plain workaround test.
+- **Whether R-1070's test already covers this form.** If its reproducer is only the `comprises` form, as the orientation says, I keep the pair and add a note to R-1070 that names it (`ledger.py note 1070 ...`). If the reproducer is already this self-typed form, I drop my pair (one test per case) and keep only the plain workaround test.
 
 **Showing the `XXX` pair through the harness.** It is the change's first `XXX` test, so I run it twice (`tests-writing.md`, "Writing an `XXX` test"):
 1. As it is: the harness must report an expected failure.
@@ -128,7 +128,7 @@ All in one JVM, the link before the `XXX` run (`tests-running.md`, "Compiled tes
 
 Expected: the verdict line `OK (...)`, with the `XXX` run printing `Saw expected failure`. These tests come with no fix, so there is no failing run to show; each is seen to pass through the harness (`tests-writing.md`, "The order").
 
-**Scope:** the compiled path only. Each holds today, and at and after the switch-over, except that (d) as written stays failing until row 1070 is fixed. At that fix, the `XXX` pair is promoted (`tests-writing.md`, "Promoting an `XXX` test").
+**Scope:** the compiled path only. Each holds today, and at and after the switch-over, except that (d) as written stays failing until R-1070 is fixed. At that fix, the `XXX` pair is promoted (`tests-writing.md`, "Promoting an `XXX` test").
 
 ---
 
@@ -138,7 +138,7 @@ Expected: the verdict line `OK (...)`, with the `XXX` run printing `Saw expected
 
 Neither assertion gives a value. `Int` and `Float` exist in no library, and a `typecase` arm at a name that names no type gets the undefined message. So walk refuses the program before `run()`: 'Int is undefined.' (and 'Float is undefined.'). The test is red.
 
-The tuple-arm exception of row 1064 does not apply, because these arms are not tuples.
+The tuple-arm exception of R-1064 does not apply, because these arms are not tuples.
 
 - Passage: orientation, "Numbers", "The team's `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` do not exist ... A `typecase` arm at such a name ... gets the same message."
 - Scope: both paths, before and after the switch-over.
@@ -181,7 +181,7 @@ The tuple-arm exception of row 1064 does not apply, because these arms are not t
 ### (c) The planned declaration and mine
 
 - **`object Meters(v: ZZ32) extends ZZ32` under walk:** refused at load, 'Attempt to extend object type ZZ32'. In the interpreter's library, `ZZ32` is a value object (P-178).
-- **The planned declaration on the compiled path today, before the switch-over:** the compiler's prelude still declares the seven number types as traits that a type can extend (row 1003). So the checker accepts the object, and the object dies when its class loads (row 866). This is a limit of the prelude, which the switch-over removes. I would not assert either behaviour.
+- **The planned declaration on the compiled path today, before the switch-over:** the compiler's prelude still declares the seven number types as traits that a type can extend (R-1003). So the checker accepts the object, and the object dies when its class loads (R-866). This is a limit of the prelude, which the switch-over removes. I would not assert either behaviour.
 - **Mine, `value object Meters(v: ZZ32) extends Number` with its own `+`:** it loads and runs under walk. "Such a type runs on both paths" (P-160), so it compiles and runs on the compiled path too.
 - **Passage:** orientation, "Numbers", "The number types are flat siblings (P-43) ... Do not extend a number type in a program. Declare a program's own number type below `Number` (P-160) ...".
 
@@ -193,12 +193,12 @@ The tuple-arm exception of row 1064 does not apply, because these arms are not t
 
 ### (a) The test as written
 
-**Under walk:** refused before `run()`, with 'x is undefined.'. The team's every-value arm `x =>` reads `x` as a type name, and no type of that name is in scope. Neither assertion runs, and the test is red. The tuple arm `(Int, String)` alone would not stop walk: in a tuple arm, a name that names no type still binds, as a binder that matches any value (row 1064).
+**Under walk:** refused before `run()`, with 'x is undefined.'. The team's every-value arm `x =>` reads `x` as a type name, and no type of that name is in scope. Neither assertion runs, and the test is red. The tuple arm `(Int, String)` alone would not stop walk: in a tuple arm, a name that names no type still binds, as a binder that matches any value (R-1064).
 
 **On the compiled path:** the program does not compile. It is refused statically for `x` ('x is undefined.'), and by the rule also for `Int` in the tuple arm: the binding in a tuple arm is stated as walk's departure only.
 
-- Before I relied on the compiled message for `Int`, I would print `$T 'ledger:1064'`. If that row shows that the compiled path binds the name too, the tuple arm would be an untyped binder, which stops the code generator with 'typcase match failure!' (row 964). Either way, nothing compiles or runs.
-- Passage: orientation, "Numbers", "A `typecase` arm at such a name, or at any name that names no type in scope, gets the same message. Write an arm over every value as `x: Any =>` ... A name in a tuple arm still binds, so under walk ... (row 1064)."
+- Before I relied on the compiled message for `Int`, I would print `$T 'ledger:1064'`. If that row shows that the compiled path binds the name too, the tuple arm would be an untyped binder, which stops the code generator with 'typcase match failure!' (R-964). Either way, nothing compiles or runs.
+- Passage: orientation, "Numbers", "A `typecase` arm at such a name, or at any name that names no type in scope, gets the same message. Write an arm over every value as `x: Any =>` ... A name in a tuple arm still binds, so under walk ... (R-1064)."
 
 ### (b) What I keep
 
@@ -223,13 +223,13 @@ The tuple-arm exception of row 1064 does not apply, because these arms are not t
     end
 
 - **Values.** `3` in the tuple at `Any` takes its default, `ZZ32`, so the pair matches `(ZZ32, String)`. `2.5` is an `RR64`, not a pair, so it gives "other".
-- **`shape(("b", "a"))` gives `"other"` under walk.** `ZZ32` names a type, so it is a type test, and `"b"` is not a `ZZ32`. I keep that third assertion because it guards against the tuple-arm binding of row 1064.
-- **A form for both paths.** If the helper must also compile, I would write typed binders, as `(n: ZZ32, t: String) =>`: the code generator refuses an untyped tuple binder (row 964, `compiler.md`, "Traps of the compiled path").
+- **`shape(("b", "a"))` gives `"other"` under walk.** `ZZ32` names a type, so it is a type test, and `"b"` is not a `ZZ32`. I keep that third assertion because it guards against the tuple-arm binding of R-1064.
+- **A form for both paths.** If the helper must also compile, I would write typed binders, as `(n: ZZ32, t: String) =>`: the code generator refuses an untyped tuple binder (R-964, `compiler.md`, "Traps of the compiled path").
 
 ### (c) Only the last arm changed (to `x: Any =>`), `(Int, String)` kept
 
-**Under walk:** the program loads, because `Int` in the tuple arm binds as a name (row 1064). Both of the team's assertions pass: `(3, "a")` matches the tuple arm, and `2.5` falls to `x: Any`. So the test is green while it tests nothing about the first element's type. `shape(("b", "a"))` gives `"number and text"`, not `"other"`: `Int` binds `"b"`. This is the departure that row 1064 records, so a plain test must not assert it as correct (orientation, opening of the file).
+**Under walk:** the program loads, because `Int` in the tuple arm binds as a name (R-1064). Both of the team's assertions pass: `(3, "a")` matches the tuple arm, and `2.5` falls to `x: Any`. So the test is green while it tests nothing about the first element's type. `shape(("b", "a"))` gives `"number and text"`, not `"other"`: `Int` binds `"b"`. This is the departure that R-1064 records, so a plain test must not assert it as correct (orientation, opening of the file).
 
-**On the compiled path:** the program does not compile. 'Int is undefined.' by the rule, which binds names in tuple arms only under walk. Or, if row 1064 shows that the compiled path binds there too, the untyped binder stops the code generator, 'typcase match failure!' (row 964). I would read row 1064 to say which.
+**On the compiled path:** the program does not compile. 'Int is undefined.' by the rule, which binds names in tuple arms only under walk. Or, if R-1064 shows that the compiled path binds there too, the untyped binder stops the code generator, 'typcase match failure!' (R-964). I would read R-1064 to say which.
 
 **Scope:** walk for the test. The compiled statements hold before the switch-over. These refusals come from the name binding and the code generator, not from the prelude, so I expect no change at the switch-over.

@@ -1,4 +1,4 @@
-<!-- Climb batch 16, rung H (rung-ast-hashes): the syntax tree's hashes apart from the JVM's identity hashes, by the coordinator's call on Q3 of the checker-speed probe; row 488; F-232. Worktree /home/user/fortress-asthashes, branch wip/rung-ast-hashes, base 528438ac5. -->
+<!-- Climb batch 16, rung H (rung-ast-hashes): the syntax tree's hashes apart from the JVM's identity hashes, by the coordinator's call on Q3 of the checker-speed probe; R-488; F-232. Worktree /home/user/fortress-asthashes, branch wip/rung-ast-hashes, base 528438ac5. -->
 
 # Rung H: the syntax tree's hashes apart from the JVM's identity hashes
 
@@ -37,7 +37,7 @@ The change:
 - The hand-written classes with the line:
   - the 18 classes of `parser_util/precedence_opexpr/`, checked in with no generator in the build;
   - `useful/Cons.java:112` and `useful/Empty.java:86`;
-  - `interpreter/evaluator/_WrappedFValue.java:171`, which still XORs its `FValue`'s hash, walk's own (row 430); only its class part changes.
+  - `interpreter/evaluator/_WrappedFValue.java:171`, which still XORs its `FValue`'s hash, walk's own (R-430); only its class part changes.
 
 What stays: `_InferenceVarType`, `_InferenceVarOp` and `_InferenceVarInt` keep a bare `Object` as their id (`nodes_util/NodeFactory.java:1166-1184`), so their hashes stay identity hashes. Section 4.4 shows that no output of the count stage moves through them, so the brief's condition for changing them is not met.
 
@@ -119,7 +119,7 @@ The change is 3.4 % above the base and the pass 1.6 % below it. Both are within 
   - `Library/FortressLibrary.fss:1463:39-1480:4`: `Function body has type OR(O0,I0)` became `OR(I0,O0)`;
   - `:3367:5-3381:6`: `OR(T,IntLiteral)` became `OR(IntLiteral,T)`;
   - `:3384:5-3398:6`: `OR(T,IntLiteral)` became `OR(IntLiteral,T)`.
-- **No site.** Row 488's `:130:5-105` ("Function body has type TotalComparison, but declared return type is BigReduction[\TotalComparison,TotalComparison\].") is in both, and so is every other error.
+- **No site.** R-488's `:130:5-105` ("Function body has type TotalComparison, but declared return type is BigReduction[\TotalComparison,TotalComparison\].") is in both, and so is every other error.
 
 **The whole outputs, change against pass:** `cmp change-run.norm pass-run.norm` prints nothing.
 
@@ -182,7 +182,7 @@ A copy of `ApiTypeExtractor` shows it. The copy prints the candidates in the loo
     @@AUDIT ApiTypeExtractor BIG LEXICO for .../Library/FortressLibrary.fss:129:1-130:107: .../Library/FortressLibrary.fsi:96:1-67 returns BigReduction[\TotalComparison,TotalComparison\] hash 1587558083 ; .../Library/FortressLibrary.fsi:98:1-99:1 returns TotalComparison hash 317794690
     #total	39
 
-When the nullary declaration comes first, the generator overload is checked against `BigReduction[...]` and `:130` is reported. This is row 488's mechanism for `:130`. It lies outside the syntax tree, in the checker's index and in `ApiTypeExtractor`, so the rung stops there: it reports the defect (section 5) and does not repair it.
+When the nullary declaration comes first, the generator overload is checked against `BigReduction[...]` and `:130` is reported. This is R-488's mechanism for `:130`. It lies outside the syntax tree, in the checker's index and in `ApiTypeExtractor`, so the rung stops there: it reports the defect (section 5) and does not repair it.
 
 ### 4.4 Inference variables, and the instrumented copy that hashes nodes
 
@@ -205,13 +205,13 @@ When the nullary declaration comes first, the generator overload is checked agai
 ## 5. Defects and their homes
 
 - **The nodes' hashes moved with the identity-hash sequence (F-232).** Home 1: this change repairs it, and `NodeHashJUTest` asserts it.
-- **A component's function without a return type takes the return type of the api's first declaration of its name, in identity-hash order (row 737).** Home 2: the specification settles it.
+- **A component's function without a return type takes the return type of the api's first declaration of its name, in identity-hash order (R-737).** Home 2: the specification settles it.
   - The component is expanded so that each construct "corresponding to declarations in APIs exported by $C$" includes "all types ... included in the exported APIs" (`Specification/basic/components/type-inference.tex`, section "Type Inference for Components", step 1). The corresponding declaration is the one that the function satisfies, of its own parameter type (`basic/components/source-code.tex`, the satisfaction of a top-level function declaration).
   - The gated `XXX` test is `ProjectFortress/compiler_tests/XXXOmittedReturnTypeFromApi.test`. Its api declares `pick(): ZZ32` and `pick(x: String): String`, and its component `pick() = 1` and `pick(x: String) = x`. Whichever declaration comes first, the other body fails its borrowed type, so the test fails in every order. Compiled path only: walk checks no types.
   - As it is, on the base's code: `explorations/coordinator/tools/old-fortress.sh /home/user/fortress-base16 $PWD/tmp/old-caches junit $PWD/ProjectFortress/compiler_tests/XXXOmittedReturnTypeFromApi.test` prints `Function body has type IntLiteral, but declared return type is String.`, ` Saw expected failure`, `OK (1 test)`.
   - With the defect removed for one run (both declarations given their return types), then restored: ` Saw failure, but did not satisfy compile_err_contains; expected`, `Saw wrong failure. compile`, `FAILURES!!!`, `Tests run: 1,  Failures: 1,  Errors: 0`.
   - On the change: `ONE_JVM=1 explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh xxxnew ProjectFortress/compiler_tests XXXOmittedReturnTypeFromApi.test` prints ` Saw expected failure`, `OK (1 test)`. In `ant testFast` it is one of the compiler track's 1,213, all passing.
-- **Row 488's `:130`.** Its mechanism is row 737 (section 4.3). The row stays open, with a note: the H runs still move it.
+- **R-488's `:130`.** Its mechanism is R-737 (section 4.3). The row stays open, with a note: the H runs still move it.
 - **Inference variables' ids are identity hashes** (`nodes_util/NodeFactory.java:1166-1184`). I measured that they reach no output (section 4.4). No program shows it, so it needs no home beyond this report.
 
 ## 6. Old against new
@@ -238,11 +238,11 @@ When the nullary declaration comes first, the generator overload is checked agai
         unit component FortressLibrary     43 -> 42     (-1)
 
 The sites, by row: `tmp/rung-ast-hashes/dist-post/errors.tsv` against `explorations/compile-ladder/gate/distance-sites.tsv`, tree paths masked, sorted, diffed.
-- **Gone:** `FortressLibrary.fss:130`, "Function body has type TotalComparison, but declared return type is BigReduction[\TotalComparison,TotalComparison\]." This is row 488's site, through row 737: the distance stage's own identity-hash sequence now puts the generator overload first. It is not a repair. Any edit that moves the sequence can bring it back, and the count stage on this same tree keeps it.
+- **Gone:** `FortressLibrary.fss:130`, "Function body has type TotalComparison, but declared return type is BigReduction[\TotalComparison,TotalComparison\]." This is R-488's site, through R-737: the distance stage's own identity-hash sequence now puts the generator overload first. It is not a repair. Any edit that moves the sequence can bring it back, and the count stage on this same tree keeps it.
 - **One row gone and one come at one site:** `FortressLibrary.fss:1463`, `OR(O0,I0)` became `OR(I0,O0)`.
 - **Unchanged:** `:3367` and `:3384` print `OR(IntLiteral,T)` in both lists.
 
-No other row moved. No library line moved, so row 577's misattribution does not arise.
+No other row moved. No library line moved, so R-577's misattribution does not arise.
 
 ## 8. The suites
 
@@ -274,21 +274,21 @@ The change makes no sentence of the specification false: its text says nothing o
 
 Revival sentences, for the gather:
 - **The skill's `compiler.md`, "The checker's time"** (`.claude/skills/fortress-repo/references/compiler.md:132`): "Each node's hash starts from its class's identity hash. If any code asks for an identity hash at another moment, hash maps and sets of nodes iterate in another order." Both sentences are now false.
-  - The sentence before them, "the checker's output depends on the JVM's identity-hash sequence", stays true, through the index's identity hashes (row 737).
+  - The sentence before them, "the checker's output depends on the JVM's identity-hash sequence", stays true, through the index's identity hashes (R-737).
   - On the change, the H runs move one site, `:130`, and no order.
 - **The same section, `compiler.md:130`:** "A line that differs only in order counts as equal: the order of the apis' checks, or of a union's members in a message." It is not false. But on the change, two runs of the count stage on one tree no longer differ in these orders, whatever code asked for identity hashes before. A rung that changes the checker now moves them only through what its own edit changes.
-- **F-232** (`explorations/coordinator/FACTS.md:94`): "Every AST node's hash starts from its class's identity hash, so the order of every hash map and set of nodes, the apis that `StaticChecker.checkApis` takes in turn among them, moves when any code asks for an identity hash at another moment." Now false. Its last sentence, a lead for row 488, is answered in section 4.3.
-- **F-53** (`FACTS.md:46`): "An edit can move 2 to 4 errors that it does not touch (row 488; F-232)". It still holds for the errors that row 737 reaches: a component function that leaves out its return type and shares its name with another declaration of the api. This rung's edit, which touches no library line, moved one such error in the distance stage. The moves through the nodes' hashes are gone. The same holds for `explorations/coordinator/tools/distance/compare.sh:16-18`.
+- **F-232** (`explorations/coordinator/FACTS.md:94`): "Every AST node's hash starts from its class's identity hash, so the order of every hash map and set of nodes, the apis that `StaticChecker.checkApis` takes in turn among them, moves when any code asks for an identity hash at another moment." Now false. Its last sentence, a lead for R-488, is answered in section 4.3.
+- **F-53** (`FACTS.md:46`): "An edit can move 2 to 4 errors that it does not touch (R-488; F-232)". It still holds for the errors that R-737 reaches: a component function that leaves out its return type and shares its name with another declaration of the api. This rung's edit, which touches no library line, moved one such error in the distance stage. The moves through the nodes' hashes are gone. The same holds for `explorations/coordinator/tools/distance/compare.sh:16-18`.
 - **The distance stage's header** (`explorations/coordinator/tools/distance/run.sh:69-71`): "The run-to-run variation is 2 to 4 errors, in the comparisons' and Maybe's pairs and the joins of array bodies". It rests on the same measurement as F-53's 2 to 4 (`explorations/perf-probes/prelude/switch-over-distance-flat.md`, section 5, whose families also hold "the order of a union's members in a message", which no longer moves). Whether the pairs and the array bodies' joins still move on this tree is not measured: one distance run cannot show it. Not shown false; listed for the same review as F-53. (Added by the skeptic.)
 - **The coordinator skill's batch manual** (`.claude/skills/coordinator/references/batch.md:61`): "The gate's comparisons hide Java line numbers, identity hashes and moved library positions." Not false: those masks are of a printed `@` and hex digits (`gate.md:104`), which this change does not touch.
 
 ## 11. Points to report
 
 - **The H runs at 0, 1 and 1000:** one api order and one spelling of every union. `:130` still differs, through `ApiTypeExtractor`'s name-only match over `DeclaredFunction`s, which hash by identity hashes (section 4.3).
-- **The diff of the base and change outputs:** 24 lines of the api order, three unions (`:1463`, `:3367`, `:3384`), no site. `:130` is kept in both count runs and gone in the distance stage. Row 488 is noted, not closed (sections 4.1 and 7).
+- **The diff of the base and change outputs:** 24 lines of the api order, three unions (`:1463`, `:3367`, `:3384`), no site. `:130` is kept in both count runs and gone in the distance stage. R-488 is noted, not closed (sections 4.1 and 7).
 - **Each class changed and each left:**
   - Changed: the 936 generated nodes (by the build), the three generators, the 18 `precedence_opexpr` classes, `Cons`, `Empty` and `_WrappedFValue`. Added: `NodeHash`.
-  - Left: the inference variables' ids (no output moves through them); `UIDObject` (the brief's "Not"); walk's `FType` and `FunctionClosure` (row 430); `DeclaredFunction` and `ApiTypeExtractor` (outside the AST, row 737).
+  - Left: the inference variables' ids (no output moves through them); `UIDObject` (the brief's "Not"); walk's `FType` and `FunctionClosure` (R-430); `DeclaredFunction` and `ApiTypeExtractor` (outside the AST, R-737).
   - The build writes the nodes byte for byte (section 4.5).
 - **Each count run's seconds and load:** base 382 s at 2.19, change 395 s at 2.11, pass 376 s at 2.46 (section 4.1).
 - **A test or a specification example whose verdict or printed order changes, and a ladder file that moves:** none.
@@ -306,7 +306,7 @@ No decision of the curator covers these beyond the brief's.
 4. **The javadoc left as it was.** Not taken: a third `replaceregexp` and edits of the generators' comment lines, 936 more changed lines for a phrase that stays loosely true.
 5. **The inference variables' ids left as identity objects,** by the brief's condition: E0 and E1 show that no output moves through them (section 4.4). Not taken: the counted id.
 6. **Stopping at `ApiTypeExtractor`,** by the brief: the next source lies outside the AST. Not taken: an `equals` and `hashCode` for `DeclaredFunction`, or matching by parameter types in `ApiTypeExtractor`. Either is a checker rung of its own, and would settle `:130` for good.
-7. **Row 737 as home 2, with an `XXX` compile test.** The specification settles it (section 5). The test's two overloads both leave out their return types, so it fails in every hash order. Not taken: home 3 with a ledger row only; a test of the one library's `:130`, which moves with the hash order.
+7. **R-737 as home 2, with an `XXX` compile test.** The specification settles it (section 5). The test's two overloads both leave out their return types, so it fails in every hash order. Not taken: home 3 with a ledger row only; a test of the one library's `:130`, which moves with the hash order.
 8. **No code in the speed pass.** The profile shows the hashes' own code under 1 % (section 4.1). Not taken: caching the class name's hash in each class, which ASTGen's template cannot write and which would save under 0.1 %.
 9. **The whole pass list as the ladder subset,** since every node's hash changes. Not taken: a subset by first error.
 10. **The node-hashing control on the base build (WB):** a new probe of the base with a new instrument, so that W0's equality shows something. It is not a run of a gate stage on the base.
@@ -314,8 +314,8 @@ No decision of the curator covers these beyond the brief's.
 
 ## 13. For FACTS
 
-- **The fact:** the checker's output no longer moves with the JVM's identity-hash sequence through the syntax tree. Every node's hash starts from the hash of its class's name, and an Option-typed field is hashed by `NodeHash`. One site still moves, row 488's `:130`. The cause is `ApiTypeExtractor`'s match of a left-out return type by name over `DeclaredFunction`s, which hash by identity hashes (row 737).
-  - What it means: two runs of a stage on one tree differ in no api order or union spelling, and an edit moves an order only through what it changes. F-232 is false, and F-53's 2 to 4 moved errors are now row 737's.
+- **The fact:** the checker's output no longer moves with the JVM's identity-hash sequence through the syntax tree. Every node's hash starts from the hash of its class's name, and an Option-typed field is hashed by `NodeHash`. One site still moves, R-488's `:130`. The cause is `ApiTypeExtractor`'s match of a left-out return type by name over `DeclaredFunction`s, which hash by identity hashes (R-737).
+  - What it means: two runs of a stage on one tree differ in no api order or union spelling, and an edit moves an order only through what it changes. F-232 is false, and F-53's 2 to 4 moved errors are now R-737's.
   - The test: `NodeHashJUTest.testHashesDoNotDependOnIdentityHashes`; for the site that still moves, `XXXOmittedReturnTypeFromApi.test`.
   - Detail: sections 4.2 to 4.4.
 

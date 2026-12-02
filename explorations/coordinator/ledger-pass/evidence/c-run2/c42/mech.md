@@ -1,6 +1,6 @@
 # Mechanical check of c42, the writer's files, base c124c6b65
 
-## Row 59, rewritten (1054 characters)
+## R-59, rewritten (1054 characters)
 - lengths: row 1054 of 1,200, claim 216 of 300, notes 692 of 700
 - reproducer `none`: exists
 - citations:
@@ -9,7 +9,7 @@
 - in the old line, not in the new: `AtomicTopLevelVar`
 - every check passes
 
-## Row 79, rewritten (1065 characters)
+## R-79, rewritten (1065 characters)
 - lengths: row 1065 of 1,200, claim 205 of 300, notes 653 of 700
 - reproducer `none`: exists
 - citations:
@@ -17,7 +17,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 82, rewritten (684 characters)
+## R-82, rewritten (684 characters)
 - lengths: row 684 of 1,200, claim 132 of 300, notes 407 of 700
 - reproducer `none`: exists
 - citations:
@@ -27,7 +27,7 @@
 - in the old line, not in the new: `FortressBuiltin.fss:722`, `ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:286`
 - every check passes
 
-## Row 319, rewritten (1073 characters)
+## R-319, rewritten (1073 characters)
 - lengths: row 1073 of 1,200, claim 167 of 300, notes 693 of 700
 - reproducer `none`: exists
 - citations:
@@ -37,7 +37,7 @@
 - in the old line, not in the new: `CodeGen.java:4343-4360`
 - every check passes
 
-## Row 480, rewritten (1101 characters)
+## R-480, rewritten (1101 characters)
 - lengths: row 1101 of 1,200, claim 223 of 300, notes 691 of 700
 - reproducer `none`: exists
 - citations:
@@ -48,7 +48,7 @@
 - in the old line, not in the new: `Evaluator.java:415`, `Functionals.scala:1216-1223`, `row 476`
 - every check passes
 
-## Row 482, rewritten (1009 characters)
+## R-482, rewritten (1009 characters)
 - lengths: row 1009 of 1,200, claim 147 of 300, notes 620 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXExtremumRungJ.test`: exists
 - citations:
@@ -60,7 +60,7 @@
 - in the old line, not in the new: `Functionals.scala:1233-1242`
 - every check passes
 
-## Row 746, rewritten (992 characters)
+## R-746, rewritten (992 characters)
 - lengths: row 992 of 1,200, claim 257 of 300, notes 571 of 700
 - reproducer `ProjectFortress/tests/maybeTest.fss`: exists
 - citations:
@@ -72,13 +72,13 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 59: row 59: rewritten (1054 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 79: row 79: rewritten (1065 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 82: row 82: rewritten (684 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 319: row 319: rewritten (1073 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 480: row 480: rewritten (1101 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 482: row 482: rewritten (1009 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 746: row 746: rewritten (992 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 59: R-59: rewritten (1054 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 79: R-79: rewritten (1065 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 82: R-82: rewritten (684 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 319: R-319: rewritten (1073 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 480: R-480: rewritten (1101 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 482: R-482: rewritten (1009 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 746: R-746: rewritten (992 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 7 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

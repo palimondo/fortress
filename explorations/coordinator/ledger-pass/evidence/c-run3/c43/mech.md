@@ -1,13 +1,13 @@
 # Mechanical check of c43, the writer's files, base c124c6b65
 
-## Row 181, rewritten (952 characters)
+## R-181, rewritten (952 characters)
 - lengths: row 952 of 1,200, claim 216 of 300, notes 644 of 700
 - reproducer `none`: exists
 - citations: none with lines
 - in the old line, not in the new: `. Workaround: an APL glyph above the escape: the preparser cannot tokenise it, its token loop (`, `; probes`, `it also breaks their pairing. Retired first library, worktree of`
 - every check passes
 
-## Row 183, rewritten (976 characters)
+## R-183, rewritten (976 characters)
 - lengths: row 976 of 1,200, claim 196 of 300, notes 694 of 700
 - reproducer `none`: exists
 - citations:
@@ -18,7 +18,7 @@
 - in the old line, not in the new: `Literal.rats`, `Literal.rats:428`, `explorations/apl/probes-4b/y01_named.fss`, `⍎ ( SPACE e:Expr SPACE )`
 - every check passes
 
-## Row 196, rewritten (892 characters)
+## R-196, rewritten (892 characters)
 - lengths: row 892 of 1,200, claim 189 of 300, notes 611 of 700
 - reproducer `none`: exists
 - citations:
@@ -27,7 +27,7 @@
 - in the old line, not in the new: `TemplateParser.java`, `TemplateParser.java:106-137`
 - every check passes
 
-## Row 213, rewritten (993 characters)
+## R-213, rewritten (993 characters)
 - lengths: row 993 of 1,200, claim 125 of 300, notes 686 of 700
 - reproducer `none`: exists
 - citations:
@@ -38,14 +38,14 @@
 - in the old line, not in the new: `AplSyntaxB.fsi`, `AplSyntaxB.fsi:1:2: Variable a is not defined.`, `q08_g.fsi`, `q08_g.fsi:1:2:`
 - every check passes
 
-## Row 229, rewritten (1058 characters)
+## R-229, rewritten (1058 characters)
 - lengths: row 1058 of 1,200, claim 213 of 300, notes 629 of 700
 - reproducer `explorations/apl/rung-2/s07_chain.fss`: exists
 - citations: none with lines
 - in the old line, not in the new: `s07_chain.fss`, `s07_chain.fss:8:51-59: Variable apl is not defined.`
 - every check passes
 
-## Row 235, rewritten (942 characters)
+## R-235, rewritten (942 characters)
 - lengths: row 942 of 1,200, claim 236 of 300, notes 586 of 700
 - reproducer `explorations/apl/rung-3/t02_gram.fss`: exists
 - citations:
@@ -55,7 +55,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 236, rewritten (988 characters)
+## R-236, rewritten (988 characters)
 - lengths: row 988 of 1,200, claim 213 of 300, notes 689 of 700
 - reproducer `none`: exists
 - citations:
@@ -66,7 +66,7 @@
 - in the old line, not in the new: `explorations/apl/rung-3/t02_gram.out.5`
 - every check passes
 
-## Row 239, rewritten (982 characters)
+## R-239, rewritten (982 characters)
 - lengths: row 982 of 1,200, claim 245 of 300, notes 645 of 700
 - reproducer `none`: exists
 - citations:
@@ -74,14 +74,14 @@
 - in the old line, not in the new: `t07_juxt.fss:20:24-25: Variable apl is not defined.`
 - every check passes
 
-## Row 250, rewritten (998 characters)
+## R-250, rewritten (998 characters)
 - lengths: row 998 of 1,200, claim 217 of 300, notes 695 of 700
 - reproducer `none`: exists
 - citations: none with lines
 - in the old line, not in the new: `are Syntax Errors where the bare characters parse and match | NEGATIVE-VERIFIED | design limit (parser) | silent |`, `for`, `with the bare character; row 181's glyph-above rule does not apply to them.`, `| apl rung 5 |`
 - every check passes
 
-## Row 287, rewritten (951 characters)
+## R-287, rewritten (951 characters)
 - lengths: row 951 of 1,200, claim 276 of 300, notes 588 of 700
 - reproducer `none`: exists
 - citations:
@@ -91,16 +91,16 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 181: row 181: rewritten (952 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 183: row 183: rewritten (976 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 196: row 196: rewritten (892 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 213: row 213: rewritten (993 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 229: row 229: rewritten (1058 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 235: row 235: rewritten (942 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 236: row 236: rewritten (988 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 239: row 239: rewritten (982 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 250: row 250: rewritten (998 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 287: row 287: rewritten (951 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 181: R-181: rewritten (952 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 183: R-183: rewritten (976 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 196: R-196: rewritten (892 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 213: R-213: rewritten (993 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 229: R-229: rewritten (1058 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 235: R-235: rewritten (942 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 236: R-236: rewritten (988 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 239: R-239: rewritten (982 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 250: R-250: rewritten (998 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 287: R-287: rewritten (951 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 10 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

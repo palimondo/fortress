@@ -81,7 +81,7 @@ Search: all 2338 messages of `show.load()` (to 10-29T08:19), for "any integral",
 
 1. 09-21T01:36:42.293Z; quotes the coordinator's 01:16:50.879Z (`000:9426`), "The team sealed every level except one, AnyIntegral." Him: "Why are we reiterating this point? ... Why is this on the table as a question?" About the `comprises { ZZ }` seal on `AnyIntegral` (P-44's origin).
 2. 09-21T02:03:59.809Z; answers 01:59:26.210Z (`000:9537`), quoted: "Integral immediately extends AnyIntegral and is not in the list." Him: "Are there any other examples asking the numeric tower that would set precedent and teach us what this pattern should look like?" Same subject.
-3. 09-24T09:29:05.037Z; answers 09:15:45.447Z (`001:1261`). "any integral count" is the shift count of `ZZ32` (rows 380, 381), not the trait.
+3. 09-24T09:29:05.037Z; answers 09:15:45.447Z (`001:1261`). "any integral count" is the shift count of `ZZ32` (R-380, R-381), not the trait.
 4. 09-28T04:33:50.373Z; quotes the report of 04:07:01.891Z (`002:2731`): "One error needs a decision from you: AnyIntegral's comprises clause". Him: "Nine steps?" The decision that became P-44; it launched the probe.
 5. 09-28T07:03:30.391Z; answers the 04:53:06.475Z turn (`002:3281`), "the nine steps on `AnyIntegral`'s `comprises` clause". Him: "Is all the data that the integral, uh, any, sorry, any integral probe is now gathering required?" About how the probe was briefed.
 6. 09-28T07:11:10.705Z; answers 07:04:30.152Z (`002:3536`), "The `AnyIntegral` worker itself runs on untouched." Him: "steer the any integral worker only to the necessary measurements". Same.

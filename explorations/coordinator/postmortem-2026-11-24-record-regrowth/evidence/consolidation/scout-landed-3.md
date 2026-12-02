@@ -5,7 +5,7 @@
 2 Commit: first block 2026-11-10 11:39Z (no commit named); first commit named in history: d89fc0fda at 2026-11-10 13:49Z
 3 Cited by: no FACTS/POSITIONS entry; skills: fr/sources.md:1286
 4 Exists: found 3: conversions-coercions.tex, OverloadedFunction.java, NumeralLeftOfRR32Walk; not found: none. Rows: none named. 
-5 Said elsewhere: fr/revival-changes.md:103 "Where several declarations apply only by coercion and none is more specific, both paths stop: \"Ambiguous coercion\"."; fr/compiler.md:134 "'Ambiguous coercion in call to operator ='" (RR32, row 528). F-366 restates the numeral rule that F-349 defers to.
+5 Said elsewhere: fr/revival-changes.md:103 "Where several declarations apply only by coercion and none is more specific, both paths stop: \"Ambiguous coercion\"."; fr/compiler.md:134 "'Ambiguous coercion in call to operator ='" (RR32, R-528). F-366 restates the numeral rule that F-349 defers to.
 6 Curator: none in history
 ### F-362
 1 Sources: compile-ladder/rung-parser-declarations/REPORT.md "What changed and why" ok; compile-ladder/rung-parser-declarations/REPORT.md "Programs run old against new" ok
@@ -26,7 +26,7 @@
 2 Commit: first block 2026-11-16 04:32Z (no commit named); first commit named in history: 567c36dad at 2026-11-16 06:44Z
 3 Cited by: F-58 F-280 F-341 F-349; skills: fr/sources.md:1305, fr/sources.md:1306, fr/sources.md:1307, fr/sources.md:1317, fr/sources.md:1329, fr/sources.md:1335
 4 Exists: found 9: FortressLibrary.fss, Functionals.scala, OverloadedFunction.java, NumeralMostSpecificCompiled, NumeralEqualsNumberCompiled, NumeralTieDefaultCompiled, NumeralMostSpecificWalk, NumeralEqualsNumberWalk, NotEqualNumeral; not found: none. Rows: 528 NEGATIVE-VERIFIED, 1016 NEGATIVE-VERIFIED, 1017 NEGATIVE-VERIFIED, 1059 NEGATIVE-VERIFIED. 
-5 Said elsewhere: fr/revival-changes.md:105 "a call with a numeral runs the declaration that fits the numeral's default type, unless the numeral's coercion reaches another declaration whose declared parameter types are strict subtypes of the first one's."; fr/compiler.md:134 (rows 1059, 528); F-349 and F-341 restate parts; F-58, F-280 cite it.
+5 Said elsewhere: fr/revival-changes.md:105 "a call with a numeral runs the declaration that fits the numeral's default type, unless the numeral's coercion reaches another declaration whose declared parameter types are strict subtypes of the first one's."; fr/compiler.md:134 (R-1059, R-528); F-349 and F-341 restate parts; F-58, F-280 cite it.
 6 Curator: 2026-11-16 07:45Z (block text; review of the batch's choice, from HELD.md "Held in chat (2026-11-16)"): he said "Good. Makes sense. Same with point 3, 4." The block says it is a review, not a stated decision; POSITIONS unchanged.
 ### F-367
 1 Sources: compile-ladder/rung-generic-function-value/REPORT.md "The rule as built" ok; compile-ladder/rung-generic-function-value/REPORT.md "Runs to report, not tests" ok
@@ -40,7 +40,7 @@
 2 Commit: first block 2026-11-16 04:37Z (no commit named); first commit named in history: 567c36dad at 2026-11-16 06:44Z
 3 Cited by: F-58 F-398; skills: none
 4 Exists: found 10: Decls.scala, Decls.scala, CodeGen.java, MicroGptFlat.fss, LocalTupleBindingMixedTypes, XXXLocalTupleBindingMixedRefused, TopLevelTupleBindingCompiled.test, TopLevelTupleBindingImport.test, TopLevelTupleBindingMixedTypes.test, XXXTopLevelTupleBindingType.test; not found: none. Rows: 1011 NEGATIVE-BOUNDED, 1029 FIXED, 1031 FIXED. 
-5 Said elsewhere: F-398 (walk binds a tuple binding's names from one run of its right side); F-58 (beta1 m site); fr/compiler.md:145 on tuple bindings to case/try numerals (row 1074, other point); no skill line states the top-level tuple binding.
+5 Said elsewhere: F-398 (walk binds a tuple binding's names from one run of its right side); F-58 (beta1 m site); fr/compiler.md:145 on tuple bindings to case/try numerals (R-1074, other point); no skill line states the top-level tuple binding.
 6 Curator: none in history
 ### F-372
 1 Sources: compile-ladder/rung-method-forwarders/REPORT.md "What changed and why" ok
@@ -54,28 +54,28 @@
 2 Commit: first block 2026-11-17 02:50Z (no commit named); first commit named in history: 7858d0e97 at 2026-11-17 07:11Z
 3 Cited by: no FACTS/POSITIONS entry; skills: fr/sources.md:1363, fr/sources.md:1365
 4 Exists: found 4: LabelExit, LabelExit.java, Exception, LabelExitCompiled; not found: none. Rows: 81 FIXED, 322 NEGATIVE-VERIFIED, 340 NEGATIVE-VERIFIED, 890 NEGATIVE-VERIFIED, 1040 NEGATIVE-VERIFIED, 1041 CONTESTED, 1042 CONTESTED. `Exception` is a type, not a path.
-5 Said elsewhere: fr/compiler.md:151 "An `exit` that runs after its `label` block has completed, from a function made in the block, ends a compiled program with the Java exception `LabelExit`, which no `catch` clause takes. Under walk, a `catch` clause of the library's `LabelException` takes it. ... (ledger row 1041)." (entry says row 1040: walk's `catch` of `Exception` takes the exit); F-401 (exit out of atomic).
+5 Said elsewhere: fr/compiler.md:151 "An `exit` that runs after its `label` block has completed, from a function made in the block, ends a compiled program with the Java exception `LabelExit`, which no `catch` clause takes. Under walk, a `catch` clause of the library's `LabelException` takes it. ... (ledger R-1041)." (entry says R-1040: walk's `catch` of `Exception` takes the exit); F-401 (exit out of atomic).
 6 Curator: none in history
 ### F-374
 1 Sources: compile-ladder/rung-atomic-expr-field/REPORT.md "What changed and why" ok; compile-ladder/rung-atomic-expr-field/REPORT.md "The bytecode" ok
 2 Commit: first block 2026-11-17 02:50Z (no commit named); first commit named in history: 7858d0e97 at 2026-11-17 07:11Z
 3 Cited by: no FACTS/POSITIONS entry; skills: fr/sources.md:1363, fr/sources.md:1364, fr/sources.md:1365
 4 Exists: found 5: MutableFValue, Lazy.fss, AtomicFieldCompiled, VarFieldCapturedCompiled, AtomicExprCompiled; not found: none. Rows: 112 NEGATIVE-VERIFIED, 319 FIXED, 322 NEGATIVE-VERIFIED, 641 NEGATIVE-BOUNDED, 875 FIXED, 1043 NEGATIVE-VERIFIED. 
-5 Said elsewhere: fr/compiler.md:103 "an object's `var` field in a cell that the object holds"; compiler.md:152 "two `value` objects with a `var` field, built alike, are not strictly equivalent: `V(1) === V(1)` is `false` (ledger row 112)."; SKILL.md:124 "the compiled code tracks each mutable variable that the block reads or writes, an object's `var` field among them."
+5 Said elsewhere: fr/compiler.md:103 "an object's `var` field in a cell that the object holds"; compiler.md:152 "two `value` objects with a `var` field, built alike, are not strictly equivalent: `V(1) === V(1)` is `false` (ledger R-112)."; SKILL.md:124 "the compiled code tracks each mutable variable that the block reads or writes, an object's `var` field among them."
 6 Curator: none in history
 ### F-375
-1 Sources: compile-ladder/rung-walk-value-bound/REPORT.md "What changed and why" ok; compile-ladder/rung-walk-value-bound/REPORT.md "Programs run old against new" ok; compile-ladder/rung-number-objects/REPORT.md "Every pair that walk refuses at load after the change and loaded before" ok; compile-ladder/rung-number-objects/REPORT.md "Programs run old against new" ok; compile-ladder/rung-walk-load-check-generic-numeral/REPORT.md "Row 1058: a tuple result at object arguments (fork L2)" ok
+1 Sources: compile-ladder/rung-walk-value-bound/REPORT.md "What changed and why" ok; compile-ladder/rung-walk-value-bound/REPORT.md "Programs run old against new" ok; compile-ladder/rung-number-objects/REPORT.md "Every pair that walk refuses at load after the change and loaded before" ok; compile-ladder/rung-number-objects/REPORT.md "Programs run old against new" ok; compile-ladder/rung-walk-load-check-generic-numeral/REPORT.md "R-1058: a tuple result at object arguments (fork L2)" ok
 2 Commit: first block 2026-11-17 02:51Z (no commit named); first commit named in history: 7858d0e97 at 2026-11-17 07:11Z
 3 Cited by: F-252 F-257; skills: fr/sources.md:1368
 4 Exists: found 7: GenericBesidePlainObjectReturnRuleWalk.fss, GenericBesidePlainObjectValidWalk.fss, GenericBesidePlainEveryInstanceWalk.fss, TraitGenericMethodValueBoundWalk.fss, OverloadedGenericValueBoundWalk.fss, NonValueBelowValueTypeWalk.fss, GenericBesidePlainTupleReturnWalk.fss; not found: none. Rows: 550 FIXED, 697 NEGATIVE-VERIFIED, 997 FIXED, 998 FIXED, 1044 NEGATIVE-VERIFIED, 1058 FIXED. 
-5 Said elsewhere: fr/interpreter.md:61 (walk refuses pairs 'fails the Return Type Rule' / 'Meet Rule'); fr/compiler.md:173 (checker refuses a generic beside a tuple-of-objects declaration that walk loads, row 1048); F-252, F-257 cite it.
+5 Said elsewhere: fr/interpreter.md:61 (walk refuses pairs 'fails the Return Type Rule' / 'Meet Rule'); fr/compiler.md:173 (checker refuses a generic beside a tuple-of-objects declaration that walk loads, R-1048); F-252, F-257 cite it.
 6 Curator: none in history
 ### F-377
 1 Sources: compile-ladder/rung-comprises-cast/REPORT.md "What changed and why" ok; compile-ladder/rung-self-arm-closure/REPORT.md "1. What changed and why" ok; reviews/model-comparison/probe-2026-11-18.md "Point 1" ok; reviews/model-comparison/probe-2026-11-18.md "Point 2" ok; compile-ladder/rung-checker-most-specific/REPORT.md "What changed and why" ok
 2 Commit: first block 2026-11-17 02:54Z (no commit named); first commit named in history: 7858d0e97 at 2026-11-17 07:11Z
 3 Cited by: F-225 F-408 F-406; skills: fr/sources.md:1355, fr/sources.md:1421, fr/sources.md:1447
 4 Exists: found 12: TraitSelfType, StandardTotalOrder (as a name in PrefixMap.fss), ComprisesValueAtListedTypeCompiled, ComprisesValueAtConditionalArmRun, ComprisesValueFromClosureRun, SelfTypeReturnSelfRun, SelfTypeReturnSelfAtTraitRun, SelfTypeArmRun, SelfTypeFromClosureRun, VarFieldAssignedSubtypeRun, ComprisesSelfListedTypeCompiled, ComprisesSelfAbstractFunctionalMethodCall; not found: none. Rows: 307 NEGATIVE-VERIFIED, 695 FIXED, 991 FIXED, 1050 FIXED, 1051 FIXED, 1070 NEGATIVE-VERIFIED. StandardTotalOrder is a trait in Library/FortressLibrary.fss.
-5 Said elsewhere: fr/revival-changes.md:41 "One shape fails the JVM's verification when its class loads: a `typecase` with `self` in one arm and another value in the other (row 1070)."; F-408, F-406, F-225 cite it.
+5 Said elsewhere: fr/revival-changes.md:41 "One shape fails the JVM's verification when its class loads: a `typecase` with `self` in one arm and another value in the other (R-1070)."; F-408, F-406, F-225 cite it.
 6 Curator: none in history
 ### F-378
 1 Sources: compile-ladder/rung-tuple-parameter/REPORT.md "The convention as built" ok
@@ -89,35 +89,35 @@
 2 Commit: first block 2026-11-17 09:20Z (no commit named); first commit named in history: 00dd16a89 at 2026-11-17 11:49Z
 3 Cited by: no FACTS/POSITIONS entry; skills: fr/sources.md:1402
 4 Exists: found 6: NumeralEndsBlockAfterDeclarationCompiled, BlockEndsInTupleOfNumeralCompiled, TupleBindingIfBranchesCompiled, NumeralJoinBeyondRange.fss, XXXNumeralJoinBeyondRange.test, NumeralEndsUntypedBlockCompiled; not found: none. Rows: 1060 FIXED, 1074 NEGATIVE-VERIFIED, 1075 NEGATIVE-VERIFIED. 
-5 Said elsewhere: no skill line states the compiled path's numeral at a block's end; fr/compiler.md:145 states rows 1074/1075's refusals (try ending in numerals; case/try numeral tuples at an untyped tuple binding); revival-changes.md:122 is walk's rule for a numeral's declared type, a related point.
+5 Said elsewhere: no skill line states the compiled path's numeral at a block's end; fr/compiler.md:145 states R-1074/R-1075's refusals (try ending in numerals; case/try numeral tuples at an untyped tuple binding); revival-changes.md:122 is walk's rule for a numeral's declared type, a related point.
 6 Curator: none in history
 ### F-382
 1 Sources: compile-ladder/rung-typecase-unbound-arm/REPORT.md "1. What changed and why" ok
 2 Commit: first block 2026-11-17 21:29Z (no commit named); first commit named in history: d3747846c at 2026-11-18 00:16Z
 3 Cited by: F-361 F-379; skills: fr/sources.md:1423, fr/sources.md:1447
 4 Exists: found 7: TypeDisambiguator.java, TypecaseUndefinedArmWalk.fss, TypecaseUndefinedNameInArmTypeWalk.fss, TypecaseTypeParamArmWalk.fss, XXXTypecaseUndefinedArmCompiled, XXXTypecaseUndefinedNameInArmTypeCompiled, TypecaseTypeParamArmCompiled; not found: none. Rows: 1064 CONTESTED. 
-5 Said elsewhere: fr/revival-changes.md:91 states row 1064 ("under walk `(NoSuchType, ZZ32) =>` takes `(\"s\", 3)`") and that an undefined type is 'Float is undefined.' on both paths; F-361 and F-379 cite F-382.
+5 Said elsewhere: fr/revival-changes.md:91 states R-1064 ("under walk `(NoSuchType, ZZ32) =>` takes `(\"s\", 3)`") and that an undefined type is 'Float is undefined.' on both paths; F-361 and F-379 cite F-382.
 6 Curator: none in history
 ### F-384
 1 Sources: compile-ladder/rung-kind-env-generic/REPORT.md "What changed and why" ok; compile-ladder/rung-kind-env-generic/REPORT.md "The one library's four declarations" ok
 2 Commit: first block 2026-11-17 21:31Z (no commit named); first commit named in history: d3747846c at 2026-11-18 00:16Z
 3 Cited by: F-281 F-181; skills: fr/sources.md:1433
 4 Exists: found 4: CodeGen.java, ComprisesWhereMemberCompiled.test, TypecaseGenericArmsCompiled.test, TypecaseTupleNamesCompiled.test; not found: none. Rows: 812 FIXED, 822 FIXED, 1066 FIXED, 1067 NEGATIVE-VERIFIED. 
-5 Said elsewhere: fr/compiler.md:157 "Where a `typecase` clause types its binder at a trait above the selector's object type, a method call on the binder fails the JVM's verification ... (ledger row 1067)."; F-386 (intersection cast the entry names); F-281, F-181 cite it.
+5 Said elsewhere: fr/compiler.md:157 "Where a `typecase` clause types its binder at a trait above the selector's object type, a method call on the binder fails the JVM's verification ... (ledger R-1067)."; F-386 (intersection cast the entry names); F-281, F-181 cite it.
 6 Curator: none in history
 ### F-385
 1 Sources: compile-ladder/rung-self-arm-closure/REPORT.md "1. What changed and why" ok; reviews/batch-33-review.md "2. The decisions that landed at a default" ok
 2 Commit: first block 2026-11-17 21:34Z (no commit named); first commit named in history: d3747846c at 2026-11-18 00:16Z
 3 Cited by: F-225; skills: fr/sources.md:1421, fr/sources.md:1431, fr/sources.md:1445, fr/sources.md:1447
 4 Exists: found 2: MethodInstantiater.java, SelfTypeParameterReceiverRun; not found: none. Rows: 1052 FIXED. 
-5 Said elsewhere: fr/revival-changes.md:41 "For a generic object that lists `T` first in its `extends` clause, no test covers such a body (row 1052)." (row 1052 is FIXED; the entry's second limit is a generic object); F-225 cites it.
+5 Said elsewhere: fr/revival-changes.md:41 "For a generic object that lists `T` first in its `extends` clause, no test covers such a body (R-1052)." (R-1052 is FIXED; the entry's second limit is a generic object); F-225 cites it.
 6 Curator: none in history
 ### F-386
 1 Sources: compile-ladder/rung-intersection-receiver/REPORT.md "1. What changed and why" ok; compile-ladder/rung-intersection-receiver/REPORT.md "5. Programs run old against new" ok
 2 Commit: first block 2026-11-17 21:36Z (no commit named); first commit named in history: d3747846c at 2026-11-18 00:16Z
 3 Cited by: F-76 F-384; skills: none
 4 Exists: found 2: CoverageReturnMethodCall.test, TypecaseBinderMethodCall.test; not found: none. Rows: 1072 NEGATIVE-VERIFIED. 
-5 Said elsewhere: fr/compiler.md:158 "The checker refuses a call on `x'` of a method of `X`'s bound ... (ledger row 1072). Call it on the selector"; compiler.md:160 on a function expression typed by an intersection (row 559); revival-changes.md:41 on `self`'s intersection type; F-76, F-384 cite it.
+5 Said elsewhere: fr/compiler.md:158 "The checker refuses a call on `x'` of a method of `X`'s bound ... (ledger R-1072). Call it on the selector"; compiler.md:160 on a function expression typed by an intersection (R-559); revival-changes.md:41 on `self`'s intersection type; F-76, F-384 cite it.
 6 Curator: none in history
 ### F-387
 1 Sources: compile-ladder/rung-checker-small-gaps/REPORT.md "What changed and why" ok
@@ -131,7 +131,7 @@
 2 Commit: first block 2026-11-18 05:30Z (no commit named); first commit named in history: 295c215c2 at 2026-11-21 02:36Z
 3 Cited by: F-301 F-302 F-353 F-390 F-136 F-379; skills: fr/sources.md:1455, fr/sources.md:1462, fr/sources.md:1463, fr/sources.md:1464, fr/sources.md:1466, fr/sources.md:1473, fr/sources.md:1514, fr/sources.md:1517
 4 Exists: found 5: CompilerBuiltin, LibraryNames, NumberObjectsCompiled.test, XXXNumberTypeExtendRefusedCompiled.test, ComprisesMeetGenericTrait.test; not found: F<T>. Rows: 1081 CONTESTED, 1082 NEGATIVE-VERIFIED. `F<T>` is a placeholder; the payload classes FZZ32, FZZ64, FZZ, FNN32, FNN64, FRR32, FRR64 exist in compiler/runtimeValues/ (ls).
-5 Said elsewhere: fr/compiler.md:21 names the payload classes (`FZZ32`, `FRR64`), "payload classes, which hold the JVM value, as `FRR64` holds a `double`"; compiler.md:43 "a built-in number type named as a value ... 'Can't compile the number type ZZ32 as a value yet' (ledger row 1082)"; compiler.md:148 on row 1081; F-301, F-302, F-353, F-390, F-136, F-379 cite it.
+5 Said elsewhere: fr/compiler.md:21 names the payload classes (`FZZ32`, `FRR64`), "payload classes, which hold the JVM value, as `FRR64` holds a `double`"; compiler.md:43 "a built-in number type named as a value ... 'Can't compile the number type ZZ32 as a value yet' (ledger R-1082)"; compiler.md:148 on R-1081; F-301, F-302, F-353, F-390, F-136, F-379 cite it.
 6 Curator: none in history
 ### F-389
 1 Sources: compile-ladder/rung-closure-name-once/REPORT.md "4. The naming as built" ok
@@ -166,14 +166,14 @@
 2 Commit: first block 2026-11-23 12:20Z (no commit named); first commit named in history: 0a83a7049 at 2026-11-23 16:08Z
 3 Cited by: F-88 F-292 F-315; skills: fr/sources.md:1567, fr/sources.md:1580
 4 Exists: found 6: STypesUtil.scala, CodeGen.java, OverloadingChecker.scala, OverrideModifierCodeGeneration, OverrideBridgesCompiled, XXXOverrideNothingCompiled; not found: none. Rows: 1106 NEGATIVE-VERIFIED, 1107 NEGATIVE-VERIFIED, 1108 NEGATIVE-VERIFIED, 1109 NEGATIVE-VERIFIED. 
-5 Said elsewhere: fr/compiler.md:84 "It refuses an `override` of or by a method with static parameters of its own ... (ledger row 1106)."; fr/revival-changes.md:32 "`override` widens. An `override` overrides an inherited declaration only where the inherited parameter types are strictly narrower than its own."; F-88, F-292, F-315 cite it.
+5 Said elsewhere: fr/compiler.md:84 "It refuses an `override` of or by a method with static parameters of its own ... (ledger R-1106)."; fr/revival-changes.md:32 "`override` widens. An `override` overrides an inherited declaration only where the inherited parameter types are strictly narrower than its own."; F-88, F-292, F-315 cite it.
 6 Curator: none in history
 ### F-401
 1 Sources: compile-ladder/rung-exit-out-of-atomic/REPORT.md "What changed and why" ok; compile-ladder/rung-exit-out-of-atomic/REPORT.md "The tests: failing on the base, passing after" ok
 2 Commit: first block 2026-11-23 12:21Z (no commit named); first commit named in history: 0a83a7049 at 2026-11-23 16:08Z
 3 Cited by: F-351 F-373; skills: fr/sources.md:1574
 4 Exists: found 8: LabelExit, BaseTask.java, LabelException, FortressTaskRunner.java, RuntimeException (as a name in FortressMethodAdapter.java), atomic.tex, ExitOutOfAtomicWalk.fss, ExitOutOfAtomicCompiled; not found: none. Rows: 1041 CONTESTED, 1110 NEGATIVE-VERIFIED, 1111 NEGATIVE-VERIFIED. LabelExit, LabelException are classes (found as names).
-5 Said elsewhere: fr/compiler.md:151 "An `exit` that runs after its `label` block has completed ... (ledger row 1041)"; compiler.md:139 "A `try`'s `finally` clause does not run when one of these leaves the `try` block: an `exit`, ..." (row 890); F-373 states the compiled exit and cites F-401; F-351 (compiled transaction) cites it.
+5 Said elsewhere: fr/compiler.md:151 "An `exit` that runs after its `label` block has completed ... (ledger R-1041)"; compiler.md:139 "A `try`'s `finally` clause does not run when one of these leaves the `try` block: an `exit`, ..." (R-890); F-373 states the compiled exit and cites F-401; F-351 (compiled transaction) cites it.
 6 Curator: none in history
 ### F-402
 1 Sources: coordinator/CLIMB-BATCH-29.md "The three points with no default on record" ok
@@ -183,7 +183,7 @@
 5 Said elsewhere: fr/revival-changes.md:64 "Two string literals joined by `||` fold into one"; revival-changes.md:101 "`||` of string literals folds into one literal (P-171)." (strings only; no skill line for two natural numerals joined by `||`).
 6 Curator: none in history
 ### F-403
-1 Sources: compile-ladder/rung-boolean-equivalence/REPORT.md "What changed and why" ok; compile-ladder/rung-boolean-equivalence/REPORT.md "Row 184's own program, and the other programs" ok
+1 Sources: compile-ladder/rung-boolean-equivalence/REPORT.md "What changed and why" ok; compile-ladder/rung-boolean-equivalence/REPORT.md "R-184's own program, and the other programs" ok
 2 Commit: first block 2026-11-23 20:03Z (no commit named); first commit named in history: 1caac80b3 at 2026-11-23 21:55Z
 3 Cited by: no FACTS/POSITIONS entry; skills: fr/sources.md:1599
 4 Exists: found 3: Fortress.NegatedOperators.tex, BooleanEquivalenceWalk.fss, OneLibraryBooleanEquivalence.test; not found: none. Rows: 1118 NEGATIVE-VERIFIED, 1121 NEGATIVE-VERIFIED. 
@@ -194,7 +194,7 @@
 2 Commit: first block 2026-11-23 20:07Z (no commit named); first commit named in history: 61b50cd34 at 2026-11-24 08:12Z
 3 Cited by: F-26 F-253; skills: fr/sources.md:1651, fr/sources.md:1652
 4 Exists: found 5: Constructor.java, GenericMethodOverloadArity.fss, GenericMethodOverloadSetWalk.fss, GenericOverloadStaticArgKindsWalk.fss, GenericMethodBoundsDifferWalk.fss; not found: none. Rows: 744 NEGATIVE-VERIFIED, 780 NEGATIVE-VERIFIED, 1123 NEGATIVE-VERIFIED, 1126 NEGATIVE-VERIFIED, 1133 NEGATIVE-VERIFIED, 1134 NEGATIVE-VERIFIED, 1139 NEGATIVE-VERIFIED. 
-5 Said elsewhere: fr/interpreter.md:136 "Walk checks the binding of a dotted method of a generic trait or object only when the program makes an instance, at run time. ... (ledger row 864)."; F-26 and F-253 cite it.
+5 Said elsewhere: fr/interpreter.md:136 "Walk checks the binding of a dotted method of a generic trait or object only when the program makes an instance, at run time. ... (ledger R-864)."; F-26 and F-253 cite it.
 6 Curator: none in history
 ### F-406
 1 Sources: compile-ladder/rung-compiled-missing-methods/REPORT.md "1. What changed and why" ok; compile-ladder/rung-compiled-missing-methods/REPORT.md "5. Programs run on the old code and on the new" ok

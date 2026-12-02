@@ -10,7 +10,7 @@ The whole old lines are in `entries.md` (F-34 to F-396) and in `FACTS.md` and `P
 
 `check.md` failed six changes in my homes; each is fixed as it corrects:
 - C6: "the machine was climb batch 34's" is now "the CPU line was climb batch 34's".
-- C7: the row-1103 sentence is back to its row's scope: an exception made without the constructor "is a second instance of the object (row 1103)".
+- C7: the R-1103 sentence is back to its row's scope: an exception made without the constructor "is a second instance of the object (R-1103)".
 - C13, C14: the index agreement with `init` is back ("There the index of each element, made by `FZZ32.make`, agrees with the array's `init`, since ... (F-388, F-396)"); the read-back with the verifier off is what moved to the report.
 - C15: F-396's title is now "The one library compiles to jars over a second set of run-time classes, and a program compiled against them can run on the compiled path, as one that prints a line does."
 - C20: F-301 now says "the `make` of the number's value object, the prelude's or under the selection the one library's".
@@ -29,10 +29,10 @@ Left as they are, with no source to settle them or outside the changes owed: the
 
 - Old title: "Against the interpreter's library, on the code of `285efad802` and of climb batch 34b's rung C, the code generator refuses none of the declarations of the fourteen components that the distance stage checks; since rung C the count needs no patch, and the components compile to jars (F-396)."
 - New title: "Against the interpreter's library, the code generator refuses none of the declarations of the fourteen components that the distance stage checks, and a test in every gate compiles the fourteen whole."
-- Old: "No emitted class of the measure is run, and no test checks the count, since the gate's distance stage runs no code generation; classes that do not load or verify stand between the library's jars and a run (rows 1091, 1099)."
-- New: "The count's check is `one_library_tests/OneLibraryComponents.test`, which the onelibrary track runs first in every gate (`OneLibraryJUTest.java:44`): it compiles the fourteen to jars, so a refused declaration turns the gate red (F-396)." And: "The script runs no class that it emits, so it cannot see a class that fails when it loads or at the JVM's verifier; such classes stand between the library's jars and a run (rows 1091, 1099; F-396)."
+- Old: "No emitted class of the measure is run, and no test checks the count, since the gate's distance stage runs no code generation; classes that do not load or verify stand between the library's jars and a run (R-1091, R-1099)."
+- New: "The count's check is `one_library_tests/OneLibraryComponents.test`, which the onelibrary track runs first in every gate (`OneLibraryJUTest.java:44`): it compiles the fourteen to jars, so a refused declaration turns the gate red (F-396)." And: "The script runs no class that it emits, so it cannot see a class that fails when it loads or at the JVM's verifier; such classes stand between the library's jars and a run (R-1091, R-1099; F-396)."
 - The measure's figures stay: 0 refused, 754 emitted, no component failure, on `f3439cf7ce` without the patch and on `285efad802` with it.
-- Moved to the history (the provenance note): the count on `ba3c7c876d` (1 refused, 753 emitted, `__bigOperator2`, row 1076) and the real compile's 2 refusals there (row 818); the patch's story (`NamingCzar.java:606-614` at the base); the script's edit of `NN32`'s two getters (F-394). The Detail drops `measure-ba3c7c876d.txt` and `rehearsal.md`, section 3, which held only the moved sentences.
+- Moved to the history (the provenance note): the count on `ba3c7c876d` (1 refused, 753 emitted, `__bigOperator2`, R-1076) and the real compile's 2 refusals there (R-818); the patch's story (`NamingCzar.java:606-614` at the base); the script's edit of `NN32`'s two getters (F-394). The Detail drops `measure-ba3c7c876d.txt` and `rehearsal.md`, section 3, which held only the moved sentences.
 - Meaning: changed in one clause, by C2's ground. "No test checks the count" becomes "a gated test checks it" (`OneLibraryComponents.test:2-3`, `OneLibraryJUTest.java:44`, the gate's `fast-onelibrary/OneLibraryJUTest 40 0 0 0`). "No emitted class is run" is scoped to the script. Everything else: unchanged.
 - Size: 2693 at the base of this run; about 1850 now. Past 600, kept by question 1: the setting, the figures with their code states, the gated test, the script's blind spot (what it cannot see), and the command, which a worker who repeats the measure needs.
 
@@ -54,7 +54,7 @@ The commit stage's figures are kept. The commit stage named no sentence false. N
 - Old title: "A compiled helper's raise with a message builds its library's exception over that library's `String`."
 - New title: "A compiled helper's raise builds the exception of the library in use, with its message where the exception has a constructor over that library's `String`."
 - The two libraries' class lookup and constructor lookup are now one sentence. The two `String` class names are left to the report.
-- Row 1103 stays said of the exception made without the constructor: "..., and so is a second instance of the object (row 1103)".
+- R-1103 stays said of the exception made without the constructor: "..., and so is a second instance of the object (R-1103)".
 - Old: "So `FailCalled`, `FileNotFoundException` and `IOFailure` raised by a helper reach a `catch` on the compiled path, against the one library `IntegerOverflow` and `FileNotFoundException` among them".
 - New: "So on the compiled path a helper's `FailCalled`, `FileNotFoundException` and `IOFailure` reach a `catch` against the prelude, and its `IntegerOverflow` and `FileNotFoundException` against the one library".
 - Meaning: the title no longer claims more than the body (C7's ground). The rest: unchanged.
@@ -62,7 +62,7 @@ The commit stage's figures are kept. The commit stage named no sentence false. N
 
 ## C9: F-352, keep
 
-The gather's rewrite passes. The title leads with the scratch tree. It names `main`'s run by F-396. "rows 874 and 995: row 874 fixed since" is in the entry's own form, as "row 992, fixed since" is. It was past 600 at the base, and this landing owes no cut. No line.
+The gather's rewrite passes. The title leads with the scratch tree. It names `main`'s run by F-396. "R-874 and R-995: R-874 fixed since" is in the entry's own form, as "R-992, fixed since" is. It was past 600 at the base, and this landing owes no cut. No line.
 
 ## C10: F-353
 
@@ -84,15 +84,15 @@ The gather's rewrite passes. The title leads with the scratch tree. It names `ma
 ## C13, C14: F-390
 
 - C13: the run sentence holds (the review, section 1: item 601's sites agree, since the one library's `ZZ32` is `FZZ32` in every descriptor).
-- Old: "There the index of each element, made by `FZZ32.make`, agrees with the array's `init`, since the one library's `ZZ32` is `FZZ32` in every descriptor (F-388, F-396): with the JVM's verifier off a varargs call's array reads back its elements, and with it on the array's class does not load, since it holds `ImmutableArray1`'s `copy` twice (row 1091), so no program that calls a varargs declaration runs yet."
-- New: "There the index of each element, made by `FZZ32.make`, agrees with the array's `init`, since the one library's `ZZ32` is `FZZ32` in every descriptor (F-388, F-396); with the JVM's verifier on, the array's class does not load, since it holds `ImmutableArray1`'s `copy` twice (row 1091), so no program that calls a varargs declaration runs yet."
+- Old: "There the index of each element, made by `FZZ32.make`, agrees with the array's `init`, since the one library's `ZZ32` is `FZZ32` in every descriptor (F-388, F-396): with the JVM's verifier off a varargs call's array reads back its elements, and with it on the array's class does not load, since it holds `ImmutableArray1`'s `copy` twice (R-1091), so no program that calls a varargs declaration runs yet."
+- New: "There the index of each element, made by `FZZ32.make`, agrees with the array's `init`, since the one library's `ZZ32` is `FZZ32` in every descriptor (F-388, F-396); with the JVM's verifier on, the array's class does not load, since it holds `ImmutableArray1`'s `copy` twice (R-1091), so no program that calls a varargs declaration runs yet."
 - The read-back with the verifier off goes to the report, which the Detail cites.
-- Meaning: unchanged. Size: 1965; about 1880 now. Past 600, kept by question 1: the convention, its walls (rows 1085, 1086, 1091) and its tests are what a worker on varargs needs. I did not move more out, since C14 names only the run's account.
+- Meaning: unchanged. Size: 1965; about 1880 now. Past 600, kept by question 1: the convention, its walls (R-1085, R-1086, R-1091) and its tests are what a worker on varargs needs. I did not move more out, since C14 names only the run's account.
 
 ## C15, C16: F-396
 
-- Old: "So a program against the one library meets the code generator's own walls: a varargs call (row 1091), a reduction over a range (row 1099), `println` of a number (row 1098), `=` of two strings or two booleans (row 994); and the library's compile depends on what its JVM compiled before (row 1100), so the track compiles it first."
-- New: "Against the one library the compiled path still departs from walk, each at a row: a varargs call (row 1091); a reduction over a range (row 1099); `println` of a number or a boolean, which the export rule decides as much as the code generator (row 1098); `=` of two strings or two booleans, and `<` of two strings (row 994); `u.asString` in a generic body at `U extends ZZ32` (row 1101); the report of an uncaught exception (row 1102); a caught exception that a helper raises, which is not its object (row 1103). The library's compile depends on what its JVM compiled before (row 1100), so the track compiles it first."
+- Old: "So a program against the one library meets the code generator's own walls: a varargs call (R-1091), a reduction over a range (R-1099), `println` of a number (R-1098), `=` of two strings or two booleans (R-994); and the library's compile depends on what its JVM compiled before (R-1100), so the track compiles it first."
+- New: "Against the one library the compiled path still departs from walk, each at a row: a varargs call (R-1091); a reduction over a range (R-1099); `println` of a number or a boolean, which the export rule decides as much as the code generator (R-1098); `=` of two strings or two booleans, and `<` of two strings (R-994); `u.asString` in a generic body at `U extends ZZ32` (R-1101); the report of an uncaught exception (R-1102); a caught exception that a helper raises, which is not its object (R-1103). The library's compile depends on what its JVM compiled before (R-1100), so the track compiles it first."
 - Old: "... built from `ProjectFortress/src-one` by the same `ant compileAll` and covered by its stamp, for the one library, which `bin/fortress_classpath` and the track put first under the selection."
 - New: "... built from `ProjectFortress/src-one` by `ant compileAll`, for the one library, which the class path puts first under the selection." The stamp, `bin/fortress_classpath:27-39` and the track's `classesFirst` are left to the report, which the entry cites.
 - Old title: "The one library compiles to jars and runs on the compiled path, over a second set of run-time classes."
@@ -144,7 +144,7 @@ The gather's rewrite passes. The title leads with the scratch tree. It names `ma
 
 - F-34: I did not delete the measure's command, although process finding 4 proposes to retire the script. The retirement is the coordinator's step. Alternatives: keep the command as written (done), or cut it once the script is retired.
 - F-390: I moved out only the run's account. Alternatives: also move `CodeGen.evalVarargsArgs`, `emitVarargsArray` and `OverloadSet.VarargsExpansion` to the report (question 4), which would cut about 120 characters more.
-- F-396: row 1098 is named as "the export rule decides as much as the code generator", from row 1098's notes. Alternatives: name row 1098 without that clause, as a run-time departure only.
+- F-396: R-1098 is named as "the export rule decides as much as the code generator", from R-1098's notes. Alternatives: name R-1098 without that clause, as a run-time departure only.
 
 ## Questions for the curator
 

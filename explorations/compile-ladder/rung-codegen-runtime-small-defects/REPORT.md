@@ -1,11 +1,11 @@
 # Rung G of climb batch 37: the code generator's and the run time's small defects
 
-- problem: six open rows of the compiled path, each a program that compiles or passes the checker and then fails at the compile, the link or the class load: rows 790, 396, 413, 889, 368 and 366 (`explorations/fortress-gap-ledger.md:1051`, `:135`, `:499`, `:1083`, `:1023`, `:125`), classed small by the triage (`explorations/compile-ladder/plan-37/triage/slice-2.md:36`, `:42` for 366 and 396; `slice-4.md:14` for 413; `slice-6.md:26`, `:34`, `:49` for 368, 790 and 889).
-- spec: `Specification/basic/traits.tex` "Trait Declarations" (rows 790, 889); `Specification/basic/variables.tex` "Local Variable Declarations" (396); `Specification/basic/overloading.tex` "Applicability to Named Functional Calls" (413); `Specification/basic/trait-parameters.tex:203-233` "Operator Parameters" (366); none for 368 (the row's spec cell is `silent`; `grep -rn 'import java' Specification/basic --include=*.tex` names no wrapper rule).
-- precedent: the six ways of fork G1 (`explorations/coordinator/CLIMB-BATCH-37.md:487-502`): `InstantiatingClassloader.generalizedCastTo` of a boxed tuple name as `CodeGen.bindAndGenerateClauseBody` does (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:2677`); row 413's measured patch (`git show 'ab067d9b6^:explorations/compile-ladder/rung-size-runtime/probes/xxx-red-demo-fix.patch'`); the plain static argument's `AnyType` case (`CodeGen.java:6808-6810`); the `<init>`/`<clinit>` skip (`ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java:259-261`); the non-generic branch's `GETSTATIC` of `RTTI_SINGLETON` (`ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java:147`), the three lines of perf-probes/nat design A (`git show 852859a0da:explorations/perf-probes/nat/runtime/design-a.patch`, lines 40-56).
-- deviation: row 396 casts through `generalizedCastTo` only where the variable's type is a `TupleType`; every other type keeps its `CHECKCAST` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java:457-462`).
-- deviation: row 889's `Any` case is one helper, `generateAnyTypeReference`, which the plain branch now calls too (`CodeGen.java:6693-6700`, `:6809`).
-- deviation: the tests of rows 396, 889 and 366 each hold one case beyond the promoted program (a forked read; an arrow static argument; an object whose opr names its method), each seen failing on the old code through the harness.
+- problem: six open rows of the compiled path, each a program that compiles or passes the checker and then fails at the compile, the link or the class load: R-790, R-396, R-413, R-889, R-368 and R-366 (`explorations/fortress-gap-ledger.md:1051`, `:135`, `:499`, `:1083`, `:1023`, `:125`), classed small by the triage (`explorations/compile-ladder/plan-37/triage/slice-2.md:36`, `:42` for 366 and 396; `slice-4.md:14` for 413; `slice-6.md:26`, `:34`, `:49` for 368, 790 and 889).
+- spec: `Specification/basic/traits.tex` "Trait Declarations" (R-790, R-889); `Specification/basic/variables.tex` "Local Variable Declarations" (396); `Specification/basic/overloading.tex` "Applicability to Named Functional Calls" (413); `Specification/basic/trait-parameters.tex:203-233` "Operator Parameters" (366); none for 368 (the row's spec cell is `silent`; `grep -rn 'import java' Specification/basic --include=*.tex` names no wrapper rule).
+- precedent: the six ways of fork G1 (`explorations/coordinator/CLIMB-BATCH-37.md:487-502`): `InstantiatingClassloader.generalizedCastTo` of a boxed tuple name as `CodeGen.bindAndGenerateClauseBody` does (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:2677`); R-413's measured patch (`git show 'ab067d9b6^:explorations/compile-ladder/rung-size-runtime/probes/xxx-red-demo-fix.patch'`); the plain static argument's `AnyType` case (`CodeGen.java:6808-6810`); the `<init>`/`<clinit>` skip (`ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java:259-261`); the non-generic branch's `GETSTATIC` of `RTTI_SINGLETON` (`ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java:147`), the three lines of perf-probes/nat design A (`git show 852859a0da:explorations/perf-probes/nat/runtime/design-a.patch`, lines 40-56).
+- deviation: R-396 casts through `generalizedCastTo` only where the variable's type is a `TupleType`; every other type keeps its `CHECKCAST` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java:457-462`).
+- deviation: R-889's `Any` case is one helper, `generateAnyTypeReference`, which the plain branch now calls too (`CodeGen.java:6693-6700`, `:6809`).
+- deviation: the tests of R-396, R-889 and R-366 each hold one case beyond the promoted program (a forked read; an arrow static argument; an object whose opr names its method), each seen failing on the old code through the harness.
 - historical: `ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java`, `ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java`, `ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java`, `ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java`, `Specification/appendices/changes.tex` (each added 2012-07-19, `git log --diff-filter=A`).
 
 One launch worked this rung: the worktree did not exist at the start.
@@ -22,7 +22,7 @@ Each row has its own commit, test first, in the section's order.
 | 889 | b361ed31c5 | `CodeGen.generateTypeReference` (`CodeGen.java:6755-6756`, `:6784-6785`) and new `generateAnyTypeReference` (`:6693-6699`) | a tuple's or an arrow's `AnyType` element is emitted as the singleton of `Any`'s RTTI class, the plain argument's case, where it was passed back with a null name. |
 | 368 | 12b36526f7 | `FortressMethodAdapter.visitMethod` (`FortressMethodAdapter.java:262-264`) | a method whose access has `ACC_PRIVATE` is skipped, as `<init>` and `<clinit>` are. No wrapper can call another class's private method. |
 | 366 | c4c80302ad | `MethodInstantiater.rttiReference` (`MethodInstantiater.java:131-136`) | where no static argument is left after the opr ones are moved into the stem's name, the stem's RTTI singleton is read, as the non-generic branch reads it, where `factory()` was called. |
-| spec | cc525a4713 | `Specification/appendices/changes.tex:6615-6616` | the clause on row 366 removed; the clause on bool kept. With it the new expected failure `tests/XXXOprParamMethodWalk.fss` (row 1157). |
+| spec | cc525a4713 | `Specification/appendices/changes.tex:6615-6616` | the clause on R-366 removed; the clause on bool kept. With it the new expected failure `tests/XXXOprParamMethodWalk.fss` (R-1157). |
 | list | c6ce27eb19 | `explorations/compile-ladder/gate/suite-compiled.tsv` | five programs moved from the prelude to the one library (section 6). |
 
 The tests, each promoted from its `XXX` test (old name, new name):
@@ -34,7 +34,7 @@ The tests, each promoted from its `XXX` test (old name, new name):
 - `compiler_tests/XXXExtendsGenericAtTupleOfAny` to `ExtendsGenericAtTupleOfAny` (compile, link, run, PASS); an object `FnHolder extends Holder[\Any -> ZZ32\]` added, the arrow branch.
 - `compiler_tests/XXXOprParamRungS` (+ `OprParamRungSLink.test`) to `OprParamOnlyObjectCompiled` (+ `OprParamOnlyObjectCompiledLink.test`); it asserts `Op[\+\]` and a case `Opv[\opr ODOT\](v)` whose `opr ODOT(self, ...)` runs as `+`.
 - New: `compiler_tests/NativeHelperPrivateUnmappedCompiled` with its helper class `ProjectFortress/src/com/sun/fortress/nativeHelpers/privateHelperOps.java` (a public `twice(int)` and a private `isNamed(Class<?>)`).
-- New expected failure: `tests/XXXOprParamMethodWalk.fss` (row 1157).
+- New expected failure: `tests/XXXOprParamMethodWalk.fss` (R-1157).
 
 ## 2. The failing runs and the passing runs
 
@@ -82,7 +82,7 @@ The passing runs. Each row's fix was built (`ant compileAll`, the library order)
     r368: . run ProjectFortress/compiler_tests/NativeHelperPrivateUnmappedCompiled (337ms) PASS ... OK (2 tests)
     r366: . run ProjectFortress/compiler_tests/OprParamOnlyObjectCompiled (749ms) PASS ... OK (3 tests)   (junit.sh r366b, with Opv)
 
-The last change of code is c4c80302ad (row 366); every test above ran on its own commit's build, and all seven also ran in `ant testQuick` on the final code (section 5).
+The last change of code is c4c80302ad (R-366); every test above ran on its own commit's build, and all seven also ran in `ant testQuick` on the final code (section 5).
 
 The first `XXX` test this rung adds, `tests/XXXOprParamMethodWalk.fss`, through `explorations/compile-ladder/rung-inference-walk/harness-one.sh`: as it is, `java.lang.NullPointerException` / ` OK Saw expected exception` / `OK (1 test)`; with its assertion changed for one run to `assert(3, 3, ...)` and then restored, ` Missing expected failure ` / `FAILURES!!!` / `Tests run: 1,  Failures: 1,  Errors: 0`.
 
@@ -106,7 +106,7 @@ Precedent counts: `generalizedCastTo` of a `jvmBoxedTypeName` appears twice in `
 - 413: `overloading.tex`, "Applicability to Named Functional Calls" and "Overloading Resolution": the arm applies to an argument within its bound.
 - 889: `traits.tex`, "Trait Declarations": any type is a static argument of an extended trait; the checker accepts the program.
 - 368: silent; the wrapper generator is not in the specification.
-- 366: `trait-parameters.tex`, "Operator Parameters" (`:203-233`): operator parameters may be intermixed with others, and a trait or object that uses its `OP` must declare an operator method for it. So `a ODOT b` on two `ZZ32` in `Op`'s body is a static error, and both paths refuse it ('Operator ODOT is not defined.', `tmp/.../probes/OprBodyProbe.fss`); the method form runs compiled and stops walk (row 1157).
+- 366: `trait-parameters.tex`, "Operator Parameters" (`:203-233`): operator parameters may be intermixed with others, and a trait or object that uses its `OP` must declare an operator method for it. So `a ODOT b` on two `ZZ32` in `Op`'s body is a static error, and both paths refuse it ('Operator ODOT is not defined.', `tmp/.../probes/OprBodyProbe.fss`); the method form runs compiled and stops walk (R-1157).
 
 ## 5. The whole tracks and the compiled tracks, on the final code (cc525a4713)
 
@@ -134,16 +134,16 @@ Each under `timeout -k 5 120`; old by `old-fortress.sh` with a private caches fo
 
 - `tmp/.../probes/ArrowOfAnyProbe.fss` (`object FnHolder extends Holder[\Any -> ZZ32\]`): old compile 'java.lang.NullPointerException: Cannot invoke "com.sun.fortress.nodes.IdOrOp.getApiName()" because "id_or_op" is null'; new: in the test, PASS.
 - `tmp/.../probes/OprMixedProbe.fss` (`OpT[\T, opr ODOT\]`, `Op2[\opr ODOT, opr OTIMES\]`, `Plus extends Combines[\+\]`): old prints `OpT[\ZZ32,+\]` then 'NoSuchMethodError: ... OprMixedProbe$Op2?+,-?$RTTIc.factory()'; new prints `OpT[\ZZ32,+\]`, `Op2[\+,-\]`, `Plus`, `DONE`, as walk does.
-- `tmp/.../probes/OprMethodProbe.fss` (`Op[\opr ODOT\](v)` with `opr ODOT(self, ...)`): old 'NoSuchMethodError: ... OprMethodProbe$Op?+?$RTTIc.factory()'; new prints `3`, `DONE`; walk: 'NullPointerException ... finishFunctionalMethods() because "tt" is null' (row 1157).
+- `tmp/.../probes/OprMethodProbe.fss` (`Op[\opr ODOT\](v)` with `opr ODOT(self, ...)`): old 'NoSuchMethodError: ... OprMethodProbe$Op?+?$RTTIc.factory()'; new prints `3`, `DONE`; walk: 'NullPointerException ... finishFunctionalMethods() because "tt" is null' (R-1157).
 - `tmp/.../probes/OprBodyProbe.fss` (`a ODOT b` on `ZZ32` in the body): new compile and walk both 'Operator ODOT is not defined.', the static error the specification gives.
 
 ## 8. Sentences of the specification
 
-- `Specification/appendices/changes.tex:6615-6617`, before: "Of the static parameters that are not types, \KWD{nat} and \KWD{int} are built; \KWD{bool} is not usable (rows~307 and~761), and a compiled generic object with an \KWD{opr} parameter fails when it runs (row~366)." After (`:6615-6616`): "Of the static parameters that are not types, \KWD{nat} and \KWD{int} are built; \KWD{bool} is not usable (rows~307 and~761)." The clause on bool stays for rung L of run 2.
+- `Specification/appendices/changes.tex:6615-6617`, before: "Of the static parameters that are not types, \KWD{nat} and \KWD{int} are built; \KWD{bool} is not usable (R-307 and~761), and a compiled generic object with an \KWD{opr} parameter fails when it runs (R-366)." After (`:6615-6616`): "Of the static parameters that are not types, \KWD{nat} and \KWD{int} are built; \KWD{bool} is not usable (R-307 and~761)." The clause on bool stays for rung L of run 2.
 - `grep -rn '~790\|~396\|~413\|~889\|~368\|~366' Specification --include=*.tex` printed one line on the base, `Specification/appendices/changes.tex:6617`, the clause above, which the change made false and the edit removed; after the edit it prints nothing.
-- `Specification/fortress/preamble.tex:105-106`, "\KWD{bool}, \KWD{dim} and \KWD{unit} static parameters; \KWD{opr} static parameters in compiled code", in the list of what is not built: its opr half is no longer true of the forms measured. An object or trait with only opr static parameters, with opr and type parameters, extended at an operator, and one whose opr names its own operator method, each compile and run as the specification gives (section 7). The opr half now fits walk better than the compiled path (row 1157). The gather corrects it; the rung's section did not have it edited.
-- The same entry's effect (`changes.tex:6615-6616`) does not name row 1157, walk's departure for an opr that names a method; the gather adds it once the row has its number.
-- No Effect of another Appendix I entry names rows 790, 396, 413, 889 or 368.
+- `Specification/fortress/preamble.tex:105-106`, "\KWD{bool}, \KWD{dim} and \KWD{unit} static parameters; \KWD{opr} static parameters in compiled code", in the list of what is not built: its opr half is no longer true of the forms measured. An object or trait with only opr static parameters, with opr and type parameters, extended at an operator, and one whose opr names its own operator method, each compile and run as the specification gives (section 7). The opr half now fits walk better than the compiled path (R-1157). The gather corrects it; the rung's section did not have it edited.
+- The same entry's effect (`changes.tex:6615-6616`) does not name R-1157, walk's departure for an opr that names a method; the gather adds it once the row has its number.
+- No Effect of another Appendix I entry names R-790, R-396, R-413, R-889 or R-368.
 
 ## 9. Points to report reached
 
@@ -153,33 +153,33 @@ Each under `timeout -k 5 120`; old by `old-fortress.sh` with a private caches fo
 - The compiled tracks and the onelibrary track on the final code: section 5, all green.
 - The sentence of the specification made false, before and after: section 8.
 - Open rows that cite a file edited, beyond the section's, and why each stays (P-180; fork X3). By `ledger.py find --open --cites FILE`: `NamingCzar.java` 675 (triage: medium), 320, 365, 339, 845, 995; `VarCodeGen.java` 641; `OverloadSet.java` 509 (goes), 854 (decision), 448, 495, 496, 499, 538, 699, 724, 851, 1086; `CodeGen.java` 406 (medium), 320, 375, 448, 565, 594, 724, 1054, 1141, 957, 352, 353, 526, 876, 983, 304, 377, 701, 890, 891, 964, 995, 1001, 1055, 1067, 1070, 1082, 1088, 1104, 1106; `MethodInstantiater.java` 408 (goes), 962 (decision), 446. Each stays: the rung fixes no row beyond its section's (fork X3), and none of these is in the triage's small class for this rung; where the triage gives a class it is named.
-- The files edited, for STAGE_BLIND: `ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java`, `compiler/OverloadSet.java`, `compiler/codegen/CodeGen.java`, `compiler/codegen/VarCodeGen.java`, `compiler/nativeInterface/FortressMethodAdapter.java`, `runtimeSystem/MethodInstantiater.java`, `nativeHelpers/privateHelperOps.java`, `Specification/appendices/changes.tex`, the tests of section 1, `explorations/compile-ladder/gate/suite-compiled.tsv`. Beyond those named in the section: `ProjectFortress/tests/XXXOprParamMethodWalk.fss` (a walk test, the home of row 1157) and `suite-compiled.tsv` (step 10 of the brief). `CodeGen.java`, `NamingCzar.java` and `OverloadSet.java` are read by the compiled checker's stages only through the code generator, which the stages do not run.
+- The files edited, for STAGE_BLIND: `ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java`, `compiler/OverloadSet.java`, `compiler/codegen/CodeGen.java`, `compiler/codegen/VarCodeGen.java`, `compiler/nativeInterface/FortressMethodAdapter.java`, `runtimeSystem/MethodInstantiater.java`, `nativeHelpers/privateHelperOps.java`, `Specification/appendices/changes.tex`, the tests of section 1, `explorations/compile-ladder/gate/suite-compiled.tsv`. Beyond those named in the section: `ProjectFortress/tests/XXXOprParamMethodWalk.fss` (a walk test, the home of R-1157) and `suite-compiled.tsv` (step 10 of the brief). `CodeGen.java`, `NamingCzar.java` and `OverloadSet.java` are read by the compiled checker's stages only through the code generator, which the stages do not run.
 - Reserved point, a program of the compiled tracks that changes its verdict besides the tests: none. Five programs of the interpreter's suite on the compiled path changed library (section 6).
 
 ## 10. Decisions
 
-1. Row 790's repeat dropped in `extendsClauseToInterfaces`, the first kept (fork G1). Not taken: dropping it in a desugarer both paths read; refusing it in the checker. Evidence: `traits.tex` "a set of trait references"; the test passed with no 'Duplicate method'.
-2. Row 396's cast changed only for a `TupleType`. Not taken: `generalizedCastTo` for every type, which would change arrow and union locals that run today (`InstantiatingClassloader.java:2440-2465` treats each kind otherwise). Evidence: the two pushValues' `CHECKCAST` at `VarCodeGen.java:550`, `:733` on the base.
-3. Row 396's test extended by a read in a forked argument, so that `MutableTaskVarCodeGen.pushValue` runs. Not taken: leaving the task path untested. Evidence: `javap` of `TupleLocalVarCompiled$task0`.
-4. Row 413's patch applied as measured (fork G1). Not taken: none weighed.
-5. Row 889's `AnyType` case put in one helper, used by all three branches. Not taken: three copies. Not taken either: a case for a nested tuple or arrow element, which no row measures.
-6. Row 889's test extended by the arrow form, seen crashing on the old code. Not taken: the tuple form only, which leaves the arrow branch's change untested.
-7. Row 368's private methods skipped (fork G1); its other half left to the row, rewritten. Not taken: skipping every unmappable method; naming the method in the message.
-8. Row 368's test helper written as a new class of `nativeHelpers/`, with no copyright header (the team wrote none of it). Not taken: adding a private method to an existing helper class, which every library compile reads.
-9. Row 366's singleton read (F-39's three lines). Not taken: a factory for an all-opr RTTI class.
-10. Row 366's test extended by an object whose opr names its method, which the specification's "Operator Parameters" describes. Not taken: the print only.
-11. The walk crash on that form recorded as row 1157 with an expected failure under `tests/` (home 2): the specification settles that the program runs. Not taken: fixing walk, which is no file of this rung.
+1. R-790's repeat dropped in `extendsClauseToInterfaces`, the first kept (fork G1). Not taken: dropping it in a desugarer both paths read; refusing it in the checker. Evidence: `traits.tex` "a set of trait references"; the test passed with no 'Duplicate method'.
+2. R-396's cast changed only for a `TupleType`. Not taken: `generalizedCastTo` for every type, which would change arrow and union locals that run today (`InstantiatingClassloader.java:2440-2465` treats each kind otherwise). Evidence: the two pushValues' `CHECKCAST` at `VarCodeGen.java:550`, `:733` on the base.
+3. R-396's test extended by a read in a forked argument, so that `MutableTaskVarCodeGen.pushValue` runs. Not taken: leaving the task path untested. Evidence: `javap` of `TupleLocalVarCompiled$task0`.
+4. R-413's patch applied as measured (fork G1). Not taken: none weighed.
+5. R-889's `AnyType` case put in one helper, used by all three branches. Not taken: three copies. Not taken either: a case for a nested tuple or arrow element, which no row measures.
+6. R-889's test extended by the arrow form, seen crashing on the old code. Not taken: the tuple form only, which leaves the arrow branch's change untested.
+7. R-368's private methods skipped (fork G1); its other half left to the row, rewritten. Not taken: skipping every unmappable method; naming the method in the message.
+8. R-368's test helper written as a new class of `nativeHelpers/`, with no copyright header (the team wrote none of it). Not taken: adding a private method to an existing helper class, which every library compile reads.
+9. R-366's singleton read (F-39's three lines). Not taken: a factory for an all-opr RTTI class.
+10. R-366's test extended by an object whose opr names its method, which the specification's "Operator Parameters" describes. Not taken: the print only.
+11. The walk crash on that form recorded as R-1157 with an expected failure under `tests/` (home 2): the specification settles that the program runs. Not taken: fixing walk, which is no file of this rung.
 12. The five programs that passed under the one library moved there in the gate's list, per the list's rule ("The 63 that pass under both run under the one library only"). Not taken: leaving them under the prelude.
 
 ## 11. Defects measured, and their homes
 
-- Row 790, the repeated parent: home 1, `compiler_tests/DuplicateExtendsEntry`.
-- Row 396, the tuple-typed local: home 1, `compiler_tests/TupleLocalVarCompiled`.
-- Row 413, both forms: home 1, `compiler_tests/NatBoundDisp`, `TypeBoundDisp`.
-- Row 889, the tuple and the arrow that hold Any: home 1, `compiler_tests/ExtendsGenericAtTupleOfAny`.
-- Row 368, the private method: home 1, `compiler_tests/NativeHelperPrivateUnmappedCompiled`. Its other half, a public method with an unmapped type and a message that names no method: home 3, the row rewritten (record.md); no gated test can pass while a public unmapped method stops the import, and the specification is silent.
-- Row 366, the all-opr object: home 1, `compiler_tests/OprParamOnlyObjectCompiled`.
-- row 1157, walk's crash on an object whose opr names its operator method: home 2, `tests/XXXOprParamMethodWalk.fss`, since `trait-parameters.tex`, "Operator Parameters" settles that it runs; walk crashes, so the harness counts the crash as the expected failure.
+- R-790, the repeated parent: home 1, `compiler_tests/DuplicateExtendsEntry`.
+- R-396, the tuple-typed local: home 1, `compiler_tests/TupleLocalVarCompiled`.
+- R-413, both forms: home 1, `compiler_tests/NatBoundDisp`, `TypeBoundDisp`.
+- R-889, the tuple and the arrow that hold Any: home 1, `compiler_tests/ExtendsGenericAtTupleOfAny`.
+- R-368, the private method: home 1, `compiler_tests/NativeHelperPrivateUnmappedCompiled`. Its other half, a public method with an unmapped type and a message that names no method: home 3, the row rewritten (record.md); no gated test can pass while a public unmapped method stops the import, and the specification is silent.
+- R-366, the all-opr object: home 1, `compiler_tests/OprParamOnlyObjectCompiled`.
+- R-1157, walk's crash on an object whose opr names its operator method: home 2, `tests/XXXOprParamMethodWalk.fss`, since `trait-parameters.tex`, "Operator Parameters" settles that it runs; walk crashes, so the harness counts the crash as the expected failure.
 
 ## 12. Revival change
 
@@ -194,4 +194,4 @@ Each under `timeout -k 5 120`; old by `old-fortress.sh` with a private caches fo
 
 ### Provenance
 
-Rows 790, 396, 413, 889, 368 (its private half) and 366, by fork G1 of climb batch 37's record (`explorations/coordinator/CLIMB-BATCH-37.md:487-502`) and P-180; rung G of climb batch 37.
+R-790, R-396, R-413, R-889, R-368 (its private half) and 366, by fork G1 of climb batch 37's record (`explorations/coordinator/CLIMB-BATCH-37.md:487-502`) and P-180; rung G of climb batch 37.

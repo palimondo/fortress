@@ -1,4 +1,4 @@
-<!-- The landing review of climb batch 17 (rungs L, A, G, W and C; run `wf_3d858dc3-530`), read-only, by an Opus reviewer at the coordinator's go on 2026-10-17: landed with findings; one blocking, walk's quietly wrong instances for a trait's generic dotted method (row 766). Its text as the reviewer returned it, with its links made repository paths and its first person made third (the reviewer, the coordinator's criterion); the routing of its findings is in `coordinator/PLAN.md`, `POSITIONS.md`, `FACTS.md` and the ledger. -->
+<!-- The landing review of climb batch 17 (rungs L, A, G, W and C; run `wf_3d858dc3-530`), read-only, by an Opus reviewer at the coordinator's go on 2026-10-17: landed with findings; one blocking, walk's quietly wrong instances for a trait's generic dotted method (R-766). Its text as the reviewer returned it, with its links made repository paths and its first person made third (the reviewer, the coordinator's criterion); the routing of its findings is in `coordinator/PLAN.md`, `POSITIONS.md`, `FACTS.md` and the ledger. -->
 
 # Landing review of climb batch 17
 
@@ -10,7 +10,7 @@ The manual has no section titled "The landing". The reviewer read its "Commit, a
 
 ## Findings, most important first
 
-**1. Blocking: walk now gives quietly wrong instances for a generic dotted method that a trait declares (row 766), against P-46, P-74 and P-48.**
+**1. Blocking: walk now gives quietly wrong instances for a generic dotted method that a trait declares (R-766), against P-46, P-74 and P-48.**
 - Rung W's skeptic measured these values:
   - `Maker.wrap(z, w)` on a `ZZ32` and a `ZZ64` gives `Box[\AnyIntegral\]`, and the `ZZ32` is not converted.
   - Beside an overload, the same call gives `[3:ZZ32,4:ZZ64]`.
@@ -23,14 +23,14 @@ The manual has no section titled "The landing". The reviewer read its "Commit, a
   - P-74: the narrowest type both sides coerce into.
   - P-48: "never `Bottom`".
   - `explorations/coordinator/POSITIONS.md` lines 45, 78, 47; `Specification/basic/inference.tex` lines 84-86 and 104.
-- What is recorded: row 766, the expected failure `ProjectFortress/tests/XXXTraitGenericMethodInference.fss`, and sentences in both walk boxes and in Appendix I.
-- What is missing: no item for the curator. W's worker and skeptic returned no `forCurator`, and PLAN has no line for row 766.
+- What is recorded: R-766, the expected failure `ProjectFortress/tests/XXXTraitGenericMethodInference.fss`, and sentences in both walk boxes and in Appendix I.
+- What is missing: no item for the curator. W's worker and skeptic returned no `forCurator`, and PLAN has no line for R-766.
 - The likely repair is in `EvaluatorBase.java` (lines 557 and 633-634, which read bounds in the trait's member environment). W's brief put that file off limits (`explorations/coordinator/CLIMB-BATCH-17.md` line 122).
 - The merged-diff review did not raise it.
 - Route it to the curator, or put it first in batch 18.
 
 **2. The gather put rung L's commit before rung W's, against the letter of item 57's way (a).**
-- The curator's word: "the library change waits for it", that is, "fix row 21 in walk first" (`CLIMB-BATCH-17.md` line 70).
+- The curator's word: "the library change waits for it", that is, "fix R-21 in walk first" (`CLIMB-BATCH-17.md` line 70).
 - On pushed `main`, `2b1cd8e63` (L) comes before `743eb5286` (W). So `2b1cd8e63` alone fails `LibraryOverloadFamilies.fss:37`, and a bisect that stops there sees a red tree (`explorations/compile-ladder/climb-batch-17/RECORD.md` line 20; gather.4).
 - Cause: the order rule compares line numbers across different files and ignores `landsOnlyWith`. L and W share no file, yet the rule ordered them.
 - It cannot be undone without rewriting pushed history.
@@ -42,10 +42,10 @@ The manual has no section titled "The landing". The reviewer read its "Commit, a
 - `ProjectFortress/tests/GenericReturnRuleInvariantWalk.test` and `GenericReturnRuleOuterParamWalk.test` key on it. The base refused both programs with the same message, so both tests pass on the base code too.
 - Next walk rung: a message that names the rule that failed, as the checker does, and the tests rekeyed to it.
 
-**4. Row 759 is named nowhere in the specification, and an Appendix I Effect claims more than holds.**
+**4. R-759 is named nowhere in the specification, and an Appendix I Effect claims more than holds.**
 - The Effect of "Overloading with static parameters" says the compiled checker refuses two declarations whose parameter types, read over their instances, are each a subtype of the other (`Specification/appendices/changes.tex` lines 2701-2705).
-- Row 759 shows the checker accepts `g[\T\](a: T)` beside `g(a: Any)`, which walk now refuses.
-- No `row~759` appears anywhere in `Specification/`. This is the same kind of gap as the review's finding 2 on row 765, and the review missed it.
+- R-759 shows the checker accepts `g[\T\](a: T)` beside `g(a: Any)`, which walk now refuses.
+- No `row~759` appears anywhere in `Specification/`. This is the same kind of gap as the review's finding 2 on R-765, and the review missed it.
 - It is also a new pair on which walk and the checker disagree, against P-45's "so that walk and the checker accept the same pairs". Walk follows the text; the checker's half is open.
 - The fix is text only.
 
@@ -53,8 +53,8 @@ The manual has no section titled "The landing". The reviewer read its "Commit, a
 - The gather marked it "Built: walk's load check over every pair, by climb batch 17's rung G" (`POSITIONS.md` line 44).
 - G built the check for pairs of functions with static parameters. Still not built:
   - a functional method of a generic trait or object is still compared on its instance (F-26, F-252);
-  - the Meet Rule search is limited (row 539);
-  - rows 740 and 741 wait on P-152.
+  - the Meet Rule search is limited (R-539);
+  - R-740 and R-741 wait on P-152.
 - The entry should say so.
 
 **6. Rung A: P-151's "the rest of `AnyList` moves into `List`" was built in another form than the record says.**
@@ -73,20 +73,20 @@ The manual has no section titled "The landing". The reviewer read its "Commit, a
 **L (`2b1cd8e63`): in the spirit.**
 - The generic `distribute` over its own `K` is item 56's default, read from Emoto's comment (`Library/Generator2.fss` line 172). `leftDistribute` and `rightDistribute` take the same `K`, the batch's default.
 - The method condition reads as a bound, as `Specification/basic/trait-parameters.tex` line 333 reads a constraint. Code: `KindEnv.scala` `constraintBounds`, and the fold in `STypesUtil.scala`.
-- The team's where calculus checks bounds at a dotted call (`Specification/appendices/calculi/where/static.tex`, T-Invk). Rung L leaves that check out (row 748, the record's call 1).
+- The team's where calculus checks bounds at a dotted call (`Specification/appendices/calculi/where/static.tex`, T-Invk). Rung L leaves that check out (R-748, the record's call 1).
 - The identities fall back by `cast`, as P-151 and PLAN say.
 - `embiggen` answers `BigReduction` over `MapReduceReduction`. That is the type the team's demos already declare for it, and the shape of the team's `BIG MINNUM` (P-27).
-- Row 749 refuses valid calls (L.worker.1, listed).
+- R-749 refuses valid calls (L.worker.1, listed).
 
 **A (`24db899fa`): in the spirit, with finding 6.**
 - The team's clause is live and opened the way a size is (F-146). The Amin and Tate shape is refused.
-- New departures, all recorded and listed, none settled by a decision: rows 751, 752, 753, 754, 755, 756 and 771.
+- New departures, all recorded and listed, none settled by a decision: R-751, R-752, R-753, R-754, R-755, R-756 and R-771.
 
 **G (`6d187d069`): conforms to P-45 for functions.**
 - Pairs are read on their declared domains by the No Duplicates, Return Type and Meet Rules.
 - The specification's `ident` pair now loads (`Specification/advanced/overloading.tex` lines 608-614).
 - The team's `XXXGenericOverload` ("Should not compile") now loads. P-45 takes the type group's 2011 model, which reads that set as valid (G.skeptic.1, listed).
-- Rows 740 and 741 are left alone, as P-152 asks.
+- R-740 and R-741 are left alone, as P-152 asks.
 - See findings 3, 4 and 5.
 
 **W (`743eb5286`): in the spirit for objects' own and inherited generic methods.**
@@ -120,13 +120,13 @@ At the gate the count stage took 76 s (82 s at batch 16) and the distance stage 
 After the batch: **distance 35, count 31** (`#locations` 30). See `explorations/compile-ladder/climb-batch-17/gate/distance.txt` and `checker-count.txt`, against batch 16's 49 and 39.
 
 **Left (14), from a diff of `explorations/compile-ladder/gate/distance-sites.tsv` at `f98ad813f` and at `65c0cc463`:**
-- Row 433 (L), 6 sites:
+- R-433 (L), 6 sites:
   - two return-type errors, `:3233` against `:3421` and against `:3423`;
   - four wellformed errors, `:3421` to `:3424`.
-- Row 436 (L), 2: `:3367` and `:3384`.
-- Row 631 (L), 1: `:3715`.
-- Row 636 (A), 4: `List.fss:88`, `:89`, `:90` and `:179`.
-- Row 737 (C), 1: `FortressLibrary.fss:130`.
+- R-436 (L), 2: `:3367` and `:3384`.
+- R-631 (L), 1: `:3715`.
+- R-636 (A), 4: `List.fss:88`, `:89`, `:90` and `:179`.
+- R-737 (C), 1: `FortressLibrary.fss:130`.
 
 **Came: none.** Seven sites only moved, with the same message once the line numbers are masked:
 - FortressLibrary `:4372`, `:4378`, `:4397`, `:4398`, `:4544` and `:4560` moved 3 lines up;
@@ -134,7 +134,7 @@ After the batch: **distance 35, count 31** (`#locations` 30). See `explorations/
 
 **By kind:** return-type 2 to 0, wellformed 4 to 0, typecheck 40 to 32, export 3 to 3. **By unit:** FortressLibrary 43 to 33, List 5 to 1, FlatString 1 to 1.
 
-**The count's 8 that left** are the FortressLibrary typecheck and wellformed sites above: row 433's four wellformed, `:3367`, `:3384`, `:3715` and `:130`. Row 433's two return-type sites were never in the count.
+**The count's 8 that left** are the FortressLibrary typecheck and wellformed sites above: R-433's four wellformed, `:3367`, `:3384`, `:3715` and `:130`. R-433's two return-type sites were never in the count.
 
 **On their own trees:** L 40 and 32, A 45 and 39, C 48 and 38. The three moves add up here.
 
@@ -156,7 +156,7 @@ After the batch: **distance 35, count 31** (`#locations` 30). See `explorations/
 - These check what their names say: `MethodStaticArgDeclaredDomain`, `MethodStaticArgInheritedGeneric`, `MethodStaticArgOverloadedReceiver`, `OpenTypeWalk`, `GenericPairNestedBoundsWalk`, `GenericReturnRuleHoldsWalk` and `GenericMethodBesideConditionedMethodWalk` (a load guard).
 - `AnyListElementTypeWalk` passes on the base too. That is its purpose: it guards that walk's element types do not change.
 - `NestedReductionFusion` is green before and after. That it would fail with L but no W rests on the probe's run; nobody saw it fail in this batch.
-- `ProjectFortress/tests/MethodStaticArgCases.fss` line 63 (`Numbers.num(z)`, "with a library bound") passes whatever `N` is instantiated to. It checks only that the call runs, and it passes while row 766 holds. Line 62 likewise checks only that the call runs.
+- `ProjectFortress/tests/MethodStaticArgCases.fss` line 63 (`Numbers.num(z)`, "with a library bound") passes whatever `N` is instantiated to. It checks only that the call runs, and it passes while R-766 holds. Line 62 likewise checks only that the call runs.
 - **Pass for another reason:** `GenericReturnRuleInvariantWalk` and `GenericReturnRuleOuterParamWalk` (finding 3). They pass on any refusal of the pair, the base's included.
 
 **New expected failures (7):** `XXXBoolStaticArgMethod` (761), `XXXTraitBoundGenericMethod` (762), `XXXInheritedGenericFunctionalMethodBesidePlain` (765), `XXXTraitGenericMethodInference` (766), `XXXNatArithInferFromSumWalk` (767), `XXXComprisesWhereBoundExtender` (754, keyed) and `XXXWhereVariableMemberWalk` (755).
@@ -167,20 +167,20 @@ After the batch: **distance 35, count 31** (`#locations` 30). See `explorations/
 - `ProjectFortress/tests/XXXGenericOverload.fss` is green only because it prints its FAIL line. `XXXGenericOverload2` is green because it stops at run time.
 - Neither is green because walk refuses the set, which is what they were written to check (G.skeptic.1).
 
-**Compiled tests:** `XXXWhereBoundChecker` is rekeyed to the code generator's wall (row 701), so its name no longer says what it checks.
+**Compiled tests:** `XXXWhereBoundChecker` is rekeyed to the code generator's wall (R-701), so its name no longer says what it checks.
 
 ## 4. Behaviour changes a user program could notice
 
 **Walk:**
-- Generic dotted calls with no static argument now run (row 21). Not a regression.
-- A trait-declared generic method gets quietly wrong instances (row 766), where the base stopped. Not a regression, but a loud failure became a wrong value.
-- A lone `T` fixed by a `ZZ32` becomes `Int` for methods (row 364). Not a regression.
+- Generic dotted calls with no static argument now run (R-21). Not a regression.
+- A trait-declared generic method gets quietly wrong instances (R-766), where the base stopped. Not a regression, but a loud failure became a wrong value.
+- A lone `T` fixed by a `ZZ32` becomes `Int` for methods (R-364). Not a regression.
 - **By reading, not measured:** where a generic dotted method's declared domain lies inside a plain overload's, walk now runs the generic. Before W, it never chose the generic, so it ran the plain one. A program of that shape changes its answer. This is the specification's rule, and no program in the tree was measured to change.
-- Generic pairs walk used to refuse now load (row 159; the specification's `ident` pair). Not a regression.
-- **Regression:** pairs with equal declared domains are now refused at load. This covers rows 549 and 742, and row 759's `g[\T\](a: T)` beside `g(a: Any)`, which the compiled path still runs. Such programs ran before. In the tree only revival tests have that shape (`XXXDispatchTwoCommonParentsWalk`, which was respelled). No library, demo, specification example or microGPT line has it.
+- Generic pairs walk used to refuse now load (R-159; the specification's `ident` pair). Not a regression.
+- **Regression:** pairs with equal declared domains are now refused at load. This covers R-549 and R-742, and R-759's `g[\T\](a: T)` beside `g(a: Any)`, which the compiled path still runs. Such programs ran before. In the tree only revival tests have that shape (`XXXDispatchTwoCommonParentsWalk`, which was respelled). No library, demo, specification example or microGPT line has it.
 - The refusal message for such pairs is stale (finding 3).
 - `comprises { Box[\E\] } where [\E\]` now loads.
-- An extender listed only below the bound now loads (row 754), where the base refused it. Loud became quiet.
+- An extender listed only below the bound now loads (R-754), where the base refused it. Loud became quiet.
 - The list comprehension's unwrap now casts. No test trips the cast.
 
 **Library:**
@@ -190,12 +190,12 @@ After the batch: **distance 35, count 31** (`#locations` 30). See `explorations/
 
 **Compiled path:**
 - A `where` constraint is now read as a bound; a call that breaks a function's own constraint is refused.
-- Row 749: every call is refused, `g(O)` included. The base's checker accepted `g(O)`. That is a regression at `typecheck` only: the code generator refuses where clauses (row 701), so no such program ran.
-- Rows 751, 756 and 771: no regression of a program that ran. Row 756 is a checker crash where the base gave a static error.
-- **Regression, by design:** row 739's shape (an abstract `h(self)` beside a top-level `h(x: String)`) compiled and ran on the base, and is now refused. Walk already refused it. No library declaration has the shape.
-- Row 737: where several api declarations fit, none is taken. The base took the first in hash order, so a program that compiled by that luck may now behave differently. None is known.
-- Row 738: the message now says "in object O" for an object.
-- Row 681: the inferred `i - 1` now compiles. At `i = 0` it gives -1, where walk stops (row 675's note was refused for length). Not a regression.
+- R-749: every call is refused, `g(O)` included. The base's checker accepted `g(O)`. That is a regression at `typecheck` only: the code generator refuses where clauses (R-701), so no such program ran.
+- R-751, R-756 and R-771: no regression of a program that ran. R-756 is a checker crash where the base gave a static error.
+- **Regression, by design:** R-739's shape (an abstract `h(self)` beside a top-level `h(x: String)`) compiled and ran on the base, and is now refused. Walk already refused it. No library declaration has the shape.
+- R-737: where several api declarations fit, none is taken. The base took the first in hash order, so a program that compiled by that luck may now behave differently. None is known.
+- R-738: the message now says "in object O" for an object.
+- R-681: the inferred `i - 1` now compiles. At `i = 0` it gives -1, where walk stops (R-675's note was refused for length). Not a regression.
 
 ## 5. The cost
 
@@ -224,22 +224,22 @@ The batch's folder records no cost. Figures are from the 16 transcripts the jour
   - the gate figures are still 39, 49, 82 s and 217 s (now 31, 35, 76 s and 180 s at `65c0cc463`);
   - "not yet pushed" is wrong.
 - Line 55 (item 15) still says "its record not yet drafted". It needs its one line with the landing commit and the review.
-  - Move the built candidates to PLAN-history: line 56's forms (all but conditional extension), line 57's rows 681, 737, 739 and 738, line 58's row 159 with 742 and 549 plus the two batch-16 comments G corrected, and line 61's `embiggen`.
-  - A batch-18 item is missing, with the record's order: conditional extension, row 697, then P-152's probe starting from G's code. No PLAN line names that probe.
+  - Move the built candidates to PLAN-history: line 56's forms (all but conditional extension), line 57's R-681, R-737, R-739 and R-738, line 58's R-159 with 742 and 549 plus the two batch-16 comments G corrected, and line 61's `embiggen`.
+  - A batch-18 item is missing, with the record's order: conditional extension, R-697, then P-152's probe starting from G's code. No PLAN line names that probe.
 - Items 56 and 57 (lines 124-128) are answered and built; they belong in PLAN-history.
-- Line 72 (the `where` clauses line) still says "Its batch: climb batch 17". It should say what landed, and what is left: conditional extension, rows 748, 749, 750, 771 and 701.
+- Line 72 (the `where` clauses line) still says "Its batch: climb batch 17". It should say what landed, and what is left: conditional extension, R-748, R-749, R-750, R-771 and R-701.
 - Lines 453-454: the defaults "built in climb batch 17's checker rung" are now built, at `091ec54df`.
 - 16 new rows have no PLAN line: 748, 750, 755-766, 768 and 770.
-- Row 766 needs an item for the curator (finding 1).
+- R-766 needs an item for the curator (finding 1).
 - "Work that can start now" needs two lines: the gather's order and `landsOnlyWith` (finding 2), and walk's refusal message (finding 3).
 
 **POSITIONS (`explorations/coordinator/POSITIONS.md`):**
 - P-151 (line 65) still reads "Still to build: the batch after climb batch 16". It should say built: the method condition and the generic `distribute` (L, `2b1cd8e63`) and `AnyList`'s clause (A, `24db899fa`, its bodies respelled within `AnyList`); still to build: conditional extension. The gather left this for the coordinator (gather.3).
-- P-45 (line 44): its "Built" needs narrowing, and row 759 named (finding 5).
+- P-45 (line 44): its "Built" needs narrowing, and R-759 named (finding 5).
 
 **Ledger (`explorations/fortress-gap-ledger.md`):**
-- Row 589's claim still names the unbounded pair, which walk now refuses at load (gather.2).
-- 13 notes were refused or had no room (`RECORD.md`, "Ledger notes not written"). Two carry new measurements that would be lost: row 675's compiled -1, and row 744's inferred call, which now runs. Review-queue item 165 tracks the notes' length limit.
+- R-589's claim still names the unbounded pair, which walk now refuses at load (gather.2).
+- 13 notes were refused or had no room (`RECORD.md`, "Ledger notes not written"). Two carry new measurements that would be lost: R-675's compiled -1, and R-744's inferred call, which now runs. Review-queue item 165 tracks the notes' length limit.
 
 **FACTS (`explorations/coordinator/FACTS.md`):**
 - Stale or wrong now, and assigned by the record or the commit stage:
@@ -249,11 +249,11 @@ The batch's folder records no cost. Figures are from the 16 transcripts the jour
   - F-252 (line 171): its limit is wider than the code (judge-review.3);
   - F-250 to F-254 are over 600 characters.
 - Made false by the batch and **in no list**:
-  - F-27 (line 21): row 159's refusal;
+  - F-27 (line 21): R-159's refusal;
   - F-75 (line 68) and F-81 (line 74): `distribute`'s pairs;
-  - F-84 (line 77): `AnyList`'s readings, row 636;
+  - F-84 (line 77): `AnyList`'s readings, R-636;
   - F-121 (line 136): "not a type one";
-  - F-146 (line 160): rows 636 and 681 "open";
-  - F-237 (line 98): row 433's sites at `:3422` and `:3424`.
+  - F-146 (line 160): R-636 and R-681 "open";
+  - F-237 (line 98): R-433's sites at `:3422` and `:3424`.
 
 Local sources not on GitHub: the run directory `/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/subagents/workflows/wf_3d858dc3-530/`, with its `journal.jsonl`.

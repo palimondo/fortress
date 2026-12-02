@@ -27,7 +27,7 @@ Questions for the curator: none.
 
 ## F-53
 
-> - F-53 **At the last landed gate, the distance to the switch-over is 5 errors and the checker count is 3.** The distance counts the compiled checker's distinct errors over the interpreter's library, its twelve apis and their twelve components, running every stage of each whatever the earlier stages reported, and classes them by root cause (F-54). Its five are: the one export error, where the `FortressLibrary` component differs from its api (class X1); two `BIG MIN` sites of row 731 (class BR); and in class OT, the other body errors, row 731's site at `List.fss:146` and the fused arm of `__bigOperator2`, the library's function for two nested big operators, which no desugaring calls: its `typecase` arm answers `I0` where `O0` is declared (row 632; PLAN, "Pavol's answers, in the order they are needed", item 46; review-queue item 40). The checker count checks only the `FortressLibrary` component, with the apis it imports, and each unit stops at its first failing stage. Nothing crashes now (F-233), so its 3 are that component's type errors: the fused arm and the two `BIG MIN` sites. Every api counts 0. A rise in either is reported and turns no gate red on its own; the count's stage can still turn the gate red on the faults that F-66 names, such as a crash that no rung listed (P-39). A rung measured by either takes the last landed gate's tables as its starting values: that batch's `compile-ladder/climb-batch-<N>/gate/distance.txt` and `checker-count.txt`, and the per-site list `compile-ladder/gate/distance-sites.tsv`, which holds the last landed gate's sites (the `coordinator` skill's `references/batch.md`, "The checker count and the distance").
+> - F-53 **At the last landed gate, the distance to the switch-over is 5 errors and the checker count is 3.** The distance counts the compiled checker's distinct errors over the interpreter's library, its twelve apis and their twelve components, running every stage of each whatever the earlier stages reported, and classes them by root cause (F-54). Its five are: the one export error, where the `FortressLibrary` component differs from its api (class X1); two `BIG MIN` sites of R-731 (class BR); and in class OT, the other body errors, R-731's site at `List.fss:146` and the fused arm of `__bigOperator2`, the library's function for two nested big operators, which no desugaring calls: its `typecase` arm answers `I0` where `O0` is declared (R-632; PLAN, "Pavol's answers, in the order they are needed", item 46; review-queue item 40). The checker count checks only the `FortressLibrary` component, with the apis it imports, and each unit stops at its first failing stage. Nothing crashes now (F-233), so its 3 are that component's type errors: the fused arm and the two `BIG MIN` sites. Every api counts 0. A rise in either is reported and turns no gate red on its own; the count's stage can still turn the gate red on the faults that F-66 names, such as a crash that no rung listed (P-39). A rung measured by either takes the last landed gate's tables as its starting values: that batch's `compile-ladder/climb-batch-<N>/gate/distance.txt` and `checker-count.txt`, and the per-site list `compile-ladder/gate/distance-sites.tsv`, which holds the last landed gate's sites (the `coordinator` skill's `references/batch.md`, "The checker count and the distance").
 
 Meaning: unchanged.
 - "The api's second export error" is now the one export error: the first went in climb batch 20.
@@ -45,7 +45,7 @@ Sources:
 - The values, the classes and the sites: `compile-ladder/climb-batch-20/gate/distance.txt` (`#total 5`, X1 1, BR 2, OT 2, `#crash none`); `checker-count.txt` (`#total 3`, every api 0); `distance-sites.tsv`; `reviews/batch-20-review.md` section 1.
 - The distance's scope: `coordinator/tools/distance/run.sh:3-4`.
 - The count's scope and early return: `coordinator/tools/checker-count/run.sh`, `TARGET=Library/FortressLibrary.fss`; `StaticChecker.java:249`, `:268-271`, `:281-284`.
-- Row 632 and the fused arm: row 632; `PLAN.md:154`; `review-queue.md:396`.
+- R-632 and the fused arm: R-632; `PLAN.md:154`; `review-queue.md:396`.
 - No red, and its exception: P-39; F-66.
 - The starting values: `batch.md`, "The checker count and the distance".
 
@@ -57,8 +57,8 @@ Questions for the curator: none.
 
 Meaning: the title's claim kept; three sentences moved out.
 - The numeral sentence goes into F-57, so the two entries no longer list different ways.
-- Row 680's repair is history. The present property, `#crash none`, stays.
-- The timing with `StandardMinMax[\T\]` in the array bound, "past 15 minutes when measured, before row 688's memo", is F-94's subject. It goes to the history and stays in `distance-triage.md` section 3.4. Whether it still exceeds the limit with the memo is not measured.
+- R-680's repair is history. The present property, `#crash none`, stays.
+- The timing with `StandardMinMax[\T\]` in the array bound, "past 15 minutes when measured, before R-688's memo", is F-94's subject. It goes to the history and stays in `distance-triage.md` section 3.4. Whether it still exceeds the limit with the memo is not measured.
 - I did not merge F-54 into F-53, although the assessment allows it. Two places point to F-54: F-53, and PLAN's "The live thread". Keeping F-54 keeps both pointers valid.
 
 Second round: OT is glossed. "The component's check runs through `Array3`" now names the component and says what it means.
@@ -69,17 +69,17 @@ Questions for the curator: none.
 
 ## F-55
 
-> - F-55 **Static arguments are inferred with coercion on both paths: the compiled checker from the arguments' static types and the expected type, walk from their run-time types.** So a mixed-width call takes the narrowest type into which its arguments convert, as P-74 decides. F-73 gives the checker's rule and F-137 walk's; F-87 lists where the checker has an expected type. Under walk, a typed binding converts a call's result after the call and does not fix the call's static arguments: `a: BoxK[\ZZ64\] = wrapK(3)` infers `T` from `3` as `Int` and is refused, since no coercion converts a `BoxK[\Int\]` (row 510). On the compile path, a parameter with no written bound is bounded by `Object`, not `Any` (row 412), so a parameter that nothing fixes takes `Object` there (F-78). Gated by `compiler_tests/InferCoercionShapes` and `tests/InferCoercionRungK`. Detail: `compile-ladder/rung-inference-checker/REPORT.md` section 3.2; `compile-ladder/rung-inference-walk/REPORT.md` sections 2 and 9.
+> - F-55 **Static arguments are inferred with coercion on both paths: the compiled checker from the arguments' static types and the expected type, walk from their run-time types.** So a mixed-width call takes the narrowest type into which its arguments convert, as P-74 decides. F-73 gives the checker's rule and F-137 walk's; F-87 lists where the checker has an expected type. Under walk, a typed binding converts a call's result after the call and does not fix the call's static arguments: `a: BoxK[\ZZ64\] = wrapK(3)` infers `T` from `3` as `Int` and is refused, since no coercion converts a `BoxK[\Int\]` (R-510). On the compile path, a parameter with no written bound is bounded by `Object`, not `Any` (R-412), so a parameter that nothing fixes takes `Object` there (F-78). Gated by `compiler_tests/InferCoercionShapes` and `tests/InferCoercionRungK`. Detail: `compile-ladder/rung-inference-checker/REPORT.md` section 3.2; `compile-ladder/rung-inference-walk/REPORT.md` sections 2 and 9.
 
 Meaning: unchanged; F-55 is now the summary across the two paths.
 - It names F-73 and F-137, which own each path's rule.
 - The detail moves to the two rungs that built the inference. The old detail, `evidence-B.md`, was taken at `219cd7038`, before the inference was built.
-- Row 412 now says why it is there: a parameter that nothing fixes takes its bound, which is `Object` on the compile path (F-78, P-48).
+- R-412 now says why it is there: a parameter that nothing fixes takes its bound, which is `Object` on the compile path (F-78, P-48).
 - `InferCoercion*` is spelled out as its two tests.
 
-Second round: "a static argument that only the result names is not fixed" now says what happens instead, with row 510's example.
+Second round: "a static argument that only the result names is not fixed" now says what happens instead, with R-510's example.
 
-Sources: F-73, F-137, P-74, F-87; rows 510 and 412; F-78; the two rung reports as F-73 and F-137 cite them.
+Sources: F-73, F-137, P-74, F-87; R-510 and R-412; F-78; the two rung reports as F-73 and F-137 cite them.
 
 Questions for the curator: none.
 
@@ -97,21 +97,21 @@ Questions for the curator: none.
 
 ## F-57
 
-> - F-57 **A numeral's type depends on the path and on the library in scope, and in generic code only the getters `x.zero` and `x.one` and the witness `typecase` give a `T` on both paths.** The witness `typecase` is a `typecase` over a function of type `() -> T`, with one clause for each number type (P-78). The checker types a numeral `IntLiteral` or `FloatLiteral` by its form, as the builtin library in scope declares those types (F-79). Walk types an integer numeral by its magnitude, as a `ZZ32`, `ZZ64` or `ZZ`, which it prints `Int`, `Long` and `BigNum`. In code generic over `T extends Integral[\T\]`, `x + 1` fails the checker but runs under walk: no coercion from a numeral into an arbitrary such `T` can be declared, since a generic coercion is refused as a cyclic hierarchy. A numeral bound to `NN32` or `NN64` fails under walk, and `1.5` bound to `RR32` fails on both paths (row 454). Neither path refuses an out-of-range numeral statically: the compiled run raises `Not in range for ZZ32` at run time, and walk refuses it when it runs, at the typed binding it does not fit (row 325). Walk also refuses, against the specification, a numeral beyond `ZZ32`'s range bound to `RR64`, which should hold the float (row 443). Detail: `perf-probes/prelude/distance-triage.md` section 2.3; `reviews/numerics-plan-coordinator/evidence-B.md` sections 3.1, 4.1 and 6.2, measured before the numeral switch (F-79); `x.zero` by reading, not measured.
+> - F-57 **A numeral's type depends on the path and on the library in scope, and in generic code only the getters `x.zero` and `x.one` and the witness `typecase` give a `T` on both paths.** The witness `typecase` is a `typecase` over a function of type `() -> T`, with one clause for each number type (P-78). The checker types a numeral `IntLiteral` or `FloatLiteral` by its form, as the builtin library in scope declares those types (F-79). Walk types an integer numeral by its magnitude, as a `ZZ32`, `ZZ64` or `ZZ`, which it prints `Int`, `Long` and `BigNum`. In code generic over `T extends Integral[\T\]`, `x + 1` fails the checker but runs under walk: no coercion from a numeral into an arbitrary such `T` can be declared, since a generic coercion is refused as a cyclic hierarchy. A numeral bound to `NN32` or `NN64` fails under walk, and `1.5` bound to `RR32` fails on both paths (R-454). Neither path refuses an out-of-range numeral statically: the compiled run raises `Not in range for ZZ32` at run time, and walk refuses it when it runs, at the typed binding it does not fit (R-325). Walk also refuses, against the specification, a numeral beyond `ZZ32`'s range bound to `RR64`, which should hold the float (R-443). Detail: `perf-probes/prelude/distance-triage.md` section 2.3; `reviews/numerics-plan-coordinator/evidence-B.md` sections 3.1, 4.1 and 6.2, measured before the numeral switch (F-79); `x.zero` by reading, not measured.
 
 Meaning: one correction, one sentence taken in.
-- "Only walk checks a numeral's range (rows 325, 443)" is now what the rows hold. Row 325: compiled, an out-of-range numeral compiles clean and raises at run time; walk refuses it at the point of use. Neither path refuses statically, as the specification asks.
+- "Only walk checks a numeral's range (R-325, R-443)" is now what the rows hold. R-325: compiled, an out-of-range numeral compiles clean and raises at run time; walk refuses it at the point of use. Neither path refuses statically, as the specification asks.
 - F-54's numeral sentence is taken in, with its reason. The title's list of ways now holds `x.zero` as well as `x.one`, as F-54 had it.
 - The detail marks `evidence-B.md` as measured before the numeral switch.
 
 Second round:
 - The reason for `x + 1` is in `distance-triage.md` section 2.3, not 2.2; the citation is corrected, and the reason now includes the cyclic hierarchy, as that section has it.
 - `x.one` and the witness were measured on both paths (`evidence-B.md` section 6.2). `x.zero` rests on reading: section 2.3, and `Integral`'s `DIVIDES`, which writes `self.zero` in the library that walk runs. The entry now marks it.
-- Row 443 sat among the range checks and read as a correct refusal. It is a defect: the specification makes the binding hold the float. The entry now says so.
+- R-443 sat among the range checks and read as a correct refusal. It is a defect: the specification makes the binding hold the float. The entry now says so.
 - "The library in scope" now says how it acts: the checker resolves `IntLiteral` and `FloatLiteral` in the builtin library in scope. Walk's `Int`, `Long` and `BigNum` are named as what walk prints for its three integer types. The witness `typecase` is glossed. "Where it is used" is now "when it runs, at the typed binding it does not fit".
 
 Sources:
-- F-79; row 454; rows 325 and 443.
+- F-79; R-454; R-325 and R-443.
 - The coercion into `T` and `x.zero`: `distance-triage.md` section 2.3; `FortressLibrary.fss:674`.
 - The library in scope: `compiler/Types.java:61-62`; `evidence-B.md` section 3.1, "one checker line gives two different types".
 - Walk's numeral types and printed names: `evidence-B.md` section 4.1.
@@ -121,7 +121,7 @@ Questions for the curator: none.
 
 ## F-58
 
-> - F-58 **When measured, on an earlier library, microGPT's flat program, C4, had 26 errors of its own under the compiled checker, and none came from a numeral's type.** 15 were arrays without sizes: `Array[\RR64,ZZ32\]` where the library wants `Vector`, `Matrix` or `Array3`. 5 were numeral powers such as `10.0^(-5)`, refused as ambiguous because two declarations of `^` each needed the integer converted (row 533). 6 were small slips. On a copy patched with decision D's diff, which sizes the model's arrays and is not applied before PLAN's phase 5 (P-87), 14 remained: the 5 powers, 3 `DOT` calls that failed on the api's unused sizes, 1 bridge, `adam`'s, that passes arrays sized only at run time, and 5 small slips. Since then the 17 vector and matrix operators' unused sizes are gone (F-35), so by reading the 3 `DOT` refusals are cleared. Since then too, `MultiplicativeRing`'s `^` takes an `AnyIntegral` exponent, and `RR64` declares `^(self, b:AnyIntegral)` beside its `^(self, b:RR64)` (`Library/FortressLibrary.fsi:283`, `:365-366`). Whether the powers still tie, and between which two declarations, is not measured. Each count is a floor, since the checker stops a block at its first failing statement (row 474). Detail: `reviews/array-design-ways.md` section 2; `compile-ladder/rung-integer-power/REPORT.md` section 7.
+> - F-58 **When measured, on an earlier library, microGPT's flat program, C4, had 26 errors of its own under the compiled checker, and none came from a numeral's type.** 15 were arrays without sizes: `Array[\RR64,ZZ32\]` where the library wants `Vector`, `Matrix` or `Array3`. 5 were numeral powers such as `10.0^(-5)`, refused as ambiguous because two declarations of `^` each needed the integer converted (R-533). 6 were small slips. On a copy patched with decision D's diff, which sizes the model's arrays and is not applied before PLAN's phase 5 (P-87), 14 remained: the 5 powers, 3 `DOT` calls that failed on the api's unused sizes, 1 bridge, `adam`'s, that passes arrays sized only at run time, and 5 small slips. Since then the 17 vector and matrix operators' unused sizes are gone (F-35), so by reading the 3 `DOT` refusals are cleared. Since then too, `MultiplicativeRing`'s `^` takes an `AnyIntegral` exponent, and `RR64` declares `^(self, b:AnyIntegral)` beside its `^(self, b:RR64)` (`Library/FortressLibrary.fsi:283`, `:365-366`). Whether the powers still tie, and between which two declarations, is not measured. Each count is a floor, since the checker stops a block at its first failing statement (R-474). Detail: `reviews/array-design-ways.md` section 2; `compile-ladder/rung-integer-power/REPORT.md` section 7.
 
 Meaning: scope bounded; one gap added.
 - The title stated a current count. It is now bounded to its measurement, in the past tense.
@@ -130,27 +130,27 @@ Meaning: scope bounded; one gap added.
 - "Decision D's diff" is named by what it does, with P-87.
 
 Second round:
-- The first round said that both declarations of `^` that row 533 names have changed. That is false. `MultiplicativeRing`'s `^` changed, and `RR64` gained a third declaration; `RR64`'s `^(self, b:RR64)` stands at `FortressLibrary.fsi:365`. The entry now says what changed.
+- The first round said that both declarations of `^` that R-533 names have changed. That is false. `MultiplicativeRing`'s `^` changed, and `RR64` gained a third declaration; `RR64`'s `^(self, b:RR64)` stands at `FortressLibrary.fsi:365`. The entry now says what changed.
 - "The unused sizes are gone" was broader than F-35, which keeps 8 dead sizes in the api. What went were the 17 vector and matrix operators' sizes, on which the `DOT` calls failed.
 - The 14 were measured on a copy patched with decision D's diff, which P-87 does not apply before phase 5. The cold reader took 14 as a lower bound on C4's count today; the entry now says that the diff is not applied.
 - The bridge is named as `adam`'s.
 
-Sources: `array-design-ways.md` section 2 ("1 is the `adam` bridge"); F-35; `rung-array-sites/REPORT.md:160`; `rung-integer-power/REPORT.md` section 7; `FortressLibrary.fsi:283`, `:365-366`; P-87; rows 533 and 474.
+Sources: `array-design-ways.md` section 2 ("1 is the `adam` bridge"); F-35; `rung-array-sites/REPORT.md:160`; `rung-integer-power/REPORT.md` section 7; `FortressLibrary.fsi:283`, `:365-366`; P-87; R-533 and R-474.
 
 Questions for the curator: none.
 
 ## F-59
 
-> - F-59 **`SUM` and `PROD` take their identity from the static argument, and the compiled checker needs that argument written in every clause form.** It builds P-78, with a witness `typecase`, a `typecase` over a `() -> T` function with one clause for each number type. The compiled checker takes the element type from neither the clauses nor a declared type that receives the value (row 731; P-78). So for a generic big operator whose bound names its parameter, such as `SUM`, `PROD`, `BIG MAX` and `BIG MIN`, an unwritten static argument has no instance at its bound, and the call is refused. A plain-bounded big operator takes its bound, or the reduction's expected type where the bound does not fit (F-221). Walk runs such a call: it instantiates the big operator at its value's declared type, else at its elements' join, and leaves the parameter open only with neither (F-228, F-143). C4 writes the static argument, as the team's tests do: `SUM[\ZZ32\][j <- 0#i] matCount(j)`. `SUM e` over a collection `e`, and `x DOT y`, need none (P-78). Gated, for the witness and a plain bound, by `compiler_tests/WitnessIdentityRungG` and `InferBigOperatorUnwritten`; the refusal is row 731's, and no test pins it. Detail: `reviews/sum-replacement-judgement.md` section 5, Table 2, measured before P-48; row 731 gives today's mechanism.
+> - F-59 **`SUM` and `PROD` take their identity from the static argument, and the compiled checker needs that argument written in every clause form.** It builds P-78, with a witness `typecase`, a `typecase` over a `() -> T` function with one clause for each number type. The compiled checker takes the element type from neither the clauses nor a declared type that receives the value (R-731; P-78). So for a generic big operator whose bound names its parameter, such as `SUM`, `PROD`, `BIG MAX` and `BIG MIN`, an unwritten static argument has no instance at its bound, and the call is refused. A plain-bounded big operator takes its bound, or the reduction's expected type where the bound does not fit (F-221). Walk runs such a call: it instantiates the big operator at its value's declared type, else at its elements' join, and leaves the parameter open only with neither (F-228, F-143). C4 writes the static argument, as the team's tests do: `SUM[\ZZ32\][j <- 0#i] matCount(j)`. `SUM e` over a collection `e`, and `x DOT y`, need none (P-78). Gated, for the witness and a plain bound, by `compiler_tests/WitnessIdentityRungG` and `InferBigOperatorUnwritten`; the refusal is R-731's, and no test pins it. Detail: `reviews/sum-replacement-judgement.md` section 5, Table 2, measured before P-48; R-731 gives today's mechanism.
 
 Meaning: two corrections of scope, one of mechanism.
 - "Every generic big operator" is now those whose bound names the parameter, such as the four named; `BIG MINMAX`'s bound names its parameter too (`FortressLibrary.fsi:1984-2019`). F-221 gives the plain-bounded case.
-- "Where nothing at the call fixes the element type" is now every clause form. The checker never takes the element type from the clauses (row 731; the judgement's Table 2, `SUM[j <- lo#i] (3 j)` "refused") nor from a declared type that receives the value (P-78). The record's text and the first round both let a reader think that the clauses can fix it.
+- "Where nothing at the call fixes the element type" is now every clause form. The checker never takes the element type from the clauses (R-731; the judgement's Table 2, `SUM[j <- lo#i] (3 j)` "refused") nor from a declared type that receives the value (P-78). The record's text and the first round both let a reader think that the clauses can fix it.
 - Walk's mechanism is now F-228's: walk leaves the parameter open only where the reduction has neither a declared type nor an element. The old "walk leaves an F-bounded `T` open" predates F-228.
 
 Second round: the three changes above; the plain-bounded case now takes its bound first, as F-221 and `InferBigOperatorUnwritten` have it; the gates are said not to pin the refusal; "F-bounded" is now the core's phrase, "whose bound names its parameter"; the witness `typecase` and `SUM e` are glossed.
 
-Sources: P-78; row 731; the judgement section 5, Table 2; F-221; F-228; F-143; `revival-changes.md`, "A type parameter whose bound names itself, under walk"; `run-c4/src/MicroGptFlat.fss:43`; the gates.
+Sources: P-78; R-731; the judgement section 5, Table 2; F-221; F-228; F-143; `revival-changes.md`, "A type parameter whose bound names itself, under walk"; `run-c4/src/MicroGptFlat.fss:43`; the gates.
 
 Questions for the curator: none.
 
@@ -201,5 +201,5 @@ Questions for the curator: none.
 - **Evidence gaps**, each needing a run:
   - whether today's count stage refuses the api if `Condition.map` returns another type (F-63);
   - whether C4's powers still tie, and between which two declarations of `^` (F-58);
-  - whether the array bound with `StandardMinMax[\T\]` still exceeds the count stage's limit with row 688's memo (F-94).
+  - whether the array bound with `StandardMinMax[\T\]` still exceeds the count stage's limit with R-688's memo (F-94).
 - **Not run.** `record.py apply` and `check` were not run on `proposals.apply`, since this session's permissions refuse `record.py`.

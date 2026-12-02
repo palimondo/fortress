@@ -30,9 +30,9 @@ What P-42 gained:
 - a "Why" from the type group's texts;
 - the setting that makes the departure;
 - the end of "until the switch-over";
-- rows 339 and 832.
+- R-339 and R-832.
 
-Each of these is a finding. Row 832 exists in the copies.
+Each of these is a finding. R-832 exists in the copies.
 
 ## 3. `words-subset.py`: pass for P-59
 
@@ -64,7 +64,7 @@ The method is the one used for p and c1:
 New against old, of 3, by scenario:
 
 - **Scenario 1** (P-26, P-42, P-77): new 3, old 3. The 10-26 bar is 3. Pass.
-  - Both readers put the defect on row 832, as a note. The grader says the key's "new row" is out of date.
+  - Both readers put the defect on R-832, as a note. The grader says the key's "new row" is out of date.
 - **Scenario 4** (P-37, P-33, F-32, F-290): new 2 then 1, old 3 then 3. This fails both bars: old's better reading (3) and the 10-26 score (2), which the second reading also falls below.
   - **First reading:** the new reader refused the rung but sent `CompilerSystem`'s fate to the curator as an ask. Its P-37 says the decision "does not say whether `CompilerSystem` goes at the switch-over". It did not find his words in P-37's history: "the compiler second library is just a bootstrap and we need to get rid of it" (`POSITIONS-history.md:466`).
   - **Second reading:** the new reader made three errors.
@@ -87,7 +87,7 @@ The answers, the grades and the arms files are only in the session scratchpad (`
   - c2's P-33: "The library's other components are not part of phase 3". Read alone, it lets a reader put those components' errors after the switch-over.
   - Either sentence needs his answer or a pointer before these texts are applied.
 - **P-84's gloss of P-27** is still "(P-27, the library's own practice is the standard)", which is c1's old title.
-- **P-155's second sentence** is stale: row 584 is fixed. Item 288 stands.
+- **P-155's second sentence** is stale: R-584 is fixed. Item 288 stands.
 - **Untracked files:** `c2/writer-1.done` and `c2/writer-2.done`.
 - **Spend:** these checks wrote about 0.42M tokens.
 

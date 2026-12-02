@@ -17,7 +17,7 @@
   - A variant that reads the bounds in every existential reduction (`global`) also gives 183. Nothing more moves.
 - **Time: no slowdown and no stall.** The stage takes 230 to 279 s under the shadows, against 272 s and 253 s for two runs with the full check alone. `FortressLibrary` takes 170 to 219 s, against 207 s and 187 s. The stall path that the self-typed bodies judgement watched did not show: every target finished, `#crash none`.
 - **One crash, in a first form of (ii), not in the measured shadows.** Keeping each parameter beside its F-bound, as `X & AddG[\X\]`, sends the constraint solver into a recursion without end: `Formula.tImplies` and `primImp`, a `StackOverflowError` also at a 1 GB stack. The measured (ii) reads the parameter as its bounds alone and never meets it. A ledger row is drafted (section 8).
-- **Row 786's `tint` pair is still refused under (ii).** The reduction now carries the bounds: it merges the two parameters into one bounded by `Blue` and `Red`. But `Box[\Bottom\]` is an instance of that one parameter, so the meet is not empty. This is the contested point of the row.
+- **R-786's `tint` pair is still refused under (ii).** The reduction now carries the bounds: it merges the two parameters into one bounded by `Blue` and `Red`. But `Box[\Bottom\]` is an instance of that one parameter, so the meet is not empty. This is the contested point of the row.
 - **Against the judgement.** Its conclusion holds: (i) and (ii) together clear the 8 and bring none. Its split does not: "(i) alone clears the four scalar-on-the-right pairs" (section 2, item 2) is false for the library's generic block.
 
 ## 1. Where and how
@@ -161,13 +161,13 @@ The plain checker's verdicts are the earlier probe's (its section 3.2), measured
 - **Negative probes, still refused under both.** Each would be a wrong acceptance:
   - `NegLeft` and `NegRight`: the scalar declarations with `T extends AddG[\T\]` only, beside `object Ww extends { Arry[\Ww\], AddG[\Ww\] }`. The value `(Ww, Ww)` is in both domains.
   - `NegShared`: `g[\T extends A\](x: Box[\T\], y: T)` beside `g[\T extends B\](x: Box[\T\], y: T)`, with `object C extends { A, B }`. They meet at `T = C`.
-- **Row 786's `tint`** (`object Red`, `object Blue`, `object Box[\T\]`, `tint[\T extends Red\](x: Box[\T\])` beside `tint[\T extends Blue\](x: Box[\T\])`) is refused on the plain checker and under (ii) and both, with the same message:
+- **R-786's `tint`** (`object Red`, `object Blue`, `object Box[\T\]`, `tint[\T extends Red\](x: Box[\T\])` beside `tint[\T extends Blue\](x: Box[\T\])`) is refused on the plain checker and under (ii) and both, with the same message:
 
       Invalid overloading of tint in component Tint:
            [\T extends Blue\]Box[\T\]->String @ .../Tint.fss:9:1-53
        and [\T extends Red\]Box[\T\]->String @ .../Tint.fss:8:1-50
 
-  (ii)'s trace shows the reduction carrying the bounds. The two parameters unify, `#jq25 = #j0o2`, into one bounded by `Blue` and `Red`. `Box[\W\]` with that `W` is not Bottom, since `W = Bottom` is an instance. So (ii) reads `tint` as the 2011 paper's rule does. It moves neither way on the row's open question, whether `Box[\Bottom\]` counts (row 786: "Bottom lies within both bounds, so which path moves is open").
+  (ii)'s trace shows the reduction carrying the bounds. The two parameters unify, `#jq25 = #j0o2`, into one bounded by `Blue` and `Red`. `Box[\W\]` with that `W` is not Bottom, since `W = Bottom` is an instance. So (ii) reads `tint` as the 2011 paper's rule does. It moves neither way on the row's open question, whether `Box[\Bottom\]` counts (R-786: "Bottom lies within both bounds, so which path moves is open").
 
 ## 6. Time and the stall path
 
@@ -252,9 +252,9 @@ No POSITIONS entry covers these. I acted on the readings given.
 2. **The form of (ii) in that rung.**
    - In the exclusion test only, as measured, or in every existential reduction (`global`).
    - Default: the exclusion test only. It is narrower, the library shows no difference, and the global form reaches specificity and the Return Type Rule untested.
-3. **Row 786's `tint`.**
+3. **R-786's `tint`.**
    - It stays refused under (ii). Accepting it needs a further rule: an existential whose parameter's merged bounds exclude each other has no instance, so `Bottom` is not taken as a static argument.
-   - Default: keep the refusal, as row 786 records P-26 pointing to it, and leave the row `CONTESTED`.
+   - Default: keep the refusal, as R-786 records P-26 pointing to it, and leave the row `CONTESTED`.
 4. **The solver's recursion (section 8).**
    - File the drafted row now, or only if the rung's form of (ii) meets it.
    - Default: file it now. It is the checker's own termination gap, and a rung that reads bounds by meeting a parameter with them in place would meet it.

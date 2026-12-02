@@ -10,7 +10,7 @@ named this table as the obvious next merge.
 
 ## What was entered
 
-18 rows, **266-283**, continuing from row 265. **None folded.**
+18 rows, **266-283**, continuing from R-265. **None folded.**
 
 The source is the table headed "New ledger rows" at the end of
 `apl-probes/REPORT.md` — the feasibility study that preceded the APL ladder
@@ -44,9 +44,8 @@ The map, in the source table's order:
 eighteen. No ledger row carried any of these claims: the ladder's rows (179-265)
 all presuppose that the mechanism works and none of them states it, the three
 unimplemented corners (273, 274, 275) are cited by ladder rows but were never
-entered, and the host-level glyph rows (278, 279, 280) are the *premises* of rows
-185, 216 and 233 rather than the same claim. Row 283 came closest to a fold, into
-row 188 — but 188 is a different failure (`RR64.truncate()` on the retired first
+entered, and the host-level glyph rows (R-278, R-279, R-280) are the *premises* of R-185, R-216 and R-233 rather than the same claim. R-283 came closest to a fold, into
+R-188 — but 188 is a different failure (`RR64.truncate()` on the retired first
 library) that its own notes call a sharpening of this one, so the brief's rule
 applies: a feasibility row later sharpened by a rung row is entered with the
 cross-reference, not dropped.
@@ -64,10 +63,10 @@ Repaired in place, now naming the rows this merge entered:
 
 | ledger row | was | now |
 |---|---|---|
-| 180 | "the feasibility table at the end of `apl-probes/REPORT.md`, which this ledger has never merged" | "row 274; … written while that feasibility table was still unmerged — it is rows 266-283 here" |
-| 185 | "(apl-probes' row on the U+2336-U+237A block)" | "(row 278)" |
-| 188 | "Sharpens the apl-probes row on `narrow`" | "Sharpens row 283 (the feasibility row on `narrow`)" |
-| 197 | "the negative half is the apl-probes row on `b07b_optvar` (…`ComposingSyntaxDefTranslator.java:509`)" | "the negative half is row 274 (`b07b_optvar`, …`:508-509`)" |
+| 180 | "the feasibility table at the end of `apl-probes/REPORT.md`, which this ledger has never merged" | "R-274; … written while that feasibility table was still unmerged — it is rows 266-283 here" |
+| 185 | "(apl-probes' row on the U+2336-U+237A block)" | "(R-278)" |
+| 188 | "Sharpens the apl-probes row on `narrow`" | "Sharpens R-283 (the feasibility row on `narrow`)" |
+| 197 | "the negative half is the apl-probes row on `b07b_optvar` (…`ComposingSyntaxDefTranslator.java:509`)" | "the negative half is R-274 (`b07b_optvar`, …`:508-509`)" |
 
 ## How every reproducer was re-run
 
@@ -77,7 +76,7 @@ Environment for all runs:
 source /home/user/fortress/experiment/env.sh     # JDK 25, FORTRESS_THREADS=1, -Xmx4g -Xss64m
 ```
 
-**The feasibility probes** (rows 266-270, 272-283), 21 components, run from
+**The feasibility probes** (R-266, R-267, R-268, R-269, R-270, R-272, R-273, R-274, R-275, R-276, R-277, R-278, R-279, R-280, R-281, R-282, R-283), 21 components, run from
 their own directory with the **default** source path, as `apl-probes/REPORT.md`
 prescribes ("tree as built, nothing rebuilt, nothing outside this directory
 touched"):
@@ -95,7 +94,7 @@ this merge's scratch directory, one probe at a time, output captured with an
 appended `EXIT=` line. Exit status matched the committed `.out` in all 21 cases,
 and so did every line of output.
 
-**The shipped tests** behind rows 266 and 268, run in place:
+**The shipped tests** behind R-266 and R-268, run in place:
 
 ```bash
 cd $FORTRESS_HOME/ProjectFortress/syntax_abstraction_tests && $FORTRESS_HOME/bin/fortress <T>Use.fss
@@ -108,7 +107,7 @@ cd $FORTRESS_HOME/ProjectFortress/syntax_abstraction_tests/transformer && $FORTR
 exactly as the eight committed `b_Syntax*.out` and, for the ninth, newly).
 Driver: `rerun_existing.sh`.
 
-**The new probe for row 271**, in this directory, default source path:
+**The new probe for R-271**, in this directory, default source path:
 
 ```bash
 cd $FORTRESS_HOME/explorations/gap-ledger-probes/apl-merge && $FORTRESS_HOME/bin/fortress f01_noast.fss
@@ -143,8 +142,7 @@ was overwritten.
 
 ## Reproducers that could not be run
 
-None — but one row's reproducer as committed no longer exhibits its claim. Row
-271 ("an api that declares its own nonterminals must `import FortressAst.{...}`")
+None — but one row's reproducer as committed no longer exhibits its claim. R-271 ("an api that declares its own nonterminals must `import FortressAst.{...}`")
 was met by the source report on a first spelling that was then fixed: every
 committed `_g.fsi` in `apl-probes/` carries the import. The failing spelling was
 rebuilt here as `f01_noast_g.fsi` + `f01_noast_g.fss` + `f01_noast.fss` —
@@ -179,12 +177,12 @@ single run in this merge was 23 s.
    also has `SyntaxTestUse.fss`, which the report's own §B cites as
    "`existing-tests/b_SyntaxTestUse.out` family" — a file that does not exist.
    Run here: it fails the same way, and is kept as `b_SyntaxTestUse.rerun.out`.
-   Row 268 says nine.
+   R-268 says nine.
 3. **`SyntaxAbstractionJUTestAll.java:38`** (the report's citation for the
    `*Use.fss` glob) is the closing brace of the anonymous `FilenameFilter`. The
    glob is `:36` (`name.endsWith("Use.fss")`) and the non-recursive listing is
    `:39` (`new File(STATIC_TESTS_DIR).list(fssFilter)`, with the directory at
-   `:30`). Row 268 cites all three.
+   `:30`). R-268 cites all three.
 4. **"about twenty rows"** — the table has exactly eighteen. The ledger's closing
    section, the four repaired citations and `gap-cross-run.md` all say eighteen.
 5. One span was widened rather than corrected:
@@ -201,7 +199,7 @@ single run in this merge was 23 s.
 ## Counts after this merge
 
 `fortress-gap-ledger.md`: **282 rows**, numbering 1-283 with 148 still missing.
-By status: POSITIVE-VERIFIED 101, NEGATIVE-VERIFIED 144, both marks 28 (row 280
+By status: POSITIVE-VERIFIED 101, NEGATIVE-VERIFIED 144, both marks 28 (R-280
 is the new one), NEGATIVE-BOUNDED 5, CONTESTED 1, RETIRED 3. By class:
 implementation gap 78, design limit 64, library gap vs spec 18, library bug 9,
 deliberate 3, typesetter 3, packaging 5, spec divergence 1, capability (no class)
@@ -215,8 +213,7 @@ merged into. The header's "264 gaps" is now 282.
 ## Files this merge wrote
 
 In this directory: `MERGE-feasibility.md` (this file); `f01_noast_g.fsi`,
-`f01_noast_g.fss`, `f01_noast.fss`, `f01_noast.out` (the rebuilt probe for row
-271).
+`f01_noast_g.fss`, `f01_noast.fss`, `f01_noast.out` (the rebuilt probe for R-271).
 
 Beside the probes: `apl-probes/existing-tests/ImportEmptyApiWhichImportsNonEmptyApiUse.rerun.out`,
 `ImportApiEmptyApiWhichImportsNonEmptyApiUse.rerun.out`, `b_SyntaxTestUse.rerun.out`.

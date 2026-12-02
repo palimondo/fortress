@@ -1,11 +1,11 @@
 # c19 check (base c124c6b65)
 
-`mech.py` ran: 10 lines, 0 failing; the chunk applies on copies of the ledger and `ledger.py check` (with and without `--base`) exits 0. Read: `assessment.md`, `rows.rewrite`, `questions.md`, `cold-read.md`, every `evidence/N.md`; `closes.txt`, `dups.txt`, `pairs.txt`, `silent.txt` are empty. Checked at the base: `OverloadSet.java:2574-2578`, `CodeGen.java:3212`, `:4375`, `:4666`, `:6897`; the tests `XXXGenericBesidePlainReturnRule.fss`, `XXXGenericFunctionalMethodBesidePlainWalk.fss`, `XXXGenericTraitFunctionalMethodsNestedWalk.fss`, `MethodStaticArgOverloadedReceiver.fss`, `MethodStaticArgDeclaredDomain.fss`, `GenericFunctionalMethodSelfSecondLink.test` exist; `rung-walk-instance/SKEPTIC.md` section 4 rows 132-133 name `SkFnMethPlain` and `SkFnMeth`; `2b1cd8e63` is in the base's history and types the library's generic `distribute`; `528438ac5` ("PLAN, BOOT.md: batch 16 spliced ...") and `db8fecd22` ("Batch script: climb batch 18's manifest spliced in") are revival commits; `generic-distribute/REPORT.md` section 7 line 84; the template's status words (ledger lines 15-17).
+`mech.py` ran: 10 lines, 0 failing; the chunk applies on copies of the ledger and `ledger.py check` (with and without `--base`) exits 0. Read: `assessment.md`, `rows.rewrite`, `questions.md`, `cold-read.md`, every `evidence/N.md`; `closes.txt`, `dups.txt`, `pairs.txt`, `silent.txt` are empty. Checked at the base: `OverloadSet.java:2574-2578`, `CodeGen.java:3212`, `:4375`, `:4666`, `:6897`; the tests `XXXGenericBesidePlainReturnRule.fss`, `XXXGenericFunctionalMethodBesidePlainWalk.fss`, `XXXGenericTraitFunctionalMethodsNestedWalk.fss`, `MethodStaticArgOverloadedReceiver.fss`, `MethodStaticArgDeclaredDomain.fss`, `GenericFunctionalMethodSelfSecondLink.test` exist; `rung-walk-instance/SKEPTIC.md` section 4 R-132, R-133 name `SkFnMethPlain` and `SkFnMeth`; `2b1cd8e63` is in the base's history and types the library's generic `distribute`; `528438ac5` ("PLAN, BOOT.md: batch 16 spliced ...") and `db8fecd22` ("Batch script: climb batch 18's manifest spliced in") are revival commits; `generic-distribute/REPORT.md` section 7 line 84; the template's status words (ledger lines 15-17).
 
 ## 565: FAIL
 - Cold read: the claim's "or in an object of an instance" is garbled (the reader could not resolve it; SKEPTIC.md:133 says "overridden in an object of `Holder[\String\]`").
 - Correction: in the claim replace "or in an object of an instance" with "or in an object that extends an instance of it" (row 1168 characters, claim 231).
-- Otherwise pass: pin holds (`NamingCzar.genericMethodName` at `CodeGen.java:3212`); dropped `SkFnMeth.fss` (never tracked) and the SKEPTIC short path are kept as probe `SkFnMeth` with the whole path; story "since row 567's fix" gone; siblings 594 correct.
+- Otherwise pass: pin holds (`NamingCzar.genericMethodName` at `CodeGen.java:3212`); dropped `SkFnMeth.fss` (never tracked) and the SKEPTIC short path are kept as probe `SkFnMeth` with the whole path; story "since R-567's fix" gone; siblings 594 correct.
 
 ## 594: pass
 - Pin holds; dropped `compile-ladder/rung-walk-instance/SKEPTIC.md` is kept with its `explorations/` prefix; "since climb batch 9 rung W" removed. The cold read's Link-test doubt resolves: `GenericFunctionalMethodSelfSecondLink.test` exists beside the XXX test (not a failure; may be named if room).
@@ -20,12 +20,12 @@
 ## 545: question FAIL (command form)
 - "Paths and commands, from the main tree, in a scratch folder: `bin/fortress walk SkFnMixedTop.fss`; `bin/fortress compile ... && bin/fortress run SkFnMixedTop`": `bin/fortress` is relative, so it does not run from a scratch folder.
 - Correction: "In a scratch folder holding `SkFnMixedTop.fss`: `/home/user/fortress/bin/fortress walk SkFnMixedTop.fss`; `/home/user/fortress/bin/fortress compile SkFnMixedTop.fss && /home/user/fortress/bin/fortress run SkFnMixedTop`."
-- Also outcome 1 gives two ends for 492 ("dropped ... or kept as ..."). Correction: "siblings: 492 dropped (492 is FIXED)".
+- Also outcome 1 gives two ends for 492 ("dropped ... or kept as ..."). Correction: "siblings: R-492 dropped (492 is FIXED)".
 - Otherwise pass: `CONTESTED` matches the template (line 15: `NEGATIVE-VERIFIED` means the specification settles it; the row says it does not); the program follows the row's claim.
 
 ## 539: FAIL
-- Nothing lost / cold read: "Compiled: row 537." drops what the old line said, "Compiled, the checker accepts the set and the run dies (row 537)"; the reader could not tell whether the compiled path accepts or refuses.
-- Correction: replace "Compiled: row 537." with "Compiled, the checker accepts it and the run dies (row 537)."; to stay within 1,200, delete " over an array list and a list" from the claim (the cold read also stumbled on it; the three declarations name the types). Row 1197 characters, notes 694.
+- Nothing lost / cold read: "Compiled: R-537." drops what the old line said, "Compiled, the checker accepts the set and the run dies (R-537)"; the reader could not tell whether the compiled path accepts or refuses.
+- Correction: replace "Compiled: R-537." with "Compiled, the checker accepts it and the run dies (R-537)."; to stay within 1,200, delete " over an array list and a list" from the claim (the cold read also stumbled on it; the three declarations name the types). Row 1197 characters, notes 694.
 - Otherwise pass: `matchApart` :1374, `genericMeetCovered` :1251, `domainsExcludeTogether` :1006 hold at the base; dropped `:1294`, `:936`, `:1171` are stale pins; batch 18 and 19 refused notes are in; 4c4b14c23 is not a fix.
 
 ## 550: pass

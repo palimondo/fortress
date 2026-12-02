@@ -69,7 +69,7 @@ After correctness, the checker's speed comes next, and each rung that changes th
 - "`SUM`'s fusion with `MAX` and `MIN` stays": I can't tell what `SUM` is (an operator, a trait, a reduction), what "fusion" means here, or what it has to do with `where`.
 - "The team's commented generic `distribute` measured for its two type errors" has no verb of its own. Is `distribute` uncommented and its two errors recorded, or left commented out and its errors only counted? What does "measured" mean here?
 - "The rest of `AnyList` moves into `List`" is stated as decided, then appears again under "Still to build … which climb batch 17 built otherwise (review-queue item 188)". Does "otherwise" mean the batch did it differently, so it needs redoing, or that it was built somewhere else? Should a worker do it now or wait for the review of item 188?
-- The first sentence says members "are checked under the condition", while "the members scoped to the condition" is still to build, "since a member checked under it stays callable where it fails". So "checked under" (built) and "scoped to" (not built) are different things, yet the first sentence reads as if both are done. Until row 773 is built, the feature lets a member be called where its condition fails.
+- The first sentence says members "are checked under the condition", while "the members scoped to the condition" is still to build, "since a member checked under it stays callable where it fails". So "checked under" (built) and "scoped to" (not built) are different things, yet the first sentence reads as if both are done. Until R-773 is built, the feature lets a member be called where its condition fails.
 - "Walk's half" and "the code generator's half": half of what? My guess: "walk" is the interpreter, and each half is its run-time support for these forms. "After the switch-over": a switch from what to what?
 - The "Why" is broader than the entry. "One is built where the team left enough design intent for it, or where it is on the critical path": does "one" mean any feature? If so, a general rule sits inside an entry about `where`. Its "or … critical path" clause also allows building something the team never wrote down, which the heading's "Only … the team wrote down" seems to rule out.
 - "He" is never named.
@@ -132,7 +132,7 @@ The model relies on the library for array-scalar operators and keeps a specialis
 - "The library's scalar block": is it a block of code, a section of a library file, a trait? I can't tell without the repository.
 - "Leaves … to": does the library already provide these operators, or is it meant to?
 - "Its diagonal keeps its own product": "its" presumably means the model's. "Keeps" suggests the product already exists and must not be removed.
-- "As the type system promises (row 299)": "promises" can mean the type system guarantees this today, or that it has committed to it without delivering yet, with row 299 tracking the gap. Which is meant?
+- "As the type system promises (R-299)": "promises" can mean the type system guarantees this today, or that it has committed to it without delivering yet, with R-299 tracking the gap. Which is meant?
 - Is `mul` the method behind the product operator (juxtaposition), or a named method called directly?
 
 ---
@@ -163,4 +163,4 @@ No resident compiler. The reason given: it would save little, because the suites
 - P-151's heading ("only" the team's forms) and its "Why" ("or where it is on the critical path") pull in different directions.
 - P-148 puts the checker's speed right after correctness, but the project's measure is how fast compiled microGPT runs (compare P-66's "high performance"). The entries never say which comes first, the checker's speed or the compiled code's.
 - P-55 (decided: the class loader computes a size's value at run time) and P-85's third question (open: a factory for a size known only at run time) cover overlapping ground. Neither says where the line between them falls.
-- Many references point outside these seven entries: rows 299, 701, 773 and 774; review-queue items 30 and 188; PLAN item 13 and phase 3; P-87; array forks 1 and 3; climb batch 17; the batch manual; `compiler.md`; the team's Q&A. I can act on P-148 and P-150 without them; I can act on P-55, P-151 and P-85 only partly, and on P-88 mostly, apart from what "scalar block" and row 299 mean.
+- Many references point outside these seven entries: R-299, R-701, R-773 and R-774; review-queue items 30 and 188; PLAN item 13 and phase 3; P-87; array forks 1 and 3; climb batch 17; the batch manual; `compiler.md`; the team's Q&A. I can act on P-148 and P-150 without them; I can act on P-55, P-151 and P-85 only partly, and on P-88 mostly, apart from what "scalar block" and R-299 mean.

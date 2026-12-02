@@ -19,10 +19,10 @@ v: RR64 Velocity = x / t
 
 The promise (`basic/dimensions.tex:206-215`): `x + t` is a static error; `x / t` divides the units; `sin` and `log` "require dimensionless arguments".
 
-**What is in the tree**, layer by layer. The measurements are those of `explorations/aliases-units-report.md` (2026-08-27). Its probe files are no longer on disk; they are in git, in the parent of `e879b6a44` (gap ledger rows 26 and 27).
+**What is in the tree**, layer by layer. The measurements are those of `explorations/aliases-units-report.md` (2026-08-27). Its probe files are no longer on disk; they are in git, in the parent of `e879b6a44` (gap ledger R-26 and R-27).
 
 - Library: four shelved files in `Library/incomplete/basic/`: SI units (118 lines), English units (69), information units (15) and Potrzebie, a joke system (120). No program can import them.
-- Parser: all three declaration forms and the type `RR64 Length` parse (`parser/OtherDecl.rats:29-99`). Two defects: a bare `dim Length` is refused (row 27), and a list of unit names swallows the next declaration.
+- Parser: all three declaration forms and the type `RR64 Length` parse (`parser/OtherDecl.rats:29-99`). Two defects: a bare `dim Length` is refused (R-27), and a list of unit names swallows the next declaration.
 - Syntax tree: complete (`astgen/Fortress.ast:336-354`, `:1101-1213`).
 - Checker: it indexes the declarations (`IndexBuilder.scala:184-185`), then throws on the first `dim` (`impls/Misc.scala:199`). The cases for dimension types sit in a comment, "Not yet implemented..." (`TypeWellFormedChecker.scala:404-412`). Any two dimensions compare as equal (`types/TypeAnalyzer.scala:381-382`).
 - Walk: a `dim` or `unit` declaration is skipped by a stub (`BuildEnvironments.java:1107-1110`). A type `RR64 Length` stops walk: "Can't EvalType" (`EvalType.java:320`). `m_` is an undefined variable; `in` is no operator.
@@ -110,7 +110,7 @@ opr +[\K extends Kind, nat n\](x: V[\K,n\], y: V[\K,n\]): V[\K,n\]
 sm[\nat n\](z: V[\Score,n\]): V[\Prob,n\]
 ```
 
-Catches: all of way 3, and sizes as way 1. `+` is written once and keeps the kind. No probe has run it; gap ledger row 28 shows only that an object with a `nat` parameter and a checked `+` runs under walk.
+Catches: all of way 3, and sizes as way 1. `+` is written once and keeps the kind. No probe has run it; gap ledger R-28 shows only that an object with a `nat` parameter and a checked `+` runs under walk.
 
 **Way 5. Units.** The team's own form of way 4: the kind is a `unit` parameter, and `absorbs unit` moves it inside a vector (`advanced/defining-dimensions.tex:364-427`).
 

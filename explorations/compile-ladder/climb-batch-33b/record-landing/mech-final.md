@@ -8,7 +8,7 @@
 - record.py apply final.apply: pass
 - ledger-clarity/apply.py final.rewrite: pass
 - ledger.py add, row line 1 of rows.add, in "12. The compiled path: constructs, crashes and the switch-over": pass
-  - row 1089, in "12. The compiled path: constructs, crashes and the switch-over"
+  - R-1089, in "12. The compiled path: constructs, crashes and the switch-over"
 - record.py check --base 8c13a52ec: pass
 - ledger.py check: pass
 - ledger.py landing-check c79985147: pass
@@ -62,9 +62,9 @@ P-178: rewritten
 `python3 /home/user/fortress/explorations/coordinator/tools/record-landing/../ledger-clarity/apply.py /home/user/fortress-landing-33b/tmp/rows.3emMr5 --root /home/user/fortress-landing-33b`, exit 0.
 
 ```
-row 546: rewritten (1187 characters); its earlier line is in fortress-gap-ledger-history.md
-row 604: rewritten (1127 characters); its earlier line is in fortress-gap-ledger-history.md
-row 1017: rewritten (1190 characters); its earlier line is in fortress-gap-ledger-history.md
+R-546: rewritten (1187 characters); its earlier line is in fortress-gap-ledger-history.md
+R-604: rewritten (1127 characters); its earlier line is in fortress-gap-ledger-history.md
+R-1017: rewritten (1190 characters); its earlier line is in fortress-gap-ledger-history.md
 apply.py: 3 changes
 
 ```
@@ -74,7 +74,7 @@ apply.py: 3 changes
 `python3 /home/user/fortress-landing-33b/explorations/coordinator/tools/ledger.py add /home/user/fortress-landing-33b/tmp/adds.tcjml7/row-1.txt --section 12. The compiled path: constructs, crashes and the switch-over`, exit 0.
 
 ```
-row 1089, in "12. The compiled path: constructs, crashes and the switch-over"
+R-1089, in "12. The compiled path: constructs, crashes and the switch-over"
 rows that cite the same files: 34, 35, 63, 64, 75, 76, 109, 174, 316, 318, 321, 334, 336, 347, 348, 349, 350, 363, 369, 374 and 47 more
 
 ```
@@ -233,7 +233,7 @@ plan-moves: 26 lines taken out of PLAN.md; PLAN-history.md gained 40 lines, unde
   gained heading: ### Climb batch 33b, listed for his review
 LOOK PLAN.md:12, under "Where we stand": list: it names items in (a) among open ones: 371, 372, 512, 515, 577. The line: - **Probed, 2026-11-10 to 2026-11-13; nothing landed.** Eight probes and reviews ran outside any batch, each in scratch or by reading. The rehearsal of the swit
 LOOK PLAN.md:71, under "Phase 4. The switch-over": list: it names items in (a) among open ones: 577. The line: - What the rehearsal met and no other line of this phase holds (F-352; `compile-ladder/plan-31/probes/switch-rehearsal.md`, section 6). Walls that only the swit
-LOOK PLAN.md:72, under "Phase 4. The switch-over": list: it names items in (a) among open ones: 577. The line: - The merge of the five number types with their objects, before the switch-over, on both paths (P-178; row 1003): each of `ZZ32`, `ZZ64`, `ZZ`, `NN64` and `RR64
+LOOK PLAN.md:72, under "Phase 4. The switch-over": list: it names items in (a) among open ones: 577. The line: - The merge of the five number types with their objects, before the switch-over, on both paths (P-178; R-1003): each of `ZZ32`, `ZZ64`, `ZZ`, `NN64` and `RR64
 LOOK PLAN.md:94, under "Phase 4. The switch-over": list: it names items in (a) among open ones: 91. The line: - Q-walk, walk's work in the batch whose step gives walk the checker's static types, after the switch-over (P-12: walk runs the checker and uses the static coer
 LOOK PLAN.md:249, under "Work that can start now, with no decision": finding: a commit names this finding: 40302280cd "Batch script and manual: the commit stage folds F-240's seconds by record.py set; a resume". The line: - Climb batch 23's review, finding 2, the review's proposal: the gather's resume on a dirty tree, against `delegating.md:61`'s stash rule, waits for his yes on 
 plan-moves: pass; 5 PLAN lines to look at

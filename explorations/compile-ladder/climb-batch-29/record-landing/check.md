@@ -8,18 +8,18 @@
 
 - **C1, F-32: form.**
   - Passage: "Of the 449, 29 were the object `IntLiteral`'s, 4 among the 154 and 25 among the 158; they left the one library with it (F-79)."
-  - Source: the old text gave the pointer its words, "whose place the numeral types `NaturalNumeral` and `RadixPointNumeral` take (F-79; row 578)"; F-79 holds the numeral types, not the leaving. A pointer carries a few words on what it holds (`record.md`, "What an entry is").
+  - Source: the old text gave the pointer its words, "whose place the numeral types `NaturalNumeral` and `RadixPointNumeral` take (F-79; R-578)"; F-79 holds the numeral types, not the leaving. A pointer carries a few words on what it holds (`record.md`, "What an entry is").
   - Correction: "they left the one library with it, for the numeral types of F-79."
 - **C2, F-53: pass.** Unchanged; the gate's figures stand as the commit stage wrote them.
 - **C3, F-55: pass.** Kept; `ZZ32` agrees with F-344.
 - **C4, F-57: pass.** Reordered only; "measured on an earlier library (F-79)" keeps the measurement's bound in plain words, the handle "the numeral switch" gone.
-- **C5, F-73: pass.** The clause now reads as row 506's note ("A lone parameter that numerals alone fix takes their default, its one choice"), no longer as a third refusal.
+- **C5, F-73: pass.** The clause now reads as R-506's note ("A lone parameter that numerals alone fix takes their default, its one choice"), no longer as a third refusal.
 - **C6, F-74: pass.** With C38.
 - **C7, F-79: pass.** The title no longer says that each type converts from both numeral types; the body follows [S6]'s table.
 - **C8, F-84: pass.** Kept.
 - **C9, F-118: fidelity.**
-  - Passage: "The compiled path prints an `NN32` or `NN64` value above its type's signed half unsigned (F-313; ...). So `lt(18446744073709551615, 5)` for `lt(a: IntLiteral, b: IntLiteral): Boolean = a < b` fails with `Not in range for ZZ64` (row 328)".
-  - Source: the cut sentence, "It compares two `IntLiteral` values at `ZZ64`, so", was the premise of the failure (rows.md, row 328). Now "So" ties the failure to the unsigned printing, a cause that no source gives (the pass's question 2).
+  - Passage: "The compiled path prints an `NN32` or `NN64` value above its type's signed half unsigned (F-313; ...). So `lt(18446744073709551615, 5)` for `lt(a: IntLiteral, b: IntLiteral): Boolean = a < b` fails with `Not in range for ZZ64` (R-328)".
+  - Source: the cut sentence, "It compares two `IntLiteral` values at `ZZ64`, so", was the premise of the failure (rows.md, R-328). Now "So" ties the failure to the unsigned printing, a cause that no source gives (the pass's question 2).
   - Correction: put back "It compares two `IntLiteral` values at `ZZ64`, so" in place of "So".
 - **C10, F-123: pass.** Kept.
 - **C11, F-131: pass.** Kept.
@@ -29,9 +29,9 @@
 - **C15, F-151: pass.** "It landed when the curator said to land it." went to the history.
 - **C16, F-228: pass.**
 - **C17, F-229: form.**
-  - Passage: "the `cast` of the `ZZ32` vector to an array of `Int` would throw `CastError` (row 722)."
-  - Source: rows.md, row 722, is `openRange`'s cast at `Int` (FIXED, `12292add2`), not `array1`'s; the cut words "as `openRange` did" told what the row holds. The rest of the cut correctly went to the history.
-  - Correction: "(row 722, the same cast in `openRange`)".
+  - Passage: "the `cast` of the `ZZ32` vector to an array of `Int` would throw `CastError` (R-722)."
+  - Source: rows.md, R-722, is `openRange`'s cast at `Int` (FIXED, `12292add2`), not `array1`'s; the cut words "as `openRange` did" told what the row holds. The rest of the cut correctly went to the history.
+  - Correction: "(R-722, the same cast in `openRange`)".
 - **C18, F-240: pass.** Its line is unchanged; its figures stand.
 - **C19, F-249: pass.**
 - **C20, F-253: pass.**
@@ -41,12 +41,12 @@
   - Correction: "fold `^` by an integer numeral up to 4096 (F-339)".
 - **C22, F-263: pass.**
 - **C23, F-278: form.**
-  - Passage: its sentence "The checker and walk read the library's trait by its qualified name, ... which the checker refuses (row 806)." is 817 characters.
+  - Passage: its sentence "The checker and walk read the library's trait by its qualified name, ... which the checker refuses (R-806)." is 817 characters.
   - Source: the brief's form rule: a sentence past 600 characters stays only with the question that keeps it, named in `entries-report.md`. The report's C23 line names none.
   - Correction: name the question that keeps it in the report, or split it at its semicolons.
-- **C24, F-285: pass.** Row 824's new scope as rows.md gives it; the nine `FortressLibrary.fss` lines verified; the growth of 45 is the owed clause.
+- **C24, F-285: pass.** R-824's new scope as rows.md gives it; the nine `FortressLibrary.fss` lines verified; the growth of 45 is the owed clause.
 - **C25, F-299: pass.** Kept; its 1008-character by-type sentence is named with its reason (question 5 and process finding 11).
-- **C26, F-304: pass.** The team's roundings and "(row 862, fixed)" went to the history; 579 characters.
+- **C26, F-304: pass.** The team's roundings and "(R-862, fixed)" went to the history; 579 characters.
 - **C27, F-326: pass.**
 - **C28, F-328: pass.**
 - **C29, F-331: pass.**
@@ -73,7 +73,7 @@
   - Passage: "On both paths a numeral with a radix point at `round`, `floor`, `ceiling` or `truncate` converts into `RR64`, so one within half an ulp of a tie rounds as its nearest double, as P-172 decides: `round(2.50000000000000001)` is 2 (the guard `tests/RoundNearTieNumeral.fss`)."
   - Source: the entry was already past 600, and it grew by 111 (`mech-1.md`, lengths.py). The owed clause is only that P-172 and P-173 decide it, with its guard (owed.md, C40). The conversion into `RR64` and the example are P-172's own sentence (question 5). P-172's round sentence is the coordinator's reading of P-173's tie rule, still under "To tell him when he is back" (`BOOT.md`). So the pointer should name P-173's tie reading.
   - Correction: "On both paths, a numeral within half an ulp of a tie rounds as its nearest double, not as the rational that it denotes, by P-173's tie reading (P-172; the guard `tests/RoundNearTieNumeral.fss`)."
-- **C41, F-128: pass.** "a value other than a numeral at a declared return (row 387; a numeral converts there, F-341)" follows row 387's note. The growth of 65 is the owed clause.
+- **C41, F-128: pass.** "a value other than a numeral at a declared return (R-387; a numeral converts there, F-341)" follows R-387's note. The growth of 65 is the owed clause.
 - **C42, F-327: pass.** 374 (F-299). Both ranges are verified. Its 640-character sentence predates this pointer change.
 - **C43, F-173: pass.** Lines verified.
 - **C44, F-272: pass.** Lines verified.
@@ -90,19 +90,19 @@
   - Decided (`asFloat` leaves `Number`; each built-in number type keeps its own), where (every concrete type) and required (`asFloat(x)` unchanged): the same. The list follows the tree (`FortressLibrary.fsi:489`). His word of 09:3x is "with every edit the batch asks (P-165 included)" (`BOOT.md`). It is his to confirm by item 478. The range `:56-73` holds the base's `:46-54`, the revival-asfloat callout now at `:70-73`.
 - **C73, P-171: pass.** Before `constant.tex:81-85`, after `:118-122`: the same passage ("The only operation on literals that produces a new literal ...").
 - **C74, P-76: pass.**
-  - Before: "Walk gaps: a numeral at an `NN32` or `NN64` binding (row 454), a numeral beyond `ZZ32`'s range at an `RR64` binding (row 443), and coercion through tuple and varargs parameters (rows 395 and 511)."
-  - After: "Walk gaps: coercion through tuple and varargs parameters (rows 395 and 511)."
+  - Before: "Walk gaps: a numeral at an `NN32` or `NN64` binding (R-454), a numeral beyond `ZZ32`'s range at an `RR64` binding (R-443), and coercion through tuple and varargs parameters (R-395 and R-511)."
+  - After: "Walk gaps: coercion through tuple and varargs parameters (R-395 and R-511)."
   - A cut only (words-subset pass). The decision, its reach and its requirement are the same.
 - **C75, P-172: pass.**
-  - Before: "on both paths (row 862: the compiled path rounds two or three times)", "at a binding, a parameter and a field," and "(`FortressBuiltin.fsi:44`)".
+  - Before: "on both paths (R-862: the compiled path rounds two or three times)", "at a binding, a parameter and a field," and "(`FortressBuiltin.fsi:44`)".
   - After: "on both paths.", "at a binding, a parameter, a field and a declared return type," and "(`FortressBuiltin.fsi:44` at `b430f9f42`)".
   - The places grow by one to P-173's reach, "walk converts from the exact value at the same places", and to F-341's. The decision (exact `QQ`, one rounding into `RR64` and `RR32`) and its requirement are the same.
 - **C76, P-173: pass.** Before "`1/2 = 0.5` is `true` through `QQ`'s `=` pair,"; after "`1/2 = 0.5` is `true`,". A cut only. The answer and his default "a comparison of literals alone folds" stand.
 - **C77, P-169: pass.** Before "leave the library with those two types" and "are Fortress text over its `asZZ` (F-331)."; after "left the library with those two types" and "left with it.". The decision, no carrier for the numerals' bindings, is the same.
 - **C78, P-154: pass.**
-  - Before: "Row 774: walk's half, since walk still gives every list an order; it waits until walk runs the checker (P-12) or row 364, walk's typing of a generic at its argument's run-time class, is fixed."
-  - After: "Row 774: walk's half, since walk still gives every list an order."
-  - The condition he set is met (row 364 FIXED). Row 774's note still has walk give every list an order.
+  - Before: "R-774: walk's half, since walk still gives every list an order; it waits until walk runs the checker (P-12) or R-364, walk's typing of a generic at its argument's run-time class, is fixed."
+  - After: "R-774: walk's half, since walk still gives every list an order."
+  - The condition he set is met (R-364 FIXED). R-774's note still has walk give every list an order.
 - **C79, P-166: pass.** `:548`, `.fsi:200` (`value object BigNum extends ZZ`), `:655` (`Ratio`).
 - **C80, P-163: pass.** `:598` names `simpleChar.charToExprString`.
 - **C81, P-175: pass.** `:7062` holds the team's comment.
@@ -110,10 +110,10 @@
 
 ## The gap ledger (C86 to C89)
 
-- **C86, row 893: pass.** `changes.tex:4291-4292` is in the entry "The type of self in a trait with a self-type parameter", P-146's, whose Effect says that walk "loads a declaration that the paragraph refuses".
-- **C87, row 961: pass.** `:373-377 at 7daf51fe8` is the prefix-minus fold.
-- **C88, row 965: pass.** `:2707` holds `opr ||(a:Any, b:String)`.
-- **C89, row 579: coverage.**
+- **C86, R-893: pass.** `changes.tex:4291-4292` is in the entry "The type of self in a trait with a self-type parameter", P-146's, whose Effect says that walk "loads a declaration that the paragraph refuses".
+- **C87, R-961: pass.** `:373-377 at 7daf51fe8` is the prefix-minus fold.
+- **C88, R-965: pass.** `:2707` holds `opr ||(a:Any, b:String)`.
+- **C89, R-579: coverage.**
   - Passage: rows.rewrite's "Repair: `Integral`'s api states the three; the case of a numeral is not measured."
   - Source: `mech-1.md`, "ledger-clarity/apply.py rows.rewrite": "refused: rewrite 579 ... notes-length: 703 characters; at most 700". The row is unchanged in the ledger, and the report does not name it as left.
   - Correction: "Repair: `Integral`'s api states the three; a numeral's case is not measured." (698 characters). Then apply it again.
@@ -131,7 +131,7 @@
 - **C95, :49: pass.**
 - **C96, :54: coverage.**
   - Passage: "; `IntLiteral`'s 25 are gone, its 8 conversions and comparisons moved in climb batch 28's rung V (F-331) and the other 17 removed with the type in climb batch 29 (F-32)".
-  - Source: owed.md, C96: "the clause to PLAN-history, the line cut to N3's open part (the 133, row 881)". The built clause stays, rewritten as an account of how the 25 left, and the report gives no reason for that.
+  - Source: owed.md, C96: "the clause to PLAN-history, the line cut to N3's open part (the 133, R-881)". The built clause stays, rewritten as an account of how the 25 left, and the report gives no reason for that.
   - Correction: cut the line to "N3, C's 158: the 133 that need a new helper, sized at 132 helpers ... (`natives-shape.md`, section 3)." The old text is already in PLAN-history.
 - **C97, :56: pass.** What stays, "It holds no numeral binding since climb batch 29 (F-32).", states N5's present scope.
 - **C98, the batch's line to PLAN-history: routing.**
@@ -156,19 +156,19 @@
 - **C111, :77: pass.**
 - **C112, :79: pass.**
 - **C113, :85: fidelity.**
-  - Passage: "as climb batch 29's rung N built it (`3de571bac7`), which closed rows 443 and 486".
-  - Source: rows.md, row 486: "fixed `53a6074ed`", rung C's commit (C133: "built by C, fork C5 (row 486 FIXED)"). Row 443 is N's, `3de571bac`. The rest passes: "walk's numeral is never a value of a numeral type" is cut, since walk passes the numeral object to a coercion (F-341). Item 91 needed nothing, which clears the LOOK.
-  - Correction: "as climb batch 29's rung N built it (`3de571bac7`), which closed row 443; rung C's `53a6074ed7` closed row 486".
-- **C114, row 578's line: pass.** Built, `3de571bac7`.
+  - Passage: "as climb batch 29's rung N built it (`3de571bac7`), which closed R-443 and R-486".
+  - Source: rows.md, R-486: "fixed `53a6074ed`", rung C's commit (C133: "built by C, fork C5 (R-486 FIXED)"). R-443 is N's, `3de571bac`. The rest passes: "walk's numeral is never a value of a numeral type" is cut, since walk passes the numeral object to a coercion (F-341). Item 91 needed nothing, which clears the LOOK.
+  - Correction: "as climb batch 29's rung N built it (`3de571bac7`), which closed R-443; rung C's `53a6074ed7` closed R-486".
+- **C114, R-578's line: pass.** Built, `3de571bac7`.
 - **C115, :89: pass.** It gains 450, 455, 460, 470, 476, 477 and 482, as the queue's group does, and names 448 apart.
 - **C116, :104: pass.**
 - **C117, :108: pass.**
 - **C118: pass.** Weight none. The LOOK on PLAN.md:205 has owed.md's reason.
-- **C119, row 360's line: routing.**
-  - Passage: routing-report.md, "moved: row 360's line, answered | P-173; row 360 closed."
-  - Source: an "answered" move needs his word on that same item, cited with its time, and the report gives no time. His 12:4x word left row 360 "for later" (`HELD.md`). The round sentence that applies P-173's tie rule to it is the coordinator's (`40680b856d`), still under "To tell him when he is back" (`BOOT.md`). So no word of his is on this item.
-  - Correction: give the reason as stale by a landed change: row 360 FIXED by `69427e942`, settled by P-173.
-- **C120, row 325's line: pass.** Built, `53a6074ed7`.
+- **C119, R-360's line: routing.**
+  - Passage: routing-report.md, "moved: R-360's line, answered | P-173; R-360 closed."
+  - Source: an "answered" move needs his word on that same item, cited with its time, and the report gives no time. His 12:4x word left R-360 "for later" (`HELD.md`). The round sentence that applies P-173's tie rule to it is the coordinator's (`40680b856d`), still under "To tell him when he is back" (`BOOT.md`). So no word of his is on this item.
+  - Correction: give the reason as stale by a landed change: R-360 FIXED by `69427e942`, settled by P-173.
+- **C120, R-325's line: pass.** Built, `53a6074ed7`.
 - **C121, :249: pass.**
 - **C122, :258: pass.**
 - **C123, :273: pass.**
@@ -219,7 +219,7 @@
 
 ## The failures of mech-1.md
 
-- ledger-clarity/apply.py rows.rewrite, FAIL: row 579 refused, notes 703 > 700. Cause: the clause that C89 added. Change: C89.
+- ledger-clarity/apply.py rows.rewrite, FAIL: R-579 refused, notes 703 > 700. Cause: the clause that C89 added. Change: C89.
 - words-subset.py, every POSITIONS line, exit 1 (information): each added word is owed: P-165 by C72, P-171 by C73, P-172 by C75, P-169 by C77, P-166, P-163 and P-175 by C79 to C81. No failure.
 - lengths.py, grew past 600:
   - F-122 +111: beyond its owed clause, the failure of C40.

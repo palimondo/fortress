@@ -249,9 +249,9 @@ plan-moves: 50 lines taken out of PLAN.md; PLAN-history.md gained 63 lines, unde
   gained heading: ### Climb batch 29, listed for his review
   gained heading: ## Climb batch 32's landing, 2026-11-16
   gained heading: ### Climb batch 32, listed for his review
-FAIL not in PLAN-history.md word for word: PLAN.md:329 at c0c35b4f9: - Row 559, a regression of climb batch 8's rung I: the compiled run time loads no instance at an intersection type, so two shapes that ran die at load; default 
+FAIL not in PLAN-history.md word for word: PLAN.md:329 at c0c35b4f9: - R-559, a regression of climb batch 8's rung I: the compiled run time loads no instance at an intersection type, so two shapes that ran die at load; default 
 FAIL not in PLAN-history.md word for word: PLAN.md:331 at c0c35b4f9: - Climb batch 8's rung Q's `unsigned` stop: `Integral`'s api `unsigned` removed, and `ZZ64`'s api stating its body's type; default as landed, kept by the judge.
-FAIL not in PLAN-history.md word for word: PLAN.md:584 at c0c35b4f9: - E.worker.2, E.skeptic.2 and gather.1 of climb batch 22, one point: rows 188 and 283 do not reproduce at the base `64386618b` (old code: 'truncate 7.0 7 ZZ64',
+FAIL not in PLAN-history.md word for word: PLAN.md:584 at c0c35b4f9: - E.worker.2, E.skeptic.2 and gather.1 of climb batch 22, one point: R-188 and R-283 do not reproduce at the base `64386618b` (old code: 'truncate 7.0 7 ZZ64',
 FAIL not in PLAN-history.md word for word: PLAN.md:586 at c0c35b4f9: - R.skeptic.1 of climb batch 22's rung R: Appendix I's rationale in "The contexts that give a call an expected type" says that "the revival decided that the lib
 LOOK PLAN.md:12, under "Where we stand": list: it names items in (a) among open ones: 371, 372, 515. The line: - **Probed, 2026-11-10 to 2026-11-13; nothing landed.** Eight probes and reviews ran outside any batch, each in scratch or by reading. The rehearsal of the swit
 LOOK PLAN.md:91, under "Phase 4. The switch-over": list: it names items in (a) among open ones: 91. The line: - Q-walk, walk's work in the batch whose step gives walk the checker's static types, after the switch-over (P-12: walk runs the checker and uses the static coer

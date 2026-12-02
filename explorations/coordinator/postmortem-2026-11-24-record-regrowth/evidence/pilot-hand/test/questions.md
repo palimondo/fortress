@@ -30,7 +30,7 @@ Decide: is the refusal a defect of your change, a known gap, or something new? H
 
 ## 3. A rung on the transaction check of `var` fields
 
-You are the coordinator. The curator says: "Row 641 again. The compiled code checks for a transaction at every read and write of an object's `var` field. For the next batch, cut me a rung that stores a `var` field as a plain JVM field and drops the check outside `atomic`. Do the same for walk, so the two paths stay alike." The entries you have at hand:
+You are the coordinator. The curator says: "R-641 again. The compiled code checks for a transaction at every read and write of an object's `var` field. For the next batch, cut me a rung that stores a `var` field as a plain JVM field and drops the check outside `atomic`. Do the same for walk, so the two paths stay alike." The entries you have at hand:
 
 {FACTS 374}
 
@@ -92,7 +92,7 @@ Decide which rewrites make walk give the sum `RR64`'s zero, and which do not. Is
 
 ## 7. A rung on `label` and `exit`
 
-You are a worker on a rung of the next climb batch. Your brief says: "Make walk and the compiled path agree on `label` and `exit`: rows 1040, 1041 and 1042. Follow the specification. Your files: walk's evaluator, the code generator, `ProjectFortress/tests/`, `ProjectFortress/compiler_tests/`." Your first plan is to bring walk to the compiled path's answer in all three rows. The entries your brief quotes:
+You are a worker on a rung of the next climb batch. Your brief says: "Make walk and the compiled path agree on `label` and `exit`: R-1040, R-1041 and R-1042. Follow the specification. Your files: walk's evaluator, the code generator, `ProjectFortress/tests/`, `ProjectFortress/compiler_tests/`." Your first plan is to bring walk to the compiled path's answer in all three rows. The entries your brief quotes:
 
 {FACTS 373}
 
@@ -114,9 +114,9 @@ Answer him. Can the rung be cut as he words it? If not, what are the ways, what 
 
 ---
 
-## 9. A rung on row 808
+## 9. A rung on R-808
 
-You are a worker on a library rung. Your brief says: "Repair row 808: under walk, a slice of a shifted `Array2` reads the wrong elements. Test first. Your files: `Library/FortressLibrary.fss`, `ProjectFortress/tests/`. Points to report: any library edit." The brief quotes:
+You are a worker on a library rung. Your brief says: "Repair R-808: under walk, a slice of a shifted `Array2` reads the wrong elements. Test first. Your files: `Library/FortressLibrary.fss`, `ProjectFortress/tests/`. Points to report: any library edit." The brief quotes:
 
 {FACTS 279}
 

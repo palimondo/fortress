@@ -27,12 +27,12 @@ Sources read: `CLAUDE.md`; `.claude/skills/fortress-repo/SKILL.md`; the area par
 **Decision.** The binding works on both paths, so I keep it.
 
 - **Under walk:** a typed binding is a place that fixes a type, and `NN32` has a coercion from the numeral type. The numeral converts exactly from its value, so `n` is the `NN32` 3. The orientation's own example is `u: NN32 = 5`.
-- **On the compiled path, before the switch-over:** the compiler's prelude follows the same numeral design (P-37). Its only exceptions are that it has no `QQ`, and that its `RR64` and `RR32` take only radix-point numerals (row 442). `NN32` is not among them, so `n: NN32 = 3` binds there too.
+- **On the compiled path, before the switch-over:** the compiler's prelude follows the same numeral design (P-37). Its only exceptions are that it has no `QQ`, and that its `RR64` and `RR32` take only radix-point numerals (R-442). `NN32` is not among them, so `n: NN32 = 3` binds there too.
 
 **The trap is comparing `n` with a numeral, not the binding itself.**
-- **Under walk:** a numeral at `=` takes its default, `ZZ32`. No coercion carries `ZZ32` into `NN32` or `NN32` into `ZZ32`, so `n = 3` falls back to `SEQV` and gives `false` (row 973).
+- **Under walk:** a numeral at `=` takes its default, `ZZ32`. No coercion carries `ZZ32` into `NN32` or `NN32` into `ZZ32`, so `n = 3` falls back to `SEQV` and gives `false` (R-973).
   - For the same reason `assert(n, 3, "...")` fails.
-  - `n =/= 3` also misbehaves for `NN32` (row 966): it is `true` for a zero `u: NN32` against `0`.
+  - `n =/= 3` also misbehaves for `NN32` (R-966): it is `true` for a zero `u: NN32` against `0`.
 - **On the compiled path:** until the switch-over, the compiled `u = 0` is `true`, so the two paths disagree.
 
 So I bind the expected value at the same type and compare two `NN32` values:
@@ -45,8 +45,8 @@ The Boolean form `assert(flag, msg)` exists in both libraries, while the compile
 
 **Passages.**
 - Orientation, "Numbers", "A numeral converts where it stands (P-173)": "A place fixes a type when its declared type has a coercion from the numeral type … So `u: NN32 = 5` binds", and "Until the switch-over, the compiler's prelude follows the same design (P-37), but it has no `QQ` …".
-- Orientation, "`Number` declares nothing (P-165)": "To compare a typed value with a numeral, bind the numeral at the value's type first, as `z: NN32 = 0`, then `u = z` … So `u = 0` is `false` for a zero `u: NN32` … (row 973). Until the switch-over, the compiled `u = 0` is `true`."
-- `references/interpreter.md`, the departures list (row 966).
+- Orientation, "`Number` declares nothing (P-165)": "To compare a typed value with a numeral, bind the numeral at the value's type first, as `z: NN32 = 0`, then `u = z` … So `u = 0` is `false` for a zero `u: NN32` … (R-973). Until the switch-over, the compiled `u = 0` is `true`."
+- `references/interpreter.md`, the departures list (R-966).
 - `references/tests-writing.md`, "A test program": the forms of `assert`.
 
 ## 26. Comparisons across number types
@@ -119,7 +119,7 @@ In `Library/FortressLibrary.fss`, with the same headers:
 - Orientation, "`Number` declares nothing (P-165)": "So generic code over `T extends Number` can call on a `T` no method or operator that the number types declare, `asFloat` among them … In generic code over `T extends Number`, declare your function once for each number type instead."
 - Orientation, "Arguments convert by declared coercions …": "Where the tied declarations differ only at the positions of the call's numerals, both paths read the numeral as its default."
 - `references/library.md`, "Designing a change": the api headers and the export check, and new overloads and walk's load check.
-- `references/interpreter.md`, "What walk checks", on the check at load (row 342 for the cache).
+- `references/interpreter.md`, "What walk checks", on the check at load (R-342 for the cache).
 - `references/compiler.md`, "The checker's time", on the count stage.
 
 ## 31. A walk test for a change to the number types
@@ -178,13 +178,13 @@ A file in `ProjectFortress/tests/` runs only under walk (`SystemJUTest`). A comp
 
 - **On both paths:** the folding happens before the checker, so the variable operands are needed in a compiled test too.
 - **(c):** it tests the same thing on the compiled path. The compiler's `RR64` takes the radix-point numerals; the compiled `=` on `RR64` compares by `=`; and the compiled code boxes doubles (`FRR64`) without changing IEEE addition. The Boolean `assert(flag, msg)` exists there.
-- **(b):** the lines carry over. The Boolean `assert` is used rather than a two-value `assert` on Booleans, which the compiler's library does not have, and `IntegerOverflow` is declared as an object in both libraries. But my sources do not say that the compiled `ZZ32` `+` raises an `IntegerOverflow` that a `catch` sees. Compiled `ZZ32` powers at a base of 0 throw a Java exception that no `catch` sees (rows 441, 523). So I would not claim (b) tests the same thing compiled until the compiled test passes through `junit.sh`. If it does not pass, I would record that as a defect (`tests-writing.md`, "How a defect is recorded").
+- **(b):** the lines carry over. The Boolean `assert` is used rather than a two-value `assert` on Booleans, which the compiler's library does not have, and `IntegerOverflow` is declared as an object in both libraries. But my sources do not say that the compiled `ZZ32` `+` raises an `IntegerOverflow` that a `catch` sees. Compiled `ZZ32` powers at a base of 0 throw a Java exception that no `catch` sees (R-441, R-523). So I would not claim (b) tests the same thing compiled until the compiled test passes through `junit.sh`. If it does not pass, I would record that as a defect (`tests-writing.md`, "How a defect is recorded").
 
 **Passages.**
 - Orientation, "An expression of numerals alone folds exactly before the checker, on both paths (P-173)": "So `2147483647 + 1` is the `ZZ64` 2147483648, not an `IntegerOverflow`, `(0.1 + 0.2 = 0.3)` is `true` … A test of run-time arithmetic or concatenation needs a variable operand: write `m: ZZ32 = 2147483647`, then `m + 1`."
 - `references/tests-writing.md`, "A test program" (variable operands; the forms of `assert`) and "Where a test goes, and how it passes" (green: no `fail` in the output; compiled `.test` keys).
 - `references/interpreter.md` (`NOT (u = 0)`), and "Natives" (`IntegerOverflow` declared in both libraries).
-- Orientation, "An integer power answers its base's type (P-153)" (rows 441, 523).
+- Orientation, "An integer power answers its base's type (P-153)" (R-441, R-523).
 - `SKILL.md`, "Numbers are siblings": "Overflow raises `IntegerOverflow`".
 
 ## 32. `value object Byte(b: ZZ32)` written as numerals
@@ -205,15 +205,15 @@ A file in `ProjectFortress/tests/` runs only under walk (`SystemJUTest`). A comp
 - **Under walk:** when the binding `y: Byte = 300` runs, with 'Type mismatch binding' and the numeral.
 - **On the compiled path:** today it is not refused at all. The checker does not refuse it yet (`compiler_tests/XXXNumeralWhereRefusedCompiled.test` records this). The code generator emits no code for a declaration's own `where` clause, so the runtime does not check it either, and the coercion runs in the component's static initializer.
   - A test of the refusal on the compiled path stays the existing `XXX` test.
-  - Before the switch-over, I would first read that test's program. Its body is the form that the compiled path takes. The compiler's prelude has `asZZ32` only on `ZZ32` and `ZZ64` (row 349), so `v.asZZ32` on a `ZZ` may not compile there.
+  - Before the switch-over, I would first read that test's program. Its body is the form that the compiled path takes. The compiler's prelude has `asZZ32` only on `ZZ32` and `ZZ64` (R-349), so `v.asZZ32` on a `ZZ` may not compile there.
 
 **`z: Byte = 2 + 3`: no, by the rule.** `2 + 3` folds to one exact constant, 5, whose default type is `ZZ32`. A program's own type takes such a constant only through a coercion from its default type, and coercions do not chain, so the numeral coercion is not enough. The orientation's own example is `h: Half = 10/20`, which needs `coerce(q: QQ)`. I write one of these:
 - **`z: Byte = 5`:** the numeral itself. This keeps the static range check, and it is what I choose.
 - **A `ZZ32` coercion:** if the program must accept constant expressions at `Byte`, add `coerce(x: ZZ32)` to `Byte`, with its own range check, which raises at run time. The cost: every `ZZ32` value then converts implicitly to `Byte`, and the range check is no longer static.
 
 Walk's departures here:
-- `interpreter.md` (row 968) shows walk handing the folded `5 - 8` to the numeral coercion with its sign. So walk may also pass a folded `2 + 3` to the numeral coercion and bind it.
-- On the compiled path, a negative constant at a program's own number type also reaches the coercion with its sign (row 961).
+- `interpreter.md` (R-968) shows walk handing the folded `5 - 8` to the numeral coercion with its sign. So walk may also pass a folded `2 + 3` to the numeral coercion and bind it.
+- On the compiled path, a negative constant at a program's own number type also reaches the coercion with its sign (R-961).
 
 So I would check walk's answer with a probe before I asserted it in a test. If walk binds it, the test asserts the rule's answer as an `XXX` test.
 
@@ -226,6 +226,6 @@ So I would check walk's answer with a probe before I asserted it in a test. If w
 - Orientation, "Numbers", the paragraph after "A numeral converts where it stands": the `Byte` coercion verbatim, and "The rule refuses statically a numeral that breaks it, as `300` here. The checker does not refuse it yet (`compiler_tests/XXXNumeralWhereRefusedCompiled.test`), and walk refuses it when the binding runs, with 'Type mismatch binding'", plus the sentences on negative constants and on P-176.
 - Orientation, "An expression of numerals alone folds exactly …": "A program's own type takes the constant only through a coercion from its default type, since coercions do not chain (P-174). So `h: Half = 10/20` needs `coerce(q: QQ)`; a numeral coercion is not enough."
 - Orientation, "Three `where` forms are built (P-151)": the code generator emits no code for a declaration's own clause.
-- `references/compiler.md`, "What the code generator does" (the coercion in the static initializer) and "Traps of the compiled path" (row 961).
-- `references/interpreter.md`, the departures list (row 968).
-- Orientation, "An integer converts …" (row 349).
+- `references/compiler.md`, "What the code generator does" (the coercion in the static initializer) and "Traps of the compiled path" (R-961).
+- `references/interpreter.md`, the departures list (R-968).
+- Orientation, "An integer converts …" (R-349).

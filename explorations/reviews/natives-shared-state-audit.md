@@ -1,12 +1,12 @@
-<!-- The audit of shared mutable state in the Java that the library's natives run, the helpers under `nativeHelpers/` and walk's glue classes and native machinery under `interpreter/glue/`, with how the two run times guard their own shared state, written 2026-10-31 by an Opus worker for the curator, to judge whether the `CHOOSE` helpers' shared scratch array (gap-ledger row 855) is one slip or a pattern. Tree: `main` at `6cc2bcd7b` when read (it moved to `97b497a9d` meanwhile, changing nothing outside `explorations/`), whose `ProjectFortress/src/`, `Library/` and `ProjectFortress/LibraryBuiltin/` are those of `1f5c49b4f` (`git diff --stat 1f5c49b4f HEAD` over them is empty). Method: reading, with `grep` for static fields and one `javap -p` over the base build's 688 compiled classes of the two directories, and one small program run three times at four threads in a worktree seeded from `/home/user/fortress-base23` (`1f5c49b4f`) with a private caches folder, removed after; nothing else was run, nothing in the original tree was edited, and the base build was only read. -->
+<!-- The audit of shared mutable state in the Java that the library's natives run, the helpers under `nativeHelpers/` and walk's glue classes and native machinery under `interpreter/glue/`, with how the two run times guard their own shared state, written 2026-10-31 by an Opus worker for the curator, to judge whether the `CHOOSE` helpers' shared scratch array (gap-ledger R-855) is one slip or a pattern. Tree: `main` at `6cc2bcd7b` when read (it moved to `97b497a9d` meanwhile, changing nothing outside `explorations/`), whose `ProjectFortress/src/`, `Library/` and `ProjectFortress/LibraryBuiltin/` are those of `1f5c49b4f` (`git diff --stat 1f5c49b4f HEAD` over them is empty). Method: reading, with `grep` for static fields and one `javap -p` over the base build's 688 compiled classes of the two directories, and one small program run three times at four threads in a worktree seeded from `/home/user/fortress-base23` (`1f5c49b4f`) with a private caches folder, removed after; nothing else was run, nothing in the original tree was edited, and the base build was only read. -->
 
 # Shared mutable state in the natives
 
 ## 0. In short
 
-- **The natives' own state.** In the 25 helper files and the 37 glue files, and the 14 files of walk's native machinery, the two `CHOOSE` scratch arrays are the only state that calls share and write with values that depend on the call (row 855, known). Every other static field is a constant, a value set while the program or an instantiation loads and cleared between programs, a value rewritten only with the same value, or guarded (a lock, a `volatile` field, a double-checked initialisation done right). Section 2 is the inventory, class by class.
+- **The natives' own state.** In the 25 helper files and the 37 glue files, and the 14 files of walk's native machinery, the two `CHOOSE` scratch arrays are the only state that calls share and write with values that depend on the call (R-855, known). Every other static field is a constant, a value set while the program or an instantiation loads and cleared between programs, a value rewritten only with the same value, or guarded (a lock, a `volatile` field, a double-checked initialisation done right). Section 2 is the inventory, class by class.
 - **Races found.** Three, one of them known:
-  1. `simpleIntArith.tempIntChooseArray` and `simpleLongArith.tempLongChooseArray`: one scratch array for every call (row 855). Rung K of climb batch 24 fixes both and moves both bindings.
+  1. `simpleIntArith.tempIntChooseArray` and `simpleLongArith.tempLongChooseArray`: one scratch array for every call (R-855). Rung K of climb batch 24 fixes both and moves both bindings.
   2. **New:** the compiled `drandom` (`DeterministicRandom`) gives values that depend on the schedule: three runs at four threads, three different sums (section 3.2). It is no data race. A thread's current task is not restored after a task runs inline, so a draw can advance another task's pedigree.
   3. **New, by reading, not run:** the compiled task group's retry and wait totals are summed with an unguarded `+=` from every worker (section 3.3). Only an optional statistics line shows them.
 - **Latent idioms, no race today:** `Reflect`'s double-checked initialisation, which is unsound but unreachable; `FileReadStream` and `FileWriteStream`, which write their static `_con` on every open, always with the same value; the readers' `whenUnconsumed`, which holds a lock that `consume` does not share; and `IndexedArrayWrapper`'s scratch list, which stays confined (section 3.4).
@@ -42,9 +42,9 @@ Verdicts: **race**, where calls corrupt each other. **Benign race**, a data race
 
 | Class | State | Verdict | Reason | Reached by |
 |---|---|---|---|---|
-| `simpleIntArith` | `tempIntChooseArray` (`simpleIntArith.java:121`): filled at `:163`, divided in place at `:181-183`, read at `:194-196` | **race** (row 855) | one array for every call of `intSlowCautiousChoose`; `intOverflowingChoose` calls it for each `n` above the safe table (`:211-212`) | compiled: `ZZ32`'s `CHOOSE` (`CompilerBuiltin.fss:741`, through `:44`). Walk: none today; `FortressLibrary.fss:789` names `Int$Choose` |
+| `simpleIntArith` | `tempIntChooseArray` (`simpleIntArith.java:121`): filled at `:163`, divided in place at `:181-183`, read at `:194-196` | **race** (R-855) | one array for every call of `intSlowCautiousChoose`; `intOverflowingChoose` calls it for each `n` above the safe table (`:211-212`) | compiled: `ZZ32`'s `CHOOSE` (`CompilerBuiltin.fss:741`, through `:44`). Walk: none today; `FortressLibrary.fss:789` names `Int$Choose` |
 | | `intChooseTable` (`:122`), `maxIntChooseSafeN` (`:126`) | safe: constant | filled in the static initialiser (`:136-142`), only read after | |
-| `simpleLongArith` | `tempLongChooseArray` (`simpleLongArith.java:105`): `:137`, `:155-157`, `:168-170` | **race** (row 855) | the same, from `longOverflowingChoose` (`:185-186`) | compiled: `ZZ64`'s `CHOOSE` (`CompilerBuiltin.fss:652`) and `NN32`'s (`:806`), whose helper `simpleUnsignedIntArith.unsignedIntOverflowingChoose` calls `longOverflowingChoose` (`simpleUnsignedIntArith.java:80-81`), and so reaches the array for `n` above 3,037,000,500. Walk: none today (`FortressLibrary.fss:882` names `Long$Choose`; `FortressBuiltin.fss:449` names `NN32$Choose`) |
+| `simpleLongArith` | `tempLongChooseArray` (`simpleLongArith.java:105`): `:137`, `:155-157`, `:168-170` | **race** (R-855) | the same, from `longOverflowingChoose` (`:185-186`) | compiled: `ZZ64`'s `CHOOSE` (`CompilerBuiltin.fss:652`) and `NN32`'s (`:806`), whose helper `simpleUnsignedIntArith.unsignedIntOverflowingChoose` calls `longOverflowingChoose` (`simpleUnsignedIntArith.java:80-81`), and so reaches the array for `n` above 3,037,000,500. Walk: none today (`FortressLibrary.fss:882` names `Long$Choose`; `FortressBuiltin.fss:449` names `NN32$Choose`) |
 | | `longChooseTable` (`:106`), `maxLongChooseSafeN` (`:110`) | safe: constant | static initialiser `:121-127` | |
 | `DeterministicRandom` | no field but a constant (`:20`); a draw advances the current task's pedigree, `ftr.task().makeNewRandom()` (`:52-56`) | safe from data races: confined; **depends on the schedule** (section 3.2) | the pedigree counters (`runtimeSystem/BaseTask.java:63-66`, `:101-111`) are written only by the thread that runs as that task | compiled: `drandom`, `drandomZZ32` (`CompilerBuiltin.fss:279-280`, `:1631-1632`). Walk: none |
 | `LocalRandom` | `ThreadLocalRandom.current()` (`:21-27`) | safe: confined to the thread | | compiled: `random`, `randomZZ32` (`CompilerBuiltin.fss:277-278`, `:1629-1630`; `CompilerLibrary.fss:14-15`) |
@@ -75,7 +75,7 @@ Verdicts: **race**, where calls corrupt each other. **Benign race**, a data race
 | `FileReadStream`, `FileWriteStream` | static `_con` (`FileReadStream.java:30`; `FileWriteStream.java:29`), written on **every open** (`FileReadStream.java:37`; `FileWriteStream.java:37`) | **benign race** | not `volatile`, written from whatever task opens a file, but every write stores the program's one constructor | `File.fss` |
 | `FileReadStream.PrimReader`, `Reader.PrimReader` | per stream: `eof`, `consumed` (`FileReadStream.java:51-52`; `Reader.java:51-52`) | safe: per object, with a mismatched lock (section 3.4) | the library reads one stream from one chain of tasks (`FileSupport.fss:157-178`) | `File.fss`, `FileSupport.fss` |
 | `PrimitiveArray`, `PrimImmutableArray`, `PrimImmutableRR64Array` | instance `s0` (`PrimitiveArray.java:27`, `:39-41`; `PrimImmutableArray.java:31`, `:43`; `PrimImmutableRR64Array.java:24`, `:36`), one constructor object for each instantiation, shared by every array of it | safe: set at load of the instantiation, under a lock | `oneTimeInit` runs inside the instantiation's factory (`evaluator/values/NativeConstructor.java:66-92`; `GenericConstructor.java:101-104`), which `Memo1PCL` runs under `InstantiationLock.L` (`GenericConstructor.java:65-67`; `useful/Memo1PCL.java:57`) and publishes through the `volatile` `map` (`Memo1PCL.java:22`, `:67`). The memo's tree is applicative (`useful/BATreeNode.java:79-83`) | `NativeArray.fss`: every array |
-| their arrays | `AtomicArray` of `ReferenceCell`s (`evaluator/transactions/AtomicArray.java`); `FValue[]` and `double[]` (`PrimImmutableArray.java`, `PrimImmutableRR64Array.java`) | safe: per object | `init`'s duplicate check is a check-then-set without a lock, but all three bindings discard its result (`NativeArray.fss:25-29`, `:36-40`, `:47-51`; row 466) | |
+| their arrays | `AtomicArray` of `ReferenceCell`s (`evaluator/transactions/AtomicArray.java`); `FValue[]` and `double[]` (`PrimImmutableArray.java`, `PrimImmutableRR64Array.java`) | safe: per object | `init`'s duplicate check is a check-then-set without a lock, but all three bindings discard its result (`NativeArray.fss:25-29`, `:36-40`, `:47-51`; R-466) | |
 | `Reflect` | eight static `gcon*` (`Reflect.java:49-56`), set by a double-checked initialisation in the constructor (`:61-75`) | latent: unsound idiom, not reachable (section 3.4) | | `Reflect.fss` |
 | `Reflect` | instance `it` (`:47`), set in `oneTimeInit` (`:86-90`) | safe | as `s0` | |
 | `ReflectCollection.CollectionObject`, `ReflectMethod.MethodWrapper` | static `volatile` `con` (`ReflectCollection.java:48`, `:75-85`; `ReflectMethod.java:42`, `:72-82`), set on every `makeNativeObject` (`ReflectCollection.java:37`) | safe: guarded | `volatile`, and every write stores the same constructor | `Reflect.fss` |
@@ -94,9 +94,9 @@ Verdicts: **race**, where calls corrupt each other. **Benign race**, a data race
 
 ## 3. The races found
 
-### 3.1 The `CHOOSE` scratch arrays (row 855, known)
+### 3.1 The `CHOOSE` scratch arrays (R-855, known)
 
-The record already holds this one: row 855, and its probe, `explorations/compile-ladder/plan-24/probes/choose.md`, sections 4.3 and 7.3. The probe measured both helpers from a Java thread pool, and `ZZ32`'s on both paths at four threads.
+The record already holds this one: R-855, and its probe, `explorations/compile-ladder/plan-24/probes/choose.md`, sections 4.3 and 7.3. The probe measured both helpers from a Java thread pool, and `ZZ32`'s on both paths at four threads.
 
 The lines are those of section 2.1 above, and they are unchanged on `main`. Calls run in parallel overwrite and divide each other's entries in place (`simpleIntArith.java:163`, `:181-183`; `simpleLongArith.java:137`, `:155-157`). The result is a wrong value, a false `IntegerOverflow`, or the raw `UnknownError` at `simpleIntArith.java:189`.
 
@@ -183,11 +183,11 @@ I did not run it. Nothing counts the retries independently, so a program could n
 - Transactions are of the DSTM2 kind. A transaction's status is an `AtomicReference` changed only by `compareAndSet`, in `commit`, `abort` and `orphan` (`transactions/Transaction.java:46`, `:229-231`, `:267-269`, `:283-301`). Its children list is changed under its own lock (`:189-192`, `:253-254`, `:270-274`). Conflicts go to one static `GreedyManager`, which holds no state (`tasks/FortressTaskRunner.java:26`; `transactions/manager/GreedyManager.java`). `doIt` retries an aborted transaction (`tasks/FortressTaskRunner.java:147-180`). The retry count is per thread (`:28`, `:35-47`).
 - `PrimitiveArray`'s elements are `ReferenceCell`s (`AtomicArray.java`), so an `atomic` block covers them.
 - Generic instantiations, the native arrays' constructors among them, are made under `InstantiationLock.L` (`evaluator/InstantiationLock.java:17`) and published through a `volatile` applicative map (section 2.3).
-- What walk does not guard is the program's own race: `acc := acc + c` in a parallel `for` without `atomic` loses updates (row 59), as the specification says it may.
+- What walk does not guard is the program's own race: `acc := acc + c` in a parallel `for` without `atomic` loses updates (R-59), as the specification says it may.
 
 **The compiled path** (`runtimeSystem/`):
 
-- A mutable variable is a cell, `MutableFValue`, whose field is `volatile` (`compiler/runtimeValues/MutableFValue.java`). Before each access the generated code asks `BaseTask.inATransaction()` (`references/compiler.md`, "The run time"; row 641).
+- A mutable variable is a cell, `MutableFValue`, whose field is `volatile` (`compiler/runtimeValues/MutableFValue.java`). Before each access the generated code asks `BaseTask.inATransaction()` (`references/compiler.md`, "The run time"; R-641).
 - A transaction validates by value against one global sequence lock, an `AtomicInteger` that is odd while a commit holds it (`runtimeSystem/Transaction.java:25`, `:69-107`).
   - A read re-validates the read set whenever the lock has moved (`:152-170`, `:178-217`).
   - A commit takes the lock by CAS from its even snapshot, writes back and releases it (`:231-279`).
@@ -197,13 +197,13 @@ I did not run it. Nothing counts the retries independently, so a program could n
   This is the NOrec design. Because the cell is `volatile`, a read of a value and the read of the lock after it cannot trade places.
 - The settings are `static final` (`FortressExecutable.java:25-35`). A worker's retry and wait counters are its own (`FortressTaskRunner.java:20-21`). The current task is a `volatile` field of the worker (`:19`), saved and restored round a forked join (`BaseTask.java:146-177`); after an inline child it is not (section 3.2). The back-off's static `Random` (`BaseTask.java:48`, `:219-221`) is thread-safe, and back-off is off by default (`FortressExecutable.java:32-33`, `:64-68`).
 - `TransactionRecord` and `FValueHandle` are referenced only by each other (`grep` of `src/`), so they are dead.
-- Known gaps the record holds: rows 319 (a mutable field of an object is outside the transaction), 322, 324 (an exception out of `atomic` leaves its writes visible) and 353. The first load of classes on two threads is rows 415 and 417, both fixed.
+- Known gaps the record holds: R-319 (a mutable field of an object is outside the transaction), 322, 324 (an exception out of `atomic` leaves its writes visible) and 353. The first load of classes on two threads is R-415 and R-417, both fixed.
 
-**The gate's atomic runs** (`references/gate.md`, "The atomic runs") compile fourteen programs and run each three times at four threads. In climb batch 23's gate all 42 runs passed (`explorations/compile-ladder/climb-batch-23/gate/summary.txt:76-117`). They are 27 to 56 lines each. They test `atomic` over top-level variables and object fields, loops, nested transactions, and the first load of instantiated classes (`FirstLoadThreadsRungG`). None calls a native with state: a `grep` of the fourteen for `CHOOSE`, `random` (which matches `drandom`), `FileReadStream` and `nanoTime` finds none; they print their verdict with `println`. So they guard the compiled transactions and the class loader, not the natives. The suites run each test once, at four threads (the `fortress-repo` skill, "Parallelism and mutable state"), and no test of a helper calls it from parallel tasks against a sequential answer. That is how row 855 stayed unseen until a probe looked.
+**The gate's atomic runs** (`references/gate.md`, "The atomic runs") compile fourteen programs and run each three times at four threads. In climb batch 23's gate all 42 runs passed (`explorations/compile-ladder/climb-batch-23/gate/summary.txt:76-117`). They are 27 to 56 lines each. They test `atomic` over top-level variables and object fields, loops, nested transactions, and the first load of instantiated classes (`FirstLoadThreadsRungG`). None calls a native with state: a `grep` of the fourteen for `CHOOSE`, `random` (which matches `drandom`), `FileReadStream` and `nanoTime` finds none; they print their verdict with `println`. So they guard the compiled transactions and the class loader, not the natives. The suites run each test once, at four threads (the `fortress-repo` skill, "Parallelism and mutable state"), and no test of a helper calls it from parallel tasks against a sequential answer. That is how R-855 stayed unseen until a probe looked.
 
 ## 5. On microGPT's path
 
-Neither model program uses `CHOOSE`, random numbers or `atomic`. Their loops with a running value are `seq`: the training loop (`explorations/run-c4/src/MicroGptFlat.fss:91`; `explorations/apl/mg/MicroGptApl.fss:120`) and the loaders (`FlatData.fss:69-97`, `:120-122`; `FlatData2.fss:73-86`). Their parallel loops write disjoint elements of a fresh array (`FlatArrays.fss:185`; `FlatArrays2.fss:117-187`), the discipline that row 155 records. Those writes go through the native arrays' `put`, whose cells are synchronised (section 4).
+Neither model program uses `CHOOSE`, random numbers or `atomic`. Their loops with a running value are `seq`: the training loop (`explorations/run-c4/src/MicroGptFlat.fss:91`; `explorations/apl/mg/MicroGptApl.fss:120`) and the loaders (`FlatData.fss:69-97`, `:120-122`; `FlatData2.fss:73-86`). Their parallel loops write disjoint elements of a fresh array (`FlatArrays.fss:185`; `FlatArrays2.fss:117-187`), the discipline that R-155 records. Those writes go through the native arrays' `put`, whose cells are synchronised (section 4).
 
 The natives they reach under walk:
 
@@ -221,7 +221,7 @@ None of these holds state that its calls share, except the benign `FileReadStrea
 
 **Defects.**
 
-- Row 855 (known): nothing new to add but section 3.1's three points.
+- R-855 (known): nothing new to add but section 3.1's three points.
 - `drandom`'s dependence on the schedule (section 3.2): measured. No ledger row yet; the draft above.
 - The compiled task group's unguarded totals (section 3.3): by reading, not reproduced. No ledger row; I drafted none, because nothing in the tree could reproduce it.
 
@@ -230,7 +230,7 @@ None of these holds state that its calls share, except the benign `FileReadStrea
 **Decisions.**
 
 - *Which race to show by the one program.* I chose `drandom`, the only new candidate that a program can show. The other candidates:
-  - `NN32`'s path into the `ZZ64` scratch array, already in row 855's claim and fixed by rung K;
+  - `NN32`'s path into the `ZZ64` scratch array, already in R-855's claim and fixed by rung K;
   - the task group's totals, which no program can check without an independent count.
 - *Four threads only.* I ran the program only at four threads, as the brief allows, and argued its value at one thread by reading (section 3.2).
 - *The draft row's status.* `CONTESTED`, not `NEGATIVE-VERIFIED`, because the specification is silent on random numbers (the row template, "status").
@@ -241,7 +241,7 @@ None of these holds state that its calls share, except the benign `FileReadStrea
 
 - *The fact:* in `nativeHelpers/` and `interpreter/glue/`, the only state that a native's calls share and write with call-dependent values is the two `CHOOSE` scratch arrays. Every other static or shared field is a constant, set at load, or guarded.
 - *What it means:* moving a binding onto an existing helper adds no parallel risk, except for the two `CHOOSE` helpers until rung K lands.
-- *The number:* 2 fields, of the 688 compiled classes listed. Both are row 855.
+- *The number:* 2 fields, of the 688 compiled classes listed. Both are R-855.
 - *What shows it:* no test. The `javap` command below, whose non-final fields are those of section 2.
 - *Detail:* section 2 of this note.
 
@@ -268,9 +268,9 @@ None of these holds state that its calls share, except the benign `FileReadStrea
 
 ## 7. For the curator: one slip or a pattern
 
-**One slip in the natives' own state.** Of the 25 helper files, the 37 glue files and walk's native machinery, the two `CHOOSE` helpers alone keep state that their calls share and write with values that depend on the call (row 855). Every other static field is a constant, a value set while the program or an instantiation loads, a value rewritten only with the same value, or guarded by a lock or a `volatile` field used correctly. The team marked the one other scratch buffer as unsafe for parallel use, and it stays confined to one call. Walk's library binds 21 helper calls today, all pure functions of their arguments. No native on microGPT's path holds state that its calls share.
+**One slip in the natives' own state.** Of the 25 helper files, the 37 glue files and walk's native machinery, the two `CHOOSE` helpers alone keep state that their calls share and write with values that depend on the call (R-855). Every other static field is a constant, a value set while the program or an instantiation loads, a value rewritten only with the same value, or guarded by a lock or a `volatile` field used correctly. The team marked the one other scratch buffer as unsafe for parallel use, and it stays confined to one call. Walk's library binds 21 helper calls today, all pure functions of their arguments. No native on microGPT's path holds state that its calls share.
 
-**The pattern is in the checking, not the code.** No test calls a native from parallel tasks and compares the results with a sequential answer. The gate's atomic runs exercise the compiled transactions and the first load of classes, and the suites run each test once at four threads. That is why row 855 waited for a probe. It is also why two neighbours are new today, both in the compiled run time's task state rather than in a helper's fields. The first is `drandom`, whose values depend on the schedule (three runs at four threads, three different sums). The second is the task group's unguarded retry totals, which only a diagnostic line shows.
+**The pattern is in the checking, not the code.** No test calls a native from parallel tasks and compares the results with a sequential answer. The gate's atomic runs exercise the compiled transactions and the first load of classes, and the suites run each test once at four threads. That is why R-855 waited for a probe. It is also why two neighbours are new today, both in the compiled run time's task state rather than in a helper's fields. The first is `drandom`, whose values depend on the schedule (three runs at four threads, three different sums). The second is the task group's unguarded retry totals, which only a diagnostic line shows.
 
 **A systematic check (my proposal, not built).** Two parts:
 

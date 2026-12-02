@@ -1,6 +1,6 @@
 # Mechanical check of c38, the writer's files, base c124c6b65
 
-## Row 5, rewritten (757 characters)
+## R-5, rewritten (757 characters)
 - lengths: row 757 of 1,200, claim 98 of 300, notes 453 of 700
 - reproducer `none`: exists
 - citations:
@@ -10,7 +10,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 81, rewritten (696 characters)
+## R-81, rewritten (696 characters)
 - lengths: row 696 of 1,200, claim 55 of 300, notes 476 of 700
 - reproducer `none`: exists
 - citations:
@@ -21,7 +21,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 92, rewritten (1076 characters)
+## R-92, rewritten (1076 characters)
 - lengths: row 1076 of 1,200, claim 189 of 300, notes 633 of 700
 - reproducer `none`: exists
 - citations:
@@ -34,7 +34,7 @@
 - in the old line, not in the new: `epsilon`, `explorations/run-b/probes/c16_model_spellings.fss`, `object Adam(epsilon: RR64)`, `row 168`
 - every check passes
 
-## Row 147, rewritten (1096 characters)
+## R-147, rewritten (1096 characters)
 - lengths: row 1096 of 1,200, claim 245 of 300, notes 641 of 700
 - reproducer `none`: exists
 - citations:
@@ -49,7 +49,7 @@
 - in the old line, not in the new: `6:9`, `7:9`, `8:11`, `:636`, `Library/FortressLibrary.fsi:580`, `row 168`
 - every check passes
 
-## Row 167, rewritten (1057 characters)
+## R-167, rewritten (1057 characters)
 - lengths: row 1057 of 1,200, claim 233 of 300, notes 613 of 700
 - reproducer `none`: exists
 - citations:
@@ -60,7 +60,7 @@
 - in the old line, not in the new: `att_g_staticname.fss`, `att_g_staticname.fss:6:38: Variable q is already declared.`, `row 168`
 - every check passes
 
-## Row 322, rewritten (1059 characters)
+## R-322, rewritten (1059 characters)
 - lengths: row 1059 of 1,200, claim 182 of 300, notes 659 of 700
 - reproducer `none`: exists
 - citations:
@@ -69,7 +69,7 @@
 - in the old line, not in the new: `:1733-1761`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:4753-4761`, `SK13LocalArmAtomic.fss`, `SK7TaskNest.fss`
 - every check passes
 
-## Row 324, rewritten (1061 characters)
+## R-324, rewritten (1061 characters)
 - lengths: row 1061 of 1,200, claim 224 of 300, notes 690 of 700
 - reproducer `none`: exists
 - citations:
@@ -79,7 +79,7 @@
 - in the old line, not in the new: `BaseTask.java`, `BaseTask.java:83-86`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:1739-1742`, `SK29ThrowLocalAsString.fss`, `SQ6OrphanTx.fss`, `SQ7ObjThrow.fss`, `Transaction.java`, `Transaction.java:144-149,159-168`
 - every check passes
 
-## Row 526, rewritten (1024 characters)
+## R-526, rewritten (1024 characters)
 - lengths: row 1024 of 1,200, claim 227 of 300, notes 558 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXTryOperandRungE.test`: exists
 - citations:
@@ -88,7 +88,7 @@
 - in the old line, not in the new: `CodeGen.java`, `CodeGen.java:2019`, `forAtomicBlock`, `generateTaskCompute`
 - every check passes
 
-## Row 876, rewritten (1030 characters)
+## R-876, rewritten (1030 characters)
 - lengths: row 1030 of 1,200, claim 242 of 300, notes 687 of 700
 - reproducer `none`: exists
 - citations:
@@ -100,21 +100,21 @@
 - in the old line, not in the new: `BaseTask.java`, `BaseTask.java:146-177`, `BaseTask.java:57-61`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:4753-4757`, `ProjectFortress/src/com/sun/fortress/nativeHelpers/DeterministicRandom.java`, `ProjectFortress/src/com/sun/fortress/nativeHelpers/DeterministicRandom.java:52-56`
 - every check passes
 
-## Row 168, a duplicate of row 92
+## R-168, a duplicate of R-92
 - every check passes
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 5: row 5: rewritten (757 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 81: row 81: rewritten (696 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 92: row 92: rewritten (1076 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 147: row 147: rewritten (1096 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 167: row 167: rewritten (1057 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 322: row 322: rewritten (1059 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 324: row 324: rewritten (1061 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 526: row 526: rewritten (1024 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 876: row 876: rewritten (1030 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied duplicate 168: row 168: DUPLICATE of row 92; earlier lines in fortress-gap-ledger-history.md
+    applied rewrite 5: R-5: rewritten (757 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 81: R-81: rewritten (696 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 92: R-92: rewritten (1076 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 147: R-147: rewritten (1096 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 167: R-167: rewritten (1057 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 322: R-322: rewritten (1059 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 324: R-324: rewritten (1061 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 526: R-526: rewritten (1024 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 876: R-876: rewritten (1030 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied duplicate 168: R-168: DUPLICATE of R-92; earlier lines in fortress-gap-ledger-history.md
     apply.py: 10 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

@@ -31,7 +31,7 @@ diag[\nat s\](v: Vector[\RR64,s\]): Diag[\s\]
 opr juxtaposition[\nat s, nat r, nat c\](dg: Diag[\s\], m: Matrix[\RR64,r,c\]): Array[\RR64,(ZZ32,ZZ32)\]
 
 (* transposes, as views: of a matrix, and of every plane of a rank-3 array.
-   Functions, because an API cannot declare a postfix operator (ledger row 133);
+   Functions, because an API cannot declare a postfix operator (ledger R-133);
    the model declares ^T over them *)
 transpose[\nat r, nat c\](m: Matrix[\RR64,r,c\]): Matrix[\RR64,c,r\]
 transpose[\nat a, nat b, nat c\](t: Array3[\RR64,0,a,0,b,0,c\]): Array3[\RR64,0,a,0,c,0,b\]

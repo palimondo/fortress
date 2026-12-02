@@ -8,19 +8,19 @@ How `decision` is used here: besides the `CONTESTED` rows and the rows where two
 
 Runs made for this table, under walk on the main tree's build at `f9d6b40514`, programs in the session's scratch (each the row's own reproducer, rewritten in a few lines):
 
-- row 8, `value = 3`: 'Syntax Error' at the name.
-- row 12, `[\ZZ32\ 1 2 3]`: 'Unmatched delimiters "[\" and "]".'; the specification's own form `[[\ZZ32\] 1 2 3]`, bound untyped: 'Can't infer element type for array construction' (`interpreter/evaluator/LHSEvaluator.java:196`). The form parses (`parser/NoSpaceLiteral.rats:25-39`, `ExprFactory.addStaticArgsToArrayExpr`); walk ignores the static argument.
-- row 90, `opr (a: ZZ32)!: ZZ32`: 'Invalid top-level declaration.'
-- row 91, `b.f(3)` on a field `f` holding a function: '** bug! The number of parameters (0) does not match with the number of arguments (1).'
-- row 119, `ensures { outcome > 0 }` without `provided`: '** bug! Non-top-level reference to imported FortressLibrary.true'.
-- row 166, `f(x: ZZ32)[\nat n\]: ZZ32`: 'Syntax Error' at `3:11`, the file name prefixed `null`.
-- row 177, `var p = 3`: 'The type of p is required.'
-- row 200, `"\'beta'"`: 'Invalid string literal content: \'.
-- row 376, `Tag[\(ZZ32 -> ZZ32) -> ZZ32\]()`: 'EvalType: class com.sun.fortress.nodes.BoolBinaryOp is not a subtype of BoolExpr.'
-- row 852, `f(x: ZZ32, x: ZZ32): ZZ32 = x`, `f(1, 2)`: prints `2`.
-- row 1045, `ProjectFortress/tests/XXXNonValueOfValue.fss` as it is: 'XXXNonValueOfValue.fss:18:41: Variable f is not defined.'; a copy with `other + self.f` in place of `other + f()`: 'O: non-value subtype of value type T', the check that the test is named for.
-- row 1114, `b.data^T.asString`: 'Syntax Error'.
-- row 1120, `t NOTEQUIV f`: 'Operator NOTEQUIV is not defined.'
+- R-8, `value = 3`: 'Syntax Error' at the name.
+- R-12, `[\ZZ32\ 1 2 3]`: 'Unmatched delimiters "[\" and "]".'; the specification's own form `[[\ZZ32\] 1 2 3]`, bound untyped: 'Can't infer element type for array construction' (`interpreter/evaluator/LHSEvaluator.java:196`). The form parses (`parser/NoSpaceLiteral.rats:25-39`, `ExprFactory.addStaticArgsToArrayExpr`); walk ignores the static argument.
+- R-90, `opr (a: ZZ32)!: ZZ32`: 'Invalid top-level declaration.'
+- R-91, `b.f(3)` on a field `f` holding a function: '** bug! The number of parameters (0) does not match with the number of arguments (1).'
+- R-119, `ensures { outcome > 0 }` without `provided`: '** bug! Non-top-level reference to imported FortressLibrary.true'.
+- R-166, `f(x: ZZ32)[\nat n\]: ZZ32`: 'Syntax Error' at `3:11`, the file name prefixed `null`.
+- R-177, `var p = 3`: 'The type of p is required.'
+- R-200, `"\'beta'"`: 'Invalid string literal content: \'.
+- R-376, `Tag[\(ZZ32 -> ZZ32) -> ZZ32\]()`: 'EvalType: class com.sun.fortress.nodes.BoolBinaryOp is not a subtype of BoolExpr.'
+- R-852, `f(x: ZZ32, x: ZZ32): ZZ32 = x`, `f(1, 2)`: prints `2`.
+- R-1045, `ProjectFortress/tests/XXXNonValueOfValue.fss` as it is: 'XXXNonValueOfValue.fss:18:41: Variable f is not defined.'; a copy with `other + self.f` in place of `other + f()`: 'O: non-value subtype of value type T', the check that the test is named for.
+- R-1114, `b.data^T.asString`: 'Syntax Error'.
+- R-1120, `t NOTEQUIV f`: 'Operator NOTEQUIV is not defined.'
 
 Every row run still shows its gap, so no row is stale.
 
@@ -30,7 +30,7 @@ Every row run still shows its gap, so no row is stale.
 |---|---|---|---|---|---|
 | 4, `f()[i]` is a static error | walk (the compiled path: not stated) | decision | the specification's reassociation rule; no defect | | |
 | 6, a reduction as an infix operand needs parentheses | both (parser) | decision | the specification's grammar | | |
-| 7, an all-capitals word is an operator word | both | decision | the specification's rule; the looser half is row 193 | | |
+| 7, an all-capitals word is an operator word | both | decision | the specification's rule; the looser half is R-193 | | |
 | 8, reserved words (`value`, `label`, ...) | both | decision | the specification's list; inside it, the doubled 'Missing label from a label expression.' for a parameter named `label` is a diagnostic defect of medium size, not traced | | |
 | 9, two-line `a \|\| b` | both | decision | the specification's lexing of vertical lines | | |
 | 11, no varargs object parameters | both | decision | the specification removes them (`objects.tex:66`) | | |
@@ -47,9 +47,9 @@ Every row run still shows its gap, so no row is stale.
 | 92, a local may not shadow a top-level name | both | decision | the specification's no-shadowing rule | | |
 | 143, `_` as an assignment target | both | decision | the specification's `AssignLeft` | | |
 | 144, `f(x)^T` is a static error | walk; compiled runs it | decision | the specification's rule; the compiled path's acceptance is held by `compiler_tests/XXXSuperscriptAfterCallRefusedCompiled.test` | | too narrow: does not say that the compiled path departs and has its `XXX` test |
-| 147, a parameter named after an inherited method | both | decision | row 92's rule | | |
-| 166, static parameters after the value parameters | both | decision | the specification's header grammar; the `null` before the file name is a separate diagnostic defect, seen in rows 12, 166, 177 and 1114 here | | |
-| 167, a top-level value named as a static parameter | both | decision | row 92's rule | | |
+| 147, a parameter named after an inherited method | both | decision | R-92's rule | | |
+| 166, static parameters after the value parameters | both | decision | the specification's header grammar; the `null` before the file name is a separate diagnostic defect, seen in R-12, R-166, R-177 and R-1114 here | | |
+| 167, a top-level value named as a static parameter | both | decision | R-92's rule | | |
 | 177, `var p = e` refused | both | large | lift `SyntaxChecker.forLocalVarDeclOnly`'s refusal (`parser_util/SyntaxChecker.java:176-181`, as the row says) and give an untyped mutable local a type on both paths: which type a numeral gives a `var` is a design question | | |
 | 193, the implementation's operator-word rule is looser than the specification's | both | decision | `NodeUtil.validOp` (`nodes_util/NodeUtil.java:1466-1484`) excludes `AA` and `AA_...`; the specification's "two different letters" would make `FF_EIGHT`, `FF_SIXTEEN` (radix words of numerals, `tests/NumeralTest.fss:57`, `compiler_tests/XXXNumeralRejectedHexPrefix.fss:4`), `QQ_GE`, `ZZ_GE` (`Library/incomplete/basic/Fortress.Number.fsi`) operator words: the operator rule against the radix-word rule | | too wide: the `AA_` exemption serves the radix words, which the row does not say |
 | 200, quoted-character and restricted-word string escapes | both | medium | add the specification's escapes to `EscapeSequence` (`parser/Literal.rats:182-196`) with a table of character names; no `XXX` test | | |
@@ -68,16 +68,16 @@ Every row run still shows its gap, so no row is stale.
 | 1006, walk refuses a postfix operator after an exponentiation | walk | small | delete the branch that refuses an exponentiation operand in the postfix case of `Evaluator`'s operator application (`interpreter/evaluator/Evaluator.java:971-974`), so `n^2!` evaluates the power and applies the operator. `tests/XXXPostfixAfterExponentiation.fss` | the branch is there at `:971-974`, team code of 2012 with a comment at `:963-964` that reads the specification as refusing `a^b!`; `Specification/basic/operators/juxtameaning.tex:150-151` makes an error only of an exponentiation followed by a subscripting or an exponentiation, as the row says. The other two refusals (`:1261`, `:1269`) are of that rule and stay. No test asserts the message | |
 | 1114, a selector after a superscript | both | medium | `PrimaryItem` (`parser/Expression.rats:386-400`) takes no selector after the math items; add one; no `XXX` test | | |
 | 1120, `NOTEQUIV`, `NOTSUBSET`, `NOTSUBSETEQ` | both | decision | `CONTESTED`: whether the overview's names are spellings (the overview against the operators appendix) | | |
-| 181, a backtick escape in a grammar breaks the preparser | both | medium | pair the backtick of an escape in `PreParserState` (`:256`) or keep it out of `Opening` in `parser/PreCompilation.rats:115`, with row 211; no `XXX` test | | |
+| 181, a backtick escape in a grammar breaks the preparser | both | medium | pair the backtick of an escape in `PreParserState` (`:256`) or keep it out of `Opening` in `parser/PreCompilation.rats:115`, with R-211; no `XXX` test | | |
 | 183, an undelimited `Expr` gap is greedy | both | large | PEG's greed: a design of gap boundaries | | |
-| 186, no gap left of `:=` in a template | both | medium | with row 196: the template parser's `AssignLeft` gets a gap's text as null (`TemplateParser.java:116` wraps it); the place not located; no `XXX` test | | |
+| 186, no gap left of `:=` in a template | both | medium | with R-196: the template parser's `AssignLeft` gets a gap's text as null (`TemplateParser.java:116` wraps it); the place not located; no `XXX` test | | |
 | 187, `NOT` inside a repeated group does not bound it | both | large | cause not traced (`parser/Syntax.rats:249-287`) | | |
-| 196, no gap left of `=` in a template | both | medium | as row 186 | | |
+| 196, no gap left of `=` in a template | both | medium | as R-186 | | |
 | 202, an `Id` gap only as a call argument | both | medium | substitute a gap inside a `VarRef` in `Transform.forVarRef` (`Transform.java:122-124`); no `XXX` test | | |
 | 203, an identifier terminal becomes a keyword everywhere | both | large | `ParserMaker` (`:296-316`) adds every grammar keyword to `FORTRESS_KEYWORDS`; scoping keywords to the sub-language is a design | | |
 | 207, a lambda-route name bound once per block | both | decision | the specification's no-shadowing rule | | |
 | 210, a phrase without a terminator runs onto the next line | both | large | a design of whitespace in productions (`ComposingSyntaxDefTranslator.java:147-148`) | | |
-| 211, the preparser's check stops at `**` | both | medium | anchor `Program = (Token w)+` at the end of file (`parser/PreCompilation.rats:56`); this revives the check that row 181 trips in `syntax_abstraction_tests/Regex.fsi`, so the two go together; no `XXX` test | | |
+| 211, the preparser's check stops at `**` | both | medium | anchor `Program = (Token w)+` at the end of file (`parser/PreCompilation.rats:56`); this revives the check that R-181 trips in `syntax_abstraction_tests/Regex.fsi`, so the two go together; no `XXX` test | | |
 | 213, an error inside an expansion is reported at the grammar api | both | large | spans of expanded code; the paper's reading against the tree's | | |
 | 223, dyadic `⍴`'s run-time rank | walk (APL) | decision | P-10 closes the APL side quest; the repair is a design of the APL grammar | | |
 | 229, a use matching no production is not a syntax error | both | large | cause not traced | | |
@@ -91,14 +91,14 @@ Every row run still shows its gap, so no row is stale.
 | 261, nine uses of the expander in one expression | both | large | cause not traced | | |
 | 267, the specification's `syntax` declaration | both | decision | the specification's `ExternalSyntax` against the implemented FOOL'09 `grammar` form | | |
 | 268, nine team transformer tests use a dead spelling | both | medium | respell the nine `Syntax...Use.fss` apis to `Expr \|:=` and `<[ ... ]>` (`parser/Syntax.rats:85-92`, `:148-153`, `:186-199`) and decide whether a gated suite runs them; no `XXX` test | | |
-| 269, `grammar` only in an api | both | decision | with row 267: the specification's component-level form against the FOOL'09 form | | |
+| 269, `grammar` only in an api | both | decision | with R-267: the specification's component-level form against the FOOL'09 form | | |
 | 271, a nonterminal's AST type needs `import FortressAst` | both | decision | the macro language's imports; the specification is silent; a diagnostic would be medium | | |
 | 273, a `*` gap without `**` crashes with a Java cast | both | medium | restore the commented conversion in `ComposingSyntaxDefTranslator.forListDepth` (`:489-504`), or refuse with a Fortress diagnostic; no `XXX` test | | |
 | 274, a bound `?` gap is unimplemented | both | medium | restore the commented body of `forOptionDepth` (`ComposingSyntaxDefTranslator.java:508-522`); no `XXX` test | | |
 | 275, `case` in a transformer only on `Cons` and `Empty` | both | large | AST-constructor matching in `TemplateVarRewriter` and `Transform.matchClause`, unbuilt | | |
 | 286, a template writing the host's `^` drops its right operand | both | large | where the template translator loses the operand is not located | | |
 | 287, rule order decides only inside a nonterminal | both | decision | PEG's ordered choice | | |
-| 288, a program importing a grammar cannot be compiled | compiled | goes | the switch-over: `Library/FortressAst.fsi` imports `FortressLibrary`, the one library, which the compiled path then reads; under `FORTRESS_LIBRARY=one` such a program gets past this to row 1063's crash | | |
+| 288, a program importing a grammar cannot be compiled | compiled | goes | the switch-over: `Library/FortressAst.fsi` imports `FortressLibrary`, the one library, which the compiled path then reads; under `FORTRESS_LIBRARY=one` such a program gets past this to R-1063's crash | | |
 | 290, an expansion arrives unparenthesized | compiled | medium | find where the expansion drops `isParenthesized` (not located; the error is raised at `scala_src/typechecker/impls/Operators.scala:243`); no `XXX` test | | |
 | 291, the checker has no rules for template ASTs | compiled | large | checker cases for `TemplateGap` and `_SyntaxTransformation` | | |
 | 702, each grammar run leaves a 5.8 MB parser directory | both | small | in `RatsUtil.getTempDir` (`syntax_abstractions/rats/RatsUtil.java:138-145`), register a shutdown hook that deletes the directory made by `IOUtil.createAndMarkTempDirectory` with its files. No `XXX` test; a harness test cannot see the JVM's temporary directory after the run, so the test is a JUnit test or a script | `getTempDir` is at `:138-145` as the row says, its only caller `RatsParserGenerator.java:31`; nothing prints or asserts the directory. The skill's passage on parser directories (`build-and-caches.md`) and `explorations/experiment/env.sh:13-21` would then drop | |
@@ -116,15 +116,15 @@ Every row run still shows its gap, so no row is stale.
 | 639, no interpreter test can hold a failing check's message | walk | decision | the harness's rule (`tests/unit_tests/FileTests.java:382-385`) fails any output holding "fail"; a key that allows it is a change of the team's harness | | |
 | 745, `ReflectTest` fails in one JVM of the whole folder | walk | large | mechanism not traced | | |
 | 757, `compile` after `typecheck` writes no jar | compiled | medium | `GraphRepository`'s staleness (`repository/GraphRepository.java:283`, `isStale` `:614`) takes a fresh analysis as done; also check the jar; no `XXX` test | | |
-| 781, the disambiguator drops trait and object contracts and `throws` | both | medium | pass them through in `TypeDisambiguator` (`compiler/disambiguator/TypeDisambiguator.java:112-113`, `:137-138`), then both paths check and evaluate them (rows 118, 352, 701); no `XXX` test | | |
+| 781, the disambiguator drops trait and object contracts and `throws` | both | medium | pass them through in `TypeDisambiguator` (`compiler/disambiguator/TypeDisambiguator.java:112-113`, `:137-138`), then both paths check and evaluate them (R-118, R-352, R-701); no `XXX` test | | |
 | 986, `Generator2Demo` overflows on some random data | walk | decision | the team's demo assumed wrapping arithmetic; changing its data (`demos/Generator2Demo.fss:61-62`) or its products' type (`:121`) is a change of a team program | | |
 | 1002, Fortify puts a postfix declaration's static parameters in the exponent | tools | medium | Fortify's superscript rendering; not located | | |
-| 1004, `XXXAtomicNestedReadsKeptWalk` passes by a race | walk | medium | make `tests/XXXAtomicNestedReadsKeptWalk.fss` lose an update every run (row 985's defect) | | |
+| 1004, `XXXAtomicNestedReadsKeptWalk` passes by a race | walk | medium | make `tests/XXXAtomicNestedReadsKeptWalk.fss` lose an update every run (R-985's defect) | | |
 | 1045, `XXXNonValueOfValue` fails before its check | walk | small | in `tests/XXXNonValueOfValue.fss:18`, write `other + self.f` for `other + f()`, and give the test its `load_exception_contains=non-value subtype of value type T` key as a plain test (or delete it beside `NonValueBelowValueTypeWalk`). The test is the team's | run: the copy with `self.f` stops with 'O: non-value subtype of value type T'; the original with 'Variable f is not defined.' The test's verdict changes from an expected failure to a pass | |
 | 1069, `ArrayStoreJUTest`'s four tasks at a barrier can time out | compiled (runtime JUnit) | medium | the case's pool and barrier (`compiler/runtimeValues/ArrayStoreJUTest.java:197-219`); cause not settled | | |
 | 1116, `testUntil` and `testCruiseControl` run `OneLibraryJUTest` without its selection | build | small | add `<exclude name="**/OneLibraryJUTest.class"/>` to the fileset of `testUntil` (`build.xml:1335-1345`) and of `testCruiseControl` (`build.xml:1409-1418`), as the misc track has at `:1295`. No test: a build file | the two filesets include `**/*JUTest.class` at `:1336` and `:1410` with no such exclude; no gate step runs these targets | |
 | 641, compiled code checks `inATransaction()` at every mutable access | compiled | large | a design of the code generator's transaction checks (`compiler/codegen/VarCodeGen.java`) | | |
-| 1079, `array1` makes the classes of all eight number types | compiled | large | a design of `array1`'s dispatch (`Library/FortressLibrary.fss:2845-2856`); not reproducible on main yet (rows 994, 1091) | | |
+| 1079, `array1` makes the classes of all eight number types | compiled | large | a design of `array1`'s dispatch (`Library/FortressLibrary.fss:2845-2856`); not reproducible on main yet (R-994, R-1091) | | |
 
 ## The small rows, by the file their fix edits
 

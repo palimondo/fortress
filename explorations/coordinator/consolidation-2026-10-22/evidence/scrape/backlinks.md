@@ -24,12 +24,12 @@ PLAN numbers its items per section: phase 3's batches and "Pavol's answers" are 
 | P-39 | phase 3's (batches) | section "Phase 3" (PLAN.md:37) | no |
 | P-40 | (PLAN, phase 5), the JVM length check | Phase 5, "The array design" (PLAN.md:99) | no |
 | P-45 | PLAN, phase 3, item 19, the next checker batch's candidates | Phase 3, item 19, "Batch 21" (PLAN.md:59-68) | no |
-| P-46 | PLAN.md, phase 5, microGPT compiles (row 537) | Phase 5, "Code-generation holes, by reading" (PLAN.md:103), which holds row 537 | no |
-| P-48 | PLAN.md, phase 5, microGPT compiles (row 538) | Phase 5, "The compiled dispatcher receives the call's static return type" (PLAN.md:100) | no |
+| P-46 | PLAN.md, phase 5, microGPT compiles (R-537) | Phase 5, "Code-generation holes, by reading" (PLAN.md:103), which holds R-537 | no |
+| P-48 | PLAN.md, phase 5, microGPT compiles (R-538) | Phase 5, "The compiled dispatcher receives the call's static return type" (PLAN.md:100) | no |
 | P-54 | PLAN, phase 4, "After the names" | Phase 4, "After the names, P-68's library rung" (PLAN.md:90) | no (names P-68) |
 | P-58 | PLAN, phase 4, "The natives" | Phase 4, "The natives" (PLAN.md:81) | yes |
 | P-59 | PLAN, phase 4 (walk's use of the static coercions) | Phase 4, no line of its own; the nearest is "Q-walk" (PLAN.md:87) | no |
-| P-62 | No PLAN line names them yet. | none: no PLAN line holds row 404's expected-failure tests | no line |
+| P-62 | No PLAN line names them yet. | none: no PLAN line holds R-404's expected-failure tests | no line |
 | P-68 | PLAN, phase 4 | Phase 4, "After the names, P-68's library rung" (PLAN.md:90) | yes |
 | P-73 | which no PLAN line holds yet | none: no PLAN line holds the saturating operators' step | no line |
 | P-75 | PLAN tracks the choice as item 37 of "Pavol's answers" | Pavol's answers, item 37 (PLAN.md:144) | yes |
@@ -39,7 +39,7 @@ PLAN numbers its items per section: phase 3's batches and "Pavol's answers" are 
 | P-85 | PLAN lists its forks ... as item 13 of "Pavol's answers" | Pavol's answers, item 13 (PLAN.md:163) | yes |
 | P-85 | that PLAN item's fork 3 | Pavol's answers, item 13, sub-item 3 (PLAN.md:165) | yes, by item 13 |
 | P-87 | PLAN's phase 5, where | Phase 5, "The model's static types (decision D)" (PLAN.md:98) | no |
-| P-90 | PLAN, "Off the path, parked" | Off the path, parked, "Row 331's bare `Nothing` re-gated on type inference" (PLAN.md:193) | no |
+| P-90 | PLAN, "Off the path, parked" | Off the path, parked, "R-331's bare `Nothing` re-gated on type inference" (PLAN.md:193) | no |
 | P-91 | PLAN, phase 4, "From the reviews" | Phase 4, "From the reviews" (PLAN.md:84) | no |
 | P-98 | `PLAN.md`, "Pavol's answers", lists that explanation as owed | Pavol's answers, "For his review; nothing waits on them", "Item 22, `TotalComparison` extending `StandardMinMax`" (PLAN.md:158) | yes |
 | P-151 | PLAN, phase 3, the `where` clauses' line | Phase 3, rows on its road, "`where` clauses" (PLAN.md:74) | yes |
@@ -54,7 +54,7 @@ PLAN numbers its items per section: phase 3's batches and "Pavol's answers" are 
 | F-58 | not applied before PLAN's phase 5 | Phase 5, "The model's static types (decision D)" (PLAN.md:98) | no |
 | F-61 | (title) the natives are PLAN's phase 4; PLAN phase 4, "The natives" | Phase 4, "The natives" (PLAN.md:81) | no |
 | F-61 | PLAN phase 3 | section "Phase 3" (PLAN.md:37) | no |
-| F-72 | on phase 3's road with no batch named (row 487) | Phase 3, rows on its road, "Row 487" (PLAN.md:73) | no |
+| F-72 | on phase 3's road with no batch named (R-487) | Phase 3, rows on its road, "R-487" (PLAN.md:73) | no |
 | F-93 | PLAN item 45 | Pavol's answers, item 45 (PLAN.md:152) | no |
 | F-121 | PLAN, "Climb batch 17, listed for his review", item A.skeptic.1 | Climb batch 17, listed for his review, "A.skeptic.1 of climb batch 17's rung A" (PLAN.md:457) | no (names P-151) |
 | F-151 | PLAN item 13, fork 2 | Pavol's answers, item 13, sub-item 2 (PLAN.md:164) | no |
@@ -71,7 +71,7 @@ F-112's pointer to `PLAN-history.md` is replaced by its commit, `dc0eee2fe`; PLA
 |---|---|---|---|
 | P-33 | waits for him with the switch-over's design; item 36 of `review-queue.md` | 36, "The dead sizes, the linker row and walk's unknown size" | no (names F-35) |
 | P-46 | which waits for his review (review-queue item 85) | 85, "Walk promotes from run-time types" | no |
-| P-48 | review-queue item 81 holds walk's `Bottom` for row 591 ..., for his review | 81, "Walk has no intersection type" | yes |
+| P-48 | review-queue item 81 holds walk's `Bottom` for R-591 ..., for his review | 81, "Walk has no intersection type" | yes |
 | P-49 | which waits for his review (review-queue item 2) | 2, "The checker's third and fourth attempts at a call" | yes |
 | P-75 | How to build it waits for the curator's choice; Review-queue item 21 lists the ways | 21, "`NN32` into `RR64` against answer 8" | yes |
 | P-85 | and waits for his review (review-queue item 30) | 30, "A size known only at run time: way 4a" | no |
@@ -82,7 +82,7 @@ F-112's pointer to `PLAN-history.md` is replaced by its commit, `dc0eee2fe`; PLA
 | F-21 | review-queue item 224 holds that conflict for the curator | 224, "Does the bare `Nothing` wait for `where` clauses" | yes |
 | F-35 | is to go to the curator as a diff ... (review-queue item 36) | 36, "The dead sizes, the linker row and walk's unknown size" | yes |
 | F-53 | review-queue item 40 | 40, "The fused big operator's declared type" | no |
-| F-72 | Parked for the curator (rows 489 and 490) | PLAN, Off the path, parked, "The `comprises` check he approved ... decides by names" (PLAN.md:204) | no |
+| F-72 | Parked for the curator (R-489 and R-490) | PLAN, Off the path, parked, "The `comprises` check he approved ... decides by names" (PLAN.md:204) | no |
 | F-73 | that waits for the curator's review (review-queue item 209) | 209, "A numeral whose conversions tie is read as `ZZ32`" | no |
 | F-75 | review-queue item 60 lists the scope for the curator's review | 60, "Answer 9's positional rule compares two declarations only when ..." | no |
 | F-75 | Review-queue item 57 lists the difference for the curator's review | 57, "The checker's Return Type Rule is stricter than the paper ..." | no |
@@ -109,7 +109,7 @@ PLAN:
 - Phase 5, "The array design" (PLAN.md:99): P-17, P-40.
 - Phase 5, "The model's static types (decision D)" (PLAN.md:98): P-87, F-58.
 - Phase 5, "The compiled dispatcher receives the call's static return type" (PLAN.md:100): P-48.
-- Phase 5, "Code-generation holes, by reading" (PLAN.md:103), row 537: P-46.
+- Phase 5, "Code-generation holes, by reading" (PLAN.md:103), R-537: P-46.
 - Phase 4, "The natives" (PLAN.md:81): P-33, P-153, F-32, F-61.
 - Phase 4, "The names" (PLAN.md:82): P-37, P-38.
 - Phase 4, "The compiler prelude's own defects retire with it" (PLAN.md:86): P-38.
@@ -119,7 +119,7 @@ PLAN:
 - Phase 4, the section (PLAN.md:79): P-37.
 - Phase 3, the section (PLAN.md:37): P-37, P-39, F-61.
 - Phase 3, item 19 (PLAN.md:59): P-45.
-- Phase 3, rows on its road, "Row 487" (PLAN.md:73): F-72.
+- Phase 3, rows on its road, "R-487" (PLAN.md:73): F-72.
 - Phase 3, rows on its road, "`where` clauses" (PLAN.md:74): P-78.
 - Phase 2b, the section (PLAN.md:33): P-33.
 - "Where we stand" (PLAN.md:7): P-33.
@@ -130,8 +130,8 @@ PLAN:
 - Pavol's answers, item 46 (PLAN.md:154): F-53.
 - Pavol's answers, item 59 (PLAN.md:147): F-245.
 - Off the path, parked, the lineage cleanup (PLAN.md:195): P-19, F-165.
-- Off the path, parked, row 331's bare `Nothing` (PLAN.md:193): P-90.
-- Off the path, parked, the `comprises` check by names, rows 489 and 490 (PLAN.md:204): F-72.
+- Off the path, parked, R-331's bare `Nothing` (PLAN.md:193): P-90.
+- Off the path, parked, the `comprises` check by names, R-489 and R-490 (PLAN.md:204): F-72.
 - Climb batch 17, listed for his review, A.skeptic.1 (PLAN.md:457): F-121.
 
 The review queue:
@@ -152,7 +152,7 @@ The review queue:
 - Item 210: F-141.
 - Item 212: F-225.
 
-No PLAN line at all holds two pieces of work whose pointers said so: row 404's expected-failure tests, one compiled and one under walk (P-62), and the step that brings the specification's saturating operators, such as ⊞, into the interpreter's library (P-73).
+No PLAN line at all holds two pieces of work whose pointers said so: R-404's expected-failure tests, one compiled and one under walk (P-62), and the step that brings the specification's saturating operators, such as ⊞, into the interpreter's library (P-73).
 
 ## Status deleted with no row or item to hold it
 
@@ -160,6 +160,6 @@ These "Still to build" or status clauses named work that no row holds, so the sc
 
 - P-75: the rewording of the specification's sentences that keep the conversion of `NN32` into `RR64` explicit (`Specification/basic/conversions-coercions.tex`, "Principles of Coercion"; `Specification/basic-lib/numbers.tex`, "Rational Numbers").
 - P-154: a revision note at the specification's two sentences that order every list (`advanced-lib/algebraic-constraints.tex:519-522`, `basic/operators/opr-overview.tex:293-295`).
-- P-70: `GCD` and `LCM` on the compiled path's `ZZ` (row 442 holds only `NN32` and `NN64`).
+- P-70: `GCD` and `LCM` on the compiled path's `ZZ` (R-442 holds only `NN32` and `NN64`).
 - P-88: a row for the read-only matrix trait `ReadableArray2`, "still to be filed".
 - P-91: its pointer to F-123, "Built: the bare type name on both paths (F-123)"; F-123 does not point to P-91. The other "Built (F-n)" sentences deleted (P-60, P-80, P-98, P-147, P-153) pointed to entries that point back.

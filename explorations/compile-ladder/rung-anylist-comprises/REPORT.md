@@ -1,6 +1,6 @@
-# Rung A of climb batch 17: AnyList's comprises clause live, the rest of AnyList moved into List (row 636)
+# Rung A of climb batch 17: AnyList's comprises clause live, the rest of AnyList moved into List (R-636)
 
-- problem: the distance's four sites of row 636, `explorations/compile-ladder/gate/distance-sites.tsv:12`, `:13`, `:14` and `:46` (`List.fss:89`, `:90`, `:88` and `:179` at the base)
+- problem: the distance's four sites of R-636, `explorations/compile-ladder/gate/distance-sites.tsv:12`, `:13`, `:14` and `:46` (`List.fss:89`, `:90`, `:88` and `:179` at the base)
 - spec: `Specification/basic/traits.tex:235-245` (a listed type may hold a `where`-clause variable of the declaration, at every value of it)
 - precedent: the size opening, `ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:853-885` at the base, and walk's symbolic type parameter, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/SingleFcn.java:170-171`, `:205-217`
 - deviation: the probe's parent rule is scoped to a type `where`-clause variable; a parent that opens only sizes is opened as on the base, `ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:303-309`
@@ -109,7 +109,7 @@ Each run is `time explorations/coordinator/tools/checker-count/run.sh $W/tmp/run
 | pass | none: the profile shows no gain, so no code changed | | |
 
 - **The tables**: `diff explorations/compile-ladder/climb-batch-16/gate/checker-count.txt` against the change's table prints nothing (`#total 39`, `#locations 38`, `#crash none`). The base run's table equals the gate's too.
-- **The whole outputs**: the base's and the change's `run.txt` (the first change's as well) are equal, 178 lines each, once each tree's path is replaced by `TREE`. Row 737's error at `FortressLibrary.fss:130` is in both.
+- **The whole outputs**: the base's and the change's `run.txt` (the first change's as well) are equal, 178 lines each, once each tree's path is replaced by `TREE`. R-737's error at `FortressLibrary.fss:130` is in both.
 - **The time**: the difference in real time comes from the load; the user time is the same. Not a finding.
 - **The profile**: JFR, `settings=profile`, of the count's driver on the final code, 6,744 samples.
   - Its top frames are the base's: `Walker.walkCases7$` 5.25 %, `ASTGenHelper$.scalaify` 4.34 %, `Walker.walkCases0` 3.97 %, `Statics.anyHash` 3.93 %, `Walker.walkCases2` 3.50 %, `BoxesRunTime.equals2` 3.48 %.
@@ -119,7 +119,7 @@ Each run is `time explorations/coordinator/tools/checker-count/run.sh $W/tmp/run
   - The subtype memo and the ground memo skip a question whose left type opens (`TypeAnalyzer.scala:114`, now true of a type opening too).
   - The trait case no longer opens a type-opening parent, so no fresh type arises inside a memoized question on that path.
   - The exclusion memo and the reduction memo keep no answer whose computation opened (`:426-428`, `:605-607`; the counter is shared with the sizes).
-  - One way remains: an opening inside a memoized question about a compound type. The size opening has it too, and its arrow form is row 751.
+  - One way remains: an opening inside a memoized question about a compound type. The size opening has it too, and its arrow form is R-751.
   - Audit: 13 programs with openings were typechecked with all twelve `fortress.analyzer.*.cache` switches off, and on. The outputs are equal, with the fresh-name counter masked. The 13: the rung's six compiled tests of that time, `NatOpenChecker`, `XXXNatOpenKeepChecker`, `XXXNatOpenOverloadChecker`, and the probes `ArrowType`, `ArrowSize`, `MidSize` and `MidType`.
 
 ## The distance
@@ -134,19 +134,19 @@ Each run is `time explorations/coordinator/tools/checker-count/run.sh $W/tmp/run
 
 By row, against `explorations/compile-ladder/gate/distance-sites.tsv`, by location and message (`dist-post/errors.tsv`):
 
-- gone: row 636's four:
+- gone: R-636's four:
   - `List.fss:88` (`app`, "not applicable to an argument of type (List.AnyList, List.AnyList)");
   - `:89` (`addL`) and `:90` (`addR`);
   - `:179` ("No such method CovariantCollection.AnyCovColl.toImmutableArray");
 - moved, not new: `List.fss:146`, "Function body has type OR(List.List[\Any\],List.List[\E\]), but declared return type is List.List[\E\].", is now at `List.fss:140`, after the six lines of `addL` and `addR` above it were removed;
 - came: none.
 
-A first run, on `b6cb13000`, read 44. The same four sites were gone, and so was row 737's error at `FortressLibrary.fss:130`, by identity-hash order (`compiler.md`, "The checker's time"). That error is back on the final code.
+A first run, on `b6cb13000`, read 44. The same four sites were gone, and so was R-737's error at `FortressLibrary.fss:130`, by identity-hash order (`compiler.md`, "The checker's time"). That error is back on the final code.
 
 ## Where the fix belongs, and the precedent
 
 - `explorations/coordinator/map/spec-to-implementation.md:237` (where clauses: `KindEnv`, `TypeAnalyzer`, `BuildEnvironments.processWhereClauses`) and `:194` (`comprises`) place the fix in the files that the brief names.
-- The precedent is the size opening of climb batch 13's rung N (row 664's note):
+- The precedent is the size opening of climb batch 13's rung N (R-664's note):
   - in the checker, `whereSizes`, `opensSizes`, and `openWhereSizes` with its two calls (`TypeAnalyzer.scala:846`, `:908` at the base);
   - in walk, the `SymbolicNat` binding (`BuildEnvironments.java:946-955` at the base).
   - Its other sites read `whereSizes`, and take types with no edit: `TypeAnalyzer.scala:114` and `:290`, `impls/Functionals.scala:331-336`, `TypeHierarchyChecker.scala:319-323`.
@@ -168,10 +168,10 @@ A first run, on `b6cb13000`, read 44. The same four sites were gone, and so was 
 | `AnyListElementTypeWalk` (walk) | `OK` | `OK`, the same element types |
 | `OpenTypeChecker`, the three `XXXOpenType*` refusals (checker) | "E is undefined." | accepted, and refused as keyed |
 | `NatOpenThroughSubtraitChecker` (checker) | accepted | accepted (refused on `b6cb13000`) |
-| probe `MidType` (checker; walk) | "E is undefined." | refused, row 752; walk prints 2 |
-| probe `ArrowSize` (checker; walk) | accepted; walk "Cannot unify ZZ32->NatParamT ... with ZZ32->Nt[\n\]" | the same, row 751 |
-| probe `ArrowType` (checker; walk) | "E is undefined." | accepted, row 751; walk "Cannot unify ZZ32->AnyBox ..." |
-| probe `OverloadType` (checker; walk) | not run | refused, "There are multiple declarations of f with the same parameter type: AnyBox"; walk prints 2 (row 682) |
+| probe `MidType` (checker; walk) | "E is undefined." | refused, R-752; walk prints 2 |
+| probe `ArrowSize` (checker; walk) | accepted; walk "Cannot unify ZZ32->NatParamT ... with ZZ32->Nt[\n\]" | the same, R-751 |
+| probe `ArrowType` (checker; walk) | "E is undefined." | accepted, R-751; walk "Cannot unify ZZ32->AnyBox ..." |
+| probe `OverloadType` (checker; walk) | not run | refused, "There are multiple declarations of f with the same parameter type: AnyBox"; walk prints 2 (R-682) |
 | probes `LeakTwo`, `LeakTop` (walk) | not run | run: two traits of one component with `where [\E\]`, and a top-level trait `E` beside one |
 
 The probes are scratch, under `tmp/rung-anylist-comprises/probe/`. They ran with `bin/fortress typecheck P.fss` and `bin/fortress P.fss`, with a private caches folder, and with `old-fortress.sh` for the base.
@@ -186,16 +186,16 @@ Names added, grepped in both test corpora and in `ProjectFortress/src/com/sun/fo
 
 ## Sentences made false
 
-- `Specification/appendices/changes.tex:1480-1486` at the base: "It does not yet open a type where-clause variable, as in List's commented clause (row 636)", and "The interpreter binds such a variable as a size when it loads the trait ...". Edited, now `:1486-1516`.
-- FACTS F-244, as the brief summarises it: "no hole was measured in this form". The opening under a function type's result is a hole of this form, and of the sizes' (row 751). F-244's own sentence, that the opened type passes the escape, two-value, and Amin and Tate tests, holds.
+- `Specification/appendices/changes.tex:1480-1486` at the base: "It does not yet open a type where-clause variable, as in List's commented clause (R-636)", and "The interpreter binds such a variable as a size when it loads the trait ...". Edited, now `:1486-1516`.
+- FACTS F-244, as the brief summarises it: "no hole was measured in this form". The opening under a function type's result is a hole of this form, and of the sizes' (R-751). F-244's own sentence, that the opened type passes the escape, two-value, and Amin and Tate tests, holds.
 - FACTS F-243: its counts are the probe's and hold. With the clause live and the bodies moved, the four sites go together, which the probe had not measured.
 - POSITIONS P-151's "Still to build: the batch after climb batch 16" is built for its `AnyList` part.
-- Row 636's notes, "the team's comprises clause made live clears app alone": true of the probe's run. The row closes.
+- R-636's notes, "the team's comprises clause made live clears app alone": true of the probe's run. The row closes.
 - `Library/List.fsi:56`'s documentation comment, "Not yet: comprises ...", is replaced by the clause itself.
 
 ## Points to report
 
-1. **The distance**, 49 to 45, site by site above: all four of row 636's sites went; `List.fss:146` moved to `:140`; none came (`explorations/compile-ladder/gate/distance-sites.tsv:12-14`, `:46`, and `compare.sh`'s lines above).
+1. **The distance**, 49 to 45, site by site above: all four of R-636's sites went; `List.fss:146` moved to `:140`; none came (`explorations/compile-ladder/gate/distance-sites.tsv:12-14`, `:46`, and `compare.sh`'s lines above).
 2. **The count's seconds**: base 76.4 s; change 93.4 s (101.6 s on the superseded first change); no pass. Every memo key stays whole, by the argument above, audited on 13 programs with every switch off.
 3. **The refusal tests' messages**: the same as the probe's, without its conditional extension and constraint bounds (B.2, B.3):
    - `XXXOpenTypeEscapeChecker`: "Function body has type E#7, but declared return type is ZZ32." and "Right-hand side has type Box[\E#25\], but declared type is Box[\ZZ32\].";
@@ -208,7 +208,7 @@ Names added, grepped in both test corpora and in `ProjectFortress/src/com/sun/fo
 6. **The sentences made false** are listed above. The Appendix I sentences edited are `changes.tex:1480-1486` at the base, now `:1486-1516`, and `:1438-1443` and `:1545-1548` are added to the same entry.
 7. **Files beyond those named**: no checker file is edited beyond the four named. `BuildEnvironments.java` is edited beyond `processWhereClauses`, in its comprises check (`:1185`, `:1197-1198`, `:1463-1467`), and `TypeAnalyzer.scala` gains `opensTypes` (`:889-895`). No line of B.2 (class `KindEnv`'s extend methods, `constraintBounds`, `STypesUtil.scala`) or of B.3 (`Decls.scala`, `TypeWellFormedChecker.scala`, conditional parents, `List`'s conditional extends) is edited.
 8. **The parent rule** of the brief and the probe is scoped to a type `where`-clause variable (Decision 2).
-9. **A hole was measured** in the opened form, where the brief and F-244 recorded none: row 751.
+9. **A hole was measured** in the opened form, where the brief and F-244 recorded none: R-751.
 
 ## Decisions
 
@@ -232,22 +232,22 @@ Names added, grepped in both test corpora and in `ProjectFortress/src/com/sun/fo
 6. **The library**: the brief's bodies. `singleton(e) || self` and `self || singleton(e)` keep walk's element types (`AnyListElementTypeWalk`).
    - Not taken: Part A's `appendAny` and `appendedTo`, not needed.
    - Not taken: `addL[\Any,Any,E\]`, by which walk's result would be a `List[\Any\]` (A.2.2).
-7. **The compiled tests' bound**: the compiled tests write `where [\E extends Object\]`, as the probe's do; the walk test and the library write `where [\E\]`. Before disambiguation, the compiled path bounds an unbounded static parameter by `Object` (row 412), but not a `where` binding.
+7. **The compiled tests' bound**: the compiled tests write `where [\E extends Object\]`, as the probe's do; the walk test and the library write `where [\E\]`. Before disambiguation, the compiled path bounds an unbounded static parameter by `Object` (R-412), but not a `where` binding.
 8. **The second pass**: none. The profile's 0.34 % in `opensTypes` is spent in the trait table's name memo, outside the rung's declarations.
-9. **Row 751 as a row only**, reproducer none. The specification settles it, and walk refuses the call. But a compiled refusal test is red while the program is accepted, so no gated test can pass while the defect shows.
+9. **R-751 as a row only**, reproducer none. The specification settles it, and walk refuses the call. But a compiled refusal test is red while the program is accepted, so no gated test can pass while the defect shows.
    - Not taken: a plain typecheck test that asserts the wrong acceptance.
 
 ## Defects and their homes
 
-- Row 636 (the four sites): home 1, repaired. Shown by `OpenTypeChecker` (the opening), `AnyListElementTypeWalk` (walk unchanged) and the distance.
-- Row 751, the opening under a function type's result (sizes on the base, types now): the specification settles it (an argument whose own type is such a trait is opened), and walk refuses the call. But no gated test can pass while it shows and assert the refusal, since a compiled refusal test is red while the program is accepted. So it gets the row only: reproducer none, with the commands and outputs in its notes (`tests-writing.md`, "How a defect is recorded").
-- Row 752, a trait between a type-opening trait and its listed type is not opened: the text is silent on opening a type at a call. Home 3: `XXXOpenTypeThroughSubtraitChecker` (today's refusal) and the row.
-- Row 682's type face: `f(x: AnyBox)` beside `f[\E\](x: Box[\E\])` is refused as duplicates; walk runs the generic one. The row is CONTESTED: home 3, `XXXOpenTypeOverloadChecker` and a note on the row.
-- Row 701 (the code generator refuses a trait with a `where` clause): measured again, "Can't compile TraitDecl AnyBox", in the red run above. A note.
+- R-636 (the four sites): home 1, repaired. Shown by `OpenTypeChecker` (the opening), `AnyListElementTypeWalk` (walk unchanged) and the distance.
+- R-751, the opening under a function type's result (sizes on the base, types now): the specification settles it (an argument whose own type is such a trait is opened), and walk refuses the call. But no gated test can pass while it shows and assert the refusal, since a compiled refusal test is red while the program is accepted. So it gets the row only: reproducer none, with the commands and outputs in its notes (`tests-writing.md`, "How a defect is recorded").
+- R-752, a trait between a type-opening trait and its listed type is not opened: the text is silent on opening a type at a call. Home 3: `XXXOpenTypeThroughSubtraitChecker` (today's refusal) and the row.
+- R-682's type face: `f(x: AnyBox)` beside `f[\E\](x: Box[\E\])` is refused as duplicates; walk runs the generic one. The row is CONTESTED: home 3, `XXXOpenTypeOverloadChecker` and a note on the row.
+- R-701 (the code generator refuses a trait with a `where` clause): measured again, "Can't compile TraitDecl AnyBox", in the red run above. A note.
 - By reading, not measured as a defect: walk binds a trait's `where`-clause variables in its component's environment when the trait has no static parameters (`BuildEnvironments.java:844`, `:954-963`), as it already did for sizes. The probes `LeakTwo` and `LeakTop` run, so no program was seen to observe it.
 
 ## For the gather
 
-`Specification/appendices/changes.tex:1499` and `:1504` cite rows 752 and 751, and `:1495`, `:1510`, `:1513` and `:1516` the skeptic's 753 to 756. Put the rows' numbers there too.
+`Specification/appendices/changes.tex:1499` and `:1504` cite R-752 and R-751, and `:1495`, `:1510`, `:1513` and `:1516` the skeptic's 753 to 756. Put the rows' numbers there too.
 
-The branch `wip/rung-anylist-comprises` is at `fa7f66b44`, pushed. Its commits: `920d23b08` (the tests), `3aab602c4` (the guard test), `b6cb13000` (the change), `c6adc85f1` (the parent rule scoped to types), `fa7f66b44` (Appendix I and row 682's type face). The harness refused the write of this report and of `record.md`, so both texts are in the result.
+The branch `wip/rung-anylist-comprises` is at `fa7f66b44`, pushed. Its commits: `920d23b08` (the tests), `3aab602c4` (the guard test), `b6cb13000` (the change), `c6adc85f1` (the parent rule scoped to types), `fa7f66b44` (Appendix I and R-682's type face). The harness refused the write of this report and of `record.md`, so both texts are in the result.

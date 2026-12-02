@@ -1,4 +1,4 @@
-(* A type parameter only the result mentions, of the more specific of two overloaded declarations, takes its bound and the call runs; ledger row 447. *)
+(* A type parameter only the result mentions, of the more specific of two overloaded declarations, takes its bound and the call runs; ledger R-447. *)
 component InferResultOnlyOverloaded
 export Executable
 

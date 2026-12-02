@@ -11,7 +11,7 @@ There is no commit for `revival-changes.md`. The orientation update admitted no 
 1. **`SKILL.md`, "How a program runs".**
    - Before: the text said that a program compiled with `FORTRESS_LIBRARY=one` "does not run yet". That is now false.
    - Now: "a program compiled so runs against the one library's jars (`references/build-and-caches.md`, "The caches"), but fails at some constructs that walk runs (`references/compiler.md`)."
-   - Grounds: F-396; ledger row 1062, now fixed.
+   - Grounds: F-396; ledger R-1062, now fixed.
 2. **`SKILL.md`, "The compiled runtime".**
    - Before: the text limited the rule to the compiler's prelude.
    - Now: "under either library, an `RR64`'s class extends `FRR64`".
@@ -35,20 +35,20 @@ There is no commit for `revival-changes.md`. The orientation update admitted no 
    - Grounds: F-396 and F-353; I checked that `src-one/.../runtimeValues/` holds both classes.
 7. **`compiler.md`, the varargs paragraph.**
    - Before: the clause was true, but its reason was wrong.
-   - Now: "though a program that calls a varargs declaration does not run yet (ledger row 1091)."
-   - Grounds: F-390; ledger row 1091.
+   - Now: "though a program that calls a varargs declaration does not run yet (ledger R-1091)."
+   - Grounds: F-390; ledger R-1091.
 8. **`compiler.md`, the same section, new.** The part had no list of where a program compiled against the one library fails. Added a list:
-   - a call of a varargs declaration (ledger row 1091);
-   - a reduction over a range (row 1099);
-   - `println` of a number or a boolean (row 1098);
-   - `=` and `<` of two strings, and `=` of two booleans (row 994);
-   - `u.asString` in a generic body, for `u` of a type parameter bounded by `ZZ32` (row 1101);
-   - an uncaught exception, which the run reports with a placeholder (row 1102).
+   - a call of a varargs declaration (ledger R-1091);
+   - a reduction over a range (R-1099);
+   - `println` of a number or a boolean (R-1098);
+   - `=` and `<` of two strings, and `=` of two booleans (R-994);
+   - `u.asString` in a generic body, for `u` of a type parameter bounded by `ZZ32` (R-1101);
+   - an uncaught exception, which the run reports with a placeholder (R-1102).
 
-   It also adds: "In one JVM, compile `FortressLibrary` before any other program." The reason is row 1100. Each item gives the error message from its ledger row.
+   It also adds: "In one JVM, compile `FortressLibrary` before any other program." The reason is R-1100. Each item gives the error message from its ledger row.
 9. **`compiler.md`, "Traps of the compiled path", new.**
-   - Added: "On the compiled path, against either library, an exception object without value parameters that a helper raises is a second instance of the object. So in `catch e IntegerOverflow => e SEQV IntegerOverflow`, the comparison is `false`. Walk gives `true` (ledger row 1103)."
-   - Grounds: row 1103; F-336; `Utility.java:66-69`.
+   - Added: "On the compiled path, against either library, an exception object without value parameters that a helper raises is a second instance of the object. So in `catch e IntegerOverflow => e SEQV IntegerOverflow`, the comparison is `false`. Walk gives `true` (ledger R-1103)."
+   - Grounds: R-1103; F-336; `Utility.java:66-69`.
 10. **`interpreter.md`, "Natives".**
     - Before: the text said that a helper names the prelude's whole class, as `"fortress.CompilerBuiltin$DivisionByZero"`. A new helper written that way would raise a class that does not exist under the one library.
     - Now: `throw Utility.makeFortressException("DivisionByZero")`, and "The string is the exception's simple name, and `LibraryNames` maps it to the class of the library in use."
@@ -96,7 +96,7 @@ There is no commit for `revival-changes.md`. The orientation update admitted no 
 - **`tests-running.md`: "`ant testSystem` ... about 680 tests ... in about 2 to 4 minutes".** This sentence is stale. The gate ran 879 tests in 4 minutes 39 seconds. It was probably stale before this landing, and the data does not name it, so I left it as it is.
 - **The `coordinator` skill's "Quiet times" (P-164).** If it needs a change, that change is yours.
 - **A fault of the data: the "fourteen" components.** The review says that `OneShotFlag` is "outside the distance stage's fourteen apis". F-53 and `OneLibraryComponents.test` both include `OneShotFlag`. The skill follows F-53.
-- **A fault of the data: row 1103.** The data's list of the compiled path's walls leaves out row 1103. The admission adds it, and F-396 lists it. I added it as a trap, because it also holds against the compiler's prelude.
+- **A fault of the data: R-1103.** The data's list of the compiled path's walls leaves out R-1103. The admission adds it, and F-396 lists it. I added it as a trap, because it also holds against the compiler's prelude.
 - **Points about how agents work.** These stayed out of the skill:
   - The skeptic compiles the fourteen again after `ant testSystem` deletes their jars.
   - The gather runs the whole onelibrary track again.

@@ -1,4 +1,4 @@
-<!-- Brief C's report: the defects that FACTS carries as text, how small their fixes are, and why they were not fixed when found; row 808 as the worked case, the open rows of the pilot's entries, a sample of the whole record, the ledger's growth and what fixing the small ones would take. Written 2026-11-29 for the curator's analysis after his reading of the pilot. -->
+<!-- Brief C's report: the defects that FACTS carries as text, how small their fixes are, and why they were not fixed when found; R-808 as the worked case, the open rows of the pilot's entries, a sample of the whole record, the ledger's growth and what fixing the small ones would take. Written 2026-11-29 for the curator's analysis after his reading of the pilot. -->
 
 # Defects carried as text: how many, how small, and why they stay
 
@@ -6,18 +6,18 @@ Brief: `brief-c-defects.md` beside this file, with `brief-common.md`. Tree: `mai
 
 ## The answer in short
 
-- **Row 808 is a one-line library fix that a rung measured passing on the day it was found (2026-10-23), and left by its brief's fence.** The question "which batch fixes it" then had no default, was dropped from PLAN as a duplicate of a parked line that says "nothing waits", and no planner reads that parked list. 32 later commits edited the same file and left it, the last three batches' among them. Since then F-279 was rewritten seven times only to re-anchor its line numbers, and the row's own line numbers went stale.
-- **The curator's reading needs one correction.** No skill passage teaches a workaround for row 808, or for row 607 (grep below). Their workarounds live in the rows' notes, and FACTS repeats the defects.
+- **R-808 is a one-line library fix that a rung measured passing on the day it was found (2026-10-23), and left by its brief's fence.** The question "which batch fixes it" then had no default, was dropped from PLAN as a duplicate of a parked line that says "nothing waits", and no planner reads that parked list. 32 later commits edited the same file and left it, the last three batches' among them. Since then F-279 was rewritten seven times only to re-anchor its line numbers, and the row's own line numbers went stale.
+- **The curator's reading needs one correction.** No skill passage teaches a workaround for R-808, or for R-607 (grep below). Their workarounds live in the rows' notes, and FACTS repeats the defects.
 - **The whole record.** 569 ledger rows are open. FACTS names 274 of them, in 189 of its 339 entries. The sentences of FACTS that name an open row hold 67,194 characters, 15.7 % of FACTS (measured). The sorting's 387 defect claims stand in 205 entries. The skill has 126 lines, 50.5K characters, that name an open row (138 rows).
 - **How many are small.** In a seeded random sample of 30 open rows that FACTS names, I estimate 4 small with no decision needed (13 %), 16 medium (one rung each), 3 large, 3 waiting on the curator, and 4 that close at the switch-over anyway. Of the 50 open rows that the pilot's entries name, I estimate 7 small with no decision needed. Extrapolated: about 35 of the 274 FACTS-named open rows (interval about 15 to 80), and about 75 of all 569, have a small fix and need no decision.
 - **Why the stock grows.** Since October the ledger opened 590 rows and closed 444. The open stock went from 403 (1 October) to 467 (1 November) to 559 (29 November, my parse; `ledger.py count` gives 569). Planning takes rows from the last batch's review list, mostly rows that batch just opened. Older rows are parked in PLAN, and nothing routes them back. P-180's rung clause ("each rung fixes the open ledger rows that cite the files that it edits") is in no manual, and no batch has run since it was written. Taken literally it is too wide: the hub files are cited by 30 to 74 open rows each.
 - **Against the consolidation.** Fixing the small defects would remove about 9K characters of FACTS (about 2 %) and about 18K of the ledger. That is small against FACTS as a whole. Most of FACTS's defect text is about medium and large defects, which stay until a rung fixes them. Fixing defects does not shrink the record much. Its real gain is the upkeep it stops: re-anchoring line numbers, rewriting rows, briefing workarounds.
 
-## 1. The worked case: row 808 and F-279
+## 1. The worked case: R-808 and F-279
 
 ### The defect, in plain words
 
-Under walk, a 2-D array moved to a new origin by `shift` is a view (`SubArray2`). Any slice of that view, whether a range, a column, a row or `[:]`, starts in the wrong place: a slice of a shifted array reads elements shifted once more. A `shift` of a slice, a column, a row or an already shifted array goes out of bounds and stops with Java's `ArrayIndexOutOfBoundsException` (row 808's claim; `explorations/compile-ladder/rung-slices-list-equality/SKEPTIC.md:57-66`).
+Under walk, a 2-D array moved to a new origin by `shift` is a view (`SubArray2`). Any slice of that view, whether a range, a column, a row or `[:]`, starts in the wrong place: a slice of a shifted array reads elements shifted once more. A `shift` of a slice, a column, a row or an already shifted array goes out of bounds and stops with Java's `ArrayIndexOutOfBoundsException` (R-808's claim; `explorations/compile-ladder/rung-slices-list-equality/SKEPTIC.md:57-66`).
 
 ```
 s = a.shift((1,1))        (* a: a 0-based 2 by 3 array; s[1,2] is a[0,1] *)
@@ -32,23 +32,23 @@ Reproduced today on `main` at `9b7082ad2d`, with the program `tmp/c808/Shift808.
 
 ### The fix, and how small (read, not made)
 
-`SubArray2.subarray` computes the new view's offset as `index(on0 - bo0, on1 - bo1)` (`Library/FortressLibrary.fss:3083`). That subtracts the output's base `bo0, bo1`; it should subtract its own base `b0, b1`. The 1-D sibling does exactly that: `__SimpleSubArray1.subarray` has `o_n : ZZ32 = o - b0` (`Library/FortressLibrary.fss:2763`), and `__ImmutableSubArray1` likewise (`:2777`). So the fix changes four characters on one line, to `index(on0 - b0, on1 - b1)`. The worker ran that change in a trial and saw `XXXArray2ShiftedSlice` pass (`rung-slices-list-equality/REPORT.md:217`, `:232`; the skeptic's transcript check, `SKEPTIC.md:12`, "The trial fix of `:2816` ... was restored in the same call"). Whether the same line also cures the four shift crashes was not measured. The skeptic expects it by reading (PLAN-history.md:1145, "by the code it also covers the shift crashes the skeptic measured, which is not measured"). A rung would promote the `XXX` test (rename it, keep its asserts), add an assertion for one shift crash, and run walk's suite. `Array3` has no such override (row 808's notes).
+`SubArray2.subarray` computes the new view's offset as `index(on0 - bo0, on1 - bo1)` (`Library/FortressLibrary.fss:3083`). That subtracts the output's base `bo0, bo1`; it should subtract its own base `b0, b1`. The 1-D sibling does exactly that: `__SimpleSubArray1.subarray` has `o_n : ZZ32 = o - b0` (`Library/FortressLibrary.fss:2763`), and `__ImmutableSubArray1` likewise (`:2777`). So the fix changes four characters on one line, to `index(on0 - b0, on1 - b1)`. The worker ran that change in a trial and saw `XXXArray2ShiftedSlice` pass (`rung-slices-list-equality/REPORT.md:217`, `:232`; the skeptic's transcript check, `SKEPTIC.md:12`, "The trial fix of `:2816` ... was restored in the same call"). Whether the same line also cures the four shift crashes was not measured. The skeptic expects it by reading (PLAN-history.md:1145, "by the code it also covers the shift crashes the skeptic measured, which is not measured"). A rung would promote the `XXX` test (rename it, keep its asserts), add an assertion for one shift crash, and run walk's suite. `Array3` has no such override (R-808's notes).
 
 ### When it was found, by whom, and what the reports said
 
-- Found on 2026-10-23 by the worker of climb batch 21's rung N, `rung-slices-list-equality` (commit `ff19305cca`). That rung fixed the slices of `Array2` and `Array3` based above zero (rows 793 and 794). Its skeptic measured the shift crashes and wrote them into the row (`SKEPTIC.md:57-66`, `:83`).
-- The worker's report: "**The shifted `Array2`'s slice is filed as row 808 with an `XXX` test ..., not fixed**, because the brief puts every other array body out of this rung. Not taken: the one-line fix at `:2816`, which the trial run shows passing the test" (`REPORT.md:217`). It adds: "It is a candidate for the next library rung, beside the other array bodies" (`REPORT.md:232`).
-- The skeptic: "Decision 7 (row 808 filed, not fixed): right by the section's 'Not yours: ... every other array body'" (`SKEPTIC.md:28`).
-- The post-batch review: "The sibling site, `SubArray2.subarray` (`fss:2825`), is row 808, outside the rung by its section" (`explorations/reviews/batch-21-review.md:244`). It also says "**Missing: a default, and the question is the coordinator's**, which batch fixes a one-line defect, so its home is a candidate line" (`:491`), and "808 (a shifted `Array2`): **no candidate line**" (`:500`). The new row "has a known one-line fix, which goes to a later batch's candidates" (`:568`).
+- Found on 2026-10-23 by the worker of climb batch 21's rung N, `rung-slices-list-equality` (commit `ff19305cca`). That rung fixed the slices of `Array2` and `Array3` based above zero (R-793 and R-794). Its skeptic measured the shift crashes and wrote them into the row (`SKEPTIC.md:57-66`, `:83`).
+- The worker's report: "**The shifted `Array2`'s slice is filed as R-808 with an `XXX` test ..., not fixed**, because the brief puts every other array body out of this rung. Not taken: the one-line fix at `:2816`, which the trial run shows passing the test" (`REPORT.md:217`). It adds: "It is a candidate for the next library rung, beside the other array bodies" (`REPORT.md:232`).
+- The skeptic: "Decision 7 (R-808 filed, not fixed): right by the section's 'Not yours: ... every other array body'" (`SKEPTIC.md:28`).
+- The post-batch review: "The sibling site, `SubArray2.subarray` (`fss:2825`), is R-808, outside the rung by its section" (`explorations/reviews/batch-21-review.md:244`). It also says "**Missing: a default, and the question is the coordinator's**, which batch fixes a one-line defect, so its home is a candidate line" (`:491`), and "808 (a shifted `Array2`): **no candidate line**" (`:500`). The new row "has a known one-line fix, which goes to a later batch's candidates" (`:568`).
 
 ### Why it was not fixed then, and not since
 
-1. **The brief's fence.** Rung N's section in the batch record says "Not yours: walk's half of conditional extension (row 774), ... the immutable arrays of ranks 2 and 3; every other array body" (`explorations/coordinator/CLIMB-BATCH-21.md:330`). The worker and the skeptic both cite that fence as the reason. The rule that a settled fix outside the rung's named files lands anyway came later. It is in today's `coordinator` skill (`references/batch.md:55`, "Reaching ... a file outside what the rung's section of the batch record names, does not make a settled fix contested: it lands"), but it covers a fix that a rung makes, not a fix that its brief forbids.
+1. **The brief's fence.** Rung N's section in the batch record says "Not yours: walk's half of conditional extension (R-774), ... the immutable arrays of ranks 2 and 3; every other array body" (`explorations/coordinator/CLIMB-BATCH-21.md:330`). The worker and the skeptic both cite that fence as the reason. The rule that a settled fix outside the rung's named files lands anyway came later. It is in today's `coordinator` skill (`references/batch.md:55`, "Reaching ... a file outside what the rung's section of the batch record names, does not make a settled fix contested: it lands"), but it covers a fix that a rung makes, not a fix that its brief forbids.
 2. **A question with no default.** The review's routing turned the repair into a PLAN line for the curator: "Should it go to the next library rung, beside the other array bodies this rung left out? No default on record" (`PLAN-history.md:1145`).
-3. **Dropped as a duplicate.** The PLAN consolidation of 2026-11-03 removed that line: "565, H, dropped ... Line 244, under 'Phase 3's candidates at its end', says the same, and row 808 holds the defect and its one-line fix" (`explorations/coordinator/tools/plan-consolidate/brief-D.md:26`).
-4. **Parked.** What stays is `PLAN.md:299`, under "Off the path, parked" → "Phase 3's candidates at its end": "Row 808 ... the row's one-line fix ... passed its `XXX` test in a trial run; nothing waits." No batch's list names it. `grep -n 808` over `CLIMB-BATCH-3*.md` and `review-queue.md` finds nothing about it.
+3. **Dropped as a duplicate.** The PLAN consolidation of 2026-11-03 removed that line: "565, H, dropped ... Line 244, under 'Phase 3's candidates at its end', says the same, and R-808 holds the defect and its one-line fix" (`explorations/coordinator/tools/plan-consolidate/brief-D.md:26`).
+4. **Parked.** What stays is `PLAN.md:299`, under "Off the path, parked" → "Phase 3's candidates at its end": "R-808 ... the row's one-line fix ... passed its `XXX` test in a trial run; nothing waits." No batch's list names it. `grep -n 808` over `CLIMB-BATCH-3*.md` and `review-queue.md` finds nothing about it.
 5. **Planners do not read the parked list.** Batch 36's planner took its sources from the last review's list and PLAN's phase line: "`reviews/batch-35b-review.md`, Part 5, 'The batch after' ...; `PLAN.md`, phase 4's line for climb batch 35b" (`CLIMB-BATCH-36.md:5`). The parked section is not among them.
-6. **Later rungs in the same file left it.** Batches 34 (`51d6c49eb8`), 35b (`e5cf04d474`) and 36 (`2a969fed6e`) each edited `Library/FortressLibrary.fss` while row 808 was open (section 4's table). None of their reports names row 808 (grep).
+6. **Later rungs in the same file left it.** Batches 34 (`51d6c49eb8`), 35b (`e5cf04d474`) and 36 (`2a969fed6e`) each edited `Library/FortressLibrary.fss` while R-808 was open (section 4's table). None of their reports names R-808 (grep).
 7. **The rule arrived after the last batch.** P-180's rung clause dates from 2026-11-24 14:00Z (`facts-extract.sh 'history:P-180'`, `POSITIONS-history.md:4306`). Batch 36 had launched at 01:57Z that day. No code has changed in `Library/` or `ProjectFortress/src/` since batch 36 landed (`git log --since=2026-11-24T07:00 -- Library ProjectFortress/src` prints nothing). The clause is in none of the manuals: `grep 'P-180\|cite the files\|that cite'` over the `coordinator` skill, `climb-batch-workflow.md` and the `fortress-repo` skill finds only `references/records.md:75`. That line asks a worker to *read* the rows that cite a file before editing it, not to fix them.
 
 ### Where its fix is planned
@@ -60,7 +60,7 @@ Nowhere but the parked line `PLAN.md:299`. It is in no batch's list and no revie
 | Text | Characters |
 |---|---|
 | FACTS F-279 (`FACTS.md:318`); its defect part, the sentence from "`SubArray2`'s own" | 766; about 330 |
-| Ledger row 808 (`fortress-gap-ledger.md:871`) | 1,032 |
+| Ledger R-808 (`fortress-gap-ledger.md:871`) | 1,032 |
 | Its earlier line in `fortress-gap-ledger-history.md` | 1,065 |
 | F-279's history: 8 blocks in `FACTS-history.md` | 7,446 |
 | PLAN line (`PLAN.md:299`) and four PLAN-history lines | 215 and 2,352 |
@@ -68,15 +68,15 @@ Nowhere but the parked line `PLAN.md:299`. It is in no batch's list and no revie
 | The `fortress-repo` and `coordinator` skills | 0 (`grep -rn -i "808\|shifted\|SubArray2\|\.shift(" .claude/skills/` prints nothing) |
 | Also built on it: a question of the record test (`process-engineering/record-test/2026-11-24/questions.md:117-125`, with its key), the ledger pass's chunk c17 (`ledger-pass/evidence/c-run2/c17/`), and the pilot's case 3 (`pilot-2/round-1.md:93-117`, F-279 rewritten from 766 to 866 characters) | not counted |
 
-**Its upkeep, measured from the histories.** After it was added, F-279 was rewritten seven times, every time to re-anchor its line numbers in `Library/FortressLibrary.fss` after other batches' edits: on 2026-10-24, 10-30, 11-08, 11-09, 11-10, 11-16 and 11-17 (the dated lines of `FACTS-history.md`, "### F-279"). The ledger pass of 2026-11-06 rewrote row 808 (`ledger-pass/evidence/c-run2/landing.md:36`), and still its line numbers are stale: `:2828` for today's `:3083`. So the query that the skill prescribes before an edit, `ledger.py find --cites Library/FortressLibrary.fss:3083 --open --all`, prints "no row holds every word and cites Library/FortressLibrary.fss:3083". Only the stale line finds it: `--cites Library/FortressLibrary.fss:2828` prints row 808. A worker who edits line 3083 and runs the line query would miss the row. One fix would have ended all of this.
+**Its upkeep, measured from the histories.** After it was added, F-279 was rewritten seven times, every time to re-anchor its line numbers in `Library/FortressLibrary.fss` after other batches' edits: on 2026-10-24, 10-30, 11-08, 11-09, 11-10, 11-16 and 11-17 (the dated lines of `FACTS-history.md`, "### F-279"). The ledger pass of 2026-11-06 rewrote R-808 (`ledger-pass/evidence/c-run2/landing.md:36`), and still its line numbers are stale: `:2828` for today's `:3083`. So the query that the skill prescribes before an edit, `ledger.py find --cites Library/FortressLibrary.fss:3083 --open --all`, prints "no row holds every word and cites Library/FortressLibrary.fss:3083". Only the stale line finds it: `--cites Library/FortressLibrary.fss:2828` prints R-808. A worker who edits line 3083 and runs the line query would miss the row. One fix would have ended all of this.
 
-### The same mechanism: row 607, named by F-286 and F-83
+### The same mechanism: R-607, named by F-286 and F-83
 
-`FlatString.rangeContains` uses `self.javaIndexOf(c) ∈ self.bounds[r]` (`Library/FlatString.fss:115`), so it finds only a character's first occurrence. The row states a one-line repair, `BIG ∨ [i ← self.bounds[r]] (self.get(i) = c)`. The row was opened 2026-10-03 by climb batch 9's rung S (`git log -S'| 607 |'`: `1e176516cf`). The judge ruled: "pin today's `false` in `StringPieces` and open a ledger row ... The alternative, the repair (home 1), costs a reserved walk value change outside the named sites" (`compile-ladder/rung-string-slips/JUDGE.md:28`). It left the choice to the curator: "the repair is one line. Whether to make it, a walk value change, is yours" (`:46`). Review-queue item 118 was closed at the cleanup of 2026-11-05 as settled, because "Row 607 holds the defect, pinned by a test" (`review-queue.md:1033`; `PLAN.md:388`). So the gated test asserts the wrong answer: `ProjectFortress/tests/StringPieces.fss:74-75`, "pins today's answer, false". P-180 now settles the question that the judge left open, so the row needs no decision.
+`FlatString.rangeContains` uses `self.javaIndexOf(c) ∈ self.bounds[r]` (`Library/FlatString.fss:115`), so it finds only a character's first occurrence. The row states a one-line repair, `BIG ∨ [i ← self.bounds[r]] (self.get(i) = c)`. The row was opened 2026-10-03 by climb batch 9's rung S (`git log -S'| 607 |'`: `1e176516cf`). The judge ruled: "pin today's `false` in `StringPieces` and open a ledger row ... The alternative, the repair (home 1), costs a reserved walk value change outside the named sites" (`compile-ladder/rung-string-slips/JUDGE.md:28`). It left the choice to the curator: "the repair is one line. Whether to make it, a walk value change, is yours" (`:46`). Review-queue item 118 was closed at the cleanup of 2026-11-05 as settled, because "R-607 holds the defect, pinned by a test" (`review-queue.md:1033`; `PLAN.md:388`). So the gated test asserts the wrong answer: `ProjectFortress/tests/StringPieces.fss:74-75`, "pins today's answer, false". P-180 now settles the question that the judge left open, so the row needs no decision.
 
 ## 2. The open rows that the pilot's entries name
 
-The pilot's 49 entries (the size tables of `pilot-2/round-1.md:13-35` and `round-2.md:530-580`) name 68 ledger rows: 50 open, 16 FIXED and 2 POSITIVE-VERIFIED (rows 298 and 299, which record that something works). The brief's 17 are among the 50.
+The pilot's 49 entries (the size tables of `pilot-2/round-1.md:13-35` and `round-2.md:530-580`) name 68 ledger rows: 50 open, 16 FIXED and 2 POSITIVE-VERIFIED (R-298 and R-299, which record that something works). The brief's 17 are among the 50.
 
 Size key, from the row's text and, where it says "code read", a bounded look at the cited lines:
 - **S**: a few lines and a test.
@@ -147,7 +147,7 @@ FACTS chars: characters of the FACTS sentences that name the row (a sentence tha
 - SW: 1 (442).
 - Across those sizes, 7 need a decision: 112, 592, 663 and 825 (M), 589 (S-M), 509 and 1021 (L).
 
-Many rows share one mechanism. Rows 587, 589, 591, 612 and 616 all come from walk's inference in `EvaluatorBase.java`, as F-141 says. Rows 1007 to 1021 come from one rung's generic references. So a rung would take them in groups.
+Many rows share one mechanism. R-587, R-589, R-591, R-612 and R-616 all come from walk's inference in `EvaluatorBase.java`, as F-141 says. Rows 1007 to 1021 come from one rung's generic references. So a rung would take them in groups.
 
 ## 3. The whole record
 
@@ -166,7 +166,7 @@ Many rows share one mechanism. Rows 587, 589, 591, 612 and 616 all come from wal
 
 **The skill.** 126 lines of the `fortress-repo` skill (without `sources.md`) name an open row. They hold 50,506 of its 230,303 characters and name 138 distinct open rows: `compiler.md` 56 lines, `interpreter.md` 34, `revival-changes.md` 31. A line counts whole, so this is an upper bound on the skill's text about open defects.
 
-**A random sample of 30 of the 274** (seed 20261129, `random.sample`): rows 23, 24, 121, 254, 339, 349, 405, 413, 480, 481, 513, 527, 528, 597, 663, 705, 787, 814, 825, 830, 831, 833, 982, 999, 1008, 1025, 1082, 1098, 1133, 1143.
+**A random sample of 30 of the 274** (seed 20261129, `random.sample`): R-23, R-24, R-121, R-254, R-339, R-349, R-405, R-413, R-480, R-481, R-513, R-527, R-528, R-597, R-663, R-705, R-787, R-814, R-825, R-830, R-831, R-833, R-982, R-999, R-1008, R-1025, R-1082, R-1098, R-1133, R-1143.
 
 | Row | What it is | D? | Fix | FACTS chars |
 |---|---|---|---|---|
@@ -246,7 +246,7 @@ My parse leaves 13 rows' status unread, so it gives 559 open where `ledger.py co
 - **What they fixed.** Almost every close is a row that the batch's plan named. 23 of the 34 closes in all were rows citing an edited file, nearly all named in the plan. The batches did not sweep the other rows that cite those files.
 - **What they reported as left, and why** (read).
   - 35 and 35b, "the housekeeping batches of P-180", report a balance: 8 closed against 8 opened, then 7 against 10. Of 35b's 10 new rows, "five older defects that the probes found beside the work" and four "remaining forms of the closed rows" (`reviews/batch-35b-review.md:116-120`). "Of the 18, 12 are older defects or remaining forms that the batch's probes found, so the balance measures finding as much as fixing" (`:124`).
-  - 36 lists what it leaves: row 996, "it is not small, so it waits"; row 1098, waiting on review-queue item 616; and "the rest of the review's list ... as size allows; it does not allow" (`CLIMB-BATCH-36.md:363-369`). Its review hands rows 1131, 1132 and 1135 to "climb batch 37" (`reviews/batch-36-review.md:150-154`).
+  - 36 lists what it leaves: R-996, "it is not small, so it waits"; R-1098, waiting on review-queue item 616; and "the rest of the review's list ... as size allows; it does not allow" (`CLIMB-BATCH-36.md:363-369`). Its review hands R-1131, R-1132 and R-1135 to "climb batch 37" (`reviews/batch-36-review.md:150-154`).
   - No rung report accounts for the open rows that cite the files it edited. The rule asking for it came after these batches.
 - **Two rows that are "a line" by reading were opened, not fixed.** Batch 35 opened 1110 and 1111 ("by reading the fix is that rethrow alone", `batch-35-review.md:160`). Batch 35b opened 1121 and 1122 ("a line or two by reading", `batch-35b-review.md:121`).
 
@@ -270,26 +270,26 @@ My parse leaves 13 rows' status unread, so it gives 559 open where `ledger.py co
   - Skill: little, since neither 808 nor 607 is in it. The skill's 126 lines name 138 open rows, and I did not check how many of them are small.
   - Tests: the `XXX` tests promoted, of 702 `XXX` names in the three test folders.
 - **What would leave with about 75 rows.** About 18K of FACTS (4 %) and about 40K of the ledger.
-- **The larger saving is upkeep, which I did not measure in tokens.** For row 808 alone: seven rewrites of F-279, a ledger-pass rewrite, a PLAN item and its removal, a record-test question, and a pilot case.
+- **The larger saving is upkeep, which I did not measure in tokens.** For R-808 alone: seven rewrites of F-279, a ledger-pass rewrite, a PLAN item and its removal, a record-test question, and a pilot case.
 
 ## Where the evidence goes against the consolidation, or against earlier analysis
 
 - **The defect text is not mostly small fixes.** It is about 16 % of FACTS (67K), and small fixes with no decision account for about an eighth of it. A fix-first push would cut FACTS by 2 % to 4 %, not by the 10 % to 27 % that the pilot's rewriting reached. It is cheaper per character removed, though, and it removes the defect.
-- **The curator's premise "teaching the workers to work around it in the skill" does not hold for the two cases he named.** Rows 808 and 607 are not in the skill. It does hold more widely: 126 skill lines name 138 open rows.
+- **The curator's premise "teaching the workers to work around it in the skill" does not hold for the two cases he named.** R-808 and R-607 are not in the skill. It does hold more widely: 126 skill lines name 138 open rows.
 - **The pilot's rule "the defect's description goes to the defect's row" did not shrink F-279.** The hand writer kept the defect whole after the cold read and the entry grew by 100 characters (`pilot-2/round-1.md:103-116`). Moving text from FACTS to the row does not remove it from the record. Fixing the row does.
-- **The earlier routing treated "which batch fixes a one-line defect" as a question for the curator** (`batch-21-review.md:491`). P-180 now answers it in general. Under P-180 the rows 808 and 607 need no decision.
+- **The earlier routing treated "which batch fixes a one-line defect" as a question for the curator** (`batch-21-review.md:491`). P-180 now answers it in general. Under P-180 the R-808 and R-607 need no decision.
 
 ## Defects
 
-- **Row 808 reproduced on today's `main`** (section 1). Its ledger row is accurate in substance. Its line citations are stale: `:2828`, `:2515`, `:2727-2734` and `:2448-2453` are now `:3083`, `:2761-2765`, about `:2982-2990` and about `:2696-2701`, as the pilot's round 1 already proposed (`pilot-2/round-1.md:502`). Because of this, `ledger.py find --cites Library/FortressLibrary.fss:3083` misses the row. I wrote nothing to the ledger, as the brief asks.
-- **Row 607's test pins the wrong answer** (`StringPieces.fss:74-75`). The test is the row's reproducer, so a fix has to flip those two assertions.
+- **R-808 reproduced on today's `main`** (section 1). Its ledger row is accurate in substance. Its line citations are stale: `:2828`, `:2515`, `:2727-2734` and `:2448-2453` are now `:3083`, `:2761-2765`, about `:2982-2990` and about `:2696-2701`, as the pilot's round 1 already proposed (`pilot-2/round-1.md:502`). Because of this, `ledger.py find --cites Library/FortressLibrary.fss:3083` misses the row. I wrote nothing to the ledger, as the brief asks.
+- **R-607's test pins the wrong answer** (`StringPieces.fss:74-75`). The test is the row's reproducer, so a fix has to flip those two assertions.
 
 ## Decisions
 
 - **The sample** is drawn from the 274 FACTS-named open rows, not from all 569, as the brief asks. It is seeded, so it can be drawn again. Four sampled rows overlap the pilot's set (663, 705, 825, 1008), and each keeps the same estimate in both tables.
 - **The size key** follows the brief: S = a few lines and a test, M = one rung, L = large or unknown. I added SW for rows that close at the switch-over, because fixing the prelude that the switch-over deletes would be wasted.
-- **Row 407 is S.** The open question whether a bare type variable may be listed in `comprises` (F-171) does not make the stack overflow right, so it needs no decision.
-- **Row 1012 is M, not S.** Refusing such references might refuse programs that compile today.
+- **R-407 is S.** The open question whether a bare type variable may be listed in `comprises` (F-171) does not make the stack overflow right, so it needs no decision.
+- **R-1012 is M, not S.** Refusing such references might refuse programs that compile today.
 - **"Characters of FACTS that describe a row"** is the FACTS sentences that name it. A sentence that names several rows counts for each in the per-row tables, and once in the whole-record total of 67,194.
 
 ## For FACTS
@@ -317,6 +317,6 @@ All scripts are in the scratchpad, not committed:
 ## Not done or not established
 
 - The 30-row sample's estimates are from the rows' text. I read the code only for 808, 607, 1043, 842 and 490. I did not run any fix, by the brief's word.
-- I did not check whether the one-line fix cures row 808's shift crashes. The skeptic's reading says so; nobody has measured it.
-- I did not count how many of the skill's 126 row-naming lines are small fixes, nor the token cost of the upkeep of row 808.
+- I did not check whether the one-line fix cures R-808's shift crashes. The skeptic's reading says so; nobody has measured it.
+- I did not count how many of the skill's 126 row-naming lines are small fixes, nor the token cost of the upkeep of R-808.
 - The batch table matches rows to edited files by file name, not path or line. Two files of one name would both count. It matches the reviews' own close counts within one row (batch 36: 13 against the review's 14).

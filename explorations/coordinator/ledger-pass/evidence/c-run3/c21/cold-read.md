@@ -2,7 +2,7 @@
 
 Read with `CLAUDE.md`, `fortress-repo/SKILL.md`, and `references/records.md`, `tests-writing.md` and `compiler.md` only. A term common to all rows: the status word `NEGATIVE-VERIFIED` is listed in `records.md` but defined only in the ledger's row template, which a cold reader may not open. I read it as "the gap is confirmed and open", so a worker may build a fix. "full text: history, row N" I read as `explorations/fortress-gap-ledger-history.md`. "in the parent of `<commit>`" I read as "the probe was deleted in that commit; read it with `git show <commit>^:PATH`".
 
-## Row 496
+## R-496
 
 - **Defect:** A generic function and a plain function share a name, and the plain one takes `Any`. If the call's argument has static type `Any`, the checker resolves the call to the plain declaration. At run time the dispatcher should run the generic one, as the specification and walk do, but the compiled run dies. There are two shapes: `peek[\X\](t: Tag[\X\])` beside `peek(a: Any)`, and `grab[\X\](t: Tag[\X\]): Marker[\X\]` beside `grab(a: Any)`, which dies on a cast to `Marker⟦X⟧`. A third shape: `k(x: ZZ64): ZZ64` beside `k[\T\](x: T): T`, called at `ZZ32`, fails at class load with `VerifyError: Bad return type`. Walk refuses that third set.
 - **Where:** The compiled path only, in the code generator. `OverloadSet.java:2048` at c124c6b65: the dispatch method is not a template, so a top-level call's dispatch never reaches the generic arm with static arguments, and it is not given the call's static return type.
@@ -17,7 +17,7 @@ Read with `CLAUDE.md`, `fortress-repo/SKILL.md`, and `references/records.md`, `t
   - "How a call resolved to the plain declaration reaches the generic one is not traced" (unclear wording): it seems to contradict "does not reach it" two sentences earlier.
   - "walk refuses that set" (unclear wording): refused at load, or at the call?
 
-## Row 499
+## R-499
 
 - **Defect:** Two generic overloads, `f[\T\](x: T)` and `f[\U\](x: Box[\U\])`, are reached through `viaT[\T\](x: T) = f(x)` with a `Box`. The compiled run picks `f[\T\]`, where the more specific `f[\U\]` should run. It looks as though the dispatcher matches the arms' static parameters by position against the template's own, without checking their kinds or shapes, so it answers from the call's instantiation `T`, not from the value. A second program, `XXXGenericPositionalFixed`, answers `tag` where `fixed` is expected. A direct call `f(b)` answers `box` or `any` depending on which JVM compiled it, because the checker keeps the first item of a sort when two overloads tie (`Functionals.scala:824-832`).
 - **Where:** The compiled path. The dispatcher is in `OverloadSet.java:1342-1353`, and the tie in the checker is in `scala_src/typechecker/impls/Functionals.scala:824-832`, both at c124c6b65.
@@ -27,35 +27,35 @@ Read with `CLAUDE.md`, `fortress-repo/SKILL.md`, and `references/records.md`, `t
   - The claim's "accepts generic overloads in the more-specific relation that do not agree position by position" (unclear wording): I could not say what "agree position by position" means, which overloads they are, or whether accepting them is wrong.
   - "answers at the call's instantiation" (unclear wording).
   - "Answer 9's rule as `e2f1aa7e8` builds it compares return types" (a record term): what Answer 9 is, and why it matters that both return `String`.
-  - "row 159's fix" (a reference without content): walk's answer is unmeasured, so it is unknown which path is right today.
+  - "R-159's fix" (a reference without content): walk's answer is unmeasured, so it is unknown which path is right today.
   - "answers `tag` for `fixed`" (unclear wording): I read it as "prints tag where fixed is expected".
   - The class "design limit (checker)" against notes whose cause is in `OverloadSet` (wording and class disagree).
 
-## Row 538
+## R-538
 
 - **Defect:** A generic declaration is reached only by run-time dispatch, from a call that resolved statically to the plain declaration beside it. The compiled path instantiates the generic declaration at the value's own type. The specification instead fixes the parameter at its bound, under the call's static return type. Example: `wrap[\T extends Number\](x: T, k: Key): Box[\T\]` sits beside `wrap(x: Any, k: Any): Any`. The call is `wrap(z, k)`, with `z: ZZ32` and `k: Any` holding a `Key`. The run builds `Box⟦ZZ32⟧` and dies casting it to `Box⟦T⟧`, where the specification gives `Box[\Number\]`.
 - **Where:** The compiled path, in the code generator. `OverloadSet.java:1484` reads the static arguments from the value's descriptor, and `:2048` gets no static return type, both at c124c6b65. The static checker already builds the paper's rule (`Formula.solveToBounds`, file not given).
 - **Reproduce:** `compiler_tests/XXXGenericInstanceUnfixed.test`.
-- **Status:** A confirmed gap, to be fixed with PLAN phase 5 (as in rows 496 and 699). The specification's rule is settled in `appendices/changes.tex`.
+- **Status:** A confirmed gap, to be fixed with PLAN phase 5 (as in R-496 and R-699). The specification's rule is settled in `appendices/changes.tex`.
 - **Could not resolve:**
-  - "Where the value fixes the parameter at an invariant position (rows 496, 499) the two rules agree" (unclear wording): if the two rules agree there, it is unclear why rows 496 and 499 still fail. I take it that they fail for other reasons.
-  - `Box⟦T⟧` (notation): the same as in row 496.
+  - "Where the value fixes the parameter at an invariant position (R-496, R-499) the two rules agree" (unclear wording): if the two rules agree there, it is unclear why R-496 and R-499 still fail. I take it that they fail for other reasons.
+  - `Box⟦T⟧` (notation): the same as in R-496.
   - "the paper's rule" (unclear wording): which paper is not named.
-  - "PLAN phase 5": as in row 496.
+  - "PLAN phase 5": as in R-496.
 
-## Row 699
+## R-699
 
 - **Defect:** This is the paper's `sort`/`merge` example, made invariant. `sort[\P\](x: Ltwo): Sorted[\P\]` sits beside `sort(x: Lst): Sorted[\A\]`. The generic one is reached only by dispatch, and its parameter `P` appears only in the return type. The call is `merge(sort(l1), sort(l2))`, with `l2: Lst` holding an `Ltwo`. It compiles, but the main class fails verification at load (`VerifyError: Bad return type`) before `run` prints. The dispatch method `sort(Lst)` returns the arm's uninstantiated `Sorted?P?` where its signature promises `Sorted[\A\]`.
-- **Where:** The compiled path, in the code generator, at the dispatcher in `OverloadSet.java:2048` at c124c6b65 (the same cause as row 538).
+- **Where:** The compiled path, in the code generator, at the dispatcher in `OverloadSet.java:2048` at c124c6b65 (the same cause as R-538).
 - **Reproduce:** The pair `GenericInstanceReturnOnlyLink.test`, then `XXXGenericInstanceReturnOnly.test`, in one `junit.sh` call. The `XXX` file presumably checks `run_out_does_not_contain=REACHED`. Background is in `explorations/reviews/popl2019-examples.md`.
-- **Status:** A confirmed gap, with the same fix as row 538.
+- **Status:** A confirmed gap, with the same fix as R-538.
 - **Could not resolve:**
   - `Ltwo`, `Lst`, `A` (unclear wording): they are not defined. I guess `Ltwo` is a subtype of `Lst`, but whether `A` is a trait or a type parameter is not given.
   - "the bound `Any` under the call's static type" (unclear wording): the text gives `Sorted[\A\]`, so it is unclear how the bound `Any` relates to `A`.
   - `Sorted?P?` (notation the skill lacks): I read it as the template's placeholder name.
   - "POPL 2019 examples sorting" (unclear wording): I take it as a review of a paper under `Papers/`, page 11:7.
 
-## Row 813
+## R-813
 
 - **Defect:** A component imports `A` on demand (`import A.{...}`) and imports `pick` by name from `B` (`import B.{ pick }`), and both apis declare `pick(x: P)`. The compiled checker refuses it with "There are multiple declarations of pick". Only `B`'s `pick` should be visible, because the explicit import hides the on-demand one. Walk runs it and prints 3.
 - **Where:** The compiled path. The checker's overloading check, `OverloadingChecker.scala:252-255` (`importsOnDemand`), at c124c6b65, removes only the names in `except`, not the names imported explicitly. Patching that alone moves the failure to the code generator ("apparently malformed overload set not rejected"), because the code generator's set still holds both. So the name binding (disambiguator) also needs the fix.
@@ -65,9 +65,9 @@ Read with `CLAUDE.md`, `fortress-repo/SKILL.md`, and `references/records.md`, `t
   - The claim's "reads a name imported by name from one api also on demand from another" (wording): clear after the example, but not alone.
   - `P` (wording): the parameter type is not defined. I assume one type, shared by both apis.
 
-## Row 814
+## R-814
 
-- **Defect:** `except` does not exclude an infix operator. With `import A.{...} except { opr - }`, `Pm1 - Pm1` still runs `A`'s `-`. If the component declares its own `-` at `A`'s parameter types, the checker accepts the component but the code generator stops with "apparently malformed overload set not rejected". An identifier listed in `except` is excluded correctly on both paths. `except { opr BIG + }` also works (row 41).
+- **Defect:** `except` does not exclude an infix operator. With `import A.{...} except { opr - }`, `Pm1 - Pm1` still runs `A`'s `-`. If the component declares its own `-` at `A`'s parameter types, the checker accepts the component but the code generator stops with "apparently malformed overload set not rejected". An identifier listed in `except` is excluded correctly on both paths. `except { opr BIG + }` also works (R-41).
 - **Where:** The checker's `importsOnDemand` (`OverloadingChecker.scala:252-255`) drops the operator by its text. The disambiguator (`TopLevelEnv.java:726-733`, `:956-958`) drops a listed name by node equality, which an operator apparently fails. The claim says both paths are affected.
 - **Reproduce:** `compiler_tests/XXXImportExceptOperator.test`.
 - **Status:** A confirmed gap, so build a fix, probably in the disambiguator's comparison.
@@ -76,7 +76,7 @@ Read with `CLAUDE.md`, `fortress-repo/SKILL.md`, and `references/records.md`, `t
   - "leaves the listed `-` out by its text" (unclear wording): if the checker leaves it out, why does the code generator's set hold both? I read it as "the checker drops it, but the disambiguator does not". The row does not say which comparison fails for an operator.
   - `Pm1` (wording): the type is not defined.
 
-## Row 42
+## R-42
 
 - **Defect:** In an import's `except` clause, `opr SUM` is a syntax error and `opr ∑` parses, but only `opr BIG +` actually excludes the big operator. The grammar's import names take `opr (BIG)? (Encloser / Op)`, with no `SUM` alternative, though declarations accept `SUM` as `BIG +`.
 - **Where:** The parser, shared by both paths: `Identifier.rats:95-104` at c124c6b65, against `Parameter.rats:129`.
@@ -87,7 +87,7 @@ Read with `CLAUDE.md`, `fortress-repo/SKILL.md`, and `references/records.md`, `t
   - "Found by: ours, astra, blinded, review" (history terms): harmless.
   - The specification is cited from `Specification-1.0-frozen/` by line, section "Components". The skill explains this (a macro section).
 
-## Row 13
+## R-13
 
 - **Defect:** Import aliasing does not work. The specification's form `import A.{x as y}` fails to parse ("Missing comma."). The grammar's own form `x => y` parses, but the alias is not bound: after `import SkVarApi.{counter => ctr}`, a read or an assignment of `ctr` fails on both paths with "Variable ctr is not defined.", at 1 and at 4 threads.
 - **Where:** The parser, `Compilation.rats:308-336` (`AliasedSimpleName`) at c124c6b65, which takes `=>` instead of `as`. The binding fails on both paths.

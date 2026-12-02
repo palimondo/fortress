@@ -238,12 +238,12 @@ prose list of what was built; a reader checking line for line has to find them.
 Sixteen rows, each cited to a file that exists. I read every reproducer and ran
 two. The spec citations I checked are right:
 `concrete-syntax.tex:916-919` really is
-`AssignLeft ::= SubscriptExpr | FieldSelection | QualifiedName` (row 143),
+`AssignLeft ::= SubscriptExpr | FieldSelection | QualifiedName` (R-143),
 `:721-731` really is `opr ValParam (Op | ExponentOp | ^) StaticParams?` beside
-the prefix production (row 149), `:162-164` really is `Exports ::= Export+`
-(row 151), `conditionalops.tex:13-27` really specifies the `:` forms
-(row 145), `for.tex:28-32` really is the parallel-by-default sentence
-(row 155).
+the prefix production (R-149), `:162-164` really is `Exports ::= Export+`
+(R-151), `conditionalops.tex:13-27` really specifies the `:` forms
+(R-145), `for.tex:28-32` really is the parallel-by-default sentence
+(R-155).
 
 Ran: **140** — `strToFloat "1.5" = 1.5`, `strToFloat "-1.5" = -28.5`, and
 `0.07696138795865093` dies with `Overflow of ZZ32 100000000000000000` at
@@ -257,25 +257,25 @@ and the working function-body form), 143, 144, 145, 146, 148, 149, 151, 153,
 
 Four qualifications, none of which changes a status:
 
-- **Row 147** has two halves. The first, a parameter named `t` inside an object
+- **R-147** has two halves. The first, a parameter named `t` inside an object
   extending `Matrix`, is `g147_param_t.fss`. The second — "likewise a local
   named `big` in a top-level function collides with the functional method `big`
   of `ZZ`" — is cited to "`p03_zz64.fss` (its first version, `big`)". The
   shipped `p03_zz64.fss` has no `big`; the first version is not in the tree, so
   that half of the row has no reproducer a reader can run.
-- **Row 150** lists ten things a six-line `Matrix` view supports: "the library
+- **R-150** lists ten things a six-line `Matrix` view supports: "the library
   product in both spellings, `.t()`, `+`, `-`, scalar scaling, `map`, `ivmap`,
   `assign`, and writes". `p01_views.fss` exercises eight of them; `-` and
   `.assign` are not in it (`assign` through a `Block` is in
   `p06_idioms.fss` (d,g), which the row does not cite for this purpose). The
   claim is true of the program, which uses both, but the cited probe does not
   show them.
-- **Row 152** ("top-level values are initialised at component load in
-  declaration order") and **row 155** (the four-thread agreement) cite the
+- **R-152** ("top-level values are initialised at component load in
+  declaration order") and **R-155** (the four-thread agreement) cite the
   program and the two check outputs rather than a standalone reproducer. The
   brief asks for "a runnable reproducer for each". Both are re-runnable — I
   reproduced 155 independently at both thread counts — but neither is minimal.
-- **Row 155's inference** is wider than its evidence. The observation is right:
+- **R-155's inference** is wider than its evidence. The observation is right:
   the two outputs differ only in header and timings, which I confirmed with
   two fresh runs. The conclusion — "so the library's parallel `SUM` and product
   associate the same way at both thread counts" — is true, and true for a
@@ -284,7 +284,7 @@ Four qualifications, none of which changes a status:
   `j`-split done sequentially, so its summation order is fixed by the shapes
   and not by the thread count, and the range reductions split the same way. A
   reader could take the row as evidence that Fortress reductions are
-  order-stable under parallelism in general, which ledger row 59 says they are
+  order-stable under parallelism in general, which ledger R-59 says they are
   not.
 
 Nothing is overstated in the sense of being false. No row duplicates 1–139 as
@@ -294,8 +294,8 @@ restating it, as the brief asks.
 
 **Missing across the board: outputs.** `run-c/probes/` holds 22 `.fss` files
 and zero `.out` files. Every quoted diagnostic in `gaps.md`, and all ten
-timings in row 154, must be re-earned by running. That is more than a
-bookkeeping point for row 154, whose figures are stated as "the second of two
+timings in R-154, must be re-earned by running. That is more than a
+bookkeeping point for R-154, whose figures are stated as "the second of two
 repetitions; the first is up to 2× slower" — a measurement whose selection rule
 is recorded but whose data is not.
 
@@ -354,7 +354,7 @@ and the ledger reads are all `sed -n` on `fortress-gap-ledger.md`).
   4.4e-16 — which is strong, and an earlier draft of `design.md` said
   precisely "within one or two units in the last place of Python's correctly
   rounded parse". The published sentence is weaker evidence stated as stronger.
-- **Row 154's timings are unrepeatable from the tree.** "roughly 24 µs per
+- **R-154's timings are unrepeatable from the tree.** "roughly 24 µs per
   multiply-add (`probes/p05_mmtime.fss`)" is quoted in `design.md`'s Cost
   section; the probe exists, its output does not.
 - **The batch-4 lemma is weighted by the program's own lengths**, not the
@@ -390,7 +390,7 @@ program whose data layout was fixed in advance by someone else.
 
 The faults are of one family: a measurement quoted where a stronger one was
 available or already known. The loader line proves less than `design.md` says
-it proves, and the draft that said the right thing was replaced. Row 154's
+it proves, and the draft that said the right thing was replaced. R-154's
 timings and every probe diagnostic have no saved output, so the gaps file
 asserts what the tree cannot show. And the check ends with no verdict line and
 exit 0 whatever it finds, which is the same shape of gap one level up: the

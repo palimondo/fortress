@@ -1,8 +1,8 @@
-# Cold read: c-run1-probe, rows 24, 53, 200, 216, 254, 315, 545, 772, 853
+# Cold read: c-run1-probe, R-24, R-53, R-200, R-216, R-254, R-315, R-545, R-772, R-853
 
 Read with `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and look-ups in `references/records.md`, `interpreter.md`, `compiler.md`, `library.md`, `specification.md`, `tests-writing.md`. The seven status words are listed in `records.md` but defined only in the ledger's row template, which a cold reader may not read; I read `NEGATIVE-VERIFIED` as "the gap is confirmed to exist today" and `CONTESTED` as "an open question for the curator" throughout.
 
-## Row 24
+## R-24
 
 - **Defect:** under walk, a parameter declared with the power type `T^n` (`f(a: RR64^3)`, `g(a: V^3)`) accepts no array the library builds: `vector[\RR64,3\]` and a `PrimitiveArray[\V,3\]` both fail dispatch. Walk turns `T^n` into its own matrix type, `FTypeMatrix`, which no library `Vector` or `Array1` is a subtype of.
 - **Where:** walk; the interpreter's type evaluation, `interpreter/evaluator/EvalType.java:594-601` and `interpreter/evaluator/types/FTypeMatrix.java:42-53`. The compiled path desugars only the two-extent form `T^(n BY m)` (`TypeNormalizer.java:144`).
@@ -14,7 +14,7 @@ Read with `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and look-ups in `
   - The cell gives no full path for `TypeNormalizer.java`. Unclear wording, minor.
   - Whether walk should map `T^n` to `Vector`, to `Array1` or to both: the spec section is cited, but the row does not say what it requires. Unclear wording.
 
-## Row 53
+## R-53
 
 - **Defect:** under walk, a user element type that extends `MultiplicativeRing[\R\]` but not `Number` can still build a `Vector` and a `Matrix`, and `dot`, `.t()`, `mul`, `rmul` and `lmul` work on them. But `+`, `-`, `scale` and `pmul` throw `CastError`, and `v DOT v` fails dispatch with an error that no `catch` takes.
 - **Where:** walk; `Library/FortressLibrary.fsi:1678`, `:1686`, `:1782` (the bound `T extends { Number, MultiplicativeRing[\T\] }`) and `Library/FortressLibrary.fss:2548` (`+` casts `ivmap`'s result), `:36` (`cast`), `:2555-2556` (`dot` as `SUM[\T\]`). Nothing says whether the compiled path shows it; from `compiler.md` the compiler's prelude has no array types, so it cannot run there before the switch-over.
@@ -24,9 +24,9 @@ Read with `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and look-ups in `
   - "unchecked at a factory": I read it as "walk does not check the `Number` bound when the factory is called", but it could also mean that the factory has no cast. Unclear wording.
   - Which way the fix goes: drop `Number` from the bounds so that a ring element works everywhere, or check the bound at the factory so that the build is refused at once. The row does not say which one the specification wants. Unclear wording.
   - How `Specification-1.0-frozen/basic/traits.tex:231-235`, "Trait Declarations", bears on the gap. Unclear wording.
-  - "full text: history, row 53": I read it as "the earlier, longer text is in `explorations/fortress-gap-ledger-history.md`" (`records.md`). Unclear wording, minor.
+  - "full text: history, R-53": I read it as "the earlier, longer text is in `explorations/fortress-gap-ledger-history.md`" (`records.md`). Unclear wording, minor.
 
-## Row 200
+## R-200
 
 - **Defect:** a string literal accepts only the escapes `\b \t \n \f \r \" \\` and the curly quotes. The specification's quoted-character escape (`"\'03B2'"`, `"\'beta'"`) and its restricted-word escape (`"x\ALPHA y"`) are refused with `Invalid string literal content: \`, and the backslash also breaks the quote pairing (`Unmatched delimiters`).
 - **Where:** the parser, which both paths share: `ProjectFortress/src/com/sun/fortress/parser/Literal.rats:175-176` (the refusal), `:182-195` (`EscapeSequence`).
@@ -37,7 +37,7 @@ Read with `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and look-ups in `
   - The specification cell names `basic/lexical-structure.tex` without its folder, so it can be `Specification/` or `Specification-1.0-frozen/`. Unclear wording.
   - The workaround's example (`v[3] ← ¯1` printing `9 2 6 ¯1 5 8 7 4 0 1`, in `AplCore.fss`, `aplFmt`) shows no escape; I read it as "the glyph `¯` written directly works", but its link to string escapes is not stated. Unclear wording.
 
-## Row 216
+## R-216
 
 - **Defect:** this row records mostly a capability. APL's glyphs `× ÷ - + * ⊖ ⊂ ⊃ ≡ ≢ ∘` each take a prefix and an infix operator declaration, so APL's monadic and dyadic forms are ordinary overloading. The exceptions: `,` takes no operator declaration, `⌈ ⌊` take none because the parser treats them as enclosers, and `|` takes only infix.
 - **Where:** the parser, which both paths share; the notes ran walk only. The APL work is in `explorations/apl/` (`rung-1/`, `base/AplSyntax.fsi`).
@@ -51,7 +51,7 @@ Read with `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and look-ups in `
   - The four `r0*.fss` files besides `r05a_comma.fss` are named without a folder. Unclear wording, minor.
   - Whether `design limit` means "keep as designed" or "no fix possible in the parser". Unclear wording.
 
-## Row 254
+## R-254
 
 - **Defect:** under walk, a `DOT` product of two arrays built at run time with mismatched sizes (two `matrix[\RR64,2,3\]`) fails dispatch with `Failed to find any matching overload`, a `ProgramError` that no `catch` clause takes, so the program exits. The shipped `opr DOT` is otherwise APL's inner product in all four rank pairs.
 - **Where:** walk; `Library/FortressLibrary.fsi:1686-1701` (vector forms), `:1786-1812` (matrix forms), `Vector.dot` at `:1653`.
@@ -63,7 +63,7 @@ Read with `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and look-ups in `
   - The specification is `silent`, so what is the fix: a catchable exception raised by `DOT`, or a dispatch failure that `catch` can take? With the spec silent, `tests-writing.md` points to a test of today's behaviour, not a fix. Unclear wording: build or leave?
   - "all four rank pairs": I take them as vector-vector, vector-matrix, matrix-vector and matrix-matrix. Unclear wording, minor.
 
-## Row 315
+## R-315
 
 - **Defect:** on the compiled path the code generator names a closure class after its source position alone, so two function-typed nodes at one position get the same class name and the jar write dies with `ZipException: duplicate entry`. Two cases: `5 :OP: 6` over three overloads of `opr OP`, and `sz(fn () => 2147483646 + 1)`. Both nodes are coercion thunks.
 - **Where:** compiled path, code generator: `compiler/NamingCzar.java:891-892` (`gensymArrowClassName`), `compiler/codegen/CodeGen.java:3531` (`forFnExpr`), the collision in `ByteCodeWriter.writeJarredFile`.
@@ -76,7 +76,7 @@ Read with `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and look-ups in `
   - The second case's probe `SkLitThunk.fss` is gone, so how the numeral-only thunk arises (from the `+` overflowing `ZZ32`?) is not said. Unclear wording.
   - The specification cell names `basic/conversions-coercions.tex` without its folder. Unclear wording, minor.
 
-## Row 545
+## R-545
 
 - **Defect:** an overload family that mixes a top-level function `tag(s: S)` with functional methods `tag(self)` in traits `T` and `V`, where `S comprises { U, V }`, `T comprises { V, W }` and `V extends { S, T }`, is refused by both paths, and the specification does not settle which overloading rule governs such a family, so whether it should be refused is open.
 - **Where:** both paths. Compiled checker: `scala_src/typechecker/OverloadingChecker.scala:644-648`, `:683`. Walk's load check (message 'first parameters s:[S] and self:[T] are unrelated'). Specification: `Specification/advanced/overloading.tex`, "The Meet Rule for Functional Methods".
@@ -89,7 +89,7 @@ Read with `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and look-ups in `
   - `(T & {V, W})` in the checker's message: an intersection with a set of types? Unclear notation.
   - "The checker requires the pair and its resolving declarations at one self position": I cannot tell whether this is the checker's defect or its correct reading. Unclear wording.
 
-## Row 772
+## R-772
 
 - **Defect:** on the compiled path a generic function or a trait's generic method called on a `ZZ32` and an `RR64` infers `T = Any` and leaves the `ZZ32` unconverted: `wrap[\T\](a: T, b: T): Box[\T\]` on `3` and `2.5` gives `Box[\Any\]`, where walk gives `Box[\RR64\]`. The compiler's prelude's `RR64` declares no `coerce(x: ZZ32)`, so no type narrower than the bound fits both.
 - **Where:** compiled path, the compiler's prelude: `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:433-435`.
@@ -101,7 +101,7 @@ Read with `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and look-ups in `
   - "walk's trait line: `TraitGenericMethodInference`": a test name, a report, or a line of output? Unclear wording.
   - Class `library gap vs spec (prelude)`: whether the one library has the `coerce`, so that the gap closes by itself at the switch-over, is implied but not said. Unclear wording.
 
-## Row 853
+## R-853
 
 - **Defect:** the compiled checker can decide that one overload is more specific than another by instantiating a static parameter with `Bottom`. So `f(g: Blue -> ZZ32)` beside `f[\T extends Red\](g: T -> ZZ32)`, with `Red` and `Blue` objects, compiles and runs, though the POPL 2019 paper's rules leave the pair unordered and walk refuses it as failing the Meet Rule.
 - **Where:** compiled path, the checker: `scala_src/types/TypeSchemaAnalyzer.scala:177` (`subEDsolution`) calls `inferStaticParamsHelper` (`scala_src/useful/STypesUtil.scala:1068`) without `toBounds`, so an open variable becomes `Bottom`. Walk refuses the pair at load (`interpreter.md`, Meet Rule).
@@ -110,17 +110,17 @@ Read with `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and look-ups in `
 - **Could not resolve:**
   - "[E-Sub] and [U-Sub]": rule names of `Papers/Variance/rules.tex`; a concept that I lack, not in the skill.
   - "unnested": I read it as "neither is more specific than the other", the paper's word. Unclear wording, minor.
-  - "siblings: 542": a related row, but how it relates is not said. Unclear wording.
+  - "siblings: R-542": a related row, but how it relates is not said. Unclear wording.
   - "Pairs of the one library: unmeasured": I read it as "nobody has checked whether the interpreter's library holds such pairs, which a fix would then refuse". Unclear wording.
 
 ## Summary
 
-- Row 24: blocked on whether the fix is in walk or the library, and on what the compiled path does with `T^n`.
-- Row 53: blocked on which way the fix goes (drop `Number` from the bound, or check it at the factory).
-- Row 200: clear to fix; "restricted-word escape" undefined, spec folder missing.
-- Row 216: blocked on whether `design limit` means leave, and on the `|` prefix contradiction.
-- Row 254: blocked on what to build when the specification is silent; "the shared `nat` catches" unclear.
-- Row 315: clear to fix; `:OP:` and "coercion thunk" undefined.
-- Row 545: clear to wait; the question is not stated, "Subtype or Incompatibility Rule" and "self position" undefined.
-- Row 772: blocked on the status word against "waits for the one library", and on P-74.
-- Row 853: clear to fix; [E-Sub]/[U-Sub] and "siblings: 542" unexplained.
+- R-24: blocked on whether the fix is in walk or the library, and on what the compiled path does with `T^n`.
+- R-53: blocked on which way the fix goes (drop `Number` from the bound, or check it at the factory).
+- R-200: clear to fix; "restricted-word escape" undefined, spec folder missing.
+- R-216: blocked on whether `design limit` means leave, and on the `|` prefix contradiction.
+- R-254: blocked on what to build when the specification is silent; "the shared `nat` catches" unclear.
+- R-315: clear to fix; `:OP:` and "coercion thunk" undefined.
+- R-545: clear to wait; the question is not stated, "Subtype or Incompatibility Rule" and "self position" undefined.
+- R-772: blocked on the status word against "waits for the one library", and on P-74.
+- R-853: clear to fix; [E-Sub]/[U-Sub] and "siblings: R-542" unexplained.

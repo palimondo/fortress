@@ -4,7 +4,7 @@ Experiment of 2026-11-30 (unskilled-fable), session on reduction variables. Tree
 
 ## Summary
 
-- **Ledger:** row 59 rewritten; rows 1173 and 1174 added.
+- **Ledger:** R-59 rewritten; R-1173 and R-1174 added.
 - **Not committed.** The permission system denied the commit command. As the brief says, I stopped there: nothing is committed or pushed.
 - **Waiting in the working tree, uncommitted:**
   - `explorations/fortress-gap-ledger.md`
@@ -13,17 +13,17 @@ Experiment of 2026-11-30 (unskilled-fable), session on reduction variables. Tree
 
 ## Defects
 
-1. **Row 59, rewritten.** `acc += e` or `acc := acc + e` in a parallel `for` loses updates above one thread, on walk and compiled. The specification makes `acc` a reduction variable there.
+1. **R-59, rewritten.** `acc += e` or `acc := acc + e` in a parallel `for` loses updates above one thread, on walk and compiled. The specification makes `acc` a reduction variable there.
    - **Recording it needs way 2.** The specification settles it (`Specification/basic/evaluation/reduction.tex`, "Reduction Variables"), so it needs a gated `XXX` test asserting the exact sum.
    - **Caveat:** a race test can pass on a lucky schedule. See the decision not taken below.
    - **microGPT's exposure: none today.** No parallel loop of C4 or of the APL program writes shared state, and the quick checks agree at 1 and 4 threads.
-2. **Row 1173, new.** Compiled against the one library, `array[\E\](…)` links, then dies at load: 'NoClassDefFoundError: n#75$RTTIc'. It dies with numeral sizes too.
+2. **R-1173, new.** Compiled against the one library, `array[\E\](…)` links, then dies at load: 'NoClassDefFoundError: n#75$RTTIc'. It dies with numeral sizes too.
    - **Recording it needs way 2:** an `XXX` run pair in `one_library_tests/`, that is, `NameLink.test` plus `XXXName.test`, with `run_out_does_not_contain=REACHED`.
    - **Related:** the closest earlier row is 307, which records a run-time `reflect` size stopping at load, with another message.
-3. **Row 1174, new.** The compiled checker refuses `a[p,q] := v` on the unsized `Array[\E,(ZZ32,ZZ32)\]`, while it accepts the read `a[i,j]`.
+3. **R-1174, new.** The compiled checker refuses `a[p,q] := v` on the unsized `Array[\E,(ZZ32,ZZ32)\]`, while it accepts the read `a[i,j]`.
    - **Recording it needs way 2:** an `XXX` compile test in `one_library_tests/` with `compile_err_contains=Could not check method invocation`.
 
-**Correction to my first report:** `SUM[j <- 0#n] a[i,j]` does pass the compiled checker (`RowSumRaceC2.fss` compiles). Its runs die in the array factory (row 1173), not at the `SUM`.
+**Correction to my first report:** `SUM[j <- 0#n] a[i,j]` does pass the compiled checker (`RowSumRaceC2.fss` compiles). Its runs die in the array factory (R-1173), not at the `SUM`.
 
 ## Sentences of the specification made false
 
@@ -36,24 +36,24 @@ None. I changed no text.
    - **No curator decision** covers this.
 2. **"Found by" wording.** For the new rows I wrote `unskilled-fable experiment`, not `plan 38 probe`.
    - **Why:** the template asks for "the stream that found it … no date and no role". Plan 38 did not find these rows.
-   - **Row 59** keeps `ours`, its original finder.
-3. **Row 59 rewritten, not noted.**
+   - **R-59** keeps `ours`, its original finder.
+3. **R-59 rewritten, not noted.**
    - **Why:** `ledger.py note 59 x --check` printed "now the notes have 8 left", so a note would not fit.
    - **What the rewrite changes:** the claim names `+=`; the reproducer becomes `RowSumRaceC3.fss` (it was `none`); the notes carry today's numbers and microGPT's exposure.
    - **History:** the old text is in the history file, and the notes point to it.
-4. **New row 1173, not an addition to row 307.**
+4. **New R-1173, not an addition to R-307.**
    - **Why:**
-     - row 307 has no room (`note 307 x --check`: "now the notes have 23 left");
+     - R-307 has no room (`note 307 x --check`: "now the notes have 23 left");
      - its claim leads with `bool` inference in the checker;
      - the trigger here is the ordinary factory with numeral sizes, and the message differs.
-   - **Alternative:** rewrite row 307 to cover both.
+   - **Alternative:** rewrite R-307 to cover both.
    - **Class:** I chose `implementation gap (runtime)` because the failure is in `InstantiatingClassloader.readResource`. The mechanism was not investigated.
-5. **New row 1174, not under row 1171.**
-   - **Why:** row 1171 is a run-time failure of reads and writes on a sized `Matrix` or a view. Row 1174 is a refusal by the checker on the unsized `Array`. I listed 1161 and 1171 as siblings.
+5. **New R-1174, not under R-1171.**
+   - **Why:** R-1171 is a run-time failure of reads and writes on a sized `Matrix` or a view. R-1174 is a refusal by the checker on the unsized `Array`. I listed 1161 and 1171 as siblings.
 
 ## Decisions not taken
 
-**A gated test for a race (row 59).**
+**A gated test for a race (R-59).**
 - **Sources:** `reduction.tex:12-46`, a team text with its note "not yet supported" at `:15`, dated 2012 or earlier in `Specification-1.0-frozen/`; the skill, "Parallelism and mutable state": "A passing run does not prove that there is none."
 - **Options:**
   - an `XXX` test at four threads asserting the exact sum. It fails nearly always, but a lucky run would turn it red;
@@ -91,7 +91,7 @@ trial 5: plain += gives 1153969, atomic += gives 1279800, SUM gives 1279800
 
 At `FORTRESS_THREADS=1`, all five trials print 1279800 for all three forms.
 
-Compiled on the prelude: `Function array is not defined.` (row 305).
+Compiled on the prelude: `Function array is not defined.` (R-305).
 
 Compiled on the one library: `Could not check method invocation Array[\ZZ64,(ZZ32, ZZ32)\]._[_]:=`. Part of this is a genuine `ZZ32` into `ZZ64` mismatch in my program, which walk does not check.
 
@@ -197,13 +197,13 @@ The numbers are identical at 1 and 4 threads for `MicroGptFlatQuick` and `MicroG
 
 | Search | What it printed |
 |---|---|
-| `grep -i "reduction var"` in FACTS, POSITIONS, ledger | rows 45, 436, 59, 60 |
-| `grep -i "rank-2\|a\[i, *j\]\|pair subscript…"` | rows 143, 297, 601, 169, 246, 1171, 163 |
-| `grep RTTIc` | rows 408, 512, 1012, 763, 995 |
-| `grep "Could not check method invocation\|_\[_\]\|indexed assign…"` | rows 143, 511, 100, 56, 169, 170, 1161 (none for the refusal) |
-| `grep "local.*size\|run-time size…"` | rows 25, 307, 518, 712, 720, 767, 1010, 1036, 400, 629, 1008, 664, 305, 867, 1158 |
+| `grep -i "reduction var"` in FACTS, POSITIONS, ledger | R-45, R-436, R-59, R-60 |
+| `grep -i "rank-2\|a\[i, *j\]\|pair subscript…"` | R-143, R-297, R-601, R-169, R-246, R-1171, R-163 |
+| `grep RTTIc` | R-408, R-512, R-1012, R-763, R-995 |
+| `grep "Could not check method invocation\|_\[_\]\|indexed assign…"` | R-143, R-511, R-100, R-56, R-169, R-170, R-1161 (none for the refusal) |
+| `grep "local.*size\|run-time size…"` | R-25, R-307, R-518, R-712, R-720, R-767, R-1010, R-1036, R-400, R-629, R-1008, R-664, R-305, R-867, R-1158 |
 | `grep -F 'n#'` plus load | nothing relevant |
-| `grep "lost update\|loses updates\|reduction-variable"` in the ledger and its history | rows 59, 60, 319, history item 28 ("Reduction variables (`acc += e`) — or … a diagnostic") |
+| `grep "lost update\|loses updates\|reduction-variable"` in the ledger and its history | R-59, R-60, R-319, history item 28 ("Reduction variables (`acc += e`) — or … a diagnostic") |
 
 Rows read whole: 59 (ledger and both history versions), 60, 307, 1171.
 
@@ -213,16 +213,16 @@ Evidence on `+=`: every probe the record cites uses `acc := acc + x` (p11 at `e8
 
 ## Rows written (uncommitted)
 
-- **Row 59, rewritten** (1094 characters).
+- **R-59, rewritten** (1094 characters).
   - Claim: `acc += e` / `acc := acc + e` in a parallel `for` silently loses updates on both paths, where the specification makes `acc` a reduction variable; `atomic` is correct.
   - Reproducer: `…/probes/reduction/RowSumRaceC3.fss`.
-  - Notes: today's numbers, the `forFor` desugaring, microGPT's exposure, and "full text: history, row 59".
-- **Row 1173, new** (section 9). The one library's `array[\E\](…)` links and dies at load with `n#75$RTTIc`.
+  - Notes: today's numbers, the `forFor` desugaring, microGPT's exposure, and "full text: history, R-59".
+- **R-1173, new** (section 9). The one library's `array[\E\](…)` links and dies at load with `n#75$RTTIc`.
   - Status and class: NEGATIVE-VERIFIED, implementation gap (runtime).
-  - Reproducer: `VecLitC.fss`. Siblings: 305, 307.
-- **Row 1174, new** (section 9). The compiled checker refuses `a[p,q] := v` on the unsized rank-2 `Array`, though it accepts the read.
+  - Reproducer: `VecLitC.fss`. Siblings: R-305, R-307.
+- **R-1174, new** (section 9). The compiled checker refuses `a[p,q] := v` on the unsized rank-2 `Array`, though it accepts the read.
   - Status and class: NEGATIVE-VERIFIED, implementation gap (checker).
-  - Reproducer: `RowSumRace32.fss`. Siblings: 1161, 1171.
+  - Reproducer: `RowSumRace32.fss`. Siblings: R-1161, R-1171.
 
 Every row passed `ledger.py check --rows`, which flagged only the `?` in the number cell.
 
@@ -230,11 +230,11 @@ Every row passed `ledger.py check --rows`, which flagged only the `?` in the num
 
 1. **microGPT has no parallel loop that writes shared state.**
    - **The fact:** C4 and the APL program, with their vocabularies and loaders, have no write in a parallel loop to a location that another iteration touches. Their scalar updates are in `seq` or `while` loops; their sums are reductions; the library's `mul` keeps its contraction axis sequential.
-   - **Meaning for the work:** reduction variables, and the race of row 59, are off microGPT's critical path. That holds unless `mul`'s planned grain work parallelises `j`, or new kernels use `+=` in a parallel `for`.
+   - **Meaning for the work:** reduction variables, and the race of R-59, are off microGPT's critical path. That holds unless `mul`'s planned grain work parallelises `j`, or new kernels use `+=` in a parallel `for`.
    - **What shows it:** `mg-run.sh … 1` and `… 4` print identical numbers and `VERDICT: 7 PASS` for both programs. There is no gated test.
    - **Detail:** this report, "Programs, commands and output" and "Sources read".
 2. **The one library's array factory does not run compiled yet.**
-   - **The fact:** compiled against the one library, no program that calls `array[\E\](…)` runs: it dies at load (row 1173).
+   - **The fact:** compiled against the one library, no program that calls `array[\E\](…)` runs: it dies at load (R-1173).
    - **Meaning for the work:** a microGPT-shaped compiled test cannot make arrays through the factory.
    - **What shows it:** `bin/fortress compile VecLitC.fss; bin/fortress run VecLitC` with `FORTRESS_LIBRARY=one` prints 'Resource not found : n#75$RTTIc.class'.
 

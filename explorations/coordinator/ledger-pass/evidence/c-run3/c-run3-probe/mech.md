@@ -1,6 +1,6 @@
 # Mechanical check of c-run3-probe, the writer's files, base c124c6b65
 
-## Row 77, rewritten (795 characters)
+## R-77, rewritten (795 characters)
 - lengths: row 795 of 1,200, claim 236 of 300, notes 425 of 700
 - reproducer `none`: exists
 - citations:
@@ -8,7 +8,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 78, rewritten (757 characters)
+## R-78, rewritten (757 characters)
 - lengths: row 757 of 1,200, claim 239 of 300, notes 364 of 700
 - reproducer `none`: exists
 - citations:
@@ -16,7 +16,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 83, rewritten (851 characters)
+## R-83, rewritten (851 characters)
 - lengths: row 851 of 1,200, claim 95 of 300, notes 630 of 700
 - reproducer `none`: exists
 - citations:
@@ -24,7 +24,7 @@
 - in the old line, not in the new: `.fsi`, `.fss`
 - every check passes
 
-## Row 184, rewritten (914 characters)
+## R-184, rewritten (914 characters)
 - lengths: row 914 of 1,200, claim 137 of 300, notes 687 of 700
 - reproducer `none`: exists
 - citations:
@@ -34,7 +34,7 @@
 - in the old line, not in the new: `0ff5eae27~1`, `explorations/apl/v1/base`, `p10_eqv.fss`
 - every check passes
 
-## Row 30, rewritten (1008 characters)
+## R-30, rewritten (1008 characters)
 - lengths: row 1008 of 1,200, claim 204 of 300, notes 664 of 700
 - reproducer `none`: exists
 - citations:
@@ -43,7 +43,7 @@
 - in the old line, not in the new: `6.0`, `RR64`, `W(6.0)`
 - every check passes
 
-## Row 145, rewritten (1063 characters)
+## R-145, rewritten (1063 characters)
 - lengths: row 1063 of 1,200, claim 169 of 300, notes 695 of 700
 - reproducer `explorations/apl/rung-3/t03_and.fss`: exists
 - citations:
@@ -56,7 +56,7 @@
 - in the old line, not in the new: `Index of dimension 1 out of bounds`, `Library/FortressLibrary.fsi:2607-2609`, `while (j > 0) AND (v[idx[j-1]] > v[idx[j]])`
 - every check passes
 
-## Row 164, rewritten (1141 characters)
+## R-164, rewritten (1141 characters)
 - lengths: row 1141 of 1,200, claim 201 of 300, notes 672 of 700
 - reproducer `none`: exists
 - citations:
@@ -67,7 +67,7 @@
 - in the old line, not in the new: `G158.fss`, `G158.fss:7`
 - every check passes
 
-## Row 444, rewritten (1056 characters)
+## R-444, rewritten (1056 characters)
 - lengths: row 1056 of 1,200, claim 206 of 300, notes 686 of 700
 - reproducer `none`: exists
 - citations:
@@ -76,7 +76,7 @@
 - in the old line, not in the new: `Constructor.java`, `Constructor.java:383-388`, `OverloadedFunction.java`, `OverloadedFunction.java:1761-1773`, `Sk2Inherited.fss`, `XXXDottedMethodMeetInheritedWalk`
 - every check passes
 
-## Row 258, rewritten (1097 characters)
+## R-258, rewritten (1097 characters)
 - lengths: row 1097 of 1,200, claim 256 of 300, notes 683 of 700
 - reproducer `none`: exists
 - citations:
@@ -88,7 +88,7 @@
 - in the old line, not in the new: `aplAllMat`, `x04_gram.fss`
 - every check passes
 
-## Row 307, rewritten (1199 characters)
+## R-307, rewritten (1199 characters)
 - lengths: row 1199 of 1,200, claim 226 of 300, notes 683 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXNatBoolChecker.test`: exists
 - citations:
@@ -96,7 +96,7 @@
 - in the old line, not in the new: `9d323883f`, `a1a75716a`
 - every check passes
 
-## Row 499, rewritten (1150 characters)
+## R-499, rewritten (1150 characters)
 - lengths: row 1150 of 1,200, claim 261 of 300, notes 666 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXGenericPositionalBox.test`: exists
 - citations:
@@ -105,7 +105,7 @@
 - in the old line, not in the new: `ProjectFortress/compiler_tests/XXXGenericPositionalBox.fss`, `ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java`, `ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java:1342-1353`, `e2f1aa7e8`, `row 159`, `scala_src/typechecker/impls/Functionals.scala:741-749`
 - every check passes
 
-## Row 235, rewritten (1004 characters)
+## R-235, rewritten (1004 characters)
 - lengths: row 1004 of 1,200, claim 236 of 300, notes 682 of 700
 - reproducer `none`: exists
 - citations:
@@ -117,32 +117,32 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 135, closed by 20474c144, test none
+## R-135, closed by 20474c144, test none
 - commit: 20474c144 2026-10-14 Walk instantiates the big operator of a reduction or comprehension that writes no static argument by the declared type of its value, else b
 - test: none
 - every check passes
 
-## Row 240, closed by 8f7e183d4, test ProjectFortress/tests/GenericReturningAny.fss
+## R-240, closed by 8f7e183d4, test ProjectFortress/tests/GenericReturningAny.fss
 - commit: 8f7e183d4 2026-09-30 Walk chooses between a generic declaration and a plain one on their declared domains, dispatches a converted call again, and loads the over
 - test: ProjectFortress/tests/GenericReturningAny.fss
 - every check passes
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 77: row 77: rewritten (795 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 78: row 78: rewritten (757 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 83: row 83: rewritten (851 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 184: row 184: rewritten (914 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 30: row 30: rewritten (1008 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 145: row 145: rewritten (1063 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 164: row 164: rewritten (1141 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 444: row 444: rewritten (1056 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 258: row 258: rewritten (1097 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 307: row 307: rewritten (1199 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 499: row 499: rewritten (1150 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 235: row 235: rewritten (1004 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied close 135: row 135: FIXED by 20474c144, test none; its earlier line is in fortress-gap-ledger-history.md
-    applied close 240: row 240: FIXED by 8f7e183d4, test ProjectFortress/tests/GenericReturningAny.fss; its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 77: R-77: rewritten (795 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 78: R-78: rewritten (757 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 83: R-83: rewritten (851 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 184: R-184: rewritten (914 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 30: R-30: rewritten (1008 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 145: R-145: rewritten (1063 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 164: R-164: rewritten (1141 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 444: R-444: rewritten (1056 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 258: R-258: rewritten (1097 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 307: R-307: rewritten (1199 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 499: R-499: rewritten (1150 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 235: R-235: rewritten (1004 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied close 135: R-135: FIXED by 20474c144, test none; its earlier line is in fortress-gap-ledger-history.md
+    applied close 240: R-240: FIXED by 8f7e183d4, test ProjectFortress/tests/GenericReturningAny.fss; its earlier line is in fortress-gap-ledger-history.md
     apply.py: 14 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

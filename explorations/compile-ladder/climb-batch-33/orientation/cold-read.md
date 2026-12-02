@@ -36,40 +36,40 @@ Each rule is stated as I understood it from the orientation alone, with its limi
   - `excludes { HasRank }`, if the trait extends `Number`;
   - declaring the operator in an object instead.
 
-  Otherwise walk refuses the program at load with "fails the Meet Rule". The checker accepts the pair against the library (row 918), so a clean compile does not show that the program loads under walk.
+  Otherwise walk refuses the program at load with "fails the Meet Rule". The checker accepts the pair against the library (R-918), so a clean compile does not show that the program loads under walk.
 
 ### Traits and objects (lines 26-64)
 
-- **Generic traits.** I would never extend two instantiations of one generic trait. The checker refuses it; walk runs it (row 416). In code for walk, I would not overload on `Tg[\3\]` beside `Tg[\4\]`. I would not copy specification examples marked "Not allowed".
-- **`comprises`.** It is about values. Several declarations together can cover a meet. Walk checks only the main component's clauses (row 551).
-- **`override`.** I would write `override` only to widen, where the inherited parameter types are strictly narrower. To replace a declaration at the same types, I would redeclare it without `override`. Walk refuses a Java-style `override` at load. The checker accepts it (row 653). The code generator refuses every `override` (row 650). So in a program that must compile, I would write no `override` at all.
-- **Inherited abstract methods.** An object must cover them, with `comprises` read. Walk checks this only for objects without static parameters (row 665). Where the abstract or a covering method is generic, I would give one body at the full parameter types (row 725).
-- **Self-typed traits.** I would return `self` at `X` without a cast. I would avoid a `typecase` with `self` in one arm and another value in another; I would bind `self` to a typed local first (row 1070). If a generic object that lists the trait first fails at class load, I would suspect row 1052. I would not "fix" walk's refusals in the two row-999 cases by changing valid library code.
+- **Generic traits.** I would never extend two instantiations of one generic trait. The checker refuses it; walk runs it (R-416). In code for walk, I would not overload on `Tg[\3\]` beside `Tg[\4\]`. I would not copy specification examples marked "Not allowed".
+- **`comprises`.** It is about values. Several declarations together can cover a meet. Walk checks only the main component's clauses (R-551).
+- **`override`.** I would write `override` only to widen, where the inherited parameter types are strictly narrower. To replace a declaration at the same types, I would redeclare it without `override`. Walk refuses a Java-style `override` at load. The checker accepts it (R-653). The code generator refuses every `override` (R-650). So in a program that must compile, I would write no `override` at all.
+- **Inherited abstract methods.** An object must cover them, with `comprises` read. Walk checks this only for objects without static parameters (R-665). Where the abstract or a covering method is generic, I would give one body at the full parameter types (R-725).
+- **Self-typed traits.** I would return `self` at `X` without a cast. I would avoid a `typecase` with `self` in one arm and another value in another; I would bind `self` to a typed local first (R-1070). If a generic object that lists the trait first fails at class load, I would suspect R-1052. I would not "fix" walk's refusals in the two R-999 cases by changing valid library code.
 - **`Index`.**
   - I would write `I extends Index` in the library and in code that runs under walk. Until the switch-over, I would leave it out of compiled programs, because the prelude has no `Index`.
   - I would index with `ZZ32` only; `ZZ64` is no `Index`.
   - `m[i, j]` passes one tuple index. `()` is no `Index`.
   - I would not overload over `Index` beside a tuple of `Index` types without a cover.
-  - The checker refuses a tuple expression at an `Index` parameter, but takes one at a parameter `I extends Index` (row 805).
+  - The checker refuses a tuple expression at an `Index` parameter, but takes one at a parameter `I extends Index` (R-805).
 - **Order.** I would compare tuples only where every element type is ordered; an `Unordered` comparison gives `false`. Under the checker, lists need `StandardTotalOrder`, so a `List[\RR64\]` has no `<` there (P-154).
 - **Equality.**
   - Where a type declares no `=`, `=` is `SEQV`.
   - I would give every value object that compares by content its own `=`. Without one, equal strings from two computations make `V(s) = V(t)` false.
-  - Tuples of four or more elements compare by `SEQV` (row 923).
+  - Tuples of four or more elements compare by `SEQV` (R-923).
   - I would never write `≡`, `EQV` or `EQUIV`; I would write `a <-> b`.
   - Equal literals are one object, and `||` of two literals folds into one.
-  - The compiler's library differs (row 908).
+  - The compiler's library differs (R-908).
 
 ### Static parameters, `where` clauses and sizes (lines 66-85)
 
-- A type parameter that a call does not fix takes its bound, not `Nothing`. Under walk, a parameter bounded by itself stays `OPEN`. In the three `Bottom` cases (rows 591, 612, 587), and for a generic call written as an argument (row 705), I would write the static arguments, as `mk[\ZZ64\]()`.
-- I would use only the three `where` forms (P-151). The checker reads any other `where` on an `extends` entry as unconditional, without a message. I would not count on a condition being checked at run time (rows 774, 777; the code generator emits no code for the clause). In compiled code, I would avoid functions whose own clause introduces a variable, as `where [\nat n\]` does (row 867).
+- A type parameter that a call does not fix takes its bound, not `Nothing`. Under walk, a parameter bounded by itself stays `OPEN`. In the three `Bottom` cases (R-591, R-612, R-587), and for a generic call written as an argument (R-705), I would write the static arguments, as `mk[\ZZ64\]()`.
+- I would use only the three `where` forms (P-151). The checker reads any other `where` on an `extends` entry as unconditional, without a message. I would not count on a condition being checked at run time (R-774, R-777; the code generator emits no code for the clause). In compiled code, I would avoid functions whose own clause introduces a variable, as `where [\nat n\]` does (R-867).
 - I would write each size in one canonical form, because sizes are equal only by written form after numeral arithmetic. I would treat a numeral arm in a `typecase` over sizes as reachable. Size exponents stay at 4096 or below, and none is negative.
-- I would use `reflect` and `NatParam` only under walk. In compiled code, I would not pass a value of a trait that lists a type at a `where`-clause size where the listed type is expected (row 307).
+- I would use `reflect` and `NatParam` only under walk. In compiled code, I would not pass a value of a trait that lists a type at a `where`-clause size where the listed type is expected (R-307).
 
 ### Numbers (lines 87-116)
 
-- **Number types.** I would never extend a number type. A program's own number type goes below `Number`. Walk refuses an object below one of the seven at load. The checker accepts it, and it dies at class load (row 866).
+- **Number types.** I would never extend a number type. A program's own number type goes below `Number`. Walk refuses an object below one of the seven at load. The checker accepts it, and it dies at class load (R-866).
 - **Old type names.** I would replace `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` with `ZZ32`, `ZZ64`, `RR64`, `ZZ` and `NN64`. A catch-all `typecase` arm is `x: Any =>`, never `x =>`.
 - **Numerals.**
   - A numeral converts at a typed binding, an assignment, a field, a parameter and a declared return type. Out of range, it is refused there.
@@ -79,8 +79,8 @@ Each rule is stated as I understood it from the orientation alone, with its limi
 - **A program's own number type.** It takes numerals by a generic coercion, with a `where` bound on the numerals it accepts. It needs a prefix `-` to take `-3`. The coercion runs once per site, and each run of the site reuses the value.
 - **`array1` and `array2`.** At a program's own number type they give a plain array, not a `Vector` or a `Matrix`.
 - **Tests and the fold.** An expression of numerals alone folds exactly before the checker. So a test of run-time arithmetic or concatenation needs a typed variable operand, as `m: ZZ32 = 2147483647`, then `m + 1`. After the fold, a program's own type takes a constant only through a coercion from the constant's default type (`coerce(q: QQ)` for `10/20`). A negated numeral is the exception: it goes through the type's prefix `-`.
-- **Conversion at calls.** Walk converts a value other than a numeral by its run-time type. It does not convert at a declared return type (row 387). A generic call promotes to the narrowest common coercion target. Under walk, tuple and varargs elements are not promoted (rows 395, 511). A numeral can choose a strictly more specific overload through its coercion (P-46), with the departures at rows 1016 and 1017.
-- **Integer conversion.** I would convert with the checked getters (`asZZ32` and the others), or with the low-bits functions where wrapping is wanted. For a `ZZ` value, I would write `z.asZZ32`, not `narrow(z)`. On the compiled path, only the subset in row 349 exists.
+- **Conversion at calls.** Walk converts a value other than a numeral by its run-time type. It does not convert at a declared return type (R-387). A generic call promotes to the narrowest common coercion target. Under walk, tuple and varargs elements are not promoted (R-395, R-511). A numeral can choose a strictly more specific overload through its coercion (P-46), with the departures at R-1016 and R-1017.
+- **Integer conversion.** I would convert with the checked getters (`asZZ32` and the others), or with the low-bits functions where wrapping is wanted. For a `ZZ` value, I would write `z.asZZ32`, not `narrow(z)`. On the compiled path, only the subset in R-349 exists.
 - **`Number`.** I would never call `asFloat`, or any other method or operator, through `T extends Number`. I would declare the function once for each number type. Across types, `=` works only where a coercion links the two types. Otherwise it is a silent `false`, as for a `ZZ64` against an `RR64`. I would compare such values with `asFloat(x) = y`.
 - **Division and powers.**
   - An integer `^` answers its base's type. At a negative exponent it raises, so I would write `2.0^(-1)` or use a `QQ` base.
@@ -90,9 +90,9 @@ Each rule is stated as I understood it from the orientation alone, with its limi
 
 ### Reductions and comprehensions (lines 118-130)
 
-- Where a reduction's type is set by a method's return type, a field, a top-level variable or an assignment, I would write its static argument, as `SUM[\RR64\]...`, in any program for both paths (row 1008). For `BIG MIN_MAX`, I would write both arguments (row 1007).
+- Where a reduction's type is set by a method's return type, a field, a top-level variable or an assignment, I would write its static argument, as `SUM[\RR64\]...`, in any program for both paths (R-1008). For `BIG MIN_MAX`, I would write both arguments (R-1007).
 - As a call's argument, a reduction sums in its body's type on both paths.
-- Under walk, an empty `SUM` with no declared type is the integer 0 (row 716).
+- Under walk, an empty `SUM` with no declared type is the integer 0 (R-716).
 - In my own reduction without an identity, I would declare `simpleJoin` at `R`, never at `Any` or untyped. I would not copy the team's tests here.
 
 ### Implementation limits (lines 132-136)
@@ -102,21 +102,21 @@ Each rule is stated as I understood it from the orientation alone, with its limi
 
 ## 2. Passages that would mislead, read two ways, or use a term the core does not give
 
-1. **Line 57, against line 64. `SEQV` "follows the specification on both paths."** Line 64 then says that, until the switch-over, the compiler's library has no `=` over `Any` and no `=` on tuples. Its `===` compares strings by `=`, not by identity (row 908). Read literally, line 57 has a worker write a compiled test asserting that two computed equal strings are not `SEQV`, and the test is wrong today. "Both paths" seems to mean "both paths, each on the interpreter's library", but it does not say so. Confidence: high.
+1. **Line 57, against line 64. `SEQV` "follows the specification on both paths."** Line 64 then says that, until the switch-over, the compiler's library has no `=` over `Any` and no `=` on tuples. Its `===` compares strings by `=`, not by identity (R-908). Read literally, line 57 has a worker write a compiled test asserting that two computed equal strings are not `SEQV`, and the test is wrong today. "Both paths" seems to mean "both paths, each on the interpreter's library", but it does not say so. Confidence: high.
 
 2. **Line 24, against line 43. A program's trait with its own functional `+`.** Line 24 says such a trait overlaps the library's array-number `+`, and that walk refuses the program unless the trait excludes `Number` or `HasRank`. Line 43 says that, with `self` read as `T[\X\]` ∩ `X`, the library's array-number `+` is valid beside `AdditiveGroup`'s own. It adds that walk "loads such a pair in the library and in a program's own component". A worker with a self-typed program trait that declares `+` cannot tell which passage applies: does it need `excludes { Number }`, or not? Confidence: medium-high.
 
 3. **Line 7. The sentence classes overlap and leave gaps.**
-   - Rows 908, 349 and 441/523 sit inside "Until the switch-over" sentences. So each is both "unsettled, write an `XXX` or a plain test" and "a prelude limit, do not fix".
-   - Line 89 states prelude limits (rows 1003, 866) without "Until the switch-over". A worker may fix them in the prelude, which line 7 forbids only for the other class.
+   - R-908, R-349 and R-441/R-523 sit inside "Until the switch-over" sentences. So each is both "unsettled, write an `XXX` or a plain test" and "a prelude limit, do not fix".
+   - Line 89 states prelude limits (R-1003, R-866) without "Until the switch-over". A worker may fix them in the prelude, which line 7 forbids only for the other class.
    - Line 7 says not to fix such limits "in the compiler's prelude". The core says the prelude is three files of the compiler's library. So it is unclear whether a limit in the library's other files may be fixed.
 
    Confidence: medium.
 
 4. **Line 5. "Each bold rule states the rule of this tree."** Several bold sentences state a behaviour or a difference between the paths, not a rule:
    - line 17: "Walk's load check is not the verdict";
-   - line 74: "Only the checker gives...", where walk's side is row 705;
-   - line 122: "the two paths fix an unwritten static argument from different places", where the difference is row 1008;
+   - line 74: "Only the checker gives...", where walk's side is R-705;
+   - line 122: "the two paths fix an unwritten static argument from different places", where the difference is R-1008;
    - line 134: "Walk has no static types".
 
    For line 122 especially, a worker cannot tell which path holds the rule. An `XXX` test of the rules' answer would need that answer. Confidence: medium.
@@ -129,17 +129,17 @@ Each rule is stated as I understood it from the orientation alone, with its limi
 
    This matters for the model program's constants. Confidence: medium.
 
-7. **Line 32. "`override` widens."** The bold rule tells a worker when to write `override`. Only the last clause says that the code generator refuses every `override` (row 650). The net rule for a compiled program, "write no `override`", is never stated, and a worker who follows the bold rule breaks the compile. Line 32 also says "along two paths" (inheritance paths) in a part where "the two paths" otherwise means walk and the compiled path. And it uses "self-typed trait" before line 36 defines it. Confidence: medium (the net rule); low (the wording).
+7. **Line 32. "`override` widens."** The bold rule tells a worker when to write `override`. Only the last clause says that the code generator refuses every `override` (R-650). The net rule for a compiled program, "write no `override`", is never stated, and a worker who follows the bold rule breaks the compile. Line 32 also says "along two paths" (inheritance paths) in a part where "the two paths" otherwise means walk and the compiled path. And it uses "self-typed trait" before line 36 defines it. Confidence: medium (the net rule); low (the wording).
 
-8. **Line 85. "Such a call runs only under walk, also after the switch-over."** There is no row on this sentence, so by line 7 it is a settled rule. The next sentence ties the compiled failure to row 307, which is an open gap. Is walk-only the design, or the gap? Confidence: medium-low.
+8. **Line 85. "Such a call runs only under walk, also after the switch-over."** There is no row on this sentence, so by line 7 it is a settled rule. The next sentence ties the compiled failure to R-307, which is an open gap. Is walk-only the design, or the gap? Confidence: medium-low.
 
 9. **Line 134. Walk takes a `Maybe` as an `if` condition.** This is a departure from the specification and the checker, given without a ledger row, so by line 7 it reads as settled. Confidence: low-medium.
 
-10. **Line 41. "Its test returns `self` at the type that a `comprises` clause lists (row 1070). In that arm, bind `self` at the returned type, as `do r: R = self; r end`."** "Its test" has no clear referent: the row's test? `R` is not defined. It is unclear whether every `typecase` of that shape fails, or only one that returns `self` at a type a `comprises` lists. Confidence: medium.
+10. **Line 41. "Its test returns `self` at the type that a `comprises` clause lists (R-1070). In that arm, bind `self` at the returned type, as `do r: R = self; r end`."** "Its test" has no clear referent: the row's test? `R` is not defined. It is unclear whether every `typecase` of that shape fails, or only one that returns `self` at a type a `comprises` lists. Confidence: medium.
 
 11. **Line 93, against lines 101 and 112. "A numeral type has no getters, no `asFloat`, no `asString` and no `=` with a number type."** Yet `0 = u` is `true` (line 112), and a numeral as the receiver of a dotted call presumably takes its default ("elsewhere", line 97). So is `3.asString` valid or not? The sentence reads as if it is not. Confidence: medium-low.
 
-12. **Line 95, against line 103. "Declared return type" is a place where a numeral converts. Walk "does not" convert at a declared return type (row 387).** The first is about numerals and the second about other values, but nothing marks the difference. A worker may conclude that walk refuses `f(): NN32 = 5`. Confidence: low-medium.
+12. **Line 95, against line 103. "Declared return type" is a place where a numeral converts. Walk "does not" convert at a declared return type (R-387).** The first is about numerals and the second about other values, but nothing marks the difference. A worker may conclude that walk refuses `f(): NN32 = 5`. Confidence: low-medium.
 
 13. **Line 122. "A reduction whose bound does not name its parameter takes its bound, or the expected type where the bound does not fit."** The subject is unclear: the checker, walk, or both? And what does not fit what? Confidence: medium.
 
@@ -163,11 +163,11 @@ The file holds almost no repair history: no batch numbers and no accounts of fix
 
 1. **Line 134. "Walk will run the checker only after the switch-over (P-12)."** This is a future plan, and it changes no action today. "Walk has no static types" repeats the core (`SKILL.md`, "The phases"). Confidence: medium.
 
-2. **Line 41. "Its test returns `self` at the type that a `comprises` clause lists"; "no test runs such a body".** These describe the test coverage of rows 1070 and 1052, not what a worker should write. The first also blurs the rule (section 2, item 10). Confidence: medium.
+2. **Line 41. "Its test returns `self` at the type that a `comprises` clause lists"; "no test runs such a body".** These describe the test coverage of R-1070 and R-1052, not what a worker should write. The first also blurs the rule (section 2, item 10). Confidence: medium.
 
 3. **Line 89. "The record calls this design route A."** "Route A" is a design-history label. The "tower" half of the sentence prevents a misreading of the record and is worth keeping. "Route A" earns its place only if workers meet it in FACTS. Confidence: low.
 
-4. **Line 114. "Its `ZZ32` power gives 0 at a negative exponent... At a base of 0 it throws a Java exception that no `catch` sees (rows 441, 523)."** This is behaviour of a prelude due for deletion, and line 7 forbids fixing it. It helps only to diagnose a strange compiled result. Confidence: low.
+4. **Line 114. "Its `ZZ32` power gives 0 at a negative exponent... At a base of 0 it throws a Java exception that no `catch` sees (R-441, R-523)."** This is behaviour of a prelude due for deletion, and line 7 forbids fixing it. It helps only to diagnose a strange compiled result. Confidence: low.
 
 5. **Line 95. "`t TIMES 10.0`... Until the switch-over, the compiler's prelude declares neither `TIMES` nor `isInfinite`."** It is niche, and it does not say why `TIMES` is used rather than `*`. It changes an action only for a test that needs an infinity. Confidence: low.
 

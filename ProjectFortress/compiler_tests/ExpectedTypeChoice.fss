@@ -1,4 +1,4 @@
-(* A generic method and a generic operator that fit the call without coercion are chosen over declarations reached by coercion whose result fits the expected type; ledger row 508. *)
+(* A generic method and a generic operator that fit the call without coercion are chosen over declarations reached by coercion whose result fits the expected type; ledger R-508. *)
 component ExpectedTypeChoice
 export Executable
 

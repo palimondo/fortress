@@ -35,7 +35,7 @@ The standard: the coordinator skill at `89c828c25` (its last change before this 
 - **Who.** The coordinator.
 - **Verdict.** Wrong in parts.
   - The times are in UTC only ("Batch 17 launched at 13:29 UTC ... Batch 18 launched at 00:46 UTC"), against `SKILL.md` "Give a time in UTC and in the curator's time". The clock was read inside another command (37102), not "in a call of its own".
-  - "The one thing that is only local is the probe branch `wip/probe-row766` and its worktree `/home/user/fortress-probe-where`": that worktree is `wip/probe-where-clauses`'s; row 766's is `/home/user/fortress-probe-row766` (37208). Six probe branches were local, and four worktrees held uncommitted shadow patches (`git status` today: `-distribute` 3 files, `-opsort` 6, `-strings` 4, `-where` 13 tracked files changed).
+  - "The one thing that is only local is the probe branch `wip/probe-row766` and its worktree `/home/user/fortress-probe-where`": that worktree is `wip/probe-where-clauses`'s; R-766's is `/home/user/fortress-probe-row766` (37208). Six probe branches were local, and four worktrees held uncommitted shadow patches (`git status` today: `-distribute` 3 files, `-opsort` 6, `-strings` 4, `-where` 13 tracked files changed).
   - The definitions of the distance and the count match F-53. "Down from 49" and "down from 39" give no starting point (batch 16's gate).
 - **Redo.** None for the chat. The local-only state is entry 9's ask.
 
@@ -146,10 +146,10 @@ The standard: the coordinator skill at `89c828c25` (its last change before this 
 - **Kind.** A page.
 - **Who.** His go for the update (37090: "I definitely want us to update. We had this revival so far document that included the changes in the language. So that one should be updated"). Its content is the coordinator's alone, with no review.
 - **What checks out.** Every new number matches its source:
-  - the distance rows 54, 49, 49, 35, 34 and the count rows 39, 31, 30 (the `#total` lines of `climb-batch-14` to `-18/gate/`);
+  - the distance R-54, R-49, R-49, R-35, R-34 and the count R-39, R-31, R-30 (the `#total` lines of `climb-batch-14` to `-18/gate/`);
   - 15b's "325 s against 959 s", and batch 16's 82 s and 217 s "against 325 s and 1,075 s" (the boot note);
   - 7 of 7 at every gate (the `microgpt-walk VERDICT` lines; 15b's in its RECORD);
-  - row 766 (`reviews/batch-17-review.md` finding 1), and batch 18's repair;
+  - R-766 (`reviews/batch-17-review.md` finding 1), and batch 18's repair;
   - the token figures: 14, 4.82M, 14 agents, 4 h 43; 15, 4.44M, 3.65M and 0.76M; 16, 6.01M, 17 agents, 8 h 31 and 1.46M (`reviews/batch-16-review.md` section 3); 17, 6.52M, 5 h 28 (`reviews/batch-17-review.md` section 5); 18, 5.13M, and the 4.0M estimate (`CLIMB-BATCH-18.md:47`);
   - "Phase 3 has landed through batch 18" (PLAN).
 - **Verdict.** Wrong and incomplete.
@@ -160,7 +160,7 @@ The standard: the coordinator skill at `89c828c25` (its last change before this 
      - walk's generic static arguments, and the generic `distribute` with its where conditions;
      - `AnyList`'s comprises;
      - conditional extension and the where checks (P-151);
-     - the row 766 repair;
+     - the R-766 repair;
      - walk's load check over generic pairs.
 
      The reader's list of stale sentences (37157) was left four-sixths undone.
@@ -176,8 +176,8 @@ The standard: the coordinator skill at `89c828c25` (its last change before this 
   - `The unsealed tree and the batches (09-17 to 10-10)` → `The unsealed tree and the batches (09-17 to 10-18)`
   - The figure's alt text: "commit by commit from 09-08 to 10-09, with each batch&#x27;s landing marked" → "commit by commit from 09-08 to 10-13, with each batch&#x27;s landing and the consolidation of 10-13 marked". Its caption: "The record, commit by commit, 09-08 to 10-09." → "The record, commit by commit, 09-08 to 10-13." (version 21's text, as read at 37423).
   - "Batch 15: the checker's closed-trait expansion and local function groups, the array factories, IntMap's union operator, and the No Duplicates Rule on both paths." → "Batch 15: walk types a reduction or a comprehension that writes no static argument by the type declared for its value; the checker expands a closed trait only against a type with no type variable; the vector and matrix factories choose their store per number type; IntMap's disjoint union throws on a shared key; and the No Duplicates Rule and coverage hold on both paths."
-  - "Batch 16: the solver's memos, the syntax tree's hashes, and rows 727, 572 and 720 in the checker." → "… rows 727, 572 and 720 in the checker, and walk's rows 373, 673 and 718."
-  - "Batch 17: walk's generic static arguments, the library's generic distribute with its where conditions, the AnyList comprises clause, and the checker's four rows." → "… the checker's four rows, and walk's load check over every pair of generic declarations (row 159)."
+  - "Batch 16: the solver's memos, the syntax tree's hashes, and R-727, R-572 and R-720 in the checker." → "… R-727, R-572 and R-720 in the checker, and walk's R-373, R-673 and R-718."
+  - "Batch 17: walk's generic static arguments, the library's generic distribute with its where conditions, the AnyList comprises clause, and the checker's four rows." → "… the checker's four rows, and walk's load check over every pair of generic declarations (R-159)."
   - "Batch 17: 6.52M from 16 transcripts, 5 h 28 min." → "Batch 17: 6.52M for the run, 16 agents, 5 h 28 min. Its preparation and landing are not measured yet." Likewise "Batch 18: 5.13M from 14 agents. Its record had estimated about 4.0M." → "Batch 18: 5.13M for the run, 14 agents; its record had estimated about 4.0M. Its preparation and landing are not measured yet." Replace both with the tally's figures when it runs.
   - Part 5: "an object that leaves an inherited abstract method without a body, as five of the team's demos do;" → "an object that leaves an inherited abstract method without a body, as five of the team's demos do, or whose bodies at narrower types do not together cover its parameter types;"
   - Part 5: "The suites grew from about 1.4K and 382 tests to 1.9K and 580." → "The suites grew from about 1.4K and 382 tests to 2.1K and 656 (testFast 2,058 and testSystem 656 at batch 18's gate)." (the sums of `climb-batch-18/gate/summary.txt`).
@@ -229,7 +229,7 @@ The form, for the whole message:
 - **Kind.** A message.
 - **Verdict.** Sound, minor slips.
   - 6.52M, 5.13M, 4.0M, 49 to 35, 39 to 31, 35 to 34 and 31 to 30 match the gate tables and reviews.
-  - "batch 15 settled batch 14's `body(i)` question, and 15b landed the row 680 fix that batch 15 held" matches the two pages.
+  - "batch 15 settled batch 14's `body(i)` question, and 15b landed the R-680 fix that batch 15 held" matches the two pages.
   - Slips: "landed at 18:57" (`65c0cc463` is 18:55:27); "44 s and 38 s" are batch 18's, while batch 17's were 47 s and 40 s (`CLIMB-BATCH-18.md:361`).
 - **Redo.** None.
 

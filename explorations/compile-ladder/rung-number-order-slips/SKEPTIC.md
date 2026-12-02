@@ -1,6 +1,6 @@
 # Second judgement
 
-*The row numbers are the final ones the gather of climb batch 10 assigned; the rung wrote provisional 610 to 616: 610 is row 627, the defect rung G found too, and 611 to 616 are rows 634 to 639.*
+*The row numbers are the final ones the gather of climb batch 10 assigned; the rung wrote provisional 610 to 616: 610 is R-627, the defect rung G found too, and 611 to 616 are R-634, R-635, R-636, R-637, R-638, R-639.*
 
 Rung N (rung-number-order-slips). Judged head: d3c34c40de75b23f4bf5ecbc16b1d80ae42239d6. Verdict: **approved**. The repair answers the refusal and each step of the judge's ruling, and it changes nothing the first judgement approved.
 
@@ -43,12 +43,12 @@ The round's REPORT.md and record.md are again not on the branch, for the same ha
 
 1. **Test citations.** NumberOrderListDeclarations.fss:8 and :32 cite nothing now. :36 cites 'opr-overview.tex, subsection "Comparisons Operators"', whose text (Specification/basic/operators/opr-overview.tex:294-295) says what the message says. The new messages cite 'try.tex, section "Try Expressions"' (try.tex:12), whose text says that an exception thrown in the try block is matched against the catch subclauses.
 2. **The problem line** cites distance-sites.tsv:253 for Writer.fss:34 only, and the 60 sites from CLIMB-BATCH-10.md:215, rung N, 'The problem.'
-3. **The bare throw** is counted as seven sites in Library/, two repaired and five left. The three test witnesses and ReflectTest.fss:143 are named in section 3 and in row 638.
+3. **The bare throw** is counted as seven sites in Library/, two repaired and five left. The three test witnesses and ReflectTest.fss:143 are named in section 3 and in R-638.
 4. **The stops.** Sections 7 and 9 and stopsMet list shouldRaise, assert and deny on values that are not objects, and partition at ZZ64, each with before and after. Section 7 says `catch e CheckedException` no longer catches a typecase's MatchFailure. 'No other value changes' is gone.
-5. **Row 627** names rows 561 and 563 and the method-invocation site, and says rung C's row-563 edit does not repair it.
+5. **R-627** names R-561 and R-563 and the method-invocation site, and says rung C's R-563 edit does not repair it.
 6. **Section 9's chain decision** is rewritten as the ruling has it.
 
-The judge's additions are there too: row 639; the four Ex on the FACTS entry's gated tests; section 6's no-rerun paragraph with the probe and its control; section 8's new line; sections 11 and 12.
+The judge's additions are there too: R-639; the four Ex on the FACTS entry's gated tests; section 6's no-rerun paragraph with the probe and its control; section 8's new line; sections 11 and 12.
 
 ## What I approved stands
 
@@ -61,8 +61,8 @@ Every later Library/FortressLibrary.fss line is one further down; partition, for
 
 ## Stops met, all reversible (POSITIONS.md:100, "Reversible stops do not hold a batch")
 
-- **A site whose only repair is a checker change**: rows 627, 636, 637 and 604, as the first judgement listed them.
-- **A repair that changes a value walk prints other than rows 590's and 602's**, met three times:
+- **A site whose only repair is a checker change**: R-627, R-636, R-637 and R-604, as the first judgement listed them.
+- **A repair that changes a value walk prints other than R-590's and 602's**, met three times:
   - shouldRaise with nothing raised: a ClassCastException becomes ForbiddenException(TestFailure) (:336-345);
   - assert and deny on values that are not objects: 'Non-object receiver' becomes 'FAIL: (1,2) =/= (1,3); m' (:304-335);
   - partition at ZZ64: (8,2) becomes a Unification error (:2198).
@@ -128,20 +128,20 @@ What must change: shouldRaise raises its "nothing raised" signal where none of i
 - **After tables on the head's code.** The checker count ran chained to the 7f2495cc2 commit (cc-post/javac.txt 06:21:42, run.txt 06:25:18). It printed 'count tables identical' against climb-batch-9/gate/checker-count.txt: '#total 1', '#crash none'. The distance ran from 06:25:23 to 06:49 on 7f2495cc2. `compare.sh climb-batch-9/gate/distance.txt tmp/rung-number-order-slips/distance-postedit.txt` prints 'DISTANCE DOWN 340 -> 300 (-40)', OT 145 -> 118, NM 24 -> 17, BR 8 -> 11, X1 8 -> 5, Writer 9 -> 0, and the four crash rows moved 16 lines, as REPORT section 6 says. The BR +3 messages are on file in climb-batch-N, -7C, -6.5 and -6.5b. From the site diff: 18 dropped + 25 repaired + 35 left = the rung's 60 + 18.
 - **The 46-file run.** It ran on 7f2495cc2: '# harness-one 2026-10-03T06:25:30Z; tree 7f2495cc2', 'OK (46 tests)'.
 - **Walk differentials agree with the base wherever no change was meant.** SkNum.fss covers even and odd of ZZ32, ZZ64, ZZ, NN32 and NN64 including negatives; 'signed(b) = -8589934591 ZZ64? true'; NN64 into ZZ; zero and one; partition at ZZ32; and 'srb: 3/7 -3/7 0 1/2 1/2 0/0'. SkAssertObj.fss gives 'FAIL: a Int: 3 =/= a Int: 4; m and more' on both trees. SkList.fss, at 1 and 4 threads, shows '<|1|> || a' still taking branch 2 (a.leftSpace 41 then 0) and the comprehensions at functions and at ().
-- **Rows 590 and 602.** A typecase that matches nothing is caught as UncheckedException under walk ('typecase: unchecked', 'case: unchecked'). The compiled path agrees (comp/SkComp.fss: 'typecase no match: unchecked'), as typecase.tex, section "Typecase Expressions", says. `(((0,1,2):(6,7,8)):(2,3,1)).shiftLeft((1,2,3))` is 'StridedFullRange3D(-1,-1,-1, 5,5,5, 2,3,1)' with 84 elements, as before the shift.
-- **Compiled path.** even, odd and signed agree with walk (signed of NN64 2^64-1 is -1). The worker's row 627 reproduces: comp/SkCapture.fss refuses tagG with 'Could not check method invocation Box[\G\].mp - [\(ZZ32, G)\](ZZ32, G)->(ZZ32, G)->Box[\(ZZ32, G)\] is not applicable to an argument of type G->(ZZ32, G).' and accepts tagH.
+- **R-590 and R-602.** A typecase that matches nothing is caught as UncheckedException under walk ('typecase: unchecked', 'case: unchecked'). The compiled path agrees (comp/SkComp.fss: 'typecase no match: unchecked'), as typecase.tex, section "Typecase Expressions", says. `(((0,1,2):(6,7,8)):(2,3,1)).shiftLeft((1,2,3))` is 'StridedFullRange3D(-1,-1,-1, 5,5,5, 2,3,1)' with 84 elements, as before the shift.
+- **Compiled path.** even, odd and signed agree with walk (signed of NN64 2^64-1 is -1). The worker's R-627 reproduces: comp/SkCapture.fss refuses tagG with 'Could not check method invocation Box[\G\].mp - [\(ZZ32, G)\](ZZ32, G)->(ZZ32, G)->Box[\(ZZ32, G)\] is not applicable to an argument of type G->(ZZ32, G).' and accepts tagH.
 
 ## Required corrections, for the repair round
 
 1. NumberOrderListDeclarations.fss: the simplestRationalBetween message cites numbers.tex, section "Rational Numbers", which does not mention it. The "pairs compare lexicographically" message cites opr-overview.tex "Comparisons Operators", which speaks of characters, strings and lists, not tuples. Drop both citations, and write "subsection" on the lists message.
 2. Provenance problem line: distance-sites.tsv:253 is the Writer.fss:34 row, not the 60 sites.
 3. The bare `throw ForbiddenException` is written seven times in Library/, not in the tree. Three more live sites are in tests: QuickCheckTest.fss:39, InferUnfixedBoundWalk.fss:8, XXXInferSeveralBoundsWalk.fss:10.
-4. The stop "a repair that changes a value walk prints other than rows 590's and 602's" is met, and reversible (POSITIONS.md:100), by shouldRaise, by assert and deny on non-objects, and by partition at ZZ64 (SkPart64.fss: base '(8,2)', head 'Unification error ... (x:ZZ32) got arg 10: ZZ64'). List them in stopsMet. Section 7 should also say that `catch e CheckedException` no longer catches a typecase's MatchFailure.
-5. Row 627: name rows 561 and 563 as the same capture at other sites.
+4. The stop "a repair that changes a value walk prints other than R-590's and 602's" is met, and reversible (POSITIONS.md:100), by shouldRaise, by assert and deny on non-objects, and by partition at ZZ64 (SkPart64.fss: base '(8,2)', head 'Unification error ... (x:ZZ32) got arg 10: ZZ64'). List them in stopsMet. Section 7 should also say that `catch e CheckedException` no longer catches a typecase's MatchFailure.
+5. R-627: name R-561 and R-563 as the same capture at other sites.
 6. Section 9's chain decision: rewrite it with the repair.
 
 ## Recommended rows
 
-- Row 627, with rows 561 and 563 cited.
-- Row 638, with the test sites listed.
+- R-627, with R-561 and R-563 cited.
+- R-638, with the test sites listed.
 - A test-machinery row: no interpreter test can hold a failing assert's message, because FileTests.java:381-384 fails any output holding "fail" or "FAIL" except a file named QuickCheckTest.

@@ -14,11 +14,11 @@
 
 ## 1. The 94 sites, by the fork whose answer clears them
 
-How they were cut. `CLIMB-BATCH-12.md:291` names the arrays as these line ranges: `FortressLibrary.fss:2114-2160` (6), `:2249-2460` (24, without row 608's `:2255`), `:2620-2991` (48), `:4686-4706` (9), plus `NatReflect.fss` (3), `NativeArray.fsi` (2) and `FortressLibrary`'s two export errors. The same cut of `distance-sites.tsv` gives 94. I read every site against the library at `main`.
+How they were cut. `CLIMB-BATCH-12.md:291` names the arrays as these line ranges: `FortressLibrary.fss:2114-2160` (6), `:2249-2460` (24, without R-608's `:2255`), `:2620-2991` (48), `:4686-4706` (9), plus `NatReflect.fss` (3), `NativeArray.fsi` (2) and `FortressLibrary`'s two export errors. The same cut of `distance-sites.tsv` gives 94. I read every site against the library at `main`.
 
 Against 09-29. Every site maps to a site of the 09-29 list (`climb-batch-N/gate/distance-sites.tsv`), 67 to 70 lines lower. Six sites of 09-29 are gone:
 
-- the storing objects' three abstract-method errors (batch 10's rung C, `aa07efb31`, row 563; `reviews/batch-10-review.md:17`);
+- the storing objects' three abstract-method errors (batch 10's rung C, `aa07efb31`, R-563; `reviews/batch-10-review.md:17`);
 - `Col` and `Row`'s two `subarray` return types (batch 8's rung M, `0ae526b31`);
 - the witness `__thrower`'s `throw` (batch 10's rung N, `a1b5c253d`).
 
@@ -63,7 +63,7 @@ The width, decision D and decision A clear no site of the 94. Decision D is the 
   - `mul`'s two local functions declare `()` and end in a parallel pair typed `((), ())` (`:2712`, `:2730`).
   - `TransposedMatrix` calls `add`, `subtract` and `negate`, which `Matrix` does not declare (`:2782` to `:2784`).
   - `SUFFIX_SUM`'s `seq((|x| - 2):0:-1)` passes a `Range[\ZZ32\]`, which no `seq` takes (`:4686`).
-  - `matrix(v)`'s numeral `0` (`:2819`, row 437). Its repair's form follows fork 2: `v.zero` under a ring bound, the witness device under `Number`.
+  - `matrix(v)`'s numeral `0` (`:2819`, R-437). Its repair's form follows fork 2: `v.zero` under a ring bound, the witness device under `Number`.
   - No row names the first nine.
 - **The two export errors, 2** (`FortressLibrary.fss:12`).
   - The first lists 17 api declarations the component lacks. 14 are decision E's dead sizes, `DOT` and juxtaposition declared with size parameters they never use (`FortressLibrary.fsi:1650-1666`, `:1763-1793`), shown to him "with the switch-over's design" (POSITIONS, "Sizes."). The others are the two commented-out `immutableArray` ranks (`FortressLibrary.fss:2133-2138`) and `array3`.
@@ -78,7 +78,7 @@ The width, decision D and decision A clear no site of the 94. Decision D is the 
 
 ### What the 94 does not show
 
-- **The hidden traits.** The batch-11 distance table has three crash rows (`compile-ladder/climb-batch-11/gate/distance.txt`, `#crash`). Two stop the checker on the whole `Array2` trait (`FortressLibrary.fss:2492-2606`) and the whole `Array3` trait (`:2865-2978`), at their `asString`'s local `row(i)` and `row(i,k)`, which have untyped parameters (`:2501`, `:2884`). On 09-29 these were "TryChecker returned an untyped expr" crashes. Since batch 11's rung C (`2d22d3a35`; row 620 fixed) they are "Missing parameter type for i", a refusal the text gives (`climb-batch-11/gate/summary.txt:126-131`). `CLIMB-BATCH-12.md` does not mention them.
+- **The hidden traits.** The batch-11 distance table has three crash rows (`compile-ladder/climb-batch-11/gate/distance.txt`, `#crash`). Two stop the checker on the whole `Array2` trait (`FortressLibrary.fss:2492-2606`) and the whole `Array3` trait (`:2865-2978`), at their `asString`'s local `row(i)` and `row(i,k)`, which have untyped parameters (`:2501`, `:2884`). On 09-29 these were "TryChecker returned an untyped expr" crashes. Since batch 11's rung C (`2d22d3a35`; R-620 fixed) they are "Missing parameter type for i", a refusal the text gives (`climb-batch-11/gate/summary.txt:126-131`). `CLIMB-BATCH-12.md` does not mention them.
 - **What is inside them.** By reading, the two traits hold five more `__subarray(…, reflect(…), …)` calls (`:2538`, `:2550`, `:2575`, `:2933`, `:2943`). These are the rank-2 and rank-3 twins of fork 3's three. Typing those parameters, a slip, puts the traits on the distance with these calls and whatever else they hold.
 
 ## 2. What changed since 2026-09-29, forks 1 to 3
@@ -113,7 +113,7 @@ The distance went from 627 to 207. These apply to all three forks:
 
 ### Fork 2, the bound
 
-- **Same count, new lines.** V1 is 36, as on 09-29 (15 arithmetic, 21 bound). The same sites are 68 lines lower. The distance table's class row says V1 27 (`climb-batch-11/gate/distance.txt`) because the class ranges were stale (row 577). Counted by site, it is 36.
+- **Same count, new lines.** V1 is 36, as on 09-29 (15 arithmetic, 21 bound). The same sites are 68 lines lower. The distance table's class row says V1 27 (`climb-batch-11/gate/distance.txt`) because the class ranges were stale (R-577). Counted by site, it is 36.
 - **The storing objects are cleaner.** Their three abstract-method errors are gone (`aa07efb31`). After 6b they keep only fork 1's storage field and `TransposedMatrix`'s three slips (section 1).
 - **`Number` has two more members.** It now `comprises { RR64, RR32, QQ, AnyIntegral, IntLiteral }` (`FortressLibrary.fsi:283-284`; `e455ccd98`, `9d2e4c856`).
   - `RR32` is a sibling that extends `MultiplicativeRing[\RR32\]` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:47-48`), so 6c's ring admits it. On 09-29 it was a subtype of `RR64`.
@@ -124,7 +124,7 @@ The distance went from 627 to 207. These apply to all three forks:
   - Whether the two-trait form is still several times slower is not known.
 - **6c's edit is the same size.** It is still 61 lines: 3 objects, 26 component bounds (`FortressLibrary.fss:2392-2856`) and 32 api bounds (`FortressLibrary.fsi:1602-1785`). The variant script's fixed line ranges (2300-2800 and 1540-1735) would need re-basing.
 - **The scalar block counts with the arrays now.** `CLIMB-BATCH-12.md:291` counts its 8 sites, which the note left in no class. Its api twin is `FortressLibrary.fsi:2681-2691`.
-- **The two-trait precedent moved.** It is at `:3247` and `:3253` (note: `:3179`) and reads `T extends { AdditiveGroup[\T\], StandardMax[\T\] }`. Its uses are on the distance under row 433, the `where` clauses: `SumReduction`'s `distribute` names the pairs with only `AdditiveGroup[\T\]` in hand. That is the need 6d meets when a method wants a bound its trait lacks.
+- **The two-trait precedent moved.** It is at `:3247` and `:3253` (note: `:3179`) and reads `T extends { AdditiveGroup[\T\], StandardMax[\T\] }`. Its uses are on the distance under R-433, the `where` clauses: `SumReduction`'s `distribute` names the pairs with only `AdditiveGroup[\T\]` in hand. That is the need 6d meets when a method wants a bound its trait lacks.
 
 ### Fork 3, a run-time size
 
@@ -132,7 +132,7 @@ The distance went from 627 to 207. These apply to all three forks:
 - **The witness is clean.** `__thrower[\T\](): T = throw ForbiddenException(CallerViolation)` (`:2440`, `a1b5c253d`): the witness's own refusal (old `:2372`) has been gone since batch 10. Each of the 6 factories now has the one refusal 4a addresses.
 - **The hidden twins can be unhidden by a slip.** The crash that hides the rank-2 and rank-3 subarray calls is now a refusal the text gives (`2d22d3a35`; section 1). On 09-29 a checker crash hid them. Now typing `row`'s parameters (`:2501`, `:2884`) unhides them, and 4a's effect grows to at least 14 sites (by reading).
 - **Walk unaffected.** Walk's binding changes (`669b77d03`, `369982d85`) leave `reflect` running. Batch 11's microGPT walk check passed 7 of 7 (`climb-batch-11/gate/summary.txt:132-135`).
-- **4a still has no test on the compiled path.** `NatReflect` is still not in the compiled path's library (row 307). Before the switch-over, the distance stage is 4a's test, as batch 12's rung R uses it for row 608 (`CLIMB-BATCH-12.md:244`).
+- **4a still has no test on the compiled path.** `NatReflect` is still not in the compiled path's library (R-307). Before the switch-over, the distance stage is 4a's test, as batch 12's rung R uses it for R-608 (`CLIMB-BATCH-12.md:244`).
 
 ## 3. What a batch can build before the switch-over
 
@@ -145,11 +145,11 @@ The distance went from 627 to 207. These apply to all three forks:
   - 15d's walk natives can be built any time. Its compiled natives wait with `NativeArray` (phase 4's natives: "The rest, class D2, waits: `NativeArray` with decision A", `PLAN.md:124`; `perf-probes/prelude/natives-shape.md:114`).
 - **Fork 2 can be built before the switch-over, library only.**
   - 6b (3 lines) and 6c (61 lines) were both measured, and both keep walk's array tests unchanged.
-  - 6d is unmeasured. It touches C4's `Diag` override of `mul` (`explorations/run-c4/src/FlatArrays.fss:36`, row 299), which is vocabulary shown to him as a diff (POSITIONS, "The model's text is the notation.").
+  - 6d is unmeasured. It touches C4's `Diag` override of `mul` (`explorations/run-c4/src/FlatArrays.fss:36`, R-299), which is vocabulary shown to him as a diff (POSITIONS, "The model's text is the notation.").
   - 6e waits for `where` clauses, which no batch has planned (`CLIMB-BATCH-12.md:47`).
   - His standing check already leans: "checked per operation's required capability, with no blanket ring bound that would exclude integer arrays" (POSITIONS, "The integration review's checks").
 - **Fork 3 can be built before the switch-over.**
-  - 4a is one checker rung, at the application rule, plus a specification sentence. The distance stage is its test until `NatReflect` reaches the compiled library (row 307).
+  - 4a is one checker rung, at the application rule, plus a specification sentence. The distance stage is its test until `NatReflect` reaches the compiled library (R-307).
   - 4b's walk half can be built any time. Its compiled half, over design B's `RTTIsize.of` (`FACTS.md:133`), matters only once the compiled path imports `NatReflect`, at or after the switch-over.
   - 4c and 4d build nothing in the library and leave its 9 sites. 4e waits for `where` clauses.
 - **Fork 4, the width, belongs to phase 5.** It has no site. It can be answered any time; rung V, the `RR32` sibling 5b waited for, has landed (`e455ccd98`). What it changes is built in phase 5 (the model's types, new goldens) and with decision A's store.
@@ -157,7 +157,7 @@ The distance went from 627 to 207. These apply to all three forks:
 - **Fork 6, decision A, belongs to phases 5 and 6.** It "stays after the switch-over" (POSITIONS, "The array design's three questions are open"). The compiled binding of `NativeArray` waits on it (`PLAN.md:124`). The speed comes from decision B, phase 6 (`PLAN.md:156`).
 - **28 sites need no fork.**
   - 6b's 19, "a slip under every way" (`reviews/array-design-ways.md` sections 7 and 8).
-  - The 9 slips of section 1 (row 437's `:2819` waits on fork 2's form).
+  - The 9 slips of section 1 (R-437's `:2819` waits on fork 2's form).
   - The `row` parameter types that unhide `Array2` and `Array3` (not among the 94).
   - These fit the planner's pile 1 ("decided and free to fix, the library's one-off slips", `PLAN.md:21`), if he agrees that the arrays' slips are not the array design. That is one line to ask.
 - **Three groups need a list of ways first:** the 13 bodies typed by their parent trait, the 3 sizes tested in a branch, and the two export errors (decision E with the switch-over's design, and the library-wide api match).

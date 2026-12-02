@@ -49,7 +49,7 @@ out the order and the costs; it does not answer whether the script work was stil
 | 16:26:07 | S | **Agent 14 launched: apply the six decisions to the script and the harness.** Brief 9,211 chars. |
 | 16:26:24 | T | The measurement relay; item 5: "**A hidden bug: C4 only runs on a warm cache.** From a clean cache the first run is rejected by the interpreter's overload rule". |
 | 16:43:19 | T | **P:** "I don't care how slow the interpreter is … interpreter of Fortress … is irrelevant for any performance discussions." The tuple edit is withdrawn. |
-| 16:53:26 | T | `f4dc02009`: ledger rows 341 and 342 — C4's `MAX` overloading is illegal, the cache hides the check. |
+| 16:53:26 | T | `f4dc02009`: ledger R-341 and R-342 — C4's `MAX` overloading is illegal, the cache hides the check. |
 | 16:55:30 | T | The `MAX` explanation, ending "**The fix.** Rename C4's function so it is no longer a version of the library's `MAX`". |
 | 17:01:32 | T | **P:** "I don't think the fix is a rename. The fix is to compose the algorithm using the standard array operations. What am I missing? Can you have a separate uh, Fable worker, have a look at this." |
 | 17:02:43 | T | Agent 15 launched: review C4's FlatArrays against the standard arrays, his question verbatim. |

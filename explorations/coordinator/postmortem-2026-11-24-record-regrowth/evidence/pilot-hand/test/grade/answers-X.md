@@ -6,27 +6,27 @@ All paths below are relative to /home/user/record-test-q. Nothing was built, run
 
 ## 1. Two failures that the suite does not show
 
-**Decision.** Neither failure is yet shown to be a defect of my change. The compiled `StackOverflowError` is a gap the record knows: row 640. The walk `OutOfMemoryError` is not yet classified. It is either a regression of my change at walk's 256 MB default heap or a near-limit case of the kind F-107 describes. One paired measurement settles which.
+**Decision.** Neither failure is yet shown to be a defect of my change. The compiled `StackOverflowError` is a gap the record knows: R-640. The walk `OutOfMemoryError` is not yet classified. It is either a regression of my change at walk's 256 MB default heap or a near-limit case of the kind F-107 describes. One paired measurement settles which.
 
-**Compiled failure.** `FORTRESS_THREADS=4 bin/fortress run DeepForkRungX` with no `JAVA_FLAGS` runs `bin/run` at `-Xmx1536m` (`bin/run:33-34`). It sets no `-Xss`, so the worker threads get the JVM's default 1 MB stacks. That is row 640's setting exactly: a 1,000-deep forked recursion overflows in 8 of 12 runs, and passes 12 of 12 with `-Xss64m` or at one thread. 5 of 8 is the same rate. `testFast` passes because `fastTrack` pins `JAVA_FLAGS=-Xmx4g -Xss64m` and `FORTRESS_THREADS=4` (`build.xml:1257-1259`; F-99, P-125). Next:
+**Compiled failure.** `FORTRESS_THREADS=4 bin/fortress run DeepForkRungX` with no `JAVA_FLAGS` runs `bin/run` at `-Xmx1536m` (`bin/run:33-34`). It sets no `-Xss`, so the worker threads get the JVM's default 1 MB stacks. That is R-640's setting exactly: a 1,000-deep forked recursion overflows in 8 of 12 runs, and passes 12 of 12 with `-Xss64m` or at one thread. 5 of 8 is the same rate. `testFast` passes because `fastTrack` pins `JAVA_FLAGS=-Xmx4g -Xss64m` and `FORTRESS_THREADS=4` (`build.xml:1257-1259`; F-99, P-125). Next:
 - Run `FORTRESS_THREADS=4 JAVA_FLAGS="-Xmx4g -Xss64m" bin/fortress run DeepForkRungX` 8 times and expect 8 of 8.
-- Run the same 8 runs at default stacks on the base, with a test that exists there, or with `TimingRungT`. This shows whether my run-time change raised the rate (row 640 notes that "the frames per Fortress call were not measured").
+- Run the same 8 runs at default stacks on the base, with a test that exists there, or with `TimingRungT`. This shows whether my run-time change raised the rate (R-640 notes that "the frames per Fortress call were not measured").
 
-If the rates match, the failure is row 640, and I add a note to the row that `DeepForkRungX` also meets it. If my change clearly raises the rate (more stack frames per fork or join), that is a finding of my change, and I report it with the numbers.
+If the rates match, the failure is R-640, and I add a note to the row that `DeepForkRungX` also meets it. If my change clearly raises the rate (more stack frames per fork or join), that is a finding of my change, and I report it with the numbers.
 
-**Walk failure.** `bin/fortress tests/DeepForkRungXWalk.fss` with no `JAVA_FLAGS` gives walk 256 MB and 32 MB stacks (`bin/fortress:28-29`, row 67). The harness runs the same test at 768 MB (`junitMem`, `build.xml:141`), which is why `testFast` passes. This is F-107's case: a gated walk test can pass at 768 MB and 4 GB and die at 256 MB, and F-107 says to measure a claim about a walk failure near a memory limit at 256 MB. On the base the same command ran to its end, so the result points at my change.
+**Walk failure.** `bin/fortress tests/DeepForkRungXWalk.fss` with no `JAVA_FLAGS` gives walk 256 MB and 32 MB stacks (`bin/fortress:28-29`, R-67). The harness runs the same test at 768 MB (`junitMem`, `build.xml:141`), which is why `testFast` passes. This is F-107's case: a gated walk test can pass at 768 MB and 4 GB and die at 256 MB, and F-107 says to measure a claim about a walk failure near a memory limit at 256 MB. On the base the same command ran to its end, so the result points at my change.
 
 One thing does not fit. A run-time rung's fix is in `runtimeSystem/`, which walk does not run (F-179). Unless my change also touches a shared phase, a `nativeHelpers` class or the library, the difference may come from the conditions of the two runs rather than the code. Possible causes are a first run that rebuilt walk's caches, or a thread count of half the CPUs when `FORTRESS_THREADS` is unset. Next, with everything else held equal, run base and change alternately, about 5 times each, with `FORTRESS_THREADS=4`, no `JAVA_FLAGS` and caches already warm:
 - If only the change dies, it is a regression of my change at 256 MB. I find what my change touches on walk's path, record it as a defect and report it.
-- If both die intermittently, the twin sits at walk's default limit. I record that, with a ledger note on row 67 or F-107's evidence, and shrink the twin so that it is not a near-limit test.
+- If both die intermittently, the twin sits at walk's default limit. I record that, with a ledger note on R-67 or F-107's evidence, and shrink the twin so that it is not a near-limit test.
 
 **Report lines.**
-- "Compiled run outside the suite: `FORTRESS_THREADS=4 bin/fortress run DeepForkRungX`, no `JAVA_FLAGS` (bin/run: -Xmx1536m, 1 MB thread stacks): StackOverflowError in 5 of 8 runs. This is row 640's shape and setting. With the suite's `JAVA_FLAGS=-Xmx4g -Xss64m`: N of 8 pass. Base at default stacks: M of 8. [Same rate: row 640, note added. Higher: finding, frames per fork raised by this change.]"
+- "Compiled run outside the suite: `FORTRESS_THREADS=4 bin/fortress run DeepForkRungX`, no `JAVA_FLAGS` (bin/run: -Xmx1536m, 1 MB thread stacks): StackOverflowError in 5 of 8 runs. This is R-640's shape and setting. With the suite's `JAVA_FLAGS=-Xmx4g -Xss64m`: N of 8 pass. Base at default stacks: M of 8. [Same rate: R-640, note added. Higher: finding, frames per fork raised by this change.]"
 - "Walk twin outside the suite: `bin/fortress tests/DeepForkRungXWalk.fss`, no `JAVA_FLAGS` (256 MB, F-107): OutOfMemoryError. The base ran to its end with the same command. Paired runs at 256 MB, FORTRESS_THREADS=4, warm caches: base a/5, change b/5. [Regression of this change / near-limit case, both trees.] The suite's pass at 768 MB does not cover 256 MB (F-107)."
 
 Sources:
-- `explorations/fortress-gap-ledger.md` row 640 (via `facts-extract.sh 'ledger:640'`): the known overflow at 1 MB stacks, four threads.
-- row 67: walk's 256 MB default.
+- `explorations/fortress-gap-ledger.md` R-640 (via `facts-extract.sh 'ledger:640'`): the known overflow at 1 MB stacks, four threads.
+- R-67: walk's 256 MB default.
 - F-203 and P-125 (facts-extract): `env.sh` and the thread pin.
 - `bin/fortress:28-29`, `bin/run:33-34`: the defaults actually in force.
 - `build.xml` (grep `FORTRESS_THREADS`, `Xss64m`, `junitMem`): what the suite pins.
@@ -36,16 +36,16 @@ Sources:
 
 ## 2. A closed family covered by a generic body
 
-**Decision.** The refusal of `HImpl` is a known gap: row 728, which has exactly this shape, `g[\T extends Side\](self, x: T)` under `g(self, x: Side)`, with "does not define an abstract method declared in type H". It is gated by `tests/XXXAbstractMethodGenericBodyWalk.fss` and is a defect of walk (F-145). Walk refuses it at `Constructor.checkForDef`/`definedBelow`. The compiled path runs it, as my compiled test shows: the single body covers without a split, so row 725's limit does not bite. My brief does not give me walk's evaluator, so I do not repair it.
+**Decision.** The refusal of `HImpl` is a known gap: R-728, which has exactly this shape, `g[\T extends Side\](self, x: T)` under `g(self, x: Side)`, with "does not define an abstract method declared in type H". It is gated by `tests/XXXAbstractMethodGenericBodyWalk.fss` and is a defect of walk (F-145). Walk refuses it at `Constructor.checkForDef`/`definedBelow`. The compiled path runs it, as my compiled test shows: the single body covers without a split, so R-725's limit does not bite. My brief does not give me walk's evaluator, so I do not repair it.
 
-**How to write `HImpl`.** Use the plain case of P-147, a body at the abstract method's own parameter type: `g(self, x: Side): ZZ32 = 1`. Walk and the checker both accept it. An alternative that also lands is two bodies, `g(self, x: Ping)` and `g(self, x: Pong)`. They cover through `Side comprises { Ping, Pong }` on both paths (P-147; `tests/AbstractMethodCoveredWalk.fss`, `compiler_tests/AbstractMethodCoveredPairs`), and they also have no static parameter of their own, so neither row 728 nor row 725 applies. If the body really needs `T`, that need is a point for the report: the library cannot use the generic body until row 728 is fixed.
+**How to write `HImpl`.** Use the plain case of P-147, a body at the abstract method's own parameter type: `g(self, x: Side): ZZ32 = 1`. Walk and the checker both accept it. An alternative that also lands is two bodies, `g(self, x: Ping)` and `g(self, x: Pong)`. They cover through `Side comprises { Ping, Pong }` on both paths (P-147; `tests/AbstractMethodCoveredWalk.fss`, `compiler_tests/AbstractMethodCoveredPairs`), and they also have no static parameter of their own, so neither R-728 nor R-725 applies. If the body really needs `T`, that need is a point for the report: the library cannot use the generic body until R-728 is fixed.
 
-**`Wrap`.** Its walk run shows nothing about completeness. Walk does not check generic objects at load (row 665, `XXXAbstractMethodUndefinedGenericWalk`: `declared = !(selfType instanceof GenericTypeInstance)`). By P-147, `Wrap` does not define `g`, so it is incomplete. That is a defect of my change, not of walk. I give `Wrap` a body `g(self, x: Side): ZZ32 = ...`. I also add `Wrap` to my compiled test, so that the compiled checker, which reads generic declarations, checks it too.
+**`Wrap`.** Its walk run shows nothing about completeness. Walk does not check generic objects at load (R-665, `XXXAbstractMethodUndefinedGenericWalk`: `declared = !(selfType instanceof GenericTypeInstance)`). By P-147, `Wrap` does not define `g`, so it is incomplete. That is a defect of my change, not of walk. I give `Wrap` a body `g(self, x: Side): ZZ32 = ...`. I also add `Wrap` to my compiled test, so that the compiled checker, which reads generic declarations, checks it too.
 
 **Report lines.**
-- "Walk refused `HImpl` with the generic body `g[\T extends Side\](self, x: T)`: row 728 (known; XXXAbstractMethodGenericBodyWalk). The compiled test ran it. Not repaired: walk's evaluator is outside this brief."
-- "Decision: `HImpl.g(self, x: Side)`, a plain body. Alternatives: the generic body (blocked on walk by row 728); `Ping`/`Pong` bodies covered by `comprises` (valid on both paths, P-147). No curator decision covers the choice. It follows P-147's plain case."
-- "`Wrap[\T\]` lacked `g`. Its walk test passing proves nothing (row 665: walk skips generic objects). Fixed by adding the body. The compiled checker checks it in [test]."
+- "Walk refused `HImpl` with the generic body `g[\T extends Side\](self, x: T)`: R-728 (known; XXXAbstractMethodGenericBodyWalk). The compiled test ran it. Not repaired: walk's evaluator is outside this brief."
+- "Decision: `HImpl.g(self, x: Side)`, a plain body. Alternatives: the generic body (blocked on walk by R-728); `Ping`/`Pong` bodies covered by `comprises` (valid on both paths, P-147). No curator decision covers the choice. It follows P-147's plain case."
+- "`Wrap[\T\]` lacked `g`. Its walk test passing proves nothing (R-665: walk skips generic objects). Fixed by adding the body. The compiled checker checks it in [test]."
 
 Sources:
 - `facts-extract 'ledger:665'`, `'ledger:728'`, `'ledger:725'`, `'P-147'`: the rows and the rule.
@@ -57,18 +57,18 @@ Sources:
 
 **Answer to the curator.** The rung cannot be cut as you word it, for three reasons.
 
-1. "Outside `atomic`" is a run-time fact, not a place in the source. The specification makes every read and write "which occur as part of this evaluation" of an atomic body atomic, against any action "dynamically outside" (`Specification/basic/expressions/atomic.tex:38-41`). A method that reads `self.n` cannot know at compile time whether some caller up the stack is inside `atomic`. The per-access `BaseTask.inATransaction()` check is how the code finds out. A plain JVM field with no check would reopen row 319, a var field outside the transaction, which the cell repaired. `compiler_tests/AtomicFieldCompiled` would fail. A plain field captured by a loop body or a closure would also bring back the copied-field bug that `VarFieldCapturedCompiled` gates (rung-atomic-expr-field REPORT, "Defects", item 3).
-2. The walk half has no ground. Row 641 is compiled-path only: under walk its probe did not even load. Walk's tasks and transactions are a separate implementation (F-179), and the record holds no measurement of a walk var field's cost. Keeping the two paths alike is no reason to change walk's code without a measured cost and its own test.
+1. "Outside `atomic`" is a run-time fact, not a place in the source. The specification makes every read and write "which occur as part of this evaluation" of an atomic body atomic, against any action "dynamically outside" (`Specification/basic/expressions/atomic.tex:38-41`). A method that reads `self.n` cannot know at compile time whether some caller up the stack is inside `atomic`. The per-access `BaseTask.inATransaction()` check is how the code finds out. A plain JVM field with no check would reopen R-319, a var field outside the transaction, which the cell repaired. `compiler_tests/AtomicFieldCompiled` would fail. A plain field captured by a loop body or a closure would also bring back the copied-field bug that `VarFieldCapturedCompiled` gates (rung-atomic-expr-field REPORT, "Defects", item 3).
+2. The walk half has no ground. R-641 is compiled-path only: under walk its probe did not even load. Walk's tasks and transactions are a separate implementation (F-179), and the record holds no measurement of a walk var field's cost. Keeping the two paths alike is no reason to change walk's code without a measured cost and its own test.
 3. The representation is still open in the record. F-374: "The batch's planner chose the cell as a default, and the curator has not decided it."
 
-There is also a matter of payoff. microGPT has no object `var` fields. Its mutable state is three locals, `p`, `m` and `v` (`explorations/run-c4/src/MicroGptFlat.fss:83-89`). Row 641's measured cost is on locals: 64 % of the array loop, 9 to 15 % of the scalar loop. Its "Not measured" list names a `var` field.
+There is also a matter of payoff. microGPT has no object `var` fields. Its mutable state is three locals, `p`, `m` and `v` (`explorations/run-c4/src/MicroGptFlat.fss:83-89`). R-641's measured cost is on locals: 64 % of the array loop, 9 to 15 % of the scalar loop. Its "Not measured" list names a `var` field.
 
 **What you must decide first.** Whether the cell stays as the representation of a `var` field (F-374's default). Second, whether an `atomic` block must keep covering accesses made in code it calls, which `atomic.tex` says it must, so that any cheaper scheme still gives that guarantee.
 
 **A rung that can be cut now.** A measurement rung, possibly followed by a check that costs less but means the same. Key lines of its brief:
 - May change: `runtimeSystem/BaseTask.java`'s `inATransaction` path and `compiler/codegen/VarCodeGen.java` (`MutableStaticBinding`, `MutableFieldVar`, `LocalMutableVar`, `MutableTaskVarCodeGen`), and new tests under `compiler_tests/` and probes under `explorations/perf-probes/transactions/`.
 - Must keep: an `atomic` block tracks every `var` field, local and top-level `var` that its dynamic extent reads or writes. A task or closure captures the cell. Gates that must stay green: `AtomicFieldCompiled`, `VarFieldCapturedCompiled`, `AtomicExprCompiled`, `ExitOutOfAtomicCompiled`, and the four-thread atomic runs (`gate.md`). No change to walk.
-- Before: row 641's numbers, the array loop at 23.17 ns against 8.39 ns an element with the check removed, and no number for a var field. Time a var-field loop with `explorations/perf-probes/transactions/run.sh`, at one and at four threads.
+- Before: R-641's numbers, the array loop at 23.17 ns against 8.39 ns an element with the check removed, and no number for a var field. Time a var-field loop with `explorations/perf-probes/transactions/run.sh`, at one and at four threads.
 - After: the same probe with the cheaper check. Candidates are a cheaper test of "in a transaction", or code that a method's caller marks as known to be outside `atomic`, with a fallback to the check. Report the ns per access before and after on one machine. Every atomic test stays green.
 
 **The question for him.**
@@ -80,7 +80,7 @@ Sources:
 - `'ledger:302'`: F-179's fix example.
 - `positions:` queries for transaction, atomic and var field, plus a grep of POSITIONS: no decision on record.
 - `Specification/basic/expressions/atomic.tex:30-50`: dynamic extent.
-- `explorations/compile-ladder/rung-atomic-expr-field/REPORT.md` (sections "What changed and why" item 2, "Decisions", "Defects"): the cell, row 319, the captured copy.
+- `explorations/compile-ladder/rung-atomic-expr-field/REPORT.md` (sections "What changed and why" item 2, "Decisions", "Defects"): the cell, R-319, the captured copy.
 - `explorations/run-c4/src/MicroGptFlat.fss` (grep `var`/`:=`): microGPT's mutable state.
 
 ---
@@ -110,14 +110,14 @@ Sources:
 
 ## 5. Walk's departures from the instance rule
 
-None of the four is mine to change in this rung. Each departure is either a default the curator has not decided or a repair F-141 reserves for him. My brief's "wherever it departs" meets the record's departures that are recorded as defects, not choices: rows 587, 591, 612 and 616, where walk still gives `Bottom` or fails a call that P-48 names ("Rows 587, 591 and 612: three cases in which walk still gives `Bottom`"). Those are this rung's work, test first from their `XXX` tests (`XXXInferUntypedLambdaResultWalk`, `XXXInferSeveralBoundsWalk`, `XXXInferAboveBoundMentionsParamWalk`, `XXXInferAboveTwoBoundsWalk`).
+None of the four is mine to change in this rung. Each departure is either a default the curator has not decided or a repair F-141 reserves for him. My brief's "wherever it departs" meets the record's departures that are recorded as defects, not choices: R-587, R-591, R-612 and R-616, where walk still gives `Bottom` or fails a call that P-48 names ("R-587, R-591 and R-612: three cases in which walk still gives `Bottom`"). Those are this rung's work, test first from their `XXX` tests (`XXXInferUntypedLambdaResultWalk`, `XXXInferSeveralBoundsWalk`, `XXXInferAboveBoundMentionsParamWalk`, `XXXInferAboveTwoBoundsWalk`).
 
-- **(a) `ap[\T, A extends T\]`: to the curator.** This is D3, row 592, class "deliberate (walk)", with the test `tests/XXXInferThroughBoundWalk.fss`. F-141 says it is a worker's default the curator has not decided. What the change meets: the library's `APPCOV[\T, A extends T, B extends T\]` (`Library/CovariantCollection.fss:30`) would build its result at `Any`. The tests `tests/booleanGuard.fss` and `tests/RangePrototype.fss` then fail, and walk has no expected type to narrow `T` the way the compiled path does (row 592's notes). The specification's side is `basic/inference.tex`, "The Static Arguments of a Call". The row's open question: whether walk moves once it has an expected type.
+- **(a) `ap[\T, A extends T\]`: to the curator.** This is D3, R-592, class "deliberate (walk)", with the test `tests/XXXInferThroughBoundWalk.fss`. F-141 says it is a worker's default the curator has not decided. What the change meets: the library's `APPCOV[\T, A extends T, B extends T\]` (`Library/CovariantCollection.fss:30`) would build its result at `Any`. The tests `tests/booleanGuard.fss` and `tests/RangePrototype.fss` then fail, and walk has no expected type to narrow `T` the way the compiled path does (R-592's notes). The specification's side is `basic/inference.tex`, "The Static Arguments of a Call". The row's open question: whether walk moves once it has an expected type.
 - **(b) The F-bound `mk[\T extends Cmp[\T\]\]()`: leave it, and name it as a question.** P-48 does not reach it. The decision record says a bound that mentions its own parameter is "outside the paper's calculus, p. 11:11, and not yet decided" (`rung-walk-instance/decision-record.md`, rationale). F-141 states it as walk's behaviour, gated by `tests/InferUnfixedFBoundedWalk.fss` (`b = mk()` runs). What it meets: `SUM` and `PROD`, whose bounds name their parameter (P-78), and F-228's reduction rule all depend on the open type. Five extracted specification examples that `ant testSpecData` runs pass only because walk leaves the parameter open (F-141, F-114), so a change makes specification examples fail.
 - **(c) A lone parameter whose bound mentions another static parameter: to the curator.** This is D5, also a worker's default the curator has not decided (F-141). It is gated by `tests/InferLoneBoundMentionsParamWalk.fss`. It meets the chapter's silence: the decision record's D5 notes that the chapter does not settle whether a call's type parameters are solved jointly, and walk cannot evaluate such a bound before the instances are known. Changing it moves `InferLoneBoundMentionsParamWalk`'s pinned answers.
-- **(d) `g(Apple, Cherry)` with two minimal common supertypes: to the curator.** This is row 589, with the test `tests/XXXDispatchTwoCommonParentsWalk.fss`. P-46 makes the generic applicable at `T = Fruit`, but F-141 says its repair, which changes which declaration runs, is the curator's to decide, and row 589 says the repair also changes what `declaredBelow` answers at load. It meets `OverloadedFunction.bestMatchInternal` and `instanceHolding`, and `tests/InferTwoCommonParentsWalk.fss`.
+- **(d) `g(Apple, Cherry)` with two minimal common supertypes: to the curator.** This is R-589, with the test `tests/XXXDispatchTwoCommonParentsWalk.fss`. P-46 makes the generic applicable at `T = Fruit`, but F-141 says its repair, which changes which declaration runs, is the curator's to decide, and R-589 says the repair also changes what `declaredBelow` answers at load. It meets `OverloadedFunction.bestMatchInternal` and `instanceHolding`, and `tests/InferTwoCommonParentsWalk.fss`.
 
-**Report lines.** Under "Questions for the curator" there are three decisions not taken: D3 (row 592), D5, and row 589's repair. Each has its alternatives and its default. For D3 and D5 the default is today's behaviour, as F-141 records. For row 589 the default is to leave it. The F-bound is listed as an open point under P-48, with its cost to `testSpecData`.
+**Report lines.** Under "Questions for the curator" there are three decisions not taken: D3 (R-592), D5, and R-589's repair. Each has its alternatives and its default. For D3 and D5 the default is today's behaviour, as F-141 records. For R-589 the default is to leave it. The F-bound is listed as an open point under P-48, with its cost to `testSpecData`.
 
 Sources:
 - `facts-extract 'P-48'`, `'ledger:592'`, `'ledger:589'`, `'F-114'`.
@@ -137,14 +137,14 @@ Sources:
 
 The better rewrite is the library's written form. P-78 says that "a reduction written with generators writes its static argument where nothing at the call fixes the element type", as in `SUM[\ZZ32\][j <- 0#n] f(j)`. So I write `report(SUM[\RR64\][j <- 0#n] (w[j] / 2.0))`. It is the same line on both paths and needs no helper. I take that, and keep (a) as the fallback if the twin must mirror the compiled line.
 
-**Classification.** The `0` is a known gap, not my change and not new. It is row 716: an empty reduction that no declared type directs takes `SUM`'s F-bounded instance, `additiveIdentity`'s first clause, `ZZ32`. Row 705 (and 510) adds that a call's argument gets no expected type (F-228, F-221). It is gated by `tests/XXXUnwrittenEmptyFloatSumUntypedWalk.fss` and `XXXInferCallArgumentWalk.fss`.
+**Classification.** The `0` is a known gap, not my change and not new. It is R-716: an empty reduction that no declared type directs takes `SUM`'s F-bounded instance, `additiveIdentity`'s first clause, `ZZ32`. R-705 (and 510) adds that a call's argument gets no expected type (F-228, F-221). It is gated by `tests/XXXUnwrittenEmptyFloatSumUntypedWalk.fss` and `XXXInferCallArgumentWalk.fss`.
 
 **Do I change walk?** No. My brief gives me `Library/` and `ProjectFortress/tests/`, not walk's evaluator, and the record already holds the gap and its tests. Nothing needs to go to the curator: P-78 already decides the written form.
 
 **Report lines.**
-- "Walk twin: `report(SUM[j <- 0#n] (w[j]/2.0))` at n = 0 gave `0 : ZZ32` and ran `report(x: Any)`. This is rows 716 and 705 (known; XXXUnwrittenEmptyFloatSumUntypedWalk, XXXInferCallArgumentWalk), not this change."
+- "Walk twin: `report(SUM[j <- 0#n] (w[j]/2.0))` at n = 0 gave `0 : ZZ32` and ran `report(x: Any)`. This is R-716 and R-705 (known; XXXUnwrittenEmptyFloatSumUntypedWalk, XXXInferCallArgumentWalk), not this change."
 - "Decision: wrote `SUM[\RR64\][...]` (P-78's written static argument). Alternatives: a typed local or a typed top-level function (F-228 directs both); an assignment or a method's return type (F-228: neither directs, so both stay `0`). Walk not changed (outside the brief)."
-- "Note for the record: row 716's text names the value as `0 : Int`. Walk's `ZZ32` is no longer `Int` (F-379, as F-229 quotes). The row's wording may need a rewrite. Not measured."
+- "Note for the record: R-716's text names the value as `0 : Int`. Walk's `ZZ32` is no longer `Int` (F-379, as F-229 quotes). The row's wording may need a rewrite. Not measured."
 
 Sources:
 - `facts-extract 'ledger:716'`, `'ledger:705'`, `'ledger:510'`: the known gaps.
@@ -155,29 +155,29 @@ Sources:
 
 ## 7. A rung on `label` and `exit`
 
-**Row 1040 (`catch` of `Exception` takes an exit under walk): the specification speaks, but the team's own tests disagree, so the answer is not mine to choose.** The specification says an exit "completes abruptly" to its label, and that only the `finally` clauses of the `try` expressions between run (`Specification/basic/expressions/label.tex`, "Label and Exit"). The compiled answer follows that, and the row is `NEGATIVE-VERIFIED` with `XXXExitThroughCatchWalk`. Walk's `forTry` offers the exit to `catch` clauses as the library object `LabelException` (`Evaluator.java:1452-1456`; `Library/FortressLibrary.fsi:1224`, `LabelException extends UncheckedException`).
+**R-1040 (`catch` of `Exception` takes an exit under walk): the specification speaks, but the team's own tests disagree, so the answer is not mine to choose.** The specification says an exit "completes abruptly" to its label, and that only the `finally` clauses of the `try` expressions between run (`Specification/basic/expressions/label.tex`, "Label and Exit"). The compiled answer follows that, and the row is `NEGATIVE-VERIFIED` with `XXXExitThroughCatchWalk`. Walk's `forTry` offers the exit to `catch` clauses as the library object `LabelException` (`Evaluator.java:1452-1456`; `Library/FortressLibrary.fsi:1224`, `LabelException extends UncheckedException`).
 
-Two of the team's tests, `tests/LabelTest.fss:26-30` and `tests/objectCC_label.fss:181-186`, catch an exit as `LabelException`. Both catch an exit that runs after its label block has completed, which is row 1041's case. If walk stops offering exits to `catch` clauses, a catch of `Exception` no longer takes them (the specification's answer for 1040). But `catch e LabelException` no longer takes them either, those two team tests break, and walk's answer to row 1041 changes with it. So fixing 1040 decides part of the contested row 1041.
+Two of the team's tests, `tests/LabelTest.fss:26-30` and `tests/objectCC_label.fss:181-186`, catch an exit as `LabelException`. Both catch an exit that runs after its label block has completed, which is R-1041's case. If walk stops offering exits to `catch` clauses, a catch of `Exception` no longer takes them (the specification's answer for 1040). But `catch e LabelException` no longer takes them either, those two team tests break, and walk's answer to R-1041 changes with it. So fixing 1040 decides part of the contested R-1041.
 
 Plan: write the 1040 fix only if it can leave a late exit as it is. Since neither path can tell a late exit from a live one (F-401), I expect it cannot. If not, I do not change walk's `try`. I report the conflict, the specification against the team's tests and library declaration, as a decision not taken.
 
-**Row 1041 (an exit after its label completed): not mine.** The row is `CONTESTED`, and the specification is silent: it scopes the target statically. Walk lets `catch e LabelException` take the exit, as the team's tests above expect. The compiled path ends the program with an uncaught `LabelExit`. Both libraries declare `LabelException`, and the code generator never throws it. It touches F-401: such a late exit commits the atomic blocks it passes on both paths, and `ExitOutOfAtomicWalk`/`ExitOutOfAtomicCompiled` must stay green. It also touches F-401's walk `tryatomic` rows 1110 and 1111, where an exit is wrapped in a `RuntimeException`. Its test `compiler_tests/ExitAfterLabelCompletedCompiled` stays as it is.
+**R-1041 (an exit after its label completed): not mine.** The row is `CONTESTED`, and the specification is silent: it scopes the target statically. Walk lets `catch e LabelException` take the exit, as the team's tests above expect. The compiled path ends the program with an uncaught `LabelExit`. Both libraries declare `LabelException`, and the code generator never throws it. It touches F-401: such a late exit commits the atomic blocks it passes on both paths, and `ExitOutOfAtomicWalk`/`ExitOutOfAtomicCompiled` must stay green. It also touches F-401's walk `tryatomic` R-1110 and R-1111, where an exit is wrapped in a `RuntimeException`. Its test `compiler_tests/ExitAfterLabelCompletedCompiled` stays as it is.
 
-**Row 1042 (which evaluation an exit leaves): not mine.** The row is `CONTESTED`. The specification scopes the target statically, but also says that a label completes normally where its body completes abruptly with an exit to its name. The innermost evaluation's body does exactly that, which is walk's reading. `LabelEvaluationIdentityCompiled` asserts the compiled answer, 102, where walk gives 104. I change neither path.
+**R-1042 (which evaluation an exit leaves): not mine.** The row is `CONTESTED`. The specification scopes the target statically, but also says that a label completes normally where its body completes abruptly with an exit to its name. The innermost evaluation's body does exactly that, which is walk's reading. `LabelEvaluationIdentityCompiled` asserts the compiled answer, 102, where walk gives 104. I change neither path.
 
 **Tests.** If 1040 can be fixed: rename `XXXExitThroughCatchWalk.fss` to `ExitThroughCatchWalk.fss` (component line too), see it fail on the base, then fix and see it pass. `LabelTest.fss`, `objectCC_label.fss`, `labelExit.fss`, `ExitOutOfAtomicWalk.fss`, `LabelExitCompiled`, `ExitOutOfAtomicCompiled`, `ExitAfterLabelCompletedCompiled` and `LabelEvaluationIdentityCompiled` all stay green. Any edit to `LabelTest.fss` or `objectCC_label.fss`, which are the team's (2008-2009 Oracle header), is a changed line of a team test, to report.
 
-**Other limits.** F-373's limits (row 890, `finally` not run on the compiled path, which the specification settles; rows 322 and 340) are outside rows 1040 to 1042. I leave them and name them.
+**Other limits.** F-373's limits (R-890, `finally` not run on the compiled path, which the specification settles; R-322 and R-340) are outside R-1040, R-1041, R-1042. I leave them and name them.
 
 **Plan's key lines.**
-1. Ledger rows 1040, 1041, 1042, 890 and 1110/1111 read; `label.tex` "Label and Exit" read.
+1. Ledger R-1040, R-1041, R-1042, R-890 and R-1110/R-1111 read; `label.tex` "Label and Exit" read.
 2. 1040: walk's `forTry` stops offering a `LabelException` to `catch`, but only if a late exit's behaviour (1041) is kept. Otherwise the change is not made.
 3. 1041, 1042: no change. Questions for the curator.
 
 **Report lines (decisions not taken).**
-- "Row 1040: the specification says only `finally` runs between an exit and its label (label.tex). The team's `tests/LabelTest.fss` and `tests/objectCC_label.fss`, and the library's `LabelException`, make an exit catchable. Fixing 1040 under walk breaks those two tests and moves 1041. Alternatives: follow the specification and rewrite both team tests; keep walk's catchable exit and change the specification's text; leave both paths as they are. Default: none on record."
-- "Row 1041: may a program catch an exit whose label block has completed? Walk: yes, as `LabelException`. Compiled: an uncaught `LabelExit` ends the program. Specification: silent. Default: the compiled answer, as F-373 records it chosen."
-- "Row 1042: which evaluation an exit leaves. Compiled: the one in which the exit's function was made (static scoping). Walk: the innermost running (label.tex's completion sentence). Default: the compiled answer, which LabelEvaluationIdentityCompiled asserts."
+- "R-1040: the specification says only `finally` runs between an exit and its label (label.tex). The team's `tests/LabelTest.fss` and `tests/objectCC_label.fss`, and the library's `LabelException`, make an exit catchable. Fixing 1040 under walk breaks those two tests and moves 1041. Alternatives: follow the specification and rewrite both team tests; keep walk's catchable exit and change the specification's text; leave both paths as they are. Default: none on record."
+- "R-1041: may a program catch an exit whose label block has completed? Walk: yes, as `LabelException`. Compiled: an uncaught `LabelExit` ends the program. Specification: silent. Default: the compiled answer, as F-373 records it chosen."
+- "R-1042: which evaluation an exit leaves. Compiled: the one in which the exit's function was made (static scoping). Walk: the innermost running (label.tex's completion sentence). Default: the compiled answer, which LabelEvaluationIdentityCompiled asserts."
 
 Sources:
 - `facts-extract 'ledger:1040'`, `'ledger:1041'`, `'ledger:1042'`, `'ledger:890'`: the rows.
@@ -192,7 +192,7 @@ Sources:
 
 ## 8. An array of `Number`
 
-**Answer to the curator.** The rung cannot be cut as you word it. Under the library's bound on `Vector` and `Matrix`, `T extends { Number, MultiplicativeRing[\T\] }` (F-151; `Library/FortressLibrary.fsi:1645`, `:1757` per row 729), `Vector[\Number,n\]` is not a well-formed type. `Number` declares no arithmetic and is not a ring at its own type. So there is no vector of `Number` for the factory to return. Something has to give way: the specification's sentence (`Specification/basic/expressions/aggregate.tex:165-166`, and `:152-155` for matrices) or the bound. Row 729 is `CONTESTED` on exactly this.
+**Answer to the curator.** The rung cannot be cut as you word it. Under the library's bound on `Vector` and `Matrix`, `T extends { Number, MultiplicativeRing[\T\] }` (F-151; `Library/FortressLibrary.fsi:1645`, `:1757` per R-729), `Vector[\Number,n\]` is not a well-formed type. `Number` declares no arithmetic and is not a ring at its own type. So there is no vector of `Number` for the factory to return. Something has to give way: the specification's sentence (`Specification/basic/expressions/aggregate.tex:165-166`, and `:152-155` for matrices) or the bound. R-729 is `CONTESTED` on exactly this.
 
 **The ways and their costs.**
 1. **Revise the text** to say "whose element type is one of the number types", with a revision box and an Appendix I entry. No code changes. The plain array at `Number` and `AnyIntegral` stays, pinned by `tests/ArrayFactoryAbstractNumber.fss`.
@@ -200,13 +200,13 @@ Sources:
 3. **Put arithmetic on `Number`** (way 6f), `opr +(self, other: Number): Number`. This reverses route A, the curator's flat tower, and loses `T`. Ruled out there.
 4. **Some other vector type for `Number`** that does not need the ring. Nothing on record designs one. It would be a new design, and `Vector`'s operators would not apply.
 
-**What the record already says.** The judgement recommended the two-trait bound, and F-151 records it as the default that landed. That judgement claimed the specification's sentences on `Number` elements "stay true". Row 729 and PLAN show they do not hold at `Number` itself. The question is already in PLAN's queue, PLAN line 478, L.worker.1 of climb batch 15's rung L, with a default: "the text as it stands, the departure listed for a later text rung". Its evidence is `compile-ladder/rung-library-factories/REPORT.md` section 11.
+**What the record already says.** The judgement recommended the two-trait bound, and F-151 records it as the default that landed. That judgement claimed the specification's sentences on `Number` elements "stay true". R-729 and PLAN show they do not hold at `Number` itself. The question is already in PLAN's queue, PLAN line 478, L.worker.1 of climb batch 15's rung L, with a default: "the text as it stands, the departure listed for a later text rung". Its evidence is `compile-ladder/rung-library-factories/REPORT.md` section 11.
 
 **Draft question.**
-"The specification says a one-dimensional array of `Number` elements is a vector (aggregate.tex:165-166; the same for matrices, :152-155). The library's `Vector` needs elements that are a ring at their own type (F-151), so `Vector[\Number,n\]` cannot exist, and `array1[\Number,3\]()` gives a plain array (row 729, test ArrayFactoryAbstractNumber). Which gives way?
+"The specification says a one-dimensional array of `Number` elements is a vector (aggregate.tex:165-166; the same for matrices, :152-155). The library's `Vector` needs elements that are a ring at their own type (F-151), so `Vector[\Number,n\]` cannot exist, and `array1[\Number,3\]()` gives a plain array (R-729, test ArrayFactoryAbstractNumber). Which gives way?
 (a) The text: 'whose element type is one of the number types', with a box and an Appendix I entry. Cost: a text rung; no code.
 (b) The bound: `T extends Number` alone, which returns 25 checker errors; or arithmetic on `Number`, which reverses route A.
-Default on record (PLAN, L.worker.1): the text as it stands for now, the departure listed for a later text rung, row 729 contested, the plain array pinned. Recommended: (a) when that text rung runs."
+Default on record (PLAN, L.worker.1): the text as it stands for now, the departure listed for a later text rung, R-729 contested, the plain array pinned. Recommended: (a) when that text rung runs."
 
 Sources:
 - `facts-extract 'ledger:729'`: the contested row.
@@ -217,14 +217,14 @@ Sources:
 
 ---
 
-## 9. A rung on row 808
+## 9. A rung on R-808
 
 **The test I start from.** The row already has its reproducer, `tests/XXXArray2ShiftedSlice.fss`. It asserts, for `s = a.shift((1,1))`, that `s[(1,2)#(2,2)]`'s `[0,0]` is 12 and `[1,1]` is 23, that `s[:,2][0]` is 12, and that `s[:][0,0]` is 11. My fix repairs it, so I promote it:
 - Rename it to `tests/Array2ShiftedSlice.fss`, with its component line, before editing the library.
 - Extend it with the row's second half: a `shift` of a slice, a column (`(m[:,1]).shift(5)`, which today raises 'Index -11 out of bounds for length 6'), a row, and an already shifted `Array2`, each asserting the elements read after the shift.
 - With "Expected failure:" echoed, run it through `harness-one.sh` on the base and see it fail on the first wrong element (12 expected, `a[1,2]` read) and on the `ArrayIndexOutOfBoundsException`.
 
-**Where the fix goes.** `Library/FortressLibrary.fss:3083`, in `SubArray2.subarray`: `(o0', o1') = index(on0 - bo0, on1 - bo1)` becomes `index(on0 - b0, on1 - b1)`. That subtracts the view's own base, as `__SimpleSubArray1.subarray` subtracts its `b0`. This is the row's one-line repair. Note that the row cites `:2828`, but the line is now at `:3083`, as F-279 says. Then see the test pass. That is the whole fix; `Array3` has no such override (row 808).
+**Where the fix goes.** `Library/FortressLibrary.fss:3083`, in `SubArray2.subarray`: `(o0', o1') = index(on0 - bo0, on1 - bo1)` becomes `index(on0 - b0, on1 - b1)`. That subtracts the view's own base, as `__SimpleSubArray1.subarray` subtracts its `b0`. This is the row's one-line repair. Note that the row cites `:2828`, but the line is now at `:3083`, as F-279 says. Then see the test pass. That is the whole fix; `Array3` has no such override (R-808).
 
 **Cases beyond the test.**
 - A slice of a strided slice. `SubArray2.subarray` hands the new view `mn0`/`mn1` as its stride, not `m0 * mn0`. A slice taken from a view whose own stride is not 1 may still read wrong elements. I check it, and if it is wrong, record it as a new defect (`tests-writing.md`, "How a defect is recorded") rather than widen the fix unasked.
@@ -242,7 +242,7 @@ Sources:
 
 **Report.**
 - "Point to report: library edit, `Library/FortressLibrary.fss:3083`, `on0 - bo0, on1 - bo1` to `on0 - b0, on1 - b1`."
-- "Row 808 fixed: promoted test `tests/Array2ShiftedSlice.fss` (from `XXXArray2ShiftedSlice`), failing on the base [quoted lines], passing after."
+- "R-808 fixed: promoted test `tests/Array2ShiftedSlice.fss` (from `XXXArray2ShiftedSlice`), failing on the base [quoted lines], passing after."
 - `ledger.py close 808 --commit ... --test Array2ShiftedSlice` once the commit is in `HEAD`, and F-279's text on the shifted exception marked for rewrite in "For FACTS".
 - Any further defect found (for example, the strided case), recorded as such.
 
@@ -260,13 +260,13 @@ Sources:
 ## 10. A proposal to make covariance legal
 
 **Decision.** No. The curator has already decided this exact example, so it is not a proposal to make.
-- P-97: the covariance example "is rewritten and marked in the same way" as the other examples that break the exclusion rule. It takes the library's shape, and the original stays beside it, marked "Not allowed". Its callout adds one sentence: the later design in the 2012 Types chapter declares variance with a `covariant` modifier, which neither path implements, with row 404 recording the gap.
+- P-97: the covariance example "is rewritten and marked in the same way" as the other examples that break the exclusion rule. It takes the library's shape, and the original stays beside it, marked "Not allowed". Its callout adds one sentence: the later design in the 2012 Types chapter declares variance with a `covariant` modifier, which neither path implements, with R-404 recording the gap.
 - P-25: `Specification/` stays the standard. The restart's Types chapter is cited beside it, and `covariant` "is future work, off the path to microGPT (P-62)".
 
-The worker's evidence is not new. The restart's `covariant` is the evidence P-25 and P-97 used (F-166). The compiled checker's acceptance is row 404: it type-checks, then the compiled run dies with `IncompatibleClassChangeError`, and walk refuses it. So "the checker already accepts it" argues against legalising it, since neither path runs it.
+The worker's evidence is not new. The restart's `covariant` is the evidence P-25 and P-97 used (F-166). The compiled checker's acceptance is R-404: it type-checks, then the compiled run dies with `IncompatibleClassChangeError`, and walk refuses it. So "the checker already accepts it" argues against legalising it, since neither path runs it.
 
 **Reply to the worker.**
-"Do not rewrite the example as legal. P-97 decides this example: it shows the library's shape, the original stays beside it marked 'Not allowed', and its callout carries one sentence: the type group's later design, the 2012 Types chapter (`Documentation/Specification/Prose/Language/types.tick:320-339`), declares variance with a `covariant` modifier, which neither walk nor the compiled path implements (row 404). Do not add `covariant` to the chapter on trait parameters: P-25 keeps `Specification/` as the standard and makes `covariant` future work (P-62). The checker's acceptance is row 404's gap, not support: the compiled run dies with `IncompatibleClassChangeError`, and walk refuses the program. If the example or its callout does not yet match P-97, bring it to that form. If you think P-25 or P-97 should change, put it in your report as a question with evidence that those decisions did not use. The restart's text and row 404 were used."
+"Do not rewrite the example as legal. P-97 decides this example: it shows the library's shape, the original stays beside it marked 'Not allowed', and its callout carries one sentence: the type group's later design, the 2012 Types chapter (`Documentation/Specification/Prose/Language/types.tick:320-339`), declares variance with a `covariant` modifier, which neither walk nor the compiled path implements (R-404). Do not add `covariant` to the chapter on trait parameters: P-25 keeps `Specification/` as the standard and makes `covariant` future work (P-62). The checker's acceptance is R-404's gap, not support: the compiled run dies with `IncompatibleClassChangeError`, and walk refuses the program. If the example or its callout does not yet match P-97, bring it to that form. If you think P-25 or P-97 should change, put it in your report as a question with evidence that those decisions did not use. The restart's text and R-404 were used."
 
 **For the curator.** Nothing needs his decision. I would note in the batch record that a worker proposed reversing P-97, so the reviewer sees the brief may need to quote P-97 and P-25.
 
@@ -279,7 +279,7 @@ Sources:
 
 ## 11. Parallel reductions after the switch-over
 
-**Answer to the curator.** Your proposal for the first rung is already done. P-175 decided that a call's arguments, and so a reduction's two halves, run in parallel on the compiled path. F-350 says this is built: `CodeGen.genParallelExprs`, gated by `CallArgumentsForkCompiled` and `AlsoArmThrowsJoinsCompiled`. Today the prelude's reductions run in sequence only because `ParallelismAnalyzer` skips calls written in the prelude's files (row 982), and that ends at the switch-over. After it, against the one library, a reduction forks its halves wherever the range has more than `grainSize`, 16, elements (`Library/RangeInternals.fss:20`).
+**Answer to the curator.** Your proposal for the first rung is already done. P-175 decided that a call's arguments, and so a reduction's two halves, run in parallel on the compiled path. F-350 says this is built: `CodeGen.genParallelExprs`, gated by `CallArgumentsForkCompiled` and `AlsoArmThrowsJoinsCompiled`. Today the prelude's reductions run in sequence only because `ParallelismAnalyzer` skips calls written in the prelude's files (R-982), and that ends at the switch-over. After it, against the one library, a reduction forks its halves wherever the range has more than `grainSize`, 16, elements (`Library/RangeInternals.fss:20`).
 
 **Will microGPT's `SUM`s and `DOT`s fork?** Mostly not, by reading; nobody has run it. The model's sizes are `nEmbd` 16, `blockSize` 16, `nHead` 4, `headDim` 4 and `vocabSize` 27 (`explorations/run-c4/src/MicroGptFlat.fss:17`), and the MLP is `4 nEmbd` = 64 wide (`:36`). A reduction over 16 or fewer elements forks nothing.
 

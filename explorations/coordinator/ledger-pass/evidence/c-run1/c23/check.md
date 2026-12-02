@@ -1,6 +1,6 @@
 # Check of chunk c23 (base c124c6b65)
 
-mech.py: "MECH: 5 lines, 0 failing, every check passes." Read at the base: `OverloadingOracle.scala:83`, `:190`; `Papers/Types/overloading-check.tick:176-184`; `OverloadedFunction.java:1006-1016`, `:1225-1240`; `compiler_tests/XXXOverloadReturnObjectDomain.test`, `XXXComprisesMeetGenericTrait.fss` and its two `.test` files, `XXXFunctionalMethodOverloadSelfLast.fss` and its two `.test` files; `tests/XXXGenericPairWhereExcludesTogetherWalk.fss`; `explorations/compile-ladder/rung-overloading-checker/SKEPTIC.md` sections 2 and 5; `explorations/compile-ladder/rung-codegen-where/SKEPTIC.md` section 6; rows 537, 565, 677, 740 of the ledger; POSITIONS P-151.
+mech.py: "MECH: 5 lines, 0 failing, every check passes." Read at the base: `OverloadingOracle.scala:83`, `:190`; `Papers/Types/overloading-check.tick:176-184`; `OverloadedFunction.java:1006-1016`, `:1225-1240`; `compiler_tests/XXXOverloadReturnObjectDomain.test`, `XXXComprisesMeetGenericTrait.fss` and its two `.test` files, `XXXFunctionalMethodOverloadSelfLast.fss` and its two `.test` files; `tests/XXXGenericPairWhereExcludesTogetherWalk.fss`; `explorations/compile-ladder/rung-overloading-checker/SKEPTIC.md` sections 2 and 5; `explorations/compile-ladder/rung-codegen-where/SKEPTIC.md` section 6; R-537, R-565, R-677, R-740 of the ledger; POSITIONS P-151.
 
 ## 413 (keep): pass
 `OverloadSet.java:1873` and `:1850-1851` hold their words (mech evidence); the one commit since, 1bc0a9083, changes one line elsewhere.
@@ -20,7 +20,7 @@ No commit since the row touches the overload code generation; its siblings and t
 
 ## 566 (rewrite): pass
 - Fidelity: `XXXComprisesMeetGenericTrait.fss` declares `tag(self)` in `S[\X\]`, `T[\X\]`, `V[\X\]` and `object Vo extends V[\ZZ32\]`; `ComprisesMeetGenericTraitLink.test` is `link`; the run test is `run_out_does_not_contain=PASS`. Nothing lost; batch story gone.
-- Cold read: "Row 546's family" leans on row 546, but the named reproducer holds the program. Optional, not a failure: "Row 546's family as functional methods (`tag(self)` in `S[\X\]` and `T[\X\]`, closed by `comprises`, and in their meet `V[\X\]`; `object Vo extends V[\ZZ32\]`)".
+- Cold read: "R-546's family" leans on R-546, but the named reproducer holds the program. Optional, not a failure: "R-546's family as functional methods (`tag(self)` in `S[\X\]` and `T[\X\]`, closed by `comprises`, and in their meet `V[\X\]`; `object Vo extends V[\ZZ32\]`)".
 
 ## 571 (keep): pass
 The refused note (climb-batch-11 RECORD.md:143) is in the line in substance ("A cover through `comprises` clauses with self second stops so too, 'mark?1'").
@@ -32,7 +32,7 @@ The refused note (climb-batch-11 RECORD.md:143) is in the line in substance ("A 
   `It links (`FunctionalMethodOverloadSelfLastLink`). Object `C extends A` declares `pick(n: N1, s: S0, self)` (`C0`) and `pick(n: N1, s: S1, self)` (`C1`) beside `A`'s `pick(n: N0, s: S1, self)`. The run prints `REACHED`, then dies on `pick(N1o, S0o, C)`, whose one applicable declaration is `C0`: 'ClassCastException: class ...$C cannot be cast to class ...$N1'; walk runs `C1`, `C0`. With self first the same program passes (`explorations/compile-ladder/rung-overloading-checker/SKEPTIC.md` section 5). Not traced. full text: history, row 573`
 
 ## 787 (rewrite): pass
-- Fidelity: `OverloadedFunction.java:1013` is the `where` test in `domainsExcludeTogether` (:1006) and `:1238` the same in `genericMeetCovered` (:1234), both `return false`; the refusal 'fails the Meet Rule' is at :901. Row 740 is FIXED (14e91723f).
+- Fidelity: `OverloadedFunction.java:1013` is the `where` test in `domainsExcludeTogether` (:1006) and `:1238` the same in `genericMeetCovered` (:1234), both `return false`; the refusal 'fails the Meet Rule' is at :901. R-740 is FIXED (14e91723f).
 - Nothing lost: `:943` and `:1158` false (moved, now :1013 and :1238); the bad pin 84957e6ef replaced by the base; "refused on 612869b4a" and the codegen stop go to the history, the stop being stale after c324b841c.
 - Cold read: `P`, `Q`, `Box` are in the reproducer. Optional, not a failure: after the claim's example in the notes, "(`trait P[\T\] excludes { Q[\T\] }`, `object Box[\T\]`: `Box` fixes one `T` for both)".
 
@@ -40,9 +40,9 @@ The refused note (climb-batch-11 RECORD.md:143) is in the line in substance ("A 
 The question is narrow (one program, one compile), runs from the main tree, and each outcome maps to a line (NEGATIVE-VERIFIED with an `XXX` compiled test) or a close (RETIRED, a status the template defines), or a rewrite.
 
 ## 871 (rewrite): FAIL (reproducer, cold read)
-- Fidelity holds against `rung-codegen-where/SKEPTIC.md` section 6: `SkWhereOverloadPlain` new compiled 'named cat', 'int', 'named cat', walk the same; `SkWhereOverloadPlainBound` 'Invalid overloading of pick …'; `SkWhereOverload` 'There are multiple declarations of h with the same parameter type: U', walk refused at load; `SkWhereOverloadBound` 'java.util.zip.ZipException: duplicate entry …' (row 537). Row 677 is FIXED (2b1cd8e63). Nothing lost; "since rung G" gone.
+- Fidelity holds against `rung-codegen-where/SKEPTIC.md` section 6: `SkWhereOverloadPlain` new compiled 'named cat', 'int', 'named cat', walk the same; `SkWhereOverloadPlainBound` 'Invalid overloading of pick …'; `SkWhereOverload` 'There are multiple declarations of h with the same parameter type: U', walk refused at load; `SkWhereOverloadBound` 'java.util.zip.ZipException: duplicate entry …' (R-537). R-677 is FIXED (2b1cd8e63). Nothing lost; "since rung G" gone.
 - Failure 1 (Reproducer): the cell is `none` and the notes give `bin/fortress compile` with no program: the programs live only in the skeptic's scratch, and the line names neither them nor their record. Source: SKEPTIC.md section 6's table.
-- Failure 2 (cold read): the claim's "which it refuses" reads as refusing `pick(z: ZZ32)`; the notes do not say what the fix should give (each `where` pair its header twin's answer); "(then row 537)" and "the same reading in a body" are unresolved. A worker meets each.
+- Failure 2 (cold read): the claim's "which it refuses" reads as refusing `pick(z: ZZ32)`; the notes do not say what the fix should give (each `where` pair its header twin's answer); "(then R-537)" and "the same reading in a body" are unresolved. A worker meets each.
 - Correction, the claim (291 characters):
   `the compiled overloading check reads no `where` constraint on a function's own static parameter as a bound: it accepts `pick[\U\](u: U): String where { U extends Named }` beside `pick(z: ZZ32): String`, but refuses the pair with `U extends Named` in the header, 'Invalid overloading of pick'`
 - Correction, the notes (691 characters; row 1155 of 1,200):

@@ -1,4 +1,4 @@
-<!-- The probes of climb batch 32's planner, 2026-11-15, for the record `coordinator/CLIMB-BATCH-32.md`: each candidate gap of the model's notation (ledger rows 133, 177, 5, 84, 156, 142, 158, 731, 758 and 50) reproduced as a small program on the base build's code (`/home/user/fortress-base33`, `84f1c37190`), under walk and, where the gap is the compiled path's, under `fortress compile`; one trial build with three one-line edits of the parser, which shows what stands behind rows 133, 177 and 5; the briefing keys; the disk. The programs are in `probes/` beside this file. They ran in the planner's own worktree, `/home/user/fortress-plan32`, seeded from the base build and removed after; the base's compiled runs went through `old-fortress.sh` with a private caches folder. No suite, no stage of the gate and no timing was run. -->
+<!-- The probes of climb batch 32's planner, 2026-11-15, for the record `coordinator/CLIMB-BATCH-32.md`: each candidate gap of the model's notation (ledger R-133, R-177, R-5, R-84, R-156, R-142, R-158, R-731, R-758 and R-50) reproduced as a small program on the base build's code (`/home/user/fortress-base33`, `84f1c37190`), under walk and, where the gap is the compiled path's, under `fortress compile`; one trial build with three one-line edits of the parser, which shows what stands behind R-133, R-177 and R-5; the briefing keys; the disk. The programs are in `probes/` beside this file. They ran in the planner's own worktree, `/home/user/fortress-plan32`, seeded from the base build and removed after; the base's compiled runs went through `old-fortress.sh` with a private caches folder. No suite, no stage of the gate and no timing was run. -->
 
 # Probes for climb batch 32
 
@@ -29,24 +29,24 @@ Under walk, `bin/fortress P.fss` from `probes/`, with the call set up as the ski
 | 731 | `P731b.fss`: `compiler_tests/InferBigOperatorExpectedType.fss` with every bound `Number` made `StandardTotalOrder[\T\]`, `fortress compile` | `P731b.fss:30:15-39: Could not check call to operator BIG LAST - [\T extends CompilerAlgebra.StandardTotalOrder[\T\]\]()->Red[\T\] is not applicable to an argument of type ().`, the one error. `P731.fss`, an earlier form with the object's bound left `Number`, prints an error of its own first. |
 | 758 | `P758.fss`: `useOne(count)` for `count[\F extends Object\](b: Box[\F\]): ZZ32`, `fortress compile` | `P758.fss:4:8-22: F is not in the kind env [][][]` |
 
-## 3. One trial build: what stands behind rows 133, 177 and 5
+## 3. One trial build: what stands behind R-133, R-177 and R-5
 
 Three edits in the planner's worktree, then `ant compileAll` (`BUILD SUCCESSFUL`, 55 s), the library order, and the programs again. The edits are scratch; no rung copies them unread.
 
-- **Row 133.** `parser/Parameter.rats:171`: the `/` that the component's rule has at `:141`, added before `caret`. `P133.fss` then printed `103` under walk: the api's declaration parses, and the importing program's `y^T` runs it. Nothing stands behind the row under walk.
-- **Row 177.** `parser_util/SyntaxChecker.java:179`: `|| lvb.isMutable()` taken out of the condition. `P177.fss` printed `4` under walk; `C177.fss`, the same program, compiled and printed `4`. So both paths already run an untyped mutable local, and the check is all that refuses it. One neighbour showed: `P177b.fss`, `var q = [1.0 2.0]`, stopped under walk with `Can't infer element type for array construction`, which is the array literal's own need of a declared type at a local, not the `var`'s (row 49). After these probes the check of 2026-11-15 (`coordinator/climb-batch-32-review.md`, finding 1) found that the refusal is the team's rule and no gap: the chapter on variables and the check's own comment ask for the type, and only the appendix's grammar gives the form. Row 177 is out of the batch, a question for the curator (the record, section 2).
-- **Row 5.** `parser/Symbol.rats:252`, `:254`: `"SUM"` made `("SUM" / "∑")`, and `PROD` likewise with `"∏"`. `P5d.fss`, `∑[\ZZ32\][i <- 1#3] i`, then gave `Syntax Error` at the `[` after `∑`. So the alternative is not enough: `∑` is taken as an operator before the accumulator's rule is reached, and the rung has the expression grammar's order to repair (`parser/Expression.rats:685-707`).
+- **R-133.** `parser/Parameter.rats:171`: the `/` that the component's rule has at `:141`, added before `caret`. `P133.fss` then printed `103` under walk: the api's declaration parses, and the importing program's `y^T` runs it. Nothing stands behind the row under walk.
+- **R-177.** `parser_util/SyntaxChecker.java:179`: `|| lvb.isMutable()` taken out of the condition. `P177.fss` printed `4` under walk; `C177.fss`, the same program, compiled and printed `4`. So both paths already run an untyped mutable local, and the check is all that refuses it. One neighbour showed: `P177b.fss`, `var q = [1.0 2.0]`, stopped under walk with `Can't infer element type for array construction`, which is the array literal's own need of a declared type at a local, not the `var`'s (R-49). After these probes the check of 2026-11-15 (`coordinator/climb-batch-32-review.md`, finding 1) found that the refusal is the team's rule and no gap: the chapter on variables and the check's own comment ask for the type, and only the appendix's grammar gives the form. R-177 is out of the batch, a question for the curator (the record, section 2).
+- **R-5.** `parser/Symbol.rats:252`, `:254`: `"SUM"` made `("SUM" / "∑")`, and `PROD` likewise with `"∏"`. `P5d.fss`, `∑[\ZZ32\][i <- 1#3] i`, then gave `Syntax Error` at the `[` after `∑`. So the alternative is not enough: `∑` is taken as an operator before the accumulator's rule is reached, and the rung has the expression grammar's order to repair (`parser/Expression.rats:685-707`).
 
 ## 4. Where each gap lies, by file and declaration
 
-- Row 133: `parser/Parameter.rats`, `AbsOpHeaderFront` (`:162-184`).
-- Row 5: `parser/Symbol.rats`, `SUM`, `PROD`, `Accumulator` (`:252-266`); the productions that use `Accumulator` in `parser/Expression.rats:685-707` and `parser/NoNewlineExpr.rats:35`; the operator headers in `parser/Parameter.rats:116-131` and `parser/MethodParam.rats:62`, `:82`.
-- Row 177: `parser_util/SyntaxChecker.java`, `forLocalVarDeclOnly` (`:176-189`).
-- Row 84: `parser/Expression.rats`, `PrimaryItem`, `LeftAssociatedPrimary` and `MathPrimary` (`:384-474`), `Exponentiation` (`:651-660`).
-- Row 158: `interpreter/evaluator/Evaluator.java`, `forOpExpr` (`:948-1008`) and `forTightJuxt` (`:1281`, the refusal at `:1322-1326`).
-- Row 142: `interpreter/evaluator/BuildEnvironments.java`, `forVarDecl4` (`:731`); the precedent in a body is `interpreter/evaluator/LHSEvaluator.java`, `forLValue` (`:119`).
-- Row 156: `interpreter/evaluator/values/Fcn.java`, `type()` (`:67-72`); `interpreter/evaluator/EvaluatorBase.java`, `inferAndInstantiateGenericFunction` (`:86`) and the check of an argument against a parameter type (`:941`); `interpreter/evaluator/values/FValue.java:141`; `GenericFunctionOrConstructor.java:52`.
-- Rows 731 and 758: `scala_src/typechecker/impls/Functionals.scala` (`checkApplicableWithInference` `:189`, `typedApplicationOfArg` `:632`, `retypedApplication` `:902`, the functional reference's case at `:1464`); `scala_src/types/TypeAnalyzer.scala`, `staticParam` (`:1075-1077`).
+- R-133: `parser/Parameter.rats`, `AbsOpHeaderFront` (`:162-184`).
+- R-5: `parser/Symbol.rats`, `SUM`, `PROD`, `Accumulator` (`:252-266`); the productions that use `Accumulator` in `parser/Expression.rats:685-707` and `parser/NoNewlineExpr.rats:35`; the operator headers in `parser/Parameter.rats:116-131` and `parser/MethodParam.rats:62`, `:82`.
+- R-177: `parser_util/SyntaxChecker.java`, `forLocalVarDeclOnly` (`:176-189`).
+- R-84: `parser/Expression.rats`, `PrimaryItem`, `LeftAssociatedPrimary` and `MathPrimary` (`:384-474`), `Exponentiation` (`:651-660`).
+- R-158: `interpreter/evaluator/Evaluator.java`, `forOpExpr` (`:948-1008`) and `forTightJuxt` (`:1281`, the refusal at `:1322-1326`).
+- R-142: `interpreter/evaluator/BuildEnvironments.java`, `forVarDecl4` (`:731`); the precedent in a body is `interpreter/evaluator/LHSEvaluator.java`, `forLValue` (`:119`).
+- R-156: `interpreter/evaluator/values/Fcn.java`, `type()` (`:67-72`); `interpreter/evaluator/EvaluatorBase.java`, `inferAndInstantiateGenericFunction` (`:86`) and the check of an argument against a parameter type (`:941`); `interpreter/evaluator/values/FValue.java:141`; `GenericFunctionOrConstructor.java:52`.
+- R-731 and R-758: `scala_src/typechecker/impls/Functionals.scala` (`checkApplicableWithInference` `:189`, `typedApplicationOfArg` `:632`, `retypedApplication` `:902`, the functional reference's case at `:1464`); `scala_src/types/TypeAnalyzer.scala`, `staticParam` (`:1075-1077`).
 
 ## 5. The briefing keys
 
@@ -58,4 +58,4 @@ Every key of the record's section 1 was passed to `explorations/coordinator/tool
 
 ## 7. Not run
 
-A suite, a stage of the gate, a timing, the model's quick checks. Row 50 on the compiled path, since the prelude has no array type. The trial edits were not tried against the suites.
+A suite, a stage of the gate, a timing, the model's quick checks. R-50 on the compiled path, since the prelude has no array type. The trial edits were not tried against the suites.

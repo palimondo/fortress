@@ -33,10 +33,10 @@ All under `tmp/rung-label-exit/skeptic/`. Compiled on the rung: `cd tmp/rung-lab
 | SkO | an exit with a tuple | `pair 3 6 2 2` | the same, both | not run |
 | SkJ | a label block as a call's second argument | `later 10` | `VerifyError: Instruction type does not match stack map`, `SkJ.later` | not run |
 | SkK | a `finally` clause between an exit and its label | `through(1) 1 log [finally]` | `through(1) 1 log []`, both | not run |
-| SkL | an exit inside a `spawn` in its label's block | hangs (row 938) | refused: `Could not find 'label' with name: out` | not run |
+| SkL | an exit inside a `spawn` in its label's block | hangs (R-938) | refused: `Could not find 'label' with name: out` | not run |
 | SkB | a local variable in the block under the label's name, and an exit to it | not run | refused: `Target of 'exit' is not a label name: x` | not run |
 
-In SkD's first line walk printed `count bad 0`: my program read the counter in the same expression as the call, whose operands walk runs in another order; it is no finding. SkJ and SkK confirm the worker's two limits (rows 322 and 890) each alone, since the two expected-failure programs that gained the cases stop before they reach them. SkL: the checker gives the static error that the specification asks for an exit inside a `spawn`. SkB: the checker refuses a local under the label's name once an exit names it; the refusal is the checker's, before this rung, and loud.
+In SkD's first line walk printed `count bad 0`: my program read the counter in the same expression as the call, whose operands walk runs in another order; it is no finding. SkJ and SkK confirm the worker's two limits (R-322 and R-890) each alone, since the two expected-failure programs that gained the cases stop before they reach them. SkL: the checker gives the static error that the specification asks for an exit inside a `spawn`. SkB: the checker refuses a local under the label's name once an exit names it; the refusal is the checker's, before this rung, and loud.
 
 **The reserved point, a class name that a test or the class loader reads.** SkF holds no label: two function expressions, a generic trait's method, a parallel `for` and a `do … also do`. Compiled on the base and on the rung, it prints `3`, `12`, `160` on both, and `unzip -l` of the two jars gives the same 20 names (`diff SkF.old.names SkF.new.names`: no line). The rung renames no class; it adds `LabelExit` and `LabelExit$Target`, and a field named after the label in a closure or task class whose body exits. The other reserved point, a model line: none; the diff names no file under `explorations/run-c4` or `explorations/apl`.
 
@@ -52,14 +52,14 @@ In SkD's first line walk printed `count bad 0`: my program read the counter in t
 
 ## Where I differ from the worker's account
 
-Nowhere on a decision. On the record: the cases `left` (row 322) and `exits` (row 890), added to two existing expected-failure programs, are never reached by those programs' runs, which stop at an earlier case; my SkJ and SkK show each failing alone, and when either row is repaired its test turns red at the label's case, which the repair's rung then sees.
+Nowhere on a decision. On the record: the cases `left` (R-322) and `exits` (R-890), added to two existing expected-failure programs, are never reached by those programs' runs, which stop at an earlier case; my SkJ and SkK show each failing alone, and when either row is repaired its test turns red at the label's case, which the repair's rung then sees.
 
 ## The failure-mode question
 
 The rung turns a refusal at compile time, 'Can't compile Label', into a running program. Three quiet values follow where the specification says otherwise or leaves room:
 
-- an exit out of an `atomic` block leaves the block's writes undone (`g` is 0 for 7); the specification retains them (`atomic.tex`, "Atomic Expressions"). Expected-failure test and row 1039.
-- a `finally` clause between an exit and its label does not run (`log []` for `[finally]`); the specification runs it (`label.tex`, "Label and Exit"). The case in `XXXFinallyOnEscape`, row 890.
+- an exit out of an `atomic` block leaves the block's writes undone (`g` is 0 for 7); the specification retains them (`atomic.tex`, "Atomic Expressions"). Expected-failure test and R-1039.
+- a `finally` clause between an exit and its label does not run (`log []` for `[finally]`); the specification runs it (`label.tex`, "Label and Exit"). The case in `XXXFinallyOnEscape`, R-890.
 - at more than one thread, the iterations of a parallel loop that were forked run to their end after another has exited, and their writes stay; the specification allows it (`evaluation/parallelism.tex:95-100`).
 
 The other limits are loud: a label as a call's later argument (`VerifyError`), a numeral beside an exit's value (the code generator stops), an exit after its label block has completed (an uncaught `LabelExit`, exit status 1).

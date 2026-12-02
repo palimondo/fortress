@@ -1624,7 +1624,7 @@
   {
    "id": "O2",
    "name": "The transaction check on a mutable local",
-   "shared": "the check at each use of a mutable local in a loop (row 641)",
+   "shared": "the check at each use of a mutable local in a loop (R-641)",
    "sources": ["exec.2"],
    "entries": ["F-12", "F-40", "F-358", "F-374"],
    "chunks": {"runtime": 3, "sizes": 1}
@@ -1640,7 +1640,7 @@
   {
    "id": "O4",
    "name": "Walk's load check of a generic beside a plain declaration",
-   "shared": "the reading on declared domains by the No Duplicates, Return Type and Meet Rules; the h pair; rows 539, 779, 780, 1134, 550",
+   "shared": "the reading on declared domains by the No Duplicates, Return Type and Meet Rules; the h pair; R-539, R-779, R-780, R-1134, R-550",
    "sources": ["exec.4", "landed-2.1", "landed-3.11", "arrays.5"],
    "entries": ["F-26", "F-27", "F-155", "F-159", "F-174", "F-223", "F-252", "F-253", "F-257", "F-258", "F-269", "F-274", "F-275", "F-277", "F-296", "F-318", "F-361", "F-375", "F-379", "F-405"],
    "chunks": {"overloading": 17, "arrays": 1, "integers": 2}
@@ -1648,7 +1648,7 @@
   {
    "id": "O5",
    "name": "Overloading with static parameters",
-   "shared": "the specification's 2011 rules and the checker's Return Type, positional, Meet and No Duplicates readings (rows 537, 1048)",
+   "shared": "the specification's 2011 rules and the checker's Return Type, positional, Meet and No Duplicates readings (R-537, R-1048)",
    "sources": ["spec.2", "checker-2.11", "checker-2.13", "checker-1.16"],
    "entries": ["F-27", "F-44", "F-49", "F-50", "F-75", "F-80", "F-142", "F-174", "F-223", "F-252", "F-257", "F-274", "F-296", "F-361", "F-376", "F-405"],
    "chunks": {"overloading": 13, "comprises": 1, "integers": 1, "sizes": 1}
@@ -1656,7 +1656,7 @@
   {
    "id": "O6",
    "name": "The value-level reading of comprises",
-   "shared": "rows 487, 489, 490, 546, 547 and 407: generic subtraits, the tower closure and coverage",
+   "shared": "R-487, R-489, R-490, R-546, R-547 and R-407: generic subtraits, the tower closure and coverage",
    "sources": ["exec.5", "checker-1.15", "checker-2.3", "spec.1", "landed-1.12"],
    "entries": ["F-29", "F-46", "F-62", "F-72", "F-76", "F-121", "F-145", "F-171", "F-175"],
    "chunks": {"comprises": 7, "overloading": 2}
@@ -1664,7 +1664,7 @@
   {
    "id": "O7",
    "name": "The ellipsis comprises",
-   "shared": "the refusal of a type that extends a trait whose comprises has ... (row 354)",
+   "shared": "the refusal of a type that extends a trait whose comprises has ... (R-354)",
    "sources": ["checker-2.2"],
    "entries": ["F-63", "F-64", "F-72"],
    "chunks": {"export": 1, "comprises": 2}
@@ -1672,7 +1672,7 @@
   {
    "id": "O8",
    "name": "Shape mismatch at dispatch",
-   "shared": "a product of the wrong shapes stops at dispatch (row 254)",
+   "shared": "a product of the wrong shapes stops at dispatch (R-254)",
    "sources": ["exec.6", "arrays.6"],
    "entries": ["F-20", "F-154"],
    "chunks": {"sizes": 1, "arrays": 1}
@@ -1680,7 +1680,7 @@
   {
    "id": "O9",
    "name": "The cold-cache check of library operators",
-   "shared": "a program's declarations of a library operator checked only with a cold cache (row 341)",
+   "shared": "a program's declarations of a library operator checked only with a cold cache (R-341)",
    "sources": ["exec.7", "landed-1.10"],
    "entries": ["F-119", "F-151", "F-155", "F-269", "F-318"],
    "chunks": {"arrays": 2, "overloading": 3}
@@ -1688,15 +1688,15 @@
   {
    "id": "O10",
    "name": "Instantiation exclusion: the rule and its kinds",
-   "shared": "what the rule compares, the Flag example (row 406) and row 414",
+   "shared": "what the rule compares, the Flag example (R-406) and R-414",
    "sources": ["checker-1.5", "checker-2.7", "spec.4"],
    "entries": ["F-21", "F-44", "F-47", "F-48", "F-67", "F-129", "F-131", "F-167", "F-184"],
    "chunks": {"comprises": 6, "sizes": 2, "integers": 1}
   },
   {
    "id": "O11",
-   "name": "Walk's row 416",
-   "shared": "walk refuses two instantiations of one trait (row 416)",
+   "name": "Walk's R-416",
+   "shared": "walk refuses two instantiations of one trait (R-416)",
    "sources": ["checker-1.6", "landed-1.18"],
    "entries": ["F-44", "F-48", "F-91", "F-129", "F-155", "F-167", "F-252"],
    "chunks": {"comprises": 3, "arrays": 1, "sizes": 1, "overloading": 2}
@@ -1744,7 +1744,7 @@
   {
    "id": "O17",
    "name": "The compiled numeral place",
-   "shared": "one value per numeral place in a static field (row 957), component initialization",
+   "shared": "one value per numeral place in a static field (R-957), component initialization",
    "sources": ["exec.12", "landed-2.5"],
    "entries": ["F-118", "F-340", "F-347", "F-348"],
    "chunks": {"numerals": 4}
@@ -1760,7 +1760,7 @@
   {
    "id": "O19",
    "name": "Exits and transactions",
-   "shared": "an exit out of an atomic block (rows 1041, 322)",
+   "shared": "an exit out of an atomic block (R-1041, R-322)",
    "sources": ["exec.14", "landed-3.6"],
    "entries": ["F-351", "F-373", "F-374", "F-401"],
    "chunks": {"runtime": 4}
@@ -1808,7 +1808,7 @@
   {
    "id": "O25",
    "name": "Sizes in the checker",
-   "shared": "nat and int parameters checked, 'Could not infer static argument', row 400",
+   "shared": "nat and int parameters checked, 'Could not infer static argument', R-400",
    "sources": ["checker-2.6", "spec.7"],
    "entries": ["F-20", "F-38", "F-50", "F-67", "F-68", "F-69", "F-146", "F-176"],
    "chunks": {"sizes": 7, "overloading": 1}
@@ -1816,7 +1816,7 @@
   {
    "id": "O26",
    "name": "Sizes as values and out of range",
-   "shared": "a size's range and its arithmetic (rows 962, 675, 767)",
+   "shared": "a size's range and its arithmetic (R-962, R-675, R-767)",
    "sources": ["landed-1.5", "landed-1.6"],
    "entries": ["F-74", "F-129", "F-140", "F-146", "F-176", "F-222", "F-342"],
    "chunks": {"numerals": 2, "sizes": 5}
@@ -1824,7 +1824,7 @@
   {
    "id": "O27",
    "name": "Sizes at a where clause",
-   "shared": "the opening of where-clause variables and sizes in comprises (row 307)",
+   "shared": "the opening of where-clause variables and sizes in comprises (R-307)",
    "sources": ["landed-1.11", "landed-2.10"],
    "entries": ["F-121", "F-129", "F-140", "F-146", "F-176", "F-181", "F-222", "F-251", "F-270", "F-377"],
    "chunks": {"comprises": 4, "sizes": 5, "classes": 1}
@@ -1848,7 +1848,7 @@
   {
    "id": "O30",
    "name": "Inference with coercion and the instance at the bounds",
-   "shared": "P-48's instance, the intersection of the bounds, rows 388, 507, 510, 511, 559, 587",
+   "shared": "P-48's instance, the intersection of the bounds, R-388, R-507, R-510, R-511, R-559, R-587",
    "sources": ["checker-1.11", "checker-2.9", "landed-1.7", "spec.3", "checker-2.21", "checker-2.12"],
    "entries": ["F-51", "F-55", "F-73", "F-76", "F-78", "F-84", "F-92", "F-136", "F-137", "F-138", "F-141", "F-143", "F-173", "F-271", "F-273"],
    "chunks": {"inference": 10, "overloading": 1, "arrays": 2, "sizes": 1, "integers": 1}
@@ -1872,7 +1872,7 @@
   {
    "id": "O33",
    "name": "A numeral at a call",
-   "shared": "the declaration that a numeral's coercion reaches (row 528)",
+   "shared": "the declaration that a numeral's coercion reaches (R-528)",
    "sources": ["landed-3.1"],
    "entries": ["F-57", "F-58", "F-139", "F-341", "F-342", "F-349", "F-366"],
    "chunks": {"numerals": 5, "runtime": 1, "integers": 1}
@@ -1904,7 +1904,7 @@
   {
    "id": "O37",
    "name": "Reduction instantiation under walk",
-   "shared": "the declared type, the join, the bound and the open F-bound (rows 510, 705, 716, 717)",
+   "shared": "the declared type, the join, the bound and the open F-bound (R-510, R-705, R-716, R-717)",
    "sources": ["landed-1.8", "landed-2.3", "harness.6"],
    "entries": ["F-55", "F-114", "F-131", "F-137", "F-141", "F-143", "F-144", "F-170", "F-221", "F-228", "F-344"],
    "chunks": {"inference": 9, "integers": 1, "arrays": 1}
@@ -1912,14 +1912,14 @@
   {
    "id": "O38",
    "name": "Intersection types and coverage",
-   "shared": "the Meet Rule by coverage, the intersection, rows 546, 547",
+   "shared": "the Meet Rule by coverage, the intersection, R-546, R-547",
    "sources": ["checker-2.4", "landed-3.9"],
    "entries": ["F-76", "F-175", "F-227", "F-384", "F-386", "F-408"],
    "chunks": {"overloading": 1, "comprises": 3, "sizes": 1, "export": 1}
   },
   {
    "id": "O39",
-   "name": "Row 470",
+   "name": "R-470",
    "shared": "a static argument checked against its bound, where clauses",
    "sources": ["checker-2.8"],
    "entries": ["F-70", "F-244", "F-250", "F-256", "F-291"],
@@ -1936,7 +1936,7 @@
   {
    "id": "O41",
    "name": "Varargs",
-   "shared": "ImmutableArray[\\T, ZZ32\\] on both sides (row 624)",
+   "shared": "ImmutableArray[\\T, ZZ32\\] on both sides (R-624)",
    "sources": ["checker-2.17", "checker-5.10"],
    "entries": ["F-86", "F-315", "F-320", "F-352", "F-390"],
    "chunks": {"runtime": 3, "sizes": 1, "classes": 1}
@@ -1976,7 +1976,7 @@
   {
    "id": "O46",
    "name": "Where clauses",
-   "shared": "the three forms the checker builds (rows 470, 748, 752, 773, 774)",
+   "shared": "the three forms the checker builds (R-470, R-748, R-752, R-773, R-774)",
    "sources": ["checker-3.1", "arrays.9", "checker-3.14"],
    "entries": ["F-70", "F-181", "F-244", "F-250", "F-251", "F-255", "F-256", "F-281", "F-320"],
    "chunks": {"comprises": 6, "classes": 2, "overloading": 1}
@@ -1984,7 +1984,7 @@
   {
    "id": "O47",
    "name": "Closed traits and the element bound",
-   "shared": "the normal form's expansion and Number's case (rows 686 to 690)",
+   "shared": "the normal form's expansion and Number's case (R-686, R-687, R-688, R-689, R-690)",
    "sources": ["checker-3.2", "arrays.1"],
    "entries": ["F-90", "F-94", "F-151", "F-227", "F-229"],
    "chunks": {"arrays": 3, "comprises": 2}
@@ -1992,7 +1992,7 @@
   {
    "id": "O48",
    "name": "Self types",
-   "shared": "C[\\X\\] & X, casts of self, getters (rows 713, 786)",
+   "shared": "C[\\X\\] & X, casts of self, getters (R-713, R-786)",
    "sources": ["checker-3.3", "checker-5.15", "landed-3.8"],
    "entries": ["F-225", "F-227", "F-258", "F-277", "F-318", "F-377", "F-385", "F-394", "F-406", "F-408"],
    "chunks": {"comprises": 3, "overloading": 3, "sizes": 1, "classes": 2, "export": 1}
@@ -2016,7 +2016,7 @@
   {
    "id": "O51",
    "name": "Omitted types",
-   "shared": "a type left out taken from the api (rows 405, 1032)",
+   "shared": "a type left out taken from the api (R-405, R-1032)",
    "sources": ["checker-3.7", "checker-5.14"],
    "entries": ["F-232", "F-254", "F-266", "F-297", "F-370", "F-371"],
    "chunks": {"export": 5, "harness": 1}
@@ -2024,7 +2024,7 @@
   {
    "id": "O52",
    "name": "The code generator at Any",
-   "shared": "same tests, row 889",
+   "shared": "same tests, R-889",
    "sources": ["checker-3.8", "checker-4.14"],
    "entries": ["F-268", "F-315"],
    "chunks": {"sizes": 2}
@@ -2056,7 +2056,7 @@
   {
    "id": "O56",
    "name": "The export check and abstract members",
-   "shared": "the rule, rows 834, 839, 842, the abstract members counted",
+   "shared": "the rule, R-834, R-839, R-842, the abstract members counted",
    "sources": ["checker-4.1", "checker-2.1"],
    "entries": ["F-63", "F-83", "F-281", "F-282", "F-286", "F-287", "F-288", "F-294", "F-297"],
    "chunks": {"export": 7, "arrays": 1, "overloading": 1}
@@ -2080,7 +2080,7 @@
   {
    "id": "O59",
    "name": "CHOOSE and divisors",
-   "shared": "row 887",
+   "shared": "R-887",
    "sources": ["checker-4.12"],
    "entries": ["F-305", "F-314", "F-316"],
    "chunks": {"integers": 2, "natives": 1}
@@ -2096,7 +2096,7 @@
   {
    "id": "O61",
    "name": "Unsigned transfer and printing",
-   "shared": "row 886, unsigned printing",
+   "shared": "R-886, unsigned printing",
    "sources": ["checker-4.15", "landed-1.4"],
    "entries": ["F-118", "F-308", "F-313"],
    "chunks": {"numerals": 1, "natives": 1, "integers": 1}
@@ -2192,7 +2192,7 @@
   {
    "id": "O73",
    "name": "Integer rules",
-   "shared": "shifts, overflow, powers, conversions and the specification's integer chapter (row 887)",
+   "shared": "shifts, overflow, powers, conversions and the specification's integer chapter (R-887)",
    "sources": ["landed-1.1", "landed-1.2", "landed-2.6", "spec.6"],
    "entries": ["F-24", "F-124", "F-125", "F-126", "F-132", "F-172", "F-261", "F-263", "F-299", "F-305", "F-313", "F-314", "F-316", "F-327", "F-331"],
    "chunks": {"natives": 4, "integers": 11}
@@ -2200,7 +2200,7 @@
   {
    "id": "O74",
    "name": "The flat tower and Number",
-   "shared": "RR32 a sibling, Number declares nothing (row 528)",
+   "shared": "RR32 a sibling, Number declares nothing (R-528)",
    "sources": ["landed-1.9", "landed-2.9"],
    "entries": ["F-79", "F-131", "F-139", "F-151", "F-168", "F-227", "F-323", "F-324", "F-366"],
    "chunks": {"numerals": 2, "integers": 4, "arrays": 1, "comprises": 1, "natives": 1}
@@ -2208,7 +2208,7 @@
   {
    "id": "O75",
    "name": "Template dispatchers",
-   "shared": "an arm called at the dispatcher (row 496)",
+   "shared": "an arm called at the dispatcher (R-496)",
    "sources": ["landed-1.13"],
    "entries": ["F-45", "F-136", "F-273"],
    "chunks": {"comprises": 1, "sizes": 1, "inference": 1}
@@ -2224,7 +2224,7 @@
   {
    "id": "O77",
    "name": "Wrapping operators in the prelude",
-   "shared": "row 348",
+   "shared": "R-348",
    "sources": ["landed-1.19"],
    "entries": ["F-32", "F-130", "F-306"],
    "chunks": {"natives": 2, "integers": 1}
@@ -2232,7 +2232,7 @@
   {
    "id": "O78",
    "name": "Walk's dispatch and inference for generic methods",
-   "shared": "rows 1134, 21, 744",
+   "shared": "R-1134, R-21, R-744",
    "sources": ["landed-2.2"],
    "entries": ["F-26", "F-137", "F-141", "F-248", "F-253", "F-405"],
    "chunks": {"overloading": 3, "inference": 3}
@@ -2272,7 +2272,7 @@
   {
    "id": "O83",
    "name": "Tuples",
-   "shared": "tuple bindings, tuple parameters, arrays of rank 2 and 3 (rows 1054, 1056)",
+   "shared": "tuple bindings, tuple parameters, arrays of rank 2 and 3 (R-1054, R-1056)",
    "sources": ["landed-3.4", "landed-3.15"],
    "entries": ["F-58", "F-89", "F-91", "F-291", "F-369", "F-378", "F-393", "F-398"],
    "chunks": {"runtime": 1, "arrays": 2, "overloading": 1, "classes": 4}
@@ -2312,7 +2312,7 @@
   {
    "id": "O88",
    "name": "Prelude vectors",
-   "shared": "ZZ32Vector and StringVector (row 408)",
+   "shared": "ZZ32Vector and StringVector (R-408)",
    "sources": ["arrays.8"],
    "entries": ["F-129", "F-183", "F-321", "F-353"],
    "chunks": {"sizes": 1, "natives": 2, "runtime": 1}
@@ -2367,8 +2367,8 @@
   },
   {
    "id": "O94",
-   "name": "Rows 340 and 890",
-   "shared": "label and exit (row 340 with F-37, row 890 with F-315)",
+   "name": "R-340 and R-890",
+   "shared": "label and exit (R-340 with F-37, R-890 with F-315)",
    "sources": [],
    "entries": ["F-37", "F-315", "F-373"],
    "chunks": {"sizes": 2, "runtime": 1}
@@ -2411,7 +2411,7 @@
    "defects": [{"n": 4, "rows": [69]}, {"n": 6, "rows": []}, {"n": 7, "rows": [833]}],
    "checks": [],
    "claims": [[1, "property", "R-one", []], [2, "property", "R-one", []], [3, "detail", "R-one", []], [4, "defect", "R-one", [69]], [5, "pointer", "R-one", []], [6, "defect", "W-nocheck", []], [7, "defect", "W-nocheck", [833]]],
-   "line": "- F-9 · rewritten in place: \"the compiled runtime: the one library on the compiled path\" (owner F-396) · out: detail 3 · defects: row 69 (4); no row named (6); row 833 (7)."
+   "line": "- F-9 · rewritten in place: \"the compiled runtime: the one library on the compiled path\" (owner F-396) · out: detail 3 · defects: R-69 (4); no row named (6); R-833 (7)."
   },
   "F-11": {
    "section": "Execution model",
@@ -2430,7 +2430,7 @@
    "defects": [{"n": 5, "rows": [305]}],
    "checks": [],
    "claims": [[1, "property", "R-box", []], [2, "property", "R-box", []], [3, "property", "R-box", []], [4, "detail", "R-box", []], [5, "defect", "R-box", [305]], [6, "pointer", "R-box", []]],
-   "line": "- F-11 · rewritten in place: \"the compiled runtime: boxing and the cost of loops\" (owner) · out: detail 4 · defects: row 305 (5)."
+   "line": "- F-11 · rewritten in place: \"the compiled runtime: boxing and the cost of loops\" (owner) · out: detail 4 · defects: R-305 (5)."
   },
   "F-12": {
    "section": "Execution model",
@@ -2520,7 +2520,7 @@
     [12, "property", "G-forks", []],
     [13, "detail", "G-forks", []]
    ],
-   "line": "- F-19 · rewritten in place: \"the code generator: forking and the range grain\" (owner F-350) · out: detail 13 · defects: rows 982, 987 (6) · check: unsettled."
+   "line": "- F-19 · rewritten in place: \"the code generator: forking and the range grain\" (owner F-350) · out: detail 13 · defects: R-982, R-987 (6) · check: unsettled."
   },
   "F-20": {
    "section": "Execution model",
@@ -2539,7 +2539,7 @@
    "defects": [{"n": 5, "rows": [23]}, {"n": 6, "rows": [254]}],
    "checks": ["unsettled, to investigate"],
    "claims": [[1, "property", "S-sizes", []], [2, "property", "R-sizes", []], [3, "pointer", "W-sizes", []], [4, "property", "W-sizes", [214]], [5, "defect", "W-sizes", [23]], [6, "defect", "W-sizes", [254]], [7, "detail", "W-sizes", []]],
-   "line": "- F-20 · split: keeps \"walk: sizes\" (owner) · parts: \"the specification: sizes\" (1) to F-176; \"the compiled runtime: sizes at run time\" (2) to F-129 · out: detail 7 · defects: row 23 (5); row 254 (6) · check: unsettled."
+   "line": "- F-20 · split: keeps \"walk: sizes\" (owner) · parts: \"the specification: sizes\" (1) to F-176; \"the compiled runtime: sizes at run time\" (2) to F-129 · out: detail 7 · defects: R-23 (5); R-254 (6) · check: unsettled."
   },
   "F-21": {
    "section": "Execution model",
@@ -2577,7 +2577,7 @@
    "defects": [{"n": 1, "rows": [320]}, {"n": 5, "rows": [320]}],
    "checks": [],
    "claims": [[1, "defect", "B-link", [320]], [2, "property", "B-link", []], [3, "property", "B-link", []], [4, "detail", "B-link", []], [5, "defect", "B-link", [320]], [6, "property", "B-link", []], [7, "plan", "B-link", []], [8, "property", "B-link", []], [9, "tests", "B-link", []]],
-   "line": "- F-22 · rewritten in place: \"both paths: an api and a component of another name\" (owner) · out: plan 7; detail 4 · defects: row 320 (1, 5)."
+   "line": "- F-22 · rewritten in place: \"both paths: an api and a component of another name\" (owner) · out: plan 7; detail 4 · defects: R-320 (1, 5)."
   },
   "F-23": {
    "section": "Execution model",
@@ -2596,7 +2596,7 @@
    "defects": [{"n": 1, "rows": [359]}],
    "checks": [],
    "claims": [[1, "defect", "B-spans", [359]], [2, "detail", "B-spans", []], [3, "property", "B-spans", []]],
-   "line": "- F-23 · rewritten in place: \"both paths: source spans of comments\" (owner) · out: detail 2 · defects: row 359 (1)."
+   "line": "- F-23 · rewritten in place: \"both paths: source spans of comments\" (owner) · out: detail 2 · defects: R-359 (1)."
   },
   "F-24": {
    "section": "Execution model",
@@ -2653,7 +2653,7 @@
    "defects": [{"n": 5, "rows": []}, {"n": 6, "rows": [1134]}, {"n": 9, "rows": [478]}],
    "checks": [],
    "claims": [[1, "property", "W-domains", []], [2, "pointer", "W-domains", []], [3, "property", "W-domains", []], [4, "property", "W-domains", []], [5, "defect", "W-domains", []], [6, "defect", "W-domains", [1134]], [7, "property", "W-domains", []], [8, "property", "W-domains", []], [9, "defect", "W-domains", [478]], [10, "tests", "W-domains", []]],
-   "line": "- F-26 · rewritten in place: \"walk: dispatch on declared domains\" (owner) · defects: no row named (5); row 1134 (6); row 478 (9)."
+   "line": "- F-26 · rewritten in place: \"walk: dispatch on declared domains\" (owner) · defects: no row named (5); R-1134 (6); R-478 (9)."
   },
   "F-27": {
    "section": "Execution model",
@@ -2672,7 +2672,7 @@
    "defects": [{"n": 7, "rows": [539]}],
    "checks": ["cites a thing that is gone or moved"],
    "claims": [[1, "property", "W-cover", []], [2, "property", "W-cover", []], [3, "property", "W-cover", []], [4, "property", "W-cover", []], [5, "pointer", "W-cover", []], [6, "pointer", "W-cover", []], [7, "defect", "W-cover", [539]], [8, "tests", "W-cover", []]],
-   "line": "- F-27 · rewritten in place: \"walk: the load check of a family's cover\" (owner) · defects: row 539 (7) · check: cites a thing that is gone."
+   "line": "- F-27 · rewritten in place: \"walk: the load check of a family's cover\" (owner) · defects: R-539 (7) · check: cites a thing that is gone."
   },
   "F-28": {
    "section": "Execution model",
@@ -2710,7 +2710,7 @@
    "defects": [{"n": 4, "rows": [551, 597]}, {"n": 5, "rows": [598]}, {"n": 6, "rows": [595, 596]}],
    "checks": [],
    "claims": [[1, "property", "W-compr", []], [2, "property", "W-compr", []], [3, "property", "S-compr", []], [4, "defect", "W-compr", [551, 597]], [5, "defect", "W-compr", [598]], [6, "defect", "W-compr", [595, 596]], [7, "plan", "W-compr", []], [8, "tests", "W-compr", [487, 551, 597, 598]]],
-   "line": "- F-29 · split: keeps \"walk: comprises clauses\" (owner) · parts: \"the specification: comprises clauses\" (3) to F-171 · out: plan 7 · defects: rows 551, 597 (4); row 598 (5); rows 595, 596 (6)."
+   "line": "- F-29 · split: keeps \"walk: comprises clauses\" (owner) · parts: \"the specification: comprises clauses\" (3) to F-171 · out: plan 7 · defects: R-551, R-597 (4); R-598 (5); R-595, R-596 (6)."
   },
   "F-269": {
    "section": "Execution model",
@@ -2729,7 +2729,7 @@
    "defects": [{"n": 1, "rows": [342]}, {"n": 2, "rows": [341]}, {"n": 5, "rows": [342]}],
    "checks": [],
    "claims": [[1, "defect", "W-cover", [342]], [2, "defect", "W-cover", [341]], [3, "history", "W-cover", []], [4, "detail", "W-cover", []], [5, "defect", "W-cover", [342]], [6, "property", "W-cover", []], [7, "property", "W-cover", []]],
-   "line": "- F-269 · rewritten in place: \"walk: the load check of a family's cover\" (owner F-27) · out: history 3; detail 4 · defects: row 342 (1, 5); row 341 (2)."
+   "line": "- F-269 · rewritten in place: \"walk: the load check of a family's cover\" (owner F-27) · out: history 3; detail 4 · defects: R-342 (1, 5); R-341 (2)."
   },
   "F-291": {
    "section": "Execution model",
@@ -2748,7 +2748,7 @@
    "defects": [{"n": 2, "rows": [339]}, {"n": 3, "rows": [1056]}, {"n": 8, "rows": [470]}],
    "checks": [],
    "claims": [[1, "property", "C-any", []], [2, "defect", "C-any", [339]], [3, "defect", "C-any", [1056]], [4, "detail", "C-any", []], [5, "property", "C-any", []], [6, "history", "C-any", [832]], [7, "plan", "C-any", []], [8, "defect", "C-written", [470]], [9, "property", "C-any", []], [10, "detail", "C-any", []]],
-   "line": "- F-291 · rewritten in place: \"the checker: the default bound Any\" (owner F-296) · out: history 6; plan 7; detail 4, 10 · defects: row 339 (2); row 1056 (3); row 470 (8)."
+   "line": "- F-291 · rewritten in place: \"the checker: the default bound Any\" (owner F-296) · out: history 6; plan 7; detail 4, 10 · defects: R-339 (2); R-1056 (3); R-470 (8)."
   },
   "F-301": {
    "section": "Execution model",
@@ -2824,7 +2824,7 @@
    "defects": [{"n": 4, "rows": [982]}],
    "checks": [],
    "claims": [[1, "property", "G-forks", []], [2, "property", "G-forks", []], [3, "property", "G-forks", []], [4, "defect", "G-forks", [982]], [5, "property", "G-forks", []], [6, "property", "G-forks", []], [7, "property", "G-forks", []], [8, "tests", "G-forks", []]],
-   "line": "- F-350 · rewritten in place: \"the code generator: forking and the range grain\" (owner) · defects: row 982 (4)."
+   "line": "- F-350 · rewritten in place: \"the code generator: forking and the range grain\" (owner) · defects: R-982 (4)."
   },
   "F-351": {
    "section": "Execution model",
@@ -2843,7 +2843,7 @@
    "defects": [{"n": 7, "rows": [984]}],
    "checks": ["cites a thing that is gone or moved"],
    "claims": [[1, "property", "R-tx", []], [2, "property", "R-tx", []], [3, "property", "R-tx", []], [4, "property", "R-tx", []], [5, "property", "R-tx", []], [6, "property", "G-exit", []], [7, "defect", "R-tx", [984]], [8, "detail", "R-tx", []], [9, "tests", "R-tx", []]],
-   "line": "- F-351 · split: keeps \"the compiled runtime: transactions and atomic expressions\" (owner) · parts: \"the code generator: label and exit\" (6) to F-373 · out: detail 8 · defects: row 984 (7) · check: cites a thing that is gone."
+   "line": "- F-351 · split: keeps \"the compiled runtime: transactions and atomic expressions\" (owner) · parts: \"the code generator: label and exit\" (6) to F-373 · out: detail 8 · defects: R-984 (7) · check: cites a thing that is gone."
   },
   "F-355": {
    "section": "Execution model",
@@ -2919,7 +2919,7 @@
    "defects": [{"n": 5, "rows": [641]}],
    "checks": [],
    "claims": [[1, "property", "R-box", []], [2, "property", "R-box", []], [3, "detail", "R-box", []], [4, "property", "R-box", []], [5, "defect", "R-box", [641]], [6, "property", "R-box", []]],
-   "line": "- F-358 · rewritten in place: \"the compiled runtime: boxing and the cost of loops\" (owner F-11) · out: detail 3 · defects: row 641 (5)."
+   "line": "- F-358 · rewritten in place: \"the compiled runtime: boxing and the cost of loops\" (owner F-11) · out: detail 3 · defects: R-641 (5)."
   },
   "F-395": {
    "section": "Execution model",
@@ -3033,7 +3033,7 @@
    "defects": [{"n": 3, "rows": [340]}],
    "checks": [],
    "claims": [[1, "property", "R-sizes", []], [2, "property", "R-sizes", []], [3, "defect", "B-typecase", [340]], [4, "tests", "R-sizes", []]],
-   "line": "- F-37 · rewritten in place: \"the compiled runtime: sizes at run time\" (owner F-129) · defects: row 340 (3)."
+   "line": "- F-37 · rewritten in place: \"the compiled runtime: sizes at run time\" (owner F-129) · defects: R-340 (3)."
   },
   "F-38": {
    "section": "The checker and the one library",
@@ -3071,7 +3071,7 @@
    "defects": [{"n": 5, "rows": [366]}],
    "checks": ["cites a thing that is gone or moved", "unsettled, to investigate"],
    "claims": [[1, "property", "B-opr", []], [2, "property", "B-opr", []], [3, "property", "B-opr", []], [4, "detail", "B-opr", []], [5, "defect", "B-opr", [366]], [6, "plan", "B-opr", [366]]],
-   "line": "- F-39 · rewritten in place: \"both paths: operator static parameters\" (owner) · out: plan 6; detail 4 · defects: row 366 (5) · check: cites a thing that is gone, unsettled."
+   "line": "- F-39 · rewritten in place: \"both paths: operator static parameters\" (owner) · out: plan 6; detail 4 · defects: R-366 (5) · check: cites a thing that is gone, unsettled."
   },
   "F-40": {
    "section": "The checker and the one library",
@@ -3166,7 +3166,7 @@
    "defects": [{"n": 4, "rows": [416]}, {"n": 7, "rows": [458]}],
    "checks": ["cites a thing that is gone or moved"],
    "claims": [[1, "property", "C-excl", []], [2, "property", "C-excl", []], [3, "property", "C-excl", []], [4, "defect", "W-twoinst", [416]], [5, "pointer", "C-excl", []], [6, "history", "C-excl", []], [7, "defect", "C-excl", [458]], [8, "pointer", "H-values", []]],
-   "line": "- F-44 · rewritten in place: \"the checker: instantiation exclusion\" (owner) · out: history 6 · defects: row 416 (4); row 458 (7) · check: cites a thing that is gone."
+   "line": "- F-44 · rewritten in place: \"the checker: instantiation exclusion\" (owner) · out: history 6 · defects: R-416 (4); R-458 (7) · check: cites a thing that is gone."
   },
   "F-45": {
    "section": "The checker and the one library",
@@ -3223,7 +3223,7 @@
    "defects": [{"n": 4, "rows": [331]}, {"n": 6, "rows": [404]}],
    "checks": [],
    "claims": [[1, "property", "S-excl", []], [2, "property", "S-excl", []], [3, "property", "S-excl", []], [4, "defect", "S-excl", [331]], [5, "property", "S-excl", [389]], [6, "defect", "S-excl", [404]], [7, "property", "S-excl", []], [8, "property", "S-excl", []]],
-   "line": "- F-47 · rewritten in place: \"the specification: instantiation exclusion and the examples it refuses\" (owner F-167) · defects: row 331 (4); row 404 (6)."
+   "line": "- F-47 · rewritten in place: \"the specification: instantiation exclusion and the examples it refuses\" (owner F-167) · defects: R-331 (4); R-404 (6)."
   },
   "F-48": {
    "section": "The checker and the one library",
@@ -3242,7 +3242,7 @@
    "defects": [{"n": 2, "rows": [406]}, {"n": 3, "rows": [414]}],
    "checks": [],
    "claims": [[1, "property", "C-excl", []], [2, "defect", "C-excl", [406]], [3, "defect", "C-excl", [414]], [4, "property", "C-excl", [402]], [5, "tests", "C-excl", []], [6, "detail", "C-excl", []]],
-   "line": "- F-48 · rewritten in place: \"the checker: instantiation exclusion\" (owner F-44) · out: detail 6 · defects: row 406 (2); row 414 (3)."
+   "line": "- F-48 · rewritten in place: \"the checker: instantiation exclusion\" (owner F-44) · out: detail 6 · defects: R-406 (2); R-414 (3)."
   },
   "F-49": {
    "section": "The checker and the one library",
@@ -3375,7 +3375,7 @@
    "defects": [{"n": 4, "rows": [510]}],
    "checks": [],
    "claims": [[1, "property", "C-infer", []], [2, "property", "C-infer", []], [3, "pointer", "C-infer", []], [4, "defect", "W-infer", [510]], [5, "pointer", "C-infer", []]],
-   "line": "- F-55 · merged into F-73: it repeats F-73 and F-137 · defects: row 510 (4)."
+   "line": "- F-55 · merged into F-73: it repeats F-73 and F-137 · defects: R-510 (4)."
   },
   "F-56": {
    "section": "The checker and the one library",
@@ -3508,7 +3508,7 @@
    "defects": [{"n": 3, "rows": [595, 596]}, {"n": 4, "rows": [407]}],
    "checks": [],
    "claims": [[1, "property", "C-compr", []], [2, "pointer", "C-compr", []], [3, "defect", "W-compr", [595, 596]], [4, "defect", "W-compr", [407]]],
-   "line": "- F-62 · rewritten in place: \"the checker: comprises clauses and closed traits\" (owner F-72) · defects: rows 595, 596 (3); row 407 (4)."
+   "line": "- F-62 · rewritten in place: \"the checker: comprises clauses and closed traits\" (owner F-72) · defects: R-595, R-596 (3); R-407 (4)."
   },
   "F-63": {
    "section": "The checker and the one library",
@@ -3546,7 +3546,7 @@
    "defects": [{"n": 1, "rows": [354]}],
    "checks": [],
    "claims": [[1, "defect", "C-compr", [354]], [2, "property", "C-compr", []], [3, "property", "C-compr", []], [4, "property", "S-compr", []], [5, "tests", "C-compr", []]],
-   "line": "- F-64 · split: keeps \"the checker: comprises clauses and closed traits\" (owner F-72) · parts: \"the specification: comprises clauses\" (4) to F-171 · defects: row 354 (1)."
+   "line": "- F-64 · split: keeps \"the checker: comprises clauses and closed traits\" (owner F-72) · parts: \"the specification: comprises clauses\" (4) to F-171 · defects: R-354 (1)."
   },
   "F-65": {
    "section": "The checker and the one library",
@@ -3603,7 +3603,7 @@
    "defects": [{"n": 4, "rows": [406]}],
    "checks": ["false today"],
    "claims": [[1, "property", "C-sizes", []], [2, "pointer", "C-sizes", []], [3, "property", "C-sizes", []], [4, "defect", "C-excl", [406]], [5, "property", "C-sizes", []], [6, "tests", "C-sizes", []]],
-   "line": "- F-67 · rewritten in place: \"the checker: sizes\" (owner) · defects: row 406 (4) · check: false today."
+   "line": "- F-67 · rewritten in place: \"the checker: sizes\" (owner) · defects: R-406 (4) · check: false today."
   },
   "F-68": {
    "section": "The checker and the one library",
@@ -3641,7 +3641,7 @@
    "defects": [{"n": 2, "rows": [400]}, {"n": 3, "rows": [446]}],
    "checks": [],
    "claims": [[1, "property", "C-sizes", []], [2, "defect", "C-sizes", [400]], [3, "defect", "C-sizes", [446]], [4, "pointer", "C-sizes", []], [5, "tests", "C-sizes", [400, 446]]],
-   "line": "- F-69 · rewritten in place: \"the checker: sizes\" (owner F-67) · defects: row 400 (2); row 446 (3)."
+   "line": "- F-69 · rewritten in place: \"the checker: sizes\" (owner F-67) · defects: R-400 (2); R-446 (3)."
   },
   "F-70": {
    "section": "The checker and the one library",
@@ -3660,7 +3660,7 @@
    "defects": [{"n": 2, "rows": [470]}],
    "checks": [],
    "claims": [[1, "property", "C-written", [651]], [2, "defect", "C-written", [470]], [3, "tests", "C-written", []], [4, "property", "H-keys", []]],
-   "line": "- F-70 · split: keeps \"the checker: written static arguments against their bounds\" (owner) · parts: \"the harness: check keys\" (4) to F-98 · defects: row 470 (2)."
+   "line": "- F-70 · split: keeps \"the checker: written static arguments against their bounds\" (owner) · parts: \"the harness: check keys\" (4) to F-98 · defects: R-470 (2)."
   },
   "F-71": {
    "section": "The checker and the one library",
@@ -3679,7 +3679,7 @@
    "defects": [{"n": 1, "rows": [460]}, {"n": 2, "rows": [460]}],
    "checks": [],
    "claims": [[1, "defect", "B-typecase", [460]], [2, "defect", "B-typecase", [460]], [3, "property", "B-typecase", []], [4, "property", "B-typecase", []], [5, "tests", "B-typecase", []]],
-   "line": "- F-71 · rewritten in place: \"both paths: typecase and its bound names\" (owner F-382) · defects: row 460 (1, 2)."
+   "line": "- F-71 · rewritten in place: \"both paths: typecase and its bound names\" (owner F-382) · defects: R-460 (1, 2)."
   },
   "F-72": {
    "section": "The checker and the one library",
@@ -3698,7 +3698,7 @@
    "defects": [{"n": 3, "rows": [487]}, {"n": 4, "rows": [489]}, {"n": 5, "rows": [490]}],
    "checks": [],
    "claims": [[1, "property", "C-compr", []], [2, "pointer", "C-compr", [354]], [3, "defect", "C-compr", [487]], [4, "defect", "C-compr", [489]], [5, "defect", "C-compr", [490]], [6, "tests", "C-compr", []]],
-   "line": "- F-72 · rewritten in place: \"the checker: comprises clauses and closed traits\" (owner) · defects: row 487 (3); row 489 (4); row 490 (5)."
+   "line": "- F-72 · rewritten in place: \"the checker: comprises clauses and closed traits\" (owner) · defects: R-487 (3); R-489 (4); R-490 (5)."
   },
   "F-73": {
    "section": "The checker and the one library",
@@ -3717,7 +3717,7 @@
    "defects": [{"n": 6, "rows": [507]}, {"n": 7, "rows": [506]}],
    "checks": [],
    "claims": [[1, "property", "C-infer", []], [2, "detail", "C-infer", []], [3, "property", "C-choice", []], [4, "pointer", "C-num", []], [5, "property", "C-num", []], [6, "defect", "C-infer", [507]], [7, "defect", "C-infer", [506]], [8, "tests", "C-infer", []]],
-   "line": "- F-73 · split: keeps \"the checker: static-argument inference\" (owner) · parts: \"the checker: choice among a call's declarations\" (3) to F-408; \"the checker: numeral defaults and types\" (5) to F-342 · out: detail 2 · defects: row 507 (6); row 506 (7)."
+   "line": "- F-73 · split: keeps \"the checker: static-argument inference\" (owner) · parts: \"the checker: choice among a call's declarations\" (3) to F-408; \"the checker: numeral defaults and types\" (5) to F-342 · out: detail 2 · defects: R-507 (6); R-506 (7)."
   },
   "F-74": {
    "section": "The checker and the one library",
@@ -3736,7 +3736,7 @@
    "defects": [{"n": 4, "rows": [962]}],
    "checks": [],
    "claims": [[1, "property", "W-num", []], [2, "pointer", "W-num", []], [3, "property", "W-num", []], [4, "defect", "W-sizes", [962]], [5, "history", "W-num", []]],
-   "line": "- F-74 · merged into F-341: claims 1 and 2 repeat F-341 · out: history 5 · defects: row 962 (4)."
+   "line": "- F-74 · merged into F-341: claims 1 and 2 repeat F-341 · out: history 5 · defects: R-962 (4)."
   },
   "F-75": {
    "section": "The checker and the one library",
@@ -3755,7 +3755,7 @@
    "defects": [{"n": 7, "rows": [1048]}],
    "checks": ["false today"],
    "claims": [[1, "property", "C-over", []], [2, "property", "C-over", []], [3, "choice", "C-over", []], [4, "choice", "C-over", []], [5, "property", "S-over", []], [6, "property", "C-over", [542]], [7, "defect", "C-over", [1048]], [8, "pointer", "H-values", []], [9, "tests", "C-over", []]],
-   "line": "- F-75 · split: keeps \"the checker: the overloading rules\" (owner) · parts: \"the specification: overloading with static parameters\" (5) to F-174 · defects: row 1048 (7) · check: false today."
+   "line": "- F-75 · split: keeps \"the checker: the overloading rules\" (owner) · parts: \"the specification: overloading with static parameters\" (5) to F-174 · defects: R-1048 (7) · check: false today."
   },
   "F-76": {
    "section": "The checker and the one library",
@@ -3774,7 +3774,7 @@
    "defects": [{"n": 3, "rows": [546]}, {"n": 6, "rows": [559]}, {"n": 7, "rows": [487]}, {"n": 8, "rows": [547]}],
    "checks": ["a ledger row's status disagrees"],
    "claims": [[1, "property", "C-over", []], [2, "property", "C-over", []], [3, "defect", "C-over", [546]], [4, "property", "C-over", []], [5, "pointer", "G-selfcast", []], [6, "defect", "G-selfcast", [559]], [7, "defect", "C-compr", [487]], [8, "defect", "C-over", [547]], [9, "tests", "C-over", []]],
-   "line": "- F-76 · rewritten in place: \"the checker: the overloading rules\" (owner F-75) · defects: row 546 (3); row 559 (6); row 487 (7); row 547 (8) · check: a row's status disagrees."
+   "line": "- F-76 · rewritten in place: \"the checker: the overloading rules\" (owner F-75) · defects: R-546 (3); R-559 (6); R-487 (7); R-547 (8) · check: a row's status disagrees."
   },
   "F-77": {
    "section": "The checker and the one library",
@@ -3793,7 +3793,7 @@
    "defects": [{"n": 4, "rows": [555, 589]}],
    "checks": ["a ledger row's status disagrees"],
    "claims": [[1, "property", "C-over", []], [2, "pointer", "C-over", []], [3, "detail", "C-over", []], [4, "defect", "W-cover", [555, 589]], [5, "tests", "C-over", []]],
-   "line": "- F-77 · rewritten in place: \"the checker: the overloading rules\" (owner F-75) · out: detail 3 · defects: rows 555, 589 (4) · check: a row's status disagrees."
+   "line": "- F-77 · rewritten in place: \"the checker: the overloading rules\" (owner F-75) · out: detail 3 · defects: R-555, R-589 (4) · check: a row's status disagrees."
   },
   "F-78": {
    "section": "The checker and the one library",
@@ -3812,7 +3812,7 @@
    "defects": [{"n": 6, "rows": [559]}],
    "checks": ["cites a thing that is gone or moved"],
    "claims": [[1, "property", "C-infer", []], [2, "property", "C-infer", []], [3, "property", "C-infer", [507]], [4, "choice", "C-infer", []], [5, "property", "C-infer", [541]], [6, "defect", "G-selfcast", [559]], [7, "tests", "C-infer", []]],
-   "line": "- F-78 · rewritten in place: \"the checker: static-argument inference\" (owner F-73) · defects: row 559 (6) · check: cites a thing that is gone."
+   "line": "- F-78 · rewritten in place: \"the checker: static-argument inference\" (owner F-73) · defects: R-559 (6) · check: cites a thing that is gone."
   },
   "F-79": {
    "section": "The checker and the one library",
@@ -3850,7 +3850,7 @@
    "defects": [{"n": 4, "rows": [570]}],
    "checks": [],
    "claims": [[1, "property", "C-over", []], [2, "pointer", "C-inherit", []], [3, "property", "C-over", []], [4, "defect", "C-over", [570]], [5, "pointer", "C-over", []], [6, "property", "C-speed", []], [7, "tests", "C-over", []]],
-   "line": "- F-80 · split: keeps \"the checker: the overloading rules\" (owner F-75) · parts: \"the checker: speed, memos and memory\" (6) to F-65 · defects: row 570 (4)."
+   "line": "- F-80 · split: keeps \"the checker: the overloading rules\" (owner F-75) · parts: \"the checker: speed, memos and memory\" (6) to F-65 · defects: R-570 (4)."
   },
   "F-81": {
    "section": "The checker and the one library",
@@ -3888,7 +3888,7 @@
    "defects": [{"n": 4, "rows": [603]}],
    "checks": [],
    "claims": [[1, "property", "L-meets", []], [2, "property", "L-ranges", [580]], [3, "pointer", "L-meets", []], [4, "defect", "L-ranges", [603]], [5, "tests", "L-ranges", []]],
-   "line": "- F-82 · split: keeps \"the library: ranges\" (owner F-133) · parts: \"the library: declarations on the meet, and the Index bound\" (1) to F-81 · defects: row 603 (4)."
+   "line": "- F-82 · split: keeps \"the library: ranges\" (owner F-133) · parts: \"the library: declarations on the meet, and the Index bound\" (1) to F-81 · defects: R-603 (4)."
   },
   "F-83": {
    "section": "The checker and the one library",
@@ -3907,7 +3907,7 @@
    "defects": [{"n": 6, "rows": [607]}, {"n": 7, "rows": [609]}],
    "checks": [],
    "claims": [[1, "property", "L-strings", []], [2, "choice", "L-strings", []], [3, "property", "L-strings", []], [4, "pointer", "L-strings", []], [5, "property", "L-strings", []], [6, "defect", "L-strings", [607]], [7, "defect", "L-strings", [609]], [8, "tests", "L-strings", [607]]],
-   "line": "- F-83 · rewritten in place: \"the library: strings and their concatenation\" (owner) · defects: row 607 (6); row 609 (7)."
+   "line": "- F-83 · rewritten in place: \"the library: strings and their concatenation\" (owner) · defects: R-607 (6); R-609 (7)."
   },
   "F-84": {
    "section": "The checker and the one library",
@@ -3964,7 +3964,7 @@
    "defects": [{"n": 3, "rows": [604]}],
    "checks": [],
    "claims": [[1, "property", "G-varargs", []], [2, "property", "G-varargs", []], [3, "defect", "G-varargs", [604]], [4, "pointer", "G-varargs", []], [5, "tests", "G-varargs", []]],
-   "line": "- F-86 · rewritten in place: \"the code generator: varargs\" (owner F-390) · defects: row 604 (3)."
+   "line": "- F-86 · rewritten in place: \"the code generator: varargs\" (owner F-390) · defects: R-604 (3)."
   },
   "F-87": {
    "section": "The checker and the one library",
@@ -4040,7 +4040,7 @@
    "defects": [{"n": 6, "rows": [661]}],
    "checks": ["false today", "cites a thing that is gone or moved"],
    "claims": [[1, "pointer", "L-bound", []], [2, "property", "L-bound", []], [3, "property", "L-bound", []], [4, "property", "L-bound", []], [5, "property", "L-bound", []], [6, "defect", "L-ranges", [661]], [7, "history", "L-strings", []], [8, "plan", "L-flat", []], [9, "pointer", "H-values", []], [10, "tests", "L-bound", []]],
-   "line": "- F-90 · rewritten in place: \"the library: the array element bound and algebra\" (owner F-151) · out: history 7; plan 8 · defects: row 661 (6) · check: false today, cites a thing that is gone."
+   "line": "- F-90 · rewritten in place: \"the library: the array element bound and algebra\" (owner F-151) · out: history 7; plan 8 · defects: R-661 (6) · check: false today, cites a thing that is gone."
   },
   "F-91": {
    "section": "The checker and the one library",
@@ -4059,7 +4059,7 @@
    "defects": [{"n": 2, "rows": [416]}, {"n": 4, "rows": []}],
    "checks": [],
    "claims": [[1, "property", "L-ranges", []], [2, "defect", "W-twoinst", [416]], [3, "pointer", "L-ranges", []], [4, "defect", "L-ranges", []], [5, "tests", "L-ranges", []]],
-   "line": "- F-91 · rewritten in place: \"the library: ranges\" (owner F-133) · defects: row 416 (2); no row named (4)."
+   "line": "- F-91 · rewritten in place: \"the library: ranges\" (owner F-133) · defects: R-416 (2); no row named (4)."
   },
   "F-92": {
    "section": "The checker and the one library",
@@ -4078,7 +4078,7 @@
    "defects": [{"n": 3, "rows": [511]}],
    "checks": [],
    "claims": [[1, "property", "L-tuples", []], [2, "property", "L-tuples", []], [3, "defect", "W-infer", [511]], [4, "property", "L-tuples", []], [5, "property", "L-tuples", []], [6, "tests", "L-tuples", []]],
-   "line": "- F-92 · rewritten in place: \"the library: order on tuples\" (owner) · defects: row 511 (3)."
+   "line": "- F-92 · rewritten in place: \"the library: order on tuples\" (owner) · defects: R-511 (3)."
   },
   "F-93": {
    "section": "The checker and the one library",
@@ -4154,7 +4154,7 @@
    "defects": [{"n": 5, "rows": [705]}],
    "checks": [],
    "claims": [[1, "property", "C-expected", []], [2, "pointer", "C-expected", []], [3, "property", "C-expected", []], [4, "property", "C-expected", []], [5, "defect", "W-reduce", [705]], [6, "tests", "C-expected", []], [7, "pointer", "C-expected", []]],
-   "line": "- F-221 · rewritten in place: \"the checker: the expected type\" (owner F-87) · defects: row 705 (5)."
+   "line": "- F-221 · rewritten in place: \"the checker: the expected type\" (owner F-87) · defects: R-705 (5)."
   },
   "F-225": {
    "section": "The checker and the one library",
@@ -4190,7 +4190,7 @@
     [15, "tests", "C-self", []],
     [16, "pointer", "C-self", []]
    ],
-   "line": "- F-225 · split: keeps \"the checker: self types and intersections\" (owner) · parts: \"the code generator: casts of self and intersection receivers\" (9, 11, 12) to F-377; \"walk: where clauses and conditional extension\" (10) to F-148 · defects: row 1094 (5); row 355 (13)."
+   "line": "- F-225 · split: keeps \"the checker: self types and intersections\" (owner) · parts: \"the code generator: casts of self and intersection receivers\" (9, 11, 12) to F-377; \"walk: where clauses and conditional extension\" (10) to F-148 · defects: R-1094 (5); R-355 (13)."
   },
   "F-226": {
    "section": "The checker and the one library",
@@ -4228,7 +4228,7 @@
    "defects": [{"n": 4, "rows": [712]}, {"n": 6, "rows": [713]}],
    "checks": ["false today"],
    "claims": [[1, "property", "C-compr", []], [2, "property", "C-compr", []], [3, "property", "C-compr", [686, 687, 689, 690, 711]], [4, "defect", "C-compr", [712]], [5, "history", "C-over", []], [6, "defect", "W-cover", [713]], [7, "tests", "C-compr", []], [8, "pointer", "C-compr", []]],
-   "line": "- F-227 · rewritten in place: \"the checker: comprises clauses and closed traits\" (owner F-72) · out: history 5 · defects: row 712 (4); row 713 (6) · check: false today."
+   "line": "- F-227 · rewritten in place: \"the checker: comprises clauses and closed traits\" (owner F-72) · out: history 5 · defects: R-712 (4); R-713 (6) · check: false today."
   },
   "F-231": {
    "section": "The checker and the one library",
@@ -4266,7 +4266,7 @@
    "defects": [{"n": 5, "rows": [430]}],
    "checks": [],
    "claims": [[1, "property", "B-order", []], [2, "property", "B-order", []], [3, "property", "B-order", []], [4, "property", "B-order", []], [5, "defect", "B-order", [430]], [6, "property", "B-order", [737]], [7, "tests", "B-order", [737]], [8, "pointer", "B-order", []]],
-   "line": "- F-232 · rewritten in place: \"both paths: deterministic order\" (owner) · defects: row 430 (5)."
+   "line": "- F-232 · rewritten in place: \"both paths: deterministic order\" (owner) · defects: R-430 (5)."
   },
   "F-233": {
    "section": "The checker and the one library",
@@ -4342,7 +4342,7 @@
    "defects": [{"n": 3, "rows": [776]}],
    "checks": ["beyond its support"],
    "claims": [[1, "property", "C-wf", []], [2, "property", "C-wf", []], [3, "defect", "C-wf", [776]], [4, "property", "C-wf", []], [5, "property", "C-wf", []], [6, "property", "H-values", []], [7, "detail", "C-wf", []], [8, "tests", "C-wf", []], [9, "pointer", "C-wf", []]],
-   "line": "- F-237 · rewritten in place: \"the checker: well-formedness errors\" (owner) · out: detail 7 · cut: copied gate value (6) · defects: row 776 (3) · check: beyond its support."
+   "line": "- F-237 · rewritten in place: \"the checker: well-formedness errors\" (owner) · out: detail 7 · cut: copied gate value (6) · defects: R-776 (3) · check: beyond its support."
   },
   "F-240": {
    "section": "The checker and the one library",
@@ -4418,7 +4418,7 @@
    "defects": [{"n": 2, "rows": [773]}, {"n": 6, "rows": [751, 752, 775]}],
    "checks": [],
    "claims": [[1, "property", "C-where", []], [2, "defect", "C-where", [773]], [3, "property", "C-where", []], [4, "property", "C-where", [748]], [5, "plan", "C-where", []], [6, "defect", "C-where", [751, 752, 775]], [7, "pointer", "C-where", [470]], [8, "pointer", "C-where", []]],
-   "line": "- F-244 · merged into F-250: a summary of F-250, F-251, F-255 and F-256 · out: plan 5 · defects: row 773 (2); rows 751, 752, 775 (6)."
+   "line": "- F-244 · merged into F-250: a summary of F-250, F-251, F-255 and F-256 · out: plan 5 · defects: R-773 (2); R-751, R-752, R-775 (6)."
   },
   "F-245": {
    "section": "The checker and the one library",
@@ -4437,7 +4437,7 @@
    "defects": [{"n": 5, "rows": [611]}],
    "checks": ["beyond its support"],
    "claims": [[1, "history", "H-values", []], [2, "property", "C-over", []], [3, "history", "H-stages", [809]], [4, "detail", "H-values", []], [5, "defect", "W-cover", [611]], [6, "history", "W-cover", []], [7, "pointer", "C-over", []]],
-   "line": "- F-245 · merged into F-281: its lasting claim, every operator checked, is F-281's; the rest is the breakdown of one run · out: history 1, 3, 6; detail 4 · defects: row 611 (5) · check: beyond its support."
+   "line": "- F-245 · merged into F-281: its lasting claim, every operator checked, is F-281's; the rest is the breakdown of one run · out: history 1, 3, 6; detail 4 · defects: R-611 (5) · check: beyond its support."
   },
   "F-250": {
    "section": "The checker and the one library",
@@ -4456,7 +4456,7 @@
    "defects": [{"n": 3, "rows": [470]}],
    "checks": [],
    "claims": [[1, "property", "C-where", []], [2, "property", "C-where", []], [3, "defect", "C-where", [470]], [4, "pointer", "C-where", []], [5, "history", "C-where", []], [6, "tests", "C-where", []], [7, "pointer", "C-where", []]],
-   "line": "- F-250 · rewritten in place: \"the checker: where clauses and conditional extension\" (owner) · out: history 5 · defects: row 470 (3)."
+   "line": "- F-250 · rewritten in place: \"the checker: where clauses and conditional extension\" (owner) · out: history 5 · defects: R-470 (3)."
   },
   "F-251": {
    "section": "The checker and the one library",
@@ -4475,7 +4475,7 @@
    "defects": [{"n": 5, "rows": [752]}],
    "checks": ["false today"],
    "claims": [[1, "property", "C-where", []], [2, "property", "L-anylist", [799]], [3, "property", "C-where", []], [4, "property", "C-where", []], [5, "defect", "C-where", [752]], [6, "property", "W-where", []], [7, "history", "H-values", [636]], [8, "tests", "C-where", []], [9, "pointer", "C-where", []]],
-   "line": "- F-251 · split: keeps \"the checker: where clauses and conditional extension\" (owner F-250) · parts: \"the library: AnyList and List\" (2) to a new entry; \"walk: where clauses and conditional extension\" (6) to F-148 · out: history 7 · defects: row 752 (5) · check: false today."
+   "line": "- F-251 · split: keeps \"the checker: where clauses and conditional extension\" (owner F-250) · parts: \"the library: AnyList and List\" (2) to a new entry; \"walk: where clauses and conditional extension\" (6) to F-148 · out: history 7 · defects: R-752 (5) · check: false today."
   },
   "F-254": {
    "section": "The checker and the one library",
@@ -4513,7 +4513,7 @@
    "defects": [{"n": 3, "rows": [781]}, {"n": 5, "rows": [773]}, {"n": 6, "rows": [774]}, {"n": 7, "rows": []}],
    "checks": ["unsettled, to investigate"],
    "claims": [[1, "property", "C-where", []], [2, "property", "C-where", []], [3, "defect", "C-where", [781]], [4, "property", "C-where", []], [5, "defect", "C-where", [773]], [6, "defect", "W-where", [774]], [7, "defect", "C-where", []], [8, "property", "L-anylist", []], [9, "history", "H-values", []], [10, "tests", "C-where", []], [11, "pointer", "C-where", []]],
-   "line": "- F-255 · split: keeps \"the checker: where clauses and conditional extension\" (owner F-250) · parts: \"the library: AnyList and List\" (8) to a new entry · out: history 9 · defects: row 781 (3); row 773 (5); row 774 (6); no row named (7) · check: unsettled."
+   "line": "- F-255 · split: keeps \"the checker: where clauses and conditional extension\" (owner F-250) · parts: \"the library: AnyList and List\" (8) to a new entry · out: history 9 · defects: R-781 (3); R-773 (5); R-774 (6); no row named (7) · check: unsettled."
   },
   "F-256": {
    "section": "The checker and the one library",
@@ -4532,7 +4532,7 @@
    "defects": [{"n": 3, "rows": []}, {"n": 6, "rows": [470]}, {"n": 7, "rows": [777]}, {"n": 8, "rows": [778]}],
    "checks": [],
    "claims": [[1, "property", "C-where", []], [2, "property", "C-where", []], [3, "defect", "C-where", []], [4, "property", "C-where", []], [5, "property", "C-where", []], [6, "defect", "C-where", [470]], [7, "defect", "W-where", [777]], [8, "defect", "C-where", [778]], [9, "history", "H-values", []], [10, "tests", "C-where", []], [11, "pointer", "C-where", []]],
-   "line": "- F-256 · rewritten in place: \"the checker: where clauses and conditional extension\" (owner F-250) · out: history 9 · defects: no row named (3); row 470 (6); row 777 (7); row 778 (8)."
+   "line": "- F-256 · rewritten in place: \"the checker: where clauses and conditional extension\" (owner F-250) · out: history 9 · defects: no row named (3); R-470 (6); R-777 (7); R-778 (8)."
   },
   "F-265": {
    "section": "The checker and the one library",
@@ -4551,7 +4551,7 @@
    "defects": [{"n": 2, "rows": [471]}],
    "checks": ["beyond its support", "unsettled, to investigate"],
    "claims": [[1, "property", "C-any", []], [2, "defect", "C-any", [471]], [3, "property", "C-any", []], [4, "pointer", "C-any", []], [5, "detail", "C-any", []], [6, "property", "C-any", []], [7, "detail", "C-any", [471]], [8, "pointer", "C-any", []]],
-   "line": "- F-265 · rewritten in place: \"the checker: the default bound Any\" (owner F-296) · out: detail 5, 7 · defects: row 471 (2) · check: beyond its support, unsettled."
+   "line": "- F-265 · rewritten in place: \"the checker: the default bound Any\" (owner F-296) · out: detail 5, 7 · defects: R-471 (2) · check: beyond its support, unsettled."
   },
   "F-266": {
    "section": "The checker and the one library",
@@ -4570,7 +4570,7 @@
    "defects": [{"n": 4, "rows": [405]}, {"n": 5, "rows": [1032]}],
    "checks": ["a ledger row's status disagrees"],
    "claims": [[1, "property", "C-export", []], [2, "property", "S-infer", []], [3, "history", "C-export", [620, 621]], [4, "defect", "C-export", [405]], [5, "defect", "C-export", [1032]], [6, "tests", "C-export", []], [7, "detail", "C-export", []]],
-   "line": "- F-266 · split: keeps \"the checker: the export check and types taken from the api\" (owner F-282) · parts: \"the specification: type inference\" (2) to F-173 · out: history 3; detail 7 · defects: row 405 (4); row 1032 (5) · check: a row's status disagrees."
+   "line": "- F-266 · split: keeps \"the checker: the export check and types taken from the api\" (owner F-282) · parts: \"the specification: type inference\" (2) to F-173 · out: history 3; detail 7 · defects: R-405 (4); R-1032 (5) · check: a row's status disagrees."
   },
   "F-267": {
    "section": "The checker and the one library",
@@ -4608,7 +4608,7 @@
    "defects": [{"n": 3, "rows": [889]}],
    "checks": ["cites a thing that is gone or moved", "false today"],
    "claims": [[1, "property", "R-loader", []], [2, "detail", "R-loader", []], [3, "defect", "R-loader", [889]], [4, "tests", "R-loader", []], [5, "pointer", "R-loader", []]],
-   "line": "- F-268 · rewritten in place: \"the compiled runtime: the class loader's instances\" (owner F-18) · out: detail 2 · defects: row 889 (3) · check: false today, cites a thing that is gone."
+   "line": "- F-268 · rewritten in place: \"the compiled runtime: the class loader's instances\" (owner F-18) · out: detail 2 · defects: R-889 (3) · check: false today, cites a thing that is gone."
   },
   "F-276": {
    "section": "The checker and the one library",
@@ -4627,7 +4627,7 @@
    "defects": [{"n": 5, "rows": [342]}],
    "checks": ["a ledger row's status disagrees"],
    "claims": [[1, "property", "L-strings", []], [2, "property", "L-strings", []], [3, "history", "H-values", []], [4, "detail", "L-meets", []], [5, "defect", "W-cover", [342]], [6, "tests", "L-strings", []], [7, "pointer", "L-strings", []]],
-   "line": "- F-276 · rewritten in place: \"the library: strings and their concatenation\" (owner F-83) · out: history 3; detail 4 · defects: row 342 (5) · check: a row's status disagrees."
+   "line": "- F-276 · rewritten in place: \"the library: strings and their concatenation\" (owner F-83) · out: history 3; detail 4 · defects: R-342 (5) · check: a row's status disagrees."
   },
   "F-277": {
    "section": "The checker and the one library",
@@ -4646,7 +4646,7 @@
    "defects": [{"n": 7, "rows": [786]}, {"n": 8, "rows": [713]}],
    "checks": ["cites a thing that is gone or moved"],
    "claims": [[1, "property", "C-over", []], [2, "property", "C-over", []], [3, "pointer", "C-over", []], [4, "choice", "C-over", []], [5, "detail", "C-over", []], [6, "history", "H-values", []], [7, "defect", "C-over", [786]], [8, "defect", "W-cover", [713]], [9, "pointer", "W-cover", []], [10, "tests", "C-over", []], [11, "pointer", "C-over", []]],
-   "line": "- F-277 · rewritten in place: \"the checker: the overloading rules\" (owner F-75) · out: history 6; detail 5 · defects: row 786 (7); row 713 (8) · check: cites a thing that is gone."
+   "line": "- F-277 · rewritten in place: \"the checker: the overloading rules\" (owner F-75) · out: history 6; detail 5 · defects: R-786 (7); R-713 (8) · check: cites a thing that is gone."
   },
   "F-278": {
    "section": "The checker and the one library",
@@ -4665,7 +4665,7 @@
    "defects": [{"n": 7, "rows": [805]}, {"n": 8, "rows": [806]}],
    "checks": [],
    "claims": [[1, "property", "L-meets", []], [2, "property", "L-meets", []], [3, "history", "H-values", []], [4, "property", "L-meets", []], [5, "property", "L-meets", []], [6, "pointer", "L-meets", []], [7, "defect", "L-meets", [805]], [8, "defect", "L-meets", [806]], [9, "tests", "L-meets", []], [10, "pointer", "L-meets", []]],
-   "line": "- F-278 · rewritten in place: \"the library: declarations on the meet, and the Index bound\" (owner F-81) · out: history 3 · defects: row 805 (7); row 806 (8)."
+   "line": "- F-278 · rewritten in place: \"the library: declarations on the meet, and the Index bound\" (owner F-81) · out: history 3 · defects: R-805 (7); R-806 (8)."
   },
   "F-281": {
    "section": "The checker and the one library",
@@ -4684,7 +4684,7 @@
    "defects": [{"n": 6, "rows": [813]}, {"n": 7, "rows": [814]}],
    "checks": [],
    "claims": [[1, "property", "C-over", []], [2, "property", "H-values", []], [3, "detail", "C-over", []], [4, "property", "C-export", []], [5, "property", "C-imports", []], [6, "defect", "C-imports", [813]], [7, "defect", "C-imports", [814]], [8, "property", "C-where", []], [9, "pointer", "C-compr", [812]], [10, "property", "H-values", []], [11, "tests", "C-over", []], [12, "pointer", "C-over", []]],
-   "line": "- F-281 · split: keeps \"the checker: the overloading rules\" (owner F-75) · parts: \"the checker: the export check and types taken from the api\" (4) to F-282; \"the checker: imports\" (5-7) to a new entry; \"the checker: where clauses and conditional extension\" (8) to F-250 · out: detail 3 · cut: copied gate value (2, 10) · defects: row 813 (6); row 814 (7)."
+   "line": "- F-281 · split: keeps \"the checker: the overloading rules\" (owner F-75) · parts: \"the checker: the export check and types taken from the api\" (4) to F-282; \"the checker: imports\" (5-7) to a new entry; \"the checker: where clauses and conditional extension\" (8) to F-250 · out: detail 3 · cut: copied gate value (2, 10) · defects: R-813 (6); R-814 (7)."
   },
   "F-282": {
    "section": "The checker and the one library",
@@ -4703,7 +4703,7 @@
    "defects": [{"n": 2, "rows": [839]}],
    "checks": [],
    "claims": [[1, "property", "C-export", []], [2, "defect", "C-export", [839]], [3, "property", "C-export", [1028]], [4, "property", "C-export", []], [5, "property", "L-apialign", []], [6, "property", "L-apialign", []], [7, "property", "L-apialign", []], [8, "property", "H-values", []], [9, "pointer", "C-export", []], [10, "tests", "C-export", []], [11, "pointer", "C-export", []]],
-   "line": "- F-282 · split: keeps \"the checker: the export check and types taken from the api\" (owner) · parts: \"the library: the api's members against its components\" (5-7) to F-286 · cut: copied gate value (8) · defects: row 839 (2)."
+   "line": "- F-282 · split: keeps \"the checker: the export check and types taken from the api\" (owner) · parts: \"the library: the api's members against its components\" (5-7) to F-286 · cut: copied gate value (8) · defects: R-839 (2)."
   },
   "F-285": {
    "section": "The checker and the one library",
@@ -4722,7 +4722,7 @@
    "defects": [{"n": 10, "rows": [824]}],
    "checks": ["false today"],
    "claims": [[1, "property", "L-reduce", []], [2, "property", "L-reduce", []], [3, "pointer", "L-reduce", []], [4, "detail", "L-reduce", []], [5, "property", "L-reduce", []], [6, "property", "L-reduce", []], [7, "property", "H-values", []], [8, "pointer", "C-expected", []], [9, "property", "W-reduce", []], [10, "defect", "W-reduce", [824]], [11, "tests", "L-reduce", []], [12, "pointer", "L-reduce", []]],
-   "line": "- F-285 · split: keeps \"the library: reductions, their identities and static arguments\" (owner F-59) · parts: \"walk: reduction instantiation\" (9, 10) to F-228 · out: detail 4 · cut: copied gate value (7) · defects: row 824 (10) · check: false today."
+   "line": "- F-285 · split: keeps \"the library: reductions, their identities and static arguments\" (owner F-59) · parts: \"walk: reduction instantiation\" (9, 10) to F-228 · out: detail 4 · cut: copied gate value (7) · defects: R-824 (10) · check: false today."
   },
   "F-286": {
    "section": "The checker and the one library",
@@ -4741,7 +4741,7 @@
    "defects": [{"n": 5, "rows": [607]}],
    "checks": ["cites a thing that is gone or moved"],
    "claims": [[1, "property", "L-apialign", []], [2, "property", "L-apialign", []], [3, "property", "L-apialign", []], [4, "property", "H-values", []], [5, "defect", "L-apialign", [607]], [6, "tests", "L-apialign", []], [7, "pointer", "L-apialign", []]],
-   "line": "- F-286 · rewritten in place: \"the library: the api's members against its components\" (owner) · cut: copied gate value (4) · defects: row 607 (5) · check: cites a thing that is gone."
+   "line": "- F-286 · rewritten in place: \"the library: the api's members against its components\" (owner) · cut: copied gate value (4) · defects: R-607 (5) · check: cites a thing that is gone."
   },
   "F-287": {
    "section": "The checker and the one library",
@@ -4760,7 +4760,7 @@
    "defects": [{"n": 5, "rows": [834]}, {"n": 6, "rows": [835, 836]}],
    "checks": [],
    "claims": [[1, "property", "C-export", []], [2, "property", "L-apialign", []], [3, "detail", "C-export", []], [4, "history", "L-apialign", []], [5, "defect", "C-export", [834]], [6, "defect", "C-export", [835, 836]], [7, "tests", "C-export", []], [8, "pointer", "C-export", []]],
-   "line": "- F-287 · split: keeps \"the checker: the export check and types taken from the api\" (owner F-282) · parts: \"the library: the api's members against its components\" (2) to F-286 · out: history 4; detail 3 · defects: row 834 (5); rows 835, 836 (6)."
+   "line": "- F-287 · split: keeps \"the checker: the export check and types taken from the api\" (owner F-282) · parts: \"the library: the api's members against its components\" (2) to F-286 · out: history 4; detail 3 · defects: R-834 (5); R-835, R-836 (6)."
   },
   "F-288": {
    "section": "The checker and the one library",
@@ -4779,7 +4779,7 @@
    "defects": [{"n": 5, "rows": [839]}],
    "checks": [],
    "claims": [[1, "property", "H-values", []], [2, "property", "H-values", []], [3, "detail", "L-anylist", []], [4, "property", "L-anylist", []], [5, "defect", "C-export", [839]], [6, "property", "L-anylist", []], [7, "tests", "H-stages", []], [8, "pointer", "H-stages", []]],
-   "line": "- F-288 · split: keeps \"the gate: how the count and distance stages run\" (owner F-111) · parts: \"the library: AnyList and List\" (4, 6) to a new entry · out: detail 3 · cut: copied gate value (1, 2) · defects: row 839 (5)."
+   "line": "- F-288 · split: keeps \"the gate: how the count and distance stages run\" (owner F-111) · parts: \"the library: AnyList and List\" (4, 6) to a new entry · out: detail 3 · cut: copied gate value (1, 2) · defects: R-839 (5)."
   },
   "F-289": {
    "section": "The checker and the one library",
@@ -4817,7 +4817,7 @@
    "defects": [{"n": 3, "rows": [830]}],
    "checks": [],
    "claims": [[1, "detail", "C-rest", []], [2, "detail", "C-rest", []], [3, "defect", "C-rest", [830]], [4, "detail", "C-rest", []], [5, "detail", "C-rest", []], [6, "history", "H-values", []], [7, "detail", "C-rest", []], [8, "pointer", "C-rest", []]],
-   "line": "- F-290 · rewritten in place: \"the checker: errors outside the distance\" (owner) · out: history 6; detail 1, 2, 4, 5, 7 · defects: row 830 (3)."
+   "line": "- F-290 · rewritten in place: \"the checker: errors outside the distance\" (owner) · out: history 6; detail 1, 2, 4, 5, 7 · defects: R-830 (3)."
   },
   "F-292": {
    "section": "The checker and the one library",
@@ -4874,7 +4874,7 @@
    "defects": [{"n": 4, "rows": [844]}, {"n": 5, "rows": [839]}, {"n": 6, "rows": [842]}, {"n": 7, "rows": [834]}],
    "checks": [],
    "claims": [[1, "property", "S-export", []], [2, "history", "S-export", []], [3, "property", "S-export", []], [4, "defect", "C-export", [844]], [5, "defect", "C-export", [839]], [6, "defect", "C-export", [842]], [7, "defect", "C-export", [834]], [8, "detail", "S-export", []]],
-   "line": "- F-294 · rewritten in place: \"the specification: the export rule\" (owner) · out: history 2; detail 8 · defects: row 844 (4); row 839 (5); row 842 (6); row 834 (7)."
+   "line": "- F-294 · rewritten in place: \"the specification: the export rule\" (owner) · out: history 2; detail 8 · defects: R-844 (4); R-839 (5); R-842 (6); R-834 (7)."
   },
   "F-296": {
    "section": "The checker and the one library",
@@ -4893,7 +4893,7 @@
    "defects": [{"n": 7, "rows": [339, 832]}],
    "checks": ["false today"],
    "claims": [[1, "property", "C-any", []], [2, "detail", "C-any", []], [3, "property", "C-any", []], [4, "pointer", "C-any", []], [5, "property", "C-any", [759]], [6, "property", "C-any", []], [7, "defect", "C-any", [339, 832]], [8, "tests", "C-any", []], [9, "pointer", "C-any", []]],
-   "line": "- F-296 · rewritten in place: \"the checker: the default bound Any\" (owner) · out: detail 2 · defects: rows 339, 832 (7) · check: false today."
+   "line": "- F-296 · rewritten in place: \"the checker: the default bound Any\" (owner) · out: detail 2 · defects: R-339, R-832 (7) · check: false today."
   },
   "F-297": {
    "section": "The checker and the one library",
@@ -4912,7 +4912,7 @@
    "defects": [{"n": 5, "rows": [842]}, {"n": 7, "rows": [841]}],
    "checks": [],
    "claims": [[1, "property", "C-export", []], [2, "property", "L-apialign", []], [3, "detail", "C-export", []], [4, "property", "C-export", []], [5, "defect", "C-export", [842]], [6, "detail", "L-apialign", []], [7, "defect", "C-export", [841]], [8, "tests", "C-export", []], [9, "pointer", "C-export", []]],
-   "line": "- F-297 · split: keeps \"the checker: the export check and types taken from the api\" (owner F-282) · parts: \"the library: the api's members against its components\" (2) to F-286 · out: detail 3, 6 · defects: row 842 (5); row 841 (7)."
+   "line": "- F-297 · split: keeps \"the checker: the export check and types taken from the api\" (owner F-282) · parts: \"the library: the api's members against its components\" (2) to F-286 · out: detail 3, 6 · defects: R-842 (5); R-841 (7)."
   },
   "F-298": {
    "section": "The checker and the one library",
@@ -4931,7 +4931,7 @@
    "defects": [{"n": 6, "rows": [849, 865, 884]}, {"n": 7, "rows": [882, 883]}],
    "checks": ["a ledger row's status disagrees"],
    "claims": [[1, "property", "G-native", []], [2, "pointer", "G-native", []], [3, "property", "G-native", []], [4, "property", "C-native", [845]], [5, "property", "G-native", []], [6, "defect", "G-native", [849, 865, 884]], [7, "defect", "G-native", [882, 883]], [8, "pointer", "G-native", [885, 886]], [9, "pointer", "G-native", []], [10, "tests", "G-native", []], [11, "pointer", "G-native", []]],
-   "line": "- F-298 · split: keeps \"the code generator: builtinPrimitive bodies and native wrappers\" (owner) · parts: \"the checker: the types of native helpers\" (4) to F-321 · defects: rows 849, 865, 884 (6); rows 882, 883 (7) · check: a row's status disagrees."
+   "line": "- F-298 · split: keeps \"the code generator: builtinPrimitive bodies and native wrappers\" (owner) · parts: \"the checker: the types of native helpers\" (4) to F-321 · defects: R-849, R-865, R-884 (6); R-882, R-883 (7) · check: a row's status disagrees."
   },
   "F-299": {
    "section": "The checker and the one library",
@@ -5001,7 +5001,7 @@
    "defects": [{"n": 5, "rows": [348]}],
    "checks": [],
    "claims": [[1, "property", "L-natnum", []], [2, "property", "L-natnum", []], [3, "property", "L-div", []], [4, "detail", "L-natnum", []], [5, "defect", "L-wrap", [348]], [6, "detail", "L-div", []], [7, "property", "W-natives", []], [8, "tests", "L-natnum", []], [9, "pointer", "L-natnum", []]],
-   "line": "- F-306 · split: keeps \"the library: native bindings of the number types\" (owner F-323) · parts: \"the library: integer division and division by zero\" (3) to F-312; \"walk: loading native helpers and its own operations\" (7) to F-299 · out: detail 4, 6 · defects: row 348 (5)."
+   "line": "- F-306 · split: keeps \"the library: native bindings of the number types\" (owner F-323) · parts: \"the library: integer division and division by zero\" (3) to F-312; \"walk: loading native helpers and its own operations\" (7) to F-299 · out: detail 4, 6 · defects: R-348 (5)."
   },
   "F-307": {
    "section": "The checker and the one library",
@@ -5020,7 +5020,7 @@
    "defects": [{"n": 5, "rows": [857]}],
    "checks": ["cites a thing that is gone or moved"],
    "claims": [[1, "property", "L-natnum", []], [2, "detail", "L-natnum", []], [3, "property", "C-native", []], [4, "property", "L-natnum", []], [5, "defect", "L-natnum", [857]], [6, "property", "L-natstr", []], [7, "tests", "L-natnum", []], [8, "pointer", "L-natnum", []]],
-   "line": "- F-307 · split: keeps \"the library: native bindings of the number types\" (owner F-323) · parts: \"the checker: the types of native helpers\" (3) to F-321; \"the library: native bindings of strings\" (6) to a new entry · out: detail 2 · defects: row 857 (5) · check: cites a thing that is gone."
+   "line": "- F-307 · split: keeps \"the library: native bindings of the number types\" (owner F-323) · parts: \"the checker: the types of native helpers\" (3) to F-321; \"the library: native bindings of strings\" (6) to a new entry · out: detail 2 · defects: R-857 (5) · check: cites a thing that is gone."
   },
   "F-308": {
    "section": "The checker and the one library",
@@ -5039,7 +5039,7 @@
    "defects": [{"n": 3, "rows": [885, 886]}],
    "checks": [],
    "claims": [[1, "property", "G-native", []], [2, "detail", "L-natcount", []], [3, "defect", "G-native", [885, 886]], [4, "property", "C-native", []], [5, "property", "L-natnum", []], [6, "property", "L-div", []], [7, "property", "L-natnum", []], [8, "pointer", "G-native", []], [9, "tests", "G-native", []], [10, "pointer", "G-native", []]],
-   "line": "- F-308 · split: keeps \"the code generator: builtinPrimitive bodies and native wrappers\" (owner F-298) · parts: \"the checker: the types of native helpers\" (4) to F-321; \"the library: native bindings of the number types\" (5, 7) to F-323; \"the library: integer division and division by zero\" (6) to F-312 · out: detail 2 · defects: rows 885, 886 (3)."
+   "line": "- F-308 · split: keeps \"the code generator: builtinPrimitive bodies and native wrappers\" (owner F-298) · parts: \"the checker: the types of native helpers\" (4) to F-321; \"the library: native bindings of the number types\" (5, 7) to F-323; \"the library: integer division and division by zero\" (6) to F-312 · out: detail 2 · defects: R-885, R-886 (3)."
   },
   "F-309": {
    "section": "The checker and the one library",
@@ -5134,7 +5134,7 @@
    "defects": [{"n": 5, "rows": [886]}],
    "checks": [],
    "claims": [[1, "property", "L-conv", []], [2, "property", "L-natnum", []], [3, "detail", "L-conv", []], [4, "detail", "G-native", []], [5, "defect", "G-native", [886]], [6, "property", "L-conv", []], [7, "tests", "L-conv", []], [8, "pointer", "L-conv", []]],
-   "line": "- F-313 · split: keeps \"the library: integer conversions\" (owner F-331) · parts: \"the library: native bindings of the number types\" (2) to F-323 · out: detail 3, 4 · defects: row 886 (5)."
+   "line": "- F-313 · split: keeps \"the library: integer conversions\" (owner F-331) · parts: \"the library: native bindings of the number types\" (2) to F-323 · out: detail 3, 4 · defects: R-886 (5)."
   },
   "F-314": {
    "section": "The checker and the one library",
@@ -5153,7 +5153,7 @@
    "defects": [{"n": 4, "rows": [75]}, {"n": 5, "rows": [887]}],
    "checks": [],
    "claims": [[1, "property", "L-natnum", []], [2, "pointer", "L-natnum", []], [3, "detail", "L-natnum", []], [4, "defect", "C-native", [75]], [5, "defect", "L-div", [887]], [6, "tests", "L-natnum", []], [7, "pointer", "L-natnum", []]],
-   "line": "- F-314 · rewritten in place: \"the library: native bindings of the number types\" (owner F-323) · out: detail 3 · defects: row 75 (4); row 887 (5)."
+   "line": "- F-314 · rewritten in place: \"the library: native bindings of the number types\" (owner F-323) · out: detail 3 · defects: R-75 (4); R-887 (5)."
   },
   "F-315": {
    "section": "The checker and the one library",
@@ -5172,7 +5172,7 @@
    "defects": [{"n": 3, "rows": [890]}, {"n": 6, "rows": [889]}],
    "checks": ["cites a thing that is gone or moved"],
    "claims": [[1, "property", "R-loader", []], [2, "property", "G-try", []], [3, "defect", "G-try", [890]], [4, "detail", "G-try", []], [5, "property", "G-try", []], [6, "defect", "R-loader", [889]], [7, "pointer", "G-try", []], [8, "pointer", "G-walls", []], [9, "pointer", "G-try", []], [10, "tests", "G-try", []], [11, "pointer", "G-try", []]],
-   "line": "- F-315 · split: keeps \"the code generator: try, forbid and modifiers\" (owner) · parts: \"the compiled runtime: the class loader's instances\" (1, 6) to F-18 · out: detail 4 · defects: row 890 (3); row 889 (6) · check: cites a thing that is gone."
+   "line": "- F-315 · split: keeps \"the code generator: try, forbid and modifiers\" (owner) · parts: \"the compiled runtime: the class loader's instances\" (1, 6) to F-18 · out: detail 4 · defects: R-890 (3); R-889 (6) · check: cites a thing that is gone."
   },
   "F-320": {
    "section": "The checker and the one library",
@@ -5191,7 +5191,7 @@
    "defects": [{"n": 3, "rows": [304]}],
    "checks": [],
    "claims": [[1, "property", "G-local", []], [2, "property", "G-local", []], [3, "defect", "G-local", [304]], [4, "property", "G-local", []], [5, "history", "G-walls", []], [6, "tests", "G-local", []], [7, "pointer", "G-local", []]],
-   "line": "- F-320 · rewritten in place: \"the code generator: local functions\" (owner) · out: history 5 · defects: row 304 (3)."
+   "line": "- F-320 · rewritten in place: \"the code generator: local functions\" (owner) · out: history 5 · defects: R-304 (3)."
   },
   "F-321": {
    "section": "The checker and the one library",
@@ -5248,7 +5248,7 @@
    "defects": [{"n": 4, "rows": []}, {"n": 7, "rows": [872]}],
    "checks": [],
    "claims": [[1, "property", "L-natnum", []], [2, "property", "L-natnum", []], [3, "property", "L-natnum", []], [4, "defect", "L-natnum", []], [5, "property", "L-natnum", []], [6, "property", "L-natnum", []], [7, "defect", "L-natstr", [872]], [8, "property", "L-natnum", []], [9, "pointer", "L-natnum", []], [10, "tests", "L-natnum", []], [11, "pointer", "L-natnum", []]],
-   "line": "- F-323 · rewritten in place: \"the library: native bindings of the number types\" (owner) · defects: no row named (4); row 872 (7)."
+   "line": "- F-323 · rewritten in place: \"the library: native bindings of the number types\" (owner) · defects: no row named (4); R-872 (7)."
   },
   "F-325": {
    "section": "The checker and the one library",
@@ -5267,7 +5267,7 @@
    "defects": [{"n": 6, "rows": [818]}, {"n": 7, "rows": [818]}, {"n": 8, "rows": [919, 920, 922]}],
    "checks": [],
    "claims": [[1, "property", "B-asif", []], [2, "property", "B-asif", []], [3, "property", "B-asif", []], [4, "detail", "B-asif", []], [5, "property", "B-asif", []], [6, "defect", "B-asif", [818]], [7, "defect", "B-asif", [818]], [8, "defect", "B-asif", [919, 920, 922]], [9, "property", "B-asif", []], [10, "detail", "B-asif", []], [11, "tests", "B-asif", []], [12, "pointer", "B-asif", []]],
-   "line": "- F-325 · rewritten in place: \"both paths: type assumptions\" (owner) · out: detail 4, 10 · defects: row 818 (6, 7); rows 919, 920, 922 (8)."
+   "line": "- F-325 · rewritten in place: \"both paths: type assumptions\" (owner) · out: detail 4, 10 · defects: R-818 (6, 7); R-919, R-920, R-922 (8)."
   },
   "F-327": {
    "section": "The checker and the one library",
@@ -5362,7 +5362,7 @@
    "defects": [{"n": 7, "rows": [466]}],
    "checks": [],
    "claims": [[1, "property", "L-stores", []], [2, "plan", "L-stores", []], [3, "property", "L-stores", []], [4, "property", "R-tx", []], [5, "property", "C-native", []], [6, "property", "W-natives", []], [7, "defect", "L-stores", [466]], [8, "property", "L-stores", []], [9, "pointer", "L-stores", []], [10, "choice", "L-stores", []], [11, "tests", "L-stores", []], [12, "pointer", "L-stores", []]],
-   "line": "- F-333 · split: keeps \"the library: array stores\" (owner) · parts: \"the compiled runtime: transactions and atomic expressions\" (4) to F-351; \"the checker: the types of native helpers\" (5) to F-321; \"walk: loading native helpers and its own operations\" (6) to F-299 · out: plan 2 · defects: row 466 (7)."
+   "line": "- F-333 · split: keeps \"the library: array stores\" (owner) · parts: \"the compiled runtime: transactions and atomic expressions\" (4) to F-351; \"the checker: the types of native helpers\" (5) to F-321; \"walk: loading native helpers and its own operations\" (6) to F-299 · out: plan 2 · defects: R-466 (7)."
   },
   "F-334": {
    "section": "The checker and the one library",
@@ -5400,7 +5400,7 @@
    "defects": [{"n": 6, "rows": [82]}],
    "checks": [],
    "claims": [[1, "property", "L-natcount", []], [2, "property", "W-natives", []], [3, "property", "R-tx", []], [4, "property", "R-tx", []], [5, "choice", "R-tx", []], [6, "defect", "R-tx", [82]], [7, "pointer", "R-tx", []], [8, "tests", "W-natives", []], [9, "pointer", "R-tx", []]],
-   "line": "- F-335 · split: keeps \"the compiled runtime: transactions and atomic expressions\" (owner F-351) · parts: \"the library: native bindings and their counts\" (1) to F-32; \"walk: loading native helpers and its own operations\" (2) to F-299 · defects: row 82 (6)."
+   "line": "- F-335 · split: keeps \"the compiled runtime: transactions and atomic expressions\" (owner F-351) · parts: \"the library: native bindings and their counts\" (1) to F-32; \"walk: loading native helpers and its own operations\" (2) to F-299 · defects: R-82 (6)."
   },
   "F-336": {
    "section": "The checker and the one library",
@@ -5419,7 +5419,7 @@
    "defects": [{"n": 3, "rows": [1103]}],
    "checks": [],
    "claims": [[1, "property", "B-raise", []], [2, "property", "B-raise", []], [3, "defect", "B-raise", [1103]], [4, "property", "B-raise", []], [5, "property", "B-raise", []], [6, "detail", "B-raise", []], [7, "tests", "B-raise", []], [8, "pointer", "B-raise", []]],
-   "line": "- F-336 · rewritten in place: \"both paths: exceptions that native helpers raise\" (owner) · out: detail 6 · defects: row 1103 (3)."
+   "line": "- F-336 · rewritten in place: \"both paths: exceptions that native helpers raise\" (owner) · out: detail 6 · defects: R-1103 (3)."
   },
   "F-337": {
    "section": "The checker and the one library",
@@ -5476,7 +5476,7 @@
    "defects": [{"n": 9, "rows": [963]}],
    "checks": [],
    "claims": [[1, "property", "C-num", []], [2, "property", "C-num", []], [3, "property", "C-num", []], [4, "property", "C-num", []], [5, "property", "C-num", []], [6, "property", "C-sizes", []], [7, "property", "C-num", []], [8, "pointer", "C-num", []], [9, "defect", "C-num", [963]], [10, "detail", "C-num", []], [11, "tests", "C-num", []], [12, "pointer", "C-num", []]],
-   "line": "- F-342 · split: keeps \"the checker: numeral defaults and types\" (owner) · parts: \"the checker: sizes\" (6) to F-67 · out: detail 10 · defects: row 963 (9)."
+   "line": "- F-342 · split: keeps \"the checker: numeral defaults and types\" (owner) · parts: \"the checker: sizes\" (6) to F-67 · out: detail 10 · defects: R-963 (9)."
   },
   "F-344": {
    "section": "The checker and the one library",
@@ -5527,7 +5527,7 @@
     [11, "history", "R-one", []],
     [12, "pointer", "R-one", []]
    ],
-   "line": "- F-352 · merged into F-396: a probe whose present half F-396 owns · parts: \"the code generator: the classes of traits and objects\" (8) to F-372 · out: history 1, 4-6, 10, 11; detail 3 · defects: rows 866, 874, 942, 993, 994, 995 (7)."
+   "line": "- F-352 · merged into F-396: a probe whose present half F-396 owns · parts: \"the code generator: the classes of traits and objects\" (8) to F-372 · out: history 1, 4-6, 10, 11; detail 3 · defects: R-866, R-874, R-942, R-993, R-994, R-995 (7)."
   },
   "F-353": {
    "section": "The checker and the one library",
@@ -5546,7 +5546,7 @@
    "defects": [{"n": 10, "rows": [1101]}],
    "checks": [],
    "claims": [[1, "history", "R-one", []], [2, "property", "R-one", []], [3, "history", "R-one", []], [4, "history", "R-one", []], [5, "history", "R-one", []], [6, "detail", "R-one", []], [7, "property", "B-raise", []], [8, "property", "R-one", []], [9, "property", "R-one", []], [10, "defect", "R-one", [1101]], [11, "history", "R-one", []], [12, "pointer", "R-one", []]],
-   "line": "- F-353 · merged into F-381: a probe whose present half F-381 owns · parts: \"both paths: exceptions that native helpers raise\" (7) to F-336 · out: history 1, 3-5, 11; detail 6 · defects: row 1101 (10)."
+   "line": "- F-353 · merged into F-381: a probe whose present half F-381 owns · parts: \"both paths: exceptions that native helpers raise\" (7) to F-336 · out: history 1, 3-5, 11; detail 6 · defects: R-1101 (10)."
   },
   "F-364": {
    "section": "The checker and the one library",
@@ -5578,7 +5578,7 @@
     [11, "tests", "C-expected", []],
     [12, "pointer", "C-expected", []]
    ],
-   "line": "- F-364 · split: keeps \"the checker: the expected type\" (owner F-87) · parts: \"the library: reductions, their identities and static arguments\" (5) to F-59 · out: history 9; detail 10 · defects: row 1008 (6); row 1007 (7); row 1015 (8)."
+   "line": "- F-364 · split: keeps \"the checker: the expected type\" (owner F-87) · parts: \"the library: reductions, their identities and static arguments\" (5) to F-59 · out: history 9; detail 10 · defects: R-1008 (6); R-1007 (7); R-1015 (8)."
   },
   "F-365": {
    "section": "The checker and the one library",
@@ -5610,7 +5610,7 @@
     [11, "tests", "C-expected", []],
     [12, "pointer", "C-expected", []]
    ],
-   "line": "- F-365 · split: keeps \"the checker: the expected type\" (owner F-87) · parts: \"the checker: speed, memos and memory\" (7) to F-65 · out: plan 8 · defects: rows 1009, 1010 (9); rows 1012, 1013 (10)."
+   "line": "- F-365 · split: keeps \"the checker: the expected type\" (owner F-87) · parts: \"the checker: speed, memos and memory\" (7) to F-65 · out: plan 8 · defects: R-1009, R-1010 (9); R-1012, R-1013 (10)."
   },
   "F-370": {
    "section": "The checker and the one library",
@@ -5629,7 +5629,7 @@
    "defects": [{"n": 4, "rows": [841]}, {"n": 6, "rows": [405]}, {"n": 7, "rows": [1032]}],
    "checks": ["a ledger row's status disagrees"],
    "claims": [[1, "property", "C-export", []], [2, "property", "C-export", []], [3, "property", "C-export", []], [4, "defect", "C-export", [841]], [5, "pointer", "C-export", []], [6, "defect", "C-export", [405]], [7, "defect", "C-export", [1032]], [8, "detail", "C-export", []], [9, "tests", "C-export", []], [10, "pointer", "C-export", []]],
-   "line": "- F-370 · rewritten in place: \"the checker: the export check and types taken from the api\" (owner F-282) · out: detail 8 · defects: row 841 (4); row 405 (6); row 1032 (7) · check: a row's status disagrees."
+   "line": "- F-370 · rewritten in place: \"the checker: the export check and types taken from the api\" (owner F-282) · out: detail 8 · defects: R-841 (4); R-405 (6); R-1032 (7) · check: a row's status disagrees."
   },
   "F-376": {
    "section": "The checker and the one library",
@@ -5648,7 +5648,7 @@
    "defects": [{"n": 3, "rows": [699]}],
    "checks": [],
    "claims": [[1, "property", "G-tmpl", []], [2, "property", "G-tmpl", []], [3, "defect", "G-tmpl", [699]], [4, "property", "C-choice", []], [5, "detail", "G-tmpl", []], [6, "tests", "G-tmpl", []], [7, "pointer", "G-tmpl", []]],
-   "line": "- F-376 · split: keeps \"the code generator: template dispatchers and generic arms\" (owner F-136) · parts: \"the checker: choice among a call's declarations\" (4) to F-408 · out: detail 5 · defects: row 699 (3)."
+   "line": "- F-376 · split: keeps \"the code generator: template dispatchers and generic arms\" (owner F-136) · parts: \"the checker: choice among a call's declarations\" (4) to F-408 · out: detail 5 · defects: R-699 (3)."
   },
   "F-381": {
    "section": "The checker and the one library",
@@ -5700,7 +5700,7 @@
     [12, "tests", "G-varargs", []],
     [13, "pointer", "G-varargs", []]
    ],
-   "line": "- F-390 · split: keeps \"the code generator: varargs\" (owner) · parts: \"the compiled runtime: the one library on the compiled path\" (8-10) to F-396 · out: detail 11 · defects: no row named (2); row 1086 (5); row 1085 (6); row 1098 (10) · check: a row's status disagrees."
+   "line": "- F-390 · split: keeps \"the code generator: varargs\" (owner) · parts: \"the compiled runtime: the one library on the compiled path\" (8-10) to F-396 · out: detail 11 · defects: no row named (2); R-1086 (5); R-1085 (6); R-1098 (10) · check: a row's status disagrees."
   },
   "F-391": {
    "section": "The checker and the one library",
@@ -5719,7 +5719,7 @@
    "defects": [{"n": 5, "rows": [1088]}],
    "checks": [],
    "claims": [[1, "property", "G-classes", []], [2, "property", "G-classes", []], [3, "property", "G-classes", []], [4, "property", "B-asif", []], [5, "defect", "B-asif", [1088]], [6, "property", "G-classes", []], [7, "tests", "G-classes", []], [8, "pointer", "G-classes", []]],
-   "line": "- F-391 · split: keeps \"the code generator: the classes of traits and objects\" (owner F-372) · parts: \"both paths: type assumptions\" (4, 5) to F-325 · defects: row 1088 (5)."
+   "line": "- F-391 · split: keeps \"the code generator: the classes of traits and objects\" (owner F-372) · parts: \"both paths: type assumptions\" (4, 5) to F-325 · defects: R-1088 (5)."
   },
   "F-392": {
    "section": "The checker and the one library",
@@ -5738,7 +5738,7 @@
    "defects": [{"n": 3, "rows": [1093]}],
    "checks": [],
    "claims": [[1, "property", "G-tvrecv", []], [2, "property", "G-tvrecv", []], [3, "defect", "C-self", [1093]], [4, "tests", "G-tvrecv", []], [5, "pointer", "G-tvrecv", []]],
-   "line": "- F-392 · rewritten in place: \"the code generator: generic methods on a type-variable receiver\" (owner) · defects: row 1093 (3)."
+   "line": "- F-392 · rewritten in place: \"the code generator: generic methods on a type-variable receiver\" (owner) · defects: R-1093 (3)."
   },
   "F-393": {
    "section": "The checker and the one library",
@@ -5757,7 +5757,7 @@
    "defects": [{"n": 5, "rows": [1054]}],
    "checks": ["a ledger row's status disagrees"],
    "claims": [[1, "property", "G-verify", []], [2, "history", "G-verify", [983, 1078]], [3, "history", "G-verify", [1078]], [4, "detail", "G-verify", [1054]], [5, "defect", "G-verify", [1054]], [6, "detail", "G-verify", []], [7, "tests", "G-verify", []], [8, "pointer", "G-verify", []]],
-   "line": "- F-393 · rewritten in place: \"the code generator: bytecode verification and local scope\" (owner) · out: history 2, 3; detail 4, 6 · defects: row 1054 (5) · check: a row's status disagrees."
+   "line": "- F-393 · rewritten in place: \"the code generator: bytecode verification and local scope\" (owner) · out: history 2, 3; detail 4, 6 · defects: R-1054 (5) · check: a row's status disagrees."
   },
   "F-394": {
    "section": "The checker and the one library",
@@ -5776,7 +5776,7 @@
    "defects": [{"n": 3, "rows": [1094]}, {"n": 4, "rows": [1097]}, {"n": 5, "rows": [375, 1097]}, {"n": 7, "rows": [1095]}],
    "checks": [],
    "claims": [[1, "property", "C-inherit", []], [2, "property", "C-inherit", []], [3, "defect", "C-self", [1094]], [4, "defect", "C-inherit", [1097]], [5, "defect", "G-classes", [375, 1097]], [6, "property", "C-inherit", []], [7, "defect", "C-inherit", [1095]], [8, "tests", "C-inherit", []], [9, "pointer", "C-inherit", []]],
-   "line": "- F-394 · rewritten in place: \"the checker: inheritance, override and getters\" (owner F-88) · defects: row 1094 (3); row 1097 (4); rows 375, 1097 (5); row 1095 (7)."
+   "line": "- F-394 · rewritten in place: \"the checker: inheritance, override and getters\" (owner F-88) · defects: R-1094 (3); R-1097 (4); R-375, R-1097 (5); R-1095 (7)."
   },
   "F-396": {
    "section": "The checker and the one library",
@@ -5812,7 +5812,7 @@
     [15, "tests", "R-one", []],
     [16, "pointer", "R-one", []]
    ],
-   "line": "- F-396 · split: keeps \"the compiled runtime: the one library on the compiled path\" (owner) · parts: \"the library: the number types as value objects\" (5) to F-379; \"both paths: exceptions that native helpers raise\" (6, 10) to F-336; \"the checker: choice among a call's declarations\" (14) to F-408 · defects: row 1098 (7); row 1101 (8); row 1102 (9); row 1103 (10); row 1137 (11); rows 643, 1138 (12); row 1140 (13) · check: false today, beyond its support, a row's status disagrees."
+   "line": "- F-396 · split: keeps \"the compiled runtime: the one library on the compiled path\" (owner) · parts: \"the library: the number types as value objects\" (5) to F-379; \"both paths: exceptions that native helpers raise\" (6, 10) to F-336; \"the checker: choice among a call's declarations\" (14) to F-408 · defects: R-1098 (7); R-1101 (8); R-1102 (9); R-1103 (10); R-1137 (11); R-643, R-1138 (12); R-1140 (13) · check: false today, beyond its support, a row's status disagrees."
   },
   "F-408": {
    "section": "The checker and the one library",
@@ -5844,7 +5844,7 @@
     [11, "tests", "C-choice", []],
     [12, "pointer", "C-choice", []]
    ],
-   "line": "- F-408 · rewritten in place: \"the checker: choice among a call's declarations\" (owner) · defects: rows 1136, 1143, 1145 (3); row 1136 (7)."
+   "line": "- F-408 · rewritten in place: \"the checker: choice among a call's declarations\" (owner) · defects: R-1136, R-1143, R-1145 (3); R-1136 (7)."
   },
   "F-409": {
    "section": "The checker and the one library",
@@ -5920,7 +5920,7 @@
    "defects": [{"n": 4, "rows": [640]}],
    "checks": [],
    "claims": [[1, "property", "H-threads", []], [2, "property", "H-threads", []], [3, "property", "H-threads", []], [4, "defect", "H-threads", [640]]],
-   "line": "- F-99 · rewritten in place: \"the gate: threads, heaps and JVMs\" (owner) · defects: row 640 (4)."
+   "line": "- F-99 · rewritten in place: \"the gate: threads, heaps and JVMs\" (owner) · defects: R-640 (4)."
   },
   "F-100": {
    "section": "The harness and the gate",
@@ -6053,7 +6053,7 @@
    "defects": [{"n": 3, "rows": [368]}],
    "checks": [],
    "claims": [[1, "property", "G-native", []], [2, "property", "G-native", []], [3, "defect", "G-native", [368]], [4, "property", "G-native", []], [5, "detail", "G-native", []], [6, "history", "G-native", []]],
-   "line": "- F-106 · rewritten in place: \"the code generator: builtinPrimitive bodies and native wrappers\" (owner F-298) · out: history 6; detail 5 · defects: row 368 (3)."
+   "line": "- F-106 · rewritten in place: \"the code generator: builtinPrimitive bodies and native wrappers\" (owner F-298) · out: history 6; detail 5 · defects: R-368 (3)."
   },
   "F-107": {
    "section": "The harness and the gate",
@@ -6072,7 +6072,7 @@
    "defects": [{"n": 2, "rows": [67]}],
    "checks": [],
    "claims": [[1, "property", "H-threads", []], [2, "defect", "H-threads", [67]], [3, "property", "H-threads", []], [4, "property", "H-threads", []], [5, "property", "H-threads", []], [6, "property", "H-threads", []], [7, "history", "H-threads", []]],
-   "line": "- F-107 · rewritten in place: \"the gate: threads, heaps and JVMs\" (owner F-99) · out: history 7 · defects: row 67 (2)."
+   "line": "- F-107 · rewritten in place: \"the gate: threads, heaps and JVMs\" (owner F-99) · out: history 7 · defects: R-67 (2)."
   },
   "F-108": {
    "section": "The harness and the gate",
@@ -6091,7 +6091,7 @@
    "defects": [{"n": 1, "rows": [430]}],
    "checks": [],
    "claims": [[1, "defect", "B-order", [430]], [2, "property", "B-order", []], [3, "property", "B-order", []], [4, "property", "H-xxx", []]],
-   "line": "- F-108 · split: keeps \"both paths: deterministic order\" (owner F-232) · parts: \"the harness: XXX tests and refusals at load\" (4) to F-102 · defects: row 430 (1)."
+   "line": "- F-108 · split: keeps \"both paths: deterministic order\" (owner F-232) · parts: \"the harness: XXX tests and refusals at load\" (4) to F-102 · defects: R-430 (1)."
   },
   "F-109": {
    "section": "The harness and the gate",
@@ -6243,7 +6243,7 @@
    "defects": [{"n": 4, "rows": [986]}, {"n": 5, "rows": [817]}],
    "checks": [],
    "claims": [[1, "property", "H-demos", []], [2, "detail", "H-demos", []], [3, "pointer", "H-demos", []], [4, "defect", "H-demos", [986]], [5, "defect", "H-demos", [817]], [6, "detail", "H-demos", []]],
-   "line": "- F-283 · rewritten in place: \"the harness: the team's demos outside the gate\" (owner) · out: detail 2, 6 · defects: row 986 (4); row 817 (5)."
+   "line": "- F-283 · rewritten in place: \"the harness: the team's demos outside the gate\" (owner) · out: detail 2, 6 · defects: R-986 (4); R-817 (5)."
   },
   "F-295": {
    "section": "The harness and the gate",
@@ -6281,7 +6281,7 @@
    "defects": [{"n": 2, "rows": [996]}],
    "checks": ["beyond its support"],
    "claims": [[1, "property", "B-order", []], [2, "defect", "B-order", [996]], [3, "property", "B-order", []], [4, "detail", "B-order", []], [5, "property", "B-order", []], [6, "detail", "B-order", []]],
-   "line": "- F-354 · rewritten in place: \"both paths: deterministic order\" (owner F-232) · out: detail 4, 6 · defects: row 996 (2) · check: beyond its support."
+   "line": "- F-354 · rewritten in place: \"both paths: deterministic order\" (owner F-232) · out: detail 4, 6 · defects: R-996 (2) · check: beyond its support."
   },
   "F-383": {
    "section": "The harness and the gate",
@@ -6414,7 +6414,7 @@
    "defects": [{"n": 4, "rows": [831]}, {"n": 5, "rows": []}],
    "checks": [],
    "claims": [[1, "property", "C-compr", []], [2, "pointer", "C-compr", []], [3, "property", "C-compr", []], [4, "defect", "C-compr", [831]], [5, "defect", "C-speed", []], [6, "history", "C-compr", []], [7, "plan", "C-compr", []], [8, "pointer", "C-compr", []]],
-   "line": "- F-121 · merged into F-62: one clause, AnyIntegral's comprises, whose present reading F-62 holds · out: history 6; plan 7 · defects: row 831 (4); no row named (5)."
+   "line": "- F-121 · merged into F-62: one clause, AnyIntegral's comprises, whose present reading F-62 holds · out: history 6; plan 7 · defects: R-831 (4); no row named (5)."
   },
   "F-122": {
    "section": "Landed semantics",
@@ -6452,7 +6452,7 @@
    "defects": [{"n": 3, "rows": [321]}, {"n": 4, "rows": [363]}],
    "checks": [],
    "claims": [[1, "property", "B-print", []], [2, "property", "B-print", []], [3, "defect", "B-print", [321]], [4, "defect", "B-print", [363]], [5, "property", "W-infer", []], [6, "property", "C-num", []], [7, "tests", "B-print", []], [8, "pointer", "B-print", []]],
-   "line": "- F-123 · split: keeps \"both paths: a value's printed form and type name\" (owner) · parts: \"walk: static-argument inference\" (5) to F-141; \"the checker: numeral defaults and types\" (6) to F-342 · defects: row 321 (3); row 363 (4)."
+   "line": "- F-123 · split: keeps \"both paths: a value's printed form and type name\" (owner) · parts: \"walk: static-argument inference\" (5) to F-141; \"the checker: numeral defaults and types\" (6) to F-342 · defects: R-321 (3); R-363 (4)."
   },
   "F-124": {
    "section": "Landed semantics",
@@ -6528,7 +6528,7 @@
    "defects": [{"n": 3, "rows": [387]}, {"n": 4, "rows": [513]}, {"n": 5, "rows": [395]}, {"n": 6, "rows": [1083]}, {"n": 7, "rows": [1084]}, {"n": 8, "rows": []}],
    "checks": [],
    "claims": [[1, "property", "W-typechk", []], [2, "property", "W-typechk", []], [3, "defect", "W-typechk", [387]], [4, "defect", "W-typechk", [513]], [5, "defect", "W-typechk", [395]], [6, "defect", "W-typechk", [1083]], [7, "defect", "W-typechk", [1084]], [8, "defect", "W-typechk", []], [9, "tests", "W-typechk", []], [10, "pointer", "W-typechk", []]],
-   "line": "- F-128 · rewritten in place: \"walk: coercion at its type checks\" (owner) · defects: row 387 (3); row 513 (4); row 395 (5); row 1083 (6); row 1084 (7); no row named (8)."
+   "line": "- F-128 · rewritten in place: \"walk: coercion at its type checks\" (owner) · defects: R-387 (3); R-513 (4); R-395 (5); R-1083 (6); R-1084 (7); no row named (8)."
   },
   "F-129": {
    "section": "Landed semantics",
@@ -6561,7 +6561,7 @@
     [12, "defect", "W-twoinst", [416]],
     [13, "pointer", "R-sizes", []]
    ],
-   "line": "- F-129 · split: keeps \"the compiled runtime: sizes at run time\" (owner) · parts: \"the code generator: template dispatchers and generic arms\" (6, 10) to F-136 · defects: row 962 (5); row 307 (7); row 408 (9); row 413 (10); row 414 (11); row 416 (12) · check: a row's status disagrees."
+   "line": "- F-129 · split: keeps \"the compiled runtime: sizes at run time\" (owner) · parts: \"the code generator: template dispatchers and generic arms\" (6, 10) to F-136 · defects: R-962 (5); R-307 (7); R-408 (9); R-413 (10); R-414 (11); R-416 (12) · check: a row's status disagrees."
   },
   "F-130": {
    "section": "Landed semantics",
@@ -6580,7 +6580,7 @@
    "defects": [{"n": 3, "rows": [348]}, {"n": 4, "rows": [700]}],
    "checks": [],
    "claims": [[1, "property", "L-wrap", []], [2, "pointer", "L-wrap", []], [3, "defect", "L-wrap", [348]], [4, "defect", "L-wrap", [700]], [5, "property", "L-wrap", []], [6, "property", "L-wrap", []], [7, "tests", "L-wrap", []], [8, "pointer", "L-wrap", []]],
-   "line": "- F-130 · rewritten in place: \"the library: wrapping operators\" (owner) · defects: row 348 (3); row 700 (4)."
+   "line": "- F-130 · rewritten in place: \"the library: wrapping operators\" (owner) · defects: R-348 (3); R-700 (4)."
   },
   "F-131": {
    "section": "Landed semantics",
@@ -6599,7 +6599,7 @@
    "defects": [{"n": 10, "rows": [436]}],
    "checks": [],
    "claims": [[1, "property", "L-flat", []], [2, "pointer", "L-flat", []], [3, "property", "C-num", []], [4, "property", "W-num", []], [5, "property", "L-flat", []], [6, "property", "L-flat", []], [7, "plan", "L-flat", []], [8, "pointer", "L-flat", []], [9, "property", "W-reduce", []], [10, "defect", "W-reduce", [436]], [11, "tests", "L-flat", []], [12, "pointer", "L-flat", []]],
-   "line": "- F-131 · split: keeps \"the library: the flat number types\" (owner) · parts: \"the checker: numeral defaults and types\" (3) to F-342; \"walk: a numeral's type at its place\" (4) to F-341; \"walk: reduction instantiation\" (9, 10) to F-228 · out: plan 7 · defects: row 436 (10)."
+   "line": "- F-131 · split: keeps \"the library: the flat number types\" (owner) · parts: \"the checker: numeral defaults and types\" (3) to F-342; \"walk: a numeral's type at its place\" (4) to F-341; \"walk: reduction instantiation\" (9, 10) to F-228 · out: plan 7 · defects: R-436 (10)."
   },
   "F-132": {
    "section": "Landed semantics",
@@ -6618,7 +6618,7 @@
    "defects": [{"n": 5, "rows": [453]}, {"n": 6, "rows": [523, 524, 525]}],
    "checks": [],
    "claims": [[1, "property", "L-overflow", []], [2, "pointer", "L-overflow", []], [3, "property", "L-overflow", []], [4, "tests", "L-overflow", []], [5, "defect", "L-overflow", [453]], [6, "defect", "L-power", [523, 524, 525]], [7, "pointer", "L-overflow", []], [8, "pointer", "L-overflow", []]],
-   "line": "- F-132 · rewritten in place: \"the library: fixed-width overflow\" (owner) · defects: row 453 (5); rows 523, 524, 525 (6)."
+   "line": "- F-132 · rewritten in place: \"the library: fixed-width overflow\" (owner) · defects: R-453 (5); R-523, R-524, R-525 (6)."
   },
   "F-133": {
    "section": "Landed semantics",
@@ -6637,7 +6637,7 @@
    "defects": [{"n": 4, "rows": [479, 481, 514]}, {"n": 5, "rows": [480]}, {"n": 8, "rows": [522]}],
    "checks": [],
    "claims": [[1, "property", "L-ranges", []], [2, "pointer", "L-ranges", []], [3, "property", "L-ranges", []], [4, "defect", "L-ranges", [479, 481, 514]], [5, "defect", "L-ranges", [480]], [6, "property", "L-ranges", []], [7, "tests", "L-ranges", []], [8, "defect", "L-ranges", [522]], [9, "pointer", "L-ranges", []]],
-   "line": "- F-133 · rewritten in place: \"the library: ranges\" (owner) · defects: rows 479, 481, 514 (4); row 480 (5); row 522 (8)."
+   "line": "- F-133 · rewritten in place: \"the library: ranges\" (owner) · defects: R-479, R-481, R-514 (4); R-480 (5); R-522 (8)."
   },
   "F-134": {
    "section": "Landed semantics",
@@ -6656,7 +6656,7 @@
    "defects": [{"n": 3, "rows": [340, 498]}, {"n": 5, "rows": []}],
    "checks": [],
    "claims": [[1, "property", "B-typecase", []], [2, "property", "B-typecase", []], [3, "defect", "B-typecase", [340, 498]], [4, "property", "B-typecase", []], [5, "defect", "B-typecase", []], [6, "tests", "B-typecase", []], [7, "pointer", "B-typecase", []]],
-   "line": "- F-134 · rewritten in place: \"both paths: typecase and its bound names\" (owner F-382) · defects: rows 340, 498 (3); no row named (5)."
+   "line": "- F-134 · rewritten in place: \"both paths: typecase and its bound names\" (owner F-382) · defects: R-340, R-498 (3); no row named (5)."
   },
   "F-135": {
    "section": "Landed semantics",
@@ -6694,7 +6694,7 @@
    "defects": [{"n": 3, "rows": []}, {"n": 4, "rows": []}, {"n": 5, "rows": [499]}, {"n": 6, "rows": [495]}, {"n": 7, "rows": [496]}],
    "checks": [],
    "claims": [[1, "property", "G-tmpl", []], [2, "property", "G-tmpl", []], [3, "defect", "G-tmpl", []], [4, "defect", "G-tmpl", []], [5, "defect", "G-tmpl", [499]], [6, "defect", "G-tmpl", [495]], [7, "defect", "G-tmpl", [496]], [8, "history", "G-tmpl", [493, 494]], [9, "tests", "G-tmpl", []], [10, "pointer", "G-tmpl", []]],
-   "line": "- F-136 · rewritten in place: \"the code generator: template dispatchers and generic arms\" (owner) · out: history 8 · defects: no row named (3, 4); row 499 (5); row 495 (6); row 496 (7)."
+   "line": "- F-136 · rewritten in place: \"the code generator: template dispatchers and generic arms\" (owner) · out: history 8 · defects: no row named (3, 4); R-499 (5); R-495 (6); R-496 (7)."
   },
   "F-137": {
    "section": "Landed semantics",
@@ -6713,7 +6713,7 @@
    "defects": [{"n": 5, "rows": [509]}, {"n": 6, "rows": [510, 511]}, {"n": 7, "rows": []}],
    "checks": [],
    "claims": [[1, "property", "W-infer", []], [2, "property", "W-infer", []], [3, "detail", "W-infer", []], [4, "property", "W-infer", []], [5, "defect", "W-infer", [509]], [6, "defect", "W-infer", [510, 511]], [7, "defect", "W-infer", []], [8, "tests", "W-infer", []], [9, "pointer", "W-infer", []]],
-   "line": "- F-137 · rewritten in place: \"walk: static-argument inference\" (owner F-141) · out: detail 3 · defects: row 509 (5); rows 510, 511 (6); no row named (7)."
+   "line": "- F-137 · rewritten in place: \"walk: static-argument inference\" (owner F-141) · out: detail 3 · defects: R-509 (5); R-510, R-511 (6); no row named (7)."
   },
   "F-138": {
    "section": "Landed semantics",
@@ -6732,7 +6732,7 @@
    "defects": [{"n": 5, "rows": [442]}],
    "checks": ["a ledger row's status disagrees"],
    "claims": [[1, "property", "L-minmax", []], [2, "property", "L-minmax", []], [3, "pointer", "L-minmax", []], [4, "property", "L-minmax", []], [5, "defect", "L-minmax", [442]], [6, "tests", "L-minmax", []], [7, "pointer", "L-minmax", []]],
-   "line": "- F-138 · rewritten in place: \"the library: integer MIN and MAX\" (owner) · defects: row 442 (5) · check: a row's status disagrees."
+   "line": "- F-138 · rewritten in place: \"the library: integer MIN and MAX\" (owner) · defects: R-442 (5) · check: a row's status disagrees."
   },
   "F-139": {
    "section": "Landed semantics",
@@ -6751,7 +6751,7 @@
    "defects": [{"n": 3, "rows": [387]}, {"n": 4, "rows": [528]}, {"n": 5, "rows": [529]}],
    "checks": [],
    "claims": [[1, "property", "L-flat", []], [2, "property", "L-flat", []], [3, "defect", "W-typechk", [387]], [4, "defect", "L-flat", [528]], [5, "defect", "L-flat", [529]], [6, "tests", "L-flat", []], [7, "pointer", "L-flat", []]],
-   "line": "- F-139 · rewritten in place: \"the library: the flat number types\" (owner F-131) · defects: row 387 (3); row 528 (4); row 529 (5)."
+   "line": "- F-139 · rewritten in place: \"the library: the flat number types\" (owner F-131) · defects: R-387 (3); R-528 (4); R-529 (5)."
   },
   "F-140": {
    "section": "Landed semantics",
@@ -6770,7 +6770,7 @@
    "defects": [{"n": 6, "rows": [675]}, {"n": 8, "rows": [527]}, {"n": 9, "rows": [962]}, {"n": 11, "rows": []}],
    "checks": [],
    "claims": [[1, "property", "C-sizes", []], [2, "pointer", "C-sizes", []], [3, "property", "W-sizes", []], [4, "property", "W-sizes", []], [5, "property", "C-sizes", []], [6, "defect", "R-sizes", [675]], [7, "tests", "C-sizes", []], [8, "defect", "W-sizes", [527]], [9, "defect", "R-sizes", [962]], [10, "plan", "S-sizes", []], [11, "defect", "W-sizes", []], [12, "pointer", "C-sizes", []]],
-   "line": "- F-140 · split: keeps \"the checker: sizes\" (owner F-67) · parts: \"walk: sizes\" (3, 4, 8, 11) to F-20 · out: plan 10 · defects: row 675 (6); row 527 (8); row 962 (9); no row named (11)."
+   "line": "- F-140 · split: keeps \"the checker: sizes\" (owner F-67) · parts: \"walk: sizes\" (3, 4, 8, 11) to F-20 · out: plan 10 · defects: R-675 (6); R-527 (8); R-962 (9); no row named (11)."
   },
   "F-141": {
    "section": "Landed semantics",
@@ -6806,7 +6806,7 @@
     [15, "tests", "W-infer", []],
     [16, "pointer", "W-infer", []]
    ],
-   "line": "- F-141 · split: keeps \"walk: static-argument inference\" (owner) · parts: \"walk: reduction instantiation\" (6, 7) to F-228 · out: plan 14 · defects: rows 591, 616 (10); row 612 (11); row 587 (12); row 589 (13)."
+   "line": "- F-141 · split: keeps \"walk: static-argument inference\" (owner) · parts: \"walk: reduction instantiation\" (6, 7) to F-228 · out: plan 14 · defects: R-591, R-616 (10); R-612 (11); R-587 (12); R-589 (13)."
   },
   "F-142": {
    "section": "Landed semantics",
@@ -6825,7 +6825,7 @@
    "defects": [{"n": 4, "rows": [611]}],
    "checks": [],
    "claims": [[1, "property", "W-cover", []], [2, "property", "W-cover", []], [3, "property", "W-cover", []], [4, "defect", "W-cover", [611]], [5, "detail", "W-cover", []], [6, "pointer", "W-cover", []], [7, "tests", "W-cover", []], [8, "pointer", "W-cover", []]],
-   "line": "- F-142 · rewritten in place: \"walk: the load check of a family's cover\" (owner F-27) · out: detail 5 · defects: row 611 (4)."
+   "line": "- F-142 · rewritten in place: \"walk: the load check of a family's cover\" (owner F-27) · out: detail 5 · defects: R-611 (4)."
   },
   "F-143": {
    "section": "Landed semantics",
@@ -6844,7 +6844,7 @@
    "defects": [{"n": 3, "rows": [716]}, {"n": 4, "rows": [663]}, {"n": 6, "rows": [825]}],
    "checks": [],
    "claims": [[1, "property", "W-infer", []], [2, "property", "W-reduce", []], [3, "defect", "W-reduce", [716]], [4, "defect", "W-infer", [663]], [5, "detail", "W-infer", []], [6, "defect", "W-infer", [825]], [7, "tests", "W-infer", []], [8, "pointer", "W-infer", []]],
-   "line": "- F-143 · merged into F-141: the exception, an F-bounded parameter left open, of F-141's rule; its reduction claims go to F-228 · parts: \"walk: reduction instantiation\" (2, 3) to F-228 · out: detail 5 · defects: row 716 (3); row 663 (4); row 825 (6)."
+   "line": "- F-143 · merged into F-141: the exception, an F-bounded parameter left open, of F-141's rule; its reduction claims go to F-228 · parts: \"walk: reduction instantiation\" (2, 3) to F-228 · out: detail 5 · defects: R-716 (3); R-663 (4); R-825 (6)."
   },
   "F-144": {
    "section": "Landed semantics",
@@ -6863,7 +6863,7 @@
    "defects": [{"n": 3, "rows": [665]}],
    "checks": ["a ledger row's status disagrees"],
    "claims": [[1, "property", "L-reduce", []], [2, "property", "W-reduce", []], [3, "defect", "W-reduce", [665]], [4, "property", "L-reduce", []], [5, "property", "W-reduce", []], [6, "pointer", "W-reduce", []], [7, "detail", "W-reduce", []], [8, "tests", "W-reduce", []], [9, "pointer", "W-reduce", []]],
-   "line": "- F-144 · split: keeps \"walk: reduction instantiation\" (owner F-228) · parts: \"the library: reductions, their identities and static arguments\" (1, 4) to F-59 · out: detail 7 · defects: row 665 (3) · check: a row's status disagrees."
+   "line": "- F-144 · split: keeps \"walk: reduction instantiation\" (owner F-228) · parts: \"the library: reductions, their identities and static arguments\" (1, 4) to F-59 · out: detail 7 · defects: R-665 (3) · check: a row's status disagrees."
   },
   "F-145": {
    "section": "Landed semantics",
@@ -6882,7 +6882,7 @@
    "defects": [{"n": 4, "rows": [665]}, {"n": 5, "rows": [728]}, {"n": 7, "rows": [725]}],
    "checks": [],
    "claims": [[1, "property", "W-cover", []], [2, "property", "W-cover", []], [3, "property", "W-cover", []], [4, "defect", "W-cover", [665]], [5, "defect", "W-cover", [728]], [6, "property", "C-inherit", []], [7, "defect", "C-inherit", [725]], [8, "pointer", "W-cover", []], [9, "tests", "W-cover", []], [10, "pointer", "W-cover", []]],
-   "line": "- F-145 · split: keeps \"walk: the load check of a family's cover\" (owner F-27) · parts: \"the checker: inheritance, override and getters\" (6, 7) to F-88 · defects: row 665 (4); row 728 (5); row 725 (7)."
+   "line": "- F-145 · split: keeps \"walk: the load check of a family's cover\" (owner F-27) · parts: \"the checker: inheritance, override and getters\" (6, 7) to F-88 · defects: R-665 (4); R-728 (5); R-725 (7)."
   },
   "F-146": {
    "section": "Landed semantics",
@@ -6901,7 +6901,7 @@
    "defects": [{"n": 5, "rows": [683]}, {"n": 6, "rows": [767]}, {"n": 7, "rows": [675]}],
    "checks": [],
    "claims": [[1, "property", "C-sizes", []], [2, "pointer", "C-sizes", []], [3, "property", "C-sizes", []], [4, "property", "C-sizes", []], [5, "defect", "C-sizes", [683]], [6, "defect", "W-sizes", [767]], [7, "defect", "R-sizes", [675]], [8, "tests", "C-sizes", []], [9, "pointer", "C-sizes", []]],
-   "line": "- F-146 · rewritten in place: \"the checker: sizes\" (owner F-67) · defects: row 683 (5); row 767 (6); row 675 (7)."
+   "line": "- F-146 · rewritten in place: \"the checker: sizes\" (owner F-67) · defects: R-683 (5); R-767 (6); R-675 (7)."
   },
   "F-147": {
    "section": "Landed semantics",
@@ -6920,7 +6920,7 @@
    "defects": [{"n": 6, "rows": [693]}],
    "checks": [],
    "claims": [[1, "property", "W-cover", []], [2, "property", "W-cover", []], [3, "property", "W-cover", []], [4, "property", "W-cover", []], [5, "property", "W-cover", [614, 649]], [6, "defect", "W-cover", [693]], [7, "pointer", "W-cover", []], [8, "tests", "W-cover", []], [9, "pointer", "W-cover", []]],
-   "line": "- F-147 · rewritten in place: \"walk: the load check of a family's cover\" (owner F-27) · defects: row 693 (6)."
+   "line": "- F-147 · rewritten in place: \"walk: the load check of a family's cover\" (owner F-27) · defects: R-693 (6)."
   },
   "F-148": {
    "section": "Landed semantics",
@@ -6958,7 +6958,7 @@
    "defects": [{"n": 4, "rows": [675]}],
    "checks": [],
    "claims": [[1, "property", "W-sizes", []], [2, "property", "W-sizes", []], [3, "property", "W-sizes", []], [4, "defect", "R-sizes", [675]], [5, "tests", "W-sizes", []], [6, "pointer", "W-sizes", []]],
-   "line": "- F-222 · rewritten in place: \"walk: sizes\" (owner F-20) · defects: row 675 (4)."
+   "line": "- F-222 · rewritten in place: \"walk: sizes\" (owner F-20) · defects: R-675 (4)."
   },
   "F-228": {
    "section": "Landed semantics",
@@ -6990,7 +6990,7 @@
     [11, "tests", "W-reduce", []],
     [12, "pointer", "W-reduce", []]
    ],
-   "line": "- F-228 · split: keeps \"walk: reduction instantiation\" (owner) · parts: \"the library: reductions, their identities and static arguments\" (6) to F-59 · out: history 7 · defects: row 716 (8); row 717 (9); rows 510, 705 (10)."
+   "line": "- F-228 · split: keeps \"walk: reduction instantiation\" (owner) · parts: \"the library: reductions, their identities and static arguments\" (6) to F-59 · out: history 7 · defects: R-716 (8); R-717 (9); R-510, R-705 (10)."
   },
   "F-230": {
    "section": "Landed semantics",
@@ -7028,7 +7028,7 @@
    "defects": [{"n": 5, "rows": [746]}],
    "checks": [],
    "claims": [[1, "property", "W-if", []], [2, "property", "W-if", []], [3, "property", "W-if", []], [4, "property", "W-if", []], [5, "defect", "W-if", [746]], [6, "choice", "W-if", []], [7, "tests", "W-if", []], [8, "pointer", "W-if", []]],
-   "line": "- F-239 · rewritten in place: \"walk: if conditions\" (owner) · defects: row 746 (5)."
+   "line": "- F-239 · rewritten in place: \"walk: if conditions\" (owner) · defects: R-746 (5)."
   },
   "F-248": {
    "section": "Landed semantics",
@@ -7047,7 +7047,7 @@
    "defects": [{"n": 3, "rows": [21]}, {"n": 5, "rows": [744]}],
    "checks": [],
    "claims": [[1, "property", "L-reduce", []], [2, "property", "L-reduce", []], [3, "defect", "W-domains", [21]], [4, "history", "W-domains", []], [5, "defect", "L-reduce", [744]], [6, "pointer", "L-reduce", []]],
-   "line": "- F-248 · merged into F-242: a probe of the generic distribute beside F-242's fusion pairs · out: history 4 · defects: row 21 (3); row 744 (5)."
+   "line": "- F-248 · merged into F-242: a probe of the generic distribute beside F-242's fusion pairs · out: history 4 · defects: R-21 (3); R-744 (5)."
   },
   "F-249": {
    "section": "Landed semantics",
@@ -7105,7 +7105,7 @@
     [18, "tests", "W-pairs", []],
     [19, "pointer", "W-pairs", []]
    ],
-   "line": "- F-252 · split: keeps \"walk: the load check of a generic beside a plain declaration\" (owner) · parts: \"walk: dispatch on declared domains\" (17) to F-26 · defects: no row named (5); row 416 (11); row 539 (13) · check: beyond its support."
+   "line": "- F-252 · split: keeps \"walk: the load check of a generic beside a plain declaration\" (owner) · parts: \"walk: dispatch on declared domains\" (17) to F-26 · defects: no row named (5); R-416 (11); R-539 (13) · check: beyond its support."
   },
   "F-253": {
    "section": "Landed semantics",
@@ -7124,7 +7124,7 @@
    "defects": [{"n": 3, "rows": [1134]}, {"n": 8, "rows": []}],
    "checks": [],
    "claims": [[1, "property", "W-domains", []], [2, "property", "W-domains", []], [3, "defect", "W-domains", [1134]], [4, "property", "W-domains", []], [5, "property", "W-domains", []], [6, "property", "W-domains", []], [7, "property", "W-domains", []], [8, "defect", "W-domains", []], [9, "pointer", "W-domains", []], [10, "tests", "W-domains", []], [11, "pointer", "W-domains", []]],
-   "line": "- F-253 · rewritten in place: \"walk: dispatch on declared domains\" (owner F-26) · defects: row 1134 (3); no row named (8)."
+   "line": "- F-253 · rewritten in place: \"walk: dispatch on declared domains\" (owner F-26) · defects: R-1134 (3); no row named (8)."
   },
   "F-257": {
    "section": "Landed semantics",
@@ -7143,7 +7143,7 @@
    "defects": [{"n": 5, "rows": [539, 779]}],
    "checks": [],
    "claims": [[1, "property", "W-pairs", []], [2, "property", "W-pairs", []], [3, "pointer", "W-pairs", []], [4, "property", "W-pairs", []], [5, "defect", "W-pairs", [539, 779]], [6, "property", "W-pairs", [780]], [7, "property", "W-pairs", []], [8, "tests", "W-pairs", []], [9, "pointer", "W-pairs", []]],
-   "line": "- F-257 · rewritten in place: \"walk: the load check of a generic beside a plain declaration\" (owner F-252) · defects: rows 539, 779 (5)."
+   "line": "- F-257 · rewritten in place: \"walk: the load check of a generic beside a plain declaration\" (owner F-252) · defects: R-539, R-779 (5)."
   },
   "F-258": {
    "section": "Landed semantics",
@@ -7162,7 +7162,7 @@
    "defects": [{"n": 6, "rows": [786]}, {"n": 7, "rows": [787]}, {"n": 8, "rows": [788]}],
    "checks": [],
    "claims": [[1, "property", "W-pairs", []], [2, "property", "W-pairs", []], [3, "detail", "W-pairs", []], [4, "property", "C-over", []], [5, "detail", "C-over", []], [6, "defect", "C-over", [786]], [7, "defect", "W-pairs", [787]], [8, "defect", "W-pairs", [788]], [9, "tests", "W-pairs", []], [10, "pointer", "W-pairs", []]],
-   "line": "- F-258 · split: keeps \"walk: the load check of a generic beside a plain declaration\" (owner F-252) · parts: \"the checker: the overloading rules\" (4, 6) to F-75 · out: detail 3, 5 · defects: row 786 (6); row 787 (7); row 788 (8)."
+   "line": "- F-258 · split: keeps \"walk: the load check of a generic beside a plain declaration\" (owner F-252) · parts: \"the checker: the overloading rules\" (4, 6) to F-75 · out: detail 3, 5 · defects: R-786 (6); R-787 (7); R-788 (8)."
   },
   "F-259": {
    "section": "Landed semantics",
@@ -7238,7 +7238,7 @@
    "defects": [{"n": 8, "rows": [441]}, {"n": 9, "rows": [523]}],
    "checks": [],
    "claims": [[1, "property", "L-power", []], [2, "property", "L-power", []], [3, "pointer", "L-power", []], [4, "property", "L-power", []], [5, "property", "L-power", []], [6, "property", "L-power", []], [7, "detail", "L-power", []], [8, "defect", "L-power", [441]], [9, "defect", "L-power", [523]], [10, "tests", "L-power", []], [11, "pointer", "L-power", []]],
-   "line": "- F-263 · rewritten in place: \"the library: integer powers\" (owner) · out: detail 7 · defects: row 441 (8); row 523 (9)."
+   "line": "- F-263 · rewritten in place: \"the library: integer powers\" (owner) · out: detail 7 · defects: R-441 (8); R-523 (9)."
   },
   "F-270": {
    "section": "Landed semantics",
@@ -7257,7 +7257,7 @@
    "defects": [{"n": 6, "rows": [307]}, {"n": 7, "rows": [682]}],
    "checks": ["cites a thing that is gone or moved"],
    "claims": [[1, "property", "C-compr", []], [2, "detail", "C-compr", []], [3, "property", "C-compr", []], [4, "property", "W-compr", []], [5, "plan", "C-compr", []], [6, "defect", "C-compr", [307]], [7, "defect", "C-compr", [682]], [8, "pointer", "C-compr", []], [9, "tests", "C-compr", []], [10, "pointer", "C-compr", []]],
-   "line": "- F-270 · split: keeps \"the checker: comprises clauses and closed traits\" (owner F-72) · parts: \"walk: comprises clauses\" (4) to F-29 · out: plan 5; detail 2 · defects: row 307 (6); row 682 (7) · check: cites a thing that is gone."
+   "line": "- F-270 · split: keeps \"the checker: comprises clauses and closed traits\" (owner F-72) · parts: \"walk: comprises clauses\" (4) to F-29 · out: plan 5; detail 2 · defects: R-307 (6); R-682 (7) · check: cites a thing that is gone."
   },
   "F-274": {
    "section": "Landed semantics",
@@ -7314,7 +7314,7 @@
    "defects": [{"n": 2, "rows": [807]}],
    "checks": [],
    "claims": [[1, "property", "L-equal", []], [2, "defect", "L-equal", [807]], [3, "property", "L-equal", []], [4, "property", "L-equal", []], [5, "tests", "L-equal", []], [6, "pointer", "L-equal", []]],
-   "line": "- F-280 · rewritten in place: \"the library: equality and equivalence\" (owner) · defects: row 807 (2)."
+   "line": "- F-280 · rewritten in place: \"the library: equality and equivalence\" (owner) · defects: R-807 (2)."
   },
   "F-304": {
    "section": "Landed semantics",
@@ -7371,7 +7371,7 @@
    "defects": [{"n": 3, "rows": [887]}],
    "checks": [],
    "claims": [[1, "property", "L-gcd", []], [2, "property", "L-gcd", []], [3, "defect", "L-gcd", [887]], [4, "property", "L-overflow", []], [5, "property", "L-gcd", []], [6, "property", "L-ranges", []], [7, "tests", "L-gcd", [334, 337, 385]], [8, "pointer", "L-gcd", []]],
-   "line": "- F-316 · split: keeps \"the library: GCD, LCM and CHOOSE\" (owner) · parts: \"the library: fixed-width overflow\" (4) to F-132; \"the library: ranges\" (6) to F-133 · defects: row 887 (3)."
+   "line": "- F-316 · split: keeps \"the library: GCD, LCM and CHOOSE\" (owner) · parts: \"the library: fixed-width overflow\" (4) to F-132; \"the library: ranges\" (6) to F-133 · defects: R-887 (3)."
   },
   "F-318": {
    "section": "Landed semantics",
@@ -7390,7 +7390,7 @@
    "defects": [{"n": 6, "rows": [999]}, {"n": 7, "rows": [893]}, {"n": 8, "rows": [894]}],
    "checks": [],
    "claims": [[1, "property", "W-pairs", []], [2, "pointer", "W-pairs", []], [3, "property", "W-pairs", []], [4, "property", "W-pairs", []], [5, "history", "W-pairs", []], [6, "defect", "W-pairs", [999]], [7, "defect", "W-pairs", [893]], [8, "defect", "C-self", [894]], [9, "tests", "W-pairs", []], [10, "pointer", "W-pairs", []]],
-   "line": "- F-318 · rewritten in place: \"walk: the load check of a generic beside a plain declaration\" (owner F-252) · out: history 5 · defects: row 999 (6); row 893 (7); row 894 (8)."
+   "line": "- F-318 · rewritten in place: \"walk: the load check of a generic beside a plain declaration\" (owner F-252) · out: history 5 · defects: R-999 (6); R-893 (7); R-894 (8)."
   },
   "F-324": {
    "section": "Landed semantics",
@@ -7428,7 +7428,7 @@
    "defects": [{"n": 4, "rows": [908]}, {"n": 7, "rows": [923]}],
    "checks": [],
    "claims": [[1, "property", "L-equal", []], [2, "detail", "L-equal", []], [3, "property", "L-equal", []], [4, "defect", "L-equal", [908]], [5, "property", "W-num", []], [6, "pointer", "L-equal", []], [7, "defect", "L-equal", [923]], [8, "tests", "L-equal", []], [9, "pointer", "L-equal", []]],
-   "line": "- F-326 · split: keeps \"the library: equality and equivalence\" (owner F-280) · parts: \"walk: a numeral's type at its place\" (5) to F-341 · out: detail 2 · defects: row 908 (4); row 923 (7)."
+   "line": "- F-326 · split: keeps \"the library: equality and equivalence\" (owner F-280) · parts: \"walk: a numeral's type at its place\" (5) to F-341 · out: detail 2 · defects: R-908 (4); R-923 (7)."
   },
   "F-329": {
    "section": "Landed semantics",
@@ -7447,7 +7447,7 @@
    "defects": [{"n": 4, "rows": [924]}],
    "checks": [],
    "claims": [[1, "property", "B-char", []], [2, "detail", "B-char", []], [3, "property", "B-char", []], [4, "defect", "B-char", [924]], [5, "tests", "B-char", []], [6, "pointer", "B-char", []]],
-   "line": "- F-329 · rewritten in place: \"both paths: character literals and Char's asExprString\" (owner) · out: detail 2 · defects: row 924 (4)."
+   "line": "- F-329 · rewritten in place: \"both paths: character literals and Char's asExprString\" (owner) · out: detail 2 · defects: R-924 (4)."
   },
   "F-331": {
    "section": "Landed semantics",
@@ -7466,7 +7466,7 @@
    "defects": [{"n": 7, "rows": [349]}],
    "checks": [],
    "claims": [[1, "property", "L-conv", []], [2, "detail", "L-conv", []], [3, "property", "L-conv", []], [4, "property", "L-conv", []], [5, "property", "L-conv", []], [6, "property", "L-conv", []], [7, "defect", "L-conv", [349]], [8, "pointer", "L-conv", []], [9, "tests", "L-conv", []], [10, "pointer", "L-conv", []]],
-   "line": "- F-331 · rewritten in place: \"the library: integer conversions\" (owner) · out: detail 2 · defects: row 349 (7)."
+   "line": "- F-331 · rewritten in place: \"the library: integer conversions\" (owner) · out: detail 2 · defects: R-349 (7)."
   },
   "F-339": {
    "section": "Landed semantics",
@@ -7504,7 +7504,7 @@
    "defects": [{"n": 6, "rows": [957]}],
    "checks": [],
    "claims": [[1, "property", "G-numconst", []], [2, "property", "G-numconst", []], [3, "detail", "C-num", []], [4, "detail", "G-numconst", []], [5, "property", "G-numconst", []], [6, "defect", "G-numconst", [957]], [7, "tests", "G-numconst", []], [8, "pointer", "G-numconst", []]],
-   "line": "- F-340 · rewritten in place: \"the code generator: numeral constants\" (owner) · out: detail 3, 4 · defects: row 957 (6)."
+   "line": "- F-340 · rewritten in place: \"the code generator: numeral constants\" (owner) · out: detail 3, 4 · defects: R-957 (6)."
   },
   "F-341": {
    "section": "Landed semantics",
@@ -7561,7 +7561,7 @@
    "defects": [{"n": 5, "rows": [957]}],
    "checks": [],
    "claims": [[1, "property", "G-numconst", []], [2, "detail", "G-numconst", []], [3, "property", "G-numconst", []], [4, "property", "G-numconst", []], [5, "defect", "G-numconst", [957]], [6, "property", "R-init", []], [7, "property", "W-num", []], [8, "tests", "G-numconst", []], [9, "pointer", "G-numconst", []]],
-   "line": "- F-347 · split: keeps \"the code generator: numeral constants\" (owner F-340) · parts: \"the compiled runtime: component initialization and top-level variables\" (6) to F-348; \"walk: a numeral's type at its place\" (7) to F-341 · out: detail 2 · defects: row 957 (5)."
+   "line": "- F-347 · split: keeps \"the code generator: numeral constants\" (owner F-340) · parts: \"the compiled runtime: component initialization and top-level variables\" (6) to F-348; \"walk: a numeral's type at its place\" (7) to F-341 · out: detail 2 · defects: R-957 (5)."
   },
   "F-349": {
    "section": "Landed semantics",
@@ -7599,7 +7599,7 @@
    "defects": [{"n": 4, "rows": [42]}],
    "checks": [],
    "claims": [[1, "property", "B-sumsign", []], [2, "property", "B-sumsign", []], [3, "property", "B-sumsign", []], [4, "defect", "B-sumsign", [42]], [5, "property", "B-sumsign", []], [6, "property", "B-sumsign", []], [7, "property", "M-lines", []], [8, "detail", "M-lines", []], [9, "detail", "B-sumsign", []], [10, "tests", "B-sumsign", []], [11, "pointer", "B-sumsign", []]],
-   "line": "- F-362 · split: keeps \"both paths: the sum and product signs and operator headers\" (owner) · parts: \"the model program: its lines on both paths\" (7) to a new entry · out: detail 8, 9 · defects: row 42 (4)."
+   "line": "- F-362 · split: keeps \"both paths: the sum and product signs and operator headers\" (owner) · parts: \"the model program: its lines on both paths\" (7) to a new entry · out: detail 8, 9 · defects: R-42 (4)."
   },
   "F-363": {
    "section": "Landed semantics",
@@ -7670,7 +7670,7 @@
     [17, "tests", "B-numcall", []],
     [18, "pointer", "B-numcall", []]
    ],
-   "line": "- F-366 · split: keeps \"both paths: a numeral at a call\" (owner) · parts: \"the library: equality and equivalence\" (7) to F-280; \"the model program: its lines on both paths\" (11) to a new entry · out: detail 16 · defects: rows 528, 1059 (5); row 1016 (14); row 1017 (15)."
+   "line": "- F-366 · split: keeps \"both paths: a numeral at a call\" (owner) · parts: \"the library: equality and equivalence\" (7) to F-280; \"the model program: its lines on both paths\" (11) to a new entry · out: detail 16 · defects: R-528, R-1059 (5); R-1016 (14); R-1017 (15)."
   },
   "F-367": {
    "section": "Landed semantics",
@@ -7702,7 +7702,7 @@
     [11, "tests", "W-genval", []],
     [12, "pointer", "W-genval", []]
    ],
-   "line": "- F-367 · rewritten in place: \"walk: a generic function as a value\" (owner) · out: detail 10 · defects: row 1021 (5); row 1019 (7); row 1018 (8); row 1020 (9)."
+   "line": "- F-367 · rewritten in place: \"walk: a generic function as a value\" (owner) · out: detail 10 · defects: R-1021 (5); R-1019 (7); R-1018 (8); R-1020 (9)."
   },
   "F-369": {
    "section": "Landed semantics",
@@ -7735,7 +7735,7 @@
     [12, "tests", "B-tuples", []],
     [13, "pointer", "B-tuples", []]
    ],
-   "line": "- F-369 · split: keeps \"both paths: tuple bindings and tuple parameters\" (owner) · parts: \"the model program: its lines on both paths\" (7) to a new entry · out: history 10, 11; detail 8 · defects: row 1011 (6)."
+   "line": "- F-369 · split: keeps \"both paths: tuple bindings and tuple parameters\" (owner) · parts: \"the model program: its lines on both paths\" (7) to a new entry · out: history 10, 11; detail 8 · defects: R-1011 (6)."
   },
   "F-372": {
    "section": "Landed semantics",
@@ -7754,7 +7754,7 @@
    "defects": [{"n": 6, "rows": [1037]}],
    "checks": [],
    "claims": [[1, "property", "G-classes", []], [2, "property", "G-classes", []], [3, "history", "G-classes", [990]], [4, "property", "G-classes", [732]], [5, "choice", "G-classes", []], [6, "defect", "C-inherit", [1037]], [7, "history", "G-classes", [571]], [8, "pointer", "G-classes", []], [9, "tests", "G-classes", []], [10, "pointer", "G-classes", []]],
-   "line": "- F-372 · rewritten in place: \"the code generator: the classes of traits and objects\" (owner) · out: history 3, 7 · defects: row 1037 (6)."
+   "line": "- F-372 · rewritten in place: \"the code generator: the classes of traits and objects\" (owner) · out: history 3, 7 · defects: R-1037 (6)."
   },
   "F-373": {
    "section": "Landed semantics",
@@ -7790,7 +7790,7 @@
     [15, "tests", "G-exit", []],
     [16, "pointer", "G-exit", []]
    ],
-   "line": "- F-373 · rewritten in place: \"the code generator: label and exit\" (owner) · out: history 7; detail 2 · defects: row 1042 (9); row 1040 (10); row 1041 (11); row 890 (12); row 322 (13); row 340 (14)."
+   "line": "- F-373 · rewritten in place: \"the code generator: label and exit\" (owner) · out: history 7; detail 2 · defects: R-1042 (9); R-1040 (10); R-1041 (11); R-890 (12); R-322 (13); R-340 (14)."
   },
   "F-374": {
    "section": "Landed semantics",
@@ -7823,7 +7823,7 @@
     [12, "tests", "R-cells", []],
     [13, "pointer", "R-cells", []]
    ],
-   "line": "- F-374 · split: keeps \"the compiled runtime: the cells of mutable variables and var fields\" (owner) · parts: \"the compiled runtime: transactions and atomic expressions\" (7, 8) to F-351 · out: history 4; detail 11 · defects: row 641 (5); row 1043 (8); row 112 (10)."
+   "line": "- F-374 · split: keeps \"the compiled runtime: the cells of mutable variables and var fields\" (owner) · parts: \"the compiled runtime: transactions and atomic expressions\" (7, 8) to F-351 · out: history 4; detail 11 · defects: R-641 (5); R-1043 (8); R-112 (10)."
   },
   "F-375": {
    "section": "Landed semantics",
@@ -7856,7 +7856,7 @@
     [12, "tests", "W-pairs", []],
     [13, "pointer", "W-pairs", []]
    ],
-   "line": "- F-375 · rewritten in place: \"walk: the load check of a generic beside a plain declaration\" (owner F-252) · out: history 10 · defects: row 1044 (4); row 550 (5); row 697 (6)."
+   "line": "- F-375 · rewritten in place: \"walk: the load check of a generic beside a plain declaration\" (owner F-252) · out: history 10 · defects: R-1044 (4); R-550 (5); R-697 (6)."
   },
   "F-377": {
    "section": "Landed semantics",
@@ -7890,7 +7890,7 @@
     [13, "tests", "G-selfcast", []],
     [14, "pointer", "G-selfcast", []]
    ],
-   "line": "- F-377 · split: keeps \"the code generator: casts of self and intersection receivers\" (owner) · parts: \"the checker: self types and intersections\" (7) to F-225 · out: history 3; detail 2 · defects: row 1070 (8); row 307 (9)."
+   "line": "- F-377 · split: keeps \"the code generator: casts of self and intersection receivers\" (owner) · parts: \"the checker: self types and intersections\" (7) to F-225 · out: history 3; detail 2 · defects: R-1070 (8); R-307 (9)."
   },
   "F-378": {
    "section": "Landed semantics",
@@ -7909,7 +7909,7 @@
    "defects": [{"n": 7, "rows": [1054]}, {"n": 8, "rows": [1055]}, {"n": 9, "rows": [1056]}],
    "checks": [],
    "claims": [[1, "property", "B-tuples", []], [2, "property", "B-tuples", []], [3, "property", "B-tuples", []], [4, "property", "R-loader", []], [5, "property", "B-tuples", []], [6, "property", "B-tuples", []], [7, "defect", "B-tuples", [1054]], [8, "defect", "B-tuples", [1055]], [9, "defect", "B-tuples", [1056]], [10, "tests", "B-tuples", []], [11, "pointer", "B-tuples", []]],
-   "line": "- F-378 · split: keeps \"both paths: tuple bindings and tuple parameters\" (owner F-369) · parts: \"the compiled runtime: the class loader's instances\" (4) to F-18 · defects: row 1054 (7); row 1055 (8); row 1056 (9)."
+   "line": "- F-378 · split: keeps \"both paths: tuple bindings and tuple parameters\" (owner F-369) · parts: \"the compiled runtime: the class loader's instances\" (4) to F-18 · defects: R-1054 (7); R-1055 (8); R-1056 (9)."
   },
   "F-380": {
    "section": "Landed semantics",
@@ -7928,7 +7928,7 @@
    "defects": [{"n": 4, "rows": [1074]}, {"n": 5, "rows": [1075]}],
    "checks": [],
    "claims": [[1, "property", "C-num", []], [2, "property", "C-num", []], [3, "property", "C-num", [1060]], [4, "defect", "C-num", [1074]], [5, "defect", "C-num", [1075]], [6, "tests", "C-num", []], [7, "pointer", "C-num", []]],
-   "line": "- F-380 · rewritten in place: \"the checker: numeral defaults and types\" (owner F-342) · defects: row 1074 (4); row 1075 (5)."
+   "line": "- F-380 · rewritten in place: \"the checker: numeral defaults and types\" (owner F-342) · defects: R-1074 (4); R-1075 (5)."
   },
   "F-382": {
    "section": "Landed semantics",
@@ -7947,7 +7947,7 @@
    "defects": [{"n": 6, "rows": [1064]}],
    "checks": [],
    "claims": [[1, "property", "B-typecase", []], [2, "property", "B-typecase", []], [3, "property", "B-typecase", []], [4, "property", "B-typecase", []], [5, "property", "B-typecase", []], [6, "defect", "B-typecase", [1064]], [7, "tests", "B-typecase", []], [8, "pointer", "B-typecase", []]],
-   "line": "- F-382 · rewritten in place: \"both paths: typecase and its bound names\" (owner) · defects: row 1064 (6)."
+   "line": "- F-382 · rewritten in place: \"both paths: typecase and its bound names\" (owner) · defects: R-1064 (6)."
   },
   "F-384": {
    "section": "Landed semantics",
@@ -7966,7 +7966,7 @@
    "defects": [{"n": 7, "rows": [1067]}],
    "checks": [],
    "claims": [[1, "property", "R-loader", []], [2, "property", "B-typecase", []], [3, "history", "R-loader", [812, 822, 1066]], [4, "pointer", "G-selfcast", []], [5, "detail", "B-typecase", []], [6, "pointer", "G-walls", []], [7, "defect", "B-typecase", [1067]], [8, "tests", "R-loader", []], [9, "pointer", "R-loader", []]],
-   "line": "- F-384 · split: keeps \"the compiled runtime: the class loader's instances\" (owner F-18) · parts: \"both paths: typecase and its bound names\" (2, 7) to F-382 · out: history 3; detail 5 · defects: row 1067 (7)."
+   "line": "- F-384 · split: keeps \"the compiled runtime: the class loader's instances\" (owner F-18) · parts: \"both paths: typecase and its bound names\" (2, 7) to F-382 · out: history 3; detail 5 · defects: R-1067 (7)."
   },
   "F-385": {
    "section": "Landed semantics",
@@ -7985,7 +7985,7 @@
    "defects": [{"n": 4, "rows": [1052]}],
    "checks": [],
    "claims": [[1, "property", "R-loader", []], [2, "history", "R-loader", [1052]], [3, "property", "R-loader", []], [4, "defect", "R-loader", [1052]], [5, "tests", "R-loader", []], [6, "pointer", "R-loader", []]],
-   "line": "- F-385 · rewritten in place: \"the compiled runtime: the class loader's instances\" (owner F-18) · out: history 2 · defects: row 1052 (4)."
+   "line": "- F-385 · rewritten in place: \"the compiled runtime: the class loader's instances\" (owner F-18) · out: history 2 · defects: R-1052 (4)."
   },
   "F-386": {
    "section": "Landed semantics",
@@ -8004,7 +8004,7 @@
    "defects": [{"n": 7, "rows": [1072]}],
    "checks": [],
    "claims": [[1, "property", "G-selfcast", []], [2, "property", "C-self", []], [3, "property", "G-selfcast", []], [4, "property", "G-selfcast", []], [5, "property", "G-selfcast", []], [6, "detail", "G-walls", []], [7, "defect", "C-self", [1072]], [8, "tests", "G-selfcast", []], [9, "pointer", "G-selfcast", []]],
-   "line": "- F-386 · split: keeps \"the code generator: casts of self and intersection receivers\" (owner F-377) · parts: \"the checker: self types and intersections\" (2, 7) to F-225 · out: detail 6 · defects: row 1072 (7)."
+   "line": "- F-386 · split: keeps \"the code generator: casts of self and intersection receivers\" (owner F-377) · parts: \"the checker: self types and intersections\" (2, 7) to F-225 · out: detail 6 · defects: R-1072 (7)."
   },
   "F-387": {
    "section": "Landed semantics",
@@ -8042,7 +8042,7 @@
    "defects": [{"n": 8, "rows": [1081]}, {"n": 9, "rows": [1082]}],
    "checks": [],
    "claims": [[1, "property", "L-valobj", []], [2, "property", "L-valobj", []], [3, "property", "L-valobj", []], [4, "property", "L-valobj", []], [5, "property", "L-valobj", []], [6, "property", "L-valobj", []], [7, "property", "L-valobj", []], [8, "defect", "L-valobj", [1081]], [9, "defect", "L-valobj", [1082]], [10, "tests", "L-valobj", []], [11, "pointer", "L-valobj", []]],
-   "line": "- F-388 · rewritten in place: \"the library: the number types as value objects\" (owner F-379) · defects: row 1081 (8); row 1082 (9)."
+   "line": "- F-388 · rewritten in place: \"the library: the number types as value objects\" (owner F-379) · defects: R-1081 (8); R-1082 (9)."
   },
   "F-389": {
    "section": "Landed semantics",
@@ -8099,7 +8099,7 @@
    "defects": [{"n": 9, "rows": [1105]}],
    "checks": [],
    "claims": [[1, "property", "B-mathitems", []], [2, "detail", "B-mathitems", []], [3, "property", "B-tuples", []], [4, "detail", "B-tuples", []], [5, "pointer", "B-tuples", []], [6, "property", "B-tuples", []], [7, "property", "B-tuples", []], [8, "choice", "B-tuples", []], [9, "defect", "B-tuples", [1105]], [10, "property", "B-tuples", []], [11, "tests", "B-tuples", []], [12, "pointer", "B-tuples", []]],
-   "line": "- F-398 · merged into F-369: walk's twin of F-369; its math-item claims go to F-363 · parts: \"both paths: math items after a primary\" (1) to F-363 · out: detail 2, 4 · defects: row 1105 (9)."
+   "line": "- F-398 · merged into F-369: walk's twin of F-369; its math-item claims go to F-363 · parts: \"both paths: math items after a primary\" (1) to F-363 · out: detail 2, 4 · defects: R-1105 (9)."
   },
   "F-399": {
    "section": "Landed semantics",
@@ -8118,7 +8118,7 @@
    "defects": [{"n": 5, "rows": [724]}, {"n": 6, "rows": [594]}],
    "checks": [],
    "claims": [[1, "property", "G-classes", []], [2, "property", "G-classes", []], [3, "detail", "G-classes", []], [4, "property", "G-classes", []], [5, "defect", "G-classes", [724]], [6, "defect", "G-classes", [594]], [7, "property", "G-classes", []], [8, "tests", "G-classes", []], [9, "pointer", "G-classes", []]],
-   "line": "- F-399 · rewritten in place: \"the code generator: the classes of traits and objects\" (owner F-372) · out: detail 3 · defects: row 724 (5); row 594 (6)."
+   "line": "- F-399 · rewritten in place: \"the code generator: the classes of traits and objects\" (owner F-372) · out: detail 3 · defects: R-724 (5); R-594 (6)."
   },
   "F-400": {
    "section": "Landed semantics",
@@ -8137,7 +8137,7 @@
    "defects": [{"n": 5, "rows": [1106]}, {"n": 6, "rows": [1107]}, {"n": 7, "rows": [1108]}, {"n": 8, "rows": [1109]}],
    "checks": [],
    "claims": [[1, "property", "G-classes", []], [2, "property", "G-classes", []], [3, "detail", "G-classes", []], [4, "property", "C-inherit", []], [5, "defect", "G-classes", [1106]], [6, "defect", "C-inherit", [1107]], [7, "defect", "C-inherit", [1108]], [8, "defect", "W-cover", [1109]], [9, "property", "G-classes", []], [10, "tests", "G-classes", []], [11, "pointer", "G-classes", []]],
-   "line": "- F-400 · split: keeps \"the code generator: the classes of traits and objects\" (owner F-372) · parts: \"the checker: inheritance, override and getters\" (4, 6, 7) to F-88 · out: detail 3 · defects: row 1106 (5); row 1107 (6); row 1108 (7); row 1109 (8)."
+   "line": "- F-400 · split: keeps \"the code generator: the classes of traits and objects\" (owner F-372) · parts: \"the checker: inheritance, override and getters\" (4, 6, 7) to F-88 · out: detail 3 · defects: R-1106 (5); R-1107 (6); R-1108 (7); R-1109 (8)."
   },
   "F-401": {
    "section": "Landed semantics",
@@ -8156,7 +8156,7 @@
    "defects": [{"n": 5, "rows": [1041]}, {"n": 6, "rows": [1110, 1111]}],
    "checks": [],
    "claims": [[1, "property", "R-tx", []], [2, "detail", "R-tx", []], [3, "property", "R-tx", []], [4, "property", "R-tx", []], [5, "defect", "R-tx", [1041]], [6, "defect", "R-tx", [1110, 1111]], [7, "property", "R-tx", []], [8, "tests", "R-tx", []], [9, "pointer", "R-tx", []]],
-   "line": "- F-401 · rewritten in place: \"the compiled runtime: transactions and atomic expressions\" (owner F-351) · out: detail 2 · defects: row 1041 (5); rows 1110, 1111 (6)."
+   "line": "- F-401 · rewritten in place: \"the compiled runtime: transactions and atomic expressions\" (owner F-351) · out: detail 2 · defects: R-1041 (5); R-1110, R-1111 (6)."
   },
   "F-402": {
    "section": "Landed semantics",
@@ -8208,7 +8208,7 @@
     [12, "tests", "L-equal", []],
     [13, "pointer", "L-equal", []]
    ],
-   "line": "- F-403 · split: keeps \"the library: equality and equivalence\" (owner F-280) · parts: \"walk: dispatch on declared domains\" (7, 10) to F-26 · out: detail 3, 6, 8 · defects: row 1118 (10); row 1121 (11)."
+   "line": "- F-403 · split: keeps \"the library: equality and equivalence\" (owner F-280) · parts: \"walk: dispatch on declared domains\" (7, 10) to F-26 · out: detail 3, 6, 8 · defects: R-1118 (10); R-1121 (11)."
   },
   "F-405": {
    "section": "Landed semantics",
@@ -8243,7 +8243,7 @@
     [14, "tests", "W-pairs", [1139]],
     [15, "pointer", "W-pairs", []]
    ],
-   "line": "- F-405 · rewritten in place: \"walk: the load check of a generic beside a plain declaration\" (owner F-252) · defects: row 1134 (4); row 1133 (6); row 780 (7); row 1139 (8); row 1126 (11); row 744 (12); row 1123 (13)."
+   "line": "- F-405 · rewritten in place: \"walk: the load check of a generic beside a plain declaration\" (owner F-252) · defects: R-1134 (4); R-1133 (6); R-780 (7); R-1139 (8); R-1126 (11); R-744 (12); R-1123 (13)."
   },
   "F-406": {
    "section": "Landed semantics",
@@ -8281,7 +8281,7 @@
    "defects": [{"n": 7, "rows": [1131]}, {"n": 8, "rows": [1132]}],
    "checks": [],
    "claims": [[1, "property", "B-numcoerce", []], [2, "pointer", "B-numcoerce", []], [3, "property", "B-numcoerce", []], [4, "property", "B-numcoerce", []], [5, "property", "B-numcoerce", []], [6, "property", "B-numcoerce", []], [7, "defect", "B-numcoerce", [1131]], [8, "defect", "B-numcoerce", [1132]], [9, "tests", "B-numcoerce", []], [10, "pointer", "B-numcoerce", []]],
-   "line": "- F-407 · rewritten in place: \"both paths: the four numbers of a numeral coercion\" (owner) · defects: row 1131 (7); row 1132 (8)."
+   "line": "- F-407 · rewritten in place: \"both paths: the four numbers of a numeral coercion\" (owner) · defects: R-1131 (7); R-1132 (8)."
   },
   "F-151": {
    "section": "The library's arrays and algebra",
@@ -8333,7 +8333,7 @@
    "defects": [{"n": 3, "rows": [292]}, {"n": 5, "rows": [371]}, {"n": 6, "rows": [24]}],
    "checks": [],
    "claims": [[1, "property", "L-bound", []], [2, "property", "L-bound", []], [3, "defect", "L-bound", [292]], [4, "property", "L-bound", [109, 293]], [5, "defect", "W-cover", [371]], [6, "defect", "L-bound", [24]], [7, "pointer", "L-bound", []]],
-   "line": "- F-152 · rewritten in place: \"the library: the array element bound and algebra\" (owner F-151) · defects: row 292 (3); row 371 (5); row 24 (6)."
+   "line": "- F-152 · rewritten in place: \"the library: the array element bound and algebra\" (owner F-151) · defects: R-292 (3); R-371 (5); R-24 (6)."
   },
   "F-154": {
    "section": "The library's arrays and algebra",
@@ -8371,7 +8371,7 @@
    "defects": [{"n": 1, "rows": [416]}, {"n": 5, "rows": []}],
    "checks": ["beyond its support", "a ledger row's status disagrees"],
    "claims": [[1, "defect", "W-pairs", [416]], [2, "property", "W-pairs", []], [3, "property", "W-pairs", []], [4, "history", "W-pairs", [341]], [5, "defect", "W-pairs", []], [6, "pointer", "W-pairs", []]],
-   "line": "- F-155 · rewritten in place: \"walk: the load check of a generic beside a plain declaration\" (owner F-252) · out: history 4 · defects: row 416 (1); no row named (5) · check: beyond its support, a row's status disagrees."
+   "line": "- F-155 · rewritten in place: \"walk: the load check of a generic beside a plain declaration\" (owner F-252) · out: history 4 · defects: R-416 (1); no row named (5) · check: beyond its support, a row's status disagrees."
   },
   "F-156": {
    "section": "The library's arrays and algebra",
@@ -8409,7 +8409,7 @@
    "defects": [{"n": 4, "rows": [298]}, {"n": 5, "rows": [299]}],
    "checks": [],
    "claims": [[1, "property", "L-views", []], [2, "property", "L-views", []], [3, "history", "L-views", []], [4, "defect", "L-views", [298]], [5, "defect", "L-views", [299]], [6, "pointer", "L-views", []]],
-   "line": "- F-157 · rewritten in place: \"the library: array views and slices\" (owner) · out: history 3 · defects: row 298 (4); row 299 (5)."
+   "line": "- F-157 · rewritten in place: \"the library: array views and slices\" (owner) · out: history 3 · defects: R-298 (4); R-299 (5)."
   },
   "F-158": {
    "section": "The library's arrays and algebra",
@@ -8466,7 +8466,7 @@
    "defects": [{"n": 5, "rows": [729]}],
    "checks": [],
    "claims": [[1, "property", "L-factories", []], [2, "property", "L-factories", []], [3, "property", "L-factories", []], [4, "property", "L-bound", []], [5, "defect", "L-factories", [729]], [6, "property", "W-infer", []], [7, "history", "L-factories", [722]], [8, "tests", "L-factories", []], [9, "property", "H-values", []], [10, "pointer", "L-factories", []]],
-   "line": "- F-229 · split: keeps \"the library: array factories and the witness typecase\" (owner) · parts: \"the library: the array element bound and algebra\" (4) to F-151; \"walk: static-argument inference\" (6) to F-141 · out: history 7 · cut: copied gate value (9) · defects: row 729 (5)."
+   "line": "- F-229 · split: keeps \"the library: array factories and the witness typecase\" (owner) · parts: \"the library: the array element bound and algebra\" (4) to F-151; \"walk: static-argument inference\" (6) to F-141 · out: history 7 · cut: copied gate value (9) · defects: R-729 (5)."
   },
   "F-264": {
    "section": "The library's arrays and algebra",
@@ -8504,7 +8504,7 @@
    "defects": [{"n": 3, "rows": [808]}, {"n": 4, "rows": [808]}],
    "checks": [],
    "claims": [[1, "property", "L-views", []], [2, "detail", "L-views", []], [3, "defect", "L-views", [808]], [4, "defect", "L-views", [808]], [5, "tests", "L-views", []], [6, "pointer", "L-views", []]],
-   "line": "- F-279 · rewritten in place: \"the library: array views and slices\" (owner F-157) · out: detail 2 · defects: row 808 (3, 4)."
+   "line": "- F-279 · rewritten in place: \"the library: array views and slices\" (owner F-157) · out: detail 2 · defects: R-808 (3, 4)."
   },
   "F-284": {
    "section": "The library's arrays and algebra",
@@ -8580,7 +8580,7 @@
    "defects": [{"n": 5, "rows": []}, {"n": 6, "rows": [1022]}, {"n": 8, "rows": [49]}, {"n": 9, "rows": [1024, 1025]}],
    "checks": [],
    "claims": [[1, "property", "W-arrlit", []], [2, "property", "W-arrlit", []], [3, "detail", "W-arrlit", []], [4, "property", "W-arrlit", []], [5, "defect", "G-walls", []], [6, "defect", "W-arrlit", [1022]], [7, "property", "W-arrlit", []], [8, "defect", "W-arrlit", [49]], [9, "defect", "W-arrlit", [1024, 1025]], [10, "tests", "W-arrlit", []], [11, "pointer", "W-arrlit", []]],
-   "line": "- F-368 · rewritten in place: \"walk: array literals\" (owner) · out: detail 3 · defects: no row named (5); row 1022 (6); row 49 (8); rows 1024, 1025 (9)."
+   "line": "- F-368 · rewritten in place: \"walk: array literals\" (owner) · out: detail 3 · defects: no row named (5); R-1022 (6); R-49 (8); R-1024, R-1025 (9)."
   },
   "F-379": {
    "section": "The library's arrays and algebra",
@@ -8612,7 +8612,7 @@
     [11, "tests", "L-valobj", []],
     [12, "pointer", "L-valobj", []]
    ],
-   "line": "- F-379 · split: keeps \"the library: the number types as value objects\" (owner) · parts: \"walk: the load check of a generic beside a plain declaration\" (6-8) to F-252 · out: detail 3 · defects: rows 697, 1044 (8)."
+   "line": "- F-379 · split: keeps \"the library: the number types as value objects\" (owner) · parts: \"walk: the load check of a generic beside a plain declaration\" (6-8) to F-252 · out: detail 3 · defects: R-697, R-1044 (8)."
   },
   "F-162": {
    "section": "The specification and the repository's lineage",
@@ -8707,7 +8707,7 @@
    "defects": [{"n": 6, "rows": [331]}, {"n": 8, "rows": [406]}, {"n": 9, "rows": [414]}],
    "checks": [],
    "claims": [[1, "property", "S-excl", []], [2, "property", "S-excl", []], [3, "pointer", "S-excl", []], [4, "property", "S-excl", []], [5, "property", "S-excl", []], [6, "defect", "B-nothing", [331]], [7, "property", "S-excl", []], [8, "defect", "C-excl", [406]], [9, "defect", "C-excl", [414]], [10, "pointer", "S-excl", []]],
-   "line": "- F-167 · rewritten in place: \"the specification: instantiation exclusion and the examples it refuses\" (owner) · defects: row 331 (6); row 406 (8); row 414 (9)."
+   "line": "- F-167 · rewritten in place: \"the specification: instantiation exclusion and the examples it refuses\" (owner) · defects: R-331 (6); R-406 (8); R-414 (9)."
   },
   "F-168": {
    "section": "The specification and the repository's lineage",
@@ -8783,7 +8783,7 @@
    "defects": [{"n": 6, "rows": []}, {"n": 7, "rows": [407]}, {"n": 8, "rows": [487]}, {"n": 9, "rows": [489]}, {"n": 10, "rows": [490]}],
    "checks": [],
    "claims": [[1, "property", "S-compr", []], [2, "property", "S-compr", []], [3, "property", "S-compr", []], [4, "property", "S-compr", []], [5, "property", "S-compr", []], [6, "defect", "S-compr", []], [7, "defect", "W-compr", [407]], [8, "defect", "C-compr", [487]], [9, "defect", "C-compr", [489]], [10, "defect", "C-compr", [490]], [11, "pointer", "S-compr", []], [12, "pointer", "S-compr", []]],
-   "line": "- F-171 · rewritten in place: \"the specification: comprises clauses\" (owner) · defects: no row named (6); row 407 (7); row 487 (8); row 489 (9); row 490 (10)."
+   "line": "- F-171 · rewritten in place: \"the specification: comprises clauses\" (owner) · defects: no row named (6); R-407 (7); R-487 (8); R-489 (9); R-490 (10)."
   },
   "F-172": {
    "section": "The specification and the repository's lineage",
@@ -8821,7 +8821,7 @@
    "defects": [{"n": 7, "rows": [442]}, {"n": 8, "rows": [587]}],
    "checks": [],
    "claims": [[1, "property", "S-infer", []], [2, "pointer", "S-infer", []], [3, "property", "S-infer", []], [4, "property", "S-infer", []], [5, "property", "S-infer", []], [6, "property", "S-infer", []], [7, "defect", "C-infer", [442]], [8, "defect", "W-infer", [587]], [9, "tests", "S-infer", []], [10, "pointer", "S-infer", []]],
-   "line": "- F-173 · rewritten in place: \"the specification: type inference\" (owner) · defects: row 442 (7); row 587 (8)."
+   "line": "- F-173 · rewritten in place: \"the specification: type inference\" (owner) · defects: R-442 (7); R-587 (8)."
   },
   "F-174": {
    "section": "The specification and the repository's lineage",
@@ -8854,7 +8854,7 @@
     [12, "defect", "W-pairs", [779, 780]],
     [13, "pointer", "S-over", []]
    ],
-   "line": "- F-174 · split: keeps \"the specification: overloading with static parameters\" (owner) · parts: \"the checker: the overloading rules\" (5, 7, 9) to F-75 · defects: row 1048 (9); row 537 (10); row 539 (11); rows 779, 780 (12)."
+   "line": "- F-174 · split: keeps \"the specification: overloading with static parameters\" (owner) · parts: \"the checker: the overloading rules\" (5, 7, 9) to F-75 · defects: R-1048 (9); R-537 (10); R-539 (11); R-779, R-780 (12)."
   },
   "F-175": {
    "section": "The specification and the repository's lineage",
@@ -8873,7 +8873,7 @@
    "defects": [{"n": 5, "rows": [487]}, {"n": 6, "rows": [546]}, {"n": 7, "rows": [547]}],
    "checks": ["a ledger row's status disagrees"],
    "claims": [[1, "property", "S-compr", []], [2, "pointer", "S-compr", []], [3, "property", "S-compr", []], [4, "property", "S-compr", []], [5, "defect", "C-compr", [487]], [6, "defect", "C-compr", [546]], [7, "defect", "C-compr", [547]], [8, "pointer", "S-compr", []]],
-   "line": "- F-175 · merged into F-171: the same value-level reading as F-171 · defects: row 487 (5); row 546 (6); row 547 (7) · check: a row's status disagrees."
+   "line": "- F-175 · merged into F-171: the same value-level reading as F-171 · defects: R-487 (5); R-546 (6); R-547 (7) · check: a row's status disagrees."
   },
   "F-176": {
    "section": "The specification and the repository's lineage",
@@ -8892,7 +8892,7 @@
    "defects": [{"n": 9, "rows": [767]}],
    "checks": [],
    "claims": [[1, "property", "S-sizes", []], [2, "property", "S-sizes", []], [3, "pointer", "S-sizes", []], [4, "property", "S-sizes", []], [5, "property", "S-sizes", []], [6, "property", "S-sizes", []], [7, "property", "S-sizes", []], [8, "pointer", "S-sizes", []], [9, "defect", "W-sizes", [767]], [10, "detail", "S-sizes", []]],
-   "line": "- F-176 · rewritten in place: \"the specification: sizes\" (owner) · out: detail 10 · defects: row 767 (9)."
+   "line": "- F-176 · rewritten in place: \"the specification: sizes\" (owner) · out: detail 10 · defects: R-767 (9)."
   },
   "F-223": {
    "section": "The specification and the repository's lineage",
@@ -8968,7 +8968,7 @@
    "defects": [{"n": 7, "rows": [538]}, {"n": 8, "rows": [496]}],
    "checks": [],
    "claims": [[1, "property", "S-infer", []], [2, "pointer", "S-infer", []], [3, "pointer", "S-infer", []], [4, "property", "S-infer", []], [5, "property", "S-infer", []], [6, "property", "W-infer", []], [7, "defect", "G-tmpl", [538]], [8, "defect", "G-tmpl", [496]], [9, "pointer", "S-infer", []]],
-   "line": "- F-273 · split: keeps \"the specification: type inference\" (owner F-173) · parts: \"walk: static-argument inference\" (6) to F-141 · defects: row 538 (7); row 496 (8)."
+   "line": "- F-273 · split: keeps \"the specification: type inference\" (owner F-173) · parts: \"walk: static-argument inference\" (6) to F-141 · defects: R-538 (7); R-496 (8)."
   },
   "F-300": {
    "section": "The specification and the repository's lineage",
@@ -9006,7 +9006,7 @@
    "defects": [{"n": 6, "rows": [440]}],
    "checks": [],
    "claims": [[1, "property", "L-nan", []], [2, "pointer", "L-nan", []], [3, "property", "L-nan", []], [4, "property", "L-nan", []], [5, "property", "L-nan", []], [6, "defect", "L-nan", [440]], [7, "property", "S-restart", []], [8, "history", "S-restart", []], [9, "tests", "L-nan", []], [10, "pointer", "L-nan", []]],
-   "line": "- F-319 · split: keeps \"the library: comparisons at NaN\" (owner) · parts: \"the specification: the restart's standing and what the draft left unwritten\" (7) to F-166 · out: history 8 · defects: row 440 (6)."
+   "line": "- F-319 · split: keeps \"the library: comparisons at NaN\" (owner) · parts: \"the specification: the restart's standing and what the draft left unwritten\" (7) to F-166 · out: history 8 · defects: R-440 (6)."
   },
   "F-345": {
    "section": "The specification and the repository's lineage",
@@ -9063,7 +9063,7 @@
    "defects": [{"n": 5, "rows": [405]}],
    "checks": [],
    "claims": [[1, "property", "S-omitted", []], [2, "property", "S-omitted", []], [3, "property", "S-restart", []], [4, "property", "S-restart", []], [5, "defect", "C-export", [405]], [6, "property", "S-omitted", []], [7, "detail", "S-omitted", []], [8, "pointer", "S-omitted", []]],
-   "line": "- F-371 · split: keeps \"the specification: omitted types\" (owner) · parts: \"the specification: the restart's standing and what the draft left unwritten\" (3, 4) to F-166 · out: detail 7 · defects: row 405 (5)."
+   "line": "- F-371 · split: keeps \"the specification: omitted types\" (owner) · parts: \"the specification: the restart's standing and what the draft left unwritten\" (3, 4) to F-166 · out: detail 7 · defects: R-405 (5)."
   },
   "F-179": {
    "section": "The territory map",
@@ -9101,7 +9101,7 @@
    "defects": [{"n": 1, "rows": []}, {"n": 4, "rows": [845]}],
    "checks": ["cites a thing that is gone or moved"],
    "claims": [[1, "defect", "W-java", []], [2, "history", "W-java", []], [3, "property", "C-native", []], [4, "defect", "W-java", [845]], [5, "pointer", "W-java", []], [6, "property", "B-raise", []], [7, "property", "B-raise", []], [8, "property", "W-java", []], [9, "detail", "W-java", []], [10, "pointer", "W-java", []], [11, "pointer", "W-java", []]],
-   "line": "- F-180 · split: keeps \"walk: import java\" (owner) · parts: \"the checker: the types of native helpers\" (3) to F-321; \"both paths: exceptions that native helpers raise\" (6, 7) to F-336 · out: history 2; detail 9 · defects: no row named (1); row 845 (4) · check: cites a thing that is gone."
+   "line": "- F-180 · split: keeps \"walk: import java\" (owner) · parts: \"the checker: the types of native helpers\" (3) to F-321; \"both paths: exceptions that native helpers raise\" (6, 7) to F-336 · out: history 2; detail 9 · defects: no row named (1); R-845 (4) · check: cites a thing that is gone."
   },
   "F-181": {
    "section": "The territory map",
@@ -9136,7 +9136,7 @@
     [14, "tests", "G-wherecg", []],
     [15, "pointer", "G-wherecg", []]
    ],
-   "line": "- F-181 · split: keeps \"the code generator: where clauses and contracts in a header\" (owner) · parts: \"the checker: where clauses and conditional extension\" (3) to F-250; \"the code generator: local functions\" (9) to F-320 · defects: row 701 (2); row 781 (4); no row named (8); row 307 (11); row 867 (13)."
+   "line": "- F-181 · split: keeps \"the code generator: where clauses and contracts in a header\" (owner) · parts: \"the checker: where clauses and conditional extension\" (3) to F-250; \"the code generator: local functions\" (9) to F-320 · defects: R-701 (2); R-781 (4); no row named (8); R-307 (11); R-867 (13)."
   },
   "F-182": {
    "section": "The territory map",
@@ -9155,7 +9155,7 @@
    "defects": [{"n": 1, "rows": []}, {"n": 2, "rows": [18, 121, 122]}, {"n": 3, "rows": []}],
    "checks": [],
    "claims": [[1, "defect", "C-unbuilt", []], [2, "defect", "C-unbuilt", [18, 121, 122]], [3, "defect", "C-unbuilt", []], [4, "history", "C-unbuilt", []], [5, "property", "C-unbuilt", [120]]],
-   "line": "- F-182 · rewritten in place: \"the checker: declarations that neither path builds\" (owner) · out: history 4 · defects: no row named (1, 3); rows 18, 121, 122 (2)."
+   "line": "- F-182 · rewritten in place: \"the checker: declarations that neither path builds\" (owner) · out: history 4 · defects: no row named (1, 3); R-18, R-121, R-122 (2)."
   },
   "F-183": {
    "section": "The territory map",
@@ -9174,7 +9174,7 @@
    "defects": [{"n": 4, "rows": [408]}, {"n": 5, "rows": []}],
    "checks": [],
    "claims": [[1, "property", "R-vectors", []], [2, "property", "R-vectors", []], [3, "tests", "R-vectors", []], [4, "defect", "R-vectors", [408]], [5, "defect", "G-native", []], [6, "pointer", "R-vectors", []]],
-   "line": "- F-183 · rewritten in place: \"the compiled runtime: the prelude's vectors\" (owner) · defects: row 408 (4); no row named (5)."
+   "line": "- F-183 · rewritten in place: \"the compiled runtime: the prelude's vectors\" (owner) · defects: R-408 (4); no row named (5)."
   },
   "F-184": {
    "section": "The territory map",

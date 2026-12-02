@@ -1,11 +1,11 @@
-# Climb batch 33, rung D: a `typecase` arm at a name that no declaration defines is refused on both paths (row 959)
+# Climb batch 33, rung D: a `typecase` arm at a name that no declaration defines is refused on both paths (R-959)
 
-- problem: row 959, `explorations/fortress-gap-ledger.md:457`: on both paths an arm `Id =>` whose name names no type matched every value; on 1609258002's code `typecase v of Int => ...` for `v: Any = 2.5` printed 'an Int' under walk and compiled (section 5).
+- problem: R-959, `explorations/fortress-gap-ledger.md:457`: on both paths an arm `Id =>` whose name names no type matched every value; on 1609258002's code `typecase v of Int => ...` for `v: Any = 2.5` printed 'an Int' under walk and compiled (section 5).
 - spec: `Specification/basic/declarations.tex:571-572`, "it is a static error for a reference to a name to occur where it is not in scope in the appropriate namespace"; the arm is a type, `Specification/basic/expressions/typecase.tex:69-71`.
-- precedent: row 626's refusal in the same method, `ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TypeDisambiguator.java:395` at 1609258002 (`:406` on this branch) (`error(NodeUtil.nameString(n) + " is undefined.", n)`, commit 2d22d3a35de), and its tests `compiler_tests/XXXTypecaseUndeclaredType.test:1-3`.
+- precedent: R-626's refusal in the same method, `ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TypeDisambiguator.java:395` at 1609258002 (`:406` on this branch) (`error(NodeUtil.nameString(n) + " is undefined.", n)`, commit 2d22d3a35de), and its tests `compiler_tests/XXXTypecaseUndeclaredType.test:1-3`.
 - deviation: the compiled sibling is `compiler_tests/XXXTypecaseUndefinedArmCompiled.test:1`, not the brief's plain name, since the harness reds a plain-named compile test whose compile reports errors (`ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java:383-386`, `:419`).
 - deviation: walk's harness counts a static error of the phases as a refusal at load (`FileTests.java:878`), so the promoted walk test's `.test` can name the refusal; the brief named no harness file.
-- deviation: a name inside an arm's arrow type or static argument is refused too (`TypeDisambiguator.java:403-406`), beyond the bare arm that row 959 names; an element of a tuple of names still binds (`TypeDisambiguator.java:246`, `:249-256`).
+- deviation: a name inside an arm's arrow type or static argument is refused too (`TypeDisambiguator.java:403-406`), beyond the bare arm that R-959 names; an element of a tuple of names still binds (`TypeDisambiguator.java:246`, `:249-256`).
 - historical: `ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TypeDisambiguator.java:61`, `ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java:16`, `ProjectFortress/compiler_tests/Compiled7.PatternMatching.b.fss:30`.
 
 One launch of the worker role worked this rung. Branch `wip/rung-typecase-unbound-arm`, base 1609258002; commits 8614e381ab (the tests), 74ebf6a8c0 (the refusal, the harness, the team test's line), 26803cc56b (two more test cases), and this report's.
@@ -33,7 +33,7 @@ The team's test `compiler_tests/Compiled7.PatternMatching.b.fss:30` wrote `x => 
 
 ## 2. The tests: failing on the base, passing after
 
-Tests: `tests/TypecaseUndefinedArmWalk.fss` with `.test` (row 959's `XXXTypecaseUndefinedArmWalk`, renamed by `git mv`, its component renamed; the program and the key unchanged), `compiler_tests/XXXTypecaseUndefinedArmCompiled.fss`/`.test`, `tests/TypecaseUndefinedNameInArmTypeWalk.fss`/`.test`, `compiler_tests/XXXTypecaseUndefinedNameInArmTypeCompiled.fss`/`.test`, `tests/TypecaseTypeParamArmWalk.fss`, `compiler_tests/TypecaseTypeParamArmCompiled.fss`/`.test`, `tests/TypecaseTupleArmUndefinedNameBindsWalk.fss` and `tests/TypecaseTupleArmMixedBinderWalk.fss`.
+Tests: `tests/TypecaseUndefinedArmWalk.fss` with `.test` (R-959's `XXXTypecaseUndefinedArmWalk`, renamed by `git mv`, its component renamed; the program and the key unchanged), `compiler_tests/XXXTypecaseUndefinedArmCompiled.fss`/`.test`, `tests/TypecaseUndefinedNameInArmTypeWalk.fss`/`.test`, `compiler_tests/XXXTypecaseUndefinedNameInArmTypeCompiled.fss`/`.test`, `tests/TypecaseTypeParamArmWalk.fss`, `compiler_tests/TypecaseTypeParamArmCompiled.fss`/`.test`, `tests/TypecaseTupleArmUndefinedNameBindsWalk.fss` and `tests/TypecaseTupleArmMixedBinderWalk.fss`.
 
 The failing runs, on 1609258002's build before the edit was first built (the tree held only the new tests, uncommitted):
 
@@ -45,7 +45,7 @@ The failing runs, on 1609258002's build before the edit was first built (the tre
     Missing type NoSuchArgType
     Tests run: 4,  Failures: 3,  Errors: 0
 
-The third failure was the first draft of `TypecaseTupleArmUndefinedNameBindsWalk`, which asserted the binder's value and met row 1065; rewritten to assert the arm taken, it passed on the base (`harness-one.sh ... TypecaseTupleArmUndefinedNameBindsWalk.fss`: 'OK (1 test)').
+The third failure was the first draft of `TypecaseTupleArmUndefinedNameBindsWalk`, which asserted the binder's value and met R-1065; rewritten to assert the arm taken, it passed on the base (`harness-one.sh ... TypecaseTupleArmUndefinedNameBindsWalk.fss`: 'OK (1 test)').
 
     ONE_JVM=1 explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh base ProjectFortress/compiler_tests XXXTypecaseUndefinedArmCompiled.test XXXTypecaseUndefinedNameInArmTypeCompiled.test TypecaseTypeParamArmCompiled.test
     # junit.sh base 2026-11-17T19:32:27Z; ... tree 1609258002 with the next rung applied, not yet committed
@@ -116,10 +116,10 @@ Probes, scratch programs each of one `run()` with one `typecase` over a value of
 | PArmArrow | `NoSuch -> ZZ32 =>` | 'Missing type NoSuch' when run | 'NoSuch is undefined.' | 'Unbound type: NoSuch' | 'NoSuch is undefined.' |
 | PArmStaticArg | `Maybe[\NoSuchArg\] =>` | 'Missing type NoSuchArg' when run | 'NoSuchArg is undefined.' | compiles, runs 'other' | 'NoSuchArg is undefined.' |
 | PArmTypeParam | `T =>` in `kind[\T\]` | 'the T arm', 'other' | the same | the same | the same |
-| PArmTuple | `(Int, ZZ32) =>`, `("s", 3)` | 'Int pair arm' | the same (row 1064) | 'The typecase clause, Pattern at ..., is unreachable.' | the same |
+| PArmTuple | `(Int, ZZ32) =>`, `("s", 3)` | 'Int pair arm' | the same (R-1064) | 'The typecase clause, Pattern at ..., is unreachable.' | the same |
 | PArmTupleBinder | `(x, y) =>`, `(3, 4)` | 'pair 3 4' | the same | 'unreachable', 'Variable 'x' not found.' | the same |
-| PArmTupleMixed | `(first, ZZ32) =>`, `("s", 3)` | 'first is (s,3)' | the same (row 1065) | PArmTupleMixedC, `p: (String, ZZ32)`: `NoClassDefFoundError: PArmTupleMixedC$first` | the same |
-| PArmPattern | `(x, y: ZZ32) =>`, `p: (ZZ32, ZZ32)` | 'typecase match failure!' | the same | 'typcase match failure!' (row 964) | the same |
+| PArmTupleMixed | `(first, ZZ32) =>`, `("s", 3)` | 'first is (s,3)' | the same (R-1065) | PArmTupleMixedC, `p: (String, ZZ32)`: `NoClassDefFoundError: PArmTupleMixedC$first` | the same |
+| PArmPattern | `(x, y: ZZ32) =>`, `p: (ZZ32, ZZ32)` | 'typecase match failure!' | the same | 'typcase match failure!' (R-964) | the same |
 | PArmPatternTyped | `(x: ZZ32, y: ZZ32) =>` | 'typed pattern 3 4' | the same | not run | not run |
 
 ## 6. The sites: every arm of the libraries and the tests at an undefined name
@@ -137,7 +137,7 @@ The ladder subset is the seven walk tests, the only files of the ladder's corpor
 
 ## 7. Where the fix belongs, and the precedent
 
-`explorations/coordinator/map/spec-to-implementation.md`, the row of `typecase`, and `modules-and-phases.md`, "B.4 Disambiguation": the names of a type are bound in `TypeDisambiguator`, which both paths run, and the checker, the code generator and walk's evaluator see only what it leaves. The arm is parsed whole as a `VarType` (`parser/DelimitedExpr.rats:241-248`), and `forTypecaseClause` sees the clause's type before it recurs into it, so the parser need not mark the arm. Row 626 put the same message in the same method for a name with static arguments and for a clause's body (2d22d3a35de; `rung-checker-overloading/JUDGE.md`, section 2). `TypeDisambiguator.java` has two sites that report 'X is undefined.', for a name with its api (`:387`) and without (`:406`); the edit narrows the exemption before the second and adds no site. The library's way is not involved: no library text changes.
+`explorations/coordinator/map/spec-to-implementation.md`, the row of `typecase`, and `modules-and-phases.md`, "B.4 Disambiguation": the names of a type are bound in `TypeDisambiguator`, which both paths run, and the checker, the code generator and walk's evaluator see only what it leaves. The arm is parsed whole as a `VarType` (`parser/DelimitedExpr.rats:241-248`), and `forTypecaseClause` sees the clause's type before it recurs into it, so the parser need not mark the arm. R-626 put the same message in the same method for a name with static arguments and for a clause's body (2d22d3a35de; `rung-checker-overloading/JUDGE.md`, section 2). `TypeDisambiguator.java` has two sites that report 'X is undefined.', for a name with its api (`:387`) and without (`:406`); the edit narrows the exemption before the second and adds no site. The library's way is not involved: no library text changes.
 
 ## 8. What the specification settles
 
@@ -148,7 +148,7 @@ Sentences of the specification made false: none. No passage, revision or note sa
 ## 9. Points to report
 
 1. Where the refusal is made: `TypeDisambiguator.java:398-406`, in `handleTypeName`, with the arm's spared names set at `:246-248`. A type variable in scope binds the arm because `handleTypeName` takes a name that `_env.hasTypeParam` finds as the variable first (`:392-393`). Reversible.
-2. Row 959's walk test promoted and its compiled sibling, each failing on the base and passing after (section 2); a typecase over a type parameter unchanged, `TypecaseTypeParamArmWalk` and `TypecaseTypeParamArmCompiled`, green on the base and after. Reversible.
+2. R-959's walk test promoted and its compiled sibling, each failing on the base and passing after (section 2); a typecase over a type parameter unchanged, `TypecaseTypeParamArmWalk` and `TypecaseTypeParamArmCompiled`, green on the base and after. Reversible.
 3. Every existing test and library line that names such an arm, and what each now does: section 6. One team line changed, `compiler_tests/Compiled7.PatternMatching.b.fss:30`, before `x => println x`, after `x: Any => println x`, the value it checks kept. Reversible.
 4. The stages on the final code against the comparand: count identical, distance 'DISTANCE SAME   0' (section 4). Reversible.
 5. Sentences of the specification made false: none (section 8).
@@ -159,15 +159,15 @@ No step was taken that cannot be undone or that acts against a decision on recor
 ## 10. Decisions
 
 1. **The refusal is in `TypeDisambiguator`, which both paths run.** Fork D1's default. Ways not taken: the checker only, which leaves walk's answer wrong (D1's way not taken); walk's `Evaluator.forTypecase`, walk only; the parser, which needs no mark (section 7).
-2. **The exemption keeps exactly the names that a binding rewrite takes, the elements of a tuple of names; every other undefined name in an arm's type is refused, in an arrow type or a static argument too.** Ways not taken: refuse only the bare arm and keep the flag for every other name, which leaves `NoSuch -> ZZ32` failing only when run under walk and `Maybe[\NoSuch\]` compiled with no message (section 5); refuse the tuple's elements too, ending the team's binding form, which goes beyond D1's text, which names "a typecase arm whose name binds no type variable" and the bare arm of row 959, while rung C's judge names two binding forms (`rung-checker-overloading/JUDGE.md`, section 2, point 2) and a gated team test uses the tuple form (`AfterTypeChecking.test:16`). Left to the curator.
+2. **The exemption keeps exactly the names that a binding rewrite takes, the elements of a tuple of names; every other undefined name in an arm's type is refused, in an arrow type or a static argument too.** Ways not taken: refuse only the bare arm and keep the flag for every other name, which leaves `NoSuch -> ZZ32` failing only when run under walk and `Maybe[\NoSuch\]` compiled with no message (section 5); refuse the tuple's elements too, ending the team's binding form, which goes beyond D1's text, which names "a typecase arm whose name binds no type variable" and the bare arm of R-959, while rung C's judge names two binding forms (`rung-checker-overloading/JUDGE.md`, section 2, point 2) and a gated team test uses the tuple form (`AfterTypeChecking.test:16`). Left to the curator.
 3. **The set of spared names is kept by identity, from the arm before it is resolved, with nested tuples.** Way not taken: a boolean flag over the tuple arm, which would spare a name inside an element's arrow type that no rewrite takes. `typeToPatternBinding` (`TypeDisambiguator.java:216-238`) recurs on nested tuples and binds only their `VarType` elements, as the set does.
 4. **The bare-name binder rewrite is removed.** Way not taken: keep it; after the refusal it is reached only with the error already reported.
 5. **The team's `Compiled7.PatternMatching.b` is respelled `x: Any =>`.** Ways not taken: drop it from `AfterTypeChecking.test`, or make it an expected failure, each losing the check that a binder arm typechecks. The respelling is the clause the old rewrite built.
 6. **The walk harness counts a static error of the phases as a refusal at load.** Ways not taken: keep the walk test `XXX`-named with no keys, the team's negative-test form (`tests/XXXLabelShadowing.fss`), which checks no message and is not the promotion the brief asks for; leave the plain test red. Evidence: before the change the harness read walk's refusal as ' Failed after load' over '    NoSuchTypeHere is undefined.' (section 1).
-7. **The compiled sibling is named `XXXTypecaseUndefinedArmCompiled`, not the brief's `TypecaseUndefinedArmCompiled`.** The harness reds a plain-named compile test whose compile reports errors, whatever its keys (`FileTests.java:383-386`, `:419`); every compile refusal test of `compiler_tests/` is `XXX`-named, as row 626's are. Its key is the whole message, 'NoSuchTypeHere is undefined.', which holds the brief's 'is undefined'.
+7. **The compiled sibling is named `XXXTypecaseUndefinedArmCompiled`, not the brief's `TypecaseUndefinedArmCompiled`.** The harness reds a plain-named compile test whose compile reports errors, whatever its keys (`FileTests.java:383-386`, `:419`); every compile refusal test of `compiler_tests/` is `XXX`-named, as R-626's are. Its key is the whole message, 'NoSuchTypeHere is undefined.', which holds the brief's 'is undefined'.
 8. **The static-argument case joins the in-arm-type tests, with a second key of another kind (`_WIcontains`).** Way not taken: a third pair of test files.
 9. **The tuple-of-names hazard is home 3**, a `CONTESTED` row and a plain test of today's answer, not home 2, since the grammar and the team's binding form disagree and no decision says which holds.
-10. **Walk's binding of a name beside a type in a tuple arm is a new row, 1065**, not a note on row 498, whose notes have 78 characters left.
+10. **Walk's binding of a name beside a type in a tuple arm is a new row, 1065**, not a note on R-498, whose notes have 78 characters left.
 11. **The ladder subset is the seven files that the instrumented scan finds**, not every file of the corpora that holds `typecase` (99): the scan shows that no other file meets an undefined arm name on either path, so the change cannot move it.
 12. **The suites are `ant testFast` and `ant testSystem`, as the brief says**, where `tests-running.md` names `ant testQuick` and `ant testSystem` for a shared phase; the brief holds.
 
@@ -175,11 +175,11 @@ No step was taken that cannot be undone or that acts against a decision on recor
 
 | defect | home | where |
 |---|---|---|
-| a bare arm at an undefined name took every value on both paths (row 959) | 1, repaired | `tests/TypecaseUndefinedArmWalk.fss`, `compiler_tests/XXXTypecaseUndefinedArmCompiled.test`; row 959 closes |
+| a bare arm at an undefined name took every value on both paths (R-959) | 1, repaired | `tests/TypecaseUndefinedArmWalk.fss`, `compiler_tests/XXXTypecaseUndefinedArmCompiled.test`; R-959 closes |
 | an undefined name in an arm's arrow type or static argument loaded under walk and failed when run; compiled, the static-argument form was accepted with no message | 1, repaired | `tests/TypecaseUndefinedNameInArmTypeWalk.fss`, `compiler_tests/XXXTypecaseUndefinedNameInArmTypeCompiled.test` |
-| an element of a tuple of names at an undefined name binds and takes every value | 3, deferred and contested | row 1064, `tests/TypecaseTupleArmUndefinedNameBindsWalk.fss`; a question for the curator |
-| walk binds a tuple arm's name beside a type to the whole selector | 3, deferred, the specification silent on patterns | row 1065, `tests/TypecaseTupleArmMixedBinderWalk.fss` |
-| walk stops on `(x, y: ZZ32) =>` when it runs, 'typecase match failure!' | 3, deferred with its row | a note on row 964, whose reproducer holds the compiled half |
+| an element of a tuple of names at an undefined name binds and takes every value | 3, deferred and contested | R-1064, `tests/TypecaseTupleArmUndefinedNameBindsWalk.fss`; a question for the curator |
+| walk binds a tuple arm's name beside a type to the whole selector | 3, deferred, the specification silent on patterns | R-1065, `tests/TypecaseTupleArmMixedBinderWalk.fss` |
+| walk stops on `(x, y: ZZ32) =>` when it runs, 'typecase match failure!' | 3, deferred with its row | a note on R-964, whose reproducer holds the compiled half |
 | walk's harness could not name a phase's refusal in a `.test` | 1, repaired | `FileTests.java:878`; `tests/TypecaseUndefinedArmWalk.test` |
 
 ## 12. For FACTS, commands, questions
@@ -188,4 +188,4 @@ For FACTS: the two entries of `record.md`, "For FACTS".
 
 Commands worked out: the instrumented scan of section 6: copy the class, add a `System.err.println` in the spared branch, `javac -nowarn -cp "$(bin/fortress_classpath | tail -1)" -d <classes> TypeDisambiguator.java`, then for each file `java $JAVA_FLAGS -Dfortress.caches=<private> -cp "<classes>:$CP" com.sun.fortress.Shell [compile] FILE`, from the file's folder, and grep the printed names.
 
-Question for the curator, as a decision not taken: should an element of a tuple arm at a name that no declaration defines be refused too, ending the team's tuple-of-names binding form? For: the grammar reads `( TypeList )` as types (`typecase.tex:69-71`), and an old program's `(Int, Int) =>` answers wrongly with no message (row 1064). Against: the team built and tested the form (`TypeDisambiguator.java:249-256` on the edit, `Compiled7.PatternMatching.a.fss:30`), and the chapter defers the section to the pattern-matching proposal (`typecase.tex:15`). Today it stays, as fork D1 names only the arm whose name binds nothing.
+Question for the curator, as a decision not taken: should an element of a tuple arm at a name that no declaration defines be refused too, ending the team's tuple-of-names binding form? For: the grammar reads `( TypeList )` as types (`typecase.tex:69-71`), and an old program's `(Int, Int) =>` answers wrongly with no message (R-1064). Against: the team built and tested the form (`TypeDisambiguator.java:249-256` on the edit, `Compiled7.PatternMatching.a.fss:30`), and the chapter defers the section to the pattern-matching proposal (`typecase.tex:15`). Today it stays, as fork D1 names only the arm whose name binds nothing.

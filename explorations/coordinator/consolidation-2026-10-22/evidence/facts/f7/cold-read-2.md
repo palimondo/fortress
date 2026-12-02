@@ -10,13 +10,13 @@ Context read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and lookups 
 - `__ImmutableSubArray1` declares no `put` method.
 - `Matrix`'s `mul` used to make its two parallel calls as a tuple of type `((), ())`. It now makes them in a parallel `do … also do … end` block of type `()`.
 - `TransposedMatrix`'s `add`, `subtract` and `negate` call `Matrix`'s operators.
-- The `SUFFIX_SUM` unary operator on a `ZZ32` array (declared in `FortressLibrary.fsi`) loops over `seq((0 # (|x| - 1)).reverse)`. It does not use `seq(a:b:c)`, because a strided range `a:b:c` has the declared type `Range[\ZZ32\]`, which is not a generator, so the checker refuses `seq` of it. That refusal is ledger row 661, still open.
+- The `SUFFIX_SUM` unary operator on a `ZZ32` array (declared in `FortressLibrary.fsi`) loops over `seq((0 # (|x| - 1)).reverse)`. It does not use `seq(a:b:c)`, because a strided range `a:b:c` has the declared type `Range[\ZZ32\]`, which is not a generator, so the checker refuses `seq` of it. That refusal is ledger R-661, still open.
 
 The same change also did two more things. `String`'s `left` and `right` now return `Just(c)`; this builds P-53. `QQ`'s `ceiling` and `truncate` raise `DivisionByZero` at +∞, −∞ and 0/0, which is the rule P-54 sets for now. P-54 also asks for a later change, after the switch-over, and that change is not built.
 
 **Conditions:** This holds for the interpreter's library as it stands. "Accepts" is measured by the distance stage, not by a compiled test. The `QQ` rule is P-54's rule for the time before the switch-over. A different rule is owed after it.
 
-**Consequence:** Keep these declarations in their present form. In particular, do not loop with `seq(a:b:c)` over a strided range; use a `#` range with `.reverse` as `SUFFIX_SUM` does, until row 661 is fixed. Do not put the tuple form back into `mul`. Changing the bound breaks no test. Only the distance stage would show it, so check that stage after any edit there. P-54's post-switch-over change is still owed; P-54 gives the details.
+**Consequence:** Keep these declarations in their present form. In particular, do not loop with `seq(a:b:c)` over a strided range; use a `#` range with `.reverse` as `SUFFIX_SUM` does, until R-661 is fixed. Do not put the tuple form back into `mul`. Changing the bound breaks no test. Only the distance stage would show it, so check that stage after any edit there. P-54's post-switch-over change is still owed; P-54 gives the details.
 
 **Evidence:** The distance stage reports none of its error sites in these declarations; F-53 lists the five sites it has. Walk tests: `tests/TransposedMatrixAndFreeze.fss` checks the values of `mul`, of `replica` and `freeze` (which call the factory), of the sub-array and of the transposed arithmetic. `tests/IntegerOrderNumerals.fss` checks `SUFFIX_SUM`'s values. `tests/StringPieces.fss` checks the `String` part and `tests/NumberOrderListDeclarations.fss` the `QQ` part. No test covers the bound. Detail: `compile-ladder/rung-library-slips/REPORT.md` sections 1 and 6.
 
@@ -28,7 +28,7 @@ The same change also did two more things. `String`'s `left` and `right` now retu
 - "none of its sites is in them (F-53, which lists the five)": "its sites" is presumably the distance stage's error sites, and "the five" the current count of those sites. "The five" has no noun before it, so I am inferring that. The wording is unclear.
 - "these declarations" (in the distance-stage sentence): it is unclear whether this includes the `String` and `QQ` edits or only the array, matrix and `SUFFIX_SUM` ones.
 - `0 # (|x| - 1)`: from the skill's `SUM[\ZZ32\][j <- 0#n]` I read `a # n` as "n elements starting at a", and `|x|` as the array's size. This is a language concept that the skill shows only by example.
-- "open" (row 661): this is not one of the seven ledger statuses. I read it as "not closed". The wording is minor.
+- "open" (R-661): this is not one of the seven ledger statuses. I read it as "not closed". The wording is minor.
 
 ## F-220 "`__bigOperator`'s local function `body` declares its parameter's type ..."
 
@@ -54,16 +54,16 @@ The checker also does something extra, which is the coordinator's default and wa
 Under this rule, every self-typed body in the library is accepted except `Integral`'s `numerator`. Each integer type declares `numerator` itself instead, per P-146. Walk has no such rule and loads programs that the checker refuses.
 
 There are also known defects:
-- A compiled default body that returns `self` fails at class load with a `VerifyError` when the self-type parameter is an object type, such as `object Pt(…) extends Shape[\Pt\]`. This is open, row 695.
-- The rule correctly refuses two of the team's declarations, each an open row: `generator` in the demo `trips.fss` (row 710) and `PureList`'s `List` (row 355).
+- A compiled default body that returns `self` fails at class load with a `VerifyError` when the self-type parameter is an object type, such as `object Pt(…) extends Shape[\Pt\]`. This is open, R-695.
+- The rule correctly refuses two of the team's declarations, each an open row: `generator` in the demo `trips.fss` (R-710) and `PureList`'s `List` (R-355).
 
 **Conditions:** This applies to the compiled checker only, not to walk. The `C[\X\] & X` typing applies to traits with no `comprises` clause or `comprises { ... }`. A trait whose clause lists types gets the union form. The `Containment` extension is a default, not a curator decision, so it could change after review.
 
 **Consequence:**
 - Do not write an extender that instantiates a self-typed trait at another type.
 - Expect walk to accept such programs, so walk alone does not test this rule.
-- Do not change the rule to accept `trips.fss`'s `generator` or `PureList`'s `List`; those declarations are what is wrong (rows 710 and 355).
-- A compiled default body that returns `self` from a trait instantiated at an object type will hit row 695.
+- Do not change the rule to accept `trips.fss`'s `generator` or `PureList`'s `List`; those declarations are what is wrong (R-710 and R-355).
+- A compiled default body that returns `self` from a trait instantiated at an object type will hit R-695.
 - Treat the `Containment` handling as provisional until item 212 is reviewed.
 
 **Evidence:** When the rule landed, the distance stage's self-type class fell from 29 errors to 0, and the total distance from 85 to 55. That was one measurement on that tree. Gated by `compiler_tests/SelfType*` and `XXXSelfType*`. Detail: `compile-ladder/rung-self-type/REPORT.md` sections 1, 2, 4 and 7.
@@ -71,14 +71,14 @@ There are also known defects:
 **Could not resolve:**
 - "The checker also takes a parameter bounded by a self-typed trait that the trait extends at that parameter": "takes" can be read two ways. It may mean "accepts as a self-type parameter", so that `self` there is also typed `D[\X\] & X`. Or it may mean "accepts such a declaration without error". The phrase is also hard to parse: which trait is "the trait"? I read it as `trait D[\X extends C[\X\]\] extends C[\X\]`, but I am not sure. The wording is unclear, and the `Containment` mixins are not in the skill.
 - "the distance from 85 to 55": that is a drop of 30, but the class fell by 29. The entry does not explain the extra error. This is unclear wording or a missing note.
-- Which test pins the `VerifyError` (row 695): `tests-writing.md` says such a deferred defect gets a gated `XXX` test, and `XXXSelfType*` may be it, but the entry does not say so. Minor.
+- Which test pins the `VerifyError` (R-695): `tests-writing.md` says such a deferred defect gets a gated `XXX` test, and `XXXSelfType*` may be it, but the entry does not say so. Minor.
 - "closed"/`comprises` lists only `...`: I read `...` as an open-ended comprises list. That is a language concept I inferred; the skill does not cover it.
 
 ## F-226 "The compiled checker renames an inherited method's own static parameters apart ..."
 
 **Established:** Before it uses an inherited method, the compiled checker renames that method's own static parameters so that they cannot clash with other names. It does this in two places:
-- In the overloading check, it keeps them apart from the static parameters of the trait or object that inherits the method. So `Generator.generate[\R\]`, inherited by `PossibleReductionPair[\R\]`, keeps its own `R` (row 561).
-- At a call, `commonInheritedMethods` in `scala_src/useful/STypesUtil.scala` instantiates each inherited method at the static arguments of the trait that declares it. First it renames each of the method's own static parameters whose name appears in those arguments to `name$i`, where `i` is the smallest positive integer that gives an unused name. The checker's error messages show these renamed forms (row 627).
+- In the overloading check, it keeps them apart from the static parameters of the trait or object that inherits the method. So `Generator.generate[\R\]`, inherited by `PossibleReductionPair[\R\]`, keeps its own `R` (R-561).
+- At a call, `commonInheritedMethods` in `scala_src/useful/STypesUtil.scala` instantiates each inherited method at the static arguments of the trait that declares it. First it renames each of the method's own static parameters whose name appears in those arguments to `name$i`, where `i` is the smallest positive integer that gives an unused name. The checker's error messages show these renamed forms (R-627).
 
 The same function builds the method set that a trait's own body sees. So calling an inherited method by its bare name inside a trait is renamed the same way.
 
@@ -89,7 +89,7 @@ The same function builds the method set that a trait's own body sees. So calling
 **Evidence:** Gated by `compiler_tests/InheritedMethodStaticParamSameName`, `InheritedMethodByNameStaticParamSameName` and `MethodStaticArgReceiverSameName`. Detail: `compile-ladder/rung-overloading-checker/REPORT.md` section 6 (the overloading check) and `compile-ladder/rung-checker-expected-type/REPORT.md` section 1 (the call).
 
 **Could not resolve:**
-- Rows 561 and 627: the entry does not give their status. Row 561 is presumably fixed by this behaviour. For row 627, I cannot tell whether the `name$i` form in messages is an open defect (messages should print the source name) or only a documented behaviour. The wording is unclear.
+- R-561 and R-627: the entry does not give their status. R-561 is presumably fixed by this behaviour. For R-627, I cannot tell whether the `name$i` form in messages is an open defect (messages should print the source name) or only a documented behaviour. The wording is unclear.
 - "unused name": unused where? In the method, among the arguments, or in the whole scope? This is minor.
 - "renames ... apart": I read this as the usual capture-avoiding (alpha) renaming. That is clear enough.
 
@@ -103,19 +103,19 @@ Under a union, there are two rules, in `pSubInner` in the same file:
 
 Results:
 - A call through a parameter bounded by a closed trait and by a second bound that excludes one of the trait's listed types type-checks.
-- A generic declaration with such bounds, next to a declaration on the closed trait, is a valid overloading. This covers rows 686, 687, 689, 690 and 711.
-- A call is still refused when its argument's type only contains the parameter, as in `Box[\T\]`, under a ground second bound. This is an open defect, row 712.
+- A generic declaration with such bounds, next to a declaration on the closed trait, is a valid overloading. This covers R-686, R-687, R-689, R-690 and R-711.
+- A call is still refused when its argument's type only contains the parameter, as in `Box[\T\]`, under a ground second bound. This is an open defect, R-712.
 
-Before this change the checker expanded such intersections even when they contained variables. It thereby accepted an overloading that it now refuses. Appendix I lists the question of that overloading as not settled. Row 713 is CONTESTED, and `compiler_tests/XXXOverloadTwoBoundsClosedTraitExclusion` pins the current refusal.
+Before this change the checker expanded such intersections even when they contained variables. It thereby accepted an overloading that it now refuses. Appendix I lists the question of that overloading as not settled. R-713 is CONTESTED, and `compiler_tests/XXXOverloadTwoBoundsClosedTraitExclusion` pins the current refusal.
 
-**Conditions:** This applies to the compiled checker. The expansion applies only where the excluding conjunct is ground. The case in row 713 is unsettled and may change if the question is decided.
+**Conditions:** This applies to the compiled checker. The expansion applies only where the excluding conjunct is ground. The case in R-713 is unsettled and may change if the question is decided.
 
 **Consequence:**
 - A worker can bound a parameter by a closed trait plus a ground excluding bound and expect calls and overloadings to check.
-- Do not expect `Box[\T\]`-style arguments to work yet (row 712).
-- Do not treat the row-713 refusal as settled: it is contested and goes to the curator through Appendix I's open question.
+- Do not expect `Box[\T\]`-style arguments to work yet (R-712).
+- Do not treat the R-713 refusal as settled: it is contested and goes to the curator through Appendix I's open question.
 
-**Evidence:** Gated by `compiler_tests/*TwoBoundsClosedTrait` and `*TwoGroundBounds*ClosedTrait`. `XXXOverloadTwoBoundsClosedTraitExclusion` pins the row-713 refusal. Detail: `compile-ladder/rung-checker-bounds/REPORT.md` sections 1 and 6.
+**Evidence:** Gated by `compiler_tests/*TwoBoundsClosedTrait` and `*TwoGroundBounds*ClosedTrait`. `XXXOverloadTwoBoundsClosedTraitExclusion` pins the R-713 refusal. Detail: `compile-ladder/rung-checker-bounds/REPORT.md` sections 1 and 6.
 
 **Could not resolve:**
 - "only where that excluding conjunct names no type variable or inference variable" can be read two ways:

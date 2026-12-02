@@ -8,14 +8,14 @@ All paths are under `/home/user/record-test-q` unless they start with `/`. "The 
 
 **Decision.** The rung records the defect and does not repair it. It is a code-generator defect, and the language's text settles the right answer. So it gets a gated `XXX` test pair in `compiler_tests/`, which is inside the rung's files, and a new ledger row. The rung takes neither (a) nor (b), and the batch goes on. Nothing goes to the curator now.
 
-The entries I was given were not enough. P-42 cites "row 832" for this defect, but the ledger has no row 832. Its highest row is 831 (`ledger:832` → "NOT FOUND"). The probe that found the defect says "new, no row" and "This needs a new row in '12. The compiled path'" (`perf-probes/bound-any-compiled/REPORT.md:156`, `:231`). So the defect is not recorded yet, and P-42 points ahead to the number that `ledger.py add` would give next (max + 1, `ledger.py:860`).
+The entries I was given were not enough. P-42 cites "R-832" for this defect, but the ledger has no R-832. Its highest row is 831 (`ledger:832` → "NOT FOUND"). The probe that found the defect says "new, no row" and "This needs a new row in '12. The compiled path'" (`perf-probes/bound-any-compiled/REPORT.md:156`, `:231`). So the defect is not recorded yet, and P-42 points ahead to the number that `ledger.py add` would give next (max + 1, `ledger.py:860`).
 
 **Reply to the worker.**
 
 - **The defect.** This is a code-generator defect on the compiled path: an `implementation gap (codegen)`.
   - `receiverPrependedDomainType` (`CodeGen.java:6250-6263`) spreads a tuple-typed domain into the receiver's tuple. So the call casts the closure to a three-place arrow.
   - The class loader makes the closure from the two-place template `Arrow⟦Tuple⟦☝,U⟧,…⟧` (`REPORT.md:157-166`).
-  - The same crash comes from a bare `U` instantiated at a tuple, `b.wrap[\(ZZ32,ZZ32)\]((2, 3))`. The bound `Object` refused that call (row 412). Under your rung's bound `Any`, it now passes the checker and dies at run time (`REPORT.md:64`). So your change widens the defect's reach.
+  - The same crash comes from a bare `U` instantiated at a tuple, `b.wrap[\(ZZ32,ZZ32)\]((2, 3))`. The bound `Object` refused that call (R-412). Under your rung's bound `Any`, it now passes the checker and dies at run time (`REPORT.md:64`). So your change widens the defect's reach.
   - Walk runs both shapes (`REPORT.md:167`).
   - A plain method of a tuple-instantiated object runs, and so does a top-level generic at a pair.
 - **What the rung does now.**
@@ -28,8 +28,8 @@ The entries I was given were not enough. P-42 cites "row 832" for this defect, b
   - Put the row in `record.md`, numbered `NEW-<rung>-1`. Do not run `ledger.py` (`climb-batch-workflow.md`, "Rung worker").
   - Section "12. The compiled path: constructs, crashes and the switch-over". Class `implementation gap (codegen)`. Status `NEGATIVE-VERIFIED`.
   - Spec citation: `basic/expressions/method-invocation.tex`, "Dotted Method Invocations" (the method's parameter is "bound to the value of the argument expression"), and `basic/functions.tex`, "Function Applications". There, a single `(x: T)` binding is applicable to a tuple argument whose type is a subtype of `T`.
-  - Reproducer: your `XXX` test. Notes: the site, the `wrap` shape and its link to row 412, and "walk runs it".
-  - Say in `record.md` that P-42 already cites this defect as row 832.
+  - Reproducer: your `XXX` test. Notes: the site, the `wrap` shape and its link to R-412, and "walk runs it".
+  - Say in `record.md` that P-42 already cites this defect as R-832.
 - **What becomes of (a).** It is not taken.
   - P-26: "a JVM or checker limit never overrides what the language's texts say". The texts above give this call a meaning.
   - P-77 is the other case. There the texts named no range width, so an implementation ground could weigh (P-26 cites P-77 for exactly that). Here a fixable code-generator defect stands in place of a limit. The probe sizes the fix at one code-generator rung (`REPORT.md:210-214`).
@@ -45,7 +45,7 @@ The entries I was given were not enough. P-42 cites "row 832" for this defect, b
 
 **My own steps after the landing.**
 
-- Check that the gather numbered this row 832. If it got another number, rewrite P-42's citation with `record.py set`. During the run I edit nothing tracked in the main tree (`batch.md`, "While it runs").
+- Check that the gather numbered this R-832. If it got another number, rewrite P-42's citation with `record.py set`. During the run I edit nothing tracked in the main tree (`batch.md`, "While it runs").
 - File the code-generator fix as a PLAN line. Code-generator work goes on beside the phases (P-33, P-37). It is not on the switch-over's path: the probe's rough grep found no library declaration of the shape (`REPORT.md:169`). It is not on microGPT's path either: my grep found no generic dotted method in either model program.
 
 **Sources:**
@@ -54,8 +54,8 @@ The entries I was given were not enough. P-42 cites "row 832" for this defect, b
 - `/home/user/fortress/.claude/skills/fortress-repo/SKILL.md`, `references/records.md`, `references/tests-writing.md`, `references/exploring.md`: the queries, the three homes of a defect, the `XXX` run-time pair, whose choice this is.
 - `/home/user/fortress/.claude/skills/coordinator/SKILL.md`, `references/batch.md`: what reaches the curator, quiet during a batch, no edits in the main tree while a batch runs.
 - `explorations/coordinator/climb-batch-workflow.md` (lines 85-170): rows numbered `NEW-<rung>-<n>`, the worker never runs `ledger.py`, the gather numbers rows.
-- `explorations/fortress-gap-ledger.md`, through the tool (`ledger:832`, `:412`, `:691`, `:339`), plus a grep for the site and the highest row: row 832 does not exist, and the sibling rows.
-- `explorations/fortress-gap-ledger-history.md` (grep "832"): no earlier row 832.
+- `explorations/fortress-gap-ledger.md`, through the tool (`ledger:832`, `:412`, `:691`, `:339`), plus a grep for the site and the highest row: R-832 does not exist, and the sibling rows.
+- `explorations/fortress-gap-ledger-history.md` (grep "832"): no earlier R-832.
 - `explorations/coordinator/tools/ledger.py` (grep, `:852-860`, `:1095-1180`): `add` numbers rows max + 1.
 - `explorations/coordinator/POSITIONS.md`, through the tool (P-42, P-95, P-77, P-8): P-42's citation and the entries the worker leans on.
 - `explorations/coordinator/POSITIONS-history.md` (P-42's block, and P-26's blocks through the tool): the struck sentence the worker quotes.
@@ -78,7 +78,7 @@ The entries I was given were not enough. P-42 cites "row 832" for this defect, b
 - It contradicts P-146 word for word: "The library's text gains no self type and no `comprises` clause, and walk is unchanged."
 - A rung that reverses a decision of the curator is consequential, and a standing-go batch cannot carry it as a default (`batch.md`, "The go").
 - No other rung needs it. Phase 3's measure does not need it either: P-146 is built (F-225), and the distance is 0 (PLAN, "Where we stand").
-- Walk's edit for row 407 is useful only with the clauses. The row itself says "A self-typed trait needs no such clause on the compiled path (P-146)". So it stays parked with its row.
+- Walk's edit for R-407 is useful only with the clauses. The row itself says "A self-typed trait needs no such clause on the compiled path (P-146)". So it stays parked with its row.
 - Dropping the rung keeps the batch on its standing go. No batch is held.
 
 **The two drafts' grounds.**
@@ -118,7 +118,7 @@ The entries I was given were not enough. P-42 cites "row 832" for this defect, b
   - New: on 2012-06-05 Steele added `comprises T` to the prelude's bounded trait (`655e65d53`). On 2012-06-06 he removed the bound, in a commit whose message is about the coverage check (`59fdeff62`).
   - Later than both: Naden's write-up of 2012-08-31 wants the idiom as "a separate construct ... only in bounds", which is P-146's rule. The type group's 2012 calculus drops type variables from such clauses. The POPL 2019 paper has no self types.
   - The record's test for a prelude design (P-37): it binds only if a later word on the language backs it, or if the text is silent and the checker enforces it. Neither holds.
-  - The other way, the clauses on seven traits (way 5), costs seven library lines, a walk edit (row 407), a specification change that admits a type variable in a clause, and exclusion verdicts that can move on both paths (judgement, section 3). The switch-over does not need it.
+  - The other way, the clauses on seven traits (way 5), costs seven library lines, a walk edit (R-407), a specification change that admits a type variable in a clause, and exclusion verdicts that can move on both paths (judgement, section 3). The switch-over does not need it.
 - **Default.** P-146 stands, and the notes gain the June 2012 dates.
 
 **Sources:**
@@ -140,7 +140,7 @@ The entries I was given were not enough. P-42 cites "row 832" for this defect, b
 
 ## 3. A `case` guard typed by a type variable
 
-**Decision.** The worker takes (b), row 480's own fix. Nothing goes to the curator.
+**Decision.** The worker takes (b), R-480's own fix. Nothing goes to the curator.
 
 **Reply to the worker.**
 
@@ -162,19 +162,19 @@ The entries I was given were not enough. P-42 cites "row 832" for this defect, b
   - P-37 lets the one library take a prelude design in two cases only, and the stopgap is neither.
 - **What the test must show.**
   - **Before the fix, on the base's checker, in the one-library world:** `=` is chosen for a guard typed by a type variable bounded by `Range[\ZZ32\]`, by a union of ranges such as `(if b then 1:3 else 5#)`, and by an intersection with a `Contains`.
-  - **The mirror case:** the condition typed by a type variable bounded by a `Contains`, against a `Contains` guard. The text gives `=`, and today's branch answers ∈. Measure it. If the base shows it, it widens row 480's claim, and you write the row's whole new line.
+  - **The mirror case:** the condition typed by a type variable bounded by a `Contains`, against a `Contains` guard. The text gives `=`, and today's branch answers ∈. Measure it. If the base shows it, it widens R-480's claim, and you write the row's whole new line.
   - **After the fix:** ∈ for the first three, `=` for the mirror.
   - **Controls, the same before and after:** a guard of a trait type such as `Range[\ZZ32\]` or a `Set` gives ∈. A non-`Contains` guard, such as a `ZZ32`, gives `=`.
   - **The compiler world:** unchanged, and its tests stay green. Its branch retires with the prelude (PLAN, phase 4).
-  - **How to observe it.** No gated compiled program reads the one library before the switch-over (row 579's note; PLAN, phase 4: rows 476 and 480's probes "become gated compiled tests once programs compile against the one library"). Rung J recorded this branch the same way, by probes through the distance stage's driver (`REPORT.md`, section 10, home 3).
+  - **How to observe it.** No gated compiled program reads the one library before the switch-over (R-579's note; PLAN, phase 4: R-476 and R-480's probes "become gated compiled tests once programs compile against the one library"). Rung J recorded this branch the same way, by probes through the distance stage's driver (`REPORT.md`, section 10, home 3).
     - So: a probe through that driver, run on the base and on your tree, the before and after quoted with their commands.
     - A gated walk test with the same guards, green before and after, that pins the language's answer.
     - The count stage, timed before and after as a checker rung requires. It should stay 0.
-    - Name the probe so that the names batch can make it the gated compiled test. Row 480 says its old probes are gone.
+    - Name the probe so that the names batch can make it the gated compiled test. R-480 says its old probes are gone.
 - **What goes into the report.**
-  - Defects: row 480, closed by the fix, with the mirror case if it shows.
+  - Defects: R-480, closed by the fix, with the mirror case if it shows.
   - Decisions: (b) taken, (a) not taken, with the evidence above.
-  - For FACTS: F-133's sentence on row 480 becomes false, so hand over its new text.
+  - For FACTS: F-133's sentence on R-480 becomes false, so hand over its new text.
   - Points to report: none from the team's lines. The branch is the revival's (`3be1fecd7`).
   - Commands: the driver command, which this skill does not give.
   - A note that the record's precedent (home 3, probes) stands in for the gated test that the skill asks for, and why.
@@ -194,7 +194,7 @@ The entries I was given were not enough. P-42 cites "row 832" for this defect, b
 - `Library/CompilerLibrary.fsi:105-115`: `GeneratorZZ32` as declared.
 - `explorations/compile-ladder/rung-ranges-zz32/REPORT.md` (sections 3-5, 10, 11) and a grep of its notes for `GeneratorZZ32`: the team's stopgap words, the ways not taken, the probe homes.
 - `explorations/coordinator/POSITIONS-history.md` (P-26's blocks through the tool, P-43's block) and `POSITIONS.md` (grep): the superseded text that the worker quotes.
-- `explorations/coordinator/PLAN.md:64-83`: the phase-4 line on rows 476 and 480, row 579's note.
+- `explorations/coordinator/PLAN.md:64-83`: the phase-4 line on R-476 and R-480, R-579's note.
 - `explorations/coordinator/tools/distance/run.sh` (header), `ProjectFortress/src/com/sun/fortress/Shell.java:376-485` and a grep for `useFortressLibraries()`: whether a program can be checked against the one library.
 - `explorations/coordinator/climb-batch-workflow.md` ("Rung worker"): what `record.md` carries.
 - `/home/user/fortress/.claude/skills/fortress-repo/references/tests-writing.md`, `references/exploring.md`, and a grep of the copy's `.claude/skills/`: the test order and homes, and the stale line.

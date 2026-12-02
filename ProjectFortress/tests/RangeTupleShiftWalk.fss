@@ -1,4 +1,4 @@
-(* The shifts of ranges of rank 2 and 3 move each component by its own amount (row 503). *)
+(* The shifts of ranges of rank 2 and 3 move each component by its own amount (R-503). *)
 
 component RangeTupleShiftWalk
 export Executable

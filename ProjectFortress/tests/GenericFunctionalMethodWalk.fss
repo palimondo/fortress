@@ -1,4 +1,4 @@
-(* A generic functional method of a trait without static parameters, and one overridden in a generic subtrait, run under walk (ledger row 567). *)
+(* A generic functional method of a trait without static parameters, and one overridden in a generic subtrait, run under walk (ledger R-567). *)
 component GenericFunctionalMethodWalk
 export Executable
 

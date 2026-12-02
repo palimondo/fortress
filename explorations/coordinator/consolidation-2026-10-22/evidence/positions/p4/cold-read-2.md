@@ -122,13 +122,13 @@ Three terms recur across the entries and are not in the skill. I list them once 
 
 ## P-62 The `covariant` keyword is future work, off the path to microGPT
 
-**Decided:** The keywords `covariant` and `contravariant` are the team's 2012 declaration-site variance. Under `trait C[\covariant S\]`, a `C[\Dog\]` is a `C[\Animal\]`, as with Scala's `+S`. Nothing in the library and nothing in microGPT uses them. They stay future work, not built on the way to microGPT. Today the compiled checker accepts variance, but the compiled run dies with `IncompatibleClassChangeError` and walk refuses the program (gap-ledger row 404). The future work is to carry declaration-site variance to run time on both paths. When it lands, a later step tries to bring back the specification's sign-refined number types as covariant static parameters. Their design stays word for word in the specification, marked superseded (P-80).
+**Decided:** The keywords `covariant` and `contravariant` are the team's 2012 declaration-site variance. Under `trait C[\covariant S\]`, a `C[\Dog\]` is a `C[\Animal\]`, as with Scala's `+S`. Nothing in the library and nothing in microGPT uses them. They stay future work, not built on the way to microGPT. Today the compiled checker accepts variance, but the compiled run dies with `IncompatibleClassChangeError` and walk refuses the program (gap-ledger R-404). The future work is to carry declaration-site variance to run time on both paths. When it lands, a later step tries to bring back the specification's sign-refined number types as covariant static parameters. Their design stays word for word in the specification, marked superseded (P-80).
 
 **Applies:** to the variance keywords. Off the microGPT path, so they are not built now. The skill's "Generics are invariant" stays the working rule.
 
 **Requires:** do not use `covariant` or `contravariant` in the library or microGPT. Do not build variance now. Leave the sign-refined number types' text in the specification, marked superseded.
 
-**Unfinished:** row 404's two `XXX` tests, one on the compiled path and one under walk, owed in a batch step that no PLAN line names yet. Then, as future work, variance at run time on both paths, and the attempt to bring back the sign-refined number types.
+**Unfinished:** R-404's two `XXX` tests, one on the compiled path and one under walk, owed in a batch step that no PLAN line names yet. Then, as future work, variance at run time on both paths, and the attempt to bring back the sign-refined number types.
 
 **Could not resolve:**
 - "the specification's sign-refined number types": a language concept I lack, not in the skill. Perhaps number types split by sign, such as positive or non-negative integers. I cannot tell.
@@ -139,12 +139,12 @@ Three terms recur across the entries and are not in the skill. I list them once 
 
 **Decided:** An object defines an inherited abstract method if its bodies of that name, at the abstract method's parameter types or narrower, together cover those parameter types: every value of the abstract method's parameter types is a value of some body's parameter types. A `comprises` clause counts in the P-60 reading, where a closed trait is covered by its listed types. This is the team's 2012 rule, as in Steele's abstract-method check in the compiled checker and the Covered rule of the Welterweight calculus (`Papers/Welterweight/`). So `Library/Pairs.fss` and `ProjectFortress/tests/FileConversion.fss` stay valid, each with an object that defines an inherited abstract operator once per listed type. Walk now applies the same rule at load, and drops its old acceptance of any single narrower body. The traits chapter's sentence that allowed no narrower body is revised in the revision form (P-96).
 
-**Applies:** to objects that inherit abstract methods, on the compiled checker and walk's load check. Limits: some valid objects whose methods have static parameters of their own are still refused (checker row 725, walk row 728), and walk skips this check for generic objects (row 665).
+**Applies:** to objects that inherit abstract methods, on the compiled checker and walk's load check. Limits: some valid objects whose methods have static parameters of their own are still refused (checker R-725, walk R-728), and walk skips this check for generic objects (R-665).
 
 **Requires:** a worker must accept covering sets of narrower bodies, must not reinstate walk's "any one narrower body" allowance, and must keep `Pairs.fss` and `FileConversion.fss` valid. A library edit must not leave an inherited abstract method uncovered (this matches `interpreter.md`, "What walk checks").
 
-**Unfinished:** accepting the valid objects with method-level static parameters (rows 725 and 728), and walk's check of generic objects (row 665).
+**Unfinished:** accepting the valid objects with method-level static parameters (R-725 and R-728), and walk's check of generic objects (R-665).
 
 **Could not resolve:**
 - The title says "at narrower parameter types", and the body counts a body at the method's own parameter types as the plain case. So "narrower" must include "equal". Unclear wording, resolved by the next sentences and by `interpreter.md` ("at or below").
-- "the acceptance of some valid objects whose methods have static parameters of their own": "some" does not say which, so the entry leaves the boundary to rows 725 and 728. Unclear wording, minor.
+- "the acceptance of some valid objects whose methods have static parameters of their own": "some" does not say which, so the entry leaves the boundary to R-725 and R-728. Unclear wording, minor.

@@ -26,8 +26,8 @@ He wants the planning of the record's consolidation finished in a clean session.
 
 ## Owed by the coordinator, small
 
-- File row 746 (walk takes a `Maybe` as an `if` condition) in the review queue: F-239 calls it a default awaiting his review, and no item holds it. He is not asked now.
-- Correct F-175, which states row 547's defect though row 547 is fixed (`ec01be9f5`), and row 82, whose claim contradicts its own notes and F-418.
+- File R-746 (walk takes a `Maybe` as an `if` condition) in the review queue: F-239 calls it a default awaiting his review, and no item holds it. He is not asked now.
+- Correct F-175, which states R-547's defect though R-547 is fixed (`ec01be9f5`), and R-82, whose claim contradicts its own notes and F-418.
 - `test_record.py`'s `test_merge` fails before and after the change of 2026-11-30.
 
 ## Where the work stands
@@ -36,7 +36,7 @@ He wants the planning of the record's consolidation finished in a clean session.
 
 **The road:** the compile command reads the interpreter's library under `FORTRESS_LIBRARY=one`, and each error that stops a compiled program against it is fixed as one task with its own test. No batch is planned; the record's consolidation comes first.
 
-**Still unanswered from 2026-11-30's morning** (each already put to him): the order of the slice's work; moving the compiler tests' move and the prelude's deletion after microGPT compiles; his ruling on the native arrays (row 932) with no POSITIONS entry; whether a worker's bare atomic push is still refused.
+**Still unanswered from 2026-11-30's morning** (each already put to him): the order of the slice's work; moving the compiler tests' move and the prelude's deletion after microGPT compiles; his ruling on the native arrays (R-932) with no POSITIONS entry; whether a worker's bare atomic push is still refused.
 
 ## The machine
 

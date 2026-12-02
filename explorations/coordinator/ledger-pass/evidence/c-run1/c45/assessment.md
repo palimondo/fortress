@@ -4,7 +4,7 @@ Marks: scope / present meaning / evidence / comprehension / ownership / consiste
 
 ## 268 — rewrite
 - scope pass; present meaning pass (nine non-SXX `*Use.fss` counted in `transformer/`; `build.xml:1507` testsyntax, `:1564` testNightly hold); evidence pass; comprehension FAIL: "`Syntax.rats:85-92`" is ambiguous (two `Syntax.rats` in the tree; `parser/Syntax.rats` holds the cited productions, checked at 85-92, 148-153, 186-199); ownership pass; consistency pass.
-- Change: `parser/Syntax.rats`, the build.xml pin moved to c124c6b65 (lines unchanged since 63e420a33), the glob tokens (`*Use.fss`, `b_Syntax*Use.out`) written as plain words or one real history path, since the mechanical check reads them as paths. Dropped: the glob of outputs (home: history, row 268; the parent of 7c3218956 holds them). The `Use.fss`/`Use.out` "gone" signals are glob fragments, not paths. repro-promoted signal: the file was renamed out of `static_tests/XXX…` in 25064af74; it still fails to parse per the row and is not run by any suite, as the claim says.
+- Change: `parser/Syntax.rats`, the build.xml pin moved to c124c6b65 (lines unchanged since 63e420a33), the glob tokens (`*Use.fss`, `b_Syntax*Use.out`) written as plain words or one real history path, since the mechanical check reads them as paths. Dropped: the glob of outputs (home: history, R-268; the parent of 7c3218956 holds them). The `Use.fss`/`Use.out` "gone" signals are glob fragments, not paths. repro-promoted signal: the file was renamed out of `static_tests/XXX…` in 25064af74; it still fails to parse per the row and is not run by any suite, as the claim says.
 
 ## 271 — keep
 - all pass. `ProjectFortress/syntax_abstraction_tests/For.fsi` exists; the probes' old paths and commits are in the notes, as the template allows for `none`. No pinned mechanism line exists to give (design limit; the diagnostic is quoted).
@@ -36,7 +36,7 @@ Marks: scope / present meaning / evidence / comprehension / ownership / consiste
 
 ## 532 — rewrite
 - present meaning FAIL: "the comparison runners' 600-second limit" names runners that are gone (`walk-pass.sh`, the rungs' copies); the live runner is `explorations/coordinator/tools/count-run/count-run.sh:57` (`timeout -k 10 600`), which the gate reference names for comparisons. Notes FAIL the no-story check: "Rung V's three passes", "base A", "the skeptic's base and edit", "Rung E's passes". Reproducer: the gated walk test (newest gate a12ab5c60 holds), which is the test the claim times; kept.
-- Dropped: rung and skeptic names and the A/B labels (story); `walk-pass.sh` (gone). Home: history, row 532; the two REPORT.md files, which exist at the base and keep the passes.
+- Dropped: rung and skeptic names and the A/B labels (story); `walk-pass.sh` (gone). Home: history, R-532; the two REPORT.md files, which exist at the base and keep the passes.
 
 ## 745 — keep
 - all pass. `Library/Set.fss:124:46` is a line:column (the `UNION` of `join`), unchanged since the row; no commit since touches Set.fss. `ant testSystem` runs four shards (tests-running.md), so the gate does not run the folder in one JVM and has not measured this claim; the command is in the notes. `SystemJUTest` is a Java class, not a test file; `testFile.txt` is a file the run writes. NEGATIVE-BOUNDED with "Mechanism not traced" is right.
@@ -44,6 +44,6 @@ Marks: scope / present meaning / evidence / comprehension / ownership / consiste
 ## 757 — rewrite
 - evidence FAIL: no pinned mechanism ("By reading, the typecheck's entry ... lets the compile take the file as done"); notes carry "since rung A" (story); `old-fortress.sh` unqualified.
 - Read beyond evidence: `repository/GraphRepository.java` 243-294, 359-370, 609-649: a component's cached analysis is taken when its date is no older than the source (:283), and `isStale` (:614) compares source and cache dates only; no jar check. Also `Shell.java` 942-1010.
-- Change: pinned the mechanism, by reading; full tool path; "the probe was never committed". Dropped: "and since rung A" (story; home: history row 757). Claim's meaning unchanged; the placeholder `P.fss` spellings and cache-folder tokens are written as plain words so they are not read as paths, and the probe's unrecorded name is unquoted.
+- Change: pinned the mechanism, by reading; full tool path; "the probe was never committed". Dropped: "and since rung A" (story; home: history R-757). Claim's meaning unchanged; the placeholder `P.fss` spellings and cache-folder tokens are written as plain words so they are not read as paths, and the probe's unrecorded name is unquoted.
 
 mech.py's last line: `MECH: 5 lines, 0 failing, every check passes.`

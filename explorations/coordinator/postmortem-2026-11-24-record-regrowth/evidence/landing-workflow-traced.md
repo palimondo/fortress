@@ -181,13 +181,13 @@ Each entry: its length at AT and after (`git show <AT>:explorations/coordinator/
 - Sorter: C15 the pass, low ("leaves out" four rows of the review's list); C16 past 600, low: "the two sets' build and class path can go to rung C's report".
 - Writer: the stamp, `bin/fortress_classpath:27-39` and `classesFirst` to the report; the departures list from four rows to seven; title narrowed. "It grew by the three rows that C15 owes, after the build detail moved out. Past 600, kept by question 1".
 - Checks: C15 fidelity fail (title), fixed by a longer title; C16 pass; cold read 4 flags, "the export rule" → "the export check's rule"; `lengths.py` +232 (round 1), +307 (final); judge: "+307, under the owed list and title".
-- After, marked: "(`OneLibraryJUTest.java:44`)", "(`NamingCzar.java:637-655`)", "(`Library/FlatString.fss:32`)" [Q4], kept by the ground; "a helper's raise names its exception by its simple name, which each set's `LibraryNames` maps to its library's class" [Q5: F-336], kept by the ground; "which the export check's rule decides as much as the code generator" [Q5: row 1098's notes], added by the writer under C15, applied as owed; the departures of rows 1101, 1102, 1103 [Q4: a list of sites, my reading], added under C15, applied as owed.
+- After, marked: "(`OneLibraryJUTest.java:44`)", "(`NamingCzar.java:637-655`)", "(`Library/FlatString.fss:32`)" [Q4], kept by the ground; "a helper's raise names its exception by its simple name, which each set's `LibraryNames` maps to its library's class" [Q5: F-336], kept by the ground; "which the export check's rule decides as much as the code generator" [Q5: R-1098's notes], added by the writer under C15, applied as owed; the departures of R-1101, R-1102, R-1103 [Q4: a list of sites, my reading], added under C15, applied as owed.
 
 ### 34b, F-336, changed: 1,358 → 1,405
 
 - Sorter: C7 the pass, low (the title claims more than the body); C8 past 600, low: "the two libraries' constructor lookup and the fallback can share one sentence".
 - Writer: lookups in one sentence; the two `String` class names to the report; title narrowed.
-- Checks: C7 fidelity fail on the writer's new row-1103 sentence: "restore the old clause"; the fix put it back. C8 pass ("grew by 21, less than the title that C7 owes"). Cold read 4 flags; the fix added "the exception's simple name, which the helper passes" and each list's library. Judge: "+47, under the owed title's +53".
+- Checks: C7 fidelity fail on the writer's new R-1103 sentence: "restore the old clause"; the fix put it back. C8 pass ("grew by 21, less than the title that C7 owes"). Cold read 4 flags; the fix added "the exception's simple name, which the helper passes" and each list's library. Judge: "+47, under the owed title's +53".
 - After, marked: "`Utility.makeFortressException(name, msg)`, and `(name, e)` through it", "It passes the message as an `FJavaString` ...", "(`compiler/runtimeValues/Utility.java:34-52`)" [Q4], kept by the ground; "under walk a helper's raise still becomes the library's object of the same name, without the message (F-299)" [Q5: F-299], kept by the ground.
 
 ### 34b, F-390, changed: 1,965 → 1,902
@@ -206,7 +206,7 @@ Each entry: its length at AT and after (`git show <AT>:explorations/coordinator/
 
 - Sorter: C7 the pass, low: say that fork E1 is the planner's default; add E.reserved.1's default (the `AplCore` sentences). No past-600 change.
 - Writer: line numbers to the report; the default and the `AplCore` sentences added; "Size: 1,454 to about 1,800". Checker: two fidelity fails, fixed by longer wording. Cold read 5 flags; two glosses added. `lengths.py` +362 (round 1), +489 (final). Judge: "+489, under the owed clauses' 539".
-- After, marked: "(compiled under the one library, `=` of two booleans dies at its first call, row 994)" [Q5: row 994, F-396], added by the fix for the cold reader; the two error messages [Q4], kept by the ground; "which the curator has not decided", twice [status], added under C7, passed by the checker.
+- After, marked: "(compiled under the one library, `=` of two booleans dies at its first call, R-994)" [Q5: R-994, F-396], added by the fix for the cold reader; the two error messages [Q4], kept by the ground; "which the curator has not decided", twice [status], added under C7, passed by the checker.
 
 ### 35b, F-404, added: 1,284 → 1,284
 
@@ -216,9 +216,9 @@ Each entry: its length at AT and after (`git show <AT>:explorations/coordinator/
 
 ### 35b, F-375, changed: 2,595 → 2,494
 
-- Sorter: C5 the pass, low: the tuple clause misreads; the sentence on row 1122 is off subject.
+- Sorter: C5 the pass, low: the tuple clause misreads; the sentence on R-1122 is off subject.
 - Writer: both done. "The sentences past 600 are the base's, kept by questions 1 and 2 ..., and the test and Detail lists by question 4's pointer." Checker pass ("It grows only by the tuple sentence, its test and its pointer"). Cold read 8 flags; none fixed ("left for a consolidation of these entries"). Judge applied.
-- After, marked: "(`OverloadedFunction.returnRuleAtObjectArguments`; row 998, fixed)", "`FTraitOrObject.enforceValueness`" [Q4]; "(row 550's pair at `ZZ64`, fixed since ...)" [Q3]; "the curator has decided none of them" [status]; "With the five number types merged with their objects ... old against new." [Q3: how the change was checked]; six of seven test names [Q4]. All kept by the ground.
+- After, marked: "(`OverloadedFunction.returnRuleAtObjectArguments`; R-998, fixed)", "`FTraitOrObject.enforceValueness`" [Q4]; "(R-550's pair at `ZZ64`, fixed since ...)" [Q3]; "the curator has decided none of them" [status]; "With the five number types merged with their objects ... old against new." [Q3: how the change was checked]; six of seven test names [Q4]. All kept by the ground.
 
 ### 35b, F-341, changed in the batch: 2,559, untouched
 
@@ -239,8 +239,8 @@ Each entry: its length at AT and after (`git show <AT>:explorations/coordinator/
 
 ### 36, F-405, changed: 2,307 → 2,320
 
-- Sorter: C20 the pass, high: add row 1139 (a set walk loads that the Meet Rule refuses). C25 past 600, low: the key's mechanism and `methodPairValid`'s reading are the report's detail.
-- Writer: those moved out, row 1139 added; "F-405 stays about 630 characters over its base. Alternative: move the departures of rows 1126, 744 and 1123 to a pointer list; I kept them". Checker: both pass. Cold read 5 flags; two rewordings. Judge applied, +13. In 35b this entry was held at 1,613; batch 36's commits took it to 2,307 (`df5948e7b`).
+- Sorter: C20 the pass, high: add R-1139 (a set walk loads that the Meet Rule refuses). C25 past 600, low: the key's mechanism and `methodPairValid`'s reading are the report's detail.
+- Writer: those moved out, R-1139 added; "F-405 stays about 630 characters over its base. Alternative: move the departures of R-1126, R-744 and R-1123 to a pointer list; I kept them". Checker: both pass. Cold read 5 flags; two rewordings. Judge applied, +13. In 35b this entry was held at 1,613; batch 36's commits took it to 2,307 (`df5948e7b`).
 - After, marked: "(`interpreter/evaluator/values/Constructor.java`, `genericKey`)", "with the method's own static parameters in the bounds compared by position, not by name", three of four test names [Q4], kept by the ground and by the fix's rewording.
 
 ### 36, F-341, changed: 2,941 → 2,699

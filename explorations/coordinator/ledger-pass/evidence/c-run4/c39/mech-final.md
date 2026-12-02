@@ -1,6 +1,6 @@
 # Mechanical check of c39, the judge's files, base c124c6b65
 
-## Row 1, rewritten (1109 characters)
+## R-1, rewritten (1109 characters)
 - lengths: row 1109 of 1,200, claim 205 of 300, notes 626 of 700
 - reproducer `none`: exists
 - citations:
@@ -12,7 +12,7 @@
 - in the old line, not in the new: `Array[\Array[\RR64,ZZ32\],ZZ32\]`, `Evaluator.java`, `Evaluator.java:1052`, `Evaluator.java:1251-1252`, `rs[k][j]`
 - every check passes
 
-## Row 84, rewritten (1166 characters)
+## R-84, rewritten (1166 characters)
 - lengths: row 1166 of 1,200, claim 210 of 300, notes 693 of 700
 - reproducer `none`: exists
 - citations:
@@ -26,7 +26,7 @@
 - in the old line, not in the new: `Expression.rats`, `Expression.rats:384-386`, `g4a_base.fss`, `g4a_call.fss`, `g4a_expop2.fss`, `g4a_getter.fss`, `g4a_num.fss`
 - every check passes
 
-## Row 66, rewritten (1111 characters)
+## R-66, rewritten (1111 characters)
 - lengths: row 1111 of 1,200, claim 220 of 300, notes 586 of 700
 - reproducer `none`: exists
 - citations:
@@ -39,9 +39,9 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 1: row 1: rewritten (1109 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 84: row 84: rewritten (1166 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 66: row 66: rewritten (1111 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 1: R-1: rewritten (1109 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 84: R-84: rewritten (1166 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 66: R-66: rewritten (1111 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 3 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

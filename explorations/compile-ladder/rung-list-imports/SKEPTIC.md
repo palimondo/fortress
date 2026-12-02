@@ -54,7 +54,7 @@ Walk, each program at `FORTRESS_THREADS=1` and `=4`, old code `old-fortress.sh /
 |---|---|---|---|---|
 | `SkCovWalk` | list comprehensions at `ZZ32`, `Number`, `Any`, `String`, a tuple type, nested, filtered, empty, 300 sequential and 1000 parallel elements; a set and a map comprehension; `APPCOV` of singletons at `ZZ32`, `RR64` and `String`, `toArray`, `toImmutableArray`, `assignToArray` at `Number`, `cata` | rc 0 | rc 0, the same output | the same |
 | `SkCovOpen` | `OpenParameterListComprehensionWalk`'s open-type copy, caught | 'CastError' | 'CastError' | the same |
-| `SkRow96` | row 96's probe, `c18_map_of_shapes` | 'FAIL: Singleton[...] APPCOV Singleton[...] have no common supertype!' | the same, raised from `CovariantCollection.fss:43:5-52` where the old code says `:40:5-52` | the same |
+| `SkRow96` | R-96's probe, `c18_map_of_shapes` | 'FAIL: Singleton[...] APPCOV Singleton[...] have no common supertype!' | the same, raised from `CovariantCollection.fss:43:5-52` where the old code says `:40:5-52` | the same |
 | `SkCovUserNE` | a user `object Three extends NonEmpty[\ZZ32\]` defining `opr \|self\|`, `cata`, `dirtyIAF`; `Three.toArray()` | 'Failed to find any matching overload, args = (Three)' at `CovariantCollection.fss:84:26-31`, the trait's `\|self\|` | 'FAIL: initArrayFrom: NonEmpty but not Singleton/Append', the new `iaf` arm | the same |
 
 Lines from `SkCovWalk` on the head, equal to the old code's: 'b=<|0, 1.5, 2, 3.5, 4|>', 'nested=<|<||>, <|0|>, <|0, 2|>, <|0, 3, 6|>|>', 'm={k0|->0, k1|->1, k2|->2}', 'x4 [0#3][ p 7 1.5 ] size 3', 'cata ((<p> <7>) <1.5>)'. `SkCovUserNE`'s own `catch` then failed, 'Cannot find definition for method message given receiver FailCalled', my program's error, on both. The open type's `CastError`, uncaught, with walk's context lines: old 'Library/List.fss:179:65-98:' then 'Library/CovariantCollection.fss:146:18-45:'; head 'Library/CovariantCollection.fss:17:5-38:' then ':156:25-44:'.
@@ -82,14 +82,14 @@ The compiled path cannot run `CovariantCollection` before the switch-over (`fort
 
 ## 7. Defects and their homes
 
-- Rows 828 and 829, home 1, as the report says.
-- row 837, home 2, `XXXObjectFieldWithoutType`, as the report says.
-- row 838, home 3 with reproducer `none`, `CONTESTED`. I agree with the reading: `apis.tex:87-88` takes `ObjectHeader`, whose `ObjectParam` admits `var` (`objects.tex:104-109`), and `SyntaxChecker.java:154-157` refuses it; my `Va` program shows the refusal on both trees.
-- **row 839, new: the export check compares no object value parameter's name** (`equalParams` binds `nameL` and `nameR` and reads neither, `ExportChecker.scala:658-669` at `c3c22817c`, the team's; through `equalOptListParams` at `:372-374` and `:703-704`). Section 6 measures it on both trees. The specification settles it (source-code.tex, "Export Statements": the same header, and a satisfying declaration for each field), but no gated test can assert a refusal while the check accepts, so its home is a row with reproducer `none`, as rows 653 and 759 are. Not repaired: a function's parameter names do not count (`library.md`, "Designing a change"), so the repair is in the object comparison, a function of `ExportChecker` the brief does not give this rung. Its row is in `record.md`.
+- R-828 and R-829, home 1, as the report says.
+- R-837, home 2, `XXXObjectFieldWithoutType`, as the report says.
+- R-838, home 3 with reproducer `none`, `CONTESTED`. I agree with the reading: `apis.tex:87-88` takes `ObjectHeader`, whose `ObjectParam` admits `var` (`objects.tex:104-109`), and `SyntaxChecker.java:154-157` refuses it; my `Va` program shows the refusal on both trees.
+- **R-839, new: the export check compares no object value parameter's name** (`equalParams` binds `nameL` and `nameR` and reads neither, `ExportChecker.scala:658-669` at `c3c22817c`, the team's; through `equalOptListParams` at `:372-374` and `:703-704`). Section 6 measures it on both trees. The specification settles it (source-code.tex, "Export Statements": the same header, and a satisfying declaration for each field), but no gated test can assert a refusal while the check accepts, so its home is a row with reproducer `none`, as R-653 and R-759 are. Not repaired: a function's parameter names do not count (`library.md`, "Designing a change"), so the repair is in the object comparison, a function of `ExportChecker` the brief does not give this rung. Its row is in `record.md`.
 
 ## 8. The ledger and the sibling sites
 
-`ledger.py find --cites` for each file the rung edits, and `ledger-find` for "object parameter", "var parameter", "CovariantCollection", "APPCOV", "OneShot", "different parameters", "equalParams": rows 96, 592, 603 and 719 cite lines the rung moves, and the worker's rewrites name the new lines (`:43`, `:30`, `:707-708`, `:138-143`; each checked with `grep -n`). It missed **row 825**, whose claim the rung makes false: 'ends in `CastError` at its unwrap's cast (`Library/List.fss:179`)', now at `upward`'s cast (section 6). Its rewrite is in `record.md` (`f8dc80a2a`), checked against the row template with `ledger.py rewrite` on a copy of the ledger. No other row cites a moved line: 768's `:636-643`, 769's `:431-437` and 782's `:275` are above the edit.
+`ledger.py find --cites` for each file the rung edits, and `ledger-find` for "object parameter", "var parameter", "CovariantCollection", "APPCOV", "OneShot", "different parameters", "equalParams": R-96, R-592, R-603 and R-719 cite lines the rung moves, and the worker's rewrites name the new lines (`:43`, `:30`, `:707-708`, `:138-143`; each checked with `grep -n`). It missed **R-825**, whose claim the rung makes false: 'ends in `CastError` at its unwrap's cast (`Library/List.fss:179`)', now at `upward`'s cast (section 6). Its rewrite is in `record.md` (`f8dc80a2a`), checked against the row template with `ledger.py rewrite` on a copy of the ledger. No other row cites a moved line: 768's `:636-643`, 769's `:431-437` and 782's `:275` are above the edit.
 
 The other sites of the parameter rule: `ExportChecker.scala`'s five comparisons of modifiers, as the report's precedent says; the top-level variable's at `:232` compares `var` whole, which source-code.tex asks ("the modifiers including the mutability of a variable must be the same"). The other site of the defect on the other path: walk has no export check; it runs `SkVarParamMain` on both trees.
 
@@ -98,7 +98,7 @@ The other sites of the parameter rule: `ExportChecker.scala`'s five comparisons 
 The provenance lines' citations hold, each opened with `sed -n` (`CLIMB-BATCH-22c.md:310`, `source-code.tex:393-397`, `traits.tex:759-761`, `objects.tex:243-244`, `ExportChecker.scala:852`, `CovariantCollection.fss:20-22` and the base's `:17-19`, `FortressLibrary.fss:33-37`, `apis.tex:121`, `objects.tex:256`, `run.sh:60-62`); `Thunker.scala:91` is the team's (`5a68404fd`, 2012). The suites' verdicts are in the worker's logs: compiler 'Tests run: 1316, Failures: 0', library 86, othercompiler 263, system shards 178, 162, 174 and 170, spec data 130, each 'BUILD SUCCESSFUL'. The fourteen are closed under import: their `.fss` and `.fsi` import only apis among them.
 
 Corrections, made:
-- `f8dc80a2a`, `record.md`: row 825's rewrite; row 839; a section "Sentences of the specification made false"; the F-288 rewrite's "so `List` compiles after the switch-over with both", which claims more than the distance measures, is the original's "compiles only with both"; the revival change's "`ExportChecker.scala:662` in the team's text" is `:662` at `c3c22817c` and `:655` at `a874948ac`.
+- `f8dc80a2a`, `record.md`: R-825's rewrite; R-839; a section "Sentences of the specification made false"; the F-288 rewrite's "so `List` compiles after the switch-over with both", which claims more than the distance measures, is the original's "compiles only with both"; the revival change's "`ExportChecker.scala:662` in the team's text" is `:662` at `c3c22817c` and `:655` at `a874948ac`.
 - `f8dc80a2a`, `REPORT.md` section 10: "In `Specification/`: none" now names the two sentences below.
 - `9d18f3c2b`, `REPORT.md` section 5: the suites' commit, `720285d7c`, the head's code, and their commands.
 
@@ -120,7 +120,7 @@ Both are the same in `Specification-1.0-frozen/`.
 
 ## 12. Where I differ from the worker
 
-- Row 825 belongs in the record's rows, as above.
+- R-825 belongs in the record's rows, as above.
 - The two header sentences are made false, as above; the report read only the field rule.
-- row 839 is a defect of `equalParams` the worker's own programs did not reach.
+- R-839 is a defect of `equalParams` the worker's own programs did not reach.
 - The worker's decision 12 timed its base in its own worktree; I timed the base build itself, its count scratch outside it, and the times agree in size.

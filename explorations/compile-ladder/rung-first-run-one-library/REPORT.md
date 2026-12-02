@@ -2,7 +2,7 @@
 
 # Rung C: the first program compiled and run against the one library
 
-- problem: rows 874 and 1062: the code generator refused FortressLibrary, FortressBuiltin and FlatString at their helpers' wrappers, and no program compiled against the one library ran (`explorations/fortress-gap-ledger.md:1036`, `:1077`; the failing runs below)
+- problem: R-874 and R-1062: the code generator refused FortressLibrary, FortressBuiltin and FlatString at their helpers' wrappers, and no program compiled against the one library ran (`explorations/fortress-gap-ledger.md:1036`, `:1077`; the failing runs below)
 - spec: none: `grep -rn 'run-time class\|payload' Specification --include=*.tex | grep -v library/apis` prints no passage on how a built-in type is carried; Appendix I's Effects of the varargs entry and of the preface's list name the run (`Specification/appendices/changes.tex:4053-4057`, `:6417-6420`)
 - precedent: rung N's payload class (`ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FZZ32.java:22-63`) and its table (`ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java:637-644`); the first set's carrier of a Java value (`ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FJavaBufferedReader.java:16`); the prelude's component test (`ProjectFortress/compiler_tests/CompilerBuiltinComponent.test:10`)
 - deviation: `FValue`'s and `MutableFValue`'s `asString` typed at `FValue` in the second set only, the first set's as on the base, and `FException` in the second set too (`ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/FValue.java:27`); the fourteen compile tests in one `.test`, put first in the onelibrary track (`ProjectFortress/src/com/sun/fortress/tests/unit_tests/OneLibraryJUTest.java:44`); `Utility` falls back to an exception's constructor without parameters (`ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/Utility.java:46-51`); the carried types' rows entered under the selection only (`NamingCzar.java:612-624`)
@@ -12,7 +12,7 @@ One launch of this role worked the rung. The worktree was seeded from the base b
 
 ## What changed and why
 
-Under `FORTRESS_LIBRARY=one` no compile wrote the one library's jars: the wrapper generator found no converter for the one library's `String` at a helper's Java `String` (row 874), and nothing carried its built-in types at run (row 1062). The rung builds the decisions on record: each number type a value object over a payload class (P-178, fork N4), `Boolean`, `Char` and `FlatString` in the same form (fork C1), the reader, the writer and the two stores as classes of the one library's traits (P-164, P-169), and one build for both libraries, the one library's classes in a second folder first on the class path (P-33, F-353, fork C2). From the planner's patch (`explorations/compile-ladder/plan-34/probes/rehearsal-34.patch`) it took by hand the carriers, the tables, the converters, the names and the classes, and none of its stand-ins in the library's text or `OverloadSet.java`.
+Under `FORTRESS_LIBRARY=one` no compile wrote the one library's jars: the wrapper generator found no converter for the one library's `String` at a helper's Java `String` (R-874), and nothing carried its built-in types at run (R-1062). The rung builds the decisions on record: each number type a value object over a payload class (P-178, fork N4), `Boolean`, `Char` and `FlatString` in the same form (fork C1), the reader, the writer and the two stores as classes of the one library's traits (P-164, P-169), and one build for both libraries, the one library's classes in a second folder first on the class path (P-33, F-353, fork C2). From the planner's patch (`explorations/compile-ladder/plan-34/probes/rehearsal-34.patch`) it took by hand the carriers, the tables, the converters, the names and the classes, and none of its stand-ins in the library's text or `OverloadSet.java`.
 
 ## The design as built (a point to report)
 
@@ -30,7 +30,7 @@ The base's code is a1c244be36 (285efad802's code). Each call set up as `build-an
 
 Call 1, `explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh base14 ProjectFortress/one_library_tests OneLibraryComponents.test`:
 
-    Expected failure: the compiles of FortressBuiltin, FlatString and FortressLibrary red, each with 'java.lang.RuntimeException: Can't generate header for method <m> with jvm desc =Ljava/lang/String; stripped = FortressLibrary$String' (floatToString for FortressBuiltin) and 'File <C>.fss has 1 error.', reported as 'Must satisfy FAIL or fail should not appear in output compile' (row 874); the other eleven compiles OK
+    Expected failure: the compiles of FortressBuiltin, FlatString and FortressLibrary red, each with 'java.lang.RuntimeException: Can't generate header for method <m> with jvm desc =Ljava/lang/String; stripped = FortressLibrary$String' (floatToString for FortressBuiltin) and 'File <C>.fss has 1 error.', reported as 'Must satisfy FAIL or fail should not appear in output compile' (R-874); the other eleven compiles OK
 
     . compile ProjectFortress/one_library_tests/../LibraryBuiltin/FortressBuiltin java.lang.RuntimeException: Can't generate header for method floatToString with jvm desc =Ljava/lang/String; stripped = FortressLibrary$String
     File FortressBuiltin.fss has 1 error.
@@ -41,7 +41,7 @@ FortressLibrary and FlatString failed alike, each naming `floatToString`.
 
 Call 2, `junit.sh basehello ProjectFortress/one_library_tests OneLibraryRunHello.test`:
 
-    Expected failure: OneLibraryRunHello's compile OK, its run red: 'Exception in thread "main" java.lang.NoClassDefFoundError: fortress/FortressLibrary$String' and 'Failed to satisfy run_out_contains; expected Hello, one library' (row 1062)
+    Expected failure: OneLibraryRunHello's compile OK, its run red: 'Exception in thread "main" java.lang.NoClassDefFoundError: fortress/FortressLibrary$String' and 'Failed to satisfy run_out_contains; expected Hello, one library' (R-1062)
 
     . compile ProjectFortress/one_library_tests/OneLibraryRunHello  OK (time = 1420ms)
     . run ProjectFortress/one_library_tests/OneLibraryRunHello (215ms) Exception in thread "main" java.lang.NoClassDefFoundError: fortress/FortressLibrary$String
@@ -50,7 +50,7 @@ Call 2, `junit.sh basehello ProjectFortress/one_library_tests OneLibraryRunHello
 
 Call 3, the three run tests promoted for the run (renamed without `XXX`, checks the walk's output) and the catch test, `junit.sh baseruns ... OneLibraryHalf.test OneLibraryRunHalf.test OneLibraryVarargsCount.test OneLibraryRunVarargs.test OneLibraryConditionalReduction.test OneLibraryRunConditionalReduction.test OneLibraryCatchOverflow.test`:
 
-    Expected failure: the four compiles OK; the four runs (OneLibraryRunHalf, OneLibraryRunVarargs, OneLibraryRunConditionalReduction, OneLibraryCatchOverflow) red, each dying at its first class of the one library, 'java.lang.NoClassDefFoundError: fortress/FortressLibrary...' (row 1062), reported as 'Failed to satisfy run_out_equals' or 'Failed to satisfy run_out_contains; expected PASS'
+    Expected failure: the four compiles OK; the four runs (OneLibraryRunHalf, OneLibraryRunVarargs, OneLibraryRunConditionalReduction, OneLibraryCatchOverflow) red, each dying at its first class of the one library, 'java.lang.NoClassDefFoundError: fortress/FortressLibrary...' (R-1062), reported as 'Failed to satisfy run_out_equals' or 'Failed to satisfy run_out_contains; expected PASS'
 
     . run ProjectFortress/one_library_tests/OneLibraryHalf (175ms) Exception in thread "main" java.lang.NoClassDefFoundError: fortress/FortressLibrary$String
     Failed to satisfy run_out_equals; expected
@@ -58,7 +58,7 @@ Call 3, the three run tests promoted for the run (renamed without `XXX`, checks 
 
 The catch test then became `OneLibraryCatchHelperRaises` (a second case, a missing file's `FileNotFoundException`, of the same kind). Its first base run failed another way: the checker refused `makeJavaBufferedReader(name.asFlatString)`, 'FlatString.FlatString->JavaBufferedReader is not applicable to an argument of type String.'; the program now binds the flat string by `typecase`, as `Library/File.fss:18-21` does, and its second base run, `junit.sh baseraises2 ... OneLibraryCatchHelperRaises.test`, failed as expected:
 
-    Expected failure: OneLibraryCatchHelperRaises's compile OK, its run red, dying at its first class of the one library, 'java.lang.NoClassDefFoundError: fortress/FortressLibrary$String' (row 1062), reported as 'Failed to satisfy run_out_contains; expected PASS'
+    Expected failure: OneLibraryCatchHelperRaises's compile OK, its run red, dying at its first class of the one library, 'java.lang.NoClassDefFoundError: fortress/FortressLibrary$String' (R-1062), reported as 'Failed to satisfy run_out_contains; expected PASS'
 
     . compile ProjectFortress/one_library_tests/OneLibraryCatchHelperRaises  OK (time = 2005ms)
     . run ProjectFortress/one_library_tests/OneLibraryCatchHelperRaises (181ms) Exception in thread "main" java.lang.NoClassDefFoundError: fortress/FortressLibrary$String
@@ -76,19 +76,19 @@ The JVM's verifier was on (no flag turns it off in the track).
 
 Their form: one `.test`, `ProjectFortress/one_library_tests/OneLibraryComponents.test`, `tests=` the fourteen in the probe's order (`lib14.sh`), with `compile`, as `compiler_tests/CompilerBuiltinComponent.test` compiles the prelude; fourteen JUnit cases. The track puts that file first (`FileTests.compilerSuite` with a first file, `FileTests.java:1010-1037`; `OneLibraryJUTest.java:44`), so the fourteen are the first compiles of the track's JVM. Their seconds in `ant testFast` on f3439cf7ce, four tracks at once: AnyType 42.3, FortressBuiltin 11.4, FortressLibrary 158.8, RangeInternals 59.0, NativeArray 3.7, FlatString 2.5, String 11.4, List 8.4, Stream 0.1, NatReflect 0.8, TypeProxy 0.04, Writer 0.2, CovariantCollection 1.6, OneShotFlag 0.1: 300 s in all. Alone, in `junit.sh fix1` on 1f8a67251d, they took 238 s. A run step finds the jars as every compiled test does: the compiles write them into the track's caches folder (`FORTRESS_CACHES`, `test-caches/fast-onelibrary`), and the run's `bin/run_classpath` puts that folder's `bytecode_cache/*` first; `junit.sh` and a hand run use `default_repository/caches-one`.
 
-Why first: on 1f8a67251d the fourteen compiled after the track's other compile tests in the same JVM, and every run test of the track died, 'VerifyError: Bad type on operand stack ... fortress/FortressLibrary$QQ$DefaultTraitMethods.isFinite ... Type 'fortress/FortressLibrary$QQ' (current frame, stack[0]) is not assignable to 'fortress/FortressLibrary$Ratio'' (`ant testFast`, onelibrary track, 5 failures); the dispatch method of `denominator(self)` (`Library/FortressLibrary.fss:643`, `:729`) had taken `Ratio` for its parameter, where the jar compiled first takes `QQ` (javap of the two jars' `FortressLibrary$QQ$DefaultTraitMethods`, 1,052 lines differ). Row 1100.
+Why first: on 1f8a67251d the fourteen compiled after the track's other compile tests in the same JVM, and every run test of the track died, 'VerifyError: Bad type on operand stack ... fortress/FortressLibrary$QQ$DefaultTraitMethods.isFinite ... Type 'fortress/FortressLibrary$QQ' (current frame, stack[0]) is not assignable to 'fortress/FortressLibrary$Ratio'' (`ant testFast`, onelibrary track, 5 failures); the dispatch method of `denominator(self)` (`Library/FortressLibrary.fss:643`, `:729`) had taken `Ratio` for its parameter, where the jar compiled first takes `QQ` (javap of the two jars' `FortressLibrary$QQ$DefaultTraitMethods`, 1,052 lines differ). R-1100.
 
 ## The run tests (a point to report)
 
 - **Hello**, `OneLibraryRunHello.test`: new, failing on the base and passing after, with the verifier on: 'Hello, one library'.
 - **The helpers' raises**, `OneLibraryCatchHelperRaises.test`: new; passes: `IntegerOverflow` from `ZZ32`'s `+` and `FileNotFoundException` from `makeJavaBufferedReader` are caught.
-- **Varargs**, `XXXOneLibraryRunVarargs.test`: still an expected failure, its check now `run_out_contains=REACHED`: the class of the arguments' array does not load, 'ClassFormatError: Duplicate method name "copy" ... in class file fortress/FortressLibrary$\=ImmutableArray1?...FZZ32,0,1?$DefaultTraitMethods' (row 1091, rewritten to hold `ImmutableArray1`'s `copy`); with the verifier off it dies at row 994, `|xs|`.
-- **The conditional reduction**, `XXXOneLibraryRunConditionalReduction.test`: still an expected failure after REACHED: 'ClassFormatError: Duplicate method name "narrowToRange"' in `RangeInternals$FullScalarRange$DefaultTraitMethods` (1099); with the verifier off, row 994.
+- **Varargs**, `XXXOneLibraryRunVarargs.test`: still an expected failure, its check now `run_out_contains=REACHED`: the class of the arguments' array does not load, 'ClassFormatError: Duplicate method name "copy" ... in class file fortress/FortressLibrary$\=ImmutableArray1?...FZZ32,0,1?$DefaultTraitMethods' (R-1091, rewritten to hold `ImmutableArray1`'s `copy`); with the verifier off it dies at R-994, `|xs|`.
+- **The conditional reduction**, `XXXOneLibraryRunConditionalReduction.test`: still an expected failure after REACHED: 'ClassFormatError: Duplicate method name "narrowToRange"' in `RangeInternals$FullScalarRange$DefaultTraitMethods` (1099); with the verifier off, R-994.
 - **The half**, `XXXOneLibraryRunHalf.test`: still an expected failure after REACHED: `println(q)` at a `QQ` names `FortressLibrary.println(fortress.FortressLibrary$Number)`, which the component lacks, 'NoSuchMethodError' (1098).
 
 Each of the three was renamed without `XXX` before the edit and seen failing on the base (call 3), then, failing at these walls after the edit, given back its name (fork C6). Their programs did not change.
 
-The varargs indices and the numerals (item 601): with the carried rows, the one library's `ZZ32` is `FZZ32` in every descriptor, so `FZZ32.make` at `CodeGen.java:8014-8015`, `:4676-4677` and `:4717-4718` agrees with the array's `init`; with the verifier off, a scratch program `first(xs: ZZ32...) = xs[0]`, `third(...) = xs[2]` printed 7 and 9 for `(7, 8, 9)` (`bin/fortress run VarargsFirst`, `FORTRESS_LIBRARY=one`, `-XX:-BytecodeVerificationRemote`); with it on, row 1091. No edit of `CodeGen.java`, so no shadow patch run.
+The varargs indices and the numerals (item 601): with the carried rows, the one library's `ZZ32` is `FZZ32` in every descriptor, so `FZZ32.make` at `CodeGen.java:8014-8015`, `:4676-4677` and `:4717-4718` agrees with the array's `init`; with the verifier off, a scratch program `first(xs: ZZ32...) = xs[0]`, `third(...) = xs[2]` printed 7 and 9 for `(7, 8, 9)` (`bin/fortress run VarargsFirst`, `FORTRESS_LIBRARY=one`, `-XX:-BytecodeVerificationRemote`); with it on, R-1091. No edit of `CodeGen.java`, so no shadow patch run.
 
 ## The whole tracks and walk's suite (a point to report)
 
@@ -105,7 +105,7 @@ Both ran once on f3439cf7ce, after its build; no code changed after.
 
 The planner's measure (`plan-25/probes/codegen.sh`, as `plan-31/probes/planner/codegen-measure.sh` runs it) on a scratch worktree seeded at f3439cf7ce and built, with `FORTRESS_LIBRARY=one` exported, since the edit's rows stand only under the selection: without the planner's patch, 'refused declarations 0 | emitted (OK lines) 754 | component failures 0', 'rc=0 seconds=218'. With it: `git apply --check measure-hacks.patch` fails on `NamingCzar.java`, `FortressMethodAdapter.java` and `Naming.java`, whose hunks are this rung's pieces; with its one hunk that applies, the trait table's search (`TraitTable.scala`), the same, 0 refused, 754 emitted, 'rc=0 seconds=217'. The planner's before, with the patch on 285efad802: 0 and 754 (`plan-34/probes/measure-285efad802.txt`).
 
-The ladder subset: the two files whose baseline first error names what the change touches, the rendering of an uncaught exception by `FException` and `FValue.asString`: `tests/XXXcaseTest.fss` and `tests/XXXtypecaseTest.fss` (`baseline-2026-09-19/ladder.tsv:158`, `:190`), neither in the gate's 85. After the edit, `XXXcaseTest` reaches the run with the baseline's first error, 'FortressException: class fortress.CompilerLibrary$MatchFailure with string Match failure'; `XXXtypecaseTest` stops at the type check, 'The typecase clause, String, is unreachable.', where the baseline ran it; the base's code refuses it alike (`old-fortress.sh ... compile XXXtypecaseTest.fss`), so the move is not this change's (row 1081's refusal, landed before).
+The ladder subset: the two files whose baseline first error names what the change touches, the rendering of an uncaught exception by `FException` and `FValue.asString`: `tests/XXXcaseTest.fss` and `tests/XXXtypecaseTest.fss` (`baseline-2026-09-19/ladder.tsv:158`, `:190`), neither in the gate's 85. After the edit, `XXXcaseTest` reaches the run with the baseline's first error, 'FortressException: class fortress.CompilerLibrary$MatchFailure with string Match failure'; `XXXtypecaseTest` stops at the type check, 'The typecase clause, String, is unreachable.', where the baseline ran it; the base's code refuses it alike (`old-fortress.sh ... compile XXXtypecaseTest.fss`), so the move is not this change's (R-1081's refusal, landed before).
 
 ## Where the fix belongs, and the precedent
 
@@ -127,11 +127,11 @@ Nothing of the carriers: the specification leaves a native component's meaning t
 
 Of the specification, before and after, both edited:
 
-- `Specification/appendices/changes.tex:4052-4054`, before: "a program compiled against \library\ does not run yet, so no program with a varargs parameter runs on the compiled path." After (`:4053-4057`): "A program compiled against \library\ can run, as one that prints a line of text does, but the class of the array of a varargs call's arguments does not load, since its template class holds the method \VAR{copy} twice (row~1091 of the revival's gap ledger), so no program that calls a declaration with a varargs parameter runs on the compiled path yet."
-- `Specification/appendices/changes.tex:6413-6414`, before: "against \library\ it compiles one, but a program compiled against \library\ does not run yet (row~1062), and \secref{revival-varargs} names the forms that it does not yet compile." After (`:6417-6420`): "against \library\ it compiles one, and a program compiled against \library\ can run, as one that prints a line of text does, but not one that calls a declaration with a varargs parameter, since the class of the array of its arguments does not load (row~1091); \secref{revival-varargs} names the forms that it does not yet compile."
-- `grep -rn '~874\|~1062' Specification --include=*.tex` printed one line on the base, `Specification/appendices/changes.tex:6414`, the second above, which the change made false; it is corrected. No other sentence names rows 874, 1062, 995 or 1090.
+- `Specification/appendices/changes.tex:4052-4054`, before: "a program compiled against \library\ does not run yet, so no program with a varargs parameter runs on the compiled path." After (`:4053-4057`): "A program compiled against \library\ can run, as one that prints a line of text does, but the class of the array of a varargs call's arguments does not load, since its template class holds the method \VAR{copy} twice (R-1091 of the revival's gap ledger), so no program that calls a declaration with a varargs parameter runs on the compiled path yet."
+- `Specification/appendices/changes.tex:6413-6414`, before: "against \library\ it compiles one, but a program compiled against \library\ does not run yet (R-1062), and \secref{revival-varargs} names the forms that it does not yet compile." After (`:6417-6420`): "against \library\ it compiles one, and a program compiled against \library\ can run, as one that prints a line of text does, but not one that calls a declaration with a varargs parameter, since the class of the array of its arguments does not load (R-1091); \secref{revival-varargs} names the forms that it does not yet compile."
+- `grep -rn '~874\|~1062' Specification --include=*.tex` printed one line on the base, `Specification/appendices/changes.tex:6414`, the second above, which the change made false; it is corrected. No other sentence names R-874, R-1062, R-995 or R-1090.
 
-Of the record and the skill, for the gather and the skill writer: F-381, F-388, F-390 and F-353 (record.md, "For FACTS"); `.claude/skills/fortress-repo/SKILL.md`, "How a program runs": "a program compiled so does not run yet"; `references/build-and-caches.md`, "The caches": "No compile writes the one library's jars yet, so a program compiled with the variable dies at its first library class: 'NoClassDefFoundError: fortress/FortressLibrary$String' (ledger row 1062)"; `references/tests-writing.md`, "Where a test goes": "Give a plain test there a `compile` command only: a program compiled so does not run yet (ledger row 1062)"; `references/compiler.md`, "What the compiled path cannot compile yet": "With `FORTRESS_LIBRARY=one`, it compiles a varargs parameter, though such a program does not run yet"; the map's walkthrough says nothing of the second set.
+Of the record and the skill, for the gather and the skill writer: F-381, F-388, F-390 and F-353 (record.md, "For FACTS"); `.claude/skills/fortress-repo/SKILL.md`, "How a program runs": "a program compiled so does not run yet"; `references/build-and-caches.md`, "The caches": "No compile writes the one library's jars yet, so a program compiled with the variable dies at its first library class: 'NoClassDefFoundError: fortress/FortressLibrary$String' (ledger R-1062)"; `references/tests-writing.md`, "Where a test goes": "Give a plain test there a `compile` command only: a program compiled so does not run yet (ledger R-1062)"; `references/compiler.md`, "What the compiled path cannot compile yet": "With `FORTRESS_LIBRARY=one`, it compiles a varargs parameter, though such a program does not run yet"; the map's walkthrough says nothing of the second set.
 
 ## Points to report reached
 
@@ -154,22 +154,22 @@ None of these holds the push: each is reversible, and none acts against a decisi
 5. **An exception without a constructor over `String` is built by its constructor without parameters.** Way not taken: the raise strings alone, under which the one library's `IOFailure` and `FileNotFoundException`, singletons (`Library/FortressLibrary.fss:2064-2070`), raise `FortressImplementationError`. Evidence: `OneLibraryCatchHelperRaises.test`.
 6. **A helper's raise names the exception by its simple name; a whole class name still passes.** Way not taken: the prelude's strings mapped by prefix (probe Y's hack 4, which it named a shortcut). Evidence: fork C3's default.
 7. **The second set's carriers of `Boolean`, `Char`, `FlatString` make a new object for each value, as rung N's do.** Way not taken: two cached `Boolean` values, a speed matter for later phases.
-8. **`OneLibraryHalf`'s, `OneLibraryVarargsCount`'s and `OneLibraryConditionalReduction`'s run tests back to `XXX`, their check `run_out_contains=REACHED`.** Fork C6's default. Their walls: rows 1098, 1091, 1099.
+8. **`OneLibraryHalf`'s, `OneLibraryVarargsCount`'s and `OneLibraryConditionalReduction`'s run tests back to `XXX`, their check `run_out_contains=REACHED`.** Fork C6's default. Their walls: R-1098, R-1091, R-1099.
 9. **No edit of `CodeGen.java`:** the carried rows make the varargs indices and numerals agree (item 601), shown with the verifier off.
 
 No decision of the curator covers 1, 2, 4, 5 and 7 beyond the forks named; each follows the reading given.
 
 ## Defects, each with its home
 
-- Rows 874 and 1062: home 1, repaired; `OneLibraryComponents.test`, `OneLibraryRunHello.test`.
+- R-874 and R-1062: home 1, repaired; `OneLibraryComponents.test`, `OneLibraryRunHello.test`.
 - The one library's raises not reaching a `catch` (the prelude's class names, and the singletons): home 1, repaired; `OneLibraryCatchHelperRaises.test`.
-- `ImmutableArray1`'s `copy` written twice: home 2, `XXXOneLibraryRunVarargs.test`, row 1091 rewritten to hold it (the specification's "Method Declarations" settles that a class of such a trait loads).
+- `ImmutableArray1`'s `copy` written twice: home 2, `XXXOneLibraryRunVarargs.test`, R-1091 rewritten to hold it (the specification's "Method Declarations" settles that a class of such a trait loads).
 - `FullScalarRange`'s `narrowToRange` written twice: home 2, `XXXOneLibraryRunConditionalReduction.test`, 1099.
 - A call of an api function met by a wider declaration: home 3, `XXXOneLibraryRunHalf.test` (an expected failure that asserts only that the run fails after REACHED), 1098, CONTESTED: the text and a team note disagree on the export rule.
 - `FortressLibrary`'s dispatch of `denominator` by JVM history: home 3, row only, 1100: no gated test can show it while the track compiles the library first.
-- Row 994 met on main's code with the verifier off: its row, rewritten with the evidence; no test can pass while it shows behind row 1091.
-- Row 995, the three now one name each under the one library: rewritten, open for the other carried types.
-- Row 1090's compiled half: a note.
+- R-994 met on main's code with the verifier off: its row, rewritten with the evidence; no test can pass while it shows behind R-1091.
+- R-995, the three now one name each under the one library: rewritten, open for the other carried types.
+- R-1090's compiled half: a note.
 
 ## Commands worked out
 
@@ -179,5 +179,5 @@ No decision of the curator covers 1, 2, 4, 5 and 7 beyond the forks named; each 
 
 ## Questions for the curator
 
-- 1098: which export rule holds, the text's (`source-code.tex:356-361`: a set of declarations whose parameter types' union is the exported one's), under which the one library's component must declare `print`, `println` and `errorPrintln` at `Number` and `Boolean`, or the team note's (`:364-369`), which the checker follows (`ExportChecker.scala:281-285`) and under which the code generator must call or bridge to the covering declaration? Row 834 holds the like question for return types. Not taken: either.
+- 1098: which export rule holds, the text's (`source-code.tex:356-361`: a set of declarations whose parameter types' union is the exported one's), under which the one library's component must declare `print`, `println` and `errorPrintln` at `Number` and `Boolean`, or the team note's (`:364-369`), which the checker follows (`ExportChecker.scala:281-285`) and under which the code generator must call or bridge to the covering declaration? R-834 holds the like question for return types. Not taken: either.
 - Fork C3's text has `FValue` typed at `FValue` in both sets; the rung kept the first set's (decision 1, Compiled17a). Is the first set's to follow, with the code generator calling a number's dotted methods through the object's class rather than the payload class's bridge?

@@ -28,7 +28,7 @@ The probe worker returned this text when the harness refused it a report file. T
 ### 1.1 The shadow
 
 - **Where the skip is.** `isDeclaredName` (`OverloadingChecker.scala:742-746`) admits an `SOp` only if `NU.validOp` holds. Three loops read it: the top-level set (`:255`), the provided methods (`:402`) and the overridden returns (`:411`).
-- **The shadow.** The three loops call `isCheckedName` instead, which admits every `SOp`. `isDeclaredName` itself, which the export check reads (`ExportChecker.scala:275`, row 782), is unchanged. This is the earlier probes' shadow, now made by exact text edits.
+- **The shadow.** The three loops call `isCheckedName` instead, which admits every `SOp`. `isDeclaredName` itself, which the export check reads (`ExportChecker.scala:275`, R-782), is unchanged. This is the earlier probes' shadow, now made by exact text edits.
 - **The `catch` word.** It wraps the five calls that check one name (`:287`, `:320`, `:406`, `:408`, `:412`). A `CompilerBug` there prints `@@PROBE CRASH` with the unit and the name, and the check goes on with the next name.
 
 ### 1.2 The families
@@ -44,7 +44,7 @@ Site by site against SORT.md's list (`/home/user/fortress-probe-opsort/tmp/new20
 | Maybe's subscript | 1 | 1 | |
 | String's four | 40 | 40 | same pairs; `(self, b:Any)` now carries `cast[\Object\]` (`fss:4412`, batch 19 rung S, `4190069c4`) |
 | EmptyString's `\|\|` | 1 | 1 | hidden by the String-component crash as the stage runs |
-| FlatString's pair (row 726) | 2 | 0 | rung S dropped `opr \|\|(a:FlatString, self)` (F-259) |
+| FlatString's pair (R-726) | 2 | 0 | rung S dropped `opr \|\|(a:FlatString, self)` (F-259) |
 | `=` | 4 | 4 | |
 | `\|_\|` | 3 | 4 | +1, FlatString: its api now extends DelegatedIndexed (`FlatString.fsi:16`), the same pair as SubString's (`fsi:1366` beside `:2452`) |
 | Scalar `+` and `-` | 6 | 8 | +2: the component's bodiless `opr +(self, other:T)` (`fss:361`) is now in the top-level set (batch 17 rung C, `091ec54df`) |
@@ -76,7 +76,7 @@ end
 |---|---|---|
 | FlatString's api pair | 2, 0 | gone (`4190069c4`) |
 | EmptyString's meet `opr \|\|(self, _:EmptyString): String = self` after `String.fss:317`; also in String's api when str4 is applied | 1, 1 | as written |
-| String's four (row 585): three top-level operators per family, and String's api states Concatenable's and EmptyString's own `\|\|` | 40, 40 | changed: the bodies over `Any` are today's conversion, way JC; SORT's patch fails at `fss:4394` |
+| String's four (R-585): three top-level operators per family, and String's api states Concatenable's and EmptyString's own `\|\|` | 40, 40 | changed: the bodies over `Any` are today's conversion, way JC; SORT's patch fails at `fss:4394` |
 | `=`: Integral's `opr =(self,b:I)` in api and component; ZZ's api `opr =(self, b:ZZ)` | 4, 4 | as written |
 | `\|_\|`: Maybe's meet, SubString's api `\|self\|`, Float's `\|self\| : RR64` | 3, 4 | changed: also needs FlatString's api `opr \|self\| : ZZ32` |
 | Maybe's subscript meet | 1, 1 | as written |
@@ -94,7 +94,7 @@ end
 
 The probes ran under `bin/fortress typecheck` on the plain checker, with a word operator or a dotted method in place of the symbolic one, since the plain checker skips symbolic names. The probe sources are in worktree b's `tmp/probe/`.
 
-### 3.1 Subscripts over an unbounded index type (row 783)
+### 3.1 Subscripts over an unbounded index type (R-783)
 
 **The team's text** (`Specification/appendices/future.tex:186-207`):
 
@@ -136,7 +136,7 @@ The probes ran under `bin/fortress typecheck` on the plain checker, with a word 
 
 - **Why walk refuses without its rule.** Walk does check the bound at a generic call: it bounds the parameter by meeting its interval with the declared bound (`EvaluatorBase`, `BoundingIntervals`), and `FTypeTuple.meet` has no case for a trait.
 - **Who wrote the two tests.** Both are the revival's (`02d09a39f`, 2026-09-19).
-- **Team demos.** The 30 that use arrays, ranges or vectors, under walk with a 120 s cut, keep all 30 exit codes. Their outputs differ only in timings (the ZZ64 nanoTime lines, row 791), random draws (`DemoGenerator22D`, `conjGrad`, `posFeedback`) and `Generator2Demo`'s cut-off point.
+- **Team demos.** The 30 that use arrays, ranges or vectors, under walk with a 120 s cut, keep all 30 exit codes. Their outputs differ only in timings (the ZZ64 nanoTime lines, R-791), random draws (`DemoGenerator22D`, `conjGrad`, `posFeedback`) and `Generator2Demo`'s cut-off point.
 - **MicroGPT's lines:** unchanged.
 - **Costs.**
   - The library: 40 edits, plus the bound on every future index-typed generic.
@@ -165,12 +165,12 @@ The probes ran under `bin/fortress typecheck` on the plain checker, with a word 
 | VecPairs | `PLUS[\T extends {Numb,AddG[\T\]}\](x:Arry[\T\], y:T)` | refused | |
 | VecPairsC | the same at `Rr` | refused | valid only by the self-type conformance (`traits.tex:286-302`, P-146); the overload check reads the plain trait type (P-146) |
 | VecPairsLeft | `(y:T, x:Arry[\T\])` | refused | |
-| VecPairsLeftC | the same at `Rr` | accepted | the generic form needs the exclusion check to read `T extends Numb`: row 786, "its emptyED reads no bounds" |
+| VecPairsLeftC | the same at `Rr` | accepted | the generic form needs the exclusion check to read `T extends Numb`: R-786, "its emptyED reads no bounds" |
 | VecPairsA2 | `Vv` no AddG, `HasRk excludes {Numb, AnyAddG}` | accepted | |
 
 | Way | Clears | Checker | Library | Walk and microGPT |
 |---|---|---|---|---|
-| A1: the checker reads it right | 8 by the probes (4 right by (i), 4 left by (ii)) | (i) read `C[\X\]` as `C[\X\] & X` in overload checks, widening P-146 against the POPL 2019 assumption it cites; (ii) row 786's bound reading. A one-line try at (ii) (`emptybounds`) cleared neither VecPairsLeft nor row 786's tint pair | none | unchanged |
+| A1: the checker reads it right | 8 by the probes (4 right by (i), 4 left by (ii)) | (i) read `C[\X\]` as `C[\X\] & X` in overload checks, widening P-146 against the POPL 2019 assumption it cites; (ii) R-786's bound reading. A one-line try at (ii) (`emptybounds`) cleared neither VecPairsLeft nor R-786's tint pair | none | unchanged |
 | A2 (`vecA2`): Vector, Matrix leave AdditiveGroup; HasRank excludes AnyAdditiveGroup, as Array3 does (`fsi:1816-1822`) | 8, 0 new (`#total 183`) | none | 6 lines in 2 files; gives up `SUM` and `zero` over vectors and matrices, and departs from the team's library | testSystem 668/0, SpecData 130/0, microGPT 7 of 7 twice; 30 demos keep their exit codes (BiCGSTAB, cut at 120 s under load, re-run with a 500 s cut: same `BiCGSTAB.fss:177` failure as main) |
 | A3 (`vecA3`): drop the 4 scalar `+`/`-`; MIN and MAX stay | 8, 0 new (`#total 183`) | none | 8 lines go | 4 failures, all revival tests: `ArrayScalarExtension`, `ArrayOperatorsBesideLibrary` (`02d09a39f`), `InferCoercionRungK` (`041682188`), `ArrayElementAlgebra` (`7207e2719`), "Failed to find any matching overload" on vector or matrix with a number; SpecData 130/0; microGPT stops in both at `sm`'s `z - (BIG MAX z)` (`MicroGptFlat.fss:28`, `MicroGptApl.fss:42`), so its lines change; demos keep their exit codes |
 | A4: scalar ops as functional methods of the array traits | — | — | not written: Array's `E` is unbounded, so `e + y` cannot check; a `where` on the trait's parameter is not a form P-151 builds | — |
@@ -195,7 +195,7 @@ The meet `(Float, RR64)` has no declaration, because Float's `^(self, b:Float)` 
 ## 5. Decisions, defects, hand-overs, questions
 
 **Decisions** (no POSITIONS entry covers them):
-1. **The shadow** admits symbolic names in the three loops only; the export check is left alone, so row 782 stays latent.
+1. **The shadow** admits symbolic names in the three loops only; the export check is left alone, so R-782 stays latent.
 2. **Two ways of running the stage.** It was measured as the gate runs it and with crashes caught per name.
 3. **S1 drops BoundedRange's `atMost` narrowing** instead of bounding BoundedRange.
 4. **The team's "magic" is read as subtyping in both paths,** not a coercion to an index object, which would change every index value and every `for (i,j) <- a.indices`. Walk also needed meet and exclusion; the checker needed subtyping only.
@@ -238,7 +238,7 @@ The meet `(Float, RR64)` has no declaration, because Float's `^(self, b:Float)` 
 
 **Questions for the curator (decisions not taken):**
 1. **Subscripts.** S1, the team's Index bound plus a "tuple of indices is an index" rule in the specification, the checker (subtyping and exclusion) and walk; or S2, S4 or W3. Default: S1. It clears 124, brings nothing, and moves no walk value, team demo or microGPT check.
-2. **Vectors.** A2, A1 or A3. Default: A2. It is 6 library lines and moves nothing in walk, the 30 demos or microGPT. It gives up `SUM` and `zero` over vectors and matrices, which nothing measured uses, and it departs from the team's Vector extending AdditiveGroup. A1 keeps the team's library but widens P-146 against the paper's assumption it cites and depends on row 786's contested limit. A3 moves 4 revival tests and microGPT's `sm`.
+2. **Vectors.** A2, A1 or A3. Default: A2. It is 6 library lines and moves nothing in walk, the 30 demos or microGPT. It gives up `SUM` and `zero` over vectors and matrices, which nothing measured uses, and it departs from the team's Vector extending AdditiveGroup. A1 keeps the team's library but widens P-146 against the paper's assumption it cites and depends on R-786's contested limit. A3 moves 4 revival tests and microGPT's `sm`.
 3. **`|_|`.** String's api header extending `DelegatedIndexed[\Char,ZZ32\]`, or one api line per object. Default: the header. It is one line, and it also removes "different extends clauses" from String's export entry.
 4. **The AnyList crash** (proposed row). Default: repair it in P-155's batch, before the check is turned on.
 5. **Float's meet `^(self, b:RR64)`.** Default: take it with the known fixes; it is SORT.md's own line.

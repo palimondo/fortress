@@ -27,11 +27,11 @@
 
 1. **P-146, the self type in a self-typed trait.**
    - Source: the 28 October report, sections 4 (finding 3) and 7; held 10-29 06:49 (the trap scenario and the date test in doubt; "to be discussed in more detail").
-   - State: open. The self-type probe ran on 11-02 (`96b92dba9`, row 879 at `c08ea88d8`). The review of the walk-leaning decisions puts P-146 first of five, since it touches the library and the checker rule that the switch-over runs on (`reviews/walk-leaning-decisions.md`, line 21; `05def1603`). Item 286, its reason, is settled (`40f08d22e`).
-   - Close: answer with the boot note's default: the library stays as it is, row 407's repair lands as a small rung, and the two checker ways are probed. Put it after climb batch 25 lands.
+   - State: open. The self-type probe ran on 11-02 (`96b92dba9`, R-879 at `c08ea88d8`). The review of the walk-leaning decisions puts P-146 first of five, since it touches the library and the checker rule that the switch-over runs on (`reviews/walk-leaning-decisions.md`, line 21; `05def1603`). Item 286, its reason, is settled (`40f08d22e`).
+   - Close: answer with the boot note's default: the library stays as it is, R-407's repair lands as a small rung, and the two checker ways are probed. Put it after climb batch 25 lands.
 
 2. **The integer conversions (`narrow`, `widen` and their kin).**
-   - Source: held 10-31 09:5x and 09:2x (both forms provided and named alike across the integer types; the two on `ZZ` deleted); held 10-31 08:2x (`widen`, row 502, needs the full ask).
+   - Source: held 10-31 09:5x and 09:2x (both forms provided and named alike across the integer types; the two on `ZZ` deleted); held 10-31 08:2x (`widen`, R-502, needs the full ask).
    - State: open. The evidence is on file (`reviews/integer-conversions-evidence.md`, `reviews/widen-evidence.md`, both of 10-31). The ask went to you at 10:3x on 10-31, with option 3 recommended. Items 331 and 332 come with it and are needed before the batch that moves the rest of the 109 bindings (review queue, lines 162 and 169).
    - Close: answer option 3, before climb batch 26 is planned.
 
@@ -77,7 +77,7 @@
 
 11. **The `AnyList` of P-151, built otherwise than your option 3 (the Haiku report's ask 7; item 188).**
     - Source: the Haiku report, section 5.
-    - State: open. Row 799 is `CONTESTED`. The item notes that the skill brings such a build to you as a hold.
+    - State: open. R-799 is `CONTESTED`. The item notes that the skill brings such a build to you as a hold.
     - Close: answer with the default: as built, with P-151's sentence changed to say that `addLeft` and `addRight` stay in `AnyList`.
 
 12. **A push notification names the batch it is about and what it waits on (the Haiku report's ask 10).**
@@ -208,7 +208,7 @@
       - `tools/record-clarity/writer-stream.sh`, lines 21 to 25: no `record.py`, `ledger.py` or checks;
       - `PLAN.md`, line 98, lacks items 323 to 325 (review queue, line 39);
       - the queue's block of 2026-10-10 counts (review queue, line 45);
-      - row 560, now `FIXED`, cited in `CLIMB-BATCH-23.md`, line 101;
+      - R-560, now `FIXED`, cited in `CLIMB-BATCH-23.md`, line 101;
       - `CLIMB-BATCH-24.md`, line 111; `map/design-intent-sources.md`, line 126; `research/README.md`, lines 8 to 11 (none of the three checked);
       - F-299 at about 1.9K characters, against the 600 guide;
       - `stagesStep` (`climb-batch-workflow.js`, line 758) and the manual's "head of about 4K characters" (`climb-batch-workflow.md`, line 73);
@@ -251,13 +251,13 @@
 
 3. **Where an object's value parameters fall under a conditional extension (the Haiku report's ask 8; item 177).**
    - Source: the Haiku report, section 5.
-   - State: default taken, "as repaired". It waits for the rung that repairs row 773, still `NEGATIVE-VERIFIED`.
-   - Close: keep open until the batch that repairs row 773.
+   - State: default taken, "as repaired". It waits for the rung that repairs R-773, still `NEGATIVE-VERIFIED`.
+   - Close: keep open until the batch that repairs R-773.
 
 4. **The ledger rows on your list of smaller items.**
    - Source: held list, "Smaller items he still owns".
-   - State: rows 321 and 348 and the class-name half of row 320 are open. Row 346 is `FIXED`. The gate's thread count is still in PLAN's "Work that can start now" (climb batch 11's finding 8).
-   - Close: strike row 346; keep the rest open for the batches that reach them.
+   - State: R-321 and R-348 and the class-name half of R-320 are open. R-346 is `FIXED`. The gate's thread count is still in PLAN's "Work that can start now" (climb batch 11's finding 8).
+   - Close: strike R-346; keep the rest open for the batches that reach them.
 
 ## 4. Needs nothing: done or stale (21)
 

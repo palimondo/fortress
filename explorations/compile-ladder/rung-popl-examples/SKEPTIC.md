@@ -11,7 +11,7 @@ Verdict: **approved**. The change is right. The corrections below are settled, a
 
 - **The count and the distance.** Neither ran. `git diff --name-only 5bf8a7c84f313b1ee292de26081238a02b9a8d50...HEAD` lists no path outside the exempt folders: the filter over `explorations/`, `Specification/`, `ProjectFortress/tests/`, `ProjectFortress/*_tests/` and `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/` printed nothing. The report's tables are therefore those of the worker's head, and the gate's tables on the merged tree are the record.
 - **Test first.** I read the worker's transcript (`agent-a8e04fcce62becce1.jsonl`) by time and call id.
-  - Row 676's four tests failed through the harness on the base's code at 02:22:34 to 02:22:45 (call `VeqrZC`, `tree 5bf8a7c84`): "EvalType: class com.sun.fortress.nodes.IntBinaryOp is not yet implemented.", `Tests run: 4,  Failures: 4`.
+  - R-676's four tests failed through the harness on the base's code at 02:22:34 to 02:22:45 (call `VeqrZC`, `tree 5bf8a7c84`): "EvalType: class com.sun.fortress.nodes.IntBinaryOp is not yet implemented.", `Tests run: 4,  Failures: 4`.
   - The edit's first `Edit` call at 02:24:13 (`xBwVc8`) was refused ("File has not been read yet"), so the build at 02:24:16 compiled nothing ("Caches ... kept"). The edit was saved at 02:24:38 (`v95jaW`) and built at 02:24:41 (`cRrtuR`, "started again, empty").
   - The tests passed after that, the last code change, at 02:26:03 (`vfVjSg`): `OK (4 tests)`.
   - The six walk examples failed as written at 02:16:25 (`Ykdm3w`, `Tests run: 6,  Failures: 6`) and were gated as `XXX` at 02:17:18 (`qo9Pjv`, `OK (11 tests)`).
@@ -59,12 +59,12 @@ The rung changes no code on the compiled path, and the two compiled columns agre
 - `SkPowZeroHuge`: 0^2147483647, (-1)^2147483647, 3^19 and (-3)^19 agree, as `0`, `-1`, `1162261467` and `-1162261467`.
 - `SkPowIntOut`: `ipw[\2, 31\]()` initialises a top-level variable.
   - New walk: "Static argument 2147483648 is out of range for an int parameter, whose values are those of ZZ32".
-  - Compiled: "java.lang.Error: Not in range for ZZ32: 2147483648". The class loader makes `IBox[\2147483648\]`, and reading `k` as a `ZZ32` fails. This is row 675's family.
+  - Compiled: "java.lang.Error: Not in range for ZZ32: 2147483648". The class loader makes `IBox[\2147483648\]`, and reading `k` as a `ZZ32` fails. This is R-675's family.
 - `SkPowIntOutLit`: `IBox[\2^31\]` is refused on both paths. Walk says "Static argument 2147483648 is out of range for an int parameter"; the checker says "The static argument 2147483648 is out of range for an int parameter".
 - `SkPowNatNeg`: `Box[\(0 - 2)^3\]` is refused on both paths. Walk says "Negative nats are unNATural: -8", the message a difference gets. The checker says "The static argument -8 is out of range for a nat parameter".
 - `SkPowOneNeg`: `ipwi[\1, 0 - 1\]()`.
   - New walk: "Static argument b^e has the negative exponent -1, and a power in a size takes an exponent of 0 or above".
-  - Compiled: `REACHED`, then "java.lang.NumberFormatException: Illegal embedded sign character". This is the class load that the note on row 675 records.
+  - Compiled: `REACHED`, then "java.lang.NumberFormatException: Illegal embedded sign character". This is the class load that the note on R-675 records.
 
 **The No Duplicates Rule.**
 - `SkDupCover`: `f[\T extends S\](x: T)` beside `f(x: S)`, with `f(x: S1)` and `f(x: S2)` covering `S comprises { S1, S2 }`.
@@ -72,7 +72,7 @@ The rung changes no code on the compiled path, and the two compiled columns agre
   - The text as restated refuses it.
   - The checker refuses it: "There are multiple declarations of f with the same parameter type: S".
   - Walk, old and new, prints `2`, `3`, `PASS`.
-- `SkDupBound`: `g[\T extends Sh\](x: T)` beside `g(x: Sh)`. The checker says "There are multiple declarations of g". Walk runs the generic declaration and prints `0` (row 549).
+- `SkDupBound`: `g[\T extends Sh\](x: T)` beside `g(x: Sh)`. The checker says "There are multiple declarations of g". Walk runs the generic declaration and prints `0` (R-549).
 - `SkDupTwo`: `h[\T, U\](x: Box[\T\], y: U)` beside `h[\V, W\](...)`. The checker says "There are multiple declarations of h". Walk runs one of them.
 - `SkDupSelfGen`: `f[\T extends S\](self, y: T)` beside `f[\U extends S\](x: U, self)` in one trait.
   - Walk refuses it at load.
@@ -91,18 +91,18 @@ The rung changes no code on the compiled path, and the two compiled columns agre
 All are corrections, in `a5c12ab57` and `1f9942c85`. There is no defect of the change itself.
 
 1. **The Effect of "Overloading with static parameters" claimed more than holds** (`Specification/appendices/changes.tex:2404-2408` at `98e8ff979`).
-   - It said that the checker refuses every pair whose parameter types are each a subtype of the other, and that walk loads such a pair (row 373).
+   - It said that the checker refuses every pair whose parameter types are each a subtype of the other, and that walk loads such a pair (R-373).
    - The checker counts a duplicate only at one self position (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:441`, `sp == sp2`, the team's line). So `SkDupSelfGen` passes it, and the code generator throws its CompilerBug (`ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java:411`).
-   - Walk's loading of a generic declaration beside a plain one at its bound is row 549, not row 373.
-   - The sentence now names both, with row 707 for the first (`changes.tex:2405-2414`).
+   - Walk's loading of a generic declaration beside a plain one at its bound is R-549, not R-373.
+   - The sentence now names both, with R-707 for the first (`changes.tex:2405-2414`).
    - Settled by `.claude/skills/fortress-repo/references/specification.md:22`: "The effect names each departure: each way in which walk or the compiled path does not do what the new text says, with its ledger row". The rule as restated refuses the pair (`overloading.tex:548-549`).
-2. **Row 707, the defect `SkDupSelfGen` measures, recorded.** It is home 2, the specification settling that the pair is no valid overloading.
+2. **R-707, the defect `SkDupSelfGen` measures, recorded.** It is home 2, the specification settling that the pair is no valid overloading.
    - Its test is `ProjectFortress/compiler_tests/XXXNoDuplicatesRuleSelfPositions.fss` and `.test`. The key is `compile_err_contains=Likely bug in static analysis, apparently malformed overload set not rejected`, the code generator's message, as a code-generator wall is keyed (`tests-writing.md`, "Writing an `XXX` test"). So the checker's own refusal turns it red.
    - On the base's code it is an expected failure. Command: `old-fortress.sh /home/user/fortress-base14 <tree>/tmp/old-caches junit <tree>/ProjectFortress/compiler_tests/XXXNoDuplicatesRuleSelfPositions.test`. Output: "Likely bug in static analysis, apparently malformed overload set not rejected for" / " Saw expected failure" / "OK (1 test)".
    - I made it red for one run by putting `self` first in both methods, then restored it (`git diff --no-index` empty). Output: "There are multiple declarations of f with the same parameter type: (S, U)" / " Saw failure, but did not satisfy compile_err_contains" / "Tests run: 1,  Failures: 1".
    - On the head it passed with the rung's twelve compiled `.test` files in one JVM. Command: `FORTRESS_HOME=<tree> FORTRESS_CACHES=<private copy> bin/fortress junit` over the thirteen files, links first. Output: "OK (15 tests)".
    - The row is in `record.md`, linted: "1 rows, 0 fail the template".
-3. **A sibling site of row 696** (`Specification/appendices/future.tex:259-260`, written in `576b4c287` with the rule).
+3. **A sibling site of R-696** (`Specification/appendices/future.tex:259-260`, written in `576b4c287` with the rule).
    - Its box said that Jan's two declarations are not a valid overloading because "each is more specific than the other", which the strict definition rules out (`overloading.tex:539-542`).
    - It now gives the rule as restated: each is applicable to every call to which the other is.
    - The entry names the box in its Change and quotes its earlier reason under its original text.
@@ -115,12 +115,12 @@ All are corrections, in `a5c12ab57` and `1f9942c85`. There is no defect of the c
    - `inference.tex:283-284` is `:285-286`, where the list ends and the callout starts.
    - Section 7 now lists FACTS F-146 and F-176, which say that walk stops on a power (`explorations/coordinator/FACTS.md:138`, `:166`).
 5. **`record.md`.**
-   - The second FACTS entry: the self-position exception, and walk's two shapes (rows 373 and 549).
+   - The second FACTS entry: the self-position exception, and walk's two shapes (R-373 and R-549).
    - The two FACTS entries made false, with their new clauses.
-   - A note on row 549: the restated rule refuses its pair too, linted at 1,122 characters.
-   - Row 696's close note now names row 707 and row 549.
+   - A note on R-549: the restated rule refuses its pair too, linted at 1,122 characters.
+   - R-696's close note now names R-707 and R-549.
    - `concrete-syntax.tex:546`.
-   - row 707.
+   - R-707.
 
 ## 4. Where I differ from the worker's account, without editing it
 
@@ -134,22 +134,22 @@ All are corrections, in `a5c12ab57` and `1f9942c85`. There is no defect of the c
 ## 5. Homes, siblings, failure mode
 
 - **Homes.** The report's defects are recorded as its section 11 says, each verified against the files and the runs. My programs measured these:
-  - row 707: home 2, as above.
-  - Walk's load of `SkDupBound` and `SkDupCover`: row 549, with its own expected failure `XXXGenericBesidePlainSameDomain`, and the note above.
-  - The compiled class loader's `ZZ32` failure on `IBox[\2^31\]` from static parameters, and its `NumberFormatException` on `1^(0 - 1)`: row 675's family, which its claim and the worker's note cover. No new row.
+  - R-707: home 2, as above.
+  - Walk's load of `SkDupBound` and `SkDupCover`: R-549, with its own expected failure `XXXGenericBesidePlainSameDomain`, and the note above.
+  - The compiled class loader's `ZZ32` failure on `IBox[\2^31\]` from static parameters, and its `NumberFormatException` on `1^(0 - 1)`: R-675's family, which its claim and the worker's note cover. No new row.
 - **Siblings.**
   - Walk computes a static expression in `EvalType.forIntArg`'s visitor alone. The other `IntBinaryOp` sites are the parser, the unparser and the checker (`grep -rn IntBinaryOp ProjectFortress/src`).
   - The compiled path already computes the power (`ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java:1212-1222`).
-  - Row 696's confusion had one other site, `future.tex`, now corrected.
+  - R-696's confusion had one other site, `future.tex`, now corrected.
 - **The failure mode.** The rung turns walk's InterpreterBug, a loud stop, into values and refusals. The values are `Naming.sizeOp`'s wherever they fit a long. That includes `0^0 = 1`, which the text does not give and the compiled path also computes. The refusals are ProgramErrors at load, not quiet values. No loud failure became a quiet one.
 
 ## 6. The points to report
 
 - **Rows and notes.**
-  - The worker's: R4 filed as row 706; notes on rows 373, 537, 675, 693, 698 and 699; rows 676 and 696 closed; no room on rows 444 and 697.
-  - The skeptic's: row 707 and a note on row 549.
+  - The worker's: R4 filed as R-706; notes on R-373, R-537, R-675, R-693, R-698 and R-699; R-676 and R-696 closed; no room on R-444 and R-697.
+  - The skeptic's: R-707 and a note on R-549.
 - **A power in a size whose value or refusal differs between the paths.**
-  - The worker's: `2^32` made at class load (row 675), and a `NumberFormatException` at `e = -1` and `e = 5000`.
+  - The worker's: `2^32` made at class load (R-675), and a `NumberFormatException` at `e = -1` and `e = 5000`.
   - Added here: `IBox[\2^31\]` from static parameters, which the compiled path makes and then fails on, "Not in range for ZZ32: 2147483648", where walk refuses at binding; `1^(0 - 1)`, which walk refuses and the class loader stops on; and `Box[\(0 - 2)^3\]`, refused on both paths with different messages.
 - **The specification.**
   - The worker corrected the two sentences on walk's power (`Specification/basic/expressions/constant.tex:15-17`, and `changes.tex:3322-3324` now).

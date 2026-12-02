@@ -10,7 +10,7 @@
 | the distance and its components (the stage that counts the compiled checker's errors over the one library's twelve components; the fourteen with `List`'s two imports) | P-37 | The coordinator skill already defines it (`references/batch.md:30`); for workers, the short orientation. F-53 owns the count. The cold reader could not name the twelve. |
 | type group (the part of the team that built the type checker and the compiler) | P-26, P-43 | P-26 no longer glosses it; `fortress-repo` `references/exploring.md:16` defines it for workers. |
 | export check (the compiled checker's check that a component declares every member of the api that it exports) | P-158 | The checker area part. |
-| the export check's count (added by the judge: `equalListMembers` in `ExportChecker.scala`, which counted every member of the api against the component's; `031c38bbc` made it skip api members written `abstract`, and row 816's repair restores it) | P-158 (state line) | The checker area part, beside the export check. Row 816 holds it. The second cold reader could not tell what "count" names. |
+| the export check's count (added by the judge: `equalListMembers` in `ExportChecker.scala`, which counted every member of the api against the component's; `031c38bbc` made it skip api members written `abstract`, and R-816's repair restores it) | P-158 (state line) | The checker area part, beside the export check. R-816 holds it. The second cold reader could not tell what "count" names. |
 | shape (added by the judge: one design that the compiler's prelude and the one library declare differently, such as the number types' hierarchy, `fail`'s result type or `String`'s concatenation; the foundations judgement, section 3) | P-37 | The coordinator skill, beside P-37's rule; workers meet it only through a brief. The second cold reader read it as "the same construct or design point", which is right. |
 | route A, route C (the flat number tower under the exclusion rule; a nested tower under the forest rule of the 2012 patent applications) | P-43 | P-95 defines route C; nothing more is needed. |
 | climb batch | P-42 (state line) | The coordinator skill already defines it. |
@@ -18,6 +18,6 @@
 
 Skill text that the new entries contradict, for the coordinator:
 
-- `fortress-repo` `references/compiler.md`: row 412's `Object` bound lasts "until the switch-over"; under P-42 one line in `Shell.java` ends it. The specification's callout (`Specification/basic/trait-parameters.tex:62-65`) says the same and should change with that line.
+- `fortress-repo` `references/compiler.md`: R-412's `Object` bound lasts "until the switch-over"; under P-42 one line in `Shell.java` ends it. The specification's callout (`Specification/basic/trait-parameters.tex:62-65`) says the same and should change with that line.
 - `fortress-repo` `SKILL.md`, "Static parameters": `Any` "holds tuples, functions and `()`"; under open answer 3, "functions" goes.
 - `fortress-repo` `references/exploring.md:16-22`: the list of the type group's later word, as in the stamping row above.

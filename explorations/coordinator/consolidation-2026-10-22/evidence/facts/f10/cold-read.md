@@ -8,7 +8,7 @@ Read with `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and these referen
 
 **Conditions:** It applies to the compiled path's wrappers (the generator writes them for that path, and caches them in `nativewrapper_cache/`, per `build-and-caches.md`). It applies to every method the generator wraps, whatever its visibility. Skipped methods are exempt: their types do not matter, but they also get no wrapper.
 
-**Consequence:** Every method of a class in `com.sun.fortress.nativeHelpers` (the Java package that the compiled path's library imports) needs a signature that maps to Fortress, private helpers too. The only exceptions are the skipped kinds. A private helper that takes, say, `Class<?>` breaks the import, and with it the rebuild. Gap-ledger row 368 holds the defect. This adds the skip list to what `compiler.md`, "Natives", says.
+**Consequence:** Every method of a class in `com.sun.fortress.nativeHelpers` (the Java package that the compiled path's library imports) needs a signature that maps to Fortress, private helpers too. The only exceptions are the skipped kinds. A private helper that takes, say, `Class<?>` breaks the import, and with it the rebuild. Gap-ledger R-368 holds the defect. This adds the skip list to what `compiler.md`, "Natives", says.
 
 **Evidence:** Observed: a private helper with a `Class<?>` parameter broke the rebuild (`compile-ladder/rung-default-rendering/REPORT.md`, "The repair round"). The skips were read in the code: `FortressMethodAdapter.visitMethod` and `SignatureParser.unsayable`.
 
@@ -21,7 +21,7 @@ Read with `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and these referen
 
 **Established:** A Fortress program can run at three heap sizes: 256 MB (`bin/fortress` with `JAVA_FLAGS` unset), 768 MB (each walk test in the harness's JUnit JVM, set by `junitMem` in `build.xml`), and 4 GB with 64 MB stacks (`env.sh`'s `JAVA_FLAGS`, the same as the skill's setup lines). `testFast` gives the 4 GB flags to the `bin/fortress` that runs a compiled test's run step. So a gated test can pass at two of these sizes and still run out of memory at the third.
 
-**Conditions:** It applies whenever a run is near a memory limit. 256 MB applies only when `JAVA_FLAGS` is unset. Gap-ledger row 67 says realistic programs use up that heap.
+**Conditions:** It applies whenever a run is near a memory limit. 256 MB applies only when `JAVA_FLAGS` is unset. Gap-ledger R-67 says realistic programs use up that heap.
 
 **Consequence:** Measure any claim that a run fails near a memory limit at 256 MB (`interpreter.md` gives the `JAVA_FLAGS` to use). Passing in the harness or under the worker's 4 GB setup proves nothing about 256 MB.
 
@@ -37,13 +37,13 @@ Read with `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and these referen
 
 **Conditions:** Walk only. The fixed order holds only with all three flags together, and only until the library changes.
 
-**Consequence:** Do not pin this order, and do not rely on it. The harness only checks that the `XXX` test fails, so the tests are not affected. If an output comparison shows the order changed, the comparison's write-up cites gap-ledger row 430 (which records this order) and treats the change as known. The change does not hold up a batch (the `coordinator` skill's `references/batch.md`, "Reserved points and repairs").
+**Consequence:** Do not pin this order, and do not rely on it. The harness only checks that the `XXX` test fails, so the tests are not affected. If an output comparison shows the order changed, the comparison's write-up cites gap-ledger R-430 (which records this order) and treats the change as known. The change does not hold up a batch (the `coordinator` skill's `references/batch.md`, "Reserved points and repairs").
 
 **Evidence:** Observed: `compile-ladder/rung-wrap-operators/JUDGE.md`, sections 3 to 5.
 
 **Could not resolve:**
 - "does not hold a batch": I read it as "does not block the batch or turn it red". The pointer goes to the coordinator skill, which a worker's context does not include, so I could not check it. Unclear wording, and the reference sits outside my context.
-- "it cites gap-ledger row 430": "it" may mean the comparison's report or the worker. Either reading gives the same action. Minor.
+- "it cites gap-ledger R-430": "it" may mean the comparison's report or the worker. Either reading gives the same action. Minor.
 - "the JVM's default flags": I take this as "without the three flags", not "with `JAVA_FLAGS` unset" (the 256 MB default of F-107). Both readings are possible. Unclear wording, minor.
 - `interpreter.md` says that "on one core" the order is fixed. The entry says only that the three flags together fix it, and that their effects were not separated. The two agree, but the skill's "one core" claims more than the entry supports.
 

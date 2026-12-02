@@ -1,6 +1,6 @@
 # Rung T, rung-walk-tryatomic-rethrow: walk's tryatomic passes an exit and an exception through unwrapped
 
-- problem: rows 1110 and 1111, `tests/XXXExitOutOfTryAtomicWalk.fss` and `tests/XXXThrowOutOfTryAtomicWalk.fss` failing on the base with the wrapped exception (`explorations/compile-ladder/plan-36/probes/fixes-36.md:15-16`)
+- problem: R-1110 and R-1111, `tests/XXXExitOutOfTryAtomicWalk.fss` and `tests/XXXThrowOutOfTryAtomicWalk.fss` failing on the base with the wrapped exception (`explorations/compile-ladder/plan-36/probes/fixes-36.md:15-16`)
 - spec: `Specification/basic/expressions/atomic.tex:45-48` (`tryatomic` acts exactly like `atomic`) and `atomic.tex:59-66` (an abrupt completion of the body is the block's)
 - precedent: `forAtomicExpr`'s `catch (RuntimeException re) { throw re; }`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:196-198`
 - deviation: none
@@ -10,7 +10,7 @@ One launch worked this rung: the worktree did not exist when it started.
 
 ## What changed and why
 
-`Evaluator.forTryAtomicExpr` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:205-236`) runs the body through `FortressTaskRunner.doItOnce` when no transaction encloses it. On the base it caught an `AbortedException` and raised `TryAtomicFailure`, and wrapped every other exception in `new RuntimeException(e)`. An `exit` is a `LabelException` and a Fortress exception a `FortressError`, both `RuntimeException`s through `FortressException` (`ProjectFortress/src/com/sun/fortress/exceptions/FortressException.java:25`, `LabelException.java:17`, `FortressError.java:18`). Wrapped, the label's handler and the `catch` clause saw neither. `doItOnce` already commits on an exit and rethrows a `FortressError` (`interpreter/evaluator/tasks/FortressTaskRunner.java:133-144`, F-401), so the wrap alone stood in the way, as rows 1110 and 1111 read.
+`Evaluator.forTryAtomicExpr` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:205-236`) runs the body through `FortressTaskRunner.doItOnce` when no transaction encloses it. On the base it caught an `AbortedException` and raised `TryAtomicFailure`, and wrapped every other exception in `new RuntimeException(e)`. An `exit` is a `LabelException` and a Fortress exception a `FortressError`, both `RuntimeException`s through `FortressException` (`ProjectFortress/src/com/sun/fortress/exceptions/FortressException.java:25`, `LabelException.java:17`, `FortressError.java:18`). Wrapped, the label's handler and the `catch` clause saw neither. `doItOnce` already commits on an exit and rethrows a `FortressError` (`interpreter/evaluator/tasks/FortressTaskRunner.java:133-144`, F-401), so the wrap alone stood in the way, as R-1110 and R-1111 read.
 
 The edit adds one arm after the `AbortedException` arm and before `catch (Exception e)`:
 
@@ -18,7 +18,7 @@ The edit adds one arm after the `AbortedException` arm and before `catch (Except
         throw re;
     }
 
-(`Evaluator.java:229-231`). `AbortedException` is a `RuntimeException` too (`exceptions/transactions/AbortedException.java:18`), and its arm stays first, so `TryAtomicFailure` is raised as before. A checked exception still gets the wrap, as in `forAtomicExpr`. The branch inside a transaction (`Evaluator.java:211-214`, row 952) is unchanged.
+(`Evaluator.java:229-231`). `AbortedException` is a `RuntimeException` too (`exceptions/transactions/AbortedException.java:18`), and its arm stays first, so `TryAtomicFailure` is raised as before. A checked exception still gets the wrap, as in `forAtomicExpr`. The branch inside a transaction (`Evaluator.java:211-214`, R-952) is unchanged.
 
 ## The tests: failing on the base, passing after
 
@@ -58,11 +58,11 @@ After `ant compileAll` of the edit ('BUILD SUCCESSFUL', 'Total time: 1 minute 3 
     BUILD SUCCESSFUL
     Total time: 8 minutes 39 seconds
 
-908 tests, none failed. The build had emptied the caches, so the library order ran first (five compiles, each 'rc=0', five jars), then the gate's atomic runs as `gate.md`, "The atomic runs", gives them, from `ProjectFortress/`: 72 lines '# atomic <program> run<i> threads=4 PASS', 24 programs times 3, and no other line (last: '# atomic nestedTransactions2 run3 threads=4 PASS'). The change is not on the compiled path, which cannot compile `tryatomic` (row 353), so these only show nothing shared moved.
+908 tests, none failed. The build had emptied the caches, so the library order ran first (five compiles, each 'rc=0', five jars), then the gate's atomic runs as `gate.md`, "The atomic runs", gives them, from `ProjectFortress/`: 72 lines '# atomic <program> run<i> threads=4 PASS', 24 programs times 3, and no other line (last: '# atomic nestedTransactions2 run3 threads=4 PASS'). The change is not on the compiled path, which cannot compile `tryatomic` (R-353), so these only show nothing shared moved.
 
 ## Where the fix belongs and the precedent search
 
-The node is walk's own: `TryAtomicExpr` is evaluated in `Evaluator.forTryAtomicExpr` (`interpreter.md`, "Where a fix of walk belongs"; the compiled path refuses it, row 353). The precedent is in the same file: `forAtomicExpr` has the same `doIt` call and the `catch (RuntimeException re) { throw re; }` arm (`Evaluator.java:196-198`). Of the two transaction sites in the file (`grep -n "doIt(\|doItOnce(" Evaluator.java`: `:189` and `:216`), the atomic one already rethrows and the tryatomic one was the only site that wrapped; no other caller of `doItOnce` or `doIt` is under `interpreter/`.
+The node is walk's own: `TryAtomicExpr` is evaluated in `Evaluator.forTryAtomicExpr` (`interpreter.md`, "Where a fix of walk belongs"; the compiled path refuses it, R-353). The precedent is in the same file: `forAtomicExpr` has the same `doIt` call and the `catch (RuntimeException re) { throw re; }` arm (`Evaluator.java:196-198`). Of the two transaction sites in the file (`grep -n "doIt(\|doItOnce(" Evaluator.java`: `:189` and `:216`), the atomic one already rethrows and the tryatomic one was the only site that wrapped; no other caller of `doItOnce` or `doIt` is under `interpreter/`.
 
 Ways the code offers:
 1. Rethrow every `RuntimeException` as it is, after the `AbortedException` arm (taken): the atomic block's own form, so the two blocks treat an abrupt end alike, which atomic.tex asks.
@@ -109,9 +109,9 @@ None. `grep -rn '~1110\|~1111' Specification --include=*.tex` printed nothing (e
 
 ## Defects and their homes
 
-- Row 1110, the exit wrapped: home 1, repaired; `tests/ExitOutOfTryAtomicWalk.fss` asserts it. Closes.
-- Row 1111, the exception wrapped: home 1, repaired; `tests/ThrowOutOfTryAtomicWalk.fss` asserts it, the writes discarded included. Closes.
-- No other defect was measured. Not measured: whether a late exit (row 1041) out of a `tryatomic` now also commits, as it does out of `atomic`; by reading it does, since both run `doItOnce`.
+- R-1110, the exit wrapped: home 1, repaired; `tests/ExitOutOfTryAtomicWalk.fss` asserts it. Closes.
+- R-1111, the exception wrapped: home 1, repaired; `tests/ThrowOutOfTryAtomicWalk.fss` asserts it, the writes discarded included. Closes.
+- No other defect was measured. Not measured: whether a late exit (R-1041) out of a `tryatomic` now also commits, as it does out of `atomic`; by reading it does, since both run `doItOnce`.
 
 ## For FACTS
 

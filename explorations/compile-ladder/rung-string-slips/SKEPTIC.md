@@ -1,6 +1,6 @@
 # Second judgement
 
-*Row numbers are the final ones, assigned at climb batch 9's gather: the rung's provisional 587, 588, 589 and 590 are rows 604, 605, 606 and 607; the recommended rows are 608 and 609.*
+*Row numbers are the final ones, assigned at climb batch 9's gather: the rung's provisional 587, 588, 589 and 590 are R-604, R-605, R-606 and R-607; the recommended rows are 608 and 609.*
 
 Rung S, climb batch 9, the skeptic's second judgement. Judged head `57ffd8486`, the repair round's last commit. **Approved.** The repair answers the refusal and each upheld finding as the judge ordered. It keeps what the first judgement approved. One wording correction is required, and one row is recommended for a range-library defect that the repair now exposes through String.
 
@@ -14,7 +14,7 @@ Rung S, climb batch 9, the skeptic's second judgement. Judged head `57ffd8486`, 
 - **F2: the default `CASE_INSENSITIVE_CMP`.** The body is now `self.asFlatString CASE_INSENSITIVE_CMP other.asFlatString` (`Library/FortressLibrary.fss:4153-4154`), the library's own `ensures` clause (`Library/String.fss:114`, `:393`). The CMP default and the four symbolic families are untouched. Two assertions (`StringPieces.fss:87-88`) are in plain words with no specification section, as ordered.
   - *Failing before the repair.* At `3f829ce88` my SkSlices died at `Library/FortressLibrary.fss:4154:50-59` through `Library/String.fss:411`. The repair's probe died both ways: through `:411`, and through `Library/FlatString.fss:78` (calls `NkFBps`, `YFu422`).
   - *Passing.* Both assertions pass in the same 7-test run.
-- **F3: `rangeContains`.** It is pinned, not repaired, as the judge ruled (home 3). `StringPieces.fss:74-75` assert today's `false` in plain words. Provisional row 607 is in `record.md`, and `Library/FlatString.fss:115` is unchanged. My SkIn prints the same line on the head as on the base and as at the head I refused.
+- **F3: `rangeContains`.** It is pinned, not repaired, as the judge ruled (home 3). `StringPieces.fss:74-75` assert today's `false` in plain words. Provisional R-607 is in `record.md`, and `Library/FlatString.fss:115` is unchanged. My SkIn prints the same line on the head as on the base and as at the head I refused.
 - **F4: the getter citation.** `StringPieces.fss:35-36` now cite traits.tex, section "Abstract Field Declarations" (`Specification/basic/traits.tex:611`; its text at `:641-646` gives the implicit getter the field's name and type). REPORT.md's spec line and section 4 cite the same section. They cite objects.tex, section "Field Declarations", only for the naked reference.
 - **F5: the provenance lines.** These are corrected as the judge split the finding: `Library/FortressLibrary.fsi:2439-2440` at the base, and `Library/List.fss:145-151`. My F5 was wrong on the other two lines, and the judge kept the worker's: `ConcatGenerator` is at `Library/String.fss:260` at `fa14a190c` (checked with `git show`), and `extent` is at `:2516`.
 - **F6: the value changes.** REPORT.md section 6 lists five walk value changes, each with its base and edit lines. stopsMet lists the same five.
@@ -43,7 +43,7 @@ The diff since `3f829ce88` touches two bodies in `Library/FortressLibrary.fss`, 
 - **Unchanged probes.** SkIn, SkListStride, SkCmp, SkHalves and SkSubCtor print what they printed before.
 - **SkSlices.** The output is byte-identical between `FORTRESS_THREADS=1` and `=4`. It is identical to its output at the refused head except for the CASE_INSENSITIVE_CMP tail, which now reads `EqualTo` twice where it died.
 
-The compiled path still cannot express a strided string slice (`CompilerBuiltin.fsi:42`, row 514), as in my first judgement.
+The compiled path still cannot express a strided string slice (`CompilerBuiltin.fsi:42`, R-514), as in my first judgement.
 
 ## 3. My new programs, old against new (`tmp/rung-string-slips/skeptic/r2/`)
 
@@ -117,7 +117,7 @@ The library's own way is on record in the very precedents REPORT.md cites. `List
     $ bin/fortress SkListStride.fss
     list[0:4:2] <|a, c, e|> list[1#3] <|b, c, d|>
 
-The rung cites `List.fss:148` and `FortressLibrary.fss:2516` and leaves out the stride. That does not follow POSITIONS' "The library's own practice is the standard." The compiled path cannot express the case: its String has only `substring(lo, hi)` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:42`), and it has no strided range (row 514). So this is outcome 2 of rule 4: the specification settles against the head's walk, and the defect is the rung's own.
+The rung cites `List.fss:148` and `FortressLibrary.fss:2516` and leaves out the stride. That does not follow POSITIONS' "The library's own practice is the standard." The compiled path cannot express the case: its String has only `substring(lo, hi)` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:42`), and it has no strided range (R-514). So this is outcome 2 of rule 4: the specification settles against the head's walk, and the defect is the rung's own.
 
 What the repair must do. It reads the stride as those precedents do. The smallest place is String's `opr[r0]`, the one entry point, using List's device there (`if r1.stride = 1 then self.uncheckedSubstring(r1) else` a selection by element, the way `reverse` builds a string with `BIG ||`, `Library/FortressLibrary.fss:4283`). The other way is a guard at each reader. Or the repair keeps the strided case loud and holds the specification's answer in an XXX test (home 2). `StringPieces` gets assertions for a strided slice of a flat string and of a CatString: their characters, and that size, flat form and written form agree. Each assertion cites ranges.tex, section "Ranges", and each is shown failing at this head (`"abcde"`, `"bcdefghijkl"`). Whichever answer the repair gives is a walk value change, the record's reserved stop, and it is listed.
 
@@ -131,12 +131,12 @@ What the repair must do. It reads the stride as those precedents do. The smalles
           unit component String 69 -> 8, FlatString 6 -> 1, FortressLibrary 276 -> 273
 
   This is what REPORT.md section 8 says. BR +1 lies outside the rung's files and inside the stated variation of 2 to 4.
-- Per site. The landed list holds 78 sites in String, FlatString and Stream, and 12 in `FortressLibrary.fss:4129-4290`. Six of those are excluded by the record's section for S: the two `asString` sites of the symbolic families, upto's and beyond's `BIG MIN`, and row 560's `:4287` and `String.fss:426`. That leaves 84. In the after list (`tmp/rung-string-slips/after-classified.tsv`) 14 of them remain: `String.fss:330`, `:332`, `:334`, `:336`, `:435`, `:436`, `:476`; `Stream.fss:70`, `:71`, `:12`; `FlatString.fss:12`; `FortressLibrary.fss:4139`, `:4140`, `:4154`. Each carries a provisional row (587, 589, a note on 585). REPORT.md section 8 lists the same 14.
+- Per site. The landed list holds 78 sites in String, FlatString and Stream, and 12 in `FortressLibrary.fss:4129-4290`. Six of those are excluded by the record's section for S: the two `asString` sites of the symbolic families, upto's and beyond's `BIG MIN`, and R-560's `:4287` and `String.fss:426`. That leaves 84. In the after list (`tmp/rung-string-slips/after-classified.tsv`) 14 of them remain: `String.fss:330`, `:332`, `:334`, `:336`, `:435`, `:436`, `:476`; `Stream.fss:70`, `:71`, `:12`; `FlatString.fss:12`; `FortressLibrary.fss:4139`, `:4140`, `:4154`. Each carries a provisional row (587, 589, a note on 585). REPORT.md section 8 lists the same 14.
 - Order in the transcripts. In `agent-a016f9a2c67378efc.jsonl`, `StringPieces.fss` was written at 23:26:23 and failed through `harness-one.sh` at 23:26:50 on the unedited tree ("Library/String.fss:293:15-80: Unification error"). It was committed alone at 23:27:25 (`9261317e9`), and the library edits begin at 23:28:00. In `agent-ab01060e653ba6064.jsonl`, the added assertions failed on the base copy at 23:55:43 ("FAIL: J20/0:aaaaaaaaaaaaaaaaaaaa =/= a Char: a") and were committed alone at 23:56:06 (`632fc9d53`). The library commit `dfc7c5d0d` (00:03:42) is the last commit that touches `Library/`. The checker count ran at 00:07:02 on `dfc7c5d0d` with a clean `git status`, and the distance stage started at 00:09 on the same tree. The stages use caches of their own, and a library edit needs no build under walk, so the after tables are of the head's library. The final harness pass (00:13:13) records "tree 0c89ca877", but the message edit that became `3f829ce88` was written at 00:13:06, before it. The run is therefore of the head's test file.
 
 ## 3. Other findings
 
-**F2. String's default `CASE_INSENSITIVE_CMP` is reached under walk, and the defect has no home.** REPORT.md section 8 and row 606 say that "no string object runs" the body at `Library/FortressLibrary.fss:4153-4154` and that "no program observes it", so it gets the ledger alone. That is false. SubString's own fallback calls it through `(self asif String) CASE_INSENSITIVE_CMP (other asif String)` (`Library/String.fss:411`). It is taken by every SubString whose base is flat, which is every piece of a substring's `splitWithOffsets`. A FlatString compared with such a piece reaches it as well (`Library/FlatString.fss:78`).
+**F2. String's default `CASE_INSENSITIVE_CMP` is reached under walk, and the defect has no home.** REPORT.md section 8 and R-606 say that "no string object runs" the body at `Library/FortressLibrary.fss:4153-4154` and that "no program observes it", so it gets the ledger alone. That is false. SubString's own fallback calls it through `(self asif String) CASE_INSENSITIVE_CMP (other asif String)` (`Library/String.fss:411`). It is taken by every SubString whose base is flat, which is every piece of a substring's `splitWithOffsets`. A FlatString compared with such a piece reaches it as well (`Library/FlatString.fss:78`).
 
     $ bin/fortress SkSlices.fss      (head; base the same at FortressLibrary.fss:4151 and String.fss:406)
     CICMP piece 0 SubString vs FlatString
@@ -174,7 +174,7 @@ The library's contract is that "x IN self holds if x is generated by this genera
 ## 5. Required in the repair round
 
 1. Section 1: the strided slices, with assertions shown failing at `3f829ce88`.
-2. F2: a home for String's default `CASE_INSENSITIVE_CMP`, and the report and row 606 corrected.
+2. F2: a home for String's default `CASE_INSENSITIVE_CMP`, and the report and R-606 corrected.
 3. F3: a home for `FlatString.rangeContains`.
 4. F4 and F5: the citations.
 5. F6: the value changes in REPORT.md section 6 and in stopsMet.

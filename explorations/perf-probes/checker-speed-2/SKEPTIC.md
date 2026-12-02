@@ -1,4 +1,4 @@
-<!-- The skeptic's review of fix.patch (the generated walker split into eight methods, with WalkerJUTest), by reading the patch and the code on main at 558ae0a10, rebuilding it in a worktree of its own, and timing one run of the count stage with row 680's repair on an idle machine. -->
+<!-- The skeptic's review of fix.patch (the generated walker split into eight methods, with WalkerJUTest), by reading the patch and the code on main at 558ae0a10, rebuilding it in a worktree of its own, and timing one run of the count stage with R-680's repair on an idle machine. -->
 
 # Skeptic's review: the generated walker split in order
 
@@ -9,7 +9,7 @@
 - By reading, the split cannot change a result.
 - The build regenerates the patch's file byte for byte.
 - The test fails on main and passes with the fix.
-- One idle run of the count stage, with the fix and row 680's repair, took **333 s**. Its whole output is identical to the idle run without the fix (959 s).
+- One idle run of the count stage, with the fix and R-680's repair, took **333 s**. Its whole output is identical to the idle run without the fix (959 s).
 
 ## 1. The results stay the same, by reading
 
@@ -82,7 +82,7 @@ It guards the right thing for this defect.
 
 ## 4. The time and the results, measured once
 
-**Tree.** The fix plus row 680's line (`Decls.scala:414`, `makeTryChecker(this)` to `makeTryChecker(newChecker)`), built with `ant compileAll`: 26 s, scalac recompiled everything.
+**Tree.** The fix plus R-680's line (`Decls.scala:414`, `makeTryChecker(this)` to `makeTryChecker(newChecker)`), built with `ant compileAll`: 26 s, scalac recompiled everything.
 
 **Stage.** A copy of `run.sh` in my `tmp/`, whose only change is `timeout -k 10 900` to `3000`.
 
@@ -112,7 +112,7 @@ It guards the right thing for this defect.
 
 **Must carry:**
 - `fix.patch` as it stands. It applies cleanly to 558ae0a10.
-- Row 680's line, with its own test changes (`e75bb538b`).
+- R-680's line, with its own test changes (`e75bb538b`).
 - The gate's suites, both of them: the walker is used by phases of both paths.
 - The ledger row and the FACTS entries that the probe proposes (`REPORT.md` §11).
 

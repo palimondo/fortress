@@ -8,7 +8,7 @@
 - record.py apply record.apply: pass
 - ledger-clarity/apply.py rows.rewrite: pass
 - ledger.py add, row line 1 of rows.add, in "7. Numerals, floats and comparisons": pass
-  - row 1152, in "7. Numerals, floats and comparisons"
+  - R-1152, in "7. Numerals, floats and comparisons"
 - record.py check --base dcd3f310e: pass
 - ledger.py check: pass
 - ledger.py landing-check 557de08c7: pass
@@ -62,11 +62,11 @@ P-165: rewritten
 `python3 /home/user/fortress/explorations/coordinator/tools/record-landing/../ledger-clarity/apply.py /home/user/fortress-landing-36b/tmp/rows.5xeiHU --root /home/user/fortress-landing-36b`, exit 0.
 
 ```
-row 579: rewritten (1063 characters); its earlier line is in fortress-gap-ledger-history.md
-row 1000: rewritten (1158 characters); its earlier line is in fortress-gap-ledger-history.md
-row 1150: rewritten (1156 characters); its earlier line is in fortress-gap-ledger-history.md
-row 237: rewritten (1094 characters); its earlier line is in fortress-gap-ledger-history.md
-row 1151: rewritten (1144 characters); its earlier line is in fortress-gap-ledger-history.md
+R-579: rewritten (1063 characters); its earlier line is in fortress-gap-ledger-history.md
+R-1000: rewritten (1158 characters); its earlier line is in fortress-gap-ledger-history.md
+R-1150: rewritten (1156 characters); its earlier line is in fortress-gap-ledger-history.md
+R-237: rewritten (1094 characters); its earlier line is in fortress-gap-ledger-history.md
+R-1151: rewritten (1144 characters); its earlier line is in fortress-gap-ledger-history.md
 apply.py: 5 changes
 
 ```
@@ -76,7 +76,7 @@ apply.py: 5 changes
 `python3 /home/user/fortress-landing-36b/explorations/coordinator/tools/ledger.py add /home/user/fortress-landing-36b/tmp/adds.zC50Zl/row-1.txt --section 7. Numerals, floats and comparisons`, exit 0.
 
 ```
-row 1152, in "7. Numerals, floats and comparisons"
+R-1152, in "7. Numerals, floats and comparisons"
 rows that cite the same files: 25, 30, 37, 44, 53, 54, 56, 58, 75, 76, 100, 120, 123, 140, 150, 160, 162, 169, 170, 174 and 62 more
 
 ```

@@ -13,7 +13,7 @@
   - **C.** The object's class carries the value. The trait stays a plain interface. The library's text does not change. This is walk's own way, brought to the compiled path.
   - **D.** One object per type: each number trait is merged with its one object, as `NN32`, `RR32`, `Boolean` and `Char` already are. Then C's machinery, with one name per type.
 - The team's later word, the library as the team wrote it, and the peers do not point to one way. The library as written points to C. The peers point to D. The team's later code is A's shape, but its author called it a special case "for the time being", and its own plan for unboxing is written over objects and `comprises` clauses, which is C's and D's shape.
-- I recommend C now, and D as a second step that the curator rules on apart. C changes no line of the library, keeps walk as it is, removes W13 and W14 by construction, and closes the hole of ledger row 866. It gives up the prelude's trick of one hand-written class per type with no change in the code generator: the code generator must learn that a native object has a payload.
+- I recommend C now, and D as a second step that the curator rules on apart. C changes no line of the library, keeps walk as it is, removes W13 and W14 by construction, and closes the hole of ledger R-866. It gives up the prelude's trick of one hand-written class per type with no change in the code generator: the code generator must learn that a native object has a payload.
 
 ## The words
 
@@ -54,7 +54,7 @@
 - The class of `Box[\ZZ32\]` is named with the carrier: `Box⟦com|sun|fortress|compiler|runtimeValues|FZZ32⟧` (`runtimeSystem/Instantiater.java:56`).
 - Fifteen names are carried so: `Boolean`, `Character`, `ZZ`, `ZZ64`, `ZZ32`, `NN32`, `NN64`, `RR32`, `RR64`, `JavaString`, `JavaBufferedReader`, `JavaBufferedWriter`, `ZZ32Vector`, `StringVector` and `()`.
 
-The prelude's trait is open. A program may write `object MyNum extends ZZ32`. The checker takes it, the compile exits 0, and the run dies: 'IncompatibleClassChangeError: class OpenZ$MyInt can not implement com.sun.fortress.compiler.runtimeValues.FZZ32, because it is not an interface'. Ledger row 866 holds this. I ran it again today (section "The probe").
+The prelude's trait is open. A program may write `object MyNum extends ZZ32`. The checker takes it, the compile exits 0, and the run dies: 'IncompatibleClassChangeError: class OpenZ$MyInt can not implement com.sun.fortress.compiler.runtimeValues.FZZ32, because it is not an interface'. Ledger R-866 holds this. I ran it again today (section "The probe").
 
 ### The interpreter's library: five shapes
 
@@ -126,7 +126,7 @@ This is the prelude's way, carried over whole.
 
 **On `Float`.** `Float`'s 146 lines move into `trait RR64`, over the bodies that `RR64` has today. `FRR64` carries `RR64`.
 
-**The rule that blocks it.** A trait is open. An object excludes every type that it does not extend; a trait excludes only what its `excludes` clause lists. When the rehearsal made the five objects traits, the apis failed the overloading check with 15 errors, such as 'Invalid overloading of || in trait FlatString: (FlatString, Char)->String and (String, Number)->String' (its W2). The prelude gets around this by writing an `excludes` list on every built-in trait by hand: `trait NN64 ... excludes { ZZ32, ZZ64, RR32, RR64, NN32, ZZ }` (`CompilerBuiltin.fss:818`). Steele called this "quadratic blow-up" in 2016 (`research/extracts/SteeleJuliaCon2016-extract.md:356-365`). And the lists do not close the type: row 866.
+**The rule that blocks it.** A trait is open. An object excludes every type that it does not extend; a trait excludes only what its `excludes` clause lists. When the rehearsal made the five objects traits, the apis failed the overloading check with 15 errors, such as 'Invalid overloading of || in trait FlatString: (FlatString, Char)->String and (String, Number)->String' (its W2). The prelude gets around this by writing an `excludes` list on every built-in trait by hand: `trait NN64 ... excludes { ZZ32, ZZ64, RR32, RR64, NN32, ZZ }` (`CompilerBuiltin.fss:818`). Steele called this "quadratic blow-up" in 2016 (`research/extracts/SteeleJuliaCon2016-extract.md:356-365`). And the lists do not close the type: R-866.
 
 **What it changes.**
 
@@ -188,7 +188,7 @@ This is walk's way, brought to the compiled path. The library's text does not ch
 - `Int extends ZZ32` names the interface, as every `extends` clause does. Nothing extends a carrier, because nothing extends an object. So W14 does not arise.
 - A table gives each native object its payload: `Int` an `int`, `Float` a `double`, `FlatString` a `java.lang.String`, `BigNum` a `BigInteger`. This is the table of `NamingCzar` today, keyed by the object.
 - One rule answers W12: a value of a native object is read at its trait where a static argument is formed, and the stamped class is named by the carrier. Walk has this rule (F-344). The checker already lets a value of `trait T comprises { O }` stand where `O` is expected (the rehearsal's W7).
-- A value of static type `ZZ32` is exactly an `Int`, because the trait says `comprises { Int }`. So a descriptor for `ZZ32` may name `Int`'s class, as a descriptor names `FZZ32` today. The cast that row 307 asks for is the same knowledge.
+- A value of static type `ZZ32` is exactly an `Int`, because the trait says `comprises { Int }`. So a descriptor for `ZZ32` may name `Int`'s class, as a descriptor names `FZZ32` today. The cast that R-307 asks for is the same knowledge.
 
 **On `Boolean`.** `value object Boolean` compiles to its own class, with a `boolean` payload. Its methods written in Fortress (`cond`, `generate`, `=`) are the object's methods. No trait, no second name.
 
@@ -213,7 +213,7 @@ Form 2 looks best to me: no stubs, and the box's chain of constructors is three 
 - The code generator: a native object gets a payload, `make` and `getValue`, and many instances; the tables are keyed by the object; a trait with one comprised native object is named by that object's class in descriptors; the wrapper generator's converters read the same table. About three rungs, the rehearsal's own estimate for W2's repair, with W12's rule among them.
 - The run-time classes: the thirteen become payload classes (form 2) or are re-parented (form 1). `equalityRule`, `FValue.asString`, `Utility` and `FException` name the new classes. The helpers' 99 raise strings change in every way.
 - The loader: the run's copy of the table (`Naming.java`), and one canonical name for a stamp.
-- The tests: the compiled tests stay. New tests: `typecase x of Int`, `Box(3)` as a `Box[\ZZ32\]` compiled, a program's `object MyNum extends ZZ32` refused by the checker (row 866's test promoted).
+- The tests: the compiled tests stay. New tests: `typecase x of Int`, `Box(3)` as a `Box[\ZZ32\]` compiled, a program's `object MyNum extends ZZ32` refused by the checker (R-866's test promoted).
 
 **Speed later.** It helps.
 
@@ -296,7 +296,7 @@ It is the right way for a type made of other types, and the library already uses
 
 The compiled path keeps a small `CompilerBuiltin` with the carried traits, and the one library's `ZZ32` is an alias of it.
 
-**What blocks it.** P-37 deletes the prelude's three files. A `type` alias stops its component on both paths (row 18). And walk would read another text than the compiled path. Ruled out.
+**What blocks it.** P-37 deletes the prelude's three files. A `type` alias stops its component on both paths (R-18). And walk would read another text than the compiled path. Ruled out.
 
 ### Way H. No class: a JVM primitive, chosen by static type
 
@@ -359,7 +359,7 @@ P-37 says that the one library takes a design of the prelude's where it is the t
 The prelude's carrier has two parts, and they answer differently.
 
 - **The class: a final class that holds one JVM primitive, with `make` and `getValue`.** Later, built alike for all the types, and kept by every way here. Yes, it is the team's later decision, and ways A to D all take it.
-- **The class put on a trait, with no object.** Later in date for every type. But I read it as not a decision of the language, for four reasons: its author called it a special case "for the time being" (2012); the number traits became traits to nest and to hold the literals, and both reasons are gone from both libraries; the open trait lets a program break the run (row 866); and the team's own unboxing plan has no case for it. P-26 has a clause on each side here, so the reading is the curator's to rule.
+- **The class put on a trait, with no object.** Later in date for every type. But I read it as not a decision of the language, for four reasons: its author called it a special case "for the time being" (2012); the number traits became traits to nest and to hold the literals, and both reasons are gone from both libraries; the open trait lets a program break the run (R-866); and the team's own unboxing plan has no case for it. P-26 has a clause on each side here, so the reading is the curator's to rule.
 
 By type:
 
@@ -389,7 +389,7 @@ All four make the built-in type itself one final, concrete type: way D's shape. 
 
 - E, for the numbers: it does not end, since the payload's type needs a carrier too. It stays the library's way for `Ratio`, the I/O objects and the arrays.
 - F: every value must implement `Any` and answer its RTTI, and a JDK class cannot.
-- G: P-37 deletes the prelude, and row 18.
+- G: P-37 deletes the prelude, and R-18.
 - B: it breaks walk or makes the two paths read two texts (P-37), and no text of the team shows it.
 
 **Not carriers.** H and I are the layers of phase 6. They need a closed type and one canonical name. They are reasons among A to D, not alternatives to them.
@@ -417,7 +417,7 @@ I read the rehearsal's last section and section 7 of `explorations/reviews/plan-
 
 ## Recommendation
 
-Take way C now, in its form 2, and put way D to the curator as a second decision, after a probe. Way C compiles the library that the team wrote without changing a line of it, leaves walk alone, removes W13 and W14 by construction, answers W12 with the rule that walk already has (F-344), and closes row 866, because the checker reads the library's `comprises { Int }`. It gives the last phase what it needs for an unboxed `RR64` in a field, in an array and across a call: a type that the language itself closes. It can be undone at the cost of the code generator's table. What it gives up: the prelude's economy, where a hand-written class extends a trait's springboard and the code generator knows nothing; under C the code generator must learn that a native object has a payload and many values, about three rungs by reading, and the thirteen run-time classes change in any case. It also keeps two names for five number types, `ZZ32` and `Int`, with one rule on each path to hold them together. Way D removes that rule and about 50 dead bodies, and matches every peer, but it rewrites text of the team's whose reasons are gone and not whose authorship is; it should wait for one probe, the checker's count and walk's suites on a library with `ZZ32` and `RR64` merged, and for the curator's reading of P-26 on the split.
+Take way C now, in its form 2, and put way D to the curator as a second decision, after a probe. Way C compiles the library that the team wrote without changing a line of it, leaves walk alone, removes W13 and W14 by construction, answers W12 with the rule that walk already has (F-344), and closes R-866, because the checker reads the library's `comprises { Int }`. It gives the last phase what it needs for an unboxed `RR64` in a field, in an array and across a call: a type that the language itself closes. It can be undone at the cost of the code generator's table. What it gives up: the prelude's economy, where a hand-written class extends a trait's springboard and the code generator knows nothing; under C the code generator must learn that a native object has a payload and many values, about three rungs by reading, and the thirteen run-time classes change in any case. It also keeps two names for five number types, `ZZ32` and `Int`, with one rule on each path to hold them together. Way D removes that rule and about 50 dead bodies, and matches every peer, but it rewrites text of the team's whose reasons are gone and not whose authorship is; it should wait for one probe, the checker's count and walk's suites on a library with `ZZ32` and `RR64` merged, and for the curator's reading of P-26 on the split.
 
 ## The probe
 
@@ -437,13 +437,13 @@ One compiled program, under the prelude, on `/home/user/fortress` at `6468aa6ec7
     $ ../../bin/fortress run OpenZ
     Exception in thread "main" java.lang.IncompatibleClassChangeError: class OpenZ$MyInt can not implement com.sun.fortress.compiler.runtimeValues.FZZ32, because it is not an interface
 
-This is row 866, reproduced. It is W14's cause, reached by a program under the prelude.
+This is R-866, reproduced. It is W14's cause, reached by a program under the prelude.
 
 ## Report items
 
 ### Defects
 
-None new. Row 866 reproduced (above). The rehearsal's W4, W12, W13 and W14 are its own findings; this review adds no row.
+None new. R-866 reproduced (above). The rehearsal's W4, W12, W13 and W14 are its own findings; this review adds no row.
 
 ### Sentences of the specification made false
 
@@ -457,7 +457,7 @@ None. This review changes no text.
 
 ### Points to report: where the record or the rehearsal turned out wrong
 
-1. **The rehearsal, W14, "no row".** Row 866 holds the same cause, a carried type's class named as a superinterface, for a program's object under the prelude. The rehearsal's sentence "In the prelude nothing extends a carried trait in Fortress source" is true of the prelude's own source and misses that a program can.
+1. **The rehearsal, W14, "no row".** R-866 holds the same cause, a carried type's class named as a superinterface, for a program's object under the prelude. The rehearsal's sentence "In the prelude nothing extends a carried trait in Fortress source" is true of the prelude's own source and misses that a program can.
 2. **The rehearsal, W2.** It presents the five objects as the one library's departure from the prelude's traits. The history runs the other way: the prelude's number types were objects first (`b2880c05c2`, 2009-03-03) and became traits to nest and to hold literals (`76c267f987`). And its question "whether the five objects stay objects, with the code generator taught to let a hand-written class be an object's class" names as new what walk has done since 2007 (`BuildNativeEnvironment.java:42-57`).
 3. **The rehearsal, W12.** It says the prelude "never infers a static argument from a carried type's RTTI". The team met the same two names under walk in 2008 (`fca589bbb0`), and the revival's walk holds the rule that answers it (F-344). The rehearsal cites neither.
 4. **F-18.** It says that the team's direction for unboxing "builds on this class per instantiation (the plan in `compiler/optimization/Unbox.java` ...)". `Unbox.java` says nothing of the loader or of instantiations. It plans the bits of a primitive, a singleton, a struct and a `comprises` clause. The loader's stub is a separate trace.

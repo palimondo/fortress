@@ -22,7 +22,7 @@ Limits that I could not state: whether a dotted call's receiver counts as one of
 
 I would expect the checker to check a getter's return type as it checks a method's. I would not trust the checker to refuse a pair that breaks the rule in an object expression. For an object below a self-typed trait, I would go to `revival-changes.md`.
 
-Limit: I could not tell what "a pair of getters" is. I could not tell whether the self-typed departure of row 1094 reaches getters. `revival-changes.md` line 43 says that it does not.
+Limit: I could not tell what "a pair of getters" is. I could not tell whether the self-typed departure of R-1094 reaches getters. `revival-changes.md` line 43 says that it does not.
 
 ### compiler.md, "The checker's gaps", the new bullet on a bound that is a type variable (line 161)
 
@@ -34,7 +34,7 @@ Limit: I could not tell whether to replace `F extends H` or to add a second boun
 
 Where an object redeclares an abstract dotted method of a self-typed trait at the same parameter types, I would declare it at the trait's return type, not at a narrower one. For a method without parameters, I would instead make both declarations getters and keep the narrower type.
 
-Limits: I could not tell whether row 1094 is part of the rule or a departure from it, so I could not tell whether its test is an `XXX` test or a plain one. The paragraph does not say that the getter route changes every call of the method.
+Limits: I could not tell whether R-1094 is part of the rule or a departure from it, so I could not tell whether its test is an `XXX` test or a plain one. The paragraph does not say that the getter route changes every call of the method.
 
 ### The second question
 
@@ -84,31 +84,31 @@ No changed section holds repair history. Each ledger row and P-N follows the con
 - Kind: a sentence that breaks the part's register.
 - Problem: one bullet carries a condition, a quoted message and a nested list behind two colons. A worker who reads the sub-list can lose which message applies to it.
 - Confidence: low.
-- Fix: restate as a sentence before the refusals: "A call with an assumption at some of its arguments but not all stops with 'Can't compile a dispatched call whose arguments are not all type assumptions' in these forms:", then the four forms as a list of their own, then "It also refuses these forms (ledger row 818):" and the other bullets.
+- Fix: restate as a sentence before the refusals: "A call with an assumption at some of its arguments but not all stops with 'Can't compile a dispatched call whose arguments are not all type assumptions' in these forms:", then the four forms as a list of their own, then "It also refuses these forms (ledger R-818):" and the other bullets.
 
 **C7. compiler.md:160**
 - Passage: "The checker applies the rule to a pair of getters as to a pair of methods"
 - Kind: a term not defined where it is used; a sentence that reads two ways.
-- Problem: `SKILL.md` states the Return Type Rule for overloads, and a getter has no parameters, so a worker cannot tell which pair is meant: a getter and its redeclaration in a type below? "As to a pair of methods" can also be read to bring in the self-typed departure of row 1094, which `revival-changes.md` line 43 says getters escape.
+- Problem: `SKILL.md` states the Return Type Rule for overloads, and a getter has no parameters, so a worker cannot tell which pair is meant: a getter and its redeclaration in a type below? "As to a pair of methods" can also be read to bring in the self-typed departure of R-1094, which `revival-changes.md` line 43 says getters escape.
 - Confidence: medium.
-- Fix: restate, with the pair that the writer means, for example: "The checker applies the rule to a getter and a getter of the same name in a type below, as to two methods, but without the departure of row 1094 (`revival-changes.md`, "Traits and objects")."
+- Fix: restate, with the pair that the writer means, for example: "The checker applies the rule to a getter and a getter of the same name in a type below, as to two methods, but without the departure of R-1094 (`revival-changes.md`, "Traits and objects")."
 
 **C8. compiler.md:160**
-- Passage: "but not to the getters and dotted methods of an object expression (ledger row 1097)"
+- Passage: "but not to the getters and dotted methods of an object expression (ledger R-1097)"
 - Kind: a gotcha that the passage leaves out.
 - Problem: the clause states the gap but no action. A worker who sees `typecheck` or the count stage accept such a pair takes the pair as valid.
 - Confidence: low.
-- Fix: restate as its own sentences: "In an object expression, the checker does not apply the rule to the getters and dotted methods, so it accepts a pair there that breaks the rule (ledger row 1097). Do not take that acceptance as proof that the pair is valid."
+- Fix: restate as its own sentences: "In an object expression, the checker does not apply the rule to the getters and dotted methods, so it accepts a pair there that breaks the rule (ledger R-1097). Do not take that acceptance as proof that the pair is valid."
 
 **C9. compiler.md:160**
-- Passage: "For an object's dotted method below a self-typed trait, see `revival-changes.md`, "Traits and objects" (ledger row 1094)."
+- Passage: "For an object's dotted method below a self-typed trait, see `revival-changes.md`, "Traits and objects" (ledger R-1094)."
 - Kind: a sentence that breaks the part's register.
 - Problem: the part elsewhere gives the effect and then the pointer. This sentence gives only the pointer, so a worker who meets a refusal of the checker cannot tell from it whether the refusal is this case.
 - Confidence: low.
-- Fix: restate: "It also refuses a narrower return type where an object redeclares an abstract dotted method of a self-typed trait at the same parameter types (`revival-changes.md`, "Traits and objects"; ledger row 1094)."
+- Fix: restate: "It also refuses a narrower return type where an object redeclares an abstract dotted method of a self-typed trait at the same parameter types (`revival-changes.md`, "Traits and objects"; ledger R-1094)."
 
 **C10. compiler.md:161**
-- Passage: "the checker refuses `x.n()` with `x: F` in `chained[\H extends Gen, F extends H\]`, 'No such method F.n.'. Walk runs the call (ledger row 1093). Bound `F` by the trait."
+- Passage: "the checker refuses `x.n()` with `x: F` in `chained[\H extends Gen, F extends H\]`, 'No such method F.n.'. Walk runs the call (ledger R-1093). Bound `F` by the trait."
 - Kind: a term not defined where it is used.
 - Problem: `Gen` and `n` are not introduced, and "the trait" has no antecedent. The worker must guess that `Gen` is a trait that declares `n`.
 - Confidence: high.
@@ -124,11 +124,11 @@ No changed section holds repair history. Each ledger row and P-N follows the con
 ### revival-changes.md
 
 **R1. revival-changes.md:43**
-- Passage: "`self` has the type `T[\X\]`, except in two checks. ... In a departure, the checker also reads that type where an object redeclares an abstract dotted method of `T` at the same parameter types (row 1094)."
+- Passage: "`self` has the type `T[\X\]`, except in two checks. ... In a departure, the checker also reads that type where an object redeclares an abstract dotted method of `T` at the same parameter types (R-1094)."
 - Kind: a sentence that reads two ways.
-- Problem: the first sentence counts row 1094 among the rule's exceptions, and the third calls it a departure. By line 7, a departure gets an `XXX` test of the rule's answer and an undecided case a plain test, so the worker cannot tell which test to write, or what the rule answers.
+- Problem: the first sentence counts R-1094 among the rule's exceptions, and the third calls it a departure. By line 7, a departure gets an `XXX` test of the rule's answer and an undecided case a plain test, so the worker cannot tell which test to write, or what the rule answers.
 - Confidence: medium.
-- Fix: restate the first sentences: "When the checker applies the overloading rules to a method of `T`, `self` has the type `T[\X\]`, except in its test of whether two domains exclude each other. There `self` has the intersection type of `T[\X\]` and `X` (P-157). In a departure, the checker also reads the intersection where an object redeclares an abstract dotted method of `T` at the same parameter types (row 1094)." If the rule's answer is that the narrower return type is valid, say so.
+- Fix: restate the first sentences: "When the checker applies the overloading rules to a method of `T`, `self` has the type `T[\X\]`, except in its test of whether two domains exclude each other. There `self` has the intersection type of `T[\X\]` and `X` (P-157). In a departure, the checker also reads the intersection where an object redeclares an abstract dotted method of `T` at the same parameter types (R-1094)." If the rule's answer is that the narrower return type is valid, say so.
 
 **R2. revival-changes.md:43**
 - Passage: "That type is the object's own, so each return type must be a subtype of the other."
@@ -166,7 +166,7 @@ No changed section holds repair history. Each ledger row and P-N follows the con
 - compiler.md:160: a worker takes the checker's acceptance of a pair that breaks the rule in an object expression as proof that the pair is valid.
 - compiler.md:161: replacing `F extends H` by `F extends Gen` drops `F`'s tie to `H`, and a call that needs the tie is then refused.
 - revival-changes.md:43: making the trait's method a getter breaks every `x.m()` call, and where `T` is the library's, it changes the library.
-- revival-changes.md:43: the worker cannot tell whether the test of row 1094 is an `XXX` test or a plain one.
+- revival-changes.md:43: the worker cannot tell whether the test of R-1094 is an `XXX` test or a plain one.
 
 ## 6. The count
 

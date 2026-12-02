@@ -51,7 +51,7 @@ I searched each new text for years and dates, hex hashes, file paths, digits and
 - **P-43.** It has two kinds of hit:
   - "in 2009 and 2010" and "POPL 2019" both stand in old sentences that stay as they were. The second is the paper's name.
   - The path `explorations/reviews/foundations/judgement.md`, tenet 5, is a pointer to a report section. The copies delete that folder, so the trap readers could not follow it.
-- **P-158.** No date, hash, path or count. Its only digits are the pointers P-26 and row 816.
+- **P-158.** No date, hash, path or count. Its only digits are the pointers P-26 and R-816.
 
 The grounds' commits, lines and dates are all on the note lines of `final.apply`.
 
@@ -80,13 +80,13 @@ Totals: new entries 7 of 9, old entries 7 of 9.
 
 Across both runs, the new texts scored 3, 2 and 3 in the first run and 2, 2 and 3 in this one. The old texts scored 3, 3 and 3, then 3, 2 and 2. With one reader per copy, a one-point move is within what a single reader varies.
 
-The grader found two more key slips: `salvage-findings.md`'s 2009-05-08 (the key's 2009-03-10 is right), and (a) failing row 480's own case, which the key does not note.
+The grader found two more key slips: `salvage-findings.md`'s 2009-05-08 (the key's 2009-03-10 is right), and (a) failing R-480's own case, which the key does not note.
 
 The answers, the grades and the arms file are only in the session scratchpad (`checks-p2/`).
 
 ## 6. Before he reads the texts
 
-- **P-158's present tense.** P-158 still says "The compiled export check refuses". The judge queues "must refuse" with row 816, because three cold readers took the sentence as the tree's state.
+- **P-158's present tense.** P-158 still says "The compiled export check refuses". The judge queues "must refuse" with R-816, because three cold readers took the sentence as the tree's state.
 - **The P-43 pointer.** P-43 now points into the Fable judgement (`reviews/foundations/judgement.md`, tenet 5). The boot note tells the coordinating session to give that file's reading to a worker.
 - **Untracked files.** `p/writer-1.done`, `p/writer-2.done` and the two `.prev.done` markers are untracked.
 

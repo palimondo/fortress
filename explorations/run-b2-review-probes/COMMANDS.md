@@ -15,10 +15,10 @@ Environment in every shell:
 | `demo_t1.out` | `explorations/run-b2/src` — `time $FORTRESS_HOME/bin/fortress MicroGPTDemo.fss`, 1 thread | 2 m 35.8 s | all twelve losses reproduce `checks/demo_run.txt` to the last digit; samples differ (library `random(1.0)`) |
 | `regen/def_attention.*` | `bash explorations/run-b2/figures/render.sh regen/def_attention.tic` | 12.6 s | PNG bit-identical to the shipped `figures/def_attention.png` (max pixel diff 0); SVG identical as a multiset of lines (one glyph `<path>` emitted in a different order) |
 | `RvwBroadcast.fss/.out` | this directory, 1 thread | 15 s | `diag(1/r) X` agrees with the entry-by-entry form to 0.0; the shipped `Matrix` has no `matrix + row vector` overload |
-| `apiT/UseCoreT.out` | `apiT`, 1 thread | 14 s | `opr (A: Mat)^T: Mat` at top level in an API: `CoreT.fsi:8:1: Syntax Error` (a second failing spelling for `gaps.md` row 120) |
+| `apiT/UseCoreT.out` | `apiT`, 1 thread | 14 s | `opr (A: Mat)^T: Mat` at top level in an API: `CoreT.fsi:8:1: Syntax Error` (a second failing spelling for `gaps.md` R-120) |
 | `apiT/UseCoreT_control.out` | `apiT`, 1 thread | 14 s | the same API with `transpose(A: Mat): Mat` instead parses and runs (`B[2,1] = 5.0`) |
 | `RvwSumTypes_noexcept.out` | this directory, 1 thread | 15 s | a client component importing `MicroGPT.{...}`: `SUM` over `Params` gives `CastError` (the library's numeric Σ resolves) |
-| `RvwSumTypes.out` | this directory, 1 thread | 14 s | the same client with `import FortressLibrary.{...} except { opr BIG + }`: `Operator BIG + is not defined.` — the core's Σ does not cross the component boundary (ledger row 30) |
+| `RvwSumTypes.out` | this directory, 1 thread | 14 s | the same client with `import FortressLibrary.{...} except { opr BIG + }`: `Operator BIG + is not defined.` — the core's Σ does not cross the component boundary (ledger R-30) |
 | `RvwEmptySum.out`, `RvwEmptySum2.out` | this directory, 1 thread | 15 s each | kept failures: `SUM[h <- xs.indices] xs[h]` without parentheses parses as a subscript of the reduction |
 | `regen/rvw_adamfrac.*`, `pairs/rvw_adamfrac.png` | `render.sh` | 12 s | the tight `/` sets Adam's fractions stacked; the loose `/` the program uses sets them inline |
 | `tightadam/` | `tightadam` — `time $FORTRESS_HOME/bin/fortress MicroGPTCheck.fss`, 1 thread | 48.5 s | `MicroGPT.fss` with the three Adam fractions respelled tight: output identical to `check_t1.out`, `ALL CHECKS PASSED`; render in `pairs/rvw_def_adam_tight.png` |

@@ -25,7 +25,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's core and its `references
   - "`LibraryNames`" and "`FJavaString`": run-time classes not in the skill. Missing concept, but the sentence is usable without them.
   - "under the selection": I read it as `FORTRESS_LIBRARY=one`, only by matching F-396's use. Unclear wording.
   - The list "`FailCalled`, `FileNotFoundException` and `IOFailure` reach a `catch` against the prelude, and its `IntegerOverflow` and `FileNotFoundException` against the one library": does it mean only these are shown to work (by the tests), or that `FailCalled` and `IOFailure` do not reach a catch under the one library? Unclear wording; it reads two ways.
-  - "the object itself, the class's field `ONLY`" against the skill's `compiler.md` (ledger row 1103), which says such an object is "a second instance of the object" and `e SEQV IntegerOverflow` is `false`. Is row 1103 now fixed by this entry, or does "the object itself" mean something else? Unclear; the entry and the skill disagree.
+  - "the object itself, the class's field `ONLY`" against the skill's `compiler.md` (ledger R-1103), which says such an object is "a second instance of the object" and `e SEQV IntegerOverflow` is `false`. Is R-1103 now fixed by this entry, or does "the object itself" mean something else? Unclear; the entry and the skill disagree.
 
 ## F-396 (fact)
 
@@ -35,7 +35,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's core and its `references
 - **Evidence:** Nine `one_library_tests/*.test`; two reports.
 - **Could not resolve:**
   - "seven number types": the skill and F-324 say eight number types. Which one is missing here (`QQ`, abstract?) is not said. Unclear wording.
-  - "which the export check's rule decides as much as the code generator (row 1098)": "export check" is not in the skill. Missing concept, and the clause does not say what the rule decides.
+  - "which the export check's rule decides as much as the code generator (R-1098)": "export check" is not in the skill. Missing concept, and the clause does not say what the rule decides.
   - "A call on `self` in `QQ comprises { Ratio }` takes `Ratio`'s declaration in every JVM (F-408)": I could not see why this sentence is in this entry, or what "in every JVM" contrasts with. Unclear wording.
   - "The track compiles the fourteen first since its programs use them" repeats an earlier sentence; harmless.
   - "the onelibrary track": read as the test track of `one_library_tests/`. Unclear wording but likely right.
@@ -44,7 +44,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's core and its `references
 
 - **Established:** In the one library's run-time classes, `FValue.asString` is typed at the library's `String` (through a stub interface in `src-one/fortress/FortressLibrary.java`), so `asString` called in a generic body on a payload class runs the object's own getter. `FValue.toString` reads a string's `asFlatString`. An uncaught exception is reported by its own `asString`, which `FException` computes when the report first needs it, not when the exception is thrown.
 - **Conditions:** Compiled path, one library.
-- **Consequence:** The skill's `compiler.md` lines for ledger rows 1101 (`u.asString` in a generic body, `NoSuchMethodError`) and 1102 ('Bogus value from FValue.asString()') appear no longer true under the one library; a test may now assert an uncaught exception's report text. A throw does not run `asString`.
+- **Consequence:** The skill's `compiler.md` lines for ledger R-1101 (`u.asString` in a generic body, `NoSuchMethodError`) and 1102 ('Bogus value from FValue.asString()') appear no longer true under the one library; a test may now assert an uncaught exception's report text. A throw does not run `asString`.
 - **Evidence:** Five `one_library_tests/*.test`; report items 1-2 and a SKEPTIC finding.
 - **Could not resolve:**
   - "beside the others": others what (other stub interfaces)? Unclear wording.
@@ -65,7 +65,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's core and its `references
 
 ## F-323 (fact)
 
-- **Established:** The float natives that took a `Number` or `AnyIntegral` are now declared at `RR64` or convert in Fortress. `random`, `RR64`'s `atan2`, `printThreadInfo` and `RR64`'s `^` take an `RR64`; a `ZZ32`, `RR32` or numeral reaches them by coercion, other types by `x.asRR64`. `RR64`'s power over `AnyIntegral` converts the exponent with its own `asRR64` and calls a public `^` at `ZZ32` bound to `simpleDoubleArith.doublePowInt`. Six more bindings (`RR64`'s and `RR32`'s mixed powers, `RR64`'s floor and ceiling brackets, `FlatString`'s `=` and `flatConcat` at a `Char`) name new one-line helpers that compute as the glue did; `flatConcat` of a character beyond U+FFFF keeps only the low 16 bits (row 872). `printThreadInfo` at `RR64` goes through `asString`, so a numeral prints as `3.0`.
+- **Established:** The float natives that took a `Number` or `AnyIntegral` are now declared at `RR64` or convert in Fortress. `random`, `RR64`'s `atan2`, `printThreadInfo` and `RR64`'s `^` take an `RR64`; a `ZZ32`, `RR32` or numeral reaches them by coercion, other types by `x.asRR64`. `RR64`'s power over `AnyIntegral` converts the exponent with its own `asRR64` and calls a public `^` at `ZZ32` bound to `simpleDoubleArith.doublePowInt`. Six more bindings (`RR64`'s and `RR32`'s mixed powers, `RR64`'s floor and ceiling brackets, `FlatString`'s `=` and `flatConcat` at a `Char`) name new one-line helpers that compute as the glue did; `flatConcat` of a character beyond U+FFFF keeps only the low 16 bits (R-872). `printThreadInfo` at `RR64` goes through `asString`, so a numeral prints as `3.0`.
 - **Conditions:** The one library's natives; both paths (walk and compiled tests named).
 - **Consequence:** Pass an `RR64` (or a coercible value) to these functions; write `.asRR64` for other number types. Do not assert correct output of `flatConcat` past U+FFFF.
 - **Evidence:** `tests/NativeHelperFloatMixedWalk`, `tests/NativeHelperRationalArgumentWalk`, `compiler_tests/NativeHelperFamilyFloatMixedCompiled`; report sections 1, 5, 6.
@@ -134,7 +134,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's core and its `references
 
 ## F-308 (fact)
 
-- **Established:** On the compiled path, a `builtinPrimitive` binding over `NN32`, `NN64` or `Char` whose helper uses a Java `int` or `long` compiles through the six transfer helpers: the rewrite wraps the argument or the call in the matching transfer, as the prelude does; walk needs none. No transfer is added when the helper is overloaded at that arity (row 885) or for `self` in a generic owner; the declared type is read by simple name (row 886). Transfers are identities, so the checker accepts any helper, even a signed one (`intLT` for `NN32` answers `true` for 2^31 < 1, as walk does). Only the walk and compiled guard tests check that these bindings name the unsigned helper. Under walk the 93 such bindings keep the glue values, except `NN32`/`NN64` `DIV`, `REM`, `MOD` by zero, which now throw `DivisionByZero`. `Char`'s `asExprString` names `simpleChar.charToExprString`.
+- **Established:** On the compiled path, a `builtinPrimitive` binding over `NN32`, `NN64` or `Char` whose helper uses a Java `int` or `long` compiles through the six transfer helpers: the rewrite wraps the argument or the call in the matching transfer, as the prelude does; walk needs none. No transfer is added when the helper is overloaded at that arity (R-885) or for `self` in a generic owner; the declared type is read by simple name (R-886). Transfers are identities, so the checker accepts any helper, even a signed one (`intLT` for `NN32` answers `true` for 2^31 < 1, as walk does). Only the walk and compiled guard tests check that these bindings name the unsigned helper. Under walk the 93 such bindings keep the glue values, except `NN32`/`NN64` `DIV`, `REM`, `MOD` by zero, which now throw `DivisionByZero`. `Char`'s `asExprString` names `simpleChar.charToExprString`.
 - **Conditions:** Bindings over `NN32`, `NN64`, `Char`; compiled path for the transfers.
 - **Consequence:** When moving such a binding, test at values where signed and unsigned differ, on both paths; avoid overloading a helper at the binding's arity. Division by zero of `NN32`/`NN64` under walk raises `DivisionByZero`.
 - **Evidence:** `compiler_tests/NativeHelperTransferCompiled` and guard tests on both paths; `DivisionByZeroWalk` tests; three record/report sections.
@@ -162,7 +162,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's core and its `references
 - **Evidence:** Four `compiler_tests`, one walk test; report section 1.
 - **Could not resolve:**
   - Prefix `DOTMINUS` in the title, prefix `BOXMINUS` at the end: two operators, or one named two ways? Unclear wording.
-  - "a program's own trait `UnsignedLong` takes none (row 886)": why a trait called `UnsignedLong` is relevant (is that the internal name of `NN64`'s class, so the simple-name reading could confuse them?) is not explained. Unclear wording, and a concept I lack.
+  - "a program's own trait `UnsignedLong` takes none (R-886)": why a trait called `UnsignedLong` is relevant (is that the internal name of `NN64`'s class, so the simple-name reading could confuse them?) is not explained. Unclear wording, and a concept I lack.
   - "move with the helpers": read as "now also use these helpers and so change behaviour". Likely right.
 
 ## F-345 (fact)
@@ -181,12 +181,12 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's core and its `references
 
 ## F-342 (fact)
 
-- **Established:** The compiled checker gives a numeral its default type where no place's type has a coercion from the numeral's type (an untyped binding, `Any`, `Object`, `Number`, an unbounded type parameter, a receiver, a join, a result without declared type): `ZZ32`, or `ZZ64`/`ZZ` by value, or `RR64` with a radix point. So `(2.5).asRR64` is `RR64`'s getter and `(1/256).asRR64` is `QQ`'s. A type parameter fixed only by numerals takes the narrowest default holding them all, and the conversion to the default counts as no coercion when ranking. A numeral out of a bounded type's range, or rounding to infinity, is a static error, also inside a tuple at a tuple type and in result positions of `if`, `case`, `do`, `try`. A program's type without a coercion from the numeral's type refuses it. `NaturalNumeral`/`RadixPointNumeral` may appear only as a parameter type, never as a supertype. A `nat`/`int` static parameter used as a value is a `ZZ32`; a numeral coercion's four numbers are `ZZ` where nothing fixes a type and convert where a bounded number type is fixed. A `typecase` selector keeps its numeral type (row 963).
+- **Established:** The compiled checker gives a numeral its default type where no place's type has a coercion from the numeral's type (an untyped binding, `Any`, `Object`, `Number`, an unbounded type parameter, a receiver, a join, a result without declared type): `ZZ32`, or `ZZ64`/`ZZ` by value, or `RR64` with a radix point. So `(2.5).asRR64` is `RR64`'s getter and `(1/256).asRR64` is `QQ`'s. A type parameter fixed only by numerals takes the narrowest default holding them all, and the conversion to the default counts as no coercion when ranking. A numeral out of a bounded type's range, or rounding to infinity, is a static error, also inside a tuple at a tuple type and in result positions of `if`, `case`, `do`, `try`. A program's type without a coercion from the numeral's type refuses it. `NaturalNumeral`/`RadixPointNumeral` may appear only as a parameter type, never as a supertype. A `nat`/`int` static parameter used as a value is a `ZZ32`; a numeral coercion's four numbers are `ZZ` where nothing fixes a type and convert where a bounded number type is fixed. A `typecase` selector keeps its numeral type (R-963).
 - **Conditions:** The compiled checker. Not built: P-174's four numbers at a call and across components (F-407).
 - **Consequence:** Write a typed binding when a non-default type is wanted; expect static errors for out-of-range numerals at bounded types; do not extend the numeral types. Do not rely on the four numbers at a call or across components.
 - **Evidence:** Nine `compiler_tests` (including four `XXX` expected failures), `KindEnv.scala` `getType`, `CoercionOracle.buildCoercion`; report section 1.
 - **Could not resolve:**
-  - "rounding to an infinity, is a static error" against the skill's `compiler.md` (ledger row 980): "A numeral with a radix point at a place that fixes no type, which rounds to an infinity at `RR64`, gives `Infinity`". The entry's rule is for "a bounded number type's range"; whether `RR64` counts as bounded, and so whether row 980 still holds, is not said. Unclear wording.
+  - "rounding to an infinity, is a static error" against the skill's `compiler.md` (ledger R-980): "A numeral with a radix point at a place that fixes no type, which rounds to an infinity at `RR64`, gives `Infinity`". The entry's rule is for "a bounded number type's range"; whether `RR64` counts as bounded, and so whether R-980 still holds, is not said. Unclear wording.
   - "the conversion into the default ranks as no coercion": read as "in overload choice it counts as an exact match". Likely right.
   - "save at a call and across components (F-407)": read as "built except at a call and across components". Reads clearly enough, but which side F-407 describes is not said.
   - Tests named `XXX...` are expected failures in the harness sense (the compile must fail), resolvable from the skill.

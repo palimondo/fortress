@@ -43,4 +43,4 @@ nothing, so RR64 excludes nothing by comprises.  Measured: probes Z1 (ZZ32 pair 
 
 The library's own ground block is nevertheless a blocker for any second user declaration of
 `+ - MIN MAX` over another element type (Ac, PplusN2c: refused against :4511/:4493), since
-two instantiations of `Array` are neither ordered nor excluding (row 97) and ZZ32 <: RR64.
+two instantiations of `Array` are neither ordered nor excluding (R-97) and ZZ32 <: RR64.

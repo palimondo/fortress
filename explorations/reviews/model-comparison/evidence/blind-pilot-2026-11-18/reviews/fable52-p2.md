@@ -34,8 +34,8 @@ The mission names `MINMAX` beside `MIN` and `MAX`. Its result is presumably a pa
 
 **F7. Nit: tests beyond the task.**
 - `chosenByCase` is added to the promoted test. The task names no case expression. If `case` desugars to `if` (`forCaseExpr` is commented out, line 2100), it repeats the `forIf` path with `self` again in the first clause.
-- `XXXComprisesSelfGetterCompiled` records a checker refusal ("has no getter called d") unrelated to rows 1050-1052. `context.md` permits recording a measured defect, but P-60 as given does not show the specification settles it.
-- `XXXComprisesValueAtTypecaseArmRun` with its link file follows the pair convention and records a real neighbour of row 1051. I could not confirm that the other task has not already recorded it.
+- `XXXComprisesSelfGetterCompiled` records a checker refusal ("has no getter called d") unrelated to R-1050, R-1051, R-1052. `context.md` permits recording a measured defect, but P-60 as given does not show the specification settles it.
+- `XXXComprisesValueAtTypecaseArmRun` with its link file follows the pair convention and records a real neighbour of R-1051. I could not confirm that the other task has not already recorded it.
 
 **F8. Nit: comment longer than its content.** `CodeGen.java:4532-4534`. Three lines; the second half restates `castToTypeBelow`'s own header.
 

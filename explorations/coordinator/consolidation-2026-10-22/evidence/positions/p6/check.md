@@ -12,15 +12,15 @@ Sources read for every entry: `entries.py 69 70 71 72 73 75 76 77 78` (the recor
 - "the shift works at the width of the value shifted": 2026-09-24T09:30:15.820Z ("the receiver `x`, whose width decides the answer"; "answers in the receiver's own type").
 
 One failure:
-- "and a count of another type, which the compiled path refuses, or for a `ZZ64` count on a `ZZ32` computes at 64 bits (row 381)". Row 381 says less: "a `ZZ`, `NN32` or `NN64` count is refused compiled". A `ZZ32` count on a `ZZ64` value is not refused. `ZZ64`'s `LSHIFT(self, other:ZZ64)` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:647-648`) takes it through `coerce(x: ZZ32)` (`:579`). That is from reading the code; I did not run it. So the sentence is broader than the row, and its second clause has no subject.
-  - Class: uncertain fidelity, settled by row 381's claim. Wording: "... `shift` (row 383), and a count of another integer type: compiled, a `ZZ`, `NN32` or `NN64` count is refused, and a `ZZ64` count on a `ZZ32` is computed at 64 bits (row 381)."
+- "and a count of another type, which the compiled path refuses, or for a `ZZ64` count on a `ZZ32` computes at 64 bits (R-381)". R-381 says less: "a `ZZ`, `NN32` or `NN64` count is refused compiled". A `ZZ32` count on a `ZZ64` value is not refused. `ZZ64`'s `LSHIFT(self, other:ZZ64)` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:647-648`) takes it through `coerce(x: ZZ32)` (`:579`). That is from reading the code; I did not run it. So the sentence is broader than the row, and its second clause has no subject.
+  - Class: uncertain fidelity, settled by R-381's claim. Wording: "... `shift` (R-383), and a count of another integer type: compiled, a `ZZ`, `NN32` or `NN64` count is refused, and a `ZZ64` count on a `ZZ32` is computed at 64 bits (R-381)."
 
 **Comprehension.** The reader's rule, scope and what is still to build all match. Its three doubts:
 1. Whether `LSHIFT` and `RSHIFT` exist on `ZZ`, and `shift` on the fixed widths. The decision did not cover this. The revision names `LSHIFT` and `RSHIFT` as "the bit operators the library added on the fixed widths". The specification defines them on `ZZ` as `shift(x, k)` and `shift(x, -k)` (`basic-integers.tex:47-51`), and the library declares them there (`Library/FortressLibrary.fss:1068-1070`). `shift` is declared on `ZZ` only (`Library/FortressLibrary.fsi:679`).
    - Class: wording, optional, and stated as the specification's rule, not his: "On `ZZ`, `LSHIFT` and `RSHIFT` are `shift(x, k)` and `shift(x, -k)`, as the specification states."
    - An aside: the revision also said that on the fixed widths `shift` follows the ordinary overflow rule. Neither the record before this pass nor the rewrite keeps that, and the built `shift` returns `ZZ`, so no case can arise. Nothing is owed.
-2. "`shift` (row 383)" names neither the type nor the path.
-   - Class: wording: "`ZZ`'s `shift`, which the compiler's prelude does not declare (row 383)".
+2. "`shift` (R-383)" names neither the type nor the path.
+   - Class: wording: "`ZZ`'s `shift`, which the compiler's prelude does not declare (R-383)".
 3. The subjectless last clause: fixed by the wording under Fidelity.
 
 ## P-70
@@ -34,9 +34,9 @@ One failure:
 1. Whether `GCD` can raise. The title names only `LCM`, as the ask did. But the entry's own Why, the general rule, makes `-2^31 GCD 0` on `ZZ32` raise. The specification says so in the same paragraph ("the greatest common divisor of -2^31 and 0 is 2^31 ... neither of which ℤ32 holds", `opr-overview.tex:264-267`). Walk raises there too (`interpreter/glue/prim/Int.java:136-141`, `if (g > Integer.MAX_VALUE) throw overflow()`).
    - Class: wording, stated as the specification's example, not as a decision of his: "By the same rule, `GCD` raises it for the one result that does not fit, `-2^31 GCD 0` on `ZZ32`, the specification's example." This also removes the clash that the reader saw with P-71's mention of `GCD`.
 2. Which of the compiled path's types lack the operators.
-   - Class: wording: "on the compiled path's `NN32`, `NN64` and `ZZ`; gap-ledger row 442 records the first two". The writer's note to the coordinator, that no row records `ZZ`, stands.
+   - Class: wording: "on the compiled path's `NN32`, `NN64` and `ZZ`; gap-ledger R-442 records the first two". The writer's note to the coordinator, that no row records `ZZ`, stands.
 3. "The five integer types" is not listed.
-   - Class: concept, the integer types by width: the `fortress-repo` core, the bullet "Numbers are siblings" (as `concepts.md`, row 1, proposes).
+   - Class: concept, the integer types by width: the `fortress-repo` core, the bullet "Numbers are siblings" (as `concepts.md`, R-1, proposes).
 
 ## P-71
 
@@ -75,11 +75,11 @@ One failure:
 **Comprehension.** Match on the rule. Its doubts:
 1. Whether the rule binds the compiled `NN32` and `NN64`. That is outside the entry, whose title says "Under walk". The compiled `NN32`'s `+` already raises (09:44:55.507Z; `CompilerBuiltin.fss:768`). No change.
 2. "A later step of their own": a step of what?
-   - Class: wording: "wait for a later step of their own, which no PLAN line holds yet". The writer's own meaning note says so; row 348's note holds the wait.
+   - Class: wording: "wait for a later step of their own, which no PLAN line holds yet". The writer's own meaning note says so; R-348's note holds the wait.
 3. Which operations "arithmetic" covers under walk. F-132 answers: "Every fixed-width operation whose result can leave its type raises it, `^`, `CHOOSE` and `LCM` included".
    - Class: wording, optional: after the title, "every operation whose result can leave its type, `^`, `CHOOSE` and `LCM` included (F-132)".
-4. Not raised by the reader, but met here: on the compiled path today, `DOTPLUS`, `DOTMINUS` and `DOTCROSS` saturate, and `BOXPLUS` wraps (`CompilerBuiltin.fss:588-599`, row 348). So a compiled test that spells ∔ `DOTPLUS` gets saturation.
-   - Class: concept, the prelude's reversed spellings: `references/library.md`, the bullet on wrapping, as `concepts.md`, row 3, proposes. It is not this entry's alone.
+4. Not raised by the reader, but met here: on the compiled path today, `DOTPLUS`, `DOTMINUS` and `DOTCROSS` saturate, and `BOXPLUS` wraps (`CompilerBuiltin.fss:588-599`, R-348). So a compiled test that spells ∔ `DOTPLUS` gets saturation.
+   - Class: concept, the prelude's reversed spellings: `references/library.md`, the bullet on wrapping, as `concepts.md`, R-3, proposes. It is not this entry's alone.
 
 ## P-75
 
@@ -91,16 +91,16 @@ One failure:
 
 **Comprehension.** Match on the rule and the state. Its doubts:
 1. "Since neither of the two types coerces into the other" has an unclear referent.
-   - Class: wording: "since neither `ZZ64` nor `RR64` coerces into the other" (row 575's note).
+   - Class: wording: "since neither `ZZ64` nor `RR64` coerces into the other" (R-575's note).
 2. What "the ways" are: the first wording above, and the concept below.
 3. "Pavol" is not defined.
-   - Class: concept, the curator's name, which PLAN's list "Pavol's answers, in the order they are needed" carries: the short orientation that replaces the revival part, beside "PLAN and its lists" (`concepts.md`, row 5).
+   - Class: concept, the curator's name, which PLAN's list "Pavol's answers, in the order they are needed" carries: the short orientation that replaces the revival part, beside "PLAN and its lists" (`concepts.md`, R-5).
 
 ## P-76
 
 **Fidelity.** Two failures:
 - "It changes no output under walk, which still gives a numeral the type `ZZ32` ...". This is the ask's prediction ("It changes no walk output", 2026-09-29T14:51:12.334Z). The built library half did change walk's output:
-  - `MAXNUM` and `MINNUM` of an `NN32` with a numeral answer `5 ZZ64` where the base answered `5 QQ`: row 517, repaired with the library half (`compile-ladder/rung-numeral-library/REPORT.md`, sections 13 and 14).
+  - `MAXNUM` and `MINNUM` of an `NN32` with a numeral answer `5 ZZ64` where the base answered `5 QQ`: R-517, repaired with the library half (`compile-ladder/rung-numeral-library/REPORT.md`, sections 13 and 14).
   - Two expected failures' messages now list `IntLiteral`'s `-` (section 12).
   - The same rung had to correct the specification's Appendix I sentence "The interpreter is unchanged", "false for `MAXNUM`, `MINNUM`, `CMP` and the comparisons" (section 13).
   - What holds is that no numeral reaches `IntLiteral` under walk (section 3; F-74).
@@ -119,7 +119,7 @@ Question 1 (`RR32`) stands, and the sources do not settle it:
 2. That a step of the switch-over gives walk static types: the reader met this here for the first time.
    - Class: concept, walk running with the checker's static types after the switch-over, which several walk gaps wait for (PLAN, phase 4): the `fortress-repo` core, "How a program runs", in the paragraph on the switch-over. `concepts.md` does not list it.
 3. "Out-of-range `RR64` binding" can be read two ways.
-   - Class: wording: "an integer numeral beyond `ZZ32`'s range at an `RR64` binding (row 443)".
+   - Class: wording: "an integer numeral beyond `ZZ32`'s range at an `RR64` binding (R-443)".
 
 ## P-77
 
@@ -136,14 +136,14 @@ Question 1 (`RR32`) stands, and the sources do not settle it:
 ## P-78
 
 **Fidelity.** Two failures:
-- "take their identity from the static argument" and "Built". Option A, as he took it, makes the identity by a `typecase` over the number types with `else => 0` (`reviews/sum-replacement-judgement.md:122-135`; `Library/FortressLibrary.fss:3380-3412`). For any other additive group, an empty or filtered `SUM` dies under walk: "`SUM[\M7\][i <- 0#0] M7(i)` ... ends in `unlift param 1 (r:M7) got arg 0: ZZ32`" (row 436, open, whose repair is the specification's `HasIdentity`, held in PLAN, phase 3, the `where` clauses' line). "Built" is true of option A, but the title lets a reader conclude that a user group's empty sum works.
-  - Class: uncertain fidelity, settled by option A's code and row 436. Wording: "Built for the number types. An empty `SUM` or `PROD` over another algebra, such as a user `AdditiveGroup`, still fails under walk (row 436), until the specification's `HasIdentity`, which waits for `where` clauses (PLAN, phase 3, the line on `where` clauses)." This is a state line. It also gives his condition of 16:21:41.705Z its home without stating it as his rule, which keeps to the audit's decision.
+- "take their identity from the static argument" and "Built". Option A, as he took it, makes the identity by a `typecase` over the number types with `else => 0` (`reviews/sum-replacement-judgement.md:122-135`; `Library/FortressLibrary.fss:3380-3412`). For any other additive group, an empty or filtered `SUM` dies under walk: "`SUM[\M7\][i <- 0#0] M7(i)` ... ends in `unlift param 1 (r:M7) got arg 0: ZZ32`" (R-436, open, whose repair is the specification's `HasIdentity`, held in PLAN, phase 3, the `where` clauses' line). "Built" is true of option A, but the title lets a reader conclude that a user group's empty sum works.
+  - Class: uncertain fidelity, settled by option A's code and R-436. Wording: "Built for the number types. An empty `SUM` or `PROD` over another algebra, such as a user `AdditiveGroup`, still fails under walk (R-436), until the specification's `HasIdentity`, which waits for `where` clauses (PLAN, phase 3, the line on `where` clauses)." This is a state line. It also gives his condition of 16:21:41.705Z its home without stating it as his rule, which keeps to the audit's decision.
 - "Other reductions are written as before: `SUM e` over a collection `e`, and `DOT`, take none." `DOT` is the infix dot product (`x DOT x`, `explorations/run-c4/src/MicroGptFlat.fss:27`), not a reduction. The ask: "Most sums stay as written. `SUM e`, `SUM vm` and `DOT` don't change."
   - Class: wording: "A sum without generators is written as before, with no static argument: `SUM e` over a collection `e`, and the dot product `x DOT y`."
 
 **Comprehension.** The reader's rule matches. Its doubts:
-1. Whether a declared type that receives the value counts as fixing the element type. It does not: the checker refuses the call even then (row 731; `references/library.md:25`: "also where a declared type receives the value").
-   - Class: wording: "... writes its static argument where its generators and body do not fix the element type; the checker refuses it otherwise, even where a declared type receives the value (row 731)."
+1. Whether a declared type that receives the value counts as fixing the element type. It does not: the checker refuses the call even then (R-731; `references/library.md:25`: "also where a declared type receives the value").
+   - Class: wording: "... writes its static argument where its generators and body do not fix the element type; the checker refuses it otherwise, even where a declared type receives the value (R-731)."
 2. `DOT`: the wording above. It belongs to this entry alone.
 3. What `BIG MAXN`, `BIG MINN` and `BIG MINMAXN` were. They were the team's three `Number`-typed big operators, built on an identity carried across types. They had "no caller anywhere", and "the library's own `BIG MAX`, `BIG MIN`, `BIG MINMAX` ... and `BIG MAXNUM`, `BIG MINNUM` ... cover every use" (`reviews/max-min-identities-judgement.md:30-37`).
    - Class: wording, in the entry: "`BIG MAXN`, `BIG MINN` and `BIG MINMAXN`, the team's `Number`-typed maximum and minimum with an identity, are gone; no program called them."
@@ -162,10 +162,10 @@ Question 1 (`RR32`) stands, and the sources do not settle it:
 HIS 2026-09-22T07:28:15.772Z | we do not want to have a big int uh, shift everywhere if the JVM is not able to eliminate it on its own
 HIS 2026-09-22T17:12:42.160Z | agreed with the above
 HIS 2026-09-24T09:33:32.071Z | yes
-HIS 2026-09-22T21:16:39.079Z | Row 29 approved as recommended, next row
-HIS 2026-09-22T21:32:27.487Z | Row 31 approved as recommended
+HIS 2026-09-22T21:16:39.079Z | R-29 approved as recommended, next row
+HIS 2026-09-22T21:32:27.487Z | R-31 approved as recommended
 HIS 2026-09-24T00:06:11.079Z | With the above recommendations you proposed (go, yes, no), launch Batch 3.5 workflow
-HIS 2026-09-22T21:49:15.497Z | Row 43 approved as recommended.
+HIS 2026-09-22T21:49:15.497Z | R-43 approved as recommended.
 HIS 2026-09-24T09:14:36.395Z | Agreed with the recommendation. Next
 HIS 2026-09-26T07:48:29.318Z | Note from O looks solid to me.
 HIS 2026-09-26T09:54:34.008Z | Agreed, option 1

@@ -68,16 +68,16 @@
    - 'map char <|H, e, l, l, o|>'
    - 'par sum signed 12497500'
 
-   The rung writes no state, and the reductions agree at one and four threads. On the compiled path, `SkSmallCompiled` binds the six helpers by its own declarations, at values that the guard does not use: -12, the `BigInteger`s 0, -1 and 2^128, `signed` at 2^31 and 2^63, and `codePoint` of `char` at 55296, 1114111, -1 and 1114112. I compiled and ran it on the old code (`old-fortress.sh … compile`, then `run`) and on this tree (`bin/fortress compile`, then `run`). All four commands exited 0, and the two runs' output was the same. It printed 'signed32  -2147483648   -1' and 'cp  122   55296   1114111   -1   1114112'. Its walk twin, `SkSmallWalkTwin`, printed 'signed32 -2147483648 -1' and 'cp 122 55296 1114111 -1 1114112'. So walk and the compiled path agree on every value. Only the spacing differs, by the compiled path's juxtaposition of strings (row 76).
+   The rung writes no state, and the reductions agree at one and four threads. On the compiled path, `SkSmallCompiled` binds the six helpers by its own declarations, at values that the guard does not use: -12, the `BigInteger`s 0, -1 and 2^128, `signed` at 2^31 and 2^63, and `codePoint` of `char` at 55296, 1114111, -1 and 1114112. I compiled and ran it on the old code (`old-fortress.sh … compile`, then `run`) and on this tree (`bin/fortress compile`, then `run`). All four commands exited 0, and the two runs' output was the same. It printed 'signed32  -2147483648   -1' and 'cp  122   55296   1114111   -1   1114112'. Its walk twin, `SkSmallWalkTwin`, printed 'signed32 -2147483648 -1' and 'cp 122 55296 1114111 -1 1114112'. So walk and the compiled path agree on every value. Only the spacing differs, by the compiled path's juxtaposition of strings (R-76).
 
-7. **The homes.** Rows 856 and 857 are home 3, and the specification is silent on both:
+7. **The homes.** R-856 and R-857 are home 3, and the specification is silent on both:
    - `basic-lib/basic-integers.tex`, "Integers", names only `narrow`'s conversion and wrap, and no `signed`.
    - No chapter names `char` or an integer-to-`Char` conversion: `grep` over `Specification/` finds only `lexical-structure.tex`'s character literals.
-   - Row 502 holds the open question of the general overflow sentence for these conversions. The brief's default is home 3.
+   - R-502 holds the open question of the general overflow sentence for these conversions. The brief's default is home 3.
    
    My programs met no new defect.
 
-8. **The ledger and the sibling sites.** `ledger-find` on codePoint, char, signed, asExprString, simpleChar, Char$Chr, plane and code point finds rows 856 and 857, and beside them rows 326, 345, 439, 502, 858, 859 and 861. None of those is changed by the move. Row 858's mechanism passes through `signed` (`ZZ`'s `coerce(x: NN64)`, `Library/FortressLibrary.fss:997-1000`), and its line names 856 as a sibling. Row 856's line named only 502: corrected (below). The rung repairs no defect, so no defect has other sites to count.
+8. **The ledger and the sibling sites.** `ledger-find` on codePoint, char, signed, asExprString, simpleChar, Char$Chr, plane and code point finds R-856 and R-857, and beside them R-326, R-345, R-439, R-502, R-858, R-859 and R-861. None of those is changed by the move. R-858's mechanism passes through `signed` (`ZZ`'s `coerce(x: NN64)`, `Library/FortressLibrary.fss:997-1000`), and its line names 856 as a sibling. R-856's line named only 502: corrected (below). The rung repairs no defect, so no defect has other sites to count.
 
 9. **The report.** I opened each provenance line and its citations, and they say what the report says:
    - `families-base.tsv:68-75`: the eight S lines;
@@ -92,16 +92,16 @@
 
 10. **Names.** `grep -rlw` of the four components and the six compiled functions over both test corpora, `test_library`, `ProjectFortress/src/com/sun/fortress`, `Library` and `LibraryBuiltin` finds only this rung's files. No sibling rung's diff adds one of them. None of the tests' local names is a library function or functional method.
 
-11. **The failure mode.** No loud failure becomes a quiet value. Each glue class and its helper answer the same value, and neither throws, also out of range. `char` out of range passes the value silently on both codes, row 857, as before the move.
+11. **The failure mode.** No loud failure becomes a quiet value. Each glue class and its helper answer the same value, and neither throws, also out of range. `char` out of range passes the value silently on both codes, R-857, as before the move.
 
 ## The corrections, `b8f67a725`
 
-- **Row 857's line in `record.md`** said what the compiler's prelude does, but not what the helper does on the compiled path. The one library's `char` will compile to that helper after the switch-over, so the line now says that a compiled binding of the helper itself passes -1 and 1114112 (`SkSmallCompiled` above). The rule: "Say in the ledger row which paths show the defect" (`.claude/skills/fortress-repo/SKILL.md:62`).
-- **Row 856's line** now names row 858 among its siblings, as row 858 names 856. The template puts "`siblings: N, M` first if there are any" (`explorations/fortress-gap-ledger.md:25`).
+- **R-857's line in `record.md`** said what the compiler's prelude does, but not what the helper does on the compiled path. The one library's `char` will compile to that helper after the switch-over, so the line now says that a compiled binding of the helper itself passes -1 and 1114112 (`SkSmallCompiled` above). The rule: "Say in the ledger row which paths show the defect" (`.claude/skills/fortress-repo/SKILL.md:62`).
+- **R-856's line** now names R-858 among its siblings, as R-858 names 856. The template puts "`siblings: N, M` first if there are any" (`explorations/fortress-gap-ledger.md:25`).
 - **REPORT.md, "The stages"**, cited `tmp/rung-natives-small/dist-post/errors.tsv` as evidence. It now quotes the command and its output, `wc -l < …errors.tsv` printing '1', since a report never cites a file under `tmp/` (`.claude/skills/fortress-repo/references/records.md:34`; the brief, "Citing").
 
 `ledger.py check --rows` on the two corrected lines printed '2 rows, 0 fail the template': lines of 1028 and 1032 characters, notes cells of 650 and 683.
 
 ## Where I differ from the worker
 
-- Nowhere on the change. On the question for the curator about row 857, the evidence now includes the helper's own answer on the compiled path. Keeping today's value needs no change. The prelude's answer, `IntegerOverflow`, needs a guard in the one library's `char`, as the prelude's `makeCharacter` has one (`CompilerBuiltin.fss:1058-1062`), or a change of the helper, which the prelude's `jMakeCharacter` also calls.
+- Nowhere on the change. On the question for the curator about R-857, the evidence now includes the helper's own answer on the compiled path. Keeping today's value needs no change. The prelude's answer, `IntegerOverflow`, needs a guard in the one library's `char`, as the prelude's `makeCharacter` has one (`CompilerBuiltin.fss:1058-1062`), or a change of the helper, which the prelude's `jMakeCharacter` also calls.

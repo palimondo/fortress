@@ -30,7 +30,7 @@ The specification already says "self parameter" for the parameter named `self` o
 
 ### 2.4 Appendix I
 
-One entry before "Passages not yet revised", `changes.tex:3296-3412`: affected sections, change, rationale (P-146 by its date, 13 October 2026, and the default by its date, 14 October 2026; the library's 29 bodies; Scala's rule; the team's `XXX10k`; Naden; the 2019 paper's reason for the confinement), effect (the checker; walk unchanged and loading what the rule refuses; the code generator's `VerifyError`, row 695), the original text of `var-ref.tex` quoted and `traits.tex:486` named, and route C.
+One entry before "Passages not yet revised", `changes.tex:3296-3412`: affected sections, change, rationale (P-146 by its date, 13 October 2026, and the default by its date, 14 October 2026; the library's 29 bodies; Scala's rule; the team's `XXX10k`; Naden; the 2019 paper's reason for the confinement), effect (the checker; walk unchanged and loading what the rule refuses; the code generator's `VerifyError`, R-695), the original text of `var-ref.tex` quoted and `traits.tex:486` named, and route C.
 
 The calculi of Appendix A are untouched, with no new callout: they type `self` as the trait and admit no self type, which their existing callouts already say they predate (the judgement, section 5, "Specification").
 
@@ -38,7 +38,7 @@ The calculi of Appendix A are untouched, with no new callout: they type `self` a
 
 - To P-146's letter, without the default: the widened reading goes (the second form of a self-type parameter, in `SelfParamDisambiguator.throughBound` and its environment, and the text's "or by a trait with a self-type parameter that `T` extends at `X`"), and rule (b) then refuses the two `Containment` mixins' extension of `Containment[\T\]` until their text changes. `SelfTypeMixinBound` turns red, `XXXSelfTypeMixinExtenderWrong` red ("Saw wrong failure").
 - To the Working Draft: rule (a), the confinement and rule (b) go; the 29 library bodies are refused again by the checker (the distance's S1 and R4 classes, 29 sites).
-- To route C or way 5, the team's clause: the self-typed traits of the library carry `comprises X`, under which the idiom of `var-ref.tex:64-69` types `self` and rule (a) is not reached; that needs the clause on the seven traits, walk's row 407 repaired first, and leave in `traits.tex` for a static parameter as a listed type, which Welterweight's grammar does not admit (the judgement, section 3, "Way 5"). The entry's Route C item says so.
+- To route C or way 5, the team's clause: the self-typed traits of the library carry `comprises X`, under which the idiom of `var-ref.tex:64-69` types `self` and rule (a) is not reached; that needs the clause on the seven traits, walk's R-407 repaired first, and leave in `traits.tex` for a static parameter as a listed type, which Welterweight's grammar does not admit (the judgement, section 3, "Way 5"). The entry's Route C item says so.
 
 ## 4. What it bends
 

@@ -1,6 +1,6 @@
 # Judge, rung C (`rung-library-comments`): ruling on the first skeptic's refusal
 
-At the gather (2026-09-22) the provisional row 354 this text cites became ledger row 359: rung L, earlier in manifest order, took 354 to 358.
+At the gather (2026-09-22) the provisional R-354 this text cites became ledger R-359: rung L, earlier in manifest order, took 354 to 358.
 
 **Decision: repair.** The skeptic's refusal ground holds: comment 2's words "a number or"
 (`Library/FortressLibrary.fss:2672`, `.fsi:1662`) claim what neither the design record nor the
@@ -28,8 +28,8 @@ colliding with AdditiveGroup's +(self, other: T)".
 "a user operator between a rank-3 array and something on the numeric side (C4's plane-wise `+`)".
 The explainer it points at, `explorations/coordinator/postmortem-2026-09-19/library-findings-explained.md:201-203`:
 "For C4: today the plane-wise `+` loads even without the clause … The clause is what makes it legal
-rather than lucky". And the design that put the clause there, ledger row 341's settled note
-(`explorations/fortress-gap-ledger.md` row 341): "scalar extension in the block's place; `Matrix + Array3`
+rather than lucky". And the design that put the clause there, ledger R-341's settled note
+(`explorations/fortress-gap-ledger.md` R-341): "scalar extension in the block's place; `Matrix + Array3`
 and `Array3 Array3` as nat-typed top-level operators beside the sized products … legal under the
 `Array3` exclusion". In every one of these the operator the clause licenses is the plane-wise `+`
 between a `Matrix` and an `Array3`, and the (number, array) case is the scalar block's. "A number"
@@ -51,7 +51,7 @@ is the worker's addition; no cited source says it.
   `AdditiveGroup`'s `+`. The sentence "can be declared" is false for "a number".
 
 **The language side, so that the repair does not over-claim the other way.** The refusal in B1/B3 is
-row 341's check, `OverloadedFunction.java:498-500` ("non-ground types need exclusion") with the
+R-341's check, `OverloadedFunction.java:498-500` ("non-ground types need exclusion") with the
 message at `:520-528`. Read at the instantiation `T = RR64, I = (ZZ32,ZZ32,ZZ32)`, the user's pair is a
 more specific overloading of the block's by the Subtype Rule
 (`Specification/advanced/overloading.tex:161-166`); read by the static-parameter sentence
@@ -87,8 +87,8 @@ owed, because it is not an implementation defect. What the corrected sentence cl
 
 The worker wrote that the interpreter "does not check a user declaration's overloading against the
 library's". The explainer's sentence it came from says a *single* user declaration
-(`library-findings-explained.md:201-203`), and row 341's own trigger is "two or more declarations of
-one name with a trait-typed operand in the non-self position" (`fortress-gap-ledger.md` row 341). The
+(`library-findings-explained.md:201-203`), and R-341's own trigger is "two or more declarations of
+one name with a trait-typed operand in the non-self position" (`fortress-gap-ledger.md` R-341). The
 fixture declares two (`ArrayOperatorVocabulary.fsi:6-7`), so the check runs: A2 and A4 refuse it
 cold without the clause, A3 and A5 pass it warm. The worker's own gated run
 (`probes/gated-tests-postedit.txt:16-26`) followed other post-edit walks on the worktree's caches,
@@ -116,7 +116,7 @@ fixture itself rather than on the skeptic's `SkA3Mat.fss`.
 
 `grep -rn -i -w 'span\|spans\|source location\|source locations' Specification/basic Specification/basic-lib Specification/advanced`
 prints exactly `basic/components/source-code.tex:39` (the concatenation sentence) and
-`basic/operators/opr-overview.tex:234-236` (spans of real numbers, intervals). Home 3 for row 354
+`basic/operators/opr-overview.tex:234-236` (spans of real numbers, intervals). Home 3 for R-354
 stands; the report shows the grep.
 
 ## 5. record.md FACTS line 1 and the suites decision
@@ -128,12 +128,12 @@ ends, the checker's 253 lines identical after remapping) is stronger than a suit
 batch record's obligation is the suites (`CLIMB-BATCH-3.md:112`), and a record line that says "by
 the batch's rule" names the wrong one. FACTS line 1 names both, and follows comment 2's new text.
 
-## 6. The skeptic's two row-341 appends: adopted, the second reframed
+## 6. The skeptic's two R-341 appends: adopted, the second reframed
 
 Both are measured, both captures are committed `.txt` files, and the specification says nothing
 about caches; they are home 3 as notes on the row that owns the check. The first (F3, the clause
 pinned only on a cold cache) goes in as the skeptic drafted it. The second (the number pair refused
-against the block) goes in with section 1's framing: the refusal is row 341's check, the pair's
+against the block) goes in with section 1's framing: the refusal is R-341's check, the pair's
 language-level standing waits on the static-parameter sentence, and the note does not say the
 number case "cannot be declared" in the language. Finished text is in instruction 6.
 
@@ -146,10 +146,10 @@ round.
 ## 8. The homes, ruled
 
 - F1: repaired in the round; no assertion (section 1).
-- F3: home 3, row-341 append 1.
-- The number pair against the block: home 3, row-341 append 2.
-- D1: home 3, row 354, with the grep now shown.
-- D2 (row 49 in argument position): the specification settles it
+- F3: home 3, R-341 append 1.
+- The number pair against the block: home 3, R-341 append 2.
+- D1: home 3, R-354, with the grep now shown.
+- D2 (R-49 in argument position): the specification settles it
   (`aggregate.tex:129-137`), so home 2 is owed and no XXX file exists. Both agree why: an XXX file in
   `ProjectFortress/tests/` breaks this rung's byte-identical obligation and rung R's declared 385
   (`CLIMB-BATCH-3.md:158`). It is the gather's to place, and it reaches Pavol.
@@ -163,7 +163,7 @@ round.
 - F6: the static-parameter sentence would refuse the fixture's plane-wise `+` whatever the exclusion;
   already Pavol's (`CLIMB-BATCH-3.md:164`). The comment is right to say nothing of it.
 - F7: "no Array3 can be an additive group" is the language's rule (`traits.tex:218-222`), unchecked
-  by the interpreter at declaration (row 293). No change.
+  by the interpreter at declaration (R-293). No change.
 - The one walk/compiled divergence the skeptic found, `SkVecScalarRevC.fss`: the compiled prelude's
   `ZZ32Vector` block has one operand order (`Library/CompilerLibrary.fsi:186-190`) where the library
   has both. The specification is silent (section 3). The skeptic recommends no row because the
@@ -219,7 +219,7 @@ Line numbers are this branch's at `832e09d5c`; nothing in the repair moves a lin
    c. Section 1 item 2 (`:27-36`): the quoted comment becomes the text of instruction 1.
    d. Section 4 item 2 (`:118-123`): replace the last two sentences ("That is the interpreter,
       which does not check … was not measured") with, in this order: the fixture declares two `+`
-      (`ArrayOperatorVocabulary.fsi:6-7`), which is row 341's trigger, so the interpreter checks the
+      (`ArrayOperatorVocabulary.fsi:6-7`), which is R-341's trigger, so the interpreter checks the
       pair against the library's on a cold cache and refuses it without the clause
       (`probes/skeptic/SkArray3Exclusion.txt` A2, A4) while a warm cache passes it (A3, A5); the
       rung's earlier gated run (`probes/gated-tests-postedit.txt:16-26`) met a warm cache, and the
@@ -251,14 +251,14 @@ Line numbers are this branch's at `832e09d5c`; nothing in the repair moves a lin
    them and gates the batch once after the merge, against the batch record's obligation of both
    suites byte-identical (`CLIMB-BATCH-3.md:112`)". Add `probes/gated-cold-postrepair.txt` beside the
    `walk` evidence.
-6. **record.md, gap ledger: two appends to row 341**, under a heading "**Row 341** — append to the
-   notes, do not renumber", after the row 49 note:
+6. **record.md, gap ledger: two appends to R-341**, under a heading "**R-341** — append to the
+   notes, do not renumber", after the R-49 note:
    > Rung C of climb batch 3 (2026-09-22, its skeptic) measured that the same warm-cache mask hides the removal of `Array3`'s `excludes AnyAdditiveGroup` from the gated `ProjectFortress/tests/ArrayOperatorsBesideLibrary.fss`: with `AnyAdditiveGroup` deleted from the clause in both library files, a cold cache rejects the fixture's plane-wise `+` (`test_library/ArrayOperatorVocabulary.fss:9-10`) against `AdditiveGroup`'s `+(self, other: T)` (`Library/FortressLibrary.fss:333`), and the same run repeated on that cache passes; so the gate pins the clause only when this test meets a cold library cache, which was not measured for `ant testSystem`. Probe: `compile-ladder/rung-library-comments/probes/skeptic/SkArray3Exclusion.txt` A2-A5, scratch libraries in `scratch-libraries.txt`.
 
    > The same rung measured the (number, `Array3`) slot. The generic scalar block (`02d09a39f`; `Library/FortressLibrary.fss:4509-4516` on rung C's branch) holds it for every `Array3`, since `Array3` is an `Array` (`:2666-2669`, `:1991-1992`), and a user pair `opr +[\nat a,nat b,nat d\](y: RR64, t: Array3[\RR64,0,a,0,b,0,d\])` with its mirror is refused on a cold cache by this row's check (`OverloadedFunction.java:498-500`) against the block's `opr +[\T extends Number, I\](x: Array[\T,I\], y: T)` (`:4509`), with or without `Array3`'s `AnyAdditiveGroup` exclusion; it loads once the block's two `+` declarations are removed, again with or without the exclusion, and passes on a warm cache. Read at the instantiation `T = RR64, I = (ZZ32,ZZ32,ZZ32)` the pair is a more specific overloading of the block's by the Subtype Rule (`advanced/overloading.tex:161-166`); read by the static-parameter sentence (`basic/overloading.tex:100-104`) it is an error, as is every generic user operator against the library's; that sentence is Pavol's (`CLIMB-BATCH-3.md:164`), and the row's own over-strictness is what refuses the pair here. This is why rung C's comment on the `Array3` clause names the lower-rank case only. Probe: `SkArray3Exclusion.txt` B1-B6 (`SkA3Num.fss`, `SkA3NumVocab.fsi`/`.fss`).
 7. **record.md, handover line (`:28`).** After "the reason for `Array3`'s `excludes AnyAdditiveGroup`"
    add "(the lower-rank case; its 'a number' was removed on the skeptic's measurement)", and after
-   "appended the argument-position form to row 49" add "and two cold-cache notes to row 341".
+   "appended the argument-position form to R-49" add "and two cold-cache notes to R-341".
 8. **The tracked-paths check** of the shared prefix over REPORT.md and record.md, and over JUDGE.md
    and SKEPTIC.md as well; fix or explain every line.
 9. **Commit and push** after instructions 1-3 and again after 4-8, on `wip/rung-library-comments`
@@ -269,10 +269,10 @@ Line numbers are this branch's at `832e09d5c`; nothing in the repair moves a lin
 - The wording decision of section 1, taken under a silent specification, with its alternative.
 - The clause's language-level standing: under the check the tree runs it licenses the plane-wise
   `+`; under the static-parameter sentence nothing generic is licensed; under the Subtype Rule read
-  at an instantiation the number pair is a legal refinement the interpreter refuses (row 341). The
+  at an instantiation the number pair is a legal refinement the interpreter refuses (R-341). The
   sentence is already his (`CLIMB-BATCH-3.md:164`); the comment describes the checked design.
 - F5's margin notes, which lean the other way and were not on the record when the clause was decided.
-- D2: a specification-settled defect (row 49 in argument position) with no XXX file, deferred by
+- D2: a specification-settled defect (R-49 in argument position) with no XXX file, deferred by
   this rung's byte-identical obligation and rung R's declared 385; the gather places it.
 - The unrepaired divergence of section 9 (`CompilerLibrary.fsi:186-190`), no row by the library route.
 - The suites were not run in C, by the prefix against the batch record; the gate confirms the

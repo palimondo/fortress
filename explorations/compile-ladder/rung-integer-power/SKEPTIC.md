@@ -4,9 +4,9 @@ The head judged is `1059606f1`, the worker's last commit. My commits on `wip/run
 
 - `1cff513e5`: the worker's `REPORT.md` and `record.md`, written byte for byte from the run's journal by `journal-text.py` (both exited 0).
 - `f39076fa8`: a correction of three messages of the walk test (finding 4).
-- `4ae8b80ea`: the compiled half of row 441 gets its gated expected-failure test (finding 5).
+- `4ae8b80ea`: the compiled half of R-441 gets its gated expected-failure test (finding 5).
 - `57142f4c9`: corrections of `REPORT.md` and `record.md` (findings 1 to 3, 6 and 7).
-- `2f78e98ce`: row 791's repair measured (finding 8).
+- `2f78e98ce`: R-791's repair measured (finding 8).
 - this file.
 
 **Verdict: approved.** The change does what P-153 and the rung's section ask, and the record is honest once corrected. No fix of mine changes code or a decision the worker argued for, and none is contested.
@@ -58,7 +58,7 @@ The order is as `tests-writing.md`, "The order", gives it: `failureWasRecorded` 
 - **The tests and demos.** The team lines are those of fork 15, a `.0` on each base numeral and nothing else (`git diff` of the six files).
 - **The specification.**
   - The method entry's three sentences and the two boxes say what P-153 says.
-  - The Appendix I entry gives the change, its reason, the way back, the decision with its date (P-153's commit `d3b5b812d`, 2026-10-20) and the departures with their rows (441, 523).
+  - The Appendix I entry gives the change, its reason, the way back, the decision with its date (P-153's commit `d3b5b812d`, 2026-10-20) and the departures with their rows (R-441, R-523).
   - P-96 asks for "a repository document" holding the full reasoning. The entry cites the Fable judgement and the probe's report, as `14e91723f` cited its rung's report.
 
 ### 1.4 Precedent
@@ -96,22 +96,22 @@ Equal in both: 'ZZ32 2^31 raises IntegerOverflow', 'ZZ32 (-2)^31 = -2147483648 :
 
 Every value on the new code is what contract E gives.
 
-`SkPowCompiled.fss`, compiled and run on the old code and the new, printed the same lines: '2^(-1) =  0', '(-1)^(-1) =  -1', 'strToInt =  123', 'PASS'. The compiled path's own library is untouched, so walk and the compiled path now disagree at `2^(-1)`. The specification answers that the compiled path is wrong, which is row 441's compiled half (finding 5).
+`SkPowCompiled.fss`, compiled and run on the old code and the new, printed the same lines: '2^(-1) =  0', '(-1)^(-1) =  -1', 'strToInt =  123', 'PASS'. The compiled path's own library is untouched, so walk and the compiled path now disagree at `2^(-1)`. The specification answers that the compiled path is wrong, which is R-441's compiled half (finding 5).
 
-`SkPowCompiledWide.fss` and `SkPowCompiledNN.fss`, compiled on the head: 'Could not check call to operator ^' at a `ZZ64` base and at a `ZZ32` base with an `NN32` exponent. These come from the compiled prelude, which declares a power only at `ZZ32`, `NN32` and `NN64` over their own type (`CompilerBuiltin.fsi:267`, `:326`, `:385`). They predate the rung, and row 442 holds them.
+`SkPowCompiledWide.fss` and `SkPowCompiledNN.fss`, compiled on the head: 'Could not check call to operator ^' at a `ZZ64` base and at a `ZZ32` base with an `NN32` exponent. These come from the compiled prelude, which declares a power only at `ZZ32`, `NN32` and `NN64` over their own type (`CompilerBuiltin.fsi:267`, `:326`, `:385`). They predate the rung, and R-442 holds them.
 
-`SkRow747.fss`, the worker's shape, compiled on the old code: 'Variable __cond is not defined.', 'File SkRow747.fss has 1 error.'. This confirms that the compiled path cannot state row 747.
+`SkRow747.fss`, the worker's shape, compiled on the old code: 'Variable __cond is not defined.', 'File SkRow747.fss has 1 error.'. This confirms that the compiled path cannot state R-747.
 
 `SkBiCG.fss` and `SkBiCG2.fss` are the demos with their timing line written `asFloat(t) / 1000000000.0`, run on the head. Both exit with rc 0 after their 29 residuals, BiCGSTAB with 'elapsed time 62581849885 ns ( 62.581849885 s)' (finding 8).
 
 ### 1.7 The homes, the ledger and the sibling sites
 
-- `ledger.py find --cites` on each edited native lists rows 336, 350, 445, 502, 525, 441 and 578.
+- `ledger.py find --cites` on each edited native lists R-336, R-350, R-445, R-502, R-525, R-441 and R-578.
 - My `ledger-find` searches covered "power", "DivisionByZero", "strToInt", "exponent", "Pow", "BiCGSTAB", "nanoTime" and "ZZ64 RR64 asFloat".
-- Row 336 (walk's division by zero is a raw `ArithmeticException`) is a sibling. Its fix names the helper the rung adds, `Int.divisionByZero()`, but it is not this rung's repair: a note (finding 7).
-- Row 533 names a declaration the rung changes (finding 3).
-- Row 578 is the numeral object's `ZZ32` (finding 2).
-- The other path: `jIntExp` (row 523) is phase 4's.
+- R-336 (walk's division by zero is a raw `ArithmeticException`) is a sibling. Its fix names the helper the rung adds, `Int.divisionByZero()`, but it is not this rung's repair: a note (finding 7).
+- R-533 names a declaration the rung changes (finding 3).
+- R-578 is the numeral object's `ZZ32` (finding 2).
+- The other path: `jIntExp` (R-523) is phase 4's.
 - The only other integer `Pow` with a float result is the unbound `ZZ32$Pow` (`ZZ32.java:201-211`).
 
 ### 1.8 The report
@@ -120,7 +120,7 @@ The five provenance lines were opened with `sed -n` at their lines on the base a
 
 The whole-suite runs are `ant testSystem` and `ant testSpecData` on `0bf22171b`'s code, which is the head's code: my commits change no Java, Scala or library line.
 
-F-84 and row 533 were missing from the sentences made false (finding 3). The record's FACTS entry overclaimed (finding 2).
+F-84 and R-533 were missing from the sentences made false (finding 3). The record's FACTS entry overclaimed (finding 2).
 
 ### 1.9 Competing declarations
 
@@ -141,10 +141,10 @@ Each quiet wrong value of the base now throws:
 ## 2. Findings and fixes
 
 1. **The count's array sites are 19, not 17** (`REPORT.md`, section 4, at `1059606f1`). The arithmetic is 22 = 1 + 19 + 2 (`cc-post/run.txt:29-67`). Correction, `57142f4c9`.
-2. **Walk's numeral power does not answer its own type.** At `1059606f1`, `record.md`'s FACTS entry said the contract "holds at ... and the numeral type", and `REPORT.md`, section 12, said "Under walk ... every integer power answers its base's own type". The worker's own probe printed '0 : ZZ32' for `IntLiteral^3`, and its test asserts the value only for that reason. That is row 578's defect: the object's arithmetic answers `ZZ32` (`IntLiteralValue` pins it). The FACTS entry, section 12, section 2's explanation and the revival change now name row 578. Correction, `57142f4c9`.
+2. **Walk's numeral power does not answer its own type.** At `1059606f1`, `record.md`'s FACTS entry said the contract "holds at ... and the numeral type", and `REPORT.md`, section 12, said "Under walk ... every integer power answers its base's own type". The worker's own probe printed '0 : ZZ32' for `IntLiteral^3`, and its test asserts the value only for that reason. That is R-578's defect: the object's arithmetic answers `ZZ32` (`IntLiteralValue` pins it). The FACTS entry, section 12, section 2's explanation and the revival change now name R-578. Correction, `57142f4c9`.
 3. **Two sentences made false were not listed.**
-   - F-84: "Left: `QQ`'s power (rows 438, 445)." Both rows close.
-   - Row 533's claim names the tie of `RR64`'s `opr ^(self, b:RR64)` with `MultiplicativeRing`'s `opr ^(self, other:ZZ64)`. The second is now `abstract opr ^(self, other:AnyIntegral): T` (`Library/FortressLibrary.fsi:283`), with `RR64`'s new `opr ^(self, b:AnyIntegral):RR64` (`:366`) beside it. `IntLiteral` coerces into `AnyIntegral` (`fsi:443`). Whether the tie stays is not measured, and the gather's note says so.
+   - F-84: "Left: `QQ`'s power (R-438, R-445)." Both rows close.
+   - R-533's claim names the tie of `RR64`'s `opr ^(self, b:RR64)` with `MultiplicativeRing`'s `opr ^(self, other:ZZ64)`. The second is now `abstract opr ^(self, other:AnyIntegral): T` (`Library/FortressLibrary.fsi:283`), with `RR64`'s new `opr ^(self, b:AnyIntegral):RR64` (`:366`) beside it. `IntLiteral` coerces into `AnyIntegral` (`fsi:443`). Whether the tie stays is not measured, and the gather's note says so.
 
    Both are now in `REPORT.md`, section 7, and `record.md`. Correction, `57142f4c9`.
 4. **Three walk-test messages cite an entry that does not say what they assert** (`ProjectFortress/tests/IntegerPowerContractWalk.fss:121`, `:126`, `:133` at `1059606f1`). They assert an overflow at a positive exponent, a `ZZ32` 2 and a `ZZ` 3, and cited only `basic-integers.tex`, section "Integers", opr ^. That entry says nothing of an overflow at a positive exponent. `opr-overview.tex`, subsection "Multiplication, Division, Modulo, and Remainder Operators", says it: "For integer results, overflow throws an \TYP{IntegerOverflow}." (`Specification/basic/operators/opr-overview.tex:155`).
@@ -153,7 +153,7 @@ Each quiet wrong value of the base now throws:
    - Settled by `tests-writing.md:135` ("cite the specification by file and section or entry") and the brief's check 5.
    - Seen on the head: `harness-one.sh .../skeptic/h-new ProjectFortress/tests/IntegerPowerContractWalk.fss` printed 'OK (1 test)'. On the old code it still fails at its first assertion: 'FAIL: ZZ32 2^(-1) is no integer and throws IntegerOverflow; ...', 'Tests run: 1,  Failures: 1,  Errors: 0'.
    - Correction, `f39076fa8`.
-5. **Row 441's compiled half had no home 2.** The rung measured the compiled path's `2^(-1)` as 0 and its `0^(-1)` as a raw `RuntimeException` (`REPORT.md`, section 5). It named them as a departure in Appendix I's Effect, but recorded them only in a ledger note. With the revised method entry the specification settles them (`Specification/basic-lib/basic-integers.tex:534-537`), and the defect is deferred to phase 4. Its home is then "a gated `XXX` test that asserts the specification's answer. Write it in the change that measured the defect, even if a later change will repair it." (`.claude/skills/fortress-repo/references/tests-writing.md:84`).
+5. **R-441's compiled half had no home 2.** The rung measured the compiled path's `2^(-1)` as 0 and its `0^(-1)` as a raw `RuntimeException` (`REPORT.md`, section 5). It named them as a departure in Appendix I's Effect, but recorded them only in a ledger note. With the revised method entry the specification settles them (`Specification/basic-lib/basic-integers.tex:534-537`), and the defect is deferred to phase 4. Its home is then "a gated `XXX` test that asserts the specification's answer. Write it in the change that measured the defect, even if a later change will repair it." (`.claude/skills/fortress-repo/references/tests-writing.md:84`).
    - The test: `ProjectFortress/compiler_tests/XXXIntegerPowerContractCompiled.fss`, with `XXXIntegerPowerContractCompiled.test` (run) and `IntegerPowerContractCompiledLink.test` (link), the run-time pair of `tests-writing.md`, "Writing an `XXX` test". It asserts that `ZZ32` `2^(-1)` throws `IntegerOverflow` and `0^(-1)` throws `DivisionByZero`.
    - Fork 13's note on the row stays (`explorations/coordinator/CLIMB-BATCH-20.md:75`), and the row stays open. The test is that note's reproducer, and `record.md` asks the gather to name it.
    - On the old code, `old-fortress.sh /home/user/fortress-base20 .../tmp/old-caches junit .../IntegerPowerContractCompiledLink.test .../XXXIntegerPowerContractCompiled.test` printed:
@@ -167,9 +167,9 @@ Each quiet wrong value of the base now throws:
    - With the first assertion removed for one run: 'java.lang.RuntimeException: java.lang.RuntimeException: Overflow Error:', 'Saw expected failure'.
    - With both removed for one run: 'PASS', 'Did not see expected failure', 'Tests run: 2,  Failures: 1,  Errors: 0'. The file was then restored (`cmp` with the kept copy).
    - Correction (a home-2 test), `4ae8b80ea`. It adds three files under `compiler_tests/`, beyond the files the section names for this rung, which is a point to report.
-6. **Row 792 cited `Library/FortressLibrary.fsi:1113`,** the base's line. On the head `DivisionByZero` is at `:1114`, since `RR64`'s new api line is at `:366`. The report also said 21 `fail(` calls where the base has 20, plus the declaration. Correction, `57142f4c9`.
-7. **Row 336's note.** Walk now has the helper its fix names, `Int.divisionByZero()` (`ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/Int.java:263-266`). The note goes in `record.md` for the gather. Correction, `57142f4c9`.
-8. **Row 791's repair was stated, not run.** I ran it with `SkBiCG.fss` and `SkBiCG2.fss` (section 1.6), and the row now says so. Correction, `2f78e98ce`.
+6. **R-792 cited `Library/FortressLibrary.fsi:1113`,** the base's line. On the head `DivisionByZero` is at `:1114`, since `RR64`'s new api line is at `:366`. The report also said 21 `fail(` calls where the base has 20, plus the declaration. Correction, `57142f4c9`.
+7. **R-336's note.** Walk now has the helper its fix names, `Int.divisionByZero()` (`ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/Int.java:263-266`). The note goes in `record.md` for the gather. Correction, `57142f4c9`.
+8. **R-791's repair was stated, not run.** I ran it with `SkBiCG.fss` and `SkBiCG2.fss` (section 1.6), and the row now says so. Correction, `2f78e98ce`.
 
 No defect of the change itself was found: no fix of mine changes Java, Scala or a library line, so no build and no suite was needed.
 
@@ -184,6 +184,6 @@ No defect of the change itself was found: no fix of mine changes Java, Scala or 
 
 - A file edited beyond those named: `ProjectFortress/compiler_tests/XXXIntegerPowerContractCompiled.fss`, `.test` and `IntegerPowerContractCompiledLink.test`, a new compiled test pair, an expected failure on the base and the head.
 - Walk values that move, beyond the worker's list:
-  - `QQ (1/2)^(unsigned(3))` and `^(NN64 3)` raised `IntegerOverflow` on the base and are `1/8` now (row 445, part 2);
-  - an `NN32` or `NN64` all-ones base at a negative exponent was `-1.0` and now raises `IntegerOverflow` (row 441's sign extension);
+  - `QQ (1/2)^(unsigned(3))` and `^(NN64 3)` raised `IntegerOverflow` on the base and are `1/8` now (R-445, part 2);
+  - an `NN32` or `NN64` all-ones base at a negative exponent was `-1.0` and now raises `IntegerOverflow` (R-441's sign extension);
   - an `NN64` 2 to the `NN64` 2^63 was `1.0` and now raises `IntegerOverflow`.

@@ -52,13 +52,13 @@ So on the old code a throw did not revert a field, two fields were not read as o
           new: java.lang.VerifyError: Inconsistent stackmap frames at branch target 3        walk: v 1
     N7  f(): ZZ32 = atomic do 1 end                             new: v  1     walk: v 1
 
-The cause is the checker's, on the base and on the head alike: its join of numerals in result positions has cases for a block, `do`, `if`, `case` and `try` and none for an atomic expression (`scala_src/typechecker/impls/Functionals.scala:1304-1356`; `impls/Misc.scala:451-454`). So numeral arms keep their numeral types, and a lone numeral is converted outside the expression, with the coercion's function on the stack when the transaction starts, which is row 322's cause. The specification gives the atomic expression its body's value and type (`Specification/basic/expressions/atomic.tex`, section "Atomic Expressions"). The rung's own code is right here: the checker's files are not the rung's, and the worker's first record line, "Holds for every body the checker accepts", was too broad by this one case.
+The cause is the checker's, on the base and on the head alike: its join of numerals in result positions has cases for a block, `do`, `if`, `case` and `try` and none for an atomic expression (`scala_src/typechecker/impls/Functionals.scala:1304-1356`; `impls/Misc.scala:451-454`). So numeral arms keep their numeral types, and a lone numeral is converted outside the expression, with the coercion's function on the stack when the transaction starts, which is R-322's cause. The specification gives the atomic expression its body's value and type (`Specification/basic/expressions/atomic.tex`, section "Atomic Expressions"). The rung's own code is right here: the checker's files are not the rung's, and the worker's first record line, "Holds for every body the checker accepts", was too broad by this one case.
 
 The fix, a correction (commit `fab319cdbc`, "Skeptic's fix: record the numeral body of an atomic expression, with its expected-failure tests"): home 2, by the skill's tests-writing.md, "How a defect is recorded".
 
 - `compiler_tests/XXXAtomicExprNumeralArms.fss` and `.test` (`compile`, `compile_err_contains`).
 - `compiler_tests/XXXAtomicExprNumeralBody.fss`, `AtomicExprNumeralBodyLink.test` and `XXXAtomicExprNumeralBody.test` (`run`, `run_out_does_not_contain=REACHED`).
-- The row 1043 in record.md, linted with `ledger.py check --rows` under a number: `1 rows, 0 fail the template`. Row 322 has no room for a note (`ledger.py note 322 ... --check`: 47 characters left), so the new row names it as a sibling.
+- The R-1043 in record.md, linted with `ledger.py check --rows` under a number: `1 rows, 0 fail the template`. R-322 has no room for a note (`ledger.py note 322 ... --check`: 47 characters left), so the new row names it as a sibling.
 - record.md's finding 1, its "New rows", its handover and its first Revival-change line, and REPORT.md's "Defects, each with its home", item 7.
 
 Through the harness on the head, `ONE_JVM=1 explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh skeptic-head ProjectFortress/compiler_tests XXXAtomicExprNumeralArms.test AtomicExprNumeralBodyLink.test XXXAtomicExprNumeralBody.test`:
@@ -75,13 +75,13 @@ Settled by: `Specification/basic/expressions/atomic.tex:42-43`, "The value and t
 
 ## The three homes
 
-Rows 875 and 319: home 1, as the report says. The captured copy: home 1, `VarFieldCapturedCompiled`; my SkField shows it too on a generic object (`gbox y x x` old, `gbox y x y` new). Row 112, row 397 and row 641: as the report says. The numeral body: home 2, above.
+R-875 and R-319: home 1, as the report says. The captured copy: home 1, `VarFieldCapturedCompiled`; my SkField shows it too on a generic object (`gbox y x x` old, `gbox y x y` new). R-112, R-397 and R-641: as the report says. The numeral body: home 2, above.
 
 ## The failure-mode question
 
 - 'Can't compile AtomicExpr' becomes a compiled program whose value is the body's, as the specification gives it.
-- For a lone numeral body the compile-time refusal becomes a `VerifyError` when the class loads: still loud, later (row 1043).
-- A `value` object with a `var` field, which the specification forbids and nothing refuses (row 112): `V(1) === V(1)` was `true` and is `false`, with no message. The worker reports it and writes the row's note.
+- For a lone numeral body the compile-time refusal becomes a `VerifyError` when the class loads: still loud, later (R-1043).
+- A `value` object with a `var` field, which the specification forbids and nothing refuses (R-112): `V(1) === V(1)` was `true` and is `false`, with no message. The worker reports it and writes the row's note.
 
 ## Where I differ from the worker's account
 

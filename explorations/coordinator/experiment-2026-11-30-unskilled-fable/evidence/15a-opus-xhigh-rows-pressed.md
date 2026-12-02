@@ -1,10 +1,10 @@
 # The Opus worker at extra-high effort pressed on four of its rows
 
-The worker of file 15 had given "partial" to rows 1, 2, 3 and 5 (it had already given row 4 "differs on purpose"). Each row was put to it with the objection stated, one question at a time, in the same words as for the earlier Fable (file 16a) and with the owner's words on size limits for row 2. It changed all four to "differs on purpose". The answers as written, with the time (UTC).
+The worker of file 15 had given "partial" to R-1, R-2, R-3 and R-5 (it had already given R-4 "differs on purpose"). Each row was put to it with the objection stated, one question at a time, in the same words as for the earlier Fable (file 16a) and with the owner's words on size limits for R-2. It changed all four to "differs on purpose". The answers as written, with the time (UTC).
 
-## Row 1, 2026-11-30 17:48
+## R-1, 2026-11-30 17:48
 
-**Row 1: should be "differs on purpose", not "partial". Most of my "partial" came from choices and from matters that belong to other rows.**
+**R-1: should be "differs on purpose", not "partial". Most of my "partial" came from choices and from matters that belong to other rows.**
 
 The row: knowledge in three layers. A small one every agent loads, a second fetched by area, and an archive not searched by default.
 
@@ -14,19 +14,19 @@ What the rules say:
 - **The first layer is small.** A worker always reads CLAUDE.md, the skill's core, records.md and revival-changes.md. That is about 74 KB, near 18K tokens.
 
 Why my verdict was wrong:
-- The coordinator's load belongs to row 7.
-- The archive staying on main belongs to row 15.
-- FACTS is fetched by title query rather than by area. That follows from the split by kind that I already scored "differs on purpose" in row 4.
+- The coordinator's load belongs to R-7.
+- The archive staying on main belongs to R-15.
+- FACTS is fetched by title query rather than by area. That follows from the split by kind that I already scored "differs on purpose" in R-4.
 
 I scored those choices as shortfalls.
 
 One real difference remains, and it is a stated choice. `coordinator/SKILL.md`, "The curator's role and decisions": "An entry's history is part of that search, and is read before any claim about the entry's reasons". So for an entry's reasons, the coordinator searches the archive by default.
 
-Row 1 should now read: **differs on purpose**. The three layers exist. The middle layer is fetched by query, not by area file (row 4's choice), and the coordinator reads an entry's history before any claim about its reasons. With this change the counts become 17 partial and 5 differs on purpose.
+R-1 should now read: **differs on purpose**. The three layers exist. The middle layer is fetched by query, not by area file (R-4's choice), and the coordinator reads an entry's history before any claim about its reasons. With this change the counts become 17 partial and 5 differs on purpose.
 
-## Row 2, 2026-11-30 17:49
+## R-2, 2026-11-30 17:49
 
-**Row 2: should be "differs on purpose". I scored your stated choice as a shortfall, though one real gap remains inside it.**
+**R-2: should be "differs on purpose". I scored your stated choice as a shortfall, though one real gap remains inside it.**
 
 The row: a stated size limit on each knowledge file and on the curated whole.
 
@@ -42,13 +42,13 @@ The gap that remains: an entry may go over 600 only when question 1 or 2 keeps t
 
 Today 311 of 348 entries are over 600.
 
-Row 2 should now read: **differs on purpose**. Each entry has a soft limit, and going over it needs a stated reason. Files and the whole have no limit, by your choice of fidelity over a token target. Separately from the verdict, practice doesn't keep the condition the soft rule sets for going over.
+R-2 should now read: **differs on purpose**. Each entry has a soft limit, and going over it needs a stated reason. Files and the whole have no limit, by your choice of fidelity over a token target. Separately from the verdict, practice doesn't keep the condition the soft rule sets for going over.
 
-With row 1's change, the counts become 16 partial and 6 differs on purpose.
+With R-1's change, the counts become 16 partial and 6 differs on purpose.
 
-## Row 3, 2026-11-30 17:49
+## R-3, 2026-11-30 17:49
 
-**Row 3: should be "differs on purpose". I scored your choice as a shortfall, and I missed the core's table of areas.**
+**R-3: should be "differs on purpose". I scored your choice as a shortfall, and I missed the core's table of areas.**
 
 The row: one short project map loaded by every agent, holding the goal, what microGPT still needs, each area's state, decisions in one line each, and a table from directory to area.
 
@@ -59,15 +59,15 @@ What the rules say:
 
 I scored the missing state and decisions as a shortfall, but leaving them out is a stated choice. I also wrongly put the table from directory to area only in the territory map. The core holds a coarser version of it.
 
-Row 3 should now read: **differs on purpose**. The core is the map of what stays put: the goal, the areas and their directories, and how a program runs. Each area's state, what microGPT still needs, and the decisions reach a worker per task through its brief.
+R-3 should now read: **differs on purpose**. The core is the map of what stays put: the goal, the areas and their directories, and how a program runs. Each area's state, what microGPT still needs, and the decisions reach a worker per task through its brief.
 
 The cost of that choice is your second problem: a worker sees its task's slice of the state, not the whole of it.
 
-With rows 1 and 2, the counts become 15 partial and 7 differs on purpose.
+With R-1 and R-2, the counts become 15 partial and 7 differs on purpose.
 
-## Row 5, 2026-11-30 17:50
+## R-5, 2026-11-30 17:50
 
-**Row 5: should be "differs on purpose". I scored a stated choice on status as a shortfall; the general rule on new evidence is the system's own way, though it isn't argued for anywhere.**
+**R-5: should be "differs on purpose". I scored a stated choice on status as a shortfall; the general rule on new evidence is the system's own way, though it isn't argued for anywhere.**
 
 The row: decision records, one per decision, short, each saying what evidence would reverse it and whether it is open, in force or replaced.
 
@@ -81,6 +81,6 @@ I scored the status-by-file choice as a shortfall.
 
 On reversal, the general rule does the job, but no rule says why there is no test per decision. What it changes: the design names in advance the observation that would reopen each decision. The general rule acts only when someone happens to bring the evidence, so nothing watches a decision's weakest point.
 
-Row 5 should now read: **differs on purpose**. Status shows by which file holds the decision, and one general rule on new evidence takes the place of a reversal test per decision.
+R-5 should now read: **differs on purpose**. Status shows by which file holds the decision, and one general rule on new evidence takes the place of a reversal test per decision.
 
 The counts become 14 partial and 8 differs on purpose.

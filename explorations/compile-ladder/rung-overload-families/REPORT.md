@@ -1,11 +1,11 @@
 # Rung L of climb batch 7b: the overload families
 
-*Gather's note (climb batch 7b): written at the gather from the worker's `reportText`. The provisional rows 534 to 537 are cited by their final numbers, 553 to 556; the skeptic's corrections 1, 2, 5 and 7 are made in the provenance block, sections 4 (D4), 7, 9 and 13.*
+*Gather's note (climb batch 7b): written at the gather from the worker's `reportText`. The provisional R-534, R-535, R-536, R-537 are cited by their final numbers, 553 to 556; the skeptic's corrections 1, 2, 5 and 7 are made in the provenance block, sections 4 (D4), 7, 9 and 13.*
 
 problem: the last landed gate's count stage, `FortressLibrary` 132 and `RangeInternals` 18 of a total 75, its rows for the array `MIN` and `MAX`, `String`'s juxtaposition, `seq` and `openRangeHelper` (explorations/compile-ladder/climb-batch-6.5b/gate/checker-count.txt:5, :9, :14), and under walk `BIG MAX` over total comparisons refused (ProjectFortress/tests/LibraryOverloadFamilies.fss:47)
 spec: an `excludes` clause makes two traits mutually exclusive, so that no trait extends them both (Specification/basic/traits.tex:223-233), and two declarations whose parameter types exclude are a valid overloading (Specification/advanced/overloading.tex:212-216)
 precedent: a generic library trait excluding the plain parent of another family, `Range[\I\] ... excludes { Number, String }` (Library/FortressLibrary.fss:3738-3739) and `AnyList excludes { Number, HasRank }` (Library/List.fsi:55); a typecase on the `__thrower` witness with `cast` in each branch, `additiveIdentity` (Library/FortressLibrary.fss:3146-3161)
-deviation: the exclusion is written on `StandardMin`, `StandardMax`, `SequentialGenerator` and `FilterGenerator` against the arrays' plain parent `HasRank`, where the overloading judgement measured new marker traits excluded by `ReadableArray` (decision D1, Library/FortressLibrary.fsi:190); the api's `String` states only the part of its component's clause the device needs (decision D3, Library/FortressLibrary.fsi:2349); `openRange` has no `else` branch, so for an index type other than the three the compiled path throws `MatchFailure`, and walk ends the run with the `ProgramError` "typecase match failure given ()->ZZ64", which a `catch e MatchFailure` does not catch (row 558), where both raised an overload failure (decision D4, Library/FortressLibrary.fss:3992-3997)
+deviation: the exclusion is written on `StandardMin`, `StandardMax`, `SequentialGenerator` and `FilterGenerator` against the arrays' plain parent `HasRank`, where the overloading judgement measured new marker traits excluded by `ReadableArray` (decision D1, Library/FortressLibrary.fsi:190); the api's `String` states only the part of its component's clause the device needs (decision D3, Library/FortressLibrary.fsi:2349); `openRange` has no `else` branch, so for an index type other than the three the compiled path throws `MatchFailure`, and walk ends the run with the `ProgramError` "typecase match failure given ()->ZZ64", which a `catch e MatchFailure` does not catch (R-558), where both raised an overload failure (decision D4, Library/FortressLibrary.fss:3992-3997)
 historical: Library/FortressLibrary.fsi, Library/FortressLibrary.fss, Library/RangeInternals.fsi, Library/RangeInternals.fss
 
 ## 1. What I inherited
@@ -35,7 +35,7 @@ For every family I listed what the library itself does before choosing.
 - **A choice by typecase on the `() -> T` witness:**
   - `array1` (Library/FortressLibrary.fss:2381-2385), the specification's own example (Specification/appendices/future.tex:241-245).
   - `additiveIdentity` and `multiplicativeIdentity` (Library/FortressLibrary.fss:3146-3178), which wrap each branch in `cast[\T\]` so that the body has the declared type. `cast` is the specification's (Specification/basic/expressions/casting.tex).
-- **An api line made to say what its component says:** the record's reading for `PossibleReductionPair` and `Range` (explorations/coordinator/CLIMB-BATCH-7.md section 1, "Read from the record"; row 478's note).
+- **An api line made to say what its component says:** the record's reading for `PossibleReductionPair` and `Range` (explorations/coordinator/CLIMB-BATCH-7.md section 1, "Read from the record"; R-478's note).
 - **Not the library's way, and not taken:**
   - a checker step concluding exclusion from a bound, declined with answer 9;
   - an object witness `N[\n\]`, which the checker refuses without that step (`NullaryObjWitness`);
@@ -62,7 +62,7 @@ For every family I listed what the library itself does before choosing.
   - The record says nothing declares `String` exclusive of `AnyMultiplicativeRing` (CLIMB-BATCH-7.md section 3, L). That is true of the api only: the component's `String` has excluded `{Number, Char, AnyMultiplicativeRing, AnyList}` since before the revival (Library/FortressLibrary.fss:4084-4085; `4076` at the base).
   - So this family's device is the one the record gives `Range`: the api is made to say what the component says, as far as the api can name it (decision D3).
 - **`openRangeHelper`.**
-  - Its three declarations differ only in the arrow type of a thunk, and "arrow types do not exclude other arrow types because of overloading" (Specification/basic/types-vals-vars.tex:434-437; the later Types chapter, Documentation/Specification/Prose/Language/types.tick:513-519). The language itself calls the set ambiguous, so it is a library defect (row 553 below).
+  - Its three declarations differ only in the arrow type of a thunk, and "arrow types do not exclude other arrow types because of overloading" (Specification/basic/types-vals-vars.tex:434-437; the later Types chapter, Documentation/Specification/Prose/Language/types.tick:513-519). The language itself calls the set ambiguous, so it is a library defect (R-553 below).
   - Two of the library's own devices meet here. The numbered names already exist, and the choice among them is the `array1` and `additiveIdentity` typecase on the witness. The typecase is ordered, so no two clauses are ambiguous (Specification/basic/expressions/typecase.tex:90-100).
   - `cast` gives each branch the declared type `OpenRange[\I\]`, which the union of the three branch types would not have (typecase.tex:108-109). `additiveIdentity` does the same.
   - The way not taken: three numbered helpers kept in `RangeInternals` beside the three numbered ranges. It adds names and changes nothing else.
@@ -77,7 +77,7 @@ For every family I listed what the library itself does before choosing.
   - The way not taken for `cond`: narrowing the two `cond` declarations, which breaks the component (probe P1, explorations/compile-ladder/plan-7b/probes/P1.md section 4).
 - **`TotalComparison`** (item 22, decided (b)).
   - It now extends `{ Comparison, StandardMinMax[\TotalComparison\] }` in the api and the component (Library/FortressLibrary.fsi:120-122, Library/FortressLibrary.fss:158-160), its five restated members kept.
-  - It shares no generic trait with `Comparison`'s partial order, so the exclusion rule reads nothing new. The count stage shows no error at it, and no return-type error at its inherited `MIN` and `MAX` (rung B's fix for row 421 is in the base).
+  - It shares no generic trait with `Comparison`'s partial order, so the exclusion rule reads nothing new. The count stage shows no error at it, and no return-type error at its inherited `MIN` and `MAX` (rung B's fix for R-421 is in the base).
   - Under walk, `BIG MIN` and `BIG MAX` over total comparisons answer `LessThan` and `GreaterThan` again (the new test, lines 47-48).
   - The specification's library chapter lists `TotalComparison`'s supertypes without an order (Specification/advanced-lib/comparison.tex:27-42) and says nothing of `MIN` and `MAX` on comparisons. The added parent extends that listing and contradicts none of it.
 
@@ -139,7 +139,7 @@ Left out of the quote above, and given in the bullets below: the class rows I1 (
   - the two `BIG ||` messages at base `:304` and `:314` name their candidates in another order;
   - `BIG //`'s body error at base `:3443` is now spelled `Comprehension[\Any,String,String,String\]`, and the one at base `:3463` is gone;
   - the second error in `BIG SQCAP`'s body (base `:1569`) is gone, and a body error at base `:3261` (`BigReduction[\RR64,RR64\]`) is back, net 0.
-  - These are the sites FACTS.md records as moving from setup to setup with no edit to them ("The true distance to the switch-over"; row 488).
+  - These are the sites FACTS.md records as moving from setup to setup with no edit to them ("The true distance to the switch-over"; R-488).
 - **The class table's other moves**, I1 10 -> 11 and G1 8 -> 6, are not error moves. `classify.py` assigns G1 and I1 by fixed line ranges of `Library/FortressLibrary.fss` (explorations/coordinator/tools/distance/classify.py:72-76, :106-107), and this edit adds three lines above those sites. The same two `CMP` messages and the same `__cond` message are in both lists.
 - **Crash rows:** the nine crash rows are the same declarations, five of them at lines the edit moved.
 
@@ -152,9 +152,9 @@ Left out of the quote above, and given in the bullets below: the class rows I1 (
 
 ## 9. Defects measured, and their homes
 
-- **`openRangeHelper`'s three declarations are ambiguous by the language's rule on arrow types** (row 553). Fixed here. Home 1: the new test's three `openRange` assertions (ProjectFortress/tests/LibraryOverloadFamilies.fss:29-31), which run the new body in each dimension.
-- **The api's `PossibleReductionPair` named a parent other than its component's** (row 554). Fixed here. Its gated home is the count stage on the merged tree, where rung C's return-type rule over every instance reads it (probe P1 section 4), as row 421's was in batch 7. Under walk the component runs, and the new test's `cond` assertions (lines 38-40) pin its behaviour.
-- **Under walk, a generic call whose arguments share two unrelated supertypes stops the program with an `InterpreterBug`** (row 555).
+- **`openRangeHelper`'s three declarations are ambiguous by the language's rule on arrow types** (R-553). Fixed here. Home 1: the new test's three `openRange` assertions (ProjectFortress/tests/LibraryOverloadFamilies.fss:29-31), which run the new body in each dimension.
+- **The api's `PossibleReductionPair` named a parent other than its component's** (R-554). Fixed here. Its gated home is the count stage on the merged tree, where rung C's return-type rule over every instance reads it (probe P1 section 4), as R-421's was in batch 7. Under walk the component runs, and the new test's `cond` assertions (lines 38-40) pin its behaviour.
+- **Under walk, a generic call whose arguments share two unrelated supertypes stops the program with an `InterpreterBug`** (R-555).
   - Found while measuring the marker device (decision D1). Walk's join returns every minimal common supertype, and its unification calls `bug` when there is more than one (ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FType.java:350-381, TypeLatticeOps.java:30-35).
   - The specification settles it: the call is legal. The inference chapter gives the parameter the union of the arguments' types if its bounds permit (Specification/basic/inference.tex:95-98); under the paper's instance rule, which rung S writes, it gets the bound `Any`. Either way the call runs.
   - Home 2: `ProjectFortress/tests/XXXInferTwoCommonParentsWalk.fss`, with the program's own two plain traits and two objects extending both. I showed it through the harness, then red on a deliberate local fix (`TypeLatticeOps.join` answering `FTypeTop` for a join of more than one type), then reverted and rebuilt:
@@ -174,7 +174,7 @@ Tests run: 1,  Failures: 1,  Errors: 0
 
   - The library reaches it today, on the base as on the edit (the skeptic's measurement): a `ZZ32` vector and matrix passed to a generic function stop walk with "Join(__DefaultVector[\ZZ32,2\], __DefaultMatrix[\ZZ32,2,2\]) not a singleton: [AnyAdditiveGroup, Generator[\ZZ32\], Indexed1[\2\]]".
   - The judgement's markers would widen it to every ordered type, measured on a private copy of the library: `same[\T\](a: T, b: T)` called with a `ZZ32` and a `String` prints `** bug! Join(Int, FlatString) not a singleton: [AnyStandardMin, AnyStandardMax]`, where this tree and the base print `joined`.
-- **The compiled checker applies the Meet Rule for functions to two functional methods, where the specification gives functional methods a rule of their own** (row 556).
+- **The compiled checker applies the Meet Rule for functions to two functional methods, where the specification gives functional methods a rule of their own** (R-556).
   - The specification: "treating functional methods as top-level functions for determining valid overloading is too restrictive ... any type that extends both can include a new declaration that disambiguates them. We use this intuition to allow such overloadings." The Meet Rule for Functional Methods asks for a meet only from a type that provides both (Specification/advanced/overloading.tex:376-409).
   - The checker puts every functional method into the top-level set it checks by the function rule (ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:89-104, :201; `isFunction`, :557-562).
   - A program with two open traits of its own, each with `toSeq(self)`, and an object extending both that declares its own `toSeq`, runs under walk and is refused by the checker:
@@ -191,7 +191,7 @@ $ bin/fortress typecheck -compiler-lib FnMethodMeet.fss
   - This is the shape of what is left of the `seq` family (section 4).
   - Rung S rewrites that chapter in this batch to the model the checker runs (answer 9). Whether that model keeps the rule for functional methods decides the row's home.
   - No expected-failure test here: `compiler_tests/` is rung C's alone in this batch (CLIMB-BATCH-7.md section 4). The row goes to Pavol (section 13).
-- **Two more api headers disagree with their components, seen in the same export message.** Not this rung's declarations (section 4 of the record). Their home is a note on row 554, and the distance stage's export row counts them.
+- **Two more api headers disagree with their components, seen in the same export message.** Not this rung's declarations (section 4 of the record). Their home is a note on R-554, and the distance stage's export row counts them.
   - `ReductionPair[\R,L\]` extends `SomeReductionPair[\R\]` in the api and `SomeReductionPair[\L\]` in the component.
   - `ActualReduction.distribute` returns `Maybe[\(Reduction[\R\],Reduction[\R\])\]` in the api and `PossibleReductionPair[\R\]` in the component.
   - Sites: Library/FortressLibrary.fsi:1828, :1847; Library/FortressLibrary.fss:3013, :3036.
@@ -205,20 +205,20 @@ This rung adds no name. It removes `openRangeHelper`, which nothing else in the 
 - **D1. The array `MIN`/`MAX` and the `ReadableArray` `seq` pairs take `excludes { HasRank }` on `StandardMin`, `StandardMax`, `SequentialGenerator` and `FilterGenerator`, not new marker traits excluded by `ReadableArray`.**
   - The alternative was the judgement's markers `AnyStandardMin` and `AnyStandardMax` with `ReadableArray` excluding them, and for `seq` the markers `AnySequentialGenerator` and `AnyFilterGenerator` the same way.
   - Both devices clear the same count rows: 59, identical lists (section 6).
-  - The markers add two plain supertypes common to every ordered library type (numbers, `String`, lists, `TotalComparison`), and walk's inference stops on a join with two minimal supertypes (row 555). Measured: a generic call on a `ZZ32` and a `String` stops walk on the marker copy and runs on this tree. `SimpleSeqFilterGenerator` would carry both `seq` markers the same way.
+  - The markers add two plain supertypes common to every ordered library type (numbers, `String`, lists, `TotalComparison`), and walk's inference stops on a join with two minimal supertypes (R-555). Measured: a generic call on a `ZZ32` and a `String` stops walk on the marker copy and runs on this tree. `SimpleSeqFilterGenerator` would carry both `seq` markers the same way.
   - The exclusion against `HasRank` adds no supertype. It is the library's own form of a generic trait excluding another family's plain parent (`Range`, `AnyList`), and it states only what is true of the library (section 4).
 - **D2. `seq`, chosen per pair under Q2 = (a).**
   - `ReadableArray`/`SequentialGenerator` and `ReadableArray`/`FilterGenerator` take the exclusion. No library type is below both, and none sensibly can be: an array is neither sequential nor a filter.
-  - `SequentialGenerator`/`FilterGenerator` (and the component's `MappedGenerator`/`SequentialGenerator`) take no device. An exclusion would be false (`SimpleSeqFilterGenerator`, `SimpleMappedSeqGenerator`), and the declaration on the meet is already there and the checker does not read it (row 556).
+  - `SequentialGenerator`/`FilterGenerator` (and the component's `MappedGenerator`/`SequentialGenerator`) take no device. An exclusion would be false (`SimpleSeqFilterGenerator`, `SimpleMappedSeqGenerator`), and the declaration on the meet is already there and the checker does not read it (R-556).
   - The rejected way, splitting `SimpleSeqFilterGenerator` off `FilterGenerator`, changes which branch `__filter`'s typecase takes for it (Library/FortressLibrary.fss:1229-1233) and what `filter` returns. That is a behaviour change outside the rung.
 - **D3. The api's `String` gains `excludes { AnyMultiplicativeRing }`, not its component's whole clause.**
   - The component excludes `{Number, Char, AnyMultiplicativeRing, AnyList}`.
   - The api cannot name `AnyList` without importing `List`, which it does not (Library/FortressLibrary.fsi:14-16). `Number` and `Char` could move pairs outside the family; I did not measure that.
   - The export check also lists `String` for its `extends` clause and its missing members, so an equal clause would not clear the entry.
 - **D4. `openRange` has no `else` branch.**
-  - For an index type other than the three, walk raised "Failed to find any matching overload" at `openRangeHelper`. Now the compiled path throws `MatchFailure`, as the specification says (Specification/basic/expressions/typecase.tex:99-100), and walk ends the run with the `ProgramError` "typecase match failure given ()->ZZ64", which a `catch e MatchFailure` does not catch: walk's typecase leaves the throw commented out (ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:1441-1442; row 558, gated by `ProjectFortress/tests/XXXTypecaseNoMatchWalk.fss`).
+  - For an index type other than the three, walk raised "Failed to find any matching overload" at `openRangeHelper`. Now the compiled path throws `MatchFailure`, as the specification says (Specification/basic/expressions/typecase.tex:99-100), and walk ends the run with the `ProgramError` "typecase match failure given ()->ZZ64", which a `catch e MatchFailure` does not catch: walk's typecase leaves the throw commented out (ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:1441-1442; R-558, gated by `ProjectFortress/tests/XXXTypecaseNoMatchWalk.fss`).
   - No program or test calls `openRange` at another type (grep over every corpus). An `else` that throws something else would invent a behaviour.
-  - The way not taken: `else => throw MatchFailure`, the specification's own outcome written out, catchable on both paths. Not taken (the gather's statement of the reason, on the skeptic's F2): it would make walk right at this one typecase and leave every other typecase of the library and of programs with walk's uncatchable failure, whose repair is the throw at walk's own site (row 558); written out here, it would also hide that defect from the one library call that reaches it.
+  - The way not taken: `else => throw MatchFailure`, the specification's own outcome written out, catchable on both paths. Not taken (the gather's statement of the reason, on the skeptic's F2): it would make walk right at this one typecase and leave every other typecase of the library and of programs with walk's uncatchable failure, whose repair is the throw at walk's own site (R-558); written out here, it would also hide that defect from the one library call that reaches it.
 - **D5. `DelegatedIndexed`'s two `seq` pairs and the component's other `MappedGenerator` pairs are left alone.**
   - Their device needs `DelegatedIndexed`'s or `MappedGenerator`'s header, and the record's section 4 does not name either as this rung's. It names `ReadableArray`, `FilterGenerator` and `SequentialGenerator`, the three traits section 3 lists. `DelegatedIndexed.seq` (Library/FortressLibrary.fsi:1306) is a fourth, and `MappedGenerator` exists only in the component.
   - Neither header has a plain parent another header could exclude, so the device is a marker on it. One marker only gives walk's joins one more common supertype, never a second one.
@@ -229,21 +229,21 @@ This rung adds no name. It removes `openRangeHelper`, which nothing else in the 
 - **The exclusions:** two traits that exclude cannot both be extended by any trait (Specification/basic/traits.tex:223-233), and declarations whose parameter types are incompatible are a valid overloading (Specification/advanced/overloading.tex:175-216). Each clause added states what the library's types already satisfy (section 4).
 - **`openRangeHelper`:** arrow types do not exclude (Specification/basic/types-vals-vars.tex:434-437). A typecase is ordered and raises `MatchFailure` when nothing matches (Specification/basic/expressions/typecase.tex:90-109).
 - **The api lines:** the export check compares an api's declarations with its component's, and the component is what walk runs.
-- **Row 555, against walk:** Specification/basic/inference.tex:83-98.
-- **Row 556, against the checker, at the base's text:** Specification/advanced/overloading.tex:376-409.
+- **R-555, against walk:** Specification/basic/inference.tex:83-98.
+- **R-556, against the checker, at the base's text:** Specification/advanced/overloading.tex:376-409.
 
 ## 13. For Pavol
 
 **What comes back to Pavol, the record's list** (`coordinator/CLIMB-BATCH-7.md` section 3, L; carried at the gather on the skeptic's correction 5):
 - Each family's device, with the way not taken (section 4): the array `MIN` and `MAX`, `StandardMin` and `StandardMax` excluding `HasRank`, not the judgement's marker traits, which stop walk (decision D1); `String`'s juxtaposition, the api's `String` excluding `AnyMultiplicativeRing` as its component does, the way not taken being the whole component clause, which the api cannot name (D3); `openRangeHelper`, removed, `openRange` choosing by a typecase on the witness, not three numbered helpers kept (D4, with `else => throw MatchFailure` not taken).
-- The `seq` pairs' devices (D2): `SequentialGenerator` and `FilterGenerator` excluding `HasRank` against `ReadableArray`; the pair of the two traits left, since their meet type already declares `seq` and only a checker change reads it (row 556); `DelegatedIndexed`'s pairs left, their header not assigned (D5).
+- The `seq` pairs' devices (D2): `SequentialGenerator` and `FilterGenerator` excluding `HasRank` against `ReadableArray`; the pair of the two traits left, since their meet type already declares `seq` and only a checker change reads it (R-556); `DelegatedIndexed`'s pairs left, their header not assigned (D5).
 - The two api lines: `PossibleReductionPair`'s parent and `Range`'s `excludes` clause, each as its component says (`Library/FortressLibrary.fsi:1831`, `:2112-2113`).
 - The counts: the count stage 75 -> 59 and the distance stage 624 -> 598 on this rung's tree (sections 6 and 7).
 - Item 22, in plain words: `TotalComparison` now extends `StandardMinMax[\TotalComparison\]` beside `Comparison`, so generic code bounded by `StandardMin` or `StandardMax` takes total comparisons; `BIG MIN` and `BIG MAX` over total comparisons answer again under walk (`ProjectFortress/tests/LibraryOverloadFamilies.fss:47-48`), and every comparison value in rung H's test is unchanged.
 
 The rung's own points:
 
-- **The rest of the `seq` family (row 556).** The specification as it stands accepts the whole family, since every type below two of the traits declares its own `seq`. The checker refuses it by applying the function rule to functional methods. The ways:
+- **The rest of the `seq` family (R-556).** The specification as it stands accepts the whole family, since every type below two of the traits declares its own `seq`. The checker refuses it by applying the function rule to functional methods. The ways:
   1. the checker checks pairs of functional methods by the specification's rule for them, a checker change;
   2. rung S's text takes the checker's stricter rule, and a later library rung restructures `SimpleSeqFilterGenerator` and `SimpleMappedSeqGenerator`, which changes `__filter`'s and `__map`'s choices;
   3. leave the 3 count rows.

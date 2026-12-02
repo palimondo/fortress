@@ -8,7 +8,7 @@
 - **Checks.** Both heads pass `record.py check`, `ledger.py check`, `ledger.py landing-check b0f6cd6b7` and `check-index.sh` (section 5).
 - **Cost.** 2.06M tokens written in all: 1.45M for the six agents in the run's folder and 0.61M for the two headless writers. The hand route's two workers wrote 0.63M, and the design's estimate was 0.9M to 1.7M. The run took 65 minutes, against 31 (section 6).
 - **Before the live run at climb batch 25:** eight fixes to the briefs and scripts (section 7), the first four on the record's quality.
-- **To land on main:** F-309, F-220's one sentence and the three queue items. Two more points go to the coordinator: the `drandom` row that is still unfiled, and the skill's reading of row 814. The rest stays on the branch (section 8).
+- **To land on main:** F-309, F-220's one sentence and the three queue items. Two more points go to the coordinator: the `drandom` row that is still unfiled, and the skill's reading of R-814. The rest stays on the branch (section 8).
 
 ## 1. Method
 
@@ -17,7 +17,7 @@
 - **Entries.** I took each FACTS and POSITIONS line at `43cd61b62`, `85b2998e9` and `cae6180ac`, and compared the three versions sentence by sentence. I compared their histories' provenance lines too.
 - **PLAN and PLAN-history.** I compared the lines that each route added to PLAN-history exactly, and the lines that each added or rewrote in PLAN by `diff` against the base.
 - **The queue.** I extracted each new item's question, part ((a), (b) or (c)), section, default and "Needed by", and matched the two routes' items by content, not by number. A word diff of each older item shows which items each route changed.
-- **Sources.** I checked the replay's new claims against their sources: the review's Part 4, the hard-set and `CHOOSE` probes, the shared-state audit, F-53, and rows 336, 814 and 848.
+- **Sources.** I checked the replay's new claims against their sources: the review's Part 4, the hard-set and `CHOOSE` probes, the shared-state audit, F-53, and R-336, R-814 and R-848.
 - **What each route told the curator.** For the hand route, I read the coordinator's messages of 2026-10-31 at 16:21, 16:55 and 17:29 UTC in the session's transcript. For the workflow, I read `diff.md`'s "Held", "For the curator" and "For the coordinator".
 - **Checks.** I ran the four checks on each head in two scratch checkouts. Each is a fresh repository that reads the main repository's objects through an alternates file, checked out at `85b2998e9` or at `cae6180ac`. Neither tree was touched.
 - **Cost.** I ran `explorations/coordinator/tools/spend.py 0` on the run's agent folder, and on the two writer streams' transcripts under `/root/.claude/projects/-home-user-fortress-landing-24-replay/`. I took the times from each transcript's first and last message.
@@ -32,7 +32,7 @@ Both routes changed nine entries: F-34, F-240, F-298, F-299, F-306, F-308, P-73,
 - **F-34, the code generator's 52 refusals.**
   - Meaning agrees. The 52 are a past measurement, four of them stopped first at a `where` clause in their own header, which the code generator now compiles (F-181), and the present count is unmeasured.
   - Scope and evidence differ. The hand route bounds the measurement by its code state: "on climb batch 22's code", "Measured once on `2bff2fe23`", and "On climb batch 21b's base (`aa5c67d48`)". The workflow writes "measured once before it compiled a `where` clause" and "Measured once on an earlier base", and leaves the commits to the history. Its checker asked for this, by its rule "no date, batch or commit in an entry" (`check.md`, C18).
-  - The workflow also drops what the fact blocks. The hand route keeps "all four open, so after the switch-over the code generator still stands between the library and bytecode". The workflow has no such sentence, and its "Each kind has a ledger row" now also covers the `where` kind, whose half of row 701 is built.
+  - The workflow also drops what the fact blocks. The hand route keeps "all four open, so after the switch-over the code generator still stands between the library and bytecode". The workflow has no such sentence, and its "Each kind has a ledger row" now also covers the `where` kind, whose half of R-701 is built.
   - The hand route's entry is better. 1,202 characters became 1,320 by hand and 1,217 by the workflow.
 - **F-240, the stages' times.**
   - Meaning agrees: no batch from 22 to 24 moved the count stage beyond noise.
@@ -40,7 +40,7 @@ Both routes changed nine entries: F-34, F-240, F-298, F-299, F-306, F-308, P-73,
   - The workflow only changes "to climb batch 23's" to "to climb batch 24's". The clause after the colon still gives only the runs of climb batches 22c and 23, and the Detail cites no source of climb batch 24. The claim reaches further than the evidence that the entry cites.
   - The hand route's entry is better.
 - **F-298, the compiled rewrite of a `builtinPrimitive` body.**
-  - Meaning and scope agree. Both add row 865: the rewrite does not reach a local function or an object expression's method. Both say that a compile refuses a glue string and a declaration with a varargs parameter: the hand route as "which a compile refuses", the workflow with the message 'Variable builtinPrimitive is not defined.'.
+  - Meaning and scope agree. Both add R-865: the rewrite does not reach a local function or an object expression's method. Both say that a compile refuses a glue string and a declaration with a varargs parameter: the hand route as "which a compile refuses", the workflow with the message 'Variable builtinPrimitive is not defined.'.
   - Form differs. The hand route moves the line numbers, the messages and the typed signature to the skill's `references/compiler.md`, "Natives", and cuts 2,158 characters to 1,656. The workflow keeps them, and the entry grows to 2,255. Its judge applied the growth, with each sentence's question named.
 - **F-299, walk's loader for a helper string.**
   - Meaning agrees. Both cut the call chain and the line numbers.
@@ -48,25 +48,25 @@ Both routes changed nine entries: F-34, F-240, F-298, F-299, F-306, F-308, P-73,
   - The hand route adds "a helper binding of a `FlatString` method would stop every program at load", which the review supports (Part 3, item 7).
   - Each route's pointers agree with its own choice. 2,789 characters became 1,917 by hand and 2,105 by the workflow.
 - **F-306, `ZZ64`'s and `ZZ`'s bindings.**
-  - Both make the same fix: `REM` and `MOD` by zero are row 336 on `ZZ64` and row 848 on `ZZ`.
+  - Both make the same fix: `REM` and `MOD` by zero are R-336 on `ZZ64` and R-848 on `ZZ`.
   - The workflow also rewords the title to "20 of trait `ZZ64`'s native bindings and 16 of trait `ZZ`'s", so that it does not read as all of each trait's bindings (`ZZ64`'s `CHOOSE` is a 21st, F-305). It also cuts the line numbers.
   - Equal in meaning. The workflow's title is a little more exact.
 - **F-308, the six transfers.**
   - Meaning and scope agree. The transfers are identities, so the checker accepts the composition whatever the helper computes, and only the guards check that each binding names the unsigned helper. Six of the 82 bindings over these types stay on glue classes. Both drop "the count and the distance stay 0 and 0", which F-53 holds.
-  - Form differs. The hand route names the six bindings with their rows (326, 860, 861), and gives the skill's `compiler.md` for the transfers' names. The workflow keeps the six transfers' names in the entry, and writes "four behind rows 326, 860 and 861".
+  - Form differs. The hand route names the six bindings with their rows (R-326, R-860, R-861), and gives the skill's `compiler.md` for the transfers' names. The workflow keeps the six transfers' names in the entry, and writes "four behind R-326, R-860 and R-861".
   - 2,342 characters became 1,740 by hand and 2,047 by the workflow. The hand route's entry is better on length.
 - **P-73, P-151 and P-156:** below, against his rule.
 
 ### Entries only the workflow changed
 
-- **F-24.** "So a division by zero elsewhere ends the run (rows 336, 848)" becomes "so `REM` and `MOD` by zero on these five types end the run (rows 336, 848)". This is correct: the two rows together cover the five types. The six test names become the pattern `tests/<T>DivisionByZeroWalk.fss`, which no grep finds. The value is low, since climb batch 25's rung R moves `REM` and `MOD` onto new helpers and changes the entry again.
+- **F-24.** "So a division by zero elsewhere ends the run (R-336, R-848)" becomes "so `REM` and `MOD` by zero on these five types end the run (R-336, R-848)". This is correct: the two rows together cover the five types. The six test names become the pattern `tests/<T>DivisionByZeroWalk.fss`, which no grep finds. The value is low, since climb batch 25's rung R moves `REM` and `MOD` onto new helpers and changes the entry again.
 - **F-32.** It now owns the count: 276 on glue classes and 173 on helpers, with the 173 by declaring type (they add up to 173). It adds "The 276 are the 158, the 78, and 40 of the first two kinds", cuts the matching commit `a1f8c4b8b`, and grows from 2,072 to 2,212 characters. Its Detail adds the review's section 6. This is better ownership of a count by the record's rule. It is a reorganization, not a correction.
 - **F-132.** The compiled `CHOOSE` sentence now comes before "Its known gaps". No claim changed.
-- **F-181.** The title holds only the `where` clause. The contract refusal (row 701) and the three forms that still fail (rows 307, 812, 867) move to the body. It grows from 1,592 to 1,604 characters.
+- **F-181.** The title holds only the `where` clause. The contract refusal (R-701) and the three forms that still fail (R-307, R-812, R-867) move to the body. It grows from 1,592 to 1,604 characters.
 - **F-220.** "The distance stage finds no error at the line, and the checker count's three errors (F-53) do not include it" becomes "The distance stage and the checker count find no error at the line (F-53)". This is right: F-53 gives the count as 0, and did at the base too. The hand route missed it, and main still has the stale sentence.
 - **F-281, F-303, F-304, F-305 and F-307.** Line numbers and lists of sites go to their reports.
   - F-303 also drops its sentence on walk's refusal before the rung, and points to F-32 for the count.
-  - F-304 puts row 862 in its title.
+  - F-304 puts R-862 in its title.
   - F-305 gives the sweep in the probe's words: "the helpers agree with the exact value and with walk's glue classes" (`plan-24/probes/choose.md:13`).
   - No claim changed.
 - **F-309, new.** "`ForeignJava` reads every public method of a helper class once per JVM, at the first import of any of them, and keeps that reading", and each compile writes the class's wrapper anew. So a helper's Fortress type must not depend on which binding names it. It cites no test.
@@ -77,12 +77,12 @@ Both routes changed nine entries: F-34, F-240, F-298, F-299, F-306, F-308, P-73,
 
 His rule (`HELD.md`, "Held in chat (2026-10-31)", 08:1x UTC): "you don't need my approval to bring the record in line with reality". The briefs read it as the fewest words, with no decision changed.
 
-- **P-73.** Both routes cut "and at `CHOOSE` (row 521)", five words, and the two lines are identical. Both pass.
+- **P-73.** Both routes cut "and at `CHOOSE` (R-521)", five words, and the two lines are identical. Both pass.
 - **P-151.**
-  - The hand route replaces "Row 701: the code generator's half." with "F-181 holds the code generator's half.", so the entry still says where that half stands. This is a swap, not a cut, and `words-subset.py` would refuse it.
+  - The hand route replaces "R-701: the code generator's half." with "F-181 holds the code generator's half.", so the entry still says where that half stands. This is a swap, not a cut, and `words-subset.py` would refuse it.
   - The workflow cuts the sentence, six words.
   - Neither changes the decision. The workflow's is the fewest words. The hand route's keeps a pointer that the record's rule allows ("It may point to a fact that it rests on").
-- **P-156, the `BoundedRange` clause.** Both cut the same clause: "after the switch-over the code generator's refusal of a method with a `where` clause stops it too, as it stops `SumReduction`'s two `distribute`s (row 701)".
+- **P-156, the `BoundedRange` clause.** Both cut the same clause: "after the switch-over the code generator's refusal of a method with a `where` clause stops it too, as it stops `SumReduction`'s two `distribute`s (R-701)".
 - **P-156, the Why.**
   - The hand route changes one word: "the code generator refuses a `where` clause" becomes "refused". So both of the decision's reasons for not taking `I excludes Range[\I\]` stay in the entry, and the second is marked as past.
   - The workflow cuts that reason, twelve words, and the decision then stands on one reason in the entry.
@@ -109,14 +109,14 @@ His rule (`HELD.md`, "Held in chat (2026-10-31)", 08:1x UTC): "you don't need my
   - the natives line and its sub-lines (173 and 276; 97 of the 104; way 2b's 76 of the 82; the 27 under the probe's Q2 and Q3; the families that wait, without the built ones);
   - the compiled-defects line without `CHOOSE`;
   - the code generator's line with the 52 in the past;
-  - a new line for row 862;
+  - a new line for R-862;
   - item 63 cut to a pointer;
   - the `where`-clauses line without the code generator's half;
   - climb batch 24's list for his review, with a line for each new queue item.
 - **Placement differs, coverage does not:**
-  - rows 864 and 872: the hand route puts them in "The families that wait", the workflow on lines of their own;
-  - rows 868 to 870: the hand route on a line of their own in phase 3's candidates, the workflow in the `where`-clauses line;
-  - row 701's contract half: the hand route on its own rewritten line, the workflow in the code generator's line.
+  - R-864 and R-872: the hand route puts them in "The families that wait", the workflow on lines of their own;
+  - R-868, R-869, R-870: the hand route on a line of their own in phase 3's candidates, the workflow in the `where`-clauses line;
+  - R-701's contract half: the hand route on its own rewritten line, the workflow in the code generator's line.
 - **Only the workflow** added lines for the review's findings 3, 4 and 5 under "Work that can start now". On main, `7abc5c21c` built all three, so the difference comes from the replay's base.
 - **Question 1's line** points to an open item 327 in the hand route, and to an item 327 in (a) in the workflow (below).
 
@@ -141,23 +141,23 @@ The hand route filed items 326 to 343: 16 open, 2 in (a). The workflow filed 326
   - The hand route gives the default "neither part built, as today", and the "Needed by" "before N3's new helpers".
   - The workflow gives "No default on record", needed by never.
   - The audit gives no default for this question (`reviews/natives-shared-state-audit.md`, section 6, "For the report's reader", question 2), so the workflow's default is the faithful one.
-- **F.worker.1, NaN or IEEE 754's infinity (row 863):** 336 and 336, both (b), in different sections. The defaults are the same, the row as it is, `CONTESTED`. Needed by never.
+- **F.worker.1, NaN or IEEE 754's infinity (R-863):** 336 and 336, both (b), in different sections. The defaults are the same, the row as it is, `CONTESTED`. Needed by never.
 - **K.worker.1 (P-73's clause) and gather.1 (P-151 and P-156):** the hand route filed 337 and 342 in (a), told under his rule. The workflow filed no item, and moved their PLAN lines as answered by his rule. Each choice leaves a trace: the queue in one, PLAN-history and `diff.md` in the other.
 - **Z.worker.1, walk's `unsigned` of a negative integer:** 338 (b) and 337 (c).
   - Both give the default "none on record; today's values stand".
   - The hand route's "Needed by": with his answer on the integer conversions. The workflow's: before the switch-over, with item 20.
   - The kinds and the "Needed by" differ.
-- **S.worker.1, `char` outside the code points (row 857):** 339 (b) and 338 (c).
+- **S.worker.1, `char` outside the code points (R-857):** 339 (b) and 338 (c).
   - Both keep today's behaviour as the default.
   - The hand route's "Needed by": before the switch-over, when the compiled `char` takes the one library's answer. The workflow's: never.
   - The kinds and the "Needed by" differ. The hand route's reason holds, since the two libraries disagree.
 - **Item 63's question, the declaring type by its declaration:** 340 and 339, both (b), no default, needed before `FlatString`'s five bindings move. They agree.
-- **G.skeptic.1, row 867:** 341 and 340, both (b), as landed, never. They agree.
+- **G.skeptic.1, R-867:** 341 and 340, both (b), as landed, never. They agree.
 - **H.worker.1, the rewrite's limits:** 343 and 341, both (c), with the next rung that edits the rewrite. The hand route's "Needed by" is never, the workflow's is that rung.
 
 ### The queue's older items and its head
 
-- **Both routes** moved item 182 to (a), since rung G rewrote row 701, and brought item 310 to climb batch 25 with Question 1's pointer.
+- **Both routes** moved item 182 to (a), since rung G rewrote R-701, and brought item 310 to climb batch 25 with Question 1's pointer.
 - **Only the workflow** brought three more items to the tree. Main still has all three as they were:
   - item 309: "the 428 glue strings" becomes 276, with F-32. This is one of the two items that, by the review, the count of 0 still rests on;
   - item 321: since rung G the code generator compiles a declaration's own `where` clause;
@@ -186,7 +186,7 @@ The workflow did these, and the hand route missed them:
 - queue items 264, 309 and 321;
 - item 326 counted as needed by climb batch 25;
 - the audit's unfiled `drandom` row, named to the coordinator;
-- the skill's reading of row 814, named to the coordinator. `fortress-repo`'s `references/compiler.md:109` says that the compiled path does not leave out an infix operator that an `except` clause lists. Row 814 and F-281 say that this holds on both paths. Main still has the sentence.
+- the skill's reading of R-814, named to the coordinator. `fortress-repo`'s `references/compiler.md:109` says that the compiled path does not leave out an infix operator that an `except` clause lists. R-814 and F-281 say that this holds on both paths. Main still has the sentence.
 
 ## 4. What went to the curator
 
@@ -286,7 +286,7 @@ Main still has the hand route's text of every file that the two routes share, so
 
 **For the coordinator, not from the branch:**
 4. File the shared-state audit's draft row for the compiled `drandom` (`reviews/natives-shared-state-audit.md`, section 3.2, `CONTESTED`) with `ledger.py add`. Item 334's default in both routes says it is filed, and no row exists.
-5. Give the skill writer `references/compiler.md:109`, which reads row 814 as a gap of the compiled path only. Row 814 and F-281 say that it holds on both paths.
+5. Give the skill writer `references/compiler.md:109`, which reads R-814 as a gap of the compiled path only. R-814 and F-281 say that it holds on both paths.
 
 **Optional, and better left to climb batch 25's live run,** which passes over these entries again as the batch moves more bindings:
 - F-32's ownership of both counts, with F-299's and F-303's pointers;

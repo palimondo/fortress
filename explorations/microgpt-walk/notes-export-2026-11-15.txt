@@ -55,7 +55,7 @@ Passage (paragraph): The first brackets, [\ZZ32\], tell SUM the type of its resu
 Written: 2026-11-15T05:33:39.629Z
 Id: nmwhefoaob8m3
 Note:
-  Haven’t we fixed the row 731 yet?
+  Haven’t we fixed the R-731 yet?
 
 === Note 6 of 15 ===
 Chapter: 2. Vectors, matrices and the nine weight matrices

@@ -2,7 +2,7 @@
 
 Judged: `wip/rung-codegen-where` at `e1ab927ad2aa7ba1eb3c7e29fa96649b8c3bef43`, the worker's head, cut from `b0f6cd6b7`. The skeptic's commits after it: `4efc2097d` (the XXX tests of the defects its programs measured), `de6c58978` and `24911dd6e` (record.md's and REPORT.md's corrections), then this file. No commit of the skeptic's changes code; nothing was built.
 
-**Verdict: approved.** The change is right: the three guards lose their `where` condition, keep their contract condition, and the rung's tests failed on the base's code before the build and pass after. One form behind the guard compiles and does not run, a function's or method's own clause that introduces a `where`-clause variable (row 867); the skeptic records it as a deferred defect with an `XXX` run pair, as the section records row 307's `VerifyError` behind the trait guard, and adds the record's missing sentence made false (F-270). No fix is contested.
+**Verdict: approved.** The change is right: the three guards lose their `where` condition, keep their contract condition, and the rung's tests failed on the base's code before the build and pass after. One form behind the guard compiles and does not run, a function's or method's own clause that introduces a `where`-clause variable (R-867); the skeptic records it as a deferred defect with an `XXX` run pair, as the section records R-307's `VerifyError` behind the trait guard, and adds the record's missing sentence made false (F-270). No fix is contested.
 
 ## 0. The worker's report and record
 
@@ -44,21 +44,21 @@ Each program was written in the skeptic's scratch folder, compiled and run on th
 | `SkTraitOwnWhere`: `trait Shelf[\T\] where { T extends Named }` with dotted and functional bodies | 'Can't compile TraitDecl Shelf' | 'shelf of cat', 'tag cat', 'shelf of cat' | the same |
 | `SkWhereHolder`: `where { T extends Holder[\U\], U extends Named }`, and a call with written static arguments | 'Don't know how to compile this kind of FnDecl. node = g[\T,U\](t:T,u:U):String' | 'catcat', 'cat' | the same |
 | `SkObjFunctionalWhere`: an object's functional method and a generic method under a clause | '… node = tag(self:Box[\T\]):String' | 'tag cat', 'pick cat' | the same |
-| `SkTraitGenericWhere`: a trait's generic method, clause on its own and the trait's parameter | '… node = both[\U\](u:U):String' | 'cat+dog' | `ClassCastException` (row 870) |
-| `SkWalkGenTraitParam`: `mixed[\U\](u: U): String where { T extends Named }` in `trait Pair[\T\]` | '… node = mixed[\U\](u:U):String' | 'mixed cat' | `ClassCastException` (row 870); with the clause on `U`, 'own dog' |
+| `SkTraitGenericWhere`: a trait's generic method, clause on its own and the trait's parameter | '… node = both[\U\](u:U):String' | 'cat+dog' | `ClassCastException` (R-870) |
+| `SkWalkGenTraitParam`: `mixed[\U\](u: U): String where { T extends Named }` in `trait Pair[\T\]` | '… node = mixed[\U\](u:U):String' | 'mixed cat' | `ClassCastException` (R-870); with the clause on `U`, 'own dog' |
 | `SkWhereOverloadPlain`: `pick[\U\](u: U): String where { U extends Named }` beside `pick(z: ZZ32)` | '… node = pick[\U\](u:U):String' | 'named cat', 'int', 'named cat' | the same |
-| `SkWhereOverloadMethod`: the same pair as methods of `object Q` | '… node = pick[\U\](u:U):String' | 'named cat', 'int' | 'Missing type U' (row 760) |
-| `SkWhereVarFn`: `g[\U, V\](u: U, v: V): String where [\nat n\]{U extends {X[\n\]}, V extends {Y[\n\]}}` | '… node = g[\U,V\](u:U,v:V):String' | rc 0, then 'java.lang.NoClassDefFoundError', '… (wrong name: …)' (row 867) | 'OP' |
-| `SkWhereVarMethod`: the same clause on a method of `object Q` | '… node = m[\U\](u:U):String' | rc 0, then `NoClassDefFoundError` (row 867) | 'Missing type n' (row 868) |
-| `SkWhereVarObject`: `object W[\U\](u: U) where [\nat n\]{U extends {X[\n\]}}` | 'Can't compile ObjectDecl W' | 'w O' | 'O must subtype X[\n\]' (row 869) |
-| `SkWhereVarTrait`: `trait Shelf[\U\] where [\nat n\]{…}` | 'Can't compile TraitDecl Shelf' | 'shelf O' | 'O must subtype X[\n\]' (row 869) |
+| `SkWhereOverloadMethod`: the same pair as methods of `object Q` | '… node = pick[\U\](u:U):String' | 'named cat', 'int' | 'Missing type U' (R-760) |
+| `SkWhereVarFn`: `g[\U, V\](u: U, v: V): String where [\nat n\]{U extends {X[\n\]}, V extends {Y[\n\]}}` | '… node = g[\U,V\](u:U,v:V):String' | rc 0, then 'java.lang.NoClassDefFoundError', '… (wrong name: …)' (R-867) | 'OP' |
+| `SkWhereVarMethod`: the same clause on a method of `object Q` | '… node = m[\U\](u:U):String' | rc 0, then `NoClassDefFoundError` (R-867) | 'Missing type n' (R-868) |
+| `SkWhereVarObject`: `object W[\U\](u: U) where [\nat n\]{U extends {X[\n\]}}` | 'Can't compile ObjectDecl W' | 'w O' | 'O must subtype X[\n\]' (R-869) |
+| `SkWhereVarTrait`: `trait Shelf[\U\] where [\nat n\]{…}` | 'Can't compile TraitDecl Shelf' | 'shelf O' | 'O must subtype X[\n\]' (R-869) |
 | `SkWhereVarBody`: a body `= n` reading the variable | 'Variable n is not defined.' | the same | the same |
-| `SkWhereOverload`: two `where`-bounded `h`s, `A excludes { B }` | 'There are multiple declarations of h with the same parameter type: U' | the same | refused at load, 'Overloading of h … fails …' (row 871) |
-| `SkWhereOverloadBound`: the same with the bounds in the header | 'java.util.zip.ZipException: duplicate entry: SkWhereOverloadBound?$h???…' | the same (row 537) | 'A:oa', 'B:ob', 'A:oa', 'B:ob' |
-| `SkWhereOverloadPlainBound`: `pick[\U extends Named\]` beside `pick(z: ZZ32)` | 'Invalid overloading of pick …' | the same (row 871) | 'named cat', 'int', 'named cat' |
-| `SkRow812`: `ComprisesWhereFunctionalMethodChecker`'s program | 'E is not in the kind env [][]' | the same (row 812) | 'PASS' |
+| `SkWhereOverload`: two `where`-bounded `h`s, `A excludes { B }` | 'There are multiple declarations of h with the same parameter type: U' | the same | refused at load, 'Overloading of h … fails …' (R-871) |
+| `SkWhereOverloadBound`: the same with the bounds in the header | 'java.util.zip.ZipException: duplicate entry: SkWhereOverloadBound?$h???…' | the same (R-537) | 'A:oa', 'B:ob', 'A:oa', 'B:ob' |
+| `SkWhereOverloadPlainBound`: `pick[\U extends Named\]` beside `pick(z: ZZ32)` | 'Invalid overloading of pick …' | the same (R-871) | 'named cat', 'int', 'named cat' |
+| `SkRow812`: `ComprisesWhereFunctionalMethodChecker`'s program | 'E is not in the kind env [][]' | the same (R-812) | 'PASS' |
 
-Wherever the new compiled run gives a value, it is walk's, and the specification's: the clause states conditions on static parameters only (`trait-parameters.tex:332-358`). The one compiled run that dies is row 867's. The NoClassDefFoundError, on the rung's build:
+Wherever the new compiled run gives a value, it is walk's, and the specification's: the clause states conditions on static parameters only (`trait-parameters.tex:332-358`). The one compiled run that dies is R-867's. The NoClassDefFoundError, on the rung's build:
 
     ONE_JVM=1 explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh skwv ProjectFortress/compiler_tests WhereVariableCallCompiledLink.test XXXWhereVariableCallCompiled.test
     . run ProjectFortress/compiler_tests/XXXWhereVariableCallCompiled (360ms) REACHED
@@ -72,15 +72,15 @@ The call names the instance at `O`, `P` and the inferred size `1`; the template 
 
 | Defect | Home | Record |
 |---|---|---|
-| Row 701's `where` half | 1, repaired by the rung | the five run tests |
-| Row 701's contract half | 2 | `XXXFunctionContractCodeGeneration` (the worker's) |
-| Row 307's `VerifyError` behind the trait guard | 2 | the `XXXNatOpenRun` pair (the worker's) |
-| Row 812's crash | its row, `none` | stands, `SkRow812` above |
-| Row 867: a function's or method's `where`-clause variable at a compiled call, `NoClassDefFoundError` | 2: the checker accepts it (row 749, fixed), walk runs the function, 'OP', and the specification lets a `where` clause introduce static variables (`trait-parameters.tex:338-342`); `tests-writing.md`, "How a defect is recorded", puts a linkage failure at run time there | `compiler_tests/XXXWhereVariableCallCompiled` with `WhereVariableCallCompiledLink.test` |
-| Row 868: walk, a method's `where`-clause variable, 'Missing type n' | 2 | `tests/XXXWhereVariableMethodWalk` |
-| Row 869: walk, an object's or trait's own `where`-clause variable, 'O must subtype X[\n\]' | 2 | `tests/XXXWhereVariableObjectWalk` |
-| Row 870: walk, a generic method's clause on its trait's parameter, `ClassCastException` at `SingleFcn.java:231` | 2 (walk crashes; `tests-writing.md`: "If walk crashes on the program, still write the `XXX` test") | `tests/XXXGenericMethodTraitWhereWalk` |
-| Row 871: the checker's overloading check reads no `where` constraint on a function's own parameter as a bound | row only: no gated test can pass while the checker accepts the first pair, as for row 653 | record.md's row |
+| R-701's `where` half | 1, repaired by the rung | the five run tests |
+| R-701's contract half | 2 | `XXXFunctionContractCodeGeneration` (the worker's) |
+| R-307's `VerifyError` behind the trait guard | 2 | the `XXXNatOpenRun` pair (the worker's) |
+| R-812's crash | its row, `none` | stands, `SkRow812` above |
+| R-867: a function's or method's `where`-clause variable at a compiled call, `NoClassDefFoundError` | 2: the checker accepts it (R-749, fixed), walk runs the function, 'OP', and the specification lets a `where` clause introduce static variables (`trait-parameters.tex:338-342`); `tests-writing.md`, "How a defect is recorded", puts a linkage failure at run time there | `compiler_tests/XXXWhereVariableCallCompiled` with `WhereVariableCallCompiledLink.test` |
+| R-868: walk, a method's `where`-clause variable, 'Missing type n' | 2 | `tests/XXXWhereVariableMethodWalk` |
+| R-869: walk, an object's or trait's own `where`-clause variable, 'O must subtype X[\n\]' | 2 | `tests/XXXWhereVariableObjectWalk` |
+| R-870: walk, a generic method's clause on its trait's parameter, `ClassCastException` at `SingleFcn.java:231` | 2 (walk crashes; `tests-writing.md`: "If walk crashes on the program, still write the `XXX` test") | `tests/XXXGenericMethodTraitWhereWalk` |
+| R-871: the checker's overloading check reads no `where` constraint on a function's own parameter as a bound | row only: no gated test can pass while the checker accepts the first pair, as for R-653 | record.md's row |
 
 The new tests, each through the harness:
 
@@ -91,25 +91,25 @@ The walk tests are green on the base too: walk is unchanged by the rung, and eac
 
 ## 8. The ledger and the sibling sites
 
-`ledger.py find --cites …/CodeGen.java` and `ledger-find` on 'where-clause variable', 'Missing type', 'must subtype', 'duplicate entry', 'ClassCastException', 'Invalid overloading' and 'where checker overloading' found rows 701, 307, 812, 677, 749, 750, 754, 755, 760, 762, 777, 787, 537 and 653, and no row for the defects that are now rows 867 to 871. `SkWhereOverloadBound`'s duplicate class is row 537's ("with both parameters named `T` code generation stops on a duplicate class name"), and `SkWhereOverloadMethod`'s walk refusal row 760's. Row 870 is at row 762's site (`Constructor.java:216`), but row 762 is at 1,022 characters and its claim is a bound, not a `where` clause, so it gets a row of its own. The code generator has no other site that refuses a `where` clause (section 3); walk, the other path, already runs every form the rung opens except rows 868 to 870's. `ledger.py landing-check b0f6cd6b7…`: 'no finding'.
+`ledger.py find --cites …/CodeGen.java` and `ledger-find` on 'where-clause variable', 'Missing type', 'must subtype', 'duplicate entry', 'ClassCastException', 'Invalid overloading' and 'where checker overloading' found R-701, R-307, R-812, R-677, R-749, R-750, R-754, R-755, R-760, R-762, R-777, R-787, R-537 and R-653, and no row for the defects that are now R-867, R-868, R-869, R-870, R-871. `SkWhereOverloadBound`'s duplicate class is R-537's ("with both parameters named `T` code generation stops on a duplicate class name"), and `SkWhereOverloadMethod`'s walk refusal R-760's. R-870 is at R-762's site (`Constructor.java:216`), but R-762 is at 1,022 characters and its claim is a bound, not a `where` clause, so it gets a row of its own. The code generator has no other site that refuses a `where` clause (section 3); walk, the other path, already runs every form the rung opens except R-868, R-869, R-870's. `ledger.py landing-check b0f6cd6b7…`: 'no finding'.
 
 ## 9. The report and the record
 
 - The five provenance lines: each cited line opened with `sed -n` says what the line claims (`CodeGen.java:2967`, `:4107`, `:5027`, `:2970`, `:4105`, `:4106`, `:4110`, `:4112` at `b0f6cd6b7`; `:2936`, `:4075`, `:4982` at `a874948ac`; `trait-parameters.tex:332-333`, `:497`; `4d419c9e8`; `7fd8fddc8` adding both renamed tests).
-- Sentences made false: the worker's list holds, and misses F-270 (`explorations/coordinator/FACTS.md:206`): "The code generator does not compile such a trait: "Can't compile TraitDecl NatParamT" (row 307; `compiler_tests/XXXNatOpenRun`)." Added to REPORT.md section 7 and to record.md's list (`de6c58978`). The Specification holds no other sentence on the code generator's `where` refusal (grep of `Specification/` for "code generator": `changes.tex:255`, `:1672`, `:4268` are the worker's three).
+- Sentences made false: the worker's list holds, and misses F-270 (`explorations/coordinator/FACTS.md:206`): "The code generator does not compile such a trait: "Can't compile TraitDecl NatParamT" (R-307; `compiler_tests/XXXNatOpenRun`)." Added to REPORT.md section 7 and to record.md's list (`de6c58978`). The Specification holds no other sentence on the code generator's `where` refusal (grep of `Specification/` for "code generator": `changes.tex:255`, `:1672`, `:4268` are the worker's three).
 - Whole suite: none owed: the edit is of the code generator, and `tests-running.md`, "When to run a whole suite", asks for the rung's own tests there.
-- record.md: F-181's new text, finding 1, row 701's notes, the handover line and the revival change said that every such declaration compiles and runs, and the `where`-clause variable's call does not run; each now says so (`de6c58978`). Rows 701, 307, 812, 677 and the five new ones pass `ledger.py check --rows` (the new ones with a number in place of `NEW-G-n`).
+- record.md: F-181's new text, finding 1, R-701's notes, the handover line and the revival change said that every such declaration compiles and runs, and the `where`-clause variable's call does not run; each now says so (`de6c58978`). R-701, R-307, R-812, R-677 and the five new ones pass `ledger.py check --rows` (the new ones with a number in place of `NEW-G-n`).
 - The worker's compiled subset: 35 `.test` files, 'OK (55 tests)' (`ekz3Sc`). Of the compiled tests whose programs hold the word `where`, it leaves out only `library_tests/IntLiteralRung6` and `TimingRungT`, whose `where` is in a comment.
 
 ## 10. Names
 
-No other declaration of `WhereBoundFunctionCompiled`, `WhereBoundMethodCompiled`, `WhereBoundObjectCompiled`, `WhereBoundTraitMethodCompiled`, `ComprisesWhereFunctionalMethodCompiled`, `XXXFunctionContractCodeGeneration` or `NatOpenRunLink` in `ProjectFortress/` (test folders and `src/`) or `Library/`; nor of the skeptic's `XXXWhereVariableCallCompiled`, `WhereVariableCallCompiledLink`, `XXXWhereVariableMethodWalk`, `XXXWhereVariableObjectWalk` and `XXXGenericMethodTraitWhereWalk`. `XXXWhereBoundChecker` stays named only in row 677's notes, which record.md rewrites.
+No other declaration of `WhereBoundFunctionCompiled`, `WhereBoundMethodCompiled`, `WhereBoundObjectCompiled`, `WhereBoundTraitMethodCompiled`, `ComprisesWhereFunctionalMethodCompiled`, `XXXFunctionContractCodeGeneration` or `NatOpenRunLink` in `ProjectFortress/` (test folders and `src/`) or `Library/`; nor of the skeptic's `XXXWhereVariableCallCompiled`, `WhereVariableCallCompiledLink`, `XXXWhereVariableMethodWalk`, `XXXWhereVariableObjectWalk` and `XXXGenericMethodTraitWhereWalk`. `XXXWhereBoundChecker` stays named only in R-677's notes, which record.md rewrites.
 
 ## 11. The failure mode
 
-The rung turns a compile-time refusal into a compile. For the forms of section 6 that run, the value is walk's and the specification's. For two it turns the refusal into a loud failure at run time: row 307's `VerifyError`, which the section asks for, and row 867's `NoClassDefFoundError`, where the base refused at compile with 'Don't know how to compile this kind of FnDecl.'. No quiet value: nothing is emitted for a constraint, and the checker has checked it at every call before the code generator runs.
+The rung turns a compile-time refusal into a compile. For the forms of section 6 that run, the value is walk's and the specification's. For two it turns the refusal into a loud failure at run time: R-307's `VerifyError`, which the section asks for, and R-867's `NoClassDefFoundError`, where the base refused at compile with 'Don't know how to compile this kind of FnDecl.'. No quiet value: nothing is emitted for a constraint, and the checker has checked it at every call before the code generator runs.
 
 ## Where the skeptic differs from the worker
 
-- Finding 1 and F-181 said that every such declaration compiles, links and runs; one form does not run (row 867). The worker measured no `where`-clause variable on a function or method.
-- Row 867 is recorded, not fixed. Ways not taken: keep `forFnDecl`'s refusal for a clause that binds a variable, which would bring back the base's compile-time stop for that form; or make the template carry the clause's variables as static parameters, a change of the function, generic method and wrapper paths beyond the guards. The section treats the run-time wall behind the trait guard as a deferred defect with a run pair (fork 13, `CLIMB-BATCH-24.md:118`), and the skeptic follows it. Whether the code generator should refuse at compile until the template carries the variable is put to the curator.
+- Finding 1 and F-181 said that every such declaration compiles, links and runs; one form does not run (R-867). The worker measured no `where`-clause variable on a function or method.
+- R-867 is recorded, not fixed. Ways not taken: keep `forFnDecl`'s refusal for a clause that binds a variable, which would bring back the base's compile-time stop for that form; or make the template carry the clause's variables as static parameters, a change of the function, generic method and wrapper paths beyond the guards. The section treats the run-time wall behind the trait guard as a deferred defect with a run pair (fork 13, `CLIMB-BATCH-24.md:118`), and the skeptic follows it. Whether the code generator should refuse at compile until the template carries the variable is put to the curator.

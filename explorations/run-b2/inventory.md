@@ -27,80 +27,80 @@ D8. The typeset form: which names, decorations and operators Fortify renders as 
 | TOC | mechanism | bears on | known |
 |---|---|---|---|
 | 2.2, 22.2.1 | `import Component.{...}` of a user component in the same directory | D7: the data fixture and the checks live in components the core never imports | POSITIVE: the blinded run imports `MicroGPTData` (`explorations/blinded-fable/src/`) |
-| 2.2, 22.2.1 ★ | `except { opr BIG + }` on the library import, then a user redeclaration of `SUM` | D5: Σ over a user type | rows 41, 42 (only `opr BIG +` works; `except { opr SUM }` is a syntax error) |
+| 2.2, 22.2.1 ★ | `except { opr BIG + }` on the library import, then a user redeclaration of `SUM` | D5: Σ over a user type | R-41, R-42 (only `opr BIG +` works; `except { opr SUM }` is a syntax error) |
 | 22.2.2 | `export Executable` and `run()` | entry point | in every prior program |
-| 22.2.3 ★ | cross-component overloading | D2: a user carrier's operators seen from library generic code | row 30 (top-level `opr` is component-scoped) and row 31 (a functional method crosses) |
+| 22.2.3 ★ | cross-component overloading | D2: a user carrier's operators seen from library generic code | R-30 (top-level `opr` is component-scoped) and R-31 (a functional method crosses) |
 | 2.3, 22.3 | APIs generated from components (`fortress api`) | not needed on the interpreter path | untried in this arc |
 
 ## Chapter 4 and appendix D: lexical structure and rendering
 
 | TOC | mechanism | bears on | known |
 |---|---|---|---|
-| 4.15, D.1 | leading underscore renders bold: `_W` → **W** | D8: weight matrices in the papers' bold | row 66, `microgpt2.fss` uses it throughout |
+| 4.15, D.1 | leading underscore renders bold: `_W` → **W** | D8: weight matrices in the papers' bold | R-66, `microgpt2.fss` uses it throughout |
 | 4.15, D.1 ★ | `x_bar` → x̄, `x_hat` → x̂, `x_vec`, `x_dot`, primes (`rendering.tex:204-215`) | D8: the cotangent of A as `A_bar`, Adam's m̂ and v̂ as `m_hat`, `v_hat` | rendering rule verified in the spec text; render unprobed |
-| 4.15, D.1 | one letter plus digits → italic letter with roman subscript (`w17`), but a capital plus digits is a type name (`W1` → roman) | D8: `W1`, `W2` of the MLP cannot carry numeric subscripts; `_w1`, `_w2` can (rule g) | rows 15, 66 |
-| 4.8, 4.15 | reserved words (`value`, `at`, `type`, `of`), all-capital words are operators (`BOS`, `GPT`) | naming | rows 7, 8 |
-| 4.13 | numerals: no `1e-5`; `10.0^(-5)` works | Adam's ε | rows 14, 16 |
-| 4.14, E.2 | ASCII spellings of operators: `SQRT`, `DOT`, `TIMES`, `SUM`, `BIG`, `<-`, `^T` | D8: what is typed beside every render | row 5 (Unicode `∑` is not an accumulator), row 65 |
+| 4.15, D.1 | one letter plus digits → italic letter with roman subscript (`w17`), but a capital plus digits is a type name (`W1` → roman) | D8: `W1`, `W2` of the MLP cannot carry numeric subscripts; `_w1`, `_w2` can (rule g) | R-15, R-66 |
+| 4.8, 4.15 | reserved words (`value`, `at`, `type`, `of`), all-capital words are operators (`BOS`, `GPT`) | naming | R-7, R-8 |
+| 4.13 | numerals: no `1e-5`; `10.0^(-5)` works | Adam's ε | R-14, R-16 |
+| 4.14, E.2 | ASCII spellings of operators: `SQRT`, `DOT`, `TIMES`, `SUM`, `BIG`, `<-`, `^T` | D8: what is typed beside every render | R-5 (Unicode `∑` is not an accumulator), R-65 |
 | 4.17.4, D.2 | Fortify sets a tight `/` as a stacked fraction | D8: `q DOT k / SQRT d` reads as the papers' fraction | reviews §A (Astra's two wins) |
-| D.1 | `x_h[t]` is a LaTeX double subscript | D8: per-head names | row 62 |
+| D.1 | `x_h[t]` is a LaTeX double subscript | D8: per-head names | R-62 |
 
 ## Chapters 5, 13.23, 13.24, 21, 23: evaluation, parallelism, memory model
 
 | TOC | mechanism | bears on | known |
 |---|---|---|---|
 | 2.8, 13.15 | `for` is parallel by default; `seq(g)` serializes | D5, D6: the Adam sweep is an unordered `for`; the training loop is `seq` | prior programs |
-| 5.4.1 ★ | reduction variables (`acc += e` inside a parallel `for`) | D5 | row 59: not implemented; bare accumulation silently loses updates at >1 thread |
-| 13.23 | `atomic do … end` | D5: correct accumulation in a mutable design | row 59 |
-| 13.24 | `spawn` | not needed | row 61 |
+| 5.4.1 ★ | reduction variables (`acc += e` inside a parallel `for`) | D5 | R-59: not implemented; bare accumulation silently loses updates at >1 thread |
+| 13.23 | `atomic do … end` | D5: correct accumulation in a mutable design | R-59 |
+| 13.24 | `spawn` | not needed | R-61 |
 | 21.2.1 ★ | the spec's own immutability discipline | D1: the design decision asks for immutable data as far as the mathematics allows | spec text |
-| 23.8 ★ | generators, `__generate`, and how comprehensions and big operators desugar | D5: user reductions over vectors and matrices | rows 46, 47, 60 |
+| 23.8 ★ | generators, `__generate`, and how comprehensions and big operators desugar | D5: user reductions over vectors and matrices | R-46, R-47, R-60 |
 | 23.6 | distributions | not needed at this size | untried |
 
 ## Chapters 6, 12, 20: types and static parameters
 
 | TOC | mechanism | bears on | known |
 |---|---|---|---|
-| 6.11 ★ | `type Mat = …` aliases | D2: naming `Array[\RR64,(ZZ32,ZZ32)\]` once | row 18: unimplemented |
+| 6.11 ★ | `type Mat = …` aliases | D2: naming `Array[\RR64,(ZZ32,ZZ32)\]` once | R-18: unimplemented |
 | 6.5, 6.6 | tuple and arrow types; closures capturing vectors | D1: a value paired with a backward closure or a linear map | matrix-ad-probes Q3 (`p08`, `p09`) |
-| 12.2, 12.6 | `nat` parameters and where-clauses | D3: static shapes | rows 17, 23, 25, 83 |
+| 12.2, 12.6 | `nat` parameters and where-clauses | D3: static shapes | R-17, R-23, R-25, R-83 |
 | 12.5 ★ | operator parameters (`opr` as a static parameter) | D5: one reduction generic over the operator | untried in this arc |
-| 13.31, 13.32 | type ascription and assumption | spelling static arguments where inference fails | row 20, 21 |
-| 20 | type inference: static arguments on generic methods are not inferred; list literals need an element static argument | spelling | rows 20, 21, matrix-ad-probes Q1 |
+| 13.31, 13.32 | type ascription and assumption | spelling static arguments where inference fails | R-20, 21 |
+| 20 | type inference: static arguments on generic methods are not inferred; list literals need an element static argument | spelling | R-20, R-21, matrix-ad-probes Q1 |
 
 ## Chapters 10, 11: traits, objects, value objects
 
 | TOC | mechanism | bears on | known |
 |---|---|---|---|
 | 10.5, 11.3 ★ | `value object` and value traits | D1, D2: an immutable carrier and an immutable handle | unprobed in this arc: gate-1 probe (does the walk interpreter accept `value object` and forbid `var` fields in it?) |
-| 10.1 | `comprises`, `excludes` | D2: both juxtaposition directions under the Meet Rule | rows 22, 33 |
-| 10.2 ★ | functional methods (`opr +(self, o)` inside the object) | D2: operators that library generic code can see | row 31 |
+| 10.1 | `comprises`, `excludes` | D2: both juxtaposition directions under the Meet Rule | R-22, R-33 |
+| 10.2 ★ | functional methods (`opr +(self, o)` inside the object) | D2: operators that library generic code can see | R-31 |
 | 10.3 | abstract fields, getters | carrier fields | prior programs |
-| 11.1 | object declarations with constructor parameters; no varargs | D4: head lists via a factory | row 11 |
+| 11.1 | object declarations with constructor parameters; no varargs | D4: head lists via a factory | R-11 |
 | 13.9 ★ | object expressions (anonymous objects) | D1: a node that carries its own backward as an anonymous object instead of a closure | untried |
-| 29.1 | `AdditiveGroup`, `MultiplicativeRing`, `StandardMax` as trait mix-ins | D2: `-`, unary `-`, `zero`, juxtaposition, `MAX` inherited | rows 36, 43 |
-| 40 ★ | the algebraic-constraints library (`Monoid`, `Ring`, `Field`) | D5 | row 37: does not ship; the three traits above are what exists |
+| 29.1 | `AdditiveGroup`, `MultiplicativeRing`, `StandardMax` as trait mix-ins | D2: `-`, unary `-`, `zero`, juxtaposition, `MAX` inherited | R-36, R-43 |
+| 40 ★ | the algebraic-constraints library (`Monoid`, `Ring`, `Field`) | D5 | R-37: does not ship; the three traits above are what exists |
 
 ## Chapters 8, 13.29, 13.30: matrices as aggregates
 
 | TOC | mechanism | bears on | known |
 |---|---|---|---|
-| 13.29.4 | array literals `[ a b ; c d ]`, element type from the declared LHS | D2 | rows 12, 49 |
+| 13.29.4 | array literals `[ a b ; c d ]`, element type from the declared LHS | D2 | R-12, R-49 |
 | 13.29.4 ★ | array pasting: juxtaposed arrays inside `[ … ]` paste along rows and columns | D4: `Concat(head_1, …, head_h)` as pasting `[ h1 h2 h3 h4 ]` | unprobed: gate-1 probe |
 | 8.3 ★ | matrix unpasting: `[ A B ] = M` splits a matrix into named blocks | D4: the per-head split of Q, K, V without views | unprobed: gate-1 probe |
-| 13.30 | comprehensions, multi-generator, natural order | D4, D5 | row 48; array comprehensions are dead (row 50) |
-| 29.1 | `array[\T\](n, m)` and the fill/map/ivmap/t methods on `Array2` | D2, D3: runtime-sized matrices with the full algebra | row 57, matrix-ad-probes Q2 |
-| 29.1 | slices and views (`m[i,:]`, `m[:,j]`, `m[(a,b)#(c,d)]`) | D4 | rows 54, 55, 56: views lose the algebra unless re-wrapped |
-| 29.1 | the diagonal factory `matrix[\T,n,m\](v)` | avoided | row 51 (bug) |
+| 13.30 | comprehensions, multi-generator, natural order | D4, D5 | R-48; array comprehensions are dead (R-50) |
+| 29.1 | `array[\T\](n, m)` and the fill/map/ivmap/t methods on `Array2` | D2, D3: runtime-sized matrices with the full algebra | R-57, matrix-ad-probes Q2 |
+| 29.1 | slices and views (`m[i,:]`, `m[:,j]`, `m[(a,b)#(c,d)]`) | D4 | R-54, R-55, R-56: views lose the algebra unless re-wrapped |
+| 29.1 | the diagonal factory `matrix[\T,n,m\](v)` | avoided | R-51 (bug) |
 
 ## Chapters 13.17, 13.18, 16.7, 25.10: reductions and big operators
 
 | TOC | mechanism | bears on | known |
 |---|---|---|---|
-| 13.17 | `SUM[i <- g] e`, `PROD`, `BIG MAX` | D5: Σ inside softmax, RMSNorm, the loss | rows 39-46; `SUM` rejects vectors (row 44) |
-| 25.10 ★ | user `opr BIG OP` declarations | D5: a user reduction behind Σ or behind concatenation | rows 39, 40, 41, 46 |
+| 13.17 | `SUM[i <- g] e`, `PROD`, `BIG MAX` | D5: Σ inside softmax, RMSNorm, the loss | R-39, R-40, R-41, R-42, R-43, R-44, R-45, R-46; `SUM` rejects vectors (R-44) |
+| 25.10 ★ | user `opr BIG OP` declarations | D5: a user reduction behind Σ or behind concatenation | R-39, R-40, R-41, R-46 |
 | 13.18 ★ | parallel prefix and suffix | not needed by this model | untried |
-| 13.21 | `MAX`/`MIN` extremum expressions | softmax's stabilizing shift | row 43 |
+| 13.21 | `MAX`/`MIN` extremum expressions | softmax's stabilizing shift | R-43 |
 
 ## Chapters 9, 15, 16, 24, 25: functions, overloading, operators
 
@@ -109,13 +109,13 @@ D8. The typeset form: which names, decorations and operators Fortify renders as 
 | 9.1, 13.6 | juxtaposition application `f x` | D8: `softmax S` without parentheses | prior programs |
 | 9.4 ★ | function contracts `requires` / `ensures` | D7: shape contracts on the operations, outside the definitions' bodies | unprobed: gate-1 probe (does the interpreter check them?) |
 | 2.6.2 | keyword parameters | Adam's hyperparameters | untried |
-| 15, 24 | overloading by parameter type; the Meet Rule | D2: `M N`, `M v`, `s M` coexisting | rows 33, 36 |
-| 16.8 ★ | juxtaposition as multiplication: `opr juxtaposition` | D8: `Q K^T` typed as `Q K^T` | prior programs, row 33 |
-| 16.9.5, 25.4 ★ | superscript and postfix operators: `opr (m: Mat)^T` | D8 | rows 34, 64 |
-| 16.5, 25.6 ★ | enclosing operators: `‖x‖`, `⌈x⌉`, `\|x\|` | D8: the norm in RMSNorm | row 35 (library ships none); user declaration untried for matrices |
+| 15, 24 | overloading by parameter type; the Meet Rule | D2: `M N`, `M v`, `s M` coexisting | R-33, R-36 |
+| 16.8 ★ | juxtaposition as multiplication: `opr juxtaposition` | D8: `Q K^T` typed as `Q K^T` | prior programs, R-33 |
+| 16.9.5, 25.4 ★ | superscript and postfix operators: `opr (m: Mat)^T` | D8 | R-34, R-64 |
+| 16.5, 25.6 ★ | enclosing operators: `‖x‖`, `⌈x⌉`, `\|x\|` | D8: the norm in RMSNorm | R-35 (library ships none); user declaration untried for matrices |
 | 25.7 | subscripting operator methods `opr[i]` | D2: `M[i,j]` on a user carrier | prior programs |
 | 16.9.7, D.2 | `/` renders as a fraction when tight | D8 | reviews §A |
-| 17 ★ | coercion declarations | D2: an `RR64` scalar where a `Mat` is expected | row 19: parsed and ignored |
+| 17 ★ | coercion declarations | D2: an `RR64` scalar where a `Mat` is expected | R-19: parsed and ignored |
 
 ## Chapter 19: tests and properties
 
@@ -127,7 +127,7 @@ D8. The typeset form: which names, decorations and operators Fortify renders as 
 
 | TOC | mechanism | bears on | known |
 |---|---|---|---|
-| 18, 26 ★ | dimensions and units | not usable | rows 26, 27: nothing evaluates |
+| 18, 26 ★ | dimensions and units | not usable | R-26, R-27: nothing evaluates |
 | 27 ★ | domain-specific syntax (`grammar`) | not used: the mission is the language's own notation | untried |
 
 ## Chapters 29, 30: the library
@@ -135,11 +135,11 @@ D8. The typeset form: which names, decorations and operators Fortify renders as 
 | TOC | mechanism | bears on | known |
 |---|---|---|---|
 | 29.1 | `RR64`: `exp`, `log`, `SQRT`, `^` | elementwise operations | prior programs |
-| 30.2 | `List`: literals need an element static argument; `xs[i][j]` misparses | D4: lists of heads | row 1, matrix-ad-probes Q1 |
+| 30.2 | `List`: literals need an element static argument; `xs[i][j]` misparses | D4: lists of heads | R-1, matrix-ad-probes Q1 |
 | 30.6 ★ | `Map` with `union(f, other)` combining values under a key | D6: a gradient environment summed at fan-out, θ as a map | `Library/Map.fsi:66`; untried in this arc |
 | 30.3 | `PureList` | immutable sequences | untried |
 | 30.4 | `File` | data loading | prior programs |
-| 29.1 | `nanoTime()` | timing only | row 75 |
+| 29.1 | `nanoTime()` | timing only | R-75 |
 
 ## What the inventory says before any skeleton is written
 

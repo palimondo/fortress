@@ -1,4 +1,4 @@
-<!-- Every way to clear the 21 array sites of the distance that no array fork clears (the bodies typed by their parent trait, 14; the sizes tested in a branch, 3; row 678's `Col` and `Row`, 2; the two export errors of `FortressLibrary`), written 2026-10-20 by an Opus worker for the coordinating session, for the question the coordinator puts to the curator (ask 3, `coordinator/BOOT.md`). It lists the ways and decides nothing. The library's own way comes first; each group follows the nine steps 1 to 8 of the `coordinator` skill's `references/road.md`, and no step 9 is taken. Base: `main` at `cfa9525eb`, whose `Library/`, `ProjectFortress/` and `Specification/` equal climb batch 18's landing `e51759f57` (`git diff --stat e51759f57 HEAD` over them is empty), so batch 18's gate tables (`compile-ladder/climb-batch-18/gate/distance.txt`, 34 errors) and the per-site list `compile-ladder/gate/distance-sites.tsv` (last written at `e51759f57`) describe this tree. The record's diagnosis is taken as given: `reviews/array-forks-now.md`, "None of the six", on the tree of 2026-10-09; the forks and their ways, `reviews/array-design-ways.md`. Run: five small programs, each under `nice -n 19` with a fresh private caches folder, from the main tree's build (`ProjectFortress/build/`, built 2026-10-18 04:29 UTC, after the last implementation commit `5b11849c6`): two under walk, three through the compiled checker's `fortress typecheck` against the compiler's prelude (section 6). No build, suite, count or distance stage was run; no tracked file but this one was written; nothing was committed. Readings of my own are marked "(my reading)". -->
+<!-- Every way to clear the 21 array sites of the distance that no array fork clears (the bodies typed by their parent trait, 14; the sizes tested in a branch, 3; R-678's `Col` and `Row`, 2; the two export errors of `FortressLibrary`), written 2026-10-20 by an Opus worker for the coordinating session, for the question the coordinator puts to the curator (ask 3, `coordinator/BOOT.md`). It lists the ways and decides nothing. The library's own way comes first; each group follows the nine steps 1 to 8 of the `coordinator` skill's `references/road.md`, and no step 9 is taken. Base: `main` at `cfa9525eb`, whose `Library/`, `ProjectFortress/` and `Specification/` equal climb batch 18's landing `e51759f57` (`git diff --stat e51759f57 HEAD` over them is empty), so batch 18's gate tables (`compile-ladder/climb-batch-18/gate/distance.txt`, 34 errors) and the per-site list `compile-ladder/gate/distance-sites.tsv` (last written at `e51759f57`) describe this tree. The record's diagnosis is taken as given: `reviews/array-forks-now.md`, "None of the six", on the tree of 2026-10-09; the forks and their ways, `reviews/array-design-ways.md`. Run: five small programs, each under `nice -n 19` with a fresh private caches folder, from the main tree's build (`ProjectFortress/build/`, built 2026-10-18 04:29 UTC, after the last implementation commit `5b11849c6`): two under walk, three through the compiled checker's `fortress typecheck` against the compiler's prelude (section 6). No build, suite, count or distance stage was run; no tracked file but this one was written; nothing was committed. Readings of my own are marked "(my reading)". -->
 
 # The array sites' ways
 
@@ -28,7 +28,7 @@ Each site was read in `Library/FortressLibrary.fss` at `cfa9525eb`, against the 
 |---|---|---|
 | Bodies typed by the parent trait | `Vector`: `:2526` (`+`), `:2528` (`-`), `:2529` (unary `-`), `:2530` (`scale`), `:2532` (`pmul`); factories `vector(v)` `:2596`, `tabulatedVector` `:2598`; `Matrix.rmul` `:2903`, `lmul` `:2908`; `Matrix`: `:2839`, `:2841`, `:2842`, `:2843`; `matrix(v)` `:2977` | 13: `:2396`, `:2398`, `:2399`, `:2402`, `:2457`, `:2459`, `:2752`, `:2757`, `:2704`-`:2708`, `:2819`; plus `:2400`, which fork 2's bound would uncover |
 | Sizes tested in a branch | `__builtinFactory1` `:2551`, `__immutableFactory1` `:2562`, `__builtinFactory2` `:2946` | `:2421`, `:2432`, `:2795` |
-| Row 678 | `Col` `:2697`, `Row` `:2701` | row 678: `:2561`, `:2565` at `9d323883f` |
+| R-678 | `Col` `:2697`, `Row` `:2701` | R-678: `:2561`, `:2565` at `9d323883f` |
 | Export | `:12`, twice | `:12`, twice |
 
 - Every site of the per-site list is where it says.
@@ -168,8 +168,8 @@ Each site was read in `Library/FortressLibrary.fss` at `cfa9525eb`, against the 
    - Edits: 2 or 4 new api members per trait, and the 9 bodies call the plain form without `[\T\]`.
    - Clears 9.
    - Decision: his, one the record does not hold (my reading). It adds public overloads beside the team's; P-45 allows a generic and a plain overload, and P-85 and P-55 do not touch it.
-   - Walk refuses an object's generic dotted method beside a plain one at load (row 760). A trait's pair is not measured.
-   - Cost: a walk rung (row 760 or its trait sibling), a checker probe, and the library rung.
+   - Walk refuses an object's generic dotted method beside a plain one at load (R-760). A trait's pair is not measured.
+   - Cost: a walk rung (R-760 or its trait sibling), a checker probe, and the library rung.
 5. **1e, a self type on the leaves.** `Array1` and `Array2` take their own type as a static parameter, as `StandardMutableArrayType` does, so that `Vector` instantiates it at itself.
    - Edits: every declaration that names `Array1` or `Array2`, in the library and in C4's vocabulary (`replica[\U\](): Array1[\U,0,c\]`, `FlatArrays.fss:71`, `:78`).
    - Clears 14.
@@ -251,7 +251,7 @@ Each site was read in `Library/FortressLibrary.fss` at `cfa9525eb`, against the 
    - Clears 3.
    - Decision: two, both open. Walk refuses such a pair at load, since the pair's parameters do not exclude ("at least one pair of parameters must have excluding types"; measured on the A2 probe, `array-design-ways.md:113`).
      - Changing walk's family check is answer 9's walk rung, which PLAN names.
-     - The checker's overloading of an opened size against a generic one is row 682 (contested), which hangs on fork 3's answer, the P-55 default awaiting his reading of P-40 (PLAN item 13.3).
+     - The checker's overloading of an opened size against a generic one is R-682 (contested), which hangs on fork 3's answer, the P-55 default awaiting his reading of P-40 (PLAN item 13.3).
    - Cost: a walk rung, a checker rung and the library lines.
 4. **2d, no branch.** Rejected by my reading. `__builtinFactory1` always answering `r.subarray[\b0,s0,0\](1)` would make every array literal and every `replica` a `__SimpleSubArray1` where it is a `Vector` or `Matrix`. That changes walk's dispatch and its values.
 5. **2e, an `if` on sizes refines them.**
@@ -259,13 +259,13 @@ Each site was read in `Library/FortressLibrary.fss` at `cfa9525eb`, against the 
    - Decision: his. It is a new type rule with no word in the text.
    - Cost: a checker rung larger than 2b (my reading).
 
-## 3. Row 678's `Col` and `Row` (2)
+## 3. R-678's `Col` and `Row` (2)
 
 **The sites.**
 
 - `opr[_:TrivialOpenRange, i1:ZZ32]: Array[\T,ZZ32\] = Col(self[(b0,i1)#(s0,1)])` (`:2697`) and its `Row` twin (`:2701`).
 - The range subscript answers the unsized `Array[\T,(ZZ32,ZZ32)\]` (`:2668-2675`). `Col` and `Row` take a sized `Array2[\T,b0,s0,0,1\]` and `Array2[\T,0,1,b1,s1\]` (`:2811`, `:2822`).
-- Row 678 lists four ways and takes none.
+- R-678 lists four ways and takes none.
 
 **1. The mathematics.** Column `i1` of an `s0 × s1` array is a vector of `s0` elements for every valid `i1`. Its length is static and only its offset is a run-time value, so the result's size depends only on static facts.
 
@@ -279,7 +279,7 @@ Each site was read in `Library/FortressLibrary.fss` at `cfa9525eb`, against the 
 
 **3. The specification.**
 
-- Silent on subscripts and subarrays, as row 678 says.
+- Silent on subscripts and subarrays, as R-678 says.
 - A size is a value at run time (`trait-parameters.tex:82`).
 - The library chapter is the api rendered (`Specification/library/default-libraries.tex:27`).
 
@@ -294,13 +294,13 @@ Each site was read in `Library/FortressLibrary.fss` at `cfa9525eb`, against the 
 
 **6. The peers.** As for a size known only at run time (`array-design-ways.md` section 5).
 
-**7. The commits.** Both lines are the team's (`5a68404fd`). The sites showed once `Array2`'s `asString` typed its `row` parameter (row 678; climb batch 13's rung N).
+**7. The commits.** Both lines are the team's (`5a68404fd`). The sites showed once `Array2`'s `asString` typed its `row` parameter (R-678; climb batch 13's rung N).
 
 **8. The derivation.** P-84 keeps sizes in types, so a way that keeps `Col`'s sized field is nearer the team's design than one that drops it (my reading). P-27 points to `cast`, or to the library's own subarray devices.
 
 **The ways.**
 
-1. **3d, `cast` of the subscript's value** (row 678's third way, the library's device).
+1. **3d, `cast` of the subscript's value** (R-678's third way, the library's device).
    - Edits: `Col(cast[\Array2[\T,0,s0,0,1\]\](self[(b0,i1)#(s0,1)]))` and its `Row` twin. 2 lines.
    - Clears 2.
    - Decision: none.
@@ -308,7 +308,7 @@ Each site was read in `Library/FortressLibrary.fss` at `cfa9525eb`, against the 
    - Tests: `ProjectFortress/tests/subArray.fss:80-81` (the team's) and `tests/Array2SubscriptInBounds.fss:18-19` (the revival's).
    - microGPT: no `[:, j]` or `[i, :]` in `run-c4/src` (grep).
    - Cost: part of a library rung.
-2. **3a, a `SubArray2` built at the run-time offset** (row 678's first way).
+2. **3a, a `SubArray2` built at the run-time offset** (R-678's first way).
    - Edits: `boundsCheck = self.bounds.narrowToRange((b0,i1)#(s0,1))`, then `Col[\T,0,s0\](SubArray2[\T,0,s0,0,1,b0,s0,b1,s1\](self,1,b0,1,i1))`, the arguments the subscript reaches today. The same for `Row`. About 4 lines.
    - Clears 2.
    - Decision: none.
@@ -324,14 +324,14 @@ Each site was read in `Library/FortressLibrary.fss` at `cfa9525eb`, against the 
    - Walk:
      - the same call chain as today with one `reflect` in place of four;
      - but `reflect(i1)` runs before the bounds check, so a negative `i1` fails with `reflect`'s "negative argument" (`ProjectFortress/LibraryBuiltin/NatReflect.fss:51-57`) where it fails with the bounds check today (my reading).
-   - On the compiled path an opened size does not compile yet (row 307); today's subscript has the same wait.
+   - On the compiled path an opened size does not compile yet (R-307); today's subscript has the same wait.
    - Cost: part of a library rung.
-4. **3c, `Col` and `Row` over the unsized array** (row 678's second way).
+4. **3c, `Col` and `Row` over the unsized array** (R-678's second way).
    - Edits: the two objects' field type and their `subarray` bodies (`Array` has `get`, `offset` and `toIndex`, `fsi:1420-1427`, but not `subarray`), and the two calls with explicit static arguments. About 8 lines; the api is untouched, since `Col` and `Row` are not in it.
    - Clears 2.
    - Decision: his, by my reading. It drops a size from the team's type, against P-84's "arrays keep the team's `nat` sizes".
    - Cost: part of a library rung.
-5. **3e, a sized subscript result** (row 678's fourth way).
+5. **3e, a sized subscript result** (R-678's fourth way).
    - Edits: a range type that carries its extent as a size, so that `self[(b0,i1)#(s0,1)]` answers `Array2[\T,0,s0,0,1\]`.
    - Clears 2, and the range subscripts' other unsized results.
    - Decision: his. The subscript is a factory for a size known at run time that returns the unsized `Array`, P-85's third question.
@@ -468,8 +468,8 @@ Each site was read in `Library/FortressLibrary.fss` at `cfa9525eb`, against the 
 
 | Group | No decision of the curator's | A decision that P-85 or P-55 holds open | A decision of his that the record does not hold, or holds for a diff |
 |---|---|---|---|
-| Bodies typed by the parent trait (14) | 1a, the leaf `fill` and `tabulate` (5 sites), with 1c, the `cast` (9); or 1c alone (14) | 1b, the bodies through the factory's `tabulate`: P-85's first question, which object chooses the store (my reading). Fork 2's pending answer (6d) would move 5 of the 14 | 1d, public `map` overloads at the element type, with walk's row 760 first; 1e, self-typed leaves (P-87 diff of C4's vocabulary) |
-| Sizes tested in a branch (3) | 2a, the `cast` in the arm (3) | 2c, overloading on the witness: row 682, which hangs on fork 3's answer, with walk's family check | 2b, the checker learns the size in the arm (a type-rule revision), with 2c' for `:2946`; 2e, refinement by `if` |
+| Bodies typed by the parent trait (14) | 1a, the leaf `fill` and `tabulate` (5 sites), with 1c, the `cast` (9); or 1c alone (14) | 1b, the bodies through the factory's `tabulate`: P-85's first question, which object chooses the store (my reading). Fork 2's pending answer (6d) would move 5 of the 14 | 1d, public `map` overloads at the element type, with walk's R-760 first; 1e, self-typed leaves (P-87 diff of C4's vocabulary) |
+| Sizes tested in a branch (3) | 2a, the `cast` in the arm (3) | 2c, overloading on the witness: R-682, which hangs on fork 3's answer, with walk's family check | 2b, the checker learns the size in the arm (a type-rule revision), with 2c' for `:2946`; 2e, refinement by `if` |
 | `Col` and `Row` (2) | 3d, the `cast` of the subscript's value (2); 3a, a `SubArray2` at the run-time offset (2) | 3b, the receiver's `subarray` with the offset opened: fork 3's 4a, P-55's default | 3c, unsized `Col` and `Row` (against P-84, my reading); 3e, a sized subscript (P-85's third question) |
 | Export, first error (17) | 4b, the component carries the dead sizes (14), by P-40's letter but against its direction (my reading); 4d, the two ranks commented out of the api (2), which removes them from Part IV; 4f, `array3(v)` in the api, effect not known | none | 4a, decision E's diff (14), which P-40 holds for him with the switch-over's design; 4c, an export check that ignores dead sizes (a revision); 4e, immutable ranks 2 and 3 built |
 | Export, second error (44 entries) | 4h's mechanical part (`abstract` written, plain slips); 4i, the export check to `apis.tex` | none | 4h's members whose two texts state different contracts, some beside P-153, P-90 and PLAN item 38 |

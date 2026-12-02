@@ -1,6 +1,6 @@
 # Skeptic: climb batch 12, rung C (`rung-checker-contexts`)
 
-Head judged: `7572db348`, the worker's. My commits: `e6deb7947` (the worker's REPORT.md and record.md, written from the run's journal), `eb02ed48c` (corrections), `b73143297` (a contested fix) and the commit of this file. The placeholder NEW-C-1 is row 660, numbered by `ledger.py add` at the gather and put in here and in the specification.
+Head judged: `7572db348`, the worker's. My commits: `e6deb7947` (the worker's REPORT.md and record.md, written from the run's journal), `eb02ed48c` (corrections), `b73143297` (a contested fix) and the commit of this file. The placeholder NEW-C-1 is R-660, numbered by `ledger.py add` at the gather and put in here and in the specification.
 
 **Verdict: contested.** The rung's three repairs are right and its record honest, with the corrections below. One defect of the change, a crash where the base gave the refusal the text asks for, is fixed in `b73143297`, which is contested because it changes `AtomicChecker`, outside the label and exit case the section names.
 
@@ -15,7 +15,7 @@ The report's count and distance tables are those of the worker's head. No count 
         kind typecheck              156 -> 155    (-1)
         unit component String         1 -> 0      (-1)
 
-By site, `diff <(tail -n +2 explorations/compile-ladder/gate/distance-sites.tsv | cut -f6,7 | sort) <(tail -n +2 tmp/rung-checker-contexts/dist-post/errors.tsv | cut -f6,7 | sort)` prints one line, `< String.fss:431	Function body has type Any, but declared return type is ().` The class moves come from `9d24290fb` ("Distance classes: classify.py finds its library places by declaration (row 577)"), which `git merge-base --is-ancestor 9d24290fb 7fa767d48` shows is in the base. The report's tables hold.
+By site, `diff <(tail -n +2 explorations/compile-ladder/gate/distance-sites.tsv | cut -f6,7 | sort) <(tail -n +2 tmp/rung-checker-contexts/dist-post/errors.tsv | cut -f6,7 | sort)` prints one line, `< String.fss:431	Function body has type Any, but declared return type is ().` The class moves come from `9d24290fb` ("Distance classes: classify.py finds its library places by declaration (R-577)"), which `git merge-base --is-ancestor 9d24290fb 7fa767d48` shows is in the base. The report's tables hold.
 
 **Test first (check 2)**, in the worker's transcript (`agent-a8c9eab23fd2a6709.jsonl`):
 - Call `gX8vkJ`, 11:26:46Z to 11:26:52Z, `junit.sh basefail` on the seeded base build with only the promoted tests: the four lines that `recordedFailure` quotes, and `Tests run: 10,  Failures: 10,  Errors: 0`.
@@ -25,7 +25,7 @@ By site, `diff <(tail -n +2 explorations/compile-ladder/gate/distance-sites.tsv 
 
 The order holds.
 
-**The diff (check 3)** against the section, `label.tex` "Label and Exit", `chained-multifix.tex` "Chained and Multifix Operators", `method-invocation.tex` "Dotted Method Invocations" and POSITIONS, "A `label` body takes the expected type of the whole `label` (item 48, row 642).":
+**The diff (check 3)** against the section, `label.tex` "Label and Exit", `chained-multifix.tex` "Chained and Multifix Operators", `method-invocation.tex` "Dotted Method Invocations" and POSITIONS, "A `label` body takes the expected type of the whole `label` (item 48, R-642).":
 - `SAmbiguousMultifixOpExpr` (`impls/Operators.scala:379-393`) decides the multifix reading without the expected type and then gives the type to the multifix application or to the outer binary one. This is the loose juxtaposition's form (`:170-197`) and keeps `chained-multifix.tex:45-46`, "If so, that definition is used".
 - The label (`impls/Misc.scala:702-722`) checks its body with its expected type, which `checkExpr(e, expected)` passes without forcing (`STypeChecker.scala:418`, against the forcing overloading at `:475-496`). Each exit takes the label's expected type, not that of its own position (`:733-739`). A nested exit to an outer label takes the outer label's type (program 4 below).
 - `staticArgsMatchStaticParamsForApp` (`useful/STypesUtil.scala:771-800`) substitutes every written argument into each `extends` and `dominates` bound. This is `TypeWellFormedChecker.scala:157-162`'s form.
@@ -47,8 +47,8 @@ Each edit does what the report says, at the scope the section gives, apart from 
 - record.md's FACTS line numbers open at what they name. I moved `:994` to `:996` after my fix shifted `LabelExitTypes`.
 
 **Failure modes (check 11).**
-- Row 651's crash, 'R is not in the kind env', becomes a value only where the bound holds. Where it does not, the call is refused, 'No such method O.gen.', as for any inapplicable method; that refusal is not a quiet value.
-- Rows 642 and 644 turn refusals into the instances that the text gives.
+- R-651's crash, 'R is not in the kind env', becomes a value only where the bound holds. Where it does not, the call is refused, 'No such method O.gen.', as for any inapplicable method; that refusal is not a quiet value.
+- R-642 and R-644 turn refusals into the instances that the text gives.
 - My fix turns a crash into a refusal.
 
 ## 2. Findings, each with its fix
@@ -119,9 +119,9 @@ On the worker's head (`junit.sh workerhead`, above): `. run ProjectFortress/comp
 
 It said that the label's type is a join where `label.tex:66-70` says union. `TypeAnalyzer.join` is `normalize(makeUnionType(x))` (`ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:81`), so the label's type is that union. The line now says so. Its `changes.tex` citations follow the entry's new length.
 
-### 2.4 A tight juxtaposition of non-function items gets no expected type (correction `eb02ed48c`: home 2, row 660, Appendix I)
+### 2.4 A tight juxtaposition of non-function items gets no expected type (correction `eb02ed48c`: home 2, R-660, Appendix I)
 
-The report counted this sibling of row 644 (`impls/Operators.scala:362-374`) and did not measure it. Program: `opr juxtaposition[\T\](a: Any, b: K): BoxV[\T\] = BoxV[\T\]()`, with `y: BoxV[\ZZ64\]` given `a b`, `a(b)`, `a b c` and `a(b)(c)`:
+The report counted this sibling of R-644 (`impls/Operators.scala:362-374`) and did not measure it. Program: `opr juxtaposition[\T\](a: Any, b: K): BoxV[\T\] = BoxV[\T\]()`, with `y: BoxV[\ZZ64\]` given `a b`, `a(b)`, `a b c` and `a(b)(c)`:
 
     bin/fortress compile SkTightJuxt.fss                                    # head; the base prints the same
     SkTightJuxt.fss:19:23-25:
@@ -135,18 +135,18 @@ The loose shapes, at lines 11 and 15, check. `juxtameaning.tex`, "Juxtaposition"
 - Written loosely for one run (`a a`), then restored: red, 'Saw wrong failure. compile'.
 - On the base: 'Saw expected failure'.
 
-Row 660 is in record.md (`ledger.py check --rows`: 0 rows fail the template). Appendix I's entry "The contexts that give a call an expected type" names the departure in its Effect (`Specification/appendices/changes.tex:2076-2080`).
+R-660 is in record.md (`ledger.py check --rows`: 0 rows fail the template). Appendix I's entry "The contexts that give a call an expected type" names the departure in its Effect (`Specification/appendices/changes.tex:2076-2080`).
 
-### 2.5 Row 470 and the function path (correction `eb02ed48c`, record)
+### 2.5 R-470 and the function path (correction `eb02ed48c`, record)
 
-The method path checks a written static argument against its bound, now with the other arguments put in. The function path checks no bound at all, the defect of row 470:
+The method path checks a written static argument against its bound, now with the other arguments put in. The function path checks no bound at all, the defect of R-470:
 
     bin/fortress compile SkBoundTopPlain.fss && bin/fortress run SkBoundTopPlain    # f[\Cell[\ZZ32\]\](...) for f[\Q extends Cell[\String\]\]; both codes
     1
     bin/fortress compile SkBoundMethPlain.fss                                       # O.m[\Cell[\ZZ32\]\](...) for m[\Q extends Cell[\String\]\]; both codes
         No such method O.m.
 
-The same holds for `gen[\String, Cell[\ZZ32\]\](...)` against `gen[\R, Q extends Cell[\R\]\]`: 1 on both codes and under walk. Row 470's note in record.md says which path checks.
+The same holds for `gen[\String, Cell[\ZZ32\]\](...)` against `gen[\R, Q extends Cell[\R\]\]`: 1 on both codes and under walk. R-470's note in record.md says which path checks.
 
 ### 2.6 A non-last block element takes `()`, which the chapter's list does not name (question for the curator)
 
@@ -165,7 +165,7 @@ The commands, from `<tree>/tmp/rung-checker-contexts/skeptic/`, each with the se
 The diff adds no Fortress mutable state, field or atomic write, so no four-thread run of these programs was needed. The harness runs are at four threads. Walk is not edited, and walk printed the same on both codes for every program. The programs:
 1. **`a + a + a` at `ZZ64`, `a: ZZ32 = 1000000000`.** Also written `(a + a) + a`, and `a + a` with `a = 2000000000`. All four runs print `repeated overflow`, `paren overflow` and `binary overflow`. The expected type does not change which `+` runs.
 2. **`OPLUS(ZZ32, ZZ32): ZZ32` beside `OPLUS(ZZ64, ZZ64): ZZ64 = a + b + 100`**, with `n: ZZ64 = a OPLUS a OPLUS a`. Both compiled codes print 3, 3 and 2; walk prints the same.
-3. **A result-only generic `OPLUS` at three and four operands, observed by dispatch.** The new code prints `y ZZ64` and `z String`. The old code refuses: 'Right-hand side has type BoxV[\Object\], but declared type is BoxV[\ZZ64\].' Walk on both codes: 'RHS expression type BoxV[\Any\] is not assignable to LHS type BoxV[\ZZ64\]', row 510's walk departure.
+3. **A result-only generic `OPLUS` at three and four operands, observed by dispatch.** The new code prints `y ZZ64` and `z String`. The old code refuses: 'Right-hand side has type BoxV[\Object\], but declared type is BoxV[\ZZ64\].' Walk on both codes: 'RHS expression type BoxV[\Any\] is not assignable to LHS type BoxV[\ZZ64\]', R-510's walk departure.
 4. **Labels.** The shapes:
    - an exit to an outer `ZZ32` label from inside an inner `String` label;
    - a numeral body at `ZZ64`;
@@ -182,7 +182,7 @@ The diff adds no Fortress mutable state, field or atomic write, so no four-threa
 
 ## 4. Points to report
 
-**A program the text may allow that the checker now refuses, outside rows 642, 644 and 651.** It comes from my contested fix, not from the worker's change. `k(): Any = atomic do g = fn (): Any => spawn 3; g end` crashed on the base and on the worker's head ('Not in the trait table: CompilerBuiltin.Thread'). After `b73143297` it is refused at `6:23-29`, "A 'spawn' expression must not occur inside an 'atomic' do block." `spawn.tex` forbids running a `spawn` within an atomic body, and this one is only made there. The point is reversible, and it holds nothing.
+**A program the text may allow that the checker now refuses, outside R-642, R-644 and R-651.** It comes from my contested fix, not from the worker's change. `k(): Any = atomic do g = fn (): Any => spawn 3; g end` crashed on the base and on the worker's head ('Not in the trait table: CompilerBuiltin.Thread'). After `b73143297` it is refused at `6:23-29`, "A 'spawn' expression must not occur inside an 'atomic' do block." `spawn.tex` forbids running a `spawn` within an atomic body, and this one is only made there. The point is reversible, and it holds nothing.
 
 The worker's change reaches none of the rung's points. Programs 1 and 2 show that the declaration an operator application chooses does not change. `XXXInferContextDrops` keeps 'Saw expected failure'. No compiled verdict changed but by the rung's intent: the worker's `testQuick`, and mine.
 

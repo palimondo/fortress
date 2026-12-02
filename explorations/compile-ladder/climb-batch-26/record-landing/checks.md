@@ -34,7 +34,7 @@ Exit 0. The notes without an INDEX line:
 5 in the record's own files (PLAN.md, review-queue.md, FACTS.md, POSITIONS.md, INDEX.md, BOOT.md, HELD.md); 1348 in the whole tree, the rest in reports, reviews and batch records, which cite PLAN as it stood when they were written.
 
 - explorations/coordinator/BOOT.md:16: PLAN.md:663 now reads "- Climb batch 8's review, finding 6, its review half: the review fixes a text-only find..."
-- explorations/coordinator/BOOT.md:24: PLAN.md:59 now reads "- The limits of the natives' rewrite that stand: rows 882, 883, 884 and 886, with the n..."
+- explorations/coordinator/BOOT.md:24: PLAN.md:59 now reads "- The limits of the natives' rewrite that stand: R-882, R-883, R-884 and R-886, with the n..."
 - explorations/coordinator/BOOT.md:32: PLAN.md:185 now reads "- Climb batch 21b's review, finding 7, the review's proposal: the manual's gather step..."
 - explorations/coordinator/BOOT.md:43: PLAN.md:100 now reads ""
 - explorations/coordinator/INDEX.md:569: PLAN.md:328 now reads "- The trace switch `fortress.inference.trace` stays in a 2012 file, inert unless set bu..."

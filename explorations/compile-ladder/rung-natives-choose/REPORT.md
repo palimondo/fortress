@@ -1,8 +1,8 @@
-<!-- Climb batch 24, rung K (rung-natives-choose): CHOOSE on ZZ32 and ZZ64 raises IntegerOverflow past its helpers' safe-bound tables and keeps no scratch array shared between calls, and trait ZZ32's and trait ZZ64's CHOOSE name the two helpers on both paths (P-58, P-73; rows 521 and 855). -->
+<!-- Climb batch 24, rung K (rung-natives-choose): CHOOSE on ZZ32 and ZZ64 raises IntegerOverflow past its helpers' safe-bound tables and keeps no scratch array shared between calls, and trait ZZ32's and trait ZZ64's CHOOSE name the two helpers on both paths (P-58, P-73; R-521 and R-855). -->
 
 # Rung K: `CHOOSE` on `ZZ32` and `ZZ64`, both helpers fixed, both bindings moved
 
-- problem: past its helper's safe-bound table, the compiled `CHOOSE` on `ZZ32`, `ZZ64` and `NN32` dies with a raw `ArrayIndexOutOfBoundsException` (row 521). Its two helpers share one static scratch array across parallel calls (row 855). Climb batch 23 measured `PowChooseLcmRungE` failing when `ZZ32`'s binding moved onto the unfixed helper: `explorations/fortress-gap-ledger.md:538`, `:548`; `explorations/coordinator/CLIMB-BATCH-23.md:43`
+- problem: past its helper's safe-bound table, the compiled `CHOOSE` on `ZZ32`, `ZZ64` and `NN32` dies with a raw `ArrayIndexOutOfBoundsException` (R-521). Its two helpers share one static scratch array across parallel calls (R-855). Climb batch 23 measured `PowChooseLcmRungE` failing when `ZZ32`'s binding moved onto the unfixed helper: `explorations/fortress-gap-ledger.md:538`, `:548`; `explorations/coordinator/CLIMB-BATCH-23.md:43`
 - spec: `Specification/basic-lib/basic-integers.tex:607-611` (section "Integers", opr `CHOOSE`: the binomial coefficient, 0 where n < 0 or n > m), with `Specification/basic/operators/opr-overview.tex:155` ("For integer results, overflow throws an IntegerOverflow") and `:258-260`
 - precedent: the CHOOSE probe's patch of `simpleIntArith`, taken as written, and its form for `simpleLongArith`: `explorations/compile-ladder/plan-24/probes/choose.patch:76-107`. A helper raises as `simpleIntArith.intOverflowingAdd` does: `ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleIntArith.java:64`. A binding names its helper as climb batch 23's 19 `ZZ32` bindings do: `Library/FortressLibrary.fss:741-810`
 - deviation: the `ZZ64` tests compare through a function typed at `ZZ64` (`chk`), where the probe's `ZZ32` tests pass two numerals to `assert`, so that walk compares two `ZZ64` values: `ProjectFortress/tests/ChooseHelperZZ64Walk.fss:17`
@@ -135,7 +135,7 @@ So the precedent's defect has one other site of each kind, both in `simpleLongAr
 **Earlier work here.**
 - The `CHOOSE` code of both helpers is the team's: `git diff a874948ac` of the two files touches only other methods (the revival's `ce0c7f453` changed `simpleLongArith`'s shifts).
 - Climb batch 23 kept `CHOOSE` on its glue class until this fix (`CLIMB-BATCH-23.md:43`, `:112`, its fork 12).
-- Walk's glue, `Int.choose` (`Int.java:360-386`), which `Long$Choose` also calls (`Long.java:164-167`), is the revival's exact version (rows 337 and 520, closed).
+- Walk's glue, `Int.choose` (`Int.java:360-386`), which `Long$Choose` also calls (`Long.java:164-167`), is the revival's exact version (R-337 and R-520, closed).
 
 **The ways the language and the library offer, and the choice.**
 - The binding: the bare-string `builtinPrimitive` that names the helper (P-58). It is the only form on record.
@@ -149,7 +149,7 @@ Section 9 gives the reasons.
 - `Specification/basic-lib/basic-integers.tex:607-611`, section "Integers", opr `CHOOSE`: "it computes the binomial coefficient m CHOOSE n = m!/(n! (m-n)!). If n<0 or n>m, the result is 0."
 - `Specification/basic/operators/opr-overview.tex:155`, subsection "Multiplication, Division, Modulo, and Remainder Operators": "For integer results, overflow throws an IntegerOverflow."
 - The same file, `:258-260`, subsection "GCD, LCM, and CHOOSE Operators": `CHOOSE` "computes binomial coefficients".
-- P-73: the rule covers "every operation whose result can leave its type, `^`, `CHOOSE` and `LCM` included". On the compiled path the rule holds as the specification's, and the compiled path departed from it "at `CHOOSE` (row 521)".
+- P-73: the rule covers "every operation whose result can leave its type, `^`, `CHOOSE` and `LCM` included". On the compiled path the rule holds as the specification's, and the compiled path departed from it "at `CHOOSE` (R-521)".
 - The specification says nothing of parallel calls. A value that depends on another call is not the coefficient. Loops run in parallel by default (`Specification/basic/expressions/for.tex`, "For Loops").
 
 So the record settles the fix (the probe's section 8), and no word of the curator is needed. The probe's question on the property at `m = n = -1` is not this rung's.
@@ -246,17 +246,17 @@ One verdict changes: `XXXChooseTableCompiledRungE`'s expected failure becomes `C
 The specification's. The gather rewrites the Appendix I Effect once (fork 7):
 - `Specification/appendices/changes.tex:4466`: "Twenty-one of the 449 bindings of \library\ name a helper: nineteen of the trait ZZ32, its operators ...". This rung adds trait `ZZ32`'s and trait `ZZ64`'s `CHOOSE`.
 - `Specification/appendices/changes.tex:4473`: "The other 428 still name a glue class, which the compiled code cannot call."
-- `Specification/appendices/changes.tex:4474-4477`: "Among them is ZZ32's CHOOSE: its helper throws a Java ArrayIndexOutOfBoundsException, which no catch sees, where the binomial coefficient is past the helper's table, instead of an IntegerOverflow (row 521 of the revival's gap ledger)."
+- `Specification/appendices/changes.tex:4474-4477`: "Among them is ZZ32's CHOOSE: its helper throws a Java ArrayIndexOutOfBoundsException, which no catch sees, where the binomial coefficient is past the helper's table, instead of an IntegerOverflow (R-521 of the revival's gap ledger)."
 
-No other sentence of `Specification/` names the helpers, their table, or rows 521 and 855 (`grep -rn '521\|855\|ArrayIndexOutOfBounds\|safe-bound' Specification/ --include=*.tex`). The `CHOOSE` entry and the operator overview were true of walk, and now become true of the compiled path.
+No other sentence of `Specification/` names the helpers, their table, or R-521 and R-855 (`grep -rn '521\|855\|ArrayIndexOutOfBounds\|safe-bound' Specification/ --include=*.tex`). The `CHOOSE` entry and the operator overview were true of walk, and now become true of the compiled path.
 
 The record's, for the gather:
-- row 521's claim (`explorations/fortress-gap-ledger.md:538`) and row 855's (`:548`): both close;
-- F-299 (`explorations/coordinator/FACTS.md:134`): "21 of the one library's 449 live bindings name one" and "the other 428 still name glue classes, `ZZ32`'s `CHOOSE` among them (row 521)";
+- R-521's claim (`explorations/fortress-gap-ledger.md:538`) and R-855's (`:548`): both close;
+- F-299 (`explorations/coordinator/FACTS.md:134`): "21 of the one library's 449 live bindings name one" and "the other 428 still name glue classes, `ZZ32`'s `CHOOSE` among them (R-521)";
 - F-32 (`FACTS.md:30`): "of its 449 live bindings, 428 name one";
-- F-132 (`FACTS.md:174`): "and `CHOOSE` past its helper's table dies with a Java exception (row 521)";
-- P-73 (`explorations/coordinator/POSITIONS.md:80`): "and the compiled path departs from it at `^` (rows 523 to 525) and at `CHOOSE` (row 521)". Its `CHOOSE` clause is false;
-- PLAN (`explorations/coordinator/PLAN.md:51`): "`ZZ32`'s `CHOOSE` with row 521's helper fix", among the families that wait;
+- F-132 (`FACTS.md:174`): "and `CHOOSE` past its helper's table dies with a Java exception (R-521)";
+- P-73 (`explorations/coordinator/POSITIONS.md:80`): "and the compiled path departs from it at `^` (R-523, R-524, R-525) and at `CHOOSE` (R-521)". Its `CHOOSE` clause is false;
+- PLAN (`explorations/coordinator/PLAN.md:51`): "`ZZ32`'s `CHOOSE` with R-521's helper fix", among the families that wait;
 - PLAN `:52`: `XXXChooseTableCompiledRungE` "is promoted when it passes". It now is.
 
 ## 9. Decisions
@@ -280,8 +280,8 @@ Evidence: the table checked against exact arithmetic, and the sweep equal to the
 - The loop counts a `ZZ32` index and widens it, since ranges are over `ZZ32` only (`library.md`, "The curator's decisions on the library"). It runs 20,000 iterations at `k` = 2, about the size of the probe's `ZZ32` loop. The race showed in 6 of 6 base runs (section 2).
 
 **The `NN32` assertions in `ChooseHelperZZ64Compiled`.**
-- Row 521 names `NN32` too, and `NN32`'s compiled `CHOOSE` reaches the `ZZ64` helper, so the row's tests should cover it.
-- Ways not taken: no `NN32` assertion, which would close row 521's `NN32` half with no test; a test file of its own; an assertion added to the promoted test, which would change it beyond its promotion.
+- R-521 names `NN32` too, and `NN32`'s compiled `CHOOSE` reaches the `ZZ64` helper, so the row's tests should cover it.
+- Ways not taken: no `NN32` assertion, which would close R-521's `NN32` half with no test; a test file of its own; an assertion added to the promoted test, which would change it beyond its promotion.
 - Walk's `NN32` `CHOOSE` stays on its glue class (the brief), so the walk counterpart has no `NN32` lines.
 
 **The promoted test's comment line.**
@@ -297,8 +297,8 @@ Evidence: the table checked against exact arithmetic, and the sweep equal to the
 
 ## 10. Defects and their homes
 
-- **Row 521**, all three halves (`ZZ32`, `ZZ64`, and `NN32` through the `ZZ64` helper): home 1, repaired. Its assertions are the overflows past the tables in `ChooseHelperWalk`, `ChooseHelperCompiled`, `ChooseHelperZZ64Walk`, `ChooseHelperZZ64Compiled` (with `NN32`'s) and the promoted `ChooseTableCompiledRungE`. The gather closes it with `00e620a3f`, its test `ChooseTableCompiledRungE`.
-- **Row 855**, both halves, and `NN32`'s compiled path through the `ZZ64` helper: home 1, repaired. Its assertions are the parallel loops of the four helper tests and of the two guards. The gather closes it with `00e620a3f`, its test `ChooseHelperCompiled`, and the `ZZ64` half by `ChooseHelperZZ64Compiled`.
+- **R-521**, all three halves (`ZZ32`, `ZZ64`, and `NN32` through the `ZZ64` helper): home 1, repaired. Its assertions are the overflows past the tables in `ChooseHelperWalk`, `ChooseHelperCompiled`, `ChooseHelperZZ64Walk`, `ChooseHelperZZ64Compiled` (with `NN32`'s) and the promoted `ChooseTableCompiledRungE`. The gather closes it with `00e620a3f`, its test `ChooseTableCompiledRungE`.
+- **R-855**, both halves, and `NN32`'s compiled path through the `ZZ64` helper: home 1, repaired. Its assertions are the parallel loops of the four helper tests and of the two guards. The gather closes it with `00e620a3f`, its test `ChooseHelperCompiled`, and the `ZZ64` half by `ChooseHelperZZ64Compiled`.
 - No new defect. The `ZZ64` table's last three entries lie below `2k` (section 5), which makes the fast loop unreachable there. That is correct, not a defect.
 
 ## 11. Points to report
@@ -329,4 +329,4 @@ Evidence: the table checked against exact arithmetic, and the sweep equal to the
 
 ## 14. Questions for the curator
 
-None of this rung's own. P-73's text names row 521 as a departure of the compiled path, and this rung removes that departure (section 8). Its rewording belongs to the curator or the record pass (forCurator).
+None of this rung's own. P-73's text names R-521 as a departure of the compiled path, and this rung removes that departure (section 8). Its rewording belongs to the curator or the record pass (forCurator).

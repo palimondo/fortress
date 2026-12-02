@@ -24,9 +24,9 @@
    (2) A dfn binding followed by a LINE BREAK and then an application swallows
        the next line -- the monadic call rule reads the dfn as a function and
        the whole next line as its argument -- so `⋄` follows the closing brace
-       (gaps row 68, widening row 63).
+       (gaps R-68, widening R-63).
    (3) `_ ← …`, the chapter's throw-away name, is a Syntax Error: the Id gap of
-       the binding rule does not accept the underscore (row 69).  Ex 23 writes
+       the binding rule does not accept the underscore (R-69).  Ex 23 writes
        `x ←`.
    (4) A dfn whose last statement is a BINDING has no production, so Ex 15 and
        Ex 16, whose bodies end with a binding and two comment lines, get the
@@ -34,7 +34,7 @@
        dropped: the index origin is already 0.
    (5) A dfn's body lines are separated by the book's own trailing comments or
        by `⋄`: a bare line break above a line that begins with a numeral or a
-       dyadic glyph is swallowed by the line above it (gaps row 52/63, now
+       dyadic glyph is swallowed by the line above it (gaps R-52/63, now
        inside the braces; u19_break.out.0).
    (6) `e ← *⍵-⌈/⍵` is a statement, not an inline binding inside an expression:
        APL's `e÷+/e←*⍵-⌈/⍵` is written as two statements (the beyond-chapter

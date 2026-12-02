@@ -1,6 +1,6 @@
 # Mechanical check of c33, the judge's files, base c124c6b65
 
-## Row 29, rewritten (1111 characters)
+## R-29, rewritten (1111 characters)
 - lengths: row 1111 of 1,200, claim 171 of 300, notes 676 of 700
 - reproducer `none`: exists
 - citations:
@@ -10,7 +10,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 11, rewritten (768 characters)
+## R-11, rewritten (768 characters)
 - lengths: row 768 of 1,200, claim 54 of 300, notes 408 of 700
 - reproducer `none`: exists
 - citations:
@@ -22,7 +22,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 97, rewritten (1195 characters)
+## R-97, rewritten (1195 characters)
 - lengths: row 1195 of 1,200, claim 240 of 300, notes 700 of 700
 - reproducer `none`: exists
 - citations:
@@ -34,7 +34,7 @@
 - in the old line, not in the new: `explorations/compile-ladder/rung-exclusion-relax/REPORT.md`, `f(t: Tag[\String\])`, `f(t: Tag[\ZZ32\])`, `row 159`, `row 98`, `… are unrelated (neither subtype, excludes, nor equal) and no excluding pair is present`
 - every check passes
 
-## Row 735, rewritten (1145 characters)
+## R-735, rewritten (1145 characters)
 - lengths: row 1145 of 1,200, claim 253 of 300, notes 698 of 700
 - reproducer `ProjectFortress/tests/XXXDottedMethodMeetInheritedWalk.fss`: exists
 - citations:
@@ -44,7 +44,7 @@
 - in the old line, not in the new: `8dd64e8fc`
 - every check passes
 
-## Row 265, rewritten (1189 characters)
+## R-265, rewritten (1189 characters)
 - lengths: row 1189 of 1,200, claim 252 of 300, notes 697 of 700
 - reproducer `none`: exists
 - citations:
@@ -56,7 +56,7 @@
 - in the old line, not in the new: `Index -1 out of bounds for length 1024`, `checks/model_run_threads4.out`, `threads4.txt`, `threads4_crash.txt`
 - every check passes
 
-## Row 258, rewritten (1109 characters)
+## R-258, rewritten (1109 characters)
 - lengths: row 1109 of 1,200, claim 256 of 300, notes 695 of 700
 - reproducer `none`: exists
 - citations:
@@ -70,12 +70,12 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 29: row 29: rewritten (1111 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 11: row 11: rewritten (768 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 97: row 97: rewritten (1195 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 735: row 735: rewritten (1145 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 265: row 265: rewritten (1189 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 258: row 258: rewritten (1109 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 29: R-29: rewritten (1111 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 11: R-11: rewritten (768 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 97: R-97: rewritten (1195 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 735: R-735: rewritten (1145 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 265: R-265: rewritten (1189 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 258: R-258: rewritten (1109 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 6 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

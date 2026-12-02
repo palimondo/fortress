@@ -1,6 +1,6 @@
 # Mechanical check of c35, the writer's files, base c124c6b65
 
-## Row 35, rewritten (980 characters)
+## R-35, rewritten (980 characters)
 - lengths: row 980 of 1,200, claim 124 of 300, notes 630 of 700
 - reproducer `none`: exists
 - citations:
@@ -12,7 +12,7 @@
 - in the old line, not in the new: `.t()`, `p26_matrix_norm.fss`
 - every check passes
 
-## Row 50, rewritten (1029 characters)
+## R-50, rewritten (1029 characters)
 - lengths: row 1029 of 1,200, claim 101 of 300, notes 599 of 700
 - reproducer `none`: exists
 - citations:
@@ -22,7 +22,7 @@
 - in the old line, not in the new: `Evaluator.java`, `Evaluator.java:885-887`
 - every check passes
 
-## Row 58, rewritten (549 characters)
+## R-58, rewritten (549 characters)
 - lengths: row 549 of 1,200, claim 67 of 300, notes 402 of 700
 - reproducer `none`: exists
 - citations:
@@ -32,7 +32,7 @@
 - in the old line, not in the new: `(T, Vector[\T,n\])`, `(Vector[\T,n\], T)`, `Library/FortressLibrary.fss:2470-2480`
 - every check passes
 
-## Row 466, rewritten (1048 characters)
+## R-466, rewritten (1048 characters)
 - lengths: row 1048 of 1,200, claim 176 of 300, notes 675 of 700
 - reproducer `none`: exists
 - citations:
@@ -44,10 +44,10 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 35: row 35: rewritten (980 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 50: row 50: rewritten (1029 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 58: row 58: rewritten (549 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 466: row 466: rewritten (1048 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 35: R-35: rewritten (980 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 50: R-50: rewritten (1029 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 58: R-58: rewritten (549 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 466: R-466: rewritten (1048 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 4 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

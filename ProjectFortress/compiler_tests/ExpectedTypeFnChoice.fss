@@ -1,4 +1,4 @@
-(* A generic function that fits the call without coercion is chosen over a declaration reached by coercion whose result fits the expected type; ledger row 508. *)
+(* A generic function that fits the call without coercion is chosen over a declaration reached by coercion whose result fits the expected type; ledger R-508. *)
 component ExpectedTypeFnChoice
 export Executable
 

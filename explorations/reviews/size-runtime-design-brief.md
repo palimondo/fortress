@@ -38,7 +38,7 @@
   - The overload dispatcher reads a size off a value's descriptor and compares literal sizes.
   - Sized descriptor classes keep today's names (`Box$RTTIc`), but generated code changes for sized generics, so every cache is rebuilt, the prelude's included.
   - `XXXNatArgRungS` should leave the expected failures. Its printed name is checked in the rung.
-  - Ledger row 366 (an object with an operator parameter) is fixed by three lines that are not specific to either design (`size-probes.md` § 5), and can ride along.
+  - Ledger R-366 (an object with an operator parameter) is fixed by three lines that are not specific to either design (`size-probes.md` § 5), and can ride along.
 
 ## Does the first rung wait on it?
 
@@ -84,7 +84,7 @@ Two terms from § 1, defined here as well:
 
 - Yes, A is the operator mechanism. An operator argument gets no descriptor. Its symbol is written into the descriptor class's name, `Op❮+❯$RTTIc`, and read back from there (`runtimeSystem/Naming.java:95-109, 1053-1066`; `runtimeSystem/RTHelpers.java:18-45`).
 - It is not lighter in classes. A also makes classes: a descriptor class and interface for every size of every generic, where B makes one small class per number, shared by all generics (measured above).
-- The mechanism is also unfinished where a size matters most. The overload dispatcher never learned to choose an arm generic in an operator or a size. Under A the probes found it picking the catch-all silently (`size-probes.md` § 2.2). The operator path was also incomplete for objects: ledger row 366, whose three-line fix the probes found (`size-probes.md` § 5).
+- The mechanism is also unfinished where a size matters most. The overload dispatcher never learned to choose an arm generic in an operator or a size. Under A the probes found it picking the catch-all silently (`size-probes.md` § 2.2). The operator path was also incomplete for objects: ledger R-366, whose three-line fix the probes found (`size-probes.md` § 5).
 
 **"What is the purpose of this: when we will be multiplying vectors and matrices, do we check the shapes are compatible?"**
 
@@ -200,15 +200,15 @@ From the walkthrough's §§ 6 and 8 and `java.md` § 2, rewritten.
   - `NatExtends2`, a size in an `extends` clause, prints 7 under A. Under B the compile dies at `CodeGen.java:5800` of the shadow (`r8:13-16, 40-51`). Revised 2026-09-24 after the size probes: with B's own 14-line piece (`extends-b.patch`), `NatExtends1`, which has the same clause and a method besides, prints 3 under B (`size-probes/s2-fourth-gap.out:118-121`).
   - `pNatVec`, a size used as a value, prints 5 with the value-position piece, under A (`r3`) and under B (`r4`).
 - Revised 2026-09-24 after the size probes (`perf-probes/nat/size-probes.md`, on the same stack rebuilt from the committed patches, `runtime/r1` and `r2` reproduced byte for byte first):
-  - **An overload arm generic in a size, the call dispatched at run time** (`pNatDisp`, `pNatDispTrait`, `pNatDispSize`: ledger row 214's three arms beside a catch-all on `Any`; and `pNatDispLit`, arms with literal sizes).
+  - **An overload arm generic in a size, the call dispatched at run time** (`pNatDisp`, `pNatDispTrait`, `pNatDispSize`: ledger R-214's three arms beside a catch-all on `Any`; and `pNatDispLit`, arms with literal sizes).
     - The first rung's checker refuses the set until `keep-size-params.patch` is applied.
     - Then A links, runs and picks the catch-all for every size-generic arm; its literal arms answer right (`s1-dispatch.out:59-102`).
     - B as `java.md` left it does not compile any sized arm, literal arms included (`OverloadSet.java:1199`). With `dispatch-b.patch` (29 lines), B picks the right arm on all four programs, and the arms read their sizes 3, 4 and 2 4 (`s1-dispatch.out:219-263`).
   - **The fourth gap** (`NatExtends1`, `len(): ZZ32 = s.asZZ32` inside `object Buf[\nat s\]`; `NatGetter`, the library's `getter size(): ZZ32 = s0` on a sized trait).
     - Under A both fail at load with `NumberFormatException` on the symbol, because A's descriptor names its object class with the template's symbols (`CodeGen.java:5380`; `InstantiatingClassloader.java:2797`) and the loader passes that constant through. `fourth-gap-a.patch` (7 lines) fixes it, and both print 3.
     - Under B, with `extends-b.patch`, both print 3 and there is no fourth gap (`s2-fourth-gap.out`).
-  - **A type test on a size.** `pNatCase2` and `pNatCaseGen`, `typecase` clauses that need no coercion, tell `Vec[\ZZ32,3\]` from `Vec[\ZZ32,4\]` under both designs, also when the size is a parameter of the enclosing function. The test is an `instanceof` on the stamped class (`s3-typecase.out`; `s3b-javap.txt`). The old `pNatCase`/`pTypeCase` failure was ledger row 340's shape, as this brief first read it.
-  - **Row 366's program** prints `Op[\+\]` on the stack, under either design's flags. The three `ONLY` lines of `design-a.patch` that are not behind its flag are the fix (`s4-row366.out`).
+  - **A type test on a size.** `pNatCase2` and `pNatCaseGen`, `typecase` clauses that need no coercion, tell `Vec[\ZZ32,3\]` from `Vec[\ZZ32,4\]` under both designs, also when the size is a parameter of the enclosing function. The test is an `instanceof` on the stamped class (`s3-typecase.out`; `s3b-javap.txt`). The old `pNatCase`/`pTypeCase` failure was ledger R-340's shape, as this brief first read it.
+  - **R-366's program** prints `Op[\+\]` on the stack, under either design's flags. The three `ONLY` lines of `design-a.patch` that are not behind its flag are the fix (`s4-row366.out`).
 - Revised 2026-09-24 after the size probes, the cost measurement (`perf-probes/nat/size-cost.md`):
   - bytes loaded per size of a generic: A about 1.1 KB; B about 660 bytes, plus about 5 KB once per sized generic, so A loads fewer bytes up to about eleven sizes;
   - start-up equal within noise;
@@ -244,7 +244,7 @@ From the walkthrough's §§ 6 and 8 and `java.md` § 2, rewritten.
 
 - The sized traits: `Array1[\T, nat b0, nat s0\]`, `Vector[\T extends Number, nat s0\]`, `Array2`, `Matrix[\T extends Number, nat s0, nat s1\]`, `Array3` (`Library/FortressLibrary.fsi:1440, 1465, 1542, 1583, 1657`).
 - Shared sizes in the products: `opr DOT[\T extends Number, nat n, nat m, nat p\](me: Matrix[\T,n,m\], other: Matrix[\T,m,p\]): Matrix[\T,n,p\]` (`.fsi:1619-1620`) and the vector forms (`.fsi:1513-1530`). Every `DOT` arm is generic in its sizes, so the family is an overload set of size-generic arms.
-  - Revised 2026-09-24 after the size probes: that shape was measured on row 214's three arms. A answers with the catch-all and B answers right (§ 2).
+  - Revised 2026-09-24 after the size probes: that shape was measured on R-214's three arms. A answers with the catch-all and B answers right (§ 2).
   - `DOT`'s shared `m`, the same size in two arguments, is not probed under either design (§ 12).
 - Literals: 4 distinct size literals (0, 1, 2, 3) written as static arguments in 85 places, 78 of them `0`; 244 nat parameters declared (`runtime/r7-lib-literals.txt`). Under B that is four holder classes for the library's own literals. Under A it is one descriptor class and interface per sized type used.
 - Dead sizes: 25 api declarations carry a size that occurs in no domain, range or body (`REPORT.md` § 2). The checker lets them pass by decision E2 (POSITIONS:47). Neither design meets them unless a dead size reaches a name (`REPORT.md` § 11).
@@ -290,7 +290,7 @@ From the walkthrough's §§ 6 and 8 and `java.md` § 2, rewritten.
   - `isOprKind` (`bcf08dae8`, 2012-01-18, "still busted somehow in instantiation").
   - Nulls pushed in the factory, first seen in `8af8941d9` (2012-01-29, a snapshot root, "Closer to opr parameters").
 - 2012-05-21, Chase (`4a839480f`): `MethodMapping.tex` records nats as a kind.
-- 2012-08-31: the trunk ends. Operators went through both halves and are still incomplete for objects (ledger row 366). Sizes got a tag and no run-time kind.
+- 2012-08-31: the trunk ends. Operators went through both halves and are still incomplete for objects (ledger R-366). Sizes got a tag and no run-time kind.
 - Read together, the team built the operator path twice, in the checker (2011-07) and in the run time (2011-12 to 2012-01), and left sizes one step behind both times; the tag `intnat` was born inside the operator work. As first written, this said that design A finishes that work by the same route and design B finishes what the code generator's count assumes.
 - Revised 2026-09-24 after the size probes: the operator path never reached the dispatcher's type structures either. Chase's "Non-type args will be somewhat problematic at first" (`OverloadSet.java:1187-1189`) marks where both designs stopped. B's 29 lines finish that site on the type-argument path; A's fix there is not built.
 
@@ -346,13 +346,13 @@ Revised 2026-09-24 after the size probes: this section first carried design A's 
   - the dispatcher reads sizes off descriptors and compares literal sizes;
   - every cache rebuilt, because generated code changes for sized generics;
   - `XXXNatArgRungS` promoted out of the expected failures;
-  - row 366's three `ONLY` lines taken with it and `XXXOprParamRungS` promoted if it passes.
+  - R-366's three `ONLY` lines taken with it and `XXXOprParamRungS` promoted if it passes.
 - The default, accepted without reading the argument: design B as above. Back to him if `DOT`'s shared size needs more than comparing the second occurrence by equality, or if a number's descriptor needs anything but the literal's text.
 - Ledger rows it touches:
-  - Row 366 (`Op❮+❯$RTTIc.factory()`): the three `ONLY` lines, not specific to either design, measured on its reproducer (`size-probes/s4-row366.out`). The gated `XXXOprParamRungS` has not been run.
-  - Row 214 (rank overloading with a size inferred from a run-time array, measured on the interpreter): its compiled twin, `pNatDisp`, answers right under B (`size-probes.md` § 2.3).
-  - Row 340 (a `typecase` body needing a coercion): `pNatCase` and `pTypeCase` have its shape; add them to its evidence. `pNatCase2` shows the type test itself works.
-  - Row 307 (the checker's gap): closed by the first rung, with `keep-size-params.patch`, not by this decision.
+  - R-366 (`Op❮+❯$RTTIc.factory()`): the three `ONLY` lines, not specific to either design, measured on its reproducer (`size-probes/s4-row366.out`). The gated `XXXOprParamRungS` has not been run.
+  - R-214 (rank overloading with a size inferred from a run-time array, measured on the interpreter): its compiled twin, `pNatDisp`, answers right under B (`size-probes.md` § 2.3).
+  - R-340 (a `typecase` body needing a coercion): `pNatCase` and `pTypeCase` have its shape; add them to its evidence. `pNatCase2` shows the type test itself works.
+  - R-307 (the checker's gap): closed by the first rung, with `keep-size-params.patch`, not by this decision.
   - Not touched: 23, 25, 57 (the interpreter's run-time-built arrays and `reflect`; their compiled twin waits on the array review's decision D), 83 (contested, no reproducer), 292 and 295 (the library's algebra and element bound).
   - To append, none of which has a row today:
     - the run-time kind (`3$RTTIc`);
@@ -365,7 +365,7 @@ Revised 2026-09-24 after the size probes: this section first carried design A's 
     - The fourth gap as A's descriptor naming is appended only if A is chosen.
 - The rule, as it would go into the rung's brief:
 
-> A `nat` or `int` static argument is carried at run time as a descriptor, in the field, getter and factory argument the code generator already emits for it (`CodeGen.java:5316-5360`). A size's descriptor is an `RTTIsize` whose `className()` is the size's text as `NamingCzar.spkTagger` writes it and whose `runtimeSupertypeOf` answers true only for an equal size; its `hashCode` is its text's. One descriptor exists per distinct number, made on first use [by the loader as the class `<n>$RTTIc` holding it in `ONLY` | by a factory on `RTTIsize` from the literal, with `MethodInstantiater.rttiReference`, the `extends`-clause push and the dispatcher's literal leaf calling it instead of reading `<n>$RTTIc.ONLY`; Pavol's choice, § 12]. In an `extends` clause a size symbol pushes the parameter's field and a literal the number's descriptor (`size-probes/extends-b.patch`). In the overload dispatcher a size symbol in an arm's parameter type is read off the value's descriptor through its getter and handed to the closure loader as a type variable is, a literal compares descriptors, and a size parameter's `extends Object` bound is not checked (`size-probes/dispatch-b.patch`). A size read as a value compiles to `CONST.Nat⟦name⟧()`, which the loader replaces with an integer `LDC` of the instantiated text, followed by `IntLiteral.make(int)` (`runtime/value-position.patch`). `MethodInstantiater.rttiReference` takes the descriptor's `ONLY` when no descriptor-bearing argument is left (row 366). Arithmetic in a size, and `bool`, `dim` and `unit`, are out of scope. Tests, each seen failing first: `pNat1`, `pNatOver`, `NatExtends1`, `NatExtends2`, `NatGetter`, `pNatVec`, `pNatDisp`, `pNatDispTrait`, `pNatDispLit`, `pNatDispSize`, `pNatCase2` and `pNatCaseGen` as compiler tests with `run_out_equals`; `XXXNatArgRungS` promoted; `XXXOprParamRungS` promoted if it passes. Stop and return to Pavol if an arm whose size occurs in two parameters (`DOT`'s `m`) needs more than the second occurrence compared by equality, or if a number's descriptor needs anything but the literal's text.
+> A `nat` or `int` static argument is carried at run time as a descriptor, in the field, getter and factory argument the code generator already emits for it (`CodeGen.java:5316-5360`). A size's descriptor is an `RTTIsize` whose `className()` is the size's text as `NamingCzar.spkTagger` writes it and whose `runtimeSupertypeOf` answers true only for an equal size; its `hashCode` is its text's. One descriptor exists per distinct number, made on first use [by the loader as the class `<n>$RTTIc` holding it in `ONLY` | by a factory on `RTTIsize` from the literal, with `MethodInstantiater.rttiReference`, the `extends`-clause push and the dispatcher's literal leaf calling it instead of reading `<n>$RTTIc.ONLY`; Pavol's choice, § 12]. In an `extends` clause a size symbol pushes the parameter's field and a literal the number's descriptor (`size-probes/extends-b.patch`). In the overload dispatcher a size symbol in an arm's parameter type is read off the value's descriptor through its getter and handed to the closure loader as a type variable is, a literal compares descriptors, and a size parameter's `extends Object` bound is not checked (`size-probes/dispatch-b.patch`). A size read as a value compiles to `CONST.Nat⟦name⟧()`, which the loader replaces with an integer `LDC` of the instantiated text, followed by `IntLiteral.make(int)` (`runtime/value-position.patch`). `MethodInstantiater.rttiReference` takes the descriptor's `ONLY` when no descriptor-bearing argument is left (R-366). Arithmetic in a size, and `bool`, `dim` and `unit`, are out of scope. Tests, each seen failing first: `pNat1`, `pNatOver`, `NatExtends1`, `NatExtends2`, `NatGetter`, `pNatVec`, `pNatDisp`, `pNatDispTrait`, `pNatDispLit`, `pNatDispSize`, `pNatCase2` and `pNatCaseGen` as compiler tests with `run_out_equals`; `XXXNatArgRungS` promoted; `XXXOprParamRungS` promoted if it passes. Stop and return to Pavol if an arm whose size occurs in two parameters (`DOT`'s `m`) needs more than the second occurrence compared by equality, or if a number's descriptor needs anything but the literal's text.
 
 ## 10. The options, what each forecloses, what is unsettled
 
@@ -388,7 +388,7 @@ Revised 2026-09-24 after the size probes: this section first carried design A's 
     - the descriptor's Java class is a placeholder (`java.md` § 3), which also makes every size hash alike (`size-cost.md` § 6);
     - sizes made at run time need the emitter for every number;
     - `DOT`'s shared size is unprobed;
-    - row 366's three lines must be taken separately (they sit in `design-a.patch`, outside its flag).
+    - R-366's three lines must be taken separately (they sit in `design-a.patch`, outside its flag).
 - **A variant of B that nobody built**, derived from `MethodInstantiater.java:132-138`: `rttiReference` could build the size's descriptor with a factory call from the literal, interned in `RTTIsize`, instead of reading a holder class. The same change would go to the two other places that read `<n>$RTTIc.ONLY`, the `extends`-clause push and the dispatcher's literal leaf. That drops the emitter and the digit-named classes, and serves sizes made at run time directly. Revised 2026-09-24 after the size probes: now that the data's reading is B, this is worth one probe before the rung (§ 12). It is not built; by reading it is about 10-15 lines, against the emitter's 30.
 - **Value position**: take it with the run-time kind (default: design-independent, measured) or as its own rung (one more gated rung for 25 lines).
 - **The fourth gap**, revised 2026-09-24 after the size probes: probed. It is A's alone, 7 lines under A, nothing under B.
@@ -431,6 +431,6 @@ Revised 2026-09-24 after the size probes: this section first carried design A's 
 ## Citations that have moved
 
 - FACTS:18 said whether sizes are baked into stamped classes was unprobed. It now carries a note, dated 2026-09-24, that they are (`pNatMeth$Box⟦3⟧`).
-- The first version noted that FACTS cited `FortressLibrary.fsi:1460, 1578, 1652` for `Vector`, `Matrix`, `Array3` (now `:1465, 1583, 1657`), and that the walkthrough § 8 and ledger row 307 cited `CompilerLibrary.fss:512` for the empty `Matrix` (now `:638`). Revised 2026-09-24 after the size probes: FACTS ("The library's arrays and algebra") and the walkthrough now carry the current lines, and ledger row 307 no longer cites a line of that file.
-- FACTS:35 and `runtime.md` § 1 read `pTypeCase` as "`typecase` is broken for every generic". FACTS:35 now carries the 2026-09-24 re-reading: the program has row 340's shape, which involves no generic, and `size-probes.md` § 4 measured the type test working.
+- The first version noted that FACTS cited `FortressLibrary.fsi:1460, 1578, 1652` for `Vector`, `Matrix`, `Array3` (now `:1465, 1583, 1657`), and that the walkthrough § 8 and ledger R-307 cited `CompilerLibrary.fss:512` for the empty `Matrix` (now `:638`). Revised 2026-09-24 after the size probes: FACTS ("The library's arrays and algebra") and the walkthrough now carry the current lines, and ledger R-307 no longer cites a line of that file.
+- FACTS:35 and `runtime.md` § 1 read `pTypeCase` as "`typecase` is broken for every generic". FACTS:35 now carries the 2026-09-24 re-reading: the program has R-340's shape, which involves no generic, and `size-probes.md` § 4 measured the type test working.
 - The walkthrough's § 6 cites `InstantiatingClassloader.java:1600-1622` for "the generic RTTI class holds one field per static parameter, all typed as type RTTI". Those lines are the loader's descriptor for function types. User generics get theirs from `CodeGen.java:5316-5360`, whose fields are declared at `InstantiatingClassloader.java:2591-2592`. The statement holds for both (§ 1).

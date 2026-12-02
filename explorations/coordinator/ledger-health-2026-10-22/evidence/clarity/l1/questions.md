@@ -2,7 +2,7 @@
 
 # Chunk l1: questions for a run
 
-## Row 219: does walk now load a `Char` array beside an `RR64` vector in one overload family?
+## R-219: does walk now load a `Char` array beside an `RR64` vector in one overload family?
 
 **Question.** Under walk at `63e420a33`, does `explorations/apl/rung-1/r07_edge.fss` load past its pair `tally[\nat s\](v: Vector[\RR64,s\])` beside `tally[\nat s\](v: Array1[\Char,0,s\])`, and print `tally(c) = 5.0`?
 
@@ -14,6 +14,6 @@
 
 **If it loads and prints `tally(c) = 5.0`:** the row is fixed by `a93fb3bfd`. Write a walk test of the pair (both calls asserted, citing `overloading.tex`, section "Declarations with Static Parameters"), see it pass, and close the row with `ledger.py close 219 --commit a93fb3bfd --test NAME`. The `aplShowC`/`aplTallyC` workaround of `explorations/apl/rung-1/REPORT.md` is then no longer needed for this shape; an array of arrays (`r14_nested.fss`) is a separate case to run the same way.
 
-**If it is refused:** rewrite the row with the message the run prints (since `5262a2412` walk words it "fails the Meet Rule"), name the pair's reading under F-258 that refuses it, and drop "siblings: 159" (row 159 is FIXED, `6d187d069`).
+**If it is refused:** rewrite the row with the message the run prints (since `5262a2412` walk words it "fails the Meet Rule"), name the pair's reading under F-258 that refuses it, and drop "siblings: R-159" (R-159 is FIXED, `6d187d069`).
 
 **The same question for F-155.** F-155 says two declarations of one name that differ only in the element type are refused at load, "as for `h[\I\](a: Array[\RR64,I\])` beside `h[\J\](a: Array[\ZZ32,J\])`". Its wording predates F-258. A probe with that pair under walk settles whether F-155 still holds; if the pair loads, F-155 needs rewriting through `record.py` (not this workflow's step).

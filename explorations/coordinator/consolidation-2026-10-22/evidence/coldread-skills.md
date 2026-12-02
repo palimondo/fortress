@@ -56,7 +56,7 @@ Cold read of `fortress-repo` and `coordinator`. Base `b6f5268e1^`, HEAD `ca6f7fe
 - **compiler.md, glossary.** The count stage's total is the checker count, cut at each component's first error. How it is cut is unclear.
 - **compiler.md, the array query.** I would use the new query string.
 - **compiler.md, "The checker's gaps".**
-  - The checker refuses the `tint` pair (row 786), and accepts `g[\T\](a: T)` beside `g(a: Any)` (row 759).
+  - The checker refuses the `tint` pair (R-786), and accepts `g[\T\](a: T)` beside `g(a: Any)` (R-759).
   - It checks `where` constraints at a call, except in three cases.
   - It applies a conditional extension's condition only in the places listed.
   - It gives a fresh type to a `comprises`-clause variable for each value, with three departures.
@@ -226,9 +226,9 @@ Cold read of `fortress-repo` and `coordinator`. Base `b6f5268e1^`, HEAD `ca6f7fe
 - Fix, restate: "Besides a `Boolean`, walk takes a `Maybe` as an `if` condition, `Just` as true and `Nothing` as false. It refuses any other value."
 
 **R16. Line 91.**
-- Passage: "Walk runs it, except in a method that implements an abstract one (row 405)."
+- Passage: "Walk runs it, except in a method that implements an abstract one (R-405)."
 - Kind: reads two ways.
-- Problem: a worker cannot tell which half row 405 records, so it cannot tell which behaviour a test may assert.
+- Problem: a worker cannot tell which half R-405 records, so it cannot tell which behaviour a test may assert.
 - Confidence: low.
 - Fix: put the row on the clause that it records.
 
@@ -255,11 +255,11 @@ Cold read of `fortress-repo` and `coordinator`. Base `b6f5268e1^`, HEAD `ca6f7fe
 - Fix: define the term with an example in the same line.
 
 **I4. Line 53.**
-- Passage: "walk reads it at every type of the variable (ledger row 754)."
+- Passage: "walk reads it at every type of the variable (ledger R-754)."
 - Kind: reads two ways.
 - Problem: it does not say whether walk ignores the bound `E extends Number`.
 - Confidence: low.
-- Fix, restate (the writer must confirm it): "walk ignores the variable's bound, and allows `NBox[\T\]` at any `T` (ledger row 754)."
+- Fix, restate (the writer must confirm it): "walk ignores the variable's bound, and allows `NBox[\T\]` at any `T` (ledger R-754)."
 
 ### fortress-repo/references/compiler.md
 
@@ -281,10 +281,10 @@ Cold read of `fortress-repo` and `coordinator`. Base `b6f5268e1^`, HEAD `ca6f7fe
 - Kind: reads two ways.
 - Problem: `revival-changes.md`:54 says that three `where` forms are built, and its list leaves out a type's own `where` clause. So a worker cannot tell whether it may write one.
 - Confidence: medium.
-- Fix: add the form to that list with its limits (the code generator refuses it, row 701), or say here that only the checker reads it.
+- Fix: add the form to that list with its limits (the code generator refuses it, R-701), or say here that only the checker reads it.
 
 **C4. Lines 79-81.**
-- Passage: "(ledger row 470)", on the last bullet only.
+- Passage: "(ledger R-470)", on the last bullet only.
 - Kind: reads two ways.
 - Problem: a worker cannot tell whether the first two gaps have rows. It may add a duplicate row, or record none.
 - Confidence: low.

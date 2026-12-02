@@ -1,6 +1,6 @@
 # Mechanical check of c9, the writer's files, base c124c6b65
 
-## Row 607, rewritten (1098 characters)
+## R-607, rewritten (1098 characters)
 - lengths: row 1098 of 1,200, claim 271 of 300, notes 695 of 700
 - reproducer `ProjectFortress/tests/StringPieces.fss`: exists
 - citations:
@@ -11,7 +11,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 846, rewritten (1085 characters)
+## R-846, rewritten (1085 characters)
 - lengths: row 1085 of 1,200, claim 246 of 300, notes 687 of 700
 - reproducer `ProjectFortress/tests/NativeGlueNonFlatStringWalk.fss`: exists
 - citations:
@@ -24,7 +24,7 @@
 - in the old line, not in the new: `interpreter/glue/NativeApp.java`, `interpreter/glue/NativeApp.java:208-212`
 - every check passes
 
-## Row 857, rewritten (1022 characters)
+## R-857, rewritten (1022 characters)
 - lengths: row 1022 of 1,200, claim 194 of 300, notes 683 of 700
 - reproducer `ProjectFortress/tests/CharCodePointOutOfRangeWalk.fss`: exists
 - citations:
@@ -36,7 +36,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 861, rewritten (992 characters)
+## R-861, rewritten (992 characters)
 - lengths: row 992 of 1,200, claim 248 of 300, notes 655 of 700
 - reproducer `none`: exists
 - citations:
@@ -46,7 +46,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 877, rewritten (1137 characters)
+## R-877, rewritten (1137 characters)
 - lengths: row 1137 of 1,200, claim 290 of 300, notes 679 of 700
 - reproducer `none`: exists
 - citations:
@@ -59,11 +59,11 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 607: row 607: rewritten (1098 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 846: row 846: rewritten (1085 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 857: row 857: rewritten (1022 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 861: row 861: rewritten (992 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 877: row 877: rewritten (1137 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 607: R-607: rewritten (1098 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 846: R-846: rewritten (1085 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 857: R-857: rewritten (1022 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 861: R-861: rewritten (992 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 877: R-877: rewritten (1137 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 5 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

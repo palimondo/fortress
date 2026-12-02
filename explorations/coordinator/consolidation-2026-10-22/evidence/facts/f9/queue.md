@@ -2,4 +2,4 @@
 
 # FACTS chunk f9: items for the review queue
 
-None. The judge held no entry. `proposals.md` asks the curator nothing about any of the eleven entries or the F-203 line ("No question remains"). Its "Points for the coordinator" are for the coordinator, and `judgement.md` repeats them with one more, on F-256's row 778 clause.
+None. The judge held no entry. `proposals.md` asks the curator nothing about any of the eleven entries or the F-203 line ("No question remains"). Its "Points for the coordinator" are for the coordinator, and `judgement.md` repeats them with one more, on F-256's R-778 clause.

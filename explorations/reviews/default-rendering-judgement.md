@@ -1,6 +1,6 @@
 # Judgement: what an object with no `asString` of its own should print
 
-Question (ledger row 321, `explorations/fortress-gap-ledger.md`): an object or trait value that
+Question (ledger R-321, `explorations/fortress-gap-ledger.md`): an object or trait value that
 declares no `asString` cannot be rendered on the compiled path; the interpreter prints its type name;
 the specification is silent (`grep asString Specification/basic Specification/basic-lib` finds nothing).
 Decide what such a value prints on both paths, and how. Nothing was built for this review; the compiled
@@ -28,7 +28,7 @@ under the team's own `// this can't be right! DRC` with `return "<" + a.getClass
 `this.asString().toString()` (`compiler/runtimeValues/FValue.java:25-27`). Codegen emits no `toString` of its
 own (the only quoted `"toString"` in `CodeGen.java` is `StringBuilder.toString` at `:2108`), so the cycle closes.
 Three entries: `println(x: Object)` is `x.asString` (`CompilerBuiltin.fss:455`); a Fortress `throw` builds the
-Java message with `v.asString()` (`runtimeValues/FException.java:22-23`); transaction debug arguments (row 321).
+Java message with `v.asString()` (`runtimeValues/FException.java:22-23`); transaction debug arguments (R-321).
 The compiled `asDebugString` is just `self.asString` (`CompilerBuiltin.fss:352`); the interpreter's article form
 sits commented out beneath it (`:353-375`) because the compiled path has no `ilkName`.
 
@@ -84,7 +84,7 @@ The hash is off the table in Fortress: value objects may be copied (section 1), 
 needs deterministic text. The fields form is what Fortress reserves for `asExprString` (the expression that
 rebuilds the value, `CompilerBuiltin.fss:351`), and its cycle hazard is real for reference objects. What tips
 it: the objects most often printed without an `asString` in this codebase are singletons (`Nothing`, `None`,
-row 321), and for a singleton the bare name is the *right* rendering, as `None` is in Scala; a marker would turn
+R-321), and for a singleton the bare name is the *right* rendering, as `None` is in Scala; a marker would turn
 `println(None)` into `<None>`. A debug marker already has a home in Fortress: `asDebugString`, whose interpreter
 form is `a Box: Box`, and which the compiled path can be given for free once a type-name native exists.
 

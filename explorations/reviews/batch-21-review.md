@@ -16,7 +16,7 @@
 - **Gone, came:** none. The same five sites.
 - **Moved, by line only,** each tied to a rung's added lines above it; N's three edits are in place and add none, X edits no library:
   - item 46's fused arm, `fss:1465` to `:1466`: rung S's `Integral`'s `opr =(self,b:I):Boolean` at `fss:702` (`557cabb04`);
-  - row 731's two `BIG MIN`, `fss:4386` to `:4395` and `:4392` to `:4401`: S's three lines (`fss:702`, `Maybe`'s two meets at `:1631-1632`) and B's six lines of `Index` (`fss:1946-1951`, `153887360`; `git diff -U0 557cabb04 153887360 -- Library/FortressLibrary.fss` shows `@@ -1945,0 +1946,6 @@` as B's only hunk that adds lines).
+  - R-731's two `BIG MIN`, `fss:4386` to `:4395` and `:4392` to `:4401`: S's three lines (`fss:702`, `Maybe`'s two meets at `:1631-1632`) and B's six lines of `Index` (`fss:1946-1951`, `153887360`; `git diff -U0 557cabb04 153887360 -- Library/FortressLibrary.fss` shows `@@ -1945,0 +1946,6 @@` as B's only hunk that adds lines).
 - **The export error's entries:** 43 and 43. With the line numbers masked, one entry differs: `String`'s loses "due to different extends clauses" (twice), by rung S's api header, `trait String extends { ..., DelegatedIndexed[\Char,ZZ32\] }` (`Library/FortressLibrary.fsi:2430`). `Nothing`'s entry changed place in the list, by line.
 
 The gate's comparisons hid these moves; `coordinator/references/batch.md`, "The checker count and the distance", puts every hidden difference on the review list, and none is there (finding 7; batch 20's finding 9 met the same).
@@ -98,7 +98,7 @@ Per agent, in order of start (UTC; ids are the transcripts' `agent-<id>.jsonl`):
 
 ### 4. The tail
 
-- **The gather** (565K, 41 minutes) composed the four rung commits in a tree of its own, `/home/user/fortress-gather21`, seeded from the base build, and fast-forwarded `main` to them, so that no staged change sat in `main`'s index while it folded records (gather.3; batch 20's finding 14 met this way). It applied S, X, B, N, breaking one pair of a cycle (gather.1, Part 1), all four with `git apply --3way --index` and no conflict. It opened rows 803 to 808, closed five, folded F-276 to F-280, rewrote F-81, F-225, F-227, F-245, F-249, F-258 and F-259, corrected the specification's main text under decisions on record (gather.2), and built the specification once ('BUILD SUCCESSFUL' twice; `RECORD.md:56`). Two notes were not written, rows 342 and 442 being at their limits (`RECORD.md`, "Ledger notes not written").
+- **The gather** (565K, 41 minutes) composed the four rung commits in a tree of its own, `/home/user/fortress-gather21`, seeded from the base build, and fast-forwarded `main` to them, so that no staged change sat in `main`'s index while it folded records (gather.3; batch 20's finding 14 met this way). It applied S, X, B, N, breaking one pair of a cycle (gather.1, Part 1), all four with `git apply --3way --index` and no conflict. It opened R-803, R-804, R-805, R-806, R-807, R-808, closed five, folded F-276 to F-280, rewrote F-81, F-225, F-227, F-245, F-249, F-258 and F-259, corrected the specification's main text under decisions on record (gather.2), and built the specification once ('BUILD SUCCESSFUL' twice; `RECORD.md:56`). Two notes were not written, R-342 and R-442 being at their limits (`RECORD.md`, "Ledger notes not written").
 - **The merged-diff review** (381K, 22 minutes): one blocking finding, on the specification's text; five record corrections in `bdf83c1d1`; review.1 on the ledger's moved citations (Part 2).
 - **The gate** (127K, 23.5 minutes), green on `dd60211b3`:
   - `testFast` 2,081 tests in 54 suites, the compiler track 1,282 to 1,293: X's nine compiled tests and the promoted `OverloadTwoBoundsClosedTraitExclusion`, whose `.test` now compiles, links and runs;
@@ -126,7 +126,7 @@ As in `reviews/batch-20-review.md`: each rung's commit, its `REPORT.md` and `SKE
 ### The verdicts
 
 - **Rung S, the symbolic operators' library fixes: in the spirit of P-155 and item 59's answer,** by the library's own device for the shape (juxtaposition's three top-level operators). One reading where walk splits with the rules: fork 5's refusal depends on walk's cache (split 4).
-- **Rung X, the self type and the bounds in the exclusion test: in the spirit of P-157 as rewritten, P-146 and P-152,** in the exclusion test only (fork 30). One move beyond the record's expected ones: row 713's pair, whose recorded default was the refusal, now compiles (split 2).
+- **Rung X, the self type and the bounds in the exclusion test: in the spirit of P-157 as rewritten, P-146 and P-152,** in the exclusion test only (fork 30). One move beyond the record's expected ones: R-713's pair, whose recorded default was the refusal, now compiles (split 2).
 - **Rung B, the index bound with the tuple rule: in the spirit of P-156 and both answers,** with two readings no decision covers (a type extending only `Index` is an `Object`; walk's exclusion as the dual), and one sentence of P-156 that its own Appendix I entry contradicts by the brief's order (split 1). Its specification work needed the merged-diff review's repair.
 - **Rung N, the slices and a list's equality: in the spirit of P-27 and P-154,** the library's own way at each site (`Array1.subarray`'s offset; the maps' `Equality` entry).
 - **No ruling on a rung.** Four skeptics approved, thirteen fix commits, none contested, one a defect of the change (B's void type). The merged-diff review blocked on one specification-text finding; its judge ruled repair, and the repair landed.
@@ -139,21 +139,21 @@ As in `reviews/batch-20-review.md`: each rung's commit, its `REPORT.md` and `SKE
 - The principles: the Working Draft and the 2012 Types chapter both make every trait type exclude every tuple type (quoted in the entry); the team asked for a conversion, not a subtype. The landed text is the better reading of the team's sources; the decision's sentence is his.
 - **Was he told?** Not yet. The gather left it as his text (`RECORD.md`, "FACTS and POSITIONS left for the coordinator"); the boot note lists it among the judgement's items for him, one per message. On no review list.
 
-**2. Row 713: the checker now accepts a pair whose recorded default was the refusal (X.worker.1, X.worker.2, X.skeptic.1, X.skeptic.2).**
-- What landed: with the bounds read, the checker reads `f[\T extends { K, R[\T\] }\](x: T)` beside `f(x: Z)` as excluding and runs the program; the pin `XXXOverloadTwoBoundsClosedTraitExclusion` was promoted (`ProjectFortress/compiler_tests/OverloadTwoBoundsClosedTraitExclusion.test:1-5`); walk still refuses it at load, pinned by `ProjectFortress/tests/OverloadTwoBoundsClosedTraitExclusionWalk.test`; row 713 is rewritten to walk's half, `CONTESTED`.
+**2. R-713: the checker now accepts a pair whose recorded default was the refusal (X.worker.1, X.worker.2, X.skeptic.1, X.skeptic.2).**
+- What landed: with the bounds read, the checker reads `f[\T extends { K, R[\T\] }\](x: T)` beside `f(x: Z)` as excluding and runs the program; the pin `XXXOverloadTwoBoundsClosedTraitExclusion` was promoted (`ProjectFortress/compiler_tests/OverloadTwoBoundsClosedTraitExclusion.test:1-5`); walk still refuses it at load, pinned by `ProjectFortress/tests/OverloadTwoBoundsClosedTraitExclusionWalk.test`; R-713 is rewritten to walk's half, `CONTESTED`.
 - The text: the overloading chapter reads each static parameter "for any type within its bound" (`Specification/advanced/overloading.tex:582-588`), the 2011 reduction solves with the bounds (`Papers/Types/exc-reduction.tick:40-46`), and Appendix I lists the case as not settled ("Passages not yet revised", `changes.tex:4329-4336`, rewritten by the gather to what the checker now does).
 - The record did not expect it: probe A1's scope (`SelfType*`, `XXXSelfType*`, `OverloadGeneric*`, `GenericPair*`, `*Comprises*`) did not hold the pin, so "52 tests with the same output" said nothing of it (`CLIMB-BATCH-21.md:311`). The rung reported it as a point, as the record asks of any compiled verdict that moves (`:188`).
 - The record's own sentence (`RECORD.md:82`) calls the checker's half "repaired", while PLAN asks whether the refusal is restored (`PLAN.md:423`). If he restores it, the row is rewritten again.
 - **Was he told?** On the review list, `PLAN.md:423`, with both questions; defaults: as landed, walk's refusal `CONTESTED`.
 
-**3. Walk's half of the vector pairs (row 804, X.skeptic.3).**
-- P-157 decides that the arrays' scalar `+` and `-` "stand beside the vectors' own" and changes the checker; P-146 says walk is unchanged; P-152 has both paths read exclusion by existential reduction. Walk refuses a program's own generic array-and-number operators beside a self-typed additive group's operator, 'at least one pair of parameters must have excluding types' (`XXXExclusionVectorScalarWalk.fss`). The library's own pairs pass walk only because walk's meet check skips symbolic operators (row 611).
-- The skeptic filed it `NEGATIVE-VERIFIED`, a walk gap; the alternative is `CONTESTED`, as row 713. **Was he told?** On the review list, `PLAN.md:543`, default as filed.
+**3. Walk's half of the vector pairs (R-804, X.skeptic.3).**
+- P-157 decides that the arrays' scalar `+` and `-` "stand beside the vectors' own" and changes the checker; P-146 says walk is unchanged; P-152 has both paths read exclusion by existential reduction. Walk refuses a program's own generic array-and-number operators beside a self-typed additive group's operator, 'at least one pair of parameters must have excluding types' (`XXXExclusionVectorScalarWalk.fss`). The library's own pairs pass walk only because walk's meet check skips symbolic operators (R-611).
+- The skeptic filed it `NEGATIVE-VERIFIED`, a walk gap; the alternative is `CONTESTED`, as R-713. **Was he told?** On the review list, `PLAN.md:543`, default as filed.
 
-**4. Fork 5's refusal under walk depends on the cache (row 342).**
+**4. Fork 5's refusal under walk depends on the cache (R-342).**
 - The rule the record states: a program's own trait with a functional `||`, `|||`, `//` or `///` that can meet `String` now needs to exclude `String`, as the Meet Rule asks (`CLIMB-BATCH-21.md:152`).
-- What walk does: it refuses such a trait only where it analyses the library afresh, and runs it on a caches folder that holds the library's analysis (`rung-symbolic-library/SKEPTIC.md`, section 3), the mechanism of row 342. So a verdict at load depends on the cache.
-- Row 342 holds the mechanism; the instance has no ledger note, the row being at its 700-character notes limit (`RECORD.md`, "Ledger notes not written"). Its only home is `SKEPTIC.md`, section 3.
+- What walk does: it refuses such a trait only where it analyses the library afresh, and runs it on a caches folder that holds the library's analysis (`rung-symbolic-library/SKEPTIC.md`, section 3), the mechanism of R-342. So a verdict at load depends on the cache.
+- R-342 holds the mechanism; the instance has no ledger note, the row being at its 700-character notes limit (`RECORD.md`, "Ledger notes not written"). Its only home is `SKEPTIC.md`, section 3.
 
 **5. The record's overlap and order: "X ... in files no other rung of this run edits; the gather applies S, B, X, then N" (gather.1).**
 - Every agent's intro carried it (`CLIMB-BATCH-21.md:721`), and the record's overlap list says "X shares no file" (`:453`), though its own sections send B, X and N to `Specification/appendices/changes.tex` (`:257`, `:305`, `:351`). Neither the planner nor the record's Fable review listed that file (`climb-batch-21-review.md:98`).
@@ -194,8 +194,8 @@ As in `reviews/batch-20-review.md`: each rung's commit, its `REPORT.md` and `SKE
 **What landed.**
 - Shadow (i) in substance: `toFunctionArrows` and `toFunctionalMethodArrows` keep, beside the plain arrow of a functional method whose self type comes from its F-bound, a second arrow from the declaration's own parameters; only `validOverloadingInner`'s exclusion test reads it (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:552-573`, `:614`).
 - Shadow (ii) in substance: `meetEmptyWithBounds`, a third way to be valid in `OverloadingOracle.excludes` (`ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala:326-327`), reading each static parameter at the top of the meet as its bounds alone, never beside the parameter (`ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala:448-543`), with a memo as the speed pass.
-- Tests: nine compiled tests, five accepted and four `XXX` refusals (among them `tint`, `XXXExclusionExcludingBoundsBox`); the promotion of row 713's pin; two walk tests, the worker's `OverloadTwoBoundsClosedTraitExclusionWalk` and the skeptic's `XXXExclusionVectorScalarWalk`.
-- The specification: Appendix I's self-type entry and "Overloading with static parameters", with walk's departure by row 804 (`changes.tex:2947-2951`); the gather's main-text corrections (split 6).
+- Tests: nine compiled tests, five accepted and four `XXX` refusals (among them `tint`, `XXXExclusionExcludingBoundsBox`); the promotion of R-713's pin; two walk tests, the worker's `OverloadTwoBoundsClosedTraitExclusionWalk` and the skeptic's `XXXExclusionVectorScalarWalk`.
+- The specification: Appendix I's self-type entry and "Overloading with static parameters", with walk's departure by R-804 (`changes.tex:2947-2951`); the gather's main-text corrections (split 6).
 
 **Standard 1.** The overloading chapter's "for any type within its bound" (`overloading.tex:582-588`) and the extender rule (`Specification/basic/traits.tex:296-313` on main) give both readings. Splits 2 and 3.
 
@@ -217,7 +217,7 @@ As in `reviews/batch-20-review.md`: each rung's commit, its `REPORT.md` and `SKE
 - The desugarer: `Index` kept as written, and a clause naming only `Index` (and `Any`) given `Object` beside it (`PreDisambiguationDesugaringVisitor.java:91-130`, `:169-171`).
 - Walk: `FTypeTuple`'s `subtypeOf`, `meet`, `join` and `excludesOther`, and `FType.java:205`, the skeptic's void guard among them (`FTypeTuple.java:71-79`, `:83`, `:132`, `:202-203`, `:221-222`, `:414-424`).
 - The specification: "Tuple Types" and "Trait Types" (`Specification/basic/types-vals-vars.tex:238-246`, `:335-351`), the traits chapter (`traits.tex:186-210`), the box in the proposed features, and Appendix I's "The index type of a subscript" (`changes.tex:4123`), with the gather's corrections and the repair's Change and Original text.
-- Tests: `TupleIndexBoundWalk`; the skeptic's `TupleIndexExclusionWalk` and `XXXIndexBesideTupleOverloadWalk` (row 806).
+- Tests: `TupleIndexBoundWalk`; the skeptic's `TupleIndexExclusionWalk` and `XXXIndexBesideTupleOverloadWalk` (R-806).
 
 **Standard 1.** The rule departs from the Working Draft's and the 2012 chapter's tuple text, and Appendix I says so (split 1). The traits chapter names `Index` beside `Any` and `Object`. The empty tuple is no tuple type ("two or more types", `types-vals-vars.tex`, "Tuple Types"), which the skeptic's fix enforces. Splits 7 and 8.
 
@@ -236,12 +236,12 @@ As in `reviews/batch-20-review.md`: each rung's commit, its `REPORT.md` and `SKE
 **What landed.**
 - `Array2.subarray` and `Array3.subarray` hand their views the offset less the base, and `Array3`'s `[:]` passes its base (`Library/FortressLibrary.fss:2741`, `:3143`, `:3122` on main), as `Array1.subarray` does (`:2467`).
 - `List extends Equality[\List[\E\]\]` beside its conditional order (`Library/List.fsi:67`, `Library/List.fss:106`).
-- Tests: the two promotions; `ListEqualityElementwise`; `XXXNotEqualOwnEquality` (row 807); `XXXArray2ShiftedSlice` (row 808).
+- Tests: the two promotions; `ListEqualityElementwise`; `XXXNotEqualOwnEquality` (R-807); `XXXArray2ShiftedSlice` (R-808).
 - The specification: callouts at the two passages that order lists (`Specification/basic/operators/opr-overview.tex:296-301`, `Specification/advanced-lib/algebraic-constraints.tex:523-528`), and Appendix I's conditional-extension entry (`changes.tex:160-161` and after).
 
-**Standard 1.** "The implicit range : is treated as l:u" (`Specification/basic/expressions/ranges.tex:119`); `e =/= e'` means `NOT (e = e')` (`opr-overview.tex:272-273`), which row 807 records as broken under walk.
+**Standard 1.** "The implicit range : is treated as l:u" (`Specification/basic/expressions/ranges.tex:119`); `e =/= e'` means `NOT (e = e')` (`opr-overview.tex:272-273`), which R-807 records as broken under walk.
 
-**Standard 2.** The precedents are `Array1.subarray`, `ImmutableArray1.subarray` and the rank-1 views for the offset, and `Map`, `IntMap` and `PrefixMap` for the `Equality` entry (`rung-slices-list-equality/SKEPTIC.md:14`). The sibling site, `SubArray2.subarray` (`fss:2825`), is row 808, outside the rung by its section ("every other array body"). The three array lines are the team's.
+**Standard 2.** The precedents are `Array1.subarray`, `ImmutableArray1.subarray` and the rank-1 views for the offset, and `Map`, `IntMap` and `PrefixMap` for the `Equality` entry (`rung-slices-list-equality/SKEPTIC.md:14`). The sibling site, `SubArray2.subarray` (`fss:2825`), is R-808, outside the rung by its section ("every other array body"). The three array lines are the team's.
 
 **Standard 3.**
 - **P-154:** a list's `=` stays element by element, and the order stays conditional.
@@ -264,19 +264,19 @@ As in `reviews/batch-20-review.md`: each rung's commit, its `REPORT.md` and `SKE
 | 7, the checker's exclusion side as the dual | B | Built; walk's side built as the dual too (split 7) |
 | 8, only `ZZ32` extends `Index` | B | Built; `UniformDistribution`'s parameter bounded |
 | 9, the tuple rule recorded as the revival's departure | B | Built; against P-156's reason (split 1) |
-| 10, the `=/=` defect filed with its `XXX` test | N | Built, row 807 |
+| 10, the `=/=` defect filed with its `XXX` test | N | Built, R-807 |
 | 11, revision notes at the two list-order sentences | N | Built, as callouts |
 | 12, N one rung | N | Built |
 | 21, the count stage's blind spot, the coordinator's between the runs | none | Owed before run 2 (Part 4) |
 | 28, nothing declared | all | Kept; nothing came |
 | 29, speed passes for B and X | B, X | X's memo; B's change not slower |
 | 30, the bounds in the exclusion test only | X | Built |
-| 31, the solver's recursion filed | X | Row 803, `NEGATIVE-BOUNDED` |
-| 32, `tint` stays refused, row 786 `CONTESTED` | X | Built, `XXXExclusionExcludingBoundsBox` |
+| 31, the solver's recursion filed | X | R-803, `NEGATIVE-BOUNDED` |
+| 32, `tint` stays refused, R-786 `CONTESTED` | X | Built, `XXXExclusionExcludingBoundsBox` |
 | 33, refusals as `XXX` compile tests | X | Built, four |
 | Review list 1, `|_|` by `String`'s api header | S | Built (`fsi:2430`) |
 | Review list 3, `Float`'s `^` meet | S | Built (`FortressBuiltin.fss:158`) |
-| Review list 6, row 774 out, the `Equality` line in | N | Built; row 774 noted |
+| Review list 6, R-774 out, the `Equality` line in | N | Built; R-774 noted |
 | Review list 2, 4, 5 | C, E | Run 2's |
 
 Forks 13 to 20 and 22 to 27 are run 2's.
@@ -286,7 +286,7 @@ Forks 13 to 20 and 22 to 27 are run 2's.
 - **Promised against landed.** Closed: 585 and 784 (S), 783 (B), 793 and 794 (N). Opened: 803 (X, by plan), 804 (skeptic X), 805 (B), 806 (skeptic B), 807 (N, by plan), 808 (N). The count 3 and the distance 5; the full check 5, as planned.
 - **The record's premises that failed:**
   - "X shares no file with S, B or N", and the order S, B, X, N (split 5);
-  - A1's 52 tests as the reach of X's change, which missed row 713's pin (split 2);
+  - A1's 52 tests as the reach of X's change, which missed R-713's pin (split 2);
   - fork 7's "as walk's half already has it" (split 7);
   - N's cost, 0.2M against 0.30M;
   - the gather's specification corrections as one step, without the entry's fields (split 6).
@@ -301,9 +301,9 @@ Ranked by what they cost or risk next, each with its home.
 1. **microGPT's quick walk check rose to 56 s and 47 s, 4 s under P-30's minute, and rung B is on both programs' path** (section 5). The Apl program has risen 12 s in two batches, and batch 20's proposed timed pair never ran. Proposed (mine): before run 2's base build removes `/home/user/fortress-base21`, one timed pair, that build against the head, each program alone at a load under 1, about 4 minutes of the machine and under 50K tokens; if B's rule accounts for it, a look at walk's `Index` test (`FTypeTuple.isLibraryIndex`, a library lookup at each test against `Index`) before run 2's rungs add more library text. Home: PLAN, "Work that can start now", in place of batch 20's finding 8 (`PLAN.md:189`).
 2. **The record's overlap claim was false, every agent read it, and the manual has no rule for a cycle** (split 5). Proposed (mine): the planner's overlap list names every file the rung sections send a rung to, `Specification/appendices/changes.tex` among them, and `check21.js`'s successor checks the sections' file lists against the overlap paragraph; the manual's gather step adds the cycle rule the gather used (keep each pair that a single file orders outright and the manifest's order elsewhere, and break the pair whose break moves the fewest lines). Home: the manual, "Preparing a batch record" and "Gather".
 3. **The gather's specification corrections stopped short of the entry, and the review's ruling cost 0.39M and about 18 minutes of the tail** (split 6; Part 2). The fourth review ruling on an Appendix I entry the gather left short, after batches 8, 9 and 19 (0.53M, 0.39M, 0.41M). Proposed (mine): the manual's "Corrections still owed" asks, of each main-text sentence the gather corrects under an Appendix I entry, the entry's Change sentence and its Working Draft quotation in the same commit, by the revision form (`specification.md:21-23`). Home: the manual, "Gather".
-4. **Rows 585, 784 and 783 are closed on a stage no gate runs** (fork 3, by plan): their 178 sites are held only by `run-shadow.sh catch`, until rung C turns the full check on in the distance stage. A library change before then could bring them back unseen. Proposed (mine): none if run 2's C lands; if it does not, the gate gains the full-check stage beside the distance stage, reported and never red, about 3.5 minutes. Home: run 2's record, rung C's section.
-5. **Row 713's checker half moved against its recorded default, outside the record's expectations** (split 2). Home: `PLAN.md:423`, his; the ledger rewritten again if he restores the refusal.
-6. **Routing gaps** (Part 4): the record's run-1 forks, its six review-list defaults and its points for his sight have no entry, for the fifth time (batch 16's finding 4, 18's 3, 19's 2, 20's 2); rows 806 and 808 have no candidate line; N.worker.1, N.worker.2 and B.worker.1 have no default; rows 342's and 442's instances have no home but the rungs' files; PLAN's item 59 still names A2 for P-157; item 61 sits under "Before the switch-over" while its default is after it. Home: the routing, by the lines of Part 4.
+4. **R-585, R-784 and R-783 are closed on a stage no gate runs** (fork 3, by plan): their 178 sites are held only by `run-shadow.sh catch`, until rung C turns the full check on in the distance stage. A library change before then could bring them back unseen. Proposed (mine): none if run 2's C lands; if it does not, the gate gains the full-check stage beside the distance stage, reported and never red, about 3.5 minutes. Home: run 2's record, rung C's section.
+5. **R-713's checker half moved against its recorded default, outside the record's expectations** (split 2). Home: `PLAN.md:423`, his; the ledger rewritten again if he restores the refusal.
+6. **Routing gaps** (Part 4): the record's run-1 forks, its six review-list defaults and its points for his sight have no entry, for the fifth time (batch 16's finding 4, 18's 3, 19's 2, 20's 2); R-806 and R-808 have no candidate line; N.worker.1, N.worker.2 and B.worker.1 have no default; R-342's and 442's instances have no home but the rungs' files; PLAN's item 59 still names A2 for P-157; item 61 sits under "Before the switch-over" while its default is after it. Home: the routing, by the lines of Part 4.
 7. **The three sites the comparisons hid as moved** (section 1) are on no review list, as at batch 20, whose proposal to exempt such moves is not adopted (`PLAN.md:190`). Home: that proposal, or one entry under "Climb batch 21, listed for his review".
 8. **P-156's reason contradicts its own Appendix I entry** (split 1). Home: his, one message; the boot note has it.
 9. **FACTS:** F-240 is false ("the last landed gate, climb batch 20's"; batch 21's distance stage took 206 s and its count stage about 78 s); F-245 is 2,258 characters, F-276 1,467, F-277 1,320 and F-278 1,531, past the record's 600 (`RECORD.md`, "FACTS and POSITIONS left for the coordinator"); F-259 now carries the `Index` exception, material for the consolidation. Home: the coordinator's consolidation.
@@ -346,7 +346,7 @@ None on a rung: no fix was contested, no rung refused, no worker stopped.
 
 - **The blocking finding.** Appendix I's "The index type of a subscript" named in its Affected sections the three passages the gather revised, but its Change described none and its Original text quoted neither Working Draft sentence (the review's result, `blockingCode`). The judge upheld every claim, added part 4 of the revision form (rung B's decision record, sections 4.7 to 4.9), and ruled `repair`, not `land`: the repair edits a specification file, which `land` excludes (`JUDGE-review.md:9-17`).
 - **The repair** carried out the eight steps with two deviations: it re-anchored `RECORD.md:137` as well, which the ruling's lines moved, and it committed its own `REPAIR-review.md` (`REPAIR-review.md`, section 2). It built the specification ('BUILD SUCCESSFUL' twice, 687 pages, the strict grep 0) and committed `6e8d7deab`. No path the gate reads changed, so the gate stood.
-- **The review's own corrections**, `bdf83c1d1`: F-276 and F-258 made true on main, seven older FACTS entries re-anchored, rows 316, 726 and 803 rewritten, `RECORD.md`'s line moves corrected, and review.1 entered (`PLAN.md:553`). `landing-check` 'no finding' before and after.
+- **The review's own corrections**, `bdf83c1d1`: F-276 and F-258 made true on main, seven older FACTS entries re-anchored, R-316, R-726 and R-803 rewritten, `RECORD.md`'s line moves corrected, and review.1 entered (`PLAN.md:553`). `landing-check` 'no finding' before and after.
 - **The cost:** 392K, 8.3 % of the run, and the commit waited from the gate's end at 17:33 to 17:51. Batch 19's ruling and repair, on a missing sentence of an Appendix I Effect, cost 406K. Finding 3 proposes the gather step that would have made it unneeded.
 
 ### The briefing in each agent's first turn
@@ -376,7 +376,7 @@ None on a rung: no fix was contested, no rung refused, no worker stopped.
 - **Three `sleep` calls were blocked:** rung B (`sleep 120`), skeptic B (`sleep 60`), the gather (`sleep 120`).
 - **Two `Edit` calls were refused for a file not read** (rung B, skeptic B), and one for a string not found (the review).
 - **One removal was stopped by the harness's safety check** (skeptic S).
-- **Seven ledger rewrites were refused for length** before the gather fitted rows 584 and 471, and two notes were not written, rows 342 and 442 (`RECORD.md`, "Ledger notes not written").
+- **Seven ledger rewrites were refused for length** before the gather fitted R-584 and R-471, and two notes were not written, R-342 and R-442 (`RECORD.md`, "Ledger notes not written").
 - **No structured result was refused**, unlike batches 18 to 20; the schema's `kind` enum is unchanged (`climb-batch-workflow.js:954`), and the skeptics used its two words.
 - No refusal cost a cache refill.
 
@@ -401,13 +401,13 @@ None on a rung: no fix was contested, no rung refused, no worker stopped.
 
 ### Batch 20's findings, a batch later
 
-1. **Four items without default:** rows 793 and 794 built by rung N; A.skeptic.4 is run 2's fork 22; A.skeptic.3 and gather.2 unchanged.
+1. **Four items without default:** R-793 and R-794 built by rung N; A.skeptic.4 is run 2's fork 22; A.skeptic.3 and gather.2 unchanged.
 2. **The record's forks without an entry:** fixed for batch 20 (`PLAN.md:535`); repeated for batch 21 (finding 6).
-3. **Row 533:** not reached by this batch.
+3. **R-533:** not reached by this batch.
 4. **His answers in PLAN:** done by the routing of batch 20.
 5. **P-79's rung:** rung D of run 2.
 6. **Batch 21's two probes:** done (`perf-probes/export-check-full/`, `perf-probes/walk-conditional-extension/`).
-7. **Row 441:** not reached.
+7. **R-441:** not reached.
 8. **The microGPT timed pair:** not run; the rise is larger now (finding 1).
 9. **The hidden moved sites:** listed for batch 20, its proposal not adopted; repeated (finding 7).
 10. **P-79's example:** fixed (`POSITIONS.md:85`).
@@ -424,22 +424,22 @@ Numbered on from `batch-20-review.md`'s 632.
 Found inside the batch:
 - **The change wrong:** 633, walk took `()` and a tuple holding `()` as `Index` types (`e39d5b08d`, skeptic B).
 - **A test that reached too little:** 634, S's guard reached only `FlatString`'s arm of the new `||` (`bdead0cee`, skeptic S); 635, B's test reached neither walk's tuple exclusion nor `FType.java:205` (`e935a793f`, skeptic B).
-- **A defect without its home:** 636, walk's half of the vector pairs, row 804 (`820d7c893`, skeptic X); 637, walk's load of `Index` beside a pair, row 806 (`e935a793f`, skeptic B); 638, row 808's shift faces (`3063446e1`, skeptic N).
+- **A defect without its home:** 636, walk's half of the vector pairs, R-804 (`820d7c893`, skeptic X); 637, walk's load of `Index` beside a pair, R-806 (`e935a793f`, skeptic B); 638, R-808's shift faces (`3063446e1`, skeptic N).
 - **Text claiming more than the code or the evidence:**
   - 639, S's report: fork 5's rule without walk's cache condition, and a citation one line off (`510f94d0b`);
   - 640, X's test citations naming a chapter as a section (`c360464e8`);
   - 641, X's report: the first build's time (`4aa105c03`);
-  - 642, B's Appendix I Effect without row 806 or the reserved name, and its report's `FTypeTuple.java` lines (`08de58899`);
+  - 642, B's Appendix I Effect without R-806 or the reserved name, and its report's `FTypeTuple.java` lines (`08de58899`);
   - 643, N's test citations naming no section (`944901606`);
   - 644, F-276 citing S's tree, and F-258's line (the review, `bdf83c1d1`);
   - 645, `RECORD.md`'s "X's Scala lines stand" for `TypeAnalyzer.scala` (the review, `bdf83c1d1`).
-- **Sentences made false and not listed:** 646, rows 726 and 316 (skeptic S); 647, F-258 and `PLAN.md:419` (skeptic X); 648, F-81 and F-259 (the gather); 649, Appendix I's Change and Original text for the gather's own corrections (the review's blocking finding, `6e8d7deab`).
+- **Sentences made false and not listed:** 646, R-726 and R-316 (skeptic S); 647, F-258 and `PLAN.md:419` (skeptic X); 648, F-81 and F-259 (the gather); 649, Appendix I's Change and Original text for the gather's own corrections (the review's blocking finding, `6e8d7deab`).
 - **The record's premises:**
   - 650, "X shares no file", and the order S, B, X, N (the gather, gather.1);
-  - 651, A1's scope as X's reach, which missed row 713's pin (worker X);
+  - 651, A1's scope as X's reach, which missed R-713's pin (worker X);
   - 652, fork 7's "as walk's half already has it" (worker B);
   - 653, N's cost, 0.2M (this review).
-- **The team's code, found by the rungs:** 654, rows 805 (worker B), 807 and 808 (worker N), each on the base too; row 803 is the team's solver, met by the probe.
+- **The team's code, found by the rungs:** 654, R-805 (worker B), 807 and 808 (worker N), each on the base too; R-803 is the team's solver, met by the probe.
 - **Process:**
   - 655, four report writes refused (by design);
   - 656, three `sleep` calls blocked, two `Edit` calls refused, one removal stopped;
@@ -450,24 +450,24 @@ Found inside the batch:
 
 Found by this review: 661 to 673, findings 1 to 13 above.
 
-**Against the earlier notes.** 28 found inside the batch (633 to 660), 7 a rung, against batch 20's 32. One was a fault of the code (633), caught by its skeptic; the rest are text claims, homes and premises that the skeptics, the gather and the review caught. Landed with no known wrong value. The known costs are the review's ruling (0.39M, 18 minutes), the six new rows, row 713's open question, and microGPT's 9 s.
+**Against the earlier notes.** 28 found inside the batch (633 to 660), 7 a rung, against batch 20's 32. One was a fault of the code (633), caught by its skeptic; the rest are text claims, homes and premises that the skeptics, the gather and the review caught. Landed with no known wrong value. The known costs are the review's ruling (0.39M, 18 minutes), the six new rows, R-713's open question, and microGPT's 9 s.
 
 ## Part 3. Skill sentences the batch made false
 
 For the skill writer. Lines are of `.claude/skills/` at `66ed71f52`. The gather's record lists the revival changes of the four rungs and two sentences made false (`RECORD.md`, "Revival changes, for the skill writer").
 
 **Made false by batch 21:**
-- **`fortress-repo/references/compiler.md:77`** (the gather names it), "the checker reads no bounds of static parameters when it reads exclusion over the whole tuple of parameter types. So it refuses `tint[\T extends Red\](x: Box[\T\])` beside `tint[\T extends Blue\](x: Box[\T\])` ...": the exclusion test now reads each static parameter at the top of the meet as its bounds (`TypeSchemaAnalyzer.scala:448-543`). It still refuses `tint`, because `Box[\Bottom\]` is an instance of both domains (row 786; `XXXExclusionExcludingBoundsBox`). The sentence's mechanism is false, its example true for another reason.
-- **`fortress-repo/references/revival-changes.md:40`** (the gather names it), "In `T`'s bodies, `self` has the intersection type of `T[\X\]` and `X`; signatures keep `T[\X\]`.": true of every rule but one. The overloading check's exclusion test reads `self` in a signature as `T[\X\] & X` (P-146, P-157; `OverloadingChecker.scala:552-573`, `:614`), and with its bounds reading accepts pairs that walk refuses (rows 713 and 804).
+- **`fortress-repo/references/compiler.md:77`** (the gather names it), "the checker reads no bounds of static parameters when it reads exclusion over the whole tuple of parameter types. So it refuses `tint[\T extends Red\](x: Box[\T\])` beside `tint[\T extends Blue\](x: Box[\T\])` ...": the exclusion test now reads each static parameter at the top of the meet as its bounds (`TypeSchemaAnalyzer.scala:448-543`). It still refuses `tint`, because `Box[\Bottom\]` is an instance of both domains (R-786; `XXXExclusionExcludingBoundsBox`). The sentence's mechanism is false, its example true for another reason.
+- **`fortress-repo/references/revival-changes.md:40`** (the gather names it), "In `T`'s bodies, `self` has the intersection type of `T[\X\]` and `X`; signatures keep `T[\X\]`.": true of every rule but one. The overloading check's exclusion test reads `self` in a signature as `T[\X\] & X` (P-146, P-157; `OverloadingChecker.scala:552-573`, `:614`), and with its bounds reading accepts pairs that walk refuses (R-713 and R-804).
 - **`fortress-repo/references/interpreter.md:44-50`**, "Walk departs from the rules in these cases:", a list that `revival-changes.md:17` sends a worker to before changing code to pass walk's check. Three cases are now missing:
-  - walk refuses a program's generic operators between an array of a number type and a number beside a self-typed additive group's own operator, which the checker accepts (row 804);
-  - it loads a function over `Index` beside one over a tuple type whose element types neither lie below nor exclude `Index`, which the Meet Rule refuses (row 806);
-  - it refuses row 713's pair, which the checker now accepts (`CONTESTED`).
+  - walk refuses a program's generic operators between an array of a number type and a number beside a self-typed additive group's own operator, which the checker accepts (R-804);
+  - it loads a function over `Index` beside one over a tuple type whose element types neither lie below nor exclude `Index`, which the Meet Rule refuses (R-806);
+  - it refuses R-713's pair, which the checker now accepts (`CONTESTED`).
 
 **Not false, but incomplete or stale, each met by this batch:**
 - **The skill has no sentence on `Index`.** Missing: the tuple rule, `Index` outside `Object`, a type extending only `Index` an `Object`, walk's refusal of a program's own type named `Index`, and the bound a program's generic over an indexed type now needs on the checker. The revival-change material carries them (`RECORD.md`, rung B).
-- **`fortress-repo/references/interpreter.md:62-67`**, "So a library edit can stop every program at load, if it does one of these: adds an overload ...": true. But rung S's top-level families met it in a form no part names: walk's load check runs only where it analyses afresh (row 342), so the same program is refused on a fresh cache and runs on a filled one (`rung-symbolic-library/SKEPTIC.md`, section 3). A clause there would let a worker read a refusal that comes and goes.
-- **`fortress-repo/references/records.md:105`**, "A row at its 1,200-character limit takes no note.": `ledger.py` also refuses a row whose notes pass 700 characters, which the gather met six times and which kept rows 342's and 442's notes out. Batch 20's review asked the same (`PLAN.md:195`); still not written.
+- **`fortress-repo/references/interpreter.md:62-67`**, "So a library edit can stop every program at load, if it does one of these: adds an overload ...": true. But rung S's top-level families met it in a form no part names: walk's load check runs only where it analyses afresh (R-342), so the same program is refused on a fresh cache and runs on a filled one (`rung-symbolic-library/SKEPTIC.md`, section 3). A clause there would let a worker read a refusal that comes and goes.
+- **`fortress-repo/references/records.md:105`**, "A row at its 1,200-character limit takes no note.": `ledger.py` also refuses a row whose notes pass 700 characters, which the gather met six times and which kept R-342's and 442's notes out. Batch 20's review asked the same (`PLAN.md:195`); still not written.
 - **`fortress-repo/references/tests-running.md:14`**, "`ant testFast` runs about 1,800 tests ... in about 9 to 11 minutes": 2,081 tests in 6 min 18 s at this gate. **`:23`**, `testSpecData` "in under a minute": 1 min 7 s at this gate, 59 s at batch 20's, under load. Approximate, stale.
 - **`fortress-repo/references/compiler.md:137`**, the count stage "about a minute": about 78 s at this gate and 79 s to 108 s on the rungs, all under load; 82 s to 84 s in the skeptics' pairs. Approximate.
 
@@ -482,14 +482,14 @@ Checked against main at `66ed71f52`: the gather's PLAN entries (`64fa505c4`, `15
 ### The items of `forCurator` and the gather's
 
 - **B.worker.3, B.skeptic.3** (microGPT's helpers need `I extends Index`): item 61, `PLAN.md:163`, default after his word of 18:07 UTC: the first batch in which the checker reads microGPT. Sound, but it stands under "Before the switch-over" while its default is after it: its home is "Before microGPT compiles".
-- **X.worker.1 and 2, X.skeptic.1 and 2** (row 713): `PLAN.md:423`, two questions, defaults stated. Sound.
-- **X.skeptic.3** (row 804): `PLAN.md:543`, default as filed. Sound.
-- **X.worker.3, X.skeptic.4** (row 584's room): `:544`, told. Sound.
-- **B.worker.1, B.skeptic.1** (row 805): `:545`, "No default on record beyond the row". **Missing: a default** (proposed in "For the curator").
+- **X.worker.1 and 2, X.skeptic.1 and 2** (R-713): `PLAN.md:423`, two questions, defaults stated. Sound.
+- **X.skeptic.3** (R-804): `PLAN.md:543`, default as filed. Sound.
+- **X.worker.3, X.skeptic.4** (R-584's room): `:544`, told. Sound.
+- **B.worker.1, B.skeptic.1** (R-805): `:545`, "No default on record beyond the row". **Missing: a default** (proposed in "For the curator").
 - **B.worker.2, B.skeptic.2** (`Index`-only types are `Object`s): `:546`, as built. Sound.
 - **B.worker.4, B.skeptic.4** (walk's dual): `:547`, as built. Sound.
-- **N.worker.1, N.skeptic.1** (row 808's repair): `:548`, "No default on record". **Missing: a default, and the question is the coordinator's**, which batch fixes a one-line defect, so its home is a candidate line, as batch 20's finding 1 found for rows 793 and 794.
-- **N.worker.2, N.skeptic.2** (row 807's repair): `:549`, "No default on record". **Missing: a default.**
+- **N.worker.1, N.skeptic.1** (R-808's repair): `:548`, "No default on record". **Missing: a default, and the question is the coordinator's**, which batch fixes a one-line defect, so its home is a candidate line, as batch 20's finding 1 found for R-793 and R-794.
+- **N.worker.2, N.skeptic.2** (R-807's repair): `:549`, "No default on record". **Missing: a default.**
 - **gather.1, gather.3:** `:550`, `:552`, told. **gather.2:** `:551`, as landed. **review.1:** `:553`, left for the ledger's full pass. Sound.
 
 ### New rows
@@ -499,7 +499,7 @@ Checked against main at `66ed71f52`: the gather's PLAN entries (`64fa505c4`, `15
 - **806** (walk loads `Index` beside a pair): **no PLAN line.** Its family is the walk rung on the load check's refusals and loads (review-queue item 260; phase 3's item 19, P-45's rows). Home: one line there.
 - **808** (a shifted `Array2`): **no candidate line** (above).
 - **The closed rows** 585, 784, 783, 793, 794: settled by F-276, F-278 and F-279. 585, 784 and 783 are held by no gated stage until rung C (finding 4).
-- **Notes not written:** rows 342 and 442, at their limits; their instances live in `rung-symbolic-library/SKEPTIC.md`, section 3, and `REPORT.md`, section 9. **No PLAN home.** Home: the refused-notes line (batch 15's gather.1 entry, `PLAN.md:431`; the boot note's "the 40 refused notes first").
+- **Notes not written:** R-342 and R-442, at their limits; their instances live in `rung-symbolic-library/SKEPTIC.md`, section 3, and `REPORT.md`, section 9. **No PLAN home.** Home: the refused-notes line (batch 15's gather.1 entry, `PLAN.md:431`; the boot note's "the 40 refused notes first").
 
 ### What the record listed for him, and PLAN lacks
 
@@ -508,14 +508,14 @@ Checked against main at `66ed71f52`: the gather's PLAN entries (`64fa505c4`, `15
 - **The record's "After the landing" for run 1** (`CLIMB-BATCH-21.md:781`):
   - the routing of questions 1's and 2's answers and P-157's rewrite: items 38 and 59 are answered and still in "Pavol's answers" (`PLAN.md:151-152`). Item 59's text still says "the arrays' scalar `+` and `-` by A2, `Vector` and `Matrix` no longer additive groups (P-157)", which P-157's rewrite reversed;
   - P-155's, P-156's and P-157's "Still to build": none holds one (`RECORD.md`, "FACTS and POSITIONS left for the coordinator"); nothing to narrow;
-  - row 774's wait written into P-154: not yet. P-154 still reads "Row 774: walk's half, since walk still gives every list an order." (`POSITIONS.md:65`), without the wait for P-12 or row 364;
+  - R-774's wait written into P-154: not yet. P-154 still reads "R-774: walk's half, since walk still gives every list an order." (`POSITIONS.md:65`), without the wait for P-12 or R-364;
   - FACTS consolidated (F-245 by S, B and X; F-225 by X): owed (finding 9);
   - the skill writer's task and the post-batch review: running.
 
 ### Answered, stale or overlong in the record
 
 - **PLAN's "Where we stand" and "Next"** describe batch 20 as the last landing and batch 21 as waiting on probes (`PLAN.md:9-13`); **phase 3's item 19** reads "Batch 21, not drafted" (`:59`); the microGPT line ends at batch 20 (`:9`).
-- **Review queue:** "The next batch: none until climb batch 21's record is drafted" (`review-queue.md:8`, `:15`); items 11 and 191 (the symbolic-operator probe, now built for run 1 and run 2's C to come) and items 76, 153, 224 and 246 (row 774's walk rung, which waits for P-12 or row 364).
+- **Review queue:** "The next batch: none until climb batch 21's record is drafted" (`review-queue.md:8`, `:15`); items 11 and 191 (the symbolic-operator probe, now built for run 1 and run 2's C to come) and items 76, 153, 224 and 246 (R-774's walk rung, which waits for P-12 or R-364).
 - **F-240** (finding 9).
 
 ### Between the runs: the steps for run 2 that are now due
@@ -535,7 +535,7 @@ The record's own list (`CLIMB-BATCH-21.md:563`, `:737`), against main at `66ed71
    - a base build at run 2's base, `/home/user/fortress-base21b`;
    - the skill writer's commits and their cold read before the launch (the manual's routing, step 5);
    - and, by finding 1, the microGPT timed pair before `/home/user/fortress-base21` is removed.
-6. **Review-queue item 247** (does P-79's "running" mean walk only, or the checker too) is needed by rung D (`review-queue.md:486`). Its default on record is "every listed failure is owed, on walk and on the compiled checker". Rung D's section follows it except row 731's demo half, which it leaves for a probe of the checker over the demos (`CLIMB-BATCH-21.md:49`). So D can launch on the default.
+6. **Review-queue item 247** (does P-79's "running" mean walk only, or the checker too) is needed by rung D (`review-queue.md:486`). Its default on record is "every listed failure is owed, on walk and on the compiled checker". Rung D's section follows it except R-731's demo half, which it leaves for a probe of the checker over the demos (`CLIMB-BATCH-21.md:49`). So D can launch on the default.
 
 ## What I did not do
 
@@ -549,14 +549,14 @@ The record's own list (`CLIMB-BATCH-21.md:563`, `:737`), against main at `66ed71
 In order of consequence, each with its default, and when it is needed:
 
 1. **microGPT's quick walk check took 56 s and 47 s, 4 s under your minute, against 47 s and 41 s at batch 20, with nothing else running; the index bound's new test in walk is on both programs' path.** Default (mine): one timed pair against the old build before run 2, about 4 minutes, and a speed fix in walk if the bound explains it. **Before run 2**, while the old build exists (the coordinator's step; told to you because the minute is yours).
-2. **Row 713: the checker now accepts a pair of overloads it refused before, `f[\T extends { K, R[\T\] }\](x: T)` beside `f(x: Z)`, since it reads the type parameter's bounds when it asks whether two declarations exclude; walk still refuses it.** Default: as landed, walk's refusal recorded as an open question. Not needed before run 2; needed before walk runs the checker (P-12).
+2. **R-713: the checker now accepts a pair of overloads it refused before, `f[\T extends { K, R[\T\] }\](x: T)` beside `f(x: Z)`, since it reads the type parameter's bounds when it asks whether two declarations exclude; walk still refuses it.** Default: as landed, walk's refusal recorded as an open question. Not needed before run 2; needed before walk runs the checker (P-12).
 3. **P-156's reason says the tuple rule is "the team's own fix"; the specification's appendix, by the batch's brief, calls it the revival's departure from the team's text on tuple types.** Default: P-156's reason reworded to the appendix's reading. Not blocking.
 4. **The run-1 choices the record made at its defaults (33 forks, of which run 1 used 18), its six defaults on your review list, and the team lines it changed** (`String`'s concatenation operators made top-level operators, `Float`'s `|self|` answering `RR64`, six vector and matrix operators out of the api, the index parameters bounded, `BoundedRange`'s `atMost` under a condition, three array lines, `List`'s header). Default: as landed. Not blocking.
-5. **Walk refuses a program's own generic operators between an array and a number beside a vector's own `+`, which the checker now accepts (row 804).** Default: recorded as a walk gap that should follow the checker. Not blocking.
+5. **Walk refuses a program's own generic operators between an array and a number beside a vector's own `+`, which the checker now accepts (R-804).** Default: recorded as a walk gap that should follow the checker. Not blocking.
 6. **A type that extends only `Index` is made an `Object`.** Default: as built. Not blocking.
 7. **Walk's rule for when a tuple excludes `Index` was built as the checker's: only where one of its elements does.** Default: as built. Not blocking.
-8. **The checker refuses a tuple of indices passed to a function whose parameter's type is `Index` (row 805).** Default (mine): recorded, not repaired, until a library or model line makes such a call. Not blocking.
-9. **The library's `=/=` and `assert` compare by identity a user's value that defines its own `=` without the library's `Equality` (row 807).** Default (mine): recorded; the way chosen when walk gets static types after the switch-over. Not blocking.
+8. **The checker refuses a tuple of indices passed to a function whose parameter's type is `Index` (R-805).** Default (mine): recorded, not repaired, until a library or model line makes such a call. Not blocking.
+9. **The library's `=/=` and `assert` compare by identity a user's value that defines its own `=` without the library's `Equality` (R-807).** Default (mine): recorded; the way chosen when walk gets static types after the switch-over. Not blocking.
 10. **The export probe's two questions: the return types of `RR64`'s rounding operators, and which of `Condition` and `Maybe` extends `ZeroIndexed`.** No default on record; run 2's rung E leaves them in the export error. **Before the switch-over**, since the export error cannot reach zero without them.
 11. **Item 247: does P-79's "running" mean under walk only, or accepted by the checker too?** Default on record: both; rung D builds that, but for one repair that needs a probe first. **Before run 2's rung D**, or the default stands.
 12. **The gather's corrections of the specification's main text under your decisions, its order of the rungs, its own work tree, and the review's note on the ledger's moved line citations.** Default: as landed. Not blocking.
@@ -565,4 +565,4 @@ Information:
 - The count stays 3 and the distance 5. With every symbolic operator checked, the library's 191 errors fall to 5 on the merged tree, each of the 186 tied to a rung: 54, 124 and 8.
 - Run 1 wrote 4.75M over 14 agents in 4 h 26 min, against about 4.5M and 4 hours; the one extra was the review's ruling and repair on a sentence of the specification, 0.39M.
 - Every worker wrote its test first; the skeptics found one fault of the code, `()` taken as an index type under walk, and fixed it test first.
-- The rows of a slice of a shifted `Array2` (row 808) and of the library's `=/=` (row 807) are new; the first has a known one-line fix, which goes to a later batch's candidates.
+- The rows of a slice of a shifted `Array2` (R-808) and of the library's `=/=` (R-807) are new; the first has a known one-line fix, which goes to a later batch's candidates.

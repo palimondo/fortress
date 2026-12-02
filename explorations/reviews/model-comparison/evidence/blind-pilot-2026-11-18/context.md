@@ -68,7 +68,7 @@ So `acc := acc + x` inside a parallel `for`, with no `atomic`, is a race. The su
 
 Inside an `atomic` block, the compiled code tracks each mutable variable that the block reads or writes, an object's `var` field among them. From the switch-over, it also tracks each array element that the block reads or writes (`references/compiler.md`).
 
-An `exit` out of an `atomic` block loses the block's writes, on both paths (ledger row 1039). Set a flag in the block, and exit after the block.
+An `exit` out of an `atomic` block loses the block's writes, on both paths (ledger R-1039). Set a flag in the block, and exit after the block.
 
 ## Fortress as a language
 
@@ -115,9 +115,9 @@ A test program has this form:
 
 - `(*)` starts a comment to the end of the line. It cannot hold `*)`: the parser ends the comment there and refuses the program. `(* ... *)` comments nest.
 - A compiled test with a `run` key ends `run()` with `println("PASS")`, unless a `run_out` key checks its output (below).
-- Under walk, `assert(x, y, msg)` checks that `x` equals `y`. It and `=/=` call a type's own `=` only if the type extends a `FortressLibrary` trait that declares `=`, such as `Equality` (ledger row 807). Otherwise they compare by `SEQV` (`revival-changes.md`, "Traits and objects"). If a type `P` has its own `=`, make `P` extend `Equality[\P\]`, or write `assert(x = y, msg)`. The compiler's library declares the two-value `assert` only for `ZZ32`, `String` and `Character`; its `assert(flag, msg)` takes any `Boolean`.
+- Under walk, `assert(x, y, msg)` checks that `x` equals `y`. It and `=/=` call a type's own `=` only if the type extends a `FortressLibrary` trait that declares `=`, such as `Equality` (ledger R-807). Otherwise they compare by `SEQV` (`revival-changes.md`, "Traits and objects"). If a type `P` has its own `=`, make `P` extend `Equality[\P\]`, or write `assert(x = y, msg)`. The compiler's library declares the two-value `assert` only for `ZZ32`, `String` and `Character`; its `assert(flag, msg)` takes any `Boolean`.
 - Do not name a variable or a parameter after a functional method of the library, such as `big`, `even`, `numerator` or `shift`. The disambiguator, the phase that binds names, refuses it: "Variable even is already declared."
-- A superscript is `^` and what follows it, as the exponent in `x^2` or the transpose `^T`. It can follow a dotted access: `p.wq^T` is `(p.wq)^T`. After a call or a subscript, parenthesise first, as `(f(x))^T` and `(x[5])^2`: `f(x)^T` is a static error, and `x[5]^2` compiles, but under walk fails or gives the wrong element (ledger row 1).
+- A superscript is `^` and what follows it, as the exponent in `x^2` or the transpose `^T`. It can follow a dotted access: `p.wq^T` is `(p.wq)^T`. After a call or a subscript, parenthesise first, as `(f(x))^T` and `(x[5])^2`: `f(x)^T` is a static error, and `x[5]^2` compiles, but under walk fails or gives the wrong element (ledger R-1).
 - A test of run-time arithmetic or concatenation needs a variable operand, not a literal, because an expression of literals alone folds before the run (`revival-changes.md`, "Numbers").
 
 ## Where a test goes, and how it passes
@@ -135,7 +135,7 @@ Compiled: write `Name.fss` and `Name.test` in the compiled test folder that hold
 - `library_tests/`: the compiler's library. A test of the interpreter's library is an interpreter test (above).
 - `parser_tests/`: the parser.
 - `compiler_tests/`: the rest, beside the team's numbered `CompiledN` tests.
-- `one_library_tests/`: a test whose program compiles against the one library, for a defect that only that library shows. Its tests compile with `FORTRESS_LIBRARY=one`, and `ant testOneLibrary` and `testFast` run them. Give a plain test there a `compile` command only: a program compiled so does not run yet (ledger row 1062).
+- `one_library_tests/`: a test whose program compiles against the one library, for a defect that only that library shows. Its tests compile with `FORTRESS_LIBRARY=one`, and `ant testOneLibrary` and `testFast` run them. Give a plain test there a `compile` command only: a program compiled so does not run yet (ledger R-1062).
 - `other_compiler_tests/`: the team's compiled tests that do not fit the `CompiledN` series. Put no new test there.
 
 The `.test` files are the whole list of tests: a `.fss` that no `.test` file names never runs. A `.test` file is a Java property file. It names the commands to run and the checks on their output, as lit's RUN and CHECK lines do:

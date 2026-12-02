@@ -5,7 +5,7 @@ Companion to the ledger's own closing section ("The probe merge (2026-09-16)"), 
 
 ## What was entered
 
-23 rows, **288-310**, continuing from row 287.
+23 rows, **288-310**, continuing from R-287.
 Two claims folded into rows this merge itself entered.
 No new section: the rows went into the sections their subject belongs to, which is how every merge before this one placed them.
 
@@ -19,11 +19,11 @@ The five sources, in the order the numbering rule names them:
 | `perf-probes/kernels/REPORT.md` §5 | 289, 290, 291, 292 | **303, 304, 305, 306** |
 | `perf-probes/prelude/REPORT.md` | none — the report has no candidate table | **307, 308, 309, 310**, written here from its findings |
 
-**Why grammar-compile keeps its numbers.** Its four candidates were drafted as 288-291 and two documents written the next day already cite them: `reviews/template-checking-plan.md:146-147, 154, 174` cites rows 288, 290 and 291, and `explorations/coordinator/FACTS.md:37` cites "Candidate rows 288-291 in the report".
+**Why grammar-compile keeps its numbers.** Its four candidates were drafted as 288-291 and two documents written the next day already cite them: `reviews/template-checking-plan.md:146-147, 154, 174` cites R-288, R-290 and R-291, and `explorations/coordinator/FACTS.md:37` cites "Candidate R-288, R-289, R-290, R-291 in the report".
 (`reviews/nat-checking-plan.md` cites no ledger row by number; the brief expected it to cite these, and it does not.)
 Every other report's candidates were therefore numbered from 292 upward in the order vocabulary, boxing, kernels, prelude, and each report now carries a line at the top of its candidate section giving the ledger's final numbers.
 
-**The vocabulary report's collision.** Its candidates were drafted as 284-293, and 284-287 were taken by the APL rung 4b before it was written; `reviews/fortress-characterized.md:240-259` already warns of exactly this ("candidate rows 284, 287 of `vocabulary/REPORT.md:74-89`" — "ledger rows 284 and 287 are rung 4b's"). Those two candidates are now rows **292** and **295**, and the ledger's own note under "What the recount changed" says so.
+**The vocabulary report's collision.** Its candidates were drafted as 284-293, and 284-287 were taken by the APL rung 4b before it was written; `reviews/fortress-characterized.md:240-259` already warns of exactly this ("candidate R-284, R-287 of `vocabulary/REPORT.md:74-89`" — "ledger R-284 and R-287 are rung 4b's"). Those two candidates are now rows **292** and **295**, and the ledger's own note under "What the recount changed" says so.
 
 Where the 23 rows went, by section:
 
@@ -44,7 +44,7 @@ Both folds are findings of `perf-probes/prelude/REPORT.md`, the one report with 
 | folded | into row | why |
 |---|---|---|
 | prelude §1: `fortress compile Library/FortressLibrary.fss` as an ordinary component gives **1417** disambiguation errors, 78 % of them `FortressLibrary` against `CompilerBuiltin`/`CompilerLibrary`, byte-identical under `fortress disambiguate` | 288 | the same two-prelude collision the grammar-compile probe met from the other direction, and the prelude report itself calls its count "an artifact, not a finding" |
-| prelude §4 first half: `fortress compile explorations/run-c4/src/FlatArrays.fss` in the compiler's world gives the same **77** errors, `Array is undefined.` 60, `Array3` 11, `Vector` 6, all in DISAMBIGUATE | 305 | the kernels probe's row is the same fact; the prelude probe adds the message census and the finding that a minimal `Array`/`Vector` shim is not possible, both now in row 305's notes |
+| prelude §4 first half: `fortress compile explorations/run-c4/src/FlatArrays.fss` in the compiler's world gives the same **77** errors, `Array is undefined.` 60, `Array3` 11, `Vector` 6, all in DISAMBIGUATE | 305 | the kernels probe's row is the same fact; the prelude probe adds the message census and the finding that a minimal `Array`/`Vector` shim is not possible, both now in R-305's notes |
 
 Nothing else folded.
 Every other candidate was checked against the ledger by its key identifiers before it was entered, and the near misses are recorded as cross-references in the new rows rather than as folds:
@@ -59,7 +59,7 @@ Every other candidate was checked against the ledger by its key identifiers befo
 - 301 against 144 and 158 — it is the workaround those two rows lacked.
 - 303 against 302 — the kernels probe corrects the boxing probe rather than repeating it, and both rows say so in each other's notes.
 - 304 against 81 (`Can't compile Label`) — the same `sayWhat`, a different construct.
-- 305 against 72 (G2, no generic `array[\T\]`) — **row 72 was sharpened in place**: its own entry is untouched, but worklist item 2 now says that what is missing is the array *types*, not only the constructor, and cites row 305.
+- 305 against 72 (G2, no generic `array[\T\]`) — **R-72 was sharpened in place**: its own entry is untouched, but worklist item 2 now says that what is missing is the array *types*, not only the constructor, and cites R-305.
 
 ## Kind assignments, and the ones that are arguable
 
@@ -67,16 +67,16 @@ The ledger's kind is derived from the **first-named class** in the class cell: `
 The 23 rows are 9 A, 6 B, 2 C, 6 D.
 Four assignments are arguable and are flagged rather than decided:
 
-1. **Row 288's class order was changed.** The report wrote "design limit (the two worlds …) + implementation gap (no compiler-world `FortressAst`/`FortressSyntax`)"; the row names the implementation gap first, so that it buckets as a defect the revival could fix, which is what the report's own "what it would take" paragraph describes. The row still names both.
-2. **Row 293 is entered as a design limit with an implementation gap beside it**, as the report wrote it. Its fixable half — the exclusion that is not checked at declaration, and the `** bug!` dead `+` — is added to the ledger's "Rows no item closes, deliberately" paragraph beside rows 8, 30, 91 and 165, on the same reasoning: fixing the diagnostic moves a symptom, not the limit.
-3. **Row 308 is entered as a `library bug`.** The evidence is that the library's comparison and numeric tower violates the `comprises`/exclusion rules the spec states and the checker enforces, and that it was never checked because `walk` leaves the checker off. It could instead be read as the checker being stricter than the language means to be — the report itself calls it "a language-design conversation about `comprises` and exclusion, not a typo hunt" — in which case the class is `design limit` or `spec divergence` and the row moves from kind A to kind B. The row's notes carry that sentence so the reading is not lost.
-4. **Row 309 is entered as a `design limit`** (the two worlds' two native conventions), not as an implementation gap: nothing is broken, the compiled path simply has another convention and `builtinPrimitive` is inert data in it. Its positive half — 4.7 % of the file, and about 79 of the 108 bindings already answered by a `nativeHelpers/` method — is what makes the row worth having.
+1. **R-288's class order was changed.** The report wrote "design limit (the two worlds …) + implementation gap (no compiler-world `FortressAst`/`FortressSyntax`)"; the row names the implementation gap first, so that it buckets as a defect the revival could fix, which is what the report's own "what it would take" paragraph describes. The row still names both.
+2. **R-293 is entered as a design limit with an implementation gap beside it**, as the report wrote it. Its fixable half — the exclusion that is not checked at declaration, and the `** bug!` dead `+` — is added to the ledger's "Rows no item closes, deliberately" paragraph beside R-8, R-30, R-91 and R-165, on the same reasoning: fixing the diagnostic moves a symptom, not the limit.
+3. **R-308 is entered as a `library bug`.** The evidence is that the library's comparison and numeric tower violates the `comprises`/exclusion rules the spec states and the checker enforces, and that it was never checked because `walk` leaves the checker off. It could instead be read as the checker being stricter than the language means to be — the report itself calls it "a language-design conversation about `comprises` and exclusion, not a typo hunt" — in which case the class is `design limit` or `spec divergence` and the row moves from kind A to kind B. The row's notes carry that sentence so the reading is not lost.
+4. **R-309 is entered as a `design limit`** (the two worlds' two native conventions), not as an implementation gap: nothing is broken, the compiled path simply has another convention and `builtinPrimitive` is inert data in it. Its positive half — 4.7 % of the file, and about 79 of the 108 bindings already answered by a `nativeHelpers/` method — is what makes the row worth having.
 
 **A performance section was not created, and that is flagged.**
 The brief allowed one; the conservative reading is that section 15, "Program shape and cost", already holds every cost measurement in the ledger (139, 154, 163, 245, 256), so the five new ones went there and the section now holds ten rows.
 Splitting them out is a change to the ledger's shape, which is not this merge's to make; the ledger's closing section says so in place.
 
-One further placement is a judgment call rather than a kind: **rows 290 and 291 went into section 16 (the mechanism) and 288 and 289 into section 10 (the compile path)**, though all four come from one probe and cite each other. The ledger places rows by subject, so the two template-checking rows sit with the other template rows.
+One further placement is a judgment call rather than a kind: **R-290 and R-291 went into section 16 (the mechanism) and 288 and 289 into section 10 (the compile path)**, though all four come from one probe and cite each other. The ledger places rows by subject, so the two template-checking rows sit with the other template rows.
 
 ## Counts
 
@@ -97,7 +97,7 @@ After: **309 rows, numbering 1-310 with 148 vacant.**
 
 The kind table reproduces exactly under a script over the table's class cells, before and after.
 The status table does not: derived over the 286 rows as they stood, the split is 101 / 146, not the 102 / 145 the previous merge left.
-The cause is rows 284 and 286, entered after that count was written: both are negative, and only the totals were carried forward.
+The cause is R-284 and R-286, entered after that count was written: both are negative, and only the totals were carried forward.
 This merge writes the derived figures (110 / 155) and the ledger says so in place, rather than carrying the discrepancy forward.
 
 The by-class paragraph was re-derived too, counting **every** class a row names rather than mixing the two methods: implementation gap 92, design limit 75, library gap vs spec 21, library bug 10, deliberate 5, typesetter 3, packaging 5, spec divergence 1, no class 108.
@@ -115,9 +115,9 @@ The list is ordered by rows closed, and re-sorting it would renumber items that 
 | 45 | the compile path's type checker: `nat`/`int`/`bool` static parameters (`reviews/nat-checking-plan.md`), then the 92 tower errors | 307, 308 |
 | 46 | give rank 3 the algebra rank 1 and 2 have | 292 |
 
-Item **2** (compiler-path library parity) gained rows **304** and **305**, and now says that what is missing is the array *types*, not only row 72's constructor, and that `LetFn` joins `Label` in codegen.
+Item **2** (compiler-path library parity) gained rows **304** and **305**, and now says that what is missing is the array *types*, not only R-72's constructor, and that `LetFn` joins `Label` in codegen.
 No item lost a row and no item was renumbered.
-Rows 289, 294, 295, 296, 297, 298, 299, 300, 301, 309 and 310 close no item, by the ledger's own rule: capabilities and design limits are not worklist material.
+R-289, R-294, R-295, R-296, R-297, R-298, R-299, R-300, R-301, R-309 and R-310 close no item, by the ledger's own rule: capabilities and design limits are not worklist material.
 
 ## What was re-run, and what was not
 
@@ -129,12 +129,12 @@ Re-run here, all cheap, all from the repository root with `source experiment/env
 ```bash
 cd $FORTRESS_HOME/explorations/run-c4/probes/vocabulary
 export FORTRESS_SOURCE_PATH=".:$FORTRESS_HOME/explorations/run-c4/src:$FORTRESS_HOME/ProjectFortress/LibraryBuiltin:$FORTRESS_HOME/Library:$FORTRESS_HOME/ProjectFortress/test_library"
-$FORTRESS_HOME/bin/fortress v17_calldot.fss        # row 301
-$FORTRESS_HOME/bin/fortress v04b_groupbound.fss    # row 295, the negative half
-$FORTRESS_HOME/bin/fortress v09_mapfn.fss          # row 300
+$FORTRESS_HOME/bin/fortress v17_calldot.fss        # R-301
+$FORTRESS_HOME/bin/fortress v04b_groupbound.fss    # R-295, the negative half
+$FORTRESS_HOME/bin/fortress v09_mapfn.fss          # R-300
 
 cd $FORTRESS_HOME/explorations/perf-probes/prelude  # default source path
-$FORTRESS_HOME/bin/fortress pNat1.fss ; $FORTRESS_HOME/bin/fortress pNat2.fss ; $FORTRESS_HOME/bin/fortress pNat3.fss   # row 307, the interpreter half
+$FORTRESS_HOME/bin/fortress pNat1.fss ; $FORTRESS_HOME/bin/fortress pNat2.fss ; $FORTRESS_HOME/bin/fortress pNat3.fss   # R-307, the interpreter half
 ```
 
 Output: `rerun-vocabulary.out` and `rerun-nat-interpreter.out` in this directory.
@@ -147,14 +147,14 @@ Everything else held: `Library/FortressLibrary.fsi:1652-1655` (`Array3`, which a
 
 ## Files this merge changed
 
-- `explorations/fortress-gap-ledger.md` — 23 rows, two folds written into rows 288 and 305, the header comment's sources and its re-run claim, the counts by status, by class and by kind, worklist item 2 and the new items 43-46, the two paragraphs under the worklist, and a new closing section.
+- `explorations/fortress-gap-ledger.md` — 23 rows, two folds written into R-288 and R-305, the header comment's sources and its re-run claim, the counts by status, by class and by kind, worklist item 2 and the new items 43-46, the two paragraphs under the worklist, and a new closing section.
 - `explorations/gap-cross-run.md` — the 23 rows (ten marked `run-c4`, thirteen `ours`), the header's 286 → 309, the source comment, the `run-c4` paragraph, and a closing section for the probe merge.
-- `explorations/run-c4/probes/vocabulary/REPORT.md` — the candidate table renumbered 284-293 → 292-301, one internal cross-reference (its "row 288" is row 296), and a note at the top of §C.
+- `explorations/run-c4/probes/vocabulary/REPORT.md` — the candidate table renumbered 284-293 → 292-301, one internal cross-reference (its "R-288" is R-296), and a note at the top of §C.
 - `explorations/perf-probes/boxing/REPORT.md` — its candidate renumbered 288 → 302, and a note above the table.
-- `explorations/perf-probes/kernels/REPORT.md` — its candidates renumbered 289-292 → 303-306, its "Refines row 288" now row 302, and a note above the table.
+- `explorations/perf-probes/kernels/REPORT.md` — its candidates renumbered 289-292 → 303-306, its "Refines R-288" now R-302, and a note above the table.
 - `explorations/perf-probes/grammar-compile/REPORT.md` — a note above the table saying the numbers are final and why, and where the four rows sit.
-- `explorations/perf-probes/prelude/REPORT.md` — a new short section listing rows 307-310 and the two folds.
-- `explorations/coordinator/FACTS.md` — **numbers only**, where a citation would otherwise point at the wrong row: "candidate row 291" → row 305, "candidate row 290" → row 304, "Candidate ledger row 288 in the report" → row 302, "(rows 284; …)" → row 292, "(rows 64, 109, 285)" → rows 64, 109, 293 (285 is a different, existing ledger row, so this one was a live misdirection), and "(its candidate row, unmerged)" → (row 295). No fact was rewritten.
+- `explorations/perf-probes/prelude/REPORT.md` — a new short section listing R-307, R-308, R-309, R-310 and the two folds.
+- `explorations/coordinator/FACTS.md` — **numbers only**, where a citation would otherwise point at the wrong row: "candidate R-291" → R-305, "candidate R-290" → R-304, "Candidate ledger R-288 in the report" → R-302, "(R-284; …)" → R-292, "(R-64, R-109, R-285)" → R-64, R-109, R-293 (285 is a different, existing ledger row, so this one was a live misdirection), and "(its candidate row, unmerged)" → (R-295). No fact was rewritten.
 - This file, `rerun-vocabulary.out` and `rerun-nat-interpreter.out`.
 
 Nothing outside `explorations/` was modified.

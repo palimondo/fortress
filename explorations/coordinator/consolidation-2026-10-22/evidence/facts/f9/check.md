@@ -2,24 +2,24 @@
 
 # FACTS chunk f9: the check
 
-Read on `main` at `772a5a2af`; the assessment read `4caa90c81`. Sources read: `facts-extract.sh` for each entry and its history; F-29, F-84, F-85, F-146, F-232, F-242; ledger rows 470, 636, 640, 748 to 756, 771, 773 to 778, 781; the reports each entry cites (`rung-library-distribute` sections 1 and 2, `rung-anylist-comprises` "What changed and why", "The checker's count" and "The distance", `rung-checker-four-rows` section 1, `rung-checker-conditional-extension` sections 1, 6 and 10, `rung-checker-where-checks` header, sections 1 and 6 and `SKEPTIC.md` F1 and F5, `build-efficiency.md` section 2, `climb-batch-2/REPAIR-review.md` section 2, `rung-tryatomic` "The measured defect"); and the code: `ApiTypeExtractor.scala`, `TypeAnalyzer.scala:927-951`, `KindEnv.scala:184-196`, `TypeWellFormedChecker.scala:187-278`, `Decls.scala:80-140`, `STypesUtil.scala:178-221`, `Functionals.scala:960-1029`, `FortressExecutable.java:37-45`, `Shell.java:115-122`, `CompilerJUTest.java:28-34`, `build.xml` (root) `:43-47`, `:357-368`, `:545-546`, `:1080-1190`, `:1380-1452`, `env.sh`, `harness-one.sh:1-30`, `FileTests.java:130-140`, `:340-368`, `:776-782`, the four open-type tests and the skill's `tests-writing.md`, `build-and-caches.md`, `gate.md` and `compiler.md`.
+Read on `main` at `772a5a2af`; the assessment read `4caa90c81`. Sources read: `facts-extract.sh` for each entry and its history; F-29, F-84, F-85, F-146, F-232, F-242; ledger R-470, R-636, R-640, R-748, R-749, R-750, R-751, R-752, R-753, R-754, R-755, R-756, R-771, R-773, R-774, R-775, R-776, R-777, R-778, R-781; the reports each entry cites (`rung-library-distribute` sections 1 and 2, `rung-anylist-comprises` "What changed and why", "The checker's count" and "The distance", `rung-checker-four-rows` section 1, `rung-checker-conditional-extension` sections 1, 6 and 10, `rung-checker-where-checks` header, sections 1 and 6 and `SKEPTIC.md` F1 and F5, `build-efficiency.md` section 2, `climb-batch-2/REPAIR-review.md` section 2, `rung-tryatomic` "The measured defect"); and the code: `ApiTypeExtractor.scala`, `TypeAnalyzer.scala:927-951`, `KindEnv.scala:184-196`, `TypeWellFormedChecker.scala:187-278`, `Decls.scala:80-140`, `STypesUtil.scala:178-221`, `Functionals.scala:960-1029`, `FortressExecutable.java:37-45`, `Shell.java:115-122`, `CompilerJUTest.java:28-34`, `build.xml` (root) `:43-47`, `:357-368`, `:545-546`, `:1080-1190`, `:1380-1452`, `env.sh`, `harness-one.sh:1-30`, `FileTests.java:130-140`, `:340-368`, `:776-782`, the four open-type tests and the skill's `tests-writing.md`, `build-and-caches.md`, `gate.md` and `compiler.md`.
 
 Summary: F-101, F-102, F-103 and F-104 pass. F-251, F-255 and F-99 each have one fidelity failure that the rewrite brought in. F-250, F-254, F-256 and F-100 keep their meaning, but the cold reader found readings that the sources rule out.
 
 ## F-250
 
-**Fidelity.** The kept claims match `rung-library-distribute/REPORT.md` section 1 and row 470. The parts that left the entry are listed in the apply file's note. Two sentences are weaker or broader than the source:
+**Fidelity.** The kept claims match `rung-library-distribute/REPORT.md` section 1 and R-470. The parts that left the entry are listed in the apply file's note. Two sentences are weaker or broader than the source:
 - "it folds a constraint on the declaration's own static parameter into its arrow". The source says more: the constraint "is folded into that parameter's bound in the declaration's arrow" (section 1, `STypesUtil.makeArrowFromFunctional`). "Its arrow" can also be read as the parameter's arrow.
-- "One hole remains: a static argument written at a top-level call ...". The old text was "One of its four holes remains", scoped to the rung's four holes (rows 748, 749, 750 and 470; history of 2026-10-17 19:33Z). Without that scope, the sentence reads as if row 470 were the only gap left in the checker's reading of `where` clauses. F-256's "Not read" list holds others. This is not wrong inside F-250's own subject, but it lets a reader conclude more than the evidence shows.
+- "One hole remains: a static argument written at a top-level call ...". The old text was "One of its four holes remains", scoped to the rung's four holes (R-748, R-749, R-750 and R-470; history of 2026-10-17 19:33Z). Without that scope, the sentence reads as if R-470 were the only gap left in the checker's reading of `where` clauses. F-256's "Not read" list holds others. This is not wrong inside F-250's own subject, but it lets a reader conclude more than the evidence shows.
 
-**Comprehension.** The cold reader got the bound, the fold and row 470 right. He could not resolve:
+**Comprehension.** The cold reader got the bound, the fold and R-470 right. He could not resolve:
 - "the method conditions of `SUM`'s fusion pairs" and "the identities' `cast`". These are batch handles. The assessment marked "the identities' cast" as a comprehension failure, and the rewrite keeps it.
 - Which test holds which claim. The old text put each test beside its claim.
 - "fold" (jargon) and "`where` clause" (the concept is missing from the skill).
 
 **Class.**
 - Wording: "and it adds a constraint on the declaration's own static parameter to that parameter's bound in the declaration's arrow (its function type), so a call is checked against it."
-- Wording: "A hole remains: a static argument written at a top-level call is not checked against that bound ... (gap-ledger row 470)." No count.
+- Wording: "A hole remains: a static argument written at a top-level call is not checked against that bound ... (gap-ledger R-470)." No count.
 - Wording, the pointer: "The library edits that landed with this reading are F-242's (the generic `distribute`, and the `where` conditions on `SumReduction`'s `distribute` overloads for `MAX` and `MIN`) and F-85's (`additiveIdentity`'s and `multiplicativeIdentity`'s fallbacks written `cast[\T\](0)` and `cast[\T\](1)`, and `embiggen` typed `BigReduction[\T,T\]`)." Sources: section 1, "The library".
 - Wording, the tests: put them back beside their claims: "(`compiler_tests/WhereBoundMethodChecker`)" after the method condition, and "(`compiler_tests/XXXWhereBoundFunctionCall`, which refuses `g("s")`)" after the refused call.
 - Concept: the `where` clause, the trait constraint and the arrow, as `concepts.md` already proposes (the `fortress-repo` core, and `references/compiler.md` for the arrow).
@@ -27,12 +27,12 @@ Summary: F-101, F-102, F-103 and F-104 pass. F-251, F-255 and F-99 each have one
 ## F-251
 
 **Fidelity.** One sentence claims a stronger cause than the source shows:
-- Rewrite: "On the rung's own tree, `AnyList`'s `addLeft`, `addRight` and the comprehension's unwrap, respelled, took the distance from 49 to 45 (gap-ledger row 636's four sites)". This makes the respelling the cause of all four sites.
+- Rewrite: "On the rung's own tree, `AnyList`'s `addLeft`, `addRight` and the comprehension's unwrap, respelled, took the distance from 49 to 45 (gap-ledger R-636's four sites)". This makes the respelling the cause of all four sites.
 - Source: three of the sites went with the respelling: `List.fss:89` (`addL`), `:90` (`addR`) and `:179` (the unwrap). The fourth, `List.fss:88` (`app`, `AnyList`'s `||`), went because the opened type now accepts it: "`AnyList`'s `||` stays `app(self, f)`, now accepted through the opened type ... the distance shows `app`'s site gone" (`rung-anylist-comprises/REPORT.md`, "What changed and why" and "The distance").
-- Row 636 says the same: "the clause made live (opened at a call by the checker ...), with ... respelled; the distance's `List.fss:88`, `:89`, `:90` and `:179` are gone".
+- R-636 says the same: "the clause made live (opened at a call by the checker ...), with ... respelled; the distance's `List.fss:88`, `:89`, `:90` and `:179` are gone".
 - The old text, "With ... respelled, the distance goes from 49 to 45", gave no cause. The rewrite's "took" gives one.
 
-The other sentences match the report, F-146, the test headers and rows 752 and 771. The Amin and Tate sentence matches `XXXOpenTypeBoundEvidenceChecker.fss:1`. That test is still a gated expected failure of the head, so "refuses" holds, whatever the state of its comment, which the writer flagged.
+The other sentences match the report, F-146, the test headers and R-752 and R-771. The Amin and Tate sentence matches `XXXOpenTypeBoundEvidenceChecker.fss:1`. That test is still a gated expected failure of the head, so "refuses" holds, whatever the state of its comment, which the writer flagged.
 
 **Comprehension.** The cold reader's reading matches the source, except where the entry is open:
 - He asked whether the drop of four comes from the respelling or the checker, and why three sites are named for four. This is the fidelity failure above.
@@ -42,14 +42,14 @@ The other sentences match the report, F-146, the test headers and rows 752 and 7
 - "symbolic type": the skill does not define it.
 
 **Class.**
-- Wording, the fidelity failure: "On the rung's own tree the distance went from 49 to 45, row 636's four sites: `AnyList`'s `||` is now accepted through the opened type, and its `addLeft`, `addRight` and the list comprehension's unwrap were respelled. The count, and walk's element types, did not change."
+- Wording, the fidelity failure: "On the rung's own tree the distance went from 49 to 45, R-636's four sites: `AnyList`'s `||` is now accepted through the opened type, and its `addLeft`, `addRight` and the list comprehension's unwrap were respelled. The count, and walk's element types, did not change."
 - Wording: "bounded by the bound of the clause's binding, `[\E extends B\]`, and by the clause's constraints on it (F-256)".
 - Wording, the title: "... and `AnyList`'s clause, `comprises { List[\E\] } where [\E\]`, once a comment, is in the library."
 - Concept: the `where`-clause variable (the `fortress-repo` core) and opening (`references/compiler.md`), as `concepts.md` proposes. Also walk's symbolic type, which `concepts.md` lacks: define it in `references/interpreter.md`. It is the stand-in type, with bounds, by which walk binds a static parameter or a type `where`-clause variable that no static argument fixes (`BuildEnvironments.processWhereClauses`, `SingleFcn.createSymbolicInstantiation`, per the report). `revival-changes.md` already uses "symbolic instance" without defining it.
 
 ## F-254
 
-**Fidelity.** It matches `ApiTypeExtractor.scala:77-126` and `:193-209`: `satisfied` keeps an api declaration only when exactly one of the name has the function's parameter types, and an untyped parameter matches any. It also matches report section 1 and F-232 ("since row 737's repair no choice of `ApiTypeExtractor` depends on their order (F-254)"). The added sentence "So the choice does not depend on the JVM's identity-hash order" follows from the code and agrees with F-232. The clause on the JFR runs left for the report: that is evidence, not a claim, and the apply note says where it went. No change of meaning.
+**Fidelity.** It matches `ApiTypeExtractor.scala:77-126` and `:193-209`: `satisfied` keeps an api declaration only when exactly one of the name has the function's parameter types, and an untyped parameter matches any. It also matches report section 1 and F-232 ("since R-737's repair no choice of `ApiTypeExtractor` depends on their order (F-254)"). The added sentence "So the choice does not depend on the JVM's identity-hash order" follows from the code and agrees with F-232. The clause on the JFR runs left for the report: that is evidence, not a claim, and the apply note says where it went. No change of meaning.
 
 **Comprehension.** The cold reader's reading matches the source. He found two open phrases:
 - "`Library/FortressLibrary.fss:130` is out of both". Two readings. The source means the error at that line is gone from both stages' output: `BIG LEXICO(g)` now takes `TotalComparison` from `FortressLibrary.fsi:98` (section 1).
@@ -71,7 +71,7 @@ The other sentences match the report, F-146, the test headers and rows 752 and 7
 
 The rest matches:
 - The parts checked with and without the condition match `TypeWellFormedChecker.scala:192-236` and `Decls.scala:87-89`, `:134-136`.
-- Row 781 matches ("neither path checks or evaluates them").
+- R-781 matches ("neither path checks or evaluates them").
 - The site matches report section 6.
 
 **Comprehension.** Besides the reader above:
@@ -91,7 +91,7 @@ The rest matches:
 **Fidelity.** It matches the sources:
 - the report's section 1, its header's deviations and section 6;
 - `SKEPTIC.md` F1 and F5;
-- rows 470, 748 to 750, 753, 771, 777 and 778;
+- R-470, R-748, R-749, R-750, R-753, R-771, R-777 and R-778;
 - the code: `STypesUtil.scala:195-221` (the arrow binds the variables only when the clause has a trait constraint), `Functionals.scala:973-978` and `TypeWellFormedChecker.scala:275-278`.
 
 The scope correction is right. The arrow's type branch exists (`STypesUtil.scala:202-203`) but is not reached, because name binding refuses a function's or a method's type `where`-clause variable. "Moved no site" matches "DISTANCE SAME 35" and the equal count tables. No change of meaning.
@@ -102,13 +102,13 @@ The scope correction is right. The arrow's type branch exists (`STypesUtil.scala
 - What is not read at a dotted call is narrower: a constraint on the trait's or object's static parameter whose bound names the method's own static parameters or its `where`-clause variables. The code comment says so: "A constraint whose bound names the method's own static parameters or where-clause variables is not read here" (`Functionals.scala:977-978`). At a type's use, only the second kind applies (`TypeWellFormedChecker.scala:275-278`).
 - So the entry's sentence, which merges the two places and names neither constraint's subject, misled him.
 
-He also had two readings of "Both paths". The source, `SKEPTIC.md` F5, means walk and the compiled path: name binding is their shared phase. He found row 778's phrase awkward but read it right.
+He also had two readings of "Both paths". The source, `SKEPTIC.md` F5, means walk and the compiled path: name binding is their shared phase. He found R-778's phrase awkward but read it right.
 
 **Class.**
-- Wording: "Not read: at a dotted call, a constraint on the trait's or object's static parameter whose bound names the method's own static parameters or `where`-clause variables; at a type's use, a constraint whose bound names a `where`-clause variable; and a static argument written at a top-level call (gap-ledger row 470)."
+- Wording: "Not read: at a dotted call, a constraint on the trait's or object's static parameter whose bound names the method's own static parameters or `where`-clause variables; at a type's use, a constraint whose bound names a `where`-clause variable; and a static argument written at a top-level call (gap-ledger R-470)."
 - Wording: "Walk and the compiled path both refuse a function's or method's type `where`-clause variable at name binding ('E is undefined.') ...".
 - Wording: "... become static parameters of its arrow" (not "the function's" when the subject is a method).
-- Wording: "and a `comprises` clause's `where`-clause variable captures a same-named static parameter in another declaration's bound (row 778)".
+- Wording: "and a `comprises` clause's `where`-clause variable captures a same-named static parameter in another declaration's bound (R-778)".
 - Concept: the `where` clause, and its `nat` and `int` variables, as `concepts.md` proposes.
 
 ## F-99
@@ -121,13 +121,13 @@ He also had two readings of "Both paths". The source, `SKEPTIC.md` F5, means wal
 The other corrections are right:
 - The pin is on the two macros (`build.xml:1186`, `:1431`).
 - The fallback count: `FortressExecutable.java:37-45` uses half the CPUs, or the CPU count up to two.
-- `TimingRungT` overflowed in 8 of 12 runs (row 640).
+- `TimingRungT` overflowed in 8 of 12 runs (R-640).
 
-**Comprehension.** The cold reader caught the overbroad sentence himself. He also could not tell how the run step came to have 1 MB stacks, since `interpreter.md` gives `bin/fortress` `-Xss32m` when `JAVA_FLAGS` is unset. Row 640 settles it: the run step is `bin/run`, which with no `JAVA_FLAGS` sets only `-Xmx1536m`, so its threads get the JVM's default 1 MB stacks.
+**Comprehension.** The cold reader caught the overbroad sentence himself. He also could not tell how the run step came to have 1 MB stacks, since `interpreter.md` gives `bin/fortress` `-Xss32m` when `JAVA_FLAGS` is unset. R-640 settles it: the run step is `bin/run`, which with no `JAVA_FLAGS` sets only `-Xmx1536m`, so its threads get the JVM's default 1 MB stacks.
 
 **Class.**
 - Wording, the fidelity failure: drop the sentence, and keep the old text's clause: "Without the pin, the suites would take the caller's count: half the CPUs if it is unset, or 1 under `env.sh` (F-203)." If the other runners stay, say which: "the count and distance stages and the ladder regression run at one thread under `env.sh`; the atomic runs set four threads on each command (`gate.md`)."
-- Wording: "With `JAVA_FLAGS` unset, a compiled test's run step (`bin/run`) gives its threads the JVM's default 1 MB stacks, and at four threads `library_tests/TimingRungT` overflowed in 8 of 12 runs (gap-ledger row 640)."
+- Wording: "With `JAVA_FLAGS` unset, a compiled test's run step (`bin/run`) gives its threads the JVM's default 1 MB stacks, and at four threads `library_tests/TimingRungT` overflowed in 8 of 12 runs (gap-ledger R-640)."
 - Wording, minor: "the two suites" can name them, "`testFast` and `testSystem`", since the gate runs `testSpecData` too, unpinned (`build.xml:1380-1403`). The quoted opening stays.
 
 ## F-100

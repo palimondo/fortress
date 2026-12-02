@@ -18,7 +18,7 @@
 # pristine copy after every file, 120 s for a compile and 60 s for a run, FORTRESS_THREADS=1. Each program then
 # compiles from the same caches, whatever ran before it: under the driver's own prune of every ten files,
 # tests/OverloadSingleParamUnbounded.fss passed where an earlier compile had left the api Executable's analyzed
-# entry in the caches and failed where none had (2026-11-24; ledger row 1130). The prelude's
+# entry in the caches and failed where none had (2026-11-24; ledger R-1130). The prelude's
 # caches are <work-dir>/prelude/root/ladder-caches and pristine where the gate's step 3 copied the tree's caches
 # there; without them the driver compiles the prelude itself (about 145 s). The one library's are filled here,
 # once, by one_library_tests/OneLibraryComponents.test in one JVM (about 170 s). It needs ProjectFortress/build

@@ -42,9 +42,9 @@ workflow re-runs the gate after any repair in any case
 (`explorations/coordinator/climb-batch-workflow.js:1138-1142`, `gateIsStale = true` after
 `repair:review`). One token: `745` → `753`.
 
-## 2. Ledger row 353 takes home 3 where home 2 is owed (blocking item 2) — upheld
+## 2. Ledger R-353 takes home 3 where home 2 is owed (blocking item 2) — upheld
 
-**What the row says and what settles it.** Row 353 (`explorations/fortress-gap-ledger.md`):
+**What the row says and what settles it.** R-353 (`explorations/fortress-gap-ledger.md`):
 the compiled path cannot compile a `tryatomic` expression; `CodeGen.java` has no
 `forTryAtomicExpr` (grep of the landed file: zero hits for `TryAtomic`), so the node falls to
 `CodeGen.defaultCase` (`CodeGen.java:1669-1670`, `throw sayWhat(x)`). The specification is
@@ -69,9 +69,9 @@ compile-stage failure. Of the 224 pre-batch `XXX*.test` in `compiler_tests/`, 22
 `compile` (rung B's count, `record.md:36-38`, which the review re-counted). Nothing in the
 batch records a reason for home 3: the skeptic's three-homes section (`SKEPTIC.md:183-211`)
 places only the two clause-binding sites; its treatment of the wall (`:289-293`) is a
-failure-mode observation, not a placement; the gather folded the row without one. Rows 343
-and 347 are the contrast — spec-settled, deferred, home 3, and each says why in its own
-notes (the ban on `ant testSystem`, `ledger.md:354`, `:358`). Row 353 has no such sentence
+failure-mode observation, not a placement; the gather folded the row without one. R-343
+and R-347 are the contrast — spec-settled, deferred, home 3, and each says why in its own
+notes (the ban on `ant testSystem`, `ledger.md:354`, `:358`). R-353 has no such sentence
 and can have the test instead.
 
 **The point the repair must get right, which no file in the tree exercises.** Every one of
@@ -112,9 +112,9 @@ asserts what the specification says (`x = 2`), so that on the day the prefix is 
 `gather-assembled-gate.txt` ran rung W's `XXXBoxDotSpellingsRungW.test` there, 1
 expected-failure, `OK`).
 
-## 3. Row 352, the throws-clause static check — home 3 is right, and the row must say why
+## 3. R-352, the throws-clause static check — home 3 is right, and the row must say why
 
-The review asked for a ruling. Row 352 (`ledger.md:363`) is spec-settled
+The review asked for a ruling. R-352 (`ledger.md:363`) is spec-settled
 (`Specification/basic/exceptions.tex:84-87`: "The body of a functional is statically checked
 to ensure that no checked exceptions are thrown by any subexpression of the functional body
 other than those listed in the `throws` clause"), deferred, and the defect is a *missing*
@@ -126,7 +126,7 @@ green today, a plain-named `compile`, asserts the defect. The corpus's own stati
 (`XXX0a.test` and the 222 with `compile_err_equals`) are the harness author's first kind at
 `:855`, "the test fails, and that is a good thing", not known-failing tests; there is no
 double-inversion flag. Home 2 is structurally inexpressible for a missing static error, home
-3 is right, and the reason goes into the row's notes in one sentence, as rows 343 and 347 do.
+3 is right, and the reason goes into the row's notes in one sentence, as R-343 and R-347 do.
 
 ## 4. `abortTest` did not reach typecheck — a false record claim the review accepted
 
@@ -174,10 +174,10 @@ compile of the file in the main tree as its primary source.
   the mechanism check of home 2 (`XXXSkepMechCheck`). Incomplete: the three-homes section
   (`SKEPTIC.md:183-211`) placed the two sites the worker found and did not place the defect
   the skeptic itself found; `:163-165` claims all three phases were reproduced and two were.
-- **The gather.** Right to open rows 352 and 353 from the skeptic's probes; folded 353 with
+- **The gather.** Right to open R-352 and R-353 from the skeptic's probes; folded 353 with
   no home and no reason, and re-anchored rung B's citations for rung X's `CodeGen.java`
   shift but not for rung W's `CompilerBuiltin.fsi` shift.
-- **The review.** Right on both blocking items and on the structural point about row 352;
+- **The review.** Right on both blocking items and on the structural point about R-352;
   right that the fix for item 1 is one token. Wrong that the eleven FACTS bullets are all
   true as written (`:131`, the `abortTest` clause).
 - **The batch record** (`CLIMB-BATCH-2.md:71`). Right that `CodeGen.java` has no visitor for
@@ -186,7 +186,7 @@ compile of the file in the main tree as its primary source.
 
 ## Decisions taken here, and the alternatives
 
-None of these is under a silent specification; rows 352 and 353 are both settled by the
+None of these is under a silent specification; R-352 and R-353 are both settled by the
 prose chapters cited above.
 
 1. **Fold the one-token source fix now** rather than accept the batch and fold it later
@@ -208,7 +208,7 @@ prose chapters cited above.
 ## For Pavol
 
 - Two specification-settled defects land unrepaired as ledger rows, the fourth case of rule
-  4: row 353 (`tryatomic` has no codegen; now gated as an expected failure) and row 352 (the
+  4: R-353 (`tryatomic` has no codegen; now gated as an expected failure) and R-352 (the
   `throws`-clause check is performed on neither path; no gated home can express a missing
   static error, and the row now says so).
 - One declared ladder move did not happen: `tests/abortTest.fss` was declared "typecheck or
@@ -286,7 +286,7 @@ review. Do not touch the `wip/` worktrees. Do not push.
    (which becomes "two ladder files are off disambiguate"). Cite
    `repair/abortTest-compile.txt` in `REPORT.md`. Do not edit `CLIMB-BATCH-2.md` or the
    workflow manifest.
-8. Ledger row 353 (`explorations/fortress-gap-ledger.md`, one table line; append inside
+8. Ledger R-353 (`explorations/fortress-gap-ledger.md`, one table line; append inside
    the last column, before the closing ` |`): "Gated as an expected failure by
    `ProjectFortress/compiler_tests/XXXTryAtomicCodegenRungB.fss` with
    `XXXTryAtomicCodegenRungB.test` (`compile`, `compile_exception_contains=Can't compile TryAtomicExpr`),
@@ -296,14 +296,14 @@ review. Do not touch the `wip/` worktrees. Do not push.
    `:346`, not the `:384-404` path of the printed errors. Home 2, ordered by the judge of
    2026-09-20 (`explorations/compile-ladder/climb-batch-2/JUDGE-review.md`)." Adjust the
    pin clause if step 4 dropped it.
-9. Ledger row 352 (`:363`, same way): "No gated expected-failure home can express this row:
+9. Ledger R-352 (`:363`, same way): "No gated expected-failure home can express this row:
    the defect is a missing static error, the harness's one flag means the command must fail
    (`FileTests.java:384`, `:1029`), so a test asserting the specification is red today and a
    test green today asserts the defect; the corpus's static-error tests (`compiler_tests/XXX0a.test`,
    `compile_err_equals`) are the author's first kind at `:855`, "the test fails, and that is
    a good thing". Home 3 for that reason, not for ease (judge of 2026-09-20)."
 10. `rung-tryatomic/REPORT.md`, after the "Home 3, the typecase site" paragraph (`:341-346`):
-    a paragraph "Home 2, the `tryatomic` codegen wall (row 353), added by the repair of
+    a paragraph "Home 2, the `tryatomic` codegen wall (R-353), added by the repair of
     2026-09-20" — the file, the harness path (`FileTests.java:341-362`, `:346`, `:82`,
     `:1052-1059`), the pin and its stream (`:136`, `:344-345`), the three captures of steps
     4-5 by path, and that this was the first use of `compile_exception_contains` in either
@@ -315,7 +315,7 @@ review. Do not touch the `wip/` worktrees. Do not push.
     `FileTests.java:341-362`, where the expected-failure branch keys on the `tests=` name
     (`:346`, `:82`) and the check stream is `compile_exception_*` (`:136`, `:344-345`); first
     used by `compiler_tests/XXXTryAtomicCodegenRungB.test`, 2026-09-20, with the two
-    captures. Also append to `FACTS.md:131`, at its end: "Ledger row 353 is gated as an
+    captures. Also append to `FACTS.md:131`, at its end: "Ledger R-353 is gated as an
     expected failure by `compiler_tests/XXXTryAtomicCodegenRungB` (repair of 2026-09-20)."
 11. Write `explorations/compile-ladder/climb-batch-2/REPAIR-review.md`: what changed and
     why, in this order, every citation `file:line`, the captures by path, every deviation
@@ -324,7 +324,7 @@ review. Do not touch the `wip/` worktrees. Do not push.
     (substitute the paths) after staging, and fix every `MISSING`/`UNTRACKED` line.
 12. One commit on `main`, locally, not pushed: the two test files, the one-token edit, the
     six record files and `REPAIR-review.md`, with `repair/` captures. Title: "Repair after
-    the review's judge: one citation, row 353's gated home, abortTest's phase". No
+    the review's judge: one citation, R-353's gated home, abortTest's phase". No
     `historical:` line — no file of the 2012 tree is touched (both `TryAtomicRungB.fss` and
     the new pair were added by this batch). No model identifier. End with exactly the two
     footer lines of the prefix. Retry once after a few seconds on an `index.lock` error.

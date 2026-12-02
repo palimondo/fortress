@@ -1,7 +1,7 @@
 component GenericOverloadBoundsApart
 export Executable
 
-(* Two generic overloads whose type parameters share a name keep their own bounds (ledger row 478). *)
+(* Two generic overloads whose type parameters share a name keep their own bounds (ledger R-478). *)
 
 sortOf[\I extends AnyIntegral\](x: I, y: I): String = "integer pair"
 sortOf[\I\](x: I, y: I, z: I): String = "triple"

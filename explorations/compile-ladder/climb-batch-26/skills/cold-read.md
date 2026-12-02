@@ -26,7 +26,7 @@ Line 53: walk loads a type that extends a self-typed trait `T[\A\]` and is not a
 
 Line 54: walk loads a generic function inside the declared domain of a self-typed trait's functional method, and the checker refuses it. The worker learns that the two paths differ. Limit: it does not learn what to assert in a test, or how to recognise the checker's refusal.
 
-The old row-804 item is gone. A worker no longer expects walk to refuse a program's own array-and-number generic operator beside `AdditiveGroup`'s.
+The old R-804 item is gone. A worker no longer expects walk to refuse a program's own array-and-number generic operator beside `AdditiveGroup`'s.
 
 ### interpreter.md, "Natives" (lines 96-117)
 
@@ -34,7 +34,7 @@ A helper's binding may now declare `String` as its result and as `self`, but not
 
 ### revival-changes.md, "Traits and objects" (lines 28, 39, 43-46)
 
-Line 28 is a rewording of the row-416 sentence. It changes no action.
+Line 28 is a rewording of the R-416 sentence. It changes no action.
 
 Line 39: a trait is self-typed also when its parameter `X` is bounded by a self-typed `U[\X\]` that it extends, as in the written example. The worker can now apply the definition.
 
@@ -62,17 +62,17 @@ None of the changed sections holds repair history.
 
 ### compiler.md
 
-**compiler.md:44.** "It compiles a local function as a closure, also a recursive one, but refuses these forms (ledger row 304):"
+**compiler.md:44.** "It compiles a local function as a closure, also a recursive one, but refuses these forms (ledger R-304):"
 - Kind: a gotcha that the passage leaves out.
 - Problem: the worker cannot tell the refusal from another failure, or name the wall in an `XXX` test, because the message is not given. It also cannot tell whether two mutually recursive local functions compile.
 - Confidence: low.
-- Fix: restate, adding the message the code generator gives for each form, and one sentence on mutual recursion. For example: "It compiles a local function as a closure, also a recursive one or two that call each other, but refuses these forms with `<message>` (ledger row 304):". Use the real message and the real answer on mutual recursion.
+- Fix: restate, adding the message the code generator gives for each form, and one sentence on mutual recursion. For example: "It compiles a local function as a closure, also a recursive one or two that call each other, but refuses these forms with `<message>` (ledger R-304):". Use the real message and the real answer on mutual recursion.
 
-**compiler.md:96.** "So there, a binding that names any helper of `nativeHelpers/systemOps` stops its component: 'FortressBuiltin.StringVector is undefined.' (ledger row 895)."
+**compiler.md:96.** "So there, a binding that names any helper of `nativeHelpers/systemOps` stops its component: 'FortressBuiltin.StringVector is undefined.' (ledger R-895)."
 - Kind: a sentence that reads two ways; a gotcha that the passage leaves out.
 - Problem: "stops its component" can mean the stage skips the component's later errors, or the stage reports an error for it. A worker that reads the count stage's total cannot tell whether the total still counts the component. The link between `systemOps` and `StringVector` is left to the reader, so a worker that adds a helper class with a method over a Java array would not expect the same failure. The sentence gives no action.
 - Confidence: medium.
-- Fix: restate as "So there, a binding that names any helper of a class with a method whose type the interpreter's library does not declare stops the check of its component at that binding. `nativeHelpers/systemOps` is such a class: one of its methods maps to `StringVector`, which only the compiler's prelude declares, so the stage reports 'FortressBuiltin.StringVector is undefined.' and <what the total then holds> (ledger row 895). Do not bind a helper of such a class in the interpreter's library." Fill in what the total holds.
+- Fix: restate as "So there, a binding that names any helper of a class with a method whose type the interpreter's library does not declare stops the check of its component at that binding. `nativeHelpers/systemOps` is such a class: one of its methods maps to `StringVector`, which only the compiler's prelude declares, so the stage reports 'FortressBuiltin.StringVector is undefined.' and <what the total then holds> (ledger R-895). Do not bind a helper of such a class in the interpreter's library." Fill in what the total holds.
 
 ### interpreter.md
 
@@ -82,17 +82,17 @@ None of the changed sections holds repair history.
 - Confidence: medium.
 - Fix: restate as "a pair that is none of these: two generic declarations; a generic declaration beside a plain one; a generic function beside a functional method, without static parameters of its own, of a generic trait or object;".
 
-**interpreter.md:53.** "A call that both `T`'s operator and another declaration fit then runs one of them (ledger row 893)."
+**interpreter.md:53.** "A call that both `T`'s operator and another declaration fit then runs one of them (ledger R-893)."
 - Kind: a gotcha that the passage leaves out.
 - Problem: the worker does not learn which declaration runs, whether the choice varies, or what to do. It may assert walk's answer in a test or write such a type in a walk program.
 - Confidence: medium.
-- Fix: restate as "A call that both `T`'s operator and another declaration fit then runs one of them, and <which one, or: which one is not fixed> (ledger row 893). Do not write such a type: the checker refuses it. Assert no answer of walk's on such a call in a test."
+- Fix: restate as "A call that both `T`'s operator and another declaration fit then runs one of them, and <which one, or: which one is not fixed> (ledger R-893). Do not write such a type: the checker refuses it. Assert no answer of walk's on such a call in a test."
 
-**interpreter.md:54.** "and no decision says which path is right (ledger row 894)."
+**interpreter.md:54.** "and no decision says which path is right (ledger R-894)."
 - Kind: a decision's status named.
 - Problem: the status goes stale when the curator decides, and the worker cannot act on it. The sentence gives no action in its place.
 - Confidence: high.
-- Fix: delete the clause, and add the action: "Assert neither path's answer in a test (ledger row 894)."
+- Fix: delete the clause, and add the action: "Assert neither path's answer in a test (ledger R-894)."
 
 **interpreter.md:54.** "It loads a generic function inside the declared domain of a self-typed trait's functional method, where the Return Type Rule holds. The checker refuses it by a rule that the specification does not state"
 - Kind: a claim that a worker could not check; a sentence that reads two ways.
@@ -100,11 +100,11 @@ None of the changed sections holds repair history.
 - Confidence: medium.
 - Fix: restate as "It loads a generic function whose declared domain lies inside that of a self-typed trait's functional method, where the Return Type Rule holds. The checker refuses the pair with '<message>', a check that the specification does not state."
 
-**interpreter.md:103.** "A parameter declared at such a type is still carried by its name, and the native receives the type's name (ledger row 877)."
+**interpreter.md:103.** "A parameter declared at such a type is still carried by its name, and the native receives the type's name (ledger R-877)."
 - Kind: a sentence that reads two ways; a gotcha that the passage leaves out.
 - Problem: "carried by its name" can mean walk matches the parameter's type by the name `FlatString` and carries it in `String`, or that the parameter's name is passed. "The native receives the type's name" reads like the `CatString` defect, but the sentence does not say it is wrong text, that walk does not refuse it, or what to do.
 - Confidence: medium.
-- Fix: restate as "Walk still carries a parameter declared at a program's own type named `FlatString` or `JavaString` in `String`, by the type's name alone, and does not refuse the binding. The native then receives the name of the type, not the value's text (ledger row 877). Do not name a program's own type `FlatString` or `JavaString`."
+- Fix: restate as "Walk still carries a parameter declared at a program's own type named `FlatString` or `JavaString` in `String`, by the type's name alone, and does not refuse the binding. The native then receives the name of the type, not the value's text (ledger R-877). Do not name a program's own type `FlatString` or `JavaString`."
 
 **interpreter.md:117.** "Bind such a native over `FlatString`, and beside it an overload over `String` that passes `s.asFlatString`, as `printlnWithThread` does"
 - Kind: a gotcha that the passage leaves out.
@@ -114,11 +114,11 @@ None of the changed sections holds repair history.
 
 ### revival-changes.md
 
-**revival-changes.md:28.** "and refuses overloads on two instantiations, as `Tg[\3\]` and `Tg[\4\]`, as not excluding (row 416)."
+**revival-changes.md:28.** "and refuses overloads on two instantiations, as `Tg[\3\]` and `Tg[\4\]`, as not excluding (R-416)."
 - Kind: a sentence that reads two ways.
 - Problem: the two "as" clauses run together. The first gives types, not overloads, so "as not excluding" can read as a second example.
 - Confidence: low.
-- Fix: restate as "and refuses two overloads on two instantiations of one generic type, as `g(b: Tg[\3\])` beside `g(b: Tg[\4\])`, because it does not read the two as excluding each other (row 416)."
+- Fix: restate as "and refuses two overloads on two instantiations of one generic type, as `g(b: Tg[\3\])` beside `g(b: Tg[\4\])`, because it does not read the two as excluding each other (R-416)."
 
 **revival-changes.md:43-46.** "Walk's load check, which is not the verdict ("Dispatch and overloading"), still refuses the pair in two cases: ... the method has static parameters of its own."
 - Kind: a sentence that reads two ways; a claim that a worker could not check.

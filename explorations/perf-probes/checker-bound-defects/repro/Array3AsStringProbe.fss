@@ -1,4 +1,4 @@
-(* Row 680: Array3's asString, checked by the distance stage's checker over the interpreter library (mini-distance.sh). *)
+(* R-680: Array3's asString, checked by the distance stage's checker over the interpreter library (mini-distance.sh). *)
 component Array3AsStringProbe
 export Executable
 

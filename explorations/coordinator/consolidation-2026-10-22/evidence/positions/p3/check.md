@@ -8,12 +8,12 @@ Summary: P-52 and P-53 pass. Two rewritten sentences say something the sources d
 
 ## P-42
 
-**Fidelity.** Pass. Each sentence has its source: the title and the callout are option 1 of the coordinator's 13:58:02.218Z, which he took at 14:02:25.736Z. "The Working Draft of February 2011" is the callout's own wording (`Specification/basic/trait-parameters.tex:54`). "So refuses a generic instantiated at a tuple" matches `references/compiler.md:69` and row 412's examples (`idi[\T\](x: T)` of a tuple is refused). "Functions" is kept for his answer, which review-queue item 218 now holds.
+**Fidelity.** Pass. Each sentence has its source: the title and the callout are option 1 of the coordinator's 13:58:02.218Z, which he took at 14:02:25.736Z. "The Working Draft of February 2011" is the callout's own wording (`Specification/basic/trait-parameters.tex:54`). "So refuses a generic instantiated at a tuple" matches `references/compiler.md:69` and R-412's examples (`idi[\T\](x: T)` of a tuple is refused). "Functions" is kept for his answer, which review-queue item 218 now holds.
 
 **Comprehension.** Matches, except for one doubt. The reader could not tell whether the switch-over itself ends the departure, or whether the departure must be repaired before the switch-over can happen. It also noted that the entry has no state line.
 
 **Failures.**
-- Wording. The sources settle it: the switch-over ends the departure. `Shell.useCompilerLibraries` sets the `Object` bound and `useInterpreterLibraries` clears it (`ProjectFortress/src/com/sun/fortress/Shell.java:371-380`). The callout says "a divergence that lasts until the compiled path is switched over to the interpreter's library". The coordinator told him on 09-29: "That divergence goes away at the switch-over". Proposed last sentences: "Built in the specification, the library and walk. The compiled path departs from it until the switch-over, which ends the departure: while it checks against the compiler's prelude, it bounds such a parameter by `Object`, and so refuses a generic instantiated at a tuple (gap-ledger row 412)."
+- Wording. The sources settle it: the switch-over ends the departure. `Shell.useCompilerLibraries` sets the `Object` bound and `useInterpreterLibraries` clears it (`ProjectFortress/src/com/sun/fortress/Shell.java:371-380`). The callout says "a divergence that lasts until the compiled path is switched over to the interpreter's library". The coordinator told him on 09-29: "That divergence goes away at the switch-over". Proposed last sentences: "Built in the specification, the library and walk. The compiled path departs from it until the switch-over, which ends the departure: while it checks against the compiler's prelude, it bounds such a parameter by `Object`, and so refuses a generic instantiated at a tuple (gap-ledger R-412)."
 
 ## P-43
 
@@ -53,7 +53,7 @@ Summary: P-52 and P-53 pass. Two rewritten sentences say something the sources d
 
 ## P-46
 
-**Fidelity.** Pass. "A generic declaration applies if some type within its bounds takes the arguments" and "at `T = Number`" are decision 1's words, which he took at 2026-09-28T19:06:50.868Z ("A generic version fits if some type within its bound would take the arguments"; `conversion-overloading-judgement.md:35`). The reason is his own 13:32:53.221Z. Row 537 matches the ledger ("two generic declarations of one name whose parameters have different bounds ... the compiled run dies").
+**Fidelity.** Pass. "A generic declaration applies if some type within its bounds takes the arguments" and "at `T = Number`" are decision 1's words, which he took at 2026-09-28T19:06:50.868Z ("A generic version fits if some type within its bound would take the arguments"; `conversion-overloading-judgement.md:35`). The reason is his own 13:32:53.221Z. R-537 matches the ledger ("two generic declarations of one name whose parameters have different bounds ... the compiled run dies").
 
 **Comprehension.** It matches on the rule, the example's outcome, the rejected rule and the state. It failed on:
 1. The example's signatures, which it had to reconstruct.
@@ -88,7 +88,7 @@ Summary: P-52 and P-53 pass. Two rewritten sentences say something the sources d
 **Fidelity.**
 - Uncertain, settled. "When two unrelated arguments meet at it" is the ask's wording (16:52:08.446Z). Set beside P-46 and P-74 it invites a contradiction, and the cold reader found one: a `ZZ32` and a `ZZ64` are siblings, yet they give `ZZ64`, not the bound. The specification settles it. Arguments fix the parameter at the narrowest type into which every one of them converts, and the parameter takes its bound only "where there is no such narrowest type" (`Specification/basic/inference.tex:80-99`). So "unrelated" means "with no such narrowest type".
 - Uncertain, settled. "The call's static return type" could be read as the expected type or as the declared return type. At checking, the specification says "what the expected type ..., where the call has one, requires of the declared return type" (`inference.tex:96-104`). At run time, the ask's example is the static type that the checker gave the call (`Box[\Number\]`, the coordinator's 17:29:52.529Z).
-- Failure (the state line). "Never `Bottom`", with only the compiled dispatcher still to build, lets a reader conclude that walk obeys the rule except at dispatch. Walk still gives `Bottom` in three cases (`.claude/skills/fortress-repo/references/revival-changes.md:177-180`): gap-ledger rows 587, 591 and 612, each NEGATIVE-VERIFIED. Row 591's expected failure is a default that waits for his review (review-queue item 81). The gap was already in the record's text, and the rewrite carries it forward.
+- Failure (the state line). "Never `Bottom`", with only the compiled dispatcher still to build, lets a reader conclude that walk obeys the rule except at dispatch. Walk still gives `Bottom` in three cases (`.claude/skills/fortress-repo/references/revival-changes.md:177-180`): gap-ledger R-587, R-591 and R-612, each NEGATIVE-VERIFIED. R-591's expected failure is a default that waits for his review (review-queue item 81). The gap was already in the record's text, and the rewrite carries it forward.
 - The rest passes: the cases, the bound with `Any`, walk's "always", the three named declarations and the reason. His "it helps us cleanly resolve something" is a condition of his trust, and the entry may drop it, since the reason holds without it.
 
 **Comprehension.** The reader got the rule, the exemptions and the state. It failed on:
@@ -103,7 +103,7 @@ Summary: P-52 and P-53 pass. Two rewritten sentences say something the sources d
 - Wording (point 3). Proposed: "... narrowed by what the call's expected type (P-49) requires of its declared return type; at run time, by the static type that the checker gave the call."
 - Wording (point 4). Proposed: "The library keeps the team's declarations of `fail`, `builtinPrimitive` and `List`'s empty comprehension, whose type parameters have no written bound, without the `extends Object` that a batch had added." (Item 20 of the coordinator's 2026-10-03T04:01:11.833Z; his 04:14:20.092Z.)
 - Wording (point 5, walk at dispatch). Proposed: "Walk is exempt at dispatch: it has no static types, so it takes the value's type there, and always will." (Option 1, which he took; the specification's callout `revival-dispatch`.)
-- Uncertain fidelity, settled (point 5, the state line). Proposed: "Still to build: a compiled dispatcher that carries the call's static type, so that a generic declaration reached only at run time gets this instance (gap-ledger row 538; PLAN.md, phase 5, microGPT compiles); and, under walk, three cases that still take `Bottom` (gap-ledger rows 587, 591 and 612; review-queue item 81 holds row 591's default)."
+- Uncertain fidelity, settled (point 5, the state line). Proposed: "Still to build: a compiled dispatcher that carries the call's static type, so that a generic declaration reached only at run time gets this instance (gap-ledger R-538; PLAN.md, phase 5, microGPT compiles); and, under walk, three cases that still take `Bottom` (gap-ledger R-587, R-591 and R-612; review-queue item 81 holds R-591's default)."
 
 ## P-49
 

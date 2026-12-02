@@ -2,7 +2,7 @@
 
 # The entries writer's report, climb batch 26
 
-Files in this folder: `record.apply` (12 entries changed, 1 new), `rows.rewrite` (row 846), `rows.add` (one new row, see C32), `clean.txt` (the 13 new lines). No `cut-only.txt`: neither POSITIONS change only deletes words.
+Files in this folder: `record.apply` (12 entries changed, 1 new), `rows.rewrite` (R-846), `rows.add` (one new row, see C32), `clean.txt` (the 13 new lines). No `cut-only.txt`: neither POSITIONS change only deletes words.
 
 The whole old line of each entry is in `entries.md` under "Now" (F-257, P-159 and P-160 in `FACTS.md` and `POSITIONS.md` at AT). The whole new line is in `record.apply`. Below, each change gives the sentences that changed, old then new. Sizes are in characters, before and after.
 
@@ -15,9 +15,9 @@ I could not run `checks.sh`, `record.py` or `ledger.py`: in this session every `
 - Old: "It builds P-157 and P-152." New: "It builds P-157, on reading `self` so, and P-152, on the exclusion of two generic declarations."
 - Old: "walk reads the pair as two own generics (`genericPairValid`), the trait's static parameters standing for the method's own; in `domainsExcludeTogether`'s meet, the self parameter of a trait self-typed directly (its parameter `X` bounded by the trait at `X`, no `comprises` clause or one that lists only `...`) excludes a type where the trait's instance or `X` does (`ProjectFortress/src/.../OverloadedFunction.java`, `validOnDeclaredDomains`, `traitMethodPairValid`, `selfTypeParameter`)." New: "walk reads the pair as two own generics, the trait's static parameters standing for the method's own (F-252). In the exclusion test, the `self` of a trait self-typed directly (its parameter `X` bounded by the trait at `X`, with no `comprises` clause or one that lists only `...`) excludes a type where the trait's instance or `X` does (`interpreter/evaluator/values/OverloadedFunction.java`)."
 - Old: "..., and with `Number`'s `comprises` clause removed in a scratch copy walk loads and runs ..." New: a sentence of its own: "With `Number`'s `comprises` clause removed in a scratch copy, measured once at `2fd5d653e`, walk loads and runs ..."
-- Old: "an object that extends a self-typed trait at a type it is not a subtype of now loads and runs one of two fitting declarations (row 893)". New: "it loads an object that extends a self-typed trait at a type that it is not a subtype of, and a call that two declarations fit runs one of them (row 893)".
+- Old: "an object that extends a self-typed trait at a type it is not a subtype of now loads and runs one of two fitting declarations (R-893)". New: "it loads an object that extends a self-typed trait at a type that it is not a subtype of, and a call that two declarations fit runs one of them (R-893)".
 - Meaning: unchanged. The scratch measure gains its commit (`compile-ladder/rung-walk-vector-scalar/REPORT.md`, section 3 gives `2fd5d653e` as the rung's last edit; section 4 the measure).
-- Past 600: Q1 keeps the reading, its limit (the two forms not read), the scratch measure (it unblocks P-160's second step) and rows 893 and 894. Q2 keeps the self-typed condition. The tests are its evidence. Moved out first, to the report's section 1 (Q4): the five method names and the long path.
+- Past 600: Q1 keeps the reading, its limit (the two forms not read), the scratch measure (it unblocks P-160's second step) and R-893 and R-894. Q2 keeps the self-typed condition. The tests are its evidence. Moved out first, to the report's section 1 (Q4): the five method names and the long path.
 
 ### C2, C24. F-319 (1073 to 1095)
 
@@ -25,7 +25,7 @@ I could not run `checks.sh`, `record.py` or `ledger.py`: in this session every `
 - Old: "It builds P-159. The overview of operators says that `<`, `<=`, `>` and `>=` return `false` at a floating-point NaN and at the rational 0/0, that `CMP` returns ..." New: "It builds P-159, on NaN comparisons. The overview also says that `CMP` returns ..."
 - Old: "...; both paths answer so, and nothing raises `FloatingComparisonError` or `RationalComparisonError`, which stay declared." New: "Walk answers so, and the compiled path at a NaN: its own library has no rational type and no `CMP` on floats. Nothing raises `FloatingComparisonError` or `RationalComparisonError`, which stay declared."
 - Meaning: narrowed to its ground. "Both paths answer so" said more than the evidence. The Appendix I entry's effect, in the rung's section 1, says that the compiled path's own library declares no rational type and no `CMP` on floats until the switch-over.
-- Past 600: Q1 keeps the specification's text, walk's departure (row 440) and the restart's contrary text. The tests are its evidence. It grew by 22 characters, the correction.
+- Past 600: Q1 keeps the specification's text, walk's departure (R-440) and the restart's contrary text. The tests are its evidence. It grew by 22 characters, the correction.
 
 ### C3, C22. F-320 (1498 to 1402)
 
@@ -41,13 +41,13 @@ I could not run `checks.sh`, `record.py` or `ledger.py`: in this session every `
 - Old: "So the one library binds only helper classes all of whose methods map to its types;" New: "So a binding can name only a helper class all of whose methods map to the one library's types;"
 - Old: "so they will stop wherever the checker reads it." New: "so `System` stops wherever the checker reads it."
 - Old: "Shown by the distance stage with `Library/FlatString.fss`'s `natLineSeparator` naming `systemOps.lineSeparator`: 'FortressBuiltin.StringVector is undefined.', 'File FlatString.fss has 1 error.'." New: "Observed once, by the distance stage on `19e9dbda5`, where `Library/FlatString.fss`'s `natLineSeparator` named `systemOps.lineSeparator`: 'File FlatString.fss has 1 error.'."
-- The two line numbers of `systemOps.java` and `NamingCzar.java` cut: "(row 895, which gives the code's lines)".
-- Meaning: the title is corrected to the body. The old title said that the library "cannot bind" a `systemOps` helper, but `System`'s two bindings do bind one. The body (its `System` sentence) and row 895 are the ground.
-- Past 600: Q1 keeps the rule for choosing a helper class and `System`'s two latent stops. Q2 keeps why no test sees it. Moved out first: the line numbers (Q5, row 895).
+- The two line numbers of `systemOps.java` and `NamingCzar.java` cut: "(R-895, which gives the code's lines)".
+- Meaning: the title is corrected to the body. The old title said that the library "cannot bind" a `systemOps` helper, but `System`'s two bindings do bind one. The body (its `System` sentence) and R-895 are the ground.
+- Past 600: Q1 keeps the rule for choosing a helper class and `System`'s two latent stops. Q2 keeps why no test sees it. Moved out first: the line numbers (Q5, R-895).
 
 ### C5, C15, C19. F-299 (3263 to 3089)
 
-- C15. Old: "a glue class bound over `String` receives a non-flat string's type name (row 846)." New: "a glue class bound over `String` receives a non-flat string's type name, and so would a helper bound in a method of the trait `String`, as `self`; the library binds no helper there (row 846)." Meaning: the departure now holds the latent `self` half (the review's finding C, split 6). I read it in the code at 61f1c6a93: `javaForSelf("String")` falls to `javaFor("String")`, a Java `String` (`StaticNativeApp.java:103-112`, `:51-62`), and `unbox` takes it by `v.getString()` (`:282`).
+- C15. Old: "a glue class bound over `String` receives a non-flat string's type name (R-846)." New: "a glue class bound over `String` receives a non-flat string's type name, and so would a helper bound in a method of the trait `String`, as `self`; the library binds no helper there (R-846)." Meaning: the departure now holds the latent `self` half (the review's finding C, split 6). I read it in the code at 61f1c6a93: `javaForSelf("String")` falls to `javaFor("String")`, a Java `String` (`StaticNativeApp.java:103-112`, `:51-62`), and `unbox` takes it by `v.getString()` (`:282`).
 - Old: "carries `self` in a Java `String` (`javaForSelf(FType)`, `declaringComponent`);" New: "carries `self` in a Java `String`;".
 - Old: "since a Java `String` cannot carry a rope;" New: "since a Java `String` cannot carry a string that is not flat;".
 - Old: "(F-306), the five types' `REM` and `MOD` (F-312) and their divisors (F-314) among them, `ZZ32`'s and `ZZ64`'s `CHOOSE` among them (F-305)," New: "(F-306, with F-305, F-312 and F-314),".
@@ -80,8 +80,8 @@ The gather's sentence "walk loads the vector pairs' shape in a program's own com
 
 ### C9. F-181 (1639 to 1636)
 
-- Old: "A local function compiles as a closure, except in the three forms of row 304 (F-320)." New: "A local function compiles as a closure, except in the four forms that F-320 names."
-- Meaning: corrected to F-320. A varargs local function does not compile either ('Can't compile VarArgs yet', row 624), and "the three forms of row 304" left it out.
+- Old: "A local function compiles as a closure, except in the three forms of R-304 (F-320)." New: "A local function compiles as a closure, except in the four forms that F-320 names."
+- Meaning: corrected to F-320. A varargs local function does not compile either ('Can't compile VarArgs yet', R-624), and "the three forms of R-304" left it out.
 
 ### C10. F-307: keep
 
@@ -126,11 +126,11 @@ The commit stage changed the batch number only. Its figures stay.
 
 ### C27. P-159: not cut only
 
-- Old: "Both sentences are to be revised, in the form of Appendix I, to the rationals chapter's reading: 0/0 compares `false` "for compatibility with floating-point arithmetic", and the infinities are ordered. Row 672: that edit, which closes the row."
-- New: "Both sentences are revised, in the form of Appendix I, to the rationals chapter's reading: 0/0 compares `false` "for compatibility with floating-point arithmetic", and the infinities are ordered (F-319). Row 672 closed with that edit."
+- Old: "Both sentences are to be revised, in the form of Appendix I, to the rationals chapter's reading: 0/0 compares `false` "for compatibility with floating-point arithmetic", and the infinities are ordered. R-672: that edit, which closes the row."
+- New: "Both sentences are revised, in the form of Appendix I, to the rationals chapter's reading: 0/0 compares `false` "for compatibility with floating-point arithmetic", and the infinities are ordered (F-319). R-672 closed with that edit."
 - Decision, before and after: on `RR64` and `RR32`, `<`, `<=`, `>` and `>=` give `false` at a NaN, and `CMP` gives `Unordered`, on both paths. Unchanged.
 - Reach, before and after: both paths, `RR64` and `RR32`, and the overview's two sentences. Unchanged.
-- Requirement, before: revise the two sentences in Appendix I's form, which closes row 672. After: that edit is made (`3eabf8435`), and row 672 is FIXED. Nothing more is required.
+- Requirement, before: revise the two sentences in Appendix I's form, which closes R-672. After: that edit is made (`3eabf8435`), and R-672 is FIXED. Nothing more is required.
 
 ### C28. P-160: not cut only
 
@@ -143,7 +143,7 @@ The commit stage changed the batch number only. Its figures stay.
 
 ## The gap ledger
 
-### C31. Row 846, notes only (`rows.rewrite`)
+### C31. R-846, notes only (`rows.rewrite`)
 
 - Old notes, end: "A helper parameter declared `String` is refused at load (`interpreter/glue/StaticNativeApp.java:70`, `:178`), which `ProjectFortress/tests/NativeHelperNonFlatStringWalk.fss` checks. No binding of the library is over `String`. Fix: flatten the argument first, or bind over `FlatString`."
 - New notes, end: "A helper parameter declared `String` is refused at load (`interpreter/glue/StaticNativeApp.java:70`, `:178`), but a `self` declared `String` is taken by `getString()` (`:282`): a helper bound in a method of the trait `String` would get the type's name. The library binds neither. Fix: flatten first, or bind over `FlatString`."
@@ -157,7 +157,7 @@ The commit stage changed the batch number only. Its figures stay.
 "| ? | under walk, `getProperty` at an empty name, `""` or an `EmptyString`, raises Java's `java.lang.IllegalArgumentException: key can't be empty`, which reaches the program as a Java exception, not as one of the library's | NEGATIVE-BOUNDED | implementation gap (runtime) | silent | none | climb batch 26 rung T | ... |"
 
 - Ground: rung T's report, "Values that move" (observed with `old-fortress.sh` on the base and `bin/fortress` on the tree), and the review's split 7. Read in the code at 61f1c6a93: `systemOps.getProperty` (`nativeHelpers/systemOps.java:20-21`) reaches `System.getProperty` through `ProjectProperties.get` (`repository/ProjectProperties.java:207-208`) and `useful/StringMap.java:164`. `StaticNativeApp.java:252-257` rethrows a helper's `RuntimeException` as it is.
-- The status is `NEGATIVE-BOUNDED`, since the specification is silent; the template gives `NEGATIVE-VERIFIED` only where it settles the case. Rows 846 and 895, silent too, are `NEGATIVE-VERIFIED`.
+- The status is `NEGATIVE-BOUNDED`, since the specification is silent; the template gives `NEGATIVE-VERIFIED` only where it settles the case. R-846 and R-895, silent too, are `NEGATIVE-VERIFIED`.
 - The review says "which no `catch` sees". I wrote what the code shows: it reaches the program as a Java exception, not as one of the library's. No test catches it.
 
 ## The other changes of owed.md
@@ -169,7 +169,7 @@ C26, C29, C30, C33 and C34 have writer "none". I wrote nothing for them.
 1. P-159's sentence "The specification's overview of operators says that this comparison throws that error, and the sentence before it that a rational comparison at 1/0 or 0/0 throws `RationalComparisonError` (`...opr-overview.tex:283-288`)" is false too. The overview now says `false`. No change of `owed.md` names it, and the brief limits me to the named sentence, so I kept it. Alternatives: (a) "said" for "says" and "threw" for "throws" twice, the fewest words; (b) leave it until the coordinator names it.
 2. P-160: the sentence could be deleted whole, a cut only, since the two steps' order is in "First ... Then". I chose the tense change, which changes fewer words. Alternative: delete it, which `words-subset.py` would check.
 3. F-252: a split into the reading at load and the withdrawal of an exclusion would bring each part nearer 600. No change asks for it.
-4. The new row's section: "10. Strings, maps and printing", beside row 846. Alternative: "11. Parallelism, exceptions and control flow", since the defect is an exception that escapes.
+4. The new row's section: "10. Strings, maps and printing", beside R-846. Alternative: "11. Parallelism, exceptions and control flow", since the defect is an exception that escapes.
 
 ## Questions for the curator
 

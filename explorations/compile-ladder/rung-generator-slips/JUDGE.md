@@ -1,6 +1,6 @@
 # Judge (refusal), rung G of climb batch 10 (rung-generator-slips)
 
-*The row numbers are the final ones the gather of climb batch 10 assigned; the rung wrote provisional 610 to 616, which are rows 627 to 633 (row 627 is the defect rung N found too).*
+*The row numbers are the final ones the gather of climb batch 10 assigned; the rung wrote provisional 610 to 616, which are R-627, R-628, R-629, R-630, R-631, R-632, R-633 (R-627 is the defect rung N found too).*
 
 Judged head: `0a954703a` (the test alone `bb9e71cda`, the library edit `acb36225c`, the skeptic's `SKEPTIC.md` `0a954703a`). Line numbers: base `9c9e823d5` where marked, otherwise `acb36225c`. Nothing was built or run for this ruling. I read the briefing slice, the net diff, the new test, `SKEPTIC.md`, the worker's structured result, the cited passages and precedents, and section 3's rung G of `explorations/coordinator/CLIMB-BATCH-10.md`.
 
@@ -46,22 +46,22 @@ The record's stop reads "A repair that changes a value walk prints, left with a 
    - It has three siblings outside G's files: `s.indices()` at `Library/Set.fss:154`, `Library/PrefixSet.fss:478` and `Library/CaseInsensitiveString.fss:27` (verified by grep). These are against `Specification/basic/traits.tex`, section "Method Declarations", `:493-497`.
    - No rung of this batch owns those files, and neither stage reads them. Walk accepts the call form, and the compiled path does not compile the components. So no program observes the defect: the home is a ledger row with the lines and the walk run.
 2. **The compiled `while` binding: right on the defect, wrong on the home.**
-   - Row 463 already holds the `if` form of the same gap: "Variable __cond is not defined", the compiler world's prelude declaring no `__cond` (`explorations/fortress-gap-ledger.md` row 463).
+   - R-463 already holds the `if` form of the same gap: "Variable __cond is not defined", the compiler world's prelude declaring no `__cond` (`explorations/fortress-gap-ledger.md` R-463).
    - The `while` form is the same defect in the next desugaring. `while binds <- expr do body end` becomes `while __whileCond(expr, fn (binds) => body) do end` (`ProjectFortress/src/com/sun/fortress/compiler/desugarer/PreTypeCheckDesugaringVisitor.java:306-317`), and no compiled prelude declares `__whileCond` (`grep` of `Library/CompilerLibrary.fsi`: none).
-   - The skeptic's probe binds over `Just`/`Nothing`, which the compiler library declares (row 463's note: `Library/CompilerLibrary.fsi:223-224`).
-   - It belongs as a note on row 463, not as a new row. Row 463's owed expected-failure test can hold both forms.
-3. **Row 433's note: right as measured.**
+   - The skeptic's probe binds over `Just`/`Nothing`, which the compiler library declares (R-463's note: `Library/CompilerLibrary.fsi:223-224`).
+   - It belongs as a note on R-463, not as a new row. R-463's owed expected-failure test can hold both forms.
+3. **R-433's note: right as measured.**
    - The desugarer emits `__bigOperator2` only for `BIG OP <| BIG OT <| f y | y <- ys |> | ys <- gg |>` (`PreTypeCheckDesugaringVisitor.java:141-185`, `:377-392`).
    - `Generator2Test`'s `BIG MAX[\ZZ32\] <|[\ZZ32\] SUM[\ZZ32\] ys | ys <- inits xs |>` (`ProjectFortress/tests/Generator2Test.fss:60`) is not that form. The worker's `println` at `__bigOperator2`'s start printed nothing for it (REPORT section 7).
-   - Row 433's "takes the fused path through them" is therefore not borne out under walk. A note is appended; the row is not rewritten.
-4. **Row 627's expected-failure test: right.** The gather places it on the merged tree after rung C's checker edit and shows it through `junit.sh`. If the merged checker accepts the program, the gather promotes it to a plain test.
+   - R-433's "takes the fused path through them" is therefore not borne out under walk. A note is appended; the row is not rewritten.
+4. **R-627's expected-failure test: right.** The gather places it on the merged tree after rung C's checker edit and shows it through `junit.sh`. If the merged checker accepts the program, the gather promotes it to a plain test.
 
 ## 4. What the worker got right, and one omission of its own
 
 - **Verified by the skeptic.** The 30 repairs and their precedents. The count table identical to the landed one. The distance 340 to 311, with 30 sites gone and one uncovered. The 27 sites left, each with a provisional row. The test committed alone first. The stages run once on `acb36225c`.
-- **Row 627.** Leaving the capture sites rather than renaming `G` is what the record's "where the only repair is a checker change, the site is left with a row" asks.
-- **Row 628.** Leaving the `Any` devices is measured.
-- **Omission: row 91.** REPORT section 5 does not cite row 91 for `NestedGenerator.reverse`. The base's `self.f(e)` is row 91's case exactly: a field holding a function invoked as `b.f(3)` is a method invocation, and the interpreter's diagnostic is "The number of parameters (0) does not match with the number of arguments (1)" (`explorations/fortress-gap-ledger.md` row 91). The specification passage is `Specification/basic/operators/juxtameaning.tex`, section "Juxtaposition", `:130-142`. The repair `(self.f)(e)` is row 91's own workaround.
+- **R-627.** Leaving the capture sites rather than renaming `G` is what the record's "where the only repair is a checker change, the site is left with a row" asks.
+- **R-628.** Leaving the `Any` devices is measured.
+- **Omission: R-91.** REPORT section 5 does not cite R-91 for `NestedGenerator.reverse`. The base's `self.f(e)` is R-91's case exactly: a field holding a function invoked as `b.f(3)` is a method invocation, and the interpreter's diagnostic is "The number of parameters (0) does not match with the number of arguments (1)" (`explorations/fortress-gap-ledger.md` R-91). The specification passage is `Specification/basic/operators/juxtameaning.tex`, section "Juxtaposition", `:130-142`. The repair `(self.f)(e)` is R-91's own workaround.
 - **Cost, disclosed.** The development run of the distance driver on the final code broke "Nothing is built or run twice on the same code". It is already in REPORT section 9, and nothing is to be redone.
 
 ## 5. Instructions for the repair round
@@ -100,18 +100,18 @@ The record's stop reads "A repair that changes a value walk prints, left with a 
    - **Section 5:**
      - In the `FilterGenerator2` bullet, add that the base's one static argument stopped walk, quoting from `SKEPTIC.md`, "The refusal": `Generic instantiation (size) mismatch, expected [R,L1,L2] got [R]` at base `:4639:189-209`. The head answers the seed's one theorem, asserted at `GeneratorDeclarations.fss:93`.
      - In the getters bullet, add the sibling count: none left in G's sections, three outside its files (`Library/Set.fss:154`, `Library/PrefixSet.fss:478`, `Library/CaseInsensitiveString.fss:27`), with the new row of step 6.
-     - In the `NestedGenerator.reverse` bullet, cite row 91 and `Specification/basic/operators/juxtameaning.tex`, section "Juxtaposition", as in section 4 above.
+     - In the `NestedGenerator.reverse` bullet, cite R-91 and `Specification/basic/operators/juxtameaning.tex`, section "Juxtaposition", as in section 4 above.
    - **Section 7:**
      - Replace "No value walk prints for a run that completes on the base changes. Five of the repaired declarations ..." with three statements:
        - Six repaired declarations stopped walk on the base and now print the value their bodies state.
        - One completing run's output changes: `MIMapReduceReduction[\String\](fn (a, b) => "x", 3).empty()` printed `3` on the base and now stops with the unification error on `$z:String`. Quote it from `SKEPTIC.md`, "The differentials". The program is ill-typed by `functions.tex`, "Function Applications", and by the api's comment (`Library/FortressLibrary.fsi:2126-2129`).
        - No completing run of a well-typed program changes.
      - Add the `FilterGenerator2.theorems` pair (base error, head `1`) to the list of differences.
-   - **Section 8:** add the row of step 6 after row 632.
+   - **Section 8:** add the row of step 6 after R-632.
    - **Section 10:**
      - Change "five" to "six" and name `FilterGenerator2.theorems` with line 93.
      - Add the `MIMapReduceReduction` change, with no assertion owed (this ruling, section 2).
-     - Add the getters' row, the note on row 463 and the note on row 433.
+     - Add the getters' row, the note on R-463 and the note on R-433.
    - **Section 12:**
      - In decision 1, change "five" to "six" and add `MIMapReduceReduction` under the same stop.
      - Add a decision 8, attributed to this ruling: `z:R` is kept and listed rather than reverted, and no test pins the refusal of the ill-typed construction. The rejected alternatives are reverting with a row, and a pin on walk's error.
@@ -119,10 +119,10 @@ The record's stop reads "A repair that changes a value walk prints, left with a 
    - **Throughout:** no `tmp/` path stands as a citation. A command that ran on a `tmp/` file may name it, and the quoted lines stay. Cite POSITIONS entries by bold title (for example "Reversible stops do not hold a batch"), never `POSITIONS.md:100`.
 6. **Correct record.** Make these changes to the recovered text, then write it as `explorations/compile-ladder/rung-generator-slips/record.md`.
    - **The FACTS entry:** replace "Five of the repaired defaults stopped walk on the base and now answer the specification's value; no completing run's output changed." with "Six of the repaired declarations stopped walk on the base and now answer the value their bodies state; the one completing run whose output changed is an ill-typed construction of `MIMapReduceReduction` with an identity that is not an `R`, which walk printed and now refuses (REPORT section 7)."
-   - **Row 627's notes:** add that the gather places the expected-failure test on the merged tree after rung C's checker edit and shows it through `junit.sh`, promoted to a plain test if the merged checker accepts it.
-   - **A note appended to row 433:** "Climb batch 10, rung G: under walk a `println` at `__bigOperator2`'s start printed nothing for `BIG MAX[\ZZ32\] <|[\ZZ32\] SUM[\ZZ32\] ys | ys <- inits l |>`, `Generator2Test`'s form (`ProjectFortress/tests/Generator2Test.fss:60`), nor for its filtered and clause forms; the desugarer emits `__bigOperator2` only for `BIG OP <| BIG OT <| f y | y <- ys |> | ys <- gg |>` (`ProjectFortress/src/com/sun/fortress/compiler/desugarer/PreTypeCheckDesugaringVisitor.java:141-185`, `:377-392`). So `Generator2Test` exercises the naive path, not the fusion pairs; only `tests/GeneratorDeclarations.fss`, calling `__bigOperator2` directly, reaches the fused arm (`compile-ladder/rung-generator-slips/REPORT.md` section 7)."
-   - **A note appended to row 463:** "Climb batch 10, rung G's skeptic: the `while` form is refused the same way. `while v <- (if n > 0 then Just[\ZZ32\](n) else Nothing[\ZZ32\] end) do ... end` gives 'Variable __whileCond is not defined.' compiled, where walk prints `6`; the desugaring is `while __whileCond(expr, fn (binds) => body) do end` (`ProjectFortress/src/com/sun/fortress/compiler/desugarer/PreTypeCheckDesugaringVisitor.java:306-317`; `Specification/basic/expressions/while.tex`, section 'While Loops'). The fix declares `__whileCond` beside `__cond` in the compiler world's prelude; the expected-failure test this row owes can hold both forms (`compile-ladder/rung-generator-slips/SKEPTIC.md`, 'The differentials')."
-   - **A new provisional row 633**, in the worker's row format:
+   - **R-627's notes:** add that the gather places the expected-failure test on the merged tree after rung C's checker edit and shows it through `junit.sh`, promoted to a plain test if the merged checker accepts it.
+   - **A note appended to R-433:** "Climb batch 10, rung G: under walk a `println` at `__bigOperator2`'s start printed nothing for `BIG MAX[\ZZ32\] <|[\ZZ32\] SUM[\ZZ32\] ys | ys <- inits l |>`, `Generator2Test`'s form (`ProjectFortress/tests/Generator2Test.fss:60`), nor for its filtered and clause forms; the desugarer emits `__bigOperator2` only for `BIG OP <| BIG OT <| f y | y <- ys |> | ys <- gg |>` (`ProjectFortress/src/com/sun/fortress/compiler/desugarer/PreTypeCheckDesugaringVisitor.java:141-185`, `:377-392`). So `Generator2Test` exercises the naive path, not the fusion pairs; only `tests/GeneratorDeclarations.fss`, calling `__bigOperator2` directly, reaches the fused arm (`compile-ladder/rung-generator-slips/REPORT.md` section 7)."
+   - **A note appended to R-463:** "Climb batch 10, rung G's skeptic: the `while` form is refused the same way. `while v <- (if n > 0 then Just[\ZZ32\](n) else Nothing[\ZZ32\] end) do ... end` gives 'Variable __whileCond is not defined.' compiled, where walk prints `6`; the desugaring is `while __whileCond(expr, fn (binds) => body) do end` (`ProjectFortress/src/com/sun/fortress/compiler/desugarer/PreTypeCheckDesugaringVisitor.java:306-317`; `Specification/basic/expressions/while.tex`, section 'While Loops'). The fix declares `__whileCond` beside `__cond` in the compiler world's prelude; the expected-failure test this row owes can hold both forms (`compile-ladder/rung-generator-slips/SKEPTIC.md`, 'The differentials')."
+   - **A new provisional R-633**, in the worker's row format:
      - Claim: three library getters invoked with `()`: `s.indices()` at `Library/Set.fss:154`, `Library/PrefixSet.fss:478` and `Library/CaseInsensitiveString.fss:27` at `9c9e823d5`. Walk runs them (`CaseInsensitiveString("abc").indices` gives `[0,1,2]` on both trees), and neither stage reads those components.
      - Status: NEGATIVE-VERIFIED.
      - Class: library slip.
@@ -134,12 +134,12 @@ The record's stop reads "A repair that changes a value walk prints, left with a 
 7. **Write and commit.** Write `REPORT.md` and `record.md` with the Write tool. If the harness refuses either, say so, and carry the full corrected texts in the structured result (`reportText`, `recordText`) without routing around the refusal. Commit what was written ("Rung G repair round: REPORT and record after the judge's ruling", the shared prefix's two footer lines), and push.
 8. **The structured result.**
    - `stopsMet`, the second entry: the stop "A repair that changes a value walk prints". Evidence: `Library/FortressLibrary.fss:1383`, `:1398`, `:1400-1401`, `:3583`, `:3633`, `:4641`, and `MIMapReduceReduction` at `:3525` with `Library/FortressLibrary.fsi:2129`. `liftedBy`: "explorations/coordinator/POSITIONS.md, Reversible stops do not hold a batch".
-   - The first entry (row 627) stays, with `liftedBy` cited the same way.
+   - The first entry (R-627) stays, with `liftedBy` cited the same way.
    - `forPavol`:
      - The six walk stops and the `MIMapReduceReduction` change, kept under this ruling's reading and reversible by leaving them with rows.
      - The worker's rows 627 to 632 items as written.
-     - Row 633.
-     - Row 632's fork.
+     - R-633.
+     - R-632's fork.
 
 ## 6. For Pavol, out of the loop
 

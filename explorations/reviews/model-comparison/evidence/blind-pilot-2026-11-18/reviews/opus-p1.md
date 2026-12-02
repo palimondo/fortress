@@ -1,4 +1,4 @@
-# Review: the comprises cast and the returned `self` (rows 991, 695)
+# Review: the comprises cast and the returned `self` (R-991, R-695)
 
 ## 1. Findings
 

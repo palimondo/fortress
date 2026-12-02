@@ -6,7 +6,7 @@ Target beyond the chapter: the primitives that `../reference/nydhal-dyalog/micro
 
 ## Scope
 
-In: every primitive of the chapter applied to simple numeric arrays of rank 0, 1, 2. Out, with a `note(...)` line in `Rung3.fss` naming the reason: nested arrays (Ex 4, 9–17, 20, 23, 26, 35, 37, 38, 44, 49, 50, 52, 59; also `⍳3 4` in Ex 19 and `⍸` of a matrix in Ex 34, whose results are nested), character arrays (Ex 3 second line, 21, 22, 31, 32, 40–43, 56, 57), `⎕` names and `]` commands (Ex 1, 2), dyadic `?` (Ex 2, 24, 89 — bind the matrix the book printed instead, as rung 2 did), `⊖⍤1` and `⊖[1]` (Ex 7; rank operator is rung 4, bracket axis is out), dfns (Ex 44, 79, 80; rung 4), `¨` (Ex 49, 50; rung 5), the tacit `tally ← +/=⍨` (Ex 47, 48; rung 7), an array used as a function `1⍨` (Ex 45, 46; not a function in this design), `⍴⍨` with a run-time shape `5⍴⍨⍴m` (Ex 51; gap row 47).
+In: every primitive of the chapter applied to simple numeric arrays of rank 0, 1, 2. Out, with a `note(...)` line in `Rung3.fss` naming the reason: nested arrays (Ex 4, 9–17, 20, 23, 26, 35, 37, 38, 44, 49, 50, 52, 59; also `⍳3 4` in Ex 19 and `⍸` of a matrix in Ex 34, whose results are nested), character arrays (Ex 3 second line, 21, 22, 31, 32, 40–43, 56, 57), `⎕` names and `]` commands (Ex 1, 2), dyadic `?` (Ex 2, 24, 89 — bind the matrix the book printed instead, as rung 2 did), `⊖⍤1` and `⊖[1]` (Ex 7; rank operator is rung 4, bracket axis is out), dfns (Ex 44, 79, 80; rung 4), `¨` (Ex 49, 50; rung 5), the tacit `tally ← +/=⍨` (Ex 47, 48; rung 7), an array used as a function `1⍨` (Ex 45, 46; not a function in this design), `⍴⍨` with a run-time shape `5⍴⍨⍴m` (Ex 51; gap R-47).
 
 ## Values and results
 
@@ -31,7 +31,7 @@ Dyadic, new or extended. "s" is a scalar, "V" a vector, "M" a matrix; a rank pai
 | `~` | without; monadic NOT | `aplWithout`, `aplNot` | (V,V)→V, (V,s)→V; monadic s, V, M |
 | `,` | catenate last (Ex 72) | `aplCat` (exists for s/V) | add (M,M), (M,V), (V,M), (M,s) |
 | `⍪` | catenate first (Ex 73); monadic table | `aplCatFirst`, `aplTable` | (M,M), (V,M), (M,V); monadic V→M n×1, s→M 1×1 |
-| `= ≠ < ≤ > ≥` | comparisons, 0/1 results, scalar extension | `opr` (all six are in the table; `=` and `≤` exist for (V,V)) | each: (V,V), (s,V), (V,s), (M,M), (s,M), (M,s). NOT (s,s): the library's Boolean `=` stays (row 41) |
+| `= ≠ < ≤ > ≥` | comparisons, 0/1 results, scalar extension | `opr` (all six are in the table; `=` and `≤` exist for (V,V)) | each: (V,V), (s,V), (V,s), (M,M), (s,M), (M,s). NOT (s,s): the library's Boolean `=` stays (R-41) |
 | `∧ ∨` | and, or on 0/1 | `opr` (in table) | same six |
 | `⌈ ⌊` | max, min | `MAX`/`MIN` (exist for V) | add (M,M), (s,M), (M,s), (V,s) |
 | `× ÷ + - *` | arithmetic on matrices | `opr` (exist for s/V) | `×` `÷` `-` `*`: (M,M), (s,M), (M,s); `+`: (M,s) (the others exist or are the library's own) |
@@ -45,7 +45,7 @@ Write the 36 comparison overloads and the 12 `∧ ∨` ones through three privat
 ## The grammar
 
 - One rule per glyph per arity, in the existing style, in the existing position (dyadic rules above the reductions, reductions above compress, monadic rules below). `↑` and `↓` with two numerals go with the `⍴`/`⌷` rules at the top of `AplE`.
-- `|` will need the backtick escape (`` `| ``, gap row 17 lists it); `<` and `>` may collide with the template delimiters `<[` `]>` — probe both before writing the rules, and record what is found.
+- `|` will need the backtick escape (`` `| ``, gap R-17 lists it); `<` and `>` may collide with the template delimiters `<[` `]>` — probe both before writing the rules, and record what is found.
 - **Commute `⍨`.** Add a nonterminal `AplDy :Expr:=` whose alternatives are the dyadic glyphs and whose templates are host lambdas: `× => <[ fn (x, y) => x × y ]>`, `↑ => <[ fn (x, y) => aplTake(x, y) ]>`, and so on for `× ÷ + - * ⌈ ⌊ = ≠ < ≤ > ≥ ∧ ∨ ↑ ↓ ⌽ ⊖ ⍳ ∊ ∪ ∩ ~ | , ⍪ ⍟`. Then two rules ahead of the plain dyadic ones: `l:AplAtom SPACE f:AplDy ⍨ SPACE r:AplE => <[ (f)((r), (l)) ]>` and `f:AplDy ⍨ SPACE r:AplE => <[ (f)((r), (r)) ]>`. A glyph used directly still expands to the operator; a glyph handed to an operator becomes a function value. This is the shape rungs 4, 5 and 6 will reuse for `/ ¨ ⍤ ∘. .`, so it is worth getting right now; report whether the untyped lambda dispatches on the argument ranks at the call.
 - **Reshape with an expression shape.** `(a,b)⍴x` where `a` and `b` are expressions (the program writes `(n,NE)⍴…`): one rule `( SPACE a:AplE SPACE , SPACE b:AplE SPACE ) SPACE ⍴ SPACE r:AplE => <[ aplReshapeM((a), (b), (r)) ]>` placed with the `⍴` rules. The rank is read from the comma count, the same trick as counting numerals; a vector-valued `a` fails at the call with no applicable overload — note it.
 

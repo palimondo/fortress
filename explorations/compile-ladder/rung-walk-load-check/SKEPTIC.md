@@ -1,24 +1,24 @@
 # Skeptic: rung K, walk's load check (first judgement)
 
-*Row numbers are the final ones, assigned at climb batch 9's gather: the rung's provisional 588 is row 596.*
+*Row numbers are the final ones, assigned at climb batch 9's gather: the rung's provisional 588 is R-596.*
 
 Judged head: `6e192f7f33c6c73ea43853990575bde85d7107af` on `wip/rung-walk-load-check`.
 
-Verdict: **approved, with required corrections.** The three pieces do what the report says, each test was committed alone and seen failing on the base's code before its fix, and the suite run is of the head's code. The corrections are to the record: row 551 is repaired for the main component's clauses only. Two programs of mine show row 551's wrong dispatch still under walk at the head, and the report says the row's own scope is repaired. Three other statements of the report are also wrong.
+Verdict: **approved, with required corrections.** The three pieces do what the report says, each test was committed alone and seen failing on the base's code before its fix, and the suite run is of the head's code. The corrections are to the record: R-551 is repaired for the main component's clauses only. Two programs of mine show R-551's wrong dispatch still under walk at the head, and the report says the row's own scope is repaired. Three other statements of the report are also wrong.
 
 ## 1. The order of work (check 3)
 
 Read in the worker's transcript (`agent-a96efb9f64cf35a36.jsonl`), by time (UTC) and call id:
 
-- `bc4ca0888` (21:50:31, `jCqPSp`): the promoted `GenericBesidePlainTwoBounds.fss`, alone. It was seen failing at 21:50:08 (`gN4yeG`, harness header `tree fa14a190c`): ` UNEXPECTED exception` / `with generic type, at least one pair of parameters must have excluding types` / `Tests run: 1,  Failures: 1,  Errors: 0`. That is before row 552's edit (22:11) and its build (22:12-22:13).
+- `bc4ca0888` (21:50:31, `jCqPSp`): the promoted `GenericBesidePlainTwoBounds.fss`, alone. It was seen failing at 21:50:08 (`gN4yeG`, harness header `tree fa14a190c`): ` UNEXPECTED exception` / `with generic type, at least one pair of parameters must have excluding types` / `Tests run: 1,  Failures: 1,  Errors: 0`. That is before R-552's edit (22:11) and its build (22:12-22:13).
 - `f7731ce05` (21:55:32): the key alone. It was built at 21:52 (`4EBW79`) and shown on the stand-ins at 21:54:22 (`77BxHi`) and 21:55:06 (`Hnpwj2`): `Tests run: 10,  Failures: 6`, the six red ones being `XXXKeyRefused`, `KeyLoads`, `XXXKeyRefusedOther`, `KeyRefusedOther`, `KeyRunThrowsMessage` and `XXXKeyRunFails`, as the report's section 3 lists them.
 - `88af50016` (21:56:41, `xUXZzJ`): `ComprisesUnlistedExtender.fss` and `.test` alone. They were seen failing at 21:56:16 on the key's commit, walk unchanged (`goSB4s`): `f(S)` / ` Missing expected refusal at load` / `Tests run: 1,  Failures: 1`.
-- `c6aa596cd` (22:16:59): `GenericBesidePlainOverlapShapes.fss` alone, before the fix commit `4b2d97c75` (22:17:40). It was **written after row 552's edit was built** (build at 22:12:14-22:13:40, `Bf1DbQ`; test at 22:16:27, `wuMzjZ`). It was run in the rung's base copy (`FORTRESS_HOME=/home/user/fortress-walkload-base`, header `tree fa14a190c`): ` UNEXPECTED exception` / `with generic type, ...` / `Tests run: 1,  Failures: 1`.
+- `c6aa596cd` (22:16:59): `GenericBesidePlainOverlapShapes.fss` alone, before the fix commit `4b2d97c75` (22:17:40). It was **written after R-552's edit was built** (build at 22:12:14-22:13:40, `Bf1DbQ`; test at 22:16:27, `wuMzjZ`). It was run in the rung's base copy (`FORTRESS_HOME=/home/user/fortress-walkload-base`, header `tree fa14a190c`): ` UNEXPECTED exception` / `with generic type, ...` / `Tests run: 1,  Failures: 1`.
 - `0cf9834c1` (22:43:40): `ComprisesGenericChildUnlistedExtender` alone. It was **written after the closure check had been built four times** (22:20 to 22:40). Its failure was seen at 22:43:05 (`6VkM6k`) with the key's `FileTests` classes over the base's walk: ` Missing expected refusal at load` / `Tests run: 1,  Failures: 1`. Its first version, which declared `f(x: A)` beside `f(x: B)`, was refused on the base for that unrelated pair (22:42:27, `xdSLgW`) and was rewritten. The report does not say so.
 - `524852baf` (22:47:08): the closure check. The last build of the code was at 22:44:43-22:46:18 (`nFMXYK`), with no edit after it. The 22-file run at 22:46:26 (`5ENrR1`) gave `OK (22 tests)`.
 - The interpreter suite was run once, after the last code commit, on `code 524852baf` (tree `6e192f7f3`, `tmp/rung-walk-load-check/corpus-0.log` and `corpus-1.log`): `OK (246 tests)` and `OK (243 tests)`, each ending `EXIT=0`.
 
-The build in the worktree (`BuildEnvironments.class` 22:46:09, `FileTests.class` 22:46:16) is the head's code. Every fix had a test that was seen failing before the fix was first built: `GenericBesidePlainTwoBounds` for row 552 and `ComprisesUnlistedExtender` for row 551. The two later tests were seen failing on the base's code before their fix commits, though after the fixes were built. That is a finding, not a ground to refuse.
+The build in the worktree (`BuildEnvironments.class` 22:46:09, `FileTests.class` 22:46:16) is the head's code. Every fix had a test that was seen failing before the fix was first built: `GenericBesidePlainTwoBounds` for R-552 and `ComprisesUnlistedExtender` for R-551. The two later tests were seen failing on the base's code before their fix commits, though after the fixes were built. That is a finding, not a ground to refuse.
 
 ## 2. The key against the compiled harness's keys
 
@@ -50,7 +50,7 @@ The check implements the text's three forms:
 - a trait whose own clause lists only such types (`closedAndCovered`);
 - a generic trait that at least one trait or object extends, every immediate extender being below a listed type, with the static arguments substituted by position.
 
-The last is as `everyKnownSubtypeListed` reads it, with one difference. It substitutes by position where the checker compares spellings (row 489), so it is more exact than the checker.
+The last is as `everyKnownSubtypeListed` reads it, with one difference. It substitutes by position where the checker compares spellings (R-489), so it is more exact than the checker.
 
 My programs (`tmp/rung-walk-load-check/skeptic/`): walk with `bin/fortress P.fss` at the head and in `/home/user/fortress-walkload-base`; the compiled path with `fortress compile` and `fortress run` in the base copy, since the rung changes nothing the compiled path reads and the worktree's `bytecode_cache` is empty after its `ant compileAll`.
 
@@ -61,8 +61,8 @@ My programs (`tmp/rung-walk-load-check/skeptic/`): walk with `bin/fortress P.fss
 | `SkGenericChildDeep`: `M extends N[\M\]` unlisted, `N8 extends M` listed | refused, "...immediate subtype N ...; M extends it and is a subtype of none of the types the clause lists" | `loaded` | refused at N |
 | `SkGenericObjectChild`: `object Odd[\T\]() extends Opt[\T\]` beside the listed `Sm[\T\]`, `Nn[\T\]` (the shape of the library's `Reflect`) | refused, "Opt ... Odd" | `loaded` | refused, same |
 | `SkCrossUnlisted`: `S comprises { U, V }` in the program's own component `SkClosedLib`, `object Z extends S` in main | `f(S)` | `f(S)` | refused, "Invalid comprises clause: SkClosedLib.S has a comprises clause but its immediate subtype Z is not eligible to extend it" |
-| `SkNonMain551`: row 551's own set, all in the program's own component `SkLib551`, called from main | `f(S)` | `f(S)` | `SkLib551.fss` refused, "S ... Z" and "T ... Z" (4 errors) |
-| `SkObjExpr551`: row 551's set in main with `z = object extends { S, T } end` | `f(S)` | `f(S)` | checker passes; code generation "emitDesc of type AND(S,T) failed" |
+| `SkNonMain551`: R-551's own set, all in the program's own component `SkLib551`, called from main | `f(S)` | `f(S)` | `SkLib551.fss` refused, "S ... Z" and "T ... Z" (4 errors) |
+| `SkObjExpr551`: R-551's set in main with `z = object extends { S, T } end` | `f(S)` | `f(S)` | checker passes; code generation "emitDesc of type AND(S,T) failed" |
 | `SkGenericChildListed`: adds `Expr[\T\] comprises { IntE, BoolE }`, `IntE extends Expr[\ZZ32\]` | `n8 n16 no` | `n8 n16 no` | refused, "IntE is included in the comprises clause of Expr but IntE does not extend Expr[\T\]" |
 
 The first five rows agree with the checker, and the repair is right for them.
@@ -71,7 +71,7 @@ The rows `SkCrossUnlisted`, `SkNonMain551` and `SkObjExpr551` are the fourth out
 - the first two because the check reads only the main component's clauses (`BuildEnvironments.java:1186`);
 - the third because object expressions are not read.
 
-`SkNonMain551` is row 551's own program. Row 551's note reads "the closure is row 487's across components and this row's within one". "Within one" means one component, any component. So row 551 is not closed by this rung, and decision 6's sentence "Reading the main component's clauses repairs row 551, whose own scope is one component" is wrong.
+`SkNonMain551` is R-551's own program. R-551's note reads "the closure is R-487's across components and this row's within one". "Within one" means one component, any component. So R-551 is not closed by this rung, and decision 6's sentence "Reading the main component's clauses repairs R-551, whose own scope is one component" is wrong.
 
 `SkGenericChildListed` is the clause's other half, which the report lists as not checked. The text ("these statements hold of each instantiation") refuses it.
 
@@ -110,17 +110,17 @@ Each passage was read in full: `overloading.tex` sections "Principles of Overloa
 Each comment line says what its section says. Each file has one comment line and no line citation. Each `.test` holds one `load_exception_contains` key.
 
 The compiled path on copies of the five programs:
-- row 534's: "A functional which takes a single parameter of a parametric type bound by Any cannot be overloaded."
-- row 544's: "Invalid overloading of tag in trait V".
-- row 549's: "There are multiple declarations of tie with the same parameter type: (Wide, Wide)".
-- row 22's: compiles and runs, printing `Value`, rc=0. The compiled prelude's `Number` has no `comprises` clause (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:510`).
-- row 487's: "Integral is undefined".
+- R-534's: "A functional which takes a single parameter of a parametric type bound by Any cannot be overloaded."
+- R-544's: "Invalid overloading of tag in trait V".
+- R-549's: "There are multiple declarations of tie with the same parameter type: (Wide, Wide)".
+- R-22's: compiles and runs, printing `Value`, rc=0. The compiled prelude's `Number` has no `comprises` clause (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:510`).
+- R-487's: "Integral is undefined".
 
-So the report's sentence on row 22's program and the team tests, "The text refuses each of them, and so does the checker", holds for the checker over the one library (`Library/FortressLibrary.fss:360-361`), not for the compiled run.
+So the report's sentence on R-22's program and the team tests, "The text refuses each of them, and so does the checker", holds for the checker over the one library (`Library/FortressLibrary.fss:360-361`), not for the compiled run.
 
 The specification's prose does not close `Number`. `Specification/basic-lib/numbers.tex`, at "They are siblings under the trait Number", names the number types as siblings and gives no clause. The closure is the library's. `Exception`'s closure is the prose's: `exceptions.tex`, "Every exception is a subtype of either type CheckedException or UncheckedException".
 
-`tests/extendNumber.fss:15` carries the team's comment "We ought to be able to extend the builtin type Number." This is against the clause the library has had since 2012 (`comprises { RR64 }` at `a874948ac`, `Library/FortressLibrary.fss:349-352`). Row 596's proposed repair, editing that team test, runs against its stated intent.
+`tests/extendNumber.fss:15` carries the team's comment "We ought to be able to extend the builtin type Number." This is against the clause the library has had since 2012 (`comprises { RR64 }` at `a874948ac`, `Library/FortressLibrary.fss:349-352`). R-596's proposed repair, editing that team test, runs against its stated intent.
 
 ## 6. Library types and team tests at load
 
@@ -141,11 +141,11 @@ The 489 tests are the 479 `.fss` files of the base plus `concurrentPrinting.sh` 
 
 ## 8. Required corrections
 
-1. Row 551 is not closed by this rung. The record says it is repaired for the main component's clauses only. The row stays open (or a new row is opened) for two cases, quoting `SkNonMain551` and `SkObjExpr551` (both print `f(S)` under walk at `6e192f7f3`):
+1. R-551 is not closed by this rung. The record says it is repaired for the main component's clauses only. The row stays open (or a new row is opened) for two cases, quoting `SkNonMain551` and `SkObjExpr551` (both print `f(S)` under walk at `6e192f7f3`):
    - a clause and its unlisted extender in another component of the program;
    - an object expression that extends a closed trait unlisted.
 
-   Decision 6's sentence in the report ("Reading the main component's clauses repairs row 551, whose own scope is one component") is corrected to say this.
-2. The report's section 5 sentence "The text refuses each of them, and so does the checker", and the matching divergence for row 22's program and the team tests, say that the compiled run of row 22's program prints `Value`. The compiled prelude's `Number` is open (`CompilerBuiltin.fss:510`), and the checker refuses the program only over the one library.
+   Decision 6's sentence in the report ("Reading the main component's clauses repairs R-551, whose own scope is one component") is corrected to say this.
+2. The report's section 5 sentence "The text refuses each of them, and so does the checker", and the matching divergence for R-22's program and the team tests, say that the compiled run of R-22's program prints `Value`. The compiled prelude's `Number` is open (`CompilerBuiltin.fss:510`), and the checker refuses the program only over the one library.
 3. Decision 3 and section 3 of the report say that a failure while top-level variables are initialized counts as a refusal at load (`Driver.java:244`; `SkKeyTopInit`).
 4. The report's step 7 says that the first version of `ComprisesGenericChildUnlistedExtender` was refused on the base for its unrelated `f(x: A)`, `f(x: B)` pair and was rewritten. Steps 5 and 7 say each test was written after its fix was built.

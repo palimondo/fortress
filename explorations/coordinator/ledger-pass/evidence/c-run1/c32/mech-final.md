@@ -1,6 +1,6 @@
 # Mechanical check of c32, the judge's files, base c124c6b65
 
-## Row 37, rewritten (806 characters)
+## R-37, rewritten (806 characters)
 - lengths: row 806 of 1,200, claim 144 of 300, notes 502 of 700
 - reproducer `none`: exists
 - citations:
@@ -9,7 +9,7 @@
 - in the old line, not in the new: `Library/FortressLibrary.fss:3032`
 - every check passes
 
-## Row 101, rewritten (1031 characters)
+## R-101, rewritten (1031 characters)
 - lengths: row 1031 of 1,200, claim 186 of 300, notes 686 of 700
 - reproducer `none`: exists
 - citations:
@@ -23,7 +23,7 @@
 - in the old line, not in the new: `3aea3da53`, `Overloading of BIG CUP[\Key,Val\]():…/Library/Map.fss:197 and BIG CUP[\R extends StandardTotalOrder[\R\]\]():…/Library/Set.fss:115 fails because…`, `cdd25b95d`
 - every check passes
 
-## Row 199, rewritten (986 characters)
+## R-199, rewritten (986 characters)
 - lengths: row 986 of 1,200, claim 225 of 300, notes 675 of 700
 - reproducer `none`: exists
 - citations:
@@ -34,9 +34,9 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 37: row 37: rewritten (806 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 101: row 101: rewritten (1031 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 199: row 199: rewritten (986 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 37: R-37: rewritten (806 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 101: R-101: rewritten (1031 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 199: R-199: rewritten (986 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 3 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

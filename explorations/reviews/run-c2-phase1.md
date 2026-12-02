@@ -38,7 +38,7 @@ Three faults, none fatal, and all of the same family as round one's — a
 measurement quoted where the tree holds a different one.
 
 1. **The cost claim rests on an unstated assumption about which host it ran
-   on, and the tree's own comparison points the other way.** `gaps.md` row 165
+   on, and the tree's own comparison points the other way.** `gaps.md` R-165
    and `design.md`'s "Numerics and cost" say the step is "about 1.1×" round
    one's. The four check outputs in `checks/` say round one took 855 s and
    353 s and round two 610 s and 247 s for the same work — round two **1.4×
@@ -48,7 +48,7 @@ measurement quoted where the tree holds a different one.
    in the tree establishes either. The assumption may be right; it is stated
    as fact, and the one comparison a reader can make unaided is the one that
    is not drawn.
-2. **Row 165's cited outputs do not exist, and the ones that do disagree with
+2. **R-165's cited outputs do not exist, and the ones that do disagree with
    it.** The row cites "outputs `.threads1.out`/`.threads4.out`"; no such file
    is in `probes/`. The committed `q03_heads.out` and `q03e_heads_rowsb.out`
    record 26.0 s and 28.8 s where the row quotes 12.6 s, and a ratio of 1.78
@@ -109,7 +109,7 @@ FAIL: MicroGptFlat checks: 1 FAIL
 ```
 
 and exits **1** (`failcheck/fail_exit.txt`). This is what round one lacked and
-what the brief asked for; gap row 164 states it correctly.
+what the brief asked for; gap R-164 states it correctly.
 
 **Timing, round two against round one, as the tree records it.** Both rounds'
 checks do the same work (round one also ran the four single-document steps,
@@ -131,7 +131,7 @@ Round two is faster than round one on every one of these, by a consistent
 ~1.4×, and the consistency across six independent quantities is itself weak
 evidence that the two runs sat on comparable hardware. `design.md` reads the
 same numbers the other way by assuming its host was the faster one round one's
-reviewer used. See §5 row 165 and §8.
+reviewer used. See §5 R-165 and §8.
 
 ## 2. Constraint compliance
 
@@ -144,7 +144,7 @@ reviewer used. See §5 row 165 and §8.
 | 5. line budget before and after | yes, and exact | my own count (blank and comment-only lines excluded, a trailing comment counted): model 82, vocabulary 163, loaders 101, check 87, total 433; round one 273 + 151 = 424. Identical to `design.md`'s table to the line. (The brief's own "283" for round one is 10 higher than this rule gives.) The model is 82 against the target of 50, with nine named reasons, each traceable. One decomposition inside it is wrong: `design.md` says "the step is 30 … and the rest 52"; the step (`:56-81`) is 24 code lines and the rest 58. The Dyalog side of that sentence, 16 and 9, is right |
 | 6. the tour with three columns | yes | `tour.md` and `tour.html`: 28 rows for the Dyalog's 25 lines (L7 and L8 split into their five dfns), each with formula in TeX, the Dyalog line, the Fortress line(s) as Fortify SVG with the ASCII beneath, and a note. See §7 |
 | the survey table with line numbers | yes | `design.md` "The shipped array algebra, surveyed before design": 16 rows with line numbers, plus an "Absent" table of 11 rows. Spot-checked against `Library/FortressLibrary.fss`: `Vector` 2189, `scale` 2197, `pmul` 2198, `dot` 2200, `DOT` 2261, `Matrix` 2497, `scale` 2505, `mul` 2506, `t()` 2559, matrix products 2621-2653, `map`/`ivmap` 2135/2137 — all correct |
-| the alternatives, two forms each, with probes, renders and a recorded rejection | yes | row lift: three forms in `probes/q02_rowlift.fss` (+ `q02b`–`q02d`), (b) shipped, (a)/(c) rejected on cost, the APL base's rank-by-result form rejected on gap row 157. Elementwise: operators (`q01_algebra.fss`) against a wrapper (`q01b_wrapper.fss`), wrapper rejected. Attention: rank-3 views (`q03_heads.fss` and four variants) against round one's block loops, rank-3 shipped despite being dearer on the block. Renders in `probes/render/` (`r01_lines.png`, `r02_names.png`, `r05_forms.png`). Each rejection is in `design.md` with its reason |
+| the alternatives, two forms each, with probes, renders and a recorded rejection | yes | row lift: three forms in `probes/q02_rowlift.fss` (+ `q02b`–`q02d`), (b) shipped, (a)/(c) rejected on cost, the APL base's rank-by-result form rejected on gap R-157. Elementwise: operators (`q01_algebra.fss`) against a wrapper (`q01b_wrapper.fss`), wrapper rejected. Attention: rank-3 views (`q03_heads.fss` and four variants) against round one's block loops, rank-3 shipped despite being dearer on the block. Renders in `probes/render/` (`r01_lines.png`, `r02_names.png`, `r05_forms.png`). Each rejection is in `design.md` with its reason |
 | the two outputs under the required names | yes | `checks/round2_threads1.txt`, `checks/round2_threads4.txt`; round one's `threads1.txt`/`threads4.txt` kept |
 | reading restricted to the allowed list | yes, with one procedural violation | §6 |
 
@@ -180,17 +180,17 @@ Departures, and whether they are recorded:
 
 | # | departure | recorded |
 |---|---|---|
-| 1 | Adam's association is numpy's, `(α m̂)/(√v̂ + ε)`, not the Dyalog's `α (m̂/(ε + √v̂))` | yes — `tour.md` row 27's note, and round one's `design.md`. Right choice: the goldens are numpy's |
-| 2 | the corpus pads with BOS where `↑` pads with 0 | yes — `tour.md` row 10's note, with the reason it cannot matter. Round one's `design.md` did not say this; round two's tour does |
-| 3 | `pos` is `r MOD blockSize`, not a cyclic reshape `N⍴⍳BLK` | yes — `tour.md` row 11 |
-| 4 | the per-head cells are a rank-3 array of `B·NH` planes where the Dyalog has a rank-4 array `(B,NH,BLK,HD)` | partly — `tour.md` row 14 and `design.md` call it "a rank-3 view", so the shape is stated, but neither says in so many words that the Dyalog's leading two axes are fused. The `⍤2` operations only see the trailing two axes, so nothing computed differs |
+| 1 | Adam's association is numpy's, `(α m̂)/(√v̂ + ε)`, not the Dyalog's `α (m̂/(ε + √v̂))` | yes — `tour.md` R-27's note, and round one's `design.md`. Right choice: the goldens are numpy's |
+| 2 | the corpus pads with BOS where `↑` pads with 0 | yes — `tour.md` R-10's note, with the reason it cannot matter. Round one's `design.md` did not say this; round two's tour does |
+| 3 | `pos` is `r MOD blockSize`, not a cyclic reshape `N⍴⍳BLK` | yes — `tour.md` R-11 |
+| 4 | the per-head cells are a rank-3 array of `B·NH` planes where the Dyalog has a rank-4 array `(B,NH,BLK,HD)` | partly — `tour.md` R-14 and `design.md` call it "a rank-3 view", so the shape is stated, but neither says in so many words that the Dyalog's leading two axes are fused. The `⍤2` operations only see the trailing two axes, so nothing computed differs |
 | 5 | `dX1 = dQ wq + dK wk + dV wv` groups left, `((a+b)+c)`; the Dyalog's `(dQ+.×wq)+(dK+.×wk)+dV+.×wv` groups right | no. Below every tolerance here (the gradient agrees with the numpy golden to 1.1e-16), and numpy's own grouping is the left one, so the program is right and the Dyalog line is the odd one; it is still an undeclared difference in an arithmetic order, in the one place the Dyalog parenthesises explicitly |
-| 6 | the views are more than the Dyalog's (`v←{…⍴P[…]}` copies; `viewAt` does not) | yes — `tour.md` row 9, `design.md` |
+| 6 | the views are more than the Dyalog's (`v←{…⍴P[…]}` copies; `viewAt` does not) | yes — `tour.md` R-9, `design.md` |
 | 7 | the reductions are the library's parallel `SUM`/`BIG MAX` where round one and the Dyalog wrote index sums | yes — `design.md` "Numerics and cost" |
-| 8 | `gWTE`/`gWPE` spell the transpose `transpose(onehot(…))` and not `^T` | yes — `tour.md` row 25, gap rows 144/158 |
+| 8 | `gWTE`/`gWPE` spell the transpose `transpose(onehot(…))` and not `^T` | yes — `tour.md` R-25, gap R-144/R-158 |
 
 Nothing else differs. The tour's note column is accurate on every row I
-checked; the one row whose note is silent where it should not be is row 21
+checked; the one row whose note is silent where it should not be is R-21
 (§7).
 
 ## 4. Code quality against the run's own design
@@ -257,9 +257,9 @@ and checked five spec citations.
 |---|---|---|
 | 156 | a `nat`-generic function is not a value; three diagnostics | read; the three diagnostics appear verbatim in the committed outputs — the unification error in `q02c2` (`Any`) and `q02c5` (arrow), "has no type information" in `q02c4`, and the NPE at `GenericFunctionOrConstructor.applyInnerPossiblyGeneric:52` in `q02b`. **confirmed (by the committed outputs)** |
 | 157 | `Any` in a `nat`-generic signature is `InterpreterBug: Missing visitor … AnyType`; the overload symptom differs | read, `q02c3_genericplain_any.out` and `q02d_rankbyresult.out` carry the message. **confirmed (by the committed outputs)** |
-| 158 | a parenthesised call followed by `^T` is still the row-144 error | read, cited to `q04a_varargs` (5) and `q04f_callsuper` (3), both with outputs. **confirmed (by the committed outputs)** |
+| 158 | a parenthesised call followed by `^T` is still the R-144 error | read, cited to `q04a_varargs` (5) and `q04f_callsuper` (3), both with outputs. **confirmed (by the committed outputs)** |
 | 159 | two generic `opr` declarations of one operator are rejected unless a parameter pair excludes | **re-run here**: `rvw_q05_genericpair.out` reproduces the message word for word — "have parameters with generic type, at least one pair of parameters must have excluding types". Spec citation `basic/overloading.tex:100-105` is right ("it is an error for their static parameters to differ"). **confirmed** |
-| 160 | the prefix `SUM v` works on a library vector, unlike the prefix `BIG MAX` of row 102 | **re-run here**: `rvw_q04b_prefixsum.out` prints `6.0` for both forms. Spec citation `reductions.tex:82-91` is right (`Σ g ≡ Σ[x ← g] x`). **confirmed** |
+| 160 | the prefix `SUM v` works on a library vector, unlike the prefix `BIG MAX` of R-102 | **re-run here**: `rvw_q04b_prefixsum.out` prints `6.0` for both forms. Spec citation `reductions.tex:82-91` is right (`Σ g ≡ Σ[x ← g] x`). **confirmed** |
 | 161 | a varargs function over runtime-typed matrices takes nine matrices of five shapes | read, `q04a_varargs.out` shows it. **confirmed (by the committed output)** |
 | 162 | one `opr` generic in the index type serves all three ranks | read, `q01_algebra.out`; and the whole vocabulary is the demonstration. **confirmed** |
 | 163 | a top-level tuple binding of literals binds every name | read, `q04d_toplevel.out`. **confirmed (by the committed output)** |
@@ -272,12 +272,12 @@ Spec citations checked and correct: `reductions.tex:82-91` (160),
 (157, 156), `operator-app.tex:29-32` (158, the `Primary ExponentOp`
 production).
 
-**Row 165 is the one row to correct.**
+**R-165 is the one row to correct.**
 
-| | row 165 / `design.md` says | the tree says |
+| | R-165 / `design.md` says | the tree says |
 |---|---|---|
 | the probe outputs | "outputs `.threads1.out`/`.threads4.out`" | no file of either name exists in `probes/`; there are plain `.out` files for `q03_heads` and `q03e_heads_rowsb` only |
-| the attention block, 3 reps, 1 thread, model shape | "(A) 12.6 s against (B) 9.3 s" (row 165) | `q03_heads.out`: (A) 26030 ms, (B) 14613 ms; `q03e_heads_rowsb.out`: (A) 28794 ms, (B) 14711 ms — both headed `threads 1`, both at `docs 4 pos 16 heads 4 dim 4, 3 reps` |
+| the attention block, 3 reps, 1 thread, model shape | "(A) 12.6 s against (B) 9.3 s" (R-165) | `q03_heads.out`: (A) 26030 ms, (B) 14613 ms; `q03e_heads_rowsb.out`: (A) 28794 ms, (B) 14711 ms — both headed `threads 1`, both at `docs 4 pos 16 heads 4 dim 4, 3 reps` |
 | the ratio (A)/(B) | 1.4× at one thread | 1.78× (`q03_heads.out`), 1.96× (`q03e_heads_rowsb.out`) |
 | which lift form is cheaper | "(b) is the cheapest … 12.6 s against 13.6 s at one thread" — `q03e` (form b) under `q03` (form a), the reason (b) is shipped (`design.md`) | the two outputs order the other way: `q03e` 28794 ms against `q03` 26030 ms. The shipped choice may still be right; the committed evidence does not show it |
 | the four-thread figures | 4.9 s against 3.1 s | no four-thread output is committed |
@@ -299,7 +299,7 @@ review said so; round two ships outputs for 19 of its 25 new probes, for the
 probe's output is committed", which is not true of
 `q03b_heads_fill`, `q03c_heads_copy`, `q03d_heads_copyfill`, `q04c_gather`,
 `q04g_juxtsuper`, `q05b_listofmats`, or of any `p*`/`g*` file. Three of the six
-are the ones row 165 leans on.
+are the ones R-165 leans on.
 
 ## 6. Blinding
 
@@ -359,18 +359,18 @@ Dyalog counterpart" list is honest (the two `^T` declarations, `corpus()`,
 
 **The by-eye test, row by row.** For 20 of the 28 rows the Fortress line reads
 beside its formula and its Dyalog without effort — most convincingly the whole
-backward pass, rows 18–26, where e.g. row 20's
+backward pass, R-18, R-19, R-20, R-21, R-22, R-23, R-24, R-25, R-26, where e.g. R-20's
 `dX₂ = dX₄ + rows(rmsn_b, dX₃, x₂)` sits beside
 `dX2←dX4+dX3(rmsn_b⍤1)X2` and beside
 `dX_2 = dX_4 + \mathrm{rmsn}_b(dX_3, X_2)` and the three are the same
-sentence; and row 15, the attention line the brief named as the judge, where
+sentence; and R-15, the attention line the brief named as the judge, where
 `a = rows(sm, mask + (qh kh^T) / SQRT (1.0 headDim))` is one line against
 `A←sm⍤1⊢MK+⍤2⊢(Qh+.×⍤2⊢⍉⍤2⊢Kh)÷HD*0.5`. Eight rows do not pass, for three
 reasons:
 
 | row | why it does not read |
 |---|---|
-| 21 (L23) | **rendering fault, unremarked.** `/ SQRT (1.0 headDim)` is set as `= ᵖ⁄(1.0 headDim)` with an overline: the `/` prints as `=` and the radical sign as a `p`. The rendered line is not the formula it stands beside. Rows 21, 23 and 24 carry no note at all; 21 is the one that needed one |
+| 21 (L23) | **rendering fault, unremarked.** `/ SQRT (1.0 headDim)` is set as `= ᵖ⁄(1.0 headDim)` with an overline: the `/` prints as `=` and the radical sign as a `p`. The rendered line is not the formula it stands beside. R-21, R-23 and R-24 carry no note at all; 21 is the one that needed one |
 | 27 (L29) | **rendering fault, unremarked.** Adam. Each primed name is set as a superscript zero (`m'` → `m⁰`) and the following `=` as `/`, so the three lines render as `m⁰/ β₁m + (1−β₁)g` and `p⁰/ p − (lr(m⁰(1−β₁ᵗ))) = (√v⁰(1−β₂ᵗ) + ε_A)` — the update reads as an equation and the inner division is gone. This is the row whose note is specifically about the association of the divisions |
 | 28 (L30) | same fault: `=` for `/` and `/` for `=` throughout, and the lambda's `=>` vanishes |
 | 25 (L27) | **rendering fault.** `transpose(onehot(ids, vocabSize))` is set as `transpose_onehot(ids, vocabSize)` — the nesting, which is the whole content of the note, is lost |
@@ -378,7 +378,7 @@ reasons:
 | 1, 7, 8 (L6, L9, L10) | **scale.** These rows' Fortress is five to seven lines long, and the SVG is fitted to the column width, so the Fortify setting is printed smaller than the grey ASCII underneath it and is read only by squinting. The comparison in these rows is done on the ASCII |
 
 None of the eight is a missing row or a hidden formula: no row hides its
-formula behind a helper call, which was the risk the brief named, and rows 2–6
+formula behind a helper call, which was the risk the brief named, and R-2, R-3, R-4, R-5, R-6
 show `rmsn`, `sm`, `rmsn_b`, `sm_b` open at vector level exactly as the dfns.
 The faults are all in the Fortify → LaTeX → SVG path, which the brief
 anticipated — "if a line does not render, say so in the note and show the
@@ -386,7 +386,7 @@ ASCII". The ASCII is shown in every row, which is the more important half; the
 note is where four of these rows are silent.
 
 The Dyalog column is 100 px wide and wraps mid-token (`EPS LR0 B1 B2 E` /
-`PSA←1E¯5`), and `⎕` renders as an empty box in rows 1 and 7 (`⎕IO`,
+`PSA←1E¯5`), and `⎕` renders as an empty box in R-1 and R-7 (`⎕IO`,
 `⎕NREAD`). Cosmetic, but it is the column the Fortress is supposed to be read
 against.
 
@@ -395,7 +395,7 @@ against.
 - **Which host it ran on, and therefore whether round two is faster or
   slower.** "Numerics and cost" compares its own 5.4–5.8 s step against
   "round one's 4.15 s on the reviewer's host of the same speed", invokes a
-  1.8× host factor from row 154, and reports "610 s at one thread and 247 s at
+  1.8× host factor from R-154, and reports "610 s at one thread and 247 s at
   four against round one's 855 and 353 **on the slower host**". Round one's
   855 s output is in the same directory; nothing in the tree says whose host
   either run had. Read straight, the four files say round two is 1.4× faster
@@ -439,7 +439,7 @@ over two six-line views to build;
 the second is the discipline of the tour, whose every snippet is verbatim
 source and whose 28 rows are a claim a reader can check by eye in ten minutes.
 
-The weakest point is the cost story: gap row 165 and the design note's cost
+The weakest point is the cost story: gap R-165 and the design note's cost
 paragraph state a 1.1× slowdown that follows only from an unmarked assumption
 about which host the run had, while the four check outputs sitting in the same
 commit, compared with each other, say round two is 1.4× faster — and the probe

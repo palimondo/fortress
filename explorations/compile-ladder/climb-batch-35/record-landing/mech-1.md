@@ -66,22 +66,22 @@ F-366: rewritten
 `python3 /home/user/fortress/explorations/coordinator/tools/record-landing/../ledger-clarity/apply.py /home/user/fortress-landing-35/tmp/rows.yiavfM --root /home/user/fortress-landing-35`, exit 0.
 
 ```
-row 1100: rewritten (1185 characters); its earlier line is in fortress-gap-ledger-history.md
-row 815: rewritten (1195 characters); its earlier line is in fortress-gap-ledger-history.md
-row 935: rewritten (1087 characters); its earlier line is in fortress-gap-ledger-history.md
-row 594: rewritten (1090 characters); its earlier line is in fortress-gap-ledger-history.md
-row 119: rewritten (729 characters); its earlier line is in fortress-gap-ledger-history.md
-row 406: rewritten (1175 characters); its earlier line is in fortress-gap-ledger-history.md
-row 470: rewritten (1155 characters); its earlier line is in fortress-gap-ledger-history.md
-row 526: rewritten (1024 characters); its earlier line is in fortress-gap-ledger-history.md
-row 724: rewritten (971 characters); its earlier line is in fortress-gap-ledger-history.md
-row 764: rewritten (1000 characters); its earlier line is in fortress-gap-ledger-history.md
-row 835: rewritten (1163 characters); its earlier line is in fortress-gap-ledger-history.md
-row 889: rewritten (1028 characters); its earlier line is in fortress-gap-ledger-history.md
-row 983: rewritten (1091 characters); its earlier line is in fortress-gap-ledger-history.md
-row 995: rewritten (1075 characters); its earlier line is in fortress-gap-ledger-history.md
-row 1088: rewritten (1074 characters); its earlier line is in fortress-gap-ledger-history.md
-row 1103: rewritten (1132 characters); its earlier line is in fortress-gap-ledger-history.md
+R-1100: rewritten (1185 characters); its earlier line is in fortress-gap-ledger-history.md
+R-815: rewritten (1195 characters); its earlier line is in fortress-gap-ledger-history.md
+R-935: rewritten (1087 characters); its earlier line is in fortress-gap-ledger-history.md
+R-594: rewritten (1090 characters); its earlier line is in fortress-gap-ledger-history.md
+R-119: rewritten (729 characters); its earlier line is in fortress-gap-ledger-history.md
+R-406: rewritten (1175 characters); its earlier line is in fortress-gap-ledger-history.md
+R-470: rewritten (1155 characters); its earlier line is in fortress-gap-ledger-history.md
+R-526: rewritten (1024 characters); its earlier line is in fortress-gap-ledger-history.md
+R-724: rewritten (971 characters); its earlier line is in fortress-gap-ledger-history.md
+R-764: rewritten (1000 characters); its earlier line is in fortress-gap-ledger-history.md
+R-835: rewritten (1163 characters); its earlier line is in fortress-gap-ledger-history.md
+R-889: rewritten (1028 characters); its earlier line is in fortress-gap-ledger-history.md
+R-983: rewritten (1091 characters); its earlier line is in fortress-gap-ledger-history.md
+R-995: rewritten (1075 characters); its earlier line is in fortress-gap-ledger-history.md
+R-1088: rewritten (1074 characters); its earlier line is in fortress-gap-ledger-history.md
+R-1103: rewritten (1132 characters); its earlier line is in fortress-gap-ledger-history.md
 apply.py: 16 changes
 
 ```

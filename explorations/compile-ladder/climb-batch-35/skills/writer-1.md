@@ -11,7 +11,7 @@ The `fortress-repo` skill now matches climb batch 35's landing. There are two co
 
 Installed word for word:
 - **The opening.** One new sentence says that a departure that cites a FACTS entry in place of a ledger row has no row yet, and that the reader treats it as one that cites a row.
-- **"`override` widens".** The old text said that the checker accepts an `override` that overrides nothing and that the code generator refuses every `override`. Both claims became false when rows 650 and 653 were fixed. The text now says that walk and the checker both refuse such an `override` (F-400).
+- **"`override` widens".** The old text said that the checker accepts an `override` that overrides nothing and that the code generator refuses every `override`. Both claims became false when R-650 and R-653 were fixed. The text now says that walk and the checker both refuse such an `override` (F-400).
 - **"Numbers", whole.** The old text said that a coercion's numbers are `ZZ` values and that `v.asZZ32` is `ZZ`'s getter. The new text says:
   - `Byte`'s body is `Byte(v)`.
   - Each of the four numbers converts where it stands.
@@ -28,37 +28,37 @@ Held, as the judge ruled (the skill keeps its old text):
 
 | File and section | What was wrong | New text | Grounds |
 |---|---|---|---|
-| `SKILL.md`, "Parallelism and mutable state" | It said that an `exit` out of an `atomic` block loses the block's writes. | Sentence deleted. The writes are now kept on both paths. | F-401; row 1039, fixed |
+| `SKILL.md`, "Parallelism and mutable state" | It said that an `exit` out of an `atomic` block loses the block's writes. | Sentence deleted. The writes are now kept on both paths. | F-401; R-1039, fixed |
 | `SKILL.md`, "Fortress as a language", static parameters | It said that a `nat` or `int` parameter that is one of a numeral type's numbers is a `ZZ`. | "…is a `ZZ32`, but converts where it stands, as a numeral does, where it is one of a numeral type's numbers" | P-173 and P-174 as rewritten |
-| `interpreter.md`, walk's departures on numbers | It said that a radix-point numeral loses its leading zeros. | Bullet deleted. | Row 960, fixed |
-| `interpreter.md`, walk's departures at bindings | It said that a top-level tuple binding runs its right side once for each name and once more. | Bullet deleted. | Row 1026, fixed |
-| `tests-writing.md`, the form of a program | It said that `x[5]^2` needs parentheses, because walk fails on it. | "After a call, parenthesise first, as `(f(x))^T`: `f(x)^T` is a static error." | Row 1, fixed; `tests/SubscriptThenSuperscriptWalk.fss` |
-| `compiler.md`, "What the compiled path cannot compile yet" | It said to compile `FortressLibrary` first when several compiles share one JVM. | Paragraph deleted. The compile order no longer matters. | Row 1100's fix, `b7b5b0c02b` |
-| `compiler.md`, the same section | It said that the code generator refuses `override`. | "…`abstract`, `test` and `override`, and an `override` where a static parameter is involved (ledger row 1106)." | F-400; `CodeGen.java:3462-3465`, which I checked |
-| `compiler.md`, "Traps of the compiled path" | It said that a compiled call of an object's overloads with `self` not first dies or runs the wrong declaration. | Bullet deleted. | Rows 573 and 1038, fixed |
+| `interpreter.md`, walk's departures on numbers | It said that a radix-point numeral loses its leading zeros. | Bullet deleted. | R-960, fixed |
+| `interpreter.md`, walk's departures at bindings | It said that a top-level tuple binding runs its right side once for each name and once more. | Bullet deleted. | R-1026, fixed |
+| `tests-writing.md`, the form of a program | It said that `x[5]^2` needs parentheses, because walk fails on it. | "After a call, parenthesise first, as `(f(x))^T`: `f(x)^T` is a static error." | R-1, fixed; `tests/SubscriptThenSuperscriptWalk.fss` |
+| `compiler.md`, "What the compiled path cannot compile yet" | It said to compile `FortressLibrary` first when several compiles share one JVM. | Paragraph deleted. The compile order no longer matters. | R-1100's fix, `b7b5b0c02b` |
+| `compiler.md`, the same section | It said that the code generator refuses `override`. | "…`abstract`, `test` and `override`, and an `override` where a static parameter is involved (ledger R-1106)." | F-400; `CodeGen.java:3462-3465`, which I checked |
+| `compiler.md`, "Traps of the compiled path" | It said that a compiled call of an object's overloads with `self` not first dies or runs the wrong declaration. | Bullet deleted. | R-573 and R-1038, fixed |
 
 ## Lines already true or left short
 
 - `revival-changes.md:99`, "So `v.asZZ32` is `ZZ`'s getter": the install rewrote it.
-- `revival-changes.md:32`, the false half on rows 650 and 653: the install rewrote it.
+- `revival-changes.md:32`, the false half on R-650 and R-653: the install rewrote it.
 - `interpreter.md:33`, `tests-running.md:14` and `:117-118`, and `library.md:54` hold, as the data says.
 - Three lines are short of a new row, and I added no sentence for any of them:
-  - `compiler.md:156` and row 1041: an exit after its label block has completed now commits the `atomic` blocks that it leaves.
-  - `revival-changes.md:32` and rows 1106 to 1109.
-  - `interpreter.md:93-103` and row 1109.
+  - `compiler.md:156` and R-1041: an exit after its label block has completed now commits the `atomic` blocks that it leaves.
+  - `revival-changes.md:32` and R-1106, R-1107, R-1108, R-1109.
+  - `interpreter.md:93-103` and R-1109.
 
-  The judge kept the `:32` sentence. Row 1106 now appears in `compiler.md`. Rows 1107 and 1108 (gaps of the checker), 1109 (walk hides inherited overloads) and 1041's new commit go to the coordinator, who plans their fixes.
+  The judge kept the `:32` sentence. R-1106 now appears in `compiler.md`. R-1107 and R-1108 (gaps of the checker), 1109 (walk hides inherited overloads) and 1041's new commit go to the coordinator, who plans their fixes.
 
 ## Choices and decisions not taken
 
-- **The `override` sentence in `compiler.md`.** I added the clause on row 1106 because, without it, "`override` compiles" would be false wherever a static parameter is involved. The judge also recommended it. The other ways were:
-  - Delete only "such as `override` (ledger row 650)", which would leave the claim false.
-  - Leave row 1106 out and name it here for the coordinator.
+- **The `override` sentence in `compiler.md`.** I added the clause on R-1106 because, without it, "`override` compiles" would be false wherever a static parameter is involved. The judge also recommended it. The other ways were:
+  - Delete only "such as `override` (ledger R-650)", which would leave the claim false.
+  - Leave R-1106 out and name it here for the coordinator.
 - **`library.md:23`, "`ZZ64` converts into `RR64` only explicitly, by `asFloat`".** The judge lists it as false under P-165, but the data does not name it. It is true of today's tree, so I left it. If the coordinator wants it changed, it can name the rule (`x.asRR64`) and the one library's departure, or point to "`Number` declares nothing".
 
 ## Points for the coordinator
 
-- Rows 1107, 1108, 1109 and 1041's new commit need their fixes planned. Rows 1107, 1108 and 1109 are left open in the record, and the skill teaches no workaround for them.
+- R-1107, R-1108, R-1109 and R-1041's new commit need their fixes planned. R-1107, R-1108 and R-1109 are left open in the record, and the skill teaches no workaround for them.
 - The regression key's case 32 **Skill** (`key.md:423`) still quotes the first writer's wording of the departure. The judge asks for it to match the installed text when the key is committed. The key is not committed.
 - No other skill holds a sentence that rests on the changed decisions or on the fixed rows.
 ---

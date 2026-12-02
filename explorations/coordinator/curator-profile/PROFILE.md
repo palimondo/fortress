@@ -99,7 +99,7 @@ A topic reads `topic — level — how to pitch it`. `1 → 3` is a level that r
 
 ## Words to avoid
 
-- A bare label: "P1", "row 40", "answer 9", "the judge", "the line". Name the thing.
+- A bare label: "P1", "R-40", "answer 9", "the judge", "the line". Name the thing.
 - "Closure" for the integer tower; "sealed" for `Σ`; "revising the specification" for reconciling its contradictions.
 - "Tensor", "reshape", "ravel", "outer product", "ring", "field", undefined; "coercion" for "conversion".
 - "Yesterday"; "we" for him and Claude; a coda, a slogan, a clever turn.

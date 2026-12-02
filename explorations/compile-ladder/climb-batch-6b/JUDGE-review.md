@@ -18,16 +18,16 @@ specification makes that range empty: "The range `a#n` is the set of max(0,n) in
 - `XXXRangeEmptyHashRungO` is in `ProjectFortress/tests/`, so it runs under walk only. It exercises the
   one library's `sized1Range` (`Library/RangeInternals.fss:1423`), not the prelude.
 
-So the measured defect sits in home 3's form: a probe and a ledger note (row 453,
-`explorations/fortress-gap-ledger.md` row 453: "The prelude's `#` has no compiled gate of its own").
+So the measured defect sits in home 3's form: a probe and a ledger note (R-453,
+`explorations/fortress-gap-ledger.md` R-453: "The prelude's `#` has no compiled gate of its own").
 - Home 3 is only for a silent specification, and this one is not silent.
-- Rung O's judge put row 453, whose claim names `:446`, in home 2 "as the prefix requires for a settled
+- Rung O's judge put R-453, whose claim names `:446`, in home 2 "as the prefix requires for a settled
   answer" (`explorations/compile-ladder/rung-overflow-natives/JUDGE.md:161-178`).
 - That judge's instruction for row D gated only the split (`JUDGE.md:434-447`). That is where the gap
   opened.
 - This ruling completes that home 2. It is not a new decision.
 
-**Option (b), "row 453's note suffices", is wrong.**
+**Option (b), "R-453's note suffices", is wrong.**
 - **It proves too much.** "The prelude leaves at the switch-over" applies word for word to the split,
   and the split was gated anyway: "When it goes green. When the prelude's split is fixed, or when the
   one library replaces the prelude at the switch-over. Either way the gate then says so"
@@ -36,15 +36,15 @@ So the measured defect sits in home 3's form: a probe and a ledger note (row 453
   and phase 3's batches have only now been approved (`explorations/coordinator/POSITIONS.md:121`).
   Until then, the prelude is what every compiled program runs.
 - **The gate stays useful after it.** After the switch-over the compiled path runs the one library's
-  `sized1Range`, whose `lo+ex-1` raises for the same two inputs (row 450,
-  `fortress-gap-ledger.md` row 450). `XXXRangeEmptyHashRungO` never compiles, so it will not reach that
+  `sized1Range`, whose `lo+ex-1` raises for the same two inputs (R-450,
+  `fortress-gap-ledger.md` R-450). `XXXRangeEmptyHashRungO` never compiles, so it will not reach that
   code on the compiled path.
 
 **The widening to `MAX # 1` is the judge's decision.** The same line `:446` fails at the top, by
 reading: for `MAX # 1`, `(lo+sz)` is `MAX + 1` and overflows before the `-1`, though the range is
 `{MAX}` (`ranges.tex:64-65`).
 - **Why both ends.** Each of the two half-fixes on record cures one end only:
-  - the written fix `lo : (lo+(sz-1))` (`fortress-gap-ledger.md` row 453) cures the top and not the bottom;
+  - the written fix `lo : (lo+(sz-1))` (`fortress-gap-ledger.md` R-453) cures the top and not the bottom;
   - the second skeptic's addition, building the empty range without `lo-1`
     (`rung-overflow-natives/SKEPTIC.md:158`), cures the bottom and not the top.
 
@@ -65,9 +65,9 @@ reading: for `MAX # 1`, `(lo+sz)` is `MAX + 1` and overflows before the `-1`, th
   failure only, and a run-time defect needs two `.test` files"). `SeqMidpointRungOLink.test` and
   `XXXSeqMidpointRungO.test` are its template.
 - **Its own file.** A separate file, because it is a separate fix from the split, as rung O's judge
-  ruled for row 451 (`JUDGE.md:142`). The walk side is split the same way: `XXXRangeEmptyHashRungO`
+  ruled for R-451 (`JUDGE.md:142`). The walk side is split the same way: `XXXRangeEmptyHashRungO`
   stands apart from `XXXRangeBoundsRungO` because the reorder turns the latter green while `MIN # 0`
-  still fails (`fortress-gap-ledger.md` row 450).
+  still fails (`fortress-gap-ledger.md` R-450).
 - **No red demonstration.** None is required. The two-file mechanism was shown red on a deliberate fix
   by rung B (FACTS.md, same entry), and this rung showed its first `XXX` file red (`XXXRangeBoundsRungO`,
   `rung-overflow-natives/probes/repair/xxx-range-bounds-goes-red.txt`). A probe with controls fixes
@@ -99,7 +99,7 @@ under `explorations/`. It changes no Java, no library, no `tests/` file and no b
 ## 3. Who was right
 
 - **The review is right** on the finding, the citations, the shape of the test and option (a).
-  - One phrase is loose. "The fix row 453 writes down, `lo : (lo+(sz-1))`, would turn that pair green"
+  - One phrase is loose. "The fix R-453 writes down, `lo : (lo+(sz-1))`, would turn that pair green"
     holds only of the whole written fix. The `#` reorder cannot turn `XXXSeqMidpointRungO` green,
     since that file never calls `#`; the `floorAverage` half does. The conclusion stands: after the
     whole written fix, C06 still raises.
@@ -112,14 +112,14 @@ under `explorations/`. It changes no Java, no library, no `tests/` file and no b
     (`SKEPTIC.md:5`).
 - **The gather** followed the skeptic. It recorded the gap honestly and did not close it
   (`climb-batch-6b/RECORD.md:49`).
-- **Rung O's judge** placed row 453 in home 2 correctly, but its instruction gated the split only.
+- **Rung O's judge** placed R-453 in home 2 correctly, but its instruction gated the split only.
 
 ## 4. Considered and left as ruled
 
-- **Rows 427 and 449.** Both are the demo `HeapShakedown`'s code, which no gated suite runs
+- **R-427 and R-449.** Both are the demo `HeapShakedown`'s code, which no gated suite runs
   (`explorations/coordinator/map/test-coverage.md:26`, `:228`). Rung O's judge ruled that an `XXX`
   copy would gate only the copy (`JUDGE.md:200-202`), and that ruling stands.
-- **The natives left open by reading** (`Pow`, `Choose`, the unsigned `Lcm`; row 379's last note). They
+- **The natives left open by reading** (`Pow`, `Choose`, the unsigned `Lcm`; R-379's last note). They
   are unmeasured, so the three-homes rule does not reach them yet.
 - **The stop "an edit to any file not named above".** The three new files are outside O's named files
   (`explorations/coordinator/CLIMB-BATCH-6.md:195`, `:203`), so the stop is met again. It is
@@ -306,21 +306,21 @@ under `explorations/`. It changes no Java, no library, no `tests/` file and no b
 
 7. **The ledger** (`explorations/fortress-gap-ledger.md`). Append only: add each text inside the row's
    last cell, before its closing ` |`, with no line break. Write no `<short hash>`.
-   - **Row 453 (`:464`).** Append this text, with `<H2>` replaced by "raises `IntegerOverflow`" or by
+   - **R-453 (`:464`).** Append this text, with `<H2>` replaced by "raises `IntegerOverflow`" or by
      "counts 1", as measured:
 
-     > At the merged-diff review of climb batch 6b the prelude's `#` got its own compiled gate (`compile-ladder/climb-batch-6b/JUDGE-review.md`): `ProjectFortress/compiler_tests/XXXSeqHashBoundsRungO.fss` with `SeqHashBoundsRungOLink.test` (link, passes) and `XXXSeqHashBoundsRungO.test` (run, `run_out_contains=REACHED`, an expected failure). It counts `seq(MIN # 0)`, which must be empty, and then `seq(MAX # 1)`, which must hold one element (`ranges.tex:64-65`); today it raises `IntegerOverflow` from `:446` in its first loop (`compile-ladder/climb-batch-6b/repair/xxx-seq-hash-bounds-compiled.txt`). The probe `compile-ladder/climb-batch-6b/repair/SeqHashBoundsProbe.fss` (`SeqHashBoundsProbe.txt`) measures the prelude's `#` compiled at both bounds: `seq(MIN # 0)` raises, `seq(MAX # 1)` <H2>, and `seq(MAX # 0)`, `seq((MIN+1) # 0)` and `seq(1 # 3)` count 0, 0 and 3. The reorder `lo : (lo+(sz-1))` cures the top and leaves the bottom; building the empty range without `lo-1` cures the bottom and leaves the top; the file goes green when `:446` does both, or, after the switch-over, when row 450's fix does both in the one library's `sized1Range`, which the compiled path then runs. This note supersedes the sentence above that the prelude's `#` has no compiled gate of its own.
+     > At the merged-diff review of climb batch 6b the prelude's `#` got its own compiled gate (`compile-ladder/climb-batch-6b/JUDGE-review.md`): `ProjectFortress/compiler_tests/XXXSeqHashBoundsRungO.fss` with `SeqHashBoundsRungOLink.test` (link, passes) and `XXXSeqHashBoundsRungO.test` (run, `run_out_contains=REACHED`, an expected failure). It counts `seq(MIN # 0)`, which must be empty, and then `seq(MAX # 1)`, which must hold one element (`ranges.tex:64-65`); today it raises `IntegerOverflow` from `:446` in its first loop (`compile-ladder/climb-batch-6b/repair/xxx-seq-hash-bounds-compiled.txt`). The probe `compile-ladder/climb-batch-6b/repair/SeqHashBoundsProbe.fss` (`SeqHashBoundsProbe.txt`) measures the prelude's `#` compiled at both bounds: `seq(MIN # 0)` raises, `seq(MAX # 1)` <H2>, and `seq(MAX # 0)`, `seq((MIN+1) # 0)` and `seq(1 # 3)` count 0, 0 and 3. The reorder `lo : (lo+(sz-1))` cures the top and leaves the bottom; building the empty range without `lo-1` cures the bottom and leaves the top; the file goes green when `:446` does both, or, after the switch-over, when R-450's fix does both in the one library's `sized1Range`, which the compiled path then runs. This note supersedes the sentence above that the prelude's `#` has no compiled gate of its own.
 
-   - **Row 450 (`:461`).** Append:
+   - **R-450 (`:461`).** Append:
 
-     > The compiled half of `MIN # 0` and of `MAX # 1` is gated by `ProjectFortress/compiler_tests/XXXSeqHashBoundsRungO.fss` (row 453, added at the merged-diff review of climb batch 6b), which after the switch-over reaches this row's `sized1Range` on the compiled path.
+     > The compiled half of `MIN # 0` and of `MAX # 1` is gated by `ProjectFortress/compiler_tests/XXXSeqHashBoundsRungO.fss` (R-453, added at the merged-diff review of climb batch 6b), which after the switch-over reaches this row's `sized1Range` on the compiled path.
 
 8. **FACTS, the handover and their copies.** All in place.
    - In `explorations/coordinator/FACTS.md:105` and its copy
      `explorations/compile-ladder/rung-overflow-natives/record.md:14`, replace
-     "and the compiler prelude's range midpoint `lo+hi` (row 453, `ProjectFortress/compiler_tests/XXXSeqMidpointRungO.fss`)."
+     "and the compiler prelude's range midpoint `lo+hi` (R-453, `ProjectFortress/compiler_tests/XXXSeqMidpointRungO.fss`)."
      with
-     "and the compiler prelude's range midpoint `lo+hi` and its `#` at the integer bounds, where `seq(MIN # 0)` raises (row 453, `ProjectFortress/compiler_tests/XXXSeqMidpointRungO.fss` and, from the merged-diff review, `XXXSeqHashBoundsRungO.fss`)."
+     "and the compiler prelude's range midpoint `lo+hi` and its `#` at the integer bounds, where `seq(MIN # 0)` raises (R-453, `ProjectFortress/compiler_tests/XXXSeqMidpointRungO.fss` and, from the merged-diff review, `XXXSeqHashBoundsRungO.fss`)."
    - In `explorations/microgpt-run-c-handover.md:23` and its copy `record.md:78`, make two
      replacements:
      - "Five expected-failure tests outside the rung's named files" becomes "Six expected-failure tests
@@ -330,7 +330,7 @@ under `explorations/`. It changes no Java, no library, no `tests/` file and no b
        and `XXXSeqHashBoundsRungO` (the prelude's `#` at the integer bounds, added at the merged-diff
        review, `compile-ladder/climb-batch-6b/JUDGE-review.md`). The `testSystem` count rises by four
        and the compiler suite gains four `.test` files."
-   - In `record.md:74`, row 453's copy, append the same text as step 7's row 453 note.
+   - In `record.md:74`, R-453's copy, append the same text as step 7's R-453 note.
    - At the end of `record.md:82`, append:
 
      > At the merged-diff review's repair a sixth expected failure, the compiled pair `XXXSeqHashBoundsRungO` (`XXXSeqHashBoundsRungO.fss`, `SeqHashBoundsRungOLink.test`, `XXXSeqHashBoundsRungO.test`), joins them on the judge's ruling (`compile-ladder/climb-batch-6b/JUDGE-review.md`), so the compiler suite gains four `.test` files in all.
@@ -342,7 +342,7 @@ under `explorations/`. It changes no Java, no library, no `tests/` file and no b
 
    - Replace section 16's first bullet (`:163`) whole with:
 
-     > - **Six new expected-failure tests, outside the named files.** `XXXRangeBoundsRungO`, `XXXRangeEmptyHashRungO` (added at the gather), `XXXSeqRangeTopRungO` and `XXXRangeSizeZZ64RungO` run under walk; `XXXSeqMidpointRungO` and `XXXSeqHashBoundsRungO` (added at the merged-diff review's repair, section 21) are compiled pairs. Rows 450 to 453. The `testSystem` count rises by four, and the compiler suite gains four `.test` files.
+     > - **Six new expected-failure tests, outside the named files.** `XXXRangeBoundsRungO`, `XXXRangeEmptyHashRungO` (added at the gather), `XXXSeqRangeTopRungO` and `XXXRangeSizeZZ64RungO` run under walk; `XXXSeqMidpointRungO` and `XXXSeqHashBoundsRungO` (added at the merged-diff review's repair, section 21) are compiled pairs. R-450, R-451, R-452, R-453. The `testSystem` count rises by four, and the compiler suite gains four `.test` files.
 
    - After section 20, add `## 21. At the merged-diff review's repair`, in plain sentences. It says:
      - The review found the compiled prelude's `#` without a gated home, and the judge ruled it
@@ -370,7 +370,7 @@ under `explorations/`. It changes no Java, no library, no `tests/` file and no b
       (passes) and `XXXSeqHashBoundsRungO.test` (an expected failure): 779 in all."
     - `:81`: "met by the seven new test files." becomes "met by the seven new test files, and by the
       three the merged-diff review's repair adds."
-    - `:83`: "with rows 450 to 453 and their five expected failures." becomes "with rows 450 to 453 and
+    - `:83`: "with R-450, R-451, R-452, R-453 and their five expected failures." becomes "with R-450, R-451, R-452, R-453 and
       their six expected failures."
     - `:111`: at the end of the paragraph, append "Ruled (a), widened to `seq(MAX # 1)`:
       `explorations/compile-ladder/climb-batch-6b/JUDGE-review.md`; repaired below."

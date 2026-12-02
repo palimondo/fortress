@@ -10,13 +10,13 @@ This is the first rung to touch Java, and it is the first to reach into the gene
 
 The missing-name ranking re-derived after rungs 1 to 6 heads `ImmutableArray` 26, `LexicographicOrder` 20, `head of empty list` 11, `Array1` 7, `Char` 6, `Thread` 6, `Array` 5, `builtinPrimitive` 5, `Missing parameter type` 5, `Can't compile ObjectExpr` 5, `BIG +` 4, `big` 3, and rungs 5 and 6 checked each of them one by one.
 
-Everything above is behind the array-representation fork, behind adopting `Library/GeneratorLibrary.fss` wholesale, behind type aliases (ledger row 18), behind a `Spawn` visitor and a thread runtime, behind real parameter-type inference, or behind an `ObjectExpr` visitor `CodeGen.java` does not have. None of those candidates' files could reach a run even if the name were supplied.
+Everything above is behind the array-representation fork, behind adopting `Library/GeneratorLibrary.fss` wholesale, behind type aliases (ledger R-18), behind a `Spawn` visitor and a thread runtime, behind real parameter-type inference, or behind an `ObjectExpr` visitor `CodeGen.java` does not have. None of those candidates' files could reach a run even if the name were supplied.
 
 The `IntLiteral` arithmetic cluster appears in no missing-name ranking, because no name is missing. Its three files are already past disambiguation, past the checker, past codegen and past the link, and it is on the microGPT path.
 
 ## The defect
 
-A binding written without a declared type from an integer literal keeps the static type `IntLiteral` on the compile path. The compiler world declares the whole operator family on `trait IntLiteral` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:378-410`), so an applicable `IntLiteral` overload is always found, coercion to `ZZ32` or `ZZ64` never runs, and the program reaches the body. Rung 6 gave the six comparisons plus `MIN` and `MAX` real bodies; the arithmetic family at `.fss:816-848` was still `throw CompilerFailureDetectedAtRunTime`. That is ledger row 318.
+A binding written without a declared type from an integer literal keeps the static type `IntLiteral` on the compile path. The compiler world declares the whole operator family on `trait IntLiteral` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:378-410`), so an applicable `IntLiteral` overload is always found, coercion to `ZZ32` or `ZZ64` never runs, and the program reaches the body. Rung 6 gave the six comparisons plus `MIN` and `MAX` real bodies; the arithmetic family at `.fss:816-848` was still `throw CompilerFailureDetectedAtRunTime`. That is ledger R-318.
 
 Rung 6 could not take it. Each of these operators returns a **new** `IntLiteral`, and the compiler world has getters out of `IntLiteral` and no way into it. `MIN` and `MAX` were writable exactly because each returns one of its two operands.
 
@@ -91,14 +91,14 @@ The four files rung 6 cleared were re-run on the same private cache and are unch
 
 ## What this rung opened, recorded and not repaired
 
-Ledger row 317, the code generator wrapping an integer literal of `bitLength` exactly 32 or exactly 64 negative, now reaches arithmetic as well as comparison. `probes/p39.fss` is `a = 4294967295`, `b = 1`, `println (a + b)`: walk answers `4294967296`, the compiled program answers `0`, because the body this rung wrote adds to a value that is already `-1` when it runs (`probes/p39.walk`, `probes/p39.compiled`).
+Ledger R-317, the code generator wrapping an integer literal of `bitLength` exactly 32 or exactly 64 negative, now reaches arithmetic as well as comparison. `probes/p39.fss` is `a = 4294967295`, `b = 1`, `println (a + b)`: walk answers `4294967296`, the compiled program answers `0`, because the body this rung wrote adds to a value that is already `-1` when it runs (`probes/p39.walk`, `probes/p39.compiled`).
 
-No library edit repairs it, and the helper cannot: the wrap has happened before the helper is called, and `FIntLiteral.toString` faithfully reports the wrapped value. The fix is in `CodeGen.forIntLiteralExpr`, whose decimal-string branch does not wrap and whose two narrow branches need to test the signed range rather than `bitLength`. That is a codegen rung of its own, with its own test. Row 317 gets one sentence; it is not a new row.
+No library edit repairs it, and the helper cannot: the wrap has happened before the helper is called, and `FIntLiteral.toString` faithfully reports the wrapped value. The fix is in `CodeGen.forIntLiteralExpr`, whose decimal-string branch does not wrap and whose two narrow branches need to test the signed range rather than `bitLength`. That is a codegen rung of its own, with its own test. R-317 gets one sentence; it is not a new row.
 
 ## The rows
 
-Ledger row 318 is new and is this rung's: the stubbed compiler-world arithmetic family, in the shape of row 316. Row 80 is already closed and covers only the comparisons.
+Ledger R-318 is new and is this rung's: the stubbed compiler-world arithmetic family, in the shape of R-316. R-80 is already closed and covers only the comparisons.
 
-Ledger row 19 is the interpreter's side of the same arithmetic and is **not** closed here. There the family is dormant, commented out under the note "Do not enable these until coercion is implemented" (`FortressBuiltin.fss:483-525`, `map/dormant-code.md` section 1.1), precisely so that coercion runs. The compiler world is the opposite situation: the declarations exist and suppress coercion, so bodies are the only way out. Closing one says nothing about the other.
+Ledger R-19 is the interpreter's side of the same arithmetic and is **not** closed here. There the family is dormant, commented out under the note "Do not enable these until coercion is implemented" (`FortressBuiltin.fss:483-525`, `map/dormant-code.md` section 1.1), precisely so that coercion runs. The compiler world is the opposite situation: the declarations exist and suppress coercion, so bodies are the only way out. Closing one says nothing about the other.
 
-Ledger row 79, the `typecase` reading of the same `IntLiteral` typing, keeps its state. The typing is unchanged; only the bodies reached through it are.
+Ledger R-79, the `typecase` reading of the same `IntLiteral` typing, keeps its state. The typing is unchanged; only the bodies reached through it are.

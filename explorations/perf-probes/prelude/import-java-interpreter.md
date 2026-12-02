@@ -44,7 +44,7 @@ For step 2(c) that settles the shape: **one api with a builtin component per wor
 text with `import java` on both paths. And it makes live the question the judgement's step 5
 already flagged for that shape — how a component is found for an api it does not share a name
 with, `Linker.whoIsImplementingMyAPI` falling back to the api's own name at
-`linker/Linker.java:72-76`, ledger row 320.
+`linker/Linker.java:72-76`, ledger R-320.
 
 ## Method
 
@@ -278,7 +278,7 @@ places. This file does not edit those documents; the coordinator does.
   declared Fortress types as well as the values. Gap 4 was never reached at run time.
 - For the shape the probe selects — one api, a builtin component per world — how the interpreter
   and the linker find a component for an api it does not share a name with
-  (`Linker.whoIsImplementingMyAPI`, `linker/Linker.java:72-76`; ledger row 320, reclassified by
+  (`Linker.whoIsImplementingMyAPI`, `linker/Linker.java:72-76`; ledger R-320, reclassified by
   rung X of climb batch 2 as the repository's missing discovery step). This probe does not touch
   it.
 - The overlap of `FortressBuiltin.fss`'s 231 `builtinPrimitive` bindings with the compiler's

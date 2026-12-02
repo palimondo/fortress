@@ -1,8 +1,8 @@
-<!-- Climb batch 16, rung K: the compiled checker reads a component's own abstract functional methods (rows 727, 572 and 734), and reports a static argument that breaks the bound of a callee's result type at the call (row 720). -->
+<!-- Climb batch 16, rung K: the compiled checker reads a component's own abstract functional methods (R-727, R-572 and R-734), and reports a static argument that breaks the bound of a callee's result type at the call (R-720). -->
 
 # Rung K: abstract functional methods read, a broken bound reported at the call
 
-- problem: on the base `XXXNoDuplicatesRuleAbstract` was keyed on the code generator's stop, 'Likely bug in static analysis, apparently malformed overload set not rejected' (`ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java:409-411`). The per-provider set dropped a component's own bodiless functional method (`OverloadingChecker.scala:138-141` at 528438ac5). Row 720's reproducer named the callee's result, not the call: `ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java:411`
+- problem: on the base `XXXNoDuplicatesRuleAbstract` was keyed on the code generator's stop, 'Likely bug in static analysis, apparently malformed overload set not rejected' (`ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java:409-411`). The per-provider set dropped a component's own bodiless functional method (`OverloadingChecker.scala:138-141` at 528438ac5). R-720's reproducer named the callee's result, not the call: `ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java:411`
 - spec: a trait provides what it declares or inherits, abstract declarations included (`Specification/basic/traits.tex:580-581`), and an object must define each abstract method it inherits: `Specification/basic/traits.tex:628-633`
 - precedent: the team's dotted per-provider set keeps abstract dotted methods with no body filter: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:170-172`
 - deviation: the team's 2012 functional set kept bodies only (a874948ac, line 133); it now keeps every functional method a type provides: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:137`
@@ -13,14 +13,14 @@ For where a static error is reported, the specification says nothing: `grep -rn 
 
 ## 1. What changed, and why
 
-**Rows 727, 572 and 734: the per-provider check reads abstract functional methods.** Q1's answer is (a), refuse (P-149). `toFunctionalMethodArrows` now keeps every functional method a trait or object provides, as `toMethodArrows` keeps every dotted one (`OverloadingChecker.scala:131-137`). It keeps the `implemented` filter, which drops an abstract method that a declaration of a strict subtype with the same parameter types implements (`:147-152`). Before, in a component, it kept a functional method only if the method had a body or its trait came from an imported api (`:138-141` at the base). That was the judge's reading (b) of climb batch 8 (`explorations/compile-ladder/rung-overloading-checker/JUDGE.md`, section 7, decision 1). The revival's helper `declaredInUnit`, used only by that condition, is removed (`:173-181` at the base).
-- Row 727: an abstract `f(self, y: S)` beside a concrete `f(self, y: S)` in one trait is refused, 'There are multiple declarations of f with the same parameter type: (S)'. So is the pair at two self positions, through row 707's check.
-- Row 572: in `object O extends { A, B }`, `A` has an abstract `pick(self)` and `B` a concrete one. The object is refused, 'Invalid overloading of pick in trait O: A->String ... and B->String ...', as its dotted twin already was.
-- Row 734, the Q1 probe's row of the same shape with return types that differ, is refused the same way.
+**R-727, R-572 and R-734: the per-provider check reads abstract functional methods.** Q1's answer is (a), refuse (P-149). `toFunctionalMethodArrows` now keeps every functional method a trait or object provides, as `toMethodArrows` keeps every dotted one (`OverloadingChecker.scala:131-137`). It keeps the `implemented` filter, which drops an abstract method that a declaration of a strict subtype with the same parameter types implements (`:147-152`). Before, in a component, it kept a functional method only if the method had a body or its trait came from an imported api (`:138-141` at the base). That was the judge's reading (b) of climb batch 8 (`explorations/compile-ladder/rung-overloading-checker/JUDGE.md`, section 7, decision 1). The revival's helper `declaredInUnit`, used only by that condition, is removed (`:173-181` at the base).
+- R-727: an abstract `f(self, y: S)` beside a concrete `f(self, y: S)` in one trait is refused, 'There are multiple declarations of f with the same parameter type: (S)'. So is the pair at two self positions, through R-707's check.
+- R-572: in `object O extends { A, B }`, `A` has an abstract `pick(self)` and `B` a concrete one. The object is refused, 'Invalid overloading of pick in trait O: A->String ... and B->String ...', as its dotted twin already was.
+- R-734, the Q1 probe's row of the same shape with return types that differ, is refused the same way.
 - One more face, measured here. On the base, an object's own `f(self): String` that defines its trait's abstract `f(self): ZZ32` compiled, and its run failed with 'java.lang.VerifyError: Bad return type'. The dotted twin was refused. The return-type check of an overriding pair reads its arrows through the same function (`OverloadingChecker.scala:657-658`), so it now refuses the functional one too: 'For f, the return type of O->String ... should be a subtype of the return type of T->ZZ32'.
-- Operators stay as row 584 leaves them: `isDeclaredName` and `NodeUtil.validOp` are untouched (`OverloadingChecker.scala:710-714`). A symbolic operator's pair, row 726, is still the code generator's stop.
+- Operators stay as R-584 leaves them: `isDeclaredName` and `NodeUtil.validOp` are untouched (`OverloadingChecker.scala:710-714`). A symbolic operator's pair, R-726, is still the code generator's stop.
 
-**Row 720: a broken bound is reported at the call.** A call's type keeps the spans of the callee's declared type. The well-formedness walk meets that type in the call's type information, and on the base it reported the error at the type node (`TypeWellFormedChecker.scala:158-165` at the base), which is the callee's declaration. The walk now remembers the nearest expression it is in (`:65`, `:145-146`, `:274`).
+**R-720: a broken bound is reported at the call.** A call's type keeps the spans of the callee's declared type. The well-formedness walk meets that type in the call's type information, and on the base it reported the error at the type node (`TypeWellFormedChecker.scala:158-165` at the base), which is the callee's declaration. The walk now remembers the nearest expression it is in (`:65`, `:145-146`, `:274`).
 - An error on a type node that lies outside that expression is reported at the expression instead (`:47-62`, `:72-82`).
 - It is reported once for each message and place of the node, as the errors at the node were. The driver drops a second error with the same text and place (`ProjectFortress/src/com/sun/fortress/exceptions/MultipleStaticError.java:31-40`).
 - It goes to the innermost expression the walk met the node in, and to the first of them where two are disjoint.
@@ -61,7 +61,7 @@ The passing run, after the last change of code (a79a51661), with the neighbours 
     ONE_JVM=1 explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh new3 ProjectFortress/compiler_tests <50 .test files>
     OK (50 tests)
 
-`XXXNoDuplicatesRuleSelfPositionsOperator` (row 726) keeps its code-generator key and its verdict.
+`XXXNoDuplicatesRuleSelfPositionsOperator` (R-726) keeps its code-generator key and its verdict.
 
 The first added `XXX` test, `XXXNoDuplicatesRuleAbstractSelfPositions`, was shown red on a deliberate fix. With its abstract `f(self, y: S)` removed, `junit.sh reddemo ...` printed 'Saw wrong failure. compile' and 'Tests run: 1,  Failures: 1'. The file was then restored byte for byte, and `git status` was clean.
 
@@ -71,13 +71,13 @@ The first added `XXX` test, `XXXNoDuplicatesRuleAbstractSelfPositions`, was show
 - the per-provider overloading check of the compiled checker (`explorations/coordinator/map/modules-and-phases.md`, B.7), which the brief names;
 - the well-formedness walk, which runs after type checking (`ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java:268`).
 
-**Precedent for rows 727 and 572.**
+**Precedent for R-727 and R-572.**
 - The dotted set, `toMethodArrows`, reads abstract dotted methods (`OverloadingChecker.scala:170-172`).
-- Row 707's repair in the same check (`59b1d0a4d`) counts two functional methods as duplicates wherever their self parameters stand. The abstract pair at two self positions now meets that check.
+- R-707's repair in the same check (`59b1d0a4d`) counts two functional methods as duplicates wherever their self parameters stand. The abstract pair at two self positions now meets that check.
 
 **Other body filters in the file: one.** The top-level set's `onlyConcrete` (`:118-121`) reads declarations with a body in a component. It is the top-level rule, not a type's. An abstract functional method beside a top-level function of its parameter type is refused there by the team's `checkFancyRule`, on the base and now. The probe `AbsFmTop` prints 'Overload violation: the declaration of top-level function f ... is more specific than the declaration of the functional method f' on the old code and the new.
 
-**Precedent for row 720.**
+**Precedent for R-720.**
 - The walk checks the static arguments written at a reference where they are written (`TypeWellFormedChecker.scala:234-235`). A type that the reference does not write is its callee's, and its error now goes to the reference.
 - The key of a moved error is the driver's own de-duplication key: the error's text and place.
 
@@ -87,10 +87,10 @@ The ways weighed are in section 8.
 
 Three rules refuse both rows' shapes:
 - The No Duplicates Rule on the non-strict relation (`Specification/advanced/overloading.tex:548-549`) refuses an abstract and a concrete declaration with the same parameter type.
-- The Meet Rule for Functional Methods applies to what a type provides (`overloading.tex`, "Meet Rule"; `Specification/basic/traits.tex:580-581`). It refuses row 572's object, which provides two declarations and none on their meet.
+- The Meet Rule for Functional Methods applies to what a type provides (`overloading.tex`, "Meet Rule"; `Specification/basic/traits.tex:580-581`). It refuses R-572's object, which provides two declarations and none on their meet.
 - The object must define the abstract method it inherits (`traits.tex:628-633`).
 
-P-149 takes that reading, and P-26 the papers' rules. No normative sentence changes. The specification is silent on where a static error is reported. The coordinator's call 4 settles row 720.
+P-149 takes that reading, and P-26 the papers' rules. No normative sentence changes. The specification is silent on where a static error is reported. The coordinator's call 4 settles R-720.
 
 ## 5. Programs run old against new
 
@@ -100,7 +100,7 @@ P-149 takes that reading, and P-26 the papers' rules. No normative sentence chan
 | `XXXNoDuplicatesRuleAbstractSelfPositions` | code generator, the same | the same message at :7, :8 |
 | `SelfPosObjOwn` (that pair, with an object defining the abstract one) | code generator, the same | the same message |
 | `XXXFunctionalMethodMeetAbstractSibling` (SkAbsConc) | compiles | 'Invalid overloading of pick in trait O: A->String ... and B->String' |
-| `XXXFunctionalMethodMeetAbstractSiblingNarrower` (row 734) | compiles | 'Invalid overloading of pick in trait O: A->R ... and B->R1' |
+| `XXXFunctionalMethodMeetAbstractSiblingNarrower` (R-734) | compiles | 'Invalid overloading of pick in trait O: A->R ... and B->R1' |
 | `XXXDottedMethodMeetAbstractSibling` (SkAbsConcDot) | 'Invalid overloading of m in trait O' | the same |
 | `RetWrongFm`, `XXXAbstractFunctionalMethodReturnType` | compiles; the run fails, 'java.lang.VerifyError: Bad return type' | 'For f, the return type of O->String ... should be a subtype of the return type of T->ZZ32' |
 | `RetWrongDot` (its dotted twin) | 'For m, the return type of O->String ... should be a subtype of ...' | not rerun: no dotted path changed |
@@ -108,7 +108,7 @@ P-149 takes that reading, and P-26 the papers' rules. No normative sentence chan
 | `XXXStaticArgBoundAtCall` | one error at :12:23-26, the callee's result | one error at :13:19-27, the call |
 | `XXXStaticArgBoundAtCallOnce` | one error at :12:23-26 | one error at :13:21-29, the call inside the tuple |
 | `XXXIllFormedTypeAtDeclarationOnce` | one error at :11:8-14, the declaration | the same |
-| `FactoryUnboundedCaller` (row 720's reproducer) | two errors at :11:42-48 | two errors at :16:20-17:8, the call `vec[\T,s0\]()` itself, whose span the parser runs on to the `else` of line 17 |
+| `FactoryUnboundedCaller` (R-720's reproducer) | two errors at :11:42-48 | two errors at :16:20-17:8, the call `vec[\T,s0\]()` itself, whose span the parser runs on to the `else` of line 17 |
 | `Nest720` (a tuple, a local variable) | one error at :8:23-26 | one error at :9:20-28 |
 | `GenTest5` | 32 errors | 32 errors, five at their calls in place of the callee's or a synthesized place |
 | `tupleTypeParam` | 3 errors, one at :18:8-9 | 3 errors, that one at the call :25:7-36 |
@@ -135,7 +135,7 @@ Reading the times:
 The comparisons:
 - Tables: `diff` of base, change and pass prints nothing (39 errors, 38 locations, no crash), and so does `diff` of the two base runs.
 - Whole outputs, the tree path masked as TREE: change and pass are identical. The base's two runs are identical.
-- Change against base, the only difference is row 433's two sites:
+- Change against base, the only difference is R-433's two sites:
 
       < TREE/Library/FortressLibrary.fss:3405:8-25:
       <     Ill-formed type: MaxSumReductionPair[\T\]
@@ -143,7 +143,7 @@ The comparisons:
       > TREE/Library/FortressLibrary.fss:3422:5-26:
       > TREE/Library/FortressLibrary.fss:3424:5-26:
 
-- The count does not reach the component's overloading check while its type errors stand (F-42), so row 727's repair cannot move it.
+- The count does not reach the component's overloading check while its type errors stand (F-42), so R-727's repair cannot move it.
 
 **The speed pass.** I started with a profile. I made a JFR recording of the whole count stage on the change (settings=default, maxsize=2g; 17,527 samples over 446 s), aggregated with `jdk.jfr.consumer`:
 - `TypeWellFormedChecker.walk`: 127 samples inclusive, 0.7 %. Its new helpers: 0.
@@ -156,7 +156,7 @@ The third version adds a map probe only on an error, and the stage has four such
 
 Two notes on the profile:
 - An earlier recording with `settings=profile` hit JFR's default 250 MB cap and kept only the last 281 s.
-- Both instrumented runs printed '#total 38', '#locations 37': the site `Library/FortressLibrary.fss:130` was gone and the apis' order changed. That is row 488's dependence on identity hashes, which JFR moves. Neither run is one to compare.
+- Both instrumented runs printed '#total 38', '#locations 37': the site `Library/FortressLibrary.fss:130` was gone and the apis' order changed. That is R-488's dependence on identity hashes, which JFR moves. Neither run is one to compare.
 
 **Distance.** It ran once on the final code (a79a51661):
 
@@ -164,8 +164,8 @@ Two notes on the profile:
     DISTANCE SAME   49
 
 - The table equals 15b's but for `#seconds` (1074, FortressLibrary 557, against 1075 and 628) and `#machine` (load at start 5.09).
-- Per site: I compared `dist-post3/errors.tsv` with `explorations/compile-ladder/gate/distance-sites.tsv` by kind, location and message, row by row, not by the stage's class (row 577). Of 49 sites, only row 433's two wellformed sites moved, from `FortressLibrary.fss:3405` and `:3411` to `:3422` and `:3424`, the calls `MaxSumReductionPair[\T\]` and `MinSumReductionPair[\T\]` in `SumReduction`'s `distribute`. The sites at `:3421` and `:3423` stay.
-- No site comes from row 727's repair. The distance stage runs the component's overloading check with every stage on, so neither library holds the shape of rows 727, 572 or 734.
+- Per site: I compared `dist-post3/errors.tsv` with `explorations/compile-ladder/gate/distance-sites.tsv` by kind, location and message, row by row, not by the stage's class (R-577). Of 49 sites, only R-433's two wellformed sites moved, from `FortressLibrary.fss:3405` and `:3411` to `:3422` and `:3424`, the calls `MaxSumReductionPair[\T\]` and `MinSumReductionPair[\T\]` in `SumReduction`'s `distribute`. The sites at `:3421` and `:3423` stay.
+- No site comes from R-727's repair. The distance stage runs the component's overloading check with every stage on, so neither library holds the shape of R-727, R-572 or R-734.
 - No `#class` row moved.
 - A distance run on the second version (f53bee311) also gave 'DISTANCE SAME   49' with the same two moves. Its result is superseded.
 
@@ -184,25 +184,25 @@ Two notes on the profile:
 
 ## 7. Sentences made false
 
-- The Effect of "Overloading with static parameters", `Specification/appendices/changes.tex:2622-2627` at the base: "and reads no abstract functional method of a trait that the component it checks declares (row~727): two declarations of such an operator, or such an abstract method and a concrete one, with the same parameter type pass it, and only its code generator refuses them, as a malformed overload set (rows~726 and~727)." It is corrected here (`changes.tex:2622-2629`), in two sentences. The first says the checker reads the abstract functional methods a type provides as it reads abstract dotted ones, and refuses the pair that only its code generator refused before. The second keeps the operator half (rows 584 and 726).
-- `Specification/appendices/changes.tex:2630-2633` (now), "The interpreter loads such a pair ... (row~373)", is made false by rung W, not by this rung. It is left for the gather.
+- The Effect of "Overloading with static parameters", `Specification/appendices/changes.tex:2622-2627` at the base: "and reads no abstract functional method of a trait that the component it checks declares (R-727): two declarations of such an operator, or such an abstract method and a concrete one, with the same parameter type pass it, and only its code generator refuses them, as a malformed overload set (R-726 and~727)." It is corrected here (`changes.tex:2622-2629`), in two sentences. The first says the checker reads the abstract functional methods a type provides as it reads abstract dotted ones, and refuses the pair that only its code generator refused before. The second keeps the operator half (R-584 and R-726).
+- `Specification/appendices/changes.tex:2630-2633` (now), "The interpreter loads such a pair ... (R-373)", is made false by rung W, not by this rung. It is left for the gather.
 - No other sentence of `Specification/` or `Documentation/` says what the checker does with abstract functional methods or where it reports a bound. `grep -rn 'row~727\|row~572\|row~720\|row~734\|malformed overload' Specification Documentation` finds only the corrected Effect.
 - The specification builds clean: `./ant genSource` and `./ant tex` end 'BUILD SUCCESSFUL', and the log has no 'LaTeX Warning: Reference', multiply-defined label or undefined control sequence.
 - These statements in the record are false now, which is revival-change material:
-  - F-80's "Unchecked: a pair one of whose declarations is the component's own abstract one (row 572)";
-  - F-223's "and reads no abstract functional method of a trait the component declares (row 727); such a pair passes it and stops the code generator (rows 726 and 727)", and its naming of `XXXNoDuplicatesRuleAbstract` among the checker's departures;
-  - row 572's walk note ('InterpreterBug ... row 100's mechanism'), already stale since F-142;
-  - the places in rows 720 and 433;
+  - F-80's "Unchecked: a pair one of whose declarations is the component's own abstract one (R-572)";
+  - F-223's "and reads no abstract functional method of a trait the component declares (R-727); such a pair passes it and stops the code generator (R-726 and R-727)", and its naming of `XXXNoDuplicatesRuleAbstract` among the checker's departures;
+  - R-572's walk note ('InterpreterBug ... R-100's mechanism'), already stale since F-142;
+  - the places in R-720 and R-433;
   - JUDGE.md decision 1's reading (b), as the checker's behaviour.
 
 ## 8. Decisions, each with the ways not taken
 
-1. **Rows 727 and 572: drop the body filter and keep `implemented`** (P-149, reading (a)). Not taken:
+1. **R-727 and R-572: drop the body filter and keep `implemented`** (P-149, reading (a)). Not taken:
    - (b), the base's reading (JUDGE.md section 7);
    - Scala's exemption for a sibling body, the Q1 probe's `scala` shadows, which P-149 refuses;
-   - a check in `AbstractMethodChecker` (item 62's other way), which the brief excludes and which would leave row 727 to the code generator.
+   - a check in `AbstractMethodChecker` (item 62's other way), which the brief excludes and which would leave R-727 to the code generator.
 2. **`declaredInUnit` is removed**, rather than left unused. The revival wrote it for the filter alone (70d5486f9), and nothing else calls it: `grep -rn declaredInUnit ProjectFortress/src` prints nothing now.
-3. **Row 720 is fixed in the walk, by reporting at an enclosing expression.** The ways weighed:
+3. **R-720 is fixed in the walk, by reporting at an enclosing expression.** The ways weighed:
    - (a) the nearest expression each time, the first version: errors multiplied;
    - (b) once per message and place, at the innermost expression, the second version: it doubled a type that is ill-formed where it is written;
    - (c) taken: (b), and no move where the node is ill-formed where it is written. This gives the base's number of errors, at the call;
@@ -210,37 +210,37 @@ Two notes on the profile:
    - (e) give a call's type the call's spans where the checker instantiates the declared type. That changes the spans every other message prints.
 4. **`error` itself chooses the place**, so the errors of `getTypes` and `walkStaticArgs` follow the same rule. `error` is the walk's own helper (`TypeWellFormedChecker.scala:47`). Not taken: changing only the bound error's call (`:202-204`), which would leave the walk's other errors on a call's type at the callee.
 5. **The key of a placed error is its message and the node's printed place**, the text the driver de-duplicates on (`MultipleStaticError.java:31-40`). So each of the base's distinct errors stays one error. Not taken: the node's identity, under which a type built twice from one declaration is reported twice.
-6. **Two tests beyond the brief's list**, each for a defect measured here that the repair closes: row 734 (`XXXFunctionalMethodMeetAbstractSiblingNarrower`) and the return-type face (`XXXAbstractFunctionalMethodReturnType`). There is also one guard for each faulty earlier version.
-7. **The dotted guard pins today's 'in trait O'** for an object, home 3 of row 738. Not taken: keying on 'Invalid overloading of m in' only.
+6. **Two tests beyond the brief's list**, each for a defect measured here that the repair closes: R-734 (`XXXFunctionalMethodMeetAbstractSiblingNarrower`) and the return-type face (`XXXAbstractFunctionalMethodReturnType`). There is also one guard for each faulty earlier version.
+7. **The dotted guard pins today's 'in trait O'** for an object, home 3 of R-738. Not taken: keying on 'Invalid overloading of m in' only.
 8. **The speed pass makes no edit**: the profile gives the two declarations nothing to save (section 6). Not taken: a memo of a type's functional arrows across its providers. It would need an audit and saves nothing that can be measured.
 9. **The base was timed a second time**, beside the same job as the pass, for a like-for-like pair. The run used private scratch; nothing else ran in the base build.
 10. **The tests are compile tests with the `XXX` prefix**, the folder's convention for a refusal at compile time.
 
 ## 9. Points to report
 
-- **A declaration of either library that the check now refuses: none.** Rows 727 and 572's line landed (96c441771). The compiler's library compiles in all five library-order runs. In the distance stage, no site of the one library comes or goes.
+- **A declaration of either library that the check now refuses: none.** R-727 and R-572's line landed (96c441771). The compiler's library compiles in all five library-order runs. In the distance stage, no site of the one library comes or goes.
 - **The messages now printed.**
-  - Row 727: 'There are multiple declarations of f with the same parameter type: (S)', at `XXXNoDuplicatesRuleAbstract.fss:7:3-21` and `:8:3-25`.
-  - Row 572: 'Invalid overloading of pick in trait O: A->String @ ...:7:3-8:1 and B->String @ ...:10:3-26'.
-  - Row 720: 'Ill-formed type: V[\T\] The static argument T does not satisfy the corresponding bound K.', at `XXXStaticArgBoundAtCall.fss:13:19-27`, the call `vec[\T\]()`. The reproducer's two errors are at `FactoryUnboundedCaller.fss:16:20-17:8`.
+  - R-727: 'There are multiple declarations of f with the same parameter type: (S)', at `XXXNoDuplicatesRuleAbstract.fss:7:3-21` and `:8:3-25`.
+  - R-572: 'Invalid overloading of pick in trait O: A->String @ ...:7:3-8:1 and B->String @ ...:10:3-26'.
+  - R-720: 'Ill-formed type: V[\T\] The static argument T does not satisfy the corresponding bound K.', at `XXXStaticArgBoundAtCall.fss:13:19-27`, the call `vec[\T\]()`. The reproducer's two errors are at `FactoryUnboundedCaller.fss:16:20-17:8`.
 - **Count or distance sites beyond :3405 and :3411: none.** Those two moved to :3422 and :3424.
 - **Each count run's seconds and load**: in section 6. Base 383 s at load 2.79, change 393 s at 0.85, pass 371 s at 3.15; the first version 392 s at 3.48; the base again 367 s at 2.78.
 - **Compiled tests and the ladder.** No existing compiled test changes its verdict: `XXXNoDuplicatesRuleAbstract` was rekeyed, as its row's own. In the ladder subset no phase moves, and two first errors change (`GenTest5`, `tupleTypeParam`).
-- **Refusals beyond the named rows**: row 734's shape, and an object's functional method that defines its trait's own abstract one with an unrelated return type. That one compiled and failed verification on the base.
+- **Refusals beyond the named rows**: R-734's shape, and an object's functional method that defines its trait's own abstract one with an unrelated return type. That one compiled and failed verification on the base.
 - **The new place applies to every error of the walk on a type met outside its expression**, not only to a broken bound: an unbound type, an arity, a size. In `GenTest5`, errors the base printed at 'Type checker generated.:0:0' are now at a call (`:645:4-31`).
 - **Normative text changed: none** beyond the Effect sentence. The sentences made false are in section 7.
 - **Files edited: only the two checker files named.** No library, walk or code-generator edit.
 
 ## 10. Defects and their homes
 
-- Row 727: home 1, `XXXNoDuplicatesRuleAbstract` (rekeyed) and `XXXNoDuplicatesRuleAbstractSelfPositions`.
-- Row 572: home 1, `XXXFunctionalMethodMeetAbstractSibling`.
-- Row 734: home 1, `XXXFunctionalMethodMeetAbstractSiblingNarrower`.
-- Row 720: home 1, `XXXStaticArgBoundAtCall`, with `XXXStaticArgBoundAtCallOnce` and `XXXIllFormedTypeAtDeclarationOnce`.
+- R-727: home 1, `XXXNoDuplicatesRuleAbstract` (rekeyed) and `XXXNoDuplicatesRuleAbstractSelfPositions`.
+- R-572: home 1, `XXXFunctionalMethodMeetAbstractSibling`.
+- R-734: home 1, `XXXFunctionalMethodMeetAbstractSiblingNarrower`.
+- R-720: home 1, `XXXStaticArgBoundAtCall`, with `XXXStaticArgBoundAtCallOnce` and `XXXIllFormedTypeAtDeclarationOnce`.
 - The return-type face: home 1, `XXXAbstractFunctionalMethodReturnType`. It has no row, since the change repairs it.
-- Row 738, the per-provider message calls an object 'trait' (`OverloadingChecker.scala:338`): home 3. The row, and `XXXDottedMethodMeetAbstractSibling`, which pins today's text. The specification prescribes no message.
+- R-738, the per-provider message calls an object 'trait' (`OverloadingChecker.scala:338`): home 3. The row, and `XXXDottedMethodMeetAbstractSibling`, which pins today's text. The specification prescribes no message.
 - The two earlier versions' extra errors never landed alone. Their home is 1, in a79a51661, held by `XXXStaticArgBoundAtCallOnce` and `XXXIllFormedTypeAtDeclarationOnce`.
-- The instrumented runs' 38 against 39: a note for row 488.
+- The instrumented runs' 38 against 39: a note for R-488.
 
 ## 11. For FACTS
 

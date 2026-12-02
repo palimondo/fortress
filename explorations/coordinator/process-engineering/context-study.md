@@ -33,7 +33,7 @@ What those leave open, and this note measures: what the four workers read before
 2. **Rediscovery is common in count and small in weight.** Of 43 facts the workers established for themselves before the fix edit, the record held 15 whole (35%), 15 in part (35%) and 13 not at all (30%). Twelve of the 15 held facts were learned again from the tree or git, seven of them although the entry was in the worker's own briefing; the other three were read from the record. By weight, the calls that went to knowledge the record held whole are 8K tokens (1.1% of the results read; 0.3% of the workers' cost); held in part 58K; not on record 24K. All three together are 0.93M ITE, 4.0% of what the four workers cost (section 2).
 3. **Between the briefing and the fix edit no worker queried POSITIONS or ran `facts-extract.sh` again.** Ledger greps: N 9, G 4, C 1, W 0. INDEX: once (G 37, no useful line). FACTS: twice (N 109, C 82). The record reaches a worker through its briefing and, for the ledger, through grep (section 2).
 4. **Weighing.** The transcripts hold no thinking. Options show in the greps for precedent, in trial edits and in the decision lists of the workers' final results. Three of four rejected an alternative by a failed trial (G 77 to 79, N's "shorthand clause tried first", W's override reading after a suite refusal). C left the brief's "first place to look" after reading both sites. No worker consulted POSITIONS for the point it was deciding (section 3).
-5. **Writing back.** Each wrote one FACTS entry (C also 2 amendments, G 1, N one that replaces an entry), 3 to 12 ledger notes and 5 or 6 new rows. The batch's rows 610 to 639 are 21 distinct rows from the workers and 9 opened by the gather from the skeptics' recommendations. One repeat across workers: N's and G's row 610, the same defect, merged by the gather as row 627. Never in FACTS, the ledger or the skill: how to see a checker crash's Java stack (C 36 to 40), how to run the distance driver on one component (G 36 to 40, 87), the dual-map classes of walk's inference (W 51 to 58), three line-mapping scripts for the distance table (N 213, G 142, skeptic G 14) and the rejected alternatives of 40 decisions (section 4).
+5. **Writing back.** Each wrote one FACTS entry (C also 2 amendments, G 1, N one that replaces an entry), 3 to 12 ledger notes and 5 or 6 new rows. The batch's rows 610 to 639 are 21 distinct rows from the workers and 9 opened by the gather from the skeptics' recommendations. One repeat across workers: N's and G's R-610, the same defect, merged by the gather as R-627. Never in FACTS, the ledger or the skill: how to see a checker crash's Java stack (C 36 to 40), how to run the distance driver on one component (G 36 to 40, 87), the dual-map classes of walk's inference (W 51 to 58), three line-mapping scripts for the distance table (N 213, G 142, skeptic G 14) and the rejected alternatives of 40 decisions (section 4).
 6. **The briefing** handed 177 keys, 380 KB. Its keys were named in the workers' own calls before the fix edit for 31% of the bytes and anywhere (report included) for 69%. POSITIONS entries: 0 of 53 named before the fix edit, 16 of 53 by the end. FACTS entries: 0 of 34 and 8 of 34. The lines it printed were not read again: 0.1% to 2.3% of the lines a worker read by range. It costs 2.2M ITE, 9.4% of the four workers' cost (section 5).
 7. **The proposal** (section 6). A librarian pass after a batch: about 111K to 170K tokens read, about 7K written to FACTS, the skills and INDEX, 20K of its own output, 0.7M to 0.9M ITE (1.4% to 1.8% of a batch). The rediscovery it can remove is about 0.4M ITE a batch. On rediscovery alone it does not pay in one batch. It pays if it also turns refusal causes into skill rules: the three refusal chains of batch 10 cost 8.4M ITE, 17% of the batch. A one-time pass over the backlog: about 380K tokens read, 28K written, about 2.3M ITE, repaid in four to six batches of the rediscovery saving or by one prevented refusal.
 
@@ -153,7 +153,7 @@ All 43 facts are the topics the workers established in window B by reading outsi
 |---|---|---|---|
 | 23 to 27 | the load check runs from `Driver.evalComponent` through `BuildEnvironments.checkComprisesClauses`, once every component's types exist | `FACTS.md:29` (in brief) | held |
 | 42 | the testSystem shards split the sorted file list by index | `FACTS.md:99` (in brief) | held |
-| 35, 36, 38 | row 591's several-bounds case and its test programs | ledger 591 (in brief) names `witness`, `pick2(Apple, Cherry)` and `XXXInferSeveralBoundsWalk.fss` | held |
+| 35, 36, 38 | R-591's several-bounds case and its test programs | ledger 591 (in brief) names `witness`, `pick2(Apple, Cherry)` and `XXXInferSeveralBoundsWalk.fss` | held |
 | 19, 20, 32 | the compiled checker skips symbolic operators (`isDeclaredName`, `validOp`) | ledger 584 (in brief) | held |
 | 17, 18, 31 | walk's overlap code: `validOnDeclaredDomains`, `overlapCovered` | `FACTS.md:27` (in brief) | held |
 | 37, 53 | walk's instance of a parameter nothing fixes: `EvaluatorBase.instanceOf` | `FACTS.md:137` (in brief) | held |
@@ -175,11 +175,11 @@ All 43 facts are the topics the workers established in window B by reading outsi
 | 91 to 93 | the checker lets a method's own static parameter be captured at a method call | ledger 561, 563 cover the overloading and abstract-method cases | part |
 | 51, 52, 110 to 114 | how the distance stage maps and classes sites | `FACTS.md:105`, `:56` (in brief) | part |
 | 20 | how to run `harness-one.sh` and the checker count | none as a how-to | no |
-| 44, 45 | `QQ.ceiling` and `truncate` are declared `ZZ` and return the rational | none (became row 612) | no |
+| 44, 45 | `QQ.ceiling` and `truncate` are declared `ZZ` and return the rational | none (became R-612) | no |
 | 66 to 68 | the history of `List`'s `excludes { Number, HasRank, String }` | none: 0 hits for `SomeList` | no |
-| 69 to 75 | the export check demands an api declaration for a private abstract method | none (became row 614) | no |
-| 99 to 108 | the tuple comparisons' unbounded parameter | none (became row 611) | no |
-| 116 to 124 | the `ForbiddenException` chains of `__thrower` and `shouldRaise` | none (became row 615) | no |
+| 69 to 75 | the export check demands an api declaration for a private abstract method | none (became R-614) | no |
+| 99 to 108 | the tuple comparisons' unbounded parameter | none (became R-611) | no |
+| 116 to 124 | the `ForbiddenException` chains of `__thrower` and `shouldRaise` | none (became R-615) | no |
 
 **G** (calls 7 to 93): held 2, part 3, no 4.
 
@@ -191,8 +191,8 @@ All 43 facts are the topics the workers established in window B by reading outsi
 | 32, 33 | why the reductions use `Any` and `AnyMaybe` | ledger 473 states the symptom; git history gave only the 2012 root commit | part |
 | 67 to 69 | the capture at `g.map[\(E,G)\]` | ledger 561, 563, a related site | part |
 | 36 to 40, 82 | how to run the checker over one component | none: INDEX query at call 37 found nothing | no |
-| 47 to 49 | the identities' `else => 0` fallback | none (became row 613) | no |
-| 74 to 79 | typing `simpleJoin` at `R` stops `BIG MIN` under walk | none (became row 611) | no |
+| 47 to 49 | the identities' `else => 0` fallback | none (became R-613) | no |
+| 74 to 79 | typing `simpleJoin` at `R` stops `BIG MIN` under walk | none (became R-611) | no |
 | 18 to 23 | the names `__loop`, `__whileCond` and their desugaring | none | no |
 
 **C** (calls 3 to 135): held 3, part 6, no 1.
@@ -239,7 +239,7 @@ Total: held 15, part 15, no 13. Of the 15 held, 7 were in the worker's own brief
         $ git show 9c9e823d5:explorations/coordinator/CLIMB-BATCH-10.md | sed -n 296p | cut -c1-120
         **What lands first.** All landed at this record's base: climb batch 9 (`cec70988b`); its comb...
 
-5. **W 35, row 591 again (5,830 bytes).** `grep -n "loneS\|loneT\|Apple\|Cherry\|Pear" SKEPTIC.md` in `rung-walk-instance`, then the test programs (36, 38). Ledger row 591 was in W's briefing (part 2) and names the same program, test and output:
+5. **W 35, R-591 again (5,830 bytes).** `grep -n "loneS\|loneT\|Apple\|Cherry\|Pear" SKEPTIC.md` in `rung-walk-instance`, then the test programs (36, 38). Ledger R-591 was in W's briefing (part 2) and names the same program, test and output:
 
         $ git show 9c9e823d5:explorations/fortress-gap-ledger.md | grep -o '^| 591 .\{0,330\}' | cut -c1-330
         | 591 | **under walk, a type parameter declared with several bounds that walk cannot meet ... is instantiated at `BottomType` ...**: `witness[\T extends { Red, Round }\]()` ... `pick2[\T extends { Red, Round }\](Apple, Cherry)` ...
@@ -266,12 +266,12 @@ Calls of the four workers after the briefing and before the fix edit that name e
 
 The 14 ledger lookups before the fix edit (N 9, G 4, C 1) were greps of a row's number or a word. The tool of the base had no `ledger-find:`; it came later.
 
-For W the point matters most. Its first suite run refused the team's `tests/disp0.fss`. W read the traits chapter (calls 137, 138) and grepped the ledger for `disp0` or `override` (call 140). The lines it printed are rows 356, 398, 417, 421 and 479, none about it. The base tool agrees:
+For W the point matters most. Its first suite run refused the team's `tests/disp0.fss`. W read the traits chapter (calls 137, 138) and grepped the ledger for `disp0` or `override` (call 140). The lines it printed are R-356, R-398, R-417, R-421 and R-479, none about it. The base tool agrees:
 
         $ facts-extract.sh --root <base copy> 'ledger-find:disp0'
           ledger-find:disp0        NOT FOUND: no row of explorations/fortress-gap-ledger.md holds every word
 
-The rule that settled it (an `override` declaration removes the overridden one from what a type provides, `Specification/basic/traits.tex:518-527`) is specification text that W's briefing did not print: it printed `advanced/overloading.tex`, `basic/inference.tex` and `basic/expressions/reductions.tex`. The record had no entry on it. W made the search and the record had nothing; the finding became row 610.
+The rule that settled it (an `override` declaration removes the overridden one from what a type provides, `Specification/basic/traits.tex:518-527`) is specification text that W's briefing did not print: it printed `advanced/overloading.tex`, `basic/inference.tex` and `basic/expressions/reductions.tex`. The record had no entry on it. W made the search and the record had nothing; the finding became R-610.
 
 ## 3. Weighing before the edit
 
@@ -299,11 +299,11 @@ Its chosen form had the same flaw as the first it rejected; the skeptic found it
 
 And on the capture sites:
 
-> "left with row 610; rejected: renaming the library's G to F as SequentialGenerator.cross[\F\] spells it (Library/FortressLibrary.fsi:895), which clears both and hides a checker defect."
+> "left with R-610; rejected: renaming the library's G to F as SequentialGenerator.cross[\F\] spells it (Library/FortressLibrary.fsi:895), which clears both and hides a checker defect."
 
-**C.** The brief for row 593 says: "the coercion attempt's candidates ... are the first place to look". C read `Functionals.scala` (86, 87) and then `Formula.scala` (88 to 92) and chose the second:
+**C.** The brief for R-593 says: "the coercion attempt's candidates ... are the first place to look". C read `Functionals.scala` (86, 87) and then `Formula.scala` (88 to 92) and chose the second:
 
-> "Row 593 is repaired in Formula.slv, not in checkApplicableWithCoercion's candidates (the brief's first place): the candidates already offer ZZ32 and the solver rejects it because a bound-only variable's bound mentioning another variable was dropped (Formula.scala:537-538)."
+> "R-593 is repaired in Formula.slv, not in checkApplicableWithCoercion's candidates (the brief's first place): the candidates already offer ZZ32 and the solver rejects it because a bound-only variable's bound mentioning another variable was dropped (Formula.scala:537-538)."
 
 And on the varargs type under the compiled library (its first alternative was found by the first build, after the edit):
 
@@ -317,18 +317,18 @@ What each added (their `record.md` text, in the final structured result of each 
 
 | worker | FACTS | ledger notes on existing rows | new rows | REPORT.md |
 |---|---|---|---|---|
-| W | 1 entry (4 bullets, 1.4K chars) | 6: rows 544, 534, 588, 425, 591, 584 | 5 (W-a to W-e) | 26.5K chars, 9 decisions |
+| W | 1 entry (4 bullets, 1.4K chars) | 6: R-544, R-534, R-588, R-425, R-591, R-584 | 5 (W-a to W-e) | 26.5K chars, 9 decisions |
 | N | 1 entry that replaces `FACTS.md:76` | 12 | 6 (610 to 615) | 31.6K chars, 10 decisions |
-| G | 1 entry and 1 appended to "The true distance" | 3: rows 488, 424, 577 | 6 (610 to 615) | 35.7K chars, 9 decisions |
-| C | 1 entry and 2 amendments (`FACTS.md:84`, `:56`) | 7: rows 563, 561, 593, 604, 605, 574, 597 | 5 (610 to 614) | 36.3K chars, 12 decisions |
+| G | 1 entry and 1 appended to "The true distance" | 3: R-488, R-424, R-577 | 6 (610 to 615) | 35.7K chars, 9 decisions |
+| C | 1 entry and 2 amendments (`FACTS.md:84`, `:56`) | 7: R-563, R-561, R-593, R-604, R-605, R-574, R-597 | 5 (610 to 614) | 36.3K chars, 12 decisions |
 
 The REPORT.md columns are the text as first written, in each worker's final result. Final rows: 610 to 614 W and 615 to 619 opened by the gather from W's skeptic; 620 to 626 C; 627 to 633 G; 634 to 639 N (`RECORD.md:21-27`). The workers' own provisional rows are 22 (5, 6, 6, 5), two of them one defect; the gather opened 9 (W 5, C 2, G 1, N 1).
 
 **Lines that repeat the record.**
 
-- N's provisional row 610 and G's are one defect, the compiled checker's capture of a method's own static parameter at a method invocation. Both grepped the ledger for "captur" (N 93, G 29, 30) and found rows 561 and 563, which cover other sites. The gather merged them into row 627 (`RECORD.md:25`).
-- Two rungs appended a note to one existing row from the same briefing: row 425 (W and N), row 577 (N and G), rows 604 and 605 (N and C). Row 577 is the line-shift misattribution of the distance stage; N, G and G's skeptic each wrote a script to map edited lines back to base lines (N 213 and 236, G 142, skeptic G 14). None is committed (`git ls-files` finds no `sitemap.py`, `sitediff.py` or `sitecmp.py`).
-- W-b (symbolic operators are skipped; five library sites break the Meet Rule) repeats part of rows 584 and 585 for walk's side, and W also appended a note to row 584. W-d (the reach of D5) was already a PLAN question, `PLAN.md:522`, in W's briefing.
+- N's provisional R-610 and G's are one defect, the compiled checker's capture of a method's own static parameter at a method invocation. Both grepped the ledger for "captur" (N 93, G 29, 30) and found R-561 and R-563, which cover other sites. The gather merged them into R-627 (`RECORD.md:25`).
+- Two rungs appended a note to one existing row from the same briefing: R-425 (W and N), R-577 (N and G), R-604 and R-605 (N and C). R-577 is the line-shift misattribution of the distance stage; N, G and G's skeptic each wrote a script to map edited lines back to base lines (N 213 and 236, G 142, skeptic G 14). None is committed (`git ls-files` finds no `sitemap.py`, `sitediff.py` or `sitecmp.py`).
+- W-b (symbolic operators are skipped; five library sites break the Meet Rule) repeats part of R-584 and R-585 for walk's side, and W also appended a note to R-584. W-d (the reach of D5) was already a PLAN question, `PLAN.md:522`, in W's briefing.
 - The rest are new. I found no FACTS entry that repeats an existing one. N's says it replaces `FACTS.md:76`, and C's two amendments rewrite `:84` and `:56`.
 
 **Findings that never reached FACTS, the ledger or the skill** (checked at HEAD `808f2837b`):

@@ -10,15 +10,15 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c1 · property · walk: size arithmetic · Walk computes a power in a size exactly, as the compiled path does.
   - c2 · property · walk: size arithmetic · Walk refuses a negative exponent, which can come only from a static parameter.
   - c3 · property · walk: size range · A power beyond its parameter's kind is refused at binding, as any size is (F-140).
-  - c4 · defect · the compiled runtime: class loader size checks · The class loader checks no size it computes against its kind, and stops on a negative exponent with a Java exception (row 675).
+  - c4 · defect · the compiled runtime: class loader size checks · The class loader checks no size it computes against its kind, and stops on a negative exponent with a Java exception (R-675).
   - c5 · tests · walk: size arithmetic · Gated by `NatArithPowerWalk` and `NatPower*Walk`.
   - c6 · pointer · · Detail in `rung-popl-examples/REPORT.md` sections 3 and 6.
 - Overlap:
   - c1: F-176 ("F-222 walk's arithmetic"), F-140 ("Walk reads and computes a size exactly"). Searched `power in a size`, `exactly`, `NatPower`.
   - c2: the skill (revival-changes.md:83 "Walk refuses a negative exponent"). Searched `negative exponent` (F-261, F-262, F-263 use it for integer powers).
   - c3: F-140 (whole claim). Searched `refused at binding`, `binds`.
-  - c4: F-140 ("The compiled class loader checks no size that it computes ... (row 675; F-222)"), F-146 (row 675). Searched `row 675`.
-- Checks: no finding. Scout: tests found; row 675 agrees.
+  - c4: F-140 ("The compiled class loader checks no size that it computes ... (R-675; F-222)"), F-146 (R-675). Searched `row 675`.
+- Checks: no finding. Scout: tests found; R-675 agrees.
 - Shape: one subject (sizes) across two paths. Title: walk's exact power and refusal of a negative exponent; the body serves it, with c3 and c4 F-140's.
 
 ## F-228, "Under walk, a reduction or a comprehension that writes no static argument instantiates its big operator"
@@ -30,10 +30,10 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c4 · property · walk: reduction instantiation · Otherwise the clauses run once into `__elemsOf`, which keeps the elements in order at their join, and the reduction runs over them, each body once.
   - c5 · property · walk: reduction instantiation · A type or join that does not fit falls back to the bound, or open for an F-bound (F-143), so a `SUM` of `ZZ32` and `RR64` runs each `+` at its operands' types.
   - c6 · property · the library: big operator bodies · So instantiated, the library types `__bigOperator`'s local `body(i: I)` at the element type `I`.
-  - c7 · history · walk: reduction instantiation · A big operator whose declared result is a trait of its own is read through the trait it extends (row 718, fixed).
-  - c8 · defect · walk: reduction instantiation · An empty clause form that no declared type directs takes its bound or stays open (row 716).
-  - c9 · defect · walk: reduction instantiation · A comprehension that no declared type reaches is built at its elements' join, which a declared `List[\Shape\]` of `Circle`s refuses (row 717).
-  - c10 · defect · walk: reduction instantiation · A clause form that is a call's argument gets no declared type (rows 510, 705).
+  - c7 · history · walk: reduction instantiation · A big operator whose declared result is a trait of its own is read through the trait it extends (R-718, fixed).
+  - c8 · defect · walk: reduction instantiation · An empty clause form that no declared type directs takes its bound or stays open (R-716).
+  - c9 · defect · walk: reduction instantiation · A comprehension that no declared type reaches is built at its elements' join, which a declared `List[\Shape\]` of `Circle`s refuses (R-717).
+  - c10 · defect · walk: reduction instantiation · A clause form that is a call's argument gets no declared type (R-510, R-705).
   - c11 · tests · walk: reduction instantiation · Gated by seven tests, `UnwrittenListMapComprehensionWalk` to `UserBigOperatorResultTraitWalk`.
   - c12 · pointer · · Detail in `rung-walk-elements/REPORT.md` (decision 6) and `rung-walk-overload-if/REPORT.md`.
 - Overlap:
@@ -42,10 +42,10 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c4: none found (searched `__elemsOf`).
   - c5: F-143 (open F-bound reaches only these cases). Searched `F-bound`.
   - c6: none found (searched `__bigOperator`: F-85 names `__bigOperator2`'s fused branch, another subject).
-  - c8: F-143 ("an empty `SUM` or `PROD` that no declared type directs, which takes `ZZ32`'s identity", row 716). Searched `row 716`.
+  - c8: F-143 ("an empty `SUM` or `PROD` that no declared type directs, which takes `ZZ32`'s identity", R-716). Searched `row 716`.
   - c9: none found (searched `row 717`).
-  - c10: F-137 (row 510), F-221 ("Walk gives such an argument no expected type (row 705)"), F-55 (row 510). Searched `row 510`, `row 705`.
-- Checks: no finding. Scout: tests found; rows 510, 705, 716, 717 agree, 718 FIXED agrees.
+  - c10: F-137 (R-510), F-221 ("Walk gives such an argument no expected type (R-705)"), F-55 (R-510). Searched `row 510`, `row 705`.
+- Checks: no finding. Scout: tests found; R-510, R-705, R-716, R-717 agree, 718 FIXED agrees.
 - Shape: one subject (walk: reduction instantiation). Title: the three-step instantiation; the body serves it.
 
 ## F-230, "`IntMap`'s `UPLUS` throws `KeyOverlap` on any shared key"
@@ -71,16 +71,16 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c2 · property · walk: if-clause conditions · Walk refuses every other value, "If clause did not return boolean": a number, a string, `()`, a tuple, a function, another object.
   - c3 · property · walk: if-clause conditions · Walk tests the names only, so a `Just` is true whatever it holds, and a program's own `Just` below its own `Maybe` counts.
   - c4 · property · walk: if-clause conditions · A refusal while a top-level variable is initialised counts as a refusal at load.
-  - c5 · defect · walk: if-clause conditions · The specification's `if` chapter allows a `Boolean` only (`if.tex:54`; row 746).
+  - c5 · defect · walk: if-clause conditions · The specification's `if` chapter allows a `Boolean` only (`if.tex:54`; R-746).
   - c6 · choice · walk: if-clause conditions · This reading is a default, the coordinator's call at climb batch 16.
   - c7 · tests · walk: if-clause conditions · Gated by `IfClauseObjectWalk`, `IfClauseNumberWalk`, `IfClauseStringWalk`, `maybeTest` and `naturalsTest`.
-  - c8 · pointer · · Detail in `rung-walk-overload-if/REPORT.md`, "Row 673".
+  - c8 · pointer · · Detail in `rung-walk-overload-if/REPORT.md`, "R-673".
 - Overlap:
   - c1, c2: F-7 ("such as F-239's refusal of an `if` on a value that is not a `Boolean`"); the skill (revival-changes.md:134 "walk takes a `Maybe` as an `if` condition"). Searched `If clause`, `Just`, `if` on.
   - c3, c4: none found (searched `Just`, `refusal at load`).
   - c5: none found (searched `row 746`).
   - c6: none found (searched `climb batch 16`, `coordinator's call`: F-141 uses it for another rule).
-- Checks: no finding. Scout: tests and `if.tex` found; row 746 agrees. History: the scrape "at the curator's word of 2026-10-22"; the entry calls the reading a default.
+- Checks: no finding. Scout: tests and `if.tex` found; R-746 agrees. History: the scrape "at the curator's word of 2026-10-22"; the entry calls the reading a default.
 - Shape: one subject. Title: what walk takes as an `if` condition; the body serves it.
 
 ## F-248, "Under walk, the team's generic `distribute` over `K`, with the `Any` method gone, keeps every fused answer"
@@ -88,15 +88,15 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
 - Claims:
   - c1 · property · the library: generic distribute · Under walk the team's generic `distribute` over `K`, the `Any` method gone, keeps every fused answer.
   - c2 · property · the library: generic distribute · `GeneratorDeclarations` and microGPT's quick pair keep their answers, and `MAX`/`MIN` over `SUM` and `SUM` over `PROD` still fuse.
-  - c3 · defect · walk: generic method inference · A `SUM` of `SUM`s over a generator of generators stops without walk's inference of a generic method's static arguments (row 21).
+  - c3 · defect · walk: generic method inference · A `SUM` of `SUM`s over a generator of generators stops without walk's inference of a generic method's static arguments (R-21).
   - c4 · history · walk: generic method inference · With that inference, on the tree that holds both, `NestedReductionFusion`'s `SUM` of `SUM`s is 11.
-  - c5 · defect · the library: generic distribute · The team's explicit `r.distribute[\L1\](q)` stops every fused pair (row 744).
+  - c5 · defect · the library: generic distribute · The team's explicit `r.distribute[\L1\](q)` stops every fused pair (R-744).
   - c6 · pointer · · Detail in `perf-probes/generic-distribute/REPORT.md` section 5.
 - Overlap:
   - c1, c2: F-242 (`ActualReduction`'s generic `distribute`, clearing the fusion pairs' errors), F-243, F-250 (the library edits of the generic `distribute`), F-85 (`GeneratorDeclarations` and `NestedReductionFusion` run the arm fused). Searched `distribute`, `fus`.
-  - c3: F-253 ("This inference lets the team's generic `distribute` over `K` run nested reductions under walk (F-248)"); F-20 cites row 21 for "Cannot unify". Searched `row 21`, `NestedReductionFusion`.
-  - c5: F-405 (row 744, for another subject). Searched `row 744`.
-- Checks: no finding. Scout: no "Gated by" list; `GeneratorDeclarations.fss`, `NestedReductionFusion.fss` and the quick pair found; row 744 agrees. Row 21 is stated as open in c3 while c4 says the tree holds the inference (F-253); the scout did not check row 21.
+  - c3: F-253 ("This inference lets the team's generic `distribute` over `K` run nested reductions under walk (F-248)"); F-20 cites R-21 for "Cannot unify". Searched `row 21`, `NestedReductionFusion`.
+  - c5: F-405 (R-744, for another subject). Searched `row 744`.
+- Checks: no finding. Scout: no "Gated by" list; `GeneratorDeclarations.fss`, `NestedReductionFusion.fss` and the quick pair found; R-744 agrees. R-21 is stated as open in c3 while c4 says the tree holds the inference (F-253); the scout did not check R-21.
 - Shape: mostly history or plan (a probe's result), with two subjects (the library: generic distribute; walk: generic method inference). Title: the generic `distribute` keeps every fused answer; the body serves it, but c3 depends on F-253's later inference.
 
 ## F-249, "Under walk, a program that imports only the prelude reaches the string objects' own `||`"
@@ -129,11 +129,11 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c8 · property · walk: generic pairs at load · A withdrawn or refused pair is read on its declared domains, each over all its own instances, and loads if it meets the three rules.
   - c9 · property · walk: generic pairs at load · An own generic beside such a functional method is read as two own generics (F-318).
   - c10 · pointer · · A pair the parameter check orders is read only for No Duplicates (F-274); F-275 holds the Return Type Rule.
-  - c11 · defect · walk: exclusion of instantiations · The parameter check does not find `Tg[\3\]` and `Tg[\4\]` excluding, so two plain declarations so typed are refused (row 416).
+  - c11 · defect · walk: exclusion of instantiations · The parameter check does not find `Tg[\3\]` and `Tg[\4\]` excluding, so two plain declarations so typed are refused (R-416).
   - c12 · property · walk: exclusion of generic pairs · Two own generics so typed load where the whole-type reading finds the instances apart, as the `h[\I\]`/`h[\J\]` `Array` pair (F-155, F-258).
-  - c13 · defect · walk: Meet Rule at load · For the Meet Rule walk looks for a covering third declaration only where each position is equal, a static parameter, or matching instances of one generic (row 539).
+  - c13 · defect · walk: Meet Rule at load · For the Meet Rule walk looks for a covering third declaration only where each position is equal, a static parameter, or matching instances of one generic (R-539).
   - c14 · property · walk: Meet Rule at load · This search reads a self-naming bound from the declarations, so two such bounds meet, and unifies a symbolic size with a size parameter.
-  - c15 · property · walk: exclusion of generic pairs · A pair whose domains exclude read whole also loads, where neither declaration has its own `where` clause (F-258; row 787).
+  - c15 · property · walk: exclusion of generic pairs · A pair whose domains exclude read whole also loads, where neither declaration has its own `where` clause (F-258; R-787).
   - c16 · property · walk: load check messages · A pair with a varargs parameter is not read again and keeps the parameter check's refusal (F-257).
   - c17 · property · walk: dispatch on declared domains · At a call, walk compares a functional method of a generic type on the call's instance; F-253 gives the generic dotted method.
   - c18 · tests · walk: generic pairs at load · Gated by fourteen tests in three groups (load and dispatch, the expected failure `XXXOverloadExistentialMeetWalk`, refusals and programs that load).
@@ -145,12 +145,12 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c4-c7, c12, c15: F-258 (exclusion over the whole parameter type, `domainsExcludeTogether`), F-155 (the `h` pair loads), F-44 (no type extends two instantiations). Searched `exclude`, `domainsExcludeTogether`, `existential`, `row 787`.
   - c5: none found as a stated defect (searched `P[\T\]`, `shared symbolic`).
   - c9: F-318 (whole). Searched `genericPairValid`.
-  - c11: F-129 c12, F-44, F-91, F-155 (row 416). Searched `row 416`.
-  - c13: F-27 ("Walk still refuses the valid example of the POPL 2019 paper ... (row 539)"), F-174 (row 539). Searched `row 539`.
+  - c11: F-129 c12, F-44, F-91, F-155 (R-416). Searched `row 416`.
+  - c13: F-27 ("Walk still refuses the valid example of the POPL 2019 paper ... (R-539)"), F-174 (R-539). Searched `row 539`.
   - c14: none found (searched `symbolic size`).
   - c16: F-257 (whole). Searched `varargs`.
   - c17: F-26 (whole claim), F-253. Searched `on the instance`.
-- Checks: stale (from the pilot): "'unifies a symbolic size with a size parameter' is in none of the sections the old text cites (its source is `rung-walk-overload-if/SKEPTIC.md` section 2, commit `aa4b46d6e`, gated by `tests/GenericSizePairNestedWalk.fss`). Kind: beyond its support. Source: pilot/pilot.md, F-252, Findings 2." And: "'loads and runs (F-155, F-258)' for the `h` pair has no test and was observed once ...; the cited section 5 ... shows the pair 'refused, the same (row 416)' and predates the whole-type reading. Kind: beyond its support. Source: pilot/pilot.md, F-252, Findings 1." Two sources differ: the scout found all 14 tests and rows 416, 539, 787 agreeing.
+- Checks: stale (from the pilot): "'unifies a symbolic size with a size parameter' is in none of the sections the old text cites (its source is `rung-walk-overload-if/SKEPTIC.md` section 2, commit `aa4b46d6e`, gated by `tests/GenericSizePairNestedWalk.fss`). Kind: beyond its support. Source: pilot/pilot.md, F-252, Findings 2." And: "'loads and runs (F-155, F-258)' for the `h` pair has no test and was observed once ...; the cited section 5 ... shows the pair 'refused, the same (R-416)' and predates the whole-type reading. Kind: beyond its support. Source: pilot/pilot.md, F-252, Findings 1." Two sources differ: the scout found all 14 tests and R-416, R-539, R-787 agreeing.
 - Shape: several subjects (walk: generic pairs at load; exclusion of generic pairs; Meet Rule at load; exclusion of instantiations; dispatch on declared domains). Title: the load check reads refused own-generic pairs again by the three rules; the body serves it but holds the exclusion and withdrawal rules, which F-258 also owns.
 
 ## F-253, "Under walk, a call of a generic method that writes no static argument infers the method's own static arguments"
@@ -158,7 +158,7 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
 - Claims:
   - c1 · property · walk: generic method inference · Under walk a generic method call with no static argument infers the method's own static arguments from the arguments' run-time types, dotted or not, alone or among overloads.
   - c2 · property · walk: dispatch on declared domains · Among a receiver's overloads, where one is a generic dotted method and exactly one declared domain lies inside the other, walk chooses the inner one, else compares on the call's instance (F-252).
-  - c3 · defect · walk: dispatch on declared domains · Two generic dotted methods whose bounds differ only in the api of one simple type name keep the object's (row 1134, F-405).
+  - c3 · defect · walk: dispatch on declared domains · Two generic dotted methods whose bounds differ only in the api of one simple type name keep the object's (R-1134, F-405).
   - c4 · property · walk: generic method inference · A trait's generic method reads its bounds and conversion targets in the trait's method environment, so it takes the same instance as an object's: `ZZ32` and `ZZ64` give `Box[\ZZ64\]`.
   - c5 · property · walk: generic method inference · A bounded type parameter that nothing fixes takes its bound.
   - c6 · property · walk: generic method inference · An inherited generic functional method is chosen beside the object's plain one where only it applies.
@@ -170,12 +170,12 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
 - Overlap:
   - c1: the skill (interpreter.md:14, for generic functions); F-137 (inference with coercion for generic calls); F-405 ("A call that writes no static argument infers them and dispatches among the instances"). Searched `MethodStaticArg`, `infers`.
   - c2: F-26 ("a generic dotted method is chosen by F-253 (a generic method at a dotted call, also chosen on declared domains)"), F-405 ("the inner declared domain first"), the skill (revival-changes.md:15). Searched `declared domains`, `inner`.
-  - c3: F-26 and F-405 (row 1134, the same words). Searched `row 1134`.
+  - c3: F-26 and F-405 (R-1134, the same words). Searched `row 1134`.
   - c4: F-137 (`ZZ32` with `ZZ64` gives `ZZ64`). Searched `Box[\ZZ64`.
   - c5: F-141. Searched `takes its bound`.
   - c6: none found (searched `InheritedGenericFunctionalMethod`).
   - c7, c8: F-20 ("Cannot unify", another case). Searched `Cannot unify`, `not a singleton`.
-- Checks: no finding. Scout: tests found; row 1134 agrees.
+- Checks: no finding. Scout: tests found; R-1134 agrees.
 - Shape: several subjects (walk: generic method inference; walk: dispatch on declared domains). Title: walk infers a generic method's static arguments; c2 and c3 (dispatch) are F-26's and F-405's.
 
 ## F-257, "Under walk, a pair of declarations that the load check refuses after it reads the pair on its declared domains is refused in the name of the rule"
@@ -185,17 +185,17 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c2 · property · walk: generic pairs at load · The pairs read on declared domains are the own-generic pairs (F-252, F-27, F-318), plain-inside-generic at object types (F-375), and two nested generic dotted methods (`methodPairValid`).
   - c3 · pointer · · A pair that the check orders is read only for No Duplicates (F-274).
   - c4 · property · walk: load check messages · The messages open "fails the Return Type Rule:", "fails the Meet Rule:" and "fails because their parameter lists have the same types".
-  - c5 · defect · walk: generic pairs at load · The first two contain "not found" because walk's reading is narrower than the rules: rows 539 and 779 hold valid pairs walk refuses.
-  - c6 · property · walk: load check messages · A pair not read on declared domains keeps the parameter check's message: varargs, lengths that differ, an error reading instances, two functional methods of generic traits (row 780), or an explicit instantiation's pair (`XXXGenericOverload2`).
+  - c5 · defect · walk: generic pairs at load · The first two contain "not found" because walk's reading is narrower than the rules: R-539 and R-779 hold valid pairs walk refuses.
+  - c6 · property · walk: load check messages · A pair not read on declared domains keeps the parameter check's message: varargs, lengths that differ, an error reading instances, two functional methods of generic traits (R-780), or an explicit instantiation's pair (`XXXGenericOverload2`).
   - c7 · property · walk: load check messages · The message does not decide which pairs load.
   - c8 · tests · walk: load check messages · Gated by nine tests in three groups (Return Type, Meet, No Duplicates).
   - c9 · pointer · · Detail in `rung-walk-trait-method-bounds/REPORT.md`.
 - Overlap:
   - c1, c4: none found beyond F-274's quotation of the No Duplicates message. Searched `fails the`, `same types`.
   - c2: F-252 (c1), F-27, F-318, F-375, F-405 (generic dotted methods at load). Searched `declared domains`, `methodPairValid`.
-  - c5: F-27, F-174, F-252 (row 539); F-174 ("In rows 779 and 780, walk fai..."). Searched `row 539`, `row 779`.
-  - c6: F-405 (row 780), F-174. Searched `row 780`, `XXXGenericOverload2`.
-- Checks: no finding. Scout: tests found; rows 539, 779, 780 agree.
+  - c5: F-27, F-174, F-252 (R-539); F-174 ("In R-779 and R-780, walk fai..."). Searched `row 539`, `row 779`.
+  - c6: F-405 (R-780), F-174. Searched `row 780`, `XXXGenericOverload2`.
+- Checks: no finding. Scout: tests found; R-539, R-779, R-780 agree.
 - Shape: one subject (walk: load check messages), with F-252's scope repeated in c2. Title: refused in the rule's name; the body serves it.
 
 ## F-258, "Walk and the compiled checker read exclusion between two declarations ... over the whole parameter type, by existential reduction"
@@ -206,19 +206,19 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c3 · detail · walk: exclusion of generic pairs · Walk's Meet branches ask `domainsExcludeTogether` (`OverloadedFunction.java:935`), which reads bounds and no `where` clause, varargs or lengths that differ, and `excludesAtMeet` (`:1041`).
   - c4 · property · the checker: exclusion of generic pairs · The checker's `OverloadingOracle.excludes` asks `emptyED` beside `subtypeED`, the reduction's first premise without bounds, and `meetEmptyWithBounds` (F-277).
   - c5 · detail · the checker: exclusion of generic pairs · On the interpreter's library `emptyED` is never reached: `subtypeED` shows all 691 meets the count stage tests empty.
-  - c6 · defect · the checker: exclusion of generic pairs · The paths differ on two type parameters whose bounds exclude (row 786).
-  - c7 · defect · walk: exclusion of generic pairs · Walk refuses a pair one of whose declarations has a `where` clause, which the checker accepts (row 787).
-  - c8 · defect · walk: exclusion of generic pairs · Walk's parameter check reads `g[\T\](x: Box[\T\], y: ZZ32)` apart from `g(x: Box[\ZZ32\], y: Any)`, which walk loads and the checker refuses (row 788).
+  - c6 · defect · the checker: exclusion of generic pairs · The paths differ on two type parameters whose bounds exclude (R-786).
+  - c7 · defect · walk: exclusion of generic pairs · Walk refuses a pair one of whose declarations has a `where` clause, which the checker accepts (R-787).
+  - c8 · defect · walk: exclusion of generic pairs · Walk's parameter check reads `g[\T\](x: Box[\T\], y: ZZ32)` apart from `g(x: Box[\ZZ32\], y: Any)`, which walk loads and the checker refuses (R-788).
   - c9 · tests · walk: exclusion of generic pairs · Gated by four tests that load and three that are refused, on both paths.
   - c10 · pointer · · Detail in `rung-existential-reduction/REPORT.md`.
 - Overlap:
   - c1, c2: F-252 (c4-c7, c15), F-27 ("declared domains that exclude each other read whole (F-258, exclusion over the whole parameter type)"), F-155. Searched `existential`, `exclude`, `whole parameter type`.
   - c3: F-318 (`domainsExcludeTogether`'s meet reads self-typed `self`). Searched `domainsExcludeTogether`, `genericPairValid`.
   - c4: F-277 (the checker's exclusion test, `meetEmptyWithBounds`). Searched `emptyED`, `meetEmptyWithBounds`.
-  - c6: F-277 (`tint` refused, row 786). Searched `row 786`.
-  - c7: F-252 (row 787). Searched `row 787`.
+  - c6: F-277 (`tint` refused, R-786). Searched `row 786`.
+  - c7: F-252 (R-787). Searched `row 787`.
   - c8: none found (searched `row 788`).
-- Checks: no finding. Scout: tests and the three source files found; rows 786 CONTESTED, 787, 788 agree. Line numbers inside the entry were not re-read (stale-claims, last paragraph).
+- Checks: no finding. Scout: tests and the three source files found; R-786 CONTESTED, 787, 788 agree. Line numbers inside the entry were not re-read (stale-claims, last paragraph).
 - Shape: several subjects (walk: exclusion of generic pairs; the checker: exclusion of generic pairs). Title: both paths read exclusion over the whole type; the body serves it, with code sites (c3, c5) that are detail.
 
 ## F-259, "An object or trait whose `extends` clause names `Any` alone is an `Object` on both paths"
@@ -285,8 +285,8 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c5 · property · the library: integer power · `QQ`'s power takes any integer exponent type; for a fraction, write `2.0^(-1)` or `(2/3)^(-1)`.
   - c6 · property · the checker: integer power · The compiled checker accepts the library's own uses of these powers (the distance stage).
   - c7 · detail · the library: integer power · microGPT's only integer power is in `strToInt`, at a nonnegative exponent.
-  - c8 · defect · the compiled runtime: integer power · The compiled library's `ZZ32` power gives 0 at a negative exponent for bases other than 0, 1, -1, and a raw `RuntimeException` at 0 (row 441).
-  - c9 · defect · the compiled runtime: integer power · Its overflow throws a raw Java exception or saturates quietly (row 523), which P-153 lists.
+  - c8 · defect · the compiled runtime: integer power · The compiled library's `ZZ32` power gives 0 at a negative exponent for bases other than 0, 1, -1, and a raw `RuntimeException` at 0 (R-441).
+  - c9 · defect · the compiled runtime: integer power · Its overflow throws a raw Java exception or saturates quietly (R-523), which P-153 lists.
   - c10 · tests · walk: integer power · `IntegerPowerContractWalk.fss`, `QQPowerExponent.fss`; compiled, the expected failure `XXXIntegerPowerContractCompiled.test`.
   - c11 · pointer · · Detail in `rung-integer-power/REPORT.md` and `perf-probes/integer-power/REPORT.md`.
 - Overlap:
@@ -294,8 +294,8 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c4: F-262 (the fold leaves the base), F-261 (`2^unsigned(-1)` raises). Searched `2^`.
   - c6: none found (searched `distance stage` with power).
   - c8: none found (searched `row 441`).
-  - c9: F-132 ("`^` saturates, throws an uncatchable Java exception or adds (rows 523 to 525)"). Searched `row 523`.
-- Checks: no finding. Scout: tests found; rows 441, 523 agree. History: the scrape "at the curator's word of 2026-10-22".
+  - c9: F-132 ("`^` saturates, throws an uncatchable Java exception or adds (R-523, R-524, R-525)"). Searched `row 523`.
+- Checks: no finding. Scout: tests found; R-441, R-523 agree. History: the scrape "at the curator's word of 2026-10-22".
 - Shape: several subjects (the library and walk: integer power; the compiled runtime: integer power). Title: each power answers its base's type, with walk's negative-exponent rule; the body serves it.
 
 ## F-270, "The compiled checker opens a value of a trait whose `comprises` clause lists a type at a `where`-clause size"
@@ -306,8 +306,8 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c3 · property · the checker: comprises where-clause opening · An opened size is not known to differ from any size.
   - c4 · property · walk: comprises where-clause sizes · Walk's `comprises` check at load reads such a size as any size, and at a call binds the argument's own size.
   - c5 · plan · the specification: array design · This is way 4a of fork 3 of the array design, reading a run-time size as fixed for the call; P-85 leaves the three questions open with no default, and way 4a is the one way built.
-  - c6 · defect · the code generator: comprises where-clause sizes · The code generator compiles such a trait, but a call that opens its value fails verification (row 307; `XXXNatOpenRun`).
-  - c7 · defect · the checker: comprises where-clause opening · The checker refuses `f(x: NatParamT)` beside `f[\nat n\](x: Nt[\n\])` as one parameter type, where walk runs the pair (row 682, contested).
+  - c6 · defect · the code generator: comprises where-clause sizes · The code generator compiles such a trait, but a call that opens its value fails verification (R-307; `XXXNatOpenRun`).
+  - c7 · defect · the checker: comprises where-clause opening · The checker refuses `f(x: NatParamT)` beside `f[\nat n\](x: Nt[\n\])` as one parameter type, where walk runs the pair (R-682, contested).
   - c8 · pointer · · F-251 holds the same opening for a type variable.
   - c9 · tests · the checker: comprises where-clause opening · Gated by `NatOpenChecker`, and under walk by `NatOpenWalk` and `NatOpenUnlistedExtender`.
   - c10 · pointer · · Detail in `rung-size-expressions/REPORT.md` section 1 and 12.
@@ -315,9 +315,9 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c1: F-251 ("as the compiled checker already does for a listed type's `nat` and `int` sizes (F-146)"), F-146, F-121 c3, the skill (compiler.md:184). Searched `opens`, `fresh`, `NatParam`.
   - c3: F-146 (sizes not known to differ), F-176. Searched `not known to differ`.
   - c4: none found (searched `NatOpenWalk`).
-  - c6: F-181 ("A trait whose `comprises` clause lists a type at a `where`-clause size, of `NatParam`'s shape, compiles; a call that opens its value to the size fails verification (row 307)"), F-129 c7, F-377 (row 307). Searched `row 307`.
+  - c6: F-181 ("A trait whose `comprises` clause lists a type at a `where`-clause size, of `NatParam`'s shape, compiles; a call that opens its value to the size fails verification (R-307)"), F-129 c7, F-377 (R-307). Searched `row 307`.
   - c7: none found (searched `row 682`).
-- Checks: stale: "'Fork 3, way 4a, under Q13.3' is not a heading of `rung-size-expressions/REPORT.md` (a bold lead at line 23, inside section 1). Kind: cites a thing that is gone or moved. Source: scout-landed-2.md, F-270, Sources." Scout: tests found; rows 307, 682 CONTESTED agree. History: split from F-146; applied at the curator's word "apply all the improvements drafted" without review of each change.
+- Checks: stale: "'Fork 3, way 4a, under Q13.3' is not a heading of `rung-size-expressions/REPORT.md` (a bold lead at line 23, inside section 1). Kind: cites a thing that is gone or moved. Source: scout-landed-2.md, F-270, Sources." Scout: tests found; R-307, R-682 CONTESTED agree. History: split from F-146; applied at the curator's word "apply all the improvements drafted" without review of each change.
 - Shape: several subjects (the checker: comprises where-clause opening; walk: comprises where-clause sizes; the code generator; the specification: array design). Title: the checker opens such a value with fresh sizes; the body serves it, and c5 is a plan.
 
 ## F-274, "Under walk, two declarations whose declared domains are equal are refused by the No Duplicates Rule"
@@ -327,14 +327,14 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c2 · defect · walk: generic pairs at load · The parameter check reads a type parameter as strictly below its bound, so it orders `h[\T extends Number\](x: T, y: T)` before `h(x: Number, y: Number)`.
   - c3 · property · walk: No Duplicates Rule at load · Walk compares the declared domains over all instances and refuses: "fails because their parameter lists have the same types" (F-257).
   - c4 · property · walk: No Duplicates Rule at load · A parameter bounded by `Any` counts: walk refuses `g[\T\](a: T)` beside `g(a: Any)`.
-  - c5 · property · the checker: No Duplicates Rule · The compiled checker refuses that pair too (row 759; `XXXNoDuplicatesRuleUnboundedBesideAny.test`).
+  - c5 · property · the checker: No Duplicates Rule · The compiled checker refuses that pair too (R-759; `XXXNoDuplicatesRuleUnboundedBesideAny.test`).
   - c6 · tests · walk: No Duplicates Rule at load · Gated by `GenericBesideGenericSameDomain`, `GenericBesidePlainSameDomain`, `NoDuplicatesRuleWalk`, `NoDuplicatesRuleSizeWalk`.
   - c7 · pointer · · Detail in `rung-walk-generic-pairs` and `rung-existential-reduction` reports.
 - Overlap:
   - c1, c3: F-27 ("Equal declared domains are refused"), F-252 (c10), F-257 (the message), F-223 ("those two refusals by `tests/GenericBesidePlainSameDomain` and `GenericBesideGenericSameDomain`"). Searched `No Duplicates`, `GenericBesideGenericSameDomain`.
   - c2: none found (searched `strictly below its bound`).
-  - c4, c5: F-296 ("The No Duplicates Rule now refuses `g[\T\](a: T)` beside `g(a: Any)` on the compile command too (row 759)"), F-223 (the checker applies the rule). Searched `row 759`.
-- Checks: no finding. Scout: tests found; row 759 FIXED (`1bc0a9083`); the named `XXX...` file exists beside the row's reproducer.
+  - c4, c5: F-296 ("The No Duplicates Rule now refuses `g[\T\](a: T)` beside `g(a: Any)` on the compile command too (R-759)"), F-223 (the checker applies the rule). Searched `row 759`.
+- Checks: no finding. Scout: tests found; R-759 FIXED (`1bc0a9083`); the named `XXX...` file exists beside the row's reproducer.
 - Shape: one subject (the No Duplicates Rule), across paths. Title: walk refuses equal declared domains; the body serves it.
 
 ## F-275, "Under walk, ... the load check reads the Return Type Rule at one instance of the outer one"
@@ -358,16 +358,16 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
 
 - Claims:
   - c1 · property · the library: equality and =/= · The library's `=/=` over `Any` and its three-argument `assert` call `=` in `FortressLibrary`'s scope (`FortressLibrary.fss:98`, `:308`).
-  - c2 · defect · the library: equality and =/= · A type's own `=` reaches them only through a `FortressLibrary` trait's `=`, such as `Equality`'s; otherwise they compare by identity (row 807).
+  - c2 · defect · the library: equality and =/= · A type's own `=` reaches them only through a `FortressLibrary` trait's `=`, such as `Equality`'s; otherwise they compare by identity (R-807).
   - c3 · property · the library: equality and =/= · A type extending `Equality` reaches `Equality`'s `=/=`, the negation of its `=` (`:102`; F-366), before the one over `Any`.
   - c4 · property · the library: list equality · `List` extends `Equality[\List[\E\]\]` outside its conditional order (`List.fsi:67`), so a list's `=` stays elementwise whatever the condition.
   - c5 · tests · the library: equality and =/= · `XXXNotEqualOwnEquality`, `ListEqualityElementwise`.
   - c6 · pointer · · Detail in `rung-slices-list-equality/REPORT.md`.
 - Overlap:
-  - c1, c2: the skill (tests-writing.md:32 "It and `=/=` call a type's own `=` only if the type extends a `FortressLibrary` trait that declares `=`, such as `Equality` (ledger row 807)"). Searched `row 807`, `=/=`.
+  - c1, c2: the skill (tests-writing.md:32 "It and `=/=` call a type's own `=` only if the type extends a `FortressLibrary` trait that declares `=`, such as `Equality` (ledger R-807)"). Searched `row 807`, `=/=`.
   - c3: F-366 ("`Equality[\T\]` declares `opr =/=(self, other:T)` as the negation of the type's `=` (`Library/FortressLibrary.fss:102`), which a type that extends `Equality` reaches before the `=/=` over `Any` (`:98`)"). Searched `Equality[\`, `=/=`.
   - c4: none found (searched `ListEquality`, `List.fsi:67`).
-- Checks: no finding. Scout: tests and files found; row 807 agrees.
+- Checks: no finding. Scout: tests and files found; R-807 agrees.
 - Shape: one subject (the library: equality), with c4 its consequence for `List`. Title: `=/=` and `assert` see a type's `=` only through a library trait, so `List` extends `Equality`; the body serves it.
 
 ## F-304, "On both paths a numeral with a radix point becomes its `RR64` or `RR32` by one rounding"
@@ -407,19 +407,19 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
 - Claims:
   - c1 · property · walk: GCD, LCM and CHOOSE · Under walk `GCD` and `LCM` are nonnegative and `0 LCM 0` is 0, on the four fixed widths and on `ZZ`.
   - c2 · property · walk: GCD, LCM and CHOOSE · On the four fixed widths `n CHOOSE k` answers 0 for `k < 0` or `k > n`.
-  - c3 · defect · walk: GCD, LCM and CHOOSE · On `ZZ`, `CHOOSE` answers 1 there, where the specification gives 0 (row 887, `XXXChooseZZOutOfRangeWalk.fss`).
+  - c3 · defect · walk: GCD, LCM and CHOOSE · On `ZZ`, `CHOOSE` answers 1 there, where the specification gives 0 (R-887, `XXXChooseZZOutOfRangeWalk.fss`).
   - c4 · property · walk: fixed-width overflow · A `GCD`, `LCM` or `CHOOSE` result its type cannot hold, such as `MIN GCD 0`, raises `IntegerOverflow` (F-132).
   - c5 · property · the library: GCD and LCM sign · `LCM` carries no sign, so code that takes a direction from it computes the sign itself, as the team's `RangePrototype.fss` does.
   - c6 · property · the library: scalar ranges · The library's ranges do not depend on that sign.
-  - c7 · tests · walk: GCD, LCM and CHOOSE · Gated by `IntSemanticsRungI.fss` (rows 334, 385, fixed) and `PowChooseLcmRungE.fss` (row 337, fixed).
+  - c7 · tests · walk: GCD, LCM and CHOOSE · Gated by `IntSemanticsRungI.fss` (R-334, R-385, fixed) and `PowChooseLcmRungE.fss` (R-337, fixed).
   - c8 · pointer · · Detail in `rung-int-semantics-walk/REPORT.md`.
 - Overlap:
   - c1: F-172 ("`GCD` and `LCM` are nonnegative, and one that a fixed-size type cannot hold throws `IntegerOverflow`"), F-314 (`GCD`, `LCM` name new helpers). Searched `GCD`, `nonnegative`, `0 LCM 0`.
   - c2: F-339 (the fold computes `CHOOSE` over integers). Searched `CHOOSE`.
-  - c3: F-314 ("`ZZ`'s `CHOOSE` keeps the 1 of walk's former glue ... where the specification gives 0 (row 887)"). Searched `row 887`.
+  - c3: F-314 ("`ZZ`'s `CHOOSE` keeps the 1 of walk's former glue ... where the specification gives 0 (R-887)"). Searched `row 887`.
   - c4: F-132, F-172. Searched `IntegerOverflow`.
   - c5, c6: none found (searched `RangePrototype`, `sign`).
-- Checks: no finding. Scout: tests and files found; rows 334, 337, 385 FIXED and 887 agree. History: split from F-125.
+- Checks: no finding. Scout: tests and files found; R-334, R-337, R-385 FIXED and 887 agree. History: split from F-125.
 - Shape: one subject. Title: `GCD`, `LCM`, `CHOOSE` rules under walk; the body serves it.
 
 ## F-318, "Under walk, the load check reads an own generic beside a functional method of a generic trait on their declared domains"
@@ -430,9 +430,9 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c3 · property · walk: self-typed traits at load · In `domainsExcludeTogether`'s meet, `self` of a trait self-typed directly is read as `C[\X\] & X`.
   - c4 · property · walk: self-typed traits at load · So a program's generic operators between a number array and a number, beside a self-typed additive group's own, load and run as on the compiled path.
   - c5 · history · walk: self-typed traits at load · In a scratch copy with `Number`'s `comprises` removed, before F-324 removed it, walk loaded and ran `BooleanOps`, `ArrayScalarExtension`, `ArrayOperatorsBesideLibrary`, `extendNumber`.
-  - c6 · defect · walk: self-typed traits at load · A trait self-typed through another, and a method with its own static parameters, are not read so and keep the refusal (row 999).
-  - c7 · defect · walk: self-typed traits at load · Walk applies no extender rule of P-146, so an object extending a self-typed trait at a wrong type loads and runs one of two fitting declarations (row 893).
-  - c8 · defect · the checker: self-typed traits · The checker refuses a generic function more specific than such a method, which walk loads (row 894).
+  - c6 · defect · walk: self-typed traits at load · A trait self-typed through another, and a method with its own static parameters, are not read so and keep the refusal (R-999).
+  - c7 · defect · walk: self-typed traits at load · Walk applies no extender rule of P-146, so an object extending a self-typed trait at a wrong type loads and runs one of two fitting declarations (R-893).
+  - c8 · defect · the checker: self-typed traits · The checker refuses a generic function more specific than such a method, which walk loads (R-894).
   - c9 · tests · walk: self-typed traits at load · Gated by four load-and-dispatch tests and two refusals, `ExclusionVectorScalarWalk` to `GenericInsideTraitMethodReturnRuleWalk`.
   - c10 · pointer · · Detail in `rung-walk-vector-scalar/REPORT.md`.
 - Overlap:
@@ -441,7 +441,7 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c4: F-119 (the scalar extension), F-151. Searched `ArrayScalarExtension`.
   - c7: F-225 (the checker refuses an extender at another type, P-146), the skill (interpreter.md:74). Searched `P-146`, `row 893`.
   - c6, c8: none found (searched `row 999`, `row 894`).
-- Checks: no finding. Scout: tests found; rows 893 NEGATIVE-VERIFIED, 894 CONTESTED, 999 NEGATIVE-BOUNDED agree.
+- Checks: no finding. Scout: tests found; R-893 NEGATIVE-VERIFIED, 894 CONTESTED, 999 NEGATIVE-BOUNDED agree.
 - Shape: several subjects (walk: generic pairs at load; walk: self-typed traits at load; the checker: self-typed traits). Title: the load check reads the pair on declared domains with `self` as an intersection; the body serves it.
 
 ## F-324, "The one library's `Number` declares nothing"
@@ -470,10 +470,10 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c1 · property · walk: strict equivalence · Both paths answer `SEQV` by the specification's rule: different types never, value objects field by field, floats by bits, reference objects and strings only with themselves.
   - c2 · detail · walk: strict equivalence · Walk does it in its value classes and `FTypeObject`'s field list.
   - c3 · property · the compiled runtime: strict equivalence · The compiled path does it in `equality.sEquiv`, reading a `value` object by the mark `ValueObjectMark` that the code generator adds, and tuples element by element.
-  - c4 · defect · the compiled runtime: strict equivalence · Until the switch-over a compiled `===` reaches the prelude's family first, which compares numbers, strings and booleans by `=` (P-38, row 908).
+  - c4 · defect · the compiled runtime: strict equivalence · Until the switch-over a compiled `===` reaches the prelude's family first, which compares numbers, strings and booleans by `=` (P-38, R-908).
   - c5 · property · walk: numerals at places · Under walk a float numeral bound to `RR64` converts, so it is `SEQV` a computed `RR64` of the same bits (F-341).
   - c6 · pointer · · Two string literals of one text are one object on both paths (F-343).
-  - c7 · defect · walk: strict equivalence · A tuple of four or more compares by `SEQV` (row 923).
+  - c7 · defect · walk: strict equivalence · A tuple of four or more compares by `SEQV` (R-923).
   - c8 · tests · walk: strict equivalence · `StrictEquivalenceRuleWalk.fss`, `ValueObjectCC64Walk.fss`, `StrictEquivalenceRuleCompiled.fss`.
   - c9 · pointer · · Detail in `rung-seqv-meaning/REPORT.md`.
 - Overlap:
@@ -482,7 +482,7 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c4: none found (searched `row 908`, `===`).
   - c5: F-341 ("`y: RR64 = 0.5` is `SEQV` a computed 0.5"). Searched `SEQV`.
   - c7: none found (searched `row 923`).
-- Checks: no finding. Scout: tests found; rows 908, 923 agree. History: the curator asked on 2026-11-08 that accidental divergences not be recorded as language features.
+- Checks: no finding. Scout: tests found; R-908, R-923 agree. History: the curator asked on 2026-11-08 that accidental divergences not be recorded as language features.
 - Shape: several subjects (walk: strict equivalence; the compiled runtime: strict equivalence), one topic. Title: both paths follow the specification's `SEQV`; the body serves it.
 
 ## F-329, "A `Char`'s `asExprString` writes one text on both paths"
@@ -491,13 +491,13 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c1 · property · the library: Char asExprString · A `Char`'s `asExprString` writes one text on both paths, which the parser reads back at every code point.
   - c2 · detail · the library: Char asExprString · Walk's binding and the prelude's name `simpleChar.charToExprString` (P-163), with its list of escapes and code forms, as `'é 00e9'`.
   - c3 · property · the parser: character literals · The parser reads codes of four to six digits in either case (`Literal.rats:460-466`).
-  - c4 · defect · the parser: character literals · A character past U+FFFF written as itself does not parse (row 924).
+  - c4 · defect · the parser: character literals · A character past U+FFFF written as itself does not parse (R-924).
   - c5 · tests · the library: Char asExprString · `NativeHelperFamilyCharWalk`, `NativeHelperFamilyCharCompiled`, `CharExprStringReadBack`; `XXXCharLiteralSupplementary`.
   - c6 · pointer · · Detail in `rung-char-expr-string/REPORT.md`.
 - Overlap:
   - c1, c2: F-308 ("`Char`'s `asExprString` names `simpleChar.charToExprString` (F-329)"). Searched `charToExprString`, `asExprString`.
   - c3, c4: none found (searched `row 924`, `FFFF`, `Literal.rats`).
-- Checks: no finding. Scout: tests and `Literal.rats` found; row 924 agrees.
+- Checks: no finding. Scout: tests and `Literal.rats` found; R-924 agrees.
 - Shape: one subject, with a parser side claim. "The parser" is not an area of the brief's list; flagged. Title: one text, read back; the body serves it.
 
 ## F-331, "The integer types convert by checked `as…` getters ..."
@@ -509,7 +509,7 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c4 · property · the library: integer conversions · `narrow`, `widen`, `signed`, `unsigned` and `big` keep the bits on every type where they apply, and return a value already of the result type.
   - c5 · property · the library: integer conversions · `ZZ` has `big` only, so `narrow(z)` of a `ZZ` finds no declaration (write `z.asZZ32`).
   - c6 · property · walk: integer conversions · Under walk no conversion goes through a coercion.
-  - c7 · defect · the compiled runtime: integer conversions · Until the switch-over the compiled prelude has 8 of the 25 getters and no `big` (row 349).
+  - c7 · defect · the compiled runtime: integer conversions · Until the switch-over the compiled prelude has 8 of the 25 getters and no `big` (R-349).
   - c8 · pointer · · F-299 counts the bindings.
   - c9 · tests · the library: integer conversions · `IntegerConversionsWalk`, `IntegerConversionHelpersCompiled`, `XXXZZNarrowRungP`.
   - c10 · pointer · · Detail in `rung-integer-conversions/REPORT.md`.
@@ -519,7 +519,7 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c4: F-172 ("`narrow`, `widen`, `signed`, `unsigned` and `big` keep the bits and throw nothing"), F-132, F-124 (`narrow` keeps the low 32 bits), F-261 (`unsigned` reinterprets). Searched `narrow`, `unsigned`.
   - c5: F-172 ("`ZZ` has neither `narrow` nor `widen`"). Searched `` `big` ``.
   - c7: none found (searched `row 349`).
-- Checks: no finding. Scout: tests found; row 349 agrees.
+- Checks: no finding. Scout: tests found; R-349 agrees.
 - Shape: one subject. Title: checked getters, bit getters, low-bits names, and `ZZ` out only by getters; the body serves it, and F-172 says most of it of the specification.
 
 ## F-339, "Both paths fold an expression of numerals alone exactly into a numeral before the checker"
@@ -549,14 +549,14 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c3 · detail · the checker: numeral coercions · The coercion desugarer types a folded constant at the place's type and leaves a numeral as written its coercion call (`CoercionDesugarer.scala`).
   - c4 · detail · the code generator: numeral constants · The code generator emits `make` for the first, a float from `roundToDouble`/`roundToFloat`, and folds the coercion's body for the second, so `x: RR64 = 0.9999999999999999` is below 1.0.
   - c5 · property · the code generator: numeral constants · A place whose value is no JVM constant is a static field `numeral$coercion$N` filled in the static initializer, and a raising coercion stops the program before `run()`.
-  - c6 · defect · the code generator: numeral constants · A place whose type names a type parameter is not hoisted (row 957).
+  - c6 · defect · the code generator: numeral constants · A place whose type names a type parameter is not hoisted (R-957).
   - c7 · tests · the code generator: numeral constants · `FloatNumeralOneRounding.test`, `NumeralCoercionOnceCompiled.test`, `NumeralCoercionRaisesCompiled.test`, `NumeralFoldFloats.test`.
   - c8 · pointer · · Detail in `rung-literal-fold` and `rung-static-numerals` reports.
 - Overlap:
   - c1: F-118 ("A folded constant that the coercion desugarer types at a library number type is that type's constant (F-340)"), F-304 (one rounding, `roundToDouble`). Searched `forIntLiteralExpr`, `roundToDouble`, `folded constant`.
   - c2, c5: F-347 (whole: a place is one value made before the program runs, a JVM constant or a static final), the skill (compiler.md:93). Searched `numeral$coercion`, `static initializer`.
-  - c6: F-347 (row 957). Searched `row 957`.
-- Checks: no finding. Scout: tests and files found; row 957 agrees.
+  - c6: F-347 (R-957). Searched `row 957`.
+- Checks: no finding. Scout: tests and files found; R-957 agrees.
 - Shape: one subject (the code generator: numeral constants), shared with F-347. Title: a folded constant is the type's constant, a numeral its coercion folded; the body serves it.
 
 ## F-341, "Walk's numeral is its default, carrying the numeral's four numbers"
@@ -569,7 +569,7 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c5 · property · walk: dispatch on numerals · Dispatch fits it at its default, unless its own coercion reaches a declaration strictly below (F-366), else by its type's coercions, reading a tie at the default.
   - c6 · property · walk: static argument inference · A type parameter that several numerals fix takes the narrowest default holding them all.
   - c7 · detail · walk: numerals at places · So `q: QQ = 0.1` is 1/10, `y: RR64 = 0.5` is `SEQV` a computed 0.5, and `h = 0.5` is `true` for `h: QQ = 1/2` by `QQ`'s `=` (F-366).
-  - c8 · property · walk: numeral types refused at load · At load walk refuses a numeral type written as an extended or listed type, a static argument, or a return, variable, field or value-parameter type; as a bound or a `typecase` arm's type it loads (row 1135).
+  - c8 · property · walk: numeral types refused at load · At load walk refuses a numeral type written as an extended or listed type, a static argument, or a return, variable, field or value-parameter type; as a bound or a `typecase` arm's type it loads (R-1135).
   - c9 · tests · walk: numerals at places · Ten numeral tests and the load check's `NumeralType*Walk.fss`.
   - c10 · pointer · · Detail in five rung reports.
 - Overlap:
@@ -579,8 +579,8 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c4: F-342 (the checker refuses a numeral out of range or rounding to an infinity). Searched `infinity`, `out of range`.
   - c5: F-366 (whole rule). Searched `strictly below`.
   - c6: F-342 and F-73 ("A type parameter that numerals alone fix ... takes the narrowest default that holds them all"). Searched `narrowest default`.
-  - c8: F-342 (the checker: a numeral type written only as a parameter's type), the skill (interpreter.md:29, row 1135). Searched `row 1135`, `NumeralType`.
-- Checks: no finding. Scout: tests and `Numerals.java` found; row 1135 agrees.
+  - c8: F-342 (the checker: a numeral type written only as a parameter's type), the skill (interpreter.md:29, R-1135). Searched `row 1135`, `NumeralType`.
+- Checks: no finding. Scout: tests and `Numerals.java` found; R-1135 agrees.
 - Shape: several subjects (walk: numerals at places; dispatch on numerals; static argument inference; numeral types refused at load). Title: walk's numeral is its default and converts where its place fixes a type; c5, c6 and c8 go past the title.
 
 ## F-343, "Two string literals of one text are one object on both paths"
@@ -610,7 +610,7 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c2 · detail · the code generator: numeral constants · The code generator folds the coercion's body over a fragment of constants, bound names, natives and calls (`NumeralCoercionFold.java`).
   - c3 · property · the code generator: numeral constants · The method `coerce_T№natural` or `coerce_T№point` is compiled once in the declaring component and called from any component; a program type's minus on a negative constant runs once with it.
   - c4 · property · the code generator: numeral constants · A number of the four typed at a bounded number type converts from its `ZZ` in the method and in the fold (F-407).
-  - c5 · defect · the code generator: numeral constants · A place whose type names a type parameter calls the method at each evaluation (row 957).
+  - c5 · defect · the code generator: numeral constants · A place whose type names a type parameter calls the method at each evaluation (R-957).
   - c6 · property · the compiled runtime: tasks in static initializers · A coercion body with two calls of the program's functions in one operator or argument list spawns a task, which runs in place inside the root task initializing the class (F-348).
   - c7 · property · walk: numerals at places · Under walk a folded constant at a library type converts from its exact value.
   - c8 · tests · the code generator: numeral constants · `NumeralCoercionFoldJUTest`, `NumeralFoldIntegers`, `NumeralFoldFloats`, `NumeralAcrossComponent`, `NumeralMinusOnceCompiled`, `NumeralCoercionOnceCompiled`.
@@ -619,10 +619,10 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
   - c1: F-340 (c2, c5: a numeral as written is its coercion folded; a static field filled in the static initializer), F-118 (c4), the skill (compiler.md:93). Searched `NumeralCoercionFold`, `static final`, `numeral$coercion`.
   - c3: none found (searched `coerce_T`).
   - c4: F-407 (whole), F-342. Searched `F-407`, `four numbers`.
-  - c5: F-340 (row 957). Searched `row 957`.
+  - c5: F-340 (R-957). Searched `row 957`.
   - c6: F-348 (cited; root task). Searched `root task`, `F-348`.
   - c7: F-341 (c3). Searched `exact value`.
-- Checks: no finding. Scout: tests and files found; row 957 agrees. Stale lists F-348 as not re-checked by its writer (exec chunk).
+- Checks: no finding. Scout: tests and files found; R-957 agrees. Stale lists F-348 as not re-checked by its writer (exec chunk).
 - Shape: one subject (the code generator: numeral constants), shared with F-340. Title: each place is one value made before the run; the body serves it.
 
 ## Subject labels used
@@ -701,15 +701,15 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
 ## Entries that overlap
 
 - Walk's load check of generic pairs: F-252 (the hub), F-257 (messages), F-258 (exclusion over the whole type), F-274 (No Duplicates), F-275 (Return Type), F-318 (beside a trait's functional method), with F-26, F-27, F-375, F-405, F-155, F-223, F-296, F-174, F-277. The `h` pair is said in F-252 and F-155, each citing the other (stale).
-- Walk's dispatch and inference for generic methods: F-253 with F-26 and F-405 (row 1134 in all three), F-137, F-141, and F-248 c3 (row 21 against F-253's inference).
-- Reduction instantiation: F-228 (owner) with F-141, F-143, F-144, F-131, F-221 (row 705), F-137 and F-55 (row 510).
+- Walk's dispatch and inference for generic methods: F-253 with F-26 and F-405 (R-1134 in all three), F-137, F-141, and F-248 c3 (R-21 against F-253's inference).
+- Reduction instantiation: F-228 (owner) with F-141, F-143, F-144, F-131, F-221 (R-705), F-137 and F-55 (R-510).
 - Numerals: F-341, F-347, F-340, F-304, F-339, F-262, F-263 c4, F-326 c5, with F-74, F-79, F-118, F-342, F-366, F-402, F-407. F-304 says nothing that F-79 and F-340 do not.
-- The compiled numeral place: F-340 and F-347 (row 957 in both; the static field), with F-118.
-- Integer rules: F-261, F-263, F-305, F-316, F-331 with F-172 (the specification's integer chapter, which says most of F-316 c1, F-331 c1/c4/c5 and F-263 c2), F-124, F-132, F-314 (row 887), F-327 (P-153), F-299, F-313.
+- The compiled numeral place: F-340 and F-347 (R-957 in both; the static field), with F-118.
+- Integer rules: F-261, F-263, F-305, F-316, F-331 with F-172 (the specification's integer chapter, which says most of F-316 c1, F-331 c1/c4/c5 and F-263 c2), F-124, F-132, F-314 (R-887), F-327 (P-153), F-299, F-313.
 - String concatenation: F-249 and F-276 (the same `typecase` route and depth 0), F-259 c4 and F-276 (the `||` over `Any`), F-343 c3 with F-249 c5.
 - Equality: F-280 c3 and F-366 (`Equality`'s `=/=` at `:102` before `:98`), F-324 c4 with F-366 and F-131, F-326 with F-328, F-374, F-341, F-343.
 - `Number`'s declarations: F-324, F-131, F-151, F-227, F-323 (`asRR64` named by P-165, declared by no type).
-- Sizes: F-222 with F-140, F-146, F-176 (row 675); F-270 with F-121, F-146, F-251, F-181, F-129, F-377 (row 307).
+- Sizes: F-222 with F-140, F-146, F-176 (R-675); F-270 with F-121, F-146, F-251, F-181, F-129, F-377 (R-307).
 - The generic `distribute`: F-248 with F-242, F-243, F-250, F-85, F-253.
 - `Char`'s `asExprString`: F-329 and F-308.
 - `if` on a non-`Boolean`: F-239 and F-7.
@@ -717,7 +717,7 @@ Conventions. Each claim is `cN · kind · subject · sentence`. "Overlap" lists,
 ## Not settled by the search
 
 - F-230 c4 against c5: a key repeated with the same value throws, where the specification names only a different value; no entry or row says whether this is a departure (searched `UPLUS`, `KeyOverlap`, `repeated key`). The skill's sources.md cites a revival-changes.md section the scout did not find.
-- F-248 c3: whether row 21 still stops the `SUM` of `SUM`s on today's tree, given F-253's inference; the scout did not look up row 21.
+- F-248 c3: whether R-21 still stops the `SUM` of `SUM`s on today's tree, given F-253's inference; the scout did not look up R-21.
 - F-252 c12 and c14: beyond their support (pilot, through stale-claims); the scout found the tests, so the two sources differ.
 - F-259 c1-c2: no other entry and no skill sentence found (the scout reports the cited revival-changes.md section missing).
 - F-262 c1 and F-263 c6: by reading or by the distance stage only; no other entry repeats them.

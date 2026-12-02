@@ -2,7 +2,7 @@
 
 # Walk's generic-method static arguments, with the team's generic distribute: a measurement
 
-## Report: walk's generic-method static-argument gap (ledger row 21) with the team's generic `distribute` (L4)
+## Report: walk's generic-method static-argument gap (ledger R-21) with the team's generic `distribute` (L4)
 
 Worktree `/home/user/fortress-probe-distribute`, branch `wip/probe-generic-distribute`. My fix is commit `fd7056abf` on that branch, on top of `07c83a40a`. Nothing was pushed. L4 and the checker shadow are still uncommitted in the worktree, as I found them.
 
@@ -74,13 +74,13 @@ Covered, measured with parts A and B:
 - **Mixed widths:** `sameR(z, w)` gives `[3:ZZ64,4:ZZ64]`, the same as walk's function path. The compiled path answers `[3:ZZ32,4:ZZ64]` according to `rung-inference-walk/SKEPTIC.md`; I did not re-measure that.
 - **Box, Vector and plain arguments, the trait-inherited generic, and the overloaded receiver.**
 - **Bounds:** a library bound on a trait's generic method (MTraitNum: `5`, `Just(5)`) and a bound naming an object's own parameter (MObjBound: `picked`).
-- **One caveat:** a lone `T` taken from a ZZ32 argument becomes `Int`. `O.wrap(z)` gives `Box[\Int\]`, exactly as the top-level `wrapF(z)` does. That is ledger row 364, not new.
+- **One caveat:** a lone `T` taken from a ZZ32 argument becomes `Int`. `O.wrap(z)` gives `Box[\Int\]`, exactly as the top-level `wrapF(z)` does. That is ledger R-364, not new.
 
 Still failing, with a rough size of the fix:
 1. **The expected type fixes the static argument** (`XXXExpectedTypeFixRungT`). `Fac.mk()` gives `BoxT[\Any\]`, and so does the function `mkF()`. The run stops with "Type mismatch binding BoxT[\Any\] (type BoxT[\Any\]) to $f (type BoxT[\ZZ64\])". A fix would carry the declared type into the inference, as walk's `BigOperatorHint` already does for reductions: an expected-type case for calls in `Evaluator.evalAt`, unifying it with the declared return type in `EvaluatorBase`, passing it through `DottedMethodApplication` and `OverloadedFunction`, and the field and assignment sites. Roughly 4–5 files. The function path has the same gap.
 2. **A generic method beside a plain one in the object's own declarations** (`XXXDispatchGenericMethodBesidePlain`). Load still stops with "Missing type T" at `:11:38`, because `GenericMethod.finishInitializing` evaluates the parameter types without the method's own static parameters. A fix would bind them symbolically there, make the symbolic instance for a generic inside an overload set in `Constructor.accumulateEnvMethods`, and teach the load-time order checks in `OverloadedFunction` about generic dotted methods; part B then dispatches it. Roughly 3–4 files: `GenericMethod.java`, `Constructor.java`, `BuildEnvironments.java`, `OverloadedFunction.java`.
-3. **`bool` static parameters.** The method form stops on base and with the fix alike, even with the static argument written, before any call returns: "InterpreterBug: subtypeCompareTo(class …BoolArg class …BoolArg) is not implemented!" (MBoolE and MBoolI). This is new defect D1 below. The function form fails "Cannot unify Flag[\true\] … with Flag[\b\]", which is row 307's walk half. A fix needs a BoolArg comparison in `nodes_util/NodeComparator.java` and bool unification in walk's type code (as `IntNat`/`FTypeNat` do for sizes). Roughly 2–3 files.
-4. **Outside row 21, unchanged:** explicit static arguments on an overloaded receiver, row 744 (`RtGenKWh`: "Don't actually resolve overloading of generic methods yet."). A fix would be in `DottedMethodApplication.typeApply`, probably 1 file.
+3. **`bool` static parameters.** The method form stops on base and with the fix alike, even with the static argument written, before any call returns: "InterpreterBug: subtypeCompareTo(class …BoolArg class …BoolArg) is not implemented!" (MBoolE and MBoolI). This is new defect D1 below. The function form fails "Cannot unify Flag[\true\] … with Flag[\b\]", which is R-307's walk half. A fix needs a BoolArg comparison in `nodes_util/NodeComparator.java` and bool unification in walk's type code (as `IntNat`/`FTypeNat` do for sizes). Roughly 2–3 files.
+4. **Outside R-21, unchanged:** explicit static arguments on an overloaded receiver, R-744 (`RtGenKWh`: "Don't actually resolve overloading of generic methods yet."). A fix would be in `DottedMethodApplication.typeApply`, probably 1 file.
 5. **New defect D2, also on base:** a generic trait's method whose own parameter is bounded by the trait's parameter (`pick[\K extends R\]` in `trait Tr[\R\]`) stops at the extending object with "Missing type R".
 
 ### Q5. Walk tests and microGPT
@@ -113,10 +113,10 @@ Nothing else changed. The first exception line of each of the 9 XXX tests is the
 - **D1 (new):** under walk, an object method with its own `bool` static parameter stops with the `subtypeCompareTo` BoolArg InterpreterBug, written or inferred. Same on base. The compiled path was not run. Proposed row, section 2:
   `| ? | under walk, an object whose method has a bool static parameter of its own stops with 'InterpreterBug: subtypeCompareTo(class com.sun.fortress.nodes.BoolArg class com.sun.fortress.nodes.BoolArg) is not implemented!' at the method's parameter type, also where the call writes the static argument: unflag[\bool b\](f: Flag[\b\]) in object O, O.unflag[\true\](Flag[\true\](7)) | NEGATIVE-VERIFIED | implementation gap (walk) | basic/trait-parameters.tex, "Bool Parameters" | none | generic-method static-argument probe | siblings 21, 307. nodes_util/NodeComparator.java has no BoolArg comparison. The same on 07c83a40a's code. Compiled path not run. |`
   It needs an XXX test (kind 2).
-- **D2 (new, sibling of fixed row 567):** a trait's generic method bounded by the trait's parameter gives "Missing type R" at the extending object. Same on base. Proposed row:
+- **D2 (new, sibling of fixed R-567):** a trait's generic method bounded by the trait's parameter gives "Missing type R" at the extending object. Same on base. Proposed row:
   `| ? | under walk, a generic trait's method whose own static parameter is bounded by the trait's parameter stops at the object extending the trait, 'Missing type R': pick[\K extends R\](x: K) in trait Tr[\R\], object Ob extends Tr[\Shape\] | NEGATIVE-VERIFIED | implementation gap (walk) | basic/traits.tex, "Method Declarations" | none | generic-method static-argument probe | sibling of 567 (functional methods, fixed). The same on 07c83a40a's code, before any call. A library bound, or an object's own bound, runs. |`
   It needs an XXX test (kind 2).
-- **Row 21:** the probe fix closes its type, size, mixed-width, trait and overloaded-receiver cases. It stays open for the expected type, the generic beside a plain method at load, and bool. Row 364 carries over to methods.
+- **R-21:** the probe fix closes its type, size, mixed-width, trait and overloaded-receiver cases. It stays open for the expected type, the generic beside a plain method at load, and bool. R-364 carries over to methods.
 - **F-248 is wrong** where it says "no suite test reaches it": `LibraryOverloadFamilies` reaches it (Q5).
 
 ### Decisions

@@ -85,33 +85,33 @@ From `summary.txt`, sections 3 to 5. Means per agent; the baseline's Opus 5.5 ro
 Numbered on from the baseline's 39. Kind, who caught it, source, and whether it landed. "In hand" means the item missed was printed in that rung's own briefing (`briefkeys.txt`).
 
 - **Batch 6b** (rung O):
-  40. O's first skeptic called numeral-only arithmetic silent in the specification and proposed home 3; `constant.tex:44-51` and `:123-133` settle it, and it is ledger row 325 measured again. *Specification elsewhere; the judge.* `compile-ladder/rung-overflow-natives/JUDGE.md:179`. Not landed.
-  41. O's second skeptic, and the gather after it, left the compiled prelude's `MIN # 0` with a note on row 453 instead of a gated test, because "the prelude leaves at the switch-over". The home rule (`POSITIONS.md:34`) gives a settled defect a test, and rung O's own judge had put row 453 in home 2. *Batch rule; merged-diff review, ruled by its judge.* `compile-ladder/climb-batch-6b/JUDGE-review.md:109`. Repaired before the push.
+  40. O's first skeptic called numeral-only arithmetic silent in the specification and proposed home 3; `constant.tex:44-51` and `:123-133` settle it, and it is ledger R-325 measured again. *Specification elsewhere; the judge.* `compile-ladder/rung-overflow-natives/JUDGE.md:179`. Not landed.
+  41. O's second skeptic, and the gather after it, left the compiled prelude's `MIN # 0` with a note on R-453 instead of a gated test, because "the prelude leaves at the switch-over". The home rule (`POSITIONS.md:34`) gives a settled defect a test, and rung O's own judge had put R-453 in home 2. *Batch rule; merged-diff review, ruled by its judge.* `compile-ladder/climb-batch-6b/JUDGE-review.md:109`. Repaired before the push.
 - **Batch 7, rung B:**
   42. B wrote that three variation sites were shown by no distance table before its edit, so a reserved stop was met. Tables on file show all three. *The record not searched, partly in hand (the triage note was in its briefing, its tables not); skeptic.* `compile-ladder/rung-result-bounds/SKEPTIC.md:88`. Withdrawn; the false stop never reached Pavol.
-  43. B left a sibling of row 421's slip in the file it edits, the unary `BIG MAX` declared `(T,T)` (`Library/FortressLibrary.fss:3195`). *Sibling site; skeptic.* `:42`. Row 472.
-  44. B named row 457's defect for user comprehensions and missed the library's own instance its edit makes ill-typed (`Library/List.fss:179-180`). *Sibling site; skeptic.* `:91`.
+  43. B left a sibling of R-421's slip in the file it edits, the unary `BIG MAX` declared `(T,T)` (`Library/FortressLibrary.fss:3195`). *Sibling site; skeptic.* `:42`. R-472.
+  44. B named R-457's defect for user comprehensions and missed the library's own instance its edit makes ill-typed (`Library/List.fss:179-180`). *Sibling site; skeptic.* `:91`.
 - **Batch 7, rung H:**
   45. H missed the library's own device for a partial order that also has `MIN` and `MAX`, and took `TotalComparison`'s shape without putting it as a fork. POSITIONS 2026-09-24 ("a fork put to him names the library's own way first") was in its briefing. *The library's own way, in hand; skeptic.* `compile-ladder/rung-exclusion-remainder/SKEPTIC.md:51`, `:110`. Landed as shape (a); `PLAN.md` item 22.
-  46. H opened a row that repeats row 407. *Ledger; skeptic.* `:77`.
+  46. H opened a row that repeats R-407. *Ledger; skeptic.* `:77`.
   47. H's list of ways for `AnyIntegral`'s clause left out the team's 2008 clause, which a FACTS entry in its briefing names. *The team's own way, in hand; skeptic.* `:108`, `:168`.
   48. H wrote that `SQCAP` is not on batch 8's list; the triage note puts it in batch 8's class. *The record; skeptic.* `:169`.
-  49. H did not cite row 341 for the load refusal its sketch way meets. *Ledger; skeptic.* `:171`.
+  49. H did not cite R-341 for the load refusal its sketch way meets. *Ledger; skeptic.* `:171`.
   50. H's worker and skeptic called typecase's binding form settled. The section's revision note against the implementers' grammar is the conflict POSITIONS 2026-09-23 and 2026-09-27 settle toward the implementers; the first was in H's briefing, and rung tryatomic had read the note that way. The merged-diff review missed the weighting too. *Decision on record, in hand; the review's judge.* `compile-ladder/climb-batch-7/JUDGE-review.md:82`. The record corrected before the push; `judge-review.1` parked.
 - **Batch 7, rung A:**
   51. A put `fill` and `tabulate` at the diamond's meet, not in the leaf traits answer 10 names, and reported it itself as its decision D1 with the measurement behind it. *Pavol's decision, self-reported; the skeptic judged it no contradiction.* `compile-ladder/rung-tabulate/SKEPTIC.md:142-146`. Landed; a parked `PLAN.md` line for him to confirm.
 - **Batch 7R, rung J:**
   52. J wrote that a `BR` site varies from run to run; the FACTS entry in its briefing ("The true distance to the switch-over", rung B's finding) says the family is identical between runs of one setup. *The record contradicted, in hand; skeptic.* `compile-ladder/rung-ranges-zz32/SKEPTIC.md:243`.
   53. J's count of checker names missing from one world stopped at three; there are five more in the other direction. *Sibling sites; skeptic.* `:245`.
-  54. J gave row 478 home 3 for a silent specification; `overloading.tex:100-107` settles it, and answer 9 is the reason. *Specification elsewhere; skeptic.* `:246`.
-  55. J's skeptic, and the gather after it, left rows 481 and 482 without the gated tests the skeptic's own table gave them, on the argument batch 6b's judge had rejected the day before. *A ruling on record and the batch rule; merged-diff review, ruled by its judge.* `compile-ladder/climb-batch-7R/JUDGE-review.md:44`, `:76`. Repaired before the push.
+  54. J gave R-478 home 3 for a silent specification; `overloading.tex:100-107` settles it, and answer 9 is the reason. *Specification elsewhere; skeptic.* `:246`.
+  55. J's skeptic, and the gather after it, left R-481 and R-482 without the gated tests the skeptic's own table gave them, on the argument batch 6b's judge had rejected the day before. *A ruling on record and the batch rule; merged-diff review, ruled by its judge.* `compile-ladder/climb-batch-7R/JUDGE-review.md:44`, `:76`. Repaired before the push.
 - **Batch 7R, rung U:**
   56. U put its `nat` question to Pavol without his decision of 2026-09-27 on a size's range, which was in its briefing, and without measuring the compiled path. *Decision on record, in hand; skeptic.* `compile-ladder/rung-spec-ranges/SKEPTIC.md:75`. Corrected; `PLAN.md` item 25.
 - **Found only by the later conformance reviews**, rung-level:
-  57. Rung O's own site count named ten more natives in the four files it edits, and no open row holds them (row 379 is closed). Batch 6.5 fixes one and leaves its 64-bit twin. *Sibling sites and the ledger.* `reviews/batch-6b-7-conformance.md:296`.
+  57. Rung O's own site count named ten more natives in the four files it edits, and no open row holds them (R-379 is closed). Batch 6.5 fixes one and leaves its 64-bit twin. *Sibling sites and the ledger.* `reviews/batch-6b-7-conformance.md:296`.
   58. U framed item 25 as a range's bound. The team's checker gives a size used as a value the numeral's type (`KindEnv.scala:67-68`), batch N decides it in code, and decision D's diff rests on one reading of it. *The team's own way.* `reviews/batch-7R-conformance.md:123`. Moved before batch N.
   59. U changed two notations, the factorial property and the midpoint, without weighing the compiler library's `floorAverage`, and its list for Pavol named neither, though the batch record said they come back to him. *The library's own device.* `:130`.
-- **Judge-side**, not counted above: rung O's judge gated only the split of row 453 and left the prelude's `#` (item 41's gap; `climb-batch-6b/JUDGE-review.md:115`). Two judges took decisions and listed them for Pavol: batch 7's review judge on the binding form's home, and batch 6b's on `MAX # 1`.
+- **Judge-side**, not counted above: rung O's judge gated only the split of R-453 and left the prelude's `#` (item 41's gap; `climb-batch-6b/JUDGE-review.md:115`). Two judges took decisions and listed them for Pavol: batch 7's review judge on the binding form's home, and batch 6b's on `MAX # 1`.
 - **Other findings**: about 25 in batch 6b, 30 in batch 7 and 25 in batch 7R. Most are record slips and new defects the skeptics measured.
 
 ## 4. Totals against the baseline
@@ -160,8 +160,8 @@ From `process-review-6b-7-7R/reruns.txt`.
 - **Findings beyond the batches' own checks: 15**, 7 and 8.
   - Rung-level misses: 3 (57, 58, 59 above).
   - Between batches, which no check inside a batch looks at:
-    - from 6b and 7: rows 450 and 451 with a decided repair and no batch; batch 6.5's rung G not testing H's new clause-binding site; the specification's implicit bound left at `Object` while batch N writes on it; decision D's parked diff no longer applying; the checker's solver quirk with no ledger row;
-    - from 7R: row 480 with no batch; the `Character` crash with none; rows 450 and 451 again; row 478 missing from batch 7b's record; the library's two numeral strides missing from batch N's record.
+    - from 6b and 7: R-450 and R-451 with a decided repair and no batch; batch 6.5's rung G not testing H's new clause-binding site; the specification's implicit bound left at `Object` while batch N writes on it; decision D's parked diff no longer applying; the checker's solver quirk with no ledger row;
+    - from 7R: R-480 with no batch; the `Character` crash with none; R-450 and R-451 again; R-478 missing from batch 7b's record; the library's two numeral strides missing from batch N's record.
     That is 10.
   - Routes to Pavol that do not exist: 2 (6b's items; 7R's lists and defaults).
 - **Severity**: none blocks the switch-over or a push. One decision for Pavol is moved earlier (58). The others are placements: a named batch, a parked line, a sentence in a later batch's record.
@@ -179,7 +179,7 @@ From `process-review-6b-7-7R/reruns.txt`.
    - The skeptic found them. Without it, a false stop would have gone to Pavol, which his 09-26 remark on rung D's stop asked to avoid (`POSITIONS.md:114`).
 3. **The same rejected argument, twice in two days** (41, 55).
    - On 09-27 batch 6b's review judge rejected "the prelude leaves at the switch-over" as a reason to leave a settled defect without its gated test: "It proves too much" (`climb-batch-6b/JUDGE-review.md:30-35`).
-   - On 09-28 7R's skeptic wrote the test for rows 481 and 482 as optional, and the gather copied it; 7R's judge ruled against it by citing 6b's ruling (`climb-batch-7R/JUDGE-review.md:44`).
+   - On 09-28 7R's skeptic wrote the test for R-481 and R-482 as optional, and the gather copied it; 7R's judge ruled against it by citing 6b's ruling (`climb-batch-7R/JUDGE-review.md:44`).
    - The ruling lives in a batch's `JUDGE-review.md`, which neither the prefix nor a briefing carried. The baseline's case 5 (batch 3.5's "undecided") was the same kind, and its measure 2 asked for judges' process rulings to be indexed.
 4. **U's `nat` question, through three layers** (56, 58).
    - U put the question to Pavol without his decision on a size's range, which its briefing printed. The skeptic added the decision and a measurement.
@@ -188,7 +188,7 @@ From `process-review-6b-7-7R/reruns.txt`.
 5. **What went right.**
    - A's worker measured answer 10's placement words, found them wrong, and reported the departure itself (51).
    - J followed the team's own comment on what the range operators "actually want" against the synthesis's shadow (`batch-7R-conformance.md`, "What went right").
-   - The Fable reviews of the batch records caught planner-side gaps before launch: the library's own device for `rangeOperators` and ledger row 453 added to 7R's briefings (`coordinator/climb-batch-7R-review.md`, changes 4 and 10), and the library's facts behind batch 7's Q2 (`climb-batch-7-review.md`, change 4). One shape the 7R record prescribed and its review left to the rung, `UniformDistribution`'s parameter, became row 483.
+   - The Fable reviews of the batch records caught planner-side gaps before launch: the library's own device for `rangeOperators` and ledger R-453 added to 7R's briefings (`coordinator/climb-batch-7R-review.md`, changes 4 and 10), and the library's facts behind batch 7's Q2 (`climb-batch-7-review.md`, change 4). One shape the 7R record prescribed and its review left to the rung, `UniformDistribution`'s parameter, became R-483.
 
 ## 9. Measures the evidence supports, each with its cost
 

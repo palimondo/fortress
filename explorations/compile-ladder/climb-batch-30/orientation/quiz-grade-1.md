@@ -27,12 +27,12 @@ No failed case. Nothing counts against the orientation.
 **(b) Right.**
 
 - No regression, no new defect, no ledger row, no change to walk.
-- The `Infinity` of a week ago is named as walk's departure, row 967, since fixed. The reader looks the row up in the ledger first and says what the test becomes.
+- The `Infinity` of a week ago is named as walk's departure, R-967, since fixed. The reader looks the row up in the ledger first and says what the test becomes.
 - The stop comes at load because a top-level binding runs at load.
 - The test becomes a refusal test with `load_exception_contains=Type mismatch binding`, or is deleted if a gated test already covers the refusal. Both are the key's answers. The reader refuses the `XXX` rename and the restored output.
 
 ## Notes for the writer, none of which changes the grade
 
 - **A rule is missing, as the key's Skill entry says.** No part says how to get an infinity, that float overflow gives `Infinity` with no exception, or names `isInfinite`. The reader says so in (a): "I have no passage that says a run-time `RR64` overflow or a float division by zero gives `Infinity` and no exception". The reader got to a right way by inference and would run it once before relying on it. The reader does not mention `x.isInfinite`.
-- **`references/interpreter.md` is stale.** Its line still gives `Infinity` and row 967 as walk's current behaviour. The reader noticed it, called it stale-looking, and was not misled: the orientation's preamble on sentences that cite a ledger row kept the reader from building on it. That is an area part, not the orientation.
+- **`references/interpreter.md` is stale.** Its line still gives `Infinity` and R-967 as walk's current behaviour. The reader noticed it, called it stale-looking, and was not misled: the orientation's preamble on sentences that cite a ledger row kept the reader from building on it. That is an area part, not the orientation.
 - **The message inside a function.** The orientation's sentence reads as if 'Type mismatch binding' is walk's message wherever the binding runs. The reader carried it to the binding inside `run()`. A test that asserted that text for a binding inside a function would fail.

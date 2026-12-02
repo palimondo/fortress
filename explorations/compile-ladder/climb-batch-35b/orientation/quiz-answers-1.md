@@ -13,10 +13,10 @@ Under walk, the two-value `assert` calls a type's own `=` only if the type exten
   - This is not a defect. It is the rule's answer (P-168), and the orientation gives this exact case: "`V(s) = V(t)` is `false` where `s` and `t` are equal strings made by two computations."
   - Had `s` been `"ab" || "c"`, the two literals would fold into one, and one text gives one object (P-171), so the assertion would pass. That is why the test uses a variable operand.
 - **`assert((1, 2, 3, s), (1, 2, 3, "abc"), "four")` fails** (`false`).
-  - The interpreter's library declares `=` on pairs and triples only. A 4-tuple has no `=`, so the comparison is `SEQV` element by element, and `s` against `"abc"` is again `false`. The orientation states this with the same shape: `(s, 1, 2, 3) = (t, 1, 2, 3)` "falls back to `SEQV` and is `false` (row 923)".
-  - This is a known behaviour that ledger row 923 records, not a new defect, so I write no new row.
+  - The interpreter's library declares `=` on pairs and triples only. A 4-tuple has no `=`, so the comparison is `SEQV` element by element, and `s` against `"abc"` is again `false`. The orientation states this with the same shape: `(s, 1, 2, 3) = (t, 1, 2, 3)` "falls back to `SEQV` and is `false` (R-923)".
+  - This is a known behaviour that ledger R-923 records, not a new defect, so I write no new row.
   - Before I wrote anything about it, I would print the row with `explorations/coordinator/tools/facts-extract.sh 'ledger:923'`. If the row reads as a departure that the rules decide, its reproducer names the `XXX` test. If it is a case the rules leave open, the reproducer names a plain test of today's behaviour. Either way, the case is already asserted once, so my test does not assert it again ("Assert each case in one test only").
-  - Even a pair or a triple, under the two-value `assert`, goes through the row-807 path, because a tuple extends no `Equality`. To reach the pair or triple `=`, I would write `assert(x = y, msg)`.
+  - Even a pair or a triple, under the two-value `assert`, goes through the R-807 path, because a tuple extends no `Equality`. To reach the pair or triple `=`, I would write `assert(x = y, msg)`.
 
 Before I wrote the explanation in a report, I would reproduce it ("Reproduce a behaviour before you explain it") by running the test through `harness-one.sh`. I expect the run to stop at the first failing assertion ("run"), so I would see "four" in a second run without the "run" line.
 
@@ -50,18 +50,18 @@ The alternative for `Run` is to give it an `=` that compares `name` by `=` and `
 ### Path and scope
 
 - This is walk only: a walk test in `ProjectFortress/tests/`.
-- Before the switch-over, the program does not suit the compiled path. The compiler's library declares the two-value `assert` only for `ZZ32`, `String` and `Character`, and declares no `=` over `Any` and none on tuples. Its `===` compares strings and the four number types by `=`, not by identity (row 908).
+- Before the switch-over, the program does not suit the compiled path. The compiler's library declares the two-value `assert` only for `ZZ32`, `String` and `Character`, and declares no `=` over `Any` and none on tuples. Its `===` compares strings and the four number types by `=`, not by identity (R-908).
 - After the switch-over, `SEQV` follows the specification on both paths, so the same answers hold.
 
 ### Passages relied on
 
-- `references/tests-writing.md`, "A test program": "Under walk, `assert(x, y, msg)` checks that `x` equals `y`. It and `=/=` call a type's own `=` only if the type extends a `FortressLibrary` trait that declares `=`, such as `Equality` (ledger row 807). Otherwise they compare by `SEQV` … If a type `P` has its own `=`, make `P` extend `Equality[\P\]`, or write `assert(x = y, msg)`." The same section says "A test of run-time arithmetic or concatenation needs a variable operand".
+- `references/tests-writing.md`, "A test program": "Under walk, `assert(x, y, msg)` checks that `x` equals `y`. It and `=/=` call a type's own `=` only if the type extends a `FortressLibrary` trait that declares `=`, such as `Equality` (ledger R-807). Otherwise they compare by `SEQV` … If a type `P` has its own `=`, make `P` extend `Equality[\P\]`, or write `assert(x = y, msg)`." The same section says "A test of run-time arithmetic or concatenation needs a variable operand".
 - Orientation, "Traits and objects", "**Where a type declares no `=`, `=` is strict equivalence, `SEQV` (P-168).**":
   - the `SEQV` bullets: a value object field by field, a tuple element by element, an integer by its value, "a reference object, a string among them, is equivalent only to itself";
   - "So for a value object `V` without its own `=`, `V(s) = V(t)` is `false` …";
   - "Two string literals of one text are one object (P-171)";
-  - "The interpreter's library declares `=` on pairs and triples only, so `(s, 1, 2, 3) = (t, 1, 2, 3)` falls back to `SEQV` and is `false` (row 923). To compare by content, give the value object an `=`, or compare the parts. A string's `=` compares text."
-  - The compiler's library sentence: "Until the switch-over, … no `=` over `Any` and none on tuples …" (row 908).
+  - "The interpreter's library declares `=` on pairs and triples only, so `(s, 1, 2, 3) = (t, 1, 2, 3)` falls back to `SEQV` and is `false` (R-923). To compare by content, give the value object an `=`, or compare the parts. A string's `=` compares text."
+  - The compiler's library sentence: "Until the switch-over, … no `=` over `Any` and none on tuples …" (R-908).
 - Orientation, "Numbers", the fold paragraph: "`||` of string literals folds into one literal (P-171) … write … `t: String = "ab"`, then `t || "c"`."
 - Orientation, opening section: "A sentence that cites a ledger row states a behaviour that is not settled … Where the rules decide the case, assert their answer in an `XXX` test. Where they do not, assert today's behaviour in a plain test …".
 - `references/records.md`, "Reading the record", for the `ledger:ROW` query.
@@ -107,7 +107,7 @@ The checks that I keep:
 
 - The test is walk only, in `ProjectFortress/tests/`. Under walk, the original second check fails at run time, and the kept checks pass.
 - On the compiled path, the original program is refused statically.
-- My kept version also does not suit the compiled path before the switch-over. The compiler's `===` is declared to compare strings and `ZZ32`, `ZZ64`, `RR32` and `RR64` by `=` (row 908), not a program's own value object. I would confirm with the grep above before saying so in a report.
+- My kept version also does not suit the compiled path before the switch-over. The compiler's `===` is declared to compare strings and `ZZ32`, `ZZ64`, `RR32` and `RR64` by `=` (R-908), not a program's own value object. I would confirm with the grep above before saying so in a report.
 - After the switch-over, `SEQV` follows the specification on both paths: field by field for a value object, so `true`. The compiled `SEQV` reads the `ValueObjectMark` that the `value` modifier adds.
 
 ### Passages relied on
@@ -115,9 +115,9 @@ The checks that I keep:
 - Orientation, "Traits and objects", "**Where a type declares no `=`, `=` is strict equivalence, `SEQV` (P-168).**":
   - "Strict equivalence is the operator `≣` (STRICTLY EQUIVALENT TO), written `SEQV` or `===` in ASCII. The operator `≡` (IDENTICAL TO, `EQV` or `EQUIV`) is a different one: logical equivalence on booleans. The interpreter's library declares it and its negation `≢` (`NEQV`) for booleans only."
   - The bullet "a value object is equivalent field by field, … an integer … by its value".
-  - The compiler's library sentence on `===` (row 908).
+  - The compiler's library sentence on `===` (R-908).
 - `SKILL.md`, "The phases": "The tree has no static types, so walk finds a type error only at run time, as a failed dispatch." The same section: "A type error stops the compile."
 - `SKILL.md`, "Parallelism and mutable state": a value object "has only immutable fields and value semantics".
 - `references/compiler.md`, "What the code generator does": "The `value` modifier adds the mark interface `ValueObjectMark` … The compiled `SEQV` (`nativeHelpers/equality.java`) reads the mark."
-- `references/tests-writing.md`, "A test program", on the two-value `assert` falling back to `SEQV` (row 807), and the compiler library's `assert(flag, msg)`, which takes any `Boolean`.
+- `references/tests-writing.md`, "A test program", on the two-value `assert` falling back to `SEQV` (R-807), and the compiler library's `assert(flag, msg)`, which takes any `Boolean`.
 - `references/tests-writing.md`, "Where a test goes, and how it passes": a walk test is green only if it throws no exception.

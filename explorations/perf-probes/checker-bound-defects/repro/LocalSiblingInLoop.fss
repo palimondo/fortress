@@ -1,4 +1,4 @@
-(* Row 680: a local function without a declared return type calls its sibling, and is called in a loop body. *)
+(* R-680: a local function without a declared return type calls its sibling, and is called in a loop body. *)
 component LocalSiblingInLoop
 export Executable
 run(): () = do

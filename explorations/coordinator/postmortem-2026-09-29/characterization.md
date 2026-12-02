@@ -68,7 +68,7 @@ Pavol's ask (2026-09-29, 18:42 UTC): characterize each batch from the git perspe
 
 - **Ledger rows.**
   - Opened: 311 to 318 (8 rows).
-  - Closed: 311, 312, 314 and 316, each opened and closed by the same rung, plus the older row 80 (rung 6).
+  - Closed: 311, 312, 314 and 316, each opened and closed by the same rung, plus the older R-80 (rung 6).
   - Partly closed: 74 (the SUM half) and 318 (four of the family).
   - Amended: 71, 288, 304, 317.
   - Still open: 313, 315, 317, 318.
@@ -260,9 +260,9 @@ Neither batch has a `climb-batch-N/RECORD.md`. Their records are `explorations/c
   - POSITIONS, PLAN and INDEX: 0.
   - These files keep one paragraph per line, so the line counts understate the bytes.
 - **Ledger:**
-  - Opened 10 rows, 329–338. Rows 329–336 came from the rungs; 337–338 were filed at the record close, owed since the repair batch.
+  - Opened 10 rows, 329–338. R-329, R-330, R-331, R-332, R-333, R-334, R-335, R-336 came from the rungs; 337–338 were filed at the record close, owed since the repair batch.
   - Closed 0.
-  - Appended to rows 71, 320 and 321.
+  - Appended to R-71, R-320 and R-321.
 - **Ratios:**
   - RECORDS lines (+/−) per CODE+SPEC line changed: 8,962/255 = **35.1**. With the preparation commit's 826 lines it is 38.4.
   - TESTS lines per CODE line: 590/255 = **2.3**.
@@ -292,13 +292,13 @@ Neither batch has a `climb-batch-N/RECORD.md`. Their records are `explorations/c
   - Eight coordinator commits interleave. Only `e8059a765` touches a batch file: it wrote the handover's "is running" paragraph, which `69b6dd1d5` replaces. The others (`238a61fc8`, `7de996739`, `dc0bc2bd6`, `555cd9c87`, `e89699335`, `e88e31d2a`, `cad3dc16c`) are protocol, post-mortem and a library review.
   - The landing record's "three unrelated post-mortem commits" above X are, in git, two post-mortem commits and one review (`e88e31d2a`).
 - **Purpose:** "Three small additions to the compiler's library":
-  - X: the exported top-level variable links (row 320, the one Java rung);
+  - X: the exported top-level variable links (R-320, the one Java rung);
   - W: `widen`, `narrow`, `unsigned` and `signed`;
   - B: `TryAtomicFailure`.
   
   **It did this in part.** All three landed and the gate went green: testFast 1,422, testSystem 384, 39 of 39 four-thread `atomic` runs, and the ladder regression printed nothing. The pass count stayed at 85, as predicted. Three of the four declared moves happened; `abortTest` stayed at disambiguate.
   
-  X repaired only the mutable half of row 320. The class-name half was reclassified as a linker design question and gated by an XXX test, not repaired. The gate went red once, on shard arithmetic, and was repaired by changing the comparison criterion.
+  X repaired only the mutable half of R-320. The class-name half was reclassified as a linker design question and gated by an XXX test, not repaired. The gate went red once, on shard arithmetic, and was repaired by changing the comparison criterion.
 - **Fortress change:**
   - CODE library: 4 files, +24/−5.
     - `CompilerBuiltin.fsi` +8 and `.fss` +10/−1;
@@ -375,7 +375,7 @@ Neither batch has a `climb-batch-N/RECORD.md`. Their records are `explorations/c
 - **Ledger:**
   - Opened 11 rows, 343–353.
   - Closed 0, which fits the record's "no row closed".
-  - Appended to rows 13, 79, 320 and 326.
+  - Appended to R-13, R-79, R-320 and R-326.
 - **Ratios:**
   - RECORDS lines per CODE+SPEC line changed: 9,423/70 = **134.6**.
   - TESTS lines per CODE line: 542/70 = **7.7**.
@@ -463,10 +463,10 @@ Scratch scripts are in /tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1
   - `POSITIONS.md` +1/0; `INDEX.md` +4/0; `PLAN.md` 0.
 - **Ledger rows.**
   - Opened 24 (rows 354–377). The ledger went from 352 to 376 rows.
-  - Row 329 closed (fixed by R).
-  - Row 321 "Repaired … except for one case".
-  - Row 370 was opened and fixed by M's own commit.
-  - Notes appended to rows 49, 76, 293, 307 and 341 (twice).
+  - R-329 closed (fixed by R).
+  - R-321 "Repaired … except for one case".
+  - R-370 was opened and fixed by M's own commit.
+  - Notes appended to R-49, R-76, R-293, R-307 and R-341 (twice).
 - **Ratios.**
   - Records per CODE+SPEC line changed: 19,332 / 144 = 134. Counting additions only, 19,250 / 144 = 134.
   - Test lines per CODE line: 383 / 144 = 2.7.
@@ -499,8 +499,8 @@ Scratch scripts are in /tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1
     - hashes and gate summary: `666a24d06`.
   - Coordinator commits left out: `b49f6a4ef`, `2e75daee4` and `be3baa228`. They touch none of the batch's files.
 - **Purpose.**
-  - The batch record (`CLIMB-BATCH-3.5.md` §1): "The integer semantics Pavol decided on 2026-09-22 … on both paths": ledger rows 333, 334, 335 and 346.
-  - Done. Rows 333 and 334 are marked fixed. Both halves of rows 335 and 346 landed. Both rungs were approved and both gates were green.
+  - The batch record (`CLIMB-BATCH-3.5.md` §1): "The integer semantics Pavol decided on 2026-09-22 … on both paths": ledger R-333, R-334, R-335 and R-346.
+  - Done. R-333 and R-334 are marked fixed. Both halves of R-335 and R-346 landed. Both rungs were approved and both gates were green.
 - **Fortress change.**
   - CODE: 15 files, +238/−131 (369 lines).
   - Library: 6 files, +84/−77. These are `RangeInternals.fss` +51/−51 and `.fsi` +8/−8 (renamed parameters), `FortressLibrary.fss` +8/−6 and `.fsi` +5/−4, `List.fss` ±2 and `CompilerBuiltin.fss` +10/−6.
@@ -546,11 +546,11 @@ Scratch scripts are in /tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1
   - Handover +9/−5.
   - POSITIONS, PLAN and INDEX: 0.
 - **Ledger rows.**
-  - Opened 9 (rows 378–386).
+  - Opened 9 (R-378, R-379, R-380, R-381, R-382, R-383, R-384, R-385, R-386).
   - Closed within the batch: 378, 382, 385 and 386.
   - Closed among existing rows: 333 and 334 are marked fixed; 335 and 346 have both halves landed.
-  - Partial: row 336 (the `LCM` route closed on the signed types only).
-  - Still open: row 347.
+  - Partial: R-336 (the `LCM` route closed on the signed types only).
+  - Still open: R-347.
   - 379 and 383 were gated as expected failures.
 - **Ratios.**
   - Records per CODE+SPEC line changed: 10,237 / 369 = 27.7.
@@ -582,13 +582,13 @@ Method, used for both batches: `git show --numstat -M` summed over each batch's 
     - `ef1ff3ec5` re-anchoring
     - `b5acbe591` review corrections
     - `cb5bd2dd5` hashes and gate
-  - No coordinator commit falls between them. The six before them (`6fb4a9917`…`9e288c508`) and the two after (`2a6a9d438`, `9fed5880d`, the latter being Pavol's go to push) touch no batch file. Later coordinator commits that edit batch-4 text: `242eca825` (handover), `2c948a106` (CLIMB-BATCH-4.md), `16ae456f4` (ledger rows 348/379/403), `7e16c4442` (FACTS).
+  - No coordinator commit falls between them. The six before them (`6fb4a9917`…`9e288c508`) and the two after (`2a6a9d438`, `9fed5880d`, the latter being Pavol's go to push) touch no batch file. Later coordinator commits that edit batch-4 text: `242eca825` (handover), `2c948a106` (CLIMB-BATCH-4.md), `16ae456f4` (ledger R-348/R-379/R-403), `7e16c4442` (FACTS).
   - The range diff (830 files, +34,043/−133) equals these 7 commits plus the 6 earlier coordinator commits' 4 files.
 - **Purpose:** five rungs were planned (CLIMB-BATCH-4.md §1); S was held out of the manifest.
   - C: coercion in the interpreter.
   - N: sizes in the compiled type checker.
-  - K: the shift count (rows 380/381).
-  - O: overflow in the interpreter (row 379).
+  - K: the shift count (R-380/R-381).
+  - O: overflow in the interpreter (R-379).
   - **Result:** C, N and K landed. O stopped on its count of 11 changed interpreter tests and landed only its records (42 files). The gate was green: testFast 1,460, compiler track 697 = 678+12+7, testSystem 407 = 395+12, checker 103→125 as declared. The push was held on C's stop until Pavol's word.
 - **Fortress change:**
   - CODE, 55 files, +1,910/−116:
@@ -637,9 +637,9 @@ Method, used for both batches: `git show --numstat -M` summed over each batch's 
   - handover +14/−6
   - PLAN, POSITIONS, INDEX: 0
 - **Ledger:**
-  - Opened 17: 387–403 (C 387–397, N 398–402, O 403). N's provisional 388 was withdrawn into row 21.
-  - Closed 1: row 380, "Fixed `57600bc27` by rung K".
-  - Notes appended to rows 19, 21, 146, 307, 340, 379, 380 and 381.
+  - Opened 17: 387–403 (C 387–397, N 398–402, O 403). N's provisional 388 was withdrawn into R-21.
+  - Closed 1: R-380, "Fixed `57600bc27` by rung K".
+  - Notes appended to R-19, R-21, R-146, R-307, R-340, R-379, R-380 and R-381.
 - **Ratios:**
   - RECORDS lines per CODE+SPEC line changed: 30,727/2,026 = 15.2. Without the generated Java: 30,727/794 = 38.7.
   - TESTS lines per CODE line: 875/2,026 = 0.43, or 1.10 without the generated Java.
@@ -669,7 +669,7 @@ Method, used for both batches: `git show --numstat -M` summed over each batch's 
     - `ebc134652` hashes and gate
   - Interleaved: `b0f48231d` (another agent's max/min judgement, 16 files +874 under `explorations/reviews/`, no batch file).
   - Coordinator commits right after that touch the batch's shared files:
-    - `8b5c0fde9`: ledger rows 421–429, including D's provisional rows as 427–429; FACTS.
+    - `8b5c0fde9`: ledger R-421, R-422, R-423, R-424, R-425, R-426, R-427, R-428, R-429, including D's provisional rows as 427–429; FACTS.
     - `123a5bb0d`: handover and PLAN.
     - `cd99b80e7`: FACTS.
   - The 16 coordinator commits before the batch touch no rung file.
@@ -722,9 +722,9 @@ Method, used for both batches: `git show --numstat -M` summed over each batch's 
   - fortress-gap-ledger.md +40/−24
   - handover +12/−6
 - **Ledger:**
-  - Opened 16: 405–420 (S 405–407, Z 408–420). Rows 409, 410, 411 and 415 were opened already fixed, "Fixed `e893a3e00`" or closed at the gather.
+  - Opened 16: 405–420 (S 405–407, Z 408–420). R-409, R-410, R-411 and R-415 were opened already fixed, "Fixed `e893a3e00`" or closed at the gather.
   - No existing row closed.
-  - Notes appended to rows 21, 76, 214, 307, 331, 340, 371, 372, 400, 402 and 404.
+  - Notes appended to R-21, R-76, R-214, R-307, R-331, R-340, R-371, R-372, R-400, R-402 and R-404.
 - **Ratios:**
   - RECORDS lines per CODE+SPEC line changed: 84,310/1,013 = 83.2. Without the 8 build logs: 25,844/1,013 = 25.5.
   - TESTS lines per CODE line: 776/246 = 3.15.
@@ -743,7 +743,7 @@ Method, used for both batches: `git show --numstat -M` summed over each batch's 
 ### Climb batch 5 follow-ups (after the landing, same day)
 
 - **Rung D's landing:**
-  - 4 commits: `ab914b6e0` (source), `896fae47c` (gate, row 430), `abe06a743` (114 evidence files), `eb83706de` (notes); 18:13–18:42 UTC.
+  - 4 commits: `ab914b6e0` (source), `896fae47c` (gate, R-430), `abe06a743` (114 evidence files), `eb83706de` (notes); 18:13–18:42 UTC.
   - CODE, 12 files, +177/−17: library 8 files, +81/−17; Java glue 4 files, +96.
   - Tests: 1 new plain (WrapOperatorsRungD.fss, 89 lines, rung-suffixed), 6 team tests modified (+62/−62). testSystem 408.
   - Records: 123 files, +7,526/−2, 414,774 B.
@@ -752,7 +752,7 @@ Method, used for both batches: `git show --numstat -M` summed over each batch's 
     - CITED 40/3,039; UNCITED 83/4,487.
     - Largest: identical before/after pairs of ladder `.compile.txt` (ReflectiveQuickCheckTest 605 lines ×2, QuickCheckTest 603 ×2), and identical `checker-count/before-full.txt` and `after-full.txt` (462 lines ×2). 17 redundant copies (1,405 lines).
   - Coordinator: FACTS +4/−2, ledger +6/−5, handover +4/−2.
-  - Ledger: row 430 opened; row 403 fixed for the listed sites.
+  - Ledger: R-430 opened; R-403 fixed for the listed sites.
   - Ratios: records 38.8 per CODE line; tests 1.10.
 - **The calculi callouts:**
   - 5 commits, `eb2d7e1e6`…`5b586fb2c`, 19:13–19:25.
@@ -840,7 +840,7 @@ The records' own figures match git:
   - R follow-up: FACTS +4/−2, ledger +8/−5, handover +3/−3.
 - **Ledger** (from the record; matches git's net +15 and +3 rows).
   - Batch 6 opened 431–445 (15 rows: F 431–439, T 440–443, the gather 444, the repair 445) and closed 146, 423 and 428.
-  - R's follow-up opened 446–448. It marked row 400's compiled half fixed except for one shape.
+  - R's follow-up opened 446–448. It marked R-400's compiled half fixed except for one shape.
 - **Ratios.**
   - RECORDS lines per CODE+SPEC line: batch 6 proper 99,054 / 2,164 = 45.8; R follow-up 2,372 / 36 = 65.9; together 101,426 / 2,200 = 46.1.
   - TESTS lines per CODE line: 786 / 749 = 1.05; R 140 / 36 = 3.9; together 926 / 785 = 1.18.
@@ -868,7 +868,7 @@ The records' own figures match git:
     - `66c5fc7c8` the hashes and gate summary
   - The rung branch has 11 commits.
   - Coordinator commits in between: 29 before the rung commit; only `0ec24efbb` and `ce846a5cb` touch a batch file (`FACTS.md`). `e17a9badc` and `265a0d719`, between the batch's commits, touch only `perf-probes/` and `INDEX.md`.
-- **Purpose** (`CLIMB-BATCH-6.md` rung O): under walk, the fixed-width integer natives raise `IntegerOverflow` as the specification says (row 379). It did this: the gate was green (`testSystem` 419, compiler track 779, checker count 62 unchanged), and rows 379 and 427 closed.
+- **Purpose** (`CLIMB-BATCH-6.md` rung O): under walk, the fixed-width integer natives raise `IntegerOverflow` as the specification says (R-379). It did this: the gate was green (`testSystem` 419, compiler track 779, checker count 62 unchanged), and R-379 and R-427 closed.
 - **Fortress change.**
   - CODE: library 0; Java 4 files +18/−6 (`Int` +5/−3, `Long` +5/−3, `NN32` +4, `UnsignedLong` +4); Scala 0.
   - A demo, `ProjectFortress/demos/HeapShakedown.fss`, +1/−1.
@@ -900,7 +900,7 @@ The records' own figures match git:
     5. `climb-batch-6b/JUDGE-review.md`, 454 lines, the judge's ruling on the review.
   - Cited: 130 files / 7,005 lines cited; 46 files / 6,066 lines uncited (31 captures / 5,892 lines, 8 other, 4 probes, 3 scripts). Strict pass: 118 / 6,457 cited, 58 / 6,614 uncited.
 - **Coordinator records:** FACTS +16/−15 (+5.1 KB), ledger +16/−11 (+20.7 KB), handover +6/−4 (+3.8 KB); POSITIONS, PLAN and INDEX 0.
-- **Ledger:** opened 449–453 (5 rows), closed 379 and 427. Notes were added to rows 403, 326, 325, 315, 450 and 453.
+- **Ledger:** opened 449–453 (5 rows), closed 379 and 427. Notes were added to R-403, R-326, R-325, R-315, R-450 and R-453.
 - **Ratios.**
   - RECORDS lines per CODE+SPEC line: 13,104 / 26 = 504 (546 counting Java alone).
   - TESTS lines per CODE line: 302 / 26 = 11.6 (8.6 if the promotion is counted as a rename).
@@ -929,11 +929,11 @@ The records' own figures agree with git:
   - Landing record `deadeba01`. The gate ran on `bb3af372f`.
   - 8 commits of its own, all on 2026-09-28 between 02:11 and 04:04 UTC: `de22fd928` (B), `952892a00` (H), `f3b62bc83` (A), `4c92ea034` (review corrections), `d3f92a509` (judge), `e75fca14b` (repair), `bb3af372f` (second review), `deadeba01` (hashes and gate summary).
   - The rung branches' 9 + 10 + 13 commits are not on main.
-  - Coordinator commits afterwards that touch the batch's coordinator files: `1e191c244` (FACTS consolidated; ledger rows 474–475). No later commit touches the batch's directories.
+  - Coordinator commits afterwards that touch the batch's coordinator files: `1e191c244` (FACTS consolidated; ledger R-474, R-475). No later commit touches the batch's directories.
 - **Purpose** (from `CLIMB-BATCH-7.md` §1 and RECORD):
   - H: the comparisons, `Maybe` and the `Condition` site conform to instantiation exclusion.
   - A: answer 10's split, `fill` taking a value and `tabulate` a function.
-  - B: the `Object` bound on the result-only parameters, and a fix for row 421.
+  - B: the `Object` bound on the result-only parameters, and a fix for R-421.
   - Did it: yes. The gate is green, the checker count fell 62 → 22 as predicted, and distance fell 1,747 → 940. Two limits: the FortressLibrary api still stops at `AnyIntegral`'s `comprises` error (item 21), so A's and B's api effects do not show on the count stage. The stops that were met were all lifted: B's line count, H's new distance errors and two changed walk outputs, and A's `mg.fss`.
 - **Fortress change:**
   - CODE library: 9 files, +116 −79 (FortressLibrary.fsi/.fss +100 −63, List ×2, FortressBuiltin ×2, Generator22D, Random, System). Java and Scala: 0. Build files: 0.
@@ -980,7 +980,7 @@ The records' own figures agree with git:
 - **Ledger:**
   - Opened: 18 rows, 456–473.
   - Closed: 2 rows, 247 (A) and 421 (B).
-  - Notes appended to rows 309, 351, 407, 430, 437, 447, 460, 463, 466–468 and 473.
+  - Notes appended to R-309, R-351, R-407, R-430, R-437, R-447, R-460, R-463, R-466, R-467, R-468 and R-473.
 - **Ratios:**
   - RECORDS lines per CODE+SPEC line changed: 68,170 / 248 = 275 (406 per line added; 219 if the demos count).
   - TESTS lines per CODE line: 296 / 195 = 1.52 (net 1.41).
@@ -1006,7 +1006,7 @@ The records' own figures agree with git:
   - Coordinator commit afterwards that touches FACTS: `bde85de0e`. No later commit touches the batch's directories.
 - **Purpose** (`CLIMB-BATCH-7R.md` §1): the one library's ranges count with `ZZ32` only (J, with the checker's `GeneratorZZ32` crash fixed), and the specification says so (U).
   - Did it: yes. The gate is green; RangeInternals fell 42 → 18, the checker total 22 → 10, and distance 940 → 627.
-  - The judge added 2 XXX compiler tests (rows 481 and 482).
+  - The judge added 2 XXX compiler tests (R-481 and R-482).
   - U met 2 stops, both lifted as reversible.
 - **Fortress change:**
   - CODE: library 6 files, +1,151 −1,235 (RangeInternals.fsi/.fss +1,062 −1,148, a respelling of the whole files; FortressLibrary ×2 +83 −81; Random ×2 +6 −6). Java: 1 file (Types.java), +8 −0. Scala: 1 file (Functionals.scala), +10 −7.
@@ -1056,7 +1056,7 @@ The records' own figures agree with git:
 - **Ledger:**
   - Opened: 11 rows, 476–486.
   - Closed: 2 rows, 358 and 452.
-  - Notes appended to rows 59, 325, 450, 451, 452, 453, 481 and 482.
+  - Notes appended to R-59, R-325, R-450, R-451, R-452, R-453, R-481 and R-482.
 - **Ratios:**
   - RECORDS lines per CODE+SPEC line changed: 63,594 / 2,667 = 23.8 (45.0 per line added).
   - TESTS lines per CODE line: 625 / 2,411 = 0.26 (net 0.20).
@@ -1079,10 +1079,10 @@ The records' own figures agree with git:
 - **Range.** Base `715816bdd` (launch splice, 2026-09-28 12:21 UTC). Landing record `cd9305c2d`; the gate ran on `0f00db11a`. The batch has 7 own commits on main, 2026-09-28 from 14:40 to 16:48 UTC, one contiguous chain: `079f54ea9` (Y), `d8e0cd28e` (X), `d357c9cc4` (first review fold), `18e4ffabe` (judge's ruling), `f052e82f5` (repair), `0f00db11a` (second review fold), `cd9305c2d` (landing record). The rung branches are not on main: `wip/rung-comprises-checker` has 9 commits and `wip/rung-spec-comprises` has 7.
   - Coordinator commits left out: nine before Y (`7a81cdf44`..`0eb44316f`), none touching batch files. After landing, `96c0bbf6a` (16:57) added `climb-batch-7C/gate/distance-sites.tsv` to the batch's directory (627 lines, 375,501 B, not counted below). `4a403cdb7` consolidated FACTS. `008b354bf` is the post-batch review (+1,967 lines under `reviews/`).
 - **Purpose.** From `CLIMB-BATCH-7C.md` §1: "the compiled checker learns the 2012 reading of `comprises`, and the specification says so." It did this:
-  - Row 459 is closed and the checker count went from 10 to 75, because the api's hierarchy pass no longer stops early.
+  - R-459 is closed and the checker count went from 10 to 75, because the api's hierarchy pass no longer stops early.
   - The distance went from 627 to 626 (`comprises` kind 2 to 0).
   - The spec text is in `traits.tex` and a new Appendix I.1.20.
-  - The first review found one misstated Effect sentence (row 490) and one ungated home-2 row (492). The repair fixed both. The gate is green.
+  - The first review found one misstated Effect sentence (R-490) and one ungated home-2 row (492). The repair fixed both. The gate is green.
 - **Fortress change.**
   - CODE: library 0; Java 0; Scala 1 file +22/−1 (`TypeHierarchyChecker.scala`, +1,168 B).
   - SPEC text: 2 files, +127/−5 (`changes.tex` +95/−1, `traits.tex` +32/−4), +7,428 B.
@@ -1138,8 +1138,8 @@ The records' own figures agree with git:
 ### Climb batch 6.5, first run (rungs G `rung-generic-runtime` and P `rung-spec-integer-rules`)
 - **Range.** Base `b797d8037` (splice, 2026-09-28 17:07 UTC). Landing record `d9c62446e`; the gate ran on `0a89433ef`, and the first gate, on `581356f32`, was red. The batch has 7 own commits on main, 2026-09-28 from 19:28 to 22:12 UTC, one contiguous chain: `fd5cb4864` (G), `581356f32` (P), `80605eeda` (first review fold), `930811df4` (judge), `abc99d512` (repair), `0a89433ef` (second review fold), `d9c62446e` (landing record). The rung branches are not on main; each has 6 commits. The record's patch sizes, 152 paths (G) and 116 (P), match `git diff --name-only`.
   - Coordinator commits left out: `2a55fa570`, `26aaf98d9`, `008b354bf`, `f5d7b8feb`, `7a9d6fb73`, `54208c796`, all before G. None touches the batch's files, and no later commit touches its directories. `dc2f8d5e8` is the post-batch review (+376 lines).
-- **Purpose.** From `CLIMB-BATCH-6.5.md` §1: phase 2b's repair batch. This run is G (the compiled path's generics at run time: rows 417, 419, 420, 351 and 426, and the two dispatch defects) and P (the spec's integer rules, the coercion example of row 394, re-anchored test messages, owed tests). E and V went to 6.5b by design. It did this:
-  - Rows 351, 394, 417, 419, 420 and 426 are closed, and 493/494 opened already fixed.
+- **Purpose.** From `CLIMB-BATCH-6.5.md` §1: phase 2b's repair batch. This run is G (the compiled path's generics at run time: R-417, R-419, R-420, R-351 and R-426, and the two dispatch defects) and P (the spec's integer rules, the coercion example of R-394, re-anchored test messages, owed tests). E and V went to 6.5b by design. It did this:
+  - R-351, R-394, R-417, R-419, R-420 and R-426 are closed, and 493/494 opened already fixed.
   - The first gate was red on `WitnessIdentityRungG`. The repair changed that test only.
   - The final gate is green, with checker count 75 and distance 626 unchanged.
 - **Fortress change.**
@@ -1177,7 +1177,7 @@ The records' own figures agree with git:
     - 35 of the 44 uncited have their stem named in some .md.
     - The strict check gives 191 / 56,937 cited; the two it drops are the empty ladder files.
 - **Coordinator records.** FACTS +35/−30; PLAN +24/−9; ledger +67/−57; handover +12/−12. POSITIONS and INDEX are untouched.
-- **Ledger.** Opened 10: 493–502 (G 493–496, G's skeptic 497–499, P 500, P's skeptic 501–502). 493 and 494 opened already POSITIVE-VERIFIED. Closed 6 existing rows (351, 394, 417, 419, 420, 426), 8 counting 493 and 494. Git shows 30 existing rows changed (notes and P's re-anchors).
+- **Ledger.** Opened 10: 493–502 (G 493–496, G's skeptic 497–499, P 500, P's skeptic 501–502). 493 and 494 opened already POSITIVE-VERIFIED. Closed 6 existing rows (R-351, R-394, R-417, R-419, R-420, R-426), 8 counting 493 and 494. Git shows 30 existing rows changed (notes and P's re-anchors).
 - **Ratios.**
   - RECORDS lines per CODE+SPEC line: 58,652 / 434 = 135. Without the 3 tex logs it is 32.2.
   - Records bytes per CODE+SPEC byte: 165.
@@ -1199,8 +1199,8 @@ The records' own figures agree with git:
   - Nine coordinator commits interleave. Only `2bad5a2d1` touches a batch file (`PLAN.md`). After the landing, `6a196e355` (FACTS, PLAN), `d3350baed` (FACTS) and `c3e739d36` (the combined post-batch review, 21 files, +1,824) followed; they are left out of the counts.
 - **Purpose:** from `CLIMB-BATCH-N.md` §1: "the compiled checker infers a generic's type arguments with coercion and keeps the expected type at a call written `f(x)`, walk does the same when it dispatches, … the specification's empty type-inference chapter is written". This first run was I, K, T and M; rung Q, the numeral's own type, was left to the second run.
   - **Did it?** The four rungs landed on a green gate: testFast 1,647/0, testSystem 440/0, checker count 75, distance 626→627.
-  - The second merged-diff review still blocked on owed tests for rows 447 and 505. Those went to 6.5b, and the batch landed under Pavol's rule of 2026-09-29.
-  - A stop was met (row 508, a declaration reached by coercion can win) and lifted as reversible.
+  - The second merged-diff review still blocked on owed tests for R-447 and R-505. Those went to 6.5b, and the batch landed under Pavol's rule of 2026-09-29.
+  - A stop was met (R-508, a declaration reached by coercion can win) and lifted as reversible.
 - **Fortress change:**
   - CODE, 13 files, +857 −36:
     - Library: 4 files, +35 −0 (`FortressLibrary.fsi/.fss` +12/+16, `FortressBuiltin.fsi/.fss` +3/+4).
@@ -1250,7 +1250,7 @@ The records' own figures agree with git:
   - handover +18 −12 (37 KB / 27 KB)
   - `POSITIONS.md` and `INDEX.md`: 0
 - **Ledger:**
-  - Opened 15 rows (504–518). Row 504 was opened already fixed; 518 came from the judge's repair.
+  - Opened 15 rows (504–518). R-504 was opened already fixed; 518 came from the judge's repair.
   - Closed 5: 388, 389 (for the trait's own static parameters only), 401, 484, 485.
   - Partly closed 2: 391 (the call-site half) and 455 (the listed faces).
   - 30 existing rows changed in all, and the ledger grew by 29.6 KB in existing rows plus 36.0 KB in new rows.
@@ -1278,7 +1278,7 @@ The records' own figures agree with git:
 - **Purpose:** the second run of `CLIMB-BATCH-6.5.md`:
   - E: both paths refuse a size beyond `NN32`/`ZZ32`, walk's `^`, `CHOOSE` and unsigned `LCM` raise `IntegerOverflow`, and the range bodies stop relying on wrapping.
   - V: `RR32` becomes a sibling of `RR64`.
-  - Plus the tests batch N owed for rows 447 and 505.
+  - Plus the tests batch N owed for R-447 and R-505.
   - **Did it?** Both rungs landed, with the owed pairs. The gate went red on one test key: `LibraryJUTest` 86, 1 failure, because `XXXRR32EqualityRungV.test` read `run_out_contains=PASS`. That key was repaired to `REACHED`, and the batch landed on the first gate: testFast 1,671, testSystem 451/0, count 75, distance 627→624.
 - **Fortress change:**
   - CODE, 13 files, +283 −105:
@@ -1329,9 +1329,9 @@ The records' own figures agree with git:
   - handover +10 −8 (22 KB / 21 KB)
   - `POSITIONS.md` and `INDEX.md`: 0
 - **Ledger:**
-  - Opened 14 rows (519–532). Rows 519, 520 and 530 were opened already fixed.
+  - Opened 14 rows (519–532). R-519, R-520 and R-530 were opened already fixed.
   - Closed 6: 337, 347, 418, 435, 450, 451.
-  - Row 503 was reworded from "by reading" to "measured".
+  - R-503 was reworded from "by reading" to "measured".
   - 22 existing rows changed; the ledger grew by 14.0 KB in existing rows plus 25.4 KB in new rows.
 - **Ratios:**
   - RECORDS lines per CODE+SPEC line changed: 45,929 / 482 = 95.3.
@@ -2027,10 +2027,10 @@ Batch 6.5b, as a check on the record:
 | commit | date | what changed | where the approval or record is |
 |---|---|---|---|
 | `1bd8d3ad1` | 09-17 | `library_tests/MaybeTest9.fss` −4: a private `trait Equality` deleted | `FACTS-history.md:124`; no POSITIONS entry found |
-| `6a63980bb` (repair R2) | 09-19 | `Integer3`, `Integer4` (radix numerals), `IntegerChoose2` (+2 −1) | commit message: rows 317, 325-328; no POSITIONS entry found |
+| `6a63980bb` (repair R2) | 09-19 | `Integer3`, `Integer4` (radix numerals), `IntegerChoose2` (+2 −1) | commit message: R-317, R-325, R-326, R-327, R-328; no POSITIONS entry found |
 | `d6faad28f` | 09-24 | `RangePrototype` 2/2 | FACTS:113 |
 | `ab914b6e0` (batch 5 rung D) | 09-26 | `intPrim`, `longPrim`, `HeapTest`, `QuickCheckTest`, `ReflectiveQuickCheckTest`, `UnsignedTest` (54/54), wraps respelled with ∔ ∸ ⨰ | POSITIONS:80 (2026-09-26), POSITIONS:98; FACTS:117 |
 | `d846e3644` (batch 6 rung F) | 09-27 | 21 `tests/` files, 85/85 | POSITIONS:117, Q1 "A"; FACTS:118 and `climb-batch-6/RECORD.md:213` say 89 lines |
-| `917bb7b32` (rung O) | 09-27 | `intPrim` +10 and `longPrim` +10 (new overflow assertions citing row 379), demo `HeapShakedown` 1/1 | FACTS:115-117, row 427 |
-| `f3b62bc83` (batch 7 rung A) | 09-28 | `fill`→`tabulate` in 4 tests and 9 demos, 40/40 | FACTS:141, answer 10, row 247 |
+| `917bb7b32` (rung O) | 09-27 | `intPrim` +10 and `longPrim` +10 (new overflow assertions citing R-379), demo `HeapShakedown` 1/1 | FACTS:115-117, R-427 |
+| `f3b62bc83` (batch 7 rung A) | 09-28 | `fill`→`tabulate` in 4 tests and 9 demos, 40/40 | FACTS:141, answer 10, R-247 |
 | `3be1fecd7` (batch 7R rung J) | 09-28 | `RangePrototype` 85/85 | POSITIONS:128; FACTS:120 |

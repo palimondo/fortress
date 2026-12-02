@@ -20,16 +20,16 @@
 1. Sources: apl/mg/NOTES-swap.md, "What the shared nats catch" ok (lines 70-118; the entry adds ": the mismatch probe", not matched as a longer heading).
 2. Commit: a74f5a2b7 (3 blocks).
 3. Cited by: none. Skills: none.
-4. Exists: row 254 NEGATIVE-VERIFIED, "mismatched DOT ... fails as Failed to find any matching overload, a ProgramError" (agrees).
-5. Said elsewhere: F-20 "product, of a 2x3 matrix by a 2x3 matrix, whose inner sizes differ, is a `ProgramError`, 'Failed to find any matching overload', that no `catch` takes (row 254)".
+4. Exists: R-254 NEGATIVE-VERIFIED, "mismatched DOT ... fails as Failed to find any matching overload, a ProgramError" (agrees).
+5. Said elsewhere: F-20 "product, of a 2x3 matrix by a 2x3 matrix, whose inner sizes differ, is a `ProgramError`, 'Failed to find any matching overload', that no `catch` takes (R-254)".
 6. Curator: none.
 
 ## F-155
 1. Sources: apl/mg/NOTES-swap.md, "Departures, each with its evidence" ok (120-195); compile-ladder/rung-walk-generic-pairs/REPORT.md section 5 ok.
 2. Commit: a74f5a2b7 (5 blocks).
 3. Cited by: F-269, F-252.
-4. Exists: apl/mg/elemwise_nat_probe.fss found. Rows: 416 NEGATIVE-VERIFIED (walk applies no instantiation exclusion: g(Tg[\3\]) beside g(Tg[\4\]) refused; agrees); 341 FIXED (library operator overloads checked with the library's own; entry says the probe's x "is refused beside the library's MultiplicativeRing.x (row 341)" without saying fixed).
-5. Said elsewhere: interpreter.md:61 "If neither does, it is 'are unrelated (neither subtype, excludes, nor equal)'"; interpreter.md:68 'at least one pair of parameters must have excluding types' (row 780); F-269 "It refuses the Matrix-specialised elementwise x of apl/mg/elemwise_nat_probe.fss (F-155)"; F-257.
+4. Exists: apl/mg/elemwise_nat_probe.fss found. Rows: 416 NEGATIVE-VERIFIED (walk applies no instantiation exclusion: g(Tg[\3\]) beside g(Tg[\4\]) refused; agrees); 341 FIXED (library operator overloads checked with the library's own; entry says the probe's x "is refused beside the library's MultiplicativeRing.x (R-341)" without saying fixed).
+5. Said elsewhere: interpreter.md:61 "If neither does, it is 'are unrelated (neither subtype, excludes, nor equal)'"; interpreter.md:68 'at least one pair of parameters must have excluding types' (R-780); F-269 "It refuses the Matrix-specialised elementwise x of apl/mg/elemwise_nat_probe.fss (F-155)"; F-257.
 6. Curator: none.
 
 ## F-156
@@ -41,10 +41,10 @@
 6. Curator: none.
 
 ## F-157
-1. Sources: reviews/c4-flatarrays-review.md section 1 ok; run-c4/probes/vocabulary/diag-override.md "Result" and "Timings against row 299" ok.
+1. Sources: reviews/c4-flatarrays-review.md section 1 ok; run-c4/probes/vocabulary/diag-override.md "Result" and "Timings against R-299" ok.
 2. Commit: a74f5a2b7 (3 blocks).
 3. Cited by: none.
-4. Exists: commit b176a4b79 found. Rows: 298 POSITIVE-VERIFIED (own row view costs five times a six-line user view; agrees); 299 POSITIVE-VERIFIED (13-54x; entry says 13x, 58-63x, "row 299, which says 54": entry notes the difference); 58 NEGATIVE-VERIFIED (named in entry text list only).
+4. Exists: commit b176a4b79 found. Rows: 298 POSITIVE-VERIFIED (own row view costs five times a six-line user view; agrees); 299 POSITIVE-VERIFIED (13-54x; entry says 13x, 58-63x, "R-299, which says 54": entry notes the difference); 58 NEGATIVE-VERIFIED (named in entry text list only).
 5. Said elsewhere: F-90 names `TransposedMatrix` as part of the family; no other place states the view idiom.
 6. Curator: none.
 
@@ -52,7 +52,7 @@
 1. Sources: compile-ladder/rung-tabulate/REPORT.md section 2 ok (25-49).
 2. Commit: a74f5a2b7 (4 blocks).
 3. Cited by: F-49, F-264.
-4. Exists: tests/TabulateRungA.fss found. Row 467 FIXED (checker refuses `copy` at StandardMutableArrayType by Meet Rule); entry says "so `copy` is declared on the meet too (row 467)": consistent with fixed.
+4. Exists: tests/TabulateRungA.fss found. R-467 FIXED (checker refuses `copy` at StandardMutableArrayType by Meet Rule); entry says "so `copy` is declared on the meet too (R-467)": consistent with fixed.
 5. Said elsewhere: library.md:27 "An array's `fill` takes a value, and its `tabulate` a function of the index ... The factories that take a function are `tabulatedArray1` to `tabulatedArray3` and `tabulatedVector`."; F-264 "Vector and Matrix redeclare those two at their own type (F-158)".
 6. Curator: none.
 
@@ -84,7 +84,7 @@
 1. Sources: compile-ladder/rung-slices-list-equality/REPORT.md sections 1, 5 ok.
 2. Commit: none named; 2026-10-23 16:54Z "added", climb batch 21 gather (8 history blocks).
 3. Cited by: none.
-4. Exists: FortressLibrary.fss lines cited all hold what is said: :2999 `SubArray2[...](self,m0,o0-b0,m1,o1-b1)`, :3401 SubArray3 with o-b, :3380 `subarray[\0,s0,0,s1,0,s2,b0,b1,b2\](1,1,1)`, :2711 `subarray[\0,s0,b0\](1)`, :3083 `(o0', o1') = index(on0 - bo0, on1 - bo1)`. Tests Array2SliceAtNonzeroBase, Array3SliceAtNonzeroBase, XXXArray2ShiftedSlice found. Row 808 NEGATIVE-VERIFIED, "every subscript of a shifted Array2 reads the wrong elements" (agrees).
+4. Exists: FortressLibrary.fss lines cited all hold what is said: :2999 `SubArray2[...](self,m0,o0-b0,m1,o1-b1)`, :3401 SubArray3 with o-b, :3380 `subarray[\0,s0,0,s1,0,s2,b0,b1,b2\](1,1,1)`, :2711 `subarray[\0,s0,b0\](1)`, :3083 `(o0', o1') = index(on0 - bo0, on1 - bo1)`. Tests Array2SliceAtNonzeroBase, Array3SliceAtNonzeroBase, XXXArray2ShiftedSlice found. R-808 NEGATIVE-VERIFIED, "every subscript of a shifted Array2 reads the wrong elements" (agrees).
 5. Said elsewhere: none (grep SubArray2, NonzeroBase, ShiftedSlice).
 6. Curator: none.
 
@@ -108,7 +108,7 @@
 1. Sources: compile-ladder/plan-31/probes/number-object-merge.md "Measurements" and "Obstacles, in the order met" ok.
 2. Commit: none named; 2026-11-13 23:38Z "added" by record writer (6 blocks).
 3. Cited by: none.
-4. Exists: commit 832f7d0d91 found. Test `XXXGenericBesidePlainReturnParam`: not found (`find ProjectFortress -name '*GenericBesidePlainReturnParam*'` gives tests/GenericBesidePlainReturnParam.fss, promoted 2026-11-17, f6e24650e7). Rows 550, 998, 997, 542, 959 all FIXED (agrees with "fixed since"). Names F-379, F-382.
+4. Exists: commit 832f7d0d91 found. Test `XXXGenericBesidePlainReturnParam`: not found (`find ProjectFortress -name '*GenericBesidePlainReturnParam*'` gives tests/GenericBesidePlainReturnParam.fss, promoted 2026-11-17, f6e24650e7). R-550, R-998, R-997, R-542, R-959 all FIXED (agrees with "fixed since"). Names F-379, F-382.
 5. Said elsewhere: F-75 and F-375 "With the five number types merged with their objects (P-178, F-379)"; F-379 (the landed state). F-352 and F-353 use other "scratch tree" probes.
 6. Curator: none.
 
@@ -116,8 +116,8 @@
 1. Sources: compile-ladder/rung-toplevel-array-literal/REPORT.md "What changed and why" ok; references/compiler.md ok (compiler.md:42 lists "an array literal, such as `[1 2 3]`" among what the code generator cannot compile). History also cites reviews/batch-32-review.md "Findings that would change a decision of the curator's" (ok, 241-268).
 2. Commit: none in first block (2026-11-16 04:36Z "added", climb batch 32 gather); rewrite 567c36dad.
 3. Cited by: none.
-4. Exists: tests ObjectFieldArrayLiteral, TopLevelArrayLiteral, TopLevelArrayLiteralSize, TopLevelArrayLiteralElement found. Code found: LHSEvaluator.java:160 `topLevelArray`, :126 `libraryArray`; LazilyEvaluatedCell.java:73; BuildEnvironments.java:794. Rows 49, 1022, 1024, 1025 all NEGATIVE-VERIFIED (agree).
-5. Said elsewhere: interpreter.md:34 "A `var` declared in a block with an array type and bound to an array literal ... is immutable ... (ledger row 1024)"; interpreter.md:35 "An array literal assigned to a variable ... is not built into an array" (row 1025).
+4. Exists: tests ObjectFieldArrayLiteral, TopLevelArrayLiteral, TopLevelArrayLiteralSize, TopLevelArrayLiteralElement found. Code found: LHSEvaluator.java:160 `topLevelArray`, :126 `libraryArray`; LazilyEvaluatedCell.java:73; BuildEnvironments.java:794. R-49, R-1022, R-1024, R-1025 all NEGATIVE-VERIFIED (agree).
+5. Said elsewhere: interpreter.md:34 "A `var` declared in a block with an array type and bound to an array literal ... is immutable ... (ledger R-1024)"; interpreter.md:35 "An array literal assigned to a variable ... is not built into an array" (R-1025).
 6. Curator: none.
 
 ## F-379
@@ -132,7 +132,7 @@
 1. Sources: coordinator/map/modules-and-phases.md "B.11 The runtime" ok (421-439).
 2. Commit: a74f5a2b7 (2 blocks).
 3. Cited by: none. Skills: none.
-4. Exists: ProjectFortress/src/com/sun/fortress/interpreter/evaluator/tasks, .../evaluator/transactions and .../runtimeSystem found. Row 302 FIXED ("compiled, the scalar RR64 loop bench1 runs 156x primitive Java ... the eager inATransaction debug message ~34 %", fixed 53362cb88 and 42d51c474); entry says "row 302's fix is in the compiled copy only" (consistent).
+4. Exists: ProjectFortress/src/com/sun/fortress/interpreter/evaluator/tasks, .../evaluator/transactions and .../runtimeSystem found. R-302 FIXED ("compiled, the scalar RR64 loop bench1 runs 156x primitive Java ... the eager inATransaction debug message ~34 %", fixed 53362cb88 and 42d51c474); entry says "R-302's fix is in the compiled copy only" (consistent).
 5. Said elsewhere: SKILL.md:111 "Tasks, transactions and the pool are built twice, independently: for walk in `interpreter/evaluator/tasks/`, and for the compiled path in `runtimeSystem/`."; compiler.md:13 "`runtimeSystem/`: `InstantiatingClassloader`, tasks and transactions."
 6. Curator: none.
 
@@ -140,7 +140,7 @@
 1. Sources: compile-ladder/rung-natives-compiled/SKEPTIC.md "My programs, old against new" ok; perf-probes/prelude/natives-shape.md section 1 ok; perf-probes/prelude/natives-binding-probe.md sections 1, 2 ok.
 2. Commit: a74f5a2b7 (8 blocks).
 3. Cited by: F-298. Skills: sources.md:942, :959.
-4. Exists: interpreter/env/ForeignComponentWrapper.java and ClosureMaker.java found; repository/GraphRepository.java:957 `foreignJava.processJavaImport(comp, i, ins)` found; compiler/NamingCzar.java:367-370 `oneLibraryTypeForForeignJavaType` found. NOT FOUND: `gap5-helper-raise.patch` (`find . -name gap5-helper-raise.patch -not -path './.git/*'`, no output); `nativeHelpers/simpleIntLiteralArith.java` (only ProjectFortress/build/.../simpleIntLiteralArith.class; entry says it was deleted). Row 845 NEGATIVE-VERIFIED (walk component with `import java` of a nativeHelpers method does not run; agrees).
+4. Exists: interpreter/env/ForeignComponentWrapper.java and ClosureMaker.java found; repository/GraphRepository.java:957 `foreignJava.processJavaImport(comp, i, ins)` found; compiler/NamingCzar.java:367-370 `oneLibraryTypeForForeignJavaType` found. NOT FOUND: `gap5-helper-raise.patch` (`find . -name gap5-helper-raise.patch -not -path './.git/*'`, no output); `nativeHelpers/simpleIntLiteralArith.java` (only ProjectFortress/build/.../simpleIntLiteralArith.class; entry says it was deleted). R-845 NEGATIVE-VERIFIED (walk component with `import java` of a nativeHelpers method does not run; agrees).
 5. Said elsewhere: interpreter.md:141 "An `import java` written in a `.fss` file is wired under walk but unfinished, and no test uses it."; compiler.md:107-109 (builtinPrimitive rewritten to a generated `import java`); F-298, F-299, F-301 ("a written `import java` alias call compile to the same bytes").
 6. Curator: none.
 
@@ -164,15 +164,15 @@
 1. Sources: compiler-probes/vectors/vectors.md sections 1, 3, 6, 7 ok.
 2. Commit: a74f5a2b7 (3 blocks).
 3. Cited by: none. Skills: none.
-4. Exists: ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:529 `trait ZZ32Vector`, :548 `trait StringVector` found; compiler_tests DefaultRenderRungS, Compiled2, XXXVecCtorLoad found. Row 408 NEGATIVE-VERIFIED (ZZ32Vector to a generic object's constructor fails at load with NoClassDefFoundError FZZ32Vector$RTTIc; agrees in effect).
-5. Said elsewhere: compiler.md:86 "The compiler's prelude has no array types, only `ZZ32Vector` and `StringVector`."; F-129 "a `ZZ32Vector` passed to a generic constructor fails at load (row 408)"; F-321 on `StringVector`.
+4. Exists: ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:529 `trait ZZ32Vector`, :548 `trait StringVector` found; compiler_tests DefaultRenderRungS, Compiled2, XXXVecCtorLoad found. R-408 NEGATIVE-VERIFIED (ZZ32Vector to a generic object's constructor fails at load with NoClassDefFoundError FZZ32Vector$RTTIc; agrees in effect).
+5. Said elsewhere: compiler.md:86 "The compiler's prelude has no array types, only `ZZ32Vector` and `StringVector`."; F-129 "a `ZZ32Vector` passed to a generic constructor fails at load (R-408)"; F-321 on `StringVector`.
 6. Curator: none.
 
 ## F-184
 1. Sources: compiler-probes/maybe-inference/inference.md (file ok, no heading cited).
 2. Commit: a74f5a2b7 (2 blocks).
 3. Cited by: none. Skills: none.
-4. Exists: row 331 NEGATIVE-VERIFIED (compiled prelude declares Maybe's empty case as non-parametric `Nothing`; agrees). Names P-90.
+4. Exists: R-331 NEGATIVE-VERIFIED (compiled prelude declares Maybe's empty case as non-parametric `Nothing`; agrees). Names P-90.
 5. Said elsewhere: none states the same (F-21 is the Working Draft's bare `Nothing`, refused on both paths).
 6. Curator: none.
 

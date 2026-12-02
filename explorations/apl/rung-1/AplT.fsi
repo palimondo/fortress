@@ -1,5 +1,5 @@
-(* r03 -- does a top-level opr cross the api boundary?  Merged ledger row 30
-   says a top-level opr is component-scoped; row 132 says functional methods in
+(* r03 -- does a top-level opr cross the api boundary?  Merged ledger R-30
+   says a top-level opr is component-scoped; R-132 says functional methods in
    an .fsi do cross.  The library's own arrays are not ours to add methods to,
    so if the glyphs are to be operators at all they must be top-level oprs
    exported from an api.  This is the probe. *)

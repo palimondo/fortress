@@ -11,7 +11,7 @@ Head judged: `af5953d00` (the worker's last commit). My one commit before this f
 5. The tests: one comment line each; `XXXWriterCharSupplementaryWalk` cites `basic/lexical-structure.tex`, "Character Literals", a section that exists (`:797`).
 6. Citations of REPORT.md: two cited `FortressLibrary.fss` at the base's lines, corrected (below). The others I opened say what they claim: `CompilerBuiltin.fsi:605-611`, `CompilerBuiltin.fss:1184`, `FortressBuiltin.fss:369-376`, `File.fss:20`, `:64`, `BuiltinPrimitiveRewriter.java:106`, `Writer.java:30-33`.
 7. Competing declarations: no test of either corpus and no Java class under `ProjectFortress/src/com/sun/fortress/` declares `FileNotFoundException`, `JavaBufferedWriter`, `JavaBufferedReader`, `JavaBufferedWriterObject` or the three factories, outside the library and the prelude; nothing in the Java code but the glue itself names the glue `Writer`'s classes.
-8. The ledger: `ledger.py find` for "BufferedWriter", "stdOut", "carries", "No Java", "JavaBufferedWriter" gives rows 899 and 904 and nothing for a program's object below a carried trait; hence row 928.
+8. The ledger: `ledger.py find` for "BufferedWriter", "stdOut", "carries", "No Java", "JavaBufferedWriter" gives R-899 and R-904 and nothing for a program's object below a carried trait; hence R-928.
 9. The relayed request names a sentence on deleting a branch from a cloud container; `grep -rn "cannot delete a branch"` over the worktree's `.claude/` and `explorations/` prints nothing, so no file of this rung holds it.
 
 ## My programs, the differential
@@ -24,8 +24,8 @@ Under `tmp/rung-io-writer/skeptic/`, walk on the old code by `old-fortress.sh /h
 - `SkClosedWrite.fss`, a write after `close`, uncaught. Old: 'Write IOException on <Writer on "SkClosedWrite.out">' at the program's line 7, rc=1. New: 'Library/Writer.fss:27:30-42:', 'IOFailure', rc=1. Caught (`SkWriterDiff.fss`): new 'A3 after close: IOFailure'; old stops, since no `catch` sees the glue's error.
 - `SkMissingFile.fss`, `Writer` on a missing file, uncaught. Old: 'FileNotFound: no-such-dir-SkMissingFile/x.txt' at the program's line 5. New: 'Library/Writer.fss:21:37-60:', 'FileNotFoundException', rc=1. The printed error loses the file's name and points into the library: a printed line that changes (decision 10 of the report gives why the message is not filled).
 - `SkOwnFnf.fss`, a program's own `object FileNotFoundException`: old 'K1 caught mine'; new 'Type name may refer to: FileNotFoundException, FortressLibrary.FileNotFoundException', rc=255. A name programs lose, which record.md's revival change did not list (corrected).
-- `SkOwnJbw.fss`, `object Fake extends JavaBufferedWriter end` and `Fake.write("x")`: old 'JavaBufferedWriter is undefined.'; new 'K2 made a Fake', then 'No Java FortressBufferedWriter carries Fake', rc=1. row 928.
-- `SkWriterComp.fss`, compiled, binding `jbwOpen`, `jbwWriteString`, `jbwClose` over the prelude's trait: old and new both 'C1 h?llo ? ? ?' and 'C2 [ h?llo ? ]' (row 904's `?`); the rung changes nothing the compiled path runs but the two new helpers, which the worker's compiled test runs.
+- `SkOwnJbw.fss`, `object Fake extends JavaBufferedWriter end` and `Fake.write("x")`: old 'JavaBufferedWriter is undefined.'; new 'K2 made a Fake', then 'No Java FortressBufferedWriter carries Fake', rc=1. R-928.
+- `SkWriterComp.fss`, compiled, binding `jbwOpen`, `jbwWriteString`, `jbwClose` over the prelude's trait: old and new both 'C1 h?llo ? ? ?' and 'C2 [ h?llo ? ]' (R-904's `?`); the rung changes nothing the compiled path runs but the two new helpers, which the worker's compiled test runs.
 
 The failure-mode question: no loud failure becomes a quiet value. Two walk errors that no `catch` saw become the library's `IOFailure` and `FileNotFoundException`, still loud when uncaught; a `ClassCastException` becomes the write that the api names.
 
@@ -33,7 +33,7 @@ The failure-mode question: no loud failure becomes a quiet value. Two walk error
 
 - REPORT.md's problem and precedent lines cited `Library/FortressLibrary.fss:4543-4546` and `:4628-4644`, the base's lines; the head's are `:4568-4571` and `:4653-4669`.
 - record.md's revival change: programs also lose the type name `FileNotFoundException` (`SkOwnFnf.fss` above).
-- record.md: row 928, a program's object below `JavaBufferedWriter`, home 3 (the specification is silent on what such an object's inherited natives do), linted alone: 'number: the # cell is not a number: row 928' (now row 928) only.
+- record.md: R-928, a program's object below `JavaBufferedWriter`, home 3 (the specification is silent on what such an object's inherited natives do), linted alone: 'number: the # cell is not a number: R-928' (now R-928) only.
 
 ## Where I differ from the worker
 

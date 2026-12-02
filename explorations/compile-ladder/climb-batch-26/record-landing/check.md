@@ -7,7 +7,7 @@ Read: `owed.md`, the two reports, `record.apply`, `rows.rewrite`, `rows.add`, `m
 ## FACTS: the pass
 
 ### C1 (F-318): pass
-The method names and the long path went to the report. The scratch measure is now bounded, "measured once at `2fd5d653e`" (`rung-walk-vector-scalar/REPORT.md:52`, `:69`, section 4). "It builds P-157, on reading `self` so, and P-152, on the exclusion of two generic declarations" matches both positions' titles. Rows 893 and 894 are kept.
+The method names and the long path went to the report. The scratch measure is now bounded, "measured once at `2fd5d653e`" (`rung-walk-vector-scalar/REPORT.md:52`, `:69`, section 4). "It builds P-157, on reading `self` so, and P-152, on the exclusion of two generic declarations" matches both positions' titles. R-893 and R-894 are kept.
 
 ### C2 (F-319): pass
 The old "both paths answer so" said more than its ground. The new text, "Walk answers so, and the compiled path at a NaN: its own library has no rational type and no `CMP` on floats", is the rung's decision 5 (`rung-spec-nan-comparison/REPORT.md:114`). The 22 characters that the entry grew are that correction.
@@ -16,7 +16,7 @@ The old "both paths answer so" said more than its ground. The new text, "Walk an
 - **form.** Passage: "Under the switch-over's setting, measured once, all nine of the library's declarations that stopped at 'Can't compile LetFn' emit (F-34)." The new "measured once" names no commit or code state, and that bound is what the rule keeps in the entry. Source: F-34, "Measured once, on `dbf4825e0`'s code", is the same `codegen.sh` run (`rung-codegen-local-functions/REPORT.md`, section 5). Correction: "Under the switch-over's setting, measured once on `dbf4825e0`'s code, all nine ...".
 
 ### C4 (F-321): fail
-- **fidelity.** Passage: "So a binding can name only a helper class all of whose methods map to the one library's types". The writer's report says the old "the one library binds only helper classes" was false because `System`'s two bindings name `systemOps`. The new sentence keeps that flaw: the next sentence says that `System`'s `getEnvironment` and `getProperty` name `systemOps`. Source: the entry's own `System` sentence; row 895; `rung-string-natives/REPORT.md`, "A site that came, and went". Correction: "So a binding passes the checker only where every method of its helper class maps to the one library's types;". This states the condition, not a limit that the library breaks.
+- **fidelity.** Passage: "So a binding can name only a helper class all of whose methods map to the one library's types". The writer's report says the old "the one library binds only helper classes" was false because `System`'s two bindings name `systemOps`. The new sentence keeps that flaw: the next sentence says that `System`'s `getEnvironment` and `getProperty` name `systemOps`. Source: the entry's own `System` sentence; R-895; `rung-string-natives/REPORT.md`, "A site that came, and went". Correction: "So a binding passes the checker only where every method of its helper class maps to the one library's types;". This states the condition, not a limit that the library breaks.
 
 ### C5 (F-299, the pass): fail
 - **form.** Passage: "`ZZ64` 26 and `ZZ` 22 (F-306, with F-305, F-312 and F-314)". Three pointers lost the words on what each holds. The old text had them: "the five types' `REM` and `MOD` (F-312) and their divisors (F-314) ..., `ZZ32`'s and `ZZ64`'s `CHOOSE` ... (F-305)". Correction: "(F-306; their `CHOOSE` F-305, `REM` and `MOD` F-312, divisors F-314)".
@@ -32,7 +32,7 @@ Kept, and `entries-report.md` gives the reason.
 The probe's output lines went to the report. The tree is bounded by its commit, `dbf4825e0`. The 47's bound became the code state "before local functions compiled", which the rule allows, and F-34 still says what it blocks ("the code generator still stands between the library and bytecode").
 
 ### C9 (F-181): pass
-"the four forms that F-320 names": F-320 names three refused forms and the varargs one (row 624).
+"the four forms that F-320 names": F-320 names three refused forms and the varargs one (R-624).
 
 ### C10 (F-307): pass
 Kept, with its reason (`Library/System.fss:51-55`, `FortressLibrary.fss:4628-4644`).
@@ -73,8 +73,8 @@ The text matches its ground: the review's note (i) and rung T's decision 2, "so 
 ## POSITIONS
 
 ### C27 (P-159): pass
-- Before: "Both sentences are to be revised, in the form of Appendix I, ... and the infinities are ordered. Row 672: that edit, which closes the row."
-- After: "Both sentences are revised, ... and the infinities are ordered (F-319). Row 672 closed with that edit."
+- Before: "Both sentences are to be revised, in the form of Appendix I, ... and the infinities are ordered. R-672: that edit, which closes the row."
+- After: "Both sentences are revised, ... and the infinities are ordered (F-319). R-672 closed with that edit."
 - This is the sort's text, the fewest words, under his rule of 2026-10-31. What he decided (`false` and `Unordered` on both paths, with no raise), where it applies (`RR64` and `RR32`, both paths), and what it requires (the overview's two sentences in Appendix I's form) are unchanged. That requirement is now met.
 - For the coordinator: P-159's earlier sentence, "The specification's overview of operators says that this comparison throws that error, and the sentence before it that a rational comparison at 1/0 or 0/0 throws `RationalComparisonError`", is false too since `3eabf8435`. No change of `owed.md` names it. The writer names it, with its fewest words ("said", "threw" twice). His rule of 2026-10-31 already covers such a fix, so it needs no question to him.
 
@@ -87,7 +87,7 @@ The text matches its ground: the review's note (i) and rung T's decision 2, "so 
 
 ## The gap ledger
 
-### C31 (row 846): pass
+### C31 (R-846): pass
 The `self` half is added to the notes cell (`StaticNativeApp.java:282`). The claim, the status and the other cells are unchanged. The cut test path of the refusal is named by F-299.
 
 ### C32 (new row): pass
@@ -116,8 +116,8 @@ The `self` half is added to the notes cell (`StaticNativeApp.java:282`). The cla
 
 ### C46: pass
 
-### C47 (row 440's line): fail
-- **fidelity.** Passage: "where the specification, revised by P-159, gives `false` and `Unordered` (F-319)". The revision of P-159 gives `false` for the four ordering operators at the rational 0/0. It names `CMP` for floats only (`rung-spec-nan-comparison/REPORT.md:111`, decision 2). The `Unordered`, and `false` for `=`, at 0/0 against itself come from the rationals chapter (`:92`: "Row 440's 0/0 against itself is settled by the chapter (`false`, `Unordered`)"). Correction: "where the rationals chapter gives `false` and `Unordered` (F-319; row 440)".
+### C47 (R-440's line): fail
+- **fidelity.** Passage: "where the specification, revised by P-159, gives `false` and `Unordered` (F-319)". The revision of P-159 gives `false` for the four ordering operators at the rational 0/0. It names `CMP` for floats only (`rung-spec-nan-comparison/REPORT.md:111`, decision 2). The `Unordered`, and `false` for `=`, at 0/0 against itself come from the rationals chapter (`:92`: "R-440's 0/0 against itself is settled by the chapter (`false`, `Unordered`)"). Correction: "where the rationals chapter gives `false` and `Unordered` (F-319; R-440)".
 
 ### C49 (`getProperty`'s line): fail
 - **fidelity.** Passage: "raises Java's `IllegalArgumentException`, which no `catch` sees, under walk since climb batch 26's rung T". A flat `""` name raised so on the base too. Only the `EmptyString` name is new with rung T. Source: `batch-26-review.md:202` and `:327` ("on the base for `""` and now for `EmptyString`"); `rung-string-natives/REPORT.md:135`. Correction: "under walk: at `""` on climb batch 26's base already, and at an `EmptyString` since its rung T". Add the row's number once C32's row is filed.
@@ -162,8 +162,8 @@ Each default is the one `owed.md` gives, and each "Needed by" is marked as set b
 ### C75 (the queue's head): fail
 - **routing.** Passage: the head's new group, "**Climb batch 26's defaults, for his review; ...** Each landed at its default, ..." and "- **358.** ... Default: left, as landed." Item 358 holds "Default: no default on record; as landed, it stays", as does C58's ground. The head shows as a default what the record does not hold. Correction: "- **358.** ... No default on record; as landed, it stays." Also make the group's opening "Each landed as it stands, at its default where it has one". The counts and the other groups pass (`queue-check.py`: 78 open, 49 consequential, 29 routine).
 
-### C76 (row 672's line, climb batch 13): fail
-- **routing.** A move as answered needs the curator's word on that same item, cited with its time. PLAN-history's opening and the routing report cite "by P-159 (row 672 closed by `3eabf8435`)", with no time. Correction: "Answered: ... by his P-159 of 2026-11-05 (row 672 closed by `3eabf8435`)". The date is `owed.md`'s ground ("his decision of 2026-11-05") and P-159's in Appendix I (`rung-spec-nan-comparison/REPORT.md:17`).
+### C76 (R-672's line, climb batch 13): fail
+- **routing.** A move as answered needs the curator's word on that same item, cited with its time. PLAN-history's opening and the routing report cite "by P-159 (R-672 closed by `3eabf8435`)", with no time. Correction: "Answered: ... by his P-159 of 2026-11-05 (R-672 closed by `3eabf8435`)". The date is `owed.md`'s ground ("his decision of 2026-11-05") and P-159's in Appendix I (`rung-spec-nan-comparison/REPORT.md:17`).
 
 ### C77, C78, C79: pass
 - C77 and C78: built by `c41c3d2b0` and `93884be8d`.
@@ -176,7 +176,7 @@ Each default is the one `owed.md` gives, and each "Needed by" is marked as set b
 ### C84: pass
 
 ### C85 (`compile-path-walkthrough.md:475-476`): fail
-- **fidelity.** Passage: "Since climb batch 26's rung L a local function compiles as a closure, but for three forms, each refused with its own message (F-320; ledger 304)." F-320 names a fourth form that does not compile: a varargs local function stops at 'Can't compile VarArgs yet' (row 624). F-181 was corrected to "four forms" for the same reason (C9). Correction: "... but for three forms, each refused with its own message (ledger 304), and a varargs one, which stops at 'Can't compile VarArgs yet' (ledger 624) (F-320)".
+- **fidelity.** Passage: "Since climb batch 26's rung L a local function compiles as a closure, but for three forms, each refused with its own message (F-320; ledger 304)." F-320 names a fourth form that does not compile: a varargs local function stops at 'Can't compile VarArgs yet' (R-624). F-181 was corrected to "four forms" for the same reason (C9). Correction: "... but for three forms, each refused with its own message (ledger 304), and a varargs one, which stops at 'Can't compile VarArgs yet' (ledger 624) (F-320)".
 
 ### C86 (`spec-to-implementation.md:201`): fail
 - **fidelity.** Passage: "`CodeGen.forLetFn` compiles a local function as a closure, but for three forms (F-320)" and the status "works (both), but for three compiled forms of local function". The varargs form is left out, as in C85. The status cell also leaves the map's status words, "**interp** and **comp** each read `works` / `partial` / `absent`". Correction: "`CodeGen.forLetFn` compiles a local function as a closure, but for four forms (F-320)", with the status "interp works / comp partial", and rows "304, 624".

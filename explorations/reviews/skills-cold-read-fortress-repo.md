@@ -215,7 +215,7 @@ Line numbers are the files' own. "I would" is what I would do with only the skil
 
 ## 3. Small points
 
-- `references/area-interpreter.md:13`, "until row 424's F-bounded half lands". The page is read before area-records, so "row" is not yet the ledger. "F-bounded half" is undefined. I cannot tell whether it has landed, so I cannot tell whether a dying `claude_demo.fss` is expected or a regression. I would avoid it as a smoke test.
+- `references/area-interpreter.md:13`, "until R-424's F-bounded half lands". The page is read before area-records, so "row" is not yet the ledger. "F-bounded half" is undefined. I cannot tell whether it has landed, so I cannot tell whether a dying `claude_demo.fss` is expected or a regression. I would avoid it as a smoke test.
 - `references/build-and-caches.md:25`, `-Dcache0`, `-Dcache1`. I cannot tell which two folders these are. I could still use the line as written.
 - `references/build-and-caches.md:18, 33`, `default_repository/caches`. I cannot tell whether that is at the tree's root or under `ProjectFortress/`. The library order runs from `ProjectFortress/`. I would look.
 - `references/area-records.md:28, 54` "the handover", and `references/committing.md:9` "`HANDOVER.md`". I cannot tell whether these are one file or two. "ZIP contents" (`committing.md:9`) is undefined.
@@ -247,7 +247,7 @@ Line numbers are the files' own. "I would" is what I would do with only the skil
 - cache0, cache1: `references/build-and-caches.md`
 - api (a Fortress term the skill uses as known): `references/build-and-caches.md`
 - auto mode: `references/area-interpreter.md`
-- row 424, F-bounded half: `references/area-interpreter.md`
+- R-424, F-bounded half: `references/area-interpreter.md`
 - sayWhat wall: `references/area-compiler.md` (explained only in `tests-writing.md`)
 - the type group, specialization kept: `references/area-specification.md`
 - decision record, front matter: `references/area-specification.md`

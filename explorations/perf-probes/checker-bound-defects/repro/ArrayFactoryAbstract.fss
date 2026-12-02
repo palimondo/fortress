@@ -1,4 +1,4 @@
-(* Row 685's library fix under walk: at an abstract number type array1 gives a plain array. *)
+(* R-685's library fix under walk: at an abstract number type array1 gives a plain array. *)
 component ArrayFactoryAbstract
 export Executable
 run(): () = do

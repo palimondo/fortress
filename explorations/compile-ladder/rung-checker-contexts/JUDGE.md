@@ -8,7 +8,7 @@ Written 2026-10-09 by the batch's judge, on the branch `wip/rung-checker-context
 
 ## 2. What the rung changed, and what it broke
 
-- At the base, an exit's `with` value was checked through `checkExpr(returnExpr)`, the overloading without an expected type (`git show 7fa767d48:ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala`, `:730`). The rung checks it through `checkExpr(returnExpr, labelExpected)` (`impls/Misc.scala:739`). That is the curator's answer to Q48(a), which names the exits' values (POSITIONS, "A `label` body takes the expected type of the whole `label` (item 48, row 642).").
+- At the base, an exit's `with` value was checked through `checkExpr(returnExpr)`, the overloading without an expected type (`git show 7fa767d48:ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala`, `:730`). The rung checks it through `checkExpr(returnExpr, labelExpected)` (`impls/Misc.scala:739`). That is the curator's answer to Q48(a), which names the exits' values (POSITIONS, "A `label` body takes the expected type of the whole `label` (item 48, R-642).").
 - `AtomicChecker` refused a `spawn` only by overriding `checkExpr(e: Expr)` (`git show 7572db348:.../impls/Misc.scala`, `:983`). Every other check goes through `checkExpr(e, expected: Option[Type])`: `checkExpr(expr)` is `checkExpr(expr, None)` (`STypeChecker.scala:511`), and the forcing overloading calls `checkExpr(expr, Some(expected))` (`STypeChecker.scala:478`). So once the exit's value took the second path, a `spawn` there passed the atomic check. The refusal that the base gave became a crash. The skeptic measured this, old code against new:
 
       bin/fortress typecheck SkAtomicSpawnExit.fss                       # the worker's head

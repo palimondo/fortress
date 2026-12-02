@@ -50,7 +50,7 @@ Per agent, prose-chapter calls: `rung:R1` 18, `rung:R2` 9, `skeptic:R2` 8, `repa
 | rule | R1 (relaunch) | R2 (relaunch) | R1 repair round |
 |---|---|---|---|
 | 1. "where does this fix belong", before the first source edit | spec prose 23:29:56, map 23:35:34, first source edit **00:02:02** — 32 min of orientation first | spec prose 23:30:30, `dormant-code` 23:33:17, first source edit **23:42:37**; `spec-to-implementation.md` at 23:43:21, **44 s after** | spec prose 01:39:59, `modules-and-phases` 01:47:55, guards edited 01:41:09 — spec first, map after |
-| 2. precedent search by citation, before the edit | three `VarCodeGen` shapes cited at line (`REPORT.md:42-46`); **missed rung 0's guard**, which is the refusal | four cited: interpreter `FIntLiteral:40-56`, `simpleIntLiteralArith:30-33`, `CodeGen`'s wrong one, `FIntLiteral.asZZ64:74-77`; plus `FortressLibrary.fss:703-704` for the prelude spelling | rung 0's `BaseTask.java:248`, cited from `rung0/REPORT.md:11`, `FACTS.md:14`, row 302 |
+| 2. precedent search by citation, before the edit | three `VarCodeGen` shapes cited at line (`REPORT.md:42-46`); **missed rung 0's guard**, which is the refusal | four cited: interpreter `FIntLiteral:40-56`, `simpleIntLiteralArith:30-33`, `CodeGen`'s wrong one, `FIntLiteral.asZZ64:74-77`; plus `FortressLibrary.fss:703-704` for the prelude spelling | rung 0's `BaseTask.java:248`, cited from `rung0/REPORT.md:11`, `FACTS.md:14`, R-302 |
 | 3. api listings cited as the standard | never; 0 calls to `Specification/library/` in the whole batch | never | never |
 | 4. every cited `file:line` opened before being written | yes (see §6) | yes, except the two CHOOSE lines its skeptic wrote | yes |
 
@@ -65,8 +65,8 @@ R1's first skeptic **refused**, on one ground, with nine findings; its second ju
 | class | count | which |
 |---|---|---|
 | regression | 1 | R1 finding 1: `atomic` on an object- or trait-typed top-level variable became a `StackOverflowError` |
-| specification violation | 2 | `atomic` as a `do … also` arm's trailing expression does not verify (row 322); `IntLiteral` comparison at `ZZ64` throws where the spec requires `false` (row 328) |
-| specification settles it against the interpreter | 3 | `walk` rejects a forward singleton-field initializer (row 323); `CHOOSE` for k > m ≥ 0; `walk` refuses `d: ZZ32 = -2147483648` — **the last two are recorded nowhere** |
+| specification violation | 2 | `atomic` as a `do … also` arm's trailing expression does not verify (R-322); `IntLiteral` comparison at `ZZ64` throws where the spec requires `false` (R-328) |
+| specification settles it against the interpreter | 3 | `walk` rejects a forward singleton-field initializer (R-323); `CHOOSE` for k > m ≥ 0; `walk` refuses `d: ZZ32 = -2147483648` — **the last two are recorded nowhere** |
 | test / gate defect | 1 | the gate runs `compiler_tests` at one worker under `experiment/env.sh:6`, so the concurrent test passes vacuously there |
 | record defect | 12 | nine across R1's two rounds, three of R2's four required corrections |
 
@@ -97,13 +97,13 @@ Against that, the whole of `git diff 49ee5e91..63db7a691 -- ProjectFortress Libr
 
 None of the four changes behaviour, and the fourth is a rule not followed rather than a decision unnamed. That is the state of the diff: on the evidence of these two rungs, the "decision buried in a report is a decision not made" clause in the prefix's Register block works.
 
-## 6. Ledger rows 319-328
+## 6. Ledger R-319, R-320, R-321, R-322, R-323, R-324, R-325, R-326, R-327, R-328
 
-The batch opened ten rows and appended to four existing ones (59, 70, 302, and row 317's amendment). Of the **20 distinct `Specification/` citations** in the two rung directories and in rows 319-328, **18 were opened at the cited lines** by between two and five agents each, and I opened all 20 myself; every one says what the row says.
+The batch opened ten rows and appended to four existing ones (59, 70, 302, and R-317's amendment). Of the **20 distinct `Specification/` citations** in the two rung directories and in R-319, R-320, R-321, R-322, R-323, R-324, R-325, R-326, R-327, R-328, **18 were opened at the cited lines** by between two and five agents each, and I opened all 20 myself; every one says what the row says.
 
 The two exceptions are both in `repair-r2-literal-wrap/SKEPTIC.md:242-243`, on `CHOOSE`: `basic-lib/basic-integers.tex:567-568` and `:571-573`. The skeptic obtained them from `grep -rn "CHOOSE\|choose" Specification/basic-lib/*.tex Specification/basic/*.tex | head -20` and never opened the passage. Both citations are accurate as far as they go — I checked them — and the conclusion drawn (the compiled path's `0` is right and the interpreter's `1` is wrong) is correct. But **`:569`, one line below the first citation, states the answer outright**: "If $n<0$ or $n>m$, the result is $0$." It contains no occurrence of `CHOOSE`, so the grep never showed it, and the argument as written rests instead on the property at `:571-573` when a prescriptive sentence was one line away. That is the last climb's mis-citation failure in its mildest form, and recommendation 2 closes it.
 
-Two spot checks of the rows' own claims, since a citation being open does not make a row true. Row 320 cites `basic/components/source-code.tex:332-343` for "an api's top-level variable declaration is satisfied by the component's, with the same mutability"; the passage says exactly that, ending at `:343` with "the modifiers including the mutability of a variable must be the same in the exported and satisfying declarations". Row 321 claims the prose chapters are silent on a default `asString` and gives the grep that establishes it; the grep returns 0.
+Two spot checks of the rows' own claims, since a citation being open does not make a row true. R-320 cites `basic/components/source-code.tex:332-343` for "an api's top-level variable declaration is satisfied by the component's, with the same mutability"; the passage says exactly that, ending at `:343` with "the modifiers including the mutability of a variable must be the same in the exported and satisfying declarations". R-321 claims the prose chapters are silent on a default `asString` and gives the grep that establishes it; the grep returns 0.
 
 # Part 2 — efficiency
 

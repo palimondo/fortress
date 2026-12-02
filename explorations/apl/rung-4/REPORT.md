@@ -25,9 +25,9 @@ and grammar: `../base/` (`AplCore`, `AplSyntax`) · walk interpreter, JDK 25,
   operand of `⍤` (`X31`).
 - **15 examples are out of scope**, each a `SKIP` line with its reason: Ex 1
   (`⎕IO`, `]box`, `]rows`), Ex 2 (characters and `⎕signal`), Ex 14 (two names
-  the book never defines — here a static failure, gap row 70), Ex 17–22 (a local
+  the book never defines — here a static failure, gap R-70), Ex 17–22 (a local
   that re-binds an enclosing name, and modified and set assignment `+← ⊢←`, all
-  row 29), Ex 24 (`⎕ ←` and Ex 2's `assert`; the matrix it prints is checked as
+  R-29), Ex 24 (`⎕ ←` and Ex 2's `assert`; the matrix it prints is checked as
   `X26`), Ex 25 (n-wise reduction), Ex 26 (tacit), Ex 27–29 (direct operators
   `⍺⍺` and `⊂`).
 - **Rungs 1, 2 and 3 still pass on the extended base**, re-run after the library
@@ -43,7 +43,7 @@ and grammar: `../base/` (`AplCore`, `AplSyntax`) · walk interpreter, JDK 25,
   microGPT program is made of.
 - **The rung's one blocked road was a result type.** An overloaded function
   whose declared result is `Any` does not dispatch at all — not across an api,
-  not within a component (gap row 67, u13–u16). The rank operator, whose result
+  not within a component (gap R-67, u13–u16). The rank operator, whose result
   rank is a run-time fact, is declared `: Object` instead.
 
 ## How to run
@@ -71,7 +71,7 @@ before u17 and u18 ask the grammar's.
   `aplHasAlpha`, `aplDefaultAlpha`, `aplDepth`, `aplTruthy`, `aplBindLeft`,
   `aplPickAt`. `aplTruthy` is one function over `Any` with a `typecase`, not an
   overload family: a guard's condition is APL's 0/1 from an array comparison but
-  the host's `Boolean` from a scalar one (row 41), and `Boolean` and `RR64` are
+  the host's `Boolean` from a scalar one (R-41), and `Boolean` and `RR64` are
   not a declared excluding pair.
 - **Rank 3.** `aplArr3`, `aplD0`/`aplD1`/`aplD2`, the three view objects
   `AplPlane` (a plane as a real `Matrix`), `AplRow3` (a row as a `Vector`) and
@@ -86,7 +86,7 @@ before u17 and u18 ask the grammar's.
   `requires { aplSameSig(rs) }` for APL's LENGTH ERROR; the typed readers
   `aplScalOf`, `aplNth`, `aplNth2`, `aplSig`.
 - **One line for `opr ×(RR64, RR64)`**, which the shipped library does not have
-  in any arity (row 76).
+  in any arity (R-76).
 
 ## What the grammar needed (`../base/AplSyntax.fsi`)
 
@@ -124,19 +124,19 @@ before u17 and u18 ask the grammar's.
   `u13_rank.out.0`, `u15_any.out.0`, `u16_res.out.0`):
   `Failed to find any matching overload, args = (FnExpr … ()->Any …,
   __DefaultMatrix[\RR64,3,4\]), overload = { aplRank1(f:Any,x:FortressLibrary.RR64):Any … }`
-  — the cause is `Any` as the RESULT type (row 67), not the parameter, not the
+  — the cause is `Any` as the RESULT type (R-67), not the parameter, not the
   api boundary, not the size of the family.
 - `Failed to find any matching overload … aplTstC[\nat s\](f:FortressBuiltin.Object,…)`
   (`u14_api.out.0`): a function value is not an `Object`, so the parameter stays
   an arrow type.
 - `u17_gram.fss:61:39: Syntax Error` (`u17_gram.out.3`): a dfn bound on one line
-  and applied on the next (row 68).
+  and applied on the next (R-68).
 - `u19_break.fss:31:24: Syntax Error` (`u19_break.out.0`) and
   `Rung4.fss:117:47: Syntax Error` (`Rung4.out.0`): a dfn body line separated by
-  a bare line break above a line that begins with a numeral (row 68).
-- `u18_gram.fss:27:34: Syntax Error` (`u18_gram.out.1`): `_ ← …` (row 69).
+  a bare line break above a line that begins with a numeral (R-68).
+- `u18_gram.fss:27:34: Syntax Error` (`u18_gram.out.1`): `_ ← …` (R-69).
 - `AplSyntax.fsi:1:2: Variable g is not defined.` (`u20_free.out.0`): an unbound
-  function name, reported against the grammar api (row 70).
+  function name, reported against the grammar api (R-70).
 - `Rung4.fss:87:43-46: Variable total is already declared.` — the APL name
   `total` of Ex 5 against the host counter of the same name in `run()`. The
   counters were renamed; it is u01's rule reaching from the sub-language into
@@ -146,7 +146,7 @@ before u17 and u18 ask the grammar's.
 
 - **The rank operator cannot return `Any`.** The design's assemble-by-result
   plan is right and works, but every function in the family had to be declared
-  `: Object` (gap row 67). The function operand had to become `()->Any` rather
+  `: Object` (gap R-67). The function operand had to become `()->Any` rather
   than `Any` as well, although that alone was not enough.
 - **The dyadic rank operators carry their own names**, `aplRankD1` and
   `aplRankD2`, rather than joining `aplRank1`/`aplRank2`. A mixed-arity family
@@ -163,9 +163,9 @@ before u17 and u18 ask the grammar's.
   catchable `CallerViolation` (`X30`) instead of a Syntax Error.
 - **Ex 15 is in scope, Ex 14 is not.** The design's out-list says "Ex 15 defines
   a function over undefined names and prints nothing"; the example with the
-  undefined names is Ex 14, and it is out for a sharper reason (row 70). Ex 15
+  undefined names is Ex 14, and it is out for a sharper reason (R-70). Ex 15
   runs, with the same adaptation Ex 16 needs.
-- **The chapter's `_ ← …` is not available** (row 69); Ex 23 writes `x ←`.
+- **The chapter's `_ ← …` is not available** (R-69); Ex 23 writes `x ←`.
 - **A dfn whose body ends with a binding has no production**, so Ex 15's and
   Ex 16's bodies get the bound name appended as a last statement. The design did
   not anticipate this; it is rung 2's rule that a binding needs a rest, reaching
@@ -174,14 +174,14 @@ before u17 and u18 ask the grammar's.
 ## Departures from APL that remain
 
 - `⍺⍺ ⍵⍵ ∇∇`: a direct operator takes its operands as names, and a name in a
-  template is a free Fortress identifier (row 70). Rung 5 or 6.
+  template is a free Fortress identifier (R-70). Rung 5 or 6.
 - Only `⍤1` and `⍤2` exist: the rank is a terminal of the grammar, not a value.
 - A reduction is not a member of the glyph tables, so `+/⍤1⊢m` has no parse; the
   dfn `{+/⍵}⍤1⊢m` does (`X13`).
 - Every axis permutation but `1 0 2` is a contract violation, and monadic `⍉`
   on a rank-3 array has no rule at all.
 - A dfn body line is separated by `⋄` or by the book's own trailing comment
-  wherever the next line could continue it (row 68).
+  wherever the next line could continue it (R-68).
 - One frame stack in one mutable object: `FORTRESS_THREADS=1` is assumed.
 - In APL the first bare expression ends a dfn; here a non-final bare expression
   is evaluated for effect and the body continues. The chapter's bodies all end
@@ -189,7 +189,7 @@ before u17 and u18 ask the grammar's.
 
 ## New gap rows
 
-Rows 67–76 of `../gaps.md`: the `Any` result type (67), the line-break trap
+R-67, R-68, R-69, R-70, R-71, R-72, R-73, R-74, R-75, R-76 of `../gaps.md`: the `Any` result type (67), the line-break trap
 widened to dfn calls (68), `_` in an `Id` gap (69), an unbound name in a
 template (70), a line break inside a production (71), the frame stack and its
 measured cost (72), rank 3 in the dispatch family (73), `array3(f)`'s arity

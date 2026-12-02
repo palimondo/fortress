@@ -18,7 +18,7 @@
 # skips every test whose log has its trailer and appends to pass.txt.  Stop a pass only by its own path,
 # never by this script's name across the box (climb-batch-workflow.md, "Shared prefix").
 # Each test's limit is COUNT_RUN_LIMIT seconds, 1200 by default: ReflectiveQuickCheckTest took up to 581 s
-# under load, near the old limit of 600, which cut its output (gap ledger, row 532).
+# under load, near the old limit of 600, which cut its output (gap ledger, R-532).
 set -u
 cd "$(dirname "$0")/../../../.."                            # $FORTRESS_HOME
 # env.sh without its rm of /tmp/fortress*rats, which a parallel agent's runs may be using

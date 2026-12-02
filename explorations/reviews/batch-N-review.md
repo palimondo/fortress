@@ -5,13 +5,13 @@
 ## For Pavol
 
 - All four rungs are in the spirit of the designers and of your decisions. Rung I builds the inference rule in the compiled checker, rung K the same rule in walk, rung T writes it into the empty inference chapter in the usual form, and rung M gives each integer type its own `MIN`, `MAX` and `MINMAX` with the team's own bodies.
-- One text now claims more than holds. The chapter and its Appendix I entry say the text states "the rule that the checker builds, and no more". Four gated rows (508, 515, 516, 518) show where the checker departs from it. The next rung that edits the chapter should list them, as batch 7C's rung X listed its checker's departures. That rung is batch 7b's rung S, and its file list lacks the chapter.
+- One text now claims more than holds. The chapter and its Appendix I entry say the text states "the rule that the checker builds, and no more". Four gated rows (R-508, R-515, R-516, R-518) show where the checker departs from it. The next rung that edits the chapter should list them, as batch 7C's rung X listed its checker's departures. That rung is batch 7b's rung S, and its file list lacks the chapter.
 - Your four questions, in short:
-  1. **The compaction cost little.** About 3 minutes and 70K tokens of re-orientation. Nothing the reviews, the judge or the gate caught traces to it. The one miss in the gather's later work that the review blocked on (row 325's owed tests) it had made the same way before the compaction.
+  1. **The compaction cost little.** About 3 minutes and 70K tokens of re-orientation. Nothing the reviews, the judge or the gate caught traces to it. The one miss in the gather's later work that the review blocked on (R-325's owed tests) it had made the same way before the compaction.
   2. **Most of the gather's context was text it did not need.** At the compaction it held 785K. 280K was there before it did anything: 42K the harness's base and 238K its task text, of which 195K were the four rungs' reports, verdicts and records. Of its 504K of work, 88K was copying five of those texts out of its own prompt into files. About 280K of the 785K was not needed.
   3. **A narrower change is enough.** Hand the gather the rung texts through the run's journal instead of its prompt. Its peak would have been about 640K, below the 785K where it compacted, and it would have saved about 10 minutes. Fewer rungs per run costs a second tail, 0.8M to 1.8M tokens and 45 minutes to 1 h 40 min per extra run. A gather per rung costs 0.2M to 0.7M more tokens and saves reading; it pays at five rungs.
   4. **The two rules you named cost 78 minutes.** The batch sat unlanded from 08:14 to 09:45. Under the rules as they now stand it would have landed about 08:27. Routing the owed tests to batch 6.5b protects what the block protected. The gate rerun protected one thing: the seven new tests running together in the suites' JVMs, where the repair ran them one file per JVM; the next gate covers that. Five more rules had the same shape. The two largest: the first review's judge can only repair, drop a rung or stop, never land and route (54 minutes and 1M tokens here), and the second review still runs on the critical path though it can no longer hold the batch (17 minutes and 0.35M). The two script changes cover your two rules, not these.
-- Routing: all 54 items for you have a line. Six new rows (506, 507, 511, 513, 515, 518), the record's section-1 defaults and the rungs' lists for you have none. Two items lack the default they could carry: item 33's `MAXNUM` half, which decision 2 and the specification's `ZZ` answer, and item 34, whose default runs against decision 1 and the landed chapter.
+- Routing: all 54 items for you have a line. Six new rows (R-506, R-507, R-511, R-513, R-515, R-518), the record's section-1 defaults and the rungs' lists for you have none. Two items lack the default they could carry: item 33's `MAXNUM` half, which decision 2 and the specification's `ZZ` answer, and item 34, whose default runs against decision 1 and the landed chapter.
 - Process, in tokens as the harness counts them: 26 agents, 9.2M, 10 h 49 min from the launch to the landing, inside the record's estimate of 20 to 27 agents and 6.8M to 9.7M. Every worker and skeptic read its briefing. The map reached all four rung workers; INDEX reached none.
 - Nothing here needs a decision from you now.
 
@@ -21,9 +21,9 @@
 
 No.
 - **When and how big.** The gather's context was compacted automatically at 06:34:37 UTC, from 785K to 9K, in 86 seconds (`agent-a368e1e3b5dc1fb4a.jsonl:974`, its `compactMetadata`). It was 56 minutes into its work, with rungs I, K and T committed and rung M's patch applied (`:975`, the summary, sections 3 and 8).
-- **What it did after.** Rung M's corrections 2 to 4, row 517 and the notes on rows 325 and 442, M's folds, the re-anchoring of M's moved lines, the specification's rebuild, M's section of the record and the run's totals, M's commit, the tracked-path check and the return (`climb-batch-N/RECORD.md:193-242`). The summary carried every pending step, with the blame results and the line maps it needed (`:975`, sections 7 and 9).
+- **What it did after.** Rung M's corrections 2 to 4, R-517 and the notes on R-325 and R-442, M's folds, the re-anchoring of M's moved lines, the specification's rebuild, M's section of the record and the run's totals, M's commit, the tracked-path check and the return (`climb-batch-N/RECORD.md:193-242`). The summary carried every pending step, with the blame results and the line maps it needed (`:975`, sections 7 and 9).
 - **What the checks caught in that work.** One line. The first review reordered the precedent line the gather had rewritten in M's report, so that it ends on a `file:line` (`bd200b4ce`). It fixed the same form in K's and T's worker-written lines in the same commit, so the slip is not the compaction's.
-- **Row 325.** The review blocked on row 325's faces landing as notes without their owed tests. The gather filed M's face that way after the compaction (`RECORD.md:209`), and T's face the same way 12 minutes before it (`RECORD.md:170`). Same slip, both sides.
+- **R-325.** The review blocked on R-325's faces landing as notes without their owed tests. The gather filed M's face that way after the compaction (`RECORD.md:209`), and T's face the same way 12 minutes before it (`RECORD.md:170`). Same slip, both sides.
 - **Item 33's `MAXNUM` half.** Written after the compaction with "No default is on record" (`PLAN.md:138`). Batch 6.5's gather made the same slip without a compaction (`batch-6.5-review.md`, item 88). So not traceable to it either.
 - **What it cost.**
   - 86 seconds of compaction.
@@ -93,7 +93,7 @@ POSITIONS 2026-09-29 (`POSITIONS.md:137`, `:138`) asks what each rule cost again
 **The timeline.**
 - 07:20: the first gate green (the gate agent's last line, `run_agents.tsv`).
 - 07:20 to 08:14: the first review's judge, its repair and the second review (`run_agents.tsv`).
-- 08:14: the second review still blocks on rows 447 and 505; the run returns unlanded. You are asked at 08:16 (coordinator transcript `fe616d40-a9c6-56d7-9da1-7168a172765d.jsonl:44527`).
+- 08:14: the second review still blocks on R-447 and R-505; the run returns unlanded. You are asked at 08:16 (coordinator transcript `fe616d40-a9c6-56d7-9da1-7168a172765d.jsonl:44527`).
 - 08:40 to 08:42: "let's land this ... and do some repairs afterwards" (`:44579`). The script change `12d5525d5` at 08:44. The run is resumed at 08:46, and, by the script as it then stood, the gate starts again.
 - 08:47 to 08:52: "can't we just like fix that one, verify that one in isolation" (`:44674`), then "Land on the first gate" (`:44772`). The second gate is stopped at 08:52 (`RECORD.md:257`).
 - 08:49 and 08:53: the session's permission check refuses twice to put the first gate's outputs back (`:44765`, `:44791`). The coordinator plans the full gate for 09:40, after the platform's 09:31 stop (`:44808`).
@@ -101,7 +101,7 @@ POSITIONS 2026-09-29 (`POSITIONS.md:137`, `:138`) asks what each rule cost again
 
 **The second review's block on owed tests after its repair.**
 - Cost: 32 minutes from the return to the resume, one decision of yours, and the coordinator's 27 turns in that window, which read 16M tokens at 570K to 640K of context each.
-- What it protected: two owed test pairs for programs that compile and then die in the JVM (rows 447 and 505). Routing them to batch 6.5b's rung E protects the same thing (`CLIMB-BATCH-6.5.md:26`), and that is what `12d5525d5` now does.
+- What it protected: two owed test pairs for programs that compile and then die in the JVM (R-447 and R-505). Routing them to batch 6.5b's rung E protects the same thing (`CLIMB-BATCH-6.5.md:26`), and that is what `12d5525d5` now does.
 
 **The full gate rerun after a repair of tests and records only.**
 - Cost as the rule stood: a second gate, about 28 minutes and 0.14M tokens, the first gate's figures. Run from 08:46, the batch would have landed about 09:27, before the platform's stop.
@@ -113,14 +113,14 @@ POSITIONS 2026-09-29 (`POSITIONS.md:137`, `:138`) asks what each rule cost again
 1. **The first review's judge can only repair, drop or stop** (`climb-batch-workflow.js:1647` at `6a196e355`, the judge's `decision`; `:2762-2763`).
    - Here the judge upheld both findings and ruled a repair of tests and records only (`JUDGE-review.md`, opening; section 3).
    - Cost: 54 minutes on the critical path after a green gate, and about 1.0M tokens (judge 249K, repair 387K, second review 348K).
-   - What it produced: six tests, row 518 and its test, record fixes. All of it could have landed one batch later, as rows 447 and 505 did.
+   - What it produced: six tests, R-518 and its test, record fixes. All of it could have landed one batch later, as R-447 and R-505 did.
    - Smallest change: a fourth decision, `land`, for a merged-diff review's judge when every finding it upholds needs tests and records only. The ruling then goes to the next batch's first rung and is listed for you, as the second review's findings now go.
 2. **The second review now runs on the critical path though it can no longer hold the batch** (`climb-batch-workflow.js:2768-2782` at `6a196e355`).
-   - Cost: 17 minutes and 0.35M tokens per blocked batch. Here it found rows 447 and 505 and fixed four record slips.
+   - Cost: 17 minutes and 0.35M tokens per blocked batch. Here it found R-447 and R-505 and fixed four record slips.
    - Smallest change: after a repair of tests and records only, run it beside the commit stage, or let the post-batch review take its checks.
 3. **The gather reports a text mismatch the decisions do not settle "to the review as blocking"** (`CLIMB-BATCH-N.md:1544`; the generator `plan-n/manifest/genn.py:247`; the same rule in 7, 7R and 7C).
    - Your rule on stops says such a mismatch is reversible, lands and is listed (`POSITIONS.md:120`). The judge wrote its reversal in one line (`JUDGE-review.md` section 5).
-   - Cost: half of the first review's block (row 516).
+   - Cost: half of the first review's block (R-516).
    - Smallest change: the gather files it as a reserved stop met, with its home-2 tests, listed for you.
 4. **Rung K was asked for a checker count after its edit**, though the record says the stage reads neither the interpreter nor the tests (`CLIMB-BATCH-N.md:210`). It ran twice, after the first pass and after the repair (`rung-inference-walk/REPORT.md:243-245`).
    - Cost: a few minutes of machine each time.
@@ -142,10 +142,10 @@ The batch's own checks were many: first skeptics refused I, K and T; three judge
 
 ### The verdicts
 
-- **Rung I, the checker: in the spirit.** It builds decision 1, answer 8's promotion and decision 3's kept expected type, with the devices the checker already has: the overloading oracle's comparison on declared domains and a coercion lookup beside `getCoercionsTo` (`rung-inference-checker/REPORT.md` section 3.3, decisions 5 and 8). Its departures are gated: row 508, where the expected type lets a converted declaration win, a reserved stop you can reverse (item 34); rows 515 and 516, found by the gather's check of T against it, and 518, found by the review's repair; and the shadow's two limits, rows 506 and 507.
-- **Rung K, walk: in the spirit.** The same rule at dispatch, the team's reset idiom for its cache (`Init.java:44`), the one permitted edit to `bestMatchInternal` reported whole. Walk has no union type (`JUDGE-review.md` section 1.3), so its lone parameter takes a named supertype where the chapter takes the union (row 516, review.1).
+- **Rung I, the checker: in the spirit.** It builds decision 1, answer 8's promotion and decision 3's kept expected type, with the devices the checker already has: the overloading oracle's comparison on declared domains and a coercion lookup beside `getCoercionsTo` (`rung-inference-checker/REPORT.md` section 3.3, decisions 5 and 8). Its departures are gated: R-508, where the expected type lets a converted declaration win, a reserved stop you can reverse (item 34); R-515 and R-516, found by the gather's check of T against it, and 518, found by the review's repair; and the shadow's two limits, R-506 and R-507.
+- **Rung K, walk: in the spirit.** The same rule at dispatch, the team's reset idiom for its cache (`Init.java:44`), the one permitted edit to `bestMatchInternal` reported whole. Walk has no union type (`JUDGE-review.md` section 1.3), so its lone parameter takes a named supertype where the chapter takes the union (R-516, review.1).
 - **Rung T, the specification: in the spirit, with one claim too many.** The S1 form, the Working Draft's note kept, the choice before the instantiation, the numeral rule once, item 25 in the ranges section. Its first callout and its Appendix I rationale say the text is the checker's rule and no more; finding 1.
-- **Rung M, the library: in the spirit.** Decision 2 exactly: the team's `StandardTotalOrder` bodies at each integer type (`Library/FortressLibrary.fss:285-288`), as `QQ` and the compiler library declare them. `MAXNUM` and `MINNUM` are left, gated as row 517 and asked as item 33.
+- **Rung M, the library: in the spirit.** Decision 2 exactly: the team's `StandardTotalOrder` bodies at each integer type (`Library/FortressLibrary.fss:285-288`), as `QQ` and the compiler library declare them. `MAXNUM` and `MINNUM` are left, gated as R-517 and asked as item 33.
 
 ### The global questions
 
@@ -153,19 +153,19 @@ The batch's own checks were many: first skeptics refused I, K and T; three judge
   - Batch N's second run, rung Q: item 33 comes before it (`PLAN.md:136-138`). Rung Q meets `z CMP 0` and `b MAXNUM 1` once numerals switch. Probe Q runs now.
   - Batch 7b: rung W edits `OverloadedFunction.java`, where rung K changed `bestMatchInternal` (`OverloadedFunction.java:879-929`); its record re-reads its lines on the base at launch (`CLIMB-BATCH-7.md:152`). Rung S revises the overloading chapters and the implicit bound that the inference chapter's first callout describes as not yet revised (`Specification/basic/inference.tex:38-49`), but S's files do not include the inference chapter (`CLIMB-BATCH-7.md:426`). Finding 1.
   - The switch-over: the count stays 75 and the distance moved 626 to 627, one class's variation (`RECORD.md:252-253`). Rung I unmasked nothing in the library.
-  - Phase 5: row 507, an untyped function argument refused by the coercion attempt, is row 401's shape with a lambda. MicroGPT's `heads` is accepted on a probe (`CLIMB-BATCH-N.md:53`); whether any microGPT call passes an untyped lambda to a generic is not measured.
-- **Built twice.** By design, the rule is built on both paths and stated once. The two builds differ in the lone parameter's candidates: a written bound on the checker, every supertype under walk, the union in the text (row 516; `PLAN.md:273`).
+  - Phase 5: R-507, an untyped function argument refused by the coercion attempt, is R-401's shape with a lambda. MicroGPT's `heads` is accepted on a probe (`CLIMB-BATCH-N.md:53`); whether any microGPT call passes an untyped lambda to a generic is not measured.
+- **Built twice.** By design, the rule is built on both paths and stated once. The two builds differ in the lone parameter's candidates: a written bound on the checker, every supertype under walk, the union in the text (R-516; `PLAN.md:273`).
 - **The library's way.** M: the team's bodies. I: the oracle's comparison and the coercion oracle's own shape. K: `Init.initializeEverything`, after its skeptic. T: the S1 form.
-- **What reached you.** The landing message gave what landed, the gate, the repair's tests and the routing of rows 447 and 505 (coordinator transcript `:45720`). It did not give the rungs' lists for you (Part 3).
+- **What reached you.** The landing message gave what landed, the gate, the repair's tests and the routing of R-447 and R-505 (coordinator transcript `:45720`). It did not give the rungs' lists for you (Part 3).
 
 ### Findings
 
 1. **The chapter says it states no more than the checker builds; four gated rows say otherwise.** Severity: a named batch (7b).
    - The first callout: the rule was "built into the compiled type checker with this text" (`Specification/basic/inference.tex:30-31`). Appendix I's rationale: "the chapter states the rule that the checker builds, and no more" (`Specification/appendices/changes.tex:1607-1609`). The Effect names no departure (`:1636-1649`).
    - The checker departs in four gated rows: 508, the expected type changes which declaration runs (`XXXInferContextKeepsFit`, `XXXExpectedTypeFnChoiceRungT`); 515, a lone parameter beside a coerced argument refused (`XXXInferUnionCoercedArg`); 516, a written bound in place of the union (`XXXInferLoneBoundUnion`); 518, an instance at a union refused as an argument (`XXXInferUnionInstanceArg`). Ledger `:519`, `:526`, `:527`, `:529`.
-   - Batch 7C's rung X listed its checker's departures in its Effect (rows 487, 489, 490; `batch-7C-review.md:70`). Your requirement of 2026-09-24 asks that no discrepancy between the text and the implementation stay unrecorded (`POSITIONS.md:63`).
+   - Batch 7C's rung X listed its checker's departures in its Effect (R-487, R-489, R-490; `batch-7C-review.md:70`). Your requirement of 2026-09-24 asks that no discrepancy between the text and the implementation stay unrecorded (`POSITIONS.md:63`).
    - The judge left one text point, walk's supertype, "for the next rung that edits the chapter" (`PLAN.md:273`).
-   - Home: batch 7b's record adds `Specification/basic/inference.tex` to rung S's files. S revises the sentences the first callout calls not yet revised (`:38-49`), rewords the callout and the rationale, and lists rows 508, 515, 516 and 518 in the Effect, with walk's text point. The default is the text as landed until then.
+   - Home: batch 7b's record adds `Specification/basic/inference.tex` to rung S's files. S revises the sentences the first callout calls not yet revised (`:38-49`), rewords the callout and the rationale, and lists R-508, R-515, R-516 and R-518 in the Effect, with walk's text point. The default is the text as landed until then.
 2. **Item 34's default is against decision 1 and the landed chapter.** Severity: before the switch-over, as filed; the default is to write now.
    - The item is a real meeting of two decisions: decision 3 keeps the expected type at `f(x)` with a retry without it, and decision 1 says a conversion never changes which declaration runs when one fits.
    - The landed chapter already composes the two. The declaration is chosen as the coercion chapter says, and a coercion "never changes which declaration is chosen when one is applicable to the call without it" (`inference.tex:60-69`). The expected type then fixes the chosen declaration's instance, with the retry without it (`:118-126`).
@@ -178,7 +178,7 @@ The batch's own checks were many: first skeptics refused I, K and T; three judge
 4. **Six rows the batch opened have no line.** Routing; Part 3.
 5. **Two PLAN lines describe the past.** Severity: a record fix.
    - Batch N's line still reads "It waits for his answers to items 20, 24, 25, 28 and 29; batch 6.5's first run takes the slot meanwhile" (`PLAN.md:66`). The first run landed at `3fb0cd8c1`; the second, rung Q, waits for probe Q and item 33. Batches 7, 7R and 7C each say "landed" in their lines (`:63-65`).
-   - "Row 488's probe, before batch N" is still work that can start now (`PLAN.md:201`). It ran on 2026-09-28: the clause cache is not the cause (`reviews/row-488-probe.md`, "The answer").
+   - "R-488's probe, before batch N" is still work that can start now (`PLAN.md:201`). It ran on 2026-09-28: the clause cache is not the cause (`reviews/row-488-probe.md`, "The answer").
 
 ## Part 2. Process measures
 
@@ -216,16 +216,16 @@ Kind, who caught it, whether it was in the briefing, and whether it landed.
   - 97. The numeral tie chose only among the tied declarations, so `pickn(3000000000)` beside `pickn(ZZ64)` was refused. *Q1's default as the judgement words it, in the briefing* (its section 4). First skeptic; repaired.
   - 98. A test asserted `ZZ,ZZ` green for `ZZ32` with `NN32` on the prelude, where answer 8 and the specification give `ZZ64`. *A decision, in the briefing.* First skeptic; repaired as `XXXInferPromoteNN32`.
   - 99. The fallback reported a call the rule accepts as not applicable. *Other: a design slip.* First skeptic; repaired.
-  - 100. The shadow's two limits, the lambda argument and the 64-combination cap, had no gated test. *The owed-test rule, in the prefix.* First skeptic; rows 506 and 507, gated.
-  - 101. Record lines claiming more than was built (rows 391 and 455, FACTS, stale line numbers). *Other.* First skeptic; corrected.
-  - 102. Under an expected type, a declaration reached by coercion wins over a generic that fits (row 508), a reserved stop the rung did not list. *Decision 1, in the briefing.* Second skeptic. Landed as a reversible stop, gated, item 34.
-  - 103. Two programs that now compile and die in the JVM (rows 447 and 505) were left home 3 by the rung, its first skeptic (`rung-inference-checker/SKEPTIC.md:339`), its judge (`JUDGE.md:138`), its second skeptic, the gather, the first review and the review's judge, although that judge's own standard for row 325, "no reading gives ... a clean compile, then a run-time `java.lang.Error`" (`JUDGE-review.md` section 2.2), settles them. *The owed-test rule, in the prefix.* Second review. Landed without tests; routed to 6.5b's rung E.
+  - 100. The shadow's two limits, the lambda argument and the 64-combination cap, had no gated test. *The owed-test rule, in the prefix.* First skeptic; R-506 and R-507, gated.
+  - 101. Record lines claiming more than was built (R-391 and R-455, FACTS, stale line numbers). *Other.* First skeptic; corrected.
+  - 102. Under an expected type, a declaration reached by coercion wins over a generic that fits (R-508), a reserved stop the rung did not list. *Decision 1, in the briefing.* Second skeptic. Landed as a reversible stop, gated, item 34.
+  - 103. Two programs that now compile and die in the JVM (R-447 and R-505) were left home 3 by the rung, its first skeptic (`rung-inference-checker/SKEPTIC.md:339`), its judge (`JUDGE.md:138`), its second skeptic, the gather, the first review and the review's judge, although that judge's own standard for R-325, "no reading gives ... a clean compile, then a run-time `java.lang.Error`" (`JUDGE-review.md` section 2.2), settles them. *The owed-test rule, in the prefix.* Second review. Landed without tests; routed to 6.5b's rung E.
 - **Rung K:**
   - 104. The coercion cache outlived a run. *The team's own device, `Init.initializeEverything`'s resets; not in the briefing.* First skeptic; repaired.
-  - 105. Row 388's container shape was not asserted. *The ledger row, in the briefing (`ledger:388`).* First skeptic; repaired.
-  - 106. The varargs shape had no home. *The owed-test rule.* First skeptic; row 511, gated.
+  - 105. R-388's container shape was not asserted. *The ledger row, in the briefing (`ledger:388`).* First skeptic; repaired.
+  - 106. The varargs shape had no home. *The owed-test rule.* First skeptic; R-511, gated.
   - 107. The rule's reach to user coercions was not stated. *A decision inside the rung, not reported.* First skeptic; stated, parked.
-  - 108. Row 389's closure was wider than the fix: a coercion with its own static parameter is still refused. *The specification elsewhere (`conversions-coercions.tex:209-211`); not in the briefing.* Second skeptic; row 513, gated at the gather.
+  - 108. R-389's closure was wider than the fix: a coercion with its own static parameter is still refused. *The specification elsewhere (`conversions-coercions.tex:209-211`); not in the briefing.* Second skeptic; R-513, gated at the gather.
   - 109. A claim that the varargs binding stores values unconverted, false as measured. *Other: a claim by reading.* Second skeptic; corrected.
 - **Rung T:**
   - 110. The chapter stated the rule for `bool` parameters, which neither path infers: the stop the rung's own section reserves. *The record, in hand.* First skeptic; narrowed.
@@ -234,18 +234,18 @@ Kind, who caught it, whether it was in the briefing, and whether it landed.
   - 113. The list of expected-type contexts missed two the checker has. *The checker's own code; not in the briefing.* First skeptic; corrected.
   - 114. No statement that a declaration fitting without coercion is chosen whatever the expected type. *Decision 1, in the briefing.* First skeptic; statement 12 added.
   - 115. The third callout's scope. *Other.* Second skeptic; corrected at the gather.
-  - 116. Decision 4 rejected the bound as a candidate on two premises about rung I's code that the merged tree does not bear out (`JUDGE-review.md` section 1.3). *Another rung's code, by reading; not in the briefing.* The gather's check; the judge. The text stands; both paths gated (row 516).
+  - 116. Decision 4 rejected the bound as a candidate on two premises about rung I's code that the merged tree does not bear out (`JUDGE-review.md` section 1.3). *Another rung's code, by reading; not in the briefing.* The gather's check; the judge. The text stands; both paths gated (R-516).
 - **Rung M:**
-  - 117. `MAXNUM` and `MINNUM` left tied under walk. *A sibling site; not in the briefing.* Skeptic; row 517, gated at the gather, item 33.
+  - 117. `MAXNUM` and `MINNUM` left tied under walk. *A sibling site; not in the briefing.* Skeptic; R-517, gated at the gather, item 33.
   - 118. The precedents' provenance: `TotalComparison`'s three are the revival's. *Provenance.* Skeptic; corrected with `git blame`.
   - 119. The deviation line misstated the specification's `ZZ`. *The specification elsewhere.* Skeptic; corrected.
 - **The gather:**
-  - 120. It filed row 516 as home 3, "the decisions do not settle" it (`RECORD.md:155`). Decision 1's "narrowest ..., its bounds permitting" settles it for the union (`JUDGE-review.md` section 1.2). *A decision's words.* The review; the judge. Tests added before the push.
-  - 121. It filed row 325's faces measured by M's and T's skeptics as notes without their owed tests, before and after its compaction (`RECORD.md:170`, `:209`). *The owed-test rule, in its prompt.* The review; the judge. Repaired before the push.
-  - 122. Record slips: rung T's FACTS entry ended with the gather's instruction to itself; half of T.worker.10 missing from its parked line; rows 506 and 507 swapped in rung I's FACTS entry. *Other.* The two reviews; fixed.
+  - 120. It filed R-516 as home 3, "the decisions do not settle" it (`RECORD.md:155`). Decision 1's "narrowest ..., its bounds permitting" settles it for the union (`JUDGE-review.md` section 1.2). *A decision's words.* The review; the judge. Tests added before the push.
+  - 121. It filed R-325's faces measured by M's and T's skeptics as notes without their owed tests, before and after its compaction (`RECORD.md:170`, `:209`). *The owed-test rule, in its prompt.* The review; the judge. Repaired before the push.
+  - 122. Record slips: rung T's FACTS entry ended with the gather's instruction to itself; half of T.worker.10 missing from its parked line; R-506 and R-507 swapped in rung I's FACTS entry. *Other.* The two reviews; fixed.
 - **The repair of the review:**
-  - 123. It found that the judge's premise for `XXXInferLoneBoundUnion` held only in part and opened row 518 with its test (`REPAIR-review.md`, deviation 4). *A premise not measured by the judge.* Caught by the repair itself; landed gated.
-  - 124. Its commit lacked the `historical:` line, and the record's row list lacked row 518. *Other.* Second review; recorded.
+  - 123. It found that the judge's premise for `XXXInferLoneBoundUnion` held only in part and opened R-518 with its test (`REPAIR-review.md`, deviation 4). *A premise not measured by the judge.* Caught by the repair itself; landed gated.
+  - 124. Its commit lacked the `historical:` line, and the record's row list lacked R-518. *Other.* Second review; recorded.
 - **The batch record:**
   - 125. It worded T's rule and I's device as "the narrowest of its arguments' types and its bound" (`CLIMB-BATCH-N.md:245`, `:113`), the shadow's device, which decision 1's words do not give (`JUDGE-review.md` section 1.2). *A decision's words, planner-side.* The judge.
   - 126. It asked rung K for a count stage its edit cannot move (`CLIMB-BATCH-N.md:210`). *Other: a re-measure asked.* Not caught; ran.
@@ -267,7 +267,7 @@ Kind, who caught it, whether it was in the briefing, and whether it landed.
   - Sibling sites: 1 (117). The ledger not read: 1 (105). A decision inside a rung not reported: 1 (107).
 - **In the agent's own briefing: 7 of 22** (96, 97, 98, 102, 105, 110, 114), against 3 of 14 in 6.5 and 3 of 7 in 7C. Four more were in the prefix every agent reads (100, 103, 106, 121).
 - **Who caught them.** The first skeptics 15, the second skeptics 2, the gather's check 1, the first review and its judge 3, the second review 1. The skeptics caught every rung-level miss but two: 116, which needed the merged tree, and 103, which every check before the second review passed.
-- **The owed-test argument, a fifth batch running** (6b, 7R, 7C, 6.5, N). The rule sentence has been in the prefix since `f5d7b8feb`. Here it recurred in the rung (100, 106), the first skeptic and judge of I (103) and the gather (121). The misses that lasted longest were programs that compile cleanly and then fail at load or run (rows 447, 505 and row 325's `MAX` face), where the agents read the specification as silent. The judge's own sentence settles that class (measure 6 below).
+- **The owed-test argument, a fifth batch running** (6b, 7R, 7C, 6.5, N). The rule sentence has been in the prefix since `f5d7b8feb`. Here it recurred in the rung (100, 106), the first skeptic and judge of I (103) and the gather (121). The misses that lasted longest were programs that compile cleanly and then fail at load or run (R-447, R-505 and R-325's `MAX` face), where the agents read the specification as silent. The judge's own sentence settles that class (measure 6 below).
 - **Landed: 5** (102 and 117 by design and listed; 103 routed; 116 and 120, the text standing and both paths gated). The rest were corrected before the push.
 - **Escaped every check in the batch: 7** (127 to 133), all between batches, in routing or in the rules, as in the earlier notes.
 - **Severity.** Nothing touches a line of the model or blocks the switch-over. The worst are 127, a specification that claims an agreement four gated rows deny, and 103, two JVM crashes without tests until 6.5b.
@@ -295,19 +295,19 @@ Each item with its home on `main` at `6a196e355`, the coordinator's routing comm
 
 **Rows the batch opened, 504 to 518** (ledger `:515-529`).
 - 504, the union instance where the promotion names a type: fixed by rung I (`8dc1a74d9`), named in `PLAN.md:266`. Closed.
-- 505, the solver's two behaviours: batch 6.5b's rung E, with row 447 (`PLAN.md:57`; `CLIMB-BATCH-6.5.md:26`). Has a home.
+- 505, the solver's two behaviours: batch 6.5b's rung E, with R-447 (`PLAN.md:57`; `CLIMB-BATCH-6.5.md:26`). Has a home.
 - 506, the 64-combination cap, and 507, the untyped lambda argument: gated, **no line**.
 - 508: item 34 (`PLAN.md:180`). Has a home; its default is finding 2.
 - 509, the instance split: `PLAN.md:245`, `:271`. 510, walk's expected type: `:269`. 512, the compiled union of three types: `:268`. 514, the strided range: `:276`. 516: `:273`. 517: item 33 (`:138`). Have homes.
 - 511, walk's varargs and tuple positions: gated, **no line**.
 - 513, a coercion with its own static parameter under walk: gated, **no line**.
-- 515, a lone parameter beside a coerced argument refused: gated, **no line**. The judge's paired edit for row 516 closes it (`JUDGE-review.md` section 1.4).
+- 515, a lone parameter beside a coerced argument refused: gated, **no line**. The judge's paired edit for R-516 closes it (`JUDGE-review.md` section 1.4).
 - 518, an instance at a union refused as an argument: gated, **no line**.
-- Home for the six: one parked line, "Climb batch N's gated inference gaps", naming each row with its test and the file its repair edits (`Functionals.scala` for 506, 507, 515 and 518, beside row 516's; `EvaluatorBase.java` for 511; `Coercions.java` for 513), off the path until the distance stage or microGPT meets one, the default being as landed. Row 507 is row 401's shape with a lambda, the one to measure first in phase 5.
+- Home for the six: one parked line, "Climb batch N's gated inference gaps", naming each row with its test and the file its repair edits (`Functionals.scala` for 506, 507, 515 and 518, beside R-516's; `EvaluatorBase.java` for 511; `Coercions.java` for 513), off the path until the distance stage or microGPT meets one, the default being as landed. R-507 is R-401's shape with a lambda, the one to measure first in phase 5.
 
 **Defaults of the record's section 1** (`CLIMB-BATCH-N.md:20-48`, "What you decided on 2026-09-28" and "Read from the record, not asked"; "What the batch leaves out", `:58`).
 - The judgement's defaults: `PLAN.md:245`. Q1's default as built: `:261`. The implicit bound: batch 7b's rung S (`:73`). Filed.
-- The rest has **no line**: `ZZ32` with `NN32` giving `ZZ64` (built by I and K), rows 425 and 447 left open, I's ambiguity check keeping today's typing for an unconverted tie, the two runs, rows 437, 432 and 387 for run 2, `FloatLiteral` unchanged, batch 6.5's question 1 retired by run 2. Batches 7R, 7C and 6.5 each have one parked line for these (`PLAN.md:243`, `:246`, `:260`).
+- The rest has **no line**: `ZZ32` with `NN32` giving `ZZ64` (built by I and K), R-425 and R-447 left open, I's ambiguity check keeping today's typing for an unconverted tie, the two runs, R-437, R-432 and R-387 for run 2, `FloatLiteral` unchanged, batch 6.5's question 1 retired by run 2. Batches 7R, 7C and 6.5 each have one parked line for these (`PLAN.md:243`, `:246`, `:260`).
 - Home: one parked line, "Climb batch N's first run's section-1 defaults", saying which were taken in run 1 and which wait for run 2, all as landed.
 
 **Items for you.** 54 in the run (`n-run1-forpavol.json`, the coordinator's scratch). The 53 the agents routed are each in the PLAN.md entry they named (`batch-N-review/routing-items.txt`). The 54th, the second review's block, is in batch 6.5b's line (`PLAN.md:57`), by `6a196e355`. Filed. Findings 2 and 3 concern two of their defaults.
@@ -326,7 +326,7 @@ Each item with its home on `main` at `6a196e355`, the coordinator's routing comm
 ## What I did not do
 
 - I built nothing, ran no Fortress program and no gate stage, and edited no source, test, ledger, plan or record file.
-- I did not measure whether a microGPT call meets row 507, or whether the six unlined rows reach the library; each is by reading.
+- I did not measure whether a microGPT call meets R-507, or whether the six unlined rows reach the library; each is by reading.
 - I did not hand-label the agents' searching. The overlap figure is a proxy by file name.
 - The split of the gather's context by kind rests on the harness's per-call context counts; each step's growth is divided between its tool results and its own output at 0.40 tokens a character, the rate the large steps show, and the rest is its reasoning and per-call overhead (`classify_gather.py`).
 - The prices of the three options in question 3 are arithmetic from this run's measured per-rung growth, not measured runs.

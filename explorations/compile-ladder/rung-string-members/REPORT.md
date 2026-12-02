@@ -38,7 +38,7 @@ The running library has four objects that extend `String`: FlatString, CatString
 - FlatString's `isBalanced` and `balanced()`;
 - `isBalanced` and `balanced()` of the EmptyString got from a CatString's `uncheckedSubstring(3#0)`.
 
-Every leaf's characters are distinct, so no assertion rests on row 607's later occurrences.
+Every leaf's characters are distinct, so no assertion rests on R-607's later occurrences.
 
 The failing run, through the harness on the base's code. It ran before any library edit: the tree's library files were the base's, and the edit came at 02:07.
 
@@ -87,7 +87,7 @@ The ways the language and the library offer for the five members the component's
 
 For CatString's `rangeContains`:
 - (a) Ask the halves, splitting the range as `uncheckedSubstring` does. Taken.
-- (b) `BIG ∨ [i ← r] (self.get(i) = c)`. This is row 607's stated repair for FlatString and the curator's call; here it would walk every index through `get`'s descent of the tree.
+- (b) `BIG ∨ [i ← r] (self.get(i) = c)`. This is R-607's stated repair for FlatString and the curator's call; here it would walk every index through `get`'s descent of the tree.
 - (c) `c IN self.uncheckedSubstring(r)`, which builds a SubString whose `∈` asks the halves again.
 
 ## 4. What the specification settles
@@ -123,7 +123,7 @@ Its three errors are rung R's and item 46's, unmoved:
       entry GONE   (TraitDecl String at FortressLibrary.fsi:L, due to different method size @ FortressLibrary.fsi:L, ...
 
 - Every `#kind` row is the landed one ('typecheck 4', 'export 1', 'abstract-method 0'), and '#crash none'.
-- Read by row against the per-site list (row 577), the five sites are the landed five at the same locations: `FortressLibrary.fss:12` (export), `:4395`, `:4401`, `:1466` and `List.fss:146`. `diff` of the kind, unit, stage and location columns printed nothing.
+- Read by row against the per-site list (R-577), the five sites are the landed five at the same locations: `FortressLibrary.fss:12` (export), `:4395`, `:4401`, `:1466` and `List.fss:146`. `diff` of the kind, unit, stage and location columns printed nothing.
 - The messages differ in one place only: the export message's `String` entry is gone, and the other 14 entries are word for word the same.
 - No site came. In particular, none of the four abstract-method errors that the api lines bring without the bodies came (`FlatString.fss:34`, `String.fss:275` twice, `String.fss:75`; `explorations/coordinator/CLIMB-BATCH-22.md:288`).
 
@@ -155,14 +155,14 @@ The 52 team demos are not run here: the brief gives them to the gather, on the m
 
 - `StringMembersPromisedWalk`: old, the failure above; new, green.
 - The four scratch programs: old, the four failures above. Their lines are the test's, which passes on the new code.
-- A probe of row 607's reach, on the new code only (`bin/fortress CatRangeFirstOccurrence.fss`, a scratch program; on the old code the call stops, as above). For `cat = "abcdefghijklmnopqrsa" || "ABCDEFGHIJKLMNOPQRST"`:
+- A probe of R-607's reach, on the new code only (`bin/fortress CatRangeFirstOccurrence.fss`, a scratch program; on the old code the call stops, as above). For `cat = "abcdefghijklmnopqrsa" || "ABCDEFGHIJKLMNOPQRST"`:
 
       cat.rangeContains(10#10, 'a') = false
       cat.rangeContains(15#10, 'a') = false
       cat.asFlatString.rangeContains(10#10, 'a') = false
       'a' IN cat[10#20] = false
 
-  The `a` at 19 lies in each range. So CatString's new `rangeContains` answers what its FlatString leaf answers, which is row 607's first-occurrence miss (section 10, and `record.md`'s rewrite of row 607).
+  The `a` at 19 lies in each range. So CatString's new `rangeContains` answers what its FlatString leaf answers, which is R-607's first-occurrence miss (section 10, and `record.md`'s rewrite of R-607).
 
 ## 8. Sentences made false
 
@@ -186,31 +186,31 @@ The 52 team demos are not run here: the brief gives them to the gather, on the m
 3. **The `excludes` clause as the component's less `AnyList`** (fork 14).
    - Not taken: keeping `AnyList` in the component, which leaves the entry 'different excludes clauses for traits'. Having the api import `List.{AnyList}`, as it imports `String.{StringStats}` (`Library/FortressLibrary.fsi:16`): that puts `List`'s api under the prelude's for one name whose exclusion `AnyList` already states. Writing the api's old text `{ AnyMultiplicativeRing }` into the component, which would drop `Char`; only `String`'s clause excludes `Char`.
    - Evidence: `Library/List.fsi:55`, `Library/List.fss:86`; `Specification/basic/traits.tex:234-244`.
-4. **One test file for the four defects**, named by its topic, `StringMembersPromisedWalk`, with each leaf's characters distinct so that row 607 cannot decide an assertion.
+4. **One test file for the four defects**, named by its topic, `StringMembersPromisedWalk`, with each leaf's characters distinct so that R-607 cannot decide an assertion.
    - Not taken: four test files (the brief asks for one test); an `XXX` test (no defect is deferred).
    - The other three defects' failures on the base were shown through the harness by scratch programs of the test's lines (section 2).
 5. **No demo run here**, against `tests-running.md`, "Outside the gate", which asks it of an edit of the interpreter's library. The brief gives the 52 demos to the gather on the merged tree (fork 20).
-6. **Row 607 rewritten, not noted.**
+6. **R-607 rewritten, not noted.**
    - Why: a note of its new reach would take the row past 1,200 characters (it is at 1,167). The edit also moves both of its line citations: `Library/FlatString.fss:115` to `:117`, and SubString's `∈` to `Library/String.fss:426-436`. The rewrite states the gap as it stands.
    - Not taken: a note (refused by the template); no change (the row's lines would be wrong).
 7. **The long runs under `nice -n 19`, one at a time**, as `session.md` asks beside a batch. Otherwise the brief's command lines were used as given.
 
-No decision of the curator is crossed. Question 1 and row 607's repair stay the curator's.
+No decision of the curator is crossed. Question 1 and R-607's repair stay the curator's.
 
 ## 10. Defects, each with its home
 
 | Defect | Home | Where |
 |---|---|---|
-| CatString has no `rangeContains` under walk | 1 | `StringMembersPromisedWalk`; row 826, opened and closed (fork 16) |
+| CatString has no `rangeContains` under walk | 1 | `StringMembersPromisedWalk`; R-826, opened and closed (fork 16) |
 | FlatString has no `balanced` | 1 | the same |
 | EmptyString has no `balanced` | 1 | the same |
 | EmptyString has no `isBalanced` | 1 | the same |
 | `c IN s` stops in the library for a substring of a concatenation of concatenations (`Library/String.fss:422` at the base), by the first defect | 1 | the same |
 | String's export entry: the api's bodyless members without `abstract`, five not in the component, the `excludes` clauses differing | 1 | the distance stage's per-site list, the entry gone (section 5) |
 | `s.rangeContains(r, c)` stops in the library for a substring of any concatenation (`Library/String.fss:430` at the base, SubString's `rangeContains`), by the first defect; measured and asserted by the skeptic (`SKEPTIC.md`) | 1 | the same |
-| Row 607's first-occurrence miss, now reached through CatString's `rangeContains` too | 3, its row | row 607, rewritten (`record.md`); the new route is not asserted, since row 607's repair is meant to change it |
+| R-607's first-occurrence miss, now reached through CatString's `rangeContains` too | 3, its row | R-607, rewritten (`record.md`); the new route is not asserted, since R-607's repair is meant to change it |
 
-The four take home 1 because the specification settles that a component defines every non-abstract api member (`apis.tex:252-256`), and this change repairs them. They are one row, row 826, because one cause makes all four: the api declares members that the objects lack.
+The four take home 1 because the specification settles that a component defines every non-abstract api member (`apis.tex:252-256`), and this change repairs them. They are one row, R-826, because one cause makes all four: the api declares members that the objects lack.
 
 ## 11. Points to report
 
@@ -223,7 +223,7 @@ The four take home 1 because the specification settles that a component defines 
   - By reading, each new body is reached only by a call that stopped before. `SubString`'s `balanced` reaches its base's only when the base is unbalanced (`Library/String.fss:373-376`), which a flat or empty base never is. `SubString`'s `∈` and `rangeContains` reach CatString's only through a CatString piece or base.
   - The excludes change leaves `String` and `AnyList` exclusive.
   - No test's verdict changes: 679 interpreter tests and 130 examples, no failure (section 6).
-- **The new row:** row 826, its test `ProjectFortress/tests/StringMembersPromisedWalk.fss`.
+- **The new row:** R-826, its test `ProjectFortress/tests/StringMembersPromisedWalk.fss`.
 - **Sentences made false:** none in the specification; F-83's and F-282's String sentences; the skill's example span (section 8).
 - **Files edited beyond those named:** none. The edited files are `Library/FortressLibrary.fsi` (String's ten lines), `Library/FortressLibrary.fss` (one line), `Library/String.fss`, `Library/FlatString.fss`, `ProjectFortress/tests/StringMembersPromisedWalk.fss`, and this folder.
 

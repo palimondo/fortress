@@ -26,13 +26,13 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and these re
 
 ## F-229, "`array1` and `array2` give a vector and a matrix only at the eight number types ..."
 
-**Established:** The library's `array1` returns a `Vector`, and `array2` returns a `Matrix`, only when the element type is exactly one of `ZZ32`, `ZZ64`, `NN32`, `NN64`, `ZZ`, `QQ`, `RR32` or `RR64`. At any other element type they return a plain `Array1` or `Array2`. They choose with a `typecase` on a witness of the result type (an array type), not of the element type. Each branch builds the array at its own number type and returns it through `cast`. Because `Array1` and `Array2` are invariant, a branch matches only its own type. `Number` and `AnyIntegral` get plain arrays, because `Vector[\Number,n\]` breaks `Vector`'s element bound (F-151). The specification says an array of `Number` is a vector (row 729, contested). Under walk, a type parameter inferred from a value is not the number type itself: from a `ZZ32` value it is `Int`, and from a `ZZ64` or `RR64` value it is the value's run-time class. So generic code under walk gets a plain array where the specification gives a vector (row 721). The witness has to be of the result type: an element-type witness at `T = Int` would match the `ZZ32` branch, and the `cast` would then throw `CastError` (row 722, like `openRange`).
+**Established:** The library's `array1` returns a `Vector`, and `array2` returns a `Matrix`, only when the element type is exactly one of `ZZ32`, `ZZ64`, `NN32`, `NN64`, `ZZ`, `QQ`, `RR32` or `RR64`. At any other element type they return a plain `Array1` or `Array2`. They choose with a `typecase` on a witness of the result type (an array type), not of the element type. Each branch builds the array at its own number type and returns it through `cast`. Because `Array1` and `Array2` are invariant, a branch matches only its own type. `Number` and `AnyIntegral` get plain arrays, because `Vector[\Number,n\]` breaks `Vector`'s element bound (F-151). The specification says an array of `Number` is a vector (R-729, contested). Under walk, a type parameter inferred from a value is not the number type itself: from a `ZZ32` value it is `Int`, and from a `ZZ64` or `RR64` value it is the value's run-time class. So generic code under walk gets a plain array where the specification gives a vector (R-721). The witness has to be of the result type: an element-type witness at `T = Int` would match the `ZZ32` branch, and the `cast` would then throw `CastError` (R-722, like `openRange`).
 
 **Conditions:** This is the library's behaviour under walk, which the two tests gate. The compiled checker's acceptance of these factories is only counted by the distance stage. It does not fail the gate.
 
-**Consequence:** To get a vector or a matrix, a worker must write one of the eight exact number types as the element type. Generic code whose type parameter walk infers from a value gets a plain array. Code that needs vector operations there must expect this, or write the type out. The witness must not be changed to an element-type witness. The difference from the specification at `Number` (row 729) and at inferred parameters (row 721) is recorded, not repaired.
+**Consequence:** To get a vector or a matrix, a worker must write one of the eight exact number types as the element type. Generic code whose type parameter walk infers from a value gets a plain array. Code that needs vector operations there must expect this, or write the type out. The witness must not be changed to an element-type witness. The difference from the specification at `Number` (R-729) and at inferred parameters (R-721) is recorded, not repaired.
 
-**Evidence:** `tests/ArrayFactoryNumberTypes` and `tests/ArrayFactoryAbstractNumber` (under walk), rows 364, 721, 722 and 729, and `compile-ladder/rung-library-factories/REPORT.md` sections 1, 3 and 4.
+**Evidence:** `tests/ArrayFactoryNumberTypes` and `tests/ArrayFactoryAbstractNumber` (under walk), R-364, R-721, R-722 and R-729, and `compile-ladder/rung-library-factories/REPORT.md` sections 1, 3 and 4.
 
 **Could not resolve:**
 - "that value's run-time class": I cannot tell whether this is a Java class (such as `FRR64`) or a Fortress type, or what it is called. I can only infer that it is not `ZZ64` or `RR64`, since it gets a plain array. (Unclear wording. It may also be a walk concept I lack.)
@@ -111,13 +111,13 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and these re
 
 ## F-167, "The specification states instantiation exclusion and keeps each example that the rule refuses, marked 'Not allowed' ..."
 
-**Established:** The revised specification states the rule of instantiation exclusion: no type extends two instantiations of one generic trait. This is the landed form of P-97. The specification also forbids a `where`-clause variable among the static arguments of an `extends` clause. The examples that the rule refuses are kept, marked "Not allowed": the covariance example, the empty list, the empty optional value, and `Object` with algebraic supertraits. Each one stands next to the library's way of writing the same thing. Those library shapes run on both paths, except `Nothing[\String\]` on the compiled prelude (row 331). The example of a subtrait of every instantiation stays as the counterexample that introduces the rule. Appendix A's calculi carry a callout saying that they predate the rule. The refused examples of "the internal appendix" each get a callout. The checker does not yet refuse two cases: an object extending two instantiations that differ only in a `bool` argument (row 406), and an object extending, for example, `Vec[\n\]` and `Vec[\3\]`, where `n` is its own static parameter (row 414).
+**Established:** The revised specification states the rule of instantiation exclusion: no type extends two instantiations of one generic trait. This is the landed form of P-97. The specification also forbids a `where`-clause variable among the static arguments of an `extends` clause. The examples that the rule refuses are kept, marked "Not allowed": the covariance example, the empty list, the empty optional value, and `Object` with algebraic supertraits. Each one stands next to the library's way of writing the same thing. Those library shapes run on both paths, except `Nothing[\String\]` on the compiled prelude (R-331). The example of a subtrait of every instantiation stays as the counterexample that introduces the rule. Appendix A's calculi carry a callout saying that they predate the rule. The refused examples of "the internal appendix" each get a callout. The checker does not yet refuse two cases: an object extending two instantiations that differ only in a `bool` argument (R-406), and an object extending, for example, `Vec[\n\]` and `Vec[\3\]`, where `n` is its own static parameter (R-414).
 
 **Conditions:** Only these two cases are not yet refused. The compiled prelude does not run the `Nothing[\String\]` shape.
 
-**Consequence:** A worker must write no type that extends two instantiations of one trait, and must write the library's shape instead. A worker must not rely on the checker to catch the two cases of rows 406 and 414. A worker who changes the specification must keep refused examples, marked, rather than delete them.
+**Consequence:** A worker must write no type that extends two instantiations of one trait, and must write the library's shape instead. A worker must not rely on the checker to catch the two cases of R-406 and R-414. A worker who changes the specification must keep refused examples, marked, rather than delete them.
 
-**Evidence:** `compile-ladder/rung-spec-route-a/decision-record.md` sections 2, 3 and 4.2, and rows 331, 406 and 414. No test is named for the rule itself.
+**Evidence:** `compile-ladder/rung-spec-route-a/decision-record.md` sections 2, 3 and 4.2, and R-331, R-406 and R-414. No test is named for the rule itself.
 
 **Could not resolve:**
 - "It builds P-97": an unusual verb. I read it as "is the built form of P-97", by analogy with the state word "Built.". (Unclear wording.)
@@ -152,28 +152,28 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and these re
 
 ## F-170, "The specification's ranges are over ℤ32, and its own ranges over wider integer types are respelled."
 
-**Established:** In the specification, explicit ranges are over ℤ32. An integer numeral, or a `nat` or `int` static parameter, used as a range operand (such as `a` or `n` in `a#n`), converts to ℤ32 (row 485, fixed). An operand of any other integer type is a static error. A loop that needs a wider counter runs over ℤ32 and widens each element. The specification's two examples that built `ZZ64` ranges were rewritten to run over ℤ32. `ant testSpecData`, a step of the gate, runs both.
+**Established:** In the specification, explicit ranges are over ℤ32. An integer numeral, or a `nat` or `int` static parameter, used as a range operand (such as `a` or `n` in `a#n`), converts to ℤ32 (R-485, fixed). An operand of any other integer type is a static error. A loop that needs a wider counter runs over ℤ32 and widens each element. The specification's two examples that built `ZZ64` ranges were rewritten to run over ℤ32. `ant testSpecData`, a step of the gate, runs both.
 
 **Conditions:** Explicit ranges only.
 
 **Consequence:** A worker writes ranges over `ZZ32` and widens inside the loop. The two rewritten examples are gated, through F-114.
 
-**Evidence:** `ant testSpecData` (F-114), row 485, `compile-ladder/rung-spec-ranges/decision-record.md` sections 2 and 3, and `Specification/basic/expressions/ranges.tex:42-58` and `:88-109`.
+**Evidence:** `ant testSpecData` (F-114), R-485, `compile-ladder/rung-spec-ranges/decision-record.md` sections 2 and 3, and `Specification/basic/expressions/ranges.tex:42-58` and `:88-109`.
 
 **Could not resolve:**
 - "respelled": I read it as "rewritten". (Unclear wording, minor.)
-- I cannot tell whether "converts to ℤ32 (row 485, fixed)" and "is a static error" describe only the specification's rule, or also walk or the compiled checker, and on which path row 485 was fixed. (Unclear wording.)
+- I cannot tell whether "converts to ℤ32 (R-485, fixed)" and "is a static error" describe only the specification's rule, or also walk or the compiled checker, and on which path R-485 was fixed. (Unclear wording.)
 - `a#n`: the form `#` is not defined here. I read it as a range of `n` elements that starts at `a`. (A language concept, minor.)
 
 ## F-171, "The specification reads a `comprises` clause as the restart's Types chapter does ..."
 
-**Established:** In the specification, `comprises` means that every value of the trait is a value of one of the listed types. So anything that extends the closed trait must be a subtype of a listed type, with two exceptions. First, a trait with its own `comprises` clause may stay unlisted if all its listed types are below listed types of the closed trait. Second, a generic trait may stay unlisted if at least one type extends it and all its extenders are below listed types. A listed type may be an instantiation at the trait's static parameters or at `where`-clause variables. The text is silent on a bare type variable as a listed type. Walk overflows its stack on one (row 407). The compiled checker departs from the text in three ways. It checks only immediate subtypes (row 487). It reads the clause in the subtrait's type-variable names (row 489). It matches extenders by the simple text of their names (row 490). Whether the team's commented-out `comprises Integral[\I\] where [\I\]` is valid is open (F-121).
+**Established:** In the specification, `comprises` means that every value of the trait is a value of one of the listed types. So anything that extends the closed trait must be a subtype of a listed type, with two exceptions. First, a trait with its own `comprises` clause may stay unlisted if all its listed types are below listed types of the closed trait. Second, a generic trait may stay unlisted if at least one type extends it and all its extenders are below listed types. A listed type may be an instantiation at the trait's static parameters or at `where`-clause variables. The text is silent on a bare type variable as a listed type. Walk overflows its stack on one (R-407). The compiled checker departs from the text in three ways. It checks only immediate subtypes (R-487). It reads the clause in the subtrait's type-variable names (R-489). It matches extenders by the simple text of their names (R-490). Whether the team's commented-out `comprises Integral[\I\] where [\I\]` is valid is open (F-121).
 
 **Conditions:** The departures are known defects of the compiled checker. Bare type variables are unsettled.
 
 **Consequence:** A worker must design closed hierarchies by this reading, and must not list a bare type variable. A worker must not trust the compiled checker's `comprises` verdicts in the three ways listed.
 
-**Evidence:** `compile-ladder/rung-spec-comprises/decision-record.md` section 2, `Specification/basic/traits.tex:235-258`, and rows 407, 487, 489 and 490.
+**Evidence:** `compile-ladder/rung-spec-comprises/decision-record.md` section 2, `Specification/basic/traits.tex:235-258`, and R-407, R-487, R-489 and R-490.
 
 **Could not resolve:**
 - "reads the clause in the subtrait's own type-variable names": I cannot tell exactly what goes wrong. I read it as the checker failing to substitute the subtrait's arguments for the closed trait's parameters. (Unclear wording.)
@@ -203,14 +203,14 @@ The library follows the power rule under walk. The compiled path's library does 
 
 **Established:** The example in "Coercion Resolution" uses its own traits `ZZ32`, `ZZ64` and `ZZ128`. It now declares `ZZ32 excludes { ZZ64, ZZ128 }` and `ZZ64 excludes { ZZ128 }`, which the chapter's definitions need. `T` rejects `U` when every type that coerces to `T` excludes `U`. `T` is no less specific than `U` when `T` is a subtype of `U`, or when `T` excludes `U`, coerces to `U` and rejects `U`. So the choice of the more specific declaration depends on the exclusions. In a probe, the revised example ran on both paths with the traits renamed `S32`, `S64` and `S128`. `f(S32Of)` chose the `S64` declaration and returned 1.
 
-**Conditions:** No gated test runs the printed example. The gated test of row 394 (fixed), `tests/CoercionMostSpecificRungC.fss`, is a walk-only test of a similar three-trait shape in which each trait excludes both others.
+**Conditions:** No gated test runs the printed example. The gated test of R-394 (fixed), `tests/CoercionMostSpecificRungC.fss`, is a walk-only test of a similar three-trait shape in which each trait excludes both others.
 
 **Consequence:** A worker who writes or edits coercion examples or declarations must declare the exclusions, or the choice of the more specific declaration fails. The printed example's behaviour is held only by a probe. The related gated test covers walk only.
 
-**Evidence:** The rung's probe, row 394 with its test, `compile-ladder/rung-spec-integer-rules/decision-record.md` section 4, decision 6, and `Specification/basic/conversions-coercions.tex:500-516` and `:580` onward.
+**Evidence:** The rung's probe, R-394 with its test, `compile-ladder/rung-spec-integer-rules/decision-record.md` section 4, decision 6, and `Specification/basic/conversions-coercions.tex:500-516` and `:580` onward.
 
 **Could not resolve:**
 - The title says the example "declares" the exclusions, and the body says "the revised example". I infer that the revival added the exclusions, but the entry does not say so. (Unclear wording, minor.)
 - "the rung's probe": no rung is named in the entry. I took it from the Detail path (`rung-spec-integer-rules`). (Unclear wording, minor.)
 - `f(S32Of)` "chose `f` on `S64`": the probe's other overloads of `f` are not listed. I assume one on `S128`. I read `S32Of` as an object of type `S32`. (Unclear wording, minor.)
-- The difference between row 394's test ("each of which excludes both others") and the printed example is unclear, since exclusion is symmetric and the example's declarations already make each trait exclude the other two. (Unclear wording.)
+- The difference between R-394's test ("each of which excludes both others") and the printed example is unclear, since exclusion is symmetric and the example's declarations already make each trait exclude the other two. (Unclear wording.)

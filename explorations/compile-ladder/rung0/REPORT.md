@@ -8,9 +8,9 @@ Not verified.
 
 Two files, both inside the rung's boundary, 17 changed lines together.
 
-`ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java:248` (ledger row 302) built the debug message for `inATransaction()` on every call and then threw it away, because `debug(String)` reads the flag only after the argument has been evaluated. The call now reads the flag first. The line number did not move, so the second candidate at line 234 (`getCurrentTransaction`) stays out of scope; it is the same defect and is hit far less often on this path.
+`ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java:248` (ledger R-302) built the debug message for `inATransaction()` on every call and then threw it away, because `debug(String)` reads the flag only after the argument has been evaluated. The call now reads the flag first. The line number did not move, so the second candidate at line 234 (`getCurrentTransaction`) stays out of scope; it is the same defect and is hit far less often on this path.
 
-`ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FFloatLiteral.java` (ledger row 303) kept the literal as a `String` and parsed it back in `asRR64()`, and its `double` constructor built that string with `new Double(val).toString()`. The class now carries the `double` as well: the string constructor parses once, the double constructor keeps the number and leaves the string null, `asRR64()` returns `FRR64.make(dval)`, and `toString()` falls back to `Double.toString(dval)`. Code generation emits `FFloatLiteral.make(D)`, so the hot path is the double constructor, which no longer touches a string at all.
+`ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FFloatLiteral.java` (ledger R-303) kept the literal as a `String` and parsed it back in `asRR64()`, and its `double` constructor built that string with `new Double(val).toString()`. The class now carries the `double` as well: the string constructor parses once, the double constructor keeps the number and leaves the string null, `asRR64()` returns `FRR64.make(dval)`, and `toString()` falls back to `Double.toString(dval)`. Code generation emits `FFloatLiteral.make(D)`, so the hot path is the double constructor, which no longer touches a string at all.
 
 ```diff
 --- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java
@@ -92,4 +92,4 @@ Two cautions on the numbers. First, this host is slower today than the one that 
 
 ## Boundary
 
-Files changed by this rung: the two runtime sources above, `explorations/fortress-gap-ledger.md` (rows 302 and 303 marked fixed, nothing else), `explorations/coordinator/FACTS.md` (four lines under the execution-model section), `explorations/microgpt-run-c-handover.md` (one sentence), and this directory. Nothing was committed or pushed.
+Files changed by this rung: the two runtime sources above, `explorations/fortress-gap-ledger.md` (R-302 and R-303 marked fixed, nothing else), `explorations/coordinator/FACTS.md` (four lines under the execution-model section), `explorations/microgpt-run-c-handover.md` (one sentence), and this directory. Nothing was committed or pushed.

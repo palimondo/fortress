@@ -177,7 +177,7 @@ Six implementers (C split by file), group runs merged and launched by Sonnet bes
 | Role | Agents | Tier | Per agent | Total | Rests on | Scaled |
 |---|---|---|---|---|---|---|
 | Implementers W, G, N | 3 | Opus | 409K to 467K | 1.30M | worker W, G, N | whole pieces; G and N × 0.97 (the distance moved to the group run) |
-| C-infer | 1 | Fable | 353K | 0.35M | worker C | 0.4 of C (rows 593 and 604), no `testFast` |
+| C-infer | 1 | Fable | 353K | 0.35M | worker C | 0.4 of C (R-593 and R-604), no `testFast` |
 | C-decl, C-crash | 2 | Opus | 319K | 0.64M | worker C | 0.3 of C each |
 | Launchers, collectors | 4 | Sonnet | 49K to 140K | 0.31M | gate; first skeptic for L-collect | L-collect writes the line mapper: skeptic task × 0.5 |
 | Reviewers W, C, library | 3 | Opus | 286K to 351K | 0.94M | first skeptic W, C, G with N | the library reviewer: G's and N's tasks × 0.85 |

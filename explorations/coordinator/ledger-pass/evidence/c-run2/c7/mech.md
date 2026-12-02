@@ -1,6 +1,6 @@
 # Mechanical check of c7, the writer's files, base c124c6b65
 
-## Row 328, rewritten (1033 characters)
+## R-328, rewritten (1033 characters)
 - lengths: row 1033 of 1,200, claim 231 of 300, notes 642 of 700
 - reproducer `none`: exists
 - citations:
@@ -11,7 +11,7 @@
 - in the old line, not in the new: `row 317`, `true`
 - every check passes
 
-## Row 440, rewritten (1145 characters)
+## R-440, rewritten (1145 characters)
 - lengths: row 1145 of 1,200, claim 243 of 300, notes 621 of 700
 - reproducer `ProjectFortress/tests/XXXRationalUnorderedRungP.fss`: exists
 - citations:
@@ -25,22 +25,22 @@
 - in the old line, not in the new: `NanQQ.fss`
 - every check passes
 
-## Row 456, rewritten (972 characters)
+## R-456, rewritten (972 characters)
 - lengths: row 972 of 1,200, claim 198 of 300, notes 625 of 700
 - reproducer `ProjectFortress/tests/ExclusionRemainderRungH.fss:24-30`: exists
 - citations:
-  - `ProjectFortress/tests/ExclusionRemainderRungH.fss:24-30` (ProjectFortress/tests/ExclusionRemainderRungH.fss): holds LessThan < EqualTo, LessThan CMP EqualTo; reads: assert(LessThan CMP EqualTo, GreaterThan, "today's value, the converse of LessThan < EqualTo: row 456")
+  - `ProjectFortress/tests/ExclusionRemainderRungH.fss:24-30` (ProjectFortress/tests/ExclusionRemainderRungH.fss): holds LessThan < EqualTo, LessThan CMP EqualTo; reads: assert(LessThan CMP EqualTo, GreaterThan, "today's value, the converse of LessThan < EqualTo: R-456")
   - `Library/FortressLibrary.fss:187` (Library/FortressLibrary.fss): words moved: = LessThan at :190,191,199; reads: opr CMP(self, other:TotalComparison): TotalComparison = GreaterThan
   - `Library/FortressLibrary.fss:199` (Library/FortressLibrary.fss): holds = LessThan; reads: opr CMP(self, other:TotalComparison): TotalComparison = LessThan
   - `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1551` (ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss): holds = LessThan; reads: opr CMP(self, other:TotalComparison): TotalComparison = LessThan
   - `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1571` (ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss): words moved: = LessThan at :1530,1551,1554; reads: opr CMP(self, other:TotalComparison): TotalComparison = GreaterThan
   - `Library/FortressLibrary.fss:159-160` (Library/FortressLibrary.fss): no word to check; reads: trait TotalComparison
-  - `ExclusionRemainderRungH.fss:24-30` (ProjectFortress/tests/ExclusionRemainderRungH.fss): no word to check; reads: assert(LessThan CMP EqualTo, GreaterThan, "today's value, the converse of LessThan < EqualTo: row 456")
-  - `ExclusionRemainderRungH.fss:55` (ProjectFortress/tests/ExclusionRemainderRungH.fss): no word to check; reads: assert(c CMP d, GreaterThan, "today's value, the converse of LessThan < GreaterThan: row 456")
+  - `ExclusionRemainderRungH.fss:24-30` (ProjectFortress/tests/ExclusionRemainderRungH.fss): no word to check; reads: assert(LessThan CMP EqualTo, GreaterThan, "today's value, the converse of LessThan < EqualTo: R-456")
+  - `ExclusionRemainderRungH.fss:55` (ProjectFortress/tests/ExclusionRemainderRungH.fss): no word to check; reads: assert(c CMP d, GreaterThan, "today's value, the converse of LessThan < GreaterThan: R-456")
 - in the old line, not in the new: `:197`, `:24-30`, `Library/FortressLibrary.fss:185`, `StandardTotalOrder`, `explorations/perf-probes/nat/triage.md`, `explorations/perf-probes/nat/triage.md:67`
 - every check passes
 
-## Row 462, rewritten (921 characters)
+## R-462, rewritten (921 characters)
 - lengths: row 921 of 1,200, claim 213 of 300, notes 602 of 700
 - reproducer `none`: exists
 - citations:
@@ -53,7 +53,7 @@
 - in the old line, not in the new: `LEXICO`, `Library/FortressLibrary.fss:166-167`
 - every check passes
 
-## Row 484, rewritten (821 characters)
+## R-484, rewritten (821 characters)
 - lengths: row 821 of 1,200, claim 159 of 300, notes 469 of 700
 - reproducer `ProjectFortress/tests/XXXNumeralWithNN32.fss`: exists
 - citations:
@@ -63,11 +63,11 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 328: row 328: rewritten (1033 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 440: row 440: rewritten (1145 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 456: row 456: rewritten (972 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 462: row 462: rewritten (921 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 484: row 484: rewritten (821 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 328: R-328: rewritten (1033 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 440: R-440: rewritten (1145 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 456: R-456: rewritten (972 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 462: R-462: rewritten (921 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 484: R-484: rewritten (821 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 5 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

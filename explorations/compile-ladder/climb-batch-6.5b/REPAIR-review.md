@@ -26,22 +26,22 @@ The machine: nproc 4, Intel(R) Xeon(R) Processor @ 2.10GHz, 2100.000 MHz, openjd
 | 5a-c | Rung V's `REPORT.md:225`, `:230` and `:231`, as ruled. Each edit stays within its line. | — |
 | 5d | Rung V's `record.md:7`, as ruled. | — |
 | 5e | Rung V's `SKEPTIC.md:149` and `:151`: the bracketed notes appended, the skeptic's words kept. | — |
-| 5f | Ledger row 528, `explorations/fortress-gap-ledger.md`: the sentence appended before the closing ` \|`. | — |
+| 5f | Ledger R-528, `explorations/fortress-gap-ledger.md`: the sentence appended before the closing ` \|`. | — |
 | 5g | `RECORD.md:52`, the sentence appended. | — |
 | 5h | This file. | — |
 | 6 | The tracked-path check (section 5). | — |
 | 7 | One local commit on `main`, not pushed. | — |
 
-`git diff --stat` after step 5 showed six changed lines, one in each of six files, so no cited line moved: `PLAN.md:329` and row 528 still find `REPORT.md:223` and `SKEPTIC.md:148` where they were.
+`git diff --stat` after step 5 showed six changed lines, one in each of six files, so no cited line moved: `PLAN.md:329` and R-528 still find `REPORT.md:223` and `SKEPTIC.md:148` where they were.
 
 ## 3. Deviations from the ruling
 
-1. **A line prepended to the placed capture as well.** `junit.sh` writes "with the next rung applied, not yet committed" into its header whenever `git diff --quiet HEAD -- ProjectFortress Library` fails (`explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh:10`). During the placed run the only such file was this repair's uncommitted key in `ProjectFortress/library_tests/XXXRR32EqualityRungV.test`. The ruling explains that phrase only for the local-fix capture. So `junit-placed.txt` opens with one `# placed:` line saying what the phrase names there, so that a reader of row 528 does not take the placed run for one on the patched prelude. Nothing below that line was changed.
+1. **A line prepended to the placed capture as well.** `junit.sh` writes "with the next rung applied, not yet committed" into its header whenever `git diff --quiet HEAD -- ProjectFortress Library` fails (`explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh:10`). During the placed run the only such file was this repair's uncommitted key in `ProjectFortress/library_tests/XXXRR32EqualityRungV.test`. The ruling explains that phrase only for the local-fix capture. So `junit-placed.txt` opens with one `# placed:` line saying what the phrase names there, so that a reader of R-528 does not take the placed run for one on the patched prelude. Nothing below that line was changed.
 2. **One citation corrected here, not in the ruling's texts.** The run test's "Saw expected failure (…)" is printed at `ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java:591`. The ruling's step 3 and `JUDGE-review.md` section 1 cite `:589`, which is `fail(whoami())` after "Did not see expected failure" at `:588`. The records the ruling dictates cite `:583-590`, which holds the decision: `trueFailure` at `:583-585` before `shouldFail != failed` at `:587-589`. Those were written as ruled. `JUDGE-review.md` is left as the judge wrote it. The ruling's other `FileTests.java` citations were opened and hold: `:524`, `fail_exit` from the exit code; `:534-539`, `trueFailure` from the checks; `:932`, `shouldFail`.
 
 ## 4. The homes of what the repair measured
 
-The repair measured no new defect. The defect it repaired is in a test file: a key that no failing run of the program prints. Its check is the placed run's verdict through the harness, "Saw expected failure", which the gate's `fast-library/LibraryJUTest` line will read. Row 528 keeps its home 2, the link test and the `XXX` run test, now with batch N's form. It was shown red through the harness on the local fix (`junit-localfix.txt`), which is what the rule for a rung's first `XXX` file asks for. Rung V had shown that only on the program's output.
+The repair measured no new defect. The defect it repaired is in a test file: a key that no failing run of the program prints. Its check is the placed run's verdict through the harness, "Saw expected failure", which the gate's `fast-library/LibraryJUTest` line will read. R-528 keeps its home 2, the link test and the `XXX` run test, now with batch N's form. It was shown red through the harness on the local fix (`junit-localfix.txt`), which is what the rule for a rung's first `XXX` file asks for. Rung V had shown that only on the program's output.
 
 ## 5. For the gate, and the checks
 

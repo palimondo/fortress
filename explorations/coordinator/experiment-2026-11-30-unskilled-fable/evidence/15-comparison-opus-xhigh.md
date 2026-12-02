@@ -40,7 +40,7 @@ Token figures below use the ratio of the given measurements, about 4 bytes a tok
 
 ## Notes on the rows
 
-**Rows 2 and 11: the size limits.** Each limit applies to one item, not to a file or the whole.
+**R-2 and R-11: the size limits.** Each limit applies to one item, not to a file or the whole.
 - A FACTS entry should be "near 600 characters", which record.md calls "a check, not a cap". 311 of 348 entries are over it.
 - The orientation's budget is 8K to 12K characters, "a target". revival-changes.md is 34.5 KB, about three times the top of that range.
 - Only the ledger's limits hold. `ledger.py` refuses a row over 1,200 characters, and the longest row is exactly 1,200.
@@ -50,7 +50,7 @@ The regrowth post-mortem (`postmortem-2026-11-24-record-regrowth/REPORT.md`) say
 
 A cap on the whole was refused by choice. On 29 September the curator put fidelity above a token target, and on 24 November he rejected trimming FACTS. On 13 October he also called a smaller record "a goal". So adopting the design's cap is his decision to make.
 
-**Row 3: the map.** Each part of the design's map has a home today, but the homes have different readers:
+**R-3: the map.** Each part of the design's map has a home today, but the homes have different readers:
 - The goal is in CLAUDE.md, the core and P-7, which every agent reads.
 - What microGPT still needs is in PLAN's phases 4 to 6, and PLAN (287 KB) is read only by the coordinator.
 - The state of each area is in PLAN's "Where we stand", read only by the coordinator.
@@ -59,26 +59,26 @@ A cap on the whole was refused by choice. On 29 September the curator put fideli
 
 Each rung does get a "briefing": a list of 15 to 18 record keys to print. 8 of 8 briefed agents read theirs in batch 37. But the planner picks the keys as the rung's slice of the record, not as the whole picture.
 
-**Row 5: decisions.** POSITIONS entries average about 180 words, under the design's 300. No entry says what would reverse it. The only rule on reversal is general: new evidence against a decision sends the worker into exploring (core, "When to explore"). Status shows only in which file holds the decision: in force in POSITIONS, open in the review queue (384 KB), replaced in POSITIONS-history.
+**R-5: decisions.** POSITIONS entries average about 180 words, under the design's 300. No entry says what would reverse it. The only rule on reversal is general: new evidence against a decision sends the worker into exploring (core, "When to explore"). Status shows only in which file holds the decision: in force in POSITIONS, open in the review queue (384 KB), replaced in POSITIONS-history.
 
-**Row 7: starting context.** For a walk fix, the core's own list of needed parts plus CLAUDE.md and the core come to about 155 KB, near 40K tokens. That is before the rung brief and the batch's shared "How it is run" section of 20 KB. The coordinator's light boot is about 330 KB, near 85K tokens. Reading FACTS whole at the first landing adds 110K, at the curator's word of 7 November. At analysis.md's 2.5 to 3 bytes a token, all of these figures rise by a third to a half.
+**R-7: starting context.** For a walk fix, the core's own list of needed parts plus CLAUDE.md and the core come to about 155 KB, near 40K tokens. That is before the rung brief and the batch's shared "How it is run" section of 20 KB. The coordinator's light boot is about 330 KB, near 85K tokens. Reading FACTS whole at the first landing adds 110K, at the curator's word of 7 November. At analysis.md's 2.5 to 3 bytes a token, all of these figures rise by a third to a half.
 
-**Row 8: briefs.** Each rung section in CLIMB-BATCH-37 is 6.0 to 9.4 KB, about 1,000 to 1,500 words, against the design's 500. The labels are fixed: the mission, the decisions it builds, the stages, rows, specification, for the landing, files, reserved points, and overlaps by file. The ledger rows a rung must close stand in for "the test that shows it done". Rung K held seven defects.
+**R-8: briefs.** Each rung section in CLIMB-BATCH-37 is 6.0 to 9.4 KB, about 1,000 to 1,500 words, against the design's 500. The labels are fixed: the mission, the decisions it builds, the stages, rows, specification, for the landing, files, reserved points, and overlaps by file. The ledger rows a rung must close stand in for "the test that shows it done". Rung K held seven defects.
 
-**Rows 10, 13 and 14: what is kept.**
+**R-10, R-13 and R-14: what is kept.**
 - Reports: 330 of 348 FACTS entries cite a report or review section. `compile-ladder/` holds 48 MB and `reviews/` 13 MB.
 - History files: FACTS 2.8 MB, POSITIONS 1.0 MB, PLAN 1.7 MB, ledger 2.7 MB. The coordinator must read an entry's history before making any claim about its reasons.
 - Closed ledger rows: of 1,173 rows, 523 are FIXED, DUPLICATE or RETIRED (45%). RETIRED rows are "kept so that it is not derived again".
 
 The recheck runs only at a landing, on the entries the landing touched. Consolidation runs on demand and has been paused since 29 November. Whether an entry whose subject the work has passed should leave FACTS is still listed as open (HIS-WORDS.md, 1-A).
 
-**Row 6: known failures.** 1,403 files under `ProjectFortress/` carry the `XXX` prefix that marks an expected failure. A ledger row names its `XXX` test, `ledger-find` is the lookup a worker runs before investigating a defect, and `landing-check` fails if an open row's test is deleted. Also, the row template cites "POSITIONS, 'The gap ledger's form'", and POSITIONS no longer has that section.
+**R-6: known failures.** 1,403 files under `ProjectFortress/` carry the `XXX` prefix that marks an expected failure. A ledger row names its `XXX` test, `ledger-find` is the lookup a worker runs before investigating a defect, and `landing-check` fails if an open row's test is deleted. Also, the row template cites "POSITIONS, 'The gap ledger's form'", and POSITIONS no longer has that section.
 
-**Row 19: the reference output.** The core forbids the design's method: "Compare no test's printed output with an earlier run, and add no expected-output files." Walk also runs no type checker, so "type checked and run in the interpreter" can't be one step here.
+**R-19: the reference output.** The core forbids the design's method: "Compare no test's printed output with an earlier run, and add no expected-output files." Walk also runs no type checker, so "type checked and run in the interpreter" can't be one step here.
 
-**Row 21: the curator's reading.** In CLIMB-BATCH-37, the "For the curator" section alone is 20 KB, near 3,000 words. That equals the design's whole daily target. The post-batch review, the review queue and the pages of landed skill changes come on top of it.
+**R-21: the curator's reading.** In CLIMB-BATCH-37, the "For the curator" section alone is 20 KB, near 3,000 words. That equals the design's whole daily target. The post-batch review, the review queue and the pages of landed skill changes come on top of it.
 
-**Row 22: the library decision.** P-37 makes the interpreter's full library the one library, with no reversal test. Its measure, the distance to the switch-over (F-53), was counted at every gate and reached 0 at climb batch 37b. P-33's "microGPT's slice first" is close to the design's subset idea, but as an order of work, not a fallback.
+**R-22: the library decision.** P-37 makes the interpreter's full library the one library, with no reversal test. Its measure, the distance to the switch-over (F-53), was counted at every gate and reached 0 at climb batch 37b. P-33's "microGPT's slice first" is close to the design's subset idea, but as an order of work, not a fallback.
 
 ## What the present has that the design has no place for
 

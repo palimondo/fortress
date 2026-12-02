@@ -23,8 +23,8 @@ One launch of the skeptic worked the rung. The head judged is the worker's `2bf2
 4. **The precedent.** The worker followed walk's folded static constant (`Numerals.java:539`), the checker's `STATIC` numeral (`CoercionOracle.scala:206`) and the owning checker's hook (`STypeChecker.scala:163`), and `KindEnv`'s identity set of exact parameters for its own set of conversions; the library's way is the coercion bodies themselves. I found no device of the library that the rung reinvents.
 5. **The tests.** Each new file holds one comment line, and each citation names `literals.tex`, section "Literals", which says what the message says.
 6. **My programs,** under walk and compiled, on the rung's build and on the old code; output under "Programs" below.
-7. **The homes.** The repair: home 1. Rows 1131 and 1132: home 2 with their rows. Finding 1: home 1, my fix. Finding 2: home 2, with row 1131.
-8. **The ledger.** `ledger.py find --open --all` for "numeral coercion", "four numbers" and "asZZ32" lists rows 387, 391, 513, 575, 962, 977, 694, 579, 957, 1016, 1017, 340, 983, 1043 and 349; none states the four numbers' reading, so none changes. Row 962 is about a size used as a value, not one of the four numbers.
+7. **The homes.** The repair: home 1. R-1131 and R-1132: home 2 with their rows. Finding 1: home 1, my fix. Finding 2: home 2, with R-1131.
+8. **The ledger.** `ledger.py find --open --all` for "numeral coercion", "four numbers" and "asZZ32" lists R-387, R-391, R-513, R-575, R-962, R-977, R-694, R-579, R-957, R-1016, R-1017, R-340, R-983, R-1043 and R-349; none states the four numbers' reading, so none changes. R-962 is about a size used as a value, not one of the four numbers.
 9. **The report.** Its five provenance lines open at what they claim (`fixes-36.md:14`, `:28`, `:79`; `Numerals.java:539`; `CoercionOracle.scala:206`, `:686`; `STypeChecker.scala:163`; `Functionals.scala:888`; `FZZ.java:50`); every historical file is in `a874948ac`'s tree and `Numerals.java` and `NumeralCoercionFold.java` are not. The suites ran on `786aeae138`'s code: testSystem 'BUILD SUCCESSFUL' (220 + 231 + 217 + 232), testQuick 'BUILD SUCCESSFUL' (1818, 86, 263), testOneLibrary 'BUILD SUCCESSFUL' (41). The worker did not run the misc track, which holds `NumeralCoercionFoldJUTest`, a unit test of the fold that the rung edits and of the prelude's coercions that it rewrites; I ran that class alone on the worker's build with a private copy of the caches: 'OK (10 tests)'.
 10. **Competing declarations.** Each new component and api name is declared once in the tree; `isNumber`, `numbersAsZZ`, `numberTarget`, `numberAt`, `numberRefusals`, `numberUses`, `Numerals.number`, `FZZ.numberAs*` and `CodeGen.convertNumber` have no other declaration under `ProjectFortress/src/com/sun/fortress/`.
 11. **Loud to quiet.** The rung turns 'ZZ32->Byte is not applicable' and walk's 'Unification error' at `Byte(v)` into the value the rule gives. One quiet value it makes where the rule refuses: finding 2.
@@ -78,7 +78,7 @@ The failure-mode question. A numeral at a type of an imported component whose co
     walk new: 'REACHED', 'Unification error: Closure/Constructor for Approx param 1 ($a:RR64) got arg 1000000000...'
     compiled old: '- RR64->SkInfApi.Approx is not applicable to an argument of type ZZ.', 'api rc=255'
 
-It is row 1131's defect, the refusal across components, with a quieter symptom than the row named. Recorded, home 2: `compiler_tests/XXXNumeralCoercionNumberInfinityImported.fss` with its `.test` and `NumeralCoercionNumberInfinityImportedLink.test`, over a second type, `Approx`, of `NumeralCoercionNumberRangeImportedApi`; the row's claim and notes in `record.md`, and the new entry's effect in Appendix I. Its run through the harness, then red for one run with the numeral made 5, then restored:
+It is R-1131's defect, the refusal across components, with a quieter symptom than the row named. Recorded, home 2: `compiler_tests/XXXNumeralCoercionNumberInfinityImported.fss` with its `.test` and `NumeralCoercionNumberInfinityImportedLink.test`, over a second type, `Approx`, of `NumeralCoercionNumberRangeImportedApi`; the row's claim and notes in `record.md`, and the new entry's effect in Appendix I. Its run through the harness, then red for one run with the numeral made 5, then restored:
 
     ONE_JVM=1 .../junit.sh skinf ProjectFortress/compiler_tests NumeralCoercionNumberRangeImportedLink.test NumeralCoercionNumberInfinityImportedLink.test XXXNumeralCoercionNumberRangeImported.test XXXNumeralCoercionNumberInfinityImported.test
     . run ProjectFortress/compiler_tests/XXXNumeralCoercionNumberInfinityImported (367ms) REACHED
@@ -90,7 +90,7 @@ It is row 1131's defect, the refusal across components, with a quieter symptom t
     FAILURES!!!
     Tests run: 2,  Failures: 1,  Errors: 0
 
-No library type has an exception for a float that overflows (`Library/FortressLibrary.fsi:1255` declares `IntegerOverflow` alone), so a raise in `numberAsRR64` would invent one; the static refusal across components that row 1131 names covers both symptoms.
+No library type has an exception for a float that overflows (`Library/FortressLibrary.fsi:1255` declares `IntegerOverflow` alone), so a raise in `numberAsRR64` would invent one; the static refusal across components that R-1131 names covers both symptoms.
 
 ### 3. Correction: two sentences of Appendix I made true (`3e72757c11`)
 
@@ -98,7 +98,7 @@ The change made false two sentences outside the passages that the section names,
 
 - `changes.tex:2303-2306` (`revival-inference`), before: "The four numbers of a numeral type, read as values in the body of a coercion from it, are integers of type \EXP{\mathbb{Z}} instead, since the revival decided on 9~November 2026 that they are naturals of any size (\secref{revival-numerals})." After (`:2303-2308`): "The four numbers of a numeral type, used as values in the body of a coercion from it, are instead converted where they stand, as a numeral is, and are integers of type \EXP{\mathbb{Z}} where nothing fixes a type, since the revival decided on 9~November 2026 that they are naturals of any size (\secref{revival-numerals}) and on 23~November 2026 how the body reads them (\secref{revival-numeral-numbers})."
 - `changes.tex:5364-5366` (`revival-numerals`, Rationale), before: "the four numbers of a numeral type, naturals of any size, are read in a coercion's body as values of type \EXP{\mathbb{Z}}, the bound of a size to 32 bits being this implementation's, for the lengths of arrays." After (`:5366-5369`): "... are converted where they stand in a coercion's body, and are values of type \EXP{\mathbb{Z}} where nothing fixes a type (\secref{revival-numeral-numbers}), the bound of a size ...".
-- The new entry's Effect, before: "raises \TYP{IntegerOverflow} when the class that holds the numeral's place is initialized, where such a number does not fit (row~1131 ...)". After: "... where such a number does not fit an integer type, and gives an infinity where it rounds to one at \EXP{\mathbb{R}64} or \EXP{\mathbb{R}32} (row~1131 ...)".
+- The new entry's Effect, before: "raises \TYP{IntegerOverflow} when the class that holds the numeral's place is initialized, where such a number does not fit (R-1131 ...)". After: "... where such a number does not fit an integer type, and gives an infinity where it rounds to one at \EXP{\mathbb{R}64} or \EXP{\mathbb{R}32} (R-1131 ...)".
 
 `decision-record.md`, section 3, lists both sentences; `REPORT.md`'s deviation line names the infinity, and its list of sentences made false says these are brought in line. The specification is not built here: the gather builds it once.
 
@@ -112,7 +112,7 @@ Item 2 of "What I checked": the worker's renamed tests were not run on the base'
 
 ## Where I differ from the worker
 
-- Rows 1131 and 1132 stay as recorded departures, each with its expected failure. P-180, "a defect is fixed, not only recorded in the gap ledger", bears on both. I made no fix of either: 1131 needs the checker to read another component's checked coercion body, which the worker built and removed for the order of compiles (its D6), or a new form of the api; 1132 needs the checker to check a coercion's body at each numeral's four numbers (its D5). Each is larger than a repair round; both go to the curator (below).
+- R-1131 and R-1132 stay as recorded departures, each with its expected failure. P-180, "a defect is fixed, not only recorded in the gap ledger", bears on both. I made no fix of either: 1131 needs the checker to read another component's checked coercion body, which the worker built and removed for the order of compiles (its D6), or a new form of the api; 1132 needs the checker to check a coercion's body at each numeral's four numbers (its D5). Each is larger than a repair round; both go to the curator (below).
 - The worker's report left two sentences of Appendix I for the gather; I made them (finding 3).
 - The worker ran no misc track. The rung edits `NumeralCoercionFold.java` and the prelude's coercions, which `NumeralCoercionFoldJUTest` tests; that class passes on the worker's build and on mine: 'OK (10 tests)'.
 

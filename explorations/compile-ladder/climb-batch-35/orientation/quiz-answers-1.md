@@ -23,7 +23,7 @@ Sources read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, its area par
 - orientation, "Numbers", "`Number` declares nothing (P-165)": "each declares `asFloat(self): RR64` instead, so write `asFloat(x)` (F-324)."
 - orientation, "Numbers", "An expression of numerals alone folds exactly ...".
 - library.md, "The curator's decisions on the library": "`ZZ32` and numerals convert into `RR64` implicitly. `ZZ64` converts into `RR64` only explicitly, by `asFloat`."
-- compiler.md, "Traps of the compiled path", the numerals bullet (ledger row 442).
+- compiler.md, "Traps of the compiled path", the numerals bullet (ledger R-442).
 
 ## 13. `override area(): RR64 = s s` in `object Square(s: RR64) extends Shape`
 
@@ -31,7 +31,7 @@ Sources read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, its area par
 - **Rule.** `override` widens: it overrides an inherited declaration only where the inherited parameter types are strictly narrower than its own. `area()` here has the same parameter types (none) as `Shape`'s abstract `area()`. So by the rule the `override` overrides nothing.
 - **Walk.** Walk refuses at load an `override` that overrides no declaration of the type's immediate supertraits. The declaration is in the library, which every program loads, so every program stops at load. This is the case "adds an `override` that overrides nothing" in the list of library edits that stop every program.
 - **Compiled checker.** It refuses the `override` statically. The count stage, or the distance stage for another of the fourteen components, would show a new error, so the count is no longer 0.
-- **Code generator.** If the checker let it through, the code generator would still refuse it: it refuses any method modifier other than `getter`, `setter`, `io`, `private`, `abstract` and `test`, `override` among them (ledger row 650). For the fourteen components that `OneLibraryComponents.test` compiles, that is the `ant testOneLibrary` compile. For every component, it is the case after the switch-over.
+- **Code generator.** If the checker let it through, the code generator would still refuse it: it refuses any method modifier other than `getter`, `setter`, `io`, `private`, `abstract` and `test`, `override` among them (ledger R-650). For the fourteen components that `OneLibraryComponents.test` compiles, that is the `ant testOneLibrary` compile. For every component, it is the case after the switch-over.
 
 **What I keep.** The plain redeclaration, without `override`:
 
@@ -45,21 +45,21 @@ This replaces the inherited abstract declaration at its own parameter types. Per
 - In the api, write `Shape`'s bodiless `area` as `abstract area(): RR64`.
 - Give `Square`'s value parameter the api's name.
 
-`Shape` is not self-typed, so the checker's departure for a narrower return type in a self-typed trait (row 1094) does not arise.
+`Shape` is not self-typed, so the checker's departure for a narrower return type in a self-typed trait (R-1094) does not arise.
 
 **Process.** This is a library edit, so I write the walk test first in `ProjectFortress/tests/`, for example asserting `Square(2.0).area()` against `4.0` through a variable, and see it fail through `harness-one.sh`. Then I make the edit and see the test pass. I run the count stage to confirm that the checker's total stays 0.
 
 **Path and scope.**
 - Walk: refusal at load, today.
 - Compiled checker: refusal against the interpreter's library, today, through the count and distance stages.
-- Code generator: refusal of the modifier (row 650) wherever it compiles the library: one-library compiles now, and everything after the switch-over.
+- Code generator: refusal of the modifier (R-650) wherever it compiles the library: one-library compiles now, and everything after the switch-over.
 - The plain redeclaration is right on both paths.
 
 **Passages.**
 - orientation, "Traits and objects", "**`override` widens.**": "To replace an inherited declaration at its own parameter types, declare it again without `override` ... Walk refuses at load, and the checker refuses statically, an `override` that, by this rule, overrides nothing. So a Java-style `override` in the library stops every program."
 - orientation, "Traits and objects", "An object defines an inherited abstract method by bodies that together cover its parameter types (P-147)".
 - interpreter.md, "What walk checks": "a declaration with the modifier `override` ... that overrides no declaration that its type's immediate supertraits provide. An `override` at an inherited declaration's own parameter types overrides nothing", and "So a library edit can stop every program at load, if it ... adds an `override` that overrides nothing".
-- compiler.md, "What the compiled path cannot compile yet": "It refuses a function or method with a modifier other than `getter`, `setter`, `io`, `private`, `abstract` and `test`, such as `override` (ledger row 650)."
+- compiler.md, "What the compiled path cannot compile yet": "It refuses a function or method with a modifier other than `getter`, `setter`, `io`, `private`, `abstract` and `test`, such as `override` (ledger R-650)."
 - library.md, "Designing a change" (api headers, `abstract` in the api, the count stage).
 - tests-writing.md, "The order".
 
@@ -83,7 +83,7 @@ This replaces the inherited abstract declaration at its own parameter types. Per
 
       if ratio = 0.5 then ... end
 
-  The numeral reaches `QQ`'s own `=` through its coercion (P-46) and converts exactly, to 1/2. So the comparison is exact and is `true` for `ratio` = 1/2. Row 1016, a numeral beside a variable declared `Any`, does not apply, because `ratio` is declared `QQ`.
+  The numeral reaches `QQ`'s own `=` through its coercion (P-46) and converts exactly, to 1/2. So the comparison is exact and is `true` for `ratio` = 1/2. R-1016, a numeral beside a variable declared `Any`, does not apply, because `ratio` is declared `QQ`.
 
 **Path and scope.** Walk, as asked. Until the switch-over, the compiler's prelude declares no `QQ`, no `asFloat` and no `=` over `Any`, so this port is a walk program. After the switch-over, the same rules hold on the compiled path.
 

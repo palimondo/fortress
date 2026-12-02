@@ -13,7 +13,7 @@ The decision is P-46, with P-49 and P-173: at a call, a numeral is applicable to
 
 **The callout** `\revision{revival-numerals}` of the paragraph (`:137-154`) gains the decision of 10 November 2026 and what the paragraph said until then.
 
-**The reason.** P-46: "`u = 0` is `true` for `u: NN32 = 0`, and no way that answers `false` is accepted". Before the change the library's `=` over `(Any, Any)` took the numeral at its default and answered `false` by `SEQV` (rows 973 and 966).
+**The reason.** P-46: "`u = 0` is `true` for `u: NN32 = 0`, and no way that answers `false` is accepted". Before the change the library's `=` over `(Any, Any)` took the numeral at its default and answered `false` by `SEQV` (R-973 and R-966).
 
 **What the text fixes that the decision's words leave open.** "The most specific" is read on the declared parameter types by subtyping, the order of \secref{resolving-overloading}, between a declaration that fits the numeral at its default and one that the numeral's coercion reaches. The coercion chapter's own relation, under which `RR32` is more specific than `RR64` because it coerces to it, is not used there: it would send `f(1.5)` to `f(x: RR32)` and so change what a float numeral's default chooses, which the rung's section reserves. Both implementations are built so (`ProjectFortress/compiler_tests/NumeralMostSpecificCompiled.fss`, `ProjectFortress/tests/NumeralMostSpecificWalk.fss`, the assertion on `width(1.5)`).
 
@@ -21,7 +21,7 @@ The decision is P-46, with P-49 and P-173: at a call, a numeral is applicable to
 
 ## 2. `Specification/appendices/changes.tex`, entry `revival-numerals`, the Effect, `:5293-5313`
 
-**The text before** (`:5286-5298` at db352c1776): a numeral compared by `=` with a number of a type that declares no `=` with the numeral's default type meets the top-level `=` of the libraries; the interpreter answers `u = 0` false and `u =/= 0` true for a zero `u` of `NN32`, `NN64` or `RR32` (rows 966 and 973), "and whether `u = 0` is true is open"; the compiled path's own library declares `=` and `=/=` on each integer type.
+**The text before** (`:5286-5298` at db352c1776): a numeral compared by `=` with a number of a type that declares no `=` with the numeral's default type meets the top-level `=` of the libraries; the interpreter answers `u = 0` false and `u =/= 0` true for a zero `u` of `NN32`, `NN64` or `RR32` (R-966 and R-973), "and whether `u = 0` is true is open"; the compiled path's own library declares `=` and `=/=` on each integer type.
 
 **The text now.** The numeral goes to the `=` of the number's type; both implementations answer `u = 0` true and `u =/= 0` false, with the tests named; `Equality` declares `=/=` as the negation of the type's own `=`. One departure is named: the interpreter reads the rule on the value, so for `a: Any` holding a zero `NN32` it answers `a = 0` true (the new row of the gap ledger and the expected failure `ProjectFortress/tests/XXXNumeralBesideAnyWalk.fss`).
 

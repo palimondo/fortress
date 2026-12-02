@@ -2,16 +2,16 @@
 
 # The check of the first round, climb batch 33, run 1
 
-Read: `owed.md`; `entries-report.md`; `routing-report.md`; `mech-1.md`; `git diff a6e73b8d6 -- explorations/ ':!explorations/coordinator/PLAN-history.md'`, entry by entry and line by line; `rows.md` for rows 812, 959, 1028, 1029, 1052, 1060, 1064, 1065 and 1069; the review (`reviews/batch-33-review.md`, sections 2 and 3, Part 1, Part 4, Part 5 and the steps due); `coordinator/CLIMB-BATCH-33.md`, forks B2 and S1 to I1, its list for the batch after and its section 6; review-queue item 521 at `a6e73b8d6`; `FileTests.java:455-520` and `:869-878`; `Functionals.scala:1402-1406` and `:1955-1959`; `ExportChecker.scala` at the re-anchored lines; the test files that F-369 and F-382 name. The gate's figures in F-53 and F-240 are untouched: `record.apply` rewrites neither.
+Read: `owed.md`; `entries-report.md`; `routing-report.md`; `mech-1.md`; `git diff a6e73b8d6 -- explorations/ ':!explorations/coordinator/PLAN-history.md'`, entry by entry and line by line; `rows.md` for R-812, R-959, R-1028, R-1029, R-1052, R-1060, R-1064, R-1065 and R-1069; the review (`reviews/batch-33-review.md`, sections 2 and 3, Part 1, Part 4, Part 5 and the steps due); `coordinator/CLIMB-BATCH-33.md`, forks B2 and S1 to I1, its list for the batch after and its section 6; review-queue item 521 at `a6e73b8d6`; `FileTests.java:455-520` and `:869-878`; `Functionals.scala:1402-1406` and `:1955-1959`; `ExportChecker.scala` at the re-anchored lines; the test files that F-369 and F-382 name. The gate's figures in F-53 and F-240 are untouched: `record.apply` rewrites neither.
 
 ## FACTS and POSITIONS: the pass
 
-- **C1** (F-9) pass. "which follows the selection (F-381); under it, `f(i: Index)` passes the check (row 69)" keeps the merged-diff review's clause; questions 1 and 2 named for 694 characters.
+- **C1** (F-9) pass. "which follows the selection (F-381); under it, `f(i: Index)` passes the check (R-69)" keeps the merged-diff review's clause; questions 1 and 2 named for 694 characters.
 - **C2** pass (weight none, writer none).
 - **C3** (F-76) pass. F-386 names `CoverageReturnMethodCall.test` and holds the rule.
 - **C4** pass (weight none, writer none).
 - **C5** pass (weight none, writer none).
-- **C6** (F-175) pass, kept as it stands: "four places" with rows 487, 543, 546 and 547.
+- **C6** (F-175) pass, kept as it stands: "four places" with R-487, R-543, R-546 and R-547.
 - **C7** (F-181) pass. F-384 names `ComprisesWhereMemberCompiled.test`.
 - **C8** (F-225)
   - form. The passage: the sentence "The compiler's prelude writes the self type instead as `comprises T` on `StandardTotalOrder` and `Equality` (... `655e65d53`, 2012-06-05, and `59fdeff62`, 2012-06-06, ...), and that spelling does not bind the one library, ... which this rule reads from the F-bound." is 615 characters. The source: `entries-report.md`, C8's block names question 2 for the pointer's clause only, and "Decisions not taken" gives a reason for the dates but names no question that keeps the sentence past 600. The correction: name the question that keeps it in the report (question 1, if the dates are the evidence of the team's spelling), or move the two dates to the history so that the sentence falls under 600. The rest passes: "F-385 gives how, and the generic object for which it may not hold" is the consistency that C56 owes, and the net growth is 9 characters.
@@ -19,7 +19,7 @@ Read: `owed.md`; `entries-report.md`; `routing-report.md`; `mech-1.md`; `git dif
 - **C10** pass (weight none, writer none); F-240 is not in `record.apply`.
 - **C11** pass (weight none, writer none).
 - **C12** (F-281) pass.
-- **C13** (F-282) pass. The cut list of restated members stands in `rung-export-align/REPORT.md` and `rung-export-last/REPORT.md` (grep: `TotalComparison`, `Condition`, `ActualReduction`, `DelegatedIndexed`, `SQCAP`, `OpenRange`, `zeroIndices`); `rung-checker-small-gaps/REPORT.md`, "What changed and why", item 4 is row 1028.
+- **C13** (F-282) pass. The cut list of restated members stands in `rung-export-align/REPORT.md` and `rung-export-last/REPORT.md` (grep: `TotalComparison`, `Condition`, `ActualReduction`, `DelegatedIndexed`, `SQCAP`, `OpenRange`, `zeroIndices`); `rung-checker-small-gaps/REPORT.md`, "What changed and why", item 4 is R-1028.
 - **C14** to **C17** pass (weight none, writer none).
 - **C18** (F-293) pass.
 - **C19** to **C24** pass (weight none, writer none).
@@ -35,13 +35,13 @@ Read: `owed.md`; `entries-report.md`; `routing-report.md`; `mech-1.md`; `git dif
 - **C35** (F-380) pass.
 - **C36** (F-381) pass. The Detail's new heading, "The tests: the failing run on the base, the passing run", is in `rung-library-selector/REPORT.md:59`.
 - **C37** (F-382)
-  - fidelity, scope. The passage: "An element of a tuple of names, as `(x, y) =>`, is the team's binding form and binds, so an undefined name there takes a value of every type (row 1064)." The source: `rows.md`, row 1064: its claim is "under walk `(NoSuchTypeHere, ZZ32) =>` takes `("s", 3)` and `(2.5, 3)`", its reproducer is a walk test, and its notes say "Compiled, with an `Any` selector, the checker refuses the arm: 'The typecase clause, Pattern at ..., is unreachable.'" The entry's title is of both paths, so the added clause lets a reader conclude that the compiled path takes every value there too. The correction: "so under walk an undefined name there takes a value of every type (row 1064)."
+  - fidelity, scope. The passage: "An element of a tuple of names, as `(x, y) =>`, is the team's binding form and binds, so an undefined name there takes a value of every type (R-1064)." The source: `rows.md`, R-1064: its claim is "under walk `(NoSuchTypeHere, ZZ32) =>` takes `("s", 3)` and `(2.5, 3)`", its reproducer is a walk test, and its notes say "Compiled, with an `Any` selector, the checker refuses the arm: 'The typecase clause, Pattern at ..., is unreachable.'" The entry's title is of both paths, so the added clause lets a reader conclude that the compiled path takes every value there too. The correction: "so under walk an undefined name there takes a value of every type (R-1064)."
 - **C38** (F-383)
   - fidelity, a condition lost. The passage: "so a walk `.test` whose `load_` keys expect a refusal at load passes on such an error." The source: `FileTests.java:475-476`, "A test succeeds when the program is refused at load and the refusal satisfies its keys", and `:491-493`, `refused = atLoad && unmet == null`, where `unmet` is `generalTestFailed("load_", ...)`; an error that fails a key ends "Refused at load, but did not satisfy ...". The correction: "passes on such an error that its keys match."
 - **C39** (F-384) pass. F-34 now holds rung V's own measure, and F-386 holds the receiver's cast.
 - **C40** (F-385) pass, with C56.
 - **C41** (F-386) pass, with C58.
-- **C42** (F-387) pass. `rung-checker-small-gaps/REPORT.md`, "What changed and why", item 2 is row 1005.
+- **C42** (F-387) pass. `rung-checker-small-gaps/REPORT.md`, "What changed and why", item 2 is R-1005.
 - **C43** pass (weight none, writer none).
 
 ## FACTS and POSITIONS: the other changes
@@ -67,7 +67,7 @@ Read: `owed.md`; `entries-report.md`; `routing-report.md`; `mech-1.md`; `git dif
 - **C58** (F-386) pass. The review's section 2, V.worker.2, by reading, with P-43 for the exclusion rule.
 - **C59** (P-12) pass. Before and after: he decided that after the switch-over walk runs the compiled checker on its programs and uses the static coercions that it inserts; it applies to walk's programs after the switch-over, walk unchanged before it; it requires walk to gain the checker's static types and use its coercions in place of its run-time choice (P-59). All three are unchanged. The made-false clause changed by the fewest words that the sort gives, under his rule of 2026-10-31.
 - **C60** pass (writer none in this run; C170).
-- **C61** (row 1052) pass. The note is the review's Q2, "by reading, not run", with "no test holds it".
+- **C61** (R-1052) pass. The note is the review's Q2, "by reading, not run", with "no test holds it".
 - **C62** pass (weight none, writer none).
 
 ## PLAN and PLAN-history
@@ -80,10 +80,10 @@ Read: `owed.md`; `entries-report.md`; `routing-report.md`; `mech-1.md`; `git dif
   - routing, with C133. The passage: "item 521, the form of that second set, is answered by climb batch 33's planner's probe, which found no fork: ... (...; item 521, in the queue's part (a)), and the planner's reading is on his review list for that batch." The source: C133 below. The correction: "item 521, the form of that second set, has the planner's default from climb batch 33's probe, which found no fork: one set for the seven number types, and files of their own for the other carried types (...); it is open for his review (review-queue item 521)". The rest of the line passes, and plan-moves' LOOK on it (371, 372, 512, 515 and 577) has its reason in `owed.md`: each is marked answered in the line.
 - **C67** (`PLAN.md:13`) pass.
 - **C68** (`PLAN.md:53`)
-  - fidelity. The passage: "and climb batch 33 took its pieces (fork B2):". The source: `CLIMB-BATCH-33.md:540`, fork B2, "The rest wait ...: the ones left need a test first (rows 1007, 1009, 1010, 1012, 1015) or sit in members that N edits (rows 818, 1054 to 1056)"; `owed.md`, C68, whose ground is rung Q's build of rows 1051, 1050 and 1052 alone. "its pieces" reads as the whole list. The correction: "and climb batch 33 took part of it (fork B2):".
+  - fidelity. The passage: "and climb batch 33 took its pieces (fork B2):". The source: `CLIMB-BATCH-33.md:540`, fork B2, "The rest wait ...: the ones left need a test first (R-1007, R-1009, R-1010, R-1012, R-1015) or sit in members that N edits (R-818, R-1054, R-1055, R-1056)"; `owed.md`, C68, whose ground is rung Q's build of R-1051, R-1050 and R-1052 alone. "its pieces" reads as the whole list. The correction: "and climb batch 33 took part of it (fork B2):".
 - **C69** (`PLAN.md:55`) pass.
 - **C70** (`PLAN.md:68`)
-  - fidelity, a sentence that the landing made false left in the line. The passage: "behind a first wall can stand a second, as row 812's crash behind `ArrayList`'s, which rung T's `CodeGen.genericMethodTakesOneParameter` now reaches." The source: `rows.md`, row 812, closed as FIXED; the review, section 3, "`ArrayList` and `APPCOV` are emitted"; `owed.md`, C70, "rows 822, 812 and 540, its kinds' rows, are closed"; this round's F-34 moved out the same example because it is fixed. The correction: "as row 812's crash stood behind `ArrayList`'s until climb batch 33's rung V closed it", or cut the example. The rest of the line passes.
+  - fidelity, a sentence that the landing made false left in the line. The passage: "behind a first wall can stand a second, as R-812's crash behind `ArrayList`'s, which rung T's `CodeGen.genericMethodTakesOneParameter` now reaches." The source: `rows.md`, R-812, closed as FIXED; the review, section 3, "`ArrayList` and `APPCOV` are emitted"; `owed.md`, C70, "R-822, R-812 and R-540, its kinds' rows, are closed"; this round's F-34 moved out the same example because it is fixed. The correction: "as R-812's crash stood behind `ArrayList`'s until climb batch 33's rung V closed it", or cut the example. The rest of the line passes.
 - **C71** (`PLAN.md:70`) pass. plan-moves' LOOK on 577 has its reason in `owed.md`.
 - **C72** (`PLAN.md:71`) pass. The LOOK on 577 has its reason in `owed.md`.
 - **C73** (`PLAN.md:73`) pass.
@@ -95,12 +95,12 @@ Read: `owed.md`; `entries-report.md`; `routing-report.md`; `mech-1.md`; `git dif
 - **C79** (`PLAN.md:114`) pass.
 - **C80** pass (weight none, writer none).
 - **C81** (item 99 and its heading, moved)
-  - routing. The passage: `routing-report.md`, C81, "moved to PLAN-history ... | rows 1051, 1050 and 1052 fixed." The source: the brief's rule, a move for "built" names its commit. The report's C81 line names none (its C96 line has it). The correction: "built by climb batch 33's rung Q (`1f6c166b0d`)". Item 572 stays open, as the sort asks.
+  - routing. The passage: `routing-report.md`, C81, "moved to PLAN-history ... | R-1051, R-1050 and R-1052 fixed." The source: the brief's rule, a move for "built" names its commit. The report's C81 line names none (its C96 line has it). The correction: "built by climb batch 33's rung Q (`1f6c166b0d`)". Item 572 stays open, as the sort asks.
 - **C82** (item 102 and its heading) pass: what is asked, the three ways, "Default: 1a, as landed; the review recommends 1b", review-queue item 592 with its "Needed by".
 - **C83** and **C84** pass (weight none, writer none); C84's reason answers the LOOK on `PLAN.md:248`.
 - **C85** (`PLAN.md:289`) pass.
 - **C86** and **C87** pass (weight none, writer none).
-- **C88** (row 959's line, moved) pass: `18240c9d85`, F-382.
+- **C88** (R-959's line, moved) pass: `18240c9d85`, F-382.
 - **C89** (`PLAN.md:314`) pass.
 - **C90** pass (weight none, writer none).
 - **C91** (`PLAN.md:640`) pass, with the three anchors beyond the sort, each read in the tree (`:528`, `:362-363`, `:778`).
@@ -109,12 +109,12 @@ Read: `owed.md`; `entries-report.md`; `routing-report.md`; `mech-1.md`; `git dif
 - **C94** (`PLAN.md:836`) pass.
 - **C95** (`PLAN.md:853`) pass.
 - **C96** (`PLAN.md:854`) pass: built at 1a by `1f6c166b0d`, open for his review as landed, item 572.
-- **C97** (rows 1050 and 1052's line, moved)
+- **C97** (R-1050 and R-1052's line, moved)
   - routing. The passage: `routing-report.md`, C97, "moved to PLAN-history | both fixed by rung Q." The source: the brief's rule, "built, by a named commit". The correction: "both fixed by climb batch 33's rung Q (`1f6c166b0d`)".
 - **C98** (review-routed.1, moved) pass: `0e6e0402b9`, `compiler_tests/SelfTypeArmRun`.
 - **C99** (`PLAN.md:856`) pass.
 - **C100** (`PLAN.md:873`) pass.
-- **C101** (row 1060's line, moved) pass: `8979406af2`.
+- **C101** (R-1060's line, moved) pass: `8979406af2`.
 - **C102** (fork O4, moved, and the group's opening) pass: `18240c9d85`.
 - **C103** (`PLAN.md:882`)
   - routing, with C133. The passage: "also names item 521, answered by the planner's probe (review-queue item 521, in part (a))". The source: C133 below. The correction: "also names item 521, at the planner's default from its probe (review-queue item 521)". The rest of the opening passes.
@@ -125,7 +125,7 @@ Read: `owed.md`; `entries-report.md`; `routing-report.md`; `mech-1.md`; `git dif
 - **C108** (`PLAN.md:891`) pass: the review's line word for word, item 596.
 - **C109** (`PLAN.md:892`) pass.
 - **C110** (`PLAN.md:893`) pass.
-- **C111** (`PLAN.md:293`) pass: row 1069's claim and notes.
+- **C111** (`PLAN.md:293`) pass: R-1069's claim and notes.
 - **C112** (`PLAN.md:129`, under "Phase 6. microGPT fast") pass.
 - **C113** (`PLAN.md:910-911`, `:929`) pass; `:583-585` at `:912` is named as left, with its reason.
 
@@ -152,7 +152,7 @@ Read: `owed.md`; `entries-report.md`; `routing-report.md`; `mech-1.md`; `git dif
 - **C129** (item 584) pass; B2's reason, "sit in members that N edits", is `CLIMB-BATCH-33.md:540`.
 - **C130** (item 571) pass.
 - **C131** (item 58)
-  - fidelity. The passage: "Needed by: before microGPT compiles; with row 540 closed, the text's boundary no longer sends the intersection into a crash of the code generator." The source: `owed.md`, C131, "that crash is gone", row 540's; F-386; item 323 as this round left it, where rows 543, 546, 547, 559 and 566 stay for phase 5. That no other crash of the code generator meets the widened boundary is not shown. The correction: "no longer sends the intersection into row 540's crash".
+  - fidelity. The passage: "Needed by: before microGPT compiles; with R-540 closed, the text's boundary no longer sends the intersection into a crash of the code generator." The source: `owed.md`, C131, "that crash is gone", R-540's; F-386; item 323 as this round left it, where R-543, R-546, R-547, R-559 and R-566 stay for phase 5. That no other crash of the code generator meets the widened boundary is not shown. The correction: "no longer sends the intersection into R-540's crash".
 - **C132** (item 323) pass.
 - **C133** (item 521, to (a))
   - routing. The passage: `review-queue.md:2561`, "Moot by its own "Needed by" line, which sent it to him only if the planner's probe of way (b) of fork H2 showed a real fork. Climb batch 33's planner's probe found none: ... `Boolean`, `Char`, the flat string and the Java-backed types take files of their own ...; rung S built the selector with one set (`c7ba100d14`; fork S5; F-381)." The source: item 521 at `a6e73b8d6` asks "a map of names over the first set, or files of its own?", with "No default on record" and "The other way: Files of its own". For the other carried types the probe's "files of their own" is that other way, chosen by the planner, and still to be built ("the other carried types come with their own rung", fork S5, `CLIMB-BATCH-33.md:547`; "their hand-written classes as the second set under the selector", `:492`). One set for the numbers is fork S5's default, a batch's. The "reaches him only if" clause was the coordinator's (`30572fbfaa`, routing his words of 15:13 UTC on fork H2, which do not name item 521), and his go of about 17:13 UTC is no answer on the item (`owed.md`, C119). So the move rests on a batch's defaults and the coordinator's condition: no word of his, no landed fix of the item's question, no closed row. The item stays open. The correction: keep 521 in (c), "Code generation and the run time", with "Landed: one set for the seven number types (`c7ba100d14`; fork S5; F-381). Default: files of their own for `Boolean`, `Char`, the flat string and the Java-backed types, the planner's from its probe (`coordinator/CLIMB-BATCH-33.md`, section 2, "Item 521, answered by the probe"), which run 2 builds" and "Needed by: no planned work; on his review list for climb batch 33 (set by the landing workflow)"; its short line back in the probes' group, and that group's sentence on 521 rewritten; the counts (251 open, 160 routine; the probes' group 8, 3 routine; "Code generation and the run time" 22; part (a) 55); and C66 and C103.

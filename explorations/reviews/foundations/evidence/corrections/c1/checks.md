@@ -45,7 +45,7 @@ I used the same `re` search as for the pilot (years and dates, hex hashes, file 
   - Each is a count of the decision's own subject, not a ground.
 - **Old items kept:**
   - P-146's "POPL 2019 paper".
-  - P-153's numerals (1, -1, 0) and row 441.
+  - P-153's numerals (1, -1, 0) and R-441.
   - P-17's "three array kernels".
   - P-154's path `Library/incomplete/advanced/Fortress.PartialTotalOrders.fss:117-140`. It now stands in a rewritten sentence ("an unfinished library draft of the team's (...)"). It is the old text's path, kept in the rewrite.
 - **P-17** names the specification's two chapters in words, and its paths are on the note line.

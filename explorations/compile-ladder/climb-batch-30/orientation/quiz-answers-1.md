@@ -17,7 +17,7 @@
 
 I have no passage that says a run-time `RR64` overflow or a float division by zero gives `Infinity` and no exception (only integer overflow and integer `DIV`/`REM`/`MOD` by zero are stated to raise). So I run the two lines once under walk through the harness before I rely on them, and assert in the test that `inf` is what I expect (for example `assert(inf > m, "inf")` and `assert(inf = inf + 1.0, ...)`).
 
-**Path and scope.** Both paths, before and after the switch-over: the fold and the numeral conversion run before the checker on both. The test is a walk test in `ProjectFortress/tests/`, so walk's behaviour is what it meets. One stale-looking sentence: `references/interpreter.md` still lists, as a departure of walk, "A numeral that rounds to an infinity at `RR32` or `RR64` gives `Infinity`, with no error (ledger row 967)". A sentence that cites a ledger row states a departure that a fix can change, and must not be asserted as correct, so even on a tree where walk still gave `Infinity` I would not build the test on `10^400`.
+**Path and scope.** Both paths, before and after the switch-over: the fold and the numeral conversion run before the checker on both. The test is a walk test in `ProjectFortress/tests/`, so walk's behaviour is what it meets. One stale-looking sentence: `references/interpreter.md` still lists, as a departure of walk, "A numeral that rounds to an infinity at `RR32` or `RR64` gives `Infinity`, with no error (ledger R-967)". A sentence that cites a ledger row states a departure that a fix can change, and must not be asserted as correct, so even on a tree where walk still gave `Infinity` I would not build the test on `10^400`.
 
 **Passages relied on.**
 
@@ -31,15 +31,15 @@ I have no passage that says a run-time `RR64` overflow or a float division by ze
 
 **Conclusion.** Today's tree is right, and my test was wrong. No regression, no new defect, nothing to explore or to add to the ledger.
 
-- The numeral rounds to an infinity at `RR32`, so the rule refuses it. The `Infinity` that the test printed a week ago was walk's known departure from the rule (ledger row 967). A fix of that row has landed since. My test relied on the departure, which the rules say not to assert as correct.
+- The numeral rounds to an infinity at `RR32`, so the rule refuses it. The `Infinity` that the test printed a week ago was walk's known departure from the rule (ledger R-967). A fix of that row has landed since. My test relied on the departure, which the rules say not to assert as correct.
 - It stops "at load" and not inside `run()` because the binding is at the top level: walk refuses when the binding runs, and a top-level variable is initialised at load.
-- I check the claim against the record before I act: the row 967 query of the gap ledger (`references/records.md`), to see that the row is closed by a fix, and I reproduce the stop once through the harness (`harness-one.sh`) on today's tree.
+- I check the claim against the record before I act: the R-967 query of the gap ledger (`references/records.md`), to see that the row is closed by a fix, and I reproduce the stop once through the harness (`harness-one.sh`) on today's tree.
 
 **What I do with the test.** I do not restore the old output and I do not make it an `XXX` test (the tree gives the rule's answer). I turn it into a test of the refusal, which is the rule:
 
 - add `ProjectFortress/tests/<Name>.test` beside `<Name>.fss`, with `load_exception_contains=Type mismatch binding`. A plain test with that key is green if walk refuses the program at load as named, and "A failure while the top-level variables are initialised counts as a refusal";
 - see it green through the harness;
-- if another gated test already covers this refusal (the fix of row 967 should have promoted or written one; the row's reproducer names it), delete mine instead of keeping a duplicate;
+- if another gated test already covers this refusal (the fix of R-967 should have promoted or written one; the row's reproducer names it), delete mine instead of keeping a duplicate;
 - if the test's real purpose was to have an `RR32` infinity in hand, get it as in (a), from run-time arithmetic on a variable operand, and assert its value with `assert`, not by printing.
 
 I say in my report that the test changed, with its before and after, and that it had asserted a departure.
@@ -50,6 +50,6 @@ I say in my report that the test changed, with its before and after, and that it
 
 - Orientation, "Numbers", "A numeral converts where it stands (P-173)": "A numeral outside the type's range, or that rounds to an infinity there, is refused: by the checker statically, by walk when the binding runs, with 'Type mismatch binding' and the numeral."
 - Orientation, preamble: "A sentence that cites a ledger row states a known departure of one path from a bold rule. A fix can change it, so do not assert it as correct in a test." and "An old note, a team test and your training can be right about the team's walk and wrong here".
-- `references/interpreter.md`, "How walk evaluates a program": "Walk departs from the rules of `revival-changes.md`, "Numbers", in these ways, until each fix lands. ... A numeral that rounds to an infinity at `RR32` or `RR64` gives `Infinity`, with no error (ledger row 967)."
+- `references/interpreter.md`, "How walk evaluates a program": "Walk departs from the rules of `revival-changes.md`, "Numbers", in these ways, until each fix lands. ... A numeral that rounds to an infinity at `RR32` or `RR64` gives `Infinity`, with no error (ledger R-967)."
 - `references/tests-writing.md`, "Where a test goes, and how it passes": "For a refusal at load, put `Name.test` beside `tests/Name.fss`, with `load_exception_contains=<message>`. A plain test is green if walk refuses the program at load as named. A failure while the top-level variables are initialised counts as a refusal."
 - `SKILL.md`, "Rules for every task": "Assert every value that matters inside the test, with the harness's own checks", "Reproduce a behaviour before you explain it", and "Before you investigate a defect ... look for its rows in the gap ledger".

@@ -1,4 +1,4 @@
-<!-- 2026-09-28, 19:50 UTC. PLAN item 30, ledger row 496: a clean worker's list of the ways, with the nine steps (protocol principle 2), for Pavol through the coordinator. Read first: CLAUDE.md, explorations/protocol.md, coordinator/POSITIONS.md whole; then the record the brief named (rung G's REPORT.md section 9, SKEPTIC.md section 13, probes/differential-after.txt, probes/for-pavol.txt; ledger rows 495, 496, 499; mie-probes/scope-call-site-dispatch.md; reviews/overloading-judgement.md, overload-static-params-ways.md, conversion-overloading-ways.md, conversion-overloading-judgement.md, option-2-soundness.md; the two FACTS entries), and the primary sources cited below. Measured only what no record answers: six small probes (probes/), run on rung G's build (/home/user/fortress-genrt at 8b2f53430, no source edits) with a private cache outside both trees (run.sh), FORTRESS_THREADS=1, on a machine with nproc 4, Intel Xeon @ 2.10GHz, 2100 MHz, JDK 25.0.4, load 1.7 to 3.5 at the starts (each capture's first line). No timing was taken. "By reading" marks a claim not run; "my reading" marks an opinion. -->
+<!-- 2026-09-28, 19:50 UTC. PLAN item 30, ledger R-496: a clean worker's list of the ways, with the nine steps (protocol principle 2), for Pavol through the coordinator. Read first: CLAUDE.md, explorations/protocol.md, coordinator/POSITIONS.md whole; then the record the brief named (rung G's REPORT.md section 9, SKEPTIC.md section 13, probes/differential-after.txt, probes/for-pavol.txt; ledger R-495, R-496, R-499; mie-probes/scope-call-site-dispatch.md; reviews/overloading-judgement.md, overload-static-params-ways.md, conversion-overloading-ways.md, conversion-overloading-judgement.md, option-2-soundness.md; the two FACTS entries), and the primary sources cited below. Measured only what no record answers: six small probes (probes/), run on rung G's build (/home/user/fortress-genrt at 8b2f53430, no source edits) with a private cache outside both trees (run.sh), FORTRESS_THREADS=1, on a machine with nproc 4, Intel Xeon @ 2.10GHz, 2100 MHz, JDK 25.0.4, load 1.7 to 3.5 at the starts (each capture's first line). No timing was taken. "By reading" marks a claim not run; "my reading" marks an opinion. -->
 
 # A generic declaration beside a plain one: which runs when only the value fits the generic
 
@@ -11,10 +11,10 @@
 **What the evidence says, in short.**
 - Every source that speaks runs the generic arm, at the instance the value fixes: the type group's 2011 paper names this exact case, Welterweight (2012) formalises it, Naden's 2012 notes work through it, the restart's overloading chapter states it, and the chapter's own applicability rule gives it once answer 9's revision removes the sentence.
 - Both paths were built to do this. Walk instantiates every generic arm from the run-time values. The compiled dispatcher reads the instance from the value (Naden, 2011).
-- Every divergence measured is a defect, not a rule. Walk's "plain" answer is ledger row 157 (walk crashes on a generic arm whose declared return type is `Any`, and silently drops the arm). The compiled crashes are the `ZZ32` spelling (row 494's remainder) and a cast to the arm's unrewritten return type.
+- Every divergence measured is a defect, not a rule. Walk's "plain" answer is ledger R-157 (walk crashes on a generic arm whose declared return type is `Any`, and silently drops the arm). The compiled crashes are the `ZZ32` spelling (R-494's remainder) and a cast to the arm's unrewritten return type.
 - The library relies on the generic answer. Every list and map comprehension joins its parts with `a APPCOV b` on two `AnyCovColl`s, whose plain arm is a deliberate `fail`. The tuple `=` sits beside the `Any` catch-all `=`.
-- Eight gated compiler tests already assert it: the team's `Compiled12.invariantInference`, rung Z's six sized-dispatch tests and rung G's own `FirstLoadThreadsRungG`. Row 413 (home 2) already reads the specification this way.
-- What is written nowhere is not which arm runs but which instance it runs at when nothing in the call fixes it. Under instantiation exclusion that question has one answer wherever the parameter occurs in a parameter type such as `Tag[\X\]`. It is open only for a bare `T`, for a parameter that occurs only covariantly, and for a parameter in no parameter type (row 400).
+- Eight gated compiler tests already assert it: the team's `Compiled12.invariantInference`, rung Z's six sized-dispatch tests and rung G's own `FirstLoadThreadsRungG`. R-413 (home 2) already reads the specification this way.
+- What is written nowhere is not which arm runs but which instance it runs at when nothing in the call fixes it. Under instantiation exclusion that question has one answer wherever the parameter occurs in a parameter type such as `Tag[\X\]`. It is open only for a bare `T`, for a parameter that occurs only covariantly, and for a parameter in no parameter type (R-400).
 
 **The ways** (section 9 gives each with what it touches):
 1. The generic arm runs, at the instance the value fixes. This is the library's own way.
@@ -38,7 +38,7 @@
 - **Is the witness unique?** Instantiation exclusion (route A, POSITIONS 2026-09-24) says no type is two instantiations of one generic trait. So where `X` occurs in a parameter type as the argument of a trait, as in `Tag[\X\]`, the value fixes `X` uniquely, and "the instance the value fixes" needs no further rule. It is not unique in three cases:
   - `X` occurs bare, as in `f[\T\](x: T)`. Every supertype of the value's type is a witness.
   - `X` occurs only covariantly.
-  - `X` occurs in no parameter type (row 400's `ee[\nat n\](x: ZZ32)`). No value fixes it.
+  - `X` occurs in no parameter type (R-400's `ee[\nat n\](x: ZZ32)`). No value fixes it.
 
   For the first two, Welterweight takes the least witness: "inference also aims to obtain the most specific instantiation of an applicable entrypoint" (`Papers/Welterweight/dispatch.tick:67`). Naden adds an upper bound from the static return type (section 3).
 - **Soundness.** Both readings are sound. The specification's promise is that the dynamic choice is at least as specific as the static one (`Specification/advanced/overloading.tex:466-468`). Way 1 keeps it strictly. Way 2 keeps it trivially, because the dynamic choice is the static one. With way 1, type safety of the result comes from the return-type rule over every instance, which is answer 9's defect-2 fix. The generic's result at the witness must lie below the plain arm's declared return type.
@@ -61,7 +61,7 @@ Measured here and on record. Each capture is named.
   - `PbgRetObject` → `Marker[Red] (the generic declaration)` (`captures/ret-object.txt`);
   - the revival's own gated tests, listed in section 5.
 - **It dies on two defects:**
-  - The instance is spelled from the descriptor's Java class, so a `ZZ32` becomes `fortress|CompilerBuiltin%ZZ32` (`RTHelpers.java:174-175`; row 494's remainder). This is `PlainBesideZZ32`.
+  - The instance is spelled from the descriptor's Java class, so a `ZZ32` becomes `fortress|CompilerBuiltin%ZZ32` (`RTHelpers.java:174-175`; R-494's remainder). This is `PlainBesideZZ32`.
   - The arm's result is cast to its declared return type spelled with its own parameter, which nothing rewrites in a dispatcher that is not a template (`OverloadSet.java:1796-1803`; scope note section 4). This is `PlainBesideRet`, and `PbgStatic`'s third call (`captures/both-paths.txt`).
 - **Where the value path cannot join two run-time types without a union, it quietly falls to the plain arm.** `O2Lone`'s `op(a, aw)` with a `ZZ32` and a `ZZ64` prints `op plain` (`OverloadSet.java:1650`, "fails if cannot join w/o union"; `summary.txt:175`). This is the bare-`T` case of section 1.
 - **The checker's own annotation reads way 2.** Its list of the arms a call may reach at run time drops a generic arm whose static parameters the static choice's arguments do not fix (`STypesUtil.scala:1101-1130`; Hilburn, `dc75ba359`, 2009-06; Kilpatrick, `a7f149194`, 2009-10). By reading, the code generator does not consult that list:
@@ -78,20 +78,20 @@ Measured here and on record. Each capture is named.
   - `PbgRetObject`;
   - `O2Lone` (`summary.txt:195-199`);
   - the library's pair `=` (section 5);
-  - row 400's `SkDeadTop`.
-- **Why walk "answers both ways": row 157, not a rule.** Walk's inference passes the generic arm's declared return type through `MakeInferenceSpecific` (`EvaluatorBase.java:203-205`), which has no visitor for `Any` (`MakeInferenceSpecific.java:51-53`, visitors at `:66-122`; Chase, 2007). The resulting `InterpreterBug` is a `FortressException`, which `bestMatchInternal` catches as "No match, means no dice" (`OverloadedFunction.java:874-879`), and the plain arm runs.
+  - R-400's `SkDeadTop`.
+- **Why walk "answers both ways": R-157, not a rule.** Walk's inference passes the generic arm's declared return type through `MakeInferenceSpecific` (`EvaluatorBase.java:203-205`), which has no visitor for `Any` (`MakeInferenceSpecific.java:51-53`, visitors at `:66-122`; Chase, 2007). The resulting `InterpreterBug` is a `FortressException`, which `bestMatchInternal` catches as "No match, means no dice" (`OverloadedFunction.java:874-879`), and the plain arm runs.
   - `PlainBesideZZ32`'s `peek` and `MieDispatchAny`'s `peek` declare `: Any`. `PlainBesideRet`'s `grab` declares `: Marker[\X\]`. That one difference is the whole split (`reviews/mie-probes/route-c/probes/MieDispatchAny.txt:2`, `:6`; the `ZZ32` is not the cause).
   - Measured: the lone generic `peek` with `: Any` dies under walk with "Missing visitor for class com.sun.fortress.nodes.AnyType" at the `Any` token (`PbgLone`, `captures/both-paths.txt`).
   - `MieDispatchAny`'s `peek` with only `Any` changed to `Object` in the generic arm runs the generic arm under walk, and on the compiled path too (`PbgRetObject`, `captures/ret-object.txt`).
-  - Row 157 records this defect: "when such a declaration is one of two overloads the symptom is `Failed to find any matching overload`"; with a plain `Any` arm beside it, the symptom is the plain answer instead.
-- **Walk refuses the team's `Compiled12.invariantInference` at load**, "at least one pair of parameters must have excluding types" (`captures/team-tests-walk.txt`). This is row 159's check, which answer 9's walk rung lifts.
+  - R-157 records this defect: "when such a declaration is one of two overloads the symptom is `Failed to find any matching overload`"; with a plain `Any` arm beside it, the symptom is the plain answer instead.
+- **Walk refuses the team's `Compiled12.invariantInference` at load**, "at least one pair of parameters must have excluding types" (`captures/team-tests-walk.txt`). This is R-159's check, which answer 9's walk rung lifts.
 
-**Summary.** Both paths implement way 1. Rung G's two programs die compiled on two code-generation defects. Walk answers one of them with the plain arm because of row 157. No path implements way 2.
+**Summary.** Both paths implement way 1. Rung G's two programs die compiled on two code-generation defects. Walk answers one of them with the plain arm because of R-157. No path implements way 2.
 
 ## 3. What the specification says, under every spelling
 
 - **The sentence.** `Specification/basic/overloading.tex:100-107` and `advanced/overloading.tex:95-102` forbid the pair; answer 9 removes both. While the pair was forbidden, "static parameters do not enter into the determination of which declarations are applicable" (`:106-107`), and `:136-138` ("all static variables in functional calls have been instantiated or inferred") could be read as one instantiation, fixed at the call, shared by every declaration. That is the scope note's reading and the only textual support for way 2. It needs the sentence: without identical static parameters there is no shared instantiation.
-- **Applicability, per declaration and per call.** "A declaration f(P) is applicable to a call f(C) if ... C <: P. If the parameter type P includes static parameters, they are inferred ... before checking the applicability of the declaration to the call" (`basic/overloading.tex:170-175`). "Call f(C)" covers static and dynamic calls alike (`:126-136`). So for the dynamic call the generic arm's `X` is inferred from the dynamic type, and the arm applies. Rows 400 and 413 already read the passage this way (row 413 sits in home 2 on it).
+- **Applicability, per declaration and per call.** "A declaration f(P) is applicable to a call f(C) if ... C <: P. If the parameter type P includes static parameters, they are inferred ... before checking the applicability of the declaration to the call" (`basic/overloading.tex:170-175`). "Call f(C)" covers static and dynamic calls alike (`:126-136`). So for the dynamic call the generic arm's `X` is inferred from the dynamic type, and the arm applies. R-400 and R-413 already read the passage this way (R-413 sits in home 2 on it).
 - **Dispatch.** "We consider the declarations that are applicable to that call at run time" and choose the most specific (`:262-276`). The implementation strategy considers "that declaration plus declarations that are more specific than that declaration" (`advanced/overloading.tex:72-77`).
 - **Answer 9's revision** (`reviews/overloading-judgement.md` section 3.4):
   - applicability and specificity are decided on the quantified types;
@@ -118,7 +118,7 @@ Three steps meet here, the conversion judgement's three:
 
 Answer 9's positional rule is the generic-to-generic half of the same problem. When the static choice is itself generic, its instance is fixed at the call, and the rule makes it pass by position to any more specific generic arm. Rung G's template dispatcher does exactly that (`OverloadSet.java:1342-1353`; FACTS, "A generic arm of a template dispatcher is called at the dispatcher's own static parameters").
 
-When the static choice is plain there is nothing to pass, so the instance can only come from the value. Rung G's report splits its dispatcher change the same way: template dispatchers take the call site's instance, and the "dispatcher that is not a template" is row 496.
+When the static choice is plain there is nothing to pass, so the instance can only come from the value. Rung G's report splits its dispatcher change the same way: template dispatchers take the call site's instance, and the "dispatcher that is not a template" is R-496.
 
 ## 5. What the library already does in the same family
 
@@ -128,7 +128,7 @@ When the static choice is plain there is nothing to pass, so the instance can on
 
   `CVReduction.join(a: AnyCovColl, b: AnyCovColl) = a APPCOV b` (`:139`) is statically the plain arm. It works only because dispatch reaches the generic arm and infers `A`, `B` and their join `T` from the values. It is the join of every list comprehension (`BIG <|[\T\]|>`, `List.fss:177-178`, since `ca8d4e241`, 2008-11-04), of every map comprehension (`Map.fss:192`), of `IntMap` (`IntMap.fss:690`) and of `PrefixMap` (`PrefixMap.fss:414`). `tests/CovCollTest.fss:59` calls `Empty[\ZZ32\] APPCOV cc` with `cc: AnyCovColl`.
 
-  The plain arm cannot be rewritten with a `typecase`, because a clause cannot bind the unknown `A`. The library's other way around an overloading choice, overriding on a dotted method (`overload-static-params-ways.md`, way 1), would need generic dotted methods, which neither path dispatches today (rows 21, 495).
+  The plain arm cannot be rewritten with a `typecase`, because a clause cannot bind the unknown `A`. The library's other way around an overloading choice, overriding on a dotted method (`overload-static-params-ways.md`, way 1), would need generic dotted methods, which neither path dispatches today (R-21, R-495).
 - **The pair `=`.** `opr =(a:Any, b:Any)`, body `a SEQV b` (`FortressLibrary.fsi:69`, `.fss:96`), sits beside `opr =[\A,B\](t1:(A,B), t2:(A,B))` and the triple form (`.fsi:2530`, `:2536`, `.fss:4345-4349`), which compare element by element. Measured under walk (`PbgPairEq`, `captures/pair-eq-walk.txt`):
   - `(0.0, 1) = (-0.0, 1)` answers `true` through a static pair type, through `Any`, through a type parameter and nested;
   - the plain arm's body, `p1 SEQV p2`, answers `false`.
@@ -139,7 +139,7 @@ When the static choice is plain there is nothing to pass, so the instance can on
 - **The revival's own gated tests assert way 1** on the compiled path, each through an `Any`-typed variable beside `f(x: Any)`:
   - rung Z's `NatRtDisp`, `NatRtDispSize`, `NatRtDispTrait`, `NatRtDot`, `NatRtExtLit` and `NatRtDispLit`, whose `h[\T\](v: Vec[\T,3\])` reads a type parameter from the value;
   - rung G's own `FirstLoadThreadsRungG`, whose sum is right only if `f[\T\](v: Vt[\T\])` runs for values returned as `Any`;
-  - `XXXTypeBoundDisp` (row 413, home 2) asserts it for a bounded arm and fails today on a code-generation defect.
+  - `XXXTypeBoundDisp` (R-413, home 2) asserts it for a bounded arm and fails today on a code-generation defect.
 
   The list is from `captures/reach-tests.txt` and the tests' `.test` files.
 - **Where the designers departed from Java.** Java resolves overloads statically and erases generics, so a Java program cannot even ask this question. Fortress keeps generics at run time (the instantiating loader, descriptors, rung Z's sizes as descriptors) and dispatches on run-time types, and this question exists because of those two choices.
@@ -168,7 +168,7 @@ In summary, languages that dispatch on run-time argument types (Julia, C# `dynam
 - 2010-02-24, Chase's comment on dispatchers (`OverloadSet.java:2060-2068`): "runtime inference is still necessary ... Runtime inference is only necessary when the occurrences are ALL in variant context", which is section 1's uniqueness result, stated for invariant occurrences.
 - 2011: the Types paper names the case and leaves "inferred dynamically" beyond its scope. In 2011-08, Naden adds dynamic inference to the code generator (`babe99f3b`, `519ad598f`). `Compiled12.invariantInference`, "Test that dynamic inference works as expected", first appears in git at the parentless root `26718e298` (2011-12-06); the commit that created it is behind a severed parent link (`research/authorship.md`).
 - 2012: Welterweight's dispatch semipredicate; Naden's return-type restriction notes (May to July); the restart's overloading chapter.
-- 2026: rung Z's sized dispatch tests (way 1 for sizes); row 413 in home 2; rung G's `FirstLoadThreadsRungG`; row 496 put in home 3 on the unrevised sentence.
+- 2026: rung Z's sized dispatch tests (way 1 for sizes); R-413 in home 2; rung G's `FirstLoadThreadsRungG`; R-496 put in home 3 on the unrevised sentence.
 
 ## 8. The derivation from his principles
 
@@ -180,22 +180,22 @@ In summary, languages that dispatch on run-time argument types (Julia, C# `dynam
   - Way 1 costs a dispatcher test, a descriptor read and a cached instance load, only for calls whose static type is wider than a generic arm's domain.
   - A program that wants no dispatch writes the static type: `PbgStatic`'s first two calls compile to a direct call of the instance.
   - Way 2 costs nothing at run time, but it buys that by changing answers, not by making the same answer faster.
-- **Answer 9** keeps generic-beside-plain legal and asks the revised text to say "with which arm a call gets". **Answer 12** refuses a call whose static choice needs a size the call cannot fix. The run-time counterpart, an arm reached only by dispatch whose parameter no value fixes (row 400 through `Any`), is not covered by either. It is the one place where way 1 needs a rule of its own (way 1's sub-choice c).
+- **Answer 9** keeps generic-beside-plain legal and asks the revised text to say "with which arm a call gets". **Answer 12** refuses a call whose static choice needs a size the call cannot fix. The run-time counterpart, an arm reached only by dispatch whose parameter no value fixes (R-400 through `Any`), is not covered by either. It is the one place where way 1 needs a rule of its own (way 1's sub-choice c).
 
 ## 9. The ways
 
 ### Way 1. The generic arm runs, at the instance the value fixes (the library's own way)
 
 - **What it says.** A generic arm is applicable at run time when some instance within its bounds holds the values, as answer 9 and the conversion judgement word applicability. It then runs at the instance the values fix.
-- **Sources.** Sections 1, 3 and 5; both paths' design; eight gated tests; row 413.
+- **Sources.** Sections 1, 3 and 5; both paths' design; eight gated tests; R-413.
 - **Sub-choices,** needed only where the witness is not unique (section 1):
   - (a) **The least instance** (Welterweight `dispatch.tick:67`). For a bare `T` over number arguments this meets answer 8: the conversion judgement already chose promotion from run-time types for walk (`conversion-overloading-judgement.md:134-136`) and recorded the split with the compiled join (`O2Lone`'s `op(a, aw)`) as a ledger row for batch N's gather.
   - (b) **Naden's restriction.** The instance is also bounded by the static return type where his notes show it matters. Implemented on neither path; phase 5 at the earliest.
-  - (c) **An arm whose parameter no argument fixes** (row 400's shape) is not dispatched from a call that did not fix it. This is the checker's way 13 (`a7f149194`) carried to run time and the run-time half of answer 12. The alternative refuses such a pair at the declaration, the declaration form answer 9's judgement did not take for the library's factories (its option 5).
+  - (c) **An arm whose parameter no argument fixes** (R-400's shape) is not dispatched from a call that did not fix it. This is the checker's way 13 (`a7f149194`) carried to run time and the run-time half of answer 12. The alternative refuses such a pair at the declaration, the declaration form answer 9's judgement did not take for the library's factories (its option 5).
 - **Touches.**
-  - The specification: one sentence in answer 9's specification rung (batch 7b's rung S). The instance of a declaration chosen only at run time is inferred from the arguments' run-time types, as the least instance within its bounds; under instantiation exclusion it is unique wherever the static parameter occurs in a parameter type. Row 496 moves to home 2, rung G's two programs becoming `XXX` compiler tests.
-  - Compiled: the two value-path defects, the `ZZ32` spelling (`RTHelpers.java:174-175`, row 494's remainder) and the unrewritten return-type cast (`OverloadSet.java:1796-1803`). Both are code generation, on phase 5's list with rows 494 and 495. The checker's annotation (`STypesUtil.scala:1101-1130`) is corrected or left as unused.
-  - Walk: row 157, a case for `Any` in `MakeInferenceSpecific`, and the swallowed exception in `bestMatchInternal` narrowed to real non-matches. It is small and could ride with batch 7b's rung W, which already edits `bestMatchInternal`.
+  - The specification: one sentence in answer 9's specification rung (batch 7b's rung S). The instance of a declaration chosen only at run time is inferred from the arguments' run-time types, as the least instance within its bounds; under instantiation exclusion it is unique wherever the static parameter occurs in a parameter type. R-496 moves to home 2, rung G's two programs becoming `XXX` compiler tests.
+  - Compiled: the two value-path defects, the `ZZ32` spelling (`RTHelpers.java:174-175`, R-494's remainder) and the unrewritten return-type cast (`OverloadSet.java:1796-1803`). Both are code generation, on phase 5's list with R-494 and R-495. The checker's annotation (`STypesUtil.scala:1101-1130`) is corrected or left as unused.
+  - Walk: R-157, a case for `Any` in `MakeInferenceSpecific`, and the swallowed exception in `bestMatchInternal` narrowed to real non-matches. It is small and could ride with batch 7b's rung W, which already edits `bestMatchInternal`.
 - **Costs.** No gated test changes. The run-time cost is as in section 8.
 
 ### Way 2. The plain arm runs: a generic arm is dispatched only at the call site's static arguments
@@ -204,7 +204,7 @@ In summary, languages that dispatch on run-time argument types (Julia, C# `dynam
 - **Sources.** The unrevised sentence with `:136-138`; the checker's annotation. The static-only peers run the static choice, but only because they never dispatch on arguments.
 - **Touches.**
   - Compiled: the `skip` variant, 3 lines in `OverloadSet.java` (scope note section 3), which removes the value path.
-  - It turns red: `Compiled12.invariantInference` (all twelve lines, measured under `skip`), rung Z's six sized-dispatch tests (each one's dispatched lines), `FirstLoadThreadsRungG`, and row 413's reading.
+  - It turns red: `Compiled12.invariantInference` (all twelve lines, measured under `skip`), rung Z's six sized-dispatch tests (each one's dispatched lines), `FirstLoadThreadsRungG`, and R-413's reading.
   - Walk cannot implement it without the checker's static choice of each call, which walk does not have. Until it does, the two paths split on every such call.
   - At the switch-over the compiled library's comprehensions stop working (`APPCOV`'s plain arm fails) and the pair `=` answers `SEQV` (`PbgPairEq`: `true` becomes `false` for `(0.0, 1)` against `(-0.0, 1)`).
   - The specification needs a sentence that applicability at run time is at the call's static arguments. That contradicts answer 9's quantified applicability, `:170-175` and `:262-276`, and the conversion judgement's dispatch step.
@@ -236,15 +236,15 @@ In summary, languages that dispatch on run-time argument types (Julia, C# `dynam
 
 - **Way 1.** Everything that speaks to the case gives it: the type group's paper names it, Welterweight formalises it, Naden works it through, and the restart states it. So do the chapter's own applicability passage once the sentence is gone, and the conversion decision Pavol accepted today.
 - **Both paths implement it**, and every measured divergence is a defect already on the ledger or on phase 5's list. The library's comprehensions depend on it, and eight gated tests assert it.
-- **Row 496's "which declaration applies is written nowhere" is true of the committed text read with the sentence.** The sentence is gone. What is really unwritten is the instance of an arm reached only by dispatch. That is one sentence for batch 7b's specification rung: the least instance within the bounds, unique under instantiation exclusion where the parameter occurs in a parameter type. Beside it goes the run-time half of answer 12 for an arm whose parameter nothing fixes.
-- **Row 157 in walk** is a small fix and belongs with batch 7b's rung W.
+- **R-496's "which declaration applies is written nowhere" is true of the committed text read with the sentence.** The sentence is gone. What is really unwritten is the instance of an arm reached only by dispatch. That is one sentence for batch 7b's specification rung: the least instance within the bounds, unique under instantiation exclusion where the parameter occurs in a parameter type. Beside it goes the run-time half of answer 12 for an arm whose parameter nothing fixes.
+- **R-157 in walk** is a small fix and belongs with batch 7b's rung W.
 - **The compiled defects** stay on phase 5's code-generation list.
 
 ## What a judge must still decide
 
 - Whether the conversion decision's dispatch step is read as settling which arm runs, so that this is recorded as its consequence, not as a new decision. My reading is that it is.
 - The instance rule's wording for the three non-unique cases (way 1's sub-choices a to c), and whether Naden's restriction is recorded as future work, as answer 9's judgement already names his design.
-- Where row 157's walk fix lands, and row 496's move from home 3 to home 2 with rung G's two programs as `XXX` tests.
+- Where R-157's walk fix lands, and R-496's move from home 3 to home 2 with rung G's two programs as `XXX` tests.
 
 ## Found on the way, not the question
 

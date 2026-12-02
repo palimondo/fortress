@@ -9,7 +9,7 @@
 - 339: apply, corrected. `:1304-1305` became `:1305-1306`; "a dispatched generic arm too" became "also when dispatch picks a generic overload"; "Run right: ..." became "Workaround: a parameter not of type `T`, or walk."
 - 470: keep, applied as kept (check passes).
 - 514: apply as written (check passes).
-- 604: apply, corrected. Notes replaced by the check's text: the passing calls tied to `VarargsNoTrailingArgument` and the one library's `assert` calls (`Library/String.fss:446-447`, `:486`); "red at the switch-over" explained; the `HeapSequence` sentence and "the body's typing and the export check" dropped (home: history, row 604).
+- 604: apply, corrected. Notes replaced by the check's text: the passing calls tied to `VarargsNoTrailingArgument` and the one library's `assert` calls (`Library/String.fss:446-447`, `:486`); "red at the switch-over" explained; the `HeapSequence` sentence and "the body's typing and the export check" dropped (home: history, R-604).
 - 832: apply, corrected. Claim drops ", under the bound `Object` and the bound `Any` alike"; notes replaced by the check's text (the `Object` case as `U extends Object`, `Any` as `fortress compile`'s bound).
 - 833: apply, corrected. The reproducer sentence replaced by the check's (walk calls `f(B)` for `c: C = D`, not `f(A)`, P-59's limit); "its default" cut.
 - Silent: 69 `choice` upheld (the check passes it; `Shell.java:455-457`).

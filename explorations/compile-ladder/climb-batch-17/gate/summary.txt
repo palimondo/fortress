@@ -127,7 +127,7 @@ system-3/SystemJUTest	165	0	0	0
 # distance     kind wellformed               4 -> 0      (-4)
 # distance     kind typecheck               40 -> 32     (-8)
 # distance     class R3                      2 -> 0      (-2)  return type: other declared-type slips
-# distance     class F1                      4 -> 0      (-4)  reductions: fusion pairs' bound (row 433)
+# distance     class F1                      4 -> 0      (-4)  reductions: fusion pairs' bound (R-433)
 # distance     class I3                      2 -> 0      (-2)  integers in generic code: a numeral where a type parameter is expected
 # distance     class BR                      4 -> 2      (-2)  big operators: a reduction's body typed as the element, not the BigReduction or Comprehension declared
 # distance     class NM                      3 -> 2      (-1)  names the api does not declare (getters and methods of Range, String, Generator)

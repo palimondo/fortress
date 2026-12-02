@@ -5,7 +5,7 @@ Marks: scope, present meaning, evidence, comprehension, ownership, consistency.
 ## 255: rewrite
 - scope pass; present meaning FAIL: reproducer `explorations/apl/rung-6/w02_lib.fss` no longer reproduces the claim, since "Workaround, in place" makes case (b) pass; evidence FAIL: "`AplCore.fss:1674:20-34: CallerViolation`" points at a line that moved (the `requires` is now `AplCore.fss:1698`), and the evidence's run failed on the source path, not on the row (it lacked `explorations/apl/base`; `rung-6/PROBES.md` gives the path); comprehension pass; ownership pass (sibling 218); consistency pass.
 - New line: reproducer `none`, the first run's failure and the workaround in notes, the source path named, pins at c124c6b65.
-- Dropped: the old error position `1674:20-34` (home: history, row 255). Read beyond evidence: `explorations/apl/base/AplCore.fss:1680-1702`, `rung-6/PROBES.md`, `rung-6/REPORT.md:48-56`.
+- Dropped: the old error position `1674:20-34` (home: history, R-255). Read beyond evidence: `explorations/apl/base/AplCore.fss:1680-1702`, `rung-6/PROBES.md`, `rung-6/REPORT.md:48-56`.
 - silent.txt: choice.
 
 ## 430: keep
@@ -20,14 +20,14 @@ Marks: scope, present meaning, evidence, comprehension, ownership, consistency.
 
 ## 436: rewrite
 - scope pass; present meaning pass (XXX green as expected failure at a12ab5c60); evidence FAIL: pins at d4d454f9d are correct but stale by 14 lines, repinned to c124c6b65 (`:3447`, `:3408`, `:3425`, checked); comprehension FAIL: no workaround; ownership pass; consistency pass (P-78, POSITIONS.md:86, FACTS.md:187; F-243's "clears 2" is about distance sites, not the bug).
-- Added a workaround (a `seq` loop from the group's `zero`). Dropped: "Detail: `compile-ladder/rung-library-distribute/REPORT.md` section 5" and "its `where` a `coerces` constraint" wording shortened (home: history, row 436; the B.4 pointer stays).
+- Added a workaround (a `seq` loop from the group's `zero`). Dropped: "Detail: `compile-ladder/rung-library-distribute/REPORT.md` section 5" and "its `where` a `coerces` constraint" wording shortened (home: history, R-436; the B.4 pointer stays).
 
 ## 479: keep
 - All pass. `CompilerLibrary.fss:311` at 052a7c3fe still reads `opr IN(x:ZZ32, self): Boolean = false` at the base; `FilteredRange` moved 426 to 424 (two lines dropped above), pinned to its commit. Sibling 481 in this chunk, a different operator: not a duplicate.
-- FACTS.md:189 says the compiled range "`IN` and `=` are always `false` (rows 479, 481)": for `=` it is identity now (row 481); a FACTS correction owed, not a row change.
+- FACTS.md:189 says the compiled range "`IN` and `=` are always `false` (R-479, R-481)": for `=` it is identity now (R-481); a FACTS correction owed, not a row change.
 
 ## 481: rewrite
-- comprehension FAIL: "its always-false top-level `=` is gone since climb batch 21b" and "(climb batch 21b's review-routed.1)" are batch story. Rewritten to state the mechanism (no range object overrides `Equality`'s identity `=`) and the owed test without batches. Citations hold at the base. Dropped: the batch names (home: history, row 481). Consistency: FACTS.md:189 as above.
+- comprehension FAIL: "its always-false top-level `=` is gone since climb batch 21b" and "(climb batch 21b's review-routed.1)" are batch story. Rewritten to state the mechanism (no range object overrides `Equality`'s identity `=`) and the owed test without batches. Citations hold at the base. Dropped: the batch names (home: history, R-481). Consistency: FACTS.md:189 as above.
 
 ## 603: rewrite
 - evidence FAIL: `:3565-3577`, `:3585-3586` and `:58` were read against `ExportChecker.scala`, ambiguous, and stale; repinned to `FortressLibrary.fss:4319-4320`, `:3751-3762`, `:3771-3772` and `RangeDeclarations.fss:58` at c124c6b65 (checked: `SimpleMappedSeqIndexed extends { SequentialGenerator[\F\], Indexed[\F,I\] }`; `MappedGenerator` absent from FortressLibrary.fsi). The reproducer pins today's wrong string, so it reproduces the claim; spec silent, not an XXX. Added workaround (compare elements). Dropped "or accept the string" (home: history). Full ExportChecker path shortened to the file name. silent.txt: defect. FACTS.md:79 agrees.
@@ -36,7 +36,7 @@ Marks: scope, present meaning, evidence, comprehension, ownership, consistency.
 - evidence FAIL: `RangeInternals.fss:687-722`, `:715-719` at 052a7c3fe no longer hold the cited words at the base; repinned to `:873-877` (atMost, `opr IN` with `stride DIVIDES (r-n)`) and String's `narrowToRange(r0)` to `FortressLibrary.fss:4383`. Added workaround `[0:3:2]`. XXX test green as expected failure at a12ab5c60. FACTS.md:80 agrees. Overlap 674 (outside run) is a different defect (the api's advice), no pair.
 
 ## 659: rewrite
-- evidence FAIL: pin b28e3e7e1 is not in the base's history; `RangeInternals.fss:590-591` and `:217` no longer hold the cited code. Repinned to `:639-640` and `:207-208` at c124c6b65. comprehension FAIL: "before batch 11 the run stopped ... at `:217`" and "Unchanged by batch 12's rung R" are story; no workaround. RangeInternals.fss is unchanged since the row's commit abe8b0342 (in base), so the run's output stands. Dropped: the pre-batch-11 Unification error (home: history, row 659). Added workaround. silent.txt: defect.
+- evidence FAIL: pin b28e3e7e1 is not in the base's history; `RangeInternals.fss:590-591` and `:217` no longer hold the cited code. Repinned to `:639-640` and `:207-208` at c124c6b65. comprehension FAIL: "before batch 11 the run stopped ... at `:217`" and "Unchanged by batch 12's rung R" are story; no workaround. RangeInternals.fss is unchanged since the row's commit abe8b0342 (in base), so the run's output stands. Dropped: the pre-batch-11 Unification error (home: history, R-659). Added workaround. silent.txt: defect.
 
 ## 661: rewrite
 - evidence FAIL: `.fsi:2391`, `:2163` and `.fss:4686` moved; repinned to `.fsi:2421`, `:2189`, `.fss:4944`. comprehension FAIL: "which batch 12 rung S rewrote over" is story; restated as what the line is now. Sibling 514 is in another chunk, a different library (compiler library): already siblings, no pair.

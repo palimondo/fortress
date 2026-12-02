@@ -1,11 +1,11 @@
-<!-- A design review for the curator's decision on how a number compared by `=` with a numeral of the same value comes to answer `true` on both paths under the static numerals (ledger rows 973 and 966, F-346, F-341, review-queue item 487), written 2026-11-10 by a Fable review worker on the code of `9a0f69e01a` (base build `/home/user/fortress-base31`, a worktree seeded from it): a primer, where each path stands with runs, one measurement of the compiled checker against the one library, how the library avoids the question for `+` and `<`, why it declares `=` over `Any`, the team's sources, the peers, six ways with what each changes, sees, keeps, bends and costs, how they weigh, and the recommendation. Nothing in the original tree and no entry of the record was edited; every run used a worktree of its own. -->
+<!-- A design review for the curator's decision on how a number compared by `=` with a numeral of the same value comes to answer `true` on both paths under the static numerals (ledger R-973 and R-966, F-346, F-341, review-queue item 487), written 2026-11-10 by a Fable review worker on the code of `9a0f69e01a` (base build `/home/user/fortress-base31`, a worktree seeded from it): a primer, where each path stands with runs, one measurement of the compiled checker against the one library, how the library avoids the question for `+` and `<`, why it declares `=` over `Any`, the team's sources, the peers, six ways with what each changes, sees, keeps, bends and costs, how they weigh, and the recommendation. Nothing in the original tree and no entry of the record was edited; every run used a worktree of its own. -->
 
 # A number `=` a numeral: the ways to `true`, for your decision
 
 This review is for you, the curator. The result is not in question: your design gives `u = 0` the answer `true` for a zero `u: NN32` (`explorations/coordinator/postmortem-2026-11-09-numerals/design-snapshot.md`, section 11). The question is by which rule or which library text both paths get there.
 
 - **Tree.** The code of `9a0f69e01a`. `main` moved while I worked, but `git diff --stat 9a0f69e01a HEAD -- ProjectFortress Library` is empty at `0a6abca6f0`.
-- **What it builds on.** Rows 973 and 966, F-346, F-341, the static numerals probe's question 1 (`explorations/compile-ladder/plan-30/probes/draft-numerals.md`, section 13), climb batch 29b's point for you (`explorations/coordinator/CLIMB-BATCH-29b.md`, "The point for him in the morning") and its review (`explorations/reviews/batch-29b-review.md`, section 2).
+- **What it builds on.** R-973 and R-966, F-346, F-341, the static numerals probe's question 1 (`explorations/compile-ladder/plan-30/probes/draft-numerals.md`, section 13), climb batch 29b's point for you (`explorations/coordinator/CLIMB-BATCH-29b.md`, "The point for him in the morning") and its review (`explorations/reviews/batch-29b-review.md`, section 2).
 - **What is new here.** One measurement that the record held only by reading: what the compiled checker does with `u = 0` against the one library (section 2.3). Three kin cases run on both paths: a program's own number type, a value typed `Any` or `Number`, a `case` clause. Two probes of ways: the library without its `=` over `Any` (way A), and a generic fallback (way E).
 
 **Words used in this review**
@@ -67,7 +67,7 @@ For `u: NN32 = 0`, `h: QQ = 1/2`, `y: Byte = 7` (a program's own value object wi
     z = 0: true           x = 0 (RR64): true   0 = 0.0: true        1/2 = 0.5: true
     u + 0 = u: true       u < 0: false         u <= 0: true         u CMP 0: EqualTo
 
-The first four are the record's (rows 973 and 966, F-346, F-341). The rest are new: a program's own number type has the same defect; a value typed `Any` or `Number` answers `false`; two numerals fold to `true` before anything runs (P-173); `<`, `<=`, `CMP` and `+` are right.
+The first four are the record's (R-973 and R-966, F-346, F-341). The rest are new: a program's own number type has the same defect; a value typed `Any` or `Number` answers `false`; two numerals fold to `true` before anything runs (P-173); `<`, `<=`, `CMP` and `+` are right.
 
 A kin that the record does not hold: `case u of 0 => "zero"; else => "other" end` answers `"other"` under walk. A `case` clause compares by `=`.
 
@@ -104,7 +104,7 @@ In the checker, the numeral's own type lies below `Number`, so below `Any`: the 
 
 ### 2.4 Before and after the switch-over, with nothing built
 
-- Before: walk `false`, compiled `true`. The two paths disagree (rows 973, 966).
+- Before: walk `false`, compiled `true`. The two paths disagree (R-973, R-966).
 - After: both `false`. The paths agree, against your design, and `NumeralStaticDesignCompiled`'s assertion of `u = 0` fails.
 
 ## 3. How the library avoids the question elsewhere, and why `=` is different
@@ -158,16 +158,16 @@ Every way is listed before any is weighed. Each must also say what happens to `=
 - **Sees.** `u = 0`, `0 = u`, `h = 0.5`, `y = 7`: `true`. `u =/= 0`: `false`. `a = 0` for `a: Any`: a static error, no declaration. Two values of types that no coercion joins, as a `ZZ64` and an `RR64`: a static error, where today the answer is `false`.
 - **Keeps.** P-46, P-49, P-173, P-174, P-59. It is the Draft's library and the prelude's.
 - **Bends.** P-168 ("Where a type declares no `=`, `=` is strict equivalence"): a value object without its own `=` is no longer comparable by `=`. P-165 and F-324: "otherwise by the fallback" becomes an error. F-280 changes form.
-- **Cost.** Measured on a scratch copy of the library with only the fallback `=` struck: the checker reports 19 type errors in 13 places of the `FortressLibrary` component alone, such as `Could not check call to operator =`, and that count is a floor, since the checker stops a block at its first failing statement (row 474). The other library components, the tests and every generic program come on top. Several rungs, and a redesign of the library's generic comparisons.
+- **Cost.** Measured on a scratch copy of the library with only the fallback `=` struck: the checker reports 19 type errors in 13 places of the `FortressLibrary` component alone, such as `Could not check call to operator =`, and that count is a floor, since the checker stops a block at its first failing statement (R-474). The other library components, the tests and every generic program come on top. Several rungs, and a redesign of the library's generic comparisons.
 
 ### Way B. A numeral goes to the most specific declaration that takes it; the default is the last resort
 
 - **The rule.** At a call, a numeral is applicable to a parameter that fixes no type, at its default, and to a parameter whose type declares a coercion from the numeral's type, by that coercion. Among the applicable declarations the most specific runs. Where two of them are not ordered, the one that the default fits runs (the tie rule that exists, `Specification/basic/inference.tex:302-345`). Only the numeral's own conversion ranks so; a value's coercion stays as P-46 has it. This is the probe's solution (a).
 - **Changes.** The checker: where a call has a numeral argument, the attempt by subtyping and the attempt by the numeral's coercion are compared, in `Functionals.scala`. Walk: the same comparison in `bestMatchForNumeralsInternal`. The library: `=/=` must reach a type's own `=`, so `Equality[\T\]` gains `opr =/=(self, other:T)`, which the Draft's sentence on `=/=` grounds. The specification: `conversions-coercions.tex:107-117` and the Appendix I effect.
-- **Sees.** `u = 0`, `0 = u`, `h = 0.5`, `y = 7`: `true`, at the type's own `=`, the numeral made once at that type (P-176). `u =/= 0`: `false`, for a type that extends `Equality[\T\]`, as the library's number types do; a program's type that does not extend it keeps the catch-all `=/=` (row 807's limit, which this way does not move). `a = 0`: `false`, the fallback at the default. Also: `k(5)` for `k(x: Any)` beside `k(x: NN32)` runs the `NN32` declaration, where today it runs `k(x: Any)`. `gg(5, w)` of P-173 still runs the `ZZ32` declaration. `x^2` is unchanged: `^` over `(RR64, RR64)` is not more specific than `^` over `(RR64, AnyIntegral)`.
+- **Sees.** `u = 0`, `0 = u`, `h = 0.5`, `y = 7`: `true`, at the type's own `=`, the numeral made once at that type (P-176). `u =/= 0`: `false`, for a type that extends `Equality[\T\]`, as the library's number types do; a program's type that does not extend it keeps the catch-all `=/=` (R-807's limit, which this way does not move). `a = 0`: `false`, the fallback at the default. Also: `k(5)` for `k(x: Any)` beside `k(x: NN32)` runs the `NN32` declaration, where today it runs `k(x: Any)`. `gg(5, w)` of P-173 still runs the `ZZ32` declaration. `x^2` is unchanged: `^` over `(RR64, RR64)` is not more specific than `^` over `(RR64, AnyIntegral)`.
 - **Keeps.** P-173 (the default "where nothing fixes a type"; a parameter is a place that fixes one), P-174 (no pairs), P-176, P-168 and the fallback, P-165, F-324, P-59, P-12.
 - **Bends.** P-46's sentence, for numerals: a numeral's conversion does change which declaration runs when the fallback already fits. P-49's order, for a call with a numeral: the first attempt is no longer kept as it stands.
-- **Cost.** One rung: the checker and walk change, `Equality`'s `=/=`, the two expected-failure tests promoted (`tests/XXXNumeralEqualsNumberWalk.fss`, `XXXNotEqualNumeral.fss`), the specification. Its first probe must list the library's overload sets where one position has both a catch-all type and a number type other than the default's, since each of those changes its choice for a numeral. A timing choice inside it: walk can wait for P-12 and take the checker's choice then, which leaves rows 973 and 966 open under walk until P-12.
+- **Cost.** One rung: the checker and walk change, `Equality`'s `=/=`, the two expected-failure tests promoted (`tests/XXXNumeralEqualsNumberWalk.fss`, `XXXNotEqualNumeral.fss`), the specification. Its first probe must list the library's overload sets where one position has both a catch-all type and a number type other than the default's, since each of those changes its choice for a numeral. A timing choice inside it: walk can wait for P-12 and take the checker's choice then, which leaves R-973 and R-966 open under walk until P-12.
 
 ### Way C. The other operand fixes the numeral's type
 
@@ -193,7 +193,7 @@ Every way is listed before any is weighed. Each must also say what happens to `=
 - **So it also changes** the checker (the union above) and walk (promotion with a numeral). Both are departures from P-74 as it stands, whatever way is chosen (section 9).
 - **Sees.** As way B for the brief's cases. One more effect: two numbers of different types that share a coercion target, as an `NN32` and a `ZZ32`, both of which convert to `ZZ64`, would compare by value at that target, where today the fallback answers `false`.
 - **Keeps.** P-46 and P-49 as written, P-173, P-174, P-168's meaning. **Bends.** P-165's sentence "only where a coercion carries one into the other": equality reaches wherever promotion does. F-324's 42 pair declarations become redundant.
-- **Cost.** One rung for the two promotion repairs and the library text, with a risk the others lack: every comparison in generic code, as a list's element by element, then calls a generic function, which the compiled path instantiates by its class loader per type. Row 537 (two generic declarations of one name) is near it.
+- **Cost.** One rung for the two promotion repairs and the library text, with a risk the others lack: every comparison in generic code, as a list's element by element, then calls a generic function, which the compiled path instantiates by its class loader per type. R-537 (two generic declarations of one name) is near it.
 
 ### Way F. `=` by value between every number type and the defaults' types
 
@@ -244,8 +244,8 @@ Every way is listed before any is weighed. Each must also say what happens to `=
 
 **Defects.** None repaired, by the brief. Measured and not in the ledger, for whoever files them:
 
-1. Under walk, `case u of 0 => ...` takes the `else` clause for a zero `u: NN32`; compiled on the prelude it takes the clause. Kin of row 973, same cause.
-2. Under walk, a program's own number type has row 973's defect: `y = 7` and `7 = y` are `false` for `y: Byte = 7` with a numeral coercion and its own `=`; compiled on the prelude both are `true`. Row 973 names only the library's types.
+1. Under walk, `case u of 0 => ...` takes the `else` clause for a zero `u: NN32`; compiled on the prelude it takes the clause. Kin of R-973, same cause.
+2. Under walk, a program's own number type has R-973's defect: `y = 7` and `7 = y` are `false` for `y: Byte = 7` with a numeral coercion and its own `=`; compiled on the prelude both are `true`. R-973 names only the library's types.
 3. Under walk, a generic call does not promote a numeral with a radix point beside a `QQ`, nor a numeral beside a program's number type: `same(h, 0.5)`, `same(q, 0.1)` and `same(y, 7)` run `SEQV` on two types. P-74 gives `QQ` and `Byte`. Compiled is not measured for `QQ`.
 4. Against the one library, the checker instantiates `same[\T\](a: T, b: T)` on `(u, 0)` for `u: NN32` at `T` = the union of `NN32` and `NaturalNumeral[\1,10,0\]`, and converts nothing, where it instantiates at `QQ`, `RR32` and `Byte` for those types. A static argument holds a numeral type, which P-174 does not allow. On the prelude the compiled run of the same call prints `true`.
 

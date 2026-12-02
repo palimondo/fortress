@@ -44,7 +44,7 @@ The specification spells the wrap, and says plain arithmetic throws. "For intege
 
 D follows this exactly, including ℤ's shared natives. The unsigned widths are the specification's "fixed-size integers" too, so their wrapping operators follow the same sentence.
 
-The one gap is unary ∔, listed on ℤ (`basic-integers.tex:351-358`) and not declared. The library has no unary `+` either. It is row 429, a candidate with nothing to do now. Pavol's decision did not name it (`POSITIONS.md:81`).
+The one gap is unary ∔, listed on ℤ (`basic-integers.tex:351-358`) and not declared. The library has no unary `+` either. It is R-429, a candidate with nothing to do now. Pavol's decision did not name it (`POSITIONS.md:81`).
 
 The precedence rule is honoured. The three operators relate only to one another (`Specification/appendices/operators.tex:213-224`), and with no stated relation there is none (`:27-29`), so every respelled expression is fully parenthesised.
 
@@ -54,7 +54,7 @@ No finding against the specification.
 
 Three team sources declare these operators, and D follows all three:
 - the 2007 draft number api puts ∔ ∸ ⨰ on ℤ beside each plain operator, with ℤ a `CommutativeRing` under them (`Library/incomplete/basic/Fortress.Number.fsi:84-125`);
-- the 2011 compiler prelude gives every integer type a wrapping native per operator beside the checked one (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:672-681`, `:766-775`), but with the spellings reversed, `BOX…` wrapping and `DOT…` saturating (row 348);
+- the 2011 compiler prelude gives every integer type a wrapping native per operator beside the checked one (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:672-681`, `:766-775`), but with the spellings reversed, `BOX…` wrapping and `DOT…` saturating (R-348);
 - the specification's listing (`basic-integers.tex:351-409`).
 
 D takes the binding shape of the 2011 prelude and the spelling of the specification. In the one library D follows the layout of `+` in each trait: each new operator directly after its plain one. On ℤ it shares natives the way `DOT`, `TIMES` and juxtaposition already share `BigNum$Mul`.
@@ -84,9 +84,9 @@ One observation, by reading and not run. The compiled path's literal folder trea
 - **Built twice.** No. The wrapping classes have the same bodies as today's natives only until rung O checks the old ones in place.
 - **The library's way.** Yes, throughout.
 - **What reached Pavol.** D's small items went to the ledger on his word (`POSITIONS.md:114`), and each one reached the next brief:
-  - row 428, `QQ`'s `<`, was fixed by batch 6's rung F (ledger row 428);
-  - row 427, the demo `HeapShakedown`, is in rung O's brief (`explorations/coordinator/CLIMB-BATCH-6.md:193`);
-  - row 430 is why O's comparison lists `XXXInheritedOverload` as unstable (`CLIMB-BATCH-6.md:191`).
+  - R-428, `QQ`'s `<`, was fixed by batch 6's rung F (ledger R-428);
+  - R-427, the demo `HeapShakedown`, is in rung O's brief (`explorations/coordinator/CLIMB-BATCH-6.md:193`);
+  - R-430 is why O's comparison lists `XXXInheritedOverload` as unstable (`CLIMB-BATCH-6.md:191`).
 
   One sentence in D's report is a correction of his words: his fifth answer named "the wrapping products" of `UnsignedTest`, and D found none that wraps. The products are exact, and the wrap is the `-x1` beside them, which D respelled (rung D `REPORT.md` section 5). D's reading is right. This is a line for the record, not for him.
 
@@ -145,9 +145,9 @@ The form is the team's layered form for 1.0 and 2009, which Pavol took (`POSITIO
 ### The global questions
 
 - **Later phases.** No conflict with the switch-over, the arrays or unboxing. Two small couplings with phase 3:
-  - Four passages state how far the compiled checker enforces the rule (`types-vals-vars.tex:246-248`, `traits.tex:316-318`, `Specification/fortress/preamble.tex:59`, `Specification/appendices/changes.tex:90-97`). Each time phase 3 closes row 406 (`bool`) or row 414 (a static parameter as the argument), those four must be edited and the PDF rebuilt. Rows 406 and 414 point there, so it will not be lost.
+  - Four passages state how far the compiled checker enforces the rule (`types-vals-vars.tex:246-248`, `traits.tex:316-318`, `Specification/fortress/preamble.tex:59`, `Specification/appendices/changes.tex:90-97`). Each time phase 3 closes R-406 (`bool`) or R-414 (a static parameter as the argument), those four must be edited and the PDF rebuilt. R-406 and R-414 point there, so it will not be lost.
   - The team kept implementation status in draft-only notes (`\note{... not yet supported}`, `Specification/basic/traits.tex:15-16`; empty in a release build, `fortress.tex:35-36`). S's status sentences print in the release build. Pavol's S1 put the change callouts in every build, but not status lines about the checker in particular. This is a small departure, defensible as honesty about the implementation.
-- **Row 331.** Pavol's decision on row 331 (2026-09-21) gated the bare `Nothing` on "where clauses binding a type variable in an extends clause" (`POSITIONS.md:49`). S's sentence forbids that gate outright. The judgement proposed re-gating it on static-argument inference, and that is parked (`PLAN.md:120`). The record knows this. It is one more reason the where-clause sentence should be narrowed or its breadth recorded as chosen.
+- **R-331.** Pavol's decision on R-331 (2026-09-21) gated the bare `Nothing` on "where clauses binding a type variable in an extends clause" (`POSITIONS.md:49`). S's sentence forbids that gate outright. The judgement proposed re-gating it on static-argument inference, and that is parked (`PLAN.md:120`). The record knows this. It is one more reason the where-clause sentence should be narrowed or its breadth recorded as chosen.
 - **Built twice.** Appendix I and the decision record both quote the originals. That is Pavol's S1, not a rung's choice.
 - **The library's way.** Yes, for every replacement.
 - **What reached Pavol.** The calculi stop reached him and was answered (`POSITIONS.md:116`). The where-clause sentence's breadth did not, because no one saw it as a choice.
@@ -169,7 +169,7 @@ Every revised passage carries a decision of Pavol's or the team's later Types ch
 - A size read as a value compiled to one `CONST.Nat` call that the loader replaces by the numeral (`CodeGen.java:5987-6008`; `MethodInstantiater.java:225-241`).
 - Sizes counted as closures' free static parameters (`ProjectFortress/src/com/sun/fortress/compiler/codegen/FreeVarTypes.java:32`, `:106-166`).
 - An atomic serial-number counter (`ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/RTTI.java:19`).
-- Row 402's case in `cP` for two different literal sizes (`TypeAnalyzer.scala:463`).
+- R-402's case in `cP` for two different literal sizes (`TypeAnalyzer.scala:463`).
 
 ### Standard 1: the specification
 
@@ -195,7 +195,7 @@ Two local devices, both small and argued:
 
 One workaround sits in the dispatcher: `OverloadSet.java:1461` skips the `extends Object` bound for `nat` and `int` parameters.
 - That bound comes from Steele's change of 2012-05-28, "static parameters now have implicit bound of Object if none given" (`91e71e62e`). It was meant for type parameters. A size has no type bound (`trait-parameters.tex:66-90`).
-- So the skip is right in effect, and the real fix is at the desugarer for size kinds (row 412).
+- So the skip is right in effect, and the real fix is at the desugarer for size kinds (R-412).
 - When phase 3 takes up that setting's errors (`explorations/perf-probes/prelude/switch-over-distance.md:20`), Z's skip becomes dead code. That is harmless.
 
 ### Standard 3: the design record
@@ -206,35 +206,35 @@ One workaround sits in the dispatcher: `OverloadSet.java:1461` skips the `extend
 
 ### The global questions
 
-- **The switch-over gets shorter.** W1 measured 12 of the one library's overload sets refused by the dispatch generator for "a size in an overload arm" (`switch-over-distance.md:18`). Z's dispatcher leaf (row 411) is what removes that refusal. Z's decision 9 also kept its gated tests neutral between the two libraries, so the switch-over will not turn them red (rung Z `REPORT.md` section 4).
+- **The switch-over gets shorter.** W1 measured 12 of the one library's overload sets refused by the dispatch generator for "a size in an overload arm" (`switch-over-distance.md:18`). Z's dispatcher leaf (R-411) is what removes that refusal. Z's decision 9 also kept its gated tests neutral between the two libraries, so the switch-over will not turn them red (rung Z `REPORT.md` section 4).
 - **Arrays and unboxing.**
   - A size read as a value is an `FIntLiteral` box, built after an `LDC` of the number in the stamped class. A literal is compiled the same way, so phase 6's unboxing by static type must cover both or neither, and the number is a constant the JIT sees (`explorations/reviews/size-runtime-design-brief.md:105`). No conflict.
   - The size range is a live question for the array design, since a JVM array's length is an `int`.
 - **Built twice.** The three-branch literal emission now lives in two places: `CodeGen.forIntLiteralExpr` (`CodeGen.java:3875-3910`) and the loader's `Nat` case (`MethodInstantiater.java:225-241`).
   - The run-time package must not depend on the compiler (`ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java:13-16`), but the compiler may call the run-time package.
-  - So one static helper in `runtimeSystem` could serve both. A later change to how a literal is emitted, such as phase 6's unboxing or a width rule like row 317's, would otherwise have to be made twice.
+  - So one static helper in `runtimeSystem` could serve both. A later change to how a literal is emitted, such as phase 6's unboxing or a width rule like R-317's, would otherwise have to be made twice.
   - Small, optional. Nothing must be undone.
 - **What Z found beyond its scope, and where it sits.** Z's skeptics and repair round found three compiled-path defects that types share with sizes and that predate Z:
-  - Row 417: the class loader's first load of an instantiated closure class races. A parallel `for` that dispatches a generic arm over eight instantiations fails 5 of 5 compiled runs at four threads.
-  - Row 419: a parallel task in a generic declaration is not made generic over its free static parameters. A 13-line fix is written and shown working on both forms, not landed (`explorations/compile-ladder/rung-size-runtime/probes/xxx-task-red-demo-fix.patch`).
-  - Row 420: a generic method of a generic object that builds instances over both the object's and its own static parameters fails at load.
+  - R-417: the class loader's first load of an instantiated closure class races. A parallel `for` that dispatches a generic arm over eight instantiations fails 5 of 5 compiled runs at four threads.
+  - R-419: a parallel task in a generic declaration is not made generic over its free static parameters. A 13-line fix is written and shown working on both forms, not landed (`explorations/compile-ladder/rung-size-runtime/probes/xxx-task-red-demo-fix.patch`).
+  - R-420: a generic method of a generic object that builds instances over both the object's and its own static parameters fails at load.
 
   By reading, the one library uses the shapes two of these fail on:
-  - `iaf[\R, T extends R, A extends T, B extends T\]` calls `initArrayFrom[\R,B\]` in the second front of an `also` block (`Library/CovariantCollection.fss:50-55`), row 419's shape. `aaf` does the same at `:64-69`.
-  - `Indexed`'s `map[\R\]` builds `SimpleMappedIndexed[\E,R,I\]` over the trait's `E` and `I` and its own `R` (`Library/FortressLibrary.fss:1805`), row 420's shape.
+  - `iaf[\R, T extends R, A extends T, B extends T\]` calls `initArrayFrom[\R,B\]` in the second front of an `also` block (`Library/CovariantCollection.fss:50-55`), R-419's shape. `aaf` does the same at `:64-69`.
+  - `Indexed`'s `map[\R\]` builds `SimpleMappedIndexed[\E,R,I\]` over the trait's `E` and `I` and its own `R` (`Library/FortressLibrary.fss:1805`), R-420's shape.
   - Whether the switch-over reaches these was not checked. W1 could not have seen them, because it compiled and did not run.
 
-  Row 417 hits any compiled program that first reaches generic dispatch on several threads at once. microGPT compiled will be such a program, because the compiled `for` is already parallel (`explorations/c4-parallelism.md:404-410`).
+  R-417 hits any compiled program that first reaches generic dispatch on several threads at once. microGPT compiled will be such a program, because the compiled `for` is already parallel (`explorations/c4-parallelism.md:404-410`).
 
-  None of the three is in the plan. Phase 5 lists rows 304 and 340 as its code-generation holes (`PLAN.md:70`), phase 4 lists natives and names (`PLAN.md:61-62`), and batch 6's manifest carries none of them.
+  None of the three is in the plan. Phase 5 lists R-304 and R-340 as its code-generation holes (`PLAN.md:70`), phase 4 lists natives and names (`PLAN.md:61-62`), and batch 6's manifest carries none of them.
 - **What reached Pavol.** Z's report ends with a list for him (rung Z `REPORT.md` section 13), and its judge with another (`JUDGE.md:269-287`):
   - the size range;
-  - the gap in the gate for a defect that shows only above one thread (row 417);
+  - the gap in the gate for a defect that shows only above one thread (R-417);
   - two 2012-tree files outside the brief's list;
   - the lookup cost;
-  - row 419's fix, measured and not landed.
+  - R-419's fix, measured and not landed.
 
-  The handover says these "go to Pavol" (`explorations/microgpt-run-c-handover.md:17`). There is no entry for any of them in POSITIONS, in the plan, or in batch 6's manifest. The gate's thread count has been on his list of smaller items since 2026-09-20 (`explorations/coordinator/postmortem-2026-09-19/held-list.md:40`). Row 417 is the first concrete defect that shows why it matters.
+  The handover says these "go to Pavol" (`explorations/microgpt-run-c-handover.md:17`). There is no entry for any of them in POSITIONS, in the plan, or in batch 6's manifest. The gate's thread count has been on his list of smaller items since 2026-09-20 (`explorations/coordinator/postmortem-2026-09-19/held-list.md:40`). R-417 is the first concrete defect that shows why it matters.
 
 ### Verdict: in the spirit
 
@@ -244,11 +244,11 @@ Design B and the factory are Pavol's. Z built them from the team's own factory, 
 
 Each has what it would take to fix.
 
-1. **Three compiled-path defects that Z found are on the path of the switch-over and of microGPT's parallel run, and the plan does not list them.** Row 417 is a class-loader race at four threads. Row 419 is a parallel task in a generic declaration. Row 420 is a generic method that builds over two sets of parameters. By reading, the one library uses the shapes of 419 and 420 (`Library/CovariantCollection.fss:50-55`, `Library/FortressLibrary.fss:1805`).
-   - Fix: name them in phase 4's design. Land row 419's written 13-line fix as one rung with a gate run. Locate row 420's site. Give row 417 its own rung: a lock around the first load, shown free of deadlock.
+1. **Three compiled-path defects that Z found are on the path of the switch-over and of microGPT's parallel run, and the plan does not list them.** R-417 is a class-loader race at four threads. R-419 is a parallel task in a generic declaration. R-420 is a generic method that builds over two sets of parameters. By reading, the one library uses the shapes of 419 and 420 (`Library/CovariantCollection.fss:50-55`, `Library/FortressLibrary.fss:1805`).
+   - Fix: name them in phase 4's design. Land R-419's written 13-line fix as one rung with a gate run. Locate R-420's site. Give R-417 its own rung: a lock around the first load, shown free of deadlock.
    - Cost: about three small rungs. Doing them before the switch-over is cheaper than meeting them inside it.
-2. **The gate cannot hold a defect that shows only above one thread.** Compiled tests run at one thread. The four-thread stage runs only the `atomic` programs, and an expected-failure test there would turn it red. Row 417 has no gated home for that reason.
-   - Fix: a JUnit test that drives the loader from several threads, which gives row 417 a home now. Later, a four-thread compiled track.
+2. **The gate cannot hold a defect that shows only above one thread.** Compiled tests run at one thread. The four-thread stage runs only the `atomic` programs, and an expected-failure test there would turn it red. R-417 has no gated home for that reason.
+   - Fix: a JUnit test that drives the loader from several threads, which gives R-417 a home now. Later, a four-thread compiled track.
    - Cost: one small rung for the JUnit test. The track is a gate decision of its own, on his list since 2026-09-20.
 3. **A size's range was decided by a judge and not shown to him.** A size read as a value is exact at any magnitude, gated up to 2^64-1. The specification says a nat parameter appears where an ℕ32 variable can.
    - Default: keep it, since it matches the checker's own typing, and take it up again with the array design, where lengths are `int`.
@@ -263,14 +263,14 @@ Each has what it would take to fix.
 - D's declarations are unread by the checker so far. The full measurement after batch 6 should be read by operator family.
 - `PLAN.md:61`'s native counts were measured before D's 20 bindings. All 20 have compiled helpers.
 - Z's literal emission exists twice. One helper in `runtimeSystem` would make it once.
-- S's status sentences about the checker print in the release build, where the team kept status in draft-only notes. Rows 406 and 414 point at the four passages.
-- Rows 406 and 414 cite Appendix I's coverage sentence as `Specification/appendices/changes.tex:84-91`. Batch 6's rung T moved it to `:90-97`.
+- S's status sentences about the checker print in the release build, where the team kept status in draft-only notes. R-406 and R-414 point at the four passages.
+- R-406 and R-414 cite Appendix I's coverage sentence as `Specification/appendices/changes.tex:84-91`. Batch 6's rung T moved it to `:90-97`.
 - The `Tuple` passage was changed though the rule does not require it. The change is honestly labelled, and was the rung's call by the judgement's word.
 - Batch 5 was pushed before rung S's reserved stop was answered. The record says so. Whether Pavol was told is not on record.
 
 ## What went right, globally
 
-- D's items travelled. Every row D opened reached batch 6's brief or was fixed there (rows 427, 428, 430).
+- D's items travelled. Every row D opened reached batch 6's brief or was fixed there (R-427, R-428, R-430).
 - Batch 6's flattening kept D's lines, as the plan's split into two batches intended (`PLAN.md:19`).
 - S deferred the number chapters and batch 6's rung T wrote them, so the specification never ran ahead of the library.
 - Z's cross-rung dependency on S was foreseen in the manifest, handled at the gather, and repaired in four passages at the review.
@@ -278,5 +278,5 @@ Each has what it would take to fix.
 ## What I did not do
 
 - Built nothing, ran no program, edited no source, library, test, ledger or record file.
-- Did not measure the literal ∔ split, or whether the switch-over reaches rows 419 and 420 through `CovariantCollection` and `Indexed.map`. Both are stated as by reading.
+- Did not measure the literal ∔ split, or whether the switch-over reaches R-419 and R-420 through `CovariantCollection` and `Indexed.map`. Both are stated as by reading.
 - Did not review batch 6, except where it changed what batch 5 landed.

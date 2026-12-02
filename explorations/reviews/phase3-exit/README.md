@@ -17,7 +17,7 @@ The files stay in the homes that their kinds have: reviews under `explorations/r
 **Files.**
 - `reviews/phase3-exit/decisions-evidence.md`: the decisions against the designers' word (Opus, 10-24).
 - `reviews/phase3-exit/zero-audit.md`: the zero, measured again (Opus, 10-24).
-- `perf-probes/export-abstract-codegen/REPORT.md`: row 816's probe, an input from before the hold (Opus, 10-24).
+- `perf-probes/export-abstract-codegen/REPORT.md`: R-816's probe, an input from before the hold (Opus, 10-24).
 - `reviews/foundations/bound-archaeology.md`: the history of the implicit bound (Sonnet, 10-26).
 - `perf-probes/bound-any-compiled/REPORT.md`: the bound `Any` on the compiled path (Opus, 10-26).
 - `reviews/foundations/tenets-evidence.md`: the nine decisions' grounds by layer (Opus, 10-26).
@@ -27,7 +27,7 @@ The files stay in the homes that their kinds have: reviews under `explorations/r
 
 **Asked.** What to correct before phase 4.
 
-**Produced.** The exit judgement of 10-24: one default bends the designers' later word, row 816's reading of an api member written `abstract`; the curator reversed it on 10-25 (P-158). P-75 is to be withdrawn. Six entries carry a wrong reason or a stale sentence. The foundations judgement of 10-26: all nine decisions hold; four entries give a reason from the wrong layer. Both judgements' findings went into the gap ledger and FACTS, and one item into the queue (item 278).
+**Produced.** The exit judgement of 10-24: one default bends the designers' later word, R-816's reading of an api member written `abstract`; the curator reversed it on 10-25 (P-158). P-75 is to be withdrawn. Six entries carry a wrong reason or a stale sentence. The foundations judgement of 10-26: all nine decisions hold; four entries give a reason from the wrong layer. Both judgements' findings went into the gap ledger and FACTS, and one item into the queue (item 278).
 
 **Left open.** The asks in the queue: items 281 (P-75), 282 (P-58), 283 (the other library parts), 284 (`AnyIntegral`), and 285 to 290 (six entries' texts). The foundations judgement's one-word asks on P-42, P-26 and P-43 belong to the salvage (layer 5).
 
@@ -55,7 +55,7 @@ The files stay in the homes that their kinds have: reviews under `explorations/r
 
 **Asked.** The curator's framing of 07:30 UTC on 10-26: close phase 3 cleanly, with as many batches as it takes.
 
-**Produced.** Climb batch 22c, four rungs: row 816's repair, the export check reading symbolic operators, `List`'s two imports in the count, and the bound `Any` for `fortress compile`. A Fable review found it ready to launch on the curator's answers.
+**Produced.** Climb batch 22c, four rungs: R-816's repair, the export check reading symbolic operators, `List`'s two imports in the count, and the bound `Any` for `fortress compile`. A Fable review found it ready to launch on the curator's answers.
 
 **Left open.** Its questions 2 and 3, items 279 and 280. Its question 4 lands with its default and is reviewed after the landing. The batch's go.
 
@@ -81,7 +81,7 @@ The files stay in the homes that their kinds have: reviews under `explorations/r
 
 **Asked.** On 10-28 at 07:42 UTC: before any correction, why the rewrite failed where the consolidation of 10-21 to 10-22 succeeded, and how to run the corrections now. His corrections of 09:56 and 10:28 UTC narrowed the question: every step up to the launch was right; what bent the brief that the coordinator wrote for the run?
 
-**Produced.** An account of the causes, and evidence files on the timeline, the last consolidation, the tools and skills, the scope, the brief's origin, the coordinator's period on Haiku and row 816, and this process's records.
+**Produced.** An account of the causes, and evidence files on the timeline, the last consolidation, the tools and skills, the scope, the brief's origin, the coordinator's period on Haiku and R-816, and this process's records.
 
 **Left open.** The corrections run that the account proposes.
 

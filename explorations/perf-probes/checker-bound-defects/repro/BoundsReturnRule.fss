@@ -1,4 +1,4 @@
-(* Row 690: a generic declaration under two bounds beside a declaration on the closed trait, same return type. *)
+(* R-690: a generic declaration under two bounds beside a declaration on the closed trait, same return type. *)
 component BoundsReturnRule
 export Executable
 trait R[\T extends R[\T\]\] end

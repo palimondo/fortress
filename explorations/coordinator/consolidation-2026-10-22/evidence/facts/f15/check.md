@@ -2,7 +2,7 @@
 
 # Chunk f15: check
 
-Read: `proposals.md`, `clean.txt` (the same entry text as `proposals.apply`, checked with `diff`), `cold-read.md`, `assessment.md`, `concepts.md`; each entry as the record holds it (`facts-extract.sh 'F-N'`) and the history of F-159, F-165 and F-229; the cited report sections; the probes of `reviews/array-design-ways/probes/` at `84aef6a4f^` and `rung-spec-integer-rules/probes/examples/SpecZZExcl.*` at `9269f7bd2^`; ledger rows 331, 364, 394, 406, 407, 414, 485-490, 721, 722, 729; the library and specification lines named below. Nothing was run but read-only `git` and the record's queries.
+Read: `proposals.md`, `clean.txt` (the same entry text as `proposals.apply`, checked with `diff`), `cold-read.md`, `assessment.md`, `concepts.md`; each entry as the record holds it (`facts-extract.sh 'F-N'`) and the history of F-159, F-165 and F-229; the cited report sections; the probes of `reviews/array-design-ways/probes/` at `84aef6a4f^` and `rung-spec-integer-rules/probes/examples/SpecZZExcl.*` at `9269f7bd2^`; ledger R-331, R-364, R-394, R-406, R-407, R-414, R-485, R-486, R-487, R-488, R-489, R-490, R-721, R-722, R-729; the library and specification lines named below. Nothing was run but read-only `git` and the record's queries.
 
 One finding crosses entries: in F-159, F-165, F-172 and F-229 the rewrite keeps a sentence of the current entry that the sources contradict or that says more than they do. The assessment passed those sentences; following the sources the rewrite now cites shows them. Each is below, with its source.
 
@@ -27,8 +27,8 @@ One finding crosses entries: in F-159, F-165, F-172 and F-229 the rewrite keeps 
 ## F-229
 
 **Fidelity.**
-- "Walk's `Int`, the type that walk infers for an integer value (row 364)": broader than the sources. `Int` is the class at which walk instantiates `T` from a `ZZ32` value, `ZZ32`'s one listed type (report section 1; `Library/FortressLibrary.fsi:532-534`, `comprises { Int }`; `FortressBuiltin.fsi:125`, `value object Int extends ZZ32`). Row 721: walk instantiates "at the classes of `ZZ64` and `RR64` values alike", which are not `Int`.
-- "(F-151; row 721)" sits on the `Number` sentence. Row 721 is the `Int` case: under walk, at a `T` inferred from a value, the factories give a plain array "where the specification ... gives a vector" (NEGATIVE-VERIFIED, `XXXArrayInferredElementVectorWalk`). The split moved the row off its claim, and the `Int` sentence now reads as plain library behaviour, not a recorded walk gap. The reader guessed: "probably not what the user wants".
+- "Walk's `Int`, the type that walk infers for an integer value (R-364)": broader than the sources. `Int` is the class at which walk instantiates `T` from a `ZZ32` value, `ZZ32`'s one listed type (report section 1; `Library/FortressLibrary.fsi:532-534`, `comprises { Int }`; `FortressBuiltin.fsi:125`, `value object Int extends ZZ32`). R-721: walk instantiates "at the classes of `ZZ64` and `RR64` values alike", which are not `Int`.
+- "(F-151; R-721)" sits on the `Number` sentence. R-721 is the `Int` case: under walk, at a `T` inferred from a value, the factories give a plain array "where the specification ... gives a vector" (NEGATIVE-VERIFIED, `XXXArrayInferredElementVectorWalk`). The split moved the row off its claim, and the `Int` sentence now reads as plain library behaviour, not a recorded walk gap. The reader guessed: "probably not what the user wants".
 - "a witness of the element type would match `Int`, a type below `ZZ32`": inverted. The report: "`() -> Int` matches the arm `() -> ZZ32`, and the `ZZ32` vector is not an `Array1[\Int,0,3\]`" (section 4). The reader flagged it.
 - "Gated ... for the compiled checker by the distance stage." The distance stage does not gate: "The gate reports the checker count in every batch, and the distance in phase 3. Neither turns the gate red" (`.claude/skills/coordinator/references/batch.md:50`; `tools/distance/run.sh` header, "a report-only stage"). The current entry has the same word; the rewrite makes it a gate of the compiled checker. The reader could not tell whether a refusal would fail the gate.
 - The rest holds against `Library/FortressLibrary.fss:2582-2596`, `:2970-2983` and report sections 1, 3 and 4.
@@ -36,8 +36,8 @@ One finding crosses entries: in F-159, F-165, F-172 and F-229 the rewrite keeps 
 **Comprehension.** Matches the source, except the reader's reading of the distance stage and of `Int`'s result. Unresolved: `cast`, `additiveIdentity`, "the family's element bound", `AnyIntegral`, the witness, the inverted clause.
 
 **Class.**
-- Wording (pointer and scope): "Under walk, a type parameter inferred from a `ZZ32` value is `Int`, the one type that `ZZ32` comprises (row 364). It also gets a plain array, where the specification gives a vector (row 721): `Array1` and `Array2` are invariant, so a branch matches only its own number type exactly." The last clause is report section 1's.
-- Wording: "The witness is of the result type because at `T = Int` a witness of the element type, `() -> Int`, would match the `ZZ32` branch, and the `cast` of the `ZZ32` vector to an array of `Int` would throw `CastError`, as `openRange` does (row 722)."
+- Wording (pointer and scope): "Under walk, a type parameter inferred from a `ZZ32` value is `Int`, the one type that `ZZ32` comprises (R-364). It also gets a plain array, where the specification gives a vector (R-721): `Array1` and `Array2` are invariant, so a branch matches only its own number type exactly." The last clause is report section 1's.
+- Wording: "The witness is of the result type because at `T = Int` a witness of the element type, `() -> Int`, would match the `ZZ32` branch, and the `cast` of the `ZZ32` vector to an array of `Int` would throw `CastError`, as `openRange` does (R-722)."
 - Uncertain fidelity, settled by the coordinator's `batch.md:50`: wording. "Gated under walk by `tests/ArrayFactoryNumberTypes` and `ArrayFactoryAbstractNumber`. The distance stage measures the compiled checker's acceptance; it reports and does not turn the gate red."
 - Wording: "under the element bound `T extends { Number, MultiplicativeRing[\T\] }` of `Vector` and `Matrix` (F-151)".
 - Concepts the reader lacked: walk's `Int`, for the `fortress-repo` core's bullet "Numbers are siblings, not a tower", since without it "a type below `ZZ32`" contradicts that bullet (`concepts.md` proposes `references/interpreter.md`; `Int` is a type of the api, so the core's bullet is the better home); `AnyIntegral`, `cast`, the witness and `additiveIdentity`'s shape, for `references/library.md`; that the distance stage reports and never turns the gate red, for the core's glossary entry "distance".
@@ -90,13 +90,13 @@ One finding crosses entries: in F-159, F-165, F-172 and F-229 the rewrite keeps 
 
 **Fidelity.**
 - Title, "each example that the rule refuses now shows the library's shape beside it", and body, "The refused examples include ... a subtrait of every instantiation ... Each stays, marked "Not allowed", beside the library's shape". A subtrait of every instantiation (E2) has no library shape beside it: it is "kept as the counterexample that introduces the rule, with the sentence that it is not allowed and why" (`rung-spec-route-a/decision-record.md` section 1, item 2; section 3.4; `Specification/basic/trait-parameters.tex:460-491`). The internal appendix's refused examples (E8, E10) get a callout each, no shape (section 3.8). The current entry was as broad ("its refused examples are the library's shapes"); naming E2 in the list makes the claim false of a named example. P-97, the curator's decision, is worded as broadly, but this is a fact about the text.
-- The rest holds: the rule (`types-vals-vars.tex:242`, `traits.tex:381`), the `where`-clause sentence (`trait-parameters.tex:397-398`), the four calculi's callouts (section 4.2, "Decided 2026-09-26"), rows 331, 406 and 414 as described.
+- The rest holds: the rule (`types-vals-vars.tex:242`, `traits.tex:381`), the `where`-clause sentence (`trait-parameters.tex:397-398`), the four calculi's callouts (section 4.2, "Decided 2026-09-26"), R-331, R-406 and R-414 as described.
 
 **Comprehension.** Matches, except "the root's algebra", which the reader could not resolve, and "one of whose arguments", which the reader read correctly but called ambiguous.
 
 **Class.**
-- Uncertain fidelity, settled by the decision record's sections 3.4 and 3.8: wording. Title: "The specification states instantiation exclusion and keeps each example that the rule refuses, marked "Not allowed"; the calculi of Appendix A carry a callout that they predate the rule." Body: "The covariance example, the empty list, the empty optional value and the root type `Object`'s algebraic supertraits each stand beside the library's shape, which runs on both paths except `Nothing[\String\]` on the compiled prelude (row 331). A subtrait of every instantiation stays as the counterexample that introduces the rule, and the internal appendix's refused examples get a callout each."
-- Wording: "... and one that extends two instantiations of one trait where one instantiation's argument is the object's own static parameter, such as `O[\nat n\] extends { Vec[\n\], Vec[\3\] }` (row 414)." (Row 414's example.)
+- Uncertain fidelity, settled by the decision record's sections 3.4 and 3.8: wording. Title: "The specification states instantiation exclusion and keeps each example that the rule refuses, marked "Not allowed"; the calculi of Appendix A carry a callout that they predate the rule." Body: "The covariance example, the empty list, the empty optional value and the root type `Object`'s algebraic supertraits each stand beside the library's shape, which runs on both paths except `Nothing[\String\]` on the compiled prelude (R-331). A subtrait of every instantiation stays as the counterexample that introduces the rule, and the internal appendix's refused examples get a callout each."
+- Wording: "... and one that extends two instantiations of one trait where one instantiation's argument is the object's own static parameter, such as `O[\nat n\] extends { Vec[\n\], Vec[\3\] }` (R-414)." (R-414's example.)
 
 ## F-168
 
@@ -116,15 +116,15 @@ One finding crosses entries: in F-159, F-165, F-172 and F-229 the rewrite keeps 
 
 ## F-170
 
-**Fidelity.** Holds against `Specification/basic/expressions/ranges.tex:42-58` and `:88-109`, row 485 (FIXED) and F-114. The sentence on walk's `nat` at an `NN32` binding is still held by row 486 and P-76's walk gaps, so moving it out loses nothing from the record.
+**Fidelity.** Holds against `Specification/basic/expressions/ranges.tex:42-58` and `:88-109`, R-485 (FIXED) and F-114. The sentence on walk's `nat` at an `NN32` binding is still held by R-486 and P-76's walk gaps, so moving it out loses nothing from the record.
 
 **Comprehension.** Matches. The reader read "a range's ℤ32 components" as its bounds, and noted the clash with the skill's term "component" (a unit of Fortress code).
 
-**Class.** Wording (minor): "An integer numeral, and a `nat` or `int` parameter, used as an operand of an explicit range, such as `a` or `n` in `a#n`, converts to ℤ32 (row 485, fixed). An operand of any other integer type is a static error."
+**Class.** Wording (minor): "An integer numeral, and a `nat` or `int` parameter, used as an operand of an explicit range, such as `a` or `n` in `a#n`, converts to ℤ32 (R-485, fixed). An operand of any other integer type is a static error."
 
 ## F-171
 
-**Fidelity.** Holds against `Specification/basic/traits.tex:235-258`, the decision record's section 2 and rows 407, 487, 489 and 490, with one carried omission: the text has two ways for an extender to go unlisted, a trait with a `comprises` clause of its own whose listed types meet the requirement, and a trait with static parameters under the stated condition (`traits.tex:247-255`). The entry gives only the second, so the reader asked whether a trait without static parameters must be listed.
+**Fidelity.** Holds against `Specification/basic/traits.tex:235-258`, the decision record's section 2 and R-407, R-487, R-489 and R-490, with one carried omission: the text has two ways for an extender to go unlisted, a trait with a `comprises` clause of its own whose listed types meet the requirement, and a trait with static parameters under the stated condition (`traits.tex:247-255`). The entry gives only the second, so the reader asked whether a trait without static parameters must be listed.
 
 **Comprehension.** Matches, except the open question above. The reader's "must not list a bare type variable" reads more than the entry says (the text is silent; walk overflows), but the entry is clear.
 
@@ -136,7 +136,7 @@ One finding crosses entries: in F-159, F-165, F-172 and F-229 the rewrite keeps 
 - "A fixed-size result that the type cannot hold throws `IntegerOverflow`." Broader than the source, and contradicted by the same chapter for two of the rules the entry names: "`narrow` ... any other wraps, and no `IntegerOverflow` is thrown"; `LSHIFT` on a fixed-size type: "the bits shifted out are lost, and no `IntegerOverflow` is thrown" (`Specification/basic-lib/basic-integers.tex:39-62`). In the decision record the sentence is the `GCD` and `LCM` rule (section 2's table, "a `GCD` or `LCM` that the fixed-size type cannot hold throws `IntegerOverflow`"; `Specification/basic/operators/opr-overview.tex:262-268`). The current entry has the same sentence. The reader concluded "Expect `IntegerOverflow` rather than wrap-around on fixed-size results", which is wrong for `narrow` and `LSHIFT`.
 - The negative power holds against `basic-integers.tex:534-537`.
 
-**Comprehension.** Differs on overflow, for the reason above. Unresolved: what `narrow`, `LSHIFT`/`RSHIFT` and `shift` do, and whether walk's power agrees (F-263: it does; the compiled path's own library does not, row 441).
+**Comprehension.** Differs on overflow, for the reason above. Unresolved: what `narrow`, `LSHIFT`/`RSHIFT` and `shift` do, and whether walk's power agrees (F-263: it does; the compiled path's own library does not, R-441).
 
 **Class.**
 - Uncertain fidelity, settled by `basic-integers.tex:39-62` and the decision record's table: wording. "`narrow` keeps a value's low 32 bits, and `LSHIFT` on a fixed-size type loses the bits shifted out; neither throws. On `ZZ`, `LSHIFT` and `RSHIFT` are `shift`, which is exact at any count. `GCD` and `LCM` are nonnegative, and one that a fixed-size type cannot hold throws `IntegerOverflow`, by the specification's rule for integer results."
@@ -145,7 +145,7 @@ One finding crosses entries: in F-159, F-165, F-172 and F-229 the rewrite keeps 
 ## F-?2 (split from F-172)
 
 **Fidelity.**
-- "Under walk, `tests/CoercionMostSpecificRungC.fss` gates it (row 394, fixed)." Says more than the source. The test is not the example: it declares `Small`, `Mid` and `Big`, each excluding both others (`ProjectFortress/tests/CoercionMostSpecificRungC.fss:6-15`), the spelling that decision 6 rejects as option (b), "each trait listing both others", and its assertions cite row 19, walk's coercion resolution. It is row 394's listed reproducer, of the shape, not the printed example. The current entry did not name a test; the assessment said only that the test "runs under walk", and the rewrite made it a gate of the example.
+- "Under walk, `tests/CoercionMostSpecificRungC.fss` gates it (R-394, fixed)." Says more than the source. The test is not the example: it declares `Small`, `Mid` and `Big`, each excluding both others (`ProjectFortress/tests/CoercionMostSpecificRungC.fss:6-15`), the spelling that decision 6 rejects as option (b), "each trait listing both others", and its assertions cite R-19, walk's coercion resolution. It is R-394's listed reproducer, of the shape, not the printed example. The current entry did not name a test; the assessment said only that the test "runs under walk", and the rewrite made it a gate of the example.
 - "Detail: ... section 2, decision 6": decision 6 is in section 4, "Decisions taken inside the rung" (`decision-record.md:37`, `:44`), not in section 2. The current entry and the assessment cite section 2 too.
 - "the revised example ran as printed on both paths, `f(S32Of) = 1`": the record's words, but the probe renamed the types `S32`, `S64` and `S128`, "since ZZ32 and ZZ64 are the libraries' own" (`SpecZZExcl.fss` at `9269f7bd2^`). Without that, `S32Of` has no referent; the reader asked.
 - The rest holds: the two clauses (`conversions-coercions.tex:579-590`, decision 6), rejection and "no less specific" (`:502-516`).
@@ -153,7 +153,7 @@ One finding crosses entries: in F-159, F-165, F-172 and F-229 the rewrite keeps 
 **Comprehension.** The reader took the walk test as a gate of the example (from the entry), could not tell whether `ZZ128` and the others are the library's types (they are the example's own traits), and lacked "rejection".
 
 **Class.**
-- Uncertain fidelity, settled by the test file and decision 6: wording. "No gated test runs the printed example. Row 394, fixed, names `tests/CoercionMostSpecificRungC.fss`, a walk test of the choice of the more specific coercion over three traits of the example's shape, each of which excludes both others."
+- Uncertain fidelity, settled by the test file and decision 6: wording. "No gated test runs the printed example. R-394, fixed, names `tests/CoercionMostSpecificRungC.fss`, a walk test of the choice of the more specific coercion over three traits of the example's shape, each of which excludes both others."
 - Wording (route): "Detail: `compile-ladder/rung-spec-integer-rules/decision-record.md` section 4, decision 6".
 - Wording: "The example declares its own traits `ZZ32`, `ZZ64` and `ZZ128`. In the rung's probe, with them renamed `S32`, `S64` and `S128` since the first two are the library's, the revised example ran on both paths and `f(S32Of)`, on an `S32` value, chose `f` on `S64`, giving 1."
 - A concept the reader lacked that belongs to this entry alone (no other FACTS or POSITIONS entry names it): define it in the entry. "A type `T` rejects `U` when every type that coerces to `T` excludes `U`; `T` is no less specific than `U` when it is a subtype of `U`, or excludes, coerces to and rejects it (`conversions-coercions.tex:502-516`)." `concepts.md` proposes `references/specification.md`; the entry is enough until a second entry needs it.
@@ -161,7 +161,7 @@ One finding crosses entries: in F-159, F-165, F-172 and F-229 the rewrite keeps 
 ## The concepts list
 
 `concepts.md` holds the right terms, with four changes from this check:
-- Walk's `Int` belongs in the core's bullet "Numbers are siblings, not a tower", not `references/interpreter.md`: `ZZ32 comprises { Int }` and `value object Int extends ZZ32` are api declarations, and walk instantiates a type parameter at `Int` from a `ZZ32` value (row 364).
+- Walk's `Int` belongs in the core's bullet "Numbers are siblings, not a tower", not `references/interpreter.md`: `ZZ32 comprises { Int }` and `value object Int extends ZZ32` are api declarations, and walk instantiates a type parameter at `Int` from a `ZZ32` value (R-364).
 - Add to the core's glossary entry "distance": the stage reports, and neither it nor the checker count turns the gate red (`.claude/skills/coordinator/references/batch.md:50`).
 - Add to `references/library.md`, beside the witness and `cast`: `additiveIdentity`'s shape; that a `typecase` on `__thrower[\X\]` matches a branch `() -> Y` when `X` is below `Y`, so an invariant result type matches only exactly; and `AnyIntegral`.
 - Rejection moves from the list into F-?2 (above).

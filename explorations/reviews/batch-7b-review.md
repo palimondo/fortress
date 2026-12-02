@@ -6,8 +6,8 @@
 
 - All four rungs are in the spirit of your decisions and of the designers.
   - S writes answer 9's model into the specification in the S1 form, with your decisions on items 16, 23, 26 and 30 and the paper's instance rule.
-  - C builds the return-type rule over every instance and the positional rule, and repairs the checker's half of row 492.
-  - W makes walk choose by declared domains, and repairs walk's half of row 492.
+  - C builds the return-type rule over every instance and the positional rule, and repairs the checker's half of R-492.
+  - W makes walk choose by declared domains, and repairs walk's half of R-492.
   - L repairs the library's refused families with the library's own exclusions, and gives `TotalComparison` its `StandardMinMax` parent (item 22).
 - The new practice held.
   - The batch committed 20 record files beside its Fortress change. Batch 6.5b committed 866.
@@ -16,7 +16,7 @@
   - New tests are named by topic, with plain messages.
 - It cost 7.3M tokens written, against 6.5b's 17.1M for half as many rungs. 6.0M did the batch's work. The VM restart threw away 0.7M, and the weekly limit 0.6M.
 - One script rule nearly did harm at the weekly limit. The script read each failed skeptic as a refusal and each failed judge as a drop. It marked C, S and L dropped and started the gather with W alone. The gather failed on the limit too, which is all that stopped W from landing alone.
-- One landed change makes walk quieter than before. W's coverage trusts `comprises` clauses that walk never checks. A type that extends two closed traits without being listed was refused at load; it now loads and picks by declaration order (row 551). It is on your list as W's skeptic's point.
+- One landed change makes walk quieter than before. W's coverage trusts `comprises` clauses that walk never checks. A type that extends two closed traits without being listed was refused at load; it now loads and picks by declaration order (R-551). It is on your list as W's skeptic's point.
 - The checker count fell from 75 to 59 and the distance from 624 to 598, all from rung L's families. The gate was green on its first run.
 - Nothing here needs a decision from you now.
 
@@ -70,7 +70,7 @@
 - The 101 assertion messages in the new files are in plain words. None cites a `.tex` line, a ledger row, a POSITIONS entry, a FACTS title or a PLAN item.
 - No `XXX` run test is keyed on `PASS`, the fault of 6.5b's red gate. The seven run tests key on output the failing run prints, and the fifteen refusals on `compile_err_contains`.
 - Two exceptions, both promoted files.
-  - `ComprisesMeetCompiled.fss` and `ComprisesMeetWalk.fss` keep their old pointer line to a batch 7C report, and a message with "row 492" and a `.tex` line.
+  - `ComprisesMeetCompiled.fss` and `ComprisesMeetWalk.fss` keep their old pointer line to a batch 7C report, and a message with "R-492" and a `.tex` line.
   - Their message also still says "V is the intersection of S and T", the conclusion item 26 revised to "V covers S ∩ T" (review-routed.1).
 - The old convention still costs.
   - S's commit changed 49 existing test files and W's 2, 310 lines in all. Every changed line moves a specification line number in a message, except one message S was asked to reword.
@@ -129,7 +129,7 @@ Against 6.5b (`postmortem-2026-09-29/characterization.md`, "Climb batch 6.5b"; i
 - Rungs differ in size, so a per-rung figure is not a controlled comparison.
 
 What the batch spent against what it changed:
-- 6.0M bought: answer 9 built on both paths and stated in the text; rows 157, 398, 461, 478, 491 and 492 closed; four more defects the record named, opened as rows and fixed in the same batch (536, 548, 553 and 554); 95 new test files; the checker count down 16 and the distance down 26, toward phase 3's true zero.
+- 6.0M bought: answer 9 built on both paths and stated in the text; R-157, R-398, R-461, R-478, R-491 and R-492 closed; four more defects the record named, opened as rows and fixed in the same batch (536, 548, 553 and 554); 95 new test files; the checker count down 16 and the distance down 26, toward phase 3's true zero.
 - Time: 6 h 47 min of running, 9 h 18 min from launch to landing with the two stops. The record estimated 8 to 11 hours and 16 to 22 agents. Fifteen agents did the work.
 - The record's token estimate was in the harness's old unit, which counts reads, so it is not compared.
 
@@ -175,7 +175,7 @@ What the skeptics, the judge, the gather and the review found is cited, not repe
 
 - **Rung S, the overloading chapters: in the spirit.**
 - **Rung C, the return-type rule and the positional rule: in the spirit.**
-- **Rung W, walk's choice of declaration: in the spirit**, with one place where walk now says less than it did (row 551, finding 2).
+- **Rung W, walk's choice of declaration: in the spirit**, with one place where walk now says less than it did (R-551, finding 2).
 - **Rung L, the overload families: in the spirit.**
 
 ### Rung S, `576b4c287`
@@ -187,7 +187,7 @@ What the skeptics, the judge, the gather and the review found is cited, not repe
 - The dispatch paragraph with the paper's instance rule and its callout (`basic/overloading.tex:312-349`).
 - The inference chapter's union sentence replaced by the bound (`basic/inference.tex:89-98`).
 - The implicit bound `Any` with its callout (`basic/trait-parameters.tex:49-62`), and item 16's callout (`basic/conversions-coercions.tex:663-675`).
-- Item 26: covering defined, P1, P3 and P4, and P2 written apart; the proof appendix revised, with its scope and row 487 marked.
+- Item 26: covering defined, P1, P3 and P4, and P2 written apart; the proof appendix revised, with its scope and R-487 marked.
 - Appendix I: the introduction reworded for item 23, and seven new entries.
 - No file under `Specification-1.0-frozen/` changed.
 
@@ -197,14 +197,14 @@ What the skeptics, the judge, the gather and the review found is cited, not repe
 
 **Standard 2, the team's built intent.**
 - The gather checked the text against C's landed tests rule by rule (`climb-batch-7b/RECORD.md`, rung S).
-- One mismatch the decisions do not settle: the Meet Rule's closed-trait case for declarations with static parameters, which S states and C's checker refuses (row 546, gather.1, gated by `XXXComprisesMeetGenericTrait`).
+- One mismatch the decisions do not settle: the Meet Rule's closed-trait case for declarations with static parameters, which S states and C's checker refuses (R-546, gather.1, gated by `XXXComprisesMeetGenericTrait`).
 
 **Standard 3, the decisions.**
 - Answer 9, the conversion decision, Q1, items 16, 23, 26 and 30, the paper's instance rule and the recheck's five defaults: each built as recorded.
 - Three passages beyond the brief's named list were revised, as the decisions settle them; listed for you (S.worker.4).
 - The dispatch sentence keeps the inferred instance for a declaration the static call selected, where the paper's dispatcher would solve it again. That is item 30's judgement's wording, and the difference is named for your review (S.skeptic.2).
 
-**What it left.** "Passages not yet revised" names each: the inference chapter's "not described" item and its `Bottom` callout (batch 8), row 446's size, item 14's sentence, the Meet Rule for dotted methods, and the call between closed traits whose candidates have static parameters.
+**What it left.** "Passages not yet revised" names each: the inference chapter's "not described" item and its `Bottom` callout (batch 8), R-446's size, item 14's sentence, the Meet Rule for dotted methods, and the call between closed traits whose candidates have static parameters.
 
 **Verdict: in the spirit.** The S1 form throughout, and each entry names its decision.
 
@@ -220,8 +220,8 @@ What the skeptics, the judge, the gather and the review found is cited, not repe
 - 34 new `.test` files and 2 renamed.
 
 **Standard 1, the specification.**
-- The paper's rule over every instance (`Papers/Types/rules.tick:174-180`) refuses its own counterexample. Row 398's reordering override is refused. The Meet Rule's example is accepted by coverage, and the call between is typed by the intersection (item 26).
-- The rule as built refuses some pairs the paper accepts, where the more specific domain is an object type (D5, row 542). Those programs compiled and then died with `VerifyError` on the base, so nothing that ran is lost. Listed for you.
+- The paper's rule over every instance (`Papers/Types/rules.tick:174-180`) refuses its own counterexample. R-398's reordering override is refused. The Meet Rule's example is accepted by coverage, and the call between is typed by the intersection (item 26).
+- The rule as built refuses some pairs the paper accepts, where the more specific domain is an object type (D5, R-542). Those programs compiled and then died with `VerifyError` on the base, so nothing that ran is lost. Listed for you.
 
 **Standard 2, the team's built intent.**
 - Rung N's `escaped` device is generalised. The normalizer's one-clause cut is reused locally, not widened (Astra's second point).
@@ -229,10 +229,10 @@ What the skeptics, the judge, the gather and the review found is cited, not repe
 
 **Standard 3, the decisions.**
 - Answer 9's positional rule is narrowed to two declarations with as many static parameters of their own. That is a decision taken inside the rung, reported (C.worker.5). It fits the recheck's item 1.3, which reads the rule as the compiled implementation's restriction.
-- The typing stays narrower than Astra's boundary, to families with no static parameters (D6, the judge's decision, row 543).
+- The typing stays narrower than Astra's boundary, to families with no static parameters (D6, the judge's decision, R-543).
 - The fallback was not needed: no change to the shared subtyping, meet, normalizer or closure.
 
-**What the gather found beside it.** The checker's verdict on an overload set can depend on what the same JVM compiled before (row 547). The gate compiles `compiler_tests/` in one JVM (finding 3).
+**What the gather found beside it.** The checker's verdict on an overload set can depend on what the same JVM compiled before (R-547). The gate compiles `compiler_tests/` in one JVM (finding 3).
 
 **Verdict: in the spirit.** Every narrowing is the team's own scope or a judge's recorded decision, and each is on your list.
 
@@ -244,24 +244,24 @@ What the skeptics, the judge, the gather and the review found is cited, not repe
   - a converted call dispatched again (`convertedCall`, `:1222-1239`);
   - the load check's lift for a generic declaration beside a plain one;
   - a coverage search through `comprises` clauses, local to the load check (`overlapPieces`, `:901-945`), bounded at 10,000 steps.
-- `GenericFunctionOrMethod.java`: the symbolic instantiation's key holds the bounds (row 478).
-- `MakeInferenceSpecific.java`: an `AnyType` case (row 157).
+- `GenericFunctionOrMethod.java`: the symbolic instantiation's key holds the bounds (R-478).
+- `MakeInferenceSpecific.java`: an `AnyType` case (R-157).
 
 **Standard 1, the specification.** Which declaration runs is read on declared domains (answer 9; the conversion decision). The Meet Rule's example loads (item 26). The lone-parameter tests are turned to the bound.
 
-**Standard 2, the team's built intent.** P4's shadow, `bestMatchWithCoercion`'s `CoercedCall`, and `FType`'s transitive reading of `comprises` are the precedents. The team's TODO at the cache is what row 478 fixes.
+**Standard 2, the team's built intent.** P4's shadow, `bestMatchWithCoercion`'s `CoercedCall`, and `FType`'s transitive reading of `comprises` are the precedents. The team's TODO at the cache is what R-478 fixes.
 
-**Standard 3, the decisions.** Q4 = (1): row 159's pairs stay refused. The lift runs only where today's check refuses, so no set walk loads today is refused after, which is W's stop.
+**Standard 3, the decisions.** Q4 = (1): R-159's pairs stay refused. The lift runs only where today's check refuses, so no set walk loads today is refused after, which is W's stop.
 
-**The loss (row 551).**
+**The loss (R-551).**
 - W's coverage trusts `comprises` clauses that walk records and never checks (`BuildEnvironments.java:892-895`).
 - So an object that extends two closed traits without being listed was refused at load, and now loads and dispatches by declaration order: `f(Z) = f(S), g(Z) = g(T)`. The checker refuses it ("Invalid comprises clause").
 - The text makes such a program invalid (`Specification/basic/traits.tex:239-247`).
-- Item 26's proof rests on closed families being closed. Astra's third point named the gap across components (row 487). Under walk the gap is inside one component too.
+- Item 26's proof rests on closed families being closed. Astra's third point named the gap across components (R-487). Under walk the gap is inside one component too.
 - The record's fallback for W was for a half that needs more than the load check's clause-reading meet. The skeptic and the gather chose to land and list it (W.skeptic.1).
 - By reading, a walk check that every type extending a closed trait is listed, as the checker checks, would restore the refusal. It is small and on walk's side only.
 
-**Verdict: in the spirit**, with row 551 the one place where walk now says less.
+**Verdict: in the spirit**, with R-551 the one place where walk now says less.
 
 ### Rung L, `070ef39e5`
 
@@ -270,7 +270,7 @@ What the skeptics, the judge, the gather and the review found is cited, not repe
 - The api's `String` excludes `AnyMultiplicativeRing`, as its component already did.
 - `openRangeHelper` is replaced by a typecase on the `__thrower` witness, each branch cast, as `array1` and `additiveIdentity` do.
 - The api's `PossibleReductionPair` and `Range` headers say what their components say.
-- `TotalComparison` extends `StandardMinMax[\TotalComparison\]` (item 22 (b)); row 461 closes.
+- `TotalComparison` extends `StandardMinMax[\TotalComparison\]` (item 22 (b)); R-461 closes.
 
 **Standard 1, the specification.** Exclusion by `excludes` clauses (`Specification/basic/traits.tex:223-233`). `openRangeHelper`'s three arms were ambiguous by the language's own rule on arrow types (`basic/types-vals-vars.tex:434-437`).
 
@@ -278,21 +278,21 @@ What the skeptics, the judge, the gather and the review found is cited, not repe
 
 **Standard 3, the decisions.**
 - Your rule of 2026-09-19 that the library's practice is the standard, item 22, and Q2 (the device chosen per pair).
-- One stop met: the remaining `seq` pairs need a checker change (row 556). Reversible, listed.
-- `openRange` has no `else` branch. A fourth index type ends a walk run with a `ProgramError` that `catch e MatchFailure` does not catch (row 558). The skeptic corrected the report's claim.
+- One stop met: the remaining `seq` pairs need a checker change (R-556). Reversible, listed.
+- `openRange` has no `else` branch. A fourth index type ends a walk run with a `ProgramError` that `catch e MatchFailure` does not catch (R-558). The skeptic corrected the report's claim.
 
 **Verdict: in the spirit.**
 
 ### The global questions
 
 - **Later phases.**
-  - Batch 8 meets rows 535, 541, 546, 547, 556 and 557 on the checker's side.
-  - The later walk rung meets rows 544, 551, 552, 555 and 558.
-  - Phase 5 meets rows 537, 538 and 540, with rows 496 and 499.
-- **Built twice.** Row 492 is repaired on both paths, and both accept the example and the acceptance pair. They still differ in three places:
-  - the Meet Rule's case with static parameters: the checker refuses it, walk runs it (row 546);
-  - an unlisted extender: the checker refuses it, walk loads it (row 551);
-  - functional methods: the checker judges coverage per provider, and walk does not apply the Meet Rule for functional methods (row 544).
+  - Batch 8 meets R-535, R-541, R-546, R-547, R-556 and R-557 on the checker's side.
+  - The later walk rung meets R-544, R-551, R-552, R-555 and R-558.
+  - Phase 5 meets R-537, R-538 and R-540, with R-496 and R-499.
+- **Built twice.** R-492 is repaired on both paths, and both accept the example and the acceptance pair. They still differ in three places:
+  - the Meet Rule's case with static parameters: the checker refuses it, walk runs it (R-546);
+  - an unlisted extender: the checker refuses it, walk loads it (R-551);
+  - functional methods: the checker judges coverage per provider, and walk does not apply the Meet Rule for functional methods (R-544).
 - **The library's way.** Yes in L. C and W reuse the tree's own devices.
 - **What reached you.** The landing message is the coordinator's and is not on file to check. S's "What comes back to Pavol" names a word diff of the PDF under its worktree's `tmp/`, which the commit stage removed with the worktree.
 
@@ -303,9 +303,9 @@ Ranked by what they cost or risk next. Each gives its home.
 1. **The script turns a usage limit into dropped rungs.** Severity: before the next batch; it nearly landed W alone.
    - A null result after three attempts takes the dead-agent path: a null skeptic becomes a refusal, a null judge a drop, and the gather starts with what is left (section 3).
    - Home: the script line (`PLAN.md:243`). `callAgent` recognises a usage-limit or rate-limit error and stops the run instead of retrying at once. A skeptic or judge that returns nothing after its attempts stops the run too, so that the resume redoes it. One `checkn.js` scenario. Unrouted.
-2. **Walk now loads an invalid program it refused before (row 551).** Severity: a load-time diagnosis lost on walk; landed and listed.
+2. **Walk now loads an invalid program it refused before (R-551).** Severity: a load-time diagnosis lost on walk; landed and listed.
    - Home: a walk rung that checks a closed trait's extenders at load, as the checker does, on the line for the walk rung after batch 8 (`PLAN.md:87`). Unrouted as a repair; W.skeptic.1 is on your list.
-3. **The checker's verdict can carry between compilations in one JVM (row 547).** Severity: the gate's reliability.
+3. **The checker's verdict can carry between compilations in one JVM (R-547).** Severity: the gate's reliability.
    - The gate compiles `compiler_tests/` in one JVM, so a verdict there may depend on its order. The gather measured it on one pin and did not land the pin.
    - Home: batch 8's line, with the checker's overloading cache and capture defects (FACTS, "The hidden layer, classified"). Today it is only gather.2 on your list.
 4. **The skeptic gets no report when the harness refuses the worker's write.** Severity: every rung of this batch.
@@ -345,23 +345,23 @@ Found inside the batch:
 - **The change wrong.** 163, C's kept parameter whose bound names a forced one: a valid pair refused (D1). C's first skeptic; repaired.
 - **A record's claim the code did not do.** 164, C's functional methods claimed covered and not covered (D4). C's first skeptic; repaired.
 - **A new rule's effect on a sibling path.**
-  - 165, a method call on the intersection-typed result crashes code generation (D2, row 540).
-  - 166, inference on an intersection-typed argument keeps one conjunct (D3, row 541).
-  - 167, W's lift refuses a set whose parameter has two bounds (row 552).
-  - 168, L's `excludes` clause meets a kind-environment crash in the checker (row 557).
+  - 165, a method call on the intersection-typed result crashes code generation (D2, R-540).
+  - 166, inference on an intersection-typed argument keeps one conjunct (D3, R-541).
+  - 167, W's lift refuses a set whose parameter has two bounds (R-552).
+  - 168, L's `excludes` clause meets a kind-environment crash in the checker (R-557).
   - Skeptics; each gated as an expected failure.
-- **A premise the path does not enforce.** 169, W's unlisted extender (row 551). W's skeptic; landed as a row.
-- **The rule as built against the paper or a decision.** 170, C's rule on object domains (D5, row 542); 171, C's typing scope (D6, row 543). C's first skeptic; for you.
+- **A premise the path does not enforce.** 169, W's unlisted extender (R-551). W's skeptic; landed as a row.
+- **The rule as built against the paper or a decision.** 170, C's rule on object domains (D5, R-542); 171, C's typing scope (D6, R-543). C's first skeptic; for you.
 - **Text beyond what the paths run, a reserved stop.** 172, S's bound-exclusion sentence; 173, S's typing beyond Astra's boundary; 174, S's Return Type Rule repair given as allowed with no callout. S's skeptic; corrected.
-- **The team's own code, by reading.** 175, S's account of the abstract-method check; 176, walk's typecase failure is a `ProgramError`, not `MatchFailure` (row 558). Skeptics; corrected.
+- **The team's own code, by reading.** 175, S's account of the abstract-method check; 176, walk's typecase failure is a `ProgramError`, not `MatchFailure` (R-558). Skeptics; corrected.
 - **Provenance.** 177, S's sentence on the 2019 proof misstates its restriction 2. S's skeptic.
 - **Between rungs.**
   - 178, S's interpreter callout made false by W. W's skeptic; corrected at the gather.
-  - 179, the Meet Rule's case with static parameters, stated by S and refused by C (row 546). The gather.
+  - 179, the Meet Rule's case with static parameters, stated by S and refused by C (R-546). The gather.
   - 180, the promoted tests' message states the old conclusion. The review.
   - 181, one component name in both corpora. The review.
-- **Found while pinning a skeptic's program.** 182, the checker's verdict carried in one JVM (row 547). The gather.
-- **Other, record.** C's provenance line and sibling count; W's visitor count, 11 not 10, and its `SkPosBox` column; L's row 554 anchors and quoted lines; S's inference entry in the wrong tense; six FACTS entries the batch made false and row 461's note the gather left out (the review).
+- **Found while pinning a skeptic's program.** 182, the checker's verdict carried in one JVM (R-547). The gather.
+- **Other, record.** C's provenance line and sibling count; W's visitor count, 11 not 10, and its `SkPosBox` column; L's R-554 anchors and quoted lines; S's inference entry in the wrong tense; six FACTS entries the batch made false and R-461's note the gather left out (the review).
 
 Found by this review:
 - 183, the usage limit taken as dropped rungs (finding 1).
@@ -376,8 +376,8 @@ Found by this review:
 
 - **Found inside the batch, like for like** (163 to 181, the "other" items left out): 19 in 4 rungs, about 5 a rung. That compares with 7 in 6.5b, 5.5 in N, 7 in 6.5, 3.5 in 7C and 2.8 in 6b to 7R.
 - **By kind:** a new rule's effect on a sibling path 4; text beyond what the paths run 3; between rungs 4; the rule against the paper or a decision 2; the team's own code 2; the change wrong 1; a record's claim 1; a premise 1; provenance 1.
-- **Who caught them.** The skeptics 16 of 19, every miss inside a rung. The gather 1, and the review 2. Row 547 was the gather's own find.
-- **Landed.** No defect of a change. Row 551 landed as a known loss. The expected failures landed as designed.
+- **Who caught them.** The skeptics 16 of 19, every miss inside a rung. The gather 1, and the review 2. R-547 was the gather's own find.
+- **Landed.** No defect of a change. R-551 landed as a known loss. The expected failures landed as designed.
 - **Escaped every check in the batch:** 183 to 189, all in the script, the launch or the routing.
 - **Severity.** Nothing touches a line of the model or blocks the switch-over. The worst on the record is 183, which could have landed one rung of four. The worst in the tree is 169, a diagnosis walk no longer gives.
 
@@ -406,7 +406,7 @@ Checked against `main` at `8c6e858ce`; `PLAN.md` is the same at `d11dfaf43`, the
 - Fixed inside the batch: 536 (C), 548 (W), 553 and 554 (L).
 - In "Climb batch 7b, listed for his review" or named in its entries: 534, 537, 538, 539, 540, 542, 543, 546, 547, 549, 550, 551 and 556.
 - Open, with a home in the row but no line of `PLAN.md`:
-  - 535, the checker's union reaching code generation, which fails verification: batch 8's checker rung that binds the bound (`PLAN.md:83`), beside rows 515, 516 and 518.
+  - 535, the checker's union reaching code generation, which fails verification: batch 8's checker rung that binds the bound (`PLAN.md:83`), beside R-515, R-516 and R-518.
   - 541, inference keeping one conjunct: the row names batch 8's checker rung; its line does not.
   - 557, the kind-environment crash under an `excludes` clause: batch 8.
   - 544, 552, 555 and 558, walk's: the walk rung after batch 8 (`PLAN.md:87`).
@@ -415,9 +415,9 @@ Checked against `main` at `8c6e858ce`; `PLAN.md` is the same at `d11dfaf43`, the
 **Rows the batch closed.** 157, 398, 461, 478, 491 and 492.
 
 **Lines the batch made stale.**
-- Batch 8's line still says "row 492's repair only under item 26's fallback (7b's line)" (`PLAN.md:82`). The fallback was not taken, and row 492 is fixed on both paths.
+- Batch 8's line still says "R-492's repair only under item 26's fallback (7b's line)" (`PLAN.md:82`). The fallback was not taken, and R-492 is fixed on both paths.
 - Phase 3's item 5 still describes batch 7b as to come (`PLAN.md:70`).
-- Phase 5's code-generation line names defect 3 without its row, 537, and does not name row 540.
+- Phase 5's code-generation line names defect 3 without its row, 537, and does not name R-540.
 
 **Items for Pavol.**
 - The merged-diff review counted 44 ids, each in `PLAN.md` in its section. I read the section's entries and did not recheck the ids one by one.
@@ -430,5 +430,5 @@ Checked against `main` at `8c6e858ce`; `PLAN.md` is the same at `d11dfaf43`, the
 - I built nothing, ran no Fortress program and no gate stage, and edited no source, test, ledger, plan or record file.
 - I did not measure the agents' shares of context and searching, or which miss each briefing carried, as the 6.5b review did.
 - I did not wait for the two microGPT programs to finish.
-- Row 551's small walk check, S's text against the paper, and the batch's other claims marked "by reading" were not run.
+- R-551's small walk check, S's text against the paper, and the batch's other claims marked "by reading" were not run.
 - I read the transcripts only through bounded scripts and greps, and did not measure this review's own cost.

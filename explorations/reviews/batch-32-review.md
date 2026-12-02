@@ -8,55 +8,55 @@
 
 Lines are `main`'s at `567c36dadc`. Java and Scala paths are under `ProjectFortress/src/com/sun/fortress/`.
 
-**P, two forms that the parser refused (rows 133 and 5). Both paths; no decision bent.**
+**P, two forms that the parser refused (R-133 and R-5). Both paths; no decision bent.**
 - An api's operator header takes what a component's takes: `parser/Parameter.rats:171-173` gains the exponent operator and the caret. The walk test declares `opr (b: Sized[\n\])^T[\nat n\]: ZZ32` in an api, the form of the model's lines 23 and 24 (`ProjectFortress/test_library/ApiPostfixExponentOpLib.fsi:13`).
 - U+2211 and U+220F are the words `SUM` and `PROD`: `parser/Symbol.rats:255-260`, and `singleOp` no longer reads them as operators (`:177-181`). The specification's grammar gives this, `Accumulator ::= ∑ | ∏ | BIG (Encloser | Op)` (`Specification/basic/expressions/reductions.tex:20`).
 - P-87 is kept: `git diff --stat db352c1776 567c36dadc -- explorations/run-c4 explorations/apl` prints nothing.
 
-**S, a superscript after a dotted access and after a parenthesised call (rows 84 and 158). The parser on both paths, walk's evaluator for the second; no decision bent.**
+**S, a superscript after a dotted access and after a parenthesised call (R-84 and R-158). The parser on both paths, walk's evaluator for the second; no decision bent.**
 - `parser/Expression.rats:386-400`: a primary with a dot is the front of the math items that follow it.
 - `interpreter/evaluator/Evaluator.java`, `forOpExpr`: a parenthesised operand of a postfix operator is one expression, so `(f(3))^T d` is 208 under walk as compiled (`ProjectFortress/tests/SuperscriptAfterParenthesisedCall.fss:25`).
-- `f(x)^T` stays a static error on both paths (fork S2, row 144), pinned by `tests/SuperscriptAfterCallRefused.test` and `compiler_tests/XXXSuperscriptAfterCallRefusedCompiled.test`.
+- `f(x)^T` stays a static error on both paths (fork S2, R-144), pinned by `tests/SuperscriptAfterCallRefused.test` and `compiler_tests/XXXSuperscriptAfterCallRefusedCompiled.test`.
 
-**C, the checker's two inferences (rows 731 and 758). The compiled checker only; P-78, P-51, P-48 and P-148 kept.**
+**C, the checker's two inferences (R-731 and R-758). The compiled checker only; P-78, P-51, P-48 and P-148 kept.**
 - `scala_src/typechecker/impls/Functionals.scala:634`, `reductionApplication`, called from the one-argument application at `:800`. Its order is at `:680-689`: as written where the big operator has an instance alone; else the expected type; else the type of the body. This is fork C1 as planned.
 - `Functionals.scala:746`, `instantiatedReference`, called at `:1752`: a reference to a generic function with one declaration is instantiated by the arrow type that receives it. The skeptic's fix is in `scala_src/types/TypeAnalyzer.scala:1090-1097` and the arrow memo's key (`:651-654`, `:747-763`).
 - P-78's first two sentences stand. Its sentences on what the checker does are now false (Part 3).
 - P-148: the count stage ran on the base and on the change, 83.2 s and 76.2 s for the worker, 80.8 s and 81.0 s for the skeptic, tables equal.
 - No library line and no team test is unwritten (fork C2).
 
-**N, a numeral at a call (rows 973, 966, 975, 976 and 989). Both paths and the one library; P-46 and P-49 built; P-59 read narrowly (fork W, section 2).**
+**N, a numeral at a call (R-973, R-966, R-975, R-976 and R-989). Both paths and the one library; P-46 and P-49 built; P-59 read narrowly (fork W, section 2).**
 - The checker: `Functionals.scala:997-1018`, `numeralAttempt`. Where the attempt by subtyping is kept, a candidate that only the numerals' own coercions reach replaces it when its declared arrow lies strictly below every most specific fitting candidate's (`:1010`, `coercions.moreSpecificDeclared`, which is the overloading order both ways, `scala_src/typechecker/CoercionOracle.scala:85-88`). The tie rule lost its condition (`:1066`, fork N2).
 - Walk: `interpreter/evaluator/values/OverloadedFunction.java:2325`, `bestMatchForNumerals`, and `:2374-2428`, `belowByNumerals`: the same test on the tuple of parameter types, by subtyping. The skeptic's fix of the dispatch cache's key is `values/Numerals.java`, `rangeKey`.
 - The library: `Equality[\T\]` declares `opr =/=(self, other:T): Boolean = NOT (self = other)` (`Library/FortressLibrary.fss:102`, `.fsi:75`; fork N3). The prelude is unchanged (fork N1, P-37).
-- A value's coercion still never changes which declaration runs: row 390 keeps that case with its expected failure.
+- A value's coercion still never changes which declaration runs: R-390 keeps that case with its expected failure.
 
-**F, a generic function as a value under walk (row 156). Walk only; P-48 and P-12 kept.**
+**F, a generic function as a value under walk (R-156). Walk only; P-48 and P-12 kept.**
 - A function with static parameters has a type as a value (`values/Fcn.java`, `evaluator/types/FTypeGenericArrow.java`), and is received at an arrow type at three places: a parameter (`values/NonPrimitive.java:273`), a typed local variable (`evaluator/BaseEnv.java:614`) and an assignment (`BaseEnv.java:333`, the skeptic's fix).
 - An overloaded function's type as a value now holds its generic overloads (`OverloadedFunction.java:2969-2983`). This is the reserved point (section 2).
 
-**B, a typed array literal at the top level under walk (row 142). Walk only; P-173 kept for the elements.**
+**B, a typed array literal at the top level under walk (R-142). Walk only; P-173 kept for the elements.**
 - `evaluator/BuildEnvironments.java` (`forVarDecl4`, and the mutable variable's cell with its declared type at `:716-723`), `evaluator/LHSEvaluator.java:160-168`, `interpreter/env/LazilyEvaluatedCell.java:71-74`.
 - The edit also reaches a field of an object (`ProjectFortress/tests/ObjectFieldArrayLiteral.fss`), which the plan did not name.
 
-**D, a top-level tuple binding compiled (rows 988 and 474). The checker and the code generator; P-9's form kept, P-173 for a numeral element.**
+**D, a top-level tuple binding compiled (R-988 and R-474). The checker and the code generator; P-9's form kept, P-173 for a numeral element.**
 - `scala_src/typechecker/impls/Decls.scala`: the rebuilt tuple keeps its elements' type, and the skeptic's fix checks a declared name beside untyped ones (`:324-336`).
 - `compiler/codegen/CodeGen.java:6481`, `forVarDeclPrePass`: one hidden class `<Component>$tuple$<first name>` holds the right side (`:6505-6548`), each name is a top-level variable of its own class, and a wildcard is skipped (`:6572-6583`).
 
 **What the two paths still do differently after this batch.** Each is a row; none is new behaviour of the compiled path against a decision.
-- A numeral beside a value typed `Any` or `Number`: walk reads the value's run-time type, the checker gives the numeral its default (row 1016, the one new difference of fork W).
-- A reduction without its static argument at a method's return type, a field, a top-level variable or an assignment: the checker sums in the declared type, walk in its elements' type (row 1008). At a local variable, a function's return type and a call's argument the paths agree.
-- A reference to a generic function that no arrow type fixes: the checker refuses it, walk runs it and instantiates at each application (row 1021). Walk still keeps the generic value at an immutable top-level variable (row 1019), refuses it at a callee's own type parameter (row 1018) and stops on a local generic function (row 1020).
-- A top-level variable is initialized at load under walk and at its first read when compiled (row 1011, section 2). Under walk a top-level tuple binding's right side runs once for each name and once more (row 1026), and an initializer that reads a later mutable variable fails (rows 1023 and 1027), where the compiled path runs it.
-- Walk refuses `n^2!` (row 1006); the compiled path stops on `x[5]^2` (row 1005).
-- Compiled only: rows 1007, 1009, 1010, 1012 to 1015 and 1028 to 1031. Under walk only: rows 1022, 1024 and 1025. On both: row 1017.
+- A numeral beside a value typed `Any` or `Number`: walk reads the value's run-time type, the checker gives the numeral its default (R-1016, the one new difference of fork W).
+- A reduction without its static argument at a method's return type, a field, a top-level variable or an assignment: the checker sums in the declared type, walk in its elements' type (R-1008). At a local variable, a function's return type and a call's argument the paths agree.
+- A reference to a generic function that no arrow type fixes: the checker refuses it, walk runs it and instantiates at each application (R-1021). Walk still keeps the generic value at an immutable top-level variable (R-1019), refuses it at a callee's own type parameter (R-1018) and stops on a local generic function (R-1020).
+- A top-level variable is initialized at load under walk and at its first read when compiled (R-1011, section 2). Under walk a top-level tuple binding's right side runs once for each name and once more (R-1026), and an initializer that reads a later mutable variable fails (R-1023 and R-1027), where the compiled path runs it.
+- Walk refuses `n^2!` (R-1006); the compiled path stops on `x[5]^2` (R-1005).
+- Compiled only: R-1007, R-1009, R-1010, R-1012, R-1013, R-1014, R-1015 and R-1028, R-1029, R-1030, R-1031. Under walk only: R-1022, R-1024 and R-1025. On both: R-1017.
 - The compiled path has no array literal at all (`.claude/skills/fortress-repo/references/compiler.md:42`), so rung B's form runs only under walk (section 3).
 
 ### 2. The seven decisions that landed at a default
 
 **W, walk has the numeral rule now.**
 - Landed: walk's half in `OverloadedFunction.java:2325` and `:2374-2428`, with the specification's Effect of `revival-numerals` (`Specification/appendices/changes.tex:5415-5443`). It is what the plan says: fork W at (a) (`CLIMB-BATCH-32.md:463`).
-- The one new difference landed as foreseen: for `a: Any` holding a zero `NN32`, walk answers `a = 0` with `true` and the checker gives the default, so `false` (row 1016; `ProjectFortress/tests/XXXNumeralBesideAnyWalk.fss`).
+- The one new difference landed as foreseen: for `a: Any` holding a zero `NN32`, walk answers `a = 0` with `true` and the checker gives the default, so `false` (R-1016; `ProjectFortress/tests/XXXNumeralBesideAnyWalk.fss`).
 - Consequential, by the rule's first clause: it reads P-59's sentence "is not changed for it before the switch-over" as about a value's coercion only. P-59's history shows the sentence entering as the interpreter's accepted limit for coercions chosen "on the value", before numerals had a rule of their own; it holds no word on numerals. Finding 1.
 
 **N.worker.1, "most specific" read as subtyping of the declared parameter types.**
@@ -75,14 +75,14 @@ Lines are `main`'s at `567c36dadc`. Java and Scala paths are under `ProjectFortr
 - Not consequential. The new answer is the more specific applicable declaration, which is the dispatch rule (P-46's second sentence). No test pins it.
 
 **P1, the signs are accumulators.**
-- Landed as planned: `Symbol.rats:177-181`, `:255-260`. A program's own prefix operator written with the sign now declares `BIG +` and takes the whole expression to its right, with no message (16 on the base, 26 after, the skeptic's program). `except { opr ∑ }` parsed and is a `Syntax Error`, as `except { opr SUM }` was (row 42).
+- Landed as planned: `Symbol.rats:177-181`, `:255-260`. A program's own prefix operator written with the sign now declares `BIG +` and takes the whole expression to its right, with no message (16 on the base, 26 after, the skeptic's program). `except { opr ∑ }` parsed and is a `Syntax Error`, as `except { opr SUM }` was (R-42).
 - Not consequential: the specification's grammar gives it, no file of the tree used the sign as an operator, and it can be undone.
 
 **S1, a primary with a dot takes every math item.**
 - Landed wider than the fork's words, which speak of a superscript: `Expression.rats:386-387` is `LeftAssociatedPrimary MathItem*`, so `B.f()[5]`, `x.k(1)d`, `B.n^T(d)`, `B.h(1)3` and `B.n"x"` parse and run on both paths.
 - Not consequential: the specification's grammar gives each (`Specification/basic/operators/juxtameaning.tex:130-131`). No test asserts them.
 
-**Row 1011, the compiled top-level variable is initialized at its first read.**
+**R-1011, the compiled top-level variable is initialized at its first read.**
 - Not a fork of the plan. Fork D1 says "the right side is evaluated once"; rung D built it as a single top-level variable already was, in a static initializer (`CodeGen.java:6445`, `:6538-6548`). So a tuple binding of wildcards alone never runs its right side when compiled.
 - Not consequential. The batch chose nothing: it kept the base's way. By the specification's text the way is a gap and no design: a component's initialization is to "initialize all top-level variables and singleton object fields" (`Specification/basic/components/initialization.tex:29-30`). The row stands open, and no line of the model depends on it: its three tuple bindings hold numerals and strings (`MicroGptFlat.fss:17-19`).
 
@@ -90,14 +90,14 @@ Lines are `main`'s at `567c36dadc`. Java and Scala paths are under `ProjectFortr
 
 The plan counts 12 open limits before and 4 after (`CLIMB-BATCH-32.md:384-391`). By the landed tests and the rungs' reports, **six of the eight are closed on both paths and two under walk only.** "Compiled" means against the compiler's prelude, or under the distance stage's driver against the one library where a rung ran it: the model itself does not compile before the switch-over (F-97).
 
-1. **The tuple bindings (row 988): both.** Walk ran them. Compiled: `compiler_tests/TopLevelTupleBindingCompiled.test`; the model's lines 17 to 19 give three '@@CG OK VarDecl' under the driver (rung D's report).
-2. **The unsized vector functions (row 156): walk only.** `tests/GenericFunctionRowLiftWalk.fss:8-33` runs `rows(rmsn, x)` with a sized `rmsn`. The checker's half is tested for a callee that is not generic (`compiler_tests/GenericFunctionAsValueCompiled.fss`, `useSized(half)`). No test compiles a generic function passed to a generic callee whose sizes the other argument fixes, the form of the row lift.
-3. **`^T` declared in an api (row 133): both.** `tests/ApiPostfixExponentOp.fss`, `compiler_tests/ApiPostfixExponentOpCompiled.test`.
-4. **The `if` chains (row 142): walk only.** `tests/TopLevelArrayLiteral.fss:13-15` holds the model's two tables in small. The code generator has no case for an array literal (`compiler.md:42`), which the plan says in its section 5 (`CLIMB-BATCH-32.md:695`) and not in its measure.
-5. **`SUM[\ZZ32\]` (row 731): both.** Walk ran the short line. The checker: the model's line 43 with the argument removed loses its error under the driver (43 errors to 42, rung C's report).
-6. **`transpose(onehot(...))` (row 158): both.** Walk: `tests/SuperscriptAfterParenthesisedCall.fss:24-26`. The compiled path ran it before.
-7. **`1.0 s` (row 989): both.** Walk ran it. The checker: `compiler_tests/NumeralTieDefaultCompiled.test`, and line 82's form gives 'errors=0' under the driver (rung N's report).
-8. **`SUM` in capitals (row 5): both.** `tests/SumSignAccumulator.fss`, `compiler_tests/SumSignAccumulatorCompiled.test`.
+1. **The tuple bindings (R-988): both.** Walk ran them. Compiled: `compiler_tests/TopLevelTupleBindingCompiled.test`; the model's lines 17 to 19 give three '@@CG OK VarDecl' under the driver (rung D's report).
+2. **The unsized vector functions (R-156): walk only.** `tests/GenericFunctionRowLiftWalk.fss:8-33` runs `rows(rmsn, x)` with a sized `rmsn`. The checker's half is tested for a callee that is not generic (`compiler_tests/GenericFunctionAsValueCompiled.fss`, `useSized(half)`). No test compiles a generic function passed to a generic callee whose sizes the other argument fixes, the form of the row lift.
+3. **`^T` declared in an api (R-133): both.** `tests/ApiPostfixExponentOp.fss`, `compiler_tests/ApiPostfixExponentOpCompiled.test`.
+4. **The `if` chains (R-142): walk only.** `tests/TopLevelArrayLiteral.fss:13-15` holds the model's two tables in small. The code generator has no case for an array literal (`compiler.md:42`), which the plan says in its section 5 (`CLIMB-BATCH-32.md:695`) and not in its measure.
+5. **`SUM[\ZZ32\]` (R-731): both.** Walk ran the short line. The checker: the model's line 43 with the argument removed loses its error under the driver (43 errors to 42, rung C's report).
+6. **`transpose(onehot(...))` (R-158): both.** Walk: `tests/SuperscriptAfterParenthesisedCall.fss:24-26`. The compiled path ran it before.
+7. **`1.0 s` (R-989): both.** Walk ran it. The checker: `compiler_tests/NumeralTieDefaultCompiled.test`, and line 82's form gives 'errors=0' under the driver (rung N's report).
+8. **`SUM` in capitals (R-5): both.** `tests/SumSignAccumulator.fss`, `compiler_tests/SumSignAccumulatorCompiled.test`.
 
 **The diffs that the landed tree makes possible.** None is applied: each is his word (P-87). Line numbers are those of `explorations/run-c4/src/MicroGptFlat.fss` on `main`.
 
@@ -242,10 +242,10 @@ By each agent's commands (`runs3.py`, and a count of the demo driver's and `mg-r
 
 **Finding 1. Fork W stands at (a) by the coordinator's reading; P-59 and P-46 each need a clause, which are his.**
 - What landed: section 2, W. No departure from the plan.
-- What it changes: P-59 says that walk "is not changed for it before the switch-over". P-46 says "A value typed `Any` or `Number` fixes no type for the numeral beside it, which keeps its default", which under walk is now false (row 1016).
+- What it changes: P-59 says that walk "is not changed for it before the switch-over". P-46 says "A value typed `Any` or `Number` fixes no type for the numeral beside it, which keeps its default", which under walk is now false (R-1016).
 - Options:
-  - **1a. Confirm (a).** P-59 gains: a numeral's own conversion is excepted, and walk follows P-46 for it before the switch-over. P-46's sentence gains: under walk the value's run-time type decides, until walk runs the checker. Touches two entries of POSITIONS and nothing in the tree. Row 1016 stays open as walk's limit.
-  - **1b. Take walk's half back.** One commit removes rung N's edits of `OverloadedFunction.java` and `Numerals.java` and its walk tests. `u = 0` is `false` again wherever a program runs today, rows 973, 966, 975 and 976 reopen, and the library's `=/=` loses its walk tests. His words of 2026-11-10 exclude that answer.
+  - **1a. Confirm (a).** P-59 gains: a numeral's own conversion is excepted, and walk follows P-46 for it before the switch-over. P-46's sentence gains: under walk the value's run-time type decides, until walk runs the checker. Touches two entries of POSITIONS and nothing in the tree. R-1016 stays open as walk's limit.
+  - **1b. Take walk's half back.** One commit removes rung N's edits of `OverloadedFunction.java` and `Numerals.java` and its walk tests. `u = 0` is `false` again wherever a program runs today, R-973, R-966, R-975 and R-976 reopen, and the library's `=/=` loses its walk tests. His words of 2026-11-10 exclude that answer.
 - How they weigh: 1a costs two sentences and one accepted difference of the kind that P-59 already accepts. 1b restores a sentence's wide reading at the price of the answer that he called out of the question.
 - Recommended: 1a.
 
@@ -273,14 +273,14 @@ By each agent's commands (`runs3.py`, and a count of the demo driver's and `mg-r
 - **Two sentences of the specification state what no test shows.** The Effect of `revival-numerals` says that both implementations answer `u = 0` `true` for a zero `u` of `NN32`, `NN64` or `RR32` (`changes.tex:5421-5427`); the one compiled test asserts an `NN32` only, and the prelude's `RR32` declares no `=` of its own. The new paragraph of `inference.tex:231-236` gives a reference an expected arrow type at a declared return type and at a field, where walk receives at three places only. The merged-diff review routed both (review-routed.2 and .1).
 - **Three behaviours landed with no test that pins them:** the math items after a dotted primary other than the superscript (S1); `pick(twice)` (F's reserved point); the binding's message where no instance fits (F.worker.2).
 - **Rung F's report said that no reserved point was reached** when one was; the skeptic corrected it.
-- **The plan's fork F1 said that walk instantiates a generic value "at its first application"**; walk instantiates it at each application, on the base too. Rung C wrote the plan's words into the specification, rung F's code made them false, and the gather corrected them and added row 1021.
+- **The plan's fork F1 said that walk instantiates a generic value "at its first application"**; walk instantiates it at each application, on the base too. Rung C wrote the plan's words into the specification, rung F's code made them false, and the gather corrected them and added R-1021.
 
 ### Corrections owed in the record
 
 - **FACTS, false and not reworded by the gather:**
-  - F-53: "Row 731's checker gap, which the library's text avoids, stays open for user programs and the team demos (F-285)." Rung C closed it (F-364). The commit stage named the sentence and left it.
+  - F-53: "R-731's checker gap, which the library's text avoids, stays open for user programs and the team demos (F-285)." Rung C closed it (F-364). The commit stage named the sentence and left it.
   - F-240: "the distance stage 165 s ... at a start load of 0.31". The stage ran beside `testFast`, so the figure is a loaded one, which the entry does not say.
-  - F-58: "The checker stops a block at its first failing statement (row 474)" cites a closed row; and its counts (below).
+  - F-58: "The checker stops a block at its first failing statement (R-474)" cites a closed row; and its counts (below).
   - F-285: `Library/FortressLibrary.fss:4580` and `:4586` are `:4581` and `:4587` since the `=/=` of `Equality` (`FortressLibrary.fss:102`).
   - 47 line citations in 29 other entries of FACTS, and 2 of POSITIONS (P-154, P-166), moved (`moved.py`): every citation of `FortressLibrary.fss` below line 101 and of `FortressLibrary.fsi` below line 74 by one; `Functionals.scala` in F-78 and F-334 by 181 to 227; `TypeAnalyzer.scala` in F-121 and F-235; `inference.tex` in F-173; `changes.tex` in F-175; `conversions-coercions.tex` in F-272; `CoercionOracle.scala` in F-334.
   - F-184 says that a bare `Empty` as an argument gives the internal error 'T is not in the kind env'. Rung C repaired that error for a reference to a generic function. Whether F-184's case still gives it is not measured.
@@ -288,7 +288,7 @@ By each agent's commands (`runs3.py`, and a count of the demo driver's and `mg-r
   - `MicroGptFlat`, 8 before. Rung N: line 82's `1.0 s` no longer stops the checker, and `MicroGptFlatQuick.fss:40` likewise. Rung D, on its own branch: the file goes from 8 distinct sites to 9, the site at line 41 gone and line 77's `beta1 m` new, reported twice. Rung C: line 43 was no site as written, and with its argument removed it is none on the tree.
   - `FlatArrays` 31 and `FlatData` 3: no rung reports a change.
   - No rung ran the driver on another rung's code, so the sum is arithmetic. The count on the merged tree is review-routed.3.
-- **POSITIONS, sentences on the tree made false (the decisions stand):** P-78 and P-79 on row 731; P-46 and P-173 on rows 973 and 966 (the merged-diff review's review.1). With finding 1: P-59, and P-46's sentence on `Any`.
+- **POSITIONS, sentences on the tree made false (the decisions stand):** P-78 and P-79 on R-731; P-46 and P-173 on R-973 and R-966 (the merged-diff review's review.1). With finding 1: P-59, and P-46's sentence on `Any`.
 - **PLAN:** "Where we stand", "Next", still says that climb batch 31 has seven rungs and waits for its fork W (`PLAN.md:13`); the phase 4 line of climb batch 31 lists N and D (`PLAN.md:52`); phase 4 has no line for climb batch 32.
 - **The review queue:** item 525 puts fork W as the question that holds climb batch 31's launch (`review-queue.md:39`, `:507`). It landed at (a) in this batch.
 
@@ -344,7 +344,7 @@ Found before the launch or inside the batch:
   - 1106, an assignment to a variable of arrow type keeping the generic function (F's skeptic);
   - 1107, a declared name of a top-level tuple binding beside untyped names left unchecked, where the rung first made such a program compile (D's skeptic);
   - 1108, a test of a wildcard written by hand where the tree has `NodeUtil.isUnderscore` (D's skeptic).
-- **A defect of the tree found and filed, not the batch's:** 1109 to 1135, rows 1004 to 1031 but row 1021: fifteen by the workers, twelve by the skeptics.
+- **A defect of the tree found and filed, not the batch's:** 1109 to 1135, rows 1004 to 1031 but R-1021: fifteen by the workers, twelve by the skeptics.
 - **A report that said what was not so:**
   - 1136, "No reserved point was reached" (rung F);
   - 1137, the tuple binding's form said to hold where other names had no type (rung D);
@@ -352,11 +352,11 @@ Found before the launch or inside the batch:
   - 1139, the value that a program's own prefix sign now changes without a message, left out (rung P);
   - 1140, the edit's reach to an object's field, left out (rung B).
 - **Sentences made wrong, caught:**
-  - 1141, rung C's two sentences on the interpreter, false after rung F (the gather, with row 1021);
+  - 1141, rung C's two sentences on the interpreter, false after rung F (the gather, with R-1021);
   - 1142, eight sentences of the specification that stated the order of attempts without the numeral's exception (rung N reported them, the gather reworded them);
-  - 1143, row 1027's sentence against row 1023 (the gather);
+  - 1143, R-1027's sentence against R-1023 (the gather);
   - 1144, five entries of FACTS that named a closed row as open (the gather);
-  - 1145, `PLAN.md`'s "Where we stand" on row 731, and four entries of POSITIONS (the review).
+  - 1145, `PLAN.md`'s "Where we stand" on R-731, and four entries of POSITIONS (the review).
 - **A claim of the new text with no test:** 1146 and 1147, review-routed.1 and .2 (the review).
 - **Process:**
   - 1148, tests carrying more than one comment line, in six rungs (the skeptics);
@@ -381,20 +381,20 @@ Found by this review:
 The sentences of `fortress-repo` that the landing makes false, read on `main` at `8fa708ef2b`. The proposed wording is mine; the writer keeps the skill's form. The seven revival changes are in `compile-ladder/climb-batch-32/RECORD.md`, "Revival changes, for the skill writer".
 
 **False:**
-1. `references/revival-changes.md:115`: "**Only walk infers the static argument of `SUM`, `PROD`, `BIG MAX` and `BIG MIN`.** The checker does not, because their bound names the parameter (row 731). Write it in every clause form of these four". The checker fixes it by the expected type, else by the body's type. What holds: write it where the paths differ, at a method's return type, a field, a top-level variable and an assignment (row 1008), and for a big operator with two or more static parameters (row 1007).
-2. `references/library.md:25`: "Write the element type wherever generators stand in brackets, also where the generators, the body or a declared type fix it ... The checker refuses a call without it (ledger row 731)." The same.
-3. `references/revival-changes.md:105`: "Under walk it is `false` (row 973): bind the numeral at the value's type first, as `z: NN32 = 0`, then write `u = z`." It is `true` on both paths. What holds under walk: a numeral beside a value typed `Any` or `Number` follows the value's run-time type (row 1016).
-4. `references/interpreter.md:22`: "A numeral at `=` takes its default. So `u = 0` is `false` ... (ledger row 973). `u =/= 0` and `q =/= 0.5` are then `true` (ledger row 966). Bind the numeral at the type first". The bullet goes; row 1016's case takes its place.
+1. `references/revival-changes.md:115`: "**Only walk infers the static argument of `SUM`, `PROD`, `BIG MAX` and `BIG MIN`.** The checker does not, because their bound names the parameter (R-731). Write it in every clause form of these four". The checker fixes it by the expected type, else by the body's type. What holds: write it where the paths differ, at a method's return type, a field, a top-level variable and an assignment (R-1008), and for a big operator with two or more static parameters (R-1007).
+2. `references/library.md:25`: "Write the element type wherever generators stand in brackets, also where the generators, the body or a declared type fix it ... The checker refuses a call without it (ledger R-731)." The same.
+3. `references/revival-changes.md:105`: "Under walk it is `false` (R-973): bind the numeral at the value's type first, as `z: NN32 = 0`, then write `u = z`." It is `true` on both paths. What holds under walk: a numeral beside a value typed `Any` or `Number` follows the value's run-time type (R-1016).
+4. `references/interpreter.md:22`: "A numeral at `=` takes its default. So `u = 0` is `false` ... (ledger R-973). `u =/= 0` and `q =/= 0.5` are then `true` (ledger R-966). Bind the numeral at the type first". The bullet goes; R-1016's case takes its place.
 5. `references/revival-changes.md:101`: "Where the tied declarations differ only at the positions of the call's numerals, both paths read the numeral as its default." The tie also holds where they differ at another argument.
 6. `SKILL.md:134`, "A conversion never changes which declaration runs when one already fits", and P-46's title where the skill repeats it: a numeral's own conversion does, to a declaration whose parameter types are subtypes of the fitting one's.
 
 **Incomplete, on no list:**
-- `references/compiler.md:36-42`, "What the compiled path cannot compile yet": a top-level tuple binding now compiles; the array literal stays. A reference to a generic function at an arrow type compiles; at `Any` it is accepted and dies at run time (row 1012).
-- `references/compiler.md`, the traps of the compiled path: a numeral that ends a block after a local declaration, or stands in a tuple that ends a block, at a declared return type, dies at run time with `NoClassDefFoundError: fortress/CompilerBuiltin$v` (rows 1014 and 1030); a top-level variable is initialized at its first read (row 1011).
-- `references/interpreter.md:14`, walk's inference at a call of a generic function: it gains the value's case, the three places that receive, and the departures (rows 1018 to 1021).
-- `references/interpreter.md`, walk's departures: a top-level tuple binding's right side runs once for each name and once more (row 1026); a local `var` bound to an array literal is immutable, and a literal assigned to a variable is not built (rows 1024 and 1025).
-- `references/revival-changes.md`, where the syntax is given, or `SKILL.md:136`: `p.wq^T` and `(f(x))^T` run; `f(x)^T` is a static error; write `(x[5])^2` (rows 1005 and 1); the signs `∑` and `∏` are `SUM` and `PROD` and no operators of a program's own.
-- `references/gate.md`: a red of `XXXAtomicNestedReadsKeptWalk` alone in `ant testSystem` is row 1004's race, and the suite is run again.
+- `references/compiler.md:36-42`, "What the compiled path cannot compile yet": a top-level tuple binding now compiles; the array literal stays. A reference to a generic function at an arrow type compiles; at `Any` it is accepted and dies at run time (R-1012).
+- `references/compiler.md`, the traps of the compiled path: a numeral that ends a block after a local declaration, or stands in a tuple that ends a block, at a declared return type, dies at run time with `NoClassDefFoundError: fortress/CompilerBuiltin$v` (R-1014 and R-1030); a top-level variable is initialized at its first read (R-1011).
+- `references/interpreter.md:14`, walk's inference at a call of a generic function: it gains the value's case, the three places that receive, and the departures (R-1018, R-1019, R-1020, R-1021).
+- `references/interpreter.md`, walk's departures: a top-level tuple binding's right side runs once for each name and once more (R-1026); a local `var` bound to an array literal is immutable, and a literal assigned to a variable is not built (R-1024 and R-1025).
+- `references/revival-changes.md`, where the syntax is given, or `SKILL.md:136`: `p.wq^T` and `(f(x))^T` run; `f(x)^T` is a static error; write `(x[5])^2` (R-1005 and R-1); the signs `∑` and `∏` are `SUM` and `PROD` and no operators of a program's own.
+- `references/gate.md`: a red of `XXXAtomicNestedReadsKeptWalk` alone in `ant testSystem` is R-1004's race, and the suite is run again.
 
 **Sentences that hold, met by the batch:** `SKILL.md:113`, "`var x: T = e` and `x: T := e` declare a mutable one", since `var x = e` stays refused; `SKILL.md:133`, "Walk instantiates a reduction or a comprehension without static arguments at the type declared for its value"; `references/revival-changes.md:74`, P-51's sentence, which the call's argument of section 2 follows.
 
@@ -410,25 +410,25 @@ The routing check of the manual's "After the landing: the coordinator's routing"
   - with climb batch 31's planner, as walls that a test against the prelude shows: 1014 and 1030 (one message, `CompilerBuiltin$v`), 1031, 1013, 1028 and 1005 (Part 5);
   - with the checker's next rung on a call's static arguments: 1007, 1009 and 1015, beside 1010 and 1012;
   - walk's, each ending when walk runs the checker or in a rung of walk: 1008, 1016, 1018, 1020, 1022, 1024 and 1025.
-- Rows 301 and 390, rewritten, and row 144, unchanged: row 390 is in the group by N's entries; 301 and 144 have no line and need none beyond their rows.
+- R-301 and R-390, rewritten, and R-144, unchanged: R-390 is in the group by N's entries; 301 and 144 have no line and need none beyond their rows.
 
-**Record defaults: none is in the review queue.** `review-queue.md` holds no entry of this batch. The plan says of its sixteen forks that each "lands at its default and goes on the review list", and of fork W that it "stays on the review list". Owed, each as an entry with its default as landed: W (with finding 1 and item 525, which it answers), R1 to R3, P1 (with P.worker.1), S1 (with S.worker.1), S2, C1 (with C.worker.4), C2, F1 (with gather.1), B1, N1 (with review-routed.2), N2, N3, N4, D1 (with row 1011's entry) and D2.
+**Record defaults: none is in the review queue.** `review-queue.md` holds no entry of this batch. The plan says of its sixteen forks that each "lands at its default and goes on the review list", and of fork W that it "stays on the review list". Owed, each as an entry with its default as landed: W (with finding 1 and item 525, which it answers), R1 to R3, P1 (with P.worker.1), S1 (with S.worker.1), S2, C1 (with C.worker.4), C2, F1 (with gather.1), B1, N1 (with review-routed.2), N2, N3, N4, D1 (with R-1011's entry) and D2.
 
 **The coordinator's five rulings on the check of the joined record** (`climb-batch-32-review.md`, "The check of the joined record, 2026-11-15"). For each: whether the group holds it, and what landed.
-1. **Fork W at (a), with its one new difference.** The group does not hold it: no entry names fork W, row 1016 or P-59. Landed: `OverloadedFunction.java:2325`, `:2374-2428`; row 1016 with `ProjectFortress/tests/XXXNumeralBesideAnyWalk.fss`; the Effect at `changes.tex:5415-5443`.
+1. **Fork W at (a), with its one new difference.** The group does not hold it: no entry names fork W, R-1016 or P-59. Landed: `OverloadedFunction.java:2325`, `:2374-2428`; R-1016 with `ProjectFortress/tests/XXXNumeralBesideAnyWalk.fss`; the Effect at `changes.tex:5415-5443`.
 2. **Rungs C and N keep the signatures of the six calls that cross between their declarations of `Functionals.scala`.** The group does not hold it. Landed: kept. The diff of `Functionals.scala` from the base to `main` changes no `def` line of `checkApplicable`, `checkApplicableWithInference`, `typedApplicationOfChecked` (`:893`), `retypedApplication` (`:1132`), `preDefault`, `defaultAtUnfixedEach`, `typedApplicationOfArg` (`:790`) or `typedApplication` (`:875`).
-3. **Rung F reports a typed variable of arrow type and does not edit rung B's `forLValue` and `forVarDecl4`.** The group holds its consequence and not the ruling: F.worker.1 says that the repair of row 1019 is in `forVarDecl1` and `forVarDecl4`, "which were rung B's file in this batch". Landed: kept. Rung F's branch touches neither `LHSEvaluator.java` nor `BuildEnvironments.java`; it built the typed local variable in its own `BaseEnv.java:614` and its skeptic the assignment at `:333`; the immutable top-level variable is row 1019, with `ProjectFortress/tests/XXXGenericFunctionTopLevelVariableWalk.fss`.
+3. **Rung F reports a typed variable of arrow type and does not edit rung B's `forLValue` and `forVarDecl4`.** The group holds its consequence and not the ruling: F.worker.1 says that the repair of R-1019 is in `forVarDecl1` and `forVarDecl4`, "which were rung B's file in this batch". Landed: kept. Rung F's branch touches neither `LHSEvaluator.java` nor `BuildEnvironments.java`; it built the typed local variable in its own `BaseEnv.java:614` and its skeptic the assignment at `:333`; the immutable top-level variable is R-1019, with `ProjectFortress/tests/XXXGenericFunctionTopLevelVariableWalk.fss`.
 4. **Rung N only reports the false sentence of `inference.tex`, "A Numeral Whose Conversions Tie".** The group does not hold it. Landed: kept by the rung, whose branch touches no line of `inference.tex` and whose report lists `:60-61` and `:334-336` as made false. The gather then reworded both in N's commit on `main` (`b190b8eb25`: `Specification/basic/inference.tex:62-64` and `:382-383`, in the section that starts at `:349`).
-5. **Row 731's repair stops at `typedApplication`'s `partitionArgs`.** The group does not hold it. Landed: kept. No hunk of the batch names `partitionArgs` (`Functionals.scala:97`, called at `:884`); rung C's repair is the new `reductionApplication` (`:634`), called before it from the one-argument application (`:800`).
+5. **R-731's repair stops at `typedApplication`'s `partitionArgs`.** The group does not hold it. Landed: kept. No hunk of the batch names `partitionArgs` (`Functionals.scala:97`, called at `:884`); rung C's repair is the new `reductionApplication` (`:634`), called before it from the one-argument application (`:800`).
 
 **The lines that the group lacks, for a record writer to file:**
-- "W of climb batch 32's rung N, the coordinator's decision from his words of 2026-11-10, told, to confirm: walk has the numeral rule now, so `u = 0` is `true` for a zero `u` of `NN32` under walk as compiled. It reads P-59's sentence 'is not changed for it before the switch-over' as about a value's coercion only. Its one new difference between the paths: for `a: Any` holding a zero `NN32`, walk answers `a = 0` with `true` and the compiled path with `false` (row 1016). Default: as landed; P-59 and P-46 each gain a clause at his word. It answers review-queue item 525. Evidence: `reviews/batch-32-review.md`, finding 1; `coordinator/CLIMB-BATCH-32.md`, section 3, fork W."
+- "W of climb batch 32's rung N, the coordinator's decision from his words of 2026-11-10, told, to confirm: walk has the numeral rule now, so `u = 0` is `true` for a zero `u` of `NN32` under walk as compiled. It reads P-59's sentence 'is not changed for it before the switch-over' as about a value's coercion only. Its one new difference between the paths: for `a: Any` holding a zero `NN32`, walk answers `a = 0` with `true` and the compiled path with `false` (R-1016). Default: as landed; P-59 and P-46 each gain a clause at his word. It answers review-queue item 525. Evidence: `reviews/batch-32-review.md`, finding 1; `coordinator/CLIMB-BATCH-32.md`, section 3, fork W."
 - "Ruling 2 of the check of climb batch 32's joined record, told: rungs C and N kept the signatures of the six calls that cross between their declarations of `Functionals.scala`; the rule was the coordinator's, added to the record before the launch. As landed: kept; nothing to undo. Evidence: `reviews/batch-32-review.md`, Part 4."
-- "Ruling 3 of the same check, told: rung F did not edit rung B's `forLValue` and `forVarDecl4`; a typed local variable and an assignment receive a generic function through rung F's own `BaseEnv.java`, and the immutable top-level variable is row 1019 (the entry that opens F.worker.1). As landed: kept."
+- "Ruling 3 of the same check, told: rung F did not edit rung B's `forLValue` and `forVarDecl4`; a typed local variable and an assignment receive a generic function through rung F's own `BaseEnv.java`, and the immutable top-level variable is R-1019 (the entry that opens F.worker.1). As landed: kept."
 - "Ruling 4 of the same check, told: rung N only reported the sentences of `inference.tex` that its rule made false, and the gather reworded them in rung N's commit (`Specification/basic/inference.tex:62-64`, `:382-383`). As landed: the section 'A Numeral Whose Conversions Tie' states the tie also where the declarations differ at another argument."
-- "Ruling 5 of the same check, told: row 731's repair did not edit `typedApplication`'s `partitionArgs`; it is `reductionApplication` (`Functionals.scala:634`). As landed: kept."
+- "Ruling 5 of the same check, told: R-731's repair did not edit `typedApplication`'s `partitionArgs`; it is `reductionApplication` (`Functionals.scala:634`). As landed: kept."
 
-**The steps that the merged-diff review routed.** review-routed.2, the compiled test of `u = 0` and `u =/= 0` at `NN32`, `NN64` and `RR32` against the prelude: climb batch 31, since it is a test against the prelude and needs no rung of its own. review-routed.1, walk at a declared arrow return type and at a field: a rung of walk, with row 1019; no batch holds one. review-routed.3, F-58's count on the merged tree: the coordinator's or climb batch 31's planner's, one run of the driver in a scratch worktree, before the record-landing rewrites the entry.
+**The steps that the merged-diff review routed.** review-routed.2, the compiled test of `u = 0` and `u =/= 0` at `NN32`, `NN64` and `RR32` against the prelude: climb batch 31, since it is a test against the prelude and needs no rung of its own. review-routed.1, walk at a declared arrow return type and at a field: a rung of walk, with R-1019; no batch holds one. review-routed.3, F-58's count on the merged tree: the coordinator's or climb batch 31's planner's, one run of the driver in a scratch worktree, before the record-landing rewrites the entry.
 
 **PLAN lines that the batch built or made stale:** Part 1, "Corrections owed in the record". **POSITIONS and FACTS:** the same. **The skill:** Part 3. **The manual and the script:** process findings 1 to 9.
 
@@ -443,15 +443,15 @@ The routing check of the manual's "After the landing: the coordinator's routing"
 - **`Functionals.scala`, `OverloadedFunction.java` and `Decls.scala` are in no remaining rung's files.** They were N's and D's, which left with them. `Evaluator.java`, which L cites for walk's `label` and `exit` by member, changed only in `forOpExpr`.
 - Its briefing keys cite code by member, not by line, so they hold; each is checked again with `facts-extract.sh --check`.
 
-**Text of the record that the landing makes stale.** Its line 481 names row 988 as open. Its "Before the launch" names the base build `/home/user/fortress-base33` at `84f1c37190`, which is older than the landed code: **its base build must be made new**, at the head that it launches from. Its gate's comparands are this batch's: `CompilerJUTest` 1,616, the system shards 856, 22 atomic programs, 3,422 tests in all, the count 0 and the distance 0.
+**Text of the record that the landing makes stale.** Its line 481 names R-988 as open. Its "Before the launch" names the base build `/home/user/fortress-base33` at `84f1c37190`, which is older than the landed code: **its base build must be made new**, at the head that it launches from. Its gate's comparands are this batch's: `CompilerJUTest` 1,616, the system shards 856, 22 atomic programs, 3,422 tests in all, the count 0 and the distance 0.
 
 **New rows and routed steps that belong in it** (the judgement is mine; the planner weighs each against the batch's merge):
-- **Rows 1014 and 1030:** a numeral that ends a block, alone or in a tuple, at a declared return type, dies at run time in `coerce_ZZ32`. It is a wall for any compiled program of that plain form, and each has its gated expected failure and link test. One rung, in the code generator's numeral sites, far from M, L, A and K.
-- **Row 1031:** a tuple binding over an `if` with tuple branches stops the code generator. With rung D's code, or the same rung as above.
-- **Row 1013:** a functional method of a generic trait as a value, `NoSuchMethodError`. It is near rung M's method tables; the planner reads whether M's repair reaches it.
-- **Rows 1028 and 1029:** the export check of a variable declared by `:=`, and the local tuple binding's unchecked name (twelve lines, by D's skeptic). Both are the checker's, in `Decls.scala` and the export check, which no rung of climb batch 31 edits.
+- **R-1014 and R-1030:** a numeral that ends a block, alone or in a tuple, at a declared return type, dies at run time in `coerce_ZZ32`. It is a wall for any compiled program of that plain form, and each has its gated expected failure and link test. One rung, in the code generator's numeral sites, far from M, L, A and K.
+- **R-1031:** a tuple binding over an `if` with tuple branches stops the code generator. With rung D's code, or the same rung as above.
+- **R-1013:** a functional method of a generic trait as a value, `NoSuchMethodError`. It is near rung M's method tables; the planner reads whether M's repair reaches it.
+- **R-1028 and R-1029:** the export check of a variable declared by `:=`, and the local tuple binding's unchecked name (twelve lines, by D's skeptic). Both are the checker's, in `Decls.scala` and the export check, which no rung of climb batch 31 edits.
 - **review-routed.2:** one compiled test, in whichever rung is cheapest, or the gather's.
-- Rows 1005, 1007, 1009, 1010, 1012 and 1015 are the checker's and no wall of the rehearsal: the batch after.
+- R-1005, R-1007, R-1009, R-1010, R-1012 and R-1015 are the checker's and no wall of the rehearsal: the batch after.
 
 **The run's frame.**
 - The estimate: process finding 8. Its record has 4.6M for run 1 on the older figures.

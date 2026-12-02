@@ -1,4 +1,4 @@
-problem: an `override` at the inherited declaration's own parameter types loads under walk, against the traits chapter's strict subtype, and walk checks no `override` of a generic trait, object or object expression (`explorations/reviews/walk-load-readings-check.md:68-104`, section 3; `explorations/fortress-gap-ledger.md:245`, row 665; `explorations/fortress-gap-ledger.md:370`, row 653)
+problem: an `override` at the inherited declaration's own parameter types loads under walk, against the traits chapter's strict subtype, and walk checks no `override` of a generic trait, object or object expression (`explorations/reviews/walk-load-readings-check.md:68-104`, section 3; `explorations/fortress-gap-ledger.md:245`, R-665; `explorations/fortress-gap-ledger.md:370`, R-653)
 spec: `Specification/basic/traits.tex:585-595`, section "Method Declarations" ("a strict subtype", `:589`; the static error, `:594-595`), with the inheritance rule's equal clause, `:521-527`
 precedent: `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java:1034-1037` (`checkGenericFunctionalMethodMeets`, which checks a generic declaration once through `symbolicInstance`, `:1048`) and `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:1211-1233` (`FunctionalMethodMeets.inherited`, which reads equal parameter types as mutual subtypes)
 deviation: at an instance of a generic declaration, equal parameter types still count as overridden (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:588`, `:595`), because the declaration is checked at its static parameters and the chapter's static error is the declaration's
@@ -31,7 +31,7 @@ What is unchanged: `overriddenBy` (`Constructor.java:666`) and its other callers
 - At an instance the landed relation stays. It is the fallback for a declaration that walk can make no stand-in for.
 - `tests/OverrideGenericInstanceEqualTypesWalk.fss` gates it.
 
-**The generic declarations (row 665's override half).**
+**The generic declarations (R-665's override half).**
 
 What walk checked: an `override` only in an object without static parameters (`Constructor.java:269`, under `if (declared)`) and in a trait without static parameters (`BuildEnvironments.java:874`).
 
@@ -58,7 +58,7 @@ The refusal is the landed message, with the generic declaration's name: "Invalid
 - `tests/ReductionSimpleJoinAtAnyWalk.fss`, with its `.test` keyed `load_exception_contains=does not define an abstract method declared in type AssociativeReduction`: an object that extends `AssociativeReduction[\ZZ32\]` and declares only `simpleJoin(a: Any, b: Any): Any`.
 - `tests/PairsRunRangesWalk.fss`: imports `Pairs` and asserts three values of `runRanges` (`Library/Pairs.fss:72-73`).
   - Its `BIG BOXPLUS` joins `SingleRange`s and `RangeSet`s, so `SingleRange`'s `BOXPLUS` (`:83-87`) runs.
-  - `Pairs` loads only through row 666's allowance (`Constructor.java:468`, `definedBelow`). So the test turns red if the allowance goes without a repair of `Pairs`.
+  - `Pairs` loads only through R-666's allowance (`Constructor.java:468`, `definedBelow`). So the test turns red if the allowance goes without a repair of `Pairs`.
 
 ## 2. The tests, their failing run and their passing run
 
@@ -107,7 +107,7 @@ The passing run is the last after the last change of code: the code of 7ea90f57d
     explorations/compile-ladder/rung-inference-walk/harness-one.sh $PWD/tmp/rung-walk-override/h-final [the 22 tests]
     OK (22 tests)
 
-The three generic and partly-defined abstract-method expected failures each print "Saw expected failure: loaded and ran, not refused at load". Row 665's abstract half is unchanged.
+The three generic and partly-defined abstract-method expected failures each print "Saw expected failure: loaded and ran, not refused at load". R-665's abstract half is unchanged.
 
 The suite ran once on 7ea90f57d, since the edit is walk's Java: `ant testSystem`.
 
@@ -202,7 +202,7 @@ The specification's build: `( cd Specification/fortress && ./ant genSource && ./
 
     DISTANCE SAME   153
 
-No site moved, read by row (row 577): `diff <(sort explorations/compile-ladder/gate/distance-sites.tsv) <(sort tmp/rung-walk-override/dist-post/errors.tsv)` prints nothing (154 lines each).
+No site moved, read by row (R-577): `diff <(sort explorations/compile-ladder/gate/distance-sites.tsv) <(sort tmp/rung-walk-override/dist-post/errors.tsv)` prints nothing (154 lines each).
 
 **The ladder subset** is empty, so nothing ran:
 - `grep -rlE 'interpreter\.(env|evaluator)|BuildEnvironments|ComponentWrapper|values\.Constructor|does not override any inherited declaration|checkGenericOverrides|checkTypeOverrides|Invalid override' explorations/compile-ladder/baseline-2026-09-19/raw | wc -l` prints 0.
@@ -291,10 +291,10 @@ Outside the specification, two texts that the gather owns go stale (record.md gi
 
 ## 13. Defects and their homes
 
-- Walk loaded an `override` at the inherited declaration's own parameter types (row 653's walk half, sharpened; gap 1 of `walk-load-readings-check.md:108`): home 1, repaired. Test: `tests/OverrideEqualTypesWalk.fss`.
-- Walk made no `override` check of a generic trait, a generic object or an object expression in a generic function (row 665's override half): home 1, repaired. Tests: `tests/OverrideNothingGenericWalk.fss`, `OverrideNothingGenericTraitWalk.fss` and `OverrideNothingGenericObjectExpressionWalk.fss`.
+- Walk loaded an `override` at the inherited declaration's own parameter types (R-653's walk half, sharpened; gap 1 of `walk-load-readings-check.md:108`): home 1, repaired. Test: `tests/OverrideEqualTypesWalk.fss`.
+- Walk made no `override` check of a generic trait, a generic object or an object expression in a generic function (R-665's override half): home 1, repaired. Tests: `tests/OverrideNothingGenericWalk.fss`, `OverrideNothingGenericTraitWalk.fss` and `OverrideNothingGenericObjectExpressionWalk.fss`.
 - The revival-covering box and its effect said that the checker reads no comprises clause (gap 2 of `walk-load-readings-check.md:109`): repaired in the text. A prose edit has no test; section 5's probes check it.
-- Row 665's abstract half stays: home 2, with its two expected failures unchanged.
+- R-665's abstract half stays: home 2, with its two expected failures unchanged.
 - No new defect was measured, and the rung opens no ledger row.
 
 ## 14. Files of this note

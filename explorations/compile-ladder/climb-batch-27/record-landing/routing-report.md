@@ -12,8 +12,8 @@ Checked by hand, since the shell here refuses `queue-check.py` and `plan-moves.p
 
 ## One line per change
 
-- C40 | `PLAN.md:9` | rewritten: "to climb batch 27", `reviews/batch-27-review.md`; "(F-283; item 73)" now "(F-283; row 921)", since item 73 left PLAN | the review, section 5.
-- C41 | `PLAN.md:10` | rewritten: climb batch 27's gate (`a2f0b5cf2`, pushed at `209192b67`), the distance 0 with two crash rows (F-54; row 929); 341 of 443 and 102 (F-299, F-32); "Neither stage reads `System`'s two helper strings" in place of "304 of the 306", a count that the record does not hold for the merged tree; the code generator's `asif` (F-325); P-160's two steps built (F-318, F-324) | finding E.
+- C40 | `PLAN.md:9` | rewritten: "to climb batch 27", `reviews/batch-27-review.md`; "(F-283; item 73)" now "(F-283; R-921)", since item 73 left PLAN | the review, section 5.
+- C41 | `PLAN.md:10` | rewritten: climb batch 27's gate (`a2f0b5cf2`, pushed at `209192b67`), the distance 0 with two crash rows (F-54; R-929); 341 of 443 and 102 (F-299, F-32); "Neither stage reads `System`'s two helper strings" in place of "304 of the 306", a count that the record does not hold for the merged tree; the code generator's `asif` (F-325); P-160's two steps built (F-318, F-324) | finding E.
 - C42 | `PLAN.md:11` | rewritten: climb batches 23 to 27, phase 4's first five lines, climb batch 27 at `a2f0b5cf2`, pushed at `209192b67` | finding E; `HELD.md:26`.
 - C43 | `PLAN.md:12` | rewritten: climb batch 27 landed; then climb batch 28 at his go of 10:4x UTC on 2026-11-07, as the review states it, with rungs S and T by item 377, P-161's rung (fork I2) and N4's reader rung (fork W1); item 354 no longer named | finding E; the review, "The steps due before the next batch", 5; `coordinator/CLIMB-BATCH-27.md`, forks I2 and W1.
 - C44 | `PLAN.md`, phase 4, after climb batch 26's line | new line: "**Climb batch 27**, phase 4's fifth batch, landed 2026-11-07 at `a2f0b5cf2`, pushed at `209192b67`; its review is `reviews/batch-27-review.md`." | the review, Part 4.
@@ -25,11 +25,11 @@ Checked by hand, since the shell here refuses `queue-check.py` and `plan-moves.p
 - C50 | `PLAN.md:51` | moved | `0122a399a`; F-327.
 - C51 | `PLAN.md:52` | moved | `e4872ad93`; F-323.
 - C52 | `PLAN.md:53` | moved | `fc860b655`; F-329.
-- C53 | `PLAN.md:54` | rewritten: "rows 872, 915 and 927, a `Char` past U+FFFF" | rows.md, rows 872, 915, 927.
+- C53 | `PLAN.md:54` | rewritten: "R-872, R-915 and R-927, a `Char` past U+FFFF" | rows.md, R-872, R-915, R-927.
 - C54 | `PLAN.md:57` | moved; its `FileWriteStream` goes to the reader rung's line (C55) | `c21780408`; F-330.
-- C55 | `PLAN.md:58` | rewritten: the reader rung takes `FileWriteStream` and its 5 bindings (row 926; review-queue item 373); "F-32's 143 becomes 107" now "the 36 are gone (F-32 holds the count)" | the review, Part 1, split 1.
-- C56 | `PLAN.md:62` | rewritten: "climb batch 27's merged tree is not measured"; row 818 narrowed by rung G (F-325) | `8caa399e8`; the review, Part 4.
-- C57 | `PLAN.md:67` | rewritten: row 321 holds the prelude's `Object` only (row 321; F-328); the tuple question kept word for word from "his word on the device" on, with "Asked with it" now "Asked". A row-321 clause stays, though owed.md moves the built half: row 321 is still open, narrowed to the prelude's `Object`, and this line is its PLAN home beside the tuple question | `5ae581c4a`; rows.md, row 321.
+- C55 | `PLAN.md:58` | rewritten: the reader rung takes `FileWriteStream` and its 5 bindings (R-926; review-queue item 373); "F-32's 143 becomes 107" now "the 36 are gone (F-32 holds the count)" | the review, Part 1, split 1.
+- C56 | `PLAN.md:62` | rewritten: "climb batch 27's merged tree is not measured"; R-818 narrowed by rung G (F-325) | `8caa399e8`; the review, Part 4.
+- C57 | `PLAN.md:67` | rewritten: R-321 holds the prelude's `Object` only (R-321; F-328); the tuple question kept word for word from "his word on the device" on, with "Asked with it" now "Asked". A R-321 clause stays, though owed.md moves the built half: R-321 is still open, narrowed to the prelude's `Object`, and this line is its PLAN home beside the tuple question | `5ae581c4a`; rows.md, R-321.
 - C58 | `PLAN.md:88` | rewritten: "Its first five batches, climb batches 23 to 27, landed" | the landing.
 - C59 | `PLAN.md:124` | moved, with its intro line `:122` | P-162; `0122a399a`, `e4872ad93`.
 - C60 | `PLAN.md:128` | moved, with its intro line `:126` | P-163; `fc860b655`.
@@ -39,7 +39,7 @@ Checked by hand, since the shell here refuses `queue-check.py` and `plan-moves.p
 - C64 | `PLAN.md:630` | moved | his word of 05:51 UTC on 2026-11-06, "OPtIoN 6! The one sane option." (P-161; review-queue item 338 in (a)); PLAN-history's "Answered:" list cites the same.
 - C65 | `PLAN.md:637` | moved | his decision between 08:5x and 09:3x UTC on 2026-11-06 (P-162; item 331 in (a)); PLAN-history's "Answered:" list cites the same.
 - C66 | `PLAN.md:638` | moved | his decision between 08:5x and 09:3x UTC on 2026-11-06 (P-162; item 332 in (a)); PLAN-history's "Answered:" list cites the same.
-- C67 | `PLAN.md:645` | rewritten: row 861's form is in PLAN-history's new section; "Nothing on the path waits on them." | P-163; `fc860b655`.
+- C67 | `PLAN.md:645` | rewritten: R-861's form is in PLAN-history's new section; "Nothing on the path waits on them." | P-163; `fc860b655`.
 - C68 | `PLAN.md:658` | moved | his word of about 10:1x UTC on 2026-11-06, "regarding the char question, I guess D" (P-163; item 354 in (a)); PLAN-history's "Answered:" list cites the same.
 - C69 | `PLAN.md:669` | moved | his decision between 08:5x and 09:3x UTC on 2026-11-06 (P-162; item 361 in (a)); PLAN-history's "Answered:" list cites the same.
 - C70 | `PLAN.md:673` | moved | `e4872ad93`; F-323.
@@ -52,8 +52,8 @@ Checked by hand, since the shell here refuses `queue-check.py` and `plan-moves.p
 - C77 to C89 | `PLAN.md:683` to `:695` | each cut to a pointer; filed as items 379 to 391: 379 (c) overloading; 380 (c) numbers; 381, 382, 383, 384, 385 (c) the library's strings; 386 (c) the record; 387 (c) tests; 388 (c) the specification's text; 389 and 391 (c) how batches run; 390 (b) tests and the team's demos | PLAN lines `:683` to `:695`.
 - C90 | `PLAN.md`, climb batch 27's list | new line for the record's forks, naming items 392 to 400 and 402; item 392 filed, (c), how batches run | the record, section 3.
 - C91 to C98 | queue | filed as items 393 to 400, (c), how batches run, one per rung: N, I, F, C, W, A, E, G | the record, section 3.
-- C99 | `PLAN.md`, climb batch 27's list, beside E.worker.2 | new line; filed as item 401, (c), the library's strings | the record, fork E7; row 923.
-- C100 | queue | filed as item 402, (c), the library's strings; named in the PLAN forks line | the record, fork A6; row 916.
+- C99 | `PLAN.md`, climb batch 27's list, beside E.worker.2 | new line; filed as item 401, (c), the library's strings | the record, fork E7; R-923.
+- C100 | queue | filed as item 402, (c), the library's strings; named in the PLAN forks line | the record, fork A6; R-916.
 - C101 | queue item 371 | its Landed line gains rung E's fork E6; its default and "Needed by" now the switch-over batch, as fork E6 states; its head line moved from the next batch's group to "Before the switch-over"; it stays open | the record, fork E6.
 - C102 | queue item 363 | moved to (a), "Answered by a landed fix or a closed row", citing `e4872ad93` and F-323 | rung F.
 - C103 | queue item 372 | its Landed line and its head line rewritten: the five public (fork A3), walk's ilk names their traits since rung A (`5ae581c4a`; F-328); stays open before the switch-over | the record's "Left for the coordinator".
@@ -61,8 +61,8 @@ Checked by hand, since the shell here refuses `queue-check.py` and `plan-moves.p
 - C105 | `PLAN.md`, climb batch 27's list | new line; filed as item 403, (b), how batches run | finding A.
 - C106 | `PLAN.md`, climb batch 27's list | new line; filed as item 404, (c), the record | finding B; `HELD.md:35` (05:1x) and `:26`.
 - C107 | `PLAN.md`, climb batch 27's list | new line; filed as item 405, (c), how batches run | the record, section 3, "Points the batch lists for him".
-- C108 | `PLAN.md`, phase 4, after the line on row 578 for Q-walk | new line on rows 919, 920 and 922, with Q-walk's device for `asif`, unless a walk rung takes them sooner. Fix round: its last clause now reads "review-queue item 390 holds judge.1's note that row 921 was fixed before row 919, which the batch that fixes row 919 builds on" | the review, Part 4; rows.md; item 390.
-- C109 | `PLAN.md`, phase 4, after the line on the rewrite's limits | new line on row 929, with its way through, pointing to item 403 | rows.md, row 929.
+- C108 | `PLAN.md`, phase 4, after the line on R-578 for Q-walk | new line on R-919, R-920 and R-922, with Q-walk's device for `asif`, unless a walk rung takes them sooner. Fix round: its last clause now reads "review-queue item 390 holds judge.1's note that R-921 was fixed before R-919, which the batch that fixes R-919 builds on" | the review, Part 4; rows.md; item 390.
+- C109 | `PLAN.md`, phase 4, after the line on the rewrite's limits | new line on R-929, with its way through, pointing to item 403 | rows.md, R-929.
 - C110 | `RECORD.md:158` | a note after the paragraph, the record's text kept | finding G.
 - C111 | `RECORD.md:256` | a note after the paragraph, the record's text kept | `HELD.md:26`.
 - C112 | `map/spec-to-implementation.md:259` | rewritten: the code generator's cell names `CodeGen.forAsIfExpr:6428`, `assumedReceiverCall:6545` and `assumedArgumentsCall:6566`, and the three refused forms (F-325); the status names them; the rows cell 818. Checked in `CodeGen.java`: the desugarer handles `as` only (`TypeAscriptionDesugarer.java:21`, `forAsExpr`) | RECORD.md, "Left for the coordinator".
@@ -71,7 +71,7 @@ Also changed, for consistency with C101 and C104: `PLAN.md:86`, the list of his 
 
 ## The "Needed by" lines set by this workflow
 
-- 390: before the batch that fixes row 919.
+- 390: before the batch that fixes R-919.
 - 403: before the next batch's gate.
 - 379 to 389, 391 to 402, 404 and 405: no planned work.
 
@@ -112,7 +112,7 @@ Consequential: 373 (it bends P-164's order), 374 (it reads the overloading rules
 `check.md` named eight failures in the routing's homes; each is fixed as it corrects them:
 - C64, C65, C66, C68 and C69: PLAN-history's "Answered:" list and this report now cite his word on each item with its time.
 - C71: the default lines of item 373 in PLAN and in the queue's head.
-- C108: the last clause of PLAN's line on rows 919, 920 and 922.
-- C57: this report gives the reason that a row-321 clause stays.
+- C108: the last clause of PLAN's line on R-919, R-920 and R-922.
+- C57: this report gives the reason that a R-321 clause stays.
 
 Not mine: the FACTS and POSITIONS failures (C3, C14 to C16, C21, C23, C26, C32, C33) and `cold-read.md`, which are the entries writer's. The checker's notes on F-310 and F-306 are for the coordinator.

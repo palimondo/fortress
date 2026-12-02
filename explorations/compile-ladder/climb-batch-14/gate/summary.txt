@@ -113,7 +113,7 @@ system-3/SystemJUTest	152	0	0	0
 # distance DISTANCE DOWN   85 -> 54 (-31)
 # distance     kind typecheck               72 -> 41     (-31)
 # distance     class S1                     29 -> 0      (-29)  self type: a generic trait's self is not its type parameter
-# distance     class R4                      1 -> 0      (-1)  StandardMinMax's (T,T) slip in bodies (row 421)
+# distance     class R4                      1 -> 0      (-1)  StandardMinMax's (T,T) slip in bodies (R-421)
 # distance     class OT                     16 -> 15     (-1)  other body errors (one-off library slips and checker limits)
 # distance     unit component FortressLibrary     79 -> 48     (-31)
 # distance     crash gone   decl	FnDecl FortressLibrary.fss:1309:1-1313:4	TypeError	FortressLibrary.fss:1311:10: Missing parameter type for i

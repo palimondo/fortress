@@ -447,7 +447,7 @@ May to July 2012 beside it).
     which the compiled path does not have (item 30's judgement, line 74).
   - Both points should reach the coordinator before batch 7b's rung S writes
     item 30's sentence.
-- **The `covariant` keyword (row 404, POSITIONS 2026-09-26).**
+- **The `covariant` keyword (R-404, POSITIONS 2026-09-26).**
   - FGFV is the formal account of the 2012 `covariant` and `contravariant`
     modifiers: position checks, the ancestor rule relaxed by variance, and
     overloading rules unchanged.
@@ -455,7 +455,7 @@ May to July 2012 beside it).
     variance-aware subtyping of reified types: the static return type at
     every call (p. 11:7).
   - It is the design reference for worklist item 12 when that is taken up.
-    It changes nothing in row 404's standing as future work off the path to
+    It changes nothing in R-404's standing as future work off the path to
     microGPT.
   - Its variance is on type parameters only. Sign flags as covariant
     parameters (probe `Q3Phantom`) would be an extension.
@@ -470,7 +470,7 @@ May to July 2012 beside it).
   - What it shares with item 26's rung W is the run-time shape: a statically
     sorted most-to-least-specific list scanned for the first fit (p. 11:17;
     `explorations/coordinator/PLAN.md`, batch 7b's line on item 26).
-  - Its proofs are over a whole program, so the closure caveat of row 487 has
+  - Its proofs are over a whole program, so the closure caveat of R-487 has
     no counterpart.
 - **F-bounded functions in the library (no decision yet; for batch 8 and the
   switch-over).** Generic functions such as

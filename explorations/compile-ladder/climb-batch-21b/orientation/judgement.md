@@ -8,7 +8,7 @@ Mode: update.
 - In this folder: `orientation.md` (the final text), `admission.md`, `sources-mapping.md`, `preserve.md`, `cold-read.md`, `cold-read-2.md`, `quiz-grade-1.md`, `quiz-grade-2.md`, and the two writer logs.
 - The current part, `.claude/skills/fortress-repo/references/revival-changes.md`. It is unchanged since `aff478ca5`: `git log aff478ca5..HEAD -- .claude/skills/fortress-repo/` prints nothing. I also read its `diff` against `orientation.md`, which has twelve hunks, and `SKILL.md`.
 - `exploring.md:14-27`; `compiler.md:1-4`; `library.md:23`; `interpreter.md`, "What walk checks" (13 row citations, and the Meet Rule bullet at `:57`).
-- POSITIONS P-26, P-43 and P-97, and FACTS F-166 and F-271 (`facts-extract.sh`). The ledger rows 364, 416, 551 and 731 (`ledger.py show`).
+- POSITIONS P-26, P-43 and P-97, and FACTS F-166 and F-271 (`facts-extract.sh`). The ledger R-364, R-416, R-551 and R-731 (`ledger.py show`).
 - `Library/FortressLibrary.fsi:488`, `:535`, `:592`, `:650` and `:1267`; `ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:131`; `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:266-270` and `:433-450`; `ProjectFortress/compiler_tests/XXXFunctionalMethodMeetTopLevelAbstract.fss` and its `.test`.
 - `grep`s of the skill, FACTS and POSITIONS for `IncompatibleClassChangeError` and "route C".
 
@@ -24,10 +24,10 @@ Line numbers are those of the final `orientation.md`.
 |---|---|---|---|---|
 | The opening | 1-7 | line 5: "the team's later type papers (`Papers/`)"; line 7: new sentence on "Until the switch-over" | install | `cold-read.md` 2.4 and 2.19; `cold-read-2.md` section 1, "Preamble", fourth bullet; its 2g weighed below |
 | Dispatch and overloading | 9-24 | line 17: "the ledger row that it cites"; the `h(self)` case moved from the duplicates list to a Meet Rule sentence (line 24) | install | `cold-read.md` 2.6 and 2.7; climb batch 21's judgement, "Findings on unchanged text", 1; the test `XXXFunctionalMethodMeetTopLevelAbstract` |
-| Traits and objects | 26-50 | line 28: one sentence cut, row 416 moved; line 30: row 551; line 32: "by this rule"; line 45: five wording fixes in the `Index` rule | install | `cold-read.md` 2.2, 2.3, 2.5, 2.8, 2.11, 2.13 and section 3; ledger rows 416 and 551; `cold-read-2.md` 2a and 2b weighed below |
+| Traits and objects | 26-50 | line 28: one sentence cut, R-416 moved; line 30: R-551; line 32: "by this rule"; line 45: five wording fixes in the `Index` rule | install | `cold-read.md` 2.2, 2.3, 2.5, 2.8, 2.11, 2.13 and section 3; ledger R-416 and R-551; `cold-read-2.md` 2a and 2b weighed below |
 | Static parameters, `where` clauses and sizes | 52-71 | nothing | no change | none |
 | Numbers | 73-83 | change A (line 83); line 75: "route C" cut; line 81: "For a result that is not an integer" | install | `preserve.md` failure 1, fixed; cases 5, 7 and 23 right in both rounds; `quiz-grade-2.md`'s first observation weighed below |
-| Reductions and comprehensions | 85-95 | line 89: row 731 moved from the instruction to the checker's sentence | install | `cold-read.md` 2.2; ledger row 731 |
+| Reductions and comprehensions | 85-95 | line 89: R-731 moved from the instruction to the checker's sentence | install | `cold-read.md` 2.2; ledger R-731 |
 | Implementation limits | 97-101 | nothing | no change | none |
 
 The whole text installs. It is the current part with the changes of the five parts above. No section is held, so `queue.md` files no item.
@@ -50,7 +50,7 @@ The second cold read finds two passages, rated high, that could send a worker wr
 **The second cold read, on the changed text.**
 - **2g (medium, 0.5): the edges of the new marker.**
   - Line 71, "runs compiled only after the switch-over", states a limit without the opening words.
-  - Line 81's last two sentences sit in an "Until" paragraph but cite rows 441 and 523.
+  - Line 81's last two sentences sit in an "Until" paragraph but cite R-441 and R-523.
   - No wrong action follows from either. Line 71 states its limit plainly. Line 81's two sentences cite rows, so by line 7 they are departures. A worker who reads them either way does not assert them in a test and expects them to change.
 - **2c to 2f** are on old sentences of the opening: the citation rule, P-26's two readings, departures without a row, and what to assert instead. They are unchanged by this update. Items 1 and 3 of "Findings" hold them.
 
@@ -78,13 +78,13 @@ The second cold read finds two passages, rated high, that could send a worker wr
 - **Line 28.** "Without the rule, such programs die with `IncompatibleClassChangeError`" is cut (`cold-read.md` section 3, first item).
   - It is the reason for P-43 and P-97, not an action: the checker now refuses such a type, so no worker meets the error.
   - The fact stays in the record (F-44, F-45; `FACTS.md:38-39`) and in `sources.md:419`. So the cut loses nothing.
-  - Walk's sentence now ends with row 416. The row's claim covers its refusal of overloads at `Tg[\3\]` and `Tg[\4\]`, and the old text already said "So it runs such a type".
-- **Line 30.** Walk's check of the main component's clauses now cites row 551. The row's claim is the sentence: "the load check does not check a `comprises` clause declared outside the main component". So the sentence is now marked as a departure, as the opening asks (`cold-read.md` 2.3).
+  - Walk's sentence now ends with R-416. The row's claim covers its refusal of overloads at `Tg[\3\]` and `Tg[\4\]`, and the old text already said "So it runs such a type".
+- **Line 30.** Walk's check of the main component's clauses now cites R-551. The row's claim is the sentence: "the load check does not check a `comprises` clause declared outside the main component". So the sentence is now marked as a departure, as the opening asks (`cold-read.md` 2.3).
 - **Line 32.** "overrides nothing by this rule" (2.8) adds no claim.
 - **Line 45, the `Index` rule.**
   - "as the count stage does (`compiler.md`)": `compiler.md:3-4` defines the count stage.
   - "Of the integer types, only `ZZ32` extends `Index`": `ZZ32` declares `Index` (`FortressLibrary.fsi:535`). `NN64` (`:488`), `ZZ64` (`:592`), `ZZ` (`:650`) and `NN32` (`FortressBuiltin.fsi:131`) do not.
-  - `f(3)`'s rule and walk's departure are now two sentences, and row 364 is on walk's.
+  - `f(3)`'s rule and walk's departure are now two sentences, and R-364 is on walk's.
   - "an array indexed by `ZZ32`" (2.11).
 
 **The second cold read, on this section.**
@@ -122,7 +122,7 @@ The second cold read finds two passages, rated high, that could send a worker wr
   - No case fails: the key marks the point "not needed".
   - Line 83 claims nothing about compiled float division, as the admission's **Scope** asks.
   - The reader's chain ran through `library.md:23` and the core's "A wider type declares a `coerce` from each narrower one". Both are unchanged, and both state the interpreter's library.
-  - A hold would remove the `/` rule, whose failures are on record (rows 174, 449 and 468). The old text has the same gap, so a hold would not close it.
+  - A hold would remove the `/` rule, whose failures are on record (R-174, R-449 and R-468). The old text has the same gap, so a hold would not close it.
   - A wrong compiled spelling stops at the checker with a static error. It does not give a wrong value.
 - **Where it goes.** "Findings", item 7.
 
@@ -130,11 +130,11 @@ The second cold read finds two passages, rated high, that could send a worker wr
 
 ### Reductions and comprehensions: install
 
-**The change.** Row 731 moved from "Write it in every clause form" to the sentence before it, "The checker does not infer it ... whose bound names the parameter" (`cold-read.md` 2.2).
+**The change.** R-731 moved from "Write it in every clause form" to the sentence before it, "The checker does not infer it ... whose bound names the parameter" (`cold-read.md` 2.2).
 
-**Against the source.** Row 731's claim is that checker gap: "the compiled checker fixes a generic big operator's static parameter in an unwritten clause form by its bound or the expected type only ... one whose bound names the parameter ... has no instance". So the row now marks the departure, and the instruction no longer reads as one.
+**Against the source.** R-731's claim is that checker gap: "the compiled checker fixes a generic big operator's static parameter in an unwritten clause form by its bound or the expected type only ... one whose bound names the parameter ... has no instance". So the row now marks the departure, and the instruction no longer reads as one.
 
-**The second cold read** read it right ("The checker needs it (row 731)"). Its 2j and 2u are on line 95, which is unchanged.
+**The second cold read** read it right ("The checker needs it (R-731)"). Its 2j and 2u are on line 95, which is unchanged.
 
 ### The unchanged parts
 
@@ -153,7 +153,7 @@ Nothing changed in "Static parameters, `where` clauses and sizes" or "Implementa
 
 **Size exception: accepted for this install, and the conflict is exposed again.**
 - **Why it is accepted.** Every added clause does one of four things:
-  - states the one admitted correction, whose mistakes are on record: rows 174, 449 and 468 (`admission.md`, change A);
+  - states the one admitted correction, whose mistakes are on record: R-174, R-449 and R-468 (`admission.md`, change A);
   - repairs the preservation failure: the `ZZ64` clause;
   - closes a quiz gap: "on both paths";
   - closes a finding that a cold read rated high, or that climb batch 21's judgement found would send a worker wrong: the marker sentence (`cold-read.md` 2.4) and the `h(self)` sentence.
@@ -177,13 +177,13 @@ For the coordinator and the skill writer:
 3. **The cold read.** Then the cold read of the installed part (the workflow's README).
 4. **The regression key.** `explorations/coordinator/tools/orientation/regression/key.md` and `questions.md` are changed in the working tree and not committed: case 23 is new, and cases 5, 7 and 21 are revised. Commit them with the install. Case 5's "Note for the grader" (`key.md:78`) describes the first text, which had no `ZZ64` condition. After the fix round it is stale: drop it, or put it in the past tense.
 
-No verdict here depends on an edit of an area part. The admission names homes for the twenty entries that it did not admit (`admission.md`, "Notes for the coordinator", the area-part homes): `interpreter.md` (row 611), `compiler.md` (rows 812 to 814, the self-type reading outside the trait, and row 816 once the curator decides), `library.md` (an api's `abstract` members) and `tests-running.md` (the team demos, P-79). They are the coordinator's to route. The admission found that this landing makes no sentence of the skill false.
+No verdict here depends on an edit of an area part. The admission names homes for the twenty entries that it did not admit (`admission.md`, "Notes for the coordinator", the area-part homes): `interpreter.md` (R-611), `compiler.md` (R-812, R-813, R-814, the self-type reading outside the trait, and R-816 once the curator decides), `library.md` (an api's `abstract` members) and `tests-running.md` (the team demos, P-79). They are the coordinator's to route. The admission found that this landing makes no sentence of the skill false.
 
 ## Findings on unchanged text and on the compiled path, for the next update
 
 None of these is a hold. The first five are on text that this update did not change, so a hold would keep the same text. The last three are on new text, and none sends a worker wrong (weighed above).
 
-1. **The opening's reading scheme.** Some sentences about one path cite no row, so a worker can take them for rules (`cold-read.md` 2.3; `cold-read-2.md` 2e; climb batch 21's judgement, item 2). This update gave rows to three of them (rows 416, 551 and 364) and a class to the "Until the switch-over" sentences. The writer found no row for these (`writer-2.log`, "Departures with no row found"):
+1. **The opening's reading scheme.** Some sentences about one path cite no row, so a worker can take them for rules (`cold-read.md` 2.3; `cold-read-2.md` 2e; climb batch 21's judgement, item 2). This update gave rows to three of them (R-416, R-551 and R-364) and a class to the "Until the switch-over" sentences. The writer found no row for these (`writer-2.log`, "Departures with no row found"):
    - line 67, the checker's silent unconditional reading of another `where`;
    - line 54, the `OPEN` comparison;
    - line 69, walk's refusal of a negative size exponent;
@@ -194,7 +194,7 @@ None of these is a hold. The first five are on text that this update did not cha
 2. **Line 45, the order to write `I extends Index` and its compiled limit** (`cold-read-2.md` 2a, high; `cold-read.md` 2.4, second half). Put the limit beside the order, for example: "write `I extends Index`; until the switch-over, such a program does not compile". The writer took this for a decision (`writer-2.log`). It is not one: both statements are true, and only their placement is at fault.
 3. **What to cite for a bold rule without a P-N** (`cold-read.md` 2.1; `cold-read-2.md` 2c). The core's citation rule names the brief, the record and primary sources, and the skill is none of them. The writer left this to the coordinator, since the fix is a change to the core's rule (`writer-2.log`).
 4. **Line 54, the `pick` example.** It names neither `pick`'s static parameter nor its bound that names itself (`cold-read-2.md` 2i). This is the third read that flags it.
-5. **Line 41, row 695's condition**, "where `X` is an object type". Climb batch 21's judgement, item 4, asked for it, and it is still absent.
+5. **Line 41, R-695's condition**, "where `X` is an object type". Climb batch 21's judgement, item 4, asked for it, and it is still absent.
 6. **Line 5's `(`Papers/`)`.** The POPL 2019 paper that P-26 counts is in `research/extracts/` (`exploring.md:22`, `:26`). Drop the folder, or name both places.
 7. **The compiled float line** (`quiz-grade-1.md`, third observation; `quiz-grade-2.md`, first observation). Before the switch-over, the prelude's `RR64` coerces only from float literals and `RR32`. A `ZZ32` reaches it only by `asRR64()`, and the prelude declares no `asFloat` (`CompilerBuiltin.fsi:268`, `:434-435`, `:446`, `:448`). The text that a worker reads (`library.md:23`, and the core's coercion sentence) states only the interpreter's library.
    - The home is `compiler.md`, "Traps of the compiled path", by reading, or after a compiled probe.

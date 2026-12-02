@@ -64,13 +64,13 @@ The writers' 168 provenance notes, matched by regex, name a report section in 10
 Twelve entries. Rule: of the 157 rewritten entries in number order, the 7th, then every 13th. Old → new; "gone" lists what left, with the home the writer's note names.
 
 - F-19, 376 → 423, and F-179, 210 → 282. Nothing gone; a title added.
-- F-35, 1,270 → 611. Gone: the checker's reason → report section 7; export errors → `distance-sites.tsv`; six declarations → row 399.
+- F-35, 1,270 → 611. Gone: the checker's reason → report section 7; export errors → `distance-sites.tsv`; six declarations → R-399.
 - F-48, 1,341 → 648. Gone: the probe account and code lines → judgement sections 4, 6, 9; a fixed row → its test.
 - F-61, 1,100 → 503. Gone: three sentences copied from F-67, F-131 and F-53 → their numbers; the array protocol → report section 4.
-- F-74, 1,567 → 599. Gone: failure kinds → `PROBE-Q.md` section 4; widths → F-57; a line → row 486.
+- F-74, 1,567 → 599. Gone: failure kinds → `PROBE-Q.md` section 4; widths → F-57; a line → R-486.
 - F-87, 3,286 → 688 (the trial's text). Gone, 2.5K: sites with lines → three reports' sections 1; "a separate fact" → `SKEPTIC.md`; a 508-character test list; fixed rows → the rows.
 - F-102, 1,068 → 477. Gone: four line citations → the code and `tests-writing.md`; "the next entry" → F-103.
-- F-118, 1,057 → 517. Gone: methods and spec lines → the report; row 317, fixed → the history.
+- F-118, 1,057 → 517. Gone: methods and spec lines → the report; R-317, fixed → the history.
 - F-132, 1,251 → 618. Gone: natives with lines → reports; range bodies → F-133; six fixed rows → the history.
 - F-145, 3,419 → 880 (the trial's text). Gone, 2.5K: message and line citations → report section 1; seven test names → `SKEPTIC.md`; fixed rows → the history.
 - F-163 with F-164 merged, 1,360 → 574. Gone: two commits and file lines → `spec-change-form.md` sections 7, 5; the PDF rebuild → the skill.

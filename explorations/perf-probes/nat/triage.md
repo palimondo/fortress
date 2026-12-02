@@ -69,7 +69,7 @@ return-type error a pair that passed it and failed the Subtype Rule's return cla
   (`Array3.shift` returns a 2-tuple-indexed array, `.fsi:1680`), every/atMost 3 (`RangeInternals.fsi:257`, `:259`, `:319` against
   `BoundedRange`, `.fsi:2112-2113`), lift 6 (`AssociativeReduction.lift(r:Any)`, `.fsi:1762`, against `lift(r:R)`, `:1723`), and isLeftZero 1
   (`Comparison` at `:93` against `TotalComparison`, `:1781`). 5 come from the tower's design: `narrow` 4 (NN64 is an RR64 here, so its
-  `narrow` must return a subtype of `RR32`, `.fsi:365`, `:460`, `:532`, `:539`) and `truncate` 1 (`:335`/`:403`; ledger row 330's ℤ removes it).
+  `narrow` must return a subtype of `RR32`, `.fsi:365`, `:460`, `:532`, `:539`) and `truncate` 1 (`:335`/`:403`; ledger R-330's ℤ removes it).
 * **(e1) a type-variable parameter against an arrow parameter, 79**: `fill`'s 77 crossed pairs, RET array1/array2 2. `fill(f:I->E)` and `fill(v:E)`
   (`.fsi:1297-1298`, `:1316-1317`, `:1336-1337`, `:1368-1369`) never exclude, as `E` may itself be an arrow (by the letter, ambiguous for arrays of
   functions); as top-level schemas (`array1`, `.fsi:1488-1489`) the function-taking one is "more specific" by `T := ZZ32->T'` and fails the return clause.

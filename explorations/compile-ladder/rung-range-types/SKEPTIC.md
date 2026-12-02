@@ -9,7 +9,7 @@ Judged: `wip/rung-range-types` at `b28e3e7e1`, the worker's head. Base `83b1cae7
 
 Verdict: **approved**. The change does what the section asks, under Q3's answers. Its test was seen failing on the base and passing on its last code. Its stage tables are those of its head. My differential over every range kind of rank 1 to 3 finds three kinds of change, and all three come from the change as designed:
 
-- the two stops of row 599 and their twins now answer;
+- the two stops of R-599 and their twins now answer;
 - every value read from the empty `#(0,n)` follows its new bounds;
 - `(:) CMP (:)` answers.
 
@@ -32,14 +32,14 @@ Both stages ran on `b28e3e7e1`, after the worker's last edit:
 - the distance stage started at 01:52:57 (call `CnRCw8`), and the count at 01:53:02 (call `q9UYiy`);
 - no edit came after them.
 
-Read by row, the worker's mapped list agrees with `REPORT.md` section 3. 29 sites are gone and 2 are new. The site at `FortressLibrary.fss:3881` is gone and new again with one changed word, so 28 sites are gone in all: row 599 14, row 600 11 and row 601 3. `BIG LEXICO(g)` at `FortressLibrary.fss:130` moved in, row 488. So 253 − 28 + 1 = 226.
+Read by row, the worker's mapped list agrees with `REPORT.md` section 3. 29 sites are gone and 2 are new. The site at `FortressLibrary.fss:3881` is gone and new again with one changed word, so 28 sites are gone in all: R-599 14, R-600 11 and R-601 3. `BIG LEXICO(g)` at `FortressLibrary.fss:130` moved in, R-488. So 253 − 28 + 1 = 226.
 
 ## 2. Test first, in the worker's transcript
 
 - **The failing run.** Call `ieeKkz`, 01:21:36 to 01:21:53, through `harness-one.sh` on the base's library. Its output shows `FAIL: J30/0:CompactFullRange2D(0,-1, 0,-1) =/= J30/0:CompactFullRange2D(0,0, -1,-1)`, `Unification error: Closure/Constructor for recombine param 1 (i:LeftScalarRange) got arg RightScalarRange` and `Tests run: 4,  Failures: 2,  Errors: 0`. The first library edit is call `CNyrWb`, at 01:23:42.
 - **The passing run.** Call `FwX8qS`, at 01:52:23, on the last code: `OK (4 tests)`.
 - **The suite.** `ant testSystem` on `b28e3e7e1` (`tmp/rung-range-types/testSystem.txt`, call `eDQZ9T`) gives `BUILD SUCCESSFUL` and `Total time: 3 minutes 9 seconds`. Its shards ran 132, 124, 131 and 132 tests, 519 in all, which is batch 10's 516 (131, 128, 126, 131 in `climb-batch-10/gate/summary.txt`) and the three new files.
-- **`RangeKindBodies`' later assertion** (row 657) passed on the old code, call `CDNjJj`, as a pin of today's value should.
+- **`RangeKindBodies`' later assertion** (R-657) passed on the old code, call `CDNjJj`, as a pin of today's value should.
 
 So `failureWasRecorded` holds.
 
@@ -67,7 +67,7 @@ A runner, `scripts/diffrun.py`, prints one line per expression and starts the pr
 
 Every difference falls into one of these groups:
 
-- **Row 599's stops.** For example, `L2.every(-1,-1)` was `STOP: ... RangeInternals.fss:217:9-69: / Unification error: Closure/Constructor for recombine param 1 (i:LeftScalarRange) got arg RightScalarRange` and is now `RightRange2D(0,0, -1,-1)`. The same holds for the right ranges, for `flip().forward()` and for the rank-3 twins: eight runs that stopped now answer. The six mixed-sign `every` stop on both codes. Their message changes to `FAIL: shouldn't happen: combine2D of non-uniform ranges ...4,3,2,1,0] and [0,1,2,3,4...` (row 659).
+- **R-599's stops.** For example, `L2.every(-1,-1)` was `STOP: ... RangeInternals.fss:217:9-69: / Unification error: Closure/Constructor for recombine param 1 (i:LeftScalarRange) got arg RightScalarRange` and is now `RightRange2D(0,0, -1,-1)`. The same holds for the right ranges, for `flip().forward()` and for the rank-3 twins: eight runs that stopped now answer. The six mixed-sign `every` stop on both codes. Their message changes to `FAIL: shouldn't happen: combine2D of non-uniform ranges ...4,3,2,1,0] and [0,1,2,3,4...` (R-659).
 - **`(:) CMP (:)`.** It was `STOP: ... FortressLibrary.fss:3845:11-20: / Failed to find any matching overload, args = ((): (),(): ())` and is `EqualTo`.
 - **The empty `#(0,n)` of rank 2 and 3** (item 41). Every other difference reads `#(0,3)`, `#(3,0)`, `#(0,0)` or `#(3,0,2)`:
   - `(#(0,3)).isEmpty` was `false` and is `true`. Its `extent` was `Just((1,1))` and is `Just((0,0))`. Its `left` was `Just((0,-1))` and is `Just((0,0))`, and its `right` was `Just((0,-1))` and is `Just((-1,-1))`.
@@ -97,7 +97,7 @@ On the new code, `bin/fortress SkEmptySubscript.fss` prints:
     (0,0):(5,5) narrowed to #(0,3): CompactFullRange2D(0,0, -1,-1)
     (#(0,3)).isEmpty: true
 
-Row 658 holds. `SkPrefixIndices.fss` stops at the same place on both codes, `Cannot find definition for method indices given receiver fastPrefixSet[\ZZ32,List[\ZZ32\]\]`, at `PrefixSet.fss:478:43-52` on the old code and `:478:43-50` on the new.
+R-658 holds. `SkPrefixIndices.fss` stops at the same place on both codes, `Cannot find definition for method indices given receiver fastPrefixSet[\ZZ32,List[\ZZ32\]\]`, at `PrefixSet.fss:478:43-52` on the old code and `:478:43-50` on the new.
 
 The revival's `XXXInferSeveralBoundsWalk.fss`, whose witness line the rung edits, fails the same way on both codes: `FAIL: J4/0:ZZ32 =/= J3/0:Red; ...`.
 
@@ -111,7 +111,7 @@ The compiled path reads none of the edited components, since its library is `Com
   - The eager form gives the same values: the lazy overload is `self SYMMETRIC_PARTIAL other()` (`Library/FortressLibrary.fss:144`). The comparison sweep found no new stop from evaluating the second operand.
   - What is left is right to leave in this batch. `checkSelection` is called from rung E's `FullRange.narrowToRange(other: Range[\I\])`. `FullRange.narrowToRange(other: OpenRange[\I\])` cannot widen past that sibling's `FullRange[\I\]`.
 - **Item 41, way (a).** The bounds are written in order (`Library/RangeInternals.fss:1690`, `:1699`), and the declared types are `RangeWithExtent` (`:1678-1699`; `Library/FortressLibrary.fsi:2297-2300`).
-- **Rows 633 and 638.** They are as the section gives them, with the sibling `s.generator()` (`Library/CaseInsensitiveString.fss:28`).
+- **R-633 and R-638.** They are as the section gives them, with the sibling `s.generator()` (`Library/CaseInsensitiveString.fss:28`).
   - Of the bare throws, only the team's `ProjectFortress/tests/QuickCheckTest.fss:39` and a commented line, `ReflectTest.fss:143`, are left (`grep -rn 'throw ForbiddenException\b'`).
   - No other getter in `Library/` is called with `()`. The names that a grep of every getter name finds are methods in their own types; for example, `PrefixSet`'s `children()` and `isMember()` (`Library/PrefixSet.fsi:43-44`).
 - **Rung E's two declarations** are byte for byte the base's. `diff` of `ScalarRange.check` and of `FullRange.narrowToRange(other:Range[\I\])` against `83b1cae78` prints nothing.
@@ -119,7 +119,7 @@ The compiled path reads none of the edited components, since its library is `Com
 
 ## 5. The tests
 
-- `RangeBoundedEveryForward.fss` exercises row 599's two stops and their twins.
+- `RangeBoundedEveryForward.fss` exercises R-599's two stops and their twins.
 - `RangeKindBodies.fss` and `IndicesGetterCalls.fss` pin today's values, as the section asks.
 - Each file has one comment line and is named by its topic. The citations of `ranges.tex`, section "Ranges", say what the section says: "the set of n=max(0,b−a+1) integers".
 
@@ -138,26 +138,26 @@ The compiled path reads none of the edited components, since its library is `Com
    - The file passes on the head: `explorations/compile-ladder/rung-inference-walk/harness-one.sh $PWD/tmp/rung-range-types/skeptic/h-new ProjectFortress/tests/RangeDeclarations.fss`, at 02:56:47, printed `OK (1 test)`.
 3. **The report's list of values walk prints that change missed the rest of item 41's reach**, the values in section 3 above. I added them to `REPORT.md` section 8 and named the new assertions in section 10 (`354f7bd33`). These are points reached, below.
 4. **The precedent provenance line** cited `Library/RangeInternals.fss:87-121`, the comparisons, for "the rank-1 kinds declaring their own `every`". It also cited `BoundedScalarRange` at `:234-247`, which is `:234-246`. Corrected in `354f7bd33`.
-5. **`record.md` left a FACTS entry false.** "The one library's range types provide a declaration on the meet …" (`explorations/coordinator/FACTS.md:88`) still says the rank-2 and rank-3 `CAP` meets use "`cast` around `combine2D`", and names rows 599 to 601 as the range sites left. `record.md` now carries the amendment (`354f7bd33`).
-6. **Row 611 goes partly stale.** The rung gives `CompactFullRange2D` and `CompactFullRange3D` their own `opr |self|` (`Library/RangeInternals.fss:1303-1307`, `:1340-1344`). That declaration is on the meet of the declarations from `CompactFullRange`, `FullRange2D`/`3D` (`:1064`, `:1121`) and `DelegatedIndexed` (`Library/FortressLibrary.fss:1961`), which row 611 names as two of its five sites. `record.md` now has a note for row 611, and row 601's note names the narrowing (`354f7bd33`). PLAN item 38 says the same of those two types, which is the coordinator's to correct (left for the gather).
+5. **`record.md` left a FACTS entry false.** "The one library's range types provide a declaration on the meet …" (`explorations/coordinator/FACTS.md:88`) still says the rank-2 and rank-3 `CAP` meets use "`cast` around `combine2D`", and names R-599, R-600, R-601 as the range sites left. `record.md` now carries the amendment (`354f7bd33`).
+6. **R-611 goes partly stale.** The rung gives `CompactFullRange2D` and `CompactFullRange3D` their own `opr |self|` (`Library/RangeInternals.fss:1303-1307`, `:1340-1344`). That declaration is on the meet of the declarations from `CompactFullRange`, `FullRange2D`/`3D` (`:1064`, `:1121`) and `DelegatedIndexed` (`Library/FortressLibrary.fss:1961`), which R-611 names as two of its five sites. `record.md` now has a note for R-611, and R-601's note names the narrowing (`354f7bd33`). PLAN item 38 says the same of those two types, which is the coordinator's to correct (left for the gather).
 
 ## 7. Where I differ from the worker
 
 - **Section 8's list of value changes** was not complete: finding 3.
-- **The record** missed the FACTS line and row 611: findings 5 and 6.
-- **"Close with test `none`"** for row 638 is not a form that `ledger.py close` takes. It refuses a name not under the test folders (`explorations/coordinator/tools/ledger.py:439-453`), so the gather writes that close as row 423's was written: FIXED, reproducer `none`.
+- **The record** missed the FACTS line and R-611: findings 5 and 6.
+- **"Close with test `none`"** for R-638 is not a form that `ledger.py close` takes. It refuses a name not under the test folders (`explorations/coordinator/tools/ledger.py:439-453`), so the gather writes that close as R-423's was written: FIXED, reproducer `none`.
 - **The worker's decisions** I find argued and within the section. None is contested here.
 
 ## 8. The failure-mode question
 
 These are the places where the change turns a loud failure into a value:
 
-- **Row 599's eight stops** now answer the bounded range from the other end, as rank 1 does (`(2#).every(-1)` is `RightScalarRange(2,-1)`).
+- **R-599's eight stops** now answer the bounded range from the other end, as rank 1 does (`(2#).every(-1)` is `RightScalarRange(2,-1)`).
 - **`(:) CMP (:)`** is `EqualTo`. The two are the same set, by `ranges.tex`, section "Ranges".
 - **Narrowing to or from `#(0,n)`, and subscripting by it,** answer the empty range or array where they raised `IndexOutOfBounds`. This agrees with the narrowing comment quoted in finding 2 and with rank 1, where `(0:5).narrowToRange(5:3)` is `5:3` on both codes.
 - **`|#(0,3)|`** answered a wrong 1 and now answers 0.
 
-None of these turns a failure into a wrong value. The mixed-sign stride is still a stop (row 659).
+None of these turns a failure into a wrong value. The mixed-sign stride is still a stop (R-659).
 
 ## 9. Points to report reached
 

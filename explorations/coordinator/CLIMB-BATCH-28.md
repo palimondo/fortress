@@ -1,5 +1,5 @@
-<!-- The record of climb batch 28, the sixth batch of the plan's phase 4, the switch-over, for the coordinating session, the curator and the batch's workers. Drafted 2026-11-07 and 2026-11-08 by an Opus planning worker against `main` at `2436f6f25`, whose code is climb batch 27's landed code (`git diff --stat 29e52a3dc 2436f6f25 -- Library ProjectFortress Specification build.xml bin` prints nothing), so climb batch 27's gate tables (`compile-ladder/climb-batch-27/gate/`) describe the base. A first planner, started about 16:45 UTC on 2026-11-07, was lost with the container at 23:09 UTC before it committed anything; this record starts fresh. Its candidates: the reader rung with `FileWriteStream` (P-164; review-queue item 373), the integer conversions (P-161), climb batch 27's rungs S and T, which never started (item 377), the runtime's own natives by P-169 (threads, the arrays' store under Q2, `IntLiteral`'s 8), `getProgramArgsPrim` under Q3, and row 929's sort under P-148. It proposes seven rungs, two of them waiting on his answers to Q2 and Q3 (section 2). Reviewed before the launch by `climb-batch-28-review.md` (2026-11-08), whose changes are in place and which recommends Q2 (1) and Q3 (1). -->
-<!-- Sources: PLAN.md, "Where we stand" and phase 4 whole, and "Climb batch 27, listed for his review"; POSITIONS P-169 and its history, P-164, P-161, P-167, P-58, P-148, P-162, P-37, P-38, P-84, P-85, P-76, P-33, cited by number; FACTS F-32, F-34, F-53, F-54, F-298, F-299, F-321, F-328, F-330; the ledger rows 82, 318, 349, 466, 502, 578, 732, 733, 841, 858, 859, 895, 896, 900, 901, 902, 926, 928, 929; review-queue items 373, 377, 403, 406, 407, 319, 355, 380, 383, 384, 385; the reviews `reviews/natives-device-2026-11-07.md`, `reviews/natives-remainder-2026-11-07.md`, `reviews/integer-conversions-2026-11-06.md`, `reviews/io-objects-carrier-2026-11-06.md`; the post-batch review `reviews/batch-27-review.md`, sections 1 to 7 and Part 4; rung W's report `compile-ladder/rung-io-writer/REPORT.md`; `CLIMB-BATCH-27.md` as the form, its rungs S and T and its probes 3 and 21; the manual `climb-batch-workflow.md`, "Preparing a batch record" and "Before the launch"; the `coordinator` skill's `references/batch.md`; the code at the sites; the specification's sections cited. -->
+<!-- The record of climb batch 28, the sixth batch of the plan's phase 4, the switch-over, for the coordinating session, the curator and the batch's workers. Drafted 2026-11-07 and 2026-11-08 by an Opus planning worker against `main` at `2436f6f25`, whose code is climb batch 27's landed code (`git diff --stat 29e52a3dc 2436f6f25 -- Library ProjectFortress Specification build.xml bin` prints nothing), so climb batch 27's gate tables (`compile-ladder/climb-batch-27/gate/`) describe the base. A first planner, started about 16:45 UTC on 2026-11-07, was lost with the container at 23:09 UTC before it committed anything; this record starts fresh. Its candidates: the reader rung with `FileWriteStream` (P-164; review-queue item 373), the integer conversions (P-161), climb batch 27's rungs S and T, which never started (item 377), the runtime's own natives by P-169 (threads, the arrays' store under Q2, `IntLiteral`'s 8), `getProgramArgsPrim` under Q3, and R-929's sort under P-148. It proposes seven rungs, two of them waiting on his answers to Q2 and Q3 (section 2). Reviewed before the launch by `climb-batch-28-review.md` (2026-11-08), whose changes are in place and which recommends Q2 (1) and Q3 (1). -->
+<!-- Sources: PLAN.md, "Where we stand" and phase 4 whole, and "Climb batch 27, listed for his review"; POSITIONS P-169 and its history, P-164, P-161, P-167, P-58, P-148, P-162, P-37, P-38, P-84, P-85, P-76, P-33, cited by number; FACTS F-32, F-34, F-53, F-54, F-298, F-299, F-321, F-328, F-330; the ledger R-82, R-318, R-349, R-466, R-502, R-578, R-732, R-733, R-841, R-858, R-859, R-895, R-896, R-900, R-901, R-902, R-926, R-928, R-929; review-queue items 373, 377, 403, 406, 407, 319, 355, 380, 383, 384, 385; the reviews `reviews/natives-device-2026-11-07.md`, `reviews/natives-remainder-2026-11-07.md`, `reviews/integer-conversions-2026-11-06.md`, `reviews/io-objects-carrier-2026-11-06.md`; the post-batch review `reviews/batch-27-review.md`, sections 1 to 7 and Part 4; rung W's report `compile-ladder/rung-io-writer/REPORT.md`; `CLIMB-BATCH-27.md` as the form, its rungs S and T and its probes 3 and 21; the manual `climb-batch-workflow.md`, "Preparing a batch record" and "Before the launch"; the `coordinator` skill's `references/batch.md`; the code at the sites; the specification's sections cited. -->
 <!-- The planner's probes: `compile-ladder/plan-28/PROBES.md`, in two worktrees of the planner's own at `2436f6f25`, `/home/user/fortress-p28` and `/home/user/fortress-p28b`, built in place, since no base build survived the container's loss, and removed at 00:14 UTC on 2026-11-08. Machine: nproc 4, Intel Xeon Processor @ 2.10 GHz, 2100 MHz, openjdk 25.0.4.1, `FORTRESS_THREADS=1`, loads 0.04 to 1.76. -->
 
 # Climb batch 28
@@ -24,13 +24,13 @@ Fields common to the seven rungs:
 
 - **path:** `/home/user/fortress-<slug without its rung- prefix>`, as `/home/user/fortress-io-reader`; **branch:** `wip/<slug>`.
 - **writes state:** no. **its test is the stage:** no. **joins the gate:** none. **expected moves:** none. **lands only with:** none: no rung builds on another (section 4, "The rule the rungs keep").
-- **expected checker count:** none declared; the count stays 0. **expected checker crash:** none declared. Every rung but T runs both stages on its own tree (section 3, fork 3). On a rung's own tree, without rung K, the distance shows climb batch 27's two crash rows in `value object Char`, or none, or a crash elsewhere: the crash depends on the hash order of the overloadings' names, which hold declaration lines, so a line moved in `FortressBuiltin.fss` before `Char` can move it (row 929's notes). A rung reports the rows it sees and declares none; a crash with the message 'Comparison method violates its general contract!' is row 929's, not the rung's. Rung K's tree, and the merged tree, read `#crash none` (PROBES `Probe 2. Row 929: a sort that is correct on a partial order, and its time`).
+- **expected checker count:** none declared; the count stays 0. **expected checker crash:** none declared. Every rung but T runs both stages on its own tree (section 3, fork 3). On a rung's own tree, without rung K, the distance shows climb batch 27's two crash rows in `value object Char`, or none, or a crash elsewhere: the crash depends on the hash order of the overloadings' names, which hold declaration lines, so a line moved in `FortressBuiltin.fss` before `Char` can move it (R-929's notes). A rung reports the rows it sees and declares none; a crash with the message 'Comparison method violates its general contract!' is R-929's, not the rung's. Rung K's tree, and the merged tree, read `#crash none` (PROBES `Probe 2. Row 929: a sort that is correct on a partial order, and its time`).
 
 ### V
 - **slug:** `rung-integer-conversions`
 - **worktree:** `/home/user/fortress-integer-conversions`
 - **section:** `V. The integer conversions: the checked getters, bitsAs…, the low-bits names on every type, ZZ's narrow and widen deleted, big on its helper, and IntLiteral's 8 over asZZ (P-161, P-169)`
-- **blurb:** P-161, his option 6: on each of ZZ32, ZZ64, NN32, NN64 and ZZ the getters asZZ32, asZZ64, asNN32, asNN64 and asZZ, raising IntegerOverflow where the value does not fit; the four fixed widths' bitsAs… getters; narrow, widen, unsigned, signed and big kept as the low-bits forms and declared on every type where they apply (rows 858, 859); ZZ's narrow and widen deleted, their callers in Format, QuickCheck, the demo sudoku, XXXZZNarrowRungP and rung I's private count functions moved onto .asZZ32 or .asZZ64 with their values unchanged (rows 502, 349); ZZ32's big onto makeZZfromZZ32; with P-169, IntLiteral's 8 conversions and comparisons as Fortress text over its asZZ; basic-integers.tex's sentences with an Appendix I entry.
+- **blurb:** P-161, his option 6: on each of ZZ32, ZZ64, NN32, NN64 and ZZ the getters asZZ32, asZZ64, asNN32, asNN64 and asZZ, raising IntegerOverflow where the value does not fit; the four fixed widths' bitsAs… getters; narrow, widen, unsigned, signed and big kept as the low-bits forms and declared on every type where they apply (R-858, R-859); ZZ's narrow and widen deleted, their callers in Format, QuickCheck, the demo sudoku, XXXZZNarrowRungP and rung I's private count functions moved onto .asZZ32 or .asZZ64 with their values unchanged (R-502, R-349); ZZ32's big onto makeZZfromZZ32; with P-169, IntLiteral's 8 conversions and comparisons as Fortress text over its asZZ; basic-integers.tex's sentences with an Appendix I entry.
 - **points to report:**
   - Each getter as declared, in the component and the api, and whether it is a Java helper or a Fortress body, with each new helper's Java signature.
   - The 25 getters' answers at their edges under walk, the 13 that can raise among them, and each compiled guard's answers.
@@ -59,7 +59,7 @@ Fields common to the seven rungs:
   - `doc:explorations/reviews/integer-conversions-2026-11-06.md#Option 3. Steele's pattern, made total` (check): the getters, their owners and the helpers' two ways.
   - `doc:explorations/reviews/integer-conversions-2026-11-06.md#6.0 What every option shares`: the transfer helpers and the tests over NN32 and NN64.
   - `doc:explorations/reviews/integer-conversions-2026-11-06.md#2.2 The one library, member by member`: today's members, type by type.
-  - `doc:explorations/reviews/natives-device-2026-11-07.md#3.3 The numerals, 32 (Q1: yes, with a reading)` (check): IntLiteral's 8 over asZZ, not ZZ64 (row 328).
+  - `doc:explorations/reviews/natives-device-2026-11-07.md#3.3 The numerals, 32 (Q1: yes, with a reading)` (check): IntLiteral's 8 over asZZ, not ZZ64 (R-328).
   - `code:Library/FortressLibrary.fss#private shiftCount32(b:AnyIntegral):ZZ32 =` (check): rung I's private count functions, whose calls of ZZ's narrow you move.
   - `code:ProjectFortress/LibraryBuiltin/FortressBuiltin.fss#value object IntLiteral extends Number` (check): the object whose 8 you write in Fortress.
   - `code:ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss#trait IntLiteral`: the prelude's IntLiteral, whose conversions and comparisons are Fortress over its getters, the form of yours.
@@ -71,7 +71,7 @@ Fields common to the seven rungs:
 - **slug:** `rung-io-reader`
 - **worktree:** `/home/user/fortress-io-reader`
 - **section:** `R. N4's reader rung: FileReadStream, Reader and FileWriteStream over the Java-backed traits, and File and Reader plain components (P-164)`
-- **blurb:** P-164's reader rung, with FileWriteStream (item 373): FortressLibrary's JavaBufferedReader gains the prelude's eight methods on existing fileOps helpers, its factory over a file name on jbrOpen and one for standard input on a new jbrStdIn; walk carries the trait by name as FortressBufferedReader through a private native object in FortressBuiltin; FileReadStream, Reader and FileWriteStream become plain Fortress objects over a field, and File and Reader plain components, so their 25 glue bindings go; FileWriteStream becomes a WriteStream with its flush (rows 900, 901); a missing file and a read after consume raise the library's exceptions, which a catch sees (row 902); the -1 at the end of a file kept.
+- **blurb:** P-164's reader rung, with FileWriteStream (item 373): FortressLibrary's JavaBufferedReader gains the prelude's eight methods on existing fileOps helpers, its factory over a file name on jbrOpen and one for standard input on a new jbrStdIn; walk carries the trait by name as FortressBufferedReader through a private native object in FortressBuiltin; FileReadStream, Reader and FileWriteStream become plain Fortress objects over a field, and File and Reader plain components, so their 25 glue bindings go; FileWriteStream becomes a WriteStream with its flush (R-900, R-901); a missing file and a read after consume raise the library's exceptions, which a catch sees (R-902); the -1 at the end of a file kept.
 - **points to report:**
   - Each method changed in StaticNativeApp and each class added under interpreter/; the new helper and its Java signature.
   - Each binding moved with the helper it names; each method that became Fortress text.
@@ -80,7 +80,7 @@ Fields common to the seven rungs:
   - Your tests before and after through the harness and junit.sh; FileReadWrite, WordCountSmall, FileConversion and LongStringTests; ConcurrentPrinting at four threads.
   - The count table and the distance table on your final tree, and any site that comes; the crash rows you see.
   - Each test whose verdict changes in ant testSystem or ant testQuick.
-  - Every sentence made false, and each of rows 900, 901, 902 and 926 closed, and row 928 rewritten.
+  - Every sentence made false, and each of R-900, R-901, R-902 and R-926 closed, and R-928 rewritten.
   - A file edited beyond those named, any edit of the prelude, of the run-time classes or of the writer side.
 - **briefing** (19 keys, 10 checks):
   - P-164 (check): the decision whose reader rung you build.
@@ -116,7 +116,7 @@ Fields common to the seven rungs:
   - The cast at a read: its form; the quick pair's verdicts and seconds on your tree, against P-30's minute.
   - Your tests before and after through the harness and your compiled store's test, at four threads; the atomic tests of the walk suite.
   - The count table and the distance table on your final tree, and any site that comes; the crash rows you see.
-  - Each test whose verdict changes in ant testSystem or ant testQuick; row 466's behaviour before and after.
+  - Each test whose verdict changes in ant testSystem or ant testQuick; R-466's behaviour before and after.
   - Every sentence made false.
   - A file edited beyond those named, any edit of the code generator, of the class loader or of the prelude.
 - **briefing** (20 keys, 10 checks):
@@ -145,7 +145,7 @@ Fields common to the seven rungs:
 - **slug:** `rung-checker-partial-order`
 - **worktree:** `/home/user/fortress-checker-partial-order`
 - **section:** `K. The checker's four sorts by a partial order made a linear extension, read once a pair (row 929; P-148)`
-- **blurb:** row 929: the compiled checker sorts a call's candidates, a coercion's candidates and a trait's ancestors with sortWith over a partial order, which Java's TimSort refuses at 32 elements or more; a class over a list and a strict order gives the minimal elements and a linear extension, reading each pair at most once; the four sites use it, and the call's sort shares its answers with minimal; a compiled test of 64 candidates that stops the checker on the base; P-148's timing before and after, and its second pass.
+- **blurb:** R-929: the compiled checker sorts a call's candidates, a coercion's candidates and a trait's ancestors with sortWith over a partial order, which Java's TimSort refuses at 32 elements or more; a class over a list and a strict order gives the minimal elements and a linear extension, reading each pair at most once; the four sites use it, and the call's sort shares its answers with minimal; a compiled test of 64 candidates that stops the checker on the base; P-148's timing before and after, and its second pass.
 - **points to report:**
   - The class as written, and each site's change.
   - Your compiled test before and after through junit.sh, with the base's stack.
@@ -172,7 +172,7 @@ Fields common to the seven rungs:
 - **slug:** `rung-runtime-threads`
 - **worktree:** `/home/user/fortress-runtime-threads`
 - **section:** `H. The run time's own threads, abort and the task trace on compiled helpers that walk's loader answers with its glue (P-169)`
-- **blurb:** P-169's threads: Thread's val, wait, ready and stop, the top-level abort and printTaskTrace name helpers of nativeHelpers/runtime, over the compiled run time; walk's loader answers the six names with today's glue through P-167's table, so walk's spawn and transactions do not change; compiled, abort throws the compiled abort inside a transaction and does nothing outside one, printTaskTrace prints the compiled task chain, and Thread's four raise FailCalled until the code generator compiles spawn (row 82); val is a pair over a bare binding at Any; a walk test and a compiled guard.
+- **blurb:** P-169's threads: Thread's val, wait, ready and stop, the top-level abort and printTaskTrace name helpers of nativeHelpers/runtime, over the compiled run time; walk's loader answers the six names with today's glue through P-167's table, so walk's spawn and transactions do not change; compiled, abort throws the compiled abort inside a transaction and does nothing outside one, printTaskTrace prints the compiled task chain, and Thread's four raise FailCalled until the code generator compiles spawn (R-82); val is a pair over a bare binding at Any; a walk test and a compiled guard.
 - **points to report:**
   - The six helpers as written, with their Java signatures, and the loader table's six entries.
   - Thread's four and abort as declared, val's pair among them.
@@ -204,7 +204,7 @@ Fields common to the seven rungs:
 - **worktree:** `/home/user/fortress-system-natives`
 - **section:** `S. System's natives: getEnvironment and getProperty onto stringOps, and, with Q3's answer, args built in Fortress over two scalar helpers (item 355; row 895; Q3)`
 - **takes, for its second half:** Q3's answer, option 1 (section 2).
-- **blurb:** item 355, option 1, and row 895: System's getEnvironment and getProperty name two new helpers of stringOps that compute as systemOps' do, so that no binding of the one library names systemOps; systemOps keeps getProperty and getArgs for the compiler's prelude; the compiled guard retargeted. With Q3's default: args built in Fortress by immutableArray and tabulate over two scalar helpers of a new class, a count and the i-th argument, which walk's driver and the compiled main both fill, so that getProgramArgsPrim and getProgramArgs go and the checker reads System whole with no error; the checker run over System before and after.
+- **blurb:** item 355, option 1, and R-895: System's getEnvironment and getProperty name two new helpers of stringOps that compute as systemOps' do, so that no binding of the one library names systemOps; systemOps keeps getProperty and getArgs for the compiler's prelude; the compiled guard retargeted. With Q3's default: args built in Fortress by immutableArray and tabulate over two scalar helpers of a new class, a count and the i-th argument, which walk's driver and the compiled main both fill, so that getProgramArgsPrim and getProgramArgs go and the checker reads System whole with no error; the checker run over System before and after.
 - **points to report:**
   - The helpers and their Java signatures; what systemOps keeps and why.
   - The compiled guard before and after through junit.sh.
@@ -212,7 +212,7 @@ Fields common to the seven rungs:
   - With Q3: args as written, the two helpers, where each path fills their static, and args' answers under walk with arguments and without.
   - The count table and the distance table on your final tree, and any site that comes.
   - Each test whose verdict changes in ant testSystem or ant testQuick.
-  - Every sentence made false, row 896's new line among them.
+  - Every sentence made false, R-896's new line among them.
   - A file edited beyond those named, any edit of CompilerSystem or of systemOps.getArgs.
 - **briefing** (15 keys, 8 checks):
   - `doc:explorations/coordinator/review-queue.md#(a) Settled or stale@355` (check): the answer whose option 1 you build.
@@ -235,11 +235,11 @@ Fields common to the seven rungs:
 - **slug:** `rung-codegen-trait-table`
 - **worktree:** `/home/user/fortress-codegen-trait-table`
 - **section:** `T. The code generator's trait table: an object whose first supertrait is an imported api's trait (row 733)`
-- **blurb:** row 733, one of F-34's kinds, the wall of the library's 2-D and 3-D ranges: dumpMethodChaining's comparison of an inherited method's trait with the body's trait reads an imported api's trait, so that an object whose first supertrait is an api's trait and whose later supertrait gives a method of the same name compiles and runs each body; a compiled test with its own api and its walk guard.
+- **blurb:** R-733, one of F-34's kinds, the wall of the library's 2-D and 3-D ranges: dumpMethodChaining's comparison of an inherited method's trait with the body's trait reads an imported api's trait, so that an object whose first supertrait is an api's trait and whose later supertrait gives a method of the same name compiles and runs each body; a compiled test with its own api and its walk guard.
 - **points to report:**
   - Where the fix is, the type that the comparison read, and why the table did not find it.
   - Your tests before and after through junit.sh and the harness.
-  - Whether row 732, the sibling, is reached, and what you measured of it.
+  - Whether R-732, the sibling, is reached, and what you measured of it.
   - Every sentence made false.
   - A file edited beyond those named; any edit of the checker's Scala, with the count stage's times and its second pass (fork T1).
 - **briefing** (11 keys, 5 checks):
@@ -262,7 +262,7 @@ Fields common to the seven rungs:
 - **Walk** is the interpreter. The **compiled path** checks a program's types with the **checker**, then makes JVM bytecode with the **code generator**, and runs it on the compiled **run time**. Until the **switch-over**, the compiled path uses its own small library, the **prelude**. After it, the compiled path uses the interpreter's library, the **one library**.
 - A **native binding** is a library declaration whose body is `builtinPrimitive("…")`. Its string names a **glue class**, which only walk can call, or a **helper**, a static Java method in `nativeHelpers/`, which both paths call (P-58). A **carrier** is the Java type in which walk passes a declared type to a helper. **P-167's device**: the binding names a compiled helper, and walk's loader answers that name with walk's own glue, as for `ilkName` and `SEQV`; P-169 makes it the rule for the run time's own operations.
 - A **Java-backed trait** is a trait of the one library whose values a Java class holds, as `JavaBufferedWriter` holds a Java writer: walk's private native object below it, and the compiled run-time class that implements it (P-164).
-- **The count** and **the distance** are the checker's errors on the one library: the count on its main component, the distance on its fourteen core components. Both are 0 at the last gate, and the distance has two **crash rows**, where the checker stopped inside `value object Char` (F-53, F-54; row 929).
+- **The count** and **the distance** are the checker's errors on the one library: the count on its main component, the distance on its fourteen core components. Both are 0 at the last gate, and the distance has two **crash rows**, where the checker stopped inside `value object Char` (F-53, F-54; R-929).
 - The compiled **transaction** is the compiled run time's software transactional memory, which a compiled `atomic` block starts and ends; it tracks each mutable **cell** that the block reads or writes. **Decision A** is the array decision that gives an `RR64` array an unboxed `double[]` store (P-84).
 - A **rung** is one change, built by one worker and checked by a second agent, the skeptic. A **batch** is a few rungs landed together after the **gate**. The **gather** composes the rungs on `main`. A **guard** is a test that passes before the change and after it.
 - **Appendix I** is the specification's appendix of changes. A revised passage carries a **callout** that names its entry there.
@@ -275,15 +275,15 @@ The record proposes seven rungs for climb batch 28:
 - **V**, P-161, his option 6: the integer conversions, with `ZZ32`'s `big` on its helper and `ZZ`'s `narrow` and `widen` deleted; and, by P-169, `IntLiteral`'s 8 conversions and comparisons as Fortress text over its `asZZ`.
 - **R**, P-164's reader rung, with `FileWriteStream` (item 373): the reader objects over `JavaBufferedReader`, and `File` and `Reader` plain components.
 - **A**, P-169's arrays' store, **waiting on Q2**, the store's shape.
-- **K**, row 929: the checker's four sorts by a partial order, which crash at 32 elements or more, made a linear extension, as fast as today (P-148).
+- **K**, R-929: the checker's four sorts by a partial order, which crash at 32 elements or more, made a linear extension, as fast as today (P-148).
 - **H**, P-169's threads: `Thread`'s four, `abort` and `printTaskTrace` on compiled helpers that walk's loader answers with its glue.
 - **S**, item 355's option 1, which never started in climb batch 27 (item 377): `System`'s two natives onto `stringOps`; and, **waiting on Q3**, `args` built in Fortress over two scalar helpers.
-- **T**, row 733, which never started in climb batch 27 (item 377): the code generator's trait table.
+- **T**, R-733, which never started in climb batch 27 (item 377): the code generator's trait table.
 
 The reasons, one by one:
 
 1. **The natives come first** (P-33). V, R, H, A and S take bindings off glue classes: 50 of the 102, or 42 without A and Q3's half (below, "Where the natives stand").
-2. **The reader rung can run now.** Climb batch 27's rung W declared both Java-backed traits and both table entries (F-330), so the reader rung builds on the base, not on another rung. It takes `FileWriteStream` too: an object of a native component cannot hold a field under walk (row 926), so `File` stops being native only when all its objects leave their glue together (item 373; PLAN item 69).
+2. **The reader rung can run now.** Climb batch 27's rung W declared both Java-backed traits and both table entries (F-330), so the reader rung builds on the base, not on another rung. It takes `FileWriteStream` too: an object of a native component cannot hold a field under walk (R-926), so `File` stops being native only when all its objects leave their glue together (item 373; PLAN item 69).
 3. **The conversions no longer meet a rung of their batch.** Climb batch 27's rung I, which edited the same five integer traits, landed. Four of `IntLiteral`'s 8 (`asZZ32`, `asZZ64`, `asNN32`, `asNN64`) are written over `ZZ`'s checked getters, which V adds, and a rung cannot build on another rung of its own batch (PLAN, "The principle for the batches"); so the 8 sit in V, with their siblings (section 3, fork V2).
 4. **S and T are climb batch 27's,** rebased: their files did not change in the lines they edit, and their walls reproduce on this base (section 5, probes 3 and 4).
 5. **K makes the distance whole again.** Since climb batch 27 the distance does not check `value object Char`'s body, its 41 helper bindings among them (F-54). The prototype of K's linear extension removes both crash rows, checks `Char` with no error, keeps every other result, and takes 145 s against the base's 140 s for the distance and 88.9 s against 88.9 s for the count (probe 2). The brief records a rank sort at 299 s against 137 s.
@@ -347,8 +347,8 @@ Two, each consequential by the `coordinator` skill's test. Without his answer, t
 
 - `IntLiteral`'s other 21 and `FloatLiteral`'s 3, at N5 (P-169); `Reflect`'s 28, on Q4.
 - The raise-string resolver (the natives review, section 3, point 2): it edits every helper class that raises, V's five integer classes among them, so it would put the merge at risk; climb batch 29.
-- F-34's other kinds of the code generator's refusals (rows 624, 819, 822, 875, 888 to 892, 832) and row 862: each needs a planner's probe of its fix, which this planner did not take; a later batch's record.
-- Row 732, the trait table's sibling (fork T2); rows 896, 928, 466 and 578, each beside its rung, unchanged.
+- F-34's other kinds of the code generator's refusals (R-624, R-819, R-822, R-875, R-888, R-889, R-890, R-891, R-892, R-832) and R-862: each needs a planner's probe of its fix, which this planner did not take; a later batch's record.
+- R-732, the trait table's sibling (fork T2); R-896, R-928, R-466 and R-578, each beside its rung, unchanged.
 - Item 403, whether an undeclared crash in the distance turns a gate red: his; K removes the crash it was asked for.
 
 ### Before the batch runs
@@ -395,19 +395,19 @@ Each default can be undone, none reverses a decision of his, and none touches a 
 
 7. **V1. The checked getters: a Fortress body where no helper exists, the existing helper where one does.** Default: a getter that can raise is a Fortress body, a range test and `throw IntegerOverflow` around the low-bits form, as `QQ`'s `truncate` throws `DivisionByZero`; the three pairs that have a helper bind it, `ZZ64` to `ZZ32` on `simpleIntArith.longOverflowingToInt` and `NN64` and `ZZ64` to `NN32` on `simpleUnsignedIntArith.longOverflowingToUnsignedInt`, as Steele's prelude binds `asZZ32`. The ways not taken: every getter a Java helper, about four new helpers by the review's reading, up to ten (`reviews/integer-conversions-2026-11-06.md`, option 3, "Helpers"); every getter in Fortress. The review leaves it to the rung; this default adds no Java beyond the review's three pairs.
 8. **V2. `IntLiteral`'s 8 in rung V.** Default: so: four of them, `asZZ32`, `asZZ64`, `asNN32` and `asNN64`, are `self.asZZ` followed by `ZZ`'s checked getters, which V adds, so they cannot sit in another rung of this batch; the other four, `asString`, `asExprString`, `=` at `IntLiteral` and `cmp`, are written beside them. The ways not taken: the four that need no getter in a small rung of their own, two rungs on adjacent lines of one object; all 8 in climb batch 29. P-169 asks for them "before the names batch".
-9. **V3. `IntLiteral`'s 8 over `asZZ`, not over `ZZ64`** (the judgement's 3.3, row 328): `asString` and `asExprString` both `self.asZZ.asString`, as walk's glue answers both by `IntLiteral$ToString`; `=` as `self.asZZ = b.asZZ`; `cmp` -1, 0 or 1 by `ZZ`'s order, as the glue's `compareTo`. Default: so. `asZZ`, `asFloat` and the 19 that answer an `IntLiteral` stay on glue until N5.
+9. **V3. `IntLiteral`'s 8 over `asZZ`, not over `ZZ64`** (the judgement's 3.3, R-328): `asString` and `asExprString` both `self.asZZ.asString`, as walk's glue answers both by `IntLiteral$ToString`; `=` as `self.asZZ = b.asZZ`; `cmp` -1, 0 or 1 by `ZZ`'s order, as the glue's `compareTo`. Default: so. `asZZ`, `asFloat` and the 19 that answer an `IntLiteral` stay on glue until N5.
 10. **V4. The callers of `ZZ`'s `narrow` and `widen`, moved as the review gives them** (option 6, "Callers moved"): `Library/Format.fss:70`, `:117`, `:122`; `Library/QuickCheck.fss:320`, `:322`, `:323`; the demo `ProjectFortress/demos/sudoku.fss:42-43`, two lines of the team's demo, which become `(truncate(i/3)).asZZ32`; the test `compiler_tests/XXXZZNarrowRungP.fss`, rewritten for `.asZZ32`; and rung I's private count functions in `Library/FortressLibrary.fss`, `shiftCount32`'s and `powerCount32`'s calls of a `ZZ`'s `narrow` (`:723`, `:754`), each under a guard that keeps the value in range, which become `.asZZ32`. Default: so, each value unchanged. Each line is a point for his sight.
-11. **V5. The low-bits names declared on every type where they apply,** by the review's option 1 list of nine identities and owners, `ZZ` excepted for `narrow` and `widen` (option 6). Default: so; rows 858 and 859 close.
+11. **V5. The low-bits names declared on every type where they apply,** by the review's option 1 list of nine identities and owners, `ZZ` excepted for `narrow` and `widen` (option 6). Default: so; R-858 and R-859 close.
 12. **V6. The specification:** the getters' sentences beside `Specification/basic-lib/basic-integers.tex:39-45`, `ZZ` dropped from `narrow`'s sentence, an Appendix I entry in the revision form (P-96). Default: so, as P-161 asks.
 
 **Rung R**
 
 13. **R1. The reader trait's `read(): Char` on `jbrRead`, the prelude's method, and the -1 at the end in Fortress.** Default: `JavaBufferedReader.read(): Char` is a bare binding on `fileOps.jbrRead`, which answers 0 at the end and sets `eof` (`compiler/runtimeValues/FortressBufferedReader.java:55-70`); walk carries `Char` in an `int`, and the compiled rewrite passes the result through its transfer helper. `FileReadStream`'s and `Reader`'s `uncheckedReadChar(): ZZ32` answer -1 where `under.eof` is set after the read, else the character's `codePoint`, so the library's `characters` generator still ends (section 5, probe 5). The ways not taken: a fourth new helper that answers -1, beside P-164's three; `read(): ZZ32`, which leaves the prelude's method.
-14. **R2. `FileWriteStream` a `WriteStream`, with its `flush`** (fork W5's last step; rows 900, 901). Default: so: `object FileWriteStream(fileName: String, under: JavaBufferedWriter) extends { FileStream, WriteStream }`, its `write`s, `flush` and `close` over `under`, as `Writer`'s are. The library's way: `Writer` is a `WriteStream` over the same trait. The way not taken: `FileStream` alone, as the team declared it, with rows 900 and 901 left open.
+14. **R2. `FileWriteStream` a `WriteStream`, with its `flush`** (fork W5's last step; R-900, R-901). Default: so: `object FileWriteStream(fileName: String, under: JavaBufferedWriter) extends { FileStream, WriteStream }`, its `write`s, `flush` and `close` over `under`, as `Writer`'s are. The library's way: `Writer` is a `WriteStream` over the same trait. The way not taken: `FileStream` alone, as the team declared it, with R-900 and R-901 left open.
 15. **R3. The glue classes of the three objects stay in the tree, unused,** as rung W left `interpreter/glue/prim/Writer.java` and `BufferedWriter.java`. Default: so; their removal belongs to the names batch's clean-up. The way not taken: delete them in this rung.
 16. **R4. The factories `makeJavaBufferedReader(name: FlatString)` on `jbrOpen`, the prelude's name, and `makeJavaBufferedStdIn()` on a new `jbrStdIn`, in UTF-8,** as rung W named the writer's (its decision 3). Default: so; `stdIn` is `Reader("<stdin>", makeJavaBufferedStdIn())`.
 17. **R5. The printed texts kept:** `FileReadStream`'s `asString` `<Read handle to "…">`, `FileWriteStream`'s `<Write handle to "…">`, `Reader`'s `Reader on "…"`, each in Fortress over `fileName`. Default: so.
-18. **R6. A missing file raises `FileNotFoundException`, and a read after `consume` or a write after `close` raises `IOFailure`, each of the library, which a `catch` sees** (rows 902 and 903's form; fork W4). Default: so, as the helpers raise them; a program that stopped with walk's uncatchable error now stops with the exception's text, or catches it. A point for his sight. Item 384, whether the exceptions carry the helper's message, stays his, at its default: they carry none.
+18. **R6. A missing file raises `FileNotFoundException`, and a read after `consume` or a write after `close` raises `IOFailure`, each of the library, which a `catch` sees** (R-902 and R-903's form; fork W4). Default: so, as the helpers raise them; a program that stopped with walk's uncatchable error now stops with the exception's text, or catches it. A point for his sight. Item 384, whether the exceptions carry the helper's message, stays his, at its default: they carry none.
 19. **R7. The objects' api headers:** `object FileReadStream(fileName: String, under: JavaBufferedReader)`, `object Reader(fileName: String, under: JavaBufferedReader)` and `FileWriteStream`'s, with the one-argument factories kept, `FileReadStream(filename: String)` as the team named its parameter. Default: so; `Reader`'s `isReady` keeps its name.
 
 **Rung A, if Q2 is answered**
@@ -418,7 +418,7 @@ Each default can be undone, none reverses a decision of his, and none touches a 
 23. **A4. Walk's loader answers every name of `nativeHelpers.arrayOps` by one rule, the method's name to walk's store glue, where the loader reads the string** (`interpreter/glue/NativeApp.java:209`), apart from H's table entries (`:47-53`). Default: so, as P-169 has walk's loader answer the numerals' names by a rule per class; a misspelt name is still refused at load. The way not taken: table entries beside H's, which would put the merge at risk.
 24. **A5. `NativeArray` a plain component; walk's two native objects in `FortressBuiltin`, right after `trait Object`'s end.** Default: so, apart from R's native object at the component's end.
 25. **A6. The compiled store's test is a Java unit test** (a `*JUTest` under `ProjectFortress/src/`) of `arrayOps` and the store class, outside and inside compiled transactions on the compiled task pool at four threads. Default: so: the wrapper generator wraps every method of a helper class and fails the import on a type that the prelude does not declare (`fortress-repo`, `compiler.md`, "Natives"), and no declaration may be added to the prelude (P-37), so no compiled Fortress program can bind `arrayOps` before the switch-over. A walk test holds walk's half; the two halves meet at N5.
-26. **A7. Row 466 stays:** the store keeps today's rule that a second initialisation of an element is ignored. Default: so.
+26. **A7. R-466 stays:** the store keeps today's rule that a second initialisation of an element is ignored. Default: so.
 
 **Rung K**
 
@@ -438,14 +438,14 @@ Each default can be undone, none reverses a decision of his, and none touches a 
 **Rung S**
 
 36. **S1. `systemOps` keeps `getProperty`, which the prelude imports, and `getArgs`; `getEnvironment` leaves it.** Default: so, climb batch 27's fork S1.
-37. **S2. Row 895 closes with `--test none` and a note that names the rung's two runs of the checker over `System`.** Default: so, climb batch 27's fork S2.
-38. **S3 (with Q3). The two helpers in a new class `nativeHelpers/programArgs`, `count()` and `at(int)`, over one static `String[]` that walk's driver (`StringPrim.GetProgramArgs.registerProgramArgs`) and the compiled main (`runtimeSystem/MainWrapper.java`, `cachedArgs`) both set.** Default: so; not `stringOps`, beside S's first half, and not `systemOps`, which the checker cannot read (row 895).
+37. **S2. R-895 closes with `--test none` and a note that names the rung's two runs of the checker over `System`.** Default: so, climb batch 27's fork S2.
+38. **S3 (with Q3). The two helpers in a new class `nativeHelpers/programArgs`, `count()` and `at(int)`, over one static `String[]` that walk's driver (`StringPrim.GetProgramArgs.registerProgramArgs`) and the compiled main (`runtimeSystem/MainWrapper.java`, `cachedArgs`) both set.** Default: so; not `stringOps`, beside S's first half, and not `systemOps`, which the checker cannot read (R-895).
 39. **S4 (with Q3). `args` by `immutableArray[\String\](count).tabulate(…)`; `getProgramArgsPrim` and `getProgramArgs` deleted, neither in `System.fsi`.** Default: so, probe 3's control B.
 
 **Rung T**
 
 40. **T1. The fix is in the comparison that stops, in `dumpMethodChaining`.** Default: so; if it must change the checker's trait table, that is a change of checking code, and T takes P-148's measure.
-41. **T2. Row 732, the sibling in the same method, is not T's.** Default: so.
+41. **T2. R-732, the sibling in the same method, is not T's.** Default: so.
 
 ### Points the batch lists for him, not questions
 
@@ -461,7 +461,7 @@ Each rung's section is its worker's brief. The `fortress-repo` skill's part on h
 
 ### V. The integer conversions: the checked getters, `bitsAs…`, the low-bits names on every type, `ZZ`'s `narrow` and `widen` deleted, `big` on its helper, and `IntLiteral`'s 8 over `asZZ` (P-161, P-169)
 
-**The mission.** The one library's integer types convert by names that keep the low bits, and a call of one on a type that lacks it falls through a coercion to another type's (rows 858, 859). `ZZ`'s `narrow` and `widen` are wrong code: its `widen` can narrow, and turns 2^63 negative (row 502). P-161 gives every integer type the checked getters, which raise `IntegerOverflow` where the value does not fit, and keeps the low-bits names as what they are. `ZZ32`'s `big` and `ZZ`'s two are 3 of the 102 bindings left on glue. P-169 adds `IntLiteral`'s 8 conversions and comparisons, written in Fortress over its `asZZ`, before the names batch; four of them read the checked getters that this rung adds.
+**The mission.** The one library's integer types convert by names that keep the low bits, and a call of one on a type that lacks it falls through a coercion to another type's (R-858, R-859). `ZZ`'s `narrow` and `widen` are wrong code: its `widen` can narrow, and turns 2^63 negative (R-502). P-161 gives every integer type the checked getters, which raise `IntegerOverflow` where the value does not fit, and keeps the low-bits names as what they are. `ZZ32`'s `big` and `ZZ`'s two are 3 of the 102 bindings left on glue. P-169 adds `IntLiteral`'s 8 conversions and comparisons, written in Fortress over its `asZZ`, before the names batch; four of them read the checked getters that this rung adds.
 
 **The decisions this rung builds.** P-161, his option 6 of `reviews/integer-conversions-2026-11-06.md`, whole: on each of `ZZ32`, `ZZ64`, `NN32`, `NN64` and `ZZ`, the getters `asZZ32`, `asZZ64`, `asNN32`, `asNN64` and `asZZ`, 25 in all, of which 5 are identities, 7 equal the coercions and 13 can raise; the four fixed widths' `bitsAs…` getters, which equal `signed` and `unsigned`; `narrow`, `widen`, `unsigned`, `signed` and `big` kept as the low-bits forms, declared on every type where they apply, `ZZ` excepted for `narrow` and `widen`; `ZZ`'s `narrow` and `widen` deleted, their callers moved onto `.asZZ32` or `.asZZ64`; `ZZ32`'s `big` onto `nativeHelpers/simpleArbitraryPrecisionArith.makeZZfromZZ32` (`:130`; P-162); the specification's sentences and an Appendix I entry. P-72 (`narrow` keeps the low 32 bits on the fixed widths), P-73 (fixed-width arithmetic raises) and P-74 (an exact conversion is implicit) stand. P-169: `IntLiteral`'s 8 become Fortress text over its `asZZ`. P-37: no declaration is added to the prelude. This record's section 3, forks 1 to 5 and V1 to V6 (7 to 12), give the defaults you build.
 
@@ -472,7 +472,7 @@ Each rung's section is its worker's brief. The `fortress-repo` skill's part on h
 - The callers moved, each value unchanged (fork V4): `Library/Format.fss:70`, `:117`, `:122`; `Library/QuickCheck.fss:320`, `:322`, `:323`; `ProjectFortress/demos/sudoku.fss:42-43`; `ProjectFortress/compiler_tests/XXXZZNarrowRungP.fss`; `Library/FortressLibrary.fss:723` and `:754`, in rung I's private count functions. Find every other call of a `ZZ`'s `narrow` or `widen` with `git grep` and by the walk suite; name each in your report.
 - `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss`, `value object IntLiteral` (`:529`): `asZZ32`, `asZZ64`, `asNN32`, `asNN64` as `self.asZZ` followed by `ZZ`'s getter; `asString` and `asExprString` as `self.asZZ.asString`; `=` at `IntLiteral` as `self.asZZ = b.asZZ`; `cmp` as -1, 0 or 1 by `ZZ`'s order (forks V2, V3). Their api lines (`FortressBuiltin.fsi:190-240`, `value object IntLiteral`) stay.
 - `Specification/basic-lib/basic-integers.tex:39-45`: the getters' sentences beside `narrow`'s, `ZZ` dropped from it, with a callout and an Appendix I entry in `Specification/appendices/changes.tex`, in the revision form (P-96; fork V6). The entry "Shifts and narrowing on the integer types" (`changes.tex:1725`, label `revival-shifts`) and its callout (`basic-integers.tex:63-66`) state `narrow` on `ZZ`: amend the clauses that your deletion makes false, as climb batch 27's rung N amended one clause of another entry, and name each in your report.
-- Not yours: the prelude; `IntLiteral`'s other 21 and `FloatLiteral`'s 3 (N5); the saturating operators (row 797); Appendix I's natives effect, which the gather revises (fork 5).
+- Not yours: the prelude; `IntLiteral`'s other 21 and `FloatLiteral`'s 3 (N5); the saturating operators (R-797); Appendix I's natives effect, which the gather revises (fork 5).
 
 **Tests, first.**
 - `ProjectFortress/tests/IntegerConversionsWalk.fss`: each of the 25 getters at its edges, in range and one past each end, the 13 that can raise caught as `IntegerOverflow`; the four `bitsAs…`; each low-bits name on each type that now declares it; a `ZZ` that once took `narrow` or `widen`, now `asZZ32` or `asZZ64`, in range and out. Seen failing on the base through the harness: the getters do not exist.
@@ -489,7 +489,7 @@ Each rung's section is its worker's brief. The `fortress-repo` skill's part on h
 
 Compare each with climb batch 27's gate table by `diff`, and the distance with `explorations/coordinator/tools/distance/compare.sh`; tie every new row to an edit. The crash rows: section 1's common fields.
 
-**Rows.** Rows 858, 859 and 502 close with your commit, each with its test; row 349's half on `narrow` of a `ZZ` closes, so your `record.md` gives its whole new line after you read it with `ledger.py show 349`. Row 578 stays.
+**Rows.** R-858, R-859 and R-502 close with your commit, each with its test; R-349's half on `narrow` of a `ZZ` closes, so your `record.md` gives its whole new line after you read it with `ledger.py show 349`. R-578 stays.
 
 **Specification.** Yours: fork V6. List every sentence made false: F-172 and every FACTS entry on `ZZ`'s `narrow` or `widen` (`facts-extract.sh 'narrow'`), the `fortress-repo` skill's parts on the library and on how revived Fortress differs, where they name the conversions, PLAN's line on P-161.
 
@@ -508,7 +508,7 @@ Compare each with climb batch 27's gate table by `diff`, and the distance with `
 
 ### R. N4's reader rung: `FileReadStream`, `Reader` and `FileWriteStream` over the Java-backed traits, and `File` and `Reader` plain components (P-164)
 
-**The mission.** Every file a program reads, microGPT's data among them (`explorations/run-c4/src/FlatData.fss:69-86`), goes through `FileReadStream`, an object of the native component `File` whose 10 methods name glue classes that only walk can call; `Reader` and `stdIn` are the same in `Reader`'s component, 10 more; `FileWriteStream`'s 5 stayed on glue in climb batch 27, since an object of a native component cannot hold a field under walk (row 926). This rung makes the three objects plain Fortress objects over a Java-backed value in a field, as rung W made `Writer`, and ends both components' nativeness, so their 25 glue bindings go.
+**The mission.** Every file a program reads, microGPT's data among them (`explorations/run-c4/src/FlatData.fss:69-86`), goes through `FileReadStream`, an object of the native component `File` whose 10 methods name glue classes that only walk can call; `Reader` and `stdIn` are the same in `Reader`'s component, 10 more; `FileWriteStream`'s 5 stayed on glue in climb batch 27, since an object of a native component cannot hold a field under walk (R-926). This rung makes the three objects plain Fortress objects over a Java-backed value in a field, as rung W made `Writer`, and ends both components' nativeness, so their 25 glue bindings go.
 
 **The decisions this rung builds.** P-164: the two traits take the prelude's names and methods; each method is a public native binding in P-58's form on a helper of `nativeHelpers/fileOps`; walk's loader carries `JavaBufferedReader` by name as the Java class `FortressBufferedReader`, through a private native object below the trait; `FileReadStream` and `Reader` leave their native components and each holds its Java-backed value in a field, as the team's `BirdyLib` `FileReadStream` does; the reader side's helpers are 9 existing and one new one for standard input. Item 373: `FileWriteStream` moves with this rung. F-330 gives the writer side as landed: both traits, both table entries (`compiler/NamingCzar.java:453-454`, `:490-491`), `FileNotFoundException`. No model line changes. This record's section 3, forks 1 to 5 and R1 to R7 (13 to 19), give the defaults you build.
 
@@ -523,14 +523,14 @@ Compare each with climb batch 27's gate table by `diff`, and the distance with `
 - Not yours: the writer side's text; the prelude; `FortressBufferedReader` and the other run-time classes; the glue classes, which stay unused (fork R3); N5's run-time class and raise strings.
 
 **Tests, first.**
-- `ProjectFortress/tests/NativeHelperReaderWalk.fss`: a file that the test writes through `FileWriteStream` (a flat string, two characters, a rope past 32 characters, `flush`), read back through `FileReadStream`: `readLine`, `readChar`, `read(k)`, `eof` and `ready`, `uncheckedReadChar` -1 at the end, `lines()` and `characters()` counted, a read after `consume` caught as `IOFailure`, a missing file caught as `FileNotFoundException`; the same through a `Reader` on the file, `isReady` among them; `stdIn.fileName` and its `asString`; each object's `asString`. Seen failing on the base through the harness: the rope stops (row 900), `flush` is missing (row 901), and no `catch` sees the missing file (row 902).
+- `ProjectFortress/tests/NativeHelperReaderWalk.fss`: a file that the test writes through `FileWriteStream` (a flat string, two characters, a rope past 32 characters, `flush`), read back through `FileReadStream`: `readLine`, `readChar`, `read(k)`, `eof` and `ready`, `uncheckedReadChar` -1 at the end, `lines()` and `characters()` counted, a read after `consume` caught as `IOFailure`, a missing file caught as `FileNotFoundException`; the same through a `Reader` on the file, `isReady` among them; `stdIn.fileName` and its `asString`; each object's `asString`. Seen failing on the base through the harness: the rope stops (R-900), `flush` is missing (R-901), and no `catch` sees the missing file (R-902).
 - `ProjectFortress/compiler_tests/NativeHelperFamilyReaderCompiled.fss` and its `.test`: `jbrStdIn` and the reader helpers bound in its own declarations over the prelude's `JavaBufferedReader`, on a file it writes: the 0 at the end with `eof` set, `readk`, the refusal after `consume`. Seen failing on the base through `junit.sh`: `fileOps` has no `jbrStdIn`.
 - Keep their verdicts: `FileReadWrite`, `WordCountSmall`, `FileConversion`, `LongStringTests`, `NativeHelperWriterWalk`, `NativeHelperFamilyWriterCompiled`; `tests/printing/ConcurrentPrinting.fss` at four threads, on the old code and the new.
 - After the change: `ant testSystem` and `ant testQuick` once each; your compiled guard through `junit.sh` (fork 2).
 
 **The stages.** Both, once each on your final tree, as rung V's section gives the commands with your slug (fork 3). They read `FortressLibrary`'s trait and `FortressBuiltin`'s native object; neither reads `File` or `Reader`.
 
-**Rows.** Rows 926, 900, 901 and 902 close with your commit, each with your walk test. Row 841, walk's want of an export check, stays as it is. Row 928 holds the writer trait's limit, and the reader trait has the same; its notes have 23 characters left of 700, so your `record.md` gives its whole new line, its claim naming both traits, after you read it with `ledger.py show 928`.
+**Rows.** R-926, R-900, R-901 and R-902 close with your commit, each with your walk test. R-841, walk's want of an export check, stays as it is. R-928 holds the writer trait's limit, and the reader trait has the same; its notes have 23 characters left of 700, so your `record.md` gives its whole new line, its claim naming both traits, after you read it with `ledger.py show 928`.
 
 **Specification.** None: the specification names none of the I/O objects (rung W's report, "What the specification settles"). List every sentence made false: F-330's and F-32's counts, P-164's "The writer side … moves before the reader side" as a statement of what is to come, PLAN's N4 reader line, the `fortress-repo` skill's part on the interpreter, its list of carriers.
 
@@ -567,7 +567,7 @@ Compare each with climb batch 27's gate table by `diff`, and the distance with `
 - Not yours: decision A (no factory chooses the `RR64` store); the code generator and the class loader; the prelude; `Thread` and H's table entries.
 
 **Tests, first.**
-- `ProjectFortress/tests/ArrayStoreWalk.fss`: arrays of each rank, vectors and an immutable array made, written, read, filled twice (row 466's answer, unchanged), subscripted out of bounds; writes to distinct elements from a parallel `for`, and `atomic` read-modify-writes of one element from a parallel `for`, whose sum is exact; `PrimImmutableRR64Array` made through its own constructor and read. A guard on the base, and passing after; run it at four threads too.
+- `ProjectFortress/tests/ArrayStoreWalk.fss`: arrays of each rank, vectors and an immutable array made, written, read, filled twice (R-466's answer, unchanged), subscripted out of bounds; writes to distinct elements from a parallel `for`, and `atomic` read-modify-writes of one element from a parallel `for`, whose sum is exact; `PrimImmutableRR64Array` made through its own constructor and read. A guard on the base, and passing after; run it at four threads too.
 - `ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrayStoreJUTest.java` (fork A6): `arrayOps` over the store class outside a transaction, inside one, and from four tasks on the compiled task pool each adding into one element inside `atomic`, whose total is exact; the `RR64` store. Seen failing on the base: the classes do not exist. Run it with `ant testOnly -DtestPattern=ArrayStoreJUTest`.
 - Keep their verdicts: the walk suite's array, vector, matrix and `atomic` tests; the demos at the gather.
 - After the change: `ant testSystem` and `ant testQuick` once each (fork 2).
@@ -576,7 +576,7 @@ Compare each with climb batch 27's gate table by `diff`, and the distance with `
 
 **The stages.** Both, once each on your final tree, as rung V's section gives the commands with your slug (fork 3). They read `NativeArray`, `FortressLibrary`, `FortressBuiltin` and `arrayOps` whole.
 
-**Rows.** Row 466's claim stays; its notes cite the glue's `init0`, which your change moves, and have 31 characters left of 700, so your `record.md` gives its whole new line, its notes citing the store's `init`, after you read it with `ledger.py show 466`.
+**Rows.** R-466's claim stays; its notes cite the glue's `init0`, which your change moves, and have 31 characters left of 700, so your `record.md` gives its whole new line, its notes citing the store's `init`, after you read it with `ledger.py show 466`.
 
 **Specification.** None. List every sentence made false: F-32 and F-299's counts, F-11 and F-18 where they say what holds an array's elements, PLAN's D2 line, the `fortress-repo` skill's parts on the compiled path and on the library, where they name the arrays' store.
 
@@ -593,11 +593,11 @@ Compare each with climb batch 27's gate table by `diff`, and the distance with `
 
 **Overlaps by file.** `NativeApp.java` with H, whose six names go into the table (`:47-53`): your rule is at `:209`. `FortressLibrary.fss` and `.fsi` with V, R and H: other declarations. `FortressBuiltin.fss` with V, R and H: your objects after `trait Object`, R's at the component's end. `NamingCzar.java`: yours alone.
 
-### K. The checker's four sorts by a partial order made a linear extension, read once a pair (row 929; P-148)
+### K. The checker's four sorts by a partial order made a linear extension, read once a pair (R-929; P-148)
 
-**The mission.** The compiled checker sorts with Scala's `sortWith` by an order that is partial: a call's candidates by `moreSpecific`, the coercions' candidates by `moreSpecificCandidate`, and a trait's ancestors by subtyping. `sortWith` reads two elements that neither precedes as equal, which is not transitive, and Java's TimSort, which checks the order's contract when it merges 32 elements or more, raises 'Comparison method violates its general contract!'. Since climb batch 27 the distance stage stops so inside `value object Char`, at `x = -1` in `digit`, which meets 33 candidates of `=`, and does not check the rest of `Char`'s body, its 41 helper bindings among it (row 929; F-54). This rung makes the four sorts correct on a partial order, and by P-148 as fast as today.
+**The mission.** The compiled checker sorts with Scala's `sortWith` by an order that is partial: a call's candidates by `moreSpecific`, the coercions' candidates by `moreSpecificCandidate`, and a trait's ancestors by subtyping. `sortWith` reads two elements that neither precedes as equal, which is not transitive, and Java's TimSort, which checks the order's contract when it merges 32 elements or more, raises 'Comparison method violates its general contract!'. Since climb batch 27 the distance stage stops so inside `value object Char`, at `x = -1` in `digit`, which meets 33 candidates of `=`, and does not check the rest of `Char`'s body, its 41 helper bindings among it (R-929; F-54). This rung makes the four sorts correct on a partial order, and by P-148 as fast as today.
 
-**The answers this rung follows.** Row 929: the four sites, `Functionals.scala:761` (the call's sort) and `:728` (`callType`), `CoercionOracle.scala:255`, `Formula.scala:609`. P-148: the rung times the checker before and after, makes the change correct first, then fast, in the same rung, without changing which programs the checker accepts or refuses. The brief records a rank sort that fixed the crash at 299 s of the distance stage against 137 s. The planner's prototype (section 5, probe 2) removed both crash rows, kept every other result of both stages, and took 145 s against 140 s for the distance and 88.9 s against 88.9 s for the count. This record's section 3, forks 1 to 3, 6 and K1 to K5 (27 to 31), give the defaults you build.
+**The answers this rung follows.** R-929: the four sites, `Functionals.scala:761` (the call's sort) and `:728` (`callType`), `CoercionOracle.scala:255`, `Formula.scala:609`. P-148: the rung times the checker before and after, makes the change correct first, then fast, in the same rung, without changing which programs the checker accepts or refuses. The brief records a rank sort that fixed the crash at 299 s of the distance stage against 137 s. The planner's prototype (section 5, probe 2) removed both crash rows, kept every other result of both stages, and took 145 s against 140 s for the distance and 88.9 s against 88.9 s for the count. This record's section 3, forks 1 to 3, 6 and K1 to K5 (27 to 31), give the defaults you build.
 
 **What you build.**
 - The test first (below).
@@ -626,9 +626,9 @@ Keep their verdicts: the compiler track and the library track, `ant testQuick` o
 
 **The measure.** P-148's, as `compiler.md`, "The checker's time", gives it: the count stage on the base build and on your change, `base` and `change`, then `pass` after the second pass; each run's seconds, the diff of the `base` and `change` tables, the comparison of their `run.txt` files with each tree's path replaced, and that `pass` has `change`'s results. Then the distance stage once on your final tree, as rung V's section gives the command with your slug: `#crash none`, and `@@TC DECL-OK` on `FortressBuiltin.fss:661:1-773:2` in its `run.txt`; compare with climb batch 27's gate table by `compare.sh`, which prints the two crash rows as gone.
 
-**Rows.** Row 929 closes with your commit, its test `PartialOrderCandidatesCompiled`.
+**Rows.** R-929 closes with your commit, its test `PartialOrderCandidatesCompiled`.
 
-**Specification.** None. List every sentence made false: F-54's two crash rows; F-53's "its check of `value object Char` did not finish, so the 0 holds no completed check of that declaration's body"; PLAN's line on row 929 and its "Where we stand".
+**Specification.** None. List every sentence made false: F-54's two crash rows; F-53's "its check of `value object Char` did not finish, so the 0 holds no completed check of that declaration's body"; PLAN's line on R-929 and its "Where we stand".
 
 **Files.**
 - `scala_src/useful/PartialOrder.scala`, new; `scala_src/typechecker/impls/Functionals.scala`, `CoercionOracle.scala`, `Formula.scala`: the four sites, only.
@@ -643,14 +643,14 @@ Keep their verdicts: the compiler track and the library track, `ant testQuick` o
 
 **The mission.** `Thread`'s `val`, `wait`, `ready` and `stop` and the top-level `abort` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:775-786`), and `printTaskTrace` (`Library/FortressLibrary.fss:4625`), name glue classes. After the names batch a compiled body left on glue falls through to the library's `builtinPrimitive`, which fails. Walk desugars every `spawn` into `Thread` (`interpreter/rewrite/DesugarerVisitor.java:1004-1030`), and `abort` reruns the innermost `atomic` (`Specification/advanced/parallelism-locality/transactions.tex`, "Abortable Atomicity"). This rung names compiled helpers for all six and keeps walk's answers.
 
-**The decisions this rung builds.** P-169, its threads: helpers in a `nativeHelpers` class over the compiled run time, as the team's `nativeHelpers/runtime.java` is; `Thread`'s four raise until the code generator compiles `spawn` (row 82); walk's loader answers the names with today's glue, P-167's device. P-58: the binding's form. F-298: the compiled rewrite checks a binding against the helper's Java signature, so `val(): T` cannot name a helper that answers `Object`: a pair (P-162). This record's section 3, forks 1 to 5 and H1 to H4 (32 to 35), give the defaults you build.
+**The decisions this rung builds.** P-169, its threads: helpers in a `nativeHelpers` class over the compiled run time, as the team's `nativeHelpers/runtime.java` is; `Thread`'s four raise until the code generator compiles `spawn` (R-82); walk's loader answers the names with today's glue, P-167's device. P-58: the binding's form. F-298: the compiled rewrite checks a binding against the helper's Java signature, so `val(): T` cannot name a helper that answers `Object`: a pair (P-162). This record's section 3, forks 1 to 5 and H1 to H4 (32 to 35), give the defaults you build.
 
 **What you build.**
 - The tests first (below).
 - `ProjectFortress/src/com/sun/fortress/nativeHelpers/runtime.java` (fork H1): `abort()`, which throws `runtimeSystem.TransactionAbortException` when `BaseTask.inATransaction()` and else returns; `printTaskTrace()`, the compiled task chain from `BaseTask.getCurrentTask()` through its `parent` (`runtimeSystem/BaseTask.java:46`), one line a task, as walk's `BaseTask.printTaskTrace` prints (`interpreter/evaluator/tasks/BaseTask.java:171-177`); `threadVal`, `threadWait`, `threadReady` and `threadStop`, each over `fortress.AnyType.Any` and raising `FailCalled` "spawn is not compiled yet" by `Utility.makeFortressException("fortress.CompilerLibrary$FailCalled", …)` (fork H2).
 - `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:775-786`: `Thread`'s `val(): T = cast[\T\](valAny())` over a bare binding `valAny(): Any` on `runtime.threadVal`; `wait`, `ready` and `stop` bare on theirs; `abort` on `runtime.abort`. `Library/FortressLibrary.fss:4625`: `printTaskTrace` on `runtime.printTaskTrace`. The apis do not change, but for `valAny` if the api must declare it.
 - `ProjectFortress/src/com/sun/fortress/interpreter/glue/NativeApp.java:47-53`: six entries in `OWN_OPERATIONS`, each helper's name to today's glue: `Thread$val`, `Thread$wait`, `Thread$ready`, `Thread$stop`, `Thread$abort`, `StringPrim$PrintTaskTrace` (fork H4). Walk's `Thread` constructor stays glue.
-- Not yours: compiled `spawn` (row 82); walk's tasks and transactions; the compiled transaction; A's rule at `NativeApp.java:209`.
+- Not yours: compiled `spawn` (R-82); walk's tasks and transactions; the compiled transaction; A's rule at `NativeApp.java:209`.
 
 **Tests, first.**
 - `ProjectFortress/tests/RuntimeOwnOperationsWalk.fss`: `spawn` with `val`, `wait`, `ready` and `stop`; `abort()` outside `atomic`, which does nothing; `abort()` inside `atomic` on the first try of a block that counts its tries in a variable outside it, whose second try commits; `printTaskTrace()` from a spawned task. A guard on the base and after: walk answers each as today.
@@ -660,7 +660,7 @@ Keep their verdicts: the compiler track and the library track, `ant testQuick` o
 
 **The stages.** Both, once each on your final tree, as rung V's section gives the commands with your slug (fork 3): `runtime.java` is read whole for the first time.
 
-**Rows.** Row 82 stays; your `record.md` gives a note that `Thread`'s helpers raise until `spawn` compiles, after `ledger.py note 82 TEXT --check`.
+**Rows.** R-82 stays; your `record.md` gives a note that `Thread`'s helpers raise until `spawn` compiles, after `ledger.py note 82 TEXT --check`.
 
 **Specification.** None. List every sentence made false: F-32 and F-299's counts, F-328's table of two names, PLAN's D2 line.
 
@@ -676,13 +676,13 @@ Keep their verdicts: the compiler track and the library track, `ant testQuick` o
 
 **Overlaps by file.** `NativeApp.java` with A, whose rule is at `:209`. `FortressBuiltin.fss` with V (`NN32`, `IntLiteral`), R (its object at the end) and A (its objects after `trait Object`). `FortressLibrary.fss` with V, R and A: other declarations.
 
-### S. `System`'s natives: `getEnvironment` and `getProperty` onto `stringOps`, and, with Q3's answer, `args` built in Fortress over two scalar helpers (item 355; row 895; Q3)
+### S. `System`'s natives: `getEnvironment` and `getProperty` onto `stringOps`, and, with Q3's answer, `args` built in Fortress over two scalar helpers (item 355; R-895; Q3)
 
 **Its second half runs: Q3's answer is option 1** (section 2). Build both halves.
 
 **The mission.** The territory map's table of what moves with what gives the rule behind this rung: the compiled path's wrapper generator wraps every method of a helper class that it is given, and fails the import on a type that it cannot map (`map/README.md`, section 7, its row on `nativeHelpers/`). Against the one library, the checker reads a helper class in the same way (F-321). `System`'s two bindings name `systemOps`, whose `getArgs` answers a type that the one library does not declare, so the checker cannot read `System`, which both microGPT programs import. With the first half the checker reaches `System`'s component and finds two errors, at `args` and `getProgramArgs`; with the second half it reads `System` whole with no error (section 5, probe 3).
 
-**The decisions this rung builds.** Review-queue item 355, answered with option 1: the two helpers moved from `systemOps` into `stringOps`, the class of the other string helpers, with the two binding strings and a compiled guard; row 895 closes when this lands. F-321: a binding passes the checker only where every method of its helper class maps to the one library's types. P-37: the compiler's prelude is not changed before it is deleted. Row 896 stays. With Q3's answer: its option 1, two scalar helpers outside `systemOps`, a count and the i-th argument, and `args` built in Fortress by the library's immutable-array factory (`reviews/natives-remainder-2026-11-07.md`, section 2.5 (a)). This record's section 3, forks 1 to 5 and S1 to S4 (36 to 39), give the defaults you build.
+**The decisions this rung builds.** Review-queue item 355, answered with option 1: the two helpers moved from `systemOps` into `stringOps`, the class of the other string helpers, with the two binding strings and a compiled guard; R-895 closes when this lands. F-321: a binding passes the checker only where every method of its helper class maps to the one library's types. P-37: the compiler's prelude is not changed before it is deleted. R-896 stays. With Q3's answer: its option 1, two scalar helpers outside `systemOps`, a count and the i-th argument, and `args` built in Fortress by the library's immutable-array factory (`reviews/natives-remainder-2026-11-07.md`, section 2.5 (a)). This record's section 3, forks 1 to 5 and S1 to S4 (36 to 39), give the defaults you build.
 
 **What you build, the first half.**
 - The tests first (below).
@@ -694,7 +694,7 @@ Keep their verdicts: the compiler track and the library track, `ant testQuick` o
 **What you build, the second half (Q3).**
 - `ProjectFortress/src/com/sun/fortress/nativeHelpers/programArgs.java`, new (fork S3): a static `String[]`, `count()` and `at(int)`. `interpreter/glue/prim/StringPrim.java`'s `GetProgramArgs.registerProgramArgs` (`:121-123`) and `runtimeSystem/MainWrapper.java` (`cachedArgs`, `:21`, `:67`) each set it from the arguments that they already hold.
 - `Library/System.fss:29-35` (fork S4): `args : ImmutableArray[\String,ZZ32\] = immutableArray[\String\](programArgCount()).tabulate(fn (i:ZZ32): String => programArg(i))`, over two private bindings `programArgCount(): ZZ32` and `programArg(i: ZZ32): String` on the two helpers; `getProgramArgsPrim` and `getProgramArgs` deleted. `System.fsi` declares only `args` (`:28`), and does not change.
-- Not yours: `Library/CompilerSystem.fss` and its deletion (item 319); `systemOps.getArgs`; row 896; the arrays' store, which a compiled `args` needs (rung A).
+- Not yours: `Library/CompilerSystem.fss` and its deletion (item 319); `systemOps.getArgs`; R-896; the arrays' store, which a compiled `args` needs (rung A).
 
 **Tests, first.**
 - The compiled guard, `NativeHelperFamilyStringCompiled`, retargeted: seen failing on the base through `junit.sh`, where `stringOps` has no `getProperty`, and passing after.
@@ -715,9 +715,9 @@ Its before: 'FortressBuiltin.StringVector is undefined.', 'File System.fss has 1
 
 **The stages.** Both, once each on your final tree, as rung V's section gives the commands with your slug (fork 3): both read `stringOps` whole. Neither reads `System` or `programArgs`.
 
-**Rows.** Row 895: the gather closes it with your commit, `--test none` with a note that names your runs of the checker over `System` (fork S2). Row 896: your `record.md` gives its whole new line, its notes' helper path `stringOps`, after you read it with `ledger.py show 896`; its claim stays.
+**Rows.** R-895: the gather closes it with your commit, `--test none` with a note that names your runs of the checker over `System` (fork S2). R-896: your `record.md` gives its whole new line, its notes' helper path `stringOps`, after you read it with `ledger.py show 896`; its claim stays.
 
-**Specification.** None. List every sentence made false: F-321's "`System`'s `getEnvironment` and `getProperty` name `systemOps`, and neither stage reads `System`"; row 895's claim; PLAN's lines on `System`'s rung and on `getProgramArgsPrim`.
+**Specification.** None. List every sentence made false: F-321's "`System`'s `getEnvironment` and `getProperty` name `systemOps`, and neither stage reads `System`"; R-895's claim; PLAN's lines on `System`'s rung and on `getProgramArgsPrim`.
 
 **Files.**
 - `nativeHelpers/stringOps.java`: the two helpers after `lineSeparator`, only; `nativeHelpers/systemOps.java`: `getEnvironment` removed, only.
@@ -730,28 +730,28 @@ Its before: 'FortressBuiltin.StringVector is undefined.', 'File System.fss has 1
 
 **Overlaps by file.** None: no other rung edits `stringOps`, `systemOps`, `System`, `StringPrim.java` or `MainWrapper.java`.
 
-### T. The code generator's trait table: an object whose first supertrait is an imported api's trait (row 733)
+### T. The code generator's trait table: an object whose first supertrait is an imported api's trait (R-733)
 
 **The mission.** Another of F-34's kinds, and the wall of the library's 2-D and 3-D ranges: `OpenRange2D` (`Library/RangeInternals.fss:380`) extends `{ OpenRange[\(ZZ32,ZZ32)\], ActualRange2D[…] }`, and the code generator stops, 'Not in the trait table: OpenRange', at 8 declarations of `RangeInternals` (`perf-probes/codegen-distance/REPORT.md`, section 3). This rung lets such an object compile.
 
-**The answers this rung follows.** Row 733: the code generator crashes on an object whose first supertrait is an imported api's trait and whose later supertrait defines a method of a name that the api's trait declares, also where the two overload validly; `dumpMethodChaining` compares the trait of each same-named method of the first supertrait with the body's trait (`typeAnalyzer.equiv`, `compiler/codegen/CodeGen.java:1010`), and the table does not find the api's trait. On this base the stack runs `TypeAnalyzer.typeCons` (`ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:884`) ← … ← `dumpMethodChaining` (`CodeGen.java:1010`) ← `forObjectDeclPrePass` (`:4691`) (section 5, probe 4). The code generator's table is made over the component and the api environment (`compiler/phases/CodeGenerationPhase.java:179`, `:206-210`), so the trait is in the environment and the type that the comparison reads names it in a way that the table does not find. Walk runs row 733's form and prints `cd`. The two `tag` methods overload validly: their parameter types exclude each other. Row 732, the sibling in the same method, is not yours (fork T2). This record's section 3, forks 1, 2, T1 and T2 (40, 41), give the defaults you build.
+**The answers this rung follows.** R-733: the code generator crashes on an object whose first supertrait is an imported api's trait and whose later supertrait defines a method of a name that the api's trait declares, also where the two overload validly; `dumpMethodChaining` compares the trait of each same-named method of the first supertrait with the body's trait (`typeAnalyzer.equiv`, `compiler/codegen/CodeGen.java:1010`), and the table does not find the api's trait. On this base the stack runs `TypeAnalyzer.typeCons` (`ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:884`) ← … ← `dumpMethodChaining` (`CodeGen.java:1010`) ← `forObjectDeclPrePass` (`:4691`) (section 5, probe 4). The code generator's table is made over the component and the api environment (`compiler/phases/CodeGenerationPhase.java:179`, `:206-210`), so the trait is in the environment and the type that the comparison reads names it in a way that the table does not find. Walk runs R-733's form and prints `cd`. The two `tag` methods overload validly: their parameter types exclude each other. R-732, the sibling in the same method, is not yours (fork T2). This record's section 3, forks 1, 2, T1 and T2 (40, 41), give the defaults you build.
 
 **What you build.**
 - The tests first (below).
 - The comparison in `dumpMethodChaining` (`CodeGen.java:916-1022`) reads an imported api's trait (fork T1): the fix where the compared type is made or read, with the reason, in your report. If the fix must change the checker's trait table, it is a change of checking code: take P-148's measure as `compiler.md`, "The checker's time", gives it, run the count stage and the distance stage, and list it as a point to report.
-- Not yours: row 732 (fork T2); `RangeInternals` itself; the checker unless fork T1 sends you there.
+- Not yours: R-732 (fork T2); `RangeInternals` itself; the checker unless fork T1 sends you there.
 
 **Tests, first.**
-- `ProjectFortress/compiler_tests/TraitTableApiTraitCompiled.fss` with an api `ProjectFortress/compiler_tests/TraitTableApiTraitApi.fsi` and its component, and its `.test` (`tests=`, `compile`, `link`, `run`, `run_out_contains=PASS`), as `compiler_tests/RecursiveApiTest3.test` drives a program with its own apis: row 733's form, the api's `trait C abstract tag(self, n: ZZ32): String end`, the program's `trait D tag(self, s: String): String = s end` and `object O extends { C, D } tag(self, n: ZZ32): String = "c" end`, with `tag(O, 1)` asserted `"c"` and `tag(O, "d")` asserted `"d"`; and a second object whose first supertrait is a generic api trait at a tuple static argument, as `OpenRange2D`'s is. Seen failing on the base through `junit.sh`: 'Not in the trait table: C' (probe 4). Passing after.
+- `ProjectFortress/compiler_tests/TraitTableApiTraitCompiled.fss` with an api `ProjectFortress/compiler_tests/TraitTableApiTraitApi.fsi` and its component, and its `.test` (`tests=`, `compile`, `link`, `run`, `run_out_contains=PASS`), as `compiler_tests/RecursiveApiTest3.test` drives a program with its own apis: R-733's form, the api's `trait C abstract tag(self, n: ZZ32): String end`, the program's `trait D tag(self, s: String): String = s end` and `object O extends { C, D } tag(self, n: ZZ32): String = "c" end`, with `tag(O, 1)` asserted `"c"` and `tag(O, "d")` asserted `"d"`; and a second object whose first supertrait is a generic api trait at a tuple static argument, as `OpenRange2D`'s is. Seen failing on the base through `junit.sh`: 'Not in the trait table: C' (probe 4). Passing after.
 - `ProjectFortress/tests/TraitTableApiTraitWalk.fss`, with its api in `ProjectFortress/test_library/`: the same program under walk, a guard passing on the base and after.
 - Keep their verdicts: the compiler track.
 - After the change: your tests through `junit.sh`, in one JVM, and the walk guard through the harness; the tracks to the gate (fork 2).
 
-**Rows.** Row 733: the gather closes it with your commit, its test `TraitTableApiTraitCompiled`. Row 732: no change, unless your fix reaches it; then your `record.md` gives its whole new line.
+**Rows.** R-733: the gather closes it with your commit, its test `TraitTableApiTraitCompiled`. R-732: no change, unless your fix reaches it; then your `record.md` gives its whole new line.
 
 **The stages.** Neither, unless your fix changes the checker (fork T1): list your files (`STAGE_BLIND`; fork 3).
 
-**Specification.** None. List every sentence made false: F-34's kinds, row 733's claim, and any sentence of the `fortress-repo` skill's `compiler.md` that lists what the code generator refuses.
+**Specification.** None. List every sentence made false: F-34's kinds, R-733's claim, and any sentence of the `fortress-repo` skill's `compiler.md` that lists what the code generator refuses.
 
 **Files.**
 - `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`: `dumpMethodChaining`, only, and anything the comparison needs, named in your report; the checker's trait table only by fork T1.
@@ -792,16 +792,16 @@ The brief's candidates, each with its ground and its home here:
 - **Climb batch 27's rungs S and T**, which never started for want of disk (item 377; `reviews/batch-27-review.md`, section 7, point 2): rungs S and T, rebased on this tree: `System.fss:41` and `:51` and `systemOps.java:20-27` stand; `stringOps.java`'s `lineSeparator` is now at `:76-78`; `CodeGen.java`'s comparison at `:1010` and its caller at `:4691` (probes 3 and 4).
 - **The runtime's own natives by P-169** (`reviews/natives-device-2026-11-07.md`): `Thread`'s four, `abort` and `printTaskTrace`, rung H; the arrays' store with `PrimImmutableRR64Array`'s 2, rung A, waiting on Q2 (item 407), with its default as fork A1 and Q2's measurement (probe 1); `IntLiteral`'s 8, in rung V, since four of them read V's getters (fork V2). P-169's history gives his words of 10:5x UTC on 2026-11-07: he takes the independent Fable judgement as it lands, and reviews it in detail after it lands (`facts-extract.sh 'history:P-169'`; review-queue item 406, default "as decided"); rungs V, H and A build it as decided.
 - **`getProgramArgsPrim`** (PLAN's line on `CompilerSystem`; the natives review's Q3): S's second half, waiting on Q3.
-- **Row 929** and P-148: rung K, with the planner's prototype measured (probe 2).
-- **What else the natives review's order of work and PLAN's phase 4 put before the switch-over:** the raise-string resolver (the review's section 3, point 2), left out, since it edits every raising helper class, V's among them; `Reflect`'s 28, on Q4; F-34's other kinds and row 862, not probed here.
-- **Climb batch 27's review list** (PLAN, "Climb batch 27, listed for his review"; `reviews/batch-27-review.md`, Part 4): item 373 and row 926, rung R; item 377, rungs S and T; item 380, the natives effect, which the gather revises again (fork 5); item 384, the exceptions' message, stays his at its default (fork R6); item 385 and row 928, a note from R; item 403, his (fork 6). Items 374 to 376, 379, 381 to 383 and 386 to 402 meet no rung of this batch.
+- **R-929** and P-148: rung K, with the planner's prototype measured (probe 2).
+- **What else the natives review's order of work and PLAN's phase 4 put before the switch-over:** the raise-string resolver (the review's section 3, point 2), left out, since it edits every raising helper class, V's among them; `Reflect`'s 28, on Q4; F-34's other kinds and R-862, not probed here.
+- **Climb batch 27's review list** (PLAN, "Climb batch 27, listed for his review"; `reviews/batch-27-review.md`, Part 4): item 373 and R-926, rung R; item 377, rungs S and T; item 380, the natives effect, which the gather revises again (fork 5); item 384, the exceptions' message, stays his at its default (fork R6); item 385 and R-928, a note from R; item 403, his (fork 6). Items 374 to 376, 379, 381 to 383 and 386 to 402 meet no rung of this batch.
 
 ### The planner's probes
 
 `compile-ladder/plan-28/PROBES.md` holds each with its commands and output. In short:
 
 1. **Q2's two store shapes,** in a Java model on the compiled run time's own classes: 44 bytes an `RR64` element with a cell per element against 28 with a slot API; outside a transaction a read 2.2 ns against 1.7 to 1.8 ns and a read and a write 24 ns against 18 to 24 ns; inside a long transaction 209 ns against 118 ns; with a transaction per element both about 180 ns. The model's cell path costs what the tree's does.
-2. **Row 929:** the distance's two crash rows reproduce on the base; a compiled program of 64 candidates over two chains of traits stops the base's checker at `Functionals.scala:761` in one shuffle of twelve; the prototype of fork K1 removes both crash rows, checks `Char` with no error, keeps the count's tables and `run.txt`, and compiles and runs the reproducer; 145 s against 140 s for the distance, 88.9 s against 88.9 s for the count.
+2. **R-929:** the distance's two crash rows reproduce on the base; a compiled program of 64 candidates over two chains of traits stops the base's checker at `Functionals.scala:761` in one shuffle of twelve; the prototype of fork K1 removes both crash rows, checks `Char` with no error, keeps the count's tables and `run.txt`, and compiles and runs the reproducer; 145 s against 140 s for the distance, 88.9 s against 88.9 s for the count.
 3. **The checker over `System`:** on the base, 'FortressBuiltin.StringVector is undefined.'; with S's strings off `systemOps`, 2 errors at `args` and `getProgramArgs`; with Q3's default too, no error, and walk runs the text.
 4. **Rung T's wall** on this base: 'Not in the trait table: C' at `CodeGen.java:1010`; walk prints `cd`.
 5. **The reader at the end of a file,** by reading: walk's glue answers -1, the compiled `FortressBufferedReader.read()` 0 with `eof` set, and the library's `characters` ends only at -1; `eof` after the read tells the two apart on both paths (fork R1).
@@ -819,12 +819,12 @@ None. Probe 5's difference at the end of a file is not a defect of either path: 
 - **`IntLiteral`'s other 21 and `FloatLiteral`'s 3:** N5, in the names batch, after a reading review designs their carrier (P-169).
 - **`Reflect`'s 28:** his Q4 of the natives review, before the names batch; the count stops at 28 by its default.
 - **The raise-string resolver:** climb batch 29, after V's helpers land; it changes no behaviour and edits the same five helper classes.
-- **F-34's other kinds** (rows 624, 819, 822, 875, 888 to 892, with 832 beside them) and row 862: a later batch's record, with a planner's probe of each fix.
+- **F-34's other kinds** (R-624, R-819, R-822, R-875, R-888, R-889, R-890, R-891, R-892, with 832 beside them) and R-862: a later batch's record, with a planner's probe of each fix.
 - **Beside rung R:** item 383, `BufferedWriter`'s buffer; item 384, the exceptions' message; N5's run-time classes and raise strings (P-164).
 - **Beside rung K:** item 403.
-- **Beside rung S:** row 896; item 319, `CompilerSystem`'s deletion.
-- **Beside rung T:** row 732.
-- **Beside rung V:** the saturating operators (row 797); rows 441, 442 and 523 to 525, the prelude's own, which retire with it (P-38).
+- **Beside rung S:** R-896; item 319, `CompilerSystem`'s deletion.
+- **Beside rung T:** R-732.
+- **Beside rung V:** the saturating operators (R-797); R-441, R-442 and R-523, R-524, R-525, the prelude's own, which retire with it (P-38).
 
 ## 6. How it is run
 
@@ -848,12 +848,12 @@ This run is climb batch 28, the sixth batch of the plan's phase 4, the switch-ov
 - V, P-161 and P-169: the checked integer getters, `bitsAs…`, the low-bits names on every type, `ZZ`'s `narrow` and `widen` deleted with their callers moved, `ZZ32`'s `big` on its helper, `IntLiteral`'s 8 in Fortress over `asZZ`, and the specification's sentences;
 - R, P-164's reader rung: `FileReadStream`, `Reader`, `stdIn` and `FileWriteStream` as plain objects over the Java-backed `JavaBufferedReader` and `JavaBufferedWriter`, and `File` and `Reader` plain components;
 - A, P-169's arrays, in Q2's answer, shape (ii), the slot API: `PrimitiveArray` and `PrimImmutableArray` over a compiled store in a field, walk's `AtomicArray` behind P-167's device, `PrimImmutableRR64Array` over a `double[]` class;
-- K, row 929: the checker's four sorts by a partial order made a linear extension, read once a pair, as fast as today (P-148);
+- K, R-929: the checker's four sorts by a partial order made a linear extension, read once a pair, as fast as today (P-148);
 - H, P-169's threads: `Thread`'s four, `abort` and `printTaskTrace` on compiled helpers that walk's loader answers with its glue;
 - S, item 355's option 1 and Q3's option 1: `System`'s two natives onto `stringOps`, and `args` built in Fortress over two scalar helpers;
-- T, row 733: the code generator compiles an object whose first supertrait is an imported api's trait.
+- T, R-733: the code generator compiles an object whose first supertrait is an imported api's trait.
 
-Each rung has tests that fail on the base and pass after, and guards that pass on both. Only K changes the checker's checking code, and it makes P-148's speed pass. Every rung but T changes text that the stages read, so each runs the count stage and the distance stage once on its final tree, against climb batch 27's landed 0 and 0 (F-53); the distance's two crash rows in `value object Char` are row 929's, and on a rung's own tree they may stay, go or move: report them, declare none. Three rules hold for every rung's tests, since other rungs change what tests can meet: assert no crash row; assert no glue string, since V, R, A, H and S move them; and assert no walk message that no `catch` sees at a missing file or a consumed reader, which R makes the library's exceptions. No rung builds on another, none lands only with another, and no two change one declaration. The gather composes them, revises Appendix I's natives effect to the merged count, builds the specification once for V's entry, and runs the 52 team demos on the merged tree. `ant testSpecData` runs in the gate because the landed summary has it.
+Each rung has tests that fail on the base and pass after, and guards that pass on both. Only K changes the checker's checking code, and it makes P-148's speed pass. Every rung but T changes text that the stages read, so each runs the count stage and the distance stage once on its final tree, against climb batch 27's landed 0 and 0 (F-53); the distance's two crash rows in `value object Char` are R-929's, and on a rung's own tree they may stay, go or move: report them, declare none. Three rules hold for every rung's tests, since other rungs change what tests can meet: assert no crash row; assert no glue string, since V, R, A, H and S move them; and assert no walk message that no `catch` sees at a missing file or a consumed reader, which R makes the library's exceptions. No rung builds on another, none lands only with another, and no two change one declaration. The gather composes them, revises Appendix I's natives effect to the merged count, builds the specification once for V's entry, and runs the 52 team demos on the merged tree. `ant testSpecData` runs in the gate because the landed summary has it.
 
 ### Before the launch
 

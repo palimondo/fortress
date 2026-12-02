@@ -14,15 +14,15 @@ The baseline the rung inherited was seven rungs stale, so the whole ladder was r
 
 The re-derived first-stop ranking is `ImmutableArray` 26, `LexicographicOrder` 20, `Array1` 7, `Char` 6, `Thread` 6, `Array` 5, `builtinPrimitive` 5, `Nothing` 4, `array1` 4, `BIG +` 4, `big` 3, `Array2` 3, `TryAtomicFailure` 3, `matrix` 3, `recordTime` 3.
 
-Everything above `BIG +` was passed over for a reason that is not this rung's to settle. `ImmutableArray`, `Array1`, `Array`, `array1`, `Array2`, `matrix` and `array` are the array-representation fork, which `PLAN.md`'s stop conditions reserve. `LexicographicOrder` is `Library/List.fsi:67` and walks into the generic generator tower, which is the library-route fork, also reserved. `Char` is ledger row 18, type aliases (`IndexBuilder.scala:187` is a `bug()` call), and only two of its six files name `Char` themselves. `Thread` is six `Spawn` files with no `Spawn` visitor in `CodeGen` and no thread runtime on the compiled path. `builtinPrimitive` is ledger row 309 and three of its five files are `XXX` negatives. `Nothing` is the head of the commented-out `Maybe`/`Condition` protocol, ledger row 71 and step 2 of the plan, whose `Maybe` cascade reaches 50 files; supplying the bare name would clear nothing behind it. `TryAtomicFailure` is the dormant exception block plus transaction semantics codegen does not have.
+Everything above `BIG +` was passed over for a reason that is not this rung's to settle. `ImmutableArray`, `Array1`, `Array`, `array1`, `Array2`, `matrix` and `array` are the array-representation fork, which `PLAN.md`'s stop conditions reserve. `LexicographicOrder` is `Library/List.fsi:67` and walks into the generic generator tower, which is the library-route fork, also reserved. `Char` is ledger R-18, type aliases (`IndexBuilder.scala:187` is a `bug()` call), and only two of its six files name `Char` themselves. `Thread` is six `Spawn` files with no `Spawn` visitor in `CodeGen` and no thread runtime on the compiled path. `builtinPrimitive` is ledger R-309 and three of its five files are `XXX` negatives. `Nothing` is the head of the commented-out `Maybe`/`Condition` protocol, ledger R-71 and step 2 of the plan, whose `Maybe` cascade reaches 50 files; supplying the bare name would clear nothing behind it. `TryAtomicFailure` is the dormant exception block plus transaction semantics codegen does not have.
 
-On the typecheck side the clusters are `head of empty list` 11 (behind the array fork), the `VarType`/`TraitType`-to-`IntExp` `ClassCastException` 7 (ledger row 307, `nat` static parameters, step 1 of the map, a 200-300 line checker project) and `Missing parameter type` 5 (real parameter-type inference). The largest codegen refusal is `Can't compile ObjectExpr` at 5 files, which needs a visitor `CodeGen` does not have plus the object-expression scoping defects of ledger rows 127 and 128; `Can't compile LetFn`, the plan's named next codegen hole (ledger row 304), is 2 files today.
+On the typecheck side the clusters are `head of empty list` 11 (behind the array fork), the `VarType`/`TraitType`-to-`IntExp` `ClassCastException` 7 (ledger R-307, `nat` static parameters, step 1 of the map, a 200-300 line checker project) and `Missing parameter type` 5 (real parameter-type inference). The largest codegen refusal is `Can't compile ObjectExpr` at 5 files, which needs a visitor `CodeGen` does not have plus the object-expression scoping defects of ledger R-127 and R-128; `Can't compile LetFn`, the plan's named next codegen hole (ledger R-304), is 2 files today.
 
 Four files for four lines of library, and every attention, softmax and loss term of `run-c4` and `apl/mg` is a reduction.
 
 ## The defect
 
-This is gap-ledger row 74, "G4 — no `SUM`, no generic `BIG` operators, no user reductions", whose recorded symptom is verbatim the one measured here: `Operator BIG + is not defined.`, evidence `compiler-probes/p11.fss`.
+This is gap-ledger R-74, "G4 — no `SUM`, no generic `BIG` operators, no user reductions", whose recorded symptom is verbatim the one measured here: `Operator BIG + is not defined.`, evidence `compiler-probes/p11.fss`.
 
 The parser turns the source token `SUM` into the operator name `BIG +` (`ProjectFortress/src/com/sun/fortress/parser/Symbol.rats:252-253`, `NodeFactory.makeOpBig`), and the reduction desugaring rewrites the bracketed form into a call to `__bigOperator` with that operator's nullary form as the reduction object. `Library/CompilerLibrary` declares no form of it, so four files of `ProjectFortress/tests/` stop in disambiguation.
 
@@ -66,10 +66,10 @@ The four blocked files were re-run with the ladder driver's private cache before
 
 The commented-out `opr BIG ||` at `CompilerLibrary.fss:474` and `.fsi:175-177`, which is one file in the ranking and a `String` reduction, a different trait.
 
-The generic half of ledger row 74: `BIG` operators over `Generator[\T\]` and user-declared reductions at arbitrary element types. That is the generator tower and step 2 of the plan, and row 74 stays open for it.
+The generic half of ledger R-74: `BIG` operators over `Generator[\T\]` and user-declared reductions at arbitrary element types. That is the generator tower and step 2 of the plan, and R-74 stays open for it.
 
 ## Records
 
-Ledger row 74 is partly closed, the `SUM` half at `ZZ32` over `GeneratorZZ32`, and says so in its notes; no row is added. `FACTS.md` gains one line. `explorations/microgpt-run-c-handover.md` gains one sentence on its state paragraph.
+Ledger R-74 is partly closed, the `SUM` half at `ZZ32` over `GeneratorZZ32`, and says so in its notes; no row is added. `FACTS.md` gains one line. `explorations/microgpt-run-c-handover.md` gains one sentence on its state paragraph.
 
 No design fork was taken and no test was moved or deleted.

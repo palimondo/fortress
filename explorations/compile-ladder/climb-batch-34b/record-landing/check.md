@@ -2,7 +2,7 @@
 
 # The check of climb batch 34b's record-landing, round 1
 
-Read: `owed.md`; `entries-report.md`, `routing-report.md`, `record.apply`, `mech-1.md`; `git -C /home/user/fortress-landing-34b diff 00bde0ee4 -- explorations/ ':!explorations/coordinator/PLAN-history.md'`; the review `explorations/reviews/batch-34b-review.md` (sections 1, 2, 5, Part 4, Part 5); rung C's `REPORT.md`; ledger rows 1098 to 1103; the code at the worktree (`Utility.java`, `LibraryNames.java` of both sets, `FZZ32.java`, `StaticNativeApp.java:273-282`, `NamingCzar.java:606-626`, `OneLibraryJUTest.java:44`, `bin/fortress_classpath:25-39`, `ProjectProperties.java:282-290`). Totals at the end.
+Read: `owed.md`; `entries-report.md`, `routing-report.md`, `record.apply`, `mech-1.md`; `git -C /home/user/fortress-landing-34b diff 00bde0ee4 -- explorations/ ':!explorations/coordinator/PLAN-history.md'`; the review `explorations/reviews/batch-34b-review.md` (sections 1, 2, 5, Part 4, Part 5); rung C's `REPORT.md`; ledger R-1098, R-1099, R-1100, R-1101, R-1102, R-1103; the code at the worktree (`Utility.java`, `LibraryNames.java` of both sets, `FZZ32.java`, `StaticNativeApp.java:273-282`, `NamingCzar.java:606-626`, `OneLibraryJUTest.java:44`, `bin/fortress_classpath:25-39`, `ProjectProperties.java:282-290`). Totals at the end.
 
 ## FACTS, POSITIONS, their histories (writer: entries)
 
@@ -20,7 +20,7 @@ Read: `owed.md`; `entries-report.md`, `routing-report.md`, `record.apply`, `mech
 - fidelity. Passage: "the machine was climb batch 34's, an Intel Xeon at 2.10 GHz (climb-batch-34b/gate/summary.txt:74-80, the # machine lines)". Source: the two gates' `# machine` lines show only the same model line (`climb-batch-34b/gate/summary.txt:76` and `climb-batch-34/gate/summary.txt:76`, both "Intel(R) Xeon(R) Processor @ 2.10GHz"), and the review says "on the same CPU line" (section 5, :127). "The machine was climb batch 34's" says the same host, which no source shows. Correction: "the CPU line was climb batch 34's, an Intel Xeon at 2.10 GHz (...)".
 
 **C7** (F-336, the pass): fail.
-- fidelity. Passage: "Each raise makes a new instance, not the exception's singleton object (row 1103)." Source: row 1103 holds it of "an exception object without value parameters that a helper raises"; `FailCalled(s:String)` (`Library/FortressLibrary.fss:1978`) and the prelude's `IOFailure(s: String)` and `FileNotFoundException(s: String)` (`CompilerBuiltin.fss:1576`, `:1580`) have value parameters and no singleton, so "each raise ... not the exception's singleton object" is wider than its row. No change of `owed.md` owes this sentence (C7 owes the title). Correction: restore the old clause, "..., without the message (`:49-51`), a second instance of the object (row 1103)", or say the row's own scope in as few words: "An exception object without value parameters that a helper raises is a second instance of the object (row 1103)." Bring the provenance note in line.
+- fidelity. Passage: "Each raise makes a new instance, not the exception's singleton object (R-1103)." Source: R-1103 holds it of "an exception object without value parameters that a helper raises"; `FailCalled(s:String)` (`Library/FortressLibrary.fss:1978`) and the prelude's `IOFailure(s: String)` and `FileNotFoundException(s: String)` (`CompilerBuiltin.fss:1576`, `:1580`) have value parameters and no singleton, so "each raise ... not the exception's singleton object" is wider than its row. No change of `owed.md` owes this sentence (C7 owes the title). Correction: restore the old clause, "..., without the message (`:49-51`), a second instance of the object (R-1103)", or say the row's own scope in as few words: "An exception object without value parameters that a helper raises is a second instance of the object (R-1103)." Bring the provenance note in line.
 - The title passes: "builds the exception of the library in use, with its message where the exception has a constructor over that library's `String`" is what `Utility.java:34-52` does.
 
 **C8** (F-336, past 600): pass. The two libraries' lookups share one sentence; the entry grew by 21, less than the title that C7 owes; kept by question 2, named.
@@ -37,11 +37,11 @@ Read: `owed.md`; `entries-report.md`, `routing-report.md`, `record.apply`, `mech
 - fidelity. Passage, old: "There the index of each element, made by `FZZ32.make`, agrees with the array's `init`, since the one library's `ZZ32` is `FZZ32` in every descriptor (F-388, F-396): with the JVM's verifier off a varargs call's array reads back its elements, and with it on the array's class does not load ..."; new: "There a varargs call's array reads back its elements with the JVM's verifier off, since the one library's `ZZ32` is `FZZ32` in every descriptor (F-388); with the verifier on, the array's class does not load ...". C13 says the run sentence holds; the rewrite cut its claim that the indices agree with `init`, which is item 601's settlement (rung C's `REPORT.md`, "The run tests": "`FZZ32.make` at `CodeGen.java:8014-8015`, `:4676-4677` and `:4717-4718` agrees with the array's `init`"), and which item 601's move to part (a) (C66: "F-390") and `PLAN.md:72` (C38) cite F-390 for. Correction: as C14's.
 
 **C14** (F-390, past 600): fail.
-- coverage. C14 owes "the run's account (the verifier off and on) can shorten to the wall and its row"; the new text keeps the verifier-off account ("reads back its elements with the JVM's verifier off") and cut the index agreement instead, while `entries-report.md` names C14 done and the provenance note says "the run's account cut to the wall and its row". Correction, for C13 and C14 together: "There the index of each element, made by `FZZ32.make`, agrees with the array's `init`, since the one library's `ZZ32` is `FZZ32` in every descriptor (F-388, F-396); with the JVM's verifier on, the array's class does not load, since it holds `ImmutableArray1`'s `copy` twice (row 1091), so no program that calls a varargs declaration runs yet." The read-back with the verifier off goes to the report, which the Detail cites; the provenance note says so.
+- coverage. C14 owes "the run's account (the verifier off and on) can shorten to the wall and its row"; the new text keeps the verifier-off account ("reads back its elements with the JVM's verifier off") and cut the index agreement instead, while `entries-report.md` names C14 done and the provenance note says "the run's account cut to the wall and its row". Correction, for C13 and C14 together: "There the index of each element, made by `FZZ32.make`, agrees with the array's `init`, since the one library's `ZZ32` is `FZZ32` in every descriptor (F-388, F-396); with the JVM's verifier on, the array's class does not load, since it holds `ImmutableArray1`'s `copy` twice (R-1091), so no program that calls a varargs declaration runs yet." The read-back with the verifier off goes to the report, which the Detail cites; the provenance note says so.
 
 **C15** (F-396, the pass): fail.
 - fidelity. Passage: the title, "The one library compiles to jars and runs on the compiled path, over a second set of run-time classes." Source: the body, "a program compiled against them runs with the JVM's verifier on, as `Hello` does", and its list of seven departures, each at a row; F-381 and Appendix I, worded by the skeptic to what runs, "can run, as one that prints a line of text does" (the review, section 1, `509181e9c3`). The title lets a reader conclude that the one library runs on the compiled path, past what the body shows. Correction: "The one library compiles to jars over a second set of run-time classes, and a program compiled against them can run on the compiled path, as one that prints a line does."
-- The list passes: each departure matches the review's section 1 and its row (rows 1091, 1099, 1098 with its notes, 994, 1101, 1102, 1103; row 1100 in its own sentence).
+- The list passes: each departure matches the review's section 1 and its row (R-1091, R-1099, R-1098 with its notes, 994, 1101, 1102, 1103; R-1100 in its own sentence).
 
 **C16** (F-396, past 600): pass. The stamp, `bin/fortress_classpath` and `classesFirst` went to the report; growth is C15's rows.
 
@@ -65,7 +65,7 @@ Read: `owed.md`; `entries-report.md`, `routing-report.md`, `record.apply`, `mech
 
 ## PLAN, PLAN-history, the queue, INDEX and other notes (writer: routing)
 
-**C28** (`PLAN.md:9`): pass. Climb batch 34b's walk check and demos cited; row 1099 added.
+**C28** (`PLAN.md:9`): pass. Climb batch 34b's walk check and demos cited; R-1099 added.
 
 **C29** (`PLAN.md:10`): pass. The last gate is climb batch 34b's (`295c215c2c`, gate on `069237aaa4`); the two false clauses replaced; the batch's sentence and its review's section 1 named.
 
@@ -77,7 +77,7 @@ Read: `owed.md`; `entries-report.md`, `routing-report.md`, `record.apply`, `mech
 
 **C33** (`PLAN.md:57`): pass.
 
-**C34** (`PLAN.md:58`, new): pass. The list's changes match the review's Part 5, items 1, 2, 3 and 5; rows 1099 and 1100 have their homes.
+**C34** (`PLAN.md:58`, new): pass. The list's changes match the review's Part 5, items 1, 2, 3 and 5; R-1099 and R-1100 have their homes.
 
 **C35** (`PLAN.md:64`): pass.
 
@@ -87,7 +87,7 @@ Read: `owed.md`; `entries-report.md`, `routing-report.md`, `record.apply`, `mech
 
 **C38** (`PLAN.md:71`): pass. Its pointer for the indices' agreement depends on F-390, which C13/C14's correction restores.
 
-**C39** (`PLAN.md:72`): pass. Row 1100 is a verifier refusal ('VerifyError: Bad type on operand stack', ledger row 1100); "`FortressLibrary` 135 to 160 s and the fourteen about 300 s" matches rung C's `REPORT.md:77` and RECORD:125.
+**C39** (`PLAN.md:72`): pass. R-1100 is a verifier refusal ('VerifyError: Bad type on operand stack', ledger R-1100); "`FortressLibrary` 135 to 160 s and the fourteen about 300 s" matches rung C's `REPORT.md:77` and RECORD:125.
 
 **C40** (`PLAN.md:73`): pass.
 
@@ -157,7 +157,7 @@ Read: `owed.md`; `entries-report.md`, `routing-report.md`, `record.apply`, `mech
 
 Every check passes; their information lines:
 - words-subset.py on P-164, exit 1 (information): the words that C21's rewrite adds, since it is no cut; C21's fidelity failure above.
-- lengths.py, nine already over 600 grew, each by its owed clause: F-24 +65 (C17), F-312 +73 (C18), F-332 +12 (C19), F-336 +21 (C7's title; its row-1103 sentence is C7's failure), F-353 +79 (C10), F-381 +115 (C11), F-388 +98 (C12), F-396 +232 (C15), P-164 +91 (C21).
+- lengths.py, nine already over 600 grew, each by its owed clause: F-24 +65 (C17), F-312 +73 (C18), F-332 +12 (C19), F-336 +21 (C7's title; its R-1103 sentence is C7's failure), F-353 +79 (C10), F-381 +115 (C11), F-388 +98 (C12), F-396 +232 (C15), P-164 +91 (C21).
 - plan-moves.py LOOK `PLAN.md:12`, `:13`, `:73`, `:74`, `:96`, `:251`: each with its reason in `owed.md` (C31, C32, C39, C40, C41, C44).
 - plan-moves.py LOOK `PLAN.md:907`: no reason on record; coverage, C49 (item 601's move, C66).
 - record.py check, "reported: from 1": `POSITIONS-history.md:3666`, P-169's citation of a HELD.md heading, not of this landing (`owed.md`, "For the coordinator"); the new P-164 block's dangling citation is in note text, which the check does not read (C21, form).

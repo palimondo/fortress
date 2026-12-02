@@ -13,13 +13,13 @@ Marks: scope / present meaning / evidence / comprehension / ownership / consiste
 - Dropped: the batch phrase (no fact lost). Workaround added.
 
 ## 366: rewrite
-- consistency FAIL: FACTS F-39 says "A three-line change to `MethodInstantiater`, measured but not landed, fixes row 366's program"; the row says "its generator is not located" and points at CodeGen's `"factory"` calls. evidence FAIL: the `CodeGen.java` pins moved. comprehension: "once repaired, ..." is a repair forecast.
+- consistency FAIL: FACTS F-39 says "A three-line change to `MethodInstantiater`, measured but not landed, fixes R-366's program"; the row says "its generator is not located" and points at CodeGen's `"factory"` calls. evidence FAIL: the `CodeGen.java` pins moved. comprehension: "once repaired, ..." is a repair forecast.
 - Read beyond: F-39; `explorations/perf-probes/nat/size-probes.md` section 5; `runtime.md` lines 25-32; `MethodInstantiater.java:110-132` at the base.
-- Dropped: the CodeGen `"factory"` call list and the `:5822-5823` OpArg skip (a shape "not verified to be this path"; the OpArg `continue` now at `CodeGen.java:6100`, history keeps the old line); "once repaired, `stringOps.typeName` renders the stem verbatim": home is history, row 366.
+- Dropped: the CodeGen `"factory"` call list and the `:5822-5823` OpArg skip (a shape "not verified to be this path"; the OpArg `continue` now at `CodeGen.java:6100`, history keeps the old line); "once repaired, `stringOps.typeName` renders the stem verbatim": home is history, R-366.
 
 ## 404: rewrite
-- consistency FAIL (small): row 850 names 404 as a sibling and 404 does not name 850. All else passes: the probes' old path is given, POSITIONS (P "covariant keyword is future work") agrees.
-- Change: `siblings: 850.` added; "worklist item 12" cut to fit (home: the POSITIONS entry it cites). The probe is cited by its full old path, since mech.py fails a bare file name; `AltEveryContraObject.fss` is now "its contravariant twin beside it" (its name: history, row 404, and the old line). Notes sit at 700 of 700: the next note needs a cut.
+- consistency FAIL (small): R-850 names 404 as a sibling and 404 does not name 850. All else passes: the probes' old path is given, POSITIONS (P "covariant keyword is future work") agrees.
+- Change: `siblings: 850.` added; "worklist item 12" cut to fit (home: the POSITIONS entry it cites). The probe is cited by its full old path, since mech.py fails a bare file name; `AltEveryContraObject.fss` is now "its contravariant twin beside it" (its name: history, R-404, and the old line). Notes sit at 700 of 700: the next note needs a cut.
 
 ## 406: rewrite
 - evidence FAIL: `TypeAnalyzer.scala:460-468` and `CodeGen.java:5829` at 052a7c3fe no longer name the code (now `:544-552`, "Todo" at `:546`; the `BoolArg` branch at `CodeGen.java:6085` falling to the throw at `:6108`). Others pass. Siblings 768, 850 added (both name 406).
@@ -27,18 +27,18 @@ Marks: scope / present meaning / evidence / comprehension / ownership / consiste
 
 ## 414: rewrite
 - evidence FAIL: `TypeHierarchyChecker.scala:216` moved; `definitelyExcludes` now at `:297`. Others pass; siblings gain 790.
-- Dropped: "its run printing a `Box[\ZZ32\]` that is no `Full[\ZZ32\]`" (to fit); home: row 489 and history row 414. The Odd sentence is row 489's case: in `pairs.txt` for the reconcile run.
+- Dropped: "its run printing a `Box[\ZZ32\]` that is no `Full[\ZZ32\]`" (to fit); home: R-489 and history R-414. The Odd sentence is R-489's case: in `pairs.txt` for the reconcile run.
 
 ## 850: measure
 - evidence FAIL by its own text: "By reading, not run ... Settles it: a probe of `D` and of the `f` pair". Pins hold (TypeAnalyzer unchanged since 501140f96). CONTESTED stays; no settlement in POSITIONS or from the curator. Question in `questions.md`.
 
 ## 768: rewrite
-- evidence FAIL: pinned at `ca4bc4d88`, "NOT in the base's history"; `equalStaticArgs` now `ExportChecker.scala:671-678`. comprehension FAIL: "Row 737's repair compares ..." is a repair story (737 FIXED). Siblings: 737 (closed) replaced by 836 (836 names 768); 406 kept.
+- evidence FAIL: pinned at `ca4bc4d88`, "NOT in the base's history"; `equalStaticArgs` now `ExportChecker.scala:671-678`. comprehension FAIL: "R-737's repair compares ..." is a repair story (737 FIXED). Siblings: R-737 (closed) replaced by 836 (836 names 768); 406 kept.
 - Read beyond: `ExportChecker.scala:671-678`, `:73-78`.
 - Dropped: sibling 737 (closed; its fact kept as the left-out return type sentence).
 
 ## 769: rewrite
-- evidence FAIL: pinned at `ca4bc4d88`, not in the base's history; lines hold at the base. comprehension FAIL: "Row 737's repair gives ..." (repair story). Siblings: 737 closed; 834 and 835 name 769, added.
+- evidence FAIL: pinned at `ca4bc4d88`, not in the base's history; lines hold at the base. comprehension FAIL: "R-737's repair gives ..." (repair story). Siblings: R-737 closed; 834 and 835 name 769, added.
 - Added the text's citation `source-code.tex:356-361`.
 
 ## 834: rewrite (status CONTESTED kept)

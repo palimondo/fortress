@@ -2,7 +2,7 @@
 
 Written 2026-09-27 on `main` at `537213698`. The merged-diff review refused approval with two blocking findings (`explorations/compile-ladder/climb-batch-6/RECORD.md`, section "The merged-diff review", "For the judge", `:194-196`). This ruling reads the merged tree and the review. It builds nothing and runs no test. Every line number below is at `537213698` unless it says otherwise.
 
-**Decision: repair.** Finding 1 stands as landed, but the re-anchoring it asks about covers only rung F's four tests. T's commit moved 177 more live citations, in 25 older revival tests, and the repair re-anchors them. On finding 2, the decisions settle ℤ's negation entries at ℤ, so the chapter is fixed. ℚ's `^` exponent gets the ledger row it lacks, row 445. The integer `^` result is already carried by rows 438 and 441, and nothing more is owed for it.
+**Decision: repair.** Finding 1 stands as landed, but the re-anchoring it asks about covers only rung F's four tests. T's commit moved 177 more live citations, in 25 older revival tests, and the repair re-anchors them. On finding 2, the decisions settle ℤ's negation entries at ℤ, so the chapter is fixed. ℚ's `^` exponent gets the ledger row it lacks, R-445. The integer `^` result is already carried by R-438 and R-441, and nothing more is owed for it.
 
 ## What was read
 
@@ -15,7 +15,7 @@ Written 2026-09-27 on `main` at `537213698`. The merged-diff review refused appr
 - The Working Draft: `Specification-1.0-frozen/basic-lib/basic-integers.tex:228-230` and `:377-382`, and `Specification-1.0-frozen/basic-lib/numbers.tex:345`.
 - The landed library: `Library/FortressLibrary.fsi:254-275`, `:380-440` and `:457`; `Library/FortressLibrary.fss:340-350` and `:600-612`. The base library, `git show e5414f5bf:Library/FortressLibrary.fs?`, at the same declarations.
 - T's records: `explorations/compile-ladder/rung-spec-numbers/decision-record.md` section 6 (`:99-127`), `SKEPTIC.md:202-208`, and `probes/list.txt:162-168` (L14).
-- Ledger rows 438 and 441-444 (`explorations/fortress-gap-ledger.md`). `FACTS.md:154` ("The ledger"). The handover's rung T paragraph (`explorations/microgpt-run-c-handover.md:27`).
+- Ledger R-438 and R-441, R-442, R-443, R-444 (`explorations/fortress-gap-ledger.md`). `FACTS.md:154` ("The ledger"). The handover's rung T paragraph (`explorations/microgpt-run-c-handover.md:27`).
 - The assert messages of every test under `ProjectFortress/tests/`, `compiler_tests/` and `library_tests/` that cites one of the eight `.tex` files T edited. The script that counted them is described under finding 1.
 
 ## Finding 1: T's commit carries the gather's re-anchoring of F's test messages
@@ -48,15 +48,15 @@ Left for a later scripted pass, because it is not this batch's edit: batch 5's r
 
 The rule is `CLIMB-BATCH-6.md:226`: "a mismatch is fixed in T's text where the decisions settle it, else reported to the review as blocking". The rule assumes the chapter is the side that may be wrong. When the specification settles a mismatch against the library, the chapter needs no fix. The case is then the fourth one of the shared prefix's rule 4: the rung lands, and a verified ledger row names the defect, the clause, the probes, the location of the fix and the fix itself. Each of the three mismatches is ruled on that basis.
 
-**(a) ℤ's `^` result, `RR64` in the library (`Library/FortressLibrary.fsi:457`), ℤ in the chapter: nothing owed.** The specification settles it against the library. "Exponentiation of an integer to a nonnegative integer power produces an integer result" (`Specification/basic-lib/basic-integers.tex:498`). The chapter gave that result before T (the Working Draft's `opr ^(self, power: NN): ZZ`, which Appendix I quotes at `changes.tex:804`), and route A's "each carrying its own algebra" (`POSITIONS.md:69`) agrees. The library's declaration predates the batch. Row 438 is its home: it names the specification line, the probes and the fix, and says why no walk test can express it (walk does not check a return, row 387). The negative power is row 441, and it is named in Appendix I as not yet given (`changes.tex:1026`). The gather's "not blocking" was right in substance. The record will say it is the fourth case, not a mismatch left over.
+**(a) ℤ's `^` result, `RR64` in the library (`Library/FortressLibrary.fsi:457`), ℤ in the chapter: nothing owed.** The specification settles it against the library. "Exponentiation of an integer to a nonnegative integer power produces an integer result" (`Specification/basic-lib/basic-integers.tex:498`). The chapter gave that result before T (the Working Draft's `opr ^(self, power: NN): ZZ`, which Appendix I quotes at `changes.tex:804`), and route A's "each carrying its own algebra" (`POSITIONS.md:69`) agrees. The library's declaration predates the batch. R-438 is its home: it names the specification line, the probes and the fix, and says why no walk test can express it (walk does not check a return, R-387). The negative power is R-441, and it is named in Appendix I as not yet given (`changes.tex:1026`). The gather's "not blocking" was right in substance. The record will say it is the fourth case, not a mismatch left over.
 
 **(b) ℚ's `^` exponent, `ZZ64` in the api, ℤ in the chapter: a ledger row is owed and missing.**
 - **The specification settles it against the api.** The chapter's `opr ^(self, power: ZZ): QQ` (`Specification/basic-lib/numbers.tex:326-327`) keeps the Working Draft's exponent (`Specification-1.0-frozen/basic-lib/numbers.tex:345`, `power: ZZ`). T changed only the result.
 - **The review saw half of it.** The library disagrees with itself. The api declares `opr ^(self, other:ZZ64):QQ` in `trait QQ` (`Library/FortressLibrary.fsi:417`) and `opr ^(self, other:ZZ64): T` in `trait MultiplicativeRing` (`:273`). The component declares both with `other:AnyIntegral` (`Library/FortressLibrary.fss:607`, `:349`).
 - **It is pre-existing.** The base has the same four declarations (`git show e5414f5bf:Library/FortressLibrary.fsi`, `:273` and `:398`; `.fss`, `:349` and `:578`).
 - **Why it matters on the flat tower.** `ZZ64` coerces from `ZZ32` and `NN32` only (`Library/FortressLibrary.fsi:550-551`), so the api admits no `ZZ` or `NN64` exponent. The chapter's ℤ admits every integer type by coercion.
-- **What walk does, by reading.** Walk dispatches on the component, so it runs these calls. The compiled path has no `QQ` at all (row 442). The checker, which reads the api, is where the difference shows.
-- **The repair.** It measures walk's answers, then opens row 445 in the form of rows 438 and 439. Its fix is the library's own spelling: `other: AnyIntegral` in the two api declarations. It is not made in this batch.
+- **What walk does, by reading.** Walk dispatches on the component, so it runs these calls. The compiled path has no `QQ` at all (R-442). The checker, which reads the api, is where the difference shows.
+- **The repair.** It measures walk's answers, then opens R-445 in the form of R-438 and R-439. Its fix is the library's own spelling: `other: AnyIntegral` in the two api declarations. It is not made in this batch.
 
 **(c) ℤ's unary negation entries typed ℚ (`Specification/basic-lib/basic-integers.tex:373-378`) against the listing's ℤ (`:205-207`): settled at ℤ, and the chapter is fixed.**
 
@@ -94,7 +94,7 @@ The repair worker runs after the gate, in `/home/user/fortress` on `main`. Captu
 1. **The negation entries.** In `Specification/basic-lib/basic-integers.tex`, change the result type from ℚ to ℤ in place, without adding or removing a line:
    - `:373-375`: `QQ` becomes `ZZ` at the end of each `%%` line.
    - `:376-378`: `\mathbb{Q}` becomes `\mathbb{Z}` at the end of each `\Method` / `\Method*` line.
-2. **The chapter's callout.** In the same file, on `:291`, insert the following text before the closing `}` of `\revision{revival-integers}{...}`, after "This chapter does not give it.". Keep it on line 291 so that no line moves, since 74 older test references and rows 438 and 441 cite lines below.
+2. **The chapter's callout.** In the same file, on `:291`, insert the following text before the closing `}` of `\revision{revival-integers}{...}`, after "This chapter does not give it.". Keep it on line 291 so that no line moves, since 74 older test references and R-438 and R-441 cite lines below.
 
    > ` The method entries of the three unary negations gave the result \EXP{\mathbb{Q}} where the listing gave \EXP{\mathbb{Z}}; on the flat tower that would make the negative of an integer a rational, and they now give \EXP{\mathbb{Z}}, as the listing does.`
 3. **Appendix I's integer entry** (`Specification/appendices/changes.tex:766-888`):
@@ -134,14 +134,14 @@ The repair worker runs after the gate, in `/home/user/fortress` on `main`. Captu
    - Then run `git clean -fXq -- Specification`. `git status --short --ignored Specification` must show no ignored path, and no tracked file may change except `Specification/fortress.pdf` and the two `.tex` files.
 6. **The quote check.** Copy `explorations/compile-ladder/rung-spec-numbers/probes/skeptic/quotecheck.py` to `repair-review/quotecheck.py`, changing its `git diff` to compare `e5414f5bf` with the working tree (drop `"HEAD"` from the argument list). Run it from the repository root before committing, and save the output to `repair-review/quotecheck.txt`. It must print no `NOTQUOTED` line that `explorations/compile-ladder/rung-spec-numbers/probes/repair/quotecheck.txt` does not already list with its reason. In particular, it must print none for the three negation lines.
 7. **Measure ℚ's `^` under walk.** Write `repair-review/QQPowerExponent.fss` (component `QQPowerExponent`, `export Executable`). With `q: QQ = 1/2`, it prints `q^e` for five exponents: `3` (a `ZZ32`), `widen(3)` (a `ZZ64`), `big(3)` (a `ZZ`), `widen(unsigned(3))` (an `NN64`) and `-big(3)`. Run it under walk at `FORTRESS_THREADS=1` from an empty private cache, as `explorations/compile-ladder/rung-flat-tower/perturb-probe.sh:9-17` does. Capture the output with its machine line in `repair-review/qq-power-walk.txt`.
-8. **Open ledger row 445** after row 444 (`explorations/fortress-gap-ledger.md`), in the table's eight columns:
+8. **Open ledger R-445** after R-444 (`explorations/fortress-gap-ledger.md`), in the table's eight columns:
    - **Claim.** The one library's api declares the rational power's exponent as `ZZ64`, where its component and the specification take any integer: `opr ^(self, other:ZZ64):QQ` (`Library/FortressLibrary.fsi:417`) and `MultiplicativeRing`'s `opr ^(self, other:ZZ64): T` (`:273`), against the component's `other:AnyIntegral` (`Library/FortressLibrary.fss:607`, `:349`). On the flat tower `ZZ64` coerces from `ZZ32` and `NN32` only (`fsi:550-551`), so the api admits no `ZZ` or `NN64` exponent. Pre-existing at `e5414f5bf` (`fsi:273`, `:398`; `fss:349`, `:578`).
    - **Class.** Library bug (a declared type).
    - **Spec citation.** `Specification/basic-lib/numbers.tex:326-331`, `opr ^(self, power: ZZ): QQ`, unchanged in its exponent from `Specification-1.0-frozen/basic-lib/numbers.tex:345`.
    - **Reproducer.** `compile-ladder/climb-batch-6/repair-review/QQPowerExponent.fss` with `qq-power-walk.txt`.
    - **Found by.** Climb batch 6's gather (its check of rung T's chapters, `compile-ladder/climb-batch-6/RECORD.md:86`) and merged-diff review; opened at the review's repair (`compile-ladder/climb-batch-6/JUDGE-review.md`).
    - **Notes and fix.** The fix is to declare the exponent as the component does, `other: AnyIntegral`, in both api declarations. That is the library's own spelling, and it admits every exponent the chapter's ℤ admits by coercion. The alternative, `other: ZZ`, would send every fixed-width exponent through a coercion.
-   - **If walk printed all five powers:** the status is "by reading (the api's declarations); walk's answers measured". The notes add that no gated test can express the defect, because walk dispatches on the component and the compiled path has no `QQ` (row 442). The checker, which reads the api, is where it shows, as for rows 438 and 439.
+   - **If walk printed all five powers:** the status is "by reading (the api's declarations); walk's answers measured". The notes add that no gated test can express the defect, because walk dispatches on the component and the compiled path has no `QQ` (R-442). The checker, which reads the api, is where it shows, as for R-438 and R-439.
    - **If walk refused the `ZZ` or `NN64` exponent:** the status is NEGATIVE-VERIFIED and the row gets home 2. Write `ProjectFortress/tests/XXXQQPowerExponent.fss` asserting `(1/2)^big(3) = 1/8` and `(1/2)^(widen(unsigned(3))) = 1/8`, with messages citing `row 445` and `numbers.tex:326-331`, and nothing else. Show it failing under walk. Show it passing with the api declarations changed in a shadow copy placed beside the program (the device of `perturb-probe.sh`). Capture both.
    - **Afterwards:** re-anchor `FACTS.md:154` ("The ledger": `:772` to `:773`, `:632` to `:633`; open both). Change `RECORD.md:149`'s "445 onward" to "446 onward".
 9. **Re-anchor the 177 references in the 25 older test files** named under finding 1. Change messages and comments only, never an assertion.
@@ -153,17 +153,17 @@ The repair worker runs after the gate, in `/home/user/fortress` on `main`. Captu
 10. **Records.**
     - `RECORD.md`:
       - a new section "The judge's ruling on the review, and its repair", after "The merged-diff review", saying what steps 1-9 did, with their captures;
-      - statement 7 (`:86`): the exponent is row 445;
-      - statement 9 (`:88`): the specification settles it against the library, rows 438 and 441 its home;
+      - statement 7 (`:86`): the exponent is R-445;
+      - statement 9 (`:88`): the specification settles it against the library, R-438 and R-441 its home;
       - statement 12 (`:91`) and correction 10 (`:77`): settled by route A and fixed in the chapter and I.1.12;
       - `:93`: no mismatch is left without a fix in the text or a row;
       - the "Re-anchored" paragraph (`:97`): the 25 older tests were re-anchored at the repair;
       - the review's "Stops" (`:205`): the negation is not a stop;
-      - "Final row numbers" (`:17`): row 445 was opened at the review's repair;
+      - "Final row numbers" (`:17`): R-445 was opened at the review's repair;
       - if step 8 added a test, "For the gate" (`:160`) becomes 413.
-    - T's `decision-record.md` section 6: append to statement 7's last cell "the exponent is row 445", and to statement 12's last cell "settled by route A and fixed in the chapter and I.1.12 at the merged-diff review's repair (`compile-ladder/climb-batch-6/JUDGE-review.md`)".
+    - T's `decision-record.md` section 6: append to statement 7's last cell "the exponent is R-445", and to statement 12's last cell "settled by route A and fixed in the chapter and I.1.12 at the merged-diff review's repair (`compile-ladder/climb-batch-6/JUDGE-review.md`)".
     - T's `probes/list.txt`: one line appended to its corrections section, saying that L14's first item is fixed at that repair.
-    - The handover's rung T paragraph (`explorations/microgpt-run-c-handover.md:27`): replace "but for two pre-existing slips, the integer `^` (rows 438 and 441) and ℤ's negation entries typed ℚ (for Pavol with the list's L14)" with "but for the library's integer `^` (rows 438 and 441) and its api's rational `^` exponent (row 445), both pre-existing, where the specification's text is kept; ℤ's negation entries, typed ℚ by a slip of the Working Draft, give ℤ since the merged-diff review's judgement (`compile-ladder/climb-batch-6/JUDGE-review.md`)".
+    - The handover's rung T paragraph (`explorations/microgpt-run-c-handover.md:27`): replace "but for two pre-existing slips, the integer `^` (R-438 and R-441) and ℤ's negation entries typed ℚ (for Pavol with the list's L14)" with "but for the library's integer `^` (R-438 and R-441) and its api's rational `^` exponent (R-445), both pre-existing, where the specification's text is kept; ℤ's negation entries, typed ℚ by a slip of the Working Draft, give ℤ since the merged-diff review's judgement (`compile-ladder/climb-batch-6/JUDGE-review.md`)".
     - `FACTS.md`'s rung T bullet (`:123`): update its page count only if step 5's differs from 621.
     - `REPAIR-review.md`: what was done, each capture, and every deviation.
 11. **Before committing.**
@@ -191,5 +191,5 @@ The repair worker runs after the gate, in `/home/user/fortress` on `main`. Captu
 ## For Pavol
 
 - **ℤ's negation entries now give ℤ.** The three unary negation entries of the integer chapter typed their result ℚ, a slip of the Working Draft that on the flat tower said negating an integer gives a rational. The judge ruled that route A ("each carrying its own algebra") and the chapter's own listing settle them at ℤ, and the repair fixes them with a callout sentence and an Appendix I entry. The other way was your lift of 2026-09-26: leave them, and name them in Appendix I as not yet revised.
-- **Row 445.** The api types ℚ's `^` exponent as `ZZ64`, where its component and the chapter take any integer. The fix, declaring the api as the component does, is not made in this batch.
+- **R-445.** The api types ℚ's `^` exponent as `ZZ64`, where its component and the chapter take any integer. The fix, declaring the api as the component does, is not made in this batch.
 - **177 test citations re-anchored.** Rung T's edit moved 177 specification citations in the messages of 25 of our older tests, and the repair re-anchors them. 13 more, moved by batch 5's rung S, are left for a scripted pass. A rule that a rung editing the specification re-anchors the test messages it moves would prevent this; it is not written anywhere.

@@ -15,30 +15,30 @@ The fix round: `mech-1.md` ran `plan-moves.py`, `queue-check.py` and `check-inde
 - C94 | PLAN.md:48 | new line: climb batch 29, phase 4's seventh batch, landed 2026-11-09 at `7daf51fe8`, its review | the review, Part 4.
 - C95 | PLAN.md:49 | rewritten: "Since climb batch 29, 374 of the 402 ... only `Reflect`'s 28" | RECORD.md, "The count of the bindings".
 - C96 | PLAN.md:54 | cut to N3's open part: the built `IntLiteral` clause is out, its old text in PLAN-history (fix round) | `3de571bac7`; F-32, F-331.
-- C97 | PLAN.md:56 | rewritten: N5's numeral sentence cut to "It holds no numeral binding since climb batch 29 (F-32)."; its other parts stay | row 578 closed.
-- C98 to C104 | old PLAN.md:68-74 | moved, built: the line "Climb batch 29, the literals" and its six sub-lines; its half lines not built (C99's fork F6, C100's fork F5) have the new lines of C106 and C107. Each by its commit: C98 the landing of the six rungs, `7daf51fe8`; C99 the library and the checker, N's `3de571bac7` and C's `53a6074ed7`; C100 the fold, F's `955cad76df`; C101 walk's numerals, N's `3de571bac7`; C102 row 364's way A, G's `12292add28`; C103 the strings, S's `e53480fc6e`; C104 the specification, T's `4978a9b16e`.
+- C97 | PLAN.md:56 | rewritten: N5's numeral sentence cut to "It holds no numeral binding since climb batch 29 (F-32)."; its other parts stay | R-578 closed.
+- C98 to C104 | old PLAN.md:68-74 | moved, built: the line "Climb batch 29, the literals" and its six sub-lines; its half lines not built (C99's fork F6, C100's fork F5) have the new lines of C106 and C107. Each by its commit: C98 the landing of the six rungs, `7daf51fe8`; C99 the library and the checker, N's `3de571bac7` and C's `53a6074ed7`; C100 the fold, F's `955cad76df`; C101 walk's numerals, N's `3de571bac7`; C102 R-364's way A, G's `12292add28`; C103 the strings, S's `e53480fc6e`; C104 the specification, T's `4978a9b16e`.
 - C105 | PLAN.md:69 | rewritten as a line of its own: "Not in climb batch 29, for the budget (his go of 23:3x UTC on 2026-11-08): ..." | the review, Part 4.
 - C106 | PLAN.md:72 | new line: fork F5, the compiled four numbers, for the names batch; points to item 482 | the record, fork F5, section 5; the review, section 7, 2.
 - C107 | PLAN.md:73 | new line: fork F6, the pairs' compiled fold, with fork F6's own reason: no compiled test can show it before the switch-over, and after it a pair's body converts the numeral object correctly unfolded (fix round); item 482 | fork F6; the review, section 7, 3.
 - C108 | PLAN.md:74 | new line: fork F7, a compiled `QQ` place and the compiled numeral `SEQV`; item 482 | fork F7; the review, section 7, 4.
 - C109 | PLAN.md:75 | new line: fork N11, walk's two unused glue classes, for the names batch's clean-up; item 475 | fork N11; the review, section 6.
-- C110 | PLAN.md:255 | new line under "Phase 3's candidates at its end", after row 936's: row 959, with `XXXTypecaseUndefinedArmWalk`, for the same walk rung as rows 806, 611 and 936 | row 959; the review, Part 4.
-- C111 | PLAN.md:77 | new line after the prelude's defects: row 965, which retires with the prelude | row 965; P-38; the review, section 7.
-- C112 | PLAN.md:79 | rewritten: row 579's device; "`IntLiteral` stating its own" named as a type that the one library no longer has | F-79; the review, Part 4.
-- C113 | PLAN.md:85 | rewritten: Q-walk's numeral half built by rung N (`3de571bac7`), which closed row 443, and rung C's `53a6074ed7` closed row 486 (fix round); both out of its list; row 387's conversion narrowed to values that are not numerals; walk's `ZZ64` for a large size pointed to row 962, item 461. I dropped "walk's numeral is never a value of a numeral type", which N1 made false. The LOOK on item 91 needed nothing | rows 443 and 486; row 387's note.
-- C114 | old PLAN.md:87 | moved: row 578's line | `3de571bac7`; row 578 closed.
+- C110 | PLAN.md:255 | new line under "Phase 3's candidates at its end", after R-936's: R-959, with `XXXTypecaseUndefinedArmWalk`, for the same walk rung as R-806, R-611 and R-936 | R-959; the review, Part 4.
+- C111 | PLAN.md:77 | new line after the prelude's defects: R-965, which retires with the prelude | R-965; P-38; the review, section 7.
+- C112 | PLAN.md:79 | rewritten: R-579's device; "`IntLiteral` stating its own" named as a type that the one library no longer has | F-79; the review, Part 4.
+- C113 | PLAN.md:85 | rewritten: Q-walk's numeral half built by rung N (`3de571bac7`), which closed R-443, and rung C's `53a6074ed7` closed R-486 (fix round); both out of its list; R-387's conversion narrowed to values that are not numerals; walk's `ZZ64` for a large size pointed to R-962, item 461. I dropped "walk's numeral is never a value of a numeral type", which N1 made false. The LOOK on item 91 needed nothing | R-443 and R-486; R-387's note.
+- C114 | old PLAN.md:87 | moved: R-578's line | `3de571bac7`; R-578 closed.
 - C115 | PLAN.md:89 | rewritten: the list gains 450, 455, 460, 470, 476, 477 and 482, the new items that the queue's head puts before the switch-over, and names item 448 (item 75's) as needed before the next batch. 448 stays out of the list itself, so that the list matches the head's group | the review, Part 4, "`:93`".
-- C116 | PLAN.md:104 | rewritten: "(F-229; row 729)", row 721 out | row 721 closed by `12292add28`.
+- C116 | PLAN.md:104 | rewritten: "(F-229; R-729)", R-721 out | R-721 closed by `12292add28`.
 - C117 | PLAN.md:108 | rewritten: item 245 out of the list, with "item 245 is answered by P-76 and P-173" | `review-queue.md:1567` at the base.
-- C119 | old PLAN.md:214 | moved, stale by a landed change: row 360 fixed by `69427e942`, settled by P-173. No word of his is on this item: the round sentence that applies P-173's tie rule is the coordinator's (`40680b856d`), still to tell him. PLAN-history's intro says so (fix round).
-- C120 | old PLAN.md:240 | moved: row 325's faces, built | `53a6074ed7`; row 325 closed.
-- C121 | PLAN.md:249 | rewritten: walk's half of conditional extension waited on row 364, which rung G fixed (F-344), so it can come as a walk rung of its own | the record, "Left out, each with its home".
-- C122 | PLAN.md:258 | rewritten: rows 364, 721 and 722 out of item 18's open list; row 717, narrowed, stays | rows.md.
+- C119 | old PLAN.md:214 | moved, stale by a landed change: R-360 fixed by `69427e942`, settled by P-173. No word of his is on this item: the round sentence that applies P-173's tie rule is the coordinator's (`40680b856d`), still to tell him. PLAN-history's intro says so (fix round).
+- C120 | old PLAN.md:240 | moved: R-325's faces, built | `53a6074ed7`; R-325 closed.
+- C121 | PLAN.md:249 | rewritten: walk's half of conditional extension waited on R-364, which rung G fixed (F-344), so it can come as a walk rung of its own | the record, "Left out, each with its home".
+- C122 | PLAN.md:258 | rewritten: R-364, R-721 and R-722 out of item 18's open list; R-717, narrowed, stays | rows.md.
 - C123 | PLAN.md:273 | rewritten: Q-walk's row 387 line; walk converts a numeral at a declared return type since rung N, and the line holds other values | `953d050966`; `tests/ZZOneGetterWalk.fss`.
-- C124 | PLAN.md:444 | rewritten: walk's inferred `Int` gave a plain array until rung G, which made walk infer `ZZ32` and give a vector | F-229; row 721.
-- C125 | PLAN.md:445 | rewritten: the plain array stays for a user type below `Number`; at a walk-inferred `ZZ32`, `ZZ64` or `RR64` it was plain until rung G | row 721 closed; `tests/ArrayInferredElementVectorWalk.fss`.
-- C126 | PLAN.md:547 | rewritten: walk's half "waited" on row 364, which rung G fixed (F-344).
-- C127 | PLAN.md:140 | cut to a pointer, item 75, and filed as queue item 448, (b), "Numbers and numerals" | the review, Findings, 1; rows 961 and 968.
+- C124 | PLAN.md:444 | rewritten: walk's inferred `Int` gave a plain array until rung G, which made walk infer `ZZ32` and give a vector | F-229; R-721.
+- C125 | PLAN.md:445 | rewritten: the plain array stays for a user type below `Number`; at a walk-inferred `ZZ32`, `ZZ64` or `RR64` it was plain until rung G | R-721 closed; `tests/ArrayInferredElementVectorWalk.fss`.
+- C126 | PLAN.md:547 | rewritten: walk's half "waited" on R-364, which rung G fixed (F-344).
+- C127 | PLAN.md:140 | cut to a pointer, item 75, and filed as queue item 448, (b), "Numbers and numerals" | the review, Findings, 1; R-961 and R-968.
 - C128 | PLAN.md:142 | new item 76 under a new heading "Before the next batch, raised by climb batch 29's post-batch review", and filed as queue item 449, (b), "Numbers and numerals" | the review, Findings, 4.
 - C129 | old PLAN.md:713 | moved, stale by the landed rungs (`7daf51fe8`): each of the ten defaults is built (C130 to C139), so "wanted before its rung lands" is past.
 - C130 to C134 | old PLAN.md:715-719 | moved; queue items 438 to 442 moved to (a), "Answered by a decision of his" | his yes of 23:3x on 2026-11-08 (`HELD.md:22`); P-173, P-174.
@@ -55,8 +55,8 @@ The fix round: `mech-1.md` ran `plan-moves.py`, `queue-check.py` and `check-inde
 - C181 | item 403 | rewritten: climb batch 29's gate reads `#crash none` too; its "Needed by" stands; its head line rewritten in the group's prose.
 - C182 | item 406 | rewritten: the numerals' 24 "left", in rung N (`3de571bac7`), in its text, its "Landed:" and its cost; its head line names their removal.
 - C183 | item 437 | rewritten: `Reflect`'s 28 are the only glue bindings, 28 of 402; its "Needed by" and its head line follow.
-- C184, C185 | items 224 and 76 | rewritten: the rung waited on row 364, which rung G fixed (F-344), so it can come after G.
-- C186 | item 372 | rewritten: row 364 closed, walk reads the nine at their traits, a `typecase` arm `Int` still matches `3` (F-344); its `FortressBuiltin.fsi` lines `:41`, `:128`, `:131`, `:197`, `:200`, checked against the file.
+- C184, C185 | items 224 and 76 | rewritten: the rung waited on R-364, which rung G fixed (F-344), so it can come after G.
+- C186 | item 372 | rewritten: R-364 closed, walk reads the nine at their traits, a `typecase` arm `Int` still matches `3` (F-344); its `FortressBuiltin.fsi` lines `:41`, `:128`, `:131`, `:197`, `:200`, checked against the file.
 - C187 | item 380 | rewritten: climb batch 29's gather revised the effect to 374 of 402 in rung N's commit.
 
 Beyond `owed.md`:

@@ -9,7 +9,7 @@ Worktree `/home/user/fortress-probe-power`, branch `wip/probe-integer-power`, se
 - **The six sites have three causes, not two.** On the shared library text of the error and zero contracts, the distance falls from 49 to 44. Five sites clear: `QQ`'s four and `strToFloat`'s. `strToInt`'s site keeps its exact text: "ZZ32->ZZ32 is not applicable to an argument of type Any". Its body is the `if d <- digit(…) then d radix^(n-i) else fail(…) end` of a `SUM[\ZZ32\]`, and `fail[\T\]`'s result-only `T` there takes its bound `Any`. Writing `fail[\ZZ32\]` on top of the patch takes the distance to 43, and nothing else moves. So that site needs both the power's own type and the typed `fail`.
 - **Uses.**
   - Walk's suite reaches 79 distinct integer-base power sites, with 3,324 calls. All 11 sites that see a negative exponent are in three tests present since the record's first commit: `realArith`, `compoundArray` and `simpleExp`. Each writes a decimal scale as `10^(-k)`.
-  - Every other value already is the integer: the natives answer it, and only the declared type says `RR64` (row 438).
+  - Every other value already is the integer: the natives answer it, and only the declared type says `RR64` (R-438).
   - microGPT has no integer-base power of its own. It reaches one through `strToInt` while it parses the exponents of its data (`explorations/run-c4/src/FlatData.fss:34`, `explorations/apl/mg/FlatData2.fss:37`), always at a nonnegative exponent.
 - **Per contract** (the 49 are the last landed gate, `explorations/compile-ladder/climb-batch-15b/gate/distance.txt`):
 
@@ -42,7 +42,7 @@ The run's two failures are `ReflectTest` and `ReflectiveQuickCheckTest`, both on
 
 | where (component; api) | declaration today |
 |---|---|
-| `MultiplicativeRing[\T\]`, `Library/FortressLibrary.fss:377`; `.fsi:283` | `opr ^(self, other:AnyIntegral): T` in the component, `other:ZZ64` in the api (row 445) |
+| `MultiplicativeRing[\T\]`, `Library/FortressLibrary.fss:377`; `.fsi:283` | `opr ^(self, other:AnyIntegral): T` in the component, `other:ZZ64` in the api (R-445) |
 | `Integral[\I\]`, `.fss:721`; `.fsi:472` | `opr ^(self, b:AnyIntegral):RR64` (abstract) |
 | `ZZ32` `.fss:799`, `:801`; `ZZ64` `:892`, `:894`; `NN64` `:975`, `:977`; `ZZ` `:1074`, `:1076`; `NN32` `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:460`, `:462`; `IntLiteral` `FortressBuiltin.fss:552`, `:554` (apis `.fsi:524-525`, `:578`, `:636`, `:674`; `FortressBuiltin.fsi:167-168`, `:213-214`) | `opr ^(self, b:AnyIntegral):RR64 = builtinPrimitive(…$Pow)` and `opr ^(self, b:IntLiteral):RR64 = self^(b.asZZ32)` |
 | `QQ`, `.fss:641-646`; `.fsi:430` | `opr ^(self, other:AnyIntegral):QQ`, the four sites (`other:ZZ64` in the api) |
@@ -62,7 +62,7 @@ Walk evaluates a numeral as a `ZZ32` value. In the census, a numeral base or exp
 
 | site | base : exponent (static) | the result is used as | exponent negative? |
 |---|---|---|---|
-| `FortressLibrary.fss:645` (`QQ`'s body), twice | `ZZ` : `AnyIntegral` | an operand of `/`: `RR64 / RR64` today, the site "body has type RR64" | no: the `if -other > 0` guard, but for an unsigned exponent whose negation wraps (row 445) |
+| `FortressLibrary.fss:645` (`QQ`'s body), twice | `ZZ` : `AnyIntegral` | an operand of `/`: `RR64 / RR64` today, the site "body has type RR64" | no: the `if -other > 0` guard, but for an unsigned exponent whose negation wraps (R-445) |
 | `:4545` `strToInt`, `d radix^(n-i)` | `ZZ32` : `ZZ32` | `ZZ32`, a term of `SUM[\ZZ32\]` | no: `i <- i0:n` |
 | `:4560` `strToFloat`, `10^k (…)` and `/(10^(\|frac\|))` | `IntLiteral` : `ZZ32` | `ZZ32` in `SUM[\ZZ32\]`, then a `ZZ32 / …` quotient | no |
 | `Library/Format.fss:95` `number 10^(-power)`, `:97` `number / 10^(power)` | `IntLiteral` : `ZZ64` (`power`, a floor; the census reads `FLong`) | an `RR64` operand, through `IntLiteral`'s conversion | no: each branch's guard keeps it nonnegative; `:95` is reached by no test |
@@ -96,7 +96,7 @@ Walk evaluates a numeral as a `ZZ32` value. In the census, a numeral base or exp
   - `realArith:54`, `:57`: `1.2246467991473532 TIMES 10^(-16)`.
   - `simpleExp:18-20`: `x : RR64 = 10000000000000000000000000^(-1)` (a `ZZ` base), `y : RR64 = 1000000000000000^(-1)` (`ZZ64`), `a : RR64 = 7.07106781186547462 10^(-1)`.
   - All three files date from the record's first commit (72ae6881b, 2007-01-04), and the revival has not changed them (`git diff a874948ac --` prints nothing).
-- **The `QQ` base**, through `QQ`'s own power, which reaches the integer power at `:645`: `RationalTest:699-712`, the negative exponents among them; `XXXQQPowerExponent:8` (row 445).
+- **The `QQ` base**, through `QQ`'s own power, which reaches the integer power at `:645`: `RationalTest:699-712`, the negative exponents among them; `XXXQQPowerExponent:8` (R-445).
 
 ### 1.4 The compiled tests, which move onto this library at the switch-over
 
@@ -193,7 +193,7 @@ Under Z, the same calls answer `0` where E raises `IntegerOverflow`.
 **Cost.**
 - **Measured:** the library text above, the 6 native lines and the helper.
 - **Reading:**
-  - The compiled path's checked helper for a nonnegative exponent is already planned (PLAN, phase 4, the natives; rows 523-525). Its negative branch is one line: Steele's `intToIntPower` with its two slips corrected for Z (section 7), and with a raise for E.
+  - The compiled path's checked helper for a nonnegative exponent is already planned (PLAN, phase 4, the natives; R-523, R-524, R-525). Its negative branch is one line: Steele's `intToIntPower` with its two slips corrected for Z (section 7), and with a raise for E.
   - The specification gains one sentence in the entry at `basic-integers.tex:524-529`, and loses the "not yet given" of `changes.tex:3758` and of the callout at `:315-320`.
   - The three team tests above need their `10^(-k)` written `10.0^(-k)`. That is a changed line of a test the team wrote.
 
@@ -222,7 +222,7 @@ That is 21 edits in 4 files, 91 lines in and 29 out. The natives are unchanged, 
 - Gone are `QQ`'s four sites, and `LEXICO`'s `FortressLibrary.fss:130`. The latter is among the variation that `compare.sh` names (its header), and I do not count it.
 - `strToFloat`'s site stays, now "… not applicable to an argument of type QQ".
 - `strToInt`'s site stays.
-- Two are new: the `ZZ`-exponent overloads of `NN32` and `IntLiteral`, in `FortressBuiltin.fss`, "not applicable to an argument of type (QQ, ZZ)". They exist because that component sees the api's `QQ` power at `other:ZZ64` (`Library/FortressLibrary.fsi:430`, row 445). By reading, they would go with row 445's api fix.
+- Two are new: the `ZZ`-exponent overloads of `NN32` and `IntLiteral`, in `FortressBuiltin.fss`, "not applicable to an argument of type (QQ, ZZ)". They exist because that component sees the api's `QQ` power at `other:ZZ64` (`Library/FortressLibrary.fsi:430`, R-445). By reading, they would go with R-445's api fix.
 
 **Walk.** 10 of 26 pass. Under walk a numeral exponent is a `ZZ32` value, so every integer power at a numeral or signed exponent becomes a `QQ`, and the 16 failures follow:
 
@@ -234,7 +234,7 @@ That is 21 edits in 4 files, 91 lines in and 29 out. The natives are unchanged, 
 - a `QQ` size: `zeno`, in `ChunkedSparseArray`;
 - `QQ` is not assignable to `RR64`: `simpleExp`;
 - `2^31` no longer overflows: `PowChooseLcmRungE`;
-- the expected failure `XXXQQPowerExponent` now passes, because the unsigned body fixes row 445 under walk.
+- the expected failure `XXXQQPowerExponent` now passes, because the unsigned body fixes R-445 under walk.
 
 A probe program gives `2^3` = `8 : QQ`, `2^(-1)` = `1/2`, `0^(-1)` = `1/0` and `(-2)^(-1)` = `-1/2`.
 
@@ -284,7 +284,7 @@ X is R's text without the three signed overloads, plus the two library callers c
 - **Effect:**
   - Measured: it clears the two `-other` sites and the `if`'s test. With the integer power at its own type, it also clears "Function body has type RR64".
   - `RationalTest:699-712` passes on it under E and Z.
-  - It also removes row 445's recursion for an unsigned exponent, but not the row: `XXXQQPowerExponent` still fails under E and Z, since walk's natives refuse a `ZZ` exponent (row 445, part 1).
+  - It also removes R-445's recursion for an unsigned exponent, but not the row: `XXXQQPowerExponent` still fails under E and Z, since walk's natives refuse a `ZZ` exponent (R-445, part 1).
 - **The R and X form** writes the `ZZ32`, `ZZ64` and `ZZ` arms with `unsigned(…)` exponents, as section 3.2 needs. Under walk, that form also makes `XXXQQPowerExponent` pass.
 - **Not measured, by reading:** declaring `-` and `<` on `AnyIntegral`. This adds abstract members to a comprised trait. `<` would need a heterogeneous comparison family across the five types.
 
@@ -308,7 +308,7 @@ The conversion cut parent links (`research/authorship.md`), so the commits are f
 - **2008-06-03, Jan-Willem Maessen.** c07ae816b changes `ZZ32`'s and `IntLiteral`'s in `FortressBuiltin.fss`, in a commit about `||`. bfe7a5ced, "the last commit happened from a subdirectory and omitted FortressLibrary", changes `ZZ64`'s and `Number`'s `(* was RR64 *)` in `FortressLibrary.fss`. Both change `opr ^(self, b:Integral):Number` to `:RR64`. At both commits, `trait RR64 extends Number comprises { Float, Integral, FloatLiteral }` and `trait Integral extends { StandardTotalOrder[\Integral\], RR64 }`, so the declared `RR64` held both the integer of a nonnegative power and the float of a negative one.
 - 2008-07-02, Maessen, 82c85b03a: `Integral[\I\]`, the exponent `ZZ64`, and `Integral`'s `opr ^(self, b:ZZ64):RR64`. 2008-07-10, Christine Flood, 25acd32f7: `ZZ`'s, `opr ^(self, b:ZZ64):RR64`.
 - 2008-07-21, Guy Steele, dc41d5000: the exponent becomes `AnyIntegral`; `NN32` and `NN64` are added with `:RR64`; `QQ` is added, with today's body (`FortressLibrary.fss:641-646`). The tower is then `QQ extends RR64` and `AnyIntegral extends { QQ }`. It is the same at the team's last commit (`a874948ac:Library/FortressLibrary.fss:422`, `:609`).
-- 2026-09-27, the revival, d846e3644, "The one library's number types are siblings under Number". From here `RR64` excludes the integers, so the declared type no longer holds the value that the natives answer (row 438). 2026-10-02, 9d2e4c856, added the numeral overloads at `:RR64`.
+- 2026-09-27, the revival, d846e3644, "The one library's number types are siblings under Number". From here `RR64` excludes the integers, so the declared type no longer holds the value that the natives answer (R-438). 2026-10-02, 9d2e4c856, added the numeral overloads at `:RR64`.
 - The compiled side:
   - `ZZ32 ^ ZZ32 : ZZ32`: Christine Flood, 489d3c1bb, 2011-09-19.
   - `NN32`'s: first in the snapshot 25f7cf913 (Jean-Baptiste Tristan, "Implementation of NN32", 2011-11-23).
@@ -320,13 +320,13 @@ The conversion cut parent links (`research/authorship.md`), so the commits are f
 1. **New row (checker; the compiled path only, since walk has no static types).**
    - The site: `strToInt`'s `SUM[\ZZ32\][ i <- i0:n] if d <- digit(s[i], radix) then d radix^(n-i) else fail("…") end` (`Library/FortressLibrary.fss:4544-4548`) is refused with the body typed `Any`. `fail[\T\]`'s result-only `T` (`Library/FortressLibrary.fsi:37`) takes its bound in the `else` of an `if` with a generator clause, inside a reduction's body.
    - The evidence: on the E/Z text the site keeps its exact message; with `fail[\ZZ32\]` it clears (44 → 43), and nothing else moves.
-   - Siblings: row 560 (fixed, four other contexts) and row 438. Reproducer: none yet (a compiled test in this shape, beside `InferResultOnlyIfWithoutElse`). The site needs both this repair and the power's own type.
-2. **A note to row 523, or to row 441 (the compiled run time; unbound code).** Steele's `intToIntPower` (`simpleIntArith.java:380-398`), called directly:
+   - Siblings: R-560 (fixed, four other contexts) and R-438. Reproducer: none yet (a compiled test in this shape, beside `InferResultOnlyIfWithoutElse`). The site needs both this repair and the power's own type.
+2. **A note to R-523, or to R-441 (the compiled run time; unbound code).** Steele's `intToIntPower` (`simpleIntArith.java:380-398`), called directly:
    - `(2,-1)` → 0, `(0,-1)` → 0, `(1,-1)` → 1;
    - `(-1,-1)`, `(-1,-2)` and `(-2,-1)` raise. Its `Utility.makeFortressException("…DivisionByZero")` fails outside a compiled run as `FortressImplementationError`.
    - So it answers 0 where 1/0 has no value, and raises at every negative base. By reading, `a < 0` stands where `a == 0` would give the zero contract.
-   - Binding it as it stands would decide row 441 as Z with these two slips.
-3. **A note to row 445.** Measured under R: a `ZZ` exponent passed to `QQ`'s power from `FortressBuiltin` is refused, "not applicable to an argument of type (QQ, ZZ)". The api's `other:ZZ64` (`Library/FortressLibrary.fsi:430`) is what that component sees. Under walk, the unsigned-exponent body of sections 3.2 and 4 makes `XXXQQPowerExponent` pass.
+   - Binding it as it stands would decide R-441 as Z with these two slips.
+3. **A note to R-445.** Measured under R: a `ZZ` exponent passed to `QQ`'s power from `FortressBuiltin` is refused, "not applicable to an argument of type (QQ, ZZ)". The api's `other:ZZ64` (`Library/FortressLibrary.fsi:430`) is what that component sees. Under walk, the unsigned-exponent body of sections 3.2 and 4 makes `XXXQQPowerExponent` pass.
 4. **Not new, met on the way.**
    - Walk evaluates a numeral as a `ZZ32` value, so an `IntLiteral`-typed exponent overload is never chosen under walk. This is P-76's Q-walk, and it decides R's and X's walk costs.
    - Walk's abstract-method check takes no body above the abstract parameter type (`.claude/skills/fortress-repo/references/interpreter.md`, "What walk checks"), so a narrower ring power costs a body on each ring object.
@@ -348,7 +348,7 @@ The conversion cut parent links (`research/authorship.md`), so the commits are f
 ## 9. For FACTS
 
 - **The power holds five of the distance's sites.** The integer power's declared `RR64` holds five of the 49: `QQ`'s four and `strToFloat`'s. `strToInt`'s site clears only with that repair and a typed `fail` together. It means the ask frees 5 sites, and 6 with the new row's repair. The command: `explorations/coordinator/tools/distance/run.sh` on section 3.1's text gives `#total 44`, and with `fail[\ZZ32\]` in `strToInt`, `#total 43`. Detail: sections 3.1 and 7.
-- **No nonnegative power's walk value depends on the declared type.** The natives already answer the integer (row 438). Under E and Z, 23 and 24 of the 26 power tests pass, and every failure and every moved value is at a negative exponent. Detail: section 3.1.
+- **No nonnegative power's walk value depends on the declared type.** The natives already answer the integer (R-438). Under E and Z, 23 and 24 of the 26 power tests pass, and every failure and every moved value is at a negative exponent. Detail: section 3.1.
 - **The negative-exponent values are in three team tests.** Every walk value that a negative-exponent contract can move is in `realArith`, `compoundArray` and `simpleExp`, which write a decimal scale as `10^(-k)`. The demos `BiCGSTAB` and `BiCGSTAB2` do the same, by reading. Detail: section 1.3.
 - **microGPT's only integer power is `strToInt`'s.** It is reached from `FlatData.fss:34` and `FlatData2.fss:37`, at nonnegative exponents. Under R, both quick programs stop there. Detail: sections 1.6 and 3.2.
 

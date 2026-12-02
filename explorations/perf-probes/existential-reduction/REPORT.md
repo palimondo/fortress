@@ -4,11 +4,11 @@
 
 ## 1. In short
 
-- **The algorithm.** Assume that a value has both parameter types. At every position, each generic type that both parameter types there are or extend is then extended at one instance, so its static arguments are equal. Gather these equalities over all positions and unify them. The two declarations exclude where the equalities cannot hold together, or where, at the unifier, the two parameter types at some position exclude. This is the paper's existential reduction. Its formal rule does not cover the case where the gathered constraint is False (section 2), and that case is rows 740 and 741.
+- **The algorithm.** Assume that a value has both parameter types. At every position, each generic type that both parameter types there are or extend is then extended at one instance, so its static arguments are equal. Gather these equalities over all positions and unify them. The two declarations exclude where the equalities cannot hold together, or where, at the unifier, the two parameter types at some position exclude. This is the paper's existential reduction. Its formal rule does not cover the case where the gathered constraint is False (section 2), and that case is R-740 and R-741.
 - **The compiled checker** already gathers the constraint over the whole parameter type. Its reduction only drops the False case: `reduceED` cannot unify False, so it leaves the meet as it is. The change is one call in the exclusion test, plus a 15-line `emptyED` beside `reduceED`.
 - **Walk** reads no exclusion across positions for two generic declarations: `genericMeetCovered` matches the domains position by position. The change is one new method, `domainsExcludeTogether` (about 110 lines). It reuses the file's own `matchApart`, `meetParams`, `argsMayBeEqual` and `mayBeEqual`. It is called from the Meet branch of `genericPairValid` and of the generic-beside-plain reading.
-- **Rows 740 and 741.** Both expected-failure tests are promoted and green on their paths: `tests/GenericPairExcludesTogetherWalk` and `compiler_tests/GenericPairSharedSupertypeExclusion`. One new test of row 740's pair is added for the checker, and one refusal guard on each path.
-- **What the changes accept and refuse.** Neither change refuses a pair that it accepted before: each only adds a way to be valid. On the eleven probe shapes and on rung G's ten tests, walk and the checker now agree on every pair but one. That pair is `tint`, two bounds that exclude (row 741's notes). Walk loads it, and the checker refuses it before and after; it is not a reading over the whole parameter type (question 1).
+- **R-740 and R-741.** Both expected-failure tests are promoted and green on their paths: `tests/GenericPairExcludesTogetherWalk` and `compiler_tests/GenericPairSharedSupertypeExclusion`. One new test of R-740's pair is added for the checker, and one refusal guard on each path.
+- **What the changes accept and refuse.** Neither change refuses a pair that it accepted before: each only adds a way to be valid. On the eleven probe shapes and on rung G's ten tests, walk and the checker now agree on every pair but one. That pair is `tint`, two bounds that exclude (R-741's notes). Walk loads it, and the checker refuses it before and after; it is not a reading over the whole parameter type (question 1).
 - **Suites, on the code state of both changes:**
   - `ant testSystem`: 657 tests, 0 failures.
   - `ant testSpecData`: 130 tests, 0 failures.
@@ -34,10 +34,10 @@
   - A tuple is Bottom if any element is (`exc-constraints.tick:73-85`).
   - Two tuples exclude where any pair of their elements does (`fig-exclusion.tick:55-57`).
   - Instances of one type constructor among the two types' ancestors exclude where their arguments differ (`fig-exclusion.tick:136-147`).
-  - So for row 740's meet, `(P[\I\], Box[\I\]) ∩ (Q[\J\], Box[\J\])`, the exclusion constraint is `(I ≡ J) ∨ (I ≢ J)`. It is True, and C is False.
+  - So for R-740's meet, `(P[\I\], Box[\I\]) ∩ (Q[\J\], Box[\J\])`, the exclusion constraint is `(I ≡ J) ∨ (I ≢ J)`. It is True, and C is False.
 - **The formal rule's gap.** `unify` is partial, and `unify` of False has no solution. So the "otherwise" rule applies, and the meet is left unreduced. Its inner subtyping, with the bound variables X and Y, does not show it below Bottom. The prose case analysis decides it, and the figure does not. This is not stated anywhere in the paper; it is my reading of the rule against the prose.
 
-**The checker follows the figure**, measured on row 740's pair. I traced it with a debug copy of `OverloadingOracle.excludes` in a scratch class folder (`meetED(fd, gd, true)`, `compile` of the pair):
+**The checker follows the figure**, measured on R-740's pair. I traced it with a debug copy of `OverloadingOracle.excludes` in a scratch class folder (`meetED(fd, gd, true)`, `compile` of the pair):
 
     reduceED:
        e[sp] = (AND(P[\T$5\],Q[\T$6\]), AND(Box[\T$5\],Box[\T$6\]))[List(T$5 extends Object, T$6 extends Object)]
@@ -46,17 +46,17 @@
     Unify False produces False
     EXCLUDES [\T extends Object\](P[\T\], Box[\T\]) / [\T extends Object\](Q[\T\], Box[\T\]) -> false
 
-- Row 741's `copyOf` traces the same: `AND(Frozen[\#zc6y\],Thawed[\#3fpy\])`, `ieNotBottom = False`, `-> false`.
+- R-741's `copyOf` traces the same: `AND(Frozen[\#zc6y\],Thawed[\#3fpy\])`, `ieNotBottom = False`, `-> false`.
 - The code is `TypeSchemaAnalyzer.scala:398-404` at ba93d28ec, `unifyWithDebug(c, debug).getOrElse(return None)`, and `Formula.scala:729`, `case False => None`. Then `normalizeED` returns the meet as it was (`:215-220`).
 
 **The specification's passage** (`Specification/advanced/overloading.tex:582-592`, the revival's text of 2026-09-30, restating the paper):
 
 - **Faithful on the reading.** The passage reads the whole parameter type. "Parameter type" is the declaration's whole parameter type, with $\Ps_i$ its elements (`Specification/basic/overloading.tex:160-180`). "Each static parameter stands for any type within its bound" is the paper's C'. "Instantiation exclusion lets them meet only where the static arguments ... are the same" is the paper's C, read as the prose reads it, so the passage does not carry the figure's gap.
-- **Narrower than the paper in one word.** It says "where the two parameter types *mention* one parameterized trait". The paper reads every pair of the two types' *ancestors* (`fig-exclusion.tick:136-147`). Row 741's `copyOf` excludes only through `Readable`, which neither parameter type mentions. A reader gets that pair from `basic/types-vals-vars.tex`, "Trait Types" (no type extends two instantiations of one generic trait), and not from this sentence. Section 9 has a proposed edit for the rung.
+- **Narrower than the paper in one word.** It says "where the two parameter types *mention* one parameterized trait". The paper reads every pair of the two types' *ancestors* (`fig-exclusion.tick:136-147`). R-741's `copyOf` excludes only through `Readable`, which neither parameter type mentions. A reader gets that pair from `basic/types-vals-vars.tex`, "Trait Types" (no type extends two instantiations of one generic trait), and not from this sentence. Section 9 has a proposed edit for the rung.
 
 ## 3. Walk: the change
 
-The cause of row 740 on walk is in `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java` at ba93d28ec:
+The cause of R-740 on walk is in `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java` at ba93d28ec:
 
 - A pair of two own generics that the parameter check refuses is read by `genericPairValid` (`:891-914`).
 - Where neither declaration holds the other, only `genericMeetCovered` (`:1001-1046`) can make the pair valid. It needs the two domains to match position by position (`matchApart`, `:1137-1156`). `P[\T\]` against `Q[\U\]` does not match, so the pair is refused, "fails the Meet Rule".
@@ -80,7 +80,7 @@ Where clauses, varargs and parameter lists of different lengths are not read, an
 
 **Tests** (`walk.patch`):
 
-- `tests/XXXGenericPairExcludesTogetherWalk.fss` is promoted to `GenericPairExcludesTogetherWalk.fss`. It keeps row 740's pair and its two assertions, and adds four pairs:
+- `tests/XXXGenericPairExcludesTogetherWalk.fss` is promoted to `GenericPairExcludesTogetherWalk.fss`. It keeps R-740's pair and its two assertions, and adds four pairs:
   - the pair with renamed static parameters (`r[\T\]` beside `r[\U\]`), a separate path in walk (not shared);
   - its form over sizes (`w[\nat n\]` beside `w[\nat m\]`);
   - the microGPT shape over traits (`pairOf[\T\](Ring[\T\], Ring[\T\])` beside `pairOf[\T\](RingZ, RingS)`), where the forced argument would be two types;
@@ -123,7 +123,7 @@ The change (`checker.patch`):
 **Tests** (`checker.patch`):
 
 - `compiler_tests/XXXGenericPairSharedSupertypeExclusion.{fss,test}` is promoted to `GenericPairSharedSupertypeExclusion` (`compile`, `link`, `run`, `run_out_contains=PASS`).
-- New: `compiler_tests/GenericPairExcludesTogether.{fss,test}`. It holds row 740's pair, its renamed form, and the `pairOf` and `plainOf` pairs, compiled and run.
+- New: `compiler_tests/GenericPairExcludesTogether.{fss,test}`. It holds R-740's pair, its renamed form, and the `pairOf` and `plainOf` pairs, compiled and run.
 - New guard: `compiler_tests/XXXGenericPairFreeArgument.{fss,test}`, the free-argument pair, `compile_err_contains=Invalid overloading of o in component XXXGenericPairFreeArgument`.
 
 The failing run, on the old code:
@@ -165,10 +165,10 @@ Each probe ran under walk and compiled: old with `old-fortress.sh /home/user/for
 
 | shape | walk old | walk new | checker old | checker new | the rules |
 |---|---|---|---|---|---|
-| row 740: `o[\T\](P[\T\], Box[\T\])` beside `o[\T\](Q[\T\], Box[\T\])`, `P[\T\] excludes { Q[\T\] }` | refused, Meet Rule | loads, `oP`, `oQ` | Invalid overloading of o | compiles, runs PASS | valid |
+| R-740: `o[\T\](P[\T\], Box[\T\])` beside `o[\T\](Q[\T\], Box[\T\])`, `P[\T\] excludes { Q[\T\] }` | refused, Meet Rule | loads, `oP`, `oQ` | Invalid overloading of o | compiles, runs PASS | valid |
 | the same, renamed: `o[\U\](Q[\U\], Box[\U\])` | refused | loads | refused | PASS | valid |
-| row 741: `copyOf[\T\](Thawed[\T\])` beside `copyOf[\T\](Frozen[\T\])` | loads | loads | refused | PASS | valid |
-| row 741's notes: `tint[\T extends Red\](Box[\T\])` beside `tint[\T extends Blue\](Box[\T\])` | loads | loads | refused | refused | question 1 |
+| R-741: `copyOf[\T\](Thawed[\T\])` beside `copyOf[\T\](Frozen[\T\])` | loads | loads | refused | PASS | valid |
+| R-741's notes: `tint[\T extends Red\](Box[\T\])` beside `tint[\T extends Blue\](Box[\T\])` | loads | loads | refused | refused | question 1 |
 | through a supertype: `o[\T\](P[\T\], R[\T\])` beside `o[\U\](Q[\U\], SubR[\U\])` | refused | loads | refused | PASS | valid |
 | no forcing: `o[\T\](P[\T\], R[\T\])` beside `o[\U\](Q[\U\], S[\U\])` | refused | refused | refused | refused | invalid (a value of `P[\ZZ32\]`, `Q[\String\]`, `R[\ZZ32\]`, `S[\String\]` has both) |
 | free argument: `o[\T\](P[\T\], Box[\T\])` beside `o[\T, U\](Q[\U\], Box[\T\])` | refused | refused | refused | refused | invalid |
@@ -186,20 +186,20 @@ Rung G's tests, each compiled before and after:
 - `GenericPairNestedBoundsWalk`, `GenericReturnRuleHoldsWalk` and `GenericMethodBesideConditionedMethodWalk`: only "Could not check call to function assert", the compiler prelude's `assert` taking no objects. They have no overloading error, as walk loads them.
 - `GenericPairExcludingWalk`: "Invalid overloading of copyOf" and "of tint" before, only "of tint" after. Walk loads every pair.
 
-Every rung G test passes under walk on the change (`ant testSystem` above). So walk and the checker agree on every pair of rows 740 and 741 and of rung G's tests, but `tint`.
+Every rung G test passes under walk on the change (`ant testSystem` above). So walk and the checker agree on every pair of R-740 and R-741 and of rung G's tests, but `tint`.
 
 ## 6. The library
 
 - The distance stage reads the twelve prelude components. It has no overloading error (`#kind overloading 0`), on base and on the change, and its tables are equal (section 4). So the shape is no site of the distance.
 - The checker change only turns an overloading error into a valid pair, and there is none to turn.
 - Under walk, every library component loads on base: the suites, and rung G's skeptic's load of each api that no test imports (`rung-walk-generic-pairs/SKEPTIC.md` section 3). The walk change only turns a Meet Rule refusal into a load. So the library holds no pair of the shape that walk reads.
-- Outside the twelve, `Library/Shuffle.fss:21` and `:30` have `copyOf`'s one-position shape (row 741's notes). Walk loads it already (`ShuffleTest`). The probe did not run the checker on it.
-- The shape's one known use is outside the library: microGPT's earlier `opr ×` pair, which row 159 and the `Diag` workaround record. Its `mul` form loads on the change (section 5). No model line changes.
+- Outside the twelve, `Library/Shuffle.fss:21` and `:30` have `copyOf`'s one-position shape (R-741's notes). Walk loads it already (`ShuffleTest`). The probe did not run the checker on it.
+- The shape's one known use is outside the library: microGPT's earlier `opr ×` pair, which R-159 and the `Diag` workaround record. Its `mul` form loads on the change (section 5). No model line changes.
 
 ## 7. Defects and their homes
 
-- **Row 740** (walk, and the checker by its notes): the cause is located on each path (sections 2 and 3). It is repaired by the two patches, home 1: `tests/GenericPairExcludesTogetherWalk` and `compiler_tests/GenericPairExcludesTogether`. The rung closes it after the patches land.
-- **Row 741** (the checker): `copyOf` is repaired by `checker.patch`, home 1: `compiler_tests/GenericPairSharedSupertypeExclusion`. `tint` stays refused by the checker and loaded by walk. If row 741 closes on `copyOf`, `tint` needs a row of its own, home 3, whichever path question 1 moves.
+- **R-740** (walk, and the checker by its notes): the cause is located on each path (sections 2 and 3). It is repaired by the two patches, home 1: `tests/GenericPairExcludesTogetherWalk` and `compiler_tests/GenericPairExcludesTogether`. The rung closes it after the patches land.
+- **R-741** (the checker): `copyOf` is repaired by `checker.patch`, home 1: `compiler_tests/GenericPairSharedSupertypeExclusion`. `tint` stays refused by the checker and loaded by walk. If R-741 closes on `copyOf`, `tint` needs a row of its own, home 3, whichever path question 1 moves.
 - **No new row.** The paper's formal gap (section 2) is a finding about a team source, not a defect of the tree.
 
 ## 8. Decisions
@@ -213,36 +213,36 @@ Every rung G test passes under walk on the change (`ant testSystem` above). So w
 2. **The checker's change is local to its exclusion test** (`emptyED` beside `subtypeED` in `excludes`). Not taken: making `reduceED` or `normalizeED` return Bottom for an empty existential. That reading would reach `lteq`, `equiv`, `isMeet` and the Return Type Rule's special arrow. `normalizeUA` would also build an arrow without static parameters over their variables. It is not measured.
 3. **Neither change reads the bounds into the False test** (section 4). Walk's reads them where `meetParams` and `mayBeEqual` already do.
 4. **No speed pass of the checker.** The skill's "The checker's time" asks for one after a change of the checker. This probe lands nothing, and its two timed runs show no slowdown: 59 s against 61 s, and 135 s against 143 s. The batch rung that lands `checker.patch` owes it.
-5. **The tests extend row 740's walk test** with four more pairs, in place of a test file for each. They are the revival's tests, and every assertion of the original is kept.
+5. **The tests extend R-740's walk test** with four more pairs, in place of a test file for each. They are the revival's tests, and every assertion of the original is kept.
 
 ## 9. Questions for the curator, and points for the rung
 
-1. **`tint`, two type parameters whose bounds exclude** (row 741's notes; `GenericPairExcludingWalk` asserts that walk loads it).
+1. **`tint`, two type parameters whose bounds exclude** (R-741's notes; `GenericPairExcludingWalk` asserts that walk loads it).
    - The paths: walk loads `tint[\T extends Red\](x: Box[\T\])` beside `tint[\T extends Blue\](x: Box[\T\])`, reading two such parameters as never equal (`mayBeEqual`, `OverloadedFunction.java:1306`). The checker refuses it before and after. Its reduction makes one parameter bounded by both, `[\T$6 extends Blue Red\]Box[\T$6\]`, and does not show that Bottom.
    - Its sources: the 2011 paper's types include Bottom, "Since $\Bottom$ is well-formed" (`rules.tick:205`), so `Box[\Bottom\]` is an instance in both domains. The revised specification says each static parameter "stands for any type within its bound" (`overloading.tex:584`), and Bottom is within both. It also says Bottom "cannot be written in a program" (`basic/types-vals-vars.tex:106-107`).
    - How the principles point:
      - The team's later word (P-26) points to the checker's refusal.
      - The library as the team wrote it is silent: the distance has no overloading error.
      - The peers are near silent. In Julia, `Box{Union{}}` is a type, and two methods `where T<:Red` and `where T<:Blue` both apply to it, so it is ambiguous at a call.
-   - Default: both stay as they are. That keeps today's behaviour, with a new row for `tint` when row 741 closes.
+   - Default: both stay as they are. That keeps today's behaviour, with a new row for `tint` when R-741 closes.
 2. **For the rung, a specification sentence.**
-   - `overloading.tex:585`, "where the two parameter types mention one parameterized trait", is narrower than the paper's ancestors (`fig-exclusion.tick:136-147`), and row 741's `copyOf` needs the ancestors.
+   - `overloading.tex:585`, "where the two parameter types mention one parameterized trait", is narrower than the paper's ancestors (`fig-exclusion.tick:136-147`), and R-741's `copyOf` needs the ancestors.
    - A revision would read "where the two parameter types are or extend instances of one parameterized trait".
    - The team's later word points to it. It is a revision of revival text, which the rung makes with the code, and it can be undone.
 3. **Sentences made false if the patches land:** `Specification/appendices/changes.tex:2844-2850`, in the Effect of "Overloading with static parameters":
-   - "The compiled type checker and the interpreter both refuse two declarations with static parameters whose parameter types exclude only together, ... (row~740)" becomes false.
+   - "The compiled type checker and the interpreter both refuse two declarations with static parameters whose parameter types exclude only together, ... (R-740)" becomes false.
    - "... the compiled type checker refuses two pairs ... one whose parameter types exclude through the one instance of a supertype they share" becomes false. Its other half, the bounds, stays true.
 
 ## 10. For FACTS
 
 - **The checker's existential reduction leaves an existential whose nontriviality constraint is False as it is, so its overloading check cannot show such a meet Bottom.**
   - The code: `reduceED`, `TypeSchemaAnalyzer.scala:398-404` with `Formula.scala:729`, at ba93d28ec. The paper's formal rule has the same gap; its prose reads the case as Bottom (`exc-reduction.tick:7-21`, `:62-73`).
-  - What it means: it is the checker's cause of row 740 and of row 741's `copyOf`. A pair whose domains exclude only through the whole parameter type is refused, "Invalid overloading of".
+  - What it means: it is the checker's cause of R-740 and of R-741's `copyOf`. A pair whose domains exclude only through the whole parameter type is refused, "Invalid overloading of".
   - The test that fails if it stops holding: `compiler_tests/XXXGenericPairSharedSupertypeExclusion` (green while refused).
   - Detail: this note, section 2.
 - **Walk's load check reads no exclusion across positions between two declarations with static parameters.**
   - The code: `genericPairValid`'s Meet branch, through `genericMeetCovered`, which matches the domains position by position (`OverloadedFunction.java:909`, `:1137-1156`, at ba93d28ec).
-  - What it means: it is walk's cause of row 740, for shared and renamed static parameters, for sizes, and beside a plain declaration.
+  - What it means: it is walk's cause of R-740, for shared and renamed static parameters, for sizes, and beside a plain declaration.
   - The test: `tests/XXXGenericPairExcludesTogetherWalk`.
   - Detail: sections 3 and 5.
 - **The twelve prelude components hold no overloading error for P-152's reading to remove.**

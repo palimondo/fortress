@@ -1,9 +1,9 @@
-# Rung T, climb batch 26: the string family onto helpers (items 310 and 340; row 846)
+# Rung T, climb batch 26: the string family onto helpers (items 310 and 340; R-846)
 
-- problem: 161 of the one library's 449 live native bindings name walk's glue classes, which the compiled path cannot run (F-32), the string family's 20 among them; the five over `String` read a rope's type name (row 846; `explorations/reviews/string-natives-2026-11-05.md`, section 2.3), and `FlatString`'s methods could not name a helper, since walk carried no `self` for a type named `FlatString` (`ProjectFortress/src/com/sun/fortress/interpreter/glue/StaticNativeApp.java:88` at 4d27fbcc5)
+- problem: 161 of the one library's 449 live native bindings name walk's glue classes, which the compiled path cannot run (F-32), the string family's 20 among them; the five over `String` read a rope's type name (R-846; `explorations/reviews/string-natives-2026-11-05.md`, section 2.3), and `FlatString`'s methods could not name a helper, since walk carried no `self` for a type named `FlatString` (`ProjectFortress/src/com/sun/fortress/interpreter/glue/StaticNativeApp.java:88` at 4d27fbcc5)
 - spec: none; `grep -rn builtinPrimitive Specification --include=*.tex` prints only `Specification/appendices/changes.tex`; the library chapter only includes the api `FortressBuiltin` (`Specification/library/default-libraries.tex:37-39`)
 - precedent: the team's pair of a native over `FlatString` beside an overload over `String`, `Library/Writer.fss:33-35`, `:45-49`, `Library/File.fss:20-22`; the flattening `typecase` of `Library/FlatString.fss:137-140` and `Library/String.fss:84-87`; the loader's way 1 of `explorations/perf-probes/loader-declaring-type/shadow.patch:1-145`
-- deviation: FlatString's line separator binds `stringOps.lineSeparator` (`ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java:72`), not a helper of `systemOps` as the record's fork 22 placed it, since the checker cannot read `systemOps` against the interpreter's prelude (row 895); the loader's refusal of a helper parameter declared `String` (`StaticNativeApp.java:70`) is beyond the probe's patch; the comment of `javaForSelf(String)` is worded anew (`StaticNativeApp.java:96-102`)
+- deviation: FlatString's line separator binds `stringOps.lineSeparator` (`ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java:72`), not a helper of `systemOps` as the record's fork 22 placed it, since the checker cannot read `systemOps` against the interpreter's prelude (R-895); the loader's refusal of a helper parameter declared `String` (`StaticNativeApp.java:70`) is beyond the probe's patch; the comment of `javaForSelf(String)` is worded anew (`StaticNativeApp.java:96-102`)
 - historical: ProjectFortress/src/com/sun/fortress/interpreter/glue/NativeApp.java, ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java, ProjectFortress/src/com/sun/fortress/nativeHelpers/simplePrintln.java, ProjectFortress/src/com/sun/fortress/nativeHelpers/systemOps.java, Library/FlatString.fss, Library/FortressLibrary.fss, Library/FortressLibrary.fsi, Library/System.fss, Library/System.fsi
 
 ## What changed and why
@@ -131,7 +131,7 @@ and for the two lookups: `env rope default: CatString` against `env rope default
 ## Values that move
 
 - **The five over `String` at a string that is not flat**: the characters, where the base passed the type's name (`CatString`, `SubString`, `EmptyString`), above.
-- **`javaIndexOf` at a character past U+FFFF.** `w = "a" || char(128512).asString || "b"`, whose middle character is U+F600 by row 872: `w.javaIndexOf(char(128512))` answers 1 on the base and -1 on the tree (the probe above: `supplementary: size 3 javaIndexOf(sup) 1 javaIndexOf('b') 2` against `... javaIndexOf(sup) -1 ...`). The glue searched for `(char) c`, the low 16 bits (`interpreter/glue/prim/FlatString.java:180-184`); `stringOps.indexOf` searches for the code point (`stringOps.java:35-37`). `javaIndexOf(char(62976))` answers 1 on both. Below U+FFFF the answers agree.
+- **`javaIndexOf` at a character past U+FFFF.** `w = "a" || char(128512).asString || "b"`, whose middle character is U+F600 by R-872: `w.javaIndexOf(char(128512))` answers 1 on the base and -1 on the tree (the probe above: `supplementary: size 3 javaIndexOf(sup) 1 javaIndexOf('b') 2` against `... javaIndexOf(sup) -1 ...`). The glue searched for `(char) c`, the low 16 bits (`interpreter/glue/prim/FlatString.java:180-184`); `stringOps.indexOf` searches for the code point (`stringOps.java:35-37`). `javaIndexOf(char(62976))` answers 1 on both. Below U+FFFF the answers agree.
 - **`getProperty` at an `EmptyString` name** now raises `java.lang.IllegalArgumentException: key can't be empty`, as a flat `""` name does on the base and on the tree (`EmptyProp.fss`, `getProperty("", "?")`, the same line from `old-fortress.sh` and `bin/fortress`); on the base the `EmptyString` name was read as the key `EmptyString` and answered its default. The rope test leaves this call out.
 
 ## Where the fix belongs, and the precedent search
@@ -172,7 +172,7 @@ The first distance run, on `19e9dbda5`, where `natLineSeparator` named `systemOp
     File FlatString.fss has 1 error.
     #total	none: 1 target(s) stopped with errors the stage does not count: Library/FlatString.fss rc=-1 (File FlatString.fss has 1 error.)
 
-Traced to its binding: the checker reads the whole class that a binding names, and `systemOps.getArgs` answers an `FStringVector` (`nativeHelpers/systemOps.java:29`), which `NamingCzar` maps to `FortressBuiltin.StringVector` (`compiler/NamingCzar.java:339-340`), a type that the interpreter's prelude does not declare. The line separator moved to `stringOps` (`8b6fca9b5`), and the stage came back to 0. The count stage, which reads only `FortressLibrary`, gave 0 on both code states. `System`'s two natives name `systemOps` still, and neither stage reads `System` (row 895).
+Traced to its binding: the checker reads the whole class that a binding names, and `systemOps.getArgs` answers an `FStringVector` (`nativeHelpers/systemOps.java:29`), which `NamingCzar` maps to `FortressBuiltin.StringVector` (`compiler/NamingCzar.java:339-340`), a type that the interpreter's prelude does not declare. The line separator moved to `stringOps` (`8b6fca9b5`), and the stage came back to 0. The count stage, which reads only `FortressLibrary`, gave 0 on both code states. `System`'s two natives name `systemOps` still, and neither stage reads `System` (R-895).
 
 ## The ladder subset
 
@@ -180,15 +180,15 @@ Files whose first error in `explorations/compile-ladder/ladder.tsv` names what t
 
 ## Sentences made false
 
-- `Specification/appendices/changes.tex:4499-4502`: "The interpreter passes a helper declared over \TYP{String}, as its glue classes do, the name of the value's type in place of its characters where the value is not a flat string, as a \TYP{String} made by concatenating two long strings (row~846 of the revival's gap ledger)." The loader now refuses a helper parameter declared `String`; only a glue class over `String` still receives the type's name.
+- `Specification/appendices/changes.tex:4499-4502`: "The interpreter passes a helper declared over \TYP{String}, as its glue classes do, the name of the value's type in place of its characters where the value is not a flat string, as a \TYP{String} made by concatenating two long strings (R-846 of the revival's gap ledger)." The loader now refuses a helper parameter declared `String`; only a glue class over `String` still receives the type's name.
 - `Specification/appendices/changes.tex:4503-4507`: "... and takes only an overload whose first Java parameter carries that type, which it reads by the type's name, for the types of \library\ whose names no program can give its own types." The library's `FlatString` is now read by its declaring component.
-- `explorations/coordinator/FACTS.md:134`, F-299: "288 of the one library's 449 live bindings" (now 306); "`FlatString` and `JavaString` carry no `self`, since a program can name its own types so; a helper binding of a `FlatString` method would stop every program at load."; "a native over `String` receives a non-flat string's type name (row 846)" (now: a glue class over `String`); "the other 161 name glue classes" (now 143).
+- `explorations/coordinator/FACTS.md:134`, F-299: "288 of the one library's 449 live bindings" (now 306); "`FlatString` and `JavaString` carry no `self`, since a program can name its own types so; a helper binding of a `FlatString` method would stop every program at load."; "a native over `String` receives a non-flat string's type name (R-846)" (now: a glue class over `String`); "the other 161 name glue classes" (now 143).
 - `explorations/coordinator/FACTS.md:30`, F-32: "161 of the one library's 449 live native bindings" (now 143).
 - `.claude/skills/fortress-repo/references/interpreter.md:95` ("`String`, `FlatString` and `JavaString` in `String`": for a parameter, `String` is refused), `:99` ("except `FlatString`, `JavaString` and `()`"), `:102` ("So a binding in a method of the library's `FlatString` cannot name a helper yet: every program would stop at load."), `:116` ("A native declared over `String`, glue class or helper alike, receives the wrong text for a `CatString`"); the refusal list at `:107` gains a parameter declared `String`.
-- `explorations/coordinator/PLAN.md:10` and `:46`, "288 ... and 161 still name glue classes"; `:47`, "the 7 left wait on review-queue items 327 ... and 310 (over `String`, row 846) and review-queue item 340 (`FlatString`'s five)".
-- `explorations/coordinator/FACTS.md:137`, F-307: "The top-level `printlnWithThread` and `getProperty`, declared over `String`, stay on their glue class (row 846)." (each is now a native over `FlatString` on a helper, beside an overload over `String`; added by the skeptic).
-- `explorations/coordinator/PLAN.md:49`: "those over `String` (review-queue items 310 and 327 ..., row 846); `FlatString`'s five (review-queue item 340, row 864)" (both families moved; added by the skeptic).
-- Row 846's claim, which record.md rewrites.
+- `explorations/coordinator/PLAN.md:10` and `:46`, "288 ... and 161 still name glue classes"; `:47`, "the 7 left wait on review-queue items 327 ... and 310 (over `String`, R-846) and review-queue item 340 (`FlatString`'s five)".
+- `explorations/coordinator/FACTS.md:137`, F-307: "The top-level `printlnWithThread` and `getProperty`, declared over `String`, stay on their glue class (R-846)." (each is now a native over `FlatString` on a helper, beside an overload over `String`; added by the skeptic).
+- `explorations/coordinator/PLAN.md:49`: "those over `String` (review-queue items 310 and 327 ..., R-846); `FlatString`'s five (review-queue item 340, R-864)" (both families moved; added by the skeptic).
+- R-846's claim, which record.md rewrites.
 
 ## Points to report
 
@@ -198,14 +198,14 @@ Files whose first error in `explorations/compile-ladder/ladder.tsv` names what t
 4. The count table and the distance table on the final tree, 0 and 0, the count stage 152 s; a site that came on the first run, `FlatString`'s, traced to `natLineSeparator`'s `systemOps`, and gone after the helper moved to `stringOps`.
 5. The last step taken: `StaticNativeApp.java:64-72`, `:178`; it changed `NativeHelperNonFlatStringWalk.fss` and its new `.test`, and `NativeHelperBindingWalk.fss:10-11`, `:17` (`cat`, `len`, `bazS` over `FlatString`) with an added `import FlatString.{FlatString}` at `:3`, asserts kept.
 6. Values that move: section "Values that move"; in `ant testSystem` only `NativeHelperNonFlatStringWalk`'s verdict changes in kind (refusal test).
-7. Row 846 narrowed (record.md); rows 877 and 878 do not move: the step reads a parameter's type by its name as before, and refuses only the name `String`, so row 877's `slen(x: FlatString)` beside `object FlatString` still loads; the linker is untouched.
+7. R-846 narrowed (record.md); R-877 and R-878 do not move: the step reads a parameter's type by its name as before, and refuses only the name `String`, so R-877's `slen(x: FlatString)` beside `object FlatString` still loads; the linker is untouched.
 8. Every sentence made false: section above.
 9. Files beyond those named: `ProjectFortress/tests/NativeHelperBindingWalk.fss:3` gains an import line, outside "its three bindings over String"; and the line separator's helper is in `stringOps.java`, not `systemOps.java`. No glue class, no checker code, no compiler code is edited.
 
 ## Decisions
 
 1. **The overload over `String` is a `typecase` on `asFlatString` with a `fail` in its `String` arm** (fork 19). Not taken: the direct call `f(a.asFlatString)`, which would recurse without bound at a program's `String` whose `asFlatString` answers a string that is not flat (`Library/FortressLibrary.fsi:2454` declares `String`); a private native beside a public overload (item 332's form).
-2. **The last step taken** (fork 21): every other part passed first (20:30:57 UTC). Not taken: leaving it out, which keeps row 846 open for a program's helper binding. The judge's note stands: the checker reads a helper's Java `String` as `String` (`compiler/NamingCzar.java:488`), so the stages accept a parameter that walk refuses.
+2. **The last step taken** (fork 21): every other part passed first (20:30:57 UTC). Not taken: leaving it out, which keeps R-846 open for a program's helper binding. The judge's note stands: the checker reads a helper's Java `String` as `String` (`compiler/NamingCzar.java:488`), so the stages accept a parameter that walk refuses.
 3. **The line separator on `stringOps.lineSeparator`, not on `systemOps`** (a departure from fork 22's placement). Evidence: the first distance run above. Not taken: `systemOps`, which the checker cannot read; `simplePrintln`, a class of output; leaving `natLineSeparator` on `Writer$LineSeparator`, which leaves 17 of the 18; changing `systemOps.getArgs`, an existing method (fork 17 forbids); a new class (fork 22 forbids).
 4. **`javaSubstr` on a new helper over Java's `substring`** (fork 22), not `stringOps.substring`, which clamps (`useful/Useful.java:974-982`).
 5. **`asExprString` calls `Unprinter.enQuote`**, the method that `FString.toString` calls, so the quoting is the glue's by construction. Not taken: a quoting of its own in the helper.
@@ -217,11 +217,11 @@ Files whose first error in `explorations/compile-ladder/ladder.tsv` names what t
 
 ## Defects, with their homes
 
-- The five over `String` at a string that is not flat (row 846, the library's part): home 1, `NativeHelperStringRopeWalk`.
-- A program's helper binding with a parameter declared `String` (row 846, the helper part): home 1, `NativeHelperNonFlatStringWalk`, a refusal test.
-- A program's glue binding over `String` (row 846 as narrowed): home 3, the row stays open; its test is `NativeHelperNonFlatStringWalk`, as the record's section gives it, and the glue case was measured by `tmp` program `GlueOverString.fss`: ' Thread 26: CatString'.
-- The checker cannot read a binding of a helper of `systemOps` against the interpreter's prelude (row 895): home 3, specification silent, no gated test can show it (the compiled tests check against the compiler's prelude, which declares `StringVector`); the row's notes give the stage's output.
-- `javaIndexOf` past U+FFFF moves with row 872's low 16 bits: no new defect; a note to row 872 in record.md.
+- The five over `String` at a string that is not flat (R-846, the library's part): home 1, `NativeHelperStringRopeWalk`.
+- A program's helper binding with a parameter declared `String` (R-846, the helper part): home 1, `NativeHelperNonFlatStringWalk`, a refusal test.
+- A program's glue binding over `String` (R-846 as narrowed): home 3, the row stays open; its test is `NativeHelperNonFlatStringWalk`, as the record's section gives it, and the glue case was measured by `tmp` program `GlueOverString.fss`: ' Thread 26: CatString'.
+- The checker cannot read a binding of a helper of `systemOps` against the interpreter's prelude (R-895): home 3, specification silent, no gated test can show it (the compiled tests check against the compiler's prelude, which declares `StringVector`); the row's notes give the stage's output.
+- `javaIndexOf` past U+FFFF moves with R-872's low 16 bits: no new defect; a note to R-872 in record.md.
 
 ## Commands worked out
 

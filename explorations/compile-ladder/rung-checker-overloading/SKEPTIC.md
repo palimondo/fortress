@@ -16,8 +16,8 @@ The count and distance tables in REPORT.md section 7 are those of the worker's h
   - The order holds.
 - **The diff, line by line**, against traits.tex "Method Declarations", overloading.tex "Meet Rule" and "Principles of Overloading", type-inference.tex and the ledger rows the slice printed.
   - `providedAndOverridden` reads the chapter's inheritance (`Specification/basic/traits.tex:521-529`, `:585-595`), walking the extends clauses.
-  - The row 617, 619, 625, 637 and Q4 edits are as small as their tests need.
-  - The row 626 edit is right but incomplete (finding 2).
+  - The R-617, 619, 625, 637 and Q4 edits are as small as their tests need.
+  - The R-626 edit is right but incomplete (finding 2).
   - The widening-override return check has a hole (finding 1).
 - **Precedents.** Walk's `providedBy`, the team's `alphaRenameTypeSchema` and the top-level refusal are the right precedents. One citation was wrong (finding 5).
   - The library's way to check a return type over generic declarations is the Return Type Rule over every instance: `OverloadingOracle.satisfiesReturnTypeRule` and `TypeSchemaAnalyzer.subtypeUA` (`ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala:92-146`).
@@ -42,7 +42,7 @@ Commands: walk is `old-fortress.sh <tree> <private caches> P.fss`, and the compi
      - old compile: `Invalid overloading of f in trait B`
      - new compile: the same code-generator stop.
    - `a: A = B; a.f[\String\]("s")` is typed `String` and would run `B`'s `f`, which returns `1`. traits.tex:590-591 refuses both programs. The rung turned two refusals into acceptances of ill-typed programs. This was the failure-mode question's one quiet value.
-2. **The body of a typecase clause was disambiguated as if it were the clause's type** (fixed, `15a4be724`, contested). `TypeDisambiguator.forTypecaseClause` cleared `forTypecaseClause` only after recursing into the body. So an undeclared bare type name there was let through as a candidate binding (`TypeDisambiguator.java:247-249` on the worker's head). It is the same mechanism as row 626, at the sibling site in the file the rung edits.
+2. **The body of a typecase clause was disambiguated as if it were the clause's type** (fixed, `15a4be724`, contested). `TypeDisambiguator.forTypecaseClause` cleared `forTypecaseClause` only after recursing into the body. So an undeclared bare type name there was let through as a candidate binding (`TypeDisambiguator.java:247-249` on the worker's head). It is the same mechanism as R-626, at the sibling site in the file the rung edits.
    - With `kind(x: Any): ZZ32 = typecase x of ZZ32 => do y: Nonesuch = x; 1 end else => 0 end`:
      - old and worker's compile: `CompilerBuiltin.fsi:210:7-9: Nonesuch is not in the kind env [][][]`, a wrong span and a checker-internal message
      - old and worker's walk: `ProgramError ... Missing type Nonesuch`, at run time
@@ -53,27 +53,27 @@ Commands: walk is `old-fortress.sh <tree> <private caches> P.fss`, and the compi
      - old compile and run: `1`
      - new compile: `The inherited abstract method f(x:ZZ32):ZZ32 from the trait B has no concrete implementation in the object O`. The same holds for the functional twin.
      - walk, old and new: `InterpreterBug ... MethodClosure f(x:FortressLibrary.ZZ32) ... has neither body nor def instanceof Method`
-   - By traits.tex:521-529 and :571-572, `B` does not inherit `A`'s `f` and `O` inherits an abstract method it must define. The new refusal is the text's answer, and decision 4 of REPORT.md produces it. Walk's stop is row 572's mechanism (row 100), now noted on row 572.
-4. **An `override` that overrides nothing is accepted on both paths.** It is older than the rung, and I recorded it as row 653 in record.md.
+   - By traits.tex:521-529 and :571-572, `B` does not inherit `A`'s `f` and `O` inherits an abstract method it must define. The new refusal is the text's answer, and decision 4 of REPORT.md produces it. Walk's stop is R-572's mechanism (R-100), now noted on R-572.
+4. **An `override` that overrides nothing is accepted on both paths.** It is older than the rung, and I recorded it as R-653 in record.md.
    - `trait A f(x: ZZ32): String = "A" end; object B extends A override f(x: String): String = "B" end`:
      - walk, old and new: `B`
      - `typecheck`, new: exit 0
-     - compile, old and new: the code-generator stop (row 650)
+     - compile, old and new: the code-generator stop (R-650)
    - traits.tex:594-595 makes it a static error.
-   - Home: no compiled expected failure can be green while it shows, since row 650 stops it first. Its walk expected failure, a refusal at load, belongs in `ProjectFortress/tests/`, which is not this rung's folder. So it is a row with `none` as its reproducer.
+   - Home: no compiled expected failure can be green while it shows, since R-650 stops it first. Its walk expected failure, a refusal at load, belongs in `ProjectFortress/tests/`, which is not this rung's folder. So it is a row with `none` as its reproducer.
 5. **REPORT.md cited meetRule's `withoutSelf` at the wrong lines**, `:614-627 at 83b1cae78`, in the precedent line and in section 3. I corrected both to `:587-589` and `:598-605` in `9a5469a6c`.
-6. **Row 615's open question is now answered alike on both paths.**
-   - REPORT decision 2 says `XXXOverrideInheritedThroughOtherSupertype` "pins the chapter's answer". The record holds that reading open: row 615 says "Open: whether the section's 'overridden', with no owner named, excludes a declaration inherited by another path; for the curator" (`explorations/fortress-gap-ledger.md:350`).
-   - With row 615's `Dio` program:
+6. **R-615's open question is now answered alike on both paths.**
+   - REPORT decision 2 says `XXXOverrideInheritedThroughOtherSupertype` "pins the chapter's answer". The record holds that reading open: R-615 says "Open: whether the section's 'overridden', with no owner named, excludes a declaration inherited by another path; for the curator" (`explorations/fortress-gap-ledger.md:350`).
+   - With R-615's `Dio` program:
      - old compile: `Invalid overloading of tag in trait Dio` and `... in trait W`, `has 2 errors`
      - new compile: `Invalid overloading of tag in trait Dio`, `has 1 error`
      - walk: `Invalid overloading of tag in Dio`
-   - The rung makes the compiled path agree with walk's reading. That is reversible, and no decision on record opposes it. I noted it on row 615 and list it for the curator. I do not edit the worker's decision.
-7. **Row 617's repair reaches row 571.** The covering program of `FunctionalMethodMeetCoverWithoutSelf` with self second (`mark(x: A, self)` and so on):
+   - The rung makes the compiled path agree with walk's reading. That is reversible, and no decision on record opposes it. I noted it on R-615 and list it for the curator. I do not edit the worker's decision.
+7. **R-617's repair reaches R-571.** The covering program of `FunctionalMethodMeetCoverWithoutSelf` with self second (`mark(x: A, self)` and so on):
    - old compile: `Invalid overloading of mark in trait Pq`
    - new compile: accepted; the run stops with `ClassFormatError: Duplicate method name "mark?1" with signature "(LSkCoverSelf2$B;)..."`
    - walk: `PASS`
-   - Row 571 is that defect, with its expected failure `XXXFunctionalMethodMeetNarrowedSelfNotFirst`. I noted the new route to it on row 571.
+   - R-571 is that defect, with its expected failure `XXXFunctionalMethodMeetNarrowedSelfNotFirst`. I noted the new route to it on R-571.
    - The negative twin still holds. A provider that covers only `X1` is still refused on the new code, `Invalid overloading of mark in trait Pq`, and walk refuses it at load.
 8. **Checked and found right.**
    - A getter and a dotted method overridden with a narrower return type at equal parameter types run as before on both paths, printing `PASS` twice.
@@ -82,7 +82,7 @@ Commands: walk is `old-fortress.sh <tree> <private caches> P.fss`, and the compi
      - `f(x: ZZ32): Any` overridden by `f[\T\](x: T): T`
      - `g[\T extends Number\](x: T): T` overridden by `g[\U\](x: U): U`
      - a functional `h` likewise
-   - A declared generic arm `Box[\ZZ32\]` still runs under walk (`PASS`). Compiled, it stops at row 340, as on the base.
+   - A declared generic arm `Box[\ZZ32\]` still runs under walk (`PASS`). Compiled, it stops at R-340, as on the base.
    - An untyped local function never called was already refused on the base (`Missing parameter type for n`).
    - A local function in an object expression's method:
      - old: `Result of typechecking still contains intermediate nodes`
@@ -125,8 +125,8 @@ Commands: walk is `old-fortress.sh <tree> <private caches> P.fss`, and the compi
   - Green on the worker's head (`junit.sh skhead`, `Saw expected failure`) and after my build.
 - record.md:
   - the FACTS entry extended by the three behaviours above
-  - ledger notes on rows 615, 572, 571 and 626 (626's in `15a4be724`)
-  - row 653
+  - ledger notes on R-615, R-572, R-571 and R-626 (626's in `15a4be724`)
+  - R-653
 - REPORT.md's two citations (finding 5).
 
 ### The whole suites, after my last code edit
@@ -150,9 +150,9 @@ The compiler track grew by my three tests, from 1055 to 1058.
 
 - **The worker's argument.** REPORT.md, decision 8: "refuse every undeclared name in a typecase clause, which would end the bare-name binding form (`TypeDisambiguator.java:233-237`); refuse an applied name only (taken)". Section 1 says the error is now suppressed "only for a bare name". The worker scoped the repair to the clause's type and did not consider the body.
 - **Mine.**
-  - The binding form exists only in the clause's type (`TypeDisambiguator.java:234-246`: the bare-name rewrite and the tuple-of-patterns rewrite both read `matchType_result`). The flag stayed set through the body only because it was cleared after `recur(that.getBody())`. A bare undeclared type name in the body is taken by no binding rewrite, so it is "an undeclared name in a typecase arm that the binding rewrite does not take", which is row 626's stated fix (`explorations/fortress-gap-ledger.md:605`). declarations.tex:416-418 makes it a static error.
+  - The binding form exists only in the clause's type (`TypeDisambiguator.java:234-246`: the bare-name rewrite and the tuple-of-patterns rewrite both read `matchType_result`). The flag stayed set through the body only because it was cleared after `recur(that.getBody())`. A bare undeclared type name in the body is taken by no binding rewrite, so it is "an undeclared name in a typecase arm that the binding rewrite does not take", which is R-626's stated fix (`explorations/fortress-gap-ledger.md:605`). declarations.tex:416-418 makes it a static error.
   - The fix keeps every binding form: `ant testQuick` and `ant testSystem` pass, and a typecase with a tuple pattern binding and one with a bare-name binding still run under walk (`PASS`, old and new).
-  - It is contested only because it reaches the rung's point "A library or walk edit" in the same way the worker's own row 626 edit did. Through the shared disambiguator, walk now refuses such a program at load where it failed at run time.
+  - It is contested only because it reaches the rung's point "A library or walk edit" in the same way the worker's own R-626 edit did. Through the shared disambiguator, walk now refuses such a program at load where it failed at run time.
 
 ## 5. Points to report
 
@@ -165,7 +165,7 @@ As the rung stands with my fixes:
   - the re-declared abstract method (finding 3, `XXXReabstractedMethodNotImplemented`)
   - the worker's widening-override return check and `OverrideAbstractMethodWiden` (REPORT.md section 10)
   - Before `79cf821d9`, the rung also accepted two ill-typed generic overrides that the base refused (finding 1). That fix removes the acceptance.
-- **Each error the three refusals of Q4 uncover.** `Library/FortressLibrary.fss:130`, `BIG LEXICO(g)`, class BR, rows 399 and 488 (REPORT.md section 7).
+- **Each error the three refusals of Q4 uncover.** `Library/FortressLibrary.fss:130`, `BIG LEXICO(g)`, class BR, R-399 and R-488 (REPORT.md section 7).
 - **A library or walk edit (a shared phase whose effect reaches walk).**
   - `TypeDisambiguator.java`: walk refuses at load an undeclared applied type name in a typecase arm (the worker's edit), and with `15a4be724` an undeclared type name in an arm's body.
   - `ant testSystem`: 516 tests, 0 failures.
@@ -175,6 +175,6 @@ None of these holds the push. No step taken cannot be undone, and none acts agai
 
 ## 6. For the curator, and for the gather
 
-- Row 615's open question (finding 6). Both paths now refuse an object that inherits an overridden declaration through another supertype, at that object only. `XXXOverrideInheritedThroughOtherSupertype` pins this on the compiled path.
-- row 650 (the worker's): whether the code generator takes the modifier `override`. Row 653 waits on it for a compiled test too.
-- For the gather: `Specification/appendices/changes.tex:2850` cites "row~652". The gather's final placeholder grep does not search `Specification/`, so that placeholder must be replaced there with the row's number.
+- R-615's open question (finding 6). Both paths now refuse an object that inherits an overridden declaration through another supertype, at that object only. `XXXOverrideInheritedThroughOtherSupertype` pins this on the compiled path.
+- R-650 (the worker's): whether the code generator takes the modifier `override`. R-653 waits on it for a compiled test too.
+- For the gather: `Specification/appendices/changes.tex:2850` cites "R-652". The gather's final placeholder grep does not search `Specification/`, so that placeholder must be replaced there with the row's number.

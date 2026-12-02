@@ -1,6 +1,6 @@
-# Rung E, climb batch 35b: the logical equivalence of two booleans in the one library (row 184)
+# Rung E, climb batch 35b: the logical equivalence of two booleans in the one library (R-184)
 
-- problem: walk stops on `t EQV f` with an InterpreterBug, '** bug! Expect all oprefs to be top level EQV' (row 184, `explorations/fortress-gap-ledger.md:399`; the planner's run, `explorations/compile-ladder/plan-35/probes/fixes-35.md:28`), and the one library declares neither `EQV` nor `NEQV`, so the compiled path loses the prelude's operator at the switch-over (`explorations/compile-ladder/plan-35/probes/fixes-35.md:48`).
+- problem: walk stops on `t EQV f` with an InterpreterBug, '** bug! Expect all oprefs to be top level EQV' (R-184, `explorations/fortress-gap-ledger.md:399`; the planner's run, `explorations/compile-ladder/plan-35/probes/fixes-35.md:28`), and the one library declares neither `EQV` nor `NEQV`, so the compiled path loses the prelude's operator at the switch-over (`explorations/compile-ladder/plan-35/probes/fixes-35.md:48`).
 - spec: `Specification/basic-lib/booleans.tex:252-263` (trait `Fortress.Core.Boolean`, `opr ≡`, EQV) and `Specification/basic-lib/Fortress.NegatedOperators.tex:25-35` (`opr ≢`, NEQV, "applies ¬ to the result of ≡").
 - precedent: the one library's boolean operators, top-level over two booleans, `Library/FortressLibrary.fsi:2784-2792` and `Library/FortressLibrary.fss:4914-4922` (`opr <->` at `:2792` and `:4922`); NEQV's body follows `opr =/=(a:Any, b:Any):Boolean = NOT (a=b)`, `Library/FortressLibrary.fss:98`.
 - deviation: the two are top-level operators over two booleans where the specification and the prelude declare them as functional methods of `Boolean` (`Specification/basic-lib/booleans.tex:252`; `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:465-466`), as fork E1 sets, `explorations/coordinator/CLIMB-BATCH-35.md:458`.
@@ -90,7 +90,7 @@ After the edit, the same command (`junit.sh e-edit`, tree `6ca6cee9f7`): `. comp
 
 The onelibrary track had 40 tests at the last landed gate (`explorations/compile-ladder/climb-batch-35/gate/summary.txt:59`); 41 is that and this test.
 
-No run test, as the section says. But the program runs compiled under the one library, by hand, against the track's jars (`cd ProjectFortress && FORTRESS_CACHES=$FORTRESS_HOME/ProjectFortress/test-caches/fast-onelibrary FORTRESS_LIBRARY=one ../bin/fortress run OneLibraryBooleanEquivalence`): `PASS`, rc 0. `EQV`'s body calls no `=`, so the run does not meet row 994 (`=` of two booleans), and the program prints no boolean (row 1098). A question for the curator below.
+No run test, as the section says. But the program runs compiled under the one library, by hand, against the track's jars (`cd ProjectFortress && FORTRESS_CACHES=$FORTRESS_HOME/ProjectFortress/test-caches/fast-onelibrary FORTRESS_LIBRARY=one ../bin/fortress run OneLibraryBooleanEquivalence`): `PASS`, rc 0. `EQV`'s body calls no `=`, so the run does not meet R-994 (`=` of two booleans), and the program prints no boolean (R-1098). A question for the curator below.
 
 ### `ProjectFortress/tests/XXXUndeclaredChainOperatorWalk` (walk, expected failure, 1118)
 
@@ -100,9 +100,9 @@ A program whose function, never called, applies `x APPROX y`, an equivalence ope
 - On a deliberate fix for one run, the line `farFrom(y: ZZ32): Boolean = APPROX y` added, a prefix `OpExpr` that the disambiguator does check, then removed (`cmp` with the kept copy: restored): ` Refused at load as its keys name`, `Operator prefix APPROX is not defined.`, `FAILURES!!!`, `Tests run: 1,  Failures: 1,  Errors: 0`. Red.
 - An earlier key, `Operator APPROX is not defined.`, made the deliberate run red by a mismatch ('Refused at load, but did not satisfy load_exception_contains'), since the prefix use is refused 'Operator prefix APPROX is not defined.'; the key now names the refusal in either fixity.
 
-## Row 184's own program, and the other programs
+## R-184's own program, and the other programs
 
-Row 184's program, `a ≡ b` for two `Pt(1)` of `object Pt(x: ZZ32)` (the planner's `P35EqvObjectWalk` but its name), on `6ca6cee9f7` (`bin/fortress EqvObjectsRow184.fss`, a private caches folder):
+R-184's program, `a ≡ b` for two `Pt(1)` of `object Pt(x: ZZ32)` (the planner's `P35EqvObjectWalk` but its name), on `6ca6cee9f7` (`bin/fortress EqvObjectsRow184.fss`, a private caches folder):
 
     com.sun.fortress.exceptions.ProgramError: .../EqvObjectsRow184.fss:7:11-15:
     Unification error: Closure/Constructor for EQV param 1 (a:Boolean) got arg Pt of type Pt
@@ -114,7 +114,7 @@ A dispatch error, walk's form of a type error, in place of the InterpreterBug, a
 
 The program over AplCore, in the worktree's scratch and not kept, with `FORTRESS_SOURCE_PATH` as `explorations/apl/rung-1/Rung1.fss:9-11` gives it, on the final tree: `println(≢ x)`, `println(x ≡ x)`, `println(x ≡ y)` for `x: RR64 = 3.0`, `y: RR64 = 4.0`, then `println(t EQV f)` and `println(t NEQV f)`.
 
-- With an empty private caches folder, walk refuses at load an overload pair that is not mine: `StandardPartialOrder`'s `<` (`Library/FortressLibrary.fss:231`) beside AplCore's `<` over two `Array3` (`explorations/apl/base/AplCore.fss:1404-1405`), 'fails the Meet Rule', from `BuildTopLevelEnvironments.for_RewriteFnOverloadDecl` (`-debug stacktrace`). This is walk's cold-cache overload check (row 342), which the APL experiments record for the first component that imports `AplCore` directly (`explorations/apl/gaps.md:158`, their row 82; rows 97 and 98).
+- With an empty private caches folder, walk refuses at load an overload pair that is not mine: `StandardPartialOrder`'s `<` (`Library/FortressLibrary.fss:231`) beside AplCore's `<` over two `Array3` (`explorations/apl/base/AplCore.fss:1404-1405`), 'fails the Meet Rule', from `BuildTopLevelEnvironments.for_RewriteFnOverloadDecl` (`-debug stacktrace`). This is walk's cold-cache overload check (R-342), which the APL experiments record for the first component that imports `AplCore` directly (`explorations/apl/gaps.md:158`, their R-82; R-97 and R-98).
 - With the same folder filled, the same command prints:
 
       1.0
@@ -135,7 +135,7 @@ No program ran on the old code (`old-fortress.sh`): the base's runs above are th
 
 ## What the specification settles
 
-The specification declares `≡` on booleans, and `≢` as its negation (above), so row 184's specification cell, "silent", is wrong; its rewrite cites them. A name not in scope is a static error (`Specification/basic/declarations.tex:416-419`, "Reach and Scope of Declarations"), which settles 1118: walk should refuse the program before the run. An observation, not measured: the prelude's `Library/CompilerLibrary.fss:71` declares `opr NEQV(a:Any, b:Any) = NOT (a === b)`, a strict non-equivalence under the name of `≢`, which the specification gives to `¬(≡)`; strict non-equivalence is `NSEQV` (`Specification/basic-lib/Fortress.NegatedOperators.tex:17-23`). P-37 deletes that file at the switch-over, and the one library follows the specification.
+The specification declares `≡` on booleans, and `≢` as its negation (above), so R-184's specification cell, "silent", is wrong; its rewrite cites them. A name not in scope is a static error (`Specification/basic/declarations.tex:416-419`, "Reach and Scope of Declarations"), which settles 1118: walk should refuse the program before the run. An observation, not measured: the prelude's `Library/CompilerLibrary.fss:71` declares `opr NEQV(a:Any, b:Any) = NOT (a === b)`, a strict non-equivalence under the name of `≢`, which the specification gives to `¬(≡)`; strict non-equivalence is `NSEQV` (`Specification/basic-lib/Fortress.NegatedOperators.tex:17-23`). P-37 deletes that file at the switch-over, and the one library follows the specification.
 
 ## The stages
 
@@ -154,28 +154,28 @@ The edit touches no Scala of the checker, so "The checker's time" does not apply
 
 ## Sentences of the specification made false
 
-None. `grep -rn '~184' Specification --include=*.tex` prints nothing; Appendix I and the two chapters hold no `\revision` or `\note{}` on `≡` or `≢` (`grep -rn -P 'revision\{|\\note\{' Specification/basic-lib/booleans.tex Specification/basic-lib/Fortress.NegatedOperators.tex` prints nothing). Outside the specification, the skill's sentence "The interpreter's library declares it for no type, and walk stops on it (row 184): write `a <-> b`." (`.claude/skills/fortress-repo/references/revival-changes.md:57`) is made false; see "Revival change" in `record.md`.
+None. `grep -rn '~184' Specification --include=*.tex` prints nothing; Appendix I and the two chapters hold no `\revision` or `\note{}` on `≡` or `≢` (`grep -rn -P 'revision\{|\\note\{' Specification/basic-lib/booleans.tex Specification/basic-lib/Fortress.NegatedOperators.tex` prints nothing). Outside the specification, the skill's sentence "The interpreter's library declares it for no type, and walk stops on it (R-184): write `a <-> b`." (`.claude/skills/fortress-repo/references/revival-changes.md:57`) is made false; see "Revival change" in `record.md`.
 
 ## Points to report
 
 1. The declarations as written, and their place: `Library/FortressLibrary.fsi:2793-2794`, `Library/FortressLibrary.fss:4923-4924`, after `opr <->`.
-2. The tests, each failing on the base and passing after: `BooleanEquivalenceWalk` and `OneLibraryBooleanEquivalence`, above; row 184's own program after the change: 'Unification error: Closure/Constructor for EQV param 1 (a:Boolean) got arg Pt of type Pt' under walk, 'Could not check call to operator EQV' compiled.
-3. The program over AplCore on the final tree: '1.0', '1.0', '0.0', 'false', 'true' with a filled cache, the base's three first; with an empty cache, walk's known cold-cache refusal of AplCore's `<` (row 342).
-4. Row 184 as rewritten: in `record.md`, then closed.
+2. The tests, each failing on the base and passing after: `BooleanEquivalenceWalk` and `OneLibraryBooleanEquivalence`, above; R-184's own program after the change: 'Unification error: Closure/Constructor for EQV param 1 (a:Boolean) got arg Pt of type Pt' under walk, 'Could not check call to operator EQV' compiled.
+3. The program over AplCore on the final tree: '1.0', '1.0', '0.0', 'false', 'true' with a filled cache, the base's three first; with an empty cache, walk's known cold-cache refusal of AplCore's `<` (R-342).
+4. R-184 as rewritten: in `record.md`, then closed.
 5. The onelibrary track: 41 tests, 0 failures; the count and the distance on the final tree: the same as the landed tables, 0 and 0.
-6. A file edited beyond those named: `ProjectFortress/tests/XXXUndeclaredChainOperatorWalk.fss` and `.test`, a test of 1118, a defect beside row 184 that this rung measured; a test, as the section's "your tests", but not of row 184.
+6. A file edited beyond those named: `ProjectFortress/tests/XXXUndeclaredChainOperatorWalk.fss` and `.test`, a test of 1118, a defect beside R-184 that this rung measured; a test, as the section's "your tests", but not of R-184.
 
 None holds the push.
 
 ## Decisions
 
 1. **The form and the place: two top-level operators over two booleans, after `opr <->`** (fork E1). Ways not taken: functional methods of `Boolean`, as the specification (`Specification/basic-lib/booleans.tex:252`) and the prelude (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:465-466`) write them, where the one library's `Boolean` declares no operator (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:184-186`); a generic `≢` over `BinaryPredicate` as `Specification/basic-lib/Fortress.NegatedOperators.tex:25-27`, which the one library has no trait for; a declaration in the prelude (P-37); a change of walk's Java (the section: "Not ... walk's Java").
-2. **`EQV`'s body: `if a then b else NOT b end`**, `XOR`'s form (`Library/FortressLibrary.fss:4914`). Ways not taken: `a=b`, `<->`'s body and the planner's hack, and `a <-> b`, which call `=` on two booleans, which dies compiled under the one library (row 994, 'NoClassDefFoundError: FortressLibrary'); `a SEQV b`, a native (`:4911-4912`) where the boolean family uses none. Evidence: the program compiled against the one library runs, `PASS` (above).
+2. **`EQV`'s body: `if a then b else NOT b end`**, `XOR`'s form (`Library/FortressLibrary.fss:4914`). Ways not taken: `a=b`, `<->`'s body and the planner's hack, and `a <-> b`, which call `=` on two booleans, which dies compiled under the one library (R-994, 'NoClassDefFoundError: FortressLibrary'); `a SEQV b`, a native (`:4911-4912`) where the boolean family uses none. Evidence: the program compiled against the one library runs, `PASS` (above).
 3. **`NEQV`'s body: `NOT (a EQV b)`**, the specification's definition (`Specification/basic-lib/Fortress.NegatedOperators.tex:34-35`) in the form of the one library's `=/=` (`Library/FortressLibrary.fss:98`). Ways not taken: `a XOR b` or `XOR`'s body, the same values by `Specification/basic-lib/booleans.tex:243-245`, but not the definition.
 4. **The names spelled `EQV` and `NEQV`, the line spaced as `<->`'s,** as the family spells `XOR`, `OR`, `AND`, `NOT` in ASCII. Way not taken: the glyphs `≡` and `≢`, one operator to the parser (`ProjectFortress/src/com/sun/fortress/parser/Literal.rats:301-306`).
 5. **The walk test is a new file, `BooleanEquivalenceWalk.fss`, as the section names it.** Way not taken: new lines in the team's `ProjectFortress/tests/BooleanOps.fss`, which tests the boolean operators through `binop` (the skill's "Add a new case to the test that already asserts cases of its kind"); that is a team test's edit, and the section names the file.
 6. **No run test in `one_library_tests/`,** as the section says, though the program runs compiled by hand (`PASS`). Way not taken: an `OneLibraryRunBooleanEquivalence` run test; a question for the curator.
-7. **Row 184 rewritten then closed, with walk's mechanism a new row, 1118,** with the class `library gap vs spec (library)` for 184. Ways not taken: row 184's claim widened to every undeclared chaining operator and left open; its class kept `implementation gap (walk)`. Evidence: after the edit no program meets the InterpreterBug at `≡`, and `APPROX` still meets it (above).
+7. **R-184 rewritten then closed, with walk's mechanism a new row, 1118,** with the class `library gap vs spec (library)` for 184. Ways not taken: R-184's claim widened to every undeclared chaining operator and left open; its class kept `implementation gap (walk)`. Evidence: after the edit no program meets the InterpreterBug at `≡`, and `APPROX` still meets it (above).
 8. **1118's home: a gated XXX test (home 2), in the form of a missed refusal at load:** the undeclared operator in a function that the run never calls, so today's program loads and runs clean, and a fix of walk turns it red. Ways not taken: a row only (home 3), since the specification settles it; a test that calls the function, which crashes after load, which an XXX test with load keys reports red ('Failed after load', `ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java:473-515`); a fix of the disambiguator, a phase that both paths run and not this rung's.
 9. **The key `APPROX is not defined.`,** which names the refusal in either fixity. Way not taken: `Operator APPROX is not defined.`, the compiled path's message, which the deliberate fix's prefix refusal did not match (above).
 10. **The ladder subset empty,** by the rule of the skill's gate.md (no recorded first error names what the change touched). Way not taken: a subset run of the boolean programs, which compile against the prelude.
@@ -183,14 +183,14 @@ None holds the push.
 
 ## Defects, and their homes
 
-- Row 184, walk's InterpreterBug at `≡`, the library's missing declarations: home 1, repaired; `BooleanEquivalenceWalk` and `OneLibraryBooleanEquivalence` assert it. The row is rewritten, then closed.
+- R-184, walk's InterpreterBug at `≡`, the library's missing declarations: home 1, repaired; `BooleanEquivalenceWalk` and `OneLibraryBooleanEquivalence` assert it. The row is rewritten, then closed.
 - 1118, walk loads an undeclared chaining operator, and a call meets the InterpreterBug: home 2, deferred, the specification settles it (`Specification/basic/declarations.tex:416-419`); `ProjectFortress/tests/XXXUndeclaredChainOperatorWalk`.
-- The cold-cache refusal of AplCore's `<`: not new, row 342 (rows 97 and 98; the APL experiments' gaps row 82).
+- The cold-cache refusal of AplCore's `<`: not new, R-342 (R-97 and R-98; the APL experiments' gaps R-82).
 - The seeding tool copies `ProjectFortress/build` and not `ProjectFortress/build-one` (`explorations/coordinator/tools/seed-worktree.sh:86-93`): in the seeded worktree a compiled run under `FORTRESS_LIBRARY=one` stopped, 'java.lang.Error: The type ZZ of the library that the compiled path reads is not compiled over com.sun.fortress.compiler.runtimeValues.FZZ of the run-time classes on the class path', and the first `ant` target printed 'Sources and build as the last build left them? no', rebuilt the Scala and emptied both seeded caches ('Caches .../default_repository/caches started again, empty', the same for `caches-one`), since the implementation's stamp covers `build-one` (`build.xml:400-402`, `:469-470`). A defect of a coordinator tool, not of the tree: no ledger row; handed over for FACTS in `record.md`, and a question for the curator.
 
 ## For the curator
 
-- A one-library run test of `EQV` and `NEQV` can pass now: the section's reason for none (rows 994 and 1098) does not reach a program that calls no `=` and prints no boolean, and `OneLibraryBooleanEquivalence` runs compiled, `PASS`. Add one?
+- A one-library run test of `EQV` and `NEQV` can pass now: the section's reason for none (R-994 and R-1098) does not reach a program that calls no `=` and prints no boolean, and `OneLibraryBooleanEquivalence` runs compiled, `PASS`. Add one?
 - `seed-worktree.sh` does not copy `ProjectFortress/build-one`, so the skill's "Without the warning, `ant compileAll` keeps the seeded caches" (`.claude/skills/fortress-repo/references/worktrees.md:45`) does not hold, and a by-hand compiled run under the one library fails in a seeded worktree until an `ant` target builds it. The tool is not this rung's to edit.
 
 ## Commands worked out

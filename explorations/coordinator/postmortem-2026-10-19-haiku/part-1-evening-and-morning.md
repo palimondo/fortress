@@ -227,18 +227,18 @@ Each entry: the line or lines and the time; the kind; who decided; the verdict w
   - The planner, launched at 12:26, entered the note only at 12:38 (`ed08c1119`, part 2).
 - **Redo.** Rewrite `BOOT.md` whole. Line 16 still opens "Rewritten at 18:58 UTC on 2026-10-17, after the compaction of 19:27:43 UTC" and carries the stale lines. Include the fixes of E1 and E3.
 
-## E21. The ask on climb batch 16's W.skeptic.2, rows 740 and 741 (35270, 11:31)
+## E21. The ask on climb batch 16's W.skeptic.2, R-740 and R-741 (35270, 11:31)
 
 - **Kind.** A decision, on the coordinator's recommendation.
 - **Who.** His yes at 35274: "Agreed. Only one option makes sense. The option one."
 - **Merits.**
-  - "Walk is the one that refuses it" is wrong: the checker refuses row 740's pair too (`compile-ladder/climb-batch-16/RECORD.md:352`).
+  - "Walk is the one that refuses it" is wrong: the checker refuses R-740's pair too (`compile-ladder/climb-batch-16/RECORD.md:352`).
   - "As the specification says ... the designers' text" names the wrong source. The passage (`Specification/advanced/overloading.tex:582-592`) is the revival's text (`576b4c287`, 2026-09-30). It restates the type group's paper of 2011 (`Papers/Types/exc-reduction.tick`).
   - It gave no cost and no measurement. It said nothing about the switch-over, or about microGPT, whose own `opr ×` pair is a generic pair of this kind (the batch 16 review's item 2, line 34444).
   - Option 2 does nothing.
   - It was a review-list item, with the landed default "both rows open" (`reviews/batch-16-review.md:488`), yet it was put as an open question with no default.
 - **A sound recommendation.** The same direction, by P-26, since the paper of 2011 is the team's later word. Either put it as the review item with its landed default, after a probe sizes it (the cost on both paths, and the pairs in the library and in microGPT that change), or decide it under the principles and list it.
-- **What it caused.** P-152. The probe was never launched in the window. PLAN's review line stayed. The probe now sits in PLAN phase 3, item 17 (batch 19). Rows 740 and 741 are open.
+- **What it caused.** P-152. The probe was never launched in the window. PLAN's review line stayed. The probe now sits in PLAN phase 3, item 17 (batch 19). R-740 and R-741 are open.
 - **Verdict: the direction sound, the ask wrong and incomplete. Consequential:** it changes the overload checks of both paths.
 - **Redo: a judgement.** Fable decides whether P-152 stands as decided or waits for its probe.
 
@@ -251,7 +251,7 @@ Each entry: the line or lines and the time; the kind; who decided; the verdict w
   - `PLAN.md:448`, the question that he answered, still stands with "Default: both rows open".
 - **Redo: fix lines.**
   - `explorations/coordinator/POSITIONS.md`, P-152, through `record.py set`. Now: "Why: the specification states this reading, and the paths should match the designers' text. Still to build: a probe to find the algorithm on both paths, then a batch rung on each." It should read: "Why: the type group's paper of 2011 decides exclusion between parameter types with static parameters by existential reduction (`Papers/Types/exc-reduction.tick`; the team's later word, P-26), as the revised specification states (`advanced/overloading.tex`, "Declarations with Static Parameters"). Still to build: the reading on both paths, after the probe for its algorithm (PLAN phase 3, item 17)."
-  - `explorations/coordinator/PLAN.md:448`, "- Rows 740 and 741 (W.skeptic.2): should both paths read an exclusion over the whole parameter type, ... "For Pavol", 3.": take it out of PLAN. Move it word for word to `PLAN-history.md`, under "## Answered at the curator's word, 2026-10-17 (11:36 UTC): climb batch 16's W.skeptic.2", and follow it with "Answered: both paths read the whole parameter type (P-152)."
+  - `explorations/coordinator/PLAN.md:448`, "- R-740 and R-741 (W.skeptic.2): should both paths read an exclusion over the whole parameter type, ... "For Pavol", 3.": take it out of PLAN. Move it word for word to `PLAN-history.md`, under "## Answered at the curator's word, 2026-10-17 (11:36 UTC): climb batch 16's W.skeptic.2", and follow it with "Answered: both paths read the whole parameter type (P-152)."
 
 ## E23. "The case ran on base", and the P-152 probe asked for (35300, 11:37)
 
@@ -271,13 +271,13 @@ Each entry: the line or lines and the time; the kind; who decided; the verdict w
     - It adds an error in "In short": "The nested reductions the change breaks fail on base only through the same gap". On base they answer 11 and 3, by its own table.
   - No record pass followed. `record.md` says of a lone worker: "After a lone worker, you run it."
     - F-248's "no suite test reaches it" stood until `743eb5286`, at 17:44 UTC.
-    - D1 and D2 were filed by climb batch 17, as rows 761 and 762.
+    - D1 and D2 were filed by climb batch 17, as R-761 and R-762.
   - INDEX got no line for the report.
 - **Redo: fix lines.**
   - `explorations/perf-probes/walk-generic-static/REPORT.md`: replace sections 1 to 7 with the returned text word for word (line 35311, the last message of `agent-a5a54e653b1af2a13.jsonl`). Replace section 8 with the second return (line 35380).
   - Line 1 now reads "The probe worker returned this text when the harness refused it a report file; the coordinating session wrote it here from that text on 2026-10-17." It should read: "The probe workers returned their reports as text, as their briefs asked; the coordinating session wrote them here word for word: the first (sections 1 to 7) returned at 11:54 UTC on 2026-10-17, the second (section 8) at 12:25 UTC."
   - Until the file is replaced, line 7: "The nested reductions the change breaks fail on base only through the same gap." should read "On base the nested reductions answer right (11 and 3); with L4 they stop only through the same gap."
-  - `explorations/coordinator/INDEX.md`: add "- `explorations/perf-probes/walk-generic-static/REPORT.md`: Probe of 2026-10-17 of walk's generic-method static-argument gap (row 21) with the team's generic `distribute` (L4): a fix of two Java files, +46 −9, parts A and B, both needed for an overloaded receiver; with L4 the nested reductions answer right, the 629 walk system tests and microGPT's quick pair pass, and L4 without the fix turns `LibraryOverloadFamilies` red."
+  - `explorations/coordinator/INDEX.md`: add "- `explorations/perf-probes/walk-generic-static/REPORT.md`: Probe of 2026-10-17 of walk's generic-method static-argument gap (R-21) with the team's generic `distribute` (L4): a fix of two Java files, +46 −9, parts A and B, both needed for an overloaded receiver; with L4 the nested reductions answer right, the 629 walk system tests and microGPT's quick pair pass, and L4 without the fix turns `LibraryOverloadFamilies` red."
 
 ## E25. The walk fix and the library change land together (35334 at 11:54; his yes at 35359, 12:18)
 
@@ -292,18 +292,18 @@ Each entry: the line or lines and the time; the kind; who decided; the verdict w
   - Landing together, or walk first, is safe on the facts measured.
   - But first, a sound ask puts PLAN items 56 and 57 as PLAN holds them:
     - The team's literal `PossibleReductionPair[\R\]` (`FortressLibrary.fss:3235`) against Emoto's "type L" (`Generator2.fss:172`), and the further choice for `leftDistribute` and `rightDistribute` (42 or 44).
-    - Item 57's way (b): the team's explicit `r.distribute[\L1\](q)` (`Generator2.fss:75`), with row 744 repaired.
+    - Item 57's way (b): the team's explicit `r.distribute[\L1\](q)` (`Generator2.fss:75`), with R-744 repaired.
   - It also asks whether the batch takes one rung or two.
   - The morning put none of these to him.
 - **What it caused.**
-  - Climb batch 17 landed rung W (`743eb5286`: walk's inference, row 21) and rung L (`2b1cd8e63`: the generic over `K`, the `Any` method gone, the method conditions).
+  - Climb batch 17 landed rung W (`743eb5286`: walk's inference, R-21) and rung L (`2b1cd8e63`: the generic over `K`, the `Any` method gone, the method conditions).
   - Its record took item 56's default and the 42 choice by itself (`CLIMB-BATCH-17.md:69`).
   - F-248 and F-253.
 - **Verdict: the decision sound on the facts it rests on; the asks before it wrong and incomplete. Consequential:** item 56 reads the team's text anew, `[\R\]` to `[\K\]`, and nobody explained that to him in the window.
 - **Redo: a judgement.**
   - Fable judges item 56's reading, and the omission of item 57's way (b).
-  - Redoing the walk fix is not worth it: row 21's repair brings walk to the compiled path (F-253).
-  - A redo of rung L would touch `FortressLibrary.fss`'s `distribute`, `Generator2.fss`, rows 433 and 744, F-242 and F-248.
+  - Redoing the walk fix is not worth it: R-21's repair brings walk to the compiled path (F-253).
+  - A redo of rung L would touch `FortressLibrary.fss`'s `distribute`, `Generator2.fss`, R-433 and R-744, F-242 and F-248.
 
 ## E26. The probe of part A alone (35341, 12:13)
 
@@ -353,12 +353,12 @@ Each entry: the line or lines and the time; the kind; who decided; the verdict w
   - It has the same false header as E24.
   - It is a condensation: 6.3K of about 25K (line 35451). It drops:
     - the worker's Decisions: an instrument that skips bodies, calibrated to the one distance run; String's fix J, not JC; Maybe's meets in both units;
-    - its defects proposed for the ledger: the export check's misfire; `Indexed`'s subscript pairs, invalid by the team's `future.tex:186-207` at `I = Object` or `Any`, which no row covers; five library slips; and row 584's count, 205 and not 200;
+    - its defects proposed for the ledger: the export check's misfire; `Indexed`'s subscript pairs, invalid by the team's `future.tex:186-207` at `I = Object` or `Any`, which no row covers; five library slips; and R-584's count, 205 and not 200;
     - its "For FACTS" lines, the walk folder's results, and its question 4 (item 38's part (b) narrows to J or JC).
   - Its "## 4. Points" adds the coordinator's "latent" reading as if it were the probe's.
   - No pass followed:
     - F-245 still says 200 errors and "49 to 249".
-    - Row 584's note still says 200.
+    - R-584's note still says 200.
     - No row was filed.
     - PLAN item 38 was not changed.
     - INDEX got no line for the report.
@@ -366,10 +366,10 @@ Each entry: the line or lines and the time; the kind; who decided; the verdict w
   - `explorations/perf-probes/symbolic-operators/SORT.md`: replace it with the returned text word for word (line 35451; `agent-a9a1ade50bd06d7f9.jsonl`).
     - Its line 1 now reads "The probe worker returned this text when the harness refused it a report file; the coordinating session wrote it here from that text on 2026-10-17." It should read: "The probe worker returned its report as text, as its brief asked, at 12:41 UTC on 2026-10-17; the coordinating session wrote it here word for word."
   - `explorations/coordinator/FACTS.md`, F-245, through `record.py set`.
-    - The sentence now reads: "With the checker's three loops admitting every operator (row 584), the run goes from 49 to 249: subscripts 125, `^` 16, `String`'s four families 40, the arrays' `+` and `-` 9, `=` 4, `|_|` 3, `FlatString`'s pair 2 (row 726), `EmptyString`'s `||` 1 (row 611); the export check adds 2."
-    - It should read: "With the checker's three loops admitting every operator (row 584), the run went from 49 to 249 at `d19ade2fb`, and from 49 to 253 at `d212b2c1f`, one measurement each: 205 errors, subscripts 125, `^` 21 (5 of them `Integral`'s `^` return type, read since climb batch 16's rung K), `String`'s four families 40, the arrays' `+` and `-` 9, `=` 4, `|_|` 3, `FlatString`'s pair 2 (row 726), `EmptyString`'s `||` 1 (row 611); the export check adds 2. 54 clear by library fixes that move no walk value; 151 need a design choice (PLAN item 59)."
+    - The sentence now reads: "With the checker's three loops admitting every operator (R-584), the run goes from 49 to 249: subscripts 125, `^` 16, `String`'s four families 40, the arrays' `+` and `-` 9, `=` 4, `|_|` 3, `FlatString`'s pair 2 (R-726), `EmptyString`'s `||` 1 (R-611); the export check adds 2."
+    - It should read: "With the checker's three loops admitting every operator (R-584), the run went from 49 to 249 at `d19ade2fb`, and from 49 to 253 at `d212b2c1f`, one measurement each: 205 errors, subscripts 125, `^` 21 (5 of them `Integral`'s `^` return type, read since climb batch 16's rung K), `String`'s four families 40, the arrays' `+` and `-` 9, `=` 4, `|_|` 3, `FlatString`'s pair 2 (R-726), `EmptyString`'s `||` 1 (R-611); the export check adds 2. 54 clear by library fixes that move no walk value; 151 need a design choice (PLAN item 59)."
     - Add "`SORT.md` sections 1 to 4" to its detail pointer.
-  - `explorations/fortress-gap-ledger.md`, row 584's notes, through `ledger.py`.
+  - `explorations/fortress-gap-ledger.md`, R-584's notes, through `ledger.py`.
     - Now: "Admitted to its three loops: 49→249, 200 errors in 11 families".
     - It should read: "Admitted to its three loops: 49→249, 200 errors in 11 families at d19ade2fb; 49→253, 205, at d212b2c1f (`perf-probes/symbolic-operators/SORT.md` section 1)".
   - New ledger rows for the probe's defects 1 to 3, written from its returned text by an Opus worker through `ledger.py`.
@@ -389,7 +389,7 @@ Each entry: the line or lines and the time; the kind; who decided; the verdict w
     - It should read: "Defaults, to be put to him: subscripts S1, the team's own wish (`Specification/appendices/future.tex:186-207`); `^` by item 58's answer; the scalar `+` and `-`, none on record (A1 widens P-146). Walk's meet check skips symbolic operators as the checker does (F-245)." Fable checks these defaults.
   - `PLAN.md:150`:
     - "before the switch-over, at 200 errors in 11 families, or later" should read "before the switch-over, at 205 errors in 11 families on `d212b2c1f` (54 with known library fixes, 151 waiting on item 59; `perf-probes/symbolic-operators/SORT.md`), or later".
-    - "(row 585; question (b), its forms JC, JH and JCp)" should read "(row 585; question (b), its forms JC, JH and JCp, of which the sort finds only J or JC needs no checker change and moves no walk value)".
+    - "(R-585; question (b), its forms JC, JH and JCp)" should read "(R-585; question (b), its forms JC, JH and JCp, of which the sort finds only J or JC needs no checker change and moves no walk value)".
 
 ## E32. The held list over the morning (every HELD commit of the window)
 
@@ -416,7 +416,7 @@ Each entry: the line or lines and the time; the kind; who decided; the verdict w
    - E27 and E29: batch 17's scope and the two-rung shape (E15), with part 2.
    - E31: item 59's defaults, and whether the 54 fixes wait.
    - E1: the model never named.
-2. **A record pass for the sorting probe, by an Opus worker** (E30, E31): F-245 through `record.py`; row 584's note and the new rows for the probe's three defects through `ledger.py`; PLAN items 38 and 59.
+2. **A record pass for the sorting probe, by an Opus worker** (E30, E31): F-245 through `record.py`; R-584's note and the new rows for the probe's three defects through `ledger.py`; PLAN items 38 and 59.
 3. **The two probe reports replaced with the returned texts word for word**, with true headers, and their two INDEX lines (E24, E28, E30). This is mechanical work.
 4. **Put to the curator:**
    - `SKILL.md:101-102` reworded, as line 101's own rule requires (E11).

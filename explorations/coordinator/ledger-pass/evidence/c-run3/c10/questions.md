@@ -1,6 +1,6 @@
 # c10: questions for the prober
 
-## Row 135: does `BIG UNION` over a generator of maps still need its static arguments under walk?
+## R-135: does `BIG UNION` over a generator of maps still need its static arguments under walk?
 
 Commit `20474c144` (in the base) makes walk instantiate an unwritten big operator by the declared type of its value, else by its elements' join. The row's failing probe has a declared type, so it may now pass; no run since says so.
 
@@ -29,7 +29,7 @@ Outcomes:
 - `typed` prints and `untyped` fails with `Failed to find any matching overload ... EmptyMap[\BOTTOM,BOTTOM\]` or another message: rewrite the claim to the untyped binding only (with no declared type the join of the elements is not reached for `Map`), quoting the message, the typed half named as working.
 - Both fail with the row's message: the row stands; rewrite only to replace the gone probe with this program and its output in the notes.
 
-## Row 747: does the compiled checker still type `fail`'s result-only `T` at `Any` in the `else` of an `if` with a generator clause inside a reduction's body?
+## R-747: does the compiled checker still type `fail`'s result-only `T` at `Any` in the `else` of an `if` with a generator clause inside a reduction's body?
 
 The row's only site, `strToInt`, now writes `fail[\ZZ32\]` (`Library/FortressLibrary.fss:4597`), so the distance stage no longer shows the message, and the compiled path refuses the shape in a program first ('Variable __cond is not defined', `compiler_tests/XXXIfGeneratorClause.test`). Checker commits since the row was written (`0856f3e6a`, which retries a call written as another call's argument against each declaration's parameter type; `2b1cd8e63`) may have changed the outcome.
 
@@ -44,4 +44,4 @@ Outcomes:
 
 ## `XXX` tests that I believe now pass
 
-None. Row 49's `ProjectFortress/tests/XXXArrayLiteralArgRungC.fss` ran green as an expected failure in the newest gate, `a12ab5c60`, which holds for the base.
+None. R-49's `ProjectFortress/tests/XXXArrayLiteralArgRungC.fss` ran green as an expected failure in the newest gate, `a12ab5c60`, which holds for the base.

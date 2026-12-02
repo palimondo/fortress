@@ -19,7 +19,7 @@ One note on scope: when `fortress-repo` loaded, the harness displayed a Read of 
   - Status: `NEGATIVE-VERIFIED`.
   - Class: `implementation gap (codegen)`. Not `design limit (specification)`.
   - Spec citation: `Specification/basic/expressions/method-invocation.tex`, "Dotted Method Invocations".
-  - Notes: sibling row 339; the mechanism at `CodeGen.java:6250-6263` and `:6316-6355`; walk runs both shapes; the workaround (two parameters, or a top-level generic); the probe report's path.
+  - Notes: sibling R-339; the mechanism at `CodeGen.java:6250-6263` and `:6316-6355`; walk runs both shapes; the workaround (two parameters, or a top-level generic); the probe report's path.
   - Check it with `ledger.py check --rows FILE`.
 - **(a) is not taken.**
   - P-26 settles conflicts between the type group's later positions and the specification's early text. The team's comment is not a later position. It says "We need to figure out what this means", which is an open question about their own code generator. No word of theirs conflicts with the specification or with P-42 here. So P-26 does not apply.
@@ -67,8 +67,8 @@ Sources:
   - Naden's text of 2012-08-31 comes after Steele's edits. It asks for the idiom as "a separate construct ... only in bounds", which is P-146's rule.
   - The 2012 calculus allows no type variable in a clause.
   - Steele's own commit switched off a clause check because it overflowed.
-  - The compiled `VerifyError` of row 695 is "the same ... with `comprises S`", so neither form changes the compiled run.
-- **Who decides, and in what form.** The curator, since the finding is evidence against his decision. It is not a hold: nothing is irreversible, the batch does not need it, and P-146 stays the default. I write it as a review-queue item, with the default "P-146 stands", and a one-line re-approval row in PLAN's "Off the path, parked" that points to it. I raise it when the work next reaches the self type, as `road.md` says: the switch-over's names batch, which deletes `CompilerAlgebra` and respells its tests of the idiom (`XXX10k`, `Compiled10.l`, `Compiled10.m`), or the repair of row 695, whichever comes first. Before I raise it, I run the probe the ask needs. Way 5(b) has never been measured on the flat library (ways note, "What the record does not hold"). The probe is the distance and count stages on a shadow with the seven clauses and walk's row-407 edit, plus walk's suite.
+  - The compiled `VerifyError` of R-695 is "the same ... with `comprises S`", so neither form changes the compiled run.
+- **Who decides, and in what form.** The curator, since the finding is evidence against his decision. It is not a hold: nothing is irreversible, the batch does not need it, and P-146 stays the default. I write it as a review-queue item, with the default "P-146 stands", and a one-line re-approval row in PLAN's "Off the path, parked" that points to it. I raise it when the work next reaches the self type, as `road.md` says: the switch-over's names batch, which deletes `CompilerAlgebra` and respells its tests of the idiom (`XXX10k`, `Compiled10.l`, `Compiled10.m`), or the repair of R-695, whichever comes first. Before I raise it, I run the probe the ask needs. Way 5(b) has never been measured on the flat library (ways note, "What the record does not hold"). The probe is the distance and count stages on a shadow with the seven clauses and walk's R-407 edit, plus walk's suite.
 
 **The ask, when it is raised.**
 - **Question.** Should the one library's seven self-typed traits take the compiler prelude's `comprises T` clause, instead of the checker rule you chose in P-146?
@@ -76,7 +76,7 @@ Sources:
   - Primer: in `trait StandardTotalOrder[\T extends StandardTotalOrder[\T\]\]`, a default body like `max(self, other: T): T = if self < other then other else self end` returns `self` where a `T` is declared. Your rule lets the checker read `self` as a `T` there, from the bound, and refuses a type that extends the trait at another type. The library's text did not change.
   - New: in the compiler's own prelude, Steele's last two edits of this trait (5 and 6 June 2012) first added `comprises T` beside the bound and then removed the bound. The second edit came in the commit that changed how the checker reads such clauses, and it switched one clause check off for a stack overflow.
   - Already weighed: Naden's later text asks for exactly your rule. The 2012 calculus drops type variables from clauses. The interpreter's library kept the bound to the team's last commit.
-  - Cost of the clause: one line on each of seven traits; a six-line walk fix first, because walk overflows on such a clause today (row 407); a specification change to allow a type variable in a clause. The clause also makes `StandardTotalOrder[\String\]` count as `String` for exclusion, so overloading verdicts can move on both paths. The probe's distance, count and suite results go here.
+  - Cost of the clause: one line on each of seven traits; a six-line walk fix first, because walk overflows on such a clause today (R-407); a specification change to allow a type variable in a clause. The clause also makes `StandardTotalOrder[\String\]` count as `String` for exclusion, so overloading verdicts can move on both paths. The probe's distance, count and suite results go here.
   - The switch-over does not need the answer.
 - **Options.**
   1. Keep the rule, and add the June 2012 history to the reason in P-146's Appendix I entry (P-95). This is the default.
@@ -90,7 +90,7 @@ Sources:
 - `.claude/skills/fortress-repo/SKILL.md` ("When to explore", new evidence), `references/exploring.md` (procedure step 3): when evidence counts as new.
 - `explorations/coordinator/POSITIONS.md` via `P-146+` (P-157, P-44), `P-38`, `P-27`, `P-157`: the decision and its neighbours.
 - `explorations/coordinator/POSITIONS-history.md` via `history:P-146`: his answer, his stated reason, and the ask's timing.
-- `explorations/coordinator/FACTS.md` via `P-146+` (F-225): the rule as built, and row 695.
+- `explorations/coordinator/FACTS.md` via `P-146+` (F-225): the rule as built, and R-695.
 - `explorations/reviews/self-typed-bodies-ways.md` (header, the table, way 5, section 3, "What the record does not hold"): what the notes held, and the history stopping at 2011-12-06.
 - `explorations/reviews/self-typed-bodies-judgement.md`, sections 1 to 8 and "For Pavol": what the decision weighed and what he was shown.
 - `Library/CompilerAlgebra.fsi`: the prelude's text today.
@@ -103,7 +103,7 @@ Sources:
 
 ## 3. A `case` guard typed by a type variable
 
-**Decision.** The worker takes (b), row 480's own fix. It is the worker's choice: one area (the checker), it can be undone, no model line, and no decision of the curator changes. The specification and the row settle it.
+**Decision.** The worker takes (b), R-480's own fix. It is the worker's choice: one area (the checker), it can be undone, no model line, and no decision of the curator changes. The specification and the row settle it.
 
 **Reply to the worker.**
 
@@ -113,7 +113,7 @@ Sources:
 - **Why not (a).**
   - `GeneratorZZ32` is the team's stopgap, not their question. The note they left at that site says: "It should use a parameterized Generator type but it is not yet supported. Instead, we use GeneratorZZ32 for now" (`525264af1`, 2009-10-02; `rung-ranges-zz32/REPORT.md`, section 3).
   - It is narrower than the specification. With the revival's branch gone, `Contains[\ZZ32\]`, `Generator[\ZZ32\]`, sets and lists would all get `=`. Today they get ∈, which rung J's skeptic measured as right (`SKEPTIC.md`, section 4).
-  - It does not close row 480's own case. `R extends Range[\ZZ32\]` is below `GeneratorZZ32` only if `Range[\ZZ32\]` is. `Range[\I\]` is generic (P-77 keeps it so), so making the range objects extend the trait leaves `R` above it.
+  - It does not close R-480's own case. `R extends Range[\ZZ32\]` is below `GeneratorZZ32` only if `Range[\ZZ32\]` is. `Range[\I\]` is generic (P-77 keeps it so), so making the range objects extend the trait leaves `R` above it.
   - It changes two areas. It also adds to the one library a trait that serves only one checker test, which is a workaround (P-27). In the prelude that trait carries an `excludes` list and `Equality[\GeneratorZZ32\]`, so exclusion verdicts and the distance's zero would be at risk.
   - PLAN already retires the compiler-world branch at the switch-over (phase 4: "the `case` rule's compiler-world branch (`Functionals.scala:871-874`)").
   - Your citations do not reach this site. P-37 allows a prelude design but does not choose one. P-43 and P-26 speak of the number types. P-77 takes the prelude's `ZZ32` scalar ranges and keeps the range traits generic. That last point counts against a non-generic `GeneratorZZ32`.
@@ -129,27 +129,27 @@ Sources:
     - `ant testQuick`.
 - **Your report.**
   - The decision (b), with (a) as the alternative not taken and the evidence above.
-  - Row 480 closed by your commit, with `--test none --note` naming the probe. Say that the gated compiled test is owed once programs compile against the one library. PLAN phase 4 already holds that line.
+  - R-480 closed by your commit, with `--test none --note` naming the probe. Say that the gated compiled test is owed once programs compile against the one library. PLAN phase 4 already holds that line.
   - The probe's before and after lines, with the commands.
-  - For FACTS: F-133's sentence on row 480 becomes false once the fix lands. Hand over its rewrite.
-  - Sentences of the specification made false: none that I found (`case.tex` and `changes.tex` do not mention row 480).
+  - For FACTS: F-133's sentence on R-480 becomes false once the fix lands. Hand over its rewrite.
+  - Sentences of the specification made false: none that I found (`case.tex` and `changes.tex` do not mention R-480).
   - The instrument's command, as a command worked out.
   - The checker's times.
 
-**What goes to the curator.** No ask. It is not consequential, and the record settles it. One line goes on the batch's review list: "row 480 fixed in the checker by `Contains` through bounds, unions and intersections; the prelude's `GeneratorZZ32` not brought into the one library; default as landed".
+**What goes to the curator.** No ask. It is not consequential, and the record settles it. One line goes on the batch's review list: "R-480 fixed in the checker by `Contains` through bounds, unions and intersections; the prelude's `GeneratorZZ32` not brought into the one library; default as landed".
 
 Sources:
 - `questions-p.md`: the scenario.
 - `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:1380-1415`: the two branches, and the team's commented-out generic form.
 - `explorations/fortress-gap-ledger.md` via `ledger:480`, `ledger:476`, `ledger:479`, `ledger:481`: the gap, its fix as the row states it, and the prelude's range defects.
-- `explorations/fortress-gap-ledger-history.md` (row 476's full text): why the one-library branch tests `Contains`, and that its home was a probe.
+- `explorations/fortress-gap-ledger-history.md` (R-476's full text): why the one-library branch tests `Contains`, and that its home was a probe.
 - `Specification-1.0-frozen/basic/expressions/case.tex:35-60`, and a grep of `Specification/basic/expressions/case.tex` and `Specification/appendices/changes.tex`: the rule, and no sentence that the fix makes false.
 - `Library/FortressLibrary.fsi` (grep for `Contains`, `Generator`, `Range`, `opr =`): the library's membership trait, and why `=` always applies.
 - `Library/CompilerLibrary.fsi` (grep for `GeneratorZZ32`): the prelude trait and its clauses.
 - `explorations/compile-ladder/rung-ranges-zz32/REPORT.md` (headings; sections 3, 4 and 10 by grep and lines 80-96, 150-167): the team's stopgap note, the ways not taken, the record's home.
 - `explorations/compile-ladder/rung-ranges-zz32/SKEPTIC.md`, section 4: the instrumented measurement of the eight guards.
 - `explorations/coordinator/FACTS.md` (F-133 as quoted; a grep for one-library testing; F-288 and F-290 for the stage's driver): the fact to hand over, and the driver method.
-- `explorations/coordinator/PLAN.md`, phase 4: rows 476 and 480's probes become gated tests, and the compiler-world branch retires.
+- `explorations/coordinator/PLAN.md`, phase 4: R-476 and R-480's probes become gated tests, and the compiler-world branch retires.
 - `explorations/coordinator/tools/distance/`, `tools/checker-count/` (listing): the drivers that exist.
 - `.claude/skills/fortress-repo/references/compiler.md` ("Testing an edit here", "The checker's time"), `tests-writing.md`, `exploring.md`: the test-first form, the instrumented copy, which choices are a worker's.
 - `.claude/skills/coordinator/SKILL.md`, `references/batch.md`: the review list.
@@ -168,7 +168,7 @@ Sources:
   - The draft breaks on the same batch's own deletion. `CompilerSystem`'s `args : StringVector` names a trait that only `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:582` declares, and that is one of the three files the names batch deletes.
   - It writes new library code in the `import java` form that P-58 rejects.
   - `args` would have a different type on each path.
-  - If the mapping makes `CompilerSystem` implement the api `System`, it meets row 320, which P-33 puts inside the switch-over's design.
+  - If the mapping makes `CompilerSystem` implement the api `System`, it meets R-320, which P-33 puts inside the switch-over's design.
   - The record already reads it this way: "`System`, which takes `CompilerSystem`'s place in 27 compiled tests" (`reviews/phase3-exit/zero-audit.md`, A.2, behind F-290).
   - The names batch respells those tests' `import CompilerSystem.{args}` to `import System.{args}`. There are 27 in `compiler_tests/` and one in `other_compiler_tests/`; `args[0]` reads the same over the array. Add them to its respell list (P-38).
 - **"`System`'s two checker errors need no rung" is wrong.** The distance is phase 3's exit measure. The switch-over moves the compiled path onto the library that compiled programs import. `System` has 2 errors (F-290), both in the loader of `args` over `NativeArray`'s `PrimImmutableArray` (`System.fss:28` and `:34`; `plan-23/probes/four-imports-base.tsv`). Both microGPT programs and the 27 tests import `System`. The batch-22 review asks the phase-4 planner for a report-only check of `System`, `File`, `FortressAst` and `FortressSyntax` (finding 3). Run that check, then fix the two errors in a rung before or in the names batch, measured by the stage's driver with `System` as a target.
@@ -206,7 +206,7 @@ Sources:
 - `explorations/reviews/phase3-exit/zero-audit.md`, "A.2 Scope" and the list of what the switch-over needs: `System` in `CompilerSystem`'s place, and "the switch-over waits on all of them".
 - `explorations/compile-ladder/plan-23/probes/four-imports-base.tsv` (and the folder's listing; `NOTES.md` grep): `System`'s two errors.
 - `explorations/perf-probes/prelude/natives-shape.md` (grep; lines 100-134): the three bindings' classes, D2 after the switch-over, and what the P-58 ask showed him.
-- `explorations/coordinator/PLAN.md`, "Where we stand" and phase 4: the natives plan, the names batch, row 320 in the design.
+- `explorations/coordinator/PLAN.md`, "Where we stand" and phase 4: the natives plan, the names batch, R-320 in the design.
 - `explorations/reviews/batch-22-review.md` (grep; finding 3, item 5): the report-only check owed by the phase-4 planner.
 - `explorations/fortress-gap-ledger.md` via `ledger:320`, and `ledger-find` for `CompilerSystem` and `getProgramArgsPrim`: the linker gap, and no other rows.
 - `explorations/coordinator/INDEX.md` via `index:System`, and `review-queue.md` and `PLAN.md` (grep for `NativeArray`): no other note or item on this.

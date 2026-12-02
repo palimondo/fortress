@@ -1,6 +1,6 @@
 # Skeptic: rung M, rung-library-meets
 
-*The gather of climb batch 8 corrected the provisional row numbers to the final ones: 559 is row 582 and 560 row 583. The skeptic's recommended rows are 584 (the checker skips symbolic operators), 585 (`String`'s four sibling families) and 586 (`UniformDistribution` over a strided range), and a note on row 316. The gather's corrections are marked "added at the gather" where they stand.*
+*The gather of climb batch 8 corrected the provisional row numbers to the final ones: 559 is R-582 and 560 R-583. The skeptic's recommended rows are 584 (the checker skips symbolic operators), 585 (`String`'s four sibling families) and 586 (`UniformDistribution` over a strided range), and a note on R-316. The gather's corrections are marked "added at the gather" where they stand.*
 
 Verdict: **approved, with required corrections** (section 9). The worktree is `/home/user/fortress-meets`, at HEAD `e995c31c0`, clean. All my scratch is under `tmp/rung-library-meets/skeptic/`.
 
@@ -24,7 +24,7 @@ Compared with `compare.sh`:
 
 Sorted, my `errors.tsv` is identical to the worker's `dist-post/errors.tsv`. Compared without line numbers, 58 sites went and 5 came:
 - What went is the M1 families `copy` 2, `ivmap` 3, `juxtaposition` 3, `lift` 6, `map` 4 and `nest` 1; the R2 and R3 slips; and the bodies the report lists.
-- The 5 new are BR big-operator body messages at declarations the rung did not touch. `climb-batch-7C/gate/distance-sites.tsv` holds the same set (two `RR64`, `LEXICO`, two `UniqueItem`), which supports row 488's variation as their cause.
+- The 5 new are BR big-operator body messages at declarations the rung did not touch. `climb-batch-7C/gate/distance-sites.tsv` holds the same set (two `RR64`, `LEXICO`, two `UniqueItem`), which supports R-488's variation as their cause.
 - The classes G1 and I1 move by fixed line ranges in `explorations/coordinator/tools/distance/classify.py:24-25`, `:29-30`, as the report says.
 
 ## 2. What the report does not say: the export check's unmatched list
@@ -67,7 +67,7 @@ Under walk, on the base and on the edit alike, `probes/SkUniformStrided.fss` pri
     T2 2
     Cannot find definition for method lower given receiver StridedFullParScalarRange   (Library/Random.fss:373:74-83)
 
-`Random.fss` is in neither stage (`distance/run.sh:79-81`). So the question row 483 left open, whether the body checks through the new type, is unmeasured, and for `lower` and `upper` the answer is no.
+`Random.fss` is in neither stage (`distance/run.sh:79-81`). So the question R-483 left open, whether the body checks through the new type, is unmeasured, and for `lower` and `upper` the answer is no.
 
 ## 5. Differentials
 
@@ -77,7 +77,7 @@ Identical on base and edit:
 - `SkJuxt`: 19 cases, including a local type's own functional juxtaposition and a local top-level pair.
 - `SkJuxtOwn2` and `SkJuxtOwn3`: a component's own top-level juxtaposition beside String's.
 - `SkMaybe`: M1 to M11, through `Condition`-, `Maybe`- and `UniqueItem`-typed receivers.
-- `SkArr`, `SkRange`, `SkFilterMap`, `SkUniformInfer`, `SkUniformStrided`, `SkBigEmptyMax`, and `SkEmptySum` (row 424's `CastError`).
+- `SkArr`, `SkRange`, `SkFilterMap`, `SkUniformInfer`, `SkUniformStrided`, `SkBigEmptyMax`, and `SkEmptySum` (R-424's `CastError`).
 
 Changed only as the rung intends:
 
@@ -92,7 +92,7 @@ Changed only as the rung intends:
 The rung changes which generators are sequential, so `SkSeqThreads` (for loops writing a mutable `String`) also ran at `FORTRESS_THREADS=1` and in three runs at 4 on each tree. All eight outputs are identical.
 
 **Compiled.** The compile path reads the compiler's own library, which this rung does not edit.
-- `cprobes/SkCompiled.fss` compiled and run prints `C1  a 1`, `C2  a b`, `C4  Just(4)`, `C5  3`. Walk prints `C1 a1`, `C2 ab`, `C4 Just(4)`, `C5 3`. The strings differ only by row 76's inserted space.
+- `cprobes/SkCompiled.fss` compiled and run prints `C1  a 1`, `C2  a b`, `C4  Just(4)`, `C5  3`. Walk prints `C1 a1`, `C2 ab`, `C4 Just(4)`, `C5 3`. The strings differ only by R-76's inserted space.
 - `cprobes/SkCompiledLeft.fss` (`1 || "a"`) is refused when compiled, `(String, Object)->String is not applicable to an argument of type (IntLiteral, String)`; walk prints `D1 1a`. This is pre-existing: the compiler's `String` declares these operators with `self` on the left only (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:37-40`). It is outcome 4 of rule 4: `Specification/basic/operators/juxtameaning.tex` (its String rule) permits the program, and the repair lies outside this rung's scope.
 
 ## 6. The tests
@@ -107,7 +107,7 @@ On the base, by my own `walk-base.sh` runs:
 - `LibraryMeetDeclarations`: `PASS`;
 - `SequentialGeneratorMap`: `FAIL: a Boolean: false =/= a Boolean: true; a sequential mapped generator mapped again is sequential`;
 - `StringAvFlat`: `FAIL: J10/0:8.0 : RR64 =/= J10/0:8.0 : RR32`;
-- `FlatStringSplit`: the row-356 `ProgramError`;
+- `FlatStringSplit`: the R-356 `ProgramError`;
 - `BigMinMax`: the `Comprehension` unification error;
 - `XXXUniformDistributionRangeType`: `REACHED`, `Just(1)`, `PASS` (its missing expected failure).
 
@@ -126,18 +126,18 @@ The review-routed message matches the test's declarations and `overloading.tex:3
 - **Precedent.** The meet declarations follow `SimpleSeqFilterGenerator`, `SimpleMappedIndexed` and the array diamond. `copy`'s api form is the one departure (section 2). `meetRule` asks `fsp == gsp` (`OverloadingChecker.scala:508-509`), which confirms why all three juxtaposition declarations moved together.
 - **Competing declarations.** The corpora's own top-level juxtapositions all pass. Walk resolves juxtaposition through the environment (`interpreter/evaluator/Evaluator.java:655-685`).
 - **Decisions on record.** All followed. `cross` is rung O's by the record's own partition rule: its message shows the captured `F`.
-- **Record.** The FACTS entry's "26 slips retyped" is the stage's 26 return-type rows that went (R3 24, R2 2); the declarations retyped are 23. Row 483's note omits section 4 of this file.
+- **Record.** The FACTS entry's "26 slips retyped" is the stage's 26 return-type rows that went (R3 24, R2 2); the declarations retyped are 23. R-483's note omits section 4 of this file.
 
 ## 8. Stops met
 
 Both are met and both are lifted by `explorations/coordinator/POSITIONS.md:98`, "Reversible stops do not hold a batch."
 
-1. **A slip whose repair changes a value walk prints, left with a row.** `isLeftZero` (`Library/FortressLibrary.fss:122-123`) is left with provisional row 582, as the section prescribes.
+1. **A slip whose repair changes a value walk prints, left with a row.** `isLeftZero` (`Library/FortressLibrary.fss:122-123`) is left with provisional R-582, as the section prescribes.
 2. **The same stop, on slips the rung repaired although walk's output changes:**
-   - `avFlat` (`Library/String.fss:508`, row 531, which the section names as closed);
-   - `UniformDistribution` (`Library/Random.fss:370`, row 483, which the section names as closed);
+   - `avFlat` (`Library/String.fss:508`, R-531, which the section names as closed);
+   - `UniformDistribution` (`Library/Random.fss:370`, R-483, which the section names as closed);
    - `BIG MINMAX` (`Library/FortressLibrary.fss:3259-3260`);
-   - `split` (`Library/String.fss:317-318`, `Library/FlatString.fss:146-147`, row 356).
+   - `split` (`Library/String.fss:317-318`, `Library/FlatString.fss:146-147`, R-356).
 
 ## 9. Required corrections
 
@@ -148,9 +148,9 @@ Both are met and both are lifted by `explorations/coordinator/POSITIONS.md:98`, 
    - `StringAvFlat.fss`: replace its comment pointer the same way.
    - No assertion changes.
 4. **Home 2 for the checker's blind spot** (section 3). An expected-failure compiled test owed in this batch: `compiler_tests/XXX<topic>.fss` with its `.test` (`compile`, `compile_err_contains=Invalid overloading of +`), shown through `junit.sh`. Add it to REPORT section 6 and add its ledger row to record.md.
-5. **Home 2 for `UniformDistribution` over a strided range** (section 4). `tests/XXX<topic>.fss` asserts min `Just(2)` and max `Just(8)` for `UniformDistribution[\ZZ32\](2:8:3)`, shown through `harness-one.sh`. Row 483's note gains section 4's facts.
+5. **Home 2 for `UniformDistribution` over a strided range** (section 4). `tests/XXX<topic>.fss` asserts min `Just(2)` and max `Just(8)` for `UniformDistribution[\ZZ32\](2:8:3)`, shown through `harness-one.sh`. R-483's note gains section 4's facts.
 6. **String's four sibling families** (section 3). They get a ledger row, which is their home while no program can observe the refusal. REPORT section 4 names all four.
-7. **FACTS entry.** "26 slips retyped" becomes "23 declarations retyped (the stage's return-type rows 29 -> 3)".
+7. **FACTS entry.** "26 slips retyped" becomes "23 declarations retyped (the stage's return-type R-29 -> 3)".
 
 ## 10. For Pavol
 

@@ -1,6 +1,6 @@
 # Rung S: a superscript after a dotted access and after a parenthesised call
 
-- problem: a superscript after a dotted access is a bare `Syntax Error` on both paths (ledger row 84), and walk refuses a parenthesised call followed by `^T` (ledger row 158): explorations/fortress-gap-ledger.md:52, explorations/fortress-gap-ledger.md:67
+- problem: a superscript after a dotted access is a bare `Syntax Error` on both paths (ledger R-84), and walk refuses a parenthesised call followed by `^T` (ledger R-158): explorations/fortress-gap-ledger.md:52, explorations/fortress-gap-ledger.md:67
 - spec: "A tight juxtaposition is always left-associated if it contains any dot", and the reassociation's rule for an argument "immediately followed by a non-expression element": Specification/basic/operators/juxtameaning.tex:130
 - precedent: `MathPrimary`'s action, which the new alternative of `PrimaryItem` repeats with the dotted primary as the front (ProjectFortress/src/com/sun/fortress/parser/Expression.rats:478); for walk, the checker's reading of a parenthesised element as one expression element: ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Operators.scala:81
 - deviation: none from the specification's spelling; from the precedent, one: the dotted primary's own subscripts and calls stay inside `LeftAssociatedPrimary` and are not math items: ProjectFortress/src/com/sun/fortress/parser/Expression.rats:386
@@ -10,13 +10,13 @@ The worktree was seeded by `seed-worktree.sh` (exit 0) from `/home/user/fortress
 
 ## What changed and why
 
-1. **Walk, row 158.** `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:965-970`, in `forOpExpr`'s postfix branch: an operand that stands in parentheses (`NodeUtil.isParenthesized(arg)`) is evaluated as any operand. Before, the branch looked only at the operand's node: a tight juxtaposition went to `forTightJuxt(…, true)`, which refuses a function application (`Evaluator.java:1327-1332`, the lines after the edit), and an exponentiation was refused outright (`Evaluator.java:971-974`), whether or not parentheses stood around it. The specification's two static errors are about an element "immediately followed by a non-expression element" (`Specification/basic/operators/juxtameaning.tex:156-162`); a parenthesised expression is one expression element, and the grammar makes it a `Primary` that an `ExponentOp` may follow (`Specification/basic/expressions/operator-app.tex:29-32`). `forTightJuxt` itself is not changed: it is no longer reached for a parenthesised operand.
-2. **The parser, row 84.** `ProjectFortress/src/com/sun/fortress/parser/Expression.rats:380-400`, `PrimaryItem`: a `LeftAssociatedPrimary` is followed by `MathItem*`, and is the front of those items, built as `MathPrimary` builds its own: no item, the dotted primary itself; one item, `ExprFactory.simplifyMathPrimary` (an `OpExpr`, a `SubscriptExpr` or a tight `Juxt`); more, a `MathPrimary` node. `LeftAssociatedPrimary`, `MathPrimary`, `MathItem` and `Exponentiation` are not changed. `parser/Fortress.java` and `parser/templateparser/TemplateParser.java` are the two parsers that the build generates from the grammar; `PreFortress.java` did not change. The template parser's grammar modifies the modules of `parser/*.rats` and has no copy of `PrimaryItem` to edit (`parser/templateparser/Expression.rats:15-52`).
+1. **Walk, R-158.** `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:965-970`, in `forOpExpr`'s postfix branch: an operand that stands in parentheses (`NodeUtil.isParenthesized(arg)`) is evaluated as any operand. Before, the branch looked only at the operand's node: a tight juxtaposition went to `forTightJuxt(…, true)`, which refuses a function application (`Evaluator.java:1327-1332`, the lines after the edit), and an exponentiation was refused outright (`Evaluator.java:971-974`), whether or not parentheses stood around it. The specification's two static errors are about an element "immediately followed by a non-expression element" (`Specification/basic/operators/juxtameaning.tex:156-162`); a parenthesised expression is one expression element, and the grammar makes it a `Primary` that an `ExponentOp` may follow (`Specification/basic/expressions/operator-app.tex:29-32`). `forTightJuxt` itself is not changed: it is no longer reached for a parenthesised operand.
+2. **The parser, R-84.** `ProjectFortress/src/com/sun/fortress/parser/Expression.rats:380-400`, `PrimaryItem`: a `LeftAssociatedPrimary` is followed by `MathItem*`, and is the front of those items, built as `MathPrimary` builds its own: no item, the dotted primary itself; one item, `ExprFactory.simplifyMathPrimary` (an `OpExpr`, a `SubscriptExpr` or a tight `Juxt`); more, a `MathPrimary` node. `LeftAssociatedPrimary`, `MathPrimary`, `MathItem` and `Exponentiation` are not changed. `parser/Fortress.java` and `parser/templateparser/TemplateParser.java` are the two parsers that the build generates from the grammar; `PreFortress.java` did not change. The template parser's grammar modifies the modules of `parser/*.rats` and has no copy of `PrimaryItem` to edit (`parser/templateparser/Expression.rats:15-52`).
 3. **Nothing in the checker or the code generator.** The new trees are node kinds that both already take (below, "The trees").
 
 ## The failing runs and the passing runs
 
-Row 158, walk, on the base's code (before the first build of an edit), 2026-11-16T01:35:48Z:
+R-158, walk, on the base's code (before the first build of an edit), 2026-11-16T01:35:48Z:
 
     explorations/compile-ladder/rung-inference-walk/harness-one.sh $PWD/tmp/h1 ProjectFortress/tests/SuperscriptAfterParenthesisedCall.fss ProjectFortress/tests/SuperscriptAfterCallRefused.fss ProjectFortress/tests/SuperscriptAfterCallRefused.test
     # harness-one 2026-11-16T01:35:48Z; tree db352c1776; ...
@@ -26,14 +26,14 @@ Row 158, walk, on the base's code (before the first build of an edit), 2026-11-1
      OK Saw expected refusal at load
     Tests run: 2,  Failures: 1,  Errors: 0
 
-Row 84, walk, in the worktree with the walk edit built and the grammar still the base's, 2026-11-16T01:39:41Z:
+R-84, walk, in the worktree with the walk edit built and the grammar still the base's, 2026-11-16T01:39:41Z:
 
     explorations/compile-ladder/rung-inference-walk/harness-one.sh $PWD/tmp/h1 ProjectFortress/tests/SuperscriptAfterDottedAccess.fss
     com.sun.fortress.exceptions.ProgramError: nulltmp/h1/tests/SuperscriptAfterDottedAccess.fss:33:29:
         Syntax Error
     Tests run: 1,  Failures: 1,  Errors: 0
 
-Row 84, compiled, on the base build through the old code's harness:
+R-84, compiled, on the base build through the old code's harness:
 
     explorations/coordinator/tools/old-fortress.sh /home/user/fortress-base33 $PWD/tmp/old-caches junit $PWD/ProjectFortress/compiler_tests/SuperscriptAfterDottedAccessCompiled.test
     . link .../compiler_tests/SuperscriptAfterDottedAccessCompiled .../SuperscriptAfterDottedAccessCompiled.fss:33:29:
@@ -41,7 +41,7 @@ Row 84, compiled, on the base build through the old code's harness:
     File SuperscriptAfterDottedAccessCompiled.fss has 1 error.
     Tests run: 2,  Failures: 2,  Errors: 0
 
-The compiled guard of row 158's forms passes on the base, as the section says it must (`junit.sh base … SuperscriptAfterParenthesisedCallCompiled.test XXXSuperscriptAfterCallRefusedCompiled.test`, 2026-11-16T01:36:15Z: `OK (3 tests)`).
+The compiled guard of R-158's forms passes on the base, as the section says it must (`junit.sh base … SuperscriptAfterParenthesisedCallCompiled.test XXXSuperscriptAfterCallRefusedCompiled.test`, 2026-11-16T01:36:15Z: `OK (3 tests)`).
 
 After the last change of code (the grammar's build ended 01:40), walk:
 
@@ -103,8 +103,8 @@ The compiled path compiles and runs each, with walk's values: the program prints
 
 ## Where the fix belongs, and the precedent search
 
-- The parser is the place for row 84: the row's notes name the gap in `PrimaryItem` and `LeftAssociatedPrimary`, and the specification's grammar gives `Primary ^ Exponent`, `Primary ExponentOp`, `Primary LeftEncloser … RightEncloser`, `Primary ArgExpr` and `Primary Primary` where `Primary.Id` is itself a `Primary` (`Specification/appendices/grammars/concrete-syntax.tex:937-953`). So every math item may follow a dotted primary, not the superscript alone.
-- Walk's postfix branch is the place for row 158: the row's notes name `Evaluator.java:970-971`. The checker already reads a parenthesised element as an expression element (`scala_src/typechecker/impls/Operators.scala:76-85`), which is why the compiled path ran the three forms.
+- The parser is the place for R-84: the row's notes name the gap in `PrimaryItem` and `LeftAssociatedPrimary`, and the specification's grammar gives `Primary ^ Exponent`, `Primary ExponentOp`, `Primary LeftEncloser … RightEncloser`, `Primary ArgExpr` and `Primary Primary` where `Primary.Id` is itself a `Primary` (`Specification/appendices/grammars/concrete-syntax.tex:937-953`). So every math item may follow a dotted primary, not the superscript alone.
+- Walk's postfix branch is the place for R-158: the row's notes name `Evaluator.java:970-971`. The checker already reads a parenthesised element as an expression element (`scala_src/typechecker/impls/Operators.scala:76-85`), which is why the compiled path ran the three forms.
 - Precedent in the file: one. `MathPrimary` (`Expression.rats:478-488`) is the only production that attaches math items to a front; `ExprFactory.simplifyMathPrimary` and `makeMathPrimary` have no other caller in the grammar (`grep -n "simplifyMathPrimary\|makeMathPrimary" parser/*.rats`: lines 394, 396, 485, 487 after the edit).
 - No earlier repair of this defect: neither row had a reproducer, and neither grammar production nor walk's branch was edited for it before (`git log --oneline -i --grep='row 84\|row 158'` lists only record commits).
 
@@ -112,7 +112,7 @@ The compiled path compiles and runs each, with walk's values: the program prints
 
 - `p.wq^T` is `(p.wq)^T`, and `a.m(x)^T` is `(a.m(x))^T`: `Specification/basic/operators/juxtameaning.tex:130-131`; fork S1.
 - `(f(x))^T` is an operator application: `Specification/basic/expressions/operator-app.tex:29-32`; the static error is only for an argument "immediately followed by a non-expression element" (`juxtameaning.tex:156-162`).
-- `f(x)^T` stays a static error on both paths: fork S2, row 144. The tests pin both messages.
+- `f(x)^T` stays a static error on both paths: fork S2, R-144. The tests pin both messages.
 - `Specification/basic/expressions/operator-app.tex:72`, the note "The following examples are not yet working": no example of its list holds a dotted access, a postfix operator or a parenthesised call followed by a superscript, so the change moves none of them, and the note is not changed. I ran none of them.
 
 ## Programs run old against new
@@ -155,7 +155,7 @@ None. `grep -rn -i "superscript\|non-expression element\|\^T" Specification/appe
 
 ## Points to report reached
 
-1. Each form of rows 84 and 158 fails on the base and passes after on each path, and `f(x)^T` is still refused on both, with its messages: the table above; `ProjectFortress/tests/SuperscriptAfterDottedAccess.fss:42-60`, `ProjectFortress/tests/SuperscriptAfterParenthesisedCall.fss:24-29`, `ProjectFortress/tests/SuperscriptAfterCallRefused.test:1`, `ProjectFortress/compiler_tests/XXXSuperscriptAfterCallRefusedCompiled.test:3`.
+1. Each form of R-84 and R-158 fails on the base and passes after on each path, and `f(x)^T` is still refused on both, with its messages: the table above; `ProjectFortress/tests/SuperscriptAfterDottedAccess.fss:42-60`, `ProjectFortress/tests/SuperscriptAfterParenthesisedCall.fss:24-29`, `ProjectFortress/tests/SuperscriptAfterCallRefused.test:1`, `ProjectFortress/compiler_tests/XXXSuperscriptAfterCallRefusedCompiled.test:3`.
 2. The trees: above.
 3. Existing tests whose verdict, output or pinned message changed: none.
 4. The count and distance tables: 0 and 0, `#crash none`, on `21045c6c65`.
@@ -172,12 +172,12 @@ No reserved point is reached: no model line is changed, `f(x)^T` is accepted on 
 3. **Walk: the test of parentheses stands before the three cases of the postfix branch,** so `(a^b)!` and `(f(x)^y)!` are freed with `(f(x))^T`. Way not taken: the test inside `forTightJuxt` only, which frees the call and leaves `(d^3)!` refused; the cause is one, the branch ignoring the parentheses, and the checker accepts both. Evidence: on the base `(d^3)!` is refused under walk and the compiled guard passes.
 4. **The compiled refusal of `f(3)^T` is an `XXX`-named `.test` over a plain component,** after `compiler_tests/XXXNumeralWhereRefusedCompiled.test`. Way not taken: a plain `.test` with `compile_err_contains`, which the harness reports red on any `FAIL` in the compile's output (the run of 01:36:15Z).
 5. **The demos and the model's quick checks were run** though the section does not list them: the skill asks for the demos after an edit of the parser, and the batch's invariant is the quick checks.
-6. **Row 1 gets a note and its compiled half a new row,** not a repair: `x[5]^2` is an expression without a dot, outside the rung.
+6. **R-1 gets a note and its compiled half a new row,** not a repair: `x[5]^2` is an expression without a dot, outside the rung.
 
 ## A defect measured, and its home
 
-- **`x[5]^2` on the compiled path** stops the compile: '** bug! Result of typechecking still contains intermediate nodes.' Measured on the edit for `x[5]^2` and `(B.f())[5]^2`, which hold no dot outside parentheses and so parse as on the base; the dotted `B.f()[5]^2` now reaches the same failure instead of a `Syntax Error`. Under walk the same forms fail as row 1 says ("Unification error: Closure/Constructor for _[_] param 1 (i:ZZ32) got arg ()"). Home 2: deferred, and the specification settles it (`juxtameaning.tex`, "Juxtaposition": only an exponentiation followed by a subscripting or an exponentiation is an error). The gated `XXX` test is `ProjectFortress/compiler_tests/XXXSubscriptThenSuperscriptCompiled.test`; the new row is row 1005 in record.md. Walk's half is row 1, which has no test; this rung adds none, since the row is not its own, and gives the row a note.
-- Rows 84 and 158: home 1, the assertions of the plain tests above.
+- **`x[5]^2` on the compiled path** stops the compile: '** bug! Result of typechecking still contains intermediate nodes.' Measured on the edit for `x[5]^2` and `(B.f())[5]^2`, which hold no dot outside parentheses and so parse as on the base; the dotted `B.f()[5]^2` now reaches the same failure instead of a `Syntax Error`. Under walk the same forms fail as R-1 says ("Unification error: Closure/Constructor for _[_] param 1 (i:ZZ32) got arg ()"). Home 2: deferred, and the specification settles it (`juxtameaning.tex`, "Juxtaposition": only an exponentiation followed by a subscripting or an exponentiation is an error). The gated `XXX` test is `ProjectFortress/compiler_tests/XXXSubscriptThenSuperscriptCompiled.test`; the new row is R-1005 in record.md. Walk's half is R-1, which has no test; this rung adds none, since the row is not its own, and gives the row a note.
+- R-84 and R-158: home 1, the assertions of the plain tests above.
 
 ## Commands worked out
 

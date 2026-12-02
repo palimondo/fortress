@@ -64,8 +64,8 @@ Each agent below is listed with its tier, what it reads, its prompt in summary, 
 - **check:NG** (Opus, one, after both library workers).
   - Reads: both briefs' check paragraphs, section 4 of the record, both reports, both diffs, both checks lists, the landed tables and the workers' after-tables.
   - Prompt:
-    - Test first for rows 590 and 602 and the two new walk tests.
-    - The stage as the test: before and after compared with `compare.sh`, the sites mapped through each diff (row 577), each class named, the 18 sites of the drop among them.
+    - Test first for R-590 and R-602 and the two new walk tests.
+    - The stage as the test: before and after compared with `compare.sh`, the sites mapped through each diff (R-577), each class named, the 18 sites of the drop among them.
     - Every hunk inside its own rung's sections, as section 4 gives them.
     - The drop read against `de22fd928^`.
     - Each repair against the library's precedent, one precedent found by the checker itself among them.
@@ -219,11 +219,11 @@ ${JSON.stringify(w)}`
 const checkLibraryPrompt = (n, g) => `You are the checker of rungs N and G of climb batch 10 of the Fortress revival, together. Both repair one-off slips of the one library, on disjoint sections of Library/FortressLibrary, by one standard, the library's own practice; judge both by it. A rung whose summary below is null was dropped; check the other. You build nothing and rerun no stage or suite.
 Read: both briefs (${SECTION('N')} and ${SECTION('G')}), above all "For the skeptic", "Stops" and "Files it may touch"; section 4 of the record (git show ${BASE}:${RECORD} | awk '/^## 4\\./{p=1} /^## 5\\./{exit} p'); both reports; both diffs against ${BASE}.
 Check:
-1. Test first for N's promoted tests (rows 590 and 602) and both new walk tests, from git log and python3 explorations/coordinator/tools/test-first-trace.py <branch> (tool results only). The stage is the test: the before is ${COMPARANDS}/ and explorations/compile-ladder/gate/distance-sites.tsv, the after each worker's tmp/distance-after.txt and errors.tsv. Compare them with explorations/coordinator/tools/distance/compare.sh and map the after's sites through each diff (row 577): each class's rows named, the totals against the reports, the 18 of N's drop among them.
+1. Test first for N's promoted tests (R-590 and R-602) and both new walk tests, from git log and python3 explorations/coordinator/tools/test-first-trace.py <branch> (tool results only). The stage is the test: the before is ${COMPARANDS}/ and explorations/compile-ladder/gate/distance-sites.tsv, the after each worker's tmp/distance-after.txt and errors.tsv. Compare them with explorations/coordinator/tools/distance/compare.sh and map the after's sites through each diff (R-577): each class's rows named, the totals against the reports, the 18 of N's drop among them.
 2. Ownership: every hunk (git diff -U0) inside its own rung's sections and declarations as section 4 gives them on the base, none in the other's; no team test line changed; no line of the model.
 3. N's drop: the three declarations against git show de22fd928^:<file>.
 4. Each repair against the precedent its report cites and one you find yourself in the library. A cast routed round the checker, a device that states an exclusion false of a library type, a team declaration removed, or a declared type that changes which declaration walk runs, is a finding.
-5. Programs of your own under walk, at most eight, calling repaired declarations: the new code in each rung's worktree (walk needs no build after a library edit; private caches as above), the old with explorations/coordinator/tools/old-fortress.sh ${BASE_BUILD} <worktree>/tmp/old-caches <program>. A value walk prints that changed, other than row 590's catch and row 602's shifts, is a finding.
+5. Programs of your own under walk, at most eight, calling repaired declarations: the new code in each rung's worktree (walk needs no build after a library edit; private caches as above), the old with explorations/coordinator/tools/old-fortress.sh ${BASE_BUILD} <worktree>/tmp/old-caches <program>. A value walk prints that changed, other than R-590's catch and R-602's shifts, is a finding.
 6. Each site left, with its row.
 You may commit text-only corrections on a rung's own branch and push them. Return one verdict per rung, and what you saw across the two.
 ${MACHINE('<the rung worktree you run in>')}
@@ -535,7 +535,7 @@ The harness runs two agents at a time, so the wall time is about half the sum of
 - **The checks.** W 55, C 70, N with G 70 minutes: about 195. They start as slots free, and with the calls issued in order the workers take the slots first.
 - **The repairs.** About 60 minutes each, 1.4 expected; a ruling 25; a second repair 45.
 - **Integrator and reviewer together, about 55 minutes.**
-  - The integrator: merge and rows 10, then the clean build and the gate, 25 to 35 minutes in the background, while it writes the records.
+  - The integrator: merge and R-10, then the clean build and the gate, 25 to 35 minutes in the background, while it writes the records.
   - The reviewer: about 50 minutes beside it.
 - **The lander: 10 to 15 minutes.** A red gate adds 60 to 90.
 

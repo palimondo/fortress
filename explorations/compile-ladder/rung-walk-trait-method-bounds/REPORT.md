@@ -1,25 +1,25 @@
-<!-- Rung W of climb batch 18: walk reads the bounds and coercion targets of a generic method that a trait declares in the trait's method environment (way A of the row 766 probe, rows 766 and 765), and walk's load check names the overloading rule that refuses a pair it reads on its declared domains. Base db8fecd22; branch wip/rung-walk-trait-method-bounds; code commit 5c5dee93d. -->
+<!-- Rung W of climb batch 18: walk reads the bounds and coercion targets of a generic method that a trait declares in the trait's method environment (way A of the R-766 probe, R-766 and R-765), and walk's load check names the overloading rule that refuses a pair it reads on its declared domains. Base db8fecd22; branch wip/rung-walk-trait-method-bounds; code commit 5c5dee93d. -->
 
 # Rung W of climb batch 18: a trait's generic method's bounds, and the rule that refuses a generic pair
 
-- problem: the batch 17 landing review's finding 1, row 766 against P-46, P-48 and P-74, and its finding 3, the refusal that names the rule P-45 removed (`explorations/reviews/batch-17-review.md:13-30`, `:39-44`).
+- problem: the batch 17 landing review's finding 1, R-766 against P-46, P-48 and P-74, and its finding 3, the refusal that names the rule P-45 removed (`explorations/reviews/batch-17-review.md:13-30`, `:39-44`).
 - spec: `Specification/basic/inference.tex:47-180` ("The Static Arguments of a Call": the narrowest type into which every argument converts, the bound where nothing fixes a type parameter, never `BottomType`, `:81-106`); the three rules by name, `Specification/advanced/overloading.tex:531-564` ("Declarations with Static Parameters").
 - precedent: a trait's method's instances evaluate their types in the trait's method environment, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericMethod.java:69` and `TraitMethod.java:29-31`, and batch 17's call path passes that environment (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/DottedMethodApplication.java:179`); walk's own refusal form, "Overloading of X and Y fails ...", `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:607-654` at 5c5dee93d (`describeOverloadingFailure`).
 - deviation: `TraitGenericMethodInference` asserts two values beyond the patch's text, the `ZZ32`-with-`RR64` call (`ProjectFortress/tests/TraitGenericMethodInference.fss:63-64`).
-- deviation: the Return Type and Meet messages say "not found", since walk's reading of the two rules is narrower than the rules in known places (rows 539, 550, 416, 779) (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:822-834`).
+- deviation: the Return Type and Meet messages say "not found", since walk's reading of the two rules is narrower than the rules in known places (R-539, R-550, R-416, R-779) (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:822-834`).
 - deviation: the No Duplicates Rule keeps walk's message without the rule's name, as the brief asks (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:820-821`).
 - historical: `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericMethod.java`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java`, `Specification/basic/inference.tex`, `Specification/appendices/changes.tex` (each in `a874948ac`; no line the team wrote is changed: `git blame db8fecd22` gives revival commits for every changed line).
 
 ## 1. What changed and why
 
-**Rows 766 and 765 (way A, taken as it is).** A trait's generic method is a `GenericMethod` whose own environment is the trait's member environment, which has no parent, and whose `evaluationEnv` is the trait's method environment, where its instances bind and evaluate their types (the probe, section 2). The inference with coercion read the method's bounds and its arguments' coercion targets in the member environment, where the coercion lookup throws. It then fell back to unification (the join, with no argument converted), and a bound that failed to evaluate left its type parameter at `BottomType`. The probe's `way-a.patch` was applied with `git apply --include='ProjectFortress/src/*'` and not changed:
+**R-766 and R-765 (way A, taken as it is).** A trait's generic method is a `GenericMethod` whose own environment is the trait's member environment, which has no parent, and whose `evaluationEnv` is the trait's method environment, where its instances bind and evaluate their types (the probe, section 2). The inference with coercion read the method's bounds and its arguments' coercion targets in the member environment, where the coercion lookup throws. It then fell back to unification (the join, with no argument converted), and a bound that failed to evaluate left its type parameter at `BottomType`. The probe's `way-a.patch` was applied with `git apply --include='ProjectFortress/src/*'` and not changed:
 
 - `GenericMethod.getTypeEnv()` (`GenericMethod.java:106`): `evaluationEnv` for a trait's method, `getWithin()` otherwise.
 - `EvaluatorBase.declarationEnv(g)` (`EvaluatorBase.java:512`): `getTypeEnv()` for a `GenericMethod`, `getWithin()` for any other generic.
 - Read there: the bound at the instances (`boundAtInstances`, `:491`), the bounds of the inference with coercion (`:567`) and the coercion targets in `narrowest`'s two calls (`:646`, `:651`).
 - `inferByUnification` (`:886`, the base's `:875`) still reads `getWithin()` (the record's call 1).
 
-The same reading repairs row 765: on a `Square`, the inherited generic functional method `describe[\T extends Shape\](self, x: T)` is chosen beside the object's plain `describe(self, x: Circle)`, as the probe measured.
+The same reading repairs R-765: on a `Square`, the inherited generic functional method `describe[\T extends Shape\](self, x: T)` is chosen beside the object's plain `describe(self, x: Circle)`, as the probe measured.
 
 **The message.** `validOnDeclaredDomains` and `genericPairValid` return a `DomainReading` in place of a boolean (`OverloadedFunction.java:766`, `:808-814`, `:891`). The reading is one of: valid; refused by the No Duplicates Rule, by the Return Type Rule with the first or the second of the pair the more specific, or by the Meet Rule; or not read on the declared domains. `completeOverloadingCheck` (`:530-541`) raises the rule's message for a refused reading, after the second chance that `overlapCovered` gives as before. `ruleFailure` (`:817-839`) writes the message:
 
@@ -65,7 +65,7 @@ The tests:
 - The six tests keyed on the old message, rekeyed (section 3).
 - `ProjectFortress/tests/GenericBesidePlainReturnRuleWalk.fss` and `.test`: `f[\T extends Shape\](x: T): Box[\T\]` beside `f(x: Round): Box[\Round\]`, keyed "fails the Return Type Rule". It covers the generic-beside-plain branch of `validOnDeclaredDomains`, which no key covered.
 - `ProjectFortress/tests/GenericBesidePlainNoMeetWalk.fss` and `.test`: `g[\T extends A\](x: T)` beside `g(x: B)`, with `C extends { A, B }`, keyed "fails the Meet Rule".
-- `ProjectFortress/tests/XXXGenericFunctionalMethodsNestedWalk.fss`, a new expected failure for row 779 (section 11).
+- `ProjectFortress/tests/XXXGenericFunctionalMethodsNestedWalk.fss`, a new expected failure for R-779 (section 11).
 
 ## 3. The tests keyed on the old message, and the pairs that keep it
 
@@ -86,7 +86,7 @@ I also ran directly, on the old code and the new, every expected-failure test th
     old: with generic type, at least one pair of parameters must have excluding types
     new: Overloading of m[\Q extends Num\](y:Seq[\Q\]):... and m[\P\](x:ArraySeq[\P\]):... fails the Meet Rule: neither is found to be more specific than the other or to exclude it, ...
 
-- Changed: `XXXGenericBesidePlainReturnParam` (row 550) and `XXXGenericBesidePlainReturnRule` now name the Return Type Rule; `XXXGenericPairExcludesTogetherWalk` (row 740) and `XXXOverloadExistentialMeetWalk` (row 539) now name the Meet Rule.
+- Changed: `XXXGenericBesidePlainReturnParam` (R-550) and `XXXGenericBesidePlainReturnRule` now name the Return Type Rule; `XXXGenericPairExcludesTogetherWalk` (R-740) and `XXXOverloadExistentialMeetWalk` (R-539) now name the Meet Rule.
 - Kept:
   - `XXXComprisesCoverReturnWrong` and `XXXsubtypeRuleResultFail`: "the first result is not a subtype of the second".
   - `XXXComprisesMeetUncoveredWalk` and `XXXNatSizeExclusionWalk`: "are unrelated".
@@ -100,7 +100,7 @@ After the change, no gated walk test gives the old message "with generic type, a
     v[\T extends Shape\](x:T...):FortressLibrary.StringRestPair.fss:8:1-49 has a parameter
     with generic type, at least one pair of parameters must have excluding types
 
-Two pairs outside the tests changed too. F-155's pair `h[\I\](a: Array[\RR64,I\])` beside `h[\J\](a: Array[\ZZ32,J\])` gave the old message and now gives "fails the Meet Rule". So does row 219's probe `explorations/apl/rung-1/r07_edge.fss` (`tally[\nat s\](v: Array1[\Char,0,s\])` beside `tally[\nat s\](v: Vector[\RR64,s\])`).
+Two pairs outside the tests changed too. F-155's pair `h[\I\](a: Array[\RR64,I\])` beside `h[\J\](a: Array[\ZZ32,J\])` gave the old message and now gives "fails the Meet Rule". So does R-219's probe `explorations/apl/rung-1/r07_edge.fss` (`tally[\nat s\](v: Array1[\Char,0,s\])` beside `tally[\nat s\](v: Vector[\RR64,s\])`).
 
 ## 4. Values old against new
 
@@ -177,21 +177,21 @@ The chapter already infers a method's static arguments with coercion and at its 
 
 Edited, in the revision form. Walk's box is itself a `\revision` callout, and Appendix I's entry "The inference of a call's static arguments" is its entry:
 
-- `Specification/basic/inference.tex:291-293` at db8fecd22, row 765: "Where an object declares a plain functional method beside a generic one of the same name that it inherits from a trait, a call that only the generic one fits finds no overload". Removed.
-- `Specification/basic/inference.tex:299-304` at db8fecd22, row 766: "A generic dotted method that a trait declares it instantiates without reading the bounds where they are declared: ...". Now (`:296-298`): "It reads the bounds of a generic method that a trait declares, and the types into which the arguments convert, where the trait declares the method, as it reads those of a method that an object declares."
-- `Specification/basic/inference.tex:422-424` at db8fecd22: "except a bounded one of a method that a trait declares, which it instantiates at \TYP{BottomType} (row~766)". Now "a method that a trait declares among them" (`:417`).
-- `Specification/appendices/changes.tex:2162-2164` and `:2172-2177` at db8fecd22. Now in the entry's dated form (`:2162-2164`, `:2172-2182`): "was not chosen ... (row~765), until 18~October 2026" and "Until 18~October 2026 it instantiated ... (row~766). Since then it reads the bounds ...".
+- `Specification/basic/inference.tex:291-293` at db8fecd22, R-765: "Where an object declares a plain functional method beside a generic one of the same name that it inherits from a trait, a call that only the generic one fits finds no overload". Removed.
+- `Specification/basic/inference.tex:299-304` at db8fecd22, R-766: "A generic dotted method that a trait declares it instantiates without reading the bounds where they are declared: ...". Now (`:296-298`): "It reads the bounds of a generic method that a trait declares, and the types into which the arguments convert, where the trait declares the method, as it reads those of a method that an object declares."
+- `Specification/basic/inference.tex:422-424` at db8fecd22: "except a bounded one of a method that a trait declares, which it instantiates at \TYP{BottomType} (R-766)". Now "a method that a trait declares among them" (`:417`).
+- `Specification/appendices/changes.tex:2162-2164` and `:2172-2177` at db8fecd22. Now in the entry's dated form (`:2162-2164`, `:2172-2182`): "was not chosen ... (R-765), until 18~October 2026" and "Until 18~October 2026 it instantiated ... (R-766). Since then it reads the bounds ...".
 
 Made false and not edited, for the gather (record.md, "For FACTS" and "Revival change"):
 
-- FACTS F-253, its sentence "A method that a trait declares is the exception: ... takes `BottomType` (row 766, `XXXTraitGenericMethodInference`)".
+- FACTS F-253, its sentence "A method that a trait declares is the exception: ... takes `BottomType` (R-766, `XXXTraitGenericMethodInference`)".
 - FACTS F-252, "otherwise the pair is refused, 'at least one pair of parameters must have excluding types'": the refusal now says "fails the Return Type Rule".
 - FACTS F-238, "otherwise refused, 'with generic type, at least one pair of parameters must have excluding types' (F-155)": now "fails the Meet Rule".
-- FACTS F-155, "The message is 'at least one pair of parameters must have excluding types' (row 416), as for `h[\I\](a: Array[\RR64,I\])` beside `h[\J\](a: Array[\ZZ32,J\])`": now "fails the Meet Rule".
-- The skill's `references/revival-changes.md:148`, its last sentence: "A generic method that a trait declares is still instantiated without coercion and without its bound (ledger row 766)."
-- The notes of ledger rows 219, 539, 550, 713 and 740 quote the old message, and so does row 539's claim; each pair now gives the rule's message (section 3; row 713's pair measured by the skeptic, SKEPTIC.md section 4); their notes have no room left (section 11). Row 297's notes quote it too; it has no reproducer, so it was not measured.
+- FACTS F-155, "The message is 'at least one pair of parameters must have excluding types' (R-416), as for `h[\I\](a: Array[\RR64,I\])` beside `h[\J\](a: Array[\ZZ32,J\])`": now "fails the Meet Rule".
+- The skill's `references/revival-changes.md:148`, its last sentence: "A generic method that a trait declares is still instantiated without coercion and without its bound (ledger R-766)."
+- The notes of ledger R-219, R-539, R-550, R-713 and R-740 quote the old message, and so does R-539's claim; each pair now gives the rule's message (section 3; R-713's pair measured by the skeptic, SKEPTIC.md section 4); their notes have no room left (section 11). R-297's notes quote it too; it has no reproducer, so it was not measured.
 
-Not made false: the rest of walk's box, and the skill's `interpreter.md:38` ("It loads them only if the No Duplicates Rule, the Meet Rule and the return-type rule hold there"). Walk's box does not name row 779, a departure that holds before and after this change (section 11).
+Not made false: the rest of walk's box, and the skill's `interpreter.md:38` ("It loads them only if the No Duplicates Rule, the Meet Rule and the return-type rule hold there"). Walk's box does not name R-779, a departure that holds before and after this change (section 11).
 
 ## 9. Points to report
 
@@ -211,28 +211,28 @@ Not made false: the rest of walk's box, and the skill's `interpreter.md:38` ("It
 4. **The rule carried out by an enum that the two methods return** (`DomainReading`), with both methods keeping their names, which F-252 and ledger notes cite. Not taken: a field set beside a boolean (the helpers are static, so a shared field is unsafe), new methods under new names, or a second reading after a refusal.
 5. **Every pair that `validOnDeclaredDomains` reads and refuses names its rule, a generic beside a plain declaration too**, not only the pairs whose check printed "with generic type". Such a pair whose check found one parameter more specific and another less specific got "(first) ... is more specific ... but ... less specific", though the declared-domain reading refused it by the Return Type or the Meet Rule. A pair that is not read keeps today's message.
 6. **The rule's message raised after `overlapCovered`'s second chance**, as the old refusal was, not before it, so that which pairs load does not change.
-7. **"Not found" in the Return Type and Meet messages**, not a flat claim that the rule fails. Walk refuses valid pairs in rows 539, 550, 416 and 779, where a flat message would be false.
+7. **"Not found" in the Return Type and Meet messages**, not a flat claim that the rule fails. Walk refuses valid pairs in R-539, R-550, R-416 and R-779, where a flat message would be false.
 8. **Two more assertions in `TraitGenericMethodInference`** (the `ZZ32`-with-`RR64` call), not the patch's text alone. `RR64`'s coercion from `ZZ32` is a coercion target of its own (P-74), and the call is in the probe's table.
 9. **Two new refusal tests for the generic-beside-plain branch**, not none: no key covered that branch of `validOnDeclaredDomains`, and its messages change.
-10. **Row 779 recorded as an expected failure (home 2)**, not repaired. The repair belongs in the declared-domain reading of functional methods, beyond the brief's three changes, and the brief keeps `inferByUnification`, which `instanceHolding` calls, as it is.
-11. **Walk's box: the row 765 sentence removed, and the row 766 sentence replaced by what walk now does**; Appendix I rewritten in the entry's dated form. Row 779 is not added to the box: the brief names the lines this rung edits, and the gather corrects the rest.
+10. **R-779 recorded as an expected failure (home 2)**, not repaired. The repair belongs in the declared-domain reading of functional methods, beyond the brief's three changes, and the brief keeps `inferByUnification`, which `instanceHolding` calls, as it is.
+11. **Walk's box: the R-765 sentence removed, and the R-766 sentence replaced by what walk now does**; Appendix I rewritten in the entry's dated form. R-779 is not added to the box: the brief names the lines this rung edits, and the gather corrects the rest.
 
 ## 11. Defects and their homes
 
-- **Row 766**, a trait's generic dotted method instantiated without its bounds and coercions: home 1, `TraitGenericMethodInference` (promoted).
-- **Row 765**, an inherited generic functional method beside an object's plain one: home 1, `InheritedGenericFunctionalMethodBesidePlain` (promoted).
+- **R-766**, a trait's generic dotted method instantiated without its bounds and coercions: home 1, `TraitGenericMethodInference` (promoted).
+- **R-765**, an inherited generic functional method beside an object's plain one: home 1, `InheritedGenericFunctionalMethodBesidePlain` (promoted).
 - **The refusal of a generic pair with the message of the rule P-45 removed** (the review's finding 3, no row): home 1, the six rekeyed tests and `GenericBesidePlainReturnRuleWalk` and `GenericBesidePlainNoMeetWalk`.
-- **Row 779, new.** Walk refuses at load two generic functional methods of a trait, `which[\T extends Shape\](self, x: T)` beside `which[\U extends Round\](self, x: U)`. The pair is a valid overloading by the Return Type Rule, and the same two top-level functions load, with a call taking the more specific.
+- **R-779, new.** Walk refuses at load two generic functional methods of a trait, `which[\T extends Shape\](self, x: T)` beside `which[\U extends Round\](self, x: U)`. The pair is a valid overloading by the Return Type Rule, and the same two top-level functions load, with a call taking the more specific.
   - Measured on old and new code: `TopIdentPair.fss` prints `round` and `shape`; `FunctionalIdentPair.fss` is refused, on the old code with "with generic type, ..." and on the new with "fails the Meet Rule".
   - The same pair declared in an object, or with `T` unbounded, is refused the same way.
-  - The compiled path stops at compile with row 724's `ClassCastException: class com.sun.fortress.compiler.index.FunctionalMethod cannot be cast to class com.sun.fortress.compiler.index.Method` (measured on the old code; the rung does not change the compiled path).
+  - The compiled path stops at compile with R-724's `ClassCastException: class com.sun.fortress.compiler.index.FunctionalMethod cannot be cast to class com.sun.fortress.compiler.index.Method` (measured on the old code; the rung does not change the compiled path).
   - Home 2, since the specification settles it (`Specification/advanced/overloading.tex:531-564` and its allowed `ident` pair at `:608-615`): `ProjectFortress/tests/XXXGenericFunctionalMethodsNestedWalk.fss`, and a new row.
-- **Row 772**, the compiled path's `Box[Object]` at a `ZZ32` and an `RR64`: not changed. Walk's side now gives `Box[\RR64\]` with the `ZZ32` converted (`TraitGenericMethodInference.fss:63-64`).
+- **R-772**, the compiled path's `Box[Object]` at a `ZZ32` and an `RR64`: not changed. Walk's side now gives `Box[\RR64\]` with the `ZZ32` converted (`TraitGenericMethodInference.fss:63-64`).
 
 The ledger rows whose notes the change reaches, and their room (row length, then notes length, at db8fecd22):
 
-- Rows 21 (853, 533) and 772 (957, 424) take a note.
-- Rows 364 (1189), 416 (1179), 219 (1167), 539 (1186, notes 701), 550 (1144), 713 (1171) and 740 (1161) have no room left, so record.md gives their text for a rewrite and adds nothing.
+- R-21 (853, 533) and 772 (957, 424) take a note.
+- R-364 (1189), 416 (1179), 219 (1167), 539 (1186, notes 701), 550 (1144), 713 (1171) and 740 (1161) have no room left, so record.md gives their text for a rewrite and adds nothing.
 
 ## 12. Commands
 

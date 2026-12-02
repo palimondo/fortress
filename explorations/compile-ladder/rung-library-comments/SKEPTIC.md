@@ -1,6 +1,6 @@
 # Skeptic, rung C (`rung-library-comments`): first judgement (refused), and the second judgement (approved) at the end
 
-At the gather (2026-09-22) the provisional row 354 this text cites became ledger row 359: rung L, earlier in manifest order, took 354 to 358.
+At the gather (2026-09-22) the provisional R-354 this text cites became ledger R-359: rung L, earlier in manifest order, took 354 to 358.
 
 **Verdict: refused.** One thing must change. Comment 2 (`Array3`'s `excludes AnyAdditiveGroup`,
 `Library/FortressLibrary.fss:2671-2676`, `.fsi:1661-1666`) says the clause lets "an operator between
@@ -110,9 +110,9 @@ Neither is affected by a comment.
   `probes/parse-compare.txt`, `sk-checker-count.txt` last line); the dispatch listing in the worker's
   `probes/ArrayLiteralArg-postedit.txt:23` shows the first `-` of the scalar block at
   `FortressLibrary.fss:4511:1-4514:88`.
-- **Row 49's note** cites an existing row and renumbers nothing. `Evaluator.java:725-732` and
+- **R-49's note** cites an existing row and renumbers nothing. `Evaluator.java:725-732` and
   `LHSEvaluator.java:120-150` say what it says.
-- **Row 354** is new and provisional. That is correct, and I agree with it.
+- **R-354** is new and provisional. That is correct, and I agree with it.
 
 ## 7. The three homes, for the worker's defects
 
@@ -122,7 +122,7 @@ Neither is affected by a comment.
   `grep -rn -i -w 'span\|spans\|source location\|source locations' Specification/basic
   Specification/basic-lib Specification/advanced` finds only `basic/components/source-code.tex:39`
   (the concatenation sentence) and `opr-overview.tex:234-236` (intervals). The REPORT should carry it.
-- **D2 (row 49, argument position).** The specification settles it, which makes it home 2, but no XXX
+- **D2 (R-49, argument position).** The specification settles it, which makes it home 2, but no XXX
   test was added. The worker's reason is real: an XXX file in `ProjectFortress/tests/` moves
   `testSystem` from the declared 385 to 386 and breaks the byte-identical obligation. I record it as
   the one home not met, and it is the gather's to place (a recommendation, not a correction).
@@ -130,14 +130,14 @@ Neither is affected by a comment.
 ## Differentials (my own programs, all in `probes/skeptic/`)
 
 The compiled path does not read `FortressLibrary`, and its prelude has no `Array`, `Vector` or
-`Array3`, and `Matrix` only as an empty stub trait (`Library/CompilerLibrary.fsi:281`; rows 72 and 305). So for every array construct the compiled answer is a static
+`Array3`, and `Matrix` only as an empty stub trait (`Library/CompilerLibrary.fsi:281`; R-72 and R-305). So for every array construct the compiled answer is a static
 error. The one construct both paths have is the scalar block, whose compiled counterpart is
 `CompilerLibrary`'s `ZZ32Vector` block. Before the compiled runs I rebuilt the library bytecode cache
 in this worktree in library order.
 
 | program | walk | compiled | verdict |
 |---|---|---|---|
-| `SkScalarOrders.fss` | `3 - x` = 2 1 0; `x - 3` = -2 -1 0; `+`, `MIN`, `MAX` equal in both orders, NaN and signed zeros included; base = branch | `Array is undefined` (2 errors) | comment 4 holds; the compiled path has no arrays (rows 72, 305) |
+| `SkScalarOrders.fss` | `3 - x` = 2 1 0; `x - 3` = -2 -1 0; `+`, `MIN`, `MAX` equal in both orders, NaN and signed zeros included; base = branch | `Array is undefined` (2 errors) | comment 4 holds; the compiled path has no arrays (R-72, R-305) |
 | `SkVecScalarC.fss` | (the same expressions, in `SkScalarOrders`) | `x - 3` = -2 -1 0, `x + 3` = 4 5 6, `MIN` 1 2 2, `MAX` 2 2 3 | agree |
 | `SkVecScalarRevC.fss` | `3 - x` = 2 1 0, `3 + x` = 4 5 6 | static error: `(ZZ32Vector, ZZ32)->ZZ32Vector is not applicable to (IntLiteral, ZZ32Vector)` | differ; see below |
 | `SkNothingLost.fss` | `m + 1.0` a `Matrix`; `(m + 1.0) v` = 8 14, a `Vector`; `(m+1)(m+1)` = 16 21 28 37; transposed view + 1.0 a `Matrix`; `10.0 - t` an `Array3`; base = branch | `Vector is undefined`, `Array3 is undefined` | comment 3 holds |
@@ -190,12 +190,12 @@ crash line is unchanged, and the table is identical to the worker's pre-edit tab
   - The fix is comment text only, and the rung stays comment-only.
 - **F2.** REPORT.md:121-123 says the interpreter "does not check a user declaration's overloading
   against the library's". That is false. On a cold cache it checks the pair and rejects it (A2, A4,
-  B1). On a warm cache ledger row 341's mask hides the check (A3, A5, B2). The worker ran the gated
+  B1). On a warm cache ledger R-341's mask hides the check (A3, A5, B2). The worker ran the gated
   tests singly, and `ArrayOperatorsBesideLibrary` ran second (`probes/gated-tests-postedit.txt:16`), after
   earlier post-edit runs had cached the edited library, so it met a warm cache. The worker's run therefore said nothing about the clause.
 - **F3.** The gated `ArrayOperatorsBesideLibrary.fss` does pin the clause, but only when it meets a
   cold library cache (A4 against A5). Whether `ant testSystem` gives it one was not measured. This
-  goes to the gather as recommended row 1.
+  goes to the gather as recommended R-1.
 - **F4.** The provenance errors of section 0: the `:193` wording, and the specification's silence on
   the scalar block, which is partial and not total.
 - **F5, a note and not a correction.** The worker called the specification silent on rank 3. The
@@ -212,7 +212,7 @@ crash line is unchanged, and the table is identical to the worker's pre-edit tab
   the exclusion. The batch record lists that sentence as Pavol's to decide (CLIMB-BATCH-3.md:164), so
   the comment is right not to mention it.
 - **F7, a note.** "No Array3 can be an additive group" is the language's rule (`traits.tex:218-222`).
-  The interpreter does not check exclusions at declaration (row 293), so today it would accept such a
+  The interpreter does not check exclusions at declaration (R-293), so today it would accept such a
   type.
 - **F8.** `ProjectFortress/library_tests/TryAtomicRungB.fss:42` cites `.fss:1570`, which is now
   `:1571`. C is the only rung of the batch that edits `FortressLibrary.fss`, so the number is final.
@@ -226,7 +226,7 @@ These are for the repair round, except the last, which is for the commit stage.
    the sentence claim only what A1/A2 show. Then re-run `comment-only-check.py`, the checker-count
    stage and `parse-compare.sh`, and recommit their captures.
 2. REPORT.md:121-123: replace the interpreter claim with the measured behaviour (A2/A4 cold, A3/A5
-   warm, row 341), and say that the worker's own gated run met a warm cache.
+   warm, R-341), and say that the worker's own gated run met a warm cache.
 3. REPORT.md:4 and :124-125: cite `opr-overview.tex:143-147`, and narrow "silent" to `+`, `-`, `MIN`
    and `MAX` between an array and a scalar, and their result types.
 4. REPORT.md:3: `:193` is option B; the default was A (`:199`); Pavol's approval as landed chose B.
@@ -260,7 +260,7 @@ checker, the parser (up to the three span ends of D1) and walk give the same ans
 files, the judge's text word for word). The rung is still comment-only, and I checked that again
 with my own tool. Every claim the reworded comment makes holds when I measure it. Two of those
 claims hold only on the compile path's static checker, because walk does not check an exclusion at
-declaration (ledger row 293). The report and the record now say what was measured. There are three
+declaration (ledger R-293). The report and the record now say what was measured. There are three
 corrections: one for the report and two for the commit stage. None of them changes a line of
 Fortress.
 
@@ -363,13 +363,13 @@ test-file citations of `FortressLibrary` lines are `(*)` comments. The ones the 
   `probes/gated-cold-postrepair.txt`.
 - **FACTS line 2.** True. I re-ran `parse-compare.sh` and got the worker's capture, below its header
   line (`sk2-checks.txt` §4).
-- **The row 49 note.** Unchanged since the first judgement, and checked then.
-- **The two row-341 notes.** Both are measured, and both cite committed `.txt` captures. The
+- **The R-49 note.** Unchanged since the first judgement, and checked then.
+- **The two R-341 notes.** Both are measured, and both cite committed `.txt` captures. The
   scalar-block extent `:4509-4519` is right: the first `+` is at `:4509` and the last `MAX` at
   `:4519`, with the reversed-`-` note at `:4512-4514`. The worker was right to correct the judge's
-  `:4509-4516`. The "warm-cache mask" of note 1 is the mechanism rows 342 and 98 record. A pointer
-  to row 342 would help the reader, but the row can be checked without one.
-- **Row 354.** The number is provisional from 354, and the ledger's highest row is 353. The row has
+  `:4509-4516`. The "warm-cache mask" of note 1 is the mechanism R-342 and R-98 record. A pointer
+  to R-342 would help the reader, but the row can be checked without one.
+- **R-354.** The number is provisional from 354, and the ledger's highest row is 353. The row has
   eight columns and uses the ledger's own `NEGATIVE-BOUNDED`. It shows the grep, which I reproduced
   in the first judgement.
 
@@ -380,25 +380,25 @@ test-file citations of `FortressLibrary` lines are `(*)` comments. The ones the 
   `tests/ArrayOperatorsBesideLibrary.fss:23-24`. I ran it myself on an empty cache on this branch
   and it prints its nine lines with rc=0 (`sk2-checks.txt` §5). It fails cold without the clause
   (`SkArray3Exclusion.txt` A4).
-- **F3 and the number pair: home 3.** They are notes on row 341, and their captures are committed.
-- **D1: home 3.** Row 354, with the grep.
-- **D2 (row 49 in argument position): owed home 2, not met in the rung.** The byte-identical
+- **F3 and the number pair: home 3.** They are notes on R-341, and their captures are committed.
+- **D1: home 3.** R-354, with the grep.
+- **D2 (R-49 in argument position): owed home 2, not met in the rung.** The byte-identical
   obligation and R's declared 385 rule it out here, as the judge ruled. The record carries it as a
   gather note, and correction 3 makes the commit stage close it either way.
 - **Round 2's own measurements.** All are either confirmations of the comment or re-sightings of
-  row 293, so I raise no new defect of this rung. The row-293 note is in recommendedRows.
+  R-293, so I raise no new defect of this rung. The R-293 note is in recommendedRows.
 
 ## Differentials (round 2, my own programs, all in `probes/skeptic/`)
 
 The compiled column has two parts. The first is `bin/fortress compile` with the compiler's prelude.
-It has no `Array`, `Array2`, `Array3` or `AnyAdditiveGroup` (rows 72 and 305), so every answer
+It has no `Array`, `Array2`, `Array3` or `AnyAdditiveGroup` (R-72 and R-305), so every answer
 there is a static error (`SkRound2Compiled.txt`). The second is the compile path's static checker
 with the interpreter's library in scope: the checker-count stage's own driver, `WorldFlip`
 (`SkRound2Checker.txt`). The scratch libraries are listed in `scratch-libraries-round2.txt`.
 
 | program | walk (`SkRound2Walk.txt`) | compile path | verdict |
 |---|---|---|---|
-| `SkA3Vec.fss` + `SkA3VecVocab.fs{i,s}`: `+` between a `Vector` and an `Array3`, both orders | cold on the branch: 12.0 and 11.0, rc=0 (W1). Cold on `noAAG`: refused against `AdditiveGroup`'s `+` at `FortressLibrary.fss:333` (W2). Warm on `noAAG`: passes (W10, row 341's mask) | `Vector`, `Array3` and `Array` are undefined: 6 errors | "a lower-rank array" holds at rank 1 |
+| `SkA3Vec.fss` + `SkA3VecVocab.fs{i,s}`: `+` between a `Vector` and an `Array3`, both orders | cold on the branch: 12.0 and 11.0, rc=0 (W1). Cold on `noAAG`: refused against `AdditiveGroup`'s `+` at `FortressLibrary.fss:333` (W2). Warm on `noAAG`: passes (W10, R-341's mask) | `Vector`, `Array3` and `Array` are undefined: 6 errors | "a lower-rank array" holds at rank 1 |
 | `SkA3Minus.fss` + `SkA3MinusVocab.fs{i,s}`: `-` between a `Matrix` and an `Array3` | cold on the branch: -8.0 and 7.0, rc=0 (W3). Cold on `noAAG`: refused against `AdditiveGroup`'s `-(self, other: T)` at `:334` (W4) | `Array3` and `Array` are undefined: 4 errors | the clause licenses `-` too, and the comment's `+` is its example |
 | `SkA3Group.fss` / `SkA3GroupApi.fsi`: `trait A3G extends { Array3[…], AdditiveGroup[\A3G\] }` | cold on the branch: accepted, rc=0 (W5) | checker, branch: "Types Array3[\RR64,0,2,0,2,0,2\] and AdditiveGroup[\SkA3GroupApi.A3G\] exclude each other. A3G must not extend them." (C5). Checker, `noAAG`: no exclusion error (C6) | the paths differ; see below |
 | `SkRank12.fss` on `a2AAG` and `a1AAG` (`Array2` or `Array1` made to exclude `AnyAdditiveGroup`) | accepted, and `m` is both an `AnyAdditiveGroup` and an `Array2` (W6, W7; W8 and W9 show which copy loaded) | `AnyAdditiveGroup` and `Array2` are undefined. Checker on the scratch library: 93 → 97, "Types AdditiveGroup[\Matrix[\T,s0,s1\]\] and Array2[\T,0,s0,0,s1\] exclude each other. Matrix must not extend them." (C1), and the same for `Vector`/`Array1` (C2) | the paths differ; see below |
@@ -406,11 +406,11 @@ with the interpreter's library in scope: the checker-count stage's own driver, `
 **Where walk and the compile path's checker disagree.** They disagree on W5 against C5, and on W6/W7
 against C1/C2. This is the second outcome of rule 4: the specification settles against the
 interpreter. `Specification/basic/traits.tex:218-222` says "neither can extend the other, and no
-trait can extend them both". Ledger row 293 already records that the interpreter does not check an
-exclusion at declaration. These are row 293's defect seen through this rung's comment, not a defect
+trait can extend them both". Ledger R-293 already records that the interpreter does not check an
+exclusion at declaration. These are R-293's defect seen through this rung's comment, not a defect
 of the rung. The comment states the language's rule, and the checker enforces it. The new fact is
 that the compile path's checker does report this family: the first judgement's F7 said only that
-walk does not. That fact goes to recommendedRows as a note on row 293.
+walk does not. That fact goes to recommendedRows as a note on R-293.
 
 **The rung's own checks, re-run** (`sk2-checks.txt`):
 
@@ -436,7 +436,7 @@ Not applicable. The rung computes nothing and replaces no loud failure.
    `:1571`, which is `TryAtomicFailure`'s `asString` after this rung. C is the only rung that edits
    `FortressLibrary.fss`, so the number is final. This carries over correction 7 of the first
    judgement, and record.md's gather note already names it.
-3. **Row 49 in argument position: home 2.** The gather adds the expected-failure test
+3. **R-49 in argument position: home 2.** The gather adds the expected-failure test
    `ProjectFortress/tests/XXX…` with its `.test`, asserting what `aggregate.tex:129-137` says
    (`3 - [1 2]` is `[2 1]`), and adjusts the declared `testSystem` count. Or it records in one
    sentence why it does not. Either closes the item; leaving it silent does not.

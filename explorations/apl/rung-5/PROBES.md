@@ -17,8 +17,7 @@ the interpreter accepts and record it." And: "`\` may need the backtick escape
 
 **Question.** Can a library function take a tuple parameter? May the tuple be a
 **pattern** in the parameter list, `f(g, (a, b, c))`? Does an overload family
-dispatch on tuple **arity**? Does a tuple **result** type dispatch, or is it row
-67's `Any` again?
+dispatch on tuple **arity**? Does a tuple **result** type dispatch, or is it R-67's `Any` again?
 
 **Answer.** A tuple parameter works and is destructured in the body; a tuple
 **pattern in the parameter list is a Syntax Error**; a family does dispatch on
@@ -43,7 +42,7 @@ an each over a tuple, with a zero-parameter lambda operand, works.
 ## v02 — the four new terminals, and the dot of `∘.g`
 
 **Question.** Can `¨`, `⍀`, `⍣`, `\` and `.` be terminals of a production, and
-which of them need the backtick escape of gap row 3? And can `⌷` be an
+which of them need the backtick escape of gap R-3? And can `⌷` be an
 alternative of a glyph **table**, which is the position rung 6 needs it in?
 
 **Answer.** All five are **plain items** and none of them takes the escape. `\`
@@ -164,7 +163,7 @@ two or more uppercase letters, not one.
 `AplTuple :Expr:= a:AplName SPACE b:AplName SPACE c:AplName | …`, over every APL
 name. Does that work?
 
-**Answer.** No, and the reason is gap row 68 once more. `SPACE` is optional
+**Answer.** No, and the reason is gap R-68 once more. `SPACE` is optional
 whitespace and crosses a line break, so over `AplName` two ordinary names on
 consecutive lines merge into one strand. Rung 3's Ex 34 is exactly that shape —
 

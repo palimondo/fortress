@@ -1,7 +1,7 @@
 component StringAvFlat
 export Executable
 
-(* A string's statistics answer avFlat as the RR32 its declaration states; ledger row 531. *)
+(* A string's statistics answer avFlat as the RR32 its declaration states; ledger R-531. *)
 
 shownA(v: Any): String =
   typecase v of

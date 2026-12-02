@@ -1,6 +1,6 @@
 # Rung S (`rung-default-rendering`): the skeptic's first judgement
 
-At the gather (2026-09-22) the provisional rows 354-359 this text cites became ledger rows 363-368 in the same order; the second judgement's "provisional row 360" became an addition to row 321, and its tuple row became row 369.
+At the gather (2026-09-22) the provisional R-354, R-355, R-356, R-357, R-358, R-359 this text cites became ledger R-363, R-364, R-365, R-366, R-367, R-368 in the same order; the second judgement's "provisional R-360" became an addition to R-321, and its tuple row became R-369.
 
 **Verdict: refused. One thing must change.**
 
@@ -35,13 +35,13 @@ Captures are under `explorations/compile-ladder/rung-default-rendering/probes/sk
   - Change the native: a value whose class declares a Java `toString` of its own keeps it, and only a class that inherits `FValue.toString` (every generated class) gets the type name. Checking the package `com.sun.fortress.compiler.runtimeValues.` is the cheaper test. Either way it is one or two lines in `stringOps.java`, with no new declaration. If the native keeps the name `typeName` after the change, the name misdescribes it.
   - Give `trait RR32` and `trait StringVector` a `getter asString()` each. These would be new declarations in `CompilerBuiltin`, which the batch record rules out for this batch (`CLIMB-BATCH-3.md:164`).
   
-  Whichever shape is used, the assertions go in the gated test with messages citing `objects.tex:117-122` or ledger row 321.
+  Whichever shape is used, the assertions go in the gated test with messages citing `objects.tex:117-122` or ledger R-321.
 
 ## 0. Provenance block
 
 I opened every cited line with `sed -n`.
 
-- **problem:** `DefaultRenderRungS.fss:18` is `println(Box(1))`. Ledger `:332` is row 321. `probes/test-preedit.txt:13` is the `StackOverflowError` line. All match.
+- **problem:** `DefaultRenderRungS.fss:18` is `println(Box(1))`. Ledger `:332` is R-321. `probes/test-preedit.txt:13` is the `StackOverflowError` line. All match.
 - **spec:** `objects.tex:117-122` is the contract of `toString`. `:19-22` says every object implements `Any`'s methods. `Fortress.Core.fsi:14` is `getter asString(): String` inside a `trait Any` whose property at `:24` is the specification's `toString` property. The interpreter's library says the same thing: `FortressBuiltin.fss:51` defines `getter toString(): String = self.asString (* deprecated *)`, which is stronger evidence than the report cites. I re-ran the grep and it prints nothing (rc=1). No `Specification/library/apis/` citation appears. All match.
 - **precedent:** these all match:
   - `FortressBuiltin.fss:40-41` (`Object.asString` → `ObjectPrims$ToString`)
@@ -75,7 +75,7 @@ It exists, and it was taken before the edit existed.
 
 ## 4. The test
 
-- **It covers the defect.** `DefaultRenderRungS.fss` has 16 assertions. It reaches the defect through `println`, `||`, the `Nothing` and `None` singletons, and a `throw` of an object with no `asString`, on plain, generic, value, nested, tuple, arrow and void cases. Each message cites ledger row 321.
+- **It covers the defect.** `DefaultRenderRungS.fss` has 16 assertions. It reaches the defect through `println`, `||`, the `Nothing` and `None` singletons, and a `throw` of an object with no `asString`, on plain, generic, value, nested, tuple, arrow and void cases. Each message cites ledger R-321.
 - **It passes.** I ran it on a bytecode cache I wiped and rebuilt myself in library order (`skeptic/cache-rebuild.txt`: AnyType 29 s, CompilerBuiltin 126 s, CompilerLibrary 35 s, CompilerAlgebra 2 s, CompilerSystem 2 s, all rc=0). Result: `Passed`, `OK (2 tests)` (`skeptic/gated-tests.txt:3-13`).
 - **Comment lines.** The file has exactly one comment line, the pointer to REPORT.md, and so does `XXXJuxtConcatRungS.fss`.
 - **What it lacks.** It has no assertion for a built-in value whose rendering must not change. That is the refusal.
@@ -88,15 +88,15 @@ I searched for `typeName`, `jTypeName`, `fortressTypeName`, `DefaultRenderRungS`
 
 - **The FACTS line.** It is false as written in one clause: "`FValue.toString` is unchanged, so a Java caller sees the same text". This is not so for `RR32` and `StringVector` (above), so after the repair the line must say what the repaired default does for them. Its clause "identical to walk on every probe" holds for static arguments written out. It does not hold for inferred ones. `skeptic/SkInferLit.fss` prints `Cell[\IntLiteral\]` and `Cell[\String\]` compiled, and `Cell[\Int\]` and `Cell[\FlatString\]` under walk (`skeptic/differentials.txt:58-66`). The difference comes from the argument each path infers, not from the native. For the string, the specification backs the compiled side: "A string literal has type `String`" (`Specification/basic/expressions/literals.tex:57`, read `:45-70`). The clause must be narrowed to written-out arguments.
 - **The ledger notes.**
-  - The row 321 note cites an existing row without renumbering. It is checkable, and its correction to the specification column is right.
-  - The row 76 note is right: `CompilerBuiltin.fss:402` is `self ||| b`, and `simpleConcatenate.java:20-24` inserts the space.
-  - Provisional row 354 follows the batch rule (highest row 353, `CLIMB-BATCH-3.md:160`). Its silence grep reproduces, and its capture is tracked.
+  - The R-321 note cites an existing row without renumbering. It is checkable, and its correction to the specification column is right.
+  - The R-76 note is right: `CompilerBuiltin.fss:402` is `self ||| b`, and `simpleConcatenate.java:20-24` inserts the space.
+  - Provisional R-354 follows the batch rule (highest R-353, `CLIMB-BATCH-3.md:160`). Its silence grep reproduces, and its capture is tracked.
 
 ## 7. The three homes
 
-- **Row 321, home 1.** I ran the 16 assertions myself and they pass (`skeptic/gated-tests.txt:3-13`).
+- **R-321, home 1.** I ran the 16 assertions myself and they pass (`skeptic/gated-tests.txt:3-13`).
 - **Void, tuple and arrow spellings, home 1.** These are among the same assertions. My own probe widens them to trait, `Maybe`, nested-arrow, arrow-with-tuple-range and generic-function-instantiated arguments, all byte-identical to walk (`skeptic/differentials.txt:4-19` against `:23-38`).
-- **Row 76, home 2.**
+- **R-76, home 2.**
   - The name starts with `XXX` and a `.test` file sits beside it. The link is split into a plain-named `JuxtConcatRungSLink.test`, the same shape as the landed rung W pair `BoxDotSpellingsRungWLink.test` + `XXXBoxDotSpellingsRungW.test`.
   - I ran both: `link … OK`, then `Saw expected failure (Exit code != 0)` after `REACHED` (`skeptic/gated-tests.txt:15-30`).
   - `probes/xxx-juxt-goes-red.txt:14-16,23` shows it going red on a deliberate local fix, as the brief requires for a rung's first `XXX` file.
@@ -104,7 +104,7 @@ I searched for `typeName`, `jTypeName`, `fortressTypeName`, `DefaultRenderRungS`
 - **The `asDebugString` divergence, home 3.**
   - The report says the specification is silent and shows the grep. I re-ran it: it prints nothing.
   - The capture `probes/judgement-probes-both-paths.txt` is tracked.
-  - The row is provisional row 354.
+  - The row is provisional R-354.
 - **My own defect.** Once the worker repairs the regression, it goes to home 1 with an assertion in the gated test.
 
 ## Differentials
@@ -115,13 +115,13 @@ These are my own programs, written for this judgement and run under walk and und
 |---|---|---|---|
 | `SkArgsRender`: `Tag[\T\]` at `Object`, `Any`, `Number`, `Boolean`, `RR64`, `RR32`, `ZZ64`, `NN32`, `String`, a user trait, `Maybe[\ZZ32\]`, `ZZ32 -> (ZZ32 -> ZZ32)`, `ZZ32 -> (ZZ32, String)`, `Tag[\()\]`; `Cell[\T\]` built inside a generic function at `ZZ32` and at a trait | 16 lines, `:4-19` | the same 16 lines, byte for byte, `:23-38` | agree |
 | `SkTraitTyped`: trait-typed variables holding `Sq` and `Circ(3)`, `Just(Circ(1))` | `Sq`, `Circ`, `BoxTwo`, `Just(Circ)` | the same | agree |
-| `SkTraitTyped`: `Circ(1).asExprString` | `no expression for Circ` | `[no expression for  Circ ]` (the brackets come from `CompilerBuiltin.fss:352`, the doubled spaces from row 76) | the specification is silent (`asExprString` is not in the prose, per the grep above); it overflowed before this rung, so a loud failure became this value; recommended as an addition to row 354 |
+| `SkTraitTyped`: `Circ(1).asExprString` | `no expression for Circ` | `[no expression for  Circ ]` (the brackets come from `CompilerBuiltin.fss:352`, the doubled spaces from R-76) | the specification is silent (`asExprString` is not in the prose, per the grep above); it overflowed before this rung, so a loud failure became this value; recommended as an addition to R-354 |
 | `SkInferLit`: `Cell(Box(1))`, `Cell(3)`, `Cell("s")`, static argument inferred | `Cell[\Box\]`, `Cell[\Int\]`, `Cell[\FlatString\]` | `Cell[\Box\]`, `Cell[\IntLiteral\]`, `Cell[\String\]` | the string case goes against walk (`literals.tex:57`); walk infers from the run-time class; recommended row |
 | `SkRR32Render` / `SkOldDefault` / `SkRR32Walk`: an `RR32` value, a `StringVector` | `1.5`, `[1.5]` | now `RR32`, `[RR32]`, `StringVector`; the old default `1.5`, `[a b ]` | the refusal |
-| `SkTwoArgPrint`: `println(Box(1), Pt(2))` | `(Box,Pt)` | `( Box ,  Pt )` | row 76 only; the names agree |
+| `SkTwoArgPrint`: `println(Box(1), Pt(2))` | `(Box,Pt)` | `( Box ,  Pt )` | R-76 only; the names agree |
 | `SkUnionReturn`: `pick(b) = if b then Box(1) else Pt(2) end`, no declared return type | `Box`, `Pt` | `java.lang.VerifyError: Bad return type` in `pick`, whose descriptor returns `Union⟦Pt,Box⟧` | pre-existing and not this rung's (the `: Object` twin `SkUnionReturnDeclared` prints `Box`, `Pt`); the specification settles it against the compiled side (`functions.tex:104`, the return type is optional; `expressions/if.tex:66-67`, an `if`'s type is the union of its clauses); recommended row |
 | `SkOprParam`: `object Op[\opr ODOT\]() end; println(Op[\+\]())` | `Op[\+\]` | `NoSuchMethodError: SkOprParam$Op❮+❯$RTTIc.factory()` | pre-existing; the run never reaches the native. When it does, the native renders the `❮…❯` stem as-is, which the report already lists as unmeasured; recommended row |
-| `SkNatParam`: `object Vec[\nat n\]() end; println(Vec[\3\]())` | `Vec[\3\]` | compiles rc=0, then `NoClassDefFoundError: 3$RTTIc` | pre-existing and close to row 307 (a run-time failure where row 307 records checker failures); recommended as an addition to row 307 |
+| `SkNatParam`: `object Vec[\nat n\]() end; println(Vec[\3\]())` | `Vec[\3\]` | compiles rc=0, then `NoClassDefFoundError: 3$RTTIc` | pre-existing and close to R-307 (a run-time failure where R-307 records checker failures); recommended as an addition to R-307 |
 | `SkFnRender`: `println(inc)`, `println(fn …)` | "Non-object receiver … trying to invoke method asString" | statically rejected: `Object->()` is not applicable to `ZZ32->ZZ32` | the default is not involved on either path |
 | `SkObjExpr`: `object extends Shape end` | `*objectexpr_ObjectExpr at …` | "Can't compile ObjectExpr" | object expressions are absent from the compiled path (`explorations/coordinator/map/spec-to-implementation.md:224`); not this rung's |
 | `SkArrowDomain`: `Tag[\(ZZ32 -> ZZ32) -> ZZ32\]` | `InterpreterBug: BoolBinaryOp is not a subtype of BoolExpr` | "Wrong number or kind of static arguments" | a parse or kind problem on both paths, unrelated to rendering |
@@ -148,7 +148,7 @@ The first judgement above is kept unchanged because `JUDGE.md` and `REPORT.md` c
 
 **Verdict: approved, with two required corrections.** The repair does what the refusal asked for, and I re-ran every check it claims. `RR32` prints `1.5` and `StringVector` prints `[a b ]` again, both asserted in the gated test. The six expected-failure tests and the interpreter one behave as the report says. The provenance block, the recorded failure and the record hold up.
 
-This round I measured one defect the repair round introduced into its own detection. The rung's default still overflows the stack for an object that declares or inherits a zero-argument Fortress member named `toString`. On the base tree this case overflowed too, so the rung makes nothing worse than the base. The failure stays loud, no program in the compiled corpora or the compiled prelude has this shape, and a fix has been verified. That makes the rung improvable rather than wrong, so I do not refuse a second time. The defect still needs a home, though. Under the three-homes rule it cannot be repaired after this judgement, so it goes to home 2 as an expected-failure test, which I wrote and ran (correction 1). The record must stop saying that row 321 is fully repaired (correction 2).
+This round I measured one defect the repair round introduced into its own detection. The rung's default still overflows the stack for an object that declares or inherits a zero-argument Fortress member named `toString`. On the base tree this case overflowed too, so the rung makes nothing worse than the base. The failure stays loud, no program in the compiled corpora or the compiled prelude has this shape, and a fix has been verified. That makes the rung improvable rather than wrong, so I do not refuse a second time. The defect still needs a home, though. Under the three-homes rule it cannot be repaired after this judgement, so it goes to home 2 as an expected-failure test, which I wrote and ran (correction 1). The record must stop saying that R-321 is fully repaired (correction 2).
 
 Captures from this round are under `explorations/compile-ladder/rung-default-rendering/probes/skeptic/`, prefixed `skeptic2-`, and are cited as `skeptic/…` below. The probes are the `Sk2*.fss` files there. Line numbers are those of `1f4d805fb`.
 
@@ -166,10 +166,10 @@ Captures from this round are under `explorations/compile-ladder/rung-default-ren
   - `Class.getMethod("toString")` returns a matching public method declared in the class itself before it looks at any superclass, whatever the return type. So `hasOwnToString` (`ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java:79-86`) sees `Foo` as the declaring class and answers true.
   - `a.toString()` at `:76` is the Java `toString()Ljava/lang/String;`, which resolves to `FValue.toString`, which is `this.asString()`. That call enters `CompilerBuiltin.fss:351`, which calls `defaultAsString` again. The trace shows exactly this four-frame cycle at `skeptic/skeptic2-overflow-cycle.txt:33-40`.
 - **Why the judge's safety argument missed it.** `JUDGE.md` section 3 and `REPORT.md:17` say that codegen emits no `toString` of its own, on the evidence of `grep -rn '"toString"'` over codegen. That grep finds only literal emissions of the name. It cannot find a method that codegen names after a Fortress declaration.
-- **The specification.** `Specification/basic-lib/objects.tex:19-22` (read `:1-60`) says every object implements `Any`'s methods, and `toString(): String` is one of them (`:30`, rendered `:47`). Its contract at `:117-122` (read `:100-140`) asks for a textual representation. So declaring `toString` in an object is the specification's own way of rendering an object. The team's interpreter library does it in `Library/Generator22D.fss:64,107,172`, `Library/Generator2.fsi:61,70` and `Library/FortressLibrary.fsi:1841,1849`, and the interpreter's `trait Object` declares `getter toString(): String = self.asString` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:51`). The program is legal, and a `StackOverflowError` is not a rendering. This is outcome 1 of rule 4 against the compiled run, on legality. The spelling `Foo` is Pavol's decision for row 321, and walk already prints it.
-- **Relation to base and to the refused tree.** On the base tree this program overflowed, through `jAsString`, `a.toString()` and `FValue.toString`. On the refused tree (`typeName` bound) it would have printed `Foo`. So the repair round reopened this case of row 321, but relative to the base it is not a regression. None of the gated corpora or the five compiled prelude components declares a member named `toString`: `grep -n toString` over the prelude finds only the `jAPToString` import alias at `CompilerBuiltin.fss:313`, and the `compiler_tests` hits are the comment at `IntLiteralWrapRepairR2.fss:49`. The gate will not meet it.
+- **The specification.** `Specification/basic-lib/objects.tex:19-22` (read `:1-60`) says every object implements `Any`'s methods, and `toString(): String` is one of them (`:30`, rendered `:47`). Its contract at `:117-122` (read `:100-140`) asks for a textual representation. So declaring `toString` in an object is the specification's own way of rendering an object. The team's interpreter library does it in `Library/Generator22D.fss:64,107,172`, `Library/Generator2.fsi:61,70` and `Library/FortressLibrary.fsi:1841,1849`, and the interpreter's `trait Object` declares `getter toString(): String = self.asString` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:51`). The program is legal, and a `StackOverflowError` is not a rendering. This is outcome 1 of rule 4 against the compiled run, on legality. The spelling `Foo` is Pavol's decision for R-321, and walk already prints it.
+- **Relation to base and to the refused tree.** On the base tree this program overflowed, through `jAsString`, `a.toString()` and `FValue.toString`. On the refused tree (`typeName` bound) it would have printed `Foo`. So the repair round reopened this case of R-321, but relative to the base it is not a regression. None of the gated corpora or the five compiled prelude components declares a member named `toString`: `grep -n toString` over the prelude finds only the `jAPToString` import alias at `CompilerBuiltin.fss:313`, and the `compiler_tests` hits are the comment at `IntLiteralWrapRepairR2.fss:49`. The gate will not meet it.
 - **Switch-over consequence.** If the one library keeps `FortressBuiltin.fss:51` on `trait Object`, every generated object class will declare a `toString()` forwarder, as `Sk2TraitToString` shows for a trait-declared `toString`. `defaultAsString` would then recurse for every object. The fix below is therefore a precondition for adopting that `Object`.
-- **A fix, verified as a stand-in (not a proposal of record).** Replace `hasOwnToString`'s body with a walk up the superclass chain from the value's class, stopping at `FValue` or `Object`, that looks for a declared `toString` with no parameters and return type `java.lang.String`. That is five lines, with no new signature, so the native-wrapper constraint (row 359) is not touched (`skeptic/skeptic2-standin-fix.txt:4-16`). With it:
+- **A fix, verified as a stand-in (not a proposal of record).** Replace `hasOwnToString`'s body with a walk up the superclass chain from the value's class, stopping at `FValue` or `Object`, that looks for a declared `toString` with no parameters and return type `java.lang.String`. That is five lines, with no new signature, so the native-wrapper constraint (R-359) is not touched (`skeptic/skeptic2-standin-fix.txt:4-16`). With it:
   - the four probes print `Foo`, `Bar`, `Qux`, `W`/`Counter`/`r`/`Rec` (`:18-37`);
   - `DefaultRenderRungS` still passes all 18 assertions, including `RR32` and `StringVector` (`:51-61`);
   - the proposed expected-failure test goes red (`:63-72`: `Did not see expected failure`);
@@ -177,8 +177,8 @@ Captures from this round are under `explorations/compile-ladder/rung-default-ren
 
   Two limits of that capture: the `SkRR32Render` and `SkOldDefault` blocks at `:39-50` read `Could not load` because those probes were not yet compiled into my rebuilt cache (their repaired-tree outputs are at `skeptic/skeptic2-differentials.txt:138-152`); and the stand-in class was not passed through the native-wrapper generator by a library rebuild.
 - **Its home: 2.** The three-homes rule requires a home-1 assertion to exist before the second skeptic runs, so this defect cannot be repaired after this judgement. The specification settles legality, so it is home 2. I wrote the pair, which the commit stage copies into the gated corpus (correction 1):
-  - `probes/skeptic/proposed/XXXFortToStringRungS.fss` has one comment line and three asserts: `Foo(1).toString()` is `foo`, `Foo(1).asString` is `Foo`, and `Rec("r").asString` is `Rec`. The messages cite ledger row 321 and `objects.tex`.
-  - `XXXFortToStringRungS.test` is `run` plus `run_out_contains=REACHED`, in the row-76 shape.
+  - `probes/skeptic/proposed/XXXFortToStringRungS.fss` has one comment line and three asserts: `Foo(1).toString()` is `foo`, `Foo(1).asString` is `Foo`, and `Rec("r").asString` is `Rec`. The messages cite ledger R-321 and `objects.tex`.
+  - `XXXFortToStringRungS.test` is `run` plus `run_out_contains=REACHED`, in the R-76 shape.
   - `FortToStringRungSLink.test` is `link`.
 
   Today the link is `OK` and the run is `Saw expected failure` (`skeptic/skeptic2-proposed-xxx-today.txt:3`, `:13`). Walk runs the file to `PASS`. On the stand-in fix it goes red, as shown above.
@@ -189,7 +189,7 @@ I opened every cited line with `sed -n`.
 
 - **problem:** these all match:
   - `DefaultRenderRungS.fss:18` is `println(Box(1))`.
-  - Row 321 is in `explorations/fortress-gap-ledger.md`.
+  - R-321 is in `explorations/fortress-gap-ledger.md`.
   - `probes/test-preedit.txt:13` is the `StackOverflowError` line.
   - `probes/test-prerepair.txt:11` is `FAIL:  RR32 =/= 1.5; …`.
 - **spec:** these all match:
@@ -265,16 +265,16 @@ Each occurs only at its new sites. The `typeName` locals the report lists are th
 ## 6. record.md
 
 - **True and checkable as written:**
-  - the row-76, row-307, 354, 355, 356, 357, 358 and 359 texts: I checked every `Specification/` line against `:±10`;
+  - the R-76, R-307, 354, 355, 356, 357, 358 and 359 texts: I checked every `Specification/` line against `:±10`;
   - `Common.scala:106-108`, `NamingCzar.java:1398-1401` and `CodeGen.java:5784-5785`;
   - the `FileTests.java` lines: `:534-537`, `:583-585`, `:346-360`, `:605`, `:711`, and `:853` for the author's warning;
   - the `FValue.toString` clause.
 
-  No row is renumbered, and the provisional numbers follow row 354.
+  No row is renumbered, and the provisional numbers follow R-354.
 - **Not true as written:**
   - The FACTS headline, "A compiled object with no `asString` of its own prints its bare Fortress type name".
-  - The row-321 note's "Repaired", with "every entry this row names is repaired".
-  - The handover line's "ledger row 321 repaired".
+  - The R-321 note's "Repaired", with "every entry this row names is repaired".
+  - The handover line's "ledger R-321 repaired".
 
   All three are false for an object with a Fortress member named `toString`, and correction 2 says what they must say instead. The gate expectation changes with correction 1.
 
@@ -282,17 +282,17 @@ Each occurs only at its new sites. The `typeName` locals the report lists are th
 
 | defect | home | what I checked |
 |---|---|---|
-| row 321, the rendering cycle | 1 | the 18 assertions pass (`skeptic/skeptic2-gated-tests.txt:2-10`) |
+| R-321, the rendering cycle | 1 | the 18 assertions pass (`skeptic/skeptic2-gated-tests.txt:2-10`) |
 | void, tuple and arrow spellings | 1 | the same assertions; `SkArgsRender` compiled on the repaired tree is byte-identical to walk's 16 lines from the first round (`skeptic/skeptic2-differentials.txt:156-171` against `skeptic/differentials.txt:4-19`, `diff` empty) |
 | `RR32` and `StringVector` as type names (my refusal) | 1 | `DefaultRenderRungS.fss:37,41` pass; `SkRR32Render` gives `1.5`, `[1.5]`, `2.5`, and `SkOldDefault` gives new equal to old (`skeptic/skeptic2-differentials.txt:141-151`) |
-| `asDebugString`, `asExprString` | 3, row 354 | the silence grep re-run (rc=1); the captures are tracked |
-| row 76 | 2 | link `OK`, run `Saw expected failure` (`skeptic/skeptic2-gated-tests.txt:11-21`) |
-| inferred static argument (row 355) | 2, in `tests/` | through `SystemJUTest` over a directory holding a byte-identical copy: `OK Saw expected exception` (`:78-90`) |
-| union-return `VerifyError` (row 356) | 2 | link `OK`, run `Saw expected failure`; the `VerifyError` goes to stderr before `REACHED` (`:22-46`) |
-| `opr` parameter (row 357) | 2 | link `OK`, run `REACHED` then `NoSuchMethodError`, `Saw expected failure` (`:47-57`) |
-| `nat` argument (row 307) | 2 | link `OK`, run `REACHED` then `NoClassDefFoundError: 3$RTTIc` (`:58-72`) |
-| union-receiver checker NYI (row 358) | 2 | `compile_exception_contains` met, `OK Saw expected exception` (`:73-77`) |
-| native-wrapper refusal of `Class` (row 359) | 3 | the prose is silent (`grep -rln 'import java\|foreign'` prints nothing); `probes/judge-shape-wrapper-error.txt` is tracked |
+| `asDebugString`, `asExprString` | 3, R-354 | the silence grep re-run (rc=1); the captures are tracked |
+| R-76 | 2 | link `OK`, run `Saw expected failure` (`skeptic/skeptic2-gated-tests.txt:11-21`) |
+| inferred static argument (R-355) | 2, in `tests/` | through `SystemJUTest` over a directory holding a byte-identical copy: `OK Saw expected exception` (`:78-90`) |
+| union-return `VerifyError` (R-356) | 2 | link `OK`, run `Saw expected failure`; the `VerifyError` goes to stderr before `REACHED` (`:22-46`) |
+| `opr` parameter (R-357) | 2 | link `OK`, run `REACHED` then `NoSuchMethodError`, `Saw expected failure` (`:47-57`) |
+| `nat` argument (R-307) | 2 | link `OK`, run `REACHED` then `NoClassDefFoundError: 3$RTTIc` (`:58-72`) |
+| union-receiver checker NYI (R-358) | 2 | `compile_exception_contains` met, `OK Saw expected exception` (`:73-77`) |
+| native-wrapper refusal of `Class` (R-359) | 3 | the prose is silent (`grep -rln 'import java\|foreign'` prints nothing); `probes/judge-shape-wrapper-error.txt` is tracked |
 | **this round: an object with a Fortress member named `toString` still overflows** | **2, owed** | `probes/skeptic/proposed/` pair: expected failure today, red on a stand-in fix; correction 1 lands it |
 
 All `.test` files were run one by one. Neither suite was run.
@@ -309,9 +309,9 @@ These run on my rebuilt cache at `FORTRESS_THREADS=1`, with the first round's ru
 | `Sk2FieldToString`: `toString(x)` with a parameter, a `var` field, a field named `toString` | `W`, `Counter`, `r`, `Rec` | `W`, `Counter`, `r`, then overflow | a parameter or a `var` field is fine; a field named `toString` is the finding |
 | `Sk2TraitAsString`: a trait's `asString` inherited, an object's own, a plain trait | `shape`, `circ 2`, `Tri`, `Tri` | the same | agree |
 | `Sk2Generic`: `Holder[\T extends Object\]` rendering its argument's `asString`; `Just(Inner)` | 5 lines | the same 5 | agree |
-| `Sk2Exc`: `Boom`, `Bang[\ZZ32\]`, an exception with its own `asString`, printed | `Boom`, `Bang[\ZZ32\]`, `pow!` | the same | agree; the catch-binding line then fails with `NoClassDefFoundError: Sk2Exc$e`, which is row 351 (`XXXClauseBindingRungB`), not this rung's |
+| `Sk2Exc`: `Boom`, `Bang[\ZZ32\]`, an exception with its own `asString`, printed | `Boom`, `Bang[\ZZ32\]`, `pow!` | the same | agree; the catch-binding line then fails with `NoClassDefFoundError: Sk2Exc$e`, which is R-351 (`XXXClauseBindingRungB`), not this rung's |
 | `Sk2Reach`: `().asString`, a tuple's `asString`, a function's `asString` | run-time "Non-object receiver" | statically rejected ("has no getter called asString") | the default is reachable only from an `Object`, so the native never sees a void, tuple or arrow value |
-| `Sk2Tuple`: `println((1, "a"))`, `println((Box(1), 2))` | `(1,a)`, `(Box,2)` | `( 1 ,  a )`, `( Box ,  2 )` | both differ from `objects.tex:161-188` (`(1, a)`); the compiled half is row 76 (`CompilerBuiltin.fss:467`, juxtaposition), and walk's `,` has no row; recommended row below; not this rung's (the default is not involved) |
+| `Sk2Tuple`: `println((1, "a"))`, `println((Box(1), 2))` | `(1,a)`, `(Box,2)` | `( 1 ,  a )`, `( Box ,  2 )` | both differ from `objects.tex:161-188` (`(1, a)`); the compiled half is R-76 (`CompilerBuiltin.fss:467`, juxtaposition), and walk's `,` has no row; recommended row below; not this rung's (the default is not involved) |
 | `SkRR32Render`, `SkOldDefault`, `SkArgsRender` (first round) on the repaired tree | — | `1.5`, `[1.5]`, `2.5`; new = old for `RR32` and `StringVector`; the 16 lines byte-identical to walk | agree |
 | `Sk2NewOne`: the native imported into a user component and applied to an `RR32`, a `Box`, a `ZZ32` | — | `1.5`, `Box`, `7` (`skeptic/skeptic2-native-import.txt:2-8`) | the rule works as stated |
 | `Sk2OldNew`: both natives imported, applied to fifteen values including `()`, a tuple and a function | — | compile fails: ASM `Error trying to close method scope` (`skeptic/skeptic2-native-import.txt:12`, rc=1) | not narrowed and no row recommended: user code that imports the prelude's helpers, passing non-`Object` values to an `Any` parameter; nothing in the rung is involved |
@@ -320,7 +320,7 @@ These run on my rebuilt cache at `FORTRESS_THREADS=1`, with the first round's ru
 
 ## The failure-mode question
 
-- **The rung as a whole.** It turned the `StackOverflowError` of an object with no `asString` into its bare type name, which is Pavol's decision and matches walk on every written-out case. `asDebugString` and `asExprString` became quiet values that diverge from walk; row 354 records them and the specification is silent.
+- **The rung as a whole.** It turned the `StackOverflowError` of an object with no `asString` into its bare type name, which is Pavol's decision and matches walk on every written-out case. `asDebugString` and `asExprString` became quiet values that diverge from walk; R-354 records them and the specification is silent.
 - **The repair round.** It changed no other loud failure into a quiet value. It restored two values that the first round had made quietly wrong (`RR32`, `StringVector`) to their base renderings.
 - **The residual case.** An object with a Fortress member named `toString` stays loud: the same `StackOverflowError` as on the base tree. That keeps the failure diagnosable until correction 1's test is closed.
 
@@ -332,16 +332,16 @@ These run on my rebuilt cache at `FORTRESS_THREADS=1`, with the first round's ru
    - `explorations/compile-ladder/rung-default-rendering/probes/skeptic/proposed/FortToStringRungSLink.test`
 
    Then run both `.test` files from `ProjectFortress/` and see link `OK` and run `Saw expected failure`. They were verified from the proposed directory (`skeptic/skeptic2-proposed-xxx-today.txt:3,13`), and red on a stand-in fix was shown (`skeptic/skeptic2-standin-fix.txt:63-72`). The gate expectation in `REPORT.md` ("What the gate should expect") and in `record.md` ("Gate expectations") becomes: `testFast` +13 junit tests from 12 `.test` files. `testSystem` is unchanged at +1.
-2. **Make the record say that row 321 has one open case.**
+2. **Make the record say that R-321 has one open case.**
    - **`record.md`'s FACTS bullet.** It must qualify its headline with this exception: an object that declares or inherits a zero-argument Fortress member named `toString` (a method, a getter or a field) still overflows. Codegen emits that member as a Java `toString()` returning `fortress.CompilerBuiltin$String`, `Class.getMethod("toString")` answers it, and `hasOwnToString` (`stringOps.java:79-86`) answers true, so `a.toString()` re-enters the default through `FValue.toString`. Cite `explorations/compile-ladder/rung-default-rendering/probes/skeptic/skeptic2-differentials.txt:2-52` and `explorations/compile-ladder/rung-default-rendering/probes/skeptic/skeptic2-overflow-cycle.txt`, and say it is gated as an expected failure by `compiler_tests/XXXFortToStringRungS`.
-   - **The row-321 note.** It must say the same, replacing "Repaired" with "Repaired except for …" and dropping "every entry this row names is repaired" or qualifying it.
-   - **The handover line.** "ledger row 321 repaired" must carry the same exception.
+   - **The R-321 note.** It must say the same, replacing "Repaired" with "Repaired except for …" and dropping "every entry this row names is repaired" or qualifying it.
+   - **The handover line.** "ledger R-321 repaired" must carry the same exception.
    - **`REPORT.md:17`.** The sentence that grounds the detection ("for every generated class `toString` resolves to `FValue`'s (codegen defines none …)") must say that this holds for the Java descriptor `()Ljava/lang/String;` only. A Fortress member named `toString` is emitted under that name, and `getMethod` returns a declared method before an inherited one. `REPORT.md`'s "Defects and their homes" gains this defect as home 2, and "What is not done" gains its repair.
 
 ## Recommended rows (not required corrections; the gather opens or refuses each)
 
-- **Provisional row 360 (or an addition to row 321, at the gather's choice).** Proposed text: "**The compiled default `asString` still overflows the stack for an object that declares or inherits a zero-argument Fortress member named `toString`** (a method, a getter, or a field; a trait's included). Codegen emits the member as `toString()Lfortress/CompilerBuiltin$String;`. `Class.getMethod("toString")` returns a declared method before any inherited one, so `stringOps.hasOwnToString` (`ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java:79-86`) answers true, and `a.toString()` (`:76`) resolves to `FValue.toString`, which re-enters `CompilerBuiltin.fss:351`. Walk prints the type name (`Foo`). | NEGATIVE-VERIFIED | implementation gap | `Specification/basic-lib/objects.tex:19-22`, `:117-122`: every object implements `toString`, whose contract is a textual representation; the program is legal | `explorations/compile-ladder/rung-default-rendering/probes/skeptic/Sk2FortToString.fss`, `Sk2FortToStringGetter.fss`, `Sk2TraitToString.fss`, `Sk2FieldToString.fss`; captures `probes/skeptic/skeptic2-differentials.txt:2-52`, `probes/skeptic/skeptic2-overflow-cycle.txt` | ours (rung S's second skeptic, climb batch 3, 2026-09-22) | Introduced by rung S's repair round, whose declaring-class test replaced the first round's unconditional type name; on the base tree the same programs overflowed through `jAsString`. Gated as an expected failure by `compiler_tests/XXXFortToStringRungS` (run) and `FortToStringRungSLink` (link). Fix, verified as a stand-in (`probes/skeptic/skeptic2-standin-fix.txt`): `hasOwnToString` walks the superclass chain below `FValue` and counts only a declared `toString` with no parameters returning `java.lang.String`; `DefaultRenderRungS` still passes with it. This is a precondition of the switch-over: the interpreter's `trait Object` declares `getter toString(): String = self.asString` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:51`), which would give every generated object class a declared `toString()`." Probe: `Sk2FortToString.fss` (compiled run rc=1, `StackOverflowError`).
-- **A new row against walk's tuple rendering.** Proposed text: "**walk renders a tuple value with `,` between its elements where the specification requires `", "`**: `println((1, "a"))` prints `(1,a)` and `println((Box(1), 2))` prints `(Box,2)`. `Specification/basic-lib/objects.tex:161-188` (the `Tuple` trait's `toString`: `(`, each element's `toString`, `", "` between elements, `)`) gives `(1, a)`. The compiled path prints `( 1 ,  a )`, because `CompilerBuiltin.fss:467` builds the text by juxtaposition, which is row 76; with row 76 repaired it gives the specified form. | NEGATIVE-VERIFIED | implementation gap (interpreter) | `objects.tex:161-188` | `explorations/compile-ladder/rung-default-rendering/probes/skeptic/Sk2Tuple.fss`, capture `probes/skeptic/skeptic2-differentials.txt:53-62` | ours (rung S's second skeptic, 2026-09-22) | Walk's `println(a:Any)` is `println("" a)` (`Library/FortressLibrary.fss:4138`, whose comment says the concatenation form "also works for tuples"); the separator is presumably `FTupleLike.getString` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FTupleLike.java:52-64`, `','` at `:60`), but the route from the concatenation to it was not traced. The one-element `"tuple"` prefix of `:166-167` was not measured." Probe: `Sk2Tuple.fss` (walk `(1,a)`).
+- **Provisional R-360 (or an addition to R-321, at the gather's choice).** Proposed text: "**The compiled default `asString` still overflows the stack for an object that declares or inherits a zero-argument Fortress member named `toString`** (a method, a getter, or a field; a trait's included). Codegen emits the member as `toString()Lfortress/CompilerBuiltin$String;`. `Class.getMethod("toString")` returns a declared method before any inherited one, so `stringOps.hasOwnToString` (`ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java:79-86`) answers true, and `a.toString()` (`:76`) resolves to `FValue.toString`, which re-enters `CompilerBuiltin.fss:351`. Walk prints the type name (`Foo`). | NEGATIVE-VERIFIED | implementation gap | `Specification/basic-lib/objects.tex:19-22`, `:117-122`: every object implements `toString`, whose contract is a textual representation; the program is legal | `explorations/compile-ladder/rung-default-rendering/probes/skeptic/Sk2FortToString.fss`, `Sk2FortToStringGetter.fss`, `Sk2TraitToString.fss`, `Sk2FieldToString.fss`; captures `probes/skeptic/skeptic2-differentials.txt:2-52`, `probes/skeptic/skeptic2-overflow-cycle.txt` | ours (rung S's second skeptic, climb batch 3, 2026-09-22) | Introduced by rung S's repair round, whose declaring-class test replaced the first round's unconditional type name; on the base tree the same programs overflowed through `jAsString`. Gated as an expected failure by `compiler_tests/XXXFortToStringRungS` (run) and `FortToStringRungSLink` (link). Fix, verified as a stand-in (`probes/skeptic/skeptic2-standin-fix.txt`): `hasOwnToString` walks the superclass chain below `FValue` and counts only a declared `toString` with no parameters returning `java.lang.String`; `DefaultRenderRungS` still passes with it. This is a precondition of the switch-over: the interpreter's `trait Object` declares `getter toString(): String = self.asString` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:51`), which would give every generated object class a declared `toString()`." Probe: `Sk2FortToString.fss` (compiled run rc=1, `StackOverflowError`).
+- **A new row against walk's tuple rendering.** Proposed text: "**walk renders a tuple value with `,` between its elements where the specification requires `", "`**: `println((1, "a"))` prints `(1,a)` and `println((Box(1), 2))` prints `(Box,2)`. `Specification/basic-lib/objects.tex:161-188` (the `Tuple` trait's `toString`: `(`, each element's `toString`, `", "` between elements, `)`) gives `(1, a)`. The compiled path prints `( 1 ,  a )`, because `CompilerBuiltin.fss:467` builds the text by juxtaposition, which is R-76; with R-76 repaired it gives the specified form. | NEGATIVE-VERIFIED | implementation gap (interpreter) | `objects.tex:161-188` | `explorations/compile-ladder/rung-default-rendering/probes/skeptic/Sk2Tuple.fss`, capture `probes/skeptic/skeptic2-differentials.txt:53-62` | ours (rung S's second skeptic, 2026-09-22) | Walk's `println(a:Any)` is `println("" a)` (`Library/FortressLibrary.fss:4138`, whose comment says the concatenation form "also works for tuples"); the separator is presumably `FTupleLike.getString` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FTupleLike.java:52-64`, `','` at `:60`), but the route from the concatenation to it was not traced. The one-element `"tuple"` prefix of `:166-167` was not measured." Probe: `Sk2Tuple.fss` (walk `(1,a)`).
 
 ## Inherited, re-verified
 

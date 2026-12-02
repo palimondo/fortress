@@ -18,21 +18,21 @@ Marks: scope, present meaning, evidence, comprehension, ownership, consistency (
 ## 360: rewrite
 - present meaning pass (gated `XXXRoundNearTieNumeral.fss`, newest gate holds). evidence pass.
 - comprehension FAIL: pin `FortressBuiltin.fss:194` now reads `end`; `object FloatLiteral extends RR64` is at :196. `FFloatLiteral.java` was ambiguous (two classes); now the interpreter's path with `:39-40`.
-- ownership/form FAIL: "Repair, a fork:" phrasing, and "Related: rows 325, 330, 361" not as `siblings:` first. Now `siblings: 330, 361, 862` (862 names 360 as its sibling); the fix design keeps its pointer (`compile-ladder/rung-round-half-even/REPORT.md`).
-- Dropped: "Related: row 325" (325 is the integer-numeral range gap, a related but distinct row; home: row 325 and the history).
+- ownership/form FAIL: "Repair, a fork:" phrasing, and "Related: R-325, R-330, R-361" not as `siblings:` first. Now `siblings: 330, 361, 862` (862 names 360 as its sibling); the fix design keeps its pointer (`compile-ladder/rung-round-half-even/REPORT.md`).
+- Dropped: "Related: R-325" (325 is the integer-numeral range gap, a related but distinct row; home: R-325 and the history).
 - Read beyond evidence: `FortressBuiltin.fss:194-203`, `FFloatLiteral.java:20-45`.
 
 ## 361: rewrite
 - present meaning pass (gated `XXXRadixTenPointNumeral.fss`). evidence pass.
 - comprehension FAIL: `Evaluator.java:1503` now reads `types.add(...)`; the `new FFloatLiteral(x.getText(), x.getIntPart(), ...)` call is at :1632.
-- ownership FAIL: "Row 360's repair (a) reads the same kept text" is a repair-design reference; now "A fix of row 360 reads the same kept text".
-- Added: `siblings: 360, 862`, workaround (write the numeral without `_10`, which is radix ten by default and runs as row 360 says). Probe kept as an old path in the parent of ab067d9b6.
+- ownership FAIL: "R-360's repair (a) reads the same kept text" is a repair-design reference; now "A fix of R-360 reads the same kept text".
+- Added: `siblings: 360, 862`, workaround (write the numeral without `_10`, which is radix ten by default and runs as R-360 says). Probe kept as an old path in the parent of ab067d9b6.
 - Read beyond evidence: `Evaluator.java` grep, `FFloatLiteral.java:20-45`.
 
 ## 362: rewrite
 - present meaning pass: `compiler/runtimeValues/FFloatLiteral.java:52-54` still `return null`. evidence pass (`XXXNumeralPrintRungR.test`).
 - comprehension FAIL: `FIntLiteral.java` ambiguous; now `compiler/runtimeValues/FIntLiteral.java:57-61` (checked: it returns `FJavaString.make(this.toString())`, the null commented out).
-- ownership FAIL: "Rung S's compiled `Object.asString` default (row 321)" names a rung; now "The compiled `Object.asString` default (row 321)".
+- ownership FAIL: "Rung S's compiled `Object.asString` default (R-321)" names a rung; now "The compiled `Object.asString` default (R-321)".
 - Added `siblings: 321, 862` and the workaround the claim implies (a typed `RR64` binding prints on both paths).
 
 ## 443: rewrite
@@ -44,8 +44,8 @@ Marks: scope, present meaning, evidence, comprehension, ownership, consistency (
 ## 454: rewrite
 - present meaning pass. evidence FAIL: reproducer `none`, and the latest write dropped the probes' old paths (the template asks for the command and output or the probe's old path); restored from the earlier line (`BwB1NN32.fss` by full path, with BwB2NN64 and BwB4RR32 named beside it, in the parent of 84aef6a4f; mech.py refuses the bare file names as citations).
 - comprehension: short path `interpreter/evaluator/values/FIntLiteral.java` and `LibraryBuiltin/CompilerBuiltin.fss:993` kept as resolvable suffixes.
-- Changed: "Walk's integer half waits for Q-walk (POSITIONS, the numeral switch)" → "(P-76)", the entry that lists row 454 (POSITIONS.md:84). Workaround now also `narrow(1.5)` for `RR32` (the old line said a one-library program "needs `narrow`").
-- Dropped: the name `compiler_tests/NativeHelperFamilyRR32Compiled.fss` as the test that would need `narrow` at the switch-over (home: the history, row 454's current line; a worker moving that test meets it at the switch-over).
+- Changed: "Walk's integer half waits for Q-walk (POSITIONS, the numeral switch)" → "(P-76)", the entry that lists R-454 (POSITIONS.md:84). Workaround now also `narrow(1.5)` for `RR32` (the old line said a one-library program "needs `narrow`").
+- Dropped: the name `compiler_tests/NativeHelperFamilyRR32Compiled.fss` as the test that would need `narrow` at the switch-over (home: the history, R-454's current line; a worker moving that test meets it at the switch-over).
 
 ## 528: keep
 - scope pass; present meaning pass: `CompilerBuiltin.fss:992-994` still declares only `coerce(x: FloatLiteral)`; evidence pass (`XXXRR32EqualityRungV.test`); comprehension pass; ownership: "measured and not landed" is a status of the fix design, not a batch story; pass. consistency pass (FACTS.md:195).
@@ -54,7 +54,7 @@ Marks: scope, present meaning, evidence, comprehension, ownership, consistency (
 ## 529: rewrite
 - present meaning pass (cited lines unchanged). evidence FAIL: reproducer `none`, and the note on `-0.0` displaced the probes' old paths; restored (`compile-ladder/rung-rr32-sibling/probes/comp/RR32Comp.comp.txt`, `probes/skeptic/SkDiffC.comp.txt`, parent of ab067d9b6).
 - comprehension: pin "At 052a7c3fe" re-pinned at c124c6b65 (unchanged lines). Form: "Full text" → "full text".
-- Dropped for length: the checker's message text 'Right-hand side has type RR64, but declared type is RR32.' (home: history, row 529's current line); "on both paths" after "Mixed `RR32` and `RR64` agree" (implied by the claim's comparison).
+- Dropped for length: the checker's message text 'Right-hand side has type RR64, but declared type is RR32.' (home: history, R-529's current line); "on both paths" after "Mixed `RR32` and `RR64` agree" (implied by the claim's comparison).
 - silent: kept NEGATIVE-VERIFIED; `silent.txt` says defect.
 
 ## 578: keep

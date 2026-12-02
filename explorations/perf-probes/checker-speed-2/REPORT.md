@@ -1,8 +1,8 @@
-<!-- Why the compiled checker takes so long over the one library's FortressLibrary component once row 680's
+<!-- Why the compiled checker takes so long over the one library's FortressLibrary component once R-680's
 held repair is in (the count stage 953 s on an idle machine, past the 690 s that climb batch 15's record sets
 for landing it), and a prototype fix that keeps every answer. For the curator; a prototype outside the batches,
 as explorations/perf-probes/checker-speed/ was on 2026-10-10. Method: a base build of main at 473ab6a30 (code
-that of 994dc944c) and a worktree seeded from it, row 680's line applied (impls/Decls.scala:414,
+that of 994dc944c) and a worktree seeded from it, R-680's line applied (impls/Decls.scala:414,
 makeTryChecker(this) to makeTryChecker(newChecker)); JFR on the count stage's checker; instrumented copies of
 StaticChecker.java (phase times), Decls.scala (declaration times) and TypeAnalyzer.scala (counts); every
 variant compiled into a shadow folder put ahead of ProjectFortress/build on the classpath. The copies of the
@@ -26,7 +26,7 @@ a seconds line. fix.patch beside this note is the fix and its test, against 473a
   30 cases each (`walkCases0` to `walkCases7`, the largest 4,474 bytes).
   - The regenerated `FortressAst.scala` differs only by the inserted method boundaries.
   - No switch.
-- **Count stage, row 680's repair in, idle machine:**
+- **Count stage, R-680's repair in, idle machine:**
   - 911 s before and 352 s after, a pair on the real build of the fix (F0, F1).
   - 953 s before (T1), against 332 s and 344 s for the two prototype splits (T2, T3).
   - The tables are equal, and so is the checker's whole output.
@@ -162,7 +162,7 @@ The costliest members:
 
 | member | before | after |
 |---|---|---|
-| Array3's `asString` (`:3040-3065`, the local functions `row` and `plane` of row 680) | 34.7 s | 22.0 s |
+| Array3's `asString` (`:3040-3065`, the local functions `row` and `plane` of R-680) | 34.7 s | 22.0 s |
 | Array2's `asString` (`:2638-2655`) | 16.7 s | 10.4 s |
 | Vector's `scale`, one line, `t v` with `v` unannotated (`:2530`) | 14.8 s | 9.9 s |
 | Matrix's `mul` | 12.8 s | 3.8 s |
@@ -177,7 +177,7 @@ Each variant was taken out in the shadow. All runs are instrumented and idle.
 | run | stage | apis | component | table |
 |---|---|---|---|---|
 | I5: repair in | 935 s | 293.8 s | 620.1 s | 39 / 38 / none |
-| I4: rung C out | 826 s | 251.6 s | 554.3 s | 40 / 39, plus `:2623`, row 686's site, which rung C repaired |
+| I4: rung C out | 826 s | 251.6 s | 554.3 s | 40 / 39, plus `:2623`, R-686's site, which rung C repaired |
 | I6: repair out | 668 s | 298.5 s | 331 s, then the crash | 1 / 0, the crash at `:3059` |
 | I7: the fix | 339 s | 68.0 s | 263.0 s | equal to I5 |
 | I8: the fix, rung C out | 274 s | 60.9 s | 205.0 s | equal to I4 |
@@ -279,7 +279,7 @@ for the 15 stable identifiers, then the class tests, then List, Option, default.
 
     @@AUDIT walk branches taken=279692861 mismatches=0 distinct-branches=90 of 216
 
-The audited run's table reads 38 / 37: row 488's `:130` is missing. The counting copies hash AST nodes. That
+The audited run's table reads 38 / 37: R-488's `:130` is missing. The counting copies hash AST nodes. That
 changes the JVM's identity-hash sequence, and with it the api order (§9). The JFR run (prof1) lost `:130` the
 same way. Neither run's walker is the patch's.
 
@@ -324,7 +324,7 @@ tests:
 The counts equal climb batch 15's gate. The walker is shared by both paths' phases (the disambiguator, the
 desugarers), hence `testSystem`.
 
-## 9. Row 488: the checker's output depends on identity hashes
+## 9. R-488: the checker's output depends on identity hashes
 
 Every ASTGen node's `generateHashCode` starts from `getClass().hashCode()`, the `Class` object's identity
 hash (for example `ProjectFortress/src/com/sun/fortress/nodes/TraitType.java:104`; 936 node classes do this).
@@ -349,7 +349,7 @@ The messages that changed in H1:
 
 The two instrumented runs that hash nodes or add threads (JFR, the counts) lost `:130`.
 
-This is a lead for row 488's "mechanism unknown". The fix asks for no identity hash, which is why its outputs
+This is a lead for R-488's "mechanism unknown". The fix asks for no identity hash, which is why its outputs
 are identical.
 
 ## 10. What a landing would carry (item 5)
@@ -358,7 +358,7 @@ are identical.
   generator and reproduces the patch's file, so the two stay in step.
 - **`WalkerJUTest`.** Its failing and passing runs are in §8.
 - **No switch.**
-- **With row 680's line in the same tree**, the count stage takes 352 s idle (F1), with the table above: 39
+- **With R-680's line in the same tree**, the count stage takes 352 s idle (F1), with the table above: 39
   errors, 38 locations, no crash.
   - About 447 s with the 27 % allowance for load, inside the 690 s of `CLIMB-BATCH-15.md:154`.
   - The repair's own landing promotes `XXXLocalFunctionSiblingInLoop` and `XXXLocalFunctionSiblingCall` and
@@ -404,31 +404,31 @@ are identical.
   - spec: silent;
   - reproducer: `WalkerJUTest.testEveryMethodCompilable`;
   - found by: this probe.
-- **The identity-hash dependence.** A note for row 488, with the H runs' commands and outputs (§9).
+- **The identity-hash dependence.** A note for R-488, with the H runs' commands and outputs (§9).
 
 **Sentences of the specification made false:** none.
 
 **For FACTS.**
 1. **The fact.** The generated AST walker's `walk` was one method over HotSpot's 8,000-byte limit, so it ran
-   interpreted. With it split in order, the count stage with row 680's repair takes 352 s instead of 911 s,
+   interpreted. With it split in order, the count stage with R-680's repair takes 352 s instead of 911 s,
    and the distance stage 931 s instead of 2,375 s, with identical output.
-   - What it means: row 680's line can land under the 690 s rule.
+   - What it means: R-680's line can land under the 690 s rule.
    - Test: `WalkerJUTest.testEveryMethodCompilable`.
    - Detail: §2.2 and §6.
 2. **The fact.** The checker's output depends on the JVM's identity-hash sequence, because AST hashes include
    the `Class` identity hash. One extra identity hash at start reorders the api checks and the members of
    unions in messages.
-   - What it means: the stages' outputs can move with an unrelated edit (row 488).
+   - What it means: the stages' outputs can move with an unrelated edit (R-488).
    - Command: the driver with `-Dprobe.hashes=1`.
    - Detail: §9.
 3. **The fact.** Rung C's normal form costs 12 % of the count stage before the fix, 19 % after.
    - Detail: §3.
 
 **Questions for the curator (decisions not taken).**
-- Q1: land the walker split as its own rung ahead of row 680's line, or in the same rung?
+- Q1: land the walker split as its own rung ahead of R-680's line, or in the same rung?
 - Q2: pursue the solver's re-normalization of meets (§2.3), about 95 % of what remains?
   - Ways: a memo of normalized meets shared across analyzers; fewer reductions in `Formula.and`'s fold.
-- Q3: make AST hashing independent of identity hashes (row 488)? That would change iteration orders, and so
+- Q3: make AST hashing independent of identity hashes (R-488)? That would change iteration orders, and so
   message text, once.
 
 **Commands worked out.**

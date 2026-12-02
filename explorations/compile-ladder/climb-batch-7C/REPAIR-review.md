@@ -1,6 +1,6 @@
 # Climb batch 7C: the repair after the merged-diff review
 
-Written 2026-09-28 on `main` above `18e4ffabe`, the judge's ruling (`explorations/compile-ladder/climb-batch-7C/JUDGE-review.md`). The repair executes its twelve steps in order. What each step did, and its capture, is below; departures from the ruling's text are marked **Departure** with what settles them. The repair measured no new defect: finding 1 is a sentence of Appendix I that misstated the checker, and finding 2's defect is row 492, which is now in home 2 with its two gated expected-failure tests.
+Written 2026-09-28 on `main` above `18e4ffabe`, the judge's ruling (`explorations/compile-ladder/climb-batch-7C/JUDGE-review.md`). The repair executes its twelve steps in order. What each step did, and its capture, is below; departures from the ruling's text are marked **Departure** with what settles them. The repair measured no new defect: finding 1 is a sentence of Appendix I that misstated the checker, and finding 2's defect is R-492, which is now in home 2 with its two gated expected-failure tests.
 
 ## 1. Set up
 
@@ -12,7 +12,7 @@ Written 2026-09-28 on `main` above `18e4ffabe`, the judge's ruling (`exploration
 
 ## 2. Finding 1, the appendix
 
-`Specification/appendices/changes.tex:1309`: "and a trait of the same simple name in another API counts as an extender (rows~489 and~490)." became "and a trait or object that extends a trait of the same simple name in another API counts as an extender (rows~489 and~490)." Nothing else changed: `wc -l` is 1400 before and after, and `git diff` shows one changed line.
+`Specification/appendices/changes.tex:1309`: "and a trait of the same simple name in another API counts as an extender (R-489 and~490)." became "and a trait or object that extends a trait of the same simple name in another API counts as an extender (R-489 and~490)." Nothing else changed: `wc -l` is 1400 before and after, and `git diff` shows one changed line.
 
 The grounds were read before the edit: `TypeHierarchyChecker.scala:277-280` collects the `TraitIndex` entries whose `extends` clause names a trait with the subtrait's simple text (`:279`); `TraitTable.scala:99-110` iterates over the unit's type constructors and every api's (`:104`). In `explorations/compile-ladder/rung-comprises-checker/probes/skeptic/name-collision.txt`, the landed checker accepts `SkNameA` and refuses `SkNameAlone`; the sources show why: `SkNameB.fsi:3` declares `trait G[\X\] end`, which extends nothing, and `SkNameB.fsi:4` declares `trait K extends { Listed, G[\ZZ32\] } end`, the extender counted.
 
@@ -54,7 +54,7 @@ The assertion's citations were read at their passages before they were relied on
 
 ## 6. Ledger notes
 
-Appended inside the last cell, before its closing ` |`, of row 492 (`explorations/fortress-gap-ledger.md`) and row 490, in the ruling's words; no other cell or row number changed, each row is still one line, and the file is 1072 lines before and after.
+Appended inside the last cell, before its closing ` |`, of R-492 (`explorations/fortress-gap-ledger.md`) and R-490, in the ruling's words; no other cell or row number changed, each row is still one line, and the file is 1072 lines before and after.
 
 ## 7. Record sites
 
@@ -64,11 +64,11 @@ Appended inside the last cell, before its closing ` |`, of row 492 (`exploration
 ## 8. PLAN and handover
 
 - `explorations/coordinator/PLAN.md:139` (item 27) ends with the ruling's sentence: settled, both tests written, nothing asked.
-- `explorations/microgpt-run-c-handover.md:29`: "its two `XXX` tests owed)" is "its two `XXX` tests written at the repair after the merged-diff review)", and "Open for Pavol: items 26 and 27 of `coordinator/PLAN.md` (rows 491 and 492, before batch 8)" is "Open for Pavol: item 26 of `coordinator/PLAN.md` (row 491, before batch 8)". Neither file gained a line. No other line of `PLAN.md`, the handover, `POSITIONS.md` or `FACTS.md` names item 27 or row 492's tests as owed (`grep`).
+- `explorations/microgpt-run-c-handover.md:29`: "its two `XXX` tests owed)" is "its two `XXX` tests written at the repair after the merged-diff review)", and "Open for Pavol: items 26 and 27 of `coordinator/PLAN.md` (R-491 and R-492, before batch 8)" is "Open for Pavol: item 26 of `coordinator/PLAN.md` (R-491, before batch 8)". Neither file gained a line. No other line of `PLAN.md`, the handover, `POSITIONS.md` or `FACTS.md` names item 27 or R-492's tests as owed (`grep`).
 
 ## 9. RECORD.md
 
-`explorations/compile-ladder/climb-batch-7C/RECORD.md` ends with the section "The judge's ruling and the repair": the decision, finding 1 and the rebuild, finding 2 and the captures, the record fixes, the paragraph for the coordinator on row 486, and the gate by reading. The row-486 paragraph was checked before it was written: `explorations/compile-ladder/climb-batch-7R/JUDGE-review.md:84` leaves the test to "batch N's walk rung"; `grep -c 486 explorations/coordinator/CLIMB-BATCH-N.md` is 0; the one "486" of `explorations/coordinator/postmortem-2026-09-19/held-list.md:7` is "rows 476-486 opened", outside its "Before N's launch"; N's walk rung is K (`held-list.md:7`, "rungs I (checker), K (walk) and T").
+`explorations/compile-ladder/climb-batch-7C/RECORD.md` ends with the section "The judge's ruling and the repair": the decision, finding 1 and the rebuild, finding 2 and the captures, the record fixes, the paragraph for the coordinator on R-486, and the gate by reading. The R-486 paragraph was checked before it was written: `explorations/compile-ladder/climb-batch-7R/JUDGE-review.md:84` leaves the test to "batch N's walk rung"; `grep -c 486 explorations/coordinator/CLIMB-BATCH-N.md` is 0; the one "486" of `explorations/coordinator/postmortem-2026-09-19/held-list.md:7` is "R-476, R-477, R-478, R-479, R-480, R-481, R-482, R-483, R-484, R-485, R-486 opened", outside its "Before N's launch"; N's walk rung is K (`held-list.md:7`, "rungs I (checker), K (walk) and T").
 
 ## 10. This file
 

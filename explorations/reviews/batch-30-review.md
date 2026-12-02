@@ -13,10 +13,10 @@
 **Rung N, `f36a651243`.**
 - **The prelude (P-37's exception, P-174):** in the letter. `RR64` and `RR32` gain the coercion from `NaturalNumeral` over `n`, `r` and `v` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:894`, `:956`; `CompilerBuiltin.fsi:402`, `:445`). The diff of the two files is these four lines, and nothing else is added to the prelude. Each body is the type's radix-point coercion at no digits after the point, so the value rounds once (P-173); the class file holds `3.0d` for `3` at `RR64` and `1.6777216E7f` for `16777217` at `RR32`.
 - **The compiled run time (P-176):** in the letter, and wider than the plan's words (section 2, fork N1). A compiled program's component classes are initialized before `run`, inside a root `BaseTask` on a `FortressTaskRunnerGroup` of one thread (`runtimeSystem/FortressExecutable.java:113-141`), reached from `MainWrapper` through the class loader's copies (`runtimeSystem/MainWrapper.java:30-46`, `:94-95`). The classes are the program's and that of each component whose declarations its classes name, at any depth (`runtimeSystem/InstantiatingClassloader.java:185-248`). `BaseTask.java` is unchanged by N.
-- **Walk (P-173, P-174, P-12):** in the letter for rows 967 and 958, and in part for row 974.
+- **Walk (P-173, P-174, P-12):** in the letter for R-967 and R-958, and in part for R-974.
   - A numeral that rounds to an infinity at a typed place of `RR64` or `RR32` is refused when the place runs (`interpreter/evaluator/values/Numerals.java:309-337`, `:356-372`; the skeptic's `FType.java:108-115` and `LHSEvaluator.java:220` for a numeral with a radix point at `RR64`).
   - A float numeral left of an `RR32` operand runs `RR32`'s operator: walk now reads specificity through other applicable declarations where none wins directly (`interpreter/evaluator/values/OverloadedFunction.java:2398`, `:2418-2438`). The rule that a declaration that fits a numeral as it is runs first is unedited (`:2306-2317`). This also changes calls without a numeral: a chain of three coercions that ended in 'Ambiguous coercion' now runs the first (the skeptic's `SkChain`), as the compiled path does.
-  - A numeral type written as an extended type or a static argument is refused at load (`interpreter/evaluator/BuildEnvironments.java:1175-1202`, called at `interpreter/Driver.java:227`). A `comprises` clause still loads (row 981).
+  - A numeral type written as an extended type or a static argument is refused at load (`interpreter/evaluator/BuildEnvironments.java:1175-1202`, called at `interpreter/Driver.java:227`). A `comprises` clause still loads (R-981).
   - The field numerals' dead code is gone: `grep` for `withNumeralObjects`, `isNumeralObject`, `fieldValue`, `intField` and `sameValue` under `interpreter/` prints nothing. `numeralType`, `fitsAsIs` and `numeralKey` stay, as the static numerals' own (`Numerals.java:292-302`, `:692`).
 - **The specification:** eight sentences changed, one corrected by the skeptic, one clause added by the gather (`Specification/appendices/changes.tex:2717-2719`, `:5245-5248`, `:5259-5264`, `:5270-5280`, `:5299-5303`; `Specification/basic/conversions-coercions.tex:91-93`).
 
@@ -25,7 +25,7 @@
   - a `VirtualMachineError` leaves the group without the joins (`:1669-1674`), since a stack overflow inside a join left an arm that nothing would run and the handler waited without end;
   - an arm that was never forked is not run (fork P1, in the plan).
 - **A call's arguments fork (P-175):** in the letter. `CodeGen.evalArg` (`:7132-7205`, the fork at `:7144-7148`) hands a tuple argument's elements to `forExprsParallel` where `pa.worthParallelizing` holds, for a function call (`:7570`) and a dotted method call (`:6965`, `:6982`, `:6792`). `ParallelismAnalyzer` is unchanged. The team's comment "Why isn't this parallel???", which P-175 cites, is gone with the code that it stood on.
-- **A task arm (rows 497, 322):** `generateTaskCompute` (`:5243-5273`) reserves slot 0 and loads `this` after the body.
+- **A task arm (R-497, R-322):** `generateTaskCompute` (`:5243-5273`) reserves slot 0 and loads `this` after the body.
 - **The grain (P-175, fork G):** section 2.
 - **The skeptic's fix:** a binding named `n`, `r` or `v` whose forked right-hand side holds a numeral failed verification; the declared variable now joins the environment after its right-hand side (`:4513-4516`).
 
@@ -38,26 +38,26 @@
 **What the two paths still do differently after this batch.**
 
 On a numeral:
-1. `u = 0`, `0 = u` and `u =/= 0` for a zero `NN32`, `NN64` or `RR32` (rows 973 and 966): walk `false`, `false` and `true`; compiled the opposite. Run 2's equality rung, by his answer of 11:3x.
-2. A numeral type in a `comprises` clause loads under walk and is refused compiled (row 981, new).
-3. A numeral as a `typecase`'s selector (row 963) and a place whose type names a type parameter (row 957): run 2's rung C.
-4. A `ZZ32` value at `RR64` is refused compiled and converts under walk (row 442's rest), and the compiled path has no `QQ`, both until the switch-over.
+1. `u = 0`, `0 = u` and `u =/= 0` for a zero `NN32`, `NN64` or `RR32` (R-973 and R-966): walk `false`, `false` and `true`; compiled the opposite. Run 2's equality rung, by his answer of 11:3x.
+2. A numeral type in a `comprises` clause loads under walk and is refused compiled (R-981, new).
+3. A numeral as a `typecase`'s selector (R-963) and a place whose type names a type parameter (R-957): run 2's rung C.
+4. A `ZZ32` value at `RR64` is refused compiled and converts under walk (R-442's rest), and the compiled path has no `QQ`, both until the switch-over.
 5. Where a numeral coercion's side effect shows: compiled, before the program's first line, for the program's and every used component's places (F-348); under walk, at the place's first evaluation (P-176 gives both).
 6. A numeral out of range, or one that rounds to an infinity, at a typed place: a static error compiled, a refusal when the place runs under walk, with a message that differs by the kind of place ('Type mismatch binding', 'RHS expression type RR64 is not assignable to LHS type RR64', 'Unification error').
-7. Rows 962, 446 and 694 stand as climb batch 29b's review gave them.
+7. R-962, R-446 and R-694 stand as climb batch 29b's review gave them.
 
-The same on both paths, so no difference: row 960 (the leading zeros), row 980 (a radix-point numeral that no place types and that rounds to an infinity is `Infinity`).
+The same on both paths, so no difference: R-960 (the leading zeros), R-980 (a radix-point numeral that no place types and that rounds to an infinity is `Infinity`).
 
 On parallelism:
 8. A call's arguments: walk forks them wherever `TupleTask.worthSpawning` holds; compiled, only where the analyzer marked the tuple, which needs two or more calls of functions declared earlier in the file and outside the prelude's files (P's skeptic, "Which calls count").
-9. A reduction of the library: walk's forks its halves above a chunk of 16; the prelude's runs its bodies one at a time (row 982, new), until the switch-over.
+9. A reduction of the library: walk's forks its halves above a chunk of 16; the prelude's runs its bodies one at a time (R-982, new), until the switch-over.
 10. Which exception leaves a group in which two arms throw: compiled, the first arm's in the arms' order; walk at four threads gave another arm's (P's skeptic). A test that asserts which arm's exception leaves would differ between the paths.
-11. An `atomic` block or a `try` as a call's later argument that does not fork fails verification compiled (row 322, rewritten); a deep recursion by forked arguments overflows a default stack (row 640).
+11. An `atomic` block or a `try` as a call's later argument that does not fork fails verification compiled (R-322, rewritten); a deep recursion by forked arguments overflows a default stack (R-640).
 
 On transactions:
-12. An outer block that assigns from what its nested block read: compiled keeps other blocks' commits; walk loses them, 109 of 1,100 at four threads (row 985, new). Walk was the rung's reference, and here it is the one that is wrong.
-13. A nested block beside a plain write of its outer block: compiled sees two values in some runs; walk none in two runs (row 984, new; row 948's question one level down).
-14. `tryatomic`, `atomic` as an expression and a mutable field inside a transaction do not compile or are not tracked (rows 353, 875, 319), and walk flattens a `tryatomic` inside a block (row 952): run 2's rung Y.
+12. An outer block that assigns from what its nested block read: compiled keeps other blocks' commits; walk loses them, 109 of 1,100 at four threads (R-985, new). Walk was the rung's reference, and here it is the one that is wrong.
+13. A nested block beside a plain write of its outer block: compiled sees two values in some runs; walk none in two runs (R-984, new; R-948's question one level down).
+14. `tryatomic`, `atomic` as an expression and a mutable field inside a transaction do not compile or are not tracked (R-353, R-875, R-319), and walk flattens a `tryatomic` inside a block (R-952): run 2's rung Y.
 
 ### 2. The three forks that landed at a default
 
@@ -74,9 +74,9 @@ On transactions:
 - No time is a measurement: walk's time decides nothing (P-29), and each pair ran under a different load (the probe 38 s and 42 s before, 33 s and 39 s after; P 40 s and 34 s at one thread, 61 s and 49 s at four under a load of 8.9; the commit stage 33 s and 39 s).
 - **By reading, not run: at 16 the model's own vectors no longer split.** The flat program's sizes are `nEmbd` 16, `blockSize` 16, `nHead` 4, `headDim` 4 and `vocabSize` 27 (`explorations/run-c4/src/MicroGptFlat.fss:17`). A range of sixteen elements or fewer now runs in sequence, so a `SUM`, a `DOT` or a `BIG MAX` over a vector of the model's width forks nothing, and a range of 27 splits once, into 16 and 11. P-175's ground is that "the model's parallelism is its reductions". Finding 1.
 
-**Fork N1, rows 971 and 979: landed by the plan's mechanism, and wider in reach than the plan's words.**
+**Fork N1, R-971 and R-979: landed by the plan's mechanism, and wider in reach than the plan's words.**
 - The mechanism is the plan's default: a pool of one thread of its own (`new FortressTaskRunnerGroup(1)`, `FortressExecutable.java:117`), a root `BaseTask` that sets itself as the thread's task (`:119-121`), the class loader's copies reached through `MainWrapper.icl` (`MainWrapper.java:32-35`), `main` waiting in `invoke`, and `BaseTask.java` unchanged.
-- The reach: the plan's default named "the component class", and for row 979 "an imported component's class initialized the same way". The landed tree initializes, at every start, the class of every component whose declarations the program's classes name, the prelude's components among them (`fortress.CompilerBuiltin.jar`, N's `REPORT.md`, section 1). It finds them by reading the constant pool of every class in each component's jar (`InstantiatingClassloader.java:185-248`).
+- The reach: the plan's default named "the component class", and for R-979 "an imported component's class initialized the same way". The landed tree initializes, at every start, the class of every component whose declarations the program's classes name, the prelude's components among them (`fortress.CompilerBuiltin.jar`, N's `REPORT.md`, section 1). It finds them by reading the constant pool of every class in each component's jar (`InstantiatingClassloader.java:185-248`).
 - Two things the plan said and the landed tree does not keep:
   - "What a program sees: the same output in the same order" (fork N1's text). A coercion with a side effect at a place in a used component now runs before the program's first line (the skeptic's `SkPlMain`: 'coerce in lib' then 'run start'; the old code the reverse).
   - No cost was named. A compiled program's start takes about 40 ms more (five runs twice: new 249 to 313 ms, old 214 to 263 ms; the skeptic's finding 6, which the worker's report did not hold).
@@ -152,7 +152,7 @@ So the landing of climb batch 29b wrote nearly twice what this run wrote. With t
 **Other measures.**
 - First calls: 648K (22.2 %), 7 cold. Cache refills: 0. Refusal cycles: 0. Rulings and repairs on the merged tree: 0.
 - The skill's load: 467K, 16.0 %: load text 87K and 380K over 107 part reads. `revival-changes.md` was read 10 times (106K), by every agent but the disk check and the commit stage; the gate read it though it only runs. `sources.md` was not read.
-- Error results: 17, of which 8 a `wait_for` cap, one `sleep` blocked (skeptic P), one built-in safety refusal of a removal (the review), one `ledger.py add` refused by size (row 986's notes, 706 characters), and the rest a probe or a `grep` failing as its caller expected.
+- Error results: 17, of which 8 a `wait_for` cap, one `sleep` blocked (skeptic P), one built-in safety refusal of a removal (the review), one `ledger.py add` refused by size (R-986's notes, 706 characters), and the rest a probe or a `grep` failing as its caller expected.
 - Per agent, in order of start (ids are the transcripts' `agent-<id>.jsonl`): disk `a46f7f51`, 63K, 0.2 min; rung P `a33dd438`, 430K, 97.5; rung X `a461d02f`, 279K, 32.5; rung N `a3c60865`, 417K, 69.3; skeptic X `a4d73574`, 310K, 25.7; skeptic P `a2ed3aff`, 272K, 31.0; skeptic N `a4d4a374`, 315K, 50.9; gather `ab24d0d5`, 300K, 46.6; gate `a28c976c`, 123K, 19.6; review `a6fdac8e`, 295K, 11.2; commit `ad2a91db`, 113K, 2.1.
 
 ### 5. Re-measuring: a build, a suite or a measurement on a code state that another stage ran
@@ -160,9 +160,9 @@ So the landing of climb batch 29b wrote nearly twice what this run wrote. With t
 The rule: no stage runs a build, a suite or a measurement again on a code state that another stage ran (`references/batch.md`, "The workflow"). By each agent's commands (`runs3.py`):
 - **The count and the distance stages ran three times each; one pair measured again what the stages read.** Rung P ran both on `ef9bc9d7cd` (09:05, 09:07) and again on `728c0fde79` (09:46), a state that differs in `CodeGen.java` and one test, which neither stage reads (P's decision 15 says so). The gate ran each once on the merged tree. No skeptic ran a stage, rightly: no rung changed the checker.
 - **Rung P built a merge of the three rungs' heads** in a worktree under its own `tmp/` (09:46 to 09:52: a seed, three merges, `ant compileAll`, the library order and 18 tests), to see whether N and X repair what P alone leaves red. The gather built the merge again at 11:41, on other heads (the skeptics' fixes had come in between). What P learned was true and was used: P needs N's root task and X's order of the exception table. But a rung is not briefed to read its siblings' branches, and the plan's manifest said that each rung lands on its own (process finding 1).
-- **The 52 demos ran three times on three code states**: rung P (09:50), N's skeptic after its fix (52 of 52) and the gather on the merged tree (51 of 52, row 986). The plan gave them to the gather.
+- **The 52 demos ran three times on three code states**: rung P (09:50), N's skeptic after its fix (52 of 52) and the gather on the merged tree (51 of 52, R-986). The plan gave them to the gather.
 - **The microGPT quick pair ran six times**: the planner's probe twice, rung P at one thread and at four, rung N, N's skeptic, and the commit stage. The plan gave it to the commit stage. Climb batch 29's process finding 9 is not taken up, a third batch running.
-- **Whole suites:** rung P ran `ant testFast` on `ef9bc9d7cd` and again on `728c0fde79`, once per code state, the first on a state that its own correction superseded; rung N `ant testSystem` and `ant testQuick` once each; N's skeptic `ant testSystem` after its fix; P's skeptic `ant testCompiler` after its fix (1,539 tests, 1 failure, `NumeralStaticDesignCompiled`, by row 971, which it approved as needing N); rung X no whole suite; the gate each once. No suite ran twice on one code state.
+- **Whole suites:** rung P ran `ant testFast` on `ef9bc9d7cd` and again on `728c0fde79`, once per code state, the first on a state that its own correction superseded; rung N `ant testSystem` and `ant testQuick` once each; N's skeptic `ant testSystem` after its fix; P's skeptic `ant testCompiler` after its fix (1,539 tests, 1 failure, `NumeralStaticDesignCompiled`, by R-971, which it approved as needing N); rung X no whole suite; the gate each once. No suite ran twice on one code state.
 - **Builds:** N 4, N's skeptic 3, P 3 (one the trial merge), P's skeptic 1, X 1, the gather 1, the gate 1 (3 s, caches kept). Each after an edit of code, but the trial merge.
 
 ### 6. The push of 11:46: what happened, and its consequence
@@ -182,12 +182,12 @@ The rule: no stage runs a build, a suite or a measurement again on a code state 
 
 ### 7. The tail
 
-- **Rung X** (279K, 32.5 minutes): six repairs, each test seen failing first; row 933's under `timeout 60`, exit 124. It ran the fourteen atomic programs and its seven, 63 of 63 `PASS`.
+- **Rung X** (279K, 32.5 minutes): six repairs, each test seen failing first; R-933's under `timeout 60`, exit 124. It ran the fourteen atomic programs and its seven, 63 of 63 `PASS`.
 - **Rung P** (430K, 97.5 minutes): the joins, the task arm, the arguments, the grain; one correction of its own first edit (the `VirtualMachineError`), with `ForkedArgumentsStackOverflowCompiled`.
 - **Rung N** (417K, 69.3 minutes): all eight steps.
-- **The skeptics** approved each rung, with eight commits, two of them defects: N `0f42002159` (row 967's repair missed a radix-point numeral at `RR64`) and P `9eb18a6350` (the binding named `n`, `r` or `v`). X's `913a9b191b` adds the test of a change that had none, and the expected failure under walk that is row 985. None contested.
-- **The gather** (300K, 46.6 minutes): no conflict; 53 compiled tests, 12 walk tests, the two unit classes, the specification (715 pages, 0 warnings), the demos; rows 980 to 986; fifteen rows closed; F-348 to F-351, F-19 and F-347.
-- **The merged-diff review** (295K, 11.2 minutes): approved. It corrected the record's branch lines, F-134, rows 640 and 948, and one quotation; it named P-174's and P-176's stale sentences beside P-175's, and routed row 497's two untested cases.
+- **The skeptics** approved each rung, with eight commits, two of them defects: N `0f42002159` (R-967's repair missed a radix-point numeral at `RR64`) and P `9eb18a6350` (the binding named `n`, `r` or `v`). X's `913a9b191b` adds the test of a change that had none, and the expected failure under walk that is R-985. None contested.
+- **The gather** (300K, 46.6 minutes): no conflict; 53 compiled tests, 12 walk tests, the two unit classes, the specification (715 pages, 0 warnings), the demos; R-980, R-981, R-982, R-983, R-984, R-985, R-986; fifteen rows closed; F-348 to F-351, F-19 and F-347.
+- **The merged-diff review** (295K, 11.2 minutes): approved. It corrected the record's branch lines, F-134, R-640 and R-948, and one quotation; it named P-174's and P-176's stale sentences beside P-175's, and routed R-497's two untested cases.
 - **The gate** (123K, 19.6 minutes): green. **The commit** (113K, 2.1 minutes): the walk check, `d89fc0fda4`, the push of the three refs, the worktrees removed.
 
 ## Part 1. Conformance
@@ -198,8 +198,8 @@ The rule: no stage runs a build, a suite or a measurement again on a code state 
 2. **Fork N1**, the coordinator's, taken on the check before the launch: on his list (`PLAN.md:769`). Finding 2.
 3. **The prelude's two coercions**: his exception to P-37 covers them, and climb batch 29b's review recommended them; named to him at 12:5x. No finding.
 4. **Rung P's readings of P-175**, on no list of his: the `VirtualMachineError`, the dropped exceptions of later arms, and the analyzer's judgement kept with its defects (fork P2). Finding 3.
-5. **Rung X's two**, on his list: row 984 (`PLAN.md:772`) and the restart in place of a throw (`:773`).
-6. **Row 980**, contested, on his list (`:770`).
+5. **Rung X's two**, on his list: R-984 (`PLAN.md:772`) and the restart in place of a throw (`:773`).
+6. **R-980**, contested, on his list (`:770`).
 
 ### Findings
 
@@ -214,10 +214,10 @@ The rule: no stage runs a build, a suite or a measurement again on a code state 
 - Each start reads the constant pool of every class in every used component's jar. Today that costs about 40 ms over the prelude's few jars. After the switch-over the jars are the one library's, far larger; nothing measured it.
 - Every numeral's place of every used component is then filled on one thread before `run`, in the order of the jars.
 The options:
-- (a) Keep it as landed, and measure a compiled program's start in the first batch that runs on the one library. Recommended: rows 971 and 979 are closed by it, 12 of 12 runs pass, and the cost is small today.
+- (a) Keep it as landed, and measure a compiled program's start in the first batch that runs on the one library. Recommended: R-971 and R-979 are closed by it, 12 of 12 runs pass, and the cost is small today.
 - (b) Keep the root task, and have the code generator write the list of a program's components into its class, so that the start reads no jar. N named this way and did not take it, since it edits `compiler/codegen/`.
 - (c) Initialize so only the classes that hold a numeral's place, and leave the others to their first use. It keeps the old order of effects for every other component, and makes two rules.
-- (d) Go back to initialization at first use, and repair row 979 in `BaseTask`: no fork while a class initializes.
+- (d) Go back to initialization at first use, and repair R-979 in `BaseTask`: no fork while a class initializes.
 
 **Finding 3. Three readings of P-175 by rung P landed without reaching him.** P's worker and skeptic each returned an empty list for him, and the gather's list holds no item of P's.
 - A group that a `VirtualMachineError` leaves does not join its arms (`CodeGen.java:1669-1674`). P-175 asks that a group "join every arm before it completes abruptly". The worker's ground is measured: with the joins, a stack overflow left the program waiting without end.
@@ -229,9 +229,9 @@ The options:
 - (c) Repair the analyzer before the switch-over, which changes which tuples and operators fork today, a reserved point of rung P.
 
 **Corrections, sentences that the landing made false and the gather did not reword** (home: the record-landing workflow, by `record.py`; Part 3 has the skill's):
-- **P-175** (`POSITIONS.md:31`): "the code generator evaluates a call's arguments in order (F-19, row 951)"; "under the team's comment "Why isn't this parallel???" (`compiler/codegen/CodeGen.java:7068`)", a comment that the tree no longer holds; "which the compiled path does not do (`CodeGen.genParallelExprs` joins on the normal path only, row 947"; "and splits down to single elements (`Library/RangeInternals.fss:1308-1342`)", now chunks of 16 at `:1312-1350`. The review's item review.1 names three of the four.
-- **P-174** (`POSITIONS.md:105`): "Rows 960 and 974 hold where the tree departs ... and walk running a numeral type written as a static argument or as a type that an object or a trait extends". Row 974 is closed; the departure that stands is row 981, a `comprises` clause.
-- **P-176** (`POSITIONS.md:106`): "Rows 957 and 971 hold where the tree departs: ... and a coercion that spawns a task". Row 971 is closed.
+- **P-175** (`POSITIONS.md:31`): "the code generator evaluates a call's arguments in order (F-19, R-951)"; "under the team's comment "Why isn't this parallel???" (`compiler/codegen/CodeGen.java:7068`)", a comment that the tree no longer holds; "which the compiled path does not do (`CodeGen.genParallelExprs` joins on the normal path only, R-947"; "and splits down to single elements (`Library/RangeInternals.fss:1308-1342`)", now chunks of 16 at `:1312-1350`. The review's item review.1 names three of the four.
+- **P-174** (`POSITIONS.md:105`): "R-960 and R-974 hold where the tree departs ... and walk running a numeral type written as a static argument or as a type that an object or a trait extends". R-974 is closed; the departure that stands is R-981, a `comprises` clause.
+- **P-176** (`POSITIONS.md:106`): "R-957 and R-971 hold where the tree departs: ... and a coercion that spawns a task". R-971 is closed.
 - **FACTS, moved citations in entries that the batch did not rewrite** (`moved.py`): F-302 `CodeGen.java:5527-5534`, now `:5595`; F-268 `:6250-6255`, now `:6318`; F-315 `:3029-3031`, now `:3087`; F-337 `InstantiatingClassloader.java:2897-2919`, now `:2969`; F-175 `changes.tex:3346-3542`, now from `:3345`.
 - No FACTS entry names a row that this batch closed as open: F-19, F-134, F-347 and F-348 to F-351 state the landed tree, and the landing check prints no finding.
 - **`BOOT.md`**: "The run's agents wrote 3.13M tokens"; by `spend.py`'s method, 2.92M.
@@ -265,9 +265,9 @@ The options:
 ### Climb batch 29b's process findings, a batch later
 
 1. A worker's workaround of a widened defect reaching no one: **not met**; no rung worked around a defect. Rung P left `NumeralStaticDesignCompiled` red on its branch and said so.
-2. A probe's claim taken as built: **held**. The check before the launch built a prototype of the planner's way for row 971 and found its hang.
+2. A probe's claim taken as built: **held**. The check before the launch built a prototype of the planner's way for R-971 and found its hang.
 3. One code state run three times: not met, three code rungs.
-4. A row rewritten without its reproducer: **taken up**. Row 960's reproducer is written again and shown to fail for the row's reason.
+4. A row rewritten without its reproducer: **taken up**. R-960's reproducer is written again and shown to fail for the row's reason.
 5. P-37's exception read narrowly: **taken up**, by rung N.
 6. The estimate: **not taken up**, and wider: 47 % under, against 23 %.
 7. The coordinator's own JVM runs during the run: held. Its commits in the main tree during the gather are this batch's slip (section 6).
@@ -293,25 +293,25 @@ Numbered on from `batch-29b-review.md`'s 1060.
 
 Found before the launch or inside the batch:
 - **The planner's text wrong, caught before landing:**
-  - 1061, the planner's way for row 971, a thread of the program's pool, which hung 12 of 12 (the check before the launch);
+  - 1061, the planner's way for R-971, a thread of the program's pool, which hung 12 of 12 (the check before the launch);
   - 1062, "lands only with: none" (rung P, its skeptic);
   - 1063, fork N1's "the same output in the same order" (N's skeptic);
-  - 1064, row 958's note gave a mechanism that walk does not have (rung N);
+  - 1064, R-958's note gave a mechanism that walk does not have (rung N);
   - 1065, the expected counts of the gate (nine new compiled tests against thirty-three; `ArrayStoreJUTest` 7 against 8).
 - **A defect of a change, caught before landing:**
   - 1066, the joins waiting without end after a stack overflow (rung P's own probe);
-  - 1067, row 967's repair missing a radix-point numeral at `RR64` (N's skeptic);
+  - 1067, R-967's repair missing a radix-point numeral at `RR64` (N's skeptic);
   - 1068, a binding named `n`, `r` or `v` failing verification once arguments fork (P's skeptic).
-- **A defect of the tree found and filed, not the batch's:** 1069 to 1075, rows 980 to 986.
+- **A defect of the tree found and filed, not the batch's:** 1069 to 1075, R-980, R-981, R-982, R-983, R-984, R-985, R-986.
 - **A test that reached too little:**
   - 1076, a nested block's reads handed outward, changed with no test (X's skeptic);
   - 1077, two late assertions of `NumeralLeftOfRR32Walk` seen passing only (N's skeptic);
-  - 1078, row 497 closed with two of its cases in no gated test (review-routed.1);
-  - 1079, row 947's same-function case, addable only on the merged tree (the gather).
+  - 1078, R-497 closed with two of its cases in no gated test (review-routed.1);
+  - 1079, R-947's same-function case, addable only on the merged tree (the gather).
 - **Sentences made wrong, caught:**
-  - 1080, three sentences of N's report, record and Appendix I on the eager initialization, and the ground of row 958's repair (N's skeptic);
-  - 1081, the Effect without row 981 (the gather);
-  - 1082, the record's branch lines, F-134, rows 640 and 948, and one quotation (the review);
+  - 1080, three sentences of N's report, record and Appendix I on the eager initialization, and the ground of R-958's repair (N's skeptic);
+  - 1081, the Effect without R-981 (the gather);
+  - 1082, the record's branch lines, F-134, R-640 and R-948, and one quotation (the review);
   - 1083, P-174's and P-176's row sentences (the review).
 - **Process:**
   - 1084, the push of 11:46 (the coordinator, told);
@@ -324,11 +324,11 @@ Found by this review:
 - 1089, rung P's three readings of P-175 on no list of his (finding 3);
 - 1090, the gather's and the review's "nothing is pushed", false from 11:46, and the commit stage's '[ahead 2]' unremarked (section 6);
 - 1091, a hold could have held only three commits of the record (section 6);
-- 1092, rows 982, 983 and 640 with no home in PLAN, and the batch's forks in no review-queue entry (Part 4);
+- 1092, R-982, R-983 and R-640 with no home in PLAN, and the batch's forks in no review-queue entry (Part 4);
 - 1093, P-175's cited comment gone from the tree, and its range citation moved (Part 1);
 - 1094, five moved citations of FACTS (Part 1);
 - 1095, rung P's trial merge of its siblings' branches (section 5);
-- 1096, row 957's planned repair fills a place when an instance's class loads, outside N's root task (Part 5);
+- 1096, R-957's planned repair fills a place when an instance's class loads, outside N's root task (Part 5);
 - 1097, the equality rung edits the half of `bestMatchForNumerals` that rung N was told to keep (Part 5);
 - 1098, the boot note's 3.13M.
 
@@ -339,22 +339,22 @@ Found by this review:
 The sentences of `fortress-repo` that the landing makes false, read on `main` at `855d629c3b`. The proposed wording is mine; the writer keeps the skill's form.
 
 **False:**
-1. `references/compiler.md:106`: "In a `try` nested in another `try` of one body, the outer `try`'s `catch` clause is matched first (ledger row 888)." The inner `try`'s clause is matched first; the sentence goes.
-2. `references/compiler.md:109`: "A numeral coercion whose body spawns a task fails the component class's load: 'Thread cannot be cast to FortressTaskRunner' (ledger row 971). ... Bind each call in a statement of its own ...". The bullet goes; what holds is F-348: the classes of a program's components are initialized before `run`, so a coercion's side effect comes before the program's first line.
-3. `references/compiler.md:110`: "Until the switch-over, `RR64` converts only an `RR32` and a numeral with a radix point, and `RR32` only such a numeral. So `r: RR64 = 3` is refused, and so is a `ZZ32` value where an `RR64` is expected (ledger row 442). Write `3.0`, and `i.asRR64` for a `ZZ32` value `i`." A numeral converts, with or without a radix point; a `ZZ32` value is still refused.
-4. `references/interpreter.md:20`: "A float numeral to the left of an `RR32` operand runs `RR64`'s operator ... (ledger row 958). Bind the numeral at `RR32` first ...". It goes.
-5. `references/interpreter.md:24`: "A numeral that rounds to an infinity at `RR32` or `RR64` gives `Infinity`, with no error (ledger row 967)." At a typed place walk refuses it when the place runs. Where nothing fixes a type, both paths give `Infinity` (row 980).
-6. `references/interpreter.md:25`: "A numeral type written as a static argument, or as a type that an object or a trait extends, loads and runs ... (ledger row 974)." Walk refuses both at load with the checker's message; a numeral type in a `comprises` clause loads and runs (row 981).
-7. `references/revival-changes.md:89`: "Walk gives `Infinity` for the second (row 967)." It goes. In the same paragraph, "by walk when the binding runs, with 'Type mismatch binding' and the numeral" holds for a top-level binding only: a local binding and a parameter give other messages (section 1, item 6).
+1. `references/compiler.md:106`: "In a `try` nested in another `try` of one body, the outer `try`'s `catch` clause is matched first (ledger R-888)." The inner `try`'s clause is matched first; the sentence goes.
+2. `references/compiler.md:109`: "A numeral coercion whose body spawns a task fails the component class's load: 'Thread cannot be cast to FortressTaskRunner' (ledger R-971). ... Bind each call in a statement of its own ...". The bullet goes; what holds is F-348: the classes of a program's components are initialized before `run`, so a coercion's side effect comes before the program's first line.
+3. `references/compiler.md:110`: "Until the switch-over, `RR64` converts only an `RR32` and a numeral with a radix point, and `RR32` only such a numeral. So `r: RR64 = 3` is refused, and so is a `ZZ32` value where an `RR64` is expected (ledger R-442). Write `3.0`, and `i.asRR64` for a `ZZ32` value `i`." A numeral converts, with or without a radix point; a `ZZ32` value is still refused.
+4. `references/interpreter.md:20`: "A float numeral to the left of an `RR32` operand runs `RR64`'s operator ... (ledger R-958). Bind the numeral at `RR32` first ...". It goes.
+5. `references/interpreter.md:24`: "A numeral that rounds to an infinity at `RR32` or `RR64` gives `Infinity`, with no error (ledger R-967)." At a typed place walk refuses it when the place runs. Where nothing fixes a type, both paths give `Infinity` (R-980).
+6. `references/interpreter.md:25`: "A numeral type written as a static argument, or as a type that an object or a trait extends, loads and runs ... (ledger R-974)." Walk refuses both at load with the checker's message; a numeral type in a `comprises` clause loads and runs (R-981).
+7. `references/revival-changes.md:89`: "Walk gives `Infinity` for the second (R-967)." It goes. In the same paragraph, "by walk when the binding runs, with 'Type mismatch binding' and the numeral" holds for a top-level binding only: a local binding and a parameter give other messages (section 1, item 6).
 8. `references/gate.md:47-51`: "The atomic runs compile fourteen programs, and run each one three times at four threads, in about a minute", and the loop's list of fourteen names. Twenty-two programs: the list gains `AlsoArmThrowsJoinsCompiled`, `CallArgumentsForkCompiled`, `AtomicOwnWriteNestedCompiled`, `AtomicNestedSameBodyCompiled`, `NestedAtomicAbortCompiled`, `AtomicNestedViewCompiled`, `AtomicSharedReadsCompiled` and `AtomicThrowRevertsCompiled` (`climb-batch-workflow.js:1154-1156`).
 
 **Incomplete, on no list:**
 - `references/revival-changes.md:95`: "Where several declarations apply only by coercion and none is more specific, both paths stop: "Ambiguous coercion"." It still holds where no declaration is the most specific; under walk a chain of coercions now has one (F-349).
 - `references/tests-writing.md:137`: a test of parallelism under walk needs a range longer than 16, since a parallel `ZZ32` range of sixteen elements or fewer runs its bodies in index order (F-19, F-350).
-- `references/compiler.md`, "Traps of the compiled path": a call's arguments may run at once where two or more are calls of the program's functions, so a compiled test must not rely on their order (F-350); a variable written in an `atomic` block before a `throw` keeps its old value, and an `atomic` block or a `try` as a call's later argument still fails verification (row 322, `XXXAtomicBlockLaterArgument`).
+- `references/compiler.md`, "Traps of the compiled path": a call's arguments may run at once where two or more are calls of the program's functions, so a compiled test must not rely on their order (F-350); a variable written in an `atomic` block before a `throw` keeps its old value, and an `atomic` block or a `try` as a call's later argument still fails verification (R-322, `XXXAtomicBlockLaterArgument`).
 - `references/session.md` or `records.md`, "Timings": a compiled program's start costs about 40 ms more than before `f36a651243`, so a timing of a compiled run compares only with one taken after it.
 
-**Sentences that hold, met by the batch:** `SKILL.md:111`, "the arguments and operands of a call can run at once", now true of the compiled path too; `references/compiler.md:40`, "`atomic` used as an expression", and `:75`, the mutable variable's cell, until run 2; `references/interpreter.md:21`, row 960, until run 2.
+**Sentences that hold, met by the batch:** `SKILL.md:111`, "the arguments and operands of a call can run at once", now true of the compiled path too; `references/compiler.md:40`, "`atomic` used as an expression", and `:75`, the mutable variable's cell, until run 2; `references/interpreter.md:21`, R-960, until run 2.
 
 ## Part 4. Routing
 
@@ -371,13 +371,13 @@ The routing check of the manual's "After the landing: the coordinator's routing"
 
 **Record defaults: none is in the review queue.** `review-queue.md` holds no entry of this batch. The plan said of fork G that it "is named to the curator at the landing and goes on the review list", and of the twenty others that each "lands with its default and goes on the review list". Owed, each as an entry with its default as landed: G (with finding 1), N1 (with finding 2 and `PLAN.md:769`), N2, N3, N4, P1 to P4 (with finding 3 and the analyzer's defect), X1 to X5, B1 and B2.
 
-**The step that the review routed: it belongs to run 2.** One compiled test with row 497's two cases that no gated test holds, a named `typecase` clause in an arm after the first and a local that a nested `also` reads, seen passing at one thread and at four (`PLAN.md:777`). Its home is rung Y, which works in the same code.
+**The step that the review routed: it belongs to run 2.** One compiled test with R-497's two cases that no gated test holds, a named `typecase` clause in an arm after the first and a local that a nested `also` reads, seen passing at one thread and at four (`PLAN.md:777`). Its home is rung Y, which works in the same code.
 
 **PLAN lines that the batch built or made stale** (the plan's "After the landing"):
 - "Where we stand": climb batch 30's gate as the last landed (`d89fc0fda4`).
-- Phase 4: one line for climb batch 30, with its landing commit and this review; its line on row 971 struck.
-- Item 74 answered (row 933's rung is X); items 78 and 79 answered by N; item 76 narrowed to rows 962 and 446.
-- `PLAN.md:119`, the phase 6 line on parallel reductions: the joins, the forked arguments and the grain's mechanism landed before the switch-over; what stays for the first batch after it is the grain's value, its measurement on compiled reductions, row 982's end and the analyzer's judgement.
+- Phase 4: one line for climb batch 30, with its landing commit and this review; its line on R-971 struck.
+- Item 74 answered (R-933's rung is X); items 78 and 79 answered by N; item 76 narrowed to R-962 and R-446.
+- `PLAN.md:119`, the phase 6 line on parallel reductions: the joins, the forked arguments and the grain's mechanism landed before the switch-over; what stays for the first batch after it is the grain's value, its measurement on compiled reductions, R-982's end and the analyzer's judgement.
 - Review-queue items 408, 488 and 489 answered; item 449 reworded to what stands; item 487 answered by his word of 11:3x, to POSITIONS before run 2.
 
 **POSITIONS and FACTS:** Part 1, "Corrections". **The skill:** Part 3. **The manual and the script:** process findings 1 to 8.
@@ -389,21 +389,21 @@ The routing check of the manual's "After the landing: the coordinator's routing"
 **Line numbers that moved** (`map.py`, base to `main`):
 - `compiler/codegen/CodeGen.java`: the fields' declarations `:4788-4800` are `:4850-4862` (Y's file list); the comment that names `IntLiteral`, `:6482`, is `:6550` (C, step 4); the numeral sites `:7224-7450` are `:7298-7524` (Y's and C's overlap note); `numeralCoercionSiteDesc` is at `:7298`; `forAtomicBlockHelper` is at `:1822`, `forAtomicBlock` at `:1835-1867`, `forTry` at `:2157`.
 - `runtimeSystem/BaseTask.java`: `startTransaction` `:180` is `:200`; `leaveTransaction`, new, is `:293-314`.
-- `Specification/appendices/changes.tex`: the Effect's clauses that C edits, `:5294-5304`, are now `:5300-5310` (row 960 at `:5300-5302`, row 963 at `:5303-5305`, row 957 at `:5305-5308`); the clause of rows 966 and 973 is at `:5286-5298`; row 981's clause, new, stands between at `:5302-5303`.
+- `Specification/appendices/changes.tex`: the Effect's clauses that C edits, `:5294-5304`, are now `:5300-5310` (R-960 at `:5300-5302`, R-963 at `:5303-5305`, R-957 at `:5305-5308`); the clause of R-966 and R-973 is at `:5286-5298`; R-981's clause, new, stands between at `:5302-5303`.
 - `interpreter/evaluator/values/Numerals.java`: every line below `:301` moved, by 31 to 38 (`exactAt` `:486-526` is `:524-564`).
 - `interpreter/evaluator/Evaluator.java`, `VarCodeGen.java`, `nodes_util/ExprFactory.java` and `scala_src/typechecker/impls/Misc.scala` are unchanged, so Y's and C's citations of them hold.
 
 **Rung Y.**
 - It builds on what X landed: the handler takes every exception (`CodeGen.java:1854`, an entry with no type), `BaseTask.leaveTransaction` decides between a restart and a throw, an abort names its transaction (`TransactionAbortException.transaction()`), and the outermost block takes every abort. A `tryatomic` needs a third answer for an abort of its own transaction: `TryAtomicFailure`, not a restart. X's item X.2 (a nested block that an exception leaves may start again in place of throwing) bears on it.
 - Its entry for a `tryatomic` and an `atomic` expression follows the body's code, as X's entries do.
-- **Step 4 changes.** Fork Y3 says "built only if it reproduces". Rung P reproduced it and left the expected failure `compiler_tests/XXXAtomicBlockLaterArgument` with `AtomicBlockLaterArgumentLink.test`, and row 322's whole new line. So step 4 is: promote that test.
-- It takes the routed step: row 497's two cases, one compiled test.
+- **Step 4 changes.** Fork Y3 says "built only if it reproduces". Rung P reproduced it and left the expected failure `compiler_tests/XXXAtomicBlockLaterArgument` with `AtomicBlockLaterArgumentLink.test`, and R-322's whole new line. So step 4 is: promote that test.
+- It takes the routed step: R-497's two cases, one compiled test.
 - Arguments fork now (`CodeGen.evalArg`, `:7132-7205`), so Y's tests that pass two calls as arguments run them at once at four threads.
 - The atomic runs: `AtomicNestedReadsKeptCompiled` joins the list with Y's three names, twenty-six programs.
 - The boot note names one more: fork Y2 needs a look at the one library's `var` fields.
 
 **Rung C.**
-- **Row 957, by reading: the planned repair fills a place outside N's root task.** Fork C1 puts one static final in each instance's class, "made when that instance's class loads". N's root task initializes the component classes that the jars name (`InstantiatingClassloader.java:185-248`); an instance's class is made by the class loader at its first use, on a worker of the program's pool of four. Since rung P landed, a coercion with two calls among its arguments forks there. C's section should add a test of a place at a type parameter whose coercion passes two calls of the program's functions, at four threads, under `timeout`, as N's row 979 test was seen.
+- **R-957, by reading: the planned repair fills a place outside N's root task.** Fork C1 puts one static final in each instance's class, "made when that instance's class loads". N's root task initializes the component classes that the jars name (`InstantiatingClassloader.java:185-248`); an instance's class is made by the class loader at its first use, on a worker of the program's pool of four. Since rung P landed, a coercion with two calls among its arguments forks there. C's section should add a test of a place at a type parameter whose coercion passes two calls of the program's functions, at four threads, under `timeout`, as N's R-979 test was seen.
 - The Effect of `revival-numerals` is one paragraph that C and the equality rung both edit, their clauses two lines apart. Give the paragraph's clauses to one of the two rungs, or name the order and expect the gather to merge by hand.
 - C's comment at `CodeGen.java:6550` is in the code that P's hunks moved, not changed.
 
@@ -411,7 +411,7 @@ The routing check of the manual's "After the landing: the coordinator's routing"
 - **Its walk half edits what rung N was told to keep.** Way B has a numeral go to the most specific declaration that takes it, by its own conversion if need be, where today a declaration that fits the numeral as it is runs first. That rule is the first half of `bestMatchForNumerals` (`OverloadedFunction.java:2306-2317`), which N left unedited as a reserved point, and whose comment states the old rule. F-349's last sentence, "Walk's rule that a declaration that fits a numeral as it is runs first is apart from it", becomes false when the rung lands.
 - It shares with what N landed: `OverloadedFunction.java` (`bestMatchWithCoercion` at `:2356`, `mostSpecificThroughOthers` at `:2418-2438`), `Numerals.java` (`fitsAsIs` `:299`, the dispatch cache's keys `numeralKey` `:692` and `rangeKey` `:705`, which must tell apart what way B tells apart) and `FType.typeMatch` (`:108-115`, the skeptic's refusal of a numeral that rounds to an infinity).
 - It shares the checker with C by folder, not by file: `Functionals.scala` against `Misc.scala`. Both run the count and the distance stages and P-148's timing, and each one's skeptic runs the count stage itself.
-- `Equality[\T\]` gains `=/=` in the one library, so its tests include `ant testSystem`. The prelude's own `=/=` is not the numerals' exception to P-37; the plan must say whether the prelude changes, since row 966 is the compiled half of the same answer.
+- `Equality[\T\]` gains `=/=` in the one library, so its tests include `ant testSystem`. The prelude's own `=/=` is not the numerals' exception to P-37; the plan must say whether the prelude changes, since R-966 is the compiled half of the same answer.
 - It promotes `tests/XXXNumeralEqualsNumberWalk.fss` and `tests/XXXNotEqualNumeral.fss`, and edits `Specification/basic/conversions-coercions.tex:107-117`, in the file where N changed `:91-93`.
 - Before it is briefed: his answer of 11:3x goes to POSITIONS by a record writer (P-46, P-49 and P-173), as the held list's first line of "Held in chat (2026-11-10)" says.
 
@@ -425,7 +425,7 @@ The routing check of the manual's "After the landing: the coordinator's routing"
 
 1. **His word on findings 1, 2 and 3**, or the standing defaults: each landed at its default, can be undone, and holds nothing.
 2. **The record-landing workflow** (`tools/record-landing/README.md`; `args: { batch: '30', base: '9d0147ff9e', landing: 'd89fc0fda4' }`). It routes Part 4, rewords P-175, P-174 and P-176, moves the five citations of FACTS, and runs the orientation and the skill updates with Part 3's list.
-3. **The routing that no list holds yet:** rows 982, 983 and 640; the review-queue entries of the batch's forks; the analyzer's defects as a row.
+3. **The routing that no list holds yet:** R-982, R-983 and R-640; the review-queue entries of the batch's forks; the analyzer's defects as a row.
 4. **His numeral rule into POSITIONS** by a record writer (P-46, P-49, P-173), before run 2 is briefed.
 5. **Run 2's record read again on the landed tree** (Part 5): Y's step 4 and the routed test; C's test of a place in an instance's class at four threads; the Effect's owner; the equality rung's section with the reserved rule lifted; the line numbers; the estimate.
 6. **The script, between batches:** process findings 1 to 8; finding 2 first, since it guards the push.

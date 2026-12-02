@@ -1,6 +1,6 @@
 # Mechanical check of c31, the writer's files, base c124c6b65
 
-## Row 592, rewritten (1078 characters)
+## R-592, rewritten (1078 characters)
 - lengths: row 1078 of 1,200, claim 255 of 300, notes 621 of 700
 - reproducer `ProjectFortress/tests/XXXInferThroughBoundWalk.fss`: exists
 - citations:
@@ -11,7 +11,7 @@
 - in the old line, not in the new: `:15-28`, `:443-447`, `Empty[\R\]`, `EvaluatorBase.java`, `EvaluatorBase.java:246-261`, `upward`
 - every check passes
 
-## Row 675, rewritten (1127 characters)
+## R-675, rewritten (1127 characters)
 - lengths: row 1127 of 1,200, claim 248 of 300, notes 676 of 700
 - reproducer `ProjectFortress/compiler_tests/NatArithBeyondRun.test`: exists
 - citations:
@@ -21,7 +21,7 @@
 - in the old line, not in the new: `ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java`, `ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java:1234-1253`, `compiler/NamingCzar.java:1829-1833`, `i-1`, `interpreter/evaluator/EvalType.java:256-273`
 - every check passes
 
-## Row 712, rewritten (1041 characters)
+## R-712, rewritten (1041 characters)
 - lengths: row 1041 of 1,200, claim 285 of 300, notes 521 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXInferCallerTwoGroundBoundsClosedTrait.test`: exists
 - citations:
@@ -30,14 +30,14 @@
 - in the old line, not in the new: `:696-699`, `ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:708-735`, `row 686`, `row 711`
 - every check passes
 
-## Row 714, rewritten (843 characters)
+## R-714, rewritten (843 characters)
 - lengths: row 843 of 1,200, claim 238 of 300, notes 379 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXInferUnfixedSelfBoundedParam.test`: exists
 - citations: none with lines
 - in the old line, not in the new: `4356454a2`, `row 425`, `row 447`
 - every check passes
 
-## Row 776, rewritten (1033 characters)
+## R-776, rewritten (1033 characters)
 - lengths: row 1033 of 1,200, claim 298 of 300, notes 570 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXStaticArgBoundNestedCall.test`: exists
 - citations:
@@ -47,11 +47,11 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 592: row 592: rewritten (1078 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 675: row 675: rewritten (1127 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 712: row 712: rewritten (1041 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 714: row 714: rewritten (843 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 776: row 776: rewritten (1033 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 592: R-592: rewritten (1078 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 675: R-675: rewritten (1127 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 712: R-712: rewritten (1041 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 714: R-714: rewritten (843 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 776: R-776: rewritten (1033 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 5 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

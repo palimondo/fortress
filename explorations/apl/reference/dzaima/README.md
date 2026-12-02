@@ -6,7 +6,7 @@
 
 - Forward loss on the first document: `3.36596694758485` = the scalar oracle's `3.3659669475848504` (15 printed digits).
 - Five training steps from the seed-42 weights on the oracle's document order: all five losses match the oracle to 15 digits.
-- Finite-difference check on the second document (repeated letter, 8 positions): `wte` rows for a repeated letter and for BOS, `wpe` row 7, agree with backprop to 1e-10.
+- Finite-difference check on the second document (repeated letter, 8 positions): `wte` rows for a repeated letter and for BOS, `wpe` R-7, agree with backprop to 1e-10.
 - 1000 steps in ~13 s on one vCPU; last-50 mean loss 2.32; samples at temperature 0.5 look like names.
 
 A differential-test failure found a confounder on the way: with `nsteps.txt = 5`, the learning rate decayed to zero over 5 steps while the oracle's schedule ran over 1000, so steps 1–2 matched and step 3 did not. `nsteps.txt` now holds two numbers: steps to run, schedule length.

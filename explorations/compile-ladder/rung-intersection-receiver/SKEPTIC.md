@@ -45,7 +45,7 @@ The other programs, each run under walk on the old code, compiled on the old cod
 | `SkFormClosure`: `f = fn () => choose(m)`, `f().left()` | closure: left right | stops, `:7323` | links; dies 'Unable to read serialized data for Intersection??' in `instantiateAbstractArrow` |
 | `SkClosureNoMethod`: the same closure, `g: LeftResult = f()`, no call on the intersection | left | links; dies the same | links; dies the same |
 | `SkVarConjunct`: arm `x': Marked` over `x: X`, `X extends Shape`, `x'.name()` | marked square | 'No such method AND(Marked,X).name.' | the same refusal |
-| `SkVarTrait`: arm `x': Shape` over `x: X`, `X extends Object` | marked square other | 'X is not in the kind env [][]' (row 822, rung V's) | the same |
+| `SkVarTrait`: arm `x': Shape` over `x: X`, `X extends Object` | marked square other | 'X is not in the kind env [][]' (R-822, rung V's) | the same |
 | `SkGetterTypes`: `getter side(): String` in `Shape`, `getter side(): ZZ32` in `Marked`, an object of both, `"binder " \|\| s'.side` | binder shape side | stops, `:7323` | binder 7 |
 
 After my fix (`e9718fa115`), rebuilt: `SkGetterClash` prints walk's two lines; `SkGetter`, `SkOverride`, `SkFormTwo` print what they printed before it; `SkGetterTypes` still prints 'binder 7'.
@@ -58,7 +58,7 @@ The code generator alone, in `forMethodInvocation`, as the section gives it; the
 
 ## 5. The tests
 
-Each test file holds one comment line, says what it checks and is named by its topic; none cites the specification. `CoverageReturnMethodCall` asserts `.right()`, the variable and the getter of row 540's notes. My fix's case went into `TypecaseBinderMethodCall`, the test of methods on a binder typed by an intersection: `sideOf` and `sideOfFlagged`, the two orders of the conjuncts.
+Each test file holds one comment line, says what it checks and is named by its topic; none cites the specification. `CoverageReturnMethodCall` asserts `.right()`, the variable and the getter of R-540's notes. My fix's case went into `TypecaseBinderMethodCall`, the test of methods on a binder typed by an intersection: `sideOf` and `sideOfFlagged`, the two orders of the conjuncts.
 
 ## 6. My fix, test first
 
@@ -78,20 +78,20 @@ No whole suite: the fix is the code generator's (`tests-running.md`, "When to ru
 
 ## 7. Defects and their homes
 
-- Row 540: home 1, the rung's tests; it closes as record.md says.
+- R-540: home 1, the rung's tests; it closes as record.md says.
 - A getter's call on an intersection sent to a conjunct without the getter (the change's own): home 1, repaired, `TypecaseBinderMethodCall` (`e9718fa115`).
-- The compiled checker drops a type-parameter conjunct of an intersection before reading its bound, so `x'.name()` in an arm `x': Marked` over `x: X`, `X extends Shape`, is refused, 'No such method AND(Marked,X).name.', where `typecase.tex` ("Typecase Expressions") types the binder by the intersection and walk prints 'marked square': home 2, `compiler_tests/XXXTypecaseBinderParameterBound.test` (`841c1b5e96`), row 1072 in record.md. Seen as expected on the base's code (`old-fortress.sh ... junit`: ' Saw expected failure', 'OK (1 test)') and on the head (' Saw expected failure', 'OK (1 test)'); with `x.name()` in the arm for one run, red: 'Saw wrong failure. compile', 'Tests run: 1,  Failures: 1'; restored. The rung's owner search keeps to the same conjuncts, so a repair of the checker reaches it.
-- A function expression whose result is typed by the intersection dies where its closure is made, 'Unable to read serialized data for Intersection??': a fourth route of row 559, on the base's code too. Home 2, `compiler_tests/XXXIntersectionClosureResult.test` with `IntersectionClosureResultLink.test` (`6ed7ace850`): ' Saw expected failure (Exit code != 0)', 'OK (2 tests)' on the head and on the base's code. Row 559's notes had 6 characters left, so record.md gives its rewrite with the route, linted.
-- The compiled checker accepts an object that inherits two getters of one name from sibling traits, where it refuses two dotted methods so inherited ('Invalid overloading of m in object PandQ'); walk runs it too. In `SkGetterTypes` the two paths then answer differently ('binder shape side' under walk, 'binder 7' compiled). No gated test can record a missing refusal of the compiled checker as an expected failure: row 1073 in record.md, reproducer none, as row 653.
-- `SkVarTrait`'s 'X is not in the kind env' is row 822's, which rung V repairs; on the merged tree that form reaches the rung's owner search, which finds `Shape`.
+- The compiled checker drops a type-parameter conjunct of an intersection before reading its bound, so `x'.name()` in an arm `x': Marked` over `x: X`, `X extends Shape`, is refused, 'No such method AND(Marked,X).name.', where `typecase.tex` ("Typecase Expressions") types the binder by the intersection and walk prints 'marked square': home 2, `compiler_tests/XXXTypecaseBinderParameterBound.test` (`841c1b5e96`), R-1072 in record.md. Seen as expected on the base's code (`old-fortress.sh ... junit`: ' Saw expected failure', 'OK (1 test)') and on the head (' Saw expected failure', 'OK (1 test)'); with `x.name()` in the arm for one run, red: 'Saw wrong failure. compile', 'Tests run: 1,  Failures: 1'; restored. The rung's owner search keeps to the same conjuncts, so a repair of the checker reaches it.
+- A function expression whose result is typed by the intersection dies where its closure is made, 'Unable to read serialized data for Intersection??': a fourth route of R-559, on the base's code too. Home 2, `compiler_tests/XXXIntersectionClosureResult.test` with `IntersectionClosureResultLink.test` (`6ed7ace850`): ' Saw expected failure (Exit code != 0)', 'OK (2 tests)' on the head and on the base's code. R-559's notes had 6 characters left, so record.md gives its rewrite with the route, linted.
+- The compiled checker accepts an object that inherits two getters of one name from sibling traits, where it refuses two dotted methods so inherited ('Invalid overloading of m in object PandQ'); walk runs it too. In `SkGetterTypes` the two paths then answer differently ('binder shape side' under walk, 'binder 7' compiled). No gated test can record a missing refusal of the compiled checker as an expected failure: R-1073 in record.md, reproducer none, as R-653.
+- `SkVarTrait`'s 'X is not in the kind env' is R-822's, which rung V repairs; on the merged tree that form reaches the rung's owner search, which finds `Shape`.
 
 ## 8. The ledger and sibling sites
 
-`ledger-find` on intersection, conjunct, receiver and typecase binder: rows 540, 541, 543, 559, 367 (a union receiver, the checker's), 964; none but 540 and 559 bears on the change. Walk has no static types and no such cast. No other site of the cast in `CodeGen.java` (section 4).
+`ledger-find` on intersection, conjunct, receiver and typecase binder: R-540, R-541, R-543, R-559, R-367 (a union receiver, the checker's), 964; none but 540 and 559 bears on the change. Walk has no static types and no such cast. No other site of the cast in `CodeGen.java` (section 4).
 
 ## 9. The report
 
-Its five provenance lines: each cited line opened with `sed -n` says what the report claims (ledger `:177`, FACTS `:38`, `switch-rehearsal.md:189`, `types-vals-vars.tex:627-628`, `method-invocation.tex:47-48`, the base's `CodeGen.java:7630`, `:7652`, `:7088-7091`, `Types.java:112`, the head's members). The section's own citation of `__filter` at `FortressLibrary.fss:1404` is stale; the report's `:1489` is right. The sentence the change makes false, `Specification/appendices/changes.tex:3740-3747` ("four ways ... its code generator stops at a method call on a value of such a type (row~540)"), is corrected to three ways, rows 543, 546 and 547 (`e496234cea`); `grep -rn '540' Specification --include=*.tex` finds no other. record.md's F-175 correction now reads it. The whole-suite run is the worker's `ant testFast` on `2e1dcbaa2d`'s code; the head's code differs from it by my fix, whose own tests ran as above.
+Its five provenance lines: each cited line opened with `sed -n` says what the report claims (ledger `:177`, FACTS `:38`, `switch-rehearsal.md:189`, `types-vals-vars.tex:627-628`, `method-invocation.tex:47-48`, the base's `CodeGen.java:7630`, `:7652`, `:7088-7091`, `Types.java:112`, the head's members). The section's own citation of `__filter` at `FortressLibrary.fss:1404` is stale; the report's `:1489` is right. The sentence the change makes false, `Specification/appendices/changes.tex:3740-3747` ("four ways ... its code generator stops at a method call on a value of such a type (R-540)"), is corrected to three ways, R-543, R-546 and R-547 (`e496234cea`); `grep -rn '540' Specification --include=*.tex` finds no other. record.md's F-175 correction now reads it. The whole-suite run is the worker's `ant testFast` on `2e1dcbaa2d`'s code; the head's code differs from it by my fix, whose own tests ran as above.
 
 ## 10. Competing declarations
 
@@ -99,12 +99,12 @@ Its five provenance lines: each cited line opened with `sed -n` says what the re
 
 ## 11. Loud failures made quiet
 
-On the base every such call stopped the compile with a `ClassCastException`. Now: the calls of section 3 run and print walk's answers; a call whose owner no conjunct holds stops with a `CompilerError`, 'Can't find the owner of m among the conjuncts of T', where the checker's search and the code generator's agree, unreachable; a function expression so typed links and dies at run time (row 559); and on an object that the checker should refuse (row 1073) the compiled path answers the first conjunct's getter, a quiet value where walk answers the other, 7 for 'shape side'.
+On the base every such call stopped the compile with a `ClassCastException`. Now: the calls of section 3 run and print walk's answers; a call whose owner no conjunct holds stops with a `CompilerError`, 'Can't find the owner of m among the conjuncts of T', where the checker's search and the code generator's agree, unreachable; a function expression so typed links and dies at run time (R-559); and on an object that the checker should refuse (R-1073) the compiled path answers the first conjunct's getter, a quiet value where walk answers the other, 7 for 'shape side'.
 
 ## Commits
 
 - `e9718fa115` Skeptic's fix: a getter on an intersection goes to a conjunct whose method of its name takes no argument (defect; settled by fork I1).
-- `841c1b5e96` the expected-failure test of row 1072 (correction, home 2).
-- `6ed7ace850` the expected-failure pair of row 559's fourth route (correction, home 2).
+- `841c1b5e96` the expected-failure test of R-1072 (correction, home 2).
+- `6ed7ace850` the expected-failure pair of R-559's fourth route (correction, home 2).
 - `e496234cea` Appendix I's Effect corrected (correction; a path outside the section, settled by `.claude/skills/fortress-repo/references/specification.md:58`).
 - `4c549dc867`, `4b598008ee` REPORT.md and record.md corrected (corrections).

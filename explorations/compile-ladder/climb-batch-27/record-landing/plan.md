@@ -55,7 +55,7 @@ Print a section with `facts-extract.sh 'doc:explorations/coordinator/PLAN.md#HEA
 
 - PLAN.md:9, under "Where we stand":
 
-- **Runs.** microGPT runs under walk: its quick walk check gave both programs 7 of 7 at every landing from climb batch 11 to climb batch 26 (each gate's `summary.txt`, its `# microgpt-walk` line; `reviews/batch-26-review.md`, section 5), and the 52 team demos reach their end, on climb batch 27's tree after its repair of row 921 too (F-283; item 73). Walk is not timed (`coordinator/PLAN-history.md`, "The timed pairs of the walk check dropped, 2026-10-23"). On the compiled path microGPT's 18 components stop at name resolution until the switch-over (F-97).
+- **Runs.** microGPT runs under walk: its quick walk check gave both programs 7 of 7 at every landing from climb batch 11 to climb batch 26 (each gate's `summary.txt`, its `# microgpt-walk` line; `reviews/batch-26-review.md`, section 5), and the 52 team demos reach their end, on climb batch 27's tree after its repair of R-921 too (F-283; item 73). Walk is not timed (`coordinator/PLAN-history.md`, "The timed pairs of the walk check dropped, 2026-10-23"). On the compiled path microGPT's 18 components stop at name resolution until the switch-over (F-97).
 
 - PLAN.md:134, under "Pavol's answers, in the order they are needed":
 
@@ -67,7 +67,7 @@ Before the next batch, raised by climb batch 27 (`compile-ladder/climb-batch-27/
 
 - PLAN.md:138, under "Pavol's answers, in the order they are needed":
 
-73. Answered: gather.5 of climb batch 27 (row 921; P-79), `turnersParaffins0` stopped on the merged tree at `Library/Map.fss:165`, 'Unexpected method value ... given receiver (0: ZZ32 asif ZZ32)'. The judge's ruling on the merged-diff review took way (b), walk fixed first: row 921 fixed in `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/DottedMethodApplication.java:96-97`, `:119-138`, the demo kept as the team wrote it, and 52 of 52 demos reach their end (F-283). Row 919 stays open. Evidence: `compile-ladder/climb-batch-27/JUDGE-review.md`; `compile-ladder/climb-batch-27/REPAIR-review.md`, sections 1 and 2.
+73. Answered: gather.5 of climb batch 27 (R-921; P-79), `turnersParaffins0` stopped on the merged tree at `Library/Map.fss:165`, 'Unexpected method value ... given receiver (0: ZZ32 asif ZZ32)'. The judge's ruling on the merged-diff review took way (b), walk fixed first: R-921 fixed in `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/DottedMethodApplication.java:96-97`, `:119-138`, the demo kept as the team wrote it, and 52 of 52 demos reach their end (F-283). R-919 stays open. Evidence: `compile-ladder/climb-batch-27/JUDGE-review.md`; `compile-ladder/climb-batch-27/REPAIR-review.md`, sections 1 and 2.
 
 - PLAN.md:140, under "Pavol's answers, in the order they are needed":
 
@@ -75,7 +75,7 @@ Before the batch that moves N4's reader side, raised by climb batch 27's rung W:
 
 - PLAN.md:142, under "Pavol's answers, in the order they are needed":
 
-69. W.worker.1 and W.skeptic.1 of climb batch 27's rung W (row 926): does `FileWriteStream`, left on its glue with its 5 bindings because walk builds every object of a native component through a glue class and evaluates its fields once without the object, move to the reader rung, which ends `File`'s nativeness? Default: as landed, it moves with the reader rung (fork W5 not taken). Evidence: `compile-ladder/rung-io-writer/REPORT.md:138`; `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/NativeConstructor.java:71-93`.
+69. W.worker.1 and W.skeptic.1 of climb batch 27's rung W (R-926): does `FileWriteStream`, left on its glue with its 5 bindings because walk builds every object of a native component through a glue class and evaluates its fields once without the object, move to the reader rung, which ends `File`'s nativeness? Default: as landed, it moves with the reader rung (fork W5 not taken). Evidence: `compile-ladder/rung-io-writer/REPORT.md:138`; `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/NativeConstructor.java:71-93`.
 
 - PLAN.md:144, under "Pavol's answers, in the order they are needed":
 
@@ -83,11 +83,11 @@ Before the switch-over, raised by climb batch 27's rungs N and G:
 
 - PLAN.md:146, under "Pavol's answers, in the order they are needed":
 
-70. N.worker.2 of climb batch 27's rung N (row 918): the checker over the one library accepts a program trait's functional `+` beside the library's imported array `+`, a pair it refuses inside one component and walk refuses at load; is that a gap to fix at the switch-over, or is overloading across an import outside the rules? No default on record. Evidence: `ProjectFortress/tests/NumberOpenTraitPlusBesideArrayWalk.fss`; `compile-ladder/rung-number-open/REPORT.md:147`.
+70. N.worker.2 of climb batch 27's rung N (R-918): the checker over the one library accepts a program trait's functional `+` beside the library's imported array `+`, a pair it refuses inside one component and walk refuses at load; is that a gap to fix at the switch-over, or is overloading across an import outside the rules? No default on record. Evidence: `ProjectFortress/tests/NumberOpenTraitPlusBesideArrayWalk.fss`; `compile-ladder/rung-number-open/REPORT.md:147`.
 
 - PLAN.md:147, under "Pavol's answers, in the order they are needed":
 
-71. G.worker.1 and G.skeptic.1 of climb batch 27's rung G (row 818): should the code generator compile a call with an assumption at some dispatched arguments as the resolved declaration where no other overload applies at the assumed positions? It would compile the library's `concatAndBalanceIfNecessary(s1 asif String, s2)`. Default: refused, fork G2, as landed. Evidence: `Library/String.fss:67`, `:69`; `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:6420`, `:6566`.
+71. G.worker.1 and G.skeptic.1 of climb batch 27's rung G (R-818): should the code generator compile a call with an assumption at some dispatched arguments as the resolved declaration where no other overload applies at the assumed positions? It would compile the library's `concatAndBalanceIfNecessary(s1 asif String, s2)`. Default: refused, fork G2, as landed. Evidence: `Library/String.fss:67`, `:69`; `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:6420`, `:6566`.
 
 - PLAN.md:148, under "Pavol's answers, in the order they are needed":
 
@@ -103,7 +103,7 @@ The items for him that climb batch 27 (`coordinator/CLIMB-BATCH-27.md`, rungs F,
 
 - PLAN.md:683, under "Off the path, parked > Climb batch 27, listed for his review":
 
-- N.judge.2 of climb batch 27's rung N, a reserved point: the revival test `CoercionOverloadRungC` loaded on the base and is refused at load once `Number` opens, failing the Meet Rule against the library's array `+`, so its `Wide` now excludes `Number`; the checker's half is row 918 (item 70). Default: as landed. Evidence: `ProjectFortress/tests/CoercionOverloadRungC.fss:6`.
+- N.judge.2 of climb batch 27's rung N, a reserved point: the revival test `CoercionOverloadRungC` loaded on the base and is refused at load once `Number` opens, failing the Meet Rule against the library's array `+`, so its `Wide` now excludes `Number`; the checker's half is R-918 (item 70). Default: as landed. Evidence: `ProjectFortress/tests/CoercionOverloadRungC.fss:6`.
 
 - PLAN.md:684, under "Off the path, parked > Climb batch 27, listed for his review":
 
@@ -111,11 +111,11 @@ The items for him that climb batch 27 (`coordinator/CLIMB-BATCH-27.md`, rungs F,
 
 - PLAN.md:685, under "Off the path, parked > Climb batch 27, listed for his review":
 
-- C.worker.1 of climb batch 27's rung C: the parser's two hexadecimal gaps were already row 898, which the rung closed with `CharExprStringReadBack`; the brief's new row went to the measured defect of a character past U+FFFF written as itself (row 924, `XXXCharLiteralSupplementary`). Is that the intended use? Default: as landed. Evidence: `compile-ladder/rung-char-expr-string/REPORT.md:115`.
+- C.worker.1 of climb batch 27's rung C: the parser's two hexadecimal gaps were already R-898, which the rung closed with `CharExprStringReadBack`; the brief's new row went to the measured defect of a character past U+FFFF written as itself (R-924, `XXXCharLiteralSupplementary`). Is that the intended use? Default: as landed. Evidence: `compile-ladder/rung-char-expr-string/REPORT.md:115`.
 
 - PLAN.md:686, under "Off the path, parked > Climb batch 27, listed for his review":
 
-- C.skeptic.2 of climb batch 27's rung C (row 925): eleven of the parser's own short names, as `BETA` and `delta`, are refused as character literals, since `UnicodeHexChar`'s error production commits on two hexadecimal digits; should a later rung give it a check on the closing mark? Default: gated by `XXXCharLiteralShortName`, which the gather wrote, and not repaired. Evidence: `ProjectFortress/src/com/sun/fortress/parser/Literal.rats:473-477`; `ProjectFortress/tests/XXXCharLiteralShortName.fss`.
+- C.skeptic.2 of climb batch 27's rung C (R-925): eleven of the parser's own short names, as `BETA` and `delta`, are refused as character literals, since `UnicodeHexChar`'s error production commits on two hexadecimal digits; should a later rung give it a check on the closing mark? Default: gated by `XXXCharLiteralShortName`, which the gather wrote, and not repaired. Evidence: `ProjectFortress/src/com/sun/fortress/parser/Literal.rats:473-477`; `ProjectFortress/tests/XXXCharLiteralShortName.fss`.
 
 - PLAN.md:687, under "Off the path, parked > Climb batch 27, listed for his review":
 
@@ -127,11 +127,11 @@ The items for him that climb batch 27 (`coordinator/CLIMB-BATCH-27.md`, rungs F,
 
 - PLAN.md:689, under "Off the path, parked > Climb batch 27, listed for his review":
 
-- W.skeptic.4 of climb batch 27's rung W (row 928): a program's object below `JavaBufferedWriter` loads and stops at its first inherited native, since the trait cannot list its private native object in a `comprises` clause. Default: gated as a design limit, as landed. Evidence: `Library/FortressLibrary.fss:1948`; `Library/FortressLibrary.fsi:553`.
+- W.skeptic.4 of climb batch 27's rung W (R-928): a program's object below `JavaBufferedWriter` loads and stops at its first inherited native, since the trait cannot list its private native object in a `comprises` clause. Default: gated as a design limit, as landed. Evidence: `Library/FortressLibrary.fss:1948`; `Library/FortressLibrary.fsi:553`.
 
 - PLAN.md:690, under "Off the path, parked > Climb batch 27, listed for his review":
 
-- A.worker.2 and A.skeptic.2 of climb batch 27's rung A: should row 321's class become `implementation gap (prelude)` now that its claim narrows to the prelude's `Object`? Default: kept `implementation gap (runtime)`, as landed. Evidence: row 321; `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:355`.
+- A.worker.2 and A.skeptic.2 of climb batch 27's rung A: should R-321's class become `implementation gap (prelude)` now that its claim narrows to the prelude's `Object`? Default: kept `implementation gap (runtime)`, as landed. Evidence: R-321; `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:355`.
 
 - PLAN.md:691, under "Off the path, parked > Climb batch 27, listed for his review":
 
@@ -147,7 +147,7 @@ The items for him that climb batch 27 (`coordinator/CLIMB-BATCH-27.md`, rungs F,
 
 - PLAN.md:694, under "Off the path, parked > Climb batch 27, listed for his review":
 
-- judge.1 of climb batch 27's merged-diff review, told, not asked: the repair fixed row 921 in walk, way (b), not row 919, and nothing on record settles that choice. By the specification an assumption holds only at its immediately enclosing invocation (`Specification/basic/expressions/type-annotation.tex:42-53`), so a fix of row 919 alone would also make `turnersParaffins0` run; (b) had a ready test and one site (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/DottedMethodApplication.java:96-97`, `:119-138`) and is owed by the specification in its own right, while row 919's fix must drop the wrapper inside tuple and varargs elements and at bindings and `if` branches (`NonPrimitive.java:117-126`; `Evaluator.java:109-116`; the library binds assumptions at `Library/ReflectiveQuickCheck.fss:78`, `:94`, `:256`, `:313`). Default: as repaired, row 919 open for a later batch. Evidence: `compile-ladder/climb-batch-27/JUDGE-review.md`, "What each side got right".
+- judge.1 of climb batch 27's merged-diff review, told, not asked: the repair fixed R-921 in walk, way (b), not R-919, and nothing on record settles that choice. By the specification an assumption holds only at its immediately enclosing invocation (`Specification/basic/expressions/type-annotation.tex:42-53`), so a fix of R-919 alone would also make `turnersParaffins0` run; (b) had a ready test and one site (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/DottedMethodApplication.java:96-97`, `:119-138`) and is owed by the specification in its own right, while R-919's fix must drop the wrapper inside tuple and varargs elements and at bindings and `if` branches (`NonPrimitive.java:117-126`; `Evaluator.java:109-116`; the library binds assumptions at `Library/ReflectiveQuickCheck.fss:78`, `:94`, `:256`, `:313`). Default: as repaired, R-919 open for a later batch. Evidence: `compile-ladder/climb-batch-27/JUDGE-review.md`, "What each side got right".
 
 - PLAN.md:695, under "Off the path, parked > Climb batch 27, listed for his review":
 
@@ -165,26 +165,26 @@ None.
 ## The other lines that name a changed entry or row
 
 - PLAN.md:10, under "Where we stand", 1421 characters, names F-53: At the last landed gate, climb batch 26's (`a12ab5c60`), the distance is 0 and the checker count 0 over the fourteen components (F-53;
-- PLAN.md:12, under "Where we stand", 1254 characters, names row 818: and the next code-generator rungs, `asif` (row 818) and the 2-D and 3-D ranges (row 733).
+- PLAN.md:12, under "Where we stand", 1254 characters, names R-818: and the next code-generator rungs, `asif` (R-818) and the 2-D and 3-D ranges (R-733).
 - PLAN.md:36, under "The phases > Phase 3. The checker at a true zero", 1024 characters, names F-53: F-53, F-288, F-289), and the count from 62 to 0;
-- PLAN.md:50, under "The phases > Phase 4. The switch-over", 1256 characters, names row 113: Today walk says that every two are equal (row 113) and the compiled path that no two are (the review, section 2.4, point 12).
-- PLAN.md:51, under "The phases > Phase 4. The switch-over", 459 characters, names rows 441, 442: about 9 new helpers, the shifts of `NN32` and `NN64` (row 442) and the five powers (row 441), the values held by P-69 and P-153.
-- PLAN.md:53, under "The phases > Phase 4. The switch-over", 752 characters, names row 861: row 861 closes with `--settled` at its landing (review-queue item 354, now in (a)).
-- PLAN.md:54, under "The phases > Phase 4. The switch-over", 166 characters, names row 872: - The families that wait on a known obstacle, each with its home: row 872;
-- PLAN.md:62, under "The phases > Phase 4. The switch-over", 912 characters, names row 818: - The code generator over the one library (F-34): under the switch-over's setting it refuses 38 declarations of the fourteen components in 10 kinds (climb batch 26's rung L tree), each kind in its ledger row: rows 624, 733, 818, 819 and 822;
-- PLAN.md:67, under "The phases > Phase 4. The switch-over", 842 characters, names row 321: - Row 321: once the compiled path reads the one library, every object inherits the `getter toString` of its `trait Object`, so printing an object with no `asString` overflows the stack (row 321);
-- PLAN.md:74, under "The phases > Phase 4. The switch-over", 286 characters, names row 442: row 442 holds the same for `NN32` and `NN64` only, and no row holds `ZZ`'s.
-- PLAN.md:128, under "Pavol's answers, in the order they are needed", 360 characters, names row 861: Answered: which form `Char`'s `asExprString` writes for a character outside ASCII (row 861).
+- PLAN.md:50, under "The phases > Phase 4. The switch-over", 1256 characters, names R-113: Today walk says that every two are equal (R-113) and the compiled path that no two are (the review, section 2.4, point 12).
+- PLAN.md:51, under "The phases > Phase 4. The switch-over", 459 characters, names R-441, R-442: about 9 new helpers, the shifts of `NN32` and `NN64` (R-442) and the five powers (R-441), the values held by P-69 and P-153.
+- PLAN.md:53, under "The phases > Phase 4. The switch-over", 752 characters, names R-861: R-861 closes with `--settled` at its landing (review-queue item 354, now in (a)).
+- PLAN.md:54, under "The phases > Phase 4. The switch-over", 166 characters, names R-872: - The families that wait on a known obstacle, each with its home: R-872;
+- PLAN.md:62, under "The phases > Phase 4. The switch-over", 912 characters, names R-818: - The code generator over the one library (F-34): under the switch-over's setting it refuses 38 declarations of the fourteen components in 10 kinds (climb batch 26's rung L tree), each kind in its ledger row: R-624, R-733, R-818, R-819 and R-822;
+- PLAN.md:67, under "The phases > Phase 4. The switch-over", 842 characters, names R-321: - R-321: once the compiled path reads the one library, every object inherits the `getter toString` of its `trait Object`, so printing an object with no `asString` overflows the stack (R-321);
+- PLAN.md:74, under "The phases > Phase 4. The switch-over", 286 characters, names R-442: R-442 holds the same for `NN32` and `NN64` only, and no row holds `ZZ`'s.
+- PLAN.md:128, under "Pavol's answers, in the order they are needed", 360 characters, names R-861: Answered: which form `Char`'s `asExprString` writes for a character outside ASCII (R-861).
 - PLAN.md:207, under "Work that can start now, with no decision", 680 characters, names F-283: - Climb batch 21b's review, finding 7, the review's proposal: the manual's gather step runs the 52 team demos on the merged tree whenever a landed rung edits walk, `Library/` or `ProjectFortress/LibraryBuiltin/` (F-283, by P-79), with the demo driver of `compile-ladder/rung-team-demos/REPORT.md`, section 13, in the background while it folds;
-- PLAN.md:237, under "Off the path, parked", 196 characters, names row 442: - Climb batch 6.5's rung P stated `narrow` on `ZZ` (rows 349 and 442) and reworded `MaybeRungM`'s comment;
-- PLAN.md:240, under "Off the path, parked", 323 characters, names row 442: walk does on `NN32` and `NN64`, the compiled half comes at the switch-over (row 442);
-- PLAN.md:258, under "Off the path, parked > Phase 3's candidates at its end", 347 characters, names row 364: P-154): it waits until walk runs the checker (P-12) or row 364 is fixed;
-- PLAN.md:265, under "Off the path, parked > Phase 3's candidates at its end", 288 characters, names row 364: - The other candidates of item 18, each with what it waits on, are in `coordinator/CLIMB-BATCH-20.md`, section 4: open among them, rows 364, 444, 665, 691, 695, 697, 700, 714, 716, 717, 719, 721 to 723, 725, 728, 731, 746, 755 to 758, 760 to 764, 768, 770, 776 to 781, 785 and 787 to 790.
-- PLAN.md:284, under "Off the path, parked > Climb batch N's first run, listed for his review", 301 characters, names row 442: - Rung M's list, on file (`compile-ladder/rung-integer-minmax/probes/for-pavol.txt`): its one point with no line, the home-2 pair `XXXMaxNN32IntoZZ64RungM` outside its record's files, for row 442's face;
-- PLAN.md:543, under "Off the path, parked > Climb batch 20, listed for his review", 716 characters, names row 441: - The record's twenty forks, taken at their defaults (`coordinator/CLIMB-BATCH-20.md`, section 2), among them fork 13, row 441 kept open, which the review's finding 7 would close beside a new row for its compiled half;
-- PLAN.md:557, under "Off the path, parked > Climb batch 21, listed for his review", 561 characters, names row 364: walk's half waits until walk runs the checker, P-12, or row 364 is fixed).
-- PLAN.md:645, under "Off the path, parked > Climb batch 25, listed for his review", 828 characters, names row 861: then, from its post-batch review (`reviews/batch-25-review.md`, finding 3 and Part 4), the record's forks, its points for his sight and row 861's form. | Nothing on the path waits on them but row 861's form, before `Char`'s `asExprString` moves.
-- PLAN.md:658, under "Off the path, parked > Climb batch 25, listed for his review", 285 characters, names row 861: - Row 861 (`CONTESTED`), from the record's "After the landing": which form does `Char`'s `asExprString` write for a character outside ASCII, the form of walk's glue or that of its helper? No default on record.
+- PLAN.md:237, under "Off the path, parked", 196 characters, names R-442: - Climb batch 6.5's rung P stated `narrow` on `ZZ` (R-349 and R-442) and reworded `MaybeRungM`'s comment;
+- PLAN.md:240, under "Off the path, parked", 323 characters, names R-442: walk does on `NN32` and `NN64`, the compiled half comes at the switch-over (R-442);
+- PLAN.md:258, under "Off the path, parked > Phase 3's candidates at its end", 347 characters, names R-364: P-154): it waits until walk runs the checker (P-12) or R-364 is fixed;
+- PLAN.md:265, under "Off the path, parked > Phase 3's candidates at its end", 288 characters, names R-364: - The other candidates of item 18, each with what it waits on, are in `coordinator/CLIMB-BATCH-20.md`, section 4: open among them, R-364, R-444, R-665, R-691, R-695, R-697, R-700, R-714, R-716, R-717, R-719, R-721, R-722, R-723, R-725, R-728, R-731, R-746, R-755, R-756, R-757, R-758, R-760, R-761, R-762, R-763, R-764, R-768, R-770, R-776, R-777, R-778, R-779, R-780, R-781, R-785 and R-787, R-788, R-789, R-790.
+- PLAN.md:284, under "Off the path, parked > Climb batch N's first run, listed for his review", 301 characters, names R-442: - Rung M's list, on file (`compile-ladder/rung-integer-minmax/probes/for-pavol.txt`): its one point with no line, the home-2 pair `XXXMaxNN32IntoZZ64RungM` outside its record's files, for R-442's face;
+- PLAN.md:543, under "Off the path, parked > Climb batch 20, listed for his review", 716 characters, names R-441: - The record's twenty forks, taken at their defaults (`coordinator/CLIMB-BATCH-20.md`, section 2), among them fork 13, R-441 kept open, which the review's finding 7 would close beside a new row for its compiled half;
+- PLAN.md:557, under "Off the path, parked > Climb batch 21, listed for his review", 561 characters, names R-364: walk's half waits until walk runs the checker, P-12, or R-364 is fixed).
+- PLAN.md:645, under "Off the path, parked > Climb batch 25, listed for his review", 828 characters, names R-861: then, from its post-batch review (`reviews/batch-25-review.md`, finding 3 and Part 4), the record's forks, its points for his sight and R-861's form. | Nothing on the path waits on them but R-861's form, before `Char`'s `asExprString` moves.
+- PLAN.md:658, under "Off the path, parked > Climb batch 25, listed for his review", 285 characters, names R-861: - R-861 (`CONTESTED`), from the record's "After the landing": which form does `Char`'s `asExprString` write for a character outside ASCII, the form of walk's glue or that of its helper? No default on record.
 
 ## The lines that look stale at 38887293f
 
@@ -197,5 +197,5 @@ LOOK PLAN.md:211, under "Work that can start now, with no decision": finding: a 
 LOOK PLAN.md:630, under "Climb batch 24, listed for his review": settled: its own review-queue item is in (a): 338. The line: - Z.worker.1 and Z.skeptic.1 of climb batch 24's rung Z: is `unsigned` of a negative `ZZ64` (and `ZZ32`) specified? Default: none on record; today's values, the
 LOOK PLAN.md:637, under "Climb batch 24, listed for his review": settled: its own review-queue item is in (a): 331. The line: - The hard-set probe's Q2 (`compile-ladder/plan-24/probes/hard-set.md`, section 8): the way for the 25 of the 109 that no way of climb batches 24 and 25 reaches
 LOOK PLAN.md:638, under "Climb batch 24, listed for his review": settled: its own review-queue item is in (a): 332. The line: - The hard-set probe's Q3 (the same, section 8): does P-58's bare form admit a converting declaration, a public declaration whose body converts around a private
-LOOK PLAN.md:658, under "Climb batch 25, listed for his review": settled: its own review-queue item is in (a): 354. The line: - Row 861 (`CONTESTED`), from the record's "After the landing": which form does `Char`'s `asExprString` write for a character outside ASCII, the form of walk's 
+LOOK PLAN.md:658, under "Climb batch 25, listed for his review": settled: its own review-queue item is in (a): 354. The line: - R-861 (`CONTESTED`), from the record's "After the landing": which form does `Char`'s `asExprString` write for a character outside ASCII, the form of walk's 
 LOOK PLAN.md:669, under "Climb batch 26, listed for his review": settled: its own review-queue item is in (a): 361. The line: - T.worker.3 and T.skeptic.3 of climb batch 26's rung T (fork 19): does review-queue item 332 cover the pair, a public bare native over `FlatString` beside a pu

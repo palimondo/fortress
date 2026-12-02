@@ -83,8 +83,8 @@ These are the three edges of the question. Each result is from a run of today's 
    - The compiled path: `narrow` gives the same 0, 7 and -2147483648. The prelude also has the getter `asZZ32`, which raises `IntegerOverflow` at 2^40 and at 2^31, and gives 7 for the `ZZ64` 7 [12].
 2. **A negative `ZZ64` made unsigned.** On both paths `unsigned` of -1 gives the `NN64` 18446744073709551615, that is, 2^64 - 1, and `unsigned` of -5 gives 2^64 - 5. Nothing raises [11] [12].
 3. **A `ZZ` too large for `ZZ64` widened.**
-   - Walk: `widen` of 2^64 + 5 gives 5. `widen` of 2^63, a positive value, gives the negative -9223372036854775808. `widen` of 2^63 - 1, which fits, gives 2^63 - 1. Nothing raises [11]. Ledger row 502 records the first case.
-   - The compiled path: the program does not compile. The prelude's `ZZ` declares no `widen`: "Could not check call to function widen" [13]. Row 349 records this.
+   - Walk: `widen` of 2^64 + 5 gives 5. `widen` of 2^63, a positive value, gives the negative -9223372036854775808. `widen` of 2^63 - 1, which fits, gives 2^63 - 1. Nothing raises [11]. Ledger R-502 records the first case.
+   - The compiled path: the program does not compile. The prelude's `ZZ` declares no `widen`: "Could not check call to function widen" [13]. R-349 records this.
 
 By contrast, in the same walk run, `ZZ32` 2147483647 + 1 and `ZZ64` 9223372036854775807 + 1 raise `IntegerOverflow` [11].
 
@@ -299,17 +299,17 @@ Each item gives the declaration, its binding, and its answer at an edge, from Ru
 **`NN32`** (in `FortressBuiltin`)
 
 - `widen(self):NN64` (`FortressBuiltin.fsi:171`; `FortressBuiltin.fss:465-466`): helper `simpleUnsignedIntArith.toLong`, which extends with zeros [2]. Exact: 2^32 - 1 gives 4294967295. Moved by climb batch 24's rung H (`b71495ca4`, 2026-10-31).
-- `signed(self):ZZ32` (`FortressBuiltin.fsi:173`; `FortressBuiltin.fss:469-470`): helper `simpleUnsignedIntArith.makeZZ32FromNN32WithSpecialCompilerHackForNN32ArgumentType`, which returns its `int` unchanged [2]. Keeps the bits: 2^31 gives -2147483648 and 2^32 - 1 gives -1 (row 856). Moved by rung S (`ca1498628`, 2026-10-31).
+- `signed(self):ZZ32` (`FortressBuiltin.fsi:173`; `FortressBuiltin.fss:469-470`): helper `simpleUnsignedIntArith.makeZZ32FromNN32WithSpecialCompilerHackForNN32ArgumentType`, which returns its `int` unchanged [2]. Keeps the bits: 2^31 gives -2147483648 and 2^32 - 1 gives -1 (R-856). Moved by rung S (`ca1498628`, 2026-10-31).
 
 **`NN64`**
 
 - `narrow(self):NN32` (fsi:532; fss:983-984): helper `simpleUnsignedIntArith.longWrappingToUnsignedInt`, `(int) l` [2]. Keeps the low 32 bits: 2^64 - 1 gives 4294967295, and 2^32 + 5 gives 5. Rung H.
-- `signed(self):ZZ64` (fsi:533; fss:985-986): helper `simpleUnsignedLongArith.makeZZ64FromNN64WithSpecialCompilerHackForNN64ArgumentType` [2]. Keeps the bits: 2^64 - 1 gives -1 (row 856). Rung S.
+- `signed(self):ZZ64` (fsi:533; fss:985-986): helper `simpleUnsignedLongArith.makeZZ64FromNN64WithSpecialCompilerHackForNN64ArgumentType` [2]. Keeps the bits: 2^64 - 1 gives -1 (R-856). Rung S.
 
 **`ZZ`**
 
 - `narrow(self): ZZ32` (fsi:698; fss:1080-1081): glue class `BigNum$ToZZ32`, `x.intValue()` [3]. Keeps the low 32 bits: 2^64 + 5 gives 5. **Still a glue class.**
-- `widen(self): ZZ64` (fsi:699; fss:1082-1084), under the comment "This routine, named for consistency, converts to a ZZ64": glue class `BigNum$ToZZ64`, `x.longValue()` [3]. Keeps the low 64 bits: 2^63 gives -2^63, and 2^64 + 5 gives 5 (row 502). **Still a glue class.**
+- `widen(self): ZZ64` (fsi:699; fss:1082-1084), under the comment "This routine, named for consistency, converts to a ZZ64": glue class `BigNum$ToZZ64`, `x.longValue()` [3]. Keeps the low 64 bits: 2^63 gives -2^63, and 2^64 + 5 gives 5 (R-502). **Still a glue class.**
 
 **The others**
 
@@ -321,11 +321,11 @@ Each item gives the declaration, its binding, and its answer at an edge, from Ru
 
 ### 2.3 A call on a type that lacks the member
 
-No name is declared on all five types. So a call on a type without the member goes by coercion to another type's member, or fails (row 859). Run W ran again the three calls whose route crosses a member that batch 24 moved [1]:
+No name is declared on all five types. So a call on a type without the member goes by coercion to another type's member, or fails (R-859). Run W ran again the three calls whose route crosses a member that batch 24 moved [1]:
 
 - `unsigned` of the `NN32` 2^32 - 1 gives the `NN64` 4294967295. It goes through `ZZ64`'s coercion from `NN32` and then `ZZ64`'s `unsigned`, so `unsigned` here widens.
 - `big` of the `NN32` 2^32 - 1 gives the `ZZ` 4294967295, through `ZZ64`.
-- `widen` of the `NN64` 2^64 - 1 gives the `ZZ64` -1. It goes through `ZZ`'s coercion from `NN64` and then `ZZ`'s `widen`: a silent change of sign (row 858).
+- `widen` of the `NN64` 2^64 - 1 gives the `ZZ64` -1. It goes through `ZZ`'s coercion from `NN64` and then `ZZ`'s `widen`: a silent change of sign (R-858).
 
 The three refusals are the evidence's, and their ground has not changed: `narrow` of an `NN32` is an "Ambiguous coercion" among three `narrow`s, and `big` of an `NN64` or a `ZZ` finds no overload [7].
 
@@ -339,7 +339,7 @@ The prelude has not changed since the evidence: `git log --since=2026-10-31` ove
 - `ZZ32`: the getters `asZZ32 = self`, `asZZ64 = self` typed `ZZ32` and missing from the api, `asZZ` and `bitsAsNN32` (:665-668); `widen` and `unsigned` (:750-751).
 - `NN32`: the getters `asNN32`, `asZZ` and `bitsAsZZ32` (:756-758); `widen` and `signed` (:815-816).
 - `NN64`: the coercion from `NN32` (:821); the getters `asNN64`, `asZZ` and `bitsAsZZ64` (:822-824); `narrow` and `signed` (:879-880).
-- `ZZ`: coercions from the four fixed widths and `IntLiteral` (:518-522), and no conversion out (row 349; Run Z).
+- `ZZ`: coercions from the four fixed widths and `IntLiteral` (:518-522), and no conversion out (R-349; Run Z).
 - The prelude imports three forms of each narrowing native: Overflowing, Wrapping and Saturating (:40, :51, :58 for `long` to `int`; :88, :96, :103 for `long` to unsigned `int`). It binds no Saturating one [9].
 
 The checked helper behind `asZZ32` raises where the narrowed value differs from the argument (`simpleIntArith.java:106-110`) [2]. The unsigned one, `longOverflowingToUnsignedInt`, raises when any of the high 32 bits is set (`simpleUnsignedIntArith.java:25-29`, `:87-89`) [2].
@@ -362,7 +362,7 @@ At the switch-over the compiled path runs the one library's members with their h
 4. `explorations/coordinator/CLIMB-BATCH-25.md:410`, "A finding for item 331: `ZZ32`'s `big(self): ZZ` … fits an existing helper as a bare string".
 5. The evidence, 1.1.
 6. `explorations/coordinator/CLIMB-BATCH-26.md:316-318`.
-7. The evidence, 1.2 and 1.6; ledger row 859 (`python3 explorations/coordinator/tools/ledger.py show 859`). The members that the refusals read are unchanged: fsi:532-533, :586-590, :645-648, :698-699; `FortressBuiltin.fsi:171-173`.
+7. The evidence, 1.2 and 1.6; ledger R-859 (`python3 explorations/coordinator/tools/ledger.py show 859`). The members that the refusals read are unchanged: fsi:532-533, :586-590, :645-648, :698-699; `FortressBuiltin.fsi:171-173`.
 8. The evidence, 1.3.
 9. `grep -nE` for the getters, `narrow`, `widen`, `signed`, `unsigned`, the coercions and the `jLong…To…` natives over `CompilerBuiltin.fss`, at `36ce6e303`; the evidence, 1.5.
 10. `git show -s` of `d98024425` ("widen, narrow, unsigned and signed on the compiler prelude's four fixed-size integers") and `ce0c7f453` ("… narrow keeps the low 32 bits"); the evidence, 2.3.
@@ -386,7 +386,7 @@ So the specification's text on these conversions is the revival's. The team's ow
 
 `git blame` on today's lines stops at a parentless snapshot of 2012 (`^5a68404fd`), because the conversion of the history cut its parent links. That snapshot's author field names no one who wrote these lines [7]. The authors below are the evidence's reconstruction, which searched the earlier history and the snapshots [8]. The lines of the revival are those that `git blame` gives to "Claude" [1].
 
-- **`ZZ64` to `ZZ32`, `narrow`.** Present in the record's first commit, `72ae6881b` (2007-01-04, the account `jm143038`, Jan-Willem Maessen). It was bound to `Int$FromLong`, which called `Int.rc`, and `Int.rc` threw "Overflow of ZZ32" [9]. It stayed checked, with an error that ends the run, to the team's last commit `a874948ac`. The revival made the error catchable (`413f36ac0`, row 347), and then made it keep the low 32 bits (`d6faad28f`, 2026-09-24), by P-72 [8].
+- **`ZZ64` to `ZZ32`, `narrow`.** Present in the record's first commit, `72ae6881b` (2007-01-04, the account `jm143038`, Jan-Willem Maessen). It was bound to `Int$FromLong`, which called `Int.rc`, and `Int.rc` threw "Overflow of ZZ32" [9]. It stayed checked, with an error that ends the run, to the team's last commit `a874948ac`. The revival made the error catchable (`413f36ac0`, R-347), and then made it keep the low 32 bits (`d6faad28f`, 2026-09-24), by P-72 [8].
 - **`NN64` to `NN32`, `narrow`; `NN32`'s `widen`; `signed` and `unsigned`.** Guy Steele, `dc41d5000` (2008-07-21, his first commit, which added `NN32`, `NN64` and `QQ`). They keep the low bits or the bits. His test asserts the low 32 bits of 2^64 - 1 and 2^63 (`ProjectFortress/tests/UnsignedTest.fss:210-211`) and that `signed` of 2^64 - 1 is below `signed` of 0 (`:219`) [8].
 - **`ZZ32`'s `widen`.** In the first commit. Maessen's doc comment of 2008: "widen converts a ZZ32 into a valid ZZ64 quantity." [10]
 - **`ZZ64`'s `big`.** Christine Flood, `25acd32f7` (2008-07-10) [8].
@@ -528,7 +528,7 @@ The starting list is the ask's five options, with their numbers [1]. They match 
 - **A new binding over `NN32` or `NN64`** is tested on both paths at values where a signed and an unsigned reading differ, 2^31 and up for `NN32` and 2^63 and up for `NN64` [4].
 - **The six transfer helpers**, such as `makeZZ64FromNN64WithSpecialCompilerHackForNN64ArgumentType`, return their argument unchanged. `signed` and `unsigned` bind them, and the compiled path's rewrite also passes every value of an `NN32`, `NN64` or `Char` binding through them [4]. An option that makes `signed` or `unsigned` raise binds new helpers and leaves these six alone.
 - **The model program**: no effect in any option (section 5).
-- **Rows 858 and 859** close in every option that declares the names on every type (1, 2, 3, 4, 7). In option 6 they close too, except that `narrow` and `widen` of a `ZZ` are then refused on purpose: by reading, `ZZ` coerces into no type that declares them.
+- **R-858 and R-859** close in every option that declares the names on every type (1, 2, 3, 4, 7). In option 6 they close too, except that `narrow` and `widen` of a `ZZ` are then refused on purpose: by reading, `ZZ` coerces into no type that declares them.
 
 ### Option 1. The low bits everywhere, with today's names declared on all five types
 
@@ -538,7 +538,7 @@ The evidence's way A [2].
 - **Results that change.** `widen` of an `NN64` gives the `NN64` itself, not the `ZZ64` -1. `unsigned` of an `NN32` gives the `NN32`, not an `NN64`. `narrow` of an `NN32` gives itself, not an "Ambiguous coercion". `big` of an `NN64` or a `ZZ` answers.
 - **Helpers.** Only `ZZ`'s two (6.0).
 - **The specification.** Sentences for `widen`, `big`, `signed` and `unsigned` beside `basic-integers.tex:39-45`, with an Appendix I entry.
-- **Tests.** No test changes. New walk and compiled guards for the nine members and rows 858 and 859.
+- **Tests.** No test changes. New walk and compiled guards for the nine members and R-858 and R-859.
 - **Size.** One rung [1] [2].
 - **What it leaves.** Item 20: the low 64 bits, P-72 extended to `ZZ`. Item 338: the low bits. PLAN.md:73: no checked form; at the switch-over the three compiled tests of section 2.5 are respelled, two of them Steele's.
 
@@ -553,9 +553,9 @@ The evidence's way B [2].
 - **Decisions.** It reverses P-72, signed and unsigned. It reads P-73's "every operation whose result can leave its type" as covering conversions. F-132, F-172 and F-124 are rewritten. `basic-integers.tex:39-45` and `changes.tex:1763-1765` are reversed [2].
 - **Tests that change** [6]:
   - The team's: Steele's `UnsignedTest.fss:210-211` (the low bits at 2^64 - 1 and 2^63) and `:219` (`signed` of 2^64 - 1 below 0) move to the new names.
-  - The revival's: `IntSemanticsRungI.fss:149-152` (`narrow` of 2^32, the maximum, the minimum and 2^31), `NativeHelperFamilyZZ32Walk.fss:45` (`unsigned` of -1), `NativeHelperFamilyIntegersWalk.fss:73-75`, `SignedAboveSignedRangeWalk.fss` (row 856's pin), `library_tests/IntConversionsRungW.fss`, and the compiled guards such as `NativeHelperFamilyIntegersCompiled.fss:124-126`.
+  - The revival's: `IntSemanticsRungI.fss:149-152` (`narrow` of 2^32, the maximum, the minimum and 2^31), `NativeHelperFamilyZZ32Walk.fss:45` (`unsigned` of -1), `NativeHelperFamilyIntegersWalk.fss:73-75`, `SignedAboveSignedRangeWalk.fss` (R-856's pin), `library_tests/IntConversionsRungW.fss`, and the compiled guards such as `NativeHelperFamilyIntegersCompiled.fss:124-126`.
   - At the switch-over, `RR64FunctionsRungF.fss`'s `.asZZ32` calls are respelled.
-- **The library's own calls.** Each `narrow` or `widen` in the library raises where its value does not fit. By reading, most are in range by construction: masked values, quotients, sizes [2]. `QuickCheck.fss:322`'s `widen` of a `ZZ` beyond 64 bits would raise; row 431's fix removes that call [7].
+- **The library's own calls.** Each `narrow` or `widen` in the library raises where its value does not fit. By reading, most are in range by construction: masked values, quotients, sizes [2]. `QuickCheck.fss:322`'s `widen` of a `ZZ` beyond 64 bits would raise; R-431's fix removes that call [7].
 - **Size.** About two rungs beside the class C helpers [1] [2].
 - **What it leaves.** Item 20: raise. Item 338: raise, with the bits under `bitsAs…`. PLAN.md:73: answered, the plain names check.
 
@@ -577,8 +577,8 @@ The evidence's way C, with option 1's nine identities and owners, as the ask sta
 - **The specification.** Sentences for the `as…` and `bitsAs…` getters and for the other names, beside `basic-integers.tex:39-45`, with an Appendix I entry.
 - **Tests.** No test changes. New walk tests for each getter at its edges, and compiled tests of any new helper, as `compiler_tests/NativeHelperBindingCompiled.fss` does [4]. At the switch-over, the three compiled tests of section 2.5 compile against the one library unchanged.
 - **Size.** One to two rungs [1].
-- **What it leaves.** Item 20: the low 64 bits under `widen`, which stays "a documented oddity" [1], and a check under `z.asZZ64`. Item 338: the low bits under `unsigned`, and a check under `x.asNN64` or `x.asNN32`. PLAN.md:73: answered at its default, "carry the prelude's checked getters over", made total. Row 502 is decided as it behaves. `IntLiteral`'s getters still end the run out of range, which the literals' work (N5) meets.
-- **Saturation**, Swift's `clamping:`, stays out: the prelude's Saturating natives are unbound, and P-73 leaves the saturating operators to a later step (row 797). It can join any option later.
+- **What it leaves.** Item 20: the low 64 bits under `widen`, which stays "a documented oddity" [1], and a check under `z.asZZ64`. Item 338: the low bits under `unsigned`, and a check under `x.asNN64` or `x.asNN32`. PLAN.md:73: answered at its default, "carry the prelude's checked getters over", made total. R-502 is decided as it behaves. `IntLiteral`'s getters still end the run out of range, which the literals' work (N5) meets.
+- **Saturation**, Swift's `clamping:`, stays out: the prelude's Saturating natives are unbound, and P-73 leaves the saturating operators to a later step (R-797). It can join any option later.
 
 ### Option 4. Option 3, with the misnamed members retired by a rename
 
@@ -597,13 +597,13 @@ The evidence's way E; your leaning of 2026-10-31, 09:5x [2] [9].
 - **The one library.** The two members go (fsi:698-699; fss:1080-1084), with their glue bindings. `ZZ` then has no conversion out. The fixed widths are unchanged; P-72 stands.
 - **What reaches them, and must be rewritten in the same change** [2] [7]:
   - `Library/Format.fss:70` (`widen(|/(val / base)\|)`), `:117` and `:122` (`narrow(|\…/|)`). The gated `formatTest` reaches them 76 times a run, all in range.
-  - `Library/QuickCheck.fss:320`, `:322` and `:323`, which the gated `ReflectiveQuickCheckTest` reaches on each call of `genZZ.perturb`. Row 431's fix removes `:322`, not the other two.
+  - `Library/QuickCheck.fss:320`, `:322` and `:323`, which the gated `ReflectiveQuickCheckTest` reaches on each call of `genZZ.perturb`. R-431's fix removes `:322`, not the other two.
   - The demo `ProjectFortress/demos/sudoku.fss:42-43`, `narrow(truncate(i/3))`, where a rational's `truncate` answers `ZZ`.
-  - `compiler_tests/XXXZZNarrowRungP.fss`, row 349's reproducer, which asserts `narrow` of a `ZZ`.
-- **Later.** When P-68's rung makes the float brackets, `round` and `truncate` answer `ZZ` (row 330), every `narrow` or `widen` of one of them needs another way to `ZZ32` or `ZZ64`. That is 4 library lines (`Shuffle.fss:24`, `FortressLibrary.fss:4538`, `Generator22D.fss:149`, `Random.fss:203`), 2 lines of the team's gated tests (`tests/quicksortTest.fss:28`, `tests/sparseMatrix.fss:29`, both of 2007) and 14 demo lines [2] [10].
+  - `compiler_tests/XXXZZNarrowRungP.fss`, R-349's reproducer, which asserts `narrow` of a `ZZ`.
+- **Later.** When P-68's rung makes the float brackets, `round` and `truncate` answer `ZZ` (R-330), every `narrow` or `widen` of one of them needs another way to `ZZ32` or `ZZ64`. That is 4 library lines (`Shuffle.fss:24`, `FortressLibrary.fss:4538`, `Generator22D.fss:149`, `Random.fss:203`), 2 lines of the team's gated tests (`tests/quicksortTest.fss:28`, `tests/sparseMatrix.fss:29`, both of 2007) and 14 demo lines [2] [10].
 - **Results that change.** `widen` of an `NN64` is refused, in place of -1. `narrow` of an `NN32` stays ambiguous, between `ZZ64`'s and `NN64`'s [2].
 - **Size.** One small change [1].
-- **What it leaves.** Item 20: moot. Item 338: open, at the low bits. PLAN.md:73: open. Rows 858 and 859 stay open. The ask's objection: "the formatting component and QuickCheck stop until they are rewritten, and `ZZ` has no conversion out until the design comes" [1].
+- **What it leaves.** Item 20: moot. Item 338: open, at the low bits. PLAN.md:73: open. R-858 and R-859 stay open. The ask's objection: "the formatting component and QuickCheck stop until they are rewritten, and `ZZ` has no conversion out until the design comes" [1].
 
 ### Option 6. Option 3, with option 5's deletion folded in
 
@@ -612,7 +612,7 @@ A way that the library adds: option 3's getters give option 5's callers somewher
 - **The one library.** Option 3 whole, except that `ZZ`'s `narrow` and `widen` are deleted, and `ZZ` gets no `narrow` or `widen` among option 1's nine. `ZZ`'s conversions out are its five checked getters. Then `narrow` always goes from 64 bits to 32 bits, and `widen` from 32 bits to 64 bits or to itself.
 - **Callers moved onto the checked getters**, with the same values, since each is in range:
   - `Format.fss:70` becomes `(|/(val / base)\|).asZZ64`; for any base of size 2 or more the quotient fits in `ZZ64` [11]. `:117` and `:122` become `.asZZ32` of a string length's quotient.
-  - `QuickCheck.fss:320`, under the guard of `:319`, and `:323`, a value masked to 32 bits less 2^31, become `.asZZ32` [7]. `:322` goes with row 431's fix, `obj RSHIFT 32`, or becomes `.asZZ64`.
+  - `QuickCheck.fss:320`, under the guard of `:319`, and `:323`, a value masked to 32 bits less 2^31, become `.asZZ32` [7]. `:322` goes with R-431's fix, `obj RSHIFT 32`, or becomes `.asZZ64`.
   - The demo `sudoku.fss:42-43` becomes `(truncate(i/3)).asZZ32`.
   - `XXXZZNarrowRungP.fss` is rewritten for `.asZZ32`: in range it answers, out of range it raises.
 - **The low bits of a `ZZ`**, if a program wants them, by reading: `signed((z BITAND 18446744073709551615).asNN64)`. `BITAND` with 2^64 - 1 gives `z` modulo 2^64, which `asNN64` holds, and `signed` keeps the bits. This was not run.
@@ -621,7 +621,7 @@ A way that the library adds: option 3's getters give option 5's callers somewher
 - **Tests.** Option 3's, and `XXXZZNarrowRungP.fss`.
 - **Later.** P-68's rung respells the same lines as in option 5, to `.asZZ32` or `.asZZ64`. A float too large then raises, where option 3 would keep its low 32 bits.
 - **Size.** By reading, one to two rungs: option 3's, plus about ten library and demo lines, one test and one sentence.
-- **What it leaves.** Item 20: moot; `z.asZZ64` raises. Item 338: as option 3. PLAN.md:73: as option 3. Rows 502 and 349's half on `narrow` of a `ZZ` close by the removal.
+- **What it leaves.** Item 20: moot; `z.asZZ64` raises. Item 338: as option 3. PLAN.md:73: as option 3. R-502 and R-349's half on `narrow` of a `ZZ` close by the removal.
 
 ### Option 7. Option 3, with the checked form answering `Maybe`
 
@@ -683,7 +683,7 @@ A way that the peers add: Julia's `T(x)` and Swift's initializers [12].
 
 **Cost**, from least: option 5; then option 1; then options 3, 6 and 7, about alike; then option 2; then option 4. Option 6 adds to option 3 about ten lines now, and respells 20 lines in P-68's later rung: 4 in the library, 2 in the team's gated tests and 14 in the team's demos.
 
-**What each breaks.** Option 2 changes values that the team's and the revival's tests assert. Option 4 rewrites hundreds of call sites. Option 6 changes no value that any test asserts in range, and one `XXX` test of row 349.
+**What each breaks.** Option 2 changes values that the team's and the revival's tests assert. Option 4 rewrites hundreds of call sites. Option 6 changes no value that any test asserts in range, and one `XXX` test of R-349.
 
 **The model program.** No option touches it (section 5). So the decision rests on the principles and your decisions, not on the goal.
 

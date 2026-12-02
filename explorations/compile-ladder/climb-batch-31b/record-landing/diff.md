@@ -14,15 +14,15 @@
 - C55, F-361: "nothing landed" said of the probe's scratch tree. Ground: `CLIMB-BATCH-31.md:1004`.
 - C62, F-375: cut toward the form; the pairs found to change run old against new. Ground: rung O's `REPORT.md`.
 - C65 and C68, F-378: members and lines left to the report; two sentences made plain. Ground: `rung-tuple-parameter/REPORT.md`.
-- C66 and C69, F-379: row 697, a pair against the Subtype Rule that now loads, named beside rows 550 and 1044; the team's split moved to the history. Ground: the review, section 2; rung O's `REPORT.md`, "What a program sees differently".
-- C67 and C70, F-380: the checker's members left to the reports; "the variable" named. Ground: row 1060.
-- C72, F-257, made false: rows 539, 779 and 1058 hold valid pairs that walk refuses. Ground: row 550 FIXED by `f6e24650e`; row 1058.
+- C66 and C69, F-379: R-697, a pair against the Subtype Rule that now loads, named beside R-550 and R-1044; the team's split moved to the history. Ground: the review, section 2; rung O's `REPORT.md`, "What a program sees differently".
+- C67 and C70, F-380: the checker's members left to the reports; "the variable" named. Ground: R-1060.
+- C72, F-257, made false: R-539, R-779 and R-1058 hold valid pairs that walk refuses. Ground: R-550 FIXED by `f6e24650e`; R-1058.
 - C73, F-240, made false: the clause that explained a fall cut; every figure the commit stage's. Ground: the review, section 4.
 - C74, F-285, made false: seven citations moved by 84 lines. Ground: rung O's hunks.
 - C75, F-75, stale: the merge's clause, read and not run, folded into the distance on the merged library. Ground: F-53.
 - C76, F-32, made false: 401 and 373. Ground: F-299.
-- C78, F-139, made false: `=` at the prelude's `RR32` overflows the stack. Ground: row 528, as rung E rewrote it.
-- C79, F-140, stale: 'got type ZZ64'. Ground: row 527, since `12292add28`.
+- C78, F-139, made false: `=` at the prelude's `RR32` overflows the stack. Ground: R-528, as rung E rewrote it.
+- C79, F-140, stale: 'got type ZZ64'. Ground: R-527, since `12292add28`.
 
 ## POSITIONS
 
@@ -34,14 +34,14 @@
 
 ## The ledger
 
-No row changed (C91: rows 697 and 1054 to 1060 landed with the batch; `landing-check` clean).
+No row changed (C91: R-697 and R-1054, R-1055, R-1056, R-1057, R-1058, R-1059, R-1060 landed with the batch; `landing-check` clean).
 
 ## PLAN
 
 - Rewritten, stale, 17: C92 to C96 (:9 to :13), C97 (:53), C104 to C109 (:95, :97, :145, :147, :148, :152), C113, C114 (:300, :303), C118, C120 (:840, :854), C121 (:866, the 31b group's opening).
 - Rewritten, made false, 2: C98 (:54, 373 of 401), C116 (:659).
-- Built, 7: C99, C100, C101 (:66, :68, :69), C112 (:284, rows 1014, 1030, 1031 out), C119 (:847); C115 (:348, row 550) and C117 (:824, `d3095ca77f`) moved to PLAN-history.
-- New, 9: C97 (climb batch 31b's line in phase 4); C102 (:82 gains row 1059); C110 (item 101 under a new heading); C129 to C134 (six lines in the 31b group).
+- Built, 7: C99, C100, C101 (:66, :68, :69), C112 (:284, R-1014, R-1030, R-1031 out), C119 (:847); C115 (:348, R-550) and C117 (:824, `d3095ca77f`) moved to PLAN-history.
+- New, 9: C97 (climb batch 31b's line in phase 4); C102 (:82 gains R-1059); C110 (item 101 under a new heading); C129 to C134 (six lines in the 31b group).
 - Cut to a pointer, 5: C124 to C128 (:868 to :872).
 - Answered: none.
 - To read in full: PLAN:13, "Next" (C96).
@@ -54,26 +54,26 @@ New, 11; * marks a kind or "Needed by" set by the landing workflow:
 - C126, 581, routine*, told: the 163 walk tests compared; default nothing owed; no planned work*.
 - C127, 582, routine, told: the pinned message of `XXXNativeHelperOwnUnsignedLongCompiled`; default as landed; no planned work*.
 - C128, 583, routine*, told: rung E's `historical:` line; default as landed; no planned work*.
-- C129, 584, routine*, told: rows 1054 to 1056; default item 4 of the list for the batch after; when that batch is planned*.
-- C130, 585, routine*, told: rows 1057, 1058; default parked; no planned work, the next rung on walk's load check*.
+- C129, 584, routine*, told: R-1054, R-1055, R-1056; default item 4 of the list for the batch after; when that batch is planned*.
+- C130, 585, routine*, told: R-1057, R-1058; default parked; no planned work, the next rung on walk's load check*.
 - C131, 586, consequential: finding 1, a third exception to P-37; default 1a, as landed; before the switch-over*.
-- C132, 587, routine*, told: row 1060; default item 6 of the list; when the batch after is planned*.
+- C132, 587, routine*, told: R-1060; default item 6 of the list; when the batch after is planned*.
 - C133, 588, routine: forks T1, O6, O7, E1, E2; default as landed; no planned work*.
-- C134, 589, routine*, told: rung O's reserved points (row 697); default as landed; no planned work*.
+- C134, 589, routine*, told: rung O's reserved points (R-697); default as landed; no planned work*.
 
-Reworded, open: C136 to C138, 516, 518, 519, as landed at their defaults, "Needed by"* (no planned work; P-68's rung; with row 959); C140 to C149, 577, 578, 572, 512, 563 ("Needed by"*), 564, 568, 570, 544, 513. In (a), reworded, still answered: C150 to C153, 515, 371, 372, 79. C139, the head: 247 open, 92 consequential, 155 routine; a group for climb batch 31b.
+Reworded, open: C136 to C138, 516, 518, 519, as landed at their defaults, "Needed by"* (no planned work; P-68's rung; with R-959); C140 to C149, 577, 578, 572, 512, 563 ("Needed by"*), 564, 568, 570, 544, 513. In (a), reworded, still answered: C150 to C153, 515, 371, 372, 79. C139, the head: 247 open, 92 consequential, 155 routine; a group for climb batch 31b.
 Moved to (a): none.
 
 ## INDEX and the other notes
 
-- C154, `CLIMB-BATCH-31.md:568`, item 4: rows 1054, 1055, 1056 added.
-- C155, `:570`, item 6: row 1060 added.
-- C156, `:571`, item 7: "Row 1035; row 571 is fixed by run 1's rung M."
+- C154, `CLIMB-BATCH-31.md:568`, item 4: R-1054, R-1055, R-1056 added.
+- C155, `:570`, item 6: R-1060 added.
+- C156, `:571`, item 7: "R-1035; R-571 is fixed by run 1's rung M."
 - INDEX: no line changed (C157).
 
 ## Held
 
-None. Each fix that `check.md` asked for holds against its source: F-299, F-308, F-375, F-378, F-379 (row 697), PLAN:9, :10, :13, item 98, C117. F-34 (+85), F-257 (+1), F-308 (+60) and F-361 (+19) grow by their owed clause alone, F-299 (+159) by its owed clause and its count's source.
+None. Each fix that `check.md` asked for holds against its source: F-299, F-308, F-375, F-378, F-379 (R-697), PLAN:9, :10, :13, item 98, C117. F-34 (+85), F-257 (+1), F-308 (+60) and F-361 (+19) grow by their owed clause alone, F-299 (+159) by its owed clause and its count's source.
 
 ## For the curator
 

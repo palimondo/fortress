@@ -134,7 +134,7 @@ The instructions are those of the structured decision, repeated here.
      - that the Change of "The index type of a subscript" now names the three passages (`changes.tex:4156-4162`);
      - that its Original text now quotes `Specification-1.0-frozen/basic-lib/objects.tex:19-20` and `Specification-1.0-frozen/preliminaries/overview.tex:1061-1062`, and says that the sentence of `objects.tex:163-164` has no counterpart in the Working Draft's chapter (`changes.tex:4279-4294`);
      - that rung B's `decision-record.md` gained sections 4.7 to 4.9 for the same passages;
-     - that the Effect's sentence on row 806 and its sentence on a program's own type named `Index` are `changes.tex:4237-4242` and `:4243-4244` on `main` after the repair;
+     - that the Effect's sentence on R-806 and its sentence on a program's own type named `Index` are `changes.tex:4237-4242` and `:4243-4244` on `main` after the repair;
      - that this ruling is `explorations/compile-ladder/climb-batch-21/JUDGE-review.md`;
      - that no test was added and no path the gate reads changed.
    - The rungs' own `REPORT.md` and `SKEPTIC.md` cite their own trees and stay as they are.

@@ -46,7 +46,7 @@ Three things are unclear to the cold reader. None is a drift.
 ## P-85
 
 **Drift, from the rewrite, in two sentences.** The other takeaways match his decisions:
-- No decision and no default on the three questions: "Row 40: close as no decision taken." (2026-09-25T23:36:16.868Z). It took the coordinator's 23:23:23.166Z option: the three stop being defaults and come back with the array design after the switch-over.
+- No decision and no default on the three questions: "R-40: close as no decision taken." (2026-09-25T23:36:16.868Z). It took the coordinator's 23:23:23.166Z option: the three stop being defaults and come back with the array design after the switch-over.
 - They return after the switch-over with decisions A, B and D: "I am fine with delaying the array work after the switchover to the library" (2026-09-22T05:21:45.608Z).
 
 1. "Array fork 3, on the third question's ground, is built at a default that waits for his review (review-queue item 30)."
@@ -67,7 +67,7 @@ The rest of its doubts are project context: the missing C, and the numbering of 
 
 **Match.** It leaves array-scalar `+`, `-` and `MAX` to the library, and keeps `Diag` a `Matrix` with its own `mul`. That is what his "Okay, agreed. That is the plan." (2026-09-24T18:30:37.463Z) agreed to, in the coordinator's 18:25:56.634Z ask: the six scalar drops stay as landed, and the override comes back if the probe passed. The shape is his own idea (18:13:14.832Z): a diagonal that "is a type of matrix" with "optimized operation". The cold reader guessed two reasons, a cheaper diagonal product and showing that overriding works. Both are his.
 
-**Unclear, but no drift.** It asks whether "as the type system promises (row 299)" means a promise kept today or a gap that the row tracks. Row 299 records what the alternative costs: the general product is 13 to 54 times slower. It gives the override as the library's pattern, and the probe passed (`405a31b0e`). Under either reading, a worker does the same thing: keep the override.
+**Unclear, but no drift.** It asks whether "as the type system promises (R-299)" means a promise kept today or a gap that the row tracks. R-299 records what the alternative costs: the general product is 13 to 54 times slower. It gives the override as the library's pattern, and the probe passed (`405a31b0e`). Under either reading, a worker does the same thing: keep the override.
 
 **Fix.** None.
 
@@ -106,7 +106,7 @@ It asks whether the entry also rules out lighter measures: class-data sharing, a
 - The forms are conditional extension (his yes at 12:35:52.756Z), method conditions, and the team's `AnyList` comment.
 - The fusion stays. At 15:53:43.352Z he said: "we just delete this and pretend we don't need it. I don't like that."
 
-It also reads the first sentence against row 773 correctly: members are checked under the condition, but not yet scoped to it.
+It also reads the first sentence against R-773 correctly: members are checked under the condition, but not yet scoped to it.
 
 1. "Why: …; one is built where the team left enough design intent for it, or where it is on the critical path to running fast compiled."
    - **How it misled.** The cold reader turns it into a rule for workers: "Don't build other `where` forms, or any other feature the team left little support for, unless they left enough design intent or the feature is on the critical path". It then flags the clash with "Only".
@@ -140,5 +140,5 @@ Project context only: "fusion", "walk's half", "the switch-over" and "he".
   - P-151: 2026-10-16T11:18:08, 12:35:52, 15:53:43 and 16:42:39.
   - The rewording rule: 2026-10-13T09:05:37 and 2026-10-14T11:49:45.
 - **The coordinator's texts, quoted only.** I read them as `corrections.md`, `judgement.md` and the scouts' reports (`P-55.md`, `P-85.md`, `P-151.md`) quote them. The session's permission check refused my direct read of the transcript.
-- **Primary sources checked.** `fortress-gap-ledger.md` row 299, `numbers.tex:461-463`, and the where-clause probe's A.2.1.
+- **Primary sources checked.** `fortress-gap-ledger.md` R-299, `numbers.tex:461-463`, and the where-clause probe's A.2.1.
 - **Applying a fix.** Each fix would go through `record.py`'s pointer check. Only P-148's title touches words that are quoted elsewhere, as noted above.

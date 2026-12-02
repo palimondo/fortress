@@ -1,6 +1,6 @@
 # Skeptic, rung Y (climb batch 7C, `rung-comprises-checker`)
 
-*Note added at the gather: the recommended rows of section 17 are the ledger's rows 488 (rewritten as below), 489 (the spelling dependence) and 490 (the simple-name match); the candidate test is `ProjectFortress/compiler_tests/XXXComprisesGenericRenamed.fss` with its `.test`.*
+*Note added at the gather: the recommended rows of section 17 are the ledger's R-488 (rewritten as below), 489 (the spelling dependence) and 490 (the simple-name match); the candidate test is `ProjectFortress/compiler_tests/XXXComprisesGenericRenamed.fss` with its `.test`.*
 
 **Verdict: approved, with required corrections.** The edit is what the decision names, the narrow accommodation with its switch removed, character for character against `explorations/reviews/anyintegral-comprises-ways/shadow-thc.py:52-63`. The recorded failure exists and was captured before the edit. The plain test fails on the base's checker and passes on the landed build. The guard goes red under the broad form and under each of its two conditions removed alone. The count stage, re-run both ways, gives the rung's two lists line for line: 10 and 75. What must change is in the record, not the code:
 - The distance stage's one extra BR error and its two changed sites are the edit's, not variation between setups (section 8).
@@ -15,7 +15,7 @@ I read the parts of the briefing that my checks needed (`explorations/coordinato
 - POSITIONS 2026-09-28, `AnyIntegral`'s `comprises` clause;
 - 2026-09-21, the library commit;
 - 2026-09-27, the stops;
-- ledger rows 459 and 354;
+- ledger R-459 and R-354;
 - the judgement's section 3 and the ways note's way 11;
 - the zero probe's section 2;
 - the call site and the rule in `TypeHierarchyChecker.scala`;
@@ -24,7 +24,7 @@ I read the parts of the briefing that my checks needed (`explorations/coordinato
 - `types.tick:384-390`;
 - FACTS, "The `XXX` expected-failure mechanism in `compiler_tests/` and `library_tests/` can express a compile-stage failure only".
 
-I also read `explorations/coordinator/CLIMB-BATCH-7C.md` sections 1 to 3 whole. Outside the slice, I read ledger rows 22, 402, 407 and 414, and Appendix I's entry on instantiation exclusion (`Specification/appendices/changes.tex:61-100`).
+I also read `explorations/coordinator/CLIMB-BATCH-7C.md` sections 1 to 3 whole. Outside the slice, I read ledger R-22, R-402, R-407 and R-414, and Appendix I's entry on instantiation exclusion (`Specification/appendices/changes.tex:61-100`).
 
 ## 2. The provenance block
 
@@ -98,12 +98,12 @@ I wrote the gated test and ran it: `probes/skeptic/candidate/XXXComprisesGeneric
 
 Required correction 3 puts the candidate test in the corpus.
 
-**Name capture accepts a false clause, inside row 414's gap (measured here).**
+**Name capture accepts a false clause, inside R-414's gap (measured here).**
 - `SkCrossedSameName.fss` declares `trait Odd[\T\] extends { Full[\T\], Tag[\ZZ32, T\] }` over the same `Box`. The base's checker refuses it. The landed checker accepts it, because `Odd[\T\] <: Full[\T\]` holds with `Odd`'s `T` read as `Tag`'s. The compiled run prints `a Box[ZZ32] that is no Full[ZZ32]`: a value of `Box[\ZZ32\]` that belongs to no listed type.
 - Renamed to `Odd[\V\]` (`SkCrossedRenamed.fss`), it is refused.
-- The program also extends `Box[\T\]` and `Box[\ZZ32\]`, which the declaration rule forbids (`Specification/basic/traits.tex:299-313`). The checker does not refuse it, because the differing argument is a static parameter of the extender: this is row 414's gap.
+- The program also extends `Box[\T\]` and `Box[\ZZ32\]`, which the declaration rule forbids (`Specification/basic/traits.tex:299-313`). The checker does not refuse it, because the differing argument is a static parameter of the extender: this is R-414's gap.
 
-A false acceptance by capture always needs such a pair. The listed-type check (`:220-242`) makes every listed `L[\T\]` extend the closed trait at `T`, so an extender below `L[\T\]` that reaches the closed trait at another argument through the subtrait extends two instantiations of it. So this is a note on row 414, not a row of its own (recommended rows).
+A false acceptance by capture always needs such a pair. The listed-type check (`:220-242`) makes every listed `L[\T\]` extend the closed trait at `T`, so an extender below `L[\T\]` that reaches the closed trait at another argument through the subtrait extends two instantiations of it. So this is a note on R-414, not a row of its own (recommended rows).
 
 **Simple-name matching: the report's claim is false (measured here).** The report's section 6 says "A trait of the same name in another api is counted too, which can only refuse more". It can also accept. I declared four apis in `probes/skeptic/` (`probes/skeptic/name-collision.txt`):
 - `SkNameD` declares `Closed comprises { Listed }`.
@@ -113,13 +113,13 @@ A false acceptance by capture always needs such a pair. The listed-type check (`
 
 The base's checker refuses both A and Alone. The landed checker accepts `SkNameA` and refuses `SkNameAlone`: `SkNameB`'s `K` names a `G` and is counted as an extender of `SkNameA`'s.
 
-Under the coverage reading a trait with no values is covered vacuously, so no value escapes. But the rule as the decision and the record state it ("at least one type ... extends it") is not what the code checks here. No gated test can hold the refusal today, because an `XXX` compile test demands a failure the checker does not make. So this is home 3, by the same reasoning as row 487 (recommended rows; required correction 2 fixes the claim).
+Under the coverage reading a trait with no values is covered vacuously, so no value escapes. But the rule as the decision and the record state it ("at least one type ... extends it") is not what the code checks here. No gated test can hold the refusal today, because an `XXX` compile test demands a failure the checker does not make. So this is home 3, by the same reasoning as R-487 (recommended rows; required correction 2 fixes the claim).
 
 **Other probes, where both paths or the rule behave as they should** (`probes/skeptic/differential.txt`):
-- An object as the immediate extender (`SkObjectExtender`, `object Ball extends { Round, Sized[\ZZ32\] }`) is read. `typeOfSelf` is set for objects. Walk prints `round sized`, and the compiled run prints `round   sized`, whose spacing is row 76's.
+- An object as the immediate extender (`SkObjectExtender`, `object Ball extends { Round, Sized[\ZZ32\] }`) is read. `typeOfSelf` is set for objects. Walk prints `round sized`, and the compiled run prints `round   sized`, whose spacing is R-76's.
 - Case 4 applies inside case 3's recursion (`SkNestedClause`, `Mid extends Top comprises { Gen[\ZZ32\] }` with `Gen[\X\] extends Mid`). The base refuses it with 2 errors. The landed build accepts it, and both paths print `leaf`.
-- A generic object directly below a closed trait (`SkGenericObject`) is refused by both checkers. Walk prints `other`: a `Shape` that is no `Round`, which is row 22.
-- A plain trait below the generic subtrait and below no listed type (`SkMidPlain`) is refused by both. Walk prints `other` (row 22).
+- A generic object directly below a closed trait (`SkGenericObject`) is refused by both checkers. Walk prints `other`: a `Shape` that is no `Round`, which is R-22.
+- A plain trait below the generic subtrait and below no listed type (`SkMidPlain`) is refused by both. Walk prints `other` (R-22).
 - A two-level generic chain whose one object is listed (`SkTwoLevel`, `Sized[\X\]`, `Sized2[\X\] extends Sized[\X\]`, `Ball extends { Round, Sized2[\ZZ32\] }`) is refused by both checkers, because the immediate extender `Sized2[\X\]` is itself below no listed type. Walk prints `round`. This is the narrow form as decided, narrower than the coverage reading. It is listed for the gather's check of rung X's text (required correction 5).
 - Past the hierarchy pass, the overloading checker does not take the unlisted generic subtrait and a listed trait as excluding each other (`SkOverloadMeet`, `g(x: Round)` beside `g(x: Sized[\ZZ32\])`). The landed build refuses "Invalid overloading of g". Walk refuses at run time: "unrelated (neither subtype, excludes, nor equal)".
 
@@ -137,7 +137,7 @@ Every name the two tests add was grepped as a declaration across `ProjectFortres
 
 **The table against the report.** The committed table `probes/checker-count-postedit.txt` reads `#total 75`. `REPORT.md` (the structured result's text, section 7), `record.md` ("For the gather": `expectedCheckerCount: 75`) and the structured summary all declare 75. The manifest's `expectedCheckerCount`, 75, is the prediction (10 plus 65), and the measured value meets it. There is no mismatch.
 
-**Distance: the BR move is the edit's.** The rung reads its one extra BR error as variation between setups. It says "The edit adds no type relation the body checker reads: it changes only whether the hierarchy pass adds its error" (the report's section 8 and row 488 as proposed). I tested that claim with four runs of a scratch copy of `explorations/coordinator/tools/distance/run.sh` that differs from it by one line (`probes/skeptic/distance-attribution.txt`):
+**Distance: the BR move is the edit's.** The rung reads its one extra BR error as variation between setups. It says "The edit adds no type relation the body checker reads: it changes only whether the hierarchy pass adds its error" (the report's section 8 and R-488 as proposed). I tested that claim with four runs of a scratch copy of `explorations/coordinator/tools/distance/run.sh` that differs from it by one line (`probes/skeptic/distance-attribution.txt`):
 
 | run | total | against the rung's runs |
 |---|---|---|
@@ -155,7 +155,7 @@ To test it, I started the stage with `-Dfortress.analyzer.clauses.cache=false` o
 
 The broad and narrow runs give the same hierarchy verdicts over the library: both show `#kind comprises 0`, and the ways note found their counts byte-identical. So the only thing that differs between them is whether the rule's subtype queries run.
 
-This is not a stop. The distance stage is reported and never red, and no count-stage error moved. The report's attribution and row 488's text must change (required correction 1).
+This is not a stop. The distance stage is reported and never red, and no count-stage error moved. The report's attribution and R-488's text must change (required correction 1).
 
 **The ladder.** None of the 85 files of `explorations/compile-ladder/climb-batch-7R/gate/ladder/ladder.tsv` contains `comprises` (grep over each file). The one file run, `tests/atomicList.fss`, kept its output byte for byte (`ladder-pre/raw/tests/atomicList.fss.compile` and `ladder-post/raw/tests/atomicList.fss.compile`).
 
@@ -163,12 +163,12 @@ This is not a stop. The distance stage is reported and never red, and no count-s
 
 What holds in `record.md`:
 - The FACTS lines are true as written, except the two sentences named in required corrections 1 and 2.
-- Row 459's note, row 354's note (`XXX3q` and `XXX10p` pass on the landed build, `probes/skeptic/comprises-ctests.txt`) and row 407's note (the filter is at `:267`) are right.
-- The provisional rows are numbered from 487, after row 486, the ledger's last. No row is renumbered.
-- Row 487's text and home are right. The capture `explorations/reviews/anyintegral-comprises-ways/captures/probes/user-integral.txt` is on file.
+- R-459's note, R-354's note (`XXX3q` and `XXX10p` pass on the landed build, `probes/skeptic/comprises-ctests.txt`) and R-407's note (the filter is at `:267`) are right.
+- The provisional rows are numbered from 487, after R-486, the ledger's last. No row is renumbered.
+- R-487's text and home are right. The capture `explorations/reviews/anyintegral-comprises-ways/captures/probes/user-integral.txt` is on file.
 
 What must change:
-- Row 488's text is wrong on its cause (section 8).
+- R-488's text is wrong on its cause (section 8).
 - "For the gather" says `CompilerJUTest` goes 784 → 787. With the candidate test it is 788.
 - The "X's text against Y's code" list lacks four points the gather needs (required correction 5).
 
@@ -176,21 +176,21 @@ What must change:
 
 | defect | home | where the check is |
 |---|---|---|
-| Row 459, the clause refused | 1 | `ComprisesGenericSubtrait`, its link and three asserts, passing on the landed build (`probes/skeptic/variants-junit.txt`, "[landed]") |
+| R-459, the clause refused | 1 | `ComprisesGenericSubtrait`, its link and three asserts, passing on the landed build (`probes/skeptic/variants-junit.txt`, "[landed]") |
 | The false list | kept behaviour | `XXXComprisesGenericUnlisted`, shown red under three mutants |
-| Row 487 | 3 | the capture on file; the reasoning for not home 2 is the record's and holds |
+| R-487 | 3 | the capture on file; the reasoning for not home 2 is the record's and holds |
 | The spelling dependence (mine) | 2 | the candidate `XXXComprisesGenericRenamed` (required correction 3) |
 | The simple-name match (mine) | 3 | `probes/skeptic/name-collision.txt` and a row (recommended rows) |
-| The name-capture acceptance (mine) | row 414's class | a note on row 414 |
-| The BR move | 3 | row 488, rewritten |
+| The name-capture acceptance (mine) | R-414's class | a note on R-414 |
+| The BR move | 3 | R-488, rewritten |
 
 For the BR move, the specification says nothing on whether a checker's diagnostics may depend on its earlier queries. Its evidence is now the four runs of `probes/skeptic/distance-attribution.txt`.
 
 ## 11. Ledger and sibling sites
 
-My own searches of the ledger (eligible, immediate subtype, `XXX9z`, `comprises`, instantiation) found rows 22, 77, 78, 354, 357, 402, 407, 414 and 459. Of these:
-- Row 22 (walk never checks `comprises`) covers my walk outputs for `SkGenericObject`, `SkMidPlain` and `SkCrossedRenamed`. Its spec column cites the draft note that rung X replaces, which is the gather's re-anchoring.
-- Row 414 takes the note above.
+My own searches of the ledger (eligible, immediate subtype, `XXX9z`, `comprises`, instantiation) found R-22, R-77, R-78, R-354, R-357, R-402, R-407, R-414 and R-459. Of these:
+- R-22 (walk never checks `comprises`) covers my walk outputs for `SkGenericObject`, `SkMidPlain` and `SkCrossedRenamed`. Its spec column cites the draft note that rung X replaces, which is the gather's re-anchoring.
+- R-414 takes the note above.
 
 No other row changes what the rung should do. The sibling sites of the rule are the call and the recursion, both covered. The other path is walk, which checks nothing here.
 
@@ -207,7 +207,7 @@ I did not refuse over them. The decision names the code, and repairing the first
 
 The edit turns a loud refusal ("... is not eligible to extend it") into acceptance.
 - **The library.** The value is the api reaching its overloading and return-type checks: 66 errors that were hidden are now reported.
-- **A program whose acceptance is wrong** (row 487's other unit, `SkNameA`, `SkCrossedSameName`). It now compiles and runs. `SkCrossedSameName`'s compiled run prints a `Box[ZZ32]` that is no `Full[ZZ32]`, where the base refused the program at compile time.
+- **A program whose acceptance is wrong** (R-487's other unit, `SkNameA`, `SkCrossedSameName`). It now compiles and runs. `SkCrossedSameName`'s compiled run prints a `Box[ZZ32]` that is no `Full[ZZ32]`, where the base refused the program at compile time.
 - **The message.** The refusal that remains uses the same words for every cause, and names neither the extender outside the list nor the absence of one. `XXXComprisesGenericUnlisted`'s two errors read alike for its two causes.
 
 ## 14. Stops
@@ -224,10 +224,10 @@ None met. Against the reserved stops:
 
 ## 15. Required corrections, for the commit stage
 
-1. **The distance stage's attribution** (`REPORT.md` section 8 and section 11's last item; `record.md`'s FACTS line "The distance stage went 627 → 626 ..."; row 488; the handover line).
+1. **The distance stage's attribution** (`REPORT.md` section 8 and section 11's last item; `record.md`'s FACTS line "The distance stage went 627 → 626 ..."; R-488; the handover line).
    - State that the BR error at `Library/FortressLibrary.fss:1535`, the two `BIG ||` messages at `:304` and `:314` and the `Comprehension` site's move from `:3436` to `:3416` are caused by the edit's `everyKnownSubtypeListed` queries, deterministically. The evidence is `probes/skeptic/distance-attribution.txt`: the landed build 626 twice, site for site; the base's checker 627, the rung's pre-edit sites; the broad form 625, the pre-edit sites less the two H2 errors.
    - Withdraw "The edit adds no type relation the body checker reads: it changes only whether the hierarchy pass adds its error".
-   - Replace row 488's text with the recommended row below.
+   - Replace R-488's text with the recommended row below.
 2. **The simple-name claim** (`REPORT.md` section 6).
    - Replace "which can only refuse more" with: it can refuse a true clause, and it can meet "at least one" for a generic subtrait nothing extends, when an unrelated trait of the same simple name in an api of the environment has an extender below a listed type (`probes/skeptic/name-collision.txt`).
    - In `record.md`'s FACTS line, "Still refused: ... a generic subtrait no known type extends" gains "unless an unrelated trait of the same simple name in the environment has an extender below a listed type (row <new>)".
@@ -237,7 +237,7 @@ None met. Against the reserved stops:
    - Open the row that cites it (recommended rows).
    - Change "For the gather"'s `CompilerJUTest` 784 → 787 to 784 → 788.
    - It is shown red on a deliberate repair in `probes/skeptic/candidate-xxx.txt`.
-4. **Row 414.** Append the note below.
+4. **R-414.** Append the note below.
 5. **The gather's check of rung X's text.** `record.md`'s "X's text against Y's code" list gains four items:
    1. For a generic closed trait, the extender's self type is compared with the clause in the subtrait's own variable names, so the verdict depends on the extender's spelling (`SkGenericRenamed` refused, `SkGenericSameName` accepted).
    2. Extenders are matched by simple name across the unit and every api in its environment (`SkNameA` accepted).
@@ -264,7 +264,7 @@ The row's claim, in full: with `trait Box[\T\] comprises { Full[\T\] }`, `trait 
 
 Its notes:
 - The cause is `everyKnownSubtypeListed` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala:283-284`). It checks the extender's self type against `subst_comprises` (`:199-202`, in the subtrait's variables) under the extender's own parameters. It does not substitute the arguments the extender gives the subtrait.
-- The same capture accepts a false clause when the extender also extends two instantiations of the closed trait, which is row 414's gap (`SkCrossedSameName`).
+- The same capture accepts a false clause when the extender also extends two instantiations of the closed trait, which is R-414's gap (`SkCrossedSameName`).
 - A local repair that substitutes those arguments (`probes/skeptic/variants.txt`, substFix):
   - accepts the renamed program and refuses `SkCrossedSameName`;
   - keeps the rung's tests, `XXX9z` and `XXX10i`;
@@ -289,7 +289,7 @@ Its notes:
 - The same match can also refuse a true clause, when the unrelated trait's extender is below no listed type.
 - The fix is to compare the declarations, with the names resolved to their api. It is part of the same repair as the spelling row.
 
-**Row 488, replacing the rung's text.**
+**R-488, replacing the rung's text.**
 
 | 488 | **the compiled checker's type errors in big operators' bodies over the one library depend on what the checker queried earlier in the same run** | NEGATIVE-VERIFIED | checker defect (diagnostics depend on query history) | silent: the specification says nothing on whether a checker's diagnostics may depend on anything but the program; home 3 | `compile-ladder/rung-comprises-checker/probes/skeptic/distance-attribution.txt`; `compile-ladder/rung-comprises-checker/probes/distance-preedit.txt`, `distance-postedit.txt`, `distance-sites-diff.txt` | climb batch 7C rung Y, measured by its skeptic, 2026-09-28 | See the notes below. |
 
@@ -313,7 +313,7 @@ Its notes:
 - `explorations/coordinator/tools/distance/compare.sh:16-18` reads such moves as run-to-run variation.
 - Rung J's one new BR site, `Library/FortressLibrary.fss:3241`, which is the same in three runs of its tree, is plausibly the same thing.
 
-**Note on row 414.** Append:
+**Note on R-414.** Append:
 
 "Climb batch 7C's rung Y's `comprises` rule, through the name capture of the spelling row, accepts a program in this row's class whose `comprises` clause is false: `trait Odd[\T\] extends { Full[\T\], Tag[\ZZ32, T\] }` over `trait Box[\T\] comprises { Full[\T\] }` and a generic `Tag[\T, U\] extends Box[\T\]`. The checker refused it before the rung and accepts it after. Its compiled run prints a `Box[\ZZ32\]` that is no `Full[\ZZ32\]`. Renamed `Odd[\V\]`, it is refused (`compile-ladder/rung-comprises-checker/probes/skeptic/SkCrossedSameName.fss`, `SkCrossedRenamed.fss`, `differential.txt`). Closing this row refuses it under the declaration rule."
 

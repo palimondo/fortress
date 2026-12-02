@@ -69,7 +69,7 @@ Order and codes are [T] § 2. Counts are walk / compile, from [CL].
   - Rung L's problem list is CAP, the array `MIN`/`MAX`, `StandardMinMax`'s slip, `String`'s juxtaposition, openRangeHelper and seq ([B7] § 3 L, "The problem"). By reading, that is 67 walk / 68 compile of L1.
   - L1's IN, 14 / 6, pairs `RangeInternals.fsi:65`, `:100`, `:429` and `:505` with `FortressLibrary.fss:1156`, `:1340`, `:3749` and `:3780` ([CW]). [B7] § 4 says of `RangeInternals`: "Its every, atMost, map and IN errors are batch 8's."
   - L1's CMP, 4, pairs `LessThan`'s and `GreaterThan`'s `CMP` (`FortressLibrary.fsi:134`, `:145`; `.fss:178`, `:190`) with `StandardPartialOrder`'s generic `CMP` (`.fsi:169`, `.fss:215`). Those are rung H's declarations ([B7] § 4, H's list).
-  - Row 421's variant moved 8 L1 sites and added 8, net 0 ([cmp-R421-walk]: "L1 85 85 8 8").
+  - R-421's variant moved 8 L1 sites and added 8, net 0 ([cmp-R421-walk]: "L1 85 85 8 8").
 
 ### H1, exclusion: the comparisons, `Maybe`, `Condition`: 38 / 38
 
@@ -97,11 +97,11 @@ Order and codes are [T] § 2. Counts are walk / compile, from [CL].
 - Numbers: no.
 - Rung: none named. [T] § 4 assigns it to rung H's families "by reading".
 
-### R1, return type: `StandardMinMax`'s `(T,T)` slip (row 421): 32 / 32
+### R1, return type: `StandardMinMax`'s `(T,T)` slip (R-421): 32 / 32
 
 - Message ([CW], `FortressLibrary.fsi:196,:210`): "For MAX, the return type of [\T extends StandardMinMax[\T\]\](StandardMinMax[\T\], T)->(T, T) @ FortressLibrary.fsi:210:5-211:1 should be a subtype of the re…". Another: "For MAX, the return type of ((RR64 & {Float, FloatLiteral, RR32}), RR64)->RR64 @ FortressLibrary.fsi:322:5-30 should be a subtype of the return type of [\T e…" (`.fsi:210,:322`).
 - Sites: `FortressLibrary.fsi:210` `opr MAX(self, other:T): (T,T)`, paired with `.fsi:322` `opr MAX(self, b:RR64):RR64`, `.fsi:408` `opr MAX(self, other:QQ):QQ` and `.fsi:196` `opr MAX(self, other:T): T`; in the component `FortressLibrary.fss:261` `opr MAX(self, other:T): (T,T) = do (_,r) = self MINMAX other; r end`.
-- What the checker determined: (c), the return-type rule. The cause is (d): a mis-declared library signature, row 421 ("declares its default `MIN` and `MAX` as returning `(T,T)` where their bodies return one `T`").
+- What the checker determined: (c), the return-type rule. The cause is (d): a mis-declared library signature, R-421 ("declares its default `MIN` and `MAX` as returning `(T,T)` where their bodies return one `T`").
 - Numbers: partly. The other declaration of each pair is `RR64`'s or `QQ`'s own, or `StandardTotalOrder`'s instance for the integers. 20 of the 32 messages name a number type in their first 220 characters.
 - Rung: batch 7b, rung L. Measured by the variant R421: 32 → 0 ([cmp-R421-walk]).
 
@@ -120,13 +120,13 @@ Order and codes are [T] § 2. Counts are walk / compile, from [CL].
 - Families (walk; compile): SQCAP 8; 8. shift 4; 4. seq 4; 3. atMost 4; 4. subarray, splitWithOffsets, split, every and distribute 2 each. array1 2; 0. array2 2; 0. array3 1; 0. unsigned, target, relation, map and filter 1 each ([CW], [CC]).
 - What the checker determined: (c), the return-type rule, over (d) library slips.
 - Numbers: 7 of the 40. `unsigned` is an integer function whose `Integral` form answers `NN64` and whose `ZZ32` form answers `NN32`. `atMost` 4 and `every` 2 are on `RangeInternals`' ranges. `subarray` is about sizes.
-- Rung: array1-3 5 (walk only) go to rung A. seq 4 / 3 goes to rung L. shift, atMost and every go to batch 8. distribute is row 433. The rest are not named ([T] § 2.1, "split as named").
+- Rung: array1-3 5 (walk only) go to rung A. seq 4 / 3 goes to rung L. shift, atMost and every go to batch 8. distribute is R-433. The rest are not named ([T] § 2.1, "split as named").
 
 ### Q1, the bound `Object`: 0 / 372
 
 - Message ([CC], `FortressLibrary.fsi:714`): "Ill-formed type: Condition[\()\] The static argument () does not satisfy the corresponding bound Object." Another: "Ill-formed type: Generator[\(E, G)\] The static argument (E, G) does not satisfy the corresponding bound Object." (`.fsi:743`).
 - Sites: `FortressLibrary.fsi:714` `filter(f: E -> Condition[\()\]): Generator[\E\]`; `.fsi:743` `cross[\G\](g: Generator[\G\]): Generator[\(E,G)\]`; `.fsi:841` `getter indexValuePairs(): Generator[\(ZZ32,E)\]`.
-- What the checker determined: (e), the compile path's own desugaring setting. It adds `extends Object` to every unbounded parameter (row 412), and a tuple or `Any` then fails the bound. It is not inference and not coercion.
+- What the checker determined: (e), the compile path's own desugaring setting. It adds `extends Object` to every unbounded parameter (R-412), and a tuple or `Any` then fails the bound. It is not inference and not coercion.
   - The split is 346 tuples and 26 `Any` ([T] § 2.1), or "340 a tuple as a static argument, 26 `Any`, 6 other" ([F] § 2.2).
   - By file: `FortressLibrary.fss` 104, `.fsi` 88, `RangeInternals.fss` 78, `RangeInternals.fsi` 72, the rest 30 (`byfile.py`).
 - Numbers: no. 170 of the 372 sit inside `Integral`-bounded range declarations (`split.py`), but the failing argument is a tuple such as `Just[\(I, J)\]`.
@@ -158,8 +158,8 @@ Order and codes are [T] § 2. Counts are walk / compile, from [CL].
 - Message ([CW], `RangeInternals.fss:12`): "Component RangeInternals exports API RangeInternals but does not define all declarations in RangeInternals. Missing declarations: {emptyScalarRange[\I extends Integral[\I\]\]():RangeIntern…"
 - Sites (all at a component's header line): `RangeInternals.fss:12` `component RangeInternals`; `FortressLibrary.fss:12` `component FortressLibrary` (missing `immutableArray[\E\](x:ZZ32,y:ZZ32)`; unmatched "TraitDecl Comparison…"); `FortressBuiltin.fss:12` `native component FortressBuiltin` (unmatched "ObjectDecl BigNum at FortressBuiltin.fsi:149…").
 - What the checker determined: (d), the api and the component declaring different things. Each error bundles several declarations, and the cut messages do not allow a finer split.
-- Numbers: 2 are `RangeInternals`' integer bounds (row 358), and 1 names `BigNum`, a number type. The rest are not numeric.
-- Rung: none. Row 358's bounds clear the 2 `RangeInternals` errors (measured, [cmp-BOUNDS-walk]: "X1 12 10 2 0").
+- Numbers: 2 are `RangeInternals`' integer bounds (R-358), and 1 names `BigNum`, a number type. The rest are not numeric.
+- Rung: none. R-358's bounds clear the 2 `RangeInternals` errors (measured, [cmp-BOUNDS-walk]: "X1 12 10 2 0").
 
 ### Z1, arithmetic in a size: 11 / 11
 
@@ -169,11 +169,11 @@ Order and codes are [T] § 2. Counts are walk / compile, from [CL].
 - Numbers: sizes (`nat`), not number types.
 - Rung: phase 5, the array design ([T] § 2.1).
 
-### F1, the fusion pairs' bound (row 433): 4 / 4
+### F1, the fusion pairs' bound (R-433): 4 / 4
 
 - Message ([CW], `FortressLibrary.fss:3154`): "Ill-formed type: MaxReduction[\T\] The static argument T does not satisfy the corresponding bound StandardMax[\T\]."
 - Sites: `FortressLibrary.fss:3154` `distribute(r: MaxReduction[\T\]): PossibleReductionPair[\AnyMaybe\] =`; `:3156` (the `MinReduction` twin); `:3138` `object MaxSumReductionPair[\T extends { AdditiveGroup[\T\], StandardMax[\T\] }\]`.
-- What the checker determined: (d). The enclosing `T extends AdditiveGroup[\T\]` does not meet `StandardMax[\T\]`. Row 433's remedy is a `where` clause, which neither path supports.
+- What the checker determined: (d). The enclosing `T extends AdditiveGroup[\T\]` does not meet `StandardMax[\T\]`. R-433's remedy is a `where` clause, which neither path supports.
 - Numbers: yes, a number-algebra bound (`AdditiveGroup`).
 - Rung: none. Phase 3, later ([T] § 2.1).
 
@@ -183,7 +183,7 @@ Order and codes are [T] § 2. Counts are walk / compile, from [CL].
 - Sites: `FortressBuiltin.fss:411` `builtinPrimitive("com.sun.fortress.interpreter.glue.prim.NN32$WrappingAdd")`; `FortressLibrary.fss:4290` `printThreadInfo(a:Number):() = builtinPrimitive("com.sun.fortress.interpreter.glue.prim.StringPrim$PrintThreadInfo")`; `FortressLibrary.fss:993`, inside `trait ZZ`, `builtinPrimitive("com.sun.fortress.interpreter.glue.prim.BigNum$ToZZ64")`.
 - What the checker determined: (a), all 340. It cannot solve the result-only `T` of `builtinPrimitive[\T\](javaClass:String):T` (`FortressBuiltin.fsi:30`) from the declared return type when `T`'s bound is `Any`. Writing `T extends Object` clears all 340 (BP); writing `T extends Any` changes nothing (BPANY) ([T] § 3.1; [cmp-BP-walk], [cmp-BPANY-walk]). The solver named "by reading, not traced" is `STypesUtil.inferStaticParamsHelper`, `ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:965-1035` ([T] § 3.1).
 - Numbers: in location, not in cause. By enclosing object ([CW] with `n1b.py`): 164 in `FortressBuiltin`'s number objects (`Float` 61, `RR32` 52, `NN32` 31, `IntLiteral` 5, and `Int`, `Long`, `FloatLiteral`, `BigNum`, `UnsignedLong` 3 each), and 114 in `FortressLibrary`'s integer traits (`ZZ32` 29, `ZZ64` 29, `NN64` 28, `ZZ` 28). That is 278 of 340 inside the number types' own declarations. The other 62 are `Char` 12, `FlatString` 13, `Writer` and `BufferedWriter` 9, `Thread` 4, `Object` 2, arrays 7, and top-level functions 15.
-- Rung: none. Phase 4 by construction, if the compiled path replaces `builtinPrimitive` rather than checking it ([T] § 4; row 309).
+- Rung: none. Phase 4 by construction, if the compiled path replaces `builtinPrimitive` rather than checking it ([T] § 4; R-309).
 
 ### N2, a result-only static parameter not inferred (`fail`, …): 24 / 0
 
@@ -206,7 +206,7 @@ Order and codes are [T] § 2. Counts are walk / compile, from [CL].
   - (b), a numeral that must become an `I`: 142. Of these, 41 are the generator-filter duplicates [clf] folds in: "Filter expressions in generator clauses must have type Boolean, but OpExpr at RangeInternals.fss:1310.12 was not well typed." Each accompanies an `if` or `while` test that failed.
   - (a), a static argument inferred at the numeral's own type: 2. `FortressLibrary.fss:4071` `allButFirst(): String = self[1:]` and `:1065` `getter asString(): String = (BIG ||[i <- self] "," i)[1:]`. The message is "Could not check method invocation String._[_] - Range[\ZZ32\]->Indexed[\Char,ZZ32\] is not applicable to an argument of type LeftRange[\IntLiteral\]. …"
   - Cause not visible in the capture: 2. `String.fss:79` `getter bounds():Range[\ZZ32\] = 0#size` and `List.fss:276` `getter indices(): ZeroIndexed[\ZZ32\] = 0 # |self|`. See part 5, item 2.
-  - (d), row 421: 1. `String.fss:77` `depthField:ZZ32 = 1 + (left.depth MAX right.depth)`, "argument of type (IntLiteral, (ZZ32, ZZ32))". R421 clears it ([cmp-R421-walk]).
+  - (d), R-421: 1. `String.fss:77` `depthField:ZZ32 = 1 + (left.depth MAX right.depth)`, "argument of type (IntLiteral, (ZZ32, ZZ32))". R421 clears it ([cmp-R421-walk]).
   - (e): 2.
     - `String.fss:156`, a numeral in a list literal beside SF's `left`: "argument of type ((IntLiteral, ()->Maybe[\Char\]), …".
     - `FortressBuiltin.fss:327` `opr ^(self, b:Number):RR64 = self^asFloat(b)`, in `RR32`. The capture shows the argument as "(RR32, AND(Float->Float,RR32->Float,FloatLiteral->Float,(Num…". That is an overloaded function value, not a numeral: by reading, `self^asFloat(b)` is read as `(self^asFloat)(b)`.
@@ -222,9 +222,9 @@ Order and codes are [T] § 2. Counts are walk / compile, from [CL].
 - Messages ([CW]): "Ill-formed type: RangeInternals.CompactFullParScalarRange[\I\] The static argument I does not satisfy the corresponding bound Integral[\I\]." (`FortressLibrary.fss:3888`). And "Could not check call to operator + - ((NN64 & {UnsignedLong}), NN64)->NN64 is not applicable to an argument of type (I, I). - ((RR64 & {Float, FloatLiteral, RR32}), RR64)->RR64 is not…" (`RangeInternals.fss:1423`).
 - Sites: `FortressLibrary.fss:3888` `opr #[\I extends AnyIntegral\](lo:I, ex:I): CompactFullParScalarRange[\I\] = sized1Range(0 asif ZZ32,lo,ex)`; `RangeInternals.fss:1423` `CompactFullParScalarRange[\I\](lo,lo+ex-1)`, inside `sized1Range[\I extends AnyIntegral\]` at `:1422`; `RangeInternals.fss:681` `object RightScalarRange[\I\](r:I, str:I)`, which is unbounded.
 - Split: 57 well-formedness errors (45 in `RangeInternals.fss`, 12 in `FortressLibrary.fss`) and 24 body errors ([CW], `awk` by kind). Of I1's 65 errors in `RangeInternals.fss`, 26 sit in unbounded declarations, `RightScalarRange` (25) and `emptyScalarRange` (1). The rest sit in `AnyIntegral`-bounded declarations (`split.py`).
-- What the checker determined: (d), a bound mismatch. The api says `Integral[\I\]`; the component and the range operators say `AnyIntegral` or nothing; and `AnyIntegral` declares no operator (row 358; [T] § 2.2). The body errors are its consequence: `+` on two `I`s bounded by `AnyIntegral`.
+- What the checker determined: (d), a bound mismatch. The api says `Integral[\I\]`; the component and the range operators say `AnyIntegral` or nothing; and `AnyIntegral` declares no operator (R-358; [T] § 2.2). The body errors are its consequence: `+` on two `I`s bounded by `AnyIntegral`.
 - Numbers: yes.
-- Rung: none; row 358 says "the next library batch's". Measured, the variant BOUNDS takes I1 from 81 to 4, with 69 sites gone ([cmp-BOUNDS-walk]: "I1 81 4 69 0"). The other 8 sites keep an error at the same line with a new message. 6 are now classed I3, the unmasking [T] § 3.2 describes (`lo+ex-1` fails at `-` once `+` checks), and 2 RG ([cmp-BOUNDS-walk]: "I3 149 161 4 10", "RG 29 31 0 0").
+- Rung: none; R-358 says "the next library batch's". Measured, the variant BOUNDS takes I1 from 81 to 4, with 69 sites gone ([cmp-BOUNDS-walk]: "I1 81 4 69 0"). The other 8 sites keep an error at the same line with a new message. 6 are now classed I3, the unmasking [T] § 3.2 describes (`lo+ex-1` fails at `-` once `+` checks), and 2 RG ([cmp-BOUNDS-walk]: "I3 149 161 4 10", "RG 29 31 0 0").
 
 ### I2, integers: the dummy `0 asif ZZ32` of `#` and `:`: 18 / 18
 
@@ -271,10 +271,10 @@ Order and codes are [T] § 2. Counts are walk / compile, from [CL].
 ### V2, arrays: a sized array's body or factory: 42 / 41
 
 - Messages ([CW]): "Function body has type Array[\T,(ZZ32, ZZ32)\], but declared return type is Array2[\T,0,s0,0,s1\]." (`FortressLibrary.fss:2708`). And "Function body has type OR(__DefaultArray2[\T,b0,s0,b1,s1\],Array2[\T,0,s0,0,s1\]), but declared return type is Array2[\T,b0,s0,b1,s1\]." (`:2694`).
-- Sites: `FortressLibrary.fss:2708` `array2[\T,s0,s1\]().fill(v)`; `:2185` `__builtinFactory1[\T,b0,s0\]().fill(fn (i:ZZ32):T => get(i-b0))`; `:2927` `array3[\T,s0,s1,s2\]().fill(f)`, which is "not applicable to an argument of type (ZZ32, ZZ32)->T" and is row 247.
+- Sites: `FortressLibrary.fss:2708` `array2[\T,s0,s1\]().fill(v)`; `:2185` `__builtinFactory1[\T,b0,s0\]().fill(fn (i:ZZ32):T => get(i-b0))`; `:2927` `array3[\T,s0,s1,s2\]().fill(f)`, which is "not applicable to an argument of type (ZZ32, ZZ32)->T" and is R-247.
 - What the checker determined: (e), mostly. The static type of a body loses its sizes in a join or a factory's result ([T] § 2.2: "sizes lost in joins and in the factories' `NatParam`"). This is the checker computing a type, not inferring a static argument. There are also 2 `NatReflect` typecase-unreachable errors and 2 "No such method Matrix[\T,s1,s0\].negate." ((d)). The capture allows no finer split.
 - Numbers: sizes. 13 sit in `Number`-bounded `Vector`/`Matrix` declarations.
-- Rung: phase 5. R421 moved 5 of them and added 2 ([cmp-R421-walk]). Rung A's `array3(f)` (row 247, [B7] § 3 A) touches `:2927`, by reading.
+- Rung: phase 5. R421 moved 5 of them and added 2 ([cmp-R421-walk]). Rung A's `array3(f)` (R-247, [B7] § 3 A) touches `:2927`, by reading.
 
 ### S1, self type: a generic trait's `self` is not its parameter: 28 / 28
 
@@ -313,7 +313,7 @@ Order and codes are [T] § 2. Counts are walk / compile, from [CL].
 
 - Messages ([CW]): "Function body has type T, but declared return type is (T, T)." (`FortressLibrary.fss:260`). "Could not assign an expression of type (ZZ32, ZZ32) to variable minFlat of type ZZ32." (`String.fss:520`).
 - Sites: `FortressLibrary.fss:260` `opr MIN(self, other:T): (T,T) = do (r,_) = self MINMAX other; r end`; `:3293` `simpleJoin(a:(T,U),b:(T,U)): (T,U) = do`; `String.fss:520`.
-- What the checker determined: (d), the consequences of row 421's `(T,T)`.
+- What the checker determined: (d), the consequences of R-421's `(T,T)`.
 - Numbers: partly (`ZZ32` in `String`, 5 in range code).
 - Rung: batch 7b, rung L. Measured: R421 clears 14 of 18 ([cmp-R421-walk]).
 
@@ -379,11 +379,11 @@ Order and codes are [T] § 2. Counts are walk / compile, from [CL].
 
 ### OT, the residue: 116 / 136
 
-- Messages ([CW]): "Function body has type Just[\R\], but declared return type is Nothing[\R\]." (`FortressLibrary.fss:3030`, row 422). "Could not check call to function big - (ZZ32 & {Int, IntLiteral})->ZZ is not applicable to an argument of type NN64. …" (`:913`).
+- Messages ([CW]): "Function body has type Just[\R\], but declared return type is Nothing[\R\]." (`FortressLibrary.fss:3030`, R-422). "Could not check call to function big - (ZZ32 & {Int, IntLiteral})->ZZ is not applicable to an argument of type NN64. …" (`:913`).
 - Sites: `FortressLibrary.fss:3030` `empty(): Nothing[\R\] = Just(org.empty())`; `:913` `coerce(x: NN32) = big(signed(widen(x)))`; `FortressBuiltin.fss:347` `opr MINNUM(self, b:RR32):RR32 = do`; `List.fss:72` `private scale(x : ZZ32): ZZ32 = minSize MAX (2 x)`.
 - Content, walk, by my reading of each of the 116 (`otcat.py`; compile in brackets where different):
   - Numbers directly, 28 [30]:
-    - row 421's cascades, 4: `List.fss:72`, `:75`, `:332`, `RangeInternals.fss:449`. R421 clears all 4 ([cmp-R421-walk]).
+    - R-421's cascades, 4: `List.fss:72`, `:75`, `:332`, `RangeInternals.fss:449`. R421 clears all 4 ([cmp-R421-walk]).
     - `QQ`'s bodies, 8: `FortressLibrary.fss:615`, `:620` (`ceiling(self):ZZ = if denominator(self) = 0 then self else`); `:608-609` (`-other` on `other:AnyIntegral`); `:503` (`typecase a CMP b of`) and its two unreachable clauses.
     - the number leaves' own getters and natives at another width, 7:
       - `FortressBuiltin.fss:471-472` `getter zero(): IntLiteral = big(0)`
@@ -409,11 +409,11 @@ Order and codes are [T] § 2. Counts are walk / compile, from [CL].
 
 ## Part 2. What each measured fix clears, as the triage states it and as the captures show
 
-- **Row 421's two declarations** (R421: `StandardMinMax`'s `MIN`/`MAX` declared `T`, "4 lines", api and component): 1,738 → 1,686, −52 ([T] § 3; [V] column 10).
+- **R-421's two declarations** (R421: `StandardMinMax`'s `MIN`/`MAX` declared `T`, "4 lines", api and component): 1,738 → 1,686, −52 ([T] § 3; [V] column 10).
   - By class: R1 −32, R4 −14, OT −4, I3 −1 (`String.fss:77`), TS −1 (`List.fss:320`).
   - The same run shows V2 −5/+2, BR −2/+3, L1 −8/+8 (renamed sites), and I2 +2 ([cmp-R421-walk]). The I2 +2 is a misclassification (part 5, item 4).
 - **`extends Object`** (BP: `builtinPrimitive[\T extends Object\]`, api and component, 2 lines): 1,738 → 1,400. N1 340 → 0; BR 9 → 11 ([cmp-BP-walk]). Writing `extends Any` (BPANY) gives 1,738, with N1 unchanged ([cmp-BPANY-walk]). Walk's setting only: under the compile path's setting N1 is already 0.
-- **The mechanical integers fix**: row 358's bounds (BOUNDS) and the dummy device respelled (DEVICE).
+- **The mechanical integers fix**: R-358's bounds (BOUNDS) and the dummy device respelled (DEVICE).
   - BOUNDS: "the 138 bounds `X extends AnyIntegral` of `RangeInternals` and of the range operators, api and component, become `Integral[\X\]`; two unbounded declarations take it", which is 42 + 24 in `RangeInternals` and 36 + 36 in `FortressLibrary` ([T] § 3, § 3.2).
   - DEVICE: the 18 operators pass their own first arguments instead of `0 asif ZZ32`.
   - Together, 1,738 → 1,653, −85 ([V] column 4). I1 81 → 4, I2 18 → 0, X1 −2, I3 +12 (unmasked), D2 +2, RG +2, BR −1, OT −2, O1 −1 ([cmp-BOUNDS+DEVICE-walk]; [V]). [T]'s table does not list the D2 and RG changes.
@@ -427,9 +427,9 @@ Order and codes are [T] § 2. Counts are walk / compile, from [CL].
   - So both figures are four (or three) library respellings plus a checker instrument that is not a rule. No buildable tree gives them. The separate changes sum to −622 and the combined run gives −616 ([T] § 3).
 - **The numeral switch** (its library half, A0, `numeral-lib-A0.patch`): 1,738 → 1,773, +35 ([V] column 2; [T] § 3.2).
   - N1 +24 (the enabled `IntLiteral` natives), I3 +16 new sites, V2 −4, G1 −4 ([cmp-A0-walk]).
-  - The 16: 15 ranges over numerals (part 4, shape 13, lists them) and 1 of row 388's shape.
+  - The 16: 15 ranges over numerals (part 4, shape 13, lists them) and 1 of R-388's shape.
 - **The promotion rule** (answer 8; not built, not measured). [T] § 4: "Without the numeral switch, no error today is a generic call over two different number types"; the rule's numeral case "would clear the 15" of A0 (inferred); "the rule finds no call to clear in the library's count". Part 5, item 6 qualifies this.
-- **Row 388's fix** (not built): "no" for `RangeInternals`' numerals, "Row 388 is a coercion into a declared non-generic parameter type of a generic function" ([T] § 2.3). It would clear one A0 site, `List.fss:488` `ArrayList(primitiveImmutableArray[\E\](n),0,noShot,0,oneShot())` ([T] § 3.2; [cmp-A0-walk]).
+- **R-388's fix** (not built): "no" for `RangeInternals`' numerals, "R-388 is a coercion into a declared non-generic parameter type of a generic function" ([T] § 2.3). It would clear one A0 site, `List.fss:488` `ArrayList(primitiveImmutableArray[\E\](n),0,noShot,0,oneShot())` ([T] § 3.2; [cmp-A0-walk]).
 
 ### The planned rungs, collected
 
@@ -442,7 +442,7 @@ Order and codes are [T] § 2. Counts are walk / compile, from [CL].
 - 7b S: none ([B7] § 3 S, "Unchanged by this rung").
 - 7b C: clears none. It "may move" the count, since its new rules can refuse library declarations. Probe P1 is to measure that ([B7] § 3 C, "The checker count"; § 4, "C may move it").
 - 7b W: none ([B7] § 3 W).
-- 7b L: L1's named families, 67 / 68, by reading. Plus, measured through R421: R1 32, R4 14, OT 4, I3 1, TS 1, which is row 421's −52. Plus R3's seq 4 / 3, by reading. L1's IN (14 / 6) goes to batch 8 ([B7] § 4). L1's CMP 4 sits on H's declarations.
+- 7b L: L1's named families, 67 / 68, by reading. Plus, measured through R421: R1 32, R4 14, OT 4, I3 1, TS 1, which is R-421's −52. Plus R3's seq 4 / 3, by reading. L1's IN (14 / 6) goes to batch 8 ([B7] § 4). L1's CMP 4 sits on H's declarations.
 
 ## Part 3. Section 1 of your questions: the per-file split
 
@@ -474,7 +474,7 @@ By the file of the error's location, walk / compile (`byfile.py`, `split2.py` ov
 The family is I1 81 + I2 18 + I3 149 + I4 3 + I5 15 + I6 8 = 274, both settings ([T] § 2.2).
 
 - **Your "147 numerals at a type parameter"** is the net change of the numeral shadow on top of BOUNDS+DEVICE: 1,653 → 1,506 ([V]). By class, that step takes I3 161 → 12; by site it is item 5 of part 5.
-- **The "18 dummy arguments"** are 18 operators holding 36 `0 asif ZZ32` occurrences, together with row 358's 138 bounds (part 2).
+- **The "18 dummy arguments"** are 18 operators holding 36 `0 asif ZZ32` occurrences, together with R-358's 138 bounds (part 2).
 - **The "15 ranges over numerals"** are not in today's count. They are what A0 adds (part 2). Today's count has 4 ranges whose static argument is inferred at `IntLiteral`: I3's `FortressLibrary.fss:1065` and `:4071`, and OT's `:1317` and `:1320`.
 
 The distinct code shapes. For each: its count, one line, and what the library already does elsewhere to write it without a numeral.
@@ -519,8 +519,8 @@ The distinct code shapes. For each: its count, one line, and what the library al
     - Line: `RangeInternals.fss:795` `getter bounds(): CompactFullScalarRange[\I\] = CompactFullParScalarRange[\I\](0,self.size-1)`.
     - This needs shape 7's zero and I4's size in `I`.
 12. **A numeral in a generic's `else` at `T`.** 3 (I3).
-    - Lines: `FortressLibrary.fss:3117` `else => 0` (error at `:3108`) and `:3130` `else => 1` (error at `:3121`), both rung G's; `:2718` `array2[\T,s0,s1\]().fill(fn (x:ZZ32,y:ZZ32):T => if x=y then v else 0 end)` (row 437).
-    - Precedent: `additiveIdentity` itself, for `AdditiveGroup` bounds. `matrix`'s `T extends Number` does not have that bound; row 437 places the repair "with `tabulate` and the array design".
+    - Lines: `FortressLibrary.fss:3117` `else => 0` (error at `:3108`) and `:3130` `else => 1` (error at `:3121`), both rung G's; `:2718` `array2[\T,s0,s1\]().fill(fn (x:ZZ32,y:ZZ32):T => if x=y then v else 0 end)` (R-437).
+    - Precedent: `additiveIdentity` itself, for `AdditiveGroup` bounds. `matrix`'s `T extends Number` does not have that bound; R-437 places the repair "with `tabulate` and the array design".
 13. **A range over numerals whose static argument is inferred at `IntLiteral`.** 2 in I3, 2 in OT.
     - Line: `FortressLibrary.fss:4071` `allButFirst(): String = self[1:]`; also `:1065`, and OT's `:1317`/`:1320` `(0#1).narrowToRange(r)`.
     - Precedents:
@@ -537,7 +537,7 @@ The distinct code shapes. For each: its count, one line, and what the library al
     - The specification refuses `0 asif ZZ32` once a numeral is not a `ZZ32` ([N65] § 1, variant B, citing `Specification/basic/expressions/type-annotation.tex:40-52`).
 16. **A bound too weak for the body.** I1, 81.
     - Line: `RangeInternals.fss:1423` `CompactFullParScalarRange[\I\](lo,lo+ex-1)` under `sized1Range[\I extends AnyIntegral\]`.
-    - Precedent: the api's own bound. Row 358 gives `object RightScalarRange` at `RangeInternals.fsi:309` as bounded `Integral[\I\]` in the api and unbounded in the component. No numeral is involved.
+    - Precedent: the api's own bound. R-358 gives `object RightScalarRange` at `RangeInternals.fsi:309` as bounded `Integral[\I\]` in the api and unbounded in the component. No numeral is involved.
 17. **A fixed width into `I`.** I4, 3.
     - Line: `RangeInternals.fss:794` `getter extent(): Just[\I\] = Just[\I\](self.size)`.
     - Precedent: none that converts a `ZZ32` into an arbitrary `I`. The library converts only the other way, by `narrow` of an `I` expression on leaves (shape 4). [T] § 2.3 records that "a generic coercion is refused as a cyclic hierarchy (FACTS, the specification's refused examples)".
@@ -552,9 +552,9 @@ What remains of the 274 after the three measured parts, by class: I1 7, I2 0, I3
 
 ## Part 5. Section 3 of your questions: what in the captures contradicts the triage's classification
 
-1. **TS holds a row-421 error.** `List.fss:320` `fstUsed = sz - sz0` ("argument of type ((ZZ32, ZZ32), ZZ32)") follows from `:319` `sz = (sz0 + i) MAX scale(sz0)`. There `MAX` answers `(T,T)` (row 421), so it is not a tuple shift. R421 clears it ([cmp-R421-walk] line 101). TS's tuple shifts are 8, not 9.
+1. **TS holds a R-421 error.** `List.fss:320` `fstUsed = sz - sz0` ("argument of type ((ZZ32, ZZ32), ZZ32)") follows from `:319` `sz = (sz0 + i) MAX scale(sz0)`. There `MAX` answers `(T,T)` (R-421), so it is not a tuple shift. R421 clears it ([cmp-R421-walk] line 101). TS's tuple shifts are 8, not 9.
 2. **I3 holds five errors that are not a numeral at a type parameter.**
-   - `String.fss:77`, row 421: the triage says so itself in § 3.2.
+   - `String.fss:77`, R-421: the triage says so itself in § 3.2.
    - `String.fss:156`, a cascade of SF.
    - `FortressBuiltin.fss:327`, an overloaded function value: the capture shows "AND(Float->Float,RR32->Float,…" as the argument type.
    - `String.fss:79` `0#size` and `List.fss:276` `0 # |self|`. Neither is cleared by the shadow in any run (they are absent from every compare file's "gone" lines). The same expressions `0#0` (`String.fss:272`) and `0 # |self|` (`FortressLibrary.fss:1308`) raise no error on L0. So the numeral alone is not the cause.
@@ -580,7 +580,7 @@ Counts from part 1's assignments, walk / compile. Classes that mix categories ar
   - Compile: I2 18, GB 8, MB's 4, I3's 2.
   - The messages: "Could not infer static argument T without context", "LeftRange[\OR(ZZ32,I)\]", "LeftRange[\IntLiteral\]", "BottomType->…".
 - (b) A value needing a coercion into a type: 145 / 145. I3's 142, of which 8 hide a second error (part 5, item 5), and I4 3. Every one is a numeral or a `ZZ32` meeting a type parameter `I`. None is between two concrete number types.
-- (c) Overloading, exclusion, comprises or return-type rules: 643 / 385. A1, A2, M1, L1, H1, H2, O1, R1, R2, R3 and CV. R1's cause is (d), row 421.
+- (c) Overloading, exclusion, comprises or return-type rules: 643 / 385. A1, A2, M1, L1, H1, H2, O1, R1, R2, R3 and CV. R1's cause is (d), R-421.
 - (d) A missing or mismatched declaration: 313 / 337. I1, I5, I6, X1, D1 (compile only), D2, V1, NM, G1, F1, RG, TS, R4 and MB's 3.
 - (e) Other: 121 / 493. Q1 (the `Object` setting, 372, compile only), Z1, S1, SF, V2, BR and GF. Plus I3's 2 (e) errors and 1 (d) error, I3's 2 undetermined, and the OT residue, 116 / 136.
 - On today's library, then:

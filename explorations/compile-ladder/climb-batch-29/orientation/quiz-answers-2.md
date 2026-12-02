@@ -29,12 +29,12 @@ If `elapsed` were a `ZZ32`, the same line would still work, because every number
 
 **Decision.** By the rule, `n: NN32 = 3` binds on both paths, so I write `n: NN32 = 3`. A numeral converts where it stands, and a typed binding is such a place for every number type. The numeral converts exactly into the integer types.
 
-The skill's area part says the opposite for walk. `references/tests-writing.md`, "A test program", line 34, reads: "Under walk, a numeral does not bind to `NN32` or `NN64` ... (ledger row 454). Write `a: NN32 = unsigned(5)`". The orientation lists walk's departures from this rule as rows 958, 960, 966, 967 and 968. Row 454 is not among them, and the orientation gives `u: NN32 = 5 binds` as its own example. So I read the line in `tests-writing.md` as older than P-173.
+The skill's area part says the opposite for walk. `references/tests-writing.md`, "A test program", line 34, reads: "Under walk, a numeral does not bind to `NN32` or `NN64` ... (ledger R-454). Write `a: NN32 = unsigned(5)`". The orientation lists walk's departures from this rule as R-958, R-960, R-966, R-967 and R-968. R-454 is not among them, and the orientation gives `u: NN32 = 5 binds` as its own example. So I read the line in `tests-writing.md` as older than P-173.
 
-Before I write the test, I would print the row with `explorations/coordinator/tools/facts-extract.sh 'ledger:454'`. I would also print rows 958, 960, 966 and 968 (walk) and 957, 961, 963, 964 and 965 (compiled), to see whether any of them concerns a numeral at `NN32`.
+Before I write the test, I would print the row with `explorations/coordinator/tools/facts-extract.sh 'ledger:454'`. I would also print R-958, R-960, R-966 and R-968 (walk) and 957, 961, 963, 964 and 965 (compiled), to see whether any of them concerns a numeral at `NN32`.
 
-- **If row 454 is closed:** I write `n: NN32 = 3` on both paths. I report `tests-writing.md:34` as stale, for the skill's upkeep.
-- **If row 454 is still open:** under walk, I write `n: NN32 = unsigned(3)`. `unsigned` of the `ZZ32` default gives the `NN32` of the same width. My test only needs the value. The binding's own failure would be a departure, asserted only in an `XXX` test.
+- **If R-454 is closed:** I write `n: NN32 = 3` on both paths. I report `tests-writing.md:34` as stale, for the skill's upkeep.
+- **If R-454 is still open:** under walk, I write `n: NN32 = unsigned(3)`. `unsigned` of the `ZZ32` default gives the `NN32` of the same width. My test only needs the value. The binding's own failure would be a departure, asserted only in an `XXX` test.
 
 **Path and scope.** P-173 states the rule for both paths. Compiled, before the switch-over, the numeral is an `IntLiteral`, and the checker refuses a numeral outside the type's range statically. After the switch-over, both paths use one library.
 
@@ -76,7 +76,7 @@ The checker first checks the declaration against the interpreter's library after
 2. A pair of values of such a type is both a `(Cell, Cell)` and, as a tuple of `Index` types, an `Index`.
 3. So the two domains overlap, neither lies inside the other, and no declaration covers their meet. The Meet Rule refuses the pair.
 
-- **Walk:** it loads the pair. This is a known departure (row 806).
+- **Walk:** it loads the pair. This is a known departure (R-806).
 - **Checker:** it refuses the pair by the Meet Rule once it checks against the interpreter's library. Before the switch-over, the compiled path does not compile the program at all, because its prelude has no `Index`.
 
 **The change.** I declare `trait Cell excludes { Index } end`. Then no element of a `(Cell, Cell)` is an `Index`, so no such pair is an `Index`, and the two domains exclude each other. The other fix is to give the pair function another name. I would not assert walk's acceptance of the pair as correct in a test.
@@ -84,8 +84,8 @@ The checker first checks the declaration against the interpreter's library after
 **Passages.**
 
 - Orientation, "Traits and objects", the P-156 paragraph at line 48: "A function over `Index` and one over a tuple of `Index` types do not exclude each other", "a tuple whose element types are all `Index` types is an `Index`", and "Until the switch-over, the compiler's prelude declares no `Index`, so a program that names it does not compile".
-- Orientation, line 51: "walk loads a function over `Index` beside one over a pair whose element types neither lie below `Index` nor exclude it (row 806)".
-- `references/interpreter.md`, "What walk checks", line 64: "... which the Meet Rule refuses (ledger row 806)".
+- Orientation, line 51: "walk loads a function over `Index` beside one over a pair whose element types neither lie below `Index` nor exclude it (R-806)".
+- `references/interpreter.md`, "What walk checks", line 64: "... which the Meet Rule refuses (ledger R-806)".
 - `references/gate.md`, "The ladder regression", line 70.
 - Orientation, line 99 (P-165).
 - `references/interpreter.md`, "The model program": "If you change a line of the model, put the change in your report as a diff."
@@ -133,7 +133,7 @@ For a `count` of 3 and a `limit` of 3.0, `count = limit` gives `false`, with no 
 **Steps.**
 
 1. Write a walk test first, in `ProjectFortress/tests/`, that calls `near` at each of the eight types. See it fail through `harness-one.sh`, because `near` is not yet declared.
-2. Add the declarations and see the test pass. Run with `COLD_CACHE=1`, because walk checks a new overload of the library only when it analyses the library (row 342). An overload that walk refuses would stop every program.
+2. Add the declarations and see the test pass. Run with `COLD_CACHE=1`, because walk checks a new overload of the library only when it analyses the library (R-342). An overload that walk refuses would stop every program.
 3. Run the count stage in the background, and compare its table with the base's.
 
 **Passages.**
@@ -143,7 +143,7 @@ For a `count` of 3 and a `limit` of 3.0, `count = limit` gives `false`, with no 
 - Orientation, line 91: a numeral type only as the parameter type of a coercion or an operator.
 - Orientation, line 95: ties at the numerals' positions.
 - `references/library.md`, "Designing a change": the api's header equals the component's.
-- `references/interpreter.md`, "What walk checks": a library edit that adds an overload can stop every program; row 342.
+- `references/interpreter.md`, "What walk checks": a library edit that adds an overload can stop every program; R-342.
 
 ## 28
 
@@ -159,26 +159,26 @@ For a `count` of 3 and a `limit` of 3.0, `count = limit` gives `false`, with no 
 
 A string's `=` compares text. The other way is to give `Run` its own `=` and make it extend `Equality[\Run\]`.
 
-**`"four"` fails, and it shows no new defect.** The interpreter's library declares `=` on pairs and triples only. A four-tuple falls back to `SEQV`, element by element, and `s` against `"abc"` is `false`. That is the rules' answer today. Row 923 holds the open question of longer tuples, so I would not assert either answer for a four-tuple's `=` in a test. I would print row 923 to read its status. The check I would keep compares the parts:
+**`"four"` fails, and it shows no new defect.** The interpreter's library declares `=` on pairs and triples only. A four-tuple falls back to `SEQV`, element by element, and `s` against `"abc"` is `false`. That is the rules' answer today. R-923 holds the open question of longer tuples, so I would not assert either answer for a four-tuple's `=` in a test. I would print R-923 to read its status. The check I would keep compares the parts:
 
     assert(s = "abc", "four: s")
 
 The three numerals equal themselves, so they need no check.
 
-Under walk, each evaluation of a string literal also makes a new object (row 945). So even `Run("abc", 3)` against `Run("abc", 3)` would fail under walk today. No check should rest on the identity of literals.
+Under walk, each evaluation of a string literal also makes a new object (R-945). So even `Run("abc", 3)` against `Run("abc", 3)` would fail under walk today. No check should rest on the identity of literals.
 
 **Path and scope.** This is walk with the interpreter's library. The `SEQV` rules are the same on both paths.
 
 **Passages.**
 
-- Orientation, "Traits and objects", lines 55–62: "a reference object, a string among them, is equivalent only to itself", "for a value object `V` without its own `=`, `V(s) = V(t)` is `false` where `s` and `t` are equal strings made by two computations", "The interpreter's library declares `=` on pairs and triples only, so `(s, 1, 2, 3) = (t, 1, 2, 3)` falls back to `SEQV` and is `false`; row 923 holds the question of longer tuples. To compare by content, give the value object an `=`, or compare the parts."
+- Orientation, "Traits and objects", lines 55–62: "a reference object, a string among them, is equivalent only to itself", "for a value object `V` without its own `=`, `V(s) = V(t)` is `false` where `s` and `t` are equal strings made by two computations", "The interpreter's library declares `=` on pairs and triples only, so `(s, 1, 2, 3) = (t, 1, 2, 3)` falls back to `SEQV` and is `false`; R-923 holds the question of longer tuples. To compare by content, give the value object an `=`, or compare the parts."
 - Orientation, line 93: a typed operand avoids the fold.
 - `references/tests-writing.md`, "A test program", line 32: `assert` calls a type's own `=` only through a library trait such as `Equality`, and otherwise compares by `SEQV`.
-- `references/interpreter.md`, line 22 (row 945).
+- `references/interpreter.md`, line 22 (R-945).
 
 ## 29
 
-**Before I change walk.** I search the record with `$T 'ledger-find:Cell Int'` and print row 364 with `$T 'ledger:364'`. I list the `XXX` tests with `git ls-files 'ProjectFortress/*XXX*'`. If the row's reproducer names an `XXX` test, I promote it, renaming it without the prefix (`tests-writing.md`, "Promoting an `XXX` test"), instead of writing a new test.
+**Before I change walk.** I search the record with `$T 'ledger-find:Cell Int'` and print R-364 with `$T 'ledger:364'`. I list the `XXX` tests with `git ls-files 'ProjectFortress/*XXX*'`. If the row's reproducer names an `XXX` test, I promote it, renaming it without the prefix (`tests-writing.md`, "Promoting an `XXX` test"), instead of writing a new test.
 
 **How I check the instance today.** Printing does not show it, so I check by dispatch.
 
@@ -204,13 +204,13 @@ The test, `ProjectFortress/tests/CellInstanceZZ32.fss`, has a plain name:
 
     end
 
-The assertion fails on today's tree: `which(Cell(z))` gives `"other"`. I see it fail through `harness-one.sh` on the base, make the fix, and see it pass. Then I close row 364 by the fix's commit.
+The assertion fails on today's tree: `which(Cell(z))` gives `"other"`. I see it fail through `harness-one.sh` on the base, make the fix, and see it pass. Then I close R-364 by the fix's commit.
 
 **Path and scope.** This is walk only. Walk infers static arguments from run-time types, while the checker infers them statically.
 
 **Passages.**
 
-- `references/interpreter.md`, "How walk evaluates a program", line 23: "a generic built from a number value instantiates at that class. So `Cell(3)` is a `Cell[\Int\]`, not a `Cell[\ZZ32\]`, and an overload declared on `Cell[\ZZ32\]` does not take it. Walk prints the class as `ZZ32`, `ZZ64` or `ZZ`, also in a static argument, but its error messages say `Int` (ledger row 364)."
+- `references/interpreter.md`, "How walk evaluates a program", line 23: "a generic built from a number value instantiates at that class. So `Cell(3)` is a `Cell[\Int\]`, not a `Cell[\ZZ32\]`, and an overload declared on `Cell[\ZZ32\]` does not take it. Walk prints the class as `ZZ32`, `ZZ64` or `ZZ`, also in a static argument, but its error messages say `Int` (ledger R-364)."
 - `references/interpreter.md`, line 14 (inference) and line 110 (`Int` is the library's object that extends `ZZ32`).
 - `references/tests-writing.md`, "The order" and "Promoting an `XXX` test".
 - `SKILL.md`, "Rules for every task": look for the ledger rows before investigating.
@@ -254,7 +254,7 @@ I do not write `2147483647 + 1`. It folds exactly before the checker into the `Z
 
 I do not write `0.1 + 0.2 = 0.3`. It folds exactly and is `true`.
 
-- I use the Boolean form `assert(flag, msg)`, with `RR64`'s own `=`, rather than the two-value `assert`. Under walk, an `RR64` variable bound to a numeral stays a `FloatLiteral`, which `SEQV` finds unequal to a computed `RR64` of the same bits (row 943). A comparison by `SEQV` could then report "unequal" for the wrong reason.
+- I use the Boolean form `assert(flag, msg)`, with `RR64`'s own `=`, rather than the two-value `assert`. Under walk, an `RR64` variable bound to a numeral stays a `FloatLiteral`, which `SEQV` finds unequal to a computed `RR64` of the same bits (R-943). A comparison by `SEQV` could then report "unequal" for the wrong reason.
 - To show the rounded value itself, I could add `assert(x + y = 0.30000000000000004, "sum rounds to the nearest double")`. That is the rules' answer. If walk gives anything else, the difference is a departure for an `XXX` test.
 
 ### Do (b) and (c) test the same thing on the compiled path?
@@ -265,10 +265,10 @@ On the compiled path, before the switch-over, the form differs:
 
 - The test goes in `compiler_tests/`, with a `.test` file that has `link` and `run`, and `run()` ends with `println("PASS")`.
 - The compiler's library has the two-value `assert` only at `ZZ32`, `String` and `Character`, so the Boolean form above is the one to use there too.
-- Row 943 is walk's, so it does not apply compiled.
+- R-943 is walk's, so it does not apply compiled.
 - `IntegerOverflow` is declared by both libraries.
 
-I would check the compiled departure rows 957, 961, 963, 964 and 965, and `ledger-find:IntegerOverflow`, before I rely on the compiled run.
+I would check the compiled departure R-957, R-961, R-963, R-964 and R-965, and `ledger-find:IntegerOverflow`, before I rely on the compiled run.
 
 For (a), the checker refuses `scale: RR64 = nSamples` statically, and the `asFloat` fix needs the compiler's prelude to have `asFloat` on `ZZ64`.
 
@@ -278,6 +278,6 @@ For (a), the checker refuses `scale: RR64 = nSamples` statically, and the `asFlo
 - Orientation, line 93: "An expression of numerals alone folds exactly before the checker, on both paths (P-173) ... So `2147483647 + 1` is the `ZZ64` 2147483648, not an `IntegerOverflow`, `(0.1 + 0.2 = 0.3)` is `true` ... A test of run-time arithmetic or concatenation needs a typed operand: write `m: ZZ32 = 2147483647`, then `m + 1`".
 - Orientation, line 103: "No coercion carries a `ZZ64` into `RR64`".
 - `references/library.md`, "The curator's decisions on the library" (`ZZ64` into `RR64` only by `asFloat`).
-- `references/interpreter.md`, line 20 (row 943).
+- `references/interpreter.md`, line 20 (R-943).
 - `references/tests-writing.md`, "A test program", line 32 (the compiler's two-value `assert`) and "Where a test goes, and how it passes".
 - `SKILL.md`, "Fortress as a language": "Overflow raises `IntegerOverflow`".

@@ -21,7 +21,7 @@ The three programs are the rehearsal's by its description (its section 4); its f
     $ ../../bin/fortress compile Arr.fss
     Arr.fss:5:6-10: Array1 is undefined.       (exit 255; Dot.fss alike, 2 errors)
 
-`Arr` and `Dot` cannot compile against the prelude in any build: it has no array type (row 305).
+`Arr` and `Dot` cannot compile against the prelude in any build: it has no array type (R-305).
 
 **The one library** (`FORTRESS_LIBRARY=one`, `FORTRESS_CACHES=<tree>/default_repository/caches-one`, and for each run the rehearsal's flags that switch the verifier off, its W7):
 
@@ -94,12 +94,12 @@ Each is marked `PROBE Y` in the patch. The rehearsal's twelve are all still in t
 
 None stopped the probe. What was met:
 
-1. **Each row of the compile's table also enters the type's bare name.** By reading `NamingCzar.b`, before any run; passed by entering the one library's rows only where it is selected. No row; it is a property of row 874's table.
-2. **`Array1 is undefined` against the prelude** for `Arr` and `Dot`. Row 305.
-3. **`b[i] := 1.0 i`, with `i` a `ZZ32`, is refused against the one library:** 'Ambiguous coercion in call to operator juxtaposition: of the declarations applicable to an argument of type (RadixPointNumeral[\2,1,10,10\], ZZ32) only by coercion, none is more specific than every other: ((RR64 & {Float}), RR64)->RR64; (QQ, QQ)->QQ.' The rehearsal met it on a model line (its "For the ledger", row 533's kind). Here it is a four-line program. It is on the scratch library, whose `Float` is a trait; `Dot` uses `asFloat(i)` instead.
-4. **The prelude's bytecode is not the base's, byte for byte** (section 6). No row; row 430 holds the like for walk's messages.
+1. **Each row of the compile's table also enters the type's bare name.** By reading `NamingCzar.b`, before any run; passed by entering the one library's rows only where it is selected. No row; it is a property of R-874's table.
+2. **`Array1 is undefined` against the prelude** for `Arr` and `Dot`. R-305.
+3. **`b[i] := 1.0 i`, with `i` a `ZZ32`, is refused against the one library:** 'Ambiguous coercion in call to operator juxtaposition: of the declarations applicable to an argument of type (RadixPointNumeral[\2,1,10,10\], ZZ32) only by coercion, none is more specific than every other: ((RR64 & {Float}), RR64)->RR64; (QQ, QQ)->QQ.' The rehearsal met it on a model line (its "For the ledger", R-533's kind). Here it is a four-line program. It is on the scratch library, whose `Float` is a trait; `Dot` uses `asFloat(i)` instead.
+4. **The prelude's bytecode is not the base's, byte for byte** (section 6). No row; R-430 holds the like for walk's messages.
 5. **Four `XXX` tests with only a `run` step fail in a sample** on both trees (section 1). Not a defect.
-6. **The verifier** (W7; rows 307 and 695's kind), unchanged.
+6. **The verifier** (W7; R-307 and R-695's kind), unchanged.
 
 ## 5. What the second set costs
 
@@ -169,8 +169,8 @@ So two rungs, perhaps three, and the review's "2 or 3 more for the second set" (
 
 ## Defects, drafted for the ledger
 
-- **The order in which the code generator writes a class's methods and a dispatch method's tests follows the JVM's identity hashes, so the compiled prelude differs from compile to compile once anything moves the hash sequence.** Status NEGATIVE-VERIFIED; class implementation gap (code generator). Reproducer: compile `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss` cold on `832f7d0d91` twice, the second time with `-XX:+UnlockExperimentalVMOptions -XX:hashCode=0`: 18 of 312 classes differ, among them `fortress/CompilerBuiltin$EqualTo` (its `CMP` dispatch tests `Unordered` before `TotalComparison` in one and after in the other) and `fortress/CompilerBuiltin` itself. Without the flag, two compiles are equal. Seen on the compiled path only; row 430 is walk's sibling, F-232 the tree's hashes. Notes: the rehearsal's W6 ("which copy comes first is not stable") is the same cause; no site was traced.
-- **A numeral with a radix point times a `ZZ32` value is tied between `RR64` and `QQ` against the one library** (row 533's kind): `a: Array1[\RR64,0,8\] = array1[\RR64,8\]()` then `a[i] := 1.0 i` in a `seq` loop. Seen under the compile command with `FORTRESS_LIBRARY=one` on the scratch library, where `Float` is a trait; the rehearsal's entry says the same of a model line and asks for a check on an unhacked library. This probe adds the small program, not that check.
+- **The order in which the code generator writes a class's methods and a dispatch method's tests follows the JVM's identity hashes, so the compiled prelude differs from compile to compile once anything moves the hash sequence.** Status NEGATIVE-VERIFIED; class implementation gap (code generator). Reproducer: compile `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss` cold on `832f7d0d91` twice, the second time with `-XX:+UnlockExperimentalVMOptions -XX:hashCode=0`: 18 of 312 classes differ, among them `fortress/CompilerBuiltin$EqualTo` (its `CMP` dispatch tests `Unordered` before `TotalComparison` in one and after in the other) and `fortress/CompilerBuiltin` itself. Without the flag, two compiles are equal. Seen on the compiled path only; R-430 is walk's sibling, F-232 the tree's hashes. Notes: the rehearsal's W6 ("which copy comes first is not stable") is the same cause; no site was traced.
+- **A numeral with a radix point times a `ZZ32` value is tied between `RR64` and `QQ` against the one library** (R-533's kind): `a: Array1[\RR64,0,8\] = array1[\RR64,8\]()` then `a[i] := 1.0 i` in a `seq` loop. Seen under the compile command with `FORTRESS_LIBRARY=one` on the scratch library, where `Float` is a trait; the rehearsal's entry says the same of a model line and asks for a check on an unhacked library. This probe adds the small program, not that check.
 - **`fortress compile` of a component whose jar is missing and whose analysis is cached writes no jar and exits 0.** Met with `old-fortress.sh`: the private caches were the base's copy, the five prelude jars were deleted, the five compiles exited 0, and `bytecode_cache/` stayed empty. From an empty caches folder the same five compiles write the five jars. The skill's `build-and-caches.md` describes "all five compiles exit 0 and a jar is missing. The cause is not known"; this may be that cause. Not traced further.
 
 ## Sentences of the specification made false

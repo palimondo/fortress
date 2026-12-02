@@ -55,23 +55,23 @@ Questions for the curator: none.
 
 > - F-42 **The compiled checker skips a compilation unit's (an api's or a component's) overloading and return-type checks when an earlier stage of that unit has reported an error.** `StaticChecker` returns before `OverloadingChecker` if the earlier stages found errors (`StaticChecker.java:268-279`). So clearing an early error can raise the checker count, which sees only the errors before each unit's early return (F-53). The distance runs every stage of every unit whatever the earlier stages reported, so these errors are not hidden from it (`tools/distance/run.sh`, header). Detail: `perf-probes/nat/zero.md`, its opening section.
 
-> - F-?1 **The compiled checker refuses a local function's parameter that has no type, "Missing parameter type for i", as it refuses a top-level function's.** Write the type: the specification asks for inference of a type that a declaration leaves out, and does not describe it (`Specification/appendices/changes.tex`, "The type of a parameter that a declaration leaves out"). Before the fix, such a local function crashed the checker (rows 620 and 621, fixed). Row 405 holds the case elsewhere: compiled, an untyped parameter is refused wherever it appears; under walk, it fails only when its method implements an abstract declaration. Gated by `compiler_tests/XXXLocalFunctionUntypedParam` and `XXXLocalFunctionUntypedParamInLoop`. The code is `STypeEnv.scala:75` (local) and `:200` (top level).
+> - F-?1 **The compiled checker refuses a local function's parameter that has no type, "Missing parameter type for i", as it refuses a top-level function's.** Write the type: the specification asks for inference of a type that a declaration leaves out, and does not describe it (`Specification/appendices/changes.tex`, "The type of a parameter that a declaration leaves out"). Before the fix, such a local function crashed the checker (R-620 and R-621, fixed). R-405 holds the case elsewhere: compiled, an untyped parameter is refused wherever it appears; under walk, it fails only when its method implements an abstract declaration. Gated by `compiler_tests/XXXLocalFunctionUntypedParam` and `XXXLocalFunctionUntypedParamInLoop`. The code is `STypeEnv.scala:75` (local) and `:200` (top level).
 
 Meaning: split, and two readings corrected.
 - The early return and the untyped local parameter change apart: the first with the order of `StaticChecker`'s stages, the second when inference of parameter types is built. Each now has an entry.
 - "Clearing an early error can raise a count" now names the checker count. The distance runs every stage of every unit, so the early return hides nothing from it (`tools/distance/run.sh`, header).
-- "As at top level (rows 620, 621)" read as if the rows held the top-level case. Rows 620 and 621 are the local case, fixed. Row 405 holds the case elsewhere.
+- "As at top level (R-620, R-621)" read as if the rows held the top-level case. R-620 and R-621 are the local case, fixed. R-405 holds the case elsewhere.
 
 Second round:
 - F-42: "unit" is named as a compilation unit.
-- F-?1: the first round said that row 405 holds "the top-level case on both paths". Walk runs that case. The entry now says what row 405 holds on each path.
+- F-?1: the first round said that R-405 holds "the top-level case on both paths". Walk runs that case. The entry now says what R-405 holds on each path.
 - F-?1: the specification asks for the inference and does not describe it; "there" is gone.
 
 Sources:
 - The early return: `StaticChecker.java:268-279`; `zero.md` lines 17-19.
 - The count and the distance: F-53; `tools/distance/run.sh`, header.
-- The refusal and its message: rows 620 and 621; `compiler_tests/XXXLocalFunctionUntypedParam.test`.
-- Row 405: "refused on the compiled path wherever it appears, and under walk fails when its method implements an abstract declaration"; "Walk runs a top-level function and a method implementing nothing".
+- The refusal and its message: R-620 and R-621; `compiler_tests/XXXLocalFunctionUntypedParam.test`.
+- R-405: "refused on the compiled path wherever it appears, and under walk fails when its method implements an abstract declaration"; "Walk runs a top-level function and a method implementing nothing".
 - Appendix I: `Specification/appendices/changes.tex:3750-3775`.
 - The code lines: `STypeEnv.scala:75` (`extendWithBindingsFromFnList`) and `:200` (`extractNodeBindings`).
 
@@ -91,22 +91,22 @@ Questions for the curator: none.
 
 ## F-44
 
-> - F-44 **The compiled checker enforces the multiple instantiation exclusion rule and relies on it, and the one library meets the rule.** The rule: no type extends two different instantiations of one generic trait. The checker's Return Type Rule relies on it: with the rule relaxed alone, a program passes the checker and dies with `IncompatibleClassChangeError` (`OverloadingOracle.scala:81-105`; the probe `ProbeMIEPick`). F-48 gives the kinds of static argument that the rule compares. Walk applies no instantiation exclusion: it accepts a type that extends two instantiations, and its overloading check does not count them as excluding (row 416; the review's section 3). P-43 keeps the rule. Besides the flat number tower of P-43, the library meets it by three changes of `952892a00`: `TotalComparison` extends `Comparison` and `StandardMinMax[\TotalComparison\]`, no longer `StandardTotalOrder[\TotalComparison\]`; `AnyMaybe` extends `AnyUniqueItem` alone, no longer `Equality[\AnyMaybe\]` beside it; and `andCondCombine` chooses `andRelCond` by a `typecase`, in place of a second `ANDCOND`. So under walk, a program's `p1 ANDCOND p2` of two relational predicates, conditions built from a relation over a generator, which `filter` fuses, is no longer itself a relational predicate (row 458). The distance holds no exclusion error (F-53). Detail: `reviews/multiple-instantiation-exclusion.md` sections 1 to 3; `Library/FortressLibrary.fsi:121-123`, `:959`; `Library/FortressLibrary.fss:4861-4867`.
+> - F-44 **The compiled checker enforces the multiple instantiation exclusion rule and relies on it, and the one library meets the rule.** The rule: no type extends two different instantiations of one generic trait. The checker's Return Type Rule relies on it: with the rule relaxed alone, a program passes the checker and dies with `IncompatibleClassChangeError` (`OverloadingOracle.scala:81-105`; the probe `ProbeMIEPick`). F-48 gives the kinds of static argument that the rule compares. Walk applies no instantiation exclusion: it accepts a type that extends two instantiations, and its overloading check does not count them as excluding (R-416; the review's section 3). P-43 keeps the rule. Besides the flat number tower of P-43, the library meets it by three changes of `952892a00`: `TotalComparison` extends `Comparison` and `StandardMinMax[\TotalComparison\]`, no longer `StandardTotalOrder[\TotalComparison\]`; `AnyMaybe` extends `AnyUniqueItem` alone, no longer `Equality[\AnyMaybe\]` beside it; and `andCondCombine` chooses `andRelCond` by a `typecase`, in place of a second `ANDCOND`. So under walk, a program's `p1 ANDCOND p2` of two relational predicates, conditions built from a relation over a generator, which `filter` fuses, is no longer itself a relational predicate (R-458). The distance holds no exclusion error (F-53). Detail: `reviews/multiple-instantiation-exclusion.md` sections 1 to 3; `Library/FortressLibrary.fsi:121-123`, `:959`; `Library/FortressLibrary.fss:4861-4867`.
 
 Meaning: unchanged, with the limits pointed to and the names given.
 - The supertypes are named. Before `952892a00` (2026-09-28), `TotalComparison` extended `StandardTotalOrder[\TotalComparison\]`, and `AnyMaybe` extended `Equality[\AnyMaybe\]` as well as `AnyUniqueItem`. Today, `TotalComparison` extends `Comparison` and `StandardMinMax[\TotalComparison\]` (`FortressLibrary.fsi:121-123`).
-- Row 461 was the walk failure of `BIG MIN` and `BIG MAX` that the change caused, now fixed. It goes to the history.
-- F-48 now gives the rule's limits, rows 406 and 414.
+- R-461 was the walk failure of `BIG MIN` and `BIG MAX` that the change caused, now fixed. It goes to the history.
+- F-48 now gives the rule's limits, R-406 and R-414.
 
 Second round:
 - "The library meets it in three places" made the list complete. The review's section 5 gives four families that the rule refused; the number tower met the rule by its flattening (P-43), and the reductions are now generic. The three changes are those of `952892a00`, now set beside the flat tower.
-- Row 416 covers walk's overloading check. The review's section 3 adds that walk accepts a type that extends two instantiations. The entry now says both.
+- R-416 covers walk's overloading check. The review's section 3 adds that walk accepts a type that extends two instantiations. The entry now says both.
 - The `ANDCOND` case is a program's call, and the entry says what a relational predicate is.
 
 Sources:
 - The rule and the checker's reliance: the review's sections 1 and 2; `OverloadingOracle.scala:81-105`.
-- Walk: row 416; the review's section 3. P-43.
-- The library: `FortressLibrary.fsi:121-123`, `:959`, `:1979` (`SumReduction[\T extends AdditiveGroup[\T\]\]`); `FortressLibrary.fss:4861-4867`; `git show 952892a00`; the review's section 5; row 458.
+- Walk: R-416; the review's section 3. P-43.
+- The library: `FortressLibrary.fsi:121-123`, `:959`, `:1979` (`SumReduction[\T extends AdditiveGroup[\T\]\]`); `FortressLibrary.fss:4861-4867`; `git show 952892a00`; the review's section 5; R-458.
 - No exclusion error: F-53.
 
 Questions for the curator: none.
@@ -119,7 +119,7 @@ Meaning: unchanged; two sentences moved out, one term defined.
 - "The specialisation hole" is defined here, once, from `patents-forest-rule.md` section 3.
 - "Double membership" is spelled out.
 - "These prices decided P-43" goes to the history. P-43 gives its own reasons.
-- F-136 owns what is built. "Generic dotted methods and other dispatchers lack it (rows 495, 496)" goes to the history; F-136 holds those rows.
+- F-136 owns what is built. "Generic dotted methods and other dispatchers lack it (R-495, R-496)" goes to the history; F-136 holds those rows.
 
 Second round:
 - The first round moved the `opr` and `nat` limit out, for F-136 to take. F-136 does not state it, so a reader would conclude that every template dispatcher has the call. The limit is back, by reading, from `rung-generic-runtime/REPORT.md` section 9.
@@ -156,41 +156,41 @@ Questions for the curator: none.
 
 ## F-47
 
-> - F-47 **The exclusion rule refuses some of the specification's own examples; in their place, a parametric object with a factory, or a widening function, runs on both paths as a user program.** The refused examples are E1 to E10 of `reviews/spec-refused-examples.md`, "What was found": among them three `where`-clause examples, the Working Draft's `Nothing`, the nested number tower and `RationalQuantity`. The `where`-clause examples stop on both paths before the rule, in name resolution, at `T is undefined`. The alternatives were measured as user programs that declare their own types: a parametric object with a factory, such as `object Empty[\T\]` with `emptyList[\E\]()`, and a widening function, such as `widen[\T, S extends T\](c: C[\S\]): C[\T\]`. The library's `Nothing[\String\]` does not yet run on the compiled path's prelude (row 331, F-167). A marker object with a `coerce` in the generic trait, as `AltEmptyCoerce` has in `SList[\T\]`, also runs compiled, and walk applies such a coercion (row 389). The 2012 `covariant` keyword passes the compiled checker and dies at run time (row 404). The compiled checker refuses a coercion with its own static parameter between two instantiations, `coerce[\S extends T\](c: C[\S\])`, as a cyclic hierarchy. Inferred from the forest rule: route C (F-46) would rescue neither the `where`-clause examples, `Nothing` nor E8, the internal appendix's "Disjunctive Constraints"; only the tower (E5) and the root `Object`'s algebra (E7) would keep their original text under it. Detail: the same note.
+> - F-47 **The exclusion rule refuses some of the specification's own examples; in their place, a parametric object with a factory, or a widening function, runs on both paths as a user program.** The refused examples are E1 to E10 of `reviews/spec-refused-examples.md`, "What was found": among them three `where`-clause examples, the Working Draft's `Nothing`, the nested number tower and `RationalQuantity`. The `where`-clause examples stop on both paths before the rule, in name resolution, at `T is undefined`. The alternatives were measured as user programs that declare their own types: a parametric object with a factory, such as `object Empty[\T\]` with `emptyList[\E\]()`, and a widening function, such as `widen[\T, S extends T\](c: C[\S\]): C[\T\]`. The library's `Nothing[\String\]` does not yet run on the compiled path's prelude (R-331, F-167). A marker object with a `coerce` in the generic trait, as `AltEmptyCoerce` has in `SList[\T\]`, also runs compiled, and walk applies such a coercion (R-389). The 2012 `covariant` keyword passes the compiled checker and dies at run time (R-404). The compiled checker refuses a coercion with its own static parameter between two instantiations, `coerce[\S extends T\](c: C[\S\])`, as a cyclic hierarchy. Inferred from the forest rule: route C (F-46) would rescue neither the `where`-clause examples, `Nothing` nor E8, the internal appendix's "Disjunctive Constraints"; only the tower (E5) and the root `Object`'s algebra (E7) would keep their original text under it. Detail: the same note.
 
 Meaning: one correction, scope stated.
 - "Route C (F-46) would rescue none of these examples" was wider than its source. The note says that route C would not rescue E1 to E4 or E8, and that E5 and E7, the tower and the root's algebra, would read differently (`spec-refused-examples.md:497-502`). It marks this "[inferred from the forest rule as `FACTS.md` records it]".
 - "F-167 lists them" is repointed: the note's E1 to E10 list them.
-- The alternatives were measured as user programs. F-167's exception, the library's `Nothing[\String\]` on the compiled prelude (row 331), is now stated beside them.
+- The alternatives were measured as user programs. F-167's exception, the library's `Nothing[\String\]` on the compiled prelude (R-331), is now stated beside them.
 - "Earlier" is now "before the rule, in name resolution".
 
 Second round:
-- "A generic coercion" and "a coercion in the generic trait" read as one thing. They differ, as row 389 draws the line: the compiled checker refuses a coercion with its own static parameter (`AltCovariantCoerce`, row 513); a marker object with a `coerce` in `SList[\T\]` runs (`AltEmptyCoerce`). The entry now gives each shape.
+- "A generic coercion" and "a coercion in the generic trait" read as one thing. They differ, as R-389 draws the line: the compiled checker refuses a coercion with its own static parameter (`AltCovariantCoerce`, R-513); a marker object with a `coerce` in `SList[\T\]` runs (`AltEmptyCoerce`). The entry now gives each shape.
 - The alternatives' shapes are given, so a worker can write them.
 - "Would read differently" now says what the note means: E5's and E7's original text would stand as route C's text. E8 is named.
 
-Sources: `spec-refused-examples.md`, "What was found" (E1 to E10, the alternatives `AltEmptyParam` and `AltCovariantBounded`, `AltEmptyCoerce` and `AltCovariantCoerce`, rows 389 and 404, the cyclic hierarchy at its line 237) and its route C paragraph (`:497-502`); F-167; rows 331, 389 and 513.
+Sources: `spec-refused-examples.md`, "What was found" (E1 to E10, the alternatives `AltEmptyParam` and `AltCovariantBounded`, `AltEmptyCoerce` and `AltCovariantCoerce`, R-389 and R-404, the cyclic hierarchy at its line 237) and its route C paragraph (`:497-502`); F-167; R-331, R-389 and R-513.
 
 Questions for the curator: none.
 
 ## F-48, F-?2 and F-?3
 
-> - F-48 **The compiled checker's exclusion rule compares type arguments, and sizes only when both are literals.** Two boolean arguments count as no exclusion: `object F extends { Flag[\true\], Flag[\false\] }` passes the checker and dies in code generation (row 406, `compiler_tests/XXXBoolExtendsTwice`). Nor does a static parameter beside another argument: `object O[\nat n\] extends { Vec[\n\], Vec[\3\] }` passes the checker and dies at load with `ClassFormatError` (row 414, `XXXNatExtendsTwice`; the row also places its cause in `TypeHierarchyChecker`'s check of `extends` clauses). Two literal sizes do exclude: the checker refuses `object V extends { Vec[\3\], Vec[\4\] }`, "Types Vec[\3\] and Vec[\4\] exclude each other" (row 402, fixed). Gated by `compiler_tests/XXXNatExcludeChecker`, for the refusal of two literal sizes. The code is `TypeAnalyzer.scala:539-546`, "Todo: Handle bool args". Detail: `reviews/spec-refused-examples-judgement.md` section 6.
+> - F-48 **The compiled checker's exclusion rule compares type arguments, and sizes only when both are literals.** Two boolean arguments count as no exclusion: `object F extends { Flag[\true\], Flag[\false\] }` passes the checker and dies in code generation (R-406, `compiler_tests/XXXBoolExtendsTwice`). Nor does a static parameter beside another argument: `object O[\nat n\] extends { Vec[\n\], Vec[\3\] }` passes the checker and dies at load with `ClassFormatError` (R-414, `XXXNatExtendsTwice`; the row also places its cause in `TypeHierarchyChecker`'s check of `extends` clauses). Two literal sizes do exclude: the checker refuses `object V extends { Vec[\3\], Vec[\4\] }`, "Types Vec[\3\] and Vec[\4\] exclude each other" (R-402, fixed). Gated by `compiler_tests/XXXNatExcludeChecker`, for the refusal of two literal sizes. The code is `TypeAnalyzer.scala:539-546`, "Todo: Handle bool args". Detail: `reviews/spec-refused-examples-judgement.md` section 6.
 
 > - F-?2 **The compiled checker refuses a subtrait that inherits an abstract method named by an operator static argument, even at one instantiation; the specification and walk substitute the name.** The abstract-method check matches an inherited abstract method to a concrete one by name, and does not first put in the operator argument (`AbstractMethodChecker.scala:100-101`, by reading). Observed in the probes `OprSingle` and `OprInstancesOplus`; no ledger row or test holds it. Detail: `reviews/spec-refused-examples-judgement.md` section 4.
 
 > - F-?3 **The code generator throws on `Any` as a static argument in an `extends` clause, after the checker has accepted the program.** It stops with "Only handling some static args of generic types in extends clause" (`CodeGen.java:5805`). Observed in the probe `AltEveryContra`; no ledger row or test holds it. Detail: `reviews/spec-refused-examples-judgement.md` sections 3.1 and 9.
 
 Meaning: split into three, and each claim's evidence stated.
-- F-48 keeps the kinds of argument that the exclusion rule compares. Its test, `XXXNatExcludeChecker`, gates only the refusal of two literal sizes (row 402).
+- F-48 keeps the kinds of argument that the exclusion rule compares. Its test, `XXXNatExcludeChecker`, gates only the refusal of two literal sizes (R-402).
 - F-?2, the abstract-method check, and F-?3, the code generator's throw, rest on the judgement's probes. Their candidate ledger rows, 3 and 5 of the judgement's section 9, were never entered. Each entry says so.
 
 Second round:
-- F-48: the first round gave row 406's outcome for both rows. Row 414's case dies at load with `ClassFormatError`, and the row places its cause in `TypeHierarchyChecker` too. Each row now has its own outcome and its expected-failure test.
+- F-48: the first round gave R-406's outcome for both rows. R-414's case dies at load with `ClassFormatError`, and the row places its cause in `TypeHierarchyChecker` too. Each row now has its own outcome and its expected-failure test.
 - F-?3: the checker's acceptance is stated.
 
 Sources:
-- F-48: `TypeAnalyzer.scala:539-546` (`cP`); rows 402, 406, 414; `compiler_tests/XXXNatExcludeChecker.fss` and `.test`, `XXXBoolExtendsTwice.test`, `XXXNatExtendsTwice.test`; the judgement, section 6.
+- F-48: `TypeAnalyzer.scala:539-546` (`cP`); R-402, R-406, R-414; `compiler_tests/XXXNatExcludeChecker.fss` and `.test`, `XXXBoolExtendsTwice.test`, `XXXNatExtendsTwice.test`; the judgement, section 6.
 - F-?2: `AbstractMethodChecker.scala:100-101` (`meth2.name == meth.name`); the judgement, section 4, `OprSingle` and `OprInstancesOplus`.
 - F-?3: `CodeGen.java:5798-5805`; the judgement, section 3.1 (`AltEveryContra`) and section 9, candidate 5.
 
@@ -201,7 +201,7 @@ Questions for the curator: none. Whether to enter the two candidate rows is for 
 > - F-49 **Under walk, a value form and a function form of one name are chosen by the argument's run-time type, so with the element type `Any` a function passed as the value goes to the function form.** Given a function, `fill` on an array of element type `Any` stored the function's results, `c[1] = 11`, not the function. The compiled checker refuses such a pair under the bound `Any`: a functional whose one parameter has a parametric type bounded by `Any` cannot be overloaded (the probe `FillBoxAny`). The one library has no such pair: `fill` takes a value and `tabulate` a function (F-158). Detail: `reviews/fill-overloads-ways.md` section 2.
 
 Meaning: one claim dropped. "Declared where the array diamond meets, the pair clears the diamond's refusals; declared in the leaves alone, as `copy` is, it does not" is dropped:
-- `copy` is declared on the meet since row 467's fix (`0ae526b31`; `FortressLibrary.fsi:1518`, `:1528`);
+- `copy` is declared on the meet since R-467's fix (`0ae526b31`; `FortressLibrary.fsi:1518`, `:1528`);
 - the note's "Way 0" says the opposite of its second half;
 - F-158 owns the diamond.
 
@@ -213,23 +213,23 @@ Questions for the curator: none.
 
 ## F-50
 
-> - F-50 **The compiled checker lets overloads differ in static parameters, as the model of the OOPSLA 2011 paper does, which the specification now states (F-174); as ambiguous, it refuses only the pairs it cannot prove unambiguous.** It builds P-45. It cannot prove a pair over open traits, which no `excludes` or `comprises` clause closes, nor one whose domains exclude only through the exclusion rule and a bound, as the library's `CAP` on `ScalarRange[\I\]` beside `Range2D[\I,J\]` does. It also refuses some pairs that the paper accepts, by its Return Type Rule and by its positional rule, under which two generic declarations in the more-specific relation agree on their static parameters by position (F-75). Other gaps have their own owners: its overloading check never reads a pair of symbolic operators such as `+` (P-155, row 584); two generic arms on a bare type variable fail compiled (F-174, row 537); and walk runs an arm whose size the call leaves unfixed, with the size unbound, where the checker drops the arm or refuses the call (F-69, row 400). Detail: `reviews/overload-static-params-ways.md` sections 2 and 3.
+> - F-50 **The compiled checker lets overloads differ in static parameters, as the model of the OOPSLA 2011 paper does, which the specification now states (F-174); as ambiguous, it refuses only the pairs it cannot prove unambiguous.** It builds P-45. It cannot prove a pair over open traits, which no `excludes` or `comprises` clause closes, nor one whose domains exclude only through the exclusion rule and a bound, as the library's `CAP` on `ScalarRange[\I\]` beside `Range2D[\I,J\]` does. It also refuses some pairs that the paper accepts, by its Return Type Rule and by its positional rule, under which two generic declarations in the more-specific relation agree on their static parameters by position (F-75). Other gaps have their own owners: its overloading check never reads a pair of symbolic operators such as `+` (P-155, R-584); two generic arms on a bare type variable fail compiled (F-174, R-537); and walk runs an arm whose size the call leaves unfixed, with the size unbound, where the checker drops the arm or refuses the call (F-69, R-400). Detail: `reviews/overload-static-params-ways.md` sections 2 and 3.
 
-Meaning: one correction of scope. "Refuses only the pairs it cannot prove unambiguous" is now bounded to refusals as ambiguous. By its Return Type Rule and its positional rule, the checker also refuses pairs that the paper accepts (F-75; row 542). Rows 584, 537 and 400 now point to their owners: P-155, F-174 and F-69.
+Meaning: one correction of scope. "Refuses only the pairs it cannot prove unambiguous" is now bounded to refusals as ambiguous. By its Return Type Rule and its positional rule, the checker also refuses pairs that the paper accepts (F-75; R-542). R-584, R-537 and R-400 now point to their owners: P-155, F-174 and F-69.
 
 Second round:
-- "Never checks symbolic operators" was wider than row 584, which says that the overloading check never reads such a pair. The entry now says that.
-- "With the size unbound" is back for row 400: walk reports "undefined variable [n]" (the note's defect 4, `NatArmShowN`).
+- "Never checks symbolic operators" was wider than R-584, which says that the overloading check never reads such a pair. The entry now says that.
+- "With the size unbound" is back for R-400: walk reports "undefined variable [n]" (the note's defect 4, `NatArmShowN`).
 - The `CAP` shape, open traits and the positional rule are explained in place. "The 2011 model" and "the 2011 paper" are one source, the OOPSLA 2011 paper, whose model the specification now states (F-174).
-- The first round's note cited row 539 for a refusal of the compiled checker. Row 539 is walk's refusal at load; it is dropped from the note.
+- The first round's note cited R-539 for a refusal of the compiled checker. R-539 is walk's refusal at load; it is dropped from the note.
 
-Sources: `overload-static-params-ways.md` sections 2.1 to 2.3 and defect 4; F-75; F-174; rows 542, 584, 537 and 400; P-155, F-69; `rung-return-type-rule/decision-record.md` section 2, "a restriction of the compiled implementation".
+Sources: `overload-static-params-ways.md` sections 2.1 to 2.3 and defect 4; F-75; F-174; R-542, R-584, R-537 and R-400; P-155, F-69; `rung-return-type-rule/decision-record.md` section 2, "a restriction of the compiled implementation".
 
 Questions for the curator: none.
 
 ## F-51
 
-> - F-51 **A generic call converts a narrower argument for a parameter typed by a type variable that another argument fixes, on both paths.** For `scale[\T\](b: Box[\T\], x: T)` and `b: Box[\RR64\]`, `scale(b, 3)` takes `T = RR64` and converts the `3` (row 388, fixed). So under walk the library's array-scalar `+`, `-`, `MIN` and `MAX`, and the matrix-scalar juxtaposition and `DOT`, take a `ZZ32` scalar with `RR64` elements. F-73 and F-137 give each path's rule. Gated by `tests/InferCoercionRungK` and `compiler_tests/InferCoercionShapes`. Detail: `reviews/numeric-hierarchy-integration-review/row388-container-probe.md`.
+> - F-51 **A generic call converts a narrower argument for a parameter typed by a type variable that another argument fixes, on both paths.** For `scale[\T\](b: Box[\T\], x: T)` and `b: Box[\RR64\]`, `scale(b, 3)` takes `T = RR64` and converts the `3` (R-388, fixed). So under walk the library's array-scalar `+`, `-`, `MIN` and `MAX`, and the matrix-scalar juxtaposition and `DOT`, take a `ZZ32` scalar with `RR64` elements. F-73 and F-137 give each path's rule. Gated by `tests/InferCoercionRungK` and `compiler_tests/InferCoercionShapes`. Detail: `reviews/numeric-hierarchy-integration-review/row388-container-probe.md`.
 
 Meaning: one correction of scope. "The library's vector and matrix operators" was too wide. `tests/InferCoercionRungK.fss` calls the array-scalar `+`, `-`, `MIN` and `MAX` on an `Array[\RR64,ZZ32\]`, and the matrix-scalar juxtaposition and `DOT`. It calls no `Vector`-scalar operator.
 
@@ -242,5 +242,5 @@ Questions for the curator: none.
 ## For the coordinator
 
 - **F-136 and the `opr` and `nat` guard.** F-45 now states, by reading, that a dispatcher with an `opr` or `nat` static parameter does not get the call at its static arguments. F-136 owns the subject but does not state it. If F-136 takes it, F-45 can point there.
-- **Two candidate ledger rows.** F-?2 and F-?3 are the only places in the record that hold the judgement's candidate rows 3 and 5. Entering them in the ledger would give both a home and a test.
+- **Two candidate ledger rows.** F-?2 and F-?3 are the only places in the record that hold the judgement's candidate R-3 and R-5. Entering them in the ledger would give both a home and a test.
 - **Not run.** `record.py apply` and `check` were not run on `proposals.apply`, since this session's permissions refuse `record.py`. The new entries stand under `## The checker and the one library`, as `record.py`'s usage asks for new entries.

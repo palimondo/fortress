@@ -1,6 +1,6 @@
 # Judge, rung T (`rung-spec-numbers`): ruling on the skeptic's refusal
 
-*Row numbers, noted at the merged-diff review of climb batch 6: the rows 431, 432, 433 and 434 this file cites are rung T's provisional numbers, which the gather opened as ledger rows 440, 441, 442 and 443 in that order; the ledger's rows 431-434 are rung F's (`explorations/compile-ladder/climb-batch-6/RECORD.md`, "Final row numbers").*
+*Row numbers, noted at the merged-diff review of climb batch 6: the R-431, R-432, R-433 and R-434 this file cites are rung T's provisional numbers, which the gather opened as ledger R-440, R-441, R-442 and R-443 in that order; the ledger's R-431, R-432, R-433, R-434 are rung F's (`explorations/compile-ladder/climb-batch-6/RECORD.md`, "Final row numbers").*
 
 **Decision: repair.** The rung's approach is right and stays: the seven sibling types, rung F's integer and rational coercions, `check`/`check_star` on ℝ64, ℚ holding ±∞ and 0/0, the superseded chapter kept word for word, answer 7's note. The skeptic's two refusal grounds are right, and so are most of its eight corrections. It is wrong on one point, the direction of correction 5. No stop the batch record reserves for Pavol is met. One repair round, by the numbered steps in section 4.
 
@@ -21,10 +21,10 @@ Base `e5414f5bf`; branch tip before this file `1c9f12c72`; worktree `/home/user/
 ### 1.2 The reductions callout. The skeptic is right.
 
 - `Specification/basic/expressions/reductions.tex:27-38` and I.1.16 (`changes.tex:967-969`) say that "the compiled type checker" takes `BottomType`, and they recommend writing `SUM[\ZZ32\][j <- 0#i]`.
-- Row 425 measured the checker on a library copy that already had answer 7's generic `SUM`. The row itself says "The compiled prelude never met it: its no-argument big operators are not generic" (`explorations/fortress-gap-ledger.md` row 425).
+- R-425 measured the checker on a library copy that already had answer 7's generic `SUM`. The row itself says "The compiled prelude never met it: its no-argument big operators are not generic" (`explorations/fortress-gap-ledger.md` R-425).
 - The compiled path as it runs programs checks against its own prelude. That prelude declares `opr BIG +(): ReductionZZ32`, `opr BIG +(g: GeneratorZZ32): ZZ32` and the same two for `BIG MAX` (`Library/CompilerLibrary.fsi:180-184`). The prelude takes no new declaration before the switch-over (`explorations/coordinator/POSITIONS.md:46`), so rung F leaves these alone (`CLIMB-BATCH-6.md` section 3, F, "Files it may touch").
 - The skeptic measured the consequence: the recommended spelling is refused, "Wrong number or kind of static arguments for function: BIG +" (`probes/skeptic/SkSumClauseTyped.t1.txt`, `.t4.txt`), and the unwritten form runs (`probes/skeptic/SkSumClause.t1.txt`).
-- Answer 7's approved content stays: the desugaring is not type-directed on either implementation, so a clause form writes its static argument, citing rows 424 and 425 (`POSITIONS.md:165`). What the repair adds is the scope: which checker takes `BottomType`, and what the compiled path does until the switch-over.
+- Answer 7's approved content stays: the desugaring is not type-directed on either implementation, so a clause form writes its static argument, citing R-424 and R-425 (`POSITIONS.md:165`). What the repair adds is the scope: which checker takes `BottomType`, and what the compiled path does until the switch-over.
 
 ### 1.3 The `opr-overview.tex` citations. The skeptic is right.
 
@@ -75,7 +75,7 @@ The skeptic would keep the restriction and add a callout saying that a numeral o
 
 So the normative sentences follow answer 8's words: ℝ64 coerces from ℤ32 and from integer numerals. Example 1 then stays true and unchanged.
 
-Walk's narrowing is an implementation divergence that the specification settles: `s: RR64 = 3000000000` should hold a float. On the base, walk holds the `Long` unconverted (`probes/skeptic/SkNumeralFloat.t1.txt`, "3000000000"). On the flat library it will refuse the binding, since no coercion from ℤ64 into ℝ64 exists. That is a home-2 defect, but T may add no test. So, as with row 431, it goes to a provisional ledger row with the `XXX` walk test it is owed: the brief's fourth case.
+Walk's narrowing is an implementation divergence that the specification settles: `s: RR64 = 3000000000` should hold a float. On the base, walk holds the `Long` unconverted (`probes/skeptic/SkNumeralFloat.t1.txt`, "3000000000"). On the flat library it will refuse the binding, since no coercion from ℤ64 into ℝ64 exists. That is a home-2 defect, but T may add no test. So, as with R-431, it goes to a provisional ledger row with the `XXX` walk test it is owed: the brief's fourth case.
 
 I take this as a decision that answer 8's words settle. The one residue it leaves is reported to Pavol, not decided in the text: whether a numeral that ℝ64 cannot hold exactly (above 2^53) converts by coercion, since answer 8 gives exactness as its reason (section 3).
 
@@ -97,12 +97,12 @@ Section 6 of `decision-record.md` lists the chapters' statements for the gather 
 
 ### 1.8 The rows
 
-- **Row 431, amended (the skeptic is right):**
+- **R-431, amended (the skeptic is right):**
   - `0/0 CMP 0/0` is `EqualTo` under walk (`probes/skeptic/SkRatSpec.t1.txt:22`).
   - The specification makes 0/0 unordered with itself (`numbers.tex:355-359`), and its `CMP` returns `Unordered` for an unordered pair (`numbers.tex:365-369`).
   - The owed `XXX` test asserts both faces.
 - **New row, the negative power:** as the skeptic recommends, home 3. One change of wording: "the compiled 0 is wrong under every reading" becomes "the compiled 0 matches no source". The sources are the Working Draft's 1/2 and the library's declared ℝ64.
-- **New row, the compiled prelude:** it lacks what the revised chapters state (the skeptic's recommendation), which I accept as a record closed by the switch-over. The precedents are rows 314 and 316, which are prelude gaps kept as rows (`explorations/fortress-gap-ledger.md` row 314, row 316).
+- **New row, the compiled prelude:** it lacks what the revised chapters state (the skeptic's recommendation), which I accept as a record closed by the switch-over. The precedents are R-314 and R-316, which are prelude gaps kept as rows (`explorations/fortress-gap-ledger.md` R-314, R-316).
   - It is not work before the switch-over (`POSITIONS.md:46`).
   - The batch record's "not a finding" (`CLIMB-BATCH-6.md` section 3, F, "For the skeptic") excuses rung F from those differences. It does not erase the measurement.
   - With 1.5, its numeral face is that `r: RR64 = 3` is refused, "Right-hand side has type IntLiteral, but declared type is RR64" (`probes/skeptic/SkNumeralFloat.t1.txt`). The prelude's ℝ64 coerces from `FloatLiteral` and `RR32` only (`CompilerBuiltin.fsi:433-435`).
@@ -128,7 +128,7 @@ Section 6 of `decision-record.md` lists the chapters' statements for the gather 
 - *Rational division by zero produces 1/0:* `opr-overview.tex:166`.
 - *0/0 is unordered with itself, so `=` is false and `CMP` is `Unordered`:* `numbers.tex:355-359`, `:365-369`.
 - *A floating-point parameter accepts a decimal integer literal:* `conversions-coercions.tex:154-155`, with answer 8's "integer literals coerce into `RR64`" (`POSITIONS.md:159`).
-- *The desugaring of a reduction is type-directed:* `Specification/advanced/parallelism-locality/defining-generators.tex:147-157`. The two implementations lag it, rows 424 and 425.
+- *The desugaring of a reduction is type-directed:* `Specification/advanced/parallelism-locality/defining-generators.tex:147-157`. The two implementations lag it, R-424 and R-425.
 
 **Silent after the revision:**
 - *The result of a negative integer power.* It is reported, not chosen.
@@ -159,15 +159,15 @@ The steps are numbered in the order to execute them. Each names the file and lin
    - In the Change at `changes.tex:763-766`, write "the result of \VAR{lowBits} in its method entry" in place of listing `lowBits` among the listing's retyped results.
 
 4. **The reductions callout** (`Specification/basic/expressions/reductions.tex:27-38`).
-   - Keep answer 7's content: the desugaring is type-directed in the specification, neither implementation does it yet, and a clause form whose element type no argument fixes writes its static argument, with the example and rows 424 and 425. Also keep "The normative text is unchanged".
-   - Scope the checker sentence. `BottomType` is taken by the interpreter, and by the compiled type checker when it checks the libraries this specification describes (row 425).
+   - Keep answer 7's content: the desugaring is type-directed in the specification, neither implementation does it yet, and a clause form whose element type no argument fixes writes its static argument, with the example and R-424 and R-425. Also keep "The normative text is unchanged".
+   - Scope the checker sentence. `BottomType` is taken by the interpreter, and by the compiled type checker when it checks the libraries this specification describes (R-425).
    - Add one sentence. Until the compiled path is built on those libraries, it compiles against a smaller library of its own. Its big operators ∑ and `BIG MAX` take no static argument and range over ℤ32 only. There the clause form runs unwritten, and the written static argument is refused.
    - Cite no repository path in the callout.
 
 5. **I.1.16** (`changes.tex:953-975`).
    - Make the Change (`:957-960`) and the Rationale (`:967-969`) say the same as step 4.
    - Cite the compiled path's declarations as `\nolinkurl{Library/CompilerLibrary.fsi}`, lines 180--184.
-   - Cite the skeptic's measurement as `\nolinkurl{explorations/compile-ladder/rung-spec-numbers/probes/skeptic/SkSumClauseTyped.t1.txt}`, beside rows 424 and 425.
+   - Cite the skeptic's measurement as `\nolinkurl{explorations/compile-ladder/rung-spec-numbers/probes/skeptic/SkSumClauseTyped.t1.txt}`, beside R-424 and R-425.
 
 6. **ℤ's `^`, reported and not chosen** (`Specification/basic-lib/basic-integers.tex:269-285`, the `revival-integers` callout).
    - Add sentences saying that the exponent, ℕ in the Working Draft, is now ℤ, so a negative power is admitted. The Working Draft gave its result through ℚ's exponentiation, since ℤ was a subtype of ℚ (\EXP{2^{-1}} was 1/2, frozen `numbers.tex:344-355`), and this chapter does not give it.
@@ -224,11 +224,11 @@ The steps are numbered in the order to execute them. Each names the file and lin
       - "quote every original" (true after steps 2 and 3);
       - the integer-to-float sentence as in step 7;
       - the new page count.
-    - **Row 431:** add the `CMP` face (1.8), and make the owed `XXX` walk test assert both `NOT (0/0 = 0/0)` and `(0/0 CMP 0/0) = Unordered`.
-    - **Notes to rows 424 and 425:** add the compiled path's own library clause of step 4.
+    - **R-431:** add the `CMP` face (1.8), and make the owed `XXX` walk test assert both `NOT (0/0 = 0/0)` and `(0/0 CMP 0/0) = Unordered`.
+    - **Notes to R-424 and R-425:** add the compiled path's own library clause of step 4.
     - **Three provisional rows after 431**, the gather assigning final numbers:
       - (a) The negative power, home 3, with `probes/skeptic/SkIntPowerNeg.fss`, `.t1.txt`, `SkIntPowerType.fss` and `.t1.txt`. Its text is the skeptic's recommended row, with "matches no source" for "wrong under every reading".
-      - (b) The compiled prelude lacks the chapters' conversions and checks: `SkIntFloat.t1.txt`, `SkNumeralFloat.t1.txt`, `SkNN32Wide.t1.txt` and `SkRRCheck.t1.txt`. It is closed by the switch-over (`POSITIONS.md:46`), with precedent rows 314 and 316.
+      - (b) The compiled prelude lacks the chapters' conversions and checks: `SkIntFloat.t1.txt`, `SkNumeralFloat.t1.txt`, `SkNN32Wide.t1.txt` and `SkRRCheck.t1.txt`. It is closed by the switch-over (`POSITIONS.md:46`), with precedent R-314 and R-316.
       - (c) Walk does not convert an integer numeral outside ℤ32's range into ℝ64. The specification is `conversions-coercions.tex:154-155` with answer 8. The evidence is `SkNumeralFloat.t1.txt` on the base, "3000000000" unconverted, to be re-measured at the gather on the merged tree, where it is expected to be refused. The mechanism is `FIntLiteral.java:40-56`. The owed `XXX` walk test asserts that `s: RR64 = 3000000000` holds a float. The fix location is walk's conversion at a typed binding or parameter, which would have to know that an argument is a numeral; it is not measured.
     - **The handover line:** add, as open for Pavol, the negative power (walk 0.5, compiled 0, Working Draft 1/2) and the numeral wording with its "(exact)" residue.
 
@@ -247,10 +247,10 @@ The steps are numbered in the order to execute them. Each names the file and lin
 ## 5. What the second skeptic checks
 
 - The four quotes against the frozen copy.
-- The reductions callout against `CompilerLibrary.fsi:180-184` and rows 424 and 425.
+- The reductions callout against `CompilerLibrary.fsi:180-184` and R-424 and R-425.
 - The numeral sentences against answer 8 and Example 1.
 - The negative-power sentence: it reports and does not choose.
 - The rebuilt PDF, its text diff with every hunk caused, and `probes/repair/quotecheck.txt`.
-- The three new provisional rows and row 431's amendment.
+- The three new provisional rows and R-431's amendment.
 - The corrected citations.
 - That no normative text changed beyond steps 2 to 7.

@@ -1,7 +1,7 @@
 component XXXComprisesObjectExpressionUnlisted
 export Executable
 
-(* An object expression that explicitly extends two traits with comprises clauses and is below none of the types either lists is refused at load (row 597); Specification/basic/traits.tex, section "Trait Declarations". *)
+(* An object expression that explicitly extends two traits with comprises clauses and is below none of the types either lists is refused at load (R-597); Specification/basic/traits.tex, section "Trait Declarations". *)
 
 trait S comprises { U, V } end
 trait T comprises { V, W } end

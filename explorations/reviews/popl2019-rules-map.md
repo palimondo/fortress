@@ -49,7 +49,7 @@
 - **Source.** `lang.tex:65-95` (`fig:grammar`), `:97-148`, `:224-236`; `intro.tex:203-204`; `related.tex:16-17`.
 - **What FGFV has.** Traits with variance marks (`+`, `-`, `=`) and upper bounds on their type parameters; objects, always invariant, with fields; methods with type parameters that have lower and upper bounds (defaults `Bottom` and `Any`, `lang.tex:125-126`); expressions `x`, `self`, typed function values, calls, object creation with written type arguments `O⟦τ⟧(e)`, and method calls `e.m(e)` with no written type arguments. Union and intersection types and `Bottom` are internal types only (`lang.tex:236`, `:247-256`). Tuples are domain types, not values (`lang.tex:233-235`).
 - **What FGFV leaves out**, which revived Fortress has: top-level functions, functional methods and closed types ("could be added back to FGFV in an obvious way", `intro.tex:203-204`), nominal exclusion and modularity (`related.tex:16-17`), tuples as values, coercion, `where` clauses, size parameters, self types, written static arguments at calls, the `override` modifier. The record reads Fortress's top-level functions and operators as the receiver-free case of FGFV's methods (`research/extracts/ParkPOPL2019-extract.md` §8).
-- **What revived Fortress leaves out**, which FGFV has: declaration-site variance carried to run time (P-62; row 404), lower bounds on a method's type parameters (only the team's 2012 `dominates` clause, §4), union types at run time (§22).
+- **What revived Fortress leaves out**, which FGFV has: declaration-site variance carried to run time (P-62; R-404), lower bounds on a method's type parameters (only the team's 2012 `dominates` clause, §4), union types at run time (§22).
 - **So** each section below separates a departure from a rule (the code decides a case of the calculus otherwise) from an addition (the code decides a case that the calculus cannot express). Additions are named, not counted as departures.
 
 ## Part 1. Well-formedness
@@ -89,7 +89,7 @@
 - **Built at.** `TypeHierarchyChecker.scala:291-300` (two entries of an `extends` clause that exclude each other: "Types ... exclude each other. ... must not extend them.") and `:304-308` (a declaration that excludes a type it extends, which, by reading, catches two conflicting ancestors at any depth), both by the exclusion test's `checkP` (`scala_src/types/TypeAnalyzer.scala:541-555`), which counts two trait types as excluding where some pair of their ancestors has one constructor with static arguments that are not equivalent.
 - **Departs.**
   - *Variance.* `checkP` compares every static argument by equivalence (`TypeAnalyzer.scala:547-551`), whatever the parameter's declared variance. So for `trait C[\covariant S\]` the checker refuses `object D extends { C[\Dog\], C[\Animal\] }`, which [Anc-Same-Trait] admits with `γ = Dog` when `Dog` extends `Animal`. By reading. Finding 1.
-  - *Boolean arguments.* `checkP` reads no `bool` argument (`:546`, "Todo: Handle bool args"), so `object F extends { Flag[\true\], Flag[\false\] }` passes the checker (row 406).
+  - *Boolean arguments.* `checkP` reads no `bool` argument (`:546`, "Todo: Handle bool args"), so `object F extends { Flag[\true\], Flag[\false\] }` passes the checker (R-406).
 - **Rows.** 402 (fixed: sizes compared), 406 (booleans), 416 (walk applies no instantiation exclusion).
 - **Decisions.** P-43 (the exclusion rule stays, the numbers are flat), P-97 (the specification states it in Luchangco's two parts, examples that break it marked "Not allowed"), P-25 and F-166 (the 2012 Types chapter, which restates it with `covariant`), F-44 (the checker enforces it and its Return Type Rule relies on it), P-62 (variance is future work).
 - **Verdict.** Departs (built at invariance, which is all that revived Fortress runs; the variance relaxation is not built).
@@ -105,7 +105,7 @@
   - Restriction (1) is not checked by the checker, which binds a declaration's static parameters together (`scala_src/typechecker/staticenv/KindEnv.scala:40-51`; `TypeWellFormedChecker.scala:195-197`), so a bound may name a parameter declared after it. The code generator checks it only for a bound that is a bare static parameter: `compiler/OverloadSet.java:1501-1515` ("Bad Scoping of static parameters found during runtime inference codegen"), which reads `Y extends X`, a bound that (2) forbids, as a lower bound on the earlier `X`, the dual of the paper's orientation. Finding 5.
   - Restriction (3) has nothing to check without lower bounds.
 - **Departs.** The checker accepts the library's F-bounded method parameters, which (2) excludes, so the paper's proof does not cover them (F-271). The judgement of 2026-10-23 bounds the risk: where an invariant argument position fixes the parameter, as `Generator[\T\]` does, the bound is checked and never solved, and microGPT's reductions are of that kind (`explorations/reviews/type-decisions-review/judgement.md` §5 (a)).
-- **Rows.** None for (2) or (1). Row 677 (fixed) reads a `where` constraint as a bound.
+- **Rows.** None for (2) or (1). R-677 (fixed) reads a `where` constraint as a bound.
 - **Decisions.** F-271 (the proof leaves F-bounded functions out); P-78 (`SUM` and `PROD` are one generic reduction each over the algebra, which makes them F-bounded); P-146 (self-typed traits, whose F-bounds are trait parameters, which the rule admits); P-62 (variance, and with it the `dominates` road: `explorations/reviews/spec-refused-examples.md` item 3). The extract records "no decision yet" on the library's F-bounded functions (§8). Question 4.
 - **Verdict.** Missing (no restriction of the rule is checked by the checker; the code generator checks part of (1)).
 
@@ -129,7 +129,7 @@
 - **Departs.** Additions only: the check also reads abstract fields (`VarianceChecker.scala:163-178`) and a method's own static parameters' bounds (`:186-190`), which FGFV's premise, stated on the arrow type alone, does not reach.
 - **Rows.** 404 (the checker accepts variance and neither path carries it to run time), 623 (fixed).
 - **Decisions.** P-62 (the `covariant` keyword is future work); P-25 and F-166 (the Types chapter's `covariant`).
-- **Verdict.** Built (in the checker; the run time is row 404's).
+- **Verdict.** Built (in the checker; the run time is R-404's).
 
 ### 7. [W-Any] to [W-Object]: well-formed types
 
@@ -137,7 +137,7 @@
 - **Rule.** `Any` and `Bottom` are well-formed; a type parameter is where it is bound; a tuple, arrow, union or intersection is where its parts are; `T⟦α⟧` and `O⟦α⟧` are where the trait or object is declared and every argument is below its parameter's bounds, read with the arguments substituted.
 - **Example.** For `trait Box[\T extends Number\]`, the type `Box[\String\]` is ill-formed.
 - **Built at.** `scala_src/typechecker/TypeWellFormedChecker.scala:240-310`: unbound names (`:252`, `:309`), the bounds with the arguments substituted (`:262-305`, "The static argument ... does not satisfy the corresponding bound ..."), the count of arguments (`:306-308`), sizes against their kinds (`:123-162`).
-- **Departs.** A static argument written at a top-level function call is not checked against its parameter's bound; a dotted call's is (row 470: `n[\String\]("d")` for `n[\T extends Number\](s: String): T` passes). FGFV writes no static argument at a call, so the rule reaches this case only by the obvious extension.
+- **Departs.** A static argument written at a top-level function call is not checked against its parameter's bound; a dotted call's is (R-470: `n[\String\]("d")` for `n[\T extends Number\](s: String): T` passes). FGFV writes no static argument at a call, so the rule reaches this case only by the obvious extension.
 - **Rows.** 470.
 - **Decisions.** P-42 (an unbounded parameter's bound is `Any`, as `lang.tex:125-126` says); P-55 (sizes compared by written form, an addition).
 - **Verdict.** Departs (one Fortress form unchecked).
@@ -150,7 +150,7 @@
 - **Rule.** A variable has its bound type; a typed function value has the arrow type of its parameters and declared result, its body below the result; a call of a function value needs each argument below the parameter type; an object creation `O⟦τ⟧(e)` needs well-formed type arguments and each field argument below its field type with the arguments substituted. Each also yields the type-annotated form of the expression that runs.
 - **Example.** `(fn (x: ZZ32): ZZ32 => x + 1)(2)` has type `ZZ32`.
 - **Built at.** `scala_src/typechecker/STypeChecker.scala` and the cases of `scala_src/typechecker/impls/` (`Functionals.scala` for applications and function expressions, `Misc.scala` for variables and object references). The checker writes each expression's type onto its node (`fortress-repo` skill, phase map B.6).
-- **Departs.** Additions: an object's static arguments may be inferred, where FGFV writes them; arguments convert by coercion (P-49, P-59); a function expression may leave out its types (row 587 under walk).
+- **Departs.** Additions: an object's static arguments may be inferred, where FGFV writes them; arguments convert by coercion (P-49, P-59); a function expression may leave out its types (R-587 under walk).
 - **Rows.** 587, 705 (walk gives an inner call no expected type).
 - **Decisions.** P-49, P-51 (an inner call retried against each declaration's parameter type), P-59.
 - **Verdict.** Built.
@@ -166,7 +166,7 @@
   - *Coercion first.* A candidate that needs no coercion is more specific than one that needs one (`STypesUtil.scala:1153-1155`); the attempts run without and with the expected type, without and with coercion (`Functionals.scala:733-739`). FGFV has no coercion.
   - *Ties.* Where several minimal candidates tie in a family without static parameters, the call is typed by the intersection of their return types (`Functionals.scala:721-728`); a tie that differs only where a numeral stands reads the numeral as `ZZ32` (`:784-848`); any other tie with a coercion is "Ambiguous coercion" (`:927-944`). The paper has no ties: its Meet Rule gives one most specific declaration (question 2).
   - *The inner call retried* against each declaration's parameter type (`Functionals.scala:850-902`; P-51).
-  - *The annotation is not carried to run time on the compiled path* (§20, row 538).
+  - *The annotation is not carried to run time on the compiled path* (§20, R-538).
 - **Rows.** 540 and 543 (a call typed by an intersection of return types), 579 and 580 (ambiguous coercions against the one library), 391, 499 (the direct call answers by the sort's head on a tie), 538, 705.
 - **Decisions.** P-45 (the 2011 model; declared domains), P-46 (a conversion never changes which declaration runs when one fits), P-49, P-51, P-60 (several most specific declarations under closed traits), P-74 (promotion).
 - **Verdict.** Departs.
@@ -203,7 +203,7 @@
   - [Exc-Object-Different] and [Exc-Object-Trait] by `checkO` (`:534-540`: an object excludes what it is not below); [Exc-Object-Same], [Exc-Trait] and constructability by `checkP` (`:541-555`), over every pair of the two types' ancestors with one constructor.
 - **Departs.**
   - *Variance in constructability.* `checkP` reads every parameter as invariant: an argument pair excludes where it is not equivalent (`:547-551`), also at a covariant parameter, where the rule asks the pair to exclude, and at a contravariant one, where the rule never excludes. By reading, under `trait C[\covariant S\]` the checker counts `C[\Dog\]` and `C[\Cat\]` as excluding although `C[\DogCat\]` is below both. Finding 1.
-  - *Booleans.* No `bool` argument is compared (`:546`; row 406).
+  - *Booleans.* No `bool` argument is compared (`:546`; R-406).
   - Additions, as `related.tex:16-17` foresees: an `excludes` clause (`checkEC`, `:523-526`), a `comprises` clause (`checkCC`, `:527-533`), arrows excluding non-arrows (`:570-572`; FGFV states no exclusion rule for arrows), and a tuple against `Index` (`:566-567`; P-156).
   - The self type of a functional method is read as the trait met with its listed types (`removeSelf`, `:575-588`); in the overloading check's exclusion test also as the trait met with the self parameter (§18; P-157).
 - **Rows.** 406, 786, 713, 803 (the solver's recursion on an intersection that holds an inference variable beside its F-bound).
@@ -216,7 +216,7 @@
 - **Rule.** A constraint is `TRUE`, `FALSE`, a primitive `T <: T`, `T ≮: T`, `T ⋄ T` (excludes) or its negation, or a conjunction or disjunction; `¬` distributes by De Morgan. Constraint solving (`unify`), the conversion of a type environment to constraints (`toConstraint`) and back (`toBounds`) are named as judgments without rules (`rules.tex:252-258`); the proof of `lem:reductionpreserve` uses of `unify` that its answer "represents the minimum requirement that prevents" the body from being `Bottom` (`appendix.tex:1305-1306`).
 - **Example.** `Box[\$i\]` excludes `Box[\$k\]` under the constraint `¬($i ≡ $k)`.
 - **Built at.** `scala_src/typechecker/Formula.scala`: the constraint forms (`:36-71`; `TPrimitive`'s six sets are the lower, upper and exclusion bounds and their negations, `:58`), `reduce` (`:365`), `implies` (`:240-247`), `negate` (`:858`), `unify` (`:665-722`), `solve` and `solveToBounds` (`:547-560`); `TypeAnalyzer.scala:361-372` (equivalence and non-equivalence).
-- **Departs.** Nothing that a rule decides: where the paper gives no rules (`unify`, `toBounds`), the checker's solver is the team's own, "Dan's simple algorithm from 'Java Type Inference is Broken'" (`Formula.scala:540-545`). How the paper's open `unify` bears on row 786 is question 1.
+- **Departs.** Nothing that a rule decides: where the paper gives no rules (`unify`, `toBounds`), the checker's solver is the team's own, "Dan's simple algorithm from 'Java Type Inference is Broken'" (`Formula.scala:540-545`). How the paper's open `unify` bears on R-786 is question 1.
 - **Rows.** 736 (fixed: a formula reduced again on every question), 803.
 - **Decisions.** None.
 - **Verdict.** Built.
@@ -263,7 +263,7 @@
 - **Example.** The `ArrayList`/`List` triple: the meet of the first two domains reduces to `∃⟦S extends T⟧ArrayList⟦S⟧`, which is the third's domain, so the set is valid (`rules.tex:314-334`).
 - **Built at.** `TypeSchemaAnalyzer.scala:366-433` (`reduceED`): the not-`Bottom` constraint (`:398`), the upper bounds (`:384-389`), the unification (`:404`) and its check (`:418`), the new parameters (`:421`, `boundsSubstitution`, `:552-608`); `normalizeED` and `normalizeUA` (`:215-231`). The emptiness tests that the overloading check's exclusion uses: `emptyED` (`:444-446`), and `meetEmptyWithBounds` (`:533-543`) over `emptyWithBounds` (`:488-526`), which reads each parameter that stands at the top of the meet as the meet of its bounds (`withBounds`, `:456-476`).
 - **Departs.**
-  - *Upper bounds only.* `boundsSubstitution` makes each new parameter's bounds from the images of the old upper bounds (`:552-608`); a part of the constraint that `toBounds` could hold as a lower bound is lost. By reading, this is where row 542's pair fails: for `ident(x: Circle): Circle` beside `ident[\T\](x: T): T`, `Circle` an object, the meet `∃⟦T⟧(Circle ⊓ T)` is not `Bottom` exactly where `T` does not exclude `Circle`, that is, where `Circle <: T`; the paper's reduction can keep that as a lower bound, under which [U-Sub] holds, and the checker cannot. Whether the paper's `unify` and `toBounds` give that bound is not stated (§12).
+  - *Upper bounds only.* `boundsSubstitution` makes each new parameter's bounds from the images of the old upper bounds (`:552-608`); a part of the constraint that `toBounds` could hold as a lower bound is lost. By reading, this is where R-542's pair fails: for `ident(x: Circle): Circle` beside `ident[\T\](x: T): T`, `Circle` an object, the meet `∃⟦T⟧(Circle ⊓ T)` is not `Bottom` exactly where `T` does not exclude `Circle`, that is, where `Circle <: T`; the paper's reduction can keep that as a lower bound, under which [U-Sub] holds, and the checker cannot. Whether the paper's `unify` and `toBounds` give that bound is not stated (§12).
   - *Sizes.* Only type parameters get bound conjuncts (`:384-387`); a `nat` or `int` parameter passes through (`:598`, `:606`).
   - *Additions.* `emptyED`, `meetEmptyWithBounds` and `withBounds` (P-157) read a parameter's bounds at the top of the meet, where the paper's [Exc-Param] reads them, and keep a parameter inside a static argument, where the paper compares by equivalence; this matches the rules' structure. Self types are read through `withBounds`'s intersection (`:470-472`; P-157).
 - **Rows.** 542, 786, 713, 803, 741 (fixed: two generic declarations excluding by instantiation exclusion).
@@ -292,17 +292,17 @@ The paper requires every pair of visible declarations of one name to satisfy all
 
 - **Source.** `rules.tex:31-61` (`fig:overloadingrules`); prose `:119-123`, `:300-307`; informal `motiv.tex:235-237`.
 - **Rule.** A pair of one name satisfies the Meet Rule where their domains exclude (their meet is below `∃⟦⟧Bottom`), where one domain is below the other, or where a third declaration of the name has a domain equivalent to their meet. Specificity and exclusion are read on existential domains, through reduction (§16).
-- **Example.** The paper's `ArrayList`/`List` triple in Fortress: `m[\P\](x: ArraySeq[\P\])`, `m[\Q extends Num\](y: Seq[\Q\])` and `m[\R extends Num\](z: ArraySeq[\R\])`, with `ArraySeq` extending `Seq`, both invariant: the third is the meet of the first two (`ProjectFortress/compiler_tests/XXXOverloadExistentialMeet.fss`). The checker accepts the set; the compiled run dies (row 537) and walk refuses it at load (row 539).
+- **Example.** The paper's `ArrayList`/`List` triple in Fortress: `m[\P\](x: ArraySeq[\P\])`, `m[\Q extends Num\](y: Seq[\Q\])` and `m[\R extends Num\](z: ArraySeq[\R\])`, with `ArraySeq` extending `Seq`, both invariant: the third is the meet of the first two (`ProjectFortress/compiler_tests/XXXOverloadExistentialMeet.fss`). The checker accepts the set; the compiled run dies (R-537) and walk refuses it at load (R-539).
 - **Built at.** `OverloadingChecker.scala:588-604` (`validOverloadingInner`):
   - [Meet-Less] and [Meet-Gtr]: `oa.lteq` both ways (`:600-601`);
   - [Meet-Third]: `meetRule` (`:636-659`), a third declaration below both whose domain is equivalent to their meet (`OverloadingOracle.scala:339-358`, `isMeet`: `equivalentED` of the third's domain and `meetED` of the two);
   - [Meet-Excl]: `oa.excludes` (`OverloadingOracle.scala:322-328`): the meet of the two domains is below `Bottom`, or empty (`emptyED`), or empty once each parameter at its top is read as its bounds (`meetEmptyWithBounds`, §16); for a functional method of a self-typed trait the test reads the arrow whose `self` is `C[\X\] & X` (`OverloadingChecker.scala:540-561`, `forExclusion`).
 - **Departs.**
   - *Coverage.* A pair is also valid where the declarations below both together hold every value of their overlap, cut through `comprises` clauses (`coverageRule`, `OverloadingChecker.scala:676-694`; `coversOverlap`, `OverloadingOracle.scala:188-239`), for declarations without static parameters only (`:189-190`). [Meet-Third] asks for one declaration at the meet; Theorem `thm:mostspecific` then gives one most specific declaration for every static call. Question 2.
-  - *Row 786's pair.* `tint[\T extends Red\](x: Box[\T\])` beside `tint[\T extends Blue\](x: Box[\T\])`, the three objects: the reduction merges the two parameters into one bounded by both, `Box[\Bottom\]` is an instance of it, and the pair is refused. Question 1.
+  - *R-786's pair.* `tint[\T extends Red\](x: Box[\T\])` beside `tint[\T extends Blue\](x: Box[\T\])`, the three objects: the reduction merges the two parameters into one bounded by both, `Box[\Bottom\]` is an instance of it, and the pair is refused. Question 1.
   - *The Meet Rule for Functional Methods* (`Specification/advanced/overloading.tex:469-529`): two functional methods with `self` at one position are valid among the top-level functionals, their meet asked of each type that provides both (`OverloadingChecker.scala:626-634`); [Meet-Third] is sought only among declarations with `self` at the pair's position (`:644-648`). An addition for functional methods.
   - *A top-level function more specific than a functional method* of its name is refused (`checkFancyRule`, `OverloadingChecker.scala:413-424`). An addition from the specification.
-  - *Coverage with static parameters* is refused (row 546).
+  - *Coverage with static parameters* is refused (R-546).
 - **Rows.** 786 (contested), 713 (contested), 546, 545 (a top-level function beside functional methods over closed traits), 543, 547 (the verdict depends on the components compiled before), 570 (object expressions not checked per provider), 741 (fixed); walk: 539, 779, 787, 804, 806; the compiled run of a valid set: 537.
 - **Decisions.** P-45, P-60, P-149, P-152, P-155 (symbolic operators checked), P-157.
 - **Verdict.** Departs.
@@ -315,7 +315,7 @@ The paper requires every pair of visible declarations of one name to satisfy all
 - **Built at.** `OverloadingChecker.scala:733-749` (`returnTypeCheck`), called both ways on every valid pair (`:515-516`); `OverloadingOracle.scala:83-127` (`satisfiesReturnTypeRule`): [Return-Not-Less] where `subEDsolution` finds no instance (`:125`); otherwise the special arrow over the more specific declaration's parameters and those of the other's that the domains do not force (`:106-110`), its domain the meet and its range the less specific return type (`:111-115`), tested by universal subtyping (`:117`). The parameters that the domains force are replaced by their solutions (`forcedArgs`, `:133-152`), which is what universal reduction does.
 - **Departs.**
   - *The positional rule.* Where `d` is more specific and both declare as many static parameters of their own, they must be of the same kinds position by position, and `d`'s return type below `d'`'s with `d'`'s parameters read as `d`'s (`OverloadingChecker.scala:745-748`; `OverloadingOracle.scala:161-175`). FGFV writes no static argument at a call, so the rule has no counterpart; it refuses some sets that [Return-Test] accepts. Question 5.
-  - *An object domain.* `ident[\T\](x: T): T` beside `ident(x: Circle): Circle`, `Circle` an object, is refused; by reading, the paper's reduction would hold the lower bound `Circle <: T` and accept it (§16; row 542).
+  - *An object domain.* `ident[\T\](x: T): T` beside `ident(x: Circle): Circle`, `Circle` an object, is refused; by reading, the paper's reduction would hold the lower bound `Circle <: T` and accept it (§16; R-542).
   - *Sizes.* A size parameter that the domains leave unsolved stays the less specific declaration's own (`OverloadingOracle.scala:98-105`). An addition.
   - *Overrides.* A declaration and one it hides are read by the same rule, both ways where their parameter types are equal (`OverloadingChecker.scala:702-731`); FGFV has no hiding (§2).
 - **Rows.** 536 (fixed: one instance had been checked), 542, 499 (the positional rule, design limit), 398 (fixed).
@@ -333,7 +333,7 @@ The dispatch rules are not the checker's: on the compiled path the code generato
 - **Example.** The paper's `append` over `SortedList` and `List` (`resolve.tex:526-669`): with ilks `SortedCons⟦C1⟧` and `Cons⟦C2⟧` and static type `List⟦C3⟧`, the `SortedList` declaration fails to match, and the `List` one runs at `[C3/P, C3/Q]`.
 - **Built at.** `compiler/OverloadSet.java`: the topological sort (`:330-434`, `TopSort.depthFirstArray` at `:404`) by the checker's specificity (`fLessSpecThanG`, `:525-534`, `oa.lteq` at `:532`); the order kept (`:494-501`); each arm tested in turn, a failing one jumping to the next (`:1455-1481`).
 - **Departs.**
-  - *No static return type.* The dispatch method is not given the call's static type; it takes its static arguments from the statically chosen declaration and the arguments' descriptors (`OverloadSet.java:2052-2057`; row 538).
+  - *No static return type.* The dispatch method is not given the call's static type; it takes its static arguments from the statically chosen declaration and the arguments' descriptors (`OverloadSet.java:2052-2057`; R-538).
   - *Contravariance off.* With `fortress.disable.contravariance` true by default (`ProjectProperties.java:327-328`), the type structures carry no contravariant position (`OverloadSet.java:1188`), so an arrow-typed parameter is matched as if covariant in its domain, where [M-Arrow-Arrow] flips (`appendix.tex:298-301`). The team's commit `c35aac139` of 2012 turned it off (`explorations/coordinator/map/dormant-code.md:186`; `fortress-repo` skill, `compiler.md`, "Traps of the compiled path"). Finding 2.
   - *Walk* has no static types and dispatches on the run-time types alone (P-48, P-12).
 - **Rows.** 538, 499, 495, 496, 566, 724, 815; walk: 589, 706.
@@ -347,9 +347,9 @@ The dispatch rules are not the checker's: on the compiled path the code generato
 - **Example.** `foo[\T\](x: Lst[\T\])` called on a `Lst[\String\]`: [M-Trait-In-Success] binds `T` to `String` at once, the cheap invariant case (`resolve.tex:1114-1120`; `explorations/reviews/popl2019-examples.md` A9).
 - **Built at.** Step (1) in `OverloadSet.java:1482-1712` ("Runtime inference for some cases", `:1484`): each parameter's occurrences in the arm's type structures, sorted as invariant, covariant and contravariant (`:1533-1555`), an `instanceof` test of each argument against its structure (`:1474-1481`). Step (3) is §22.
 - **Departs.**
-  - *Step (2) is missing*: no static return type reaches the dispatcher (§20; row 538).
+  - *Step (2) is missing*: no static return type reaches the dispatcher (§20; R-538).
   - *Contravariant occurrences* not fixed by an invariant one stop the code generator, "non-invariant inference with contravariance not implemented" (`:1708-1709`); unreachable while contravariance is off (finding 2).
-  - *No unions or intersections at run time*: a covariant occurrence joins without a union or the arm fails (`:1650`, "TODO: allow unions"); the run time has no class for an intersection instance (row 559).
+  - *No unions or intersections at run time*: a covariant occurrence joins without a union or the arm fails (`:1650`, "TODO: allow unions"); the run time has no class for an intersection instance (R-559).
   - *Tuples*: under P-156 a tuple value is an `Index`, which [M-Tuple-Trait] would refuse to match (question 3).
 - **Rows.** 538, 559, 509, 404.
 - **Decisions.** P-48, P-62, P-156.
@@ -359,10 +359,10 @@ The dispatch rules are not the checker's: on the compiled path the code generato
 
 - **Source.** `resolve.tex:453-523` (`fig:solve`); the reason `resolve.tex:1125-1144`; lemmas `lem:solvesound` and `lem:solvecomp` (`resolve.tex:785-828`).
 - **Rule.** The parameters are solved from the rightmost to the left; each takes the intersection of its upper bounds, declared and computed, which is a ground type and so never `Bottom`; that choice is matched against its declared lower bounds to bound the parameters to its left. The team had assumed the union of the lower bounds and could not prove it, nor a hybrid, so the algorithm "always chooses the intersection of the upper bounds" (`resolve.tex:1125-1144`).
-- **Example.** `wrap[\T extends Number\](x: T, k: Key): Box[\T\]` beside `wrap(x: Any, k: Any): Any`, called with a `ZZ32` and a `Key` through static types `ZZ32` and `Any`: the generic arm runs, and by the rule at `T = Number` with the static return type `Any` adding nothing (row 538; extract §8).
+- **Example.** `wrap[\T extends Number\](x: T, k: Key): Box[\T\]` beside `wrap(x: Any, k: Any): Any`, called with a `ZZ32` and a `Key` through static types `ZZ32` and `Any`: the generic arm runs, and by the rule at `T = Number` with the static return type `Any` adding nothing (R-538; extract §8).
 - **Built at.** `OverloadSet.java:1528-1706`: the right-to-left order (`:1530`, "reverse order due to left to right scoping"); an invariant occurrence fixes the instance and is checked against the others and the bounds (`:1561-1638`).
 - **Departs.**
-  - *The lower bounds, not the upper.* With covariant occurrences only, the instance is the join of the arguments' run-time types and of the relative lower bounds (`:1640-1665`), Welterweight's "most specific instantiation", which the paper rejects; with no occurrence it is `Bottom`, "Bottom is ok" (`:1697-1703`), which [Solve-Step] never gives. P-48 decides the paper's rule; row 538 holds the gap, row 699 the failure when only the return type mentions the parameter, row 509 the join.
+  - *The lower bounds, not the upper.* With covariant occurrences only, the instance is the join of the arguments' run-time types and of the relative lower bounds (`:1640-1665`), Welterweight's "most specific instantiation", which the paper rejects; with no occurrence it is `Bottom`, "Bottom is ok" (`:1697-1703`), which [Solve-Step] never gives. P-48 decides the paper's rule; R-538 holds the gap, R-699 the failure when only the return type mentions the parameter, R-509 the join.
   - *The static checker* builds P-48's rule for a call (`scala_src/typechecker/Formula.scala:557-560`, `solveToBounds`: the meet of the upper bounds, never `Bottom`, `:628-643`), but takes the join of the lower bounds where an argument fixes the parameter (`:597-627`), as a static inference that the paper does not give (`resolve.tex:1152-1154`).
 - **Rows.** 538, 699, 509, 496, 706 (walk at its bound).
 - **Decisions.** P-48, F-271, P-74 (promotion of a statically chosen generic).
@@ -379,7 +379,7 @@ The dispatch rules are not the checker's: on the compiled path the code generato
   - restriction (2) of [Binding-Step]: the library's F-bounded functions are outside (F-271; question 4);
   - for the completeness of matching, that a matched type holds no `Bottom` and no type parameter inside a union or an intersection (`lem:matchcomp`, `resolve.tex:723-747`, discussed `:752-777`): a hypothesis about run-time matching, which P-146 cites as the reason for the plain signatures (question 6);
   - no functional methods, top-level functions, closed types, nominal exclusion, tuples as values or coercion (§0): a silence, "added back … in an obvious way" (`intro.tex:203-204`) but not proved.
-- **Built at.** Nothing to build; the test that the compiled path keeps the theorem's promise is phase 5's dispatcher (row 538).
+- **Built at.** Nothing to build; the test that the compiled path keeps the theorem's promise is phase 5's dispatcher (R-538).
 - **Rows.** 538, 487 (the closure caveat of coverage).
 - **Decisions.** P-26, F-271, P-60, P-146.
 
@@ -390,8 +390,8 @@ Each is by reading; none was run. Each gives the rule, the code, what follows, a
 1. **The exclusion test reads every static parameter as invariant.**
    - *Rule.* Constructability of a common subtype (`appendix.tex:203-206`): at a covariant parameter two instances cannot have one only where their arguments exclude; at a contravariant one, never. [Anc-Same-Trait] (`lang.tex:393-397`) admits two instances of a covariant trait where a third below both is an ancestor too.
    - *Code.* `checkP` (`scala_src/types/TypeAnalyzer.scala:541-555`) excludes wherever an argument pair is not equivalent (`:547-551`), while the subtype test reads the declared variance (`:274-280`).
-   - *What follows*, only under `covariant` or `contravariant` (P-62's future work; row 404 holds the run-time half): under `trait C[\covariant S\]` with `trait Dog extends Animal` and `trait Cat extends Animal`, neither excluding the other, the hierarchy check refuses `object D extends { C[\Dog\], C[\Animal\] }`, which the rule admits; and the overloading check accepts `f(x: C[\Dog\])` beside `f(x: C[\Cat\])` as excluding, though `object DC extends C[\DogCat\]`, with `trait DogCat extends { Dog, Cat }`, is below both, so `f(DC)` has no most specific declaration. Nothing on microGPT's path uses variance.
-   - *Settles it.* A note on row 404, or a row of its own, for worklist item 12: "the compiled checker's exclusion test reads every static parameter as invariant, so under `trait C[\covariant S\]` it counts `C[\Dog\]` and `C[\Cat\]` as excluding and refuses an object that extends `C[\Dog\]` and `C[\Animal\]`".
+   - *What follows*, only under `covariant` or `contravariant` (P-62's future work; R-404 holds the run-time half): under `trait C[\covariant S\]` with `trait Dog extends Animal` and `trait Cat extends Animal`, neither excluding the other, the hierarchy check refuses `object D extends { C[\Dog\], C[\Animal\] }`, which the rule admits; and the overloading check accepts `f(x: C[\Dog\])` beside `f(x: C[\Cat\])` as excluding, though `object DC extends C[\DogCat\]`, with `trait DogCat extends { Dog, Cat }`, is below both, so `f(DC)` has no most specific declaration. Nothing on microGPT's path uses variance.
+   - *Settles it.* A note on R-404, or a row of its own, for worklist item 12: "the compiled checker's exclusion test reads every static parameter as invariant, so under `trait C[\covariant S\]` it counts `C[\Dog\]` and `C[\Cat\]` as excluding and refuses an object that extends `C[\Dog\]` and `C[\Animal\]`".
 2. **The compiled dispatch matches an arrow-typed parameter without contravariance.**
    - *Rule.* [M-Arrow-Arrow] flips the variance in the domain (`appendix.tex:298-301`), as [Sub-Arrow] does (`:65-67`).
    - *Code.* `fortress.disable.contravariance` is true by default (`ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java:327-328`), so the dispatcher's type structures get no contravariant variance (`compiler/OverloadSet.java:1188`); the branch that would infer through a contravariant occurrence stops the code generator (`:1708-1709`).
@@ -417,13 +417,13 @@ Each is by reading; none was run. Each gives the rule, the code, what follows, a
 
 Each sets a rule of the paper beside a decision of his that it disagrees with. The paper is the team's last word (P-26; POPL 2019, with its technical report). Where the record has weighed the point before, the place is named.
 
-### Question 1. Row 786: is the meet of two generic declarations empty where their parameters' bounds exclude?
+### Question 1. R-786: is the meet of two generic declarations empty where their parameters' bounds exclude?
 
 - **The question.** `tint[\T extends Red\](x: Box[\T\])` beside `tint[\T extends Blue\](x: Box[\T\])`, the three objects: valid (walk) or refused (the checker)?
 - **The rule.** [Meet-Excl] through existential reduction, which collects "constraints C that make α different from Bottom" (`rules.tex:343-345`), with `unify` and `toBounds` named but given no rules (`rules.tex:252-258`). No instance is `Bottom` (`rules.tex:159`; `resolve.tex:239-241`, `:773-774`), and the reduction lemma assumes that the reduced bodies are not `Bottom` (`appendix.tex:1287`). By reading: the merged parameter's only instance would be `Bottom`, so the not-`Bottom` constraint cannot be met; if `unify` fails there, the meet stays unreduced and [Exc-Object-Same] over its two distinct parameters gives exclusion, so the pair is valid; if `unify` returns the merged parameter bounded by both, the meet is not shown below `Bottom` and the pair is refused. The rules state neither. The Working Draft left the same point open: "Do we want to consider only the exclusion between ground types or also the exclusion between the bounds of static parameters?" (`Specification-1.0-frozen/appendices/future.tex:265`).
-- **The record.** P-48 says an instance is "never `Bottom`", for a call's type parameter. Row 786 (contested) reads P-26 as pointing to the checker's refusal; `fortress-repo` skill, `compiler.md`, "The checker's gaps": "No decision says which is right."
+- **The record.** P-48 says an instance is "never `Bottom`", for a call's type parameter. R-786 (contested) reads P-26 as pointing to the checker's refusal; `fortress-repo` skill, `compiler.md`, "The checker's gaps": "No decision says which is right."
 - **Ways.**
-  - (a) *Valid.* The checker's reduction treats an existential whose parameter's bounds meet only at `Bottom` as empty, the rule row 786 names. The checker accepts such pairs and agrees with walk; the paper's ban on `Bottom` instances is read into the static test.
+  - (a) *Valid.* The checker's reduction treats an existential whose parameter's bounds meet only at `Bottom` as empty, the rule R-786 names. The checker accepts such pairs and agrees with walk; the paper's ban on `Bottom` instances is read into the static test.
   - (b) *Refused.* Walk's `mayBeEqual` (`interpreter/evaluator/values/OverloadedFunction.java:1448-1472`), which today reads two type parameters as possibly one type only "unless their bounds exclude", would admit `Bottom` as their common argument, and walk would refuse the pair at load as the checker does.
 - **Which keeps today's behaviour.** Neither alone: today the paths disagree.
 
@@ -433,7 +433,7 @@ Each sets a rule of the paper beside a decision of his that it disagrees with. T
 - **The decision.** P-60: several declarations below both may together cover the meet through `comprises` clauses; a static call may have several most specific declarations, typed by the intersection of their return types, the declaration that runs unique only at run time.
 - **Weighed before.** The judgement of 2026-10-23 found P-60 "the one step outside the designers' proven model", recorded as such, and left it standing (`explorations/reviews/type-decisions-review/judgement.md` V6; `evidence.md` N10; `Specification/appendices/changes.tex:3514-3525`).
 - **Ways.**
-  - (a) *Keep P-60* (today): the code-generation rows 540, 543, 546, 547, 559 and 566 stay to be built in phase 5, and row 487's closure caveat stays.
+  - (a) *Keep P-60* (today): the code-generation R-540, R-543, R-546, R-547, R-559 and R-566 stay to be built in phase 5, and R-487's closure caveat stays.
   - (b) *The Working Draft's own plan*: identify the intersection of two closed traits with the union of their common subtypes (`Specification-1.0-frozen/appendices/future.tex:269`), so that one declaration is the meet and the theorem holds; the Meet Rule's reading of `comprises` changes and the intersection-typed calls go.
 - **Which keeps today's behaviour.** (a).
 
@@ -453,7 +453,7 @@ Each sets a rule of the paper beside a decision of his that it disagrees with. T
 - **The decision.** P-78 makes `SUM` and `PROD` generic over the algebra, `opr SUM[\T extends AdditiveGroup[\T\]\](g: Generator[\T\]): T` (`Library/FortressLibrary.fsi:1993`), as the team's `BIG MIN` and `BIG MAX` are (`:2008-2018`). The extract records "no decision yet" on the library's F-bounded functions (§8).
 - **Weighed before.** A bounded risk (`judgement.md` §5 (a)): where an invariant argument position, as `Generator[\T\]`, fixes the parameter, the bound is checked and never solved; the risk is a generic reached only by dispatch whose F-bounded parameter no argument fixes.
 - **Ways.**
-  - (a) *Keep the F-bounds* (today), and add to the checker a rule that an F-bounded type parameter must be fixed by an invariant position of an argument or written at the call: the risk goes to zero and the library is unchanged where its reductions take a generator; the forms without one already write their static argument (P-78, row 731).
+  - (a) *Keep the F-bounds* (today), and add to the checker a rule that an F-bounded type parameter must be fixed by an invariant position of an argument or written at the call: the risk goes to zero and the library is unchanged where its reductions take a generator; the forms without one already write their static argument (P-78, R-731).
   - (b) *Keep the F-bounds without the rule*: phase 5's dispatcher must solve F-bounds the paper does not, with no proof.
   - (c) *Follow the rule*: move each F-bound onto a trait's parameter, which the rule admits (P-146's self-typed traits), changing P-78 and the library.
 - **Which keeps today's behaviour.** (a) without its rule, that is (b).
@@ -462,12 +462,12 @@ Each sets a rule of the paper beside a decision of his that it disagrees with. T
 
 - **The rule.** [Return-Test] alone decides the return types of a more specific declaration (`rules.tex:81-95`); FGFV's calls write no static arguments (`lang.tex:77-81`), so nothing in the paper aligns two declarations' parameters by position.
 - **The decision.** P-45 keeps "one rule of the old sentence": where one generic declaration is more specific than another and both declare as many static parameters of their own, they line up position by position (F-75; `OverloadingOracle.scala:161-175`).
-- **Where they differ, by reading.** `unwrap[\T\](x: Box[\Box[\T\]\]): Box[\T\]` beside `unwrap[\U\](x: Box[\U\]): U`, `Box` invariant: [Return-Test] holds, since at `U = Box[\T\]` both return `Box[\T\]`; read position by position, `T` for `U`, `Box[\T\]` is not below `T`, so the checker refuses the pair. P-45's reason is a call that writes its static argument, `unwrap[\ZZ32\](b)`, which dispatch would hand by position to either declaration, meaning `Box[\Box[\ZZ32\]\]` to one and `Box[\ZZ32\]` to the other (row 499).
+- **Where they differ, by reading.** `unwrap[\T\](x: Box[\Box[\T\]\]): Box[\T\]` beside `unwrap[\U\](x: Box[\U\]): U`, `Box` invariant: [Return-Test] holds, since at `U = Box[\T\]` both return `Box[\T\]`; read position by position, `T` for `U`, `Box[\T\]` is not below `T`, so the checker refuses the pair. P-45's reason is a call that writes its static argument, `unwrap[\ZZ32\](b)`, which dispatch would hand by position to either declaration, meaning `Box[\Box[\ZZ32\]\]` to one and `Box[\ZZ32\]` to the other (R-499).
 - **Weighed before.** The extract noted that the rule "has no counterpart" in the paper and fits the 2011 paper's note (§8); no decision has weighed the sets it refuses.
 - **Ways.**
   - (a) *Keep the rule on declarations* (today): such sets are refused everywhere.
   - (b) *Move it to the call*: the set stands, and a call that writes static arguments to a family whose declarations do not line up is refused, or resolved statically without dispatch.
-  - (c) *Drop it*: a written static argument binds only the statically chosen declaration and dispatch infers the others' (row 499's dispatcher changes).
+  - (c) *Drop it*: a written static argument binds only the statically chosen declaration and dispatch infers the others' (R-499's dispatcher changes).
 - **Which keeps today's behaviour.** (a).
 
 ### Question 6. P-146's reason for the plain signatures (already before him)

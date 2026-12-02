@@ -1,6 +1,6 @@
 # Climb batch 12, rung S: the arrays' slips that need no fork, String's left and right, QQ's ceiling and truncate
 
-- problem: the landed per-site list's 32 sites in component `FortressLibrary`, `explorations/compile-ladder/gate/distance-sites.tsv:37`, `:115-116`, `:140-141`, `:144-145`, `:154-155`, `:166-169`, `:179-188`, `:199-203`, `:205-208` (rows 606 and 635, and the arrays' 28 of `explorations/reviews/array-forks-now.md`, sections "None of the six: 28" and "Fork 2, the bound of Vector and Matrix: 44")
+- problem: the landed per-site list's 32 sites in component `FortressLibrary`, `explorations/compile-ladder/gate/distance-sites.tsv:37`, `:115-116`, `:140-141`, `:144-145`, `:154-155`, `:166-169`, `:179-188`, `:199-203`, `:205-208` (R-606 and R-635, and the arrays' 28 of `explorations/reviews/array-forks-now.md`, sections "None of the six: 28" and "Fork 2, the bound of Vector and Matrix: 44")
 - spec: `Specification/basic-lib/numbers.tex:449-472` at the base (the rounding methods' entries, typed ℤ, and the sentence after them). For the arrays and `String`'s getters, none: `grep -rn 'getter left\|getter right' Specification/ --include=*.tex` prints nothing, and `grep -rn 'TransposedMatrix\|immutableFactory\|SUFFIX_SUM\|__DefaultMatrix\|__DefaultVector\|ImmutableSubArray' Specification/ --include=*.tex` prints only `Specification/appendices/changes.tex:2930`, which names the factory as what builds a varargs array
 - precedent (lines in this branch's tree): `Library/FortressLibrary.fss:2391` and `:2699` (`Vector`'s and `Matrix`'s `T extends Number`); `:2420` and `Library/FortressLibrary.fsi:1619` (`__builtinFactory1` declares its own `Array1`); `ProjectFortress/LibraryBuiltin/NativeArray.fss:32-41` (`PrimImmutableArray`, no `put`); `Library/QuickSort.fss:40-44` (two parallel calls of type `()` as `do … also do … end`); `Library/FortressLibrary.fss:2800` (`scale` calls what `Matrix` declares); `:4694` and `Library/String.fss:201` (`seq(1 # (|x| - 1))`, `seq(sequence.indices.reverse)`); `Library/List.fss:258-263` (`Just[\E\]` of the element); `Library/FortressLibrary.fss:4201` with `:1651-1653` (a bare `throw` of an argumentless exception in an `if` arm; `DivisionByZero` and its message)
 - deviation: `__ImmutableSubArray1` loses its `put`, a team declaration (`Library/FortressLibrary.fss:2381` at the base); the precedent sibling never had one. `SUFFIX_SUM` iterates `(0 # (|x| - 1)).reverse`, combining two precedents (PREFIX_SUM's `#` range and String.fss's `seq(… .reverse)`), where the team's text wrote a strided range. The specification's sentence on the rounding methods now says what the library does, against the Working Draft's sentence (`Specification-1.0-frozen/basic-lib/numbers.tex:479-481`)
@@ -18,8 +18,8 @@ Each site is named by its line at the base (`7fa767d48`), as the brief and the l
 4. **`Matrix`'s `mul`, 2 sites.** The four parallel pairs `(mma(…), mma(…))` and `(mm(…), mm(…))`, typed `((), ())`, are now `do … also do … end` blocks (now `:2718-2722`, `:2730-2734`, `:2742-2746`, `:2754-2758`). The text gives such a block the type `()`: "each expression block must have type `()`; the result and type of the parallel `do` expression is also `()`" (`Specification/basic/expressions/also.tex`, "Parallel Do Expressions"). `Library/QuickSort.fss:40-44` writes two parallel calls of type `()` the same way. The two halves still run in parallel and write disjoint cells of `res`. The products' arithmetic on `T` in the same functions (`:2714`, `:2716`, `:2732`) belongs to fork 2 and stays.
 5. **`TransposedMatrix`'s `add`, `subtract` and `negate`, 3 sites.** Their bodies now call `Matrix`'s operators: `(mem + v.t()).t()`, `(mem - v.t()).t()` and `(-mem).t()` (now `:2797-2799`). They called `mem.add`, `mem.subtract` and `mem.negate`, which `Matrix` has not declared since the team's commit `dc0f919ce` (2008-05-08, "Refactored libraries to move arithmetic operators from top level into the relevant traits and objects"). That commit turned `Matrix`'s and `Vector`'s `add`, `subtract` and `negate` into `+`, `-` and prefix `-` and left these three calling the old names. They stay methods (decision 7).
 6. **`SUFFIX_SUM`, 1 site.** Now `for i <- seq((0 # (|x| - 1)).reverse) do result[i] += result[i+1] end` (now `:4701`). It wrote `seq((|x| - 2):0:-1)`, a strided range that `opr :` declares `Range[\ZZ32\]` (`Library/FortressLibrary.fsi:2391`), which is not a generator. The indices are the same, `|x| - 2` down to 0, in the same order (section 5). No api declaration changes.
-7. **Row 606, 2 sites, item 42.** `String`'s `left` and `right` now return `Just[\Char\](self.get(0))` and `Just[\Char\](self.get(self.size-1))` (now `:4155-4156`), as `List`'s return `Just[\E\]` of the element (`Library/List.fss:258-263`). The empty string still gives `Nothing[\Char\]`.
-8. **Row 635, 2 sites, item 44.** `QQ`'s `ceiling` and `truncate` now throw `DivisionByZero` where the denominator is 0, that is at +∞, −∞ and 0/0 (`:646`, `:651`), where they returned `self`. `floor` (`:644`), the brackets `|\x/|` and `|/x\|` (`:645`, `:650`) and `round` (`:652`) all reach them, so they throw at the same values (section 5). The specification gives this exception to an integer result of a division by zero (`Specification/basic/operators/opr-overview.tex:165`). Its message is its own `asString`, "Division by zero" (`Library/FortressLibrary.fss:1651-1653`).
+7. **R-606, 2 sites, item 42.** `String`'s `left` and `right` now return `Just[\Char\](self.get(0))` and `Just[\Char\](self.get(self.size-1))` (now `:4155-4156`), as `List`'s return `Just[\E\]` of the element (`Library/List.fss:258-263`). The empty string still gives `Nothing[\Char\]`.
+8. **R-635, 2 sites, item 44.** `QQ`'s `ceiling` and `truncate` now throw `DivisionByZero` where the denominator is 0, that is at +∞, −∞ and 0/0 (`:646`, `:651`), where they returned `self`. `floor` (`:644`), the brackets `|\x/|` and `|/x\|` (`:645`, `:650`) and `round` (`:652`) all reach them, so they throw at the same values (section 5). The specification gives this exception to an integer result of a division by zero (`Specification/basic/operators/opr-overview.tex:165`). Its message is its own `asString`, "Division by zero" (`Library/FortressLibrary.fss:1651-1653`).
 9. **The specification.** The sentence after the rounding methods' entries (`Specification/basic-lib/numbers.tex:471-472` at the base) now says they throw a `DivisionByZero` at the three values, with the callout `revival-rational-rounding` (now `:471-478`). Appendix I has a new entry, "The rounding of an infinite or indefinite rational", before "Passages not yet revised" (now `Specification/appendices/changes.tex:3025-3079`). It gives the reason, the Working Draft's sentence and route C, and names the entry "The rational trait". This report is the repository document that the S1 form asks for; the section did not ask for a decision record.
 
 ## 2. The tests: the failing runs and the passing run
@@ -75,11 +75,11 @@ All 32 sites are bodies or declared types in the one library's component, plus o
 - **The factory.** The twin `__builtinFactory1` (`:2420`) and `__builtinFactory2` (`:2809`) each declare their own array type.
 - **An immutable `put`.** No immutable array type in the library declares `put`: from `:1990` to `:2470` the only `put` lines are `Array`'s declaration and the two subarrays' bodies (`NativeArray.fss:32-41` has none either).
 - **Two parallel calls of type `()`.** `do … also do …` is used in the library at `Library/QuickSort.fss:40-44`, `Library/CovariantCollection.fss:53`, `:67`, `:131` and `Library/RangeInternals.fss:1240`, `:1452`, `:1476`.
-- **A descending sequential loop.** `Library/String.fss:201` (`seq(sequence.indices.reverse)`) and `Library/QuickCheck.fss:1129` (`seq(sortedfreqmap.reverse)`). `Library/Shuffle.fss:23` writes the same strided form as `SUFFIX_SUM` did (`seq((|a| - 1):-1:-1)`), in a component outside the distance's units; it is not edited (row 661). In `SUFFIX_SUM`'s own file the strided form occurred only at `SUFFIX_SUM`.
+- **A descending sequential loop.** `Library/String.fss:201` (`seq(sequence.indices.reverse)`) and `Library/QuickCheck.fss:1129` (`seq(sortedfreqmap.reverse)`). `Library/Shuffle.fss:23` writes the same strided form as `SUFFIX_SUM` did (`seq((|a| - 1):-1:-1)`), in a component outside the distance's units; it is not edited (R-661). In `SUFFIX_SUM`'s own file the strided form occurred only at `SUFFIX_SUM`.
 - **`Just` of an element.** `List`'s `left` and `right` (`Library/List.fss:258-263`), and the ranges' `left` and `right`, declared `Maybe[\I\]` (`Library/FortressLibrary.fsi:2166-2167`).
 - **Raising where an integer result has no value.** `throw NegativeLength` (`Library/FortressLibrary.fss:4201`, String's `^`), `throw IndexOutOfBounds…` (`:4183`), and the exceptions declared at `:1651-1720`. The library uses `fail("…")` for its internal errors (`:3959`, `:4375`).
 
-No earlier rung repaired rows 606 or 635. For the arrays' slips, `explorations/reviews/array-forks-now.md` section 3 lists the same nine in this file and no others.
+No earlier rung repaired R-606 or R-635. For the arrays' slips, `explorations/reviews/array-forks-now.md` section 3 lists the same nine in this file and no others.
 
 ## 4. What the specification settles
 
@@ -90,7 +90,7 @@ No earlier rung repaired rows 606 or 635. For the arrays' slips, `explorations/r
       Fraction(1,0) raises ZeroDivisionError: Fraction(1, 0)
 
 - **Item 42 and the arrays.** The text says nothing of these bodies (provenance, spec). `also.tex` settles the type of a parallel `do`: `()`.
-- **Ranges.** `ranges.tex`, "Ranges", calls a range expression "a special kind of `Generator`", useful "for controlling a `for` loop", strided ranges included (`Specification/basic/expressions/ranges.tex:37-40`, `:66-73`). The api's strided `:` declares a `Range`, which extends no `Generator` (row 661).
+- **Ranges.** `ranges.tex`, "Ranges", calls a range expression "a special kind of `Generator`", useful "for controlling a `for` loop", strided ranges included (`Specification/basic/expressions/ranges.tex:37-40`, `:66-73`). The api's strided `:` declares a `Range`, which extends no `Generator` (R-661).
 
 ## 5. Programs run old against new
 
@@ -116,7 +116,7 @@ Each program is run with `explorations/coordinator/tools/old-fortress.sh /home/u
       new: ProbePut.fss:8:5-17: Cannot find definition for method put given receiver __ImmutableSubArray1[\ZZ32,0,2,0,3\]
 
 - **The transposed matrix.** `TransposedMatrixAndFreeze` (section 2): the old code stops at `mt.add`, the new code returns values.
-- **`ProbeBigDiv`, old only.** `big(1) DIV big(0)` in a `try` catching `Exception` ends the run with `Caused by: java.lang.ArithmeticException: BigInteger divide by zero` (`ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/BigNum.java:158-160`). This is row 336's defect for the unbounded `ZZ`, and the reason the repair throws before dividing (decision 1).
+- **`ProbeBigDiv`, old only.** `big(1) DIV big(0)` in a `try` catching `Exception` ends the run with `Caused by: java.lang.ArithmeticException: BigInteger divide by zero` (`ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/BigNum.java:158-160`). This is R-336's defect for the unbounded `ZZ`, and the reason the repair throws before dividing (decision 1).
 
 ## 6. The stages
 
@@ -137,7 +137,7 @@ The diff prints nothing: `#total 1`, `FortressLibrary 2`, `#crash none`.
         kind typecheck              156 -> 143    (-13)
         class I1                      1 -> 0      (-1)  integers in generic code: the bound AnyIntegral or none where Integral[\I\] is used
         class S1                     28 -> 29     (+1)  self type: a generic trait's self is not its type parameter
-        class R4                      2 -> 1      (-1)  StandardMinMax's (T,T) slip in bodies (row 421)
+        class R4                      2 -> 1      (-1)  StandardMinMax's (T,T) slip in bodies (R-421)
         class V1                     27 -> 25     (-2)  arrays: element type bounded by Number, which declares no arithmetic
         class V2                     32 -> 27     (-5)  arrays: a sized array's body or factory (sizes lost in joins and factories)
         class NM                      8 -> 7      (-1)  names the api does not declare (getters and methods of Range, String, Generator)
@@ -149,18 +149,18 @@ The diff prints nothing: `#total 1`, `FortressLibrary 2`, `#crash none`.
         crash new    decl	TraitDecl FortressLibrary.fss:2491:1-2605:2	TypeError	FortressLibrary.fss:2500:9: Missing parameter type for i
         crash new    decl	TraitDecl FortressLibrary.fss:2880:1-2993:2	TypeError	FortressLibrary.fss:2899:11: Missing parameter type for i
 
-The class rows come from `classify.py`'s fixed line ranges, which the edit shifted (row 577). For example, G1 +18 is the tuple comparisons falling into a stale range, not 18 new errors. The two crash rows are the same two crashes, one line and fifteen lines lower.
+The class rows come from `classify.py`'s fixed line ranges, which the edit shifted (R-577). For example, G1 +18 is the tuple comparisons falling into a stale range, not 18 new errors. The two crash rows are the same two crashes, one line and fifteen lines lower.
 
 Read by row and line instead. Each line of `tmp/rung-library-slips/dist-post/errors.tsv`, and each line number inside its message, was mapped back to the base through the diff of `Library/FortressLibrary.fss` and `.fsi` (Python's `difflib` over `git show 7fa767d48:<file>` and the tree's file). The result was compared with the landed list as a multiset of (unit, location, message): 33 landed rows have no match, and 1 row after the edit has none.
 
 - **Gone, the 32:**
-  - `:646`, `:651` (row 635); `:4140`, `:4141` (row 606).
+  - `:646`, `:651` (R-635); `:4140`, `:4141` (R-606).
   - `:2272`, `:2336` (the factory's callers); `:2381` (`put`); `:2712`, `:2730` (`mul`).
   - `:2782`, `:2783`, `:2784`: "No such method Matrix[\T,s1,s0\].add" (and `.subtract`, `.negate`).
   - `:4686` (`SUFFIX_SUM`'s `seq`).
   - The 19 "does not satisfy the corresponding bound Number": `Matrix` at `:2708`, `:2762`, `:2767`, `:2774`, `:2775`, `:2781`, `:2782`, `:2783`, `:2784`, `:2785`; `Vector` at `:2407`, `:2752` twice, `:2757` twice, `:2786` twice, `:2787` twice.
 - **Respelled, one site** (counted in both lists, so not a move): `__immutableFactory1`'s body at `:2432` (now `:2431`). Before: "Function body has type OR(ImmutableArray1[\T,0,s0\],ImmutableArray1[\T,b0,s0\]), but declared return type is ReadableArray1[\T,b0,s0\]." After: "… but declared return type is ImmutableArray1[\T,b0,s0\]." This is the size tested in a branch, which the checker does not learn inside the arm (array-forks-now.md, "None of the six", 3 sites). Its typecase arm (`:2435`, "The typecase clause, NatReflect.N[\0\], is unreachable.") stays.
-- **Stayed, among the sites this rung's edits come near:** the products' arithmetic on `T` in `mul` (`:2714`, `:2716`, `:2732`); the factories `vector` (`:2455`) and `matrix` (`:2816`); `matrix(v)`'s numeral (`:2819`, row 437); `__DefaultMatrix`'s storage size `s0 s1` (`:2768`); and `Vector`'s and `Matrix`'s bodies typed by the parent trait.
+- **Stayed, among the sites this rung's edits come near:** the products' arithmetic on `T` in `mul` (`:2714`, `:2716`, `:2732`); the factories `vector` (`:2455`) and `matrix` (`:2816`); `matrix(v)`'s numeral (`:2819`, R-437); `__DefaultMatrix`'s storage size `s0 s1` (`:2768`); and `Vector`'s and `Matrix`'s bodies typed by the parent trait.
 - **New sites:** none.
 
 No table is committed: the gate's tables on the merged tree are the record.
@@ -188,7 +188,7 @@ That is 527 tests, against 526 at batch 11's gate (`explorations/compile-ladder/
 None remain. The one sentence the change made false, `Specification/basic-lib/numbers.tex:471-472` at the base ("All of these methods simply return the argument if it is +∞, −∞, or 0/0"), is the one revised. What I searched:
 - `grep -rn 'return the argument\|simply return\|returns the argument'` over `Specification/basic`, `basic-lib`, `advanced`, `advanced-lib` and `appendices`: the other hits are about other operators.
 - Appendix I's mentions of `ceiling`, `truncate` and `__immutableFactory1` (`changes.tex:2865`, `:2930`): they stay true.
-- No `\revision` or `\note` names rows 606 or 635.
+- No `\revision` or `\note` names R-606 or R-635.
 
 One test message is now stale, in a file outside the ones this section edits. `ProjectFortress/tests/IntegerOrderNumerals.fss:60` says "ranges.tex, section \"Ranges\", a strided range: SUFFIX_SUM steps down from |x| - 2 to 0 by -1". SUFFIX_SUM still steps down from `|x| - 2` to 0, and the value the test asserts still holds, but it no longer loops over a strided range.
 
@@ -214,7 +214,7 @@ Not reached:
 1. **`QQ`'s raise is `throw DivisionByZero`, in the `then` arm of the existing guard.**
    - Ways not taken:
      - (b) `fail("…")`: the library's `FailCalled` with a message naming the value (as `strToInt`'s, `Library/FortressLibrary.fss:4375` now). A caller cannot catch it apart from every failed assertion.
-     - (c) Removing the guard so that `numerator(self) DIV denominator(self)` divides by zero. Under walk that ends the run with a raw `java.lang.ArithmeticException`, which no Fortress `catch` sees (row 336, and `ProbeBigDiv` for the unbounded `ZZ`).
+     - (c) Removing the guard so that `numerator(self) DIV denominator(self)` divides by zero. Under walk that ends the run with a raw `java.lang.ArithmeticException`, which no Fortress `catch` sees (R-336, and `ProbeBigDiv` for the unbounded `ZZ`).
      - (d) `IntegerOverflow`, Python's choice for a float infinity. The library raises it when a fixed-width result does not fit, not when a value has no integer.
      - (e) `RationalComparisonError`, which the text gives to comparisons (`opr-overview.tex:284`).
      - (f) Returning `Maybe[\ZZ\]` or `QQ`, which goes against item 44's declared `ZZ`.
@@ -239,19 +239,19 @@ Not reached:
 8. **`SUFFIX_SUM` iterates `seq((0 # (|x| - 1)).reverse)`.** Not taken:
    - Index arithmetic over `seq(0 # (|x| - 1))` with `i = |x| - 2 - j`, a step further from the team's descending loop.
    - A `while` loop over a mutable counter.
-   - Declaring the strided `:` a generator in the api. That is an api declaration in the ranges section (rung R's) and a range-design question (row 661).
+   - Declaring the strided `:` a generator in the api. That is an api declaration in the ranges section (rung R's) and a range-design question (R-661).
 9. **The rounding pins are `shouldRaise[\DivisionByZero\]`, one per method and value**, as the same file asserts a raise at `:31` (base) and as `StringPieces.fss:94` does. The floor, round and bracket cases sit beside ceiling and truncate, as the section asks. The concatenated string's pins keep their comparison with the flat form, asserted as a tuple against `Just`.
 10. **No decision record.** The section does not ask for one (the brief: "A decision record if your section asks for one"). This report holds the reasoning, and the Appendix I entry points to it.
 
 ## 10. Defects measured, each with its home
 
-- **The 32 sites** (rows 606 and 635, and the arrays' 28, which have no row): home 1, repaired. The stage is their test (section 6), beside three walk tests: `TransposedMatrixAndFreeze.fss` for the transposed methods' walk stop and the factory's callers, `StringPieces.fss` for row 606 and `NumberOrderListDeclarations.fss` for row 635.
+- **The 32 sites** (R-606 and R-635, and the arrays' 28, which have no row): home 1, repaired. The stage is their test (section 6), beside three walk tests: `TransposedMatrixAndFreeze.fss` for the transposed methods' walk stop and the factory's callers, `StringPieces.fss` for R-606 and `NumberOrderListDeclarations.fss` for R-635.
 - **`round` of an infinite or indefinite rational stopping walk at `odd`** (`ProbeRoundAll`): home 1, repaired by the same edit; `NumberOrderListDeclarations.fss:28`.
 - **`TransposedMatrix`'s `add`, `subtract` and `negate` stopping walk:** home 1; `TransposedMatrixAndFreeze.fss:29-31`.
-- **The unbounded `ZZ`'s `DIV` by zero raising a raw `java.lang.ArithmeticException` under walk** (`ProbeBigDiv`; `BigNum.java:158-160`): row 336's mechanism, at a third type. No gated test can pass while walk ends the run, so it is recorded as a note on row 336 (record.md), home 3's ledger form.
+- **The unbounded `ZZ`'s `DIV` by zero raising a raw `java.lang.ArithmeticException` under walk** (`ProbeBigDiv`; `BigNum.java:158-160`): R-336's mechanism, at a third type. No gated test can pass while walk ends the run, so it is recorded as a note on R-336 (record.md), home 3's ledger form.
 - **The one library's strided `:` declared `Range[\ZZ32\]`, which is not a generator, so the checker refuses `seq(a:b:c)`** (measured at `SUFFIX_SUM`'s landed site, `distance-sites.tsv:37`): deferred. The specification settles it (`ranges.tex`, "Ranges"), but no program compiles against the one library yet, so no gated test can show it. Recorded as a new row only, 661, with reproducer `none` (record.md).
 
 ## 11. Not done
 
 - `ProjectFortress/tests/IntegerOrderNumerals.fss:60`'s message still says "a strided range" (section 7). The file is outside the ones this section edits.
-- `Library/Shuffle.fss:23` keeps its strided `seq((|a| - 1):-1:-1)` (row 661). It is not a distance site and not this section's.
+- `Library/Shuffle.fss:23` keeps its strided `seq((|a| - 1):-1:-1)` (R-661). It is not a distance site and not this section's.

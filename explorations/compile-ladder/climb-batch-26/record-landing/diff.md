@@ -16,41 +16,41 @@
 
 ## POSITIONS
 
-- C27, P-159, made false: "Both sentences are to be revised, in the form of Appendix I, ... and the infinities are ordered. Row 672: that edit, which closes the row." becomes "Both sentences are revised, in the form of Appendix I, ... and the infinities are ordered (F-319). Row 672 closed with that edit."; decision unchanged. Ground: `3eabf8435` revised `opr-overview.tex`, "Comparisons Operators" (F-319); row 672 FIXED.
+- C27, P-159, made false: "Both sentences are to be revised, in the form of Appendix I, ... and the infinities are ordered. R-672: that edit, which closes the row." becomes "Both sentences are revised, in the form of Appendix I, ... and the infinities are ordered (F-319). R-672 closed with that edit."; decision unchanged. Ground: `3eabf8435` revised `opr-overview.tex`, "Comparisons Operators" (F-319); R-672 FIXED.
 
 ## The ledger
 
-- C31, row 846, made false: its notes add that a `self` declared `String` is taken by `getString()` (`:282`); the refusal's test path cut (F-299 names it). Ground: review finding C.
+- C31, R-846, made false: its notes add that a `self` declared `String` is taken by `getString()` (`:282`); the refusal's test path cut (F-299 names it). Ground: review finding C.
 
 ## PLAN
 
 - Rewritten, 10 lines: "Where we stand"'s Runs, live thread, Landed and Next (C35 to C38); N1 and N2 (C40); the phase's close (C41); the N5 line (C44, C48); the names line, with F-322 and item 360 (C45); climb batch 26's list opening (C64); his answers needed before the switch-over (C79). Also the headers of climb batches 23's and 24's lists, owed by none.
-- New, 11 lines: in phase 4, P-160's second step (C42), row 304's three forms (C46), row 440 (C47), `getProperty` at an empty name, with no row number yet (C49); seven under climb batch 26's list, for items 310 and 340 and 362 to 367 (C53, C54, C65 to C72).
-- Built, 5: climb batch 26's line cut to one line (C39); items 62 and 63 of "Pavol's answers" (C53, C54); X.skeptic.3, row 804 (C77); climb batch 24's Question 1 (C78).
-- Answered, 1: climb batch 13's line on row 672, by his P-159 of 2026-11-05 (C76).
+- New, 11 lines: in phase 4, P-160's second step (C42), R-304's three forms (C46), R-440 (C47), `getProperty` at an empty name, with no row number yet (C49); seven under climb batch 26's list, for items 310 and 340 and 362 to 367 (C53, C54, C65 to C72).
+- Built, 5: climb batch 26's line cut to one line (C39); items 62 and 63 of "Pavol's answers" (C53, C54); X.skeptic.3, R-804 (C77); climb batch 24's Question 1 (C78).
+- Answered, 1: climb batch 13's line on R-672, by his P-159 of 2026-11-05 (C76).
 - Stale, 1: gather.2 moved, each fix made at this landing (C63).
 - Cut to a pointer, 7: item 64 (C55, item 355), W.skeptic.1, W.skeptic.2, S.worker.1, S.worker.2, T.worker.2, T.worker.3 (C56 to C61, items 356 to 361).
 
 ## The review queue
 
 - C55, item 355, new, consequential: `System`'s two helpers on `systemOps`; no default on record; needed by before the switch-over's checker reads `System`.
-- C56, item 356, new, consequential: is `checkFancyRule` a rule of the language (row 894); no default on record; needed by the next rung that edits the checker's overloading check, set by the landing workflow.
-- C57, item 357, new, consequential: walk applies P-146's extender rule (row 893); default P-146's "walk is unchanged", as landed; needed by before P-160's second step, set by the landing workflow.
-- C58, C59, items 358 and 359, new, routine: the team's restart and P-159 (no default on record; as landed it stays); row 440's rewrite, told (as landed); no planned work, set by the landing workflow.
+- C56, item 356, new, consequential: is `checkFancyRule` a rule of the language (R-894); no default on record; needed by the next rung that edits the checker's overloading check, set by the landing workflow.
+- C57, item 357, new, consequential: walk applies P-146's extender rule (R-893); default P-146's "walk is unchanged", as landed; needed by before P-160's second step, set by the landing workflow.
+- C58, C59, items 358 and 359, new, routine: the team's restart and P-159 (no default on record; as landed it stays); R-440's rewrite, told (as landed); no planned work, set by the landing workflow.
 - C60, item 360, new, consequential: the `String` parameter divergence (F-322); default as landed, the step taken; needed by before the switch-over's names batch, set by the landing workflow.
 - C61, item 361, new, consequential: does item 332 cover climb batch 26's pairs; default as landed, not covered; needed by with item 332, before the batch that moves the rest of the 109, set by the landing workflow.
 - C65, item 362, new, consequential: a local function as a closure class (a) or a lifted method (b); default (a), as landed; no planned work, set by the landing workflow.
 - C66, item 363, new, routine: fork 18; default as landed; needed by with item 331, set by the landing workflow.
 - C67 to C70, items 364 to 367, new, routine: fork 22; the other forks; the points for his sight; microGPT's first compiled error; defaults as landed; no planned work, set by the landing workflow.
-- C71, C72, items 310 and 340: landed at the Fable judge's default; open in (b); needed by no planned work, set by the landing workflow. C73, item 331: `FlatString`'s two glue bindings stay for it. C74, item 284: row 804 fixed, its measurement due.
+- C71, C72, items 310 and 340: landed at the Fable judge's default; open in (b); needed by no planned work, set by the landing workflow. C73, item 331: `FlatString`'s two glue bindings stay for it. C74, item 284: R-804 fixed, its measurement due.
 - C75, the head: 78 open, 49 consequential, 29 routine; a group for climb batch 26's defaults.
 - Moved to (a): none.
 
 ## INDEX and the other notes
 
 - C87, `INDEX.md:569`: `PLAN.md:328` becomes PLAN's heading "Climb batch 9, listed for his review".
-- C84, C85, `map/compile-path-walkthrough.md:469`, `:475-476`: a local function compiles as a closure (`forLetFn`), but for three forms (row 304) and a varargs one (row 624) (F-320).
-- C86, `map/spec-to-implementation.md:201`: "but for four forms (F-320)"; status "interp works / comp partial"; rows 304, 624.
+- C84, C85, `map/compile-path-walkthrough.md:469`, `:475-476`: a local function compiles as a closure (`forLetFn`), but for three forms (R-304) and a varargs one (R-624) (F-320).
+- C86, `map/spec-to-implementation.md:201`: "but for four forms (F-320)"; status "interp works / comp partial"; R-304, R-624.
 
 ## Held
 
@@ -86,7 +86,7 @@
 - reset of the six record files to 61f1c6a93: done
 - words-subset.py: exit 1, information (P-159 adds "with", "f-319", "closed")
 - record.py apply final.apply: pass (F-322 added)
-- ledger-clarity/apply.py final.rewrite: pass (row 846)
+- ledger-clarity/apply.py final.rewrite: pass (R-846)
 - record.py check --base 61f1c6a93: pass
 - ledger.py check: pass
 - ledger.py landing-check 4d27fbcc5: pass

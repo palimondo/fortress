@@ -30,7 +30,7 @@ The hand rewrite names its tests by the pattern `*Atomic*Compiled`. The workflow
 - `NestedTryInnerCatch`, the only test of the claim on a nested `try`;
 - `ArrayStoreJUTest`, the only test of the mark for an empty element.
 
-Both patterns also take in tests of other claims: the atomic expression, a `var` field, and an atomic block at the end of a parallel arm. The hand pattern takes in two more: the test of exits out of a block, and one expected failure, `XXXLocalFunctionAtomicCompiled`, which records another defect (row 304, an `atomic` local function). A pattern makes the list of guards wrong in both directions: it drops real guards and adds tests that guard other things.
+Both patterns also take in tests of other claims: the atomic expression, a `var` field, and an atomic block at the end of a parallel arm. The hand pattern takes in two more: the test of exits out of a block, and one expected failure, `XXXLocalFunctionAtomicCompiled`, which records another defect (R-304, an `atomic` local function). A pattern makes the list of guards wrong in both directions: it drops real guards and adds tests that guard other things.
 
 The report that both rewrites cite names both dropped tests, and `AtomicNestedReadsKeptCompiled` too. It names them in its sections on the failing and passing runs and on what a read records. The hand rewrite cites only the section "What changed and why", which names no test. The workflow's rewrite cites the whole report.
 
@@ -40,11 +40,11 @@ On the compiled path, an `atomic` block runs as a software transaction. The tran
 
 ### Is it news?
 
-No. It says that the compiled path does what the specification asks of `atomic`. The rest is the design of the run-time code, for a worker who edits it. That worker needs the report's detail and its line numbers in any case. The one departure is row 984: a nested block can see a plain write that another thread of its outer block makes.
+No. It says that the compiled path does what the specification asks of `atomic`. The rest is the design of the run-time code, for a worker who edits it. That worker needs the report's detail and its line numbers in any case. The one departure is R-984: a nested block can see a plain write that another thread of its outer block makes.
 
 ### Is it a defect carried as text?
 
-Only in its last sentence, which repeats row 984. The rewrites add rows 322 and 1043, the limits of the atomic expression. Each row holds its own case and test.
+Only in its last sentence, which repeats R-984. The rewrites add R-322 and R-1043, the limits of the atomic expression. Each row holds its own case and test.
 
 ### What a worker does differently with it
 
@@ -52,16 +52,16 @@ Nothing found. A program that uses `atomic` is written the same way with or with
 
 ### Verdict
 
-Leaves FACTS, because its home holds it: the report of the step that built the compiled transaction, and rows 984, 322 and 1043 for its limits. It keeps 0 of its 1,900 characters. No other entry cites it.
+Leaves FACTS, because its home holds it: the report of the step that built the compiled transaction, and R-984, R-322 and R-1043 for its limits. It keeps 0 of its 1,900 characters. No other entry cites it.
 
 ### References
 
 1. Tests: `ProjectFortress/compiler_tests/` (`ls *Atomic*Compiled.test` lists 12; `ls Atomic*Compiled.test NestedAtomicAbortCompiled.test` lists 10); `ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrayStoreJUTest.java:228`, `testTwoTransactionsInitialiseOneElementOnce`.
 2. The report: `explorations/compile-ladder/rung-compiled-transaction/REPORT.md:38` (`AtomicNestedReadsKeptCompiled`), `:53-56` and `:92` (`NestedTryInnerCatch`), `:81-95` (`ArrayStoreJUTest`); its "What changed and why", `:11-20`, names no test.
 3. The rewrites: `evidence/pilot-2/round-1.md:80`; `evidence/pilot-workflow/chunks/pilot-1/final.apply:5`.
-4. Row 304: `explorations/fortress-gap-ledger.md:1005`. Row 984: `:978`.
+4. R-304: `explorations/fortress-gap-ledger.md:1005`. R-984: `:978`.
 
-## Shifted array views, and the one-line fix of row 808 (F-279)
+## Shifted array views, and the one-line fix of R-808 (F-279)
 
 ### The curator's questions: what is a shifted `Array2`, what goes wrong, and what has `Array3` to do with it
 
@@ -81,11 +81,11 @@ The coordinator ran this under walk. The last element of that slice, `[1,1]`, li
 
 The fix is one line, in that method: subtract the view's own base `(b0, b1)` in place of the new slice's `(bo0, bo1)`. The library's own rank-1 views already do this. The row records that its expected-failure test passes with the fix.
 
-`Array3` is a three-dimensional array. The step that found the defect fixed slices of `Array2` and `Array3` arrays based above zero (rows 793 and 794). `Array3`'s view has no slicing method of its own. It inherits the corrected one, so a shifted `Array3` slices right. The entry names `Array3` to say that the defect is `Array2`'s alone.
+`Array3` is a three-dimensional array. The step that found the defect fixed slices of `Array2` and `Array3` arrays based above zero (R-793 and R-794). `Array3`'s view has no slicing method of its own. It inherits the corrected one, so a shifted `Array3` slices right. The entry names `Array3` to say that the defect is `Array2`'s alone.
 
 ### Why the step did not fix it
 
-The step's brief named the slicing bodies that it could change, and put every other array body outside its scope. The worker found this defect beside them, filed it as row 808 with an expected-failure test, and stopped there.
+The step's brief named the slicing bodies that it could change, and put every other array body outside its scope. The worker found this defect beside them, filed it as R-808 with an expected-failure test, and stopped there.
 
 ### What it says
 
@@ -99,20 +99,20 @@ The row's own claim says too much. It says that every subscript of a shifted `Ar
 
 ### Is it a defect carried as text?
 
-Yes. Row 808 holds the claim, its test, the one-line fix and a way around. The fix is small, by the row and by the code: one line of the library.
+Yes. R-808 holds the claim, its test, the one-line fix and a way around. The fix is small, by the row and by the code: one line of the library.
 
 ### What a worker does differently with it
 
-A worker avoids slicing a shifted `Array2`. Row 808 gives the way around: slice the array before the shift, or shift a copy. Once the fix lands, nothing.
+A worker avoids slicing a shifted `Array2`. R-808 gives the way around: slice the array before the shift, or shift a copy. Once the fix lands, nothing.
 
 ### Verdict
 
-Leaves FACTS, because its home holds it: row 808 and the tests of slices at a base above zero. Row 808 itself ends with its one-line fix. It keeps 0 of its 766 characters.
+Leaves FACTS, because its home holds it: R-808 and the tests of slices at a base above zero. R-808 itself ends with its one-line fix. It keeps 0 of its 766 characters.
 
 ### References
 
 1. `Library/FortressLibrary.fss:3080-3087` (`SubArray2.subarray`, `index(on0 - bo0, on1 - bo1)`); `:2996-3000` (`Array2.subarray`, `o0-b0`); `:2982-2989` (`Array2.shift`); `Library/FortressLibrary.fsi:1576-1579` (the api's `shift`: "a new view of the same array").
-2. Row 808: `explorations/fortress-gap-ledger.md:871-880`. Its test: `ProjectFortress/tests/XXXArray2ShiftedSlice.fss`, whose first assert, `s[1,1] = 11`, holds.
+2. R-808: `explorations/fortress-gap-ledger.md:871-880`. Its test: `ProjectFortress/tests/XXXArray2ShiftedSlice.fss`, whose first assert, `s[1,1] = 11`, holds.
 3. `explorations/compile-ladder/rung-slices-list-equality/REPORT.md`, section 1, the last paragraph (the sibling defect; "Every other array body is outside this rung (the brief, \"Not yours\")"), and section 10.
 4. The run, at `cbb90b3fcb`, under walk with the skill's settings: `bin/fortress ShiftProbe.fss`, the program below. It printed `s[1,1] = 11, s[1,2] = 12, s[2,3] = 23`, then `t[0,0] = 23`, then `java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 6` at `t[1,1]`.
 
@@ -143,9 +143,9 @@ The entry makes three claims.
 - A `Matrix` view can give its own product. It overrides the method `mul`, and the library's juxtaposition `a b` and `a DOT b` on matrices call `mul`. Under walk the override needs no line in an api.
 - Under walk, two of the library's general views cost more than a view written for the case.
 
-Row 298, the row slice. A function applied to each row of a 64 × 16 matrix took 162 ms when each row came from the library's slice `m[i,:]`, and 32 ms through a six-line user view that reads the matrix in place. The library's slice builds a range, four sizes and two objects for each row, and reads through two objects, so the cost is the price of its generality, not a missing feature.
+R-298, the row slice. A function applied to each row of a 64 × 16 matrix took 162 ms when each row came from the library's slice `m[i,:]`, and 32 ms through a six-line user view that reads the matrix in place. The library's slice builds a range, four sizes and two objects for each row, and reads through two objects, so the cost is the price of its generality, not a missing feature.
 
-Row 299, the diagonal. A diagonal matrix held as a plain `Matrix` view makes `diag(v) m` run the library's general product. For an n × n diagonal times an n × c matrix, that product makes n · n · c multiplications, nearly all by zero, where n · c would do. It took 13 times as long as an operator that scales each row of `m` by one element of `v` at n = 16, and 58 to 63 times at n = 64. A `mul` override on the diagonal view costs the same as that operator.
+R-299, the diagonal. A diagonal matrix held as a plain `Matrix` view makes `diag(v) m` run the library's general product. For an n × n diagonal times an n × c matrix, that product makes n · n · c multiplications, nearly all by zero, where n · c would do. It took 13 times as long as an operator that scales each row of `m` by one element of `v` at n = 16, and 58 to 63 times at n = 64. A `mul` override on the diagonal view costs the same as that operator.
 
 What is slow: the library's general slice and general product, used where a special view would do. Against what: a hand-written view, or an override of `mul`. What to do: nothing now. The flat microGPT program already uses its own views, among them a row view and a diagonal with its own `mul`. Both timings are under walk, at a commit of 16 September 2026. The record holds no timing of either case on the compiled path, which is the path that counts for speed.
 
@@ -159,7 +159,7 @@ Partly. The idiom and the `mul` override are a choice among ways that a worker w
 
 ### Is it a defect carried as text?
 
-No. Rows 298 and 299 are design limits, costs and not bugs. Each holds its own timings and its way around.
+No. R-298 and R-299 are design limits, costs and not bugs. Each holds its own timings and its way around.
 
 ### What a worker does differently with it
 
@@ -169,14 +169,14 @@ A worker who needs an array in another shape writes a view object and, for a spe
 
 Shrinks to two sentences:
 
-"An array view is an object that extends an array trait, such as `Matrix`, and gives `get` and `put` over other storage, as the library's `TransposedMatrix` does. Under walk, a `Matrix` view that overrides `mul` gets its own product from juxtaposition and `DOT`, which call `mul`, and the library's own views cost more than a hand-written one (rows 298 and 299)."
+"An array view is an object that extends an array trait, such as `Matrix`, and gives `get` and `put` over other storage, as the library's `TransposedMatrix` does. Under walk, a `Matrix` view that overrides `mul` gets its own product from juxtaposition and `DOT`, which call `mul`, and the library's own views cost more than a hand-written one (R-298 and R-299)."
 
 It keeps 361 of its 1,117 characters.
 
 ### References
 
-1. Rows 298 and 299: `explorations/fortress-gap-ledger.md`, `grep -E '^\| (298|299) \|'`.
-2. `explorations/run-c4/probes/vocabulary/diag-override.md`, "Result" and "Timings against row 299".
+1. R-298 and R-299: `explorations/fortress-gap-ledger.md`, `grep -E '^\| (298|299) \|'`.
+2. `explorations/run-c4/probes/vocabulary/diag-override.md`, "Result" and "Timings against R-299".
 3. The program's views: `explorations/run-c4/src/FlatArrays.fss:36` (`Diag`, with `mul` at `:41`), `:67` (`RowView`).
 4. `git log -1 --date=short b176a4b79`: `2026-09-16`.
 5. `grep -n -i 'view' .claude/skills/fortress-repo/references/library.md` prints nothing.
@@ -208,7 +208,7 @@ No. Each line follows the specification's export rules.
 
 ### Is it a defect carried as text?
 
-No. Its last sentence points to the ellipsis refusal, which has its own entry and row 354. The hand rewrite added rows 355 and 357, two other apis that still depart in the same ways. Each row holds its case.
+No. Its last sentence points to the ellipsis refusal, which has its own entry and R-354. The hand rewrite added R-355 and R-357, two other apis that still depart in the same ways. Each row holds its case.
 
 ### What a worker does differently with it
 
@@ -247,9 +247,9 @@ Leaves FACTS, because its home holds it: the "Decisions" of the step's report, a
 
 **Why does `AnyList` exclude `String`, and what follows?** For the same reason, with `||`. A list's `||` appends two lists, and the library's `||` with a string on either side joins text. A value that was both a list and a string would match both declarations, and neither is more specific, so the overloading rules need the two types to exclude each other. It follows that a string is never a list. A `String` can be indexed by position, as a list can, but code written for `List` does not take a `String`, and `xs || "!"` always joins text: it writes the list out and appends `!`. The team's component wrote the exclusion on `String`'s side. The api cannot name `AnyList` without importing the `List` api, so the one library states the exclusion on `AnyList`'s side, and exclusion is symmetric.
 
-**What is row 607's defect, and is its fix small?** `FlatString.rangeContains(r, c)` asks whether the character `c` occurs inside the range `r`. It asks Java for the first `c` in the whole string, and then checks whether that position lies in `r`. A `c` before `r` hides a later `c` inside `r`. The coordinator ran it under walk: `"abca".rangeContains(3#1, 'a')` answers `false`, though the character at position 3 is `a`. The same miss reaches `'a' ∈ s` for a substring `s`, and `CatString`'s `rangeContains`, which asks its flat halves.
+**What is R-607's defect, and is its fix small?** `FlatString.rangeContains(r, c)` asks whether the character `c` occurs inside the range `r`. It asks Java for the first `c` in the whole string, and then checks whether that position lies in `r`. A `c` before `r` hides a later `c` inside `r`. The coordinator ran it under walk: `"abca".rangeContains(3#1, 'a')` answers `false`, though the character at position 3 is `a`. The same miss reaches `'a' ∈ s` for a substring `s`, and `CatString`'s `rangeContains`, which asks its flat halves.
 
-The fix is one line, which row 607 names: `BIG ∨ [i ← self.bounds[r]] (self.get(i) = c)`, that is, true if any position in `r` holds `c`. The step that found the defect did not make it, because the fix changes a value that walk prints, and that batch's rules left such a change to a row. A test pins the two wrong answers, so the fix also turns two of its asserts to the right values.
+The fix is one line, which R-607 names: `BIG ∨ [i ← self.bounds[r]] (self.get(i) = c)`, that is, true if any position in `r` holds `c`. The step that found the defect did not make it, because the fix changes a value that walk prints, and that batch's rules left such a change to a row. A test pins the two wrong answers, so the fix also turns two of its asserts to the right values.
 
 ### What it says
 
@@ -261,7 +261,7 @@ No. The specification asks a component to define every member of its api other t
 
 ### Is it a defect carried as text?
 
-Yes, in one sentence: `CatString`'s `rangeContains` carries row 607's miss. Row 607 already names that case, and its fix is one line.
+Yes, in one sentence: `CatString`'s `rangeContains` carries R-607's miss. R-607 already names that case, and its fix is one line.
 
 ### What a worker does differently with it
 
@@ -269,7 +269,7 @@ Nothing found. The general rule, to write `abstract` in an api on each member th
 
 ### Verdict
 
-Leaves FACTS, because its home holds it: the step's report, row 607 for the miss, and the skill for the rule. It keeps 0 of its 1,146 characters. Two other entries cite it, and need their pointer removed. Separately, row 607 can be fixed by its one line.
+Leaves FACTS, because its home holds it: the step's report, R-607 for the miss, and the skill for the rule. It keeps 0 of its 1,146 characters. Two other entries cite it, and need their pointer removed. Separately, R-607 can be fixed by its one line.
 
 ### References
 
@@ -278,7 +278,7 @@ Leaves FACTS, because its home holds it: the step's report, row 607 for the miss
 3. Juxtaposition: `Library/FortressLibrary.fsi:280-285` (`MultiplicativeRing`), `:289` (`Number extends { AnyAdditiveGroup, AnyMultiplicativeRing }`), `:2683-2686` (the string forms). The three refusals: `explorations/coordinator/CLIMB-BATCH-7.md:330`. The exclusion added to the api: commit `070ef39e54`; the team's clause: `git show a874948ac:Library/FortressLibrary.fss`, line 3956, `excludes {Number, Char, AnyMultiplicativeRing, AnyList}`.
 4. `Char` is an object: `ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:188`. The specification on the standard types: `Specification/basic/types-vals-vars.tex:571-591`, the sentence at `:590`. Symmetry: `Specification/basic/traits.tex:234-244`.
 5. `AnyList`: `Library/List.fsi:57`, `Library/List.fss:86`.
-6. Row 607: `explorations/fortress-gap-ledger.md`, `grep -E '^\| 607 \|'`. Why it was left: `explorations/compile-ladder/rung-string-slips/JUDGE.md`, section 2. The run: the program in the section on shifted array views printed `rangeContains(3#1, 'a') on abca = false`.
+6. R-607: `explorations/fortress-gap-ledger.md`, `grep -E '^\| 607 \|'`. Why it was left: `explorations/compile-ladder/rung-string-slips/JUDGE.md`, section 2. The run: the program in the section on shifted array views printed `rangeContains(3#1, 'a') on abca = false`.
 7. The specification's export rule: `Specification/basic/components/apis.tex:248-255`. The skill's rule: `.claude/skills/fortress-repo/references/library.md:43`.
 
 ## The export check and abstract members (F-297)
@@ -294,7 +294,7 @@ trait Shape                          trait Shape
 end                                  end
 ```
 
-**Is row 842 the reverse case, and does the specification allow it?** Yes to both. In row 842, the api declares a field and the component declares a getter:
+**Is R-842 the reverse case, and does the specification allow it?** Yes to both. In R-842, the api declares a field and the component declares a getter:
 
 ```
 (* in the api *)                     (* in the component *)
@@ -309,8 +309,8 @@ The compiled checker refuses this: 'different field x'. The specification allows
 
 - The component must declare each member that the api writes `abstract`, at the api's header, with a body or without one. This is the specification's text today: the revival wrote it into the export section on 25 October 2026. The Working Draft did not ask it. Not news today.
 - A field meets an abstract getter. This is the specification's reading of a field. Not news.
-- An api's field met by a component's getter is refused (row 842). This is news: a departure, and a checker defect.
-- Walk compares no component with its apis (row 841). This is news: a program can run under walk with an api that its component does not satisfy, and only the compiled check shows it.
+- An api's field met by a component's getter is refused (R-842). This is news: a departure, and a checker defect.
+- Walk compares no component with its apis (R-841). This is news: a program can run under walk with an api that its component does not satisfy, and only the compiled check shows it.
 - The 12 members once missing, and the compiler's library's 85, are the history of one step.
 - The function names and their lines are detail for a worker who edits the check.
 
@@ -324,28 +324,28 @@ Two sentences are, the two rows. The rest is the specification's text or history
 
 ### Is it a defect carried as text?
 
-Yes, two: row 842, whose fix looks small, and row 841, walk's missing check, which waits for walk to run the checker. Each row holds its case.
+Yes, two: R-842, whose fix looks small, and R-841, walk's missing check, which waits for walk to run the checker. Each row holds its case.
 
 ### What a worker does differently with it
 
-Nothing beyond the `fortress-repo` skill. Its library part already gives each rule of the check: a field, a getter written `abstract`, any other abstract member, and row 842's way around.
+Nothing beyond the `fortress-repo` skill. Its library part already gives each rule of the check: a field, a getter written `abstract`, any other abstract member, and R-842's way around.
 
 ### Verdict
 
-Leaves FACTS, because its home holds it: the specification's export section, the skill's library part, and rows 841 and 842. It keeps 0 of its 1,680 characters. One other entry cites it, and needs its pointer removed.
+Leaves FACTS, because its home holds it: the specification's export section, the skill's library part, and R-841 and R-842. It keeps 0 of its 1,680 characters. One other entry cites it, and needs its pointer removed.
 
 ### References
 
 1. `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:863-875` (`equalAbstractMember`, with the case of a getter met by a field), `:878-891` (`equalMember`, without the mirror case).
 2. `Specification/basic/traits.tex:721-723` (a field declaration is an abstract getter); `Specification/basic/components/source-code.tex:381-399` (abstract members, with the revision box), `:407-411` (a field satisfied by a getter).
-3. Rows 841 and 842: `explorations/fortress-gap-ledger.md`, `grep -E '^\| (841|842) \|'`; row 842's test `ProjectFortress/compiler_tests/XXXExportFieldByGetter.test`.
+3. R-841 and R-842: `explorations/fortress-gap-ledger.md`, `grep -E '^\| (841|842) \|'`; R-842's test `ProjectFortress/compiler_tests/XXXExportFieldByGetter.test`.
 4. The skill: `.claude/skills/fortress-repo/references/library.md:44-48`.
 
 ## The checker's refusal at a `comprises` clause with `...` (F-64)
 
 ### The curator's question: what it says, in two sentences
 
-The compiled checker refuses an api that declares a type extending a trait whose `comprises` clause holds `...`, even when the clause lists that type: `trait T comprises { O, ... }` beside `object O extends T` in one api is refused, 'Invalid comprises clause'. The specification's text allows this form, the team's two tests from 2009 expect the refusal, and declaring the extender in the component is the way around (row 354).
+The compiled checker refuses an api that declares a type extending a trait whose `comprises` clause holds `...`, even when the clause lists that type: `trait T comprises { O, ... }` beside `object O extends T` in one api is refused, 'Invalid comprises clause'. The specification's text allows this form, the team's two tests from 2009 expect the refusal, and declaring the extender in the component is the way around (R-354).
 
 ### What it says
 
@@ -357,20 +357,20 @@ Yes. It is a departure from the specification's text, and a conflict among the t
 
 ### Is it a defect carried as text?
 
-Yes, row 354. The refusal is one test in the checker, which asks only whether the file is an api and whether the parent's clause has `...`. Skipping the types that the clause lists is a small change. The team wrote both tests to expect the refusal: every test of the team's compiled folder that expects a static error carries the prefix `XXX`, 222 of them. The two tests must change with the fix, so the fix needs a ruling between those tests and the specification's text first. Row 357, the one library's `IntMap` api, meets the same refusal.
+Yes, R-354. The refusal is one test in the checker, which asks only whether the file is an api and whether the parent's clause has `...`. Skipping the types that the clause lists is a small change. The team wrote both tests to expect the refusal: every test of the team's compiled folder that expects a static error carries the prefix `XXX`, 222 of them. The two tests must change with the fix, so the fix needs a ruling between those tests and the specification's text first. R-357, the one library's `IntMap` api, meets the same refusal.
 
 ### What a worker does differently with it
 
-A worker who writes an api with such a clause declares the listed types in the component, not in the api. Row 354 gives this way around.
+A worker who writes an api with such a clause declares the listed types in the component, not in the api. R-354 gives this way around.
 
 ### Verdict
 
-Leaves FACTS, because its home holds it: row 354 holds the claim, the specification's sentences, the two tests and the way around. It keeps 0 of its 848 characters. Two other entries cite it, the entry on three lines of the api, which leaves too, and one more, which needs its pointer removed.
+Leaves FACTS, because its home holds it: R-354 holds the claim, the specification's sentences, the two tests and the way around. It keeps 0 of its 848 characters. Two other entries cite it, the entry on three lines of the api, which leaves too, and one more, which needs its pointer removed.
 
 ### References
 
 1. `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala:338-341`.
 2. The team's tests: `ProjectFortress/compiler_tests/XXX3q.test` with `ProjectFortress/test_library/Compiled3.q.fsi:12-15` (`trait T comprises { O, ... } end`, `object O extends T end`); `ProjectFortress/compiler_tests/XXX10p.test` with `Compiled10.pAPI.fsi:12-13` (`trait T comprises { S, ... } end`, `trait S extends T end`).
 3. The specification: `Specification/basic/traits.tex:161-165` and its draft note at `:288-294`; `Specification/basic/components/source-code.tex:400-406`.
-4. Rows 354 and 357: `explorations/fortress-gap-ledger.md`, `grep -E '^\| (354|357) \|'`.
+4. R-354 and R-357: `explorations/fortress-gap-ledger.md`, `grep -E '^\| (354|357) \|'`.
 5. The team's convention: of the 281 `.test` files in `ProjectFortress/compiler_tests/` at `a874948ac` (`git ls-tree`), 222 hold a `compile_err_equals` key with a message, and every one of them is named `XXX...`; no plain one is.

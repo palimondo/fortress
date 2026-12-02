@@ -1,4 +1,4 @@
-<!-- The probes of climb batch 28's planner, 2026-11-07 and 2026-11-08: Q2's two shapes of the compiled array store measured in a Java model on the compiled run time's own classes; row 929's sort made correct on a partial order, with the distance stage and the count stage before and after; the checker over `System` with rung S and with Q3's default; rung T's wall on today's tree; the compiled reader against walk's at the end of a file; the count of bindings. Written by the planner of climb batch 28 against `main` at `2436f6f25`, whose code is climb batch 27's landed code (`git diff --stat 29e52a3dc 2436f6f25 -- Library ProjectFortress Specification build.xml bin` prints nothing). -->
+<!-- The probes of climb batch 28's planner, 2026-11-07 and 2026-11-08: Q2's two shapes of the compiled array store measured in a Java model on the compiled run time's own classes; R-929's sort made correct on a partial order, with the distance stage and the count stage before and after; the checker over `System` with rung S and with Q3's default; rung T's wall on today's tree; the compiled reader against walk's at the end of a file; the count of bindings. Written by the planner of climb batch 28 against `main` at `2436f6f25`, whose code is climb batch 27's landed code (`git diff --stat 29e52a3dc 2436f6f25 -- Library ProjectFortress Specification build.xml bin` prints nothing). -->
 
 # Climb batch 28: the planner's probes
 
@@ -46,7 +46,7 @@ Not measured: several threads, contention and aborts; the cost of the library's 
 
 **To reproduce.** The model is 200 lines of Java; its loops are the four above, for example `for (int i = 0; i < s.size(); i++) s.put(i, s.get(i) + 1.0);`. Compile it against `ProjectFortress/build`, the model's `Transaction.java` into a folder of its own, and run each shape as `java -Xmx4g -cp <model>:<transaction copy>:ProjectFortress/build Q2Model <shape>` with `FORTRESS_THREADS=1`; the control leaves the copy off the class path.
 
-## Probe 2. Row 929: a sort that is correct on a partial order, and its time
+## Probe 2. R-929: a sort that is correct on a partial order, and its time
 
 **The defect, reproduced on `2436f6f25`.** The distance stage on the base tree (`explorations/coordinator/tools/distance/run.sh tmp/dist-base.txt tmp/dist-base`, 23:33:16, load 0.29):
 
@@ -114,7 +114,7 @@ The driver of climb batch 27's probe 3 (`CLIMB-BATCH-27.md`, section 5): `WorldF
 
 ## Probe 4. Rung T's wall on today's tree
 
-Row 733's form, the api `Q1ApiC` with `trait C abstract tag(self, n: ZZ32): String end` and its component compiled, then `TraitTableP.fss` with `trait D tag(self, s: String): String = s end` and `object O extends { C, D } tag(self, n: ZZ32): String = "c" end`, compiled with `-debug stacktrace`, in `/home/user/fortress-p28b`:
+R-733's form, the api `Q1ApiC` with `trait C abstract tag(self, n: ZZ32): String end` and its component compiled, then `TraitTableP.fss` with `trait D tag(self, s: String): String = s end` and `object O extends { C, D } tag(self, n: ZZ32): String = "c" end`, compiled with `-debug stacktrace`, in `/home/user/fortress-p28b`:
 
     Exception in thread "main" java.lang.RuntimeException: Not in the trait table: C
         at com.sun.fortress.scala_src.types.TypeAnalyzer.typeCons(TypeAnalyzer.scala:884)

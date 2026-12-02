@@ -15,25 +15,25 @@ By rung:
   - `AdditiveGroup` 2 (`:360`, `:363`); `Integral` 7 (`:691-693`, `:713`, `:722-724`);
   - `StandardMutableArrayType` 4 (`:2182`, `:2186`, `:2190`, `:2194` at the base; `:2185-2197` on main).
   - None came. The unconfined rule's 21 (18 Return Type Rule errors at `CMP`, three `CMP` bodies typed `Comparison`) are absent (`compile-ladder/rung-self-type/REPORT.md:86`).
-- **L, −2**: `:688`, `Integral`'s default `numerator` (P-146's thirtieth), and `:2525`, `Array2`'s `offset` (row 679).
+- **L, −2**: `:688`, `Integral`'s default `numerator` (P-146's thirtieth), and `:2525`, `Array2`'s `offset` (R-679).
 - **A, P and W, 0**, as the record said (`CLIMB-BATCH-14.md:33`). A's own stage: 85 to 85 by location and message (`rung-argument-context/REPORT.md:149`). W's: the sorted lists equal (`rung-walk-coverage/REPORT.md:173`).
-- **Row 488's `:130`** (`BIG LEXICO`, class BR) went on L's tree (85 to 82, `rung-library-followups/REPORT.md:128-142`) and on S's (85 to 55, `rung-self-type/REPORT.md:73-84`). It is back on the merged tree (the landed per-site list, line 46). Neither rung touched it: it is F-53's variation of 2 to 4 errors.
+- **R-488's `:130`** (`BIG LEXICO`, class BR) went on L's tree (85 to 82, `rung-library-followups/REPORT.md:128-142`) and on S's (85 to 55, `rung-self-type/REPORT.md:73-84`). It is back on the merged tree (the landed per-site list, line 46). Neither rung touched it: it is F-53's variation of 2 to 4 errors.
 
 **Against the record**: "about 54, the count 1" (`CLIMB-BATCH-14.md:34`). Met to the site; every per-rung expectation (`:30-33`) held.
 
 **The 54, by what each waits on** (line numbers are those of the landed per-site list, `compile-ladder/gate/distance-sites.tsv`):
 - **The arrays, 26:**
-  - row 685's first factories, 4 (lines 48, 49, 54, 55);
-  - row 686's norm, 1 (15);
+  - R-685's first factories, 4 (lines 48, 49, 54, 55);
+  - R-686's norm, 1 (15);
   - 14 bodies typed by their parent trait (24-37);
   - 3 sizes tested in a branch (38, 39, 44);
   - 2 export errors (2, 4);
-  - row 678's `Col` and `Row`, 2 (9, 11).
-- **His other items, 12:** the integer power 6 (16, 17, 21-23, 45); item 38's `String` pairs 3 (3, 7, 8); row 634's list half 1 (20); item 46's fused arm 1 (43); row 631's `embiggen` 1 (10).
-- **The `where` clauses, 12:** row 433, 6 (5, 6, 50-53); row 636, 4 (12-14, 47); row 436, 2 (40, 41).
-- **Row 425, 3** (18, 19, 42). Rung A's retry does not reach them: the two `BIG MIN` sites are F-bounded, which the retry leaves refused (`rung-argument-context/REPORT.md:115`).
-- **Row 488, 1** (46).
-- **Hidden** behind the two crash rows, unchanged but for their lines: `__bigOperator`'s body (`:1312-1316`) and `Array3` (row 680, `:2886-2999`) (`climb-batch-14/gate/summary.txt:119-122`).
+  - R-678's `Col` and `Row`, 2 (9, 11).
+- **His other items, 12:** the integer power 6 (16, 17, 21-23, 45); item 38's `String` pairs 3 (3, 7, 8); R-634's list half 1 (20); item 46's fused arm 1 (43); R-631's `embiggen` 1 (10).
+- **The `where` clauses, 12:** R-433, 6 (5, 6, 50-53); R-636, 4 (12-14, 47); R-436, 2 (40, 41).
+- **R-425, 3** (18, 19, 42). Rung A's retry does not reach them: the two `BIG MIN` sites are F-bounded, which the retry leaves refused (`rung-argument-context/REPORT.md:115`).
+- **R-488, 1** (46).
+- **Hidden** behind the two crash rows, unchanged but for their lines: `__bigOperator`'s body (`:1312-1316`) and `Array3` (R-680, `:2886-2999`) (`climb-batch-14/gate/summary.txt:119-122`).
 
 **The count, 1 to 1.** The table is byte-equal to 13b's: `#total 1`, its error 'Missing parameter type for i', moved from `:1311` to `:1314` by L's three `numerator` lines; the verdict is `COUNT SAME 1, declared L: 1` (`summary.txt:112`). The record's reading held. Walk refuses `body(i: I)` on an unwritten list comprehension, '(i:BOTTOM)', and on a map comprehension, '(i:(ZZ64,BOTTOM))' (`rung-library-followups/REPORT.md:41-56`). So L held the line by the section's own rule (`CLIMB-BATCH-14.md:188`). The stage took 303 s on L's tree (`REPORT.md:114`) and under 5 minutes in the gate (transcript `ad9348a7`: started 05:22:54, done by 05:27:34), against the 900 s limit. The distance stage took 1,714 s, `FortressLibrary` 954 s, against 13b's 2,246 s and 1,318 s (`gate/distance.txt:28`).
 
@@ -96,7 +96,7 @@ With two slots and the workers first, each skeptic waited after its worker ended
 
 ### 3. The tail
 
-- **The gather** (460K, 24 min) applied L, A, P, W, S in `changes.tex`'s order and said why (`climb-batch-14/RECORD.md:20-35`); no conflict; the merged tree's tests 'OK (27 tests)' and 'OK (57 tests)' (`:40-47`); rows 703 to 710 opened, 8 closed (`:58-76`); 12 of 23 notes refused (gather.2, `:144-160`); F-220 to F-225 folded; gather.1, the script's retired handover.
+- **The gather** (460K, 24 min) applied L, A, P, W, S in `changes.tex`'s order and said why (`climb-batch-14/RECORD.md:20-35`); no conflict; the merged tree's tests 'OK (27 tests)' and 'OK (57 tests)' (`:40-47`); R-703, R-704, R-705, R-706, R-707, R-708, R-709, R-710 opened, 8 closed (`:58-76`); 12 of 23 notes refused (gather.2, `:144-160`); F-220 to F-225 folded; gather.1, the script's retired handover.
 - **The merged-diff review** (399K, 18 min) found no blocking code, read both defect fixes in their makers' transcripts, corrected four places (`cf40fd6a1`), and added review.1, review.2 and review-routed.1 (`coordinator/PLAN.md:700`, `:753`, `:754`).
 - **The gate** (131K) ran once, green: `testFast` 1,945 in 48 suites, the compiler track 1,118 to 1,173 (S 13, A 26, P 15, W's skeptic 1); `testSystem` 580 to 604 (L 4, A 1, P 14, W 5); `testSpecData` 130; 42 of 42 `atomic` runs; no ladder or microGPT phase moved. Its `# machine` line still reads `FORTRESS_THREADS=1` (`summary.txt:69`), batch 11's finding 8.
 - **The commit** (128K, 6 min): both microGPT quick walk checks 7 of 7 PASS, 56 s and 47 s (`summary.txt:123-126`); the PDF rebuilt, 676 pages; F-53's 85 to 54; pushed to the three branches; the five worktrees removed (`7c2c7cd4b`'s message).
@@ -127,8 +127,8 @@ As in `reviews/batch-13-review.md`: each rung's commit, `REPORT.md` and `SKEPTIC
 **Standard 3.**
 - P-146: built. The 29 sites went, the signatures are plain and the 21 false errors absent; an extender at another type is refused (`XXXSelfTypeExtenderWrong`); the library text and walk are unchanged (`ant testSystem` 146, 149, 141, 144, `REPORT.md:69`).
 - The coordinator's default (`CLIMB-BATCH-14.md:86`): built and measured. `Containment` checks with no error at any stage (`REPORT.md:105`). It is routed as S.worker.1 (`PLAN.md:751`).
-- Row 695: its reproducer is gated. The skeptic bounded it to an object-typed parameter (F3, `SKEPTIC.md:74-80`), and review-routed.1 owes the trait-type test.
-- Rule (b) newly refuses the team demo's `generator` (row 710) and `PureList`'s `List` (row 355) under either reading (`REPORT.md:105`). No gated test reads either.
+- R-695: its reproducer is gated. The skeptic bounded it to an object-typed parameter (F3, `SKEPTIC.md:74-80`), and review-routed.1 owes the trait-type test.
+- Rule (b) newly refuses the team demo's `generator` (R-710) and `PureList`'s `List` (R-355) under either reading (`REPORT.md:105`). No gated test reads either.
 - `Disambiguator.java` is outside the section's file list (`CLIMB-BATCH-14.md:124-130`). The section's own text asks for that edit (`:118`), and it was reported (`RECORD.md:233-234`).
 - **Readings he has not seen.** S.worker.1 names only the mixin default. Three readings are written into normative text with no entry:
   - A trait whose clause lists only `...` counts as having no clause for rule (a). This is the worker's decision 3 (`REPORT.md:120`), which the skeptic's `9a2cc93af` wrote into `var-ref.tex:70` and `traits.tex:285-286`. Nothing measured moves.
@@ -139,7 +139,7 @@ As in `reviews/batch-13-review.md`: each rung's commit, `REPORT.md` and `SKEPTIC
 
 ### Rung A, `0856f3e6a`
 
-**What landed.** The retry, run when the attempts keep none (`scala_src/typechecker/impls/Functionals.scala:741`, `:850-924`; `writesStaticArgs` at `:915`, the skeptic's `273f8e5b3`); the inference chapter's list of contexts (`Specification/basic/inference.tex:148-154`), a new paragraph (`:191-222`) and the item; Appendix I "The contexts that give a call an expected type" amended (`changes.tex:2046`); the skeptic's row-425 boxes, two outside the files (`reductions.tex:38-44`, `changes.tex:1056-1060`; `07f8b31bc`).
+**What landed.** The retry, run when the attempts keep none (`scala_src/typechecker/impls/Functionals.scala:741`, `:850-924`; `writesStaticArgs` at `:915`, the skeptic's `273f8e5b3`); the inference chapter's list of contexts (`Specification/basic/inference.tex:148-154`), a new paragraph (`:191-222`) and the item; Appendix I "The contexts that give a call an expected type" amended (`changes.tex:2046`); the skeptic's R-425 boxes, two outside the files (`reductions.tex:38-44`, `changes.tex:1056-1060`; `07f8b31bc`).
 
 **Standard 1.** `var-ref.tex:38-40`, the context of the function call. The text's guarantee was false where the kept declaration's result does not fit (`SkPassedOver`) and now reads as P-49 does (`SKEPTIC.md:93`). The multifix choice follows `chained-multifix.tex` (`SKEPTIC.md:120`).
 
@@ -149,7 +149,7 @@ As in `reviews/batch-13-review.md`: each rung's commit, `REPORT.md` and `SKEPTIC
 - P-51 wide: built, with the two pins promoted. P-49 holds (`InferCallArgumentKeepsFit`).
 - Forks 2, 4 and 5 are built as the patch has them. The skeptic's fix makes a written-argument call instantiate the enclosing declaration, by P-51's definition (A.worker.2, `PLAN.md:744`).
 - **Beyond the probe's measure, three reaches:**
-  - Row 425's plain-bounded half: a reduction's big operator takes the expected type (A.worker.1, `PLAN.md:743`).
+  - R-425's plain-bounded half: a reduction's big operator takes the expected type (A.worker.1, `PLAN.md:743`).
   - A program the base accepted now runs the multifix declaration in place of the binary one: `mk() OPLUS mk() OPLUS mk()`, old 'binary', new 'multifix' (`SKEPTIC.md:118-126`; `ProjectFortress/compiler_tests/InferCallArgumentMultifix`). PLAN names it only as walk's difference inside A.worker.3 (`PLAN.md:745`), not as a compiled program whose value changed.
   - A normative paragraph beyond the list, `inference.tex:191-222`, a reserved point (`RECORD.md:212`). It has no PLAN line.
 - No site moved and no ladder file moved (`REPORT.md:147-151`).
@@ -158,7 +158,7 @@ As in `reviews/batch-13-review.md`: each rung's commit, `REPORT.md` and `SKEPTIC
 
 ### Rung L, `604d0e23c`
 
-**What landed.** `Array2`'s `offset` in `Array1`'s statement form (`Library/FortressLibrary.fss:2528-2535`); `numerator` on each integer type, bodies at `:812`, `:905`, `:985` and `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:470`, api lines at `Library/FortressLibrary.fsi:527`, `:580`, `:638` and `FortressBuiltin.fsi:170`, `Integral`'s default removed; `NodeIM`'s `SYMDIFF` with a singleton (`Library/IntMap.fss:570-572`); the skeptic's `IntMapSymdiffManyEntry`, and `IntMapUplusSingleton` with row 704 (`SKEPTIC.md:72-78`).
+**What landed.** `Array2`'s `offset` in `Array1`'s statement form (`Library/FortressLibrary.fss:2528-2535`); `numerator` on each integer type, bodies at `:812`, `:905`, `:985` and `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:470`, api lines at `Library/FortressLibrary.fsi:527`, `:580`, `:638` and `FortressBuiltin.fsi:170`, `Integral`'s default removed; `NodeIM`'s `SYMDIFF` with a singleton (`Library/IntMap.fss:570-572`); the skeptic's `IntMapSymdiffManyEntry`, and `IntMapUplusSingleton` with R-704 (`SKEPTIC.md:72-78`).
 
 **Standard 1.** `basic-lib/basic-integers.tex:667-668` stays true. The text is silent on `IntMap`.
 
@@ -166,44 +166,44 @@ As in `reviews/batch-13-review.md`: each rung's commit, `REPORT.md` and `SKEPTIC
 
 **Standard 3.**
 - P-146's thirtieth site: cleared.
-- Item 47's `body(i)`: written, run under walk, refused, and held, as the section asks (`REPORT.md:28-66`). It became row 703 and item 53 (`PLAN.md:307`).
+- Item 47's `body(i)`: written, run under walk, refused, and held, as the section asks (`REPORT.md:28-66`). It became R-703 and item 53 (`PLAN.md:307`).
 - **Not yet before him:** the four api lines, "an extension for you to judge" (`CLIMB-BATCH-14.md:87`), and the two pins of `IntMapSymdiffSingleton.fss:12-13` (`:89`; `REPORT.md:146-152`). Neither has a PLAN line (Part 4).
 
 **Verdict: in the spirit.**
 
 ### Rung P, `3ba2d005f`
 
-**What landed.** The POPL 2019 examples as tests, 15 walk and 12 compiled programs (`RECORD.md:177`); walk's power in a size with its refusals (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvalType.java:475-484`); the No Duplicates Rule on the non-strict relation (`Specification/advanced/overloading.tex:548-549`, callout `:561-569`) and its entry; the two sentences on walk's power corrected; the skeptic's `future.tex:259-261` and row 707's expected failure.
+**What landed.** The POPL 2019 examples as tests, 15 walk and 12 compiled programs (`RECORD.md:177`); walk's power in a size with its refusals (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvalType.java:475-484`); the No Duplicates Rule on the non-strict relation (`Specification/advanced/overloading.tex:548-549`, callout `:561-569`) and its entry; the two sentences on walk's power corrected; the skeptic's `future.tex:259-261` and R-707's expected failure.
 
 **Standard 1.** The grammar's `IntExpr ^ IntVal` (`concrete-syntax.tex:546`), `constant.tex:26-29` and the kinds (`trait-parameters.tex:98-105`); both papers' rule (`Papers/Types/rules.tick:158-162`; POPL 2019 Fig. 5).
 
 **Standard 2.** `Int.powExact`'s loop (`interpreter/glue/prim/Int.java:369-383`), with `Naming.sizeOp`'s values. The checker's own `equiv` duplicate check (`OverloadingChecker.scala:439-446`).
 
 **Standard 3.**
-- P-26 governs the restatement. Row 676's named repair is built; the negative exponent is refused, as the section says (`CLIMB-BATCH-14.md:227`), and put to him for sight (P.worker.2, `PLAN.md:748`). R4 is filed as row 706; rows 444 and 697 have no room for a note (P.worker.1, `PLAN.md:747`).
+- P-26 governs the restatement. R-676's named repair is built; the negative exponent is refused, as the section says (`CLIMB-BATCH-14.md:227`), and put to him for sight (P.worker.2, `PLAN.md:748`). R4 is filed as R-706; R-444 and R-697 have no room for a note (P.worker.1, `PLAN.md:747`).
 - The skeptic's correction of `Specification/appendices/future.tex`, a file outside the section's list (`RECORD.md:222`), has no PLAN line.
-- The paths differ where the class loader stops with `NumberFormatException` and walk refuses with a message: row 675's family (`REPORT.md:200`).
+- The paths differ where the class loader stops with `NumberFormatException` and walk refuses with a message: R-675's family (`REPORT.md:200`).
 
 **Verdict: in the spirit.**
 
 ### Rung W, `f9fe5c874`
 
-**What landed.** Row 668 (`Library/Random.fss:179-182`, `:345`; api `Random.fsi:163`, `:165`, `:242`); row 669 (`Library/QuickCheck.fss:82`, its api line `QuickCheck.fsi:60` no longer `abstract`); `Constructor.definedBelow` and `coverParts` (`interpreter/evaluator/values/Constructor.java:479-570`) with three modifiers in `OverloadedFunction.java`; the traits chapter's sentence (`traits.tex:627-648` on main) and `revival-covering` amended (`changes.tex:2749`); the skeptic's rows 708 and 709, each with its expected failure.
+**What landed.** R-668 (`Library/Random.fss:179-182`, `:345`; api `Random.fsi:163`, `:165`, `:242`); R-669 (`Library/QuickCheck.fss:82`, its api line `QuickCheck.fsi:60` no longer `abstract`); `Constructor.definedBelow` and `coverParts` (`interpreter/evaluator/values/Constructor.java:479-570`) with three modifiers in `OverloadedFunction.java`; the traits chapter's sentence (`traits.tex:627-648` on main) and `revival-covering` amended (`changes.tex:2749`); the skeptic's R-708 and R-709, each with its expected failure.
 
 **Standard 1.** The functions chapter's "together cover" (`functions.tex:431-434`) and Welterweight's Covered rule (`Papers/Welterweight/static.tick:27-47`). The objects chapter is read through the box, as the section allowed.
 
 **Standard 2.** `overlapCoveredBy`'s shape, with `someBelow` and the two bounds shared by access. `coverParts` is a new splitter, not a copy, since `overlapPieces` never splits a type into its listed types (`OverloadedFunction.java:1028-1035`; `SKEPTIC.md:15`), so the section's "sharing its helpers ..., not by a copy" (`CLIMB-BATCH-14.md:261`) holds. Each library repair follows a line of its own file (`REPORT.md:206-210`).
 
 **Standard 3.**
-- P-147 built after rows 668 and 669, each test first. No library type, team test, demo or specification example is newly refused or accepted: a logging build over the suite, the 62 demos and 32 examples (`REPORT.md:136-161`), and the skeptic's 46 apis (`SKEPTIC.md:48`).
-- An unsettled search accepts: the worker's decision 2, with row 708, routed as W.skeptic.1 (`PLAN.md:749`). Row 665's half left out, as the record asks.
+- P-147 built after R-668 and R-669, each test first. No library type, team test, demo or specification example is newly refused or accepted: a logging build over the suite, the 62 demos and 32 examples (`REPORT.md:136-161`), and the skeptic's 46 apis (`SKEPTIC.md:48`).
+- An unsettled search accepts: the worker's decision 2, with R-708, routed as W.skeptic.1 (`PLAN.md:749`). R-665's half left out, as the record asks.
 - **Not yet before him:** the record's "Team declarations that W's library repairs change" (`CLIMB-BATCH-14.md:95`). No PLAN line (Part 4).
 
 **Verdict: in the spirit.**
 
 ### The global questions
 
-- **What the record promised, against what landed:** S 29 sites; A rows 455 and 535; L 2 sites with `body(i)` held; P the tests and rows 676 and 696; W rows 666, 668 and 669. The distance is 54 and the count 1. All held.
+- **What the record promised, against what landed:** S 29 sites; A R-455 and R-535; L 2 sites with `body(i)` held; P the tests and R-676 and R-696; W R-666, R-668 and R-669. The distance is 54 and the count 1. All held.
 - **The record's premises:** all held, the by-reading ones too (walk's refusal of `body(i)`, the 2 and 29 sites, no move from A, P and W). One premise of the workflow failed, the count stage's "20 s" (finding 3).
 - **Built twice:** no. No two rungs change one declaration (the merged-diff review's check 1, in its journal result).
 - **The library's way:** yes, in L and W, each body with its precedent. The extensions in this batch (L's four api lines; W's proxy lines and `AnyGen`'s line) have not reached him as such.
@@ -231,7 +231,7 @@ Ranked by what they cost or risk next. Each gives its home.
 
    Home: the script and manual, before batch 15. It is batch 13's miss 451 (V's 600 s wait) again, at a smaller cost.
 4. **Answered or built items still open in PLAN**, and its "Where we stand" a batch old (Part 4). Home: the coordinator's routing.
-5. **The ledger's routes:** row 425's claim is half false with no command to edit it (review.1). 12 notes were refused (gather.2), the fourth batch running. Home: his word on the tool (P.worker.1's entry).
+5. **The ledger's routes:** R-425's claim is half false with no command to edit it (review.1). 12 notes were refused (gather.2), the fourth batch running. Home: his word on the tool (P.worker.1's entry).
 6. **`batch-measures.py`'s builds per worker undercount.** Its `BUILD_SEG` needs the segment to start with `ant`, and the workers now build as the skill says, `nohup bash -c '( ant compileAll ) > log ...'`. It reads 0 for batch 14's workers and 2 for batch 13's, where the transcripts show 6 and about 11. Home: the tool.
 7. **One skill sentence is narrower than the text** (Part 3). Home: the skill writer.
 
@@ -320,12 +320,12 @@ Numbered on from `batch-13-review.md`'s 452. "Found by" names the first to catch
 
 Found inside the batch:
 - **The change wrong:** 453, S's widened reading resolved another api's raw header in the importer's names (skeptic S); 454, A's retry left a written-argument call out of the enclosing instantiation (skeptic A).
-- **A new rule's effect elsewhere:** 455, A's multifix choice in an accepted program (skeptic A); 456, A's reach into row 425 (worker A); 457, L's repair reaching two many-entry maps (skeptic L); 458, `MersenneTwister`'s `perturbed` stopping walk too (worker W); 459, rule (b) refusing the trips demo and `PureList` (worker S); 460, row 695 only at an object-typed parameter (skeptic S).
-- **Text claiming more than the paths do:** 461, A's "never passed over" (skeptic A); 462, P's Effect on duplicates and `future.tex` (skeptic P); 463, S's text narrower than its checker (skeptic S); 464, W's citation (skeptic W); 465, rows 665 and 695 left with false notes, and the gather's dropped precedent (the review, `cf40fd6a1`).
-- **The team's code, found by the rungs' probes:** 466, rows 703 to 710: workers 703 (L), 705 (A), 706 (P), 710 (S); skeptics 704 (L), 707 (P), 708 and 709 (W).
+- **A new rule's effect elsewhere:** 455, A's multifix choice in an accepted program (skeptic A); 456, A's reach into R-425 (worker A); 457, L's repair reaching two many-entry maps (skeptic L); 458, `MersenneTwister`'s `perturbed` stopping walk too (worker W); 459, rule (b) refusing the trips demo and `PureList` (worker S); 460, R-695 only at an object-typed parameter (skeptic S).
+- **Text claiming more than the paths do:** 461, A's "never passed over" (skeptic A); 462, P's Effect on duplicates and `future.tex` (skeptic P); 463, S's text narrower than its checker (skeptic S); 464, W's citation (skeptic W); 465, R-665 and R-695 left with false notes, and the gather's dropped precedent (the review, `cf40fd6a1`).
+- **The team's code, found by the rungs' probes:** 466, R-703, R-704, R-705, R-706, R-707, R-708, R-709, R-710: workers 703 (L), 705 (A), 706 (P), 710 (S); skeptics 704 (L), 707 (P), 708 and 709 (W).
 - **Process:** 467, five report writes refused (the skeptics, by the script's step); 468, `ledger.py`'s 12 refusals (the gather); 469, the count stage's 20 s (workers A and W).
 
-Found by this review: 470, the record's and the reserved points without a PLAN line (finding 1); 471, rows 706, 707, 709 and 710 without one; 472, S's three readings in normative text, unseen; 473, the script's and manual's "20 s" and "13 to 24 minutes"; 474, `batch-measures.py`'s build count; 475, the skill's self-type entry narrower than the text (Part 3); 476, PLAN's stale lines (Part 4).
+Found by this review: 470, the record's and the reserved points without a PLAN line (finding 1); 471, R-706, R-707, R-709 and R-710 without one; 472, S's three readings in normative text, unseen; 473, the script's and manual's "20 s" and "13 to 24 minutes"; 474, `batch-measures.py`'s build count; 475, the skill's self-type entry narrower than the text (Part 3); 476, PLAN's stale lines (Part 4).
 
 **Against the earlier notes.** 17 found inside the batch (453 to 469), 3.4 a rung, against batch 13's 9 a rung, with no restart and no ruling. By kind, the skeptics found most: both defects and four of the five text corrections. No test-first miss. Landed: no wrong value known. The known costs are rows and listed points.
 
@@ -335,13 +335,13 @@ At the landing, `7c2c7cd4b`, the rungs' reports listed five, each copied for the
 
 | File:line at `7c2c7cd4b` | The sentence | Made false by | On main |
 |---|---|---|---|
-| `.claude/skills/fortress-repo/references/revival-changes.md:114` | "Walk computes a sum, a difference and a product, and stops on a power (ledger row 676)." | P | rewritten: walk computes a power exactly and refuses a negative exponent |
+| `.claude/skills/fortress-repo/references/revival-changes.md:114` | "Walk computes a sum, a difference and a product, and stops on a power (ledger R-676)." | P | rewritten: walk computes a power exactly and refuses a negative exponent |
 | `references/interpreter.md:42` | "... provides no declaration with a body of its name at or below its parameter types." | W | rewritten: bodies that together cover; an unsettled search does not refuse |
 | `references/interpreter.md:52` | "leaves an inherited abstract method without a body at or below its parameter types" | W | rewritten: "that no bodies cover" |
-| `references/revival-changes.md:66` | "A declaration with a body of the method's name, whose parameter types are the abstract declaration's or below them, counts as defining the abstract method (ledger row 666). ... (ledger rows 668 and 669)." | W | rewritten: coverage, rows 708 and 709 |
+| `references/revival-changes.md:66` | "A declaration with a body of the method's name, whose parameter types are the abstract declaration's or below them, counts as defining the abstract method (ledger R-666). ... (ledger R-668 and R-669)." | W | rewritten: coverage, R-708 and R-709 |
 | `references/revival-changes.md:67` | the Reason's sentences on `Pairs`, `QuickCheck` and `MersenneTwisterInit` needing the allowance | W | rewritten: the rule of 2012 |
 
-I searched `.claude/skills/` at `7c2c7cd4b` for every rule the batch moved: the self type; the argument context; rows 425, 455, 666 to 669, 671, 676 and 696; the No Duplicates Rule; `numerator`; `SYMDIFF`. I found no other false sentence. `library.md:25` on `SUM` (row 425) stays true, since `SUM` is F-bounded and the retry leaves it refused.
+I searched `.claude/skills/` at `7c2c7cd4b` for every rule the batch moved: the self type; the argument context; R-425, R-455, R-666, R-667, R-668, R-669, R-671, R-676 and R-696; the No Duplicates Rule; `numerator`; `SYMDIFF`. I found no other false sentence. `library.md:25` on `SUM` (R-425) stays true, since `SUM` is F-bounded and the retry leaves it refused.
 
 On main at `01ff2e099` none of the five is false. One sentence of the writer's new text says less than the specification:
 - `references/revival-changes.md:84`, "`self` in a self-typed trait", Resolution: "a static parameter `X` of a trait `T` with no `comprises` clause".
@@ -362,7 +362,7 @@ Checked against main at `01ff2e099`, where PLAN and the ledger are as at `cf40fd
   - item 53, "No default on record beyond the held line";
   - review.2, "No default on record".
 
-  Each has a natural default, the line held and "the next rung that edits `revival-dispatch` names row 706", under a preamble that says "the default is what landed" (`:739`). This is batch 12's finding 4, a third time.
+  Each has a natural default, the line held and "the next rung that edits `revival-dispatch` names R-706", under a preamble that says "the default is what landed" (`:739`). This is batch 12's finding 4, a third time.
 
 ### What the record listed for him, and PLAN lacks
 
@@ -378,31 +378,31 @@ Checked against main at `01ff2e099`, where PLAN and the ledger are as at `cf40fd
 
 ### New rows
 
-Rows 703 to 710 (`RECORD.md:58-67`):
+R-703, R-704, R-705, R-706, R-707, R-708, R-709, R-710 (`RECORD.md:58-67`):
 - **With a line:** 703 (`PLAN.md:307`, `:741`), 704 (`:742`), 705 (`:745`), 708 (`:749`).
 - **Cited but not routed:** 706, only as the row a box should name (review.2, `:753`); 710, only as "stays refused" (`:751`).
 - **No line:** 707 and 709.
 
 The line each needs:
-- 706, walk's return-only type parameter at its bound: beside row 699, with phase 5's dispatcher (row 538).
+- 706, walk's return-only type parameter at its bound: beside R-699, with phase 5's dispatcher (R-538).
 - 707, the checker's duplicate check at one self position, the code generator stopping: the next checker rung on overloading.
-- 709, the checker's cover of two parameters through combinations: the next checker rung on `AbstractMethodChecker`, beside row 563.
-- 710, the trips demo refused by rule (b): no repair in the team's demo, or a demo edit. That is his to say, as for row 670's demos.
+- 709, the checker's cover of two parameters through combinations: the next checker rung on `AbstractMethodChecker`, beside R-563.
+- 710, the trips demo refused by rule (b): no repair in the team's demo, or a demo edit. That is his to say, as for R-670's demos.
 
 ### Answered or built items still open in PLAN
 
 - **"Where we stand"** (`PLAN.md:10-13`): the count and distance are 13b's, "Next" names batch 14.
 - **Item 12** (`:133-140`): "Batch 14, its record not yet drafted ... none chosen yet". It landed.
-- **Item 11's lines**, built and not marked: row 671 (`:123`, `604d0e23c`), row 676 (`:124`, `3ba2d005f`), row 696 and the POPL test rung (`:131-132`, `3ba2d005f`), row 695's reproducer (`:130`).
-- **Item 10's lines** for rows 665, 668 and 669 (`:120-121`): fixed or narrowed by W.
-- **Row 455's mentions** at rows 644 and 660 (`:115`, `:119`): fixed by `0856f3e6a`.
+- **Item 11's lines**, built and not marked: R-671 (`:123`, `604d0e23c`), R-676 (`:124`, `3ba2d005f`), R-696 and the POPL test rung (`:131-132`, `3ba2d005f`), R-695's reproducer (`:130`).
+- **Item 10's lines** for R-665, R-668 and R-669 (`:120-121`): fixed or narrowed by W.
+- **R-455's mentions** at R-644 and R-660 (`:115`, `:119`): fixed by `0856f3e6a`.
 - **Item 48** (`:291`): its part (b) is "a checker rung among batch 14's candidates". It was built by `0856f3e6a`.
 - **Item 51** (`:299`): answered as P-147 and built by `f9fe5c874`. Its "Default: as landed, walk's allowance" no longer holds.
 - **The review queue's item 1:** "Answered 2026-10-13, way 6 (P-146)" (`review-queue.md:16`), and now built by `1c32ccffd`.
 
 ### Notes not written
 
-12 of 23 (gather.2, `RECORD.md:144-160`); the review wrote short notes on rows 665 and 695; row 425's claim stays half false (review.1, `PLAN.md:700`). Home: the tool's routes (P.worker.1).
+12 of 23 (gather.2, `RECORD.md:144-160`); the review wrote short notes on R-665 and R-695; R-425's claim stays half false (review.1, `PLAN.md:700`). Home: the tool's routes (P.worker.1).
 
 ## What I did not do
 
@@ -422,19 +422,19 @@ In the order they need you, each with its default:
 3. **Rung S's three readings, now in the text.** A trait whose `comprises` clause lists only `...` counts as having none. Rule (b) checks a trait's `self` type. The term "self-type parameter". Default: as built.
 4. **`numerator` declared on each integer type**, four api lines, an extension for you to judge. Default: as landed.
 5. **Rung W's changes to team declarations** in `Random` and `QuickCheck`, with their api lines. Default: as landed.
-6. **Rung A's retry reaches a reduction's big operator** (row 425's half). Default: as built.
+6. **Rung A's retry reaches a reduction's big operator** (R-425's half). Default: as built.
 7. **Rung A's forks 2, 4 and 5**, with its skeptic's fix for written static arguments. Default: as built.
 8. **Rung A changes a compiled program you could run before.** Three chained `OPLUS` operands now run the multifix declaration, not the binary one. Rung A also added a new paragraph, `inference.tex:191-222`. Default: as built.
-9. **Walk gives an argument no expected type** (row 705). Default: the expected failure.
+9. **Walk gives an argument no expected type** (R-705). Default: the expected failure.
 10. **The argument context for a call without static arguments.** Default: as P-51 says, not reached.
-11. **Walk accepts where its coverage search does not settle** (row 708). Default: as built.
+11. **Walk accepts where its coverage search does not settle** (R-708). Default: as built.
 12. **A size's power at a negative exponent is refused** under walk; the compiled path computes none. For your sight; as built.
-13. **Row 703 against review-queue item 17.** Default: the row as filed.
-14. **Row 704, `IntMap`'s `UPLUS` with a one-entry map.** Default: today's value, pinned.
+13. **R-703 against review-queue item 17.** Default: the row as filed.
+14. **R-704, `IntMap`'s `UPLUS` with a one-entry map.** Default: today's value, pinned.
 15. **The element types of `Random`'s two proxies.** Default: no row until measured.
 16. **Two revival test pins changed** (`IntMapSymdiffSingleton`, `InferLoneUnionClosedTrait`). Default: as landed.
-17. **The ledger tool has no route for a reproducer cell, a long note or an open row's claim** (P.worker.1, gather.2, review.1: row 425's claim half false). Default: the coordinator's hand edit.
-18. **The script's retired handover** (gather.1); row 706 named in the dispatch text (review.2); the test owed for row 695 (review-routed.1). Default: the coordinator and the next rungs.
+17. **The ledger tool has no route for a reproducer cell, a long note or an open row's claim** (P.worker.1, gather.2, review.1: R-425's claim half false). Default: the coordinator's hand edit.
+18. **The script's retired handover** (gather.1); R-706 named in the dispatch text (review.2); the test owed for R-695 (review-routed.1). Default: the coordinator and the next rungs.
 
 Information:
 - Distance 85 to 54 and the count 1, as the record said, to the site. Cost 4.82M, 14 agents, 4 h 43 (the record said about 5.9M and 6 hours; batch 13 cost 7.22M).

@@ -1,6 +1,6 @@
 # Chunk l3: questions only a run can settle
 
-## Row 533: does the compiled checker still refuse a float base's numeral power, and over which tie?
+## R-533: does the compiled checker still refuse a float base's numeral power, and over which tie?
 
 **The question.** Against the one library at `d4d454f9d`, does the compiled checker refuse `10.0^(-5)` (`explorations/run-c4/src/MicroGptFlat.fss:18`) and `-(10.0^10)` (`:29`) as an ambiguous coercion? If it does, which two declarations of `^` tie? The candidates:
 
@@ -31,4 +31,4 @@ Read the `#unit component PowTie` line and its errors. One JVM, about 3 to 15 mi
 **What each answer does to the row.**
 
 - No error at `PowTie`: the claim is false at `d4d454f9d`. The row closes, with the commit that gave the ring and `RR64` their `AnyIntegral` powers (`5ad4a9957`) and, as its test, a compiled test of the three powers. Or it is rewritten as retired if no test can be added before the switch-over.
-- "Ambiguous coercion" naming two declarations: the claim is rewritten to name them. The notes keep the model lines (`MicroGptFlat.fss:18`, `:29`, `MicroGptFlatCheck.fss:16-18`) and row 391's call-site check.
+- "Ambiguous coercion" naming two declarations: the claim is rewritten to name them. The notes keep the model lines (`MicroGptFlat.fss:18`, `:29`, `MicroGptFlatCheck.fss:16-18`) and R-391's call-site check.

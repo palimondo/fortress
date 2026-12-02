@@ -2,7 +2,7 @@
 
 **Verdict: approved, with three required corrections.** The repair round did what the judge's ruling asked (`JUDGE.md` section 7). The four expected failures exist, fail today for the defect each names, and the first was shown red on a deliberate fix. The record now reports the reserved library stop as met and lifted. The Java, the library and the team tests are unchanged since the first judgement. My own differentials this round found no fault in the natives or in the new tests. They did find two things the record gets wrong or leaves without a home:
 - **The reach of the stop.** The body at `Library/RangeInternals.fss:989` does not only rely on wrapping "at the integer bounds". Every descending `NN32` or `NN64` range, the ordinary empty range `1:0` among them, reaches it. Its `.size` answered 0 on the base and raises `IntegerOverflow` after the edit (section 3, W01 and W08).
-- **Two measured defects with no gated home.** `MIN # 0` is the whole range on the base and raises after the edit and on the compiled path, where the specification says it is empty (W10, W11, C06). `|r|` of an `NN32` range fails the same `typecase` as row 452's `ZZ64` one (W13).
+- **Two measured defects with no gated home.** `MIN # 0` is the whole range on the base and raises after the edit and on the compiled path, where the specification says it is empty (W10, W11, C06). `|r|` of an `NN32` range fails the same `typecase` as R-452's `ZZ64` one (W13).
 
 These are corrections to the record and two small test additions, not a reason to drop the rung (section 6).
 
@@ -26,7 +26,7 @@ Every capture named below is under `explorations/compile-ladder/rung-overflow-na
 - **Instruction 4, row D.** The pair has the shape of `BoxDotSpellingsRungWLink.test` and `XXXBoxDotSpellingsRungW.test` (FACTS.md, "The `XXX` expected-failure mechanism in `compiler_tests/` and `library_tests/` can express a compile-stage failure only, and a run-time defect needs two `.test` files"). The control `probes/repair/SeqMidpointControl.fss` prints `PASS` compiled. The link test passes. The run test prints `REACHED`, then raises from `CompilerLibrary.countedseqloop` at `Library/CompilerLibrary.fss:377`, and is "Saw expected failure".
 - **My re-run** (`round2-xxx.txt`, 12:47 UTC, on `88dc06d41`): the three walk files stop exactly where the repair captures say, and the compiled pair gives the same two verdicts. `git status --short` over `default_repository`, `Library` and `ProjectFortress` is empty afterwards.
 - **Instruction 5.** My own grep of the four component names, and of the same names without `XXX`, over `ProjectFortress/` (including `src/com/sun/fortress/` whole, the build directory excluded) and `Library/`, in `.fss`, `.fsi`, `.test`, `.java`, `.scala` and `.xml`: each name occurs only in its own files. Nothing named `RangeBoundsRungO`, `SeqRangeTopRungO`, `RangeSizeZZ64RungO` or `SeqMidpointRungO` exists outside them.
-- **Instructions 6 and 7.** `record.md` has every change the ruling lists: the Measured and Still-open lines, 11,952 on row 427, the row 403 bullet, rows 450 to 453, the notes on 325, 315 and 326, the handover line and the gather paragraph. The `reportText` has the amended provenance block, sections 1, 9 and 13 to 17, and the new section 18.
+- **Instructions 6 and 7.** `record.md` has every change the ruling lists: the Measured and Still-open lines, 11,952 on R-427, the R-403 bullet, R-450, R-451, R-452, R-453, the notes on 325, 315 and 326, the handover line and the gather paragraph. The `reportText` has the amended provenance block, sections 1, 9 and 13 to 17, and the new section 18.
 - **Instruction 8.** `git diff 5c368175f...HEAD --stat` shows, beyond the first pass, only the six new test files and the rung's own directory.
 
 ## 2. The ten checks
@@ -40,12 +40,12 @@ Every capture named below is under `explorations/compile-ladder/rung-overflow-na
    - The deviation line cites the guard lines `NN32.java:105-126` and `UnsignedLong.java:106-127`.
    - The historical line names every file of the 2012 tree the net diff edits: the four glue classes, `intPrim.fss`, `longPrim.fss`, `HeapShakedown.fss`, and the renamed campaign test. The six new files are new, not historical.
    - No spec line cites `Specification/library/apis/`.
-3. **The recorded failure** is `probes/failure-preedit.txt` in `0e4d3214d`, a commit that touches no glue class. It shows "FAIL: row 379: ZZ32 MAX + 1 throws IntegerOverflow" with rc=1, and the two team tests failing on their new assertions.
+3. **The recorded failure** is `probes/failure-preedit.txt` in `0e4d3214d`, a commit that touches no glue class. It shows "FAIL: R-379: ZZ32 MAX + 1 throws IntegerOverflow" with rc=1, and the two team tests failing on their new assertions.
 4. **The diff** is unchanged since the first judgement, where I read it line by line. The signed half is `natives.patch` hunk for hunk. The unsigned half is the compiled helpers' tests. `SkNativeCheck-edit.txt` records 0 mismatches in 9,133,632 direct checks. The repair round's six files are tests only.
 5. **The precedent search** stands as verified in the first judgement. The rule-2 count is ten remaining natives, named. The repair round's test shapes follow `FixedWidthOverflowRungB.fss:1` and the two-file compiled shape.
 6. **The tests.** Each new file carries exactly one comment line, pointing at the rung's `REPORT.md`, and assert messages that carry specification lines only. Each exercises the defect its row names (section 1).
 7. **Competing declarations**: none (section 1, instruction 5).
-8. **`record.md`.** Rows 379, 427, 403, 326, 325 and 315 exist once each, and nothing is renumbered. The ledger's highest row is 448, so provisional 449 to 453 are the next free numbers. The tracked-path loop over `record.md` prints only `MISSING explorations/compile-ladder/rung-overflow-natives/REPORT.md`, which the gather writes from `reportText`. Its shorthand paths resolve, apart from suffix fragments and test names written without their directory. Two statements are wrong or incomplete: the reach of the `:989` stop, and row 450's reproducer E10 (section 8, correction 1).
+8. **`record.md`.** R-379, R-427, R-403, R-326, R-325 and R-315 exist once each, and nothing is renumbered. The ledger's highest row is 448, so provisional 449 to 453 are the next free numbers. The tracked-path loop over `record.md` prints only `MISSING explorations/compile-ladder/rung-overflow-natives/REPORT.md`, which the gather writes from `reportText`. Its shorthand paths resolve, apart from suffix fragments and test names written without their directory. Two statements are wrong or incomplete: the reach of the `:989` stop, and R-450's reproducer E10 (section 8, correction 1).
 9. **The homes.** Section 5.
 10. **The count table.** The rung's table is `probes/checker-count/after.txt:14`, `#total 62`, and `REPORT.md` section 11, `record.md` and the structured result all declare 62. The last landed table, `explorations/compile-ladder/climb-batch-6/followup-R/gate/checker-count.txt:14`, reads the same. No mismatch.
 
@@ -88,11 +88,11 @@ Two programs, both new this round. `Sk2RangeW.fss` runs walk only; the compiled 
 
 **What the differentials show.**
 - **The natives on these routes.** Walk on the edit agrees with the specification wherever the library computes no out-of-range intermediate (W02 to W07, W12, C01 to C05, C07 to C10).
-- **W01 and W08: the `:989` stop, at ordinary values.** `CompactFullScalarRange.size` computes `narrow(r-l+1)` before it tests emptiness (`Library/RangeInternals.fss:986-991`). For an unsigned range written high to low, `r-l` goes below zero. The base wrapped and then wrapped back to 0, the right answer. The edit raises. So the reliance the first judgement measured at `1:MIN` is reached, on `NN32` and `NN64`, by the most ordinary empty range there is. It is the same site and the same stop, lifted as reversible. The fix the red demonstration used, `if l > r then 0 else narrow(r-l+1) end` (`probes/repair/local-fix.sh`), answers 0 here too, by reading, so `XXXRangeBoundsRungO.fss:22-24` gates this body. What is wrong is the record's description: row 450, the FACTS "Measured" line, the row 403 bullet and the handover line all say "at the integer bounds". The logging pass met no `NN32` or `NN64` overflow in any test, demo or microGPT check (`probes/overflow-probe-summary-edit.txt`), so "nothing measured reaches it" still holds.
-- **W10, W11 and C06: `MIN # 0`, wrong on every path.** On the base, `sized1Range` builds `MIN:(MIN-1)`, and `MIN-1` wraps to the maximum, so `MIN # 0` is the whole range (W10 true, W11 and C06 run past a third element). After the edit it raises at `:1423`. The compiled run raises too, from the prelude's `#`, `lo : (lo+sz-1)` (`Library/CompilerLibrary.fss:446`, by reading). The specification says `a # 0` is the empty set (`Specification/basic/expressions/ranges.tex:64-65`, read `:40-70`). Row 450 has this only "by reading", as part of its fix. The fix `XXXRangeBoundsRungO` was shown red on, `lo+(ex-1)`, still overflows here (`MIN + -1`). So that file does not gate this defect: a repair that turns it green leaves `MIN # 0` raising.
-- **W13: row 452 is wider than `ZZ64`.** `CompactFullRange`'s `opr |self|` (`Library/FortressLibrary.fss:3874-3880`) has arms for `ZZ32` and its pairs and triples only. So an `NN32` range fails as a `ZZ64` one does, on the base and on the edit alike: this predates the rung. Row 452's first fix, "add the `ZZ64` arms", would turn `XXXRangeSizeZZ64RungO` green and leave `NN32` failing.
-- **C01 to C05 and C09: row 453 on more routes.** The compiled prelude splits at `z = lo+hi` (`Library/CompilerLibrary.fss:363`, `:377`, `:387`, `:395`, `:404`, `:414`). So a range near the minimum fails as one near the maximum does, and so do the parallel form and a small range whose bounds sum beyond `ZZ32`. Walk counts 3 in each.
-  - **Which outcome.** The specification settles the divergence against the compiled run (`ranges.tex:47`), and the repair is outside this rung. That is the prefix's fourth case, which row 453 already is.
+- **W01 and W08: the `:989` stop, at ordinary values.** `CompactFullScalarRange.size` computes `narrow(r-l+1)` before it tests emptiness (`Library/RangeInternals.fss:986-991`). For an unsigned range written high to low, `r-l` goes below zero. The base wrapped and then wrapped back to 0, the right answer. The edit raises. So the reliance the first judgement measured at `1:MIN` is reached, on `NN32` and `NN64`, by the most ordinary empty range there is. It is the same site and the same stop, lifted as reversible. The fix the red demonstration used, `if l > r then 0 else narrow(r-l+1) end` (`probes/repair/local-fix.sh`), answers 0 here too, by reading, so `XXXRangeBoundsRungO.fss:22-24` gates this body. What is wrong is the record's description: R-450, the FACTS "Measured" line, the R-403 bullet and the handover line all say "at the integer bounds". The logging pass met no `NN32` or `NN64` overflow in any test, demo or microGPT check (`probes/overflow-probe-summary-edit.txt`), so "nothing measured reaches it" still holds.
+- **W10, W11 and C06: `MIN # 0`, wrong on every path.** On the base, `sized1Range` builds `MIN:(MIN-1)`, and `MIN-1` wraps to the maximum, so `MIN # 0` is the whole range (W10 true, W11 and C06 run past a third element). After the edit it raises at `:1423`. The compiled run raises too, from the prelude's `#`, `lo : (lo+sz-1)` (`Library/CompilerLibrary.fss:446`, by reading). The specification says `a # 0` is the empty set (`Specification/basic/expressions/ranges.tex:64-65`, read `:40-70`). R-450 has this only "by reading", as part of its fix. The fix `XXXRangeBoundsRungO` was shown red on, `lo+(ex-1)`, still overflows here (`MIN + -1`). So that file does not gate this defect: a repair that turns it green leaves `MIN # 0` raising.
+- **W13: R-452 is wider than `ZZ64`.** `CompactFullRange`'s `opr |self|` (`Library/FortressLibrary.fss:3874-3880`) has arms for `ZZ32` and its pairs and triples only. So an `NN32` range fails as a `ZZ64` one does, on the base and on the edit alike: this predates the rung. R-452's first fix, "add the `ZZ64` arms", would turn `XXXRangeSizeZZ64RungO` green and leave `NN32` failing.
+- **C01 to C05 and C09: R-453 on more routes.** The compiled prelude splits at `z = lo+hi` (`Library/CompilerLibrary.fss:363`, `:377`, `:387`, `:395`, `:404`, `:414`). So a range near the minimum fails as one near the maximum does, and so do the parallel form and a small range whose bounds sum beyond `ZZ32`. Walk counts 3 in each.
+  - **Which outcome.** The specification settles the divergence against the compiled run (`ranges.tex:47`), and the repair is outside this rung. That is the prefix's fourth case, which R-453 already is.
   - **The gate.** For three elements, `parloop` hands over to `countedseqloop` at `:361`, by reading. That is the function the `XXXSeqMidpointRungO` pair raises from (`:377`), so the pair covers these routes, and Steele's `floorAverage` fixes both directions.
   - **The row's `#` fix.** C06 shows it is incomplete: `lo : (lo+(sz-1))` still computes `MIN + -1` for `MIN # 0`.
 
@@ -101,19 +101,19 @@ Two programs, both new this round. `Sk2RangeW.fss` runs walk only; the compiled 
 ## 4. The failure-mode question
 
 No loud failure becomes a quiet value. The rung turns quiet wraps into the catchable `IntegerOverflow`.
-- **The base's quiet wrong answers become loud.** `seq((MAX-2):MAX)` used to run past its top (row 451), and `MIN # 0` used to be the whole range (W10, W11). Both now raise.
-- **The base's quiet right answers also become loud.** These are the bodies that wrapped to the right answer (row 450, and W01 and W08). That is the reserved stop, listed for Pavol.
+- **The base's quiet wrong answers become loud.** `seq((MAX-2):MAX)` used to run past its top (R-451), and `MIN # 0` used to be the whole range (W10, W11). Both now raise.
+- **The base's quiet right answers also become loud.** These are the bodies that wrapped to the right answer (R-450, and W01 and W08). That is the reserved stop, listed for Pavol.
 
 ## 5. The homes of every defect measured in this rung
 
-- **Row 379, the eighteen natives: home 1.** `FixedWidthOverflowRungB.fss:26-48`, `:53-59`, `:64-70`, `intPrim.fss:31-32` and `longPrim.fss:31-32`, passing (`probes/pass-postedit.txt`; the first judgement ran them).
-- **Rows 450 to 453 (the first judgement's A to D): home 2.** Each is an `XXX` file that fails today for its defect (section 1).
+- **R-379, the eighteen natives: home 1.** `FixedWidthOverflowRungB.fss:26-48`, `:53-59`, `:64-70`, `intPrim.fss:31-32` and `longPrim.fss:31-32`, passing (`probes/pass-postedit.txt`; the first judgement ran them).
+- **R-450, R-451, R-452, R-453 (the first judgement's A to D): home 2.** Each is an `XXX` file that fails today for its defect (section 1).
 - **The `:989` reliance on descending `NN32` and `NN64` ranges (W01, W08): home 2, by site.** It is in `XXXRangeBoundsRungO.fss:22-24`. That assertion fails at the same body, and the emptiness-first fix answers these too. The record must describe it (correction 1).
 - **`MIN # 0` on walk (W10, W11, C06 walk): home 2, not yet in place.** Correction 2 adds its file.
-- **`MIN # 0` on the compiled path (C06 compiled).** It is the prelude's `#` at `:446`, which the one library replaces at the switch-over. The new file of correction 2 gates the one library's `#`. The prelude's `#` has no compiled gate of its own; recommended row 1 names it for the gather.
+- **`MIN # 0` on the compiled path (C06 compiled).** It is the prelude's `#` at `:446`, which the one library replaces at the switch-over. The new file of correction 2 gates the one library's `#`. The prelude's `#` has no compiled gate of its own; recommended R-1 names it for the gather.
 - **`|r|` of an `NN32` range (W13): home 2, not yet in place.** Correction 3 adds its assertion.
 - **Compiled split on the other routes (C01 to C05, C09): home 2.** It is the `XXXSeqMidpointRungO` pair, the same function by reading.
-- **E, F and G** of the ruling are notes on rows 325, 315 and 326, and they are in `record.md`. Row 427 is repaired with no gated home, and row 449 is a ledger row, both accepted by the judge.
+- **E, F and G** of the ruling are notes on R-325, R-315 and R-326, and they are in `record.md`. R-427 is repaired with no gated home, and R-449 is a ledger row, both accepted by the judge.
 
 ## 6. Why this is not a second refusal
 
@@ -125,7 +125,7 @@ The rung is right. Its natives match exact arithmetic. Its tests fail before the
   - The measured sites: `Library/RangeInternals.fss:1423` and `Library/FortressLibrary.fss:3877`, and `RangeInternals.fss:989`, which is reached also by any descending `NN32` or `NN64` range (`Sk2RangeW-walk-edit.txt`, W01 and W08).
   - Lifted as reversible by `explorations/coordinator/POSITIONS.md:120`, with `explorations/protocol.md:17-20`.
 - **"An edit to any file not named above"** (`CLIMB-BATCH-6.md:195`, `:203`): met by the six new test files, and by the one correction 2 adds. The prefix's home rule requires them. Lifted by `POSITIONS.md:120`.
-- **The rename of row 379's expected failure** (`ProjectFortress/tests/FixedWidthOverflowRungB.fss`): lifted by `POSITIONS.md:65`.
+- **The rename of R-379's expected failure** (`ProjectFortress/tests/FixedWidthOverflowRungB.fss`): lifted by `POSITIONS.md:65`.
 - **The assertions added to `intPrim` and `longPrim`** (`intPrim.fss:31-32`, `longPrim.fss:31-32`): lifted by `POSITIONS.md:81`.
 - **Not met.**
   - "A changed interpreter output or exit code its comparison does not account for": 0 of 413 changed (`probes/compare-normalised.txt`, last line).
@@ -135,25 +135,25 @@ The rung is right. Its natives match exact arithmetic. Its tests fail before the
 ## 8. Required corrections (the commit stage closes each)
 
 1. **The reach of the `:989` stop, in the record.**
-   - **Where.** In `record.md`: row 450's claim and reproducer, the FACTS "Measured" line (`:13`), the row 403 bullet (`:51`) and the handover line (`:78`). In `REPORT.md`: sections 9, 15 and 16 and the summary.
+   - **Where.** In `record.md`: R-450's claim and reproducer, the FACTS "Measured" line (`:13`), the R-403 bullet (`:51`) and the handover line (`:78`). In `REPORT.md`: sections 9, 15 and 16 and the summary.
    - **What to write.** Say that `CompactFullScalarRange.size` (`Library/RangeInternals.fss:989`) relies on wrapping at the integer bounds on the signed types, and on every descending `NN32` or `NN64` range, `1:0` among them. There `.size` answered 0 on the base and raises `IntegerOverflow` after rung O. Cite `compile-ladder/rung-overflow-natives/probes/skeptic/Sk2RangeW.fss`, `Sk2RangeW-walk-stock.txt` and `Sk2RangeW-walk-edit.txt`, cases W01 and W08, and W09 for `ZZ64` at the bounds.
-   - **E10.** In row 450's reproducer, drop E10 or say what it is. Its edit answer, `IntegerOverflow` for `|0:MAX|`, is the specification's (`opr-overview.tex:195-196`). The size is 2^31, which does not fit the `ZZ32` the library's `|…|` returns (`Library/FortressLibrary.fss:3874`), and the base's 0 was wrong.
+   - **E10.** In R-450's reproducer, drop E10 or say what it is. Its edit answer, `IntegerOverflow` for `|0:MAX|`, is the specification's (`opr-overview.tex:195-196`). The size is 2^31, which does not fit the `ZZ32` the library's `|…|` returns (`Library/FortressLibrary.fss:3874`), and the base's 0 was wrong.
 2. **`MIN # 0` gets its gated home (home 2).**
    - **The file.** Add `ProjectFortress/tests/XXXRangeEmptyHashRungO.fss`. Its body is the draft `probes/skeptic/Sk2EmptyHashDraft.fss`, with the component renamed and the rung's one comment line added.
      - It binds `emptyAtMin = zMin # zero` and asserts `NOT maxInside`, where `maxInside = zMax IN emptyAtMin` (message `ranges.tex:64-65`). Then it asserts `emptySize = 0`, where `emptySize = emptyAtMin.size` (message `ranges.tex:64-65, :103-106`).
      - The membership assertion keeps the file failing if the natives are ever reverted. On the stock classes the draft fails there, because the base's `.size` of the whole range wraps to 0 (`Sk2EmptyHashDraft-walk-stock.txt`). On the edit it stops at `Library/RangeInternals.fss:1423:39` (`Sk2EmptyHashDraft-walk-edit.txt`).
    - **The captures.** Capture it under walk at one thread, stopping with `IntegerOverflow` at `Library/RangeInternals.fss:1423`, and through `explorations/compile-ladder/rung-interp-coercion/harness-one.sh` as an expected failure. Both go into a `.txt` under `probes/repair/`. Grep its component name as in instruction 5.
-   - **The record.** Row 450's "By reading, `lo # 0` with `lo` the minimum still overflows under the reorder" becomes measured. On the base `MIN # 0` is the whole range, `MIN:MAX`; after rung O it raises at `:1423`; and the compiled run raises too. Cite `Sk2RangeW` W10 and W11 and `Sk2RangeC` C06, all three ways. Name the new file as its gate.
+   - **The record.** R-450's "By reading, `lo # 0` with `lo` the minimum still overflows under the reorder" becomes measured. On the base `MIN # 0` is the whole range, `MIN:MAX`; after rung O it raises at `:1423`; and the compiled run raises too. Cite `Sk2RangeW` W10 and W11 and `Sk2RangeC` C06, all three ways. Name the new file as its gate.
    - **The counts.** In `record.md`'s gather paragraph and handover line, and in `REPORT.md` sections 16 and 17, the `testSystem` count rises by four, not three.
 3. **`|r|` of an `NN32` range (W13) gets its assertion.**
    - **The assertion.** Append to `ProjectFortress/tests/XXXRangeSizeZZ64RungO.fss`, after its `ZZ64` assertion: `uOne: NN32 = unsigned(one)`, `uThree: NN32 = unsigned(three)`, `rN = uOne:uThree`, `rNCard = |rN|` and `assert(rNCard = 3, "ranges.tex:103-106")`.
      - The draft `probes/skeptic/Sk2SizeNN32Draft.fss` runs these lines alone. `rN.size` is 3, and `|rN|` fails with "typecase match failure given NN32", on the stock classes as on the edit (`Sk2SizeNN32Draft-walk-stock.txt`, `Sk2SizeNN32Draft-walk-edit.txt`).
    - **The capture.** Re-capture the file under walk once. Its first failure is unchanged, at the `ZZ64` assertion.
-   - **The row.** Row 452's claim becomes: arms for `ZZ32` only, so `ZZ64` and `NN32` ranges fail ("typecase match failure given NN32" for `|1:0|`, `Sk2RangeW-walk-stock.txt` and `-walk-edit.txt`, W13, on the base as after the edit). Its fix becomes: add the `ZZ64`, `NN32` and `NN64` arms, or answer through the `size` getter.
+   - **The row.** R-452's claim becomes: arms for `ZZ32` only, so `ZZ64` and `NN32` ranges fail ("typecase match failure given NN32" for `|1:0|`, `Sk2RangeW-walk-stock.txt` and `-walk-edit.txt`, W13, on the base as after the edit). Its fix becomes: add the `ZZ64`, `NN32` and `NN64` arms, or answer through the `size` getter.
 
 ## 9. Recommended rows (not required corrections)
 
-1. **Row 453, append.**
+1. **R-453, append.**
    - **More routes.** Measured on more routes by the second skeptic's `probes/skeptic/Sk2RangeC.fss`, compiled against walk (`Sk2RangeC-compiled.txt`, `Sk2RangeC-walk-edit.txt`). A range near the minimum raises `IntegerOverflow` before its first element, as one near the maximum does. So do the parallel form and a small range whose bounds sum beyond `ZZ32`: C01 `MIN:(MIN+2)` parallel, C02 `seq(MIN:(MIN+2))`, C03 `seq(-1073741826:-1073741824)`, C04 `(MAX-2):MAX` parallel, C05 `seq(MIN # 3)` and C09 `1073741824:1073741826` parallel. Walk counts 3 in each. For three elements `parloop` hands over to `countedseqloop` at `:361`, by reading, so the `XXXSeqMidpointRungO` pair gates these routes too.
    - **The `#` fix.** The prelude's `#` with `sz = 0` at the minimum computes `lo-1` (C06 raises compiled, `:446` by reading). So the row's fix `lo : (lo+(sz-1))` does not cure `MIN # 0`: the fix also builds that empty range without `lo-1`.
    - **The gate.** The prelude's `#` has no compiled gate of its own. The walk file of correction 2 gates the one library that replaces the prelude at the switch-over.
@@ -210,7 +210,7 @@ I opened every line the block cites:
 - **deviation.** `NN32.java:105-126` and `UnsignedLong.java:106-127` say what the block says. **`opr-overview.tex:162-163` does not.**
   - Line 162 is "according to the rules of IEEE 754." (underflow) and line 163 is blank.
   - The division-by-zero sentence the block means is at `:164-165`: "The handling of division by zero depends on the type of the number produced. For integer results, division by zero throws a \TYP{DivisionByZero}."
-  - Row 336 cites `:165`.
+  - R-336 cites `:165`.
 
   This is a line that does not say what the block says, and the brief makes that a refusal.
 - **historical.** It names all seven files of the 2012 tree that the diff edits: `Int.java`, `Long.java`, `NN32.java`, `UnsignedLong.java`, `intPrim.fss`, `longPrim.fss` and `HeapShakedown.fss`, plus the renamed campaign file.
@@ -236,7 +236,7 @@ I opened every line the block cites:
 
 So the NN32 tests read the high word of an exact 64-bit value, and the NN64 tests are the compiled helpers' own.
 
-**Division by zero** is untouched (row 336). The edit is as small as the test needs.
+**Division by zero** is untouched (R-336). The edit is as small as the test needs.
 
 **Direct check against exact arithmetic** (`SkNativeCheck.java`, `run-nc.sh`). The harness calls the eighteen `f` methods of the classes as built, over 808 operand values (the edges and random values), and compares each answer with `BigInteger`:
 - **the edited build** (`SkNativeCheck-edit.txt`): 9,133,632 checks, **0 mismatches**, and every one of the eighteen raises on some pair;
@@ -258,7 +258,7 @@ The count is right.
 
 ## 6. The test
 
-**It exercises the defect.** `ProjectFortress/tests/FixedWidthOverflowRungB.fss` asserts a catchable `IntegerOverflow` on the twelve signed cases of row 379 (`:26-37`) and on four cases at each unsigned width (`:53-56`, `:64-67`). It also has sixteen non-throwing guards (`:39-48`, `:57-59`, `:68-70`).
+**It exercises the defect.** `ProjectFortress/tests/FixedWidthOverflowRungB.fss` asserts a catchable `IntegerOverflow` on the twelve signed cases of R-379 (`:26-37`) and on four cases at each unsigned width (`:53-56`, `:64-67`). It also has sixteen non-throwing guards (`:39-48`, `:57-59`, `:68-70`).
 
 **It fails on the base and passes on the edit.** On the base it stops at `:26` (section 3). I ran it myself under walk on the edited build (`tests-walk-edit.txt`: `REACHED`, `PASS`, exit 0) and on the compiled path (`FixedWidthOverflowRungB-compiled.txt`: compile 0, `REACHED`, `PASS`, run 0).
 
@@ -282,19 +282,19 @@ The count is right.
 - The FACTS entry's natives, specification and gate lines are true as written, and I checked the line ranges.
 - "20 raising and 16 non-throwing assertions" is right.
 - The checker count, 62, matches all three tables (section 10).
-- The rows cited exist. Provisional row 449 is the first free number (the ledger ends at 448), and nothing is renumbered.
-- Row 449's evidence holds: the demo stops at `:128` with `Ratio, not a subtype of RR64` on both captures. Its citations hold too: `Library/FortressLibrary.fsi:459` (`opr /(self, other:I):QQ` on `Integral`) and `:278-279` (`Number.asFloat`).
+- The rows cited exist. Provisional R-449 is the first free number (the ledger ends at 448), and nothing is renumbered.
+- R-449's evidence holds: the demo stops at `:128` with `Ratio, not a subtype of RR64` on both captures. Its citations hold too: `Library/FortressLibrary.fsi:459` (`opr /(self, other:I):QQ` on `Integral`) and `:278-279` (`Number.asFloat`).
 
 **What must change.**
-- **The handover line** says "No reserved stop was met beyond the two standing ones". **The FACTS "Measured" line** and **the row 403 note** say the logging pass found no reliance on wrapping, and that is true only of what the pass reached. All three must name the library sites of section 13.
-- **The count on row 427's note.** It says the logging pass after the edit meets no overflow "against 11,940 lines on the base, `probes/demo/HeapShakedown-base-logshadow.txt`". That capture says `OVERFLOW-PROBE lines: 11952`, and so does the raw log (`tmp/pass/baseLogDemos/log/HeapShakedown.txt`: 11,952 tags, 11,940 at a line start). Twelve probe lines follow the demo's progress dots on the same line, and `probe-summary.py:26` counts only lines that start with the tag. No file-level verdict changes (I re-counted every pass directory by substring: the same files carry the tag). The number is still wrong as cited.
+- **The handover line** says "No reserved stop was met beyond the two standing ones". **The FACTS "Measured" line** and **the R-403 note** say the logging pass found no reliance on wrapping, and that is true only of what the pass reached. All three must name the library sites of section 13.
+- **The count on R-427's note.** It says the logging pass after the edit meets no overflow "against 11,940 lines on the base, `probes/demo/HeapShakedown-base-logshadow.txt`". That capture says `OVERFLOW-PROBE lines: 11952`, and so does the raw log (`tmp/pass/baseLogDemos/log/HeapShakedown.txt`: 11,952 tags, 11,940 at a line start). Twelve probe lines follow the demo's progress dots on the same line, and `probe-summary.py:26` counts only lines that start with the tag. No file-level verdict changes (I re-counted every pass directory by substring: the same files carry the tag). The number is still wrong as cited.
 
 ## 9. The three homes
 
 **The worker's homes.**
-- **Row 379 and the unsigned natives: home 1.** I ran the assertions myself on both paths (section 6), and they pass.
-- **Row 427: repaired, with no gated home**, as the row itself says (the demos run in no gated suite, `explorations/coordinator/map/test-coverage.md:26`).
-- **Row 449: a ledger row, not an `XXX` test.** This is the worker's decision, on row 427's precedent. It stands, because the defective code is a demo that no suite runs.
+- **R-379 and the unsigned natives: home 1.** I ran the assertions myself on both paths (section 6), and they pass.
+- **R-427: repaired, with no gated home**, as the row itself says (the demos run in no gated suite, `explorations/coordinator/map/test-coverage.md:26`).
+- **R-449: a ledger row, not an `XXX` test.** This is the worker's decision, on R-427's precedent. It stands, because the defective code is a demo that no suite runs.
 
 **The skeptic's own findings** (section 13) have no home yet:
 - **The wrap-reliant range sites.** The specification settles them (`Specification/basic/expressions/ranges.tex:47`, `:64-65`), so they owe home 2.
@@ -319,7 +319,7 @@ The rung declares a checker count of 62 (REPORT section 11, record.md, the struc
 The results (`SkRoutes-differential.txt`):
 - **Base walk** raises on 0 of the 45.
 - **Edited walk** raises on 19, and the compiled run raises on the same 19.
-- **Of the 26 that fit,** 16 print the same both ways, and 10 differ only because the compiled run prints `NN32` and `NN64` values above the signed half as negative (row 326).
+- **Of the 26 that fit,** 16 print the same both ways, and 10 differ only because the compiled run prints `NN32` and `NN64` values above the signed half as negative (R-326).
 - **Base walk against edited walk:** they differ on exactly the 19 raising cases, so no value that fits changed.
 - **At 4 threads,** edited walk prints the same (`SkRoutes-walk-edit-t4.txt`).
 
@@ -330,9 +330,9 @@ The verdict: walk and the compiled run agree, and the specification (`opr-overvi
 - **Edited walk** raises the catchable `IntegerOverflow`.
 - **The compiled run** folds the numerals exactly and then dies at run time with the uncatchable `java.lang.Error: Not in range for ZZ32: 2147483648` (and `4294967296`, and `Not in range for ZZ64: 9223372036854775808`). A Fortress `catch` cannot see it, and the program ends with exit 1.
 
-This is a divergence, and it is not this rung's to repair. The specification gives a numeral a type carrying its value (`Specification/basic/expressions/literals.tex:83-86`), and row 325 records that an out-of-range numeral should be a static error. It does not say what `+` on two numerals yields. So this is the silent case, and the compiled side's failure is the less diagnosable one. Recommended as a note on row 325 (section 13).
+This is a divergence, and it is not this rung's to repair. The specification gives a numeral a type carrying its value (`Specification/basic/expressions/literals.tex:83-86`), and R-325 records that an out-of-range numeral should be a static error. It does not say what `+` on two numerals yields. So this is the silent case, and the compiled side's failure is the less diagnosable one. Recommended as a note on R-325 (section 13).
 
-**`SkLitThunk.fss`.** `sz(fn () => 2147483646 + 1)` prints `2147483647` on both walk builds. The compiled path dies at code generation with `ZipException: duplicate entry: SkLitThunk$\=fn@13\!18-40.class`. That is row 315's duplicate closure class, reached through a function argument whose body is numeral-only arithmetic. It is not this rung's; recommended as a note on row 315.
+**`SkLitThunk.fss`.** `sz(fn () => 2147483646 + 1)` prints `2147483647` on both walk builds. The compiled path dies at code generation with `ZipException: duplicate entry: SkLitThunk$\=fn@13\!18-40.class`. That is R-315's duplicate closure class, reached through a function argument whose body is numeral-only arithmetic. It is not this rung's; recommended as a note on R-315.
 
 **`SkRangeEdges.fss`: the library over the natives, walk only.** On the compiled path its first `|_|` on a range is refused by the checker (`SkRangeEdges-compiled.txt`), because the compiler prelude's `Range` has no size operator. Base walk against edited walk:
 
@@ -387,8 +387,8 @@ No loud failure became a quiet value. Every change goes the other way:
    - **The sites.** `CompactFullSeqScalarRange.generate` and `loop` step `i += 1` after the last element (`Library/RangeInternals.fss:1073`, `:1081`), and the strided `StridedFullSeqScalarRange` steps `i += str` (`:1298`, `:1304`, `:1314`, `:1320`).
    - **Both builds are wrong.** On the base a `for` over `seq((MAX-2):MAX)` never ends. After the edit it raises after its three elements.
    - **The specification:** `ranges.tex:47`. Home 2.
-3. **Compiled path: numeral-only arithmetic folds to an out-of-range numeral and dies with an uncatchable `java.lang.Error`** (section 11). The specification is silent on numeral arithmetic, so this is home 3, a note on row 325.
-4. **Compiled path: row 315's duplicate closure class through a numeral-bodied thunk** (section 11). A note on row 315.
+3. **Compiled path: numeral-only arithmetic folds to an out-of-range numeral and dies with an uncatchable `java.lang.Error`** (section 11). The specification is silent on numeral arithmetic, so this is home 3, a note on R-325.
+4. **Compiled path: R-315's duplicate closure class through a numeral-bodied thunk** (section 11). A note on R-315.
 5. **Compiled path: the prelude's range generators overflow at `lo+hi`** for any range whose bounds sum beyond `ZZ32`, before the first element. The specification settles it (`ranges.tex:47`). New row.
 6. **Walk: `|r|` of a `ZZ64` range is a `typecase` failure.** New row.
 
@@ -398,7 +398,7 @@ No loud failure became a quiet value. Every change goes the other way:
   - **What lifts it.** I read it as reversible: the edit is a revertible Java change, and nothing is deleted. So it is lifted by `POSITIONS.md:120` (2026-09-27: "A reversible stop lands, the push and the next batch go ahead, and it is listed for his review"), with `explorations/protocol.md:17-20`.
   - **What that owes Pavol.** It is listed for his review, which is why the record must name it. If the coordinator reads `:120` as not covering this stop, then it holds the push.
 - **The standing stops the intro names:**
-  - the rename of row 379's expected failure (`ProjectFortress/tests/FixedWidthOverflowRungB.fss:3`), lifted by `POSITIONS.md:65`;
+  - the rename of R-379's expected failure (`ProjectFortress/tests/FixedWidthOverflowRungB.fss:3`), lifted by `POSITIONS.md:65`;
   - the assertions added to the team's `intPrim.fss:31-32` and `longPrim.fss:31-32`, lifted by `POSITIONS.md:81`.
 - **Not met:**
   - **A changed interpreter output.** I checked the comparison's totals (`probes/compare-normalised.txt`: 413 tests, 0 changed; 414 `.fss` at the base less the renamed one).
@@ -407,14 +407,14 @@ No loud failure became a quiet value. Every change goes the other way:
 
 ## 15. What the repair round must do
 
-1. **The stop.** Report the reserved stop of section 14 as met, with the sites of section 13 item 1 and their captures, lifted by `POSITIONS.md:120` and listed for Pavol. This goes in REPORT section 15 and in section 16 ("What comes back to Pavol"), in the summary, and in record.md's handover line. Correct the FACTS "Measured" line and the row 403 note to say the logging pass reached no such site, and that the skeptic's probes found three.
-2. **The provenance citation.** In the deviation line, `opr-overview.tex:162-163` becomes `:164-165`. Also check section 6 of the report, which repeats the row 336 point.
+1. **The stop.** Report the reserved stop of section 14 as met, with the sites of section 13 item 1 and their captures, lifted by `POSITIONS.md:120` and listed for Pavol. This goes in REPORT section 15 and in section 16 ("What comes back to Pavol"), in the summary, and in record.md's handover line. Correct the FACTS "Measured" line and the R-403 note to say the logging pass reached no such site, and that the skeptic's probes found three.
+2. **The provenance citation.** In the deviation line, `opr-overview.tex:162-163` becomes `:164-165`. Also check section 6 of the report, which repeats the R-336 point.
 3. **Homes for the skeptic's measured defects** (section 13 items 1 and 2: home 2).
    - **The test file.** Write one `XXX` test in `ProjectFortress/tests/` (a new file, so the `testSystem` count rises by one and the manifest's "keeps the testSystem count" no longer holds). It asserts what the specification says: `|MAX # 1| = 1`, `|(MAX-2) # 3| = 3`, `(1:MIN).size = 0`, `|1:MIN| = 0`, and a `for` over `seq((MAX-2):MAX)` visiting three elements and ending.
    - **Show that it is a real check.** Show it failing on the edited tree, and passing, so that the gate would go red, on a deliberate local reorder of the three library bodies, and then revert the reorder.
    - **The stop it meets.** The new file is outside the rung's named files. That is a reversible stop, lifted by `POSITIONS.md:120` and listed.
    - **If the worker decides against it,** the record must say why, as a decision.
-4. **The count.** On row 427's note, 11,940 becomes 11,952 probe lines, or the note says that the summary counts only line starts.
+4. **The count.** On R-427's note, 11,940 becomes 11,952 probe lines, or the note says that the summary counts only line starts.
 5. **The recommended rows** (the structured result's `recommendedRows`): record.md carries them for the gather, provisional numbers after 449.
 
 ## 16. Tracked paths

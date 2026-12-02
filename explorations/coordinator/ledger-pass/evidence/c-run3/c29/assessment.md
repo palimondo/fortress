@@ -12,8 +12,8 @@ Marks, in order: scope, present meaning, evidence, comprehension, ownership, con
 - New line: claim names walk and the compiled checker; pins `EvalType.java:320`, `Misc.scala:199`, `Dispatch.scala:73`; probes' folder named once. Dropped: nothing (the probe paths shortened, folder given).
 
 ## 156: rewrite
-- present meaning: mechanism holds at the base (code unchanged since the row: `Fcn.java:67-71` returns null `ftype`, its comment naming this case; `EvaluatorBase.java:939`; `FValue.java:141`; `GenericFunctionOrConstructor.java:52`); comprehension FAIL: `FValue.java` is ambiguous (two files); the mechanism ("has no `FType`") had no pinned line; consistency FAIL: siblings 165 and 758 not named; evidence: probes gone (`q02*`, `lift_g2.fss`) — the "probe and full text: history, row 156" marker holds them.
-- Dropped: the probe names `q02b_arrow.fss`, `q02c5_plainarrow_generic`, `q02c4_genericgeneric`, `lift_g2.fss`, `q02c1_plainplain` (home: history, row 156, whose earlier line lists all seven with their paths `run-c/probes/`, `run-c3/probes/`).
+- present meaning: mechanism holds at the base (code unchanged since the row: `Fcn.java:67-71` returns null `ftype`, its comment naming this case; `EvaluatorBase.java:939`; `FValue.java:141`; `GenericFunctionOrConstructor.java:52`); comprehension FAIL: `FValue.java` is ambiguous (two files); the mechanism ("has no `FType`") had no pinned line; consistency FAIL: siblings 165 and 758 not named; evidence: probes gone (`q02*`, `lift_g2.fss`) — the "probe and full text: history, R-156" marker holds them.
+- Dropped: the probe names `q02b_arrow.fss`, `q02c5_plainarrow_generic`, `q02c4_genericgeneric`, `lift_g2.fss`, `q02c1_plainplain` (home: history, R-156, whose earlier line lists all seven with their paths `run-c/probes/`, `run-c3/probes/`).
 - Not re-run: walk's inference files changed since (`20474c144`, `9879d4386`, `5262a2412`, `369982d85` touch `EvaluatorBase.java`), but none touches the null `type()` of a generic function value or the two checks it fails; the claim stands by reading.
 
 ## 396: rewrite
@@ -22,23 +22,23 @@ Marks, in order: scope, present meaning, evidence, comprehension, ownership, con
 
 ## 471: rewrite
 - comprehension FAIL: `EvaluatorBase.java:358-366` is the comment and signature of `instanceOf`, not the bound's installation; the generic-function path installs it with `abm.meetPut` at `:905` and `TypeLatticeOps.java:42` is the `bug`; consistency FAIL: "(climb batch 21 rung B)" is a batch name in the notes. FACTS F-265 agrees (row open); the `record-says-fixed` signal is F-265's own text, not a fix.
-- Dropped: "climb batch 21 rung B" (home: history, row 471, and the found-by of the batch's record). The row is at about 1,190 characters; a later note needs a cut.
+- Dropped: "climb batch 21 rung B" (home: history, R-471, and the found-by of the batch's record). The row is at about 1,190 characters; a later note needs a cut.
 
 ## 506: rewrite
 - comprehension FAIL: "`Functionals.scala:358` at 052a7c3fe" and "`:360-368`" moved (+12): the cap is `combos.size > 64` at `:370`, the coupling by the expected type is `context` in `constraint` at `:379-381`; ownership/consistency FAIL: found-by "rung I's skeptic" names a role; `siblings: 401` names a closed row.
-- Dropped: sibling 401 (FIXED; home: history, row 506, and row 507's line, which names 401's shape); "'s skeptic" (history).
+- Dropped: sibling 401 (FIXED; home: history, R-506, and R-507's line, which names 401's shape); "'s skeptic" (history).
 
 ## 507: rewrite
 - comprehension FAIL: "`:305` at 052a7c3fe" pins an old commit (the line holds at the base: `if (args.exists(_.isRight)) return notApplicable`); "the repair is the argument-inference loop …" is a repair design, rewritten as the mechanism (the loop at `:181` does not run inside the coercion attempt at `:296`); found-by names the skeptic; `siblings: 401` names a closed row. F-51/F-78 lines (FACTS.md:70, :75) agree.
-- Dropped: sibling 401 as a sibling (kept as "the shape of row 401 (closed)"); "'s skeptic".
+- Dropped: sibling 401 as a sibling (kept as "the shape of R-401 (closed)"); "'s skeptic".
 
 ## 758: rewrite
 - present meaning FAIL: "On the base (3aea3da53) and since rung A" is a batch story; comprehension FAIL: `TypeAnalyzer.scala:981` moved (+96), the `bug` is at `:1077`; found-by names the skeptic. Others pass.
-- Dropped: "On the base (3aea3da53) and since rung A" (history, row 758, which keeps the line whole).
+- Dropped: "On the base (3aea3da53) and since rung A" (history, R-758, which keeps the line whole).
 
 ## 165: rewrite
 - comprehension FAIL: no pinned line for either message; now `PreParserState.java:173` (parse time) and `NonPrimitive.java:216` (walk). The "implementation gap (walk)" sentence folded into "walk applies the declaration to no arguments". Others pass; probes explained.
-- Dropped, for the 700-character notes limit: the words "an implementation gap (walk)", the `InterpreterBug: ` prefix of the walk message (the claim still says `InterpreterBug`), "(no `OpRef` in it)" (the evidence for the grammar sentence; `grep -c OpRef Specification/appendices/grammars/concrete-syntax.tex` prints 0), and the `.fss` of `lift_g3b`, `lift_g3d`, now named as beside `lift_g3.fss`. Home of each: history, row 165, which keeps the old line whole.
+- Dropped, for the 700-character notes limit: the words "an implementation gap (walk)", the `InterpreterBug: ` prefix of the walk message (the claim still says `InterpreterBug`), "(no `OpRef` in it)" (the evidence for the grammar sentence; `grep -c OpRef Specification/appendices/grammars/concrete-syntax.tex` prints 0), and the `.fss` of `lift_g3b`, `lift_g3d`, now named as beside `lift_g3.fss`. Home of each: history, R-165, which keeps the old line whole.
 
 ## 184: measure
 - present meaning FAIL: "Verified on the retired first library only, in a worktree of `0ff5eae27~1`": never run on the present library, and the original stop fired inside an `apl⦇ ⦈` expansion; evidence FAIL: probes gone, no run; silent: `defect` (silent.txt). The bug site still exists (`Evaluator.java:896`). Question in `questions.md`.
@@ -48,7 +48,7 @@ Marks, in order: scope, present meaning, evidence, comprehension, ownership, con
 
 ## 641: rewrite
 - evidence FAIL: the reproducer `TxArray.fss` is a compiled probe, and the evidence's walk run stops at load, `ZZ32Vector is undefined.` (exit 255); the probe's command is `run.sh` beside it (compiled path, base against shadow); consistency FAIL: `siblings: 302`, all closed (FIXED).
-- New line: reproducer `explorations/perf-probes/transactions/run.sh`; notes say compiled only and give walk's refusal. Dropped: `siblings: 302` (home: history, row 641; REPORT.md, which cites the fixed debug message).
+- New line: reproducer `explorations/perf-probes/transactions/run.sh`; notes say compiled only and give walk's refusal. Dropped: `siblings: 302` (home: history, R-641; REPORT.md, which cites the fixed debug message).
 
 ## Pairs, duplicates, closes
 - No duplicate: 156 (walk) and 758 (compiled checker) state one capability on two paths; made siblings both ways. 165 and 156 siblings both ways.

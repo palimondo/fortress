@@ -34,8 +34,8 @@ By sentence (`python3 bsize/account.py`): a sentence of the old entry "left" whe
 |---|---|---|---|---|---|
 | R1 hand | 2,323 | 1,241 | 87 | 921 | 2,030 |
 | R1 workflow | 2,941 | 1,564 | 549 | 921 | 510 |
-| R2 hand | 3,498 | 799 | 464 | 614 (rows 123, pointers 238, other 253) | 638 |
-| R2 workflow | 2,895 | 463 | 464 | 308 (rows 123, pointers 185) | 137 |
+| R2 hand | 3,498 | 799 | 464 | 614 (R-123, pointers 238, other 253) | 638 |
+| R2 workflow | 2,895 | 463 | 464 | 308 (R-123, pointers 185) | 137 |
 
 The rest of each round's change is net rewording inside sentences that stayed. The largest items:
 
@@ -48,16 +48,16 @@ The rest of each round's change is net rewording inside sentences that stayed. T
 
 ### The checks added characters
 
-The hand apply files were committed before and after the pilot's two checks (`git show 96fbe36b92:` and `96e1ba51c4:` against the final files): round 1 grew from 17,816 to 18,351 (+535), round 2 from 29,596 to 31,032 (+1,436). Of the +1,971, the largest: F-141 +510, F-73 +316, F-144 +185, F-351 +185, F-279 +151, F-365 +138, F-85 +131. These are definitions that the cold reader asked for (F-351's global lock, snapshot and mark; F-279's shifted `Array2`; F-344's ilk; F-171's "the restart" and "draft note") and claims that the checker sent back because their stated home did not hold them (F-144's claim 7, F-141's row 589 sentence, F-64's sentence for row 354, F-228's empty `PROD`) (`round-1.md:548-560`, `round-2.md:14-31`).
+The hand apply files were committed before and after the pilot's two checks (`git show 96fbe36b92:` and `96e1ba51c4:` against the final files): round 1 grew from 17,816 to 18,351 (+535), round 2 from 29,596 to 31,032 (+1,436). Of the +1,971, the largest: F-141 +510, F-73 +316, F-144 +185, F-351 +185, F-279 +151, F-365 +138, F-85 +131. These are definitions that the cold reader asked for (F-351's global lock, snapshot and mark; F-279's shifted `Array2`; F-344's ilk; F-171's "the restart" and "draft note") and claims that the checker sent back because their stated home did not hold them (F-144's claim 7, F-141's R-589 sentence, F-64's sentence for R-354, F-228's empty `PROD`) (`round-1.md:548-560`, `round-2.md:14-31`).
 
 ### Why some hand entries grew
 
 Each growth has one of four causes (`round-1.md:35`, `round-2.md` "Sizes, before and after" and "Moves between chunks"):
 
-1. **A claim taken from another entry, by the map's split:** F-351 +286 (F-374's atomic expression, about 400 characters, rows 322 and 1043), F-171 +418 (F-64's sentence on `...`, 260), F-98 +97 (F-104's three streams), F-102 +6 and F-103 +131 (F-108's and F-383's claims), F-59 (F-131's row 436 and F-144's two claims on `AssociativeReduction` and `AnyMaybe`, 372, while its pointer sentences left).
+1. **A claim taken from another entry, by the map's split:** F-351 +286 (F-374's atomic expression, about 400 characters, R-322 and R-1043), F-171 +418 (F-64's sentence on `...`, 260), F-98 +97 (F-104's three streams), F-102 +6 and F-103 +131 (F-108's and F-383's claims), F-59 (F-131's R-436 and F-144's two claims on `AssociativeReduction` and `AnyMaybe`, 372, while its pointer sentences left).
 2. **A merge, where the target holds both entries:** F-73 +537 (with F-51, F-55, and about 840 characters that wait for three other chunks), F-242 +362 (with F-243 and F-248), F-141 +1,419 (with F-143; still 432 under the two entries' sum).
 3. **A claim from another chunk:** F-78 +262 (F-84's claim 3 on result-only parameters, about 190, and F-296's bound by `Any`, about 100).
-4. **A definition or a reworded false claim:** F-279 +100 (what a shifted `Array2` is), F-43 +136 (claims 1 to 3 false since row 562's fix, reworded; its memo's key added), F-179 +131 (the kind of evidence), F-351's definitions (about 250).
+4. **A definition or a reworded false claim:** F-279 +100 (what a shifted `Array2` is), F-43 +136 (claims 1 to 3 false since R-562's fix, reworded; its memo's key added), F-179 +131 (the kind of evidence), F-351's definitions (about 250).
 
 So the hand writer's growth is not padding: it is the map's moves and merges carried out, plus definitions. The workflow did the same moves only where both entries were in its chunk and both were rewritten.
 
@@ -71,7 +71,7 @@ Hand: `evidence/sorting-map/brief-pilot.md` (and what it names: `record.md` "Wha
 | A budget: "the total of your entries stays under 600 characters times their count" | no: "no entry is cut to reach a size" (`brief-pilot.md:37`); 600 is a check | yes (`writer.md:37`) | workflow cuts the rewritten entries to 61-69% |
 | "A rewrite of existing text is never longer than the text it replaces" | no | yes (`skill-writer-brief.md:30`, section 1) | workflow: 3 of its 23 rewritten entries grew (F-28, F-73, F-221); hand: 16 of 49 grew |
 | A concept used by several entries is listed in `concepts.md`, not defined in the entry | no: "each term explained where a reader new to the project would need it" (`brief-pilot.md:36`) | yes (`writer.md:34`, `fix.md:12`, `check.md:16`) | hand adds definitions, a large part of the checks' +1,971 |
-| A claim leaves only if it stands whole in an entry pointed to, or word for word in the history, the report or its ledger row; else it stays | yes (`brief-pilot.md:27`), the curator's rule 4.15 | no such rule; pointers that are "only provenance" go to the note line (`writer.md:33`) | hand keeps claims whose home is partial (F-144 claim 7, F-141's row 589, F-64's row 354) |
+| A claim leaves only if it stands whole in an entry pointed to, or word for word in the history, the report or its ledger row; else it stays | yes (`brief-pilot.md:27`), the curator's rule 4.15 | no such rule; pointers that are "only provenance" go to the note line (`writer.md:33`) | hand keeps claims whose home is partial (F-144 claim 7, F-141's R-589, F-64's R-354) |
 | A defect's description goes to its ledger row, after checking that the row holds it | yes (`brief-pilot.md:28`) | no | neither moved defects out (section 3) |
 | Follow the map: splits, merges, moves, also to entries of other chunks, which wait marked | yes (`brief-pilot.md:20, 25-26`) | the map is data, no brief tells the writer to follow it (`README.md:134`); it can write only inside its chunk, and only to entries the assessor did not keep (`:140-141`) | hand imports claims (2,030 in round 1), workflow few (510) |
 | One test, or one name pattern, not a list | yes (`brief-pilot.md:31`) | no (the evidence "the test"; `writer.md:30`) | both shortened lists |
@@ -138,7 +138,7 @@ Inside the entries the workflow rewrote, the same pattern: properties 78-93% kep
 So:
 
 - **Properties (53%)** stay in both ways, as they should.
-- **Defects (16%)**: the sorting said 51 of the pilot's descriptions (5,662 characters) go to their rows. Neither way did it: about 90% of defect characters stay. The hand rule lets a description leave only when the row holds it; the rows are old (row 808's lines, `round-1.md:500-505`), so the writers kept the text and wrote proposals for the rows. The workflow has no rule for it.
+- **Defects (16%)**: the sorting said 51 of the pilot's descriptions (5,662 characters) go to their rows. Neither way did it: about 90% of defect characters stay. The hand rule lets a description leave only when the row holds it; the rows are old (R-808's lines, `round-1.md:500-505`), so the writers kept the text and wrote proposals for the rows. The workflow has no rule for it.
 - **Detail, history, tests (about 15% of the pilot)**: both removed between a third and two thirds of these characters.
 
 The answer: **the analysis of kinds was right, its promise in characters was smaller than told, and it was carried out only in part.** The non-fact kinds that both ways moved (detail, history, tests) hold about 15-19% of the characters; with the pointers left behind they give about 10%. The defects, the one large lever left (16%), were not moved, because the rows do not yet hold the descriptions. The rest of the 10-27% came from merges (repeats) and, in the workflow, from shorter wording and definitions left out.

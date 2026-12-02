@@ -1,4 +1,4 @@
-<!-- The skeptic's verdict on rung W of climb batch 18 (walk reads a trait's generic method's bounds where the trait declares them, rows 766 and 765, and names the rule that refuses a generic pair): approved, with corrections of the record and one new expected failure (row 780), none contested. -->
+<!-- The skeptic's verdict on rung W of climb batch 18 (walk reads a trait's generic method's bounds where the trait declares them, R-766 and R-765, and names the rule that refuses a generic pair): approved, with corrections of the record and one new expected failure (R-780), none contested. -->
 
 # Rung W of climb batch 18: the skeptic's verdict
 
@@ -27,14 +27,14 @@
 
 ## 2. The diff
 
-**Rows 766 and 765.** The two Java files are the probe's `way-a.patch`, applied unchanged. `GenericMethod.getTypeEnv` (`GenericMethod.java:106`) returns `evaluationEnv` for a trait's method and `getWithin()` otherwise; for an object's method the two are one environment (the probe, section 2, `BuildObjectEnvironment.java:39-40`). `EvaluatorBase.declarationEnv` (`:512`) is read at the four sites the brief names (`:491`, `:567`, `:646`, `:651`), and `inferByUnification` (`:886`) is unchanged, as the record's call 1 has it. The new accessor, not an override of `getEvalEnv`, keeps the environment a method applies in (decision 2), which is the brief's "Way D ... is not yours".
+**R-766 and R-765.** The two Java files are the probe's `way-a.patch`, applied unchanged. `GenericMethod.getTypeEnv` (`GenericMethod.java:106`) returns `evaluationEnv` for a trait's method and `getWithin()` otherwise; for an object's method the two are one environment (the probe, section 2, `BuildObjectEnvironment.java:39-40`). `EvaluatorBase.declarationEnv` (`:512`) is read at the four sites the brief names (`:491`, `:567`, `:646`, `:651`), and `inferByUnification` (`:886`) is unchanged, as the record's call 1 has it. The new accessor, not an override of `getEvalEnv`, keeps the environment a method applies in (decision 2), which is the brief's "Way D ... is not yours".
 
 **The message.** `validOnDeclaredDomains` and `genericPairValid` return a `DomainReading`. Each refusal maps to its rule as `Specification/advanced/overloading.tex`, "Declarations with Static Parameters", states it: each domain inside the other is the No Duplicates Rule; one inside the other with its return type not found below is the Return Type Rule, with "first" or "second" naming the inner one (`plain == o1`, `gen == o1`, and in `genericPairValid` `gHolding` means the first lies inside the second); neither inside the other and no cover is the Meet Rule. The new refusal is raised only where the old code went on to `describeOverloadingFailure`, after `overlapCovered`'s second chance. With `distinct` false and `overloadOk()` false, every branch that `overloadOk` tests has its own raise in `describeOverloadingFailure` (`OverloadedFunction.java:548-567` against `:576-655` at 5c5dee93d), so the same pairs are refused as before and only the message changes. The No Duplicates text is the team's, at `:629`.
 
 The brief limits the rename to pairs that the parameter check finds "neither excluding nor ordered". The worker renames every refusal of the declared-domain reading (decision 5), so a generic-beside-plain pair that the check read as "more ... but ... less specific" now gets "fails the Meet Rule" (my `SkM2`, section 3). The brief lets the worker carry the rule "as you see fit", and the pair is refused by that reading, so I take this as within the brief. It is a point to report, listed.
 
 **Precedent and siblings.** The team evaluates a trait method's instance types in `evaluationEnv` (`GenericMethod.java:69`, `TraitMethod.java:29-31`), and climb batch 17 passes it to the inference (`DottedMethodApplication.java:179`). Of `EvaluatorBase.java`'s other `getWithin()` reads, only `inferByUnification` (`:886`) reads a `GenericMethod`'s bounds, and the record keeps it. Two sibling sites remain in the files the rung touches. Neither is owed by this rung:
-- `GenericMethod.finishInitializing` (`GenericMethod.java:148`) evaluates a method's declared types in `getEnv()`. For a trait's method that is the member environment. When the name is overloaded in a trait, this stops with "This should have been an environment with a Top Level": my `SkNested2`, a generic trait's `two[\T extends Shape\](self, x: T)` beside `two(self, x: Circle)`. That is row 723's known face, and row 760's in a trait. Their repair also needs the method's own static parameters ('Missing type T'). `getTypeEnv` now gives the environment the trait case lacks.
+- `GenericMethod.finishInitializing` (`GenericMethod.java:148`) evaluates a method's declared types in `getEnv()`. For a trait's method that is the member environment. When the name is overloaded in a trait, this stops with "This should have been an environment with a Top Level": my `SkNested2`, a generic trait's `two[\T extends Shape\](self, x: T)` beside `two(self, x: Circle)`. That is R-723's known face, and R-760's in a trait. Their repair also needs the method's own static parameters ('Missing type T'). `getTypeEnv` now gives the environment the trait case lacks.
 - `OverloadedFunction.inferenceEnv` (`:2198-2200`) returns `getWithin()` for a `GenericFunctionOrMethod`. A trait's `GenericMethod` reaches the inference through its symbolic instance, which takes the other branch (`evaluationEnv`), and the bounds are now read by `declarationEnv` whatever environment is passed.
 
 **The specification.** No normative sentence changes. Walk's box (`Specification/basic/inference.tex:296-298`, `:417`) and Appendix I's entry (`changes.tex:2162-2164`, `:2172-2182`) describe what my programs measure for every well-typed call (section 3). The box's "as it reads those of a method that an object declares" does not hold for one kind of call. A call outside a bound that the inference with coercion does not instantiate still fails with unification's error, which reads no bound. The object's method fails with another error. Both refuse the call, so only the error's text differs. I left the box as it is and put the fact into record.md's F-253 text (section 4).
@@ -54,11 +54,11 @@ All are under `tmp/rung-walk-trait-method-bounds/skeptic/`. They were run from t
 
 On the new code, every trait line equals its object line: `wrapN(w,r)` gives `Box[Number] ZZ64`, `wrapS(C,S)` `Box[Shape] Circle`, `wrapU(z,s)` `Box[Any] ZZ32`, `mkU()` `Empty[Any]` and `viaBox(z,Box64)` `Box[ZZ64] ZZ64`.
 
-**`SkSelfBound.fss`**: `mx[\T extends StandardTotalOrder[\T\]\](a: T, b: T)` stopped on the old code (`Cannot unify AnyIntegral ... with StandardTotalOrder[\T\]`). On the new code it gives `trait  mx(z,w) Box[ZZ64] ZZ64`, equal to the object's. **`SkMidTrait.fss`**: the generic method in one trait beside a plain one in a subtrait, or in a sibling trait, gives `ZZ32,ZZ64` on the old code and `ZZ64,ZZ64` on the new, `strings` on both. **`SkVarargs.fss`**: varargs and tuple parameters give `AnyIntegral` for trait and object, old and new (row 511, unchanged).
+**`SkSelfBound.fss`**: `mx[\T extends StandardTotalOrder[\T\]\](a: T, b: T)` stopped on the old code (`Cannot unify AnyIntegral ... with StandardTotalOrder[\T\]`). On the new code it gives `trait  mx(z,w) Box[ZZ64] ZZ64`, equal to the object's. **`SkMidTrait.fss`**: the generic method in one trait beside a plain one in a subtrait, or in a sibling trait, gives `ZZ32,ZZ64` on the old code and `ZZ64,ZZ64` on the new, `strings` on both. **`SkVarargs.fss`**: varargs and tuple parameters give `AnyIntegral` for trait and object, old and new (R-511, unchanged).
 
 **`SkFail*.fss`**: calls outside the bound fail on both codes. The trait's method fails with `Unification error ... Cannot unify Int ... with Shape ... abm=K=(Int,Any)`; the object's fails with `** bug! Meet(Int, Shape) not a singleton: []`; a `String` argument gives `abm=T=(Object,Any)` against `Actual type FlatString out of bounds for variable T`. The errors are the same on old and new.
 
-**`SkFunctional*.fss`, `SkBody*.fss`**: a generic functional method's instance (trait or object) and a generic function at one argument class bind `T` to the run-time class: `tl(z) ?` and `tl2(z,w) ZZ64`. That is row 364's face ("rung K's inference keeps it for arguments of one class"), the same on old and new, and not new.
+**`SkFunctional*.fss`, `SkBody*.fss`**: a generic functional method's instance (trait or object) and a generic function at one argument class bind `T` to the run-time class: `tl(z) ?` and `tl2(z,w) ZZ64`. That is R-364's face ("rung K's inference keeps it for arguments of one class"), the same on old and new, and not new.
 
 **The compiled path** (`comp/SkCompTrait.fss`, old code: `old-fortress.sh ... compile`, then `... run SkCompTrait`):
 
@@ -73,28 +73,28 @@ Each trait line equals its object line, and walk now agrees. The rung changes no
 
 | Program | Pair | Old | New |
 |---|---|---|---|
-| `SkM1` | row 713's `f[\T extends { K, R[\T\] }\](x: T)` beside `f(x: Z)` | with generic type, at least one pair ... | fails the Meet Rule |
+| `SkM1` | R-713's `f[\T extends { K, R[\T\] }\](x: T)` beside `f(x: Z)` | with generic type, at least one pair ... | fails the Meet Rule |
 | `SkM2` | `f[\T extends Round\](x: T, y: Any)` beside `f(x: Shape, y: ZZ32)` | (first) y is more specific ... but ... | fails the Meet Rule |
 | `SkM3` | `f[\T\](x: T)` beside `f[\T, U\](x: T)` | with generic type, ... | fails because their parameter lists have the same types |
 | `SkM5` | `f[\T extends Shape\](x: T): T` beside `f(x: Round): Shape` | with generic type, ... | fails the Return Type Rule: the first is more specific ... |
-| `SkM6` | `opr OPLUS[\T extends Number\](a: T, b: T): T` beside the `ZZ32` one | with generic type, ... | fails the Return Type Rule (row 550's kind) |
+| `SkM6` | `opr OPLUS[\T extends Number\](a: T, b: T): T` beside the `ZZ32` one | with generic type, ... | fails the Return Type Rule (R-550's kind) |
 | `SkF155` | F-155's `h[\I\]`/`h[\J\]` pair | with generic type, ... | fails the Meet Rule |
-| `SkNestedObj` | Row 779's pair in an object | with generic type, ... | fails the Meet Rule |
+| `SkNestedObj` | R-779's pair in an object | with generic type, ... | fails the Meet Rule |
 | `SkM4`, `SkM7`, `SkM8` | functional pair in a generic trait; two-parameter nested generics; `Box[\T\]` beside `Box[\Round\]` | loaded | loaded |
 
 Each new message names the rule that the pair breaks by the specification's section, and the first and second read correctly against the order of the two declarations it names. Which pairs load is the same on both codes.
 
 ## 4. Defects and their homes, and my corrections
 
-- Rows 766 and 765: home 1, the promoted tests. Right.
+- R-766 and R-765: home 1, the promoted tests. Right.
 - The old message for a generic pair: home 1, the eight keyed tests. Right.
-- Row 779, the worker's: home 2, `XXXGenericFunctionalMethodsNestedWalk`. Right, but its claim said "of a trait or object". In a trait with static parameters the same pair loads (`SkNested`), so I corrected the claim to "of a trait or object without static parameters" and added row 780 to its siblings (`eb5a6a73d`). The row passes the template on a copy of the ledger (`ledger.py add ... --ledger <copy>`), at 1,167 characters.
-- **Row 780, measured by me.** Under walk, two generic functional methods of a trait with a static parameter, one inside the other, load, and a call fails:
+- R-779, the worker's: home 2, `XXXGenericFunctionalMethodsNestedWalk`. Right, but its claim said "of a trait or object". In a trait with static parameters the same pair loads (`SkNested`), so I corrected the claim to "of a trait or object without static parameters" and added R-780 to its siblings (`eb5a6a73d`). The row passes the template on a copy of the ledger (`ledger.py add ... --ledger <copy>`), at 1,167 characters.
+- **R-780, measured by me.** Under walk, two generic functional methods of a trait with a static parameter, one inside the other, load, and a call fails:
 
       cd ProjectFortress && ../bin/fortress tests/XXXGenericTraitFunctionalMethodsNestedWalk.fss
       Cannot find definition for method which[\T extends Shape\](self:Holds[\S\],x:T):FortressLibrary.String given receiver H[\ZZ32\]
 
-  The same happens on the base (`SkNested`, old and new: `Cannot find definition for method which[...] given receiver Go[\ZZ32\]`). With the declaration over `U` removed, the call gives `shape` (`SkNested2`: `single bounded: Circle shape`). The compiled path stops at compile with row 724's `ClassCastException: ... FunctionalMethod cannot be cast to ... Method` (`comp/SkCompNestedG.fss`, old code). The specification settles it (`overloading.tex`, "Declarations with Static Parameters": the Return Type Rule holds, both return `String`), so it is home 2: `ProjectFortress/tests/XXXGenericTraitFunctionalMethodsNestedWalk.fss` and the row 780 in record.md (1,093 characters, checked on a copy of the ledger). Through the harness:
+  The same happens on the base (`SkNested`, old and new: `Cannot find definition for method which[...] given receiver Go[\ZZ32\]`). With the declaration over `U` removed, the call gives `shape` (`SkNested2`: `single bounded: Circle shape`). The compiled path stops at compile with R-724's `ClassCastException: ... FunctionalMethod cannot be cast to ... Method` (`comp/SkCompNestedG.fss`, old code). The specification settles it (`overloading.tex`, "Declarations with Static Parameters": the Return Type Rule holds, both return `String`), so it is home 2: `ProjectFortress/tests/XXXGenericTraitFunctionalMethodsNestedWalk.fss` and the R-780 in record.md (1,093 characters, checked on a copy of the ledger). Through the harness:
 
       FORTRESS_HOME=/home/user/fortress-base18 /home/user/fortress-base18/explorations/compile-ladder/rung-inference-walk/harness-one.sh <tree>/tmp/.../h-old <tree>/ProjectFortress/tests/XXXGenericTraitFunctionalMethodsNestedWalk.fss
        OK Saw expected exception
@@ -107,7 +107,7 @@ Each new message names the rule that the pair breaks by the specification's sect
        Missing expected failure
       Tests run: 1,  Failures: 1,  Errors: 0
 
-- Row 713 (CONTESTED): its notes quote the old message, and its pair now gets "fails the Meet Rule" (`SkM1`). The worker's list of rows made false missed it. Row 539's claim, not only its notes, quotes the old message. Both are now in record.md and REPORT.md sections 8 and 11 (`eb5a6a73d`, `f3c031c47`). Neither row has room for a note (713 is at 1,171 characters), and no command edits an open row's claim.
+- R-713 (CONTESTED): its notes quote the old message, and its pair now gets "fails the Meet Rule" (`SkM1`). The worker's list of rows made false missed it. R-539's claim, not only its notes, quotes the old message. Both are now in record.md and REPORT.md sections 8 and 11 (`eb5a6a73d`, `f3c031c47`). Neither row has room for a note (713 is at 1,171 characters), and no command edits an open row's claim.
 - F-253's corrected text in record.md now says that a call outside a trait method's bound still fails with unification's error, unlike the object's (`eb5a6a73d`; section 3, `SkFail*`).
 - REPORT.md's problem line cited `batch-17-review.md:42-59` and `:68-72`. Findings 1 and 3 are at `:13-31` and `:39-44`. Corrected (`f3c031c47`).
 
@@ -120,20 +120,20 @@ The worker's `ant testSystem` ran once on the final code (`tFVmhj`, 02:00:49, af
 The rung turns three loud failures into values, and each value is the specification's:
 - a generic trait's method bounded by the trait's parameter (`Gh[ZZ64].gw(z,w)`) stopped with a unification error and now gives `Box[ZZ64]` with the `ZZ32` converted;
 - a self-bounded trait method (`mx`) stopped the same way and now gives `Box[ZZ64]`;
-- row 765's call stopped with "Failed to find any matching overload" and now runs the inherited generic declaration.
+- R-765's call stopped with "Failed to find any matching overload" and now runs the inherited generic declaration.
 
 Each value equals the one the same method gives when declared in an object, and the compiled path's. The base's quiet wrong values (`Box[\AnyIntegral\]` with the `ZZ32` unconverted, `Empty[\BOTTOM\]`) are gone. No refusal at load became a load.
 
 ## 7. Where I differ from the worker
 
-- Decision 10 records row 779 "of a trait or object". The pair loads in a generic trait, and its call fails there (row 780). The claim is narrowed in record.md; the decision itself stands.
-- Section 8 of the report left out row 713 and row 539's claim; added.
+- Decision 10 records R-779 "of a trait or object". The pair loads in a generic trait, and its call fails there (R-780). The claim is narrowed in record.md; the decision itself stands.
+- Section 8 of the report left out R-713 and R-539's claim; added.
 - My first commit, `b03b77e8b`, carries the session's own footer, with the tier name, in place of the skill's `Co-Authored-By: Claude <noreply@anthropic.com>`. It is pushed, so I did not rewrite it. My later commits carry the skill's footer.
 
 ## 8. Left for the gather
 
-- Appendix I's entry "Overloading with static parameters" (`Specification/appendices/changes.tex:2697-2703`) says that the interpreter reads two functions with static parameters on their declared domains by the three rules. Its departures should name row 779 and row 780, which are functional methods. That entry is not this rung's to edit.
-- The skill's `references/revival-changes.md:46` ("Walk's check of two generic declarations", Resolution) may gain the three messages, as record.md says. It may also gain row 779 and row 780 as departures. Its `:148` should lose its last sentence (record.md).
+- Appendix I's entry "Overloading with static parameters" (`Specification/appendices/changes.tex:2697-2703`) says that the interpreter reads two functions with static parameters on their declared domains by the three rules. Its departures should name R-779 and R-780, which are functional methods. That entry is not this rung's to edit.
+- The skill's `references/revival-changes.md:46` ("Walk's check of two generic declarations", Resolution) may gain the three messages, as record.md says. It may also gain R-779 and R-780 as departures. Its `:148` should lose its last sentence (record.md).
 - The rows with no room: 219, 364, 416, 539 (its claim too), 550, 713 and 740 (record.md).
 
 ## 9. Verdict

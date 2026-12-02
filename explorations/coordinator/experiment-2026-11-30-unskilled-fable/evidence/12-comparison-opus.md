@@ -36,16 +36,16 @@ Only in part. The two share several aims: one worktree for each task, a test bef
 
 ## Notes on the rows that need more
 
-**Row 1, the layers.** The present record does have tiers. The skill core is loaded. FACTS and POSITIONS are read by query: by number, by title, by section. The history files and the reports are the "debug build", which P-130 named before it moved into the skills on 2026-10-13. The tiers differ from the design in three ways. None has a size bound. The coordinator's boot reads POSITIONS whole, plus the FACTS that POSITIONS cites (76 KB, by the script's own count), and reads FACTS whole at the first batch landing after a boot. And the archive tier is searched by rule: "An entry's history is part of that search."
+**R-1, the layers.** The present record does have tiers. The skill core is loaded. FACTS and POSITIONS are read by query: by number, by title, by section. The history files and the reports are the "debug build", which P-130 named before it moved into the skills on 2026-10-13. The tiers differ from the design in three ways. None has a size bound. The coordinator's boot reads POSITIONS whole, plus the FACTS that POSITIONS cites (76 KB, by the script's own count), and reads FACTS whole at the first batch landing after a boot. And the archive tier is searched by rule: "An entry's history is part of that search."
 
-**Rows 2 and 11, the limits.** The stated limits are these:
+**R-2 and R-11, the limits.** The stated limits are these:
 - An entry should be near 600 characters, "a check, not a cap".
 - A ledger row may hold 1,200 characters and its notes cell 700. `ledger.py` refuses anything longer.
 - The orientation workflow's update mode keeps the sections it rewrites within 8K–12K characters, for a part that "every worker reads whole".
 
 The measured files run far past the limits that are only reported. FACTS has a median entry of 1,198 characters, twice the 600 mark, and 299 of its 339 entries were over 600 on 11-24. `revival-changes.md` is 34.5 KB, about three times the top of that budget. No file and no total has a limit. On 2026-09-27 the curator refused a FACTS target under 25K, and P-130 then read "no size target". The regrowth post-mortem says it plainly: "No rule on length was enforced: the checks print lists." For example, the landing judge let 140 of 155 growths pass. The design's rule, that adding to a full file means removing something, has no counterpart.
 
-**Row 3, the map.** The nearest things to a map are:
+**R-3, the map.** The nearest things to a map are:
 - the five lines of CLAUDE.md;
 - PLAN's "Where we stand", about 6.5 KB, which is mostly pointers into batch reviews;
 - the boot note's "ladder" (8 of 53 programs run compiled, with the first errors ranked by how many microGPT lines stand behind each). This is the design's "what microGPT still needs" in substance;
@@ -53,27 +53,27 @@ The measured files run far past the limits that are only reported. FACTS has a m
 
 Only CLAUDE.md reaches a worker. Workers do not load POSITIONS. They get entries by number from the brief. The skill's glossary and parts list name each area's directories, which gives part of the design's directory-to-area table.
 
-**Row 4, the area notes.** fortress-repo's four area parts come closest to the design's area sheets: directories, commands, "Traps of the compiled path", "The checker's gaps". Each claim cites a ledger row or a P-/F- number. They live in the skill, not in a knowledge folder. There are four areas, not twelve, and `compiler.md` is 46 KB.
+**R-4, the area notes.** fortress-repo's four area parts come closest to the design's area sheets: directories, commands, "Traps of the compiled path", "The checker's gaps". Each claim cites a ledger row or a P-/F- number. They live in the skill, not in a knowledge folder. There are four areas, not twelve, and `compiler.md` is 46 KB.
 
-**Row 5, decision records.** A POSITIONS entry is one line with a bold title that states the decision. The 107 entries have a median of 982 characters, inside the design's 300 words. No entry says what would reverse it: the words "would reverse", "reversal" and "reopen" appear in none of them. Open questions sit in the review queue, which is 384 KB. Replaced decisions go to the history file. The specification's revision form is the one place with the design's full shape: every Appendix I entry says "what a reversal … would need".
+**R-5, decision records.** A POSITIONS entry is one line with a bold title that states the decision. The 107 entries have a median of 982 characters, inside the design's 300 words. No entry says what would reverse it: the words "would reverse", "reversal" and "reopen" appear in none of them. Open questions sit in the review queue, which is 384 KB. Replaced decisions go to the history file. The specification's revision form is the one place with the design's full shape: every Appendix I entry says "what a reversal … would need".
 
-**Row 6, known failures.** The present system goes further on enforcement. An `XXX` test asserts the specification's answer, and the harness reports it green while it fails and red once the defect is fixed, so a fix cannot go unnoticed. `landing-check` flags an `XXX` test deleted while its row is open. Workers must search the ledger before they investigate. The cost is the form. The ledger is 908 KB with 1,171 rows, and it keeps 523 closed rows (488 FIXED, 28 DUPLICATE, 7 RETIRED). A row holds up to 1,200 characters, not 20 words.
+**R-6, known failures.** The present system goes further on enforcement. An `XXX` test asserts the specification's answer, and the harness reports it green while it fails and red once the defect is fixed, so a fix cannot go unnoticed. `landing-check` flags an `XXX` test deleted while its row is open. Workers must search the ledger before they investigate. The cost is the form. The ledger is 908 KB with 1,171 rows, and it keeps 523 closed rows (488 FIXED, 28 DUPLICATE, 7 RETIRED). A row holds up to 1,200 characters, not 20 words.
 
-**Row 7, the starting context.** At 4 bytes per token, the rate behind the FACTS figure, a walk fix's own list of parts comes to about 152 KB. That is roughly 40K tokens, or about 55K at the skill's own estimate of 2.5–3 bytes per token. A normal coordinator boot reads about 340 KB: both skills' entry files and three parts, POSITIONS, the cited FACTS, PLAN's first section, the boot note, the held list and the profile. That is about 85K–120K tokens, before FACTS whole adds about 110K. This is chosen, not drift. The light boot of 2026-11-16 skipped FACTS and POSITIONS, and the curator caught error after error for 110 minutes.
+**R-7, the starting context.** At 4 bytes per token, the rate behind the FACTS figure, a walk fix's own list of parts comes to about 152 KB. That is roughly 40K tokens, or about 55K at the skill's own estimate of 2.5–3 bytes per token. A normal coordinator boot reads about 340 KB: both skills' entry files and three parts, POSITIONS, the cited FACTS, PLAN's first section, the boot note, the held list and the profile. That is about 85K–120K tokens, before FACTS whole adds about 110K. This is chosen, not drift. The light boot of 2026-11-16 skipped FACTS and POSITIONS, and the curator caught error after error for 110 minutes.
 
-**Row 8, the brief.** Rung K of climb batch 37 is about 1,400 words and covers seven ledger rows. It has the design's parts in substance: the mission, the decisions it builds, and each step with its test. It has no stop condition and no cap. Delegating.md rules out giving the expected answer, which the design does not address.
+**R-8, the brief.** Rung K of climb batch 37 is about 1,400 words and covers seven ledger rows. It has the design's parts in substance: the mission, the decisions it builds, and each step with its test. It has no stop condition and no cap. Delegating.md rules out giving the expected answer, which the design does not address.
 
-**Row 9, sessions.** Workers match the design. The coordinator is the opposite: one long session, compacted (on 11-16 at 696K of 1M) and booted again from the boot note.
+**R-9, sessions.** Workers match the design. The coordinator is the opposite: one long session, compacted (on 11-16 at 696K of 1M) and booted again from the boot note.
 
-**Rows 10 and 13, keeping things.** These are deliberate. A FACTS entry must name "the report section that holds the detail" (328 of 348 entries carry a "Detail" pointer). So reports are part of the record, and moving them off `main` would break the pointers. Ledger numbers are permanent, and a fixed row is closed with its commit and test, not deleted.
+**R-10 and R-13, keeping things.** These are deliberate. A FACTS entry must name "the report section that holds the detail" (328 of 348 entries carry a "Detail" pointer). So reports are part of the record, and moving them off `main` would break the pointers. Ledger numbers are permanent, and a fixed row is closed with its commit and test, not deleted.
 
-**Row 12, placement order.** Test first matches: 263 of 348 FACTS entries name a test file or a command. The comment step is reversed on purpose. The rule is "Put provenance and rationale in commit messages and reports, not in source comments."
+**R-12, placement order.** Test first matches: 263 of 348 FACTS entries name a test file or a command. The comment step is reversed on purpose. The rule is "Put provenance and rationale in commit messages and reports, not in source comments."
 
-**Row 19, the reference output.** The design compares compiled output against walk's output. The present system forbids that: "Compare no test's printed output with an earlier run, and add no expected-output files." Each program asserts its own values on both paths (gate step 7). Walk does not type-check, so programs are not type-checked before they are reported unless the work is compiled.
+**R-19, the reference output.** The design compares compiled output against walk's output. The present system forbids that: "Compare no test's printed output with an earlier run, and add no expected-output files." Each program asserts its own values on both paths (gate step 7). Walk does not type-check, so programs are not type-checked before they are reported unless the work is compiled.
 
-**Row 21, the curator's reading.** The curator decides POSITIONS, the batch go and the consequential asks. Reversible decisions land with their defaults and wait in the review queue, so the curator does not decide every decision. Most skill changes land after a cold read without the curator's yes. There is no daily word budget, and the queue and the batch records' "For the curator" sections are large.
+**R-21, the curator's reading.** The curator decides POSITIONS, the batch go and the consequential asks. Reversible decisions land with their defaults and wait in the review queue, so the curator does not decide every decision. Most skill changes land after a cold read without the curator's yes. There is no daily word budget, and the queue and the batch records' "For the curator" sections are large.
 
-**Row 25, agents at once.** The Workflow tool runs two agents per run, but runs go side by side: "four or five runs at once, eight or nine agents, ran to the end". Builds are gated on free memory, not on a count.
+**R-25, agents at once.** The Workflow tool runs two agents per run, but runs go side by side: "four or five runs at once, eight or nine agents, ran to the end". Builds are gated on free memory, not on a count.
 
 ## What the present system has that the design has no place for
 

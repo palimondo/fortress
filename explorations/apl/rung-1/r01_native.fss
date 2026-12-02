@@ -1,5 +1,5 @@
 (* r01 -- can APL's values be Fortress's own arrays?  One component, no
-   grammar, no api: the carrier question only.  Ledger rows 57 (array[\T\](n)
+   grammar, no api: the carrier question only.  Ledger R-57 (array[\T\](n)
    dispatches as Vector/Matrix), 49 (no array literal), 50 (no array
    comprehension), 10 of apl/gaps.md (no RR64 -> ZZ32). *)
 component r01_native

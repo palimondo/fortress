@@ -1,6 +1,6 @@
 # Rung B, rung-toplevel-array-literal: an array literal with a declared type at the top level is an array under walk
 
-- problem: under walk `shp: Vector[\ZZ32,9\] = [27 16 27 ...]` at the top level fails with 'Type mismatch binding (27,16,...)', while the same declaration in a function body works (ledger row 142): explorations/fortress-gap-ledger.md:769
+- problem: under walk `shp: Vector[\ZZ32,9\] = [27 16 27 ...]` at the top level fails with 'Type mismatch binding (27,16,...)', while the same declaration in a function body works (ledger R-142): explorations/fortress-gap-ledger.md:769
 - spec: "The type of a k-dimensional array expression is Arrayk[\T, 0, n0, ..., 0, nk-1\]", and `id : Type = expr` at the top level: Specification/basic/expressions/aggregate.tex:130 and Specification/basic/variables.tex:58
 - precedent: the typed cell of a top-level variable, which converts the value to the declared type when it is first forced (commit b628871a26): ProjectFortress/src/com/sun/fortress/interpreter/env/LazilyEvaluatedCell.java:37
 - deviation: the block's code refuses neither a wrong size nor, with a message of its own, a wrong element; the top level refuses both, the size by the check `forVarDecl4` already had, the element by a wrap in `topLevelArray`: ProjectFortress/src/com/sun/fortress/interpreter/evaluator/LHSEvaluator.java:160
@@ -120,36 +120,36 @@ None. `Specification/basic/variables.tex:15-16` and `Specification/basic/express
 
 ## Points to report reached
 
-1. Row 142's typed probes fail on the base and pass after: rank 1, 2 and 3, numerals, names and expressions, strings, a `Vector`, a `Matrix`, a pasting literal, a `var`. Evidence: `ProjectFortress/tests/TopLevelArrayLiteral.fss:5-31`, the two runs above.
-2. An untyped top-level literal on this tree: it loads, bound as its paste, and fails at its first use, 'RHS does not yield a tuple'. Not repaired (row 49; fork B1).
+1. R-142's typed probes fail on the base and pass after: rank 1, 2 and 3, numerals, names and expressions, strings, a `Vector`, a `Matrix`, a pasting literal, a `var`. Evidence: `ProjectFortress/tests/TopLevelArrayLiteral.fss:5-31`, the two runs above.
+2. An untyped top-level literal on this tree: it loads, bound as its paste, and fails at its first use, 'RHS does not yield a tuple'. Not repaired (R-49; fork B1).
 3. No existing test changed its verdict, output or pinned message: `ant testSystem`, 834 run, 0 failures, 830 before and 4 new. No program of the suite or of the demos relied on a top-level binding of a pasted tuple; the one such line in the demos, `ProjectFortress/demos/turnersParaffins0.fss:134`, is inside a comment.
 4. A file edited beyond those the section names: `ProjectFortress/src/com/sun/fortress/interpreter/env/LazilyEvaluatedCell.java:71-74`, the cell that `forVarDecl4` forces. For that file the two stages ran; both tables are the last gate's.
-5. Beyond the literal: `BuildEnvironments.java:718-723` gives every mutable top-level variable's cell before initialization its declared type, so a value read from above the declaration, where such a read works at all (row 1023), is converted by coercion as the initialization converts it. No test changed.
+5. Beyond the literal: `BuildEnvironments.java:718-723` gives every mutable top-level variable's cell before initialization its declared type, so a value read from above the declaration, where such a read works at all (R-1023), is converted by coercion as the initialization converts it. No test changed.
 6. (Skeptic) The edit reaches a field declaration of an object as it reaches a top-level variable: `ProjectFortress/tests/ObjectFieldArrayLiteral.fss`; `Specification/basic/objects.tex:295-297` gives a field declaration the meaning of a top-level variable declaration.
-7. The top level and the block now differ in two refusals: a literal of another size than its declared type (refused at the top level, bound in a block, row 1022) and the message for a refused element ('Unification error: ...' at the top level). The block is not changed: it is a reserved point.
+7. The top level and the block now differ in two refusals: a literal of another size than its declared type (refused at the top level, bound in a block, R-1022) and the message for a refused element ('Unification error: ...' at the top level). The block is not changed: it is a reserved point.
 
 ## Decisions
 
 1. The literal is built in the variable's cell, when it is first forced. Ways not taken: build it in `forVarDecl4` alone, after the cell is forced, which leaves the paste with every reader that forced the cell earlier (the test's `early`, declared above `shp`, fails so) and in an importer's copy; a subclass of the cell declared in `BuildEnvironments.java`, which would keep the edit inside `interpreter/evaluator/` but must either copy `getValueNull` or patch the stored value after the parent stored the paste; `Coercions.coerceToDeclared`, which is another rung's file. Evidence: the precedent b628871a26; `BaseEnv.java:549-557`.
-2. The building code is shared as one static method, `libraryArray`, moved from `forLValue` with no change. Ways not taken: a copy in `BuildEnvironments`; moving `forLValue`'s other arms (`FTypeArray`, `FTypeMatrix`, `FTypeVector`) too, which the top level does not need and row 104 sits on.
+2. The building code is shared as one static method, `libraryArray`, moved from `forLValue` with no change. Ways not taken: a copy in `BuildEnvironments`; moving `forLValue`'s other arms (`FTypeArray`, `FTypeMatrix`, `FTypeVector`) too, which the top level does not need and R-104 sits on.
 3. A `var` variable's literal is built in `forVarDecl4`'s mutable arm, and its cell before initialization takes the declared type. Ways not taken: leave that cell untyped, with which `var first: ZZ32 = tally[0]` above `var tally` stopped with 'Non-object receiver (5,6)' on the first build of the edit; make `forVarDecl4` reuse the cell's value instead of evaluating the initializer again, which changes every mutable top-level variable.
 4. An element that the array refuses is reported by a wrap in `topLevelArray`, at the top level only. Ways not taken: leave it, the run then prints `null`; wrap inside `libraryArray`, which would change the block's message, a reserved point.
-5. The declared size is checked by the check `forVarDecl4` had. Way not taken: a check in `libraryArray`, which would refuse the block's literal too, a reserved point; it is row 1022.
-6. Where the declared type is not the array trait of the paste's rank (row 104's `Array[\E,I\]`, a type that is no array), the paste is left and 'Type mismatch binding' reports it, as before. Way not taken: a message of its own.
+5. The declared size is checked by the check `forVarDecl4` had. Way not taken: a check in `libraryArray`, which would refuse the block's literal too, a reserved point; it is R-1022.
+6. Where the declared type is not the array trait of the paste's rank (R-104's `Array[\E,I\]`, a type that is no array), the paste is left and 'Type mismatch binding' reports it, as before. Way not taken: a message of its own.
 7. Both stages ran, since one edited path is outside the folders named as unable to move them. Way not taken: decision 1's subclass, to stay inside those folders.
 8. Rank 3 is asserted against the block's literal, not against values, since the record does not settle its index order.
 9. `TopLevelArrayLiteralSize.test` pins `[\ZZ32,3\]) to shp (type Array1[\ZZ32,0,4\])`, the sizes of the two types, and not `__DefaultVector`, the library's name for the built array.
 
 ## Defects and their homes
 
-1. A typed top-level array literal is bound as a tuple (row 142). Home 1: `ProjectFortress/tests/TopLevelArrayLiteral.fss` and its two refusal tests.
+1. A typed top-level array literal is bound as a tuple (R-142). Home 1: `ProjectFortress/tests/TopLevelArrayLiteral.fss` and its two refusal tests.
 2. A refused element of a top-level literal printed `null`. Seen only on the first build of this edit, and repaired in it. Home 1: `ProjectFortress/tests/TopLevelArrayLiteralElement.fss`.
-3. In a block a literal of another size than its declared type is bound (row 1022). The specification settles it. Home 2, added by the skeptic: `ProjectFortress/tests/XXXBlockArrayLiteralSize.fss` with its `.test` file, a block inside a top-level initializer, which the harness reports as 'Saw expected failure: loaded and ran, not refused at load'.
-4. A top-level initializer that reads a later mutable top-level variable fails at load unless the read is a subscript or a method call (row 1023). Home 2: `ProjectFortress/tests/XXXTopLevelVarForwardRead.fss`, the first `XXX` test of this change. As it is the harness reports `OK Saw expected exception`; with `var late: ZZ32 = 3` changed to `late: ZZ32 = 3` for one run it reported 'Missing expected failure', `Tests run: 1,  Failures: 1`, and the file was restored. The compiled path prints 4. Row 323's notes say the opposite for a top-level reader, from a test whose reader is untyped.
-5. An untyped top-level literal is bound as an unusable paste with no error at the binding. It is row 49's gap at the top level; it goes into row 142's close, as the section asks.
+3. In a block a literal of another size than its declared type is bound (R-1022). The specification settles it. Home 2, added by the skeptic: `ProjectFortress/tests/XXXBlockArrayLiteralSize.fss` with its `.test` file, a block inside a top-level initializer, which the harness reports as 'Saw expected failure: loaded and ran, not refused at load'.
+4. A top-level initializer that reads a later mutable top-level variable fails at load unless the read is a subscript or a method call (R-1023). Home 2: `ProjectFortress/tests/XXXTopLevelVarForwardRead.fss`, the first `XXX` test of this change. As it is the harness reports `OK Saw expected exception`; with `var late: ZZ32 = 3` changed to `late: ZZ32 = 3` for one run it reported 'Missing expected failure', `Tests run: 1,  Failures: 1`, and the file was restored. The compiled path prints 4. R-323's notes say the opposite for a top-level reader, from a test whose reader is untyped.
+5. An untyped top-level literal is bound as an unusable paste with no error at the binding. It is R-49's gap at the top level; it goes into R-142's close, as the section asks.
 
-6. (Skeptic) In a block a `var` variable declared with an array type and bound to a literal is bound immutable: `var t: ZZ32[2] = [5 6]` then `t := u` stops with 'Cannot assign to immutable t', on the base and on this code (row 1024). Home 2: `ProjectFortress/tests/XXXArrayLiteralLocalVar.fss`.
-7. (Skeptic) An array literal assigned to a variable of an array type stays a paste: `t := [7 8]` stops with 'Type mismatch assigning (7,8): (ZZ32,ZZ32) ... to t (type Array1[\ZZ32,0,2\])', on the base and on this code (row 1025). Home 2: `ProjectFortress/tests/XXXArrayLiteralAssigned.fss`.
+6. (Skeptic) In a block a `var` variable declared with an array type and bound to a literal is bound immutable: `var t: ZZ32[2] = [5 6]` then `t := u` stops with 'Cannot assign to immutable t', on the base and on this code (R-1024). Home 2: `ProjectFortress/tests/XXXArrayLiteralLocalVar.fss`.
+7. (Skeptic) An array literal assigned to a variable of an array type stays a paste: `t := [7 8]` stops with 'Type mismatch assigning (7,8): (ZZ32,ZZ32) ... to t (type Array1[\ZZ32,0,2\])', on the base and on this code (R-1025). Home 2: `ProjectFortress/tests/XXXArrayLiteralAssigned.fss`.
 
 ## For FACTS
 
@@ -161,4 +161,4 @@ None beyond the skill's.
 
 ## Not done
 
-The compiled path: nothing, by the section. Row 49 and row 104: not repaired, by the section.
+The compiled path: nothing, by the section. R-49 and R-104: not repaired, by the section.

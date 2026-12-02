@@ -16,9 +16,9 @@ Terms that several entries use and that the allowed context does not define (eac
 
 ## 1. F-53 (fact): the distance and the count at the last landed gate
 
-- **Established:** At climb batch 27's gate, the last that landed, both numbers are 0. The distance to the switch-over counts the compiled checker's distinct errors over the interpreter's library, running all of the checker's steps on each unit whatever the earlier ones found. The checker count covers only the `FortressLibrary` component and the apis it imports, and stops each unit at its first failing step. The distance's 0 does not cover the body of `value object Char`, whose check crashed (row 929). Climb batch 22 cleared the distance's last five errors: one export mismatch, by editing the api, and four body errors (three sites of row 731 and one in `__bigOperator2`, row 632), by editing library text. The checker gap behind row 731 stays open for user programs and the team demos.
+- **Established:** At climb batch 27's gate, the last that landed, both numbers are 0. The distance to the switch-over counts the compiled checker's distinct errors over the interpreter's library, running all of the checker's steps on each unit whatever the earlier ones found. The checker count covers only the `FortressLibrary` component and the apis it imports, and stops each unit at its first failing step. The distance's 0 does not cover the body of `value object Char`, whose check crashed (R-929). Climb batch 22 cleared the distance's last five errors: one export mismatch, by editing the api, and four body errors (three sites of R-731 and one in `__bigOperator2`, R-632), by editing library text. The checker gap behind R-731 stays open for user programs and the team demos.
 - **Conditions:** The code of climb batch 27's gate. The distance covers fourteen components (since 22c it includes `List`'s imports `CovariantCollection` and `OneShotFlag`). The count's run ends clean and nothing crashes in it. A rise in either number is reported but does not turn a gate red by itself. The count stage can still turn it red on the faults F-66 lists, such as a crash that no rung listed (P-39).
-- **Consequence:** A rung that measures either number starts from the last landed gate's `compile-ladder/climb-batch-<N>/gate/distance.txt` and `checker-count.txt`, and from `compile-ladder/gate/distance-sites.tsv`, which is empty now. Do not claim the 0 covers `Char`'s body. A user program still meets row 731: the library text was fixed, the checker was not.
+- **Consequence:** A rung that measures either number starts from the last landed gate's `compile-ladder/climb-batch-<N>/gate/distance.txt` and `checker-count.txt`, and from `compile-ladder/gate/distance-sites.tsv`, which is empty now. Do not claim the 0 covers `Char`'s body. A user program still meets R-731: the library text was fixed, the checker was not.
 - **Evidence:** The gate's tables. `tools/checker-count/run.sh` reads a clean end as 0 since `36ec68cab`. F-54, F-233, F-282, F-285, F-286, F-288, P-39, and the `coordinator` skill's `references/batch.md`.
 - **Could not resolve:**
   - "its twelve apis and their twelve components", then "fourteen components in all": does it check 12 apis and 14 components, or 14 of each? F-288 says `CovariantCollection` has an api. Unclear wording.
@@ -41,7 +41,7 @@ Terms that several entries use and that the allowed context does not define (eac
 
 ## 3. F-283 (fact): the team demos under walk
 
-- **Established:** All 52 programs that `DemoTests` lists reach their end under walk. Each runs alone from `ProjectFortress/demos`, on an empty input, within 600 s, exits 0 and prints no "fail". `wordcount2` runs from the tree's root, and `tennisRanking` gets the three files that `FileTests.java:806-815` names. The compiled checker still refuses `trips.fss` (row 817).
+- **Established:** All 52 programs that `DemoTests` lists reach their end under walk. Each runs alone from `ProjectFortress/demos`, on an empty input, within 600 s, exits 0 and prints no "fail". `wordcount2` runs from the tree's root, and `tennisRanking` gets the three files that `FileTests.java:806-815` names. The compiled checker still refuses `trips.fss` (R-817).
 - **Conditions:** Walk only, measured once on the code of `4445d848b`. `Generator2Demo` draws random arrays, so one stop of it in a run is not a regression.
 - **Consequence:** No suite runs the demos. A batch that changes walk or its library must run them again with the driver (P-79) and expect 'demos: 52 run, 52 reached their end'.
 - **Evidence:** The driver in `compile-ladder/rung-team-demos/REPORT.md` section 13 and its one recorded output. No gated test.
@@ -54,10 +54,10 @@ Terms that several entries use and that the allowed context does not define (eac
 - **Established:** These natives no longer take `Number` or `AnyIntegral` directly:
   - `random`, `Float`'s `atan2`, `printThreadInfo`, and the `RR64` trait's `^` and `atan2` are declared at `RR64`. Coercion reaches `RR64` from a `ZZ32`, an `RR32` or a numeral; any other number type must write `asFloat(x)`.
   - `Float`'s `^` with an `AnyIntegral` exponent is Fortress code. It uses each type's own `asFloat` and a public bare `^` at a `ZZ32` exponent, bound to `simpleDoubleArith.doublePowInt`.
-  - Six bindings name new one-line helpers that compute what their glue did: `Float`'s and `RR32`'s mixed powers, `Float`'s floor and ceiling brackets, and `FlatString`'s `=` and `flatConcat` at a `Char`. `flatConcat` past U+FFFF keeps only the low 16 bits (row 872).
+  - Six bindings name new one-line helpers that compute what their glue did: `Float`'s and `RR32`'s mixed powers, `Float`'s floor and ceiling brackets, and `FlatString`'s `=` and `flatConcat` at a `Char`. `flatConcat` past U+FFFF keeps only the low 16 bits (R-872).
   - `printThreadInfo` of a numeral prints it as a float, `3.0`.
 - **Conditions:** Both paths. These are the float family's bindings; F-299 and F-32 give the library's counts.
-- **Consequence:** Pass these natives an `RR64` or a type that coerces to it, and write `asFloat` for the rest. Row 872's truncation is kept on purpose.
+- **Consequence:** Pass these natives an `RR64` or a type that coerces to it, and write `asFloat` for the rest. R-872's truncation is kept on purpose.
 - **Evidence:** `tests/NativeHelperFloatMixedWalk` and `NativeHelperRationalArgumentWalk`, and `compiler_tests/NativeHelperFamilyFloatMixedCompiled`. The report's sections 1, 5 and 6.
 - **Could not resolve:**
   - "group 3's six": no group numbering appears in the entry or the skill. I took the six to be the list in the third sentence, by count. Unclear wording.
@@ -70,14 +70,14 @@ Terms that several entries use and that the allowed context does not define (eac
   - In a call whose every dispatched argument is an assumption, it calls the declaration the checker resolved, with no dispatch.
   - Anywhere else, the assumption is the value at type `T`.
 
-  It refuses three forms, each with its own message: a dispatched call that mixes assumed and unassumed arguments ('Can't compile a dispatched call whose arguments are not all type assumptions'), a generic method on an assumed receiver, and an overloaded generic function under an assumption. Walk has its own defects here: the assumption stays on a bound value (row 919), a tuple under one cannot be taken apart (row 920), and a generic method on an assumed receiver stops (row 922). An overloaded method on one runs.
+  It refuses three forms, each with its own message: a dispatched call that mixes assumed and unassumed arguments ('Can't compile a dispatched call whose arguments are not all type assumptions'), a generic method on an assumed receiver, and an overloaded generic function under an assumption. Walk has its own defects here: the assumption stays on a bound value (R-919), a tuple under one cannot be taken apart (R-920), and a generic method on an assumed receiver stops (R-922). An overloaded method on one runs.
 - **Conditions:** Compiled path for the forms above. Walk's three defects stay open.
 - **Consequence:** In a compiled program, put `asif` on all dispatched arguments of a call or on none, and keep generic methods and overloaded generic functions out from under `asif`. The `XXX` tests record the refusals.
 - **Evidence:** `compiler/codegen/CodeGen.java`, `forAsIfExpr`, `assumedReceiverCall` and `assumedArgumentsCall`. Five tests. The report.
 - **Could not resolve:**
   - `asif`, "type assumption": not in the skill. The entry lets me read it as a static ascription that steers which declaration a call picks, but its exact meaning in the specification is a language concept I lack.
   - "dispatched argument": probably an argument at a position where the overloads differ, which dispatch therefore tests. An implementation concept not in the skill.
-  - "the assumption stays on a bound value (row 919)": after `x = e asif T`, does `x` wrongly keep the assumed type, or is it kept when the value is bound to a parameter? Which behaviour is the defect is unclear.
+  - "the assumption stays on a bound value (R-919)": after `x = e asif T`, does `x` wrongly keep the assumed type, or is it kept when the value is bound to a parameter? Which behaviour is the defect is unclear.
   - "an overloaded one runs": read as an overloaded generic method, from the test name `AsIfOverloadedMethodWalk`, not an overloaded generic function. Wording.
 
 ## 6. F-327 (fact): the integers' shifts and powers over `AnyIntegral`
@@ -98,9 +98,9 @@ Terms that several entries use and that the allowed context does not define (eac
   - the code alone for the other controls, U+201C, U+201D, U+2028, U+2029, the surrogates and every code point past U+FFFF;
   - for everything else, the character, a space and its code: `'é 00e9'`.
 
-  The parser accepts codes of four to six hex digits (`parser/Literal.rats:460-466`). A character past U+FFFF written as itself does not parse (row 924).
+  The parser accepts codes of four to six hex digits (`parser/Literal.rats:460-466`). A character past U+FFFF written as itself does not parse (R-924).
 - **Conditions:** Every code point, both paths.
-- **Consequence:** Do not write a supplementary character literally in a `Char` literal; use its code. `tests/XXXCharLiteralSupplementary` holds row 924.
+- **Consequence:** Do not write a supplementary character literally in a `Char` literal; use its code. `tests/XXXCharLiteralSupplementary` holds R-924.
 - **Evidence:** `tests/NativeHelperFamilyCharWalk`, `compiler_tests/NativeHelperFamilyCharCompiled` and `tests/CharExprStringReadBack`. The report.
 - **Could not resolve:**
   - "the five escapes": the entry does not name them. I would guess `\b \t \n \f \r`, by analogy with Java. Wording.
@@ -108,7 +108,7 @@ Terms that several entries use and that the allowed context does not define (eac
 
 ## 8. F-54 (fact): the classes of the distance and the crash rows
 
-- **Established:** `explorations/coordinator/tools/distance/classify.py` gives each distance error a root-cause class: X1 for an export error, BR for a big operator's body, and OT for the other body errors, one-off library slips and checker limits. No `distance.txt` from climb batch 24's gate to 27's has `#class` rows. Batch 27's `distance.txt` has two `#crash` rows. The check of `value object Char` crashes in the checker's sort of its candidates, and after that the `FortressBuiltin` component's leftover stage fails (row 929). `FortressLibrary`'s check runs to its end without a crash.
+- **Established:** `explorations/coordinator/tools/distance/classify.py` gives each distance error a root-cause class: X1 for an export error, BR for a big operator's body, and OT for the other body errors, one-off library slips and checker limits. No `distance.txt` from climb batch 24's gate to 27's has `#class` rows. Batch 27's `distance.txt` has two `#crash` rows. The check of `value object Char` crashes in the checker's sort of its candidates, and after that the `FortressBuiltin` component's leftover stage fails (R-929). `FortressLibrary`'s check runs to its end without a crash.
 - **Conditions:** Batch 27's gate. The classes are examples ("such as"), not the full list.
 - **Consequence:** A reader of `distance.txt` must read its `#crash` rows as well as `#total`. The crash is in `FortressBuiltin`, not `FortressLibrary`.
 - **Evidence:** `perf-probes/prelude/distance-triage.md` section 2; `reviews/batch-27-review.md`, section 7, point 6.
@@ -119,12 +119,12 @@ Terms that several entries use and that the allowed context does not define (eac
 
 ## 9. F-281 (fact): the checker checks every operator's overloading
 
-- **Established:** The compiled checker checks the overloading of every operator, symbolic ones included. Its three loops (over the top-level set, a trait's provided methods, and their overriding return types) all read `isCheckedName`, which admits every operator (`OverloadingChecker.scala:766-773`). The export check reads every operator too. With these checks on, the distance and the count are both 0, the distance with two crash rows (row 929). Imports:
+- **Established:** The compiled checker checks the overloading of every operator, symbolic ones included. Its three loops (over the top-level set, a trait's provided methods, and their overriding return types) all read `isCheckedName`, which admits every operator (`OverloadingChecker.scala:766-773`). The export check reads every operator too. With these checks on, the distance and the count are both 0, the distance with two crash rows (R-929). Imports:
   - An on-demand import adds an api's declarations once and leaves out the names its `except` lists.
-  - The check still reads an on-demand api's declaration of a name that the component imports by name from another api (row 813).
-  - An `except` that lists an operator leaves it imported, on both paths (row 814).
+  - The check still reads an on-demand api's declaration of a name that the component imports by name from another api (R-813).
+  - An `except` that lists an operator leaves it imported, on both paths (R-814).
 
-  Outside its trait, a self type whose `comprises` lists types at a `where`-clause variable is read as the trait type (`TypeAnalyzer.selfComprised`), so `AnyList`'s `||` is checked. Such a program still stops in the code generator where a listed generic type gives a member's body (row 812).
+  Outside its trait, a self type whose `comprises` lists types at a `where`-clause variable is read as the trait type (`TypeAnalyzer.selfComprised`), so `AnyList`'s `||` is checked. Such a program still stops in the code generator where a listed generic type gives a member's body (R-812).
 - **Conditions:** The interpreter's library under the count and distance stages, and compiled programs.
 - **Consequence:** The distance stage is "the full check of F-245". A new symbolic-operator overload in the library is now checked and can raise either number.
 - **Evidence:** Five `compiler_tests` and the two stages' outputs ('#total 0' with two `#crash` rows; '#total 0', '#crash none'). The report.
@@ -135,7 +135,7 @@ Terms that several entries use and that the allowed context does not define (eac
 
 ## 10. F-288 (fact): the distance's fourteen components are closed under import
 
-- **Established:** `List` imports `CovariantCollection` and `OneShotFlag` (`List.fss:13`, `:15`). Both are in the distance stage's list (`tools/distance/run.sh:87-90`), and neither imports anything, so the fourteen components are closed under import. Over them the stage reads '#total 0', with two `#crash` rows in `FortressBuiltin`. `CovariantCollection`'s api matches its component, and its `upward` takes its target type from its first argument. The export check matches an object's value parameter by its type and its modifiers other than `var`, not by its name (row 839). Every `ArrayList` holds `OneShot` fields, and every list comprehension goes through `covariantCompr`.
+- **Established:** `List` imports `CovariantCollection` and `OneShotFlag` (`List.fss:13`, `:15`). Both are in the distance stage's list (`tools/distance/run.sh:87-90`), and neither imports anything, so the fourteen components are closed under import. Over them the stage reads '#total 0', with two `#crash` rows in `FortressBuiltin`. `CovariantCollection`'s api matches its component, and its `upward` takes its target type from its first argument. The export check matches an object's value parameter by its type and its modifiers other than `var`, not by its name (R-839). Every `ArrayList` holds `OneShot` fields, and every list comprehension goes through `covariantCompr`.
 - **Conditions:** The checker only. The distance does not measure the code generator.
 - **Consequence:** After the switch-over, `List` compiles only if both imports compile through the code generator too. A component added to the distance's list should bring its imports with it.
 - **Evidence:** The distance stage, `compiler_tests/ExportVarObjectParameter`, and `tests/CovariantCollectionArmsWalk.fss` for walk's values. The report's sections 1 to 3.
@@ -146,8 +146,8 @@ Terms that several entries use and that the allowed context does not define (eac
 ## 11. F-32 (fact): the compiled path cannot reuse walk's glue classes
 
 - **Established:** Of the one library's 443 live native bindings, 102 still name a glue class. A glue class takes walk's boxed values, so the compiled path cannot use it. The other 341 name a static helper of `nativeHelpers/`, which both paths call (F-299).
-  - At `a1f8c4b8b`, before any binding moved, there were 449 bindings: 154 whose helper the compiler's prelude already binds at the same owner and signature, so only the string changes (P-58); 59 whose helper exists but under another name or signature, 23 of them under a name the prelude gives to another helper, such as the 12 wrapping operators (row 348); 158 that need a new helper; and 78 that need more (36 methods of native I/O objects and 42 with no compiled analogue).
-  - 29 of the 449 belong to object `IntLiteral` (4 of the 154, 25 of the 158). None can move yet: their helpers take and answer the compiled `IntLiteral`, which no walk value can be, and walk reaches no `IntLiteral` native while its numeral is an `Int` (P-76, row 578).
+  - At `a1f8c4b8b`, before any binding moved, there were 449 bindings: 154 whose helper the compiler's prelude already binds at the same owner and signature, so only the string changes (P-58); 59 whose helper exists but under another name or signature, 23 of them under a name the prelude gives to another helper, such as the 12 wrapping operators (R-348); 158 that need a new helper; and 78 that need more (36 methods of native I/O objects and 42 with no compiled analogue).
+  - 29 of the 449 belong to object `IntLiteral` (4 of the 154, 25 of the 158). None can move yet: their helpers take and answer the compiled `IntLiteral`, which no walk value can be, and walk reaches no `IntLiteral` native while its numeral is an `Int` (P-76, R-578).
   - `println` writes through `stdOut`, a Fortress `Writer` over `JavaBufferedWriter`, whose natives name `fileOps` helpers (F-330).
   - MicroGPT needs `nanoTime`, which names a helper (F-314), and also `getProgramArgsPrim`, which `System` calls as it loads, and `NativeArray`. Those last two have no compiled analogue.
 - **Conditions:** The one library today. The four-way split is from `a1f8c4b8b`.
@@ -162,7 +162,7 @@ Terms that several entries use and that the allowed context does not define (eac
 ## 12. F-299 (fact): walk loads helper bindings beside glue classes
 
 - **Established:** Walk's loader (`interpreter/glue/StaticNativeApp.java`) runs a `builtinPrimitive` string that names a `nativeHelpers/` static method. It picks the overload whose Java types carry the declared types, `self` first, and raises a helper's `fortress.<Api>$<Name>` as the library's `<Name>`. At load it refuses a string that names no helper or fits none, and a declared type that no Java type carries (`self`'s included, read from the declaring type). For `stringOps.typeName` and `equality.sEquiv` it runs walk's own operations instead, from a table in `NativeApp.java` (F-328). The library's own `FlatString` carries `self` in a Java `String`; a program's own type named `FlatString` or `JavaString` carries none. A helper parameter declared `String` is refused at load.
-  - Departures: a generic owner's dotted method is checked only when an instance is made (row 864); the declaring type is read, not the value's (row 551); a non-flat string reaches a glue class over `String` as its type name (row 846).
+  - Departures: a generic owner's dotted method is checked only when an instance is made (R-864); the declaring type is read, not the value's (R-551); a non-flat string reaches a glue class over `String` as its type name (R-846).
   - The 341 helper bindings, by type, sum to 341, which I checked. The other 102 name glue classes.
 - **Conditions:** Walk, at load. This is P-58's walk half; F-298 is its compiled half.
 - **Consequence:** Bind over `FlatString`, with a `String` overload that flattens. Expect a load refusal for a misspelt or misfitting helper. Test such a binding with a program that makes an instance.
@@ -175,9 +175,9 @@ Terms that several entries use and that the allowed context does not define (eac
 
 - **Established:** A numeral's type depends on the path and on the library in scope. The checker types a numeral as `IntLiteral` or `FloatLiteral` by its form (F-79). Walk types an integer numeral by its size, as `ZZ32`, `ZZ64` or `ZZ`, and prints those names (F-328). In generic code, only `x.zero`, `x.one` and the witness `typecase` give a `T` on both paths. A witness `typecase` is a `typecase` over a `() -> T` function, with one clause per number type (P-78).
   - Under `T extends Integral[\T\]`, `x + 1` fails the checker but runs under walk: a coercion from a numeral into such a `T` cannot be declared, because a generic coercion is refused as a cyclic hierarchy.
-  - A numeral bound to `NN32` or `NN64` fails under walk, and `1.5` bound to `RR32` fails on both paths (row 454).
-  - No path refuses an out-of-range numeral statically. The compiled run raises `Not in range for ZZ32`, and walk refuses it at the typed binding it does not fit (row 325).
-  - Against the specification, walk refuses a numeral beyond `ZZ32`'s range bound to `RR64` (row 443).
+  - A numeral bound to `NN32` or `NN64` fails under walk, and `1.5` bound to `RR32` fails on both paths (R-454).
+  - No path refuses an out-of-range numeral statically. The compiled run raises `Not in range for ZZ32`, and walk refuses it at the typed binding it does not fit (R-325).
+  - Against the specification, walk refuses a numeral beyond `ZZ32`'s range bound to `RR64` (R-443).
 - **Conditions:** Both paths, each with its own library.
 - **Consequence:** In generic numeric code, write `x.zero`, `x.one` or the witness `typecase`, never a bare numeral.
 - **Evidence:** `distance-triage.md` section 2.3 and `evidence-B.md` sections 3.1, 4.1 and 6.2, measured before the numeral switch (F-79). The `x.zero` claim comes from reading, not from a run.
@@ -189,7 +189,7 @@ Terms that several entries use and that the allowed context does not define (eac
 
 ## 14. F-308 (fact): bindings over `NN32`, `NN64` and `Char` on the compiled path
 
-- **Established:** Where a binding's declaration says `NN32`, `NN64` or `Char`, or an argument is `UnsignedLong`, and the helper has an `int` or a `long` there, the rewrite wraps the value in the matching transfer helper, as the compiler's prelude does. Walk needs no transfer. No transfer is added for a helper overloaded at its arity (row 885) or for `self` in a generic owner. The declared type is read by its simple name (row 886).
+- **Established:** Where a binding's declaration says `NN32`, `NN64` or `Char`, or an argument is `UnsignedLong`, and the helper has an `int` or a `long` there, the rewrite wraps the value in the matching transfer helper, as the compiler's prelude does. Walk needs no transfer. No transfer is added for a helper overloaded at its arity (R-885) or for `self` in a generic owner. The declared type is read by its simple name (R-886).
   - The transfers are identities, so the checker accepts any helper, signed ones included: `NN32` bound to `intLT` compiles and answers `true` for 2^31 < 1. Only the family tests catch a wrong choice.
   - `NN32`'s 27, `NN64`'s 24, `UnsignedLong`'s 3 and `Char`'s 40 bindings, 94 in all, name helpers; `Char`'s `asExprString` names `charToExprString`. Under walk, 93 of them keep the glue's values, but `NN32`'s and `NN64`'s `DIV`, `REM` and `MOD` by zero now throw `DivisionByZero`.
 - **Conditions:** Both stages and compiles. These four types.
@@ -208,7 +208,7 @@ Terms that several entries use and that the allowed context does not define (eac
   - `QQ` converts from the five integer types and `IntLiteral`;
   - `NN32` does not yet convert into `RR64`, which P-75 decides it will.
 
-  `Number` declares no `=`; each type declares one at each type it coerces from or into. Under walk, `SUM <|1, 2, 3|>` finds no overload (row 432), and an empty `SUM` over an additive group that is not a number dies (row 436).
+  `Number` declares no `=`; each type declares one at each type it coerces from or into. Under walk, `SUM <|1, 2, 3|>` finds no overload (R-432), and an empty `SUM` over an additive group that is not a number dies (R-436).
 - **Conditions:** The one library, both paths for the types; walk for the two defects.
 - **Consequence:** Never rely on subtyping between number types; write the conversion where none is declared. The `NN32` into `RR64` conversion is still to build.
 - **Evidence:** `tests/FlatTowerRungF.fss` gates every type but `RR32` and `IntLiteral`; F-139 and F-79 gate those two. The report.
@@ -248,7 +248,7 @@ Terms that several entries use and that the allowed context does not define (eac
 
 - **Established:** Walk's load check used to refuse, parameter by parameter, a generic function with its own static parameters beside a functional method of a generic trait that has none of its own. Now it treats the pair as two such generics (`genericPairValid`), with the trait's static parameters standing for the method's own. When it tests whether two domains exclude, the `self` of a directly self-typed trait counts as `C[\X\] & X`: it excludes a type that `C[\X\]` or `X` excludes. "Directly self-typed" means `X` is bounded by the trait at `X`, and the trait has no `comprises` clause or one that lists only `...`.
   - So a program's generic array-number operators load and run beside a self-typed group's own operators, as on the compiled path. In a scratch copy without `Number`'s `comprises`, walk ran `BooleanOps`, `ArrayScalarExtension`, `ArrayOperatorsBesideLibrary` and `extendNumber`.
-- **Conditions:** Walk at load. A trait self-typed through another self-typed trait, or a method with static parameters of its own, keeps the old refusal. Walk applies no extender rule of P-146, so an object that extends a self-typed trait at a type it is not a subtype of loads and runs one of two fitting declarations (row 893). The checker refuses a generic function more specific than such a method, which walk loads (row 894).
+- **Conditions:** Walk at load. A trait self-typed through another self-typed trait, or a method with static parameters of its own, keeps the old refusal. Walk applies no extender rule of P-146, so an object that extends a self-typed trait at a type it is not a subtype of loads and runs one of two fitting declarations (R-893). The checker refuses a generic function more specific than such a method, which walk loads (R-894).
 - **Consequence:** This made P-160's removal of the clause possible. Make each extender of `T[\A\]` an `A`.
 - **Evidence:** Four gated tests that load and dispatch, and two refusal tests. The report's sections 1, 2 and 4. The code is in `OverloadedFunction.java`.
 - **Could not resolve:**
@@ -259,7 +259,7 @@ Terms that several entries use and that the allowed context does not define (eac
 
 - **Established:** Under the switch-over's setting, the code generator refuses 38 declarations of the distance's fourteen components, in 10 kinds, all of which the checker passes. The setting is the distance stage's: the checker's failures caught per declaration, and the bound `Any`. Each declaration is counted at its first wall, and no emitted class was run.
   - Before local functions compiled, the same probe found 47 in 11 kinds. The kinds F-315 removes and the local function no longer occur.
-  - Each remaining kind has a ledger row or a plan line: varargs (row 624), the type assumption (row 818, now only the mixed call of F-325), "Not in the trait table" (row 733), and others.
+  - Each remaining kind has a ledger row or a plan line: varargs (R-624), the type assumption (R-818, now only the mixed call of F-325), "Not in the trait table" (R-733), and others.
   - On 21b's base, the dispatch generator refused none of `FortressLibrary`'s 178 overload sets.
 - **Conditions:** Measured once, on `dbf4825e0`'s code, by `plan-25/probes/codegen.sh`, with its 288 helper strings put back on glue classes. The count on today's code, with F-325's forms compiled, is not measured.
 - **Consequence:** After the switch-over, the code generator still stands between the library and bytecode, and 38 is an upper bound that is out of date. No test checks it.
@@ -275,18 +275,18 @@ Terms that several entries use and that the allowed context does not define (eac
   - it lies below a listed type;
   - it is a trait whose own clause lists only allowed types;
   - it is a generic trait whose every extender lies below a listed type.
-- **Conditions:** Clauses of the main component only. Clauses outside it are not read (row 551), nor an object expression's `extends` (row 597). Nothing checks that each listed type extends the trait at every instantiation (row 598).
-- **Consequence:** A check of the library's clauses would refuse every program that imports `Reflect` (row 595), and three team tests and two demos whose objects extend `Exception` directly (row 596). Their repairs must come first and are for the curator to decide.
-- **Evidence:** `tests/ComprisesUnlistedExtender` and `ComprisesGenericChildUnlistedExtender`, and the `XXX` tests of rows 487, 551, 597 and 598, which stay green while walk loads their programs. The report's section 5. The specification's "Trait Declarations".
+- **Conditions:** Clauses of the main component only. Clauses outside it are not read (R-551), nor an object expression's `extends` (R-597). Nothing checks that each listed type extends the trait at every instantiation (R-598).
+- **Consequence:** A check of the library's clauses would refuse every program that imports `Reflect` (R-595), and three team tests and two demos whose objects extend `Exception` directly (R-596). Their repairs must come first and are for the curator to decide.
+- **Evidence:** `tests/ComprisesUnlistedExtender` and `ComprisesGenericChildUnlistedExtender`, and the `XXX` tests of R-487, R-551, R-597 and R-598, which stay green while walk loads their programs. The report's section 5. The specification's "Trait Declarations".
 - **Could not resolve:** Nothing blocking. "are the curator's" is read as "are the curator's to decide".
 
 ## 21. F-123 (fact): a compiled object's default rendering
 
 - **Established:** A compiled object with no `asString` of its own prints its bare type name, as walk does. A value whose run-time Java class declares `toString`, such as a compiled `RR32`, prints by that method. Open on the compiled path:
-  - Through the prelude's `Object`, an object that declares or inherits a zero-argument member named `toString` overflows the stack when printed (row 321). This does not happen through the one library's `Object`, whose `asString` is `self.ilkName`.
-  - `asDebugString` and `asExprString` print differently from walk's, and the specification is silent (row 363).
+  - Through the prelude's `Object`, an object that declares or inherits a zero-argument member named `toString` overflows the stack when printed (R-321). This does not happen through the one library's `Object`, whose `asString` is `self.ilkName`.
+  - `asDebugString` and `asExprString` print differently from walk's, and the specification is silent (R-363).
 
-  For a string static argument, walk is wrong: `Cell("s")` prints `Cell[\FlatString\]`, where the specification wants the compiled `Cell[\String\]` (row 364). For a numeral argument, neither path gives the specification's type.
+  For a string static argument, walk is wrong: `Cell("s")` prints `Cell[\FlatString\]`, where the specification wants the compiled `Cell[\String\]` (R-364). For a numeral argument, neither path gives the specification's type.
 - **Conditions:** The compiled path with the prelude, until the switch-over.
 - **Consequence:** In a compiled test, do not name a member `toString`. Do not assert walk's static-argument rendering for strings.
 - **Evidence:** `compiler_tests/DefaultRenderRungS`. The report's "Defects and their homes".
@@ -296,7 +296,7 @@ Terms that several entries use and that the allowed context does not define (eac
 
 ## 22. P-160 (position): the one library's `Number` opens
 
-- **Decided:** The one library's `Number` has no `comprises` clause, so a program may declare its own number type below `Number`. This matches the team's prelude, the specification and the team's `tests/extendNumber.fss`. It was done in two steps. First, walk was made to read the library's array-number `+` and `-` beside `AdditiveGroup`'s own operator, as the checker does (P-152, F-318, row 804). Then the clause was removed (F-324), and with it:
+- **Decided:** The one library's `Number` has no `comprises` clause, so a program may declare its own number type below `Number`. This matches the team's prelude, the specification and the team's `tests/extendNumber.fss`. It was done in two steps. First, walk was made to read the library's array-number `+` and `-` beside `AdditiveGroup`'s own operator, as the checker does (P-152, F-318, R-804). Then the clause was removed (F-324), and with it:
   - QuickCheck got a way to generate a `Number`;
   - `=` and `asFloat` left `Number` (P-165), so a program's number compares by its own `=` or by the library's fallback `=` through `SEQV`;
   - the tests that relied on the clause were repaired.
@@ -315,7 +315,7 @@ Terms that several entries use and that the allowed context does not define (eac
 - **Decided:** For every code point, `Char`'s `asExprString` writes text that the parser reads back as the same character, in the compiled helper's form, completed. `"` and `\` become `'\"'` and `'\\'`. A printable character is written as itself, a space and its code (`'é 00e9'`), Steele's 2011 form. The code alone is used where the parser cannot read the character: the controls, U+201C, U+201D, U+2028, U+2029 and the surrogates. Walk's binding names the same helper (`FortressBuiltin.fss:665`). The parser tries its longer runs of hex digits first, so a six-digit code reads back. The specification's list of character-literal forms is revised, in the revision form (P-96) with an Appendix I entry, to name the redundant form. The reasons: the library's contract "will equal self"; this is the team's later word, from Steele's helper and his parser rule; and other systems write a printable character as itself.
 - **Applies:** Both paths, every code point.
 - **Requires:** Keep both paths on `simpleChar.charToExprString`; change the form only by a new decision. The specification change follows the revision form.
-- **Unfinished:** None stated; F-329 reports the change built. Whether row 924 (a literal character past U+FFFF does not parse) is to be fixed is not said.
+- **Unfinished:** None stated; F-329 reports the change built. Whether R-924 (a literal character past U+FFFF does not parse) is to be fixed is not said.
 - **Could not resolve:**
   - The code-alone list here leaves out the code points past U+FFFF that F-329 includes. Is writing those as the code alone part of the decision, perhaps the "completed" of the title? Unclear.
   - "the peers": other languages? Wording.
@@ -337,7 +337,7 @@ Terms that several entries use and that the allowed context does not define (eac
 - **Decided:** Every `ZZ` value (`value object BigNum extends ZZ`) and every `QQ` value (`value object Ratio`) is a value object. The specification's list in `objects.tex` that names arbitrary-precision numbers among the reference objects is revised, in the revision form with one Appendix I entry, to name them among the value objects. By the specification's rule, two `ZZ` values built apart are then `SEQV` when their integers are equal, and so are two equal rationals. The reason: the library's `value` is the deliberate word, and the curator's rule brings the specification's example in line with the code.
 - **Applies:** The one library and the specification.
 - **Requires:** Keep `value` on `BigNum` and `Ratio`, and treat both as value objects in `SEQV`.
-- **Unfinished:** The compiled path's `SEQV` rule for value objects is P-168's work (rows 906 and 907), and its status is not given here. "is revised" does not say whether the specification change is done.
+- **Unfinished:** The compiled path's `SEQV` rule for value objects is P-168's work (R-906 and R-907), and its status is not given here. "is revised" does not say whether the specification change is done.
 - **Could not resolve:**
   - "`SEQV` converting each into its bits and comparing those": what the "bits" of a `BigNum` are is not said. This looks like a special case for `ZZ`, which P-168 rules out ("no special case for any type"). Unclear.
   - "two equal rationals built apart": equal by value, or by fields? If `Ratio` is not normalised, 1/2 and 2/4 differ in their fields, so the rule would not make them `SEQV`. Two readings.
@@ -345,10 +345,10 @@ Terms that several entries use and that the allowed context does not define (eac
 
 ## 26. P-167 (position): the three natives over `Any`
 
-- **Decided:** `ilkName` and `SEQV` stay bare `builtinPrimitive("…")` bindings, in P-58's form, naming `stringOps.typeName` and `equality.sEquiv`. On the compiled path the helper runs, and its answer defines the operation. Walk's loader holds a table of these two names and answers each with walk's own operation, sharing no implementation; for these two, P-58's walk half bends. One test runs on both paths to keep them in agreement. `Object`'s `asString` becomes the Fortress text `self.ilkName` (P-91's rule). That removes one native and, once the compiled path reads the one library, row 321's stack overflow. The ilk is the trait's name on both paths, such as `ZZ32` and never walk's `Int`, so no program sees or prints walk's native objects. P-168 defines what `SEQV` answers. The reason: the compiled answer is the definition, and walk is brought in line, as in the curator's "do it the way the compiler path does it".
+- **Decided:** `ilkName` and `SEQV` stay bare `builtinPrimitive("…")` bindings, in P-58's form, naming `stringOps.typeName` and `equality.sEquiv`. On the compiled path the helper runs, and its answer defines the operation. Walk's loader holds a table of these two names and answers each with walk's own operation, sharing no implementation; for these two, P-58's walk half bends. One test runs on both paths to keep them in agreement. `Object`'s `asString` becomes the Fortress text `self.ilkName` (P-91's rule). That removes one native and, once the compiled path reads the one library, R-321's stack overflow. The ilk is the trait's name on both paths, such as `ZZ32` and never walk's `Int`, so no program sees or prints walk's native objects. P-168 defines what `SEQV` answers. The reason: the compiled answer is the definition, and walk is brought in line, as in the curator's "do it the way the compiler path does it".
 - **Applies:** These three operations, on both paths.
 - **Requires:** Keep walk's table to these two names. Keep `asString` as Fortress, not as a native. Never let a walk native object's name show.
-- **Unfinished:** Row 321 goes only at the switch-over. F-299 and F-328 suggest the rest is built.
+- **Unfinished:** R-321 goes only at the switch-over. F-299 and F-328 suggest the rest is built.
 - **Could not resolve:**
   - "ilk": not in the skill, and read as the type name a value reports. "the trait's name": for a program's own object such as `Cell`, is the ilk the object's own name or a trait above it? F-123's "bare type name" suggests the object's name. Two readings.
   - "one test runs on both paths": the test is not named. Missing.
@@ -366,13 +366,13 @@ Terms that several entries use and that the allowed context does not define (eac
   Both paths read the `value` modifier. Strings are reference objects, since `FlatString`, `CatString` and `SubString` lack `value`. So two strings are `SEQV` only when they are one object, and text equality is the strings' own `=`. This overrules the team's code on both paths, walk's `seqv` and the prelude's `===` over `String`. The specification is silent on strings. The reason: the specification's rule read as written, over code its authors called preliminary.
 - **Applies:** Both paths, every type.
 - **Requires:**
-  - Walk drops its equivalence across types (row 909) and its `true` for value objects whose body declares no field (row 113).
-  - The compiled `equality.sEquiv` gains the rules for value objects, tuples and floats (rows 906 and 907).
-  - The prelude's `===` keeps row 908 until the switch-over.
+  - Walk drops its equivalence across types (R-909) and its `true` for value objects whose body declares no field (R-113).
+  - The compiled `equality.sEquiv` gains the rules for value objects, tuples and floats (R-906 and R-907).
+  - The prelude's `===` keeps R-908 until the switch-over.
   - A program with a `value object CC64` tests the rule on both paths, beside the review's 14 cases (F-326).
-- **Unfinished:** Whether rows 909, 113, 906 and 907 are already fixed is not said; "Each path changes its own code" reads as either a task or a description. Row 908 waits for the switch-over.
+- **Unfinished:** Whether R-909, R-113, R-906 and R-907 are already fixed is not said; "Each path changes its own code" reads as either a task or a description. R-908 waits for the switch-over.
 - **Could not resolve:**
   - "Values of different types": the run-time type with its static arguments? Are `Box[\ZZ32\]` and `Box[\ZZ64\]` values of different types? Unclear, and a language concept I lack.
-  - Row 113: by the stated rule, two fieldless value objects of one type are `SEQV`, since all of their fields (none) are. So what walk does wrong is unclear. Perhaps walk ignores value parameters, which are fields but are not declared in the body, or perhaps it answers `true` across types. Two readings.
+  - R-113: by the stated rule, two fieldless value objects of one type are `SEQV`, since all of their fields (none) are. So what walk does wrong is unclear. Perhaps walk ignores value parameters, which are fields but are not declared in the body, or perhaps it answers `true` across types. Two readings.
   - "the review's 14 cases": which review is not said. Wording.
   - Whether fields compare by `SEQV` recursively: presumably, but not stated.

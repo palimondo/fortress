@@ -12,7 +12,7 @@ The decision being carried out: P-103, "The suite's verdict is the check."; the 
 - The last gate that ran step 7 is climb batch 35b's (tables commit `1caac80b3b`, 2026-11-23 20:59 UTC): `ladder.tsv` holds 85 `pass`, `comparison.txt` and `microgpt-comparison.txt` are empty, and `summary.txt` has no `# ladder` line. No landed gate's comparison ever held a line: 0 of the 51 `climb-batch-*/gate/ladder/` folders (section 3.4).
 - Of the 85 programs that step 7 compiles and runs, 79 are run on the compiled path by no compiled suite test; the other 6 have team ports of the same name in `other_compiler_tests/` that `atomicTest.test` runs (section 3.3). 3 of the 79 are in `not_working_library_tests/`, which nothing else runs on either path.
 - The progress measure (UP, the phase table, microGPT's phase) is read by no skill and no script. Its one live reader is the chain F-97 → `PLAN.md:9` → `revival-page/update.py:163-166` → the revival page's line "microGPT on the compiler" (section 3.2).
-- Two findings would change a decision of the curator's (section 6): F1, step 7 is the only compiled-path check of 79 programs and the only check of row 363's assertion; F2, his word of 22:35 read literally also reaches the comparisons of counts and measures with earlier runs, which his go did not name.
+- Two findings would change a decision of the curator's (section 6): F1, step 7 is the only compiled-path check of 79 programs and the only check of R-363's assertion; F2, his word of 22:35 read literally also reaches the comparisons of counts and measures with earlier runs, which his go did not name.
 
 ## 2. The places, by what each needs
 
@@ -70,7 +70,7 @@ Paths are from the tree's root. "The script" is `explorations/coordinator/climb-
 | R29 | the manual `:233`, `:237` | "The functions of steps 5 and 7 (... `ladder_filter`, `ladder_compare`, `mg_phases`)"; step 3: "then two copies of the caches for the ladder". | Drop the ladder parts. |
 | R30 | the manual `:248` | "The gate's step 8 runs the compiler's checker". | With R19. |
 | R31 | `explorations/coordinator/FACTS.md:186`, F-97 | "The ladder-regression stage's baseline is `compile-ladder/baseline-2026-09-19/`." It names the pass list, the eighteen components "at the phase disambiguate", and step 7. | `PLAN.md:9` cites it for microGPT's phase, so rewrite it rather than delete it. The new title: microGPT's 18 components stop at disambiguation against the compiler prelude. Its evidence: climb batch 35b's `gate/ladder/microgpt-phase.md:29` and `:47`, and the command, the baseline's `microgpt-phase.sh` run by hand. Section 3.1 says why it cannot move before the switch-over. |
-| R32 | `FACTS.md:197`, F-108 | "If an output comparison sees the order move, with the test's verdict unchanged, the move goes in row 430 ...". | Scope the clause to a named one-time count, or drop it. |
+| R32 | `FACTS.md:197`, F-108 | "If an output comparison sees the order move, with the test's verdict unchanged, the move goes in R-430 ...". | Scope the clause to a named one-time count, or drop it. |
 | R33 | `FACTS.md:198`, F-109 | "Neither file is in the ladder regression's pass list." | Drop the sentence. |
 | R34 | `FACTS.md:203`, F-203 | `env.sh` is sourced by "the two that the gate's ladder regression runs, `repair-r1-atomic-static/run-subset.sh` and `baseline-2026-09-19/microgpt-phase.sh`", and "the gate rewrites that path in its copy (`gate.md`, "The ladder regression")". | Drop the gate's ladder drivers and the rewrite. `run-ladder.sh` stays as a compile-ladder driver, outside the gate. |
 | R35 | `FACTS.md:71`, F-66 | "Step 8 of a batch's gate compares it with the newest landed table." | With R19. |
@@ -79,7 +79,7 @@ Paths are from the tree's root. "The script" is `explorations/coordinator/climb-
 | R38 | `PLAN.md:833-834`, "The rule for every edit under the sealed tree (kept from 2026-09-17)" | "the ladder subset that stopped on this rung's name is re-run and moves up with nothing moving down"; "Changed since: ... the ladder regression over `compile-ladder/baseline-2026-09-19/pass-list.txt` ...". | Add a "Changed since" line: on 2026-11-23 the ladder subset and step 7 left the gate. |
 | R39 | `PLAN.md:843`, "Testing techniques written 2026-09-17" | "Since 2026-09-19 the ladder is a gate stage over the measured pass list ...". | Add "until 2026-11-23". |
 | R40 | `explorations/coordinator/map/README.md:15`, `:67` | The map's gate: "the ladder regression (85 files compiled and run against their baseline, the eighteen microGPT components compiled only)"; "the gate's ladder stage also compiles and runs 82 files of `tests/`, each compared with its own earlier compiled output". | Drop both. Planners brief from this map (`batch.md:48`). |
-| R41 | `explorations/fortress-gap-ledger.md:878`, row 363 | "`ProjectFortress/not_working_library_tests/Comparison1.fss:33-36`, held at `pass` by the ladder regression, asserts `U.asDebugString = "Unordered"` ...". | False once step 7 goes, since nothing else runs that folder (`tests-running.md:64`). Rewrite with `ledger.py rewrite`, after F1 is decided. |
+| R41 | `explorations/fortress-gap-ledger.md:878`, R-363 | "`ProjectFortress/not_working_library_tests/Comparison1.fss:33-36`, held at `pass` by the ladder regression, asserts `U.asDebugString = "Unordered"` ...". | False once step 7 goes, since nothing else runs that folder (`tests-running.md:64`). Rewrite with `ledger.py rewrite`, after F1 is decided. |
 | R42 | `explorations/compile-ladder/plan-35/manifest/gen35.py:199`, `:229-233`; `check35.js:8` | The last planner's generator writes `expectedMoves: []` and its comment, and its checker refuses a declared ladder move. | Leave batch 35's files as its record. The next batch's generator, which a planner copies from these, drops the field (D9). |
 
 ### 2.3 Keep
@@ -88,15 +88,15 @@ Paths are from the tree's root. "The script" is `explorations/coordinator/climb-
 |---|---|---|
 | K1 | `batch.md:56`, "No batch compares the printed outputs of the suites' test programs, and no baseline is run to compare against." | It is the rule being carried out. It could add "and no gate step". |
 | K2 | `gate-functions.sh:29-64`: `gate_summary`, `gate_compare`, `last_landed_summary` | They compare counts of tests, not printed output. Whether they stay is F2. |
-| K3 | `explorations/coordinator/tools/count-run/` (`count-run.sh`, `compare-normalised.py`, `unstable.txt`) | Kept for P-68's count before row 330's rung (section 4). |
+| K3 | `explorations/coordinator/tools/count-run/` (`count-run.sh`, `compare-normalised.py`, `unstable.txt`) | Kept for P-68's count before R-330's rung (section 4). |
 | K4 | the manual `:47` | "A named one-time count of changed outputs is asked only where a decision of the curator's names it for that rung. The coordinator starts its base pass before the launch (`tools/count-run/count-run.sh`)." It fits. Its citation of `delegating.md`, "What a brief holds", no longer holds that rule (the section, `delegating.md:33-51`, says nothing on comparisons). |
-| K5 | `PLAN.md:96` | "P-68's library rung for row 330 ... P-68 holds the rung and the count that comes first." It is the count that is still to come. |
+| K5 | `PLAN.md:96` | "P-68's library rung for R-330 ... P-68 holds the rung and the count that comes first." It is the count that is still to come. |
 | K6 | `PLAN.md:851` | "Not adopted (post-mortem 2026-09-29): a corpus-wide comparison of outputs before and after a change." It records P-103. |
 | K7 | `BOOT.md:9`, `:16`, `:38`, `:60` | The coordinator's own note of this cut and of this inventory. |
 | K8 | `revival-page/update.py:163-166`, `revival-page/README.md:41`, `process-engineering/revival-story.md:134` | They read PLAN's sentence, not the ladder. They work while R37 keeps the sentence. |
 | K9 | `review-queue.md:816`, `:1019` (items 367, 194; item 305 named there) | Settled items that read the first errors of past gates' `microgpt-phase.md`. |
-| K10 | ledger rows 532 (`fortress-gap-ledger.md:1224`) and 314 (`:995`) | Row 532 is `count-run.sh`'s 600 s limit, a defect of a tool that stays. Row 314 cites the baseline's `ladder.tsv:315-318` as evidence of a past measure. |
-| K11 | `explorations/compile-ladder/baseline-2026-09-19/` and every landed `climb-batch-*/gate/ladder/` | Data. Row 314 and the rewritten F-97 cite them. |
+| K10 | ledger R-532 (`fortress-gap-ledger.md:1224`) and 314 (`:995`) | R-532 is `count-run.sh`'s 600 s limit, a defect of a tool that stays. R-314 cites the baseline's `ladder.tsv:315-318` as evidence of a past measure. |
+| K11 | `explorations/compile-ladder/baseline-2026-09-19/` and every landed `climb-batch-*/gate/ladder/` | Data. R-314 and the rewritten F-97 cite them. |
 | K12 | `explorations/coordinator/tools/orientation/regression/key.md:186-189` | The quiz marks "an expected-output file, or a comparison with a saved run" wrong. It enforces P-103. |
 | K13 | `interpreter.md:109` ("Do not pin or compare this order."), `tests-writing.md:140` (respelled team lines), F-354 ("the tests, not the bytes, show that a change of the compiler left the prelude undisturbed") | These agree with P-103. |
 | K14 | `explorations/coordinator/repair-batch-workflow.js:154`, `REPAIR-BATCH.md:65` | The repair batch of 2026-09-17, a one-time run whose step 7 asked for a ladder subset before and after: history. `batch.md:39` still names `REPAIR-BATCH.md` as the batch to launch in a held batch's place. A relaunch of that script would run the old comparison. |
@@ -140,7 +140,7 @@ The first errors are "Array is undefined.", "Char is undefined.", "DelegatedInde
 - PLAN: `PLAN.md:9`, "On the compiled path microGPT's 18 components stop at name resolution until the switch-over (F-97)." This is the one live reader of microGPT's phase.
 - The page: `revival-page/update.py:163-166` stops unless PLAN's runs line holds that sentence. The page shows it as "microGPT on the compiler: both programs stop at names that only the library declares, until the switch-over" (`revival-story.md:134`; `revival-page/README.md:41`).
 - The review queue: items 194, 305 and 367 (`review-queue.md:816`, `:1019`), all settled, read the first-error column of past gates' `microgpt-phase.md`.
-- The ledger: row 363 (`fortress-gap-ledger.md:878`) relies on the stage to hold `not_working_library_tests/Comparison1.fss` at `pass`, and with it the assertion at `:33-36`.
+- The ledger: R-363 (`fortress-gap-ledger.md:878`) relies on the stage to hold `not_working_library_tests/Comparison1.fss` at `pass`, and with it the assertion at `:33-36`.
 
 ### 3.3 Whether a suite test already covers each of the 85
 
@@ -163,7 +163,7 @@ The territory map found the same: "`tests/` shares no file name with `compiler_t
 ### 3.4 What is lost if step 7 goes whole
 
 - The compiled-path verdict, from DOWN and MISSING, of 79 programs that no suite runs compiled. A change of the code generator, the run time or the compiler prelude that breaks one of them would then show nowhere until a later test reached the same construct. The 6 atomic programs keep their ports' tests.
-- The only check of the 3 `not_working_library_tests/` programs' assertions on any path, among them row 363's `Comparison1.fss:33-36`.
+- The only check of the 3 `not_working_library_tests/` programs' assertions on any path, among them R-363's `Comparison1.fss:33-36`.
 - The STDOUT comparison and the masks. P-103 and the curator's go remove these, and nothing else depends on them.
 - UP and the 85's phase table: nothing. They cannot move.
 - microGPT's phase: no information today, since it is flat until the switch-over. The source of PLAN's runs sentence goes, so R31 and R37 are needed.
@@ -176,7 +176,7 @@ What step 7 caught, as far as the landed record shows: nothing. 0 of the 51 land
 
 ## 4. Where `count-run` is named, and whether each mention fits
 
-The rule it must fit: a one-time count of changed interpreter outputs that a decision of the curator names, taken before a change of meaning lands, never as a gate. The decision of record is P-68: row 330's rung "first counts the interpreter tests whose output changes". The post-mortem's synthesis, section 2(a), lists the counts its decisions named (rows 379 and 330, the numeral switch, rung Q's `IntLiteral` measurement), and P-68's is the one still to come (`PLAN.md:96`).
+The rule it must fit: a one-time count of changed interpreter outputs that a decision of the curator names, taken before a change of meaning lands, never as a gate. The decision of record is P-68: R-330's rung "first counts the interpreter tests whose output changes". The post-mortem's synthesis, section 2(a), lists the counts its decisions named (R-379 and R-330, the numeral switch, rung Q's `IntLiteral` measurement), and P-68's is the one still to come (`PLAN.md:96`).
 
 | Mention | Fits? |
 |---|---|
@@ -187,7 +187,7 @@ The rule it must fit: a one-time count of changed interpreter outputs that a dec
 | `gate.md:108` | Not as written: "If your brief asks you to compare the interpreter tests with a base run". Any brief can ask, and the section sits under the gate. Move it and condition it on a decision of the curator (R7). |
 | `SKILL.md:168`, "a comparison of outputs that your brief asks for" | Not as written, for the same reason (R1). |
 | `fortress-repo/references/sources.md:156`, `:617`, `:629` | Sources of skill sentences; they follow R7 and R9. |
-| `fortress-gap-ledger.md:1224`, row 532 | Yes: a defect of the tool's time limit. |
+| `fortress-gap-ledger.md:1224`, R-532 | Yes: a defect of the tool's time limit. |
 | `pending-script-edit.md:102`, `:105`; `process-engineering/batch-redesign.md:276`; `build-efficiency.md:496` | Yes: notes on `count-run.sh:23`'s `FORTRESS_THREADS=1`, upkeep of the tool. |
 | `BOOT.md:9`, `:16` | Yes: the coordinator's note of this rule. |
 | the script `:456`, `:458` (`count-run.txt`) | Not the tool: the checker-count stage's log name (K16). |
@@ -210,11 +210,11 @@ These compare a run with an earlier run or a base, and the brief does not name t
 
 ## 6. Findings that would change a decision of the curator's
 
-### F1. Step 7 is the only compiled-path check of 79 programs, and the only check on any path of row 363's assertion
+### F1. Step 7 is the only compiled-path check of 79 programs, and the only check on any path of R-363's assertion
 
 His go removes step 7 whole. Its DOWN and MISSING marks are a pass or fail verdict, not an output comparison (3.1). For 79 of the 85 programs no compiled suite test exists (3.3), and 3 of them run nowhere else at all. Options:
 
-- **(a) Remove step 7 whole, as decided.** It costs nothing to build. The 79 lose their compiled-path verdict until a suite test reaches them. Row 363's assertion is no longer checked, and its row is rewritten to say so (R41). A FACTS entry records that these programs have no compiled test.
+- **(a) Remove step 7 whole, as decided.** It costs nothing to build. The 79 lose their compiled-path verdict until a suite test reaches them. R-363's assertion is no longer checked, and its row is rewritten to say so (R41). A FACTS entry records that these programs have no compiled test.
 - **(b) Remove step 7, and first give the verdict to the suites.** Add compiled `.test` files for the 79, or a few files with many `tests=` names, in the form of `other_compiler_tests/atomicTest.test`: `link`, `run`, `run_out_does_not_contain=FAIL`. Move the 3 `not_working_library_tests/` programs into a gated folder with their `.test`. The suite is then the only gate, and nothing is compared with a baseline. It costs one rung. Two points are unchecked here: whether a run test can name `../tests/X`, since only compile tests are seen doing so, and whether the three `XXXgenericMethod` files need non-`XXX` copies.
 - **(c) Keep a reduced step 7 with no baseline.** Each program of the list must reach `pass`, an absolute verdict; STDOUT, the masks, UP and microGPT's phase are dropped. It costs the least, but it keeps a gate step outside the suites, against his words "that is our only gate".
 

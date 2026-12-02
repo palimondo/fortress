@@ -27,12 +27,12 @@ The new `sources.md` section, "Climb batch 27's update", holds the provenance.
   - The judgement measured this trap and sent it to this part.
   - New text: "Walk keeps a float numeral bound to `RR64` as a `FloatLiteral`, a type of its own, so `SEQV` finds it unequal to a computed `RR64` of the same bits (F-326). For `value object V(f: RR64)` with no `=` of its own, and `x: RR64 = 0.25 + 0.25`, `V(0.5) = V(x)` is `false`, and so is a tuple of four or more elements that holds such a numeral. Give the value object its own `=`, or compare the parts."
   - Ground: F-326 and the judge's run under walk.
-- **`tests-writing.md`, the `assert` bullet.** The old text said "compare by identity", which is wrong for a value object. Now: "Otherwise they compare by `SEQV`: a value object field by field, any other object by identity (ledger row 807)." Ground: F-326, P-168.
+- **`tests-writing.md`, the `assert` bullet.** The old text said "compare by identity", which is wrong for a value object. Now: "Otherwise they compare by `SEQV`: a value object field by field, any other object by identity (ledger R-807)." Ground: F-326, P-168.
 - **`compiler.md`, "What the code generator does".** The old text said that `value` changes nothing in the class. Now: "The `value` modifier adds the mark interface `ValueObjectMark` to the object's class. The compiled `SEQV` reads the mark. The fields stay as they are." Ground: F-326, `CodeGen.java:4527-4531`.
 - **`compiler.md`, "What the compiled path cannot compile yet".** The old text did not say that `asif` now compiles. New paragraph:
   - The code generator compiles `e asif T` at a dotted call's receiver, at a call whose every dispatched argument is an assumption, and as a value.
   - It refuses three forms, each listed with its message: a partial dispatched call, a generic method on an assumed receiver, and an overloaded generic function.
-  - Ground: F-325, row 818, `CodeGen.java:6419-6423` and `:6620`.
+  - Ground: F-325, R-818, `CodeGen.java:6419-6423` and `:6620`.
 - **`compiler.md`, "The checker's time".** "about 150 seconds" is now "about 80 to 180 seconds". Ground: F-240.
 - **`sources.md`, the curator's order on branches.** "from this container" is now "from a container", at the curator's word of 06:31, relayed in `batch-27-review.md`, Part 3.
 
@@ -43,20 +43,20 @@ The new `sources.md` section, "Climb batch 27's update", holds the provenance.
 
 ## Decisions not taken
 
-- **Refused `asif` forms.** Row 818 and `CodeGen.java:6577` and `:6588` show two more:
+- **Refused `asif` forms.** R-818 and `CodeGen.java:6577` and `:6588` show two more:
   - a call of another component's overloaded function;
   - a functional method whose `self` is not first.
 
   I listed only F-325's three. The alternative is to add the two as bullets.
 - **The `FloatLiteral` sentence.** The landing's list of false sentences does not name it, but the judgement's install step 4 sends it to `interpreter.md`. I added it on that ground. The alternative is to remove it and leave it for the next orientation update.
-- **A program type named `JavaBufferedWriter`.** By the code, walk would carry it by its name alone, as row 877 records for `FlatString`. No entry records this, so I added nothing.
+- **A program type named `JavaBufferedWriter`.** By the code, walk would carry it by its name alone, as R-877 records for `FlatString`. No entry records this, so I added nothing.
 
 ## Points for the coordinator
 
 - **Another skill:** `cloud-container`'s `references/machine.md:14` is false. The disk was filled by the worktrees' `test-caches` and `tmp/`, the main tree's `tmp/`, the pip and uv caches, and the git object store. That skill's own writer should fix it.
 - **Size of the part:** `revival-changes.md` is now 22,974 characters, against a budget of 8,000 to 12,000. This is the third update in a row over the budget. The judge asks you to choose a consolidation or a new budget before the next update.
 - **Uncommitted files:** the judge says that the quiz changes in `regression/key.md` and `questions.md` go with this batch's orientation folder. They are still uncommitted.
-- **Quiz case 28:** its "Skill" line still names a pointer to `tests-writing.md` that the new text removed. It should name the row 807 sentence.
+- **Quiz case 28:** its "Skill" line still names a pointer to `tests-writing.md` that the new text removed. It should name the R-807 sentence.
 - **A fault of the data:** the bullet quoted from `diff.md` is a summary of `owed.md`, not a list of sentences. All of the items were in `owed.md`.
 ---
 session 2ad7e3a6-b63d-4651-abaf-8ccf3e515e2c turns 56 cache writes 79014 reads 3393032 output 16930 labels {'ephemeral_1h_input_tokens': 78932, 'ephemeral_5m_input_tokens': 0}

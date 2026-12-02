@@ -52,12 +52,12 @@ Sources:
 Sources:
 
 1. `Library/FortressLibrary.fss:799-801` (`ZZ32`), `:892-894`, `:975-977`, `:1074-1076`; `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:460-462`; `Library/FortressLibrary.fsi:441-443` (`AnyIntegral`); `perf-probes/integer-power/REPORT.md` section 1.1.
-2. REPORT section 1.1 (walk's values, measured on the base); `ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleIntArith.java:400-405` (`intExp`: `(int) Math.pow(a,b)`, and `throw new RuntimeException("Overflow Error:")` above `Integer.MAX_VALUE`); `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:267`; ledger row 441 (`0^(-1)` a raw `java.lang.RuntimeException` compiled).
+2. REPORT section 1.1 (walk's values, measured on the base); `ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleIntArith.java:400-405` (`intExp`: `(int) Math.pow(a,b)`, and `throw new RuntimeException("Overflow Error:")` above `Integer.MAX_VALUE`); `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:267`; ledger R-441 (`0^(-1)` a raw `java.lang.RuntimeException` compiled).
 3. `Library/FortressLibrary.fss:4540-4545`; P-73; REPORT section 1.3 (`PowChooseLcmRungE:58-107`, the overflow tests at the four fixed widths).
-4. P-43; REPORT section 6 (d846e3644, 2026-09-27); ledger row 438; F-241; PLAN item 58 ("with the integer result at a nonnegative exponent as its premise"); `postmortem-2026-10-19-haiku/fable-judgement.md` section B.2, first point.
+4. P-43; REPORT section 6 (d846e3644, 2026-09-27); ledger R-438; F-241; PLAN item 58 ("with the integer result at a nonnegative exponent as its premise"); `postmortem-2026-10-19-haiku/fable-judgement.md` section B.2, first point.
 5. `Library/FortressLibrary.fss:4540`; `CompilerBuiltin.fsi:267`; `Specification/basic-lib/basic-integers.tex:315-316`.
 6. `Specification/basic-lib/basic-integers.tex:320` ("This chapter does not give it").
-7. `explorations/compile-ladder/gate/distance-sites.tsv` lines 9, 10, 13, 14, 15 and 35; digest section 2; ledger rows 438 and 445; `Library/FortressLibrary.fss:641-646`.
+7. `explorations/compile-ladder/gate/distance-sites.tsv` lines 9, 10, 13, 14, 15 and 35; digest section 2; ledger R-438 and R-445; `Library/FortressLibrary.fss:641-646`.
 
 ## 2. The team's earlier word and its later word
 
@@ -159,7 +159,7 @@ Sources:
 1. REPORT section 3, the four contracts.
 2. REPORT section 3.1, the probe program under E; "No value at a nonnegative exponent moves".
 3. `Specification/basic-lib/basic-integers.tex:567-568`; P-73; `simpleIntArith.java:383` (`DivisionByZero`); REPORT sections 5 and 8.
-4. REPORT section 3.1 (15 edits, +29/−27; the natives and `Int.divisionByZero()`; "Cost"), the table under "In short" (11 lines of walk natives); PLAN phase 4, the natives (rows 523 to 525); fable-judgement.md section D.3, item 2 (the typed `fail` in the same rung).
+4. REPORT section 3.1 (15 edits, +29/−27; the natives and `Int.divisionByZero()`; "Cost"), the table under "In short" (11 lines of walk natives); PLAN phase 4, the natives (R-523, R-524, R-525); fable-judgement.md section D.3, item 2 (the typed `fail` in the same rung).
 5. REPORT section 3.1, "Distance"; F-241; digest section 2.
 6. REPORT section 3.1, "microGPT".
 7. REPORT section 3.1, "Walk" and "Demos, by reading"; F-247; fable-judgement.md section B.2, the redo.
@@ -200,7 +200,7 @@ Sources:
 1. REPORT section 3, the four contracts; section 8, "R's shape".
 2. REPORT section 3.2, the probe program.
 3. REPORT section 3.2 (edits; walk's load refusal; "Cost, by reading"), section 8 ("The ring's power").
-4. REPORT section 3.2, "Distance"; ledger row 445; `explorations/coordinator/tools/distance/compare.sh` (its header, the run-to-run variation).
+4. REPORT section 3.2, "Distance"; ledger R-445; `explorations/coordinator/tools/distance/compare.sh` (its header, the run-to-run variation).
 5. REPORT section 3.2, "microGPT"; `explorations/run-c4/src/FlatData.fss:34`; F-247.
 6. REPORT section 3.2, "Walk"; `BiCGSTAB.fss:211`.
 

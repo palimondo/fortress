@@ -1,4 +1,4 @@
-(* A lone type parameter bounded by Any with no narrowest argument type is instantiated at Any, so pick0 at a ZZ64 and an RR64 is a BoxT[Any]; ledger row 516. *)
+(* A lone type parameter bounded by Any with no narrowest argument type is instantiated at Any, so pick0 at a ZZ64 and an RR64 is a BoxT[Any]; ledger R-516. *)
 component InferLoneUnbounded
 export Executable
 

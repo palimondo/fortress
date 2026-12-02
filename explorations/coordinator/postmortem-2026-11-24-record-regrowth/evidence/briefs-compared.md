@@ -84,7 +84,7 @@ Five of them, with their titles at `1632b5dfa7^` and the home that `FACTS-histor
 - F-208, "`agent()` in a Workflow returns null for an agent the harness marks failed, even after the agent delivered its structured output": `delegating.md`, "The Workflow tool".
 - F-213, "A push notification from the coordinating session reaches the curator's iPhone when he is outside the app": the `coordinator` skill's `SKILL.md`, "Talking to the curator".
 
-The nearest to the tree were F-192 (parser-generation directories fill the disk; its mechanism went to ledger row 702) and F-219 (the ledger's sections and `ledger.py`), both about how a worker uses the repository's tools, not about what the Fortress code does.
+The nearest to the tree were F-192 (parser-generation directories fill the disk; its mechanism went to ledger R-702) and F-219 (the ledger's sections and `ledger.py`), both about how a worker uses the repository's tools, not about what the Fortress code does.
 
 ### Did the skill then hold text written from FACTS?
 

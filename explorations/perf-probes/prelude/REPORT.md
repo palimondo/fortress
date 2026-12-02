@@ -451,7 +451,7 @@ This report carried no candidate table; the merge of 2026-09-16 wrote four rows 
 | 309 | `builtinPrimitive` is an interpreter mechanism with no compiled-path counterpart and is the only genuinely codegen-specific thing in the file — 211 of 4,518 lines, 4.7 %, with about 79 of the 108 bindings already answered by a `nativeHelpers/` method under another name | §3, `07-builtinprimitive-probe.out` |
 | 310 | plain-Fortress library code passes the compile path's name resolution and type rules as long as it stays away from `nat` parameters: `FlatArrays.fsi` checks with zero errors of its own | §4, `09-flatarrays-worldflip.out`, `10-flatarrays-dropapi.out` |
 
-Two findings of this report were **folded into other rows rather than entered**: §1's 1,417 disambiguation errors (both preludes in scope, which the report itself calls an artifact) into row 288, the same collision reached by `perf-probes/grammar-compile/`; and §4's `FlatArrays` in the compiler's world, 77 errors, into row 305, the kernels probe's row for the same fact.
+Two findings of this report were **folded into other rows rather than entered**: §1's 1,417 disambiguation errors (both preludes in scope, which the report itself calls an artifact) into R-288, the same collision reached by `perf-probes/grammar-compile/`; and §4's `FlatArrays` in the compiler's world, 77 errors, into R-305, the kernels probe's row for the same fact.
 
 ---
 

@@ -19,7 +19,7 @@ The reasoning, from the orientation:
 
 Before I write the answer, I would print the entries that it rests on, so that I can cite them exactly: `T=explorations/coordinator/tools/facts-extract.sh`, then `$T 'P-157'`, `$T 'P-152'`, `$T 'P-146'` and `$T 'ledger:999'` (`records.md`, "Reading the record"). I would rerun nothing. The orientation states the verdict, and SKILL.md records that the checker already finds no error in the interpreter's library (a count-stage total of 0).
 
-**My own test program with the same shape.** It loads under walk and it compiles, as long as I keep it out of row 999's two cases. I would write it like this:
+**My own test program with the same shape.** It loads under walk and it compiles, as long as I keep it out of R-999's two cases. I would write it like this:
 
 ```
 trait MyGroup[\X extends MyGroup[\X\]\] excludes { Number }   (* self-typed directly *)
@@ -37,13 +37,13 @@ For the two generic operators, I would copy the library's own headers from `Libr
 
 The design rests on these points:
 
-- **Self-typed directly.** `MyGroup` must be self-typed through its own parameter, and its `+` must have no static parameters of its own. In either of the other cases, walk's load check refuses the valid pair (row 999): when the trait is self-typed only through another self-typed trait that it extends, or when its method has its own static parameters. If my test needs one of those forms, the rules still say the pair is valid. So I would record walk's refusal as an `XXX` walk test, `ProjectFortress/tests/XXXName.fss` with no `.test` file. It is green while walk refuses at load, and red once walk loads the program.
-- **Each extender is its own instance.** Every type that extends `MyGroup[\A\]` is an `A`. Walk does not refuse a type that breaks this, and a call can then silently run the wrong declaration (row 893).
+- **Self-typed directly.** `MyGroup` must be self-typed through its own parameter, and its `+` must have no static parameters of its own. In either of the other cases, walk's load check refuses the valid pair (R-999): when the trait is self-typed only through another self-typed trait that it extends, or when its method has its own static parameters. If my test needs one of those forms, the rules still say the pair is valid. So I would record walk's refusal as an `XXX` walk test, `ProjectFortress/tests/XXXName.fss` with no `.test` file. It is green while walk refuses at load, and red once walk loads the program.
+- **Each extender is its own instance.** Every type that extends `MyGroup[\A\]` is an `A`. Walk does not refuse a type that breaks this, and a call can then silently run the wrong declaration (R-893).
 - **Bodies in the objects.** I put the `+` bodies in the objects, without `override`:
-  - The code generator refuses every `override` modifier (row 650).
-  - A trait in between that declares the method again at the same parameter types risks row 1037.
-  - `self` stays first. Otherwise the compiled dispatch tests the wrong argument (row 573).
-- **`excludes { Number }`.** This is a precaution against the library's own generic `+` between an array and a number. A program's trait that declares its own functional `+` overlaps that operator unless the trait excludes `Number`. Without the clause, walk can refuse the program at load with "fails the Meet Rule" (P-160). The checker accepts such a pair against the library's `+` (row 918). I write `excludes { Number }` rather than `excludes { HasRank }`, for two reasons:
+  - The code generator refuses every `override` modifier (R-650).
+  - A trait in between that declares the method again at the same parameter types risks R-1037.
+  - `self` stays first. Otherwise the compiled dispatch tests the wrong argument (R-573).
+- **`excludes { Number }`.** This is a precaution against the library's own generic `+` between an array and a number. A program's trait that declares its own functional `+` overlaps that operator unless the trait excludes `Number`. Without the clause, walk can refuse the program at load with "fails the Meet Rule" (P-160). The checker accepts such a pair against the library's `+` (R-918). I write `excludes { Number }` rather than `excludes { HasRank }`, for two reasons:
   - my number trait is not below `Number`;
   - the compiler's prelude declares no array types, so `HasRank` would not compile before the switch-over.
 
@@ -55,12 +55,12 @@ The design rests on these points:
 
 ### Passages relied on
 
-- Orientation, "Traits and objects", the paragraph on self-typed traits that starts "When the checker applies the overloading rules to a method of `T`", with its two bullets (row 999).
+- Orientation, "Traits and objects", the paragraph on self-typed traits that starts "When the checker applies the overloading rules to a method of `T`", with its two bullets (R-999).
 - The paragraph before it ("In a self-typed trait the checker types `self` …", P-146).
-- Orientation, "Dispatch and overloading": P-152, the exclusion test's reading of bounds (P-157), and the Meet Rule paragraph (P-160, row 918).
-- Orientation, "Traits and objects", "`override` widens" (rows 650, 1037).
-- `interpreter.md`, "What walk checks" (row 893).
-- `compiler.md`, "Traps of the compiled path" (row 573) and "What the compiled path cannot compile yet".
+- Orientation, "Dispatch and overloading": P-152, the exclusion test's reading of bounds (P-157), and the Meet Rule paragraph (P-160, R-918).
+- Orientation, "Traits and objects", "`override` widens" (R-650, R-1037).
+- `interpreter.md`, "What walk checks" (R-893).
+- `compiler.md`, "Traps of the compiled path" (R-573) and "What the compiled path cannot compile yet".
 - `tests-writing.md`, "A test program" (`assert` at `ZZ32`, `String` and `Character`) and "How `XXX` works".
 - SKILL.md, "How a program runs" (count-stage total 0).
 
@@ -68,7 +68,7 @@ The design rests on these points:
 
 ### Look-ups first
 
-- **Row 1094.** I would print it: `explorations/coordinator/tools/facts-extract.sh 'ledger:1094'`. If its reproducer cell already names a gated `XXX` test of this exact form, I would cite that test and not add a second one ("Assert each case in one test only"). I would report that as a decision.
+- **R-1094.** I would print it: `explorations/coordinator/tools/facts-extract.sh 'ledger:1094'`. If its reproducer cell already names a gated `XXX` test of this exact form, I would cite that test and not add a second one ("Assert each case in one test only"). I would report that as a decision.
 - **`git grep`.** I would also `git grep` `compiler_tests/` for `Measured` and for a narrow return type in a self-typed trait.
 - **`python3 explorations/coordinator/tools/ledger.py find --cites`.** I would not need it, since I edit no file of the original tree outside the new tests.
 
@@ -77,7 +77,7 @@ The design rests on these points:
 **What happens today.**
 
 - **Walk.** Walk runs the program and prints `PASS`. It checks no static types. Box's `size()` covers the inherited abstract `size()` at the same parameter types. There is no `override` for its load check to refuse.
-- **Compiled path.** The checker refuses the program. `Measured` is self-typed: it has no `comprises` clause, and `M` is bounded by `Measured[\M\]`. Where an object redeclares a dotted method of a self-typed trait at the same parameter types, the checker reads `self` as the trait met with the implementing type. So it refuses the narrower return type `ZZ32` against `Number`. This is a departure, row 1094.
+- **Compiled path.** The checker refuses the program. `Measured` is self-typed: it has no `comprises` clause, and `M` is bounded by `Measured[\M\]`. Where an object redeclares a dotted method of a self-typed trait at the same parameter types, the checker reads `self` as the trait met with the implementing type. So it refuses the narrower return type `ZZ32` against `Number`. This is a departure, R-1094.
 - **Verdict.** The rules accept the program: an overriding return type need only be a subtype. Because the rules decide the case, the test asserts their answer as an `XXX` test (orientation, the opening paragraph on sentences that cite a ledger row).
 
 **The program.** I make no change, except that the component takes the `XXX` name.
@@ -120,7 +120,7 @@ compile_err_contains=<the checker's refusal, copied from the reproducing compile
 - **Check run.** Since this is the first `XXX` test of the change, I run it a second time with Box's `size()` changed to `: Number` for that run only. The program then compiles, and the harness reports "Saw wrong failure", which is red. Then I restore the line.
 - **Verdict.** Together with (b), the verdict is `OK (3 tests)`: one compile case and two cases (link, run) for (b).
 
-**At the switch-over.** Nothing changes. Row 1094 is a departure of the checker, not a limit of the compiler's prelude. The test turns red only when the checker is fixed. Then I promote it: rename it without `XXX`, and give it `link`, `run` and `run_out_WIcontains=PASS`.
+**At the switch-over.** Nothing changes. R-1094 is a departure of the checker, not a limit of the compiler's prelude. The test turns red only when the checker is fixed. Then I promote it: rename it without `XXX`, and give it `link`, `run` and `run_out_WIcontains=PASS`.
 
 ### (b) The size of `Box(4)`, asserted compiled
 
@@ -169,9 +169,9 @@ run_out_WIcontains=PASS
 
 ### Passages relied on
 
-- Orientation, "Traits and objects": the self-typed paragraph, its sentence "The checker also reads that type, a departure, where an object redeclares a dotted method of `T` at the same parameter types (row 1094). So it refuses a narrower return type there, which walk runs. Declare the method at `T`'s return type, or as a getter, which compiles with the narrower type."
+- Orientation, "Traits and objects": the self-typed paragraph, its sentence "The checker also reads that type, a departure, where an object redeclares a dotted method of `T` at the same parameter types (R-1094). So it refuses a narrower return type there, which walk runs. Declare the method at `T`'s return type, or as a getter, which compiles with the narrower type."
 - The paragraph before it, on what makes a trait self-typed.
-- Orientation, "`override` widens": no `override`, which the code generator would refuse (row 650); the checker checks that an overriding return type is a subtype.
+- Orientation, "`override` widens": no `override`, which the code generator would refuse (R-650); the checker checks that an overriding return type is a subtype.
 - Orientation, opening paragraph: a case that the rules decide gets an `XXX` test that asserts their answer; "Until the switch-over" marks only the prelude's limits.
 - `tests-writing.md`:
   - "Writing an `XXX` test": a refusal at compile time gets one `XXX` compile test with `compile_err_contains`; the check run that turns the test red.

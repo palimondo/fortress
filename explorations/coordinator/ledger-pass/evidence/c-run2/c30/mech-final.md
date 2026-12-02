@@ -1,6 +1,6 @@
 # Mechanical check of c30, the judge's files, base c124c6b65
 
-## Row 27, rewritten (858 characters)
+## R-27, rewritten (858 characters)
 - lengths: row 858 of 1,200, claim 195 of 300, notes 476 of 700
 - reproducer `none`: exists
 - citations:
@@ -10,7 +10,7 @@
 - in the old line, not in the new: `OtherDecl.rats`, `OtherDecl.rats:73-78`, `null is not a valid unit name.`
 - every check passes
 
-## Row 387, rewritten (1139 characters)
+## R-387, rewritten (1139 characters)
 - lengths: row 1139 of 1,200, claim 247 of 300, notes 693 of 700
 - reproducer `ProjectFortress/tests/XXXCoercionReturnRungC.fss`: exists
 - citations:
@@ -18,7 +18,7 @@
 - in the old line, not in the new: `:45`, `Library/String.fss`, `Library/String.fss:529`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Simple_fcn.java:42-54`, `avFlat(): RR32`, `if (true \|\| t.typeMatch(x))`, `row 531`
 - every check passes
 
-## Row 486, rewritten (969 characters)
+## R-486, rewritten (969 characters)
 - lengths: row 969 of 1,200, claim 236 of 300, notes 431 of 700
 - reproducer `ProjectFortress/tests/XXXNatValueNN32RungK.fss`: exists
 - citations:
@@ -27,7 +27,7 @@
 - in the old line, not in the new: `differential2.txt`, `differential2.txt:58-97`, `explorations/compile-ladder/rung-spec-ranges/probes/skeptic/SkNatType.fss`, `row 485`
 - every check passes
 
-## Row 509, rewritten (1030 characters)
+## R-509, rewritten (1030 characters)
 - lengths: row 1030 of 1,200, claim 270 of 300, notes 668 of 700
 - reproducer `none`: exists
 - citations:
@@ -36,7 +36,7 @@
 - in the old line, not in the new: `O2Lone.fss`, `compiler/OverloadSet.java`, `compiler/OverloadSet.java:1609`, `explorations/reviews/conversion-overloading-judgement.md`
 - every check passes
 
-## Row 527, rewritten (1036 characters)
+## R-527, rewritten (1036 characters)
 - lengths: row 1036 of 1,200, claim 248 of 300, notes 685 of 700
 - reproducer `none`: exists
 - citations:
@@ -48,17 +48,17 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 575, rewritten (1122 characters)
+## R-575, rewritten (1122 characters)
 - lengths: row 1122 of 1,200, claim 235 of 300, notes 690 of 700
 - reproducer `none`: exists
 - citations:
   - `UnsignedTest.fss:51` (ProjectFortress/tests/UnsignedTest.fss): no word to check; reads: assert(DOTMINUS xfoo,1+BITNOT xfoo)
   - `fib13.fss:17` (ProjectFortress/tests/fib13.fss): words moved: NN32 at :30,31; reads: fib13[\I\](n:I): I requires { n >= 0 } = do
-  - `IntegerMinMaxRungM.fss:59` (ProjectFortress/tests/IntegerMinMaxRungM.fss): holds u MAX z; reads: assert(shown(u MAX z), "5 : ZZ64", "row 484, conversions-coercions.tex, section \"Coercion Resolution\": NN32 MAX ZZ32 at ZZ64, answer 8")
+  - `IntegerMinMaxRungM.fss:59` (ProjectFortress/tests/IntegerMinMaxRungM.fss): holds u MAX z; reads: assert(shown(u MAX z), "5 : ZZ64", "R-484, conversions-coercions.tex, section \"Coercion Resolution\": NN32 MAX ZZ32 at ZZ64, answer 8")
 - in the old line, not in the new: `pick(z, u)`
 - every check passes
 
-## Row 683, rewritten (1032 characters)
+## R-683, rewritten (1032 characters)
 - lengths: row 1032 of 1,200, claim 243 of 300, notes 595 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXNatTwoParamArmChecker.test`: exists
 - citations:
@@ -66,7 +66,7 @@
 - in the old line, not in the new: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala:135-139`, `XXXNatTwoParamArmChecker`, `row 681`
 - every check passes
 
-## Row 767, rewritten (1178 characters)
+## R-767, rewritten (1178 characters)
 - lengths: row 1178 of 1,200, claim 292 of 300, notes 676 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXNatArithInferFromSum.test`: exists
 - citations:
@@ -75,20 +75,20 @@
 - in the old line, not in the new: `ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:390-397`, `row 681`
 - every check passes
 
-## Row 153, a duplicate of row 387
+## R-153, a duplicate of R-387
 - every check passes
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 27: row 27: rewritten (858 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 387: row 387: rewritten (1139 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 486: row 486: rewritten (969 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 509: row 509: rewritten (1030 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 527: row 527: rewritten (1036 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 575: row 575: rewritten (1122 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 683: row 683: rewritten (1032 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 767: row 767: rewritten (1178 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied duplicate 153: row 153: DUPLICATE of row 387; earlier lines in fortress-gap-ledger-history.md
+    applied rewrite 27: R-27: rewritten (858 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 387: R-387: rewritten (1139 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 486: R-486: rewritten (969 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 509: R-509: rewritten (1030 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 527: R-527: rewritten (1036 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 575: R-575: rewritten (1122 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 683: R-683: rewritten (1032 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 767: R-767: rewritten (1178 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied duplicate 153: R-153: DUPLICATE of R-387; earlier lines in fortress-gap-ledger-history.md
     apply.py: 9 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

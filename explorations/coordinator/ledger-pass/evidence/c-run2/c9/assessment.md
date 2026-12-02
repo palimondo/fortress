@@ -12,8 +12,8 @@ Pass on all six. `FlatString.fss:152` is still `split():Generator⟦String⟧ = 
 - scope, present meaning, consistency (FACTS.md:80 and :123 agree) pass. Dropped: the word "skeptic" and the old pin; both in the history.
 
 ## 846: rewrite
-- consistency fails: rows 877 and 897 name 846 as a sibling, and 846 named neither; it now opens `siblings: 877, 897.`
-- To make room the citation of `NativeApp.java:208-212` is dropped (the cited lines, the class load, do not show the hand-over the sentence claims); the sentence's fact stays. Its home: the history, row 846.
+- consistency fails: R-877 and R-897 name 846 as a sibling, and 846 named neither; it now opens `siblings: 877, 897.`
+- To make room the citation of `NativeApp.java:208-212` is dropped (the cited lines, the class load, do not show the hand-over the sentence claims); the sentence's fact stays. Its home: the history, R-846.
 - All pins hold at the base (Util.java:254 and :286 are SS2B's and S2V's bodies; StaticNativeApp :70, :178, :282 read as cited). 93884be8d, which names the row, landed before the row's latest line. The gated walk test holds under gate a12ab5c60.
 
 ## 857: rewrite
@@ -28,7 +28,7 @@ Pass. The three cited bodies hold unchanged at the base; the gated test holds. T
 ## 877: rewrite
 - evidence fails: the pin `StaticNativeApp.java:54, at dc571c1f3` moved: the `FlatString`/`JavaString` test of `javaFor` is now `:58`, and `unbox`'s `v.getString()` now `:282` (was `:231`). Both pinned at c124c6b65.
 - present meaning: 93884be8d changed this file, but only for `self` (`javaForSelf(FType)`, :113-120); a parameter still goes through `javaForParameter` -> `javaFor` by name (:70, :58), read at the base, so the claim stands. The fix sentence now names that function instead of "the probe's way 1".
-- comprehension: a workaround added, "give the program's type another name" (binding over `String` is refused at load, row 846).
+- comprehension: a workaround added, "give the program's type another name" (binding over `String` is refused at load, R-846).
 - Dropped: "on the base and on the shadow" (the probe's two trees); home: the history and the probe's REPORT.md section 4.
 
 ## 897: keep

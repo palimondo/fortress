@@ -14,4 +14,4 @@ Applied 11 (10 rewrites, 1 keep), held 0. No duplicates, closes or pairs propose
 - **893 rewrite: applied.** Check passes.
 - **815 keep: applied as is.** Check passes; no line written, the ledger keeps its line.
 
-final.silent: row 752 `choice`, as silent.txt gives it and the check upholds.
+final.silent: R-752 `choice`, as silent.txt gives it and the check upholds.

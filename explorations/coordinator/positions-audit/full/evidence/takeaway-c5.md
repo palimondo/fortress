@@ -5,7 +5,7 @@
 - **P-146**: match on the rule, the signatures, `numerator` and walk. Drift from a kept sentence: "a type that extends such a trait at another type is refused" reads as refusing the team's `Containment` mixins. The coordinator's call keeps them valid, and it is built; he agreed that such calls are the coordinator's, on his review list (2026-10-14T00:12:14.696Z). Fix proposed.
 - **P-147**: match.
 - **P-149**: match on the refusal. Two drifts from kept sentences, both with fixes proposed (2026-10-15T06:23:24.986Z):
-  - "one method in one trait" does not say "at the same parameter types", which is row 727's shape.
+  - "one method in one trait" does not say "at the same parameter types", which is R-727's shape.
   - The Why's "only" moves his limit off changing Fortress's nature and onto consulting other languages. That is why the reader sees P-146 and P-69 contradicting it.
 - **P-152**: match. Slight drift from a kept clause: "walk loads the program that it refused after climb batch 16" can be read two ways. Fix proposed (the coordinator's 2026-10-17T11:37:23.434Z, answering his 11:36:44.312Z).
 - **P-154**: match on lists. Drift from the rewrite: the title's "while a pair of floats is ordered" reads as a decided rule for tuples, where he took it only as a mismatch he accepted (2026-10-20T06:18:00.255Z). Fix proposed.
@@ -16,7 +16,7 @@
 - **P-70**: match.
 - **Across the chunk**: the reader cannot tell what is built in P-146, P-147 and P-149, or in P-152's main change, because the rewrite moved "Built by ..." out. P-67, P-69 and P-70 still say "Built". Fix proposed: a bare "Built.", as P-67 has it.
 
-Reader: one Opus session, 2026-10-22. I compared `cold-read-c5.md` with `rewritten-c5.txt`, with `corrections-c5.md`'s sources for each entry, and with his messages. His chat messages come from `curator-profile/show.py`. The coordinator's texts that they answered come from `positions-audit/tools/near.py`, and ask 4 (2026-10-20T06:02:30.736Z) and the 2026-09-22T19:26:01.176Z row 29 text were read whole from the transcript. `positions-audit/tools/comments.py` finds no page comment of his on any entry of this chunk. All times are UTC.
+Reader: one Opus session, 2026-10-22. I compared `cold-read-c5.md` with `rewritten-c5.txt`, with `corrections-c5.md`'s sources for each entry, and with his messages. His chat messages come from `curator-profile/show.py`. The coordinator's texts that they answered come from `positions-audit/tools/near.py`, and ask 4 (2026-10-20T06:02:30.736Z) and the 2026-09-22T19:26:01.176Z R-29 text were read whole from the transcript. `positions-audit/tools/comments.py` finds no page comment of his on any entry of this chunk. All times are UTC.
 
 I set aside the cold reader's questions about the project's terms (walk, rung, the switch-over, row numbers, "him", "S1 form", "the distance"). I judged meaning, not wording. His page comment of 2026-10-21 23:21 says: "If there is a factual mistake, correct it. If the wording as it stood is also correct, then don't touch it." So I propose a fix only where the text can lead a worker to do what he did not decide, or to believe something false about what is built.
 
@@ -61,11 +61,11 @@ He answered "I don't see any other credible option" (23:43:34.199Z), and at 23:4
 
 ## P-149
 
-**Match on the refusal.** The reader's steps are option 1 of the 2026-10-15T06:18:54.365Z ask: "The compiled checker refuses `O` as walk already does. The specification stays as written. Rows 572 and 727 close." He answered "Definitely. Option one" (06:23:24.986Z). A sibling's body does not count, whether at A's own types or narrower ones, so the reader's third question has the entry's answer.
+**Match on the refusal.** The reader's steps are option 1 of the 2026-10-15T06:18:54.365Z ask: "The compiled checker refuses `O` as walk already does. The specification stays as written. R-572 and R-727 close." He answered "Definitely. Option one" (06:23:24.986Z). A sibling's body does not count, whether at A's own types or narrower ones, so the reader's third question has the entry's answer.
 
 **Drift 1, from a kept clause: "an abstract and a concrete declaration of one method in one trait are refused too".**
 - **How it can mislead.** The reader asks whether "one method" means the same name, or the same name and parameter types. Read as the same name, the clause would refuse a trait with an abstract `f(x: Any)` and a concrete `f(x: ZZ)`, an ordinary overloading that nobody decided against, and one that P-147's coverage needs.
-- **What was decided.** The clause is row 727, which his "Definitely" closed through the ask's "Rows 572 and 727 close". Row 727 is "a concrete method of the same name and parameter types": `f(self, y: S): ZZ32` beside `f(self, y: S): ZZ32 = 2` in one trait (ledger history, row 727; `perf-probes/abstract-sibling-body/REPORT.md`, §1: "abstract and body at one parameter type").
+- **What was decided.** The clause is R-727, which his "Definitely" closed through the ask's "R-572 and R-727 close". R-727 is "a concrete method of the same name and parameter types": `f(self, y: S): ZZ32` beside `f(self, y: S): ZZ32 = 2` in one trait (ledger history, R-727; `perf-probes/abstract-sibling-body/REPORT.md`, §1: "abstract and body at one parameter type").
 - **Fix.** "...an abstract and a concrete declaration of one method at the same parameter types in one trait are refused too." It rests on 06:23:24.986Z, answering 06:18:54.365Z.
 
 **Drift 2, from a kept sentence: the Why.**
@@ -80,15 +80,15 @@ He answered "I don't see any other credible option" (23:43:34.199Z), and at 23:4
 
 ## P-152
 
-**Match.** The reader's steps are option 1 of the coordinator's 2026-10-17T11:31:28.907Z: "Both paths read the whole parameter list, as the specification says. Walk and the checker both change, and both pairs work." He answered "Agreed. Only one option makes sense. The option one." (11:36:44.312Z). Rows 787 and 788 are still to build, as the reader has it. The reason is the writer's question to him, and the reader takes it as written.
+**Match.** The reader's steps are option 1 of the coordinator's 2026-10-17T11:31:28.907Z: "Both paths read the whole parameter list, as the specification says. Walk and the checker both change, and both pairs work." He answered "Agreed. Only one option makes sense. The option one." (11:36:44.312Z). R-787 and R-788 are still to build, as the reader has it. The reason is the writer's question to him, and the reader takes it as written.
 
 **Drift, slight, from a kept clause: "walk loads the program that it refused after climb batch 16".**
 - **How it can mislead.** The reader cannot tell whether walk started refusing after batch 16 or will load the program after it, and does not know which program is meant. He was confused in the same way by the ask's "the case ran on base" (11:36:44.312Z).
-- **What it means.** The coordinator answered him at 11:37:23.434Z: "Before that batch, walk loaded the program and ran it. Batch 16's walk change made walk refuse it. So yes, our change broke it." The program is row 740's pair.
-- **Fix.** "...so that rows 740 and 741 close, and walk again loads row 740's pair, which climb batch 16's walk change had made it refuse." It rests on 11:37:23.434Z, answering his 11:36:44.312Z.
+- **What it means.** The coordinator answered him at 11:37:23.434Z: "Before that batch, walk loaded the program and ran it. Batch 16's walk change made walk refuse it. So yes, our change broke it." The program is R-740's pair.
+- **Fix.** "...so that R-740 and R-741 close, and walk again loads R-740's pair, which climb batch 16's walk change had made it refuse." It rests on 11:37:23.434Z, answering his 11:36:44.312Z.
 
 **Not drifts.**
-- **The shape.** The reader's guess at "a shared parameter that fixes one static argument" is a different shape from row 740's `o[\T\](x: P[\T\], b: Box[\T\])` beside `o[\T\](x: Q[\T\], b: Box[\T\])`. The rule it acts on is the same, though: read exclusion over the whole parameter type.
+- **The shape.** The reader's guess at "a shared parameter that fixes one static argument" is a different shape from R-740's `o[\T\](x: P[\T\], b: Box[\T\])` beside `o[\T\](x: Q[\T\], b: Box[\T\])`. The rule it acts on is the same, though: read exclusion over the whole parameter type.
 - **"Valid where".** This is wording. The pair is valid when the overloading rules hold once exclusion is read this way.
 - **Whether the change is built.** See "Across the chunk".
 
@@ -126,9 +126,9 @@ The reader reads the two named designs as still open, which is right. The subscr
 **Match on the result types.** The reader's split is option 1 as the coordinator restated it at 2026-09-29T14:53:00.525Z: "`floor(x)` and `ceiling(x)` on a float return a float", and "the brackets `⌊x⌋` and `⌈x⌉`, `round` and `truncate`, return `ZZ`". He answered: "So floor returns float. Let's record this as decided." (15:18:44.154Z). The split between the named `floor` and the bracket is intended, as the reader asks. The ask calls the brackets "the integer versions".
 
 **Drift, slight, from a kept sentence: "The library's own `truncate` and `round` are tidied to match."**
-- **How it can mislead.** The reader asks whether the tidying is done or is part of the rung still to build. Read in the present tense, a worker would take it as done. Nothing is done: `RR64`'s api still declares the brackets and `truncate` at `ZZ64` (`Library/FortressLibrary.fsi:377-380`; row 330, open).
+- **How it can mislead.** The reader asks whether the tidying is done or is part of the rung still to build. Read in the present tense, a worker would take it as done. Nothing is done: `RR64`'s api still declares the brackets and `truncate` at `ZZ64` (`Library/FortressLibrary.fsi:377-380`; R-330, open).
 - **What he decided.** Option 1 includes the tidying ("tidying the team's three spellings to one") and "Costs one library rung after the switch-over, as planned". The plan is the one he took on 2026-09-21T20:54:48.722Z ("Record that as my decision."). PLAN's phase 4 line puts the tidying in that rung.
-- **Fix.** "The rung that builds this, after the switch-over, also tidies the library's own `truncate` and `round` to match; it first counts the interpreter tests whose output changes (row 330; PLAN, phase 4)." It rests on 2026-09-29T15:18:44.154Z and 2026-09-21T20:54:48.722Z.
+- **Fix.** "The rung that builds this, after the switch-over, also tidies the library's own `truncate` and `round` to match; it first counts the interpreter tests whose output changes (R-330; PLAN, phase 4)." It rests on 2026-09-29T15:18:44.154Z and 2026-09-21T20:54:48.722Z.
 
 **Not drifts.**
 - **`QQ` and the fixed widths.** The ruling was about the float types. `QQ` is P-54's case.
@@ -142,12 +142,12 @@ The reader reads the two named designs as still open, which is right. The subscr
 **Drift, in status: the line reads against itself.**
 - **How it misleads.** "Built on both paths, but for the compiled `NN32` and `NN64`" names two types as the only gap. The same sentence then has the compiled path still waiting for `shift` and the any-width count. The reader sees the contradiction. A worker cannot tell what the compiled path has.
 - **Where it comes from.** The rewrite added the unsigned exception to a kept clause, "Built on both paths; the compiled path gets ...", which already overclaimed.
-- **What holds.** The coordinator's text that he answered on 2026-09-24 said that the compiled side of the count (row 381) "closes by itself when the compiled path reads this library" (09:30:15.820Z). Row 442 lists the compiled shifts that are missing.
-- **Fix.** "Built under walk, and compiled on `ZZ32` and `ZZ64`; at the switch-over the compiled path gets the `NN32` and `NN64` shifts (refused today, row 442), `shift` and the any-width count (P-38)." It rests on 09:30:15.820Z with his 09:33:32.071Z, and on row 442.
+- **What holds.** The coordinator's text that he answered on 2026-09-24 said that the compiled side of the count (R-381) "closes by itself when the compiled path reads this library" (09:30:15.820Z). R-442 lists the compiled shifts that are missing.
+- **Fix.** "Built under walk, and compiled on `ZZ32` and `ZZ64`; at the switch-over the compiled path gets the `NN32` and `NN64` shifts (refused today, R-442), `shift` and the any-width count (P-38)." It rests on 09:30:15.820Z with his 09:33:32.071Z, and on R-442.
 
 ## P-70
 
-**Match.** The reader's rule and status are the 2026-09-22T19:26:01.176Z text: "nonnegative results, and an overflow error when the multiple does not fit". He approved it with "Row 29 approved as recommended, next row" (21:16:39.079Z), and confirmed on 2026-09-23T06:43:28.130Z. The unsigned exception is row 442.
+**Match.** The reader's rule and status are the 2026-09-22T19:26:01.176Z text: "nonnegative results, and an overflow error when the multiple does not fit". He approved it with "R-29 approved as recommended, next row" (21:16:39.079Z), and confirmed on 2026-09-23T06:43:28.130Z. The unsigned exception is R-442.
 
 **Outside his decision.** The reader's `GCD(minimum ZZ32, 0)`, whose nonnegative answer 2^31 does not fit, is a case that neither the ask nor the ledger treats. It belongs to a ledger probe, not to the entry.
 

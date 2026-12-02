@@ -1,5 +1,5 @@
 <!-- The check of climb batch 34's record, `CLIMB-BATCH-34.md`, with its probe notes `compile-ladder/plan-34/probes/rehearsal.md`, before any launch and before the curator's go, by a fresh reader on Fable on 2026-11-20, by reading only: run 1's citations at their sources on `main`'s code (`95611a87c5`), each repair against the team's sources, each rung against the decisions on record, the forks, the merge, the measures and the estimate, and the section for the curator; no reproducer was run, since the session's permission mode refused every executable; one fork is named consequential (fork L1's fallback, against P-102), and the record is corrected in place. -->
-<!-- Sources: the reviewer's brief; `coordinator/CLIMB-BATCH-34.md` as of `db56455c82`; `compile-ladder/plan-34/probes/rehearsal.md` and its programs; POSITIONS P-9, P-33, P-37, P-87, P-102, P-148, P-164, P-169, P-178 and POSITIONS-history's blocks of P-33 and P-178 (2026-11-17 and 2026-11-18); FACTS F-34, F-58, F-352, F-353, F-381, F-388; review-queue items 513, 514, 521, 597, 599, 601; ledger rows 818, 993, 1076, 1078, 1082, 1090; `reviews/carriers-ways-2026-11-13.md`, ways C and D; `compile-ladder/rung-number-payload-objects/REPORT.md`, fork N4; `coordinator/CLIMB-BATCH-33.md`, fork N4; `reviews/batch-33-review.md` and `batch-33b-review.md`, section 5; `coordinator/climb-batch-workflow.md` and `.js`; the `coordinator` skill, "The curator's role and decisions"; the `fortress-repo` skill; the code and the specification at the sites named below. -->
+<!-- Sources: the reviewer's brief; `coordinator/CLIMB-BATCH-34.md` as of `db56455c82`; `compile-ladder/plan-34/probes/rehearsal.md` and its programs; POSITIONS P-9, P-33, P-37, P-87, P-102, P-148, P-164, P-169, P-178 and POSITIONS-history's blocks of P-33 and P-178 (2026-11-17 and 2026-11-18); FACTS F-34, F-58, F-352, F-353, F-381, F-388; review-queue items 513, 514, 521, 597, 599, 601; ledger R-818, R-993, R-1076, R-1078, R-1082, R-1090; `reviews/carriers-ways-2026-11-13.md`, ways C and D; `compile-ladder/rung-number-payload-objects/REPORT.md`, fork N4; `coordinator/CLIMB-BATCH-33.md`, fork N4; `reviews/batch-33-review.md` and `batch-33b-review.md`, section 5; `coordinator/climb-batch-workflow.md` and `.js`; the `coordinator` skill, "The curator's role and decisions"; the `fortress-repo` skill; the code and the specification at the sites named below. -->
 <!-- Section B8 added on 2026-11-20 by a worker on Opus that could run programs: check 2, the failing programs of rungs P, T, G and F run once on a worktree seeded from the base build `/home/user/fortress-base40` (`2676c8009c`), and the record brought in line with what the runs show. -->
 
 # The check of climb batch 34's record before its launch
@@ -47,7 +47,7 @@ Each change has one reason. None changes a heading, a key or a field of section 
 
 **A5. "The parts, all by decisions on record."** Now "each by a decision on record or by a default on your review list", with fork C1 and fork C2 marked. Reason: review-queue item 513 says of way C's form 2 for the other types "Recommended ... and not a decision" and "Also the planner's, not his"; item 521's default, files of their own, is "the planner's from its probe".
 
-**A6. Row 994's file.** The curator's section and fork B2 said that no rung edits it. Rung P's list of files names `OverloadSet.java`, row 994's file, "if the dispatch over several is written there". Both sentences now say so. Reason: the two places disagreed.
+**A6. R-994's file.** The curator's section and fork B2 said that no rung edits it. Rung P's list of files names `OverloadSet.java`, R-994's file, "if the dispatch over several is written there". Both sentences now say so. Reason: the two places disagreed.
 
 **A7. F-34 in the record's words.** F-34 on `main` already reads "refuses 2 declarations ... the measure's script counts 1 of them". The measures' "Before", the review list's line and "For the record-landing workflow" now quote it so. Reason: they quoted F-34's older text.
 
@@ -57,11 +57,11 @@ Each change has one reason. None changes a heading, a key or a field of section 
 
 **A10. Each rung's choices in the curator's section.** Under each rung, a line for each fork with its default and the other way, from section 3: L1; P1 and P2; T1; G1 and G2; F1 with what a program that writes `ignore(FlatString)` gets; C1 to C6. Reason: the section sent the reader to section 3 for them, and he judges each rung from his own section.
 
-**A11. How far the batch brings microGPT.** A line under the measures: after run 2 one program that prints a line runs against the one library; microGPT's arrays stop at rows 994 and 1091; then the checker stops its flat program at 42 places (F-58). Reason: the section did not say it.
+**A11. How far the batch brings microGPT.** A line under the measures: after run 2 one program that prints a line runs against the one library; microGPT's arrays stop at R-994 and R-1091; then the checker stops its flat program at 42 places (F-58). Reason: the section did not say it.
 
 **A12. The consequential fork named in the record.** "The go", "Your review list" and section 3's "The consequential fork" now say that the planner found none and that this check names one, with a pointer to C1 below. Reason: finding C1.
 
-**A13. Row 1082 cited with its item.** Rung F's line in the curator's section names review-queue item 599 beside row 1082. Reason: the item is where his open question stands.
+**A13. R-1082 cited with its item.** Rung F's line in the curator's section names review-queue item 599 beside R-1082. Reason: the item is where his open question stands.
 
 ## B. Points for the coordinator to decide before the launch
 
@@ -79,11 +79,11 @@ Owed before the launch, in a session that can run programs, on a worktree seeded
 
 **B3. Fork G1's scope and message.** G1 has the checker refuse "a getter or a method" with "the message that it gives an `override` (`OverloadingChecker.scala:726`)". By A2, a method at the same parameter types is already checked, with the message of `returnTypeCheck` (`:742-743`: "the return type of ... should be a subtype of the return type of ..."). So the consistent default is the getter alone, with that message. The worker pins a message in its first test, so the fork should say which. The team's rule behind it: `basic/traits.tex:673-679` speaks of a declaration with `override`; the Subtype Rule for dotted methods (`advanced/overloading.tex:203-207`) asks for strictly narrower parameter types, which a getter does not have. The ground for the same parameter types is the Return Type Rule as the revised chapter states it (`advanced/overloading.tex:555-558`) and the checker's own check for methods. The record cites the Subtype Rule's section and `traits.tex`, "Method Declarations"; the worker should cite `:555-558`.
 
-**B4. Fork F1's consequence reaches item 599.** After run 2, `ignore(FlatString)`, and a `Boolean` or a `Char` named as a value, are refused under the selector with row 1082's message. That is item 599's landed default, the code generator's wall, carried from the seven number types to three more. The record says so for `FlatString`. Item 599's entry should name the three after run 2.
+**B4. Fork F1's consequence reaches item 599.** After run 2, `ignore(FlatString)`, and a `Boolean` or a `Char` named as a value, are refused under the selector with R-1082's message. That is item 599's landed default, the code generator's wall, carried from the seven number types to three more. The record says so for `FlatString`. Item 599's entry should name the three after run 2.
 
 **B5. The estimate fits, with two risks.** The record's prices are climb batch 33b's roles: W 703 thousand, R about 840, N 919, G 1,049; the fixed roles 1.31 million; the reserve's spending 0.53 million (`reviews/batch-33b-review.md`, section 5). Each figure in the record matches. Run 1 prices five rungs at 4.0 million, 0.80 million a rung, between run 1 of 33's 0.71 and run 2's 0.88. Both runs of 33 ended 21 and 24 % over their estimate without the reserve, and within 3 % of it with the reserve. So expect run 1 near 6 million, not 5.3. The risks: rung L builds a scratch library more than once and its skeptic does too in the fallback; and the skeptic's trim, new since the record, adds a build and a suite to a rung whose skeptic trims. Run 2's rung C is priced at a worker of 0.85 million, above any worker of 33 (658 thousand at most); a worker that long is likely to be compacted once. The range's top, 3.6 million, covers it.
 
-**B6. The measures.** The first measure's "Before" is right: 2, of which the script counts 1 (F-34). The measure's patch edits `NamingCzar.java`, `FortressMethodAdapter.java`, `Naming.java` and `TraitTable.scala` only, which no rung of run 1 edits, so the script still runs after run 1 and should print 0 if nothing stands behind `__bigOperator2`. The script's header still says that the patch holds `NN32`'s two getters; it does not. The second measure, programs that run, is none on `main` (row 1062) and moves only in run 2.
+**B6. The measures.** The first measure's "Before" is right: 2, of which the script counts 1 (F-34). The measure's patch edits `NamingCzar.java`, `FortressMethodAdapter.java`, `Naming.java` and `TraitTable.scala` only, which no rung of run 1 edits, so the script still runs after run 1 and should print 0 if nothing stands behind `__bigOperator2`. The script's header still says that the patch holds `NN32`'s two getters; it does not. The second measure, programs that run, is none on `main` (R-1062) and moves only in run 2.
 
 **B7. For run 2's re-read.** Item 601 cites `CodeGen.java:7904` and `:4708` as sites of `FZZ32.make`. On `main` the text `FZZ32` stands in `CodeGen.java` only at `:5871` and `:5888`. Find the two sites by their members when section C is read again.
 
@@ -92,8 +92,8 @@ Owed before the launch, in a session that can run programs, on a worktree seeded
 **C1. Fork L1's fallback lands a repair with no test that fails first (P-102).** Consequential by the rule: it bends a decision of the curator's.
 
 - P-102: "Every edit of source code in the original tree starts from a failing test. The worker adds the test to the test suite, sees it fail, makes the fix, and sees it pass."
-- Fork L1: "If no test against the prelude can show row 1078's cause, the rung lands its repair with the scratch tree's evidence, its test `one_library_tests/XXXOneLibraryRunHello` written as an expected failure, which C promotes."
-- On run 1's tree that expected-failure test fails at row 1062's wall, 'NoClassDefFoundError: fortress/FortressLibrary$String', before and after the repair. It does not fail for row 1078, and it does not change with the repair. So nothing in the suite shows the repair until run 2.
+- Fork L1: "If no test against the prelude can show R-1078's cause, the rung lands its repair with the scratch tree's evidence, its test `one_library_tests/XXXOneLibraryRunHello` written as an expected failure, which C promotes."
+- On run 1's tree that expected-failure test fails at R-1062's wall, 'NoClassDefFoundError: fortress/FortressLibrary$String', before and after the repair. It does not fail for R-1078, and it does not change with the repair. So nothing in the suite shows the repair until run 2.
 - The precedent on record goes the other way. Fork N4 of climb batch 33 put the one library's seven number objects off "by the rule of the test first (P-102): ... their entries would land with no test that can fail" (`CLIMB-BATCH-33.md`, section 3, item 18).
 - The fallback is likely enough to plan for: the planner's two copies of the function's shape verify against the prelude (`rehearsal.md`, section 3, wall 2: "so its test needs the one library").
 
@@ -107,7 +107,7 @@ My recommendation is option 2: it keeps P-102 whole, as fork N4 did, and rung C'
 **No other fork is consequential.** One line each, by the rule of the `coordinator` skill:
 
 - B1, two runs: not consequential; the workflow's rule, and it can be undone.
-- B2, what the batch takes: not consequential; rows 994 and 1091 wait with a row each.
+- B2, what the batch takes: not consequential; R-994 and R-1091 wait with a row each.
 - B3, rung L in run 1: not consequential in itself; its fallback is C1.
 - P1: not consequential; the specification and walk agree on the form (but see B2 above for its rule).
 - P2: not consequential; the other forms stay refused as today.

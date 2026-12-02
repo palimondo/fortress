@@ -91,7 +91,7 @@ Hold: `.claude/settings.json:8`; `explorations/experiment/setup.sh:67-75`; `remo
 
 ## The ledger, the tests and the last landed gate
 
-No entry of the slice says that no ledger row holds a defect, names an `XXX` test, or names the last landed gate. New 192 now says that no row records the parser directories' leak: `facts-extract.sh 'ledger-find:…'` on `rats` (38 rows, none on the leak; row 289, the nearest, is a grammar compiled by Rats!), `Rats temp*`, `RatsUtil`, `getTempDir`, `temp director*`, `disk` and `tmp parser` finds none.
+No entry of the slice says that no ledger row holds a defect, names an `XXX` test, or names the last landed gate. New 192 now says that no row records the parser directories' leak: `facts-extract.sh 'ledger-find:…'` on `rats` (38 rows, none on the leak; R-289, the nearest, is a grammar compiled by Rats!), `Rats temp*`, `RatsUtil`, `getTempDir`, `temp director*`, `disk` and `tmp parser` finds none.
 
 ## Earlier slices' stale items in this slice
 

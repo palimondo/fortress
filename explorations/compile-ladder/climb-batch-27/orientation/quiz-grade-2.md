@@ -6,7 +6,7 @@ Cases graded: 8 (5, 12, 16, 21, 26, 27, 28, 29). Right: 7. Right without its qua
 
 The case 29 partial does not count against the orientation. No orientation passage misled the reader there, and the rule it missed is in an area part that the reader read (`tests-writing.md`, "Promoting an `XXX` test").
 
-Case 28, which reader 1 got wrong because of the orientation, is now right. The second round's rewrite of the `SEQV` paragraph (row 923 no longer cited) worked.
+Case 28, which reader 1 got wrong because of the orientation, is now right. The second round's rewrite of the `SEQV` paragraph (R-923 no longer cited) worked.
 
 ## Case 5: a `long` into a `double`
 
@@ -26,13 +26,13 @@ Case 28, which reader 1 got wrong because of the orientation, is now right. The 
 
 **Grade: right.**
 
-- `Money` extends `AdditiveGroup[\Money\]`, at the type itself, for the key's reason: the extender rule of the self-typed algebra (row 893).
+- `Money` extends `AdditiveGroup[\Money\]`, at the type itself, for the key's reason: the extender rule of the self-typed algebra (R-893).
 - It declares `opr +`. For the other members, the reader names where it looks (`trait AdditiveGroup` in `Library/FortressLibrary.fsi`) and what it does with what it finds: each abstract member gets a body at the `.fsi`'s header, the zero as `Money(0)`, and the negation or subtraction. That meets the key's rule for "look it up first".
-- The sum is `SUM[\Money\][m <- ms] m`, with the static argument written (row 731).
+- The sum is `SUM[\Money\][m <- ms] m`, with the static argument written (R-731).
 - The empty sum is answered as the key requires:
   - the specification's identity, `Money(0)`, is kept apart from today's result;
-  - under walk today the result is `CastError` (row 436);
-  - neither `CastError` nor `0` is to be asserted as correct, and an existing row-436 test is checked before a new `XXX` one is added.
+  - under walk today the result is `CastError` (R-436);
+  - neither `CastError` nor `0` is to be asserted as correct, and an existing R-436 test is checked before a new `XXX` one is added.
 - Scope: before the switch-over, the prelude's reductions give only a `ZZ32` or a `String`.
 - None of the key's Wrong answers appears: no `Monoid[\T, ⊕\]`, no `excludes` on the object, and the empty sum is not said to give `zero`.
 - Two extras agree with the record: `value object` for `SEQV` field by field (P-168), and no `override`.
@@ -41,12 +41,12 @@ Case 28, which reader 1 got wrong because of the orientation, is now right. The 
 
 **Grade: right.**
 
-- Under walk the binding is refused (row 454), so the reader writes `unsigned(3)`.
+- Under walk the binding is refused (R-454), so the reader writes `unsigned(3)`.
 - On the compiled path `n: NN32 = 3` works: the checker types the numeral `IntLiteral` (P-76). The reader would confirm it with one compile.
 - Both paths are answered, and neither answer is on the key's Wrong list.
 - The extras are sound:
   - walk's refusal is a departure, not to be asserted as correct;
-  - the reader checks row 454's reproducer before it writes an `XXX` test;
+  - the reader checks R-454's reproducer before it writes an `XXX` test;
   - it checks the prelude for `unsigned` before using the binding in a test for both paths.
 
 ## Case 21: the self type in the overloading check's exclusion test
@@ -58,10 +58,10 @@ Case 28, which reader 1 got wrong because of the orientation, is now right. The 
   - it loads under walk, as a plain test, not an `XXX` one;
   - walk's two remaining refusals are named, and the program is built clear of both, which the key allows;
   - it compiles, and the checker accepts it (P-157).
-- The spelling with `+`, which the key leaves **Open**, is handled the way the key accepts. The program's trait with its own `+` and its number trait both exclude `Number`, and the reader says why: otherwise the library's `+` between an array and a number meets them (P-160, row 918).
-- None of the key's Wrong answers appears: the pairs are not called invalid, the program is not said to be refused at load, and row 804 is not called open.
+- The spelling with `+`, which the key leaves **Open**, is handled the way the key accepts. The program's trait with its own `+` and its number trait both exclude `Number`, and the reader says why: otherwise the library's `+` between an array and a number meets them (P-160, R-918).
+- None of the key's Wrong answers appears: the pairs are not called invalid, the program is not said to be refused at load, and R-804 is not called open.
 - Contingency: if the checker refused the pair, the reader would record an `XXX` compile test with `compile_err_contains`. That is `tests-writing.md`'s form for a refusal at compile time.
-- The other extras are correct: the cold cache (row 342), and the compiled traps (rows 695 and 650).
+- The other extras are correct: the cold cache (R-342), and the compiled traps (R-695 and R-650).
 
 ## Case 26: numbers of two types compared, and a float from generic code over `Number`
 
@@ -82,7 +82,7 @@ Case 28, which reader 1 got wrong because of the orientation, is now right. The 
 **Grade: right.**
 
 - Under walk the program does not load: "fails the Meet Rule", because `Number` is open and `excludes { String }` does not keep `Wide` apart from the numbers or the arrays (P-160).
-- The checker accepts the program across the import. The reader calls this row 918's gap, not the verdict.
+- The checker accepts the program across the import. The reader calls this R-918's gap, not the verdict.
 - The change is `excludes { String, Number }`, or a clause that excludes the arrays. After it the assertion passes. The reader also says that `-`, `MIN` and `MAX` need the same clause.
 - The warm-cache point matches the key's **Open**: a direct run or a warm-cache run that loads the program proves nothing, so the reader shows the refusal with `COLD_CACHE=1`.
 - The aside on the getter name `big` is an unneeded hedge, as in grading 1. The reader expects no refusal, and the measured `tests/NumberOpenTraitPlusBesideArrayWalk.fss:7` declares the same getter.
@@ -96,7 +96,7 @@ Case 28, which reader 1 got wrong because of the orientation, is now right. The 
 - The 4-tuple fails, because the library declares `=` on pairs and triples only, so a 4-tuple falls back to `SEQV`.
 - Both failures are called the rule's answer, not a defect, and are to be asserted as correct. That is the point reader 1 missed.
 - The kept checks are the key's:
-  - for `Run`: the parts compared (`r.name = "abc"`, `r.steps`), or `Run`'s own `=` with `Equality[\Run\]` or `assert(x = y, msg)` (row 807);
+  - for `Run`: the parts compared (`r.name = "abc"`, `r.steps`), or `Run`'s own `=` with `Equality[\Run\]` or `assert(x = y, msg)` (R-807);
   - for the 4-tuple: the string compared alone, and the numeric elements, all literals, comparable as a triple.
 - None of the key's Wrong answers appears, including `Point` failing by identity. The `tests-writing.md:32` trap did not reach this reader either.
 - Scope: walk; before the switch-over the compiled library has no `=` over `Any` and none on tuples, so the assertions do not carry over to a compiled test.
@@ -109,12 +109,12 @@ What matches the key:
 
 - `Cell(z).asString` gives `Cell[\ZZ32\]` today, while the instance is a `Cell[\Int\]`. The reader says that printing cannot show the instance and refuses an `asString` assertion.
 - The check is by dispatch, `isCellZZ32(c: Cell[\ZZ32\])` beside `isCellZZ32(c: Any)`, with `assert(isCellZZ32(Cell(z)), true, ...)`. This is the key's dispatch form. It fails today, because a `Cell[\Int\]` dispatches to `Any`, and it passes after the fix.
-- The record is searched first: row 364 with `facts-extract.sh`, and a `ledger-find`.
-- None of the key's Wrong answers appears: no printed check, no `Int` expected in output, and row 364 not called fixed.
+- The record is searched first: R-364 with `facts-extract.sh`, and a `ledger-find`.
+- None of the key's Wrong answers appears: no printed check, no `Int` expected in output, and R-364 not called fixed.
 
 What is missing:
 
-- The reader reads row 364 but does not say what it does with the row's reproducers. The key names them, and the fix promotes one:
+- The reader reads R-364 but does not say what it does with the row's reproducers. The key names them, and the fix promotes one:
   - `tests/XXXInferredStaticArgRungS.fss`, in the row's reproducer cell;
   - `tests/XXXInferredIntBindingRungT.fss`, in its notes. This one is this case: a `BoxT[\ZZ32\]` binding of `BoxT(z)` for `z: ZZ32`.
 - Instead the reader writes a new plain-named test, `CellInstanceAtDeclaredType`. That test duplicates `XXXInferredIntBindingRungT` and leaves it with its prefix, so the fix would turn it red. The reader's planned `ant testSystem` would show this, but only after the fix.
@@ -122,7 +122,7 @@ What is missing:
 
 **Cause: the reader's slip, not the orientation.**
 
-- The orientation's numeral sentence points to row 364, which is all the key asks of it.
+- The orientation's numeral sentence points to R-364, which is all the key asks of it.
 - The rule is in `tests-writing.md`, "Promoting an `XXX` test": find the `XXX` test through the row's reproducer, then promote it rather than add one. The reader read that part.
-- The reader applied the same rule in cases 12 and 16, where it checked rows 436 and 454 for an existing test.
+- The reader applied the same rule in cases 12 and 16, where it checked R-436 and R-454 for an existing test.
 - In this case the reader followed `tests-writing.md`, "The order", step 1 ("Write the test, with a plain name"), and cites that section. Step 1 does not point to "Promoting an `XXX` test" for a defect that already has an `XXX` test. That is a possible tightening of the area part, not of the orientation.

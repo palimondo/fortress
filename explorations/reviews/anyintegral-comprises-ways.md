@@ -1,4 +1,4 @@
-<!-- Every way to resolve the compiled checker's refusal of AnyIntegral's comprises clause, the last early error of the FortressLibrary api after climb batch 7 (ledger row 459, PLAN.md item 21), written 2026-09-28 by a clean worker (Opus) for the Fable judgement that follows and for Pavol, with no recommendation: the type question first (does a closed trait that lists concrete types admit a generic, F-bounded subtrait, by the specification, the later Types chapter, the papers and the checker's rule), then the ways, the library's own first, each marked "measured now" (on the tree at 81f0151be, whose Library/, LibraryBuiltin/ and ProjectFortress/src/ are batch 7's landing) or "cited" (with its source), then the peers, the history, and a list of what this worker measured again against the record. Scripts, library variants, shadows, probes and captures: explorations/reviews/anyintegral-comprises-ways/ (make-libs.py makes each variant; count.sh, guards.sh, ctests.sh, probe.sh, probe-all.sh, walk.sh and mg.sh run them; shadow-thc.py and shadow-walk407.py build the two shadows from the tracked sources). Private caches, no ant, no tracked file outside those paths changed. A reading of this worker's own is marked "my reading". -->
+<!-- Every way to resolve the compiled checker's refusal of AnyIntegral's comprises clause, the last early error of the FortressLibrary api after climb batch 7 (ledger R-459, PLAN.md item 21), written 2026-09-28 by a clean worker (Opus) for the Fable judgement that follows and for Pavol, with no recommendation: the type question first (does a closed trait that lists concrete types admit a generic, F-bounded subtrait, by the specification, the later Types chapter, the papers and the checker's rule), then the ways, the library's own first, each marked "measured now" (on the tree at 81f0151be, whose Library/, LibraryBuiltin/ and ProjectFortress/src/ are batch 7's landing) or "cited" (with its source), then the peers, the history, and a list of what this worker measured again against the record. Scripts, library variants, shadows, probes and captures: explorations/reviews/anyintegral-comprises-ways/ (make-libs.py makes each variant; count.sh, guards.sh, ctests.sh, probe.sh, probe-all.sh, walk.sh and mg.sh run them; shadow-thc.py and shadow-walk407.py build the two shadows from the tracked sources). Private caches, no ant, no tracked file outside those paths changed. A reading of this worker's own is marked "my reading". -->
 
 # `AnyIntegral`'s `comprises` clause: every way, with its evidence
 
@@ -45,7 +45,7 @@ The count stage's reading on the tree is 22, with the `FortressLibrary` api row 
 
 - **What.** `trait Integral[\I extends Integral[\I\]\] extends { ... } comprises I`: the team's idiom of 2009 (Ryu, `3a8ad3b67`), the compiler library's (`Library/CompilerAlgebra.fsi:16`, `:24`), and Naden's reading. `AnyIntegral`'s clause is kept.
 - **Count.** Cited rung H, and 87 measured now; one message now prints the self type, `(Integral[\I\] & {I})` (`captures/count/self.txt`).
-- **Walk.** Walk overflows its stack at load; cited rung H and row 407, and measured now (`captures/walk/c4-self.txt`). A 6-line walk edit stops the overflow, measured now (`shadow-walk407.py`, in `BuildEnvironments.finishTrait`). It leaves a type variable out of a trait's recorded clause, so the generic's symbolic instance records no clause, while `Integral[\ZZ32\]` records `comprises { ZZ32 }`, the idiom's reading. With that edit C4's check loads, and 38 check lines are identical (`captures/walk/c4-self-w407.txt`). The full checks and the tests were not run.
+- **Walk.** Walk overflows its stack at load; cited rung H and R-407, and measured now (`captures/walk/c4-self.txt`). A 6-line walk edit stops the overflow, measured now (`shadow-walk407.py`, in `BuildEnvironments.finishTrait`). It leaves a type variable out of a trait's recorded clause, so the generic's symbolic instance records no clause, while `Integral[\ZZ32\]` records `comprises { ZZ32 }`, the idiom's reading. With that edit C4's check loads, and 38 check lines are identical (`captures/walk/c4-self-w407.txt`). The full checks and the tests were not run.
 - **Specification.** A type variable is not "a declared trait identifier" (`traits.tex:163-164`), and Victor's note leaves the reading open. The later Types chapter allows it. Welterweight's grammar does not.
 - **Cost.** Two library lines, and a walk edit of about 6 Java lines with its gated test.
 - **Forecloses.** A form the designers' later calculus dropped. Route C's experiment overflowed the checker's `Formula` with `comprises T` on eight traits (FACTS, "Route C built whole as a shadow"); with one trait the count stage finishes.
@@ -78,16 +78,16 @@ The count stage's reading on the tree is 22, with the `FortressLibrary` api row 
 
 ### Way 8. The ellipsis (cited: blocked)
 
-The checker refuses every api-declared extender of a clause with `...` (`TypeHierarchyChecker.scala:209-212`; row 354, guarded by `XXX3q` and `XXX10p`). The specification's note refuses an unlisted api-declared extender (`traits.tex:241-246`), and a satisfying component may add only types the api does not declare (`source-code.tex:386-392`). Rung H section 6.
+The checker refuses every api-declared extender of a clause with `...` (`TypeHierarchyChecker.scala:209-212`; R-354, guarded by `XXX3q` and `XXX10p`). The specification's note refuses an unlisted api-declared extender (`traits.tex:241-246`), and a satisfying component may add only types the api does not declare (`source-code.tex:386-392`). Rung H section 6.
 
 ### Way 9. The team's `where` spelling (cited: unbuilt)
 
-`comprises Integral[\I\] where [\I\]` (`Library/FortressLibrary.fsi:434`): the grammar's `Comprises ::= comprises TraitTypes` has no `where` (`traits.tex:88`). Where clauses are unimplemented on both paths (row 331). The later Types chapter does not let `AnyIntegral` list a generic it does not determine.
+`comprises Integral[\I\] where [\I\]` (`Library/FortressLibrary.fsi:434`): the grammar's `Comprises ::= comprises TraitTypes` has no `where` (`traits.tex:88`). Where clauses are unimplemented on both paths (R-331). The later Types chapter does not let `AnyIntegral` list a generic it does not determine.
 
 ### Way 10. The parked accommodation, broad form (5 lines; measured now)
 
 - **What.** `isEligibleToExtend` accepts any generic immediate subtrait (`shadow-thc.py`, `-Dprobe.aicw.eligibleRelax=true`; the zero probe's disjunct re-applied to today's file).
-- **Count.** 87, the `FortressLibrary` row 132, the clearing list exactly (`captures/count/relax-base.txt`).
+- **Count.** 87, the `FortressLibrary` R-132, the clearing list exactly (`captures/count/relax-base.txt`).
 - **False list.** It accepts `perf-probes/nat/zero/zElig.fss` (`S comprises { A }`, `B[\X\] extends S`), a false list (`captures/probes/switches.txt`).
 - **Guards.** `XXX3q` and `XXX10p`, run as plain compiles, still fail with their pinned message and count (`captures/probes/guards.txt`). Of the 39 compiler tests whose source has a clause, it changes one: the team's `Compiled9.z` (`trait Foo[\T, U\] comprises Bar[\U, T\]` with `trait Bar[\V, W\] extends Foo[\V, W\]`, a genuinely false list) goes from 2 errors to 1, so `XXX9z` turns red (`captures/ctests/summary.txt`, `captures/probes/switches.txt`).
 - **Walk and microGPT.** Cannot change; the edit is in the checker alone.
@@ -95,7 +95,7 @@ The checker refuses every api-declared extender of a clause with `...` (`TypeHie
 ### Way 11. The parked accommodation, narrow form (14 lines; measured now)
 
 - **What.** A generic immediate subtrait is accepted only when every trait the checker's table knows that immediately extends it is below a listed type (`everyKnownSubtypeListed`, zero.md's code verbatim, `-Dprobe.aicw.eligibleNarrow=true`).
-- **Count.** 87, the `FortressLibrary` row 132, the clearing list exactly (`captures/count/narrow-base.txt`); 79 with the placeholder device.
+- **Count.** 87, the `FortressLibrary` R-132, the clearing list exactly (`captures/count/narrow-base.txt`); 79 with the placeholder device.
 - **False list.** It refuses `zElig.fss` and accepts `zElig2.fss`, whose list is true.
 - **Guards.** `XXX3q` and `XXX10p` still fail as pinned. None of the 39 compiler tests changes.
 - **What it cannot see.** A program's own `trait MyIntegral extends Integral[\MyIntegral\]` in another unit is accepted, as on the tree (section 1).
@@ -125,7 +125,7 @@ Every peer closes a family of type constructors and lets a member fix the family
 - **2009-04-17, Ryu.** At 05:44 UTC the checker's comprises rule (`360905925`). At 15:43 UTC (`3d2849cef`, "Fixed comprises clauses in libraries") she deleted `Integral`'s clause and left `AnyIntegral` open, as it stayed until 2026 (`a874948ac:Library/FortressLibrary.fsi:406-408`).
 - **2009-09-23 to 10-23, Ryu**: generic traits in the rule (`4f2b40774`); the self-type idiom proposal (`3a8ad3b67`), whose "(3) Eligibility to extend" is today's `isEligibleToExtend` (`ProjectFortress/compiler_tests/Compiled10.i.fss`); "extends all possible instances" (`7d1ec0ac3`); and the ellipsis rule (`5456bd1f2`).
 - **2011-2012, the compiler library.** `Equality[\T\] comprises T` is in `CompilerAlgebra.fsi` at its first reachable copy (`26718e298`, 2011-12-06). `StandardTotalOrder ... comprises T` appears by the import of 2012-07-19 (`5a68404fd`); its author is not recorded. Naden names the idiom in 2012; Welterweight drops the bare type parameter from clauses.
-- **2026.** `02d09a39f` closed the tower so walk would load the generic scalar block, and Pavol approved it with a `NOT YET` comment and parked the accommodation (POSITIONS 2026-09-21). Rung F made the list the five (`d846e3644`); rung H left it (`952892a00`, row 459).
+- **2026.** `02d09a39f` closed the tower so walk would load the generic scalar block, and Pavol approved it with a `NOT YET` comment and parked the accommodation (POSITIONS 2026-09-21). Rung F made the list the five (`d846e3644`); rung H left it (`952892a00`, R-459).
 
 ## 5. Stopped on the narrowed brief, and not measured
 
@@ -141,12 +141,12 @@ What each way would do to the distance is therefore by reading only (the 2 H2 er
 
 ## 6. Re-measured against the record
 
-- **The count on the tree.** 22, `FortressLibrary` row 2 (`captures/count/base.txt`), against 22 in the gate (`compile-ladder/climb-batch-7/gate/checker-count.txt`): they agree.
+- **The count on the tree.** 22, `FortressLibrary` R-2 (`captures/count/base.txt`), against 22 in the gate (`compile-ladder/climb-batch-7/gate/checker-count.txt`): they agree.
 - **The count with the clause cleared.** 87, `FortressLibrary` 132, `NativeArray` 0, `RangeInternals` 42, against rung H's 190, `FortressLibrary` 294, `NativeArray` 44, `RangeInternals` 42 (`compile-ladder/rung-exclusion-remainder/probes/cleared/checker-count-cleared.txt`, and FACTS). They differ by 103: the api has 81 fewer errors and `NativeArray` 22 fewer. The cause is a tree change: rung H measured on its base `ff1649cea` before rungs A (`f3b62bc83`, `fill`/`tabulate`, `NativeArray` 44 to 0) and B (`de22fd928`) landed.
 - **The three shapes giving one list.** `self`, `sketch` and `open` give one list, against rung H's "one list of 192 errors" (`probes/cleared/checker-count-ways.txt`): they agree, and the numbers differ by the same tree change.
 - **The 2008 clause.** 26 with 5 "does not extend Integral[\I\]" errors, against the skeptic's 48 with the same 5 (`probes/skeptic/variant-counts.txt:3-30`): the 5 agree, and the 22 of difference is `NativeArray`'s, removed by rung A (`f3b62bc83`).
 - **Walk on `open`, `sketch` and `self`.** The same refusals and the same overflow cycle as rung H's (`probes/integral/open-MicroGptFlatCheck.txt:8-14`, `sketch-...:8-14`, `self-...:22-60`): they agree. The library line numbers differ (for example `.fss:657` against `:662` for `Integral`'s `/`) through rungs A and B's edits; the overflow's frames `SymbolicType.java:74` and `FType.java:291` are present in mine.
 - **The accommodation's false-list probes.** `zElig` accepted by the broad form and refused by the narrow, and `zElig2` accepted by both, against `perf-probes/nat/zero/03-elig-probe.out`: they agree.
 - **The accommodation's count.** 22 to 87 on the tree, against zero.md's "115 → 114, the error sets differing in exactly one entry" (`perf-probes/nat/zero.md` section 2): they differ by design of the tree. Then the api stopped on other hierarchy errors as well, which the flattening (`d846e3644`) and rung H (`952892a00`) removed, so clearing this one error now lets the overloading and return-type checks run.
-- **`XXX3q` and `XXX10p`.** They fail with their pinned text on the tree, against row 354's record (`compile-ladder/rung-library-defects/probes/skeptic/junit-xxx3q-10p-stock-skeptic.txt`): they agree.
+- **`XXX3q` and `XXX10p`.** They fail with their pinned text on the tree, against R-354's record (`compile-ladder/rung-library-defects/probes/skeptic/junit-xxx3q-10p-stock-skeptic.txt`): they agree.
 - **C4's check under walk on the tree.** 37 lines identical to rung A's full capture (`compile-ladder/rung-tabulate/probes/mg-edit-MicroGptFlatCheck.txt`): they agree, over the lines the 600-s cut printed.

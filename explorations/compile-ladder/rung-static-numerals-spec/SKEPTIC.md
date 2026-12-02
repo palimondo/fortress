@@ -13,7 +13,7 @@ Verdict: **approved**. The text states the static numerals (P-174, P-176) with P
 5. **Where the fix belongs.** Prose only, in the section's files; the precedent, climb batch 29's rung T, is followed. 19 `revival-numerals` boxes before and after (`grep` over the base and the head, 19 and 19).
 6. **The report's provenance lines.** Each cited line opened with `sed -n`: `literals.tex:109-113` at the base is the getters sentence; `CLIMB-BATCH-29b.md:212` is fork T1; `fortress.tex:87` defines `\revision`; `changes.tex:5210-5214` cites the report; the nine files exist at `a874948ac`. The team's commit `128f313b5b` (2009-11-17, "ZZ32 now coerces IntLiteral as described in the spec") and `FIntLiteral.java:21-23` at `b5b0f82c13` ("IntLiterals should always be transient objects with minimal lifetime") say what the entry quotes.
 7. **The record's citations that the edit moves**, by my own scan of FACTS, POSITIONS, the ledger and the maps for the nine files with line numbers, each checked with `sed -n` against the base and the head (finding 2).
-8. **The ledger.** `ledger.py find --cites` for `literals.tex` and `changes.tex`; rows 513, 956, 957, 958, 960, 962, 963, 966, 967 and 971 read with `ledger.py show`. Row 966 names `q =/= 0.5` too; the Effect now covers that case by its general rule (finding 1) and names the rows as A rewrites them.
+8. **The ledger.** `ledger.py find --cites` for `literals.tex` and `changes.tex`; R-513, R-956, R-957, R-958, R-960, R-962, R-963, R-966, R-967 and R-971 read with `ledger.py show`. R-966 names `q =/= 0.5` too; the Effect now covers that case by its general rule (finding 1) and names the rows as A rewrites them.
 9. **Competing declarations, failure modes**: none; the rung adds no name and no code.
 
 ## My programs
@@ -28,7 +28,7 @@ The rung changes no code: its tree runs the base's code, so the old code and the
       u = 0: true, u =/= 0: true, w = 0: true
       q = 0.5: true, q =/= 0.5: true
 
-  The constant chapter's examples hold. The last two lines are the base's `=` pairs and row 966; the Effect describes rung A's tree, where the pairs are gone.
+  The constant chapter's examples hold. The last two lines are the base's `=` pairs and R-966; the Effect describes rung A's tree, where the pairs are gone.
 - `SkConstCompiled.fss`, compiled, old (`old-fortress.sh ... compile` then `run`) and new (`bin/fortress compile` then `run`), `diff` printed nothing:
 
       m: ZZ32 = -2147483648:  -2147483648
@@ -43,7 +43,7 @@ No program writes a mutable variable, a field or an atomic block, so none ran at
 
 1. **Two Effect sentences said more than holds** (defect of the change, settled; commit `05b264bf5c`, `Specification/appendices/changes.tex`).
    - Before (`changes.tex:5278-5281` at `a6249bb80b`): "so a numeral compared by \EXP{=} with a number of a type other than its default meets the top-level \EXP{=} of \library". A `ZZ64`, `ZZ`, `QQ` or `RR64` declares `=` at `ZZ32`, each type converted to declaring `=` at the type converted from ("for each of the library's fourteen coercions between number types, the type converted to declares \EXP{=} at the type converted from", the same file's `revival-asfloat` Effect, `changes.tex:2794-2797`); a numeral at its default is applicable to that `=` without coercion and it is more specific than `=` over `Any` ("At a call, a numeral is applicable without coercion to a parameter of its default type ... the call invokes the first, which is the more specific", `Specification/basic/conversions-coercions.tex:111-116`). The probe's walk suite keeps `assert(l0 = 0, ...)` for a `ZZ64` (`ProjectFortress/tests/NumberMixedEqualityWalk.fss:82-83`, which the patch leaves) and reports "Walk suite: no test flips to failing" (`explorations/compile-ladder/plan-30/probes/draft-numerals.md:155`). After: "with a number of a type that declares no \EXP{=} with the numeral's default type"; the examples `NN32`, `NN64`, `RR32` and the rows stand.
-   - Before (`changes.tex:5304-5307`): "where a \KWD{nat} or \KWD{int} parameter of $2^{31}$ or more is used as a value, the compiled path stops with an error ... (row~962)". The four numbers of a numeral type are read as `ZZ` (P-40: "a numeral type's four static parameters have none, and read as values are `ZZ` (P-174)"; the same Effect, "with the four numbers bound as values of type \EXP{\mathbb{Z}}"). After: "..., other than one of a numeral type's four numbers, is used as a value, ...".
+   - Before (`changes.tex:5304-5307`): "where a \KWD{nat} or \KWD{int} parameter of $2^{31}$ or more is used as a value, the compiled path stops with an error ... (R-962)". The four numbers of a numeral type are read as `ZZ` (P-40: "a numeral type's four static parameters have none, and read as values are `ZZ` (P-174)"; the same Effect, "with the four numbers bound as values of type \EXP{\mathbb{Z}}"). After: "..., other than one of a numeral type's four numbers, is used as a value, ...".
    - Line counts kept, so no citation of the file moves. Test: none, prose. The build, my one run on `05b264bf5c`'s text, `( cd Specification/fortress && ./ant genSource && ./ant tex )`:
 
          209:BUILD SUCCESSFUL
@@ -58,8 +58,8 @@ No program writes a mutable variable, a field or an atomic block, so none ran at
 ## Where I differ from the worker, without a change
 
 - **The dates.** The text dates the four numbers as naturals of any size, read as `ZZ`, to 9 November 2026. P-174's history block of 2026-11-09 18:02Z gives that point as "his decision of 21:38 to 21:57 UTC on 2026-11-08, to which he pointed again at 17:57 on 2026-11-09", and the snapshot's section 5 shows the static-parameter form asked for on 11-08 (21:34, 21:55). The worker's decision 2 takes the confirmation of 16:02 on 11-09 (P-174's block of 17:40Z). Both readings are on record; I leave the worker's and list it for the curator.
-- **Row 966's `q =/= 0.5`.** The old Effect named it; the new one names `u` only. With finding 1's rule, `q = 0.5` for `q: QQ = 1/2` falls under the general sentence (`QQ` declares no `=` with `RR64`); I add no unmeasured example.
+- **R-966's `q =/= 0.5`.** The old Effect named it; the new one names `u` only. With finding 1's rule, `q = 0.5` for `q: QQ = 1/2` falls under the general sentence (`QQ` declares no `=` with `RR64`); I add no unmeasured example.
 
 ## Points to report
 
-The worker's points stand as it lists them. Beside them: the Effect of `revival-numerals` revised in two sentences by me (finding 1), before and after above, one of them the sentence of row 962. No file beyond the section's.
+The worker's points stand as it lists them. Beside them: the Effect of `revival-numerals` revised in two sentences by me (finding 1), before and after above, one of them the sentence of R-962. No file beyond the section's.

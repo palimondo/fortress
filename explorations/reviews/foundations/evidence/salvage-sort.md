@@ -31,4 +31,4 @@ Sorted by the coordinator at 05:38 UTC on 2026-10-28, after a light boot, from `
 
 ## Word for word
 
-P-7 (item 2 carries it); P-12 (F-9 and row 833 hold its size; the boot note's ask 3); P-17; P-58 (its informed yes, the boot note's ask 4); P-84 (F-18); P-155 (the boot note's ask 1); P-37 (c) (F-34); P-42 (c); P-146 (b) (F-225); and the 22 entries named with nothing found wrong.
+P-7 (item 2 carries it); P-12 (F-9 and R-833 hold its size; the boot note's ask 3); P-17; P-58 (its informed yes, the boot note's ask 4); P-84 (F-18); P-155 (the boot note's ask 1); P-37 (c) (F-34); P-42 (c); P-146 (b) (F-225); and the 22 entries named with nothing found wrong.

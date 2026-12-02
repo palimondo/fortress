@@ -1,4 +1,4 @@
-# Climb batch 22, rung R: the body errors' library text (rows 731 and 632)
+# Climb batch 22, rung R: the body errors' library text (R-731 and R-632)
 
 - problem: the four body sites of the distance at climb batch 21b's gate, `explorations/compile-ladder/gate/distance-sites.tsv:3-6` (two `BIG MIN` at `FortressLibrary.fss:4395` and `:4401`, the fused arm at `:1466`, `List.fss:146`)
 - spec: `Specification/basic/expressions/reductions.tex:51-56` (the revision box: until the compiled type checker directs the desugaring by type, a reduction whose element type no argument fixes writes its static argument in a program that both implementations are to run)
@@ -10,9 +10,9 @@
 
 Three library sites that the compiled checker refuses, each a site of the distance (F-53), now write the static argument of their clause form, and `__bigOperator2`'s fused arm passes its result through `cast[\O0\]`. The text is the planner's `explorations/compile-ladder/plan-22/probes/rung-R.patch`, applied by `python3 -I explorations/compile-ladder/plan-22/probes/last5-edits.py /home/user/fortress-bodyargs min731 list731 cast46` ('applied min731 list731 cast46'). The diff's index line is the patch's, `d5abf7e6a..1997672c7`, so the patch is taken as it is.
 
-- `Library/FortressLibrary.fss:4395` and `:4401`, `String`'s `upto` and `beyond`: `n = BIG MIN[\ZZ32\][i <- self.indices, self[i]=c] i`. `BIG MIN`'s bound names its parameter (`Library/FortressLibrary.fsi:2014`), so the checker finds no instance for an unwritten one (F-59, row 731).
+- `Library/FortressLibrary.fss:4395` and `:4401`, `String`'s `upto` and `beyond`: `n = BIG MIN[\ZZ32\][i <- self.indices, self[i]=c] i`. `BIG MIN`'s bound names its parameter (`Library/FortressLibrary.fsi:2014`), so the checker finds no instance for an unwritten one (F-59, R-731).
 - `Library/List.fss:151`, `List`'s range subscript at a stride other than 1: `<|[\E\] self[i] | i <- r |>`. The comprehension's `BIG <|[\T\]|>` is unbounded (`Library/List.fss:178`). The checker takes its bound `Any`, and the expected `List[\E\]` reaches it only where the call fails (F-221), so the body was `OR(List[\Any\], List[\E\])`.
-- `Library/FortressLibrary.fss:1476`, `__bigOperator2`'s fused arm: `cast[\O0\]((outer'.unwrap)(...))`. Under the pattern `outer':BigOperator[\I0,I0,I0,L0\]` the arm's value is an `I0` where `O0` is declared (row 632, F-85). The cast is the library's device for an arm whose type the `typecase` cannot show (F-264). The team's pattern stays, and so does when the arm fuses.
+- `Library/FortressLibrary.fss:1476`, `__bigOperator2`'s fused arm: `cast[\O0\]((outer'.unwrap)(...))`. Under the pattern `outer':BigOperator[\I0,I0,I0,L0\]` the arm's value is an `I0` where `O0` is declared (R-632, F-85). The cast is the library's device for an arm whose type the `typecase` cannot show (F-264). The team's pattern stays, and so does when the arm fuses.
 
 Two test files are new: the walk guard `ProjectFortress/tests/WrittenReductionArgumentsWalk.fss`, and the expected failure `ProjectFortress/tests/XXXPureListStridedSubscriptWalk.fss` for the same defect left in `PureList` (section 7). One message of `ProjectFortress/tests/InferUnfixedFBoundedWalk.fss:29` is respelled, its value kept (section 6).
 
@@ -47,20 +47,20 @@ The brief expected the guard to pass on the base, "so no value moves". It does n
 
 ## 3. Where the fix belongs, and the precedent search
 
-The sites are library text that only the checker reads differently: the desugared big operators are calls of the library's reduction objects, which the checker types (`explorations/coordinator/map/modules-and-phases.md:341`). The brief keeps the rung in the library; the checker's inference from the clauses is row 731's own fix (fork 17). The language and the library offer these ways:
+The sites are library text that only the checker reads differently: the desugared big operators are calls of the library's reduction objects, which the checker types (`explorations/coordinator/map/modules-and-phases.md:341`). The brief keeps the rung in the library; the checker's inference from the clauses is R-731's own fix (fork 17). The language and the library offer these ways:
 
 - For `BIG MIN`:
   - the written static argument (taken);
-  - a declared type that receives the value, `n: ZZ32 = BIG MIN[...]` or the function's result. The planner's probe measured it refused in every context: 'not applicable to an argument of type ()' (`explorations/coordinator/CLIMB-BATCH-22.md`, section 4, "Row 731's three sites");
+  - a declared type that receives the value, `n: ZZ32 = BIG MIN[...]` or the function's result. The planner's probe measured it refused in every context: 'not applicable to an argument of type ()' (`explorations/coordinator/CLIMB-BATCH-22.md`, section 4, "R-731's three sites");
   - replacing the reduction by `indexOf(c)` (`Library/FortressLibrary.fsi:1356`, overridden by `FlatString` at `Library/FlatString.fss:101`), a rewrite of the team's algorithm that no record asks for;
-  - the checker inferring from the clauses: row 731's fix, not this rung's.
+  - the checker inferring from the clauses: R-731's fix, not this rung's.
 - For the comprehension:
   - the written argument (taken);
   - a typed local `x: List[\E\] = <| ... |>`, measured refused: 'Right-hand side has type List.List[\Any\], but declared type is List.List[\E\].';
   - the expected type narrowing the bound, as P-48's text says: a checker change (fork 17).
 - For the arm:
   - `cast[\O0\]` (taken, the coordinator's call on item 46);
-  - widening the pattern to `BigOperator[\I0,O0,I0,L0\]`, which changes when the arm fuses (row 632's notes);
+  - widening the pattern to `BigOperator[\I0,O0,I0,L0\]`, which changes when the arm fuses (R-632's notes);
   - leaving it with the row.
 
 The precedents, each counted in its file:
@@ -80,7 +80,7 @@ The revision box of `\secref{reduction-expr}` (`Specification/basic/expressions/
 
 The normative text gives a list expression the type `List[\T\]`, `T` the union of the types of its elements (`Specification/basic/expressions/aggregate.tex:103-105`, "List Expressions"). For `self[i]` with `self: List[\E\]` that type is `List[\E\]`, which the written `[\E\]` states.
 
-Row 632 cites `Specification/basic/expressions/typecase.tex`, "Typecase Expressions": an arm's type is the type of its expression under the clause's binding, which shows `I0`, not `O0`.
+R-632 cites `Specification/basic/expressions/typecase.tex`, "Typecase Expressions": an arm's type is the type of its expression under the clause's binding, which shows `I0`, not `O0`.
 
 `Specification/advanced/parallelism-locality/defining-generators.tex` and Appendix I's `\seclabel{revival-reductions}` (`Specification/appendices/changes.tex:1165-1250`) were grepped for a sentence that says the library's own reductions leave the argument out (`grep -n -i 'library.*static argument\|row~731\|row~632\|upto\|__bigOperator2\|fused'`). None does.
 
@@ -101,8 +101,8 @@ Row 632 cites `Specification/basic/expressions/typecase.tex`, "Typecase Expressi
       typed zz = <|q, s|>
       call: 3
 
-  So, under walk, `List`'s range subscript at stride 2 gave back an `ArrayList[\Int\]` for a `List[\ZZ32\]`, and an `ArrayList[\FlatString\]` for a `List[\String\]`. That list was unequal to a list of the same elements at the list's own type. A binding of that type refused it (the first probe on the base: `RHS expression type ArrayList[\Int\] is not assignable to LHS type List[\ZZ32\]`), and so did a parameter of that type. Now the subscript gives back a `List[\E\]`. This is the value that moves. At stride 1 the subscript runs through `drop` and `take`, and was right on both trees. The mechanism is F-228's: under walk a method's return type does not direct an unwritten comprehension, so the comprehension was built at the join of its elements' run-time classes (rows 20, 717).
-- A second move, measured by the rung's skeptic (`SKEPTIC.md`): on a list whose element type walk left open (F-143), built from a call whose self-bounded type parameter nothing fixes, which the checker refuses (F-59), the strided subscript answered its elements on the base and now ends in `CastError`, at the comprehension's own cast (`Library/List.fss:179`). A list comprehension written at such an open type parameter ended so on the base already. `ProjectFortress/tests/OpenParameterListComprehensionWalk.fss` asserts today's behaviour (home 3, row 825 in `record.md`).
+  So, under walk, `List`'s range subscript at stride 2 gave back an `ArrayList[\Int\]` for a `List[\ZZ32\]`, and an `ArrayList[\FlatString\]` for a `List[\String\]`. That list was unequal to a list of the same elements at the list's own type. A binding of that type refused it (the first probe on the base: `RHS expression type ArrayList[\Int\] is not assignable to LHS type List[\ZZ32\]`), and so did a parameter of that type. Now the subscript gives back a `List[\E\]`. This is the value that moves. At stride 1 the subscript runs through `drop` and `take`, and was right on both trees. The mechanism is F-228's: under walk a method's return type does not direct an unwritten comprehension, so the comprehension was built at the join of its elements' run-time classes (R-20, R-717).
+- A second move, measured by the rung's skeptic (`SKEPTIC.md`): on a list whose element type walk left open (F-143), built from a call whose self-bounded type parameter nothing fixes, which the checker refuses (F-59), the strided subscript answered its elements on the base and now ends in `CastError`, at the comprehension's own cast (`Library/List.fss:179`). A list comprehension written at such an open type parameter ended so on the base already. `ProjectFortress/tests/OpenParameterListComprehensionWalk.fss` asserts today's behaviour (home 3, R-825 in `record.md`).
 - `upto`, `beyond` and the arm: no value moves. Walk instantiates the written reduction at its argument, `ZZ32`, as it instantiated the unwritten one at the join of its `ZZ32` indices. `tests/NestedReductionFusion.fss` (five pairs, fused and unfused) and `tests/GeneratorDeclarations.fss` run the fused arm, and both pass on the base and after, so `cast[\O0\]` holds where walk reaches the arm.
 - Two team demos call `upto` and `beyond`: `ProjectFortress/demos/BirdCount1q.fss` and `BirdCount1t.fss`. Each was run from `ProjectFortress/demos` on the old code (`old-fortress.sh ... BirdCount1q.fss`) and on the new (`../../bin/fortress BirdCount1q.fss`). Both runs exit 0 with 676 lines each, 0 differing lines (`diff`), and no "fail". The 52 demos on the merged tree are the gather's (fork 20).
 - `ant testSystem` on the final library (2026-10-24T02:42:29Z): 'Tests run: 169', '168', '168' and '174, Failures: 0, Errors: 0', 679 in all, the landed 678 and the guard; 'BUILD SUCCESSFUL', 'Total time: 4 minutes 37 seconds'. `XXXPureListStridedSubscriptWalk` was added after this run, so the gate counts 680, and 681 with the skeptic's `OpenParameterListComprehensionWalk` (added by the merged-diff review; the batch's merged tree counts 683, `compile-ladder/climb-batch-22/RECORD.md`, "The interaction check").
@@ -156,7 +156,7 @@ The coordinator's reading of a clean check (`36ec68cab`) is in this tree, but th
     GONE	typecheck	List.fss:L	Function body has type OR(List.List[\Any\],List.List[\E\]), but declared return type is List.List[\E\].
     export 'are not matched by the declarations': landed 15 entries, now 15
 
-Read by row against the per-site list (row 577):
+Read by row against the per-site list (R-577):
 
 | Row of `distance-sites.tsv` | Site | Ledger row | After |
 |---|---|---|---|
@@ -178,14 +178,14 @@ The component `WrittenReductionArgumentsWalk`, its function `lengthOfZZ32s`, and
 
 ## 12. Sentences made false
 
-In the specification: none by section 4's grep. The rung's skeptic adds one sentence that the rung makes false at its general reading: Appendix I's entry "The contexts that give a call an expected type", its rationale, gives as the reason for the alternative not taken at row 560's `fail` calls that "the revival decided that the library's own practice is the standard, and the library does not route round a gap of the type checker" (`Specification/appendices/changes.tex:2470-2473`). The rung writes `BIG MIN[\ZZ32\]` and `<|[\E\] ... |>` where the checker cannot infer them, with row 731's gap open (fork 17). At its narrow reading, of row 560's calls, it stands.
+In the specification: none by section 4's grep. The rung's skeptic adds one sentence that the rung makes false at its general reading: Appendix I's entry "The contexts that give a call an expected type", its rationale, gives as the reason for the alternative not taken at R-560's `fail` calls that "the revival decided that the library's own practice is the standard, and the library does not route round a gap of the type checker" (`Specification/appendices/changes.tex:2470-2473`). The rung writes `BIG MIN[\ZZ32\]` and `<|[\E\] ... |>` where the checker cannot infer them, with R-731's gap open (fork 17). At its narrow reading, of R-560's calls, it stands.
 
 In the record, for the gather:
 - F-53: "the distance to the switch-over is 5 errors and the checker count is 3", with its list of the five. On this tree the distance is 1 and the count is 1, the export error in each.
-- F-85: "One site of those declarations is still on the distance: `__bigOperator2`'s fused branch ... answers an `I0` where `O0` is declared (row 632...)".
-- Row 632's claim, that the arm answers `I0` where `O0` is declared, with the checker's message: the arm's value is now cast.
-- Row 731's notes: "3 sites of the distance (`explorations/coordinator/CLIMB-BATCH-15.md` section 4)".
-- `explorations/coordinator/PLAN.md:62`, "row 731's three sites ... : a checker project before the switch-over": library text now clears the sites, and the checker project is row 731 itself. `PLAN.md:63`, item 46 by the call: done.
+- F-85: "One site of those declarations is still on the distance: `__bigOperator2`'s fused branch ... answers an `I0` where `O0` is declared (R-632...)".
+- R-632's claim, that the arm answers `I0` where `O0` is declared, with the checker's message: the arm's value is now cast.
+- R-731's notes: "3 sites of the distance (`explorations/coordinator/CLIMB-BATCH-15.md` section 4)".
+- `explorations/coordinator/PLAN.md:62`, "R-731's three sites ... : a checker project before the switch-over": library text now clears the sites, and the checker project is R-731 itself. `PLAN.md:63`, item 46 by the call: done.
 - `ProjectFortress/tests/InferUnfixedFBoundedWalk.fss:29`'s message, respelled here (section 6).
 
 ## 13. Points to report
@@ -194,8 +194,8 @@ In the record, for the gather:
 - The distance: 5 to 1, site by site, nothing come (section 9).
 - The count stage's table: 3 to 1. Its one error is the export error, which the stage now reaches. The clean-check reading is on the tree (section 8).
 - The count stage's seconds: 149 (section 8).
-- A walk value moves: `List`'s strided range subscript gives back a `List[\E\]` where it gave back a list of its elements' run-time class. The guard is red on the base and green after. No other test's verdict changes (section 5). The skeptic's second move: on a list of an element type walk left open, the strided subscript ends in `CastError` where it answered its elements (section 5, row 825).
-- Row 731's rewritten line and row 632's close: `record.md`.
+- A walk value moves: `List`'s strided range subscript gives back a `List[\E\]` where it gave back a list of its elements' run-time class. The guard is red on the base and green after. No other test's verdict changes (section 5). The skeptic's second move: on a list of an element type walk left open, the strided subscript ends in `CastError` where it answered its elements (section 5, R-825).
+- R-731's rewritten line and R-632's close: `record.md`.
 - Sentences made false: section 12.
 - Files edited beyond those named: one message of `ProjectFortress/tests/InferUnfixedFBoundedWalk.fss:29` (section 6), and the new `ProjectFortress/tests/XXXPureListStridedSubscriptWalk.fss` (section 7). No edit of the checker or the desugarer.
 
@@ -213,11 +213,11 @@ No decision of the curator was needed beyond those the brief cites (P-78, P-48, 
 
 ## 15. Defects and their homes
 
-- `BIG MIN` at `FortressLibrary.fss:4395` and `:4401`, and the comprehension at `List.fss:146`, refused by the checker (row 731's library sites): home 1, repaired. Their test is the distance stage. Row 731's checker gap stays open for user programs (its line is in `record.md`).
-- The fused arm at `FortressLibrary.fss:1466` (row 632): home 1, repaired. Its test is the distance stage. The gather closes the row.
-- Under walk, `List`'s strided range subscript gives back a list of its elements' run-time class: home 1, repaired, `tests/WrittenReductionArgumentsWalk.fss`. It is the fixed half of row 824.
-- Under walk, `PureList`'s strided range subscript does the same: home 2, `tests/XXXPureListStridedSubscriptWalk.fss`. It is row 824's open half.
-- Under walk, a list comprehension written at a type parameter left open ends in `CastError`, and since this rung so does `List`'s strided subscript on a list of that open type (the skeptic's): home 3, `tests/OpenParameterListComprehensionWalk.fss` and row 825.
+- `BIG MIN` at `FortressLibrary.fss:4395` and `:4401`, and the comprehension at `List.fss:146`, refused by the checker (R-731's library sites): home 1, repaired. Their test is the distance stage. R-731's checker gap stays open for user programs (its line is in `record.md`).
+- The fused arm at `FortressLibrary.fss:1466` (R-632): home 1, repaired. Its test is the distance stage. The gather closes the row.
+- Under walk, `List`'s strided range subscript gives back a list of its elements' run-time class: home 1, repaired, `tests/WrittenReductionArgumentsWalk.fss`. It is the fixed half of R-824.
+- Under walk, `PureList`'s strided range subscript does the same: home 2, `tests/XXXPureListStridedSubscriptWalk.fss`. It is R-824's open half.
+- Under walk, a list comprehension written at a type parameter left open ends in `CastError`, and since this rung so does `List`'s strided subscript on a list of that open type (the skeptic's): home 3, `tests/OpenParameterListComprehensionWalk.fss` and R-825.
 
 ## 16. For FACTS
 

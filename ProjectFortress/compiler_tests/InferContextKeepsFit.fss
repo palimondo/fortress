@@ -1,4 +1,4 @@
-(* A generic declaration that fits the call without coercion is chosen over one reached by coercion whose result fits the expected type; ledger row 508. *)
+(* A generic declaration that fits the call without coercion is chosen over one reached by coercion whose result fits the expected type; ledger R-508. *)
 component InferContextKeepsFit
 export Executable
 

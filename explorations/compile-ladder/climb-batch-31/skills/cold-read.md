@@ -47,11 +47,11 @@ The second question finds history or detail that changes no action in these sect
 - Fix: restate: "The compiled code keeps each mutable variable in a cell (`compiler/runtimeValues/MutableFValue.java`), and an object's `var` field in a cell that the object holds."
 
 **3. `compiler.md`:106**
-- Passage: "an exception that no `catch` clause takes, or that `ForbiddenException` (ledger row 890)"
+- Passage: "an exception that no `catch` clause takes, or that `ForbiddenException` (ledger R-890)"
 - Kind: a sentence that reads two ways.
 - Problem: After "an exception that no `catch` clause takes", "or that `ForbiddenException`" reads as a second relative clause with no verb, so a worker cannot tell that it means the `ForbiddenException` that the `try` throws.
 - Confidence: medium.
-- Fix: restate: "A `try`'s `finally` clause does not run when one of these leaves the `try` block: an `exit`, an exception that no `catch` clause takes, or the `ForbiddenException` that the `try` throws (ledger row 890)."
+- Fix: restate: "A `try`'s `finally` clause does not run when one of these leaves the `try` block: an `exit`, an exception that no `catch` clause takes, or the `ForbiddenException` that the `try` throws (ledger R-890)."
 
 **4. `compiler.md`:108**
 - Passage: "An `atomic` block or expression"
@@ -65,17 +65,17 @@ The second question finds history or detail that changes no action in these sect
 - Kind: a sentence that reads two ways; a gotcha.
 - Problem: The skill shows nowhere an `exit` that carries a value (`exit L with v`), "joins" reads as a verb on values, and the fix does not say to end the block with the variable, as :112 does.
 - Confidence: medium.
-- Fix: restate: "A `label` block that ends in a numeral, where an `exit ... with` gives the block a `ZZ32` value, stops the code generator: 'Error trying to close method scope' (ledger row 340). Bind the numeral to a typed variable first, as `none: ZZ32 = -1`, and end the block with the variable."
+- Fix: restate: "A `label` block that ends in a numeral, where an `exit ... with` gives the block a `ZZ32` value, stops the code generator: 'Error trying to close method scope' (ledger R-340). Bind the numeral to a typed variable first, as `none: ZZ32 = -1`, and end the block with the variable."
 
 **6. `compiler.md`:117**
 - Passage: "At a place of declared type, an atomic expression whose value is a numeral is refused"
 - Kind: a term not defined where it is used.
 - Problem: "place of declared type" is not the term of `revival-changes.md`, "Numbers" ("a place fixes a type"), so a worker cannot tell whether `x: Any = atomic 1` counts; and "is refused" names neither the refuser nor the message.
 - Confidence: low.
-- Fix: restate: "At a place that fixes a type (`revival-changes.md`, "Numbers"), the compile refuses an atomic expression whose value is a numeral, as `atomic if c then 1 else 0 end`, and `atomic 1` fails the JVM's verification (ledger row 1043). Write `atomic do ... end`."
+- Fix: restate: "At a place that fixes a type (`revival-changes.md`, "Numbers"), the compile refuses an atomic expression whose value is a numeral, as `atomic if c then 1 else 0 end`, and `atomic 1` fails the JVM's verification (ledger R-1043). Write `atomic do ... end`."
 
 **7. `compiler.md`:118**
-- Passage: "An `exit` out of an `atomic` block loses the block's writes, on both paths (ledger row 1039). Set a flag in the block, and exit after the block."
+- Passage: "An `exit` out of an `atomic` block loses the block's writes, on both paths (ledger R-1039). Set a flag in the block, and exit after the block."
 - Kind: a gotcha.
 - Problem: The trap holds under walk too, but a fix of walk does not load `compiler.md` (`SKILL.md`:204), so a worker on walk exits from an `atomic` block and loses its writes.
 - Confidence: medium.
@@ -89,25 +89,25 @@ The second question finds history or detail that changes no action in these sect
 - Fix: define both. If this reading is right: "ends a compiled program with the Java exception `LabelExit`, which no `catch` takes. Under walk, it raises the library's `LabelException`, which a `catch` takes."
 
 **9. `compiler.md`:118**
-- Passage: "The rules do not settle which is right (ledger row 1041)."
+- Passage: "The rules do not settle which is right (ledger R-1041)."
 - Kind: a gotcha.
 - Problem: Unlike `interpreter.md`:29, which states the same state, the sentence gives no action, so a worker may pin walk's `catch` in a plain test.
 - Confidence: low.
-- Fix: restate: "The rules do not settle which is right, so assert neither path's answer in a test (ledger row 1041)."
+- Fix: restate: "The rules do not settle which is right, so assert neither path's answer in a test (ledger R-1041)."
 
 **10. `compiler.md`:119**
-- Passage: "A functional method with `self` not first, which an object overloads by its own declarations beside an inherited one, tests the receiver in place of the argument. A call then dies ... or, where the receiver has the own declaration's parameter type, runs that declaration for every argument (ledger row 1038)."
+- Passage: "A functional method with `self` not first, which an object overloads by its own declarations beside an inherited one, tests the receiver in place of the argument. A call then dies ... or, where the receiver has the own declaration's parameter type, runs that declaration for every argument (ledger R-1038)."
 - Kind: a sentence that reads two ways.
 - Problem: A method tests nothing, "the argument" names no argument, and "the own declaration's parameter type" names no declaration, so a worker cannot tell which code goes wrong or which calls meet it.
 - Confidence: high.
-- Fix: restate: "Where an object overloads an inherited functional method by declarations of its own, and `self` is not the first parameter, the compiled dispatch method tests the receiver's type where it should test the other argument's. A call then dies with `ClassCastException` (ledger row 573). Where the receiver has the parameter type of one of the object's own declarations, the call runs that declaration whatever the argument (ledger row 1038). Put `self` first in such overloads."
+- Fix: restate: "Where an object overloads an inherited functional method by declarations of its own, and `self` is not the first parameter, the compiled dispatch method tests the receiver's type where it should test the other argument's. A call then dies with `ClassCastException` (ledger R-573). Where the receiver has the parameter type of one of the object's own declarations, the call runs that declaration whatever the argument (ledger R-1038). Put `self` first in such overloads."
 
 **11. `compiler.md`:120**
 - Passage: "Compiled, two such objects built alike are not strictly equivalent"
 - Kind: a sentence that breaks the part's register.
 - Problem: The opener "Compiled," is a participle that the part uses nowhere else, and it reads as if the objects were compiled.
 - Confidence: low.
-- Fix: restate: "On the compiled path, two such objects built alike are not strictly equivalent: `V(1) === V(1)` is `false` (ledger row 112)."
+- Fix: restate: "On the compiled path, two such objects built alike are not strictly equivalent: `V(1) === V(1)` is `false` (ledger R-112)."
 
 **12. `compiler.md`:120**
 - Passage: "Give a `value` object no `var` field: the specification forbids it, and nothing refuses it."
@@ -128,7 +128,7 @@ The second question finds history or detail that changes no action in these sect
 - Kind: a sentence that reads two ways.
 - Problem: "a pair" follows "a tuple", and the example's tuple is a pair, so a worker can read that the rule accepts the tuple, not the two declarations.
 - Confidence: medium.
-- Fix: restate: "The Return Type Rule: the checker refuses a pair of declarations that the rule accepts: a generic declaration beside one without static parameters whose domain is a tuple of object types, as `ident[\T\](x: T): T` beside `ident(x: (Circle, Circle)): (Circle, Circle)`, `Circle` an object (ledger row 1048). Walk loads and runs the pair."
+- Fix: restate: "The Return Type Rule: the checker refuses a pair of declarations that the rule accepts: a generic declaration beside one without static parameters whose domain is a tuple of object types, as `ident[\T\](x: T): T` beside `ident(x: (Circle, Circle)): (Circle, Circle)`, `Circle` an object (ledger R-1048). Walk loads and runs the pair."
 
 **15. `compiler.md`:134**
 - Passage: "The Return Type Rule:"
@@ -152,7 +152,7 @@ The second question finds history or detail that changes no action in these sect
 - Fix: restate: "the checker sorts the candidates and keeps the first. The sort's order varies with what the same JVM compiled before."
 
 **18. `compiler.md`:135**
-- Passage: "So the call's static type, or a crash, 'V is not in the kind env', can change with the order of the suite (ledger rows 499, 1046, 1047)."
+- Passage: "So the call's static type, or a crash, 'V is not in the kind env', can change with the order of the suite (ledger R-499, R-1046, R-1047)."
 - Kind: a gotcha.
 - Problem: The item gives no action, so a worker whose test passes alone and fails in the suite does not know how to write the call.
 - Confidence: medium.
@@ -195,21 +195,21 @@ The second question finds history or detail that changes no action in these sect
 - Kind: a claim that a worker could not check.
 - Problem: The skill does not say that `NN32` is an object type (`interpreter.md`:127 names the library's objects for `ZZ32`, `ZZ64`, `NN64` and `ZZ` only), and "plain" is not defined, so a worker cannot tell which declarations walk skips.
 - Confidence: medium.
-- Fix: restate: "Beside a generic declaration, it does not judge by the Return Type Rule a declaration without static parameters that writes no return type and whose parameter types are object types, as `NN32` is: `pick[\T extends Number\](a: T): ZZ32 = 1` beside `pick(a: NN32) = "two"` loads (ledger row 1044). Write the return type."
+- Fix: restate: "Beside a generic declaration, it does not judge by the Return Type Rule a declaration without static parameters that writes no return type and whose parameter types are object types, as `NN32` is: `pick[\T extends Number\](a: T): ZZ32 = 1` beside `pick(a: NN32) = "two"` loads (ledger R-1044). Write the return type."
 
 **24. `interpreter.md`:81**
 - Passage: "So it refuses a valid pair over a trait that comprises one object, as `pickFirst[\T extends Number\](a: T, b: T): T` beside `pickFirst(a: ZZ64, b: ZZ64): ZZ64`"
 - Kind: a claim that a worker could not check.
 - Problem: The example does not show which type is the trait or its one object, so a worker must read the library to learn that `ZZ64` is meant (`interpreter.md`:127 pairs `ZZ64` with the object `Long`).
 - Confidence: medium.
-- Fix: restate: "So it refuses a valid pair over a trait that comprises one object, as `pickFirst[\T extends Number\](a: T, b: T): T` beside `pickFirst(a: ZZ64, b: ZZ64): ZZ64`, where `ZZ64` comprises the one object `Long` (ledger row 550)."
+- Fix: restate: "So it refuses a valid pair over a trait that comprises one object, as `pickFirst[\T extends Number\](a: T, b: T): T` beside `pickFirst(a: ZZ64, b: ZZ64): ZZ64`, where `ZZ64` comprises the one object `Long` (ledger R-550)."
 
 **25. `interpreter.md`:82**
 - Passage: "beside a plain one over an arrow type whose return type breaks the Return Type Rule, as `ident[\T\](x: T): T` beside `ident(x: Circle -> Circle): (Circle -> Circle)`"
 - Kind: a sentence that reads two ways.
 - Problem: "whose return type" can attach to the arrow type or to the plain declaration, and the example has the shape of `compiler.md`:134's pair, which the rule accepts, so a worker cannot tell why this one breaks the rule, or judge a third case.
 - Confidence: medium.
-- Fix: restate, with the reason (the writer confirms it): "It loads a generic declaration beside a plain one over an arrow type, a pair that breaks the Return Type Rule, as `ident[\T\](x: T): T` beside `ident(x: Circle -> Circle): (Circle -> Circle)`: a function of type `Any -> Circle` is also a `Circle -> Circle`, and at that instance the generic one returns `Any -> Circle`. The checker refuses the pair (ledger row 1049)."
+- Fix: restate, with the reason (the writer confirms it): "It loads a generic declaration beside a plain one over an arrow type, a pair that breaks the Return Type Rule, as `ident[\T\](x: T): T` beside `ident(x: Circle -> Circle): (Circle -> Circle)`: a function of type `Any -> Circle` is also a `Circle -> Circle`, and at that instance the generic one returns `Any -> Circle`. The checker refuses the pair (ledger R-1049)."
 
 ### `references/revival-changes.md`
 
@@ -239,7 +239,7 @@ The second question finds history or detail that changes no action in these sect
 - Kind: a term not defined where it is used.
 - Problem: "default body" is not defined; a worker can guess Java's default method, but cannot tell whether a body that `T` inherits from `U` counts.
 - Confidence: low.
-- Fix: define it: "a body that `T` gives a method, which calls a method on a value of type `X`, gives a `ClassCircularityError` where the object lists `T` first in its `extends` clause (row 1052)."
+- Fix: define it: "a body that `T` gives a method, which calls a method on a value of type `X`, gives a `ClassCircularityError` where the object lists `T` first in its `extends` clause (R-1052)."
 
 **30. `revival-changes.md`:47**
 - Passage: "This workaround has run only in a trait with a `comprises` clause, as `r: R = self` in `trait Q comprises { R }`, so run it before you keep it."

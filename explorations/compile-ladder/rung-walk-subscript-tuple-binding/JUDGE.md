@@ -52,13 +52,13 @@ The base ran it. On the base each name's initializer was the right side's own fi
     tuple bound at a tuple type is not built, for a variable on the base and now
     for a tuple binding over an if (tests/XXXTypedTupleArrayLiteralWalk).
 
-SKEPTIC.md calls the failure new only "against the worker's head" ("Failure modes"). In fact it is new against the base too. It is walk's existing gap in typed tuples, row 1105, which the base shows for `t: (ZZ32[2], ZZ32) = ([1 2], 3)`. The fix now reaches the same gap from a tuple binding: walk reads that binding as the checker does, as a binding at the tuple type (`Decls.scala:280-300`). The branch records the gap. It has a row in record.md, the XXX test `ProjectFortress/tests/XXXTypedTupleArrayLiteralWalk.fss`, and a workaround: bind the array to a name of its own.
+SKEPTIC.md calls the failure new only "against the worker's head" ("Failure modes"). In fact it is new against the base too. It is walk's existing gap in typed tuples, R-1105, which the base shows for `t: (ZZ32[2], ZZ32) = ([1 2], 3)`. The fix now reaches the same gap from a tuple binding: walk reads that binding as the checker does, as a binding at the tuple type (`Decls.scala:280-300`). The branch records the gap. It has a row in record.md, the XXX test `ProjectFortress/tests/XXXTypedTupleArrayLiteralWalk.fss`, and a workaround: bind the array to a name of its own.
 
 A second output changes. Where a typed tuple binding's right side is not a tuple expression and does not convert, the message names the temporary, 'Type mismatch binding (5,6) ... to *tuple_<span> (type (NN32,String))' (SKEPTIC.md, "Failure modes"). On the base it named the variable.
 
-**Why not a repair round.** Each way that removes the residue edits a file outside the rung's section. The section's files are `Evaluator.java`, `DesugarerVisitor.java`, the tests and row 152. Each way also changes how every walk binding converts its value:
+**Why not a repair round.** Each way that removes the residue edits a file outside the rung's section. The section's files are `Evaluator.java`, `DesugarerVisitor.java`, the tests and R-152. Each way also changes how every walk binding converts its value:
 
-- (a) `Coercions.coerceTuple` builds an array literal at an array element type, as `LazilyEvaluatedCell.java:71-74` does through `LHSEvaluator.topLevelArray`. This also repairs row 1105's variable form.
+- (a) `Coercions.coerceTuple` builds an array literal at an array element type, as `LazilyEvaluatedCell.java:71-74` does through `LHSEvaluator.topLevelArray`. This also repairs R-1105's variable form.
 - (b) The temporary keeps its value raw, and each name converts its own element. Walk's local tuple binding works this way already: `interpreter/evaluator/BuildLetEnvironments.java:103-118` evaluates the right side once and binds each element through `LHSEvaluator`. This way needs `LazilyEvaluatedCell.java:76` and the field initializer to skip `Numerals.plain` for the temporary: the skeptic's way (d).
 
 The residue is narrow and recorded, and both ways stay open, so the rung lands now and the residue goes to the curator.

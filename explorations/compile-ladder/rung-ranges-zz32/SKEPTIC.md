@@ -14,7 +14,7 @@ The `FortressLibrary.fsi` diff has two hunks, both inside the range operator blo
 
 - **Pre-edit.** `probes/checker-count-preedit.txt` (`#total 22`) was committed in `81ffe33d0`, which carries the two new tests and no library file. It is identical with `explorations/compile-ladder/climb-batch-7/gate/checker-count.txt` (diff empty but for the machine row). So it is what the base printed.
 - **Post-edit, my run.** `explorations/coordinator/tools/checker-count/run.sh` on the tree gave `#total 10` (`probes/skeptic/checker-count-skeptic.txt`; machine `probes/skeptic/machine-count.txt`; 33 s, load 2.08). The table is identical with `probes/checker-count-postedit.txt` but for the machine row.
-- **What moved.** The `RangeInternals` api's errors went 21 → 9 (row 42 → 18). The 12 that went are all "Invalid overloading of CAP in API RangeInternals" (a tally of `probes/checker-count-preedit-errors.txt` against `checker-count-postedit-errors.txt`). What stays is `IN` 1, `map` 2, `openRangeHelper` 3 and `every`/`atMost` 3. The stage ran from a private scratch cache, so the move is the edit's and not a cache's.
+- **What moved.** The `RangeInternals` api's errors went 21 → 9 (R-42 → 18). The 12 that went are all "Invalid overloading of CAP in API RangeInternals" (a tally of `probes/checker-count-preedit-errors.txt` against `checker-count-postedit-errors.txt`). What stays is `IN` 1, `map` 2, `openRangeHelper` 3 and `every`/`atMost` 3. The stage ran from a private scratch cache, so the move is the edit's and not a cache's.
 - **Check 10.** The table's `#total 10` equals the total in the report, in `record.md` and in the structured result. `#crash none` did not move, so `expectedCheckerCrash` is not needed.
 - **Confirmed against the batch record:** the `FortressLibrary` api still stops at its one early error, `AnyIntegral`'s `comprises` clause (`Library/FortressLibrary.fsi:436`). Its overloading rows therefore do not reach this stage. `CLIMB-BATCH-7R.md` sections 3 and 4 expected them there "since batch 7's H", and on this base that is not so. The worker's reading is right.
 
@@ -53,7 +53,7 @@ Sources: base `probes/skeptic/sk-case-op-base.txt`; the fix `probes/skeptic/sk-c
   - The cause: `isContainsSubtype` tests `ancestors(tt) + tt` only for a `TraitType` and answers `false` for every other type (`Functionals.scala:875-878`).
   - The compiler's world picks `∈` for the type-variable guard, because `isSubtype` reads the bound (`sk-compile-op-C.txt`, `matchType=R … op=IN`). Walk picks `∈` for both at run time, since it tests the guard's value (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:415`).
   - The `=` is not reported: `rewritten=true` in both lines, since `=` applies to `(ZZ32, R)`. After the switch-over such a program compiles and the clause never matches.
-- **What the claims should say.** The report says "This is the specification's rule … It is also walk's own test", and row 476's draft says "which is walk's own test". Both need the narrowing (required correction 1). The defect needs a row (recommended row 1). Its home is the probe, for the reason the crash's home is: no program can yet be compiled against the one library.
+- **What the claims should say.** The report says "This is the specification's rule … It is also walk's own test", and R-476's draft says "which is walk's own test". Both need the narrowing (required correction 1). The defect needs a row (recommended R-1). Its home is the probe, for the reason the crash's home is: no program can yet be compiled against the one library.
 - **The team's parameterized form, measured.** I replaced the one-library branch with `isSubtype(t, FortressLibrary.Contains[\<inference variable>\])` (`probes/skeptic/sk-instrument-alt.sh`), the shape of the generator-clause check at `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala:103-106`. It answers `false` for all eight guards, `Contains[\ZZ32\]` itself included (`probes/skeptic/sk-case-op-alt.txt`), because the two-argument `isSubtype` is `isTrue(analyzer.subtype(…))` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/STypeChecker.scala:282-283`). The worker was right to reject that form, and the team's 2009 note, "not yet supported", still holds.
 - **A precedent the report does not cite.** The checker already handles a trait name that one world lacks in a graceful way: an array literal looks `Array` up in the trait table and signals "Type Array is not available" when it is missing (`Misc.scala:806-811`). The worker's branch on `WellKnownNames.areCompilerLibraries()` is a second way. Both are sound; this is not a defect.
 
@@ -74,9 +74,9 @@ Sources: base `probes/skeptic/sk-case-op-base.txt`; the fix `probes/skeptic/sk-c
 
 - **The loops agree.**
 - **The two divergences are the compiler library's stubs.** Both fall under rule 4's fourth outcome: the specification settles against the compiled run, and the repair is outside this rung, since the compiler library takes no new declaration before the switch-over (POSITIONS 2026-09-21, the library route).
-  - `case 3 of 2:4` is row 479's `IN` stub, `opr IN(x:ZZ32, self): Boolean = false` (`Library/CompilerLibrary.fss:311`). The compiled checker picks `∈` for the range guard (`sk-compile-op-C.txt`), so a compiled `case` over a range guard never matches. Row 479's draft states this "by reading"; it is now measured.
-  - Range equality is a second stub two lines below: `opr =(left:GeneratorZZ32, right:GeneratorZZ32): Boolean = false` (`Library/CompilerLibrary.fss:314`). No row names it, and the rung did not count it beside row 479's stub. Recommended row 2.
-- **`SUM` without a static argument.** My first version of the program stopped under walk at `SUM[i <- 1:4] i` with "Unification error: Closure/Constructor for join param 1 (a:BOTTOM)" (`probes/skeptic/SkJDiff-with-sum-cross-t1.txt`). The base's library stops the same way (`probes/skeptic/SkSumPlain.fss`, `SkSumPlain-walk-base.txt`). That is row 424, not this rung.
+  - `case 3 of 2:4` is R-479's `IN` stub, `opr IN(x:ZZ32, self): Boolean = false` (`Library/CompilerLibrary.fss:311`). The compiled checker picks `∈` for the range guard (`sk-compile-op-C.txt`), so a compiled `case` over a range guard never matches. R-479's draft states this "by reading"; it is now measured.
+  - Range equality is a second stub two lines below: `opr =(left:GeneratorZZ32, right:GeneratorZZ32): Boolean = false` (`Library/CompilerLibrary.fss:314`). No row names it, and the rung did not count it beside R-479's stub. Recommended R-2.
+- **`SUM` without a static argument.** My first version of the program stopped under walk at `SUM[i <- 1:4] i` with "Unification error: Closure/Constructor for join param 1 (a:BOTTOM)" (`probes/skeptic/SkJDiff-with-sum-cross-t1.txt`). The base's library stops the same way (`probes/skeptic/SkSumPlain.fss`, `SkSumPlain-walk-base.txt`). That is R-424, not this rung.
 
 ## 6. Walk, the base's library against the tree's, at 1 and 4 threads
 
@@ -121,7 +121,7 @@ Ten one-form probes, `probes/skeptic/wide/*.fss`, each with its `.txt`, were run
 - The base refuses it: "Unification error: … param 1 ($range:FullScalarRange[\ZZ64\]) got arg CompactFullParScalarRange[\ZZ32\]".
 - The tree builds it. `min` and `generate[\ZZ64\]` return `1`, and `typecase … of ZZ64` says it is not a `ZZ64`: a `ZZ32` returned as a declared `T = ZZ64` (`probes/skeptic/wide/SkWideUniform.txt`).
 - The cause: `UniformDistribution[\T\](range:FullScalarRange)` no longer ties `T` to its range (`Library/Random.fss:370`, `Library/Random.fsi:258`). The record prescribed this shape ("`UniformDistribution` keeping its own parameter", `CLIMB-BATCH-7R.md` section 3, J, "Files it may touch").
-- The report names the typing slip by reading only. This is a loud failure become a quiet value. Recommended row 4 gives a shape that keeps `T` tied: the public `FullRange[\T\]`, which keeps its index type.
+- The report names the typing slip by reading only. This is a loud failure become a quiet value. Recommended R-4 gives a shape that keeps `T` tied: the public `FullRange[\T\]`, which keeps its index type.
 
 ## 8. The tests
 
@@ -132,9 +132,9 @@ Ten one-form probes, `probes/skeptic/wide/*.fss`, each with its `.txt`, were run
 - **Comment lines.** Each new or restated revival test carries one comment line, pointing at the rung's `REPORT.md`, which the gather writes.
 - **The restated lines.** They are `XXXRangeBoundsRungO.fss:19-20`, `XXXSeqRangeTopRungO.fss:19`, `:21-22` and `RangeSizeRungO.fss:1`, `:3`, `:10`, `:17`.
   - I read `:20` and `:21-22` as the `ZZ64` lines: they consume the `ZZ64` range, and the record counts the `for` over it among them.
-  - `:1` and `:3` are row 452's rename.
+  - `:1` and `:3` are R-452's rename.
   - `RangePrototype.fss` is the one team test changed: 85 lines, the line count unchanged.
-- **The compiled expected-failure pair** `XXXRangeInRungJ` has the shape of row 453's pair (`SeqHashBoundsRungOLink.test`, `XXXSeqHashBoundsRungO.test`). `probes/xxx-in-red.txt` shows it red on a local fix of the stub and back.
+- **The compiled expected-failure pair** `XXXRangeInRungJ` has the shape of R-453's pair (`SeqHashBoundsRungOLink.test`, `XXXSeqHashBoundsRungO.test`). `probes/xxx-in-red.txt` shows it red on a local fix of the stub and back.
 
 ## 9. Precedent and sibling sites
 
@@ -144,12 +144,12 @@ Ten one-form probes, `probes/skeptic/wide/*.fss`, each with its `.txt`, were run
   - `Generator` (`Types.java:122`, `Misc.scala:106`);
   - `Condition` (`Types.java:145`, `Misc.scala:105`);
   - `Array` and `ImmutableArray` (`Types.java:46`, `:49`).
-- **Row 479's stub.** Its sibling, the `=` stub at `Library/CompilerLibrary.fss:314`, is two lines below it (section 5; recommended row 2).
+- **R-479's stub.** Its sibling, the `=` stub at `Library/CompilerLibrary.fss:314`, is two lines below it (section 5; recommended R-2).
 - **The `case` rule the rung edited has a second crash.** An extremum expression, `case most > of …`, calls `Types.makeTotalOperatorOrder` (`Functionals.scala:893-899`), whose body is `NI.nyi()` (`ProjectFortress/src/com/sun/fortress/compiler/Types.java:363-368`).
   - Measured: `probes/skeptic/SkExtremum.fss` prints `most > picks three` under walk. `fortress compile` dies with "java.lang.Error: Not yet implemented" (`probes/skeptic/SkExtremum-cross.txt`).
   - The same line is reached in the one-library world. The specification defines the construct (`Specification/basic/expressions/case.tex:74-115`).
-  - `ProjectFortress/tests/caseTest.fss:33-85` uses it under walk only. No ledger row names it (grep for "makeTotalOperatorOrder", "extremum", "case most": none). Recommended row 3.
-- **Walk's shared symbolic instantiation (the draft's row 478).** The four probes reproduce as captured. I read `FGenericFunction.java:43-62` and `NodeComparator.java:402-404` as the report does.
+  - `ProjectFortress/tests/caseTest.fss:33-85` uses it under walk only. No ledger row names it (grep for "makeTotalOperatorOrder", "extremum", "case most": none). Recommended R-3.
+- **Walk's shared symbolic instantiation (the draft's R-478).** The four probes reproduce as captured. I read `FGenericFunction.java:43-62` and `NodeComparator.java:402-404` as the report does.
   - The report places the row in home 3 and says the chapter is silent. As the chapter stands, `Specification/basic/overloading.tex:100-107` makes every one of the four probe sets a static error, so the three that walk accepts are wrong against the text, and the one it refuses is right by accident.
   - The home-3 placement still holds, since answer 9 (POSITIONS 2026-09-26) removes that sentence and its model is not yet written. The row's text should say so rather than call the text silent (recommended wording in required correction 4).
 
@@ -161,14 +161,14 @@ Ten one-form probes, `probes/skeptic/wide/*.fss`, each with its `.txt`, were run
 
 ## 11. The record fragment
 
-- **The FACTS line on ranges.** Its counts are true as measured: 22 → 10; 940 → 627 (626 library-only); crash rows 9 → 9; the class moves; 390 / 7 / 4 / 20 of 422.
+- **The FACTS line on ranges.** Its counts are true as measured: 22 → 10; 940 → 627 (626 library-only); crash R-9 → 9; the class moves; 390 / 7 / 4 / 20 of 422.
 - **Two statements need correcting:**
   - the `case` sentence, "asks whether the guard's type has `Contains` among its ancestors (`case.tex:47-51`)", implies the specification's rule and needs the narrowing (correction 1);
   - "1 is the BR family, which varies from run to run" (correction 2).
-- **One statement stands.** "Under walk, a range over `ZZ64`, `NN32`, `NN64` or `ZZ` stops at its construction" is true for every form I tried (section 7). `UniformDistribution[\ZZ64\]` over a `ZZ32` range is a different matter, a distribution and not a range (recommended row 4).
+- **One statement stands.** "Under walk, a range over `ZZ64`, `NN32`, `NN64` or `ZZ` stops at its construction" is true for every form I tried (section 7). `UniformDistribution[\ZZ64\]` over a `ZZ32` range is a different matter, a distribution and not a range (recommended R-4).
 - **Ledger notes.**
-  - Rows 358, 450, 451, 452 and 453 exist, and the notes append without renumbering. The line numbers they cite hold on the tree: `RangeInternals.fss:1379`, `:1381`, `:1383`, `:953-958`, `:1040`, `:1048`, `:1120-1124`, `:1261`-`:1283`; `FortressLibrary.fss:3892-3896`.
-  - Row 476's draft needs correction 1. Row 479's draft can cite `probes/skeptic/SkJDiff-cross-t1.txt` for the `case` consequence in place of "By reading".
+  - R-358, R-450, R-451, R-452 and R-453 exist, and the notes append without renumbering. The line numbers they cite hold on the tree: `RangeInternals.fss:1379`, `:1381`, `:1383`, `:953-958`, `:1040`, `:1048`, `:1120-1124`, `:1261`-`:1283`; `FortressLibrary.fss:3892-3896`.
+  - R-476's draft needs correction 1. R-479's draft can cite `probes/skeptic/SkJDiff-cross-t1.txt` for the `case` consequence in place of "By reading".
 
 ## 12. The decisions on record
 
@@ -179,7 +179,7 @@ The ranges decision (POSITIONS 2026-09-27, the numerics plans, decision 1), chec
 - **The crash is fixed beside the change.** Yes, for trait-typed guards (section 4).
 - **The three expected-failure range tests and `RangePrototype` are restated.** Yes.
 - **A range over another integer type becomes a static error, and a wider counter is written as a `ZZ32` loop that widens its index.** Yes, under walk as a dispatch failure (section 7); `RangeZZ32RungJ.fss:87-92` gates the loop.
-- **The batch record's other items:** rows 450 and 451 stay open, row 452 closes, and `Character` is left. They are read as the record reads them.
+- **The batch record's other items:** R-450 and R-451 stay open, R-452 closes, and `Character` is left. They are read as the record reads them.
 - **Nothing contradicts a decision.** The narrowness in section 4 states the decision's "fixed beside it" more narrowly than the specification the fix cites. That is a correction of the record, not a contradiction.
 
 ## 13. The three homes
@@ -188,16 +188,16 @@ The ranges decision (POSITIONS 2026-09-27, the numerics plans, decision 1), chec
 |---|---|---|
 | the base's 2-D `openRange` | 1 | asserted at `RangeZZ32RungJ.fss:94`; fails on the base (`SkOpen2D.txt`), passes on the tree (`harness-skeptic.txt`) |
 | `Range` not excluding `String` | 1 | asserted at `:95-96`; refused on the base (`guard-base-tree.txt`), passes on the tree. As the worker says, walk's check needs a fresh analysis of `FortressLibrary`, so a warm `testSystem` shard may not exercise it; `rangeOperators.fss` holds it too |
-| the `CAP` and integer families, row 358 | 1 | the count table; reproduced |
-| row 452 | 1 | `RangeSizeRungO.fss` passes; `XXXRangeWideRungJ.fss` is an expected failure at the construction |
+| the `CAP` and integer families, R-358 | 1 | the count table; reproduced |
+| R-452 | 1 | `RangeSizeRungO.fss` passes; `XXXRangeWideRungJ.fss` is an expected failure at the construction |
 | the compiled `IN` stub | 2 | the `XXX` pair; red on a local fix (`probes/xxx-in-red.txt`) |
 | walk's shared symbolic instantiation | 3 | four probes with captures; a row (correction 4 on its wording) |
 | the `GeneratorZZ32` crash | 3's form | the case probe and the distance crash row; reproduced from the base's rule (`sk-case-op-base.txt`) |
 | the `Character` crash | 3 | the five rows of the distance tables; reproduced in mine |
-| **the fix's `=` for type-variable and union guards** (mine) | 3's form, as the crash | `SkCaseGuards.fss` with `sk-case-op-fix.txt`, `SkCaseGuards-walk.txt`, `SkCaseGuardsC.fss` with `sk-compile-op-C.txt`; recommended row 1 |
-| **the compiled `=` stub on ranges** (mine) | 2 by the specification; deferred like row 479 | `SkJDiff.fss` with `SkJDiff-cross-t1.txt`; recommended row 2 |
-| **the extremum `case`'s `NI.nyi()`** (mine) | 2 by the specification | `SkExtremum.fss` with `SkExtremum-cross.txt`; recommended row 3 |
-| **`UniformDistribution[\T\]` no longer tied to its range** (mine) | 3 (a library typing slip the specification does not address) | `wide/SkWideUniform.fss` with `.txt`; recommended row 4 |
+| **the fix's `=` for type-variable and union guards** (mine) | 3's form, as the crash | `SkCaseGuards.fss` with `sk-case-op-fix.txt`, `SkCaseGuards-walk.txt`, `SkCaseGuardsC.fss` with `sk-compile-op-C.txt`; recommended R-1 |
+| **the compiled `=` stub on ranges** (mine) | 2 by the specification; deferred like R-479 | `SkJDiff.fss` with `SkJDiff-cross-t1.txt`; recommended R-2 |
+| **the extremum `case`'s `NI.nyi()`** (mine) | 2 by the specification | `SkExtremum.fss` with `SkExtremum-cross.txt`; recommended R-3 |
+| **`UniformDistribution[\T\]` no longer tied to its range** (mine) | 3 (a library typing slip the specification does not address) | `wide/SkWideUniform.fss` with `.txt`; recommended R-4 |
 
 ## 14. Loud to quiet
 
@@ -226,7 +226,7 @@ Re-run on the tree from empty private caches with the rung's `mg-run.sh`, both a
 None of the stops the batch record reserves for Pavol is met:
 - every changed walk output in the comparison is accounted for;
 - `RangePrototype.fss` is the only team test changed;
-- the restated revival lines are their `ZZ64`/`NN32` lines and row 452's rename;
+- the restated revival lines are their `ZZ64`/`NN32` lines and R-452's rename;
 - no public range trait's type parameter is removed;
 - no file the count or distance stages shadow is edited, and `StaticChecker.java`, `interpreter/` and the `Character` site are untouched;
 - no compiled test's verdict changes in the subset or in the `case` tests;
@@ -235,15 +235,15 @@ None of the stops the batch record reserves for Pavol is met:
 
 ## Required corrections
 
-1. **The checker fix's reach.** Required in REPORT.md section 4 ("This is the specification's rule … It is also walk's own test"), section 5, the FACTS line's `case` sentence and row 476's notes ("which is walk's own test").
+1. **The checker fix's reach.** Required in REPORT.md section 4 ("This is the specification's rule … It is also walk's own test"), section 5, the FACTS line's `case` sentence and R-476's notes ("which is walk's own test").
    - State what the one-library branch tests: the guard's type when it is a trait type, and that type's ancestors. For any other type, a type variable or a union among them, it answers `=`.
    - State that for a type variable bounded by a `Contains`, or a union of `Contains` types, this differs from `case.tex:47-51`, from walk (`Evaluator.java:415`, on the value) and, for the type variable, from the compiler's world.
    - Cite `probes/skeptic/sk-case-op-fix.txt`, `SkCaseGuards-walk.txt` and `sk-compile-op-C.txt`.
-   - Open recommended row 1 for it, homed in those probes as the crash is.
+   - Open recommended R-1 for it, homed in those probes as the crash is.
 2. **The BR site.** In REPORT.md section 6 and the FACTS line, replace "a family that varies from run to run" / "which varies from run to run" at `FortressLibrary.fss:3241`.
    - The replacement: the BR family moves between setups and is identical between runs of one setup (FACTS.md, "The true distance to the switch-over", rung B's finding). This site is the same in three runs of the tree, the worker's two and `probes/skeptic/distance-skeptic-errors.txt`, and its declaration names no range.
 3. **The sibling count.** In REPORT.md section 3, "there are three sites" is incomplete in the compiler world's direction. Add `Thread` (`Types.java:101`, `Misc.scala:445`), `Generator` (`Types.java:122`, `Misc.scala:106`), `Condition` (`Types.java:145`, `Misc.scala:105`), and `Array` and `ImmutableArray` (`Types.java:46`, `:49`), which the compiler libraries do not declare, or say that the count covers only the one-library direction.
-4. **Row 478's specification column.** Say that `overloading.tex:100-107` makes every one of the four probe sets an error, so walk's acceptance of three of them is wrong against the text as it stands. Say that the row is home 3 because answer 9 (POSITIONS 2026-09-26) removes that sentence and its model is not yet written, not because the text is silent.
+4. **R-478's specification column.** Say that `overloading.tex:100-107` makes every one of the four probe sets an error, so walk's acceptance of three of them is wrong against the text as it stands. Say that the row is home 3 because answer 9 (POSITIONS 2026-09-26) removes that sentence and its model is not yet written, not because the text is silent.
 
 ## Recommended rows
 
@@ -262,13 +262,13 @@ Numbered provisionally after rung J's 476-479; the gather assigns the numbers. P
      - `sk-case-op-alt.txt`: the team's parameterized form answers `false` for every guard.
    - Found by: ours (climb batch 7R, rung J's skeptic, 2026-09-28).
    - Fix: in the same helper, answer a type variable through its declared bounds, a union through all its members, an intersection through any member.
-   - Home: the probe, as row 476's is, since no program is compiled against the one library before the switch-over.
+   - Home: the probe, as R-476's is, since no program is compiled against the one library before the switch-over.
 2. **The compiled path's range equality.**
-   - Claim: on the compiled path every range equality is `false`. The compiler library declares `opr =(left:GeneratorZZ32, right:GeneratorZZ32): Boolean = false` (`Library/CompilerLibrary.fss:314`), two lines below row 479's `IN` stub (`:311`). `(1:3) = (1#3)` and `(3:1) = (5:4)` print `false` compiled and `true` under walk.
+   - Claim: on the compiled path every range equality is `false`. The compiler library declares `opr =(left:GeneratorZZ32, right:GeneratorZZ32): Boolean = false` (`Library/CompilerLibrary.fss:314`), two lines below R-479's `IN` stub (`:311`). `(1:3) = (1#3)` and `(3:1) = (5:4)` print `false` compiled and `true` under walk.
    - Status: NEGATIVE-VERIFIED. Class: library bug (the compiler prelude against the specification). Specification: `Specification/basic/expressions/ranges.tex:97-99` (ranges compare as sets of integers with `=`).
    - Reproducer: `compile-ladder/rung-ranges-zz32/probes/skeptic/SkJDiff.fss` with `SkJDiff-cross-t1.txt`.
    - Found by: ours (climb batch 7R, rung J's skeptic, 2026-09-28).
-   - Notes: the compiler library takes no new declaration before the switch-over (POSITIONS 2026-09-21, the library route), and the one library's `=` replaces this one then. The gated expected failure, if wanted before, is row 479's two-file shape asserting `(1:3) = (1#3)`.
+   - Notes: the compiler library takes no new declaration before the switch-over (POSITIONS 2026-09-21, the library route), and the one library's `=` replaces this one then. The gated expected failure, if wanted before, is R-479's two-file shape asserting `(1:3) = (1#3)`.
 3. **Extremum expressions on the compiled path.**
    - Claim: `case most > of … end` stops the compiled checker with `java.lang.Error: Not yet implemented`. The `case` rule's extremum branch calls `Types.makeTotalOperatorOrder` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:893-899`), whose body is `NI.nyi()` (`ProjectFortress/src/com/sun/fortress/compiler/Types.java:363-368`), in both worlds. Walk runs it and prints `most > picks three`.
    - Status: NEGATIVE-VERIFIED. Class: checker gap. Specification: `Specification/basic/expressions/case.tex:74-115`.

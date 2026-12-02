@@ -7,9 +7,9 @@
 - P-29: match. The reader doubted the reason: the text hangs the rule on walk's slowness, while he hangs it on walk being the unoptimised path, like a debug build in Swift (16:43:19Z, 09-19). That reason is a kept sentence's. Tighten below.
 - P-30: match. The minute is "the goal", and about two passes is how he would meet it (17:49:22Z, 10-08). The reader's clash with P-29 comes from its lack of context: the walk check runs the quick versions, outside the gate.
 - P-32: match.
-- P-33: match. Two things come from the reader's lack of context: its doubt whether the order is strict, and the clashes it saw with P-37, P-39 and P-40. The kept row-41 sentence leaves open what "joins the switch-over's design" means. Tighten below.
+- P-33: match. Two things come from the reader's lack of context: its doubt whether the order is strict, and the clashes it saw with P-37, P-39 and P-40. The kept R-41 sentence leaves open what "joins the switch-over's design" means. Tighten below.
 - P-37: match. The kept "Code-generator rungs go on" lacks the reason he took: they are compiler work under any library (02:36:16Z, taken 02:40:19Z, 09-21). Without it, the reader set the sentence against P-33. Tighten below.
-- P-38: drift, from the rewrite's title and two kept words. The reader found two items kept and three to do. It took rows 381 and 383 as work after the deletion. His yeses say that they close by themselves when the compiled path reads the one library, with no edit and no rung (09:33:32Z and 09:36:51Z, 09-24). Fix below.
+- P-38: drift, from the rewrite's title and two kept words. The reader found two items kept and three to do. It took R-381 and R-383 as work after the deletion. His yeses say that they close by themselves when the compiled path reads the one library, with no edit and no rung (09:33:32Z and 09:36:51Z, 09-24). Fix below.
 - P-39: match. The rewrite's "its stage red", beside "the gate red", made the reader ask whether a red stage turns the gate red. F-66 says that it does. Tighten below.
 - P-40: drift, small, from kept sentences. The reader could not tell that decision E's diff removes the unused sizes from the api, which is the option he took (05:06:36Z, taken 05:42:24Z, 10-20). It also found no case in which an unknown size is not an error. The case he took is a size declared and used nowhere (03:09:13Z, taken 16:57:37Z, 09-21). Fix below.
 
@@ -107,14 +107,14 @@ No fix. If the coordinator wants P-29's clash gone in the text itself, the secon
 
 ## P-33: the plan holds the phases in the order he approved
 
-**The reader took away.** Work the phases in PLAN's approved order, 3 to 6. Where the work stands is in PLAN's "Where we stand", and row 41 is handled within the switch-over's design. Its doubts:
+**The reader took away.** Work the phases in PLAN's approved order, 3 to 6. Where the work stands is in PLAN's "Where we stand", and R-41 is handled within the switch-over's design. Its doubts:
 - Is the order strict, or a priority, given P-37's code-generator rungs and P-40's phase-5 items?
-- Which list holds "re-approval row 41"? Does "joins the switch-over's design" mean fixed in phase 4, or only taken into account?
+- Which list holds "re-approval R-41"? Does "joins the switch-over's design" mean fixed in phase 4, or only taken into account?
 - How is phase 3's "true zero" reached, given P-39?
 
 **What he decided.**
 - 2026-09-26T08:20:06.663Z: he asked for all open issues in "optimal order so that we can get to the running compiler".
-- 2026-09-26T09:04:41.396Z: "Yes, this order and workers are go." This answered the coordinator's 08:40:51.388Z, which named the six phases and said that row 41 "becomes part of the switch-over's design".
+- 2026-09-26T09:04:41.396Z: "Yes, this order and workers are go." This answered the coordinator's 08:40:51.388Z, which named the six phases and said that R-41 "becomes part of the switch-over's design".
 - 2026-09-27T06:13:29.788Z: the reviews "will possibly yield other batches that go in before phase three".
 
 **Verdict.** Match. The order is the road's order, and batches can be put into it (09-27). The reader's do-line claims no more. The clashes come from the reader's lack of context:
@@ -122,9 +122,9 @@ No fix. If the coordinator wants P-29's clash gone in the text itself, the secon
 - P-40's phase-5 rule is one that a phase-5 batch keeps, not one built now.
 - Phase 3's zero is the goal of its work. The count's stage reports the distance and does not hold it (2026-09-26T12:21:03.045Z, taken 12:24:01.196Z).
 
-The row-41 sentence is kept, and its two numbering systems are the reader's lack of context. Its "joins" is the text's: the 12:21:03Z text, which he took, says that row 41 "come[s] with the switch-over's design", to be put to him.
+The R-41 sentence is kept, and its two numbering systems are the reader's lack of context. Its "joins" is the text's: the 12:21:03Z text, which he took, says that R-41 "come[s] with the switch-over's design", to be put to him.
 
-**Tighten** (the last sentence). Re-approval row 41 (ledger row 320: a component named apart from its api does not link) comes to him with the switch-over's design (review-queue item 36; 2026-09-26T08:40:51.388Z, taken 09:04:41.396Z).
+**Tighten** (the last sentence). Re-approval R-41 (ledger R-320: a component named apart from its api does not link) comes to him with the switch-over's design (review-queue item 36; 2026-09-26T08:40:51.388Z, taken 09:04:41.396Z).
 
 ## P-37: one library, the interpreter's, is the library the compiler checks
 
@@ -154,9 +154,9 @@ The row-41 sentence is kept, and its two numbering systems are the reader's lack
 ## P-38: the compiler prelude keeps these five items as they are until the switch-over deletes it
 
 **The reader took away.** Leave the `Maybe` block and the `REM` guard, with their tests, until the prelude is deleted. After that, do these:
-- respell the reversed operators (row 348);
-- "close `ZZ64`'s compiled shift" (row 381);
-- "get the specification's `shift` onto the compiled path" (row 383);
+- respell the reversed operators (R-348);
+- "close `ZZ64`'s compiled shift" (R-381);
+- "get the specification's `shift` onto the compiled path" (R-383);
 - promote `XXXShiftDeclRungI`;
 - find the tests that bind `shift`.
 
@@ -164,16 +164,16 @@ Its doubts:
 - Which are the five, when the title names two kept?
 - "Then": after the deletion, or within the switch-over batch?
 - "Finds" them for what?
-- Does row 381 close, or is the shift completed?
+- Does R-381 close, or is the shift completed?
 
 **What he decided.** Each yes covered one item, and each item is left as it is in the prelude:
 - the `Maybe` block (2026-09-21T21:20:29.106Z);
-- the `REM` guard, "Row 30 approve as landed." (2026-09-24T13:49:02.932Z);
-- the inverted wrapping and saturating spellings, row 348, with the compiled tests respelled at the switch-over (2026-09-26T07:48:29.318Z, the wrap note's section 10).
+- the `REM` guard, "R-30 approve as landed." (2026-09-24T13:49:02.932Z);
+- the inverted wrapping and saturating spellings, R-348, with the compiled tests respelled at the switch-over (2026-09-26T07:48:29.318Z, the wrap note's section 10).
 
 On the shifts:
-- Row 381: "yes" (2026-09-24T09:33:32.071Z), to 09:30:15.820Z: "Row 381, the compiled side of the same declaration, closes by itself when the compiled path reads this library."
-- Row 383: "yes, close at the switch-over." (09:36:51.997Z), to 09:34:07.043Z: "What a yes does: nothing now. ... no prelude edit, no rung". When the compiled path reads the interpreter's library, "it gets this declaration with everything else, and the expected-failure test starts passing and is promoted then". "The switch-over batch measures how many gated compiler tests do that, if any."
+- R-381: "yes" (2026-09-24T09:33:32.071Z), to 09:30:15.820Z: "R-381, the compiled side of the same declaration, closes by itself when the compiled path reads this library."
+- R-383: "yes, close at the switch-over." (09:36:51.997Z), to 09:34:07.043Z: "What a yes does: nothing now. ... no prelude edit, no rung". When the compiled path reads the interpreter's library, "it gets this declaration with everything else, and the expected-failure test starts passing and is promoted then". "The switch-over batch measures how many gated compiler tests do that, if any."
 
 **Verdict.** Drift, from the rewrite's title and two kept words.
 - The title says "these five" but names none, and the body names two as kept. The other three read as work to do. In his yeses, all five are prelude items that are not repaired, and three of them resolve at the switch-over.
@@ -182,7 +182,7 @@ On the shifts:
 
 The writer's question 1 to him (any other defect of the prelude) stands apart, and the fix answers nothing in its place.
 
-**Fix** (the title, its five named, and the "Then" sentence). Title: "Five items of the compiler prelude stay as they are until the switch-over deletes it": its `Maybe` block, its `REM` guard, its inverted wrapping and saturating spellings (row 348), its shift counts (row 381) and its missing `shift` (row 383). Then the compiled tests respell those spellings, rows 381 and 383 close by themselves as the compiled path reads the one library (2026-09-24T09:33:32.071Z, 09:36:51.997Z), and the switch-over batch counts the compiler tests that bind `shift`.
+**Fix** (the title, its five named, and the "Then" sentence). Title: "Five items of the compiler prelude stay as they are until the switch-over deletes it": its `Maybe` block, its `REM` guard, its inverted wrapping and saturating spellings (R-348), its shift counts (R-381) and its missing `shift` (R-383). Then the compiled tests respell those spellings, R-381 and R-383 close by themselves as the compiled path reads the one library (2026-09-24T09:33:32.071Z, 09:36:51.997Z), and the switch-over batch counts the compiler tests that bind `shift`.
 
 ## P-39: the checker count is measured in every gate, and its total never turns the gate red
 
@@ -213,7 +213,7 @@ The writer's question 1 to him (any other defect of the prelude) stands apart, a
 Its doubts:
 - In which case is an unknown size not an error?
 - Is the whole call refused even when another arm applies?
-- Is row 527 the walk side's tracking, or does walk already work?
+- Is R-527 the walk side's tracking, or does walk already work?
 - Does decision E's diff govern the sizes or remove them? And for which api?
 - Which of the rules hold today?
 
@@ -226,13 +226,13 @@ Its doubts:
 **Verdict.** Drift, small, from kept sentences.
 - "Go by decision E's diff" does not say that the diff takes the unused sizes out of the api, so the reader read it two ways. His yes was to the removal.
 - The unknown-size sentence gives no case that passes. His option's case is a size that is declared and used nowhere, which the reader could not guess.
-- The rewrite's "(under walk, row 527)" does not say that walk's own refusal is open, so the reader read it two ways. F-140, "Open", and row 527 say that it is open.
-- On row 400, the reader's surprising reading is his rule: the arm that the rules would pick decides.
+- The rewrite's "(under walk, R-527)" does not say that walk's own refusal is open, so the reader read it two ways. F-140, "Open", and R-527 say that it is open.
+- On R-400, the reader's surprising reading is his rule: the arm that the rules would pick decides.
 - The reader's last doubt, which rules hold today, comes partly from rule 9's move of "is built" to the history.
 
 **Fix** (two clauses). A size that inference leaves unknown is an error only when it reaches a type, a name or a value; a size declared and used nowhere passes (2026-09-21T16:57:37.256Z, to 03:09:13.588Z). Decision E's diff takes the unused sizes out of `FortressLibrary`'s api for its 17 vector and matrix operators, which finishes the team's own fix of 2008 (F-35; 2026-10-20T05:42:24.706Z, option 1 of 05:06:36.884Z).
 
-**Tighten** (the storage sentence's end). "...; not built yet (PLAN phase 5), and walk's own refusal is open (row 527)" (2026-09-27T06:44:55.156Z, to 06:38:29.847Z).
+**Tighten** (the storage sentence's end). "...; not built yet (PLAN phase 5), and walk's own refusal is open (R-527)" (2026-09-27T06:44:55.156Z, to 06:38:29.847Z).
 
 ## Across the chunk
 

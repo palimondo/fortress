@@ -40,9 +40,9 @@ you are a coordinator and you should preserve your fable reasoning tokens for hi
 
 | item | classification |
 |---|---|
-| **Row 319.** A mutable field of an object is still a bare field, outside the tables; same defect as R1's, same fix, one Java rung | mixed (what `atomic` guarantees is the spec's; the rung is the coordinator's) |
-| **Row 324.** A Fortress exception thrown inside `atomic` propagates out without cleanup, so tentative writes stay visible; the spec says what should happen | his (conformance) |
-| **Row 322.** `atomic` as the last expression of a `do … also` arm produces bytecode the JVM refuses; a code-generation slip, not a memory-model one | coordinator's |
+| **R-319.** A mutable field of an object is still a bare field, outside the tables; same defect as R1's, same fix, one Java rung | mixed (what `atomic` guarantees is the spec's; the rung is the coordinator's) |
+| **R-324.** A Fortress exception thrown inside `atomic` propagates out without cleanup, so tentative writes stay visible; the spec says what should happen | his (conformance) |
+| **R-322.** `atomic` as the last expression of a `do … also` arm produces bytecode the JVM refuses; a code-generation slip, not a memory-model one | coordinator's |
 
 Reaction: none. His next message (09:31:50) asks about pruning FACTS, and the three rows are
 not mentioned again by him in the region.
@@ -74,10 +74,10 @@ Reaction: none to the items; they reappear in list 6.
 | item | classification |
 |---|---|
 | 1. M spells the empty case as the specification does, so the corpus's `Nothing[\T\]` is now a static error | his |
-| 2. F's `floor`/`ceiling` return a float, against the spec's integer; row 330 is yours | his |
+| 2. F's `floor`/`ceiling` return a float, against the spec's integer; R-330 is yours | his |
 | 3. F's `round` is half-to-even, not the interpreter's half-up; the paths now disagree at 2.5 | his |
-| 4. N's shifts mask the count like `<<`/`>>`; the interpreter saturates (row 335) | his |
-| 5. N's `GCD`/`LCM` are nonnegative; the interpreter goes negative (row 334) | his |
+| 4. N's shifts mask the count like `<<`/`>>`; the interpreter saturates (R-335) | his |
+| 5. N's `GCD`/`LCM` are nonnegative; the interpreter goes negative (R-334) | his |
 | 6. N guards the divisor `-1` in the two `REM` bodies per the judge, rather than fixing the six native methods | mixed |
 | 7. T's `printTime` prints real milliseconds; whole milliseconds is a one-line edit now | coordinator's |
 
@@ -95,12 +95,12 @@ for us to prioritize the next climb".
 | 2. The script: give a freed slot to the finished rung's skeptic first, plus the eight free changes from the repair review | coordinator's |
 | 3. The gate's thread count | coordinator's |
 | 4. The seventeen inert check lines and the ladder-regression stage | coordinator's |
-| 5. Row 331, the spelling of `Maybe`'s empty case — "the biggest one: it decides whether interpreter programs and the corpus can ever compile unchanged" | his |
-| 6. Row 330, whether `floor`/`ceiling` on floats return a float or an integer | his |
-| 7. Row 329 `round` at a half; 337 `CHOOSE` for k > m; 334 the sign of `GCD`; 336 division by zero; 338 | his |
-| 8. The one `.java` slot: row 320, the exported variable microGPT needs, against row 333, the zero guards | mixed |
+| 5. R-331, the spelling of `Maybe`'s empty case — "the biggest one: it decides whether interpreter programs and the corpus can ever compile unchanged" | his |
+| 6. R-330, whether `floor`/`ceiling` on floats return a float or an integer | his |
+| 7. R-329 `round` at a half; 337 `CHOOSE` for k > m; 334 the sign of `GCD`; 336 division by zero; 338 | his |
+| 8. The one `.java` slot: R-320, the exported variable microGPT needs, against R-333, the zero guards | mixed |
 | 9. The array representation and `nat` checking, the two reserved forks — "the fork-free library rungs are nearly spent" | his |
-| 10. Small ones: row 335 shifts, row 321's rendering, `printTime`'s milliseconds, the six measurements | mixed |
+| 10. Small ones: R-335 shifts, R-321's rendering, `printTime`'s milliseconds, the six measurements | mixed |
 
 Reaction (12:50:41): "One, yes. Two, yes, but do we need the logs? … Three, agreed with your
 recommendation. Do the third option. And fourth, Like, let's add a gate that will guard us.
@@ -185,8 +185,8 @@ needs to be discussed for the next run."
 
 | item | classification |
 |---|---|
-| 1. The one Java rung: row 320, the exported variable both microGPT programs need, or row 333, the zero-divisor cases. Default: row 320 | mixed (it is microGPT's path, chosen among rungs) |
-| 2. Row 333 goes to the next batch's Java slot, not folded into a library rung. Default: next batch | coordinator's |
+| 1. The one Java rung: R-320, the exported variable both microGPT programs need, or R-333, the zero-divisor cases. Default: R-320 | mixed (it is microGPT's path, chosen among rungs) |
+| 2. R-333 goes to the next batch's Java slot, not folded into a library rung. Default: next batch | coordinator's |
 | 3. The other rungs: the integer conversions and `TryAtomicFailure`. Default: both in | coordinator's |
 | 4. `Char`: out, because the five components that stop on it get the name from an imported api | coordinator's |
 | 5. The two forks: the batch touches neither; the array sketch and the `nat` shadow prototype start now beside the batch. Default: yes to both | his |
@@ -194,8 +194,8 @@ needs to be discussed for the next run."
 | 7. What the rungs carry: only the conversions have an open question, what `narrow` does out of range. Default: the rung decides and records it | mixed |
 | Three small choices the script worker made alone: the "k stays 4" comment; one comment line per test file; gate logs under `tmp/`. Default: accept the last two | coordinator's |
 | Model identifiers are in seven committed files, not two. Default: one commit replacing them, no history rewrite | coordinator's |
-| Row 321, what an object with no `asString` prints. Default: what the interpreter prints | mixed |
-| "The rest can wait without a word from you": the interpreter defects as their own batch; `printTime`; row 335; a full ladder run after batch 2; the six `wip/` branches | coordinator's |
+| R-321, what an object with no `asString` prints. Default: what the interpreter prints | mixed |
+| "The rest can wait without a word from you": the interpreter defects as their own batch; `printTime`; R-335; a full ladder run after batch 2; the six `wip/` branches | coordinator's |
 
 Twelve items, of which one is classified his. Reaction (17:46:57): "What does it mean when you
 are talking about forks?" Then (17:52:43):

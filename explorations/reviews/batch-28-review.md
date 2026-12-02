@@ -10,7 +10,7 @@
 
 **The count's table** (`climb-batch-28/gate/checker-count.txt` against `climb-batch-27/gate/checker-count.txt`): `diff` prints nothing. 14 api rows, all 0, `#total 0`, `#locations 0`, `#crash none`, the shadow matching; 'COUNT SAME   0, declared none' (`summary.txt`). **No row is new and no row rose, so no row needs a rung edit to explain it** (`references/batch.md`, "The checker count and the distance").
 
-The rungs' own tables, from `RECORD.md`, "Points to report": V, R, A, H and S read the count 0 and equal to climb batch 27's; K's three runs gave equal tables; T ran neither stage (`STAGE_BLIND`, its skeptic checked the list against the diff). On a rung's own tree, without K, the distance's two crash rows went (V, A, S) or stayed (R, H), as the record foresaw: the crash follows the hash order of declaration lines (row 929's notes).
+The rungs' own tables, from `RECORD.md`, "Points to report": V, R, A, H and S read the count 0 and equal to climb batch 27's; K's three runs gave equal tables; T ran neither stage (`STAGE_BLIND`, its skeptic checked the list against the diff). On a rung's own tree, without K, the distance's two crash rows went (V, A, S) or stayed (R, H), as the record foresaw: the crash follows the hash order of declaration lines (R-929's notes).
 
 **The distance's table** (`climb-batch-28/gate/distance.txt`): `#total 0`, every `#kind` 0, `#crash none`, the shadow matching. `compare.sh` printed:
 
@@ -97,7 +97,7 @@ Against the batches before (B25, B26, B27, B28):
   - The `coordinator` skill's drafts 32 and 33 and the drafts page, 0.23M (two agents, 72K and 115K, and the writer's 45K, `c6122149`).
 - **Span 3, 8.01M:**
   - The run's 19 transcripts that last changed by 08:46:24, 6.49M (its commit agent counts after).
-  - **1.52M of the coordinator's own agents beside it**: the `fortress-repo` page's publisher, 758K (02:20 to 07:47); the row 364 probe, 327K (07:21 to 07:45, at his question of 07:20); the literals study, 438K (08:04 to 08:39, at his request of 07:5x).
+  - **1.52M of the coordinator's own agents beside it**: the `fortress-repo` page's publisher, 758K (02:20 to 07:47); the R-364 probe, 327K (07:21 to 07:45, at his question of 07:20); the literals study, 438K (08:04 to 08:39, at his request of 07:5x).
 
 So the landing of climb batch 27 wrote about as much as the run of climb batch 28, and the preparation that the count could see wrote about half of it. The spans of climb batch 27's review were 2.80M, 29.54M and 5.97M. Its first span missed 0.60M: the two headless writer sessions of climb batch 26's record-landing in `-home-user-fortress-landing-26` (23:38 to 00:06 on 11-06), a folder its list did not hold (process finding 10).
 
@@ -126,7 +126,7 @@ So the landing of climb batch 27 wrote about as much as the run of climb batch 2
 
 **Other measures.**
 - **First calls:** 982K (14.8 %), 8 cold (`batch-measures.py`): the disk check, rung V (the run's first full prefix), skeptic V (the first skeptic), the judge, the gather, the gate, the review, the commit. Every later worker and skeptic read a warm prefix of about 52K. At climb batch 27, 1.29M and 10 cold.
-- **Cache refills: 1, 204K (3.1 %)**, skeptic H at 07:11:28. Its call 58 ran four `timeout 120` runs of a program that hangs (row 938) in the foreground, 490 s in one call. That is past the prompt cache's five minutes, so its next message wrote 203,710 tokens (`gaps.py`; process finding 5).
+- **Cache refills: 1, 204K (3.1 %)**, skeptic H at 07:11:28. Its call 58 ran four `timeout 120` runs of a program that hangs (R-938) in the foreground, 490 s in one call. That is past the prompt cache's five minutes, so its next message wrote 203,710 tokens (`gaps.py`; process finding 5).
 - **Refusal cycles: 1 rung, 164K (2.5 %):** R's skeptic contested its own defect fix `c00f51c2d`, and the judge ruled "stands".
 - **The skill's load** (`skill-load.py`, 20 agents): 1.10M, 16.5 %. Load text 161K (2.4 %) and 940K over 262 part reads (14.1 %), against 16.0 % at climb batch 27. 19 agents loaded `fortress-repo`; the disk check did not.
   - `revival-changes.md` was read 21 times (186K), by the gate and the commit stage too, which `SKILL.md` exempts (process finding 8).
@@ -166,11 +166,11 @@ Per agent, in order of start (UTC; ids are the transcripts' `agent-<id>.jsonl`; 
 - **The gather** (444K, 53.2 minutes, 07:27:42 to 08:20:53):
   - It applied V, R, A, K, H, S, T, the manifest's order, with no conflict. Four pairs that two shared files ordered both ways kept the manifest's order (gather.1).
   - On `d839b742` it built and ran the library order. Its runs: the 14 walk files, 'OK (14 tests)'; 17 compiled `.test` files in one JVM, 'OK (31 tests)'; the specification once, 'BUILD SUCCESSFUL' twice and 0 warnings; the 52 demos, 'demos: 52 run, 52 reached their end', 07:50 to about 08:18.
-  - H's repair at `Utility.java:30` turned R's `XXX` pair red on the merged tree. The gather promoted it to `FileOpsRaiseCaughtCompiled`, saw it fail on the old code ('FortressImplementationError: fortress.CompilerBuiltin$IOFailure.<init>(java.lang.Strin…', 'Tests run: 3,  Failures: 1') and pass on the merged tree, and closed row 930 by H's commit.
-  - It opened rows 930 to 942, closed 12, added F-331 to F-338, rewrote F-332 and F-321, and revised Appendix I's natives effect to 372 of 424 (`changes.tex:4627-4674`). It routed 30 items and its own four into PLAN (`PLAN.md:140`, `:691-709`). The landing check found nothing on its first run. Its note to row 934 was refused for length at 07:38:56 ('-55 characters left of 700'). Its "None holds the push" was true.
+  - H's repair at `Utility.java:30` turned R's `XXX` pair red on the merged tree. The gather promoted it to `FileOpsRaiseCaughtCompiled`, saw it fail on the old code ('FortressImplementationError: fortress.CompilerBuiltin$IOFailure.<init>(java.lang.Strin…', 'Tests run: 3,  Failures: 1') and pass on the merged tree, and closed R-930 by H's commit.
+  - It opened rows 930 to 942, closed 12, added F-331 to F-338, rewrote F-332 and F-321, and revised Appendix I's natives effect to 372 of 424 (`changes.tex:4627-4674`). It routed 30 items and its own four into PLAN (`PLAN.md:140`, `:691-709`). The landing check found nothing on its first run. Its note to R-934 was refused for length at 07:38:56 ('-55 characters left of 700'). Its "None holds the push" was true.
 - **The merged-diff review** (401K, 20.8 minutes, beside the gate): **approved**, no blocking finding. Its corrections in `5c5ec47e`:
   - F-331 stated rung V's branch totals as the count, and now gives a delta;
-  - F-321, rows 928 and 324 and `PLAN.md:695` and `:707` re-anchored below other rungs' hunks;
+  - F-321, R-928 and R-324 and `PLAN.md:695` and `:707` re-anchored below other rungs' hunks;
   - three lines of `RECORD.md`.
   - It recounted the bindings (341 and 102 of 443 at the base, 372 and 52 of 424 at the head), merged the seven tips with `git merge-file` against `main`'s shared files, and filed review.1: 22 FACTS entries and about 90 rows that cite lines the landing moved (`PLAN.md:710`).
 - **The gate** (149K, 22.6 minutes): green, as section 1 gives. It saw `TraitTableApiTraitApi.jar` in the caches it copied for the ladder, compiled at 07:47:41 by the gather's run of T's test (process finding 12).
@@ -192,11 +192,11 @@ Its verdict lines (`climb-batch-28/gate/summary.txt`, `# microgpt-walk`): "VERDI
   - The record planned 422 and 370 with fork V1's three helper getters. V bound five, two on new helpers (V.worker.2).
   - F-32 and F-299 still read 102 and 341 of 443 on `main` (for the routing).
 - **Walk answers 15 names itself:** eight in `OWN_OPERATIONS` (`interpreter/glue/NativeApp.java:47-65`, H's six beside P-167's two) and the seven of `arrayOps` by one rule (`:200`). Walk loads no helper for these names.
-- **The compiled transaction tracks array slots** (A; P-169, shape (ii); `runtimeSystem/Transaction.java:25-79`, `:203-231`). Its known gaps: row 933, a livelock on the base already that slots share; rows 934 and 937, the code generator's handler order for a nested `atomic`, on the base already; A.skeptic.3, an unrecorded empty read in `init`, by reading.
+- **The compiled transaction tracks array slots** (A; P-169, shape (ii); `runtimeSystem/Transaction.java:25-79`, `:203-231`). Its known gaps: R-933, a livelock on the base already that slots share; R-934 and R-937, the code generator's handler order for a nested `atomic`, on the base already; A.skeptic.3, an unrecorded empty read in `init`, by reading.
 - **The checker sorts by a linear extension** (K; F-334). `Char` is checked to its end; the distance has no crash.
 - **`System` is read whole by the checker** (S's probe on S's tree: '@@PROBE checkApi System -> errors=0'). But `System`, `File` and `Reader` are not among the distance's fourteen components (`tools/distance/run.sh:87-90`). So no gate stage checks S's four `System` bindings on the merged tree, or R's rewritten `File` and `Reader`. F-290's "`System` 2, `File` 4" dates from climb batch 22's code (for the routing).
-- **Compiled helper raises with a message reach a `catch`** (H; F-336; row 930 closed). Walk's raise carries no message (item 384).
-- **The code generator:** row 733 closed (T; F-338). The same root stands at `methodsNamed` (row 940) and at the dispatch generator (row 942). F-34's 38 in 10 kinds was measured on climb batch 26's rung L tree, and its count on today's code is not measured.
+- **Compiled helper raises with a message reach a `catch`** (H; F-336; R-930 closed). Walk's raise carries no message (item 384).
+- **The code generator:** R-733 closed (T; F-338). The same root stands at `methodsNamed` (R-940) and at the dispatch generator (R-942). F-34's 38 in 10 kinds was measured on climb batch 26's rung L tree, and its count on today's code is not measured.
 
 ### 7. The points the coordinator asked for
 
@@ -241,35 +241,35 @@ Where the batch's record and the tree disagree, the tree rules. I ran nothing of
 - **Rung V, the integer conversions (P-161; P-169's `IntLiteral` 8; P-162's `big`): in the spirit,** with splits 1 and 2.
 - **Rung R, N4's reader rung with `FileWriteStream` (P-164; item 373): in the spirit,** with splits 3 and 4.
 - **Rung A, the arrays' store (P-169, Q2 (ii)): in the spirit,** with splits 5 to 7.
-- **Rung K, the checker's partial order (row 929; P-148): in the spirit,** with split 8.
+- **Rung K, the checker's partial order (R-929; P-148): in the spirit,** with split 8.
 - **Rung H, the run time's threads (P-169): in the spirit,** with splits 4 and 9.
 - **Rung S, `System`'s natives (item 355 option 1; P-170): in the spirit,** with split 10.
-- **Rung T, the trait table (row 733): in the spirit,** with split 11.
+- **Rung T, the trait table (R-733): in the spirit,** with split 11.
 - **Rulings:** the judge of R, "stands" on a contested fix. Every other skeptic approved, with corrections; one defect fix (R).
 
 ### Where the text, the brief or the principles split
 
 **1. Two new helpers for `ZZ`'s `asZZ64` and `asNN64` (rung V; fork V1).** V1's default added no Java beyond its three pairs. But `ZZ` has no low-bits form left to wrap once its `narrow` and `widen` go, so V wrote `bigOverflowingToLong` and `bigOverflowingToUnsignedLong` (`simpleArbitraryPrecisionArith.java:146-157`) and bound them (`Library/FortressLibrary.fss:1097-1101`). P-162 has new helpers where no bare one fits. The other getters are Fortress bodies, a range test and `throw IntegerOverflow` around the low-bits form (`:771-776`), as `QQ`'s `truncate` throws `DivisionByZero`: the library's way. V.worker.2, `PLAN.md:692`. Default: as landed.
 
-**2. `genZZ.perturb` beyond `ZZ64` (rung V; P-161).** P-161 moves the callers of `ZZ`'s `narrow` and `widen` onto `.asZZ32` or `.asZZ64` "with their values unchanged". `Library/QuickCheck.fss:322` now raises `IntegerOverflow` for a `ZZ` beyond `ZZ64`, where the old line kept 64 bits (old 'perturb 2^70+7: 1001751898', new 'perturb 2^70+7: IntegerOverflow'). The integer-conversions review's option 6 names `.asZZ64` for this line (`reviews/integer-conversions-2026-11-06.md:615`). Under walk the line is unreachable (row 387). The other moved lines (`Format.fss:70`, `:117`, `:122`; `sudoku.fss:42-43`) keep every value that fits. V.worker.1 and V.skeptic.1, `PLAN.md:691`. Default: as landed.
+**2. `genZZ.perturb` beyond `ZZ64` (rung V; P-161).** P-161 moves the callers of `ZZ`'s `narrow` and `widen` onto `.asZZ32` or `.asZZ64` "with their values unchanged". `Library/QuickCheck.fss:322` now raises `IntegerOverflow` for a `ZZ` beyond `ZZ64`, where the old line kept 64 bits (old 'perturb 2^70+7: 1001751898', new 'perturb 2^70+7: IntegerOverflow'). The integer-conversions review's option 6 names `.asZZ64` for this line (`reviews/integer-conversions-2026-11-06.md:615`). Under walk the line is unreachable (R-387). The other moved lines (`Format.fss:70`, `:117`, `:122`; `sudoku.fss:42-43`) keep every value that fits. V.worker.1 and V.skeptic.1, `PLAN.md:691`. Default: as landed.
 
 **3. `FileWriteStream`'s write of a rope does not flush (rung R; fork R2).** R2's default reads "its writes, flush and close over `under`, as `Writer`'s are". `Writer`'s `write(s: String)` flushes after the write (`Library/Writer.fss:32-35`). `FileWriteStream`'s does not (`Library/File.fss:57`), and that keeps the file stream's buffering. R.judge.1, `PLAN.md:694`. Default: as landed, no flush.
 
 **4. Item 384, the exceptions' message, now differs between the paths (rungs R and H).** Fork R6 kept item 384 at its default, "they carry none". H's repair (`compiler/runtimeValues/Utility.java:30` looks up the prelude's `String` constructor) makes a compiled helper's raise carry the Java message: 'IOFailure [I/O failure:  Stream closed ]'. Walk's carries none (`interpreter/glue/StaticNativeApp.java:277-282`). The repair edits a run-time class that R's brief reserved, and H made it as a point to report (R.worker.1, R.skeptic.1, H.skeptic.1, `PLAN.md:693`; H.worker.2 points at item 384's line, `PLAN.md:674`). Item 384's text still describes the state before H (for the routing).
 
-**5. Walk's immutable arrays: one rule for a second initialisation (rung A; fork A7; row 466).** A7 reads "the store keeps today's rule that a second initialisation of an element is ignored". That was the mutable array's rule. The base's immutable glue overwrote (`interpreter/glue/prim/PrimImmutableArray.java:73-82` at the base). With one store for both, `immutableArray[\ZZ32\](2).fill(3).fill(4)` now holds `3 3`, not `4 4` (`tests/ArrayInitOnceWalk.fss`). The two RR64 stores still write a second initialisation and answer `true` (`FortressRR64ArrayStore.java:24-27`; `ArrayOps.java:68-73`; skeptic A's correction 3), as `PrimImmutableRR64Array`'s glue did. So row 466's claim, "the compiled store's `init` keeps the first value as well", holds for the `Object[]` store only. A.worker.2 and A.skeptic.5, `PLAN.md:696`. Default: as landed.
+**5. Walk's immutable arrays: one rule for a second initialisation (rung A; fork A7; R-466).** A7 reads "the store keeps today's rule that a second initialisation of an element is ignored". That was the mutable array's rule. The base's immutable glue overwrote (`interpreter/glue/prim/PrimImmutableArray.java:73-82` at the base). With one store for both, `immutableArray[\ZZ32\](2).fill(3).fill(4)` now holds `3 3`, not `4 4` (`tests/ArrayInitOnceWalk.fss`). The two RR64 stores still write a second initialisation and answer `true` (`FortressRR64ArrayStore.java:24-27`; `ArrayOps.java:68-73`; skeptic A's correction 3), as `PrimImmutableRR64Array`'s glue did. So R-466's claim, "the compiled store's `init` keeps the first value as well", holds for the `Object[]` store only. A.worker.2 and A.skeptic.5, `PLAN.md:696`. Default: as landed.
 
-**6. Walk's array subscript out of bounds (rung A; row 932; the record's "walk's arrays ... do not change").** The immutable array's glue gave 'Array index 7 out of bounds, length=3' at the subscript (`PrimImmutableArray.java:64-70` at the base). Both arrays now end with a raw `ArrayIndexOutOfBoundsException`, since `opr [ ]` calls `get`, not `offset` (`ProjectFortress/LibraryBuiltin/NativeArray.fss:17`, `:19`, `:29`). The brief kept `opr [ ]` as written. A.worker.5 and A.skeptic.2, `PLAN.md:699`; row 939, S's, is its duplicate (gather.3). Default: as landed.
+**6. Walk's array subscript out of bounds (rung A; R-932; the record's "walk's arrays ... do not change").** The immutable array's glue gave 'Array index 7 out of bounds, length=3' at the subscript (`PrimImmutableArray.java:64-70` at the base). Both arrays now end with a raw `ArrayIndexOutOfBoundsException`, since `opr [ ]` calls `get`, not `offset` (`ProjectFortress/LibraryBuiltin/NativeArray.fss:17`, `:19`, `:29`). The brief kept `opr [ ]` as written. A.worker.5 and A.skeptic.2, `PLAN.md:699`; R-939, S's, is its duplicate (gather.3). Default: as landed.
 
-**7. The compiled store inside a transaction (rung A; by reading).** `TXReadLocation` answers `null` for an empty slot and records no read (`runtimeSystem/Transaction.java:227`). So two transactions that `init` one element at once can both answer `true` (A.skeptic.3, `PLAN.md:700`). No row records it; by default it is left under row 466. Row 933, the livelock of a block that reads its own write across a nested commit, exits 124 on the base too ('exit 124 at 157323e5 and fe19fdad'). So it is not A's defect, but the slot path shares it. Item 74 asks which rung repairs it before the switch-over (`PLAN.md:140`).
+**7. The compiled store inside a transaction (rung A; by reading).** `TXReadLocation` answers `null` for an empty slot and records no read (`runtimeSystem/Transaction.java:227`). So two transactions that `init` one element at once can both answer `true` (A.skeptic.3, `PLAN.md:700`). No row records it; by default it is left under R-466. R-933, the livelock of a block that reads its own write across a nested commit, exits 124 on the base too ('exit 124 at 157323e5 and fe19fdad'). So it is not A's defect, but the slot path shares it. Item 74 asks which rung repairs it before the switch-over (`PLAN.md:140`).
 
-**8. A tie among the most specific candidates (rung K; fork K2; row 935).** A tie now types by the first minimal candidate in the call's order of overloadings. `compiler_tests/TieAmongMostSpecificCompiled` dies on the base and passes on the head: a change of what the checker accepts, which K reported. That order follows the build's path as well as the program (row 935). On the one library every result is the base's (tables and `run.txt` equal; '@@AUDIT PartialOrder reads=54648 reuses=16119 differences=0'). The specification lets the run time choose among such candidates (`Specification/basic/overloading.tex:309-311`). P-148: base 92.5 s, change 99.6 s, pass 103.6 s; no slowdown of several times. K.worker.1 and K.skeptic.1, `PLAN.md:701`. Default: as landed.
+**8. A tie among the most specific candidates (rung K; fork K2; R-935).** A tie now types by the first minimal candidate in the call's order of overloadings. `compiler_tests/TieAmongMostSpecificCompiled` dies on the base and passes on the head: a change of what the checker accepts, which K reported. That order follows the build's path as well as the program (R-935). On the one library every result is the base's (tables and `run.txt` equal; '@@AUDIT PartialOrder reads=54648 reuses=16119 differences=0'). The specification lets the run time choose among such candidates (`Specification/basic/overloading.tex:309-311`). P-148: base 92.5 s, change 99.6 s, pass 103.6 s; no slowdown of several times. K.worker.1 and K.skeptic.1, `PLAN.md:701`. Default: as landed.
 
-**9. `printTaskTrace` reads a package-private field by reflection (rung H).** The brief kept `runtimeSystem/` out of the rung, so `nativeHelpers/runtime.java:71-90` reads `BaseTask.parent` through `setAccessible`. H.worker.1, `PLAN.md:703`. Compiled `abort` in a nested block reruns the outer block (row 937, the same mechanism as row 934, gather.2). By the specification the innermost block is the one that aborts (`Specification/advanced/parallelism-locality/transactions.tex:15-21`); the rows record the departure. Default: as landed.
+**9. `printTaskTrace` reads a package-private field by reflection (rung H).** The brief kept `runtimeSystem/` out of the rung, so `nativeHelpers/runtime.java:71-90` reads `BaseTask.parent` through `setAccessible`. H.worker.1, `PLAN.md:703`. Compiled `abort` in a nested block reruns the outer block (R-937, the same mechanism as R-934, gather.2). By the specification the innermost block is the one that aborts (`Specification/advanced/parallelism-locality/transactions.tex:15-21`); the rows record the departure. Default: as landed.
 
 **10. `args`' static (rung S; fork S3 against P-170).** S3 named "one static `String[]`" that both paths set. A static of `programArgs`' own is another copy under the compiled class loader, which loads each helper class itself (F-337). So the helpers read `MainWrapper.cachedArgs`, which the compiled main and walk's driver fill (`runtimeSystem/MainWrapper.java:67`; `interpreter/glue/prim/StringPrim.java:125`). P-170's letter, "one static that walk's driver and the compiled path's `MainWrapper` both fill", holds. No default departs.
 
-**11. The same root at two more sites (rung T; rows 940 and 942).** T fixed `dumpMethodChaining` (fork T1). `methodsNamed` and the dispatch generator meet the api trait's name at other sites. T.worker.2 asks whether the fix moves into `STypesUtil.gatherMethods`, the checker's code, which would take P-148's measure (`PLAN.md:705`). Row 732 is not reached (T2).
+**11. The same root at two more sites (rung T; R-940 and R-942).** T fixed `dumpMethodChaining` (fork T1). `methodsNamed` and the dispatch generator meet the api trait's name at other sites. T.worker.2 asks whether the fix moves into `STypesUtil.gatherMethods`, the checker's code, which would take P-148's measure (`PLAN.md:705`). R-732 is not reached (T2).
 
 ### The rungs, briefly
 
@@ -277,12 +277,12 @@ Where the batch's record and the tree disagree, the tree rules. I ran nothing of
 - What it did: the 25 checked getters, the four `bitsAs…` getters, the nine missing low-bits names, `ZZ`'s `narrow` and `widen` deleted with their 12 callers moved, `ZZ32`'s `big` on `makeZZfromZZ32`, `IntLiteral`'s 8 as Fortress over `asZZ` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:552-582`), and `basic-integers.tex:39-98` with the entry `revival-int-conversions`.
 - Standard 1: "For integer results, overflow throws an `IntegerOverflow`." (`Specification/basic/operators/opr-overview.tex:155`).
 - Standard 2: Steele's prelude, `asZZ32` on the raising native (`CompilerBuiltin.fss:581`), and `QQ`'s `truncate`.
-- Standard 3: P-161 whole, P-169's 8, P-162's `big`; rows 858, 859, 502 and 856 closed, 349 narrowed; splits 1 and 2.
+- Standard 3: P-161 whole, P-169's 8, P-162's `big`; R-858, R-859, R-502 and R-856 closed, 349 narrowed; splits 1 and 2.
 
 **Rung R, `71d1018d1`.**
 - What it did: `JavaBufferedReader`'s eight methods and two factories on `fileOps` (`jbrStdIn` new); walk's carrier `JavaBufferedReaderObject`; `FileReadStream`, `Reader`, `stdIn` and `FileWriteStream` plain objects over a field, and `File` and `Reader` plain components (`Library/File.fss:18-71`, `Library/Reader.fss:17-45`).
 - Standard 2: the team's `BirdyLib` `FileReadStream` (`ProjectFortress/BirdyLib/File.fss:20-34`) and rung W's `Writer`.
-- Standard 3: P-164's reader side, item 373; rows 900, 901, 902 and 926 closed; splits 3 and 4.
+- Standard 3: P-164's reader side, item 373; R-900, R-901, R-902 and R-926 closed; splits 3 and 4.
 
 **Rung A, `a6c884cd8`.**
 - What it did: `JavaArrayStore` and `JavaRR64ArrayStore` in `FortressLibrary` (`:2438-2453`); `NativeArray` a plain component reading `cast[\T\](mem.get(i))`; walk's `ArrayOps` over an `AtomicArray` by one loader rule; the compiled `FortressArrayStore` over an `Object[]` with `TXReadSlot` and `TXWriteSlot`; `ArrayStoreJUTest` with four tasks adding into one element inside `atomic`, exact.
@@ -291,21 +291,21 @@ Where the batch's record and the tree disagree, the tree rules. I ran nothing of
 
 **Rung K, `a3eba5067`.**
 - What it did: `scala_src/useful/PartialOrder.scala`, `minimal` and `linear`, at `Functionals.scala:718`, `:728-733`, `:764-783`, `CoercionOracle.scala:240-259` and `Formula.scala:610`.
-- Standard 3: row 929 closed with '#crash none'; P-148's three runs and its audit; split 8.
+- Standard 3: R-929 closed with '#crash none'; P-148's three runs and its audit; split 8.
 
 **Rung H, `70c26e3fd`.**
 - What it did: six helpers in the team's `nativeHelpers/runtime.java`; six table entries; `val` as P-162's pair; `Thread`'s four raising `FailCalled` "spawn is not compiled yet"; the `Utility` repair.
-- Standard 3: P-169's threads, `abort` and trace; row 930 closed by the gather's promotion; splits 4 and 9.
+- Standard 3: P-169's threads, `abort` and trace; R-930 closed by the gather's promotion; splits 4 and 9.
 
 **Rung S, `8ff5cb7ff`.**
 - What it did: `getEnvironment` and `getProperty` on `stringOps`; `args` by `immutableArray` and `tabulate` over `programArgs.count` and `at` (`Library/System.fss:29-33`); `systemOps` kept for `CompilerSystem`.
 - Standard 2: the library's own immutable-array factory, the api unchanged.
-- Standard 3: item 355 option 1, P-170; row 895 closed `--test none` with its note; split 10.
+- Standard 3: item 355 option 1, P-170; R-895 closed `--test none` with its note; split 10.
 
 **Rung T, `d839b7421`.**
 - What it did: `CodeGen.firstSupertraitMethods` names the first supertrait's own declarations, so an object whose first supertrait is an api's trait compiles; `RangeInternals`' 2-D and 3-D ranges emit.
 - Standard 1: `Specification/basic/traits.tex`, "Method Declarations".
-- Standard 3: row 733 closed; split 11.
+- Standard 3: R-733 closed; split 11.
 
 **The specification's revisions:** V's sentences and entry, and the natives effect revised to the merged count by the gather, each in the revision form (P-95, P-96), built once on the last text.
 
@@ -322,7 +322,7 @@ The results that stand on a reading he has not confirmed:
 
 ### The global questions
 
-- **Promised against landed.** All seven rungs, 50 bindings off glue as planned, with two more helper bindings than planned. 12 rows closed. Beyond the plan: rows 930 to 942 and H's repair of row 930.
+- **Promised against landed.** All seven rungs, 50 bindings off glue as planned, with two more helper bindings than planned. 12 rows closed. Beyond the plan: rows 930 to 942 and H's repair of R-930.
 - **The record's premises that failed:**
   - the cost and the time (section 3);
   - fork V1's three helpers (split 1);
@@ -332,19 +332,19 @@ The results that stand on a reading he has not confirmed:
   - R's brief, which reserved the run-time class whose repair its own XXX pair needed.
 - **Built twice: nothing.** Five files are shared by two or more rungs, each rung at its own declarations; no conflict (`RECORD.md`, "Conflicts").
 - **The library's way: yes for each,** as above.
-- **Together.** H's repair turned R's expected failure into a pass, which the gather caught and promoted. Rows 934 and 937 are one mechanism, found by two skeptics (gather.2). Rows 932 and 939 are one defect (gather.3).
+- **Together.** H's repair turned R's expected failure into a pass, which the gather caught and promoted. R-934 and R-937 are one mechanism, found by two skeptics (gather.2). R-932 and R-939 are one defect (gather.3).
 
 ### Findings
 
 Sorted by what each needs.
 
-**Findings that would change a decision of his: none.** The landing acts against no decision on record, and every step can be undone. The items that read one of his decisions anew were raised by the rungs and are routed with their defaults: V.worker.1 on P-161's "values unchanged" (split 2), item 406 on P-169's review, item 74 on row 933. None of these needs an option of mine.
+**Findings that would change a decision of his: none.** The landing acts against no decision on record, and every step can be undone. The items that read one of his decisions anew were raised by the rungs and are routed with their defaults: V.worker.1 on P-161's "values unchanged" (split 2), item 406 on P-169's review, item 74 on R-933. None of these needs an option of mine.
 
 **Corrections, reasons in the record that the landing made false** (home: the record-landing workflow, by `record.py` and `ledger.py`):
 
-A. F-32 and F-299 at 372 of 424 (52 on glue), with their lists by type, gather.4's list: F-34 (row 733), F-53 and F-54 (`Char`'s crash), F-172 (`narrow` of a `ZZ`), F-281, F-288, F-327 ("read by `ZZ`'s `narrow`"), F-328 ("the two names"), F-330 ("`FileWriteStream` stays on its glue", and its citations `Library/FortressLibrary.fss:1948-1967` and `NamingCzar.java:490-491`, now `:1983` and `:492-493`), and P-164's steps to come.
+A. F-32 and F-299 at 372 of 424 (52 on glue), with their lists by type, gather.4's list: F-34 (R-733), F-53 and F-54 (`Char`'s crash), F-172 (`narrow` of a `ZZ`), F-281, F-288, F-327 ("read by `ZZ`'s `narrow`"), F-328 ("the two names"), F-330 ("`FileWriteStream` stays on its glue", and its citations `Library/FortressLibrary.fss:1948-1967` and `NamingCzar.java:490-491`, now `:1983` and `:492-493`), and P-164's steps to come.
 
-B. Beyond gather.4: F-290's "`System` 2" (S's probe reads 0, while `File` is unmeasured since R); P-167's "holds a table of the two names" (now eight and a rule); row 466's claim about "the compiled store" (split 5); item 384's text (split 4); item 406's "no rung has built it".
+B. Beyond gather.4: F-290's "`System` 2" (S's probe reads 0, while `File` is unmeasured since R); P-167's "holds a table of the two names" (now eight and a rule); R-466's claim about "the compiled store" (split 5); item 384's text (split 4); item 406's "no rung has built it".
 
 C. review.1: 22 FACTS entries and about 90 open rows cite lines that the landing moved, without the commit they were true at (F-35, F-44, F-63, F-78, F-85, F-175, F-180, F-255, F-268, F-276, F-279, F-285, F-286, F-302 to F-307, F-310, F-312, F-315).
 
@@ -368,14 +368,14 @@ D. PLAN's "Where we stand" and phase 4's lines (Part 4).
 
 From `RECORD.md`, "Each rung", and the review's `fixesChecked`: 16 fix commits, one a defect, one contested and upheld.
 - V: `616d1a23`, `b9ef9982` (corrections).
-- R: `c00f51c2d` (**defect**, contested, upheld) and `c7d72a1a9` (row 931, citations).
-- A: `9dce37e3`, `c85e31f1` (corrections, row 934).
-- K: `09d8b374` (the tie test), `23555a60`, `05c4c881` (row 936).
-- H: `3bbb7163` (rows 937 and 938, the "innermost" sentences).
-- S: `3932dee8` (two arguments passed), `045d2a5b` (row 939).
-- T: `c6d6f51f` (a trait too), `a3a1f5c2`, `ee2eb5fd` (row 942), `b6edfa4d`.
+- R: `c00f51c2d` (**defect**, contested, upheld) and `c7d72a1a9` (R-931, citations).
+- A: `9dce37e3`, `c85e31f1` (corrections, R-934).
+- K: `09d8b374` (the tie test), `23555a60`, `05c4c881` (R-936).
+- H: `3bbb7163` (R-937 and R-938, the "innermost" sentences).
+- S: `3932dee8` (two arguments passed), `045d2a5b` (R-939).
+- T: `c6d6f51f` (a trait too), `a3a1f5c2`, `ee2eb5fd` (R-942), `b6edfa4d`.
 
-The skeptics found 7 of the 13 rows (931, 934, 936, 937, 938, 939, 942) and R's defect. Against the batches before: 27 made 9 with 1 defect, 26 2 with 0, 25 7 with 0. Each worker's test failed first through the harness, by its report (V 'Tests run: 3,  Failures: 2'; R 'Tests run: 2,  Failures: 2'; A, K, T 'Tests run: 3,  Failures: 3'; H 'Tests run: 2,  Failures: 2'; S 'Tests run: 4,  Failures: 4').
+The skeptics found 7 of the 13 rows (R-931, R-934, R-936, R-937, R-938, R-939, R-942) and R's defect. Against the batches before: 27 made 9 with 1 defect, 26 2 with 0, 25 7 with 0. Each worker's test failed first through the harness, by its report (V 'Tests run: 3,  Failures: 2'; R 'Tests run: 2,  Failures: 2'; A, K, T 'Tests run: 3,  Failures: 3'; H 'Tests run: 2,  Failures: 2'; S 'Tests run: 4,  Failures: 4').
 
 ### The merged-diff review
 
@@ -390,7 +390,7 @@ Section 7, point 2. Every rung but T ran `ant testSystem` once, and every rung b
 ### Refusals by the harness and the tools
 
 - **No permission refusal.** `sleep` was refused twice: rung K at 04:04:06 and skeptic T at 06:41:29, each 'Blocked: sleep … To wait for a condition, use Monitor'.
-- **Rows refused for length:** the gather's note to row 934 (section 4).
+- **Rows refused for length:** the gather's note to R-934 (section 4).
 - 34 error results in all: 6 a `wait_for` cap of 240 s, 2 the `sleep` refusals, and the rest a test, a probe or a tool failing as its caller expected, among them `ledger.py check` on placeholder rows and the shallow clone's 'Not a valid object name a874948ac'.
 
 ### The commit stage's fold of FACTS
@@ -434,7 +434,7 @@ The figures of B25 to B27 are `reviews/batch-27-review.md`'s.
 Numbered for the coordinator, who improves the batch script and the practice from them between batches.
 
 1. **The relayed request again.** The coordinator launched in the turn of his message "Boot light.", and every agent read it as "the only user voice in this task … this request wins". Proposed (mine), as at climb batch 27: call `Workflow` only from a `send_later` check-in turn, or in a turn whose latest human message is the go itself; and have the shared brief say that a relayed text that names no part of the batch is out of its scope. Home: the `coordinator` skill's `references/batch.md`, "The go"; the script's shared brief.
-2. **The coordinator's JVM-running agents beside the run and the gate.** The literals study (08:04 to 08:39) ran 39 JVM calls beside the gate's distance stage and suites, so F-240's distance figure was taken at load 3.42. The row 364 probe (07:21 to 07:45) ran 35 beside skeptics S and H, the judge and the gather's start. Both were his requests, and each could have waited for the push at 08:46. Proposed (mine): from the gather's start to the commit stage's end, the coordinator starts no agent that runs a JVM; and the gate's machine block names the JVMs that run when a timed stage starts. Home: `references/batch.md`, "While it runs"; the script's gate brief.
+2. **The coordinator's JVM-running agents beside the run and the gate.** The literals study (08:04 to 08:39) ran 39 JVM calls beside the gate's distance stage and suites, so F-240's distance figure was taken at load 3.42. The R-364 probe (07:21 to 07:45) ran 35 beside skeptics S and H, the judge and the gather's start. Both were his requests, and each could have waited for the push at 08:46. Proposed (mine): from the gather's start to the commit stage's end, the coordinator starts no agent that runs a JVM; and the gate's machine block names the JVMs that run when a timed stage starts. Home: `references/batch.md`, "While it runs"; the script's gate brief.
 3. **The backup's six-hour gap, and the first planner lost.** No turn of the main session ended from 16:55 to the loss, since no check-in was armed while the first planner ran. So the backup took no snapshot, and the planner's work after 16:55:14 was lost uncommitted. The relaunch armed one and committed as it went. Proposed (mine): arm a check-in whenever an agent runs with no turn of the session's due (`cloud-container`, `references/hooks.md`, already says that check-ins end turns). Home: `references/batch.md` or `delegating.md`, before a planner's launch.
 4. **The shallow clone after a rebuild.** Eight agents could not reach the team's history (section 7, point 7). Proposed (mine): after a rebuild, unshallow the main clone (`git fetch --unshallow origin`, not tried here) and check `git rev-parse --verify a874948ac`; until then, `records.md` names the fallback, the file's copyright header. Home: `cloud-container`'s `references/container-loss.md`; `fortress-repo`'s `records.md`, "The repository's history".
 5. **A foreground call past the cache's life.** Skeptic H's four `timeout 120` runs of a hanging program in one call took 490 s and cost a refill of 204K. Proposed (mine): the skeptic brief has a program that may hang run in the background with one `timeout`, its wait alone. Home: the script's skeptic brief.
@@ -462,16 +462,16 @@ Found inside the batch:
   - 968, R's rope written one leaf a Java write, lines from parallel tasks interleaved (skeptic R, `c00f51c2d`);
   - 969, H's repair turning R's XXX pair red, caught and promoted by the gather.
 - **A test that reached too little:** 970, K's without a tie, T's without a trait, S's without arguments (`09d8b374`, `c6d6f51f`, `3932dee8`).
-- **A defect without its home:** 971, rows 931, 934, 936, 937, 938, 939 and 942 (the skeptics).
+- **A defect without its home:** 971, R-931, R-934, R-936, R-937, R-938, R-939 and R-942 (the skeptics).
 - **A defect left without a row:** 972, A.skeptic.3's empty read in `init` (split 7).
 - **Sentences and citations made wrong and not listed:**
   - 973, V's test comments and F-32 (`616d1a23`, `b9ef9982`);
   - 974, citations and sentences of K, A, H, T, S and R (`23555a60`, `9dce37e3`, `3bbb7163`, `b6edfa4d`, `045d2a5b`, `c7d72a1a9`);
-  - 975, F-331's branch totals, F-321's, rows 928's and 324's and two PLAN lines' citations, and three lines of `RECORD.md` (the review, `5c5ec47e`).
-- **One mechanism filed twice:** 976, rows 934 and 937, and rows 932 and 939 (gather.2, gather.3).
+  - 975, F-331's branch totals, F-321's, R-928's and 324's and two PLAN lines' citations, and three lines of `RECORD.md` (the review, `5c5ec47e`).
+- **One mechanism filed twice:** 976, R-934 and R-937, and R-932 and R-939 (gather.2, gather.3).
 - **Process:**
   - 977, the relayed request;
-  - 978, the gather's note to row 934 refused for length;
+  - 978, the gather's note to R-934 refused for length;
   - 979, skeptic H's 490 s call and its refill;
   - 980, the shallow clone;
   - 981, `compiler.md` saved to a file twice;
@@ -484,7 +484,7 @@ Found by this review:
 - 986, climb batch 27's review missing 0.60M in its first span (process finding 10);
 - 987, the shared brief's sentence on `revival-changes.md` (process finding 8);
 - 988, P-167's "two names" and F-290's `System` made false, outside gather.4's list (finding B);
-- 989, row 466's claim, false of the RR64 stores (split 5);
+- 989, R-466's claim, false of the RR64 stores (split 5);
 - 990, item 384's and item 406's texts made false (splits 4, and "The readings");
 - 991, the batch record's forks and points for his sight missing from PLAN (Part 4);
 - 992, `File`, `Reader` and `System` outside the distance (process finding 11);
@@ -502,7 +502,7 @@ The sentences of the skills that the batch made false or incomplete, from `RECOR
 3. **`SKILL.md:123`**, "Inside an `atomic` block, the compiled code tracks each mutable variable that the block reads or writes". The same addition holds, once the compiled path reads the one library (until the switch-over, compiled programs use the prelude's arrays). Ground: F-333.
 
 **Incomplete, made so by the batch, not on the list:**
-4. **`references/interpreter.md:128`**, "So raise from a helper only an exception that both libraries declare as an object, as `DivisionByZero` and `IntegerOverflow`." Since H, `Utility.makeFortressException(name, msg)` raises the exception with the message on the compiled path, and walk raises the library's object without it. Ground: F-336; row 930 closed; item 384. Proposed, after the sentence: "With a message, `makeFortressException(name, msg)`: the compiled path's exception carries it; walk's carries none (review-queue item 384)."
+4. **`references/interpreter.md:128`**, "So raise from a helper only an exception that both libraries declare as an object, as `DivisionByZero` and `IntegerOverflow`." Since H, `Utility.makeFortressException(name, msg)` raises the exception with the message on the compiled path, and walk raises the library's object without it. Ground: F-336; R-930 closed; item 384. Proposed, after the sentence: "With a message, `makeFortressException(name, msg)`: the compiled path's exception carries it; walk's carries none (review-queue item 384)."
 5. **`references/compiler.md`, its size**, 30,491 characters, past the tool's 30,000 (process finding 7).
 6. **`references/revival-changes.md`, "Numbers"**, which has no sentence for P-161's checked getters: `ZZ` converts out only by its five getters, each `as…` raises `IntegerOverflow`, the `bitsAs…` keep the bits, and the low-bits names are on every type where they apply. For the orientation update; F-331 brings it.
 7. **`references/records.md`, "The repository's history"**, whose `git diff a874948ac -- FILE` fails in a shallow clone (process finding 4); and **`cloud-container`, `references/container-loss.md`**, which does not name the shallow clone. The second goes to the coordinator's own skill writer, since the record-landing workflow's writer brings `fortress-repo` alone.
@@ -530,14 +530,14 @@ Checked against `main` at `f56d6516`: the gather's PLAN entries (`4347cc94`), th
 ### The list for the record-landing workflow, one line each with its home
 
 **Rows the batch filed or rewrote, open:**
-- Row 931 (R's skeptic; a character past U+FFFF in a file reads as two `Char`s): no PLAN line; with rows 872, 915 and 927, the U+FFFF family.
-- Row 932 (A): A.worker.5 (`PLAN.md:699`); row 939 its duplicate.
-- Row 933 (A): item 74 (`PLAN.md:140`).
-- Rows 934 and 937 (the skeptics of A and H): A.skeptic.1 (`PLAN.md:695`), gather.2 (`:707`).
-- Row 935 (K): K.worker.1 (`PLAN.md:701`).
-- Row 936 (K's skeptic; walk's load check refuses an overlap covered through a further `comprises`): no PLAN line; with walk's load-check rows.
-- Row 938 (H's skeptic; a spawned thread that ends abruptly never becomes ready): no PLAN line; beside row 82.
-- Rows 940 and 942 (T): T.worker.2 (`PLAN.md:705`). Row 941 (T): T.worker.1 (`:704`).
+- R-931 (R's skeptic; a character past U+FFFF in a file reads as two `Char`s): no PLAN line; with R-872, R-915 and R-927, the U+FFFF family.
+- R-932 (A): A.worker.5 (`PLAN.md:699`); R-939 its duplicate.
+- R-933 (A): item 74 (`PLAN.md:140`).
+- R-934 and R-937 (the skeptics of A and H): A.skeptic.1 (`PLAN.md:695`), gather.2 (`:707`).
+- R-935 (K): K.worker.1 (`PLAN.md:701`).
+- R-936 (K's skeptic; walk's load check refuses an overlap covered through a further `comprises`): no PLAN line; with walk's load-check rows.
+- R-938 (H's skeptic; a spawned thread that ends abruptly never becomes ready): no PLAN line; beside R-82.
+- R-940 and R-942 (T): T.worker.2 (`PLAN.md:705`). R-941 (T): T.worker.1 (`:704`).
 - Rewritten: 349 (V, narrowed; the prelude's half goes with the prelude, P-38), 431 (`PLAN.md:691`), 928 (item 385, `:675`), 466 (`:696`, `:700`; its claim, finding B), 527 (`:284`), 324 (`:710`), 896 (`:66`). Noted: 927 (`:51`), 82 (no line by `grep 'row 82'`).
 
 **Rows closed** (858, 859, 502, 856, 900, 901, 902, 926, 929, 930, 895 and 733 by `cb51060dc`): each PLAN mention to `PLAN-history.md`: `PLAN.md:75` (858, 859, 502), `:54` and `:130` (926), `:10`, `:63`, `:685`, `:709` (929), `:693` (930), `:10` and `:66` (895), `:58` (733).
@@ -563,8 +563,8 @@ Checked against `main` at `f56d6516`: the gather's PLAN entries (`4347cc94`), th
 **PLAN lines the batch built or made stale:**
 - "Where we stand" (`PLAN.md:9-12`): climb batch 28's gate as the last landed, 372 of 424, the distance with no crash, "Landed" and "Next".
 - Phase 4 has no line for climb batch 28: one line, landed at `f56d6516`, with this review.
-- Phase 4's lines built: `:47` (the counts), `:49` (`big`), `:54` (N4's reader rung), `:56` (`NativeArray`, `Thread` and `printTaskTrace`), `:63` (row 929), `:66` (`System`'s rung), `:67`'s half on `getProgramArgsPrim` (item 319 stays), `:75` (P-161), `:96`'s last sentence (rung A). Each to history, or cut to its open part.
-- `:58` (the code generator): row 733 closed, rows 940 and 942 beside, the count unmeasured.
+- Phase 4's lines built: `:47` (the counts), `:49` (`big`), `:54` (N4's reader rung), `:56` (`NativeArray`, `Thread` and `printTaskTrace`), `:63` (R-929), `:66` (`System`'s rung), `:67`'s half on `getProgramArgsPrim` (item 319 stays), `:75` (P-161), `:96`'s last sentence (rung A). Each to history, or cut to its open part.
+- `:58` (the code generator): R-733 closed, R-940 and R-942 beside, the count unmeasured.
 
 **POSITIONS** (his text; the record writer under his rule of 2026-10-31, named to him):
 - P-164's "The writer side, with `stdOut`, moves before the reader side": both sides built.

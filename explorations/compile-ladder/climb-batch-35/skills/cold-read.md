@@ -48,16 +48,16 @@ Repair history: none found in the changed text. Two status words, "yet" (`reviva
 ### `compiler.md`
 
 **F3.** `compiler.md:87`.
-- Passage: "and an `override` where a static parameter is involved (ledger row 1106)"
+- Passage: "and an `override` where a static parameter is involved (ledger R-1106)"
 - Kind: a sentence that reads two ways.
 - Problem: "involved" can mean a method with static parameters of its own, a method of a generic trait or object, or a parameter type that names a static parameter, so a worker cannot tell whether its `override` compiles.
 - Confidence: high.
-- Fix: restate with the exact form, as the other refusals of this section do. For example: "It refuses an `override` of a method that has static parameters of its own [or: that a generic trait or object declares]: '<message>' (ledger row 1106)." The writer picks the form that row 1106 holds.
+- Fix: restate with the exact form, as the other refusals of this section do. For example: "It refuses an `override` of a method that has static parameters of its own [or: that a generic trait or object declares]: '<message>' (ledger R-1106)." The writer picks the form that R-1106 holds.
 
 **F4.** `compiler.md:87`.
-- Passage: "and an `override` where a static parameter is involved (ledger row 1106)"
+- Passage: "and an `override` where a static parameter is involved (ledger R-1106)"
 - Kind: a gotcha that the passage leaves out.
-- Problem: the refusal has no quoted message, unlike the other refusals of this section, so a worker who meets it cannot match the error to this sentence or to row 1106.
+- Problem: the refusal has no quoted message, unlike the other refusals of this section, so a worker who meets it cannot match the error to this sentence or to R-1106.
 - Confidence: low.
 - Fix: add the refusal's message to the restatement of F3.
 
@@ -82,11 +82,11 @@ No flags. The two deletions leave both lists coherent, and no other changed part
 - Fix: restate: "So a Java-style `override`, one at the inherited declaration's own parameter types, in the library stops every program under walk, and [what it does on the compiled path]." Or drop "under walk" if it stops every program on both paths.
 
 **F7.** `revival-changes.md:32`.
-- Passage: the whole "`override` widens" paragraph, after the deletion of "Two departures: ... the code generator refuses every `override` modifier ... (row 650)."
+- Passage: the whole "`override` widens" paragraph, after the deletion of "Two departures: ... the code generator refuses every `override` modifier ... (R-650)."
 - Kind: a gotcha that the passage leaves out.
-- Problem: the paragraph no longer says that the code generator still refuses some `override`s (`compiler.md:87`, row 1106), and gives no pointer to `compiler.md`, so a worker who writes a compiled program from this rule meets that refusal unwarned.
+- Problem: the paragraph no longer says that the code generator still refuses some `override`s (`compiler.md:87`, R-1106), and gives no pointer to `compiler.md`, so a worker who writes a compiled program from this rule meets that refusal unwarned.
 - Confidence: medium.
-- Fix: add at the end: "The code generator refuses an `override` [form of F3] (row 1106; `compiler.md`)."
+- Fix: add at the end: "The code generator refuses an `override` [form of F3] (R-1106; `compiler.md`)."
 
 **F8.** `revival-changes.md:99`.
 - Passage: "The four static arguments are naturals of any size, without the `NN32` bound of a size."
@@ -119,7 +119,7 @@ No flags. The two deletions leave both lists coherent, and no other changed part
 **F12.** `revival-changes.md:99`.
 - Passage: "walk computes it at the place's first run, the compiled path at compile time or when the class loads."
 - Kind: a sentence that reads two ways.
-- Problem: "at compile time or when the class loads" does not say which, and `compiler.md`, "What the code generator does", says that the compiled path runs it in the component class's static initializer, before `run()`, and at each evaluation where the place's type names a type parameter (row 957); a worker testing a coercion that raises cannot tell whether the compile or the run fails.
+- Problem: "at compile time or when the class loads" does not say which, and `compiler.md`, "What the code generator does", says that the compiled path runs it in the component class's static initializer, before `run()`, and at each evaluation where the place's type names a type parameter (R-957); a worker testing a coercion that raises cannot tell whether the compile or the run fails.
 - Confidence: medium.
 - Fix: restate: "walk computes it at the place's first run, the compiled path in the component class's static initializer, before `run()` (`compiler.md`, "What the code generator does")."
 
@@ -150,7 +150,7 @@ No flags. The two deletions leave both lists coherent, and no other changed part
 - A worker writes a numeral coercion's body as `Byte(v)` from the rule in `SKILL.md:133`, and walk refuses it.
 - A worker writes an `override` in a compiled program and cannot predict or recognise the code generator's refusal (`compiler.md:87`).
 - A worker cites nothing, or adds a duplicate ledger row, for a departure that cites an F-N entry (`revival-changes.md:7`).
-- A worker writes an `override` in a compiled program from "`override` widens" and meets row 1106's refusal with no pointer (`revival-changes.md:32`).
+- A worker writes an `override` in a compiled program from "`override` widens" and meets R-1106's refusal with no pointer (`revival-changes.md:32`).
 - A worker writes `Byte(v)` in a compiled program, or does not know that `v.asZZ32` raises `IntegerOverflow` (`revival-changes.md:99`).
 - A worker expects a compiled coercion that raises to fail the compile, not the run (`revival-changes.md:99` against `compiler.md`, "What the code generator does").
 - A worker writes `asFloat(x)` in a compiled program against the compiler's prelude, which has no `asFloat` (`revival-changes.md:112`).

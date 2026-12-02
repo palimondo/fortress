@@ -39,7 +39,7 @@ Machine for every run: 4 CPUs, Intel Xeon 2.10 GHz, OpenJDK 25.0.4.1, one other 
 | `(_, _) = (note(), note())`, `(_, kept) = (note(), 4)`, `note` counting | '** bug!' | 4, then 1 call | 4, then 9 calls |
 | **`(g: ZZ64, h) = two()`**, `two(): (ZZ32, ZZ32)` | 'tupled lhs not handled' | compiles; `VerifyError` in `S1Wide$g.<clinit>`; after `a29032ee89`: 3000000007, 8 | 3000000007, 8 |
 | **`(e: String, f) = two()`**, then `e \|\| "!"` | 'tupled lhs not handled' | compiles; `ClassCastException`; after `a29032ee89`: 'Right-hand side has type (ZZ32, ZZ32), but declared type is (String, ZZ32).' | 'Type mismatch binding 7: ZZ32 (type ZZ32) to e (type String)' |
-| after `a29032ee89`: `(g: ZZ64, h) = pair`, `(_, k: ZZ64) = two()`, `(g: ZZ64, h) = once()` with a counter | — | 3000000007, 8; 3000000008; true, 10, 10, 1 call | 3000000007, 8; 3000000008; false, 30, 30, 3 calls (row 1026) |
+| after `a29032ee89`: `(g: ZZ64, h) = pair`, `(_, k: ZZ64) = two()`, `(g: ZZ64, h) = once()` with a counter | — | 3000000007, 8; 3000000008; true, 10, 10, 1 call | 3000000007, 8; 3000000008; false, 30, 30, 3 calls (R-1026) |
 | a local `(total: ZZ64, part) = two()` | compiles; `ClassCastException` | the same | 3000000007, 8 |
 | a local `(m, n): (ZZ32, ZZ32) = if flag then (1, 2) else (3, 4) end` | 'Error trying to close method scope' | the same; at the top level an `ArrayIndexOutOfBoundsException` in ASM's `Frame.merge` | 3 |
 | `pair(k: ZZ32): (ZZ32, ZZ32) = do (1, k) end` | 'NoClassDefFoundError: fortress/CompilerBuiltin$v' | the same | 6 |
@@ -54,7 +54,7 @@ Finding. Where only some names of a top-level tuple binding declare a type, and 
 
 Settled by: "The static type of expr must be a subtype of Type" (`Specification/basic/variables.tex:65`), "All forms can be used with tuple notation" (`:99`), and "There is a coercion from a tuple type X to a tuple type Y if …" (`Specification/basic/conversions-coercions.tex:768`), which the checker already applies where every name declares a type.
 
-The ways: (a) signal where an element's type is no subtype of the declared type, which would refuse `(total: ZZ64, part) = two()` though the fully typed form and walk convert it; (b) check the right side again against the tuple of each name's type, declared or read from the first check. Taken: (b), in the top-level case only, 12 lines (`Decls.scala:324-336`). A single binding does not reach it: one name declares a type or none does. The local case has the same gap and is left as it is, since a local tuple binding's typing is a reserved point and the interpreter's library, which the count stage checks, has local tuple bindings: row 1029.
+The ways: (a) signal where an element's type is no subtype of the declared type, which would refuse `(total: ZZ64, part) = two()` though the fully typed form and walk convert it; (b) check the right side again against the tuple of each name's type, declared or read from the first check. Taken: (b), in the top-level case only, 12 lines (`Decls.scala:324-336`). A single binding does not reach it: one name declares a type or none does. The local case has the same gap and is left as it is, since a local tuple binding's typing is a reserved point and the interpreter's library, which the count stage checks, has local tuple bindings: R-1029.
 
 Failing, on the worker's head, before the edit:
 
@@ -80,7 +80,7 @@ The rung compared the name's text with "_" where the tree has `NodeUtil.isUnders
 
 - `0ab8dc21a1`: one comment line in each of six tests of the rung; no assertion changed.
 - `2e52c7ec0c`: three home-2 tests of defects that my programs met and the base has too, each green as an expected failure on the head and on the old code (`OK (16 tests)` above; on the old code '. compile …/XXXTupleBindingIfBranchesCompiled … OK Saw expected exception', and both run tests print REACHED and then fail). The first, `XXXLocalTupleBindingMixedTypes`, with its binding fully typed for one run: 'Did not see expected failure', `Tests run: 2,  Failures: 1`; then restored.
-- `c91b3ad3b5`: `record.md`'s finding, suite line, rows 1029 to 1031, handover line and revival change; `REPORT.md`'s line range `Decls.scala:248-338`, `:349-438`, and a last section that names these commits.
+- `c91b3ad3b5`: `record.md`'s finding, suite line, R-1029, R-1030, R-1031, handover line and revival change; `REPORT.md`'s line range `Decls.scala:248-338`, `:349-438`, and a last section that names these commits.
 
 ### The whole suite
 
@@ -92,7 +92,7 @@ The checker edit's suite, once, after the last fix of code (the code of `ddfd231
     [junit] Tests run: 1585, Failures: 0, Errors: 0, Skipped: 0
     BUILD SUCCESSFUL
 
-The run held `XXXTupleBindingFloatElementCompiled`, a first form of row 1030's test whose essence was wrong; `XXXBlockEndsInTupleOfNumeralCompiled` replaced it afterwards, two cases for two, and is in the `OK (16 tests)` run. No count or distance stage ran after the fixes: the report's tables are those of the worker's head, and the gate's tables on the merged tree are the record. The atomic runs were not repeated: the fixes change no code of a mutable variable's class.
+The run held `XXXTupleBindingFloatElementCompiled`, a first form of R-1030's test whose essence was wrong; `XXXBlockEndsInTupleOfNumeralCompiled` replaced it afterwards, two cases for two, and is in the `OK (16 tests)` run. No count or distance stage ran after the fixes: the report's tables are those of the worker's head, and the gate's tables on the merged tree are the record. The atomic runs were not repeated: the fixes change no code of a mutable variable's class.
 
 ## Where I differ from the worker's account
 
@@ -106,4 +106,4 @@ The rung turned a stop of the compile into a running program. Where the value is
 
 ## Verdict
 
-Approved. The change does what the section asks, test first; with fix 1 a declared name of a top-level tuple binding is checked in every form. Rows 988 and 474 close as `record.md` says; rows 1026 to 1031 are new.
+Approved. The change does what the section asks, test first; with fix 1 a declared name of a top-level tuple binding is checked in every form. R-988 and R-474 close as `record.md` says; R-1026, R-1027, R-1028, R-1029, R-1030, R-1031 are new.

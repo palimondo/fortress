@@ -3,8 +3,8 @@
 # Climb batch 29b's update of the orientation: items for the review queue
 
 The judge held no section (`judgement.md` in this folder), so this run files no item for `coordinator/review-queue.md`. Two sections install:
-- **"Static parameters, `where` clauses and sizes"**: the paragraph on `reflect` says once that the call runs only under walk, before and after the switch-over, and keeps the row-307 rule.
-- **"Numbers"**: the static numerals (P-174, P-173, P-40, P-37, P-176). A numeral's type is `NaturalNumeral[\n, r, v\]` or `RadixPointNumeral[\n, m, r, v\]`, with its four numbers as static arguments. No numeral value exists when a program runs. A program's own type takes a numeral through a coercion generic over the numbers, whose body reads them as `ZZ` values, and whose `where` clause bounds the numerals it takes. A folded constant reaches a program's own type only through its coercion from the constant's default type. The numeral types declare no `asFloat`. To compare a typed value with a numeral, bind the numeral at the value's type first (row 973). The route C sentence is cut.
+- **"Static parameters, `where` clauses and sizes"**: the paragraph on `reflect` says once that the call runs only under walk, before and after the switch-over, and keeps the R-307 rule.
+- **"Numbers"**: the static numerals (P-174, P-173, P-40, P-37, P-176). A numeral's type is `NaturalNumeral[\n, r, v\]` or `RadixPointNumeral[\n, m, r, v\]`, with its four numbers as static arguments. No numeral value exists when a program runs. A program's own type takes a numeral through a coercion generic over the numbers, whose body reads them as `ZZ` values, and whose `where` clause bounds the numerals it takes. A folded constant reaches a program's own type only through its coercion from the constant's default type. The numeral types declare no `asFloat`. To compare a typed value with a numeral, bind the numeral at the value's type first (R-973). The route C sentence is cut.
 
 The opening, "Dispatch and overloading", "Traits and objects", "Reductions and comprehensions" and "Implementation limits" are unchanged.
 
@@ -14,9 +14,9 @@ The opening, "Dispatch and overloading", "Traits and objects", "Reductions and c
   - Line 93: the fold sentence on a program's own type leaves out P-174's exception for a negated numeral, against line 91's `-3` rule (`cold-read-2.md` item J). The correction adds "Except for a negated numeral, as `-3` above".
   - See "Numbers: install".
 - **The install's condition: the area-part corrections in the same push.**
-  - The landing's data gives the skill writer the stale sentences (`record-landing/owed.md`, "For the coordinator"). The admission's "Elsewhere" adds `compiler.md:34` (P-37's numerals exception), `library.md:23` (row 442) and row 974 in `interpreter.md`.
+  - The landing's data gives the skill writer the stale sentences (`record-landing/owed.md`, "For the coordinator"). The admission's "Elsewhere" adds `compiler.md:34` (P-37's numerals exception), `library.md:23` (R-442) and R-974 in `interpreter.md`.
   - `interpreter.md:23` tells a worker to write `NOT (u = 0)`, which is now `true` for a zero `u: NN32`, against line 99's binding form.
-  - `interpreter.md:25` (row 968) and `compiler.md:109` (row 961), both closed, caused a hedge in case 32 in both quiz rounds.
+  - `interpreter.md:25` (R-968) and `compiler.md:109` (R-961), both closed, caused a hedge in case 32 in both quiz rounds.
   - If the writer's update cannot carry them, the orientation's commit is not pushed without them. The coordinator lands them next, before any worker reads the skill.
   - See "The install", step 3.
 - **The quiz's uncommitted `key.md` and `questions.md`** go with this folder: cases 5, 16, 26 and 31 changed, case 32 added. Case 32's "Skill" line (the `where` clause, now stated; `compiler.md:109`, not listed) and case 16's quotation of writer 1's text are stale against the installed text, for the quiz author's next update.
@@ -27,5 +27,5 @@ The opening, "Dispatch and overloading", "Traits and objects", "Reductions and c
   - See "Size".
 - **Findings for the next update.** There are seven.
   - The first two: the default of a folded quotient with a radix point, as `x = 1.0/3` (`cold-read-2.md` item K), to measure under walk before the wording changes; and whether a folded quotient compiles at the prelude's `RR64` (item L).
-  - The others: "no getters, no `asFloat`" read as refusing `asFloat(3)`; an operator over a numeral type; the `Byte` example's `v.asZZ32` on the compiled path (row 349); the opening's conventions and other unchanged text, the earlier judges' findings; history to cut in a consolidation.
+  - The others: "no getters, no `asFloat`" read as refusing `asFloat(3)`; an operator over a numeral type; the `Byte` example's `v.asZZ32` on the compiled path (R-349); the opening's conventions and other unchanged text, the earlier judges' findings; history to cut in a consolidation.
   - See that section of `judgement.md`.

@@ -21,7 +21,7 @@ The principle for the batches      15-22    2,084 rule (method)     0/0/0/0/100/
 Phase 1. Batch 5                   25-32      744 phase items       0/0/100/0/0/0 | 40/40
 Phase 2. Batch 6                   33-54    5,749 phase items       0/0/100/0/0/0 | 40/40
 Phase 2b. Repair batch             55-60    2,791 phase items       0/0/100/0/0/0 | 21/21
-Phase 3. Checker at a true zero    61-157  92,287 batch lines+rows  21/1/73/4/0/0 | 63/42
+Phase 3. Checker at a true zero    61-157  92,287 batch lines+R-21/R-1/R-73/R-4/0/0 | 63/42
 Phase 4. The switch-over           158-171  7,563 phase items       92/7/0/0/0/0  | 19/18
 Phase 5. microGPT compiles         172-189 10,525 phase items       94/0/6/0/0/0  | 73/46
 Phase 6. microGPT fast             190-195    918 phase items       97/0/0/0/3/0  | 45/45
@@ -47,8 +47,8 @@ What the order of 2026-09-26 replaces 811-830 2,974 history         0/0/0/98/2/0
 
 How the evidence breaks down:
 - **Phases 1, 2, 2b:** built. Batches 5, 6, 6.5 and 6.5b landed (line 53; the `climb-batch-*/RECORD.md` files exist).
-- **Phase 3 rows:** each "Row N, for the next ... rung" line is judged by its ledger row, which is FIXED for most (annotated with `ledger.py`). The open ones are rows 480, 487, 488, 547, 551, 555, 591, 592, 612, 616, 645, 665 (abstract half), 678, 680, 681, 685-691, 695, 706, 707, 709, 710.
-- **Phases 4-6:** open phase work. Each code-generation row line restates its ledger row (rows 564-566, 571, 573, 594, 624, 643, 533, 578, 579 checked).
+- **Phase 3 rows:** each "Row N, for the next ... rung" line is judged by its ledger row, which is FIXED for most (annotated with `ledger.py`). The open ones are R-480, R-487, R-488, R-547, R-551, R-555, R-591, R-592, R-612, R-616, R-645, R-665 (abstract half), 678, 680, 681, 685-691, 695, 706, 707, 709, 710.
+- **Phases 4-6:** open phase work. Each code-generation row line restates its ledger row (R-564, R-565, R-566, R-571, R-573, R-594, R-624, R-643, R-533, R-578, R-579 checked).
 - **Pavol's answers:** items 1-12, 14-16, 19, 22-27, 30, 32 and R1-R11 are answered (P-39, 40, 41, 45, 48, 59, 60, 73-80, 89 and others; the item says so). Items 15, 18, 20, 33-36, 39-42, 44, 47-48, 50-51 are built (P-48 → a1b5c253d, P-147 → f9fe5c874, 27cb9e93b, b872d65a1, 74b28e9d4). Open: 12 (second part), 13 forks 2-6, 14, 17, 31, 37, 38, 43, 45, 46, 53. Item 37: P-75 itself says "It waits as PLAN item 37".
 - **Review lists N-13:** 87% of their chars are lines that review-queue.md already sorted into (b) 50 consequential, (c) 122 routine or (a) 76 settled. Its header says "PLAN's nine batch lists hold 202 entries: 32 in (b), 95 in (c), 75 in (a)". That whole sorted file is 99K, half the 197K of the lists.
 - **Batch 14 list:** not yet sorted into the queue. Seven items rest on "the coordinator's call (2026-10-14, by his rule of 00:12 UTC)", not a POSITIONS entry (lines 625, 321, 755, 756, 759, 763, 771; 9,823 chars). The numerator item says "Accepted by him on 2026-10-14".
@@ -85,20 +85,20 @@ Home abbreviations: RQ = review-queue.md, P-n = POSITIONS, hashes are commits (a
 | # | Section, first words | Chars | Status; other home | Evidence |
 |---|---|---|---|---|
 | 1 | Answers, "20. The bound `Object` that climb batch 7's rung B wrote" (L223) | 4,395 | built; RQ (a) "Item 20", P-48 | a1b5c253d drops the three written bounds (diff checked) |
-| 2 | Answers, "36. Whether an `if` without `else`..." (L275) | 4,071 | built; RQ (a) "Item 36" | 27cb9e93b; row 560 notes |
+| 2 | Answers, "36. Whether an `if` without `else`..." (L275) | 4,071 | built; RQ (a) "Item 36" | 27cb9e93b; R-560 notes |
 | 3 | Batch 12 list, "gather.2, from climb batch 12's gather" (L714) | 3,886 | open, routine; RQ c165 (review-queue.md:836), batch 12 RECORD | ledger-tool routes |
 | 4 | Phase 3, "10. **Batch 12**" (L118) | 3,681 | built; text 50% in batch-12-review.md, CLIMB-BATCH-12.md | landed 32b88cd3b |
 | 5 | Answers, "51. Q1 of climb batch 12's rung W" (L313) | 3,413 | built; RQ b14 (:111), P-147 | f9fe5c874; review-queue.md:18 "Answered 2026-10-13" |
 | 6 | Answers, "26. The specification's passages that read a `comprises`..." (L241) | 3,352 | answered; P-60; 29% text in CLIMB-BATCH-7.md | decided 2026-09-29 |
-| 7 | Batch 9 list, "Decision D2 of climb batch 9's rung W" (L625) | 3,279 | answered by coordinator's call; RQ b17 (:131), ledger row 424/645 | L755: "review-queue item 17 is settled by P-48" |
-| 8 | Answers, "34. The order of the compiled checker's attempts" (L271) | 3,255 | built; P-49; 28% in batch-N review | row 508 FIXED, f3032eed8 |
+| 7 | Batch 9 list, "Decision D2 of climb batch 9's rung W" (L625) | 3,279 | answered by coordinator's call; RQ b17 (:131), ledger R-424/645 | L755: "review-queue item 17 is settled by P-48" |
+| 8 | Answers, "34. The order of the compiled checker's attempts" (L271) | 3,255 | built; P-49; 28% in batch-N review | R-508 FIXED, f3032eed8 |
 | 9 | Answers, "52. **Landed** 2026-10-10 outside a batch" (L317) | 3,137 | built 60%, open 40%; RQ (a) item 52, b31 (:220) | 13b record |
 | 10 | Phase 3, "9. **Batch 11**" (L114) | 2,982 | built; text 54% in batch-11-review.md, RECORD.md | f9d3ec826 |
 | 11 | Answers, "48. Does a `label` expression's body..." (L305) | 2,924 | built; RQ (a) item 48, P-50, P-51 | 054c4bcfd, 0856f3e6a |
 | 12 | Phase 3, "12. **Batch 14**" (L133) | 2,731 | built; text 54% in batch-14-review.md, CLIMB-BATCH-14.md | 7c2c7cd4b |
-| 13 | Answers, "18. Row 447" (L262) | 2,726 | built; ledger row 447 restated | row 447 FIXED (f3032eed8) |
+| 13 | Answers, "18. R-447" (L262) | 2,726 | built; ledger R-447 restated | R-447 FIXED (f3032eed8) |
 | 14 | Phase 3, "11. **Batch 13**" (L122) | 2,603 | built; text 48% in review, RECORD, CLIMB-BATCH | 738904f9a |
-| 15 | Off the path, "The distance stage's `classify.py`..." (L492) | 2,476 | built; RQ (a), batch-9-review.md | 9d24290fb, row 577 |
+| 15 | Off the path, "The distance stage's `classify.py`..." (L492) | 2,476 | built; RQ (a), batch-9-review.md | 9d24290fb, R-577 |
 
 ## 4. How it grew
 Net growth by commit kind. 156 commits touch PLAN (git log --follow). Added 1,016,574 chars, removed 506,544, net +510,030. Over half of everything ever added was later rewritten away.
@@ -157,6 +157,6 @@ Origin of today's text (git blame -w, ignoring the three mass-rewrite commits): 
 - Line 424 (revival-story page) is marked stale only from version numbers (v16 in PLAN, v21 in BOOT.md).
 - Seven "answered" items rest on the coordinator's call, not a POSITIONS entry; you may not count them as answered.
 - Item-level duplication counts the whole PLAN line when its question or status stands elsewhere. PLAN lines are often longer than the review-queue entry (D2: 3,279 vs about 1,150), and the surplus is evidence that also lives in the rung REPORT files.
-- Rows 638 and 642 are fixed in the tree but open or CONTESTED in the ledger; I followed the item text.
+- R-638 and R-642 are fixed in the tree but open or CONTESTED in the ledger; I followed the item text.
 
 Per-line map (status, evidence, duplicate flags) for the consolidation: `/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/info3.json`. It is scratch, not a deliverable.

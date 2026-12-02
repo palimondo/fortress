@@ -2,7 +2,7 @@
 
 Reviewer: independent design reviewer, blinded from the designing workers' write-ups
 (`run-c4/cold-cache/`, `reviews/c4-flatarrays-review.md`, `coordinator/array-design.md`,
-ledger rows 341/342 were not opened). Read-only; nothing built, nothing run. All line
+ledger R-341/R-342 were not opened). Read-only; nothing built, nothing run. All line
 numbers are HEAD (`02d09a39f`) unless a commit is named.
 
 ---

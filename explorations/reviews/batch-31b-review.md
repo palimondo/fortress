@@ -8,38 +8,38 @@
 
 Lines are `main`'s at `00dd16a891`. Java and Scala paths are under `ProjectFortress/src/com/sun/fortress/`. The gather applied the rungs in the order T, O, E; the one file that all three edit is `Specification/appendices/changes.tex`, at entries apart.
 
-**T, a method whose one parameter is a tuple (rows 992, 832 and 819; rows 397 and 840 closed beside them). The code generator and one test of the class loader; P-156 kept; fork T1 built, with two additions.**
+**T, a method whose one parameter is a tuple (R-992, R-832 and R-819; R-397 and R-840 closed beside them). The code generator and one test of the class loader; P-156 kept; fork T1 built, with two additions.**
 - The convention (fork T1): a parameter whose declared type is a tuple type stays the tuple's elements, one JVM parameter each; a parameter whose declared type names a type parameter is one JVM parameter at every instance, the boxed tuple where the instance is a tuple (`compiler/codegen/CodeGen.java:914-924`, `paramTypeAtInstance`, with its comment above it).
 - The bridge that the plan named: in a class whose body at the tuple type shadows a generic trait's method over a type parameter, a method of the interface's boxed signature unpacks the tuple and calls the body (`CodeGen.java:956-982`, `tupleElementsBridge`; chosen at `:1541-1542` by `joinsTupleElements`, `:936-954`, and at `:883-889` inside `generateForwardingFor`). The forwarders now count JVM parameters, not Fortress ones (`:867-870`).
 - First addition, the call site: a dotted call passes its tuple boxed where every declaration that the receiver's type holds at that arity takes it so (`CodeGen.java:7385-7411`, `callTakesTupleBoxed`, used at `:7316-7321`), and a generic dotted method of one parameter gets the receiver and the tuple as two values (`:7343-7352` and `:7361-7376`, `genericMethodTakesOneParameter`, as its skeptic's fix `f0c76ac804` made it for a name whose generic declarations differ in arity).
-- Second addition, the class loader: the team's twin, a method of the elements beside a method whose one generic parameter an instance makes a tuple, is now made only where a tuple type, `Tuple⟦`, is substituted for a parameter that was not one already (`runtimeSystem/Instantiater.java:124-128`). On the base the test was the prefix `LTuple`, which also caught a class of a component whose name begins `Tuple` (row 840). The file is outside the rung's named ones; by `references/batch.md`, "The roles", it lands and goes on the review list (section 2).
-- The operator: an operator applied to one tuple operand passes the tuple's elements, as a function call does (`CodeGen.forOpExpr`, `:5636`, the tuple case below it). Row 819.
+- Second addition, the class loader: the team's twin, a method of the elements beside a method whose one generic parameter an instance makes a tuple, is now made only where a tuple type, `Tuple⟦`, is substituted for a parameter that was not one already (`runtimeSystem/Instantiater.java:124-128`). On the base the test was the prefix `LTuple`, which also caught a class of a component whose name begins `Tuple` (R-840). The file is outside the rung's named ones; by `references/batch.md`, "The roles", it lands and goes on the review list (section 2).
+- The operator: an operator applied to one tuple operand passes the tuple's elements, as a function call does (`CodeGen.forOpExpr`, `:5636`, the tuple case below it). R-819.
 - P-156: "a typing rule that changes no value, so `m[i, j]` passes its tuple `(i, j)` as before". No value changes: the convention is the JVM's form of one value. Rung K's `castToTypeBelow` was tried at the bridge and is not used; each element is cast (`REPORT.md`, decision 7).
 
-**O, the merge of the five number types with their objects (P-178; rows 1003, 1000 and 551; row 550 promoted). The one library, walk, and one clause of the compiled path's rewriter; P-178's one-library half built; P-160, P-167, P-68, P-87 kept; P-37 kept for the prelude.**
+**O, the merge of the five number types with their objects (P-178; R-1003, R-1000 and R-551; R-550 promoted). The one library, walk, and one clause of the compiled path's rewriter; P-178's one-library half built; P-160, P-167, P-68, P-87 kept; P-37 kept for the prelude.**
 - The library: `value object RR64` (`Library/FortressLibrary.fss:384`), `ZZ32` (`:846`), `ZZ64` (`:951`), `NN64` (`:1063`) and `ZZ` (`:1170`), each without `excludes` or `comprises` clause, each with its object's members; the api's five headers (`Library/FortressLibrary.fsi:292`, `:511`, `:572`, `:642`, `:713`). The five objects left `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss` and `.fsi`, and `RR32`'s `^` at `Float` names `RR64` (`FortressBuiltin.fss:191`). Seven of the eight number types are value objects; `QQ` stays a trait (`FortressLibrary.fsi:394`).
 - The library's way: `value object NN32` and `RR32` in the native component `FortressBuiltin` (`FortressBuiltin.fss:262`, `:65`) are the precedent. Fork O1 keeps the five in `FortressLibrary`, which is not native, so walk names them in a table (`interpreter/evaluator/BuildEnvironments.java:455-470`, `NATIVE_NUMBER_OBJECTS` and `isNativeNumberObject`) and builds each singleton from the glue class of its name (`:526-533`). That departs from walk's one rule, that a native component's objects are native, as the fork said it would.
 - Walk: the glue classes `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` are renamed `ZZ32`, `ZZ64`, `RR64`, `ZZ` and `NN64` under `interpreter/glue/prim/` and lose their nested natives, 2,041 lines (fork O6). `LanguageTypes.java` keeps only the four string objects, and `ObjectPrims.ilk` no longer maps a number object to its trait. The team's unused `glue/prim/ZZ32.java` (238 lines) is replaced by the renamed class, and `NN32.java` and `IntLiteral.java` change their calls of the kept helpers: three files beyond the named ones.
-- The refusal: `object Mine extends ZZ32` is refused at load, 'Attempt to extend object type ZZ32' (`interpreter/rewrite/DesugarerVisitor.java:1436`; `tests/NumberTypeExtendRefusedWalk.fss`). Row 551 no longer reaches the five.
+- The refusal: `object Mine extends ZZ32` is refused at load, 'Attempt to extend object type ZZ32' (`interpreter/rewrite/DesugarerVisitor.java:1436`; `tests/NumberTypeExtendRefusedWalk.fss`). R-551 no longer reaches the five.
 - `trait RR64`'s 56 bodies through `asFloat(self)` and three bodies that `Float` overrode go (fork O7); `round(self):ZZ64` is the one `round` (`FortressLibrary.fss:548`, fork O3).
-- The compiled path: the rewriter's `UnsignedLong` clause goes (`compiler/BuiltinPrimitiveRewriter.java:189`), so a program's own type named `UnsignedLong` gets no `NN64` transfer, row 886's half.
-- P-178 itself (history read whole): "both paths take this form before the switch-over: the one library by the merge, and the compiler's prelude by an exception to P-37". Its last block (2026-11-16 01:57Z) records that this is his own position by his words of 2026-11-08 and 2026-11-09. Run 2 builds the first half. The prelude's half is in no run (fork H2, review-queue item 577), so the decision is carried out on walk only: the prelude keeps its open traits (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:103`, `:147`, `:210`, `:332`, `:401`; row 1003), and its `NN32` and `RR32` are traits too (`:273`, `:444`). P-178's purpose on the compiled path, a bare JVM `int`, `long` or `double`, is the switch-over's carrier work.
+- The compiled path: the rewriter's `UnsignedLong` clause goes (`compiler/BuiltinPrimitiveRewriter.java:189`), so a program's own type named `UnsignedLong` gets no `NN64` transfer, R-886's half.
+- P-178 itself (history read whole): "both paths take this form before the switch-over: the one library by the merge, and the compiler's prelude by an exception to P-37". Its last block (2026-11-16 01:57Z) records that this is his own position by his words of 2026-11-08 and 2026-11-09. Run 2 builds the first half. The prelude's half is in no run (fork H2, review-queue item 577), so the decision is carried out on walk only: the prelude keeps its open traits (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:103`, `:147`, `:210`, `:332`, `:401`; R-1003), and its `NN32` and `RR32` are traits too (`:273`, `:444`). P-178's purpose on the compiled path, a bare JVM `int`, `long` or `double`, is the switch-over's carrier work.
 - P-167: "The ilk is the trait's name on both paths, such as `ZZ32` and never walk's `Int`". The ilk is now the object's name, the same text (`tests/NumberTypesAreObjectsWalk.fss`).
 
-**E, a numeral that ends a block after a local declaration, or stands in a tuple (rows 1014, 1030 and 1031). The checker only; P-173 and P-176 built at two more places; P-37 kept; P-148 met.**
+**E, a numeral that ends a block after a local declaration, or stands in a tuple (R-1014, R-1030 and R-1031). The checker only; P-173 and P-176 built at two more places; P-37 kept; P-148 met.**
 - `scala_src/typechecker/impls/Functionals.scala:1312-1313`: the join's test of a numeral result reads a local declaration or a local function by its body, and a plain tuple by its elements; `:1366-1381`: the join rewrites such a declaration around its converted body, and converts a tuple at a tuple type of its length element by element.
 - `scala_src/typechecker/CoercionOracle.scala:602`, the skeptic's fix `129e8c5bc8`: the range test walks the same new place, so `nn(): NN32 = do k: ZZ32 = 3; 5000000000 end` is refused statically, where after the worker's change it compiled and died at run time (`compiler_tests/NumeralJoinBeyondRange.fss:20-27`). The file is under the section's `scala_src/typechecker/`, but is not the one that the worker found.
 - P-173: "a numeral converts where it stands, a declared return type among the places". P-176: "the compiler folds the coercion instantiated for it". The code generator's existing fold now meets the numeral itself (`CodeGen.java:7745-7768`), so `four()` is `iconst_4`, `FZZ32.make`, `areturn` (`compile-ladder/rung-numeral-block-end/REPORT.md:22-26`). No code-generator line changed, and rung T's members were not touched (fork E1).
 - P-148: the count stage took 109.5 s on the base and 98.4 s on the change for the worker under another rung's suite, 86.8 s and 85.1 s for the skeptic; the tables are equal; a profile found 3 of 6,876 samples in the new code, so no second pass.
-- What stays: at a place that fixes no type the same block keeps its numeral type (row 1060); an atomic expression's numeral and a label block's numeral (rows 1043 and 340's label case) are unchanged, by a run each.
+- What stays: at a place that fixes no type the same block keeps its numeral type (R-1060); an atomic expression's numeral and a label block's numeral (R-1043 and R-340's label case) are unchanged, by a run each.
 
 **What the two paths still do differently after this run.** Each is a row; run 1's differences on `label`, `exit` and the Return Type Rule stand as run 1's review gives them.
-- The form of the five number types: value objects under walk, open traits on the compiled path (row 1003). So `object Mine extends ZZ32` is refused at load under walk, and compiles and dies when its class loads on the compiled path (row 866).
-- `=` and `=/=` at `RR32` and `RR64` under the prelude: walk answers; compiled, `c = 0` for `c: RR32` overflows the stack (row 528), and `=/=` at `RR32` and at `RR64` is refused (row 1059). Fork E2; finding 1.
-- A block that ends in a numeral after a local declaration, bound with no declared type: walk prints 4; compiled, the variable keeps its numeral type and a later conversion dies (row 1060).
-- A tuple parameter, compiled only: an object's dotted method overloaded at a pair and at another type fails verification in its dispatch method (row 1054); an object whose one value parameter is a pair dies in its constructor (row 1055); a generic operator over a type parameter applied to a pair compiles and dies at the call (row 1056). Under walk only: two generic dotted methods of one name that differ in their number of parameters fail at a call (row 1057).
-- Overloading at the five types, which walk now reads as over objects: walk loads a plain pair that breaks the Subtype Rule, `f(x: Number): ZZ32` beside `f(x: ZZ64): String`, which it refused before (row 697), and a plain declaration with no written return type beside a generic one (row 1044); it refuses a valid generic-beside-plain pair whose generic result is a tuple that holds the type parameter (row 1058). The checker refuses the first two and accepts the third (by reading for the first two; the skeptic's compiled run of the third, at a program's own object, printed `PASS`).
-- The same on both paths, and wrong on both: a `typecase` arm at `Int`, `Long`, `Float`, `BigNum` or `UnsignedLong` takes every value (row 959); `m[i, j] := v` does not reach a subscripted assignment over one tuple-typed index (T.worker.1).
+- The form of the five number types: value objects under walk, open traits on the compiled path (R-1003). So `object Mine extends ZZ32` is refused at load under walk, and compiles and dies when its class loads on the compiled path (R-866).
+- `=` and `=/=` at `RR32` and `RR64` under the prelude: walk answers; compiled, `c = 0` for `c: RR32` overflows the stack (R-528), and `=/=` at `RR32` and at `RR64` is refused (R-1059). Fork E2; finding 1.
+- A block that ends in a numeral after a local declaration, bound with no declared type: walk prints 4; compiled, the variable keeps its numeral type and a later conversion dies (R-1060).
+- A tuple parameter, compiled only: an object's dotted method overloaded at a pair and at another type fails verification in its dispatch method (R-1054); an object whose one value parameter is a pair dies in its constructor (R-1055); a generic operator over a type parameter applied to a pair compiles and dies at the call (R-1056). Under walk only: two generic dotted methods of one name that differ in their number of parameters fail at a call (R-1057).
+- Overloading at the five types, which walk now reads as over objects: walk loads a plain pair that breaks the Subtype Rule, `f(x: Number): ZZ32` beside `f(x: ZZ64): String`, which it refused before (R-697), and a plain declaration with no written return type beside a generic one (R-1044); it refuses a valid generic-beside-plain pair whose generic result is a tuple that holds the type parameter (R-1058). The checker refuses the first two and accepts the third (by reading for the first two; the skeptic's compiled run of the third, at a program's own object, printed `PASS`).
+- The same on both paths, and wrong on both: a `typecase` arm at `Int`, `Long`, `Float`, `BigNum` or `UnsignedLong` takes every value (R-959); `m[i, j] := v` does not reach a subscripted assignment over one tuple-typed index (T.worker.1).
 
 ### 2. The decisions that landed at a default
 
@@ -47,7 +47,7 @@ The record's section 3 gives run 2 forks 18 to 27: T1, O1 to O7, E1 and E2; O2 a
 
 **T1, a tuple-typed parameter's JVM form, with its bridges.**
 - Landed: section 1, rung T. It is what the plan says, the elements kept and a bridge, with two additions that the plan did not name: the call site's choice of the boxed form (`CodeGen.java:7385-7411`) and the class loader's narrowed twin (`Instantiater.java:124-128`).
-- The reserved point, "a change of a compiled method's JVM parameters where no tuple-typed parameter stands", was reached in the class loader only: a class of a component named `Tuple…` no longer gets the twin (row 840, `old 'VerifyError', new PASS`), and a forwarder of a `()` parameter loads `self` alone (`CodeGen.java:867-870`). The skeptic's `ReservedSig` program, with no tuple parameter, gives a jar byte for byte the base's.
+- The reserved point, "a change of a compiled method's JVM parameters where no tuple-typed parameter stands", was reached in the class loader only: a class of a component named `Tuple…` no longer gets the twin (R-840, `old 'VerifyError', new PASS`), and a forwarder of a `()` parameter loads `self` alone (`CodeGen.java:867-870`). The skeptic's `ReservedSig` program, with no tuple parameter, gives a jar byte for byte the base's.
 - An open cost, by reading: a pair index through a generic trait's type now passes one boxed tuple, an object for each call. A receiver of an object type that declares its own body at the pair takes the elements. Nothing of microGPT compiles today, and the one library's two-index forms call its form over one tuple index (`Library/FortressLibrary.fss:2944`, `:3370`). Whether compiled matrix code takes the boxed path is not measured; it is a question for the array and unboxing work after the switch-over (P-17, P-84, P-85).
 - Not consequential: no decision on record speaks of a JVM convention, the specification is silent, the three principles do not reach it, and the change can be undone in two files. Its cost above is named in "For the curator".
 
@@ -55,16 +55,16 @@ The record's section 3 gives run 2 forks 18 to 27: T1, O1 to O7, E1 and E2; O2 a
 - Landed: `BuildEnvironments.java:455-470`, as the plan says (review-queue item 516).
 - Not consequential: it can be undone by moving about 620 lines into `FortressBuiltin`; the fork says so.
 
-**O3, `round` of an `RR64` stays `ZZ64` (item 518, row 1000).**
+**O3, `round` of an `RR64` stays `ZZ64` (item 518, R-1000).**
 - Landed: one declaration, `round(self):ZZ64` (`Library/FortressLibrary.fss:548`), over `simpleDoubleArith.doubleRound`, the body that ran on the base. `trait RR64`'s `round(self): ZZ`, which never ran, went with the 56 bodies. As the plan says.
-- P-68 (read whole): "one library rung after the switch-over, which first counts the interpreter tests whose output changes, then makes the brackets, `round` and `truncate` return `ZZ` ... and `round` is `ZZ64`, but `ZZ` in the `FortressLibrary` component's `trait RR64`". The decision's rung stands; its last clause is false now (Part 1, corrections). The api still declares no `round` for `RR64` (row 1000).
+- P-68 (read whole): "one library rung after the switch-over, which first counts the interpreter tests whose output changes, then makes the brackets, `round` and `truncate` return `ZZ` ... and `round` is `ZZ64`, but `ZZ` in the `FortressLibrary` component's `trait RR64`". The decision's rung stands; its last clause is false now (Part 1, corrections). The api still declares no `round` for `RR64` (R-1000).
 - Not consequential: no answer of a program changes, it can be undone, and it leaves P-68's rung whole. The other way, `ZZ` now, would do a third of P-68's rung without its count.
 
-**O4, a `typecase` arm at a removed name (item 519, row 959).**
-- Landed: the five names declare nothing, and an arm at one takes every value with no message (row 959's note; the skeptic's run: `typecase` arms `Int`, `Float`, `else` on `3`, `1.5`, `"s"` gave `3 Int; 1.5 Float; s else` on the base and `3 Int; 1.5 Int; s Int` after). The team's `tests/NumberPrintTest.fss:31` and `:35` were respelled `ZZ` and `NN64`; the test asserts nothing there, and its output is the same. As the plan says.
+**O4, a `typecase` arm at a removed name (item 519, R-959).**
+- Landed: the five names declare nothing, and an arm at one takes every value with no message (R-959's note; the skeptic's run: `typecase` arms `Int`, `Float`, `else` on `3`, `1.5`, `"s"` gave `3 Int; 1.5 Float; s else` on the base and `3 Int; 1.5 Int; s Int` after). The team's `tests/NumberPrintTest.fss:31` and `:35` were respelled `ZZ` and `NN64`; the test asserts nothing there, and its output is the same. As the plan says.
 - A side of the respelling: the team's arms `BigNum` and `UnsignedLong` stood before their supertraits' arms `ZZ` and `NN64` (`a874948ac:ProjectFortress/tests/NumberPrintTest.fss:31-38`). Respelled, the test holds two `ZZ` arms and two `NN64` arms, and the second of each can never be taken. The other way was to delete the two arms.
 - No line of the model or of its helper files names one of the five. P-167 says the objects "go altogether".
-- Not consequential: it bends no decision and can be undone, and row 959 is second in the list for the batch after. It is the one landed change that turns a right answer into a silent wrong one for a program that still names `Int`, so it is named in "For the curator".
+- Not consequential: it bends no decision and can be undone, and R-959 is second in the list for the batch after. It is the one landed change that turns a right answer into a silent wrong one for a program that still names `Int`, so it is named in "For the curator".
 
 **O6, the glue classes renamed and their dead natives deleted.**
 - Landed: section 1, as the plan says, with the team's unused `ZZ32.java` replaced by the renamed `Int.java`, which git pairs; the plan's figure "about 2,000 lines" is 2,041.
@@ -74,13 +74,13 @@ The record's section 3 gives run 2 forks 18 to 27: T1, O1 to O7, E1 and E2; O2 a
 - Landed: 56 bodies, and three bodies that the object overrode. `(3.0 asif RR64) + 17` now runs the object's `+` (`FortressLibrary.fss:455`) where the base ran the trait's body; both give `20.0`. That is the reserved point "which declaration a call runs, where it differs from the base", reached; it is in no list for the curator (Part 4).
 - Not consequential: no value changes.
 
-**What rung O made a program see, beyond its forks.** The plan's points 3 and 4 of "What a program sees differently" landed as told: the valid pair `pickFirst` at `ZZ64` loads (row 550, `tests/GenericBesidePlainReturnParam.fss`), and `pick(a: ZZ64) = 2` beside a generic `pick` loads unjudged (row 1044). One more, which the skeptic found and the plan did not tell him: `f(x: Number): ZZ32 = 1` beside `f(x: ZZ64): String = "s"`, refused at load on the base, loads after, and `f(3)` runs the second by P-46's numeral rule; so too at `RR64` (row 697, rewritten; `compile-ladder/rung-number-objects/SKEPTIC.md`, "Programs", `SkOvSubRet`). The pair breaks the Subtype Rule (`Specification/advanced/overloading.tex`, "Subtype Rule"). A refusal at load became a run with a value of the wrong type, at the types that every program uses. It bends no decision and can be undone by row 697's repair. It is the reserved point "which declaration a call runs, where it differs from the base", reached, as the skeptic lists it, and it is in no list for the curator.
+**What rung O made a program see, beyond its forks.** The plan's points 3 and 4 of "What a program sees differently" landed as told: the valid pair `pickFirst` at `ZZ64` loads (R-550, `tests/GenericBesidePlainReturnParam.fss`), and `pick(a: ZZ64) = 2` beside a generic `pick` loads unjudged (R-1044). One more, which the skeptic found and the plan did not tell him: `f(x: Number): ZZ32 = 1` beside `f(x: ZZ64): String = "s"`, refused at load on the base, loads after, and `f(3)` runs the second by P-46's numeral rule; so too at `RR64` (R-697, rewritten; `compile-ladder/rung-number-objects/SKEPTIC.md`, "Programs", `SkOvSubRet`). The pair breaks the Subtype Rule (`Specification/advanced/overloading.tex`, "Subtype Rule"). A refusal at load became a run with a value of the wrong type, at the types that every program uses. It bends no decision and can be undone by R-697's repair. It is the reserved point "which declaration a call runs, where it differs from the base", reached, as the skeptic lists it, and it is in no list for the curator.
 
 **The 163 expected-failure walk tests (O.worker.2).** The automatic permission check refused the worker's run of the base build's harness with `FORTRESS_HOME` set to it. The skeptic ran each of the 163 directly, on the old code through `old-fortress.sh` and on the new: 158 gave the same output, three differ in lists of overloads, one in a list's order, one in a race's counts (`XXXAtomicNestedReadsKeptWalk`); none moved between a refusal at load and a failure at run time (`SKEPTIC.md`, "The expected-failure tests"; F-375). Answered; nothing waits.
 
 **`XXXNativeHelperOwnUnsignedLongCompiled` (O.worker.3, O.skeptic.2).**
 - Landed: the program kept, its comment and its pinned message changed from `NN64->ZZ64` to `ZZ64->ZZ64` (`ProjectFortress/compiler_tests/XXXNativeHelperOwnUnsignedLongCompiled.test:3`). The plan's step 5 said to leave the test, while its step 4 removed the rewriter's clause that the message names, so the plan contradicted itself; the worker followed step 4. What a program sees: on the compiled path, a program's own type named `UnsignedLong` is no longer read as walk's object of `NN64`.
-- Not consequential: it repairs row 886's half and can be undone.
+- Not consequential: it repairs R-886's half and can be undone.
 
 **The specification's library chapter (O.worker.1, O.skeptic.1).**
 - Landed: the chapter that prints the api (`Specification/library/default-libraries.tex:27`) follows the five headers, so it now shows `value object ZZ32` and the others; `Specification/basic-lib/basic-integers.tex:16`, `:106` and `:229` still present `ZZ` as a trait, as `booleans.tex:80` presents `Boolean`, which the library declares a value object. So the specification shows `ZZ` both ways. The plan said only that the chapter "prints the api and follows it".
@@ -92,8 +92,8 @@ The record's section 3 gives run 2 forks 18 to 27: T1, O1 to O7, E1 and E2; O2 a
 - Not consequential.
 
 **E2, `=` and `=/=` at `RR32` under the prelude, recorded and not repaired. Was the stack overflow filed as a row?**
-- Landed: the stack overflow of `c = 0` for `c: RR32` is not a new row. Row 528, of climb batch 6.5b, already held `a = b` over `RR32` under the prelude with a mechanism that had gone stale (`AbstractMethodError`); rung E rewrote it with the stack overflow and named `compiler_tests/XXXNumeralEqualsRR32Compiled` beside its own `library_tests/XXXRR32EqualityRungV` (`REPORT.md`, decision 6). The plan's condition held: "each if no row holds it when you look". The check before the launch had said "No ledger row holds this defect" (`climb-batch-31-review.md`, B3): its search missed row 528.
-- Wider than the plan: `=/=` is refused at `RR64` too, which the worker met while trying a workaround. Row 1059 holds both types, and `compiler_tests/NumeralNotEqualsFloatCompiled.fss` asserts both refusals (`:7`, `:9`). The Effect is narrowed at `Specification/appendices/changes.tex:5433-5451`. The placeholder `NEW-E-2` went to another defect, row 1060.
+- Landed: the stack overflow of `c = 0` for `c: RR32` is not a new row. R-528, of climb batch 6.5b, already held `a = b` over `RR32` under the prelude with a mechanism that had gone stale (`AbstractMethodError`); rung E rewrote it with the stack overflow and named `compiler_tests/XXXNumeralEqualsRR32Compiled` beside its own `library_tests/XXXRR32EqualityRungV` (`REPORT.md`, decision 6). The plan's condition held: "each if no row holds it when you look". The check before the launch had said "No ledger row holds this defect" (`climb-batch-31-review.md`, B3): its search missed R-528.
+- Wider than the plan: `=/=` is refused at `RR64` too, which the worker met while trying a workaround. R-1059 holds both types, and `compiler_tests/NumeralNotEqualsFloatCompiled.fss` asserts both refusals (`:7`, `:9`). The Effect is narrowed at `Specification/appendices/changes.tex:5433-5451`. The placeholder `NEW-E-2` went to another defect, R-1060.
 - Not consequential as landed: it follows P-37's words, "no declaration is added to the compiler's prelude", with the two exceptions that P-37 names. Its other way would add a third exception to P-37. That is finding 1.
 
 **review.1, a team file edited with a `historical:` line that does not name it.** `d3095ca77f` edits `scala_src/typechecker/CoercionOracle.scala:602`; its message names `Functionals.scala` and `changes.tex` only. The gate had read that commit, so the message stays, and the rung's report names the file (`compile-ladder/rung-numeral-block-end/REPORT.md:7`). Nothing that a program does changes. The fault is in how the gather writes the line (process finding 5).
@@ -104,11 +104,11 @@ The record's section 3 gives run 2 forks 18 to 27: T1, O1 to O7, E1 and E2; O2 a
 
 ### 3. The measure: the declarations of the one library that the code generator refuses
 
-**Before run 2: 21, of 6 kinds,** measured by the base build's worker at 06:46 to 06:49 UTC on `/home/user/fortress-base36` (code of `7858d0e97b`), out `/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/batch31/measure36/measure.txt`: `refused declarations 21 | emitted (OK lines) 744 | component failures 0`. By kind: varargs 10 (nine 'Can't compile VarArgs yet' and `Stream`'s `WriteStream`, whose varargs methods give an `OptionUnwrapException` in `NamingCzar.jvmSignatureFor`), a type variable missing from the kind environment 4, 'Error trying to close method scope' 4, a closure class written twice 2, an intersection as a receiver 1. Before run 1 it was 24 (F-34). Run 1 took off the four of `label` and the one of the atomic expression, and two of those declarations now stop at a second wall, varargs (8 to 10), so 21 is the top of the record's 19 to 21. That figure is not in the record: F-34 and `PLAN.md:66` still give 24 and say that the count after rows 81 and 875 is not taken.
+**Before run 2: 21, of 6 kinds,** measured by the base build's worker at 06:46 to 06:49 UTC on `/home/user/fortress-base36` (code of `7858d0e97b`), out `/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/batch31/measure36/measure.txt`: `refused declarations 21 | emitted (OK lines) 744 | component failures 0`. By kind: varargs 10 (nine 'Can't compile VarArgs yet' and `Stream`'s `WriteStream`, whose varargs methods give an `OptionUnwrapException` in `NamingCzar.jvmSignatureFor`), a type variable missing from the kind environment 4, 'Error trying to close method scope' 4, a closure class written twice 2, an intersection as a receiver 1. Before run 1 it was 24 (F-34). Run 1 took off the four of `label` and the one of the atomic expression, and two of those declarations now stop at a second wall, varargs (8 to 10), so 21 is the top of the record's 19 to 21. That figure is not in the record: F-34 and `PLAN.md:66` still give 24 and say that the count after R-81 and R-875 is not taken.
 
 **After run 2: no stage measured it.** No agent of the run ran `codegen-measure.sh`: the name stands in six transcripts, each time in a listing or a read. The record gives the measure to "the coordinator or the post-batch reviewer in a scratch worktree" (`CLIMB-BATCH-31.md`, "The gate, and what it should show"). This review reads only. It is a step due (process finding 3). The measure can run on the landed tree as it is: `git apply --check explorations/compile-ladder/plan-31/probes/planner/measure-hacks.patch` prints nothing on `main`, and `NN32`'s two getters stand as the script's `sed` lines expect (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:264-265`). The patch's line `bl(oneBuiltin, "Float", "FRR64")` names a type that no longer exists; by reading it is harmless.
 
-**What the rungs' own runs show of row 819's four.** The four are the range operators over pairs and triples, `opr (x:(ZZ32,ZZ32)): : LeftRange[\(ZZ32,ZZ32)\] = x#` and its kin (`Library/FortressLibrary.fss:4454`, `:4455`, `:4497`, `:4498`; at `:4370`, `:4371`, `:4413`, `:4414` in the measure's tree). Each failed at its call of `#` on its one tuple operand: the measure's `run.txt` shows `INVOKESTATIC fortress/FortressLibrary.postfix #` with one value on the stack and `MAXSTACK = 1`. Rung T's repair 5 is that call.
+**What the rungs' own runs show of R-819's four.** The four are the range operators over pairs and triples, `opr (x:(ZZ32,ZZ32)): : LeftRange[\(ZZ32,ZZ32)\] = x#` and its kin (`Library/FortressLibrary.fss:4454`, `:4455`, `:4497`, `:4498`; at `:4370`, `:4371`, `:4413`, `:4414` in the measure's tree). Each failed at its call of `#` on its one tuple operand: the measure's `run.txt` shows `INVOKESTATIC fortress/FortressLibrary.postfix #` with one value on the stack and `MAXSTACK = 1`. Rung T's repair 5 is that call.
 - `compiler_tests/PostfixOperatorTupleOperandCompiled` compiles and runs `opr (x: (ZZ32, ZZ32))!! : ZZ32 = x!`, the library's shape at a pair, and the skeptic's `S4b` a postfix operator of a call's result and of a nested pair.
 - No test applies an operator to a triple operand; the library's two triple forms take the same code path, by reading.
 - No test compiles a declaration of the one library, and the library's forms return a `LeftRange` at a tuple instance, which no test builds. So by the tests the first wall of the four is gone, and the record's 17 is within reach; whether each declaration then compiles is not shown.
@@ -204,24 +204,24 @@ No departure from a decision of the curator's landed. One finding would change a
 
 **Finding 1. Fork E2: until the switch-over, the compiled path and walk give different answers for `=` and `=/=` at `RR32`, and for `=/=` at `RR64`; repairing that before the switch-over needs a third exception to P-37.**
 - What is so:
-  - Compiled against the prelude: `c = 0` for `c: RR32` overflows the stack (row 528), and `c =/= 0` at `RR32`, and `r =/= 0` for `r: RR64`, are refused, 'Could not check call to operator NE' (row 1059). Walk answers `true` and `false` at `RR32` (`tests/NumeralEqualsNumberWalk.fss:14`, `tests/NotEqualNumeral.fss:14`); at `RR64` the one library declares `=/=` (`Library/FortressLibrary.fss:427`), by reading.
+  - Compiled against the prelude: `c = 0` for `c: RR32` overflows the stack (R-528), and `c =/= 0` at `RR32`, and `r =/= 0` for `r: RR64`, are refused, 'Could not check call to operator NE' (R-1059). Walk answers `true` and `false` at `RR32` (`tests/NumeralEqualsNumberWalk.fss:14`, `tests/NotEqualNumeral.fss:14`); at `RR64` the one library declares `=/=` (`Library/FortressLibrary.fss:427`), by reading.
   - The cause is in three places of the prelude: `trait RR32` declares only its two numeral coercions (`CompilerBuiltin.fss:955-958`), the prelude's `RR64` declares no `=/=` (`:893-953`), and `Equality`'s `=` calls `===` (`Library/CompilerAlgebra.fss:26`), whose declaration at `RR32` calls `=` (`Library/CompilerLibrary.fss:67`).
   - The record told him of `=/=` at `RR32` on 16 November, and the check before the launch added `=` at `RR32`. `=/=` at `RR64` is new from rung E.
-  - Each gap ends at the switch-over, when the one library's `RR32` and `RR64`, which declare `=` and `=/=` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:108-111`, `Library/FortressLibrary.fss:425-427`), become the compiled path's; the three expected-failure tests then turn red, as row 1059 says. No line of microGPT is compiled against the prelude.
+  - Each gap ends at the switch-over, when the one library's `RR32` and `RR64`, which declare `=` and `=/=` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:108-111`, `Library/FortressLibrary.fss:425-427`), become the compiled path's; the three expected-failure tests then turn red, as R-1059 says. No line of microGPT is compiled against the prelude.
 - What it changes: P-37: "no declaration is added to the compiler's prelude ... There are two exceptions, each so that both paths do the same before the switch-over": the numerals, and the built-in number types' form of P-178. His words of 2026-11-08 and 2026-11-09, which P-178's history quotes, ask that the two paths "have the exact same behavior before we get to the switchover". The landed default keeps P-37's words; the other way extends P-37.
 - Options:
-  - **1a. As landed: P-37 as written.** The paths differ at `RR32` and `RR64` until the switch-over, held by rows 528 and 1059 and three expected-failure tests. Costs nothing; the prelude stays a bootstrap with no new declaration.
+  - **1a. As landed: P-37 as written.** The paths differ at `RR32` and `RR64` until the switch-over, held by R-528 and R-1059 and three expected-failure tests. Costs nothing; the prelude stays a bootstrap with no new declaration.
   - **1b. A third exception to P-37: `=` and `=/=` for the prelude's `RR32`, and `=/=` for its `RR64`, each going with the prelude.** A small rung in `CompilerBuiltin.fss` and `.fsi` (this run's smallest rung with its skeptic wrote 0.73M), which turns the three tests plain; the paths then agree before the switch-over at these two types.
 - How they weigh: 1a keeps the rule that the prelude gains nothing, at the price of a difference that only programs compiled against the prelude meet, until it goes. 1b follows his principle of the same behaviour before the switch-over, and opens P-37 to an exception that is not of a design but of two operators; more such gaps would ask for the same.
 - Recommended: 1a, as landed. The gap is the prelude's own, it ends with the prelude, and its tests mark the place.
 
 ### Findings for the record, with no decision of his changed
 
-- **Rung O made walk load a pair that it refused, at the five types (row 697), and no list tells him.** The plan told him of rows 550 and 1044 at the five types; the skeptic found the third case (section 2). The reserved points that O reached are in the batch record's "Points to report" and in no list for him (Part 4).
+- **Rung O made walk load a pair that it refused, at the five types (R-697), and no list tells him.** The plan told him of R-550 and R-1044 at the five types; the skeptic found the third case (section 2). The reserved points that O reached are in the batch record's "Points to report" and in no list for him (Part 4).
 - **Rung T's convention boxes a pair index through a generic trait's type** (section 2, T1). By reading only; a question for the array and unboxing work, not a cost that anything measures today.
 - **Five sentences of the plan or its check were not what landed:**
   - rung O's step 5, "leave it", against its own step 4 (`XXXNativeHelperOwnUnsignedLongCompiled`);
-  - fork E2's "a new row" for `c = 0` at `RR32`, which row 528 held, and the check's "No ledger row holds this defect";
+  - fork E2's "a new row" for `c = 0` at `RR32`, which R-528 held, and the check's "No ledger row holds this defect";
   - fork E2's scope, which left out `=/=` at `RR64`;
   - rung T's files, which named `NamingCzar.java`, not edited, and not the class loader, edited;
   - the check's time model of three workers at once, where the script runs two agents at a time.
@@ -237,17 +237,17 @@ No departure from a decision of the curator's landed. One finding would change a
   - P-166 (`POSITIONS.md:100`): "The library declares `value object BigNum extends ZZ` (`LibraryBuiltin/FortressBuiltin.fss:544`, `.fsi:196`), so every `ZZ` value is a value object". `BigNum` is gone; `ZZ` is itself a value object (`Library/FortressLibrary.fss:1170`). The conclusion stands; its ground is now the merge.
   - P-162 (`POSITIONS.md:72`) and P-165 (`:99`) name `Float`'s power, brackets and `^` as declarations; they are `RR64`'s now. A respelling, no change of meaning.
 - **FACTS, false and not reworded:**
-  - F-257 (`FACTS.md:241`): "rows 539, 550 and 779 hold valid pairs that walk refuses". Row 550 is fixed.
-  - F-34 (`FACTS.md:38`): "the count on code with rows 81 and 875 fixed is not taken". It was taken before run 2, 21 (section 3); after run 2 it is not taken.
+  - F-257 (`FACTS.md:241`): "R-539, R-550 and R-779 hold valid pairs that walk refuses". R-550 is fixed.
+  - F-34 (`FACTS.md:38`): "the count on code with R-81 and R-875 fixed is not taken". It was taken before run 2, 21 (section 3); after run 2 it is not taken.
   - F-240 (`FACTS.md:110`): the clause "that time is not of one span with the whole stage, which rung runs of the same night timed longer, so it shows no fall since climb batch 31's gate" was written for a fall; the gate's figure is a rise, about 85 s against about 75 s (the commit stage's note).
-  - F-140 (`FACTS.md:224`): 'got type Long' in row 527's message. The row reads 'got type ZZ64' since `12292add28` of 2026-11-09. This landing did not make it false, and no landing reworded it.
+  - F-140 (`FACTS.md:224`): 'got type Long' in R-527's message. The row reads 'got type ZZ64' since `12292add28` of 2026-11-09. This landing did not make it false, and no landing reworded it.
 - **PLAN:**
   - "Next" (`PLAN.md:13`): run 1's record-landing and his word on forks O3 and O4 "before run 2 is launched".
   - Phase 4's line of the batch (`PLAN.md:53`): run 2 "was launched".
   - F-34's line (`PLAN.md:66`): 24 declarations, and "its record expects 19 to 21".
   - Items 97 and 98 under his answers (`PLAN.md:147-148`): forks O3 and O4 landed at their defaults; he reviews them now.
 - **The review queue:** items 516 and 519 say "Landed: Nothing" (`review-queue.md:556`, `:1209`); rung O landed both defaults. Item 572 cites `Library/FortressLibrary.fss:291-294`, which still holds.
-- **The ledger:** row 697 holds the case at the five types (rewritten); rows 1054 to 1060 are filed. Nothing further owed.
+- **The ledger:** R-697 holds the case at the five types (rewritten); R-1054, R-1055, R-1056, R-1057, R-1058, R-1059, R-1060 are filed. Nothing further owed.
 
 ## Part 2. Did the practice hold
 
@@ -277,11 +277,11 @@ Numbered for the coordinator, who improves the batch script and the practice fro
 1. **The commit stage's check of `.claude/` reads every commit since the base, not the batch's own,** so a skill update that lands on `main` during a run becomes six false items (section 7). Proposed (mine): the check reads the batch's own commits, from the gather's `headBefore` to the commit stage's head (`git diff --name-only <gather.headBefore> HEAD -- .claude/`), or the hashes that the gather, the review and the commit stage return; step 2's check of footers and `historical:` lines reads the same range; and line 1949 makes an item only of a path that range prints.
 2. **A skill update landed under a running batch, so its agents read two versions of the skill, and one a mix** (section 7). It was his word to launch; nothing was misled that the transcripts show. Proposed (mine): when a batch runs beside the record-landing workflow, that workflow's skill step waits for the batch's gather to start, at the price of the workflow's end; or the boot note says which agents read which text.
 3. **The batch's measure had no owner that ran, a second time** (section 3; process finding 4 of run 1). The base build's worker took it before run 2 because the coordinator gave it the task. Proposed (mine), as before: the measure is a step of the coordinator's routing right after each landing, written in the boot note, in a scratch worktree seeded from a build of the landed head (about 3.5 minutes after the build).
-4. **The reserved points that a rung reached go into the batch record's "Points to report" and not onto the review list.** Rung O reached three: messages that differ, which `+` runs for `(3.0 asif RR64) + 17`, and an overloading that loads where the base refused it (row 697). `references/batch.md`, "Reserved points and repairs": "the point goes on the review list". Proposed (mine): the gather files each reached reserved point that changes what a program does or accepts as an item, in the group of the batch in `PLAN.md`.
+4. **The reserved points that a rung reached go into the batch record's "Points to report" and not onto the review list.** Rung O reached three: messages that differ, which `+` runs for `(3.0 asif RR64) + 17`, and an overloading that loads where the base refused it (R-697). `references/batch.md`, "Reserved points and repairs": "the point goes on the review list". Proposed (mine): the gather files each reached reserved point that changes what a program does or accepts as an item, in the group of the batch in `PLAN.md`.
 5. **A folded rung commit's `historical:` line is the worker's, and missed the skeptic's team file** (review.1). Proposed (mine): the gather writes the line from the patch, `git diff --name-only` of the branch filtered to the paths that `a874948ac` holds.
 6. **The estimate took its per-role figures from a run on another tier,** and its time model assumed three workers at once (section 5). Proposed (mine): an estimate takes each role's figure from the last run on the same tier, now this one (rung 0.43M to 0.61M, skeptic 0.31M to 0.46M, gather 0.46M, review 0.45M, gate 0.14M, commit 0.13M on Opus), and its time from the script's two agents at a time.
 7. **A plan's "leave it" contradicted a later step of the same section** (`XXXNativeHelperOwnUnsignedLongCompiled`). Proposed (mine): the check before the launch reads each "leave" and "Not" of a section against the section's own steps.
-8. **The check before the launch searched the ledger for a defect by its symptom and missed the row that held it under an older one** (row 528). Proposed (mine): the check runs `ledger-find` on the type and the operator, as `RR32 =`, before it writes "no row".
+8. **The check before the launch searched the ledger for a defect by its symptom and missed the row that held it under an older one** (R-528). Proposed (mine): the check runs `ledger-find` on the type and the operator, as `RR32 =`, before it writes "no row".
 9. **Of run 1's findings:** 1 (a reserve for rulings) held, unspent; 2 (the second gate's reach) did not arise; 3 (`OverloadReturnObjectDomain.fss:26`) is still untraced, and the gate was green; 4 (the measure's owner) is finding 3 here; 5 (a fork's reason checked by a program) held where it applied: the check before the launch ran the reproducers and O7's `asif` program; 6 (the attached file) was fixed during the run by run 1's skill update; 7 (the manifest's order) held, T, O, E; 8 (the sentence for a second launch) did not arise; 9 (the specification built twice) held, built once; 10 (the tool faults): `atomic_runs` was fixed before the launch, and the harness's 'Saw failure' with no exit code stands.
 
 ### Misses, by kind
@@ -291,20 +291,20 @@ Numbered on from `batch-31-review.md`'s 1212.
 Found before the launch or inside the batch:
 - **The planner's text wrong, caught before landing:**
   - 1213, rung O's step 5 against its step 4 (rung O and its skeptic);
-  - 1214, fork E2's new row, which row 528 held (rung E);
+  - 1214, fork E2's new row, which R-528 held (rung E);
   - 1215, fork E2's scope, `=/=` at `RR64` (rung E);
   - 1216, rung T's files: the class loader needed, `NamingCzar.java` not (rung T).
 - **A defect of a change, caught before landing:**
   - 1217, T's `genericMethodTakesOneParameter` at a name whose generic declarations differ in arity (T's skeptic);
   - 1218, T's bridge given a duplicate twin by the class loader in a generic template, and the twin's test that misread a component named `Tuple…` (rung T itself);
   - 1219, E's range walker, which let a numeral out of range after a declaration compile and die (E's skeptic);
-  - 1220, three measured forms of rows 1014 and 1030 with no test (E's skeptic).
-- **A defect of the tree found and filed, not the batch's:** 1221 to 1227, rows 1054 to 1060: four by T's skeptic, one by O's skeptic, two by rung E.
-- **A defect of the tree that the change widened, recorded:** 1228, row 697 at the five types (O's skeptic).
+  - 1220, three measured forms of R-1014 and R-1030 with no test (E's skeptic).
+- **A defect of the tree found and filed, not the batch's:** 1221 to 1227, R-1054, R-1055, R-1056, R-1057, R-1058, R-1059, R-1060: four by T's skeptic, one by O's skeptic, two by rung E.
+- **A defect of the tree that the change widened, recorded:** 1228, R-697 at the five types (O's skeptic).
 - **A report that said what was not so:**
   - 1229, T's rewritten Effect, "one such instance" (T's skeptic);
-  - 1230, T's precedent, the object factory "already right" (T's skeptic; row 1055);
-  - 1231, O's hand-over without four FACTS entries, and rows 928 and 880 at stale lines (O's skeptic);
+  - 1230, T's precedent, the object factory "already right" (T's skeptic; R-1055);
+  - 1231, O's hand-over without four FACTS entries, and R-928 and R-880 at stale lines (O's skeptic);
   - 1232, E's count of the join's walkers, five where there are six (E's skeptic);
   - 1233, the gather's list of FACTS entries that name the removed objects, short of F-24, F-122, F-305 and F-327, and F-378's and F-379's claims (the review);
   - 1234, F-310, wrong at the base (the review).
@@ -315,7 +315,7 @@ Found by this review:
 - 1240, the six false `skill-touched` items and the script's range (section 7);
 - 1241, the measure after run 2 not taken, and 21 not in the record (section 3);
 - 1242, the reserved points that O reached in no list for him (section 2);
-- 1243, rows 1054 to 1060 and forks T1, O6, O7, E1 and E2 with no home; items 516 and 519 still "Landed: Nothing" (Part 4);
+- 1243, R-1054, R-1055, R-1056, R-1057, R-1058, R-1059, R-1060 and forks T1, O6, O7, E1 and E2 with no home; items 516 and 519 still "Landed: Nothing" (Part 4);
 - 1244, P-68, P-166, F-257, F-34 and F-240, and four lines of PLAN (Part 1);
 - 1245, the skill read in two versions during the run (section 7);
 - 1246, the estimate's tier and time model (section 5);
@@ -331,20 +331,20 @@ The sentences of `fortress-repo` that the landing makes false, read on `main` at
 **False:**
 1. `references/compiler.md:22`: "Number natives: walk's glue classes, in `interpreter/glue/prim/` (`Int.java`, `Long.java`)." They are `ZZ32.java` and `ZZ64.java`.
 2. `references/compiler.md:99`: "or a parameter or `self` the type `UnsignedLong` (the one library's object that extends `NN64`) ... A result declared `UnsignedLong` gets none. `self` gets a transfer helper only in a method of one of these four types itself." The rewriter's `UnsignedLong` clause is gone (`compiler/BuiltinPrimitiveRewriter.java:189`): the types are three, `NN32`, `NN64` and `Char`.
-3. `references/compiler.md:112`: "The body block of a function with a declared return type dies at run time, with `NoClassDefFoundError: fortress/CompilerBuiltin$v`, in two cases ... (ledger rows 1014, 1030). Bind each such numeral to a typed variable first". Both run. What stays is the same block bound with no declared type: a later conversion dies (row 1060); declare the binding's type.
-4. `references/interpreter.md:81`: "So it refuses a valid pair over a trait that comprises one object, as `pickFirst[\T extends Number\](a: T, b: T): T` beside `pickFirst(a: ZZ64, b: ZZ64): ZZ64`, where `ZZ64` comprises the one object `Long` (ledger row 550)." The pair loads now (row 550 fixed); the sentence's first half holds for a program's own trait that comprises one object.
+3. `references/compiler.md:112`: "The body block of a function with a declared return type dies at run time, with `NoClassDefFoundError: fortress/CompilerBuiltin$v`, in two cases ... (ledger R-1014, R-1030). Bind each such numeral to a typed variable first". Both run. What stays is the same block bound with no declared type: a later conversion dies (R-1060); declare the binding's type.
+4. `references/interpreter.md:81`: "So it refuses a valid pair over a trait that comprises one object, as `pickFirst[\T extends Number\](a: T, b: T): T` beside `pickFirst(a: ZZ64, b: ZZ64): ZZ64`, where `ZZ64` comprises the one object `Long` (ledger R-550)." The pair loads now (R-550 fixed); the sentence's first half holds for a program's own trait that comprises one object.
 5. `references/interpreter.md:121`: "`RR64` and `Float`, the library's object that extends `RR64`, in `double`". `RR64` alone.
 6. `references/interpreter.md:127`: "the library's objects that extend number types, not the glue classes of the same names: `Int` (`ZZ32`) in `int`, `Long` (`ZZ64`) and `UnsignedLong` (`NN64`) in `long`, and `BigNum` (`ZZ`) in `BigInteger`." The five types are the objects now, and the first list already carries each of them, so this bullet has nothing left to name (F-379).
-7. `references/interpreter.md:141`: "So a program's object that extends `ZZ32` loads. A call of a method of `ZZ32` that binds a helper then stops with 'getInt not implemented for FOrdinaryObject' (ledger row 551)." It is refused at load, 'Attempt to extend object type ZZ32'. The sentence's rule, that walk reads the type that declares the method, holds for `JavaBufferedWriter` (row 928).
+7. `references/interpreter.md:141`: "So a program's object that extends `ZZ32` loads. A call of a method of `ZZ32` that binds a helper then stops with 'getInt not implemented for FOrdinaryObject' (ledger R-551)." It is refused at load, 'Attempt to extend object type ZZ32'. The sentence's rule, that walk reads the type that declares the method, holds for `JavaBufferedWriter` (R-928).
 8. `references/interpreter.md:147`: "`Int.overflow()` in `interpreter/glue/prim/Int.java`". `ZZ32.overflow()` in `ZZ32.java`.
 9. `references/library.md:39`: "`RR64`'s `opr |\self/|`, `opr |/self\|` and `truncate` answer `ZZ64`, because they call `Float`'s natives ... (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:184-191`)." They are `RR64`'s own bindings, `Library/FortressLibrary.fss:540-547`.
 
 **Incomplete, on no list:**
-- `references/revival-changes.md`, "Numbers": seven of the eight number types are value objects in the one library; a program's own number type extends `Number`, and an object below one of the seven is refused at load (F-379); the compiler's prelude keeps open traits until fork H2 (row 1003).
-- `references/interpreter.md`, "What walk checks": at the five types, a plain pair that breaks the Subtype Rule loads (row 697) and a plain declaration with no written return type is not judged (row 1044); a valid generic-beside-plain pair whose generic result is a tuple that holds the type parameter is refused (row 1058); two generic dotted methods of one name that differ in their number of parameters fail at a call (row 1057); a `typecase` arm at `Int`, `Long`, `Float`, `BigNum` or `UnsignedLong` takes every value (row 959).
+- `references/revival-changes.md`, "Numbers": seven of the eight number types are value objects in the one library; a program's own number type extends `Number`, and an object below one of the seven is refused at load (F-379); the compiler's prelude keeps open traits until fork H2 (R-1003).
+- `references/interpreter.md`, "What walk checks": at the five types, a plain pair that breaks the Subtype Rule loads (R-697) and a plain declaration with no written return type is not judged (R-1044); a valid generic-beside-plain pair whose generic result is a tuple that holds the type parameter is refused (R-1058); two generic dotted methods of one name that differ in their number of parameters fail at a call (R-1057); a `typecase` arm at `Int`, `Long`, `Float`, `BigNum` or `UnsignedLong` takes every value (R-959).
 - `references/compiler.md`, the traps of the compiled path:
-  - an object's method overloaded at a pair and at another type fails verification (row 1054); an object whose one value parameter is a pair dies in its constructor (row 1055); a generic operator over a type parameter applied to a tuple dies at the call (row 1056);
-  - until the switch-over, `=/=` at `RR32` and `RR64` is refused (row 1059), and `=` at `RR32` overflows the stack (row 528); compare an `RR64` with `NOT (r = 0)`;
+  - an object's method overloaded at a pair and at another type fails verification (R-1054); an object whose one value parameter is a pair dies in its constructor (R-1055); a generic operator over a type parameter applied to a tuple dies at the call (R-1056);
+  - until the switch-over, `=/=` at `RR32` and `RR64` is refused (R-1059), and `=` at `RR32` overflows the stack (R-528); compare an `RR64` with `NOT (r = 0)`;
   - a compiled method's JVM parameters follow its declaration, with two bridges (F-378): for a reader of a `VerifyError` at a tuple parameter.
 
 **Sentences that hold, met by the batch:** `references/revival-changes.md:56`, "`m[i, j]` passes the pair `(i, j)` as one index"; `:44`, "a type that extends `StandardTotalOrder` and runs compiled declares its own `MIN` and `MAX`, as the integer types, `QQ` and `RR64` do" (`Library/FortressLibrary.fss:881-882`, `:993-994`, `:1102-1103`, `:1209-1210`, `:447-449`); `:116`, on `u = 0` at `NN32` on both paths.
@@ -356,30 +356,30 @@ The routing check of the manual's "After the landing: the coordinator's routing"
 **Items for him: each true one has a home.** The eight entries of the rungs and the review (T.worker.1, T.skeptic.1, O.worker.1 to .3, O.skeptic.1 and .2, review.1) are five lines of `PLAN.md:864-872`, "Climb batch 31b, listed for his review"; a worker's and its skeptic's entry on one question share a line. The six `skill-touched` items are false and need no home; filing none of them is the routing's answer.
 
 **Open rows.**
-- With a home: 1003 and 866 (item 577 and fork H2), 1000 (item 518, row 330 with P-68's rung), 551, 959 (the list for the batch after, 2; item 519), 1044, 528 (`PLAN.md:82`, the prelude's defects that retire with it), 886, 237, and the rows rewritten only for their cited lines (698, 928, 880, 863, 330, 887, 350, 525).
+- With a home: 1003 and 866 (item 577 and fork H2), 1000 (item 518, R-330 with P-68's rung), 551, 959 (the list for the batch after, 2; item 519), 1044, 528 (`PLAN.md:82`, the prelude's defects that retire with it), 886, 237, and the rows rewritten only for their cited lines (698, 928, 880, 863, 330, 887, 350, 525).
 - **Seven have no line of their own in `PLAN.md` or `review-queue.md`:** 1054 to 1060. Owed (the homes are mine):
-  - rows 1054, 1055 and 1056, the tuple's forms that still fail compiled: the list for the batch after, item 4, "in the code that T leaves", beside rows 540 and 818;
-  - rows 1057 and 1058, walk's: a parked line beside rows 697 and 1044, for the next rung on walk's load check;
-  - row 1059: `PLAN.md:82`, beside rows 528 and 529, the prelude's defects that retire with it;
-  - row 1060: the list for the batch after, item 6, the checker's smaller gaps.
-- Row 697 has an old home (`PLAN.md:303`, the candidates of item 18), which does not say that it now reaches the five number types.
+  - R-1054, R-1055 and R-1056, the tuple's forms that still fail compiled: the list for the batch after, item 4, "in the code that T leaves", beside R-540 and R-818;
+  - R-1057 and R-1058, walk's: a parked line beside R-697 and R-1044, for the next rung on walk's load check;
+  - R-1059: `PLAN.md:82`, beside R-528 and R-529, the prelude's defects that retire with it;
+  - R-1060: the list for the batch after, item 6, the checker's smaller gaps.
+- R-697 has an old home (`PLAN.md:303`, the candidates of item 18), which does not say that it now reaches the five number types.
 
 **Record defaults.** The record gives its forks to the queue as new items after the landing (`CLIMB-BATCH-31.md`, "After the landing"). Run 1's are item 578 and the items it names.
 - **Forks T1, O6, O7, E1 and E2 have no item.** Owed: one item, as 578 is for run 1, with each default as landed and its section-2 line here; E2 with finding 1.
 - Forks O1, O3 and O4 are items 516, 518 and 519; items 516 and 519 still say "Landed: Nothing" (Part 1).
 - Fork H2 is item 577; it stays open.
 
-**The reserved points that rung O reached, owed as one line for him:** a refusal at load that became a run of a pair that breaks the Subtype Rule at the five types (row 697); the `+` that `(3.0 asif RR64) + 17` runs, the object's and not the trait's, with the same value; the messages 'Attempt to extend object type ZZ32', 'Float is undefined.' and the compiled 'ZZ64->ZZ64 ...', and a list of overloads one line shorter.
+**The reserved points that rung O reached, owed as one line for him:** a refusal at load that became a run of a pair that breaks the Subtype Rule at the five types (R-697); the `+` that `(3.0 asif RR64) + 17` runs, the object's and not the trait's, with the same value; the messages 'Attempt to extend object type ZZ32', 'Float is undefined.' and the compiled 'ZZ64->ZZ64 ...', and a list of overloads one line shorter.
 
 **The lines that the lists lack, for a record writer to file:**
-- "Rows 1054, 1055 and 1056 of climb batch 31b's rung T, told: on the compiled path an object's method overloaded at a pair and at another type fails verification, an object whose one value parameter is a pair dies in its constructor, and a generic operator over a type parameter applied to a pair dies at the call. Default: with rows 540 and 818, item 4 of the list for the batch after (`coordinator/CLIMB-BATCH-31.md`, "For the batch after, in this order"). Evidence: `compile-ladder/rung-tuple-parameter/SKEPTIC.md`, "Corrections", 1."
-- "Rows 1057 and 1058 of climb batch 31b, told: under walk two generic dotted methods of one name that differ in their number of parameters fail at a call, and a valid generic-beside-plain pair whose generic result is a tuple that holds the type parameter is refused at load. Default: parked, for the next rung on walk's load check."
-- "Row 1059 of climb batch 31b's rung E, told: until the switch-over the prelude's `RR32` and `RR64` declare no `=/=`. Default: retires with the prelude, beside rows 528 and 529; finding 1 of `reviews/batch-31b-review.md` asks whether P-37 takes an exception."
-- "Row 1060 of climb batch 31b's rung E, told: compiled, a numeral that ends a block after a local declaration, bound with no declared type, keeps its numeral type. Default: with the checker's smaller gaps, item 6 of the list for the batch after."
+- "R-1054, R-1055 and R-1056 of climb batch 31b's rung T, told: on the compiled path an object's method overloaded at a pair and at another type fails verification, an object whose one value parameter is a pair dies in its constructor, and a generic operator over a type parameter applied to a pair dies at the call. Default: with R-540 and R-818, item 4 of the list for the batch after (`coordinator/CLIMB-BATCH-31.md`, "For the batch after, in this order"). Evidence: `compile-ladder/rung-tuple-parameter/SKEPTIC.md`, "Corrections", 1."
+- "R-1057 and R-1058 of climb batch 31b, told: under walk two generic dotted methods of one name that differ in their number of parameters fail at a call, and a valid generic-beside-plain pair whose generic result is a tuple that holds the type parameter is refused at load. Default: parked, for the next rung on walk's load check."
+- "R-1059 of climb batch 31b's rung E, told: until the switch-over the prelude's `RR32` and `RR64` declare no `=/=`. Default: retires with the prelude, beside R-528 and R-529; finding 1 of `reviews/batch-31b-review.md` asks whether P-37 takes an exception."
+- "R-1060 of climb batch 31b's rung E, told: compiled, a numeral that ends a block after a local declaration, bound with no declared type, keeps its numeral type. Default: with the checker's smaller gaps, item 6 of the list for the batch after."
 - "Forks T1, O6, O7, E1 and E2 of climb batch 31's record, run 2, taken at their defaults on his word of 2026-11-17 06:39 UTC. Default: as landed (`reviews/batch-31b-review.md`, section 2)."
-- "Rung O of climb batch 31b, the reserved points reached, told: walk now loads `f(x: Number): ZZ32` beside `f(x: ZZ64): String`, which it refused, and `f(3)` gives the `String` (row 697); `(3.0 asif RR64) + 17` runs `RR64`'s own `+`, with the same value; three messages changed. Default: as landed; row 697's repair stays with walk's load check."
+- "Rung O of climb batch 31b, the reserved points reached, told: walk now loads `f(x: Number): ZZ32` beside `f(x: ZZ64): String`, which it refused, and `f(3)` gives the `String` (R-697); `(3.0 asif RR64) + 17` runs `RR64`'s own `+`, with the same value; three messages changed. Default: as landed; R-697's repair stays with walk's load check."
 
-**The steps routed from run 1, still owed:** review-routed.2 of run 1's merged-diff review, row 1049's expected-failure walk test, which run 2's gather did not hold (`compile-ladder/climb-batch-31b/RECORD.md:265`); judge-gate.3's trace of `compiler_tests/OverloadReturnObjectDomain.fss:26`.
+**The steps routed from run 1, still owed:** review-routed.2 of run 1's merged-diff review, R-1049's expected-failure walk test, which run 2's gather did not hold (`compile-ladder/climb-batch-31b/RECORD.md:265`); judge-gate.3's trace of `compiler_tests/OverloadReturnObjectDomain.fss:26`.
 
 **PLAN lines that the batch built or made stale, FACTS, POSITIONS and the review queue:** Part 1, "Corrections owed in the record". **The skill:** Part 3. **The manual and the script:** process findings 1 to 8.
 
@@ -387,15 +387,15 @@ The routing check of the manual's "After the landing: the coordinator's routing"
 
 **The record's list, "For the batch after, in this order"** (`CLIMB-BATCH-31.md:563-572`), and what this landing changes in each:
 1. The prelude's half of the merge, a probe of way (a) and its rung (item 577). It is now the whole of P-178 that is left. Since run 2, walk and the compiled path differ in the five types' form, where before both had traits (section 1).
-2. Row 959. The merge added the five removed names to it; its weight grows, since a program written before the merge that names `Int` in an arm now gets a wrong answer with no message.
-3. The missing type environment (rows 812 and 822): unchanged, 4 of the 21.
-4. Rows 540 and 818, "in the code that T leaves". T has landed, and rows 1054, 1055 and 1056 stand in the same file, near T's members (an object's dispatch method, the object factory, `forOpExpr`); the planner can weigh them with item 4.
-5. The stable order of the code generator's output (row 996): unchanged.
-6. The checker's smaller gaps: row 1060 joins them.
-7. Row 1035; row 571 is fixed (run 1's rung M), so only row 1035 stands.
+2. R-959. The merge added the five removed names to it; its weight grows, since a program written before the merge that names `Int` in an arm now gets a wrong answer with no message.
+3. The missing type environment (R-812 and R-822): unchanged, 4 of the 21.
+4. R-540 and R-818, "in the code that T leaves". T has landed, and R-1054, R-1055 and R-1056 stand in the same file, near T's members (an object's dispatch method, the object factory, `forOpExpr`); the planner can weigh them with item 4.
+5. The stable order of the code generator's output (R-996): unchanged.
+6. The checker's smaller gaps: R-1060 joins them.
+7. R-1035; R-571 is fixed (run 1's rung M), so only R-1035 stands.
 8. Varargs and the class written twice: unchanged; varargs is 10 of the 21.
 
-**Item 572: the self-typed order traits at an object instance (rows 1051, 1050 and 1052). Does run 2's landing make it nearer?**
+**Item 572: the self-typed order traits at an object instance (R-1051, R-1050 and R-1052). Does run 2's landing make it nearer?**
 - What was a prediction is now the tree: `ZZ32`, `ZZ64`, `NN64` and `ZZ` are value objects that extend `Integral[\T\]`, and so `StandardTotalOrder[\T\]`, directly (`Library/FortressLibrary.fss:846`, `:951`, `:1063`, `:1170`), whose `MIN`, `MAX` and `MINMAX` keep the conditional with `self` in one arm (`:291-294`). `NN32` had this form before (`FortressBuiltin.fss:262`). Each type declares its own `MIN`, `MAX` and `MINMAX` (`FortressLibrary.fss:881-883`, `:993-995`, `:1102-1104`, `:1209-1211`), so no call reaches the trait's three bodies; their class is still loaded and verified whole.
 - It is no nearer in time. The compiled path compiles no part of the one library, so no run shows the failure, and the prelude's `StandardTotalOrder` has only abstract members (`Library/CompilerAlgebra.fss:17-23`), so fork H2's rung in the prelude does not meet it either. It is met at the first compiled run against the one library: the switch-over's single landing under the approved order, or the first compiled program on the second set of value classes under the other order. So its place follows item 512.
 
@@ -410,7 +410,7 @@ The routing check of the manual's "After the landing: the coordinator's routing"
 - I read the run's transcripts through scripts and the journal's results. For run 1's record-landing and the preparation, I read only the transcripts' labels, times, models, first messages and writes. I read the coordinating session's transcript for its own writes by time, and for the turns of the go, the launch and his messages during the run.
 - A workflow's journal holds no times. The run's times are the agents' first and last records, the commits' times and the files' times.
 - These are by reading, not run:
-  - that the checker refuses the pair of row 697 at the five types and the plain declaration of row 1044 (section 1);
+  - that the checker refuses the pair of R-697 at the five types and the plain declaration of R-1044 (section 1);
   - that a pair index through a generic trait's type allocates one tuple at each call (section 2, T1);
   - that the library's triple range operators take T's repaired path, and that rung O may move the measure (section 3);
   - that a compiled run against the one library meets the prelude probe's wall for the five objects, and that `StandardTotalOrder`'s class fails verification at them (Part 5).
@@ -421,14 +421,14 @@ The routing check of the manual's "After the landing: the coordinator's routing"
 ## The steps due before the batch after
 
 1. **The landing's own steps** (`references/batch.md`, "The landing"): the batch's to-dos swept from the shared task list (tasks 23 to 32 were still there at 10:16), and each decision named in one line.
-2. **The routing that no list holds yet** (Part 4): the lines for rows 1054 to 1060; one review-queue item for forks T1, O6, O7, E1 and E2; items 516 and 519 answered as landed; items 97 and 98 answered as landed; the line of rung O's reserved points; PLAN's four lines. File none of the six `skill-touched` items.
+2. **The routing that no list holds yet** (Part 4): the lines for R-1054, R-1055, R-1056, R-1057, R-1058, R-1059, R-1060; one review-queue item for forks T1, O6, O7, E1 and E2; items 516 and 519 answered as landed; items 97 and 98 answered as landed; the line of rung O's reserved points; PLAN's four lines. File none of the six `skill-touched` items.
 3. **The record's corrections** (Part 1): P-68, P-166, and the respelling of P-162 and P-165; F-257, F-34, F-240 and F-140.
 4. **The measure on the landed tree:** `explorations/compile-ladder/plan-31/probes/planner/codegen-measure.sh <scratch-worktree> <out-dir>`, once, in a scratch worktree seeded from a build of `00dd16a891`; the patch applies. Expected 17 if T's four pass their next wall. F-34 and `PLAN.md:66` take both figures, 21 before run 2 and this one.
 5. **The record-landing workflow for run 2** (`tools/record-landing/README.md`, with `batch: '31b'`, `base: '647163a9c4beb5058075fb4864e679f830f95a6f'`, `landing: '00dd16a891'`), with Part 3's list for the skill writer and none of the false items. Then the batch after launches only after its skill step, as the manual's routing gives it, unless he says otherwise again.
 6. **The script, between the batches:** process finding 1 (the range of the `.claude/` check), finding 4 (reserved points to the review list), finding 5 (the `historical:` line from the patch); finding 6 for the next estimate.
 7. **His word on item 512,** the order of the remaining work, which decides where items 572 and 577 land; then item 577, fork H2, the first item of the list for the batch after; then item 572.
 8. **His word on finding 1,** fork E2, which holds nothing: it landed at its default.
-9. **The two steps still owed from run 1:** row 1049's expected-failure walk test, and the trace of `compiler_tests/OverloadReturnObjectDomain.fss:26`.
+9. **The two steps still owed from run 1:** R-1049's expected-failure walk test, and the trace of `compiler_tests/OverloadReturnObjectDomain.fss:26`.
 
 ## For the curator
 
@@ -485,12 +485,12 @@ The words that this section uses:
             else => "other"
         end
 
-    `describe(1.5)` gave "other" before. It gives "Int" now. No type has the name `Int`, and an arm at an unknown name takes every value. This is an old defect, row 959.
+    `describe(1.5)` gave "other" before. It gives "Int" now. No type has the name `Int`, and an arm at an unknown name takes every value. This is an old defect, R-959.
 
         f(x: Number): ZZ32 = 1
         f(x: ZZ64): String = "s"
 
-    Walk refused this pair before. Walk loads it now, and `f(3)` gives "s", a `String` where the first declaration promises a `ZZ32`. The rule of the specification refuses the pair. This is an old defect of walk, row 697, which now reaches the five types. The plan did not tell you of it.
+    Walk refused this pair before. Walk loads it now, and `f(3)` gives "s", a `String` where the first declaration promises a `ZZ32`. The rule of the specification refuses the pair. This is an old defect of walk, R-697, which now reaches the five types. The plan did not tell you of it.
 
 - **E. A number at the end of a block converts to the declared type.** The checker changed.
 
@@ -516,12 +516,12 @@ All tests passed at the gate, on the first run: 3,515 tests, and no failure. The
 - **A pair stays two JVM values, and small bridge methods join the two forms (fork T1).** A bridge method only calls another method with the arguments in the other form. The other way passes a pair as one object everywhere, which changes every compiled method that takes a pair. Beyond the plan, the task also chose the form at each call, and narrowed one test in the code that loads classes. One cost is not measured: a pair index through a generic trait passes one new object at each call. Nothing of microGPT is compiled today.
 - **The five types stay in the file `FortressLibrary`, and walk gets a list of the five names (fork O1).** The other way moves about 620 lines into `FortressBuiltin`, beside `NN32` and `RR32`.
 - **`round` of an `RR64` gives a `ZZ64`, as it ran before (fork O3).** The other way gives a `ZZ` now, as your decision P-68 asks later, in one task with `truncate` and the brackets. No answer changed. One sentence of P-68 is now not true and must be corrected.
-- **The merge did not wait for the repair of row 959 (fork O4).** The other way repairs row 959 first. An arm at `Int` now takes every value. One test of the team named such arms, and it was changed. No file of the model program names them.
+- **The merge did not wait for the repair of R-959 (fork O4).** The other way repairs R-959 first. An arm at `Int` now takes every value. One test of the team named such arms, and it was changed. No file of the model program names them.
 - **The five old Java classes of walk take the types' names, and 2,041 lines that nothing used are deleted (fork O6).** The other way kept the old classes.
 - **56 bodies of the old trait `RR64` are deleted (fork O7).** They only called the object's bodies. `(3.0 asif RR64) + 17` now runs a different body and gives the same value, 20.0.
 - **The repair of task E went into the checker (fork E1).** The other place was the code generator. Task E did not touch the code of task T.
 - **`=` and `=/=` at `RR32` are recorded and not repaired in the prelude (fork E2).** This is finding 1, below.
-- **The two repairs of walk before the merge (fork O2) and the checker's repair of row 542 (fork O5)** were done in run 1.
+- **The two repairs of walk before the merge (fork O2) and the checker's repair of R-542 (fork O5)** were done in run 1.
 
 **Finding 1, for your word. It holds nothing.**
 - Compiled against the prelude, `c = 0` for `c: RR32` fails with a stack overflow, and `c =/= 0` is refused. `=/=` for an `RR64` is refused too. Walk gives `true` and `false`. The record told you of `RR32`. `RR64` is new.

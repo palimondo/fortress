@@ -54,7 +54,7 @@ The closing docket of 2026-11-03 (`explorations/coordinator/closing-docket-2026-
    - Owed: a one-line answer to him on why the test has 50 checks.
 
 7. **Line 188, 10-28 10:39, "Three asks, delegated: did the accidental Haiku 5.5 period produce the weakened..."**
-   - He asked three things: whether the Haiku period caused row 816 and the bent entries; whether the exit review's records should be in one place; and whether the coordinator's delegation has declined. The line is the coordinator's words.
+   - He asked three things: whether the Haiku period caused R-816 and the bent entries; whether the exit review's records should be in one place; and whether the coordinator's delegation has declined. The line is the coordinator's words.
    - Verdict: **for analysis** (the third ask). The first two are settled.
    - Evidence: ask 1 is answered in `postmortem-2026-10-28/evidence/haiku-and-row-816.md`, and he accepted it at 11:00:40 ("that was my misremembering"; REPORT.md:48). Ask 2 is done: a README and items 279 to 290 (`41c3b3491`; REPORT.md:49). Ask 3 is "not answered. You placed it 'once we recover from here'" (REPORT.md:50). The closing docket's item 10 says "not measured ... then one analysis worker measures it". No later report measures it.
    - Owed: one analysis worker's measure of whether the coordinator's delegation declined since the early Fable sessions.
@@ -77,10 +77,10 @@ The closing docket of 2026-11-03 (`explorations/coordinator/closing-docket-2026-
     - Evidence: `postmortem-2026-10-28/ryu-claims-check.md` exists. The closing docket's item 23 says "the two claims stay for your reading". No later message of his on them was found.
     - Owed: his reading of `ryu-claims-check.md`, when he chooses.
 
-11. **Line 241, "Ledger row 321 (`asString` rendering), the gate's thread count, row 348 from..."**
+11. **Line 241, "Ledger R-321 (`asString` rendering), the gate's thread count, R-348 from..."**
     - He owns: four small items of ledger and gate work.
     - Verdict: **open: needs work**, each with a home in PLAN.
-    - Evidence: rows 320, 321 and 348 are NEGATIVE-VERIFIED (open) in the gap ledger. Row 321 is in PLAN.md:82, row 348 in PLAN.md:251, and row 320 is under the names at the switch-over (PLAN.md:87). The gate's thread count is PLAN.md:227 (climb batch 11's review, finding 8). The docket's struck row 346 is FIXED and already off the line.
+    - Evidence: R-320, R-321 and R-348 are NEGATIVE-VERIFIED (open) in the gap ledger. R-321 is in PLAN.md:82, R-348 in PLAN.md:251, and R-320 is under the names at the switch-over (PLAN.md:87). The gate's thread count is PLAN.md:227 (climb batch 11's review, finding 8). The docket's struck R-346 is FIXED and already off the line.
     - Owed: nothing from him. The batches that reach each row do the work, and the line can leave the held list since PLAN holds each item.
 
 12. **Line 239, 2026-09-21, "the two noise commits on `main` (the revert `8fcca6703` of the library-route..."**

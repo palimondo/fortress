@@ -27,7 +27,7 @@ The wrapping-operator library rung and rung O again are decided but not placed i
 
 1. **What rung S's citations call the unrevised copy of the specification.** The unrevised copy is `Specification-1.0-frozen/`, which holds the 2011 draft, not 1.0 (FACTS.md:104). Source: POSITIONS.md:109, :129. It blocks rung S's text. No default on record. The lineage note it waited on has landed (FACTS.md:106).
 
-2. **Whether sizes and boolean arguments count in the exclusion rule, and where the checker's size case goes.** Source: POSITIONS.md:123; `reviews/spec-refused-examples-judgement.md:216`, § 6. It blocks how rung S states the rule. It also blocks where row 402's `checkP` repair lands; row 402 says that repair is "owed once rung S's revision of the prose lands" (`fortress-gap-ledger.md` row 402). The Fable judgement recommends that the rule counts every static argument except operator arguments, with the checker change placed at the run-time size rung's gather (judgement § 6, § 13).
+2. **Whether sizes and boolean arguments count in the exclusion rule, and where the checker's size case goes.** Source: POSITIONS.md:123; `reviews/spec-refused-examples-judgement.md:216`, § 6. It blocks how rung S states the rule. It also blocks where R-402's `checkP` repair lands; R-402 says that repair is "owed once rung S's revision of the prose lands" (`fortress-gap-ledger.md` R-402). The Fable judgement recommends that the rule counts every static argument except operator arguments, with the checker change placed at the run-time size rung's gather (judgement § 6, § 13).
 
 3. **Whether the 2012 `covariant` keyword is mentioned in the specification's text.** Source: POSITIONS.md:127; judgement:218. It affects rung S's text only. Default on record: record only, not in the text (judgement:218).
 
@@ -39,7 +39,7 @@ The wrapping-operator library rung and rung O again are decided but not placed i
 
 7. **Loader or factory for a number's descriptor under design B.** Under (a) the loader writes a holder class per number; under (b) a factory keeps one descriptor per number with no holder class. Source: `perf-probes/nat/size-rung-probes.md:17`, `:130`; POSITIONS.md:93 (the probe result goes to him with the rung's brief). It blocks the run-time size rung's brief. The worker's reading, not a decision, is (b), the factory. The two give the same answers on nine programs (FACTS.md:39).
 
-8. **`NN32` and `NN64` wrapping under walk.** Row 379's ten natives do not cover them, and `UnsignedTest.fss:195-211` relies on the wrap. Source: POSITIONS.md:108 ("Open, for the rung's manifest"); `reviews/wrap-dependent-code.md:187`; CLIMB-BATCH-4.md:34. It blocks the wrapping rung's manifest and rung O again. The wrap note calls it "the same question as this note's, larger", to come "when the unsigned natives are checked" (wrap-dependent-code.md:187). No default. Beside it, one small point: O's judge recommends two rungs, the library rung first and then rung O (`rung-walk-overflow/JUDGE.md:134`). POSITIONS.md:108 gives the sequence but does not say two rungs.
+8. **`NN32` and `NN64` wrapping under walk.** R-379's ten natives do not cover them, and `UnsignedTest.fss:195-211` relies on the wrap. Source: POSITIONS.md:108 ("Open, for the rung's manifest"); `reviews/wrap-dependent-code.md:187`; CLIMB-BATCH-4.md:34. It blocks the wrapping rung's manifest and rung O again. The wrap note calls it "the same question as this note's, larger", to come "when the unsigned natives are checked" (wrap-dependent-code.md:187). No default. Beside it, one small point: O's judge recommends two rungs, the library rung first and then rung O (`rung-walk-overflow/JUDGE.md:134`). POSITIONS.md:108 gives the sequence but does not say two rungs.
 
 9. **His question whether the batch's steps should be split so that each stays in sync.** Source: POSITIONS.md:132. It frames the next batch's make-up. The coordinator's plan is the answer; nothing is on record.
 
@@ -55,7 +55,7 @@ The wrapping-operator library rung and rung O again are decided but not placed i
 
 12. **E3: deleting the dead size parameters from the api**, shown to him as a diff. Source: POSITIONS.md:47. The shadow found 25 such declarations, not six (FACTS.md:32). It bears on the switch-over (item 11). Default on record: the diff is shown before it is built.
 
-13. **Re-approval row 41: row 320's class-name half.** An exported name fails to link when the component's name differs from its api's (FACTS.md:22). Rung X gated it as an expected failure instead of fixing it. Source: `postmortem-2026-09-19/decisions-for-reapproval.md:41`. What reverting takes: a `.java` rung on `Linker.whoIsImplementingMyAPI`. It bears on the switch-over's natives batch. If the natives are one text plus a small binding component per world, this lookup becomes live work (FACTS.md:111; `library-route-judgement.md:37`). No recommendation on record.
+13. **Re-approval R-41: R-320's class-name half.** An exported name fails to link when the component's name differs from its api's (FACTS.md:22). Rung X gated it as an expected failure instead of fixing it. Source: `postmortem-2026-09-19/decisions-for-reapproval.md:41`. What reverting takes: a `.java` rung on `Linker.whoIsImplementingMyAPI`. It bears on the switch-over's natives batch. If the natives are one text plus a small binding component per world, this lookup becomes live work (FACTS.md:111; `library-route-judgement.md:37`). No recommendation on record.
 
 14. **The checker-count stage and its report-only change, never approved on record.**
     - Sources: POSITIONS.md:44 (no yes on 09-20), :78 (to be checked against the transcript "before the stage is re-engineered"); `checker-gate-review.md:25` ("never approved the stage separately"); `checker-gate-review.md:101` (recommends (b), report only).
@@ -66,38 +66,38 @@ The wrapping-operator library rung and rung O again are decided but not placed i
 
 ### A3. Items that bear on the array work (after the switch-over)
 
-15. **Array decisions A, B and D, and row 40's three questions.**
+15. **Array decisions A, B and D, and R-40's three questions.**
     - A: what puts `double[]` under the sized traits. B: where loops run unboxed. D: the model's own static types.
-    - Sources: POSITIONS.md:70 (they stay after the switch-over, with plain explainers first); POSITIONS.md:102 (row 40 closed as no decision; the questions return through protocol § 6's method); `reviews/array-design-review.md:135-173`.
+    - Sources: POSITIONS.md:70 (they stay after the switch-over, with plain explainers first); POSITIONS.md:102 (R-40 closed as no decision; the questions return through protocol § 6's method); `reviews/array-design-review.md:135-173`.
     - Decided in principle: `double[]` storage and `nat` sizes as the team designed them (POSITIONS.md:41).
-    - The review's labelled defaults, not taken: probe A2 first; B2; D1 with D3. POSITIONS.md:102 says none of row 40's three stands as a default.
+    - The review's labelled defaults, not taken: probe A2 first; B2; D1 with D3. POSITIONS.md:102 says none of R-40's three stands as a default.
 
 16. **The element width, `RR32` against `RR64`.** Source: POSITIONS.md:102 ("recommended to join the returning array questions, unanswered"). It bears on the array work. Recommendation on record: join the array questions.
 
 ### A4. Items off the path
 
-17. **Re-approval row 42.** The gather added `compiler_tests/XXXExportVarRungXFrozen` outside any brief (decisions-for-reapproval.md:42). Reverting deletes two files. No recommendation.
+17. **Re-approval R-42.** The gather added `compiler_tests/XXXExportVarRungXFrozen` outside any brief (decisions-for-reapproval.md:42). Reverting deletes two files. No recommendation.
 
-18. **Re-approval row 44.** Rung B revived a team-commented `TryAtomicFailure` in `CompilerLibrary`, which reserves the name in compiled components (decisions-for-reapproval.md:44). Reverting re-comments two declarations. By inference, the switch-over deletes `CompilerLibrary` anyway.
+18. **Re-approval R-44.** Rung B revived a team-commented `TryAtomicFailure` in `CompilerLibrary`, which reserves the name in compiled components (decisions-for-reapproval.md:44). Reverting re-comments two declarations. By inference, the switch-over deletes `CompilerLibrary` anyway.
 
-19. **Re-approval row 45.** The gather refuted provisional row 344, replaced it with row 343, and re-classified row 347's home (decisions-for-reapproval.md:45). No recommendation.
+19. **Re-approval R-45.** The gather refuted provisional R-344, replaced it with R-343, and re-classified R-347's home (decisions-for-reapproval.md:45). No recommendation.
 
-20. **Re-approval row 46.** Rows 353 (`tryatomic` has no code generation) and 352 (the throws-clause check on neither path) landed as rows rather than fixes (decisions-for-reapproval.md:46). No recommendation.
+20. **Re-approval R-46.** R-353 (`tryatomic` has no code generation) and 352 (the throws-clause check on neither path) landed as rows rather than fixes (decisions-for-reapproval.md:46). No recommendation.
 
-21. **Re-approval row 48.** Batch 2's own gate summary became the comparand, replacing `gate-baseline` (decisions-for-reapproval.md:48). POSITIONS.md:103: "not taken; batch 4 runs under it as it stands". Still listed as open in the boot note at 07:43 UTC (held-list.md:7).
+21. **Re-approval R-48.** Batch 2's own gate summary became the comparand, replacing `gate-baseline` (decisions-for-reapproval.md:48). POSITIONS.md:103: "not taken; batch 4 runs under it as it stands". Still listed as open in the boot note at 07:43 UTC (held-list.md:7).
 
 22. **The four ledger homes 374-377, which the landing worker chose on its own** (`compile-ladder/climb-batch-3/RECORD.md:130-136`):
-    - row 374, a function value printed: walk's half home 2, the compiled half home 3;
-    - row 375, object expressions on the compiled path: home 2;
-    - row 376, an unparenthesised arrow domain: home 3;
-    - row 377, `import java`: home 3.
+    - R-374, a function value printed: walk's half home 2, the compiled half home 3;
+    - R-375, object expressions on the compiled path: home 2;
+    - R-376, an unparenthesised arrow domain: home 3;
+    - R-377, `import java`: home 3.
     The alternative, rows without tests, is at RECORD.md:136. The item was put on his list on 09-23 (held-list.md:59) and is still open at 07:43 UTC (held-list.md:7). By a grep of C4 and the APL port, not a record, neither program uses an object expression.
 
-23. **Row 360's fork: a numeral near a tie rounds as its nearest double on both paths.** The options are (a) a narrow patch of about 30 lines, (b) numerals as rationals, (c) the team's design recorded as a decision (`fortress-gap-ledger.md` row 360; `rung-round-half-even/record.md:44`). It is in no open list of POSITIONS or the boot note. It interacts with row 330 and the float hot paths. No default.
+23. **R-360's fork: a numeral near a tie rounds as its nearest double on both paths.** The options are (a) a narrow patch of about 30 lines, (b) numerals as rationals, (c) the team's design recorded as a decision (`fortress-gap-ledger.md` R-360; `rung-round-half-even/record.md:44`). It is in no open list of POSITIONS or the boot note. It interacts with R-330 and the float hot paths. No default.
 
-24. **Row 331's future work re-gated on static-argument inference**, or the bare `Nothing` simply closed. Source: POSITIONS.md:124; judgement:214, § 8. It touches the ledger only. The judgement proposes the re-gate.
+24. **R-331's future work re-gated on static-argument inference**, or the bare `Nothing` simply closed. Source: POSITIONS.md:124; judgement:214, § 8. It touches the ledger only. The judgement proposes the re-gate.
 
-25. **The judgement's candidate ledger rows 2, 3 and 5.** Row 2: the acyclicity check reads a coercion's source by name. Row 3: an operator argument is not substituted into an inherited abstract method. Row 5: code generation throws on `Any` in an extends clause. Source: POSITIONS.md:128, :131; judgement § 9. Candidate 1 is decided (row 404), and candidate 4 is row 402 (POSITIONS.md:131). The judgement says yes to each.
+25. **The judgement's candidate ledger R-2, R-3 and R-5.** R-2: the acyclicity check reads a coercion's source by name. R-3: an operator argument is not substituted into an inherited abstract method. R-5: code generation throws on `Any` in an extends clause. Source: POSITIONS.md:128, :131; judgement § 9. Candidate 1 is decided (R-404), and candidate 4 is R-402 (POSITIONS.md:131). The judgement says yes to each.
 
 26. **Workflow option (b): approve with required corrections when the fix is already written**, for skeptics and for the review. Source: POSITIONS.md:83 ("Not yet put to him"); `climb-batch-3-redesign.md:104-105`; handover:13. It changes how a batch runs and blocks no rung. The coordinator picked it on 2026-09-23 (POSITIONS.md:83).
 
@@ -119,7 +119,7 @@ The wrapping-operator library rung and rung O again are decided but not placed i
 
 35. **Rung C's reported items with no answer on record** (`compile-ladder/rung-interp-coercion/record.md:52`, `:54`):
     - route A's price is wider than first put to him: any argument whose static type needs a coercion while its run-time type matches another overload, gated as `XXXCoercionStaticNarrowRungC`;
-    - the judge's scope decision: tuple bindings repaired; an overloaded function's tuple parameter and tuple-typed fields gated (row 395).
+    - the judge's scope decision: tuple bindings repaired; an overloaded function's tuple parameter and tuple-typed fields gated (R-395).
     No decision is asked. POSITIONS.md:59 says a decision inside a report is to be flagged to him.
 
 36. **Housekeeping he owns, with no date**:
@@ -133,20 +133,20 @@ The wrapping-operator library rung and rung O again are decided but not placed i
 
 ### Decided or superseded, so not open
 
-- Rows 379, 380/381 and 383, the three batch 3.5 handed back: POSITIONS.md:88-90.
+- R-379, R-380/R-381 and R-383, the three batch 3.5 handed back: POSITIONS.md:88-90.
 - The route: POSITIONS.md:92. The run-time size design: :93.
-- Rows 39, 40 and 47 of the re-approval table: POSITIONS.md:99, :102, :103. Row 30: :91.
+- R-39, R-40 and R-47 of the re-approval table: POSITIONS.md:99, :102, :103. R-30: :91.
 - The judge's tier: POSITIONS.md:104.
 - Rung C's stop, "(a), push": POSITIONS.md:106.
-- Rung O's fork, the specification's wrapping operators first, which also decides row 348's spelling: POSITIONS.md:108.
+- Rung O's fork, the specification's wrapping operators first, which also decides R-348's spelling: POSITIONS.md:108.
 - S1's form: POSITIONS.md:109. The later Types chapter cited beside the specification: :110. S2's per-example verdicts: :111.
-- The two `covariant` ledger entries (row 404, worklist item 12): POSITIONS.md:131.
+- The two `covariant` ledger entries (R-404, worklist item 12): POSITIONS.md:131.
 - The number chapters with the flattening rung's batch: POSITIONS.md:132.
 - The correction of CLIMB-BATCH-4.md's S2 option (b): made when S is briefed (POSITIONS.md:130).
 - The five questions of 09-24 on the exclusion brief: answered by route A (POSITIONS.md:92, answering :82 (1)).
 - The tower closure `AnyIntegral comprises { ZZ }`: approved (POSITIONS.md:48). Route A withdraws its five-line accommodation as moot (`exclusion-design-brief.md:140`); see C8.
 - The checker-gate review's recommendation (b) was taken in the script (`a2b4809a5`), without a recorded yes (item 14).
-- The judgement's (§ 11) and the boot note's other items: S2, tower chapters, item 12, candidate row 1.
+- The judgement's (§ 11) and the boot note's other items: S2, tower chapters, item 12, candidate R-1.
 
 ## B. The path to the goal
 
@@ -165,7 +165,7 @@ POSITIONS.md changes the judgement's order in three ways:
 
 2. **The ladder baseline.** Done. 85 of 410 files pass compiled, unchanged through batch 4's gate (`compile-ladder/climb-batch-4/RECORD.md:169`).
 
-3. **The two one-line runtime defects** (rows 302, 303). Done: `53362cb88` (FACTS.md:13-14).
+3. **The two one-line runtime defects** (R-302, R-303). Done: `53362cb88` (FACTS.md:13-14).
 
 4. **Stop adding to the compiler prelude.** Code-generator rungs continue. Decided 09-21 (POSITIONS.md:46; library-route-judgement.md:25).
 
@@ -178,7 +178,7 @@ POSITIONS.md changes the judgement's order in three ways:
    - the `nat` shadow (`perf-probes/nat/`);
    - the `import java` probe (`perf-probes/prelude/import-java-interpreter.md`; FACTS.md:111).
 
-7. **Sizes in the compiled checker.** Done for `nat` and `int`: `3f297441c`, rung N (FACTS.md:54). `bool`, `dim` and `unit` are refused by name; row 307 stays open for them.
+7. **Sizes in the compiled checker.** Done for `nat` and `int`: `3f297441c`, rung N (FACTS.md:54). `bool`, `dim` and `unit` are refused by name; R-307 stays open for them.
 
 8. **Coercion in walk, route A's first rung.** Done: `b628871a2`, rung C (FACTS.md:86).
 
@@ -211,14 +211,14 @@ POSITIONS.md changes the judgement's order in three ways:
     - The natives batch: the 29 of walk's 108 `builtinPrimitive` bindings with no compiler helper written, and the 231 of `FortressBuiltin` matched to the compiler's helpers.
     - The names batch: 38 sources re-pointed; the two worlds collapsed with the `extends Object` setting kept; the compile recipe cut from five files to three; the prelude files deleted; at least 48 compiler-side tests rewritten to the specification's spellings.
     - Items fixed to "at the switch-over":
-      - row 381's compiled half and row 383, with `XXXShiftDeclRungI` promoted and `shift` reserved (POSITIONS.md:89-90);
-      - row 348's reversed spellings respelled in 10 compiled test files, 138 lines (wrap-dependent-code.md:171);
+      - R-381's compiled half and R-383, with `XXXShiftDeclRungI` promoted and `shift` reserved (POSITIONS.md:89-90);
+      - R-348's reversed spellings respelled in 10 compiled test files, 138 lines (wrap-dependent-code.md:171);
       - the `REM` guard, which goes with the prelude (POSITIONS.md:91);
       - rung M's prelude block (POSITIONS.md:51).
     - Not settled: whether `FZZ32` implements `FortressLibrary.ZZ32` or `FortressBuiltin.Int`; and the linker step of item 13 (library-route-judgement.md:37).
     - Preconditions: B2.
 
-16. **Library rungs placed after the switch-over.** Row 330, `floor`/`ceiling`/`round`/`truncate` to ℤ (POSITIONS.md:49). Row 360's compiled half, if (a) is taken (item 23). Decided, not built.
+16. **Library rungs placed after the switch-over.** R-330, `floor`/`ceiling`/`round`/`truncate` to ℤ (POSITIONS.md:49). R-360's compiled half, if (a) is taken (item 23). Decided, not built.
 
 17. **Decision D, the model's static types.** A diff, no code. The judgement puts it "as soon as step 3 lands and before any array rung" (library-route-judgement.md:39); POSITIONS.md:70 puts it after the switch-over (C9). Blocked on item 15.
 
@@ -228,8 +228,8 @@ POSITIONS.md changes the judgement's order in three ways:
     - The array review found that as the model is written, nothing in microGPT passes the checker, whatever the storage (`reviews/array-design-review.md:13`).
 
 19. **The code-generation holes microGPT hits.** PLAN.md:46; `map/README.md:135-143`. Not yet designed. By reading, not measured:
-    - C4's `step` declares two local functions, `h` and `u` (`run-c4/src/MicroGptFlat.fss:54-55`), row 304's `Can't compile LetFn`;
-    - `apl/mg/FlatArrays2.fss:137` has a `typecase`, row 340 if it is a whole body needing a coercion.
+    - C4's `step` declares two local functions, `h` and `u` (`run-c4/src/MicroGptFlat.fss:54-55`), R-304's `Can't compile LetFn`;
+    - `apl/mg/FlatArrays2.fss:137` has a `typecase`, R-340 if it is a whole body needing a coercion.
     The construct inventory the map proposed "doable now" (`map/README.md:141`) is not found on record (by search).
 
 20. **The kernels and both programs compiled and run.** A differential check against walk, then timing against a pure-Java microGPT (PLAN.md:48; POSITIONS.md:24). Not built. Java models of the three kernels exist (FACTS.md:11); the whole-program Java baseline is not written (`map/README.md:165-167`).
@@ -250,7 +250,7 @@ POSITIONS.md changes the judgement's order in three ways:
 - Code generation refused 313 declarations and emitted 275 (desugar-codegen.md, § 5.1):
   - 227 are missing type annotations downstream of the checker;
   - 53 `Juxt`, all on declarations the checker crashed on or refused, "the checker's shadow" (desugar-codegen.md, § 6);
-  - 1 `Label` (row 81);
+  - 1 `Label` (R-81);
   - 14 plus 4 a numeric static argument (step 12);
   - 7 malformed overload sets;
   - 6 type-reference refusals.
@@ -260,7 +260,7 @@ POSITIONS.md changes the judgement's order in three ways:
 **The 125 errors today, by kind.** The committed table has 125 errors at 71 locations: `FortressLibrary` 55, `RangeInternals` 39, `NativeArray` 22, `FortressBuiltin` 9 (the table's rows count each error twice) (`compile-ladder/climb-batch-4/gate/checker-count.txt`; CLIMB-BATCH-3.md:160). By message, counted from the untracked full output (`tmp/gate-batch-4/checker-count/run.txt`) and matched to the committed classification of the 103 (price-keep-the-rule.md:123-127) and batch 4's added 22 (`climb-batch-4/RECORD.md:149`):
 - **61, the exclusion rule on the number tower and the comparisons**: 35 "X excludes Y but it extends Y", 26 "Types X and Y exclude each other".
 - **1 more "excludes but extends"**: `RelationalPredicateCondition`'s `excludes Condition[\()\]` at `FortressLibrary.fsi:2526`.
-- **2 `comprises` errors**: `QQ`'s ellipsis at `.fsi:409` (row 354) and the `AnyIntegral` closure at `.fsi:411-412`.
+- **2 `comprises` errors**: `QQ`'s ellipsis at `.fsi:409` (R-354) and the `AnyIntegral` closure at `.fsi:411-412`.
 - **22 `Invalid overloading of fill`**, in `PrimImmutableArray` and `PrimitiveArray`, uncovered by rung N.
 - **36 overloading errors in `RangeInternals`**: `CAP` 17, `combine2D` 7, `combine3D` 7, `openRangeHelper` 3, `map` 2.
 - **3 return-type errors** in `RangeInternals` (`atMost` 2, `every` 1; `:257`, `:259`, `:319` against `BoundedRange`).
@@ -275,9 +275,9 @@ POSITIONS.md changes the judgement's order in three ways:
 **Between the switch-over and microGPT compiling.**
 - The run-time size rung (step 12).
 - Decision D and the array rungs (steps 17-18).
-- Code-generation refusals (step 19). `Juxt` is not one: it follows the checker. `Label` (row 81) is not used by either program, by grep. `where` clauses are not declared by either program, by reading, and not refused anywhere in walk's library (desugar-codegen.md, § 5.1, class C: 0).
+- Code-generation refusals (step 19). `Juxt` is not one: it follows the checker. `Label` (R-81) is not used by either program, by grep. `where` clauses are not declared by either program, by reading, and not refused anywhere in walk's library (desugar-codegen.md, § 5.1, class C: 0).
 - The 37 microGPT sites that reach `Number`'s catch-alls under the flattening (POSITIONS.md:92).
-- Unboxing: decision B, and row 306's 6.3-6.5× on array code (FACTS.md:11).
+- Unboxing: decision B, and R-306's 6.3-6.5× on array code (FACTS.md:11).
 
 ### B3. Where microGPT's two programs stand
 
@@ -310,17 +310,17 @@ POSITIONS.md changes the judgement's order in three ways:
 4. **The territory map (`map/README.md`, 2026-09-20) predates the one-library decision.**
    - Its step 2 is "Pavol's deferred decision" between two routes (`:125`), decided 09-21.
    - It puts walk's coercion "not on the path" (`:175`). That is now route A's first rung, landed.
-   - Its step 4 opens on rows 302/303, fixed at `53362cb88`.
+   - Its step 4 opens on R-302/R-303, fixed at `53362cb88`.
 
-5. **The re-approval table (`decisions-for-reapproval.md`) records decisions only up to row 39.** Row 40 closed on 09-25, row 47 was agreed on 09-26 and row 48 was not taken (POSITIONS.md:102-103). None of the three is in its "Decisions taken by Pavol" section.
+5. **The re-approval table (`decisions-for-reapproval.md`) records decisions only up to R-39.** R-40 closed on 09-25, R-47 was agreed on 09-26 and R-48 was not taken (POSITIONS.md:102-103). None of the three is in its "Decisions taken by Pavol" section.
 
 6. **FACTS lines still call decided things open.**
    - `:49`: the closure is "Pavol's, item 14". Approved 09-21 (POSITIONS.md:48).
    - `:87`: O's way forward "is Pavol's". Decided 09-26 (POSITIONS.md:108).
    - `:31` counts `Juxt` (53) among "the two missing visitors". Its source says those failures are "the checker's shadow, not the code generator's" (desugar-codegen.md, § 6).
-   - `:134` anchors the worklist and the counts by their lines in `fortress-gap-ledger.md`, which row 404 moved down by one. (Both are now in `explorations/fortress-gap-ledger-history.md`.)
+   - `:134` anchors the worklist and the counts by their lines in `fortress-gap-ledger.md`, which R-404 moved down by one. (Both are now in `explorations/fortress-gap-ledger-history.md`.)
 
-7. **Ledger rows 348 and 403 do not carry the O decision of 09-26.** Row 403 still says "The repair route waits on Pavol's answer to the judge's fork" (`fortress-gap-ledger.md`). Row 348 still says "the decision is Pavol's" with no append, though POSITIONS.md:108 decides it for the specification's spelling. The worklist, re-derived 2026-09-15/16, still frames item 2 as growing `CompilerLibrary` (`:609`) and item 19 as coercion on both paths (`:626`). Item 44 still lists rows 302 and 303, fixed at `53362cb88` (`:651`). Only item 12 was reworded, on 09-26.
+7. **Ledger R-348 and R-403 do not carry the O decision of 09-26.** R-403 still says "The repair route waits on Pavol's answer to the judge's fork" (`fortress-gap-ledger.md`). R-348 still says "the decision is Pavol's" with no append, though POSITIONS.md:108 decides it for the specification's spelling. The worklist, re-derived 2026-09-15/16, still frames item 2 as growing `CompilerLibrary` (`:609`) and item 19 as coercion on both paths (`:626`). Item 44 still lists R-302 and R-303, fixed at `53362cb88` (`:651`). Only item 12 was reworded, on 09-26.
 
 8. **The closure's five-line checker accommodation has three statuses.**
    - POSITIONS.md:48: it "goes into the first library batch".

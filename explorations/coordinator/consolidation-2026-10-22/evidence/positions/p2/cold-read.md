@@ -54,16 +54,16 @@ Read with `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` and the skill's `
   - Phase 5: microGPT compiles. That covers its static types, the array design and the code generator's open gaps.
   - Phase 6: microGPT runs fast.
 
-  An agent made one decision without approval: it left the open half of ledger row 320 (an api implemented by a component with a different name does not link) as a gated expected failure instead of fixing it. That decision waits for the curator, together with the switch-over's design.
+  An agent made one decision without approval: it left the open half of ledger R-320 (an api implemented by a component with a different name does not link) as a gated expected failure instead of fixing it. That decision waits for the curator, together with the switch-over's design.
 - **Applies:** To all work toward microGPT compiled. PLAN's "Where we stand" says where the work is now.
-- **Requires:** Follow the phase order. Leave row 320's open half as it is until the curator reviews it (review-queue item 36). I infer this; the entry does not say it.
+- **Requires:** Follow the phase order. Leave R-320's open half as it is until the curator reviews it (review-queue item 36). I infer this; the entry does not say it.
 - **Unfinished:** Phases 3 to 6.
 - **Could not resolve:**
   - "in that order" vs P-37's "This decision does not stop work on the code generator". The code generator's open gaps are phase 5. Can that work run before phases 3 and 4 finish? Read against each other, the two entries can be read two ways. Unclear wording.
-  - "the open half of gap-ledger row 320": the entry does not say what the other half is, or whether it is closed. Missing context.
+  - "the open half of gap-ledger R-320": the entry does not say what the other half is, or whether it is closed. Missing context.
   - "review-queue item 36": the review queue is not defined in the skill. Missing term.
   - "the library's native bindings on the compiled path": I read it as making the interpreter library's natives (walk's `interpreter/glue/prim/` classes) work compiled, but the entry does not say what that involves. Partly clear.
-  - The entry does not say whether a worker who meets row 320 may fix it. Unclear.
+  - The entry does not say whether a worker who meets R-320 may fix it. Unclear.
 
 ## P-37 "One library, the interpreter's, is the library that the compiler checks."
 
@@ -81,19 +81,19 @@ Read with `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` and the skill's `
 ## P-38 "The compiler prelude's defects are not repaired: they go with it at the switch-over."
 
 - **Decided:** Five prelude items are left unedited:
-  1. The `Maybe` block, whose `Nothing` takes no type parameter (row 331).
+  1. The `Maybe` block, whose `Nothing` takes no type parameter (R-331).
   2. The `if other = -1 then 0` guard in `REM`.
-  3. The wrapping and saturating operators, spelled the reverse of the specification (row 348).
-  4. The shift of a `ZZ32` by a `ZZ64` count, which gives a different result from walk (row 381).
-  5. The missing specification `shift` (row 383).
+  3. The wrapping and saturating operators, spelled the reverse of the specification (R-348).
+  4. The shift of a `ZZ32` by a `ZZ64` count, which gives a different result from walk (R-381).
+  5. The missing specification `shift` (R-383).
 
   The `Maybe` block and the `REM` guard stay with their tests until the prelude is deleted. At the switch-over:
   - Compiled tests that use the reversed spellings are respelled.
-  - Rows 381 and 383 close with no edit, because the compiled path then uses the interpreter's library and its shifts.
+  - R-381 and R-383 close with no edit, because the compiled path then uses the interpreter's library and its shifts.
   - `XXXShiftDeclRungI` is promoted.
   - `shift` becomes a reserved name on the compiled path, so the switch-over batch counts the compiler tests that bind it as a variable.
 - **Applies:** Until the switch-over (no edits) and at the switch-over (the listed follow-ups).
-- **Requires:** Do not edit these five items in the prelude. At the switch-over, respell the tests, close rows 381 and 383, promote the `XXX` test, and count the tests that bind `shift`.
+- **Requires:** Do not edit these five items in the prelude. At the switch-over, respell the tests, close R-381 and R-383, promote the `XXX` test, and count the tests that bind `shift`.
 - **Unfinished:** PLAN phase 4, and these follow-ups with it.
 - **Could not resolve:**
   - "its guard `if other = -1 then 0` in `REM`": the entry does not say why this is a defect, and it cites no ledger row, unlike the other four items. "stay as landed, with their tests" sounds as if the revival added the `Maybe` block and the guard, so they may be revival additions rather than team defects. Two readings.

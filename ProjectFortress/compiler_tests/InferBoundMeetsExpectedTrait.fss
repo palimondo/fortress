@@ -1,4 +1,4 @@
-(* A type parameter nothing fixes, whose declared bound and the expected type are two unrelated traits, takes their intersection; ledger row 559. *)
+(* A type parameter nothing fixes, whose declared bound and the expected type are two unrelated traits, takes their intersection; ledger R-559. *)
 component InferBoundMeetsExpectedTrait
 export Executable
 

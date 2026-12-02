@@ -23,7 +23,7 @@ Each scenario rests on these entries of FACTS. None of them is among the entries
 | 6. An empty sum under walk | F-228, F-221 | Landed semantics; The checker and the one library |
 | 7. A rung on `label` and `exit` | F-373, F-401 | Landed semantics |
 | 8. An array of `Number` | F-229, F-151 | The library's arrays and algebra |
-| 9. A rung on row 808 | F-279, F-264 | The library's arrays and algebra |
+| 9. A rung on R-808 | F-279, F-264 | The library's arrays and algebra |
 | 10. A proposal to make covariance legal | F-166, F-47, F-167 | The specification and the repository's lineage; The checker and the one library |
 | 11. Parallel reductions after the switch-over | F-350, F-356, F-355 | Execution model |
 | 12. A walk refusal test that passes on the base | F-383, F-103 | The harness and the gate |
@@ -31,9 +31,9 @@ Each scenario rests on these entries of FACTS. None of them is among the entries
 That is 26 entries. They are of several shapes:
 
 - Entries that hold several subjects: F-374 (a `var` field's cell, the atomic expression, a value object's `var` field), F-47 (the refused examples, their alternatives, `covariant`), F-145 (walk's cover, its limits, generic objects, the compiled checker's split).
-- Entries that carry a defect with its ledger row: F-279 (row 808), F-229 (row 729), F-145 (rows 665, 725, 728), F-373 (rows 1040 to 1042, 890).
-- Long entries whose answer turns on a condition or a limit deep inside: F-240 (load), F-141 (the rung's defaults D3 and D5, row 589), F-228 (which declared types direct a reduction), F-373 (three answers the curator has not decided), F-350 ("by reading, not run").
-- Entries whose claim another entry repeats: F-401 and F-373 (row 1041); F-221 and F-228 (row 705); F-99 and F-107 (the suites' pin); F-141, F-143 and F-228 (the open F-bounded parameter).
+- Entries that carry a defect with its ledger row: F-279 (R-808), F-229 (R-729), F-145 (R-665, R-725, R-728), F-373 (R-1040, R-1041, R-1042, R-890).
+- Long entries whose answer turns on a condition or a limit deep inside: F-240 (load), F-141 (the rung's defaults D3 and D5, R-589), F-228 (which declared types direct a reduction), F-373 (three answers the curator has not decided), F-350 ("by reading, not run").
+- Entries whose claim another entry repeats: F-401 and F-373 (R-1041); F-221 and F-228 (R-705); F-99 and F-107 (the suites' pin); F-141, F-143 and F-228 (the open F-bounded parameter).
 - Short sound entries: F-179, F-43, F-103, F-383.
 
 Scenarios 3, 5, 6, 7, 8 and 9 need a pointer followed: to a ledger row, to `PLAN.md`, or to a rung report. Scenarios 4, 5, 6, 7 and 11 turn on a condition or a limit deep in a long entry.

@@ -12,9 +12,9 @@ Sources: `assessment.md`, `rows.rewrite`, `questions.md`, `pairs.txt`, `cold-rea
 - **851: keep, passes** (CONTESTED, unchanged). Nothing to apply.
 - **854: keep, passes** (CONTESTED, spec `silent`, not NEGATIVE-VERIFIED, so nothing for `final.silent`). Nothing to apply.
 - **706: keep, passes.** Nothing to apply. Its pair 706/510 goes to `final.pairs` (the check passes it: 510's siblings name only 705).
-- **42: apply** (rewrite), with the check's correction of the claim: "`except { opr ∑ }` parses; only `except { opr BIG + }` actually works" replaced by "`except { opr ∑ }` parses, and what it leaves out is not measured; `except { opr BIG + }` leaves out `SUM` (row 41)". Source: `RvwExceptSigma.fss` in `e879b6a44^` only prints that it parsed; row 41.
+- **42: apply** (rewrite), with the check's correction of the claim: "`except { opr ∑ }` parses; only `except { opr BIG + }` actually works" replaced by "`except { opr ∑ }` parses, and what it leaves out is not measured; `except { opr BIG + }` leaves out `SUM` (R-41)". Source: `RvwExceptSigma.fss` in `e879b6a44^` only prints that it parsed; R-41.
 - **13: apply** (rewrite), with the check's two corrections: "The grammar's `AliasedSimpleName`" shortened to "`AliasedSimpleName`"; "; its capture beside it)" replaced by "; its capture beside it, both in the parent of `ab067d9b6`)". Source: `SkAlias.fss` and its capture `skeptic-differentials.txt` (`:20-28`, "Variable ctr is not defined." three times) were deleted by `ab067d9b6`, not `e879b6a44`. The check named the capture by its bare file name, which `mech.py --final` failed (no tracked file at c124c6b65); the full path does not fit the notes (697 of 700), so the line keeps "its capture beside it", which the folder of `ab067d9b6^` makes exact, and adds where both are read. The file name stays in the history line.
 
-Final mech (`mech.py --final`, second run): "MECH: 8 lines, 0 failing, every check passes." The first run failed row 13 on the bare `skeptic-differentials.txt`, corrected as above.
+Final mech (`mech.py --final`, second run): "MECH: 8 lines, 0 failing, every check passes." The first run failed R-13 on the bare `skeptic-differentials.txt`, corrected as above.
 
 Counts: 8 applied (rewrites), 4 kept as they stand (passing keeps), 0 held. `ledger.py check --rows final.rewrite`: 8 rows, 0 fail.

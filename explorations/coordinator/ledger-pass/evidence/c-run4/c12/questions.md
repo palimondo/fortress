@@ -1,8 +1,8 @@
 # Questions for the prober, chunk c12
 
-## Row 100 (walk)
+## R-100 (walk)
 
-Question: under walk at the base, does a carrier that mixes in `ZeroIndexed` and `DelegatedIndexed`, defines `opr[ts: Generator[\ZZ32\]]` but not the abstract `opr[r: Range[\ZZ32\]]` (now `Library/FortressLibrary.fss:2055`), still load, and does `z[0#2]` still stop with "has neither body nor def instanceof Method"? Walk's load check of an inherited abstract method left without a body (row 649, fixed) may now refuse the object at load instead.
+Question: under walk at the base, does a carrier that mixes in `ZeroIndexed` and `DelegatedIndexed`, defines `opr[ts: Generator[\ZZ32\]]` but not the abstract `opr[r: Range[\ZZ32\]]` (now `Library/FortressLibrary.fss:2055`), still load, and does `z[0#2]` still stop with "has neither body nor def instanceof Method"? Walk's load check of an inherited abstract method left without a body (R-649, fixed) may now refuse the object at load instead.
 
 Program (the old probe `explorations/gap-ledger-probes/g22.fss`, from `git show e879b6a44^:explorations/gap-ledger-probes/g22.fss`), saved as `G22.fss`:
 
@@ -32,7 +32,7 @@ Outcomes:
 - Refused at load, "Object Z does not define an abstract method declared in type ZeroIndexed" (or similar): the silent failure is gone, and the row becomes a rewrite: claim "a carrier that mixes in `ZeroIndexed` and `DelegatedIndexed` must define the abstract `opr[r: Range[\ZZ32\]]`, which the mix-in's documentation does not say; walk refuses the carrier at load", status unchanged (silent cell, review-queue item 265), workaround as now.
 - `z[0#2] = user generator subscript`: the defect is gone; close it with the commit that changed it and this program as a new test under `ProjectFortress/tests/`.
 
-## Row 221 (walk)
+## R-221 (walk)
 
 Question: does the row's reproducer `explorations/apl/rung-1/r13_generator.fss` still show the trap when run with the APL base on the source path? Run as the evidence ran it, from its folder, it stops before running: "Could not find an implementation for API AplCore on path ..." (exit 255), since `AplCore` lives in `explorations/apl/base/`.
 
@@ -46,7 +46,7 @@ Outcomes:
 - It runs, but a reduction over the matrix no longer sums all cells: the design limit is gone; a close needs the commit, and the row's claim is answered.
 - It still fails to load, or fails elsewhere: the reproducer is broken; the row becomes a rewrite with reproducer `none` and the failure in its notes, or a new probe.
 
-## Row 694 (compiled checker)
+## R-694 (compiled checker)
 
 Question: at the base, after 21 checker commits since the row's measurement at a1a75716a, does `fortress typecheck` still refuse `B.f(3, 4)` as an ambiguous coercion where `B`'s `override f(x: Number, y: ZZ32)` overrides `A`'s `f(x: ZZ32, y: ZZ32)`?
 
@@ -71,7 +71,7 @@ end
 Command, from the main tree: `bin/fortress typecheck OverrideCoerceChoice.fss`; and, for the walk half, `bin/fortress walk OverrideCoerceChoice.fss`.
 
 Outcomes:
-- typecheck: "Ambiguous coercion in method invocation B.f ... (ZZ32, ZZ32)->String; (Number, ZZ32)->String", walk prints `B`: the row stands. Rewrite its notes: the measurement at c124c6b65, and the note "Row 650 stops the compile, so no compiled test can show it" is wrong, since a `typecheck` compiler test (as `XXXOverrideGenericReturnTypeNotSubtype`) needs no code generator: the reproducer becomes a new expected-failure `typecheck` test with `typecheck_err_contains=Ambiguous coercion`.
+- typecheck: "Ambiguous coercion in method invocation B.f ... (ZZ32, ZZ32)->String; (Number, ZZ32)->String", walk prints `B`: the row stands. Rewrite its notes: the measurement at c124c6b65, and the note "R-650 stops the compile, so no compiled test can show it" is wrong, since a `typecheck` compiler test (as `XXXOverrideGenericReturnTypeNotSubtype`) needs no code generator: the reproducer becomes a new expected-failure `typecheck` test with `typecheck_err_contains=Ambiguous coercion`.
 - typecheck exits 0: the defect is fixed; close the row with the commit that fixed it (bisect over a1a75716a..c124c6b65 in `scala_src/`) and this program as a `typecheck` test.
 - any other message: rewrite the claim to that message.
 

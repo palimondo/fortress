@@ -7,9 +7,9 @@ Base: `e0ec620a9` (code equal to `main`), worktree `/home/user/fortress-boundany
 ## The answer in short
 
 - **Under the bound `Any`, the compiled path handles tuple and arrow static arguments.** Generic functions, generic objects, generic traits, dispatch to a generic arm, and `typecase` all compile, load and run in every shape, with a written argument and an inferred one. They behave exactly as the same programs with `extends Any` written do today: the class loader makes the same classes by name, and the program jars are the same under `javap -p -c -s`.
-- **`()` as a static argument fails at run time under both settings** with `AbstractMethodError`, whenever a parameter has the type variable's type. This is row 339, and it does not depend on the bound.
+- **`()` as a static argument fails at run time under both settings** with `AbstractMethodError`, whenever a parameter has the type variable's type. This is R-339, and it does not depend on the bound.
 - **Probing found a new defect that does not depend on the bound.** A generic dotted method whose single parameter has a tuple type dies at the call with `ClassCastException`. The tuple type can be written, as `(U, U)`, or come from a tuple static argument.
-- **The checker's refusals under the bound `Object` are row 412.** Some programs pass the checker under that bound, and they are rows 470 and 691. In particular, `q = id((3, 4))` compiles under the compile command as it is, and silently runs `id(3)`.
+- **The checker's refusals under the bound `Object` are R-412.** Some programs pass the checker under that bound, and they are R-470 and R-691. In particular, `q = id((3, 4))` compiles under the compile command as it is, and silently runs `id(3)`.
 - **The 23 `.test` files that cover the importers of `CompilerSystem` pass under both settings.** They give `OK (138 tests)` each time, with the same verdict lines.
 - **The whole compiled tracks under the bound `Any`:**
   - compiler track: 1315 tests, 12 failures, in 10 tests;
@@ -47,14 +47,14 @@ Each shape was written twice: U has no `extends` clause, and A has `extends Any`
 
 | shape | U under (i) | A under (i) | U and A under (ii) |
 |---|---|---|---|
-| `id` at a pair, W | compiles (row 470), runs `id pair:  3   4` | runs | both run, `id pair:  3   4` |
-| `id` at a pair, I | refused at the binding below the call: 'Right-hand side has type IntLiteral, but left-hand side is a tuple of 2 variables.' The call took `id(3)` (row 691, below) | runs | both run |
-| `id` at an arrow, W | compiles (row 470), runs `id arrow:  4` | runs | both run |
+| `id` at a pair, W | compiles (R-470), runs `id pair:  3   4` | runs | both run, `id pair:  3   4` |
+| `id` at a pair, I | refused at the binding below the call: 'Right-hand side has type IntLiteral, but left-hand side is a tuple of 2 variables.' The call took `id(3)` (R-691, below) | runs | both run |
+| `id` at an arrow, W | compiles (R-470), runs `id arrow:  4` | runs | both run |
 | `id` at an arrow, I | refused: '[\T extends Object\]T->T is not applicable to an argument of type ZZ32->ZZ32.' | runs | both run |
-| `id` at `()`, W | compiles (row 470), dies AME (row 339) | dies AME | both die AME |
+| `id` at `()`, W | compiles (R-470), dies AME (R-339) | dies AME | both die AME |
 | `id` at `()`, I | refused: '... not applicable to an argument of type ().' | dies AME | both die AME |
 | `Box` at a pair, W | refused: 'Ill-formed type: Box[\(ZZ32, ZZ32)\] The static argument (ZZ32, ZZ32) does not satisfy the corresponding bound Object.' | runs `box pair:  3   4`, `box type:  Box[\(ZZ32,ZZ32)\]` | both run, same output |
-| `Box` at a pair, I | refused: 'Right-hand side has type IntLiteral, ...' (row 691) | runs, `box type:  Box[\(IntLiteral,IntLiteral)\]` | both run, same output |
+| `Box` at a pair, I | refused: 'Right-hand side has type IntLiteral, ...' (R-691) | runs, `box type:  Box[\(IntLiteral,IntLiteral)\]` | both run, same output |
 | `Box` at an arrow, W and I | refused (ill-formed type; not applicable) | runs `box arrow:  4`, `Box[\ZZ32->ZZ32\]` | both run |
 | `Box` at `()`, W and I | refused | dies AME | both die AME |
 | trait `Holder` extended at a pair, an arrow, `()` | refused, 2 errors each: 'Ill-formed type: Holder[\(ZZ32, ZZ32)\]' and the like | all run: `trait pair:  3   4`, `trait arrow:  4`, `trait unit: done` | all run |
@@ -69,7 +69,7 @@ Two controls ran under setting (i) only:
 - a generic method with a written tuple parameter, `first[\U\](y: (U, U))`, dies with CCE; beside it, `second[\U\](y: U, z: U)` prints `3`;
 - a plain method `same(y: T)` of `Box[\(ZZ32,ZZ32)\]` runs: `same pair:  5   6`. It also runs under (ii).
 
-Row 691's drop under (i), shown by one more program:
+R-691's drop under (i), shown by one more program:
 
     id[\T\](x: T): T = x
     run(): () = do  q = id((3, 4)); r: ZZ32 = q + 1; println("q + 1 = " r)  end
@@ -77,7 +77,7 @@ Row 691's drop under (i), shown by one more program:
 - Under (i), the compile command as it is, it compiles and prints `q + 1 =  4`. The run method's bytecode pushes `iconst_3` alone and calls the closure `id⟦fortress|CompilerBuiltin%IntLiteral⟧`, so the `4` is dropped.
 - Under (ii) it is refused: '(ZZ32, ZZ32)->ZZ32 is not applicable to an argument of type ((IntLiteral, IntLiteral), IntLiteral).'
 
-The bound `Object` makes the pair unbindable to `T`. The checker then reads the pair as two arguments to a one-parameter generic and drops the second, as row 691 records for `g(a, a, a, a)`.
+The bound `Object` makes the pair unbindable to `T`. The checker then reads the pair as two arguments to a one-parameter generic and drops the second, as R-691 records for `g(a, a, a, a)`.
 
 ## What the class loader makes
 
@@ -92,7 +92,7 @@ I took these from each run's expanded classes (`-Dfortress.bytecodes.expanded.di
 - **`id` at a pair** gives the closure `IdPairWU⚙$\=id⟦Tuple⟦FZZ32,FZZ32⟧⟧✉$✚Arrow⟦T,T⟧ extends \=AbstractArrow⟦Tuple⟦…⟧,Tuple⟦…⟧⟧`. It has `apply(L\=Tuple⟦…⟧;)L\=Tuple⟦…⟧;` and a spread `apply(LFZZ32;LFZZ32;)…`, because the arrow class reads a tuple domain as that many parameters.
 - **`id` at an arrow** gives the closure `id⟦Arrow⟦FZZ32,FZZ32⟧⟧`, whose method is `apply(L\=Arrow⟦…⟧;)L\=Arrow⟦…⟧;`.
 - **The trait** gives `TraitPairU$\=Holder⟦Tuple⟦FZZ32,FZZ32⟧⟧`, `Holder⟦Arrow⟦…⟧⟧` and `Holder⟦☃⟧`, each with its `$DefaultTraitMethods`.
-- **`()`** gives `Box⟦☃⟧` and `IdUnitWA⚙$id⟦☃⟧✉$✚Arrow⟦T,T⟧ extends AbstractArrow⟦☃,☃⟧`. That closure defines `apply(Lcom/sun/fortress/compiler/runtimeValues/FVoid;)LFVoid;`. The interface `Arrow⟦☃,☃⟧` declares `apply()LFVoid;`. Hence the AME of row 339.
+- **`()`** gives `Box⟦☃⟧` and `IdUnitWA⚙$id⟦☃⟧✉$✚Arrow⟦T,T⟧ extends AbstractArrow⟦☃,☃⟧`. That closure defines `apply(Lcom/sun/fortress/compiler/runtimeValues/FVoid;)LFVoid;`. The interface `Arrow⟦☃,☃⟧` declares `apply()LFVoid;`. Hence the AME of R-339.
 - **The class lists are equal across the settings.** For each of 14 shape pairs, the A program under (i) and the U program under (ii) make the same classes by name, 6 to 32 each.
 
 ## The CompilerSystem tests, and the compiled tracks, under (ii) against (i)
@@ -120,7 +120,7 @@ The counts equal the last gate's (`explorations/compile-ladder/climb-batch-22/ga
 
 | test | under (ii) | kind |
 |---|---|---|
-| `XXXImplicitBoundAny` | compiles: 'Saw wrong failure' | the promotion that row 412's fix owes |
+| `XXXImplicitBoundAny` | compiles: 'Saw wrong failure' | the promotion that R-412's fix owes |
 | `XXX6bu`, `XXX6bv` (`Compiled6.bu`, `.bv`) | the same refusal, now printed `[\T\](T, T)->T` where `compile_err_equals` pins `[\T extends Object\]` | pinned text |
 | `XXXInferCallArgumentControls` | the same 4 errors; the fourth now reads `BoxT[\Any\]` where the regex pins `BoxT[\Object\]` (the result-only parameter takes its bound, P-48) | pinned text |
 | `OpenTypeChecker`, `ComprisesWhereFunctionalMethodChecker`, `ComprisesWhereOverrideChecker`, `XXXComprisesWhereFunctionalMethodBounds` | 'Invalid comprises clause: AnyBox has a comprises clause but its immediate subtype Box is not eligible to extend it.' | see below |
@@ -130,11 +130,11 @@ The counts equal the last gate's (`explorations/compile-ladder/climb-batch-22/ga
 The last three groups:
 
 - **The four `comprises` tests** list `Box[\E\]` with `where [\E extends Object\]`, while `Box`'s own `E` is unbounded. Under (i), the pre-desugaring makes the two agree. Under (ii), `Box[\E\]` at an `E` outside `Object` is not covered.
-  - Written `where [\E\]`, as the one library writes `AnyList comprises List[\E\] where [\E\]`, `OpenTypeChecker` passes the checker under (ii). Its compile then stops at the code generator's refusal of the trait's `where` clause (row 701), which is a typecheck test's normal end.
-  - Under (i), that form is refused: 'The static argument E does not satisfy the corresponding bound Object.' So the tests wrote `Object` as a workaround for row 412.
+  - Written `where [\E\]`, as the one library writes `AnyList comprises List[\E\] where [\E\]`, `OpenTypeChecker` passes the checker under (ii). Its compile then stops at the code generator's refusal of the trait's `where` clause (R-701), which is a typecheck test's normal end.
+  - Under (i), that form is refused: 'The static argument E does not satisfy the corresponding bound Object.' So the tests wrote `Object` as a workaround for R-412.
 - **`XXXOverrideGenericReturnTypeNotSubtype`** has `override f(x: Any): ZZ32` beside the inherited `f[\T\](x: T): T`.
   - Under (i), `T`'s domain is `Object`, which is strictly narrower than `Any`. So the declaration overrides, and its return type is refused.
-  - Under (ii), the two domains are equal, so nothing is overridden. The rule then wants a refusal of an `override` that overrides nothing, which the checker never gives (row 653).
+  - Under (ii), the two domains are equal, so nothing is overridden. The rule then wants a refusal of an `override` that overrides nothing, which the checker never gives (R-653).
   - The test's premise rests on the bound `Object`.
 - **`CoercionGenericFnCompiledRungC`'s** `"…" || y` has `y: T` unbounded. The compiler prelude's String `||` takes `Object` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:38`). The one library has `opr ||(a:String, b:Any)` (`Library/FortressLibrary.fsi:2528`). This is a prelude limit that lasts until the switch-over.
 
@@ -149,7 +149,7 @@ Library jars under (ii) against (i), on the same build:
 
 ## What the code shows for each failure, and its row
 
-- **`()` (row 339).** The template's `apply(LT;)` becomes `apply(LFVoid;)`. The arrow interface instantiated at `Arrow⟦☃,R⟧` reads the slot `☃` as an empty domain. That is the void cases at `InstantiatingClassloader.java:604-605`, `:1009-1010`, `:1116` and `:1229`.
+- **`()` (R-339).** The template's `apply(LT;)` becomes `apply(LFVoid;)`. The arrow interface instantiated at `Arrow⟦☃,R⟧` reads the slot `☃` as an empty domain. That is the void cases at `InstantiatingClassloader.java:604-605`, `:1009-1010`, `:1116` and `:1229`.
   - `NamingCzar` writes `☃` both for a parameterless arrow (`ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java:1155-1170`) and for the tuple type `()` (`:1259-1260`). So one parameter of type `()` and no parameter share one spelling.
   - For a tuple domain, the class loader adds the spread `apply`. For `()`, it adds no nullary bridge.
   - The `javap` above confirms the row's "unverified reading". This is independent of the bound: A under (i) fails alike.
@@ -167,10 +167,10 @@ Library jars under (ii) against (i), on the same build:
   - Walk runs both: `one tuple parameter: 2`, `meth pair: 2 3`.
   - A plain method of a tuple-instantiated object (`same(y: T)`) and a top-level generic function at a pair run.
   - The one library's exposure looks small by a rough grep. Of 162 one-line, indented generic declarations in `Library/*.fsi`, none has a single parameter, besides `self`, whose type is a bare type variable or a tuple.
-- **Under (i) only (rows 412, 470 and 691).**
-  - The refusals in the table are row 412.
-  - The written static arguments that pass are row 470: a top-level call's written static argument is not checked against its bound.
-  - The drop of the pair's second element is row 691. The bound `Object` reaches it, and the bound `Any` does not (above).
+- **Under (i) only (R-412, R-470 and R-691).**
+  - The refusals in the table are R-412.
+  - The written static arguments that pass are R-470: a top-level call's written static argument is not checked against its bound.
+  - The drop of the pair's second element is R-691. The bound `Object` reaches it, and the bound `Any` does not (above).
 - **The single-parameter overload rule.** `OverloadingChecker.checkBoundAny` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:469-472`, `:524-533`) refuses only an `extends Any` that is written, and so does walk (`interpreter/evaluator/values/OverloadedFunction.java:666-684`). An empty clause is exempt, as the specification says (F-174). Under (ii), `over[\T\](x: T)` beside `over(x: String)` is therefore valid and runs. This is no cost.
 
 ## How the compiled run time represents these types, and what ties them to `java.lang.Object`
@@ -199,16 +199,16 @@ Library jars under (ii) against (i), on the same build:
 
 - **One small rung for the switch itself.** It needs:
   - `Shell.java:372` set to `false` (walk already runs with it off, `Shell.java:380`);
-  - the promotion of `XXXImplicitBoundAny` (row 412);
+  - the promotion of `XXXImplicitBoundAny` (R-412);
   - three pinned diagnostics rewritten;
   - the four `comprises` tests' `where [\E extends Object\]` written `where [\E\]`;
-  - `XXXOverrideGenericReturnTypeNotSubtype`'s premise rewritten (row 653 surfaces);
+  - `XXXOverrideGenericReturnTypeNotSubtype`'s premise rewritten (R-653 surfaces);
   - `CoercionGenericFnCompiledRungC` given `T extends Object` until the switch-over, or left red until then.
 
   These touch 10 test files and no production code beyond the line. The 23 `CompilerSystem` tests need nothing.
 - **No cost found for tuple or arrow static arguments in the shapes asked for.** They run under (ii) exactly as they run today with `extends Any` written.
 - **Two run-time rungs that the bound does not cause, but that more programs reach once static parameters take tuples and `()`:**
-  - row 339 (`()`);
+  - R-339 (`()`);
   - the new tuple-domain defect of generic dotted methods.
 
   Each is one code-generator or class-loader rung. Neither shows in the compiled tracks.
@@ -229,9 +229,9 @@ Library jars under (ii) against (i), on the same build:
 ## Defects
 
 1. New (codegen), compiled path only; walk runs it. A generic dotted method whose single parameter's type is a tuple, written or from a tuple static argument, dies at the call with `ClassCastException` in `castTo`. Reproducer: `object Box[\T\](x: T) first[\U\](y: (U, U)): U = do (a, c) = y; a end end` with `Box[\ZZ32\](1).first[\ZZ32\]((2, 3))`. Cause: `CodeGen.java:6250-6263` (above). This needs a new row in "12. The compiled path".
-2. Row 339, confirmed by `javap`. The closure defines `apply(LFVoid;)`, and the interface `Arrow⟦☃,☃⟧` wants `apply()`. It occurs under both settings, and a dispatched generic arm reaches it too (`over(())`). The row's "unverified reading" can drop "unverified".
-3. Row 691, reached by row 412: under the compile command as it is, `q = id((3, 4))` for `id[\T\](x: T)` compiles and runs `id(3)`, printing `q + 1 =  4`. This is a note for row 691 or row 412.
-4. Row 470 is seen as `id[\(ZZ32,ZZ32)\]` and `id[\ZZ32 -> ZZ32\]`, which compile and run under the bound `Object`.
+2. R-339, confirmed by `javap`. The closure defines `apply(LFVoid;)`, and the interface `Arrow⟦☃,☃⟧` wants `apply()`. It occurs under both settings, and a dispatched generic arm reaches it too (`over(())`). The row's "unverified reading" can drop "unverified".
+3. R-691, reached by R-412: under the compile command as it is, `q = id((3, 4))` for `id[\T\](x: T)` compiles and runs `id(3)`, printing `q + 1 =  4`. This is a note for R-691 or R-412.
+4. R-470 is seen as `id[\(ZZ32,ZZ32)\]` and `id[\ZZ32 -> ZZ32\]`, which compile and run under the bound `Object`.
 
 ## Decisions
 
@@ -249,10 +249,10 @@ Library jars under (ii) against (i), on the same build:
    - Detail: "The shapes by setting" and "What the class loader makes".
 2. **Under the bound `Any`, the compiled tracks give 12 failures in 10 tests of `CompilerJUTest`, and none in the library and othercompiler tracks. The 23 `CompilerSystem` `.test` files pass.**
    - What it means: the switch is one rung of test repair.
-   - Numbers: 12 = 1 promotion, 3 pinned texts, 4 `comprises` workarounds, 1 premise (row 653), and 3 for one prelude limit (row 412's sibling, the prelude's `||` at `Object`).
+   - Numbers: 12 = 1 promotion, 3 pinned texts, 4 `comprises` workarounds, 1 premise (R-653), and 3 for one prelude limit (R-412's sibling, the prelude's `||` at `Object`).
    - Shown by: `FORTRESS_PROBE_BOUND_OBJECT=false ant testQuick` with the patch.
    - Detail: "The CompilerSystem tests, and the compiled tracks".
-3. **`()` as a static argument fails at run time on the compiled path whatever the bound (row 339).** Detail: "What the code shows".
+3. **`()` as a static argument fails at run time on the compiled path whatever the bound (R-339).** Detail: "What the code shows".
 
 ## Commands worked out
 

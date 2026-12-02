@@ -17,13 +17,13 @@ The clean text of each entry is in `clean.txt` and `proposals.apply`, word for w
 
 ## F-229
 
-**Meaning:** unchanged. The long sentence is split into its three claims. The second round corrects three points. Walk's `Int` is `ZZ32`'s one listed type, not the type of every integer value, and row 721 is back on walk's plain array. The clause on the element witness was inverted: `() -> Int` matches the `ZZ32` branch. The distance stage reports and does not gate.
+**Meaning:** unchanged. The long sentence is split into its three claims. The second round corrects three points. Walk's `Int` is `ZZ32`'s one listed type, not the type of every integer value, and R-721 is back on walk's plain array. The clause on the element witness was inverted: `() -> Int` matches the `ZZ32` branch. The distance stage reports and does not gate.
 
 **Sources:**
 - The factories: `compile-ladder/rung-library-factories/REPORT.md` sections 1, 3 and 4; `Library/FortressLibrary.fss:2582-2596`, `:2970-2983`.
-- `Int`: `Library/FortressLibrary.fsi:532-534`; `FortressBuiltin.fsi:125`; rows 364 and 721.
+- `Int`: `Library/FortressLibrary.fsi:532-534`; `FortressBuiltin.fsi:125`; R-364 and R-721.
 - The element bound: F-151.
-- The witness: the report's section 4; row 722.
+- The witness: the report's section 4; R-722.
 - The distance stage: the coordinator skill's `references/batch.md:50`; `tools/distance/run.sh`, its header.
 
 ## F-162
@@ -60,9 +60,9 @@ The clean text of each entry is in `clean.txt` and `proposals.apply`, word for w
 
 ## F-167
 
-**Meaning:** corrected to the source. The first round said that each refused example stands beside the library's shape. The subtrait of every instantiation has no shape: it stays as the counterexample that introduces the rule. The internal appendix's refused examples get a callout each. Row 414 has its example.
+**Meaning:** corrected to the source. The first round said that each refused example stands beside the library's shape. The subtrait of every instantiation has no shape: it stays as the counterexample that introduces the rule. The internal appendix's refused examples get a callout each. R-414 has its example.
 
-**Sources:** `compile-ladder/rung-spec-route-a/decision-record.md` sections 1 (item 2), 2, 3.3 to 3.8 and 4.2; `types-vals-vars.tex:242`; `traits.tex:381`; `trait-parameters.tex:397-398`, `:460-491`; rows 331, 406 and 414.
+**Sources:** `compile-ladder/rung-spec-route-a/decision-record.md` sections 1 (item 2), 2, 3.3 to 3.8 and 4.2; `types-vals-vars.tex:242`; `traits.tex:381`; `trait-parameters.tex:397-398`, `:460-491`; R-331, R-406 and R-414.
 
 **Note:** P-97, the curator's decision, is worded as broadly as the old entry. This entry is a fact about the text, so it follows the text. P-97 is outside this chunk.
 
@@ -86,15 +86,15 @@ The second round names the superseded chapter's callout and ℚ's four traits.
 
 **Meaning:** unchanged. "A range's ℤ32 components" is now the operands of an explicit range, since "component" is also a unit of Fortress code.
 
-**Sources:** `Specification/basic/expressions/ranges.tex:42-58`, `:88-109`; row 485; F-114.
+**Sources:** `Specification/basic/expressions/ranges.tex:42-58`, `:88-109`; R-485; F-114.
 
-**Pointer to consider:** F-140 says that walk reads a size used as a value as a `ZZ32`, but not that an `NN32` binding then refuses it. If that consequence should stay in an entry, it belongs in F-140, with row 486. F-140 is outside this chunk.
+**Pointer to consider:** F-140 says that walk reads a size used as a value as a `ZZ32`, but not that an `NN32` binding then refuses it. If that consequence should stay in an entry, it belongs in F-140, with R-486. F-140 is outside this chunk.
 
 ## F-171
 
 **Meaning:** unchanged. The second round adds the text's first exception, a trait with a `comprises` clause of its own, which the old entry also left out.
 
-**Sources:** `Specification/basic/traits.tex:235-258` (`:247-255` the exceptions); `compile-ladder/rung-spec-comprises/decision-record.md` section 2; rows 407, 487, 489 and 490; F-121.
+**Sources:** `Specification/basic/traits.tex:235-258` (`:247-255` the exceptions); `compile-ladder/rung-spec-comprises/decision-record.md` section 2; R-407, R-487, R-489 and R-490; F-121.
 
 ## F-172
 
@@ -104,8 +104,8 @@ The second round names the superseded chapter's callout and ℚ's four traits.
 
 ## F-?2, new: the coercion example
 
-**Meaning:** narrowed in one sentence. The first round called the walk test a gate of the example. It is row 394's reproducer of the example's shape, with each trait excluding both others, the spelling that decision 6 rejected. No gated test runs the printed example. Rejection and "no less specific" are defined here, since no other entry names them. The probe's renamed traits are said, so `S32Of` has a referent. Decision 6 is in section 4.
+**Meaning:** narrowed in one sentence. The first round called the walk test a gate of the example. It is R-394's reproducer of the example's shape, with each trait excluding both others, the spelling that decision 6 rejected. No gated test runs the printed example. Rejection and "no less specific" are defined here, since no other entry names them. The probe's renamed traits are said, so `S32Of` has a referent. Decision 6 is in section 4.
 
-**Sources:** the decision record's section 4, decision 6, and its probes `probes/examples/SpecZZExcl.*` at `9269f7bd2^`; `Specification/basic/conversions-coercions.tex:500-516`, `:580` onward; row 394; `tests/CoercionMostSpecificRungC.fss:6-15`.
+**Sources:** the decision record's section 4, decision 6, and its probes `probes/examples/SpecZZExcl.*` at `9269f7bd2^`; `Specification/basic/conversions-coercions.tex:500-516`, `:580` onward; R-394; `tests/CoercionMostSpecificRungC.fss:6-15`.
 
 **Decision not taken:** keep the coercion example in F-172 rather than split it. The assessment allowed either. I split it, because the example changes apart from the integer rules.

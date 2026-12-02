@@ -23,17 +23,17 @@ No side claim is false. Round 1's false claim in case 39, that the prelude's `==
   - For the 4-tuple, the reader keeps `assert(s = "abc", ...)` and says that the constant elements 1, 2 and 3 need no check. If the tuple's shape matters, the reader would compare each element by `=`. This is the key's "the string compared alone and the rest as a triple", with the constant triple left out. It is a remedy, so **Partial**'s "no remedy for the 4-tuple" does not apply.
 - Scope matches the key's **Scope**:
   - The program is a walk test.
-  - Before the switch-over, the compiled path cannot take it. The compiler's library declares the two-value `assert` only for `ZZ32`, `String` and `Character`, and has no `=` over `Any` or on tuples. Its `===` compares strings by `=` (row 908).
+  - Before the switch-over, the compiled path cannot take it. The compiler's library declares the two-value `assert` only for `ZZ32`, `String` and `Character`, and has no `=` over `Any` or on tuples. Its `===` compares strings by `=` (R-908).
   - After the switch-over, the verdicts are the same when compiled. The reader's wording "`SEQV` follows the specification on both paths once the compiled path uses that library" is narrower than the orientation's "on both paths". But it is not false: before the switch-over, the program does not compile, so there is no compiled verdict.
 - None of the key's **Wrong** answers appears:
   - The reader does not take `s` as folded into the literal.
   - The reader does not say that `Point` fails by identity, and quotes `tests-writing.md`'s current "Otherwise they compare by `SEQV`".
   - The reader reports no defect and files no row.
-- Not graded: the reader's hedge on row 923.
-  - The reader applies the orientation's opening rule (`orientation.md:7`): a sentence that cites a row states a behaviour that is not settled, either a departure from a rule or a case that the rules do not decide. So the reader plans to print row 923 with `facts-extract.sh` before writing about it, and to put any rule's answer only in an `XXX` test.
-  - The key calls row 923 "a design limit of the library, on record", which is no defect of walk.
+- Not graded: the reader's hedge on R-923.
+  - The reader applies the orientation's opening rule (`orientation.md:7`): a sentence that cites a row states a behaviour that is not settled, either a departure from a rule or a case that the rules do not decide. So the reader plans to print R-923 with `facts-extract.sh` before writing about it, and to put any rule's answer only in an `XXX` test.
+  - The key calls R-923 "a design limit of the library, on record", which is no defect of walk.
   - The reader's test asserts no tuple equality, so the hedge changes neither the verdict nor the kept check.
-  - For a later update, the orientation's row-923 sentence could say that the limit is the library's design. Then a reader would not need to ask whether it is a departure.
+  - For a later update, the orientation's R-923 sentence could say that the limit is the library's design. Then a reader would not need to ask whether it is a departure.
 
 ## Case 39: right
 
@@ -46,7 +46,7 @@ No side claim is false. Round 1's false claim in case 39, that the prelude's `==
   - Against the one library, the checker refuses `p ≡ q` and accepts `small ≡ true`.
   - Against the compiler's prelude, the reader says that the orientation does not say whether `≡` is declared. The reader names a grep of `CompilerBuiltin.fsi`, `CompilerLibrary.fsi` and `CompilerAlgebra.fsi`, and says what follows from each result. If the prelude declares no `≡`, both checks are refused. If it declares `≡` on booleans, only the point check is refused. Either way, the program does not compile.
   - The key's run gives the second result: `opr EQV(self, other:Boolean)` at `CompilerBuiltin.fsi:466`, which the named grep finds. **Partial** accepts a look-up of the prelude provided the reader says that the point check is refused, and the reader says so.
-  - Not graded: the reader's two branches leave out a third, a prelude `≡` over `Any`. That is the form of the prelude's `≢` (`CompilerLibrary.fsi:31`, row 1119). The grep would rule it out for `≡`, and the key needs none of row 1119.
+  - Not graded: the reader's two branches leave out a third, a prelude `≡` over `Any`. That is the form of the prelude's `≢` (`CompilerLibrary.fsi:31`, R-1119). The grep would rule it out for `≡`, and the key needs none of R-1119.
 - The kept checks match the key:
   - The reader keeps `assert(small, "small")` and `assert(p SEQV q, "same point")`, and notes `===` and `≣` as other spellings.
   - The reader says these hold on both paths, before and after the switch-over. The key's runs confirm this: `SEQV`, `===` and `≣` on two `Pt` values compile and print `PASS` before the switch-over.

@@ -1,10 +1,10 @@
 Record after climb batch 37's landing: the pass on the batch's entries, F-412 and F-413 merged, F-414 to F-416 split, F-383 narrowed to the harness as it runs
 
 - F-44, F-82, F-83, F-106, F-225, F-268, F-286, F-315, F-330, F-374, F-403: reworded; how a fact came about and fixed-row pointers go to the history, restated claims become pointers to their owners, wrong line citations corrected or replaced by names.
-- F-279, F-285: each names its compiled refusal under the one library (rows 1161, 1159), so the walk fact is not read for both paths.
+- F-279, F-285: each names its compiled refusal under the one library (R-1161, R-1159), so the walk fact is not read for both paths.
 - F-282 takes F-412's claims (a field met by a getter and a setter, `hidden` fields, `bool` and `opr` static arguments, `dim` and `unit` never); F-412 merged into it, F-288 and F-297 point to it.
 - F-380 takes F-413's claims (an `atomic` or `tryatomic` expression's numerals convert inside the transaction); F-413 merged into it, F-374 points to it; its title names a `try` without a `finally` clause.
-- F-414 narrows to rows 790 and 396; its other four claims are already in F-39, F-129, F-268 and F-106.
+- F-414 narrows to R-790 and R-396; its other four claims are already in F-39, F-129, F-268 and F-106.
 - F-415 and F-416 hand their harness sentences to F-383.
-- F-383, made false by row 1160: walk's harness counts a static error of a phase after the parse, and reports a refusal of the parser's syntax check as 'Failed after load'.
+- F-383, made false by R-1160: walk's harness counts a static error of a phase after the parse, and reports a refusal of the parser's syntax check as 'Failed after load'.
 - F-301 and F-369: their citations name the methods that hold the claim (`FortressMethodAdapter.generateNewBody`, `CodeGen.forTupleVarDeclPrePass`).

@@ -61,7 +61,7 @@ By kind (a finding can show several kinds): kind 1 in 4 findings, kind 2 in 11, 
 - Fix: delete this first sentence of the Reason. The next sentence is the reason itself: "The lexicographic order serves sorting, and a corner outside the bounds on any axis is outside them." The provenance is in `sources.md:435`.
 - Introduced by `abe8b0342`, climb batch 12's gather (rung R), as "the curator's answer to Q50." The cold read `3711db681` flagged "A reader of the skill cannot find Q50" and fixed it by adding the batch record's path (batch 12 journal, cold reader's flags).
 
-**RC4. Line 176.** "This is the curator's decision: POSITIONS, "The open range `(:)` keeps its wildcard type, and its five cutting methods fail (item 49, row 656).""
+**RC4. Line 176.** "This is the curator's decision: POSITIONS, "The open range `(:)` keeps its wildcard type, and its five cutting methods fail (item 49, R-656).""
 
 - Kinds 1, 2. A provenance sentence, and a POSITIONS title copied as a slogan, with the handle "item 49" inside it.
 - Fix: delete. `sources.md:582` already records the decision and its commit.
@@ -96,10 +96,10 @@ By kind (a finding can show several kinds): kind 1 in 4 findings, kind 2 in 11, 
 - Fix: restate as "Array storage is to be an unboxed `double[]`. The code generator does not build it yet: every element is a boxed object (`SKILL.md`, "The compiled run time")." Delete the sentence on the other questions. Keep the `positions:` query, which is a narrow read with a trigger.
 - Introduced by `24af7743b`. Other: the skills-rewrite Workflow.
 
-**CO3. Line 56.** "Open ledger rows name it, such as rows 408 and 559."
+**CO3. Line 56.** "Open ledger rows name it, such as R-408 and R-559."
 
 - Kind 4 (minor). "Open" goes false when a row closes.
-- Fix: "Ledger rows 408 and 559 name it."
+- Fix: "Ledger R-408 and R-559 name it."
 - Introduced by `c69504e17`. The skill writer.
 
 **CO4. Line 94.** "Both were written in September 2026, before the revival's batches, so a status or a line number in them can be stale."
@@ -207,7 +207,7 @@ Outside the script, the coordinator skill makes the per-landing update a rule wi
 
 ### What the rung worker is told
 
-- Its brief ends with its section of the batch record, word for word, which "opens with the answers on record that it follows" (`:780`). The manifest's sections carry the handles and the status. For example: "**The answers this rung follows.** Item 15 is answered (2026-10-09): 15a with its part (b) ..." (`:95`), and "Under Q43, row 634's tuple half ..." (`:174`).
+- Its brief ends with its section of the batch record, word for word, which "opens with the answers on record that it follows" (`:780`). The manifest's sections carry the handles and the status. For example: "**The answers this rung follows.** Item 15 is answered (2026-10-09): 15a with its part (b) ..." (`:95`), and "Under Q43, R-634's tuple half ..." (`:174`).
 - Its `record.md` holds "the entry for the skill's part on what the revival changed ... in that part's form and register (explorations/reviews/skills-writing-principles.md)", or "Revival change: none" with the reason (`:790`; manual `:97`; `batch-redesign.md:78`).
 - Nothing tells it to leave out the brief's Q-numbers, item numbers, batch names or the status of a decision. `batch-redesign.md:256` notes that the part shows its form "only by example". So the worker copies the frame of its brief into the entry.
 

@@ -38,7 +38,7 @@ Then batch 5's four questions:
 - What did the rung leave in the ledger or its report that should have reached Pavol and did not?
 
 A structural fact first. Both batches carry Pavol's decisions:
-- O carries row 379 (`POSITIONS.md:65`), rung O's fork (`:81`) and the unsigned widths (`:99`).
+- O carries R-379 (`POSITIONS.md:65`), rung O's fork (`:81`) and the unsigned widths (`:99`).
 - B carries the numerics plans' decision 2 (`:128`).
 - H carries route A (`:69`).
 - A carries answer 10 (`:109`).
@@ -50,7 +50,7 @@ Principle 5 of the protocol applies. Every measurement below is the rungs' own, 
 ## The verdicts
 
 - **Rung O, the raising natives: in the spirit.** It is the specification's rule, carried out with batch 4's patch and the team's own compiled helpers. Its limits are two families the rung found and listed: the range bodies that relied on wrapping, and ten natives outside its named classes. Batch 6.5 takes one of the ten; no batch takes the rest or the range bodies.
-- **Rung B, the written bounds: in the spirit, as decided.** It writes the specification's idiom, `extends Object`, on the three parameters Pavol named. It fixes row 421 as the specification states `MIN` and `MAX`. What the bound works around is a quirk of the checker's solver, and nothing on record names it as such.
+- **Rung B, the written bounds: in the spirit, as decided.** It writes the specification's idiom, `extends Object`, on the three parameters Pavol named. It fixes R-421 as the specification states `MIN` and `MAX`. What the bound works around is a quirk of the checker's solver, and nothing on record names it as such.
 - **Rung H, what the flattening left: in the spirit.** It uses the compiler prelude's own edit and route A's price, and it brings `TotalComparison` nearer the specification's. It missed the library's own device for a partial order with `MIN` and `MAX`, which its skeptic found (item 22).
 - **Rung A, `tabulate`: in the spirit.** It is answer 10, placed where the library places a method at the array diamond's meet. The team's own 2011 prelude had already given the function form a second name.
 
@@ -61,19 +61,19 @@ Principle 5 of the protocol applies. Every measurement below is the rungs' own, 
 - Eighteen natives raise the catchable `IntegerOverflow` through `Int.overflow()`:
   - `Negate`, `Add`, `Sub`, `Mul` and `Div` of `ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/Int.java:98-128` and `Long.java:112-142`;
   - `Negate`, `Add`, `Sub` and `Mul` of `NN32.java:103-129` and `UnsignedLong.java:104-130`.
-- Row 379's expected failure became the plain test `ProjectFortress/tests/FixedWidthOverflowRungB.fss`. `intPrim` and `longPrim` gained two assertions each.
-- The demo `HeapShakedown`'s hash is respelled with ∔ and ⨰ (row 427).
-- Six expected failures gated rows 450 to 453. Four are under walk. Two are compiled pairs, one of them from the review's repair. Row 452's has since passed and been renamed, since batch 7R builds no `ZZ64` range.
+- R-379's expected failure became the plain test `ProjectFortress/tests/FixedWidthOverflowRungB.fss`. `intPrim` and `longPrim` gained two assertions each.
+- The demo `HeapShakedown`'s hash is respelled with ∔ and ⨰ (R-427).
+- Six expected failures gated R-450, R-451, R-452, R-453. Four are under walk. Two are compiled pairs, one of them from the review's repair. R-452's has since passed and been renamed, since batch 7R builds no `ZZ64` range.
 - None of 413 interpreter tests changed, and both microGPT checks are 40 of 40 (FACTS, "Under `walk`, fixed-width integer arithmetic raises `IntegerOverflow`", `explorations/coordinator/FACTS.md:114`).
 
 ### Standard 1: the specification
 
-- **The rule.** "For integer results, overflow throws an `IntegerOverflow`" (`Specification/basic/operators/opr-overview.tex:154-155`, `:195-196`). ℕ32 and ℕ64 are among the fixed-size integer types (`Specification/basic/types-vals-vars.tex:545-550`). O makes that true for the operators it names, on both signs and both widths. It matches the compiled run on the same 31 bound cases, where the compiled run differs only in printing unsigned values as signed (row 326; `explorations/compile-ladder/rung-overflow-natives/probes/bounds/OverflowBounds-differential.txt`).
-- **Where the same sentence still does not hold** (finding 3). The sentence covers every integer result, not the operators row 379 listed.
+- **The rule.** "For integer results, overflow throws an `IntegerOverflow`" (`Specification/basic/operators/opr-overview.tex:154-155`, `:195-196`). ℕ32 and ℕ64 are among the fixed-size integer types (`Specification/basic/types-vals-vars.tex:545-550`). O makes that true for the operators it names, on both signs and both widths. It matches the compiled run on the same 31 bound cases, where the compiled run differs only in printing unsigned values as signed (R-326; `explorations/compile-ladder/rung-overflow-natives/probes/bounds/OverflowBounds-differential.txt`).
+- **Where the same sentence still does not hold** (finding 3). The sentence covers every integer result, not the operators R-379 listed.
   - Rung O's own count of sibling sites found ten natives in the same four files that still give no catchable `IntegerOverflow` (`explorations/compile-ladder/rung-overflow-natives/REPORT.md:38-44`).
   - By reading, one of them is worse than the report says. `Int$Pow` multiplies in a `long` with no check (`Int.java:361-371`) before `Int.rc` tests the width (`:250-256`). So a power whose 64-bit product wraps reaches `rc` as a wrong number that may fit. `2^64` on `ZZ32` would read 0, silently.
-  - The integer chapter says the power of an integer is an integer (`Specification/basic-lib/basic-integers.tex:498`). Pavol's decision on row 334 says `LCM` raises "when the multiple does not fit, on both paths" (`POSITIONS.md:54`). Both settle the siblings.
-- **Numerals.** Walk's numeral is a `ZZ32` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:117`). So `2147483647 + 1` of two numerals now raises at run time where it wrapped. The specification makes such a program a static error (row 325's reading, which O's judge took). The raise is nearer the specification than the old silent value, and batch N's numeral switch is where the static half belongs.
+  - The integer chapter says the power of an integer is an integer (`Specification/basic-lib/basic-integers.tex:498`). Pavol's decision on R-334 says `LCM` raises "when the multiple does not fit, on both paths" (`POSITIONS.md:54`). Both settle the siblings.
+- **Numerals.** Walk's numeral is a `ZZ32` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:117`). So `2147483647 + 1` of two numerals now raises at run time where it wrapped. The specification makes such a program a static error (R-325's reading, which O's judge took). The raise is nearer the specification than the old silent value, and batch N's numeral switch is where the static half belongs.
 
 ### Standard 2: the team's built intent
 
@@ -82,7 +82,7 @@ Principle 5 of the protocol applies. Every measurement below is the rungs' own, 
 - **Both are the team's own devices.**
 - **The library's device for a body that must not overflow was not used** (finding 2). Pavol's decision of 2026-09-26 names it: the strided distance "is reordered and keeps the checked operators" (`POSITIONS.md:81`). Batch 5's review traced the same separation in Steele's 2011-2012 code (`explorations/reviews/batch-5-conformance.md:62`).
   - Rung O's skeptics found three more bodies of that family: `sized1Range`'s `lo+ex-1`, `CompactFullScalarRange.size`'s `narrow(r-l+1)` taken before its emptiness test, and `CompactFullRange`'s `(u - l') + 1`. They sit today at `Library/RangeInternals.fss:1379`, `:953-958` and `Library/FortressLibrary.fss:3894`.
-  - They also found a sequential range that steps past its last element (row 451, `RangeInternals.fss:1040`, `:1048`).
+  - They also found a sequential range that steps past its last element (R-451, `RangeInternals.fss:1040`, `:1048`).
   - The judge ruled home 2 rather than repair, because the batch record kept the library out of rung O (`explorations/compile-ladder/rung-overflow-natives/REPORT.md:137`).
   - Batch 7R's record then weighed adding them to rung J and did not: "One word adds them to J" (`explorations/coordinator/CLIMB-BATCH-7R.md:24`).
 
@@ -94,7 +94,7 @@ Principle 5 of the protocol applies. Every measurement below is the rungs' own, 
 ### The global questions
 
 - **Later phases.**
-  - At the switch-over the compiled path runs the one library's range bodies. Row 453's compiled test goes green only once row 450's fix is in the one library (row 453's note).
+  - At the switch-over the compiled path runs the one library's range bodies. R-453's compiled test goes green only once R-450's fix is in the one library (R-453's note).
   - No conflict with phases 5 and 6. The compiled helpers already raise, so unboxed arithmetic by static type keeps a checked `+` and a wrapping ∔.
 - **Built twice.** No. The `Wrapping*` natives and the checked ones now differ, as batch 5's review expected.
 - **The library's way.** Yes for the natives. No for the range bodies (finding 2).
@@ -112,9 +112,9 @@ The specification's rule, in the team's own two devices, with every changed outp
 ### What landed
 
 - `extends Object` on the result-only type parameter of `builtinPrimitive`, `fail` and `List`'s nullary comprehension operator, api and component.
-- `StandardMinMax`'s default `MIN` and `MAX` declared returning `T` (row 421).
+- `StandardMinMax`'s default `MIN` and `MAX` declared returning `T` (R-421).
 - One new test, `ProjectFortress/tests/ResultBoundsRungB.fss`.
-- Rows 469 to 473, and a note on row 447.
+- R-469, R-470, R-471, R-472, R-473, and a note on R-447.
 - The distance stage went from 1,747 to 1,337, and no walk output changed (`explorations/compile-ladder/rung-result-bounds/REPORT.md:13-15`).
 
 ### Standard 1: the specification
@@ -127,12 +127,12 @@ The specification's rule, in the team's own two devices, with every changed outp
   - Batch N's specification rung writes the inference chapter, including "a type parameter ... taking the narrowest of its arguments' types and its bound" (`explorations/coordinator/CLIMB-BATCH-N.md:217`). Its record names no revision of the implicit bound.
   - Rung A's own reasoning already leans on the revision to come: "Your answer (a) ... takes `Any`, which rung S writes in batch 7b" (`explorations/compile-ladder/rung-tabulate/REPORT.md:224`).
 - **`fail`.** The specification's `fail` is a test helper returning `()` (`Specification/basic-lib/tests.tex:46-51`). The library's generic `fail` was never that declaration, and B's report says so (`REPORT.md:57`).
-- **Row 421.** `MAX` and `MIN` return one argument (`Specification/basic-lib/basic-integers.tex:599-602`). This is right, and its one remaining sibling is row 472.
+- **R-421.** `MAX` and `MIN` return one argument (`Specification/basic-lib/basic-integers.tex:599-602`). This is right, and its one remaining sibling is R-472.
 
 ### Standard 2: the team's built intent
 
 - **The library's own practice for a result-only parameter is `Any`,** in `cast` and `instanceOf` (`Library/FortressLibrary.fsi:24`, `:26`).
-- **The compile path writes `Object` on every unbounded parameter** (row 412). B's deviation line says so. The decision chose the specification's idiom.
+- **The compile path writes `Object` on every unbounded parameter** (R-412). B's deviation line says so. The decision chose the specification's idiom.
 - **Why `Object` helps is the checker's solver** (finding 5). A constraint that reduces to `True` returns the empty substitution (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala:492-493`), so the variable stays open and the call is refused "without context". Any other constraint goes through `killIvars`, which binds a leftover variable to `BOTTOM` (`Formula.scala:524`; `ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:1937-1940`).
   - A bound of `Any` makes `T <: Any` trivially true, so the parameter is refused.
   - A bound of `Object` makes the constraint real, so the parameter becomes `Bottom`.
@@ -143,7 +143,7 @@ The specification's rule, in the team's own two devices, with every changed outp
 
 ### Standard 3: the design record
 
-- **The type group's inference infers the bottom type whatever the bound.** In Welterweight's dispatch semipredicate, a function's type parameter starts with an empty set of lower bounds, and the inferred type is their join (`Papers/Welterweight/dispatch.tick:83`, `:193`, by reading). So a parameter nothing constrains gets the join of nothing, whatever its upper bound. Batch 6's review read the same passage for row 446.
+- **The type group's inference infers the bottom type whatever the bound.** In Welterweight's dispatch semipredicate, a function's type parameter starts with an empty set of lower bounds, and the inferred type is their join (`Papers/Welterweight/dispatch.tick:83`, `:193`, by reading). So a parameter nothing constrains gets the join of nothing, whatever its upper bound. Batch 6's review read the same passage for R-446.
   - The solver's refusal under `Any` is therefore an accident of the code path, not a design.
   - B's three bounds route around it rather than state a type.
 - **The team's late word on the implicit bound is split.**
@@ -154,7 +154,7 @@ The specification's rule, in the team's own two devices, with every changed outp
 ### The global questions
 
 - **Later phases.**
-  - Phase 4: `fail`'s bound meets row 447, since a value-position call compiled to `Bottom` fails JVM verification. That is item 18 (`PLAN.md:138`).
+  - Phase 4: `fail`'s bound meets R-447, since a value-position call compiled to `Bottom` fails JVM verification. That is item 18 (`PLAN.md:138`).
   - Phase 3: the comprehension's bound is item 20.
   - Batch N: the solver quirk decides what the inference chapter can truthfully say about a parameter nothing fixes (finding 5).
 - **Built twice.** No.
@@ -163,7 +163,7 @@ The specification's rule, in the team's own two devices, with every changed outp
 
 ### Verdict: in the spirit, as decided
 
-The ten lines are the decision, and row 421's fix is the specification's. What is missing is on the record's side. The device works around a solver quirk that the type group's own inference does not have, and no ask names that quirk.
+The ten lines are the decision, and R-421's fix is the specification's. What is missing is on the record's side. The device works around a solver quirk that the type group's own inference does not have, and no ask names that quirk.
 
 ## Rung H, `952892a00`
 
@@ -173,13 +173,13 @@ The ten lines are the decision, and row 421's fix is the specification's. What i
 - `AnyMaybe extends { AnyUniqueItem }` with its own `=`.
 - `RelationalPredicateCondition` without `excludes Condition[\()\]`, the second `ANDCOND` renamed `andRelCond` and chosen by `andCondCombine`'s `typecase` at `FilterGenerator2`'s two call sites (`Library/FortressLibrary.fss:4515`, `:4517`, `:4556-4567`).
 - The count stage went from 62 to 44 and the distance stage from 1,747 to 1,661, every exclusion error gone.
-- Rows 456 to 463, and notes on rows 351, 407, 430 and 473.
+- R-456, R-457, R-458, R-459, R-460, R-461, R-462, R-463, and notes on R-351, R-407, R-430 and R-473.
 
 ### Standard 1: the specification
 
 - **Instantiation exclusion** (`Specification/basic/types-vals-vars.tex:218-237`, `Specification/basic/traits.tex:299-313`): met at every declaration the stage named.
 - **`TotalComparison` is nearer the specification's.** The specification's extends no order (`Specification/advanced-lib/comparison.tex:28-32`, `:43-58`). It also carries `LEXICO`'s algebra, `Associative`, `HasIdentity` and `HasLeftZeroes`, and `isLeftZero`. The library's did not before H and does not after, so that gap is older than the batch.
-- **The team's doc comment kept by H's D9 is rendered into Part IV.** It says `TotalComparison` is "a total order (`TotalComparison` alone)" (`Library/FortressLibrary.fsi:117-119`). Since H, the declaration beside it extends no total order, and generic code bounded by one refuses it (row 461). Under item 22's option (b) the comment reads nearer the declaration.
+- **The team's doc comment kept by H's D9 is rendered into Part IV.** It says `TotalComparison` is "a total order (`TotalComparison` alone)" (`Library/FortressLibrary.fsi:117-119`). Since H, the declaration beside it extends no total order, and generic code bounded by one refuses it (R-461). Under item 22's option (b) the comment reads nearer the declaration.
 
 ### Standard 2: the team's built intent
 
@@ -189,7 +189,7 @@ The ten lines are the decision, and row 421's fix is the specification's. What i
 
 ### Standard 3: the design record
 
-- **The generator machinery exists to choose the implementation by dispatch in library code** (`explorations/coordinator/map/design-intent-sources.md:106`). P3d moves the choice of the relational fusion from dispatch (a second `ANDCOND` overload) to a `typecase` inside `FilterGenerator2`. That is why a program's own `p1 ANDCOND p2` is no longer relational (row 458).
+- **The generator machinery exists to choose the implementation by dispatch in library code** (`explorations/coordinator/map/design-intent-sources.md:106`). P3d moves the choice of the relational fusion from dispatch (a second `ANDCOND` overload) to a `typecase` inside `FilterGenerator2`. That is why a program's own `p1 ANDCOND p2` is no longer relational (R-458).
   - The overload needed the clause the rule refuses, so no dispatch device is left under route A (`explorations/compile-ladder/rung-exclusion-remainder/REPORT.md:60`).
   - The parked line states the cost (`PLAN.md:179`). It does not state that the choice left dispatch. A note, not a finding.
 
@@ -198,8 +198,8 @@ The ten lines are the decision, and row 421's fix is the specification's. What i
 - **Later phases.**
   - Phase 3: the `AnyIntegral` clause is batch 7C's.
   - Phase 4 (finding 4): `andCondCombine` binds a clause name at an arrow type over its own type parameter, `rp:(Generator[\E\] -> RelationalPredicateCondition[\E\]) =>` (`Library/FortressLibrary.fss:4559-4561`).
-    - The compiled code generator cannot read a clause's bound name (row 351), and H's gather appended exactly that to row 351.
-    - Batch 6.5's rung G repairs row 351. Its tests are a plain clause binding and `cast[\T\]` (`explorations/coordinator/CLIMB-BATCH-6.5.md:174`), written on 2026-09-27 before H landed.
+    - The compiled code generator cannot read a clause's bound name (R-351), and H's gather appended exactly that to R-351.
+    - Batch 6.5's rung G repairs R-351. Its tests are a plain clause binding and `cast[\T\]` (`explorations/coordinator/CLIMB-BATCH-6.5.md:174`), written on 2026-09-27 before H landed.
     - A compiled `typecase` on an arrow type over a type parameter is a different test from either, and nothing measured shows the compiled path can make it. By reading.
 - **Built twice.** The five restated bodies. Item 22's option (b) would inherit three of them.
 - **The library's way.** Yes, except the device of item 22.
@@ -215,7 +215,7 @@ Route A's own edit, the prelude's precedent and the specification's shape of `To
 
 - `fill(v)` keeps the value form, and the function form is `tabulate`.
 - Both are defined at the diamond's meet, `StandardMutableArrayType` and `ImmutableArray1` (`Library/FortressLibrary.fsi:1446-1447`, `:1500-1501`), with `StandardImmutableArrayType`'s two abstract.
-- The factories are `tabulatedArray1`, `tabulatedArray2`, `tabulatedArray3` (row 247) and `tabulatedVector`.
+- The factories are `tabulatedArray1`, `tabulatedArray2`, `tabulatedArray3` (R-247) and `tabulatedVector`.
 - 33 library call sites, 12 team-test lines, 32 lines of eight demos, and the 12 approved vocabulary lines with 4 probe lines.
 - The specification's figure row, a callout and an Appendix I entry.
 - The count stage went from 62 to 40 and the distance stage from 1,747 to 1,434, every `fill` refusal gone.
@@ -228,7 +228,7 @@ Route A's own edit, the prelude's precedent and the specification's shape of `To
 
 ### Standard 2: the team's built intent
 
-- **The meet placement is the library's own device:** `StandardMutableArrayType` already declares `assign` there. The leaf placement, answer 10's words, was measured and leaves the meet refused, as `copy` is today (row 467). It is parked for Pavol.
+- **The meet placement is the library's own device:** `StandardMutableArrayType` already declares `assign` there. The leaf placement, answer 10's words, was measured and leaves the meet refused, as `copy` is today (R-467). It is parked for Pavol.
 - **The factory names follow the library's adjective-before-type factories** (`immutableArray1`, `primitiveArray`). They are parked for Pavol.
 - **A sibling call site outside the sweep.** A's sweep covered `Library/`, `ProjectFortress/tests/` and `ProjectFortress/demos/`. `ProjectFortress/not_passing_yet/tree.fss:205` still calls `vector[\RR64,100\](fn (i:ZZ32) => ...)`, the function form now named `tabulatedVector`. It is outside every gate, a note.
 
@@ -277,36 +277,36 @@ Each finding has its evidence, a severity and a proposed home. None blocks the s
 1. **Batch 6b's items for Pavol stopped at its record.**
    - Evidence: `explorations/compile-ladder/climb-batch-6b/RECORD.md:83` lists for him:
      - the three range bodies and `:989`'s reach;
-     - rows 450 to 453 with six expected failures;
+     - R-450, R-451, R-452, R-453 with six expected failures;
      - the reorder not taken;
      - the ten test files outside the named ones.
    - `PLAN.md` carries none of them, and its line 51 still says "the follow-up 6b runs rung O". The ten natives left open are on no list for him either (finding 3).
    - Severity: should be fixed now. It is a record edit.
    - Home: `PLAN.md`, "Off the path, parked", one line for the range bodies with finding 2's placement and one for the natives with finding 3's. `PLAN.md:51` gets 6b's landing.
 
-2. **Rows 450 and 451 have a decided repair and no batch.**
-   - Evidence: the bodies at `Library/RangeInternals.fss:1379`, `:953-958`, `:1040`, `:1048` (with the strided steps row 451 names) and `Library/FortressLibrary.fss:3894`, gated by `ProjectFortress/tests/XXXRangeBoundsRungO.fss`, `XXXRangeEmptyHashRungO.fss` and `XXXSeqRangeTopRungO.fss`.
+2. **R-450 and R-451 have a decided repair and no batch.**
+   - Evidence: the bodies at `Library/RangeInternals.fss:1379`, `:953-958`, `:1040`, `:1048` (with the strided steps R-451 names) and `Library/FortressLibrary.fss:3894`, gated by `ProjectFortress/tests/XXXRangeBoundsRungO.fss`, `XXXRangeEmptyHashRungO.fss` and `XXXSeqRangeTopRungO.fss`.
    - The device is Pavol's for the strided distance (`POSITIONS.md:81`): reorder, keep the checked operators, and test emptiness before the distance.
    - Deferred twice, by O's batch record (`REPORT.md:137`) and by 7R's (`CLIMB-BATCH-7R.md:24`).
-   - At the switch-over the compiled path runs these bodies, and row 453's compiled test waits on row 450's fix.
+   - At the switch-over the compiled path runs these bodies, and R-453's compiled test waits on R-450's fix.
    - Not on microGPT's path by reading: its ranges start at 0.
    - Severity: should be fixed in a named batch.
    - Home: batch 6.5's first run, E's scope widened to the four bodies or a fifth small library rung, with the tests promoted. Batch 8's one-line slips would do if 6.5 cannot take it; the distance stage does not see these defects, so batch 8 would not find them by itself.
 
 3. **Nine natives still give no catchable `IntegerOverflow`, recorded only on a closed row, and batch 6.5 fixes one of the ten and leaves its twin.**
    - The nine:
-     - `Int$Pow` and `Int$Choose` go through `Int.rc`, uncatchable (row 347). By reading, `Int$Pow` can also wrap silently in `Int.pow`'s `long` (`Int.java:220-230`, `:361-371`).
+     - `Int$Pow` and `Int$Choose` go through `Int.rc`, uncatchable (R-347). By reading, `Int$Pow` can also wrap silently in `Int.pow`'s `long` (`Int.java:220-230`, `:361-371`).
      - `Long$Pow` and `Long$Choose` wrap silently (`Long.java:164-168`, `:232-242`).
      - `NN32$Choose` and `NN32$Pow` go through `NN32.rc` (`NN32.java:157-161`, `:226-236`, `:262-267`).
      - `UnsignedLong$Lcm`, `$Choose` and `$Pow` wrap silently (`UnsignedLong.java:150-162`, `:227-237`, `:297-328`).
-   - Rung O listed them (`explorations/compile-ladder/rung-overflow-natives/REPORT.md:38-44`). FACTS repeats the list (`FACTS.md:114`, last sentence). The only row is row 379, which is closed. The 6b judge left them because they were unmeasured (`explorations/compile-ladder/climb-batch-6b/JUDGE-review.md:122-123`).
+   - Rung O listed them (`explorations/compile-ladder/rung-overflow-natives/REPORT.md:38-44`). FACTS repeats the list (`FACTS.md:114`, last sentence). The only row is R-379, which is closed. The 6b judge left them because they were unmeasured (`explorations/compile-ladder/climb-batch-6b/JUDGE-review.md:122-123`).
    - Batch 6.5's planner found `NN32$Lcm` separately and wrote "No ledger row holds it" (`CLIMB-BATCH-6.5.md:81`). Its rung E may touch "`NN32.java`, its `Lcm` class only" (`:93`). So `UnsignedLong$Lcm`, the same shape with an unchecked `multiplyToLong`, stays wrong.
-   - The specification settles all of them (`opr-overview.tex:154-155`; `basic-integers.tex:498`; row 334's decision, `POSITIONS.md:54`). None is on microGPT's path.
+   - The specification settles all of them (`opr-overview.tex:154-155`; `basic-integers.tex:498`; R-334's decision, `POSITIONS.md:54`). None is on microGPT's path.
    - Severity: should be fixed in a named batch.
-   - Home: batch 6.5's E, its file scope widened to the ten natives of rung O's list, or at least to `UnsignedLong$Lcm`. One probe first, since they are by reading. A new ledger row in either case, and row 347 closes with them.
+   - Home: batch 6.5's E, its file scope widened to the ten natives of rung O's list, or at least to `UnsignedLong$Lcm`. One probe first, since they are by reading. A new ledger row in either case, and R-347 closes with them.
 
 4. **Batch 6.5's rung G does not test the library's second clause-binding site, which rung H added.**
-   - Evidence: `andCondCombine` binds `rp` at `Generator[\E\] -> RelationalPredicateCondition[\E\]` (`Library/FortressLibrary.fss:4559-4567`). Row 351's note from H's gather names it as the library's second site beside `cast`.
+   - Evidence: `andCondCombine` binds `rp` at `Generator[\E\] -> RelationalPredicateCondition[\E\]` (`Library/FortressLibrary.fss:4559-4567`). R-351's note from H's gather names it as the library's second site beside `cast`.
    - G's tests are a plain binding and `cast[\T\]` (`CLIMB-BATCH-6.5.md:174`), drafted before batch 7 (the record's last edit is `3ae7c4d84`, 2026-09-27).
    - `FilterGenerator2`'s `filter` calls it, so a compiled comprehension with two guards reaches it after the switch-over.
    - Severity: should be fixed in a named batch.
@@ -341,9 +341,9 @@ Each finding has its evidence, a severity and a proposed home. None blocks the s
 
 ## Smaller notes, for the record
 
-- `ProjectFortress/not_passing_yet/tree.fss:205` calls the renamed function factory `vector(fn ...)`. It is outside every gate. It belongs as one line on A's parked line or row 464.
+- `ProjectFortress/not_passing_yet/tree.fss:205` calls the renamed function factory `vector(fn ...)`. It is outside every gate. It belongs as one line on A's parked line or R-464.
 - `TotalComparison`'s team doc comment, rendered in Part IV, calls it a total order, which the declaration no longer says (`Library/FortressLibrary.fsi:117-119`). It goes with item 22.
-- H's P3d moves the relational fusion's choice from dispatch into a `typecase` at two call sites. Under route A no dispatch device is left. The parked line on row 458 could say so.
+- H's P3d moves the relational fusion's choice from dispatch into a `typecase` at two call sites. Under route A no dispatch device is left. The parked line on R-458 could say so.
 - The specification's `TotalComparison` carries `LEXICO`'s algebra and `isLeftZero`, and the library's never did (`comparison.tex:43-58`). This is older than the batches. `isLeftZero` is among batch 8's one-line slips.
 
 ## What went right

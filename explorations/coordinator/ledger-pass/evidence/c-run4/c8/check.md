@@ -27,7 +27,7 @@ The question is narrow (one compile of the recovered `Sk2OldNew.fss`, then the n
 
 ## 822: rewrite. FAIL (1)
 1. Fidelity. Passage, claim: "..., its type analyzer lacking the function's own static parameters: ..." states a cause, while the notes say "not reproduced apart from it, not traced". Source: `REPORT.md:165`, note (c), gives only the stack and the message. Correction: in the claim delete ", its type analyzer lacking the function's own static parameters"; in the notes replace "not reproduced apart from it, not traced." with "not reproduced apart from it; that the analyzer lacks the function's static parameters is untraced." (notes 696 of 700).
-- `Library/List.fss:93` is `private app[\T,E extends T,F extends T\]`, `:252` is `object ArrayList[\E\]`; `CodeGen.java:488` is the call of row 812's site. 557 is FIXED, so dropping it is correct (home: row 557, history). Siblings 812, 789 first: pass.
+- `Library/List.fss:93` is `private app[\T,E extends T,F extends T\]`, `:252` is `object ArrayList[\E\]`; `CodeGen.java:488` is the call of R-812's site. 557 is FIXED, so dropping it is correct (home: R-557, history). Siblings 812, 789 first: pass.
 
 ## 874: keep. PASS
 `explorations/compile-ladder/plan-25/probes/codegen.sh` is in the tree; `repository/ForeignJava.java:807` is `FortressTransformer.transform(...)` at the base; ForeignJava.java, FortressMethodAdapter.java unchanged from 25238e60c to the base (empty diff). Nothing stands unanswered.
@@ -41,7 +41,7 @@ The question is narrow (one compile of the recovered `Sk2OldNew.fss`, then the n
 
 ## 340: rewrite. FAIL (1)
 1. Cold read. Passage: "Workaround: `do … end` around it. Same (walk runs all but the last): ..." The bare "Same" reads as "the same workaround" as easily as "the same crash". Source: the old line, "Same crash (walk runs all but the last)". Correction, in the notes: replace "Same (walk" with "Same crash (walk"; to pay for it, replace "two paths reach the coercion with different stacks" with "two paths reach the coercion at unlike stacks" (notes 699 of 700).
-- Fidelity: `CodeGen.java:3477-3481` is `methodReturnAndFinish`, :2874 the throw; `typecase.tex:53-55` and :110-111 hold the grammar and the union typing; the XXX tests named exist. Nothing lost: :3425-3427 and :2820-2821 re-pinned; row 498 kept as the first sibling.
+- Fidelity: `CodeGen.java:3477-3481` is `methodReturnAndFinish`, :2874 the throw; `typecase.tex:53-55` and :110-111 hold the grammar and the union typing; the XXX tests named exist. Nothing lost: :3425-3427 and :2820-2821 re-pinned; R-498 kept as the first sibling.
 
 ## 498: rewrite. PASS
 `PatternMatchingDesugarer.scala:668-671` is `checkClause`, keeping `matchType`; `Specification/basic/expressions/typecase.tex:15` defers to the pattern-matching proposal; `patternMatching1.fss:39` is `Leaf(i) => i`; the probe's old path is readable at ab067d9b6^ (`git cat-file -e` succeeds). Status beside `silent` (item 265): pass. Siblings 340 first.

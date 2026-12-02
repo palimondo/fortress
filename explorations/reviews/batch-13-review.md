@@ -1,4 +1,4 @@
-<!-- The combined post-batch review of climb batch 13 (run wf_33c4de68-284, base a1a75716a, launched 16:40 UTC on 2026-10-09, stopped by a VM restart at 20:46 and resumed at 20:47 with resumeFromRunId, landed at 23:04 UTC at 738904f9a: rungs O 9ba86f7da, G 8f90e1e8c, N 7fd8fddc8, V 7207e2719, W efd6bb2f2, the closes a6ed1fff2, the gather record f1a1033fb, the review's corrections 510e80b8f, the cold read 29e4b4bd8 and the gate's tables), the third run of the redesigned practice of coordinator/process-engineering/batch-redesign.md, in the form of reviews/batch-12-review.md, judging conformance, whether the practice held, the skill sentences the batch made false and the routing, written on the curator's standing word ("One review after every batch", POSITIONS) by a review worker reading only, against main at d5c6167ab (738904f9a and four coordinator commits after it: item 35's write-up, Q48(b) in POSITIONS, row 695, two boot notes), with the 20 transcripts and the journal read through bounded scripts under tmp/rev13/, the run's measures as the brief cites them from tools/batch-measures.py (7.22M written) and a per-agent script of this review's own that agrees to the thousand, the per-site lists of batch 12 (git show 32b88cd3b:explorations/compile-ladder/gate/distance-sites.tsv) and batch 13 compared site by site through the batch's own diff, nothing built, no Fortress program, suite or stage run (one `git apply --check` of rung V's held library half against main, which writes nothing), and tokens counted as writes only (input plus cache creation, one count per message id). -->
+<!-- The combined post-batch review of climb batch 13 (run wf_33c4de68-284, base a1a75716a, launched 16:40 UTC on 2026-10-09, stopped by a VM restart at 20:46 and resumed at 20:47 with resumeFromRunId, landed at 23:04 UTC at 738904f9a: rungs O 9ba86f7da, G 8f90e1e8c, N 7fd8fddc8, V 7207e2719, W efd6bb2f2, the closes a6ed1fff2, the gather record f1a1033fb, the review's corrections 510e80b8f, the cold read 29e4b4bd8 and the gate's tables), the third run of the redesigned practice of coordinator/process-engineering/batch-redesign.md, in the form of reviews/batch-12-review.md, judging conformance, whether the practice held, the skill sentences the batch made false and the routing, written on the curator's standing word ("One review after every batch", POSITIONS) by a review worker reading only, against main at d5c6167ab (738904f9a and four coordinator commits after it: item 35's write-up, Q48(b) in POSITIONS, R-695, two boot notes), with the 20 transcripts and the journal read through bounded scripts under tmp/rev13/, the run's measures as the brief cites them from tools/batch-measures.py (7.22M written) and a per-agent script of this review's own that agrees to the thousand, the per-site lists of batch 12 (git show 32b88cd3b:explorations/compile-ladder/gate/distance-sites.tsv) and batch 13 compared site by site through the batch's own diff, nothing built, no Fortress program, suite or stage run (one `git apply --check` of rung V's held library half against main, which writes nothing), and tokens counted as writes only (input plus cache creation, one count per message id). -->
 
 # Climb batch 13: conformance, the practice, and routing
 
@@ -9,23 +9,23 @@
 **The distance, 153 to 105 (−48).** I mapped each of batch 12's 153 sites through `git diff -U0 a1a75716a 738904f9a` and matched them against the 105 (`tmp/rev13/sitemap.py`, after `rev12/sitemap.py`). 51 sites are gone and 3 came; every other site only moved with the hunks above it. One export site, `FortressLibrary.fss:12`, kept its 44 unmatched declarations in another order. So 153 − 51 + 3 = 105.
 
 By rung:
-- **N, −23 +3.** Gone: item 15's 13 (the six storage sites, two each at `:2626`, `:2790` and `:3013` on the merged tree, `NativeArray.fsi:12` twice, `NatReflect.fss:45` and `:47` twice, the two `typecase` arms) and fork 3's 10 (the six run-time factories, the four rank-1 subarrays, row 664). Came: `Array2`'s three, once N typed `row(i)` (`FortressLibrary.fss:2568`, `:2572`, row 678; `:2525`, row 679). The record's "4 hidden calls": `Array2`'s two (`:2544`, `:2581`) are cleared by N's rule (row 664's close); `Array3`'s two (`:2955`, `:2966`) stay hidden, since `Array3` now crashes at `plane(k)`'s loop instead ("TryChecker returned an untyped expr", row 680; `climb-batch-13/gate/distance.txt:29`).
-- **O, −19.** Row 634's 17 tuple sites and row 582's 2 `isLeftZero` sites.
-- **G, −9.** Row 629's 9.
-- **V, 0.** Its checker half moves no site. Its library half, fork 2's 23 and row 437's 1, was built and held (below). So `:2399` did not come either.
+- **N, −23 +3.** Gone: item 15's 13 (the six storage sites, two each at `:2626`, `:2790` and `:3013` on the merged tree, `NativeArray.fsi:12` twice, `NatReflect.fss:45` and `:47` twice, the two `typecase` arms) and fork 3's 10 (the six run-time factories, the four rank-1 subarrays, R-664). Came: `Array2`'s three, once N typed `row(i)` (`FortressLibrary.fss:2568`, `:2572`, R-678; `:2525`, R-679). The record's "4 hidden calls": `Array2`'s two (`:2544`, `:2581`) are cleared by N's rule (R-664's close); `Array3`'s two (`:2955`, `:2966`) stay hidden, since `Array3` now crashes at `plane(k)`'s loop instead ("TryChecker returned an untyped expr", R-680; `climb-batch-13/gate/distance.txt:29`).
+- **O, −19.** R-634's 17 tuple sites and R-582's 2 `isLeftZero` sites.
+- **G, −9.** R-629's 9.
+- **V, 0.** Its checker half moves no site. Its library half, fork 2's 23 and R-437's 1, was built and held (below). So `:2399` did not come either.
 - **W, 0**, as the record expected.
 
-**Against the record's 79** (`coordinator/CLIMB-BATCH-13.md:36`): 105 − 79 = 26 = V's 24 not reached, less `:2399` not come (1), plus `Array2`'s 3. Nothing else differs. Row 488's `BIG LEXICO` site at `:130`, which three rung runs lost, is on the gate's list (`gate/distance-sites.tsv`, the `:130` row), as row 488 says it varies.
+**Against the record's 79** (`coordinator/CLIMB-BATCH-13.md:36`): 105 − 79 = 26 = V's 24 not reached, less `:2399` not come (1), plus `Array2`'s 3. Nothing else differs. R-488's `BIG LEXICO` site at `:130`, which three rung runs lost, is on the gate's list (`gate/distance-sites.tsv`, the `:130` row), as R-488 says it varies.
 
-**The 105 by what each waits on** (batch 12's groups less what landed, plus the new): the arrays 47 (fork 2's 25 held, row 437's 1, 13 bodies typed by their parent trait, 3 sizes tested in a branch, 2 export errors, `Array2`'s 3); the self-typed bodies 30; his other items 12 (the integer power 6, row 585's 3, row 634's list half 1, rows 632 and 631); the `where` clauses 12; row 425's 3; row 488's 1. They sum to 105.
+**The 105 by what each waits on** (batch 12's groups less what landed, plus the new): the arrays 47 (fork 2's 25 held, R-437's 1, 13 bodies typed by their parent trait, 3 sizes tested in a branch, 2 export errors, `Array2`'s 3); the self-typed bodies 30; his other items 12 (the integer power 6, R-585's 3, R-634's list half 1, R-632 and R-631); the `where` clauses 12; R-425's 3; R-488's 1. They sum to 105.
 
 **What was held in rung V, who decided, and whether within the rules.**
-- **What.** Rung V's library half, `d3d31b5b2`: `T extends { Number, MultiplicativeRing[\T\] }` on 29 lines of `Library/FortressLibrary.fss` and 32 of `.fsi`, a bound per operator on the scalar block (8 and 8 lines), and `matrix(v)`'s `v.zero` (row 437). It was taken back by `816251130` at 18:08:39 UTC; `git diff a1a75716a 816251130 -- Library` is empty (`rung-array-bound/SKEPTIC.md:22`). What landed is the checker half: the `boundsSubstitution` crash fixed (row 684) and row 660.
-- **Why.** With the crash fixed, the api's overloading check runs, and under the bound it takes about 17 minutes of a core: `checkApi FortressLibrary` 17:47 to 18:04 and 18:45 to 19:02, memo off as the stage runs it, against the count stage's `timeout -k 10 900` (`rung-array-bound/REPORT.md:155-161`; `tools/checker-count/run.sh:69`). Thread dumps put the time in `TypeAnalyzer.pSubInner`, which expands `Number`'s `comprises` clause at every query on such a variable (row 688). The fork 2 judgement had read that the crash fix would remove the 09-29 cost, and said it was "measured only after it" (`reviews/array-fork2-judgement.md:141`, `:155`). The record turned that into a point to report, "Read the stage's `FortressLibrary` time against 739 s and report it" (`CLIMB-BATCH-13.md:205`), with no fallback.
+- **What.** Rung V's library half, `d3d31b5b2`: `T extends { Number, MultiplicativeRing[\T\] }` on 29 lines of `Library/FortressLibrary.fss` and 32 of `.fsi`, a bound per operator on the scalar block (8 and 8 lines), and `matrix(v)`'s `v.zero` (R-437). It was taken back by `816251130` at 18:08:39 UTC; `git diff a1a75716a 816251130 -- Library` is empty (`rung-array-bound/SKEPTIC.md:22`). What landed is the checker half: the `boundsSubstitution` crash fixed (R-684) and R-660.
+- **Why.** With the crash fixed, the api's overloading check runs, and under the bound it takes about 17 minutes of a core: `checkApi FortressLibrary` 17:47 to 18:04 and 18:45 to 19:02, memo off as the stage runs it, against the count stage's `timeout -k 10 900` (`rung-array-bound/REPORT.md:155-161`; `tools/checker-count/run.sh:69`). Thread dumps put the time in `TypeAnalyzer.pSubInner`, which expands `Number`'s `comprises` clause at every query on such a variable (R-688). The fork 2 judgement had read that the crash fix would remove the 09-29 cost, and said it was "measured only after it" (`reviews/array-fork2-judgement.md:141`, `:155`). The record turned that into a point to report, "Read the stage's `FortressLibrary` time against 739 s and report it" (`CLIMB-BATCH-13.md:205`), with no fallback.
 - **Who, and where.** Rung V's worker alone, decision 5 (`rung-array-bound/REPORT.md:206-211`), committed as `816251130`. Its skeptic weighed it and did not contest (`SKEPTIC.md:96-99`). No judge ruled: the workflow sends a judge a contested fix, a refusal or a stop, and the worker declared none (POSITIONS, "The judge's rulings."). The gather landed V as approved and listed the hold as a point (`climb-batch-13/RECORD.md:205`). The gather wrote it into PLAN as item 52, under "Pavol's answers" (`PLAN.md:283-285`; `RECORD.md:232`). The merged-diff review added that the merged tree's time is unmeasured (review.3). The coordinator told him at about 23:06 UTC (the boot note, `d5c6167ab`).
 - **Within the rules: yes.** Landing the half would have left the count stage with no total. `run.sh:72-76` then exits 1, and `checker_compare` is red on "a table with no total" (`climb-batch-workflow.md:226`). A red gate after its repair stops a batch (POSITIONS, "A blocking second review does not hold a green batch."). So landing the half would have held the whole batch on a reversible change, against "Reversible stops do not hold a batch." Raising the stage's limit is a tool edit outside every rung's files. The hold chooses among ways the record does not settle, so it is consequential (POSITIONS, "Which decisions taken inside the work reach Pavol, and how."). It took that entry's second way: landed reversible, named at the landing, listed in PLAN with the default that landed, "(1) ... the half is held" (`PLAN.md:285`).
 - **One wording to correct.** The skeptic did not contest because "the record leaves the choice to the curator" (`SKEPTIC.md:98`). The record did not leave it: Q13.2 gave a default, the two-trait bound (`CLIMB-BATCH-13.md:91`). The skeptic's other reason is the sound one: landing the half "would leave the batch's gate without a count" (`:97`).
-- **What now blocks the 23 and row 437.** Item 52's answer, default (1): first a checker rung on `TypeAnalyzer.scala`'s normalization (row 688), timed on the merged tree (review.3: N's opening code now runs on the same path, `TypeAnalyzer.scala:114`, `:742-749`, `:770-786`), then `d3d31b5b2`'s library diff unchanged. That diff applies to main today: `git apply --check` passes, all 13 hunks with offsets of 7, 8 or 40 lines. Behind the bound, V's tests hold four checker defects that the library's api check did not meet under the held half (`SKEPTIC.md:83`): row 686 (the norm's call at `:2490`, refused in its test form, so by reading one site would come), 687 and 689 (crashes in `Formula.slv`) and 690 (a false Return Type Rule error). The two factory sites (row 685) are not fork 2's to clear.
+- **What now blocks the 23 and R-437.** Item 52's answer, default (1): first a checker rung on `TypeAnalyzer.scala`'s normalization (R-688), timed on the merged tree (review.3: N's opening code now runs on the same path, `TypeAnalyzer.scala:114`, `:742-749`, `:770-786`), then `d3d31b5b2`'s library diff unchanged. That diff applies to main today: `git apply --check` passes, all 13 hunks with offsets of 7, 8 or 40 lines. Behind the bound, V's tests hold four checker defects that the library's api check did not meet under the held half (`SKEPTIC.md:83`): R-686 (the norm's call at `:2490`, refused in its test form, so by reading one site would come), 687 and 689 (crashes in `Formula.slv`) and 690 (a false Return Type Rule error). The two factory sites (R-685) are not fork 2's to clear.
 
 ### 2. The count, 1 to 1
 
@@ -115,11 +115,11 @@ As in `reviews/batch-12-review.md`: for each rung, `git show --stat` first; then
 ### The verdicts
 
 - **Rung N, arithmetic in a size and fork 3: in the spirit**, with one edit outside its section that no one reported.
-- **Rung V, the bound list's crash and row 660: in the spirit for what landed.** Fork 2's library half was built at its default and held, a departure argued with measurements and routed as item 52.
+- **Rung V, the bound list's crash and R-660: in the spirit for what landed.** Fork 2's library half was built at its default and held, a departure argued with measurements and routed as item 52.
 - **Rung O, the orders: in the spirit.** Two costs of item 43's default that the judgement did not weigh are listed. Its extension did not reach him as one.
 - **Rung G, the generators: in the spirit.** Two walk answers changed where the record said none would, each listed.
 - **Rung W, walk's strict `override`: in the spirit.** Two edits outside its file list, each listed.
-- **The three rulings (N, G, W): all right.** One correction inside W's ruling is wrong (row 407's line).
+- **The three rulings (N, G, W): all right.** One correction inside W's ruling is wrong (R-407's line).
 
 ### Rung N, `7fd8fddc8`
 
@@ -132,7 +132,7 @@ As in `reviews/batch-12-review.md`: for each rung, `git show --stat` first; then
 **Standard 3.**
 - Item 15, 15a with its part (b) (POSITIONS, "Arithmetic in a size ..."): built. Part (b) and 15a landed on the branch before the clause, `f623ce187` at 16:58:33 before `4db778294` at 17:12:20, as the fork 3 judgement requires, and `NatOpenChecker` shows the `N[\0\]` arm reachable.
 - Fork 3 at 4a (Q13.3): built. The reading of "Sizes" (an opened size is bound) is asked of him at item 13's fork 3 line (`PLAN.md:323`); the widened proviso at `PLAN.md:697`.
-- Departures, each with a row and listed: two different size parameters still differ (row 683, `CONTESTED`); the loader does not check a computed size's kind (row 675); no size inference to an expression (row 681); only `nat` and `int` where variables open (row 636).
+- Departures, each with a row and listed: two different size parameters still differ (R-683, `CONTESTED`); the loader does not check a computed size's kind (R-675); no size inference to an expression (R-681); only `nat` and `int` where variables open (R-636).
 - **An edit outside its section, reported by no one.** N edited `scala_src/typechecker/impls/Functionals.scala:324-389`, the coercion path, so that an opened argument is opened once per call (`REPORT.md:28`, decision 4). The section's file list does not name the file (`CLIMB-BATCH-13.md:155-160`). N's points to report have no line for a checker file outside the section, and the skeptic, the gather and the review did not flag it. It touches no declaration of another rung's, and it fits the rung's purpose. But V's section names the file as the Q48(b) probe's (`CLIMB-BATCH-13.md:200`), the record says "no rung edits" it (`:341`), and the Q48(b) wide rung, now a batch 14 candidate, adds 94 lines there (`reviews/argument-context-probe.md:11`). By reading, the probe's hunks (at `:644`, `:706`, `:801` of its tree) do not overlap N's.
 
 **The judge's ruling, `c74c35617`: right.** The fix is settled by POSITIONS, "Sizes." and "Arithmetic in a size ..." (the checker "range-checks what it folds"), and the refusal is exact because the size grammar's exponent is a numeral or a name (`JUDGE.md:13-15`). The skeptic contested it only as "beyond-the-rung" (the journal), having cited the same sentences itself (`SKEPTIC.md:33`).
@@ -141,15 +141,15 @@ As in `reviews/batch-12-review.md`: for each rung, `git show --stat` first; then
 
 ### Rung V, `7207e2719`
 
-**What landed.** `boundsSubstitution` keeps a bound list as the list it is and checks it bound by bound (`TypeSchemaAnalyzer.scala:471-495`); the tight juxtaposition's `SMathPrimary` case gives the expected type to the multifix or the outermost binary application (`impls/Operators.scala:362-386`); Appendix I's entry "The contexts that give a call an expected type" amended (`changes.tex:2077-2088`). The skeptic's `5773dbfbd`: two more `XXX` tests and rows 689 to 691.
+**What landed.** `boundsSubstitution` keeps a bound list as the list it is and checks it bound by bound (`TypeSchemaAnalyzer.scala:471-495`); the tight juxtaposition's `SMathPrimary` case gives the expected type to the multifix or the outermost binary application (`impls/Operators.scala:362-386`); Appendix I's entry "The contexts that give a call an expected type" amended (`changes.tex:2077-2088`). The skeptic's `5773dbfbd`: two more `XXX` tests and R-689, R-690, R-691.
 
-**Standard 1.** `trait-parameters.tex:44-50` and `advanced/overloading.tex:531-559` (the overloading must be decided, not crash on); `inference.tex:149-151` and `juxtameaning.tex:145-175` (row 660).
+**Standard 1.** `trait-parameters.tex:44-50` and `advanced/overloading.tex:531-559` (the overloading must be decided, not crash on); `inference.tex:149-151` and `juxtameaning.tex:145-175` (R-660).
 
 **Standard 2.** The loose juxtaposition and the repeated operator in the same file (`Operators.scala:176-197`, `:390-403`); bound lists kept element by element in `OverloadingChecker.scala:212` and `AbstractMethodChecker.scala:143`.
 
 **Standard 3.**
-- The crash first, test first: `OverloadTwoBoundsClosedTrait` red at 16:49:41, the edit at 16:50:33. The brief's own test shapes did not reproduce what the record said: `K comprises { A, B }` does not crash (decision 1, Q-V2, `PLAN.md:701`), and its second form crashes rather than being refused (`SKEPTIC.md:75`, row 689).
-- Row 660: closed; Appendix I's sentence amended.
+- The crash first, test first: `OverloadTwoBoundsClosedTrait` red at 16:49:41, the edit at 16:50:33. The brief's own test shapes did not reproduce what the record said: `K comprises { A, B }` does not crash (decision 1, Q-V2, `PLAN.md:701`), and its second form crashes rather than being refused (`SKEPTIC.md:75`, R-689).
+- R-660: closed; Appendix I's sentence amended.
 - **Q13.2's default not landed.** Section 1 above. With the half held, the letter of POSITIONS, "The integration review's checks", is no longer bent on `main`.
 - No walk, library or N-file edit lands.
 
@@ -164,8 +164,8 @@ As in `reviews/batch-12-review.md`: for each rung, `git show --stat` first; then
 **Standard 2.** `PCMP` bounded per element by the team (`0948c2b1c`); the strict and lazy arms at `:177`, `:211`; the team's prelude `LEXICO` on `Comparison` (`CompilerBuiltin.fsi:704`); `Map`'s `combine` and `IntMap`'s own `union` for `genComb` (`RECORD.md:215`).
 
 **Standard 3.**
-- Row 582 as he decided: built; the pin `LibraryMeetDeclarations.fss:33` `false` to `true`.
-- Q43 at 1b: built. Two costs the judgement did not weigh, both listed in item 43 (`PLAN.md:261`): a pair with `()` or a pair as a later element is now refused where an earlier element decided, and a position holding numbers of two run-time types is refused (row 511).
+- R-582 as he decided: built; the pin `LibraryMeetDeclarations.fss:33` `false` to `true`.
+- Q43 at 1b: built. Two costs the judgement did not weigh, both listed in item 43 (`PLAN.md:261`): a pair with `()` or a pair as a later element is now refused where an earlier element decided, and a position holding numbers of two run-time types is refused (R-511).
 - **Outside its files:** `Library/Reflect.fss`, which the bound required (`ReflectTest`); listed (`PLAN.md:691`).
 - **The extension**, `Comparison`'s lazy `LEXICO` (three api lines): a point to report (`RECORD.md:216`), but no PLAN entry presents it as an extension for him to judge with its precedent; item 43's sentence names it only as built (Part 4).
 - No team test line changed; the two pins changed are the revival's.
@@ -192,7 +192,7 @@ As in `reviews/batch-12-review.md`: for each rung, `git show --stat` first; then
 
 ### Rung W, `efd6bb2f2`
 
-**What landed.** `Constructor.checkOverrides` reads the strict subtype; `BuildEnvironments.checkGenericOverrides` checks a generic trait, object or object expression once at its declaration through the stand-in; the revival-covering callout and its Effect corrected (`functions.tex`, `changes.tex`); the two owed tests (`ReductionSimpleJoinAtAnyWalk`, `PairsRunRangesWalk`). The skeptic's `7b625cdf9` (a `where` bound no longer written into `FTypeTop`'s shared extends list) and `e8d377669` with `02f94f4a5` (no refusal where walk has lost the bounds; the residue row 693).
+**What landed.** `Constructor.checkOverrides` reads the strict subtype; `BuildEnvironments.checkGenericOverrides` checks a generic trait, object or object expression once at its declaration through the stand-in; the revival-covering callout and its Effect corrected (`functions.tex`, `changes.tex`); the two owed tests (`ReductionSimpleJoinAtAnyWalk`, `PairsRunRangesWalk`). The skeptic's `7b625cdf9` (a `where` bound no longer written into `FTypeTop`'s shared extends list) and `e8d377669` with `02f94f4a5` (no refusal where walk has lost the bounds; the residue R-693).
 
 **Standard 1.** `traits.tex:585-595` ("a strict subtype", the static error), now `:598`, `:603-604`; `overloading.tex:539-541` for fix 1; `trait-parameters.tex:316-317` for fix 2.
 
@@ -200,23 +200,23 @@ As in `reviews/batch-12-review.md`: for each rung, `git show --stat` first; then
 
 **Standard 3.**
 - QW2 at its strict default: built, and the batch-12 Q2 entry now says so (review.2, `PLAN.md:674`).
-- Row 665's override half: fixed; its abstract half held for item 51.
+- R-665's override half: fixed; its abstract half held for item 51.
 - **Outside its file list:** `interpreter/env/ComponentWrapper.java:186` (the worker's call of the new check; a point, `RECORD.md:223`, no PLAN line) and `interpreter/evaluator/types/SymbolicType.java:46-63` (the skeptic's fix; `PLAN.md:705`).
 - QW-a, QW-b, QW-c and fix 2's lenience, each a decision where nothing on record settles it: listed with defaults as landed (`PLAN.md:702-706`).
 - No demo refused (`REPORT.md:249`).
 
-**The judge's ruling, `12dff57cf`: right on both fixes.** Fix 1: the aliasing is real by reading (`FTraitOrObject.java:78-80`, `FTypeTop.java:26`), it made the rung's own check depend on unrelated declarations, and the dispatch it changes moves toward `overloading.tex:539-541`. Fix 2, contested by clause (a) because the worker's decision 5 argued against a skip: the lenience is confined to `boundsUnread` and `symbolicDomain`, and equal types stay refused (`Constructor.java:598-600`). **One slip:** the ruling corrects row 407's citation `SymbolicType.java:74` to `:65` (`JUDGE.md:137`). `:65` is where the method starts; the line the row cites, `if (t1.excludesOther(other))`, is `:80` on the merged tree, as the skeptic said. The gather kept `:80`, rightly (`RECORD.md:189`).
+**The judge's ruling, `12dff57cf`: right on both fixes.** Fix 1: the aliasing is real by reading (`FTraitOrObject.java:78-80`, `FTypeTop.java:26`), it made the rung's own check depend on unrelated declarations, and the dispatch it changes moves toward `overloading.tex:539-541`. Fix 2, contested by clause (a) because the worker's decision 5 argued against a skip: the lenience is confined to `boundsUnread` and `symbolicDomain`, and equal types stay refused (`Constructor.java:598-600`). **One slip:** the ruling corrects R-407's citation `SymbolicType.java:74` to `:65` (`JUDGE.md:137`). `:65` is where the method starts; the line the row cites, `if (t1.excludesOther(other))`, is `:80` on the merged tree, as the skeptic said. The gather kept `:80`, rightly (`RECORD.md:189`).
 
 **Verdict: in the spirit.**
 
 ### The global questions
 
 - **What "go" promised, against what landed** (`CLIMB-BATCH-13.md` sections 1 and 5):
-  - N: 23 sites and row 664: held. `Array2` unhidden (+3, rows 678 and 679); `Array3` still hidden (row 680).
-  - V: the crash (row 684) and row 660: held. Fork 2's 23 and row 437: held back (item 52).
-  - O: 19 sites, rows 582 and 667: held. The count to 0: not met; the expectation was wrong (section 2).
-  - G: 9 sites, row 629: held.
-  - W: QW2, row 665's override half, the callout, two tests: held.
+  - N: 23 sites and R-664: held. `Array2` unhidden (+3, R-678 and R-679); `Array3` still hidden (R-680).
+  - V: the crash (R-684) and R-660: held. Fork 2's 23 and R-437: held back (item 52).
+  - O: 19 sites, R-582 and R-667: held. The count to 0: not met; the expectation was wrong (section 2).
+  - G: 9 sites, R-629: held.
+  - W: QW2, R-665's override half, the callout, two tests: held.
   - The distance about 79: 105. The count 0: 1.
 - **Four premises of the record or its judgements did not hold**, each found by the rung that met it: the count reaching 0 (O); fork 2's cost removed with the crash (V); "No value walk prints today changes" for Q45 (G); the brief's crash-test shapes (V). Fable's review of the record checked the first two and passed them (`climb-batch-13-review.md:45`, `:48`).
 - **Built twice.** No. No two rungs changed one declaration (the review's cross-rung check); N's `Functionals.scala` hunk is no other rung's.
@@ -227,14 +227,14 @@ As in `reviews/batch-12-review.md`: for each rung, `git show --stat` first; then
 
 Ranked by what they cost or risk next. Each gives its home.
 
-1. **Fork 2's library half is held, and the 23 sites with it** (section 1). Within the rules and routed; it waits on a checker rung on `TypeAnalyzer.scala` (row 688) timed on the merged tree. Home: item 52 (`PLAN.md:285`), and batch 14's lists. Item 13's fork 2 line (`PLAN.md:322`) has no pointer to it and still says "It holds 36 of the distance stage's errors".
+1. **Fork 2's library half is held, and the 23 sites with it** (section 1). Within the rules and routed; it waits on a checker rung on `TypeAnalyzer.scala` (R-688) timed on the merged tree. Home: item 52 (`PLAN.md:285`), and batch 14's lists. Item 13's fork 2 line (`PLAN.md:322`) has no pointer to it and still says "It holds 36 of the distance stage's errors".
 2. **The count's meaning has changed** (section 2): its 1 is now the component check's first error, and typing `body(i)` will raise it to the component's errors. Home: the entry at `PLAN.md:689`, whose "124" is O's tree's (99 on the merged tree), and the record of batch 14.
 3. **Fourteen of the 22 open new rows have no PLAN line; two extensions and two pins never reached him as items; the cold read's six items have no home** (Part 4). Home: the coordinator's routing, and batch 12's measures 2 to 4, measure 2 unbuilt for the fourth batch running, measures 3 and 4 for the second.
 4. **Clause (c) contested three fixes that sentences on record settled** (Part 2): 0.25M at least, no revert. Home: POSITIONS, "The judge's rulings.", his word, now three batches of evidence.
 5. **N's edit of `Functionals.scala`, unreported**, in the file the Q48(b) wide rung edits next. Home: batch 14's record, in that rung's "Overlaps by file"; and a point-to-report line that every rung's manifest carries.
 6. **Four skill sentences are false or misleading** (Part 3). Home: the skill writer, with review.1.
 7. **The restart cost 0.61M**, recovered without a loss of work. Home: none needed; the resume held as the skill says.
-8. **W's judge's row-407 correction is wrong; V's foreground stage cost a refill.** Low. Home: none; the gather already kept `:80`.
+8. **W's judge's R-407 correction is wrong; V's foreground stage cost a refill.** Low. Home: none; the gather already kept `:80`.
 
 ## Part 2. Did the redesigned practice hold
 
@@ -244,7 +244,7 @@ From the journal's `fixes`, each `SKEPTIC.md`, the judges' files and, for test f
 
 | Rung | Fixes | Defects | Contested, and why | Test first |
 |---|---|---|---|---|
-| N | `7dd0adf0c`, `1360a90b5` | 1 | `7dd0adf0c`, beyond the rung (it reaches a point to report); upheld | red on the head 20:12:50, fix and build, green 20:16:49, `testQuick` after (`SKEPTIC.md:34-40`); rows 681 to 683's `XXX` tests red with the defect masked 20:13:26 |
+| N | `7dd0adf0c`, `1360a90b5` | 1 | `7dd0adf0c`, beyond the rung (it reaches a point to report); upheld | red on the head 20:12:50, fix and build, green 20:16:49, `testQuick` after (`SKEPTIC.md:34-40`); R-681, R-682, R-683's `XXX` tests red with the defect masked 20:13:26 |
 | V | `5773dbfbd` (four corrections) | 0 | none | `XXXCallerParamTwoBoundsClosedTrait` red with `h[\T\](x)` written (`SKEPTIC.md:116`) |
 | O | `9322ecb28`, `782c547c1`, `f7e3f3ca4`, `4eaf4530f`, `dc97a82f5`, `99b8bbc3c` | 0 | none | `TupleOrderMixedRefused` and `ComparisonLazyLexico` red on the old code (`SKEPTIC.md:201`, `:238`) |
 | G | `889c4a9a8`, `a61ecbc55`, `218048958`, `8e5ee323f`, `fc4e8e6ad`, `a5fcb174a` | 1 | `a61ecbc55`, beyond the rung (it changes a walk answer); upheld | red on the worker's code 21:05:14, green 21:07:09 (`JUDGE.md:30-35`) |
@@ -283,7 +283,7 @@ Without the two stopped skeptic runs, batch 13 wrote 6.61M, 1.32M a rung.
 - Measure 3, the points a decision reserves for him routed as items: partly. G's `|self|` reached item 45; O's `LEXICO`, G's pairs object, the two pins and W's `ComponentWrapper.java` edit did not.
 - Measure 4, the cold read's items to PLAN: not built; the script logged "Items for the curator not in PLAN.md, for the coordinator: coldread.1, ..., coldread.6" (`wk5aos83j.output`, `logs`).
 - Measure 5, `STAGE_BLIND` and `interpreter/env/`: untested; W ran no stage.
-- Batch 11's measure 7, `ledger.py`'s routes: met again, 21 notes refused and row 665's claim not narrowable (gather.1). Finding 8, the `# machine` line's `FORTRESS_THREADS=1`: still in `summary.txt`.
+- Batch 11's measure 7, `ledger.py`'s routes: met again, 21 notes refused and R-665's claim not narrowable (gather.1). Finding 8, the `# machine` line's `FORTRESS_THREADS=1`: still in `summary.txt`.
 
 ### Misses, by kind
 
@@ -291,8 +291,8 @@ Numbered on from `batch-12-review.md`'s 398. "Found by" names the first to catch
 
 Found inside the batch:
 - **The change wrong.** 399, N's power above 4096 unchecked (skeptic N); 400, G's pairs' range subscript read as positions (skeptic G); 401, the shared extends list making W's check depend on unrelated declarations (skeptic W); 402, W's generic check refusing programs the base loads where walk loses bounds (skeptic W).
-- **A new rule's effect elsewhere.** 403, O's bound refusing `Reflect`'s set of triples (worker O); 404, O's bound refusing unit and mixed-number pairs (worker O, extended by skeptic O); 405, `isLeftZero(Unordered)` now refused (skeptic O); 406, N's `KindEnv` change moving `GenericFnWithExcludes`'s first error (worker N, row 677); 407, G's two changed walk answers (worker G, one by skeptic G's fix).
-- **A premise of the record or a judgement that does not hold.** 408, fork 2's cost after the crash fix (worker V); 409, the count to 0 (worker O); 410, V's brief's two test shapes (worker V, skeptic V); 411, Q45's "No value walk prints today changes" (worker G); 412, `Array3` still hidden after the typed parameters (worker N, row 680).
+- **A new rule's effect elsewhere.** 403, O's bound refusing `Reflect`'s set of triples (worker O); 404, O's bound refusing unit and mixed-number pairs (worker O, extended by skeptic O); 405, `isLeftZero(Unordered)` now refused (skeptic O); 406, N's `KindEnv` change moving `GenericFnWithExcludes`'s first error (worker N, R-677); 407, G's two changed walk answers (worker G, one by skeptic G's fix).
+- **A premise of the record or a judgement that does not hold.** 408, fork 2's cost after the crash fix (worker V); 409, the count to 0 (worker O); 410, V's brief's two test shapes (worker V, skeptic V); 411, Q45's "No value walk prints today changes" (worker G); 412, `Array3` still hidden after the typed parameters (worker N, R-680).
 - **The team's code, found by the rungs' probes.** 413 to 436, rows 671 to 694: by workers 671, 672 (O), 673 (G), 675 to 680 (N), 684 to 688 (V); by skeptics 674 (G), 681 to 683 (N), 689 to 691 (V), 692 to 694 (W).
 - **Text or a record claiming more than the paths do.** 437, the skeptics' corrections (V's memo condition, N's Effects, O's citations and value changes, G's report, W's records); 438, nine places the review corrected (`510e80b8f`); 439, 23 wordings the cold read fixed (`29e4b4bd8`); 440, ten FACTS sentences the commit listed.
 - **Process.** 441, every worker's report write refused, five of five (the skeptics, by the script's step); 442, `ledger.py`'s refusals (the gather); 443, two skeptic runs stopped by the VM restart (the resume).
@@ -304,7 +304,7 @@ Found by this review:
 - 447, N's `Functionals.scala` edit outside its section, reported by no one (Part 1).
 - 448, clause (c) contesting three fixes that cited sentences settle (above).
 - 449, four skill sentences false or misleading (Part 3).
-- 450, W's judge's row-407 correction (Part 1).
+- 450, W's judge's R-407 correction (Part 1).
 - 451, V's 600 s foreground stage and its 309K refill (section 4).
 - 452, PLAN's count entry giving O's tree's 124 for the merged tree's 99, and stale lines (Part 4).
 
@@ -327,7 +327,7 @@ The gather folded five entries into the part on the revival's changes and amende
 | `.claude/skills/fortress-repo/references/interpreter.md:43` | Walk refuses an `override` that overrides nothing "in a trait, object or object expression", and "does not refuse an `override` in an object expression over a declaration at a static parameter of the function around it." | Since `e8d377669`, walk also does not refuse one in a generic trait or object that extends a type under an `extends` clause's `where` clause, where the inherited parameter types mention a static parameter and differ from the override's (`Constructor.java:598-600`, `:641-666`). The review probed `object H[\T\](y: T) extends A[\T\] where { T extends ZZ32 }` loading (review.1, `PLAN.md:707`). And at an instance of a generic trait above a declared object, equal parameter types count as overridden (`Constructor.java:599`; QW-a, `PLAN.md:702`), which the bullet's "own parameter types" sentence does not say. |
 | `.claude/skills/fortress-repo/references/revival-changes.md:66` | "There it does not refuse an `override` of an inherited declaration whose parameter types mention a static parameter with bounds that walk does not read" | It still refuses one at the inherited declaration's own parameter types: the lenience needs `!sameParameterTypes(m, o)` (`Constructor.java:600`; `rung-walk-override/JUDGE.md:82`). coldread.4; no PLAN line. |
 | `.claude/skills/fortress-repo/references/revival-changes.md:120` | "two values passed in one call have two sizes, and the size does not reach a type that names another size" | That is the compiled checker. Walk binds each size at dispatch and runs such a call (skeptic N's `SkReflectWalk`, "two values in one call", the same on the old and new code, `rung-size-expressions/SKEPTIC.md:25`). coldread.3; no PLAN line. |
-| `.claude/skills/fortress-repo/references/revival-changes.md:146` ("Mixed number types in a generic call") | "if the arguments of one type parameter mix number types, it takes the narrowest type into which all of them convert" | Not for an element of a tuple argument: walk takes their join and, since rung O, refuses `(1,2) < (1,2.5)` (row 511; the entry beside it at `:126`). The gap is older than the batch; the batch made it a refusal. coldread.2; no PLAN line. |
+| `.claude/skills/fortress-repo/references/revival-changes.md:146` ("Mixed number types in a generic call") | "if the arguments of one type parameter mix number types, it takes the narrowest type into which all of them convert" | Not for an element of a tuple argument: walk takes their join and, since rung O, refuses `(1,2) < (1,2.5)` (R-511; the entry beside it at `:126`). The gap is older than the batch; the batch made it a refusal. coldread.2; no PLAN line. |
 
 Not false, but each leaves out what a later rung needs:
 - coldread.1: the "Comparing pairs and triples" entry's `Reflect` sentence gives no reason (the set compared triples the bound refuses, `9ba86f7da`).
@@ -345,7 +345,7 @@ Checked against `main` at `d5c6167ab`. The coordinator's landing routing, which 
 
 The result's `forCurator` holds 53 items: 47 marked in PLAN, six not (`wk5aos83j.output`). I found each of the 47 at the entry the gather or the review named:
 - **"Pavol's answers"**: item 13's fork 3 line (N.worker.1, N.skeptic.1; `PLAN.md:323`); item 43 (O.worker.4, O.skeptic.4, .5; `:261`); item 45 (G.worker.1, G.skeptic.1; `:265`); item 52, new (V.worker.1, V.skeptic.1, review.3; `:283-285`).
-- **Earlier lists**: row 488's entry (N.worker.5; `:626`, no sentence added, rightly: the site is on the gate's list); batch 12's gather.2 (gather.1; `:676`); batch 12's Q2 (review.2; `:674`).
+- **Earlier lists**: R-488's entry (N.worker.5; `:626`, no sentence added, rightly: the site is on the gate's list); batch 12's gather.2 (gather.1; `:676`); batch 12's Q2 (review.2; `:674`).
 - **"Climb batch 13, listed for his review"** (`:685-708`): the other 33, one entry each or shared.
 
 Each states a default, or says it is for information or holds nothing, but one: the count's zero (`:689`) says "No default on record" under a preamble that says "the default is what landed", batch 12's finding 4 again. It has a natural default: as landed, the count read as it is.
@@ -357,10 +357,10 @@ Each states a default, or says it is for information or holds nothing, but one: 
 The record's "Points the batch lists for you" (`CLIMB-BATCH-13.md:123-128`) and the gather's points (`RECORD.md:191-224`) against PLAN:
 - **`Comparison`'s lazy `LEXICO`**, an extension under the library rule (three api lines; precedents `:177`, `:211`, `CompilerBuiltin.fsi:704`): item 43 names it only as built.
 - **`SimpleIndexValuePairs`**, the third extension the record named (not in the api): no entry as an extension.
-- **The pin `LibraryMeetDeclarations.fss:33`**, `isLeftZero(LessThan)` `false` to `true`, "listed for you" (`:121`): no line. Row 582's own entry (`PLAN.md:567`) still ends "Left with the row for his choice" and does not say he decided it or that it landed.
+- **The pin `LibraryMeetDeclarations.fss:33`**, `isLeftZero(LessThan)` `false` to `true`, "listed for you" (`:121`): no line. R-582's own entry (`PLAN.md:567`) still ends "Left with the row for his choice" and does not say he decided it or that it landed.
 - **The pin `NumberOrderListDeclarations.fss:41`**, `((1,2),3) < ((1,3),0)` from `true` to a refusal: no line.
 - **W's `ComponentWrapper.java` edit** outside its file list (`RECORD.md:223`): no line. (The skeptic's `SymbolicType.java` has one.)
-- **`isLeftZero(Unordered)`**, now refused where the team's overload answered `true` (`RECORD.md:209`): no line; it follows his row 582 decision.
+- **`isLeftZero(Unordered)`**, now refused where the team's overload answered `true` (`RECORD.md:209`): no line; it follows his R-582 decision.
 - Proposed: one entry under the batch-13 list, "Extensions and pins of climb batch 13", default as landed.
 
 ### New rows
@@ -368,27 +368,27 @@ The record's "Points the batch lists for you" (`CLIMB-BATCH-13.md:123-128`) and 
 Rows 671 to 694, 24, each by `ledger.py add` in apply order. Closed: 684, 692. With a PLAN line: 672 (`:690`), 673 (`:696`), 674 (`:694`), 675 (`:699`), 682 (`:700`), 683 (`:698`), 688 (`:285`), 693 (`:706-708`). Without one, 14, with the line each needs:
 - 671, `IntMap`'s `SYMDIFF` of a many-entry and a one-entry map: the next library rung's slips, beside 668 and 669.
 - 676, walk stops on a power in a size: the next walk rung.
-- 677, the checker reads no `where` constraint as a bound: the `where`-clause line, beside rows 433, 636 and 436.
+- 677, the checker reads no `where` constraint as a bound: the `where`-clause line, beside R-433, R-636 and R-436.
 - 678 and 679, `Array2`'s three sites now on the distance: batch 14's array lists, as the record placed them (`CLIMB-BATCH-13.md:333`).
 - 680, `Array3`'s crash at `plane(k)`'s loop, hiding its two run-time-size calls: beside the third crash row, `body(i)`, in batch 14's lists.
 - 681, no size inference to an expression: the next sizes checker rung, beside 683.
 - 685, the two factory sites: a checker rung once traced (`CLIMB-BATCH-13.md:329`).
 - 686, 687, 689, 690, the two-bound defects behind fork 2's half: item 52's checker rung.
 - 691, a generic call with extra arguments accepted: the next checker rung.
-- 694, the checker keeps an overridden declaration for a numeral call: row 653's compiled half, his entry on the code generator's `override`.
+- 694, the checker keeps an overridden declaration for a numeral call: R-653's compiled half, his entry on the code generator's `override`.
 
 ### Answered or decided items still open in PLAN
 
 - Item 15 (`PLAN.md:198`): "One checker rung ... in batch 13": built by `7fd8fddc8`, not marked.
-- Row 582's entry (`:567`): decided by him and built by `9ba86f7da`, not marked.
+- R-582's entry (`:567`): decided by him and built by `9ba86f7da`, not marked.
 - Item 13's fork 2 line (`:322`): no pointer to item 52; its "36 of the distance stage's errors" is two batches old.
-- Phase 3's item 11 (`:122`): "Batch 13, its record not yet drafted"; batch 13 has landed. The lines under item 10 for rows 660, 665 and 667 (`:119-121`) are fixed or half-fixed by this batch, not marked.
+- Phase 3's item 11 (`:122`): "Batch 13, its record not yet drafted"; batch 13 has landed. The lines under item 10 for R-660, R-665 and R-667 (`:119-121`) are fixed or half-fixed by this batch, not marked.
 - The count's entry (`:689`): "124" is O's tree's; the merged tree's component count is 99.
 - FACTS, as the commit listed (`FACTS.md:56`, `:57`, `:66`, `:78`, `:120`, `:149`): the coordinator's consolidation, which the record's "After the landing" names.
 
 ### Notes not written
 
-21 of the records' 23 notes, refused by `ledger.py` (gather.1); their texts are in `climb-batch-13/RECORD.md`, "Ledger notes not written". Row 665's claim, which rung W asks to narrow to its abstract half, has no route. Home: the coordinator's hand edit or the tool, batch 11's measure 7.
+21 of the records' 23 notes, refused by `ledger.py` (gather.1); their texts are in `climb-batch-13/RECORD.md`, "Ledger notes not written". R-665's claim, which rung W asks to narrow to its abstract half, has no route. Home: the coordinator's hand edit or the tool, batch 11's measure 7.
 
 ## What I did not do
 
@@ -405,7 +405,7 @@ Rows 671 to 694, 24, each by `ledger.py add` in apply order. Closed: 684, 692. W
 - All five rungs follow your decisions and the specification. Every fix by a skeptic was sound and test first. The three rulings were right.
 - Distance 153 to 105, not the 79 the record expected:
   - N 23 gone and 3 come, O 19, G 9, V 0, W 0.
-  - The 26 difference is rung V's held half (fork 2's 23 sites and row 437) and `Array2`'s 3 new sites, now visible.
+  - The 26 difference is rung V's held half (fork 2's 23 sites and R-437) and `Array2`'s 3 new sites, now visible.
 - Rung V held fork 2's library half (the two-trait bound on `Vector` and `Matrix`):
   - With the bound, the checker's overloading check of the library takes about 17 minutes. The count stage stops at 15 minutes, so the gate would have gone red and stopped the batch.
   - The worker decided it, measured. The skeptic agreed. It landed reversible, as your rules ask, and is item 52.

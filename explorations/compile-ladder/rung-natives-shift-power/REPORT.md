@@ -84,7 +84,7 @@ Both suites ran on `baa3a18fb`, after its build (a helper class that the library
     Total time: 4 minutes 43 seconds
     (fast-compiler 1434, fast-library 86, fast-othercompiler 263; Failures: 0, Errors: 0)
 
-Against climb batch 26's gate (`explorations/compile-ladder/climb-batch-26/gate/summary.txt`): the system shards sum 757 against 756, the new walk guard; the compiler track 1,434 against 1,432, the new compiled test's link and run; the library and othercompiler tracks unchanged. No verdict changes: `IntSemanticsRungI`, `IntegerPowerContractWalk`, the `NatPower…Walk` tests, `NativeHelperUncarriedWalk`, the `NativeHelperFamily…Walk` and `…Compiled` tests pass, and `XXXIntegerPowerContractCompiled` (row 441, the prelude's) stays an expected failure. An earlier pass of both suites on `e46dd6f40` gave the same counts with no failure; its code state is not the final one.
+Against climb batch 26's gate (`explorations/compile-ladder/climb-batch-26/gate/summary.txt`): the system shards sum 757 against 756, the new walk guard; the compiler track 1,434 against 1,432, the new compiled test's link and run; the library and othercompiler tracks unchanged. No verdict changes: `IntSemanticsRungI`, `IntegerPowerContractWalk`, the `NatPower…Walk` tests, `NativeHelperUncarriedWalk`, the `NativeHelperFamily…Walk` and `…Compiled` tests pass, and `XXXIntegerPowerContractCompiled` (R-441, the prelude's) stays an expected failure. An earlier pass of both suites on `e46dd6f40` gave the same counts with no failure; its code state is not the final one.
 
 ## The checker count and the distance
 
@@ -167,7 +167,7 @@ No sentence of an Appendix I Effect or a `\note` on walk or the compiled path na
 1. **The public spelling for all 16, no private half.** Ways not taken: the private spelling, kept by P-162 for a refused pair; both stages accepted every pair (0 and 0 on `baa3a18fb`).
 2. **The narrow headers of fork I1**: a `ZZ32` count on `ZZ32`, `NN32`, `ZZ`; a `ZZ64` count on `ZZ64`, `NN64`; a `ZZ32` exponent everywhere. Ways not taken: the prelude's `NN32` and `NN64` exponent of the base's own type (`CompilerBuiltin.fss:809`, `:878`), which loses the sign that P-153 tests at run time; a `ZZ64` count on `ZZ32`, which the prelude's `ZZ32` pair does not take (`:736-737`).
 3. **`ZZ`'s `LSHIFT` and `shift` on the existing `shiftLeft`, `RSHIFT` on a new `bigBitRightShift`.** Evidence: the JDK 25 probe above; at `Integer.MIN_VALUE`, `shiftLeft(a, -k)` would answer 0 or -1 where `BigNum$RShift` raises `IntegerOverflow` for a nonzero value. Way not taken: a new `bigBitLeftShift`, which `e46dd6f40` had and `baa3a18fb` removed, since fork I3 takes an existing helper where it computes as the glue does.
-4. **New helpers for the five powers and the four unsigned shifts**, at each class's end (fork I3). Ways not taken: `intExp` (casts `Math.pow`, row 441) and `intToIntPower` (answers 0 at `2^(-1)`, row 441's history), `UnsignedLong.powExact` and the other glue methods (walk-only classes).
+4. **New helpers for the five powers and the four unsigned shifts**, at each class's end (fork I3). Ways not taken: `intExp` (casts `Math.pow`, R-441) and `intToIntPower` (answers 0 at `2^(-1)`, R-441's history), `UnsignedLong.powExact` and the other glue methods (walk-only classes).
 5. **The conversion as a `typecase` over the five types, clamped by `MIN` and `MAX`.** Ways not taken: an overload per count type, Steele's way (about 60 declarations); `if` chains for the clamps, which the review's probe did not need.
 6. **`ZZ`'s wide `^` passes `|self| <= 1` to its conversion** (finding 5 of `record.md`). Ways not taken: the parity clamp alone, which turns `2^(2^70)` from the glue's `IntegerOverflow` into a 2^31-1-bit number; a `throw IntegerOverflow` written in Fortress for a large exponent, which puts P-153's rule in two places; a `ZZ64` exponent at `ZZ`'s bare half, which fork I1 does not give.
 7. **`bigPower` refuses before building where `(bitLength(|a|)-1)·b` reaches 2^31-1.** Evidence: there `|a|^b` is at least 2^(2^31-1), past `BigInteger`'s range, so the glue's `u.pow(v)` throws too; the test changes no answer and avoids a 256 MB allocation at `2^(2^31-1)`. Way not taken: `a.pow(b)` alone.
@@ -178,7 +178,7 @@ No sentence of an Appendix I Effect or a `\note` on walk or the compiled path na
 
 - The compiled path could not run these 16 bindings (glue classes): home 1, repaired; `compiler_tests/NativeHelperFamilyShiftPowerCompiled` and the walk guard `tests/NativeHelperShiftPowerWalk`.
 - `BigInteger.shiftLeft(a, -k)` at `k = Integer.MIN_VALUE` does not compute as `BigNum$RShift`: home 1, repaired by `bigBitRightShift`; the guard's 'ZZ 5 RSHIFT the ZZ32 minimum throws IntegerOverflow' and 'ZZ 0 RSHIFT the ZZ32 minimum'.
-- Rows 441 and 442, the prelude's: home 3 as they stand, unchanged in status; their notes say what the one library now binds (`record.md`, "Ledger rows"). Rows 523 to 525, 381 and 383 stay with the prelude (P-38).
+- R-441 and R-442, the prelude's: home 3 as they stand, unchanged in status; their notes say what the one library now binds (`record.md`, "Ledger rows"). R-523, R-524, R-525, R-381 and R-383 stay with the prelude (P-38).
 
 ## Disk
 

@@ -1,4 +1,4 @@
-# Skeptic: rung L, the code generator's local functions (row 304)
+# Skeptic: rung L, the code generator's local functions (R-304)
 
 Head judged: `a8b81634d` (the worker's last commit). The branch already carried `REPORT.md` and `record.md`, so no journal step was taken. No fix was needed; this file is the only commit of the skeptic.
 
@@ -38,7 +38,7 @@ Under `tmp/rung-codegen-local-functions/skeptic/`. New code: `bin/fortress compi
     walk  5   -5
     topVal  8
 
-The same values at 1 and 4 threads, and the same under walk on the new and the old code ('loopSum 385' ... 'walk 5 -5', 'topVal 8'); each is the value the program computes by hand. The doubled spaces are row 76's prelude juxtaposition. The old compiled path: 'Can't compile LetFn at .../SkLoop.fss:95.5'.
+The same values at 1 and 4 threads, and the same under walk on the new and the old code ('loopSum 385' ... 'walk 5 -5', 'topVal 8'); each is the value the program computes by hand. The doubled spaces are R-76's prelude juxtaposition. The old compiled path: 'Can't compile LetFn at .../SkLoop.fss:95.5'.
 
 `SkEdge.fss`: a local function passing itself and a sibling passing it as values; a recursive local function that calls itself and a sibling inside a parallel `for` with `atomic`; a generic function whose sibling's type names `T` where the caller's signature does not; local functions in an object's field initializer and getter, reading a field; a local passed as a value beside a top-level function passed as a value.
 
@@ -51,7 +51,7 @@ The same values at 1 and 4 threads, and the same under walk on the new and the o
 
 Walk on the new code gives the same ('selfValue 104', 'inLoop 8', 'genSib 5', 'O 6 15', 'shadow 17').
 
-`SkShadow.fss`, a local `sq` beside a top-level `sq`: both paths refuse it in the disambiguator, 'Local function sq is already declared.' (row 92's limit), so the stale-entry risk of decision 5 does not arise from shadowing.
+`SkShadow.fss`, a local `sq` beside a top-level `sq`: both paths refuse it in the disambiguator, 'Local function sq is already declared.' (R-92's limit), so the stale-entry risk of decision 5 does not arise from shadowing.
 
 No program found a defect.
 
@@ -62,10 +62,10 @@ Read from the worker's files: `tmp/rung-codegen-local-functions/cg-run.txt` ends
 ## 6. Tests, homes, names, record
 
 - Each test file has one comment line, cites `functions.tex`, section "Local Function Declarations" (and `also.tex`, "Parallel Do Expressions") by section, and each walk guard is its compiled test with only the component name changed.
-- Homes: row 304 home 1 for the compiled forms, home 2 for the three refused forms with their XXX tests, the row rewritten in `record.md`; the varargs form is row 624's. `ledger.py find "local function"` and `find closure` show no other row the rung owes: rows 620, 621, 680 are the checker's and closed; row 865 stays refused by the checker before the case; row 315's span-named closure classes did not grow (the 'duplicate entry' kind keeps 2).
+- Homes: R-304 home 1 for the compiled forms, home 2 for the three refused forms with their XXX tests, the row rewritten in `record.md`; the varargs form is R-624's. `ledger.py find "local function"` and `find closure` show no other row the rung owes: R-620, R-621, R-680 are the checker's and closed; R-865 stays refused by the checker before the case; R-315's span-named closure classes did not grow (the 'duplicate entry' kind keeps 2).
 - Competing names: `forLetFn` overrides the visitor's own; the new methods, field and nested classes have no other declaration under `ProjectFortress/src/com/sun/fortress/`; the new test names have no namesake in either corpus.
 - The report's citations opened: base `CodeGen.java:1672-1674` (`defaultCase`), `:3022` (`!inABlock; // no local functions`), `:3503` (`forFnExpr`), `:3634` ('Haven't figured out references to local/parameter functions yet'); head `:3580`, `:3588-3592`, `:3627`, `:3646`, `:3666`, `:3733`, `:3758`, `:3831`, `:3835`, `:3845`, `:6797`; `Decls.scala:198-232` fills an omitted return type from the body; `ExprDisambiguator.scala:657-673` binds the group; `BuildLetEnvironments.java:55-81` is walk's group. Each says what the report says.
-- Sentences made false, as the report lists them, each opened: FACTS F-34 (`FACTS.md:31`) and F-181 (`:263`, "a local function among them (row 304)"); `compiler.md:41`; `PLAN.md:10`, `:56`, `:93`; `map/compile-path-walkthrough.md:469`, `:475-476`; `map/spec-to-implementation.md:201`; row 304. None of the specification. `compiler.md:75` (row 865, a helper in a local function) stays true.
+- Sentences made false, as the report lists them, each opened: FACTS F-34 (`FACTS.md:31`) and F-181 (`:263`, "a local function among them (R-304)"); `compiler.md:41`; `PLAN.md:10`, `:56`, `:93`; `map/compile-path-walkthrough.md:469`, `:475-476`; `map/spec-to-implementation.md:201`; R-304. None of the specification. `compiler.md:75` (R-865, a helper in a local function) stays true.
 
 ## 7. Where I differ from the worker
 

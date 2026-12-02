@@ -1,4 +1,4 @@
-(* An argument that a lone type parameter's instance at its bound makes fixes the type parameter of the enclosing call; ledger row 518. *)
+(* An argument that a lone type parameter's instance at its bound makes fixes the type parameter of the enclosing call; ledger R-518. *)
 component InferUnionInstanceArg
 export Executable
 

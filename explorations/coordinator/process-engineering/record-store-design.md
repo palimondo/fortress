@@ -57,7 +57,7 @@ For each: the entry, what the history holds, how one write lands both, how a loo
    - Identity through a merge, a move to another section or a retitle. Git sees one line deleted and another added.
    - The texts from before the numbers, which git cannot find by number.
    - The same answer in a shallow clone.
-6. The habit it channels: the urge to write "corrected on 14 Oct: the row-590 sentence was false" inside an entry goes into the call's `--note`. The tool stamps the date and time from the clock, so the writer never types one. The entry stays timeless, and the story is kept where the history's reader finds it.
+6. The habit it channels: the urge to write "corrected on 14 Oct: the R-590 sentence was false" inside an entry goes into the call's `--note`. The tool stamps the date and time from the clock, so the writer never types one. The entry stays timeless, and the story is kept where the history's reader finds it.
 7. A POSITIONS change's `--note` holds his words with their UTC time, where they are the reason (the draft's item 25: his quotes go to the history at their dates).
 
 ### 3.3 The write

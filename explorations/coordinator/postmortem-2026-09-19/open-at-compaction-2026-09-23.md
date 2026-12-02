@@ -1,25 +1,25 @@
 <!-- Written 2026-09-23 from `fe616d40-a9c6-56d7-9da1-7168a172765d.jsonl`, the window
-from "Row 29 approved as recommended" (2026-09-22T21:16:39Z) to the last assistant
+from "R-29 approved as recommended" (2026-09-22T21:16:39Z) to the last assistant
 message before the compaction boundary (2026-09-23T05:21:08Z). Timestamps and quotes
 verified against the raw transcript; automated turns (subagent handbacks, task
 notifications, stop-hook feedback, slash commands) are excluded from "his words". -->
 
-# What was put to Pavol between row 29 and the compaction, and what he answered
+# What was put to Pavol between R-29 and the compaction, and what he answered
 
 ## 1. Every ask, in order
 
-1. **21:17:28 — row 31, the ABS/negate/DIV-by-minus-one guard.** First sentence: "On a
+1. **21:17:28 — R-31, the ABS/negate/DIV-by-minus-one guard.** First sentence: "On a
    fixed-width signed integer there is exactly one value with no negative." Reply
-   21:32:27: *"Row 31 approved as recommended, next decision P found explained in 9
+   21:32:27: *"R-31 approved as recommended, next decision P found explained in 9
    moves."* **Decided.**
-2. **21:33:31 — P not ready.** Status, not an ask; row 43 offered instead meanwhile.
-3. **21:35:51 — row 43, `narrow` out of range.** "`narrow` takes a 64-bit value to 32
+2. **21:33:31 — P not ready.** Status, not an ask; R-43 offered instead meanwhile.
+3. **21:35:51 — R-43, `narrow` out of range.** "`narrow` takes a 64-bit value to 32
    bits, `widen` goes the other way." Ends "On your word I record it." First reply
    21:36:28, *"Rung W?"*, was a clarifying question, not an approval.
 4. **21:48:38 — P's grounds landed, plus a reminder.** "The ground for rung P's decision
-   is in, commit `b0789fc43`... Row 43 still waits on your word." Reply 21:49:15:
-   *"Row 43 approved as recommended.  Do we have worker results on P?"* **Row 43
-   decided** here; P stays open (item 5). No crossing: he had not approved row 43
+   is in, commit `b0789fc43`... R-43 still waits on your word." Reply 21:49:15:
+   *"R-43 approved as recommended.  Do we have worker results on P?"* **R-43
+   decided** here; P stays open (item 5). No crossing: he had not approved R-43
    before 21:48:38 (his only reply since 21:35:51 was "Rung W?"), so the reminder was
    accurate when sent, and his approval followed it 37 seconds later, not before it.
 5. **21:50:02 — P's probe launched**, on his "Do we have worker results on P?" taken as
@@ -29,7 +29,7 @@ notifications, stop-hook feedback, slash commands) are excluded from "his words"
    **Open** — "scope" is never said in this window.
 7. **01:37:55 — finish the stopped batch 3.** Five-step plan, ends "Say 'finish'."
    Reply 03:57:58: *"Finish."* **Decided**, after a 2h20m gap.
-8. **04:39:00 — four ledger homes flagged**, rows 374-377 the finishing worker decided
+8. **04:39:00 — four ledger homes flagged**, R-374, R-375, R-376, R-377 the finishing worker decided
    on its own: "Those four homes are yours to confirm or change." **Open.**
 9. **04:54:25 — redesign options**, nine priced, ending "Say which numbers you take...
    My pick would be the first six." **Open** — 05:19:50 he says he "understood almost
@@ -74,12 +74,12 @@ ruled out, why, and that "scope" waits on his word.
 ## 4. Open with Pavol at the compaction
 
 - 22:28:47Z — the dispatch probe's route choice: say "scope" or accept the 61-error tower.
-- 01:37:55Z — the four ledger rows (374-377) the finishing worker decided on its own.
+- 01:37:55Z — the four ledger rows (R-374, R-375, R-376, R-377) the finishing worker decided on its own.
 - 04:39:00Z — design A for run-time sizes (first raised 18:56:45Z, restated here).
 - 04:54:25Z — the redesign note's nine priced options; coordinator's pick is the first six.
 - 05:19:50Z (Pavol's own ask) — the checker-gate re-examination, worker still running.
-- Standing, not raised fresh this window — the ten remaining re-approval rows (30, 39-42,
-  44-48) and batch 4's manifest, which waits on the four items above.
+- Standing, not raised fresh this window — the ten remaining re-approval rows (R-30, R-39, R-40, R-41, R-42,
+  R-44, R-45, R-46, R-47, R-48) and batch 4's manifest, which waits on the four items above.
 
 ## Correction, 2026-09-23, from Pavol's screenshot of his client
 

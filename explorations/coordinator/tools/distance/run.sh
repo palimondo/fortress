@@ -28,7 +28,7 @@
 # read at each run (the run stops, with no total, if that line is not there; its "### order="
 # line prints the switch it read, extendsObject=...), and turns the compiled-expression
 # desugaring on, as the compile path does. Answer 11 names the compile path's setting. That
-# line sets the switch off, the implicit bound Any of P-42 (row 412), so the default runs as
+# line sets the switch off, the implicit bound Any of P-42 (R-412), so the default runs as
 # "any", which fixes the switch off whatever Shell.java says; with the switch on, the compile
 # setting gave 685 errors on climb batch 22's code, 580 on the bound Object (F-289). "any"
 # differs from walk's setting by the compiled-expression desugaring: on the tree of 2026-09-27
@@ -47,7 +47,7 @@
 # perf-probes/prelude/desugar-codegen/ (e5d8cdbd2); add-patch.py and errors.py from
 # perf-probes/prelude/switch-over-distance/ (a7e3df9ad, 14d2f9839); classify.py from
 # perf-probes/prelude/distance-triage/ (e17a9badc); all unchanged but classify.py, which since
-# row 577 finds the library places that name three of its classes by their declarations in
+# R-577 finds the library places that name three of its classes by their declarations in
 # the tree's sources ($FH, passed to table.py), not by line ranges. table.py is new: it
 # counts as those scripts count and prints the rows below. The shadow classes are not
 # copies: they are made from the tracked sources at every run by text edits that must each

@@ -81,7 +81,7 @@ Each entry would state a property of the original tree's code that later work bu
 
 ## What the moves cost
 
-The counts come from `facts-extract.sh 'R-N+'`, the query of `row-citations/REPORT.md`, "Commands", run for each row. It reads the prose forms too, so its file counts are upper bounds. They include other tables' "row 48", the APL gap file's "gaps rows 31", and the tools' own test fixtures. The column `living_file_lines` keeps only the files that work reads now: FACTS, POSITIONS, PLAN, the review queue, the skills, the tests, `apl/lessons.md` and the model programs. The tools and the archived reports are left out.
+The counts come from `facts-extract.sh 'R-N+'`, the query of `row-citations/REPORT.md`, "Commands", run for each row. It reads the prose forms too, so its file counts are upper bounds. They include other tables' "R-48", the APL gap file's "gaps R-31", and the tools' own test fixtures. The column `living_file_lines` keeps only the files that work reads now: FACTS, POSITIONS, PLAN, the review queue, the skills, the tests, `apl/lessons.md` and the model programs. The tools and the archived reports are left out.
 
 | | FACTS | covered | retire | ledger |
 |---|---|---|---|---|

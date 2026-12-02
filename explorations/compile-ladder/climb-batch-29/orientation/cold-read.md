@@ -21,25 +21,25 @@ Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` (the core), and `orie
 - Never rely on declaration order under walk. Read "Cannot unify" as an argument outside the bound of a trait's generic method.
 - Never take walk's loading of a program as proof that it is valid, and never change code only to pass walk's load check. Look up `interpreter.md`, "What walk checks", first.
 - Never declare two functional methods with equivalent parameter types and `self` in different positions. Never put an abstract and a concrete method with the same parameter types in one trait. When an object inherits an abstract functional method from one trait and its body from another, declare the method in the object, even though Scala would not ask for it (P-149).
-- Give a program's trait that declares its own functional `+`, `-`, `MIN` or `MAX` an `excludes { Number }` or an `excludes { HasRank }`, or move the operator into an object. Otherwise expect "fails the Meet Rule" under walk. Never take a compiled success as proof (row 918). Limit: line 43 seems to exempt self-typed traits (2.2).
+- Give a program's trait that declares its own functional `+`, `-`, `MIN` or `MAX` an `excludes { Number }` or an `excludes { HasRank }`, or move the operator into an object. Otherwise expect "fails the Meet Rule" under walk. Never take a compiled success as proof (R-918). Limit: line 43 seems to exempt self-typed traits (2.2).
 
 ### Traits and objects (lines 26-62)
 
-- Never write a type that extends two instantiations of one generic trait. Never copy a specification example marked "Not allowed". Expect walk to refuse overloads on `Tg[\3\]` and `Tg[\4\]` (row 416).
-- Do not list every subtype in a `comprises` clause. Do not trust walk's load check of extenders outside the main component (row 551).
-- Never write a Java-style `override` at the inherited parameter types: declare the method again without `override`. In the library such an `override` stops every program. Use `override` only to widen. Limits: the code generator refuses every `override` (row 650), so no compiled test can carry one, and the checker accepts the Java-style form (row 653). The file does not say what a widening `override` does at dispatch (2.14).
-- To implement an inherited abstract method in an object, give it one body or several narrower bodies that cover its parameter types, reading `comprises` clauses. Avoid a cover by several bodies where the checker runs and any of the methods has static parameters (row 725). Do not expect walk to check a generic object (row 665).
-- In a self-typed trait, use `self` as the implementing type without a cast. Never extend `T[\A\]` from a type that is not an `A`. Keep a body that returns `self` out of compiled code (row 695). Expect walk's load check to refuse such a trait's operator beside the library's array-number one in the two listed cases.
-- Bound an index parameter by `Index`, but only in code that runs under walk or is checked against the interpreter's library, never in a compiled program before the switch-over. Pass `m[i, j]` as one tuple index. In checked code, take a tuple index at `I extends Index`, not at `Index` (row 805). Do not treat `()` as an index.
-- Order tuples only when every element type extends `StandardPartialOrder`. Under walk, never compare numbers of two run-time types at one position (row 511). In checked code, never order a `List[\RR64\]`.
-- Assume `=` is `SEQV` on a type that declares no `=`, so strings compare by identity there. Give a value object that holds strings its own `=`. For equivalence of booleans write `<->`, never `EQV` or `≡`. Expect tuples longer than three to fall back to `SEQV`. Before the switch-over, a compiled `===` compares by `=` (row 908).
+- Never write a type that extends two instantiations of one generic trait. Never copy a specification example marked "Not allowed". Expect walk to refuse overloads on `Tg[\3\]` and `Tg[\4\]` (R-416).
+- Do not list every subtype in a `comprises` clause. Do not trust walk's load check of extenders outside the main component (R-551).
+- Never write a Java-style `override` at the inherited parameter types: declare the method again without `override`. In the library such an `override` stops every program. Use `override` only to widen. Limits: the code generator refuses every `override` (R-650), so no compiled test can carry one, and the checker accepts the Java-style form (R-653). The file does not say what a widening `override` does at dispatch (2.14).
+- To implement an inherited abstract method in an object, give it one body or several narrower bodies that cover its parameter types, reading `comprises` clauses. Avoid a cover by several bodies where the checker runs and any of the methods has static parameters (R-725). Do not expect walk to check a generic object (R-665).
+- In a self-typed trait, use `self` as the implementing type without a cast. Never extend `T[\A\]` from a type that is not an `A`. Keep a body that returns `self` out of compiled code (R-695). Expect walk's load check to refuse such a trait's operator beside the library's array-number one in the two listed cases.
+- Bound an index parameter by `Index`, but only in code that runs under walk or is checked against the interpreter's library, never in a compiled program before the switch-over. Pass `m[i, j]` as one tuple index. In checked code, take a tuple index at `I extends Index`, not at `Index` (R-805). Do not treat `()` as an index.
+- Order tuples only when every element type extends `StandardPartialOrder`. Under walk, never compare numbers of two run-time types at one position (R-511). In checked code, never order a `List[\RR64\]`.
+- Assume `=` is `SEQV` on a type that declares no `=`, so strings compare by identity there. Give a value object that holds strings its own `=`. For equivalence of booleans write `<->`, never `EQV` or `≡`. Expect tuples longer than three to fall back to `SEQV`. Before the switch-over, a compiled `===` compares by `=` (R-908).
 
 ### Static parameters, `where` clauses and sizes (lines 64-83)
 
-- Expect a type parameter that a call does not fix to take its bound. Under walk, write the static argument wherever the checker would take it from the enclosing call, as `mk[\ZZ64\]()` (row 705). Expect `Bottom` in the three listed cases.
-- Write a conditional extension only as `extends P where { T extends X }`. Expect the checker to ignore any other `where` on an `extends` entry without a message. Never rely on either run time to honour a conditional extension or a method's `where` condition. Keep a function with `where [\nat n\]` out of compiled programs (row 867).
+- Expect a type parameter that a call does not fix to take its bound. Under walk, write the static argument wherever the checker would take it from the enclosing call, as `mk[\ZZ64\]()` (R-705). Expect `Bottom` in the three listed cases.
+- Write a conditional extension only as `extends P where { T extends X }`. Expect the checker to ignore any other `where` on an `extends` entry without a message. Never rely on either run time to honour a conditional extension or a method's `where` condition. Keep a function with `where [\nat n\]` out of compiled programs (R-867).
 - Treat two sizes as equal only when they are written alike after numeral arithmetic, so `s0 s1` is not `s1 s0`. Do not assume an arm on `N[\0\]` is unreachable. Keep size powers non-negative and at most 4096, except for 0, 1 and -1.
-- Use `reflect` from `NatReflect` only under walk, now and after the switch-over. In compiled code, never pass a value of a trait whose `comprises` lists a type at a `where`-clause size where that listed type is expected (row 307).
+- Use `reflect` from `NatReflect` only under walk, now and after the switch-over. In compiled code, never pass a value of a trait whose `comprises` lists a type at a `where`-clause size where that listed type is expected (R-307).
 
 ### Numbers (lines 85-103)
 
@@ -47,16 +47,16 @@ Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` (the core), and `orie
 - Rely on a numeral converting at a typed binding, an assignment, a field, a parameter or a declared return type. Expect the default everywhere else, and never move a defaulted value into another type (`q: QQ = x`). Read a `nat` or `int` parameter's value as a `ZZ32` (2.1).
 - Never use `NaturalNumeral` or `RadixPointNumeral` as the type of a variable, a field or a return. Give my own number type a `coerce` from each. Expect `array1` and `array2` to give a plain array at that type.
 - In a test of run-time arithmetic or concatenation, bind a typed operand first: an expression of numerals alone folds exactly (`2147483647 + 1` does not overflow).
-- Expect a generic call to promote to the narrowest common coercion target, but under walk not across the elements of a tuple or varargs (rows 395, 511). Expect "Ambiguous coercion" when overloads apply only by coercion.
-- Convert integers with an `asZZ32`-style getter when a value must be checked, and with `narrow`, `widen`, `signed`, `unsigned` or `big` when wrapping is wanted. For a `ZZ`, use the getters. Before the switch-over, expect the compiled prelude to have only the listed getters (row 349).
+- Expect a generic call to promote to the narrowest common coercion target, but under walk not across the elements of a tuple or varargs (R-395, R-511). Expect "Ambiguous coercion" when overloads apply only by coercion.
+- Convert integers with an `asZZ32`-style getter when a value must be checked, and with `narrow`, `widen`, `signed`, `unsigned` or `big` when wrapping is wanted. For a `ZZ`, use the getters. Before the switch-over, expect the compiled prelude to have only the listed getters (R-349).
 - Never write arithmetic generic over `T extends Number`: declare it once per number type. Never compare across number types with `=` unless a coercion exists between them, because a `ZZ64` against an equal `RR64` is silently `false`. Use `asFloat`.
-- Expect `^` to answer its base's type and to raise at a negative exponent. Write `2.0^(-1)` or a `QQ` base. Keep integer powers out of compiled code beyond the listed types (rows 441, 523).
+- Expect `^` to answer its base's type and to raise at a negative exponent. Write `2.0^(-1)` or a `QQ` base. Keep integer powers out of compiled code beyond the listed types (R-441, R-523).
 - Expect `/` on integers to give a `QQ`. Truncate with `DIV`. Get a float with `(1.0 s) / n` for `ZZ32` operands, or with `asFloat` for `ZZ64` ones. Never write integer `/` in compiled code before the switch-over.
 
 ### Reductions and comprehensions (lines 105-115)
 
-- Write the static argument in every clause form of `SUM`, `PROD`, `BIG MAX` and `BIG MIN` (row 731). For other reductions under walk, declare the type at a local variable or at a function's return. A method's return type, a field, a parameter or an assignment does not direct it.
-- Never assert walk's empty untyped `SUM` (row 716). Never give `SUM` a static argument that is not a number type (row 436).
+- Write the static argument in every clause form of `SUM`, `PROD`, `BIG MAX` and `BIG MIN` (R-731). For other reductions under walk, declare the type at a local variable or at a function's return. A method's return type, a field, a parameter or an assignment does not direct it.
+- Never assert walk's empty untyped `SUM` (R-716). Never give `SUM` a static argument that is not a number type (R-436).
 - Declare `simpleJoin` at `R` in my own reduction without an identity, and never copy the team tests' `Any` or untyped form.
 
 ### Implementation limits (lines 117-121)
@@ -76,7 +76,7 @@ Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` (the core), and `orie
 - line 66, a type holding `OPEN` admitting "only what it admits at `Bottom`";
 - line 79, "the code generator ... emits no code for it, so the compiled runtime does not check it";
 - line 81, "Walk refuses a negative exponent", which is a rule or a departure.
-Going the other way, line 62 cites row 923 as "the question of longer tuples". That row holds an open question, not a departure, so I cannot tell whether `(s, 1, 2, 3) = (t, 1, 2, 3)` being `false` may be asserted. Confidence medium-high (70%).
+Going the other way, line 62 cites R-923 as "the question of longer tuples". That row holds an open question, not a departure, so I cannot tell whether `(s, 1, 2, 3) = (t, 1, 2, 3)` being `false` may be asserted. Confidence medium-high (70%).
 
 2.4 Line 95, numerals between overloads. "Where several declarations apply only by coercion and none is more specific, both paths stop: 'Ambiguous coercion'. Where the tied declarations differ only at the positions of the call's numerals, the checker reads the numeral as `ZZ32`". Taken literally, walk stops on `f(3)` beside `f(x: ZZ32)` and `f(x: RR64)`, the commonest case of all. The other reading is that under walk the numeral is already a `ZZ32` when it runs, so `f(ZZ32)` fits without a coercion. The file does not say what a numeral is at run time under walk. Confidence medium (55%).
 
@@ -92,11 +92,11 @@ Going the other way, line 62 cites row 923 as "the question of longer tuples". T
 
 2.10 Line 48, `Index`. The paragraph opens "In the library, and in your own generic over such a type, write `I extends Index`", and only near its end limits this to code under walk or checked against the interpreter's library. A worker who acts on the first instruction writes `Index` into a compiled test, which then does not compile. "Walk runs the code without the bound" reads two ways: walk accepts code that leaves the bound out, or walk ignores the bound. Confidence medium-low (40%).
 
-2.11 Line 72. The bold "Only the checker gives a call written as an argument the enclosing call's context" states a departure as the tree's rule, although the next sentences cite walk's behaviour as row 705. I cannot tell whether the rule is "arguments get context, and walk departs" or "only the checker does it". Confidence low-medium (40%).
+2.11 Line 72. The bold "Only the checker gives a call written as an argument the enclosing call's context" states a departure as the tree's rule, although the next sentences cite walk's behaviour as R-705. I cannot tell whether the rule is "arguments get context, and walk departs" or "only the checker does it". Confidence low-medium (40%).
 
 2.12 Line 109. The bold "A reduction's static argument depends on the path" is a description, not a rule, which goes against line 5 ("Each bold rule states the rule of this tree"). The rule a worker needs is the instruction that follows it: write the static argument of `SUM`, `PROD`, `BIG MAX` and `BIG MIN` in every clause form. The file does not say whether a written static argument also directs walk, though "Write it in every clause form" implies it. Confidence low-medium (35%).
 
-2.13 Line 121. "Walk runs it, except in a method that implements an abstract one (row 405)": I cannot tell whether the departure in row 405 is walk running an untyped parameter or walk failing in the implementing method. The list "a function, a method or a local function" leaves out a function expression (`fn x => ...`), which line 70 mentions. Confidence medium-low (45%).
+2.13 Line 121. "Walk runs it, except in a method that implements an abstract one (R-405)": I cannot tell whether the departure in R-405 is walk running an untyped parameter or walk failing in the implementing method. The list "a function, a method or a local function" leaves out a function expression (`fn x => ...`), which line 70 mentions. Confidence medium-low (45%).
 
 2.14 Line 32, `override`. The file says when an `override` overrides, but not what overriding does under dispatch on every argument. Presumably the wider body then runs at the inherited, narrower types in place of the inherited body. A worker can follow "never Java-style" without being able to predict which body runs. Confidence medium-low (40%).
 
@@ -108,7 +108,7 @@ Going the other way, line 62 cites row 923 as "the question of longer tuples". T
 
 2.18 Line 24. "An abstract functional method also counts for it": as one of the two overloads that need a cover, or as the cover itself. The example settles the first reading, but the second is not ruled out. Confidence low (30%).
 
-2.19 Line 41, row 695. "A compiled body of `T` that returns `self`" does not say whether the failure is for every such body or only for one whose return type is the parameter `X`, as in `floor(self): I = self`. Confidence low (30%).
+2.19 Line 41, R-695. "A compiled body of `T` that returns `self`" does not say whether the failure is for every such body or only for one whose return type is the parameter `X`, as in `floor(self): I = self`. Confidence low (30%).
 
 2.20 Line 103. It writes `(1.0 s) / n` for `ZZ32` operands and `asFloat` for `ZZ64` ones, but leaves out the reason: no coercion carries a `ZZ64` into `RR64`, which line 99 only implies. A worker who writes `(1.0 s) / n` with `ZZ64` operands cannot predict the result. Confidence low (30%).
 
@@ -134,7 +134,7 @@ Placement, which sends no one wrong: tuple and list ordering and `SEQV` (lines 5
 
 3.2 Line 87: "Route C is the way not chosen: a checker rule under which the number types could nest again." This is the history of a rejected option. A worker needs only the gloss: route A is flat numbers (P-43), route C a rejected alternative, and "the tower" the number and order traits.
 
-3.3 Line 83: "After the switch-over, such a call still fails, for a second reason. `NatParam` is declared `comprises { N[\n\] } where [\nat n\]`...". This is the mechanism of a future failure. The action is the same now and after the switch-over: run-time sizes are walk-only. The last two sentences (row 307, "This holds for a program's own trait too") change action now, so keep them.
+3.3 Line 83: "After the switch-over, such a call still fails, for a second reason. `NatParam` is declared `comprises { N[\n\] } where [\nat n\]`...". This is the mechanism of a future failure. The action is the same now and after the switch-over: run-time sizes are walk-only. The last two sentences (R-307, "This holds for a program's own trait too") change action now, so keep them.
 
 3.4 Line 62: "A float numeral converts where `RR64` is declared ..., so `y: RR64 = 0.5` is `SEQV` `p + p`, computed from `p: RR64 = 0.25`." Both operands are typed `RR64` and `0.25 + 0.25` is exact, so the example teaches nothing beyond "a float by its bits". It reads as a leftover from a time when a typed numeral kept a numeral type. If its point is that a numeral bound at `RR64` is an `RR64` under `SEQV`, one clause does it.
 

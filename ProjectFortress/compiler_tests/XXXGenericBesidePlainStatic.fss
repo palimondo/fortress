@@ -1,4 +1,4 @@
-(* One value through three static types: each call runs the generic declaration at X = Red, the plain declaration being less specific for a Tag[Red]; ledger row 496. *)
+(* One value through three static types: each call runs the generic declaration at X = Red, the plain declaration being less specific for a Tag[Red]; ledger R-496. *)
 component XXXGenericBesidePlainStatic
 export Executable
 

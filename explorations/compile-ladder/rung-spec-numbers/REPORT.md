@@ -115,7 +115,7 @@ Answer 6 takes the first.
 - Example 1 of the coercion chapter says "For any floating-point parameter, a decimal integer literal argument may be used" (`Specification/basic/conversions-coercions.tex:158-159`);
 - the rung's own rationale already named "ℤ32 and the numerals".
 
-**The reductions note.** Row 425 measured the compiled checker on a library copy that carried answer 7's generic `SUM`. The compiled path as it runs programs checks against its own prelude, whose `BIG +` and `BIG MAX` are declared for `ZZ32` alone with no static parameter (`Library/CompilerLibrary.fsi:180-184`). There the unwritten clause form runs, and `SUM[\ZZ32\][j <- 0#4] j` is refused (`explorations/compile-ladder/rung-spec-numbers/probes/skeptic/SkSumClause.t1.txt`, `explorations/compile-ladder/rung-spec-numbers/probes/skeptic/SkSumClauseTyped.t1.txt`). The note now says both.
+**The reductions note.** R-425 measured the compiled checker on a library copy that carried answer 7's generic `SUM`. The compiled path as it runs programs checks against its own prelude, whose `BIG +` and `BIG MAX` are declared for `ZZ32` alone with no static parameter (`Library/CompilerLibrary.fsi:180-184`). There the unwritten clause form runs, and `SUM[\ZZ32\][j <- 0#4] j` is refused (`explorations/compile-ladder/rung-spec-numbers/probes/skeptic/SkSumClause.t1.txt`, `explorations/compile-ladder/rung-spec-numbers/probes/skeptic/SkSumClauseTyped.t1.txt`). The note now says both.
 
 ## 4. Decisions
 
@@ -126,7 +126,7 @@ Each decision is listed with the alternative rejected. The full reasoning is in 
    - `AbelianGroup[\QQ,+,-\]` alone, the superseded design's clause for the type with every flag set. It is a choice from the superseded mechanism, and false at +∞ + −∞;
    - leaving them and reporting a stop.
 3. The two `CMP` declarations become one returning `Comparison`, the library's. Rejected: keeping two, which is an invalid overload set once both take ℚ.
-4. `^` on ℤ takes a ℤ exponent. Rejected: the library's `AnyIntegral`, since the library's integer `^` is another method, returning `RR64`. The judge upheld this (`JUDGE.md` section 1.4). Its consequence, a negative power whose result the chapter no longer gives, is reported and not chosen (callout `basic-integers.tex:269-291`; I.1.12's Effect; row 441 of `record.md`).
+4. `^` on ℤ takes a ℤ exponent. Rejected: the library's `AnyIntegral`, since the library's integer `^` is another method, returning `RR64`. The judge upheld this (`JUDGE.md` section 1.4). Its consequence, a negative power whose result the chapter no longer gives, is reported and not chosen (callout `basic-integers.tex:269-291`; I.1.12's Effect; R-441 of `record.md`).
 5. The positive-integer lattice sentence keeps its mathematics and loses only the type. Rejected: dropping it.
 6. One callout per passage group. Rejected: one per method entry.
 7. The promotion rule appears only as future text in a callout. Rejected: normative text, which is a stop.
@@ -203,13 +203,13 @@ The skeptic ran 17 probes on both paths (`explorations/compile-ladder/rung-spec-
 
 Home 1. For a prose rung the gated check is the rebuilt text: `explorations/compile-ladder/rung-spec-numbers/probes/repair/quotecheck.txt`, `explorations/compile-ladder/rung-spec-numbers/probes/repair/text-check.txt`, and the text diff with its causes. All were in place before this report.
 
-**`0/0 = 0/0` and `0/0 CMP 0/0` under walk.** Walk answers `true` and `EqualTo` (`RatValues.walk.txt:8`; `SkRatSpec.t1.txt:22`). The specification makes 0/0 unordered with itself (`Specification/basic-lib/numbers.tex:355-359`) and gives `CMP` the value `Unordered` (`:365-369`). It settles the question against the library, so the home would be 2. This rung may add no test, and `QQ` is rung F's file. So it goes to row 440, with the owed `XXX` test asserting both faces. That is the brief's fourth case.
+**`0/0 = 0/0` and `0/0 CMP 0/0` under walk.** Walk answers `true` and `EqualTo` (`RatValues.walk.txt:8`; `SkRatSpec.t1.txt:22`). The specification makes 0/0 unordered with itself (`Specification/basic-lib/numbers.tex:355-359`) and gives `CMP` the value `Unordered` (`:365-369`). It settles the question against the library, so the home would be 2. This rung may add no test, and `QQ` is rung F's file. So it goes to R-440, with the owed `XXX` test asserting both faces. That is the brief's fourth case.
 
-**The negative integer power.** The specification is silent after the revision, and T's own stop forbids choosing. Home 3: the skeptic's committed captures and row 441.
+**The negative integer power.** The specification is silent after the revision, and T's own stop forbids choosing. Home 3: the skeptic's committed captures and R-441.
 
-**The compiled prelude lacks the chapters' conversions and checks.** The specification settles it, but the prelude takes no new declaration before the switch-over (`POSITIONS.md:46`). Fourth case: row 442, closed by the switch-over, with rows 314 and 316 as precedent.
+**The compiled prelude lacks the chapters' conversions and checks.** The specification settles it, but the prelude takes no new declaration before the switch-over (`POSITIONS.md:46`). Fourth case: R-442, closed by the switch-over, with R-314 and R-316 as precedent.
 
-**Walk's numeral narrowing.** The specification settles it (Example 1 with answer 8), and this rung may add no test. Fourth case: row 443, with the owed `XXX` walk test.
+**Walk's numeral narrowing.** The specification settles it (Example 1 with answer 8), and this rung may add no test. Fourth case: R-443, with the owed `XXX` walk test.
 
 **`RR32` below `RR64`.** This contradicts `types-vals-vars.tex:536`. It is a reading kept by the batch record's section 1 and reported (section 9), not measured.
 
@@ -242,15 +242,15 @@ The list is also `explorations/compile-ladder/rung-spec-numbers/probes/repair/fo
 2. **The Appendix I entries** (`Specification/appendices/changes.tex:435-1026`). Every original is quoted, the four method-entry lines included.
 3. **The list**, with what was left and why: `explorations/compile-ladder/rung-spec-numbers/probes/list.txt` (T1 to T18, L1 to L16, and the corrections appended).
 4. **A decision taken under answer 8's words** (the judge's, `JUDGE.md` section 3). ℝ64 coerces "from ℤ32 and from integer numerals", so Example 1 stands.
-   - Walk's narrowing is row 443.
+   - Walk's narrowing is R-443.
    - Open for Pavol: should a numeral above 2^53, which ℝ64 cannot hold exactly, still coerce, given answer 8's "(exact)"?
 5. **Unsettled: the result of a negative integer power.**
    - The Working Draft gave 1/2.
    - Walk gives 0.5; the compiled path gives 0.
    - The one library declares `RR64`.
    - The chapter now says nothing, and the callout reports it.
-   - The options: a rational, a throw, or `RR64` (row 441).
-6. **The reading with the most consequence:** ℚ holds ±∞ and 0/0, so it is neither totally ordered nor a field. One word reverses it; division by zero would then throw, and the library's `Ratio` would diverge. Separately, the library answers `0/0 = 0/0` true and `0/0 CMP 0/0` `EqualTo`, against the specification (row 440).
+   - The options: a rational, a throw, or `RR64` (R-441).
+6. **The reading with the most consequence:** ℚ holds ±∞ and 0/0, so it is neither totally ordered nor a field. One word reverses it; division by zero would then throw, and the library's `Ratio` would diverge. Separately, the library answers `0/0 = 0/0` true and `0/0 CMP 0/0` `EqualTo`, against the specification (R-440).
 7. **`QQ` and the checks.** On the flat library `QQ` loses the `check` and `check_star` it inherits from `RR64` today, so answer 6's checks exist for `RR64` (and `RR32`) only unless rung F restates them on `QQ`. The chapter states them on ℝ64, and the gather adds them to ℚ if F does.
 8. **`RR32`.** The library's `RR32` stays below `RR64`, while the specification makes the numeric types mutually exclusive (`Specification/basic/types-vals-vars.tex:536`) and models the widening from ℝ32 as a coercion. The chapters name no ℝ32, so they state nothing false, and the divergence predates this batch.
 
@@ -259,8 +259,8 @@ The list is also `explorations/compile-ladder/rung-spec-numbers/probes/repair/fo
 - **The gather's work:**
   - the check of every statement against the landed library (decision record, section 6, now eleven statements, with `RR32`'s checks expected and ℤ's `^` marked pre-existing);
   - the rebuild on the merged tree;
-  - the re-measurement of rows 440 and 443 on the flat library.
-- **The owed `XXX` tests** of rows 440 and 443: for a rung that may edit tests and `QQ`.
+  - the re-measurement of R-440 and R-443 on the flat library.
+- **The owed `XXX` tests** of R-440 and R-443: for a rung that may edit tests and `QQ`.
 - **The checker count** was not run. It is 125 by construction, since the rung touches neither the checker nor `Library/`.
 - **The build's ignored products** are not in the worktree. The repair round removed them with `git clean -fX -- Specification`, and `git status --ignored --short Specification` printed nothing after the rebuild's commit. The first round's sentence that they were left in the worktree was wrong: the skeptic found none at the tip.
 - **REPORT.md** is not on the branch: the harness refused the write in both rounds. This text is it, for the gather to write verbatim.
@@ -287,7 +287,7 @@ The judge's steps (`explorations/compile-ladder/rung-spec-numbers/JUDGE.md` sect
    - Frozen `:622` (`|self| : ℕ`) and `:816` (`lowBits : ℕ`) are quoted, with a note that the listing's `:284` already said ℤ and that ℕ was a synonym for ℤ≥ (frozen `:65`).
    - The Change now names "the result of `lowBits` in its method entry" (`changes.tex:774-777`).
 4. **The reductions callout** (`reductions.tex:27-44`). Scoped as the judge wrote, with one sentence on the compiled path's smaller library and no repository path.
-5. **I.1.16** (`changes.tex:995-1026`). The Change and the Rationale say the same. The Rationale cites `\nolinkurl{Library/CompilerLibrary.fsi}` lines 180--184 and the skeptic's `SkSumClauseTyped.t1.txt` beside rows 424 and 425.
+5. **I.1.16** (`changes.tex:995-1026`). The Change and the Rationale say the same. The Rationale cites `\nolinkurl{Library/CompilerLibrary.fsi}` lines 180--184 and the skeptic's `SkSumClauseTyped.t1.txt` beside R-424 and R-425.
 6. **The negative power.** Three sentences in the `revival-integers` callout (`basic-integers.tex:286-291`) and in I.1.12's Effect (`changes.tex:791-797`). The `^` entry and its property are unchanged (`basic-integers.tex:495-505`).
 7. **The numerals.** The edits:
    - `numbers.tex:43`: "from ℤ32, and from integer numerals (`\secref{literals}`)";
@@ -317,9 +317,9 @@ The judge's steps (`explorations/compile-ladder/rung-spec-numbers/JUDGE.md` sect
     - Section 7 has the repair build.
 12. **`record.md`.**
     - The FACTS line: ℝ64 from ℤ32 and integer numerals; `opr-overview.tex:166`; "quote every original"; the integer-to-float sentence; 620 pages.
-    - Row 440 with the `CMP` face and both assertions.
-    - Notes to rows 424 and 425 with the compiled path's own library.
-    - Rows 441 (the negative power, home 3, "matches no source"), 442 (the prelude's missing conversions and checks, closed by the switch-over), and 443 (walk's numeral narrowing, with the owed `XXX` test).
+    - R-440 with the `CMP` face and both assertions.
+    - Notes to R-424 and R-425 with the compiled path's own library.
+    - R-441 (the negative power, home 3, "matches no source"), 442 (the prelude's missing conversions and checks, closed by the switch-over), and 443 (walk's numeral narrowing, with the owed `XXX` test).
     - The handover line with the two open items.
 13. **This report.** The harness refused its write, so it is carried in the structured result. The list for Pavol is `probes/repair/for-pavol.txt`.
 14. **Close.**

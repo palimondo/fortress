@@ -7,17 +7,17 @@ Facts only; no judgement. Dates are UTC commit dates. `mentions.tsv` names, for 
 | # | commit | date | message's first line | first added line with a mention |
 |---|---|---|---|---|
 | 1 | 3924e7ec3 | 2026-09-26T16:14Z | The specification states instantiation exclusion, and its refused examples take the library's shapes | `its comparison of \KWD{nat} and \KWD{int} arguments is row~402 of the` |
-| 2 | 396ee649f | 2026-09-26T17:09Z | The review's repair: the specification states the checker's numeral case, rows 406 and 408 get their expected failures | `arguments (row~402 of the revival's gap ledger). It does not yet refuse` |
+| 2 | 396ee649f | 2026-09-26T17:09Z | The review's repair: the specification states the checker's numeral case, R-406 and R-408 get their expected failures | `arguments (row~402 of the revival's gap ledger). It does not yet refuse` |
 | 3 | d9c415395 | 2026-09-27T05:48Z | The specification's number chapters describe the flat library, and the old rational tower is kept as a superseded design | `the revival's worklist and row~404 of its gap ledger.}` |
 | 4 | d8e0cd28e | 2026-09-28T14:58Z | The specification reads a comprises clause as the later Types chapter does, and a trait with static parameters may stand unlisted  | `not refused (row~487 of the revival's gap ledger). It compares the declarations it sees by their names: for a parameterized \VAR{T} its verdict can de` |
-| 5 | f052e82f5 | 2026-09-28T15:58Z | Climb batch 7C: the review's repair, the Effect's sentence on row 490 made exact and row 492 gated on both paths | `not refused (row~487 of the revival's gap ledger). It compares the declarations it sees by their names: for a parameterized \VAR{T} its verdict can de` |
+| 5 | f052e82f5 | 2026-09-28T15:58Z | Climb batch 7C: the review's repair, the Effect's sentence on R-490 made exact and R-492 gated on both paths | `not refused (row~487 of the revival's gap ledger). It compares the declarations it sees by their names: for a parameterized \VAR{T} its verdict can de` |
 | 6 | 581356f32 | 2026-09-28T19:45Z | The specification states the integer rules of 2026-09-22 and 24, gives the coercion example its exclusions, and names the rational | `\EXP{\mathbb{Z}} nor \VAR{shift} (rows~381, 383 and~442 of the revival's gap ledger).` |
 | 7 | f54ffac90 | 2026-09-29T06:28Z | The specification's type-inference chapter states the rule the compiled checker builds, and a size used as a range's component con | `declarations that a numeral left tied, and not always the same one (row~391 of` |
 | 8 | 576b4c287 | 2026-09-30T07:19Z | The specification's overloading chapters state the 2011 model the checker runs: overloads may differ in static parameters, and a d | `subtype of another (row~492 of the revival's gap ledger).}` |
 | 9 | 8f7e183d4 | 2026-09-30T07:27Z | Walk chooses between a generic declaration and a plain one on their declared domains, dispatches a converted call again, and loads | `declare, except generic dotted methods (row~21 of the revival's gap ledger), and` |
 | 10 | f3032eed8 | 2026-10-02T19:04Z | The compiled checker binds a type parameter nothing at a call fixes to its bounds under the expected type, never BottomType, and t | `(row~508 of the revival's gap ledger); a call that the rule instantiates at the` |
 
-The first, `3924e7ec3` (2026-09-26 16:14 UTC), is climb batch 5 rung S ("Specification, route A"): it wrote the Appendix I section "Changes Made by the 2026 Revival to the Working Draft" in `Specification/appendices/changes.tex` (402 lines changed) and the first ledger-row mentions, e.g. "its comparison of nat and int arguments is row~402 of the revival's gap ledger" and "(row~406)". No earlier commit touches `Specification/` with a row mention (`git log -S'gap ledger' -- Specification` has the same first commit). The skill `fortress-repo` did not exist until 2026-10-04 (`70736a81d`), so these first ten commits (2026-09-26 to 2026-09-30) were written under briefs and decision records only.
+The first, `3924e7ec3` (2026-09-26 16:14 UTC), is climb batch 5 rung S ("Specification, route A"): it wrote the Appendix I section "Changes Made by the 2026 Revival to the Working Draft" in `Specification/appendices/changes.tex` (402 lines changed) and the first ledger-row mentions, e.g. "its comparison of nat and int arguments is R-402 of the revival's gap ledger" and "(R-406)". No earlier commit touches `Specification/` with a row mention (`git log -S'gap ledger' -- Specification` has the same first commit). The skill `fortress-repo` did not exist until 2026-10-04 (`70736a81d`), so these first ten commits (2026-09-26 to 2026-09-30) were written under briefs and decision records only.
 
 ## 2. Passages that ask for, allow or show a row citation in the specification
 
@@ -25,27 +25,27 @@ Quoted from the commit named; `explorations/coordinator/CLIMB-BATCH-5.md` is the
 
 ### 2.1 CLIMB-BATCH-5.md, rung S, "What it closes" (sentence first in `3d5be3142`, 2026-09-26 10:26 UTC, "Climb batch 5: decision record and manifest, a draft for review"; line 153 at `3924e7ec3`)
 
-> **What it closes.** No ledger row. Notes appended: row 402, that the specification now states the rule over sizes (the checker's size case is rung Z's); row 331, that the specification's `Nothing` is the library's `Nothing[\T\]`; row 404, that the covariance callout points to it.
+> **What it closes.** No ledger row. Notes appended: R-402, that the specification now states the rule over sizes (the checker's size case is rung Z's); R-331, that the specification's `Nothing` is the library's `Nothing[\T\]`; R-404, that the covariance callout points to it.
 
-(Direction is ledger row to specification: notes appended to the rows. The same brief, line 118 at `3924e7ec3`, in the where-clause bullet: "its callout carries one sentence: that the type group's later design declares variance with a `covariant` modifier ..., that it is implemented on neither path, and a pointer to the decision record and ledger row 404." -- CLIMB-BATCH-5.md at `3924e7ec3`. That is an instruction to put a ledger row in a callout of the specification.)
+(Direction is ledger row to specification: notes appended to the rows. The same brief, line 118 at `3924e7ec3`, in the where-clause bullet: "its callout carries one sentence: that the type group's later design declares variance with a `covariant` modifier ..., that it is implemented on neither path, and a pointer to the decision record and ledger R-404." -- CLIMB-BATCH-5.md at `3924e7ec3`. That is an instruction to put a ledger row in a callout of the specification.)
 
 ### 2.2 rung-spec-route-a/decision-record.md (`explorations/compile-ladder/rung-spec-route-a/decision-record.md`, at `3924e7ec3`, 2026-09-26 16:14 UTC; first written the same commit)
 
 Line 201, the callout sentence as fixed:
 
-> and the callout, whose `covariant` sentence is: "The type group's later design declares variance instead with a covariant modifier on a static parameter (the team's later Types chapter, Luchangco, 2012), which is implemented on neither the interpreter nor the compiled path; the revival's decision record and row 404 of its gap ledger say what is known of it."
+> and the callout, whose `covariant` sentence is: "The type group's later design declares variance instead with a covariant modifier on a static parameter (the team's later Types chapter, Luchangco, 2012), which is implemented on neither the interpreter nor the compiled path; the revival's decision record and R-404 of its gap ledger say what is known of it."
 
 Line 523, among the rung's decisions:
 
-> - The size-exclusion effect stated by the ledger row (row 402) rather than as done or not done, so that the text is true whether or not rung Z lands.
+> - The size-exclusion effect stated by the ledger row (R-402) rather than as done or not done, so that the text is true whether or not rung Z lands.
 
 (Line 523 is the only place the decision record says how an Effect states a departure: by its ledger row.)
 
 ### 2.3 CLIMB-BATCH-6.md, rung for the number chapters (`73f8ccf9b`, 2026-09-26 19:34 UTC; "Climb batch 6's decision record and manifest, drafted for review")
 
-> **What it closes.** No ledger row. Notes appended: row 404 and worklist item 12, that the superseded chapter's callout points to them; rows 424 and 425, that `reductions.tex` carries the note.
+> **What it closes.** No ledger row. Notes appended: R-404 and worklist item 12, that the superseded chapter's callout points to them; R-424 and R-425, that `reductions.tex` carries the note.
 
-(The brief expects `reductions.tex` and a superseded-chapter callout to carry row numbers; the rows 424 and 425 mention first reaches the specification in `d9c415395`, 2026-09-27.)
+(The brief expects `reductions.tex` and a superseded-chapter callout to carry row numbers; the R-424 and R-425 mention first reaches the specification in `d9c415395`, 2026-09-27.)
 
 ### 2.4 `fortress-repo` references, specification part (`.claude/skills/fortress-repo/references/specification.md`; first as `area-specification.md` in `70736a81d`, 2026-10-04 10:34 UTC "The three project skills", renamed at `8de05ad84`, 2026-10-06)
 
@@ -78,14 +78,14 @@ The section's introduction (lines 18-63 at HEAD, first in `3924e7ec3`) says "Eac
 
 These ask a rung to edit or to find specification sentences by their row numbers, i.e. they treat the mentions as existing:
 
-- CLIMB-BATCH-10.md line 111 (batch 10, read at HEAD): "in `Specification/appendices/changes.tex`, the entry 'The inference of a call's static arguments', the sentences listed abo..." and line 156: "in that file's entry 'The traits that extend a closed trait', the checker's sentence for row 597's half".
-- CLIMB-BATCH-11.md line 137: "A callout at `type-inference.tex:44-45` and an Appendix I entry, naming row 405 too."; line 235: "A grep of `Specification/` for these rows' numbers finds none."
-- CLIMB-BATCH-14.md lines 164 and 237: "Specification/appendices/changes.tex (the entry 'The contexts that give a call an expected type', ... its sentence on row 455" and "(the entry 'When two sizes are the same', its Effect's last sentence ...), for row 676."
-- CLIMB-BATCH-18.md line 212: "In Specification/appendices/changes.tex, the entry 'The traits that extend a closed trait', the clauses on row 771 ... and on row 753 ... become false as each row is repaired: edit them in the revision form".
-- CLIMB-BATCH-19.md line 161: "No sentence of the specification names row 743, 726 or 585 but the Effect of 'Overloading with static parameters' (Specification/appendices/changes.tex:2838, row 726 ...".
-- CLIMB-BATCH-24.md line 298: "the Appendix I entry's sentence on row 847 (changes.tex:4493-4498) becomes false, and the gather rewrites it".
-- rung-spec-comprises/decision-record.md at `f54ffac90` (2026-09-29): table row 10, "Over the declarations it sees ... is not refused (row 487) | Appendix I Effect `changes.tex:1306-1309` | Y's new ledger row ...; the final row number written in", and "the Effect gained one sentence on the checker's comparison by names (rows 489 and 490, appended to `Specification/appendices/changes.tex:1309`, so that no line moves)".
-- rung-spec-inference/decision-record.md at `f54ffac90`: "14. The first callout names the compiled path's own bound, `Object`, with row 412."
+- CLIMB-BATCH-10.md line 111 (batch 10, read at HEAD): "in `Specification/appendices/changes.tex`, the entry 'The inference of a call's static arguments', the sentences listed abo..." and line 156: "in that file's entry 'The traits that extend a closed trait', the checker's sentence for R-597's half".
+- CLIMB-BATCH-11.md line 137: "A callout at `type-inference.tex:44-45` and an Appendix I entry, naming R-405 too."; line 235: "A grep of `Specification/` for these rows' numbers finds none."
+- CLIMB-BATCH-14.md lines 164 and 237: "Specification/appendices/changes.tex (the entry 'The contexts that give a call an expected type', ... its sentence on R-455" and "(the entry 'When two sizes are the same', its Effect's last sentence ...), for R-676."
+- CLIMB-BATCH-18.md line 212: "In Specification/appendices/changes.tex, the entry 'The traits that extend a closed trait', the clauses on R-771 ... and on R-753 ... become false as each row is repaired: edit them in the revision form".
+- CLIMB-BATCH-19.md line 161: "No sentence of the specification names R-743, 726 or 585 but the Effect of 'Overloading with static parameters' (Specification/appendices/changes.tex:2838, R-726 ...".
+- CLIMB-BATCH-24.md line 298: "the Appendix I entry's sentence on R-847 (changes.tex:4493-4498) becomes false, and the gather rewrites it".
+- rung-spec-comprises/decision-record.md at `f54ffac90` (2026-09-29): table R-10, "Over the declarations it sees ... is not refused (R-487) | Appendix I Effect `changes.tex:1306-1309` | Y's new ledger row ...; the final row number written in", and "the Effect gained one sentence on the checker's comparison by names (R-489 and R-490, appended to `Specification/appendices/changes.tex:1309`, so that no line moves)".
+- rung-spec-inference/decision-record.md at `f54ffac90`: "14. The first callout names the compiled path's own bound, `Object`, with R-412."
 
 ### 2.7 What was searched and found nothing
 

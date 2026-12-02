@@ -1,7 +1,7 @@
 (* FlatArrays -- the array vocabulary for MicroGptFlat (Run C3): the views
    into a flat vector and into a matrix, the elementwise algebra the library
    lacks (declared once, in its own style: top-level opr with nat parameters,
-   ledger row 150 and explorations/run-c3/survey.md), the row lift, gather,
+   ledger R-150 and explorations/run-c3/survey.md), the row lift, gather,
    onehot, pick and the transpose operator. Every value stays a library array;
    nothing here wraps. What the library already gives is not redeclared:
    array + array, scalar multiplication both orders, DOT and the juxtaposition
@@ -43,7 +43,7 @@ blockOf[\nat br, nat bc, nat r, nat c\](base: Matrix[\RR64,br,bc\], r0: ZZ32, c0
 block[\nat br, nat bc\](base: Matrix[\RR64,br,bc\], r0: ZZ32, c0: ZZ32, nr: ZZ32, nc: ZZ32): Array[\RR64,(ZZ32,ZZ32)\] =
     blockOf(base, r0, c0, reflect(nr), reflect(nc))
 (* row i of a matrix as a Vector with the whole vector algebra (the library's
-   m[i,:] is an Array1 without it, ledger row 54) *)
+   m[i,:] is an Array1 without it, ledger R-54) *)
 object Row[\nat r, nat c\](base: Matrix[\RR64,r,c\], i: ZZ32) extends Vector[\RR64,c\]
     get(j: ZZ32): RR64 = base.get(i, j)
     put(j: ZZ32, v: RR64): () = base.put((i, j), v)
@@ -69,7 +69,7 @@ opr SQRT[\nat s\](v: Vector[\RR64,s\]): Array[\RR64,ZZ32\] = v.map[\RR64\](fn (x
 exp[\nat s\](v: Vector[\RR64,s\]): Array[\RR64,ZZ32\] = v.map[\RR64\](fn (x: RR64): RR64 => exp x)
 log[\nat s\](v: Vector[\RR64,s\]): Array[\RR64,ZZ32\] = v.map[\RR64\](fn (x: RR64): RR64 => log x)
 opr MAX[\nat r, nat c\](a: RR64, m: Matrix[\RR64,r,c\]): Array[\RR64,(ZZ32,ZZ32)\] = m.map[\RR64\](fn (x: RR64): RR64 => a MAX x)
-(* comparisons on arrays yield 0/1 arrays, as APL's do (ledger row 41, apl base) *)
+(* comparisons on arrays yield 0/1 arrays, as APL's do (ledger R-41, apl base) *)
 opr >[\nat r, nat c\](m: Matrix[\RR64,r,c\], a: RR64): Array[\RR64,(ZZ32,ZZ32)\] = m.map[\RR64\](fn (x: RR64): RR64 => if x > a then 1.0 else 0.0 end)
 
 (* ------------------------------------------------------ the row lift ----- *)

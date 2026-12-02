@@ -1,21 +1,21 @@
-<!-- Post-mortem of gap-ledger row 932, for the curator, written 2026-11-30. -->
+<!-- Post-mortem of gap-ledger R-932, for the curator, written 2026-11-30. -->
 
-# Row 932: a design fixed as a defect
+# R-932: a design fixed as a defect
 
 I checked every statement at its source, unless its sentence says that it is my reading. The sources are listed at the end of each section.
 
-The coordinator's note, added after the report was written: a scout then dated the sources for row 1006. The specification's sentence (2009), the compiled checker's check (2011) and the 2012 restart give the narrow rule, all later than walk's refusal of 2008. So the first decision of section 7 is settled by the team's later word, and the fix landed as planned with climb batch 37b.
+The coordinator's note, added after the report was written: a scout then dated the sources for R-1006. The specification's sentence (2009), the compiled checker's check (2011) and the 2012 restart give the narrow rule, all later than walk's refusal of 2008. So the first decision of section 7 is settled by the team's later word, and the fix landed as planned with climb batch 37b.
 
 A native array is one of the three low-level library arrays under vectors, lists and program arguments.
 
 ## 1. The answer in short
 
-- Row 932 was not a defect. The team left the native arrays' subscript without a bounds check on purpose, and a raw Java exception is what that design gives. The curator ruled so on 2026-11-30.
+- R-932 was not a defect. The team left the native arrays' subscript without a bounds check on purpose, and a raw Java exception is what that design gives. The curator ruled so on 2026-11-30.
 - The rung that moved the arrays onto a new store filed the row on 2026-11-08. It compared the subscript with a vector's, and wrote its own fix into the row.
 - Every later stage took that fix as its task. No rule and no brief asked whether the team meant it.
 - On 2026-11-23 the review queue's clean-up settled the row with its own fix.
 - On 2026-11-30 the coordinator held two positions, each twice. One replaced the fix with a conversion of the Java error. The other kept the fix. It never said that the raw exception is no defect.
-- In the running run 2, the fix for row 1006 needs the curator's word. It deletes a refusal that a team comment states as a rule.
+- In the running run 2, the fix for R-1006 needs the curator's word. It deletes a refusal that a team comment states as a rule.
 
 ### Sources
 
@@ -24,10 +24,10 @@ A native array is one of the three low-level library arrays under vectors, lists
 ## 2. What happened, in order
 
 - On 2026-11-08, rung A of climb batch 28 moved the arrays' elements into a Java-backed store, which I call the store. It replaced walk's glue classes, its Java classes for the native objects.
-- The same commit filed row 932. It says that an out-of-bounds subscript ends the run with a raw Java exception, which no catch sees, unlike a vector's.
+- The same commit filed R-932. It says that an out-of-bounds subscript ends the run with a raw Java exception, which no catch sees, unlike a vector's.
 - The row's notes say that the immutable array's old glue checked the index, which I call the glue sentence. They end with the fix, a subscript through the library's checked offset method.
 - On 2026-11-23 the curator ruled that a defect is fixed as the work goes, which is P-180. The same day, the review queue's clean-up settled the row's item by P-180, with the row's own fix.
-- On 2026-11-29 the curator gave the go for a batch of "low-hanging fruit". The triage, six workers sorting rows by fix size, classed row 932 as small. The Fable check, a Fable model's review before the launch, found no decision in it.
+- On 2026-11-29 the curator gave the go for a batch of "low-hanging fruit". The triage, six workers sorting rows by fix size, classed R-932 as small. The Fable check, a Fable model's review before the launch, found no decision in it.
 - On 2026-11-30, rung A of climb batch 37 landed the fix, commit b465ba04a. It made the three native subscripts check their bounds, and the row closed.
 - At 05:38 UTC the curator ruled. He said: "That was simply not an error." He also said: "this is the underlying performance linchpin. It doesn't need the checks."
 
@@ -75,12 +75,12 @@ This is my inference about why. Each brief asked whether a fix was small and nee
 8. The Fable check: climb-batch-37-review.md line 28.
 9. Rung A's worker: its brief, and rung-library-arrays-strings/REPORT.md lines 90 and 142.
 10. The skeptic: rung-library-arrays-strings/SKEPTIC.md lines 10 and 16.
-11. The post-batch review: explorations/reviews/batch-37-review.md, its lines on row 932, among them line 111.
+11. The post-batch review: explorations/reviews/batch-37-review.md, its lines on R-932, among them line 111.
 
 ## 4. The instructions missing, or pointing the wrong way
 
 - Missing, a check of the team's intent. P-7 and P-26 say that the revival finishes what the team intended, and when its code counts. Neither skill asks a worker whether a behaviour of the team's code was meant.
-- Not used, the ledger's own rules. Its template has a kind for deliberate behaviour. It allows the status "negative, verified", for a confirmed defect, only where the specification settles the question. Row 932 had that status with a silent specification, as 76 open rows have today.
+- Not used, the ledger's own rules. Its template has a kind for deliberate behaviour. It allows the status "negative, verified", for a confirmed defect, only where the specification settles the question. R-932 had that status with a silent specification, as 76 open rows have today.
 - This is my inference: as a contested row, an open question, the triage would have held it for a decision.
 - The wrong way, a row that names its own fix. The triage, the plan and rung A's brief each passed the filer's fix on as the task.
 - The wrong way, P-180 read as choosing the fix. P-180 says that a defect is fixed. The queue's clean-up used it to say how.
@@ -135,27 +135,27 @@ This is my reading of the causes. Reading the row only when asked, and misreadin
 
 Two auditors read the history of every fix in both runs, reproducing no defect on the team's tree. They asked whose defect each fix repairs, not whether each is a defect by the team's intent.
 
-- Run 1 has 27 fixes. 20 repair the team's defect where it is caused, 4 the revival's, and 2 cover a revival defect at a team file, rows 932 and 1116. One, row 824, is not established.
-- Run 2 plans 27 fixes. 23 repair the team's defect, 3 the revival's, and none covers a revival defect. One, for row 1006, edits a team line against a sign of the team's intent.
+- Run 1 has 27 fixes. 20 repair the team's defect where it is caused, 4 the revival's, and 2 cover a revival defect at a team file, R-932 and R-1116. One, R-824, is not established.
+- Run 2 plans 27 fixes. 23 repair the team's defect, 3 the revival's, and none covers a revival defect. One, for R-1006, edits a team line against a sign of the team's intent.
 
-Row 1116. The revival's test class for the one library fails on purpose when that library is not selected. The fix adds an exclude line to each of the team's two test sweeps, whose lists hold the team's own excludes in the same form. I read this as overruling no team intent.
+R-1116. The revival's test class for the one library fails on purpose when that library is not selected. The fix adds an exclude line to each of the team's two test sweeps, whose lists hold the team's own excludes in the same form. I read this as overruling no team intent.
 
-Row 824. The fix writes an explicit static argument into a team comprehension of the pure list library. The audit found that it covers a walk rule that the revival wrote. Neither whose defect it is nor what type the team meant is established. A walk run of the row's old test on the sealed tree, the team's code with only the build changed, would settle whose defect it is.
+R-824. The fix writes an explicit static argument into a team comprehension of the pure list library. The audit found that it covers a walk rule that the revival wrote. Neither whose defect it is nor what type the team meant is established. A walk run of the row's old test on the sealed tree, the team's code with only the build changed, would settle whose defect it is.
 
-Row 1006. The plan deletes walk's refusal of a postfix operator after a power, as in a to the power b, factorial, and the team's comment that calls it "a static error". The team refuses the same form again elsewhere in walk. The specification refuses only a subscript or a power after a power. So the team's code says that it meant the refusal, and P-26 counts such a comment as a decision.
+R-1006. The plan deletes walk's refusal of a postfix operator after a power, as in a to the power b, factorial, and the team's comment that calls it "a static error". The team refuses the same form again elsewhere in walk. The specification refuses only a subscript or a power after a power. So the team's code says that it meant the refusal, and P-26 counts such a comment as a decision.
 
 ### Sources
 
 1. The audits: evidence/audit-run1.md and evidence/audit-run2.md, their headers and their counts.
-2. Row 1116: commit 731c90a2bb. OneLibraryJUTest.java lines 23 to 28 before it. build.xml lines 1340 and 1341 before it.
-3. Row 824: the audit of run 1. Library/PureList.fss line 72 at a874948ac. The old test XXXPureListStridedSubscriptObjectsWalk.fss. The sealed tree, 75cca6683.
-4. Row 1006: interpreter/evaluator/Evaluator.java lines 966 to 967, 974 to 977 and 1270 to 1273. Specification/basic/operators/juxtameaning.tex lines 150 and 151. CLIMB-BATCH-37.md line 641.
+2. R-1116: commit 731c90a2bb. OneLibraryJUTest.java lines 23 to 28 before it. build.xml lines 1340 and 1341 before it.
+3. R-824: the audit of run 1. Library/PureList.fss line 72 at a874948ac. The old test XXXPureListStridedSubscriptObjectsWalk.fss. The sealed tree, 75cca6683.
+4. R-1006: interpreter/evaluator/Evaluator.java lines 966 to 967, 974 to 977 and 1270 to 1273. Specification/basic/operators/juxtameaning.tex lines 150 and 151. CLIMB-BATCH-37.md line 641.
 
 ## 7. The findings, by what each needs
 
 Two findings need the curator's decision.
 
-1. Row 1006, before run 2 lands. The team's code and the specification disagree, and the skill gives each such conflict to the curator.
+1. R-1006, before run 2 lands. The team's code and the specification disagree, and the skill gives each such conflict to the curator.
    - Option a. Land it as planned. A factorial after a power then runs, and the team's comment and refusal go. It costs nothing now, and a revert if he rules for the team.
    - Option b. Hold its commit out of the landing, and keep the row open for his ruling. It costs one commit, and its test stays an expected failure.
 2. The reach of the ruling. It says that the exception "should never occur if all the other checks are correct". But in three cases the library hands a program the native object itself, in the team's tree and today, so no check comes before the program's own subscript.
@@ -169,18 +169,18 @@ Two findings need the curator's decision.
 
 The other findings, each with what it needs:
 
-- The fix's four lines, its test and the FACTS entry F-415, which says that the subscript checks, go. Rows 932 and 939, its duplicate, become no gap. This needs a repair.
+- The fix's four lines, its test and the FACTS entry F-415, which says that the subscript checks, go. R-932 and R-939, its duplicate, become no gap. This needs a repair.
 - The review queue's item 417 now gives a wrong reason. This needs a repair.
 - The bounds review's claim that the unchecked subscript is not the team's performance design needs a line at its head that points here.
 - The ruling needs a POSITIONS entry, in the curator's words.
-- Row 824 needs the walk run of section 6. Row 1116 needs nothing.
+- R-824 needs the walk run of section 6. R-1116 needs nothing.
 - No rule asks for the team's intent. My proposal is one line in the triage's and the Fable check's briefs: "Where the behaviour is the team's own code, written on purpose, class the row decision."
-- Many rows pair the status "negative, verified" with a silent specification. My proposal is that the ledger tool refuse that pair, which would have made row 932 contested.
+- Many rows pair the status "negative, verified" with a silent specification. My proposal is that the ledger tool refuse that pair, which would have made R-932 contested.
 
 ### Sources
 
 1. The conflict rule: the fortress-repo skill, references/exploring.md line 7.
-2. The factory: Library/FortressLibrary.fss lines 2240 to 2243 at a874948ac, and lines 2845 to 2856 today. The program's arguments: ledger row 939.
+2. The factory: Library/FortressLibrary.fss lines 2240 to 2243 at a874948ac, and lines 2845 to 2856 today. The program's arguments: ledger R-939.
 3. The example shown: the coordinator's transcript, line 38511.
 4. Item 417: review-queue.md line 890.
 5. The bounds review's sentence: its section 6, "For FACTS".

@@ -37,7 +37,7 @@ What I would do differently:
 - I would never reorder declarations to steer dispatch.
 - Before changing code to pass walk's load check, or taking its acceptance as proof, I would look up the case in `interpreter.md`, "What walk checks".
 - In an object that extends both such traits, I would declare the method again.
-- In a trait of mine with a functional `+`, `-`, `MIN` or `MAX`, I would write `excludes { Number }` or `excludes { HasRank }`, or put the operator in an object. Without that, walk refuses the program with "fails the Meet Rule". The checker accepts it against the library's `+` (row 918), so a clean compile proves nothing.
+- In a trait of mine with a functional `+`, `-`, `MIN` or `MAX`, I would write `excludes { Number }` or `excludes { HasRank }`, or put the operator in an object. Without that, walk refuses the program with "fails the Meet Rule". The checker accepts it against the library's `+` (R-918), so a clean compile proves nothing.
 
 Limits: the checker decides validity; walk's departures are listed in `interpreter.md`, not here. When a self-typed trait needs the `excludes` is unclear (2.5).
 
@@ -55,10 +55,10 @@ The rule:
 
 What I would do differently:
 - I would not copy Working Draft examples marked "Not allowed".
-- Under walk, I would not overload on two instantiations of one trait (row 416).
-- I would never write `override` to replace a declaration at the same parameter types; I would declare it again without the modifier. In code that must compile, I would write no `override` at all (row 650).
-- In a generic object, I would give one body at the abstract method's own types, because walk skips the cover check there (row 665) and the checker refuses covers by several bodies (row 725).
-- No type of mine would extend `T[\A\]` without being an `A`. I would expect a compiled self-typed body that returns `self` to fail verification (row 695).
+- Under walk, I would not overload on two instantiations of one trait (R-416).
+- I would never write `override` to replace a declaration at the same parameter types; I would declare it again without the modifier. In code that must compile, I would write no `override` at all (R-650).
+- In a generic object, I would give one body at the abstract method's own types, because walk skips the cover check there (R-665) and the checker refuses covers by several bodies (R-725).
+- No type of mine would extend `T[\A\]` without being an `A`. I would expect a compiled self-typed body that returns `self` to fail verification (R-695).
 - I would write `I extends Index` only in code that runs under walk or is checked against the interpreter's library, never in a compiled program before the switch-over.
 - I would pass a `ZZ32` value, not a numeral, to an `Index` parameter.
 - I would not overload a function over `Index` beside one over a tuple of `Index` types without covering their meet.
@@ -66,9 +66,9 @@ What I would do differently:
 - To compare a value object by content, I would give it its own `=`.
 - For boolean equivalence I would write `a <-> b`, never `≡`/`EQV`.
 - Unless the type extends `Equality`, I would write `assert(x = y, msg)`, not `assert(x, y, msg)` or `≠`.
-- In a test that runs compiled before the switch-over, I would not assert anything about `SEQV` or tuple `=` (row 908).
+- In a test that runs compiled before the switch-over, I would not assert anything about `SEQV` or tuple `=` (R-908).
 
-Limits: walk checks `comprises` only against the main component's clauses (row 551). Walk's and the checker's cover searches stop at limits given in `interpreter.md`.
+Limits: walk checks `comprises` only against the main component's clauses (R-551). Walk's and the checker's cover searches stop at limits given in `interpreter.md`.
 
 ### Static parameters, `where` clauses and sizes (lines 64-83)
 
@@ -83,12 +83,12 @@ What I would do differently:
 - Under walk, I would write static arguments on a generic call nested as an argument: `mk[\ZZ64\]()`.
 - I would write no other `where` form, because the checker drops it silently.
 - I would not rely on a declaration's own `where` clause being checked in compiled code.
-- I would not compile a call whose callee's clause introduces a variable, such as `where [\nat n\]` (row 867).
+- I would not compile a call whose callee's clause introduces a variable, such as `where [\nat n\]` (R-867).
 - I would write size products in one fixed order, since `s0 s1` is not `s1 s0`.
 - I would keep size exponents between 0 and 4096, and never negative.
-- I would use `reflect`/`NatParam` only under walk. I would not give a compiled program's own trait a `comprises` clause that lists a type at a `where`-clause size (row 307).
+- I would use `reflect`/`NatParam` only under walk. I would not give a compiled program's own trait a `comprises` clause that lists a type at a `where`-clause size (R-307).
 
-Limits: walk still gives `Bottom` in three listed cases (rows 591, 612, 587), and treats self-bounded parameters as `OPEN`.
+Limits: walk still gives `Bottom` in three listed cases (R-591, R-612, R-587), and treats self-bounded parameters as `OPEN`.
 
 ### Numbers (lines 85-99)
 
@@ -113,12 +113,12 @@ What I would do differently:
 - For a float division I would write `(1.0 s) / n`, or `asFloat` on each `ZZ64`.
 - I would not write integer `/` or a `QQ` in compiled code before the switch-over.
 
-Limits: before the switch-over, the compiler's library has integer powers only at `ZZ32`, `NN32` and `NN64`. Its `ZZ32` power gives 0 at a negative exponent, and at base 0 it throws a Java exception that no `catch` sees (rows 441, 523).
+Limits: before the switch-over, the compiler's library has integer powers only at `ZZ32`, `NN32` and `NN64`. Its `ZZ32` power gives 0 at a negative exponent, and at base 0 it throws a Java exception that no `catch` sees (R-441, R-523).
 
 ### Reductions and comprehensions (lines 101-111)
 
 The rule:
-- The checker does not infer the static argument of `SUM`, `PROD`, `BIG MAX` or `BIG MIN` (row 731).
+- The checker does not infer the static argument of `SUM`, `PROD`, `BIG MAX` or `BIG MIN` (R-731).
 - Walk instantiates at the declared type of a local variable, or at a top-level or local function's return type. Otherwise it takes the join of the elements' run-time types.
 - Reductions without an identity extend `AssociativeReduction[\R\]`, with `simpleJoin` at `R`.
 
@@ -128,7 +128,7 @@ What I would do differently:
 - I would read "body param 1" in `__bigOperator` as an element that does not convert.
 - In any reduction of my own, I would declare `simpleJoin` with typed parameters at `R`, and not copy the team's tests.
 
-Limits: an empty `SUM` with no declared type gives the integer 0 (row 716). A nested comprehension is built at run-time types (rows 20, 717). A written non-number static argument ends an empty `SUM` in `CastError` (row 436).
+Limits: an empty `SUM` with no declared type gives the integer 0 (R-716). A nested comprehension is built at run-time types (R-20, R-717). A written non-number static argument ends an empty `SUM` in `CastError` (R-436).
 
 ### Implementation limits (lines 113-117)
 
@@ -141,18 +141,18 @@ What I would do differently:
 - I would write a type on every parameter, local functions included.
 - I would leave out a component function's return type only where the api declares exactly one matching declaration.
 
-Limits: walk tolerates an untyped parameter except in a method that implements an abstract one (row 405).
+Limits: walk tolerates an untyped parameter except in a method that implements an abstract one (R-405).
 
 ## 2. Passages that would mislead, read two ways, or use terms the core does not give
 
 2.1. Lines 5 and 7: are the conventions per sentence or per paragraph? A bold rule that names P-N (line 11, P-45) is followed by sentences without P-N. Are those part of the decision? Some sentences continue an "Until the switch-over" sentence without opening with it. One is line 97: "Its `ZZ32` power gives 0 ... At a base of 0 it throws ...". By line 7's wording, the instruction not to fix these in the prelude does not cover them. The same holds for line 93's second "Until" sentence and line 62's "Its own `≣`". Confidence: medium-high (70%).
 
-2.2. Line 7: some sentences both cite a row and describe the compiler's library: rows 349 (line 93), 441/523 (line 97) and 908 (line 62). Two instructions then apply: "A fix can change it" and "do not fix it in the compiler's prelude". The part does not say which wins. "Compiler's library" and "compiler's prelude" are also used as if interchangeable. The core says the prelude is three files *of* that library, so a worker cannot tell whether a limit outside those files may be fixed. Confidence: medium (60%).
+2.2. Line 7: some sentences both cite a row and describe the compiler's library: R-349 (line 93), 441/523 (line 97) and 908 (line 62). Two instructions then apply: "A fix can change it" and "do not fix it in the compiler's prelude". The part does not say which wins. "Compiler's library" and "compiler's prelude" are also used as if interchangeable. The core says the prelude is three files *of* that library, so a worker cannot tell whether a limit outside those files may be fixed. Confidence: medium (60%).
 
 2.3. Line 5 says "Each bold rule states the rule of this tree". Several bold sentences, however, state a path-specific fact or a departure, not a rule:
-- line 89, "Under walk a numeral has a run-time class": row 364 makes it a departure;
-- line 105, "A reduction's static argument depends on the path": row 731;
-- line 72, "Only the checker gives ... (P-51)": walk's side is row 705;
+- line 89, "Under walk a numeral has a run-time class": R-364 makes it a departure;
+- line 105, "A reduction's static argument depends on the path": R-731;
+- line 72, "Only the checker gives ... (P-51)": walk's side is R-705;
 - line 115, "Walk has no static types";
 - line 15, "Walk chooses by declared parameter types".
 
@@ -166,15 +166,15 @@ A worker who takes line 5 at its word could assert walk's numeral class, or the 
 
 2.7. Lines 22 and 34: P-149 says a body inherited from another trait does not define a functional method, and the object must declare it. P-147 says an object defines an inherited abstract method "by bodies that together cover". Does an inherited body count as one of those bodies? And does P-149 hold for dotted methods? Confidence: low-medium (40%).
 
-2.8. Line 55, "`SEQV` follows the specification on both paths". The same paragraph then contradicts this (line 62, row 908): before the switch-over, the compiler's `===` compares strings and numbers by `=`, not by identity or bits. A worker who stops at line 55 would write a compiled test on identity semantics. Confidence: high (80%).
+2.8. Line 55, "`SEQV` follows the specification on both paths". The same paragraph then contradicts this (line 62, R-908): before the switch-over, the compiler's `===` compares strings and numbers by `=`, not by identity or bits. A worker who stops at line 55 would write a compiled test on identity semantics. Confidence: high (80%).
 
-2.9. Line 62, "Both false answers are the rule's: assert them as correct". The paragraph gives four `false` results: `V(s) = V(t)`, `"ab" SEQV "ab"`, `V("ab") = V("ab")` and `(s, 1, 2, 3) = (t, 1, 2, 3)`. Which two are "both"? Two of them rest on walk making a new string at each evaluation of a literal, marked "Under walk", and the compiled path answers otherwise (row 908). Read broadly, the sentence tells a worker to assert a walk-only result as the rule. Confidence: medium-high (65%).
+2.9. Line 62, "Both false answers are the rule's: assert them as correct". The paragraph gives four `false` results: `V(s) = V(t)`, `"ab" SEQV "ab"`, `V("ab") = V("ab")` and `(s, 1, 2, 3) = (t, 1, 2, 3)`. Which two are "both"? Two of them rest on walk making a new string at each evaluation of a literal, marked "Under walk", and the compiled path answers otherwise (R-908). Read broadly, the sentence tells a worker to assert a walk-only result as the rule. Confidence: medium-high (65%).
 
 2.10. Line 62 says a float numeral under walk is a `FloatLiteral`, "not equivalent to a computed `RR64`". That covers `SEQV`. It leaves open whether `x = 0.5`, for an `RR64` `x`, is `true` under walk. Line 95's "1/2 = 0.5 is false" sharpens the doubt, and the part never states `FloatLiteral`'s coercions. A test writer cannot tell whether `assert(x = 0.5, msg)` works. Confidence: medium (55%).
 
 2.11. Line 66, "beside `pick(x: Any)`, `pick(x: (T,T))` takes no `(1, 2)`". `T`'s declaration and bound are not shown, and the call `(1, 2)` seems to fix `T`, so the reader cannot see why `OPEN` arises or what to avoid. Confidence: medium (55%).
 
-2.12. Line 79: is a function's own clause that introduces a variable (`where [\nat n\]`) one of the three built forms of line 74 ("a condition ... on its own static parameters")? Row 867 suggests the checker accepts it and the compiled call dies, but line 74 lists only "conditions". Confidence: medium-low (45%).
+2.12. Line 79: is a function's own clause that introduces a variable (`where [\nat n\]`) one of the three built forms of line 74 ("a condition ... on its own static parameters")? R-867 suggests the checker accepts it and the compiled call dies, but line 74 lists only "conditions". Confidence: medium-low (45%).
 
 2.13. Line 93, "Under walk, each fixed-width type has all five". The five are the low-bits functions, but the next sentences count "25 getters", which invites reading "five" as getters. "Under walk" also leaves open whether the checker sees the same declarations against the interpreter's library. Confidence: low-medium (40%).
 
@@ -182,7 +182,7 @@ A worker who takes line 5 at its word could assert walk's numeral class, or the 
 
 2.15. Line 111: the part says a reduction without identity "lifts its elements to `Maybe[\R\]`" and that `BIG MAX` "still answers `R`", but not what `BIG MAX` gives over an empty generator. A worker could expect `Nothing`. Confidence: low-medium (40%).
 
-2.16. Line 17, "on their declared domains only at a call (row 780)". This could mean walk compares only at a call, not at load, or that at a call it compares only declared domains. Confidence: low-medium (40%).
+2.16. Line 17, "on their declared domains only at a call (R-780)". This could mean walk compares only at a call, not at load, or that at a call it compares only declared domains. Confidence: low-medium (40%).
 
 2.17. Lines 48 and 81: two walk statements cite no row: "Walk runs the code without the bound" (line 48) and "Walk refuses a negative exponent" (line 81). By line 7 they are rules, but they read as departures. For line 81, it is also unclear whether the checker accepts a negative exponent. Confidence: low (35%).
 

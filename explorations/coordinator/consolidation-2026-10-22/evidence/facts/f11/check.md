@@ -10,11 +10,11 @@ Read on `main` at `34fbf49d4`; FACTS's text of these entries is the text the ass
 
 1. "walk refuses the same program with a type error." This is stale. The source is the R2 report, "The failure-mode question": walk "refuses the coercion outright (`probes/skeptic/s3.walk`, 'RHS expression type Long is not assignable to LHS type NN64')". That capture is of 2026-09-19 (R2, `6a63980bb`). Since `917bb7b32` (2026-09-27), walk's `Long` addition raises `IntegerOverflow` (F-132). Today `x = 9223372036854775807` then `n: NN64 = x + x + 1` stops at `x + x` with `IntegerOverflow`, rc 1 (`s3now.out`: `s3now.fss:5:19-15: IntegerOverflow`). The assessment, not the old entry, supplied the walk clause. The cold reader asked whether this was a refusal at load or at run time; the question goes away with the fix.
 2. "keep their values, as under walk". Under walk a numeral keeps its value at `ZZ` and `ZZ64`, but walk refuses a numeral bound to `NN32` or `NN64` (F-57; the R2 report's divergence table, row `r2b`, "walk refuses the coercion"). The next sentence names the gate at `ZZ`, `ZZ64`, `NN32` and `NN64`. So the cold reader took "as under walk" to cover all four ("Walk keeps the value too").
-3. The title says "cannot compare two numerals beyond `ZZ64`". The six comparisons convert both sides with `asZZ64` (`LibraryBuiltin/CompilerBuiltin.fss:912-917`), so one operand beyond `ZZ64` is enough. Row 328 says "comparing a numeral outside `ZZ64` throws". The title reads as if both operands must be beyond it.
+3. The title says "cannot compare two numerals beyond `ZZ64`". The six comparisons convert both sides with `asZZ64` (`LibraryBuiltin/CompilerBuiltin.fss:912-917`), so one operand beyond `ZZ64` is enough. R-328 says "comparing a numeral outside `ZZ64` throws". The title reads as if both operands must be beyond it.
 
 The rest passes. The bit-length split is at `CodeGen.java:3892-3916`. The test asserts the numerals at the four types and no `IntLiteral` arithmetic (`IntLiteralWrapRepairR2.fss:28-59`; its `NN64` sum at `:59` is `NN64` arithmetic). The probe's `n = m` is `true` (`s3.compiled`), so "keeps its value compiled: observed" holds.
 
-**Comprehension.** The cold reader lacked `IntLiteral`. "Representation by its exact bit length" and "compiled world" were unclear to it. It also could not tell whether rows 326 and 328 have tests. Both rows' reproducer is `none`.
+**Comprehension.** The cold reader lacked `IntLiteral`. "Representation by its exact bit length" and "compiled world" were unclear to it. It also could not tell whether R-326 and R-328 have tests. Both rows' reproducer is `none`.
 
 **Class.**
 - Wording, for point 1, settled by the run: "walk stops the same program at `x + x` with `IntegerOverflow`, since its fixed-width addition raises (F-132)." Or drop the walk clause.
@@ -42,21 +42,21 @@ The rest passes. The bit-length split is at `CodeGen.java:3892-3916`. The test a
 
 **Fidelity.**
 
-1. "Walk writes a component to its cache before it runs this check, and skips the check on a component that it reads back". This is row 342's claim. The row's notes narrow the cause: "The suppressor is the library's `interpreter_parsed_cache/FortressLibrary*` entry: a user declaration is checked against a library functional method only when the library is re-analyzed." The ablations show it. With the program's own entries deleted from either cache, the run is green, so no check runs (`run-c4/cold-cache/CAPTURES.md`, ablations A and B). With the library's entries deleted, the refusal returns (C). The entry drops this condition. The cold reader concluded that "never again" lasts until "an edit of a source", which is wrong for an edit of the program.
-2. "the check can refuse them ... C4's pair `opr MAX[\I\](s: RR64, a: Array[\RR64,I\])` (gap-ledger row 341)". C4 no longer has this pair. Row 341's notes say "Fixed: C4's own failure, its declarations dropped once `02d09a39f` generalised the library's scalar extension", which is F-119's block (`run-c4/cold-cache/ROWS.md`). The present tense reads as a live case. "Pair" also stands beside one signature, as the cold reader noted. The pair was the `(s,a)` and `(a,s)` orders (row 341's history text).
-3. The writer's question for the curator, whether the conditions "behind an api" and "in a component that only exports it" should come back. The sources settle it. The minimisation in `run-c4/cold-cache/CAPTURES.md` measured one declaration in one component (`mini`, `p1`) and one behind an api with an importer (`p2`, `p5`): both green cold. Two declarations behind an api (`p4`, `p3`) fail cold. Two in the program's own component are refused too: F-155's `apl/mg/elemwise_nat_probe.fss`, one component, is refused beside `MultiplicativeRing.×`. So the old conditions named the measured layouts, and those layouts are the two places where a program can declare an operator. The wider wording follows row 341 and the measurements, for generic declarations of `MAX`. No curator question is needed.
+1. "Walk writes a component to its cache before it runs this check, and skips the check on a component that it reads back". This is R-342's claim. The row's notes narrow the cause: "The suppressor is the library's `interpreter_parsed_cache/FortressLibrary*` entry: a user declaration is checked against a library functional method only when the library is re-analyzed." The ablations show it. With the program's own entries deleted from either cache, the run is green, so no check runs (`run-c4/cold-cache/CAPTURES.md`, ablations A and B). With the library's entries deleted, the refusal returns (C). The entry drops this condition. The cold reader concluded that "never again" lasts until "an edit of a source", which is wrong for an edit of the program.
+2. "the check can refuse them ... C4's pair `opr MAX[\I\](s: RR64, a: Array[\RR64,I\])` (gap-ledger R-341)". C4 no longer has this pair. R-341's notes say "Fixed: C4's own failure, its declarations dropped once `02d09a39f` generalised the library's scalar extension", which is F-119's block (`run-c4/cold-cache/ROWS.md`). The present tense reads as a live case. "Pair" also stands beside one signature, as the cold reader noted. The pair was the `(s,a)` and `(a,s)` orders (R-341's history text).
+3. The writer's question for the curator, whether the conditions "behind an api" and "in a component that only exports it" should come back. The sources settle it. The minimisation in `run-c4/cold-cache/CAPTURES.md` measured one declaration in one component (`mini`, `p1`) and one behind an api with an importer (`p2`, `p5`): both green cold. Two declarations behind an api (`p4`, `p3`) fail cold. Two in the program's own component are refused too: F-155's `apl/mg/elemwise_nat_probe.fss`, one component, is refused beside `MultiplicativeRing.×`. So the old conditions named the measured layouts, and those layouts are the two places where a program can declare an operator. The wider wording follows R-341 and the measurements, for generic declarations of `MAX`. No curator question is needed.
 
 **Comprehension.**
-- "Even a more specific one" has two readings. Row 341's examples, a sized `+` over `Vector`, mean a program's declaration that is more specific than the library's.
+- "Even a more specific one" has two readings. R-341's examples, a sized `+` over `Vector`, mean a program's declaration that is more specific than the library's.
 - "The rank-specialised `×` of F-155" names nothing that the reader can see.
 - The reader could not tell whether the count of declarations runs over the program or over one component.
 
 **Class.**
-- Wording, for point 1, after the cache sentence: "The check runs only when walk analyses the library itself again: removing or editing the program's own cache entries does not bring it back (row 342's notes)."
-- Wording, for point 2: "as it refused C4's former pair of `MAX` between an `RR64` and an `Array[\RR64,I\]`, in both orders, which C4 dropped when F-119's scalar extension took its place (row 341)".
+- Wording, for point 1, after the cache sentence: "The check runs only when walk analyses the library itself again: removing or editing the program's own cache entries does not bring it back (R-342's notes)."
+- Wording, for point 2: "as it refused C4's former pair of `MAX` between an `RR64` and an `Array[\RR64,I\]`, in both orders, which C4 dropped when F-119's scalar extension took its place (R-341)".
 - Wording: "even one more specific than the library's", and "the `Matrix`-specialised elementwise `×` of `apl/mg/elemwise_nat_probe.fss` (F-155)".
 - Uncertain fidelity, settled: point 3. Keep the wider wording, and drop the question.
-- Concept: cold cache. The definition `concepts.md` proposes for `references/tests-running.md` should also say that, for this check, the entry that matters is the library's parsed-cache entry (row 342).
+- Concept: cold cache. The definition `concepts.md` proposes for `references/tests-running.md` should also say that, for this check, the entry that matters is the library's parsed-cache entry (R-342).
 
 ## F-121
 
@@ -82,22 +82,22 @@ The rest passes. "Not measured" quotes `facts-slice-2.md`. F-146 opens `nat` and
 1. "The compiled NaN and saturation are observed in the report's differential and read in the code ...; no compiled test gates them." This implies that walk's are gated. They are not. `tests/RoundHalfEvenRungR.fss` has 21 assertions of ties and non-ties on `RR64` and `RR32`, and no NaN or infinity (the file; the report, "The test, first"). Walk's NaN and saturation were observed in the rung's walk probe ("The recorded failure and the recorded pass": "NaN, which gives 0; ±∞ and ±`exp(100)`, which saturate") and read in the code (`Float.java:384`, `RR32.java:326`). No test of either path asserts `round` of NaN or of an infinity (a grep of `tests/`, `library_tests/` and `compiler_tests/`).
 2. "on the compiled path by `library_tests/RR64FunctionsRungF.fss`". That test covers `RR64` only (`:87-92`). The compiled `RR32` ties were observed in the first skeptic's probe (report, "Differentials", item 2, `SkRoundComp.txt:15-17`).
 
-**Comprehension.** The cold reader could not tell which floats are meant, `RR64` and `RR32`. It could not tell what saturation reaches: the `ZZ64` bounds, since `round` lands in `ZZ64` ("What landed"; `RR64FunctionsRungF.fss:84-85`). It could not tell which paths row 360 holds on: both, by the row's claim.
+**Comprehension.** The cold reader could not tell which floats are meant, `RR64` and `RR32`. It could not tell what saturation reaches: the `ZZ64` bounds, since `round` lands in `ZZ64` ("What landed"; `RR64FunctionsRungF.fss:84-85`). It could not tell which paths R-360 holds on: both, by the row's claim.
 
 **Class.**
 - Wording, for point 1: "NaN and saturation are gated on neither path: they were observed in the report's walk probe and compiled differential, and read in the code (`(long) Math.rint` in `Float.java:384`, `RR32.java:326` and `simpleDoubleArith.java:132-134`)."
 - Wording, for point 2: "on the compiled path, for `RR64`, by ...".
-- Wording: "`round` on an `RR64` or an `RR32`"; "saturates to the `ZZ64` bounds"; "on both paths (row 360)".
+- Wording: "`round` on an `RR64` or an `RR32`"; "saturates to the `ZZ64` bounds"; "on both paths (R-360)".
 
 ## F-123
 
-**Fidelity.** "A generic object's static arguments also print differently, but there walk is wrong: ... where the compiled `Cell[\String\]` is the specification's answer (row 364)." This generalises from the string case. Row 364 says "Only the string case is asserted: a numeral's type is `NaturalNumeral[\n,10,v\]`, which neither path implements". The report, "Defects and their homes", item 7: `Cell(3)` gives walk `Cell[\Int\]` and compiled `Cell[\IntLiteral\]`, and neither is the specification's. The cold reader concluded "For generic objects, the compiled text is the reference". Rows 321 ("declaring or inheriting") and 363 pass.
+**Fidelity.** "A generic object's static arguments also print differently, but there walk is wrong: ... where the compiled `Cell[\String\]` is the specification's answer (R-364)." This generalises from the string case. R-364 says "Only the string case is asserted: a numeral's type is `NaturalNumeral[\n,10,v\]`, which neither path implements". The report, "Defects and their homes", item 7: `Cell(3)` gives walk `Cell[\Int\]` and compiled `Cell[\IntLiteral\]`, and neither is the specification's. The cold reader concluded "For generic objects, the compiled text is the reference". R-321 ("declaring or inheriting") and 363 pass.
 
-**Comprehension.** "A Java class with a `toString` of its own" was unclear to the cold reader. The source is `stringOps.java:75-86`: a value whose run-time Java class declares its own Java `toString`, such as `FRR32`, prints by it (report, "The repair round"). For row 363 the reader could not tell which side is right. The specification is silent there (report item 4), and the row is classed against the prelude.
+**Comprehension.** "A Java class with a `toString` of its own" was unclear to the cold reader. The source is `stringOps.java:75-86`: a value whose run-time Java class declares its own Java `toString`, such as `FRR32`, prints by it (report, "The repair round"). For R-363 the reader could not tell which side is right. The specification is silent there (report item 4), and the row is classed against the prelude.
 
 **Class.**
-- Wording: "For a string argument walk is the one that is wrong: it takes the argument from the run-time class, so `Cell("s")` prints `Cell[\FlatString\]`, where the compiled `Cell[\String\]` is the specification's answer (row 364). For a numeral argument neither path gives the specification's type."
-- Wording: "A value whose run-time Java class declares its own `toString`, such as the compiled `RR32`'s, prints by it." Optional, for row 363: "the specification is silent".
+- Wording: "For a string argument walk is the one that is wrong: it takes the argument from the run-time class, so `Cell("s")` prints `Cell[\FlatString\]`, where the compiled `Cell[\String\]` is the specification's answer (R-364). For a numeral argument neither path gives the specification's type."
+- Wording: "A value whose run-time Java class declares its own `toString`, such as the compiled `RR32`'s, prints by it." Optional, for R-363: "the specification is silent".
 
 ## F-124
 
@@ -131,7 +131,7 @@ The rest passes. "Not measured" quotes `facts-slice-2.md`. F-146 opens `nat` and
 
 ## F-?1 (new, from F-125)
 
-**Fidelity: pass.** `IntSemanticsRungI.fss:112-155` asserts `GCD` and `LCM` on `ZZ32`, `ZZ64` and `ZZ`. Row 385 (fixed) is `NN32`'s and `NN64`'s `0 LCM 0`, asserted at `:158-159`. `CHOOSE` is at `PowChooseLcmRungE.fss:70-72`. Section 7 says "The library does not depend on the sign".
+**Fidelity: pass.** `IntSemanticsRungI.fss:112-155` asserts `GCD` and `LCM` on `ZZ32`, `ZZ64` and `ZZ`. R-385 (fixed) is `NN32`'s and `NN64`'s `0 LCM 0`, asserted at `:158-159`. `CHOOSE` is at `PowChooseLcmRungE.fss:70-72`. Section 7 says "The library does not depend on the sign".
 
 **Comprehension.**
 - "A result that its type cannot hold raises" has an unclear scope. The test asserts `MIN GCD 0` (`:123`) and `MAX CHOOSE 2` (`PowChooseLcmRungE.fss:66`).
@@ -145,7 +145,7 @@ The rest passes. "Not measured" quotes `facts-slice-2.md`. F-146 opens `nat` and
 
 ## F-128
 
-**Fidelity: pass.** A varargs parameter converts (`CoercionCallRungC.fss:39-41`). The three limits are the report's: section 5, "Tuple-typed targets", "Stated limits: varargs, keyword and arrow targets are not converted and not measured", and section 11. "Not built" stands for the report's "not converted", a limit read in the code (section 1: "a varargs element ... stays the loud error it was"). Rows 387, 513 and 395 say what the entry says.
+**Fidelity: pass.** A varargs parameter converts (`CoercionCallRungC.fss:39-41`). The three limits are the report's: section 5, "Tuple-typed targets", "Stated limits: varargs, keyword and arrow targets are not converted and not measured", and section 11. "Not built" stands for the report's "not converted", a limit read in the code (section 1: "a varargs element ... stays the loud error it was"). R-387, R-513 and R-395 say what the entry says.
 
 **Comprehension.** The cold reader did not know which kinds of target belong to which coercion. The specification settles it (`Specification/basic/conversions-coercions.tex`, "Coercions for Tuple and Arrow Types"). Varargs types and keyword-type pairs are conditions of tuple coercion, and arrow coercion is a rule of its own. The reader also asked how "not built" is known without a measurement.
 
@@ -153,30 +153,30 @@ The rest passes. "Not measured" quotes `facts-slice-2.md`. F-146 opens `nat` and
 
 ## F-129
 
-**Fidelity.** It mostly passes: P-41, sections 1 and 9, and rows 307, 408, 412, 413, 414 and 416. Two points:
+**Fidelity.** It mostly passes: P-41, sections 1 and 9, and R-307, R-408, R-412, R-413, R-414 and R-416. Two points:
 
-1. The title, "a program whose sizes are known at compile time loads, dispatches and runs compiled", is broader than the body. Row 413's sized form "stops the compile", and row 414's `object O[\nat n\] extends { Vec[\n\], Vec[\3\] }` "die[s] at load".
-2. "a size with no `extends` clause gets the bound `Object`". Row 412 gives every static parameter with an empty `extends` clause the bound `Object`, "sizes included". The entry's narrower form confused the cold reader, since a size has no `extends` clause in the skill.
+1. The title, "a program whose sizes are known at compile time loads, dispatches and runs compiled", is broader than the body. R-413's sized form "stops the compile", and R-414's `object O[\nat n\] extends { Vec[\n\], Vec[\3\] }` "die[s] at load".
+2. "a size with no `extends` clause gets the bound `Object`". R-412 gives every static parameter with an empty `extends` clause the bound `Object`, "sizes included". The entry's narrower form confused the cold reader, since a size has no `extends` clause in the skill.
 
-A note on the writer's "Meaning" line, which does not touch the entry. The text before 2026-10-13 cited row 307 only as provenance ("rows 307, 402", `FACTS-history.md:1243`), not as a limit. The limit rests on row 307, F-36 and F-146, which say it.
+A note on the writer's "Meaning" line, which does not touch the entry. The text before 2026-10-13 cited R-307 only as provenance ("R-307, R-402", `FACTS-history.md:1243`), not as a limit. The limit rests on R-307, F-36 and F-146, which say it.
 
-**Comprehension.** The reader could not place row 413's "concrete generic bound" or tell when its arm "fails". It could not tell which program or answer row 416 means.
+**Comprehension.** The reader could not place R-413's "concrete generic bound" or tell when its arm "fails". It could not tell which program or answer R-416 means.
 
 **Class.**
 - Wording, for point 1: "..., apart from the open cases below".
-- Wording, for point 2: "the compiled path gives every static parameter with no `extends` clause, a size among them, the bound `Object`, not the specification's `Any` (row 412)".
-- Wording: "a dispatched overload arm whose static parameter has a concrete generic bound stops the compile in its sized form and dies at load in its type form (row 413)"; "walk refuses at load `g(b: Tg[\3\])` beside `g(b: Tg[\4\])`, which the compiled run dispatches (row 416)".
+- Wording, for point 2: "the compiled path gives every static parameter with no `extends` clause, a size among them, the bound `Object`, not the specification's `Any` (R-412)".
+- Wording: "a dispatched overload arm whose static parameter has a concrete generic bound stops the compile in its sized form and dies at load in its type form (R-413)"; "walk refuses at load `g(b: Tg[\3\])` beside `g(b: Tg[\4\])`, which the compiled run dispatches (R-416)".
 - Concept: the run-time descriptor, as `concepts.md` has it.
 
 ## F-130
 
-**Fidelity.** "That is right only where the modulus divides 2^width, so a modulus that is not a power of two gives wrong numbers (row 700)." Row 700's notes keep a second condition: "the state agrees with the true one modulo `modulus` only where no step overflows or where `modulus` divides 2^w". The notes also give the evidence: "By reading, not run". The entry drops the first condition and does not say how the defect is known. "Not a power of two" is also wider than "divides 2^width": the cold reader noted that a power of two above 2^width fails too.
+**Fidelity.** "That is right only where the modulus divides 2^width, so a modulus that is not a power of two gives wrong numbers (R-700)." R-700's notes keep a second condition: "the state agrees with the true one modulo `modulus` only where no step overflows or where `modulus` divides 2^w". The notes also give the evidence: "By reading, not run". The entry drops the first condition and does not say how the defect is known. "Not a power of two" is also wider than "divides 2^width": the cold reader noted that a power of two above 2^width fails too.
 
-**Comprehension.** The reader could not tell what the prelude does with ⨰. It declares no `DOTTIMES` at all, and its `DOTCROSS` saturates (row 348; `CompilerBuiltin.fss:599`, `:684`; a grep of the prelude finds no `DOTTIMES`). `widen` is not explained.
+**Comprehension.** The reader could not tell what the prelude does with ⨰. It declares no `DOTTIMES` at all, and its `DOTCROSS` saturates (R-348; `CompilerBuiltin.fss:599`, `:684`; a grep of the prelude finds no `DOTTIMES`). `widen` is not explained.
 
 **Class.**
-- Wording: "By reading, not run (row 700): `Random`'s `LinearCongruential` computes `(mult DOTTIMES widen(state)) DOTPLUS add` and only then takes `MOD modulus`. So it agrees with the true state only where no step overflows or where the modulus divides 2^width of its type `N`. The library builds it only with the modulus 2^48, where it is right."
-- Wording: "The compiler prelude's ∔ and ∸ saturate, and it declares no ⨰ (row 348)."
+- Wording: "By reading, not run (R-700): `Random`'s `LinearCongruential` computes `(mult DOTTIMES widen(state)) DOTPLUS add` and only then takes `MOD modulus`. So it agrees with the true state only where no step overflows or where the modulus divides 2^width of its type `N`. The library builds it only with the modulus 2^48, where it is right."
+- Wording: "The compiler prelude's ∔ and ∸ saturate, and it declares no ⨰ (R-348)."
 - Concept: `widen`, with `narrow`, in `references/library.md` (see F-124).
 
 ## His quotes

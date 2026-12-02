@@ -1,6 +1,6 @@
 # Mechanical check of r2, the judge's files, base aa6e4ebee
 
-## Row 414, rewritten (1128 characters)
+## R-414, rewritten (1128 characters)
 - lengths: row 1128 of 1,200, claim 289 of 300, notes 631 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXNatExtendsTwice.test`: exists
 - citations:
@@ -8,7 +8,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 416, rewritten (1177 characters)
+## R-416, rewritten (1177 characters)
 - lengths: row 1177 of 1,200, claim 280 of 300, notes 700 of 700
 - reproducer `ProjectFortress/tests/XXXNatSizeExclusionWalk.fss`: exists
 - citations:
@@ -18,14 +18,14 @@
 - in the old line, not in the new: `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:589-604`, `checkSelection2D`, `checkSelection3D`
 - every check passes
 
-## Row 510, rewritten (1178 characters)
+## R-510, rewritten (1178 characters)
 - lengths: row 1178 of 1,200, claim 279 of 300, notes 615 of 700
 - reproducer `ProjectFortress/tests/XXXInferExpectedTypeRungK.fss`: exists
 - citations: none with lines
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 489, rewritten (1146 characters)
+## R-489, rewritten (1146 characters)
 - lengths: row 1146 of 1,200, claim 230 of 300, notes 694 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXComprisesGenericRenamed.test`: exists
 - citations:
@@ -34,7 +34,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 371, rewritten (1145 characters)
+## R-371, rewritten (1145 characters)
 - lengths: row 1145 of 1,200, claim 217 of 300, notes 696 of 700
 - reproducer `none`: exists
 - citations:
@@ -45,7 +45,7 @@
 - in the old line, not in the new: `object O[\nat n\] extends { Vec[\n\], Vec[\3\] }`
 - every check passes
 
-## Row 293, rewritten (864 characters)
+## R-293, rewritten (864 characters)
 - lengths: row 864 of 1,200, claim 163 of 300, notes 559 of 700
 - reproducer `none`: exists
 - citations:
@@ -59,12 +59,12 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 414: row 414: rewritten (1128 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 416: row 416: rewritten (1177 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 510: row 510: rewritten (1178 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 489: row 489: rewritten (1146 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 371: row 371: rewritten (1145 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 293: row 293: rewritten (864 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 414: R-414: rewritten (1128 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 416: R-416: rewritten (1177 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 510: R-510: rewritten (1178 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 489: R-489: rewritten (1146 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 371: R-371: rewritten (1145 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 293: R-293: rewritten (864 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 6 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

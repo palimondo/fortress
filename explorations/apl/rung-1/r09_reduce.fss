@@ -1,6 +1,5 @@
 (* r09 -- the pieces the library will lean on: the return types of the shipped
-   reductions (SUM and PROD are declared :Number, BIG MAX :T -- ledger rows
-   39-46), map on a runtime-sized vector, the transpose the library already
+   reductions (SUM and PROD are declared :Number, BIG MAX :T -- ledger R-39, R-40, R-41, R-42, R-43, R-44, R-45, R-46), map on a runtime-sized vector, the transpose the library already
    owns, and what a LENGTH ERROR looks like when the two nats disagree. *)
 component r09_reduce
 export Executable

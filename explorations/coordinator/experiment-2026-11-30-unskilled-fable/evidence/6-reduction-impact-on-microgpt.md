@@ -60,7 +60,7 @@ The table covers the model's own updates; every other write in the files listed 
 
 **Main reason:** the program and its library never write `+=` to shared state in a parallel loop. The structure of the code accounts for this:
 - **The loops that update scalars are sequential as written.** The training loop and every loader or driver loop are `seq(...)` or `while`.
-- **Sums go through reductions.** They use `∑`, `DOT`, `BIG MAX` and `SUM`, which the record finds parallel-safe (ledger row 60).
+- **Sums go through reductions.** They use `∑`, `DOT`, `BIG MAX` and `SUM`, which the record finds parallel-safe (ledger R-60).
 - **Parallel writes are disjoint.** Each parallel loop writes its own rows, planes or elements of a freshly made array.
 - **The matrix product never parallelises its summation axis.** The library keeps that axis sequential on purpose.
 

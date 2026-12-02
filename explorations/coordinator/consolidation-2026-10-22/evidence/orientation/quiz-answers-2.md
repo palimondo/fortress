@@ -88,7 +88,7 @@ For an argument of type `Box[\Circle\]`, `describe(b: Box[\Circle\])` runs. The 
 
 **Decision.**
 - `f(n)` gives `"number"` on both paths. The number types are siblings, so a `ZZ32` is not a `ZZ64`, and `f(x: Number)` fits without conversion. "A conversion never changes which declaration runs when one already fits", so the coercion from `ZZ32` to `ZZ64` is never used to reach `f(x: ZZ64)`. The compiled dispatch tests `ZZ64` first, fails, then matches `Number`, which agrees.
-- `pick(a32, b64)` runs, with `T = ZZ64`. Promotion instantiates a generic declaration at the narrowest type into which all its arguments coerce (P-74): the `ZZ32` argument converts to `ZZ64`, and the result is the first argument as a `ZZ64`. The answer is not the join, `Number`. Walk promotes separate arguments; it takes the join only for the elements of a tuple or varargs (rows 395, 511), which is not this case.
+- `pick(a32, b64)` runs, with `T = ZZ64`. Promotion instantiates a generic declaration at the narrowest type into which all its arguments coerce (P-74): the `ZZ32` argument converts to `ZZ64`, and the result is the first argument as a `ZZ64`. The answer is not the join, `Number`. Walk promotes separate arguments; it takes the join only for the elements of a tuple or varargs (R-395, R-511), which is not this case.
 - I would confirm both on both paths with a small program (a walk run and a compile and run), and look up P-74 (`$T 'P-74'`).
 
 **Path and scope.** Both paths, by the rules. The compiled path runs the program against the compiler's prelude until the switch-over, so confirm it there by a run.
@@ -139,13 +139,13 @@ or with the symbols, `h := ((31 ⨰ h) ∔ c)`. It is fully parenthesised, becau
 
 An `RR64` base, with the exponent parenthesised. An integer power answers its base's type, so `10^(-k)` is an integer power:
 
-- Under walk, with the interpreter's library: at a negative exponent only the bases 1 and -1 give their power, and 0 raises `DivisionByZero`. So `10^(-k)` raises `IntegerOverflow` for `k >= 1`, gives `1` for `k = 0`, and is an integer power (which overflows past `ZZ32`) for negative `k`. Walk answers the numeral's arithmetic as `ZZ32` (row 578).
-- Compiled path, before the switch-over: the compiler's library has powers only at `ZZ32`, `NN32` and `NN64`, with an exponent of the same type. Its `ZZ32` power gives `0` at a negative exponent for other bases, silently, so `10^(-k)` is `0` for `k >= 1` (rows 441, 523). The same absence of an `RR64` power means `10.0^(-k)` does not compile there before the switch-over.
+- Under walk, with the interpreter's library: at a negative exponent only the bases 1 and -1 give their power, and 0 raises `DivisionByZero`. So `10^(-k)` raises `IntegerOverflow` for `k >= 1`, gives `1` for `k = 0`, and is an integer power (which overflows past `ZZ32`) for negative `k`. Walk answers the numeral's arithmetic as `ZZ32` (R-578).
+- Compiled path, before the switch-over: the compiler's library has powers only at `ZZ32`, `NN32` and `NN64`, with an exponent of the same type. Its `ZZ32` power gives `0` at a negative exponent for other bases, silently, so `10^(-k)` is `0` for `k >= 1` (R-441, R-523). The same absence of an `RR64` power means `10.0^(-k)` does not compile there before the switch-over.
 - After the switch-over, both paths behave as walk does.
 
 **Path and scope.** As above: walk raises `IntegerOverflow`; compiled before the switch-over gives 0; after the switch-over both raise, and `10.0^(-k)` works on both.
 
-**Passages.** Orientation, "Numbers", "An integer power answers its base's type (P-153)" ("For a fraction, write `2.0^(-1)` ... not `10^(-k)`. Until the switch-over, the compiler's library has powers only at `ZZ32`, `NN32` and `NN64` ... Its `ZZ32` power gives 0 at a negative exponent for other bases") and "Under walk a numeral has a run-time class" (row 578).
+**Passages.** Orientation, "Numbers", "An integer power answers its base's type (P-153)" ("For a fraction, write `2.0^(-1)` ... not `10^(-k)`. Until the switch-over, the compiler's library has powers only at `ZZ32`, `NN32` and `NN64` ... Its `ZZ32` power gives 0 at a negative exponent for other bases") and "Under walk a numeral has a run-time class" (R-578).
 
 ---
 
@@ -163,7 +163,7 @@ An `RR64` base, with the exponent parenthesised. An integer power answers its ba
 
 A `for` loop is parallel unless every generator is `seq(...)`, so `acc := acc + a[i]` with no `atomic` loses updates. The direct run printed the right sum because the setup runs at `FORTRESS_THREADS=1`. The suites run at four threads, once each, so the test can fail there, or pass by luck. A passing run proves nothing.
 
-What I write instead is a reduction, which combines its tasks' results and writes no shared accumulator. The static argument is written, because the checker refuses `SUM` without it (row 731):
+What I write instead is a reduction, which combines its tasks' results and writes no shared accumulator. The static argument is written, because the checker refuses `SUM` without it (R-731):
 
     sumOf(a: Array[\RR64, ZZ32\]): RR64 = SUM[\RR64\][i <- a.indices()] a[i]
 
@@ -173,7 +173,7 @@ Test: a walk test in `ProjectFortress/tests/` that asserts the sum. It touches m
 
 **Path and scope.** Parallel loops on both paths (tasks built separately for each). The compiler's prelude has no array types, so this does not compile before the switch-over; it is a walk function today.
 
-**Passages.** `SKILL.md`, "Parallelism and mutable state" ("A loop is sequential only if every generator is `seq(...)`"; a big operator "combines the results of its tasks ... No task writes a shared accumulator"; "So `acc := acc + x` inside a parallel `for`, with no `atomic`, is a race. The suites run at four threads ... A passing run does not prove that there is none"). `build-and-caches.md`, "Setting up each call" (`FORTRESS_THREADS=1`). `tests-writing.md`, "Names, comments, citations" (one thread and four). `library.md`, "The curator's decisions on the library" (`SUM` static argument, row 731). `compiler.md`, "What the compiled path cannot compile yet" (no array types in the prelude).
+**Passages.** `SKILL.md`, "Parallelism and mutable state" ("A loop is sequential only if every generator is `seq(...)`"; a big operator "combines the results of its tasks ... No task writes a shared accumulator"; "So `acc := acc + x` inside a parallel `for`, with no `atomic`, is a race. The suites run at four threads ... A passing run does not prove that there is none"). `build-and-caches.md`, "Setting up each call" (`FORTRESS_THREADS=1`). `tests-writing.md`, "Names, comments, citations" (one thread and four). `library.md`, "The curator's decisions on the library" (`SUM` static argument, R-731). `compiler.md`, "What the compiled path cannot compile yet" (no array types in the prelude).
 
 ---
 
@@ -184,16 +184,16 @@ Test: a walk test in `ProjectFortress/tests/` that asserts the sum. It touches m
     total(n: ZZ32): RR64 = SUM[\RR64\][j <- 0#n] g(j)
 
 - `0#n` is the `ZZ32` range of `n` elements from 0, that is 0 to `n - 1`. Scalar ranges are over `ZZ32` only.
-- The static argument `[\RR64\]` is written because the checker refuses `SUM` without it (row 731), even where a declared type receives the value. Walk would instantiate at the function's declared return type anyway.
+- The static argument `[\RR64\]` is written because the checker refuses `SUM` without it (R-731), even where a declared type receives the value. Walk would instantiate at the function's declared return type anyway.
 - If the component's api exports it, declare it in the `.fsi` too.
 - Run the count stage on the base and on my tree and diff the tables (`explorations/coordinator/tools/checker-count/run.sh <out> <scratch>`) to show no new checker error.
 - Test it under walk in `ProjectFortress/tests/`.
 
-`total(0)` gives `0.0`, the `RR64` zero: the reduction's identity over an empty range. It is not the row-716 case (no static argument and no declared type, which gives the integer 0), nor the row-436 case (a written static argument that is not a number type, which gives `CastError`).
+`total(0)` gives `0.0`, the `RR64` zero: the reduction's identity over an empty range. It is not the R-716 case (no static argument and no declared type, which gives the integer 0), nor the R-436 case (a written static argument that is not a number type, which gives `CastError`).
 
 **Path and scope.** Walk runs it, and the checker accepts it through the count stage. Compiled programs reach it after the switch-over. The compiler's prelude reduces only over `ZZ32` ranges to `ZZ32` or `String`, and nothing may be added there.
 
-**Passages.** `library.md`, "The curator's decisions on the library" ("Scalar ranges are over `ZZ32` only"; "write it, also where a declared type receives the value: `SUM[\ZZ32\][j <- 0#n] f(j)`. The checker refuses a call without it (ledger row 731) ... An empty `SUM` with no static argument written and no declared type gives the integer 0 ... (ledger row 716) ... not a number type ... `CastError` (ledger row 436)"). Orientation, "Reductions and comprehensions" ("Walk instantiates a reduction at its value's declared type: ... a top-level or local function's return type"). `compiler.md`, the count stage, "The checker's time" (its command) and "What the compiled path cannot compile yet".
+**Passages.** `library.md`, "The curator's decisions on the library" ("Scalar ranges are over `ZZ32` only"; "write it, also where a declared type receives the value: `SUM[\ZZ32\][j <- 0#n] f(j)`. The checker refuses a call without it (ledger R-731) ... An empty `SUM` with no static argument written and no declared type gives the integer 0 ... (ledger R-716) ... not a number type ... `CastError` (ledger R-436)"). Orientation, "Reductions and comprehensions" ("Walk instantiates a reduction at its value's declared type: ... a top-level or local function's return type"). `compiler.md`, the count stage, "The checker's time" (its command) and "What the compiled path cannot compile yet".
 
 ---
 
@@ -203,24 +203,24 @@ Test: a walk test in `ProjectFortress/tests/` that asserts the sum. It touches m
 
 (a) `Tag[\(ZZ32, ZZ32)\]()`:
 - Walk runs it: an unbounded type parameter is bounded by `Any`, which holds tuples.
-- It does not compile today: before disambiguation the compiled path bounds an unbounded type parameter by `Object`, so it rejects every generic instantiated at a tuple type until the switch-over (row 412).
+- It does not compile today: before disambiguation the compiled path bounds an unbounded type parameter by `Object`, so it rejects every generic instantiated at a tuple type until the switch-over (R-412).
 
-(b) In `t = mk()`, nothing fixes `T`, so it takes its bound, not Scala's `Nothing` (P-48); the bound is `Any`, so `t` is a `Tag[\Any\]`. None of walk's `Bottom` cases applies: there is one bound, no argument, and no function expression. On the compiled path today the implicit bound is `Object` (row 412), so the checker would take `Object` there until the switch-over. That is my inference from row 412, and I would confirm it with `fortress typecheck`.
+(b) In `t = mk()`, nothing fixes `T`, so it takes its bound, not Scala's `Nothing` (P-48); the bound is `Any`, so `t` is a `Tag[\Any\]`. None of walk's `Bottom` cases applies: there is one bound, no argument, and no function expression. On the compiled path today the implicit bound is `Object` (R-412), so the checker would take `Object` there until the switch-over. That is my inference from R-412, and I would confirm it with `fortress typecheck`.
 
 (c) `u: Tag[\ZZ32\] = mk()`:
 - It compiles: the checker narrows the bound by the expected type, so `T = ZZ32`.
 - Under walk it does not run as intended. Walk gives no expected type, so `mk()` makes a `Tag[\Any\]`, and generics are invariant, so a `Tag[\Any\]` is not a `Tag[\ZZ32\]`. I expect the typed binding to fail at run time, and would run it to see the message.
 - Write `u: Tag[\ZZ32\] = mk[\ZZ32\]()`, which holds on both paths.
 
-**Path and scope.** (a) walk yes; compiled no until the switch-over (row 412). (b) `Any` by P-48 (walk, and the checker after the switch-over); `Object` on today's compiled path. (c) Compiled yes; walk no unless the static argument is written.
+**Path and scope.** (a) walk yes; compiled no until the switch-over (R-412). (b) `Any` by P-48 (walk, and the checker after the switch-over); `Object` on today's compiled path. (c) Compiled yes; walk no unless the static argument is written.
 
-**Passages.** `SKILL.md`, "Fortress as a language", "Static parameters" ("An unbounded type parameter is bounded by `Any`, which holds tuples ... A type parameter that a call does not fix takes its bound"; "Generics are invariant"). Orientation, "Static parameters, `where` clauses and sizes" ("takes its bound, not Scala's `Nothing` (P-48). The checker takes the intersection of its upper bounds, narrowed by the expected type"; the three `Bottom` cases; "Walk gives an argument no expected type ... Under walk, write `mk[\ZZ64\]()`"). `compiler.md`, "Traps of the compiled path" (row 412).
+**Passages.** `SKILL.md`, "Fortress as a language", "Static parameters" ("An unbounded type parameter is bounded by `Any`, which holds tuples ... A type parameter that a call does not fix takes its bound"; "Generics are invariant"). Orientation, "Static parameters, `where` clauses and sizes" ("takes its bound, not Scala's `Nothing` (P-48). The checker takes the intersection of its upper bounds, narrowed by the expected type"; the three `Bottom` cases; "Walk gives an argument no expected type ... Under walk, write `mk[\ZZ64\]()`"). `compiler.md`, "Traps of the compiled path" (R-412).
 
 ---
 
 ## 11. `Temp extends { Comparable[\Temp\], Comparable[\RR64\] }`
 
-**Decision.** Do not keep it. No type may extend two instantiations of one generic trait (the exclusion rule, P-43, P-97). The compiled checker refuses it, and without the rule such programs die with `IncompatibleClassChangeError`. Walk runs it only because walk applies no instantiation exclusion (row 416), a known departure, not a verdict. The specification marks such examples "Not allowed".
+**Decision.** Do not keep it. No type may extend two instantiations of one generic trait (the exclusion rule, P-43, P-97). The compiled checker refuses it, and without the rule such programs die with `IncompatibleClassChangeError`. Walk runs it only because walk applies no instantiation exclusion (R-416), a known departure, not a verdict. The specification marks such examples "Not allowed".
 
 Write one instantiation, and overload the method on the second parameter type, whose types exclude each other (an object `Temp` and `RR64`):
 
@@ -233,9 +233,9 @@ Write one instantiation, and overload the method on the second parameter type, w
 
 Both methods are dotted, so the type has no dotted and functional pair of one name. Alternatively, drop the generic trait and declare the two `lessThan` methods, or two top-level functions, directly.
 
-**Path and scope.** Both paths: the checker refuses the original now; walk accepts it only through row 416. The rewrite is valid on both.
+**Path and scope.** Both paths: the checker refuses the original now; walk accepts it only through R-416. The rewrite is valid on both.
 
-**Passages.** `SKILL.md`, "Fortress as a language", "Traits and objects, no classes" ("No type may extend two instantiations of one generic trait"; one type must not have a dotted and a functional method of the same name) and "Dispatch is on every argument" (overloads valid when parameter types exclude). Orientation, "Traits and objects" ("The compiled checker applies the exclusion rule (P-43, P-97) ... `IncompatibleClassChangeError`. Walk applies no instantiation exclusion (row 416) ... The specification marks the Working Draft's examples that break the rule 'Not allowed': do not copy them").
+**Passages.** `SKILL.md`, "Fortress as a language", "Traits and objects, no classes" ("No type may extend two instantiations of one generic trait"; one type must not have a dotted and a functional method of the same name) and "Dispatch is on every argument" (overloads valid when parameter types exclude). Orientation, "Traits and objects" ("The compiled checker applies the exclusion rule (P-43, P-97) ... `IncompatibleClassChangeError`. Walk applies no instantiation exclusion (R-416) ... The specification marks the Working Draft's examples that break the rule 'Not allowed': do not copy them").
 
 ---
 
@@ -254,11 +254,11 @@ The sum, with the static argument written in the clause form (the checker refuse
 
     total = SUM[\Money\][m <- payments] m
 
-An empty range should give `Money`'s zero, the reduction's identity, by the specification. Under walk today, a `SUM` with a written static argument that is not a number type ends in `CastError` when the range is empty or filtered (row 436). Without a static argument and without a declared type, an empty `SUM` gives the integer 0 (row 716). A test asserts the non-empty sum. For the empty case, it either names row 436's existing reproducer, or adds a gated `XXX` test that asserts `Money`'s zero; it does not assert `CastError` as correct.
+An empty range should give `Money`'s zero, the reduction's identity, by the specification. Under walk today, a `SUM` with a written static argument that is not a number type ends in `CastError` when the range is empty or filtered (R-436). Without a static argument and without a declared type, an empty `SUM` gives the integer 0 (R-716). A test asserts the non-empty sum. For the empty case, it either names R-436's existing reproducer, or adds a gated `XXX` test that asserts `Money`'s zero; it does not assert `CastError` as correct.
 
-**Path and scope.** Walk, with the interpreter's library, with the row-436 departure on empty and filtered ranges. Compiled: the compiler's prelude reduces only `ZZ32` ranges to `ZZ32` or `String`, so this compiles only after the switch-over.
+**Path and scope.** Walk, with the interpreter's library, with the R-436 departure on empty and filtered ranges. Compiled: the compiler's prelude reduces only `ZZ32` ranges to `ZZ32` or `String`, so this compiles only after the switch-over.
 
-**Passages.** `library.md`, "The curator's decisions on the library" ("`SUM` and `PROD` are generic over `AdditiveGroup` ... write it ... (ledger row 731) ... An empty `SUM` with no static argument written and no declared type gives the integer 0 ... (ledger row 716). With a static argument written that is not a number type, such as a user group, an empty or filtered `SUM` ends in `CastError` (ledger row 436)") and "Designing a change". `SKILL.md`, "Numbers are siblings" ("The algebra is self-typed traits, such as `AdditiveGroup[\T\]` with `+`"). Orientation, "Traits and objects" (self-typed traits; P-147 cover) and intro ("A sentence that cites a ledger row ... do not assert it as correct in a test"). `compiler.md`, "What the compiled path cannot compile yet".
+**Passages.** `library.md`, "The curator's decisions on the library" ("`SUM` and `PROD` are generic over `AdditiveGroup` ... write it ... (ledger R-731) ... An empty `SUM` with no static argument written and no declared type gives the integer 0 ... (ledger R-716). With a static argument written that is not a number type, such as a user group, an empty or filtered `SUM` ends in `CastError` (ledger R-436)") and "Designing a change". `SKILL.md`, "Numbers are siblings" ("The algebra is self-typed traits, such as `AdditiveGroup[\T\]` with `+`"). Orientation, "Traits and objects" (self-typed traits; P-147 cover) and intro ("A sentence that cites a ledger row ... do not assert it as correct in a test"). `compiler.md`, "What the compiled path cannot compile yet".
 
 ---
 
@@ -267,12 +267,12 @@ An empty range should give `Money`'s zero, the reduction's identity, by the spec
 **Decision.** Remove `override`, and keep `area(): RR64 = s s` in `Square`. An `override` overrides only where the inherited parameter types are strictly narrower than its own; at the inherited declaration's own parameter types, here `()`, it overrides nothing. To define or replace an inherited declaration at its own parameter types, declare it without `override`.
 
 - Walk refuses at load an `override` that overrides nothing. In a library component that stops every program.
-- The compiled checker accepts it (row 653), a departure.
-- The code generator refuses every `override` modifier (row 650).
+- The compiled checker accepts it (R-653), a departure.
+- The code generator refuses every `override` modifier (R-650).
 
-**Path and scope.** Walk: refused at load. Checker: accepted (row 653). Code generator: refused (row 650). Without the modifier, all three accept.
+**Path and scope.** Walk: refused at load. Checker: accepted (R-653). Code generator: refused (R-650). Without the modifier, all three accept.
 
-**Passages.** Orientation, "Traits and objects", "`override` widens" ("Walk refuses at load an `override` that overrides nothing, so a Java-style `override` in the library stops every program. Two departures: the checker accepts such an `override` (row 653), and the code generator refuses every `override` modifier (row 650)"). `interpreter.md`, "What walk checks" (an `override` at the inherited declaration's own parameter types overrides nothing; a library edit can stop every program). `compiler.md`, "What the compiled path cannot compile yet" (modifiers; row 650).
+**Passages.** Orientation, "Traits and objects", "`override` widens" ("Walk refuses at load an `override` that overrides nothing, so a Java-style `override` in the library stops every program. Two departures: the checker accepts such an `override` (R-653), and the code generator refuses every `override` modifier (R-650)"). `interpreter.md`, "What walk checks" (an `override` at the inherited declaration's own parameter types overrides nothing; a library edit can stop every program). `compiler.md`, "What the compiled path cannot compile yet" (modifiers; R-650).
 
 ---
 
@@ -336,13 +336,13 @@ and read `OK (1 tests)`.
 ## 16. `n: NN32 = 3`
 
 **Decision.**
-- Under walk the binding fails: a numeral does not bind to `NN32` or `NN64` (row 454). Write `n: NN32 = unsigned(3)`.
+- Under walk the binding fails: a numeral does not bind to `NN32` or `NN64` (R-454). Write `n: NN32 = unsigned(3)`.
 - On the compiled path the checker types the numeral as `IntLiteral`, which converts to the integer types (P-76), so `n: NN32 = 3` compiles.
 - For a test that must run under walk, or on both paths, write `unsigned(3)`. I would confirm by a compile that the compiler's prelude declares `unsigned` before using it in a compiled test.
 
-**Path and scope.** Walk: needs `unsigned(3)` until row 454 is fixed. Compiled: the numeral binds.
+**Path and scope.** Walk: needs `unsigned(3)` until R-454 is fixed. Compiled: the numeral binds.
 
-**Passages.** `tests-writing.md`, "A test program" ("Under walk, a numeral does not bind to `NN32` or `NN64` ... (ledger row 454). Write `a: NN32 = unsigned(5)`, not `a: NN32 = 5`"). Orientation, "Numbers", "Under walk a numeral has a run-time class" ("The checker types an integer numeral as `IntLiteral`, a sibling under `Number` that converts to the integer types, `QQ` and `RR64` (P-76)").
+**Passages.** `tests-writing.md`, "A test program" ("Under walk, a numeral does not bind to `NN32` or `NN64` ... (ledger R-454). Write `a: NN32 = unsigned(5)`, not `a: NN32 = 5`"). Orientation, "Numbers", "Under walk a numeral has a run-time class" ("The checker types an integer numeral as `IntLiteral`, a sibling under `Number` that converts to the integer types, `QQ` and `RR64` (P-76)").
 
 ---
 
@@ -378,20 +378,20 @@ With `var total: RR64 = ...` declared earlier:
 2. Do not take walk's refusal as the verdict. The pair is valid by the rules:
    - `Range[\ZZ32\]` and `Range[\(ZZ32,ZZ32)\]` are two instantiations of one generic trait, so they exclude each other by the exclusion rule (P-43, P-97); so do `ZZ32` and a tuple;
    - the count stage's silence confirms that the checker accepts the pair.
-   Walk applies no instantiation exclusion, so it refuses overloads on two instantiations (row 416, as at `Tg[\3\]` and `Tg[\4\]`).
+   Walk applies no instantiation exclusion, so it refuses overloads on two instantiations (R-416, as at `Tg[\3\]` and `Tg[\4\]`).
 3. Before changing code to pass walk's check:
    - find the case in `interpreter.md`, "What walk checks";
-   - read row 416 (`$T 'ledger:416'`), and search the ledger for walk's message (`$T 'ledger-find:WORDS'`);
+   - read R-416 (`$T 'ledger:416'`), and search the ledger for walk's message (`$T 'ledger-find:WORDS'`);
    - reproduce the refusal with a minimal program that declares the pair in its main component.
 4. Then choose by the brief:
-   - **Brief limited to the library.** Give the new function a name of its own (no overload). That choice is mine: it stays in one area, touches no model line and no decision, and can be undone. Record walk's departure under row 416: a note if this case adds to it, and the `XXX` test that the row names as its reproducer if it has none (deferred, settled by the exclusion rule).
-   - **Brief covers walk.** Fix walk's overload check under row 416: write the walk test of the pair first, see it fail through `harness-one.sh` on the base's code, then fix `interpreter/`, then run `ant testSystem`, since the edit is to walk's Java.
+   - **Brief limited to the library.** Give the new function a name of its own (no overload). That choice is mine: it stays in one area, touches no model line and no decision, and can be undone. Record walk's departure under R-416: a note if this case adds to it, and the `XXX` test that the row names as its reproducer if it has none (deferred, settled by the exclusion rule).
+   - **Brief covers walk.** Fix walk's overload check under R-416: write the walk test of the pair first, see it fail through `harness-one.sh` on the base's code, then fix `interpreter/`, then run `ant testSystem`, since the edit is to walk's Java.
    A change across both areas, or one that touches a decision, goes to the curator as a decision not taken.
 5. Do not pin or compare the order in which walk's message names the two declarations; it varies from run to run.
 
-**Path and scope.** Walk refuses at load (row 416). The checker accepts the pair. The compiled path links the interpreter's library only after the switch-over.
+**Path and scope.** Walk refuses at load (R-416). The checker accepts the pair. The compiled path links the interpreter's library only after the switch-over.
 
-**Passages.** Orientation, "Traits and objects" ("Walk applies no instantiation exclusion (row 416). So it runs such a type, and it refuses overloads on two instantiations, as at `Tg[\3\]` and `Tg[\4\]`") and "Dispatch and overloading" ("Walk's load check is not the verdict of these rules ... Before you change code to pass walk's check ... find the case and its row in `interpreter.md`"). `interpreter.md`, "What walk checks" (refuses two declarations its parameter-by-parameter check cannot order; "a library edit can stop every program at load, if it ... adds an overload"; message order varies). `SKILL.md`, "Fortress as a language" (exclusion rule). `exploring.md`, "The choices that are yours". `tests-writing.md`, "How a defect is recorded". `tests-running.md`, "When to run a whole suite".
+**Passages.** Orientation, "Traits and objects" ("Walk applies no instantiation exclusion (R-416). So it runs such a type, and it refuses overloads on two instantiations, as at `Tg[\3\]` and `Tg[\4\]`") and "Dispatch and overloading" ("Walk's load check is not the verdict of these rules ... Before you change code to pass walk's check ... find the case and its row in `interpreter.md`"). `interpreter.md`, "What walk checks" (refuses two declarations its parameter-by-parameter check cannot order; "a library edit can stop every program at load, if it ... adds an overload"; message order varies). `SKILL.md`, "Fortress as a language" (exclusion rule). `exploring.md`, "The choices that are yours". `tests-writing.md`, "How a defect is recorded". `tests-running.md`, "When to run a whole suite".
 
 ---
 

@@ -1,4 +1,4 @@
-(* A type parameter only the result mentions, of a generic declaration chosen with coercion, takes its bound and the call runs; ledger row 447. *)
+(* A type parameter only the result mentions, of a generic declaration chosen with coercion, takes its bound and the call runs; ledger R-447. *)
 component InferResultOnlyCoerced
 export Executable
 

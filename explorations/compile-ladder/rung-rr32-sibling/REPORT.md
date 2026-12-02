@@ -1,6 +1,6 @@
 # Rung V: `RR32` a sibling of `RR64` (`rung-rr32-sibling`)
 
-- problem: under `walk`, `narrow(1.5) + 2.5` ends the run with "InterpreterBug: getRR32 not implemented for FFloatLiteral" (row 435), `explorations/compile-ladder/rung-rr32-sibling/probes/expr/XAddLit.base.txt:2-3`; the gated expected failure at the base, `ProjectFortress/tests/XXXRR32MixedRungF.fss:8`, promoted to `ProjectFortress/tests/RR32MixedRungF.fss:8`
+- problem: under `walk`, `narrow(1.5) + 2.5` ends the run with "InterpreterBug: getRR32 not implemented for FFloatLiteral" (R-435), `explorations/compile-ladder/rung-rr32-sibling/probes/expr/XAddLit.base.txt:2-3`; the gated expected failure at the base, `ProjectFortress/tests/XXXRR32MixedRungF.fss:8`, promoted to `ProjectFortress/tests/RR32MixedRungF.fss:8`
 - spec: "These types are mutually exclusive; no value has more than one of them", `Specification/basic/types-vals-vars.tex:536`, kept by the later Types chapter, `Documentation/Specification/Prose/Language/types.tick:977-978`; an `RR32` with an `RR64` is computed by `RR64`'s declaration after a coercion from `RR32`, two `RR32` values by `RR32`'s own, `Specification/basic/conversions-coercions.tex:904-912`
 - precedent: `RR64`'s own header, coercion and operators at its own type, `Library/FortressLibrary.fsi:291-378`, with `RR64`'s coercion from `RR32` as the compiler library declares it, `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:435`, and a native value object of the same file declaring its operators in its api, `NN32`, `ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:131-164`
 - deviation: `RR32`'s integer power is `narrow((asFloat(self))^b)` where `RR64`'s is `(asFloat(self))^b`, because `RR32`'s own native reads its exponent as an `RR32`, `ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/RR32.java:294-298` through `:94-99`
@@ -17,7 +17,7 @@
 - `FortressBuiltin.fsi:69-116`: 48 lines that declare in the api the operators `RR32`'s component defines, each at `RR32`. They are `|self|`, `=`, `=/=`, `<`, `<=`, `>`, `>=`, `CMP`, `MIN`, `MAX`, `MINMAX`, unary and binary `-`, `+`, `DOT`, `TIMES`, juxtaposition, `/`, `SQRT`, the eight `_UP`/`_DOWN` forms, the eight `IEEE_` forms, `^(self, b:Float):RR64`, `^(self, b:AnyIntegral):RR32`, `floor`, `|\\self/|`, `ceiling`, `|/self\\|`, `truncate` and `round`. Before, the api declared the getters, `^(self, b:RR32)`, `MINNUM` and `MAXNUM` only.
 - `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:203-206`: the same header. `zero` and `one` are declared `: RR32`; they were `: Number`.
 - `FortressBuiltin.fss:242`: `opr |self| : RR32`; it was `: Number`.
-- `FortressBuiltin.fss:244-322`: the 32 declarations that took `b:RR64` now take `b:RR32`. Thirty of them are natives that read the argument with `getRR32()` (`ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/RR32.java:86-99`); the other two are `CMP` and `MINMAX`. `MIN`, `MAX` and `MINMAX` answer `RR32` and `(RR32,RR32)`; they answered `RR64` and `(RR64,RR64)`. This is row 435's second fix.
+- `FortressBuiltin.fss:244-322`: the 32 declarations that took `b:RR64` now take `b:RR32`. Thirty of them are natives that read the argument with `getRR32()` (`ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/RR32.java:86-99`); the other two are `CMP` and `MINMAX`. `MIN`, `MAX` and `MINMAX` answer `RR32` and `(RR32,RR32)`; they answered `RR64` and `(RR64,RR64)`. This is R-435's second fix.
 - `FortressBuiltin.fss:328`: `opr ^(self, b:AnyIntegral):RR32 = narrow((asFloat(self))^b)` replaces three base lines (`:327-330`): `opr ^(self, b:Number):RR64 = self^asFloat(b)`, its comment "Shouldn't need this extra declaration.", and `opr ^(self, b:ZZ64):RR32 = builtinPrimitive("...RR32$Pow")`. `^(self, b:RR32):RR32` and `^(self, b:Float):RR64` stay.
 - `Library/FortressLibrary.fsi:282` and `.fss:359`: `Number comprises { RR64, RR32, QQ, AnyIntegral }`.
 - `Library/FortressLibrary.fss:364-373`: `Number`'s `=` tests for a float with `RR32` beside `RR64`, in both arms of its `typecase` (`:367`, `:370`).
@@ -38,9 +38,9 @@ No Java or Scala changed. No team test line changed (section 7).
 
 ## 2. The recorded failure and the recorded pass
 
-- **The failure, before the edit.** `explorations/compile-ladder/rung-rr32-sibling/probes/test/RR32SiblingRungV.base-prefail.txt` holds the test as first written (commit `76f4829b3`), run under `walk` from a private cache. The library was at the base; only the two specification files differed. The output is `FAIL: J7/0:an RR64 =/= J7/0:an RR32; types-vals-vars.tex:536: an RR32 is not an RR64`, `rc=1`. The later cases fail on the base too, as the base's single-expression probes show (section 5): every mixed case ends the run with row 435's `InterpreterBug`.
+- **The failure, before the edit.** `explorations/compile-ladder/rung-rr32-sibling/probes/test/RR32SiblingRungV.base-prefail.txt` holds the test as first written (commit `76f4829b3`), run under `walk` from a private cache. The library was at the base; only the two specification files differed. The output is `FAIL: J7/0:an RR64 =/= J7/0:an RR32; types-vals-vars.tex:536: an RR32 is not an RR64`, `rc=1`. The later cases fail on the base too, as the base's single-expression probes show (section 5): every mixed case ends the run with R-435's `InterpreterBug`.
 - **The pass, after the edit.** `explorations/compile-ladder/rung-rr32-sibling/probes/test/RR32SiblingRungV.edit-pass.txt` holds the final test on the final edit: `PASS`, `rc=0`.
-- **The promoted test.** It passes in the edit pass (`RR32MixedRungF`, section 7). The base's `XXXRR32MixedRungF` failed as expected, with row 435's `InterpreterBug`, `rc=1` in both base passes.
+- **The promoted test.** It passes in the edit pass (`RR32MixedRungF`, section 7). The base's `XXXRR32MixedRungF` failed as expected, with R-435's `InterpreterBug`, `rc=1` in both base passes.
 
 Two cases were added to the test after its failure was recorded: `a^w` for a `ZZ64` `w` (`:42`) and `a^2.5` (`:54`). They were added once the base's probes had measured the two exponent defects they assert (section 11). On the base both end the run (`probes/expr/XPowZZ64.base.txt:2-3`, `XPowFloatLit.base.txt:2-3`).
 
@@ -50,9 +50,9 @@ Two cases were added to the test after its failure was recorded: `a^w` for a `ZZ
 - `RR64` in `Library/FortressLibrary.fsi` and `.fss`;
 - the native value objects (`Float`, `RR32`, `NN32`) in `ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi` and `.fss`, whose `builtinPrimitive` bodies name the natives in `interpreter/glue/prim/`.
 
-The defect of row 435 is a declared parameter type wider than what the native reads. `RR32$Add` and its 29 siblings read their argument with `getRR32()` (`RR32.java:86-99`), which only `FRR32` implements (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FValue.java:77-78`, `FRR32.java:27-29`).
+The defect of R-435 is a declared parameter type wider than what the native reads. `RR32$Add` and its 29 siblings read their argument with `getRR32()` (`RR32.java:86-99`), which only `FRR32` implements (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FValue.java:77-78`, `FRR32.java:27-29`).
 
-Row 435 names two fixes. The first converts the argument in the native (`RR32.java:90-98`); it keeps `RR32` below `RR64`, so it cannot carry route A, and it is Java. The second retypes the parameters to `RR32`, in the declarations, where route A and answer 8 put the tower. So the fix belongs in the declarations, with no Java, as the brief expected.
+R-435 names two fixes. The first converts the argument in the native (`RR32.java:90-98`); it keeps `RR32` below `RR64`, so it cannot carry route A, and it is Java. The second retypes the parameters to `RR32`, in the declarations, where route A and answer 8 put the tower. So the fix belongs in the declarations, with no Java, as the brief expected.
 
 The coercion is a library declaration, `RR64`'s `coerce`. Walk applies it at its three kinds of type check since climb batch 4's rung C (FACTS.md, "Under `walk`, the interpreter converts by coercion"), and batch N's rungs I and K read it in their inference with coercion. The compiled path uses its own prelude, where `RR32` is a sibling already (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:433-435`, `:475-477`); nothing there is this rung's.
 
@@ -99,9 +99,9 @@ The shape of the result, checked under walk on the edit and against the base (`p
 |---|---|---|
 | `typecase a of RR64 => ...` | an `RR64` | not an `RR64` |
 | `a + b`, `a / b`, `SQRT a`, `a MIN b`, `(a MINMAX b)` low | `RR32` 4.0, 0.6, 1.2247449, 1.5, 1.5 | `RR32` 4.0, 0.6, 1.2247449, 1.5, 1.5 |
-| `a + 2.5`, `a + f`, `a + 2`, `a MIN 2.5`, `a MIN f`, `a MAX 2.5`, `a MINMAX f` | `InterpreterBug` (row 435) | `RR64` 4.0, 4.5, 3.5, 1.5, 1.5, 2.5, (1.5, 3.0) |
+| `a + 2.5`, `a + f`, `a + 2`, `a MIN 2.5`, `a MIN f`, `a MAX 2.5`, `a MINMAX f` | `InterpreterBug` (R-435) | `RR64` 4.0, 4.5, 3.5, 1.5, 1.5, 2.5, (1.5, 3.0) |
 | `2.5 + a` | `RR64` 4.0 | `RR64` 4.0 |
-| `a = 1.5`, `a = f`, `a < 2.5`, `a < f`, `a CMP 2.5`, `a CMP f` | `InterpreterBug` (row 435) | true, false, true, true, `LessThan`, `LessThan` |
+| `a = 1.5`, `a = f`, `a < 2.5`, `a < f`, `a CMP 2.5`, `a CMP f` | `InterpreterBug` (R-435) | true, false, true, true, `LessThan`, `LessThan` |
 | `a = b`, `f = a`, `2.5 < a` | false, false, false | false, false, false |
 | `a^2`, `a^z`, `a^2.5`, `a^(1/2)`, `a^b`, `a^f` | `RR64` 2.25; `InterpreterBug`; overload failure; overload failure; `RR32` 2.755676; `RR64` 3.375 | `RR32` 2.25; `RR32` 3.375; `RR64` 2.7556759606310752; `RR64` 1.224744871391589; `RR32` 2.755676; `RR64` 3.375 |
 | `x: RR64 = a` | `RR32` 1.5 (no conversion: a subtype) | `RR64` 1.5 |
@@ -128,7 +128,7 @@ The method is rung F's (`explorations/compile-ladder/rung-flat-tower/REPORT.md`,
 - **The edit** (`probes/passes/machine-edit.txt`, `pass-edit.txt`), on the tree of `e3146da6e`, whose files the list reads are those of the final tree. It ran `count-list-edit.txt`, the same list with `XXXRR32MixedRungF.fss` renamed `RR32MixedRungF.fss`. That log is copied under the old name for the comparison. A first edit pass was stopped after about eight minutes, when a syntax error in the power's body showed; the body was corrected to `RR64`'s parenthesised form and the pass began again.
 - **Base B** (`probes/passes/machine-baseB.txt`, `pass-baseB.txt`). `baseB-swap.sh` put the base's versions of the rung's files back in place for it and restored the edit afterwards. Every file the list reads was checked identical to the base before the pass (`git diff --quiet 382b9fe7f`).
 
-**How they were compared.** `compare-normalised.py` masks three things: Java line numbers in stack frames, identity hashes, and Fortress positions in the files the edit changed, mapped through the edit's line map. `XXXInheritedOverload.fss` was to be listed as unstable (row 430). It printed the same order in all three passes, and so did `XXXCoercionTupleOverloadRungC.fss`.
+**How they were compared.** `compare-normalised.py` masks three things: Java line numbers in stack frames, identity hashes, and Fortress positions in the files the edit changed, mapped through the edit's line map. `XXXInheritedOverload.fss` was to be listed as unstable (R-430). It printed the same order in all three passes, and so did `XXXCoercionTupleOverloadRungC.fss`.
 
 **Result** (`probes/passes/compare-normalised.txt`): `tests 440 same 407 normalised 9 changed 6 unstable 18 missing 0`. The exit codes (`probes/passes/rc-distribution.txt`):
 - base A and base B: 347 `rc=0`, 86 `rc=1`, 7 `rc=255`;
@@ -148,7 +148,7 @@ The method is rung F's (`explorations/compile-ladder/rung-flat-tower/REPORT.md`,
 - **`abortBlock`**: it prints one line per worker, a random number of times, interleaved.
 
 **Changed, 6**, each captured under `probes/changed/` (base A, base B, edit), each with its cause:
-1. **`XXXRR32MixedRungF`, now `RR32MixedRungF`**: `rc` 1 → 0. Row 435's expected failure passes. Base: "InterpreterBug: getRR32 not implemented for FFloatLiteral"; edit: `REACHED`, `PASS`. Cause: the edit, as intended; the file is promoted.
+1. **`XXXRR32MixedRungF`, now `RR32MixedRungF`**: `rc` 1 → 0. R-435's expected failure passes. Base: "InterpreterBug: getRR32 not implemented for FFloatLiteral"; edit: `REACHED`, `PASS`. Cause: the edit, as intended; the file is promoted.
 2. **`XXXArrayLiteralArgRungC`**: `rc` 1 → 1. Its expected failure's message lists the overloads of `-`, and three entries change:
    - `RR32`'s own `-` is `(RR32,RR32)`, where it was `(RR32,RR64)`;
    - `RR64`'s `-` is listed with a `self` type whose comprised set no longer names `RR32`;
@@ -163,7 +163,7 @@ The method is rung F's (`explorations/compile-ladder/rung-flat-tower/REPORT.md`,
 No team test line changed. The rung edited no team test, and the six re-anchored files are the revival's own tests.
 
 **Against the prediction.** The planner's probe predicted, on 414 files, 387 same, 7 normalised, 17 unstable and 3 changed (NOTES.md, section 6). On 440 files:
-- of the three predicted changes, two appear: row 435's expected failure passes, and `XXXArrayLiteralArgRungC`'s candidate list changes. The third, `XXXCoercionTupleOverloadRungC`'s order, is row 430's run-to-run variation and did not flip this time;
+- of the three predicted changes, two appear: R-435's expected failure passes, and `XXXArrayLiteralArgRungC`'s candidate list changes. The third, `XXXCoercionTupleOverloadRungC`'s order, is R-430's run-to-run variation and did not flip this time;
 - the other four changes are the three re-anchored messages and one timeout;
 - `testRR32` passes, as the probe's second shape predicted.
 
@@ -203,8 +203,8 @@ The compiled path uses its own prelude, which this rung leaves unchanged. There,
   - `a < f` and `a < 2.5` are true.
   - `a MAX f` is `RR64` 3.0.
   - `gen(a, f)` is `RR64`, and `gen(a, b)` is `RR32`.
-- **A divergence the specification is silent on.** `a + b`, `a / b` and `a MIN b` answer `RR64` compiled and `RR32` under walk. The prelude's `RR32` declares no arithmetic, order or `MIN`/`MAX`, so both operands convert to `RR64`. The specification is silent on the declarations a library carries on `ℝ32` (section 6), so this is home 3 (section 11, row 529, 520 provisionally).
-- **A crash.** `a = b`, `a = 1.5` and `a = a` compile clean and die with `java.lang.AbstractMethodError`, because `FRR32` implements no `=` for the prelude's `Equality[\RR32\]` (`probes/comp/RR32CompEq.comp.txt`, `probes/comp/XXXRR32EqualityRungV.comp.txt`). No reading of the specification gives a clean compile and then a crash (batch N's ruling on rows 447 and 505), so this is home 2 (section 11, row 528, 519 provisionally).
+- **A divergence the specification is silent on.** `a + b`, `a / b` and `a MIN b` answer `RR64` compiled and `RR32` under walk. The prelude's `RR32` declares no arithmetic, order or `MIN`/`MAX`, so both operands convert to `RR64`. The specification is silent on the declarations a library carries on `ℝ32` (section 6), so this is home 3 (section 11, R-529, 520 provisionally).
+- **A crash.** `a = b`, `a = 1.5` and `a = a` compile clean and die with `java.lang.AbstractMethodError`, because `FRR32` implements no `=` for the prelude's `Equality[\RR32\]` (`probes/comp/RR32CompEq.comp.txt`, `probes/comp/XXXRR32EqualityRungV.comp.txt`). No reading of the specification gives a clean compile and then a crash (batch N's ruling on R-447 and R-505), so this is home 2 (section 11, R-528, 519 provisionally).
 
 **The ladder subset.** The two files whose first error in the baseline ladder names `RR32` are `ProjectFortress/tests/testRR32.fss` and `XXXextendFloatLiteral.fss` (`explorations/compile-ladder/baseline-2026-09-19/ladder.tsv`). They were run through the compile path by `repair-r1-atomic-static/run-subset.sh`, copied as `explorations/compile-ladder/rung-rr32-sibling/run-subset.sh` with `env-noclean.sh` in place of `env.sh`, whose `rm` of the Rats directories would have removed rung E's in flight. The ladder root was private and seeded from this rung's compiled library cache.
 
@@ -216,9 +216,9 @@ The compiled world reads none of the rung's files: neither capture names `Fortre
 
 ## 11. Every defect measured, and its home
 
-1. **Row 435, `RR32`'s natives reading a narrower argument than they declare.** An `RR32` with any other number, by `+`, `-`, the comparisons, `MIN`, `MAX` and the rest, ends the run with an `InterpreterBug`. Repaired. Home 1: `ProjectFortress/tests/RR32SiblingRungV.fss:48-58` and `:66-75`, and the promoted `RR32MixedRungF.fss`.
+1. **R-435, `RR32`'s natives reading a narrower argument than they declare.** An `RR32` with any other number, by `+`, `-`, the comparisons, `MIN`, `MAX` and the rest, ends the run with an `InterpreterBug`. Repaired. Home 1: `ProjectFortress/tests/RR32SiblingRungV.fss:48-58` and `:66-75`, and the promoted `RR32MixedRungF.fss`.
 2. **`RR32` below `RR64`, a value of both types** (batch 6's review, finding 3). Repaired. Home 1: `RR32SiblingRungV.fss:32` (`floatKindV(a)`), `:61` (`x: RR64 = a` converts) and `:63` (the generic call's promotion).
-3. **`RR32`'s `ZZ64` power, on a native that reads its exponent as an `RR32`.** `a^w` for a `ZZ64` `w` ends the run with "getRR32 not implemented for FLong" (`probes/expr/XPowZZ64.base.txt:2-3`). Repaired by decision 2 (b). Home 1: `RR32SiblingRungV.fss:42`. A new row, opened and closed (row 530, 521 provisionally, together with 4).
+3. **`RR32`'s `ZZ64` power, on a native that reads its exponent as an `RR32`.** `a^w` for a `ZZ64` `w` ends the run with "getRR32 not implemented for FLong" (`probes/expr/XPowZZ64.base.txt:2-3`). Repaired by decision 2 (b). Home 1: `RR32SiblingRungV.fss:42`. A new row, opened and closed (R-530, 521 provisionally, together with 4).
 4. **`RR32`'s `Number`-exponent power, mis-parsed.** `self^asFloat(b)` parses as `(self^asFloat)(b)`, so `a^2.5` and `a^(1/2)` end with "Failed to find any matching overload" (`probes/expr/XPowFloatLit.base.txt:2-3`, `XPowQQ.base.txt:2-3`). Repaired by removal: the float and rational exponents now reach `RR64`'s `^` by coercion. Home 1: `RR32SiblingRungV.fss:54`. The same row as 3.
 5. **Compiled: the prelude's `RR32` has no `=`.** `a = b` compiles clean and dies with an `AbstractMethodError` (section 10). Deferred, because the prelude is not this rung's file and leaves at the switch-over; the specification settles it, since a program the checker accepts does not die in the JVM and `=` on two `RR32` values answers a `Boolean`. Home 2 is three files in `ProjectFortress/library_tests/`, in the form of batch N's pairs (`ProjectFortress/compiler_tests/XXXNumeralBeyondWidthMax.test`, `NumeralBeyondWidthMaxLink.test`):
    - the program, `XXXRR32EqualityRungV.fss`;
@@ -230,17 +230,17 @@ The compiled world reads none of the rung's files: neither capture names `Fortre
    - With the fix, the program prints `REACHED`, `PASS`, `rc=0` (`probes/comp/XXXRR32EqualityRungV.localfix.txt`). The run test's `run_out_contains=REACHED` is met and the run exits 0, so the harness reports 'Did not see expected failure' and the suite goes red (`ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java:932`, `:583-590`), shown through the harness at climb batch 6.5b's review (`explorations/compile-ladder/climb-batch-6.5b/repair-review-tests/junit-localfix.txt`).
    - Without the fix, the program prints `REACHED`, then the `AbstractMethodError`, `rc=1` (`probes/comp/XXXRR32EqualityRungV.comp.txt`). Through the harness, placed, the link test is `OK` and the run test 'Saw expected failure (Exit code != 0)' (`explorations/compile-ladder/climb-batch-6.5b/repair-review-tests/junit-placed.txt`).
 
-   Row 528 (519 provisionally).
-6. **Compiled: `RR32` with `RR32` answers `RR64`** (section 10). The specification is silent on the declarations a library carries on `ℝ32`, so this is home 3: the probes `probes/comp/RR32Comp.comp.txt` and `RR32Comp3.comp.txt`, and row 529 (520 provisionally). It is at home 3 because the specification is silent, not because home 3 was easier. It resolves at the switch-over, when the compiled path takes the one library's `RR32`.
+   R-528 (519 provisionally).
+6. **Compiled: `RR32` with `RR32` answers `RR64`** (section 10). The specification is silent on the declarations a library carries on `ℝ32`, so this is home 3: the probes `probes/comp/RR32Comp.comp.txt` and `RR32Comp3.comp.txt`, and R-529 (520 provisionally). It is at home 3 because the specification is silent, not because home 3 was easier. It resolves at the switch-over, when the compiled path takes the one library's `RR32`.
 7. **`String`'s `avFlat`, declared `RR32`, answers an `RR64`.** `Library/String.fss:508` reads `getter avFlat(): RR32 = asFloat(ssize) / asFloat(numFlat)`. Walk returns `8.0 : RR64` (`probes/avflat/AvFlat.edit.txt:2`; on the base, `probes/avflat/AvFlat.base.txt:2`). This rung's grep for every `RR32` site found it.
-   - Why the declaration is ill-typed: the body is an `RR64`, and no coercion converts an `RR64` into an `RR32` (`Specification/basic-lib/numbers.tex:46`). The body of a functional with a declared return type is a coercion context (`Specification/basic/conversions-coercions.tex:121-122`), and walk does not check a declared return type (row 387).
+   - Why the declaration is ill-typed: the body is an `RR64`, and no coercion converts an `RR64` into an `RR32` (`Specification/basic-lib/numbers.tex:46`). The body of a functional with a declared return type is a coercion context (`Specification/basic/conversions-coercions.tex:121-122`), and walk does not check a declared return type (R-387).
    - Deferred, because `Library/String.fss` is not this rung's file (any other library declaration is a stop). The specification settles it.
    - Home 2: `ProjectFortress/tests/XXXStringAvFlatRungV.fss`, which asserts that the getter's value is an `RR32`. It fails today (`probes/avflat/XXXStringAvFlatRungV.edit.txt`) and passes once the body is written `narrow(asFloat(ssize) / asFloat(numFlat))`.
-   - Row 531 (522 provisionally).
+   - R-531 (522 provisionally).
 
 ## 12. What must stay green, and the microGPT checks
 
-- **Every interpreter test's verdict** other than the rung's own is kept. The one `rc` that changed besides row 435's promotion is `ReflectiveQuickCheckTest`'s timeout under load, whose rerun passes with base A's output (section 7).
+- **Every interpreter test's verdict** other than the rung's own is kept. The one `rc` that changed besides R-435's promotion is `ReflectiveQuickCheckTest`'s timeout under load, whose rerun passes with base A's output (section 7).
 - **The named tests** (`probes/passes/stay-green.txt`): `testRR32`, `RoundHalfEvenRungR`, `FlatTowerRungF`, `IntegerMinMaxRungM` and `InferCoercionRungK` each have `rc=0` in all three passes, with the edit's output equal to base A's.
 - **The two microGPT checks**, which name no `RR32`, pass 40 of 40 on the edit (`probes/mg/mg-edit-MicroGptFlatCheck.txt`, `mg-edit-MicroGptAplCheck.txt`; `mg-run.sh`, rung F's, each from an empty cache at `FORTRESS_THREADS=1`). Their printed values, with machine lines, timings and Rats paths masked, are identical to rung M's landed captures (`probes/mg/mg-compare.txt`, `diff rc=0` twice).
 - **The new tests** on the edit:
@@ -261,15 +261,15 @@ The rung met none of the stops the record reserves for V (`probes/stops.txt`):
 **What comes back to Pavol with the landing:** the six changed outputs with their causes (section 7). No team test line was restated.
 
 **Points this rung does not settle** (`probes/for-pavol.txt`):
-- Row 528, the compiled prelude's `RR32` without `=`: repair it now, with the measured one line in `CompilerBuiltin.fss`, or leave it to the switch-over.
-- Row 531, `String`'s `avFlat`: a one-line library repair outside this rung's files.
+- R-528, the compiled prelude's `RR32` without `=`: repair it now, with the measured one line in `CompilerBuiltin.fss`, or leave it to the switch-over.
+- R-531, `String`'s `avFlat`: a one-line library repair outside this rung's files.
 
 **Decisions this rung took, each with its alternatives in section 5:**
 - the api's operators, taking the probe's second shape;
 - the exponent overloads, candidate (b);
 - `RR64` naming `RR32` in its `excludes` clause;
 - `Number`'s `=`;
-- the placement of row 528's expected failure in `library_tests/`, since `compiler_tests/` is rung E's in this run, and of row 531's in `tests/`: two test files the record's list for V did not name, required by the batch's rule that every defect measured gets a home.
+- the placement of R-528's expected failure in `library_tests/`, since `compiler_tests/` is rung E's in this run, and of R-531's in `tests/`: two test files the record's list for V did not name, required by the batch's rule that every defect measured gets a home.
 
 ## 14. Machines and timings
 

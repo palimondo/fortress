@@ -10,21 +10,21 @@ Old line, new line, what it became, the main cut and where that detail lives.
 
 The library's arrays and algebra:
 
-1. 151 → 151, retitled, with old 156 merged in. Cut: "Still to test" (row 388 is fixed and stated by "A generic whose parameter is typed by a type variable that another argument fixes ..."; the empty reduction's identity is answer 7's `SUM[\T\]`, `.fss:2409-2410`, `:2774-2783`). Added: why `Number` stays in each bound and the POPL reading (`reviews/array-judgements-popl-check.md` § 7.1), the gate's V1 and its four other sites at batch 13b.
-2. 152 → 152, kept with cuts under its opening words, old 159 merged in (row 24, the element bound's consequence). Cut: the removed `TPow` captures; the measurement is in `reviews/array-design-ways.md` § 2.
-3. 153 → 153, kept under its opening words. Row 64 (Fortify typesetting `^T`) was cited in error and is dropped; row 371 named for walk's unchecked carrier.
-4. 154 → 154, kept with cuts under its opening words. Cut: C4's own products and `FlatArrays2`'s counts, in `apl/mg/NOTES-swap.md`. The uncatchable mismatch is row 254, not row 83.
-5. 155 → 155, kept under its opening words; rows 159 and 416 named; the removed captures replaced by `apl/mg/NOTES-worker.md` and `NOTES-swap.md`.
+1. 151 → 151, retitled, with old 156 merged in. Cut: "Still to test" (R-388 is fixed and stated by "A generic whose parameter is typed by a type variable that another argument fixes ..."; the empty reduction's identity is answer 7's `SUM[\T\]`, `.fss:2409-2410`, `:2774-2783`). Added: why `Number` stays in each bound and the POPL reading (`reviews/array-judgements-popl-check.md` § 7.1), the gate's V1 and its four other sites at batch 13b.
+2. 152 → 152, kept with cuts under its opening words, old 159 merged in (R-24, the element bound's consequence). Cut: the removed `TPow` captures; the measurement is in `reviews/array-design-ways.md` § 2.
+3. 153 → 153, kept under its opening words. R-64 (Fortify typesetting `^T`) was cited in error and is dropped; R-371 named for walk's unchecked carrier.
+4. 154 → 154, kept with cuts under its opening words. Cut: C4's own products and `FlatArrays2`'s counts, in `apl/mg/NOTES-swap.md`. The uncatchable mismatch is R-254, not R-83.
+5. 155 → 155, kept under its opening words; R-159 and R-416 named; the removed captures replaced by `apl/mg/NOTES-worker.md` and `NOTES-swap.md`.
 6. 156 → merged into new 151. Its opening words, "The shipped `RR64` does not satisfy ...", no longer held. Cut: the measurements on library copies (the storing objects' slip, the ring alone, 3,825 s against 704 s), in `reviews/array-design-ways.md` §§ 7, 9 and `reviews/array-fork2-judgement.md`.
 7. 157 → 156, kept under its opening words. Cut: the commit `02d09a39f` and the block's lines, stated by "The library's scalar extension is eight generic declarations ..." under Landed semantics.
-8. 158 → 157, kept under its opening words; the two costs cited to rows 298 and 299.
-9. 159 → merged into new 152, the entry whose subject row 24 is. "Run B's autodiff value" written out.
-10. 160 → 158, title kept. "as `copy` still is" no longer held (row 467, fixed); "answer 10" pointed to POSITIONS.
+8. 158 → 157, kept under its opening words; the two costs cited to R-298 and R-299.
+9. 159 → merged into new 152, the entry whose subject R-24 is. "Run B's autodiff value" written out.
+10. 160 → 158, title kept. "as `copy` still is" no longer held (R-467, fixed); "answer 10" pointed to POSITIONS.
 11. 161 → 159, retitled. Cut: the store measurement on library copies (class Z1, 625 to 613) and the removed `probes/` and `captures/`, in `reviews/array-design-ways.md` §§ 3-4.
 
 The specification and the repository's lineage:
 
-12. 164 → 162, title kept. Cut: the sentence on the `(api listing)` citations of rows 314, 316 and `IntLiteralArithRung7.fss:30-31`, none of which holds such a citation now (`git grep "(api listing)"` finds none outside FACTS and history).
+12. 164 → 162, title kept. Cut: the sentence on the `(api listing)` citations of R-314, R-316 and `IntLiteralArithRung7.fss:30-31`, none of which holds such a citation now (`git grep "(api listing)"` finds none outside FACTS and history).
 13. 165 → 163, opening words kept; the draft's 655 pages replaced by the committed PDF's 670 (`pdfinfo Specification/fortress.pdf`: "Pages: 670"; `fortress.1.0.pdf`: "Pages: 262").
 14. 166 → 164, retitled. Cut: the note counts (230, 54) and "nothing changed it since", in `reviews/spec-change-form.md`.
 15. 167 → 165, kept with cuts under its opening words. Cut: the commit counts, relic branches and the account of how the graft stayed on `main`, in `coordinator/lineage.md`.
@@ -35,7 +35,7 @@ The specification and the repository's lineage:
 20. 172 → 170, title kept. "`ant testSpecData` is not in the gate" no longer held.
 21. 173 → 171, title kept. "so `comprises Integral[\I\] where [\I\]` is no valid clause" no longer held of the revised text; the entry now points to Landed semantics' "Four comments in the interpreter's library record ...", which leaves the question open.
 22. 174 → 172, retitled (the title named two decisions' dates).
-23. 175 → 173, retitled (the title named climb batch N). Cut: the decision record's numbered statements and their verdicts, in that record's section 6 and `compile-ladder/climb-batch-N/RECORD.md`; rows 515, 516 and 588 are fixed.
+23. 175 → 173, retitled (the title named climb batch N). Cut: the decision record's numbered statements and their verdicts, in that record's section 6 and `compile-ladder/climb-batch-N/RECORD.md`; R-515, R-516 and R-588 are fixed.
 24. 176 → 174, title kept. Cut: the page count at batch 7b's landing, in `compile-ladder/climb-batch-7b/RECORD.md`, "The landing".
 25. 177 → 175, title kept. Cut: the checker's departures, now fixed, stated by new 173; "item 26" pointed to POSITIONS.
 26. 178 → 176, retitled (its last clause no longer held, as the entry said). Cut: the team's "not yet supported" note, which the revival's note at `constant.tex:15-21` replaced.
@@ -44,15 +44,15 @@ The territory map:
 
 27. 181 → 179, the map's section B.11 named by its path.
 28. 182 → 180, kept with cuts under its opening words. Cut: each gap's site and patch, the probe's date and commit, `ForeignNativeApp`'s conversions and the linker step, all in `perf-probes/prelude/natives-shape.md` § 1. "PLAN item 35, for Pavol" replaced by the POSITIONS decision (not built).
-29. 183 → 181, kept under its opening words; three line pairs corrected; local functions cited to row 304.
-30. 184 → 182, kept under its opening words. Cut: which path converted first; row 19's open half stated.
+29. 183 → 181, kept under its opening words; three line pairs corrected; local functions cited to R-304.
+30. 184 → 182, kept under its opening words. Cut: which path converted first; R-19's open half stated.
 31. 185 → 183, title kept; the removed `probes/` dropped.
-32. 186 → 184, title kept; five line references corrected; row 331's consequence pointed to POSITIONS, "`Maybe`'s empty case".
+32. 186 → 184, title kept; five line references corrected; R-331's consequence pointed to POSITIONS, "`Maybe`'s empty case".
 33. 187 → 185, kept under its opening words; the ladder stage's 82 files of `tests/` added from `map/README.md:67`.
 
 The ledger:
 
-34. 224 → 222, verbatim. Every claim checked: fifteen sections (`ledger.py sections`), the 1,200-character limit (`ledger.py:115`), the commands (`ledger.py --help`), `tools/test_ledger.py`, `facts-extract.py:25` importing `ledger`, row 457's frozen citation, `apl/lessons.md`. Its list of reading commands leaves out `sections`, which exists; I left that alone.
+34. 224 → 222, verbatim. Every claim checked: fifteen sections (`ledger.py sections`), the 1,200-character limit (`ledger.py:115`), the commands (`ledger.py --help`), `tools/test_ledger.py`, `facts-extract.py:25` importing `ledger`, R-457's frozen citation, `apl/lessons.md`. Its list of reading commands leaves out `sections`, which exists; I left that alone.
 
 ## The titles changed
 
@@ -123,11 +123,11 @@ Removed capture directories, dropped and replaced by their notes: `reviews/array
 
 ## The ledger, the tests and the last landed gate
 
-- Rows named where the old text described them without a number, or cited the wrong one: 416 and 159 (new 155), 254 for the uncatchable mismatch (new 154; row 83 is `CONTESTED` and another defect), 371 (new 153), 298 and 299 (new 157), 676 (new 176), 304 (new 181), 591, 589, 616, 587, 592 (new 173, as the specification's callouts name them).
+- Rows named where the old text described them without a number, or cited the wrong one: 416 and 159 (new 155), 254 for the uncatchable mismatch (new 154; R-83 is `CONTESTED` and another defect), 371 (new 153), 298 and 299 (new 157), 676 (new 176), 304 (new 181), 591, 589, 616, 587, 592 (new 173, as the specification's callouts name them).
 - Rows whose status changed under the old text: 388, 467, 485, 515, 516, 588 are `FIXED`; 475 is a `DUPLICATE` of 341 and is dropped from new 159.
 - New 181 says that no ledger row holds codegen's refusal of a where clause or a contract. `ledger-find` on "where clause codegen", "contract codegen", "canCompile" and "requires contract", and `ledger.py find where clause --all` and `find contract --all`, find no such row.
-- `XXX` tests read: `compiler_tests/XXXVecCtorLoad.test` and `XXXGenericInstanceUnfixed.test` are `run` tests with `run_out_contains=REACHED`, expected failures of open rows 408 and 538, as the entries call them.
-- The last landed gate: new 151 gives class V1 as 2 (`compile-ladder/climb-batch-13b/gate/distance.txt`, `#class V1 2`) and its four other sites from `compile-ladder/gate/distance-sites.tsv` (rows 15, 43, 80, 86) and `climb-batch-13b/RECORD.md:52`. No other entry in the slice names the last landed gate.
+- `XXX` tests read: `compiler_tests/XXXVecCtorLoad.test` and `XXXGenericInstanceUnfixed.test` are `run` tests with `run_out_contains=REACHED`, expected failures of open R-408 and R-538, as the entries call them.
+- The last landed gate: new 151 gives class V1 as 2 (`compile-ladder/climb-batch-13b/gate/distance.txt`, `#class V1 2`) and its four other sites from `compile-ladder/gate/distance-sites.tsv` (R-15, R-43, R-80, R-86) and `climb-batch-13b/RECORD.md:52`. No other entry in the slice names the last landed gate.
 
 ## Earlier slices' stale items in this slice
 
@@ -169,12 +169,12 @@ moved to history (old line numbers): 55 151 152 153 154 155 156 157 158 159 160 
 ## Points for the checker
 
 1. **The specification section shrank by 2%.** Its entries are mostly pointers to the passages that hold the facts, which the principle keeps; the cuts there were a stale citation sentence, a landing's page count, a note's counts, the talk's differences from the paper, and the cited passages of old 171. Against them stand the corrected and widened line ranges and the rows the callouts name. New 166, the restart and the POPL 2019 paper, is still 4.1K; each of its sentences on the paper is a rule a decision on inference, dispatch, exclusion or covariance can rest on. The arrays shrank by 21% and the territory map by 23%.
-2. **Two merges.** Old 156 went into old 151: both state the family's bound and what it gives the bodies, and 151 already cited 156 as "the entry on class V1 below". Old 159 went into old 152, since row 24 is the `T^n` spelling that 152 describes. Another option was to keep 156 under a bold title of its own.
+2. **Two merges.** Old 156 went into old 151: both state the family's bound and what it gives the bodies, and 151 already cited 156 as "the entry on class V1 below". Old 159 went into old 152, since R-24 is the `T^n` spelling that 152 describes. Another option was to keep 156 under a bold title of its own.
 3. **New 151's title says "reduces with the element type's own identity".** That rests on reading: `dot`, `rmul` and `lmul` reduce with `SUM[\T\]`, and POSITIONS says the reduction takes its identity from the static argument through the witness `typecase`. No test of an empty `RR64` `dot` was found or run. The rest of the integration review's obligations (§§ 2-4) is stated with its source.
-4. **New 159 marks walk's refusal of `WayASpec` as not current.** The note measured it before walk's load check read a generic declaration beside a plain one on declared domains (row 552, fixed). Under that check walk may accept the pair; I did not run it, since this task runs no program. The entry says it has not been run under the check.
-5. **Row 64 dropped from new 153.** Row 64 is Fortify's typesetting of `^T`, not about arrays' `×`; I found no row it could have meant but row 371, which row 293's notes name as its sibling.
+4. **New 159 marks walk's refusal of `WayASpec` as not current.** The note measured it before walk's load check read a generic declaration beside a plain one on declared domains (R-552, fixed). Under that check walk may accept the pair; I did not run it, since this task runs no program. The entry says it has not been run under the check.
+5. **R-64 dropped from new 153.** R-64 is Fortify's typesetting of `^T`, not about arrays' `×`; I found no row it could have meant but R-371, which R-293's notes name as its sibling.
 6. **New 171 points to Landed semantics for the open `comprises` question**, as new 121 there points to slice 2's report. No decision of the curator settles it.
-7. **New 155 keeps a claim measured in the APL side quest.** Walk's refusals of an element-type pair and a rank-specialised pair are rows 416 and 159, both open, so they stand; the two-vocabularies refusal rests on `apl/mg/NOTES-swap.md` alone.
+7. **New 155 keeps a claim measured in the APL side quest.** Walk's refusals of an element-type pair and a rank-specialised pair are R-416 and R-159, both open, so they stand; the two-vocabularies refusal rests on `apl/mg/NOTES-swap.md` alone.
 8. **Old 224 stays verbatim.** Its list of reading commands leaves out `sections`; the list is not wrong, and the help text gives the rest.
-9. **Sentences added from primary sources, read and not run:** new 151's `dot`/`rmul`/`lmul` lines and the four gate sites; new 152's consequence of the `Number` bound; new 153's exclusion lines; new 158's `copy` on the meet (`0ae526b31`'s message); new 169's `IntLiteral` passage (`literals.tex:149-165`); new 170's gate step; new 173's callout rows; new 181's local-function test (`CodeGen.java:2973`); new 182's row 19; new 185's ladder stage (`map/README.md:67`); new 163's page counts (`pdfinfo`).
+9. **Sentences added from primary sources, read and not run:** new 151's `dot`/`rmul`/`lmul` lines and the four gate sites; new 152's consequence of the `Number` bound; new 153's exclusion lines; new 158's `copy` on the meet (`0ae526b31`'s message); new 169's `IntLiteral` passage (`literals.tex:149-165`); new 170's gate step; new 173's callout rows; new 181's local-function test (`CodeGen.java:2973`); new 182's R-19; new 185's ladder stage (`map/README.md:67`); new 163's page counts (`pdfinfo`).
 10. **Codegen's refusal of where clauses and contracts has no ledger row.** New 181 says so; opening one is the coordinator's call.

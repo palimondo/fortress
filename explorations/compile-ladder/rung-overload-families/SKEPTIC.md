@@ -1,6 +1,6 @@
 # Skeptic: rung L of climb batch 7b, `rung-overload-families`
 
-*Gather's note (climb batch 7b): the provisional rows 534 to 537 are cited by their final numbers, 553 to 556; the gather made the eight corrections and opened or refused the three recommended rows (`compile-ladder/climb-batch-7b/RECORD.md`, rung L).*
+*Gather's note (climb batch 7b): the provisional R-534, R-535, R-536, R-537 are cited by their final numbers, 553 to 556; the gather made the eight corrections and opened or refused the three recommended rows (`compile-ladder/climb-batch-7b/RECORD.md`, rung L).*
 
 **Verdict: approved, with required corrections.** The library diff does what the report says and no more. Both stage tables come out again on my own runs. The new walk test fails on the base at `BIG MAX` and passes on the edit. The expected-failure test counts as one, and it goes red on a local fix. Every new `excludes` clause holds for every type in the tree. The decisions on record are followed. The corrections are to the record and the report, plus two expected-failure tests owed for defects my differentials measured. No correction changes a library line.
 
@@ -41,7 +41,7 @@ What I inherited: an earlier skeptic session for this rung started at 01:54 and 
 - **The edit.** The same command on the worktree prints `OK (2 tests)`.
 - **The expected-failure test on a local fix.** I compiled `TypeLatticeOps.java` with `join` answering `FTypeTop.ONLY` for a join of more than one type into `tmp/.../skeptic2/localfix/classes`. That class went on the front of a copy of `harness-one.sh`'s classpath; the tree was not touched. The test prints `REACHED`, `PASS`, ` Missing expected failure`, `Tests run: 1,  Failures: 1`.
 - **Nearby tests.** Through the same harness on the edit: `ArrayScalarExtension`, `ArrayOperatorsBesideLibrary`, `RangeTest`, `rangeOperators`, `Generator2Test`, `ExclusionRemainderRungH`, `FlatTowerRungF`, `RangeZZ32RungJ`, `simpleSum` and `zeno` give `OK (10 tests)`.
-- **The test files.** Each carries one comment line. Messages are in plain words, with no specification line cited. `LibraryOverloadFamilies.fss` names row 461 in its comment, which is allowed. The file covers every case the record's section lists: the array `MIN`/`MAX` against a scalar, `String` juxtaposition, `openRange` in one, two and three dimensions, `seq` on an array and on a filter generator, both reduction pairs' `cond`, a program's own colon beside the strided factories, and `BIG MIN`/`BIG MAX` over total comparisons.
+- **The test files.** Each carries one comment line. Messages are in plain words, with no specification line cited. `LibraryOverloadFamilies.fss` names R-461 in its comment, which is allowed. The file covers every case the record's section lists: the array `MIN`/`MAX` against a scalar, `String` juxtaposition, `openRange` in one, two and three dimensions, `seq` on an array and on a filter generator, both reduction pairs' `cond`, a program's own colon beside the strided factories, and `BIG MIN`/`BIG MAX` over total comparisons.
 
 ## 3. The provenance block (REPORT.md, from the structured result)
 
@@ -81,10 +81,10 @@ What I inherited: an earlier skeptic session for this rung started at 01:54 and 
 | `SkRangeLikeKind`: the shape of `Range excludes { Number, String }`, an object below it, a top-level `opr IN` | `true`, `false` | `I is not in the kind env [][][]` | F1 is older than the rung: the component's `Range` device has the same shape |
 | `SkWitnessInTrait2`: `openRange`'s typecase reached through a generic trait's own index parameter | `B1`, `B2`, `REACHED`, then `typecase match failure given ()->ZZ64` | `B1`, `B2`, `REACHED`, then `MatchFailure` | agree up to the form of the failure |
 | `SkTypecaseCatch`: `try kind[\String\]() catch e MatchFailure => ...` | uncaught `ProgramError: ... typecase match failure given ()->String` | `caught MatchFailure` | divergence; typecase.tex:99-100 settles it against walk. F2 |
-| `SkFnMethodMeet3`: `seq`'s shape, three open traits with `step(self)`; `SeqFilt` below two declares its own, `MapFilt` below two does not | `sq onlyseq`, `both seqfilt`, `REACHED`, `mp mapfilt` | 4 errors: 3 component-level pairs, and `Invalid overloading of step in trait MapFilt` | the checker refuses `FtA`/`SqA`, which the functional-method rule accepts (row 556, confirmed); walk runs `MapFilt`, which that rule refuses. F4 |
+| `SkFnMethodMeet3`: `seq`'s shape, three open traits with `step(self)`; `SeqFilt` below two declares its own, `MapFilt` below two does not | `sq onlyseq`, `both seqfilt`, `REACHED`, `mp mapfilt` | 4 errors: 3 component-level pairs, and `Invalid overloading of step in trait MapFilt` | the checker refuses `FtA`/`SqA`, which the functional-method rule accepts (R-556, confirmed); walk runs `MapFilt`, which that rule refuses. F4 |
 | `SkTotCmpShape`: `TotalComparison`'s new header in own types, through generic code bounded by each parent | `Lt Eq Lt Gt Eq true false Un` | the same 8 lines | agree |
 | `SkLibCmpWalk` (walk only, the library, base and edit) | base: `Unification error ... Cannot unify TotalComparison ... with StandardMin[\T\]` at `lo(GreaterThan, EqualTo)`; edit: `EqualTo`, `EqualTo` | — | the intended change of item 22. On the base `BIG MAX [x <- <|[\TotalComparison\] EqualTo, LessThan|>] x` already answered `EqualTo` (F9) |
-| `SkLibJoinWalk` (walk only, base and edit) | both: `** bug! Join(__DefaultVector[\ZZ32,2\], __DefaultMatrix[\ZZ32,2,2\]) not a singleton: [AnyAdditiveGroup, Generator[\ZZ32\], Indexed1[\2\]]` | — | row 555 is reached by the library today. F3 |
+| `SkLibJoinWalk` (walk only, base and edit) | both: `** bug! Join(__DefaultVector[\ZZ32,2\], __DefaultMatrix[\ZZ32,2,2\]) not a singleton: [AnyAdditiveGroup, Generator[\ZZ32\], Indexed1[\2\]]` | — | R-555 is reached by the library today. F3 |
 | `SkMarkerJoin` (walk only, edit and the worker's marker copy `tmp/.../varhome`) | edit: `twin`, `REACHED`, `twin`; markers: `** bug! Join(Int, FlatString) not a singleton: [AnyStandardMin, AnyStandardMax]` | — | D1's evidence reproduced |
 
 Thread counts: every run at FORTRESS_THREADS=1. The diff touches no mutable variable, field, atomic block or write into library state.
@@ -98,22 +98,22 @@ Thread counts: every run at FORTRESS_THREADS=1. The diff touches no mutable vari
   The shape is the rung's device, and it is also the component's older `Range` device. Neither stage shows it on the one library: `#crash none` on the count stage, and the same nine crash rows on the distance stage. So the rung's tables stand. I did not find what the library does differently.
   - Walk runs these programs, and the specification makes them legal. So the defect's home is 2: an expected-failure compile test in `compiler_tests/`.
   - That directory is rung C's alone in this batch (section 4), so L cannot write it. It is a required correction for the commit stage on the merged tree, and a recommended row.
-  - It is not row 311, the well-formedness walk of synthesized overloading types, which was fixed in `1bd8d3ad1`. The crash is raised at `ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:779`.
+  - It is not R-311, the well-formedness walk of synthesized overloading types, which was fixed in `1bd8d3ad1`. The crash is raised at `ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:779`.
 - **F2. Under walk, a typecase with no matching clause and no `else` does not throw `MatchFailure`.**
   - The specification says it does: "If no matched clause is found, a MatchFailure exception is thrown" (Specification/basic/expressions/typecase.tex:99-100).
   - Walk returns an error, a `ProgramError` that `catch e MatchFailure` does not catch. The team left the throw commented out: `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:1441-1442`, `// throw new MatchFailure();`.
   - The compiled path catches it.
-  - D4, the provenance block's deviation line and row 553's note all say that `openRange` at another index type "raises `MatchFailure`". Under walk, which runs the library today, it raises the uncatchable "typecase match failure given ()->ZZ64". The texts must say so.
+  - D4, the provenance block's deviation line and R-553's note all say that `openRange` at another index type "raises `MatchFailure`". Under walk, which runs the library today, it raises the uncatchable "typecase match failure given ()->ZZ64". The texts must say so.
   - D4 also did not weigh `else => throw MatchFailure`. That is the specification's own outcome, stated explicitly, and it is catchable on both paths. It is not "something else", so the decision must name it as the way not taken.
   - Home 2: an expected-failure walk test in `ProjectFortress/tests/`. I checked a candidate, `tmp/.../skeptic2/cand/XXXTypecaseNoMatchWalk.fss`, through `harness-one.sh`: ` OK Saw expected exception`, `OK (1 test)`. The same program compiled and run prints `PASS`.
-- **F3. Row 555's claim that "the library does not reach it today" is false.**
+- **F3. R-555's claim that "the library does not reach it today" is false.**
   - It is false on the base and on the edit alike. `both(v, m)` for a `ZZ32` vector and matrix stops walk with `Join(...) not a singleton: [AnyAdditiveGroup, Generator[\ZZ32\], Indexed1[\2\]]`. The earlier session's `SkArrayJoin` saw the same with `RR64` and `HasRank`.
-  - REPORT §9 makes the claim, and so does record.md's row 555, with the reason "its only plain supertypes common to unrelated types, AnyAdditiveGroup and AnyMultiplicativeRing, are both above Number". `HasRank`, `Generator[\ZZ32\]` and `Indexed1[\2\]` are also common minimal supertypes.
+  - REPORT §9 makes the claim, and so does record.md's R-555, with the reason "its only plain supertypes common to unrelated types, AnyAdditiveGroup and AnyMultiplicativeRing, are both above Number". `HasRank`, `Generator[\ZZ32\]` and `Indexed1[\2\]` are also common minimal supertypes.
   - D1 stands: the markers would widen the defect to every ordered type, as `SkMarkerJoin` shows. Only the sentence about the library is wrong.
 - **F4. Walk silently runs a functional method of an object that provides two with no meet declaration** (`SkFnMethodMeet3`, `mp mapfilt`). The Meet Rule for Functional Methods refuses such an object (Specification/advanced/overloading.tex:396-435 at 811053f15), and the compiled checker refuses it too: "Invalid overloading of step in trait MapFilt".
   - The one library has no such type: every type below two `seq` traits declares its own `seq`. So it does not bear on the rung's devices.
   - The gated form of its test would be an expected failure that walk runs, and that is red today. So it is a ledger row quoting the output, with its test due with the fix.
-  - The same probe confirms row 556 and sharpens it. The checker already applies the per-provider rule, which is what refuses `MapFilt`. What it adds on top is the function rule over the component-level pairs.
+  - The same probe confirms R-556 and sharpens it. The checker already applies the per-provider rule, which is what refuses `MapFilt`. What it adds on top is the function rule over the component-level pairs.
 - **F5. REPORT §13, For Pavol, does not carry what the record says comes back to him.** Section 3, L, "What comes back to Pavol" lists:
   - each family's device with the way not taken;
   - the `seq` pairs' devices;
@@ -127,26 +127,26 @@ Thread counts: every run at FORTRESS_THREADS=1. The diff touches no mutable vari
   - `ReductionPair` and `ActualReduction.distribute`;
   - `String`'s extends clause (the component adds `DelegatedIndexed[\Char,ZZ32\]`, `.fss:4084`);
   - in `Library/List.fsi:55`, `:67-68` against `List.fss:86`, `:112-113`, the excludes clauses of `AnyList` and `List`, swapped.
-  The worker names `ReductionPair` and `distribute` only. They are not L's declarations, apart from `String`'s header, whose extends clause D3 left. Their home is the note on row 554, which must list them all.
+  The worker names `ReductionPair` and `distribute` only. They are not L's declarations, apart from `String`'s header, whose extends clause D3 left. Their home is the note on R-554, which must list them all.
 - **F7. REPORT §7's `compare.sh` quote omits lines of the output without marking the omission.** The omitted lines are the I1 and G1 class rows, the four unit rows and the ten "crash gone/new" rows. The bullets explain each one.
-- **F8. Row 554 mixes anchors.** `.fsi:1828` is `PossibleReductionPair` at 811053f15 in the claim, and `ActualReduction.distribute` after the edit in the notes. The same happens with `:1847` and `.fss:3013`/`:3036`.
-- **F9. Row 461's claim was narrower than written.** On the base, the comprehension form `BIG MAX [x <- g] x` over total comparisons answered; the generator-argument form `BIG MAX g` failed. The FIXED note should say which form failed.
+- **F8. R-554 mixes anchors.** `.fsi:1828` is `PossibleReductionPair` at 811053f15 in the claim, and `ActualReduction.distribute` after the edit in the notes. The same happens with `:1847` and `.fss:3013`/`:3036`.
+- **F9. R-461's claim was narrower than written.** On the base, the comprehension form `BIG MAX [x <- g] x` over total comparisons answered; the generator-argument form `BIG MAX g` failed. The FIXED note should say which form failed.
 - **F10. The rung adds two files to `ProjectFortress/tests/`** where section 4 says one. The worker reports the second as a decision, which the three-homes rule requires. It is not a stop. F2's test would make three.
 
 ## Required corrections (the commit stage closes each)
 
-1. Row 555 in record.md and REPORT §9 (F3): replace "The library does not reach it today ..." with the measured fact. A `ZZ32` vector and matrix passed to a generic function stop walk with `Join(__DefaultVector[\ZZ32,2\], __DefaultMatrix[\ZZ32,2,2\]) not a singleton: [AnyAdditiveGroup, Generator[\ZZ32\], Indexed1[\2\]]`, on the base as on the edit. Keep the sentence that the markers would widen it to every ordered type.
-2. D4, the provenance block's deviation line and row 553's note (F2): say that under walk `openRange` at another index type ends the run with the `ProgramError` "typecase match failure given ()->ZZ64", which a `catch e MatchFailure` does not catch, and that the compiled path throws `MatchFailure`. Name `else => throw MatchFailure` as the way not taken, with the reason for not taking it.
+1. R-555 in record.md and REPORT §9 (F3): replace "The library does not reach it today ..." with the measured fact. A `ZZ32` vector and matrix passed to a generic function stop walk with `Join(__DefaultVector[\ZZ32,2\], __DefaultMatrix[\ZZ32,2,2\]) not a singleton: [AnyAdditiveGroup, Generator[\ZZ32\], Indexed1[\2\]]`, on the base as on the edit. Keep the sentence that the markers would widen it to every ordered type.
+2. D4, the provenance block's deviation line and R-553's note (F2): say that under walk `openRange` at another index type ends the run with the `ProgramError` "typecase match failure given ()->ZZ64", which a `catch e MatchFailure` does not catch, and that the compiled path throws `MatchFailure`. Name `else => throw MatchFailure` as the way not taken, with the reason for not taking it.
 3. Add `ProjectFortress/tests/XXXTypecaseNoMatchWalk.fss` (F2), the program in `tmp/rung-overload-families/skeptic2/cand/`, shown through `harness-one.sh` as an expected failure. Open its row (recommendedRows).
 4. On the merged tree, add an expected-failure compile test to `compiler_tests/` for F1. The program is `SkRangeLikeKind`'s: a generic trait with `excludes { A, B }`, an object below it providing `opr IN`, and a top-level `opr IN(n: A, s: B)`. Pair it with a `.test` whose compile must succeed, and show it through `explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh`. Open its row (recommendedRows). L cannot write there during the batch (section 4).
 5. REPORT §13 (F5): carry the record's list for Pavol: each family's device with the way not taken, the `seq` pairs, the two api lines, the counts (75 to 59, 624 to 598) and `BIG MIN`/`BIG MAX` restored. Add `TotalComparison`'s new parent as the item-22 entry on his review list, in plain words: generic code bounded by `StandardMin` or `StandardMax` now takes total comparisons, and `BIG MIN`/`BIG MAX` answer `LessThan`/`GreaterThan`.
-6. The note on row 554 (F6): list every api header the export message still names as differing from its component, each with its file:line pair: `Condition`, `Maybe`, `ReductionPair`, `ActualReduction.distribute`, `String`'s extends clause, and `List.fsi`'s `AnyList` and `List` excludes clauses.
+6. The note on R-554 (F6): list every api header the export message still names as differing from its component, each with its file:line pair: `Condition`, `Maybe`, `ReductionPair`, `ActualReduction.distribute`, `String`'s extends clause, and `List.fsi`'s `AnyList` and `List` excludes clauses.
 7. REPORT §7 (F7): quote `compare.sh`'s whole output, or mark the lines left out.
-8. Row 554 (F8): anchor each line citation to one tree, saying "at 811053f15" or "after the edit".
+8. R-554 (F8): anchor each line citation to one tree, saying "at 811053f15" or "after the edit".
 
 ## For Pavol
 
-- The rest of `seq` (row 556), which the worker also lists. The specification at 811053f15 accepts the `SequentialGenerator`/`FilterGenerator` pair, because `SimpleSeqFilterGenerator` declares its own `seq` (`Library/FortressLibrary.fss:3572-3578`). The checker refuses the pair (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:557-562`).
+- The rest of `seq` (R-556), which the worker also lists. The specification at 811053f15 accepts the `SequentialGenerator`/`FilterGenerator` pair, because `SimpleSeqFilterGenerator` declares its own `seq` (`Library/FortressLibrary.fss:3572-3578`). The checker refuses the pair (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:557-562`).
   - My probe `SkFnMethodMeet3` shows the checker already enforces the per-provider rule. So option (1) is to drop the function rule for pairs of functional methods, keeping what the checker already does per provider.
   - Rung S's text on functional methods decides which side stands.
 - `TotalComparison`'s `StandardMinMax` parent (item 22 = (b)) landed: `Library/FortressLibrary.fsi:121`, `Library/FortressLibrary.fss:159`. You asked for a fuller explanation when you have the energy.

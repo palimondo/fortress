@@ -4,7 +4,7 @@
 
 ## The problem
 
-The curator's decision P-79: every team demo, the programs in `ProjectFortress/demos/`, is kept running as the tree changes. No suite or gate step runs them, so nobody knows which run today. Some are known to fail, each with a gap-ledger row: rows 670, 710 and 791, and row 731's demo half.
+The curator's decision P-79: every team demo, the programs in `ProjectFortress/demos/`, is kept running as the tree changes. No suite or gate step runs them, so nobody knows which run today. Some are known to fail, each with a gap-ledger row: R-670, R-710 and R-791, and R-731's demo half.
 
 ## What to measure
 
@@ -14,7 +14,7 @@ The curator's decision P-79: every team demo, the programs in `ProjectFortress/d
 
 ## What is on record
 
-- `explorations/coordinator/tools/facts-extract.sh 'P-79'` prints the decision; read rows 670, 710, 731 and 791 with the queries of the `fortress-repo` skill's records part.
+- `explorations/coordinator/tools/facts-extract.sh 'P-79'` prints the decision; read R-670, R-710, R-731 and R-791 with the queries of the `fortress-repo` skill's records part.
 - The repair of `BiCGSTAB.fss`'s timing line on record: `explorations/compile-ladder/rung-integer-power/SKEPTIC.md:105`.
 
 ## How

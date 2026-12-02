@@ -42,29 +42,29 @@ Climb batch 36. The landed record-landing run: `/home/user/fortress/explorations
 
 From `diff.md, "For the coordinator", its bullets that name the skill`:
 
-- The skill (owed.md): `compiler.md:178`, `:137`, `:49-52`; `revival-changes.md:15`, `:17`, `:36-43`, `:99`; `interpreter.md:29`, `:68`; rows 1137 and 1138's traps.
+- The skill (owed.md): `compiler.md:178`, `:137`, `:49-52`; `revival-changes.md:15`, `:17`, `:36-43`, `:99`; `interpreter.md:29`, `:68`; R-1137 and R-1138's traps.
 
 From `owed.md, "For the coordinator", its bullets that name the skill`:
 
 - **The skill writer's list** (the review, Part 3; RECORD, "Left for the coordinator and the skill writer" and "Revival changes, for the skill writer"; CB36, "For the skill writer", after run 1), each read on `main` at `791a6d0192` and found by its words:
-  - `references/compiler.md:178`, the tie bullet ("the checker sorts the candidates and keeps the first. The sort's order varies with what the same JVM compiled before. ... look for such a tie first"): goes. The record's proposed rule, "the more specific declaration by its declared signature decides, and a tie that the rules leave is a static error", does not yet hold whole: a tie among one unit's own declarations is kept by place (row 1136), and the order by place is his open question since 07:0x (C79); the skill states no order-by-place rule.
-  - `references/compiler.md:137`: "At `RR32`, `=` compiles and overflows the stack when it runs (ledger row 528)": rewritten: `c = 0` is refused statically; `=` of two `RR32` values still overflows.
-  - `references/revival-changes.md:15` (row 1125, walk drops one of two generic dotted methods that differ only in their bounds): goes.
-  - `references/interpreter.md:29` (row 1124, a numeral type written as a return, a variable's or a field's type loads): goes, or narrows to row 1135's bound and `typecase` arm.
+  - `references/compiler.md:178`, the tie bullet ("the checker sorts the candidates and keeps the first. The sort's order varies with what the same JVM compiled before. ... look for such a tie first"): goes. The record's proposed rule, "the more specific declaration by its declared signature decides, and a tie that the rules leave is a static error", does not yet hold whole: a tie among one unit's own declarations is kept by place (R-1136), and the order by place is his open question since 07:0x (C79); the skill states no order-by-place rule.
+  - `references/compiler.md:137`: "At `RR32`, `=` compiles and overflows the stack when it runs (ledger R-528)": rewritten: `c = 0` is refused statically; `=` of two `RR32` values still overflows.
+  - `references/revival-changes.md:15` (R-1125, walk drops one of two generic dotted methods that differ only in their bounds): goes.
+  - `references/interpreter.md:29` (R-1124, a numeral type written as a return, a variable's or a field's type loads): goes, or narrows to R-1135's bound and `typecase` arm.
   - `references/revival-changes.md:99`, "walk refuses `Byte(v)` ... write `Byte(v.asZZ32)`": goes.
-  - `references/compiler.md:49`, `:50`, `:52` (rows 1091, 1099, 994 in "What the compiled path cannot compile yet"): go; the lead-in and its last line stay for rows 1098, 1101, 1102.
-  - `references/interpreter.md:68` (row 780: "such a pair that breaks the rules loads, and a call can fail with 'Cannot find definition for method'"): false since G; rewritten or the example dropped.
-  - `references/revival-changes.md:17` (row 780's example of a comparison at each call): the same; another row or none.
+  - `references/compiler.md:49`, `:50`, `:52` (R-1091, R-1099, R-994 in "What the compiled path cannot compile yet"): go; the lead-in and its last line stay for R-1098, R-1101, R-1102.
+  - `references/interpreter.md:68` (R-780: "such a pair that breaks the rules loads, and a call can fail with 'Cannot find definition for method'"): false since G; rewritten or the example dropped.
+  - `references/revival-changes.md:17` (R-780's example of a comparison at each call): the same; another row or none.
   - `references/revival-changes.md:36-43`: the plain trait type in the signatures now holds for a `comprises` trait too (fork K1, item 621); the writer judges whether a line is needed.
-  - `references/revival-changes.md:99`, "A numeral whose number does not fit there is refused statically": not across components on the compiled path (row 1131), and a number at a call stays a `ZZ` compiled (row 1132); since `403a0e60cb` the writer adds no sentence for a new trap.
-  - C's proposal for `references/compiler.md`'s list, rows 1137 and 1138: two new traps, which go to the coordinator, not into the skill.
+  - `references/revival-changes.md:99`, "A numeral whose number does not fit there is refused statically": not across components on the compiled path (R-1131), and a number at a call stays a `ZZ` compiled (R-1132); since `403a0e60cb` the writer adds no sentence for a new trap.
+  - C's proposal for `references/compiler.md`'s list, R-1137 and R-1138: two new traps, which go to the coordinator, not into the skill.
 
 ### The changed decisions of the curator, from `diff.md`, "POSITIONS"
 
 By his rule of 2026-10-31; each decision, its reach and its requirement unchanged.
-- C40, C41, P-174: old "Row 1124 holds where the tree departs: walk loading a numeral type written as a return type, a variable's or a field's type, which it refuses only where a numeral meets it. The tree departs too, with no row, where the numeral coercions of the one library and of many tests call a getter on the four numbers, as `v.asZZ32`, and where the checker and the literals chapter read each of the four as a `ZZ` value wherever it stands (F-342, F-345)."; new "Row 1135 holds where the tree departs: walk loading a numeral type written as a static parameter's bound or a `typecase` arm's type. The tree departs too on the compiled path, where a number at a call in a coercion's body runs the declaration that takes it as a `ZZ`, not a more specific one that its conversion reaches (row 1132), and where a numeral at another component's type, whose coercion converts a number that does not fit, is not refused statically (row 1131)."; decision unchanged. Ground: rung G closed row 1124 (`df5948e7b`); rung N's fork N2; rows 1131, 1132, 1135.
-- C42, P-60, cut: "Rows 543 and 551: the compiled checker gives no call an intersection type where any declaration of the family has static parameters, and walk" becomes "Row 551: walk"; decision unchanged. Ground: row 543 closed (`da5f70777`).
-- C43, P-45: "and fails at a call on such a pair" becomes "and stops at an extending object's first instance on such a pair"; decision unchanged. Ground: row 780.
+- C40, C41, P-174: old "R-1124 holds where the tree departs: walk loading a numeral type written as a return type, a variable's or a field's type, which it refuses only where a numeral meets it. The tree departs too, with no row, where the numeral coercions of the one library and of many tests call a getter on the four numbers, as `v.asZZ32`, and where the checker and the literals chapter read each of the four as a `ZZ` value wherever it stands (F-342, F-345)."; new "R-1135 holds where the tree departs: walk loading a numeral type written as a static parameter's bound or a `typecase` arm's type. The tree departs too on the compiled path, where a number at a call in a coercion's body runs the declaration that takes it as a `ZZ`, not a more specific one that its conversion reaches (R-1132), and where a numeral at another component's type, whose coercion converts a number that does not fit, is not refused statically (R-1131)."; decision unchanged. Ground: rung G closed R-1124 (`df5948e7b`); rung N's fork N2; R-1131, R-1132, R-1135.
+- C42, P-60, cut: "R-543 and R-551: the compiled checker gives no call an intersection type where any declaration of the family has static parameters, and walk" becomes "R-551: walk"; decision unchanged. Ground: R-543 closed (`da5f70777`).
+- C43, P-45: "and fails at a call on such a pair" becomes "and stops at an extending object's first instance on such a pair"; decision unchanged. Ground: R-780.
 
 ### The orientation update
 

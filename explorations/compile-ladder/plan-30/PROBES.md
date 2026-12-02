@@ -1,4 +1,4 @@
-<!-- The probes of climb batch 30's planner, 2026-11-10, for the record `coordinator/CLIMB-BATCH-30.md`: the base build, a provisional grain size in the one library's parallel range under microGPT's quick checks, row 971's stack, the keys of the briefings, and the disk. Run in a worktree of the planner's own, `/home/user/fortress-p30`, seeded from the base build `/home/user/fortress-base31` (`9a0f69e01a`) and removed after; no suite, stage or build was run in it. -->
+<!-- The probes of climb batch 30's planner, 2026-11-10, for the record `coordinator/CLIMB-BATCH-30.md`: the base build, a provisional grain size in the one library's parallel range under microGPT's quick checks, R-971's stack, the keys of the briefings, and the disk. Run in a worktree of the planner's own, `/home/user/fortress-p30`, seeded from the base build `/home/user/fortress-base31` (`9a0f69e01a`) and removed after; no suite, stage or build was run in it. -->
 
 # Climb batch 30: the planner's probes
 
@@ -48,7 +48,7 @@ What it shows:
 
 Not run: four threads; any other value of the grain; the full checks.
 
-## 3. Row 971's stack
+## 3. R-971's stack
 
 The row's reproducer, `ProjectFortress/compiler_tests/XXXNumeralCoercionSpawnCompiled.fss`, compiled and run in the probe worktree at four threads:
 
@@ -73,4 +73,4 @@ Every key of the record's section 1 went through `explorations/coordinator/tools
 
 ## Not run
 
-A build, a suite, the count stage, the distance stage, or a compiled program other than row 971's reproducer. The two reviews' measurements are cited in the record as findings.
+A build, a suite, the count stage, the distance stage, or a compiled program other than R-971's reproducer. The two reviews' measurements are cited in the record as findings.

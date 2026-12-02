@@ -1,6 +1,6 @@
 # Skeptic, rung M (`rung-integer-minmax`): first judgement
 
-**Verdict: approved, with four required corrections.** The fifteen declarations do what the report says, and only that. The recorded failure is real, was committed before the edit, and reproduces. The test fails on the base and passes on the edit, and the expected failure for the compiled path reproduces with its control. What the rung left unaccounted for: the sibling operators `MAXNUM` and `MINNUM`. `Integral` gives them to the same five types by `self MAX other`, and they keep row 484's tie under `walk`. The specification's `ZZ` declares them beside `MAX` and `MIN`, so they are owed a home-2 test in this batch. The report also calls `TotalComparison`'s three declarations the team's, but climb batch 7 added them. The corrections are in section 12.
+**Verdict: approved, with four required corrections.** The fifteen declarations do what the report says, and only that. The recorded failure is real, was committed before the edit, and reproduces. The test fails on the base and passes on the edit, and the expected failure for the compiled path reproduces with its control. What the rung left unaccounted for: the sibling operators `MAXNUM` and `MINNUM`. `Integral` gives them to the same five types by `self MAX other`, and they keep R-484's tie under `walk`. The specification's `ZZ` declares them beside `MAX` and `MIN`, so they are owed a home-2 test in this batch. The report also calls `TotalComparison`'s three declarations the team's, but climb batch 7 added them. The corrections are in section 12.
 
 Worktree `/home/user/fortress-minmax`, branch `wip/rung-integer-minmax` at `a7df9bfbe`, base `bce66f1fa`. The branch holds four commits by the worker: `d398aef08` (the failing test and its capture), `4eeb9603a` (the edit), `422ba0bd8` and `a7df9bfbe` (the measurements). REPORT.md and record.md are not on the branch because the harness refused the worker's write. I read their texts from the structured result.
 
@@ -68,7 +68,7 @@ The edit is unaffected, because the bodies are the team's `StandardTotalOrder` b
 
 **The site count is incomplete.** The report says "the types in the one library that inherit the family from a generic order trait and meet `QQ`'s or `RR64`'s declaration through a conversion are exactly the five integer types, so the fifteen declarations cover every such site." That holds for `MIN`, `MAX` and `MINMAX`. The same five types also inherit `MINNUM` and `MAXNUM` from the generic `Integral`:
 - `opr MINNUM(self, other:I):I = self MIN other` and `opr MAXNUM(self, other:I):I = self MAX other` (`Library/FortressLibrary.fss:661-662`, api `.fsi:470-471`);
-- once a conversion is needed, these meet `QQ`'s `MINNUM` and `MAXNUM` (`:628-631`) in exactly row 484's tie.
+- once a conversion is needed, these meet `QQ`'s `MINNUM` and `MAXNUM` (`:628-631`) in exactly R-484's tie.
 
 The specification's `ZZ` declares both right beside `MAX` and `MIN` (`Specification/basic-lib/basic-integers.tex:263-266`, `:637-640`) and says what they return (`:642-645`, "For all four"). The team's draft does the same (`Library/incomplete/basic/Fortress.Number.fsi:144-147`; the report cites `:144-145` and stops one line short of `MAXNUM`). Measured in section 9: required corrections 1 and 4.
 
@@ -77,7 +77,7 @@ The specification's `ZZ` declares both right beside `MAX` and `MIN` (`Specificat
 `ProjectFortress/tests/IntegerMinMaxRungM.fss` carries one comment line (`:4`, a pointer to REPORT.md) and no provenance in the source.
 
 What it exercises:
-- `b MAX 1`, `b MIN 1` and `b MINMAX 1` for a `ZZ64` and a `ZZ` (the refusals of row 484);
+- `b MAX 1`, `b MIN 1` and `b MINMAX 1` for a `ZZ64` and a `ZZ` (the refusals of R-484);
 - `1 MAX b`, and a negative `ZZ64` against a numeral in both directions;
 - eight mixed-variable calls, which reach the own declarations of `ZZ64`, `NN64` and `ZZ` through a conversion.
 
@@ -105,14 +105,14 @@ No competing declaration changes what the rung should do.
 ## 7. The record fragment (check 8)
 
 **The ledger notes.**
-- Rows 484, 442 and 430 exist (`explorations/fortress-gap-ledger.md`). The notes append and renumber nothing.
-- Row 484's new status follows row 421's form.
-- The row 430 note matches `probes/order/`: the base names each order in 4 of 8 runs for `XXXInheritedOverload`, and 6 against 2 for `XXXCoercionTupleOverloadRungC`; the edit gives 8 against 0 and 6 against 2.
+- R-484, R-442 and R-430 exist (`explorations/fortress-gap-ledger.md`). The notes append and renumber nothing.
+- R-484's new status follows R-421's form.
+- The R-430 note matches `probes/order/`: the base names each order in 4 of 8 runs for `XXXInheritedOverload`, and 6 against 2 for `XXXCoercionTupleOverloadRungC`; the edit gives 8 against 0 and 6 against 2.
 
 **The FACTS line.** It is true as far as it goes, and a reader can check it. It sits under "Landed semantics" after "The one library's number tower is flat" (`FACTS.md:115`). Three things must change (required corrections 2 and 4):
 - It presents `TotalComparison` as the model. It must present the team's `StandardTotalOrder` bodies and the team's per-type device.
 - It must say that `MAXNUM` and `MINNUM` keep the tie.
-- Row 484's closing note and the handover line must say the same about `MAXNUM` and `MINNUM`.
+- R-484's closing note and the handover line must say the same about `MAXNUM` and `MINNUM`.
 
 **The gather notes** (re-anchoring for rung T, Part IV, the risen distance rows) are accurate.
 
@@ -172,17 +172,17 @@ I wrote 37 one-call programs the worker did not write (`probes/skeptic/make-prog
 
 In each, the candidates are `Integral`'s `MAXNUM`, as `(Integral[\ZZ64\],ZZ64)->ZZ64` at `FortressLibrary.fss:662`, and `QQ`'s at `:630` (`walk-edit/MaxnumNumZZ64.txt`). The controls `b MAXNUM 1` for a `ZZ32` and `w MAXNUM y` for two `ZZ64`s answer.
 
-In a second sandbox, `tmp/skfix`, I added only `ZZ64`'s own `MINNUM` and `MAXNUM` in `Integral`'s body form (`probes/skeptic/fix-diff.txt`). There the three `ZZ64` calls answer `3 : ZZ64`, `1 : ZZ64` and `4 : ZZ64` (`walk-fix/`). So the defect and its cure are row 484's, and the specification settles the answer as it does for `MAX`: `basic-integers.tex:265-266` and `:642-645`, with `conversions-coercions.tex:533-553` and the Meet Rule, `advanced/overloading.tex:224-235`.
+In a second sandbox, `tmp/skfix`, I added only `ZZ64`'s own `MINNUM` and `MAXNUM` in `Integral`'s body form (`probes/skeptic/fix-diff.txt`). There the three `ZZ64` calls answer `3 : ZZ64`, `1 : ZZ64` and `4 : ZZ64` (`walk-fix/`). So the defect and its cure are R-484's, and the specification settles the answer as it does for `MAX`: `basic-integers.tex:265-266` and `:642-645`, with `conversions-coercions.tex:533-553` and the Meet Rule, `advanced/overloading.tex:224-235`.
 
-Decision 2 names `MIN`, `MAX` and `MINMAX`, and an edit beyond the fifteen is a stop the record reserves for M. So this is home 2 in this batch: required correction 1, recommended row 1, and a point for Pavol.
+Decision 2 names `MIN`, `MAX` and `MINMAX`, and an edit beyond the fifteen is a stop the record reserves for M. So this is home 2 in this batch: required correction 1, recommended R-1, and a point for Pavol.
 
 **Walk on the edit against the compiled run (the prelude).** They agree on 12 programs, two of them by refusing on both paths: the control, `NN32`/`NN32`, `NN64`/`NN64`, `NN64`/`ZZ64`, `ZZ32`/`ZZ64`, `ZZ`/`ZZ64` both ways, the `ZZ64` numeral 3000000000, the two equal-value `ZZ64` calls, and both `RR64` refusals. They diverge on 12. Under rule 4:
-- **`NN32` with `ZZ32`, answering `ZZ` compiled and `ZZ64` under walk** (`EdgeNN32ZZ32Max`, `EdgeNN32ZZ32Min`, `EqualNN32ZZ32Minmax`). The specification settles it for `walk` (`basic-integers.tex:25`). This is row 442's face, repaired at the switch-over, and gated by the rung's `XXXMaxNN32IntoZZ64RungM`. That is the fourth outcome, handled.
-- **`z MAX 3000000000` for a `ZZ32`** dies compiled at run time with "Not in range for ZZ32: 3000000000", and **`w MAX 100000000000000000000`** with "Not in range for ZZ64". Walk answers at `ZZ64` and `ZZ`, which is what the numeral tie rule of the conversion judgement reads by magnitude (POSITIONS 2026-09-28, decision 1). The specification settles it against the compiled run (`Specification/basic/expressions/literals.tex:83-86`). It is row 325's defect, outside this rung's scope; recommended row 2 is a note on row 325.
+- **`NN32` with `ZZ32`, answering `ZZ` compiled and `ZZ64` under walk** (`EdgeNN32ZZ32Max`, `EdgeNN32ZZ32Min`, `EqualNN32ZZ32Minmax`). The specification settles it for `walk` (`basic-integers.tex:25`). This is R-442's face, repaired at the switch-over, and gated by the rung's `XXXMaxNN32IntoZZ64RungM`. That is the fourth outcome, handled.
+- **`z MAX 3000000000` for a `ZZ32`** dies compiled at run time with "Not in range for ZZ32: 3000000000", and **`w MAX 100000000000000000000`** with "Not in range for ZZ64". Walk answers at `ZZ64` and `ZZ`, which is what the numeral tie rule of the conversion judgement reads by magnitude (POSITIONS 2026-09-28, decision 1). The specification settles it against the compiled run (`Specification/basic/expressions/literals.tex:83-86`). It is R-325's defect, outside this rung's scope; recommended R-2 is a note on R-325.
 - **`u MIN 3000000000` for an `NN32`** answers `3 : NN32` compiled and `3 : ZZ64` under walk. This is the numeral's type, rung Q's in run 2, as the record's section 3 says for M.
-- **`NN64` values above the signed half print `-1` compiled** (`CEdgeNN64NN32Max`; `CPrintNN64` with no `MAX` at all). This is row 326, an existing row.
-- **`z MAX 2.5` for a `ZZ32`** is refused compiled. This is row 442's `ZZ32`-into-`RR64` face, an existing row.
-- **The three generic programs** are refused compiled, "Could not check call to operator MAX ... not applicable to an argument of type (T, T)". The prelude's `StandardTotalOrder` declares no `MIN`, `MAX` or `MINMAX` (`Library/CompilerAlgebra.fsi:16-22`), and `ZZ64`, `NN32` and `NN64` do not extend it (`CompilerBuiltin.fsi:147`, `:273`, `:332`). This is a prelude gap closed by the switch-over; recommended row 3 is a note on row 442.
+- **`NN64` values above the signed half print `-1` compiled** (`CEdgeNN64NN32Max`; `CPrintNN64` with no `MAX` at all). This is R-326, an existing row.
+- **`z MAX 2.5` for a `ZZ32`** is refused compiled. This is R-442's `ZZ32`-into-`RR64` face, an existing row.
+- **The three generic programs** are refused compiled, "Could not check call to operator MAX ... not applicable to an argument of type (T, T)". The prelude's `StandardTotalOrder` declares no `MIN`, `MAX` or `MINMAX` (`Library/CompilerAlgebra.fsi:16-22`), and `ZZ64`, `NN32` and `NN64` do not extend it (`CompilerBuiltin.fsi:147`, `:273`, `:332`). This is a prelude gap closed by the switch-over; recommended R-3 is a note on R-442.
 
 **Threads.** One thread (`FORTRESS_THREADS=1`) for every run. The diff adds pure functional methods and touches no mutable variable, field, atomic block or library state.
 
@@ -212,7 +212,7 @@ One quiet effect remains: a result that was a `QQ` is now an integer. Code that 
 - 326 (signed rendering, compiled);
 - 391 (the compiled checker picks one of two coercion candidates).
 
-None changes what this rung should do. No row covers `MAXNUM`/`MINNUM` on the integer types (rows 399 and 440 mention them for `BIG` operators and `QQ`'s `0/0`).
+None changes what this rung should do. No row covers `MAXNUM`/`MINNUM` on the integer types (R-399 and R-440 mention them for `BIG` operators and `QQ`'s `0/0`).
 
 **Sibling sites.**
 - The widths are all covered for the family.
@@ -227,7 +227,7 @@ None changes what this rung should do. No row covers `MAXNUM`/`MINNUM` on the in
 
 No landed text contradicts a decision. The FACTS line's "the family" must not be read as covering `MAXNUM`/`MINNUM`, which the specification groups with `MAX` and `MIN` (required correction 4).
 
-**The comparison's changed outputs.** The 19 changed files are the 17 files that vary on their own and row 430's two (`probes/passes/compare-normalised.txt`). The base names both orders from run to run (`probes/order/order-repeat-base-*.txt`), so by POSITIONS 2026-09-26, rung D's stop, these are row 430's and not a stop.
+**The comparison's changed outputs.** The 19 changed files are the 17 files that vary on their own and R-430's two (`probes/passes/compare-normalised.txt`). The base names both orders from run to run (`probes/order/order-repeat-base-*.txt`), so by POSITIONS 2026-09-26, rung D's stop, these are R-430's and not a stop.
 
 **The microGPT checks.** Both print 40 of 40 on the base and the edit, with identical printed values (`probes/mg/mg-compare.txt`).
 
@@ -254,39 +254,39 @@ No landed text contradicts a decision. The FACTS line's "the family" must not be
    - Make the team's `StandardTotalOrder` bodies (`FortressLibrary.fss:285-288`), `QQ` (`:582-587`) and the compiler library the precedent followed, with `TotalComparison` named as the revival's restatement of the same bodies.
 3. **The provenance block's deviation line.** It must say that the specification's `ZZ` lists `MAX`, `MIN`, `MAXNUM` and `MINNUM` and no `MINMAX` (`Specification/basic-lib/basic-integers.tex:263-266`), not "only `MAX` and `MIN`". Widen section 3's draft citation to `Library/incomplete/basic/Fortress.Number.fsi:144-147`.
 4. **The site count and the record lines must name the sibling that is left.** Update each of:
-   - REPORT.md sections 3 and 10: add `Integral`'s `MINNUM` and `MAXNUM` (`Library/FortressLibrary.fss:661-662`, api `.fsi:470-471`), inherited by the five types, which keep row 484's tie with `QQ`'s (`:628-631`). Cite the five refusals, before and after (`probes/skeptic/differential.txt`), and their home (correction 1).
+   - REPORT.md sections 3 and 10: add `Integral`'s `MINNUM` and `MAXNUM` (`Library/FortressLibrary.fss:661-662`, api `.fsi:470-471`), inherited by the five types, which keep R-484's tie with `QQ`'s (`:628-631`). Cite the five refusals, before and after (`probes/skeptic/differential.txt`), and their home (correction 1).
    - The FACTS line: add one sentence that `MAXNUM` and `MINNUM` still stop with "Ambiguous coercion".
-   - Row 484's closing note: point to the new row.
-   - The handover line: say row 484 is closed for `MIN`, `MAX` and `MINMAX` only.
+   - R-484's closing note: point to the new row.
+   - The handover line: say R-484 is closed for `MIN`, `MAX` and `MINMAX` only.
 
 **Recommended rows** (the gather opens or refuses each):
 
 1. A new row. Claim: under `walk`, `MAXNUM` and `MINNUM` over the integer types stop with "Ambiguous coercion" once a conversion is needed:
    - `b MAXNUM 1` and `b MINNUM 1` for a `ZZ64`, `b MAXNUM 1` for a `ZZ`, `w MAXNUM z` for a `ZZ64` and a `ZZ32`, and `v MAXNUM u` for an `NN64` and an `NN32`;
-   - the candidates are `Integral`'s `MAXNUM`/`MINNUM` at `(Integral[\ZZ64\], ZZ64)` (`Library/FortressLibrary.fss:661-662`) and `QQ`'s (`:628-631`), incomparable for the reason row 484 gives.
+   - the candidates are `Integral`'s `MAXNUM`/`MINNUM` at `(Integral[\ZZ64\], ZZ64)` (`Library/FortressLibrary.fss:661-662`) and `QQ`'s (`:628-631`), incomparable for the reason R-484 gives.
 
    The rest of the row:
    - status NEGATIVE-VERIFIED;
-   - class: library gap, as row 484;
+   - class: library gap, as R-484;
    - spec: `Specification/basic-lib/basic-integers.tex:265-266` with `:637-645`, `Specification/basic/conversions-coercions.tex:533-553`, and `Specification/advanced/overloading.tex:224-235`;
    - reproducer: `compile-ladder/rung-integer-minmax/probes/skeptic/walk/Maxnum*.fss` and `MinnumNumZZ64.fss`, with `walk-base/` and `walk-edit/`;
    - repair: the same device, each integer type's own `MINNUM` and `MAXNUM` (`walk-fix/`, `fix-diff.txt`);
    - home 2: required correction 1.
-2. A note on row 325:
+2. A note on R-325:
    - Through `MAX` on the compile path, `z MAX 3000000000` for a `ZZ32` compiles and dies at run time with "Not in range for ZZ32: 3000000000". So does `w MAX 100000000000000000000` for a `ZZ64`, with "Not in range for ZZ64". The checker takes the narrower type's `MAX` and converts the numeral into it.
    - `walk` answers `3000000000 : ZZ64` and `100000000000000000000 : ZZ`, which the numeral tie rule of the conversion judgement also gives (POSITIONS 2026-09-28, decision 1).
    - Probes: `compile-ladder/rung-integer-minmax/probes/skeptic/compiled-out/CNumeralBigZZ32.txt`, `CNumeralHugeZZ64.txt`, and `walk-edit/NumeralBigZZ32.txt`, `NumeralHugeZZ64.txt`.
-3. A note on row 442 (or a new row):
+3. A note on R-442 (or a new row):
    - The prelude's `StandardTotalOrder` (`Library/CompilerAlgebra.fsi:16-22`) declares no `MIN`, `MAX` or `MINMAX`, and `ZZ64`, `NN32` and `NN64` do not extend it (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:147`, `:273`, `:332`).
    - So `bigger[\T extends StandardTotalOrder[\T\]\](a: T, c: T): T = a MAX c` is refused on the compile path, with "Could not check call to operator MAX ... not applicable to an argument of type (T, T)". `walk` answers `7 : ZZ64` and `7 : NN32`.
    - Probes: `compile-ladder/rung-integer-minmax/probes/skeptic/compiled-out/CGeneric*.txt` and `walk-edit/Generic*.txt`.
-   - Closed by the switch-over. Its gated home, as row 442's other faces have, would be an `XXX` `compile` test with `compile_err_contains=Could not check call to operator MAX`.
+   - Closed by the switch-over. Its gated home, as R-442's other faces have, would be an `XXX` `compile` test with `compile_err_contains=Could not check call to operator MAX`.
 
 **For Pavol:**
 
 1. **Whether the integer types get their own `MAXNUM` and `MINNUM`, and in which batch.** Decision 2 names `MIN`, `MAX` and `MINMAX` (POSITIONS 2026-09-28, the two decisions of the conversion judgement). But:
    - the specification's `ZZ` declares `MAXNUM` and `MINNUM` beside them (`Specification/basic-lib/basic-integers.tex:263-266`, `:637-645`), and so does the team's draft (`Library/incomplete/basic/Fortress.Number.fsi:144-147`);
-   - under `walk` they keep row 484's tie (`probes/skeptic/differential.txt`), and the same device repairs it (`probes/skeptic/walk-fix/`).
+   - under `walk` they keep R-484's tie (`probes/skeptic/differential.txt`), and the same device repairs it (`probes/skeptic/walk-fix/`).
 
    Ten declarations would complete it. Rung Q in run 2 meets `b MAXNUM 1` once numerals switch, and batch 7b's rung L owns the neighbouring generic headers.
 

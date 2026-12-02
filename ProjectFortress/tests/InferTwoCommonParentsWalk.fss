@@ -1,4 +1,4 @@
-(* A generic call whose arguments share two unrelated minimal supertypes runs at the type parameter's bound under walk (ledger row 555). *)
+(* A generic call whose arguments share two unrelated minimal supertypes runs at the type parameter's bound under walk (ledger R-555). *)
 component InferTwoCommonParentsWalk
 export Executable
 

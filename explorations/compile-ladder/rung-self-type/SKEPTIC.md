@@ -8,7 +8,7 @@ Verdict: **approved**, with one fix of the change and four corrections, none con
 
 ## 1. What I checked, and what it rests on
 
-1. **The tables, against the worker's files.** `tmp/rung-self-type/distance-postedit.txt` holds "#total 55", "#seconds 1552 FortressLibrary 847"; `explorations/coordinator/tools/distance/compare.sh explorations/compile-ladder/climb-batch-13b/gate/distance.txt tmp/rung-self-type/distance-postedit.txt` prints "DISTANCE DOWN 85 -> 55 (-30)", "class S1 29 -> 0 (-29)", "class R4 1 -> 0 (-1)", "class BR 4 -> 3 (-1)", "class OT 16 -> 17 (+1)". `tmp/rung-self-type/checker-count-postedit.txt` holds "#total 1", and its diff against `climb-batch-13b/gate/checker-count.txt` is empty. My own comparison of the run's `errors.tsv` with `explorations/compile-ladder/gate/distance-sites.tsv`, matched by location and message (a short Python script over the two files), lists 31 rows gone and 1 come. Gone: the 29 (per-site rows 16, 17, 20-27, 31, 34, 36-39, 54-60, 70-75), row 76 (`FortressLibrary.fss:130`, BR, row 488's site) and row 78 (`:688`). Come: `:688` only, as "Right-hand side has type (Integral[\I\] & {I}), but declared type is ZZ.". This agrees with the report's section 4.
+1. **The tables, against the worker's files.** `tmp/rung-self-type/distance-postedit.txt` holds "#total 55", "#seconds 1552 FortressLibrary 847"; `explorations/coordinator/tools/distance/compare.sh explorations/compile-ladder/climb-batch-13b/gate/distance.txt tmp/rung-self-type/distance-postedit.txt` prints "DISTANCE DOWN 85 -> 55 (-30)", "class S1 29 -> 0 (-29)", "class R4 1 -> 0 (-1)", "class BR 4 -> 3 (-1)", "class OT 16 -> 17 (+1)". `tmp/rung-self-type/checker-count-postedit.txt` holds "#total 1", and its diff against `climb-batch-13b/gate/checker-count.txt` is empty. My own comparison of the run's `errors.tsv` with `explorations/compile-ladder/gate/distance-sites.tsv`, matched by location and message (a short Python script over the two files), lists 31 rows gone and 1 come. Gone: the 29 (per-site R-16, R-17, R-20, R-21, R-22, R-23, R-24, R-25, R-26, R-27, R-31, R-34, R-36, R-37, R-38, R-39, R-54, R-55, R-56, R-57, R-58, R-59, R-60, R-70, R-71, R-72, R-73, R-74, R-75), R-76 (`FortressLibrary.fss:130`, BR, R-488's site) and R-78 (`:688`). Come: `:688` only, as "Right-hand side has type (Integral[\I\] & {I}), but declared type is ZZ.". This agrees with the report's section 4.
 2. **Test first, in the worker's transcript** (`agent-a07c4afccdaa490de.jsonl`). It wrote the nine tests at 00:59:37-01:00:00. Its harness run on the base's code, call `fHPJnY`, ran 01:00:07-01:00:13Z and ended "Tests run: 9,  Failures: 9,  Errors: 0", with the lines recordedFailure quotes. After that run it applied the judgement's patch (`git apply`, call `nrHLq1`, 01:00:30). It then wrote the code: `UF6nxz` at 01:03:38 and `socpeZ` at 01:04:34 (python writes), and `MHfPj1` at 01:03:53 (`sed -i` on `Disambiguator.java`). The first build, `3vw2iL`, started at 01:04:49 and printed "BUILD SUCCESSFUL". The tests passed at 01:07:43 (`vWcyBc`, "OK (9 tests)"). The last run after its last change of code is `ant testQuick` at 01:42:45 (`SdAW9d`): `TEST-RESULTS/fast-compiler` "Tests run: 1127, Failures: 0, Errors: 0, Skipped: 0", "BUILD SUCCESSFUL". The first `XXX` test was shown red on a deliberate fix at 01:08:01 (`awRih4`: "Saw wrong failure. compile"). The order holds.
 3. **The diff against the section, the specification and the decisions.**
    - `FunctionalMethod.java` is the judgement's patch byte for byte: the diff's index line `1efa6cd45..ae6dad884` is the patch's (`explorations/reviews/self-typed-bodies-judgement.md`, "The patch").
@@ -21,7 +21,7 @@ Verdict: **approved**, with one fix of the change and four corrections, none con
 6. **My own programs**, under `tmp/rung-self-type/skeptic/` (section 3).
 7. **The three homes** (section 4).
 8. **The ledger and sibling sites.**
-   - `ledger-find` with my own words ("self type", "self-typed", "F-bound*", "Containment*", "extends Equality", "object expression*", the two class names) finds rows 695, 407, 488, 355, 375, 414 and 570. Row 414 (the declaration rule at a static parameter) and row 570 (object expressions in the overloading check) are not moved.
+   - `ledger-find` with my own words ("self type", "self-typed", "F-bound*", "Containment*", "extends Equality", "object expression*", the two class names) finds R-695, R-407, R-488, R-355, R-375, R-414 and R-570. R-414 (the declaration rule at a static parameter) and R-570 (object expressions in the overloading check) are not moved.
    - For siblings, my scan of every `.fss` and `.fsi` in the tree (`tmp/rung-self-type/skeptic/extenders.py`) lists every declaration that extends one of the 16 self-typed traits of `Library/` at a type other than its own name. Only the trips demo's `generator` extends one at another type (`ProjectFortress/demos/trips.fss:96`). The rest extend at a type parameter: the library's chains, PureList's `List[\E\]` (`Library/PureList.fsi:41`), the two `Containment` mixins, and the team's test copies, `Compiled17ee`, `other_compiler_tests/Gen0.fss` and `not_working_library_tests/MatchErrorBug.fss`. Each of those is bounded by its own trait except `List` and the two mixins.
    - The compiler's prelude declares no F-bound without a clause: `Library/CompilerAlgebra.fsi:16`, `:24` use `comprises T`. So rule (a) changes no prelude body that the code generator compiles.
    - On the other path there is nothing to change: walk reads a self type by its named trait alone (`interpreter/evaluator/EvalType.java:51-53`, `:535-537`).
@@ -29,9 +29,9 @@ Verdict: **approved**, with one fix of the change and four corrections, none con
    - I opened each provenance line with `sed -n`. Each says what its line holds: `climb-batch-13b/gate/distance.txt:16-17` holds the S1 and R4 classes, `var-ref.tex:53-54` the self sentence, `SelfParamDisambiguator.scala:68-69` at the base the clause case, `TypeHierarchyChecker.scala:66-100` at the base `checkObjectExprComprises`, `traits.tex:285-286` the new term, and `changes.tex:3296` the entry.
    - The worker's whole-suite runs are on `7612a9477`'s code, with the verdicts the report quotes.
    - The worker lists every point to report that the rung reaches.
-   - record.md is true as written, but for row 695's bound and the clause wording that I corrected (F3).
+   - record.md is true as written, but for R-695's bound and the clause wording that I corrected (F3).
 10. **Competing declarations.** None of the rung's 9 test components and none of my 4 new test components or 4 apis has a name that occurs elsewhere in the test corpora. The same holds for the new Scala and Java names: `selfParamPosition`, `checkDeclSelfParams`, `checkObjectExprSelfParams`, `selfParamArg`, `selfIndexOf`, `throughBound`, `resolveTrait`, `homeOf` and `selfFromBound` each occur only in the files that declare and call them. The sibling branches' new test files have other names (`git diff --name-only` of `origin/wip/rung-argument-context` and `origin/wip/rung-popl-examples`).
-11. **The failure-mode question.** The rung turns a loud refusal into acceptance and a value. Under rule (a), a body that returns `self` as the self-type parameter now compiles. At run time it answers the receiver when the parameter is a trait type (`SkSelfSuperType`, "cat"). It dies loudly with `VerifyError: Bad return type` when the parameter is an object type (row 695). Both match the specification: the value is the receiver. `resolveTrait` and `sameType` swallow an exception into "no widened self-type parameter", and the body's refusal stays loud.
+11. **The failure-mode question.** The rung turns a loud refusal into acceptance and a value. Under rule (a), a body that returns `self` as the self-type parameter now compiles. At run time it answers the receiver when the parameter is a trait type (`SkSelfSuperType`, "cat"). It dies loudly with `VerifyError: Bad return type` when the parameter is an object type (R-695). Both match the specification: the value is the receiver. `resolveTrait` and `sameType` swallow an exception into "no widened self-type parameter", and the body's refusal stays loud.
 
 ## 2. Findings, and what I did with each
 
@@ -71,12 +71,12 @@ The text said less than the checker does, in two places.
 - **The edits.** `var-ref.tex:70`, `traits.tex:285-286` and `:298-300`, the Appendix I entry's Change item (`changes.tex:3302-3316`) and the decision record now state the checker's rule, with each file's line count kept.
 - **Settled by** P-95, "No discrepancy between the specification and the implementation stays open to confuse a reader" (`explorations/coordinator/POSITIONS.md:95`), and by P-146's "Scala's conformance rule" (`:61`), a rule on self types. The specification builds: "Output written on fortress.pdf (673 pages", and `grep -c "LaTeX Warning: Reference\|LaTeX Warning: Label .* multiply defined\|^! Undefined control sequence" Specification/fortress/fortress.log` prints 0.
 
-### F3, row 695 bounded, a correction (`207eb7f06`, `302aee6d6`)
+### F3, R-695 bounded, a correction (`207eb7f06`, `302aee6d6`)
 
 The compiled body that returns `self` dies only when the self-type parameter is an object type.
 
 - **Evidence.** My `SkSelfSuperType` declares `trait Animal extends Shape[\Animal\]` and `object Cat extends { Animal, Shape[\Animal\] }`, and runs `twin(Cat)`. On the new code it compiles, and `bin/fortress run SkSelfSuperType` prints "cat", "PASS". `SkSelfTwoLevel`, with the parameter at the object `Q`, dies with "java.lang.VerifyError: Bad return type".
-- **The edits.** The Appendix I Effect item (`changes.tex:3375-3379`), record.md's FACTS entry and its Revival change, and row 695's note now say so.
+- **The edits.** The Appendix I Effect item (`changes.tex:3375-3379`), record.md's FACTS entry and its Revival change, and R-695's note now say so.
 - **Also in record.md.** The rule (b) line now says that a trait stands as its self type, and the test lists name the api tests.
 
 ### F4, the library's own shape as tests, a correction (`63e507ba4`)
@@ -91,7 +91,7 @@ On the base's code, `old-fortress.sh /home/user/fortress-base14 tmp/rung-self-ty
 
 ### Not a finding of this rung
 
-- On both paths' old and new code, `"<" x.tag ">"` prints `<a>` under walk and `< a >` compiled. That is row 76.
+- On both paths' old and new code, `"<" x.tag ">"` prints `<a>` under walk and `< a >` compiled. That is R-76.
 - An abstract getter in an api and its component gives "Unmatched declarations ... Asbtract method tag" on the old and the new code alike (`SkGet`, `SkGetPlain`). It is not the rung's.
 
 ## 3. My programs: old against new, on both paths
@@ -101,13 +101,13 @@ Each was compiled with the new code (`FORTRESS_CACHES=<copy of the worktree's ca
 | program | compiled, new | compiled, old | walk, new and old |
 |---|---|---|---|
 | `SkSelfLocal` (`self` bound to locals, a dotted body, a body returning the trait type) | compiles; run prints `< a >`, `b`, `c`, `PASS` | the same | `<a> b c PASS`, identical |
-| `SkSelfTwoLevel` (a mixin of a mixin in one component) | compiles; run dies, `VerifyError: Bad return type` (row 695) | "Function body has type Sub[\T\], but declared return type is T." and the same for `Sub2` | `qq PASS`, identical |
+| `SkSelfTwoLevel` (a mixin of a mixin in one component) | compiles; run dies, `VerifyError: Bad return type` (R-695) | "Function body has type Sub[\T\], but declared return type is T." and the same for `Sub2` | `qq PASS`, identical |
 | `SkSelfTwoLevelBad` | "Bad extends Sub2[\Q\], whose self parameter is Q, but Bad is not a subtype of Q." | accepted | `PASS`, identical |
 | `SkSelfGenericOther` (`trait G[\T\] extends Shape[\G[\ZZ32\]\]`) | "G[\T\] extends Shape[\G[\ZZ32\]\], whose self parameter is G[\ZZ32\], but G[\T\] is not a subtype of G[\ZZ32\]." | accepted | `PASS`, identical |
 | `SkSelfSuperType` (the parameter at a trait type; a generic object at its own instantiation) | compiles; run prints `cat`, `PASS` | "Function body has type Shape[\S\], but declared return type is S." | `cat PASS`, identical |
 | `SkSelfComprisesOther` | accepted | accepted | `PASS`, identical |
 | `SkSelfMixinComprises` (a mixin with a `comprises` clause) | rule (b)'s "Foo[\T\] extends Shape[\T\], whose self parameter is T, but Foo[\T\] is not a subtype of T." beside the clause's error | the clause's error only | — |
-| `SkSelfObjExprInTrait` (an object expression at `Shape[\S\]` in the trait's own body) | "An object expression extends Shape[\S\], whose self parameter is S, but the object expression is not a subtype of S." | `CompilerError: Can't compile ObjectExpr` (row 375) | `PASS`, identical |
+| `SkSelfObjExprInTrait` (an object expression at `Shape[\S\]` in the trait's own body) | "An object expression extends Shape[\S\], whose self parameter is S, but the object expression is not a subtype of S." | `CompilerError: Can't compile ObjectExpr` (R-375) | `PASS`, identical |
 | `xunit/SkMixUse` (a mixin across an api, and a mixin of it) | accepted | "Function body has type Sub2[\T\], but declared return type is T." | `PASS`, identical |
 | `xunit/SkMixUseBad` | "Bad extends SkMixApi.Sub[\Q\], whose self parameter is Q, but Bad is not a subtype of Q." | accepted | `PASS`, identical |
 | `chain/SkChUse` (three apis) | worker's code: refused (F1); after the fix: accepted | — | — |
@@ -117,9 +117,9 @@ No program touches mutable state, a field write, an `atomic` block or a library'
 ## 4. The defects and their homes
 
 - **The 29 bodies, and the unsound extenders.** Home 1, as the report says.
-- **Row 695.** Home 2: the worker's `SelfTypeReturnSelfRunLink.test` and `XXXSelfTypeReturnSelfRun.test`. F3 bounds the note.
-- **The trips demo's `generator`.** Home 3: a ledger row only (row 710), since no gated test reads the demo under the checker and walk cannot observe it. The demo's `CMP` is at `generator` (`ProjectFortress/demos/trips.fss:100`), so the slip is the extends clause's.
-- **PureList's `List[\E\]`.** A note on row 355, as the report says.
+- **R-695.** Home 2: the worker's `SelfTypeReturnSelfRunLink.test` and `XXXSelfTypeReturnSelfRun.test`. F3 bounds the note.
+- **The trips demo's `generator`.** Home 3: a ledger row only (R-710), since no gated test reads the demo under the checker and walk cannot observe it. The demo's `CMP` is at `generator` (`ProjectFortress/demos/trips.fss:100`), so the slip is the extends clause's.
+- **PureList's `List[\E\]`.** A note on R-355, as the report says.
 - **F1, the order-dependent false refusal.** Home 1: fixed, with `SelfTypeMixinChain`.
 
 ## 5. Where I differ from the worker's account

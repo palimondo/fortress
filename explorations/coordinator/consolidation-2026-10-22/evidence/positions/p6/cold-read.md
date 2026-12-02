@@ -7,10 +7,10 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` and its perm
 - **Decided:** On `ZZ32`, `ZZ64`, `NN32` and `NN64`, `LSHIFT` and `RSHIFT` are plain bit shifts: bits shifted out are dropped with no `IntegerOverflow`. A count of the width or more gives 0 (or -1 for `RSHIFT` of a negative signed value); a negative count shifts the other way. The count can be of any integer type, and the shift is done at the width of the left operand. On `ZZ`, `shift(x, k)` is exact: ⌊x·2^k⌋ for any k. On the compiled path a fixed-width shift is done on the JVM's `int` or `long`, never by going through `ZZ`, for speed.
 - **Applies:** Both paths, the fixed-width types for `LSHIFT`/`RSHIFT`, `ZZ` for `shift`. Built under walk entirely; built on the compiled path only for `ZZ32` and `ZZ64` with a count of the same type as the value.
 - **Requires:** A worker must not raise `IntegerOverflow` from a fixed-width shift, must not route a compiled fixed-width shift through `ZZ`, and must not repair the compiler's prelude for the missing cases before the switch-over (P-38).
-- **Unfinished:** At the switch-over: compiled `NN32`/`NN64` shifts (refused today, row 442); `shift` on the compiled path (row 383); a count of another type than the value's on the compiled path, which today is either refused or, for a `ZZ64` count on a `ZZ32` value, computed at 64 bits (row 381).
+- **Unfinished:** At the switch-over: compiled `NN32`/`NN64` shifts (refused today, R-442); `shift` on the compiled path (R-383); a count of another type than the value's on the compiled path, which today is either refused or, for a `ZZ64` count on a `ZZ32` value, computed at 64 bits (R-381).
 - **Could not resolve:**
   - Whether `LSHIFT`/`RSHIFT` exist on `ZZ` at all, and whether `shift` exists on the fixed-width types: the entry gives each operator only for one group of types. Unclear wording (scope).
-  - "`shift` (row 383)" in the still-to-build list: I read it as `ZZ`'s `shift` on the compiled path, but the entry does not say which type or path. Unclear wording.
+  - "`shift` (R-383)" in the still-to-build list: I read it as `ZZ`'s `shift` on the compiled path, but the entry does not say which type or path. Unclear wording.
   - "a count of another type, which the compiled path refuses, or for a `ZZ64` count on a `ZZ32` computes at 64 bits": the second clause has no subject; I read it as "or, for a `ZZ64` count on a `ZZ32` value, the compiled path computes at 64 bits", but it took two passes. Unclear wording.
   - "as in every peer language": which languages are the peers is not said; harmless.
 
@@ -19,10 +19,10 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` and its perm
 - **Decided:** `GCD` and `LCM` always return a nonnegative value (`0 GCD -4` is 4, `1 LCM -5` is 5). `LCM` raises `IntegerOverflow` when the least common multiple does not fit the type (on `ZZ32`, `(2^31 - 1) LCM 2` raises). Reason: the specification says both results are nonnegative, and its general rule raises `IntegerOverflow` for an integer result that does not fit.
 - **Applies:** Both paths. Built under walk on the five integer types (I take these as `ZZ32`, `ZZ64`, `NN32`, `NN64`, `ZZ`); built on the compiled path on `ZZ32` and `ZZ64` only.
 - **Requires:** Implement and test the sign and overflow rule as stated; no prelude work for the other compiled types before the switch-over.
-- **Unfinished:** `GCD` and `LCM` on the compiled path's other integer types, at the switch-over; row 442 records those missing on `NN32` and `NN64`.
+- **Unfinished:** `GCD` and `LCM` on the compiled path's other integer types, at the switch-over; R-442 records those missing on `NN32` and `NN64`.
 - **Could not resolve:**
   - Whether `GCD` can raise: on `ZZ32`, the GCD of the most negative value and 0 (or itself) is 2^31, which does not fit. The entry names only `LCM` as raising, while P-71 lists a guard in `GCD`. Unclear wording (the two entries read two ways together).
-  - "the compiled path's other integer types": `NN32` and `NN64` have row 442; whether `ZZ` on the compiled path is also missing, and which row holds it, is not said. Unclear wording.
+  - "the compiled path's other integer types": `NN32` and `NN64` have R-442; whether `ZZ` on the compiled path is also missing, and which row holds it, is not said. Unclear wording.
   - "the five integer types" is not listed in the entry; I took it from the skill's list of number types. Minor.
 
 ## P-71, "An overflow guard tests for the type's most negative value, not for `a = -a`"
@@ -58,7 +58,7 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` and its perm
 
 - **Decided:** `NN32` is to coerce into `RR64` implicitly, because every `NN32` value converts exactly, and P-74's rule makes a conversion that fits implicit. How to build it is not decided.
 - **Applies:** Mixed-type arithmetic involving `NN32` and the floats, on both paths. Not built.
-- **Requires:** Do not build the coercion until the curator chooses how (PLAN, "Pavol's answers, in the order they are needed", item 37; review-queue item 21). Meanwhile, `ZZ32` with `NN32` resolves to `ZZ64` under P-74's narrowest-common-type rule (row 575).
+- **Requires:** Do not build the coercion until the curator chooses how (PLAN, "Pavol's answers, in the order they are needed", item 37; review-queue item 21). Meanwhile, `ZZ32` with `NN32` resolves to `ZZ64` under P-74's narrowest-common-type rule (R-575).
 - **Unfinished:** The coercion itself, and the curator's choice of how to avoid the ambiguity it creates: with it, an operator declared on both `RR64` and `ZZ64` becomes ambiguous for a `ZZ32` with an `NN32`, since both arguments then coerce into both, and neither result type coerces into the other.
 - **Could not resolve:**
   - "since neither of the two types coerces into the other": the nearest pair is `RR64` and `ZZ64`, but `ZZ32` and `NN32` are also two types of which neither coerces into the other. I read it as `RR64` and `ZZ64` (that is what makes P-74's "narrowest" fail), but the referent can be read both ways. Unclear wording.
@@ -71,7 +71,7 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` and its perm
 - **Decided:** A numeral's type is `IntLiteral`, and each number type declares a conversion from it, following the compiler's prelude's working design in place of the specification's unfinished numeral types. It is done in two halves: the interpreter's library now, walk later, because walk without static types would type a list of numerals as a list of `IntLiteral`, having no declared type to convert to.
 - **Applies:** The library half is built: the interpreter's library declares `IntLiteral`, conversions into `ZZ32`, `ZZ64`, `NN32`, `NN64`, `ZZ`, `QQ` and `RR64`, and `IntLiteral`'s own arithmetic. Walk's output is unchanged: it still types a numeral `ZZ32`, or `ZZ64` or `ZZ` when it does not fit.
 - **Requires:** Do not switch walk's numeral typing to `IntLiteral` before walk has the checker's static types; until then, live with the listed walk gaps (e.g. write `unsigned(5)` for an `NN32`, as `tests-writing.md` says).
-- **Unfinished:** Walk's half, in the step that gives walk the checker's static types (PLAN, phase 4). Waiting with it: a numeral matched as `ZZ32` in a `typecase` or overload (row 79); a numeral bound at `NN32`, `NN64`, or an out-of-range `RR64` (rows 454, 443); a `nat` parameter used as a value (row 486); coercion through tuple and varargs parameters (rows 395, 511).
+- **Unfinished:** Walk's half, in the step that gives walk the checker's static types (PLAN, phase 4). Waiting with it: a numeral matched as `ZZ32` in a `typecase` or overload (R-79); a numeral bound at `NN32`, `NN64`, or an out-of-range `RR64` (R-454, R-443); a `nat` parameter used as a value (R-486); coercion through tuple and varargs parameters (R-395, R-511).
 - **Could not resolve:**
   - "each number type converts from" `IntLiteral`, but the built list omits `RR32`, one of the skill's number types. Whether `RR32` is still to build or excluded is not said. Unclear wording.
   - "the step of the switch-over that gives walk the checker's static types": the skill defines the switch-over as the compiled path moving onto the interpreter's library; this entry makes it a sequence of steps that also gives walk static types. That walk gets static types at all is new to me and not in the skill. Concept I lack (the plan's phases).
@@ -95,7 +95,7 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` and its perm
 - **Requires:** Write the static argument on a generator-form `SUM`/`PROD` whose element type nothing fixes; do not reintroduce a `Number` catch-all or `BIG MAXN`/`MINN`/`MINMAXN`; do not give `MAX`/`MIN` an identity.
 - **Unfinished:** Nothing in the entry. The skill's `library.md` names open rows on the same design (731: the checker refuses a call without the static argument; 716: an empty `SUM` with no static argument and no declared type gives the integer 0 whatever the body's type; 436: `CastError` for a non-number static argument) that the entry's "Built" does not mention.
 - **Could not resolve:**
-  - "where nothing at the call fixes the element type": whether a declared type that receives the value counts as fixing it. The skill says write it there too (the checker refuses otherwise, row 731), while walk uses the declared type. The entry reads both ways. Unclear wording.
+  - "where nothing at the call fixes the element type": whether a declared type that receives the value counts as fixing it. The skill says write it there too (the checker refuses otherwise, R-731), while walk uses the declared type. The entry reads both ways. Unclear wording.
   - `DOT`: what it is (a dot product big operator? an infix operator?) is not in the entry or the skill. Concept I lack.
   - `BIG MAXN`, `BIG MINN`, `BIG MINMAXN`: what they did, and what replaces them, is not said. Concept I lack.
   - Whether an empty `BIG MIN` also raises `EmptyReduction`: the entry names only `BIG MAX`; I assume yes. Minor.

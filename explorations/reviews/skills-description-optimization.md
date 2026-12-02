@@ -133,7 +133,7 @@ Should trigger:
 
 - [train] 3/3: you were just compacted. boot up and tell me what's in flight before you do anything else
 - [train] 3/3: the batch 11 workflow finished about 10 minutes ago. read its result and tell me what I need to decide. keep it short, I'm on my phone
-- [test] 3/3: Brief an Opus worker to trace why row 424 of the gap ledger fails under the compiled checker, and give me your token estimate before you launch it.
+- [test] 3/3: Brief an Opus worker to trace why R-424 of the gap ledger fails under the compiled checker, and give me your token estimate before you launch it.
 - [test] 3/3: can you take this one yourself or does it need my yes: the worker wants to change the spec's wording in section 7.4 so it matches what the interpreter does
 - [train] 3/3: The worker's report says it chose to keep the old overload rule instead of the one in the paper. How does that reach me: asked first, landed and listed for review, or does it hold the work?
 - [train] 3/3: Should the judgement on P1's F-bounded question run on Fable now, or do you need to ask me first? Usage is at 48% for all models this week.

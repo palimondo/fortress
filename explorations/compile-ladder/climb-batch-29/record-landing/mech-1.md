@@ -116,9 +116,9 @@ P-175: rewritten
 `python3 /home/user/fortress/explorations/coordinator/tools/record-landing/../ledger-clarity/apply.py /home/user/fortress-landing-29/tmp/rows.BWoXc7 --root /home/user/fortress-landing-29`, exit 1.
 
 ```
-row 893: rewritten (1031 characters); its earlier line is in fortress-gap-ledger-history.md
-row 961: rewritten (1041 characters); its earlier line is in fortress-gap-ledger-history.md
-row 965: rewritten (956 characters); its earlier line is in fortress-gap-ledger-history.md
+R-893: rewritten (1031 characters); its earlier line is in fortress-gap-ledger-history.md
+R-961: rewritten (1041 characters); its earlier line is in fortress-gap-ledger-history.md
+R-965: rewritten (956 characters); its earlier line is in fortress-gap-ledger-history.md
 refused: rewrite 579
 ledger.py rewrite: the row does not meet the template:
   notes-length: 703 characters; at most 700

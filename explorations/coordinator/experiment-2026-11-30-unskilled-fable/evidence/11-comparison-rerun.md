@@ -40,7 +40,7 @@ Tally: same 2, same but not enforced 2, stronger 1, partial 18, opposite 2, abse
 
 ## Notes on the rows
 
-**Row 2, size limits.** Three limits are stated.
+**R-2, size limits.** Three limits are stated.
 
 - A FACTS entry is kept "near 600 characters. This is a check, not a cap". The median entry is 1,198 bytes and the longest 4,330. On 24 November, 299 of 339 entries were over 600.
 - A ledger row is capped at 1,200 characters and its notes at 700. `ledger.py` refuses more, so this one holds.
@@ -48,7 +48,7 @@ Tally: same 2, same but not enforced 2, stronger 1, partial 18, opposite 2, abse
 
 No file has a limit and the whole has none. This is why the verdict is "partial" and not "same, not enforced". The regrowth post-mortem records the curator's words: a FACTS target under 25K was "too aggressive" (27 September), and "the target token count is not the important thing. Important thing is the fidelity of the record" (29 September).
 
-**Row 3, the map.** The name exists; the thing does not. `map/` is the territory map: seven files, 368 KB, assembled on 16 September, printed one section at a time. `compiler.md` warns that "a status or a line number in them can be stale". The design's map is one page that every agent loads.
+**R-3, the map.** The name exists; the thing does not. `map/` is the territory map: seven files, 368 KB, assembled on 16 September, printed one section at a time. `compiler.md` warns that "a status or a line number in them can be stale". The design's map is one page that every agent loads.
 
 Much of that page already exists, in files only the coordinator reads:
 
@@ -56,23 +56,23 @@ Much of that page already exists, in files only the coordinator reads:
 - Where the work stands: `PLAN.md`, "Where we stand", written as pointers.
 - The decisions: 107 POSITIONS entries, averaging 1,100 bytes each, not one line each.
 
-**Row 6, known failures.** There are about 1,100 files named `XXX` under the test folders, programs and `.test` files together. The ledger has 1,171 rows: 531 with a negative or contested status, 523 closed and 117 marked `POSITIVE-VERIFIED`. `landing-check` fails a landing when an `XXX` test vanishes under an open row or a fixed row is not closed. The design has none of this enforcement. The cost is size: the ledger is 908 KB and is read only through queries.
+**R-6, known failures.** There are about 1,100 files named `XXX` under the test folders, programs and `.test` files together. The ledger has 1,171 rows: 531 with a negative or contested status, 523 closed and 117 marked `POSITIVE-VERIFIED`. `landing-check` fails a landing when an `XXX` test vanishes under an open row or a fixed row is not closed. The design has none of this enforcement. The cost is size: the ledger is 908 KB and is read only through queries.
 
-**Row 7, starting context.** By the skill's own example, a fix of walk loads `SKILL.md` and nine parts: 153 KB, about 38,000 tokens. The brief and the record queries come on top. That is at the top of the design's range. The coordinating session is the outlier: 58 KB of entry files, POSITIONS whole, the facts POSITIONS cites, the boot note, the held list and three parts. A full boot cost 590K tokens on 24 November, and on 16 November the session was compacted at 696K of 1M.
+**R-7, starting context.** By the skill's own example, a fix of walk loads `SKILL.md` and nine parts: 153 KB, about 38,000 tokens. The brief and the record queries come on top. That is at the top of the design's range. The coordinating session is the outlier: 58 KB of entry files, POSITIONS whole, the facts POSITIONS cites, the boot note, the held list and three parts. A full boot cost 590K tokens on 24 November, and on 16 November the session was compacted at 696K of 1M.
 
-**Row 8, briefs.** Rung K of climb batch 37 is 1,373 words against the design's 500. It has ten bold parts: the mission, the decisions it builds, what to build in order, the stages, rows, specification, for the landing, files (with a "Not:" list), reserved points and overlaps. So the fixed parts are there in practice, and richer than the design's. `delegating.md` states principles, not parts, and gives no length.
+**R-8, briefs.** Rung K of climb batch 37 is 1,373 words against the design's 500. It has ten bold parts: the mission, the decisions it builds, what to build in order, the stages, rows, specification, for the landing, files (with a "Not:" list), reserved points and overlaps. So the fixed parts are there in practice, and richer than the design's. `delegating.md` states principles, not parts, and gives no length.
 
-**Rows 10 and 13, keeping.** These two are opposite on purpose. A FACTS entry "points to the report section that holds the detail", so the report must stay. The tree holds 287 `REPORT.md` files and 3,377 Markdown files under `explorations/`, and INDEX has 718 lines in 403 KB. The four history files hold 8.2 MB: FACTS 2.8, the ledger 2.7, PLAN 1.7, POSITIONS 1.0. The design says "solved problems are deleted, not marked solved; git history keeps them". Here a fixed row is marked `FIXED` and keeps its number for good. No stage rechecks entries against the code on a schedule; the record-landing workflow checks only what a batch touched.
+**R-10 and R-13, keeping.** These two are opposite on purpose. A FACTS entry "points to the report section that holds the detail", so the report must stay. The tree holds 287 `REPORT.md` files and 3,377 Markdown files under `explorations/`, and INDEX has 718 lines in 403 KB. The four history files hold 8.2 MB: FACTS 2.8, the ledger 2.7, PLAN 1.7, POSITIONS 1.0. The design says "solved problems are deleted, not marked solved; git history keeps them". Here a fixed row is marked `FIXED` and keeps its number for good. No stage rechecks entries against the code on a schedule; the record-landing workflow checks only what a batch touched.
 
-**Row 14.** The rule matches the design: entries carry "no dates, no names of who found what, no 'corrected' or 'superseded' notes". Practice departs. The regrowth post-mortem counts entries that hold a date, batch or rung rising from 90 to 267, and entries with a commit hash from 2 to 28.
+**R-14.** The rule matches the design: entries carry "no dates, no names of who found what, no 'corrected' or 'superseded' notes". Practice departs. The regrowth post-mortem counts entries that hold a date, batch or rung rising from 90 to 267, and entries with a commit hash from 2 to 28.
 
-**Row 16, the card.** This is the closest match. The orientation workflow admits an item by "the wrong default, the correction, the mistake it prevents", which is the design's "wrong form, right form". A regression quiz stands in for the design's test per item. Two differences remain. The design keeps "bugs in this compiler" off the card; `revival-changes.md` carries them, each with its ledger row. And the part is about three times its own budget.
+**R-16, the card.** This is the closest match. The orientation workflow admits an item by "the wrong default, the correction, the mistake it prevents", which is the design's "wrong form, right form". A regression quiz stands in for the design's test per item. Two differences remain. The design keeps "bugs in this compiler" off the card; `revival-changes.md` carries them, each with its ledger row. And the part is about three times its own budget.
 
-**Row 19.** The design could not know two facts. Walk has no static types, and by default `fortress typecheck` checks against the compiler's prelude (F-9), so "type checked and run in the interpreter" is not one step today. Walk also departs from the rules in listed cases, so it cannot be the reference. Here a test asserts the specification's answer, and "no batch compares the printed outputs of the suites' test programs".
+**R-19.** The design could not know two facts. Walk has no static types, and by default `fortress typecheck` checks against the compiler's prelude (F-9), so "type checked and run in the interpreter" is not one step today. Walk also departs from the rules in listed cases, so it cannot be the reference. Here a test asserts the specification's answer, and "no batch compares the printed outputs of the suites' test programs".
 
-**Row 22.** P-33's "microGPT's slice first" is the design's subset idea, applied as the order of work and not as a fallback. The distance and the checker count are both 0 at the last gate, and the ladder is to be rerun after each batch. What is missing is the design's sentence of the form "if the count stalls for four weeks, port those declarations alone".
+**R-22.** P-33's "microGPT's slice first" is the design's subset idea, applied as the order of work and not as a fallback. The distance and the checker count are both 0 at the last gate, and the ladder is to be rerun after each batch. What is missing is the design's sentence of the form "if the count stalls for four weeks, port those declarations alone".
 
-**Row 23.** The design's first question is: "Did your own change make it untrue, as with a bug you fixed? If yes, write nothing." Here a fixed defect leaves a promoted test, a closed row, often a FACTS entry, a report section, and lines in the batch record and its review. The regrowth post-mortem attributes 58% of FACTS's growth to rung commits' draft entries.
+**R-23.** The design's first question is: "Did your own change make it untrue, as with a bug you fixed? If yes, write nothing." Here a fixed defect leaves a promoted test, a closed row, often a FACTS entry, a report section, and lines in the batch record and its review. The regrowth post-mortem attributes 58% of FACTS's growth to rung commits' draft entries.
 
 ## What the present system has that the design has no place for
 

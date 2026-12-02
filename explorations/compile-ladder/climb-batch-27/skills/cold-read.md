@@ -164,11 +164,11 @@ Repair history or detail that changes no action: "still" in revival-changes.md:8
 - Confidence: medium.
 - Fix: restate with the trait named: "or list the library's array trait, `<name>`, in its `excludes` clause."
 
-**R3.** Line 24. "The checker refuses such a pair in one component, but accepts it against the library's `+` (row 918)."
+**R3.** Line 24. "The checker refuses such a pair in one component, but accepts it against the library's `+` (R-918)."
 - Kind: a sentence that reads two ways.
 - Problem: "such a pair in one component" can mean the trait's `+` beside an array-number `+` of the program, or the trait and its use in one component.
 - Confidence: low.
-- Fix: restate: "The checker refuses the trait's `+` beside an array-number `+` of the same component, but accepts it beside the library's (row 918)."
+- Fix: restate: "The checker refuses the trait's `+` beside an array-number `+` of the same component, but accepts it beside the library's (R-918)."
 
 **R4.** Line 48. "So write the bound now only in code that runs under walk or is checked against the interpreter's library."
 - Kind: a sentence that breaks the part's register.
@@ -206,7 +206,7 @@ Repair history or detail that changes no action: "still" in revival-changes.md:8
 - Confidence: low.
 - Fix: restate: "so `(s, 1, 2, 3) = (t, 1, 2, 3)` is `false` for such strings `s` and `t`."
 
-**R10.** Line 61. "Under walk, `=/=` and `assert(x, y, msg)` reach a type's own `=` only if the type extends a library trait that declares `=`, such as `Equality` (row 807). Otherwise write `assert(x = y, msg)`."
+**R10.** Line 61. "Under walk, `=/=` and `assert(x, y, msg)` reach a type's own `=` only if the type extends a library trait that declares `=`, such as `Equality` (R-807). Otherwise write `assert(x = y, msg)`."
 - Kind: detail that the second question finds (a fact stated twice).
 - Problem: `tests-writing.md`:32, changed in the same batch, states the same fact, so the two can drift apart.
 - Confidence: low.
@@ -262,11 +262,11 @@ Repair history or detail that changes no action: "still" in revival-changes.md:8
 
 ### references/tests-writing.md
 
-**T1.** Line 32. "Otherwise they compare by `SEQV`: a value object field by field, any other object by identity (ledger row 807)."
+**T1.** Line 32. "Otherwise they compare by `SEQV`: a value object field by field, any other object by identity (ledger R-807)."
 - Kind: a sentence that reads two ways.
 - Problem: by `revival-changes.md`:7 a sentence that cites a ledger row states a departure not to assert, and the row now ends the sentence on `SEQV`, so a worker can read the `SEQV` answer as the defect and write an `XXX` test that asserts `true`, against `revival-changes.md`:61 ("assert them as correct").
 - Confidence: medium.
-- Fix: restate: "It and `=/=` call a type's own `=` only if the type extends a `FortressLibrary` trait that declares `=`, such as `Equality` (ledger row 807). Otherwise they compare by `SEQV` (`revival-changes.md`, "Traits and objects")."
+- Fix: restate: "It and `=/=` call a type's own `=` only if the type extends a `FortressLibrary` trait that declares `=`, such as `Equality` (ledger R-807). Otherwise they compare by `SEQV` (`revival-changes.md`, "Traits and objects")."
 
 **T2.** Line 32. "a value object field by field, any other object by identity".
 - Kind: a claim that differs from another part.
@@ -296,7 +296,7 @@ Repair history or detail that changes no action: "still" in revival-changes.md:8
 - `revival-changes.md`:61: a worker writes `V("ab") = V("ab")` and cannot tell whether to assert `false`.
 - `revival-changes.md`:88: a worker sees `Cell[\ZZ32\]` printed, a dispatch on `Cell[\ZZ32\]` fails, and the part gives no fix.
 - `revival-changes.md`:92: a worker compares a `ZZ32` with a `ZZ64` by `=` in a test and cannot predict the answer.
-- `tests-writing.md`:32: a worker reads the `SEQV` fallback as the departure of row 807 and writes an `XXX` test that asserts `true`.
+- `tests-writing.md`:32: a worker reads the `SEQV` fallback as the departure of R-807 and writes an `XXX` test that asserts `true`.
 
 ## 6. Count
 

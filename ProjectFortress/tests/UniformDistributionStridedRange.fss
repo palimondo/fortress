@@ -1,4 +1,4 @@
-(* A uniform distribution over a strided range has the range's least and greatest elements as its minimum and maximum; ledger row 586. *)
+(* A uniform distribution over a strided range has the range's least and greatest elements as its minimum and maximum; ledger R-586. *)
 component UniformDistributionStridedRange
 import Random.{...}
 export Executable

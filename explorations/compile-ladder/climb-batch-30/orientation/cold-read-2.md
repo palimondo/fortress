@@ -22,15 +22,15 @@ Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` (the core), and `orie
 - I would not write two functional methods with equivalent parameter types that differ only in where `self` stands, nor an abstract and a concrete one at the same types in one trait. An object that takes an abstract functional method from one trait and the body from another must declare the method itself.
 - I would count an abstract functional method as an overload for the Meet Rule.
 - A trait of mine that declares a functional `+`, `-`, `MIN` or `MAX` needs `excludes { Number }` or `excludes { HasRank }`, or the operator goes into an object.
-- Limits: walk's check and the checker differ on some pairs; the checker accepts the pair against the library's `+` (row 918), so a compile that passes does not show that walk loads the program.
+- Limits: walk's check and the checker differ on some pairs; the checker accepts the pair against the library's `+` (R-918), so a compile that passes does not show that walk loads the program.
 
 ### Traits and objects
 
-- I would not write a type that extends two instantiations of one generic trait, nor copy the Working Draft's examples that do. Under walk, I would not overload on two instantiations of one trait (row 416).
+- I would not write a type that extends two instantiations of one generic trait, nor copy the Working Draft's examples that do. Under walk, I would not overload on two instantiations of one trait (R-416).
 - I would read `comprises` as a statement about values: a generic trait below a listed type need not be listed, and several declarations may cover a meet together.
-- I would write `override` only where the inherited parameter types are strictly narrower than mine. At the same types I would declare the method again without the modifier. I would write no `override` in code that must compile (row 650), and none of the Java kind in the library, where it stops every program under walk.
-- An object must cover each inherited abstract method, by one body or by several narrower ones. With static parameters on either side, the checker refuses a cover by several bodies (row 725).
-- In a self-typed trait I would return `self` at the parameter's type without a cast, but not in a body that must compile (row 695).
+- I would write `override` only where the inherited parameter types are strictly narrower than mine. At the same types I would declare the method again without the modifier. I would write no `override` in code that must compile (R-650), and none of the Java kind in the library, where it stops every program under walk.
+- An object must cover each inherited abstract method, by one body or by several narrower ones. With static parameters on either side, the checker refuses a cover by several bodies (R-725).
+- In a self-typed trait I would return `self` at the parameter's type without a cast, but not in a body that must compile (R-695).
 - In a generic over an indexed type I would write `I extends Index`, but only in code that runs under walk or is checked against the interpreter's library. I would use only `ZZ32`, or a tuple of `Index` types, as an index.
 - I would order pairs and triples only where each element type extends `StandardPartialOrder`, and lists only of a total order.
 - I would not expect `=` to compare content where a type declares none: it is `SEQV`. A value object with a string field needs its own `=`, as does a tuple of four or more. I would write `a <-> b` for logical equivalence, not `≡`.
@@ -39,9 +39,9 @@ Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` (the core), and `orie
 ### Static parameters, `where` clauses and sizes
 
 - I would not expect `Nothing` or `Bottom` for a type parameter that a call leaves free: it takes its bound. Under walk I would write the static argument in the three listed cases, and for a generic call written as an argument (`mk[\ZZ64\]()`).
-- I would write only the three built `where` forms. I would not trust any path to enforce a condition at run time, and I would not expect a message from the checker for an `extends` entry with another `where` clause. I would not compile a call of a function whose own clause introduces a variable (row 867).
+- I would write only the three built `where` forms. I would not trust any path to enforce a condition at run time, and I would not expect a message from the checker for an `extends` entry with another `where` clause. I would not compile a call of a function whose own clause introduces a variable (R-867).
 - I would write sizes that must be equal in the same form: `s0 s1` and `s1 s0` differ.
-- I would use `reflect` from `NatReflect` only under walk, and I would not pass, in compiled code, a value of a trait that `comprises` a type at a `where`-clause size where the listed type is expected (row 307).
+- I would use `reflect` from `NatReflect` only under walk, and I would not pass, in compiled code, a value of a trait that `comprises` a type at a `where`-clause size where the listed type is expected (R-307).
 
 ### Numbers
 
@@ -51,7 +51,7 @@ Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` (the core), and `orie
 - In a test of run-time arithmetic or concatenation, I would put one operand in a variable: an expression of numerals alone, or of string literals alone, folds before the checker and never overflows.
 - I would convert integers with the getters (`x.asZZ32`), which raise, and use `narrow`, `widen`, `signed`, `unsigned` and `big` only where I want the low bits. On a `ZZ` I would use the getter.
 - I would not call `asFloat` or an operator on a `T extends Number`: I would declare the function once for each number type.
-- I would not compare a `ZZ64` with an `RR64` by `=`: it answers `false` without an error. I would write `asFloat(x) = y`. Under walk I would bind a numeral at `NN32` before I compare it with an `NN32` (row 973).
+- I would not compare a `ZZ64` with an `RR64` by `=`: it answers `false` without an error. I would write `asFloat(x) = y`. Under walk I would bind a numeral at `NN32` before I compare it with an `NN32` (R-973).
 - I would write `DIV` for a truncating division, and a float operand, or `asFloat` on a `ZZ64`, for a float quotient. For a power that is not an integer, I would write a float or a `QQ` base.
 - Limits until the switch-over: the prelude has no `QQ`, few getters, no `big`, integer powers at three types only, and `/` only at `RR64`.
 
@@ -79,13 +79,13 @@ Confidence is that the passage is a real problem for a new worker.
 
 4. **A quotient of numerals that is whole.** "A quotient that is not whole stays `n / d` ... and defaults to a `QQ`" implies that `10/5` folds to the numeral 2 and defaults to `ZZ32`, while "`/` on two integers answers a `QQ`" says a run-time `a / b` with the same values is a `QQ`. If that is right, it is a trap and deserves its own sentence; if it is wrong, the fold's sentence misleads. Confidence: medium-high.
 
-5. **A numeral at a parameter when another declaration fits without conversion.** "Parameter" is in the list of places that fix a type. The core says a conversion never changes which declaration runs when one already fits. So for `f(x: RR64)` beside `f(x: Any)`, I do not know whether `f(3)` runs the first with 3.0 or the second with a `ZZ32`. The `u = 0` sentence adds to the doubt: the rule says the `NN32` declaration wins over the `=` on `Any`, and walk departs (row 973). Is row 973 special to `=`, or does walk do the same at `u + 1` and `u < 1`? Confidence: medium-high.
+5. **A numeral at a parameter when another declaration fits without conversion.** "Parameter" is in the list of places that fix a type. The core says a conversion never changes which declaration runs when one already fits. So for `f(x: RR64)` beside `f(x: Any)`, I do not know whether `f(3)` runs the first with 3.0 or the second with a `ZZ32`. The `u = 0` sentence adds to the doubt: the rule says the `NN32` declaration wins over the `=` on `Any`, and walk departs (R-973). Is R-973 special to `=`, or does walk do the same at `u + 1` and `u < 1`? Confidence: medium-high.
 
 6. **"Declare the trait `excludes { Number }`, or make it exclude arrays, `excludes { HasRank }`" (Meet Rule paragraph).** Is either enough, or are they fixes for different cases? `HasRank` is not in the core; the gloss "exclude arrays" carries it, but not why one position is enough. The same paragraph names `+`, `-`, `MIN` and `MAX` only: a worker who declares a functional multiplication or juxtaposition in a trait cannot tell whether those are free of the problem. Confidence: medium.
 
 7. **A program's own `+` against the self-typed paragraph.** The Meet Rule paragraph says a trait with its own functional `+` overlaps the library's array `+`. The self-typed paragraph says the library's array `+` and `-` are "valid beside `AdditiveGroup`'s own". A worker whose trait extends `AdditiveGroup[\T\]`, or is self-typed, cannot tell whether the `excludes` clause is still needed. Confidence: medium.
 
-8. **"Both paths refuse" in the P-152 paragraph, against row 416 in the next section.** The P-152 paragraph gives a valid pair (`P[\T\]`, `Q[\T\]` with `Box[\T\]`) and says both paths refuse the untied pair. The next section says walk does not apply the exclusion rule and refuses overloads on two instantiations. So does walk load the valid P-152 pair? The text does not say. Confidence: medium.
+8. **"Both paths refuse" in the P-152 paragraph, against R-416 in the next section.** The P-152 paragraph gives a valid pair (`P[\T\]`, `Q[\T\]` with `Box[\T\]`) and says both paths refuse the untied pair. The next section says walk does not apply the exclusion rule and refuses overloads on two instantiations. So does walk load the valid P-152 pair? The text does not say. Confidence: medium.
 
 9. **"A function over `Index` and one over a tuple of `Index` types do not exclude each other."** It reads as a warning that the pair is invalid. But such a tuple is an `Index`, so the second domain seems to lie inside the first, and the pair would be valid as more specific. The sentence should say what follows for the pair. Confidence: medium.
 
@@ -95,7 +95,7 @@ Confidence is that the passage is a real problem for a new worker.
 
 12. **"so a compiled `7 / 2` is a static error".** `7 / 2` is an expression of numerals alone, which folds before the checker. The error then comes from the missing `QQ`, not from `/`, and `x: RR64 = 7 / 2` may well compile. The example for the limit on `/` should have a variable operand, as the fold's paragraph itself asks of tests. Confidence: medium.
 
-13. **A numeral at a declared return type under walk.** The numeral paragraph lists a declared return type as a place that fixes a type, on both paths by implication. The coercion paragraph says walk does not convert at a declared return type (row 387), "a value other than a numeral". So does walk convert the numeral in `f(): RR64 = 3`? Confidence: medium.
+13. **A numeral at a declared return type under walk.** The numeral paragraph lists a declared return type as a place that fixes a type, on both paths by implication. The coercion paragraph says walk does not convert at a declared return type (R-387), "a value other than a numeral". So does walk convert the numeral in `f(): RR64 = 3`? Confidence: medium.
 
 14. **"plain test" (opening).** The core has tests and `XXX` expected failures, not this term. The pointer to `tests-writing.md` helps, but the rule is meant to be usable from here: "a test that is not an expected failure" would say it. Confidence: medium.
 

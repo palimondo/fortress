@@ -73,11 +73,11 @@ What I checked, against the section:
 - **The other field types.** I listed the declared types of every hashed field. `Modifiers` hashes its bits (`nodes_util/Modifiers.java:274-276`). `String`, `BigInteger`, `int`, `boolean` and the maps of `String` to nodes all hash structurally. Two fields are bare `Object`s:
   - the inference variables' `id`, which the report covers;
   - `Level._object`, which holds a node, a list or a string. `DepthConvertVisitor.forOptionDepth` throws "not supported now" (`syntax_abstractions/phases/ComposingSyntaxDefTranslator.java:508-509`), so it never holds an Option.
-- **Other sites.** `grep -rnE 'getClass\(\)\s*\.\s*hashCode|\.class\.hashCode|getClass\.##'` over `ProjectFortress/src` prints nothing at the head, so no other `.java` or `.scala` file starts a hash from a class's identity. `NodeSpanEquals.hashCode` is `super.hashCode()`, but nothing uses the class. `StaticError.hashCode`, the index classes and `FunctionClosure` lie outside the syntax tree. The report covers `DeclaredFunction` (row 737) and `FunctionClosure` (row 430).
+- **Other sites.** `grep -rnE 'getClass\(\)\s*\.\s*hashCode|\.class\.hashCode|getClass\.##'` over `ProjectFortress/src` prints nothing at the head, so no other `.java` or `.scala` file starts a hash from a class's identity. `NodeSpanEquals.hashCode` is `super.hashCode()`, but nothing uses the class. `StaticError.hashCode`, the index classes and `FunctionClosure` lie outside the syntax tree. The report covers `DeclaredFunction` (R-737) and `FunctionClosure` (R-430).
 - **The precedent.** It is the one the section names, `3c4dcdabc`'s `replaceregexp` in makeAST, and the two new ones sit beside it (`build.xml:679-697`). The match of the second one works only within `generateHashCode`. In `equals` the line after an `Option<...> temp_x = ...;` declaration is never `code ^= `, so nothing else matches.
 - **What the change leaves.** The generated javadoc above `generateHashCode` still says "XORing the hashcode of the class object" (`nodes/TraitType.java:99-102`). The worker chose to leave it (its decision 4). I leave it too, since it changes no behaviour, but the phrase is now inexact.
 
-**Finding 1, a correction of the test, settled.** The rung changed the hash line of the three in-repo generators, of the 18 classes of `parser_util/precedence_opexpr/`, and of `useful/Cons.java` and `useful/Empty.java`. Its test printed only classes of ASTGen's own template, so none of those edits had a test that fails without it. The skill settles it: "Write the test before the fix for every edit of source code in the original tree" (`.claude/skills/fortress-repo/SKILL.md:160`), and so does the brief's "Tests, first". The correction, `1038ac9a6`, adds seven lines to `Print`: the hashes of a `TemplateGapExpr`, an `_EllipsesExpr`, an `_SyntaxTransformationExpr`, a `Cons`, an `Empty`, a `Higher` and a `RealExpr`. It leaves out `_WrappedFValue`, whose hash still takes its `FValue`'s identity hash, walk's own (row 430).
+**Finding 1, a correction of the test, settled.** The rung changed the hash line of the three in-repo generators, of the 18 classes of `parser_util/precedence_opexpr/`, and of `useful/Cons.java` and `useful/Empty.java`. Its test printed only classes of ASTGen's own template, so none of those edits had a test that fails without it. The skill settles it: "Write the test before the fix for every edit of source code in the original tree" (`.claude/skills/fortress-repo/SKILL.md:160`), and so does the brief's "Tests, first". The correction, `1038ac9a6`, adds seven lines to `Print`: the hashes of a `TemplateGapExpr`, an `_EllipsesExpr`, an `_SyntaxTransformationExpr`, a `Cons`, an `Empty`, a `Higher` and a `RealExpr`. It leaves out `_WrappedFValue`, whose hash still takes its `FValue`'s identity hash, walk's own (R-430).
 
 I ran the test on the base's code. There is no old-code tool for a JUnit class, and no build may run in the base build, so I compiled it against the base build's class path into a scratch folder and ran JUnit's text runner:
 
@@ -130,14 +130,14 @@ The diff changes no mutable variable, atomic block or library state. `NodeHash`'
 
 - **The defects and their homes.**
   - F-232 has home 1, `NodeHashJUTest`, now with the classes of section 3 too.
-  - Row 737 has home 2, `XXXOmittedReturnTypeFromApi`.
+  - R-737 has home 2, `XXXOmittedReturnTypeFromApi`.
     - The specification settles it. Step 1 of `Specification/basic/components/type-inference.tex`, section "Type Inference for Components", expands the constructs "corresponding to declarations in APIs exported by $C$". A top-level function corresponds to the declaration that it satisfies (`basic/components/source-code.tex`, subsection "Export Statements").
     - The test's comment names the file and the section, and the file has one comment line.
     - The row lints clean: `ledger.py check --rows`, with a number in place of `NEW-H-1`, prints "0 fail the template", 1,143 characters.
     - Its notes' citations open as they say: `ApiTypeExtractor.scala:116-122`, `IndexBuilder.scala:158-159`, `DeclaredFunction.java:25` (no `hashCode` or `equals`).
-  - Row 488 stays open with its note: `:130` still moves, so the section's condition for closing it is not met.
+  - R-488 stays open with its note: `:130` still moves, so the section's condition for closing it is not met.
   - My programs measured no new defect. The old code's union spellings in `SkHashTypecase` are F-232 itself, which the change repairs.
-- **Ledger searches.** I searched for `ApiTypeExtractor`, `DeclaredFunction`, "identity hash", "leaves out its return", "omitted return", "inferred return type", "elided return" and `hashCode`. The rows that bear on the rung are 430, 488 and 399, which counts the one-argument `BIG LEXICO`'s error among six that sizes bring. No earlier row holds row 737's defect.
+- **Ledger searches.** I searched for `ApiTypeExtractor`, `DeclaredFunction`, "identity hash", "leaves out its return", "omitted return", "inferred return type", "elided return" and `hashCode`. The rows that bear on the rung are 430, 488 and 399, which counts the one-argument `BIG LEXICO`'s error among six that sizes bring. No earlier row holds R-737's defect.
 - **Competing names.** `NodeHash`, `NodeHashJUTest` and `XXXOmittedReturnTypeFromApi` have no other declaration in the test folders or in `ProjectFortress/src/com/sun/fortress/`.
 - **The failure mode.** The change turns no loud failure into a quiet value. A `null` field still throws in `NodeHash.of` as it did in `hashCode`, and generated nodes allow no `null` field.
 - **REPORT.md** (`ddabcbf40`):
@@ -150,8 +150,8 @@ The diff changes no mutable variable, atomic block or library state. `NodeHash`'
   - walk's `_WrappedFValue` (`interpreter/evaluator/_WrappedFValue.java:170-177`).
 
   The rest of the record holds as written:
-  - the notes for rows 488, 430, 730 and 577;
-  - row 737;
+  - the notes for R-488, R-430, R-730 and R-577;
+  - R-737;
   - the handover;
   - "Revival change: none", since no program's acceptance, refusal or run changes; only printed orders do.
 
@@ -162,10 +162,10 @@ The diff changes no mutable variable, atomic block or library state. `NodeHash`'
 
 ## 7. Points to report and questions
 
-The points the rung reaches are the six of its list. The worker gave evidence for each, and I confirmed it above. The seventh, row 737 with its gated `XXX` test, is a new defect recorded. None holds the push: every step is reversible, and none acts against a decision on record.
+The points the rung reaches are the six of its list. The worker gave evidence for each, and I confirmed it above. The seventh, R-737 with its gated `XXX` test, is a new defect recorded. None holds the push: every step is reversible, and none acts against a decision on record.
 
 The worker's two questions for the curator stand:
-- when row 737's repair, a match by parameter types in `ApiTypeExtractor`, is scheduled;
+- when R-737's repair, a match by parameter types in `ApiTypeExtractor`, is scheduled;
 - whether `compiler.md:130`'s allowance for lines that differ only in order should stay.
 
 ## 8. Verdict

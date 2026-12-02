@@ -1,6 +1,6 @@
-# Rung R of climb batch 35: a numeral with a radix point keeps its leading zeros in its digit count, on both paths (row 960)
+# Rung R of climb batch 35: a numeral with a radix point keeps its leading zeros in its digit count, on both paths (R-960)
 
-- problem: row 960, measured on the base under walk ('FAIL: a ZZ32: 2 =/= a ZZ32: 3') and compiled ('FAIL:  2 =/= 3') by the planner's probes, `explorations/compile-ladder/plan-35/probes/fixes-35.md:16`, `:38`
+- problem: R-960, measured on the base under walk ('FAIL: a ZZ32: 2 =/= a ZZ32: 3') and compiled ('FAIL:  2 =/= 3') by the planner's probes, `explorations/compile-ladder/plan-35/probes/fixes-35.md:16`, `:38`
 - spec: "the number $n$ of its digits, leading zeros among them", `Specification/basic/expressions/literals.tex:101`; the Working Draft's "let $n$ be the total number of digits", `Specification-1.0-frozen/basic/expressions/literals.tex:110`
 - precedent: `ExprFactory.makeIntLiteralExpr(Span, String)`, which deletes apostrophes and U+202F and keeps every leading zero, `ProjectFortress/src/com/sun/fortress/nodes_util/ExprFactory.java:609-632`
 - deviation: none
@@ -107,10 +107,10 @@ Each program above ran on the old code through `explorations/coordinator/tools/o
 
 ## Sentences of the specification made false
 
-- `Specification/appendices/changes.tex:5486-5488`, in the effect of Appendix I's entry "The numeral types, their conversion and their default" (`\subsection` at `:5161`, `\item[Effect]` at `:5374`). Before: "The implementations depart from the text in these further ways, each with its row of the revival's gap ledger: a numeral with a radix point keeps only one of its leading zeros in its digit count, as the parser gives the numeral to both implementations (row~960); the interpreter loads and runs a program that writes a numeral type in a \KWD{comprises} clause (row~981); ...". After (`:5485-5487`): "The implementations depart from the text in these further ways, each with its row of the revival's gap ledger: the interpreter loads and runs a program that writes a numeral type in a \KWD{comprises} clause (row~981); ...", the sentence's other clauses whole. Edited in `535ad0a5c7`.
+- `Specification/appendices/changes.tex:5486-5488`, in the effect of Appendix I's entry "The numeral types, their conversion and their default" (`\subsection` at `:5161`, `\item[Effect]` at `:5374`). Before: "The implementations depart from the text in these further ways, each with its row of the revival's gap ledger: a numeral with a radix point keeps only one of its leading zeros in its digit count, as the parser gives the numeral to both implementations (R-960); the interpreter loads and runs a program that writes a numeral type in a \KWD{comprises} clause (R-981); ...". After (`:5485-5487`): "The implementations depart from the text in these further ways, each with its row of the revival's gap ledger: the interpreter loads and runs a program that writes a numeral type in a \KWD{comprises} clause (R-981); ...", the sentence's other clauses whole. Edited in `535ad0a5c7`.
 - `grep -rn '~960' Specification --include=*.tex` on the base printed one line, `Specification/appendices/changes.tex:5488`, the clause above, which the change made false and which is removed; on the final tree it prints nothing.
 - `grep -rn -i 'leading zero' Specification --include=*.tex` prints four other lines, each true now: `basic/expressions/literals.tex:101` (the rule), `:151` (the Working Draft's `Literal`, in a `\revision`), `basic/expressions/constant.tex:147` (a concatenation of natural numerals counts its leading zeros), and `appendices/changes.tex:5510` (original text quoted). No `\note` or `\revision` box names the parser's trim.
-- Outside the specification, for the gather: the skill's `.claude/skills/fortress-repo/references/interpreter.md:26`, "A numeral with a radix point keeps only one of its leading zeros, so a coercion over `RadixPointNumeral[\n, m, r, v\]` gets `n` = 2 for `00.5`, not 3 (ledger row 960).", is false now; and P-174's last sentence, "Rows 960 and 981 hold where the tree departs: the digit count of `00.5`, and walk running a numeral type written in a `comprises` clause." (`explorations/coordinator/POSITIONS.md:106`), holds for row 981 only.
+- Outside the specification, for the gather: the skill's `.claude/skills/fortress-repo/references/interpreter.md:26`, "A numeral with a radix point keeps only one of its leading zeros, so a coercion over `RadixPointNumeral[\n, m, r, v\]` gets `n` = 2 for `00.5`, not 3 (ledger R-960).", is false now; and P-174's last sentence, "R-960 and R-981 hold where the tree departs: the digit count of `00.5`, and walk running a numeral type written in a `comprises` clause." (`explorations/coordinator/POSITIONS.md:106`), holds for R-981 only.
 
 ## The two stages, on the final tree
 
@@ -128,7 +128,7 @@ No file's recorded first error in the baseline (`explorations/compile-ladder/bas
 ## Points to report
 
 - The fix as made, and every reader of the node's text that now sees the leading zeros: `ProjectFortress/src/com/sun/fortress/nodes_util/ExprFactory.java:1637-1640`; the readers above ("Every reader of the node's text"), of which `NumeralNumbers.java:78`, `CoercionOracle.scala:223`, `:229`, `:621`, `IntegerLiteralFoldingVisitor.java:257`, `:403` and `FortressAstToConcrete.java:1650` now see the zeros.
-- Row 960's test promoted and its compiled twin, each failing on the base and passing after: `ProjectFortress/tests/RadixPointLeadingZerosWalk.fss:12`, `ProjectFortress/compiler_tests/RadixPointLeadingZerosCompiled.fss:12`; the runs above.
+- R-960's test promoted and its compiled twin, each failing on the base and passing after: `ProjectFortress/tests/RadixPointLeadingZerosWalk.fss:12`, `ProjectFortress/compiler_tests/RadixPointLeadingZerosCompiled.fss:12`; the runs above.
 - Each sentence of the specification that the change makes false, before and after: `Specification/appendices/changes.tex:5485-5487`, quoted above.
 - The two stages' tables on the final tree against the comparand: the count's diff empty, the distance 'DISTANCE SAME   0', above.
 
@@ -149,8 +149,8 @@ Not reached: a file edited beyond those named (none: `git diff --name-only 13f4f
 
 ## Defects and their homes
 
-- Row 960, the digit count of a numeral with a radix point: home 1, repaired, asserted by `ProjectFortress/tests/RadixPointLeadingZerosWalk.fss` (walk) and `ProjectFortress/compiler_tests/RadixPointLeadingZerosCompiled.test` (compiled). The row closes.
-- No other defect was measured. The folded `MAX`'s type in a message is no defect by any source: the specification gives a folded constant no numeral type of its own numbers, only its default and its conversion at the number types (`literals.tex`, the paragraph on static expressions), so it is the question above, without a row. The compiled probe's second error, 'ZZ has no getter called asZZ32', is the prelude's known limit until the switch-over (revival-changes.md, "Numbers", the low-bits paragraph; row 349); the twin uses the helper for it.
+- R-960, the digit count of a numeral with a radix point: home 1, repaired, asserted by `ProjectFortress/tests/RadixPointLeadingZerosWalk.fss` (walk) and `ProjectFortress/compiler_tests/RadixPointLeadingZerosCompiled.test` (compiled). The row closes.
+- No other defect was measured. The folded `MAX`'s type in a message is no defect by any source: the specification gives a folded constant no numeral type of its own numbers, only its default and its conversion at the number types (`literals.tex`, the paragraph on static expressions), so it is the question above, without a row. The compiled probe's second error, 'ZZ has no getter called asZZ32', is the prelude's known limit until the switch-over (revival-changes.md, "Numbers", the low-bits paragraph; R-349); the twin uses the helper for it.
 
 ## For FACTS
 

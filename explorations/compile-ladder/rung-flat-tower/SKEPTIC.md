@@ -5,7 +5,7 @@ This file holds both judgements. The second, below, comes first. The first judge
 # The second judgement: approved, with three corrections
 
 **Verdict: approved.** The refusal's one thing is closed.
-- Row 424 has its home-2 test, `ProjectFortress/tests/XXXUnwrittenSumRungF.fss`. It fails on the flat library at 1 and 4 threads in my runs, and it was shown red on the base library.
+- R-424 has its home-2 test, `ProjectFortress/tests/XXXUnwrittenSumRungF.fss`. It fails on the flat library at 1 and 4 threads in my runs, and it was shown red on the base library.
 - The first judgement's four further corrections are made.
 - The judge gave homes to the rows I recommended in the first judgement, and each now has one: two more `XXX` tests, and home-3 rows with their greps.
 - The repair round departs from the judge's instructions in one place. For the three integer `^` sites it recorded a row instead of converting in the body. The specification settles that question in the worker's favour (section E).
@@ -106,7 +106,7 @@ Outside `explorations/compile-ladder/`, the repair round changes the following a
 **Each fails for its defect alone.** The worker's scratch controls show it: `asFloat(narrow(1.5) + narrow(2.5))` is `4.0` (`probes/xxx-rr32-mixed.txt`), and `SUM[\M7\][i <- 0#10] M7(i)` is `M7(3)` (`probes/xxx-empty-group-sum.txt`). The other two assertions of `XXXUnwrittenSumRungF` each fail on their own in scratch copies (`probes/xxx-unwritten-sum-flat.txt`).
 
 **The three homes**, for every defect the report names:
-- **Home 1:** rows 428 and 146, `strToFloat` and the vector norm, and `Number`'s `=` exact answers. Each is a passing assertion of `FlatTowerRungF` (`:122-129`, `:41-42`, `:119`, `:174-181`, `:73-74`), passing in my run.
+- **Home 1:** R-428 and R-146, `strToFloat` and the vector norm, and `Number`'s `=` exact answers. Each is a passing assertion of `FlatTowerRungF` (`:122-129`, `:41-42`, `:119`, `:174-181`, `:73-74`), passing in my run.
   - **One home-1 gap.** On the base, an empty sum answered `0 : Int` whatever its element type (sum-replacement-verdict outcome 1). The rung repairs this with the identity functions (`FortressLibrary.fss:3107-3131`), 16 branches, one per leaf for the zero and for the one.
   - Group 3 of the test asserts 7 of the 16 (`FlatTowerRungF.fss:98-119`): the `ZZ32`, `RR64`, `ZZ64`, `ZZ` and `QQ` zeros, and the `ZZ32` and `RR64` ones.
   - The other nine have no assertion: the `NN32`, `NN64` and `RR32` zeros, and the `ZZ64`, `NN32`, `NN64`, `ZZ`, `QQ` and `RR32` ones. REPORT.md section 7's "Each identity's run-time class is asserted in the test's group 3" says more than the test does.
@@ -118,17 +118,17 @@ Outside `explorations/compile-ladder/`, the repair round changes the following a
     - The gate runs the test after the merge.
     - The first judgement measured the `NN32` case and did not ask for this, so the gap is partly mine.
 - **Home 2:**
-  - row 424, `XXXUnwrittenSumRungF`;
-  - `RR32`'s natives (provisional row 435), `XXXRR32MixedRungF`;
-  - the empty non-number sum (provisional row 436), `XXXEmptyGroupSumRungF`.
+  - R-424, `XXXUnwrittenSumRungF`;
+  - `RR32`'s natives (provisional R-435), `XXXRR32MixedRungF`;
+  - the empty non-number sum (provisional R-436), `XXXEmptyGroupSumRungF`.
 
   Each name starts `XXX`, and the harness treated each as an expected failure in my run.
-- **Home 3:** rows 431, 432, 434, 437 and 439. Each has a committed `.txt` capture and a row that says the specification is silent, with its grep. I re-ran the greps:
+- **Home 3:** R-431, R-432, R-434, R-437 and R-439. Each has a committed `.txt` capture and a row that says the specification is silent, with its grep. I re-ran the greps:
   - `grep -n -i numerically Specification/basic-lib/*.tex` finds `numbers.tex:372` and `basic-integers.tex:591` only.
   - `grep -n signed Specification/basic-lib/*.tex` finds `unsigned` only.
   - `grep -rl QuickCheck Specification/basic Specification/basic-lib` finds nothing.
   - `literals.tex:83-95` is the note "We need to describe the Numeral type hierarchy".
-- **The fourth case:** rows 433 and 438, verified rows. The specification settles each, the repair is outside the rung, and no `walk` test can express it: 433 is a checker refusal, and 438 is a declared return type, which `walk` does not check (row 387).
+- **The fourth case:** R-433 and R-438, verified rows. The specification settles each, the repair is outside the rung, and no `walk` test can express it: 433 is a checker refusal, and 438 is a declared return type, which `walk` does not check (R-387).
 
 ## E. Rule 2's count, and the departure from instruction 6 (check 3)
 
@@ -147,7 +147,7 @@ Outside `explorations/compile-ladder/`, the repair round changes the following a
 - What converting in the body would do: make `widen(3)^2` a float, and break `QQ`'s exact `^` (`FortressLibrary.fss:607-611`).
 - The use `(widen(3))^2 + 0.5` is refused on the flat library for the same reason `widen(9) + 0.5` is: answer 8 (`POSITIONS.md:159`). Answer 8's explicit route works: `asFloat((widen(3))^2) + 0.5` is `9.5 : Float` at 1 and 4 threads (`probes/skeptic/sk2-exprs.txt`, E5).
 - The declaration says `RR64` because a negative power answers a float: `(widen(3))^(-1)` is `0.3333333333333333 : Float` on both libraries (E3).
-- The worker flagged this as a decision, with the alternative it rejected. Row 438 names the fix and why it is not this rung's: the declaration at the integer's own type, with the negative power's contract decided apart.
+- The worker flagged this as a decision, with the alternative it rejected. R-438 names the fix and why it is not this rung's: the declaration at the integer's own type, with the negative power's contract decided apart.
 
 ## F. The competing-declaration grep (check 5)
 
@@ -156,20 +156,20 @@ I grepped `XXXUnwrittenSumRungF`, `XXXRR32MixedRungF`, `XXXEmptyGroupSumRungF`, 
 ## G. `record.md` (check 6)
 
 - **Rows.** Every row cited exists: 20, 135, 146, 295, 330, 387, 388, 423, 424, 426 and 428. The ledger's last row is 430.
-  - New rows 431-439 are provisional, in manifest order, and renumber nothing.
-  - Each has the eight columns of row 430, with the status `NEGATIVE-VERIFIED` that 241 rows use.
+  - New R-431, R-432, R-433, R-434, R-435, R-436, R-437, R-438, R-439 are provisional, in manifest order, and renumber nothing.
+  - Each has the eight columns of R-430, with the status `NEGATIVE-VERIFIED` that 241 rows use.
 - **The first judgement's corrections are made:**
-  - The FACTS entry cites `numbers.tex:371-372` for the exact half only. It names the float half as the base's comparison kept, not transitive, with row 434.
+  - The FACTS entry cites `numbers.tex:371-372` for the exact half only. It names the float half as the base's comparison kept, not transitive, with R-434.
   - The 18 remaining hierarchy errors include `RelationalPredicateCondition`.
-  - Row 146's note adds the declared-return position under row 387.
-  - Row 424's note gives its home 2, the red demonstration and the demos count.
-- **Rows 435, 438 and 439, checked against the tree.**
+  - R-146's note adds the declared-return position under R-387.
+  - R-424's note gives its home 2, the red demonstration and the demos count.
+- **R-435, R-438 and R-439, checked against the tree.**
   - 32 binary natives of `RR32` take `b:RR64` (`FortressBuiltin.fss:230-330`).
   - The seven `^` lines declared `RR64` are at the cited lines (`FortressLibrary.fss:682`, `:746`, `:830`, `:897`, `:987`; `FortressBuiltin.fss:448`, `:532`).
   - `signed(self):NN64` is at `FortressLibrary.fsi:502` and `.fss:903`. The rung's own coercions use it at `:764`, `:913` and `:915`, and `UnsignedTest.fss:112-113`, `:218-219` use it as a signed value.
-- **The demos count.** I checked it against its driver and its summary script. The classification is by regexp (`demos-summary.py:33-34`). One flat log of the `CastError` kind passes the identity at `FortressLibrary.fss:3122` (`BirdCount1p`). The counts add up: 18 at row 424, 3 at answer 8's explicit division, and 3 that ran on neither library, 24 in all.
+- **The demos count.** I checked it against its driver and its summary script. The classification is by regexp (`demos-summary.py:33-34`). One flat log of the `CastError` kind passes the identity at `FortressLibrary.fss:3122` (`BirdCount1p`). The counts add up: 18 at R-424, 3 at answer 8's explicit division, and 3 that ran on neither library, 24 in all.
 - **The gather line.** The testSystem sum is 408 at the base (`CLIMB-BATCH-6.md:272` expects 411 with three new files), plus F's four and R's two, which gives 414.
-- **One inconsistency with the record is left, in the test.** `FlatTowerRungF.fss:75-76` cite `numbers.tex:372-373` for `1/2 = 0.5` and `big(3) = 3.5`. Those are comparisons of the float half. The record now says that passage covers the exact half only and that the specification is silent on the float half (D1, row 434).
+- **One inconsistency with the record is left, in the test.** `FlatTowerRungF.fss:75-76` cite `numbers.tex:372-373` for `1/2 = 0.5` and `big(3) = 3.5`. Those are comparisons of the float half. The record now says that passage covers the exact half only and that the specification is silent on the float half (D1, R-434).
   - Both assertions hold under either candidate behaviour D1 names: after `asFloat`, and by a float's exact rational value. So the values stay; only the citation is wrong. Correction 2.
 
 ## H. The count table (check 8)
@@ -186,17 +186,17 @@ These are programs I wrote in this round, which the worker did not write (`probe
 
 | Program | walk flat (t1 / t4) | walk base (t1 / t4) | compiled (t1 / t4) | Verdict |
 |---|---|---|---|---|
-| `SkAtomicAcc.fss`: top-level `var acc: ZZ64 = 0`, `atomic do acc := acc + i; cnt := cnt + 1 end` for `i <- 0#100000` (`two-path2.txt:65-93`) | `4999950000`, `100000` / same | `704982704`, `100000` / same | `4999950000`, `100000` / same | The base wraps: row 146 at a top-level `var`. The flat library agrees with the compiled path at both thread counts, and no update is lost under `atomic`. The specification settles it against the base: the declared `ZZ64` converts (`conversions-coercions.tex:78-83`). Repaired; row 146's home-1 assertion is the local binding (`FlatTowerRungF.fss:41-42`), so this position goes in recommended row 2. |
-| `SkMaxZC.fss`: unwritten `BIG MAX[i <- 0#5] \|i - 2\|`, `SUM[i <- 0#200] (i - 150)`, `SUM[i <- 0#200, j <- 0#200] (i - j)` (`two-path2b.txt`) | `2`, then a join unification error naming `a:BOTTOM` / same | `2`, `-10100`, `0` / same | `2`, `-10100`, `0` / same | Row 424, now homed. The unwritten `BIG MAX` still runs on the flat library, because its lifted reduction needs no identity. |
-| `SkMaxZ.fss`: the same with `PROD[i <- 1#10] i` (`two-path2.txt:94-155`) | `2`, then the join error at the nested sum / same | `2`, `0`, `3628800` / same | refused: "Operator BIG juxtaposition is not defined" (the prelude has no `PROD`) | Row 424, as above. |
-| `SkMaxZW.fss`: written `BIG MAX[\ZZ32\]` (the `diag_fwd.fss:50` form), `SUM[\ZZ32\]` over two generators, `SUM[\QQ\][i <- 1#30, j <- 1#30] 1/(i+j)`, `PROD[\ZZ\][i <- 1#40] big(i)`, `SUM[\ZZ64\][i <- 0#100000, j <- 0#3] widen(i) j` (`two-path2.txt:156-204`) | `2`, `0`, `366143141522918655378736349/9690712164777231700912800`, 40!, `14999850000` / same | `2`, `0`, `-24939851/46034336`, 40!, `14999850000` / same | refused: "QQ is undefined" (the prelude has no `QQ` and no static arguments on `SUM`) | Python's `fractions` gives the flat library's `QQ` value exactly. The base's is negative, row 428's wrap. 40! and `14999850000` are exact on both. Parallel joins of exact reductions agree at both thread counts. |
-| `SkRetDiv.fss`: `half(): RR64 = 3; half()/2`; `y: RR64 = 3; y/2`; `sq(x: ZZ32): RR64 = x^2; sq(3)/2`; `7/2` (`two-path2.txt:10-64`) | `3/2`, `1.5`, `9/2`, `7/2` / same | `3/2`, `3/2`, `9/2`, `7/2` / same | refused at compile: "Function body has type IntLiteral, but declared return type is RR64", because the compiler prelude's `RR64` declares no coercion from `IntLiteral` or `ZZ32` (`CompilerBuiltin.fsi:433-435`) | `y/2`: the base held an `Int` in a typed `RR64` binding, and the flat library converts (asserted at `FlatTowerRungF.fss:70-71`, `s: RR64 = 7`). `half()/2` and `sq(3)/2` are row 387's unconverted return, on both libraries, homed by `XXXCoercionReturnRungC.fss`; the specification's value is `1.5` (`conversions-coercions.tex:104-105`). `7/2` is a `Ratio` on both, as `basic-integers.tex:239` types it (`QQ#`). No regression of this rung. |
+| `SkAtomicAcc.fss`: top-level `var acc: ZZ64 = 0`, `atomic do acc := acc + i; cnt := cnt + 1 end` for `i <- 0#100000` (`two-path2.txt:65-93`) | `4999950000`, `100000` / same | `704982704`, `100000` / same | `4999950000`, `100000` / same | The base wraps: R-146 at a top-level `var`. The flat library agrees with the compiled path at both thread counts, and no update is lost under `atomic`. The specification settles it against the base: the declared `ZZ64` converts (`conversions-coercions.tex:78-83`). Repaired; R-146's home-1 assertion is the local binding (`FlatTowerRungF.fss:41-42`), so this position goes in recommended R-2. |
+| `SkMaxZC.fss`: unwritten `BIG MAX[i <- 0#5] \|i - 2\|`, `SUM[i <- 0#200] (i - 150)`, `SUM[i <- 0#200, j <- 0#200] (i - j)` (`two-path2b.txt`) | `2`, then a join unification error naming `a:BOTTOM` / same | `2`, `-10100`, `0` / same | `2`, `-10100`, `0` / same | R-424, now homed. The unwritten `BIG MAX` still runs on the flat library, because its lifted reduction needs no identity. |
+| `SkMaxZ.fss`: the same with `PROD[i <- 1#10] i` (`two-path2.txt:94-155`) | `2`, then the join error at the nested sum / same | `2`, `0`, `3628800` / same | refused: "Operator BIG juxtaposition is not defined" (the prelude has no `PROD`) | R-424, as above. |
+| `SkMaxZW.fss`: written `BIG MAX[\ZZ32\]` (the `diag_fwd.fss:50` form), `SUM[\ZZ32\]` over two generators, `SUM[\QQ\][i <- 1#30, j <- 1#30] 1/(i+j)`, `PROD[\ZZ\][i <- 1#40] big(i)`, `SUM[\ZZ64\][i <- 0#100000, j <- 0#3] widen(i) j` (`two-path2.txt:156-204`) | `2`, `0`, `366143141522918655378736349/9690712164777231700912800`, 40!, `14999850000` / same | `2`, `0`, `-24939851/46034336`, 40!, `14999850000` / same | refused: "QQ is undefined" (the prelude has no `QQ` and no static arguments on `SUM`) | Python's `fractions` gives the flat library's `QQ` value exactly. The base's is negative, R-428's wrap. 40! and `14999850000` are exact on both. Parallel joins of exact reductions agree at both thread counts. |
+| `SkRetDiv.fss`: `half(): RR64 = 3; half()/2`; `y: RR64 = 3; y/2`; `sq(x: ZZ32): RR64 = x^2; sq(3)/2`; `7/2` (`two-path2.txt:10-64`) | `3/2`, `1.5`, `9/2`, `7/2` / same | `3/2`, `3/2`, `9/2`, `7/2` / same | refused at compile: "Function body has type IntLiteral, but declared return type is RR64", because the compiler prelude's `RR64` declares no coercion from `IntLiteral` or `ZZ32` (`CompilerBuiltin.fsi:433-435`) | `y/2`: the base held an `Int` in a typed `RR64` binding, and the flat library converts (asserted at `FlatTowerRungF.fss:70-71`, `s: RR64 = 7`). `half()/2` and `sq(3)/2` are R-387's unconverted return, on both libraries, homed by `XXXCoercionReturnRungC.fss`; the specification's value is `1.5` (`conversions-coercions.tex:104-105`). `7/2` is a `Ratio` on both, as `basic-integers.tex:239` types it (`QQ#`). No regression of this rung. |
 
 Walk-only expressions, flat against base, each at 1 and 4 threads (`probes/skeptic/sk2-exprs.txt`):
-- E1, `narrow(1.5) = 1.5`: `InterpreterBug: getRR32 not implemented for FFloatLiteral` on both libraries. Row 435's reach includes the comparisons: recommended row 1.
+- E1, `narrow(1.5) = 1.5`: `InterpreterBug: getRR32 not implemented for FFloatLiteral` on both libraries. R-435's reach includes the comparisons: recommended R-1.
 - E2, `1.5 + narrow(2.5)`: `4.0 : Float` on both.
 - E3, `(widen(3))^(-1)`: `0.3333333333333333 : Float` on both (section E).
-- E4, `signed(widen(unsigned(3))) + widen(1)`: `4 : Long` on both (row 439's `Long`).
+- E4, `signed(widen(unsigned(3))) + widen(1)`: `4 : Long` on both (R-439's `Long`).
 - E5, `asFloat((widen(3))^2) + 0.5`: `9.5 : Float` on the flat library. The base refuses it: "Variable asFloat is not defined" (D2 publishes `asFloat`).
 - E6, `SUM[\RR32\][i <- 0#4] narrow(asFloat(i))`: `6.0 : RR32` on the flat library; the base refuses it the same way.
 - E7, `SUM[\RR32\][i <- 0#0] narrow(1.0)`: `0.0 : RR32` on the flat library and `0 : Int` on the base.
@@ -204,8 +204,8 @@ Walk-only expressions, flat against base, each at 1 and 4 threads (`probes/skept
 - `SkIdentities.fss`, the nine identity branches group 3 does not reach, at 1 and 4 threads (`probes/skeptic/identities.txt`): the same nine values at both thread counts (section D). The base cannot run this program, because it has no free `asFloat` ("Variable asFloat is not defined"). The base's column for the two sums measured wrong comes from E7 and the first judgement.
 
 **Which outcome of rule 4 each divergence is in.**
-- `SkMaxZC` and `SkMaxZ`: the specification settles it against `walk`, and the repair is outside the rung (row 424). That is the prefix's fourth case, and its home 2 is now in place.
-- `SkRetDiv`'s return lines: the same case, under row 387.
+- `SkMaxZC` and `SkMaxZ`: the specification settles it against `walk`, and the repair is outside the rung (R-424). That is the prefix's fourth case, and its home 2 is now in place.
+- `SkRetDiv`'s return lines: the same case, under R-387.
 - `SkAtomicAcc`, `SkMaxZW`'s `QQ` line and `SkRetDiv`'s `y/2`: the specification settled them against the base, and the rung repairs them.
 - The compiled refusals are the compiler prelude's own gaps, which the record rules out as findings before the switch-over.
 
@@ -215,7 +215,7 @@ Walk-only expressions, flat against base, each at 1 and 4 threads (`probes/skept
 
 **The rung as a whole.** The first judgement's section 10 stands.
 - Loud to quiet, each with the specification's value: `BIG MAX z` over an `RR64` array, and a nonempty `SUM` over a non-number additive group.
-- Quiet to loud: an unwritten clause-form `SUM` or `PROD` (row 424, now gated), an empty non-number `SUM` (now gated), and mixed widths that reached `Number`'s catch-alls.
+- Quiet to loud: an unwritten clause-form `SUM` or `PROD` (R-424, now gated), an empty non-number `SUM` (now gated), and mixed widths that reached `Number`'s catch-alls.
 
 Measured in this round, wrong quiet values that became right quiet values:
 - The empty `RR32` sum: `0.0 : RR32`, where the base gave `0 : Int` (E7).
@@ -243,7 +243,7 @@ The three new tests delete nothing.
 ## L. Required corrections (the commit stage closes them)
 
 1. **The provenance block's `problem` line** cites `probes/checker-count/diff-before-after.txt:3-8` for "the hierarchy errors the flattening removes". The hierarchy errors are `:4-7`; `:3` is the `comprises` error and `:8` the 19 `RangeInternals` overloading errors. Cite `:4-7`, or keep `:3-8` and call them "the errors the flattening removes". The slip is mine, from the first judgement's correction 2.
-2. **`ProjectFortress/tests/FlatTowerRungF.fss:75-76`** cite `numbers.tex:372-373` for `1/2 = 0.5` and `big(3) = 3.5`. Those are comparisons of the float half, which the record says that passage does not cover (D1, row 434). In those two message strings, the commit stage writes the final number the gather gives provisional row 434 in place of `numbers.tex:372-373`, keeping `POSITIONS.md:92` on `:75`. Both assertions and their values stay.
+2. **`ProjectFortress/tests/FlatTowerRungF.fss:75-76`** cite `numbers.tex:372-373` for `1/2 = 0.5` and `big(3) = 3.5`. Those are comparisons of the float half, which the record says that passage does not cover (D1, R-434). In those two message strings, the commit stage writes the final number the gather gives provisional R-434 in place of `numbers.tex:372-373`, keeping `POSITIONS.md:92` on `:75`. Both assertions and their values stay.
 3. **`ProjectFortress/tests/FlatTowerRungF.fss`, group 3 (`identities()`, `:88-120`)** gains one assertion for each identity branch it does not reach. Each uses `shown(...)` and the expected string my probe printed at 1 and 4 threads (`probes/skeptic/identities.txt`), with the message citing `POSITIONS.md:165` as the group's other identity assertions do:
    - `SUM[\NN32\][j <- 0#0] unsigned(j)`, `"0 : NN32"`;
    - `SUM[\NN64\][j <- 0#0] widen(unsigned(j))`, `"0 : UnsignedLong"`;
@@ -259,14 +259,14 @@ The three new tests delete nothing.
 
 ## M. Rows recommended (not corrections; the gather opens or refuses each)
 
-1. **A note on provisional row 435:** the comparisons are in its reach. `narrow(1.5) = 1.5` ends in `InterpreterBug: getRR32 not implemented for FFloatLiteral` on both libraries at 1 and 4 threads. `1.5 + narrow(2.5)`, where `RR64`'s own `+` takes the `RR32` as a subtype, is `4.0` (`compile-ladder/rung-flat-tower/probes/skeptic/sk2-exprs.txt`, E1 and E2). The `XXX` test gates `+` only.
-2. **A note on row 146's closing:** the top-level `var` is closed too, under `atomic` at four threads. `var acc: ZZ64 = 0`, updated by `atomic do acc := acc + i end` over `for i <- 0#100000`, is `4999950000` under `walk` on the flat library and on the compiled path at 1 and 4 threads, and `704982704` on the base (`compile-ladder/rung-flat-tower/probes/skeptic/two-path2.txt:65-93`, program `probes/skeptic/r2/SkAtomicAcc.fss`).
+1. **A note on provisional R-435:** the comparisons are in its reach. `narrow(1.5) = 1.5` ends in `InterpreterBug: getRR32 not implemented for FFloatLiteral` on both libraries at 1 and 4 threads. `1.5 + narrow(2.5)`, where `RR64`'s own `+` takes the `RR32` as a subtype, is `4.0` (`compile-ladder/rung-flat-tower/probes/skeptic/sk2-exprs.txt`, E1 and E2). The `XXX` test gates `+` only.
+2. **A note on R-146's closing:** the top-level `var` is closed too, under `atomic` at four threads. `var acc: ZZ64 = 0`, updated by `atomic do acc := acc + i end` over `for i <- 0#100000`, is `4999950000` under `walk` on the flat library and on the compiled path at 1 and 4 threads, and `704982704` on the base (`compile-ladder/rung-flat-tower/probes/skeptic/two-path2.txt:65-93`, program `probes/skeptic/r2/SkAtomicAcc.fss`).
 
 ---
 
 # Rung F (`rung-flat-tower`): the skeptic's first judgement
 
-**Verdict: refused, for one thing.** Row 424's defect is measured by this rung and has no home. The rung makes it live on the one library: under `walk`, an unwritten clause-form sum now fails, where the base computed it (the worker's `probes/unwritten-sum-flat.txt`; my `probes/skeptic/two-path-mix-sums.txt:67-130`, where `count(0)` with `SUM[i <- 0#n] i` is `CastError` on the flat library, `0 45 49995000` on the base under `walk`, and `0 45 49995000` on the compiled path). The specification settles the answer: a sum is desugared by the type `N` of its body, `SUM[\N\]` over `SumReduction[\N\]` (`Specification/advanced/parallelism-locality/defining-generators.tex:147-157`), and the static arguments of a reduction are optional (`Specification/basic/expressions/reductions.tex:15-26`). So its home is 2: an `XXX` expected-failure walk test. The record gives it only a note on row 424 (`record.md:25`), and section 17 of the report does not list it among the defects measured. Everything else below is a correction that the repair round closes with it.
+**Verdict: refused, for one thing.** R-424's defect is measured by this rung and has no home. The rung makes it live on the one library: under `walk`, an unwritten clause-form sum now fails, where the base computed it (the worker's `probes/unwritten-sum-flat.txt`; my `probes/skeptic/two-path-mix-sums.txt:67-130`, where `count(0)` with `SUM[i <- 0#n] i` is `CastError` on the flat library, `0 45 49995000` on the base under `walk`, and `0 45 49995000` on the compiled path). The specification settles the answer: a sum is desugared by the type `N` of its body, `SUM[\N\]` over `SumReduction[\N\]` (`Specification/advanced/parallelism-locality/defining-generators.tex:147-157`), and the static arguments of a reduction are optional (`Specification/basic/expressions/reductions.tex:15-26`). So its home is 2: an `XXX` expected-failure walk test. The record gives it only a note on R-424 (`record.md:25`), and section 17 of the report does not list it among the defects measured. Everything else below is a correction that the repair round closes with it.
 
 The claim itself holds. The number tower is flat, with exactly the record's coercions. The new test's recorded failure on the base is genuine, and the test passes at 1 and 4 threads in my runs as in the worker's. The drop of the three operators is complete, and no reserved stop is met. On every construct I probed, the flat library brings `walk` into agreement with the compiled path where the base diverged.
 
@@ -309,17 +309,17 @@ It exists, and it came before the edit. Commit `252639598` carries only the new 
 
 The worker found the team's flat prelude, `array1`'s witness, the specification's `SumReduction[\N\]`, the judgement's library copy and `Float`'s natives, and followed the right one each time.
 
-Rule 2's count was not given. Report section 2 says "I did not count the library's other sites of the shape by reading". The shape in question is rows 146 and 428: a wide type declared, a narrow value held.
+Rule 2's count was not given. Report section 2 says "I did not count the library's other sites of the shape by reading". The shape in question is R-146 and R-428: a wide type declared, a narrow value held.
 
 I probed the positions myself (`probes/skeptic/sk-exprs-rationals.txt:27-46`, `probes/skeptic/two-path-row146.txt`). The flat library closes the shape at a typed binding, a declared parameter, a tuple binding and an array element: each gives `2147483648 : Long` where the base wrapped to `-2147483648`.
 
 It stays open at a declared return type. With `ret(): ZZ64 = 2147483647`, `ret() + 1` is `-2147483648` under `walk` on the flat library, at 1 and 4 threads, and `2147483648` on the compiled path (`two-path-row146.txt:7-40`, third line of each block).
 
-That is row 387, whose home is `XXXCoercionReturnRungC.fss`. The specification settles it against `walk` (`conversions-coercions.tex:104-105`), and the repair is outside this rung. In the library itself I found no site of this form below 2^31; `getter maximum(): ZZ64 = 9223372036854775807` (`:768`) is already a `Long` numeral. Row 146's closing note must still say that the declared-return case stays open under row 387: correction 5.
+That is R-387, whose home is `XXXCoercionReturnRungC.fss`. The specification settles it against `walk` (`conversions-coercions.tex:104-105`), and the repair is outside this rung. In the library itself I found no site of this form below 2^31; `getter maximum(): ZZ64 = 9223372036854775807` (`:768`) is already a `Long` numeral. R-146's closing note must still say that the declared-return case stays open under R-387: correction 5.
 
 ## 4. The test
 
-`ProjectFortress/tests/FlatTowerRungF.fss` has one comment line (`:4`) and no provenance essay. Its five groups cover each case the record's section 3, F, "The test, first", names: shape, the coercion table edge by edge, the verdict's three outcomes with run-time classes, row 428's comparisons and exact arithmetic, and the flat view's product with its controls and `BIG MAX z`. It is not an `XXX` file and needs no `.test`.
+`ProjectFortress/tests/FlatTowerRungF.fss` has one comment line (`:4`) and no provenance essay. Its five groups cover each case the record's section 3, F, "The test, first", names: shape, the coercion table edge by edge, the verdict's three outcomes with run-time classes, R-428's comparisons and exact arithmetic, and the flat view's product with its controls and `BIG MAX z`. It is not an `XXX` file and needs no `.test`.
 
 I ran it myself:
 - `rc=0` at `FORTRESS_THREADS=1` (`probes/skeptic/flat-tower-test-t1.txt`).
@@ -331,7 +331,7 @@ I grepped `additiveIdentity`, `multiplicativeIdentity`, `exactValue` and `FlatTo
 
 ## 6. `record.md`
 
-It cites existing rows (20, 135, 146, 295, 330, 388, 423, 424, 426, 428; the last row is 430) and renumbers none. The new rows are 431-433, provisional, in manifest order. Two FACTS lines are not true as written.
+It cites existing rows (R-20, R-135, R-146, R-295, R-330, R-388, R-423, R-424, R-426, R-428; the last row is 430) and renumbers none. The new rows are 431-433, provisional, in manifest order. Two FACTS lines are not true as written.
 - **The 18 hierarchy errors.** The appendix to "The true distance to the switch-over" (`record.md:11`) says the 18 hierarchy errors left are "at `TotalComparison` and at `AnyMaybe`, `Maybe`, `Just` and `Nothing`". My re-run of the stage lists them, and one of the 18 is `RelationalPredicateCondition[\E\] excludes FortressLibrary.Condition but it extends FortressLibrary.Condition` (`probes/skeptic/checker-count-rerun.txt:25-42`, the last line). That is the `excludes Condition[\()\]` site the batch record names in section 3, F, "The checker count".
 - **The float half of `=`.** The new entry "The one library's number tower is flat" (`record.md:9`) cites `numbers.tex:372-373` for it (section 2 above).
 
@@ -339,10 +339,10 @@ Correction 4.
 
 ## 7. The three homes
 
-- **Rows 428 and 146, `strToFloat`, the norm and `Number`'s `=` answers: home 1.** Each is a passing assertion of `FlatTowerRungF` (`:122-129`, `:41-42`, `:119`, `:174-181`, `:73-76`), and I saw it pass (section 4).
-- **Rows 431 and 432: home 3.** Each has a committed `.txt` capture and a provisional row, and each row says the specification is silent. For 431, `grep -rl QuickCheck Specification/basic Specification/basic-lib` finds nothing, and I re-ran it. For 432, the silence is `literals.tex:83-90`, the note on numerals' types, beside `aggregate.tex:105`.
-- **Row 433 is fair as a verified row.** The fusion pairs are ill-formed only to the compiled checker, which no gated `walk` test can express before the switch-over.
-- **Row 424 has no home.** This is the refusal.
+- **R-428 and R-146, `strToFloat`, the norm and `Number`'s `=` answers: home 1.** Each is a passing assertion of `FlatTowerRungF` (`:122-129`, `:41-42`, `:119`, `:174-181`, `:73-76`), and I saw it pass (section 4).
+- **R-431 and R-432: home 3.** Each has a committed `.txt` capture and a provisional row, and each row says the specification is silent. For 431, `grep -rl QuickCheck Specification/basic Specification/basic-lib` finds nothing, and I re-ran it. For 432, the silence is `literals.tex:83-90`, the note on numerals' types, beside `aggregate.tex:105`.
+- **R-433 is fair as a verified row.** The fusion pairs are ill-formed only to the compiled checker, which no gated `walk` test can express before the switch-over.
+- **R-424 has no home.** This is the refusal.
 
 ## 8. The count table
 
@@ -361,9 +361,9 @@ Two-path programs:
 | Program | walk flat (t1 / t4) | walk base (t1 / t4) | compiled (t1 / t4) | Verdict |
 |---|---|---|---|---|
 | `SkMix.fss`: `x: ZZ64 = 2147483647; x + 1`; `b: ZZ64 = a`; `a + c`; `f(1)` with `f(x: ZZ64)`; typecase of a `ZZ32` as `ZZ64`, of a `ZZ64` as `ZZ32`; `d + d` | `2147483648`, `7`, `12`, `2147483648`, not a `ZZ64`, not a `ZZ32`, `6000000000` | `-2147483648`, `7`, `12`, `-2147483648`, is a `ZZ64`, is a `ZZ32`, `6000000000` | as walk flat | The base diverged on four lines and the specification settled it against `walk`. The flat library repairs all four: walk and compiled now agree (`two-path-mix-sums.txt:7-66`). |
-| `SkSumC.fss`: unwritten `SUM[i <- 0#n] i` at `n` = 0, 10, 10000 | `CastError` at `count(0)` | `0`, `45`, `49995000` | `0`, `45`, `49995000` | They disagree, and the specification settles it against `walk` (`defining-generators.tex:147-157`). The repair is outside this rung, so row 424 applies, but its home 2 is owed (the refusal). `two-path-mix-sums.txt:67-130`. |
+| `SkSumC.fss`: unwritten `SUM[i <- 0#n] i` at `n` = 0, 10, 10000 | `CastError` at `count(0)` | `0`, `45`, `49995000` | `0`, `45`, `49995000` | They disagree, and the specification settles it against `walk` (`defining-generators.tex:147-157`). The repair is outside this rung, so R-424 applies, but its home 2 is owed (the refusal). `two-path-mix-sums.txt:67-130`. |
 | `SkSumW.fss`: the same written `SUM[\ZZ32\]` | `0`, `45`, `49995000` | the same | refused: "Wrong number or kind of static arguments for function: BIG +" | The prelude's non-generic `SUM` (`Library/CompilerLibrary.fsi:180-181`); the record rules this not a finding. `two-path-mix-sums.txt:131-174`. |
-| `SkRow146.fss`: row 146's own loop (`a: ZZ64 := 0`, 17 times `a := 10 a + 7`); `b := 2147483647` then `b + 1`; `ret() + 1` with `ret(): ZZ64 = 2147483647` | `77777777777777777`, `2147483648`, `-2147483648` | `266148977`, `-2147483648`, `-2147483648` | `77777777777777777`, `2147483648`, `2147483648` | The flat library closes row 146, including assignment. The declared return type stays open under `walk`: row 387, correction 5 (`two-path-row146.txt`). |
+| `SkRow146.fss`: R-146's own loop (`a: ZZ64 := 0`, 17 times `a := 10 a + 7`); `b := 2147483647` then `b + 1`; `ret() + 1` with `ret(): ZZ64 = 2147483647` | `77777777777777777`, `2147483648`, `-2147483648` | `266148977`, `-2147483648`, `-2147483648` | `77777777777777777`, `2147483648`, `2147483648` | The flat library closes R-146, including assignment. The declared return type stays open under `walk`: R-387, correction 5 (`two-path-row146.txt`). |
 
 Walk-only programs, flat against base (the compiled prelude has no `QQ`, no generic `SUM` and no integer-to-float coercion):
 - **Reductions** (`sk-exprs-reductions.txt`). The flat answers are right at both thread counts:
@@ -394,12 +394,12 @@ No loud failure became a wrong quiet value. What moved, with the value each now 
 
 **Quiet to loud:**
 - An empty `SUM` over a non-number additive group was `0 : Int` on the base (`sk-exprs-reductions.txt:76`). It is now "Unification error: Closure/Constructor for unlift param 1 (r:M7) got arg 0: ZZ32 of type Int" (`:67-70`, `:75`). The identity witness's `else => 0` (D8) is refused by walk's `unlift` check, so it never reaches the program as a value.
-- An unwritten clause-form sum was a correct value on the base, and is now `CastError` or a unification error (row 424).
+- An unwritten clause-form sum was a correct value on the base, and is now `CastError` or a unification error (R-424).
 - Mixed widths that reached `Number`'s catch-alls are now "Failed to find any matching overload".
 
 **Wrong quiet to right quiet:**
-- Row 146 at bindings, parameters, tuples and array elements.
-- Row 428.
+- R-146 at bindings, parameters, tuples and array elements.
+- R-428.
 - The empty `RR64` sum's class.
 
 `CastError` at `FortressLibrary.fss:36` names neither the sum nor the missing static argument, which is a poor diagnostic, but it is loud.
@@ -421,7 +421,7 @@ The standing stops the rung meets, each lifted by Pavol's decisions:
 
 ## Required corrections (for the repair round; the commit stage checks them)
 
-1. **Row 424 gets a home, the refusal's one thing.** Add a gated expected-failure walk test, an `XXX*.fss` in `ProjectFortress/tests/`. It should assert the specification's answer for an unwritten clause-form sum: for example `SUM[j <- 0#4] j` is `6`, and an empty one in a function declared `ZZ32` is `0`, each assertion's message citing row 424 and `defining-generators.tex:147-157`. Show that it goes red on a deliberate local fix, as the batch rule for a rung's first `XXX` file asks. Add it to REPORT.md section 17 and to the structured result's `defectHomes` as home 2. Say in the record that it is a second new file in `ProjectFortress/tests/`, which moves the shard count by one more than the manifest expects.
+1. **R-424 gets a home, the refusal's one thing.** Add a gated expected-failure walk test, an `XXX*.fss` in `ProjectFortress/tests/`. It should assert the specification's answer for an unwritten clause-form sum: for example `SUM[j <- 0#4] j` is `6`, and an empty one in a function declared `ZZ32` is `0`, each assertion's message citing R-424 and `defining-generators.tex:147-157`. Show that it goes red on a deliberate local fix, as the batch rule for a rung's first `XXX` file asks. Add it to REPORT.md section 17 and to the structured result's `defectHomes` as home 2. Say in the record that it is a second new file in `ProjectFortress/tests/`, which moves the shard count by one more than the manifest expects.
 2. **The provenance block's two citations.**
    - problem: cite `probes/checker-count/diff-before-after.txt:3-8` for the hierarchy errors, beside the table's total.
    - deviation: cite `Library/FortressLibrary.fss:958` (with `:757`, `:841`) for integer `/` answering a `Ratio`, beside `:629` for its printing.
@@ -430,7 +430,7 @@ The standing stops the rung meets, each lifted by Pavol's decisions:
    - In `FortressLibrary.fsi:280-282` and `.fss:355-357`, the doc comment says what the code does: exact numbers compare as rationals; a float and any number compare after `asFloat`, so an exact value equals its nearest float.
    - In `record.md:9` and D1, `numbers.tex:372-373` is cited for the exact half only, and the float half is named as the base's comparison kept, with `probes/skeptic/sk-exprs-equality.txt:19-26`.
    - In `record.md:11`, the list of the 18 hierarchy errors adds `RelationalPredicateCondition` (`probes/skeptic/checker-count-rerun.txt:42`).
-5. **Row 146's closing note** (`record.md:23`) adds: the declared-return position stays open under row 387, where `ret(): ZZ64 = 2147483647; ret() + 1` is `-2147483648` under `walk` and `2147483648` compiled (`probes/skeptic/two-path-row146.txt`). REPORT.md section 2 gives rule 2's count: no such site in the library.
+5. **R-146's closing note** (`record.md:23`) adds: the declared-return position stays open under R-387, where `ret(): ZZ64 = 2147483647; ret() + 1` is `-2147483648` under `walk` and `2147483648` compiled (`probes/skeptic/two-path-row146.txt`). REPORT.md section 2 gives rule 2's count: no such site in the library.
 
 ## Rows recommended (not corrections; the gather opens or refuses each)
 
@@ -444,6 +444,6 @@ The standing stops the rung meets, each lifted by Pavol's decisions:
 - **An empty `SUM` over a non-number `AdditiveGroup`** (a `Vector`, or a user type) dies in `unlift` with a unification error, because the witness's `else => 0`, decision D8, supplies an `Int`.
   - The specification's identity is `Identity[\+\]` coerced into `T` (`Specification/advanced-lib/algebraic-constraints.tex:780-797`), which needs `where` clauses (`Specification/basic/functions.tex:15-19`). Home 2 is possible once written.
   - Probe: `probes/skeptic/sk-exprs-reductions.txt:67-78`.
-- **A note on row 424: the reach of the unwritten form under `walk` on the flat library.** 24 demos under `ProjectFortress/demos` hold 137 unwritten clause-form `SUM`/`PROD` lines. I counted them with `grep -rcE '(SUM|PROD|∑|∏)\s*\[[^\\]' ProjectFortress/demos --include='*.fss'`.
+- **A note on R-424: the reach of the unwritten form under `walk` on the flat library.** 24 demos under `ProjectFortress/demos` hold 137 unwritten clause-form `SUM`/`PROD` lines. I counted them with `grep -rcE '(SUM|PROD|∑|∏)\s*\[[^\\]' ProjectFortress/demos --include='*.fss'`.
   - `explorations/reviews/sum-replacement-judgement.md:171-172` (and section 7, `:406`) asked the flattening rung to count which of those demos run today, and the report does not.
   - The demos are not gated.

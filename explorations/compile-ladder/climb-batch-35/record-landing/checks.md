@@ -34,4 +34,4 @@ Exit 0. The notes without an INDEX line:
 
 1 in the record's own files (PLAN.md, review-queue.md, FACTS.md, POSITIONS.md, INDEX.md, BOOT.md, HELD.md); 4244 in the whole tree, the rest in reports, reviews and batch records, which cite PLAN as it stood when they were written.
 
-- explorations/coordinator/PLAN.md:942: PLAN.md:149 now reads "96. M.skeptic.1 of climb batch 31's rung M (rows 573 and 1038): an object's dispatch me..."
+- explorations/coordinator/PLAN.md:942: PLAN.md:149 now reads "96. M.skeptic.1 of climb batch 31's rung M (R-573 and R-1038): an object's dispatch me..."

@@ -1,4 +1,4 @@
-<!-- Two design questions for Pavol before climb batch N launches (explorations/coordinator/CLIMB-BATCH-N.md), written 2026-09-28 from 12:30 UTC by an Opus worker for the coordinator, on main at 7a81cdf44 (batch 7R landed; batch 7C running in its own worktrees, untouched). Question A is probe K's item 9 (explorations/compile-ladder/plan-n/probe-k/PROBE-K.md:17 and section 6); question B is PLAN.md item 24, ledger row 484. Read: the specification (Specification/, the restart's Documentation/Specification/Prose/Language/, Papers/Types/, Papers/Welterweight/), the one library and the compiler library, the checker and walk sources, and the record's notes cited. Measured here, only what no record answered: for A, the fork's call on both paths, stock and under batch N's rule, reusing the two shadows' builds that survive in the session scratch directory (6 compiled and 4 walk runs, before-n-questions/fork/), because the record held two readings of the checker that disagree; for B, 23 one-call walk programs on main's own build (walk-max/) and 2 compiled programs, stock and under the rule (max-compiled/); for the Java peer, one javac run (peers/). ant was not run; no tracked file outside this file and before-n-questions/ changed. Every other finding is cited from the record. Each question is in the form of protocol principle 3; the argument beyond it is in the appendix. -->
+<!-- Two design questions for Pavol before climb batch N launches (explorations/coordinator/CLIMB-BATCH-N.md), written 2026-09-28 from 12:30 UTC by an Opus worker for the coordinator, on main at 7a81cdf44 (batch 7R landed; batch 7C running in its own worktrees, untouched). Question A is probe K's item 9 (explorations/compile-ladder/plan-n/probe-k/PROBE-K.md:17 and section 6); question B is PLAN.md item 24, ledger R-484. Read: the specification (Specification/, the restart's Documentation/Specification/Prose/Language/, Papers/Types/, Papers/Welterweight/), the one library and the compiler library, the checker and walk sources, and the record's notes cited. Measured here, only what no record answered: for A, the fork's call on both paths, stock and under batch N's rule, reusing the two shadows' builds that survive in the session scratch directory (6 compiled and 4 walk runs, before-n-questions/fork/), because the record held two readings of the checker that disagree; for B, 23 one-call walk programs on main's own build (walk-max/) and 2 compiled programs, stock and under the rule (max-compiled/); for the Java peer, one javac run (peers/). ant was not run; no tracked file outside this file and before-n-questions/ changed. Every other finding is cited from the record. Each question is in the form of protocol principle 3; the argument beyond it is in the appendix. -->
 
 # Before batch N: two questions
 
@@ -32,7 +32,7 @@
 
 **Recommendation, my reading: option 1**, because both paths already do it under the rule, it is the specification's order read literally and the checker's own ranking, and it moves no recorded call.
 
-## Question B: `b MAX 1` for a `ZZ64` `b` (row 484)
+## Question B: `b MAX 1` for a `ZZ64` `b` (R-484)
 
 **The question.** What should make `b MAX 1` answer under walk for a `ZZ64` `b`, as `b + 1` already does?
 
@@ -57,7 +57,7 @@
 3. **Batch N's rule types a numeral at the other operand's type**, as Swift and Rust do. Touches rungs I, K, Q and T with a rule beyond answer 8. Cost: the largest; it does not cover `w MAX z` with two variables.
 4. **Leave it.** Programs write `widen(1)`. Cost: `ZZ64` and `ZZ` stop, `NN32` and `NN64` answer a rational, and under rung Q the library's own sites stop.
 
-**Yes to option 1** commits you to about 30 short library lines and one test, in batch N (with rung Q, which meets the problem, or earlier); no model line changes. **No** leaves row 484 open and the rational answers in place, and rung Q meets the library's sites.
+**Yes to option 1** commits you to about 30 short library lines and one test, in batch N (with rung Q, which meets the problem, or earlier); no model line changes. **No** leaves R-484 open and the rational answers in place, and rung Q meets the library's sites.
 
 **Recommendation, my reading: option 1**, because it is the library's own device in this family, the compiler library's and the specification's, and it needs no language change.
 

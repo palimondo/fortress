@@ -82,7 +82,7 @@ Every program below ran under walk from the main tree's build, with a private ca
 3. **The glue classes.** Each integer shift reads its count through `Int.shiftCount`, which makes a `long` of any of the five types and saturates a wider count. Each integer power reads its exponent through `Int.powCount`, which keeps the exponent's sign and parity beyond 64 bits. At a negative exponent, `Int.negativePow` and its unsigned twin give the powers of 1 and -1, raise `DivisionByZero` at a base of 0 and `IntegerOverflow` at any other base. These conversions are the revival's, for P-69 and P-153. `Float$Pow` is `Math.pow(x, y)` with the exponent read as a `double` [3].
 4. **What the decisions require.** P-69: "The count may have any integer type, and the shift works at the width of the value shifted. … On the compiled path, a shift of a fixed-width value works on the JVM's `int` or `long`, never through `ZZ`." P-153: "Each integer type's `^` returns its own type at every exponent." So the api keeps `AnyIntegral` as the count's and the exponent's type (`Library/FortressLibrary.fsi:473-476`) [4].
 5. **The compiled path today.** The prelude declares each of these at a narrow type, never at `AnyIntegral` [5]:
-    - `LSHIFT` and `RSHIFT` at the receiver's own width only: `ZZ32` at a `ZZ32` count (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:736-737`), `ZZ64` at a `ZZ64` count (`:647-648`). A `ZZ64` count on a `ZZ32` takes `ZZ64`'s pair by widening the receiver, and a `ZZ`, `NN32` or `NN64` count is refused (row 381). It has no `LSHIFT` or `RSHIFT` on `NN32` or `NN64` (row 442) and no `shift` on `ZZ` (row 383).
+    - `LSHIFT` and `RSHIFT` at the receiver's own width only: `ZZ32` at a `ZZ32` count (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:736-737`), `ZZ64` at a `ZZ64` count (`:647-648`). A `ZZ64` count on a `ZZ32` takes `ZZ64`'s pair by widening the receiver, and a `ZZ`, `NN32` or `NN64` count is refused (R-381). It has no `LSHIFT` or `RSHIFT` on `NN32` or `NN64` (R-442) and no `shift` on `ZZ` (R-383).
     - The power at the base's own type: `ZZ32` (`:744`, over `intExp`), `NN32` (`:809`) and `NN64` (`:878`) through the transfers; none on `ZZ64` or `ZZ`. `RR64`'s power at a `ZZ32` exponent is Fortress code, by repeated squaring (`:955-972`), and at an `RR64` exponent the helper `doublePow` (`:954`).
     - Guy Steele's shift `<<<` of 2012 takes four count types, each in its own overload that converts the count in Fortress and calls one helper over `int`, as `opr <<<(self, other:ZZ64): ZZ32 = jIntShift(self,jLongLowHalfToInt(-32 MAX (other MIN 32)))` (`:732-735`; on `ZZ64` `:643-646`, `NN32` `:799-802`, `NN64` `:865-868`).
 6. **A compiled run of the prelude's own declarations**, compiled and run in a private caches folder [6]:
@@ -118,7 +118,7 @@ Every program below ran under walk from the main tree's build, with a private ca
          Thread ForkJoinPool-1-worker-1 operating on value 2.5
 
 12. **Three defects at a rational.** A `QQ` is a library object that no glue class knows. At `third: QQ = 1/3` [12]:
-    - `printThreadInfo(third)` prints ' Thread ForkJoinPool-1-worker-1 operating on value Ratio': the object's type name, not `1/3`, as row 846 gives for a rope.
+    - `printThreadInfo(third)` prints ' Thread ForkJoinPool-1-worker-1 operating on value Ratio': the object's type name, not `1/3`, as R-846 gives for a rope.
     - `random(third)` ends the run: 'getFloat not implemented for FOrdinaryObject', an `InterpreterBug`.
     - `atan2(one, third)`, with `one = 0.5 + 0.5` a `Float`, ends the run in the same way. With a float literal as `self`, the call goes to the `RR64` trait's `atan2(self,x:Number):RR64 = atan2(asFloat(self), asFloat(x))` (`FortressLibrary.fss:494`) and prints '1.2490457723982544'.
 
@@ -166,14 +166,14 @@ Every program below ran under walk from the main tree's build, with a private ca
 2. The lines cited; `CLIMB-BATCH-26.md:316`.
 3. `interpreter/glue/prim/Int.java:182-194` (`LShift`, `RShift`), `:220-230` (`Pow`), `:271-286` (`powCount`), `:288-293` (`negativePow`), `:295-306` (`shiftCount`); `Long.java:108`, `NN32.java:99`, `UnsignedLong.java:100`, `BigNum.java:106` (each reads `Int.shiftCount`); `Long.java:235-237`, `NN32.java:230-232`, `UnsignedLong.java:230-232`, `:340`, `BigNum.java:114` (each reads `Int.powCount`); `Float.java:292-296`; `git log` of `Int.java` gives `d6faad28f` ("The interpreter's shifts reverse on a negative count, ZZ shifts are exact, …") and `5ad4a9957` ("Every integer power answers its base's own type, …"); `git show a874948ac:ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/Int.java`, its `:86-92`, where `ZL2Z` read `y.getLong()`.
 4. P-69 (`facts-extract.sh 'positions:bit operators'`); P-153 (`facts-extract.sh 'P-153'`); `Library/FortressLibrary.fsi:473-476`.
-5. The lines cited; rows 381, 383 and 442 (`facts-extract.sh 'ledger:381' 'ledger:383' 'ledger:442'`); row 441, the `ZZ32` power's contract; `git show -s 4180a0dac` (2012-05-18, Guy Steele, "Shift operators << and >> and <<<; …"), a commit whose parent link the conversion cut, so it shows the whole tree and its message names the change.
+5. The lines cited; R-381, R-383 and R-442 (`facts-extract.sh 'ledger:381' 'ledger:383' 'ledger:442'`); R-441, the `ZZ32` power's contract; `git show -s 4180a0dac` (2012-05-18, Guy Steele, "Shift operators << and >> and <<<; …"), a commit whose parent link the conversion cut, so it shows the whole tree and its message names the change.
 6. A scratch program `HsPrelude.fss`, compiled with `java … com.sun.fortress.Shell compile HsPrelude.fss` ('compile rc=0') and run with `bin/fortress run HsPrelude` ('run rc=0'), both with `FORTRESS_CACHES` and `-Dfortress.caches` at a private copy of the warm caches.
 7. `HsIntegral.fss`, as section 1, reference 12, with lines 3 to 7 added; the shadow's lines for the same program.
 8. The lines cited.
 9. `Float.java:418-422`, `:334-338`; `StringPrim.java:64-68`; `interpreter/glue/prim/Util.java:282-289` (`S2V` reads `x.getString()`).
 10. The lines cited; `nativeHelpers/LocalRandom.java:21-23`; the compiled run of reference 6, its lines 4 and 6.
 11. A scratch program `HsNumber.fss`: `random(ten)`, `random(2.5)`, `random(big(ten))`, `atan2(1.0, one)` and the rest; its first five lines, `rc=0`; the shadow's lines 'Float$Random Library/FortressLibrary.fss:4537:1-95 3', 'Float$ATan2 ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:176:5-177:78 4', 'StringPrim$PrintThreadInfo Library/FortressLibrary.fss:4633:1-117 4'.
-12. Scratch programs `HsRational.fss` and `HsRational2.fss`, their outputs as quoted; `HsConvert.fss`'s `pti`; row 846; `facts-extract.sh 'ledger-find:getFloat'` prints row 361 only, `'ledger-find:printThreadInfo'` none, and `'ledger-find:Ratio'` rows 449, 635, 739 and 770; none of them is on these natives.
+12. Scratch programs `HsRational.fss` and `HsRational2.fss`, their outputs as quoted; `HsConvert.fss`'s `pti`; R-846; `facts-extract.sh 'ledger-find:getFloat'` prints R-361 only, `'ledger-find:printThreadInfo'` none, and `'ledger-find:Ratio'` R-449, R-635, R-739 and R-770; none of them is on these natives.
 13. The lines cited; `Float.java:364-374`; `interpreter/glue/prim/FlatString.java:131-136`, `:173-178`; `nativeHelpers/simpleDoubleArith.java:68`, `:84`; `nativeHelpers/simpleConcatenate.java:16`; `nativeHelpers/stringOps.java:23`.
 14. The lines cited; the compiled run of reference 6, its lines 5 and 7.
 15. Scratch programs `HsFloatWidths.fss` (an `RR32` by `narrow(0.5)`, a `Float` by `1.0 + 1.0`) and `HsCarried.fss`; their lines as quoted, `rc=0`; the shadow's lines at `FortressBuiltin.fss:156:5-157:76`, `:328:5-329:76`, `:184:5-185:79`, `:188:5-189:81`, `Library/FlatString.fss:70:5-71:80` and `:96:5-97:84`.
@@ -181,7 +181,7 @@ Every program below ran under walk from the main tree's build, with a private ca
 17. The lines cited.
 18. `interpreter/glue/prim/ObjectPrims.java:31-41`; `AnyPrim.java:23-32`.
 19. The lines cited.
-20. A scratch program `HsAny.fss` with `object Pt(x: ZZ32, y: ZZ32) end` and `object Blank end`; its lines 1 to 3, `rc=0`; row 113 (`SEQV` on value objects).
+20. A scratch program `HsAny.fss` with `object Pt(x: ZZ32, y: ZZ32) end` and `object Blank end`; its lines 1 to 3, `rc=0`; R-113 (`SEQV` on value objects).
 
 ## 3. The team's sources, and which way they point
 
@@ -313,7 +313,7 @@ Each option says which of the five groups it reaches. Options (a) to (d) are the
     The public spelling is not measured for these bindings.
 3. **Group 1, 17 bindings.** Each integer declaration converts its count into the receiver's width, or its exponent into a `ZZ32` with its sign and parity kept, and calls a bare binding [3]:
     - helpers that exist and, by reading, saturate and reverse as the glue does: `ZZ32`'s shifts (`nativeHelpers/simpleIntArith.java:368-377`) and `ZZ64`'s (`simpleLongArith.java:342-351`); `ZZ`'s `shiftLeft(BigInteger, int)` (`simpleArbitraryPrecisionArith.java:111`), whose values the rung checks against `BigNum`'s glue;
-    - new helpers: the shifts of `NN32` and `NN64` (4; the prelude has none, row 442) and the five powers (5; the existing `intExp` uses `Math.pow` and throws a Java `RuntimeException`, `simpleIntArith.java:415-421`, row 441);
+    - new helpers: the shifts of `NN32` and `NN64` (4; the prelude has none, R-442) and the five powers (5; the existing `intExp` uses `Math.pow` and throws a Java `RuntimeException`, `simpleIntArith.java:415-421`, R-441);
     - `Float`'s power: `opr ^(self, b:AnyIntegral):RR64 = self^(asFloat(b))`, the team's own text for `Number` (`FortressBuiltin.fss:160`), over the bare power at `Float`; or, in the public spelling, a bare power at a `ZZ32` exponent over a new one-line helper with `Math.pow`.
 4. **Group 2, 3 bindings** [4]:
     - `random(a:Number):RR64 = random(asFloat(a))` around a bare `random(a:RR64)`, the prelude's header. Its helper must be new: the prelude's `LocalRandom.localRandomDouble` refuses a bound that is not positive ('java.lang.IllegalArgumentException: bound must be finite and positive'), where walk answers 'random(0): 0.0; random(-1) in (-1, 0]: true'.
@@ -371,7 +371,7 @@ Each option says which of the five groups it reaches. Options (a) to (d) are the
 
 1. `explorations/compile-ladder/plan-24/probes/hard-set.md`, section 4.3; `Library/FortressLibrary.fss:4627-4632`; `CompilerBuiltin.fss:732-737`.
 2. `hard-set.md`, section 4.3 and section 5, runs 3-1 to 3-4; a scratch program `HsConvert.fss` with `intShl(a: ZZ32, n: ZZ32): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intBitLeftShift")`, `count32(b: AnyIntegral): ZZ32 = typecase b of c: ZZ32 => c; c: ZZ64 => narrow((c MAX (-33)) MIN 33); …` and `shl(a: ZZ32, b: AnyIntegral): ZZ32 = intShl(a, count32(b))`, at the counts `3`, `widen(31)`, `unsigned(32)`, `unsigned(widen(40))`, `big(-3)`, `-40` and `(big(2))^70`; its line 1, `rc=0`.
-3. The lines cited; rows 441 and 442; section 2, points 3 and 5.
+3. The lines cited; R-441 and R-442; section 2, points 3 and 5.
 4. `nativeHelpers/LocalRandom.java:21-23`; a scratch Java program calling `ThreadLocalRandom.current().nextDouble(0.0)`, its output as quoted; a scratch program `HsRandom.fss`, its output, `rc=0`; `CompilerBuiltin.fss:981`, `:1629`; `HsConvert.fss`'s `pti` and `HsRational.fss` (section 2, reference 12).
 5. `HsConvert.fss`, its lines 3 to 6, with `cmpz(a: FlatString, b: FlatString): ZZ32` bound bare to `stringOps.compareTo`, `cat2` to `simpleConcatenate.nativeConcatenate`, and `iFloor(x: RR64): ZZ64 = truncate(floor(x))`; `git show a874948ac:Library/FlatString.fss`, `:70-74`; `CompilerBuiltin.fss:428`; `Library/FlatString.fss:137-140`.
 6. Section 2, points 16 and 18.

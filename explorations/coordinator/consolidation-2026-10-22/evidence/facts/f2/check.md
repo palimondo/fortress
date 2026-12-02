@@ -9,7 +9,7 @@ Read for each entry: the record's text (`facts-extract.sh 'F-N'`), its history (
 | F-25 | pass |
 | F-26 | wording: a dropped condition on the second dispatch, and three wordings |
 | F-27 | wording: a stronger claim, a dropped condition and a misleading gloss of P-46, all fixable in words; concept: the POPL 2019 paper |
-| F-29 | wording: three, one of them reversing the dependency of rows 595 and 596 |
+| F-29 | wording: three, one of them reversing the dependency of R-595 and R-596 |
 | F-32 | uncertain fidelity, settled: 24 bindings came after the count, not 5; wording: two |
 | F-34 | uncertain fidelity, settled: two (a probable cause stated as fact, an unmarked inference); concept for this entry alone: `AsIfExpr`, `LetFn` |
 | F-35 | uncertain fidelity, settled: 9 declarations, not 8, and "body" holds for the api only; wording: three |
@@ -28,7 +28,7 @@ Read for each entry: the record's text (`facts-extract.sh 'F-N'`), its history (
 
 **Fidelity.**
 - Title, the two conditions, "static parameters of its own", the declared domain: these hold. They agree with `moreSpecificDeclaration` (`OverloadedFunction.java:2536-2543`), `ownGeneric` and its comment (`:2440-2451`), and report section 5.1.
-- The cache-key sentence holds: `GenericComparer` (`GenericFunctionOrMethod.java:44-72`) compares the name, the static parameters, their kinds and their bounds, and row 478's note reads "a `where` clause is still not in the cache key ..., reached by no test or library declaration".
+- The cache-key sentence holds: `GenericComparer` (`GenericFunctionOrMethod.java:44-72`) compares the name, the static parameters, their kinds and their bounds, and R-478's note reads "a `where` clause is still not in the cache key ..., reached by no test or library declaration".
 - **A dropped condition.** "If the chosen instance takes an argument only by a conversion, walk converts it and dispatches again". The old text said "A generic instance chosen by converting an argument dispatches again". The source makes the second dispatch generic-only. Report section 5.2 says "A generic declaration chosen is still instantiated again ... when that instance does not take the arguments without a coercion, `convertedCall` ... returns a `Coercions.CoercedCall`". The code is `bestMatchInternal`, `if (reinstantiate && best_generic != null)` (`:2331`). "The chosen instance" no longer says that the declaration is generic. The cold reader asked whether the second dispatch applies to every walk call.
 
 **Comprehension.** The reader's account matches the code except on the points below. The reader asked four questions:
@@ -64,7 +64,7 @@ Each comes from the wording. The answers are in the sources: the instances decid
 2. Wording, for the generic-beside-plain rule: "A generic declaration beside a plain one passes where one declared domain lies strictly inside the other and the inner one's return type lies below the outer one's. Where neither lies inside the other, it needs the same cover, or declared domains that exclude each other read whole (F-258). Equal declared domains are refused (F-252)." Source: `validOnDeclaredDomains`, `:787-795`.
 3. Wording, for the gloss: "P-46, by which a conversion never changes which declaration runs when one already fits".
 4. Wording, minor: "by the same rules (F-252)" becomes "(F-252: the No Duplicates, Return Type and Meet Rules, each over its own instances)".
-5. Concept: the POPL 2019 paper. Every worker needs it: `revival-changes.md` cites it four times, and FACTS and row 539 cite it. Only `references/exploring.md` names its extract: "the POPL 2019 paper on symmetric multiple dispatch (`research/extracts/ParkPOPL2019-extract.md`)". Define it in the `fortress-repo` core, beside the team's papers. The entry can add row 539's page, "(p. 11:13)".
+5. Concept: the POPL 2019 paper. Every worker needs it: `revival-changes.md` cites it four times, and FACTS and R-539 cite it. Only `references/exploring.md` names its extract: "the POPL 2019 paper on symmetric multiple dispatch (`research/extracts/ParkPOPL2019-extract.md`)". Define it in the `fortress-repo` core, beside the team's papers. The entry can add R-539's page, "(p. 11:13)".
 
 ## F-29
 
@@ -72,18 +72,18 @@ Each comes from the wording. The answers are in the sources: the instances decid
 - These hold, against `rung-walk-load-check/REPORT.md` section 5 and the ledger rows:
   - the title;
   - the clauses read, from the main component only (`:1186`);
-  - what the check does not read (rows 551, 597, 598);
-  - dropping row 549, which is FIXED, with `GenericBesidePlainSameDomain.test` now a plain test;
+  - what the check does not read (R-551, R-597, R-598);
+  - dropping R-549, which is FIXED, with `GenericBesidePlainSameDomain.test` now a plain test;
   - the `XXX` keys, all `load_exception_contains`, green while the program loads and runs clean (`tests-writing.md`).
-- **A dependency reversed.** The rewrite says "Two breaches wait for a check that reads the library's clauses". The rows put it the other way. A check that reads the library's clauses would refuse at load every program that imports `Reflect` (row 595, three tests), and four team tests and two demos (row 596). Each repair must come first, and is the curator's. Row 595: "The repair, a library edit before the check reads the library, is the curator's". Row 596: "The repair, a team-test edit, is the curator's". The report's section 5 makes refusing them "a stop of this rung". "Team tests" also drops the two demos.
+- **A dependency reversed.** The rewrite says "Two breaches wait for a check that reads the library's clauses". The rows put it the other way. A check that reads the library's clauses would refuse at load every program that imports `Reflect` (R-595, three tests), and four team tests and two demos (R-596). Each repair must come first, and is the curator's. R-595: "The repair, a library edit before the check reads the library, is the curator's". R-596: "The repair, a team-test edit, is the curator's". The report's section 5 makes refusing them "a stop of this rung". "Team tests" also drops the two demos.
 
-**Comprehension.** The reader's account matches. The reader worked out that the check would first need rows 595 and 596 dealt with, but not that the repair is the curator's. The reader could not tell which unlisted extenders the specification allows, whether "the program" includes the library, or what row 487 is. Each comes from the wording.
+**Comprehension.** The reader's account matches. The reader worked out that the check would first need R-595 and R-596 dealt with, but not that the repair is the curator's. The reader could not tell which unlisted extenders the specification allows, whether "the program" includes the library, or what R-487 is. Each comes from the wording.
 
 **Failures, class wording.**
 1. "or if it is a trait that is closed or generic in the ways that the specification allows" becomes "or if it is a trait whose own `comprises` clause lists only allowed types, or a generic trait that some trait or object of the program extends, each such extender lying below a listed type". Source: report section 5, the three rules (`ineligible`, `BuildEnvironments.java:1200-1223`); `traits.tex:235-252`.
 2. "every trait and object of the program" becomes "every trait and object of every component of the program, the library's included" (report section 5, "every trait and object declaration of every component of the program").
-3. "Two breaches wait for ..." becomes "A check that reads the library's clauses would refuse at load every program that imports the library's `Reflect` (row 595), and four team tests and two demos whose objects extend `Number` or `Exception` directly (row 596). Their repairs come before that check and are the curator's."
-4. Minor: "`XXX` tests of rows 487 (a type of another component below a generic subtrait of a closed trait), 551, 597 and 598".
+3. "Two breaches wait for ..." becomes "A check that reads the library's clauses would refuse at load every program that imports the library's `Reflect` (R-595), and four team tests and two demos whose objects extend `Number` or `Exception` directly (R-596). Their repairs come before that check and are the curator's."
+4. Minor: "`XXX` tests of R-487 (a type of another component below a generic subtrait of a closed trait), 551, 597 and 598".
 
 ## F-32
 
@@ -91,7 +91,7 @@ Each comes from the wording. The answers are in the sources: the instances decid
 - These hold against `natives-shape.md` section 2:
   - the classes, A 147, B 61, C 138 (139 less the `RR32` binding), D1 36 and D2 42;
   - 424 at `e455ccd98`;
-  - the 25 and row 348;
+  - the 25 and R-348;
   - `Writer`, `nanoTime`, `getProgramArgsPrim` and `NativeArray`.
 - They also hold against PLAN.md:81, "The rest, class D2, waits: `NativeArray` with decision A". "`nanoTime` needs a new helper" is restored correctly from the 2026-10-13 18:38Z text.
 - **Settled: 24 bindings came after the count, not five.** The rewrite says: "The count leaves out the five `IntLiteral` conversion bindings, `asZZ32` to `asZZ` in `FortressBuiltin.fss`, added on 2026-10-02." The text of 2026-10-13 also says five, and so does the assessment. But `9d2e4c856` also took away the comment around `IntLiteral`'s 19 arithmetic and bit operators. Its message says it "enables the arithmetic the team's comment withheld". Its diff removes the `(*`, "Do not enable these until coercion is implemented", and the `*)`. The recount that strips nested comments gives:
@@ -160,7 +160,7 @@ Each comes from the wording. The answers are in the sources: the instances decid
 
 **Fidelity.** It holds.
 - `size-probes.md` section 4 says: "The test is an `INSTANCEOF` on the value's own class", "the loader fills in the size when it stamps `isOfSize⟦3⟧`", and "The descriptor is not consulted".
-- Row 340 is a `typecase` body with coerced clause values.
+- R-340 is a `typecase` body with coerced clause values.
 - `NatRtCase` and `NatRtCaseGen` exist with their `.test` files.
 - The census leaves the entry, with its reasons stated in `proposals.md` and kept in the brief's section 5.
 
@@ -174,16 +174,16 @@ Each comes from the wording. The answers are in the sources: the instances decid
 - These hold:
   - the two paths and the specification (`opr-kind-history.md` sections 2 and 3: "a compile-time synonym, substituted into the declaring trait's own method names at instantiation"; "Push nulls for opr parameters in the factory call");
   - P-41 ("for each of its static parameters that is not an operator");
-  - row 366.
+  - R-366.
 - The library claim holds: `embiggen[\T,opr OP\]` (`FortressLibrary.fsi:2158`, `.fss:3725`) and `Monoid[\ T, opr OPLUS \]` (`.fss:3208`) lie inside comments, by the nesting-aware scan. The assessment was wrong there.
 - The nine files hold: `git grep` in the three folders finds `tests/XXXextendOprParam2`, `conditionalExtension`; `compiler_tests/OpParam3`, `OpParam4`, `Compiled10.m`, `XXXOprParamRungS`; `other_compiler_tests/OprPa1`, `OprPa2`, `OprPa3`. Outside those folders, `not_passing_yet/` has four (`MyIdentity`, `XXXextendOprParam1`, `conditionalExtension`, `monoidalPolymorphism`), and `parser_tests/XXXparenOpArg` has one.
-- **Measured on a probe, not the gated test.** The rewrite says: "A three-line change to `MethodInstantiater`, measured but not landed, fixes that reproducer". "That reproducer" follows `compiler_tests/XXXOprParamRungS`. `size-probes.md` section 5 measured the change on `compile-ladder/rung-default-rendering/probes/skeptic/SkOprParam.fss`, and says "The gated `XXXOprParamRungS` was not run." The cold reader concluded that whoever fixes row 366 "must promote `XXXOprParamRungS`", as if the change were known to pass it.
+- **Measured on a probe, not the gated test.** The rewrite says: "A three-line change to `MethodInstantiater`, measured but not landed, fixes that reproducer". "That reproducer" follows `compiler_tests/XXXOprParamRungS`. `size-probes.md` section 5 measured the change on `compile-ladder/rung-default-rendering/probes/skeptic/SkOprParam.fss`, and says "The gated `XXXOprParamRungS` was not run." The cold reader concluded that whoever fixes R-366 "must promote `XXXOprParamRungS`", as if the change were known to pass it.
 
 **Comprehension.** The reader's account matches, except for the reproducer. The reader could not tell whose descriptor class "its" names. The reader also found "known only at compile time" odd for walk.
 
 **Failures.**
-1. Uncertain fidelity, settled: "fixes row 366's probe program of the same shape, `rung-default-rendering/probes/skeptic/SkOprParam.fss`; the gated `XXXOprParamRungS` was not run with it (`perf-probes/nat/size-probes.md` section 5)".
-2. Wording: "dies with `NoSuchMethodError` on `Op❮+❯$RTTIc.factory()`, the factory of the instance's descriptor class" (row 366).
+1. Uncertain fidelity, settled: "fixes R-366's probe program of the same shape, `rung-default-rendering/probes/skeptic/SkOprParam.fss`; the gated `XXXOprParamRungS` was not run with it (`perf-probes/nat/size-probes.md` section 5)".
+2. Wording: "dies with `NoSuchMethodError` on `Op❮+❯$RTTIc.factory()`, the factory of the instance's descriptor class" (R-366).
 3. Wording: "In `tests/`, `compiler_tests/` and `other_compiler_tests/`, nine test files declare one", so that the folders bound the count.
 4. Wording, minor: "a name substituted when the declaration is instantiated, on both paths and by the specification; no code reads it at run time".
 

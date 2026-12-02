@@ -2,7 +2,7 @@
 
 # Concepts for chunk p2
 
-The entries define a concept only where that entry alone uses it: the `excludes` clause as a library pattern, with what it does for overloads (P-27, beside the core's definition); the territory map (P-32); the post-mortem's decisions taken without the curator's approval, and row 320's two halves (P-33); the five prelude items (P-38); and a generic type's descriptor field for each static parameter that is not an operator (P-41). Each concept below is used by several entries, or by the record and the skills, so the entries name it and point to where it is defined.
+The entries define a concept only where that entry alone uses it: the `excludes` clause as a library pattern, with what it does for overloads (P-27, beside the core's definition); the territory map (P-32); the post-mortem's decisions taken without the curator's approval, and R-320's two halves (P-33); the five prelude items (P-38); and a generic type's descriptor field for each static parameter that is not an operator (P-41). Each concept below is used by several entries, or by the record and the skills, so the entries name it and point to where it is defined.
 
 | Term | Entries | Where to define it | What the definition needs |
 |---|---|---|---|

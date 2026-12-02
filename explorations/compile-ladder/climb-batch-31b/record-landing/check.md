@@ -10,7 +10,7 @@ A rule that most failures below apply: an entry over 600 characters keeps each s
 
 - **C1, F-24.** Fail.
   - form: no past-600 question (951). The report says only "no sentence is new".
-- **C2, F-34.** Pass (with C71). The clause added on `7858d0e97b` matches the review, section 3. Its "range operators 4" is the review's 'Error trying to close method scope' 4: `switch-rehearsal.md`, section 3, gives that kind as "the four range operators over pairs and triples" (row 819). The moved detail stands in `plan-31/PROBES.md` section 3 ('refused declarations 11 ... kinds 6') and in `switch-rehearsal.md` section 3 ("varargs in a trait"). The Detail gains the review, section 3. The entry grew by 62, less than the clause. The past-600 questions are named.
+- **C2, F-34.** Pass (with C71). The clause added on `7858d0e97b` matches the review, section 3. Its "range operators 4" is the review's 'Error trying to close method scope' 4: `switch-rehearsal.md`, section 3, gives that kind as "the four range operators over pairs and triples" (R-819). The moved detail stands in `plan-31/PROBES.md` section 3 ('refused declarations 11 ... kinds 6') and in `switch-rehearsal.md` section 3 ("varargs in a trait"). The Detail gains the review, section 3. The entry grew by 62, less than the clause. The past-600 questions are named.
 - **C3 to C6.** Pass. Weight none.
 - **C7, F-74.** Fail.
   - form: no past-600 question (808).
@@ -82,7 +82,7 @@ A rule that most failures below apply: an entry over 600 characters keeps each s
   - fidelity: the passage is "The reports run each pair whose verdict changed, old against new."
     - It claims completeness for both reports. The old words were "the report runs each old against new", said of the pairs where the reading and the shortcut differ.
     - Rung O's cited section, "Every pair that walk refuses at load after the change and loaded before", runs no pair old against new. It reports that none was refused among the library and the plain tests, and the skeptic's run of the 163 `XXX` tests.
-    - The pairs that rung O ran old against new are those that it found: `pick` (row 1044) in "Programs run old against new", and `pickFirst` (row 550) and the skeptic's `SkOvSubRet` (row 697) in "What a program sees differently".
+    - The pairs that rung O ran old against new are those that it found: `pick` (R-1044) in "Programs run old against new", and `pickFirst` (R-550) and the skeptic's `SkOvSubRet` (R-697) in "What a program sees differently".
   - Correction: "The reports run the pairs found to change, old against new". In the Detail, rung O's report also names "Programs run old against new".
 - **C63, C64.** Pass. Weight none.
 - **C65, F-378.** Fail.
@@ -92,10 +92,10 @@ A rule that most failures below apply: an entry over 600 characters keeps each s
     - So the pointer's words claim more than its section holds.
   - Correction: "which names the bridges' members". If the lines are wanted, add "and "Where the fix belongs, and the precedent search", which gives the class loader's lines".
 - **C66, F-379.** Fail.
-  - fidelity: the new claim is "and so do two kinds of invalid pair: ... two plain lists against the Subtype Rule, such as `f(x: Number): ZZ32` beside `f(x: ZZ64): String` (row 697)".
+  - fidelity: the new claim is "and so do two kinds of invalid pair: ... two plain lists against the Subtype Rule, such as `f(x: Number): ZZ32` beside `f(x: ZZ64): String` (R-697)".
     - It is this batch's observation, the skeptic's `SkOvSubRet`.
-    - Its source is `rung-number-objects/REPORT.md`, "What a program sees differently" (`:160`), and `SKEPTIC.md`, "Programs". The same section also holds rows 550 and 1044 at the five types and 'Attempt to extend object type ZZ32'.
-    - The Detail names only "What changed and why", which does not mention row 697 (grep: no "697" in `REPORT.md` outside `:160`). The source is in `record.apply`'s note only.
+    - Its source is `rung-number-objects/REPORT.md`, "What a program sees differently" (`:160`), and `SKEPTIC.md`, "Programs". The same section also holds R-550 and R-1044 at the five types and 'Attempt to extend object type ZZ32'.
+    - The Detail names only "What changed and why", which does not mention R-697 (grep: no "697" in `REPORT.md` outside `:160`). The source is in `record.apply`'s note only.
   - Correction: the Detail reads "`compile-ladder/rung-number-objects/REPORT.md`, "What changed and why" and "What a program sees differently"".
   - The rest passes. The table clause, the cut of the split's history (in the history block) and the move of walk's native rule (`REPORT.md:52`, `:137` name `BuildNativeEnvironment`) hold, and the past-600 questions are named.
 - **C67, F-380.** Pass. The Detail's report section names `numeralResult` and `joinInto`, and the skeptic's "Findings and fixes" names `outOfRangeAt`.
@@ -106,7 +106,7 @@ A rule that most failures below apply: an entry over 600 characters keeps each s
 - **C69, F-379 past 600.** Pass. It went from 1602 to 1445, with the questions named.
 - **C70, F-380 past 600.** Pass. It went from 1237 to 1107, with the question named.
 - **C71, F-34.** Pass. See C2. The entry keeps 24 on `832f7d0d91`, gains 21 on `7858d0e97b` measured once, and says "No count is taken on later code".
-- **C72, F-257.** Fail. "rows 539, 779 and 1058" is right: row 1058 is a valid pair refused 'fails the Return Type Rule' (rows.md).
+- **C72, F-257.** Fail. "R-539, R-779 and R-1058" is right: R-1058 is a valid pair refused 'fails the Return Type Rule' (rows.md).
   - form: no past-600 question (2036). The report gives "Size: 2035, the same"; `lengths.py` gives 2036, +1, the owed "1058".
 - **C73, F-240.** Fail. The clause is cut and every figure is the commit stage's, as `owed.md` allows.
   - form: no past-600 question (2202).
@@ -117,8 +117,8 @@ A rule that most failures below apply: an entry over 600 characters keeps each s
 - **C76, F-32.** Fail. The 401 and the 373 follow F-299.
   - form: no past-600 question (1897).
 - **C77, F-327.** Pass. "F-299's 373". The size failure is at C44.
-- **C78, F-139.** Pass. "`=` at the prelude's `RR32` overflows the stack (row 528)" is row 528's claim (rows.md). It is 549 characters.
-- **C79, F-140.** Fail. 'got type ZZ64' is row 527's message.
+- **C78, F-139.** Pass. "`=` at the prelude's `RR32` overflows the stack (R-528)" is R-528's claim (rows.md). It is 549 characters.
+- **C79, F-140.** Fail. 'got type ZZ64' is R-527's message.
   - form: no past-600 question (1727).
 - **C80, P-68.** Pass, cut only (`words-subset`: 0 added words).
   - Before: "today `truncate` is `ZZ64` on both paths, the brackets are `ZZ64` under walk and `RR64` compiled, and `round` is `ZZ64`, but `ZZ` in the `FortressLibrary` component's `trait RR64`."
@@ -152,7 +152,7 @@ A rule that most failures below apply: an entry over 600 characters keeps each s
 ## PLAN and PLAN-history
 
 - **C92, PLAN.md:9, "Runs".** Fail.
-  - fidelity: the passage is "52 of 52 on the merged trees of climb batch 32 and of both runs of climb batch 31 at their gathers ... (F-283; row 986; `compile-ladder/climb-batch-31b/RECORD.md`, "The tests on the merged tree")".
+  - fidelity: the passage is "52 of 52 on the merged trees of climb batch 32 and of both runs of climb batch 31 at their gathers ... (F-283; R-986; `compile-ladder/climb-batch-31b/RECORD.md`, "The tests on the merged tree")".
     - The citation was swapped from `climb-batch-31/RECORD.md` to `climb-batch-31b/RECORD.md`.
     - 31b's section holds only run 2's demos ('demos: 52 run, 52 reached their end'), so run 1's 52 of 52 lost its source.
   - Correction: cite both: "`compile-ladder/climb-batch-31/RECORD.md` and `compile-ladder/climb-batch-31b/RECORD.md`, "The tests on the merged tree"".
@@ -168,10 +168,10 @@ A rule that most failures below apply: an entry over 600 characters keeps each s
 - **C96, PLAN.md:13, "Next".** Fail.
   - fidelity: the passage is "the code generator's count on the landed tree, where 17 is expected (the same steps, 4)". Step 4 reads "Expected 17 if T's four pass their next wall".
   - Correction: "where 17 is expected if rung T's four pass their next wall".
-  - The rest passes. The order is 512, 577, 572. Finding 1 holds nothing. Row 1049's test and the trace are still owed. Items 528, 530 and 533 stay in (a), which is the LOOK line.
+  - The rest passes. The order is 512, 577, 572. Finding 1 holds nothing. R-1049's test and the trace are still owed. Items 528, 530 and 533 stay in (a), which is the LOOK line.
 - **C97, PLAN.md:53 and the new line 54.** Pass.
 - **C98, PLAN.md:55, natives.** Pass.
-- **C99, PLAN.md:67, F-34's line.** Pass. It gives 21 in 6 kinds on `7858d0e97b`, "17 is expected if rung T's four pass their next wall", rows 819, 992 and 832 closed by `06cd094706`, and "whether each then compiles is not shown".
+- **C99, PLAN.md:67, F-34's line.** Pass. It gives 21 in 6 kinds on `7858d0e97b`, "17 is expected if rung T's four pass their next wall", R-819, R-992 and R-832 closed by `06cd094706`, and "whether each then compiles is not shown".
 - **C100, PLAN.md:69.** Pass.
 - **C101, PLAN.md:70.** Pass.
 - **C102, PLAN.md:83.** Pass.
@@ -181,11 +181,11 @@ A rule that most failures below apply: an entry over 600 characters keeps each s
 - **C106, PLAN.md:146, heading.** Pass.
 - **C107, PLAN.md:148, item 97.** Pass. It gives both ways, the default as landed, and item 518.
 - **C108, PLAN.md:149, item 98.** Fail.
-  - routing: the passage is "98. Finding 4, fork O4 of run 2: the merge did not wait for row 959, so a `typecase` arm ... takes every value, and ... were respelled ... Default: as landed, the record's fork O4; ... Review-queue item 519."
-    - The line says what landed and gives no ask. Its old question, "Does the merge wait for row 959?", was cut and no question replaces it.
+  - routing: the passage is "98. Finding 4, fork O4 of run 2: the merge did not wait for R-959, so a `typecase` arm ... takes every value, and ... were respelled ... Default: as landed, the record's fork O4; ... Review-queue item 519."
+    - The line says what landed and gives no ask. Its old question, "Does the merge wait for R-959?", was cut and no question replaces it.
     - A PLAN line whose text stands in another home is "what is asked, its default, and a pointer" (`climb-batch-workflow.md`, "After the landing", step 2).
     - Queue item 519 holds the question.
-  - Correction: open with the ask, as item 519 does. For example: "Is a `typecase` arm at a removed name acceptable until row 959 is repaired, with the two respelled arms kept? The other way: row 959 first, and the two arms deleted."
+  - Correction: open with the ask, as item 519 does. For example: "Is a `typecase` arm at a removed name acceptable until R-959 is repaired, with the two respelled arms kept? The other way: R-959 first, and the two arms deleted."
 - **C109, PLAN.md:153, item 99.** Pass.
 - **C110, PLAN.md:155-158, item 101.** Pass. It gives the ask (keep P-37 or add a third exception), the default as landed, and item 586.
 - **C111.** Pass. Weight none. The LOOK line at `:248` is owed's `:243`.

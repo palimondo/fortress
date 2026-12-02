@@ -41,12 +41,12 @@ walk interpreter, JDK 25, `FORTRESS_THREADS=1`, nothing outside
   3. **one line of the chapter needs `⋄` for its line break**: Ex 20's `1 1⌷n`
      begins with a numeral, and a line break between two symbols of a strand is
      optional whitespace, so `…7 8 3` and `1 1` read as one strand
-     (`Rung2.out.0`). Gap row 32, biting the book's own layout.
+     (`Rung2.out.0`). Gap R-32, biting the book's own layout.
 - **No cell, no copy, no workspace.** v1's `aplSet`/`aplGet` and rung 2b's
   `AplCell` are both gone: a library array is **mutable through a
   `Vector`/`Matrix` parameter**, so `v[3] ← ¯1` is an in-place `put` on the array
   the lambda parameter is already bound to. Rebinding — which the host refuses,
-  gap row 29, re-confirmed in `s05_rebind.out` — is never needed.
+  gap R-29, re-confirmed in `s05_rebind.out` — is never needed.
 - **Rung 1 still passes on the extended base**: `../rung-1/Rung1.out`, re-run
   after the promotion and again after every rung-2 addition, 26 of 26 and 18 of
   18, output identical both times.
@@ -97,16 +97,16 @@ a matrix, with no rank stored anywhere (`s02_lib.out`).
 | indexed assignment | `aplIxPut1`, `aplIxPut2`, `aplIxPutRow`, `aplIxPutCol`, all `: ()` and all `v.put(i, x)` / `m.put((i,j), x)` | **an array reached through a `Vector`/`Matrix` parameter is mutable** (`s01_ix.out` (a)), so assignment needs no cell, no copy and no rebinding |
 | selective assignment | one function per invertible left-hand side: `aplSelPut(d, sel, x)` for `(select/data) ← …` (with a scalar-`x` overload for APL's extension), `aplDiagPut(m, x)` for `(0 0⍉m) ← …` | APL inverts an arbitrary expression; a template grammar needs a production and a function per shape |
 | `⊂` coordinates and scatter | `aplPick(m, i)` for one coordinate vector; `aplIdxOne`/`aplIdxCons` folding `(0 0)(1 1)(2 2)` into a **k×rank matrix** and `aplScatter(m, cs)` reading it | this is what makes Ex 7, 8, 18, 19 run without a nested value: no enclosure is ever a value |
-| squad `⌷` | `aplSquad1(i, v)`, `aplSquad1(i, m)`, `aplSquad2(i, j, m)`, `aplSquadEncl(i, m)` | the left argument's **length** decides the result's rank, exactly as dyadic `⍴`'s does, so the grammar splits it (gap row 47) instead of the run time |
+| squad `⌷` | `aplSquad1(i, v)`, `aplSquad1(i, m)`, `aplSquad2(i, j, m)`, `aplSquadEncl(i, m)` | the left argument's **length** decides the result's rank, exactly as dyadic `⍴`'s does, so the grammar splits it (gap R-47) instead of the run time |
 | `⍸` Where | `aplWhere[\nat s\](v: Vector[\RR64,s\]): Array[\RR64,ZZ32\]` | `X1`, `X2` |
 | Compress and Replicate | `aplCompress(sel, d)` / `(sel, m)` / `(sel: RR64, d)` and `aplCompressFirst` | `select/data`, `select⌿m` and `select/m` keep APL's ranks: Ex 31 is a 1×3 matrix, Ex 32 a 3×1 one, Ex 28 the 17-element replicate |
 | INDEX ERROR and LENGTH ERROR | `requires { (i >= 0.0) AND (i < (1.0 \|v\|)) }` on `aplIx1`/`aplIxPut1`, `requires { \|sel\| = \|d\| }` on the compress family | rung 1's contract route extends to indexing: `X19`, `X20` catch `CallerViolation` from APL source. v1 had "whatever `List`'s own indexing does" |
 
 **The row view is the one place the library gave more than was asked.** Merged
-ledger row 54 says the library's own `m[1,:]` extends `Array1` and never
+ledger R-54 says the library's own `m[1,:]` extends `Array1` and never
 `Vector`; `s01_ix.out` asks it again over a **runtime-sized** matrix and gets the
 same answer — `m[1,:] = [0#3][ 3.0 99.0 5.0 ]`, `m[1,:] is NOT an AnyVector` — so
-a row taken that way carries no vector algebra. Row 55's user object does, and
+a row taken that way carries no vector algebra. R-55's user object does, and
 its `nat`s are **inferred from the runtime-built matrix**:
 
 ```
@@ -222,8 +222,8 @@ additions are these, verbatim.
 8. **The closed name set**, unchanged from rung 2b: one alternative per name,
    each a sequence of one-character classes glued with `#`, each template writing
    the name as an ordinary free Fortress identifier, because a reference cannot be
-   a gap (gap row 24) and a terminal that is a valid identifier would become a
-   keyword of the whole language (row 25).
+   a gap (gap R-24) and a terminal that is a valid identifier would become a
+   keyword of the whole language (R-25).
 
    ```
    AplName :Expr:=
@@ -283,7 +283,7 @@ Rung2.fss:137:42:
     Syntax Error
       (Rung2.out.0: Ex 20's `1 1⌷n` on the line after `n ← 3 3⍴4 1 6 5 2 9 7 8 3`.
        The line break is optional whitespace inside the strand, so the two lines
-       read as one strand `…7 8 3 1 1` and the ⌷ is left over.  Gap row 32)
+       read as one strand `…7 8 3 1 1` and the ⌷ is left over.  Gap R-32)
 
 /home/user/fortress/explorations/apl/base/AplSyntax.fsi:1:1-107:
 Unification error: /home/user/fortress/explorations/apl/base/AplCore.fss:547:12-25:
@@ -291,13 +291,13 @@ Cannot unify Float(class …types.FTypeObject)
   with Vector[\FortressLibrary.RR64,u\](class …nodes.TraitType) abm=s=(3,Any) t=(2,Any)
       (Rung2.out.1: `(select/data) ← ¯1`, a SCALAR right argument, before
        aplSelPut had the scalar overload APL's extension requires.  Note the span:
-       line 1 of the GRAMMAR api, not the use site -- gap row 35 again, and the
+       line 1 of the GRAMMAR api, not the use site -- gap R-35 again, and the
        shape a missing rank overload takes when it is reached through an expansion)
 
 s05_rebind.fss:9:72:
     Variable v is already declared.
       (v ← 1 2 ⋄ v ← 3 4 ⋄ v: the second ← is a nested lambda parameter of the
-       same name.  Gap row 29, re-confirmed on the native carrier -- and no longer
+       same name.  Gap R-29, re-confirmed on the native carrier -- and no longer
        needed for assignment, only for a rebinding that changes the rank)
 
 /home/user/fortress/explorations/apl/base/AplSyntax.fsi:1:2:
@@ -317,7 +317,7 @@ s07_chain.fss:8:51-59:
 - **A name lives as long as its block.** The chapter's session is replayed per
   example; an example that needed a name to outlive its block would be out of
   scope, and none of the 19 does.
-- **No rebinding inside a block** (gap row 29), so `m ← …` twice in one block is
+- **No rebinding inside a block** (gap R-29), so `m ← …` twice in one block is
   a static error. The chapter rebinds `m` at Ex 29 and Ex 37, which are separate
   blocks here.
 - **`←` is not an expression**: no `a ← b ← 1 2`, and the value of an assignment

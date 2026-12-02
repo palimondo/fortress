@@ -3,7 +3,7 @@
 problem: the checker-count stage's 22 "Invalid overloading of fill" in `NativeArray`'s two objects, `explorations/compile-ladder/rung-tabulate/probes/checker-count-preedit.txt:8` (44, the stage counting each error twice), of `#total 62` at `:14`; the distance stage's 244 value-against-function and 58 diamond refusals, most of them behind the api's early return, `explorations/compile-ladder/rung-tabulate/probes/distance-preedit.txt:14-15`; the new test fails on the base, `explorations/compile-ladder/rung-tabulate/probes/test-preedit.txt:3-4`
 spec: `Specification/advanced/parallelism-locality/arrays-distributed.tex:53-55` (the figure's two initialization rows, prose outside Part IV); `Specification/advanced/overloading.tex:176-180` (the Incompatibility Rule the pair fails) and `:114-127` (a lone parameter of a naked type variable bounded by `Any`); `Specification/basic/trait-parameters.tex:49-54` (the implicit bound and the tuple and arrow instances); the prose under `Specification/basic/` and `Specification/basic-lib/` never names `fill` (`explorations/compile-ladder/rung-tabulate/probes/spec-grep.txt:2-3`)
 precedent: a declaration where two parents meet, returning the self type, as `StandardMutableArrayType` declares `assign` (`Library/FortressLibrary.fsi:1439-1440` at `ff1649cea`), beside the leaves' redeclarations of `copy`, `map`, `ivmap` and `replica` ("Copied here for better return type information", `:1635`; `:1492`, `:1518`, `:1631`, `:1763`); a second name for a function-taking form, `ivmap` beside `map` (`:1349-1350`) and Steele's `fill2` beside `fill` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:577-579`); a variant factory named by an adjective before the type, `immutableArray1`, `primitiveArray` (`Library/FortressLibrary.fsi:1554`, `:1421` at `ff1649cea`)
-deviation: the declarations below the diamond sit where it meets, `StandardMutableArrayType` and `ImmutableArray1` (`Library/FortressLibrary.fsi:1441-1442`, `:1495-1496`), not in each of the four leaves answer 10 names, because the leaf placement leaves `StandardMutableArrayType`'s own check refusing both methods (decision D1, `explorations/compile-ladder/rung-tabulate/probes/distance-sites-leaves.txt:348`); `StandardImmutableArrayType`'s two become abstract, as its `copy` is (D1, `Library/FortressLibrary.fsi:1431-1432`); the factories are named `tabulatedArray1`, `tabulatedArray2`, `tabulatedArray3` and `tabulatedVector`, a name the decision does not give (D2, `Library/FortressLibrary.fsi:1556`); `array3`'s function form takes three indices and is exported (row 247, D3, `Library/FortressLibrary.fsi:1778`); 32 lines of eight demos are respelled though the brief's list of files names no demo (D4, `ProjectFortress/demos/lutx.fss:62`)
+deviation: the declarations below the diamond sit where it meets, `StandardMutableArrayType` and `ImmutableArray1` (`Library/FortressLibrary.fsi:1441-1442`, `:1495-1496`), not in each of the four leaves answer 10 names, because the leaf placement leaves `StandardMutableArrayType`'s own check refusing both methods (decision D1, `explorations/compile-ladder/rung-tabulate/probes/distance-sites-leaves.txt:348`); `StandardImmutableArrayType`'s two become abstract, as its `copy` is (D1, `Library/FortressLibrary.fsi:1431-1432`); the factories are named `tabulatedArray1`, `tabulatedArray2`, `tabulatedArray3` and `tabulatedVector`, a name the decision does not give (D2, `Library/FortressLibrary.fsi:1556`); `array3`'s function form takes three indices and is exported (R-247, D3, `Library/FortressLibrary.fsi:1778`); 32 lines of eight demos are respelled though the brief's list of files names no demo (D4, `ProjectFortress/demos/lutx.fss:62`)
 historical: Library/FortressLibrary.fsi, Library/FortressLibrary.fss, Library/Generator22D.fss, Library/List.fss, Library/Random.fss, Library/System.fss; ProjectFortress/tests/RandomTest.fss, ShuffleTest.fss, matrixOps.fss, sparseMatrix.fss, vectorOps.fss; ProjectFortress/demos/BiCGSTAB.fss, BiCGSTAB2.fss, DemoGenerator22D.fss, Generator2Demo.fss, conjGrad.fss, lutx.fss, npbft.fss, posFeedback.fss; Specification/advanced/parallelism-locality/arrays-distributed.tex, Specification/appendices/changes.tex; and, the revival's own, ProjectFortress/tests/ArrayOperatorsBesideLibrary.fss and ArrayScalarExtension.fss (added at `02d09a39f`, 2026-09-19) and the new file ProjectFortress/tests/TabulateRungA.fss in the team's corpus (`Library/FortressLibrary.fsi:1360`, the first line the rung edits, on the branch; `:1365` on `main`)
 
 **How this file was written.** The harness refused the worker's write of this file ("Subagents should return findings as text"); the gather writes it from the structured result's `reportText`.
@@ -29,13 +29,13 @@ Two passages of the specification this rung may not edit are left for you or run
 - `StandardImmutableArrayType`: `abstract tabulate(f:I->E):T` and `abstract fill(v:E):T` (`:1431-1432`), abstract as its `copy` is (`:1433`).
 - `StandardMutableArrayType`, below `Array` and `StandardImmutableArrayType`: declares `tabulate(f:I->E):T` and `fill(v:E):T` (`:1441-1442`) beside its `assign`.
 - `ImmutableArray1`, below `ImmutableArray` and `StandardImmutableArrayType`: declares `fill(v:T)` and `tabulate(f:ZZ32->T)`, both returning `ImmutableArray1[\T,b0,s0\]` (`:1495-1496`).
-- The factories: `array1(f)` becomes `tabulatedArray1` (`:1556`), `vector(f)` becomes `tabulatedVector` (`:1563`), `array2(f)` becomes `tabulatedArray2` (`:1666`), and `tabulatedArray3[\T, nat s0, nat s1, nat s2\](f:(ZZ32,ZZ32,ZZ32)->T)` is added beside `array3()` (`:1778`; row 247).
+- The factories: `array1(f)` becomes `tabulatedArray1` (`:1556`), `vector(f)` becomes `tabulatedVector` (`:1563`), `array2(f)` becomes `tabulatedArray2` (`:1666`), and `tabulatedArray3[\T, nat s0, nat s1, nat s2\](f:(ZZ32,ZZ32,ZZ32)->T)` is added beside `array3()` (`:1778`; R-247).
 - The doc comment above `ReadableArray`'s `tabulate` and `fill` (`:1357-1359`, and `Library/FortressLibrary.fss:1951-1953`) said the two forms "are defined with more specific self types in StandardImmutableArrayType". After D1 `StandardImmutableArrayType` declares them abstract, and they are defined in `StandardMutableArrayType` and `ImmutableArray1`, so the comment names those two, in the same three lines of each file. The skeptic's correction 2, made at the gather; the `.fsi` comment is rendered into Part IV of the specification.
 
 **The component** (`Library/FortressLibrary.fss`): the same declarations. The two bodies move unchanged from `StandardImmutableArrayType` (base `:2076-2083`) to `StandardMutableArrayType` (`:2093-2100`), and are copied into `ImmutableArray1` (`:2185-2192`). The factories' bodies call `.tabulate(f)` (`:2358`, `:2367-2368`, `:2719-2720`, `:2936-2937`), and `array3`'s function type becomes `(ZZ32,ZZ32,ZZ32)->T`.
 
 **The library's call sites of the function form**: 33, each `.fill(` changed to `.tabulate(`, or the factory to its new name, and nothing else (`explorations/compile-ladder/rung-tabulate/probes/library-diff.txt`):
-- `FortressLibrary.fss`, 21: the bodies of `copy`, `thaw`, `freeze`, `map` and `ivmap` in `ImmutableArray1`, `Array1`, `Array2` and `Array3`; `Matrix.rmul` and `lmul`; `matrix(v)`, whose numeral `0` stays (row 437); and the four factory bodies.
+- `FortressLibrary.fss`, 21: the bodies of `copy`, `thaw`, `freeze`, `map` and `ivmap` in `ImmutableArray1`, `Array1`, `Array2` and `Array3`; `Matrix.rmul` and `lmul`; `matrix(v)`, whose numeral `0` stays (R-437); and the four factory bodies.
 - `Generator22D.fss`, 7 (`:58`, `:101`, `:146`, `:314`, `:318`, `:324`, `:327`).
 - `List.fss`, 2 (`mapArr` and `ivmapArr`, `:462`, `:467`).
 - `System.fss`, 1 (`:34`).
@@ -108,7 +108,7 @@ What is new (24 rows), each classified:
   - the two export errors, whose lists are the same once positions are dropped;
   - `Array3.shift`'s two return-type errors, whose span now ends on a rewritten line;
   - three filter errors that print an inner position the edit shifted;
-  - four body errors on rewritten lines: `Array1.freeze`, `tabulatedVector`, and `matrix(v)` twice, the second of which is row 437's numeral. Each is present on the base at the same line.
+  - four body errors on rewritten lines: `Array1.freeze`, `tabulatedVector`, and `matrix(v)` twice, the second of which is R-437's numeral. Each is present on the base at the same line.
 - **2 moved with the bodies.** "Function body has type StandardMutableArrayType[\T,E,I\], but declared return type is T" is reported at the two bodies now in `StandardMutableArrayType` (`INSERTED2093`, `INSERTED2097`). The base reported the same of `StandardImmutableArrayType` at those two bodies (base `:2076`, `:2080`, now gone): the checker types `self` as the trait rather than its self-type parameter (class S1), whichever trait holds the body.
 - **11 are the stage's run-to-run variation.** A second run of the stage on the untouched base, in a checkout of `ff1649cea`, read 1,745 against the first run's 1,747 (`explorations/compile-ladder/rung-tabulate/probes/distance-preedit-2.txt`). Their difference, error by error (`distance-base-variation.txt`), falls in these families:
   - which pairs of `LEXICO`, `INVERSE` and `SQCAP` declarations are reported as having the same parameter type;
@@ -167,7 +167,7 @@ The nine demos were run under walk on the base and after the edit (`demo-run.sh`
 - every exit code is the same;
 - six demos print the same last lines;
 - `conjGrad` and `Generator2Demo` print random data, differently on each run, and both exit 0;
-- `mg`, which on the base stops at `mg.fss:159` (a `ZZ64` time divided by a float, as on `main`), now stops earlier, at `:20`, when `fill` is given a function (row 464).
+- `mg`, which on the base stops at `mg.fss:159` (a `ZZ64` time divided by a float, as on `main`), now stops earlier, at `:20`, when `fill` is given a function (R-464).
 
 Outside the tree's corpora, 311 files under `explorations/` call the function form. They are probes and captures of earlier work, none gated; they record what ran then and are not edited, as rung F left its review probes.
 
@@ -204,7 +204,7 @@ The ways considered:
 
 The name is yours to change; the change is a rename of four declarations and eight calls.
 
-**D3. `array3`'s function form.** Its parameter becomes `(ZZ32,ZZ32,ZZ32)->T`, and it is exported as `tabulatedArray3` (row 247). `array3(v)` stays in the component and out of the api, as on the base. Walk calls it anyway, through the exported name `array3` (`explorations/compile-ladder/rung-tabulate/probes/Array3Value.txt:4`), while it refuses a component-only name (`ComponentOnly.txt:4`); that is row 465. The compiled export check lists `array3()` among the api declarations the component does not match, before and after. Exporting `array3(v)` is beyond the brief's line and was left out.
+**D3. `array3`'s function form.** Its parameter becomes `(ZZ32,ZZ32,ZZ32)->T`, and it is exported as `tabulatedArray3` (R-247). `array3(v)` stays in the component and out of the api, as on the base. Walk calls it anyway, through the exported name `array3` (`explorations/compile-ladder/rung-tabulate/probes/Array3Value.txt:4`), while it refuses a component-only name (`ComponentOnly.txt:4`); that is R-465. The compiled export check lists `array3()` among the api declarations the component does not match, before and after. Exporting `array3(v)` is beyond the brief's line and was left out.
 
 **D4. The demos.** The brief's list of files names seven team tests and no demo, while its check for the skeptic reads "no `fill(f` left in the library, the tests or the demos except as the value form". Taken: the demos follow the rename, 32 lines, each listed in section 7, and `mg.fss:20` is left, with the reason. The other way, leaving every demo, leaves 32 calls of a method that no longer exists. The demos are outside the gate either way.
 
@@ -253,7 +253,7 @@ Every file of `ProjectFortress/tests/` except the new test, 418 files (`explorat
 - **The runner**: `explorations/compile-ladder/rung-tabulate/count-run.sh`, rung O's runner with the tree as an argument. It runs one JVM per test, one core each (`-XX:ActiveProcessorCount=1`), private caches per shard, `-Xmx4g -Xss64m`, `FORTRESS_THREADS=1`.
 - **The trees**: the base passes ran a checkout of the base (its library and its tests), the edit pass this worktree.
 - **The comparison**: rung F's comparison with one addition, the two trees' roots replaced by one token (`explorations/compile-ladder/rung-tabulate/compare-normalised.py`). It normalises Java line numbers in stack frames and identity hashes, and maps library positions through the edit's line map.
-- **The unstable list**: `XXXInheritedOverload.fss` is listed as unstable, citing row 430.
+- **The unstable list**: `XXXInheritedOverload.fss` is listed as unstable, citing R-430.
 - **The machine**: each pass is headed by its machine line (`explorations/compile-ladder/rung-tabulate/probes/passes/machine-baseA.txt`, `machine-edit.txt`, `machine-baseB.txt`, `machine-rerun.txt`). The load was 11 to 36, with the three passes overlapping (D7).
 - **The re-runs**: seven runs timed out at 600 s and were re-run at 2400 s; every re-run exited 0 (`explorations/compile-ladder/rung-tabulate/probes/passes/rc-distribution.txt`). They were `QuickCheckTest` and `ReflectiveQuickCheckTest` in all three passes, and `RangePrototype` in base A.
 - **The caches**: each pass's caches were deleted once its outputs were captured.
@@ -261,10 +261,10 @@ Every file of `ProjectFortress/tests/` except the new test, 418 files (`explorat
 **Result** (`explorations/compile-ladder/rung-tabulate/probes/passes/compare-normalised.txt`): `tests 418 same 391 normalised 9 changed 1 unstable 17 missing 0`. Every pass has 338 exits of `rc=0`, 73 of `rc=1` and 7 of `rc=255`, so no exit code changed.
 - **Normalised, 9**: `XXXArrayLiteralArgRungC`, `XXXFnRenderRungS`, `XXXRangeBoundsRungO`, `XXXRangeEmptyHashRungO`, `XXXRangeSizeZZ64RungO`, `XXXTupleSevenRungS` and `XXXUnwrittenSumRungF` (library positions moved by the edit), and `taskTrace2` and `taskTrace3` (identity hashes).
 - **Unstable, 17**: base A and base B differ, as in rung F's comparison, and the names are the same seventeen: `ArrayListQuick`, `CovCollTest`, `HeapTest`, `PureListQuick`, `QuickCheckTest`, `ShuffleTest`, `SkipListTest`, `TimingTests`, `TreapTest`, `WordCountSmall`, `abortBlock`, `buffons`, `nestedTransactions1` to `4`, and `quicksortTest`. All exit 0 in every pass. `ShuffleTest` is one of the respelled tests, and in every pass each of its printed arrays is a permutation of 0 to 49.
-- **Changed, 1**: `XXXInheritedOverload` names its two ambiguous overloads in the other order, and its verdict (an expected failure, `rc=1`) is unchanged. This is row 430's instability, which a library edit is known to flip (FACTS.md, "The interpreter's overload-ambiguity message names its two declarations in an order that is not a property of the program"). Its outputs are under `explorations/compile-ladder/rung-tabulate/probes/passes/changed/`. By rung D's stop (POSITIONS 2026-09-26) this is a ledger note, not a stop.
+- **Changed, 1**: `XXXInheritedOverload` names its two ambiguous overloads in the other order, and its verdict (an expected failure, `rc=1`) is unchanged. This is R-430's instability, which a library edit is known to flip (FACTS.md, "The interpreter's overload-ambiguity message names its two declarations in an order that is not a property of the program"). Its outputs are under `explorations/compile-ladder/rung-tabulate/probes/passes/changed/`. By rung D's stop (POSITIONS 2026-09-26) this is a ledger note, not a stop.
 - **The respelled tests**: `ArrayOperatorsBesideLibrary`, `ArrayScalarExtension`, `RandomTest`, `matrixOps`, `sparseMatrix` and `vectorOps` print exactly what they printed on the base, and `ShuffleTest` is covered above. So each respelled line keeps its value.
 
-The expectation was no changed output (the judgement's section 4.4), and it holds, apart from row 430's order.
+The expectation was no changed output (the judgement's section 4.4), and it holds, apart from R-430's order.
 
 ## 12. The two microGPT checks
 
@@ -294,14 +294,14 @@ Every hit is a line this rung wrote, and no Java or Scala source names `fill` or
 
 - **Home 1, repaired and asserted.**
   - Under walk, `fill` with a function on an array of element type `Any` called the function at each index instead of storing it (`FillWalk` cases 3, 6 and 7). Three assertions citing `arrays-distributed.tex:53` hold it, at `ProjectFortress/tests/TabulateRungA.fss:47`, `:49` and `:51`.
-  - Row 247, `array3`'s two-argument function type: the assertion citing "row 247" at `:33`.
+  - R-247, `array3`'s two-argument function type: the assertion citing "R-247" at `:33`.
   - The checker's `fill` refusals and the five factory refusals: held by the checker-count stage (`NativeArray` 44 to 0) and the distance stage (A1 244 and A2 58 to 0, factories 5 to 0). Both are gate stages, and the manifest's `testIsStage` makes them this rung's test.
   - The meet's own refusal that the first placement left (section 5): held by the distance stage in the same way.
 - **Home 2**: none. No defect this rung met is deferred with the specification settling it in a form a gated test can hold.
 - **Home 3 and the ledger**:
-  - Row 464: `ProjectFortress/demos/mg.fss:20`. A team demo outside the gate relies on walk's run-time choice between the two forms and now fails there when given a function. This is a program's line, not a defect of the implementation, so no gated test can hold it; the probe is `explorations/compile-ladder/rung-tabulate/probes/demos-compare.txt`.
-  - Row 465: walk calls `array3(v)`, an overload the api does not declare. The specification settles it (`Specification/basic/components/source-code.tex:140`, `:175`: an import brings the api's declarations), but neither gated home can hold it: an `XXX` file making the call passes today and would turn the gate red, and a passing test cannot assert a static refusal. The probes are `Array3Value.txt` and `ComponentOnly.txt`.
-  - Row 437, the numeral `0` in `matrix(v)`, is rung F's and stays open. The call is renamed and the numeral stays, and its distance row is unchanged.
+  - R-464: `ProjectFortress/demos/mg.fss:20`. A team demo outside the gate relies on walk's run-time choice between the two forms and now fails there when given a function. This is a program's line, not a defect of the implementation, so no gated test can hold it; the probe is `explorations/compile-ladder/rung-tabulate/probes/demos-compare.txt`.
+  - R-465: walk calls `array3(v)`, an overload the api does not declare. The specification settles it (`Specification/basic/components/source-code.tex:140`, `:175`: an import brings the api's declarations), but neither gated home can hold it: an `XXX` file making the call passes today and would turn the gate red, and a passing test cannot assert a static refusal. The probes are `Array3Value.txt` and `ComponentOnly.txt`.
+  - R-437, the numeral `0` in `matrix(v)`, is rung F's and stays open. The call is renamed and the numeral stays, and its distance row is unchanged.
 
 ## 16. Stops
 
@@ -309,7 +309,7 @@ None of the stops the batch record reserves was met:
 - no line of `MicroGptFlat.fss` or `MicroGptApl.fss` changed, and no vocabulary or check line beyond the twelve and the four;
 - every team test line follows the rename and keeps its value;
 - no declaration section 4 names as rung H's or rung B's was edited. In `Library/List.fss`, rung B's declaration is the nullary comprehension operator at `:177`, and this rung's edits are at `mapArr` and `ivmapArr`, `:462-467`;
-- no walk output changed, apart from row 430's order;
+- no walk output changed, apart from R-430's order;
 - no passage of the specification was edited except the figure's row, its callout and its entry.
 
 The standing stops met are lifted by answer 10 (POSITIONS 2026-09-26, answer 10): a library declaration renamed that gated tests use, and team test lines restated with their values.

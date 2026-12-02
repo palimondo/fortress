@@ -250,7 +250,7 @@ NUMBER = sp_first("T extends Number")
 PLACES = {
     # I1: the declarations whose static parameters are bounded by AnyIntegral, or by nothing
     # where Integral[\I\] is used (grep "extends AnyIntegral", 2026-09-27; distance-triage.md
-    # section 3.2, row 358): in RangeInternals the helpers for #, : and :: (sized*, bounded*,
+    # section 3.2, R-358): in RangeInternals the helpers for #, : and :: (sized*, bounded*,
     # left*, extent*, right*, open* and openRangeHelper); in FortressLibrary the operators #, :
     # and :: themselves, every fixity and tuple form, with openRange.  The static parameters are
     # part of the place: since 3be1fecd7 (2026-09-28) these declarations are over ZZ32 alone,

@@ -6,8 +6,8 @@
    into one flat vector in layout order; the corpus is one padded integer
    matrix (documents x block+1) with a length per document (Hsu's tactics
    3 and 5). The float parser is here because the library's strToFloat
-   mis-parses a sign and overflows on a 17-digit mantissa (ledger row 140)
-   and String.split is not a tokenizer (row 141). *)
+   mis-parses a sign and overflows on a 17-digit mantissa (ledger R-140)
+   and String.split is not a tokenizer (R-141). *)
 component FlatData2
 export FlatData2
 import FlatArrays2.{...}

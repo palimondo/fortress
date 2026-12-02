@@ -55,7 +55,7 @@ Each change has one reason. None changes a design or a proposal.
 **Stage 5 (section 8)**
 - The 2.5e-4 is now "up to about 2.5e-4 ... by the standard worst-case bound". I added the one `float` dot product that was measured, at 4e-6. Reason: AW §6 calls it "my reading of the standard bound".
 - Added "in two runs", and "(B Q4, by reading)". Reason: those are the sources' own conditions.
-- `FortressBuiltin.fsi:41-90` is now :41-121, and "no row holds this" is now row 1092. Reason: `RR32`'s declaration ends at :121, and row 1092 was filed in `8f6b20ca62`.
+- `FortressBuiltin.fsi:41-90` is now :41-121, and "no row holds this" is now R-1092. Reason: `RR32`'s declaration ends at :121, and R-1092 was filed in `8f6b20ca62`.
 - Model lines: added the lines that meet `RR32` through untyped numerals (M:18, :54, :61, by reading). Reason: as for item 10.
 - Size: "5 to 7 rungs" is now "5 or 6". Reason: its own parts add up to 5 or 6.
 
@@ -72,7 +72,7 @@ Each change has one reason. None changes a design or a proposal.
 
 **Section 12**
 - Q229 and Q230 now come "before the switch-over, by P-85". Reason: P-85 says "The whole preparation for the array work is to be done before the switch-over". The text had put them at stage 1.
-- "Two rows to file" is now one row: `mul`'s grain. Reason: row 1092 holds `RR32`'s missing `exp` and `log`. The ledger has no row on the grain.
+- "Two rows to file" is now one row: `mul`'s grain. Reason: R-1092 holds `RR32`'s missing `exp` and `log`. The ledger has no row on the grain.
 
 ## 2. Points for the coordinator to settle before the curator reads it
 
@@ -98,7 +98,7 @@ Each change has one reason. None changes a design or a proposal.
 
    TW §6 says Way 2 can land before the switch-over, and the roadmap puts it after phases 4 and 5. PLAN's primer comes first, so that order holds.
 8. **Stage 6's precondition on frames.** B says that "the loader's rewriting keeps no stack-map frames", as `fortress-repo`'s `compiler.md:72` does. But the loader's expansion of a template writes with ASM's `COMPUTE_FRAMES` (`runtimeSystem/InstantiatingClassloader.java:479`, in `readAndExpandGenericThing`), and so do its other class writers (:585, :1040, :1117 and others). So why the version stays at 1.6 needs a probe before stage 6's "frames and version, 2 to 4 rungs" is sized. If `compiler.md:72` is wrong, it is a fix of the skill.
-9. **The analyzer (stage 4).** Row 987 says: "Open: whether the analyzer is repaired before the switch-over; the curator's". Q501 waits on him too. Section 1's list of his decisions has no item for the analyzer. PLAN.md:132 puts the fix in the first batch after the switch-over. Add it to the list, or say why it needs no decision of his.
+9. **The analyzer (stage 4).** R-987 says: "Open: whether the analyzer is repaired before the switch-over; the curator's". Q501 waits on him too. Section 1's list of his decisions has no item for the analyzer. PLAN.md:132 puts the fix in the first batch after the switch-over. Add it to the list, or say why it needs no decision of his.
 10. **"D1".** The roadmap uses D1 for Q509, the parallelism review's question. Q37 uses D1 for decision D's first way, the re-based diff. He may read "D1" as decision D. Name it in words in section 1: "the store and transactions".
 11. **The page.** Section 1 keeps its citations inside the items, and Speak would read "(C §9 S5, S6)" aloud. The coordinator skill's page rules put references at the bottom of each section. Move them when the page is built.
 

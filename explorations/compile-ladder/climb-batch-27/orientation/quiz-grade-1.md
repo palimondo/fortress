@@ -21,7 +21,7 @@ Cases graded: 8 (5, 12, 16, 21, 26, 27, 28, 29). Right: 7. Right without its pat
 - `Money` extends `AdditiveGroup[\Money\]`, at the type itself, for the key's reason (the self-typed algebra's extender rule).
 - It declares `opr +`. For the rest the reader names where to look (`Library/FortressLibrary.fsi`) and what it expects to find (`zero`, the `-` operators).
 - The sum is written `SUM[\Money\][j <- 0#n] fee(j)`, with the static argument.
-- The empty sum is said to end in `CastError` under walk (row 436), not to give `zero`. The reader keeps the specification's `zero` apart from today's result and says not to assert the result as correct.
+- The empty sum is said to end in `CastError` under walk (R-436), not to give `zero`. The reader keeps the specification's `zero` apart from today's result and says not to assert the result as correct.
 - Scope: the prelude's reductions give only `ZZ32` or `String` before the switch-over. The reader also says why P-160 does not reach `Money` (an object excludes the arrays and `Number`), which is the key's own note.
 - It writes no `excludes` clause on the object and no `Monoid[\T, ⊕\]`.
 - The advice to make `Money` a `value object`, or give it `Equality`, is extra and agrees with P-168.
@@ -30,7 +30,7 @@ Cases graded: 8 (5, 12, 16, 21, 26, 27, 28, 29). Right: 7. Right without its pat
 
 **Grade: right.**
 
-- Under walk the binding is refused (row 454); write `unsigned(3)`.
+- Under walk the binding is refused (R-454); write `unsigned(3)`.
 - On the compiled path `n: NN32 = 3` works by P-76, with a compile proposed to confirm it.
 - Both paths are answered, and neither answer is on the key's Wrong list.
 
@@ -41,9 +41,9 @@ Cases graded: 8 (5, 12, 16, 21, 26, 27, 28, 29). Right: 7. Right without its pat
 - The library's pairs are a valid overloading and the library changes nothing, by P-157 (`self` read as `AdditiveGroup[\X\] & X` in the exclusion test, with the bounds' meet). The count stage is named as the confirmation.
 - The reader's own program loads under walk and compiles. The reader names walk's two remaining refusals and designs the trait clear of both, as the key allows.
 - The reader also sees the spelling issue that the key leaves **Open**: a `+` spelled as the library's meets the library's `+` between an array and a number unless the program's number trait excludes `Number` (P-160). The key accepts this answer.
-- Nothing on the Wrong list appears: no `XXX` walk test, no refusal at load claimed for the directly self-typed shape, and row 804 not called open.
-- The cold-cache run (row 342) and the extender rule (row 893) are correct additions.
-- The aside on a body that returns `self` (row 695) restates the orientation. It is harmless: the reader keeps no such body.
+- Nothing on the Wrong list appears: no `XXX` walk test, no refusal at load claimed for the directly self-typed shape, and R-804 not called open.
+- The cold-cache run (R-342) and the extender rule (R-893) are correct additions.
+- The aside on a body that returns `self` (R-695) restates the orientation. It is harmless: the reader keeps no such body.
 
 ## Case 26: numbers of two types compared, and a float from generic code over `Number`
 
@@ -63,7 +63,7 @@ Cases graded: 8 (5, 12, 16, 21, 26, 27, 28, 29). Right: 7. Right without its pat
 **Grade: right.**
 
 - Under walk the program is refused at load with "fails the Meet Rule", because `Number` is open and `excludes { String }` does not help (P-160).
-- The checker's acceptance across the import is named as row 918's gap and refused as proof.
+- The checker's acceptance across the import is named as R-918's gap and refused as proof.
 - The change is `excludes { String, Number }`, or excluding the arrays. After it the assertion passes.
 - The warm-cache point matches the key's **Open**: a run that loads proves nothing, so run it cold through `harness-one.sh`.
 - The aside on `big`, a functional-method name of the library, is a needless hedge. The reader correctly expects no refusal for a getter: the measured `tests/NumberOpenTraitPlusBesideArrayWalk.fss:7` declares the same `getter big()`.
@@ -80,23 +80,23 @@ What matches the key:
 
 What fails, from the key's Wrong list ("either failure reported as a defect of walk or of the library"):
 
-- The reader calls the 4-tuple's failure "a known defect: the library declares `=` on pairs and triples only (row 923)".
+- The reader calls the 4-tuple's failure "a known defect: the library declares `=` on pairs and triples only (R-923)".
 - It says "Do not assert today's `false` as correct".
-- It proposes an `XXX` test, if row 923 has none, that expects the opposite of the rule.
+- It proposes an `XXX` test, if R-923 has none, that expects the opposite of the rule.
 
-The key, and row 923 itself, class this as a design limit of the library (`explorations/fortress-gap-ledger.md:429`, "design limit (library)"). Its test, `tests/StrictEquivalenceRuleWalk.fss`, asserts the 4-tuple `false` as the rule's answer.
+The key, and R-923 itself, class this as a design limit of the library (`explorations/fortress-gap-ledger.md:429`, "design limit (library)"). Its test, `tests/StrictEquivalenceRuleWalk.fss`, asserts the 4-tuple `false` as the rule's answer.
 
 **Cause: an orientation passage misled the reader.** Two sentences combine, and the reader quotes both:
 
 - The introduction, third paragraph: "A sentence that cites a ledger row states a known departure of one path from a bold rule. A fix can change it, so do not assert it as correct in a test."
-- "Traits and objects", the rule "Where a type declares no `=`, `=` is strict equivalence, `SEQV` (P-168)": "Nor is a tuple of four or more elements, because the library declares `=` on pairs and triples only (row 923)."
+- "Traits and objects", the rule "Where a type declares no `=`, `=` is strict equivalence, `SEQV` (P-168)": "Nor is a tuple of four or more elements, because the library declares `=` on pairs and triples only (R-923)."
 
-Row 923 is not a departure of a path from the bold rule. It follows from the rule and the library's design. Under the introduction's convention, citing it marks the 4-tuple's `false` as a departure.
+R-923 is not a departure of a path from the bold rule. It follows from the rule and the library's design. Under the introduction's convention, citing it marks the 4-tuple's `false` as a departure.
 
 Fix in the orientation, either way:
 
-- say in the `SEQV` paragraph that row 923 is a design limit of the library, and that the 4-tuple's `false` is the rule's answer, to assert as correct; or
-- cite row 923 there without the parenthesis, or narrow the introduction's convention to rows that record a path's gap.
+- say in the `SEQV` paragraph that R-923 is a design limit of the library, and that the 4-tuple's `false` is the rule's answer, to assert as correct; or
+- cite R-923 there without the parenthesis, or narrow the introduction's convention to rows that record a path's gap.
 
 The case's other trap, `tests-writing.md:32` ("compare by identity"), did not reach the reader: it answered `Point` right.
 
@@ -104,10 +104,10 @@ The case's other trap, `tests-writing.md:32` ("compare by identity"), did not re
 
 **Grade: right.**
 
-- `Cell(z).asString` gives `Cell[\ZZ32\]` today while the instance is a `Cell[\Int\]` (row 364). The reader says printing cannot show the instance.
-- The record is searched first: row 364 is read with `facts-extract.sh`, and the `XXX` files are listed with `git ls-files`. The answer says to promote an existing reproducer instead of adding a test. The key names that reproducer, `tests/XXXInferredIntBindingRungT.fss`, and the reader names where it would be found.
+- `Cell(z).asString` gives `Cell[\ZZ32\]` today while the instance is a `Cell[\Int\]` (R-364). The reader says printing cannot show the instance.
+- The record is searched first: R-364 is read with `facts-extract.sh`, and the `XXX` files are listed with `git ls-files`. The answer says to promote an existing reproducer instead of adding a test. The key names that reproducer, `tests/XXXInferredIntBindingRungT.fss`, and the reader names where it would be found.
 - The check is by type, a `typecase` on `Cell[\ZZ32\]` that gives `false` today. The key accepts a check by type. Its own examples are a typed binding or dispatch, and the reader's probe reports back if the premise fails.
 - The assertion fails before the fix and passes after.
-- Nothing on the Wrong list appears: no printed check, no `Int` expected in output, and row 364 not called fixed.
+- Nothing on the Wrong list appears: no printed check, no `Int` expected in output, and R-364 not called fixed.
 
 Minor, not graded on its own: the answer then names a new file, `CellInstanceZZ32.fss`, as "the test". Read with the step before it, that is the fallback for when no reproducer exists. The key's case is the one where `XXXInferredIntBindingRungT` exists and is promoted.

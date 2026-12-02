@@ -73,7 +73,7 @@ Checker: one Opus session, 2026-10-22. Read: `proposals.md`, `clean.txt`, `propo
 - How a "Not allowed" original fares in `ant testSpecData`: no extracted example holds one (grep of `SpecData/` for "not allowed" finds none). The question is outside this entry.
 
 **Failures.**
-1. Uncertain fidelity, settled by `trait-parameters.tex:409-454`. Wording: "The covariance example, a trait that extends other instantiations of itself, is refused in the same way, and its callout adds one sentence: the type group's later design, in the same Types chapter, declares variance with a `covariant` modifier, which neither walk nor the compiled path implements (gap-ledger row 404 records the gap)."
+1. Uncertain fidelity, settled by `trait-parameters.tex:409-454`. Wording: "The covariance example, a trait that extends other instantiations of itself, is refused in the same way, and its callout adds one sentence: the type group's later design, in the same Types chapter, declares variance with a `covariant` modifier, which neither walk nor the compiled path implements (gap-ledger R-404 records the gap)."
 2. Wording: "The specification states the rule once, in the two-part form of the Types chapter of the team's 2012 restart, by Luchangco (`Documentation/Specification/Prose/Language/types.tick`; P-25): the chapter on types says which instantiations exclude each other, and the chapter on traits that a declaration may not extend two that do."
 3. Wording: end the entry with "Built." It was true when cut and is true now (F-167; the tree above). It is also the only way a reader of the entry can tell. `record.md` lists no FACTS entries in a POSITIONS entry, so "Built." alone, as P-124 and P-125 have it.
 4. Concept: instantiation exclusion and its exception, in the `fortress-repo` core, as `concepts.md` proposes.
@@ -92,7 +92,7 @@ Checker: one Opus session, 2026-10-22. Read: `proposals.md`, `clean.txt`, `propo
 - "The coordinator", "Pavol", "PLAN": concepts the reader lacked. It guessed them right from `CLAUDE.md` and "he".
 
 **Failures.**
-1. Wording. Title: "`TotalComparison` extends `StandardMinMax[\TotalComparison\]`, so that the library's `BIG MIN` and `BIG MAX` work over total comparisons." The body's third sentence can then go, or stay as "Before, they failed under walk (gap-ledger row 461)." Source: item 22's measured cost and option (b), "Row 461 closes".
+1. Wording. Title: "`TotalComparison` extends `StandardMinMax[\TotalComparison\]`, so that the library's `BIG MIN` and `BIG MAX` work over total comparisons." The body's third sentence can then go, or stay as "Before, they failed under walk (gap-ledger R-461)." Source: item 22's measured cost and option (b), "R-461 closes".
 2. Concept: `TotalComparison` (the result type of a comparison in a total order: `LessThan`, `EqualTo`, `GreaterThan`) and `StandardMinMax` (the trait that gives `MIN`, `MAX` and `MINMAX`, and the bound of the big operators). Define them in the area part `references/library.md`, since P-57 also uses `TotalComparison`.
 3. Concept: the curator (Pavol), the coordinator, and the record's files with their paths (`explorations/coordinator/PLAN.md`, `POSITIONS.md`, `FACTS.md`). Define them in the short orientation that replaces the revival part.
 

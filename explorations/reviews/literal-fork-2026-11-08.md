@@ -66,7 +66,7 @@ So the split is: the Working Draft and the prelude against the interpreter's lib
 - Walk: `old-fortress.sh /home/user/fortress-base28 <scratch>/walk-caches P.fss`, with the setup lines of `references/build-and-caches.md`, `FORTRESS_THREADS=1`.
 - Compiled: `../bin/fortress compile <scratch>/P.fss` and `../bin/fortress run P` from the seeded worktree's `ProjectFortress/`.
 - The checker on the one library: `java -Xmx4g -Xss64m -Dfortress.caches=<private> -cp <classes>:$CP WorldFlip -stop check <scratch>/P.fss`, with `WorldFlip.java` compiled against the worktree's class path. A static type is read from a refused binding `sx: String = x`.
-- I took the study's (§2.1 to §2.3) and the row 364 probe's (`explorations/reviews/row-364-walk-generics-2026-11-08.md` §0) measurements as findings, and did not run them again.
+- I took the study's (§2.1 to §2.3) and the R-364 probe's (`explorations/reviews/row-364-walk-generics-2026-11-08.md` §0) measurements as findings, and did not run them again.
 
 ### 3.2 Walk (new: untyped bindings, displays, `f(x)`, ties)
 
@@ -80,7 +80,7 @@ So the split is: the Working Draft and the prelude against the interpreter's lib
     W7 x + 1 = 4 ilk ZZ32 typeOf Int; y + 0.25 = 0.75 ilk RR64 typeOf Float
     W8 bigN ilk ZZ64 typeOf Long; bigN + 1 = 3000000001 ilk ZZ64
 
-- `y SEQV w` is `true` only because `w: RR64 = 0.5` stays a `FloatLiteral` under walk (row 943). P-172's walk conversion turns it `false`.
+- `y SEQV w` is `true` only because `w: RR64 = 0.5` stays a `FloatLiteral` under walk (R-943). P-172's walk conversion turns it `false`.
 - `big` is a functional method of the library, so the program names the variable `bigN`.
 
 `LitForkWalkQQ.fss` (`y = 0.5`, then `q: QQ = y`) stopped with rc=1:
@@ -153,7 +153,7 @@ The ties, each in its own program (`LitForkOneLibT1` to `T3`, 23 to 24 s each). 
 `h = (1/2 = 0.5)` raised no error. By reading, it reaches the `=` over `Any`, so it answers `SEQV`, `false`, as walk does (study Q1).
 
 Two tests under the same driver:
-- `tests/XXXNestedComprehensionDeclaredTypeWalk.fss` is refused: "Right-hand side has type List.List[\Any\], but declared type is List.List[\ZZ32\]." The cause is the reduction's static argument (row 731), not the numerals. So this test does not tell the readings apart on the checker.
+- `tests/XXXNestedComprehensionDeclaredTypeWalk.fss` is refused: "Right-hand side has type List.List[\Any\], but declared type is List.List[\ZZ32\]." The cause is the reduction's static argument (R-731), not the numerals. So this test does not tell the readings apart on the checker.
 - `tests/LongStringTests.fss` stops on errors in `Library/File.fsi` ("multiple declarations of FileReadStream"), before its own lines. So I could not check `:121`, `:141` there.
 
 ### 3.5 Taken from the study and the probe
@@ -170,7 +170,7 @@ Two tests under the same driver:
 - **Static type of `y = 0.5`.** Walk, compiled and the one library: `FloatLiteral`. A: `FloatLiteral`, apart from `RR64`. B: `RR64`.
 - **`x SEQV 3`.** Walk: `true`. Compiled: `true`. A: `true`. B: `true`.
 - **`x SEQV z`.** Walk: `true`. Compiled: `false`. A: `false`. B: `true`.
-- **`y SEQV w`.** Walk: `true` (row 943). Compiled: `false`. A: `false`. B: `true`.
+- **`y SEQV w`.** Walk: `true` (R-943). Compiled: `false`. A: `false`. B: `true`.
 - **`Cell(x)`, `Cell(3)`.** Walk: a `Cell[\Int\]`. Compiled and the one library: `Cell[\IntLiteral\]`. A: `Cell[\IntLiteral\]`. B: `Cell[\ZZ32\]`.
 - **`<|1, 2, 3|>`.** Walk: `ArrayList[\Int\]`. The one library: `List[\IntLiteral\]`. A: `List[\IntLiteral\]`. B: `List[\ZZ32\]`.
 - **`f(3)`, `f(x)` at `Any`.** Walk: `ZZ32`. Compiled: `IntLiteral`. A: `IntLiteral`. B: `ZZ32`.
@@ -195,7 +195,7 @@ Walk on the same program (rc=0): `TV1 g(3000000000) g ZZ64`, `TV2 g(bigN) g ZZ64
 
 - The cause, by reading. `isNumeral` counts any expression of type `IntLiteral` as a numeral (`scala_src/typechecker/impls/Functionals.scala:418-421`). `numeralReading` reads values only from `IntLiteralExpr` nodes, so for a variable its list is empty and reads `ZZ32` (`:428-436`).
 - Under A this holds for every name or expression of type `IntLiteral`. Under B the variable is a `ZZ64` at its binding, and no tie arises.
-- No ledger row held it. It is filed as row 946 (the appendix).
+- No ledger row held it. It is filed as R-946 (the appendix).
 
 ## 4. What each reading changes (by reading)
 
@@ -208,7 +208,7 @@ Walk on the same program (rc=0): `TV1 g(3000000000) g ZZ64`, `TV2 g(bigN) g ZZ64
 - No other checker change. Today's checker is A at every untyped place (§3.3, §3.4).
 
 **The code generator** (`compiler/codegen/CodeGen.java`).
-- One rounding (row 862, P-172). `forFloatLiteralExpr` (`:1998-2009`) builds a `double` from three parts. To hold the exact value as P-172 asks, it must pass the text or the rational to `FFloatLiteral`. About 10 to 20 lines.
+- One rounding (R-862, P-172). `forFloatLiteralExpr` (`:1998-2009`) builds a `double` from three parts. To hold the exact value as P-172 asks, it must pass the text or the rational to `FFloatLiteral`. About 10 to 20 lines.
 - Optional: emit the converted constant where the checker coerces a numeral (the study's way I-e, 30 to 60 lines). It is a speed change only. Untyped places keep boxing `FIntLiteral` and `FFloatLiteral` (`:4170-4210`).
 
 **The library.**
@@ -220,10 +220,10 @@ Walk on the same program (rc=0): `TV1 g(3000000000) g ZZ64`, `TV2 g(bigN) g ZZ64
 **Walk** (`interpreter/evaluator/`). Before P-12:
 - P-172's walk half: convert a `FloatLiteral` at a typed binding, parameter and field (the study's way F-d), about 20 lines in `LHSEvaluator` and the parameter binding.
 - A float tie rule in `values/OverloadedFunction.bestMatchWithCoercion`, about 15 to 30 lines. Without it, walk stops `1 - beta1` with "Ambiguous coercion" once `FloatLiteral` is apart, since walk's `1` is an `Int`, which both `QQ` and `RR64` convert.
-- Row 364's way A (40 to 50 lines in 3 files). Under A this is interim for numerals, and final for computed values (the probe, way E).
+- R-364's way A (40 to 50 lines in 3 files). Under A this is interim for numerals, and final for computed values (the probe, way E).
 
 After P-12, P-76's walk half: walk's integer numeral becomes an `IntLiteral` at run time, and `Cell(3)` becomes a `Cell[\IntLiteral\]`.
-- Probe Q measured this alone: 59 verdicts changed. With four devices, 24 passing tests failed: 6 by design, 9 for want of static types (rows 364, 510), and 9 walk gaps with a device each (F-74; `explorations/reviews/numeral-switch-judgement.md` §3).
+- Probe Q measured this alone: 59 verdicts changed. With four devices, 24 passing tests failed: 6 by design, 9 for want of static types (R-364, R-510), and 9 walk gaps with a device each (F-74; `explorations/reviews/numeral-switch-judgement.md` §3).
 - It waits for walk to run the checker, a step not designed. Walk has no case for the checker's `CoercionInvocation` nodes (F-9).
 - Walk's 21 `IntLiteral` glue bindings then carry real values (`interpreter/glue/prim/IntLiteral.java`, 327 lines, exists).
 
@@ -258,9 +258,9 @@ After P-12, P-76's walk half: walk's integer numeral becomes an `IntLiteral` at 
 
 **Walk.**
 - Floats: give a float numeral the type `RR64` where nothing fixes a type. There are two ways.
-  - The study's F-c: one line in `Evaluator.forFloatLiteralExpr` (`interpreter/evaluator/Evaluator.java:1631-1633`), returning an `FFloat`. Typed `QQ` and `RR32` places then lose exactness under walk until P-12 (rows 944, 454).
+  - The study's F-c: one line in `Evaluator.forFloatLiteralExpr` (`interpreter/evaluator/Evaluator.java:1631-1633`), returning an `FFloat`. Typed `QQ` and `RR32` places then lose exactness under walk until P-12 (R-944, R-454).
   - Or keep the `FFloatLiteral` until its first place, and convert it there: at typed places by the declared type, otherwise to `RR64`, at an untyped binding, an `Any` parameter and an inferred static argument, with walk's tie rule. About 40 to 60 lines.
-- Integers: walk's numeral by value is already B's default. Row 364's way A (40 to 50 lines in 3 files) makes `Cell(3)` a `Cell[\ZZ32\]`. Under B that is final, not interim (the probe, §2, way E). Typed-place exactness beyond `ZZ32` (rows 443, 454) waits for P-12, or for the second float way extended to integers.
+- Integers: walk's numeral by value is already B's default. R-364's way A (40 to 50 lines in 3 files) makes `Cell(3)` a `Cell[\ZZ32\]`. Under B that is final, not interim (the probe, §2, way E). Typed-place exactness beyond `ZZ32` (R-443, R-454) waits for P-12, or for the second float way extended to integers.
 - After P-12: walk builds each numeral at the type that the checker gave it, about 20 to 30 lines in `forIntLiteralExpr` and `forFloatLiteralExpr`. Walk turns off the coercion desugarer (`references/interpreter.md`, "Where a fix of walk belongs"), so walk needs this case of its own.
 - P-76's walk half and probe Q's 24 failures do not arise.
 
@@ -273,7 +273,7 @@ After P-12, P-76's walk half: walk's integer numeral becomes an `IntLiteral` at 
 
 The team's tests:
 - `tests/NumberPrintTest.fss:16`, `assert("" 3.1415926535897932384000000000001, "3.1415926535897932384000000000001")`. The numeral reaches `opr juxtaposition(a:String, b:Any)` (`Library/FortressLibrary.fsi:2626`), a place that fixes no type. A: it passes, since a `FloatLiteral` prints as written (P-172). B: it breaks, since an `RR64` prints `3.141592653589793`. Its `yelp foo` (`:40`, not asserted) prints `IntLiteral` under A after P-76's walk half and `ZZ64` under B. Its `IntLiteral =>` arm (`:31`) is a static error under B if the type becomes unwritable.
-- `tests/LongStringTests.fss:121`, `:141`, `identity⟦Generator⟦Int⟧⟧(⟨7, 9, ...⟩)`. It passes today only because walk builds displays at `Int` (the probe's fact 3). Both readings break it, and both respell it `Generator⟦ZZ32⟧`. Under B the display is a `List[\ZZ32\]`. Under A, row 364's way A breaks it now. A's final `List[\IntLiteral\]` is no `Generator[\Int\]` either, but at `Generator⟦ZZ32⟧` P-51's second typing converts the numerals (by reading). The checker could not reach these lines (§3.4).
+- `tests/LongStringTests.fss:121`, `:141`, `identity⟦Generator⟦Int⟧⟧(⟨7, 9, ...⟩)`. It passes today only because walk builds displays at `Int` (the probe's fact 3). Both readings break it, and both respell it `Generator⟦ZZ32⟧`. Under B the display is a `List[\ZZ32\]`. Under A, R-364's way A breaks it now. A's final `List[\IntLiteral\]` is no `Generator[\Int\]` either, but at `Generator⟦ZZ32⟧` P-51's second typing converts the numerals (by reading). The checker could not reach these lines (§3.4).
 - `tests/sequivTest.fss`: every variable is typed. `:58` and `:94` turn back to the team's `equiv` by P-172's walk half, under both readings alike. No line separates A from B.
 - `compiler_regressions/seqv.fss`: strings only. P-171 restores `:22`. Neither reading touches it.
 - The team's `AfterTypeChecking` tests that write `IntLiteral` as a type: `Compiled5.ah`, `5.aj`, `5.ak`, `6.az`, `9.g`, `9.j`, `9.p`. A: unchanged. B: they break only if the type becomes unwritable.
@@ -290,10 +290,10 @@ The revival's tests:
 - `tests/IntLiteralValue.fss` and `tests/NumberMixedEqualityWalk.fss` (`:7`, `:39-108`) bind the object `IntLiteral`. B breaks them. A keeps them.
 
 The `XXX` tests the two reviews name:
-- `XXXInferredIntBindingRungT`, `XXXArrayInferredElementVectorWalk` and `XXXOpenRangeInferredIndexWalk` infer from a typed `z: ZZ32`, not from a numeral. Row 364's way A flips all three under both readings.
+- `XXXInferredIntBindingRungT`, `XXXArrayInferredElementVectorWalk` and `XXXOpenRangeInferredIndexWalk` infer from a typed `z: ZZ32`, not from a numeral. R-364's way A flips all three under both readings.
 - `XXXNestedComprehensionDeclaredTypeWalk` binds displays of numerals. Under walk, way A flips it under both readings. On the checker it is refused today for the reduction's static argument (§3.4), so it does not separate them.
-- `XXXInferExpectedTypeRungK` and `XXXExpectedTypeFixRungT`: the expected type fixes the static argument, a typed place. Row 510's repair flips them under both readings.
-- `XXXInferredStaticArgRungS` and `XXXPureListStridedSubscriptWalk` are about strings (row 364's string half). Neither reading touches them.
+- `XXXInferExpectedTypeRungK` and `XXXExpectedTypeFixRungT`: the expected type fixes the static argument, a typed place. R-510's repair flips them under both readings.
+- `XXXInferredStaticArgRungS` and `XXXPureListStridedSubscriptWalk` are about strings (R-364's string half). Neither reading touches them.
 
 ## 5. microGPT, the switch-over and the specification
 
@@ -328,7 +328,7 @@ What must land first:
 - **Under A.**
   - The numeral glue bindings' compiled carrier (P-169), since compiled code reaches `IntLiteral`'s arithmetic (K7).
   - P-172's library half with the float tie rule in the checker. Otherwise the compiled path takes `FloatLiteral` below `RR64`, and `y SEQV x` turns `false` (the one-picture review, "The switch-over and microGPT").
-  - One rounding (row 862) can land on either side.
+  - One rounding (R-862) can land on either side.
 - **Under B.**
   - If B's checker default and the fold land first, the 24 glue bindings are dead, and the carrier need not be designed.
   - If B lands after the switch-over, the carrier is built for the interim and then deleted.
@@ -381,10 +381,10 @@ What the peers do at `y = 0.1; q = y` with an exact type (from their specificati
 
 ### 6.2 Rungs for Reading A, in order
 
-1. **One rounding of a compiled float numeral** (row 862). `CodeGen` passes the exact text: 10 to 20 lines, compiled path. It promotes `XXXFloatNumeralOneRounding`.
+1. **One rounding of a compiled float numeral** (R-862). `CodeGen` passes the exact text: 10 to 20 lines, compiled path. It promotes `XXXFloatNumeralOneRounding`.
 2. **`FloatLiteral` apart** (P-172's library half) with the float tie rule on both paths: the library 15 to 30 lines, the checker 10 to 20, walk's dispatch 15 to 30. It needs the count and distance stages and the checker's timing.
 3. **Walk converts a `FloatLiteral` at typed places** (P-172's walk half), about 20 lines. It flips `StrictEquivalenceRuleWalk:32` and `sequivTest:58`, `:94`.
-4. **Row 364's way A** under walk, 40 to 50 lines in 3 files. It flips the four `XXX` tests and respells `LongStringTests:121`, `:141`.
+4. **R-364's way A** under walk, 40 to 50 lines in 3 files. It flips the four `XXX` tests and respells `LongStringTests:121`, `:141`.
 5. **The numerals' compiled carrier** (P-169's names batch): a carrier design and about 24 helpers. It must land before the switch-over.
 6. **The §3.7 defect**: a design, not sized.
 7. **Optional: the fold at typed places** (the study's way I-e), 30 to 60 lines of `CodeGen`, for speed.
@@ -403,7 +403,7 @@ One batch can hold 1 to 4: two compiled rungs, one library and checker rung, and
    - With it, the 24 glue bindings and the two objects leave the library.
    - It breaks `IntLiteralValue` and `NumberMixedEqualityWalk`'s `IntLiteral` lines.
 5. **Walk's float default**: F-c, one line, or the place-by-place way, 40 to 60 lines. It flips `StrictEquivalenceRuleWalk:32`, `sequivTest:58`, `:94` and `FlatTowerRungF:100-113`. It changes `TupleOrderMixedRefused.test`'s key, and breaks the team's `NumberPrintTest:16`.
-6. **Row 364's way A** under walk, 40 to 50 lines, final for numerals. It respells `LongStringTests:121`, `:141`.
+6. **R-364's way A** under walk, 40 to 50 lines, final for numerals. It respells `LongStringTests:121`, `:141`.
 7. **After P-12**: walk builds each numeral at the checker's type, 20 to 30 lines, inside P-12's step.
 
 One batch can hold 1 to 3 and 5 to 6: library and checker, compiled, and walk, in different areas. 4 can join that batch, since no stage reads it, or follow it. Landing 3 and 4 before the switch-over removes A's rung 5.
@@ -441,7 +441,7 @@ One batch can hold 1 to 3 and 5 to 6: library and checker, compiled, and walk, i
   - Fold: a required fold of 65 to 105 lines, plus a step for inline numeral arithmetic.
   - Natives: no carrier for the 24 bindings. They leave, and the switch-over's glue falls from 52 to 28.
   - Run time: no literal values.
-  - Walk: about final for integers after row 364's way A; floats change by one line or by 40 to 60.
+  - Walk: about final for integers after R-364's way A; floats change by one line or by 40 to 60.
   - Broken: the team's `NumberPrintTest:16`, and the seven team tests that write `IntLiteral` if the type becomes unwritable.
   - Lost exactness: at an untyped binding later used at `QQ`, `RR32`, `NN32`, `NN64` or `RR64` from `ZZ64` (§6.1).
   - `1/2 = 0.5`: `false` unless the `=` pairs over the literal types stay.
@@ -465,7 +465,7 @@ The open question is what type a numeral has where nothing fixes one: an untyped
   - `x + 1` computes on `IntLiteral`s at run time.
 - **Walk** is Reading B for integers: `ZZ32` by value, `x SEQV z` `true`. But it builds generics at its class `Int`, and keeps `FloatLiteral` for floats.
 - **Ties.** `1 - b`, `b^2` and `1.0 s` are `RR64` today on walk and on the one library. The prelude refuses two of them.
-- **A defect.** A variable bound from `3000000000` reads as `ZZ32` at a numeral tie on the compiled path. The run dies with "Not in range for ZZ32". It is row 946.
+- **A defect.** A variable bound from `3000000000` reads as `ZZ32` at a numeral tie on the compiled path. The run dies with "Not in range for ZZ32". It is R-946.
 
 The team's sources split. The Working Draft and the type group's prelude keep a numeral's own type, which is A. The interpreter's library and walk compute it as its default, which is B at run time. The restart gives `QQ` or `NN`, which is neither.
 
@@ -483,9 +483,9 @@ microGPT keeps its meaning and bits under both readings if a float tie reads `RR
 
 ## Appendix: for the record
 
-**Defects.** One new, filed as row 946 by `ledger.py add`, in section 7, "Numerals, floats and comparisons":
+**Defects.** One new, filed as R-946 by `ledger.py add`, in section 7, "Numerals, floats and comparisons":
 
-    | 946 | on the compiled path a variable bound from an integer numeral reads as a `ZZ32` at a numeral tie whatever its value: for `bigN = 3000000000` and `g` over `ZZ32`, `NN32`, `ZZ64`, `g(bigN)` picks `g(ZZ32)` and dies at run time, where `g(3000000000)` picks `g(ZZ64)` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "A Numeral Whose Conversions Tie" | none | review literal-fork-2026-11-08 | siblings: 325, 391. `isNumeral` takes any expression of type `IntLiteral` (`scala_src/typechecker/impls/Functionals.scala:418-421` at 157323e5), but `numeralReading` reads values only from `IntLiteralExpr` nodes, so a variable's list is empty and reads `ZZ32` (`:428-436`); the coercion then raises `java.lang.Error: Not in range for ZZ32: 3000000000`, which no `catch` sees. Walk answers `g ZZ64`. Probe: the review's section 3.7 program, compiled and run: 'TV1 g(3000000000) g ZZ64', then the error. Workaround: declare the variable's type. |
+    | 946 | on the compiled path a variable bound from an integer numeral reads as a `ZZ32` at a numeral tie whatever its value: for `bigN = 3000000000` and `g` over `ZZ32`, `NN32`, `ZZ64`, `g(bigN)` picks `g(ZZ32)` and dies at run time, where `g(3000000000)` picks `g(ZZ64)` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "A Numeral Whose Conversions Tie" | none | review literal-fork-2026-11-08 | siblings: R-325, R-391. `isNumeral` takes any expression of type `IntLiteral` (`scala_src/typechecker/impls/Functionals.scala:418-421` at 157323e5), but `numeralReading` reads values only from `IntLiteralExpr` nodes, so a variable's list is empty and reads `ZZ32` (`:428-436`); the coercion then raises `java.lang.Error: Not in range for ZZ32: 3000000000`, which no `catch` sees. Walk answers `g ZZ64`. Probe: the review's section 3.7 program, compiled and run: 'TV1 g(3000000000) g ZZ64', then the error. Workaround: declare the variable's type. |
 
 **Sentences of the specification made false:** none. Nothing was changed.
 

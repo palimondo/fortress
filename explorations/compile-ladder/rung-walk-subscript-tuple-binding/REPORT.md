@@ -1,4 +1,4 @@
-# Rung W: walk's subscript before a superscript, and its tuple binding run once (rows 1 and 1026)
+# Rung W: walk's subscript before a superscript, and its tuple binding run once (R-1 and R-1026)
 
 - problem: walk on the base fails both forms, 'FAIL: a ZZ32: 11449 =/= a ZZ32: 1075369; two indices, then a superscript' and 'FAIL: a ZZ32: 3 =/= a ZZ32: 1; the right side ran once' (`explorations/compile-ladder/plan-35/probes/fixes-35.md:17-18`)
 - spec: `Specification/basic/operators/juxtameaning.tex:164-168` (a math item and the element before it become "a single element that does the appropriate operator application"); `Specification/basic/variables.tex:99-120` (tuple notation, "especially helpful when a function application returns a tuple of values"); `Specification/basic/objects.tex:295-297` (a field declaration has the meanings of a top-level variable declaration); for the skeptic's fix, `Specification/basic/expressions/literals.tex:199-208` (the declared type of a variable fixes a numeral's type, "\EXP{n\COLON\mathbb{N}32 = 5} the natural number 5")
@@ -8,7 +8,7 @@
 
 One launch worked this rung. Its commits on `wip/rung-walk-subscript-tuple-binding`, from the base `13f4fdea75`:
 
-    2da0bd16c4 Walk: a subscript before a superscript or a subscript keeps its first index; a tuple binding's right side runs once (rows 1, 1026)
+    2da0bd16c4 Walk: a subscript before a superscript or a subscript keeps its first index; a tuple binding's right side runs once (R-1, R-1026)
     73805235f1 SubscriptThenSuperscriptWalk: its row object named Lane, apart from the library component's Row
     7c7689ee6e SubscriptThenSuperscriptWalk: two subscripts then a superscript, and a subscript then a juxtaposed item
 
@@ -16,8 +16,8 @@ The code state is `2da0bd16c4`'s: the two later commits change only the test fil
 
 ## What changed and why
 
-1. **The subscript (row 1, fork W1).** A primary whose math items are a subscript and then a superscript, another subscript or an expression, as `m[3,7]^2`, `g[3][7]` or `x[5]k`, applies each item in turn to the element before it (`Evaluator.java:1191-1222`, `stepThree`). For a subscript, `mathItemApplication` calls `evalAndInvokeMethod(front, opString, sub.getExprs(), loc)` (`Evaluator.java:1187`). That helper evaluated its list by `evalInvocationArgs`, which evaluates "the tail of the list, EXCLUDING THE FIRST ELEMENT" (`Evaluator.java:1380-1397`): right for a juxtaposition's list, whose first element is the function, wrong for a subscript's indices. `evalAndInvokeMethod` now evaluates every index with `evalExprListParallel`, as `forSubscriptExpr` does (`Evaluator.java:1037`). Its one caller is `mathItemApplication`: `grep -rn "evalAndInvokeMethod" ProjectFortress/src` prints only `Evaluator.java:1069`, `:1070` and `:1187`. `evalInvocationArgs` is unchanged for its three other callers (`Evaluator.java:1312`, `:1356`, `:1377`), whose lists begin with the function.
-2. **The tuple binding (row 1026, fork W2).** Walk's own rewrite, `DesugarerVisitor.forVarDecl`, turns `(first, second) = e` into a temporary `*tuple_<span> = e` and one declaration per name. Each name's initializer was a field reference on `e` itself, so `e` ran once for each name and once more (the temporary). Each name now reads its element from the temporary: `Expr tempRef = (isMember ? new Member() : new Local()).replacement(ExprFactory.makeVarRef(at, temp))` (`DesugarerVisitor.java:872`), where `isMember` is the flag `atTopLevelInsideTraitOrObject` read on entry (`:854`), before the method clears it. At the top level the reference is a variable at the top level's depth, as every top-level name's reference is; inside an object or an object expression it is `$self.*tuple_<span>`, as a reference to a sibling field is. The same member serves a field declared in tuple notation, which ran its right side three times on the base too (below); the objects chapter gives such a field the meaning of a top-level declaration (`objects.tex:295-297`).
+1. **The subscript (R-1, fork W1).** A primary whose math items are a subscript and then a superscript, another subscript or an expression, as `m[3,7]^2`, `g[3][7]` or `x[5]k`, applies each item in turn to the element before it (`Evaluator.java:1191-1222`, `stepThree`). For a subscript, `mathItemApplication` calls `evalAndInvokeMethod(front, opString, sub.getExprs(), loc)` (`Evaluator.java:1187`). That helper evaluated its list by `evalInvocationArgs`, which evaluates "the tail of the list, EXCLUDING THE FIRST ELEMENT" (`Evaluator.java:1380-1397`): right for a juxtaposition's list, whose first element is the function, wrong for a subscript's indices. `evalAndInvokeMethod` now evaluates every index with `evalExprListParallel`, as `forSubscriptExpr` does (`Evaluator.java:1037`). Its one caller is `mathItemApplication`: `grep -rn "evalAndInvokeMethod" ProjectFortress/src` prints only `Evaluator.java:1069`, `:1070` and `:1187`. `evalInvocationArgs` is unchanged for its three other callers (`Evaluator.java:1312`, `:1356`, `:1377`), whose lists begin with the function.
+2. **The tuple binding (R-1026, fork W2).** Walk's own rewrite, `DesugarerVisitor.forVarDecl`, turns `(first, second) = e` into a temporary `*tuple_<span> = e` and one declaration per name. Each name's initializer was a field reference on `e` itself, so `e` ran once for each name and once more (the temporary). Each name now reads its element from the temporary: `Expr tempRef = (isMember ? new Member() : new Local()).replacement(ExprFactory.makeVarRef(at, temp))` (`DesugarerVisitor.java:872`), where `isMember` is the flag `atTopLevelInsideTraitOrObject` read on entry (`:854`), before the method clears it. At the top level the reference is a variable at the top level's depth, as every top-level name's reference is; inside an object or an object expression it is `$self.*tuple_<span>`, as a reference to a sibling field is. The same member serves a field declared in tuple notation, which ran its right side three times on the base too (below); the objects chapter gives such a field the meaning of a top-level declaration (`objects.tex:295-297`).
 
 Walk's desugarer is walk's alone: its only constructions are `interpreter/env/CUWrapper.java:215` and `:217`, and `explorations/coordinator/map/modules-and-phases.md:349` places it after the shared phase chain, with no counterpart in the compiler. So the compiled path is unchanged.
 
@@ -151,18 +151,18 @@ Of the specification: none. `grep -rn 'row~1[^0-9]' Specification --include=*.te
 
 Of the record and the skill (for the gather and the skill writer; this rung edits neither):
 
-- F-363 (FACTS.md:275): "a superscript after a subscript that is a math item of its own, `x[5]^2` or `B.f()[5]^2`, compiles (F-387) and fails under walk (row 1)". Walk now runs both.
-- F-387 (FACTS.md:290): "Walk still fails on these forms (row 1), so a program for both paths writes `(x[5])^2`." Walk now runs them.
-- F-369 (FACTS.md:278): "Under walk the same right side runs once for each name and once more (row 1026)." It now runs once.
-- `.claude/skills/fortress-repo/references/tests-writing.md:34`: "`x[5]^2` compiles, but under walk fails or gives the wrong element (ledger row 1)".
-- `.claude/skills/fortress-repo/references/interpreter.md:35`: "The right side of a top-level tuple binding runs once for each name and once more ... (ledger row 1026). Bind the call to one name ...".
-- Row 152's notes, "under walk the right side of such a binding runs once for each name and once more (row 1026)": record.md gives its new line.
+- F-363 (FACTS.md:275): "a superscript after a subscript that is a math item of its own, `x[5]^2` or `B.f()[5]^2`, compiles (F-387) and fails under walk (R-1)". Walk now runs both.
+- F-387 (FACTS.md:290): "Walk still fails on these forms (R-1), so a program for both paths writes `(x[5])^2`." Walk now runs them.
+- F-369 (FACTS.md:278): "Under walk the same right side runs once for each name and once more (R-1026)." It now runs once.
+- `.claude/skills/fortress-repo/references/tests-writing.md:34`: "`x[5]^2` compiles, but under walk fails or gives the wrong element (ledger R-1)".
+- `.claude/skills/fortress-repo/references/interpreter.md:35`: "The right side of a top-level tuple binding runs once for each name and once more ... (ledger R-1026). Bind the call to one name ...".
+- R-152's notes, "under walk the right side of such a binding runs once for each name and once more (R-1026)": record.md gives its new line.
 
 ## Points to report
 
 1. Each fix as made: `Evaluator.evalAndInvokeMethod` (`Evaluator.java:1069-1071`), one line, `evalInvocationArgs(args)` to `evalExprListParallel(args)`; `DesugarerVisitor.forVarDecl` (`DesugarerVisitor.java:854`, `:870-872`, `:877`), the flag kept on entry and each name's field reference taken on `tempRef` in place of `init`.
-2. Row 1's new test and row 1026's promoted one each fail on the base and pass after (the runs above). The form after a dotted call, `B.f()[5]^2`, and two subscripts, `g[3][7]` (the brief's `m[3][7]`, over a `Grid` whose subscript answers an object with a subscript), and `g[3,7][2]` are in the test, failed on the base each in a program of its own, and pass.
-3. Row 152's notes, rewritten: record.md, "Ledger".
+2. R-1's new test and R-1026's promoted one each fail on the base and pass after (the runs above). The form after a dotted call, `B.f()[5]^2`, and two subscripts, `g[3][7]` (the brief's `m[3][7]`, over a `Grid` whose subscript answers an object with a subscript), and `g[3,7][2]` are in the test, failed on the base each in a program of its own, and pass.
+3. R-152's notes, rewritten: record.md, "Ledger".
 4. Walk's suite: no test failed (881 run, 0 failures).
 5. A file edited beyond those named: none. A member beyond `mathItemApplication`: `evalAndInvokeMethod`, the helper it calls, whose one caller it is. A third test, `FieldTupleBindingOnceWalk.fss`, for the field form that the same member repairs.
 6. Reserved, an interpreter output that changed: `m[3,7]^2` is 1075369 where the base gave 11449; the other subscript forms run where the base stopped; a tuple binding, at the top level or as a field, binds the elements of one run of its right side (the tables above). microGPT's six top-level tuple bindings give the same values.
@@ -181,9 +181,9 @@ None of these is a step that cannot be undone or that acts against a decision on
 
 ## Defects and their homes
 
-- Row 1, walk's subscript as a math item without its first index: home 1, repaired; `tests/SubscriptThenSuperscriptWalk.fss`. Closes.
-- Row 1026, a top-level tuple binding's right side run once for each name and once more: home 1, repaired; `tests/TopLevelTupleBindingOnceWalk.fss`, promoted. Closes.
-- The same defect at a field declared in tuple notation, in an object, a generic object and an object expression (measured on the base: `field a = 2 b = 30 calls = 3`; row 1026's claim names only the top level): home 1, repaired; `tests/FieldTupleBindingOnceWalk.fss`. No row: it closes with row 1026, whose close note names it.
+- R-1, walk's subscript as a math item without its first index: home 1, repaired; `tests/SubscriptThenSuperscriptWalk.fss`. Closes.
+- R-1026, a top-level tuple binding's right side run once for each name and once more: home 1, repaired; `tests/TopLevelTupleBindingOnceWalk.fss`, promoted. Closes.
+- The same defect at a field declared in tuple notation, in an object, a generic object and an object expression (measured on the base: `field a = 2 b = 30 calls = 3`; R-1026's claim names only the top level): home 1, repaired; `tests/FieldTupleBindingOnceWalk.fss`. No row: it closes with R-1026, whose close note names it.
 
 ## Commands worked out
 

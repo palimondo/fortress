@@ -21,7 +21,7 @@ Here `bump` is safe from parallel tasks, because the transaction tracks `n`. `pe
 
 **2. Is it news?** Partly. The cell is a choice among ways, made by a worker. The cost of the check is a measurement. The accepted `var` field is a departure from the specification. The rest describes how the code generator does what the specification asks.
 
-**3. Is it a defect carried as text?** Yes, for three defects, each with its ledger row. The row on the check's cost (row 641) measured 64 % of a loop over an array with mutable locals, and 9 to 15 % of a scalar loop. This is the part of the entry that bears on microGPT's speed. Its fix is not small: the code generator would have to know, at each access, that no transaction can be open. The row on `var` fields in value objects (row 112) needs a refusal in the checker and in walk. The fix is not a one-liner either, because the library's own `Lazy` is a value object with a `var` field, and `Heap` uses it. The atomic expression's two defects, a verification failure as a later argument of a call (row 322) and a numeral as its value (row 1043), belong to the entry on compiled transactions, as both rewrites say. Two rows that the entry names, on field tracking (row 319) and on the atomic expression (row 875), are fixed.
+**3. Is it a defect carried as text?** Yes, for three defects, each with its ledger row. The row on the check's cost (R-641) measured 64 % of a loop over an array with mutable locals, and 9 to 15 % of a scalar loop. This is the part of the entry that bears on microGPT's speed. Its fix is not small: the code generator would have to know, at each access, that no transaction can be open. The row on `var` fields in value objects (R-112) needs a refusal in the checker and in walk. The fix is not a one-liner either, because the library's own `Lazy` is a value object with a `var` field, and `Heap` uses it. The atomic expression's two defects, a verification failure as a later argument of a call (R-322) and a numeral as its value (R-1043), belong to the entry on compiled transactions, as both rewrites say. Two rows that the entry names, on field tracking (R-319) and on the atomic expression (R-875), are fixed.
 
 **4. What a worker does differently.** Nothing found beyond the skill. The skill's part on the compiled runtime already says that an object's `var` field is a cell that the object holds, that each access asks whether a transaction is open, and that the transaction tracks the field. The skill's part on parallelism says "give a value object no `var` field".
 
@@ -29,8 +29,8 @@ Here `bump` is safe from parallel tasks, because the transaction tracks `n`. `pe
 
 References:
 1. `FACTS.md:284`; `.claude/skills/fortress-repo/references/compiler.md`, "The runtime" (line 103) and line 152.
-2. Ledger rows 641, 112; the entry's own words, "The batch's planner chose the cell as a default, and the curator has not decided it."
-3. `explorations/fortress-gap-ledger.md` rows 641 (line 1276), 112 (line 279), 322 (line 940), 1043 (line 1102), 319 and 875 (FIXED, `5a076e9bc`); `Library/Lazy.fss:18`, `value object Lazy[\T\](var s : State[\T\])`; `Library/Heap.fss` uses `Lazy`.
+2. Ledger R-641, R-112; the entry's own words, "The batch's planner chose the cell as a default, and the curator has not decided it."
+3. `explorations/fortress-gap-ledger.md` R-641 (line 1276), 112 (line 279), 322 (line 940), 1043 (line 1102), 319 and 875 (FIXED, `5a076e9bc`); `Library/Lazy.fss:18`, `value object Lazy[\T\](var s : State[\T\])`; `Library/Heap.fss` uses `Lazy`.
 4. `.claude/skills/fortress-repo/SKILL.md`, "Parallelism and mutable state"; `compiler.md`, "The runtime".
 5. `ProjectFortress/compiler_tests/VarFieldCapturedCompiled.test`, `AtomicFieldCompiled.test`; `explorations/coordinator/review-queue.md` (no item on the cell); `.claude/skills/fortress-repo/references/sources.md:1364`; `evidence/pilot-2/round-1.md`, "F-374"; `evidence/pilot-workflow/chunks/pilot-1/final.apply`, F-374.
 
@@ -50,7 +50,7 @@ object Triangle extends Shape end
 
 **2. Is it news?** No. It says what the specification says. The revival revised the specification's "Trait Declarations" so that the text itself now states this reading, with a revision note that gives the earlier draft's words and the sources of the change. The entry adds only the pointers to the defects and to an open question on the `Integral` trait, which another entry owns.
 
-**3. Is it a defect carried as text?** Yes, four defects, each with its row. The stack overflow under walk (row 407) has a patch that was never applied. The checker that checks only the closed trait's immediate subtypes (row 487) needs its check moved to object declarations, which is not small. The checker that reads the clause in the wrong type-variable names (row 489) has a drafted repair, but it changes code that rests on two decisions of the curator, so it is the curator's. The checker that finds extenders by the text of a name (row 490) does this in one line, a comparison of two names' simple text; a comparison of the declarations looks small.
+**3. Is it a defect carried as text?** Yes, four defects, each with its row. The stack overflow under walk (R-407) has a patch that was never applied. The checker that checks only the closed trait's immediate subtypes (R-487) needs its check moved to object declarations, which is not small. The checker that reads the clause in the wrong type-variable names (R-489) has a drafted repair, but it changes code that rests on two decisions of the curator, so it is the curator's. The checker that finds extenders by the text of a name (R-490) does this in one line, a comparison of two names' simple text; a comparison of the declarations looks small.
 
 **4. What a worker does differently.** Nothing found. A worker who writes a `comprises` clause reads the specification. A worker who meets one of the defects finds its row with the ledger search, as the skill tells every worker to do first.
 
@@ -59,7 +59,7 @@ object Triangle extends Shape end
 References:
 1. `FACTS.md:334`.
 2. `Specification/basic/traits.tex:246-287`, with `\revision{revival-comprises}` at lines 270-287; the draft note at lines 288-293.
-3. Ledger rows 407, 487, 489, 490; `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala:410`, `case st: TraitType => st.getName.getText.equals(tt.getName.getText)`; row 407's patch `explorations/perf-probes/self-type-idiom/self-type-idiom.patch`; row 489's repair `explorations/compile-ladder/rung-comprises-checker/SKEPTIC.md`.
+3. Ledger R-407, R-487, R-489, R-490; `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala:410`, `case st: TraitType => st.getName.getText.equals(tt.getName.getText)`; R-407's patch `explorations/perf-probes/self-type-idiom/self-type-idiom.patch`; R-489's repair `explorations/compile-ladder/rung-comprises-checker/SKEPTIC.md`.
 4. `.claude/skills/fortress-repo/SKILL.md`, "Rules for every task", the ledger search before a defect.
 5. `evidence/pilot-2/round-1.md`, "F-171, which takes F-64's reading of the specification"; `evidence/pilot-workflow/runs.json` (F-171 not in round 1's list).
 
@@ -104,7 +104,7 @@ References:
 
 **2. Is it news?** The old text is stale in its central claim. The settled finding shows that the key now holds the pair's two signatures as instantiated in their context, every other signature of that context, whether they are dotted methods, and the static parameters in scope. One input that the check reads is not in the key: the signatures of a self-typed trait's own methods, added by a later commit. Nobody has built a program in which that gap gives a wrong answer.
 
-**3. Is it a defect carried as text?** Yes, in a new form. The old defect is fixed (row 562). The gap in the key has no row, because no program shows it. The rung that rekeyed the memo measured its benefit as nil: the count stage took 126.9 s with the memo on and 124.2 s with it off. The rung listed deleting the memo as one of its ways, and chose to keep it so that the team's switch keeps its meaning. Deleting the memo and its switch is a small checker edit, and it removes the gap with no cost that anyone measured. The header comments of the two stage scripts still give the old reason for the switch.
+**3. Is it a defect carried as text?** Yes, in a new form. The old defect is fixed (R-562). The gap in the key has no row, because no program shows it. The rung that rekeyed the memo measured its benefit as nil: the count stage took 126.9 s with the memo on and 124.2 s with it off. The rung listed deleting the memo as one of its ways, and chose to keep it so that the team's switch keeps its meaning. Deleting the memo and its switch is a small checker edit, and it removes the gap with no cost that anyone measured. The header comments of the two stage scripts still give the old reason for the switch.
 
 **4. What a worker does differently.** Nothing found. The two stage scripts set the switch, and the harness compiles with the memo on.
 
@@ -117,7 +117,7 @@ The hand rewrite kept 841 characters and overstated the key. The workflow wrote 
 References:
 1. `FACTS.md:48`; `evidence/pilot-2/f43-settled.md`, "Verdict".
 2. `evidence/pilot-2/f43-settled.md`, section 2; `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:592-593` (the key), `:566-579` and `:621` (the exclusion arrows), `:79` (the switch).
-3. Ledger row 562 (FIXED, `70d5486f9`); `explorations/compile-ladder/rung-overloading-checker/REPORT.md`, section 7, "The memo's measured benefit was nil", ways (a) to (c); `explorations/coordinator/tools/checker-count/run.sh:44-47`, `explorations/coordinator/tools/distance/run.sh:39-42` (stale headers).
+3. Ledger R-562 (FIXED, `70d5486f9`); `explorations/compile-ladder/rung-overloading-checker/REPORT.md`, section 7, "The memo's measured benefit was nil", ways (a) to (c); `explorations/coordinator/tools/checker-count/run.sh:44-47`, `explorations/coordinator/tools/distance/run.sh:39-42` (stale headers).
 4. `checker-count/run.sh:79`, `distance/run.sh:86`.
 5. `.claude/skills/fortress-repo/references/compiler.md`, the checker-change steps; `evidence/pilot-workflow/chunks/pilot-1/assessment.md:122-129`.
 
@@ -127,7 +127,7 @@ References:
 
 **2. Is it news?** It is a fact about the tree's layout, and the skill states it.
 
-**3. Is it a defect carried as text?** No. Its one row (row 302) is fixed, and serves only as an example.
+**3. Is it a defect carried as text?** No. Its one row (R-302) is fixed, and serves only as an example.
 
 **4. What a worker does differently.** A worker who fixes a task or a transaction defect fixes it on both paths, or says which path the fix covers. The skill already tells every worker that a fix on one path does not reach the other, and names both copies.
 
@@ -136,7 +136,7 @@ References:
 References:
 1. `FACTS.md:351`.
 2. `.claude/skills/fortress-repo/SKILL.md`, "Parallelism and mutable state", "Tasks, transactions and the pool are built twice, independently ..."; "How a program runs", "a fix on one path does not reach the other".
-3. Ledger row 302 (FIXED, `53362cb88`, `42d51c474`).
+3. Ledger R-302 (FIXED, `53362cb88`, `42d51c474`).
 5. `evidence/pilot-2/round-1.md`, "Case 6"; `evidence/pilot-workflow/chunks/pilot-1/assessment.md:22` (keep).
 
 ## F-102, an `XXX` test in walk's corpus
@@ -209,7 +209,7 @@ The test turns red when the wall goes away or changes.
 **5. Verdict.** Leaves FACTS, because its home holds it: the skill's part on writing tests, "How `XXX` works" and "Writing an `XXX` test", and its list of keys, which names the exception stream. The workflow kept it, and the hand rewrite kept 835 characters. It leaves 0 of the old 913 characters.
 
 References:
-1. `FACTS.md:195`; ledger row 875 for the example wall (FIXED).
+1. `FACTS.md:195`; ledger R-875 for the example wall (FIXED).
 5. `.claude/skills/fortress-repo/references/tests-writing.md`, lines 60-63, 77 and 108; `evidence/pilot-workflow/chunks/pilot-1/assessment.md:25` (keep).
 
 ## F-383, a static error before the run counts as a refusal at load
@@ -253,15 +253,15 @@ object O() extends { T1, T2 } end
 
 **2. Is it news?** It departs from what a programmer expects: the same program should give the same message. The verdict never changes.
 
-**3. Is it a defect carried as text?** Yes. Its row (row 430) holds the claim, the runs and the cause, read in the code: walk keeps an object's methods in a hash map keyed by signature, and the hash comes from a global counter and from object identity. The fix looks small: sort the pair, or the list of overloads, by declaration position before the check builds its message.
+**3. Is it a defect carried as text?** Yes. Its row (R-430) holds the claim, the runs and the cause, read in the code: walk keeps an object's methods in a hash map keyed by signature, and the hash comes from a global counter and from object identity. The fix looks small: sort the pair, or the list of overloads, by declaration position before the check builds its message.
 
 **4. What a worker does differently.** A reviewer does not count a swapped order in this message as a change. The coordinator skill's batch part already says that an output which varies from run to run on the base is a ledger row, and this one has its row.
 
-**5. Verdict.** Leaves FACTS, because its home holds it: row 430, once the row takes the sentence on the three flags, which it now borrows from this entry. The row has 1,050 of its 1,200 characters, and the sentence fits in place of its pointer to this entry. The fix would then close the row. The workflow kept the entry, and the hand rewrite kept 650 characters. It leaves 0 of the old 712 characters.
+**5. Verdict.** Leaves FACTS, because its home holds it: R-430, once the row takes the sentence on the three flags, which it now borrows from this entry. The row has 1,050 of its 1,200 characters, and the sentence fits in place of its pointer to this entry. The fix would then close the row. The workflow kept the entry, and the hand rewrite kept 650 characters. It leaves 0 of the old 712 characters.
 
 References:
 1. `FACTS.md:199`; `ProjectFortress/tests/XXXInheritedOverload.fss`.
-3. Ledger row 430; `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:348-349`; `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:246-265`, `:625`.
+3. Ledger R-430; `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:348-349`; `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:246-265`, `:625`.
 4. `.claude/skills/coordinator/references/batch.md`, "Reserved points and repairs".
 5. `explorations/compile-ladder/rung-wrap-operators/JUDGE.md`, sections 3 to 5; `evidence/pilot-workflow/chunks/pilot-1/assessment.md:27` (keep).
 

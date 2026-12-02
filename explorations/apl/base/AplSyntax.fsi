@@ -45,14 +45,14 @@ grammar AplG extends { Expression, Literal, Identifier }
            | apl⦇ b:AplStm ⦈                  => <[ (b) ]>
 
     (* the book's own trailing comment, one character at a time: a NOT inside a
-       repetition group runs to the end of the file (apl/gaps.md row 9) *)
+       repetition group runs to the end of the file (apl/gaps.md R-9) *)
     AplCmt :Expr:=
         NOT ⦈ _ t:AplCmt => <[ 0 ]>
       | NOT ⦈ _          => <[ 0 ]>
 
     (* the same comment tail bounded by the END OF ITS LINE, so that it may
        follow a statement that is not the block's last: NEWLINE is an Item of the
-       macro language (apl/gaps.md row 31) and NOT is the PEG not-predicate, so
+       macro language (apl/gaps.md R-31) and NOT is the PEG not-predicate, so
        two NOTs in sequence read "while neither the closing bracket nor a line
        break is next".  Every symbol here needs its #: without it the optional
        whitespace between two symbols crosses the line break, the NOT then looks
@@ -67,9 +67,9 @@ grammar AplG extends { Expression, Literal, Identifier }
     (* ------------------------------------------------ rung 2: statements ----
        APL's ← binds, and what it binds is a LAMBDA PARAMETER: the rest of the
        block is the lambda's body, so the name is a real block-scoped Fortress
-       variable and host code in the block sees it (apl/gaps.md rows 23, 30).
+       variable and host code in the block sees it (apl/gaps.md R-23, R-30).
        The Id gap is the one position a name may be spliced into; a name can only
-       be READ through the closed set of AplName below (row 24).
+       be READ through the closed set of AplName below (R-24).
 
        ⋄ and a line break both separate statements, the line break becoming the
        host parser's own br.  A binding needs a REST to be the body of, so both
@@ -80,7 +80,7 @@ grammar AplG extends { Expression, Literal, Identifier }
        MUTABLE (s01_ix.out (a)), so v[3] ← ¯1 is an in-place put on the array the
        name is already bound to.  Rebinding is not available anyway -- a second
        lambda parameter of the same name is "Variable v is already declared"
-       (row 29, s05_rebind.out). *)
+       (R-29, s05_rebind.out). *)
     AplStm :Expr:=
       (* ---- rung 4.  A dfn's body is this same statement chain, so the three
               shapes a dfn adds are three groups of alternatives here, all of
@@ -94,7 +94,7 @@ grammar AplG extends { Expression, Literal, Identifier }
               and the guard rules must stand above the bare-expression rules:
               below them `0=≢⍵` would match as a whole statement, the `:` would
               be left over, and PEG does not re-enter a nonterminal that has
-              already succeeded (gap row 60). ---- *)
+              already succeeded (gap R-60). ---- *)
         ⍝ c:AplLn
         r:AplStm                                      => <[ (r) ]>
       | ⍺ SPACE ← SPACE e:AplE SPACE ⍝ c:AplLn SPACE r:AplStm
@@ -116,7 +116,7 @@ grammar AplG extends { Expression, Literal, Identifier }
               binding is a lambda of two or three parameters applied to one
               tuple-valued expression (rung-5/v03_destr.out).  These stand above
               the single-name binding, longest first; `_` is still not an Id
-              (row 69), so a throw-away element has to be named. ---- *)
+              (R-69), so a throw-away element has to be named. ---- *)
       (* ---- microgpt rung: NINE names.  `wte wpe lm wq wk wv wo f1 f2←vw¨⍳9`
               (L14) takes the nine weight views apart in one line, so the
               three-name rule is copied at arity nine and stands above it,
@@ -182,7 +182,7 @@ grammar AplG extends { Expression, Literal, Identifier }
 
       (* ---- ⌷ squad.  Like dyadic ⍴, the LENGTH of the left argument decides
               the result's rank, so the grammar counts the numerals it can see
-              (apl/gaps.md row 47); (⊂i)⌷m selects leading-axis cells. ---- *)
+              (apl/gaps.md R-47); (⊂i)⌷m selects leading-axis cells. ---- *)
       | ( SPACE ⊂ SPACE i:AplE SPACE ) SPACE ⌷ SPACE r:AplE
             => <[ aplSquadEncl((i), (r)) ]>
       | a:AplNum SPACE b:AplNum SPACE ⌷ SPACE r:AplE => <[ aplSquad2((a), (b), (r)) ]>
@@ -332,7 +332,7 @@ grammar AplG extends { Expression, Literal, Identifier }
               AplFnD operands, and it must stand BELOW the `+.×` rule: AplFnD's
               own first alternative is `+.×`, so at the `+` of `A +.× B` it
               succeeds, is memoized, and the general rule then looks for a `.`
-              that is not there (row 60). ---- *)
+              that is not there (R-60). ---- *)
       | l:AplAtom SPACE `+ . × SPACE r:AplE => <[ aplMatMul((l), (r)) ]>
       | l:AplAtom SPACE `+ . = SPACE r:AplE => <[ aplInnerPlusEq((l), (r)) ]>
       | l:AplAtom SPACE f:AplFnD . g:AplFnD SPACE r:AplE
@@ -636,7 +636,7 @@ grammar AplG extends { Expression, Literal, Identifier }
       | [g]# NOT [A:Za:z0:9]                                    => <[ (g) ]>
 
     (* ---- bracket indexing: six shapes, six productions.  A repeated gap does
-            splice as a list (apl/gaps.md row 19), so the ;-list could have any
+            splice as a list (apl/gaps.md R-19), so the ;-list could have any
             arity -- what forces one production per shape is the ELIDED axis,
             which would need a sentinel value in an optional gap.  The rank of
             each result is settled by the library's overloads on the INDEX's
@@ -658,8 +658,8 @@ grammar AplG extends { Expression, Literal, Identifier }
       | ( SPACE v:AplE SPACE )                  => <[ aplIdxOne((v)) ]>
 
     (* ⍬ is zilde; ⍎(…) escapes to a Fortress expression, the parentheses being
-       load-bearing because an undelimited Expr gap is greedy (gaps row 5) and an
-       Id gap is not an expression at all (gaps row 4) *)
+       load-bearing because an undelimited Expr gap is greedy (gaps R-5) and an
+       Id gap is not an expression at all (gaps R-4) *)
     AplBase :Expr:=
       (* rung 4: ⍺ and ⍵ are frame reads.  Neither is a legal Fortress
          identifier (u05_glyphid.out.0) and both are sub-grammar terminals. *)
@@ -681,7 +681,7 @@ grammar AplG extends { Expression, Literal, Identifier }
 
        The names come from a THIRD closed set, AplTName, and not from AplName.
        Over AplName the rule is unusable: SPACE is optional whitespace and
-       crosses a line break (row 68), so two ordinary names on consecutive
+       crosses a line break (R-68), so two ordinary names on consecutive
        lines -- `abv ← …` then `bin ← …` then `bin`, which is rung 3's Ex 34 --
        merge into one strand and the block loses its last statement
        (rung-5/v07_tuple.out.0, v07_tuple.out.1).  AplTName is disjoint from
@@ -700,7 +700,7 @@ grammar AplG extends { Expression, Literal, Identifier }
       (* microgpt rung's strand names: every name the program puts in a strand,
          26 of them, on top of rung 5's nine.  Each is an ordinary AplName
          below as well, so `loss gr` is a tuple and `Q+K` is still an addition.
-         Row 81's trap survives inside the set: two of these on consecutive
+         R-81's trap survives inside the set: two of these on consecutive
          lines are ONE strand, which is why every statement of the program's
          blocks ends in ⋄ . *)
         [g]# [W]# [T]# [E]# NOT [A:Za:z0:9] => <[ (gWTE) ]>
@@ -739,7 +739,7 @@ grammar AplG extends { Expression, Literal, Identifier }
       | [Q]# NOT [A:Za:z0:9]           => <[ (Q) ]>
       | [K]# NOT [A:Za:z0:9]           => <[ (K) ]>
 
-    (* THE CLOSED NAME SET (apl/gaps.md rows 24, 25).  A reference cannot be a
+    (* THE CLOSED NAME SET (apl/gaps.md R-24, R-25).  A reference cannot be a
        gap -- a TemplateGapId inside a VarRef is never substituted -- so each name
        is one alternative whose template writes it as an ordinary free Fortress
        identifier, which resolves at the use site and meets the gap-bound lambda
@@ -751,7 +751,7 @@ grammar AplG extends { Expression, Literal, Identifier }
       (* microgpt rung's names, 65 of them: the program's own, less the ones
          rungs 5 and 6 already left here (Blk B Hd Vs Pr ids tg vm dX A Q K Vv
          Qh Kh wq wk wv dQh dKh dVh t b e x y).  BLK, NE, VS and the rest of
-         the all-capital spellings cannot be APL names at all (row 78), so they
+         the all-capital spellings cannot be APL names at all (R-78), so they
          are Blk, Ne, Vs; a capital followed by a DIGIT is fine (x01), which is
          what lets B1 B2 Lr0 M0 X1 X2 X3 X4 stand.  v and g are taken, so the
          program's view function is vw and its gradient gr. *)
@@ -821,7 +821,7 @@ grammar AplG extends { Expression, Literal, Identifier }
       | [V]# NOT [A:Za:z0:9]                           => <[ (V) ]>
       | [r]# NOT [A:Za:z0:9]                           => <[ (r) ]>
       (* rung 6's names.  HD, NE, VS and the rest of the program's all-capital
-         names cannot be APL names at all (row 78), so they are Hd, Ne, Vs. *)
+         names cannot be APL names at all (R-78), so they are Hd, Ne, Vs. *)
       | [r]# [o]# [w]# [0]# [c]# [o]# [l]# [0]# [p]# [r]# [o]# [d]# NOT [A:Za:z0:9]
             => <[ (row0col0prod) ]>
       | [p]# [r]# [o]# [b]# NOT [A:Za:z0:9]           => <[ (prob) ]>

@@ -1,6 +1,6 @@
 # Rung A (`rung-tabulate`): the skeptic's first judgement
 
-*Row numbers, noted at the gather of climb batch 7: the rows 456 and 457 this file cites are rung A's provisional numbers, which the gather opened as ledger rows 464 and 465 in that order; its three recommended rows are rows 466, 467 and 468 (`explorations/compile-ladder/climb-batch-7/RECORD.md`, "Final row numbers").*
+*Row numbers, noted at the gather of climb batch 7: the R-456 and R-457 this file cites are rung A's provisional numbers, which the gather opened as ledger R-464 and R-465 in that order; its three recommended rows are R-466, R-467 and R-468 (`explorations/compile-ladder/climb-batch-7/RECORD.md`, "Final row numbers").*
 
 **Verdict: approved, with two required corrections** (section 13). The recorded failure exists and was committed before the edit; I reproduced the post-edit checker-count table (40) and the post-edit distance table (1,434, row for row); the diff does what the report says; my own programs give the same answers on the base and the edit wherever the old and new spellings mean the same thing. No stop the batch record reserves is met unlifted.
 
@@ -73,9 +73,9 @@ One citation outside the block is wrong. The report's D2 (section 9) and its `sp
 - `ProjectFortress/tests/TabulateRungA.fss` has one comment line, pointing at REPORT.md. Each assert message carries its citation, and nothing else in the file does.
 - I ran it under walk: exit 0 on the edit at 1 and 4 threads (`explorations/compile-ladder/rung-tabulate/probes/skeptic/respelled-tests.txt:16`, `threads.txt:8`).
 - On a copy against the base library it fails on the four new factory names (`respelled-tests.txt:17-28`).
-- The home-1 assertions exercise the defect. The three cases at `:46-51` store a function on an array of `Any`, directly, through `array1[\Any,3\]` and through generic code. My own program shows the base tabulating exactly these and the edit storing them (`explorations/compile-ladder/rung-tabulate/probes/skeptic/old-spelling.txt:17-24`). The row-247 case at `:32-33` builds a three-dimensional array from a three-argument function.
+- The home-1 assertions exercise the defect. The three cases at `:46-51` store a function on an array of `Any`, directly, through `array1[\Any,3\]` and through generic code. My own program shows the base tabulating exactly these and the edit storing them (`explorations/compile-ladder/rung-tabulate/probes/skeptic/old-spelling.txt:17-24`). The R-247 case at `:32-33` builds a three-dimensional array from a three-argument function.
 - Home 2: none added, so the XXX demonstration does not apply.
-- Home 3: rows 456 and 457 cite committed `.txt` captures. The report says why neither gated home can hold them: a team demo's line, and a static refusal a passing program cannot assert.
+- Home 3: R-456 and R-457 cite committed `.txt` captures. The report says why neither gated home can hold them: a team demo's line, and a static refusal a passing program cannot assert.
 
 ## 8. My differentials (the required ones)
 
@@ -86,8 +86,8 @@ Written by me, none of them the worker's; outputs under `explorations/compile-la
   - Compiled: refused at `List.fsi:67` ("LexicographicOrder is undefined"), since the compiler's prelude is not the one library (`compiled.txt:20-29`).
   - Verdict: same.
 - **`SkGen22D.fss`** (`Generator22D`'s `rows`, `cols`, `rects`).
-  - Walk: base and edit identical up to the moved library positions. Both stop at `Generator22D.fss:146` on `(Ratio,Ratio)`, one line before the respelled call, because `:144-145` halve with `/`, which gives a rational (row 174) (`walk-base-edit.txt:59-136`).
-  - Verdict: same. The site at `:146` is reached by no run on either tree, which is recommended row 3.
+  - Walk: base and edit identical up to the moved library positions. Both stop at `Generator22D.fss:146` on `(Ratio,Ratio)`, one line before the respelled call, because `:144-145` halve with `/`, which gives a rational (R-174) (`walk-base-edit.txt:59-136`).
+  - Verdict: same. The site at `:146` is reached by no run on either tree, which is recommended R-3.
 - **`SkMss.fss`** (`MSS2DReductionAbove` and `Beside` over `SumReduction`). It reaches `createArray2`, `ABV`, `BSD` and `tri`, the respelled sites at `Generator22D.fss:314-327`.
   - Walk: base and edit identical, 54 lines each (`walk-base-edit.txt:138-247`).
 - **`SkArgs.fss alpha beta gamma`** (`System.args`, built by `System.fss:34`).
@@ -99,13 +99,13 @@ Written by me, none of them the worker's; outputs under `explorations/compile-la
   - `SkOldFillNumeric.fss`: base 0 5 10; edit "Unification error: Closure/Constructor for fill param 1 (v:ZZ32) got arg FnExpr", exit 1 (`old-spelling.txt:4-15`). Compiled: "Function array is not defined" (`compiled.txt:4-8`).
   - `SkOldFillAny.fss`: the base tabulates (the number 10) and the edit stores the function (`old-spelling.txt:17-24`).
   - `SkOldVector.fss` and `SkOldArray1.fss`: base values; edit "Failed to find any matching overload", listing the two remaining factories (`old-spelling.txt:26-54`).
-- **`SkTwiceInit.fss`**: a second `fill` on an initialized array is silently ignored on both trees, and the first values stay (`old-spelling.txt:56-63`). The specification's footnote says the implementation signals a fatal error. This predates the rung and is recommended row 1.
+- **`SkTwiceInit.fss`**: a second `fill` on an initialized array is silently ignored on both trees, and the first values stay (`old-spelling.txt:56-63`). The specification's footnote says the implementation signals a fatal error. This predates the rung and is recommended R-1.
 - **`SkZZ32VectorFill.fss`**: the compiler prelude's `ZZ32Vector.fill(f)`.
   - Compiled: `v 0 5 10`, `w 7 7`. Walk: `makeZZ32Vector` is not defined (`compiled.txt:32-41`).
 - **The seven respelled team tests**, base against edit: six identical. `ShuffleTest`'s first line, the array the respelled line builds, is identical, and its later lines are random by design (`respelled-tests.txt:3-13`).
 - **Threads.** The moved and copied bodies write array elements inside a parallel `for`, so I also ran `SkShapes` (base and edit), `SkOldFillAny`, `SkTab3`, `SkMss` and `TabulateRungA` at `FORTRESS_THREADS=4`. Every output is identical to the one-thread run (`threads.txt:3-8`).
 
-**Walk against compiled.** Every program that uses the one library's arrays runs under walk and is refused by the compiled path's name resolution. This is rule 4's fourth case. The specification settles it against the compiled run: the arrays figure lists the factories (`arrays-distributed.tex:39-49`). The repair, the switch-over, lies outside this rung, and rows 72 and 305 already carry it. No new row is owed.
+**Walk against compiled.** Every program that uses the one library's arrays runs under walk and is refused by the compiled path's name resolution. This is rule 4's fourth case. The specification settles it against the compiled run: the arrays figure lists the factories (`arrays-distributed.tex:39-49`). The repair, the switch-over, lies outside this rung, and R-72 and R-305 already carry it. No new row is owed.
 
 ## 9. The failure-mode question
 
@@ -120,20 +120,20 @@ No loud failure became a quiet value. The rename moves the other way:
 
 - The FACTS entry's numbers check against the captures and my runs: 33 call sites, 12 test lines, 32 demo lines, 62 to 40, 1,747 to 1,434, 302 plus 5 refusals gone, 391/9/17/1 of 418.
 - The appended notes cite rows that exist and are not renumbered: 247, 430 and 437 (`fortress-gap-ledger.md`).
-- The new rows 456 and 457 are marked provisional for the gather's numbering. Their probes are committed `.txt` files, and I opened them: `demos-compare.txt:4-13`, `Array3Value.txt:4`, `ComponentOnly.txt:4`.
+- The new R-456 and R-457 are marked provisional for the gather's numbering. Their probes are committed `.txt` files, and I opened them: `demos-compare.txt:4-13`, `Array3Value.txt:4`, `ComponentOnly.txt:4`.
 - A reader can check each claim from the cited files.
 - One addition would help that reader. The FACTS line "Two runs of the stage on the untouched base read 1,747 and 1,745" now has two more runs, 1,747 (the gate baseline) and my 1,745, with different rows (`distance-skeptic-compare.txt:36-78`).
 
 ## 11. The ledger and the sibling sites (check 11)
 
 I searched the ledger for "Meet Rule", "init0" and "initializ", "Generator22D" and "rects", and "ZZ32Vector". What bears on the rung:
-- Rows 72 and 305 (the compiled path has no arrays) and row 174 (`/` on integers is rational, as specified).
-- Rows 33, 97, 99, 159 and 444, on the Meet Rule; none names `copy` at `StandardMutableArrayType`.
+- R-72 and R-305 (the compiled path has no arrays) and R-174 (`/` on integers is rational, as specified).
+- R-33, R-97, R-99, R-159 and R-444, on the Meet Rule; none names `copy` at `StandardMutableArrayType`.
 No row changes what the rung should do. The sibling sites:
-- `copy`'s Meet Rule refusal at `StandardMutableArrayType`: recommended row 2.
+- `copy`'s Meet Rule refusal at `StandardMutableArrayType`: recommended R-2.
 - The compiler prelude's `ZZ32Vector.fill(f)`: not a defect (section 4).
 - The root `CompilerLibrary/` relic: not read by anything (section 4).
-- `mg.fss:20`: row 456, as the worker opened it.
+- `mg.fss:20`: R-456, as the worker opened it.
 
 ## 12. The decisions on record (check 12)
 
@@ -144,7 +144,7 @@ No row changes what the rung should do. The sibling sites:
   - The landed text follows the decision's measured content, and departs from its placement words. The worker flagged it (D1). It is his to confirm, and it is in `forPavol`.
 - **The FlatArrays review's repair** (2026-09-19): no model line changed, and the vocabulary lines are the approved ones, line for line (section 4).
 - **S1 and the first of the batch-5 answers** (2026-09-26): the callout, the Appendix I entry, "the Working Draft of February 2011", and the path and line in `Specification-1.0-frozen/` are as decided. Route C is "The same under route C", the form the neighbouring entries use.
-- **Rung D's stop** (2026-09-26): `XXXInheritedOverload`'s order flip is recorded as a note to row 430, not raised as a stop, as decided.
+- **Rung D's stop** (2026-09-26): `XXXInheritedOverload`'s order flip is recorded as a note to R-430, not raised as a stop, as decided.
 - **Stops a batch record reserves** (2026-09-27): applied to `mg.fss`'s changed output (section 14).
 
 ## 13. Required corrections (the commit stage must close both)
@@ -175,7 +175,7 @@ No row changes what the rung should do. The sibling sites:
 2. **`copy` is refused by the Meet Rule at `StandardMutableArrayType`**, the diamond's one other site, 2 rows on the base and after (`explorations/compile-ladder/rung-tabulate/probes/skeptic/copy-meet-refusal.txt:3-4`, `:28-29`).
    - `Array` and `StandardImmutableArrayType` both declare `copy` and nothing below both does. The leaves' redeclarations do not reach the meet, as rung A measured for `fill` (`explorations/compile-ladder/rung-tabulate/probes/distance-sites-leaves.txt:348-355`).
    - Fix: `copy()` declared at `StandardMutableArrayType`, the device rung A used. Batch 8's Meet Rule class, for probe P2.
-3. **`Generator22D`'s `rects` cannot run under walk**: `rectsImpl` halves with `/` (`Library/Generator22D.fss:144-145`), which on `ZZ32` gives a rational (row 174). `array[\Generator[\E\]\](ss0, ss1)` at `:146` then finds no overload for `(Ratio,Ratio)`.
+3. **`Generator22D`'s `rects` cannot run under walk**: `rectsImpl` halves with `/` (`Library/Generator22D.fss:144-145`), which on `ZZ32` gives a rational (R-174). `array[\Generator[\E\]\](ss0, ss1)` at `:146` then finds no overload for `(Ratio,Ratio)`.
    - Evidence: `explorations/compile-ladder/rung-tabulate/probes/skeptic/walk-base-edit.txt:79`, `:118`, on the base and the edit alike.
    - `ProjectFortress/demos/DemoGenerator22D.fss` prints `rects xs` and fails earlier in its run. So no run reaches the respelled call at `:146`.
    - Fix: `DIV` at `:144-145`, and in `ss` at `:150`.
@@ -183,5 +183,5 @@ No row changes what the rung should do. The sibling sites:
 ## 16. Findings that need no correction
 
 - The Appendix I entry's rationale says "Where the library derived a second name, it gave it to a form that takes a function (ivmap beside map)" (`Specification/appendices/changes.tex:1050-1051`). `map` takes a function too; `ivmap` names the variant whose function also takes the index. The library's closer case, a second name for a function form beside a value form, is `fill2` in the compiler's prelude, which the specification does not describe. The sentence is not false, but its example is weak. The commit stage may reword it.
-- My programs reach most of the 33 respelled library sites on both trees, with identical answers (section 8). `Generator22D.fss:146` is reached by no run on either tree (recommended row 3).
+- My programs reach most of the 33 respelled library sites on both trees, with identical answers (section 8). `Generator22D.fss:146` is reached by no run on either tree (recommended R-3).
 - For Pavol, I confirm the worker's five points with my own evidence (`forPavol`). I add none of my own.

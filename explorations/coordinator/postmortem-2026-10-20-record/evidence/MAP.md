@@ -81,7 +81,7 @@ Format: time, step, who, output, his word. Hashes are commits unless marked.
 - 12:38:43 WF `wf_c99b06ff-1aa` (orientation, consolidate); judged `d9af66e64` (14:04); installed `b1c54a47b` (14:08:48). 14:09 AT Opus cold reads (`a049274c`, `a42b52ec`): `491a5f5ec`, `63103247d`; `6becc28f9` (14:26) the flags fixed.
 - Q14:54:46 asks to see the partly clear entries. 14:58:53 WF `wf_cb6c1237-779` (ledger clarity); `f78642571`. 14:59 AT Opus follow-up proposals (`a86016e9`), `cdb84fba5`; 15:28 AT Opus fidelity check (`a0c8e86e`), `b3dad547d`, `e30e72115`.
 - Q15:59:05 and Q16:03:34 ("you are 579k of in your context window ... deep in the dumb zone"); Q16:10:42 to Q16:14:27 glossary, then a concise ASD-STE100 version. Q16:28:00 approves nothing; `e553d8949` (16:23:48) ledger; `ae9ed0f9a`. ~16:37 /compact; Q16:38:49 boot light.
-- Q17:11:53 first five edits "no change"; Q21:40:15 the new ledger rows; Q22:02:17 none of his answers is a decision for POSITIONS. `59bc92b7a` (22:04:56) rows 795 to 799. Q22:08:07 "Yes"; `9aaba57e3` items 268 to 276. Q22:12:33 "apply all the improvements drafted": `4d7df29c3` (22:14:44); `b374630e6`. Q22:19:08 rules approved: HL `8931b61a`, `caaf4f13f` (22:20:35). `eec6efdbc` item 277.
+- Q17:11:53 first five edits "no change"; Q21:40:15 the new ledger rows; Q22:02:17 none of his answers is a decision for POSITIONS. `59bc92b7a` (22:04:56) R-795, R-796, R-797, R-798, R-799. Q22:08:07 "Yes"; `9aaba57e3` items 268 to 276. Q22:12:33 "apply all the improvements drafted": `4d7df29c3` (22:14:44); `b374630e6`. Q22:19:08 rules approved: HL `8931b61a`, `caaf4f13f` (22:20:35). `eec6efdbc` item 277.
 - Q22:37:10 the report request; 22:38:33 AT Sonnet archaeology scout (this map), `acbe9a753`. Q22:43:44 prepare the next batch after the report; `7489f29e0`. Q22:46:31 PLAN is not consolidated; `1feddbbb1` (22:47:03).
 
 ---
@@ -119,12 +119,12 @@ Format: time, step, who, output, his word. Hashes are commits unless marked.
 - *Audit.* 50 entries change in six groups, 52 with group 7 (19 handles struck); 25 kept word for word; 16 questions; P-27, P-38, P-43, P-90 held for his answers (`full/RESULTS.md`). Struck: P-86 and P-18 (10-21), P-16 and P-123 (10-22). P-10 and P-88 kept at his word.
 - *Clarity rewrite.* POSITIONS: 71 entries, 65 applied (33 + 32), six held (P-27, P-38, P-43, P-90, P-66, P-150). FACTS: 198 entries in 17 chunks; F-246 merged into F-259, F-268 split out; 13 held by the judges (1 + 3 + 9, commit messages).
 - *Scrape.* State words, PLAN and review-queue pointers deleted from 65 decisions and 41 facts, checked by `words-subset.py` (`382289832`).
-- *Follow-up.* Of 24 entries a cold read found partly clear, 22 POSITIONS entries and F-78, F-137, F-270 changed; P-12 and P-17 did not. Of 8 drafted rows, 3 dropped as repeats, 5 filed as rows 795 to 799 (`59bc92b7a`); 9 agents' choices became items 268 to 276.
+- *Follow-up.* Of 24 entries a cold read found partly clear, 22 POSITIONS entries and F-78, F-137, F-270 changed; P-12 and P-17 did not. Of 8 drafted rows, 3 dropped as repeats, 5 filed as R-795, R-796, R-797, R-798, R-799 (`59bc92b7a`); 9 agents' choices became items 268 to 276.
 - *History file.* Noted blocks for 58 entries (25 kept entries' sources, two page comments, 46 corrections of blocks naming the wrong commit), `9c17b3975`.
 
-**Review queue** (`Counts` line): 185 open items before (`4c1d8659b`), 257 at HEAD. Added: 205 to 234 (audit groups 4 and 5, 16 questions, pilot's 4; `329d866a9`); 235 to 249 (clarity judges; `1c872927c`); 250 to 267 (FACTS judges, ledger check; `7d6bdfdda`); 268 to 276 (follow-up defaults; `9aaba57e3`); 277 (row 533; `eec6efdbc`). Edited: item 31 rewritten, items 30 and 37 corrected (`93b7c921e`, `a864ff524`); seven items name their FACTS entries (`b374630e6`). Settled: item 165 (`ledger.py` routes, `7d6bdfdda`).
+**Review queue** (`Counts` line): 185 open items before (`4c1d8659b`), 257 at HEAD. Added: 205 to 234 (audit groups 4 and 5, 16 questions, pilot's 4; `329d866a9`); 235 to 249 (clarity judges; `1c872927c`); 250 to 267 (FACTS judges, ledger check; `7d6bdfdda`); 268 to 276 (follow-up defaults; `9aaba57e3`); 277 (R-533; `eec6efdbc`). Edited: item 31 rewritten, items 30 and 37 corrected (`93b7c921e`, `a864ff524`); seven items name their FACTS entries (`b374630e6`). Settled: item 165 (`ledger.py` routes, `7d6bdfdda`).
 
-**Gap ledger** (`ledger.py count`): rows 793 to 798; FIXED 208 to 211. Ten template-failure rows rewritten, rows 642 and 577 closed (`30872d93c`); the clarity run's 58 rows: 53 rewritten, 638 closed, row 8 kept, rows 219, 533 and 555 held (`e553d8949`); rows 795 to 799 added (`59bc92b7a`).
+**Gap ledger** (`ledger.py count`): R-793, R-794, R-795, R-796, R-797, R-798; FIXED 208 to 211. Ten template-failure rows rewritten, R-642 and R-577 closed (`30872d93c`); the clarity run's 58 rows: 53 rewritten, 638 closed, R-8 kept, R-219, R-533 and R-555 held (`e553d8949`); R-795, R-796, R-797, R-798, R-799 added (`59bc92b7a`).
 
 ---
 
@@ -214,14 +214,14 @@ Pages (built from uncommitted scratch folders): the audit page `claude.ai/artifa
 
 ## 9. What is still open (home in brackets)
 
-- **Review-queue item 31**, the element bound of `Vector` and `Matrix`. Live point: C4's `gather` and the APL port's `ravel` only copy but the landed bound asks for times (by reading, not measured); whether the team's conditional extension fits is to be probed (row 773). He "does not agree" with "add times" (Q10-21 22:58:41). [`review-queue.md:341`; BOOT.md "Owed, outside this run"]
-- **Review-queue items 205 to 277** (73 added); 268 to 276 are for his later review; 277 asks whether the compiled checker still refuses microGPT's `10.0^(-5)` (row 533). [`review-queue.md`; HELD.md 22:02]
+- **Review-queue item 31**, the element bound of `Vector` and `Matrix`. Live point: C4's `gather` and the APL port's `ravel` only copy but the landed bound asks for times (by reading, not measured); whether the team's conditional extension fits is to be probed (R-773). He "does not agree" with "add times" (Q10-21 22:58:41). [`review-queue.md:341`; BOOT.md "Owed, outside this run"]
+- **Review-queue items 205 to 277** (73 added); 268 to 276 are for his later review; 277 asks whether the compiled checker still refuses microGPT's `10.0^(-5)` (R-533). [`review-queue.md`; HELD.md 22:02]
 - **Held entries:** POSITIONS P-27, P-38, P-43, P-90 (his answers), P-66, P-150; 13 FACTS entries. [queue items 235 to 267; BOOT.md stage 3]
-- **Unfiled ledger questions** for rows 219 and 555. [`ledger-health-2026-10-22/evidence/clarity/l1/queue.md`, `l4/queue.md`]
+- **Unfiled ledger questions** for R-219 and R-555. [`ledger-health-2026-10-22/evidence/clarity/l1/queue.md`, `l4/queue.md`]
 - **The ledger repair** of about 180 stale rows, after the weekly reset. [BOOT.md; `REPORT.md` 6.1]
 - **PLAN's own consolidation** (about 162K characters), later, over the weekend. [`PLAN.md`, `1feddbbb1`]
 - **This report:** the Opus writer to `REPORT.md`; a page and a push notification; the boot note rewritten whole; the full boot after the compaction. [BOOT.md, "State at 22:39"; check-in `trig_01M2mgbV9goKhLgswXgWyogu` at 23:30]
-- **Climb batch 21's preparation** on defaults, starting after the reset at 10:00 UTC on 10-23; four candidates wait on his answers (the symbolic-operators probe's five questions; row 774; item 177 for row 773; item 9 for `tint`). [BOOT.md; PLAN phase 3 item 19]
-- **Four asks of the 10-19 post-mortem:** who decides changes to the coordinator's own skill; `AnyList`'s two methods (item 188, row 799); a landing page per batch; push notifications naming the batch. [`fable-judgement.md` D.3 items 6, 7, 9, 10; C 22:27:48]
+- **Climb batch 21's preparation** on defaults, starting after the reset at 10:00 UTC on 10-23; four candidates wait on his answers (the symbolic-operators probe's five questions; R-774; item 177 for R-773; item 9 for `tint`). [BOOT.md; PLAN phase 3 item 19]
+- **Four asks of the 10-19 post-mortem:** who decides changes to the coordinator's own skill; `AnyList`'s two methods (item 188, R-799); a landing page per batch; push notifications naming the batch. [`fable-judgement.md` D.3 items 6, 7, 9, 10; C 22:27:48]
 - **Smaller owed work** [BOOT.md "Owed", "Stage 5 remainder"]: 11 old history blocks naming the wrong commit; the rung brief to ask for complete findings (`climb-batch-workflow.js:526`); the revival page rewrite; the immutable-arrays and symbolic-operators probes' recommendations; his review of audit page version 15 "when bored" (Q22:19:08).
 - **Gaps in this map.** (1) "Post Haiku review" is read as in section 1; the scout could not confirm it. (2) `POSITIONS-history.md:1450` dates his yes "about 22:55Z"; the transcript says 22:58:41. (3) The drafts file's attempt times (12:45, 12:55, 13:05) are approximate. (4) FACTS writer-stream sessions are matched to runs by time. (5) Workers' transcripts were read only for model, time and token counts.

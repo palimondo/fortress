@@ -53,7 +53,7 @@ Decision: **stands**. Both contested fixes are **upheld**: 7b625cdf9, and e8d377
 
    - `ant testSystem` on e8d377669's code, which contains this fix, printed shards of 144, 137, 143 and 139 tests with no failure, and "BUILD SUCCESSFUL" (`SKEPTIC.md:170-176`).
 
-7. **Reverting would cost more.** The rung's generic check would land with a verdict that depends on unrelated declarations. The two tests would go with the revert. Row 692 would stay open, and an expected failure would be owed (`SKEPTIC.md:135`). The goal is one tree with everything running (POSITIONS, "The specification stays the standard, the Types chapter beside it.").
+7. **Reverting would cost more.** The rung's generic check would land with a verdict that depends on unrelated declarations. The two tests would go with the revert. R-692 would stay open, and an expected failure would be owed (`SKEPTIC.md:135`). The goal is one tree with everything running (POSITIONS, "The specification stays the standard, the Types chapter beside it.").
 
 ## 2. Fix 2, e8d377669 with 02f94f4a5: no refusal where walk has lost the bounds
 
@@ -78,7 +78,7 @@ The worker argued against it in D5 (`REPORT.md:268`).
    - D5 rejects "skipping a declaration whose parameter types mention a static parameter, as the Meet Rule check skips such a pair", because that "would leave `override f(x: T)` over an unrelated type unchecked" (`REPORT.md:268`). That is a general skip.
    - Fix 2 is not one. It applies only where `boundsUnread` holds (`Constructor.java:641-650`). Every generic trait and object whose bounds walk does read keeps D5's check in full.
    - D5's own probe keeps its refusal. Its inherited declaration is at `ZZ32`, not at a static parameter, so `symbolicDomain` is false (`REPORT.md:159-168`).
-   - Row 665's object-expression test also keeps its refusal. `A`'s `f` there is at `ZZ32` (`ProjectFortress/tests/OverrideNothingGenericObjectExpressionWalk.fss:6-12`).
+   - R-665's object-expression test also keeps its refusal. `A`'s `f` there is at `ZZ32` (`ProjectFortress/tests/OverrideNothingGenericObjectExpressionWalk.fss:6-12`).
    - Equal types are still refused everywhere: the clause requires `!sameParameterTypes(m, o)`, and `SkObjExprGenEq` is refused on the fix (`SKEPTIC.md:63`, `:146`).
 
 3. **Leniency is how the method already handles a type it cannot read, and how walk's other load check handles one.**
@@ -89,7 +89,7 @@ The worker argued against it in D5 (`REPORT.md:268`).
 4. **The way that would keep the refusal is a change of its own.**
    - It means carrying the enclosing declarations' `where` clauses into the rewritten header (`ExprFactory.java:1114-1133`; `interpreter/rewrite/DesugarerVisitor.java:908`).
    - That changes the run-time instantiation of every generic object expression, and it edits a node factory that both paths share (`SKEPTIC.md:144`). It does nothing for the conditional extends clause, whose meaning the specification does not give: `traits.tex:76-83` gives only the grammar of `TraitTypeWhere`, and the prose about the extends clause (`:156-198`) gives no meaning to its per-trait `where`.
-   - A repair round is no place for it. The residue is recorded the repository's usual way: `XXXOverrideObjectExpressionOverParamWalk` and row 693 (`record.md:71`).
+   - A repair round is no place for it. The residue is recorded the repository's usual way: `XXXOverrideObjectExpressionOverParamWalk` and R-693 (`record.md:71`).
 
 5. **What is given up is the base's own behaviour, and it is gated.** On the base and on the fix, `SkObjExprGenBad` loads, and its run fails at dispatch with the same message (`SKEPTIC.md:51`, `:72`). The skeptic ran the XXX test both ways through the harness, as it is and with `A`'s `f` over `ZZ32` for one run (`SKEPTIC.md:156-158`):
 
@@ -119,22 +119,22 @@ Two claims of the report are superseded by the two fixes:
 - that each revert would need an expected failure and a row (`SKEPTIC.md:135`, `:164`).
 
 One precision for the gather:
-- Row 692's claim names "every other unbounded static parameter of the load" (`record.md:70`), which is what was measured.
+- R-692's claim names "every other unbounded static parameter of the load" (`record.md:70`), which is what was measured.
 - By reading, the shared list is also every trait or object whose evaluated extends list is empty (`types/FTraitOrObject.java:78-80`, reached from `BuildEnvironments.java:921` and `:1017`). That case was not measured.
 - The row's text may stay as measured. Its notes may add "by reading, also any type whose extends list was empty when set".
 
 ## 4. For the gather
 
 The rung lands as the branch holds it. The skeptic's additions in `record.md` (`:53-83`) apply as written for "if the commit lands":
-- Add row 692 and close it on 7b625cdf9 with `WhereBoundOverloadWalk`.
-- Add row 693.
+- Add R-692 and close it on 7b625cdf9 with `WhereBoundOverloadWalk`.
+- Add R-693.
 - Add the FACTS bullets and the entry under "Under walk, a `where` clause's bound on a static parameter bounds that parameter alone".
-- Append the note to row 665.
+- Append the note to R-665.
 - Add the revival-change sentence.
 
 Also:
 - Add `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/SymbolicType.java` to the `historical:` line (`REPORT.md:6`). The file is the team's; its last change before the revival is 5a68404fd (2012-07-19).
-- Row 407 cites `SymbolicType.java:74` (`excludesOtherInner`). After 7b625cdf9 that line is `:65`, by the tree at 78021df0a. The skeptic's note gives `:80` (`SKEPTIC.md:40`, `:209`); the method starts at `:65`.
+- R-407 cites `SymbolicType.java:74` (`excludesOtherInner`). After 7b625cdf9 that line is `:65`, by the tree at 78021df0a. The skeptic's note gives `:80` (`SKEPTIC.md:40`, `:209`); the method starts at `:65`.
 - QW-a and QW-b stand as the worker put them (`REPORT.md:280-290`). QW-c is the skeptic's (`SKEPTIC.md:202-206`). All three go to the curator with the batch's list (section 5).
 
 ## 5. For the curator
@@ -143,7 +143,7 @@ Neither fix holds the push: each can be undone, and neither acts against a decis
 
 - **A point to report (fix 1): walk now runs another declaration for a set it loads today.** With a `where` bound on an unbounded static parameter anywhere in the load, `p(3)` runs `p(x: ZZ32)`, not `p[\U\](x: U)`. The old code printed `U` (`SKEPTIC.md:77`). The new behaviour follows `Specification/advanced/overloading.tex:539-541`. It is gated by `ProjectFortress/tests/WhereBoundOverloadWalk.fss`, and its edit is `interpreter/evaluator/types/SymbolicType.java:46-63`, a file outside the section's list.
 - **A decision taken where nothing on record settles it (fix 2): no refusal where walk has lost the bounds** (`Constructor.java:600`, `:641-666`).
-  - Way 1, built: the lenience. It costs the refusal of an object expression's `override` that overrides nothing over a declaration at a static parameter (`XXXOverrideObjectExpressionOverParamWalk`, row 693), which is the base's behaviour.
+  - Way 1, built: the lenience. It costs the refusal of an object expression's `override` that overrides nothing over a declaration at a static parameter (`XXXOverrideObjectExpressionOverParamWalk`, R-693), which is the base's behaviour.
   - Way 2: carry the `where` clauses around an object expression into its rewritten header (`ExprFactory.java:1124-1128`, `DesugarerVisitor.java:908`). Its cost is a change to the run-time instantiation of every generic object expression, and to a node factory that both paths share. It is a rung of its own.
   - Way 3: refuse as the worker's head did. It costs false static errors on programs that the base loads (`SkObjExprWhere`, `SkGenWhereAtBound`).
 - **QW-c (the skeptic's): what an extends clause's own `where` clause means**, as in `trait G[\T\] extends A[\T\] where { T extends ZZ32 }`. The specification gives only its grammar (`traits.tex:76-83`), and walk reads the extension as unconditional.

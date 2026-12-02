@@ -1,4 +1,4 @@
-(* Sibling of rows 686 and 689: the second bound names no type parameter. *)
+(* Sibling of R-686 and R-689: the second bound names no type parameter. *)
 component BoundsGround
 export Executable
 trait Q excludes { C } end

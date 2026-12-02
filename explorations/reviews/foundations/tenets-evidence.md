@@ -253,13 +253,13 @@ Linked: P-38 (POS.md:35), P-33 (POS.md:30); pointed to by F-11 (FACTS.md:9).
 | No team plan to end the split | L1/L2 | `two-libraries.md` §1, "What no source says" | The record found none. |
 | 95.3% of `FortressLibrary.fss` is plain Fortress | L1 artefact, read as an L2 claim | `perf-probes/prelude/REPORT.md` §3 (a count of source lines) and §2, "DESUGAR and CODEGEN: never reached" (`:235-246`) | The count is a reading of the text. The code generator was not reached. |
 | The checker is the gate: 92 errors then; 0 now over the twelve | L2 | F-53 (FACTS.md:47) | Yes, for the twelve and the bound `Any` (tenet 4, tenet 6). |
-| Natives are the only codegen-specific part | L3 | row 309; F-32 | Yes as counted; 78 of 424 need more than a helper (F-32). |
+| Natives are the only codegen-specific part | L3 | R-309; F-32 | Yes as counted; 78 of 424 need more than a helper (F-32). |
 
 ### (d) The evidence since the decision, on the premise
 
 - **Code generation, per declaration, failures caught:** under the bound `Any` it refuses 52 declarations of the twelve, all of which the checker passes; "no emitted class was run" (F-34, FACTS.md:28). `perf-probes/codegen-distance/REPORT.md` §6: "An emitted declaration is not a working one: no emitted class was loaded or run."
-- **The class loader and run time with tuple, arrow and `()` static arguments:** `perf-probes/bound-any-compiled/REPORT.md`, "The answer in short": tuple and arrow arguments compile, load and run in every shape; `()` fails with `AbstractMethodError` under either bound (row 339); a new defect, a generic dotted method with a single tuple-typed parameter dies with `ClassCastException` (`CodeGen.java:6250-6263`), no row yet. Its own limit: "The one library on the compiled path ... did not run compiled; the shapes stand in."
-- **Run-time faults that the checker does not see:** row 321 (stack overflow when an object inherits walk's `trait Object` with `getter toString`); row 816 (9 of 12 `abstract` members die with `NoSuchMethodError`); row 782 (9 operator headers differ; `#` and `:` die with `NoSuchMethodError`); row 701 (header `where` clauses; 4 of 5 walls are revival lines); row 320 (an api implemented by a component of another name does not link).
+- **The class loader and run time with tuple, arrow and `()` static arguments:** `perf-probes/bound-any-compiled/REPORT.md`, "The answer in short": tuple and arrow arguments compile, load and run in every shape; `()` fails with `AbstractMethodError` under either bound (R-339); a new defect, a generic dotted method with a single tuple-typed parameter dies with `ClassCastException` (`CodeGen.java:6250-6263`), no row yet. Its own limit: "The one library on the compiled path ... did not run compiled; the shapes stand in."
+- **Run-time faults that the checker does not see:** R-321 (stack overflow when an object inherits walk's `trait Object` with `getter toString`); R-816 (9 of 12 `abstract` members die with `NoSuchMethodError`); R-782 (9 operator headers differ; `#` and `:` die with `NoSuchMethodError`); R-701 (header `where` clauses; 4 of 5 walls are revival lines); R-320 (an api implemented by a component of another name does not link).
 - **Natives:** F-32: 424 bindings, 78 that "need more", among them `NativeArray` and `getProgramArgsPrim`, which microGPT needs and which have no compiled analogue.
 - **The rest of the library:** F-290 (FACTS.md:124): 624 component errors in 30 of the 40 other components, at least 92 api errors, 25 crashes.
 - `reviews/phase3-exit/judgement.md` §2.4: "code generation's 52 (the library must emit, not only check, before the compiled tests can run against it)".
@@ -293,7 +293,7 @@ Step 1 of this review holds the detail: `explorations/reviews/foundations/bound-
 
 POS.md:39:
 
-> - P-42 **A type parameter declared without a bound has the implicit bound `Any`, not `Object`.** `Any` holds tuples, functions and `()`, which `Object` does not. The library instantiates its generic containers at tuple types: its arrays indexed by pairs, such as `(ZZ32,ZZ32)`, are among them. The specification states the bound `Any`, with a callout that records that the Working Draft of February 2011 said `Object`. The compiled path departs from it until the switch-over, which ends the departure: while it uses the compiler's prelude, it bounds such a parameter by `Object`, and so refuses a generic instantiated at a tuple (row 412).
+> - P-42 **A type parameter declared without a bound has the implicit bound `Any`, not `Object`.** `Any` holds tuples, functions and `()`, which `Object` does not. The library instantiates its generic containers at tuple types: its arrays indexed by pairs, such as `(ZZ32,ZZ32)`, are among them. The specification states the bound `Any`, with a callout that records that the Working Draft of February 2011 said `Object`. The compiled path departs from it until the switch-over, which ends the departure: while it uses the compiler's prelude, it bounds such a parameter by `Object`, and so refuses a generic instantiated at a tuple (R-412).
 
 Pointed to by F-289, F-173, F-174, P-156.
 
@@ -314,7 +314,7 @@ Pointed to by F-289, F-173, F-174, P-156.
 | `Any` holds tuples, functions and `()`, which `Object` does not | L1 | Types `:232-238`: `Object` is above "every trait type, arrow type and function type", and excludes `Void` and every tuple type; Spec `basic/types-vals-vars.tex:150-156`: arrows beside `Object` under `Any` | Tuples and `()`: both texts agree. Functions: the texts disagree (rq 218). |
 | The library instantiates generics at tuples | L1 artefact | `Library/FortressLibrary.fsi:759` (`trait Generator[\E\]`, unbounded), `:1364` (`zip[\F\](...): ZeroIndexed[\(E,F)\]`); `:1290`, `:1502` (`Indexed[\E, I extends Index\]`, `Array[\E,I extends Index\]`); `:1269` (`trait Index extends Any`) | Yes for element types. Since P-156, the arrays' **index** parameter has an explicit bound `Index`, so P-42's example "arrays indexed by pairs" no longer rests on the implicit bound; element types such as `(E,F)` still do. |
 | The compiled path sets `Object` | L2 | `ProjectFortress/src/com/sun/fortress/Shell.java:371-377` (`setExtendsObjectPreDesugaring(true)` in `useCompilerLibraries`), `:379-386` (false for walk) | Yes. Steele's three commits of 2012-05-28 to 05-30 (archaeology §2.2). No team text says the compiled path needs `Object` (archaeology §2.6, §5 item 2). |
-| The compiled path under `Any` | L2 | `bound-any-compiled/REPORT.md` | Tuple and arrow static arguments run; `()` fails under both bounds (row 339); tracks: 12 failures in 10 tests, all test-side. |
+| The compiled path under `Any` | L2 | `bound-any-compiled/REPORT.md` | Tuple and arrow static arguments run; `()` fails under both bounds (R-339); tracks: 12 failures in 10 tests, all test-side. |
 | `java.lang.Object` is Fortress `Any` at the foreign boundary | L3 | `ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java:447` (`s(Object.class, anyLib, "Any")`) | Yes. No text ties Fortress `Object` to `java.lang.Object` (archaeology §3). |
 
 ### (d) The evidence since the decision
@@ -352,7 +352,7 @@ POS.md:40:
 
 FACTS.md:38:
 
-> - F-44 **The compiled checker enforces the multiple instantiation exclusion rule and relies on it, and the one library meets the rule.** The rule: no type extends two different instantiations of one generic trait. The checker's Return Type Rule relies on it: with the rule relaxed alone, a program passes the checker and dies with `IncompatibleClassChangeError` (`OverloadingOracle.scala:81-105`; the probe `ProbeMIEPick`). F-48 gives the kinds of static argument that the rule compares. Walk applies no instantiation exclusion: it accepts a type that extends two instantiations, and its overloading check does not count them as excluding (row 416; the review's section 3). P-43 keeps the rule. Besides the flat number tower of P-43, the library meets it by three changes of `952892a00`: `TotalComparison` extends `Comparison` and `StandardMinMax[\TotalComparison\]`, no longer `StandardTotalOrder[\TotalComparison\]`; `AnyMaybe` extends `AnyUniqueItem` alone, no longer `Equality[\AnyMaybe\]` beside it; and `andCondCombine` chooses `andRelCond` by a `typecase`, in place of a second `ANDCOND`. So under walk, a program's `p1 ANDCOND p2` of two relational predicates, conditions built from a relation over a generator, which `filter` fuses, is no longer itself a relational predicate (row 458). The distance holds no exclusion error (F-53). Detail: `reviews/multiple-instantiation-exclusion.md` sections 1 to 3; `Library/FortressLibrary.fsi:122-124`, `:981`; `Library/FortressLibrary.fss:4883-4889`.
+> - F-44 **The compiled checker enforces the multiple instantiation exclusion rule and relies on it, and the one library meets the rule.** The rule: no type extends two different instantiations of one generic trait. The checker's Return Type Rule relies on it: with the rule relaxed alone, a program passes the checker and dies with `IncompatibleClassChangeError` (`OverloadingOracle.scala:81-105`; the probe `ProbeMIEPick`). F-48 gives the kinds of static argument that the rule compares. Walk applies no instantiation exclusion: it accepts a type that extends two instantiations, and its overloading check does not count them as excluding (R-416; the review's section 3). P-43 keeps the rule. Besides the flat number tower of P-43, the library meets it by three changes of `952892a00`: `TotalComparison` extends `Comparison` and `StandardMinMax[\TotalComparison\]`, no longer `StandardTotalOrder[\TotalComparison\]`; `AnyMaybe` extends `AnyUniqueItem` alone, no longer `Equality[\AnyMaybe\]` beside it; and `andCondCombine` chooses `andRelCond` by a `typecase`, in place of a second `ANDCOND`. So under walk, a program's `p1 ANDCOND p2` of two relational predicates, conditions built from a relation over a generator, which `filter` fuses, is no longer itself a relational predicate (R-458). The distance holds no exclusion error (F-53). Detail: `reviews/multiple-instantiation-exclusion.md` sections 1 to 3; `Library/FortressLibrary.fsi:122-124`, `:981`; `Library/FortressLibrary.fss:4883-4889`.
 
 FACTS.md:39:
 
@@ -364,7 +364,7 @@ FACTS.md:40:
 
 FACTS.md:41:
 
-> - F-47 **The exclusion rule refuses some of the specification's own examples; in their place, a parametric object with a factory, or a widening function, runs on both paths as a user program.** The refused examples are E1 to E10 of `reviews/spec-refused-examples.md`, "What was found": among them three `where`-clause examples, the Working Draft's `Nothing`, the nested number tower and `RationalQuantity`. The `where`-clause examples stop on both paths before the rule, in name resolution, at `T is undefined`. The alternatives were measured as user programs that declare their own types: a parametric object with a factory, such as `object Empty[\T\]` with `emptyList[\E\]()`, and a widening function, such as `widen[\T, S extends T\](c: C[\S\]): C[\T\]`. The library's `Nothing[\String\]` does not yet run on the compiled path's prelude (row 331, F-167). A marker object with a `coerce` in the generic trait, as `AltEmptyCoerce` has in `SList[\T\]`, also runs compiled, and walk applies such a coercion (row 389). The 2012 `covariant` keyword passes the compiled checker and dies at run time (row 404). The compiled checker refuses a coercion with its own static parameter between two instantiations, `coerce[\S extends T\](c: C[\S\])`, as a cyclic hierarchy. Inferred from the forest rule: route C (F-46) would rescue neither the `where`-clause examples, `Nothing` nor E8, the internal appendix's "Disjunctive Constraints"; only the tower (E5) and the root `Object`'s algebra (E7) would keep their original text under it. Detail: the same note.
+> - F-47 **The exclusion rule refuses some of the specification's own examples; in their place, a parametric object with a factory, or a widening function, runs on both paths as a user program.** The refused examples are E1 to E10 of `reviews/spec-refused-examples.md`, "What was found": among them three `where`-clause examples, the Working Draft's `Nothing`, the nested number tower and `RationalQuantity`. The `where`-clause examples stop on both paths before the rule, in name resolution, at `T is undefined`. The alternatives were measured as user programs that declare their own types: a parametric object with a factory, such as `object Empty[\T\]` with `emptyList[\E\]()`, and a widening function, such as `widen[\T, S extends T\](c: C[\S\]): C[\T\]`. The library's `Nothing[\String\]` does not yet run on the compiled path's prelude (R-331, F-167). A marker object with a `coerce` in the generic trait, as `AltEmptyCoerce` has in `SList[\T\]`, also runs compiled, and walk applies such a coercion (R-389). The 2012 `covariant` keyword passes the compiled checker and dies at run time (R-404). The compiled checker refuses a coercion with its own static parameter between two instantiations, `coerce[\S extends T\](c: C[\S\])`, as a cyclic hierarchy. Inferred from the forest rule: route C (F-46) would rescue neither the `where`-clause examples, `Nothing` nor E8, the internal appendix's "Disjunctive Constraints"; only the tower (E5) and the root `Object`'s algebra (E7) would keep their original text under it. Detail: the same note.
 
 Linked: P-43 points to F-46; pointed to by F-44, F-131, P-26, P-95.
 
@@ -407,7 +407,7 @@ Linked: P-43 points to F-46; pointed to by F-44, F-131, P-26, P-95.
 
 ### (d) The evidence since the decision
 
-- `reviews/decisions-review/judgement.md`, D4: "faithful to the designers' latest implemented word, and justified", with the reasons listed there, and the note that the brief did not cite "mutually exclusive". Costs: row 434 (`Number`'s `=` not transitive); 89 team test lines respelled; 21 of 24 demos with an unwritten clause-form sum fail.
+- `reviews/decisions-review/judgement.md`, D4: "faithful to the designers' latest implemented word, and justified", with the reasons listed there, and the note that the brief did not cite "mutually exclusive". Costs: R-434 (`Number`'s `=` not transitive); 89 team test lines respelled; 21 of 24 demos with an unwritten clause-form sum fail.
 - `reviews/decisions-review/popl-recheck.md` §1.1: confirms the rule and the flattening; variance cannot rescue the tower.
 - `reviews/type-decisions-review/judgement.md`, V5: route A stands; "The record's reason sentences in P-43 are not his words (rq 219, 220), which is a record question, not a defect of the decision."
 - rq 219, rq 220 open.
@@ -440,7 +440,7 @@ Linked: P-43 points to F-46; pointed to by F-44, F-131, P-26, P-95.
 
 POS.md:30:
 
-> - P-33 **The work toward microGPT compiled follows the phases, in the order that the curator approved.** These phases are steps of the work, not the compiler's phases, and they are numbered 3 to 6, after two earlier ones. Phase 3, the compiled checker reports no error on the interpreter's whole library (the distance to the switch-over at zero; F-53 defines it and holds its value); phase 4, the switch-over, first the natives, the library's `builtinPrimitive` bindings made to run on the compiled path, then the compiled path reads the interpreter's library and the compiler's prelude is deleted; phase 5, microGPT compiles: its static types, the array design and the code generator's open gaps; phase 6, microGPT runs fast. Code-generator work goes on beside that order, under either library (P-37). Row 320, an api implemented by a component of another name does not link, is part of the switch-over's design.
+> - P-33 **The work toward microGPT compiled follows the phases, in the order that the curator approved.** These phases are steps of the work, not the compiler's phases, and they are numbered 3 to 6, after two earlier ones. Phase 3, the compiled checker reports no error on the interpreter's whole library (the distance to the switch-over at zero; F-53 defines it and holds its value); phase 4, the switch-over, first the natives, the library's `builtinPrimitive` bindings made to run on the compiled path, then the compiled path reads the interpreter's library and the compiler's prelude is deleted; phase 5, microGPT compiles: its static types, the array design and the code generator's open gaps; phase 6, microGPT runs fast. Code-generator work goes on beside that order, under either library (P-37). R-320, an api implemented by a component of another name does not link, is part of the switch-over's design.
 
 Linked: F-53 (FACTS.md:47), P-37.
 
@@ -465,7 +465,7 @@ The order is a work plan. Its premises, by layer:
 
 ### (d) The evidence since the decision
 
-- `reviews/phase3-exit/judgement.md` §1 item 6: "Phase 3 is done by P-33's letter, and its exit is to be restated. The zero is the twelve prelude components under the bound `Any`, not 'the interpreter's whole library'. The switch-over's own zero ... is wider: the thirteen with `List`'s two imports, the 9 operator headers matched, row 816 read the team's way, under the compile command's own setting (P-42's flip)."
+- `reviews/phase3-exit/judgement.md` §1 item 6: "Phase 3 is done by P-33's letter, and its exit is to be restated. The zero is the twelve prelude components under the bound `Any`, not 'the interpreter's whole library'. The switch-over's own zero ... is wider: the thirteen with `List`'s two imports, the 9 operator headers matched, R-816 read the team's way, under the compile command's own setting (P-42's flip)."
 - F-289: the zero holds only under the bound `Any`; no PLAN step for the flip.
 - F-34: 52 code-generator refusals on declarations the checker passes. So the checker's zero did not carry those.
 - The two side tracks he approved on 2026-09-29T14:18:19.202Z ("Yeah, go, go ahead"): the natives' shape probe (`perf-probes/prelude/natives-shape.md`) and the array questions (`reviews/array-design-ways.md`).
@@ -527,7 +527,7 @@ Linked: F-11 (FACTS.md:9), P-27 (POS.md:25), F-67 (FACTS.md:61), P-85 (POS.md:93
 | The library's arrays carry `nat` sizes | L1 artefact | `Library/FortressLibrary.fss:2534` (`trait Vector[\T ..., nat s0\]`), `:2557-2558` (`mem: PrimitiveArray[\T,s0\]`); WD `basic/trait-parameters.tex:82` ("These parameters are instantiated at runtime with numeric values.") | Yes. |
 | The team's own unboxed `RR64` store | L1 artefact / walk | `ProjectFortress/LibraryBuiltin/NativeArray.fss:43` (`object PrimImmutableRR64Array[\nat s0\]()`), over walk glue | Yes; nothing selects it (`array-design-ways.md` §3). |
 | The code generator boxes every number | L2 | F-11 | Yes. |
-| Boxing is the main cost on the kernels | L2, in Java models | F-11; row 306: boxing 6.3×, 6.5×, 2.6× over `double[]`; the generic array object "adds only 9 %, 1.6 % and 4.8 %" | Yes, in Java models over the run time's box shape. No Fortress kernel compiles (row 305). |
+| Boxing is the main cost on the kernels | L2, in Java models | F-11; R-306: boxing 6.3×, 6.5×, 2.6× over `double[]`; the generic array object "adds only 9 %, 1.6 % and 4.8 %" | Yes, in Java models over the run time's box shape. No Fortress kernel compiles (R-305). |
 | Stamping renames; no generic instance holds a `double[]` | L2 | `coordinator/array-design.md` §2 (probe 1: `LT;` becomes `LFRR64;`; "`[D` is not a class name"); `Papers/Implementation/MethodMapping.tex:134` | Yes. |
 | The team's direction for unboxing | L2 | `ProjectFortress/src/com/sun/fortress/compiler/optimization/Unbox.java:21-27` ("1) primitive. ZZ{8,16,32,64}, RR{32,64}, Boolean ... 3) unboxed fields"); `runtimeSystem/InstantiatingClassloader.java:168-172` (`if (false) { // Here will go all the magic expando-stuff.`) | Yes, as a plan referenced by nothing. |
 | An unboxed store alone buys nothing | L2 | `reviews/array-design-review.md`, Serious 4: dot product 8.9× primitive with a `double[]` through a boxing accessor, against 6.4× boxed | Yes, measured in Java. |
@@ -571,7 +571,7 @@ Linked: F-11 (FACTS.md:9), P-27 (POS.md:25), F-67 (FACTS.md:61), P-85 (POS.md:93
 
 POS.md:55:
 
-> - P-58 **Every native binding is a `builtinPrimitive` call naming a static helper.** A native binding is a library body that is exactly `builtinPrimitive("…")`, the library's own form, and it keeps that form. Its string is to name a static Java method in `nativeHelpers/`, the compiled path's helpers, such as `"com.sun.fortress.nativeHelpers.simpleIntArith.intLT"`, in place of a glue class of walk, which the compiled path cannot use (F-32). Walk is to load the named helper through a loader beside its glue classes. At the parse, before the checker, the compiled path is to rewrite each such body into a synthetic `import java` of the helper and a call, and to refuse a string that names no helper. The bindings move onto helpers step by step, and from the step that moves a binding, the compiled checker checks it against the helper's Java signature, not all at once at the switch-over. The other form, `import java` declarations written in the library itself, is not taken. Every binding still names a glue class. Row 796: walk loads a binding's string only as a glue class. Row 309: the compiled path has no counterpart of `builtinPrimitive`.
+> - P-58 **Every native binding is a `builtinPrimitive` call naming a static helper.** A native binding is a library body that is exactly `builtinPrimitive("…")`, the library's own form, and it keeps that form. Its string is to name a static Java method in `nativeHelpers/`, the compiled path's helpers, such as `"com.sun.fortress.nativeHelpers.simpleIntArith.intLT"`, in place of a glue class of walk, which the compiled path cannot use (F-32). Walk is to load the named helper through a loader beside its glue classes. At the parse, before the checker, the compiled path is to rewrite each such body into a synthetic `import java` of the helper and a call, and to refuse a string that names no helper. The bindings move onto helpers step by step, and from the step that moves a binding, the compiled checker checks it against the helper's Java signature, not all at once at the switch-over. The other form, `import java` declarations written in the library itself, is not taken. Every binding still names a glue class. R-796: walk loads a binding's string only as a glue class. R-309: the compiled path has no counterpart of `builtinPrimitive`.
 
 Linked: F-32 (FACTS.md:27); pointed to by F-180 (FACTS.md:236).
 
@@ -587,9 +587,9 @@ Linked: F-32 (FACTS.md:27); pointed to by F-180 (FACTS.md:236).
 |---|---|---|---|
 | The specification prints `builtinPrimitive` | L1 by inclusion; its text is an L2 statement | WD `library/default-libraries.tex:35-39` includes the generated builtins api; `ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:14-29`: "The %builtinPrimitive% function is actually recognized as a special piece of built-in magic by the Fortress interpreter. The %javaClass% argument names a Java Class which is a subclass of `com.sun.fortress.interpreter.glue.NativeApp`" | The specification prints it only as part of the library api, and the comment describes walk's mechanism. No WD `.tex` file names `builtinPrimitive` (grep). |
 | The specification has no `import java` | L1 | grep over the WD: none; "foreign function interface" is a proposal, WD `appendices/future.tex:675` | Yes. The language has no foreign-function interface. |
-| The library binds every native this way | L1 artefact (P-27) | F-32; row 796 (`git grep` prints 412 one-line bindings, all to `com.sun.fortress.interpreter`) | Yes. |
-| Walk loads the string as a glue class only | L2 | row 796 (`interpreter/glue/NativeApp.java:164`, `:196`) | Per the row, by reading. |
-| The compiled path has no counterpart | L2 | row 309 | Yes. |
+| The library binds every native this way | L1 artefact (P-27) | F-32; R-796 (`git grep` prints 412 one-line bindings, all to `com.sun.fortress.interpreter`) | Yes. |
+| Walk loads the string as a glue class only | L2 | R-796 (`interpreter/glue/NativeApp.java:164`, `:196`) | Per the row, by reading. |
+| The compiled path has no counterpart | L2 | R-309 | Yes. |
 | The compiled rewrite costs one rung | L2 | `perf-probes/prelude/natives-binding-probe.md`, "The answers" 1: 116 lines and two hooks in `Parser.java`; five shapes ran | Measured as a shadow. |
 | Walk parses through the same repository | L2 | the same note: "a landed switch must keep walk off" | Yes. |
 | Helpers take plain Java values; the foreign-type table | L3 | F-32; `coordinator/map/modules-and-phases.md` §B.12 | Yes. |
@@ -653,14 +653,14 @@ Linked: F-9 (FACTS.md:8), F-128 (FACTS.md:159).
 | Walk cannot run the checker as it is set | L2 | `StaticChecker.java:228-229`: with Scala off, "The Java version of the type checker is gone now." | Yes: walk would need the Scala checker switched on. |
 | The checker inserts coercions into the tree | L2 | `ProjectFortress/astgen/Fortress.ast:933-968` (`CoercionInvocation` and its kinds); used in `scala_src/typechecker/` | Yes. |
 | Walk can use the inserted coercions | L2 | `grep -rl CoercionInvocation ProjectFortress/src/com/sun/fortress/interpreter` finds no file | By reading, walk has no case for these nodes. Not built. |
-| `fortress typecheck` checks against the compiler's prelude | L2 | F-9; row 69 | Yes. |
+| `fortress typecheck` checks against the compiler's prelude | L2 | F-9; R-69 | Yes. |
 | MicroGPT's static types are concrete | L1 (the model) | the coordinator's premise; rq 221 | Not measured. |
 
 ### (d) The evidence since the decision
 
 - F-290: 624 component errors in 30 of the library's 40 other components. A walk program that imports them would meet them once walk runs the checker.
 - `reviews/decisions-review/popl-recheck.md` §1.11: walk "cannot implement the designers' last model of dispatch either", which needs the static types of calls at run time.
-- `reviews/type-decisions-review/judgement.md`, V3: row 774's walk half should wait for P-12 or row 364.
+- `reviews/type-decisions-review/judgement.md`, V3: R-774's walk half should wait for P-12 or R-364.
 - PLAN.md phase 4, "Q-walk": the walk half of the numeral switch waits for the batch that gives walk the checker's static types.
 
 ### (e) Grounds that mix layers, and grounds he was not told
@@ -671,12 +671,12 @@ Linked: F-9 (FACTS.md:8), F-128 (FACTS.md:159).
 
 ### (f) What would make the tenet wrong, and what has measured it
 
-- If the checker cannot run over walk's programs at the needed breadth (F-290); if walk's use of checker-inserted nodes is a large change, not "a small change of its own"; if the checker refuses programs that walk runs today (row 731: "the team demos are refused by the checker, and so are user programs that omit the argument", `reviews/phase3-exit/zero-audit.md`, Part C item 10); if P-59's premise fails on microGPT. None of this is measured. P-59's premise can be measured only when microGPT compiles.
+- If the checker cannot run over walk's programs at the needed breadth (F-290); if walk's use of checker-inserted nodes is a large change, not "a small change of its own"; if the checker refuses programs that walk runs today (R-731: "the team demos are refused by the checker, and so are user programs that omit the argument", `reviews/phase3-exit/zero-audit.md`, Part C item 10); if P-59's premise fails on microGPT. None of this is measured. P-59's premise can be measured only when microGPT compiles.
 
 ### (g) Dependencies
 
 - Depends on: tenet 3 (the checker accepts the interpreter's library), tenet 5 (walk's run-time coercion is route A's price), tenet 6 (after the switch-over), tenet 8 (shared helpers).
-- Depended on by: P-76's walk half, row 774's walk half, PLAN's Q-walk.
+- Depended on by: P-76's walk half, R-774's walk half, PLAN's Q-walk.
 
 ---
 
@@ -692,7 +692,7 @@ Linked: F-9 (FACTS.md:8), F-128 (FACTS.md:159).
 | 6. Phase order (P-33) | 3, 4, 7, 8, 9 | the batches |
 | 7. Unboxed doubles (P-17, P-84) | 1, 3, 5, 6 | P-85, decisions A, B, D; 8 (`NativeArray`) |
 | 8. Natives' form (P-58) | 3, 6 | 9, 7 |
-| 9. Walk runs the checker (P-12, P-59) | 3, 5, 6, 8 | P-76, row 774, Q-walk |
+| 9. Walk runs the checker (P-12, P-59) | 3, 5, 6, 8 | P-76, R-774, Q-walk |
 
 Points where the grounds of two tenets pull against each other:
 

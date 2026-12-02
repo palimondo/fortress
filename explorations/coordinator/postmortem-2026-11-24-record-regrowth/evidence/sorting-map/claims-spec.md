@@ -95,20 +95,20 @@ Claims:
 3. It builds P-97 — the specification: instantiation exclusion — pointer
 4. It bars a `where`-clause variable from an `extends` clause's static arguments — the specification: instantiation exclusion — property
 5. The covariance example, the empty list, the empty optional value and `Object`'s algebraic supertraits each stand beside the library's shape, which runs on both paths — the specification: instantiation exclusion — property
-6. Except `Nothing[\String\]` on the compiled prelude (row 331) — the code generator: the prelude's `Nothing` — defect (row 331)
+6. Except `Nothing[\String\]` on the compiled prelude (R-331) — the code generator: the prelude's `Nothing` — defect (R-331)
 7. A subtrait of every instantiation stays as the counterexample that introduces the rule, and the internal appendix's refused examples get a callout each — the specification: instantiation exclusion — property
-8. The checker does not refuse an object that extends two instantiations differing only in a `bool` argument (row 406) — the checker: instantiation exclusion — defect (row 406)
-9. Nor one that extends two instantiations of one trait where one argument is the object's own static parameter (row 414) — the checker: instantiation exclusion — defect (row 414)
+8. The checker does not refuse an object that extends two instantiations differing only in a `bool` argument (R-406) — the checker: instantiation exclusion — defect (R-406)
+9. Nor one that extends two instantiations of one trait where one argument is the object's own static parameter (R-414) — the checker: instantiation exclusion — defect (R-414)
 10. Detail in `rung-spec-route-a/decision-record.md` sections 2, 3 and 4.2 — the specification: instantiation exclusion — pointer
 
 Overlap:
 - 1, 5, 7: F-21 ("marks it 'Not allowed' beside the parametric `Nothing[\T\]` … (F-167)"); F-47 ("The exclusion rule refuses some of the specification's own examples"). Searched [Not allowed], [Nothing[], [instantiation exclusion].
 - 2, 4: none found. Searched [Appendix A], [predate].
-- 6: F-47 ("`Nothing[\String\]` does not yet run on the compiled path's prelude (row 331, F-167)"); F-184 ("compiles only against the compiled prelude's own `Nothing` (row 331, P-90)"). Searched [row 331].
-- 8: F-48 ("passes the checker and dies in code generation (row 406, `XXXBoolExtendsTwice`)"); F-67 ("(row 406, open, a part of P-40 still to build)"). Searched [row 406].
-- 9: F-48 ("dies at load with `ClassFormatError` (row 414, `XXXNatExtendsTwice`)"); F-129 ("passes the checker and dies at load (row 414)"). Searched [row 414].
+- 6: F-47 ("`Nothing[\String\]` does not yet run on the compiled path's prelude (R-331, F-167)"); F-184 ("compiles only against the compiled prelude's own `Nothing` (R-331, P-90)"). Searched [R-331].
+- 8: F-48 ("passes the checker and dies in code generation (R-406, `XXXBoolExtendsTwice`)"); F-67 ("(R-406, open, a part of P-40 still to build)"). Searched [R-406].
+- 9: F-48 ("dies at load with `ClassFormatError` (R-414, `XXXNatExtendsTwice`)"); F-129 ("passes the checker and dies at load (R-414)"). Searched [R-414].
 
-Checks: sound as checked; rows 331, 406, 414 NEGATIVE-VERIFIED agree.
+Checks: sound as checked; R-331, R-406, R-414 NEGATIVE-VERIFIED agree.
 
 Shape: several subjects (the specification: instantiation exclusion; the checker: instantiation exclusion; the code generator: the prelude's `Nothing`).
 Title: the specification states the rule and keeps the refused examples; claims 1 to 7 serve it, and claims 6, 8 and 9 are the implementations' gaps, which F-47 and F-48 also hold.
@@ -165,17 +165,17 @@ Title: three things the Working Draft never wrote; the body serves it.
 
 Claims:
 1. The specification's ranges are over ℤ32, and its own ranges over wider integer types are respelled — the specification: ranges — property
-2. An integer numeral, and a `nat` or `int` parameter, used as an operand of an explicit range converts to ℤ32 (row 485, fixed) — the specification: ranges — property
+2. An integer numeral, and a `nat` or `int` parameter, used as an operand of an explicit range converts to ℤ32 (R-485, fixed) — the specification: ranges — property
 3. An operand of any other integer type is a static error — the specification: ranges — property
 4. A loop whose counter needs a wider type runs over a range of ℤ32 and widens each element — the specification: ranges — property
 5. The two examples that built `ZZ64` ranges run over ℤ32, and `ant testSpecData`, a gate step, runs both (F-114) — the harness and the gate: the specification's examples — detail
 6. Detail in `rung-spec-ranges/decision-record.md`, and lines of `ranges.tex` — the specification: ranges — pointer
 
 Overlap:
-- 1 to 4: F-133 ("The one library's scalar ranges are over `ZZ32` alone", the library's side). Searched [ranges over], [row 485], [a#n].
+- 1 to 4: F-133 ("The one library's scalar ranges are over `ZZ32` alone", the library's side). Searched [ranges over], [R-485], [a#n].
 - 5: F-114 (`ant testSpecData` runs 130 of the extracted examples). Searched [testSpecData].
 
-Checks: sound as checked; row 485 FIXED agrees; `testSpecData` target found at `build.xml:1457`.
+Checks: sound as checked; R-485 FIXED agrees; `testSpecData` target found at `build.xml:1457`.
 
 Shape: one subject (the specification: ranges).
 Title: the specification's ranges are over ℤ32; the body serves it.
@@ -189,22 +189,22 @@ Claims:
 4. A trait with static parameters may stay unlisted if at least one type extends it and every one is below a listed type — the specification: comprises clauses — property
 5. A listed type may be an instantiation at the trait's static parameters or `where`-clause variables — the specification: comprises clauses — property
 6. The text does not say whether a bare type variable may be listed — the specification: comprises clauses — defect (no row; an open question of the text)
-7. Walk overflows its stack on a bare type variable listed (row 407) — walk: comprises clauses — defect (row 407)
-8. The checker checks only the closed trait's immediate subtypes (row 487) — the checker: comprises clauses — defect (row 487)
-9. The checker reads the clause in the subtrait's own type-variable names (row 489) — the checker: comprises clauses — defect (row 489)
-10. The checker finds extenders by the simple text of a name (row 490) — the checker: comprises clauses — defect (row 490)
+7. Walk overflows its stack on a bare type variable listed (R-407) — walk: comprises clauses — defect (R-407)
+8. The checker checks only the closed trait's immediate subtypes (R-487) — the checker: comprises clauses — defect (R-487)
+9. The checker reads the clause in the subtrait's own type-variable names (R-489) — the checker: comprises clauses — defect (R-489)
+10. The checker finds extenders by the simple text of a name (R-490) — the checker: comprises clauses — defect (R-490)
 11. Whether the team's commented `comprises Integral[\I\] where [\I\]` is valid is open (F-121) — the specification: comprises clauses — pointer
 12. Detail in `rung-spec-comprises/decision-record.md` section 2, and `traits.tex:246-269` — the specification: comprises clauses — pointer
 
 Overlap:
 - 1 to 5: F-175 ("The specification reads a `comprises` clause at the level of values in every passage"); F-76 ("which reads `comprises` at the level of values"); F-72 (the checker's reading for a generic subtrait). Searched [level of values], [comprises]. Skill: `revival-changes.md:30`.
 - 6, 11: F-121 ("stays a comment, and no decision says whether …"). Searched [comprises Integral], [F-121].
-- 7: F-62 ("passes the checker and overflows walk's exclusion test (row 407)"). Searched [row 407].
-- 8: F-72 ("escapes the check, the hole that P-44 leaves (row 487)"); F-76 ("escapes it (row 487)"); F-175 (row 487). Searched [row 487].
-- 9: F-72 ("The verdict changes when the extender renames its type variables"). Searched [row 489].
-- 10: F-72 ("found by the simple text of the trait's name (row 490)"). Searched [row 490].
+- 7: F-62 ("passes the checker and overflows walk's exclusion test (R-407)"). Searched [R-407].
+- 8: F-72 ("escapes the check, the hole that P-44 leaves (R-487)"); F-76 ("escapes it (R-487)"); F-175 (R-487). Searched [R-487].
+- 9: F-72 ("The verdict changes when the extender renames its type variables"). Searched [R-489].
+- 10: F-72 ("found by the simple text of the trait's name (R-490)"). Searched [R-490].
 
-Checks: sound as checked; rows 407, 487, 489, 490 NEGATIVE-VERIFIED agree.
+Checks: sound as checked; R-407, R-487, R-489, R-490 NEGATIVE-VERIFIED agree.
 
 Shape: several subjects (the specification: comprises clauses; the checker: comprises clauses; walk: comprises clauses).
 Title: the specification's value-level reading of `comprises`, as the restart's; claims 1 to 6 serve it, claims 7 to 10 are the implementations' gaps, held also by F-62, F-72, F-76 and F-175.
@@ -243,19 +243,19 @@ Claims:
 4. One that is the whole declared type of one or more parameters, and that nothing else fixes, takes the narrowest type within its bounds that every such argument has or converts into: `ZZ64` for a `ZZ32` and an `NN32` — the specification: type inference — property
 5. Where there is none and no numeral settles the tie, it takes its bound, narrowed by the expected type's need of the return type (P-48); so does a type parameter that nothing fixes — the specification: type inference — property
 6. Inference never gives a type parameter `BottomType` — the specification: type inference — property
-7. The compiled prelude lacks the coercion of `NN32` into `ZZ64`, so a `ZZ32` and an `NN32` instantiate at `ZZ`; no callout names this (row 442, `XXXInferPromoteNN32`) — the checker: type inference — defect (row 442)
-8. The callouts at `inference.tex:285-347` and `:448-512` give walk's departures, such as the return type `BottomType` of a function expression that declares none (row 587) — walk: type inference — defect (row 587)
+7. The compiled prelude lacks the coercion of `NN32` into `ZZ64`, so a `ZZ32` and an `NN32` instantiate at `ZZ`; no callout names this (R-442, `XXXInferPromoteNN32`) — the checker: type inference — defect (R-442)
+8. The callouts at `inference.tex:285-347` and `:448-512` give walk's departures, such as the return type `BottomType` of a function expression that declares none (R-587) — walk: type inference — defect (R-587)
 9. Plain tests gate the bound rule for a lone type parameter on both paths: `InferLone*` — the specification: type inference — tests
 10. Detail in `rung-instance-bound/REPORT.md` and `inference.tex:45-125` — the specification: type inference — pointer
 
 Overlap:
 - 1, 3, 4, 5: F-55 ("a mixed-width call takes the narrowest type into which its arguments convert, as P-74 decides"); F-73 ("takes the narrowest type that every one of its arguments converts into and its bound"); F-78 (the checker instantiates at the intersection of upper bounds, never `BottomType`); F-137, F-141 (walk's inference). Searched [narrowest type], [P-46], [InferLone].
 - 6: F-78 ("never `BottomType`"). Searched [BottomType].
-- 7: F-138 ("Compiled, `NN32` with `ZZ32` or `ZZ64` answers `ZZ` (row 442)"). Searched [row 442], [XXXInferPromoteNN32].
-- 8: F-141 ("which takes `Bottom` (row 587)"). Searched [row 587].
+- 7: F-138 ("Compiled, `NN32` with `ZZ32` or `ZZ64` answers `ZZ` (R-442)"). Searched [R-442], [XXXInferPromoteNN32].
+- 8: F-141 ("which takes `Bottom` (R-587)"). Searched [R-587].
 - Skill: `revival-changes.md:68`.
 
-Checks: sound as checked; rows 442 and 587 NEGATIVE-VERIFIED agree.
+Checks: sound as checked; R-442 and R-587 NEGATIVE-VERIFIED agree.
 
 Shape: several subjects (the specification: type inference; the checker: type inference; walk: type inference).
 Title: the inference chapter states the checker's rule; claims 1 to 6 serve it, claims 7 and 8 list departures held also in F-138 and F-141.
@@ -267,26 +267,26 @@ Claims:
 2. It states P-45 and P-42 — the specification: overloading with static parameters — pointer
 3. The section "Declarations with Static Parameters" states the OOPSLA 2011 paper's three rules: No Duplicates, Return Type and Meet — the specification: overloading with static parameters — property
 4. It gives as the compiled path's, not the language's, the restriction that two generic declarations, one more specific with as many static parameters, declare them of the same kinds position by position — the specification: overloading with static parameters — property
-5. The more specific one's return type must be a subtype of the other's with static parameters matched by position, so the checker refuses an override whose return type reorders them (row 398, fixed) — the checker: overloading rules — property
+5. The more specific one's return type must be a subtype of the other's with static parameters matched by position, so the checker refuses an override whose return type reorders them (R-398, fixed) — the checker: overloading rules — property
 6. "Principles of Overloading" forbids overloading a functional whose one parameter's type is a type parameter with `T extends Any` written; one with no `extends` clause is exempt — the specification: overloading with static parameters — property
-7. Both paths refuse such an overload: the checker in `OverloadingChecker.checkBoundAny`, walk since row 534's fix — the checker: overloading rules — property
+7. Both paths refuse such an overload: the checker in `OverloadingChecker.checkBoundAny`, walk since R-534's fix — the checker: overloading rules — property
 8. Neither path runs every set that the rules allow; Appendix I's entry names the sets each path fails — the specification: overloading with static parameters — property
-9. The checker refuses a generic declaration beside a plain one over a tuple of object types (row 1048) — the checker: overloading rules — defect (row 1048)
-10. The code generator fails on two generic declarations whose bounds differ (row 537) — the code generator: generic overloads — defect (row 537)
-11. Walk refuses at load the 2019 paper's valid set over an array list and a list (row 539) — walk: load check of overloads — defect (row 539)
-12. Walk fails on two generic functional methods one of whose declared domains lies inside the other's: refused at load without static parameters, stopped at an extending object's first instance with them (rows 779, 780) — walk: load check of overloads — defect (rows 779, 780)
+9. The checker refuses a generic declaration beside a plain one over a tuple of object types (R-1048) — the checker: overloading rules — defect (R-1048)
+10. The code generator fails on two generic declarations whose bounds differ (R-537) — the code generator: generic overloads — defect (R-537)
+11. Walk refuses at load the 2019 paper's valid set over an array list and a list (R-539) — walk: load check of overloads — defect (R-539)
+12. Walk fails on two generic functional methods one of whose declared domains lies inside the other's: refused at load without static parameters, stopped at an extending object's first instance with them (R-779, R-780) — walk: load check of overloads — defect (R-779, R-780)
 13. Detail: lines of `overloading.tex`, and `rung-spec-overloading/decision-record.md` sections 3 and 4 — the specification: overloading with static parameters — pointer
 
 Overlap:
 - 1, 3: F-50 ("lets overloads differ in static parameters, as the model of the OOPSLA 2011 paper does, which the specification now states (F-174)"); F-223 (the No Duplicates Rule). Searched [OOPSLA], [No Duplicates], [Meet Rule].
-- 4, 5: F-50 (the checker's positional rule). Searched [row 398], [positional].
-- 6, 7: F-49 ("The compiled checker refuses such a pair under the bound `Any`: a functional whose one parameter has a parametric type bounded …"). Searched [checkBoundAny], [T extends Any], [row 534], [bound `Any`].
-- 9: F-75 ("`ident[\T\](x: T): T` beside `ident(x: (Circle, Circle))` (row 1048)"). Searched [row 1048].
-- 10: F-50 ("generic arms on a bare type variable fail compiled (F-174, row 537)"). Searched [row 537].
-- 11: F-27 ("a set of three generic declarations (row 539)"); F-252 (row 539). Searched [row 539].
-- 12: F-257 ("two functional methods of generic traits (row 780)"); F-405 ("a nested pair of a generic trait's generic functional methods (row 780)"). Searched [row 779], [row 780].
+- 4, 5: F-50 (the checker's positional rule). Searched [R-398], [positional].
+- 6, 7: F-49 ("The compiled checker refuses such a pair under the bound `Any`: a functional whose one parameter has a parametric type bounded …"). Searched [checkBoundAny], [T extends Any], [R-534], [bound `Any`].
+- 9: F-75 ("`ident[\T\](x: T): T` beside `ident(x: (Circle, Circle))` (R-1048)"). Searched [R-1048].
+- 10: F-50 ("generic arms on a bare type variable fail compiled (F-174, R-537)"). Searched [R-537].
+- 11: F-27 ("a set of three generic declarations (R-539)"); F-252 (R-539). Searched [R-539].
+- 12: F-257 ("two functional methods of generic traits (R-780)"); F-405 ("a nested pair of a generic trait's generic functional methods (R-780)"). Searched [R-779], [R-780].
 
-Checks: sound as checked; rows 398 and 534 FIXED; rows 537, 539, 779, 780, 1048 NEGATIVE-VERIFIED; agree.
+Checks: sound as checked; R-398 and R-534 FIXED; R-537, R-539, R-779, R-780, R-1048 NEGATIVE-VERIFIED; agree.
 
 Shape: several subjects (the specification: overloading with static parameters; the checker: overloading rules; the code generator: generic overloads; walk: load check of overloads).
 Title: the specification states the 2011 model; claims 1 to 8 serve it, claims 9 to 12 list each path's gaps, which other entries also hold.
@@ -298,18 +298,18 @@ Claims:
 2. It builds P-60; Appendix I's entry "Traits with comprises clauses read at the level of values" records the change — the specification: comprises clauses — pointer
 3. A call whose argument's static type stands between two closed traits runs the declaration that covers its value — the specification: comprises clauses — property
 4. Where its declarations have no static parameters, its type is the intersection of its most specific declarations' return types — the specification: comprises clauses — property
-5. The checker checks a `comprises` clause at the closed trait's immediate subtypes only (row 487) — the checker: comprises clauses — defect (row 487)
-6. The checker refuses the Meet Rule's example for closed traits when its declarations have static parameters (row 546) — the checker: comprises clauses — defect (row 546)
-7. The checker's verdict on an overload set can depend on the components compiled before it in the same JVM (row 547) — the checker: comprises clauses — defect (row 547, CONTESTED)
+5. The checker checks a `comprises` clause at the closed trait's immediate subtypes only (R-487) — the checker: comprises clauses — defect (R-487)
+6. The checker refuses the Meet Rule's example for closed traits when its declarations have static parameters (R-546) — the checker: comprises clauses — defect (R-546)
+7. The checker's verdict on an overload set can depend on the components compiled before it in the same JVM (R-547) — the checker: comprises clauses — defect (R-547, CONTESTED)
 8. Detail: lines of `changes.tex`, and `rung-spec-overloading/decision-record.md` sections 8 and 9 — the specification: comprises clauses — pointer
 
 Overlap:
 - 1, 3, 4: F-171 (the specification's reading of `comprises` as the restart's); F-76 ("It builds P-60, which reads `comprises` at the level of values …; by the intersection of the return types of its most specific declarations"); F-386, F-408 (the intersection type of such a call). Searched [level of values], [intersection].
-- 5: F-171, F-72, F-76 (row 487). Searched [row 487].
-- 6: F-76 ("when a declaration that it compares has static parameters (row 546)"). Searched [row 546].
-- 7: F-76 ("Its verdict on an overload set can depend on the components compiled before it in the same JVM (row 547)"). Searched [row 547].
+- 5: F-171, F-72, F-76 (R-487). Searched [R-487].
+- 6: F-76 ("when a declaration that it compares has static parameters (R-546)"). Searched [R-546].
+- 7: F-76 ("Its verdict on an overload set can depend on the components compiled before it in the same JVM (R-547)"). Searched [R-547].
 
-Checks: stale-claims: "states row 547 as a departure without saying it is CONTESTED. Kind: a ledger row's status disagrees" (source `scout-spec.md`, F-175, Exists). The other claims sound as checked; rows 487 and 546 NEGATIVE-VERIFIED agree.
+Checks: stale-claims: "states R-547 as a departure without saying it is CONTESTED. Kind: a ledger row's status disagrees" (source `scout-spec.md`, F-175, Exists). The other claims sound as checked; R-487 and R-546 NEGATIVE-VERIFIED agree.
 
 Shape: several subjects (the specification: comprises clauses; the checker: comprises clauses).
 Title: the specification reads `comprises` at the level of values throughout; claims 1 to 4 serve it, claims 5 to 7 are the checker's departures, which F-76 holds in the same words.
@@ -325,15 +325,15 @@ Claims:
 6. Two types are identical when they have the same name and identical static arguments, sizes compared this way — the specification: sizes — property
 7. Two sizes are known to differ when they are two different numerals; a static parameter, or a size holding one, is not known to differ from a numeral — the specification: sizes — property
 8. F-146 gives the compiled checker, and F-222 walk's arithmetic — the specification: sizes — pointer
-9. When walk infers a size parameter from a call's argument type, it matches a numeral and binds a name, and solves no size written as an operation, read in `IntNat.unifyStaticArg` and observed in row 767 — walk: size inference — defect (row 767)
+9. When walk infers a size parameter from a call's argument type, it matches a numeral and binds a name, and solves no size written as an operation, read in `IntNat.unifyStaticArg` and observed in R-767 — walk: size inference — defect (R-767)
 10. Source: `types-vals-vars.tex:49-62` and the grammar's `IntExpr` — the specification: sizes — detail
 
 Overlap:
 - 1, 2, 5: F-146 ("The compiled checker accepts arithmetic in a size, and compares two sizes by their written form once it has computed …"); F-67 ("so `2 3` equals `6` but `m n` does not equal `n m` (F-146)"). Searched [arithmetic in a size], [sizes identical], [2 3]. Skill: `revival-changes.md:83`.
 - 4, 6, 7: none found. Searched [known to differ], [IntExpr].
-- 9: F-146 ("a parameter that a parameter type writes inside an operation (row 767)"). Searched [row 767], [unifyStaticArg].
+- 9: F-146 ("a parameter that a parameter type writes inside an operation (R-767)"). Searched [R-767], [unifyStaticArg].
 
-Checks: sound as checked; the scout notes `unifyStaticArg` at `IntNat.java:127`, ending near `:146`, where the entry cites `:126-147`; row 767 NEGATIVE-VERIFIED agrees. The entry names no report; the history names Appendix I's entry as its source.
+Checks: sound as checked; the scout notes `unifyStaticArg` at `IntNat.java:127`, ending near `:146`, where the entry cites `:126-147`; R-767 NEGATIVE-VERIFIED agrees. The entry names no report; the history names Appendix I's entry as its source.
 
 Shape: one subject (the specification: sizes), with walk's gap.
 Title: arithmetic in a size and identity by written form; the body serves it.
@@ -351,7 +351,7 @@ Claims:
 
 Overlap:
 - 1: F-174 (the specification states the three rules). Searched [No Duplicates], [non-strict].
-- 2, 3: F-80 ("a functional method beside a concrete one in the same trait, with the same parameter types, is refused by the No Duplicates Rule"; its tests include `XXXNoDuplicatesRuleAbstract`); F-296 ("The No Duplicates Rule now refuses `g[\T\](a: T)` beside `g(a: Any)`"); F-274 (row 759's message 'There are multiple declarations of g with the same parameter type: T'). Searched [XXXNoDuplicatesRule], [same parameter type].
+- 2, 3: F-80 ("a functional method beside a concrete one in the same trait, with the same parameter types, is refused by the No Duplicates Rule"; its tests include `XXXNoDuplicatesRuleAbstract`); F-296 ("The No Duplicates Rule now refuses `g[\T\](a: T)` beside `g(a: Any)`"); F-274 (R-759's message 'There are multiple declarations of g with the same parameter type: T'). Searched [XXXNoDuplicatesRule], [same parameter type].
 - 4, 5: F-274 ("Under walk, two declarations whose declared domains are equal are refused by the No Duplicates Rule …"; gated by `GenericBesideGenericSameDomain`, `GenericBesidePlainSameDomain`, `NoDuplicatesRuleWalk`); F-252, F-257 (walk's declared-domain reading by the No Duplicates Rule). Searched [GenericBesideGenericSameDomain], [No Duplicates].
 
 Checks: sound as checked; all named tests found.
@@ -388,14 +388,14 @@ Claims:
 3. `T` is no less specific than `U` when it is a subtype of `U`, or excludes, coerces to and rejects it, so the choice of the more specific declaration depends on the exclusions — the specification: coercion resolution — property
 4. In the rung's probe, with the traits renamed `S32`, `S64`, `S128`, the revised example ran on both paths: `f(S32Of)` chose `f` on `S64` and gave 1 — the specification: coercion resolution — detail
 5. No gated test runs the printed example — the specification: coercion resolution — property
-6. Row 394, fixed, names `tests/CoercionMostSpecificRungC.fss`, a walk test of the choice over three traits of the example's shape, each excluding both others — walk: dispatch by coercion — history
+6. R-394, fixed, names `tests/CoercionMostSpecificRungC.fss`, a walk test of the choice over three traits of the example's shape, each excluding both others — walk: dispatch by coercion — history
 7. Detail in `rung-spec-integer-rules/decision-record.md` section 4, decision 6, and lines of `conversions-coercions.tex` — the specification: coercion resolution — pointer
 
 Overlap:
 - 1, 2, 3, 5: F-349 (walk's choice by the specification's "Coercion Resolution", the declaration than which no other is more specific). Searched [Coercion Resolution], [ZZ128], [rejects], [CoercionMostSpecific].
-- 6: none found. Searched [row 394].
+- 6: none found. Searched [R-394].
 
-Checks: sound as checked; row 394 FIXED agrees; the scout found no `.test` beside `CoercionMostSpecificRungC.fss` and did not re-read the cited lines (the history says they moved on 2026-11-09).
+Checks: sound as checked; R-394 FIXED agrees; the scout found no `.test` beside `CoercionMostSpecificRungC.fss` and did not re-read the cited lines (the history says they moved on 2026-11-09).
 
 Shape: one subject (the specification: coercion resolution).
 Title: the example declares the exclusions that the definitions need; the body serves it.
@@ -409,17 +409,17 @@ Claims:
 4. Where an argument's value fixes a type parameter, as a value of `Tag[\X\]` fixes `X`, the rule and both paths agree — the specification: type inference — property
 5. Where a type parameter is a parameter's whole type, the argument's run-time type only bounds it from below; the rule gives it its declared bound, narrowed by the call's static type's need of the return type — the specification: type inference — property
 6. The dispatch paragraph's callout says both paths take the argument's run-time type there instead; walk always will, having no static types (P-48) — walk: run-time instance of generics — property
-7. The compiled path does so because its dispatcher is not given the call's static type (row 538, `XXXGenericInstanceUnfixed`) — the code generator: run-time instance of generics — defect (row 538)
-8. The compiled path does not yet run the paragraph's second example, a generic declaration beside a plain one, reached through an argument of static type `Any` (row 496) — the code generator: run-time instance of generics — defect (row 496)
+7. The compiled path does so because its dispatcher is not given the call's static type (R-538, `XXXGenericInstanceUnfixed`) — the code generator: run-time instance of generics — defect (R-538)
+8. The compiled path does not yet run the paragraph's second example, a generic declaration beside a plain one, reached through an argument of static type `Any` (R-496) — the code generator: run-time instance of generics — defect (R-496)
 9. Detail: `overloading.tex:312-349`, and `rung-spec-overloading/decision-record.md` sections 5 and 6 — the specification: type inference — pointer
 
 Overlap:
 - 1, 4, 5: F-173 (the declaration the static call selected); F-271 (the paper's instance rule); F-55 ("walk from their run-time types"). Searched [dispatch reaches], [run-time type only bounds], [POPL 2019].
 - 6: F-55, F-137, F-141 (walk's inference from run-time types). Searched [run-time type].
-- 7: none found. Searched [row 538], [XXXGenericInstanceUnfixed].
-- 8: F-136 ("through an argument of static type `Any` at a program's object (row 496), still die with `ClassCastException`"). Searched [row 496].
+- 7: none found. Searched [R-538], [XXXGenericInstanceUnfixed].
+- 8: F-136 ("through an argument of static type `Any` at a program's object (R-496), still die with `ClassCastException`"). Searched [R-496].
 
-Checks: sound as checked; rows 538 and 496 NEGATIVE-VERIFIED agree.
+Checks: sound as checked; R-538 and R-496 NEGATIVE-VERIFIED agree.
 
 Shape: several subjects (the specification: type inference; walk: run-time instance of generics; the code generator: run-time instance of generics).
 Title: the specification's run-time instance by the paper's rule; claims 1 to 5 serve it, claims 6 to 8 give each path's departure.
@@ -450,7 +450,7 @@ Claims:
 3. The overview of operators says `<`, `<=`, `>` and `>=` return `false` at a NaN and at 0/0, `CMP` returns `Unordered` at a NaN, and -1/0 and 1/0 are ordered below and above every finite rational; Appendix I has an entry — the specification: comparisons at NaN — property
 4. Walk answers so, and the compiled path at a NaN, its library having no `CMP` on floats — walk: comparisons at NaN — property
 5. Nothing raises `FloatingComparisonError` or `RationalComparisonError`, which stay declared — the library: comparisons at NaN — property
-6. Walk departs at 0/0 against itself: `true` for `=`, `<=` and `>=`, and `EqualTo` for `CMP` (row 440) — walk: comparisons at NaN — defect (row 440)
+6. Walk departs at 0/0 against itself: `true` for `=`, `<=` and `>=`, and `EqualTo` for `CMP` (R-440) — walk: comparisons at NaN — defect (R-440)
 7. The team's restart's `operator-overview.tick` still says both comparisons raise — the specification: the restart's standing — property
 8. The rung that revised `Specification/` left the restart as the team wrote it, outside its files (batch 26's rung S) — the specification: the restart's standing — history
 9. Test `tests/ComparisonAtNaNWalk` and the NaN asserts of two compiled tests — walk: comparisons at NaN — tests
@@ -459,10 +459,10 @@ Claims:
 Overlap:
 - 1, 3, 4: F-92 ("Unordered deciding elements give `false`, or `Unordered` for `CMP`", for pairs and triples); F-122 (NaN in `round`), F-52, F-303 (NaN elsewhere). Searched [NaN], [Unordered], [ComparisonAtNaN].
 - 5: none found. Searched [FloatingComparisonError].
-- 6: none found. Searched [row 440].
+- 6: none found. Searched [R-440].
 - 7: F-166 (the restart's standing). Searched [Documentation/Specification], [restart].
 
-Checks: sound as checked; row 440 NEGATIVE-VERIFIED agrees; the scout lists no `.test` beside `ComparisonAtNaNWalk.fss`.
+Checks: sound as checked; R-440 NEGATIVE-VERIFIED agrees; the scout lists no `.test` beside `ComparisonAtNaNWalk.fss`.
 
 Shape: several subjects (the specification: comparisons at NaN; walk: comparisons at NaN; the library: comparisons at NaN; the specification: the restart's standing).
 Title: a comparison at NaN or 0/0 is `false`, also by the specification; the body serves it, and adds the restart's contrary text.
@@ -522,7 +522,7 @@ Claims:
 2. For a method's types taken from the declaration that it implements, the Working Draft holds one sentence and two printed examples, `catalyze(reaction)` in `Enzyme` and `append(xs)` in `Cons`, and no rule — the specification: omitted types — property
 3. The Working Draft's chapter on whole-program inference is a heading and notes (F-169) — the specification: what the Working Draft left unwritten — property
 4. The 2012 restart's chapter is a heading, and the type group's papers infer only a call's type arguments and write every parameter type — the specification: the restart's standing — property
-5. So row 405's gap, and a parameter whose type only its uses could give, as in the overview's `f(x) = x^2 + sin x - cos 2 x`, have no design of the team to build — the checker: omitted types — defect (row 405)
+5. So R-405's gap, and a parameter whose type only its uses could give, as in the overview's `f(x) = x^2 + sin x - cos 2 x`, have no design of the team to build — the checker: omitted types — defect (R-405)
 6. A citation for them cites examples, not a rule — the specification: omitted types — property
 7. Read in the specification, the restart and `Papers/`; not searched: the 2012 patents, the printed 1.0 alpha and beta, and an email of 2007 — the specification: omitted types — detail
 8. Detail in `reviews/omitted-types-intent-2026-11-16.md`, two sections — the specification: omitted types — pointer
@@ -532,9 +532,9 @@ Overlap:
 - 2, 6: none found. Searched [catalyze], [Enzyme].
 - 3: F-169. Searched [heading and notes].
 - 4: F-166, F-169 (the restart). Searched [restart].
-- 5: F-370 ("row 405, on the untyped parameter on both paths"). Searched [row 405].
+- 5: F-370 ("R-405, on the untyped parameter on both paths"). Searched [R-405].
 
-Checks: sound as checked; row 405 NEGATIVE-VERIFIED agrees; the entry states what was not searched.
+Checks: sound as checked; R-405 NEGATIVE-VERIFIED agrees; the entry states what was not searched.
 
 Shape: one subject (the specification: omitted types), with the gap it bears on.
 Title: the team's texts describe no inference of omitted types; the body serves it.
@@ -587,13 +587,13 @@ The labels "walk: load check of overloads", "walk: dispatch by coercion" and "th
 
 ## Entries that overlap
 
-- The value-level reading of `comprises`: F-171 and F-175 (the specification), with F-76 and F-72 (the checker), which repeat rows 487, 489, 490, 546 and 547 nearly word for word; F-62 (row 407).
-- Overloading with static parameters: F-174 and F-223 (the specification's rules), with F-50, F-80, F-274, F-296 (the checker and walk under the same rules), and the gap rows 537 (F-50), 539 (F-27, F-252), 779 and 780 (F-257, F-405), 1048 (F-75).
-- Type inference: F-173 and F-273 (the specification), F-271 (the paper), with F-55, F-73, F-78, F-84, F-137, F-141 (the implementations), rows 442 (F-138), 587 (F-141), 496 (F-136).
-- Instantiation exclusion: F-167 with F-21, F-44, F-47, F-48, F-67, F-129, F-184 (rows 331, 406 and 414 each in two or three entries).
+- The value-level reading of `comprises`: F-171 and F-175 (the specification), with F-76 and F-72 (the checker), which repeat R-487, R-489, R-490, R-546 and R-547 nearly word for word; F-62 (R-407).
+- Overloading with static parameters: F-174 and F-223 (the specification's rules), with F-50, F-80, F-274, F-296 (the checker and walk under the same rules), and the gap R-537 (F-50), 539 (F-27, F-252), 779 and 780 (F-257, F-405), 1048 (F-75).
+- Type inference: F-173 and F-273 (the specification), F-271 (the paper), with F-55, F-73, F-78, F-84, F-137, F-141 (the implementations), R-442 (F-138), 587 (F-141), 496 (F-136).
+- Instantiation exclusion: F-167 with F-21, F-44, F-47, F-48, F-67, F-129, F-184 (R-331, R-406 and R-414 each in two or three entries).
 - What the Working Draft and the restart left unwritten: F-169, F-371, F-166, F-319 (each names what the restart says or lacks).
 - The integer chapter and the library's integer behaviour: F-172 with F-124, F-125, F-132, F-263, F-314, F-316, F-327, F-331.
-- Sizes: F-176 with F-146 and F-67 (`2 3` and `6`), row 767 in F-176 and F-146.
+- Sizes: F-176 with F-146 and F-67 (`2 3` and `6`), R-767 in F-176 and F-146.
 - Static numerals in the specification: F-345 and F-169, with F-402, F-79, F-57, F-341, F-342.
 - The number types' history and present form: F-359 with F-388, F-379, F-131.
 - The POPL 2019 paper: F-271, F-300, F-273, F-166.
@@ -601,7 +601,7 @@ The labels "walk: load check of overloads", "walk: dispatch by coercion" and "th
 
 ## What the search could not settle
 
-- F-175, claim 7: the list of stale claims says that the entry gives row 547 as a departure without saying that it is CONTESTED; F-76 gives row 547 in the same words and the list holds nothing for F-76. Whether F-76 has the same fault was not settled here.
+- F-175, claim 7: the list of stale claims says that the entry gives R-547 as a departure without saying that it is CONTESTED; F-76 gives R-547 in the same words and the list holds nothing for F-76. Whether F-76 has the same fault was not settled here.
 - F-165, claim 4: the scout did not re-check in the tree that the `FTypeArrayList` fix is the only piece of the port that still runs.
 - F-359, claims 1 and 2: the scout did not re-run the dated claims or the `git log -S` command.
 - F-345, claim 8: the specification's build and its warning count were not run.

@@ -139,11 +139,11 @@ Per agent, in order of start (UTC; ids are the transcripts' `agent-<id>.jsonl`; 
 
 - **The gather** (390K, 49.5 minutes, 09:35 to 10:25):
   - It applied the eight patches on `main` in the order F, N, G, E, I, A, C, W, which breaks two of the manifest's orders that the shared files contradict, A after E and A before W (`RECORD.md`, "The rungs applied"; gather.1). No conflict.
-  - On `c21780408` it built the merged tree and ran the library order; the 36 walk files and two `.test` files of the rungs, 'OK (34 tests)'; the nine compiled `.test` files in one JVM, 'OK (15 tests)'; row 925's `XXX` test, which it wrote, seen passing as an expected failure and failing with the literals changed; `ledger.py landing-check`, no finding; the specification once on the last text, its first build dead on the disk ('fflush() failed (No space left on device)', 1.2M free at 09:57:18), its second with the log sent to `/dev/null`, 'BUILD SUCCESSFUL' twice and 0 warnings; the 52 demos from 09:59 to 10:22, 'demos: 52 run, 51 reached their end', `turnersParaffins0` stopped at `Library/Map.fss:165` through rung N's overloaded `ZZ32` `=` and walk's row 921. It ran neither stage, as its brief gives.
-  - It opened rows 918 to 928, closed 13, added F-323 to F-330, revised Appendix I's natives effect to 341 of 443 (`changes.tex:4625-4658`), and routed the items into PLAN (`PLAN.md:134-148`, `:679-696`). It left F-32, F-299, F-57, F-34, F-308, F-131, F-151, F-311, F-318 and F-321 to the routing (gather.3).
+  - On `c21780408` it built the merged tree and ran the library order; the 36 walk files and two `.test` files of the rungs, 'OK (34 tests)'; the nine compiled `.test` files in one JVM, 'OK (15 tests)'; R-925's `XXX` test, which it wrote, seen passing as an expected failure and failing with the literals changed; `ledger.py landing-check`, no finding; the specification once on the last text, its first build dead on the disk ('fflush() failed (No space left on device)', 1.2M free at 09:57:18), its second with the log sent to `/dev/null`, 'BUILD SUCCESSFUL' twice and 0 warnings; the 52 demos from 09:59 to 10:22, 'demos: 52 run, 51 reached their end', `turnersParaffins0` stopped at `Library/Map.fss:165` through rung N's overloaded `ZZ32` `=` and walk's R-921. It ran neither stage, as its brief gives.
+  - It opened R-918, R-919, R-920, R-921, R-922, R-923, R-924, R-925, R-926, R-927, R-928, closed 13, added F-323 to F-330, revised Appendix I's natives effect to 341 of 443 (`changes.tex:4625-4658`), and routed the items into PLAN (`PLAN.md:134-148`, `:679-696`). It left F-32, F-299, F-57, F-34, F-308, F-131, F-151, F-311, F-318 and F-321 to the routing (gather.3).
   - Its "Points to report" opens "None holds the push", while the stopped demo acted against P-79; the review held the push on it.
-- **The merged-diff review** (271K, 10.7 minutes, beside the first gate): **not approved**, one blocking finding, `turnersParaffins0` against P-79, with three ways. Its corrections in `ecccddeab`: rows 916, 918, 919, 923 and 928 and F-327 and F-330 re-anchored; F-283 and PLAN's "Where we stand" stating 51 of 52; the relayed user request applied to the held list, `HELD.md:43` and `:132` (section 7, point 3).
-- **The judge of the review** (120K, 2.9 minutes): **repair**, the review's way (b), row 921 fixed in walk by `Specification/basic/expressions/type-annotation.tex:42-53`, row 919 left open (`JUDGE-review.md`; judge.1). It committed its ruling as `b9635f0a7` (section 7, point 4).
+- **The merged-diff review** (271K, 10.7 minutes, beside the first gate): **not approved**, one blocking finding, `turnersParaffins0` against P-79, with three ways. Its corrections in `ecccddeab`: R-916, R-918, R-919, R-923 and R-928 and F-327 and F-330 re-anchored; F-283 and PLAN's "Where we stand" stating 51 of 52; the relayed user request applied to the held list, `HELD.md:43` and `:132` (section 7, point 3).
+- **The judge of the review** (120K, 2.9 minutes): **repair**, the review's way (b), R-921 fixed in walk by `Specification/basic/expressions/type-annotation.tex:42-53`, R-919 left open (`JUDGE-review.md`; judge.1). It committed its ruling as `b9635f0a7` (section 7, point 4).
 - **The repair** (248K, 58.1 minutes): test first, 'Unexpected method value … given receiver (Leaf asif Named)', 'Tests run: 1,  Failures: 1' on `bd7efb95b` at 10:40:42; the fix in `DottedMethodApplication.java:96-97`, `:119-138`; 'OK (5 tests)' with the three `XXX` files still failing by their own messages; the demo driver twice, 51 of 52 at its first run (`Generator2Demo`, `IntegerOverflow` on a random draw, then three clean runs alone), 52 of 52 at its second, 11:11:45 to 11:33:44 (`REPAIR-review.md`, section 2). It ran no `ant testSystem`, leaving it to the gate.
 - **The gate after the repair** (115K, 17.8 minutes): green on `151cb4126`, as section 1 gives; it named the two crash rows and called the distance "never red" (its result).
 - **The commit** (118K, 2.3 minutes): the tables, the per-site list, F-53's title and F-240's figures by `record.py set` ('0 failures'), the gather's PDF copied as `Specification/fortress.pdf` with its `historical:` line in the message (no amend; climb batch 26's process finding 5, held), the quick microGPT walk check, and the "Not pushed." paragraph. It pushed nothing and kept every worktree. It named F-240's two sentences and F-54's `#crash none` as now false, and `b9635f0a7`'s footer (its result).
@@ -154,11 +154,11 @@ Its verdict lines (`climb-batch-27/gate/summary.txt`, `# microgpt-walk`): "VERDI
 
 ### 6. The natives and the code generator after phase 4's fifth batch
 
-- **The bindings.** By the gather's count, comments struck, 341 of the one library's 443 live bindings name a helper and 102 a glue class (`RECORD.md`, "The count of the bindings"): I +16, F +9 with one binding fewer, C +1, A +2 with one fewer, W +7 with four fewer. The batch's brief planned 341 of 438; W left `FileWriteStream`'s 5 on their glue (row 926). F-32 and F-299 still read 143 and 306 of 449 on the local `main` (`facts-extract.sh F-32 F-299`), for the routing.
+- **The bindings.** By the gather's count, comments struck, 341 of the one library's 443 live bindings name a helper and 102 a glue class (`RECORD.md`, "The count of the bindings"): I +16, F +9 with one binding fewer, C +1, A +2 with one fewer, W +7 with four fewer. The batch's brief planned 341 of 438; W left `FileWriteStream`'s 5 on their glue (R-926). F-32 and F-299 still read 143 and 306 of 449 on the local `main` (`facts-extract.sh F-32 F-299`), for the routing.
 - **`Number` opened** (N; F-324): no clause, no `asFloat`, no `=`; each number type declares `asFloat` and one `=` pair per coercion, 42 declarations (N's judge, by the diff); the norm at eight types; the reflective generator's fixed choice. P-160's second step and P-165, built.
 - **`SEQV`** (E; F-326): the specification's rule in walk's value classes and in `equality.sEquiv`, the code generator's value mark, `Ratio`, `IntLiteral` and `FloatLiteral` value objects; P-168 and P-166, built.
 - **The carrier of `Any`** (A; F-328): `ilkName` and `SEQV` on the compiled helpers, answered under walk by `NativeApp`'s table; `asString` as `self.ilkName`; walk prints `ZZ32` for `Int`. P-167, built.
-- **The code generator compiles `asif`** at a receiver, at a call whose every dispatched argument is an assumption, and as a value (G; F-325), and refuses the partial call and two generic forms; row 818 narrowed. The code generator's count over the fourteen was not measured on the merged tree.
+- **The code generator compiles `asif`** at a receiver, at a call whose every dispatched argument is an assumption, and as a value (G; F-325), and refuses the partial call and two generic forms; R-818 narrowed. The code generator's count over the fourteen was not measured on the merged tree.
 - **What the zero rests on now.** The count's 0 and the distance's 0, but the distance's check of `value object Char` crashed (section 7, point 6), so its zero does not hold that declaration's body, `Char`'s 41 helper bindings among it.
 
 ### 7. The points the coordinator asked for
@@ -220,7 +220,7 @@ As in `reviews/batch-26-review.md`. For each rung I read its commit on `main` an
 
 - **Rung F, the floats' natives (P-162, P-165): in the spirit,** with split 7.
 - **Rung N, `Number` opened and emptied (P-160's second step, P-165): in the spirit,** with splits 2 and 3; checked by no skeptic.
-- **Rung G, `asif` in the code generator (row 818): in the spirit,** with split 6.
+- **Rung G, `asif` in the code generator (R-818): in the spirit,** with split 6.
 - **Rung E, what `SEQV` means (P-168, P-166): in the spirit,** with split 5.
 - **Rung I, the integers' shifts and powers (P-162, P-58): in the spirit,** with split 8.
 - **Rung A, the carrier of `Any` (P-167): in the spirit,** with split 4.
@@ -231,23 +231,23 @@ As in `reviews/batch-26-review.md`. For each rung I read its commit on `main` an
 
 ### Where the text, the brief or the principles split
 
-**1. `FileWriteStream` stays on its glue (rung W; row 926).** P-164 has "the five I/O objects become plain Fortress objects", the writer side, "with `stdOut`", first; the record's rung W listed `FileWriteStream` among its objects (`CLIMB-BATCH-27.md`, rung W). Walk builds every object of a `native component` through a glue class of its name (`interpreter/env/CUWrapper.java:122`, `BuildNativeEnvironment.java:99-150`), so `FileWriteStream` cannot hold its Java writer in a field while `File` stays native; W left its 5 bindings and fork W5 to the reader rung, and the count landed at 341 of 443, not the brief's 341 of 438. W.worker.1 and W.skeptic.1, PLAN item 69. No default on record.
+**1. `FileWriteStream` stays on its glue (rung W; R-926).** P-164 has "the five I/O objects become plain Fortress objects", the writer side, "with `stdOut`", first; the record's rung W listed `FileWriteStream` among its objects (`CLIMB-BATCH-27.md`, rung W). Walk builds every object of a `native component` through a glue class of its name (`interpreter/env/CUWrapper.java:122`, `BuildNativeEnvironment.java:99-150`), so `FileWriteStream` cannot hold its Java writer in a field while `File` stays native; W left its 5 bindings and fork W5 to the reader rung, and the count landed at 341 of 443, not the brief's 341 of 438. W.worker.1 and W.skeptic.1, PLAN item 69. No default on record.
 
 **2. N landed with no skeptic (rung N).** Its skeptic's transcript is empty and its result is in no journal line (section 7, point 2); its judge read the diff and let the rung stand, leaning on the merged tree's gate for "the tests, the two stages and the demos" (the judge's result). The demos then stopped on N's change (split 3), and the merged tree's distance crashed in another rung's declaration (split 10). N's own stages and suites ran: count 1 and distance 2 at F's two sites, 'OK (63 tests)' for `ReflectiveQuickCheckTest` (its report). N's reserved point, `CoercionOverloadRungC` refused after at the Meet Rule, was respelled (N.judge.2, `PLAN.md:683`). Default: as landed.
 
-**3. `turnersParaffins0` and P-79 (rung N, the repair).** N's pairs of `=` made `ZZ32`'s `=` overloaded (`Library/FortressLibrary.fss:776-780`), and walk could not call an overloaded method on an assumed receiver (row 921), so the demo, which writes `0 asif ZZ32` (`ProjectFortress/demos/turnersParaffins0.fss:403-408`), stopped. The judge took P-79's "made to run again once the feature is built" over a respelling of a correct demo, and the repair built the feature in walk (`DottedMethodApplication.java:96-97`, `:119-138`) by the specification's reading of a type assumption (`type-annotation.tex:42-53`). Row 919 stays open: under walk the assumption outlives its call inside the varargs tuples of `Map.fsi:100`, since `NonPrimitive.java:117-126` strips only top-level arguments (judge.1, `PLAN.md:694`). Default: as landed.
+**3. `turnersParaffins0` and P-79 (rung N, the repair).** N's pairs of `=` made `ZZ32`'s `=` overloaded (`Library/FortressLibrary.fss:776-780`), and walk could not call an overloaded method on an assumed receiver (R-921), so the demo, which writes `0 asif ZZ32` (`ProjectFortress/demos/turnersParaffins0.fss:403-408`), stopped. The judge took P-79's "made to run again once the feature is built" over a respelling of a correct demo, and the repair built the feature in walk (`DottedMethodApplication.java:96-97`, `:119-138`) by the specification's reading of a type assumption (`type-annotation.tex:42-53`). R-919 stays open: under walk the assumption outlives its call inside the varargs tuples of `Map.fsi:100`, since `NonPrimitive.java:117-126` strips only top-level arguments (judge.1, `PLAN.md:694`). Default: as landed.
 
-**4. `match` over any `String` (rung A).** The coordinator's rider of 2026-11-07 added an overload of `match` over `String` (`Library/FortressLibrary.fss:4718-4722`), outside P-167's three natives, which closes row 916; in the library's `typecase` form of F-299. Default: as landed, on the record as the rider (`RECORD.md`, rung A's provenance).
+**4. `match` over any `String` (rung A).** The coordinator's rider of 2026-11-07 added an overload of `match` over `String` (`Library/FortressLibrary.fss:4718-4722`), outside P-167's three natives, which closes R-916; in the library's `typecase` form of F-299. Default: as landed, on the record as the rider (`RECORD.md`, rung A's provenance).
 
-**5. Strings as reference objects (rung E).** By P-168 two strings of one text built apart are not `SEQV`, so a value with no `=` of its own that holds a string, a tuple of four or more or a value object, is not `=` to an equal one built apart (E's revival change; row 923, the tuples of four or more). P-168 says so; the consequence is named and has its row. Default: as landed.
+**5. Strings as reference objects (rung E).** By P-168 two strings of one text built apart are not `SEQV`, so a value with no `=` of its own that holds a string, a tuple of four or more or a value object, is not `=` to an equal one built apart (E's revival change; R-923, the tuples of four or more). P-168 says so; the consequence is named and has its row. Default: as landed.
 
 **6. The partial call and the generic forms (rung G).** A dispatched call with only some arguments under an assumption is refused, 'Can't compile a dispatched call whose arguments are not all type assumptions', and the generic method and the overloaded generic function under an assumption are refused with their own messages (skeptic G's defect fix `dad6b664d`); the specification reads them all. Items 71 and 72.
 
-**7. Values that move under walk (rung F).** `printThreadInfo(3)` prints `3.0`; a `QQ`, `ZZ64`, `NN32`, `NN64` or `ZZ` argument of `random`, `atan2` or `Float`'s `^` at a non-integer exponent is refused at the call; `flatConcat` past U+FFFF keeps the low 16 bits (F's points). P-165 gives the first two ("the program writes the conversion"); the third is row 915's. Default: as landed.
+**7. Values that move under walk (rung F).** `printThreadInfo(3)` prints `3.0`; a `QQ`, `ZZ64`, `NN32`, `NN64` or `ZZ` argument of `random`, `atan2` or `Float`'s `^` at a non-integer exponent is refused at the call; `flatConcat` past U+FFFF keeps the low 16 bits (F's points). P-165 gives the first two ("the program writes the conversion"); the third is R-915's. Default: as landed.
 
 **8. Ten helpers, and the narrow exponents (rung I).** I wrote ten new helpers, not the plan's nine, and gave `NN32`'s and `NN64`'s powers a `ZZ32` exponent, not the prelude's own type, so that a signed exponent reaches the helper's test of its sign (I.worker.1 and I.worker.2, `PLAN.md:684`, told). Every value of the walk guard is the glue's. Default: as landed.
 
-**9. The parser's two new gaps (rung C; rows 924, 925).** A character past U+FFFF written as itself is refused, and eleven of the parser's own short names, as `'BETA'`, are refused as character literals (C.worker.1 and C.skeptic.2, `PLAN.md:685-686`). Default: as landed.
+**9. The parser's two new gaps (rung C; R-924, R-925).** A character past U+FFFF written as itself is refused, and eleven of the parser's own short names, as `'BETA'`, are refused as character literals (C.worker.1 and C.skeptic.2, `PLAN.md:685-686`). Default: as landed.
 
 **10. C's binding without a completed check (rung C; by reading).** P-58 has the compiled checker check a moved binding from the step that moves it. C ran neither stage for the disk, and the gate's distance crashed in the declaration that holds C's binding (section 7, point 6). The binding's helper signature is the base's, `charToExprString(int)`, beside 40 bindings of `Char` already on `simpleChar` (`git show ed8652dc0:…/simpleChar.java`; the base's `FortressBuiltin.fss:611-723`), so its check is likely clean, but no run shows it. Finding A.
 
@@ -257,15 +257,15 @@ As in `reviews/batch-26-review.md`. For each rung I read its commit on `main` an
 
 **Rung N, `a97d60dc6`.** `Number` declares nothing (`Library/FortressLibrary.fss:380-381`, `.fsi:288`); nine `asFloat` api lines; 21 coercions each a pair of `=`; the norm at eight types (`:2653-2660`); the reflective generator's fixed choice (`Library/ReflectiveQuickCheck.fss:33-42`); the specification's sentence and an Appendix I entry (`Specification/basic-lib/numbers.tex:46-54`; `changes.tex:2737-2800`). Standard 1: the specification gives `Number` no clause and grounds no `asFloat` on it (P-165's why). Standard 2: the team's compiler prelude's `Number`, with nothing in it (`CompilerBuiltin.fss:510-511`). Standard 3: P-160's second step and P-165 whole; split 2.
 
-**Rung G, `8caa399e8`.** The code generator compiles a type assumption at a receiver (the assumed trait's static body), at a call whose every dispatched argument is an assumption, and as a value (`CodeGen.java:6407-6592` and the sites in N's points), the partial call and the generic forms refused. Standard 1: `type-annotation.tex`, "Type Assumption". Standard 2: the team's own `Compiled80.fss:15` waited on it, and the library writes 21 lines of `asif` (`grep -c ' asif ' Library/*.fss`). Standard 3: row 818 narrowed; forks G1 to G3; rows 919 to 922 file walk's departures with `XXX` tests.
+**Rung G, `8caa399e8`.** The code generator compiles a type assumption at a receiver (the assumed trait's static body), at a call whose every dispatched argument is an assumption, and as a value (`CodeGen.java:6407-6592` and the sites in N's points), the partial call and the generic forms refused. Standard 1: `type-annotation.tex`, "Type Assumption". Standard 2: the team's own `Compiled80.fss:15` waited on it, and the library writes 21 lines of `asif` (`grep -c ' asif ' Library/*.fss`). Standard 3: R-818 narrowed; forks G1 to G3; R-919, R-920, R-921, R-922 file walk's departures with `XXX` tests.
 
-**Rung E, `598331c0d`.** Walk's `seqv` in eleven value classes and `FTypeObject` by the rule, the compiled `equality.sEquiv` with the code generator's value mark (`CodeGen.java:4522-4529`), `Ratio`, `IntLiteral` and `FloatLiteral` declared `value`, the lists of `objects.tex:39-63` revised with entry `revival-object-kinds` (`changes.tex:3935-4017`). Standard 1: `objects.tex:433-454` read as written. Standard 2: the library's own `value` declarations. Standard 3: P-168 and P-166, the `CC64` test on both paths (`tests/ValueObjectCC64Walk.fss`, `compiler_tests/StrictEquivalenceRuleCompiled.fss`); rows 113 and 906 to 911 closed but 908, narrowed to the prelude.
+**Rung E, `598331c0d`.** Walk's `seqv` in eleven value classes and `FTypeObject` by the rule, the compiled `equality.sEquiv` with the code generator's value mark (`CodeGen.java:4522-4529`), `Ratio`, `IntLiteral` and `FloatLiteral` declared `value`, the lists of `objects.tex:39-63` revised with entry `revival-object-kinds` (`changes.tex:3935-4017`). Standard 1: `objects.tex:433-454` read as written. Standard 2: the library's own `value` declarations. Standard 3: P-168 and P-166, the `CC64` test on both paths (`tests/ValueObjectCC64Walk.fss`, `compiler_tests/StrictEquivalenceRuleCompiled.fss`); R-113 and R-906, R-907, R-908, R-909, R-910, R-911 closed but 908, narrowed to the prelude.
 
 **Rung I, `0122a399a`.** The 16 shifts and powers over `AnyIntegral` convert in Fortress and call public bare bindings at narrow headers on five existing and ten new helpers (`Library/FortressLibrary.fsi:537-543`, `:601-607`, `:670-676`, `:735-747`; `FortressBuiltin.fsi:172-178`). Standard 2: the prelude's narrow headers (`CompilerBuiltin.fss:736-737`, `:647-648`, `:744`, `:809`, `:878`). Standard 3: P-162 with P-58, P-69 and P-153; split 8.
 
 **Rung A, `5ae581c4a`.** `ilkName` on `stringOps.typeName` and `SEQV` on `equality.sEquiv`, which walk's loader answers from its table (`NativeApp.java:41-53`, `:209-210`); `asString` as `self.ilkName` (`FortressBuiltin.fss:40`); the ilk printed by the trait, `ZZ32` for `Int`, also inside static arguments (`ObjectPrims.java:46-105`); 48 lines of two tests respelled. Standard 3: P-167 at options (c) and (e1); P-58's walk half bent for the two names, as P-167 says; split 4.
 
-**Rung C, `fc860b655`.** `simpleChar.charToExprString` completed (`simpleChar.java:21-48`), walk's binding moved onto it (`FortressBuiltin.fss:665`), the parser's choices of hexadecimal digits longer first (`Literal.rats:460-466`), the list of character-literal forms revised with an Appendix I entry (`lexical-structure.tex:867-870`, `:882-887`). Standard 2: Steele's helper and parser rule, one commit (`c2c769094`). Standard 3: P-163 whole, row 861 closed `--settled`; splits 9 and 10.
+**Rung C, `fc860b655`.** `simpleChar.charToExprString` completed (`simpleChar.java:21-48`), walk's binding moved onto it (`FortressBuiltin.fss:665`), the parser's choices of hexadecimal digits longer first (`Literal.rats:460-466`), the list of character-literal forms revised with an Appendix I entry (`lexical-structure.tex:867-870`, `:882-887`). Standard 2: Steele's helper and parser rule, one commit (`c2c769094`). Standard 3: P-163 whole, R-861 closed `--settled`; splits 9 and 10.
 
 **Rung W, `c21780408`.** `JavaBufferedWriter` and `FileNotFoundException` in `FortressLibrary` (`Library/FortressLibrary.fsi:1251-1271`), walk's carrier by name (`StaticNativeApp.java`), the checker's two table entries (`NamingCzar.java:490-491`), `stdOut`, `stdErr`, `Writer` and `BufferedWriter` as plain objects over `fileOps` helpers (`Library/FortressLibrary.fss:1878-1897`; `fileOps.java:86-94`). Standard 2: the team's later `BirdyLib` `FileReadStream`, an object over a Java-backed value in a field. Standard 3: P-164's writer side but `FileWriteStream` (split 1).
 
@@ -280,11 +280,11 @@ The record put one question to him, Question 1, the scope, at its default (a), t
 The results that stand on a reading he has not confirmed:
 - **The distance's 0** does not cover `value object Char` (split 10; finding A).
 - **N's landing** rests on its judge's reading of the diff, with no skeptic (split 2).
-- **Row 919 open** after the repair: walk's assumption outlives its call (judge.1, told).
+- **R-919 open** after the repair: walk's assumption outlives its call (judge.1, told).
 
 ### The global questions
 
-- **Promised against landed.** Eight of ten rungs: `Number` opened, `SEQV` by the rule, the carrier of `Any`, `asif` compiled, the integers' 16 and the floats' ten, `Char`'s text, the writer objects but `FileWriteStream`; 14 rows closed. Not landed: S (`System`'s two onto `stringOps`, row 895) and T (row 733). Beyond the plan: rows 918 to 928, the repair of row 921.
+- **Promised against landed.** Eight of ten rungs: `Number` opened, `SEQV` by the rule, the carrier of `Any`, `asif` compiled, the integers' 16 and the floats' ten, `Char`'s text, the writer objects but `FileWriteStream`; 14 rows closed. Not landed: S (`System`'s two onto `stringOps`, R-895) and T (R-733). Beyond the plan: R-918, R-919, R-920, R-921, R-922, R-923, R-924, R-925, R-926, R-927, R-928, the repair of R-921.
 - **The record's premises that failed:** the disk's room (206M a worktree, section 7, point 2); `FileWriteStream` plain while `File` is native (split 1); "about 9 new helpers" (split 8); the manifest's order (gather.1); the cost and time; and the gather's "None holds the push".
 - **Built twice: nothing.** Seven files are shared by two or more rungs, each rung at its own declarations (`RECORD.md`, "The rungs applied"); no conflict.
 - **The library's way: yes for each,** with the team's own pairs, headers and forms as above.
@@ -306,7 +306,7 @@ A. **The distance's two new crash rows, before the push, and P-39's report-only 
 
 B. **`b9635f0a7`'s footer against his decision of 11-07** (`HELD.md:32`, "no model name"; section 7, point 4).
    - (a) Push as is, and record the slip with the batch. Cost: one commit on `origin` with "Claude Opus 5.5"; rung I's four and skeptic C's two are on `origin` already, on their `wip/` branches.
-   - (b) Reword it before the push: rewrite the message of `b9635f0a7` and replay its five descendants without an interactive rebase (`git filter-branch --msg-filter` or `git rebase --exec` over `b9635f0a7^..main`). Cost: six new hashes (`b9635f0a7` and its five descendants, `bd7efb95b`, `4445d848b`, `151cb4126`, `29e52a3dc`, `a2f0b5cf2`), and every citation of them rewritten: `RECORD.md`, `REPAIR-review.md`, row 921's close in the ledger and its history, and `FACTS-history.md` (`grep -rl` over `explorations/`), with this review.
+   - (b) Reword it before the push: rewrite the message of `b9635f0a7` and replay its five descendants without an interactive rebase (`git filter-branch --msg-filter` or `git rebase --exec` over `b9635f0a7^..main`). Cost: six new hashes (`b9635f0a7` and its five descendants, `bd7efb95b`, `4445d848b`, `151cb4126`, `29e52a3dc`, `a2f0b5cf2`), and every citation of them rewritten: `RECORD.md`, `REPAIR-review.md`, R-921's close in the ledger and its history, and `FACTS-history.md` (`grep -rl` over `explorations/`), with this review.
 
    Default: none on record for a slip found before a push. Proposed (mine): (a), with process finding 5 so that it does not recur.
 
@@ -342,9 +342,9 @@ From the journal's results and each branch: 9 fix commits, one a defect, none co
 
 | Rung | Fix commits | Defects of the change | Test first, from the record's points |
 |---|---|---|---|
-| F | `0cb8f625d` (the brackets' guards gain the infinities), `a3b932fc4` (row 897's three defects, row 915's site, the helper's lines) | 0 | 'Tests run: 2,  Failures: 2' ('names no static helper … doublePowFloat'), then 'OK (6 tests)' |
+| F | `0cb8f625d` (the brackets' guards gain the infinities), `a3b932fc4` (R-897's three defects, R-915's site, the helper's lines) | 0 | 'Tests run: 2,  Failures: 2' ('names no static helper … doublePowFloat'), then 'OK (6 tests)' |
 | N | none: its skeptic did not run | not checked | `NumberEqualityOwnTypeWalk` FAIL on the base, OK after; `ReflectiveQuickCheckTest` 'Stack overflow …' then 'OK (63 tests)' |
-| G | `dad6b664d` (the assumption dropped where a call carries static arguments; the generic forms refused), `60c468612` (row 818's line, NEW-G-4) | 1 | 'Tests run: 5,  Failures: 4', then 'OK (5 tests)' |
+| G | `dad6b664d` (the assumption dropped where a call carries static arguments; the generic forms refused), `60c468612` (R-818's line, NEW-G-4) | 1 | 'Tests run: 5,  Failures: 4', then 'OK (5 tests)' |
 | E | `623277683` (the Effect of `revival-object-kinds`) | 0 | 'Tests run: 4,  Failures: 3' and 'FAIL:  two ZZ32 3s', then 'OK (4 tests)' |
 | I | `ac7dedc08` (record.md's finding 5) | 0 | 'FAILURES!!! Tests run: 2, Failures: 2', then 'OK (2 tests)' |
 | A | `84135bf0e` (the test's citations, the report's lines) | 0 | 'Tests run: 3, Failures: 3', then 'OK (4 tests)' |
@@ -352,7 +352,7 @@ From the journal's results and each branch: 9 fix commits, one a defect, none co
 | W | `1f34e66e3` (three corrections; NEW-W-3) | 0 | 'FileNotFoundException is undefined.', then 'OK (1 test)' |
 
 - Against the batches before: 26 made 2 with 0 defects, 25 7 with 0, 24 18 with 0, 23 4 with 0, 22c 14 with 1.
-- The skeptics found three of the eleven new rows (922, 925, 928) and G's defect. G's is the first defect of a change that a skeptic fixed since climb batch 22c.
+- The skeptics found three of the eleven new rows (R-922, R-925, R-928) and G's defect. G's is the first defect of a change that a skeptic fixed since climb batch 22c.
 - I read the order of test and fix from the record's points and the skeptics' verdicts, not from the transcripts' times.
 
 ### The merged-diff review
@@ -374,7 +374,7 @@ From the journal's results and each branch: 9 fix commits, one a defect, none co
 ### Refusals by the harness and the tools
 
 - **No permission refusal, no `sleep` refused** (`errs.py`: 29 error results, of which 10 are a `wait_for` cap of 240 s, one the disk, rung T's 'unable to write file', and the rest a test, a probe or a tool that failed as its caller expected, such as `ledger.py check` on a placeholder row; rung S's calls, all refused for the disk, are in records that do not parse).
-- **Rows refused for length:** the repair's note to row 919, 'does not fit; with it the notes have -76 characters left of 700' (10:45:50); it went in shorter.
+- **Rows refused for length:** the repair's note to R-919, 'does not fit; with it the notes have -76 characters left of 700' (10:45:50); it went in shorter.
 - **One structured result refused for its schema** (skeptic F's `fixes[1].kind`, 09:00:33), given again.
 - **One `git rm --cached` of the gather refused** ('staged content different from both the file and the HEAD', 09:45:10), done again.
 
@@ -411,8 +411,8 @@ The rows of B24 to B26 are `reviews/batch-26-review.md`'s, which holds B20 to B2
 3. The machine block's proxy line: held.
 4. A briefing read in part: held; every worker read each part in its own call.
 5. The commit stage's amend for the PDF's line: held; the line was in the message.
-6. Row writes refused for length: met once (the repair's note to row 919).
-7. The gather's walk tests run twice: held (its two runs of row 925's test are by design).
+6. Row writes refused for length: met once (the repair's note to R-919).
+7. The gather's walk tests run twice: held (its two runs of R-925's test are by design).
 8. A count run before the last code change: held; rung I ran both stages again after its last change.
 
 ### Process findings
@@ -435,19 +435,19 @@ Numbered on from `batch-26-review.md`'s 932.
 
 Found inside the batch:
 - **The planner's text wrong, caught before landing:**
-  - 933, `FileWriteStream` plain while `File` stays native (rung W; row 926);
+  - 933, `FileWriteStream` plain while `File` stays native (rung W; R-926);
   - 934, the brief's 341 of 438, landed 341 of 443 (rung W);
   - 935, "about 9 new helpers", ten (I.worker.1);
   - 936, the manifest's order, which met a cycle with the shared files (gather.1).
 - **A defect of a change, caught before landing:**
   - 937, G's assumption dropped where a call carries static arguments (skeptic G, `dad6b664d`);
-  - 938, N's pairs of `=` with walk's row 921, which stopped `turnersParaffins0` (the gather's demos, the review, the repair `4445d848b`).
+  - 938, N's pairs of `=` with walk's R-921, which stopped `turnersParaffins0` (the gather's demos, the review, the repair `4445d848b`).
 - **A test that reached too little:** 939, F's brackets' guards without the infinities (skeptic F, `0cb8f625d`).
-- **A defect without its home:** 940, rows 922, 925 and 928 (the skeptics of G, C and W).
+- **A defect without its home:** 940, R-922, R-925 and R-928 (the skeptics of G, C and W).
 - **Sentences and citations made wrong and not listed:**
   - 941, the Effect of `revival-object-kinds` (skeptic E, `623277683`);
   - 942, citations of rungs F, A, C, I and W (`a3b932fc4`, `84135bf0e`, `bcaf61e27`, `ac7dedc08`, `1f34e66e3`);
-  - 943, rung N's `revival-asfloat` effect on row 909, which rung E's code changed (the gather);
+  - 943, rung N's `revival-asfloat` effect on R-909, which rung E's code changed (the gather);
   - 944, five rows and two FACTS entries re-anchored to `main`'s lines (the review, `ecccddeab`).
 - **The record's premises:** 945, the disk's room, 206M a worktree; 946, the cost and time estimates.
 - **Process:**
@@ -455,7 +455,7 @@ Found inside the batch:
   - 948, the journal's broken line and lost records;
   - 949, the relayed request's eleven items and the review's edit of the held list;
   - 950, the footer of `b9635f0a7`, with rung I's and skeptic C's on their branches;
-  - 951, the repair's note to row 919 refused for length;
+  - 951, the repair's note to R-919 refused for length;
   - 952, the gather's "None holds the push".
 
 Found by this review: 953, the distance's crash rows, not flagged (section 7, point 6); 954, F-54, F-281 and F-288 made false, and F-53's "last landed" (finding C); 955, F-32 and F-299 stale on the local `main`, and PLAN's "Where we stand" against F-53 (findings D and E); 956, the commit stage's footer check, report-only and read as the identifier rule (process finding 5); 957, the relay's mechanism (process finding 1); 958, `bd7efb95b` in the batch's window (process finding 7); 959, `batch-measures.py` skipping a transcript with no meta file; 960, the preparation's resumes, 0.83M; 961, three skill sentences outside the gather's list (Part 3, 5 to 7).
@@ -468,13 +468,13 @@ The sentences of the skills that the batch made false, from `RECORD.md`'s "Left 
 
 **False, on the gather's list:**
 1. **`fortress-repo`, `references/interpreter.md:93-96`,** "Walk carries each declared type of a helper's binding in one Java type:", whose list lacks the writer trait. Ground: F-330; P-164; rung W's report, line 120. Proposed, a new item: "`JavaBufferedWriter`, the library's trait, in `FortressBufferedWriter`, through a private native object below it;".
-2. **`references/tests-writing.md:32`,** "Otherwise they compare by identity (ledger row 807).", false for a value object, which compares field by field. Ground: F-326; P-168. Proposed: "Otherwise they compare by `SEQV`: a value object field by field, any other object by identity (ledger row 807; P-168)."
+2. **`references/tests-writing.md:32`,** "Otherwise they compare by identity (ledger R-807).", false for a value object, which compares field by field. Ground: F-326; P-168. Proposed: "Otherwise they compare by `SEQV`: a value object field by field, any other object by identity (ledger R-807; P-168)."
 3. **`references/compiler.md:62`,** "The `value` modifier has no effect on the representation.": the class now carries a mark interface, which `equality.sEquiv` reads. Ground: F-326; `CodeGen.java:4522-4529`. Proposed: "The `value` modifier gives the object's class a mark interface, which the compiled `SEQV` reads; its fields are unchanged."
-4. **`references/compiler.md:36-44`, "What the compiled path cannot compile yet",** incomplete: the code generator now compiles a type assumption and refuses three of its forms. Ground: F-325; row 818 as narrowed. Proposed, after the local functions: "It compiles a type assumption `e asif T` at a dotted call's receiver, at a call whose every dispatched argument is an assumption, and as a value. It refuses a dispatched call with an assumption at only some of its arguments, 'Can't compile a dispatched call whose arguments are not all type assumptions', and a generic method or an overloaded generic function under an assumption, each with its `XXX` test (ledger row 818)."
+4. **`references/compiler.md:36-44`, "What the compiled path cannot compile yet",** incomplete: the code generator now compiles a type assumption and refuses three of its forms. Ground: F-325; R-818 as narrowed. Proposed, after the local functions: "It compiles a type assumption `e asif T` at a dotted call's receiver, at a call whose every dispatched argument is an assumption, and as a value. It refuses a dispatched call with an assumption at only some of its arguments, 'Can't compile a dispatched call whose arguments are not all type assumptions', and a generic method or an overloaded generic function under an assumption, each with its `XXX` test (ledger R-818)."
 
 **Incomplete, made so by the batch, not on the list:**
 5. **`references/compiler.md:174`,** "The count stage takes `<out-file> <scratch>` and about 150 seconds, more under load.": about 80 s at this gate and about 180 s at the one before (F-240). Proposed: "about 80 to 180 seconds at the recent gates (F-240), more under load".
-6. **`references/revival-changes.md:80`,** "but a generic instantiates at the class: `Box[\Int\]` is not `Box[\ZZ32\]` (row 364)": still true, but walk now prints the class by its trait, so the box prints `Box[\ZZ32\]` (P-167; F-328; row 364 as rewritten, "`Cell(3)` prints `Cell[\ZZ32\]` but is a `Cell[\Int\]`"). For the orientation update's section "Numbers", which also has no sentence yet for P-165's pairs of `=` or P-168's `SEQV`; F-324, F-326 and F-328 bring them to its update.
+6. **`references/revival-changes.md:80`,** "but a generic instantiates at the class: `Box[\Int\]` is not `Box[\ZZ32\]` (R-364)": still true, but walk now prints the class by its trait, so the box prints `Box[\ZZ32\]` (P-167; F-328; R-364 as rewritten, "`Cell(3)` prints `Cell[\ZZ32\]` but is a `Cell[\Int\]`"). For the orientation update's section "Numbers", which also has no sentence yet for P-165's pairs of `=` or P-168's `SEQV`; F-324, F-326 and F-328 bring them to its update.
 7. **`cloud-container`, `references/machine.md:14`,** "Temporary files that the work never deletes fill it. In this repository, they are mostly the parser's folders in `/tmp`.": this batch filled it with each worktree's `ProjectFortress/test-caches` (about 480M after `ant testQuick`) and `tmp/`, the main tree's `tmp/` of earlier gates, the pip and uv caches under `/root/.cache` and the git object store (section 7, point 2). For the coordinator's own skill writer, since the record-landing workflow's writer brings `fortress-repo` alone.
 
 **A copy of the relayed sentence, for the writer:** `fortress-repo`, `references/sources.md:1072`, "since the harness refuses it from this container": 'a', not 'this', at his word of 06:31 (judge.2 of the review's judge; `PLAN.md:693`).
@@ -501,24 +501,24 @@ Checked against the local `main` at `a2f0b5cf2`: the gather's PLAN entries (`0fe
 ### The list for the record-landing workflow, one line each with its home
 
 **Rows the batch filed or rewrote, open:**
-- Row 918 (N; the checker over the one library accepts a program trait's `+` beside the library's array operators): item 70 (`PLAN.md:146`).
-- Row 919 (G, noted by the repair; walk's assumption outlives its call): judge.1 (`PLAN.md:694`), told; its fix has no line: with walk's other `asif` rows.
-- Row 920 (G; walk cannot take apart a tuple under an assumption): no PLAN line; beside row 919.
-- Row 922 (G's skeptic; walk stops at a generic method on an assumed receiver): no PLAN line; item 72 holds the code generator's generic forms only; a line beside it.
-- Row 923 (E; a tuple of four or more compares by the fallback `SEQV`): no PLAN line; a line with the tuples' `=`, beside E.worker.2 (`PLAN.md:691`).
-- Rows 924 and 925 (C; the parser's two gaps): C.worker.1 and C.skeptic.2 (`PLAN.md:685-686`).
-- Row 926 (W; `FileWriteStream` native while `File` is): item 69 (`PLAN.md:142`).
-- Row 927 (W; a `Char` past U+FFFF through a `Writer` keeps its low 16 bits): no PLAN line; with rows 872 and 915, the U+FFFF family (phase 4's natives line, "The families that wait on a known obstacle").
-- Row 928 (W's skeptic; a program's object below `JavaBufferedWriter`): W.skeptic.4 (`PLAN.md:689`).
+- R-918 (N; the checker over the one library accepts a program trait's `+` beside the library's array operators): item 70 (`PLAN.md:146`).
+- R-919 (G, noted by the repair; walk's assumption outlives its call): judge.1 (`PLAN.md:694`), told; its fix has no line: with walk's other `asif` rows.
+- R-920 (G; walk cannot take apart a tuple under an assumption): no PLAN line; beside R-919.
+- R-922 (G's skeptic; walk stops at a generic method on an assumed receiver): no PLAN line; item 72 holds the code generator's generic forms only; a line beside it.
+- R-923 (E; a tuple of four or more compares by the fallback `SEQV`): no PLAN line; a line with the tuples' `=`, beside E.worker.2 (`PLAN.md:691`).
+- R-924 and R-925 (C; the parser's two gaps): C.worker.1 and C.skeptic.2 (`PLAN.md:685-686`).
+- R-926 (W; `FileWriteStream` native while `File` is): item 69 (`PLAN.md:142`).
+- R-927 (W; a `Char` past U+FFFF through a `Writer` keeps its low 16 bits): no PLAN line; with R-872 and R-915, the U+FFFF family (phase 4's natives line, "The families that wait on a known obstacle").
+- R-928 (W's skeptic; a program's object below `JavaBufferedWriter`): W.skeptic.4 (`PLAN.md:689`).
 - Rewritten: 596 and 551 (N), 908 (E, narrowed to the prelude), with no PLAN line: 908 goes with the prelude at the switch-over (P-38), 596 and 551 with their own homes in the ledger; 818 (G): item 71; 441 and 442 (I): the integers' rung line, built (below); 321 and 364 (A): A.worker.2 (`PLAN.md:690`) and their lines at `PLAN.md:67`, `:258`, `:557`.
 - **New row owed:** the distance's crash in `value object Char` (finding A), `ledger.py add`, with its tree and its two rows quoted.
 
-**Rows closed** (434, 897, 113, 909, 910, 911, 906, 907, 861, 898, 899, 903 and 916 by `bb00aef89`; 921 by `151cb4126`): each PLAN mention, where it has one, to `PLAN-history.md` (row 921's in item 73, answered).
+**Rows closed** (434, 897, 113, 909, 910, 911, 906, 907, 861, 898, 899, 903 and 916 by `bb00aef89`; 921 by `151cb4126`): each PLAN mention, where it has one, to `PLAN-history.md` (R-921's in item 73, answered).
 
 **Record defaults the batch took, each to a review-queue entry as climb batch 24's routing wrote them** (`review-queue.md` holds none of this batch's: `grep -n 'batch 27'` prints nothing):
 - Question 1 at (a), ten rungs, at his advance go of 05:54 on 11-07; landed eight: with item 68.
 - The forks of each rung at their defaults (`CLIMB-BATCH-27.md`, section 3, "Forks the batch takes, none consequential"): one entry per rung, default as landed; W5 moved with `FileWriteStream` (item 69).
-- The coordinator's rider on `match` over `String`, which closed row 916: one line, default as landed.
+- The coordinator's rider on `match` over `String`, which closed R-916: one line, default as landed.
 
 **Items for the curator:**
 - In PLAN: items 68 to 73 under "Pavol's answers" (`PLAN.md:134-148`), and the lines under "Climb batch 27, listed for his review" (`PLAN.md:679-696`), as `RECORD.md`, "Items for the curator", gives them; item 73 answered.
@@ -530,11 +530,11 @@ Checked against the local `main` at `a2f0b5cf2`: the gather's PLAN entries (`0fe
 - Phase 4 has no line for climb batch 27: one line, landed at the pushed head, with this review.
 - Phase 4's lines that the batch built: P-160's second step; the curator's `CC64` stress test; the integers' rung; the floats' rung; `Char`'s rung; N4's writer rung, but `FileWriteStream`, which goes to the reader rung's line. Each to history.
 - The natives line's counts (449, 143, 306) and its N1 and N2 line: 443, 102, 341.
-- The code generator's line (F-34's 38 in 10 kinds): row 818 narrowed by G, the merged tree unmeasured.
-- Item 64 (row 895, `System`'s two natives): stays, since rung S did not run.
+- The code generator's line (F-34's 38 in 10 kinds): R-818 narrowed by G, the merged tree unmeasured.
+- Item 64 (R-895, `System`'s two natives): stays, since rung S did not run.
 
 **POSITIONS:**
-- P-160, P-163, P-164, P-165 and P-168 state as to come what the batch built ("Then the clause is removed", "closes with `--settled` when this lands", "The writer side, with `stdOut`, moves before the reader side", "climb batch 27's rung chooses its form", "The rung's first test is a program with a `value object CC64`"). His text; the record writer under his rule of 2026-10-31, named to him. P-164's writer side stands open for `FileWriteStream` (row 926).
+- P-160, P-163, P-164, P-165 and P-168 state as to come what the batch built ("Then the clause is removed", "closes with `--settled` when this lands", "The writer side, with `stdOut`, moves before the reader side", "climb batch 27's rung chooses its form", "The rung's first test is a program with a `value object CC64`"). His text; the record writer under his rule of 2026-10-31, named to him. P-164's writer side stands open for `FileWriteStream` (R-926).
 - P-39: finding A, (i) or (ii), is his.
 
 **The skill sentences:** Part 3's seven and the copy at `sources.md:1072`, through the record-landing workflow's skill update; the `cloud-container` one by the coordinator's own writer.

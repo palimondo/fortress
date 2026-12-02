@@ -9,11 +9,11 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and in its `
 
 **Decided:** A type parameter written with no `extends` clause is bounded by `Any`, the top type, and not by `Object`. The reason is that `Any` includes tuples, functions and `()`, which `Object` excludes, and the library needs generics instantiated at tuples (for example an array whose index type is the pair `(ZZ32,ZZ32)`).
 
-**Applies:** To every type parameter declared without a bound, in the language as specified and in both paths. The specification already says `Any`, with a callout noting that the Working Draft of February 2011 said `Object`. Limit: the compiled path does not follow it yet. It bounds such a parameter by `Object`, so it refuses any generic instantiated at a tuple type (ledger row 412). This matches `compiler.md`, "Traps of the compiled path".
+**Applies:** To every type parameter declared without a bound, in the language as specified and in both paths. The specification already says `Any`, with a callout noting that the Working Draft of February 2011 said `Object`. Limit: the compiled path does not follow it yet. It bounds such a parameter by `Object`, so it refuses any generic instantiated at a tuple type (ledger R-412). This matches `compiler.md`, "Traps of the compiled path".
 
 **Requires:** Treat `Any` as the bound in walk, the library and the specification. Do not "fix" the specification back to `Object`. On the compiled path, expect a generic at a tuple type to be refused until this is fixed. Do not work around it by narrowing the library's tuple-indexed containers.
 
-**Unfinished:** The compiled path's bound (`Object` to `Any`), ledger row 412.
+**Unfinished:** The compiled path's bound (`Object` to `Any`), ledger R-412.
 
 **Could not resolve:**
 - "departs from it until the switch-over": unclear wording. It can be read as "the switch-over itself ends the departure" or as "the departure must be fixed before the switch-over can happen". The skill says the switch-over comes when the checker accepts the interpreter's library, and that library instantiates at tuples. So the second reading looks forced, but the entry does not say who fixes the bound or when, and has no "Still to build" line.
@@ -47,11 +47,11 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and in its `
 
 **Decided:** The library's `AnyIntegral` keeps its `comprises` clause listing the integer types, with its team-worded `NOT YET` comment. `Integral[\I\]` extends `AnyIntegral` but is not listed. The compiled checker accepts such an unlisted generic trait below a closed trait when every type the checker can see below the generic trait is itself in the list. This follows the team's 2012 texts, their later word (P-26).
 
-**Applies:** To `AnyIntegral` and, by the rule, to any generic trait under a closed trait in the checker. Limit: the rule has a hole. A program's own subtype of `Integral`, declared in a component the checker does not see while checking the library, is accepted even though no listed type is above it (ledger row 487). Every way of closing `AnyIntegral` has this hole except the team's 2008 way, a `comprises` clause on `Integral[\I\]` itself, which is not taken.
+**Applies:** To `AnyIntegral` and, by the rule, to any generic trait under a closed trait in the checker. Limit: the rule has a hole. A program's own subtype of `Integral`, declared in a component the checker does not see while checking the library, is accepted even though no listed type is above it (ledger R-487). Every way of closing `AnyIntegral` has this hole except the team's 2008 way, a `comprises` clause on `Integral[\I\]` itself, which is not taken.
 
 **Requires:** Do not change the clause's text in the library or walk's handling of it. Do not close the hole under this decision (for example by adding a `comprises` to `Integral[\I\]`); it is recorded, not to be fixed here.
 
-**Unfinished:** Nothing to build under this decision. The hole stays open in row 487.
+**Unfinished:** Nothing to build under this decision. The hole stays open in R-487.
 
 **Could not resolve:**
 - "`AnyIntegral comprises { ... }`": two readings. The `...` can be the entry eliding the list, or Fortress's own syntax (I recall an elided `comprises { ... }` exists in apis, but the skill does not say). "Which lists the integer types" favours elision.
@@ -65,11 +65,11 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and in its `
 
 **Decided:** Overload choice uses only the declared parameter types: first the declarations that apply without conversion, then the most specific of them (P-45). A generic declaration applies if some instantiation within its bounds accepts the arguments. Only after that choice is the winner instantiated, at the narrowest type into which its arguments coerce (P-74), with the conversions inserted statically. The curator's broader alternative, to coerce whenever that reaches a more specific declaration, is rejected. The aim is fast generic code that a JVM can specialise.
 
-**Applies:** To every call that both paths resolve. Example: with `f(x: Any, y: Any)` and `f[\T extends Number\](x: T, y: T)` (my reconstruction of the signatures), a call with a `ZZ32` and a `ZZ64` finds the generic applicable at `T = Number`; it is more specific, so it wins; it then runs at `T = ZZ64`. Walk and the checker both infer static arguments with coercion by the same promotion. P-49 gives the order in which the checker tries a call. Limit: compiled dispatch between two generic declarations of one name with different bounds is not built and a run with it dies (row 537).
+**Applies:** To every call that both paths resolve. Example: with `f(x: Any, y: Any)` and `f[\T extends Number\](x: T, y: T)` (my reconstruction of the signatures), a call with a `ZZ32` and a `ZZ64` finds the generic applicable at `T = Number`; it is more specific, so it wins; it then runs at `T = ZZ64`. Walk and the checker both infer static arguments with coercion by the same promotion. P-49 gives the order in which the checker tries a call. Limit: compiled dispatch between two generic declarations of one name with different bounds is not built and a run with it dies (R-537).
 
 **Requires:** Do not let a coercion pull the choice toward a more specific declaration when one already applies. Do not change P-45's specificity order to get a conversion in. Instantiate at the promoted type after the choice.
 
-**Unfinished:** The compiled dispatch between two generic declarations with different bounds (ledger row 537), planned for PLAN.md phase 5, "microGPT compiles".
+**Unfinished:** The compiled dispatch between two generic declarations with different bounds (ledger R-537), planned for PLAN.md phase 5, "microGPT compiles".
 
 **Could not resolve:**
 - The example's signatures: unclear wording. "A plain declaration over `Any`" and "a generic one over `T extends Number`" do not give the parameter lists. I reconstructed two parameters of type `T`; with one parameter the example would not work.
@@ -105,7 +105,7 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and in its `
 
 **Requires:** Do not instantiate an unfixed parameter at `Bottom` or at a union. Do not add bounds to `fail`, `builtinPrimitive` or `List`'s empty comprehension to avoid the case. Do not let this rule change the overload choice.
 
-**Unfinished:** A compiled dispatcher that carries the call's static return type, so a generic declaration reached only at run time gets this instance (ledger row 538), planned for PLAN.md phase 5, "microGPT compiles".
+**Unfinished:** A compiled dispatcher that carries the call's static return type, so a generic declaration reached only at run time gets this instance (ledger R-538), planned for PLAN.md phase 5, "microGPT compiles".
 
 **Could not resolve:**
 - "when two unrelated arguments meet at it": unclear wording, and it may contradict P-46. `ZZ32` and `ZZ64` are siblings (P-43), so they look unrelated, yet P-46 instantiates `T` at `ZZ64` for them, not at the bound `Number`. Either "unrelated" means "with no type that both coerce into", or the two entries disagree. I cannot tell which.

@@ -20,7 +20,7 @@ Counts: keep 2, reword 1, reorganize 2, investigate 0. Every fail below has a kn
 - **Present meaning: pass.** It states the current bound and why each of its two traits is there.
 - **Evidence: fail.** The pointer for the pending answer is stale. Quoted: "The bound is array fork 2's default, the curator's answer pending (PLAN item 52, P-85)." PLAN has no item 52 now. Item 52 is in PLAN-history (`PLAN-history.md:284`), and it records how fork 2's held half landed as climb batch 13b, not the bound. The answer that is still pending is at PLAN item 13, fork 2 (`PLAN.md:164`), and at review-queue item 31 (`review-queue.md:268-274`). Both say that the bound waits for his review. So the claim is supported, but by sources other than the one it names. The rest of the entry is supported: `Number` declares only `asFloat` and `=` (`FortressLibrary.fsi:286-294`; its parents `AnyAdditiveGroup` and `AnyMultiplicativeRing` are empty, `:261`, `:273`). The point about the closure is `reviews/array-fork2-judgement.md` section 2.5, "`Number`'s closure is doing work". `tests/ArrayElementAlgebra.fss` exists.
 - **Comprehension: fail.** Two passages need context from the history:
-  - "The first factories build their vectors and matrices per number type (F-229), and the norm's call checks (F-227)." The phrase "first factories" (`array1` and `array2`, by F-229 and row 685) is not defined. The entry does not say that these two sentences tell where the bound's former costs, rows 685 and 686, were fixed. "Checks" can mean "is checked" or "passes the check".
+  - "The first factories build their vectors and matrices per number type (F-229), and the norm's call checks (F-227)." The phrase "first factories" (`array1` and `array2`, by F-229 and R-685) is not defined. The entry does not say that these two sentences tell where the bound's former costs, R-685 and R-686, were fixed. "Checks" can mean "is checked" or "passes the check".
   - "overload validly only through its closure". "Closure" is not a word that the language uses. The judgement's sense is that `Number`'s `comprises` clause is closed, so an element type excludes the arrays and `String`. The reader must know this to see why the mirror pairs are valid.
 - **Ownership: pass.** It has one subject, the family's bound. The sentences about other entries are pointers.
 - **Consistency: pass.** F-119, F-227 and F-229 agree with the entry. Note: P-85 begins "The array design's three questions are open, with no default". Fork 2 is not one of those three, and it has a default, so the reference to P-85 can mislead. The fix is the pointer (see Evidence). The entries do not conflict.
@@ -60,7 +60,7 @@ Counts: keep 2, reword 1, reorganize 2, investigate 0. Every fail below has a kn
 - **Scope: fail.** Two passages:
   - The title: "Every integer power answers its base's own type; at a negative exponent the bases 1 and -1 give their exact power, 0 raises `DivisionByZero`, and any other base `IntegerOverflow` (contract E)." The body limits this to the interpreter's library under walk ("The compiled path's own library still answers 0 at a negative exponent"). It also has an exception for the numeral type ("answers a `ZZ32` value under walk"). The title says neither.
   - "Walk's values moved only at a negative exponent, in the team tests `realArith`, `compoundArray` and `simpleExp` and the demos `BiCGSTAB`, `BiCGSTAB2` and `npbft`". The consolidation (`bd33a2f8b`) wrote this when it merged in F-247. F-247 limited the claim to the team tests and demos. Rung I's own report lists walk values that moved at a nonnegative exponent: `(1/2)^(big(3))` (walk stopped before), an `NN64` exponent of 2^63 or more (`0^(2^63)` was `1.0`), and a `ZZ` or numeral base beyond the int's range (`3^(2^32)` was `1`) (`compile-ladder/rung-integer-power/REPORT.md` section 9, point 3). The text before the consolidation said "one beyond 64 bits included; `(1/2)^(big(3))` is `1/8`" (history, the 12:51Z block). The merge dropped this.
-- **Present meaning: fail.** Quoted: "So the distance's six power sites are gone, `strToInt`'s by `fail[\ZZ32\]` (row 747), and the second export error loses `MultiplicativeRing`'s entry, 44 entries to 43." Also: "..., which now write a float base". The reader must reconstruct rung I's before and after to read these sentences.
+- **Present meaning: fail.** Quoted: "So the distance's six power sites are gone, `strToInt`'s by `fail[\ZZ32\]` (R-747), and the second export error loses `MultiplicativeRing`'s entry, 44 entries to 43." Also: "..., which now write a float base". The reader must reconstruct rung I's before and after to read these sentences.
 - **Evidence: pass.** Each retained claim is found where the entry cites it:
   - rung I's report, section 1 (the natives and the edited tests and demos) and section 4 (the six sites; "The second goes from 44 entries to 43");
   - `perf-probes/integer-power/REPORT.md` sections 1.3, 1.6 and 3, and section 7 for microGPT's one integer power;
@@ -69,21 +69,21 @@ Counts: keep 2, reword 1, reorganize 2, investigate 0. Every fail below has a kn
   The one claim that is broader than its support is counted under Scope.
 - **Comprehension: fail.** Two passages:
   - "(contract E)" is the probe's letter for the contract. P-153 does not use it, and a new reader cannot resolve it.
-  - "the numeral type follows the same rules, though its power, like all its arithmetic, answers a `ZZ32` value under walk (row 578)". Under walk a numeral is an `Int` (F-74). Row 578 is about the `IntLiteral` object reached by name. So the reader cannot say what the sentence means for a program.
+  - "the numeral type follows the same rules, though its power, like all its arithmetic, answers a `ZZ32` value under walk (R-578)". Under walk a numeral is an `Int` (F-74). R-578 is about the `IntLiteral` object reached by name. So the reader cannot say what the sentence means for a program.
 - **Ownership: fail.** The entry mixes several subjects:
   - the contract (current behaviour);
   - its repair (the sites gone, the export error's entries, the team tests and demos rewritten);
   - counts that F-53 owns;
-  - the compiled path's gap, which P-153's "Still to build" and rows 441 and 523 own.
+  - the compiled path's gap, which P-153's "Still to build" and R-441 and R-523 own.
 
   Quoted: "So the distance's six power sites are gone, ... 44 entries to 43."
 - **Consistency: fail.** F-264, from the same batch, says "the second export error's entries did not move". F-263 says "44 entries to 43", and names no tree. Climb batch 20's RECORD (line 118) says that each count is of its own rung's tree, but neither entry says so. Smaller points:
-  - F-263 cites "(rows 441 and 523)" for the compiled path's negative exponent. Row 441 holds that behaviour. Row 523 is the compiled overflow, as P-153 assigns it.
-  - Outside FACTS, row 441 still says that walk's `2^(-1)` is `0.5`. F-263 makes that false. The ledger row should be fixed in the pass.
+  - F-263 cites "(R-441 and R-523)" for the compiled path's negative exponent. R-441 holds that behaviour. R-523 is the compiled overflow, as P-153 assigns it.
+  - Outside FACTS, R-441 still says that walk's `2^(-1)` is `0.5`. F-263 makes that false. The ledger row should be fixed in the pass.
 
   F-84 and P-153 agree with the contract.
 - **Disposition: reorganize.**
-  - Keep the contract, scoped in the title to the interpreter's library under walk. Keep its exponent types, `QQ`'s exponent, the numeral exception (said so that a reader can use it), the compiled path's gap as a pointer to P-153 and rows 441 and 523, and the tests.
+  - Keep the contract, scoped in the title to the interpreter's library under walk. Keep its exponent types, `QQ`'s exponent, the numeral exception (said so that a reader can use it), the compiled path's gap as a pointer to P-153 and R-441 and R-523, and the tests.
   - Move to the history and rung I's report: the six sites, the export error's 44 to 43, and the list of rewritten team tests and demos.
   - Keep, if a sentence earns it, "microGPT's only integer power, `strToInt`'s, has a nonnegative exponent".
   - Scope "values moved" to the tree's tests and demos, or drop it.

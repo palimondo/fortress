@@ -1,6 +1,6 @@
 # Rung R, first skeptic: `round` on a float, half to even
 
-At the gather (2026-09-22) the provisional row 354 this text cites became ledger row 360; the second judgement's recommended rows A and B became rows 361 and 362.
+At the gather (2026-09-22) the provisional R-354 this text cites became ledger R-360; the second judgement's recommended rows A and B became R-361 and R-362.
 
 **Verdict: refused. One thing must change.** The rung's own claim holds. Its two tokens are right, its failure was recorded before the edit, its test has teeth for both natives, and after the edit `walk` and the compiled path agree on every float value I tried. But one of my own differentials measured a defect the rung does not repair, and the rung changes that defect's answers. The defect: a numeral with a radix point is rounded as its nearest double, not as the rational number the specification says it is. The specification settles it, so under the batch's rules it belongs in home 2, an `XXX` test, and that test has to exist and be checked before this rung is approved. The one thing to change, and the corrections that ride with it, are at the end.
 
@@ -16,7 +16,7 @@ All differentials ran at `FORTRESS_THREADS=1`. I also ran the walk probe at 4 th
 
 I opened each citation with `sed -n`:
 
-- **problem**: `explorations/compile-ladder/rung-rr64-functions/probes/RoundHalfWalkProbe.out:2` reads `round(2.5)     = 3`. The file is tracked despite its `.out` name (`git ls-files` lists it). Row 329 is in `explorations/fortress-gap-ledger.md`. Both hold.
+- **problem**: `explorations/compile-ladder/rung-rr64-functions/probes/RoundHalfWalkProbe.out:2` reads `round(2.5)     = 3`. The file is tracked despite its `.out` name (`git ls-files` lists it). R-329 is in `explorations/fortress-gap-ledger.md`. Both hold.
 - **spec**: `Specification/basic-lib/numbers.tex:470-472` is the half-to-even sentence, which I read at `:445-490`. The section is "Rational Numbers" (`:16`), and ℚ is a subtype of ℝ (`:37`). `Specification/basic/operators/opr-overview.tex:178-179` and `:211-212` are the two "IEEE 754 'round to nearest'" sentences, which I read at `:160-215`. Both are prose chapters, with no `library/apis/` citation. The half-to-even sentence is identical in `Specification-1.0-frozen/`. All hold. The line leaves out one passage, covered under "Corrections" below.
 - **precedent**: `ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleDoubleArith.java:132-134` is `doubleRound`, `return (long) Math.rint(a);`. It holds.
 - **deviation**: `RR32.java:326` holds. `explorations/coordinator/POSITIONS.md:49` names only `Float.java:384`, as the line says. `Library/FortressLibrary.fss:296-300` is `assert(x:Any, y:Any, failMsg: Any...)`, which compares with `=/=`. All hold.
@@ -76,15 +76,15 @@ I grepped for `RoundHalfEvenRungR`, `RoundHalfEvenWalkProbe`, `RoundHalfEvenComp
 **The four line-number corrections in the ledger note are right.** The rational body is at `FortressLibrary.fss:592`, `trait Number`'s `round` at `:422`, `trait QQ` at `.fsi:373`, and the compiled pin at `RR64FunctionsRungF.fss:87-90`. Three statements need fixing:
 
 - **The FACTS line's saturation clause is wrong as written.** "Saturated to `±(2^63-1)`/`-2^63`" reads as if −∞ saturated to −(2^63−1). What happens is that +∞ and values at or past 2^63 give `9223372036854775807` (2^63−1), and −∞ and values at or below −2^63 give `-9223372036854775808` (−2^63). The rung's own compiled capture shows exactly that (`probes/RoundHalfEvenCompiledProbe.txt`).
-- **The ledger note's evidence paths are ambiguous where they will be pasted.** It cites `probes/failure-before-edit.txt` and `probes/pass-after-edit.txt` without a rung directory. Both names also exist under `explorations/compile-ladder/rung-rr64-functions/probes/`. Row 329's existing text already cites that rung's probes in the same relative form (`probes/skeptic/SkZeroWalk.out`), so a reader will open rung F's files. Every path in the note needs its full `compile-ladder/rung-round-half-even/probes/…` form.
+- **The ledger note's evidence paths are ambiguous where they will be pasted.** It cites `probes/failure-before-edit.txt` and `probes/pass-after-edit.txt` without a rung directory. Both names also exist under `explorations/compile-ladder/rung-rr64-functions/probes/`. R-329's existing text already cites that rung's probes in the same relative form (`probes/skeptic/SkZeroWalk.out`), so a reader will open rung F's files. Every path in the note needs its full `compile-ladder/rung-round-half-even/probes/…` form.
 - **The header says rungs L and C edit the two library files "only below the lines cited here". That is not true of `.fsi:373`.** Rung L's fifth fix edits that very line: `trait QQ … comprises { ... }` becomes `comprises { AnyIntegral }` (`CLIMB-BATCH-3.md:97`). The edit is in place and the line does not move, so the citation `trait QQ` at `.fsi:373` survives. The sentence should say that rather than what it says now. This is a finding, not a required correction.
 
 ## 7. The three homes
 
 The worker's two defects are both in home 1, and I checked each:
 
-- `walk`'s `RR64` round (row 329) is asserted at `RoundHalfEvenRungR.fss:7-10` and `:17-20`.
-- `walk`'s `RR32` round, which row 329 does not name, is asserted at `:30-34`.
+- `walk`'s `RR64` round (R-329) is asserted at `RoundHalfEvenRungR.fss:7-10` and `:17-20`.
+- `walk`'s `RR32` round, which R-329 does not name, is asserted at `:30-34`.
 
 Both pass after the edit, both fail against the base's natives, and I showed the `RR32` half failing on its own.
 
@@ -92,7 +92,7 @@ The defect I measured (below) has no home. That is the refusal.
 
 ## The differentials I ran
 
-These are my own programs, not the rung's. Each was run under `walk` and, where the compiled prelude can express it, through `fortress compile` and `fortress run`. The compiled path's extra space after `=` (row 76) is ignored in the comparisons.
+These are my own programs, not the rung's. Each was run under `walk` and, where the compiled prelude can express it, through `fortress compile` and `fortress run`. The compiled path's extra space after `=` (R-76) is ignored in the comparisons.
 
 1. **`probes/skeptic/SkRoundWalk.fss` against `SkRoundComp.fss`**, which build float values by routes the rung's test does not use: arithmetic (`two + 0.5`), division (`five / 2.0`), a user function's result (`halfOf(5.0)`, `halfOf(-7.0)`), a typed `RR64` binding (`6.5`), and large ties, `4503599627370494.5` and `4503599627370495.5` (just under 2^52, where the spacing is 1/2). The probe also covers the value just under 1/2 (`0.49999999999999994`), `-0.0`, `-0.4`, 2^53−1, a sum of three rounds, and `RR32` ties including `8388606.5` and `8388607.5` (just under 2^23). On the compiled path the `RR32` values come from a typed binding, `b32: RR32 = 8388606.5`, through `CompilerBuiltin.fsi:476` `coerce(x: FloatLiteral)` and `RR64`'s `coerce(x: RR32)` at `:435`. `walk` also got a generic `roundAny[\T extends Number\]`, `ℚ` values `5/2` and `-7/2`, a `SUM[i <- 0#4] round(i + 0.5)` reduction, and an `RR32` sum `q + q`.
    - **Walk after, against compiled: all 15 shared lines agree.** `arith` 2/2, `div` 2/2, `halfOf(5.0)` 2/2, `halfOf(-7.0)` −4/−4, typed `6.5` 6/6, `4503599627370494.5` → `4503599627370494` on both, `8388606.5` → `8388606` on both, `RR32` 2.5 → 2 on both, sum 8/8.
@@ -141,7 +141,7 @@ REPORT.md says nothing about any of this. The rung was right to take `rint`. The
 
 ## The failure-mode question
 
-The rung replaces no loud failure. Before and after, `round` on a float returns a quiet `ZZ64` everywhere. The rung changes it only at exact ties whose lower neighbour is even. At NaN it still returns 0. At ±∞ and past ±2^63 it still saturates to 2^63−1 and −2^63, identically on both paths before and after (the rung's probe pair, which I reproduced, and `RoundHalfEvenCompiledProbe.txt`). That saturation is already recorded in row 330's note.
+The rung replaces no loud failure. Before and after, `round` on a float returns a quiet `ZZ64` everywhere. The rung changes it only at exact ties whose lower neighbour is even. At NaN it still returns 0. At ±∞ and past ±2^63 it still saturates to 2^63−1 and −2^63, identically on both paths before and after (the rung's probe pair, which I reproduced, and `RoundHalfEvenCompiledProbe.txt`). That saturation is already recorded in R-330's note.
 
 ## Other findings, not required
 
@@ -162,16 +162,16 @@ The rung replaces no loud failure. Before and after, `round` on a float returns 
 
 ## Corrections to close in the same repair round
 
-1. record.md's ledger note: write every evidence path in full, `compile-ladder/rung-round-half-even/probes/…`, because `failure-before-edit.txt` and `pass-after-edit.txt` also exist under `rung-rr64-functions/probes/`, which row 329 already cites in the relative form.
+1. record.md's ledger note: write every evidence path in full, `compile-ladder/rung-round-half-even/probes/…`, because `failure-before-edit.txt` and `pass-after-edit.txt` also exist under `rung-rr64-functions/probes/`, which R-329 already cites in the relative form.
 2. record.md's FACTS line: replace "saturated to `±(2^63-1)`/`-2^63`" with "+∞ and values at or past 2^63 saturate to 2^63−1, and −∞ and values at or below −2^63 to −2^63".
-3. REPORT.md's specification section: replace "The specification settles the walk-vs-compiled divergence of row 329 against walk" with the split this rung actually has. For a numeral operand, `literals.tex:162-163` with `numbers.tex:470-472` settles it. For a `Float` or `RR32` value, the prose is silent and the decision at `POSITIONS.md:49` settles it, with `opr-overview.tex:178-179` and `:211-212` as corroboration. Add `literals.tex:162-163` to the provenance block's spec line.
+3. REPORT.md's specification section: replace "The specification settles the walk-vs-compiled divergence of R-329 against walk" with the split this rung actually has. For a numeral operand, `literals.tex:162-163` with `numbers.tex:470-472` settles it. For a `Float` or `RR32` value, the prose is silent and the decision at `POSITIONS.md:49` settles it, with `opr-overview.tex:178-179` and `:211-212` as corroboration. Add `literals.tex:162-163` to the provenance block's spec line.
 4. REPORT.md's precedent section: cite the rung F commit on main, `b70ed4590`, instead of the wip-branch `632d7cf22`, or name both and say which is which.
 
 ---
 
 # Rung R, second skeptic: the re-judgement after the repair round
 
-**Verdict: approved, with one required correction to the record.** The rung's claim holds. The two-token Java diff is unchanged. Its recorded failure predates the edit. Its test passes when I run it. The home-2 gate that the first judgement required now exists, is an expected failure under `testSystem`'s own harness, and was shown red on a deliberate fix. My own differentials agree between `walk` and the compiled path on every `Float` and `RR32` value and on every exact tie I wrote. They also measured three more faces of the numeral defect that provisional row 354 carries. The row's description of repair candidate (a) does not reach those faces, and the record has to say so before Pavol chooses between the candidates. That correction is to the record of a deferred row. It is not a flaw in the rung, so it is not a refusal ground. Two unrelated defects that I met along the way go to recommended rows.
+**Verdict: approved, with one required correction to the record.** The rung's claim holds. The two-token Java diff is unchanged. Its recorded failure predates the edit. Its test passes when I run it. The home-2 gate that the first judgement required now exists, is an expected failure under `testSystem`'s own harness, and was shown red on a deliberate fix. My own differentials agree between `walk` and the compiled path on every `Float` and `RR32` value and on every exact tie I wrote. They also measured three more faces of the numeral defect that provisional R-354 carries. The row's description of repair candidate (a) does not reach those faces, and the record has to say so before Pavol chooses between the candidates. That correction is to the record of a deferred row. It is not a flaw in the rung, so it is not a refusal ground. Two unrelated defects that I met along the way go to recommended rows.
 
 The sections above this line are the first skeptic's, left as committed (`65598960f`), because `JUDGE.md` and `REPORT.md` cite them by section and by line.
 
@@ -186,7 +186,7 @@ The sections above this line are the first skeptic's, left as committed (`655989
 
 I opened every citation with `sed -n`. I read each specification passage at ±10 lines or more: `literals.tex:92-185`, `numbers.tex:10-40` and `:450-490`, `opr-overview.tex:168-215`, `lexical-structure.tex:1128-1145`.
 
-- **problem.** `explorations/compile-ladder/rung-rr64-functions/probes/RoundHalfWalkProbe.out:2` is `round(2.5)     = 3`, and the file is tracked. Row 329 is in `explorations/fortress-gap-ledger.md`. Holds.
+- **problem.** `explorations/compile-ladder/rung-rr64-functions/probes/RoundHalfWalkProbe.out:2` is `round(2.5)     = 3`, and the file is tracked. R-329 is in `explorations/fortress-gap-ledger.md`. Holds.
 - **spec.**
   - `Specification/basic/expressions/literals.tex:162-163` is "Numerals containing a radix point are actually rational literals; thus 3.125 has the rational value 3125/1000".
   - `:132` is "not directly converted to any of the number types", and `:146-148` are the coercions to rationals for compound numerals.
@@ -247,7 +247,7 @@ Only the two test files were found, each naming itself.
 ## 6. record.md
 
 **The four corrections of the first judgement are closed:**
-- the evidence paths in the row 329 note are written in full;
+- the evidence paths in the R-329 note are written in full;
 - the saturation clause is corrected;
 - the header now says rung L edits `.fsi:373` in place and that the line does not move;
 - the rung F hash is noted for the fold.
@@ -261,7 +261,7 @@ Only the two test files were found, each naming itself.
 - `map/spec-to-implementation.md:288`;
 - `numbers.tex:461`, `:464-468`, `:470-472` and `:474-477`.
 
-Row 329's current text does carry the four stale numbers that the note corrects (`:589`, `:419`, `.fsi:370`, `:98-101`).
+R-329's current text does carry the four stale numbers that the note corrects (`:589`, `:419`, `.fsi:370`, `:98-101`).
 
 **The provisional row's six measured values** match `probes/skeptic/SkNearTie.txt` and `probes/skeptic/SkNearIntNumeral.txt`.
 
@@ -273,15 +273,15 @@ One statement in the provisional row is incomplete; see the required correction.
 
 | defect | home | checked |
 |---|---|---|
-| `walk`'s `Float$Round` sends an exact half up (row 329) | 1 | `RoundHalfEvenRungR.fss:7-10`, `:17-20`; I ran it: `PASS` (`Sk2GatedTests.txt`) |
+| `walk`'s `Float$Round` sends an exact half up (R-329) | 1 | `RoundHalfEvenRungR.fss:7-10`, `:17-20`; I ran it: `PASS` (`Sk2GatedTests.txt`) |
 | `walk`'s `RR32$Round` does the same | 1 | `RoundHalfEvenRungR.fss:30-34`; passing in the same run |
 | a radix-point numeral is rounded as its nearest double (first skeptic) | 2 | `ProjectFortress/tests/XXXRoundNearTieNumeral.fss`; XXX-named, no `.test` needed, ` OK Saw expected exception` in my run; red on the deliberate fix in the worker's capture |
-| `floor`, `ceiling`, `truncate` on such a numeral | 2, the same row | carried by provisional row 354 with `SkNearIntNumeral.txt`; no file of its own, by decision D1, whose premise (one repair under every candidate) holds for these three |
+| `floor`, `ceiling`, `truncate` on such a numeral | 2, the same row | carried by provisional R-354 with `SkNearIntNumeral.txt`; no file of its own, by decision D1, whose premise (one repair under every candidate) holds for these three |
 | the same defect through a negated numeral, a sum of numerals, and a non-decimal-radix numeral (mine, below) | 2, the same row | the same gate, but candidate (a) repairs none of these, so the gate's flip under (a) would not close the row; the required correction records it |
 
 ## The differentials I ran
 
-These are my own programs, written for this judgement. Each was run under `walk` with the rung's edit, under `walk` with the base's two natives, and through `fortress compile` then `fortress run`. The compiled path's extra space after `=` (row 76) is ignored in the comparisons. The rung touches no mutable state. `Sk2HalfSteps` uses a `var` in a `while` loop, so I ran it at `FORTRESS_THREADS=1` and `=4` on both paths. Everything else ran at 1 thread.
+These are my own programs, written for this judgement. Each was run under `walk` with the rung's edit, under `walk` with the base's two natives, and through `fortress compile` then `fortress run`. The compiled path's extra space after `=` (R-76) is ignored in the comparisons. The rung touches no mutable state. `Sk2HalfSteps` uses a `var` in a `while` loop, so I ran it at `FORTRESS_THREADS=1` and `=4` on both paths. Everything else ran at 1 thread.
 
 1. **`probes/skeptic/Sk2HalfSteps.fss`.** A `Float` accumulator built with `SQRT` steps from −4.0 to 4.0 by 0.5, and the probe prints `round` at each step and the sum.
    - Walk after and compiled agree on all 18 lines, at 1 and 4 threads. The sum is 0 in every run (`Sk2HalfSteps.txt:19`, `:39`, `:80`, `:100`).
@@ -295,14 +295,14 @@ These are my own programs, written for this judgement. Each was run under `walk`
    - Walk after and compiled agree on all five: 2, 4, 0, 2, 2 (`Sk2Radix.txt:2-6`, `:19-23`).
    - Walk before gives 3, 4, 1, 3, 3 (`:10-14`).
    - **Rule 4 for the four exact ties.** The specification settles them, and the compiled path was right. `literals.tex:117-125` gives such a numeral its value in radix r, and with `:162-163` and `numbers.tex:470-472` the answers are 2, 4, 0 and 2. The rung repairs `walk`.
-   - **Rule 4 for the fifth.** The fifth is a near tie. The specification's answer is 3, and both paths give 2. That is provisional row 354's defect (the fourth outcome), and the rung moved `walk` from 3 to 2 on it.
+   - **Rule 4 for the fifth.** The fifth is a near tie. The specification's answer is 3, and both paths give 2. That is provisional R-354's defect (the fourth outcome), and the rung moved `walk` from 3 to 2 on it.
    - Under `walk` that numeral prints `2.5` (`:7`). `FFloatLiteral`'s constructor keeps a double's rendering, not the digits, whenever the radix is not ten (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FFloatLiteral.java:28-32`).
    - The compiled run then throws on the print line; see recommended row B.
 4. **`probes/skeptic/Sk2NegNumeral.fss`.** It rounds `-2.50000000000000001`, `-0.50000000000000001`, `2.5 + 0.00000000000000001`, `-2.5`, `-0.5` and `-3.5`, and prints the negated near tie.
    - Walk after and compiled agree on the six rounds, −2, 0, 2, −2, 0 and −4 (`Sk2NegNumeral.txt:2-7`, `:23-28`). The negated value prints `-2.5` on both paths (`:8`, `:29`).
    - Walk before differs on two lines. `2.5 + 0.00000000000000001` gave 3 (`:14`), and `-3.5` gave −3 (`:17`).
    - **Rule 4 for the three ties.** The specification settles them: a numeral is a rational (`literals.tex:162-163`), rational arithmetic is exact (`:157-158`), and the tie goes to the even integer. The answers are −2, 0 and −4. Both paths are now right.
-   - **Rule 4 for the three near-tie expressions.** The specification's answers are −3, −1 and 3, and both paths give −2, 0 and 2. That is row 354's defect again, the fourth outcome.
+   - **Rule 4 for the three near-tie expressions.** The specification's answers are −3, −1 and 3, and both paths give −2, 0 and 2. That is R-354's defect again, the fourth outcome.
    - The two negated near ties were wrong before the rung as well. `2.5 + 0.00000000000000001` moved from 3 (right by the coincidence the report describes) to 2.
 5. **`probes/skeptic/Sk2RadixTen.fss`.** `round(2.5_10)` and `round(3.5_10)`: a radix-point numeral with the explicit radix specifier `_10`.
    - `walk` throws `NumberFormatException: For input string: "2.5_10"` at `FFloatLiteral.getFloat` (`FFloatLiteral.java:40`), both before and after the edit.
@@ -314,7 +314,7 @@ These are my own programs, written for this judgement. Each was run under `walk`
    - `walk` prints `2.5` three times.
    - The compiled path prints the binding, then throws `NullPointerException` at `println(2.5)` (`Sk2NumeralPrint.txt:21-23`), because `CompilerBuiltin$Object.asString()` is null. `Sk2NegNumeral.txt:30` and `Sk2Radix.txt:24` hit the same throw.
    - The prose is silent on how a numeral renders. This is recommended row B.
-   - (Note at the landing of climb batch 3, 2026-09-23: the row, 362, was given home 2 and a gated expected-failure pair, `compiler_tests/XXXNumeralPrintRungR`, because `basic-lib/objects.tex:19-22` and `:117-122` make rendering a value yield a `String`; `REPORT.md`, row 362.)
+   - (Note at the landing of climb batch 3, 2026-09-23: the row, 362, was given home 2 and a gated expected-failure pair, `compiler_tests/XXXNumeralPrintRungR`, because `basic-lib/objects.tex:19-22` and `:117-122` make rendering a value yield a `String`; `REPORT.md`, R-362.)
 
 ## The failure-mode question
 
@@ -324,7 +324,7 @@ The rung replaces no loud failure.
 - The only change is at an exact tie whose lower neighbour is even, where one quiet integer replaces another.
 - The two loud failures I met, `2.5_10` under `walk` and a printed numeral on the compiled path, are not this rung's. It changes neither.
 
-## Required correction: provisional row 354 must state what candidate (a) does not reach
+## Required correction: provisional R-354 must state what candidate (a) does not reach
 
 **The problem.** The row, and the fork in `REPORT.md`, describe candidate (a) as `object FloatLiteral` getting `round`, `floor`, `ceiling` and `truncate` over "`BigDecimal` of the digits `FFloatLiteral` keeps". Then they say "the gate is right under (a) and (b), because both make its four assertions pass". The second sentence is true. But (a) repairs only a bare radix-ten numeral, and three measured faces of the same defect stay wrong under it:
 
@@ -339,7 +339,7 @@ The rung replaces no loud failure.
   The specification's answers follow from `literals.tex:157-158` (rational arithmetic is exact) and `:162-163`.
 - **A numeral with a radix other than ten.** It has lost its digits when it is built (`FFloatLiteral.java:28-32`), and it prints `2.5` (`Sk2Radix.txt:7`). So `BigDecimal` of what `FFloatLiteral` keeps is a double's rendering. Measured: `round(10.1000…0001_2)` is 2 on both paths, and the specification says 3 (`literals.tex:117-125`, `:162-163`).
 
-Under (a), then, `XXXRoundNearTieNumeral.fss` would flip and turn the suite red, while these four expressions stay wrong. The flip would not mean that row 354 is closed. Pavol is choosing between (a), (b) and (c) on this text, so it has to say so.
+Under (a), then, `XXXRoundNearTieNumeral.fss` would flip and turn the suite red, while these four expressions stay wrong. The flip would not mean that R-354 is closed. Pavol is choosing between (a), (b) and (c) on this text, so it has to say so.
 
 **What to add**, to the provisional row's notes in `record.md` and to the fork in `REPORT.md` ("The numeral defect measured by the first skeptic"):
 

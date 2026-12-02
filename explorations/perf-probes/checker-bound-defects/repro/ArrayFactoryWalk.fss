@@ -1,4 +1,4 @@
-(* Row 685's library fix under walk: array1 and array2 give a vector and a matrix at each number type. *)
+(* R-685's library fix under walk: array1 and array2 give a vector and a matrix at each number type. *)
 component ArrayFactoryWalk
 export Executable
 run(): () = do

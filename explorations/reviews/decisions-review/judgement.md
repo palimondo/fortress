@@ -5,8 +5,8 @@
 ## In short
 
 - On every large call he has gone the way the designers' own implementers went: one library, the exclusion rule kept and the number tower flattened, sizes in the types with unboxed storage, the 2009 overload sentence dropped, `comprises` read at the level of values, conversions never changing which declaration runs. Each of these is what the type group built or wrote last, not what the early draft wished.
-- Where the designers left no word, his calls are pragmatic, consistent with each other, and mostly in the library's own patterns. Two are not: row 330 (`floor` on a float returning an unbounded integer), decided on a premise route A then removed and against the library's consistent declaration; and the written `extends Object` bound of batch 7, which turned a compile-time refusal into a JVM crash the switch-over will meet (row 447).
-- No cardinal error of commission. Row 330 has cost nothing yet and reverses for the price of one entry. Row 447 costs one code-generator rung and must land before the switch-over.
+- Where the designers left no word, his calls are pragmatic, consistent with each other, and mostly in the library's own patterns. Two are not: R-330 (`floor` on a float returning an unbounded integer), decided on a premise route A then removed and against the library's consistent declaration; and the written `extends Object` bound of batch 7, which turned a compile-time refusal into a JVM crash the switch-over will meet (R-447).
+- No cardinal error of commission. R-330 has cost nothing yet and reverses for the price of one entry. R-447 costs one code-generator rung and must land before the switch-over.
 - The errors of omission are in the plan, not in the decisions: the switch-over (phase 4) is the largest and least designed piece; phase 5's collision between "no model line changes" and "sizes in the model's own types" is measured (decision D's diff: 21 lines out, 29 in) but not yet faced by him; the unboxed store's mechanism (decision A) has no design and the "fast" half of the goal rests on it.
 - The standard itself has two voices on the tower, and his decisions follow the later one. The record's own brief for route A did not cite the sentence that most supports it (`Specification-1.0-frozen/basic/types-vals-vars.tex:501-502`).
 - He has not gone astray. Section 6 lists eleven things to decide or confirm, the first four before batch 7b.
@@ -91,7 +91,7 @@ Three verdicts are used. **Faithful**: the designers' latest word says this. **A
 
 ### F2. The library's own practice is the standard (2026-09-19)
 
-- Verdict: a call, consistent with principle 1 ("custodians, not authors"). It is also the ground on which two of his decisions should have been made and were not (D6's row 330, D23's decision 2). Where it pulls against route A (the practice was the nesting), his yes of 2026-09-24 settled that the practice is the library's patterns, not every one of its shapes.
+- Verdict: a call, consistent with principle 1 ("custodians, not authors"). It is also the ground on which two of his decisions should have been made and were not (D6's R-330, D23's decision 2). Where it pulls against route A (the practice was the nesting), his yes of 2026-09-24 settled that the practice is the library's patterns, not every one of its shapes.
 
 ### F3. The later, implementation-informed word outweighs the early text (2026-09-23, 2026-09-26)
 
@@ -104,9 +104,9 @@ Three verdicts are used. **Faithful**: the designers' latest word says this. **A
 - Citation: `library/structure.tex:15-18`; `WellKnownNames.java:110-111`; `coordinator/library-route-judgement.md` § 1.
 - Cost: the price is the route itself. Every checker error on the interpreter's library became path work: 1.7K errors on 2026-09-27, 627 now (FACTS:56). The part not yet designed is the destination's last step, the switch-over (section 3, O1).
 
-### D2. Sizes in the types and unboxed `double[]`, together (2026-09-19); row 40 closed with no decision (2026-09-25)
+### D2. Sizes in the types and unboxed `double[]`, together (2026-09-19); R-40 closed with no decision (2026-09-25)
 
-- Verdict: faithful to the design, which put sizes in types and intended unboxing, and never built either on the compiled path. Closing row 40 as "no decision taken" was right: the worker's three defaults were refuted by probe.
+- Verdict: faithful to the design, which put sizes in types and intended unboxing, and never built either on the compiled path. Closing R-40 as "no decision taken" was right: the worker's three defaults were refuted by probe.
 - Citation: `basic/trait-parameters.tex:82`; `Unbox.java:12-19`; `NatReflect.fss:38-40`; `reviews/array-design-review.md:13-37`.
 - What it will cost him: the array review's first finding stands. The model's arrays are unsized in its own types, so on the compiled path "the model's text is the notation" and "sizes are central" collide on every operator application. Decision D's diff measures the collision: 21 model lines out, 29 in, no operator changed, 24 own errors to 12 (`reviews/decision-d-diff.md` § 1), and it is stale since `tabulate`. This is his decision to take with the diff in front of him, not a repair (section 6, item 6).
 
@@ -124,36 +124,36 @@ Three verdicts are used. **Faithful**: the designers' latest word says this. **A
   - On "the mutually exclusive sentence": the route-A notes cite ℤ ⊂ ℚ ⊂ ℝ as what the specification states and do not cite this sentence (`reviews/exclusion-design-brief.md:39`; the flattening note cites both, `reviews/flattening-questions-ways.md:181`, `:454`). Had the brief cited it, his case would have been stronger, not weaker: the specification's types chapter, the later of its two voices, already said what route A does. The revised number chapters now agree with it (`Specification/basic-lib/numbers.tex`, the `revival-rationals` callout).
   - On Naden's unsolved aim: route A does not solve it; it gives it up, keeping the rule and letting ℤ reach ℚ and ℝ64 by coercion. That is what Naden's own self-type-bound rewrite points to ("a flat tower's idiom", the brief § 4), and what his principle of 2026-09-29 accepts: an unfinished corner accepted to get to one program.
 - Citation: `types-vals-vars.tex:500-502`; `types.tick:977-980`; `6896886fb`; `128f313b5`; `b3c2e1342`; `da5291587`; `justificationOfRTR.tex:496-497`, `:630-632`.
-- What it has cost: `Number` lost its catch-alls, so `Number`'s `=` is not transitive (row 434); 89 team test lines respelled; 21 of the team's 24 demos with an unwritten clause-form sum fail and are not gated (`reviews/batch-6-conformance.md:75`); an integer scalar meeting a float array was refused under walk until batch N; and the interpreter chooses coercions on run-time values (D4's second half, judged under tension 5 below). Reversal to C: FACTS:48's price plus everything built on the flat tower since batch 6.
+- What it has cost: `Number` lost its catch-alls, so `Number`'s `=` is not transitive (R-434); 89 team test lines respelled; 21 of the team's 24 demos with an unwritten clause-form sum fail and are not gated (`reviews/batch-6-conformance.md:75`); an integer scalar meeting a float array was refused under walk until batch N; and the interpreter chooses coercions on run-time values (D4's second half, judged under tension 5 below). Reversal to C: FACTS:48's price plus everything built on the flat tower since batch 6.
 
 ### D5. Design B for a size at run time, with the factory (2026-09-24, 09-26)
 
 - Verdict: a call in a gap the team left ("Non-type args will be somewhat problematic at first", `OverloadSet.java:1213`), filling the slot the team's code generator reserved, with the team's own factory pattern. Consistent.
 - Citation: `CodeGen.java:5317-5328`; `InstantiatingClassloader.java:2744-2752`; FACTS:114.
 
-### D6. Rows 329 and 330: rounding (2026-09-21)
+### D6. R-329 and R-330: rounding (2026-09-21)
 
-- Row 329, half to even on floats: faithful to the rational rule, Steele's own ℚ body and IEEE's default; the history found no reason for the float `round`'s half-up. Right.
-- Row 330, `floor`, `ceiling`, `round`, `truncate` and the brackets returning unbounded ℤ on the float types: **a departure, not justified as it stands.**
+- R-329, half to even on floats: faithful to the rational rule, Steele's own ℚ body and IEEE's default; the history found no reason for the float `round`'s half-up. Right.
+- R-330, `floor`, `ceiling`, `round`, `truncate` and the brackets returning unbounded ℤ on the float types: **a departure, not justified as it stands.**
   - The designers' word on floats is consistent across the 2008 release (`floor(a: Number): RR64`, `⌊a⌋: ZZ64`, `ceiling: RR64`, `⌈⌉: ZZ64`, `truncate: ZZ64`) and the interpreter's api (`FortressLibrary.fsi:368-372`, the same five). Only the component body and the prelude's comment are inconsistent, and they are inconsistent among ZZ, ZZ64 and RR64 for the brackets and `truncate`, never for the named `floor` and `ceiling`, which return the float in every text the team wrote. The rational chapter's "all ℤ" rule is stated of ℚ. The 2008 listing was not on the table when he decided; the ledger row and the coordinator's ask cite the api and the prelude only.
-  - His stated reason, "ℤ sits under ℚ under ℝ64 in the tower, so an integer result goes back into float arithmetic by promotion", no longer holds: under route A and answer 8, ℤ reaches ℝ64 only by an explicit `asFloat` (row 330's last note; FACTS:116). So `floor(x) + y` with `y: RR64` would not type-check; a program writes `asFloat(floor(x))`. The other half of his reason, that ℤ cannot overflow, still holds and is a real point against `ZZ64` for the brackets (a float beyond 2^63 saturates silently today, both paths, row 330).
+  - His stated reason, "ℤ sits under ℚ under ℝ64 in the tower, so an integer result goes back into float arithmetic by promotion", no longer holds: under route A and answer 8, ℤ reaches ℝ64 only by an explicit `asFloat` (R-330's last note; FACTS:116). So `floor(x) + y` with `y: RR64` would not type-check; a program writes `asFloat(floor(x))`. The other half of his reason, that ℤ cannot overflow, still holds and is a real point against `ZZ64` for the brackets (a float beyond 2^63 saturates silently today, both paths, R-330).
   - His own principles point the other way: F2 (the library's consistent declaration is `floor(self): RR64`) and his JVM-and-peers rule of 2026-09-22 (Java's `Math.floor`, Julia's `floor(x)`, Rust's and Swift's `floor` all keep the float; Python is the exception).
   - Cost so far: nothing built; one POSITIONS entry, one ledger note, one line of `coordinator/CLIMB-BATCH-3.md`. Reversing now: one entry. Section 6, item 1.
 
-### D7. Rows 333, 334 and 346 (2026-09-22)
+### D7. R-333, R-334 and R-346 (2026-09-22)
 
-- Row 333 (`|0|`, `-0`, `0 DIV -1`) and row 334 (`GCD`/`LCM` nonnegative, overflow throws): faithful (`basic-integers.tex:628-631`, `:524-528`; `opr-overview.tex:154-155`).
-- Row 346 (`narrow` truncates): a call following Steele's own 2008 boundary test (`tests/UnsignedTest.fss:210-211`) against the general overflow sentence. Consistent with F2 and with what every JVM language does with a narrowing cast. Fine.
+- R-333 (`|0|`, `-0`, `0 DIV -1`) and R-334 (`GCD`/`LCM` nonnegative, overflow throws): faithful (`basic-integers.tex:628-631`, `:524-528`; `opr-overview.tex:154-155`).
+- R-346 (`narrow` truncates): a call following Steele's own 2008 boundary test (`tests/UnsignedTest.fss:210-211`) against the general overflow sentence. Consistent with F2 and with what every JVM language does with a narrowing cast. Fine.
 
-### D8. Row 335, shifts, and the JVM principle (2026-09-22)
+### D8. R-335, shifts, and the JVM principle (2026-09-22)
 
 - Verdict: a call in a gap (no chapter names `LSHIFT`/`RSHIFT`); the saturation at the width is pinned by the team's tests since 2007, the second reading of the day (bit operators smart-shift, the specification's `shift` exact on ℤ) is the one every peer takes. His principle, JVM defaults corrected "through the lens of high performance and mathematical precision", is Steele's own stance (slide 13, "bad experience with Java's BigInteger"). Consistent.
 
-### D9. Row 379 and answer 5: walk raises `IntegerOverflow`, the unsigned types too (2026-09-24, 09-26)
+### D9. R-379 and answer 5: walk raises `IntegerOverflow`, the unsigned types too (2026-09-24, 09-26)
 
 - Verdict: faithful (`opr-overview.tex:154-155`, kept by Steele in 2012; the interpreter's wrap was Maessen's "not yet"). Right.
 
-### D10. Rows 380, 381, 383: shift counts of any width, `shift` at the switch-over (2026-09-24)
+### D10. R-380, R-381, R-383: shift counts of any width, `shift` at the switch-over (2026-09-24)
 
 - Verdict: faithful to the library's own contract (`Integral[\I\]`'s `LSHIFT(self, b: AnyIntegral)`, `FortressLibrary.fsi:431-432`) and to his one-library rule. Fine.
 
@@ -167,7 +167,7 @@ Three verdicts are used. **Faithful**: the designers' latest word says this. **A
 
 ### D13. Answer 2: every static argument but operators counts in exclusion (2026-09-26)
 
-- Verdict: faithful (`types.tick:355-360`: "not type equivalent" for any non-covariant parameter; the team's "Todo: Handle int, nat, bool args"). Booleans wait on row 406. Right.
+- Verdict: faithful (`types.tick:355-360`: "not type equivalent" for any non-covariant parameter; the team's "Todo: Handle int, nat, bool args"). Booleans wait on R-406. Right.
 
 ### D14. Answer 6: the sign-refined number types become run-time checks (2026-09-26)
 
@@ -188,15 +188,15 @@ Three verdicts are used. **Faithful**: the designers' latest word says this. **A
 
 ### D18. Answer 10: `fill` takes a value, `tabulate` a function (2026-09-26)
 
-- Verdict: a departure from a name in the specification's arrays figure, justified: under the bound `Any` the pair is an invalid overloading the checker is right to refuse, the team's own derived names put the new name on the function form, and `tabulate` is a peer's word. Cost: 32 demo lines and `mg.fss:20` (row 464). Fine.
+- Verdict: a departure from a name in the specification's arrays figure, justified: under the bound `Any` the pair is an invalid overloading the checker is right to refuse, the team's own derived names put the new name on the function form, and `tabulate` is a peer's word. Cost: 32 demo lines and `mg.fss:20` (R-464). Fine.
 
 ### D19. Answer 11: the checker count as the measure (2026-09-26)
 
-- Process, not language. Right, with row 488's run-order dependence still unexplained.
+- Process, not language. Right, with R-488's run-order dependence still unexplained.
 
 ### D20. Answer 12 and the `nat` plan's decision one: unknown sizes (2026-09-21, 09-26)
 
-- Verdict: a call in a gap (the inference chapter was a stub). Consistent: an unknown size is an error where it reaches a type, a name or a value; the arm the rules would pick with an unfixable size refuses the call. Its premise for types, that a dead type parameter compiles harmlessly, was false (row 447, under D23).
+- Verdict: a call in a gap (the inference chapter was a stub). Consistent: an unknown size is an error where it reaches a type, a name or a value; the arm the rules would pick with an unfixable size refuses the call. Its premise for types, that a dead type parameter compiles harmlessly, was false (R-447, under D23).
 
 ### D21. A numeral's own type: the one library takes `IntLiteral` (2026-09-27)
 
@@ -210,19 +210,19 @@ Three verdicts are used. **Faithful**: the designers' latest word says this. **A
 
 - Decision 1, ranges over `ZZ32` alone: a call in a gap (the draft names no width, has two `ZZ64` examples), following the prelude (`CompilerLibrary.fsi:173-174`) and the JVM's array length. Consistent with his 2026-09-22 principle. Cost: a range over another integer type is a static error; the draft's ℤ factorial as a product over a range became a recurrence in the specification's text (`reviews/batch-7R-conformance.md:100`), a loss of one showcase of the notation, in the specification and not in the model.
 - Decision 2, `extends Object` written on the result-only parameters, and Q1 the bound `Any`: **a call with an error in it.**
-  - The written bound is the specification's own idiom (its examples write it; the library never does). It clears 340 errors by making the solver bind the parameter to `Bottom`, the type with no values, "harmless for natives whose bodies the switch-over replaces". `fail`'s body stays. Since rung B every value-position `fail("...")` in the library (`FortressLibrary.fss:1430`, `:1460`, `:1506`, `:2521` among them) compiles to a call whose result is carried as `java/lang/Object` and fails JVM verification at load ("Bad return type"); before it, under the bound `Any`, the checker refused those calls "without context", a compile-time error (row 447 and its later notes). A checker count was lowered by turning a refusal into a crash. The switch-over meets it. The 2012 Types chapter's word is that `Bottom` is uninhabited and inexpressible (`types.tick:184-195`), so an instance at `Bottom` is nothing the designers meant to run; the honest treatment of a call typed `Bottom` is the one the specification already gives a `throw` expression, which has that type. Section 6, item 2.
+  - The written bound is the specification's own idiom (its examples write it; the library never does). It clears 340 errors by making the solver bind the parameter to `Bottom`, the type with no values, "harmless for natives whose bodies the switch-over replaces". `fail`'s body stays. Since rung B every value-position `fail("...")` in the library (`FortressLibrary.fss:1430`, `:1460`, `:1506`, `:2521` among them) compiles to a call whose result is carried as `java/lang/Object` and fails JVM verification at load ("Bad return type"); before it, under the bound `Any`, the checker refused those calls "without context", a compile-time error (R-447 and its later notes). A checker count was lowered by turning a refusal into a crash. The switch-over meets it. The 2012 Types chapter's word is that `Bottom` is uninhabited and inexpressible (`types.tick:184-195`), so an instance at `Bottom` is nothing the designers meant to run; the honest treatment of a call typed `Bottom` is the one the specification already gives a `throw` expression, which has that type. Section 6, item 2.
   - Q1, the implicit bound `Any` where the draft says `Object` (`trait-parameters.tex:49-50`): a departure, justified by the library's practice (it declares its element types unbounded and instantiates them at tuple types, which `Object` excludes) and by the 2012 Types chapter, where `Any` is the top and `Object` excludes arrows. But it is a specification sentence taken as a default inside another decision and listed (POSITIONS:121, :129); the overloading judgement had called it "a decision of his". Batch 7b's rung S will write it. He should say yes to it in so many words (section 6, item 3).
-- Decision 3, the inference rule with the numeral switch as batch N: a call filling the gap the draft left empty, in the direction Welterweight names ("the most specific instantiation"). Right. Six gated gaps opened; one, row 508, is judged under D25.
+- Decision 3, the inference rule with the numeral switch as batch N: a call filling the gap the draft left empty, in the direction Welterweight names ("the most specific instantiation"). Right. Six gated gaps opened; one, R-508, is judged under D25.
 - Decisions 4 and 5: process. Fine.
 
 ### D24. `AnyIntegral`'s `comprises` clause read as the 2012 texts read it (2026-09-28)
 
-- Verdict: faithful to the later word (`types.tick:384-389`; Welterweight's grammar). The hole every reading shares, a program's own `Integral` subtype in another component not caught (row 487), is now the assumption the batch-7b coverage proof rests on; batch 8 owns it. The 7C review's note stands: the text is stricter than the Types chapter in two cases while the appendix presents it as that chapter's reading.
+- Verdict: faithful to the later word (`types.tick:384-389`; Welterweight's grammar). The hole every reading shares, a program's own `Integral` subtype in another component not caught (R-487), is now the assumption the batch-7b coverage proof rests on; batch 8 owns it. The 7C review's note stands: the text is stricter than the Types chapter in two cases while the appendix presents it as that chapter's reading.
 
 ### D25. The conversion rule and each integer type's own `MIN`/`MAX` (2026-09-28)
 
 - Decision 1: faithful to the coercion chapter's order ("first determine whether there exists a declaration that is applicable without coercion", `:454-462`); the tie rule and promotion fill gaps. His own idea (way 4, C#'s rule) was weighed and not taken, for reasons the designers' text supports. Right, and rightly asked for a soundness check first.
-- Its landed form departs from it: the checker tries a call by subtyping under the expected type first, so a declaration reached only by coercion whose result fits can win over a generic that fits the arguments as they are (row 508, `XXXInferContextKeepsFit`; item 34). That is a defect against his decision and against the specification's Σ, on the compiled path, gated as an expected failure. Its fix is named. Section 6, item 4.
+- Its landed form departs from it: the checker tries a call by subtyping under the expected type first, so a declaration reached only by coercion whose result fits can win over a generic that fits the arguments as they are (R-508, `XXXInferContextKeepsFit`; item 34). That is a defect against his decision and against the specification's Σ, on the compiled path, gated as an expected failure. Its fix is named. Section 6, item 4.
 - Decision 2: faithful to the library's own practice (`QQ`, `RR64`, the prelude and the draft's ℤ declare their own). Right.
 
 ### D26. Item 25: a size used as a value converts as a numeral does (2026-09-28)
@@ -231,7 +231,7 @@ Three verdicts are used. **Faithful**: the designers' latest word says this. **A
 
 ### D27. Item 26: the `comprises` passages restated at the level of values (2026-09-29)
 
-- Verdict: faithful to a stated plan of the team's (`future.tex:285`). The price, static uniqueness given up for run-time uniqueness in the proof appendix, is the kind of type-theoretic change he said he is unequipped for; he did the right thing, a second proof read (Astra's addendum) built into the briefs. Its open assumption is row 487.
+- Verdict: faithful to a stated plan of the team's (`future.tex:285`). The price, static uniqueness given up for run-time uniqueness in the proof appendix, is the kind of type-theoretic change he said he is unequipped for; he did the right thing, a second proof read (Astra's addendum) built into the briefs. Its open assumption is R-487.
 
 ### D28. Item 30: a generic declaration beside a plain one at run time (2026-09-29)
 
@@ -239,7 +239,7 @@ Three verdicts are used. **Faithful**: the designers' latest word says this. **A
 
 ### D29. The smaller ones
 
-- Row 331 (`Nothing[\T\]` kept, the bare `Nothing` gated on `where`): faithful to the team's code. Row 321 (an object with no `asString` prints its type name): a call, fine, with a stack overflow waiting at the switch-over (PLAN:89). Row 39 (`Diag` overrides `mul`): the library's own way, found by him. Row 404 (the 2012 `covariant` keyword as future work): right. The notation rule of 2026-09-19: right, and the one rule that phase 5 will test hardest.
+- R-331 (`Nothing[\T\]` kept, the bare `Nothing` gated on `where`): faithful to the team's code. R-321 (an object with no `asString` prints its type name): a call, fine, with a stack overflow waiting at the switch-over (PLAN:89). R-39 (`Diag` overrides `mul`): the library's own way, found by him. R-404 (the 2012 `covariant` keyword as future work): right. The notation rule of 2026-09-19: right, and the one rule that phase 5 will test hardest.
 
 ## 3. Errors of commission and of omission, ranked
 
@@ -247,12 +247,12 @@ Three verdicts are used. **Faithful**: the designers' latest word says this. **A
 
 ### Commission
 
-1. **The written `extends Object` bound of batch 7 (D23, decision 2), row 447.** A checker refusal turned into a JVM verification crash at every value-position `fail` in the library. On the path: the switch-over compiles those bodies. Cost so far: one hidden hole, listed. Cost to fix: one code-generator rung (a `Bottom`-typed call treated as a `throw`), before phase 4. Not cardinal; it is known, rowed and reversible.
-2. **Row 330 (D6).** A departure from the designers' consistent word on floats, decided on a premise route A removed, against F2 and his peers rule, with the 2008 listing not on the table. Can wait, since nothing is built and no microGPT line has `floor` on a hot path; but it should be reversed now, while it costs one entry.
-3. **Row 508 (D25's landed form), item 34.** The checker's attempt order contradicts his decision 1 and the coercion chapter. On the path: it is the checker microGPT will run under. Gated; fix named; belongs to phase 3.
+1. **The written `extends Object` bound of batch 7 (D23, decision 2), R-447.** A checker refusal turned into a JVM verification crash at every value-position `fail` in the library. On the path: the switch-over compiles those bodies. Cost so far: one hidden hole, listed. Cost to fix: one code-generator rung (a `Bottom`-typed call treated as a `throw`), before phase 4. Not cardinal; it is known, rowed and reversible.
+2. **R-330 (D6).** A departure from the designers' consistent word on floats, decided on a premise route A removed, against F2 and his peers rule, with the 2008 listing not on the table. Can wait, since nothing is built and no microGPT line has `floor` on a hot path; but it should be reversed now, while it costs one entry.
+3. **R-508 (D25's landed form), item 34.** The checker's attempt order contradicts his decision 1 and the coercion chapter. On the path: it is the checker microGPT will run under. Gated; fix named; belongs to phase 3.
 4. **Q1, the implicit bound `Any` (D23).** Right in substance, wrong in form: a specification sentence changed by a default inside another decision. On the path only through the text; batch 7b's rung S writes it. Needs his explicit yes.
 5. **Answer 8's `NN32`.** Exact into `RR64` and left explicit against the decision's own criterion. Can wait; one library line.
-6. **Record slips**, none touching a running program: the route-A brief's missing citation of "mutually exclusive"; POSITIONS:47 still giving row 330's fallen reason; Appendix I's introduction (item 23); the inference entry's over-claim; the goal's "July 2012".
+6. **Record slips**, none touching a running program: the route-A brief's missing citation of "mutually exclusive"; POSITIONS:47 still giving R-330's fallen reason; Appendix I's introduction (item 23); the inference entry's over-claim; the goal's "July 2012".
 
 ### Omission
 
@@ -263,7 +263,7 @@ Three verdicts are used. **Faithful**: the designers' latest word says this. **A
 5. **Walk's coercion choice against his rule of 2026-09-24.** The interpreter contradicts the coercion chapter's own printed example (3 against 4) and the passage carries no callout; item 16 ("route A's price is wider") is parked with a default and no answer. Can wait in substance, since the compiled path follows the text and microGPT's static types are concrete; the callout is one paragraph in batch 7b's rung S.
 6. **The team's demos.** 21 of 24 with an unwritten clause-form sum fail since the flat tower; no gate stage runs demos (`build.xml` has none). Can wait for microGPT; against his own "one tree with everything running" (2026-09-17).
 7. **Off the path, note only**: the saturating operators (specified beside the wrapping ones, no line); code generation refusing any `where` clause (no ledger row); the checker on interpreter programs (his 2026-09-15 wish; it arrives with the switch-over); `where` clauses, covariance, contracts, properties, units, `widens`, `HasIdentity`, `bool` parameters, complex numbers, tensors, distribution. Each is an intention of the designers no plan carries; none is needed to compile microGPT; the ledger's worklist holds most of them.
-8. **Row 487.** Closed families are not closed across components; the batch-7b proof names it as its open assumption. Batch 8's, and it should stay there.
+8. **R-487.** Closed families are not closed across components; the batch-7b proof names it as its open assumption. Batch 8's, and it should stay there.
 
 ## 4. The tensions
 
@@ -271,10 +271,10 @@ Fourteen are on the evidence map's list (b). Grouped by what they need.
 
 Need a decision from him, in this order:
 
-- Tension 2, row 330's reason. Now, before batch 7b, since it is one entry (section 6, item 1).
-- Tension 7, answer 12's premise against row 447. Before phase 4 (item 2).
+- Tension 2, R-330's reason. Now, before batch 7b, since it is one entry (section 6, item 1).
+- Tension 7, answer 12's premise against R-447. Before phase 4 (item 2).
 - Tension 4, the implicit bound. Before batch 7b's rung S writes the sentence (item 3).
-- Tension 6, decision 1 against row 508. Phase 3, batch 8 at the latest (item 4).
+- Tension 6, decision 1 against R-508. Phase 3, batch 8 at the latest (item 4).
 - Tension 11, the algebraic layer against route A's `Number`. With phase 5's array design (item 6).
 - Tension 12, the `IntLiteral` warning. Not a decision; a line in rung Q's brief (item 8 carries it).
 
@@ -292,14 +292,14 @@ Fine as they stand, with one line each:
 ## 5. His question, answered
 
 - Has he gone astray? No. On the calls that shape the language, he has gone where the type group's own implementers went and where their last texts point: the exclusion rule kept, the tower flat with coercion between widths, sizes in the types, the 2009 overload ban dropped, `comprises` read on values, conversions never changing which declaration runs. Each of these finishes something the team started and left open, and each is recorded with its original and its road back.
-- Where? Two places, both small. Row 330 departs from the team's consistent declaration for floats on a reason he no longer has, and it is not built. The written bound of batch 7 hid a real hole behind a lower checker count, and the switch-over will find it. One specification sentence (the implicit bound) was changed by a default rather than by him.
+- Where? Two places, both small. R-330 departs from the team's consistent declaration for floats on a reason he no longer has, and it is not built. The written bound of batch 7 hid a real hole behind a lower checker count, and the switch-over will find it. One specification sentence (the implicit bound) was changed by a default rather than by him.
 - How far? Not far, and not in the direction of a redesign. The errors are in the record and in one landed rung, not in the language. The risk that remains is of omission: the three least designed pieces, the switch-over, the sized model and the unboxed store, are the ones the goal depends on, and every batch since 2026-09-26 has been spent before them.
 
 ## 6. For Pavol
 
 In the order needed. Each is one question, its context, numbered options with what each touches and costs, and a recommendation last.
 
-### 1. Does `floor` on a float return a float or an unbounded integer? (row 330; reverse or restate, before it is built)
+### 1. Does `floor` on a float return a float or an unbounded integer? (R-330; reverse or restate, before it is built)
 
 - The team's word on floats, in the 2008 release and the interpreter's api, is consistent: `floor` and `ceiling` return the float, the brackets and `truncate` an integer (`ZZ64`). Only the component body and the prelude's comment are inconsistent, and only for the brackets, `truncate` and `round`.
 - Your reason of 2026-09-21 rested on ℤ sitting under ℝ64; under route A it does not, so an integer result rejoins float arithmetic only through a written `asFloat`.
@@ -309,25 +309,25 @@ In the order needed. Each is one question, its context, numbered options with wh
   3. The 2008 listing whole: `floor` float, brackets and `truncate` `ZZ64`, `round` `ZZ64`. Touches the same lines. Costs the silent saturation past 2^63 that both paths have today.
 - Recommendation: 1.
 
-### 2. What does the compiled path do with a call whose result type is `Bottom`? (row 447, item 18; before phase 4)
+### 2. What does the compiled path do with a call whose result type is `Bottom`? (R-447, item 18; before phase 4)
 
 - Batch 7 wrote `extends Object` on `fail`, `builtinPrimitive` and the nullary comprehension, as decided; the solver then binds a result-only parameter to `Bottom`, the type with no values. For the natives that is harmless. For `fail` it is not: every value-position `fail("...")` in the library now compiles and fails JVM verification at load, where the checker refused it before.
 - The 2012 Types chapter says `Bottom` is uninhabited and cannot be written; the specification already gives a `throw` expression that type.
 - Options:
-  1. The code generator treats a call typed `Bottom` as it treats a `throw`: the call is made and the code after it is unreachable, so no value is returned where a `ZZ32` is expected. Touches `CodeGen`; one rung with row 447's two probes as its tests; the written bounds stay.
+  1. The code generator treats a call typed `Bottom` as it treats a `throw`: the call is made and the code after it is unreachable, so no value is returned where a `ZZ32` is expected. Touches `CodeGen`; one rung with R-447's two probes as its tests; the written bounds stay.
   2. Refuse a value-position call whose result-only parameter nothing fixes, as answer 12 does for sizes. Touches the checker and every library `fail` site, each of which then writes its static argument. Costs a library sweep and brings back the errors rung B cleared at `fail`.
   3. Take the prelude's `fail(s: String): Zilch`, a declared bottom type. Outside the specification; walk cannot evaluate it.
 - Recommendation: 1, as a prerequisite of phase 4, not a phase-5 item.
 
 ### 3. Is the implicit bound of an unbounded type parameter `Any`, as the library and walk take it, or `Object`, as the draft says? (Q1; before batch 7b's rung S)
 
-- The draft says `Object` (`trait-parameters.tex:49-50`). The library declares its element types unbounded and instantiates them at tuples, which `Object` excludes; walk and the gate's count read `Any`; the compile path's desugarer writes `Object` (row 412). The 2012 Types chapter has `Any` as the top. Batch 7 took `Any` as a default inside decision 2 and listed it; the overloading judgement had called it your decision.
+- The draft says `Object` (`trait-parameters.tex:49-50`). The library declares its element types unbounded and instantiates them at tuples, which `Object` excludes; walk and the gate's count read `Any`; the compile path's desugarer writes `Object` (R-412). The 2012 Types chapter has `Any` as the top. Batch 7 took `Any` as a default inside decision 2 and listed it; the overloading judgement had called it your decision.
 - Options:
   1. `Any`, stated in the text with a callout, the compile path's `Object` setting named as the divergence until the switch-over collapses it. Touches one sentence and the naked-`Any` overloading rule, which rung S must then state as the checker reads it. Costs nothing new.
   2. `Object`, the draft's word. Touches the library: 163 refusals, mostly tuple index types, and the arrays' element types. Costs a library sweep against the library's own practice.
 - Recommendation: 1, said in so many words.
 
-### 4. In which order does the checker try a call's candidates? (row 508, item 34; phase 3)
+### 4. In which order does the checker try a call's candidates? (R-508, item 34; phase 3)
 
 - Rung I tries subtyping under the expected type first, so a declaration reached only by coercion whose result fits can win over a generic that fits the arguments as they are. That contradicts your decision 1 of 2026-09-28 and the coercion chapter's Σ. It is gated as an expected failure.
 - Options:

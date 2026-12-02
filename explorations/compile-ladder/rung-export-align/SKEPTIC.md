@@ -38,11 +38,11 @@ So each test was seen failing on the base's code before the edit was first built
 - `run2-api.patch` was taken unchanged: the `+` and `-` lines of `git diff aa5c67d48 18179f051 -- Library/FortressLibrary.fsi` equal the patch's (`diff` prints nothing).
 - The api diff has 60 `+ abstract` lines: 57 lines written `abstract` and the 3 that join. It has 27 other `+` lines: the 6 changed, the 19 follow-on lines and Array2's 2 subscripts. It removes 64 lines. I spot-checked 37 line citations in REPORT.md section 6 with `sed -n` against the head's `FortressLibrary.fsi`, and each holds.
 - `ExportChecker.scala`:
-  - row 800: `equalNames` through `equalIdOrOps` (`:597-604`, `:612`);
-  - row 802: the swapped `equalMember(r,d)` (`:761`);
+  - R-800: `equalNames` through `equalIdOrOps` (`:597-604`, `:612`);
+  - R-802: the swapped `equalMember(r,d)` (`:761`);
   - 4i: `isAbstractMember` and the count rule (`:775-779`, `:791`, `:796`);
   - the field's message (`:799-803`);
-  - row 801: the joined expression (`:841-845` at `18179f051`).
+  - R-801: the joined expression (`:841-845` at `18179f051`).
 
   Each does what the section names.
 - The ways note proposed the team's unused `ignoreAbstract` argument of `equalFnHeaders` for 4i's first rule (`explorations/reviews/array-sites-ways.md:458-463`). The worker's skip of an api member written `abstract` gives that rule's result in the api-to-component direction, so the argument stays unused, as at the base. This is not a finding.
@@ -50,8 +50,8 @@ So each test was seen failing on the base's code before the edit was first built
 
 **Precedent and siblings.**
 
-- Within the file: `equalParams` binds the parameter names and does not compare them (`ExportChecker.scala:658-670`). The text compares parameter types only ("the union of whose parameter types", `source-code.tex:355-360`), so this is no sibling of row 800.
-- Rung C's branch reads every symbolic operator through a new `isCheckedName` and leaves `isDeclaredName`, which the export check uses (`ExportChecker.scala:274-275`), alone (`git diff aa5c67d48 origin/wip/rung-symbolic-check -- .../OverloadingChecker.scala`). So row 782 stays latent after the merge, and it needs no note.
+- Within the file: `equalParams` binds the parameter names and does not compare them (`ExportChecker.scala:658-670`). The text compares parameter types only ("the union of whose parameter types", `source-code.tex:355-360`), so this is no sibling of R-800.
+- Rung C's branch reads every symbolic operator through a new `isCheckedName` and leaves `isDeclaredName`, which the export check uses (`ExportChecker.scala:274-275`), alone (`git diff aa5c67d48 origin/wip/rung-symbolic-check -- .../OverloadingChecker.scala`). So R-782 stays latent after the merge, and it needs no note.
 
 **Competing names.** None of the eight new test names, nor `equalNames` and `isAbstractMember`, is declared anywhere else in `ProjectFortress/` or `Library/` (grep).
 
@@ -90,7 +90,7 @@ The compiled path does not link `FortressLibrary` before the switch-over: `SkWal
 ## 3. Findings
 
 1. **A `var` field no longer satisfied the api's field: a defect of the change, fixed (settled).**
-   - With row 801's comparison of modifiers joined in, the check refused `var x: ZZ32 := 1` for an api's `x: ZZ32` ('different field x'), and the base accepts it.
+   - With R-801's comparison of modifiers joined in, the check refused `var x: ZZ32 := 1` for an api's `x: ZZ32` ('different field x'), and the base accepts it.
    - It still accepted `x: ZZ32 := 1`, the same mutable field without the keyword. The parser puts `var` into the modifiers (`NoNewlineHeader.rats:264`) but `:=` only into the `mutable` flag (`Variable.rats:92`).
    - The text: "the \KWD{var} modifier without \KWD{settable} only affects implementations" (`Specification/basic/traits.tex:759-761`). An api field takes no `var` (`ApiFldMod`, `traits.tex:717`). A field is satisfied by its (possibly implicit) getter (`source-code.tex:393-396`).
    - The ways I listed:
@@ -115,14 +115,14 @@ The compiled path does not link `FortressLibrary` before the switch-over: `SkWal
    - The rung turns the base's loud refusal ('missing members', 'different method f') into acceptance.
    - The value a client then meets is `java.lang.NoSuchMethodError` at the call; walk gives 'Cannot find definition for method f given receiver O'.
    - Fork 20's default, the brief's (the rung's section; `CLIMB-BATCH-21.md:167`), asks for exactly this acceptance, so it is not fixed here.
-   - Home 3: the conflict is between `apis.tex:252-255`, read as the fork reads it, and `source-code.tex:383-384` ("a satisfying trait declaration is allowed to provide a concrete declaration", which reads as still declaring it). Its records: row 816 in `record.md` (CONTESTED, checked against a copy of the ledger with `ledger.py add`: it passes the template), and `ExportAbstractMemberAbsent`, which asserts today's acceptance. A question for the curator below.
+   - Home 3: the conflict is between `apis.tex:252-255`, read as the fork reads it, and `source-code.tex:383-384` ("a satisfying trait declaration is allowed to provide a concrete declaration", which reads as still declaring it). Its records: R-816 in `record.md` (CONTESTED, checked against a copy of the ledger with `ledger.py add`: it passes the template), and `ExportAbstractMemberAbsent`, which asserts today's acceptance. A question for the curator below.
 3. **Report and record corrections**, `616956284`:
    - REPORT.md cited `ExportChecker.scala:623` for `equalStaticParams`' `equalIdOrOps`; that is the base's line, and the head's is `:632`.
-   - Row 801's citation is now given at `18179f051` and after the fix.
-   - `record.md`'s finding 1, its FACTS entry and its Revival change read "modifiers other than `var`" and name `ExportVarFieldMatchesField`; findings 7 and 8 and row 816 were added.
+   - R-801's citation is now given at `18179f051` and after the fix.
+   - `record.md`'s finding 1, its FACTS entry and its Revival change read "modifiers other than `var`" and name `ExportVarFieldMatchesField`; findings 7 and 8 and R-816 were added.
 
    The worker's account of its own decisions is unchanged. Where I differ: the worker's decision on the field ("A field needs no definition only if every name it declares is abstract") stands; I differ only on which modifiers the field comparison reads.
-4. **row 815** (the worker's) stands as filed: my run `junit.sh skfix` shows the pair green, '. run ... XXXFunctionalMethodComprisedObject (340ms) REACHED', 'Saw expected failure (Exit code != 0)'. No ledger row holds it (`ledger.py find NoSuchMethodError --open`: rows 366, 390, 594, 643 and 773, none of this shape).
+4. **R-815** (the worker's) stands as filed: my run `junit.sh skfix` shows the pair green, '. run ... XXXFunctionalMethodComprisedObject (340ms) REACHED', 'Saw expected failure (Exit code != 0)'. No ledger row holds it (`ledger.py find NoSuchMethodError --open`: R-366, R-390, R-594, R-643 and R-773, none of this shape).
 
 ## 4. The points to report, as the rung now stands
 
@@ -131,10 +131,10 @@ The compiled path does not link `FortressLibrary` before the switch-over: `SkWal
 - The count stage: the worker's 111.8 s and 95.6 s; mine 76.5 s and 76.6 s; no pass edit. The tables are equal, and so are the masked outputs.
 - The declarations that join or change in the api, and so Part IV: REPORT.md section 6.
 - Compiled tests whose verdict changes: none of the existing ones. Nine new cases: the worker's eight and `ExportVarFieldMatchesField`.
-- Sentences made false: none in `Specification/`. In the record: rows 800 to 802's claims and the export probe's present-tense counts (REPORT.md section 9).
+- Sentences made false: none in `Specification/`. In the record: R-800, R-801, R-802's claims and the export probe's present-tense counts (REPORT.md section 9).
 - A file edited beyond those named: `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1170`, the compiler's prelude, a throws clause and no declaration. The component's bodies are not edited.
 
 ## 5. For the curator
 
-- **4i and the run-time call** (row 816). With fork 20's reading, a component may leave out, or redeclare at another header, a member its api writes `abstract`, and a client's call of that member dies with `NoSuchMethodError` (finding 2). The other reading takes only 4i's first rule: a component member of the same header, `abstract` or concrete, through the team's `ignoreAbstract` (`ExportChecker.scala:614-615`). It keeps the guarantee, but it keeps in the export error those of the probe's 8 whose component member is absent or of another header (`perf-probes/export-check-full/REPORT.md`, section 3.2). Default if unanswered: fork 20's reading stays, and row 816 records it.
+- **4i and the run-time call** (R-816). With fork 20's reading, a component may leave out, or redeclare at another header, a member its api writes `abstract`, and a client's call of that member dies with `NoSuchMethodError` (finding 2). The other reading takes only 4i's first rule: a component member of the same header, `abstract` or concrete, through the team's `ignoreAbstract` (`ExportChecker.scala:614-615`). It keeps the guarantee, but it keeps in the export error those of the probe's 8 whose component member is absent or of another header (`perf-probes/export-check-full/REPORT.md`, section 3.2). Default if unanswered: fork 20's reading stays, and R-816 records it.
 - **The worker's question on fields and method sets stands, narrowed.** `var` is settled by the fix. A `settable` or `hidden` difference, and a getter satisfying an api field (`source-code.tex:393-396`), are still compared as the team wrote them. So is a set of methods satisfying an api method (`:398-403`).

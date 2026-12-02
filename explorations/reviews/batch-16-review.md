@@ -6,25 +6,25 @@
 
 ### 1. The count 39 and the distance 49, site by site
 
-**As declared.** The record expected the distance 49, or 48 if row 488's `:130` went with H, and the count 39, or 38 likewise (`coordinator/CLIMB-BATCH-16.md:29`, `:380`). The gate read `COUNT SAME   39, declared none` and `DISTANCE SAME   49` (`compile-ladder/climb-batch-16/gate/summary.txt:118-119`), with no kind, class, unit or crash row moved (`gate/distance.txt:2-25`).
+**As declared.** The record expected the distance 49, or 48 if R-488's `:130` went with H, and the count 39, or 38 likewise (`coordinator/CLIMB-BATCH-16.md:29`, `:380`). The gate read `COUNT SAME   39, declared none` and `DISTANCE SAME   49` (`compile-ladder/climb-batch-16/gate/summary.txt:118-119`), with no kind, class, unit or crash row moved (`gate/distance.txt:2-25`).
 
 **The count.** Its table equals 15b's line for line: every api 0, `#total 39`, `#locations 38`, `#crash none` (`gate/checker-count.txt`; the gate's result, `result.gate.checkerCount`). Its whole output changed only as rung H said it would once: the apis' order and three unions' members (`compile-ladder/rung-ast-hashes/REPORT.md` section 4.1). No row of the count moved, so no row needs a rung edit to explain it.
 
 **The distance, three lines of the per-site list** (`compile-ladder/gate/distance-sites.tsv`, 528438ac5 against f98ad813f):
 - **`:1463`**, 'Function body has type OR(O0,I0)' now 'OR(I0,O0)': rung H, `d2fe4e1d9`, as its own tree read it (`rung-ast-hashes/REPORT.md` section 7). Same site, same error.
-- **`:3405` to `:3422` and `:3411` to `:3424`**, row 433's `MaxSumReductionPair[\T\]` and `MinSumReductionPair[\T\]`: rung K, `c23b85fdc`, the well-formedness walk's report at the call (F-237), as the record read it (`CLIMB-BATCH-16.md:84`, call 4).
+- **`:3405` to `:3422` and `:3411` to `:3424`**, R-433's `MaxSumReductionPair[\T\]` and `MinSumReductionPair[\T\]`: rung K, `c23b85fdc`, the well-formedness walk's report at the call (F-237), as the record read it (`CLIMB-BATCH-16.md:84`, call 4).
 - `:3367` and `:3384` already printed `OR(IntLiteral,T)` in the distance list; since H both stages print one spelling.
 - K's judge asked that any other moved site point at `491a5631a` first (`rung-checker-abstract-callsite/JUDGE.md` section 5, item 1). None moved.
 
-**Row 488's `:130`, read four ways (items 2, 4 and 12 of `forCurator`).**
+**R-488's `:130`, read four ways (items 2, 4 and 12 of `forCurator`).**
 - Rung S: present in the count stage on base, change and pass; absent from its final code's distance stage (48); present in the audit copy of the same code run as the distance stage (49, 0 differences in 428M reuses); absent from two instrumented count runs, the change's audit and the base's JFR run (`rung-solver-speed/REPORT.md` sections 5, 6 and 10).
 - Rung K's skeptic: absent from an instrumented count run of `491a5631a`'s code in two builds, present with the worker's file compiled the same way (`rung-checker-abstract-callsite/SKEPTIC.md` section 5.2); K's own two JFR runs also lost it (`REPORT.md` section 6).
 - Rung H: absent at N = 0, present at N = 1 and 1000 (the H runs), absent from the distance stage on its tree (`rung-ast-hashes/REPORT.md` sections 4.2 and 7).
 - The gate, on the merged tree: present in both stages.
 
-These readings do not conflict. They are one mechanism, row 737, which rung H found: `ApiTypeExtractor` gives `BIG LEXICO(g)` (`Library/FortressLibrary.fss:129-130`) the return type of the first api declaration of its name, in the identity-hash order of two `DeclaredFunction`s (`ApiTypeExtractor.scala:116-122`; `DeclaredFunction.java:25`, no `hashCode`). Any run that asks the JVM for identity hashes at other moments before the index is built can flip that order: an audit copy, JFR, another stage's earlier components, a changed memo pattern. Since H the syntax tree no longer moves anything (F-232), so a lone move of `:130` is row 737's and nothing else's. Neither S's memos nor K's fix changed an answer: S's audits found 0 differences, and K's fix computes no hash of a node. Repairing row 737 by matching parameter types takes `:130` out for good. By "Type Inference for Components" `BIG LEXICO(g)` takes `TotalComparison` (`Library/FortressLibrary.fsi:98`), so the count would read 38 and the distance 48.
+These readings do not conflict. They are one mechanism, R-737, which rung H found: `ApiTypeExtractor` gives `BIG LEXICO(g)` (`Library/FortressLibrary.fss:129-130`) the return type of the first api declaration of its name, in the identity-hash order of two `DeclaredFunction`s (`ApiTypeExtractor.scala:116-122`; `DeclaredFunction.java:25`, no `hashCode`). Any run that asks the JVM for identity hashes at other moments before the index is built can flip that order: an audit copy, JFR, another stage's earlier components, a changed memo pattern. Since H the syntax tree no longer moves anything (F-232), so a lone move of `:130` is R-737's and nothing else's. Neither S's memos nor K's fix changed an answer: S's audits found 0 differences, and K's fix computes no hash of a node. Repairing R-737 by matching parameter types takes `:130` out for good. By "Type Inference for Components" `BIG LEXICO(g)` takes `TotalComparison` (`Library/FortressLibrary.fsi:98`), so the count would read 38 and the distance 48.
 
-**The 49, by what each waits on**, as the record sorted them (`CLIMB-BATCH-16.md:23-26`): unchanged. The arrays 21, his other items 12, the `where` clauses 12, row 731's 3, row 488's 1. Since P-151 (16:42 UTC today) and the probes beside the batch (`perf-probes/integer-power/`, `where-clauses/`, `symbolic-operators/`), several of the 12 and 12 have measured library edits waiting. They are the next batch's to plan, not this review's.
+**The 49, by what each waits on**, as the record sorted them (`CLIMB-BATCH-16.md:23-26`): unchanged. The arrays 21, his other items 12, the `where` clauses 12, R-731's 3, R-488's 1. Since P-151 (16:42 UTC today) and the probes beside the batch (`perf-probes/integer-power/`, `where-clauses/`, `symbolic-operators/`), several of the 12 and 12 have measured library edits waiting. They are the next batch's to plan, not this review's.
 
 ### 2. The speed: 82 s and 217 s against 325 s and 1,075 s
 
@@ -63,10 +63,10 @@ These readings do not conflict. They are one mechanism, row 737, which rung H fo
   - every timed count-stage run of the session takes one lock (`flock` on a shared file), so that two timed runs never overlap;
   - a pair is three alternations of base and change in one call, about 10 minutes, compared by the median with its spread.
 
-**Do F-231's timings need rewriting? Yes.** F-231 says "the count stage with row 680's repair takes about 340 s on an idle machine instead of 911 s, and the distance stage 931 s instead of 2,375 s". That is the walker split's effect on 15b's code, written in the present tense. The tree now takes 82 s and 217 s at its gate. The fix:
+**Do F-231's timings need rewriting? Yes.** F-231 says "the count stage with R-680's repair takes about 340 s on an idle machine instead of 911 s, and the distance stage 931 s instead of 2,375 s". That is the walker split's effect on 15b's code, written in the present tense. The tree now takes 82 s and 217 s at its gate. The fix:
 - F-231 states the split's effect in the past tense and points to F-235 for today's times.
 - F-235 adds the gate's 82 s and 217 s, and says that no idle run of the merged tree exists.
-- F-53 drops "a rise from 1 that is no regression" (15b's). Its "An edit can move 2 to 4 errors that it does not touch (row 488; F-232)" becomes one error, `:130`, through row 737.
+- F-53 drops "a rise from 1 that is no regression" (15b's). Its "An edit can move 2 to 4 errors that it does not touch (R-488; F-232)" becomes one error, `:130`, through R-737.
 - The skill's `compiler.md:125` changes too (Part 3).
 
 ### 3. The cost, against the record and batches 14 and 15
@@ -93,7 +93,7 @@ These readings do not conflict. They are one mechanism, row 737, which rung H fo
 - **The merged-diff review's judge and repair, 0.50M.** The estimate did not include them. They cost about what a red gate would.
 - **The ruling on rung K, 0.17M**, inside the record's top figure.
 - **Workers, +0.27M** over 1.7M, on the agents that finished:
-  - W 544K against 0.3M (+81 %): 533 lines of walk for row 373 (`git show --numstat 9879d4386`), 47 library api probes on two trees, and `testSystem` twice.
+  - W 544K against 0.3M (+81 %): 533 lines of walk for R-373 (`git show --numstat 9879d4386`), 47 library api probes on two trees, and `testSystem` twice.
   - K 524K against 0.45M: three versions of its placement.
   - S 472K against 0.5M, and H 430K against 0.45M.
 - **Skeptics, +0.11M** over 1.5M: W 431K against 0.3M, K 487K against 0.4M, S 352K, H 345K.
@@ -135,7 +135,7 @@ Per agent, in order of start (UTC; ids are the transcripts' `agent-<id>.jsonl`):
 
 ### 4. The tail
 
-- **The gather** (569K, 31 minutes) applied S, H, K and W in that order, with no conflict. It placed W's specification corrections after K's hunk, as the record asked (`compile-ladder/climb-batch-16/RECORD.md:19-32`). The merged tree's tests: 'OK (50 tests)' compiled, 'OK (32 tests)' under walk, and the four rungs' unit classes green (`:34-56`). It opened rows 736 to 741 and closed 7 (`:58-79`). All 14 of the records' notes were refused (gather.1, `:150-168`). It folded F-235 to F-239 and rewrote F-80, F-223, F-228, F-231 and F-232.
+- **The gather** (569K, 31 minutes) applied S, H, K and W in that order, with no conflict. It placed W's specification corrections after K's hunk, as the record asked (`compile-ladder/climb-batch-16/RECORD.md:19-32`). The merged tree's tests: 'OK (50 tests)' compiled, 'OK (32 tests)' under walk, and the four rungs' unit classes green (`:34-56`). It opened R-736, R-737, R-738, R-739, R-740, R-741 and closed 7 (`:58-79`). All 14 of the records' notes were refused (gather.1, `:150-168`). It folded F-235 to F-239 and rewrote F-80, F-223, F-228, F-231 and F-232.
 - **The merged-diff review** (390K, 17 minutes) found two blocking findings, both in the gather's rewording of W's sentences. Its own corrections, F-232's and F-238's wording, are in `07c83a40a`.
 - **Its judge and repair** (229K and 269K, 25 minutes): Part 2.
 - **The gate** (135K, 24 minutes, against batch 15's 38) was green, once:
@@ -157,7 +157,7 @@ As in `reviews/batch-15-review.md`: each rung's commit, its `REPORT.md`, `SKEPTI
 ### The verdicts
 
 - **Rung S, the solver's memos and the long-method guard: in the spirit.** P-148 is built as written: correct, then faster, and audited.
-- **Rung H, the syntax tree's hashes: in the spirit.** It stopped at the next source outside the syntax tree, as its section said, and recorded it as row 737.
+- **Rung H, the syntax tree's hashes: in the spirit.** It stopped at the next source outside the syntax tree, as its section said, and recorded it as R-737.
 - **Rung K, abstract functional methods and the error's place: in the spirit.** P-149 is built. Call 4 is built and extended twice, once by its skeptic and once by its own reach.
 - **Rung W, walk's generic pairs, `if` and a user big operator: in the spirit.** It departs three times from its section's letter, none of them before him.
 - **One ruling**, on K's contested fix, upheld. No rung was refused, and none stopped.
@@ -173,7 +173,7 @@ Each memo has a switch, default on. `MethodSizeJUTest` guards the build's method
 
 **Standard 1.** The specification names no time. No sentence is made false (`REPORT.md` section 9).
 
-**Standard 2.** The tree's own memo devices are followed: the normalize memos' context marks, the ground memo's sharing rule (row 688) and the clause memos' `putIfAbsent` (`SKEPTIC.md` section 4). Renaming apart is new: the checker's one renaming device gives fresh names, the opposite. Its soundness rests on the Boolean answer comparing variables only by equality, and on the audits.
+**Standard 2.** The tree's own memo devices are followed: the normalize memos' context marks, the ground memo's sharing rule (R-688) and the clause memos' `putIfAbsent` (`SKEPTIC.md` section 4). Renaming apart is new: the checker's one renaming device gives fresh names, the opposite. Its soundness rests on the Boolean answer comparing variables only by equality, and on the audits.
 
 **Standard 3.**
 - **P-148**, step by step:
@@ -184,7 +184,7 @@ Each memo has a switch, default on. `MethodSizeJUTest` guards the build's method
   - the skeptic's own pair.
 - **Call 1** left the way to the profile, "one of the probe's two, both, or one you find" (`CLIMB-BATCH-16.md:108`). The probe's first way, a shared memo of normalized meets, measured 0.21 s. The rung found reductions asked again, 34.4M of 35.1M, and took those. That fits the call's words, and it means the probe's lead was wrong.
 - **Call 2** is built with twelve entries, not the probe's six or seven. Five of them run on no checked path (S.worker.1).
-- **Not done:** no profile of the final code. F-231 says so, as corrected by the skeptic (`ffc295e6b`). The record kept `Formula.isNatTerm` out of the rung (row 681), and the rung left it alone (`git show ee6bfcb8d`).
+- **Not done:** no profile of the final code. F-231 says so, as corrected by the skeptic (`ffc295e6b`). The record kept `Formula.isNatTerm` out of the rung (R-681), and the rung left it alone (`git show ee6bfcb8d`).
 
 **Verdict: in the spirit.**
 
@@ -195,7 +195,7 @@ Each memo has a switch, default on. `MethodSizeJUTest` guards the build's method
 - The 936 generated nodes, checked in as the build writes them.
 - The three in-repo generators.
 - 21 hand-written classes: the 18 of `precedence_opexpr`, `Cons`, `Empty` and `_WrappedFValue`.
-- `NodeHashJUTest`, extended by its skeptic. Row 737, with `XXXOmittedReturnTypeFromApi`.
+- `NodeHashJUTest`, extended by its skeptic. R-737, with `XXXOmittedReturnTypeFromApi`.
 
 **Standard 1.** The specification speaks of no hash of the implementation.
 
@@ -208,7 +208,7 @@ The javadoc above 936 `generateHashCode`s still says "the hashcode of the class 
 
 **Standard 3.**
 - **Call 3** is built, and its cost is as the call named it: the apis' order and three unions, once.
-- The section said "if it lies outside the AST, report it and stop there" (`CLIMB-BATCH-16.md:149`). The rung did: row 737 is recorded, not repaired.
+- The section said "if it lies outside the AST, report it and stop there" (`CLIMB-BATCH-16.md:149`). The rung did: R-737 is recorded, not repaired.
 - The inference variables were measured to reach no output, and left (`REPORT.md` section 4.4). The build writes the nodes byte for byte, twice on its tree and once on the merged tree.
 - **One point is answered in part:** walk's printed orders were not compared test by test (the worker's `notDone`; `SKEPTIC.md` section 6).
 
@@ -227,43 +227,43 @@ The javadoc above 936 `generateHashCode`s still says "the hashcode of the class 
 **Standard 2.** The team's dotted check reads abstract dotted methods with no body filter (`OverloadingChecker.scala:170-172`): the precedent. The placement is new machinery. javac and scalac report at the use (call 4).
 
 **Standard 3.**
-- **P-149** is built: rows 727, 572 and 734 are closed. Both libraries compile, and no site comes.
+- **P-149** is built: R-727, R-572 and R-734 are closed. Both libraries compile, and no site comes.
 - **The refusals reach beyond the named rows** (`SKEPTIC.md` section 6). Each one is the Meet or Return Type Rule, applied as it was to the dotted twin:
-  - row 734's swapped face;
+  - R-734's swapped face;
   - a trait that inherits both;
   - a trait that redeclares at an unrelated return type, which failed verification on the base;
-  - an abstract pair at two `self` positions over `ZZ32`, which walk runs (row 698's mechanism).
+  - an abstract pair at two `self` positions over `ZZ32`, which walk runs (R-698's mechanism).
 - **Call 4**, "reported at the call", is built and extended twice:
   - once for each call: the skeptic's contested fix, upheld by the judge (`JUDGE.md` section 3);
   - for every well-formedness error on a type met outside its expression, not only a broken bound: an unbound type, an arity, a size, and errors the base printed at 'Type checker generated.:0:0' (`REPORT.md` section 9). `GenTest5`, outside the suites, went from 32 errors to 36.
 
   The second reach is not before him.
-- **Call 5** is built: operators stay unread, and row 726 is still the code generator's.
-- **Found, and not P-149's case:** row 739, the top-level set, which reads only declarations with a body.
+- **Call 5** is built: operators stay unread, and R-726 is still the code generator's.
+- **Found, and not P-149's case:** R-739, the top-level set, which reads only declarations with a body.
 
 **Verdict: in the spirit.** The placement's reach goes on his list.
 
 ### Rung W, `9879d4386`
 
 **What landed.**
-- Row 373: two generic declarations, each read over its own instances (`interpreter/evaluator/values/OverloadedFunction.java:424-535`, `:760-1187`), with the skeptic's size unification (`interpreter/evaluator/types/SymbolicNat.java:29-46`).
+- R-373: two generic declarations, each read over its own instances (`interpreter/evaluator/values/OverloadedFunction.java:424-535`, `:760-1187`), with the skeptic's size unification (`interpreter/evaluator/types/SymbolicNat.java:29-46`).
 - `forIf`: a `Boolean` by its value, a `Just` true and a `Nothing` false, every other value refused (`Evaluator.java:582-621`).
 - `resultArgOf` through the declared result's `BigOperator` supertype (`EvaluatorBase.java:281-336`).
 - Four promotions and the new tests.
 - The gather's five corrected sentences, two of them repaired after the review.
 
 **Standard 1.**
-- Row 373 is built by `advanced/overloading.tex:546-559` and `:582-592`, within row 159's limit. Its departures are filed: row 740 (walk now refuses a pair that the base ran, as the checker does), row 741 (the checker refuses two pairs that walk loads) and row 742 (walk loads two generic declarations with equal domains; found by the repair).
+- R-373 is built by `advanced/overloading.tex:546-559` and `:582-592`, within R-159's limit. Its departures are filed: R-740 (walk now refuses a pair that the base ran, as the checker does), R-741 (the checker refuses two pairs that walk loads) and R-742 (walk loads two generic declarations with equal domains; found by the repair).
 - `if.tex:54` says a clause must be a `Boolean`. Walk keeps a `Maybe` by call 6, a departure with no row and no box (gather.2).
-- Row 718 is built by `defining-generators.tex:200-225`.
+- R-718 is built by `defining-generators.tex:200-225`.
 
 **Standard 2.**
 - Its precedents: `validOnDeclaredDomains` (`8f7e183d4`), `createSymbolicInstantiation`, `forWhile`'s refusal, `Glue.extendsGenericTrait`, and `IntNat`'s `unifyStaticArg` for the size unification.
 - New: `EvaluatorBase.java:14` is the first import of `compiler/typechecker/` under `interpreter/` (`SKEPTIC.md` section 1, item 4). Walk now runs a class of the compiled checker, `StaticTypeReplacer`.
-- Row 373's repair is a second implementation of the checker's rules for generic overloads, inside walk.
+- R-373's repair is a second implementation of the checker's rules for generic overloads, inside walk.
 
 **Standard 3.** It builds P-26, P-45, call 6, P-48 and F-228's open item. It departs from its section's letter three times, and none of the three is before him:
-1. The section put the object shortcut out of reach as row 697's: "not the object-type shortcut at :432-433 and :486" (`CLIMB-BATCH-16.md:222`). The rung changed those lines, narrowly: two own generics' instances of one generic object whose arguments may coincide no longer count as object types (`OverloadedFunction.java:440-445`; decision 2). `XXXReturnRuleObjectParamWalk`, row 697's expected failure, keeps its verdict.
+1. The section put the object shortcut out of reach as R-697's: "not the object-type shortcut at :432-433 and :486" (`CLIMB-BATCH-16.md:222`). The rung changed those lines, narrowly: two own generics' instances of one generic object whose arguments may coincide no longer count as object types (`OverloadedFunction.java:440-445`; decision 2). `XXXReturnRuleObjectParamWalk`, R-697's expected failure, keeps its verdict.
 2. A fourth walk file, the skeptic's `SymbolicNat.java`. A point to report, not a contest.
 3. `maybeType` tests names. Any trait named `Maybe`, beside an object named `Just` or `Nothing`, counts (`Evaluator.java:617-621`; `SKEPTIC.md` section 7), where F-239 says "the library's `Maybe`".
 
@@ -276,18 +276,18 @@ The javadoc above 936 `generateHashCode`s still says "the hashcode of the class 
 | Q1, refuse (P-149) | K | Built: 727, 572 and 734 closed; more refusals of the same rules (above) |
 | 1, Q2 as rung S | S | Built: reductions asked again, not the probe's shared meets (0.21 s); count stage 82 s at the gate |
 | 2, the long-method guard | S | Built, 12 entries, 5 of them on no checked path (S.worker.1) |
-| 3, hashes from the class name | H | Built; `:130` still moves, through row 737 |
+| 3, hashes from the class name | H | Built; `:130` still moves, through R-737 |
 | 4, a broken bound at the call | K | Built, once for each call (judge), and for every ill-formed type met outside its expression |
-| 5, operators unread | K | Built: row 726 unchanged; item 38's line still names row 727 (PLAN.md:140) |
+| 5, operators unread | K | Built: R-726 unchanged; item 38's line still names R-727 (PLAN.md:140) |
 | 6, walk's `if` keeps `Maybe` | W | Built, by name; no ledger row for the departure (gather.2) |
 
 ### The global questions
 
-- **Promised against landed.** Closed: K 727, 572, 734, 720; W 373, 673, 718. Row 736 was added fixed (S). Row 488 stays open, with row 737 as its cause. Count 39 and distance 49, as declared.
+- **Promised against landed.** Closed: K 727, 572, 734, 720; W 373, 673, 718. R-736 was added fixed (S). R-488 stays open, with R-737 as its cause. Count 39 and distance 49, as declared.
 - **The record's premises that failed:**
   - the probe's first way, worth 0.21 s;
   - "about 20 count stages" (`CLIMB-BATCH-16.md:55`): 38 launch commands, some running two or three runs;
-  - `:130` "then stays put": it still moves, through row 737;
+  - `:130` "then stays put": it still moves, through R-737;
   - W at 0.3M: it wrote 0.54M;
   - about 7 hours: it took 8 h 31.
 - **Built twice: no.** The merged-diff review's check 1.
@@ -303,8 +303,8 @@ Ranked by what they cost or risk next, each with its home.
 
 1. **Timed runs raced, and none met the idle premise** (section 2). Three pairs overlapped another agent's timed run, and one skeptic took its run beside another's on purpose. Home: `compiler.md` step 1 and the manual. Proposed (mine): one lock for timed runs, and alternated triples.
 2. **The gather's rewording of a rung's specification sentences failed twice.** It took a judge and a repair, 0.50M and 25 minutes. W's skeptic had already named the first failing wording (`354c002fa`), and the gather kept it. Batches 8 and 9 met the same weakness (the manual, "Gather", corrections still owed). Home: the manual. Proposed (mine): the gather takes the rung's or skeptic's corrected text word for word. A change of wording needs a run behind it. Otherwise the rung edits its own sentence, and the gather only merges adjacent hunks.
-3. **Row 737 is one small checker repair** that takes `:130` out for good (count 38, distance 48) and ends the last measured identity-hash move in the stages. Home: a PLAN line for batch 17's checker rung, with 681 and 739 (Part 4).
-4. **Choices not yet before him:** K's placement reach; W's three departures from its section's letter; walk's import of a checker class; walk refusing a program the base ran (row 740); the team lines changed. Home: one entry, "Points of climb batch 16, for his sight", default as landed. This is batch 15's finding 1 again.
+3. **R-737 is one small checker repair** that takes `:130` out for good (count 38, distance 48) and ends the last measured identity-hash move in the stages. Home: a PLAN line for batch 17's checker rung, with 681 and 739 (Part 4).
+4. **Choices not yet before him:** K's placement reach; W's three departures from its section's letter; walk's import of a checker class; walk refusing a program the base ran (R-740); the team lines changed. Home: one entry, "Points of climb batch 16, for his sight", default as landed. This is batch 15's finding 1 again.
 5. **FACTS to rewrite**: F-231, F-235 and F-53 (section 2); F-239's "the library's `Maybe`", which is a test by name. Home: the coordinator's consolidation.
 6. **P-30's minute.** The quick walk check took 65 s and 58 s, against 59 s and 49 s at batch 15 and 50 s and 42 s at 15b, which the coordinator ran after its gate (`climb-batch-15b/RECORD.md:89`). One of the two programs is now past the minute that P-30 sets. These are not pairs, and the load at the commit stage is not recorded. W's heavier check at load is one candidate. Home: one idle pair of `mg-run.sh`'s quick programs, the base build against main.
 7. **Notes that cannot be written** (Part 4): review-queue item 165 in its fifth batch.
@@ -345,11 +345,11 @@ K's worker argued for one error per message and place (decision 5), so its skept
 
 - **The findings.** Both were in the gather's corrections of W's sentences in the Effect of "Overloading with static parameters":
   - "both declarations were read at one instantiation" misdescribes pairs with different lists of static parameters (`changes.tex:2614-2617`);
-  - "such a pair" named two generic declarations where row 549's pair is a generic declaration beside a plain one (`:2633-2636`).
+  - "such a pair" named two generic declarations where R-549's pair is a generic declaration beside a plain one (`:2633-2636`).
 - **The judge** upheld both, the second in its conclusion only. The review's reason was wrong: walk loads the two-generic form too, by its parameter check (`JUDGE-review.md`). It ruled a repair that started with a probe.
-- **The repair.** Two scratch programs loaded and printed `generic`. So the six-line text went in, with row 742 and `XXXGenericBesideGenericSameDomain`, and F-223 was corrected (`REPAIR-review.md`).
+- **The repair.** Two scratch programs loaded and printed `generic`. So the six-line text went in, with R-742 and `XXXGenericBesideGenericSameDomain`, and F-223 was corrected (`REPAIR-review.md`).
 - **The gate was not run again.** The repair changed the specification and one test file, which is right by the manual. The `# repair-ungated` and `# repair-tests` lines record it (`summary.txt:124-127`). The next gate's `testSystem` should read 630.
-- **The cost**: 0.50M and 25 minutes. The batch's one real finding there is row 742.
+- **The cost**: 0.50M and 25 minutes. The batch's one real finding there is R-742.
 
 ### The briefing in each agent's first turn
 
@@ -403,7 +403,7 @@ K's worker argued for one error per message and place (decision 5), so its skept
 2. **Its thirteen rows without a PLAN line**: met, in phase 3 item 14's lines (`PLAN.md:59-64`).
 3. **Item 54**: built in 15b.
 4. **The count stage's margin**: the stage now takes 82 s, against 569 s to the crash at batch 15's gate.
-5. **Row 726 against `FlatString`'s api**: it has a line (`PLAN.md:411`).
+5. **R-726 against `FlatString`'s api**: it has a line (`PLAN.md:411`).
 6. **Built items left open in PLAN**: cleared by the consolidation of 2026-10-15.
 7. **`library.md:16`, false since 2012**: still in the skill (Part 3).
 8. **A second pair of stages after a message edit**: the manual's rule 5 still does not cover it (`climb-batch-workflow.md:265`). No rung met the case here.
@@ -430,8 +430,8 @@ Found inside the batch:
   - 509, W's proposed text "read at one instantiation of both" (skeptic W).
 - **A new rule's effect elsewhere:**
   - 510, K's refusals beyond its rows, and every ill-formed type moved (worker and skeptic K);
-  - 511, W's refusal of a program the base ran, row 740 (skeptic W).
-- **The team's code, found by the rungs:** 512, rows 737 (H), 738 (K), 739 (skeptic K), 740 and 741 (skeptic W), 742 (the repair).
+  - 511, W's refusal of a program the base ran, R-740 (skeptic W).
+- **The team's code, found by the rungs:** 512, R-737 (H), 738 (K), 739 (skeptic K), 740 and 741 (skeptic W), 742 (the repair).
 - **Form:** 513, S's tests' comment lines (skeptic S).
 - **Process:**
   - 514, four report writes refused (by design);
@@ -447,12 +447,12 @@ Found by this review: 517 to 525, findings 1 to 9 above.
 For the skill writer, with the record's revival-change material (`compile-ladder/climb-batch-16/RECORD.md`, "Revival changes, for the skill writer"):
 
 1. **`.claude/skills/fortress-repo/references/compiler.md:125`** (rung S): "The count stage takes `<out-file> <scratch>` and about 6 minutes on an idle machine." It now takes about 1.5 minutes: 82 s at the gate, and 83 s to 97 s in rung S's pairs.
-2. **`compiler.md:132`** (rung H): "Each node's hash starts from its class's identity hash. If any code asks for an identity hash at another moment, hash maps and sets of nodes iterate in another order." A node's hash now starts from its class's name, and its `Option` fields go through `NodeHash.of` (F-232). The sentence before them, "The order can move because the checker's output depends on the JVM's identity-hash sequence", stays true only through row 737. The orders that `:130` names (the apis', a union's members) no longer move by identity hash. The allowance itself is not false (H.worker.2).
-3. **`references/revival-changes.md:146`** with its third bullet, **`:149`** (rung W): "Walk still differs from the specification in three cases: ... a user big operator declared to return a trait of its own, such as `opr BIG CATOP[\T\](): CatOperator[\T\]`, takes its bound (ledger row 718)." Two cases remain.
+2. **`compiler.md:132`** (rung H): "Each node's hash starts from its class's identity hash. If any code asks for an identity hash at another moment, hash maps and sets of nodes iterate in another order." A node's hash now starts from its class's name, and its `Option` fields go through `NodeHash.of` (F-232). The sentence before them, "The order can move because the checker's output depends on the JVM's identity-hash sequence", stays true only through R-737. The orders that `:130` names (the apis', a union's members) no longer move by identity hash. The allowance itself is not false (H.worker.2).
+3. **`references/revival-changes.md:146`** with its third bullet, **`:149`** (rung W): "Walk still differs from the specification in three cases: ... a user big operator declared to return a trait of its own, such as `opr BIG CATOP[\T\](): CatOperator[\T\]`, takes its bound (ledger R-718)." Two cases remain.
 4. **`references/interpreter.md:38`** (rung W): "two declarations of one name that its parameter-by-parameter check cannot order. It accepts them if their declared domains order a generic declaration and a plain one, or if `comprises` clauses cover the overlap." This is incomplete now:
    - walk reads two generic declarations whose exclusion came only from its shared symbolic instance on their declared domains, each over its own instances;
    - it accepts them where one domain holds the other with its return type below, or where a third declaration below both holds the overlap, and refuses them where each holds the other;
-   - rows 740 and 742 are its departures.
+   - R-740 and R-742 are its departures.
 
 Not false, but now incomplete:
 - **`compiler.md:134`** names `WalkerJUTest` as the guard of a long method. `MethodSizeJUTest` now guards every method of the build, and `:153`'s "a scan of the build for methods over 8,000 bytes" is that test (S's skeptic reads `:134` as true as written; `SKEPTIC.md` section 8).
@@ -460,7 +460,7 @@ Not false, but now incomplete:
 
 Checked and not false:
 - `coordinator/references/batch.md:61` (the gate's comparisons hide identity hashes) and `fortress-repo/references/gate.md:104`;
-- for K, a grep of the skill for rows 727, 572 and 720, abstract functional methods and an error's place finds no sentence.
+- for K, a grep of the skill for R-727, R-572 and R-720, abstract functional methods and an error's place finds no sentence.
 
 Still false from batch 15: **`references/library.md:16`**, "A big operator inside another becomes one call of `__bigOperator2`."
 
@@ -476,35 +476,35 @@ All but K.judge.4 are in PLAN: 18 ids at `PLAN.md:438-448`, under "Climb batch 1
 
 - **S.worker.1 and S.skeptic.1** (the guard keeps five methods that no checked path runs): stays on the review list, default the list keeps them. The record already maps both as dormant (`coordinator/map/dormant-code.md:232`, `map/test-coverage.md:72`).
 - **S.worker.2 and S.skeptic.2, with H.worker.1 and H.skeptic.1** (`:130`): answered in part by the gate, which read 49 with `:130`. The entry's default, "49, or 48 with `:130` gone" (`PLAN.md:439`), is now 49. What remains:
-  - a PLAN line, row 737 first in batch 17's checker rung (mine; the specification settles the repair, so the coordinator schedules it);
-  - for his sight, how a gate reads a lone move of `:130`: as row 737's, tied by the review. Default: so.
-- **H.worker.2 and H.skeptic.2** (the order-only allowance): settled by the coordinator's own ruling on the cold read of P-148's skill text (`b875d2de7`, `11fb10c64`; `BOOT.md`). It is not his decision and nothing changes. Off the review list. The skill writer notes at `compiler.md:130-132` that since H only an edit itself, or row 737, moves an order.
+  - a PLAN line, R-737 first in batch 17's checker rung (mine; the specification settles the repair, so the coordinator schedules it);
+  - for his sight, how a gate reads a lone move of `:130`: as R-737's, tied by the review. Default: so.
+- **H.worker.2 and H.skeptic.2** (the order-only allowance): settled by the coordinator's own ruling on the cold read of P-148's skill text (`b875d2de7`, `11fb10c64`; `BOOT.md`). It is not his decision and nothing changes. Off the review list. The skill writer notes at `compiler.md:130-132` that since H only an edit itself, or R-737, moves an order.
 - **K.skeptic.1 and K.judge.1** (once for each call): stays on the review list, merged with call 4. Default: as landed.
-- **K.skeptic.2** (row 739, the top-level set): the three principles agree. The Meet Rule for functions judges a functional method beside a function ("Meet Rule", `advanced/overloading.tex`), the type group's rules (P-26) do the same, and walk refuses the shape at load, so neither library holds it. P-149's reasons reach it. Proposed (mine): a PLAN line for batch 17's checker rung, with the review list entry's default changed to that.
+- **K.skeptic.2** (R-739, the top-level set): the three principles agree. The Meet Rule for functions judges a functional method beside a function ("Meet Rule", `advanced/overloading.tex`), the type group's rules (P-26) do the same, and walk refuses the shape at load, so neither library holds it. P-149's reasons reach it. Proposed (mine): a PLAN line for batch 17's checker rung, with the review list entry's default changed to that.
 - **K.judge.2** (the fix lands unmeasured): answered by the gate. Move it to `PLAN-history.md`.
 - **K.judge.3** (the nested call, found by reading): a PLAN line. The next rung that edits `TypeWellFormedChecker.scala` reproduces `next[\T\](next[\T\](x))` first, and opens a row if it fails. It asks him nothing: off the review list.
 - **K.judge.4**: settled by the gather's correction of K's handover line (`RECORD.md`, "Handover lines", K).
-- **W.worker.1 and W.skeptic.1** (row 159's limit): stays on the review list. Default: the limit kept. It is his because row 159 came from microGPT's own `opr ×` pair (the row's reproducer and "found by run-c2"), so lifting the limit touches the model program's readability.
-- **W.skeptic.2** (rows 740 and 741): stays on the review list. Default: both rows open with their expected failures. Add that walk now refuses a program the base ran.
+- **W.worker.1 and W.skeptic.1** (R-159's limit): stays on the review list. Default: the limit kept. It is his because R-159 came from microGPT's own `opr ×` pair (the row's reproducer and "found by run-c2"), so lifting the limit touches the model program's readability.
+- **W.skeptic.2** (R-740 and R-741): stays on the review list. Default: both rows open with their expected failures. Add that walk now refuses a program the base ran.
 - **gather.1** (14 notes refused): review-queue item 165, default the coordinator's hand edit. Note by note, below.
 - **gather.2** (walk's `Maybe` clause): stays on the review list, merged with call 6. Default: as built. Since call 6 settles the side, the manual's rule 4 also asks for a ledger row now: walk departs from `if.tex:54`, with `tests/maybeTest.fss` as its reproducer. The chapter's revision box waits for the next rung that edits `if.tex`, as a PLAN line.
 - **judge-review.1** (two source comments): a PLAN line in the next walk rung's list. It asks him nothing: off the review list.
 
-### The gather's 14 notes not written, and rows 697 and 444
+### The gather's 14 notes not written, and R-697 and R-444
 
-Each text is in `RECORD.md:152-166`. None needs a hand edit except row 488's move:
+Each text is in `RECORD.md:152-166`. None needs a hand edit except R-488's move:
 - **688 and 730** (S, closed): settled by F-235 and F-236.
-- **488**, three notes (S, H, K): settled by row 737's own note ("Row 488's `:130` is this case") and F-232. Proposed ledger move: `ledger.py duplicate 488 --of 737`. Row 488's node-hash half is fixed by `d2fe4e1d9`, and the rest is row 737; this closes a row whose notes are full.
+- **488**, three notes (S, H, K): settled by R-737's own note ("R-488's `:130` is this case") and F-232. Proposed ledger move: `ledger.py duplicate 488 --of 737`. R-488's node-hash half is fixed by `d2fe4e1d9`, and the rest is R-737; this closes a row whose notes are full.
 - **577**, two notes (S, H): no library line moved. Drop.
-- **430** (H): settled by F-232, which names `_WrappedFValue` and row 430.
+- **430** (H): settled by F-232, which names `_WrappedFValue` and R-430.
 - **730** (H, closed): settled by H's report, section 4.5.
 - **433** (K): its reproducer is the per-site list, which carries `:3422` and `:3424`, and F-237. Drop.
-- **707** (K, closed): settled by row 727's close and `XXXNoDuplicatesRuleAbstractSelfPositions`.
+- **707** (K, closed): settled by R-727's close and `XXXNoDuplicatesRuleAbstractSelfPositions`.
 - **726 and 584** (K): nothing changed. Item 38's line is updated instead (below).
-- **159** (W): settled by F-238 ("keeps its refusal (row 159)") and W.worker.1's entry.
+- **159** (W): settled by F-238 ("keeps its refusal (R-159)") and W.worker.1's entry.
 
-**Rows 697 and 444**: W's record has no note for either; their notes cells hold 681 and 683 of 700 characters (`RECORD.md:168`). The Fable review asked for these notes (`coordinator/climb-batch-16-review.md`, section 3). Texts for the coordinator's hand edit:
-- **697**: "Climb batch 16 rung W (`9879d4386`) narrowed the shortcut only for two own generics' instances of one generic object whose arguments may coincide (`OverloadedFunction.java:440-445`); `XXXReturnRuleObjectParamWalk` keeps its verdict; the repair still waits on row 433's `distribute` pair (`coordinator/CLIMB-BATCH-16.md` section 4)."
+**R-697 and R-444**: W's record has no note for either; their notes cells hold 681 and 683 of 700 characters (`RECORD.md:168`). The Fable review asked for these notes (`coordinator/climb-batch-16-review.md`, section 3). Texts for the coordinator's hand edit:
+- **697**: "Climb batch 16 rung W (`9879d4386`) narrowed the shortcut only for two own generics' instances of one generic object whose arguments may coincide (`OverloadedFunction.java:440-445`); `XXXReturnRuleObjectParamWalk` keeps its verdict; the repair still waits on R-433's `distribute` pair (`coordinator/CLIMB-BATCH-16.md` section 4)."
 - **444**: "Site, by reading (climb batch 16 rung W, its `REPORT.md` section 11): `Constructor` builds one `OverloadedMethod` of an object's inherited and declared methods of one name (`values/Constructor.java:383-388`), which adds each as a plain `Overload` (`OverloadedFunction.java:1761-1773`), so the pair check compares parameter lists without the receiver."
 
 Until the hand edit, the next walk rung's PLAN line cites W's `REPORT.md` section 11 for both.
@@ -516,32 +516,32 @@ Until the hand edit, the next walk rung's PLAN line cites W's `REPORT.md` sectio
 - **738**, the per-provider message calls an object 'trait' (`OverloadingChecker.scala:338`, pinned by `XXXDottedMethodMeetAbstractSibling`): no PLAN line. Proposed: batch 17's checker rung.
 - **739**: the review list (K.skeptic.2). Proposed: batch 17's checker rung.
 - **740 and 741**: the review list (W.skeptic.2). No rung until he answers.
-- **742**, walk loads two generic declarations with equal domains: no PLAN line. Proposed: the next walk rung, beside rows 549 and 159.
+- **742**, walk loads two generic declarations with equal domains: no PLAN line. Proposed: the next walk rung, beside R-549 and R-159.
 
 ### What the record listed for him, and PLAN lacks
 
-- **Q1's answer** is settled by P-149. P-149's "Still to build: climb batch 16's rung K, rows 572 and 727" is built: cut it with `record.py`. Review-queue item 62 and its line at `PLAN.md:269` are answered: move them.
+- **Q1's answer** is settled by P-149. P-149's "Still to build: climb batch 16's rung K, R-572 and R-727" is built: cut it with `record.py`. Review-queue item 62 and its line at `PLAN.md:269` are answered: move them.
 - **The coordinator's calls 1 to 6** (`CLIMB-BATCH-16.md:81-86`, routed by its own `:389`) have no entry. Calls 1 to 3 stand at `PLAN.md:430-432` as 15b's Q2, Q3 and the guard, all now built. Proposed: one entry, "Calls 1 to 6 of climb batch 16, as built", default as built. Calls 1, 2, 3 and 5 are for his sight; call 4 goes with K.judge.1's entry, and call 6 with gather.2's.
 - **"Points the batch lists for you, not questions"** (`CLIMB-BATCH-16.md:88-93`) have no entry. Proposed: one entry, "Points of climb batch 16, for his sight", default as landed:
   - team lines changed: H's 936 and 21 hash lines; W's `forIf` and its lines in `OverloadedFunction.java`, the shortcut among them; K's functional set, the team's line 133 of 2012;
-  - messages changed: the apis' order and the unions, once; K's two sites; row 727's refusal;
-  - walk now refuses row 740's pair, which the base ran;
+  - messages changed: the apis' order and the unions, once; K's two sites; R-727's refusal;
+  - walk now refuses R-740's pair, which the base ran;
   - K's placement reaches every ill-formed type in an expression's type;
   - W's three departures from its section's letter, and walk's import of `StaticTypeReplacer`;
   - the quick check's 65 s against P-30's minute (finding 6).
-- **Item 38's line** (`PLAN.md:140`): "the duplicate pairs the checker skips, rows 726 and 727 of climb batch 15" now means row 726 alone.
+- **Item 38's line** (`PLAN.md:140`): "the duplicate pairs the checker skips, R-726 and R-727 of climb batch 15" now means R-726 alone.
 
 ### Answered or built items still open in PLAN
 
 - **"Where we stand"** (`PLAN.md:7-13`) gives 15b's gate as the last landed, and "Next. Climb batch 16 ..., its record not yet drafted".
 - **Phase 3 item 14** (`PLAN.md:52-64`) is built. It becomes one line with `f98ad813f` and this review. Its candidate lines:
   - Q2, Q3 and the guard: built.
-  - The checker rows 720 and 727, and the walk rows 718, 373 and 673: closed.
+  - The checker R-720 and R-727, and the walk R-718, R-373 and R-673: closed.
   - The Scala walker in the shape of the update visitor waits on "rung S's profile". S took none of its final code, so that candidate still needs one.
-  - Batch 17's lists, from the record's section 4: on the checker's side, row 681 first (`CLIMB-BATCH-16.md:389`), then 737, 739, 738, 714, 725 and 691. On walk's side, 697, 444, 742, row 665's half with 723 and 728, 717 and 719, 721 and 722, and judge-review.1's comments. Then row 695, and row 700.
+  - Batch 17's lists, from the record's section 4: on the checker's side, R-681 first (`CLIMB-BATCH-16.md:389`), then 737, 739, 738, 714, 725 and 691. On walk's side, 697, 444, 742, R-665's half with 723 and 728, 717 and 719, 721 and 722, and judge-review.1's comments. Then R-695, and R-700.
 - **"Climb batch 15b, listed for his review"** (`PLAN.md:430-432`): Q2, Q3 and the guard are built. Move them to `PLAN-history.md`, and keep Q1.
 - **K.judge.2** (`PLAN.md:443`): answered. **S.worker.2's default** (`:439`): answered.
-- **P-149's "Still to build"**; **review-queue item 62**; **item 38's mention of row 727** (above).
+- **P-149's "Still to build"**; **review-queue item 62**; **item 38's mention of R-727** (above).
 
 ## What I did not do
 
@@ -556,16 +556,16 @@ Until the hand edit, the next walk rung's PLAN line cites W's `REPORT.md` sectio
 In the order they need you, each with its default:
 
 1. **Walk's `if` takes a `Maybe` as true or false (call 6, gather.2)**, where the `if` chapter says a clause must be a `Boolean`. Default: as built, with a ledger row for walk's departure.
-2. **Row 159's limit (W.worker.1).** Walk still refuses two generic declarations like microGPT's two `opr ×`, unless one parameter pair excludes. Default: the limit kept.
-3. **Rows 740 and 741 (W.skeptic.2).** Should both paths read exclusion over the whole parameter type, as the specification's existential reduction does? Walk now refuses one program that it ran before. Default: both rows open.
+2. **R-159's limit (W.worker.1).** Walk still refuses two generic declarations like microGPT's two `opr ×`, unless one parameter pair excludes. Default: the limit kept.
+3. **R-740 and R-741 (W.skeptic.2).** Should both paths read exclusion over the whole parameter type, as the specification's existential reduction does? Walk now refuses one program that it ran before. Default: both rows open.
 4. **A broken bound is reported once at each call (call 4, K.judge.1).** Default: as landed.
-5. **The checker's top-level overload check reads abstract functional methods too (row 739, K.skeptic.2).** Default, my proposal: built in batch 17's checker rung.
-6. **Row 488's last moving error is row 737 (S.worker.2, H.worker.1).** Default, my proposal: repair row 737 in batch 17; the count goes to 38 and the distance to 48 for good.
+5. **The checker's top-level overload check reads abstract functional methods too (R-739, K.skeptic.2).** Default, my proposal: built in batch 17's checker rung.
+6. **R-488's last moving error is R-737 (S.worker.2, H.worker.1).** Default, my proposal: repair R-737 in batch 17; the count goes to 38 and the distance to 48 for good.
 7. **The long-method guard lists five methods that nothing checked runs (S.worker.1).** Default: the list keeps them.
 8. **Calls 1, 2, 3 and 5 as built, and the batch's points for your sight:** team lines changed, the messages, K's placement covering every ill-formed type in an expression, W's three departures from its brief, and walk using a class of the checker. Default: as landed.
 9. **The quick microGPT walk check took 65 s and 58 s**, past P-30's minute for the first program. Default: one idle pair to find the cause before anything changes.
 
 Information:
-- The count is 39 and the distance 49, as declared. Only row 433's two sites moved, to their calls, and one union's spelling.
+- The count is 39 and the distance 49, as declared. Only R-433's two sites moved, to their calls, and one union's spelling.
 - The count stage takes 82 s and the distance stage 217 s, against 325 s and 1,075 s. Rung S's memos did it, not load.
 - The batch wrote 6.01M over 17 agents in 8 h 31, against the record's 4.4M and 7 hours. The restart cost 0.51M, and the review's judge and repair 0.50M. Preparation cost about 1.46M more.

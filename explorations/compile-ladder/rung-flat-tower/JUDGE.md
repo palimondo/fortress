@@ -1,6 +1,6 @@
 # Rung F (`rung-flat-tower`): the judge's ruling on the skeptic's refusal
 
-**Decision: repair.** The skeptic is right on its refusal ground: row 424's defect, which this
+**Decision: repair.** The skeptic is right on its refusal ground: R-424's defect, which this
 rung makes live on the one library, has no gated home, and the specification settles its answer,
 so it is owed an `XXX` expected-failure walk test (home 2). The skeptic is also right on each of
 its four further corrections. The approach of the rung is right and is not reopened: the tower,
@@ -15,16 +15,16 @@ The judge read: the branch from `e5414f5bf` to `5c6c49fba` (eleven milestones), 
 `SKEPTIC.md`, the worker's structured result (its `reportText`; `REPORT.md` is not on the branch,
 because the harness refused the worker's write), the skeptic's captures under `probes/skeptic/`,
 the batch record's section 3 F (`explorations/coordinator/CLIMB-BATCH-6.md:60-117`), POSITIONS
-answers 7 and 8 (`explorations/coordinator/POSITIONS.md:165`, `:159`), ledger rows 387, 423,
-424, 426 and 430, and every specification passage cited below, ten lines either side. Nothing was
+answers 7 and 8 (`explorations/coordinator/POSITIONS.md:165`, `:159`), ledger R-387, R-423,
+R-424, R-426 and R-430, and every specification passage cited below, ten lines either side. Nothing was
 built or run for this ruling.
 
-## 1. The refusal ground: row 424 has no home
+## 1. The refusal ground: R-424 has no home
 
 **The skeptic is right.**
 
-- **The defect is measured in this rung, and the rung makes it live.** Row 424
-  (`explorations/fortress-gap-ledger.md` row 424) was measured on a private library copy and says
+- **The defect is measured in this rung, and the rung makes it live.** R-424
+  (`explorations/fortress-gap-ledger.md` R-424) was measured on a private library copy and says
   "today's `SUM` escapes only because its reduction is typed `Number`". This rung lands that
   reduction in the one library, so an unwritten clause-form sum now fails under `walk` where the
   base computed it: the worker's own capture (`probes/unwritten-sum-flat.txt`: `SUM[j <- 0#0] j`
@@ -41,18 +41,18 @@ built or run for this ruling.
   (`Specification/advanced/parallelism-locality/defining-generators.tex:147-157`, the figure at `:141-170`). So
   `SUM[j <- 0#4] j` is `6`, and the empty one in a function declared `ZZ32` is `0`. What the
   specification leaves open is how an implementation infers `N` (the inference chapter is a stub,
-  row 21), not what the value is. Row 424's own specification column already says so.
+  R-21), not what the value is. R-424's own specification column already says so.
 - **Answer 7 defers the repair, not the home.** Pavol's answer 7 has a clause form whose element
   type nothing fixes write its static argument, and calls teaching `walk` the unwritten form
   "later work, not a condition of the rung" (`POSITIONS.md:165`). A home-2 test repairs nothing;
   it is the gated record of a deferred defect whose answer is known, which is exactly what the
   shared prefix's home 2 is (`explorations/coordinator/climb-batch-workflow.js:540`). The batch
-  record's "Notes appended: rows 135 and 424" (`CLIMB-BATCH-6.md:116`) asks for a note; it does
+  record's "Notes appended: R-135 and R-424" (`CLIMB-BATCH-6.md:116`) asks for a note; it does
   not waive the prefix's rule that every defect measured in the rung has exactly one of three
   homes (`climb-batch-workflow.js:536`). Rung T's S1 note at `reductions.tex:23-25` marks the
   unwritten form as unimplemented design with this row; the `XXX` file is its gated twin.
 - **The worker's omission is plain in its own text.** REPORT.md section 17 lists every defect
-  measured and does not list row 424; `record.md:25` gives it a note only.
+  measured and does not list R-424; `record.md:25` gives it a note only.
 
 The owed test is instruction 1. It is the first `XXX` file this rung adds, so it is shown red on
 a deliberate local fix. The fix used is the base library (the 15 library files at `e5414f5bf`,
@@ -92,11 +92,11 @@ Each was checked against the file it cites. All four stand.
   `AnyMaybe`, `Maybe`, `Just` and `Nothing`; the eighteenth is
   `RelationalPredicateCondition[\E\] excludes FortressLibrary.Condition`
   (`probes/skeptic/checker-count-rerun.txt:42`).
-- **Correction 5, row 146's note and rule 2's count.** Row 146 is closed at a typed binding, a
+- **Correction 5, R-146's note and rule 2's count.** R-146 is closed at a typed binding, a
   parameter, a tuple binding, an array element and an assignment, and open at a declared return:
   `ret(): ZZ64 = 2147483647; ret() + 1` is `-2147483648` under `walk` on both libraries and
   `2147483648` compiled (`probes/skeptic/two-path-row146.txt:8-10`, `:13-15`, `:31-33`). That
-  position is row 387's (`conversions-coercions.tex:104-105`, read `:68-110`), whose home 2 is
+  position is R-387's (`conversions-coercions.tex:104-105`, read `:68-110`), whose home 2 is
   `ProjectFortress/tests/XXXCoercionReturnRungC.fss`; the same repair at the return check
   (`Simple_fcn.java:42-54`) closes both. The note must say so. And the report's section 2 says "I
   did not count the library's other sites of the shape by reading", which is rule 2 left undone.
@@ -113,7 +113,7 @@ says which (`climb-batch-workflow.js:536`). The skeptic measured four things bes
 and left their homes to the gather. The judge assigns them here, so that the second skeptic sees
 them done.
 
-- **Row 424's reach into the demos.** Not a defect of its own: a measurement the approved
+- **R-424's reach into the demos.** Not a defect of its own: a measurement the approved
   judgement asked of this rung ("the 137 lines in 24 demos are not gated, and the rung counts which
   of them run today", `sum-replacement-judgement.md:169-172`; again at `:405-406`), which the
   report does not make. It tells Pavol what the rung costs outside the gate. Instruction 7; no
@@ -171,13 +171,13 @@ keeping one numeric `=` on `Number`, is a flagged decision and not a reserved st
 intro reserves for F are the Q1 (b) lines, lines of C4 or the APL program beyond the approved
 ones, a coercion beyond the table and an integer-excluding bound on `Vector` or `Matrix`
 (`CLIMB-BATCH-6.md:104-110`), and `=` answers a `Boolean`, not a float, so it is not what route A
-removes ("take any number and answer in floating point", `CLIMB-BATCH-6.md:64`). The row 433 route
+removes ("take any number and answer in floating point", `CLIMB-BATCH-6.md:64`). The R-433 route
 is the prefix's legitimate fourth case: the specification settles it, the repair (method `where`
 clauses) is out of scope, and no `walk` test can express a checker refusal of the one library
 before the switch-over. The citation `conversions-coercions.tex:78-83` for longPrim's respelling
 holds (read `:68-110`).
 
-**The worker was wrong** on four things: row 424's home (section 1); rule 2's count, not made;
+**The worker was wrong** on four things: R-424's home (section 1); rule 2's count, not made;
 the demos count owed by the approved judgement, not made; and three text slips (the two
 provenance citations and the float half of `=`). And the report's section 10 claims the approved
 APL lines are exercised by the check programs, while six of them are in `diag_fwd.fss`, which no
@@ -185,7 +185,7 @@ check program runs; the skeptic's `diag_fwd` run is the first on file.
 
 **The skeptic was right** on all five corrections. Two details of its text are loose and change
 nothing: its section 9 writes "`widen(3) =/= big(3)` ... answer as on the base" where its capture
-has `widen(3) = big(3)` true on both (`sk-exprs-equality.txt:7-10`); and it calls row 424's home
+has `widen(3) = big(3)` true on both (`sk-exprs-equality.txt:7-10`); and it calls R-424's home
 "the refusal's one thing" while its own list of recommended rows holds three more defects without
 a home, which section 3 above gives them.
 
@@ -206,13 +206,13 @@ every run; wipe them before any run that reads an edited library file. Each new 
 exactly one comment line, `(*) explorations/compile-ladder/rung-flat-tower/REPORT.md`, in the
 form of `ProjectFortress/tests/XXXCoercionReturnRungC.fss:1-27` (component, `export Executable`,
 `println("REACHED")`, asserts, `println("PASS")`), and each assert message carries a
-specification line, or row 424 for the existing row, and nothing else (new rows are numbered at
+specification line, or R-424 for the existing row, and nothing else (new rows are numbered at
 the gather, so their numbers stay out of the tests).
 
-1. **Row 424, home 2.** Add `ProjectFortress/tests/XXXUnwrittenSumRungF.fss`: a top-level
+1. **R-424, home 2.** Add `ProjectFortress/tests/XXXUnwrittenSumRungF.fss`: a top-level
    `emptySum(n: ZZ32): ZZ32 = SUM[j <- 0#n] j`; in `run()`, bind and assert
    `emptySum(0)` is `0`, `SUM[j <- 0#4] j` is `6` and `PROD[j <- 1#3] j` is `6`, none with a
-   static argument, each message "row 424; reductions.tex:49-52, :58-80;
+   static argument, each message "R-424; reductions.tex:49-52, :58-80;
    defining-generators.tex:147-157". Run it under `walk` on the flat library at
    `FORTRESS_THREADS=1` and `=4` and capture the failure (`probes/xxx-unwritten-sum-flat.txt`).
    Then show it red on the deliberate local fix: check out the base library
@@ -277,7 +277,7 @@ the gather, so their numbers stay out of the tests).
    under `walk` at 1 thread on the flat library and on the base (git-show copies of the 15 base
    library files beside the probe, the worker's shadowing technique), and capture both
    (`probes/rule2-return-probe-flat.txt`, `probes/rule2-return-probe-base.txt`). A site that
-   answers the same on both is row 387's shape and gets no edit. A site that ran on the base and
+   answers the same on both is R-387's shape and gets no edit. A site that ran on the base and
    fails or answers differently on the flat library is a regression of this rung: add an
    assertion for it to `FlatTowerRungF.fss` in a new sixth group run through `group()`, capture
    it failing (`probes/failure-rule2.txt`), then convert in the body (`widen`, `big`, `asFloat`
@@ -287,7 +287,7 @@ the gather, so their numbers stay out of the tests).
    against base A and base B, and both microGPT checks with `mg-run.sh`, and report the result
    beside the earlier pass. Give the counts in REPORT.md section 2 in place of "I did not count".
 
-7. **The demos count** (row 424's reach; `sum-replacement-judgement.md:169-172`). For the 24
+7. **The demos count** (R-424's reach; `sum-replacement-judgement.md:169-172`). For the 24
    files that `grep -rlE '(SUM|PROD|∑|∏)\s*\[[^\\]' ProjectFortress/demos --include='*.fss'`
    lists (137 lines; 17 `BirdCount*`, `BiCGSTAB`, `aStar`, `mg`, `npbft`, `posFeedback`,
    `wordcount`, `wordcount2`), run each under `walk` at `FORTRESS_THREADS=1` with a 180-second
@@ -295,25 +295,25 @@ the gather, so their numbers stay out of the tests).
    paths hold), once on the flat library and once on the base (the 15 base library files as
    git-show copies in the base scratch copy), four JVMs at a time. Record per demo: base exit
    code and first error line or `timeout`; flat exit code and first error line or `timeout`;
-   and whether the flat failure is row 424's (a join or unlift unification error naming `BOTTOM`,
+   and whether the flat failure is R-424's (a join or unlift unification error naming `BOTTOM`,
    or `CastError` from the identity functions at `FortressLibrary.fss:3107-3131`). Commit it as
    `probes/demos-count.txt` with a summary line: how many ran on the base, how many of those fail
-   on the flat library, and how many of those at row 424. Edit no demo.
+   on the flat library, and how many of those at R-424. Edit no demo.
 
 8. **`record.md`**:
    - The FACTS entry "The one library's number tower is flat" (`record.md:9`): cite
      `numbers.tex:371-372` for the exact half only; name the float half as the base's `asFloat`
      comparison kept, not transitive, citing `probes/skeptic/sk-exprs-equality.txt:19-26`; add
-     the three `XXX` files as the gated expected failures of row 424, of the `RR32` natives and of
+     the three `XXX` files as the gated expected failures of R-424, of the `RR32` natives and of
      the empty non-number sum.
    - The appendix to "The true distance to the switch-over" (`record.md:11`): the 18 hierarchy
      errors are at `TotalComparison` and its three objects, at `AnyMaybe`, `Maybe`, `Just` and
      `Nothing`, and at `RelationalPredicateCondition` (`probes/skeptic/checker-count-rerun.txt:25-42`).
-   - Row 146's note (`record.md:23`): append that the declared-return position stays open under
-     row 387, `ret(): ZZ64 = 2147483647; ret() + 1` being `-2147483648` under `walk` and
-     `2147483648` compiled (`probes/skeptic/two-path-row146.txt`), gated by row 387's
+   - R-146's note (`record.md:23`): append that the declared-return position stays open under
+     R-387, `ret(): ZZ64 = 2147483647; ret() + 1` being `-2147483648` under `walk` and
+     `2147483648` compiled (`probes/skeptic/two-path-row146.txt`), gated by R-387's
      `XXXCoercionReturnRungC.fss`.
-   - Row 424's note (`record.md:25`): add its home 2, `ProjectFortress/tests/XXXUnwrittenSumRungF.fss`,
+   - R-424's note (`record.md:25`): add its home 2, `ProjectFortress/tests/XXXUnwrittenSumRungF.fss`,
      shown red on the base library (`probes/xxx-unwritten-sum-goes-red.txt`), and the demos count
      of instruction 7 with its summary line.
    - New provisional rows, after 433, each in the ledger's column form with its home: 434, the
@@ -327,10 +327,10 @@ the gather, so their numbers stay out of the tests).
      once `where` clauses work, or a library identity that asks the element type for its `zero`);
      437, `matrix(v)` for `NN32` and `NN64` (home 3, `literals.tex:83-95`, probes the capability
      captures; goes to phase 3 with `tabulate`). A row for any rule-2 site of instruction 6 that
-     fails on both libraries and is not row 387's.
+     fails on both libraries and is not R-387's.
    - A line for the gather: F adds four files to `ProjectFortress/tests/`, and with R's two the
      `testSystem` sum rises by six, not three.
-   - The handover line: the three `XXX` files, rows 431-437, the demos count.
+   - The handover line: the three `XXX` files, R-431, R-432, R-433, R-434, R-435, R-436, R-437, the demos count.
 
 9. **REPORT.md.** If `REPORT.md` is still absent, write it from the first worker's `reportText`
    with the amendments below; if the harness refuses the write, say so and carry the amended
@@ -342,12 +342,12 @@ the gather, so their numbers stay out of the tests).
    - Section 2: instruction 6's counts, by class, and each S site's result, in place of "I did
      not count".
    - Section 6, D1: the float half named as the base's comparison kept, with its non-transitive
-     cases and row 434; `numbers.tex:371-372` for the exact half only; the alternative not taken,
+     cases and R-434; `numbers.tex:371-372` for the exact half only; the alternative not taken,
      comparing a float by its exact rational value (transitive, and needing a float-to-rational
      conversion the library lacks), stated as a decision for Pavol.
    - Section 10: that six approved lines are in `diag_fwd.fss`, which no check program runs; the
      corrected line 50 and its run (instruction 4).
-   - Section 17 and the structured result's `defectHomes`: add row 424 (home 2), the `RR32`
+   - Section 17 and the structured result's `defectHomes`: add R-424 (home 2), the `RR32`
      natives (home 2), the empty non-number sum (home 2), the float half of `=` (home 3),
      `matrix(v)` for `NN32`/`NN64` (home 3), and any rule-2 site, each with its test or probe.
    - A new section 20, "The repair round": what the judge ruled (this file), what changed, the
@@ -367,7 +367,7 @@ the gather, so their numbers stay out of the tests).
   the library's `=` over `(Any, Any)` would answer every mixed comparison by `SEQV`, `3 = 3.0`
   false with no error. Its exact half compares as rationals, as `numbers.tex:371-372` says. Its
   float half is the base's comparison kept, after `asFloat`, and is not transitive (`1/3 =
-  asFloat(1/3)` is `true`); the specification is silent there (row 434, home 3). The alternative,
+  asFloat(1/3)` is `true`); the specification is silent there (R-434, home 3). The alternative,
   comparing a float by its exact value, is transitive and needs a conversion the library lacks.
 - **The compiled path loses `CoercionRedispatchRungC.fss`** to its approved line
   `SUM[\ZZ32\]` until the switch-over, and `expTest`'s first error moves to `asFloat`

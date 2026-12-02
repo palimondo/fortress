@@ -71,8 +71,8 @@ Oracle translation: ]DISPLAY dropped, value shown under ]BOXING 8.
 
 ```apl
       ]DISPLAY m ← 3 3⍴4 1 6 5 2 9 7 8 3 ⍝ a 3×3 matrix
-      m[1;1]  ⍝ Row 1, col 1
-      m[1;]   ⍝ Row 1
+      m[1;1]  ⍝ R-1, col 1
+      m[1;]   ⍝ R-1
       m[;1]   ⍝ Col 1
 ┌→────┐
 ↓4 1 6│
@@ -197,7 +197,7 @@ Oracle differs (display): Display only: the values agree, but at `]BOXING 7` GNU
 ## Ex 12 — needs: nested arrays; glyphs outside the set: ⌷
 
 ```apl
-      1⌷m       ⍝ Row 1
+      1⌷m       ⍝ R-1
 ┌─────┬─────┬─────┐
 │5 3 1│5 6 8│7 1 2│
 └─────┴─────┴─────┘
@@ -231,7 +231,7 @@ Oracle differs (display): Display only: the values agree; GNU APL draws the type
 ## Ex 14 — needs: nested arrays; glyphs outside the set: ⌷
 
 ```apl
-      (⊂1 2)⌷m  ⍝ Rows 1 and 2
+      (⊂1 2)⌷m  ⍝ R-1 and R-2
 ┌─────┬─────┬─────┐
 │5 3 1│5 6 8│7 1 2│
 ├─────┼─────┼─────┤
@@ -327,7 +327,7 @@ RANK ERROR
 ## Ex 21 — needs: nested arrays; glyphs outside the set: ⌷
 
 ```apl
-      (⊂1 1)⌷n ⍝ Repeat row 1
+      (⊂1 1)⌷n ⍝ Repeat R-1
 5 2 9
 5 2 9
 ```

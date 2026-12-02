@@ -43,11 +43,11 @@ The edit does what the report says. Its size fits the test, apart from finding 2
 
 ## 3. The precedent search
 
-The worker cited the right shapes: Evaluator's raise, `StringPrim`'s constant, the compiled `LCM` body and `makeZZfromNN64`. The site count is wrong in one place. `REPORT.md:128` says the unguarded `LCM` "sat in three natives; two are fixed here, and the third is in `glue/prim/ZZ32.java:128-133`, a dormant duplicate". A fourth native is reachable and spelled differently: `BigNum$Lcm` (`BigNum.java:176-188`, `u.divide(g).multiply(v)`), bound as the unbounded ℤ's `LCM` at `Library/FortressLibrary.fss:871-872`. It is in a file this rung edits and has row 334's defect (finding 2).
+The worker cited the right shapes: Evaluator's raise, `StringPrim`'s constant, the compiled `LCM` body and `makeZZfromNN64`. The site count is wrong in one place. `REPORT.md:128` says the unguarded `LCM` "sat in three natives; two are fixed here, and the third is in `glue/prim/ZZ32.java:128-133`, a dormant duplicate". A fourth native is reachable and spelled differently: `BigNum$Lcm` (`BigNum.java:176-188`, `u.divide(g).multiply(v)`), bound as the unbounded ℤ's `LCM` at `Library/FortressLibrary.fss:871-872`. It is in a file this rung edits and has R-334's defect (finding 2).
 
 ## 4. The test
 
-`ProjectFortress/tests/IntSemanticsRungI.fss` covers every case the tail names: the shared table on `ZZ32` and `ZZ64`, the `NN32`/`NN64` reversals, the two `ZZ` counts beyond the `int` range, the three named `shift` cases, row 334's cases and twins, and the four `narrow`s. It has one comment line (`:4`), pointing at `REPORT.md`, and no provenance essay.
+`ProjectFortress/tests/IntSemanticsRungI.fss` covers every case the tail names: the shared table on `ZZ32` and `ZZ64`, the `NN32`/`NN64` reversals, the two `ZZ` counts beyond the `int` range, the three named `shift` cases, R-334's cases and twins, and the four `narrow`s. It has one comment line (`:4`), pointing at `REPORT.md`, and no provenance essay.
 
 Under the testSystem harness, on a fresh cache, it is `OK (1 test)` (`probes/skeptic/harness-test.txt`). Two of its assertions are weaker than they look:
 
@@ -73,11 +73,11 @@ The FACTS lines are sourced, and I confirmed the counts they state:
 - 25 `overflows(...)` assertions;
 - 52 assertions at `:29-95`, 7 at `:97-103`, 31 at `:105-139` and 4 at `:141-145`;
 - `Int.rc`'s callers `Int.java:152` and `:225`;
-- the row 347 correction (`ZZ32.java:208` and `NN32.java:226` call their own `rc`, declared at `ZZ32.java:225` and `NN32.java:257`).
+- the R-347 correction (`ZZ32.java:208` and `NN32.java:226` call their own `rc`, declared at `ZZ32.java:225` and `NN32.java:257`).
 
-Rows 334, 335, 336, 346 and 347 exist (`explorations/fortress-gap-ledger.md`), and nothing is renumbered. Three statements are not true as written:
+R-334, R-335, R-336, R-346 and R-347 exist (`explorations/fortress-gap-ledger.md`), and nothing is renumbered. Three statements are not true as written:
 - FACTS line 2 says "an unrepresentable left shift a catchable `IntegerOverflow`". That is false at the launcher's default heap (finding 1).
-- The row 334 note closes the row while the unbounded ℤ's `LCM` still returns `1 LCM -5` = -5 (finding 2).
+- The R-334 note closes the row while the unbounded ℤ's `LCM` still returns `1 LCM -5` = -5 (finding 2).
 - FACTS line 2 says of the `ZZ` count only that it "is read exactly". It does not say what a `ZZ32` receiver then answers (finding 3).
 
 ## 7. The three homes
@@ -86,7 +86,7 @@ The worker's homes are in place and pass (I ran the test): `:29-95`, `:97-103` (
 
 Each defect I measured has a home:
 - **Finding 1**: home 1, after the repair round. The assertion `:93` already exists, and it must then pass under `bin/fortress` at the default heap.
-- **Finding 2**: home 1 (repair plus assertions) or home 2 (an `XXX` file, with row 334 left open for ℤ). The specification settles it (`basic-integers.tex:527-529`).
+- **Finding 2**: home 1 (repair plus assertions) or home 2 (an `XXX` file, with R-334 left open for ℤ). The specification settles it (`basic-integers.tex:527-529`).
 - **Finding 3**: home 3. The specification's prose is silent on `LSHIFT`/`RSHIFT` (the worker's own `grep -rn "LSHIFT\|RSHIFT\|narrow" Specification/basic Specification/basic-lib` matches nothing), and the repair is a batch stop. My captures are committed, and a row is recommended below.
 - **Findings 6-8**: compiled-path defects, outside this rung. Each is in `recommendedRows`.
 
@@ -100,11 +100,11 @@ These are my own programs, not the rung's test.
 
 | program | walk (landed) | compiled (base; rung B not here) | which outcome of rule 4 |
 |---|---|---|---|
-| `SkIntDiff.fss`: 14 `ZZ32` and 9 `ZZ64` shifts outside the table (`1 RSHIFT -31`, `MIN LSHIFT -31`, `-7 LSHIFT -1`, counts `MAX`/`MIN`, and others) | all at the decided answers (`SkIntDiff.walk.txt:2-15`, `:31-39`) | 8 + 6 differ (`SkIntDiff.compiled.txt:3-16`, `:32-40`) | Specification silent; Pavol's rule of 2026-09-22 decides for `walk`. This is row 335's compiled half, rung B's. |
+| `SkIntDiff.fss`: 14 `ZZ32` and 9 `ZZ64` shifts outside the table (`1 RSHIFT -31`, `MIN LSHIFT -31`, `-7 LSHIFT -1`, counts `MAX`/`MIN`, and others) | all at the decided answers (`SkIntDiff.walk.txt:2-15`, `:31-39`) | 8 + 6 differ (`SkIntDiff.compiled.txt:3-16`, `:32-40`) | Specification silent; Pavol's rule of 2026-09-22 decides for `walk`. This is R-335's compiled half, rung B's. |
 | `SkIntDiff.fss`: 13 `ZZ32` `GCD`/`LCM` cases (`-6 LCM -4`, `MIN GCD 2`, `46341 LCM 46340`, `46341 LCM 46342`, and others) | all right | all right | agree |
 | `SkIntDiff.fss`: `ZZ64` `MIN GCD 2`, `MIN GCD 2^62` | 2, 2^62 | `IntegerOverflow` (`:44-45`) | The specification settles against the compiled run (`basic-integers.tex:523-525`, `opr-overview.tex:154-155`). Outside this rung; finding 7. |
 | `SkIntDiff.fss`: `ZZ64 3037000499 LCM 3037000500` | 9223372033963249500 | `IntegerOverflow` (`:49`) | The siblings' zero quotient (`CLIMB-BATCH-3.5.md:35`), rung B's. |
-| `SkIntDiff.fss`: 7 `ZZ64` `narrow`s | low 32 bits | 4 in-range answers agree, 4 out-of-range throw (`:55-58`) | Row 346's compiled half, rung B's. |
+| `SkIntDiff.fss`: 7 `ZZ64` `narrow`s | low 32 bits | 4 in-range answers agree, 4 out-of-range throw (`:55-58`) | R-346's compiled half, rung B's. |
 | `SkMulMin.fss`: `2 DOT -2^62`, `MIN REM 2`, `MIN MOD 2`, `MIN GCD 2`, `2 GCD MIN` | -2^63, 0, 0, 2, 2 | `IntegerOverflow` for all (`SkMulMin.compiled.txt:2-7`) | Settles against the compiled run; finding 7. (`walk`'s `2^62 DOT 2` wraps, `SkMulMin.walk.txt:7`: the known undecided divergence, `CLIMB-BATCH-3.5.md:75`.) |
 | `SkCountType.fss`: `ZZ32 3 LSHIFT` a `ZZ64` count of 33 | 0 | 25769803776 | Specification silent; finding 6. |
 | `SkShiftCall.fss`: `shift(3, 33)` on a `ZZ32` | 25769803776 | `Variable shift is not defined.` (compile, exit 255) | Settles against the compiled run (`basic-integers.tex:695-702`). Outside this rung by the batch record's section B; finding 8. |
@@ -135,10 +135,10 @@ In the other direction, the rung makes previously valid `walk` programs that bin
    - Evidence: `test-default-heap.txt` (red), `test-default-heap-no93.txt` (`PASS` without `:93`), `SkBigAlloc.txt`.
    - Repair: one line after `:243`, `if (u.abs().bitLength() + v > Integer.MAX_VALUE) throw Int.overflow();`. `BigInteger` holds magnitudes up to 2^31-1 bits, so the test is exact, and the `catch` stays as a backstop. I applied it in a scratch class overlay only, not to the tree (`fix-trial-patch.txt`), and the unmodified test printed `PASS` at `-Xmx256m` (`fix-trial-default-heap.txt`).
    - This is not a regression (the base tree also runs out of memory at 256 MB), but the rung's claim and its gated assertion hold only at the harness heap.
-2. **The unbounded ℤ's `LCM` keeps row 334's defect.** Under `walk`, `big(1) LCM big(-5)` = -5, `big(-4) LCM big(6)` = -12, and `big(0) LCM big(0)` ends the run with `ArithmeticException: BigInteger divide by zero` (`SkBigLcm.walk.txt`).
+2. **The unbounded ℤ's `LCM` keeps R-334's defect.** Under `walk`, `big(1) LCM big(-5)` = -5, `big(-4) LCM big(6)` = -12, and `big(0) LCM big(0)` ends the run with `ArithmeticException: BigInteger divide by zero` (`SkBigLcm.walk.txt`).
    - Location: `BigNum$Lcm`, `BigNum.java:176-188`, bound at `Library/FortressLibrary.fss:871-872`, in a file the rung already edits.
    - Settled by `basic-integers.tex:527-529`. That section declares `LCM` on ℤ itself (`:521`).
-   - Consequences: the report's site count misses it (`REPORT.md:128`), and the row 334 note cannot say "close" while this stands.
+   - Consequences: the report's site count misses it (`REPORT.md:128`), and the R-334 note cannot say "close" while this stands.
 3. **Under `walk`, a `ZZ32` receiver shifted by a count that is not a `ZZ64` (`ZZ`, `NN32`, `NN64`) is computed at width 64 and answered as a `ZZ64`.**
    - Cause: `ZZ32`'s own `LSHIFT`/`RSHIFT` declare `b:ZZ64` (`Library/FortressLibrary.fss:688-691`), so any other count type dispatches to `ZZ64`'s `b:AnyIntegral` pair (`:756-759`, `Long$LShift`), although `Integral[\I\]` declares `opr LSHIFT(self,b:AnyIntegral):I` (`:637-638`).
    - Before and after: the `NN` counts gave this answer before the rung, while the `ZZ` count ended the run and now gives it (`sk-base-cases.txt`).
@@ -147,7 +147,7 @@ In the other direction, the rung makes previously valid `walk` programs that bin
 5. **The GCD/LCM citation leaves out half of what it cites.**
    - Where: `basic-integers.tex:524-525` ("If either argment is 0, the result equals the other argument") and `:528-529` ("If either argment is 1, the result equals the other argument").
    - The clash: taken alone, those two sentences give -4 for `0 GCD -4` and -5 for `1 LCM -5`. The rung asserts 4 and 5, citing `:524` and `:528` (`IntSemanticsRungI.fss:105`, `:107`), which is what the "always nonnegative" sentence on the same lines requires.
-   - What is missing: the report does not say that the passage conflicts with itself for a negative argument, or that the reading is Pavol's row-334 decision.
+   - What is missing: the report does not say that the passage conflicts with itself for a negative argument, or that the reading is Pavol's R-334 decision.
 6. **The two paths pick different methods for a mixed-width count**: `ZZ32 3 LSHIFT` a `ZZ64` count of 33 is 0 under `walk` and 25769803776 compiled (`SkCountType.*.txt`). After rung B the compiled answer stays 25769803776, because `ZZ64`'s 64-bit shift of 3 by 33 is unchanged. The batch's agreement covers only same-type counts. Outside this rung.
 7. **The compiled `ZZ64` multiply rejects a product equal to `Long.MIN_VALUE`.** `longOverflowingMul` (`simpleLongArith.java:70-85`) tests `Long.MAX_VALUE / |a| < |b|` (`:82`). Through `REM` (`CompilerBuiltin.fss:597`), which the compiled `MOD` and `GCD` call, `MIN REM 2`, `MIN MOD 2` and `MIN GCD 2` therefore throw (`SkMulMin.compiled.txt:2-7`). This is not the zero guard of the siblings paragraph, and no ledger row names it (`grep -n longOverflowingMul explorations/fortress-gap-ledger.md` is empty). Outside this rung.
 8. **The spec's `shift` exists only under `walk`**: compiled, `shift(3, 33)` is `Variable shift is not defined.`, and `shift` stays bindable (`SkShiftCall.*.txt`, `SkShiftLocal.*.txt`, `SkShiftParam.*.txt`). This was decided in `CLIMB-BATCH-3.5.md:29`, and the judge reported it to Pavol (`JUDGE.md:84`), but no ledger row carries it.
@@ -161,12 +161,12 @@ In the other direction, the rung makes previously valid `walk` programs that bin
    - Correct `REPORT.md` section 4.4 and `record.md` FACTS line 2 to describe the precheck instead of "the JVM's own `ArithmeticException` … caught at the call and translated".
 2. Finding 2, either way:
    - Repair `BigNum$Lcm` (zero first, then a nonnegative result) with assertions in `IntSemanticsRungI.fss` (`big(1) LCM big(-5)` = 5, `big(-4) LCM big(6)` = 12, `big(0) LCM big(0)` = 0), red captured before the edit. This is home 1.
-   - Or add an `XXX` file, shown red on a deliberate fix, and keep row 334 open for ℤ. This is home 2.
+   - Or add an `XXX` file, shown red on a deliberate fix, and keep R-334 open for ℤ. This is home 2.
 
    Correct `REPORT.md:128`'s site count to name `BigNum$Lcm`.
 3. Finding 3: state in `REPORT.md` section 6.1 and in `record.md` FACTS line 2 what a `ZZ32` receiver now answers for a `ZZ`, `NN32` or `NN64` count (the `ZZ64` method's 64-bit answer, typed `ZZ64`; `3 LSHIFT big(33)` = 25769803776). Name the declaration that routes it (`FortressLibrary.fss:688-691` against `:756-759` and `:637-638`) and why the rung cannot repair it (the stop at `CLIMB-BATCH-3.5.md:57`). Point at `probes/skeptic/SkWalkOnly.walk.txt` and the recommended row.
 4. Finding 4: `CLIMB-BATCH-3.5.md:18` → `:17` in the provenance block; `:36` → `:35`, `:46` → `:45` and `:58` → `:57` in the body; "lines 40-58" → "39-57".
-5. Finding 5: one sentence in the provenance `spec:` line and in section 4.2 saying that `basic-integers.tex:524-525` and `:528-529` also say "the result equals the other argument", which conflicts with "always nonnegative" for a negative argument, and that the rung follows the nonnegative reading as Pavol decided for row 334.
+5. Finding 5: one sentence in the provenance `spec:` line and in section 4.2 saying that `basic-integers.tex:524-525` and `:528-529` also say "the result equals the other argument", which conflicts with "always nonnegative" for a negative argument, and that the rung follows the nonnegative reading as Pavol decided for R-334.
 
 ## Recommended ledger rows (for the gather to open or refuse)
 
@@ -174,7 +174,7 @@ These are in the structured report's `recommendedRows`, one each: finding 3, fin
 
 # Skeptic's second judgement of rung I: the repair round at `d68be2587`
 
-**Verdict: approved, with one required correction.** The refusal ground is repaired. At the launcher's own heap (`JAVA_FLAGS` unset, so `-Xmx256m`) and on empty caches, the gated test prints `PASS` (`probes/skeptic/r2-test-default-heap.txt`). My own probe of 27 `ZZ` shifts also gives every wanted answer at that heap, including 14 refused shifts that no longer allocate first (`probes/skeptic/SkR2BigShift.walk.txt`). The unbounded `ZZ`'s `LCM` is repaired and asserted. The correction concerns the record: `REPORT.md:148` and the row 336 note (`record.md:37`) present `0 LCM 0` as closed on the `LCM` route, but `NN32` and `NN64` `0 LCM 0` still end a `walk` run with row 336's raw `ArithmeticException` (finding R2-1).
+**Verdict: approved, with one required correction.** The refusal ground is repaired. At the launcher's own heap (`JAVA_FLAGS` unset, so `-Xmx256m`) and on empty caches, the gated test prints `PASS` (`probes/skeptic/r2-test-default-heap.txt`). My own probe of 27 `ZZ` shifts also gives every wanted answer at that heap, including 14 refused shifts that no longer allocate first (`probes/skeptic/SkR2BigShift.walk.txt`). The unbounded `ZZ`'s `LCM` is repaired and asserted. The correction concerns the record: `REPORT.md:148` and the R-336 note (`record.md:37`) present `0 LCM 0` as closed on the `LCM` route, but `NN32` and `NN64` `0 LCM 0` still end a `walk` run with R-336's raw `ArithmeticException` (finding R2-1).
 
 The first judgement above (lines 1-173) stays byte for byte as it was, because `REPORT.md`, `record.md` and `JUDGE.md` cite it by line. This part starts at line 175.
 
@@ -233,7 +233,7 @@ The same grep shows two more `LCM` natives, the unsigned ones, which divide by `
 - `NN32$Lcm` (`NN32.java:145-150`, `Unsigned.divide(u, g)` at `:148`);
 - `UnsignedLong$Lcm` (`UnsignedLong.java:146-151`, at `:149`).
 
-Both are in files this rung edits. The batch record puts the unsigned pair out of the rung (`CLIMB-BATCH-3.5.md:47`), so not repairing them is right. But the report's claim about the `LCM` route of row 336 is wrong as written (finding R2-1).
+Both are in files this rung edits. The batch record puts the unsigned pair out of the rung (`CLIMB-BATCH-3.5.md:47`), so not repairing them is right. But the report's claim about the `LCM` route of R-336 is wrong as written (finding R2-1).
 
 ## 4. The test
 
@@ -255,11 +255,11 @@ This round adds no name:
 
 **FACTS.** The FACTS lines are true as written and sourced:
 - line 1: the 25 `overflows(...)` assertions;
-- line 2: the precheck at `BigNum.java:247`, `BigNum$Lcm` at `:176-192` and row 379's values, which match `probes/skeptic/SkWalkOnly.walk.txt:2-6` and `:9`;
+- line 2: the precheck at `BigNum.java:247`, `BigNum$Lcm` at `:176-192` and R-379's values, which match `probes/skeptic/SkWalkOnly.walk.txt:2-6` and `:9`;
 - line 5: the three heaps.
 
 **Ledger notes.**
-- The notes on rows 334, 335, 346 and 347 cite existing rows (`explorations/fortress-gap-ledger.md` rows 334-347) and renumber nothing. Their line citations hold (`BigNum.java:178`, `:228-254`, `:247`, `:248-253`).
+- The notes on R-334, R-335, R-346 and R-347 cite existing rows (`explorations/fortress-gap-ledger.md` rows 334-347) and renumber nothing. Their line citations hold (`BigNum.java:178`, `:228-254`, `:247`, `:248-253`).
 - I checked the five new rows against their captures:
   - 379: `SkWalkOnly.walk.txt:2-6`, `:9`, and `sk-base-cases.txt`;
   - 380: `SkCountType.walk.txt:1` and `.compiled.txt:2`;
@@ -268,7 +268,7 @@ This round adds no name:
   - 383: `BigShiftHeapEq-jstack.txt:4-8`. For 383 I also read the code it cites (`EvaluatorBase.java:75-78`, `ProgramError.java:44`, `:48-54`, `FBigNum.java:40-42`, `OverloadedFunction.java:821-827`), and it says what the row says.
 
   They are verifiable six months from now.
-- **One note is wrong in scope.** The row 336 note (`record.md:37`) reads "Rung I closed the `LCM` route only: `0 LCM 0` … is `0` on `ZZ32`, `ZZ64` and `ZZ`", and `REPORT.md:148` says "Row 336's shape is gone from `LCM`". Both would reach the ledger as a closed route while two routes stay open (finding R2-1).
+- **One note is wrong in scope.** The R-336 note (`record.md:37`) reads "Rung I closed the `LCM` route only: `0 LCM 0` … is `0` on `ZZ32`, `ZZ64` and `ZZ`", and `REPORT.md:148` says "R-336's shape is gone from `LCM`". Both would reach the ledger as a closed route while two routes stay open (finding R2-1).
 
 ## 7. The three homes
 
@@ -276,13 +276,13 @@ This round adds no name:
 |---|---|---|---|
 | Finding 1: `ZZ` shift out of memory at 256 MB | 1 | `IntSemanticsRungI.fss:93` passes under `bin/fortress` at 256 MB; red `probes/test-default-heap-before.txt` | I ran it: `r2-test-default-heap.txt` |
 | Finding 2: `BigNum$Lcm` signed, `0 LCM 0` divides by zero | 1 | `:146-148` pass; red `test-before-biglcm.txt` | I ran it: `r2-test-default-heap.txt`, `r2-harness-one.txt` |
-| Finding 3: `ZZ32` receiver, count not a `ZZ64` | 3 (specification silent) | row 379; captures committed; `REPORT.md` section 6.1 states the value and why it is not repaired | `grep -rn "LSHIFT\|RSHIFT\|narrow" Specification/basic Specification/basic-lib` matches nothing, as the `spec:` line says |
-| Finding 6: mixed-width count, two methods | 3 (specification silent) | row 380 | captures committed |
-| Finding 7: compiled `longOverflowingMul` at `Long.MIN_VALUE` | fourth case | row 381, rung B's file | captures committed |
-| Finding 8: `shift` only under `walk` | fourth case | row 382 | captures committed |
-| Round 2's own: overload resolution stringifies a large `ZZ` | 3 | row 383 | code read, captures committed |
+| Finding 3: `ZZ32` receiver, count not a `ZZ64` | 3 (specification silent) | R-379; captures committed; `REPORT.md` section 6.1 states the value and why it is not repaired | `grep -rn "LSHIFT\|RSHIFT\|narrow" Specification/basic Specification/basic-lib` matches nothing, as the `spec:` line says |
+| Finding 6: mixed-width count, two methods | 3 (specification silent) | R-380 | captures committed |
+| Finding 7: compiled `longOverflowingMul` at `Long.MIN_VALUE` | fourth case | R-381, rung B's file | captures committed |
+| Finding 8: `shift` only under `walk` | fourth case | R-382 | captures committed |
+| Round 2's own: overload resolution stringifies a large `ZZ` | 3 | R-383 | code read, captures committed |
 | R2-1 (mine): `NN32`/`NN64` `0 LCM 0` raw `ArithmeticException` | the specification settles it (`basic-integers.tex:529` with `:65`, ℕ being ℤ≥); outside the rung by `CLIMB-BATCH-3.5.md:47` | recommended row; the record's scope corrected (required) | `SkR2NN32Lcm0.walk.txt:4`, `:19-21`; `SkR2NN64Lcm0.walk.txt:4`, `:19-21` |
-| R2-3 (mine): compiled `ZZ` `<<<` raw `ArithmeticException` on an unrepresentable result | the specification settles it (`opr-overview.tex:154-155`); outside the rung (compiled path) | recommended row, or an addition to row 382 | `SkR2ShiftC.compiled.txt:2-4`, `:17`, `:36` |
+| R2-3 (mine): compiled `ZZ` `<<<` raw `ArithmeticException` on an unrepresentable result | the specification settles it (`opr-overview.tex:154-155`); outside the rung (compiled path) | recommended row, or an addition to R-382 | `SkR2ShiftC.compiled.txt:2-4`, `:17`, `:36` |
 
 ## 8. The count table
 
@@ -299,7 +299,7 @@ These are my own programs, none of them the rung's test. They are in `probes/ske
 | `SkR2BigShift.fss` at 256 MB: 14 refused shifts (`±1`, `±2`, `±4` at the bit boundary; `RSHIFT` by `-2147483646` and by `ZZ64 MIN`; counts `ZZ 2^127` and `ZZ64 MAX`; `shift` on a `ZZ` and on a `ZZ32` receiver; the shift inside a sum; a `catch e Exception`), 8 zero and saturating cases, and 5 representable round trips | 27 of 27 at the wanted answer, exit 0 (`SkR2BigShift.walk.txt:3-31`) | `Variable big is not defined.`, `Variable shift is not defined.` | walk only |
 | `SkR2BigEdge.fss` at 4 GB: three results of exactly 2^31-1 bits | all three return (`SkR2BigEdge.walk.txt:2-4`) | — | the precheck admits the representable edge |
 | `SkR2ShiftC.fss`: the compiled `ZZ`'s own shift, `<<<` | `asZZ` undefined under `walk`; the walk counterpart is `shift(ZZ 1, 2147483647)` = `IntegerOverflow` (`SkR2BigShift.walk.txt:13`) | `3 <<< -5 = 0`, `-3 <<< -5 = -1`, `3 <<< 33 = 25769803776` (`:2-4`); `3 <<< 2147483647` ends the run with `java.lang.ArithmeticException: BigInteger would overflow supported range` that `catch e IntegerOverflow` does not see (`:17`, exit 1 `:36`) | The specification settles it against the compiled run (`opr-overview.tex:154-155`). Outside the rung. Finding R2-3. |
-| `SkR2Fixed.fss`: 14 fixed-width shifts outside the rung's table (`ZZ32 MIN LSHIFT -32`, `MAX RSHIFT -1`, `ZZ64 MIN LSHIFT -63`, `1 LSHIFT 63`, `-1 LSHIFT -64`, and others), 5 `GCD`/`LCM` cases (`-46340 LCM 46341`, `-65536 LCM 32768`, `MIN GCD -2`, `MIN LCM MIN`, `MIN LCM 0`), 3 `narrow`s | every answer at Pavol's rule | differs on the four negative counts (`SkR2Fixed.compiled.txt:3`, `:7`, `:11`, `:14`) and on `narrow(-2^31 - 1)` (`:21`); the rest agree | Specification silent. Pavol's rule decides for `walk`. Rows 335 and 346, compiled half, rung B's. |
+| `SkR2Fixed.fss`: 14 fixed-width shifts outside the rung's table (`ZZ32 MIN LSHIFT -32`, `MAX RSHIFT -1`, `ZZ64 MIN LSHIFT -63`, `1 LSHIFT 63`, `-1 LSHIFT -64`, and others), 5 `GCD`/`LCM` cases (`-46340 LCM 46341`, `-65536 LCM 32768`, `MIN GCD -2`, `MIN LCM MIN`, `MIN LCM 0`), 3 `narrow`s | every answer at Pavol's rule | differs on the four negative counts (`SkR2Fixed.compiled.txt:3`, `:7`, `:11`, `:14`) and on `narrow(-2^31 - 1)` (`:21`); the rest agree | Specification silent. Pavol's rule decides for `walk`. R-335 and R-346, compiled half, rung B's. |
 | `SkR2NN32Lcm0.fss`, `SkR2NN64Lcm0.fss` | `4 LCM 6 = 12`, `0 GCD 0 = 0`, `4 LCM 0 = 0`; `0 LCM 0` ends the run with `ArithmeticException: / by zero` from `Unsigned.divide`, called at `NN32.java:148` and `UnsignedLong.java:149` (`:4`, `:19-21` of each) | not defined: the compiled `NN32`/`NN64` have no `GCD`/`LCM` | The specification settles it against `walk` (`basic-integers.tex:529`, with ℕ = ℤ≥ at `:65`). Outside the rung (`CLIMB-BATCH-3.5.md:47`). Finding R2-1. |
 | Regression: the worker's 36 files, after the `BigNum.java` edit | `OK (36 tests)` (`r2-harness-regression.txt`) | — | — |
 
@@ -309,19 +309,19 @@ This round turns two loud failures into other outcomes:
 - **`ZZ` `0 LCM 0`:** a raw `ArithmeticException: BigInteger divide by zero` becomes `0`, the specification's answer (`basic-integers.tex:529`). A signed `LCM` becomes its magnitude (`:528`, with the `NN` return type at `:519`).
 - **An unrepresentable `ZZ` left shift at 256 MB:** an uncatchable `OutOfMemoryError` becomes a catchable `IntegerOverflow` (`opr-overview.tex:154-155`). A loud failure becomes a louder, catchable one, and no quiet value is produced.
 
-A representable shift larger than the heap still runs out of memory, which is the JVM's limit and is recorded (`REPORT.md:82`). The one quiet value the rung produces overall, a `ZZ32` receiver's 64-bit answer for a `ZZ`, `NN32` or `NN64` count, is now stated in `REPORT.md` section 6.1 and carried by row 379.
+A representable shift larger than the heap still runs out of memory, which is the JVM's limit and is recorded (`REPORT.md:82`). The one quiet value the rung produces overall, a `ZZ32` receiver's 64-bit answer for a `ZZ`, `NN32` or `NN64` count, is now stated in `REPORT.md` section 6.1 and carried by R-379.
 
 ## 11. Findings
 
-- **R2-1 (the required correction).** `REPORT.md:148` says "Row 336's shape is gone from `LCM`", and the row 336 note (`record.md:37`) is headed "closed the `LCM` route only". Two `LCM` routes still end a `walk` run with row 336's raw exception: `NN32` and `NN64` `0 LCM 0` raise `ArithmeticException: / by zero` from `Unsigned.divide(u, g)` with `g = 0`, at `NN32.java:148` and `UnsignedLong.java:149` (`probes/skeptic/SkR2NN32Lcm0.walk.txt:4`, `:19-21`; `probes/skeptic/SkR2NN64Lcm0.walk.txt:4`, `:19-21`). Not repairing them is right, because the batch record puts the unsigned pair out (`CLIMB-BATCH-3.5.md:47`). But the two sentences are false as written, and the rule-2 count in `REPORT.md` section 8 does not name these two sites, although they are in files the rung edits.
+- **R2-1 (the required correction).** `REPORT.md:148` says "R-336's shape is gone from `LCM`", and the R-336 note (`record.md:37`) is headed "closed the `LCM` route only". Two `LCM` routes still end a `walk` run with R-336's raw exception: `NN32` and `NN64` `0 LCM 0` raise `ArithmeticException: / by zero` from `Unsigned.divide(u, g)` with `g = 0`, at `NN32.java:148` and `UnsignedLong.java:149` (`probes/skeptic/SkR2NN32Lcm0.walk.txt:4`, `:19-21`; `probes/skeptic/SkR2NN64Lcm0.walk.txt:4`, `:19-21`). Not repairing them is right, because the batch record puts the unsigned pair out (`CLIMB-BATCH-3.5.md:47`). But the two sentences are false as written, and the rule-2 count in `REPORT.md` section 8 does not name these two sites, although they are in files the rung edits.
 - **R2-2 (no change required).** The gate at 768 MB cannot see the precheck (section 4). The record's FACTS line 5 carries the general lesson; this is its instance.
-- **R2-3 (outside the rung).** The compiled `ZZ` `<<<` (`CompilerBuiltin.fss:547`, `simpleArbitraryPrecisionArith.java:93-95`, a bare `a.shiftLeft(k)`) raises a raw `ArithmeticException` on an unrepresentable result, which a Fortress `catch` does not see. Row 382's text names `<<<` as the body that "already computes" the specification's `shift` on the compiled path. A repair taking that route would inherit this failure, so it needs `walk`'s precheck.
+- **R2-3 (outside the rung).** The compiled `ZZ` `<<<` (`CompilerBuiltin.fss:547`, `simpleArbitraryPrecisionArith.java:93-95`, a bare `a.shiftLeft(k)`) raises a raw `ArithmeticException` on an unrepresentable result, which a Fortress `catch` does not see. R-382's text names `<<<` as the body that "already computes" the specification's `shift` on the compiled path. A repair taking that route would inherit this failure, so it needs `walk`'s precheck.
 - **Checked and right.** The four source lines, the three assertions, both reds before the edit, the pass at 256 MB and under the harness, the regression subset, the provenance block, the corrected citations (`:17`, `:35`, `:45`, `:57`, "39-57"), the passage reconciliation, the five new rows against their captures, and the count table.
 
 ## Required correction
 
 1. **`REPORT.md:148` and `record.md:37`.**
-   - Say that the `LCM` route of row 336 is closed on the signed types only: `ZZ32`, `ZZ64` and `ZZ`.
+   - Say that the `LCM` route of R-336 is closed on the signed types only: `ZZ32`, `ZZ64` and `ZZ`.
    - Say that `NN32` and `NN64` `0 LCM 0` still end a `walk` run with the raw `ArithmeticException: / by zero`, from `Unsigned.divide(u, g)` at `ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/NN32.java:148` and `UnsignedLong.java:149`, citing `probes/skeptic/SkR2NN32Lcm0.walk.txt` and `probes/skeptic/SkR2NN64Lcm0.walk.txt`.
    - Say that the batch record left the unsigned pair out (`explorations/coordinator/CLIMB-BATCH-3.5.md:47`).
 
@@ -333,4 +333,4 @@ These are in the structured report's `recommendedRows`: R2-1's unsigned `0 LCM 0
 
 ---
 
-At the gather (2026-09-24) the provisional rows 379-383 this text cites became ledger rows 380-384, rung B having opened 378 and 379; finding 7's row, 382, closed with rung B's `ce0c7f453`; the second judgement's two recommended rows became rows 385 and 386, and its required correction is made in `REPORT.md` and `record.md`.
+At the gather (2026-09-24) the provisional R-379, R-380, R-381, R-382, R-383 this text cites became ledger R-380, R-381, R-382, R-383, R-384, rung B having opened 378 and 379; finding 7's row, 382, closed with rung B's `ce0c7f453`; the second judgement's two recommended rows became R-385 and R-386, and its required correction is made in `REPORT.md` and `record.md`.

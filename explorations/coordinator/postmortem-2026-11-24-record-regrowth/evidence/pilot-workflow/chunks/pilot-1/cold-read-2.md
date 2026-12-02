@@ -1,15 +1,15 @@
 # Cold read 2: pilot-1/clean.txt
 
-Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and lookups in `references/compiler.md` (count stage, distance stage, `SEQV`, rows 112, 322, 1043) and `references/tests-writing.md` (`XXX`, `load_exception_contains`). All eleven entries are facts.
+Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and lookups in `references/compiler.md` (count stage, distance stage, `SEQV`, R-112, R-322, R-1043) and `references/tests-writing.md` (`XXX`, `load_exception_contains`). All eleven entries are facts.
 
 ## F-374: a `var` field on the compiled path is a `MutableFValue` cell
 
 - **Established:** In compiled code, each `var` field of an object, and each `var` value parameter, is stored as a `MutableFValue` cell that the object holds. The code that reads and writes the cell is the same code that reads and writes a top-level `var`. So `atomic` tracks these fields, and a change to that shared code reaches the fields too, with no second edit.
-- **Conditions:** Compiled path only. Each access checks whether a transaction is running, also outside `atomic`. That check costs time (row 641). An immutable field has no cell and no check. A batch's planner chose the cell design as a default. The curator did not decide it.
-- **Consequence:** A loop body or a function expression inside a method captures the cell. If someone adds a new kind of nested context, it must capture the cell as well, as it does for a top-level `var`. A `value` object with a `var` field is not `===` to another one built the same way, because `SEQV` compares the cells by identity. The library's `Lazy` is such an object. The specification forbids a `var` field in a value object, but nothing refuses one (row 112).
+- **Conditions:** Compiled path only. Each access checks whether a transaction is running, also outside `atomic`. That check costs time (R-641). An immutable field has no cell and no check. A batch's planner chose the cell design as a default. The curator did not decide it.
+- **Consequence:** A loop body or a function expression inside a method captures the cell. If someone adds a new kind of nested context, it must capture the cell as well, as it does for a top-level `var`. A `value` object with a `var` field is not `===` to another one built the same way, because `SEQV` compares the cells by identity. The library's `Lazy` is such an object. The specification forbids a `var` field in a value object, but nothing refuses one (R-112).
 - **Evidence:** `compiler_tests/AtomicFieldCompiled` and `VarFieldCapturedCompiled`. Detail in `compile-ladder/rung-atomic-expr-field/REPORT.md`.
 - **Could not resolve:**
-  - "row 641" and "row 112": I took these to be gap-ledger rows. The entry does not say so. Row 112 is confirmed in `compiler.md`. Row 641's content (how large the cost is) is not stated. This is unclear wording.
+  - "R-641" and "R-112": I took these to be gap-ledger rows. The entry does not say so. R-112 is confirmed in `compiler.md`. R-641's content (how large the cost is) is not stated. This is unclear wording.
   - "as it does a top-level `var`'s": I read it as "the same way existing contexts capture a top-level `var`'s cell". It could also mean that the new context must also capture top-level vars. The wording has two readings.
   - "`SEQV` compares the cells": the skill says only that `SEQV` reads the value mark. I inferred that `===` is `SEQV`, and that a value object's `SEQV` compares field by field, so the field cells are compared by reference. This is a language concept I lack. It is partly found in the skill.
   - "A batch's planner chose the cell as a default, not the curator": I understood it to mean that this is not a curator decision and could be revisited. The entry does not say what a worker may do about it. This is unclear wording.
@@ -23,10 +23,10 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and lookups 
   - A nested commit hands its reads and writes to the parent, even when it wrote nothing.
   - `atomic e` compiles as an atomic block around `e`.
 - **Conditions:** Compiled path only.
-  - Still open: a nested block is not isolated from a write that another arm of the outer block makes outside any nested block (row 984).
-  - `atomic e` shares the block's limits. As a call's later argument, it fails verification (row 322).
-  - Where the context declares a type, a numeral as `e`'s value is refused or fails verification, because the checker carries no declared type into `e` (row 1043).
-- **Consequence:** A worker can rely on restart, validation and nested-commit behaviour as described. A worker must avoid `atomic e` as a later call argument and numeral-valued `atomic e` at a typed place. Row 984 is unfinished work.
+  - Still open: a nested block is not isolated from a write that another arm of the outer block makes outside any nested block (R-984).
+  - `atomic e` shares the block's limits. As a call's later argument, it fails verification (R-322).
+  - Where the context declares a type, a numeral as `e`'s value is refused or fails verification, because the checker carries no declared type into `e` (R-1043).
+- **Consequence:** A worker can rely on restart, validation and nested-commit behaviour as described. A worker must avoid `atomic e` as a later call argument and numeral-valued `atomic e` at a typed place. R-984 is unfinished work.
 - **Evidence:** `compiler_tests/Atomic*Compiled` and `NestedAtomicAbortCompiled`. Detail in `compile-ladder/rung-compiled-transaction/REPORT.md`.
 - **Could not resolve:**
   - "the global lock moved": no definition of a global lock or what "moved" means. I guessed a version counter that changes on each commit. This is a runtime concept I lack, and the skill does not have it.
@@ -42,7 +42,7 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and lookups 
   - A slice of a shifted `Array2` reads the wrong elements.
   - Shifting an `Array2`'s slice, column or row, or shifting a shifted `Array2`, throws `ArrayIndexOutOfBoundsException`.
 
-  The cause: a slice or shift of an `Array2` is a `SubArray2` view. `SubArray2.subarray`, which re-slices such a view, subtracts the wrong base (row 808).
+  The cause: a slice or shift of an `Array2` is a `SubArray2` view. `SubArray2.subarray`, which re-slices such a view, subtracts the wrong base (R-808).
 - **Conditions:** Walk only. The compiled path is not stated. `Array3` shifts are not stated, nor whether a slice of a shifted `Array3` works.
 - **Consequence:** Do not rely on slicing a shifted `Array2`, or on shifting `Array2` sub-views, under walk. Fixing `SubArray2.subarray` should fix both failures, and would turn `XXXArray2ShiftedSlice` red, which then needs promotion.
 - **Evidence:** `tests/Array2SliceAtNonzeroBase`, `Array3SliceAtNonzeroBase` and `XXXArray2ShiftedSlice`. Detail in `compile-ladder/rung-slices-list-equality/REPORT.md`.
@@ -55,30 +55,30 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and lookups 
 ## F-157: the idiom for a view is an object implementing an array trait
 
 - **Established:** In Fortress, the idiomatic way to present storage in another shape is an object that implements `Array` or a subtrait such as `Matrix`, with its own `get` and `put` over the other storage, as the library's `TransposedMatrix` does. Under walk, a `Matrix` subtype that overrides `mul` has its own product used by the library's juxtaposition and `DOT`, which call `mul`. No api needs to declare the override, because walk dispatches on the run-time type.
-- **Conditions:** The override result holds under walk. The compiled path was not measured. Under walk, two measured library views were slower than hand-written code: the row slice (row 298) and a diagonal used as a `Matrix` view in a product (row 299).
+- **Conditions:** The override result holds under walk. The compiled path was not measured. Under walk, two measured library views were slower than hand-written code: the row slice (R-298) and a diagonal used as a `Matrix` view in a product (R-299).
 - **Consequence:** To build a view, follow `TransposedMatrix`'s pattern. Expect library views to be slower under walk. Do not assume the `mul` override works compiled.
 - **Evidence:** `reviews/c4-flatarrays-review.md` section 1, and `run-c4/probes/vocabulary/diag-override.md`. No gating test is named.
 - **Could not resolve:**
   - "a view of a runtime shape": I took it to mean a shape known only at run time, as opposed to a static size. It could also mean "a view that reshapes at run time". This is unclear wording.
-  - "the row slice (row 298)": "row" is used twice with two meanings, an array row and a ledger row. I read it as "slicing a matrix row, ledger row 298". This is unclear wording.
+  - "the row slice (R-298)": "row" is used twice with two meanings, an array row and a ledger row. I read it as "slicing a matrix row, ledger R-298". This is unclear wording.
   - The entry does not say whether this idiom is a curator decision or only an observation from the library. I read it as a fact.
 
 ## F-286: the api's `String` marks unbodied members `abstract`, and every string object defines them
 
 - **Established:** In `Library/FortressLibrary.fsi`, the `String` trait writes `abstract` on the 14 members that the component's `String` trait leaves without a body. Under walk, `FlatString`, `CatString`, `EmptyString` and `SubString` each define all 14. The `excludes` clause of `String` matches between api and component, and `AnyList` excludes `String` (`Library/List.fsi:57`). So the export check finds no difference for `String` (F-282).
-- **Conditions:** The headline says "every string object", but the body lists only those four, "under walk". `CatString.rangeContains` delegates to its flat halves, so it inherits row 607's defect: each half finds only the first occurrence of a character.
-- **Consequence:** A worker need not fix `String` for the export check. `CatString.rangeContains` is wrong where row 607 applies.
+- **Conditions:** The headline says "every string object", but the body lists only those four, "under walk". `CatString.rangeContains` delegates to its flat halves, so it inherits R-607's defect: each half finds only the first occurrence of a character.
+- **Consequence:** A worker need not fix `String` for the export check. `CatString.rangeContains` is wrong where R-607 applies.
 - **Evidence:** `tests/StringMembersPromisedWalk.fss`, and the distance stage's per-site list. Detail in `compile-ladder/rung-string-members/REPORT.md`.
 - **Could not resolve:**
   - "every string object" vs "Under walk ... define all 14": I could not tell whether these objects define the members on the compiled path too, or whether "under walk" only names how it was tested. This is unclear wording.
   - "the distance stage's per-site list": I could not find what a per-site list is. The skill defines the stage's table of errors, but not this list. This is a concept I lack.
-  - "rangeContains" and "row 607's defect": the behaviour is described ("finds only a character's first occurrence"), but the operation's intended meaning is not. I lack the library concept.
+  - "rangeContains" and "R-607's defect": the behaviour is described ("finds only a character's first occurrence"), but the operation's intended meaning is not. I lack the library concept.
   - Why `AnyList` excluding `String` matters to the export check is not explained. I accepted it as given.
 
 ## F-297: the compiled export check asks the component to declare each `abstract` api member
 
 - **Established:** The compiled export check requires the component to declare every api member that the api marks `abstract`, with the same header (name, parameters, return type). A body is optional. The `FortressLibrary` component meets this for all such members. The check reads every api member, as the original check did. Matching abstract members and letting a field satisfy a getter are additions by the revival. A component field with the abstract getter's name and type, neither `hidden` nor `private`, satisfies the getter (`Specification/basic/traits.tex`).
-- **Conditions:** Compiled path only. The reverse case is still refused: an api field met by a component getter (row 842). Walk does not compare components with their apis at all (row 841).
+- **Conditions:** Compiled path only. The reverse case is still refused: an api field met by a component getter (R-842). Walk does not compare components with their apis at all (R-841).
 - **Consequence:** When a worker adds an `abstract` member to an api, they must declare it in the component with the same header. To satisfy an abstract getter, they can use a public field of matching name and type. They must not use a getter to satisfy an api field. Walk will not catch a mismatch.
 - **Evidence:** `compiler_tests/*ExportAbstract*`, and the distance stage's per-site list. Detail in `compile-ladder/rung-abstract-declared/REPORT.md`.
 - **Could not resolve:**

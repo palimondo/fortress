@@ -1,12 +1,12 @@
 # Rung W, climb batch 9: walk's instances (a parameter nothing fixes, a lone parameter, a join, a typecase, a generic functional method)
 
-problem: ProjectFortress/tests/XXXInferLoneUnboundedWalk.fss:19 (row 516), XXXInferTwoCommonParentsWalk.fss:14 (row 555), XXXTypecaseNoMatchWalk.fss:13 (row 558), XXXGenericTraitGenericFunctionalMethodWalk.fss:13 (row 567), at fa14a190c; row 424's erasure at ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java:206 and :507 at fa14a190c; the departures the repair round gates, explorations/compile-ladder/rung-walk-instance/SKEPTIC.md:78 (F1, several bounds), :95 (F2, decision D3), :105 (F3, row 587)
-spec: Specification/basic/inference.tex:89-107 (a lone parameter with no narrowest candidate, and a parameter nothing fixes, take the intersection of their upper bounds; never BottomType); Specification/basic/inference.tex:54-61 (a declaration with static parameters is applicable if some instance within its bounds is); Specification/basic/expressions/typecase.tex:99-100 (no matching clause: MatchFailure, an unchecked exception); Specification/basic/traits.tex:536-556 (functional methods); Specification/basic/types-vals-vars.tex:508-515 (no value has BottomType; row 587) and :412 (arrow types covariant in the return type)
+problem: ProjectFortress/tests/XXXInferLoneUnboundedWalk.fss:19 (R-516), XXXInferTwoCommonParentsWalk.fss:14 (R-555), XXXTypecaseNoMatchWalk.fss:13 (R-558), XXXGenericTraitGenericFunctionalMethodWalk.fss:13 (R-567), at fa14a190c; R-424's erasure at ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java:206 and :507 at fa14a190c; the departures the repair round gates, explorations/compile-ladder/rung-walk-instance/SKEPTIC.md:78 (F1, several bounds), :95 (F2, decision D3), :105 (F3, R-587)
+spec: Specification/basic/inference.tex:89-107 (a lone parameter with no narrowest candidate, and a parameter nothing fixes, take the intersection of their upper bounds; never BottomType); Specification/basic/inference.tex:54-61 (a declaration with static parameters is applicable if some instance within its bounds is); Specification/basic/expressions/typecase.tex:99-100 (no matching clause: MatchFailure, an unchecked exception); Specification/basic/traits.tex:536-556 (functional methods); Specification/basic/types-vals-vars.tex:508-515 (no value has BottomType; R-587) and :412 (arrow types covariant in the return type)
 precedent: ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:426-428 (the case expression's MatchFailure, copied for the typecase); ProjectFortress/src/com/sun/fortress/interpreter/evaluator/MakeInferenceSpecific.java:81-88 (walk already takes an interval's upper end for a contravariant return position); ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala:496 (solveToBounds, the checker's half of the same rule); ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericMethod.java:103 (a generic method applied at its own static arguments, the route OwnClosure takes); ProjectFortress/tests/InferUnfixedBoundWalk.fss:8-19 (the () -> T witness the repair round's several-bounds test copies); ProjectFortress/compiler_tests/DispatchMethodArmRungGLink.test:1-2 and XXXDispatchMethodArmRungG.test:1-3 (the link test beside an XXX run test keyed on REACHED, for the two compiled pairs)
 deviation: a big operator's static parameters keep BottomType (EvaluatorBase.java:140, :162); a parameter bounded below through a fixed parameter's bound counts as fixed (EvaluatorBase.java:194); the join of several minimal supertypes takes the bound only where walk instantiates, not where it chooses (EvaluatorBase.java:103-127); a trace switch, fortress.inference.trace (EvaluatorBase.java:73); since the repair round the D3 departure and the several-bounds case are gated as expected failures (ProjectFortress/tests/XXXInferThroughBoundWalk.fss:23, XXXInferSeveralBoundsWalk.fss:27)
 historical: ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java; ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java; ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTraitOrObjectOrGeneric.java; ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericFunctionalMethod.java; Specification/basic/inference.tex; Specification/appendices/changes.tex (all edited; first edits EvaluatorBase.java:20, Evaluator.java:1441, FTraitOrObjectOrGeneric.java:120, GenericFunctionalMethod.java:26, inference.tex:178, changes.tex:1632; added by climb batch 9's merged-diff review)
 
-The answers this rung followed: P1 was not answered, so the F-bounded half of row 424 is not this rung's: an unwritten `SUM`, `PROD` or `BIG MIN`, and the walk smoke test. `XXXUnwrittenSumRungF.fss` keeps its expected failure, and no demo was run.
+The answers this rung followed: P1 was not answered, so the F-bounded half of R-424 is not this rung's: an unwritten `SUM`, `PROD` or `BIG MIN`, and the walk smoke test. `XXXUnwrittenSumRungF.fss` keeps its expected failure, and no demo was run.
 
 ## 1. What I inherited and what I re-verified
 
@@ -37,7 +37,7 @@ One qualification of the test-first order, from the skeptic's reading of the tra
 
 `EvaluatorBase.inferAndInstantiateGenericFunction` (`EvaluatorBase.java:61`) instantiates the declaration a call runs, and it is the only path that changed. Choosing and comparing declarations still call the public `inferByUnification` as on the base: `OverloadedFunction.bestMatchInternal` (`OverloadedFunction.java:1181`) and `instanceHolding` (`:1296`).
 
-**A type parameter nothing fixes takes its declared bound, `Any` if none** (row 424, plain-bound half). The code is `instanceOf` (`EvaluatorBase.java:156-191`).
+**A type parameter nothing fixes takes its declared bound, `Any` if none** (R-424, plain-bound half). The code is `instanceOf` (`EvaluatorBase.java:156-191`).
 - "Nothing fixes" means two things: no argument's declared parameter type mentions the parameter, and no bound of a parameter the arguments fix mentions it (`fixedThroughBounds`, `:194`).
 - Its bound is the upper end of its interval, the meet of its declared bounds (`boundOf`, `:131`).
 - A parameter whose bound mentions other static parameters, but not itself, takes that bound at their instances, unless one of them is `BottomType` (`boundAtInstances`, `:217`).
@@ -50,24 +50,24 @@ One qualification of the test-first order, from the skeptic's reading of the tra
 **Left at `BottomType`:**
 - a parameter whose bound mentions itself (the F-bounded half, P1);
 - the static parameters of a big operator (`bigOperator`, `:140`), which a reduction or a comprehension leaves to its generator clauses (decision record D2);
-- a parameter that only the result of a function expression without a declared return type fixes, since walk types such an expression `() -> BOTTOM` (row 587, an expected failure since the repair round, `XXXInferUntypedLambdaResultWalk.fss`);
-- a parameter declared with several bounds that walk cannot meet, as it cannot meet two bounds neither of which is a subtype of the other (`FType.meet`, `types/FType.java:338-348`, answers the empty set, and `TypeLatticeOps.meet` calls `bug`, `types/TypeLatticeOps.java:38-44`): the catch at `EvaluatorBase.java:312-313` files it among the `rechecks`, `instanceOf` skips it (`:167-168`), and `boundAtInstances` fails again (`:233`, `:237-238`). The chapter gives the intersection of the bounds; walk has none (row 591, `XXXInferSeveralBoundsWalk.fss`).
+- a parameter that only the result of a function expression without a declared return type fixes, since walk types such an expression `() -> BOTTOM` (R-587, an expected failure since the repair round, `XXXInferUntypedLambdaResultWalk.fss`);
+- a parameter declared with several bounds that walk cannot meet, as it cannot meet two bounds neither of which is a subtype of the other (`FType.meet`, `types/FType.java:338-348`, answers the empty set, and `TypeLatticeOps.meet` calls `bug`, `types/TypeLatticeOps.java:38-44`): the catch at `EvaluatorBase.java:312-313` files it among the `rechecks`, `instanceOf` skips it (`:167-168`), and `boundAtInstances` fails again (`:233`, `:237-238`). The chapter gives the intersection of the bounds; walk has none (R-591, `XXXInferSeveralBoundsWalk.fss`).
 
-**Not at its bound, by decision D3:** a parameter that only the bound of a parameter the arguments fix mentions, as `A extends T` mentions `T`, counts as fixed (`fixedThroughBounds`, `:194-210`) and takes the arguments' type: `ap[\T, A extends T\](Apple)` is a `BoxU[\Apple\]`, where the chapter, the decision's "never the value's type alone" and the compiled path give `BoxU[\Any\]`, and `BoxU[\Fruit\]` for `T extends Fruit` (row 592, `XXXInferThroughBoundWalk.fss`).
+**Not at its bound, by decision D3:** a parameter that only the bound of a parameter the arguments fix mentions, as `A extends T` mentions `T`, counts as fixed (`fixedThroughBounds`, `:194-210`) and takes the arguments' type: `ap[\T, A extends T\](Apple)` is a `BoxU[\Apple\]`, where the chapter, the decision's "never the value's type alone" and the compiled path give `BoxU[\Any\]`, and `BoxU[\Fruit\]` for `T extends Fruit` (R-592, `XXXInferThroughBoundWalk.fss`).
 
-**A lone parameter with no narrowest candidate takes its bound** (row 516, walk half).
+**A lone parameter with no narrowest candidate takes its bound** (R-516, walk half).
 - Its candidates are the arguments' types, their coercion targets and its declared bounds, no longer the arguments' supertypes (`narrowest`, `:458-464`).
 - With no narrowest candidate, it takes the bound where every argument's type is a subtype of it (`:369-373`).
 - `pickU(l, r)` for a `ZZ64` and an `RR64` is a `BoxU[\Any\]`, and `pickO[\T extends Object\]` is a `BoxU[\Object\]` (`InferLoneUnboundedWalk.fss`). `pickU[\T extends Number\]` stays `BoxU[\Number\]` (`InferLoneBoundWalk.fss`).
-- Two kinds of lone parameter are exceptions, both in `rechecks` (`selfBounded`, `:369`, `:373`). One whose bound mentions a static parameter, itself or another (decision D5), keeps the supertypes as candidates and takes, as before, the narrowest named common supertype of the arguments' run-time types that the bounds permit, where there is one. One declared with several bounds that walk cannot meet does the same, and where there is none its call fails: `pick2[\T extends { Red, Round }\](Apple, Cherry)` stops with 'Cannot unify Red ... with Round ... abm=T=(Red,Red)' (row 591). Where such a parameter is fixed inside other types by a join of several minimal supertypes, one of the second kind fails the same way (`RpInside2`), and one whose bound mentions another parameter took `Any` in the case measured (`RpInside3`; section 12).
+- Two kinds of lone parameter are exceptions, both in `rechecks` (`selfBounded`, `:369`, `:373`). One whose bound mentions a static parameter, itself or another (decision D5), keeps the supertypes as candidates and takes, as before, the narrowest named common supertype of the arguments' run-time types that the bounds permit, where there is one. One declared with several bounds that walk cannot meet does the same, and where there is none its call fails: `pick2[\T extends { Red, Round }\](Apple, Cherry)` stops with 'Cannot unify Red ... with Round ... abm=T=(Red,Red)' (R-591). Where such a parameter is fixed inside other types by a join of several minimal supertypes, one of the second kind fails the same way (`RpInside2`), and one whose bound mentions another parameter took `Any` in the case measured (`RpInside3`; section 12).
 
-**A join of several minimal common supertypes takes the bound** (row 555).
+**A join of several minimal common supertypes takes the bound** (R-555).
 - `BoundingIntervals` (`:103-127`) puts the bound, `Any` if none, where both types lie under it. It does so only when walk instantiates; where walk chooses a declaration, the lattice's join decides as on the base.
 - In `InferTwoCommonParentsWalk.fss`: `same(Apple, Cherry)` runs, `pair(Apple, Cherry)` is a `BoxU[\Any\]` and `pairF[\T extends Fruit\]` is a `BoxU[\Fruit\]`. Two thunks and a varargs call behave the same way, and the library's case, a `ZZ32` vector and matrix passed to a generic function, runs.
 
-**A typecase with no matching clause throws `MatchFailure`** (row 558). The change is at `Evaluator.java:1441-1442`, which copies the case expression's three lines (`:426-428`). Uncaught, the failure still ends the run with exit 1, but its message no longer names the matched type: 'typecase match failure given Int' became 'MatchFailure' (the skeptic's `SkMatchUncaught`). The compiled path's message does not name it either, and `Specification/basic/expressions/typecase.tex:99-100` asks only that `MatchFailure` be thrown.
+**A typecase with no matching clause throws `MatchFailure`** (R-558). The change is at `Evaluator.java:1441-1442`, which copies the case expression's three lines (`:426-428`). Uncaught, the failure still ends the run with exit 1, but its message no longer names the matched type: 'typecase match failure given Int' became 'MatchFailure' (the skeptic's `SkMatchUncaught`). The compiled path's message does not name it either, and `Specification/basic/expressions/typecase.tex:99-100` asks only that `MatchFailure` be thrown.
 
-**A generic functional method of a generic trait, or of a plain trait, runs** (row 567).
+**A generic functional method of a generic trait, or of a plain trait, runs** (R-567).
 - A functional method with static parameters of its own is a `GenericFunctionalMethod.Own` (`values/GenericFunctionalMethod.java:151`), registered at `types/FTraitOrObjectOrGeneric.java:121-122`.
 - A generic trait's functional method is generic in the trait's parameters, then its own (`GenericFunctionalMethod.java:105`).
 - An instance at its own arguments applies the receiver's method at them (`OwnClosure`, `:72-98`).
@@ -76,7 +76,7 @@ One qualification of the test-first order, from the skeptic's reading of the tra
 **Unchanged:**
 - which declaration walk chooses where one applies without coercion;
 - walk's coercions;
-- row 157's fix, the value's type where a dispatched generic's value fixes the parameter.
+- R-157's fix, the value's type where a dispatched generic's value fixes the parameter.
 
 ## 3. Where the fix belongs
 
@@ -90,13 +90,13 @@ Where each part lives:
 
 ## 4. Precedent search
 
-**`MatchFailure`.** The case expression already throws it (`Evaluator.java:426-428`), and the typecase copies those lines. `Evaluator.java` has two sites that end a match: the case expression's, already right, and the typecase's (row 558). The third message, "typecase match failure!" at `Evaluator.java:1375`, is `getType` refusing an unsupported pattern form rather than a missed match, so it was left alone.
+**`MatchFailure`.** The case expression already throws it (`Evaluator.java:426-428`), and the typecase copies those lines. `Evaluator.java` has two sites that end a match: the case expression's, already right, and the typecase's (R-558). The third message, "typecase match failure!" at `Evaluator.java:1375`, is `getType` refusing an unsupported pattern form rather than a missed match, so it was left alone.
 
 **The bound.** The checker's `Formula.solveToBounds` (`scala_src/typechecker/Formula.scala:496`) is the other path's half of the rule (FACTS, "The compiled checker instantiates a type parameter that nothing at a call fixes ..."). Walk's own `MakeInferenceSpecific.forVarType` (`MakeInferenceSpecific.java:81-88`) already sets a contravariant occurrence's lower bound to its upper end. `LatticeIntervalMapBase.meetPut` stores a declared bound as the interval's upper end, so `boundOf` reads it there.
 
-**The join.** Row 555's note offers the intersection or the bound, and the decision gives the bound. The first attempt edited `TypeLatticeOps.join` globally; that edit is replaced by a subclass of the bounding map that only instantiation uses.
+**The join.** R-555's note offers the intersection or the bound, and the decision gives the bound. The first attempt edited `TypeLatticeOps.join` globally; that edit is replaced by a subclass of the bounding map that only instantiation uses.
 
-**Row 567.** A dotted call of an overridden generic method already runs on the base: `p.gen[\String\](3, f)` printed "dot renamed" (`tmp/rung-walk-instance/probes/PDotOverride.fss`). `OwnClosure` takes that route: `DottedMethodApplication.make` on the receiver, then `GenericMethod.typeApply` (`GenericMethod.java:103`) at the method's own arguments.
+**R-567.** A dotted call of an overridden generic method already runs on the base: `p.gen[\String\](3, f)` printed "dot renamed" (`tmp/rung-walk-instance/probes/PDotOverride.fss`). `OwnClosure` takes that route: `DottedMethodApplication.make` on the receiver, then `GenericMethod.typeApply` (`GenericMethod.java:103`) at the method's own arguments.
 
 ## 5. The tests, first, and the failures seen
 
@@ -117,18 +117,18 @@ Tests run: 6,  Failures: 6,  Errors: 0
 
 ### 5.2 The join at choice time, and a contravariant-only parameter (`e0a2b35d1`)
 
-**`XXXDispatchTwoCommonParentsWalk.fss`** (home 2, row 589):
+**`XXXDispatchTwoCommonParentsWalk.fss`** (home 2, R-589):
 - On the base copy (`h2-base.txt`): `FAIL: J5/0:plain =/= J7/0:generic; ...` / ` OK Saw expected exception`.
 - On the build of `2b734f9cb`, whose lattice join answered `Any` everywhere (`h2-head.txt`): `PASS` / ` Missing expected failure`. The key goes red on a fix. That build also changed which declaration runs, which is why D1 restricts the join repair to instantiation.
 
-**`XXXInferContravariantWalk.fss`** (home 2, row 588):
+**`XXXInferContravariantWalk.fss`** (home 2, R-588):
 - On the base copy and on `2b734f9cb`: `FAIL: J5/0:other =/= J10/0:BoxU[ZZ32]; a function of a ZZ32 bounds the type parameter above by ZZ32, which it takes, never BottomType ...` / ` OK Saw expected exception`.
 - On a stand-in with the static argument written, `co[\ZZ32\](...)` (`h2-standin.txt`): `PASS` / ` Missing expected failure` / `Tests run: 1,  Failures: 1,  Errors: 0`.
 - The compiled path gives the same program `BoxU[ZZ32]`: `co  BoxU[ZZ32]`, compiled in the base copy (`tmp/rung-walk-instance/probes2/compiled-PContraC.txt`).
 
 **`InferTwoCommonParentsWalk.fss`** gains `either[\T\](a: T, b: T)` beside `either(a: ZZ32, b: ZZ32)`, called with an `Apple` and a `Cherry`. On the base the file fails earlier, at the join bug. The call alone also fails there: `Failed to find any matching overload, args = (Apple,Cherry)` (`FORTRESS_HOME=/home/user/fortress-walkinst-base .../bin/fortress POverSeveral.fss`, `probes2/base-walk.txt`).
 
-### 5.3 `MatchFailure` as an unchecked exception (`b037c7426`, home 2, row 590)
+### 5.3 `MatchFailure` as an unchecked exception (`b037c7426`, home 2, R-590)
 
 `XXXTypecaseNoMatchUncheckedWalk.fss` puts `catch e UncheckedException` around a typecase that matches nothing.
 - On the base copy (`h4-base.txt`): `typecase match failure given ...` / ` OK Saw expected exception`.
@@ -153,24 +153,24 @@ Rung 7b's dispatch tests `DispatchDeclaredDomain`, `DispatchConvertedAgain` and 
 
 | defect | home | where |
 |---|---|---|
-| row 424, plain bound: a parameter nothing fixes at `BottomType` | 1 | `InferUnfixedBoundWalk.fss` (four assertions) |
+| R-424, plain bound: a parameter nothing fixes at `BottomType` | 1 | `InferUnfixedBoundWalk.fss` (four assertions) |
 | a bound mentioning another parameter left at `BottomType` | 1 | `InferUnfixedBoundWalk.fss`, `mkB` |
-| row 516, walk half | 1 | `InferLoneUnboundedWalk.fss` (promoted, with `pickO`) |
-| row 555, the join of several minimal supertypes | 1 | `InferTwoCommonParentsWalk.fss` (promoted, with seven more assertions) |
+| R-516, walk half | 1 | `InferLoneUnboundedWalk.fss` (promoted, with `pickO`) |
+| R-555, the join of several minimal supertypes | 1 | `InferTwoCommonParentsWalk.fss` (promoted, with seven more assertions) |
 | an overloaded generic with such arguments, no other declaration applicable, failed to find an overload | 1 | `InferTwoCommonParentsWalk.fss`, `either` |
-| row 558 | 1 | `TypecaseNoMatchWalk.fss` (promoted, with `openRange[\ZZ64\]`) |
-| row 567, the plain trait's form and the override form | 1 | `GenericTraitGenericFunctionalMethodWalk.fss` (promoted, with the inferred call), `GenericFunctionalMethodWalk.fss` |
+| R-558 | 1 | `TypecaseNoMatchWalk.fss` (promoted, with `openRange[\ZZ64\]`) |
+| R-567, the plain trait's form and the override form | 1 | `GenericTraitGenericFunctionalMethodWalk.fss` (promoted, with the inferred call), `GenericFunctionalMethodWalk.fss` |
 | the six suite regressions of the first edit (section 6.1) | 1 | the team's and the revival's own tests named there |
-| row 589: walk passes over such a generic when another declaration applies | 2 | `XXXDispatchTwoCommonParentsWalk.fss` |
-| row 588: a parameter bounded only from above at `BottomType` | 2 | `XXXInferContravariantWalk.fss` |
-| row 590: `MatchFailure` declared checked | 2 | `XXXTypecaseNoMatchUncheckedWalk.fss` |
-| row 587: an untyped function expression's result type is `BottomType`, so the type parameter it fixes is instantiated there | 2 (3 in the first pass) | `XXXInferUntypedLambdaResultWalk.fss`, renamed from the pin `InferUntypedLambdaResultWalk.fss` in the repair round: the instance is a supertype of `Apple`, never `BottomType` (`Specification/basic/types-vals-vars.tex`, "Special Types", :510; :412; `Specification/basic/expressions/function.tex:39-42`; `Specification/basic/inference.tex:104-105`). Which supertype stays open, since the chapter does not yet describe an elided return type (JUDGE.md, decision J1) |
-| row 591: a type parameter with several declared bounds walk cannot meet stays at `BottomType` where nothing fixes it, and its call fails where the arguments have no narrowest named common supertype | 2 | `XXXInferSeveralBoundsWalk.fss` |
-| row 592: decision D3, a type parameter that only another parameter's bound mentions takes the arguments' type | 2 | `XXXInferThroughBoundWalk.fss` |
-| row 593 (compiled path): `depS[\S extends Number, U extends BoxU[\S\]\](z)` instantiates `S` at `Number`, where the chapter gives `ZZ32` | 2 | `ProjectFortress/compiler_tests/InferDependentBoundLink.test` and `XXXInferDependentBound.test` over `XXXInferDependentBound.fss` |
-| row 594 (compiled path): a generic functional method with `self` second dies with `NoSuchMethodError` | 2 | `ProjectFortress/compiler_tests/GenericFunctionalMethodSelfSecondLink.test` and `XXXGenericFunctionalMethodSelfSecond.test` over `XXXGenericFunctionalMethodSelfSecond.fss` |
-| row 565, its object-override form (compiled path): a generic trait's abstract generic functional method overridden in an object of one of its instances writes its wrapper twice, 'ZipException: duplicate entry ... $conv ...' (the skeptic's `SkFnMeth`) | 2, row 565's own test | a note on row 565 (record.md); its test `ProjectFortress/compiler_tests/XXXGenericTraitFunctionalMethodOverride` already gates the defect |
-| a lone type parameter with a self-mentioning bound over arguments with several minimal supertypes fails under walk, now with 'Cannot unify Any ... with Cmp[\T\]' where the base stopped at the join | 3 | a note on row 555 alone (record.md). The specification does not settle an F-bounded parameter (the paper admits no method type parameter in an upper bound), and P1 is not answered, so no program can pin a verdict that a test would keep (section 12) |
+| R-589: walk passes over such a generic when another declaration applies | 2 | `XXXDispatchTwoCommonParentsWalk.fss` |
+| R-588: a parameter bounded only from above at `BottomType` | 2 | `XXXInferContravariantWalk.fss` |
+| R-590: `MatchFailure` declared checked | 2 | `XXXTypecaseNoMatchUncheckedWalk.fss` |
+| R-587: an untyped function expression's result type is `BottomType`, so the type parameter it fixes is instantiated there | 2 (3 in the first pass) | `XXXInferUntypedLambdaResultWalk.fss`, renamed from the pin `InferUntypedLambdaResultWalk.fss` in the repair round: the instance is a supertype of `Apple`, never `BottomType` (`Specification/basic/types-vals-vars.tex`, "Special Types", :510; :412; `Specification/basic/expressions/function.tex:39-42`; `Specification/basic/inference.tex:104-105`). Which supertype stays open, since the chapter does not yet describe an elided return type (JUDGE.md, decision J1) |
+| R-591: a type parameter with several declared bounds walk cannot meet stays at `BottomType` where nothing fixes it, and its call fails where the arguments have no narrowest named common supertype | 2 | `XXXInferSeveralBoundsWalk.fss` |
+| R-592: decision D3, a type parameter that only another parameter's bound mentions takes the arguments' type | 2 | `XXXInferThroughBoundWalk.fss` |
+| R-593 (compiled path): `depS[\S extends Number, U extends BoxU[\S\]\](z)` instantiates `S` at `Number`, where the chapter gives `ZZ32` | 2 | `ProjectFortress/compiler_tests/InferDependentBoundLink.test` and `XXXInferDependentBound.test` over `XXXInferDependentBound.fss` |
+| R-594 (compiled path): a generic functional method with `self` second dies with `NoSuchMethodError` | 2 | `ProjectFortress/compiler_tests/GenericFunctionalMethodSelfSecondLink.test` and `XXXGenericFunctionalMethodSelfSecond.test` over `XXXGenericFunctionalMethodSelfSecond.fss` |
+| R-565, its object-override form (compiled path): a generic trait's abstract generic functional method overridden in an object of one of its instances writes its wrapper twice, 'ZipException: duplicate entry ... $conv ...' (the skeptic's `SkFnMeth`) | 2, R-565's own test | a note on R-565 (record.md); its test `ProjectFortress/compiler_tests/XXXGenericTraitFunctionalMethodOverride` already gates the defect |
+| a lone type parameter with a self-mentioning bound over arguments with several minimal supertypes fails under walk, now with 'Cannot unify Any ... with Cmp[\T\]' where the base stopped at the join | 3 | a note on R-555 alone (record.md). The specification does not settle an F-bounded parameter (the paper admits no method type parameter in an upper bound), and P1 is not answered, so no program can pin a verdict that a test would keep (section 12) |
 
 ### 5.7 The repair round's tests, through the harness
 
@@ -294,33 +294,33 @@ Revised in the S1 form:
 
 **"A change to which declaration walk chooses".** Where no declaration applies without coercion, the coercion pass now finds a generic declaration applicable at its bound when its arguments have several minimal common supertypes or no narrowest type.
 - Example: `either(Apple, Cherry)` runs the generic where the base failed to find an overload (`InferTwoCommonParentsWalk.fss`; `OverloadedFunction.java:1111`).
-- Where another declaration applies without coercion, the choice is the base's (row 589).
+- Where another declaration applies without coercion, the choice is the base's (R-589).
 
 The repair round adds two more cases to the first stop, each now gated by an expected failure:
-- Decision D3: `ap[\T, A extends T\](Apple)` is a `BoxU[\Apple\]`, where the bound gives `BoxU[\Any\]` (`EvaluatorBase.java:194-210`; the skeptic's `SkThroughBound`; row 592).
-- Several declared bounds: `witness[\T extends { Red, Round }\]()` is still at `BottomType` (`EvaluatorBase.java:309-313`, `:233-238`; the skeptic's `SkTwoBoundW`, 'two bounds: ZZ32 clause (T is BottomType)'; row 591). The first pass did not list it.
+- Decision D3: `ap[\T, A extends T\](Apple)` is a `BoxU[\Apple\]`, where the bound gives `BoxU[\Any\]` (`EvaluatorBase.java:194-210`; the skeptic's `SkThroughBound`; R-592).
+- Several declared bounds: `witness[\T extends { Red, Round }\]()` is still at `BottomType` (`EvaluatorBase.java:309-313`, `:233-238`; the skeptic's `SkTwoBoundW`, 'two bounds: ZZ32 clause (T is BottomType)'; R-591). The first pass did not list it.
 
-Rows 587 and 588 are the same stop's other two cases, measured in the first pass and gated (`XXXInferUntypedLambdaResultWalk.fss`, `XXXInferContravariantWalk.fss`).
+R-587 and R-588 are the same stop's other two cases, measured in the first pass and gated (`XXXInferUntypedLambdaResultWalk.fss`, `XXXInferContravariantWalk.fss`).
 
 All of these stops are reversible and listed for review (POSITIONS, "Reversible stops do not hold a batch").
 
 ## 9. For Pavol
 
-- D2: a big operator's static parameters keep `BottomType` under walk, so that the one library builds comprehensions at their elements' type. With P1 and rows 424 and 425, this is the reduction's element type the chapter does not yet describe.
+- D2: a big operator's static parameters keep `BottomType` under walk, so that the one library builds comprehensions at their elements' type. With P1 and R-424 and R-425, this is the reduction's element type the chapter does not yet describe.
 - D3: a type parameter bounded below through another parameter's bound (`APPCOV`'s `T`) counts as fixed. Read literally, the chapter would give `Any`.
-- Row 589: repairing walk's choice, so that the generic is chosen when its arguments have several minimal supertypes, changes which declaration runs. `XXXDispatchTwoCommonParentsWalk.fss` gates it.
-- Row 567's repair edits `FTraitOrObjectOrGeneric.java:121-122`, three lines in `initializeFunctionalMethods`. The file is outside the record's list of named files and could be rung K's "load-time file it names".
+- R-589: repairing walk's choice, so that the generic is chosen when its arguments have several minimal supertypes, changes which declaration runs. `XXXDispatchTwoCommonParentsWalk.fss` gates it.
+- R-567's repair edits `FTraitOrObjectOrGeneric.java:121-122`, three lines in `initializeFunctionalMethods`. The file is outside the record's list of named files and could be rung K's "load-time file it names".
 - The trace switch `fortress.inference.trace` stays in `EvaluatorBase.java:73-89` (D8). It is inert unless the property is set, and one edit removes it.
-- Row 590: the one library declares `MatchFailure` checked, against `typecase.tex:99-100`. The repair is a library edit.
-- The provisional rows 587-594 are cited in record.md, and 587, 588, 589, 591 and 592 also in `Specification/basic/inference.tex`. If the gather numbers them otherwise, the specification's citations change with them.
+- R-590: the one library declares `MatchFailure` checked, against `typecase.tex:99-100`. The repair is a library edit.
+- The provisional R-587, R-588, R-589, R-590, R-591, R-592, R-593, R-594 are cited in record.md, and 587, 588, 589, 591 and 592 also in `Specification/basic/inference.tex`. If the gather numbers them otherwise, the specification's citations change with them.
 
 Added by the repair round, from `JUDGE.md` section 5 and its own findings:
-- D3, now gated as row 592 (`XXXInferThroughBoundWalk.fss`): walk keeps the arguments' type for a type parameter that only another parameter's bound mentions, because the library's `APPCOV` builds its result from that parameter and walk has no expected type. The chapter (`Specification/basic/inference.tex:99-107`), the decision's "never the value's type alone" and the compiled path give the bound. Should walk move once it has an expected type? Evidence: `Library/CovariantCollection.fss:27`, `EvaluatorBase.java:194`.
-- Row 591 (`XXXInferSeveralBoundsWalk.fss`): walk has no intersection type, so a type parameter with several declared bounds it cannot meet stays at `BottomType` where nothing fixes it, and its call fails where it is a lone parameter over arguments with no narrowest named common supertype. Should walk's lattice gain intersections, or does the expected failure suffice until the switch-over? Evidence: `types/TypeLatticeOps.java:38-44`, `types/FType.java:338-348`, `EvaluatorBase.java:312-313`, `:233-238`.
-- Judge's decision J2, a process decision: the two compiled-path defects the skeptic measured, rows 593 and 594, have their XXX pairs in `ProjectFortress/compiler_tests/`, a directory outside the files the batch record's section 4 gives W; no rung of the batch edits it.
-- Judge's decision J1, where the specification is silent on the inference of an elided return type: row 587's expected failure asserts only that the instance is a supertype of `Apple` (`XXXInferUntypedLambdaResultWalk.fss:29`). Row 587's home moved from 3 to 2.
+- D3, now gated as R-592 (`XXXInferThroughBoundWalk.fss`): walk keeps the arguments' type for a type parameter that only another parameter's bound mentions, because the library's `APPCOV` builds its result from that parameter and walk has no expected type. The chapter (`Specification/basic/inference.tex:99-107`), the decision's "never the value's type alone" and the compiled path give the bound. Should walk move once it has an expected type? Evidence: `Library/CovariantCollection.fss:27`, `EvaluatorBase.java:194`.
+- R-591 (`XXXInferSeveralBoundsWalk.fss`): walk has no intersection type, so a type parameter with several declared bounds it cannot meet stays at `BottomType` where nothing fixes it, and its call fails where it is a lone parameter over arguments with no narrowest named common supertype. Should walk's lattice gain intersections, or does the expected failure suffice until the switch-over? Evidence: `types/TypeLatticeOps.java:38-44`, `types/FType.java:338-348`, `EvaluatorBase.java:312-313`, `:233-238`.
+- Judge's decision J2, a process decision: the two compiled-path defects the skeptic measured, R-593 and R-594, have their XXX pairs in `ProjectFortress/compiler_tests/`, a directory outside the files the batch record's section 4 gives W; no rung of the batch edits it.
+- Judge's decision J1, where the specification is silent on the inference of an elided return type: R-587's expected failure asserts only that the instance is a supertype of `Apple` (`XXXInferUntypedLambdaResultWalk.fss:29`). R-587's home moved from 3 to 2.
 - D5's reach: a lone type parameter whose bound mentions any static parameter, not only itself, keeps the arguments' narrowest named common supertype where the chapter gives the bound. No program in the corpora measures that. Where such arguments have several minimal common supertypes, the repair round measured `BoxU[\Any\]` for `T extends S` (section 12, `RpInside3`), a case the specification does not settle. Evidence: `EvaluatorBase.java:369-373`.
-- Row 555 is not closed in every form: a lone parameter with a self-mentioning bound over arguments with several minimal supertypes still fails, now with 'Cannot unify Any ... with Cmp[\T\]' (section 12, `RpFJoin`), and the several-bounds form is row 591. Both are recorded as notes; the F-bounded form waits for P1.
+- R-555 is not closed in every form: a lone parameter with a self-mentioning bound over arguments with several minimal supertypes still fails, now with 'Cannot unify Any ... with Cmp[\T\]' (section 12, `RpFJoin`), and the several-bounds form is R-591. Both are recorded as notes; the F-bounded form waits for P1.
 - The trace switch `fortress.inference.trace` (D8) includes an eager `typesOf(args)` built whenever a bound is taken, even with the switch off (`EvaluatorBase.java:170`, `:183`). Removing the switch is one edit and a suite run.
 
 ## 10. The checker count, the distance and the ladder
@@ -353,7 +353,7 @@ Each program ran under walk in `/home/user/fortress-walkinst-base` and on this t
 | `g(Apple, Cherry)` beside `g(Any, Any)` | `plain Any` | `plain Any` |
 | `f(Apple, Cherry)` beside `f(ZZ32, ZZ32)` | no matching overload | `generic` |
 | `co(fn (x: ZZ32): ZZ32 => x)` | `BoxU[\BOTTOM\]` | `BoxU[\BOTTOM\]` |
-| `openRange[\ZZ64\]()` under `catch e MatchFailure` | the typecase ProgramError | `caught MatchFailure` (row 553) |
+| `openRange[\ZZ64\]()` under `catch e MatchFailure` | the typecase ProgramError | `caught MatchFailure` (R-553) |
 | generic functional methods: plain trait, generic trait, overridden, written and inferred | "Missing type R" | all run |
 | repair round: `tupA[\T\]((Apple, Cherry))` | not run | runs (`RpInside`) |
 | repair round: `tup2[\T extends { Red, Round }\]((Apple, Cherry))` | not run | 'Cannot unify Red ... with Round ... abm=T=(Red,Red)' (`RpInside2`) |
@@ -365,7 +365,7 @@ Each program ran under walk in `/home/user/fortress-walkinst-base` and on this t
 The skeptic refused the rung (`explorations/compile-ladder/rung-walk-instance/SKEPTIC.md`), and the judge ruled for a repair (`explorations/compile-ladder/rung-walk-instance/JUDGE.md`, commit `27c3b59bc`). The skeptic was right on all three grounds:
 - F1: a type parameter with several declared bounds walk cannot meet stays at `BottomType` where nothing fixes it, and its call fails as a lone parameter; the chapter gives the intersection, never `BottomType`.
 - F2: decision D3 gives `ap[\T, A extends T\](Apple)` the arguments' type where the chapter and the compiled path give the bound; D3 stays as a reversible stop, now gated.
-- F3: row 587's instance, `BottomType`, is one the chapter forbids, since the function returns an `Apple` and no value has `BottomType`; its home is 2, not 3.
+- F3: R-587's instance, `BottomType`, is one the chapter forbids, since the function returns an `Apple` and no value has `BottomType`; its home is 2, not 3.
 
 And on five text corrections: the first box's exception for D5, the Rationale's "two kinds", D2's cost, section 1's qualification of the test-first order, and the overclaims of F1 and F2.
 
@@ -386,12 +386,12 @@ It changed no code and built nothing: the code is that of `0244b0ce4`, whose int
 ```
 
 Where the ruling was wrong against a primary source, the round followed the source:
-- The ruling describes the several-bounds case as bounds "that no named type below them all meets". Walk's meet does not look for a type below both: `FType.meet` answers a bound only where one is a subtype of the other, and the empty set otherwise (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FType.java:338-348`), so `object Apple extends { Red, Round }` below both does not help. The boxes, the entry and row 591 say "several bounds that the interpreter cannot meet, as it cannot meet two bounds neither of which is a subtype of the other".
+- The ruling describes the several-bounds case as bounds "that no named type below them all meets". Walk's meet does not look for a type below both: `FType.meet` answers a bound only where one is a subtype of the other, and the empty set otherwise (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FType.java:338-348`), so `object Apple extends { Red, Round }` below both does not help. The boxes, the entry and R-591 say "several bounds that the interpreter cannot meet, as it cannot meet two bounds neither of which is a subtype of the other".
 - The ruling's step 10 has the second kind's call fail outright. Like the first kind, it is bound to the arguments' narrowest named common supertype where there is one, since it falls among the same `rechecks` (`EvaluatorBase.java:312-313`, `:369-371`); it fails where there is none (`SkTwoBoundLone`, `RpInside2`). The box says so.
 - The ruling's harness command took a relative scratch path, which the harness cannot use (section 5.7).
 - The Effect sentence is restricted further than the ruling asked: `RpFJoin` shows that a call fixing a type parameter whose bound mentions itself also still fails over arguments with several minimal supertypes, so the sentence excepts it as well.
 
 The decisions this round took itself:
 - R1. Where the first box says a type parameter of the first kind is bound "as before", it adds "where there is one" and says nothing of the case where its arguments have several minimal supertypes. Alternatives: state `Any`, measured for `T extends S` (`RpInside3`) but failing for `T extends Cmp[\T\]` (`RpFJoin`); or state the failure, false for `T extends S`. The case lies in D5's reach, which the specification does not settle, and it is listed for Pavol.
-- R2. `RpFJoin`'s failure gets a note on row 555 alone, not a test (home 3, the ledger row alone). Alternatives: an XXX test, which needs an answer the specification gives, and it gives none for a self-mentioning bound; or a pin, which cannot keep a run that fails. P1 decides the F-bounded half.
-- R3. The Rationale names three defects, not two: besides the several-bounds case and the untyped function expression, the first box already named row 588's parameter bounded only from above, also instantiated at `BottomType`.
+- R2. `RpFJoin`'s failure gets a note on R-555 alone, not a test (home 3, the ledger row alone). Alternatives: an XXX test, which needs an answer the specification gives, and it gives none for a self-mentioning bound; or a pin, which cannot keep a run that fails. P1 decides the F-bounded half.
+- R3. The Rationale names three defects, not two: besides the several-bounds case and the untyped function expression, the first box already named R-588's parameter bounded only from above, also instantiated at `BottomType`.

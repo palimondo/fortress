@@ -1,4 +1,4 @@
-(* Row 687: a call that converts a numeral beside a type parameter under two bounds. *)
+(* R-687: a call that converts a numeral beside a type parameter under two bounds. *)
 component BoundsNumeral
 export Executable
 trait R[\T extends R[\T\]\] end

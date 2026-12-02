@@ -11,10 +11,10 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 3. Its three loops read `isCheckedName`, which admits every operator. — *the checker: operator overloading check*; kind: **detail**; checks: sound (scout).
 4. The export check reads every operator too, each under its declared name only (F-287). — *the checker: export check*; kind: **property**; overlap: F-287 (same, "It admits a name by `isCheckedName`"); checks: sound (scout).
 5. An on-demand import adds an api's declarations once and leaves out an `except`-listed name. — *the checker: imports*; kind: **property**; overlap: none found (searched "on-demand", `except`); checks: sound (scout).
-6. The check still reads an on-demand api's declaration of a name imported by name from another api (row 813). — *the checker: imports*; kind: **defect** (row 813); overlap: none found (searched "row 813"); checks: row 813 NEGATIVE-VERIFIED (scout).
-7. An `except` that lists an operator leaves it imported on both paths (row 814). — *the checker: imports*; kind: **defect** (row 814); overlap: none found (searched "row 814"); checks: row 814 NEGATIVE-VERIFIED (scout).
+6. The check still reads an on-demand api's declaration of a name imported by name from another api (R-813). — *the checker: imports*; kind: **defect** (R-813); overlap: none found (searched "R-813"); checks: R-813 NEGATIVE-VERIFIED (scout).
+7. An `except` that lists an operator leaves it imported on both paths (R-814). — *the checker: imports*; kind: **defect** (R-814); overlap: none found (searched "R-814"); checks: R-814 NEGATIVE-VERIFIED (scout).
 8. Outside its trait, a self type whose `comprises` lists types at a `where` variable is read as the trait type (`selfComprised`), so `AnyList`'s `||` is checked. — *the checker: where clauses*; kind: **property**; overlap: none found (searched `selfComprised`); checks: found in `TypeAnalyzer.scala` (scout).
-9. Such a program also compiles where a listed generic type gives a member's body (row 812, fixed; F-384). — *the code generator: comprises clauses*; kind: **pointer**; checks: row 812 FIXED (scout).
+9. Such a program also compiles where a listed generic type gives a member's body (R-812, fixed; F-384). — *the code generator: comprises clauses*; kind: **pointer**; checks: R-812 FIXED (scout).
 10. So the distance stage is the full check of F-245. — *the harness and the gate: distance and count*; kind: **property**; overlap: F-245 (same); checks: sound (scout).
 11. Gated by five `compiler_tests` and the stages. — kind: **tests**; checks: found (scout).
 12. Detail in `rung-symbolic-check` report and batch 28's review. — kind: **pointer**.
@@ -25,8 +25,8 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 ## F-282 "The compiled export check matches an api's members by name and header and reads `abstract`"
 
 1. The export check matches an api member with a component member of the same name and header. — *the checker: export check*; kind: **property**; overlap: library.md:44-48 (same rule); checks: sound (scout).
-2. It matches a field by name, modifiers other than `var` and type, and an object's value parameter by modifiers and type, not by its name (row 839). — *the checker: export check*; kind: **defect** (row 839); overlap: F-288 and F-294 (row 839, "not by its name"), compiler.md:168; checks: row 839 NEGATIVE-VERIFIED (scout).
-3. It matches a top-level variable by type, mutability and other modifiers (row 1028, fixed). — *the checker: export check*; kind: **property**; overlap: none found (searched "row 1028", "top-level variable"); checks: row 1028 FIXED (scout).
+2. It matches a field by name, modifiers other than `var` and type, and an object's value parameter by modifiers and type, not by its name (R-839). — *the checker: export check*; kind: **defect** (R-839); overlap: F-288 and F-294 (R-839, "not by its name"), compiler.md:168; checks: R-839 NEGATIVE-VERIFIED (scout).
+3. It matches a top-level variable by type, mutability and other modifiers (R-1028, fixed). — *the checker: export check*; kind: **property**; overlap: none found (searched "R-1028", "top-level variable"); checks: R-1028 FIXED (scout).
 4. It asks the component to declare each api member written `abstract`, at its header, and an abstract getter also by a non-`hidden`, non-`private` field (F-297). — *the checker: export check*; kind: **property**; overlap: F-297 (same rule), F-294 (the specification's rule); checks: sound (scout).
 5. `FortressLibrary.fsi` states its component's members at the component's headers: the 66 written `abstract`, `String`'s nine among them, and the others restated. — *the library: export alignment*; kind: **property**; overlap: F-286 (`String`'s abstract members, there 14), F-297 (12 added bodyless); checks: sound (scout).
 6. It leaves out subscripts the component never built; where the api's type is the contract the component takes it, as `RR64`'s `truncate` at `ZZ64`. — *the library: export alignment*; kind: **property**; overlap: none found (searched `truncate`: F-90 and F-303 name it on other points); checks: sound (scout).
@@ -50,7 +50,7 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 7. So the distance holds no site of an unwritten argument or of the fused arm. — *the harness and the gate: distance and count*; kind: **property**; overlap: F-85, F-53; checks: sound (scout).
 8. The checker now infers such an argument (F-364); the library's sites stay written. — *the checker: expected type and inference*; kind: **pointer**.
 9. Under walk the written comprehension makes `List`'s strided subscript answer a `List[\E\]`. — *walk: reduction instantiation*; kind: **property**; overlap: F-228 (walk instantiates by a declared type); checks: sound (scout).
-10. `PureList`'s strided subscript answers objects at their run-time types, and `ZZ32` or `String` lists at their element type (row 824). — *walk: reduction instantiation*; kind: **defect** (row 824); overlap: none found (searched "row 824", `PureList`); checks: row 824 NEGATIVE-VERIFIED (scout).
+10. `PureList`'s strided subscript answers objects at their run-time types, and `ZZ32` or `String` lists at their element type (R-824). — *walk: reduction instantiation*; kind: **defect** (R-824); overlap: none found (searched "R-824", `PureList`); checks: R-824 NEGATIVE-VERIFIED (scout).
 11. Tests: the distance stage and three walk tests. — kind: **tests**; checks: found (scout).
 12. Detail in `rung-body-arguments` report. — kind: **pointer**.
 
@@ -63,7 +63,7 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 2. `FlatString`, `CatString`, `EmptyString` and `SubString` each define all 14 under walk. — *the library: string objects*; kind: **property**; overlap: none found (searched `StringMembersPromised`); checks: test found (scout).
 3. `String`'s `excludes` is `{ Number, Char, AnyMultiplicativeRing }` on both sides, and `AnyList` states its exclusion of `String` itself. — *the library: export alignment*; kind: **property**; overlap: F-282 (same); checks: stale: `List.fsi:55` is a comment; the line is `:57` (cites a thing that moved).
 4. So `String` has no entry in the export error (F-282). — *the harness and the gate: distance and count*; kind: **property**; overlap: F-282, F-83; checks: sound (scout).
-5. `CatString`'s `rangeContains` answers what its halves answer, so it carries row 607's miss. — *the library: string objects*; kind: **defect** (row 607); overlap: F-83 (row 607); checks: row 607 NEGATIVE-VERIFIED (scout).
+5. `CatString`'s `rangeContains` answers what its halves answer, so it carries R-607's miss. — *the library: string objects*; kind: **defect** (R-607); overlap: F-83 (R-607); checks: R-607 NEGATIVE-VERIFIED (scout).
 6. Gated by `StringMembersPromisedWalk.fss` and the per-site list. — kind: **tests**; checks: found (scout).
 7. Detail in `rung-string-members` report. — kind: **pointer**.
 
@@ -76,8 +76,8 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 2. The 157 top-level operator declarations of the apis match their components. — *the library: export alignment*; kind: **property**; overlap: none found (searched "157"); checks: not in the stale list; the scout notes, under F-288, that F-287 says "twelve" where the stage reads fourteen components.
 3. It admits a name by `isCheckedName` and only a key under which a function is filed by its own name, never the span key. — *the checker: export check*; kind: **detail**; overlap: F-281 (`isCheckedName`).
 4. The 9 that differed are stated once on both sides by the library's rule (named). — *the library: export alignment*; kind: **history**.
-5. A narrower return type in the component is refused at the api's header, which the text accepts (row 834). — *the checker: export check*; kind: **defect** (row 834); overlap: F-294 (row 834's method half); checks: row 834 CONTESTED; the entry gives no status word (scout).
-6. An api operator is not satisfied by a functional method of the component (row 835), nor by a declaration with renamed static parameters (row 836). — *the checker: export check*; kind: **defect** (rows 835, 836); overlap: none found (searched "row 835", "row 836"); checks: 835 NEGATIVE-VERIFIED, 836 CONTESTED (scout).
+5. A narrower return type in the component is refused at the api's header, which the text accepts (R-834). — *the checker: export check*; kind: **defect** (R-834); overlap: F-294 (R-834's method half); checks: R-834 CONTESTED; the entry gives no status word (scout).
+6. An api operator is not satisfied by a functional method of the component (R-835), nor by a declaration with renamed static parameters (R-836). — *the checker: export check*; kind: **defect** (R-835, R-836); overlap: none found (searched "R-835", "R-836"); checks: 835 NEGATIVE-VERIFIED, 836 CONTESTED (scout).
 7. Gated by `XXXExportOperatorHeader`, `ExportOperatorMatch`, the per-site list. — kind: **tests**; checks: found (scout).
 8. Detail in `rung-export-operators` report. — kind: **pointer**.
 
@@ -90,7 +90,7 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 2. The checker checks them to their end and finds no error: '#total 0', '#crash none'. — *the harness and the gate: distance and count*; kind: **property**; overlap: F-53; checks: sound (scout).
 3. `List` imports `CovariantCollection` and `OneShotFlag`, which import nothing. — *the library: List*; kind: **detail**; checks: lines agree (scout).
 4. `CovariantCollection`'s api states its component's members, and its `upward` takes its target type from its first argument. — *the library: List*; kind: **property**; overlap: none found (searched `upward`); checks: sound (scout).
-5. The export check matches an object's value parameter by modifiers and type, not name (row 839). — *the checker: export check*; kind: **defect** (row 839); overlap: F-282, F-294 (same); checks: row 839 NEGATIVE-VERIFIED (scout).
+5. The export check matches an object's value parameter by modifiers and type, not name (R-839). — *the checker: export check*; kind: **defect** (R-839); overlap: F-282, F-294 (same); checks: R-839 NEGATIVE-VERIFIED (scout).
 6. Every `ArrayList` holds `OneShot` fields and every list comprehension goes through `covariantCompr`, so after the switch-over `List` compiles only with both. — *the library: List*; kind: **property**; overlap: none found (searched `covariantCompr`, `OneShot`); checks: lines agree (scout).
 7. Tests: the distance stage, `ExportVarObjectParameter`, `CovariantCollectionArmsWalk.fss`. — kind: **tests**; checks: found (scout).
 8. Detail in `rung-list-imports` report and batch 28's review. — kind: **pointer**.
@@ -113,7 +113,7 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 
 1. On batch 22's code, outside the twelve, the checker found 624 component errors in 30 of 40 components, at least 92 api errors in 10 apis, and 25 crashes. — *the checker: the rest of the library*; kind: **detail** (one measurement); checks: not re-measured (scout).
 2. The driver, the exclusions, and an api counted up to its first failing stage. — *the checker: the rest of the library*; kind: **detail**.
-3. `Avl.fss`, a program kept in the library, stops at name binding on both paths (row 830). — *the library: Avl*; kind: **defect** (row 830); overlap: none found (searched `Avl`, "row 830"); checks: row 830 NEGATIVE-VERIFIED (scout).
+3. `Avl.fss`, a program kept in the library, stops at name binding on both paths (R-830). — *the library: Avl*; kind: **defect** (R-830); overlap: none found (searched `Avl`, "R-830"); checks: R-830 NEGATIVE-VERIFIED (scout).
 4. MicroGPT's imports on that code: `System` 2, `File` 4, `FileSupport` 24, `FortressAst` 1. — *the checker: the rest of the library*; kind: **detail**.
 5. On `832f7d0d91`, `System` reads no error (F-321), `File` 1 export error, `FileSupport` 24; none is among the fourteen. — *the checker: the rest of the library*; kind: **detail**; overlap: F-321 (`System` reads no error).
 6. `CovariantCollection` (12 errors, 2 crashes) and `OneShotFlag` (1) are among the fourteen since batch 22c, at 0 there (F-288). — *the harness and the gate: distance and count*; kind: **history**.
@@ -152,10 +152,10 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 1. The specification's export rule asks a component to declare each field and method of an api's trait or object, the abstract ones at their header with or without a body. — *the specification: export rule*; kind: **property**; overlap: F-297 and F-282 (the compiled check of the same rule), library.md:47-48; checks: revised `source-code.tex:381` agrees (scout).
 2. The Working Draft asked no declaration of an abstract method; the revision follows P-158. — *the specification: export rule*; kind: **history**; checks: frozen `:380-385` agrees (scout).
 3. `apis.tex:252-256` asks no body of an abstract member, and stays. — *the specification: export rule*; kind: **property**; overlap: none found (searched `apis.tex`); checks: found (scout).
-4. The compiled check takes an object's value parameter written `var` in the component (row 844). — *the checker: export check*; kind: **defect** (row 844); overlap: none found (searched "row 844"); checks: row 844 CONTESTED (scout).
-5. It compares no name of an object's value parameter (row 839). — *the checker: export check*; kind: **defect** (row 839); overlap: F-282, F-288 (same); checks: row 839 NEGATIVE-VERIFIED (scout).
-6. It takes only a field, not a getter, for an api trait's field (row 842). — *the checker: export check*; kind: **defect** (row 842); overlap: F-297 ("an api's field met by a component's getter stays refused (row 842)"); checks: row 842 NEGATIVE-VERIFIED (scout).
-7. For a non-abstract method it asks the same header, return type included, where the rule takes a narrower one (row 834). — *the checker: export check*; kind: **defect** (row 834); overlap: F-287 (row 834); checks: row 834 CONTESTED (scout).
+4. The compiled check takes an object's value parameter written `var` in the component (R-844). — *the checker: export check*; kind: **defect** (R-844); overlap: none found (searched "R-844"); checks: R-844 CONTESTED (scout).
+5. It compares no name of an object's value parameter (R-839). — *the checker: export check*; kind: **defect** (R-839); overlap: F-282, F-288 (same); checks: R-839 NEGATIVE-VERIFIED (scout).
+6. It takes only a field, not a getter, for an api trait's field (R-842). — *the checker: export check*; kind: **defect** (R-842); overlap: F-297 ("an api's field met by a component's getter stays refused (R-842)"); checks: R-842 NEGATIVE-VERIFIED (scout).
+7. For a non-abstract method it asks the same header, return type included, where the rule takes a narrower one (R-834). — *the checker: export check*; kind: **defect** (R-834); overlap: F-287 (R-834); checks: R-834 CONTESTED (scout).
 8. Read in the source. — kind: **detail**.
 
 - Shape: several subjects (the specification: export rule; the checker: export check), mostly defects of the check against the rule.
@@ -167,9 +167,9 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 2. The twelve commands of `Shell.java:411-469` that call `useCompilerLibraries()`, named, read an empty `extends` as `Any`. — *the checker: implicit bound Any*; kind: **detail**; checks: stale: 11 call lines lie in 411-469, 12 with :471 (false today).
 3. Tuple and arrow static arguments compile. — *the code generator: implicit bound Any*; kind: **property**; overlap: F-291 (compiles at tuple and arrow static arguments); checks: sound (scout).
 4. The distance stage's default setting reads that line and gives 0 (F-289). — kind: **pointer**.
-5. The No Duplicates Rule now refuses `g[\T\](a: T)` beside `g(a: Any)` on the compile command too (row 759). — *the checker: implicit bound Any*; kind: **property**; overlap: F-274 (walk's No Duplicates Rule, row 759); checks: row 759 FIXED (scout).
+5. The No Duplicates Rule now refuses `g[\T\](a: T)` beside `g(a: Any)` on the compile command too (R-759). — *the checker: implicit bound Any*; kind: **property**; overlap: F-274 (walk's No Duplicates Rule, R-759); checks: R-759 FIXED (scout).
 6. Until the switch-over, a generic that concatenates or prints such a value bounds it by `Object`, for the prelude's `||`, `print`, `println`. — *the checker: implicit bound Any*; kind: **property**; overlap: F-292 (`CoercionGenericFnCompiledRungC` writes `T extends Object` for the prelude's `||`); checks: `CompilerBuiltin.fsi` lines agree (scout).
-7. Row 339 is reached and stays open; row 832 is fixed. — *the checker: implicit bound Any*; kind: **defect** (row 339); overlap: F-291 (row 339, "`()` fails whatever the bound"); checks: row 339 NEGATIVE-VERIFIED, 832 FIXED (scout).
+7. R-339 is reached and stays open; R-832 is fixed. — *the checker: implicit bound Any*; kind: **defect** (R-339); overlap: F-291 (R-339, "`()` fails whatever the bound"); checks: R-339 NEGATIVE-VERIFIED, 832 FIXED (scout).
 8. Test: `ImplicitBoundAny`. — kind: **tests**; checks: found (scout).
 9. Detail in `rung-bound-any` report. — kind: **pointer**.
 
@@ -182,9 +182,9 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 2. The `FortressLibrary` component declares them all. — *the library: export alignment*; kind: **property**; overlap: F-282 ("the 66 members written `abstract`"); checks: sound (scout).
 3. `equalListMembers` counts every api member and matches an abstract one through `equalAbstractMember`, the team's 2009 comparison, with two refusal messages. — *the checker: export check*; kind: **detail**; checks: `:831`, `:863` agree (scout).
 4. An abstract getter is also met by a non-`hidden`, non-`private` component field of its name and type, since a field declaration declares its getter. — *the checker: export check*; kind: **property**; overlap: F-282 (same), library.md:46-48; checks: `:867`, `traits.tex:722` agree (scout).
-5. An api's field met by a component's getter stays refused (row 842). — *the checker: export check*; kind: **defect** (row 842); overlap: F-294 (row 842); checks: row 842 NEGATIVE-VERIFIED (scout).
+5. An api's field met by a component's getter stays refused (R-842). — *the checker: export check*; kind: **defect** (R-842); overlap: F-294 (R-842); checks: R-842 NEGATIVE-VERIFIED (scout).
 6. The 12 members the traits lacked (named) are declared bodyless; the prelude declares its 85. — *the library: export alignment*; kind: **detail**; overlap: F-286 (`String`'s members).
-7. Walk compares no component with its apis (row 841). — *walk: export check*; kind: **defect** (row 841); overlap: F-370 (row 841); checks: row 841 NEGATIVE-VERIFIED (scout).
+7. Walk compares no component with its apis (R-841). — *walk: export check*; kind: **defect** (R-841); overlap: F-370 (R-841); checks: R-841 NEGATIVE-VERIFIED (scout).
 8. Gated by five `compiler_tests` and the per-site list. — kind: **tests**; checks: found (scout).
 9. Detail in `rung-abstract-declared` report and `JUDGE.md`. — kind: **pointer**.
 
@@ -196,11 +196,11 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 1. A `builtinPrimitive` body naming a static helper of `nativeHelpers/` compiles as a call of that helper. — *the code generator: builtinPrimitive rewrite*; kind: **property**; overlap: compiler.md:107 (same), F-32 (glue classes); checks: sound (scout).
 2. It builds P-58. — kind: **pointer**.
 3. At the parse, in every run but walk's, the count and distance stages among them, the rewrite makes such a body a call through a synthetic `import java`, `self` first, checked against the helper's Java signature. — *the code generator: builtinPrimitive rewrite*; kind: **property**; overlap: compiler.md:107; checks: `BuiltinPrimitiveRewriter.java` found (scout).
-4. In walk's world the checker reads the Java types as the one library's, `int` as `ZZ32`, as a written `import java` (F-180; row 845). — *the checker: native helper typing*; kind: **property**; overlap: F-322 ("reads a helper's Java types as the one library's (F-298)"), F-180 (row 845); checks: row 845 NEGATIVE-VERIFIED; `NamingCzarJUTest.testForeignOneLibrary` not searched (scout).
+4. In walk's world the checker reads the Java types as the one library's, `int` as `ZZ32`, as a written `import java` (F-180; R-845). — *the checker: native helper typing*; kind: **property**; overlap: F-322 ("reads a helper's Java types as the one library's (F-298)"), F-180 (R-845); checks: R-845 NEGATIVE-VERIFIED; `NamingCzarJUTest.testForeignOneLibrary` not searched (scout).
 5. A string under the package that names no public static method is a static error. — *the code generator: builtinPrimitive rewrite*; kind: **property**; overlap: compiler.md:108-111; checks: sound (scout).
-6. Every other body stays a `builtinPrimitive` call, typed at its return type, and a compile refuses it: outside the package, varargs (row 849), local functions and object expressions (row 865), components importing a grammar (row 884). — *the code generator: builtinPrimitive rewrite*; kind: **defect** (rows 849, 865, 884); overlap: compiler.md:108-123 (same rows); checks: stale: row 849 is CONTESTED, given without a status word (status disagrees); 865, 884 NEGATIVE-VERIFIED (scout).
-7. One static flag that the JVM's newest repository sets switches the rewrite, so `parse` and `api` rewrite only after a compile in the same JVM (row 882), and a component is parsed four times (row 883). — *the code generator: builtinPrimitive rewrite*; kind: **defect** (rows 882, 883); overlap: compiler.md:112 (row 882); checks: rows NEGATIVE-VERIFIED (scout).
-8. F-308 gives the transfers and their limits (rows 885, 886); F-301 the bytes. — kind: **pointer**.
+6. Every other body stays a `builtinPrimitive` call, typed at its return type, and a compile refuses it: outside the package, varargs (R-849), local functions and object expressions (R-865), components importing a grammar (R-884). — *the code generator: builtinPrimitive rewrite*; kind: **defect** (R-849, R-865, R-884); overlap: compiler.md:108-123 (same rows); checks: stale: R-849 is CONTESTED, given without a status word (status disagrees); 865, 884 NEGATIVE-VERIFIED (scout).
+7. One static flag that the JVM's newest repository sets switches the rewrite, so `parse` and `api` rewrite only after a compile in the same JVM (R-882), and a component is parsed four times (R-883). — *the code generator: builtinPrimitive rewrite*; kind: **defect** (R-882, R-883); overlap: compiler.md:112 (R-882); checks: rows NEGATIVE-VERIFIED (scout).
+8. F-308 gives the transfers and their limits (R-885, R-886); F-301 the bytes. — kind: **pointer**.
 9. The skill's `compiler.md`, "Natives", gives the messages. — kind: **pointer**.
 10. Tests: `NativeHelperBindingCompiled` and four refusal tests; `NamingCzarJUTest.testForeignOneLibrary`. — kind: **tests**; checks: found except the JUnit test, not searched (scout).
 11. Detail in `rung-natives-compiled` report. — kind: **pointer**.
@@ -217,7 +217,7 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 5. It refuses at load a string naming no helper or fitting none, and a declared type no Java type carries. — *walk: native helper loader*; kind: **property**; overlap: interpreter.md; checks: refusal tests found (scout).
 6. For 15 names it runs walk's own operations instead: `OWN_OPERATIONS`'s eight, and `arrayOps`' seven by one rule. — *walk: native helper loader*; kind: **property**; overlap: F-328 (`typeName`, `sEquiv`), F-335 (`runtime`'s six), F-333 (`arrayOps`); checks: `NativeApp.java` found (scout).
 7. The library's own `FlatString`, identified by its component, carries `self` in a Java `String`; a program's own `FlatString` or `JavaString` carries none. — *walk: native helper loader*; kind: **property**; overlap: interpreter.md:121, F-322; checks: sound (scout).
-8. The skill's `interpreter.md`, "Natives", gives the carriers, messages, the refusal of a `String` parameter and the loader's departures (rows 864, 551, 846). — kind: **pointer**; checks: rows NEGATIVE-VERIFIED (scout).
+8. The skill's `interpreter.md`, "Natives", gives the carriers, messages, the refusal of a `String` parameter and the loader's departures (R-864, R-551, R-846). — kind: **pointer**; checks: rows NEGATIVE-VERIFIED (scout).
 9. The 373 by type, each with its entry (F-303 to F-337). — *the library: native binding counts*; kind: **detail**.
 10. The other 28 name glue classes, `Reflect`'s (F-32). — *the library: native binding counts*; kind: **pointer**.
 11. Fourteen tests named, and "the entries of the other families name their own tests". — kind: **tests**; checks: found (scout).
@@ -246,7 +246,7 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 2. They keep every value the glue classes gave. — *the library: native bindings of integers*; kind: **property**; overlap: the same per-family claim in F-303, F-307, F-310 and others; checks: sound (scout).
 3. Their `DIV` by zero throws `DivisionByZero`. — *the library: integer division by zero*; kind: **property**; overlap: F-312 (`REM`, `MOD`), F-308 (`NN32`, `NN64`), F-24, interpreter.md:148; checks: sound (scout).
 4. The 48 name 29 helpers that the prelude binds for the same operations and 11 new ones (F-312, F-314). — *the library: native bindings of integers*; kind: **detail**.
-5. `ZZ64`'s four wrapping bindings name the prelude's wrapping helpers under its `BOX` spellings (row 348). — *the library: wrapping operators*; kind: **defect** (row 348); overlap: F-32 and F-130 (row 348); checks: row 348 NEGATIVE-VERIFIED (scout).
+5. `ZZ64`'s four wrapping bindings name the prelude's wrapping helpers under its `BOX` spellings (R-348). — *the library: wrapping operators*; kind: **defect** (R-348); overlap: F-32 and F-130 (R-348); checks: R-348 NEGATIVE-VERIFIED (scout).
 6. `longOverflowingDiv` and `div` raise the library's `DivisionByZero` under walk (F-24). — *the library: integer division by zero*; kind: **detail**.
 7. A `ZZ` helper takes only a `ZZ` value, walk's `FBigNum`, since walk's loader unboxes by `getBigInteger`; walk's coercions convert other operands first. — *walk: native helper loader*; kind: **property**; overlap: none found (searched `getBigInteger`); checks: sound (scout).
 8. Four tests. — kind: **tests**; checks: found (scout).
@@ -261,7 +261,7 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 2. Their places in `FortressLibrary.fss` and `FortressBuiltin.fss`. — kind: **detail**.
 3. The four over `NN32`, `NN64` and `Char` name the special names the checker reads at those types (`NamingCzar.java:371-382`). — *the checker: native helper typing*; kind: **property**; overlap: F-308 (the transfers), compiler.md:127; checks: stale: the special names run `:371-380` (cites a thing that moved).
 4. `signed` above the signed half wraps, as a low-bits name does (F-331). — *the library: number conversions*; kind: **property**; overlap: F-331 (low-bits names), revival-changes.md:110; checks: sound (scout).
-5. `char` keeps a code point outside 0 to 1114111, as the glue classes did (row 857). — *the library: number conversions*; kind: **defect** (row 857); overlap: none found (searched "row 857", "1114111"); checks: row 857 NEGATIVE-VERIFIED (scout).
+5. `char` keeps a code point outside 0 to 1114111, as the glue classes did (R-857). — *the library: number conversions*; kind: **defect** (R-857); overlap: none found (searched "R-857", "1114111"); checks: R-857 NEGATIVE-VERIFIED (scout).
 6. The top-level `printlnWithThread` and `getProperty` are natives over `FlatString` beside overloads over `String` (F-299). — *the library: native bindings of strings*; kind: **property**; overlap: F-299 (same sentence); checks: sound (scout).
 7. Two tests. — kind: **tests**; checks: found (scout).
 8. Detail in `rung-natives-small` report. — kind: **pointer**.
@@ -273,7 +273,7 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 
 1. A binding over `NN32`, `NN64` or `Char` whose helper uses a Java `int` or `long` compiles through the six transfer helpers, as the prelude does; walk needs none. — *the code generator: builtinPrimitive rewrite*; kind: **property**; overlap: compiler.md:127 (six transfer helpers), F-313 (`NN64` argument transfer), F-312; checks: sound (scout).
 2. `NN32`'s 30, `NN64`'s 30 (F-299 counts 31 of 32) and `Char`'s 40 bindings name helpers. — *the library: native binding counts*; kind: **detail**; overlap: F-299 (different count for `NN64`); checks: not re-counted (scout).
-3. A helper overloaded at its arity gets no transfer (row 885), nor does `self` in a generic owner; the declared type is read by its simple name (row 886). — *the code generator: builtinPrimitive rewrite*; kind: **defect** (rows 885, 886); overlap: F-313 (row 886); checks: rows NEGATIVE-VERIFIED (scout).
+3. A helper overloaded at its arity gets no transfer (R-885), nor does `self` in a generic owner; the declared type is read by its simple name (R-886). — *the code generator: builtinPrimitive rewrite*; kind: **defect** (R-885, R-886); overlap: F-313 (R-886); checks: rows NEGATIVE-VERIFIED (scout).
 4. The transfers are identities, so the checker passes whatever the helper computes: a binding over `NN32` to the signed `intLT` answers `true` for 2^31 < 1. — *the checker: native helper typing*; kind: **property**; overlap: compiler.md:127 (same example); checks: sound (scout).
 5. Only the walk and compiled guards check that each names the unsigned helper, but `Char`'s `asExprString` and F-327's six. — *the library: native bindings of unsigned types*; kind: **property**; overlap: none found (searched "guards"); checks: sound (scout).
 6. Under walk those 93 keep the glue's values, but `NN32`'s and `NN64`'s `DIV`, `REM` and `MOD` by zero throw `DivisionByZero`. — *the library: integer division by zero*; kind: **property**; overlap: F-306, F-312, interpreter.md:148; checks: sound (scout).
@@ -346,7 +346,7 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 2. So `NN64`'s `asString`, `asExprString`, `asFloat` and prefix `DOTMINUS` and `NN32`'s `CHOOSE` name helpers. — *the library: native bindings of unsigned types*; kind: **property**; overlap: F-308 (all 100 bindings over these types name helpers), F-305 (`CHOOSE`); checks: sound (scout).
 3. The helpers named and what each answers, `unsignedLongToDouble` ties to even as walk's glue. — kind: **detail**.
 4. The rewrite reads an argument declared `NN64` through the argument transfer (`BuiltinPrimitiveRewriter.java:189`). — *the code generator: builtinPrimitive rewrite*; kind: **detail**; checks: agrees (scout).
-5. A program's own trait `UnsignedLong` takes no transfer (row 886). — *the code generator: builtinPrimitive rewrite*; kind: **defect** (row 886); overlap: F-308 (row 886); checks: row 886 NEGATIVE-VERIFIED (scout).
+5. A program's own trait `UnsignedLong` takes no transfer (R-886). — *the code generator: builtinPrimitive rewrite*; kind: **defect** (R-886); overlap: F-308 (R-886); checks: R-886 NEGATIVE-VERIFIED (scout).
 6. Under walk these keep the glue's values; on the compiled path the prelude's `NN64` printing and prefix `BOXMINUS` move with the helpers. — *the compiled runtime: unsigned numbers*; kind: **property**; overlap: none found; checks: sound (scout).
 7. Five tests. — kind: **tests**; checks: found (scout).
 8. Detail in `rung-natives-unsigned` report. — kind: **pointer**.
@@ -359,8 +359,8 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 1. Under walk, `GCD` and `LCM` on the five integer types, `partitionL` on the fixed widths, `CHOOSE` on `NN64` and `ZZ`, `ZZ`'s `cmp` and `nanoTime` name 18 new helpers, which keep the glue's values and share no state. — *the library: native bindings of integers*; kind: **property**; overlap: F-306 ("seven of the divisors, `ZZ`'s `CHOOSE` and `cmp` (F-314)"), F-305 (`CHOOSE` on `ZZ32`, `ZZ64`, "shares no state"); checks: sound (scout).
 2. It builds P-58, P-70 and P-73. — kind: **pointer**.
 3. Where the helpers stand, and that the fixed widths share one unsigned Euclid's algorithm. — kind: **detail**.
-4. `nanoTime` answers `ZZ64` through a `long`, which the compiled checker reads as `ZZ64` (row 75). — *the checker: native helper typing*; kind: **defect** (row 75); overlap: none found for row 75's subject (the search "row 75" also hits rows 750 to 759); checks: row 75 NEGATIVE-VERIFIED (scout).
-5. `ZZ`'s `CHOOSE` keeps the 1 of walk's former `BigNum.choose` at `k < 0` or `k > n`, where the specification gives 0 (row 887). — *the library: integer division*; kind: **defect** (row 887); overlap: F-316 ("on the four fixed widths `n CHOOSE k` answers 0 for `k < 0` or `k > n`", row 887); checks: row 887 NEGATIVE-VERIFIED (scout).
+4. `nanoTime` answers `ZZ64` through a `long`, which the compiled checker reads as `ZZ64` (R-75). — *the checker: native helper typing*; kind: **defect** (R-75); overlap: none found for R-75's subject (the search "R-75" also hits R-750, R-751, R-752, R-753, R-754, R-755, R-756, R-757, R-758, R-759); checks: R-75 NEGATIVE-VERIFIED (scout).
+5. `ZZ`'s `CHOOSE` keeps the 1 of walk's former `BigNum.choose` at `k < 0` or `k > n`, where the specification gives 0 (R-887). — *the library: integer division*; kind: **defect** (R-887); overlap: F-316 ("on the four fixed widths `n CHOOSE k` answers 0 for `k < 0` or `k > n`", R-887); checks: R-887 NEGATIVE-VERIFIED (scout).
 6. Two tests. — kind: **tests**; checks: found (scout).
 7. Detail in `rung-natives-divisors` report. — kind: **pointer**; checks: its "5. Old against new" heading not checked (scout).
 
@@ -371,10 +371,10 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 
 1. The code generator compiles a trait or object that extends a generic trait at `Any`. — *the code generator: Any static arguments*; kind: **property**; overlap: F-268 (same, same test), compiler.md:84; checks: test found (scout).
 2. It compiles a `try` with a `forbid` clause: an unhandled listed exception is rethrown as a `ForbiddenException` chained to it. — *the code generator: try and forbid*; kind: **property**; overlap: compiler.md:139, F-374 names forbid; checks: test found (scout).
-3. The `finally` clause does not run then (row 890). — *the code generator: try and forbid*; kind: **defect** (row 890); overlap: F-373 (row 890); checks: row 890 NEGATIVE-VERIFIED (scout).
+3. The `finally` clause does not run then (R-890). — *the code generator: try and forbid*; kind: **defect** (R-890); overlap: F-373 (R-890); checks: R-890 NEGATIVE-VERIFIED (scout).
 4. The guard of modifiers admits `test` and `override` (`CodeGen.java:3462-3465`, `fnDeclCompilableModifiers`). — *the code generator: modifiers*; kind: **detail**; checks: stale: `:3462-3465` is a parameter loop; the guard is at `:3469` (cites a thing that moved).
 5. A method declared `test` compiled and ran in one probe, and no test gates it. — *the code generator: modifiers*; kind: **property** (observed once); overlap: none found (searched `TestModifier`); checks: none.
-6. `Bottom`, `Self` or an abbreviated type at that static argument, and a tuple that holds `Any` (row 889), are still refused. — *the code generator: Any static arguments*; kind: **defect** (row 889); overlap: F-268 (row 889); checks: row 889 NEGATIVE-VERIFIED (scout).
+6. `Bottom`, `Self` or an abbreviated type at that static argument, and a tuple that holds `Any` (R-889), are still refused. — *the code generator: Any static arguments*; kind: **defect** (R-889); overlap: F-268 (R-889); checks: R-889 NEGATIVE-VERIFIED (scout).
 7. The `override` modifier compiles (F-400). — kind: **pointer**.
 8. The library's `test stringifyChars` is emitted in F-34's measure, since varargs compile under the one library (F-390). — *the code generator: library declarations*; kind: **pointer**.
 9. F-34 gives what the code generator still refuses. — kind: **pointer**.
@@ -388,7 +388,7 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 
 1. The code generator compiles a block's local functions as closures, recursive and mutually recursive without a mutable cell. — *the code generator: local functions*; kind: **property**; overlap: compiler.md:55-58 (same); checks: sound (scout).
 2. Each is a closure class bound under its name; it reaches itself as `this` and siblings through fields the block sets once before the body runs. — *the code generator: local functions*; kind: **property**; overlap: compiler.md:55-58; checks: sound (scout).
-3. It refuses, after the checker passes, local functions with own static parameters, two of one name, and `atomic` (row 304). — *the code generator: local functions*; kind: **defect** (row 304); overlap: compiler.md:55-58; none in FACTS (searched "row 304"); checks: row 304 NEGATIVE-VERIFIED (scout).
+3. It refuses, after the checker passes, local functions with own static parameters, two of one name, and `atomic` (R-304). — *the code generator: local functions*; kind: **defect** (R-304); overlap: compiler.md:55-58; none in FACTS (searched "R-304"); checks: R-304 NEGATIVE-VERIFIED (scout).
 4. A varargs one stops against the prelude and compiles under the one library (F-390). — *the code generator: local functions*; kind: **property**; overlap: F-390 (varargs under the one library); checks: sound (scout).
 5. By F-34's measure on `dbf4825e0`'s code, once, all nine library declarations that stopped at 'Can't compile LetFn' emit. — *the code generator: library declarations*; kind: **history**; checks: not re-run (scout).
 6. Gated by five tests, their walk guards and three refusal tests. — kind: **tests**; checks: found (scout).
@@ -432,7 +432,7 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 4. P-165 names the getter `x.asRR64`, which no type declares (no row). — *the library: number conversions*; kind: **defect** (no row); overlap: F-324 (`asRR64`); checks: entry says no row (scout).
 5. `RR64`'s power over `AnyIntegral` converts its exponent by `asFloat` around a bare `^` at `ZZ32` on `doublePowInt` (P-162). — *the library: native bindings of RR64*; kind: **property**; overlap: F-327 (powers over `AnyIntegral` call bare bindings); checks: sound (scout).
 6. The mixed powers, floor and ceiling brackets, and `FlatString`'s `=` and `flatConcat` at a `Char` name new helpers that compute as their glue did. — *the library: native bindings of numbers*; kind: **property**; overlap: none found; checks: sound (scout).
-7. `flatConcat` past U+FFFF keeps the low 16 bits (row 872). — *the library: native bindings of strings*; kind: **defect** (row 872); overlap: none found (searched "row 872"); checks: row 872 NEGATIVE-VERIFIED (scout).
+7. `flatConcat` past U+FFFF keeps the low 16 bits (R-872). — *the library: native bindings of strings*; kind: **defect** (R-872); overlap: none found (searched "R-872"); checks: R-872 NEGATIVE-VERIFIED (scout).
 8. `printThreadInfo` at `RR64` is Fortress through `asString`, so a numeral prints as `3.0`. — *the library: native bindings of RR64*; kind: **property**; overlap: F-299 (`printThreadInfo` native over `FlatString`); checks: sound (scout).
 9. F-299 and F-32 give the counts. — kind: **pointer**.
 10. Three tests. — kind: **tests**; checks: found (scout).
@@ -494,9 +494,9 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 
 ### Entries that overlap
 
-- The export check and its abstract members: F-282, F-294 and F-297 (the rule, row 842); F-282, F-286 and F-297 (the library's abstract members, counted 66, 14 and 12); F-282, F-288 and F-294 (row 839); F-287 and F-294 (row 834); F-281, F-282 and F-287 (operators under their declared names).
+- The export check and its abstract members: F-282, F-294 and F-297 (the rule, R-842); F-282, F-286 and F-297 (the library's abstract members, counted 66, 14 and 12); F-282, F-288 and F-294 (R-839); F-287 and F-294 (R-834); F-281, F-282 and F-287 (operators under their declared names).
 - Every operator checked: F-281, F-245, F-81 and F-278.
-- The bound `Any`: F-289 and F-296 (the distance stage's setting, `Shell.java:378`); F-292 and F-296 (`T extends Object` for the prelude's `||`); F-296 and F-291 (row 339, tuple and arrow arguments).
+- The bound `Any`: F-289 and F-296 (the distance stage's setting, `Shell.java:378`); F-292 and F-296 (`T extends Object` for the prelude's `||`); F-296 and F-291 (R-339, tuple and arrow arguments).
 - The distance's components: F-288, F-53 and F-290 (fourteen, `CovariantCollection`, `OneShotFlag`), against "twelve" in F-285, F-287, F-289, F-290 and F-296.
 - `CompilerSystem`: F-292 (23 `.test` files), F-293 (27 programs) and F-321.
 - Written static arguments: F-285, F-59 and F-85 (the library writes them; the fused arm's `cast[\O0\]`).
@@ -505,10 +505,10 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 - The binding counts: F-299 against F-32 (401 live bindings), F-303, F-306, F-307, F-308 (`NN64` 30 or 31) and F-310.
 - "Keeps every value the glue classes gave": F-303, F-306, F-307, F-310, F-311, F-312, F-313, F-314, F-323.
 - Division by zero: F-306, F-308, F-312, F-24 and F-336.
-- `CHOOSE` and divisors: F-314, F-305 and F-316 (row 887).
+- `CHOOSE` and divisors: F-314, F-305 and F-316 (R-887).
 - `asFloat` and `asRR64`: F-311, F-323 and F-324.
-- Code generator at `Any`: F-315 and F-268 (same tests, row 889).
-- Row 886: F-308 and F-313.
+- Code generator at `Any`: F-315 and F-268 (same tests, R-889).
+- R-886: F-308 and F-313.
 
 ### Not settled by the search
 
@@ -519,5 +519,5 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 - F-315, claim 5: a `test` method compiled once in a probe, with no test.
 - F-320, claim 5: F-34's measure on `dbf4825e0` was not re-run.
 - F-321, claim 2, and F-322, claim 3: defects that no ledger row holds; the search found no row for either.
-- F-314, claim 4: row 75's subject could not be told apart by the search, since "row 75" also matches rows 750 to 759.
+- F-314, claim 4: R-75's subject could not be told apart by the search, since "R-75" also matches R-750, R-751, R-752, R-753, R-754, R-755, R-756, R-757, R-758, R-759.
 - F-299: the count 373 of 401 is false today (372 and 402); which bindings moved was not traced.

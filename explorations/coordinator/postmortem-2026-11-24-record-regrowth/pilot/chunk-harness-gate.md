@@ -26,7 +26,7 @@
 ## How the checks were made
 
 - The section was printed with `explorations/coordinator/tools/facts-extract.sh 'section:The harness and the gate'` (one part, 20,690 bytes). Lengths are characters of the entry's line, counted with Python.
-- Each path that an entry names was checked with `[ -e ]`; all 48 exist. Each cited report section was checked by its heading. Each cited ledger row was printed with `facts-extract.sh 'ledger:N'`; every status agrees with its entry (rows 67, 368, 424, 430, 640, 817, 986, 996).
+- Each path that an entry names was checked with `[ -e ]`; all 48 exist. Each cited report section was checked by its heading. Each cited ledger row was printed with `facts-extract.sh 'ledger:N'`; every status agrees with its entry (R-67, R-368, R-424, R-430, R-640, R-817, R-986, R-996).
 - Each entry's key words were grepped in FACTS, POSITIONS, PLAN and the skills' `references/` parts.
 - Cited code lines were read with `sed -n`. No build, suite, stage or test was run.
 - "Kind unstated" under Evidence means: the entry names no test, code line or command and output, only a report; the support itself was checked.
@@ -77,18 +77,18 @@
 ### F-99, "The gate's thread count is pinned in the build file for the two suites ..." (781 characters)
 
 - Scope: pass. Present meaning: pass.
-- Evidence: pass. `build.xml` and row 640 hold it; `interpreter/Driver.java:531-533` gives half the CPUs when `FORTRESS_THREADS` is unset.
+- Evidence: pass. `build.xml` and R-640 hold it; `interpreter/Driver.java:531-533` gives half the CPUs when `FORTRESS_THREADS` is unset.
 
       $ grep -n '<env key="FORTRESS_THREADS"\|<env key="JAVA_FLAGS"' build.xml
       1257:        <env key="FORTRESS_THREADS" value="4"/>
       1258:        <env key="JAVA_FLAGS"
       1508:        <env key="FORTRESS_THREADS" value="4"/>
 
-  Row 640 is `NEGATIVE-BOUNDED`: "overflows a worker thread's stack in 8 of 12 runs under the JVM's default 1 MB thread stacks". `fastTrack` now also pins `FORTRESS_LIBRARY` (`build.xml:1256`), which the entry does not need.
+  R-640 is `NEGATIVE-BOUNDED`: "overflows a worker thread's stack in 8 of 12 runs under the JVM's default 1 MB thread stacks". `fastTrack` now also pins `FORTRESS_LIBRARY` (`build.xml:1256`), which the entry does not need.
 - Comprehension: pass. Ownership: pass. Consistency: pass.
 - Repeats: `tests-running.md:33` ("Each JVM gets 768 MB, a 32 MB stack and `FORTRESS_THREADS=4`, whatever the shell exports. The run steps of the compiled tests get `JAVA_FLAGS=-Xmx4g -Xss64m`"); P-125 (the pin of four threads in `build.xml`); `interpreter.md:157` (half the CPUs); the comment at `build.xml:1215-1229` (the reason, with `TimingRungT`).
 - Disposition: reorganize: leave FACTS. F-107 points to F-99 for testFast's 4 GB; repoint it to `tests-running.md:33`.
-- Where the cut text lives now: the places above, and row 640. `sources.md:113` and `:183` cite this entry by title.
+- Where the cut text lives now: the places above, and R-640. `sources.md:113` and `:183` cite this entry by title.
 
 ### F-100, "`ant compileAll` deletes the caches folders, `default_repository/caches` and `local_repository/caches` ..." (1,059 characters)
 
@@ -166,32 +166,32 @@
 ### F-106, "The native-wrapper generator wraps every method, static or instance ..." (1,047 characters)
 
 - Scope: pass. Present meaning: pass.
-- Evidence: pass, observed and read. `FortressMethodAdapter.java:260-264` skips `<init>`, `<clinit>` and an "unsayable desc"; `SignatureParser.java:52-55` returns true for `'B'`, `'S'` and `'['`. No library file names `systemHelper` (`grep -rn systemHelper Library ProjectFortress/LibraryBuiltin` prints nothing). Row 368 is `NEGATIVE-VERIFIED` and says the same.
+- Evidence: pass, observed and read. `FortressMethodAdapter.java:260-264` skips `<init>`, `<clinit>` and an "unsayable desc"; `SignatureParser.java:52-55` returns true for `'B'`, `'S'` and `'['`. No library file names `systemHelper` (`grep -rn systemHelper Library ProjectFortress/LibraryBuiltin` prints nothing). R-368 is `NEGATIVE-VERIFIED` and says the same.
 - Comprehension: pass. The title is two sentences.
 - Ownership: pass.
 - Consistency: pass, with a gap. F-309 says "`ForeignJava` reads every public method of a helper class"; that is the api reader (`repository/ForeignJava.java:424`, `:471`, `isPublic`). F-106's "private ones too" is the wrapper generator (`FortressTransformer.java:42-53` hands the whole class to `FortressMethodAdapter`). The two agree, but neither says the other's scope, so a reader can take them for a conflict.
 - Repeats: `compiler.md:129` holds the rule: "The wrapper generator wraps every method of a class that it is given, the private methods too. If a type has no Fortress counterpart, it fails the whole import. So give every method of a helper class a signature that maps to Fortress, also a private method." Not in the skill: the skips (constructors, static initializers, `byte`, `short`, arrays) and the `systemHelper` example.
-- Disposition: reorganize. Add the skips to `compiler.md:129`, then leave FACTS; row 368 holds the refusal.
-- Where the cut text lives now: `compiler.md:129`; row 368; `rung-default-rendering/REPORT.md`, "The repair round".
+- Disposition: reorganize. Add the skips to `compiler.md:129`, then leave FACTS; R-368 holds the refusal.
+- Where the cut text lives now: `compiler.md:129`; R-368; `rung-default-rendering/REPORT.md`, "The repair round".
 
 ### F-107, "Three heaps run the interpreter, and a gated test can pass at two of them and die at the third." (891 characters)
 
 - Scope: pass. Present meaning: pass.
-- Evidence: pass, observed. The values hold: `bin/fortress:28-29` (`-Xmx256m  -Xss32m`), `build.xml:141` (`junitMem` 768m), `env.sh:8` (`-Xmx4g -Xss64m`), `bin/run:33-34` (`-Xmx1536m`). Row 67 is `NEGATIVE-VERIFIED` and holds the 2M-element array.
+- Evidence: pass, observed. The values hold: `bin/fortress:28-29` (`-Xmx256m  -Xss32m`), `build.xml:141` (`junitMem` 768m), `env.sh:8` (`-Xmx4g -Xss64m`), `bin/run:33-34` (`-Xmx1536m`). R-67 is `NEGATIVE-VERIFIED` and holds the 2M-element array.
 - Comprehension: pass. Ownership: pass. Consistency: pass.
 - Repeats: `interpreter.md:156`, nearly whole: "If `JAVA_FLAGS` is not set, `bin/fortress` uses `-Xmx256m -Xss32m`. Your setup gives a 4 GB heap, and the test harness uses 768 MB. A test can pass at two of these heaps and die at the third. If you claim that a run fails near a memory limit, measure the claim at 256 MB". `tests-running.md:33` holds testFast's 4 GB. Not in the skill: a compiled run's 1536 MB from `bin/run`.
 - Disposition: reorganize. Move the `bin/run` sentence into `compiler.md`'s part on running, then leave FACTS.
-- Where the cut text lives now: `interpreter.md:156`; `tests-running.md:33`; row 67; `rung-int-semantics-walk/REPORT.md` sections 3 and 4.4. `sources.md:116` and `:182` cite this entry by title.
+- Where the cut text lives now: `interpreter.md:156`; `tests-running.md:33`; R-67; `rung-int-semantics-walk/REPORT.md` sections 3 and 4.4. `sources.md:116` and `:182` cite this entry by title.
 
 ### F-108, "The interpreter's overload-ambiguity message names its two declarations in an order that is not a property of the program." (712 characters)
 
 - Scope: pass. Present meaning: pass.
-- Evidence: pass, observed (`rung-wrap-operators/JUDGE.md` sections 3 to 5 exist). Row 430 is `NEGATIVE-VERIFIED`: "it varies from run to run, and with the JVM's flags and the library's contents".
+- Evidence: pass, observed (`rung-wrap-operators/JUDGE.md` sections 3 to 5 exist). R-430 is `NEGATIVE-VERIFIED`: "it varies from run to run, and with the JVM's flags and the library's contents".
 - Comprehension: pass. Ownership: pass.
-- Consistency: fail, with the skill. `interpreter.md:109`: "On one core, the order is fixed for a given library, but a library edit can change it." F-108: "The three were always set together, so which of them fixes the order is not known." The skill names one of the three flags as the cause; the entry and row 430 do not.
-- Repeats: `interpreter.md:109` (with the overstatement above) and row 430.
+- Consistency: fail, with the skill. `interpreter.md:109`: "On one core, the order is fixed for a given library, but a library edit can change it." F-108: "The three were always set together, so which of them fixes the order is not known." The skill names one of the three flags as the cause; the entry and R-430 do not.
+- Repeats: `interpreter.md:109` (with the overstatement above) and R-430.
 - Disposition: reorganize. Correct `interpreter.md:109` to the three flags, then leave FACTS. `sources.md:164` gives F-108 as the source of that skill line, so repoint it to the JUDGE sections.
-- Where the cut text lives now: `interpreter.md:109`; row 430; `rung-wrap-operators/JUDGE.md` sections 3 to 5.
+- Where the cut text lives now: `interpreter.md:109`; R-430; `rung-wrap-operators/JUDGE.md` sections 3 to 5.
 
 ### F-109, "Two gated walk tests are refused by the compiler until the switch-over ..." (541 characters)
 
@@ -303,11 +303,11 @@
 
 - Scope: pass. `FileTests.java:814-819` gives `tennisRanking` its three files.
 - Present meaning: pass. It is bound to the code of `4445d848b` (2026-11-07), and batch 36's gather printed the same line on its merged build (`climb-batch-36/RECORD.md:78`: "the driver's last line, 'demos: 52 run, 52 reached their end'").
-- Evidence: pass, a command and its output. Rows 986 and 817 are both `NEGATIVE-BOUNDED` and agree.
+- Evidence: pass, a command and its output. R-986 and R-817 are both `NEGATIVE-BOUNDED` and agree.
 - Comprehension: pass. Ownership: pass, though "a batch that changes walk or its library runs them again (P-79)" copies a rule.
 - Consistency: pass.
 - Repeats: `tests-running.md:58-63` (the driver, how to print it, when to run it, its last line, what "reach their end" means); P-79 (the demos are kept running).
-- Disposition: reorganize. Keep the fact with its exceptions (`Generator2Demo`'s overflow, row 986; `trips.fss` refused by the checker, row 817), and point to `tests-running.md` for the driver and to P-79 for the rule. P-79 and PLAN cite F-283.
+- Disposition: reorganize. Keep the fact with its exceptions (`Generator2Demo`'s overflow, R-986; `trips.fss` refused by the checker, R-817), and point to `tests-running.md` for the driver and to P-79 for the rule. P-79 and PLAN cite F-283.
 - Where the cut text lives now: `tests-running.md`, "Outside the gate"; P-79; `rung-team-demos/REPORT.md` sections 3 and 13.
 
 ### F-295, "The distance stage counts each api's own errors and crashes ..." (706 characters)
@@ -331,7 +331,7 @@
 
   The probe does not say whether those two compiles were cold; a rewriter states both lines as measured.
 - Present meaning: pass. "Measured once, on `832f7d0d91`'s code" bounds it.
-- Evidence: pass. The section exists (`probe-y.md:125`), and row 996 (`NEGATIVE-VERIFIED`) agrees.
+- Evidence: pass. The section exists (`probe-y.md:125`), and R-996 (`NEGATIVE-VERIFIED`) agrees.
 - Comprehension: pass. Ownership: pass. Consistency: pass.
 - Disposition: reword. Bound the equal compiles to the base build's code, and add the 16 of 312. The meaning, that the tests and not the bytes show a change left the prelude alone, holds and grows.
 - Where the cut text lives now: nothing need be cut beyond the 590 and the 18 of 312, which `probe-y.md` section 6 holds.
@@ -362,7 +362,7 @@
 
 These are not entries of the section, but a consolidation that moves text into the skill meets them.
 
-- `fortress-repo`'s `interpreter.md:109` says "On one core, the order is fixed for a given library". The evidence behind it (F-108, row 430) holds three flags set together, of which one sets the core count; which one fixes the order is not known.
+- `fortress-repo`'s `interpreter.md:109` says "On one core, the order is fixed for a given library". The evidence behind it (F-108, R-430) holds three flags set together, of which one sets the core count; which one fixes the order is not known.
 - `build-and-caches.md:113` names two caches folders that `ant compileAll` keeps or empties, and `:114` says that `ant cleanCache` "deletes both folders". `build.xml` handles three: `default_repository/caches`, `default_repository/caches-one` and `local_repository/caches` (`build.xml:43`, `:47`, `:51`, `:369-382`, `:890-892`).
 - `tests-running.md:24` says "the specification's 130 extracted examples". 135 are extracted; `ant testSpecData` runs 130.
 - `sources.md` cites several entries of this section by titles that FACTS no longer holds. For example `grep -c "deletes a tracked file" explorations/coordinator/FACTS.md` prints 0 (cited at `sources.md:46`, `:70`), and so does `grep -c "and sourcing .env.sh"` (cited at `:145`). A consolidation that moves these entries out must repoint those lines in any case.

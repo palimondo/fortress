@@ -19,7 +19,7 @@ The worker's runs are cited in its REPORT.md ("The tests: failing on the base, p
 
 ## Points the gather carries (reversible; they do not hold the push)
 
-- A reserved point, which the worker reported (REPORT.md, "A program that loads today and is refused after"): `ProjectFortress/tests/CoercionOverloadRungC.fss:6`, a revival test, loads on the base and is refused at load after the strike (the Meet Rule against the library's array `+`, `Library/FortressLibrary.fss:4969`). It is respelled `excludes { Narrow, String, Number }`. This follows from P-160's opening of `Number` itself, not from how the rung did it. Its checker half is row 918 (`tests/NumberOpenTraitPlusBesideArrayWalk.fss`).
+- A reserved point, which the worker reported (REPORT.md, "A program that loads today and is refused after"): `ProjectFortress/tests/CoercionOverloadRungC.fss:6`, a revival test, loads on the base and is refused at load after the strike (the Meet Rule against the library's array `+`, `Library/FortressLibrary.fss:4969`). It is respelled `excludes { Narrow, String, Number }`. This follows from P-160's opening of `Number` itself, not from how the rung did it. Its checker half is R-918 (`tests/NumberOpenTraitPlusBesideArrayWalk.fss`).
 - Eight respelled lines of the team tests `tests/testRR32.fss:67-75` and `tests/expTest.fss:22,24`, within the brief's list.
 - `Specification/appendices/changes.tex:3772-3778` ("The type of an integer numeral") is made false; the gather corrects it, as the worker lists.
 

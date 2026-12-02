@@ -2,7 +2,7 @@
 
 *Gather's note (climb batch 6.5b, 2026-09-29): the rows this file numbers provisionally are the ledger's 528 (519, the compiled prelude's `RR32` without `=`), 529 (520, the compiled `RR32` with `RR32` answering `RR64`), 530 (521, the integer-power natives) and 531 (522, `String`'s `avFlat`); the recommended row on `ReflectiveQuickCheckTest`'s run time is 532. The `numbers.tex` citations of `FACTS.md` named in section 8 are re-anchored at the fold.*
 
-**Verdict: approved, with three required corrections** (section 12). The claim holds. `RR32` is a sibling of `RR64` under `Number` in the one library. `RR64` converts from it by `coerce(x: RR32)`. `RR32`'s natives take the `RR32` they read, which closes row 435. The recorded failure exists and is honest. The corrections are to the record's words, not to the library.
+**Verdict: approved, with three required corrections** (section 12). The claim holds. `RR32` is a sibling of `RR64` under `Number` in the one library. `RR64` converts from it by `coerce(x: RR32)`. `RR32`'s natives take the `RR32` they read, which closes R-435. The recorded failure exists and is honest. The corrections are to the record's words, not to the library.
 
 I did not write this work. I read the diff line by line (`git diff 382b9fe7f...HEAD`), re-ran the rung's gated tests on the edit and on a copy of the base, and wrote 11 probe programs of my own. Each ran under walk on the edit, and where it matters on the base; the construct-level ones also ran on the compiled path. They are under `explorations/compile-ladder/rung-rr32-sibling/probes/skeptic/`.
 
@@ -15,7 +15,7 @@ Machine for every capture: nproc 4, Intel(R) Xeon(R) Processor @ 2.10GHz, 2100.0
   - `tmp/skbase`, a `git archive` of the base's `bin/`, `Library/` and `ProjectFortress/LibraryBuiltin/`, with this worktree's `build/` and `third_party/` linked in (`base`).
 - The base tree needs `FORTRESS_AUTOHOME` set to it. Without it the interpreter resolves the linked `build/` to the worktree, and reads the edit's library (`ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java`, `fortressAutoHome`, the `getCanonicalPath` of the class path's `../ProjectFortress`).
   - My first base run of `SkOps` did exactly that, and printed the edit's answers.
-  - The script now sets it. Every base capture committed here was taken after the fix, and each shows row 435's `InterpreterBug` or the base's own values where the edit differs.
+  - The script now sets it. Every base capture committed here was taken after the fix, and each shows R-435's `InterpreterBug` or the base's own values where the edit differs.
 - `probes/skeptic/sk-comp.sh` compiles and runs one program on the compiled path. It uses a private cache seeded from `tmp/sk-libcache`, which `probes/skeptic/sk-libcache.sh` built in the brief's library order (`probes/skeptic/sk-libcache-build.txt`, 12:58 to 13:00 UTC). The compiled world reads none of the rung's files, so that cache serves the edit and the base alike.
 
 ## 2. The provenance block
@@ -68,7 +68,7 @@ The edit does what the report says, and only that:
 The specification is applied rightly:
 - **Mutual exclusion.** `types-vals-vars.tex:536` excludes an `RR32` that is also an `RR64`.
 - **Mixed operands.** `conversions-coercions.tex:904-912` computes an `RR32` with an `RR64` by `RR64`'s declaration after a coercion from `RR32`, and two `RR32` values by `RR32`'s own.
-- **The coercion contexts.** They are `:115-122`: variable declarations, arguments, and bodies with declared return types. Walk converts at the first two and at assignment. It does not convert at the third (row 387; section 9).
+- **The coercion contexts.** They are `:115-122`: variable declarations, arguments, and bodies with declared return types. Walk converts at the first two and at assignment. It does not convert at the third (R-387; section 9).
 - **`widens`.** Its deferral follows answer 8.
 - **The integer power.** With `MultiplicativeRing[\T\]`'s `^(self, other:AnyIntegral): T` (`Library/FortressLibrary.fss:354-355`), an `RR32`'s integer power answers an `RR32`, which the edit gives for every integral type of exponent (section 10).
 
@@ -129,7 +129,7 @@ The FACTS lines are true as written, with the one sentence about the compiler li
 - `FortressLibrary.fsi:282`, `:291-296`;
 - `.fss:359`, `:367`, `:370`, `:387-392`.
 
-The ledger notes cite existing rows (435, 434, 430, 387) and number the new ones provisionally from 519 without renumbering anything. They cite captures that exist and are tracked; I ran the prefix's tracked-path check over every path in the carried REPORT and record texts, and it printed nothing.
+The ledger notes cite existing rows (R-435, R-434, R-430, R-387) and number the new ones provisionally from 519 without renumbering anything. They cite captures that exist and are tracked; I ran the prefix's tracked-path check over every path in the carried REPORT and record texts, and it printed nothing.
 
 Two things are missing from the record.
 - **The fold's re-anchoring list is incomplete (correction 2).**
@@ -138,29 +138,29 @@ Two things are missing from the record.
     - "The one library's number tower is flat" (`FACTS.md:116`) cites `numbers.tex:362-363`, now `:369-370`.
     - "The specification states the integer rules of 2026-09-22 and 2026-09-24, the coercion example with the exclusions its definition needs, and the rational type's library algebra" (`FACTS.md:151`) cites `:92-94`, `:145-147` and `:217-224`, now `:99-101`, `:152-154` and `:224-231`.
   - I checked each map against `git show 382b9fe7f:Specification/basic-lib/numbers.tex`; the texts are identical.
-- **A precision for the reader of the FACTS entry: walk converts an `RR32` at a variable, a field, an assignment and an argument, not at a body whose return type is `RR64`.** This is row 387 (section 9). The entry's words ("bound to an `RR64` variable or parameter converts") are true as written, so this is a recommended note, not a correction.
+- **A precision for the reader of the FACTS entry: walk converts an `RR32` at a variable, a field, an assignment and an argument, not at a body whose return type is `RR64`.** This is R-387 (section 9). The entry's words ("bound to an `RR64` variable or parameter converts") are true as written, so this is a recommended note, not a correction.
 
 ## 9. The three homes
 
 I ran each test myself.
-- **Row 435, and the subtype: home 1.** `RR32SiblingRungV` passes on the edit, and so does `RR32MixedRungF`. Both fail on the base (section 3).
-- **The integer-power natives, provisional row 521: home 1.** `RR32SiblingRungV.fss:42` covers `a^w` and `:54` covers `a^2.5`. Both pass on the edit.
-- **Row 519: home 2, and the harness treats it as expected to fail.**
+- **R-435, and the subtype: home 1.** `RR32SiblingRungV` passes on the edit, and so does `RR32MixedRungF`. Both fail on the base (section 3).
+- **The integer-power natives, provisional R-521: home 1.** `RR32SiblingRungV.fss:42` covers `a^w` and `:54` covers `a^2.5`. Both pass on the edit.
+- **R-519: home 2, and the harness treats it as expected to fail.**
   - The files are `library_tests/XXXRR32EqualityRungV.fss` with `XXXRR32EqualityRungV.test` (`run`, `run_out_contains=PASS`) and `RR32EqualityRungVLink.test` (`link`). `FileTests.java:932` reads `shouldFail` from the `.test` file's name, so the link test must pass and the run test must fail. [Climb batch 6.5b's review: with `run_out_contains=PASS` the harness fails the placed run test outright, since an unmet check fails a run test before `shouldFail` is read (`FileTests.java:583-590`), and the gate went red on it; the key is now `run_out_contains=REACHED` (`explorations/compile-ladder/climb-batch-6.5b/JUDGE-review.md`).]
   - It is compiled and fails today: `REACHED`, then `java.lang.AbstractMethodError`, `run rc=1` (`probes/skeptic/gated/XXXRR32EqualityRungV.comp.txt`).
   - The worker's local fix shows it going red (`probes/comp/XXXRR32EqualityRungV.localfix.txt` prints `PASS`). [The red was shown on the program's output, not through the harness; the harness verdicts are `explorations/compile-ladder/climb-batch-6.5b/repair-review-tests/junit-placed.txt` and `junit-localfix.txt`.]
   - The same form is batch N's (`compiler_tests/XXXNumeralBeyondWidthMax.test`, `NumeralBeyondWidthMaxLink.test`) and rung B's (`library_tests/ClauseBindingRungBLink.test`).
   - `library_tests/` runs in `testFast`, through `LibraryJUTest` (`build.xml:960`, `:972`).
-- **Row 520: home 3.** The captures are `probes/comp/RR32Comp.comp.txt` and `RR32Comp3.comp.txt`. The report states that the specification is silent and shows the passage: the example's declarations "might look something like this", `conversions-coercions.tex:876`.
+- **R-520: home 3.** The captures are `probes/comp/RR32Comp.comp.txt` and `RR32Comp3.comp.txt`. The report states that the specification is silent and shows the passage: the example's declarations "might look something like this", `conversions-coercions.tex:876`.
   - I read `opr-overview.tex` for the arithmetic operators. It says that they are "supported by ... floating-point types", and nowhere which type an `RR32` operation answers. So I agree that it is silent.
   - My probes add four operators to the row's evidence (section 10).
-- **Row 522: home 2.** `XXXStringAvFlatRungV` fails today with "8.0 : RR64 =/= 8.0 : RR32" (`gated/XXXStringAvFlatRungV.edit.txt:3`).
+- **R-522: home 2.** `XXXStringAvFlatRungV` fails today with "8.0 : RR64 =/= 8.0 : RR32" (`gated/XXXStringAvFlatRungV.edit.txt:3`).
   - The specification settles it: `numbers.tex:46` gives no coercion into `RR32`, and `conversions-coercions.tex:121-122` makes a body with a declared return type a coercion context.
   - `LongStringTests.fss:107` asserts `avFlat` only in a `test` declaration, `statsTest` (`:100`), which `run()` does not call, as the record says.
-- **Row 387, a new instance of an existing row: already home 2.** It is one of my findings, not one of the worker's.
+- **R-387, a new instance of an existing row: already home 2.** It is one of my findings, not one of the worker's.
   - `retR64(x: RR32): RR64 = x` answers `1.5 : RR32` under walk (`probes/skeptic/SkCtx.edit.txt:2`, `SkDiffW.edit.txt:21`) and `RR64` compiled (`SkDiffC.comp.txt:24`).
   - Before the edit this was type-correct, because an `RR32` was an `RR64` (`SkCtx.base.txt:2`). Now an `RR64`-declared function answers a value that is not an `RR64`.
-  - It is row 387's defect, since walk's return check is switched off (`Simple_fcn.java:45`), and its gated home already exists: `ProjectFortress/tests/XXXCoercionReturnRungC.fss`. So it needs no new test, only a note on row 387 (recommended rows).
+  - It is R-387's defect, since walk's return check is switched off (`Simple_fcn.java:45`), and its gated home already exists: `ProjectFortress/tests/XXXCoercionReturnRungC.fss`. So it needs no new test, only a note on R-387 (recommended rows).
 
 ## 10. The differentials
 
@@ -168,7 +168,7 @@ These are my own programs, run at one thread: the rung touches no mutable state,
 
 **Walk, edit against base.**
 - **`SkOps`: 47 expressions, `rc=0` on the edit.**
-  - Its base run ends at line 24, `a DOT f`, with row 435's `InterpreterBug` (`SkOps.base.txt:25`). Lines 1-23 match the edit except for line 14: `a^(-1)` is `0.6666666666666666 : RR64` on the base and `0.6666667 : RR32` on the edit (`SkOps.base.txt:15`, `SkOps.edit.txt:15`).
+  - Its base run ends at line 24, `a DOT f`, with R-435's `InterpreterBug` (`SkOps.base.txt:25`). Lines 1-23 match the edit except for line 14: `a^(-1)` is `0.6666666666666666 : RR64` on the base and `0.6666667 : RR32` on the edit (`SkOps.base.txt:15`, `SkOps.edit.txt:15`).
   - On the edit:
     - `a =/= f` is `true` and `a =/= 1.5` is `false`, by the library's `opr =/=(a:Any, b:Any) = NOT (a=b)` (`Library/FortressLibrary.fss:98`) over `Number`'s `=`;
     - `a = (3/2)` and `(3/2) = a` are `true`;
@@ -176,7 +176,7 @@ These are my own programs, run at one thread: the rung touches no mutable state,
     - `n = n`, `n CMP a` and `n MIN a` for a NaN `n` give `false`, `Unordered` and `NaN : RR32`.
 - **`SkCtx`: a variable, an assignment, a field and an array element of type `RR64` each convert an `RR32` on the edit, where the base kept it an `RR32` as a subtype** (`SkCtx.edit.txt:5,6,15` against `SkCtx.base.txt:5,6,15`).
   - `SUM[\RR32\]`, `PROD[\RR32\]` and `BIG MAX[\RR32\]` answer `RR32` on both.
-  - A body declared `RR64` does not convert (row 387, section 9).
+  - A body declared `RR64` does not convert (R-387, section 9).
 - **`SkBound64`: `bound64[\T extends RR64\](a)` answers `1.5 : RR64` on the edit and `1.5 : RR32` on the base.**
 - **`SkAddZZ64`, `SkZZ64Add`, `SkAddQQ` and `SkAddNN32` end with the same overload failure on both trees.** No coercion goes from `ZZ64`, `QQ` or `NN32` into `RR64` (answer 8), and none goes into `RR32`. This is the specification's answer (`numbers.tex:46-49`), and the edit does not change it.
 - **`SkPow`: `a^0`, `a^(-2)`, `a^(big(3))`, `a^(unsigned(2))` and `a^(widen(unsigned(2)))` answer `RR32` on the edit and `RR64` on the base.**
@@ -190,18 +190,18 @@ These are my own programs, run at one thread: the rung touches no mutable state,
   - `m: RR64 := f; m := a` gives `RR64` on both.
   - `num(a)`, with a `Number` parameter, keeps an `RR32` on both.
 - **Divergence 1.** `a - b`, `a MAX b`, `SQRT a` and `a^2` answer `RR32` under walk and `RR64` compiled (`SkDiffW.edit.txt:2,7,16,25`, `SkDiffC.comp.txt:5,10,19,28`).
-  - The cause is row 520's: the prelude's `RR32` declares no arithmetic.
-  - The specification is silent on the declarations a library carries on `ℝ32` (outcome 3; `conversions-coercions.tex:876`). Home 3, row 520.
+  - The cause is R-520's: the prelude's `RR32` declares no arithmetic.
+  - The specification is silent on the declarations a library carries on `ℝ32` (outcome 3; `conversions-coercions.tex:876`). Home 3, R-520.
 - **Divergence 2.** `retR64(a)` answers `RR32` under walk and `RR64` compiled (`SkDiffW.edit.txt:21`, `SkDiffC.comp.txt:24`).
-  - The specification settles it against the interpreter (outcome 2): `conversions-coercions.tex:121-122`. It is row 387.
+  - The specification settles it against the interpreter (outcome 2): `conversions-coercions.tex:121-122`. It is R-387.
 - **Divergence 3.** `a MINMAX f` answers `(1.5, 3.0)` as `RR64` under walk (`probes/expr-all/XAll.edit.txt`), and does not compile: the prelude declares `MINMAX` on the integer types only (`SkMinMaxC.comp.txt:4-10`).
-  - The specification's operator overview does not name `MINMAX`, so it is silent (outcome 3). It is the same prelude gap as row 520's.
+  - The specification's operator overview does not name `MINMAX`, so it is silent (outcome 3). It is the same prelude gap as R-520's.
 
 **One more check, on a timeout.** I ran `ReflectiveQuickCheckTest` on base and edit side by side, from 13:12:17 UTC, at load 4.51. It takes 146 s on the base and 148 s on the edit, with identical output (`probes/skeptic/rqc/`). The worker's pass took 581 s in base A and 173 s in base B, timed out in the edit pass, and took 261 s on its rerun. So the 600-second timeout was the box's load, as the report says. By rung D's rule it is a ledger row, and none was opened (recommended rows).
 
 ## 11. The failure-mode question
 
-The rung turns row 435's loud failures into computed values. Where an `RR32` meets another number, `InterpreterBug: getRR32 not implemented for ...` becomes an `RR64` result: `a + 2.5` is `4.0`, `a = 1.5` is `true`, `a CMP f` is `LessThan`.
+The rung turns R-435's loud failures into computed values. Where an `RR32` meets another number, `InterpreterBug: getRR32 not implemented for ...` becomes an `RR64` result: `a + 2.5` is `4.0`, `a = 1.5` is `true`, `a CMP f` is `LessThan`.
 - Each value is what the specification's example computes, an `RR32` converted and combined by `RR64`'s declaration.
 - The one bit of diagnosability lost is a stack trace that only ever reported an interpreter defect.
 
@@ -242,9 +242,9 @@ The landed text says what each decision says:
 
 ## 14. Rows the rung meets that it does not cite
 
-**Row 454** (a radix-point numeral at an `RR32` binding is refused on both paths against the one library). The rung does not change it: `a: RR32 = 1.5` is still refused under walk.
+**R-454** (a radix-point numeral at an `RR32` binding is refused on both paths against the one library). The rung does not change it: `a: RR32 = 1.5` is still refused under walk.
 - The new compiled expected failure `library_tests/XXXRR32EqualityRungV.fss:7-9` writes `a: RR32 = 1.5` on the compiled prelude's `coerce(x: FloatLiteral)` (`CompilerBuiltin.fss:993`).
-- At the switch-over that line is refused with the rest of row 454's cases, and the run test then fails for a reason that is not row 519's. That belongs in row 519's note (recommended rows).
+- At the switch-over that line is refused with the rest of R-454's cases, and the run test then fails for a reason that is not R-519's. That belongs in R-519's note (recommended rows).
 
 ## 15. Stops
 

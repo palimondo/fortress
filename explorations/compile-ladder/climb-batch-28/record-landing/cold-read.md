@@ -7,7 +7,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 ### 1. F-53, "At the last landed gate, climb batch 28's, the distance ..."
 
 - **Established:** At the newest landed gate, which is climb batch 28's, the distance to the switch-over is 0 and the checker count is 0. The distance is the number of distinct errors the compiled checker finds over 14 components of the one library: twelve apis with their twelve components, plus `CovariantCollection` and `OneShotFlag`, which `List` imports. The distance runs every checker stage on each component even when an earlier stage failed. It classes its errors by root cause, and it now checks `value object Char` to its end with no crash. The checker count covers only the `FortressLibrary` component and the apis it imports, and each unit stops at its first failing stage. Its run ends clean, which reads as 0, and nothing crashes.
-- **Conditions:** The values hold for the newest landed gate. A rise in either number is reported but does not turn the gate red by itself. The count stage can still turn the gate red on the faults that F-66 lists, for example a crash that no rung listed. Ledger row 731 is a checker gap: a `SUM`-like big operator with no static argument written is refused. The library's text avoids that form, so the gap stays open for user programs and the team's demos.
+- **Conditions:** The values hold for the newest landed gate. A rise in either number is reported but does not turn the gate red by itself. The count stage can still turn the gate red on the faults that F-66 lists, for example a crash that no rung listed. Ledger R-731 is a checker gap: a `SUM`-like big operator with no static argument written is refused. The library's text avoids that form, so the gap stays open for user programs and the team's demos.
 - **Consequence:** A rung measured by either number starts from the newest landed gate's tables: `climb-batch-<N>/gate/distance.txt`, `checker-count.txt` and `compile-ladder/gate/distance-sites.tsv`. The sites file is empty now, so any site a rung adds is new.
 - **Evidence:** `tools/checker-count/run.sh`; F-288, F-54, F-334, F-285, F-233, P-39; the `coordinator` skill's `references/batch.md`, "The checker count and the distance".
 - **Could not resolve:**
@@ -32,7 +32,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 ### 3. F-331, "The integer types convert by checked `as…` getters that raise `IntegerOverflow` ..."
 
 - **Established:** `ZZ32`, `ZZ64`, `NN32`, `NN64` and `ZZ` each have the getters `asZZ32`, `asZZ64`, `asNN32`, `asNN64` and `asZZ`, which give 25 in all. Each one keeps the value or raises `IntegerOverflow`. Of the 25, 5 are identities, 7 equal coercions and 13 can raise. Of those 13, 8 are written in Fortress and 5 are bare helper bindings. `bitsAsNN32`, `bitsAsNN64`, `bitsAsZZ32` and `bitsAsZZ64` equal `unsigned` and `signed`. `narrow`, `widen`, `signed`, `unsigned` and `big` keep the bits and are declared on every type where they apply. `ZZ` has only `big`. `IntLiteral`'s 8 conversions and comparisons are Fortress over its `asZZ`.
-- **Conditions:** Under walk, no conversion is reached through a coercion. Until the switch-over, the compiled prelude has only 8 of the 25 getters and no `big` (row 349).
+- **Conditions:** Under walk, no conversion is reached through a coercion. Until the switch-over, the compiled prelude has only 8 of the 25 getters and no `big` (R-349).
 - **Consequence:** `narrow(z)` on a `ZZ` finds no declaration, so write `z.asZZ32`. Use an `as…` getter for a checked conversion and the low-bits names for bit-keeping.
 - **Evidence:** The tests `tests/IntegerConversionsWalk`, `tests/IntLiteralTextWalk`, `compiler_tests/IntegerConversionHelpersCompiled` and `compiler_tests/XXXZZNarrowRungP`; F-299 counts the bindings; `rung-integer-conversions/REPORT.md`.
 - **Could not resolve:**
@@ -59,7 +59,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
   - `FortressRR64ArrayStore`, a `double[]`.
 
   Walk's loader answers each `arrayOps` name with its own `ArrayOps$<name>` over `JavaArrayStoreObject` (an `AtomicArray`) or over `JavaRR64ArrayStoreObject` (a `double[]`). It refuses at load a name that has no operation.
-- **Conditions:** A second initialisation of an element is ignored by walk's store and by `FortressArrayStore` (row 466). The two RR64 stores instead write it and answer `true`, as the old glue did. `PrimImmutableRR64Array` waits on P-84 and P-85.
+- **Conditions:** A second initialisation of an element is ignored by walk's store and by `FortressArrayStore` (R-466). The two RR64 stores instead write it and answer `true`, as the old glue did. `PrimImmutableRR64Array` waits on P-84 and P-85.
 - **Consequence:** Under walk, arrays keep walk's `AtomicArray`, so walk's transactions still see array writes. An `arrayOps` name with a typo stops the load.
 - **Evidence:** The tests `tests/ArrayStoreWalk`, `ArrayStoreRR64Walk`, `ArrayInitOnceWalk` and `ArrayOpsMisspeltWalk`, and `compiler/runtimeValues/ArrayStoreJUTest`; `rung-array-store/REPORT.md`.
 - **Could not resolve:**
@@ -72,7 +72,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 ### 6. F-334, "The compiled checker orders a call's candidates ... by a linear extension of their partial order ..."
 
 - **Established:** The checker now orders three things by a linear extension of their partial order, comparing each pair once: a call's candidates, a coercion's candidates and a trait's ancestors. `scala_src/useful/PartialOrder.scala` provides `minimal` and `linear`, which `Functionals.scala`, `CoercionOracle.scala` and `Formula.scala` use. A call with 32 or more candidates no longer stops the checker.
-- **Conditions:** When several candidates tie as most specific, the checker keeps the first minimal one in the call's order of overloadings. That order depends on the build as well as on the program (row 935). On the one library, the results equal those of the sort this change replaced. The distance stage checks `value object Char` to its end (`#crash none`).
+- **Conditions:** When several candidates tie as most specific, the checker keeps the first minimal one in the call's order of overloadings. That order depends on the build as well as on the program (R-935). On the one library, the results equal those of the sort this change replaced. The distance stage checks `value object Char` to its end (`#crash none`).
 - **Consequence:** Do not rely on which candidate wins a tie: it can change from build to build. The change costs the count stage about 5 to 12 %, which P-148's measure calls small.
 - **Evidence:** The tests `compiler_tests/PartialOrderCandidatesCompiled`, `compiler_tests/TieAmongMostSpecificCompiled` and `PartialOrderJUTest`, and the distance stage; the rung's runs of its base and its change; `rung-checker-partial-order/REPORT.md` sections 1, 2, 6 and 8.
 - **Could not resolve:**
@@ -92,7 +92,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 - **Conditions:** On the compiled path:
   - `abort` throws `TransactionAbortException` inside a transaction and does nothing outside one.
   - `printTaskTrace` prints one line `Task: <class>` for each task, from the current task to the primordial one.
-  - `Thread`'s four raise `FailCalled` "spawn is not compiled yet" until `spawn` compiles (row 82).
+  - `Thread`'s four raise `FailCalled` "spawn is not compiled yet" until `spawn` compiles (R-82).
 - **Consequence:** Compiled code cannot use threads yet. Under walk, threads behave as before.
 - **Evidence:** The tests `tests/RuntimeOwnOperationsWalk` and `compiler_tests/RuntimeOwnOperationsCompiled`; `rung-runtime-threads/REPORT.md` section 1.
 - **Could not resolve:**
@@ -131,10 +131,10 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 
 - **Established:** The overloading checker's three loops (the top-level set, a trait's provided methods, and their overriding return types) admit every operator through `isCheckedName`. The export check also reads every operator, each under its declared name only. With all operators checked, the distance and the count are 0 with no crash. So the distance stage is the full check of F-245.
 - **Conditions:** The open rows:
-  - An on-demand import adds an api's declarations once and leaves out the names its `except` lists. But the check still reads an on-demand api's declaration of a name that the component imports by name from another api (row 813).
-  - An `except` that lists an operator leaves that operator imported, on both paths (row 814).
+  - An on-demand import adds an api's declarations once and leaves out the names its `except` lists. But the check still reads an on-demand api's declaration of a name that the component imports by name from another api (R-813).
+  - An `except` that lists an operator leaves that operator imported, on both paths (R-814).
 
-  Outside its trait, a self type whose `comprises` lists types at a `where`-clause variable is read as the trait type. This is why `AnyList`'s `||` is checked. Such a program still stops in the code generator where a listed generic type gives a member's body (row 812).
+  Outside its trait, a self type whose `comprises` lists types at a `where`-clause variable is read as the trait type. This is why `AnyList`'s `||` is checked. Such a program still stops in the code generator where a listed generic type gives a member's body (R-812).
 - **Consequence:** A new symbolic operator overload in the library is checked like any other. Do not rely on `except` to drop an operator. Use `import A.{...} except { name }` only for identifiers.
 - **Evidence:** `OverloadingChecker.scala:766-773`; `TypeAnalyzer.selfComprised`. The tests are `compiler_tests/XXXSymbolicOperatorOverloadUnrelated`, `ComprisesWhereFunctionalMethodChecker`, `XXXComprisesWhereFunctionalMethodBounds`, `OperatorPrefixInfixImport` and `ImportExceptOverload`, plus the two stages ('#total 0', '#crash none'). Detail: `rung-symbolic-check/REPORT.md` sections 1, 3 and 5, and `batch-28-review.md` section 1.
 - **Could not resolve:**
@@ -146,7 +146,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 ### 12. F-288, "The fourteen components the distance checks are closed under import ..."
 
 - **Established:** `List` imports `CovariantCollection` and `OneShotFlag` (`List.fss:13`, `:15`). Both are in the distance stage's list, and neither imports anything. So the fourteen components import only one another. Over all fourteen, the checker reads '#total 0' and '#crash none'.
-- **Conditions:** `CovariantCollection`'s api states its component's members and headers, and its `upward` takes its target type from its first argument. The export check matches an object's value parameter by type and by its modifiers other than `var`, not by its name (row 839).
+- **Conditions:** `CovariantCollection`'s api states its component's members and headers, and its `upward` takes its target type from its first argument. The export check matches an object's value parameter by type and by its modifiers other than `var`, not by its name (R-839).
 - **Consequence:** After the switch-over, `List` compiles only together with both imports. Every `ArrayList` holds `OneShot` fields, and every list comprehension goes through `covariantCompr`. A distance of 0 shows that they type-check, not that they compile: the distance measures the checker, not the code generator.
 - **Evidence:** `tools/distance/run.sh:87-90`; `List.fss:253-254` and `:178-179`; the distance stage; the tests `compiler_tests/ExportVarObjectParameter` and `tests/CovariantCollectionArmsWalk.fss`; `rung-list-imports/REPORT.md` sections 1 to 3, and `batch-28-review.md` section 1.
 - **Could not resolve:**
@@ -162,7 +162,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
   - 78 needed more: 36 I/O methods and 42 with no compiled analogue.
 
   The 42 now resolve as follows: `NativeArray`'s 7 name `arrayOps`, the six thread and trace names name `runtime`, `getProgramArgsPrim` is deleted, and `Reflect`'s 28 stay on glue. Of `IntLiteral`'s 29, 8 are now Fortress text.
-- **Conditions:** `IntLiteral`'s 21 cannot move: their helpers take the compiled `IntLiteral`, and walk's numerals are `Int`s (P-76; row 578). `Reflect`'s 28 are off microGPT's path. `println` goes through `stdOut`, a Fortress `Writer` over `fileOps` (F-330). `nanoTime` (F-314) and `System`'s `args` (F-337) name helpers.
+- **Conditions:** `IntLiteral`'s 21 cannot move: their helpers take the compiled `IntLiteral`, and walk's numerals are `Int`s (P-76; R-578). `Reflect`'s 28 are off microGPT's path. `println` goes through `stdOut`, a Fortress `Writer` over `fileOps` (F-330). `nanoTime` (F-314) and `System`'s `args` (F-337) name helpers.
 - **Consequence:** The 52 glue bindings are what still blocks those natives on the compiled path. microGPT's path does not need `Reflect`.
 - **Evidence:** F-298, F-299, F-331, F-333, F-335, P-170; `FortressBuiltin.fss:549-629`. Detail: `climb-batch-28/RECORD.md`, "The count of the bindings"; `natives-shape.md` section 2; `CLIMB-BATCH-23.md` section 4.
 - **Could not resolve:**
@@ -178,7 +178,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
   - a declared type that no Java type carries, `self`'s included.
 
   For 15 names it runs walk's own operations and loads no helper: eight through `OWN_OPERATIONS` (`stringOps.typeName`, `equality.sEquiv`, and `runtime`'s six) and `arrayOps`' seven through one rule. Walk carries `self` of the library's own `FlatString` in a Java `String`. It recognises that `FlatString` by its declaring component, so a program's own `FlatString` or `JavaString` carries no `self`. The entry lists the 372 by type, and they sum to 372. The other 52 name glue classes: `IntLiteral` 21, `FloatLiteral` 3, `Reflect` 28.
-- **Conditions:** The carriers, messages and departures are in `interpreter.md`, "Natives" (rows 864, 551 and 846).
+- **Conditions:** The carriers, messages and departures are in `interpreter.md`, "Natives" (R-864, R-551 and R-846).
 - **Consequence:** A new native is a helper with carried Java types. Refusals stop the load, so test a binding with a run.
 - **Evidence:** The tests `tests/NativeHelperBindingWalk.fss`, `NativeHelperRaiseWalk`, `ZZ32DivisionByZeroWalk`, `NativeHelperFamilyZZ32Walk`, `NativeHelperCarriedSelfFlatStringWalk`, `NativeHelperStringRopeWalk` and `compiler_tests/NativeHelperFamilyStringCompiled`, and the refusal tests `NativeHelperMisspeltWalk`, `NativeHelperMisfitWalk`, `NativeHelperUncarriedWalk`, `NativeHelperUncarriedSelf*Walk` and `NativeHelperNonFlatStringWalk`. Detail is in `RECORD.md` and the four rung reports.
 - **Could not resolve:**
@@ -197,7 +197,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 - **Established:** One measurement on `dbf4825e0`'s code. The setting was the distance stage's: checker failures caught per declaration, and "the bound `Any`". It used `plan-25/probes/codegen.sh`, with the 288 helper strings put back on glue classes. The code generator refused 38 declarations that the checker passes, in 10 kinds, each counted at its first wall. Earlier, before local functions compiled, it refused 47 in 11 kinds.
 - **Conditions:**
   - F-315's three kinds and the local-function kind no longer occur.
-  - Each remaining kind has a ledger row or a plan line: varargs (row 624), the type assumption (row 818 and F-325), and "Not in the trait table". F-338 fixes that last one for a first supertrait; its root is at `methodsNamed` and in the dispatch generator (rows 940, 942).
+  - Each remaining kind has a ledger row or a plan line: varargs (R-624), the type assumption (R-818 and F-325), and "Not in the trait table". F-338 fixes that last one for a first supertrait; its root is at `methodsNamed` and in the dispatch generator (R-940, R-942).
   - On `aa5c67d48`, the dispatch generator refused none of `FortressLibrary`'s 178 overload sets.
   - Nobody has measured today's count. No emitted class was run.
 - **Consequence:** After the switch-over, the code generator still stands between the library and bytecode. No test checks the 38, because the distance stage runs no code generation.
@@ -260,7 +260,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 
 ### 20. F-290, "Outside the twelve, the compiled checker finds 624 component errors in 30 of the library's 40 other components ..."
 
-- **Established:** One measurement on climb batch 22's code. It ran the distance stage's driver over the components outside the twelve, leaving out the compiler's three files and `GeneratorLibrary`. It found 624 component errors in 30 of 40 components, at least 92 api errors in 10 apis (each api counted only up to its first failing stage), and 25 crashes. `Avl.fss` stops at name binding on both paths (row 830) and is not among the 40. microGPT's imports, each checked alone, gave `System` 2, `File` 4, `FileSupport` 24 and `FortressAst` 1.
+- **Established:** One measurement on climb batch 22's code. It ran the distance stage's driver over the components outside the twelve, leaving out the compiler's three files and `GeneratorLibrary`. It found 624 component errors in 30 of 40 components, at least 92 api errors in 10 apis (each api counted only up to its first failing stage), and 25 crashes. `Avl.fss` stops at name binding on both paths (R-830) and is not among the 40. microGPT's imports, each checked alone, gave `System` 2, `File` 4, `FileSupport` 24 and `FortressAst` 1.
 - **Conditions:** The figures are from that code. Later changes:
   - `System`, checked alone on `ee14222d`, now reads 0 (F-321).
   - `File` has not been measured again since it became a plain component (F-332).
@@ -277,9 +277,9 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 
 - **Established:** The checker refuses a size outside its kind's range: 0 to 4294967295 for `nat`, and `ZZ32`'s range for `int`. It refuses only a size that is a literal or is folded from literals. Walk refuses an out-of-range size at run time, when it binds the size to a static parameter. Walk computes sizes exactly with no wrap. A size used as a value reads as a `ZZ32` up to 2^31-1 and as a `ZZ64` above that.
 - **Conditions:** The open gaps:
-  - The compiled class loader checks no size that it computes at instantiation: `next[\nat k\]()` building `Box[\k + 1\]` answers 4294967296 at `k = 4294967295` (row 675, F-222).
-  - Under walk, an array of static size from 2^31 to 2^32-1 stops at its store's factory with 'Closure/Constructor for makeJavaArrayStore ... got type Long', which no catch sees (row 527).
-  - Row 325's notes: on the compiled path, a `nat` size above `ZZ32`'s range used where a `ZZ32` is needed fails at run time. Neither P-40 nor the specification says where it should be refused. Under walk, a `ZZ32`-declared return passes such a size on as a `ZZ64`.
+  - The compiled class loader checks no size that it computes at instantiation: `next[\nat k\]()` building `Box[\k + 1\]` answers 4294967296 at `k = 4294967295` (R-675, F-222).
+  - Under walk, an array of static size from 2^31 to 2^32-1 stops at its store's factory with 'Closure/Constructor for makeJavaArrayStore ... got type Long', which no catch sees (R-527).
+  - R-325's notes: on the compiled path, a `nat` size above `ZZ32`'s range used where a `ZZ32` is needed fails at run time. Neither P-40 nor the specification says where it should be refused. Under walk, a `ZZ32`-declared return passes such a size on as a `ZZ64`.
 - **Consequence:** Keep sizes within `NN32` or `ZZ32`. Do not rely on a size computed at instantiation being checked.
 - **Evidence:** The test `tests/NatBigSizeWalk`. The refusal tests are `compiler_tests/XXXNatRangeChecker`, `XXXNatArithRangeChecker` and `NatRtBigSize`, and `tests/XXXNatBeyondNN32Walk`, `XXXIntBeyondZZ32Walk`, `XXXIntBelowZZ32Walk`, `XXXNatArithProductWalk` and `XXXNatArithSumWalk`. Detail: `rung-size-range/REPORT.md` sections 6 and 12.
 - **Could not resolve:**
@@ -290,11 +290,11 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 
 - **Established:** The checker accepts the specification's Meet Rule example for `comprises` ("The Meet Rule for Functions") through a coverage check. It uses that check only in overload checking, not in its subtype test. Take a call whose argument's static type is below closed traits and above the types they list. When the most specific declarations tie without coercion, the checker types the call by the intersection of their return types. This builds P-60: declarations below two overloads together serve as their meet if they cover it.
 - **Conditions:** The open rows:
-  - Coverage refuses a pair when a compared declaration has static parameters (row 546).
-  - In an accepted family that has any other generic declaration, such a call takes its first minimal candidate's type, by the build's order (row 935), instead of the intersection (row 543). That scope is "a default".
-  - On the compiled path, a method call on an intersection-typed value crashes the code generator (row 540), and a generic instantiated at an intersection dies as it loads (row 559).
-  - `comprises` is checked only at immediate subtypes (row 487).
-  - The verdict can depend on the components compiled earlier in the same JVM (row 547).
+  - Coverage refuses a pair when a compared declaration has static parameters (R-546).
+  - In an accepted family that has any other generic declaration, such a call takes its first minimal candidate's type, by the build's order (R-935), instead of the intersection (R-543). That scope is "a default".
+  - On the compiled path, a method call on an intersection-typed value crashes the code generator (R-540), and a generic instantiated at an intersection dies as it loads (R-559).
+  - `comprises` is checked only at immediate subtypes (R-487).
+  - The verdict can depend on the components compiled earlier in the same JVM (R-547).
 - **Consequence:** Programs can rely on value-level `comprises` coverage in the checker, but not in compiled code that calls methods on the intersection.
 - **Evidence:** The tests `compiler_tests/*Comprises*` and `*CoverageReturn*`; `rung-return-type-rule/decision-record.md` sections 3 and 4.
 - **Could not resolve:**
@@ -309,8 +309,8 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
   - the low-bits conversions `narrow`, `widen`, `signed`, `unsigned` and `big` (P-72); the checked `as…` getters do raise (F-331);
   - `LSHIFT` and `RSHIFT`, which drop bits (F-125).
 - **Conditions:** Walk only. The compiled path has known gaps:
-  - its prelude's ranges raise where their bounds sum beyond `ZZ32` (row 453);
-  - its `^` saturates, throws an uncatchable Java exception, or adds (rows 523 to 525);
+  - its prelude's ranges raise where their bounds sum beyond `ZZ32` (R-453);
+  - its `^` saturates, throws an uncatchable Java exception, or adds (R-523, R-524, R-525);
   - its `CHOOSE` matches walk (F-305).
 - **Consequence:** A walk program may rely on overflow raising. A compiled program must not yet rely on it for `^`.
 - **Evidence:** The tests `tests/FixedWidthOverflowRungB.fss` and `tests/PowChooseLcmRungE.fss`; `rung-overflow-natives/REPORT.md` section 13, and `rung-size-range/REPORT.md` section 12. It builds P-73.
@@ -336,11 +336,11 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
   - the checker's Return Type Rule: with the rule relaxed alone, a program passes the checker and dies with `IncompatibleClassChangeError` (the probe `ProbeMIEPick`);
   - the team's JVM type mapping, which carries type relations over as Java ones.
 
-  Walk applies no instantiation exclusion and does not count two instantiations as excluding (row 416). The one library meets the rule through its flat number tower (P-43) and three changes of `952892a00`:
+  Walk applies no instantiation exclusion and does not count two instantiations as excluding (R-416). The one library meets the rule through its flat number tower (P-43) and three changes of `952892a00`:
   - `TotalComparison` extends `Comparison` and `StandardMinMax[\TotalComparison\]`;
   - `AnyMaybe` extends only `AnyUniqueItem`;
   - `andCondCombine` picks `andRelCond` by `typecase`.
-- **Conditions:** Under walk, a program's `p1 ANDCOND p2` of two relational predicates is no longer itself a relational predicate (row 458). F-48 gives the kinds of static argument the rule compares.
+- **Conditions:** Under walk, a program's `p1 ANDCOND p2` of two relational predicates is no longer itself a relational predicate (R-458). F-48 gives the kinds of static argument the rule compares.
 - **Consequence:** Do not write a type that extends two instantiations of one generic trait. P-43 keeps the rule. The distance holds no exclusion error.
 - **Evidence:** `OverloadingOracle.scala:81-105`; `Papers/Implementation/TypeMapping.tex:125` (read); `FortressLibrary.fsi:122-124`, `:1055`; `FortressLibrary.fss:5082-5090`; `reviews/multiple-instantiation-exclusion.md` sections 1 to 3.
 - **Could not resolve:**
@@ -369,8 +369,8 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
   3. coercion with it;
   4. coercion without it.
 
-  The second way lets an untyped function argument that only the expected type fixes type-check (row 507). An argument of intersection type fixes the parameter at the whole intersection (row 541).
-- **Conditions:** P-49 decides the first and third ways. The second and fourth are an agent's choice, from the instance-bound rung's decision record, D4. The compiled run time has no class for an intersection, so such an instance dies as it loads (row 559).
+  The second way lets an untyped function argument that only the expected type fixes type-check (R-507). An argument of intersection type fixes the parameter at the whole intersection (R-541).
+- **Conditions:** P-49 decides the first and third ways. The second and fourth are an agent's choice, from the instance-bound rung's decision record, D4. The compiled run time has no class for an intersection, so such an instance dies as it loads (R-559).
 - **Consequence:** Do not expect `Bottom` for an unfixed parameter in the checker. An intersection-typed instance compiles but dies at load.
 - **Evidence:** The tests `compiler_tests/InferResultOnly*` and `InferContextKeepsFit`; `rung-instance-bound/REPORT.md` sections 1 and 7, and `decision-record.md` D4; `Functionals.scala:738-742`. It builds P-48 and P-49.
 - **Could not resolve:** "an agent's choice": does that mean a later worker may change the second and fourth without asking the curator? The entry implies yes but does not say. Mildly unclear. Otherwise clear.
@@ -378,9 +378,9 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 ### 28. F-85, "In the interpreter's library, the rung's repairs of the generator, condition, reduction and nested-generator declarations ... are in forms that the library already uses."
 
 - **Established:** A rung repaired the generator, condition, reduction and nested-generator declarations that the checker refused. It used forms the library already uses:
-  - `__bigOperator2`'s fused branch, which runs a nested big operator through `generate2`, casts its result with `cast[\O0\]` (`fss:1581`). This is the library's device for an arm whose type a `typecase` cannot show (F-264). So the checker no longer types the body `OR(I0,O0)` (row 632).
+  - `__bigOperator2`'s fused branch, which runs a nested big operator through `generate2`, casts its result with `cast[\O0\]` (`fss:1581`). This is the library's device for an arm whose type a `typecase` cannot show (F-264). So the checker no longer types the body `OR(I0,O0)` (R-632).
   - Each `Condition` method that calls `cond` writes the result type as a static argument, as in `cond[\Maybe[\G\]\]`.
-- **Conditions:** Other work cleared the sites this rung left: F-250 (identity `cast`, typed `embiggen`), F-93 (size and index reads, row 629) and F-144 (reductions without identity, row 628). No site of these declarations is on the distance (F-53).
+- **Conditions:** Other work cleared the sites this rung left: F-250 (identity `cast`, typed `embiggen`), F-93 (size and index reads, R-629) and F-144 (reductions without identity, R-628). No site of these declarations is on the distance (F-53).
 - **Consequence:** For an arm whose type the checker cannot show, use `cast[\T\]` as the library does. Write `cond`'s static argument.
 - **Evidence:** The tests `tests/GeneratorDeclarations.fss` and `tests/NestedReductionFusion.fss`, with the cast gated by the distance stage; `rung-generator-slips/REPORT.md` sections 5 and 8, and `rung-body-arguments/REPORT.md` section 9.
 - **Could not resolve:**
@@ -393,20 +393,20 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 
 - **Established:** Every passage of the specification now reads `comprises` at the level of values, and Appendix I has an entry that records the change. A call whose argument's static type stands between two closed traits runs the declaration that covers its value. Where no declaration has static parameters, the call's type is the intersection of the most specific declarations' return types.
 - **Conditions:** Appendix I names five places where the compiled path departs:
-  - `comprises` is checked at immediate subtypes only (row 487);
-  - the code generator crashes on a method call on an intersection-typed result (row 540);
-  - with static parameters in the overload set, the checker types the call by one of its most specific declarations, "a deliberate choice" (row 543);
-  - the Meet Rule example is refused when declarations have static parameters (row 546);
-  - the verdict depends on the components compiled earlier (row 547).
+  - `comprises` is checked at immediate subtypes only (R-487);
+  - the code generator crashes on a method call on an intersection-typed result (R-540);
+  - with static parameters in the overload set, the checker types the call by one of its most specific declarations, "a deliberate choice" (R-543);
+  - the Meet Rule example is refused when declarations have static parameters (R-546);
+  - the verdict depends on the components compiled earlier (R-547).
 - **Consequence:** Cite the specification for value-level `comprises`. The departures are the compiled path's.
 - **Evidence:** `Specification/appendices/changes.tex:3323-3519`, `:1616-1619`, `:3589-3596`; `rung-spec-overloading/decision-record.md` sections 8 and 9. It builds P-60.
 - **Could not resolve:**
   - "stands between two closed traits": "between two" reads differently from F-76's "below closed traits and above the types that they list". Between a closed trait and its listed types, or between two closed traits? Unclear wording.
-  - "a deliberate choice" against F-76's "a default", for the same row 543: the entries conflict.
+  - "a deliberate choice" against F-76's "a default", for the same R-543: the entries conflict.
 
 ### 30. F-180, "`import java` is wired on walk through `ForeignComponentWrapper` and `ClosureMaker`, but four gaps stop it and no test uses it."
 
-- **Established:** Walk's `import java` is wired but stopped by four gaps. The tree once had five. In a probe, six Java patches closed all five (two of them for gap 4), and a component with two `import java` bindings then printed under walk what the compiled path prints. Gap 1, the type table, is now closed on the tree. Walk's three-argument `NamingCzar.fortressTypeForForeignJavaType` reads Java types as the one library's, so a component with one such import now stops at gap 3, 'Non-top-level reference to imported …' (row 845). P-58 took another way, `builtinPrimitive` helper bindings. Both of its halves are built (F-298, F-299).
+- **Established:** Walk's `import java` is wired but stopped by four gaps. The tree once had five. In a probe, six Java patches closed all five (two of them for gap 4), and a component with two `import java` bindings then printed under walk what the compiled path prints. Gap 1, the type table, is now closed on the tree. Walk's three-argument `NamingCzar.fortressTypeForForeignJavaType` reads Java types as the one library's, so a component with one such import now stops at gap 3, 'Non-top-level reference to imported …' (R-845). P-58 took another way, `builtinPrimitive` helper bindings. Both of its halves are built (F-298, F-299).
 - **Conditions:** Two findings apply to any binding both paths share:
   - A helper raises by naming a compiled prelude class, such as `CompilerBuiltin$IntegerOverflow`. Walk's `builtinPrimitive` loader translates the raise (F-299). Through a written `import java`, walk ends with `FortressImplementationError` unless the gap-5 patch is applied.
   - By reading, a helper whose parameters or results are compiled-path classes (`FZZ32Vector`, `CompilerBuiltin$IntLiteral`) cannot take walk's values. `javap` shows 50 such parameters or results in the helper classes. The probe's closure converts only Java numbers, booleans, strings and `BigInteger`, and walk's loader refuses such a binding at load.
@@ -419,10 +419,10 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 
 ### 31. F-255, "The compiled checker reads conditional extension in its subtype relation ..."
 
-- **Established:** A trait or object can extend a type under a `where` clause that binds no variable and holds only trait constraints. The checker makes it a subtype of that type exactly where the constraints hold. With the constraints holding, it checks the `extends` entry itself, an object's value parameters and every member. Without them, it checks the static parameters, the declaration's own `where` clause, its `excludes` and `comprises` clauses and its other `extends` entries. The disambiguator drops `throws` clauses and contracts of traits and objects, so these go unchecked (row 781). A clause that binds a variable or holds a non-trait constraint is read as before: a parent at every instance.
+- **Established:** A trait or object can extend a type under a `where` clause that binds no variable and holds only trait constraints. The checker makes it a subtype of that type exactly where the constraints hold. With the constraints holding, it checks the `extends` entry itself, an object's value parameters and every member. Without them, it checks the static parameters, the declaration's own `where` clause, its `excludes` and `comprises` clauses and its other `extends` entries. The disambiguator drops `throws` clauses and contracts of traits and objects, so these go unchecked (R-781). A clause that binds a variable or holds a non-trait constraint is read as before: a parent at every instance.
 - **Conditions:** The limits:
-  - A member checked under the condition is callable where the condition fails (row 773).
-  - Walk and the compiled run time read the extension at every instance (row 774).
+  - A member checked under the condition is callable where the condition fails (R-773).
+  - Walk and the compiled run time read the extension at every instance (R-774).
   - Other readers of the clause in the checker ignore the condition. `TypeAnalyzer.ancestors` sees a conditional parent at no instance, and the overloading checker reads it to let a concrete method implement an abstract one. `TypeAnalyzer.excludesClause` sees the clause at every instance. Neither moved a result on the library, and no ledger row holds them.
 - **Consequence:** `List` extends `LexicographicOrder[\List[\E\],E\]` only where `E extends StandardTotalOrder[\E\]`. Its `ZeroIndexed[\E\]` entry and its element-wise `opr =` stand outside the condition, so every list has them. This change cleared one distance site on climb batch 17's gate and added none.
 - **Evidence:** `List.fss:106-107`, `:124-128`. The tests are `compiler_tests/CondExtendChecker`, the six `XXXCondExtend*Checker` tests and `CondExtendInheritedMember`, and `tests/XXXConditionalExtensionTypeTestWalk`. Detail: `rung-checker-conditional-extension/REPORT.md` sections 1, 6 and 10.
@@ -433,7 +433,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 
 ### 32. F-268, "The code generator emits `Any` as a static argument in an `extends` clause, but crashes on a tuple static argument that holds `Any`."
 
-- **Established:** For `Any` as an `extends` static argument, the code generator emits `GETSTATIC fortress/AnyType$Any$RTTIc.ONLY`. For `Holder[\(Any, ZZ32)\]` it crashes with 'Cannot invoke "com.sun.fortress.nodes.IdOrOp.getApiName()" because "id_or_op" is null' (row 889).
+- **Established:** For `Any` as an `extends` static argument, the code generator emits `GETSTATIC fortress/AnyType$Any$RTTIc.ONLY`. For `Holder[\(Any, ZZ32)\]` it crashes with 'Cannot invoke "com.sun.fortress.nodes.IdOrOp.getApiName()" because "id_or_op" is null' (R-889).
 - **Conditions:** Only a tuple that holds `Any` crashes.
 - **Consequence:** Do not compile a type that extends a generic at a tuple holding `Any`.
 - **Evidence:** `CodeGen.java:6124-6129`; the tests `compiler_tests/ExtendsGenericAtAnyCompiled.test` and `XXXExtendsGenericAtTupleOfAny.test`; `rung-codegen-walls/REPORT.md` sections 1 and 5.
@@ -448,7 +448,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
   - `Maybe`'s `|self|` and subscript meets;
   - `Float`'s `|self| : RR64` and `^` meet;
   - the api's six vector and matrix `+` and `-` "out".
-- **Conditions:** Under walk, a program's own trait with a functional `||`, `|||`, `//` or `///` that can meet `String` needs `excludes { String }` or the meet. Walk refuses it only when it analyses the library afresh (row 342).
+- **Conditions:** Under walk, a program's own trait with a functional `||`, `|||`, `//` or `///` that can meet `String` needs `excludes { String }` or the meet. Walk refuses it only when it analyses the library afresh (R-342).
 - **Consequence:** A program that adds a functional concatenation operator must exclude `String` or give the meet. Test it with a cold cache.
 - **Evidence:** `FortressLibrary.fsi:2662-2681`; `String.fsi:17-19`, `:29-31`. The tests are `tests/StringConcatenationFamiliesWalk.fss`, `tests/XXXFunctionalMethodMeetOperator.fss` and the distance stage. Detail: `rung-symbolic-library/REPORT.md` sections 1, 3 and 4.
 - **Could not resolve:**
@@ -459,7 +459,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 
 ### 34. F-279, "Under walk an `Array2` or `Array3` based above zero slices like a 0-based one, except a shifted `Array2`."
 
-- **Established:** `Array2.subarray` and `Array3.subarray` pass their 0-based views the offset minus the base, and `Array3`'s `[:]` passes its base, as `Array1` does. So slicing an array with a non-zero lower bound works. `SubArray2`'s own `subarray` subtracts the output base instead of its own (row 808). So a slice of a shifted `Array2` reads the wrong elements. A shift of a slice, a column, a row or a shifted `Array2` ends in Java's `ArrayIndexOutOfBoundsException`.
+- **Established:** `Array2.subarray` and `Array3.subarray` pass their 0-based views the offset minus the base, and `Array3`'s `[:]` passes its base, as `Array1` does. So slicing an array with a non-zero lower bound works. `SubArray2`'s own `subarray` subtracts the output base instead of its own (R-808). So a slice of a shifted `Array2` reads the wrong elements. A shift of a slice, a column, a row or a shifted `Array2` ends in Java's `ArrayIndexOutOfBoundsException`.
 - **Conditions:** Walk only.
 - **Consequence:** Do not slice or shift a shifted `Array2` under walk.
 - **Evidence:** `FortressLibrary.fss:2910`, `:3312`, `:3291`, `:2622`, `:2994`; the tests `Array2SliceAtNonzeroBase`, `Array3SliceAtNonzeroBase` and `XXXArray2ShiftedSlice`; `rung-slices-list-equality/REPORT.md` sections 1 and 5.
@@ -470,8 +470,8 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 
 ### 35. F-285, "The interpreter's library writes the static argument of every clause form whose big operator's bound names its parameter, and of every list comprehension ..."
 
-- **Established:** In the twelve components the distance checks, the library writes the static argument in two places: every big-operator clause form whose operator's bound names its own parameter, and every list comprehension. This is P-78's workaround for row 731. Examples are `BIG MIN[\ZZ32\]` in `String`'s `upto` and `beyond`, `<|[\E\] ... |>` in `List`'s range subscript, the `SUM[\T\]` and `SUM[\ZZ32\]` sites, and the team's `transpose`. Two kinds of clause form are left unwritten: plain-bounded big operators (`BIG ||`, `BIG AND`, `BIG OR`), which the checker takes at their bound, and `BIG LEXICO`, which has no static parameter. `__bigOperator2`'s fused arm uses the cast device (F-264), as `__builtinFactory1`'s `N[\0\]` arm does.
-- **Conditions:** The distance holds no site of rows 731 and 632. Row 731's checker gap stays open for user programs and the team's demos. Under walk, the written comprehension makes `List`'s strided subscript answer a `List[\E\]`, not a list of its elements' run-time class. `PureList`'s does not yet (row 824).
+- **Established:** In the twelve components the distance checks, the library writes the static argument in two places: every big-operator clause form whose operator's bound names its own parameter, and every list comprehension. This is P-78's workaround for R-731. Examples are `BIG MIN[\ZZ32\]` in `String`'s `upto` and `beyond`, `<|[\E\] ... |>` in `List`'s range subscript, the `SUM[\T\]` and `SUM[\ZZ32\]` sites, and the team's `transpose`. Two kinds of clause form are left unwritten: plain-bounded big operators (`BIG ||`, `BIG AND`, `BIG OR`), which the checker takes at their bound, and `BIG LEXICO`, which has no static parameter. `__bigOperator2`'s fused arm uses the cast device (F-264), as `__builtinFactory1`'s `N[\0\]` arm does.
+- **Conditions:** The distance holds no site of R-731 and R-632. R-731's checker gap stays open for user programs and the team's demos. Under walk, the written comprehension makes `List`'s strided subscript answer a `List[\E\]`, not a list of its elements' run-time class. `PureList`'s does not yet (R-824).
 - **Consequence:** In library code, write the static argument for every big operator whose bound names its own parameter, and for every comprehension.
 - **Evidence:** `FortressLibrary.fss:4576`, `:4582`, `:2715`, `:3101`, `:3106`, `:4760`, `:4776`, `:1581`, `:2735`; `List.fss:151`, `:504`; `PureList.fss:73`. The tests are the distance stage, `tests/WrittenReductionArgumentsWalk`, `tests/NestedReductionFusion` and `tests/XXXPureListStridedSubscriptWalk`. Detail: `rung-body-arguments/REPORT.md` sections 3, 5, 7 and 9.
 - **Could not resolve:**
@@ -482,12 +482,12 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 ### 36. F-286, "The api's `String` writes `abstract` on every member that its component's trait leaves without a body, and every string object defines them."
 
 - **Established:** `FortressLibrary.fsi:2583-2658` writes 14 of `String`'s members `abstract`, and the component's trait declares all 14 without a body. The 14: `size`, `depth`, `asFlatString`, `isBalanced`, `verify`, `asDebugStringIndented`, `get`, `uncheckedSubstring`, `rangeContains`, `splitWithOffsets`, `split`, `balanced`, `opr ||(self, c:Char)` and `writeOn`. `FlatString`, `CatString`, `EmptyString` and `SubString` each define all 14. `String`'s `excludes` is `{ Number, Char, AnyMultiplicativeRing }` in both files. `AnyList` states its own exclusion of `String`.
-- **Conditions:** `String` has no entry in the `FortressLibrary` export error (F-282). `CatString`'s `rangeContains` answers what its flat halves answer, so it has row 607's miss.
+- **Conditions:** `String` has no entry in the `FortressLibrary` export error (F-282). `CatString`'s `rangeContains` answers what its flat halves answer, so it has R-607's miss.
 - **Consequence:** A new bodiless `String` member must be written `abstract` in the api and defined in all four string objects.
 - **Evidence:** `FortressLibrary.fss:4507-4643`; `List.fsi:55`; the test `tests/StringMembersPromisedWalk.fss` and the distance stage's per-site list; `rung-string-members/REPORT.md` sections 1, 2 and 5.
 - **Could not resolve:**
   - "each define all 14 under walk": does "under walk" mean the definitions are checked only under walk, or only that they run there? Unclear wording.
-  - "row 607's miss": what does `rangeContains` miss? Not stated. Unclear wording, but not blocking.
+  - "R-607's miss": what does `rangeContains` miss? Not stated. Unclear wording, but not blocking.
 
 ### 37. F-302, "In those loops C2 inlines down to depth 12 from the loop, against the 16 at which it stops by default ..."
 
@@ -514,7 +514,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 ### 39. F-304, "On the compiled path a numeral with a radix point becomes its `RR64` by two or three roundings, not one ..."
 
 - **Established:** `CodeGen.forFloatLiteralExpr` computes `intPart.doubleValue() + numerator.doubleValue() / Math.pow(denomBase, denomPower)`. So a compiled numeral of 16 or 17 significant digits can land on a neighbouring double: compiled `0.9999999999999999` is 1.0. Walk uses `Double.valueOf` on the text and rounds once. The specification asks for "at most one floating-point rounding error".
-- **Conditions:** Compiled path only (row 862).
+- **Conditions:** Compiled path only (R-862).
 - **Consequence:** A compiled test should compare such a double by its string, or use a numeral with a zero integer part and at most 15 digits after the point.
 - **Evidence:** `CodeGen.java:2035-2045`; `literals.tex:187-190`; the test `compiler_tests/XXXFloatNumeralOneRounding`; `rung-natives-float/REPORT.md`, "Defects, each with its home".
 - **Could not resolve:**
@@ -532,7 +532,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 
 ### 41. F-306, "Under walk, trait `ZZ64`'s 26 and trait `ZZ`'s 22 native bindings name helpers of `nativeHelpers/` ..."
 
-- **Established:** Trait `ZZ64`'s 26 and trait `ZZ`'s 22 bindings, 48 in all, name helpers and give the old glue's values. They name 29 helpers that the compiler's prelude binds for the same operations, plus 11 new ones: four for `REM` and `MOD` (F-312), and seven for the divisors, `ZZ`'s `CHOOSE` and `cmp` (F-314). `ZZ64`'s four wrapping bindings name the prelude's wrapping helpers, which the prelude binds under its `BOX` spellings (row 348). `DIV`, `REM` and `MOD` by zero raise the library's `DivisionByZero` under walk (F-24, F-312).
+- **Established:** Trait `ZZ64`'s 26 and trait `ZZ`'s 22 bindings, 48 in all, name helpers and give the old glue's values. They name 29 helpers that the compiler's prelude binds for the same operations, plus 11 new ones: four for `REM` and `MOD` (F-312), and seven for the divisors, `ZZ`'s `CHOOSE` and `cmp` (F-314). `ZZ64`'s four wrapping bindings name the prelude's wrapping helpers, which the prelude binds under its `BOX` spellings (R-348). `DIV`, `REM` and `MOD` by zero raise the library's `DivisionByZero` under walk (F-24, F-312).
 - **Conditions:** A `ZZ` helper takes only a `BigNum`, because walk unboxes a `BigInteger` with `getBigInteger`. Walk's coercions convert any other integer operand first.
 - **Consequence:** These natives behave as before under walk, and division by zero is catchable.
 - **Evidence:** `FortressLibrary.fss:867-976`, `:1082-1190`. The tests are `tests/NativeHelperFamilyIntegersWalk.fss`, `ZZ64DivisionByZeroWalk.fss`, `ZZDivisionByZeroWalk.fss` and `compiler_tests/NativeHelperFamilyIntegersCompiled`. Detail: `rung-natives-integers/REPORT.md`.
@@ -550,7 +550,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
   - the top-level `char`.
 
   The four over `NN32`, `NN64` and `Char` name the transfer helpers that the checker reads at those types.
-- **Conditions:** `signed` above the signed half wraps, as a low-bits name does (F-331). `char` accepts a code point outside 0 to 1114111, as the glue did (row 857).
+- **Conditions:** `signed` above the signed half wraps, as a low-bits name does (F-331). `char` accepts a code point outside 0 to 1114111, as the glue did (R-857).
 - **Consequence:** None beyond the values. Do not rely on `char` to reject an invalid code point.
 - **Evidence:** `FortressBuiltin.fss:392`, `:394`, `:529`, `:632`, `:634`, `:682`; `FortressLibrary.fss:1073`, `:4706`; `NamingCzar.java:375-386`; the tests `tests/NativeHelperFamilySmallWalk.fss` and `compiler_tests/NativeHelperFamilySmallCompiled`; `rung-natives-small/REPORT.md`.
 - **Could not resolve:**
@@ -581,12 +581,12 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
   - a function or method declared `test`.
 
   The guard of modifiers, which functions and methods share, admits `test`. A method declared `test` compiled and ran in one probe.
-- **Conditions:** `finally` does not run after such an escape (row 890). Still refused: `Bottom`, `Self` or an abbreviated type as that static argument, a tuple holding `Any` (row 889), and `override` (row 650). The library's `test stringifyChars` stops next at a varargs call (row 624).
+- **Conditions:** `finally` does not run after such an escape (R-890). Still refused: `Bottom`, `Self` or an abbreviated type as that static argument, a tuple holding `Any` (R-889), and `override` (R-650). The library's `test stringifyChars` stops next at a varargs call (R-624).
 - **Consequence:** Do not rely on `finally` after an exception escapes. F-34 lists what the code generator still refuses in the library.
 - **Evidence:** `CodeGen.java:2988-2990` (read). The tests are `compiler_tests/ExtendsGenericAtAnyCompiled.test`, `ForbidClauseCompiled.test`, `TestModifierCompiled.test` and `XXXFinallyOnEscape.test`. Detail: `rung-codegen-walls/REPORT.md` sections 1, 2 and 5; `reviews/batch-25-review.md` items 3 and 4.
 - **Could not resolve:**
   - "a method declared `test` compiled and ran in one probe, and no test gates it", yet `TestModifierCompiled.test` is listed. I read it as gating only a function declared `test`. Unclear wording.
-  - "a tuple that holds `Any` (row 889) ... are still refused": F-268 and `compiler.md` say the code generator crashes there, not refuses. Unclear wording.
+  - "a tuple that holds `Any` (R-889) ... are still refused": F-268 and `compiler.md` say the code generator crashes there, not refuses. Unclear wording.
 
 ### 46. P-164, "The five I/O objects become plain Fortress objects, each over a Java-backed value in a field ..."
 
@@ -608,7 +608,7 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 - **Decided:** `ilkName` and `SEQV` keep P-58's bare `builtinPrimitive("…")` form, naming `stringOps.typeName` and `equality.sEquiv`. The compiled path runs the helpers, and each helper's answer is the operation's definition. Walk's loader holds a table of eight names, which includes these two, and answers each with walk's own operation, like an intrinsic in a virtual machine. No implementation is shared, and one test on both paths keeps the two halves together. `Object`'s `asString` becomes `self.ilkName`. The ilk is the trait's name on both paths (`ZZ32`, never `Int`).
 - **Applies:** To these two names, where P-58's walk half (walk loads the named helper) bends. P-169 extends the device to 45 more bindings. What `SEQV` answers is P-168.
 - **Requires:** Do not share code between walk's operation and the helper. Keep a test that runs on both paths. Do not let walk's native object names appear as types a program sees.
-- **Unfinished:** The compiled stack overflow of row 321 goes away only once the compiled path reads the one library. The walk side is built (F-328).
+- **Unfinished:** The compiled stack overflow of R-321 goes away only once the compiled path reads the one library. The walk side is built (F-328).
 - **Could not resolve:**
   - "P-91's rule": P-91 is not here, beyond "as text". The entry relies on an entry I do not have.
   - "The three natives over `Any`": `asString` is the third, though the decision removes its native. Readable.
@@ -618,8 +618,8 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 
 - **Decided:** 45 bindings keep P-58's bare form, naming helpers the compiled path runs. Walk's loader answers the names with walk's glue, so walk keeps its `AtomicArray`, its `spawn` and its numerals. The three groups:
   - **Arrays, 7:** the compiled half uses P-164's device: a store trait in `FortressLibrary`, with bindings on a new `nativeHelpers/arrayOps` over a compiled element-holding class. `PrimitiveArray` and `PrimImmutableArray` leave the native component and hold the store in a field. Walk's native object below the trait holds an `AtomicArray`. `PrimImmutableRR64Array`'s two bindings use a compiled `double[]` class that no factory chooses until array decision A (P-84, P-85). The compiled store is an `Object[]`, tracked by array and index (`TXReadSlot`, `TXWriteSlot`). P-84 stores every number type's array unboxed, so a compiled `atomic` write into any array needs this keying, and an array of objects keeps one box per element.
-  - **Threads, `abort` and the task trace, 6:** helpers over the compiled run time. `Thread`'s four raise until `spawn` compiles (row 82).
-  - **Numerals, 32:** `IntLiteral`'s 8 conversions and comparisons become Fortress text (F-331). The other 24 (`IntLiteral` 21, `FloatLiteral` 3) will name helpers that compute, not the prelude's raising stubs (row 318), at the names batch, after a reading review designs their carrier. Walk answers them by one rule per helper class, still refusing a misspelt name.
+  - **Threads, `abort` and the task trace, 6:** helpers over the compiled run time. `Thread`'s four raise until `spawn` compiles (R-82).
+  - **Numerals, 32:** `IntLiteral`'s 8 conversions and comparisons become Fortress text (F-331). The other 24 (`IntLiteral` 21, `FloatLiteral` 3) will name helpers that compute, not the prelude's raising stubs (R-318), at the names batch, after a reading review designs their carrier. Walk answers them by one rule per helper class, still refusing a misspelt name.
 - **Applies:** To these 45 bindings. A test on both paths holds the halves together where both run. `IntLiteral`'s 21 keep only walk's load check (P-76).
 - **Requires:** Keep walk's array store inside walk's transactions; do not use an `Object` carrier. Key compiled transactional array access by array and index.
 - **Unfinished:**
@@ -666,9 +666,9 @@ Read with only `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md` and its `refe
 - **Applies:** To all sizes, on the checker. The JVM length check applies only where the array design creates a JVM array.
 - **Requires:** Do not write a call that leaves a size of its chosen declaration unfixed. Expect two instantiations at different sizes to be distinct for the exclusion rule.
 - **Unfinished:**
-  - The JVM length check waits for the array design. Under walk, such an array stops at its store's factory with walk's own error, which no catch sees (row 527).
-  - The checker still skips a declaration whose unfixed size occurs in its own parameter type (row 400).
-  - The checker compares no boolean arguments (row 406).
+  - The JVM length check waits for the array design. Under walk, such an array stops at its store's factory with walk's own error, which no catch sees (R-527).
+  - The checker still skips a declaration whose unfixed size occurs in its own parameter type (R-400).
+  - The checker compares no boolean arguments (R-406).
 - **Could not resolve:**
   - "reaches a type, a name or a value": what it means for a size to reach a name is not explained (as in F-35). Unclear wording.
   - "pass" (accepted) against "passes over" (skipped) in the same entry: "The checker still passes over a declaration ..." could be misread as "accepts". Unclear wording.
@@ -686,7 +686,7 @@ These problems show only when entries are read together. A worker who meets one 
    - F-306's `ZZ64` 26 and `ZZ` 22 differ from F-299's 31 and 28.
 
    Either the rung entries are stale or F-299 is wrong. No entry says which.
-2. **"Default" against "deliberate choice".** F-76 calls the narrower typing of row 543 "a default", and F-175 calls it "a deliberate choice".
+2. **"Default" against "deliberate choice".** F-76 calls the narrower typing of R-543 "a default", and F-175 calls it "a deliberate choice".
 3. **"Twelve" against "fourteen".** F-285 and F-290 speak of "the twelve" components, while F-53 and F-288 say the distance checks fourteen.
 4. **Crash against refusal.** F-268 and `compiler.md` say a tuple holding `Any` crashes the code generator, and F-315 says it is "still refused".
 5. **Duplicates.** The `__bigOperator2` fused-arm cast is stated in both F-85 and F-285. `FileWriteStream`'s shape is stated in both F-330 and F-332.

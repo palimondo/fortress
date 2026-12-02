@@ -19,15 +19,15 @@ Old is `/home/user/fortress-base33/explorations/coordinator/tools/old-fortress.s
 - A component that imports `shp: ZZ32[3]`, `var cnt: ZZ32[2]` and `names: String[2]` from another's api: old 'Non-object receiver (1,2): (ZZ32,ZZ32) trying to invoke method _[_]', new `18`, `[0#3][ 27 16 27 ]`, `b`, `[0#2][ 7 2 ]`.
 - `one: ZZ32[1] = [5]`: old 'Type mismatch binding (5): ZZ32 (type ZZ32) to one', new 5. `viaF: ZZ32[2] = f()` with `f() = [1 2]`, `rr: RR64[2] = [xi yi]` with `ZZ32` names (`[0#2][ 3.0 4.0 ]`, as the block's), `un: Any[2] = [1 "a"]`, `r32: RR32[2] = [0.1 0.25]`, `g3: ZZ32[2,3] = [1 2 3; 4 5 6]` (`g3[1,2]` is 6), a read through a function from an initializer above, `m2: ZZ32[2] := [8 9]`: all bind on the new code.
 - Still refused, with the array in the message where one was built: `ax: Array1[\ZZ32,1,3\] = [1 2 3]` ('Type mismatch binding __DefaultVector[\ZZ32,3\] ... to ax (type Array1[\ZZ32,1,3\])'), `g: ZZ32[2,3] = [1 2; 3 4; 5 6]` ('__DefaultMatrix[\ZZ32,3,2\] ... to g (type Array2[\ZZ32,0,2,0,3\])'), `g: ZZ32[6]` of a rank-2 literal and `w: Array[\ZZ32,ZZ32\] = [1 2]` (the paste, as before), `var s: ZZ32[2] = ["a" "b"]`, `b: NN32[2] = [1 -2]` ('got arg -2: ZZ32 of type ZZ32'), `z: ZZ32[2] = [1 3000000000]`, a rank-4 literal ('Missing type Array4', old and new, top level and block).
-- `any: Any = [1 2]` is bound as its paste, and `println(any)` stops with 'RHS does not yield a tuple', as an untyped literal does (row 49).
+- `any: Any = [1 2]` is bound as its paste, and `println(any)` stops with 'RHS does not yield a tuple', as an untyped literal does (R-49).
 - Threads: a program that reads a top-level literal of 40 elements and writes each element of a `var` one in a parallel `for` prints `1640` and `820` at `FORTRESS_THREADS=1` and `=4`; `tests/TopLevelArrayLiteral.fss` and `tests/ObjectFieldArrayLiteral.fss` exit 0 at both.
 
 ## Findings
 
 1. **The edit reaches an object's field, which the report and the tests did not hold.** `object Q  v: ZZ32[2] = [1 2] end`: old 'Type mismatch binding (1,2): (ZZ32,ZZ32) (type (ZZ32,ZZ32)) to $v (type Array1[\ZZ32,0,2\])', new `2`; the same for a field of a constructed object, `object P(n: ZZ32)  v: ZZ32[2] = [n (2 n)] end`, and for a `var` field. It is right: "A field declaration in an object declaration is syntactically identical to a top-level variable declaration ..., with the same meanings attached" (`Specification/basic/objects.tex:295-297`). A point to report, another of the list's kind.
-2. **In a block a `var` bound to a literal is immutable** (old and new): `var t: ZZ32[2] = [5 6]` then `t := u` stops with 'Cannot assign to immutable t'. The block is a reserved point: recorded, not repaired (row 1024).
-3. **A literal assigned to a variable is not built** (old and new): `t := [7 8]` stops with 'Type mismatch assigning (7,8): (ZZ32,ZZ32) (type (ZZ32,ZZ32)) to t (type Array1[\ZZ32,0,2\])'. An assignment is not the section's binding: recorded, not repaired (row 1025).
-4. **Row 1022 had a home.** The report gave the block's literal of another size a ledger row alone, since no program asserts a refusal inside a block. A block inside a top-level initializer does, as a refusal at load.
+2. **In a block a `var` bound to a literal is immutable** (old and new): `var t: ZZ32[2] = [5 6]` then `t := u` stops with 'Cannot assign to immutable t'. The block is a reserved point: recorded, not repaired (R-1024).
+3. **A literal assigned to a variable is not built** (old and new): `t := [7 8]` stops with 'Type mismatch assigning (7,8): (ZZ32,ZZ32) (type (ZZ32,ZZ32)) to t (type Array1[\ZZ32,0,2\])'. An assignment is not the section's binding: recorded, not repaired (R-1025).
+4. **R-1022 had a home.** The report gave the block's literal of another size a ledger row alone, since no program asserts a refusal inside a block. A block inside a top-level initializer does, as a refusal at load.
 5. **The tests' comments.** The rung's four test files carried a header of several lines, and `TopLevelArrayLiteral.fss` four more comment lines; the skill asks for one.
 6. **The failure-mode question.** No loud failure became a quiet wrong value. What was refused and now binds is the array that the block gives. The wrong size, the wrong lower bound, the wrong rank and the wrong element stay refused at load. A typed literal at `Any`, or without a type, stays a paste that fails at its first use, as before.
 
@@ -46,8 +46,8 @@ Commit 481dba2553, "Skeptic's fix: rung B's tests for an object's field and thre
   On the head, `explorations/compile-ladder/rung-inference-walk/harness-one.sh <worktree>/tmp/sk-h1 <the same>`: `OK (4 tests)`.
 - `ProjectFortress/tests/XXXArrayLiteralLocalVar.fss` (finding 2), `XXXArrayLiteralAssigned.fss` (finding 3), `XXXBlockArrayLiteralSize.fss` and `.test` (finding 4): the harness reports ' OK Saw expected exception' for the first two and ' Saw expected failure: loaded and ran, not refused at load' for the third, on the base and on the head.
 - The rung's four tests keep one comment line each, their declarations and assertions unchanged. All eight tests of the rung on the head, in one harness run at 04:14:35: `OK (8 tests)`.
-- `REPORT.md`: the field in "What changed and why" and in the points reached; the test's line numbers; defect 3's home; defects 6 and 7; the file list. `record.md`: the field in the finding, the FACTS entry and the Revival change; row 1022's reproducer; rows 1024 and 1025, each passing `ledger.py check --rows` but for its number.
+- `REPORT.md`: the field in "What changed and why" and in the points reached; the test's line numbers; defect 3's home; defects 6 and 7; the file list. `record.md`: the field in the finding, the FACTS entry and the Revival change; R-1022's reproducer; R-1024 and R-1025, each passing `ledger.py check --rows` but for its number.
 
 ## For the curator
 
-The worker's two questions stand: row 323's notes against row 1023, and the index order of a rank-3 literal.
+The worker's two questions stand: R-323's notes against R-1023, and the index order of a rank-3 literal.

@@ -18,18 +18,18 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
   - A positional rule, for two generic declarations where one is more specific and both have the same number of static parameters of their own. Their static parameters must have the same kinds, position by position. The more specific return type must be a subtype of the other's once the other's i-th parameter is renamed to the more specific one's i-th.
 - **Conditions:**
   - The checker skips instances of the less specific declaration whose domain cannot meet the other's in only one shape. In that shape, the less specific declaration has a bare type parameter as a whole parameter type (`x: T`), and the more specific one has an object type at that position.
-  - In every other shape, such as a tuple of object types, the checker still compares instances that cannot meet. So it wrongly refuses `ident[\T\](x: T): T` beside `ident(x: (Circle, Circle)): (Circle, Circle)` (row 1048, open).
+  - In every other shape, such as a tuple of object types, the checker still compares instances that cannot meet. So it wrongly refuses `ident[\T\](x: T): T` beside `ident(x: (Circle, Circle)): (Circle, Circle)` (R-1048, open).
   - The 2011 paper skips every instance whose domain is `Bottom`, so the checker's skip is narrower than the paper's.
   - A worker chose the width of the skip. The rung chose the equal-count scope and the comparison of kinds. The curator has decided none of these.
 - **Consequence:**
-  - A generic beside a plain overload at an object type, such as `ident[\T\](x: T): T` beside `ident(x: Circle): Circle`, checks and runs (row 542, fixed; F-376).
+  - A generic beside a plain overload at an object type, such as `ident[\T\](x: T): T` beside `ident(x: Circle): Circle`, checks and runs (R-542, fixed; F-376).
   - The same pair at a tuple of object types is refused.
   - The interpreter's library breaks neither rule.
   - By reading the code, merging the number types with their objects (P-178) brings no new refusal from these rules.
   - A worker must not treat the width of the skip as decided.
 - **Evidence:**
   - Tests that accept: `compiler_tests/OverloadGeneric*`, `OverloadBoundNamesForced`, `OverloadReturnObjectDomain`.
-  - Tests that pin refusals, row 1048's among them: `XXXOverloadReturn*`, `XXXOverloadGenericObjectDomainByPosition`, `XXXOverloadPermutedStaticParams`.
+  - Tests that pin refusals, R-1048's among them: `XXXOverloadReturn*`, `XXXOverloadGenericObjectDomainByPosition`, `XXXOverloadPermutedStaticParams`.
   - The distance stage shows no return-type or overloading error (F-53).
   - The P-178 claim is by reading only.
   - The decision record (sections 1 and 2) and the rung report, as named.
@@ -37,7 +37,7 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
   - The title says that the rule checks "over every instance whose domain can meet". That reads as "it skips every instance that cannot meet", but the body says it skips them in one shape only. The title overstates the scope. (unclear wording)
   - "the rung's choices": see the header. (missing term)
   - "it brings no refusal to such pairs": I read "such pairs" as a generic beside a plain declaration at an object type, but the wording does not say so. (unclear wording)
-  - "pin the two rules' refusals and row 1048's": the entry does not say which `XXX` tests pin correct refusals and which pins the defect. (unclear wording)
+  - "pin the two rules' refusals and R-1048's": the entry does not say which `XXX` tests pin correct refusals and which pins the defect. (unclear wording)
   - P-45 and P-178: their content is not given. (missing context)
 
 ## F-225
@@ -52,12 +52,12 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
   - By a default of the coordinator's, the checker also "takes" a parameter bounded by a self-typed trait that the trait extends at that parameter, as the team's `Containment` mixins do.
   - The library passes, except `Integral`'s `numerator`. Each integer type declares `numerator` itself instead (P-146).
   - Limits at run time:
-    - A compiled default body that returns `self` at the self-type parameter runs, also at an object type (row 695, fixed).
-    - A conditional that returns `self` in one arm fails verification (row 1051). This is the shape of `StandardTotalOrder`'s `MIN` and `MAX`.
-    - A default body that calls a method on a value of the self-type parameter dies at load with a `ClassCircularityError`, where the object lists the trait first in its `extends` clause (row 1052).
+    - A compiled default body that returns `self` at the self-type parameter runs, also at an object type (R-695, fixed).
+    - A conditional that returns `self` in one arm fails verification (R-1051). This is the shape of `StandardTotalOrder`'s `MIN` and `MAX`.
+    - A default body that calls a method on a value of the self-type parameter dies at load with a `ClassCircularityError`, where the object lists the trait first in its `extends` clause (R-1052).
 - **Consequence:**
-  - A worker must make each extender of `C[\X\]` pass itself as `X`, as `trips.fss`'s `generator` now extends `StandardTotalOrder[\generator\]` (row 710).
-  - The refusal of `PureList`'s `List` is correct (row 355).
+  - A worker must make each extender of `C[\X\]` pass itself as `X`, as `trips.fss`'s `generator` now extends `StandardTotalOrder[\generator\]` (R-710).
+  - The refusal of `PureList`'s `List` is correct (R-355).
   - A worker who writes a compiled default body avoids the two failing shapes, or does not list the trait first.
   - The prelude writes the self type as `comprises T` on `StandardTotalOrder` and `Equality`. The one library need not copy that spelling.
 - **Evidence:**
@@ -65,7 +65,7 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
   - The prelude: `Library/CompilerAlgebra.fsi:16`, `:24`, and commits `655e65d53` and `59fdeff62`.
   - Naden's text: `Papers/Types/journal/justificationOfRTR.tex:626-630`.
   - The demo: `ProjectFortress/demos/trips.fss:96`.
-  - Rows 355, 695, 710, 1051 and 1052. F-377 gives the cast.
+  - R-355, R-695, R-710, R-1051 and R-1052. F-377 gives the cast.
 - **Could not resolve:**
   - "The checker also takes a parameter bounded by a self-typed trait that the trait extends at that parameter": I cannot tell what "takes" means. It could mean that the checker accepts such a parameter, or that it reads it as a self-type parameter, so that `self` gets the intersection. I also cannot tell which trait "the trait" is. (unclear wording)
   - "`Containment` mixins": their shape is not in my context. (missing context)
@@ -109,19 +109,19 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
   - A method that an imported api's trait declares without `abstract` counts as a body in that trait's class. So an object forwards to it even when the trait is not first in the `extends` clause. This holds for plain, generic and functional methods.
 - **Conditions:**
   - A worker chose both readings, and the curator has not decided them.
-  - By the traits chapter's text, an object that reaches one method by two paths, one through a trait that declares it again, inherits both declarations. The checker refuses that form where the traits are self-typed and generic (row 1037).
-  - An open defect: an object's dispatch method for a functional method whose `self` is not first tests the receiver in place of the argument. So a call can choose the wrong declaration with no error. With an own `mark(x: K, self)` beside an inherited `mark(x: Any, self)`, `mark(1, Pq)` gives 3 where walk gives 1 (rows 1038 and 573).
+  - By the traits chapter's text, an object that reaches one method by two paths, one through a trait that declares it again, inherits both declarations. The checker refuses that form where the traits are self-typed and generic (R-1037).
+  - An open defect: an object's dispatch method for a functional method whose `self` is not first tests the receiver in place of the argument. So a call can choose the wrong declaration with no error. With an own `mark(x: K, self)` beside an inherited `mark(x: Any, self)`, `mark(1, Pq)` gives 3 where walk gives 1 (R-1038 and R-573).
 - **Consequence:**
-  - The library's `MAX` in `StandardMinMax`, `StandardTotalOrder` and a type below them no longer stops a class at load (row 990, fixed).
-  - Bodies in an api's trait are reached (row 732, fixed).
+  - The library's `MAX` in `StandardMinMax`, `StandardTotalOrder` and a type below them no longer stops a class at load (R-990, fixed).
+  - Bodies in an api's trait are reached (R-732, fixed).
   - A worker must not rely on compiled dispatch between an object's own functional method and an inherited one, where `self` is not first.
   - Where the lowest-declaration reading differs from the specification's "inherits both", a worker must treat it as undecided.
-- **Evidence:** Tests `compiler_tests/TraitOwnMethodBesideInheritedCompiled`, `ApiTraitMethodNotFirstCompiled`, `TraitMethodDiamondRedeclaredCompiled` and `FunctionalMethodMeetNarrowedSelfNotFirst`. Rows 990, 732, 571, 1037, 1038 and 573. The report section named.
+- **Evidence:** Tests `compiler_tests/TraitOwnMethodBesideInheritedCompiled`, `ApiTraitMethodNotFirstCompiled`, `TraitMethodDiamondRedeclaredCompiled` and `FunctionalMethodMeetNarrowedSelfNotFirst`. R-990, R-732, R-571, R-1037, R-1038 and R-573. The report section named.
 - **Could not resolve:**
   - "the library's shape of P-47": P-47 is unknown to me. (missing context)
   - "a type strictly below its own": "its own" could be the class's type or the declaration's type. I read it as "below the type that holds the declaration". (unclear wording)
-  - "A functional method with self not first is not written beside its dispatch method (row 571, fixed)": this may mean that the method was written twice before, once beside its dispatch method, and is now written once. I cannot tell. (unclear wording)
-  - Row 1037: the entry does not say whether the checker's refusal is a defect, a correct consequence, or a conflict with the code generator's reading. (unclear)
+  - "A functional method with self not first is not written beside its dispatch method (R-571, fixed)": this may mean that the method was written twice before, once beside its dispatch method, and is now written once. I cannot tell. (unclear wording)
+  - R-1037: the entry does not say whether the checker's refusal is a defect, a correct consequence, or a conflict with the code generator's reading. (unclear)
 
 ## F-373
 
@@ -133,26 +133,26 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
     - At four threads, every forked iteration of a parallel `for` runs to its end or to its own exit. The label's value is the exit of the first arm in the arms' order.
     - At one thread, the iterations after the exit do not run.
   - No `catch` clause takes an exit.
-  - The one library's `Indexed.indexOf` compiles in its own form (row 81, fixed).
+  - The one library's `Indexed.indexOf` compiles in its own form (R-81, fixed).
 - **Conditions:**
   - Three compiled answers were chosen as the path was built. The curator has not decided them, and walk answers each differently:
-    - which evaluation an exit leaves when the block is evaluated again inside itself (row 1042);
-    - whether a `catch` of `Exception` takes an exit (row 1040). The compiled path says no.
-    - what an exit does after its label block has completed (row 1041).
+    - which evaluation an exit leaves when the block is evaluated again inside itself (R-1042);
+    - whether a `catch` of `Exception` takes an exit (R-1040). The compiled path says no.
+    - what an exit does after its label block has completed (R-1041).
   - Four limits stand:
-    - An exit out of an `atomic` block loses the block's writes (row 1039).
-    - A `finally` clause on the exit's way does not run (row 890).
-    - A label block as a call's later argument fails verification (row 322).
-    - A label block whose value joins a numeral with a number stops the code generator (row 340).
+    - An exit out of an `atomic` block loses the block's writes (R-1039).
+    - A `finally` clause on the exit's way does not run (R-890).
+    - A label block as a call's later argument fails verification (R-322).
+    - A label block whose value joins a numeral with a number stops the code generator (R-340).
 - **Consequence:**
   - A worker can use `label` and `exit` in compiled code, also from parallel loops.
   - A worker must not rely on parallel iterations stopping at an exit, on `finally` running on the way out, on an `atomic` block's writes surviving an exit, or on a label block as a later argument.
   - By P-50 the numeral takes the label's expected type, so a program binds "such a number" to a typed variable first.
-- **Evidence:** `CodeGen.forLabel`, `CodeGen.forExit` and `runtimeSystem/LabelExit.java`. The test `compiler_tests/LabelExitCompiled`, which fails with 'Can't compile Label' without "the two members". Rows 81, 1039 to 1042, 890, 322 and 340. The report sections named.
+- **Evidence:** `CodeGen.forLabel`, `CodeGen.forExit` and `runtimeSystem/LabelExit.java`. The test `compiler_tests/LabelExitCompiled`, which fails with 'Can't compile Label' without "the two members". R-81, R-1039, R-1040, R-1041, R-1042, R-890, R-322 and R-340. The report sections named.
 - **Could not resolve:**
   - "without the two members": I assume `forLabel` and `forExit`, but the entry does not say. (unclear wording)
   - "the first arm in the arms' order": this could be the iteration order of the range or the order in which the arms were forked. (unclear)
-  - Rows 1042 and 1041: the compiled answers are not stated. Row 1040's is ("no"). For 1042, "names one evaluation" suggests the evaluation that made the captured target. (missing)
+  - R-1042 and R-1041: the compiled answers are not stated. R-1040's is ("no"). For 1042, "names one evaluation" suggests the evaluation that made the captured target. (missing)
   - "binds such a number to a typed variable first": the value to bind could be the number joined with the numeral, the numeral, or the label block's value. I also read "joins" in the type sense, the least common supertype of two exits' values, but I am not sure. (unclear wording)
 
 ## F-374
@@ -161,33 +161,33 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
   - On the compiled path, an object's `var` value parameter or `var` field is a `MutableFValue` cell in a `public final` JVM field, made by the constructor.
   - Each read and write asks `BaseTask.inATransaction()` and goes through the transaction or the cell, as for a top-level `var`.
   - A loop body or a function expression in the object's methods captures the cell.
-  - So an `atomic` block tracks `var` fields (row 319, fixed). Every access pays the transaction check, also outside `atomic` (row 641).
+  - So an `atomic` block tracks `var` fields (R-319, fixed). Every access pays the transaction check, also outside `atomic` (R-641).
   - A field without `var` holds its value plainly and has no check.
-  - `atomic e` is compiled by `CodeGen.forAtomicBlock` as an atomic block whose body is `e` (row 875, fixed).
+  - `atomic e` is compiled by `CodeGen.forAtomicBlock` as an atomic block whose body is `e` (R-875, fixed).
 - **Conditions:**
   - A worker chose the cell, and the curator has not decided it.
-  - `atomic e` has the atomic block's limits: as a later argument of a call, it fails verification (row 322).
-  - A numeral as the value of `atomic e`, at a place of declared type, "waits for the checker" (row 1043).
-  - The specification forbids a `value` object with a `var` field, but nothing refuses one (row 112). For such an object, `V(1) === V(1)` is `false`, because `SEQV` compares the cells by identity. The one library declares one, `Lazy` (`Library/Lazy.fss:18`).
+  - `atomic e` has the atomic block's limits: as a later argument of a call, it fails verification (R-322).
+  - A numeral as the value of `atomic e`, at a place of declared type, "waits for the checker" (R-1043).
+  - The specification forbids a `value` object with a `var` field, but nothing refuses one (R-112). For such an object, `V(1) === V(1)` is `false`, because `SEQV` compares the cells by identity. The one library declares one, `Lazy` (`Library/Lazy.fss:18`).
 - **Consequence:**
   - A change to the transaction's code for variables reaches fields with no second edit.
   - A worker who adds a new kind of nested context must make it capture a `var` field's cell, as it does a top-level `var`'s.
   - Do not expect `===` between equal `Lazy` values on the compiled path.
-- **Evidence:** Tests `compiler_tests/AtomicFieldCompiled`, `VarFieldCapturedCompiled` and `AtomicExprCompiled`. Rows 319, 641, 875, 322, 1043 and 112. The report sections named.
+- **Evidence:** Tests `compiler_tests/AtomicFieldCompiled`, `VarFieldCapturedCompiled` and `AtomicExprCompiled`. R-319, R-641, R-875, R-322, R-1043 and R-112. The report sections named.
 - **Could not resolve:**
-  - "a numeral as its value at a place of declared type waits for the checker (row 1043)": I cannot tell whether this fails today, and if so how (a refusal or a crash), or what the checker must do first. (unclear wording)
+  - "a numeral as its value at a place of declared type waits for the checker (R-1043)": I cannot tell whether this fails today, and if so how (a refusal or a crash), or what the checker must do first. (unclear wording)
 
 ## F-375
 
 - **Established:**
   - Walk's load check now reads a pair on its declared domains where a plain declaration's domain lies inside an own generic's, even where the two parameter lists differ only at object types. Before, the parameter-by-parameter check took such pairs as excluding.
   - The pair loads where the plain declaration's result lies below the generic's "by one of three readings that the report gives".
-  - It is refused in the Return Type Rule's name where a reading shows a breach (`OverloadedFunction.returnRuleAtObjectArguments`; row 998, fixed).
-  - Separately, `FTraitOrObject.enforceValueness` refuses a declared type that is not a value type below a value type. It passes the symbolic type of a type parameter (row 997, fixed).
+  - It is refused in the Return Type Rule's name where a reading shows a breach (`OverloadedFunction.returnRuleAtObjectArguments`; R-998, fixed).
+  - Separately, `FTraitOrObject.enforceValueness` refuses a declared type that is not a value type below a value type. It passes the symbolic type of a type parameter (R-997, fixed).
 - **Conditions:**
-  - A declaration that writes no return type is not judged (row 1044).
-  - No `comprises` clause is read (row 550). The coordinator chose this.
-  - Two plain declarations keep "the team's shortcut" (row 697).
+  - A declaration that writes no return type is not judged (R-1044).
+  - No `comprises` clause is read (R-550). The coordinator chose this.
+  - Two plain declarations keep "the team's shortcut" (R-697).
   - A worker chose the rest. The curator has decided none of it.
   - Where the new reading and the old shortcut differ, the change goes both ways: some pairs are now refused, and others now load.
 - **Consequence:** After the number types are merged with their objects (P-178), every generic-beside-plain pair over the five number types goes through this reading. No run has measured that: F-361's probe ran without the reading. A worker who does the merge must test those pairs under walk.
@@ -206,14 +206,14 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
   - For an arm instantiated at run time, this cast replaces the cast to the arm's declared return type.
   - So a generic declaration beside a declaration on an object type verifies at every instance. Without the cast, the generic's instance at another object type fails with 'VerifyError: Bad return type'.
 - **Conditions:**
-  - A dispatcher whose range is not a static parameter gets no such cast (row 699).
-  - The test's call at `Box[\Square\]` fits two declarations. Whether its verdict can change with the checker's order among tied generic candidates (row 499) is not established.
-- **Consequence:** The pair of F-75, `ident[\T\]` beside `ident(x: Circle)`, runs compiled. A dispatcher whose range is not a static parameter falls under row 699.
-- **Evidence:** The `run` step of `compiler_tests/OverloadReturnObjectDomain`. Rows 699 and 499. The report section named.
+  - A dispatcher whose range is not a static parameter gets no such cast (R-699).
+  - The test's call at `Box[\Square\]` fits two declarations. Whether its verdict can change with the checker's order among tied generic candidates (R-499) is not established.
+- **Consequence:** The pair of F-75, `ident[\T\]` beside `ident(x: Circle)`, runs compiled. A dispatcher whose range is not a static parameter falls under R-699.
+- **Evidence:** The `run` step of `compiler_tests/OverloadReturnObjectDomain`. R-699 and R-499. The report section named.
 - **Could not resolve:**
   - "principal declaration": not defined. It could be the most general declaration, or the one whose signature the dispatcher takes. (compiler term I lack)
   - "an arm instantiated at run time": the entry does not say how it differs from another arm. (concept I lack)
-  - Row 699: the entry does not say whether it is a defect (a missing cast that fails) or only a note. (unclear)
+  - R-699: the entry does not say whether it is a defect (a missing cast that fails) or only a note. (unclear)
   - "tied generic candidates": tied in what, presumably specificity, is not said. (unclear)
   - "its own range" in the title: I read it as the dispatcher's range. (minor)
 
@@ -226,18 +226,18 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
     - a typed binding and an assignment (`forExprsSerial`);
     - a method's returned value (`generateActualMethodCode`);
     - also a `typecase` whose arms each have self's type.
-  - So these verify and run, as the library's `QQ comprises { Ratio }` needs (rows 991 and 695, fixed):
+  - So these verify and run, as the library's `QQ comprises { Ratio }` needs (R-991 and R-695, fixed):
     - `den(self)` for `den(r: R)` in `trait Q comprises { R }`;
     - `twin(self): S = self` in a self-typed trait.
 - **Conditions:**
   - Only `self` gets this reading. The checker refuses a variable declared at the trait where a listed type is expected.
   - These get no cast:
-    - a closure's returned value (row 1050);
-    - a conditional's arms (row 1051);
-    - a trait that lists a type at a `where`-clause variable (row 307);
+    - a closure's returned value (R-1050);
+    - a conditional's arms (R-1051);
+    - a trait that lists a type at a `where`-clause variable (R-307);
     - a value whose type is a subtype of the declared type by `extends`.
   - A cast is added at a declared trait type strictly below self's trait, although the verifier, which checks no interface type, needs none. A worker chose this, and the curator has not decided it.
-  - A separate defect: an assignment from outside an object to its `var` field fails at run time with `NoSuchMethodError`. This includes `c.r := self` at a listed type (row 1053).
+  - A separate defect: an assignment from outside an object to its `var` field fails at run time with `NoSuchMethodError`. This includes `c.r := self` at a listed type (R-1053).
 - **Consequence:** A worker can pass, bind and return `self` where a listed type or the self-type parameter is expected. A worker must not return it from a closure or from one arm of a conditional, and must not assign to another object's `var` field from outside it.
 - **Evidence:** Tests `compiler_tests/ComprisesValueAtListedTypeCompiled`, `SelfTypeReturnSelfRun` and `SelfTypeReturnSelfAtTraitRun`. The report section named.
 - **Could not resolve:**
@@ -248,11 +248,11 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
 
 - **Established:**
   - On the code of `832f7d0d91`, with a patch, the code generator over the fourteen components that the distance stage checks refuses 24 declarations and emits 745. No component fails. Every refused declaration passes the checker.
-  - Without the patch, it stops `FortressLibrary`, `FortressBuiltin` and `FlatString` whole, at the wrappers of their helper classes (row 874). The other eleven components give 11 refused declarations of 6 kinds.
+  - Without the patch, it stops `FortressLibrary`, `FortressBuiltin` and `FlatString` whole, at the wrappers of their helper classes (R-874). The other eleven components give 11 refused declarations of 6 kinds.
   - The patch is applied in a scratch worktree. It adds:
     - naming tables and converters for the one library's built-in types;
-    - the trait table's search over its two prelude apis (row 942);
-    - `NN32`'s two getters at `NN32` (row 993).
+    - the trait table's search over its two prelude apis (R-942);
+    - `NN32`'s two getters at `NN32` (R-993).
   - The refusals, by row:
 
     | Kind | Count | Row |
@@ -266,15 +266,15 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
     | `atomic` as an expression | 1 | 875, fixed since |
 - **Conditions:**
   - The setting is the distance stage's (F-53): the checker's failures are caught per declaration, with "the bound `Any`".
-  - A declaration counts at its first wall only. Behind `SubString`'s `label` stands the partial type assumption (row 818).
+  - A declaration counts at its first wall only. Behind `SubString`'s `label` stands the partial type assumption (R-818).
   - The measure skips dispatch methods.
-  - It does not see classes that are emitted and then fail at load: row 992, and rows 990, 991 and 732, fixed since.
+  - It does not see classes that are emitted and then fail at load: R-992, and R-990, R-991 and R-732, fixed since.
   - No emitted class is run, and no test holds the count. The gate's distance stage runs no code generation.
-  - It was measured twice with one result. It was not taken again after rows 81 and 875 were fixed.
+  - It was measured twice with one result. It was not taken again after R-81 and R-875 were fixed.
 - **Consequence:** After the switch-over, the code generator still stands between the library and bytecode. To measure again, use the command below on a scratch worktree.
 - **Evidence:** The command `explorations/compile-ladder/plan-31/probes/planner/codegen-measure.sh <scratch-worktree> <out-dir>`. `plan-31/PROBES.md` section 3, and `switch-rehearsal.md` section 3.
 - **Could not resolve:**
-  - "in 8 kinds": the list by row gives seven groups. It makes eight only if rows 822 and 812 are two kinds, but they share one count of 4. I cannot reconcile the title's number with the list. (unclear, possibly an error)
+  - "in 8 kinds": the list by row gives seven groups. It makes eight only if R-822 and R-812 are two kinds, but they share one count of 4. I cannot reconcile the title's number with the list. (unclear, possibly an error)
   - "the bound `Any`": I cannot tell what is bounded, for example type parameters written without a bound, or something that the measure supplies. (unclear wording)
   - "naming tables and converters", "the trait table's search over its two prelude apis": these are compiler internals that I lack. They are not needed to act on the entry. (minor)
 
@@ -289,12 +289,12 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
     - one that builds and reads an `Array1`;
     - a dot product in the program's own loop over two `Array1`s.
   - Not run:
-    - arrays of rank 2 or 3 (row 992);
-    - the library's `DOT` and `SUM` (row 732, fixed since);
+    - arrays of rank 2 or 3 (R-992);
+    - the library's `DOT` and `SUM` (R-732, fixed since);
     - microGPT, which the checker stops (F-58).
 - **Conditions:**
   - The runs met sixteen walls of two kinds.
-  - The first kind, which a test against the prelude can show: varargs (624), `label` (81), a closure class written twice (315), a method written twice (990), a missing cast at a `comprises` type (991), and rows 992 and 732. Of these, 81, 990, 991 and 732 are fixed, and 624, 315 and 992 stand.
+  - The first kind, which a test against the prelude can show: varargs (624), `label` (81), a closure class written twice (315), a method written twice (990), a missing cast at a `comprises` type (991), and R-992 and R-732. Of these, 81, 990, 991 and 732 are fixed, and 624, 315 and 992 stand.
   - The second kind shows only in a tree switched onto the one library:
     - which run-time class carries each built-in type, a choice that reaches the code generator's naming (874, 995, 866);
     - the trait table's search by the prelude's api names (942);
@@ -313,12 +313,12 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
 ## F-354
 
 - **Established:**
-  - The code generator orders a class's methods, and a dispatch method's tests, by the JVM's identity hashes (row 996).
+  - The code generator orders a class's methods, and a dispatch method's tests, by the JVM's identity hashes (R-996).
   - Two cold compiles of the prelude by one build gave equal classes, 590 of 590, because the default identity hash gives the same sequence in each run.
   - Under another hash mode, 18 of `CompilerBuiltin`'s 312 classes differed: the same methods in another order.
 - **Conditions:** It was measured once, on `832f7d0d91`'s code. The case of different builds is inferred from the run under another hash mode, not measured by comparing two builds.
 - **Consequence:** A worker must not compare jars or bytes to show that a change of the compiler left the compiled code as it was. Use the tests. A result that depends on this order can come and go between builds.
-- **Evidence:** `probe-y.md` section 6, and row 996.
+- **Evidence:** `probe-y.md` section 6, and R-996.
 - **Could not resolve:**
   - The title says "different builds of the compiler", but the measure changed the hash mode, not the build. The entry does not say why a different build would change the hash sequence; perhaps a different history of allocations. (inference, not stated)
   - "a dispatch method's tests in an order": `SKILL.md` says that a dispatch method tests from the most specific declaration to the least. I read the hash order as applying only among tests that specificity does not order, but the entry does not say. This matters for whether a dispatch result can change between builds. (unclear)
@@ -329,17 +329,17 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
   - In a scratch tree on `832f7d0d91`, the five number traits were merged with their objects, making `ZZ32`, `ZZ64`, `ZZ`, `NN64` and `RR64` value objects (F-360).
   - The merge took 12 files: the library's text and 78 lines of walk's Java. It changed no checker or code-generator file and no model line.
   - The checker count and the distance stayed 0, and microGPT's quick checks passed.
-  - Of the 830 tests of `ant testSystem`, 829 passed. `XXXGenericBesidePlainReturnParam` (row 550) passed where a failure is expected, for a wrong reason: walk's load check lost a refusal of a generic beside a plain declaration at an object type (row 998).
+  - Of the 830 tests of `ant testSystem`, 829 passed. `XXXGenericBesidePlainReturnParam` (R-550) passed where a failure is expected, for a wrong reason: walk's load check lost a refusal of a generic beside a plain declaration at an object type (R-998).
   - The merge widened two more gaps to the five types:
-    - a type parameter bounded by a value type through a trait's generic method (row 997). One line of walk passed it in the scratch tree.
-    - the checker's refusal of a valid generic-beside-plain pair over an object domain (row 542). This one is by reading.
-  - A `typecase` arm that names a removed object, such as `Int`, matches every value with no message (row 959).
-- **Conditions:** On `main` the traits are not merged, and rows 998, 997 and 542 are fixed. It was measured once. Nothing landed, and no test holds it. The compiled tests and `ant testFast` were not run.
+    - a type parameter bounded by a value type through a trait's generic method (R-997). One line of walk passed it in the scratch tree.
+    - the checker's refusal of a valid generic-beside-plain pair over an object domain (R-542). This one is by reading.
+  - A `typecase` arm that names a removed object, such as `Int`, matches every value with no message (R-959).
+- **Conditions:** On `main` the traits are not merged, and R-998, R-997 and R-542 are fixed. It was measured once. Nothing landed, and no test holds it. The compiled tests and `ant testFast` were not run.
 - **Consequence:** The merge (P-178) holds on the checker's side. A worker who makes it must run the compiled tests and `testFast`, test the generic-beside-plain pairs again (F-375), and look for `typecase` arms that name removed objects.
 - **Evidence:** `number-object-merge.md`, "Measurements" and "Obstacles, in the order met".
 - **Could not resolve:**
   - "829 pass, and `XXX...` passes where a failure is expected": I read that the `XXX` test is the 830th, counted as a failure ('Missing expected failure'). The wording does not say so. (unclear wording)
-  - Row 959: the title counts three gaps, and the last sentence names 998, 997 and 542 as fixed. I cannot tell whether row 959 is a fourth gap that the merge opens, or whether it is fixed on `main`. (unclear)
+  - R-959: the title counts three gaps, and the last sentence names 998, 997 and 542 as fixed. I cannot tell whether R-959 is a fourth gap that the merge opens, or whether it is fixed on `main`. (unclear)
   - "five number traits": `SKILL.md` lists eight number types. The entry does not say why only five are merged, or what the "removed object" `Int` was. (missing context, F-360)
 
 ## F-174
@@ -350,14 +350,14 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
   - It gives one more restriction as the compiled path's, not the language's. Take two generic declarations, one more specific than the other, with the same number of static parameters:
     - their static parameters must have the same kinds, position by position;
     - the more specific return type must be a subtype of the other's when the parameters are matched by position.
-    So the checker refuses "an override" whose return type reorders its static parameters (row 398, fixed).
-  - Its section "Principles of Overloading" forbids overloading a functional whose single parameter's type is a type parameter with `extends Any` written. A type parameter with no `extends` clause is exempt. Both paths refuse such an overload: the checker in `OverloadingChecker.checkBoundAny`, and walk since row 534's fix.
+    So the checker refuses "an override" whose return type reorders its static parameters (R-398, fixed).
+  - Its section "Principles of Overloading" forbids overloading a functional whose single parameter's type is a type parameter with `extends Any` written. A type parameter with no `extends` clause is exempt. Both paths refuse such an overload: the checker in `OverloadingChecker.checkBoundAny`, and walk since R-534's fix.
 - **Conditions:** Neither path runs every set that the rules allow. Appendix I's entry "Overloading with static parameters" names the sets that each fails:
-  - the checker: a generic beside a plain declaration over a tuple of object types (row 1048);
-  - the code generator: two generic declarations whose bounds differ (row 537);
+  - the checker: a generic beside a plain declaration over a tuple of object types (R-1048);
+  - the code generator: two generic declarations whose bounds differ (R-537);
   - walk:
-    - it refuses the 2019 paper's valid set over an array list and a list (row 539);
-    - it fails on two generic functional methods, one of whose declared domains lies inside the other's (rows 779 and 780).
+    - it refuses the 2019 paper's valid set over an array list and a list (R-539);
+    - it fails on two generic functional methods, one of whose declared domains lies inside the other's (R-779 and R-780).
 - **Consequence:**
   - A worker treats the positional restriction as a limit of the compiled path, not a rule of the language.
   - Such an overload writes `T`, not `T extends Any`.
@@ -405,17 +405,17 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
   - An own generic beside such a functional method is read as two own generics (F-318).
   - A pair that the parameter check orders is read again only for the No Duplicates Rule (F-274).
 - **Conditions:**
-  - Two plain declarations at `Tg[\3\]` and `Tg[\4\]` are refused (row 416). Two own generics so typed load where the reading of the whole type finds them apart, as `h[\I\](a: Array[\RR64,I\])` beside `h[\J\](a: Array[\ZZ32,J\])` does (F-155, F-258).
-  - The Meet search looks for a third declaration that covers the overlap only where, at each position, one of these holds (row 539):
+  - Two plain declarations at `Tg[\3\]` and `Tg[\4\]` are refused (R-416). Two own generics so typed load where the reading of the whole type finds them apart, as `h[\I\](a: Array[\RR64,I\])` beside `h[\J\](a: Array[\ZZ32,J\])` does (F-155, F-258).
+  - The Meet search looks for a third declaration that covers the overlap only where, at each position, one of these holds (R-539):
     - the two types are equal;
     - one of them is a static parameter;
     - both are instances of one generic type whose arguments match in the same way.
-  - A pair whose domains exclude when read whole also loads, where neither declaration has a `where` clause of its own (row 787).
+  - A pair whose domains exclude when read whole also loads, where neither declaration has a `where` clause of its own (R-787).
   - A pair with a varargs parameter is not read again (F-257).
   - Walk compares functional methods of a generic trait at each call, on the instance that the call makes. F-253 gives the dotted case.
-- **Consequence:** A worker can rely on walk to load valid generic pairs of these kinds. Expect refusals for rows 416 and 539, and for varargs pairs.
+- **Consequence:** A worker can rely on walk to load valid generic pairs of these kinds. Expect refusals for R-416 and R-539, and for varargs pairs.
 - **Evidence:**
-  - Load and dispatch: `tests/DispatchRenamedGenericArmWalk`, `DispatchSwappedGenericArmWalk`, `GenericPairNestedBoundsWalk`, and the expected failure `XXXOverloadExistentialMeetWalk` (row 539).
+  - Load and dispatch: `tests/DispatchRenamedGenericArmWalk`, `DispatchSwappedGenericArmWalk`, `GenericPairNestedBoundsWalk`, and the expected failure `XXXOverloadExistentialMeetWalk` (R-539).
   - Refusals of the withdrawal: `GenericBoundsNoMeetWalk`, `NoDuplicatesRuleWalk`, `NoDuplicatesRuleSizeWalk`, `GenericOverloadInstancesApartWalk`.
   - Programs that load: `GenericBoundsMeetWalk`, `GenericFBoundsMeetWalk`, `GenericPairExcludingWalk`, `GenericSizePairNestedWalk`, `ShuffleTest`, `GenericPairExcludesTogetherWalk`.
   - The reports named.
@@ -434,7 +434,7 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
     - "fails the Meet Rule:";
     - "fails because their parameter lists have the same types" for the No Duplicates Rule.
   - The pairs read so are those that F-252, F-27, F-318 and F-375 give. A pair that the parameter check orders is read only for the No Duplicates Rule (F-274).
-  - The first two messages contain the words "not found", because walk's reading is narrower than the rules: rows 539, 550 and 779 hold valid pairs that walk refuses.
+  - The first two messages contain the words "not found", because walk's reading is narrower than the rules: R-539, R-550 and R-779 hold valid pairs that walk refuses.
 - **Conditions:**
   - A pair that is not read on its declared domains keeps the parameter check's message, such as "with generic type, at least one pair of parameters must have excluding types". Such pairs:
     - a pair with a varargs parameter;
@@ -490,7 +490,7 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
     - It throws everything else on, after a nested transaction has handed its reads to its parent.
   - A nested commit hands its parent its reads and writes, also where it wrote nothing.
   - The exception-table entry of a block or a `try` follows its body's code, so a nested one is taken first.
-- **Conditions:** Open: "a nested block sees a plain write by another thread that runs its outer block" (row 984).
+- **Conditions:** Open: "a nested block sees a plain write by another thread that runs its outer block" (R-984).
 - **Consequence:** A worker can rely on a conflict restarting the block whose transaction it names. When changing how blocks or `try` are compiled, a worker must keep the order of the handlers, and must test with the listed tests and the gate's atomic runs.
 - **Evidence:** `ProjectFortress/src/com/sun/fortress/runtimeSystem/Transaction.java:228-367`, `runtimeSystem/BaseTask.java:293-314`, `compiler/codegen/CodeGen.java:1942-1974` (`forAtomicBlock`) and `:2284-2288` (`forTry`). The tests listed. The report section named.
 - **Could not resolve:**
@@ -501,7 +501,7 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
 
 - **Established:**
   - The code generator emits `Any` as a static argument in an `extends` clause, as `GETSTATIC fortress/AnyType$Any$RTTIc.ONLY` (`CodeGen.java:6451-6455`).
-  - It crashes on a tuple static argument that holds `Any`, as `Holder[\(Any, ZZ32)\]` does: 'Cannot invoke "com.sun.fortress.nodes.IdOrOp.getApiName()" because "id_or_op" is null' (row 889).
+  - It crashes on a tuple static argument that holds `Any`, as `Holder[\(Any, ZZ32)\]` does: 'Cannot invoke "com.sun.fortress.nodes.IdOrOp.getApiName()" because "id_or_op" is null' (R-889).
 - **Conditions:** Static arguments in an `extends` clause. The tuple case is open.
 - **Consequence:** A worker can extend a generic trait at `Any`, but not at a tuple that holds `Any`.
 - **Evidence:** Tests `compiler_tests/ExtendsGenericAtAnyCompiled.test` and `XXXExtendsGenericAtTupleOfAny.test`. The report sections named.
@@ -511,17 +511,17 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
 
 - **Established:** The code generator compiles these:
   - a trait or object that extends a generic trait at `Any`;
-  - a `try` with a `forbid` clause. An exception of a listed type that no `catch` clause took is thrown again as a `ForbiddenException` chained to it, made by "the library's own constructor". The `finally` clause does not run (row 890).
+  - a `try` with a `forbid` clause. An exception of a listed type that no `catch` clause took is thrown again as a `ForbiddenException` chained to it, made by "the library's own constructor". The `finally` clause does not run (R-890).
   - a function or method declared `test`. The code generator's guard of modifiers, which functions and methods share, admits `test` (`CodeGen.java:3206-3208`).
 - **Conditions:**
   - A method declared `test` compiled and ran in one probe, and "no test gates it".
   - Still refused:
     - `Bottom`, `Self` or an abbreviated type as that static argument;
-    - a tuple that holds `Any` (row 889);
-    - the `override` modifier (row 650).
-  - The library's `test stringifyChars` next stops at a varargs call (row 624). F-34 gives the rest.
+    - a tuple that holds `Any` (R-889);
+    - the `override` modifier (R-650).
+  - The library's `test stringifyChars` next stops at a varargs call (R-624). F-34 gives the rest.
 - **Consequence:** A worker can compile `forbid` clauses and `test` declarations, but must not rely on `finally` after an exception leaves the `try`.
-- **Evidence:** Tests `compiler_tests/ExtendsGenericAtAnyCompiled.test`, `ForbidClauseCompiled.test` and `TestModifierCompiled.test`, and `XXXFinallyOnEscape.test` for row 890. The code read at `CodeGen.java:3206-3208`. The report and review sections named.
+- **Evidence:** Tests `compiler_tests/ExtendsGenericAtAnyCompiled.test`, `ForbidClauseCompiled.test` and `TestModifierCompiled.test`, and `XXXFinallyOnEscape.test` for R-890. The code read at `CodeGen.java:3206-3208`. The report and review sections named.
 - **Could not resolve:**
   - "a method declared `test` ... no test gates it", beside the listed `TestModifierCompiled.test`: I guess that the test covers a function declared `test` but not a method. The entry does not say. (unclear, two readings)
   - "made by the library's own constructor": this could be the compiler's prelude, the compiled path's library until the switch-over, or the one library. (unclear wording)
@@ -534,11 +534,11 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
   - Where only some names declare a type, and the right side is not a tuple expression with as many elements, the checker checks the right side again against each name's type (`Decls.scala:324-336`).
   - The code generator keeps the right side's value in a hidden class `<Component>$tuple$<first name>`. It gives each name its own class, whose initializer takes its element out through the tuple's typed getter (`CodeGen.java:6661`).
   - A wildcard binds nothing.
-  - Every compiled top-level variable is initialized at its first read, not at load as under walk. So a binding of wildcards alone never evaluates its right side (row 1011).
+  - Every compiled top-level variable is initialized at its first read, not at load as under walk. So a binding of wildcards alone never evaluates its right side (R-1011).
 - **Conditions:**
-  - Under walk, the same right side runs once for each name and once more (row 1026).
-  - Open: a local tuple binding's declared name beside untyped names is not checked (row 1029).
-  - Open: a typed tuple binding over an `if` with tuple branches stops the code generator (row 1031).
+  - Under walk, the same right side runs once for each name and once more (R-1026).
+  - Open: a local tuple binding's declared name beside untyped names is not checked (R-1029).
+  - Open: a typed tuple binding over an `if` with tuple branches stops the code generator (R-1031).
 - **Consequence:**
   - A model line of this form compiles as written, the model's lines 17 to 19 among them.
   - A name bound so is typed as a single binding's name is. So `MicroGptFlat.fss:72`, `beta1 m`, is "a new checker site" against the one library (F-58).
@@ -565,10 +565,10 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
     - It also asks `meetEmptyWithBounds`, which reads each static parameter at the top of the meet as its declared bounds (F-277).
     - On the interpreter's library, `emptyED` is never reached: `subtypeED` shows all 691 meets that the count stage tests to be empty.
 - **Conditions:** The paths differ on three cases:
-  - two type parameters whose bounds exclude (row 786);
-  - such a pair where one declaration has a `where` clause. Walk refuses it and the checker accepts it (row 787).
-  - `g[\T\](x: Box[\T\], y: ZZ32)` beside `g(x: Box[\ZZ32\], y: Any)`. Walk's parameter check reads it apart and loads it; the checker refuses it (row 788).
-- **Consequence:** A worker can rely on both paths to accept pairs that forced equalities keep apart. A test must not assert either path's answer for rows 786 to 788.
+  - two type parameters whose bounds exclude (R-786);
+  - such a pair where one declaration has a `where` clause. Walk refuses it and the checker accepts it (R-787).
+  - `g[\T\](x: Box[\T\], y: ZZ32)` beside `g(x: Box[\ZZ32\], y: Any)`. Walk's parameter check reads it apart and loads it; the checker refuses it (R-788).
+- **Consequence:** A worker can rely on both paths to accept pairs that forced equalities keep apart. A test must not assert either path's answer for R-786, R-787, R-788.
 - **Evidence:**
   - Walk: `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:935` at `a93fb3bfd`, and `:1041` at `84957e6ef`.
   - The checker: `ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala:367`, and `ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala:444` and `:533`.
@@ -616,8 +616,8 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
   - It builds P-46's rule. P-46 does not word the order: the worker chose subtyping, and the curator read that choice as landed and let it stand, without wording a decision.
   - The checker compares only "where the declaration that fits has a numeral at a parameter that is not of the numeral's default type". So `i + 1` costs nothing more.
   - Departures:
-    - Under walk, a numeral beside a value typed `Any` is converted by the value's run-time type (row 1016).
-    - On both paths, a numeral at a bare type parameter's declaration does not go to a more specific one (row 1017).
+    - Under walk, a numeral beside a value typed `Any` is converted by the value's run-time type (R-1016).
+    - On both paths, a numeral at a bare type parameter's declaration does not go to a more specific one (R-1017).
 - **Consequence:** A model line may compare a number of any type with a numeral, and may write a float numeral beside an integer value, on both paths. For a comparison with a value typed `Any` under walk, bind the numeral first (`interpreter.md`).
 - **Evidence:** `numeralAttempt` and `numeralTie` in `scala_src/typechecker/impls/Functionals.scala:980-1021`, `:1066` and `:1117`. `bestMatchForNumerals` and `belowByNumerals` in `interpreter/evaluator/values/OverloadedFunction.java:2422-2525`. Tests `compiler_tests/NumeralMostSpecificCompiled`, `NumeralTieDefaultCompiled`, `tests/NumeralMostSpecificWalk`, `NumeralEqualsNumberWalk` and `NotEqualNumeral`. The report sections named.
 - **Could not resolve:**
@@ -638,12 +638,12 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
     - where the arrow type leaves one of the function's static parameters open;
     - at `Any`, at a type parameter, and at an untyped place.
 
-    The compiled checker refuses these forms (row 1021).
+    The compiled checker refuses these forms (R-1021).
   - An overloaded name keeps its whole overload set, and its type as a value holds its generic overloads. So `pick(twice)`, for an overloaded `twice` with a generic declaration, runs the `pick` declared over an arrow type, not `pick(x: Any)` (`OverloadedFunction.java:3067`). No test pins this.
 - **Conditions:**
-  - Not built: an immutable top-level variable keeps the generic value (row 1019).
-  - Not built: a callee's type parameter fixed only by a value's run-time type refuses the function (row 1018).
-  - A generic function declared in a block does not run under walk at all, called or passed (row 1020).
+  - Not built: an immutable top-level variable keeps the generic value (R-1019).
+  - Not built: a callee's type parameter fixed only by a value's run-time type refuses the function (R-1018).
+  - A generic function declared in a block does not run under walk at all, called or passed (R-1020).
 - **Consequence:**
   - A worker can pass a generic function where an arrow type is expected under walk.
   - On the compiled path, a worker must write the static arguments where the arrow type leaves one open.
@@ -663,8 +663,8 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
   - Inference never gives `BottomType`.
 - **Conditions:**
   - The chapter states P-46, P-48 and P-49.
-  - The compiled path departs from the chapter "among others" in this way: its prelude lacks the coercion of `NN32` into `ZZ64`, so a `ZZ32` and an `NN32` give `ZZ`, not `ZZ64`. No callout names this (row 442, `XXXInferPromoteNN32`).
-  - The callouts at `inference.tex:285-347` and `:448-512` give walk's departures. One is the return type `BottomType` that walk gives a function expression that declares none (row 587).
+  - The compiled path departs from the chapter "among others" in this way: its prelude lacks the coercion of `NN32` into `ZZ64`, so a `ZZ32` and an `NN32` give `ZZ`, not `ZZ64`. No callout names this (R-442, `XXXInferPromoteNN32`).
+  - The callouts at `inference.tex:285-347` and `:448-512` give walk's departures. One is the return type `BottomType` that walk gives a function expression that declares none (R-587).
 - **Consequence:** On both paths, a worker can rely on a whole-type parameter taking the narrowest common type, or else its bound. Until the switch-over, expect `ZZ` for a `ZZ32` with an `NN32` on the compiled path.
 - **Evidence:** Tests `compiler_tests/InferLone*` and `tests/InferLone*Walk.fss`. `Specification/basic/inference.tex:45-125`. The rung's report.
 - **Could not resolve:**
@@ -679,14 +679,14 @@ Throughout, "row N" is a gap-ledger row (`records.md`), and "fixed" means the ro
   - A call whose argument's static type "stands between two closed traits" runs the declaration that covers its value.
   - Where the call's declarations have no static parameters, its type is the intersection of its most specific declarations' return types.
 - **Conditions:** It builds P-60. Appendix I names five places where the compiled path departs:
-  - The checker checks a `comprises` clause at the closed trait's immediate subtypes only (row 487).
-  - The code generator crashes on a method call on a result typed by that intersection (row 540).
-  - Where any declaration of the set has static parameters, the checker types such a call by one of its most specific declarations, "a deliberate choice" (row 543).
-  - The checker refuses the Meet Rule's example for closed traits when its declarations have static parameters (row 546).
-  - The checker's verdict on an overload set can depend on the components compiled before it in the same JVM (row 547).
+  - The checker checks a `comprises` clause at the closed trait's immediate subtypes only (R-487).
+  - The code generator crashes on a method call on a result typed by that intersection (R-540).
+  - Where any declaration of the set has static parameters, the checker types such a call by one of its most specific declarations, "a deliberate choice" (R-543).
+  - The checker refuses the Meet Rule's example for closed traits when its declarations have static parameters (R-546).
+  - The checker's verdict on an overload set can depend on the components compiled before it in the same JVM (R-547).
 - **Consequence:** In compiled code, a worker avoids method calls on a result typed by such an intersection, and expects the four departures of the checker listed above.
 - **Evidence:** `Specification/appendices/changes.tex:3474-3670`, with the rows at `:1674-1677` and `:3740-3747`. The decision record's sections 8 and 9. No test is named; this is a fact about the specification's text.
 - **Could not resolve:**
   - "at the level of values": `SKILL.md` says that every value has a listed type. The reading that this replaces, presumably "at the level of types", is not explained. (language concept I lack in part)
   - "A call whose argument's static type stands between two closed traits": I cannot parse "stands between". It could mean a static type below one closed trait and above its listed types, or a type in the meet of two closed traits. (unclear wording)
-  - "a deliberate choice (row 543)": the entry does not say whose choice it is (the curator's, a worker's or the team's), or whether it is decided. (unclear status)
+  - "a deliberate choice (R-543)": the entry does not say whose choice it is (the curator's, a worker's or the team's), or whether it is decided. (unclear status)

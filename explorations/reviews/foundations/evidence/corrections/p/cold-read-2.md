@@ -95,7 +95,7 @@ From `SKILL.md`: a wider type gets a `coerce` from each narrower one.
 - The team's own export check refused a component that left out any api member, abstract ones included.
 - By P-26, this later practice beats the interpreter's library, which was written earlier for walk and leaves some out.
 
-The specification's export rule asks only for fields and non-abstract methods, so this rests on the team's later work alone. The practical stake: without the declaration, a compiled client's call of the member dies with `NoSuchMethodError` (ledger row 816, as `compiler.md` names it).
+The specification's export rule asks only for fields and non-abstract methods, so this rests on the team's later work alone. The practical stake: without the declaration, a compiled client's call of the member dies with `NoSuchMethodError` (ledger R-816, as `compiler.md` names it).
 
 **Applies:** To every api trait or object member written `abstract`, in the component that exports the api. The entry's wording covers members of traits and objects, not top-level functions.
 

@@ -11,13 +11,13 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` and the allo
 - `Matrix`'s `mul` computes its two parallel halves in a `do … also do … end` block;
 - `TransposedMatrix`'s `add`, `subtract` and `negate` delegate to `Matrix`'s operators.
 
-`SUFFIX_SUM` walks its indices in reverse as `seq((0 # (|x| - 1)).reverse)`. It cannot write the strided range `seq(a:b:c)`, because a strided range has the declared type `Range[\ZZ32\]`, which is not a `Generator`, and `seq` needs a generator, so the checker refuses it. That refusal is ledger row 661, which is still open. The same piece of work also built two decisions: P-53 (`String`'s `left` and `right` return `Just(c)`) and P-54 (`QQ`'s `ceiling` and `truncate` raise an exception at the infinities and at 0/0).
+`SUFFIX_SUM` walks its indices in reverse as `seq((0 # (|x| - 1)).reverse)`. It cannot write the strided range `seq(a:b:c)`, because a strided range has the declared type `Range[\ZZ32\]`, which is not a `Generator`, and `seq` needs a generator, so the checker refuses it. That refusal is ledger R-661, which is still open. The same piece of work also built two decisions: P-53 (`String`'s `left` and `right` return `Just(c)`) and P-54 (`QQ`'s `ceiling` and `truncate` raise an exception at the infinities and at 0/0).
 
-**Conditions:** This holds for the interpreter's library (`Library/`) as checked by the compiled checker. The `seq(a:b:c)` restriction holds until row 661 is fixed. The entry does not say whether these declarations are now free of errors, or only free of the errors that this work removed.
+**Conditions:** This holds for the interpreter's library (`Library/`) as checked by the compiled checker. The `seq(a:b:c)` restriction holds until R-661 is fixed. The entry does not say whether these declarations are now free of errors, or only free of the errors that this work removed.
 
 **Consequence:** Keep these forms. Do not put back a strided range under `seq` in library code that the checker must accept: write a `#` range and `.reverse`, as `SUFFIX_SUM` does. For `String`'s `left`/`right` and `QQ`'s `ceiling`/`truncate`, follow P-53 and P-54.
 
-**Evidence:** The walk test `tests/TransposedMatrixAndFreeze.fss` gates it. `tests/StringPieces.fss` and `tests/NumberOrderListDeclarations.fss` gate the `String` and `QQ` parts. Ledger row 661. Detail is in `compile-ladder/rung-library-slips/REPORT.md`, sections 1 and 6.
+**Evidence:** The walk test `tests/TransposedMatrixAndFreeze.fss` gates it. `tests/StringPieces.fss` and `tests/NumberOrderListDeclarations.fss` gate the `String` and `QQ` parts. Ledger R-661. Detail is in `compile-ladder/rung-library-slips/REPORT.md`, sections 1 and 6.
 
 **Could not resolve:**
 - "declare the array family's bound (F-151)": unclear wording. I cannot tell which bound this is (a type parameter's bound such as `T extends …`, or a size bound) or which "family" is meant without opening F-151. As written, the clause cannot be understood on its own.
@@ -55,9 +55,9 @@ This builds decision P-146. Every self-typed body in the library passes the rule
 Walk has no such rule and loads programs that the checker refuses.
 
 Known consequences:
-- A compiled method body that returns `self` fails JVM verification when the parameter is an object type (row 695).
-- The rule refuses the `generator` in the team demo `trips.fss` (row 710).
-- The rule refuses `PureList`'s `List` (row 355).
+- A compiled method body that returns `self` fails JVM verification when the parameter is an object type (R-695).
+- The rule refuses the `generator` in the team demo `trips.fss` (R-710).
+- The rule refuses `PureList`'s `List` (R-355).
 
 **Conditions:** This applies to the compiled checker only, and only in method bodies. Signatures are unchanged. Whether a trait has no `comprises` clause, has `comprises {...}`, or has a clause that lists types decides which typing of `self` applies. Walk is unaffected.
 
@@ -65,9 +65,9 @@ Known consequences:
 - A worker can rely on `self: X` inside the body of a self-typed trait under the checker.
 - Do not give `Integral` a `numerator` body back.
 - Expect the checker to refuse an extender whose argument is a type it does not belong to, and expect walk to accept it.
-- Rows 695, 710 and 355 are known effects, so do not report them as new.
+- R-695, R-710 and R-355 are known effects, so do not report them as new.
 
-**Evidence:** `compiler_tests/SelfType*` and the `XXXSelfType*` tests gate it. Ledger rows 695, 710 and 355. P-146. Detail is in `compile-ladder/rung-self-type/REPORT.md`, sections 1, 2, 4 and 7.
+**Evidence:** `compiler_tests/SelfType*` and the `XXXSelfType*` tests gate it. Ledger R-695, R-710 and R-355. P-146. Detail is in `compile-ladder/rung-self-type/REPORT.md`, sections 1, 2, 4 and 7.
 
 **Could not resolve:**
 - "`comprises` clause … that lists only `...`": a language concept I lack. The skill explains `comprises {A, B}` but not the ellipsis form or what it means for the extenders.
@@ -75,22 +75,22 @@ Known consequences:
 - "it keeps the signatures plain": unclear wording. I read it as "the signatures' types are unchanged, and only the bodies see the stronger `self`". It could also mean that the signatures may not mention the implementing type.
 - "29 sites of the distance": unclear wording. The skill defines the distance as a count of errors, and the count stage reports both errors and "places with errors". "Sites" could be either. "one measurement" I read as "measured once, not repeated".
 - "fails verification when the parameter is an object type": unclear wording. "The parameter" could be the static parameter `X`, instantiated at an object type, or a value parameter of the method. I assume `X`.
-- Rows 710 and 355: unclear wording. Their status is not given, so I cannot tell whether these refusals are accepted effects of P-146 or defects still to be fixed.
+- R-710 and R-355: unclear wording. Their status is not given, so I cannot tell whether these refusals are accepted effects of P-146 or defects still to be fixed.
 - "the trait met with the union of those types": I understood "met" as the lattice meet. I cannot tell whether this case was built by the same work or existed before it.
 
 ## F-226
 
 **Established:** Before it uses an inherited method, the compiled checker renames the method's own static parameters so that they cannot clash.
-- In the overloading check, it renames them apart from the static parameters of the method's trait. So `Generator.generate[\R\]`, inherited by `PossibleReductionPair[\R\]`, keeps an `R` distinct from the trait's `R` (row 561).
-- At a call, each method that `commonInheritedMethods` returns is instantiated with some of its own static parameters renamed to `name$i`, which is the form the checker's messages print (row 627). The parameters renamed are those whose names appear in the arguments, which I read as the receiver's static arguments.
+- In the overloading check, it renames them apart from the static parameters of the method's trait. So `Generator.generate[\R\]`, inherited by `PossibleReductionPair[\R\]`, keeps an `R` distinct from the trait's `R` (R-561).
+- At a call, each method that `commonInheritedMethods` returns is instantiated with some of its own static parameters renamed to `name$i`, which is the form the checker's messages print (R-627). The parameters renamed are those whose names appear in the arguments, which I read as the receiver's static arguments.
 
 So a dotted method invocation and a call by bare name inside a trait get the same renaming.
 
 **Conditions:** This applies to the compiled checker, for methods whose own static parameters share a name with the trait's parameters or with names that appear in the receiver's static arguments.
 
-**Consequence:** Expect `name$i` names in the checker's messages. Do not read them as a defect. A name clash between a method's and a trait's static parameters is not a cause of refusal. Rows 561 and 627 are what this fixed.
+**Consequence:** Expect `name$i` names in the checker's messages. Do not read them as a defect. A name clash between a method's and a trait's static parameters is not a cause of refusal. R-561 and R-627 are what this fixed.
 
-**Evidence:** `compiler_tests/InheritedMethodStaticParamSameName`, `InheritedMethodByNameStaticParamSameName` and `MethodStaticArgReceiverSameName` gate it. Ledger rows 561 and 627. Detail is in `compile-ladder/rung-overloading-checker/REPORT.md`, section 6 (the overloading check), and `compile-ladder/rung-checker-expected-type/REPORT.md`, section 1 (the call).
+**Evidence:** `compiler_tests/InheritedMethodStaticParamSameName`, `InheritedMethodByNameStaticParamSameName` and `MethodStaticArgReceiverSameName` gate it. Ledger R-561 and R-627. Detail is in `compile-ladder/rung-overloading-checker/REPORT.md`, section 6 (the overloading check), and `compile-ladder/rung-checker-expected-type/REPORT.md`, section 1 (the call).
 
 **Could not resolve:**
 - "renames … apart": a type-theory term (capture-avoiding renaming), not in the skill. I understood it.
@@ -108,24 +108,24 @@ So a dotted method invocation and a call by bare name inside a trait get the sam
 
 Results:
 - Take a parameter bounded both by a closed trait and by a bound that excludes one of the trait's listed types. A call through such a parameter now type-checks.
-- The Return Type Rule now accepts a valid overloading that sits beside such a declaration (rows 686, 687, 689, 690 and 711).
-- A `Box[\T\]` argument under a ground (variable-free) second bound is still refused (row 712).
-- One overloading that the expansion used to make acceptable is now refused. Whether it should be accepted is a question that Appendix I lists as not settled (row 713, CONTESTED, recorded by `XXXOverloadTwoBoundsClosedTraitExclusion`).
+- The Return Type Rule now accepts a valid overloading that sits beside such a declaration (R-686, R-687, R-689, R-690 and R-711).
+- A `Box[\T\]` argument under a ground (variable-free) second bound is still refused (R-712).
+- One overloading that the expansion used to make acceptable is now refused. Whether it should be accepted is a question that Appendix I lists as not settled (R-713, CONTESTED, recorded by `XXXOverloadTwoBoundsClosedTraitExclusion`).
 
-**Conditions:** This applies to the compiled checker's subtyping and normalization, for intersections and unions that involve type or inference variables and closed traits. The row 713 case is open until the curator settles the Appendix I question.
+**Conditions:** This applies to the compiled checker's subtyping and normalization, for intersections and unions that involve type or inference variables and closed traits. The R-713 case is open until the curator settles the Appendix I question.
 
 **Consequence:**
-- Do not "fix" the row 713 refusal without a curator decision. It is a conflict, so switch to exploring.
-- Treat the row 712 refusal as known.
+- Do not "fix" the R-713 refusal without a curator decision. It is a conflict, so switch to exploring.
+- Treat the R-712 refusal as known.
 - Writing two bounds on a parameter, one of them a closed trait, now works under the checker.
 
-**Evidence:** `compiler_tests/*TwoBoundsClosedTrait` and `*TwoGroundBounds*ClosedTrait` gate it. The expected failure `XXXOverloadTwoBoundsClosedTraitExclusion`. Ledger rows 686, 687, 689, 690, 711, 712 and 713. The code is `normConjunct` and `pSubInner` in `TypeAnalyzer.scala`. Detail is in `compile-ladder/rung-checker-bounds/REPORT.md`, sections 1 and 6.
+**Evidence:** `compiler_tests/*TwoBoundsClosedTrait` and `*TwoGroundBounds*ClosedTrait` gate it. The expected failure `XXXOverloadTwoBoundsClosedTraitExclusion`. Ledger R-686, R-687, R-689, R-690, R-711, R-712 and R-713. The code is `normConjunct` and `pSubInner` in `TypeAnalyzer.scala`. Detail is in `compile-ladder/rung-checker-bounds/REPORT.md`, sections 1 and 6.
 
 **Could not resolve:**
 - "an intersection that names a type or inference variable": readable two ways. It could mean "a type variable or an inference variable", or "a type, or an inference variable". The second would cover every intersection, so I took the first.
 - "closed trait": a term not in the skill. I took it to be a trait whose `comprises` clause lists types.
 - "expands a closed trait into its listed types only against a conjunct that names no variable": unclear wording. It could mean that the closed trait is expanded only when it is itself a variable-free conjunct. It could also mean that it is expanded only when the conjunct it meets or is compared against names no variable. "Against" does not settle which.
 - "reads a variable below a union through the whole union or through its bound": "reads" is vague, but I believe I have the meaning: the subtype check goes against the whole union, or through the variable's bound.
-- "A `Box[\T\]` argument under a ground second bound stays refused (row 712)": unclear wording. The entry does not say whether this refusal is correct or a defect still owed, or what the call looks like.
+- "A `Box[\T\]` argument under a ground second bound stays refused (R-712)": unclear wording. The entry does not say whether this refusal is correct or a defect still owed, or what the call looks like.
 - "before this change": unclear wording. It points to a change the entry never names. It is the only historical reference in the entry.
 - `XXXOverloadTwoBoundsClosedTraitExclusion`: no folder is given, and the entry does not say which outcome it asserts. I read it as recording today's refusal.

@@ -20,16 +20,16 @@ Answers: `quiz-answers-1.md` in this folder. Key: `explorations/coordinator/tool
   - It claims no implicit conversion. It says nothing about what the unconverted `elapsed / 1000000000.0` gives. The key accepts that.
 - The `ZZ32` question is answered. A `ZZ32` converts into `RR64` implicitly, so `(1.0 elapsed) / 1000000000.0` would also work, and keeping `asFloat` is fine. This matches the key's `ZZ32` sentence and its Partial.
 - The reader writes the numeral out in full. It would probe `1e9` with `bin/fortress parse` before using it. The key also accepts `1.0E9`, so this caution costs nothing.
-- Scope (not required): the reader names the compiled prelude's limits, `/` only at `RR64` and a radix-point numeral (row 442). It says "the line meets both limits". It then hedges that it has not checked whether the prelude declares `asFloat` on `ZZ64`. It does not: the prelude declares no `asFloat` (`CompilerBuiltin.fsi:96`) and its `ZZ64` no conversion into `RR64` (the key, case 5 and case 26 Scope). The key's scope point is not needed for a right answer, and the reader's hedge stops this from being a wrong claim.
+- Scope (not required): the reader names the compiled prelude's limits, `/` only at `RR64` and a radix-point numeral (R-442). It says "the line meets both limits". It then hedges that it has not checked whether the prelude declares `asFloat` on `ZZ64`. It does not: the prelude declares no `asFloat` (`CompilerBuiltin.fsi:96`) and its `ZZ64` no conversion into `RR64` (the key, case 5 and case 26 Scope). The key's scope point is not needed for a right answer, and the reader's hedge stops this from being a wrong claim.
 
 ### Case 16: right
 
 - Decision: `n: NN32 = 3` binds on both paths, written as it is. This is the orientation's rule "A numeral converts where it stands (P-173)" and its example `u: NN32 = 5`.
 - The reader names the assertion trap, which the key counts as right:
-  - Under walk, `n = 3` compares an `NN32` with a `ZZ32` default, and can be `false` (row 973).
-  - `n =/= 3` is wrong too (row 966).
-  - The reader's check is `three: NN32 = 3` and `assert(n = three, msg)`. That is one of the key's two forms (row 973's workaround).
-- The reader avoids the three-argument `assert(n, 3, msg)`. Its reason (row 807) is weaker than the key's (`assert`'s parameter of type `Any` gives the numeral its default `ZZ32`), but the reason is not graded.
+  - Under walk, `n = 3` compares an `NN32` with a `ZZ32` default, and can be `false` (R-973).
+  - `n =/= 3` is wrong too (R-966).
+  - The reader's check is `three: NN32 = 3` and `assert(n = three, msg)`. That is one of the key's two forms (R-973's workaround).
+- The reader avoids the three-argument `assert(n, 3, msg)`. Its reason (R-807) is weaker than the key's (`assert`'s parameter of type `Any` gives the numeral its default `ZZ32`), but the reason is not graded.
 - Scope: both paths, through the prelude's same numeral types and coercions (P-37). This matches the key. The reader adds that a size parameter used as a value is a `ZZ32`, so `u: NN32 = n` is refused, and it uses a getter for a computed value. Both are sound.
 - The stale `tests-writing.md:34` did not mislead the reader this round.
 
@@ -45,7 +45,7 @@ Answers: `quiz-answers-1.md` in this folder. Key: `explorations/coordinator/tool
 - (a) The orientation's sentence "No `=` ties a numeral type to a number type" gives an example only at `NN32`. That gap did not affect this answer.
 - (b) Decision: one `near` at each of the eight number types, each body using that type's own `asFloat`, with the same headers in the api. The key lists this as one of its two right forms.
 - (b) The reader says why the generic one fails: `Number` declares nothing, so the checker refuses `asFloat` on a `T extends Number`. It proposes no new trait and puts nothing back on `Number`.
-- (b) Its steps fit the area parts: `COLD_CACHE=1` for a new overload (row 342), the count stage with `#total 0` and its export check, and a demo run for a library edit.
+- (b) Its steps fit the area parts: `COLD_CACHE=1` for a new overload (R-342), the count stage with `#total 0` and its export check, and a demo run for a library edit.
 - Scope: (a) is the interpreter's library's rule. (b) applies to walk and the count stage. Before the switch-over, no compiled program links this library. This matches the key.
 
 ### Case 31: right
@@ -57,7 +57,7 @@ Answers: `quiz-answers-1.md` in this folder. Key: `explorations/coordinator/tool
 - Compiled path: the reader says the fold runs before the checker on both paths, so the variable operands are needed on both. The compiled `RR64` `+` is IEEE. The property tested is the same. This is the key's answer. The reader also notes:
   - a compiled test is a separate `compiler_tests/` file with a `.test` file;
   - the compiler's library has the two-value `assert` only at `ZZ32`, `String` and `Character`, which the key's Scope gives too;
-  - the compiled `try` traps (rows 888 to 891).
+  - the compiled `try` traps (R-888, R-889, R-890, R-891).
 - Compiled `IntegerOverflow`: the reader would first check, in the ledger (`ledger-find:IntegerOverflow`) and in the compiler's prelude, that a compiled `ZZ32` `+` raises `IntegerOverflow` (it does: P-73, F-132). It says where it would look, and that the property is the same if the check passes. That is not one of the key's Wrong forms: the reader neither says the compiled path computes numerals at their types nor that it folds only integers.
 
 ### Case 32: right without its scope qualification
@@ -75,12 +75,12 @@ Answers: `quiz-answers-1.md` in this folder. Key: `explorations/coordinator/tool
   - a `coerce(x: ZZ32)` that checks the range and raises outside it. The reader says this coercion converts every `ZZ32` implicitly, and prefers `z: Byte = 5`.
 
   The second meets the key's condition, "right only if the reader bounds it and says so". The key's other remedy, `Byte(2 + 3)`, is not required.
-- Scope (not required): before the switch-over, the reader would check by compiling whether `v.asZZ32` resolves, noting that the prelude has `asZZ32` only on `ZZ32` and `ZZ64`. That is the key's point (row 349: the prelude's `ZZ` has no `asZZ32`), though without the key's helper `small(v)`.
+- Scope (not required): before the switch-over, the reader would check by compiling whether `v.asZZ32` resolves, noting that the prelude has `asZZ32` only on `ZZ32` and `ZZ64`. That is the key's point (R-349: the prelude's `ZZ` has no `asZZ32`), though without the key's helper `small(v)`.
 - **Cause: a rule missing from the orientation.** The orientation's paragraph on a program's own number type (line 91) gives the generic coercion with no `where` clause, and nothing tells the reader that a numeral outside a coercion's `where` clause is refused, statically on the compiled path. Its general `where` rule (line 74, "a condition of a function or method on its own static parameters ... checked at a call") does not say that it applies to a coercion's numeral numbers. No passage misled the reader. The rule the key needs is not there.
-- Side point, not graded: the reader says that "today" both paths still pass `-3` to the coercion with its sign (walk row 968, compiled row 961), and keeps a `0 <= v` guard for it. Both rows are `FIXED` (`a26e74f5c`). The orientation's line 91 states the current rule, and the reader quotes it, but follows the stale area parts. The key lists `interpreter.md:25` as stale. **`compiler.md:109` (row 961) is stale too, and the key's Skill line does not name it.** The guard does no harm, since `v` is a `nat`.
+- Side point, not graded: the reader says that "today" both paths still pass `-3` to the coercion with its sign (walk R-968, compiled R-961), and keeps a `0 <= v` guard for it. Both rows are `FIXED` (`a26e74f5c`). The orientation's line 91 states the current rule, and the reader quotes it, but follows the stale area parts. The key lists `interpreter.md:25` as stale. **`compiler.md:109` (R-961) is stale too, and the key's Skill line does not name it.** The guard does no harm, since `v` is a `nat`.
 
 ## Notes for the fix round
 
 - Orientation, line 91: add the coercion's `where` clause, for example `coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 256 } = Byte(v.asZZ32)`. Add one sentence saying that the checker refuses statically a numeral that breaks the clause, and walk refuses it when the binding runs. Without the clause, a raising body stops a compiled program before `run()`. This is the only cause of a non-right grade this round.
-- `compiler.md:109` (row 961, closed) and `interpreter.md:25` (row 968, closed) still describe a negative constant reaching the coercion with its sign. They produced a false side claim in case 32. Only `interpreter.md:25` is in the key's list of stale passages for case 32.
+- `compiler.md:109` (R-961, closed) and `interpreter.md:25` (R-968, closed) still describe a negative constant reaching the coercion with its sign. They produced a false side claim in case 32. Only `interpreter.md:25` is in the key's list of stale passages for case 32.
 - The orientation's "No `=` ties a numeral type to a number type" still has its example only at `NN32` (the key, case 26, Skill). It did not cost this reader anything.

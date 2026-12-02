@@ -1,4 +1,4 @@
-<!-- Probe for climb batch 16's Q1: whether the one library and the compiler's library use row 572's shape (an abstract method from one trait, a body from a sibling, none of the type's own), and what Scala's way of accepting it costs in the specification, the checker, walk and the code generator, measured with shadows and reproducers at 423958063. -->
+<!-- Probe for climb batch 16's Q1: whether the one library and the compiler's library use R-572's shape (an abstract method from one trait, a body from a sibling, none of the type's own), and what Scala's way of accepting it costs in the specification, the checker, walk and the code generator, measured with shadows and reproducers at 423958063. -->
 
 # Q1 probe: an abstract method from one trait, its body from a sibling
 
@@ -20,7 +20,7 @@ All reproducers were written for this probe. The ones that matter are quoted.
 
 ## Summary
 
-- **The library does not use row 572's shape.** No type in the one library or in the compiler's library inherits an abstract functional method and a sibling's body at the same parameter types without also providing their meet. The scan of the declarations and the shadow checker agree. With the filter lifted, the count stage (its limit raised) and the distance stage give tables and whole outputs identical to the base's.
+- **The library does not use R-572's shape.** No type in the one library or in the compiler's library inherits an abstract functional method and a sibling's body at the same parameter types without also providing their meet. The scan of the declarations and the shadow checker agree. With the filter lifted, the count stage (its limit raised) and the distance stage give tables and whole outputs identical to the base's.
 - **Scala's way is clean for equal parameter and return types inside one component.**
   - Checker: reading (a) plus one exemption.
   - Walk: two edits.
@@ -30,7 +30,7 @@ All reproducers were written for this probe. The ones that matter are quoted.
 - **It reaches further in two cases:**
   - A narrower return type needs a code-generator bridge (I prototyped one and it works) and a fix of the code generator's static choice at the call (not prototyped; the class fails to load with `VerifyError`).
   - Across an api boundary, in either direction, it reaches two code-generator defects that already exist and that valid programs reach today.
-- **The record's premise about walk is stale.** Walk does not stop at the call any more. It refuses row 572's shape at load (F-142). Row 572's walk note and Q1's text should be corrected.
+- **The record's premise about walk is stale.** Walk does not stop at the call any more. It refuses R-572's shape at load (F-142). R-572's walk note and Q1's text should be corrected.
 
 ## 1. The library's sites
 
@@ -48,9 +48,9 @@ A site is a type that provides an abstract declaration and a body of the same na
 
 | shape | functional | dotted | getter |
 |---|---|---|---|
-| row 572, no meet provided | **0** | 1 | 2 |
-| row 572, a third declaration below both provided (valid under every reading) | 9 | 6 | 0 |
-| row 727 (one type, abstract and body at one parameter type) | 0 | 0 | 0 |
+| R-572, no meet provided | **0** | 1 | 2 |
+| R-572, a third declaration below both provided (valid under every reading) | 9 | 6 | 0 |
+| R-727 (one type, abstract and body at one parameter type) | 0 | 0 | 0 |
 
 The compiler's library has no site of any kind.
 
@@ -85,11 +85,11 @@ The types: `RangeInternals.fss:675`, `:745`, `:790`, `:844`, `:915`, `:960`.
 |---|---|---|---|
 | base, tracked tool | equal to 15b's landed `checker-count.txt` (39 / 38) | — | 340 |
 | lifted, limit kept | equal to base | identical (F-42: the component's check is not reached; an api's are already read in full) | 339 |
-| base, limit raised | 41 / 41: 15b's 39 plus row 433's two return-type errors (`FortressLibrary.fss:3421-3424` against `:3233`) | — | 429 |
+| base, limit raised | 41 / 41: 15b's 39 plus R-433's two return-type errors (`FortressLibrary.fss:3421-3424` against `:3233`) | — | 429 |
 | **lifted, limit raised** | **equal to base, limit raised** | **identical** | 407 |
 | scala (functional), limit raised | equal | identical; the exemption fired 0 times | 426 |
-| scala2 (dotted, any other declaring type) | 40 / 40 | fired 92 times, all where the body's type is at or below the abstract one's (diamonds that pass today anyway); row 488's site `:130` gone | 405 |
-| scalab2 (dotted, siblings only) | 40 / 40 | **fired 0 times**; the only difference is row 488's `:130` site | 423 |
+| scala2 (dotted, any other declaring type) | 40 / 40 | fired 92 times, all where the body's type is at or below the abstract one's (diamonds that pass today anyway); R-488's site `:130` gone | 405 |
+| scalab2 (dotted, siblings only) | 40 / 40 | **fired 0 times**; the only difference is R-488's `:130` site | 423 |
 
 - **Against 15b's landed table**, the lifted run with the limit raised differs only in `#total 39→41` and `#locations 38→41`, and the base with the limit raised differs in the same two lines. The difference comes from raising the limit, not from lifting the filter.
 - **RangeInternals as the target**, with the limit raised, where the nine met sites are: base, lifted and scalab2 give identical tables and outputs and 0 firings. The one error is the export check, which runs only after an overloading check with no error.
@@ -97,9 +97,9 @@ The types: `RangeInternals.fss:675`, `:745`, `:790`, `:844`, `:915`, `:960`.
 **The distance stage**, all 12 components with every stage run, in my copy of the tool with the shadow ahead:
 - base: 49, equal to 15b's landed `distance.txt` row for row, except `#seconds` and `#machine`;
 - lifted: 49, table equal, sorted whole output identical, 0 firings;
-- scalab2: 48, 0 firings; the one change is row 488's `:130` (class BR).
+- scalab2: 48, 0 firings; the one change is R-488's `:130` (class BR).
 
-**The compiler's library.** Under `lifted` the library order compiles all five components, and the jars are byte-identical to the base's. CompilerJUTest under `lifted`, in one JVM at 4 threads: 1,212 tests, one failure: `XXXNoDuplicatesRuleAbstract`, "Saw wrong failure". That is row 727's expected failure, keyed on the code generator's message, now refused by the checker instead, as rung K plans. LibraryJUTest passes (86), and OtherCompilerJUTest passes (263).
+**The compiler's library.** Under `lifted` the library order compiles all five components, and the jars are byte-identical to the base's. CompilerJUTest under `lifted`, in one JVM at 4 threads: 1,212 tests, one failure: `XXXNoDuplicatesRuleAbstract`, "Saw wrong failure". That is R-727's expected failure, keyed on the code generator's message, now refused by the checker instead, as rung K plans. LibraryJUTest passes (86), and OtherCompilerJUTest passes (263).
 
 **So by both ways, reading (a) moves no site of either library.**
 
@@ -127,7 +127,7 @@ Variants:
 - `SibTrait`: `trait Z extends { A, B } end`, `object O extends Z end`.
 - `SibGeneric`: `trait A[\T\] pick(self): T`, `object O extends { A[\String\], B }`.
 - `SibDot` and `SibDotRev`: a dotted `m()`.
-- `Dup`: row 727's `XXXNoDuplicatesRuleAbstract` program.
+- `Dup`: R-727's `XXXNoDuplicatesRuleAbstract` program.
 - `TwoBodies`: two bodies. `TwoBodiesDot`: two dotted bodies, `O extends {A, B}` and `P extends {B, A}`.
 - `TwoAbs`: two abstract declarations; the object declares its own.
 - `TwoAbsTrait`: two abstract declarations met in a trait with none of its own; the object below declares its own.
@@ -153,7 +153,7 @@ Columns:
 | SibGeneric | refused | `b` ×3 | refused | `b` ×3 | `b` ×3 | `b` ×3 |
 | SibDot | refused ("does not define an abstract method") | refused | refused | refused (functional only) | `b` ×3 | `b` ×3 |
 | SibDotRev | **`b` ×3** | refused | refused | refused | `b` ×3 | `b` ×3 |
-| Dup (row 727) | refused | code generator stop | refused, "multiple declarations … (S)" | refused | refused | refused |
+| Dup (R-727) | refused | code generator stop | refused, "multiple declarations … (S)" | refused | refused | refused |
 | TwoBodies | refused | refused | refused | refused | refused | refused |
 | TwoBodiesDot | **`a` for O, `b` for P** | refused | refused | — | refused | `a` / `b` (unchanged) |
 | TwoAbs | `o o` | `o o` | `o o` | — | `o o` | `o o` |
@@ -193,7 +193,7 @@ SibApiUse2 and SibApiUse2Rev stay refused under `scalaeq` because an api's index
 
 **Unchanged.** The Meet Rule's wording (`advanced/overloading.tex:417-430` and `:469-485`) stays, because O no longer provides both declarations. P-147's coverage rule is satisfied under both readings: the team's abstract-method check counts inherited bodies (`AbstractMethodChecker.scala:94-107`, team lines).
 
-**Under reading (a)** no normative sentence changes. Under both readings the Appendix I effect sentence at `changes.tex:2622-2627` ("reads no abstract functional method of a trait that the component it checks declares (row 727)") becomes half false.
+**Under reading (a)** no normative sentence changes. Under both readings the Appendix I effect sentence at `changes.tex:2622-2627` ("reads no abstract functional method of a trait that the component it checks declares (R-727)") becomes half false.
 
 **The type group's later word.**
 - **Welterweight (2012, the calculus behind P-147)** refuses O:
@@ -219,7 +219,7 @@ SibApiUse2 and SibApiUse2Rev stay refused under `scalaeq` because an api's index
 For consistency, the same filter goes on the dotted set at `:387`. That is a team line; without it the dotted twin stays refused while the functional one is accepted. The variants are listed under Method above.
 
 **It still refuses:**
-- row 727, where the declaring type is the same;
+- R-727, where the declaring type is the same;
 - two sibling bodies;
 - an abstract method beside a sibling body with another return type;
 - two abstract declarations met in a type with none of its own. Scala accepts this last shape; walk refuses it today.
@@ -227,10 +227,10 @@ For consistency, the same filter goes on the dotted set at `:387`. That is a tea
 **It is local:**
 - it fires 0 times over the count stage, RangeInternals and the distance stage;
 - the compiler's library compiles with no firing;
-- the `scala2`+`cg` suites match the `lifted` ones: CompilerJUTest has only the row 727 flip, LibraryJUTest has 86 OK, OtherCompilerJUTest has 263 OK.
+- the `scala2`+`cg` suites match the `lifted` ones: CompilerJUTest has only the R-727 flip, LibraryJUTest has 86 OK, OtherCompilerJUTest has 263 OK.
 
 **Two caveats.**
-- The `scala` variants change 16–18 class files of CompilerBuiltin and 7 of CompilerLibrary, though the exemption never fires there. Only the order of an overload dispatcher's tests between excluding cases changes; for example, `CompilerBuiltin$Unordered`'s SQCAP tests the arrow type before or after `Comparison`. This is F-232 and row 488 territory. `lifted` alone and `cg` alone leave the jars byte-identical.
+- The `scala` variants change 16–18 class files of CompilerBuiltin and 7 of CompilerLibrary, though the exemption never fires there. Only the order of an overload dispatcher's tests between excluding cases changes; for example, `CompilerBuiltin$Unordered`'s SQCAP tests the arrow type before or after `Comparison`. This is F-232 and R-488 territory. `lifted` alone and `cg` alone leave the jars byte-identical.
 - Bodies in an imported api are invisible to the rule as built, because an api's index has no bodies. An api declaration without the `abstract` modifier would have to be read as a body.
 
 ### 2.3 Walk
@@ -272,7 +272,7 @@ The old internal error at the call (`MethodClosure.java:88`) is no longer reache
 | code generator | none |
 | specification | the override case and the normative non-accessibility sentence, plus Appendix I |
 
-Measured: no other program's result changes, the library never triggers it, and rows 727 and 572 close the way Scala closes them.
+Measured: no other program's result changes, the library never triggers it, and R-727 and R-572 close the way Scala closes them.
 
 It reaches further in three directions:
 - covariant returns: the code generator's static call choice;
@@ -288,16 +288,16 @@ Reading (a) remains one condition with no change to the specification. It agrees
 | option | what it changes |
 |---|---|
 | (a), K's default | refuses everything walk refuses |
-| S= | accepts row 572's shape with equal return types, on both paths |
+| S= | accepts R-572's shape with equal return types, on both paths |
 | S< | Scala's full override, covariant returns included; adds code-generator work |
 
 Which keeps current behaviour:
-- On the compiled path, S= keeps every run that works today, all of which have equal return types, and refuses only row 727 and the differing-return shapes that crash today.
+- On the compiled path, S= keeps every run that works today, all of which have equal return types, and refuses only R-727 and the differing-return shapes that crash today.
 - In walk, (a) keeps today's verdicts.
 
 **Corrections to the record.**
-- Row 572's walk note ("InterpreterBug … row 100's mechanism") and Q1's and K's text are stale. Walk refuses at load (F-142).
-- "Row 727 is refused by every source" is overstated. Welterweight's `No-Dup-Abs-Conc` (`fig-meetrule.tick:14`; `static.tick:53`) admits an abstract declaration and a concrete one at an identical domain, and for methods that means one declaring type.
+- R-572's walk note ("InterpreterBug … R-100's mechanism") and Q1's and K's text are stale. Walk refuses at load (F-142).
+- "R-727 is refused by every source" is overstated. Welterweight's `No-Dup-Abs-Conc` (`fig-meetrule.tick:14`; `static.tick:53`) admits an abstract declaration and a concrete one at an identical domain, and for methods that means one declaring type.
 - Climb batch 16's K text says the compiler's library declares no abstract functional method. It does, in the api: `CompilerBuiltin.fsi:37-40` declares `abstract opr ||` and others. These are symbolic and api-side, and the measured guard is clean.
 
 **Defects (rows for `ledger.py add`, each passing `ledger.py check --rows` except the `?` number cell):**
@@ -305,16 +305,16 @@ Which keeps current behaviour:
 ```
 | ? | the code generator gives an object no forwarder for a method body that it inherits from an imported api's trait that is not first in its extends clause, so a call of that method on the object dies with `AbstractMethodError` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | none | climb batch 16's Q1 probe | `dumpMethodChaining` forwards only declarations with a body (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:965` at 423958063), and an api's declarations have none in its index. Probe: api `Q1ApiB` with `trait B pick(self): String end`, its component giving the body `"b"`; a program with `trait C other(self): String = "c" end`, `object O extends { C, B } end`, `pick(O)`: 'Receiver class ...$O does not define or inherit an implementation of ... pick?0()' of interface `Q1ApiB$B`. With `extends { B, C }` it runs `b`, as walk does in both orders. |
 | ? | the code generator crashes, 'Not in the trait table: C', on an object whose first supertrait is an imported api's trait and whose later supertrait defines a method of a name that the api's trait declares, also where the two overload validly | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | none | climb batch 16's Q1 probe | siblings: the row of the api body not forwarded. `dumpMethodChaining` compares the trait of each same-named method of the first supertrait with the body's trait (`typeAnalyzer.equiv`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:1006` at 423958063), and the api trait's type is not in the code generator's trait table. Probe: api `Q1ApiC` with `trait C abstract tag(self, n: ZZ32): String end`; a program with `trait D tag(self, s: String): String = s end`, `object O extends { C, D } tag(self, n: ZZ32): String = "c" end`: the compile stops with the RuntimeException; walk prints `cd`. |
-| ? | the compiled checker accepts an object that inherits an abstract functional method from one trait and a body of another return type from a sibling trait, and the program dies at its first call: `AbstractMethodError`, or `VerifyError` where it reads the call at the body's narrower type | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Meet Rule" | none | climb batch 16's Q1 probe | siblings: 572, 727. Row 572's mechanism (`OverloadingChecker.scala:139-141` at 423958063) with return types that differ: `trait A pick(self): R end`, `trait B pick(self): R1 = R1 end` (`R1` an object of trait `R`), `object O extends { A, B } end`; `pick(O)` dies, 'O does not define or inherit an implementation of the resolved method abstract R pick?0() of interface A'; the same with the return types swapped. `o1: R1 = pick(O)` passes the checker, which types the call `R1`, and the class fails to load, 'Type R is not assignable to R1'. Walk refuses all three at load. |
-| ? | under walk an object that inherits two dotted declarations of one signature from sibling traits keeps the one of the first trait in its extends clause: two bodies run that one's, and an abstract one beside a body is refused or runs the body by the order | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Meet Rule" | none | climb batch 16's Q1 probe | siblings: 444, 572. The object's methods are keyed by signature (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:182-183` at 423958063) and the first declaration met is kept (`putIfAbsent`, `:846-859`), in the order of the extends clause. `m(): String = "a"` in `A`, `= "b"` in `B`: `object O extends { A, B }` prints `a`, `object P extends { B, A }` prints `b`. With `A`'s `m()` abstract, `extends { B, A }` runs `b` and `extends { A, B }` is refused, 'Object O does not define an abstract method declared in type A'. The compiled checker refuses all four, 'Invalid overloading of m in trait O'. |
+| ? | the compiled checker accepts an object that inherits an abstract functional method from one trait and a body of another return type from a sibling trait, and the program dies at its first call: `AbstractMethodError`, or `VerifyError` where it reads the call at the body's narrower type | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Meet Rule" | none | climb batch 16's Q1 probe | siblings: R-572, R-727. R-572's mechanism (`OverloadingChecker.scala:139-141` at 423958063) with return types that differ: `trait A pick(self): R end`, `trait B pick(self): R1 = R1 end` (`R1` an object of trait `R`), `object O extends { A, B } end`; `pick(O)` dies, 'O does not define or inherit an implementation of the resolved method abstract R pick?0() of interface A'; the same with the return types swapped. `o1: R1 = pick(O)` passes the checker, which types the call `R1`, and the class fails to load, 'Type R is not assignable to R1'. Walk refuses all three at load. |
+| ? | under walk an object that inherits two dotted declarations of one signature from sibling traits keeps the one of the first trait in its extends clause: two bodies run that one's, and an abstract one beside a body is refused or runs the body by the order | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Meet Rule" | none | climb batch 16's Q1 probe | siblings: R-444, R-572. The object's methods are keyed by signature (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:182-183` at 423958063) and the first declaration met is kept (`putIfAbsent`, `:846-859`), in the order of the extends clause. `m(): String = "a"` in `A`, `= "b"` in `B`: `object O extends { A, B }` prints `a`, `object P extends { B, A }` prints `b`. With `A`'s `m()` abstract, `extends { B, A }` runs `b` and `extends { A, B }` is refused, 'Object O does not define an abstract method declared in type A'. The compiled checker refuses all four, 'Invalid overloading of m in trait O'. |
 ```
 
-A note for row 572: walk refuses its shape at load since 833420ce4, "Invalid overloading of pick in O …" (F-142).
+A note for R-572: walk refuses its shape at load since 833420ce4, "Invalid overloading of pick in O …" (F-142).
 
 **For FACTS:**
-1. The two libraries hold no unmet row 572 shape. Nine RangeInternals types have it with their meet provided by `BoundedScalarRange`'s body. Reading (a) and Scala's exemption change nothing there. The evidence is the count stage with the limit raised (lifted and scala identical to base) and the distance stage (lifted 49, identical to base). Detail: §1.
-2. The compiled path accepts row 572's shape and runs the body for every call form when the return types are equal, and dies when they differ. The evidence is the Sib and Ret runs. Detail: §2.4.
-3. Walk refuses row 572's shape at load. Beneath that check, an object keeps the first declaration of each signature in extends order. The evidence is the SibDotRev and TwoBodiesDot runs. Detail: §2.3.
+1. The two libraries hold no unmet R-572 shape. Nine RangeInternals types have it with their meet provided by `BoundedScalarRange`'s body. Reading (a) and Scala's exemption change nothing there. The evidence is the count stage with the limit raised (lifted and scala identical to base) and the distance stage (lifted 49, identical to base). Detail: §1.
+2. The compiled path accepts R-572's shape and runs the body for every call form when the return types are equal, and dies when they differ. The evidence is the Sib and Ret runs. Detail: §2.4.
+3. Walk refuses R-572's shape at load. Beneath that check, an object keeps the first declaration of each signature in extends order. The evidence is the SibDotRev and TwoBodiesDot runs. Detail: §2.3.
 
 **Decisions I took.**
 - I read "its limit" as F-42's return. Raising only the timeout would show nothing, and the lifted run with the limit kept proves it.

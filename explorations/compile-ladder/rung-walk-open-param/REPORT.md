@@ -1,8 +1,8 @@
-<!-- Climb batch 11, rung W (rung-walk-open-param): walk leaves open an F-bounded type parameter that nothing at a call fixes (Q1, way 11), stops running a declaration that a trait's override declaration overrides (row 614), and checks object expressions under the Meet Rule for Functional Methods (row 618). Worktree /home/user/fortress-walkopen, branch wip/rung-walk-open-param, base 83b1cae78, seeded from /home/user/fortress-base11. Commits: c022fda6e (the tests), c0b2888f2 (walk), 404f62fd4 (the specification). The placeholders NEW-W-1, NEW-W-3, NEW-W-4, NEW-W-5 and NEW-W-6 are rows 645 to 649, numbered by `ledger.py add` at the gather and put in here, in `SKEPTIC.md` and in the specification; NEW-W-2 was never opened (row 473). -->
+<!-- Climb batch 11, rung W (rung-walk-open-param): walk leaves open an F-bounded type parameter that nothing at a call fixes (Q1, way 11), stops running a declaration that a trait's override declaration overrides (R-614), and checks object expressions under the Meet Rule for Functional Methods (R-618). Worktree /home/user/fortress-walkopen, branch wip/rung-walk-open-param, base 83b1cae78, seeded from /home/user/fortress-base11. Commits: c022fda6e (the tests), c0b2888f2 (walk), 404f62fd4 (the specification). The placeholders NEW-W-1, NEW-W-3, NEW-W-4, NEW-W-5 and NEW-W-6 are R-645, R-646, R-647, R-648, R-649, numbered by `ledger.py add` at the gather and put in here, in `SKEPTIC.md` and in the specification; NEW-W-2 was never opened (R-473). -->
 
 # Rung W of climb batch 11: an open type parameter, a trait's override and object expressions, under walk
 
-- problem: the five red examples of `ant testSpecData` and the smoke test stop at a reduction that writes no static argument (FACTS, "`ant testSpecData` runs 130 ..."); this is ledger row 424's F-bounded half; with rows 614 and 618, explorations/fortress-gap-ledger.md:143
+- problem: the five red examples of `ant testSpecData` and the smoke test stop at a reduction that writes no static argument (FACTS, "`ant testSpecData` runs 130 ..."); this is ledger R-424's F-bounded half; with R-614 and R-618, explorations/fortress-gap-ledger.md:143
 - spec: `reductions.tex`, section "Summations and Other Reduction Expressions" (the desugaring by the type `N` of the expression), and `traits.tex`, section "Method Declarations" (what an `override` declaration overrides), Specification/basic/traits.tex:585
 - precedent: the probe's patch for way 11, re-read on this base, explorations/compile-ladder/plan-9/probes/P1-open.patch:1; batch 10's per-type reading of `override` in walk's load check, ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:1211
 - deviation: the probe's helper `unfixedSelfBounded` is inlined, and its trace rule is named `open`, not `p1`, ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java:191
@@ -16,7 +16,7 @@
 
 The rung makes three repairs of walk, all under `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/`. It changes no line of the library, the checker or the harness.
 
-**The open type parameter (Q1, way 11; row 424's F-bounded half).** The bound of a type parameter can mention the parameter itself, as `SUM[\T extends AdditiveGroup[\T\]\]`'s does. Such a bound is not a type until the parameter's instance is known, so there is no bound to take. Where nothing at a call fixed such a parameter, walk gave it `BottomType`, and a reduction that writes no static argument refused its first element. Walk now leaves such a parameter open:
+**The open type parameter (Q1, way 11; R-424's F-bounded half).** The bound of a type parameter can mention the parameter itself, as `SUM[\T extends AdditiveGroup[\T\]\]`'s does. Such a bound is not a type until the parameter's instance is known, so there is no bound to take. Where nothing at a call fixed such a parameter, walk gave it `BottomType`, and a reduction that writes no static argument refused its first element. Walk now leaves such a parameter open:
 
 - `EvaluatorBase.instanceOf` (`EvaluatorBase.java:184-194`) gives the parameter the open type `BottomType.OPEN` when three things hold: the arguments do not fix it, its bound mentions it (`mentionsItself`, `:480`), and its instance is still `BottomType`. This happens at instantiation only (batch 9 rung W's D1), for any generic function, a big operator included. The plain-bounded static parameters of a big operator stay at `BottomType` (D2).
 - `BottomType.OPEN` (`types/BottomType.java:36`) is below every type, as `BottomType.ONLY` is, and its `typeMatch` admits every value. The fallback in `FType.subtypeOf` (`types/FType.java:315`) puts no type but `OPEN` itself below it.
@@ -24,21 +24,21 @@ The rung makes three repairs of walk, all under `ProjectFortress/src/com/sun/for
 
 So `SUM[j <- 0#4] j` is `6`, `SUM[j <- 0#4] (j / 2.0)` is `3.0` and `PROD[j <- 1#0] j` is `1`. A set comprehension is still built at its elements' type, `NodeSet[\Int\]`, as on the base.
 
-**A trait's override (row 614).** Walk built an object's methods from every method declared in its transitive supertraits (`Constructor.finishInitializing`, `values/Constructor.java:242-270`, and `accumulateEnvMethods`). It dropped an inherited declaration only by name, and only where the object itself declares an `override`. A trait's own `override` declaration dropped nothing. Take `trait W extends S`, where `W` overrides `S`'s `tag` and `dot` over `Number`: `object Wo extends W` ran `S`'s declarations over `ZZ32`, because they are more specific.
+**A trait's override (R-614).** Walk built an object's methods from every method declared in its transitive supertraits (`Constructor.finishInitializing`, `values/Constructor.java:242-270`, and `accumulateEnvMethods`). It dropped an inherited declaration only by name, and only where the object itself declares an `override`. A trait's own `override` declaration dropped nothing. Take `trait W extends S`, where `W` overrides `S`'s `tag` and `dot` over `Number`: `object Wo extends W` ran `S`'s declarations over `ZZ32`, because they are more specific.
 
 Now `Constructor.overriddenInTraits` (`:448`) computes what each trait provides, by the traits chapter: what it declares, and what its immediate supertraits provide, except the declarations that its own `override` declarations override. A declaration is overridden when the override has the same name and self position, and each other parameter type of the declaration is a subtype of the override's (`overriddenBy`, `:504`). A trait method that the object inherits on no path is left out of its methods (`:555`, `:570`). The object's own `override` declarations keep their drop by name.
 
-The reading is row 615's: a type's own `override` declarations override. An object that extends both `W` and `S` still inherits `S`'s `tag`, by the path through `S`, and walk still refuses it at load (row 615's pin, `FunctionalMethodOverrideOtherPathWalk.fss`, green).
+The reading is R-615's: a type's own `override` declarations override. An object that extends both `W` and `S` still inherits `S`'s `tag`, by the path through `S`, and walk still refuses it at load (R-615's pin, `FunctionalMethodOverrideOtherPathWalk.fss`, green).
 
-**Object expressions under the Meet Rule (row 618).** Batch 10's load check runs `FunctionalMethodMeets` over the traits and objects that components declare (`BuildEnvironments.java:1209-1227`). Walk lifts each object expression to the top level and makes its type later, in `registerObjectExprs` (`interpreter/env/ComponentWrapper.java:156-172`), after that check has run (`interpreter/Driver.java:227`). Now the static `BuildEnvironments.finishObjectTrait`, which gives an object expression's type its supertypes, also runs `FunctionalMethodMeets.check` on that type (`BuildEnvironments.java:993-997`). It does so only for an object expression without static parameters, as the declared check skips generic types.
+**Object expressions under the Meet Rule (R-618).** Batch 10's load check runs `FunctionalMethodMeets` over the traits and objects that components declare (`BuildEnvironments.java:1209-1227`). Walk lifts each object expression to the top level and makes its type later, in `registerObjectExprs` (`interpreter/env/ComponentWrapper.java:156-172`), after that check has run (`interpreter/Driver.java:227`). Now the static `BuildEnvironments.finishObjectTrait`, which gives an object expression's type its supertypes, also runs `FunctionalMethodMeets.check` on that type (`BuildEnvironments.java:993-997`). It does so only for an object expression without static parameters, as the declared check skips generic types.
 
-So take `A` and `B`, each declaring `pick(self)`: walk now refuses `object extends { A, B } end` at load, "Invalid overloading of pick in ...". The compiled checker still accepts that pair (row 570). After this rung, walk refuses at load a program that the checker accepts.
+So take `A` and `B`, each declaring `pick(self)`: walk now refuses `object extends { A, B } end` at load, "Invalid overloading of pick in ...". The compiled checker still accepts that pair (R-570). After this rung, walk refuses at load a program that the checker accepts.
 
 ## 2. The tests, failing then passing
 
 The interpreter tests, in `ProjectFortress/tests/`:
 
-- `UnwrittenReductionWalk.fss`, promoted by `git mv` from `XXXUnwrittenSumRungF.fss` (row 424): `emptySum(0)` is `0`, `SUM[j <- 0#4] j` is `6`, `PROD[j <- 1#3] j` is `6`.
+- `UnwrittenReductionWalk.fss`, promoted by `git mv` from `XXXUnwrittenSumRungF.fss` (R-424): `emptySum(0)` is `0`, `SUM[j <- 0#4] j` is `6`, `PROD[j <- 1#3] j` is `6`.
 - `InferUnfixedFBoundedWalk.fss`, new:
   - `SUM[j <- 0#4] (j / 2.0)` is `3.0`;
   - `PROD[j <- 1#0] j` is `1`;
@@ -47,10 +47,10 @@ The interpreter tests, in `ProjectFortress/tests/`:
   - `mk()`, of `mk[\T extends Cmp[\T\]\](): BoxU[\T\]`, runs, and its getter answers;
   - `"ab.c".upto('.')` is `"ab"`.
 - `XXXUnwrittenEmptyFloatSumWalk.fss`, a new expected failure (645): `emptyRSum(0)`, of `emptyRSum(n: ZZ32): RR64 = SUM[j <- 0#n] (j / 2.0)`, is `0.0` and an `RR64`.
-- `XXXUnwrittenBigMinMaxWalk.fss`, a new expected failure (row 473's open half, whose reproducer was `none`; first written here as a new row, NEW-W-2): `BIG MINMAX[i <- 0#4] i` is `(0, 3)`. It was measured first as a plain test. It stops under the open parameter as on the base, so it is gated as an expected failure, as the section says.
+- `XXXUnwrittenBigMinMaxWalk.fss`, a new expected failure (R-473's open half, whose reproducer was `none`; first written here as a new row, NEW-W-2): `BIG MINMAX[i <- 0#4] i` is `(0, 3)`. It was measured first as a plain test. It stops under the open parameter as on the base, so it is gated as an expected failure, as the section says.
 - `XXXComprehensionTypedBindingWalk.fss`, a new expected failure (646): `s: Set[\ZZ32\] = { n^2 | n <- -2:2 }`, and `|s|` is `3`.
-- `OverrideInTraitWalk.fss`, promoted from `XXXOverrideInTraitWalk.fss` (row 614).
-- `FunctionalMethodMeetObjectExpressionWalk.fss` and its `.test`, promoted from `XXXFunctionalMethodMeetObjectExpressionWalk.*` (row 618), with the key `load_exception_contains=Invalid overloading of pick`.
+- `OverrideInTraitWalk.fss`, promoted from `XXXOverrideInTraitWalk.fss` (R-614).
+- `FunctionalMethodMeetObjectExpressionWalk.fss` and its `.test`, promoted from `XXXFunctionalMethodMeetObjectExpressionWalk.*` (R-618), with the key `load_exception_contains=Invalid overloading of pick`.
 
 The failing runs went through the harness on the base's code: the worktree as seeded, before the edit was first built at 23:54 UTC.
 
@@ -107,7 +107,7 @@ Each program ran once under walk on the final code, from 2026-10-09T00:02:25Z to
 | `posFeedback` | rc 0 | |
 
 - The smoke test and 14 of the 18 demos run to the end, as the probe measured under way 11 (`explorations/compile-ladder/plan-9/probes/P1.md`, "What was measured").
-- The four that stop do so after their sums, at lines that answer 8 makes explicit: a `ZZ64` divided by an `RR64` (`BiCGSTAB.fss:177`), and an `RR64` juxtaposed with a `QQ` (`BirdCount1m.fss:28` and its two siblings). Neither is row 424's failure.
+- The four that stop do so after their sums, at lines that answer 8 makes explicit: a `ZZ64` divided by an `RR64` (`BiCGSTAB.fss:177`), and an `RR64` juxtaposed with a `QQ` (`BirdCount1m.fss:28` and its two siblings). Neither is R-424's failure.
 - On the old code the smoke test stops at its `SUM`, rc 1 (`old-fortress.sh /home/user/fortress-base11 ... explorations/claude_demo.fss`): "Unification error: Closure/Constructor for join param 1 (a:BOTTOM) got arg 98: ZZ32 of type Int".
 - Under Q1, the skill's walk example can return to `explorations/claude_demo.fss` (PLAN, batch 11's line), at the curator's word to the skill writer. The line is `references/interpreter.md:68` on this base.
 
@@ -126,7 +126,7 @@ Each probe is a one-expression program under `tmp/`, run with `explorations/coor
 | `{[\ZZ32\] n^2 \| n <- -2:2 }` at the same binding | not run | `NodeSet[\ZZ32\]`, size 3 (the workaround) |
 | `mk()`, `mk[\T extends Cmp[\T\]\](): BoxU[\T\]` | `BoxU[\BOTTOM\]` | `BoxU[\OPEN\]` |
 | `"ab.c".upto('.')`, `.beyond('.')` | `ab`, `c` | the same |
-| `BIG MINMAX[i <- 0#4] i` | rc 1: InterpreterBug, simpleJoin(a:Any,b:Any) ... has neither body nor def | the same (row 473) |
+| `BIG MINMAX[i <- 0#4] i` | rc 1: InterpreterBug, simpleJoin(a:Any,b:Any) ... has neither body nor def | the same (R-473) |
 | `explorations/claude_demo.fss` | rc 1 at its `SUM` | rc 0 |
 
 Three probes of the open type's reach ran on the new code only. Each uses a generic object instantiated at the open type (`Holder[\OPEN\]`).
@@ -139,7 +139,7 @@ These methods run:
 - `over(x: T)`, overloaded with `over(x: String)`, on `3`;
 - `one(a: T)`, beside an inherited abstract `one(a: Any): Any`, on `3`.
 
-But `sj(a: (T,T), b: (T,T))`, beside an inherited abstract `sj(a: Any, b: Any): Any`, is not chosen for two pairs. The abstract one runs: "MethodClosure sj(a:Any,b:Any):Any ... has neither body nor def". The same object at `ZZ32` chooses its own `sj`. That is row 473's shape: `MinMaxReduction`'s `simpleJoin` beside `AssociativeReduction`'s.
+But `sj(a: (T,T), b: (T,T))`, beside an inherited abstract `sj(a: Any, b: Any): Any`, is not chosen for two pairs. The abstract one runs: "MethodClosure sj(a:Any,b:Any):Any ... has neither body nor def". The same object at `ZZ32` chooses its own `sj`. That is R-473's shape: `MinMaxReduction`'s `simpleJoin` beside `AssociativeReduction`'s.
 
 ## 6. Where the fixes belong, and the precedents
 
@@ -156,8 +156,8 @@ Section 9 gives the ways that each repair had and the one taken.
 ## 7. What the specification settles
 
 - The desugaring of a reduction is directed by type (`reductions.tex`; `defining-generators.tex`, subsection "Simple Desugaring of Expressions with Generators"). `SUM[j <- 0#4] (j / 2.0)` is `SUM[\RR64\]`, which gives `3.0`, and an empty one is `RR64`'s zero. Walk has no static types and cannot choose `N`. Leaving the parameter open gives the same values where elements exist (section 5); the empty case is 645.
-- `traits.tex`, section "Method Declarations": a trait inherits from its immediate supertraits all their declarations except those that are overridden. An `override` declaration overrides an inherited one of the same name and self position whose parameter type is a strict subtype of its own. Row 614's test and row 615's pin both follow this text, read per type.
-- `advanced/overloading.tex`, section "Meet Rule": the Meet Rule for Functional Methods covers declarations "occurring in trait or object declarations or object expressions". No passage names rows 614 or 618, and neither row needs a change of text.
+- `traits.tex`, section "Method Declarations": a trait inherits from its immediate supertraits all their declarations except those that are overridden. An `override` declaration overrides an inherited one of the same name and self position whose parameter type is a strict subtype of its own. R-614's test and R-615's pin both follow this text, read per type.
+- `advanced/overloading.tex`, section "Meet Rule": the Meet Rule for Functional Methods covers declarations "occurring in trait or object declarations or object expressions". No passage names R-614 or R-618, and neither row needs a change of text.
 - `comprehensions.tex`, section "Comprehensions": "Comprehensions evaluate to aggregate values and have corresponding aggregate types". So `{ n^2 | n <- -2:2 }` over `ZZ32` is a `Set[\ZZ32\]` (646).
 
 ## 8. Sentences of the specification and the record made false
@@ -165,18 +165,18 @@ Section 9 gives the ways that each repair had and the one taken.
 Edited by this rung (the judgement's section 3), with the lines on the base:
 
 - `Specification/basic/inference.tex:285-289`: "It still erases to \TYP{BottomType} a type parameter whose bound mentions the type parameter itself, as the big operators $\sum$ and $\prod$ declare theirs, and the static parameters of a big operator that a reduction or a comprehension invokes without its static arguments ..."; now at `:285-302`.
-- `Specification/basic/expressions/reductions.tex:31-33`: "When no argument of the big operator fixes the element type, the interpreter takes \TYP{BottomType} for it, and the reduction then accepts no element (row~424 ...)"; now at `:31-47`.
-- `Specification/appendices/changes.tex`, entry "Reductions whose element type nothing fixes": the Rationale's "The interpreter takes \TYP{BottomType} for the static parameter of a big operator that no argument fixes (row~424 ...)" (`:1029-1030`) and the Effect's "None beyond the box" (`:1041`). Amended at `:1024-1032`, `:1038-1052` and `:1065-1072`.
+- `Specification/basic/expressions/reductions.tex:31-33`: "When no argument of the big operator fixes the element type, the interpreter takes \TYP{BottomType} for it, and the reduction then accepts no element (R-424 ...)"; now at `:31-47`.
+- `Specification/appendices/changes.tex`, entry "Reductions whose element type nothing fixes": the Rationale's "The interpreter takes \TYP{BottomType} for the static parameter of a big operator that no argument fixes (R-424 ...)" (`:1029-1030`) and the Effect's "None beyond the box" (`:1041`). Amended at `:1024-1032`, `:1038-1052` and `:1065-1072`.
 - `Specification/appendices/changes.tex`, entry "The inference of a call's static arguments": the Rationale's "By decision, a type parameter whose bound mentions the type parameter itself keeps \TYP{BottomType}: ... and the revival has not yet decided that case." (`:1738-1741`), and "... leaves unchanged the case of a type parameter whose bound mentions itself, which the revival has not yet decided." (`:1756-1757`). Amended at `:1724-1734`, `:1779-1794`, `:1806-1807` and `:1916-1923`.
 
 Not edited here, for the gather and the skill writer:
 
 - FACTS, "Under `walk`, a type parameter that nothing at a call fixes takes its declared bound ...": "Left at `BottomType`: an F-bounded parameter, a big operator's static parameters (D2), ..." (record.md gives the replacement).
 - FACTS, "`ant testSpecData` runs 130 ... and 5 are red, all of one cause" (record.md).
-- FACTS, "Walk applies at load the Meet Rule for Functional Methods ...": "runs `OverloadedFunction.FunctionalMethodMeets` over every trait and object without static parameters", and "the residues are rows 611, 612, 614, 616 and 618" (record.md).
-- `.claude/skills/fortress-repo/SKILL.md:126`: "Under walk, one whose bound names the parameter itself, such as `SUM`'s, still gets the empty type `Bottom` (ledger row 424)."
-- `.claude/skills/fortress-repo/references/library.md:25`: "Under walk, a call without it fails at its first element (ledger row 424)."
-- `.claude/skills/fortress-repo/references/interpreter.md:68`: "Do not use `explorations/claude_demo.fss`: it dies under walk (ledger row 424)."
+- FACTS, "Walk applies at load the Meet Rule for Functional Methods ...": "runs `OverloadedFunction.FunctionalMethodMeets` over every trait and object without static parameters", and "the residues are R-611, R-612, R-614, R-616 and R-618" (record.md).
+- `.claude/skills/fortress-repo/SKILL.md:126`: "Under walk, one whose bound names the parameter itself, such as `SUM`'s, still gets the empty type `Bottom` (ledger R-424)."
+- `.claude/skills/fortress-repo/references/library.md:25`: "Under walk, a call without it fails at its first element (ledger R-424)."
+- `.claude/skills/fortress-repo/references/interpreter.md:68`: "Do not use `explorations/claude_demo.fss`: it dies under walk (ledger R-424)."
 - `.claude/skills/fortress-repo/references/tests-running.md:54`: "Five of its examples fail today: reductions written without their element type."
 - `.claude/skills/fortress-repo/references/revival-changes.md:65-69`, "A type parameter that a call does not fix", stays true; record.md gives the entries for this rung's changes.
 - The judgement (`explorations/reviews/p1-judgement.md:74`, `:89`) reads a variable declared `Set[\ZZ32\]` as admitting the comprehension under way 11. Measured, the variable refuses it under way 11 as on the base (646).
@@ -187,11 +187,11 @@ Not edited here, for the gather and the skill writer:
    - Ways not taken, each measured or read by the probe (`P1.md`): `ZZ32` (way 1), `Any` (9), the bound without the parameter (10) and refusal (12). The library's devices (ways 4 and 5) and respelling the programs (way 6) are ruled out by R10 and POSITIONS, "The specification's examples join the gate at zero red."
    - Within way 11, the open type is given only at instantiation, and for any generic function, not for big operators only (the judgement's section 4 default).
 2. **The plain-bounded static parameters of big operators stay at `BottomType`** (D2). Not taken: the open type for them too, the judgement's section 5 candidate. It is not measured here: D2's six tests are its measure, and the section names no such change. It is left for the next walk rung, with the candidate noted on D2's entry (record.md).
-3. **Row 614 by the per-type reading of `override`**, row 615's landed reading. Not taken:
+3. **R-614 by the per-type reading of `override`**, R-615's landed reading. Not taken:
    - dropping by name, as walk does for an object's own `override`: that drops unrelated overloads of the name;
-   - dropping a declaration overridden on any path, not on every path: that makes `FunctionalMethodOverrideOtherPathWalk` load, against row 615's pin, which the section keeps;
+   - dropping a declaration overridden on any path, not on every path: that makes `FunctionalMethodOverrideOtherPathWalk` load, against R-615's pin, which the section keeps;
    - comparing by strict subtype only, the chapter's "strict subtype": the chapter's second clause already makes an equal parameter type not inherited, so the rung follows `FunctionalMethodMeets.inherited`, which is not strict.
-4. **Row 618's check where the object expression's type is finished.** Not taken:
+4. **R-618's check where the object expression's type is finished.** Not taken:
    - `checkFunctionalMethodMeets`, which runs before walk makes those types (`Driver.java:227`);
    - `ComponentWrapper.registerObjectExprs`, under `interpreter/env/`: the section's files do not name it, and it would put a path outside the paths that the stages cannot read;
    - `Constructor.finishInitializing`, which runs for every object and every instance.
@@ -201,13 +201,13 @@ Not edited here, for the gather and the skill writer:
 6. **The comprehension's typed binding as an expected failure of its own (646).** Not taken: keeping it in the plain test, which is red under every way, or dropping it, since a measured defect needs a home. The plain test keeps the comprehension, its size and its members.
 7. **The empty sum's assertion of its type.** Not taken: the value alone, which passes since `0 = 0.0` under walk, so that the expected failure would never have been red.
 8. **No decision record.** The section asks for none. The Appendix I entries cite the judgement, `explorations/reviews/p1-judgement.md`, as the full reasoning.
-9. **The demos with private caches, four at a time**, as the probe ran them. The 18 are the rows of `demos-count.txt` whose failure was row 424's (`git show ab067d9b6^:explorations/compile-ladder/rung-flat-tower/probes/demos-count.txt`).
+9. **The demos with private caches, four at a time**, as the probe ran them. The 18 are the rows of `demos-count.txt` whose failure was R-424's (`git show ab067d9b6^:explorations/compile-ladder/rung-flat-tower/probes/demos-count.txt`).
 
 ## 10. Points to report
 
 - An interpreter test whose verdict changes other than by the rung's intent: none. `ant testSystem` has 0 failures in 520 tests. The verdicts that change are the three promotions, by intent.
 - A library type or a team test that walk now refuses at load: none. Every test loads the library, and `testSystem` is green.
-- A change to which declaration walk runs for a set it loads today, beyond row 614's: none found. The library declares no `override`. The team's tests that declare one (`disp0.fss`, `disp1.fss`, `FunctionalMethodMeetProvided.fss`) declare it on objects, whose handling is unchanged, and they pass.
+- A change to which declaration walk runs for a set it loads today, beyond R-614's: none found. The library declares no `override`. The team's tests that declare one (`disp0.fss`, `disp1.fss`, `FunctionalMethodMeetProvided.fss`) declare it on objects, whose handling is unchanged, and they pass.
 - Each place where a program can now print `OPEN`:
   - the type of a value of a generic type instantiated at an open parameter, as `ilkName` prints it (`BoxU[\OPEN\]`, `Holder[\OPEN\]`, section 5);
   - by reading, any walk diagnostic that prints such a type, or an overload's domain at it;
@@ -222,13 +222,13 @@ Not edited here, for the gather and the skill writer:
 
 ## 11. Defects, each with its home
 
-- Row 424's F-bounded half: home 1, repaired; `UnwrittenReductionWalk.fss`, `InferUnfixedFBoundedWalk.fss`.
-- Row 614: home 1, repaired; `OverrideInTraitWalk.fss`.
-- Row 618: home 1, repaired; `FunctionalMethodMeetObjectExpressionWalk.fss` and its `.test`.
+- R-424's F-bounded half: home 1, repaired; `UnwrittenReductionWalk.fss`, `InferUnfixedFBoundedWalk.fss`.
+- R-614: home 1, repaired; `OverrideInTraitWalk.fss`.
+- R-618: home 1, repaired; `FunctionalMethodMeetObjectExpressionWalk.fss` and its `.test`.
 - 645, an empty unwritten reduction over a type other than `ZZ32` takes `ZZ32`'s identity: home 2, settled by the desugaring by `N`; `XXXUnwrittenEmptyFloatSumWalk.fss`.
-- Row 473's open half (first written here as a new row, NEW-W-2), an unwritten `BIG MINMAX` stops: home 2, the reduction's answer being `(0, 3)`; `XXXUnwrittenBigMinMaxWalk.fss`.
+- R-473's open half (first written here as a new row, NEW-W-2), an unwritten `BIG MINMAX` stops: home 2, the reduction's answer being `(0, 3)`; `XXXUnwrittenBigMinMaxWalk.fss`.
 - 646, a set comprehension built at its elements' run-time class is refused by a variable declared `Set[\ZZ32\]`: home 2, settled by the comprehension's aggregate type; `XXXComprehensionTypedBindingWalk.fss`. It is present on the base too.
-- The compiled path: rows 425 and 570 stay as they are. Neither is this rung's.
+- The compiled path: R-425 and R-570 stay as they are. Neither is this rung's.
 
 ## 12. Commands worked out
 

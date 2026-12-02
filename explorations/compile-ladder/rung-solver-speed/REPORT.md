@@ -2,7 +2,7 @@
 
 - problem: after the walker split about 95 % of the component's typeCheck was the solver, `Formula.reduce` 94.8 % and `normConjunct`'s pair test 94.9 % inclusive (`explorations/perf-probes/checker-speed-2/REPORT.md`, section 2.3); measured here, 35.1M reductions over the component, 34.4M of formulas already reduced (section 4), at `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala:356` and `ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:721` (528438ac5)
 - spec: the specification names no time of the checker: `grep -rliE 'memoi|checker.{0,40}(time|speed|fast)' Specification/basic Specification/basic-lib` prints nothing; none
-- precedent: row 688's ground memo and the normalize memos' context marks, at 528438ac5 `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala:104-115` and `ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:569-573`
+- precedent: R-688's ground memo and the normalize memos' context marks, at 528438ac5 `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala:104-115` and `ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:569-573`
 - deviation: the reduction memo lives on the analyzer, keyed by the formula alone, where the ground memo lives on the table keyed by the question and the negation: `ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:589-609`
 - deviation: the exclusion memo keys a question with its inference variables renamed apart, which no memo of the tree did before: `ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:985-1015`
 - deviation: the exclusion answers that read no context are shared through the table as Booleans, where the ground memo shares formulas: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala:150-156`
@@ -123,7 +123,7 @@ Walk shares none of this code, so the fix is the checker's, and only the compile
 
 - The analyzer's per-question memos, keyed by the question and the whole cycle history: `pSubMemo`, `pExcMemo` and the five normalize memos (`TypeAnalyzer.scala:97`, `:460`, `:611-620`).
 - Rung M's clause memos on the table, for `parents` and `excludesClause` (`TraitTable.scala:116-131`; F-65).
-- Row 688's ground memo on the table. An answer that read neither the kind environment nor the cycle history, counted by `contextReads`, is shared by every analyzer over the table (`TraitTable.scala:134-148`; `explorations/perf-probes/checker-speed/REPORT.md`, section 6).
+- R-688's ground memo on the table. An answer that read neither the kind environment nor the cycle history, counted by `contextReads`, is shared by every analyzer over the table (`TraitTable.scala:134-148`; `explorations/perf-probes/checker-speed/REPORT.md`, section 6).
 - The normalize memos' marks: a key whose value read the context is marked, and a hit on it is a context read (`TypeAnalyzer.scala:616-620`).
 
 Sites in these files that repaired the same defect, a question computed again:
@@ -199,7 +199,7 @@ I made two instrumented copies, each compiled into a scratch folder ahead of the
 - **Reuses on the distance stage**: 428M in all. Differences: 0.
 - **`unmarked-context-reads`** would count an answer marked context-free whose computation read the context. It is 0 for both memos.
 - **The change's `text-mismatches`** counts answers that are equal as formulas but whose text differs, a set's members in another order: 116,461 of 7.15M. An equal formula is the same answer, and none of these reached the output (section 7).
-- **`:130`**: the change's audited run lost row 488's `:130` (38 / 37). The final code's audits kept it: 39 / 38 on the count stage, 49 on the distance stage, each equal to its landed table.
+- **`:130`**: the change's audited run lost R-488's `:130` (38 / 37). The final code's audits kept it: 39 / 38 on the count stage, 49 on the distance stage, each equal to its landed table.
 
 ## 7. The results and the time
 
@@ -229,7 +229,7 @@ I made two instrumented copies, each compiled into a scratch folder ahead of the
 
 - The three tables are equal: `#total 39`, `#locations 38`, every api 0, `#crash none`.
 - The three whole outputs are equal once the tree path is masked, 178 lines each, with no line in another order.
-- Row 488's `:130` stays in all three.
+- R-488's `:130` stays in all three.
 
 ## 8. The guard's list
 
@@ -283,17 +283,17 @@ The rung edits `ProjectFortress/src/com/sun/fortress/scala_src/`, which is outsi
             class BR                      4 -> 3      (-1)  big operators: a reduction's body typed as the element, not the BigReduction or Comprehension declared
             unit component FortressLibrary     43 -> 42     (-1)
 
-Site by site, I compared `tmp/rung-solver-speed/dist-post/errors.tsv` with `explorations/compile-ladder/gate/distance-sites.tsv`, both sorted. The rung edits no library line, so lines map one to one and row 577 does not apply. One row is gone, none is added and none respelled:
+Site by site, I compared `tmp/rung-solver-speed/dist-post/errors.tsv` with `explorations/compile-ladder/gate/distance-sites.tsv`, both sorted. The rung edits no library line, so lines map one to one and R-577 does not apply. One row is gone, none is added and none respelled:
 
     < typecheck	Function body has type TotalComparison, but declared return type is BigReduction[\..\].	-	component FortressLibrary	typecheck	FortressLibrary.fss:130	Function body has type TotalComparison, but declared return type is BigReduction[\TotalComparison,TotalComparison\].
 
-This is row 488's `:130`, the `BIG LEXICO` at `Library/FortressLibrary.fss:129-130`. The audit beside it:
+This is R-488's `:130`, the `BIG LEXICO` at `Library/FortressLibrary.fss:129-130`. The audit beside it:
 
 - The audit copy of the same final code, run as the distance stage (section 6), reuses 428M answers with 0 differences.
 - Its table reads `DISTANCE SAME   49`, and its `errors.tsv` equals the landed per-site list row for row, `:130` included.
 - So the run that computes every reused answer again keeps `:130`, every reuse gives the answer computed again, and the run that does not compute them again loses `:130`.
 
-This is F-232's move: row 488's site depends on what the checker queried earlier. It is not a result that the change made. The count stage keeps `:130` in base, change and pass. The merged tree's distance may read 48 or 49 by the same mechanism.
+This is F-232's move: R-488's site depends on what the checker queried earlier. It is not a result that the change made. The count stage keeps `:130` in base, change and pass. The merged tree's distance may read 48 or 49 by the same mechanism.
 
 **Ladder subset**: I copied the drivers of `gate.md`, "The ladder regression", into `tmp/rung-solver-speed/ladder/`. The subset is 68 files (decision 11) plus the eighteen microGPT components, run after the pass was built.
 
@@ -319,7 +319,7 @@ This is F-232's move: row 488's site depends on what the checker queried earlier
 - **Each count run's seconds and load at start, and the gain against the base**: base 437 s at 5.60, change 149 s at 6.55, pass 97 s at 3.59; gains 66 % and 78 % (section 7).
 - **The way taken and the ways weighed, each with its measure; the memo's key and why every input of its answer is in it**: section 4.
 - **The audit**: on the count stage, 7,147,587 reductions, 153,930 exclusions, 156,462,352 type lookups and 183,577 declaration searches reused, 0 differences. On the distance stage, 428M reuses, 0 differences (section 6).
-- **Any difference in a table or a whole output, each line named; a move of row 488's `:130`, with the audit beside it**:
+- **Any difference in a table or a whole output, each line named; a move of R-488's `:130`, with the audit beside it**:
   - None in the count stage: `:130` stays in base, change and pass.
   - The final code's distance stage lost `:130`, the one line named in section 10. The audit copy of the same code kept it, with 0 differences.
   - Two instrumented runs also lost `:130`: the change's count-stage audit and the base's JFR run.
@@ -351,8 +351,8 @@ This is F-232's move: row 488's site depends on what the checker queried earlier
 
 ## 14. Defects and their homes
 
-- **The solver reduces the same formula again** (35.1M reductions, 34.4M of formulas already reduced). Home 1: repaired by the change and asserted by `ReductionMemoJUTest.testReductionAskedAgainIsTheFirstAnswer`. It also gets the new row 736, in row 730's form, FIXED, as the brief asks (record.md).
-- **An exclusion asked again with fresh inference variables is computed again in every analyzer**, and **the trait table walks every type it holds for each declaration search and each type lookup**. Home 1: repaired by the pass and asserted by `ExclusionMemoJUTest` and `TraitTableMemoJUTest`. They are recorded in row 736's notes, not as rows of their own, since they are faces of the one measured cost.
+- **The solver reduces the same formula again** (35.1M reductions, 34.4M of formulas already reduced). Home 1: repaired by the change and asserted by `ReductionMemoJUTest.testReductionAskedAgainIsTheFirstAnswer`. It also gets the new R-736, in R-730's form, FIXED, as the brief asks (record.md).
+- **An exclusion asked again with fresh inference variables is computed again in every analyzer**, and **the trait table walks every type it holds for each declaration search and each type lookup**. Home 1: repaired by the pass and asserted by `ExclusionMemoJUTest` and `TraitTableMemoJUTest`. They are recorded in R-736's notes, not as rows of their own, since they are faces of the one measured cost.
 - I measured no other defect. F-232's move of `:130` is the known fact, not a new defect.
 
 ## 15. Commands worked out

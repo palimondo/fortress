@@ -33,12 +33,12 @@ Counts: keep 5, reword 7, reorganize 0, investigate 0. For each fail, the code o
 
 ## F-106, the native-wrapper generator
 
-- **Scope: fail.** The title says the generator wraps every method, but the code skips some methods. Quoted: "wraps every method of a class that `import java` names, private ones too". `FortressMethodAdapter.visitMethod` (`:215-225`) skips `<init>`, `<clinit>` and every method whose descriptor holds a byte, a short or an array (`SignatureParser.unsayable`, `SignatureParser.java:45-85`). The report ("The repair round") and ledger row 368 both state this exception. A private helper with an array parameter is skipped, not refused, so the consequence "a `nativeHelpers` helper needs a signature that maps to Fortress, even when private" is broader than the code. Such a helper is safe, but the rule as stated is wrong for it.
+- **Scope: fail.** The title says the generator wraps every method, but the code skips some methods. Quoted: "wraps every method of a class that `import java` names, private ones too". `FortressMethodAdapter.visitMethod` (`:215-225`) skips `<init>`, `<clinit>` and every method whose descriptor holds a byte, a short or an array (`SignatureParser.unsayable`, `SignatureParser.java:45-85`). The report ("The repair round") and ledger R-368 both state this exception. A private helper with an array parameter is skipped, not refused, so the consequence "a `nativeHelpers` helper needs a signature that maps to Fortress, even when private" is broader than the code. Such a helper is safe, but the rule as stated is wrong for it.
 - **Present meaning: pass.**
-- **Evidence: pass.** `toImplFFFF` throws `Error("No Fortress type (yet) for foreign Java type descriptor ...")` (`FortressMethodAdapter.java:250-258`). The report records the failed rebuild with `Class<?>`. Row 368 agrees.
+- **Evidence: pass.** `toImplFFFF` throws `Error("No Fortress type (yet) for foreign Java type descriptor ...")` (`FortressMethodAdapter.java:250-258`). The report records the failed rebuild with `Class<?>`. R-368 agrees.
 - **Comprehension: pass.**
 - **Ownership: pass.** One subject. The second constraint was moved to F-104 at the consolidation.
-- **Consistency: pass.** It agrees with row 368, apart from the exception that row 368 states and this entry leaves out.
+- **Consistency: pass.** It agrees with R-368, apart from the exception that R-368 states and this entry leaves out.
 - **Disposition: reword.** Keep the exception with the claim. For example: "wraps every method but constructors and those whose descriptor holds a byte, a short or an array, private ones too".
 
 ## F-107, the heaps
@@ -48,17 +48,17 @@ Counts: keep 5, reword 7, reorganize 0, investigate 0. For each fail, the code o
 - **Evidence: pass.** `bin/fortress:28-29` (`-Xmx256m -Xss32m` when `JAVA_FLAGS` is unset). `build.xml:132` (`junitMem` 768m), which the `systemShard` and `fastTrack` macros use as `maxmemory`. `env.sh` (`-Xmx4g -Xss64m`). `fastTrack`'s `JAVA_FLAGS` env (`build.xml:1187-1188`). `rung-int-semantics-walk/REPORT.md` sections 3 and 4.4: `IntSemanticsRungI.fss:93` passed at 4 GB and at the harness's 768 MB, and died with `OutOfMemoryError` at 256 MB.
 - **Comprehension: pass.** One small point: 768 MB is the heap of every JUnit suite JVM (`junitMem`), not only of `testSystem`.
 - **Ownership: pass.** Note: F-99 also states `fastTrack`'s `JAVA_FLAGS` pin. The two entries agree, but the pin is kept in two places.
-- **Consistency: pass.** It agrees with F-99 and row 67.
+- **Consistency: pass.** It agrees with F-99 and R-67.
 - **Disposition: reword.** Make the title cover the compiled run step, or replace the `testFast` sentence with a pointer to F-99.
 
 ## F-108, the order of the overload-ambiguity message
 
-- **Scope: fail.** The entry gives the fixed order to one core, but the evidence fixed three flags at once. Quoted: "On one core it is fixed for a given library". The judge's section 5 says that the default runs and the pinned runs "differ in three flags at once (`-XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=1`)". It also tells the gather not to write that the order varies with the thread count. The entry's text from the consolidation listed all three flags. The current text reduces them to "one core", which is the error the judge corrected. Ledger row 430 says "one core fixes it" too, so the rewrite should check the row as well.
+- **Scope: fail.** The entry gives the fixed order to one core, but the evidence fixed three flags at once. Quoted: "On one core it is fixed for a given library". The judge's section 5 says that the default runs and the pinned runs "differ in three flags at once (`-XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=1`)". It also tells the gather not to write that the order varies with the thread count. The entry's text from the consolidation listed all three flags. The current text reduces them to "one core", which is the error the judge corrected. Ledger R-430 says "one core fixes it" too, so the rewrite should check the row as well.
 - **Present meaning: pass.**
 - **Evidence: pass.** `JUDGE.md` section 3 has 11 of 16 runs in one order under default flags. Section 5 has the pinned runs and the rung's edit, which flips the order. Section 4: the harness reads only that the `XXX` file fails.
 - **Comprehension: pass.**
 - **Ownership: pass.** The routing sentence points to its home, the `coordinator` skill's `references/batch.md`, "Reserved points and repairs" (second bullet).
-- **Consistency: pass.** It agrees with row 430 and `batch.md`.
+- **Consistency: pass.** It agrees with R-430 and `batch.md`.
 - **Disposition: reword.** Say "with the JVM pinned (serial GC, tier-1 compilation, one processor)" instead of "on one core".
 
 ## F-109, two walk tests the compiler refuses
@@ -107,7 +107,7 @@ Counts: keep 5, reword 7, reorganize 0, investigate 0. For each fail, the code o
 
 - **Scope: pass.** "130 of the specification's 133", "under walk", "as a gate step". `SpecDataJUTest.java:30-38` runs `basic`, `preliminaries` and `advanced`. A built tree's `SpecData/examples/` (`/home/user/fortress-gather20/SpecData`) has 71 + 43 + 16 = 130 `.fss` files in these three, and 3 in `library/`.
 - **Present meaning: pass.** The count that changes points to the gate's `summary.txt`. The last landed summary (`climb-batch-20/gate/summary.txt:56`) has 130 tests and 0 failures.
-- **Evidence: pass.** `build.xml:1229` excludes the class from `testFast`. F-143 and row 424 hold the five examples' dependence on the open parameter.
+- **Evidence: pass.** `build.xml:1229` excludes the class from `testFast`. F-143 and R-424 hold the five examples' dependence on the open parameter.
 - **Comprehension: pass.**
 - **Ownership: pass.**
 - **Consistency: pass.** It agrees with P-124, F-143 and F-170.

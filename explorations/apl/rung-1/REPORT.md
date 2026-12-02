@@ -46,7 +46,7 @@
 
 Revised brief: no wrapper, no runtime rank. An APL scalar is an `RR64`, a vector
 an `Array[\RR64,ZZ32\]` from `array[\RR64\](n)`, a matrix an
-`Array[\RR64,(ZZ32,ZZ32)\]` from `array[\RR64\](r,c)` (ledger row 57). **No
+`Array[\RR64,(ZZ32,ZZ32)\]` from `array[\RR64\](r,c)` (ledger R-57). **No
 wrapper object was needed anywhere**, and the report says below where one was
 considered and rejected.
 
@@ -62,7 +62,7 @@ aplShow(m: Array[\RR64,(ZZ32,ZZ32)\]): String = …
 > and no excluding pair is present`
 
 Two instantiations of one generic trait are not known to exclude (the same hole
-as merged ledger row 33 read from the other side). The spelling that works goes
+as merged ledger R-33 read from the other side). The spelling that works goes
 through `Vector`/`Matrix`, which reach `Rank1` and `Rank2`, and
 `Rank1 excludes Rank2` (`FortressLibrary.fsi:1072-1076`):
 
@@ -74,7 +74,7 @@ aplShow[\nat r, nat c\](m: Matrix[\RR64,r,c\]): String
 
 and the `nat` is **inferred from a runtime-built array** — `r02a_rankover.out`
 prints `scalar 2.5` / `vector of 3: 0.0` / `matrix (2,4): 0.0` for
-`array[\RR64\](3)` and `array[\RR64\](2,4)`. That sharpens merged ledger row 23
+`array[\RR64\](3)` and `array[\RR64\](2,4)`. That sharpens merged ledger R-23
 ("`T[n]` with a `nat` parameter does not unify with a runtime-built array"): the
 `T[n]` *array type syntax* does not unify, but `Vector[\RR64,s\]` and
 `Matrix[\RR64,r,c\]` do. Parameters are therefore `Vector`/`Matrix`; results are
@@ -95,7 +95,7 @@ unrelated domains.
 
 `aplInt` is the clearest single saving: `base` spent 14 lines on a
 doubling-and-halving binary search because there is no `RR64 → ZZ32` narrowing
-(apl gap row 10). One line does it, via gap row 11 and `strToInt`:
+(apl gap R-10). One line does it, via gap R-11 and `strToInt`:
 
 ```
 aplInt(v: RR64): ZZ32 = strToInt("" (|\ v /|))
@@ -126,7 +126,7 @@ dispatch".
 of construction plus a 2-line `showN`. It hits the same two walls: its parameter
 type `Array1[\Array[\RR64,ZZ32\],0,s\]` cannot join the numeric family (so, own
 names again), and the shipped `SUM` over a generator of arrays is a `CastError`
-at `FortressLibrary.fss:36` via `:1120` — merged ledger row 44, now confirmed
+at `FortressLibrary.fss:36` via `:1120` — merged ledger R-44, now confirmed
 outside `Vector` as well.
 
 **A mixed array** (APL's general array, numbers and characters and boxes in one
@@ -136,14 +136,14 @@ with `object CellNum(v: RR64)` and `object CellChar(v: Char)` and
 one of the 97 api declarations is typed in `RR64`/`Vector`/`Matrix` and a mixed
 array is a fourth domain that excludes none of them — so it is **a third name
 family of ~60 lines**, not 10. That is the same measurement `base` made at
-rung 2 (apl gap row 21, "1 trait + 2 variants + 1 carrier replaces 1 carrier,
+rung 2 (apl gap R-21, "1 trait + 2 variants + 1 carrier replaces 1 carrier,
 and the 65 top-level functions are all typed in the old one"); putting rank in
 the type does not change it.
 
 **Where a wrapper would have been needed, and was not.** Display is the only
 place the native carrier lacks something (`asString` on a library array is not
 ours to override), and a function `aplShow` answers it without a new type. Views
-lose the algebra (rows 54, 55) — so no view is taken anywhere; axis reductions
+lose the algebra (R-54, R-55) — so no view is taken anywhere; axis reductions
 index explicitly instead, which is why `aplSumFirst` is a `.fill` over the other
 axis and not `m[:,k]`.
 
@@ -186,14 +186,14 @@ Three refusals, verbatim:
 Two further facts the point depends on.
 
 - **A top-level `opr` does cross an api boundary.** `base/AplCore.fss`'s header
-  says it does not, citing merged ledger row 30, and exports only functions for
+  says it does not, citing merged ledger R-30, and exports only functions for
   that reason. It is wrong about this direction: `r03_apiopr.out` declares
   `opr ⊕[\nat s\](a: RR64, v: Vector[\RR64,s\])` in `AplT.fsi`, and the importing
-  component prints `2 ⊕ v = [0#4][ 2.0 3.0 4.0 5.0 ]`. Row 30's claim is about
+  component prints `2 ⊕ v = [0#4][ 2.0 3.0 4.0 5.0 ]`. R-30's claim is about
   *library generic code* (`SUM` inside `FortressLibrary`) failing to see a
   top-level `opr`; a user call site sees it. The whole operator design rests on
   this, and the library's arrays are not ours to give functional methods to, so
-  the alternative (row 132) was unavailable.
+  the alternative (R-132) was unavailable.
 - **A comparison glyph can be re-typed to APL's 0/1.** `opr =` over vectors
   returning `Array[\RR64,ZZ32\]` coexists with the library's Boolean `=`, the more
   specific overload winning (`r06_hostops.out`: `a = b = [0#3][ 0.0 1.0 0.0 ]`).
@@ -223,21 +223,21 @@ arity and the expansion **is** the host construct:
 ```
 
 New fact: **operator characters need no escape inside `<[ … ]>`.** The backtick
-escape of apl gap row 3 is required for a production's *terminal* (`` `+ ``,
+escape of apl gap R-3 is required for a production's *terminal* (`` `+ ``,
 `` `* ``) but the template body is host Fortress, and `<[ (l) + (r) ]>` and
 `<[ (l) * (r) ]>` both expand (`r11_gram.out`: `1 + 1 = 2`, `2*10 = 1024`). A
 prefix operator in a template works too (`<[ ≢ (r) ]>`, `<[ ⊃ (r) ]>`,
-`<[ - (r) ]>`). Gap row 3's preparser collision is respected: the `⍴` of the
+`<[ - (r) ]>`). Gap R-3's preparser collision is respected: the `⍴` of the
 first production stands above every escape in the file.
 
 Everything the brief asked to keep is kept and unchanged from `base`: the
 `apl⦇ … ⦈` entry, strictly right-to-left evaluation with no precedence, strand
 notation, the `⍝` comment tail as a right-recursive one-character `NOT`
-(gap row 9), `⍎(…)` as the bounded host escape (gap rows 4, 5), `⍬`, `¯`, and
+(gap R-9), `⍎(…)` as the bounded host escape (gap R-4, R-5), `⍬`, `¯`, and
 index origin 0. Rung 1 needs no APL *names*, so `AplId`, `AplIdTail`, `AplCh`,
 `AplChD` and the workspace are simply absent — the 28 effective lines of
 `base`'s workspace object and its `aplSet`/`aplGet` are out of scope here, not
-replaced, and gap rows 17 and 23 say how they would come back.
+replaced, and gap R-17 and R-23 say how they would come back.
 
 Line effect: 45 productions against `base`'s 43 for the same rung — **+2
 productions, +4 lines, and −71 lines of library dispatch switch**. This is the
@@ -245,7 +245,7 @@ one place the redesign is unambiguously cheaper.
 
 ## 4. The array as a generator of its cells
 
-Held, and cheaper than the brief expected. Merged ledger row 47 buys the
+Held, and cheaper than the brief expected. Merged ledger R-47 buys the
 generator protocol for a *user* carrier with `ZeroIndexed` + `DelegatedIndexed`
 in about six lines; **a library array needs none**, it already is a `Generator`.
 `r13_generator.out`:
@@ -266,8 +266,8 @@ aplMaxLast[\nat s\](v: Vector[\RR64,s\]): RR64 = BIG MAX[ i <- seq(0 # |v|) ] v[
 aplProdLast[\nat s\](v: Vector[\RR64,s\]): RR64 = PROD[ i <- seq(0 # |v|) ] v[i]
 ```
 
-**No `except { opr BIG + }` was needed** (ledger row 41): `RR64` is already a
-`Number`, so the seal of row 44 never closes on us. The user reduction appears
+**No `except { opr BIG + }` was needed** (ledger R-41): `RR64` is already a
+`Number`, so the seal of R-44 never closes on us. The user reduction appears
 exactly where the brief predicted — `-/`, which is not associative and has no big
 operator — and is 6 lines of `while` (`aplDifLast`), against `base`'s
 `aplFoldData` (13 lines) that had to serve *every* glyph through `aplDy`.
@@ -283,8 +283,8 @@ aplSumFirst[\nat r, nat c\](m: Matrix[\RR64,r,c\]): Array[\RR64,ZZ32\] = do
 
 Two departures from the brief's wording here, both forced. (a) The brief asked
 for *comprehensions* over rows; an **array** comprehension is dead at two layers
-and has no big operator (ledger row 50), and a row **view** would carry no vector
-algebra (rows 54, 56: `m[1,:]` extends `Array1`, never `Vector`, and the
+and has no big operator (ledger R-50), and a row **view** would carry no vector
+algebra (R-54, R-56: `m[1,:]` extends `Array1`, never `Vector`, and the
 pair-of-ranges subscripts ship commented out), so the spelling is `.fill` over
 explicit indices. (b) The brief asked for `+/` to expand *to* `SUM`; it expands
 to a one-line wrapper whose body is `SUM`, because the rank split cannot happen in
@@ -359,8 +359,8 @@ diagnostic; 10 lines and a worse message is the alternative.
    library algebra of `r16` for any value that passes through it. That is the
    whole of `base`'s design, re-entered through one primitive.
 7. **No APL names / `←` / workspace**, because rung 1 has none. `base`'s 28-line
-   workspace is out of scope rather than improved on; rung 2's gap rows 17, 23
-   and 27 are where it would be rebuilt.
+   workspace is out of scope rather than improved on; rung 2's gap R-17, R-23
+   and R-27 are where it would be rebuilt.
 
 ## Probes
 

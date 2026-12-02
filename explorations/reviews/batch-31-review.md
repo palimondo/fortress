@@ -8,53 +8,53 @@
 
 Lines are `main`'s at `7858d0e97b`. Java and Scala paths are under `ProjectFortress/src/com/sun/fortress/`. The gather applied the rungs in the order M, L, A, V, X, K.
 
-**M, the methods that a class inherits (rows 990, 732 and 571). The code generator only; P-47's library shape repaired, P-149 and P-147 kept.**
+**M, the methods that a class inherits (R-990, R-732 and R-571). The code generator only; P-47's library shape repaired, P-149 and P-147 kept.**
 - One method once: `scala_src/useful/STypesUtil.scala:1748-1770`, `allMethodsNotReplaced`, called at `compiler/codegen/CodeGen.java:980`. A declaration is left out where a type strictly below its own declares the same name, kind and position of `self` at the same parameter types, compared at the instance that the `extends` clauses give (`paramsWithoutSelfApart`, `STypesUtil.scala:1780-1809`). The rule is a relation between two declarations, so the order in which the methods are gathered no longer decides (fork M1).
 - A body in an imported api's trait: `CodeGen.java:1051-1056`, `hasBodyInItsTrait`, read at `:990`. A method that an api declares without `abstract` counts as a body in the trait's class (fork M2), which is the checker's reading (`scala_src/typechecker/AbstractMethodChecker.scala:274`).
-- Row 571: `CodeGen.java:873`. A functional method with `self` not first is no longer written beside its dispatch method.
+- R-571: `CodeGen.java:873`. A functional method with `self` not first is no longer written beside its dispatch method.
 - P-47 is the decision that this rung serves: each integer type declares its own `MIN`, `MAX` and `MINMAX` beside the inherited ones, and that shape no longer stops a class at load (F-372). P-149 is untouched: the abstract-against-body case is the checker's and no line of the checker changed for M.
-- No dispatch method's code changed (`compiler/OverloadSet.java` has no hunk of M's). One consequence did land: a class that did not load on the base now loads and its dispatch method tests the receiver in place of the argument (row 1038; section 2).
+- No dispatch method's code changed (`compiler/OverloadSet.java` has no hunk of M's). One consequence did land: a class that did not load on the base now loads and its dispatch method tests the receiver in place of the argument (R-1038; section 2).
 
-**K, the cast at a type below `self`'s trait (rows 991 and 695). The code generator only; P-60 and P-146 built on the compiled path.**
+**K, the cast at a type below `self`'s trait (R-991 and R-695). The code generator only; P-60 and P-146 built on the compiled path.**
 - `CodeGen.java:7436-7459`, `castToTypeBelow`: a value that has `self`'s type is cast where the declared type is a strict subtype of its trait. It is called at a single argument (`:7417`), at a typed binding and an assignment (`:5525`) and at a method's returned value (`:3126`, through the field `declaredResult`, `:7424`, set at `:2611`, `:2979` and `:3066`).
-- P-60 says that a `comprises` clause speaks of values, and P-146 that `self` in a self-typed trait is also the implementing type. The checker already read both; the compiled code now agrees at four kinds of place. It does not agree at three: a closure's returned `self` (row 1050), a conditional with `self` in one arm (row 1051) and a dotted call on a value of the self parameter (row 1052).
-- A trait that lists a type at a `where`-clause variable gets no cast (`:7455`, `typeAnalyzer.opensSizes`), so row 307 stands as it was.
+- P-60 says that a `comprises` clause speaks of values, and P-146 that `self` in a self-typed trait is also the implementing type. The checker already read both; the compiled code now agrees at four kinds of place. It does not agree at three: a closure's returned `self` (R-1050), a conditional with `self` in one arm (R-1051) and a dotted call on a value of the self parameter (R-1052).
+- A trait that lists a type at a `where`-clause variable gets no cast (`:7455`, `typeAnalyzer.opensSizes`), so R-307 stands as it was.
 
-**L, `label` and `exit` compiled (row 81). The code generator and one run-time class; P-175 kept for the join; P-50 met and not named.**
+**L, `label` and `exit` compiled (R-81). The code generator and one run-time class; P-175 kept for the join; P-50 met and not named.**
 - `CodeGen.java:1817-1860`, `forLabel`, and `:1862-1881`, `forExit`; `runtimeSystem/LabelExit.java:14-46`. An exit throws a `LabelExit` that names one evaluation of its label block; the block's handler takes the exits that name its own evaluation (`LabelExit.valueAt`, `LabelExit.java:41-44`).
 - P-175: a group of forked arms joins its arms before the exit passes it (`CodeGen.java:1797`, `joinForkedArms`, `:1681`). The skeptic's program at four threads printed 'par left count ok', its check that 501 to 1000 bodies ran (`compile-ladder/climb-batch-31/RECORD.md:278`).
-- P-50 gives the body of a `label` and each `exit` value the expected type of the whole `label`. The rung's briefing did not hold P-50. The rung met its case: `find(n: ZZ32): ZZ32 = label found ... exit found with i ... -1 end found` does not compile, because the numeral that ends the block keeps its numeral type and the label's union type is then coerced as a whole (`ProjectFortress/compiler_tests/XXXLabelNumeralValueCompiled.fss`; row 340's notes). Section 2 and Part 5 take it up.
-- Not built, each with its expected failure: an exit out of an `atomic` block (row 1039), a `finally` clause on an exit's way (row 890), a label block as a call's later argument (row 322).
+- P-50 gives the body of a `label` and each `exit` value the expected type of the whole `label`. The rung's briefing did not hold P-50. The rung met its case: `find(n: ZZ32): ZZ32 = label found ... exit found with i ... -1 end found` does not compile, because the numeral that ends the block keeps its numeral type and the label's union type is then coerced as a whole (`ProjectFortress/compiler_tests/XXXLabelNumeralValueCompiled.fss`; R-340's notes). Section 2 and Part 5 take it up.
+- Not built, each with its expected failure: an exit out of an `atomic` block (R-1039), a `finally` clause on an exit's way (R-890), a label block as a call's later argument (R-322).
 
-**A, `atomic` as an expression and a `var` field in a transaction (rows 875 and 319). The code generator only; P-169's store and slots untouched.**
+**A, `atomic` as an expression and a `var` field in a transaction (R-875 and R-319). The code generator only; P-169's store and slots untouched.**
 - `CodeGen.java:1979-1983`, `forAtomicExpr`: the atomic expression is the atomic block that holds its body, so the transaction's start, commit, handler and retry are `forAtomicBlock`'s (`:1942`).
 - `CodeGen.java:4938-4961` (a `var` value parameter) and `:4976-5014` (a `var` field of the body); `compiler/codegen/VarCodeGen.java:207-238`, `MutableFieldVar`, now a `MutableStaticBinding` whose cell is reached through the object. The object's field holds a `MutableFValue` cell, written once by the constructor (`firstWrite`, `VarCodeGen.java:223`).
 - P-169 keys an array's elements by array and index (`TXReadSlot`, `TXWriteSlot`) so that an array keeps one box an element. Fork A1 takes the other device for a field, the code's own for a top-level `var`. No line of `runtimeSystem/Transaction.java` changed.
 - Beyond the plan, and a repair: a loop body or a function expression inside an object's method now works on the object's `var` field, where the base gave it a copy (`compiler_tests/VarFieldCapturedCompiled`).
 
-**V, walk before the merge (rows 997 and 998). Walk only; P-178 served, P-45 built for one kind of pair, P-12 kept.**
+**V, walk before the merge (R-997 and R-998). Walk only; P-178 served, P-45 built for one kind of pair, P-12 kept.**
 - `interpreter/evaluator/types/FTraitOrObject.java:102-103`: the check of value types passes the symbolic type of a type parameter (fork V1).
 - `interpreter/evaluator/values/OverloadedFunction.java:513-527`: where two parameter lists differ only at object types, a generic declaration beside a plain one whose domain lies inside the generic's (`plainInsideGeneric`, `:837-859`) is read on its declared domains, and a named rule refuses the pair. The reading is `returnRuleAtObjectArguments` (`:882-904`, used at `:814-820`).
-- P-45: "It checks the Return Type Rule over every instance of a generic declaration that the argument types allow". Walk now does so where the plain declaration's parameter type is an object type. It reads no `comprises` clause (fork V4), so row 550's pair at `ZZ64` stays refused until rung O.
-- P-12: walk has no static types. A more specific declaration that writes no return type is therefore not judged at an object type (`writesReturnType`, `:862`; row 1044).
+- P-45: "It checks the Return Type Rule over every instance of a generic declaration that the argument types allow". Walk now does so where the plain declaration's parameter type is an object type. It reads no `comprises` clause (fork V4), so R-550's pair at `ZZ64` stays refused until rung O.
+- P-12: walk has no static types. A more specific declaration that writes no return type is therefore not judged at an object type (`writesReturnType`, `:862`; R-1044).
 
-**X, the checker's Return Type Rule at an object type (row 542). The checker and one line of the code generator's dispatcher; P-45 kept, P-148 kept, P-178 served.**
+**X, the checker's Return Type Rule at an object type (R-542). The checker and one line of the code generator's dispatcher; P-45 kept, P-148 kept, P-178 served.**
 - `scala_src/overloading/OverloadingOracle.scala:114-122` and `:140-167`, `meetingInstances`: a kept type parameter that is a whole parameter type, where the more specific declaration has an object type `C` at that position, is read as its union with `C`. Only the instances whose domain meets the object are then compared.
 - `compiler/OverloadSet.java:1958-1971`, with `:1800`, `:1830` and `:1947`: the dispatcher casts an arm's result to its range where that range is a static parameter. Without it the accepted pair failed verification. The file is outside the rung's named ones (section 2).
 - P-148: the count stage took 93.6 s on the base and 93.2 s on the change for the worker, 92.8 s and 88.5 s for the skeptic; the tables are equal to climb batch 32's.
-- P-45's positional rule stands: row 542's second pair as the row wrote it, `f[\T\](x: T): T` beside `f[\U\](x: Box[\U\]): Box[\U\]`, stays refused, now by position (`compiler_tests/XXXOverloadGenericObjectDomainByPosition`).
+- P-45's positional rule stands: R-542's second pair as the row wrote it, `f[\T\](x: T): T` beside `f[\U\](x: Box[\U\]): Box[\U\]`, stays refused, now by position (`compiler_tests/XXXOverloadGenericObjectDomainByPosition`).
 
 **P-178 and its history.** The entry asks that both paths take the form of one `value object` for each built-in number type before the switch-over, "the one library by the merge, and the compiler's prelude by an exception to P-37". Its history's last block (2026-11-16 01:57Z) records that this is his position by his own words of 2026-11-08 and 2026-11-09, and not the coordinator's application. Run 1 builds nothing of the merge. It builds the two repairs that the merge needs first in walk (V) and the one that it needs in the checker (X). The one library's half is rung O of run 2. The prelude's half is in no run (fork H2), so after both runs the decision is carried out on one path only.
 
 **What the two paths still do differently after this run.** Each is a row. The first three are new differences that this run made, since the compiled path had no `label` before.
-- Which evaluation of a `label` block an exit leaves where the block is evaluated again inside itself: compiled, the evaluation in which the exit's function was made; walk, the innermost one of that name (row 1042, contested; `compiler_tests/LabelEvaluationIdentityCompiled` gives 102, walk 104).
-- An exit that passes a `try`: under walk a `catch` clause of `Exception` takes it (row 1040) and a `finally` clause runs; compiled, no `catch` clause takes it and the `finally` clause does not run (row 890).
-- An exit that runs after its label block has completed: compiled, an uncaught `LabelExit` ends the program; under walk a `try` can catch it as `LabelException` (row 1041, contested).
-- An exit out of an `atomic` block: both paths discard the block's writes, where the specification retains them (row 1039).
-- A numeral as the value of an atomic expression, or at the end of a label block, at a declared type: walk runs it; the checker refuses the first or the class fails verification (row 1043), and the code generator stops on the second (row 340).
-- A generic declaration beside a plain one: both paths now refuse the invalid pair at an object type and accept the valid one. Walk still loads an invalid pair whose plain declaration writes no return type (row 1044) and one over an arrow type (row 1049); the checker still refuses a valid pair over a tuple of object types (row 1048); walk refuses the valid pair at a trait that comprises one object (row 550).
-- An object that reaches a method along two paths, one through a trait that declares it again: the checker refuses the self-typed generic form, walk runs the lower declaration (row 1037).
-- Compiled only: the wrong answer of a functional method with `self` second (rows 1038 and 573); an assignment from outside to a `var` field of a value of a strict subtype (row 1053); the checker's tie among generic candidates (rows 1046 and 1047). Under walk only: row 1045, the team's test that is green for another reason.
+- Which evaluation of a `label` block an exit leaves where the block is evaluated again inside itself: compiled, the evaluation in which the exit's function was made; walk, the innermost one of that name (R-1042, contested; `compiler_tests/LabelEvaluationIdentityCompiled` gives 102, walk 104).
+- An exit that passes a `try`: under walk a `catch` clause of `Exception` takes it (R-1040) and a `finally` clause runs; compiled, no `catch` clause takes it and the `finally` clause does not run (R-890).
+- An exit that runs after its label block has completed: compiled, an uncaught `LabelExit` ends the program; under walk a `try` can catch it as `LabelException` (R-1041, contested).
+- An exit out of an `atomic` block: both paths discard the block's writes, where the specification retains them (R-1039).
+- A numeral as the value of an atomic expression, or at the end of a label block, at a declared type: walk runs it; the checker refuses the first or the class fails verification (R-1043), and the code generator stops on the second (R-340).
+- A generic declaration beside a plain one: both paths now refuse the invalid pair at an object type and accept the valid one. Walk still loads an invalid pair whose plain declaration writes no return type (R-1044) and one over an arrow type (R-1049); the checker still refuses a valid pair over a tuple of object types (R-1048); walk refuses the valid pair at a trait that comprises one object (R-550).
+- An object that reaches a method along two paths, one through a trait that declares it again: the checker refuses the self-typed generic form, walk runs the lower declaration (R-1037).
+- Compiled only: the wrong answer of a functional method with `self` second (R-1038 and R-573); an assignment from outside to a `var` field of a value of a strict subtype (R-1053); the checker's tie among generic candidates (R-1046 and R-1047). Under walk only: R-1045, the team's test that is green for another reason.
 
 ### 2. The decisions that landed at a default
 
@@ -62,11 +62,11 @@ The record's section 3 holds 27 forks. Seventeen are run 1's (B1, B2, B3, H1, H2
 
 **M1, the lower type's declaration replaces.**
 - Landed: `STypesUtil.scala:1748-1770`. It is what the plan says, in the team's own wider form: a declaration of any type strictly below replaces, not only the trait's own. The worker first built the path-by-path reading of the specification, which wrote `m` twice into the plain diamond `object O extends { X, A, B }`, a program that prints the lower declaration on the base and under walk.
-- No program that ran changes its answer. The plain diamond gives the lower declaration on the base and after (`compiler_tests/TraitMethodDiamondRedeclaredCompiled`, a plain test of today's answer with row 1037, the third way of `tests-writing.md`).
-- Not consequential. What is open is a question that the batch did not decide: by the text of `Specification/basic/traits.tex:584-590` such an object inherits both declarations, and the checker refuses the self-typed generic form (row 1037; M.worker.1).
+- No program that ran changes its answer. The plain diamond gives the lower declaration on the base and after (`compiler_tests/TraitMethodDiamondRedeclaredCompiled`, a plain test of today's answer with R-1037, the third way of `tests-writing.md`).
+- Not consequential. What is open is a question that the batch did not decide: by the text of `Specification/basic/traits.tex:584-590` such an object inherits both declarations, and the checker refuses the self-typed generic form (R-1037; M.worker.1).
 
-**M's consequence, row 1038: an error became a wrong answer.**
-- Landed: since `CodeGen.java:873`, `object Pq extends { K, P }` with `mark(x: K, self)` beside `P`'s `mark(x: Any, self)` loads. `mark(1, Pq)` answers 3; walk answers 1. On the base the class did not load, 'Duplicate method name "mark?1"'. The site is row 573's, the dispatch method's test of the receiver, in `OverloadSet.java`.
+**M's consequence, R-1038: an error became a wrong answer.**
+- Landed: since `CodeGen.java:873`, `object Pq extends { K, P }` with `mark(x: K, self)` beside `P`'s `mark(x: Any, self)` loads. `mark(1, Pq)` answers 3; walk answers 1. On the base the class did not load, 'Duplicate method name "mark?1"'. The site is R-573's, the dispatch method's test of the receiver, in `OverloadSet.java`.
 - Not in the plan. The skeptic found it and gave it its expected failure (`compiler_tests/XXXFunctionalMethodSelfSecondReceiverTested`) and its place among his answers (`PLAN.md:143`, item 96).
 - Not consequential by the rule: it bends no decision and can be undone. It is the one landed change that replaces a refusal by a silent wrong answer, so it is named in "For the curator".
 
@@ -77,24 +77,24 @@ The record's section 3 holds 27 forks. Seventeen are run 1's (B1, B2, B3, H1, H2
 
 **L1, each evaluation of a label block has its own identity.**
 - Landed as the fork's words say: `CodeGen.java:1821-1827`, a new `LabelExit.Target` for each evaluation, held as an immutable local under the label's name.
-- The fork gave as its reason "walk's `forLabel` and `forExit`; P-175". Walk does not do this: it matches an exit to the innermost running evaluation of that name (`interpreter/evaluator/Evaluator.java:628-645`). So the default made a new difference between the paths (row 1042). The curator's section of the plan described L1 as the join of a parallel loop's tasks alone, and the check before the launch judged that part.
+- The fork gave as its reason "walk's `forLabel` and `forExit`; P-175". Walk does not do this: it matches an exit to the innermost running evaluation of that name (`interpreter/evaluator/Evaluator.java:628-645`). So the default made a new difference between the paths (R-1042). The curator's section of the plan described L1 as the join of a parallel loop's tasks alone, and the check before the launch judged that part.
 - Consequential by the rule's third clause: the record does not settle it and the team's sources split. The specification scopes an exit's target statically (`Specification/basic/expressions/label.tex:39-46`), which is the compiled answer; one sentence of it (`label.tex:61-66`) also fits walk's; walk is the team's code. It can be undone. Finding 2.
 
-**An exit that passes a `try`, and an exit after its label block (rows 1040, 890 and 1041).**
-- Landed: a compiled exit is a `LabelExit`, a Java `Error` that is no `FException`, so no `catch` clause takes it (`LabelExit.java:14`; `CodeGen.forTry` catches `FException` only). The specification names no exception for an exit and says that only `finally` clauses run on its way (`label.tex:72-78`). So the compiled path follows the text at `catch` and departs from it at `finally` (row 890, an older row of the compiled `try`); walk does the reverse (row 1040).
+**An exit that passes a `try`, and an exit after its label block (R-1040, R-890 and R-1041).**
+- Landed: a compiled exit is a `LabelExit`, a Java `Error` that is no `FException`, so no `catch` clause takes it (`LabelExit.java:14`; `CodeGen.forTry` catches `FException` only). The specification names no exception for an exit and says that only `finally` clauses run on its way (`label.tex:72-78`). So the compiled path follows the text at `catch` and departs from it at `finally` (R-890, an older row of the compiled `try`); walk does the reverse (R-1040).
 - The plan asked for "an `exit` inside a `try` with a `catch` of every exception, which does not catch it" (`CLIMB-BATCH-31.md:666`), and that is what landed. It did not foresee that walk catches it.
-- Both libraries declare `object LabelException extends UncheckedException` with the text "Exiting without an enclosing label block" (`Library/FortressLibrary.fss:1914-1916`; `Library/CompilerLibrary.fss:191-193`). That text names the case of row 1041, an exit with no label block left to take it, and not an exit on its way to its label. It is evidence for his answer to L.worker.2, and no review before this one cites it.
+- Both libraries declare `object LabelException extends UncheckedException` with the text "Exiting without an enclosing label block" (`Library/FortressLibrary.fss:1914-1916`; `Library/CompilerLibrary.fss:191-193`). That text names the case of R-1041, an exit with no label block left to take it, and not an exit on its way to its label. It is evidence for his answer to L.worker.2, and no review before this one cites it.
 - Consequential in the same way as L1, and joined to it in finding 2.
 
-**An exit out of an `atomic` block (fork L2's second part; row 1039).**
+**An exit out of an `atomic` block (fork L2's second part; R-1039).**
 - Landed as the plan says: not built, with `compiler_tests/XXXExitOutOfAtomicCompiled` and `tests/XXXExitOutOfAtomicWalk.fss`. Both paths discard the block's writes: compiled, the block's handler ends the transaction without a commit for every abrupt completion (`runtimeSystem/BaseTask.java:285-314`).
 - The specification is plain: "If it completes abruptly by exiting to an enclosing `label` expression, writes within the block are retained and become visible to other threads" (`Specification/basic/expressions/atomic.tex:60-63`).
 - Not consequential: the text settles it, the tests assert the text's answer, and nothing was chosen. Before this run the compiled program was refused; now it compiles and loses the writes with no message, as walk does. No rung is planned for it.
 
 **A1, one more object for each `var` field.**
-- Landed as the plan says: `CodeGen.java:4938-4961`, `:4976-5014`; `VarCodeGen.java:207-238`. Every read and write of a `var` field, outside `atomic` too, first asks whether a transaction runs and then goes through the cell (row 641). The cost is not timed.
+- Landed as the plan says: `CodeGen.java:4938-4961`, `:4976-5014`; `VarCodeGen.java:207-238`. Every read and write of a `var` field, outside `atomic` too, first asks whether a transaction runs and then goes through the cell (R-641). The cost is not timed.
 - Not consequential. No line of the model's two programs or of their helper files declares a `var` field (grep over `explorations/run-c4/src` and `explorations/apl/mg`). In the one library a `var` field stands in `String.fss` (12), `OneShot`, `Box` (`Library/FortressLibrary.fss:4962`, which nothing else of that file names) and `Lazy`.
-- One side effect: a `value` object with a `var` field, which the specification forbids and nothing refuses (row 112), changes its strict equivalence: `V(1) === V(1)` was `true` and is `false`. The one library holds such a declaration, `value object Lazy[\T\](var s : State[\T\])` (`Library/Lazy.fss:18`); row 112 does not name it.
+- One side effect: a `value` object with a `var` field, which the specification forbids and nothing refuses (R-112), changes its strict equivalence: `V(1) === V(1)` was `true` and is `false`. The one library holds such a declaration, `value object Lazy[\T\](var s : State[\T\])` (`Library/Lazy.fss:18`); R-112 does not name it.
 
 **V2, a pair that loaded before is refused at load.**
 - Landed as the plan says: `pickFirst[\T extends Number\](a: T, b: T): T` beside `pickFirst(a: NN32, b: NN32): String` is refused, 'fails the Return Type Rule' (`tests/GenericBesidePlainObjectReturnRuleWalk.fss`).
@@ -107,16 +107,16 @@ The record's section 3 holds 27 forks. Seventeen are run 1's (B1, B2, B3, H1, H2
 - Not consequential in itself, and it reads P-60 narrowly for one night: by P-60 every `ZZ64` value is a `Long`, so the pair is valid today. The merge ends the case for the five number types. It stays for a program's own trait that comprises one object, on both paths (X.skeptic.2).
 
 **X1, the rule as built, and the cast in `compiler/OverloadSet.java`.**
-- Landed narrower than the fork's words: only an object type at a whole parameter position is read. A tuple of object types is still compared, and that valid pair is refused (row 1048, `compiler_tests/XXXOverloadReturnTupleDomain`).
+- Landed narrower than the fork's words: only an object type at a whole parameter position is read. A tuple of object types is still compared, and that valid pair is refused (R-1048, `compiler_tests/XXXOverloadReturnTupleDomain`).
 - The cast, `OverloadSet.java:1958-1971`, is outside the rung's named files. By `references/batch.md`, "The roles", such a file does not make a settled fix contested: it lands and goes on the review list, where it is (X.worker.3). It adds one `checkcast` to a dispatcher whose range is a static parameter, at an arm that declares another return type. It makes one more pair run that the base accepted and could not load.
 - Not consequential: both follow the paper's rule that P-45 names, and each can be undone.
 
-**The gate judge's withdrawal of row 1046's test.**
-- What landed: `995993ceab` moved `XXXOverloadGenericObjectTwoParams.fss` out of `ProjectFortress/compiler_tests/` to `explorations/compile-ladder/rung-return-rule-object/probes/`, removed its `.test`, and rewrote row 1046 with the probe as its reproducer. The defect has no gated test.
+**The gate judge's withdrawal of R-1046's test.**
+- What landed: `995993ceab` moved `XXXOverloadGenericObjectTwoParams.fss` out of `ProjectFortress/compiler_tests/` to `explorations/compile-ladder/rung-return-rule-object/probes/`, removed its `.test`, and rewrote R-1046 with the probe as its reproducer. The defect has no gated test.
 - Against the rule (`.claude/skills/fortress-repo/references/tests-writing.md:82-88`, "How a defect is recorded"): the specification settles the defect, so the second way applies, "a gated `XXX` test that asserts the specification's answer". The second way has no exit. The exit that the ruling took is the third way's, "If ... no gated test can pass while it shows ... write the ledger row only. Its reproducer ... is `none`, and its notes give the command and its output", which the rule gives only where the specification is silent or a conflict leaves the question open. So the ruling does not keep the rule's letter in two points: it uses the third way's exit for a defect of the second way, and the row's reproducer cell names a file under `explorations/`, where the rule gives a gated test or `none`.
 - It keeps the rule's purpose. A gated test must be green or red by the code, and this one was green in three JVMs and red in the fourth by the order in which the suite compiled its files. The judge said so and put the decision to the curator (judge-gate.1).
 - What gated form the defect can have:
-  - **After the tie is decided.** The checker resolves a call tied among generic candidates by the order of the overloadings (`scala_src/typechecker/impls/Functionals.scala:1104-1108`), which varies with what the JVM compiled before (rows 499, 1047 and 1046). Once the tie is decided on declared domains, the pair is a plain test that compiles and runs. This is the only form inside the suite.
+  - **After the tie is decided.** The checker resolves a call tied among generic candidates by the order of the overloadings (`scala_src/typechecker/impls/Functionals.scala:1104-1108`), which varies with what the JVM compiled before (R-499, R-1047 and R-1046). Once the tie is decided on declared domains, the pair is a plain test that compiles and runs. This is the only form inside the suite.
   - **Outside the suite's shared JVM.** The probe compiled alone gave the crash seven times of seven at the gate and once more at the repair. A list of the gate, as the atomic runs are a list, could compile such a program alone and check its message. It needs a new list in the gate's script and in `gate.md`.
   - **No other form.** An `XXX` compile test is red when the compile passes; a plain link test is red when the checker reports the crash.
 - Not consequential by the rule's clauses: it reverses no decision of his and can be undone by one `git mv`. It does set a precedent in how a defect is recorded, which is a rule of the skill; the coordinator judges whether the skill takes it (Part 3).
@@ -131,7 +131,7 @@ The plan's measure is the number of declarations of the one library's fourteen c
 **What the rungs' own runs show.** Each is a test against the compiler's prelude; no rung compiled a declaration of the one library.
 - The four of `label`: `compiler_tests/LabelExitCompiled` compiles and runs the library's two forms, an `exit` out of a `for` in a method of a generic trait (`Holder.indexOf`, the form of `Library/FortressLibrary.fss:2189-2195`) and a label as a function's whole body with several exits (the form of `Library/String.fss:148-158`).
 - The one of the atomic expression: `compiler_tests/AtomicExprCompiled` compiles and runs `OneShot`'s line (`Library/OneShotFlag.fss:18`).
-- So by the tests the five first walls are gone, and 19 is within reach. Whether each of the five declarations then compiles is not shown. Two things can keep one refused: the second wall that the plan names (row 818 behind `SubString`'s `label`), and the limits that rung L itself left, of which one is near a library site: `simplestRationalBetween(a:QQ, b:QQ): QQ = label done` exits with numbers at a declared number type (`Library/FortressLibrary.fss:508-516`), the neighbourhood of row 340's label case.
+- So by the tests the five first walls are gone, and 19 is within reach. Whether each of the five declarations then compiles is not shown. Two things can keep one refused: the second wall that the plan names (R-818 behind `SubString`'s `label`), and the limits that rung L itself left, of which one is near a library site: `simplestRationalBetween(a:QQ, b:QQ): QQ = label done` exits with numbers at a declared number type (`Library/FortressLibrary.fss:508-516`), the neighbourhood of R-340's label case.
 - The measure's patch still applies to the landed tree: `git apply --check explorations/compile-ladder/plan-31/probes/planner/measure-hacks.patch` prints nothing on `main`, and `NN32`'s two getters stand as the script expects them (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:429-430`).
 
 M, K, V and X do not move this number, as the plan says. Their walls are of the kind that the count does not see: a class that is emitted and fails when it loads.
@@ -237,12 +237,12 @@ No departure from a decision of the curator's landed. Four findings need his wor
 
 **Finding 1. After the merge of P-178, every built-in integer type has the shape that still fails verification on the compiled path, and no rung is placed for it.**
 - What is so:
-  - Measured by the gather on the merged tree: a self-typed trait's default body `mx(self, other: T): T = if lt(other, self) then self else other end`, with an object that extends the trait directly, compiles and dies when it runs, 'VerifyError: Bad return type' (row 1051; `compile-ladder/climb-batch-31/RECORD.md:53`). Rung K casts a returned `self`, and no arm of a conditional.
+  - Measured by the gather on the merged tree: a self-typed trait's default body `mx(self, other: T): T = if lt(other, self) then self else other end`, with an object that extends the trait directly, compiles and dies when it runs, 'VerifyError: Bad return type' (R-1051; `compile-ladder/climb-batch-31/RECORD.md:53`). Rung K casts a returned `self`, and no arm of a conditional.
   - By reading, not by a run: the one library's `StandardTotalOrder` writes `MIN` and `MAX` in that shape (`Library/FortressLibrary.fss:291-292`). Today `ZZ32`, `ZZ64`, `ZZ` and `NN64` are traits with one object below each, so the trait's instance stands at a trait type, which the verifier does not check. `NN32` is an object already (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:427`). After rung O each of the four is a `value object` that extends `Integral[\T\]`, and so `StandardTotalOrder[\T\]`, directly (`FortressLibrary.fss:776`, `:878`, `:987`, `:1089`, `:682`). So the shape that one integer type has today, all five have after the merge. Each integer type declares its own `MIN` and `MAX` (P-47), so no call reaches the trait's two bodies; the class that holds them is still loaded for the trait's other bodies, and the JVM verifies a class whole. Whether that class fails for a number type is not measured: it shows only when a program compiles against the one library. `RR64` and `RR32` extend `StandardMinMax`, whose bodies have no such arm (`FortressLibrary.fss:271-273`).
-  - Two kin stand beside it: a closure that returns `self` so (row 1050), and a default body that calls a method on a value of the self parameter, which dies with `ClassCircularityError` where the object lists the trait first (row 1052).
+  - Two kin stand beside it: a closure that returns `self` so (R-1050), and a default body that calls a method on a value of the self parameter, which dies with `ClassCircularityError` where the object lists the trait first (R-1052).
 - What it changes: the order of the work before the switch-over. The merged-diff review and its judge ask for the rung before the switch-over, and the judge wrote "Nothing on record places that rung; the placing is his" (judge-review.1). The record's list for the batch after (`CLIMB-BATCH-31.md:534-543`) does not hold it. P-178 itself stands.
 - Options:
-  - **1a. First in the batch after, as one rung.** The casts of a self-typed trait at an object instance: rows 1051, 1050 and 1052, with the test that review-routed.1 owes. It stands beside the probe of the prelude's half of the merge, which is first in that list today. Nothing changes in run 2.
+  - **1a. First in the batch after, as one rung.** The casts of a self-typed trait at an object instance: R-1051, R-1050 and R-1052, with the test that review-routed.1 owes. It stands beside the probe of the prelude's half of the merge, which is first in that list today. Nothing changes in run 2.
   - **1b. A fourth rung of run 2.** It edits `CodeGen.forIf` (`:4380`), `forFnExpr` and `forLetFn`, and `runtimeSystem/MethodInstantiater.java`. Rung T edits `CodeGen.java` in run 2, and rung E may. About 0.85M more by this run's figure for a rung, and one more rung in a shared file.
   - **1c. Parked, as today.** The wall is met again when a program first compiles against the one library.
 - How they weigh: 1a costs nothing now and puts a wall that the merge widens to the five integer types where the merge's other half is planned. 1b closes it one run earlier at the price of the merge's risk in run 2. 1c leaves a known wall to be found again by a rehearsal.
@@ -250,9 +250,9 @@ No departure from a decision of the curator's landed. Four findings need his wor
 
 **Finding 2. On `label` and `exit` the compiled path now answers three questions that the record does not settle, and walk answers each differently.**
 - What landed: section 2, L1 and the exit that passes a `try`. Fork L1 was put to him as the join of a parallel loop's tasks. Its second half, that each evaluation of a label block has its own identity, landed with it, on a reason that names walk, which does otherwise.
-- What it changes: no entry of POSITIONS speaks of `exit`. The three answers are his: which evaluation an exit leaves (row 1042), whether a `catch` clause takes an exit (rows 1040 and 890), and what an exit is after its label block has completed (row 1041).
+- What it changes: no entry of POSITIONS speaks of `exit`. The three answers are his: which evaluation an exit leaves (R-1042), whether a `catch` clause takes an exit (R-1040 and R-890), and what an exit is after its label block has completed (R-1041).
 - Options:
-  - **2a. The specification's reading on all three, and walk is the path to repair.** An exit leaves the evaluation in whose scope it is written, as landed (`label.tex:39-49`); row 1042 becomes walk's gap. An exit is no exception: no `catch` clause takes it, as landed, and `finally` clauses run on its way (`label.tex:72-78`); rows 1040 and 890 stay as one gap of each path. An exit that runs after its block has completed raises the library's `LabelException`, whose text names that case; walk does so already, and the compiled path throws it in place of ending the program. Touches no landed line but that one throw; three repairs are owed, two in walk and one in the compiled `try`.
+  - **2a. The specification's reading on all three, and walk is the path to repair.** An exit leaves the evaluation in whose scope it is written, as landed (`label.tex:39-49`); R-1042 becomes walk's gap. An exit is no exception: no `catch` clause takes it, as landed, and `finally` clauses run on its way (`label.tex:72-78`); R-1040 and R-890 stay as one gap of each path. An exit that runs after its block has completed raises the library's `LabelException`, whose text names that case; walk does so already, and the compiled path throws it in place of ending the program. Touches no landed line but that one throw; three repairs are owed, two in walk and one in the compiled `try`.
   - **2b. Walk's reading on the first two.** An exit leaves the innermost running evaluation of its label's name, and a `catch` clause of `Exception` takes a passing exit. One rung in `CodeGen.forLabel` and `LabelExit.java`; the tests `LabelEvaluationIdentityCompiled` and `LabelExitCompiled`'s `throughTry` change their asserted values.
 - How they weigh: 2a follows the text's static scope and keeps what landed. 2b follows the team's interpreter and gives up the scope that the text states; under it a function that holds an exit can leave a block other than the one that it was written in.
 - Recommended: 2a.
@@ -266,47 +266,47 @@ No departure from a decision of the curator's landed. Four findings need his wor
 - Recommended: 3a, the record's default.
 
 **Finding 4. Fork O4 of run 2: a `typecase` arm at a removed name (review-queue item 519).**
-- What is so: after the merge `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` name no declared type. On both paths an arm at a name that no declaration defines takes every value, with no message (row 959). So `typecase x of Int => ...`, which takes the arm for a `ZZ32` today, takes it for every value after the merge. No file of the model or of its helpers names one of the five. One test of the tree does, `ProjectFortress/tests/NumberPrintTest.fss:31` and `:35`, and rung O changes it.
+- What is so: after the merge `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` name no declared type. On both paths an arm at a name that no declaration defines takes every value, with no message (R-959). So `typecase x of Int => ...`, which takes the arm for a `ZZ32` today, takes it for every value after the merge. No file of the model or of its helpers names one of the five. One test of the tree does, `ProjectFortress/tests/NumberPrintTest.fss:31` and `:35`, and rung O changes it.
 - Options:
-  - **4a. The merge does not wait for row 959.** Rung O lands as planned. Row 959's repair, by which such an arm is refused, stays second in the list for the batch after. Until then a program that still writes one of the five names in an arm gets a wrong answer with no message.
-  - **4b. Row 959 first.** One more rung, in the parser's and the checker's files and in walk, before rung O or beside it in run 2. Then a removed name in an arm is a static error from the day of the merge.
+  - **4a. The merge does not wait for R-959.** Rung O lands as planned. R-959's repair, by which such an arm is refused, stays second in the list for the batch after. Until then a program that still writes one of the five names in an arm gets a wrong answer with no message.
+  - **4b. R-959 first.** One more rung, in the parser's and the checker's files and in walk, before rung O or beside it in run 2. Then a removed name in an arm is a static error from the day of the merge.
 - How they weigh: 4a adds five names to a defect that every undefined name has today, for the time of one batch. 4b closes that window and makes run 2 four rungs, one of them in the checker's files beside rung E.
-- Recommended: 4a, the record's default, with row 959's rung kept in the batch after.
+- Recommended: 4a, the record's default, with R-959's rung kept in the batch after.
 
 ### Findings for the record, with no decision of his changed
 
 - **Five sentences of the plan are not what landed.**
   - Rung L's example for him, "After: it compiles, and `find(3)` is 3" (`CLIMB-BATCH-31.md:371`): the program as printed, with `-1` as the block's last expression, does not compile after the rung (`compiler_tests/XXXLabelNumeralValueCompiled`; L.worker.3). With `none: ZZ32 = -1` bound first it compiles and runs.
-  - "This refusal is the one change of run 1 that stops a program that runs today" (`:404`): two more kinds of pair are refused by rung V, each by the rule, and rung M turned one load failure into a wrong answer (row 1038).
+  - "This refusal is the one change of run 1 that stops a program that runs today" (`:404`): two more kinds of pair are refused by rung V, each by the rule, and rung M turned one load failure into a wrong answer (R-1038).
   - Fork K1's consequence, fork X1's width and fork L1's reason (section 2).
-- **P-50 covers the spelling that rung L left unbuilt, and the rung's briefing did not hold it.** By P-50 and P-173 the numeral that ends a label block at a declared number type takes that type in place. The row files the case under the code generator's crash (row 340's notes). The same family has three more members: a numeral at the end of a block (rows 1014 and 1030, rung E of run 2) and as the value of an atomic expression (row 1043). Part 5 gives them to rung E as kin.
+- **P-50 covers the spelling that rung L left unbuilt, and the rung's briefing did not hold it.** By P-50 and P-173 the numeral that ends a label block at a declared number type takes that type in place. The row files the case under the code generator's crash (R-340's notes). The same family has three more members: a numeral at the end of a block (R-1014 and R-1030, rung E of run 2) and as the value of an atomic expression (R-1043). Part 5 gives them to rung E as kin.
 - **A reserved point was reported as not reached when it was** (rung K: a cast at a place that verifies today). The skeptic's one program for each reserved point, which this batch's first reading asked for, found it.
 - **Two cases landed inside expected-failure programs that stop before they reach them:** the `finally` clause on an exit's way (`compiler_tests/XXXFinallyOnEscape.fss:29`) and a label block as a call's later argument (`compiler_tests/XXXAtomicBlockLaterArgument.fss:20`). Each shows only when the program's earlier defect is repaired.
 - **Three combinations of two rungs have no test,** by the merged-diff review's reading (review.2): an exit whose value is `self` at a listed type, `atomic self` returned at a listed type, and rung X's cast in the dispatch method of a generic trait.
-- **Row 542 is closed while its second pair as written stays refused,** by P-45's positional rule (X.worker.1 holds the question).
-- **The one library declares a `value` object with a `var` value parameter,** `Lazy` (`Library/Lazy.fss:18`), the form that rung A's cell changes (row 112).
+- **R-542 is closed while its second pair as written stays refused,** by P-45's positional rule (X.worker.1 holds the question).
+- **The one library declares a `value` object with a `var` value parameter,** `Lazy` (`Library/Lazy.fss:18`), the form that rung A's cell changes (R-112).
 - **Rung A ran `ant testQuick` where its section says "the whole compiled suite";** it gave its reason, and the gate ran `testFast`.
 - **The repair's commit `995993ceab` touches the test folder of the original tree and carries no `historical:` line;** the commit stage said so and did not rewrite another agent's commit.
 
 ### Corrections owed in the record
 
 - **FACTS, false and not reworded by the gather:**
-  - F-34 (`FACTS.md:38`): "refuses 24 declarations ... `label` 4 (row 81) ... `atomic` as an expression 1 (row 875)". Both rows are closed, and the figure is not measured again (section 3). Its sentence on the classes that fail when they load names rows 990, 991 and 732, which are closed.
-  - F-352 (`FACTS.md:170`): "Not run: ... the library's `DOT` and `SUM` (row 732)" and "A test compiled against the prelude can show the first kind: ... `label` (row 81) ... a method written twice (row 990), a missing cast at a `comprises` type (row 991), and rows 992 and 732". Four of the rows are closed.
-  - F-354 (`FACTS.md:199`): "a result that depends on the order can come and go between builds, as the choice between two copies of one method does (row 990)". The choice is made by a rule now (F-372).
-  - F-361 (`FACTS.md:291`): its three gaps, rows 998, 997 and 542, are closed.
-  - F-174 (`FACTS.md:306`): "In row 542, the checker refuses a generic declaration beside a plain one over an object type". It accepts the pair.
+  - F-34 (`FACTS.md:38`): "refuses 24 declarations ... `label` 4 (R-81) ... `atomic` as an expression 1 (R-875)". Both rows are closed, and the figure is not measured again (section 3). Its sentence on the classes that fail when they load names R-990, R-991 and R-732, which are closed.
+  - F-352 (`FACTS.md:170`): "Not run: ... the library's `DOT` and `SUM` (R-732)" and "A test compiled against the prelude can show the first kind: ... `label` (R-81) ... a method written twice (R-990), a missing cast at a `comprises` type (R-991), and R-992 and R-732". Four of the rows are closed.
+  - F-354 (`FACTS.md:199`): "a result that depends on the order can come and go between builds, as the choice between two copies of one method does (R-990)". The choice is made by a rule now (F-372).
+  - F-361 (`FACTS.md:291`): its three gaps, R-998, R-997 and R-542, are closed.
+  - F-174 (`FACTS.md:306`): "In R-542, the checker refuses a generic declaration beside a plain one over an object type". It accepts the pair.
   - F-87 (`FACTS.md:91`): "`InferResultOnlyLabelBody`, a type-check test, since the code generator has no `label`". It has one.
   - F-240: "about 75 s" for the count stage against about 95 s, with no word that the rung's four whole-stage timings of that night were 88.5 s to 93.6 s. Its detail list has no review of this batch.
   - 15 line citations in 11 other entries moved (`moved31.py`): `CodeGen.java` in F-302, F-351, F-268, F-315 and F-369 by 107 to 133; `OverloadedFunction.java` in F-258, F-349, F-366 and F-367 by 97; `OverloadingOracle.scala` in F-258 by 40; `inference.tex` in F-173 by 1; `changes.tex` in F-175 by 10.
 - **POSITIONS:** no sentence is made false by run 1, and no citation moved. P-68's clause on the two declarations of `round` becomes false with rung O, at finding 3's answer.
 - **PLAN:**
   - "Where we stand", "Next" (`PLAN.md:13`): climb batch 31 "keeps five rungs" and "is planned with no go", and the merge is one "which no batch holds yet".
-  - Phase 4's line of the batch (`PLAN.md:53`): "planned in two runs with no go"; rung L with "a name of its own for each closure class (rows 81, 315)"; no word of V, X, O and E.
-  - F-34's line (`PLAN.md:66`): 24 declarations with rows 81 and 875 open, and "rungs L and A take off 7".
-  - The rehearsal's line (`PLAN.md:68`): rows 990 and 991 among the walls "which climb batch 31 takes".
-- **The review queue:** items 517 and 520 say "Landed: Nothing; rows 997 and 998 are open" and "Nothing; row 542 is open" (`review-queue.md:995-996`, `:974-975`). Rungs V and X landed them at the defaults of forks O2 and O5.
-- **The ledger:** row 112 can name `Lazy`. Row 340's label case can name P-50 and its kin (rows 1014, 1030 and 1043).
+  - Phase 4's line of the batch (`PLAN.md:53`): "planned in two runs with no go"; rung L with "a name of its own for each closure class (R-81, R-315)"; no word of V, X, O and E.
+  - F-34's line (`PLAN.md:66`): 24 declarations with R-81 and R-875 open, and "rungs L and A take off 7".
+  - The rehearsal's line (`PLAN.md:68`): R-990 and R-991 among the walls "which climb batch 31 takes".
+- **The review queue:** items 517 and 520 say "Landed: Nothing; R-997 and R-998 are open" and "Nothing; R-542 is open" (`review-queue.md:995-996`, `:974-975`). Rungs V and X landed them at the defaults of forks O2 and O5.
+- **The ledger:** R-112 can name `Lazy`. R-340's label case can name P-50 and its kin (R-1014, R-1030 and R-1043).
 
 ## Part 2. Did the practice hold
 
@@ -334,7 +334,7 @@ Numbered for the coordinator, who improves the batch script and the practice fro
 
 1. **The estimate reserved nothing for a ruling, a repair or a second gate,** and they were the whole excess, 0.77M (section 5). Proposed (mine): the estimate of a run names a reserve of one review ruling with its repair and one gate ruling with its repair and a second gate, about 0.8M, apart from the roles that always run.
 2. **The second gate ran every stage again for two files of one test folder** (section 6). Proposed (mine): after a repair that changes only tests, the script runs again the suites that read the changed folders, and takes the first gate's other stages as they stand, as `references/batch.md`, "Reserved points and repairs", gives the rule.
-3. **A gated test whose verdict hangs on the checker's tie among generic candidates can turn red by the order in which the suite compiles its files** (rows 499, 1047 and 1046). Rung X found the dependence and still gated a test on it. Proposed (mine): the brief of a rung that edits `scala_src/overloading/` or the call's candidate ranking says that a test of a call which two generic declarations fit at one parameter type asserts only what holds for either choice; and `OverloadReturnObjectDomain.fss:26` is traced before run 2 (judge-gate.3).
+3. **A gated test whose verdict hangs on the checker's tie among generic candidates can turn red by the order in which the suite compiles its files** (R-499, R-1047 and R-1046). Rung X found the dependence and still gated a test on it. Proposed (mine): the brief of a rung that edits `scala_src/overloading/` or the call's candidate ranking says that a test of a call which two generic declarations fit at one parameter type asserts only what holds for either choice; and `OverloadReturnObjectDomain.fss:26` is traced before run 2 (judge-gate.3).
 4. **The batch's measure had no owner that ran.** The plan gave it to "the coordinator or the post-batch reviewer", and the reviewer reads only. Proposed (mine): the record names one owner and one time, as a step of the commit stage in a scratch worktree, or as the coordinator's first step after the landing, written in the boot note.
 5. **A fork's reason named walk's code, and walk does otherwise** (L1). Proposed (mine): where a fork gives a path's behaviour as its reason, the planner names the program that shows it, and the record's checker runs it.
 6. **The skill's text makes the harness attach `Library/FlatString.fss` to every agent that loads it** (section 5), through the quoted first line of a cache entry at `.claude/skills/fortress-repo/SKILL.md:101`. Proposed (mine): the skill writer spells the example without the at sign before the quoted path, or without the path.
@@ -353,14 +353,14 @@ Found before the launch or inside the batch:
   - 1160, rung L's example program, which does not compile in its printed form (rung L);
   - 1161, fork L1's reason, walk's `forLabel` and `forExit` (rung L);
   - 1162, fork K1's consequence at a declared trait type (K's skeptic);
-  - 1163, fork X1's words at a tuple of object types, and row 542's second pair (rung X and its skeptic);
+  - 1163, fork X1's words at a tuple of object types, and R-542's second pair (rung X and its skeptic);
   - 1164, `XXXNonValueOfValue` named as the test of the value check (rung V);
   - 1165, the returned value's cast placed in `generateFunctionalBody`, which a trait's default body does not pass (rung K);
   - 1166, the manifest's order of K (the gather);
   - 1167, "the one change of run 1 that stops a program that runs today" (rung V, its skeptic, M's skeptic).
 - **A defect of a change, caught before landing:**
   - 1168, the cast missed a `typecase` whose arms are each `self` (K's skeptic);
-  - 1169, the wrong answer that rung M's repair of row 571 uncovered, with no home (M's skeptic).
+  - 1169, the wrong answer that rung M's repair of R-571 uncovered, with no home (M's skeptic).
 - **A defect of the tree found and filed, not the batch's:** 1170 to 1185, rows 1037 and 1039 to 1053: eleven by the workers, five by the skeptics.
 - **A report that said what was not so:**
   - 1186, "Holds for every body the checker accepts" (rung A);
@@ -370,8 +370,8 @@ Found before the launch or inside the batch:
   - 1190, the self-return at an object type said to wait for rung K, which does not reach a conditional arm (rung M; the gather);
   - 1191, four wrong citations (the skeptics of L, V, X and K).
 - **Sentences made wrong, caught:**
-  - 1192, the Effect of `revival-expected-contexts`, which named row 1019 alone (V's skeptic);
-  - 1193, rung K's Effect, which named row 1050 and not row 1051 (the review, its judge and its repair).
+  - 1192, the Effect of `revival-expected-contexts`, which named R-1019 alone (V's skeptic);
+  - 1193, rung K's Effect, which named R-1050 and not R-1051 (the review, its judge and its repair).
 - **A test that could not hold:** 1194, `XXXOverloadGenericObjectTwoParams` (the gate and its judge).
 - **A row with no gated test:** 1195 and 1196, review-routed.1 and .2 (the review).
 - **Process:**
@@ -383,12 +383,12 @@ Found before the launch or inside the batch:
 Found by this review:
 - 1201, the measure that no stage took (section 3);
 - 1202, the second gate's repeats, and the specification built twice on one text (section 6);
-- 1203, the merge brings row 1051's shape to every integer type, and no list says so (finding 1);
+- 1203, the merge brings R-1051's shape to every integer type, and no list says so (finding 1);
 - 1204, fork L1's second half put to nobody before the launch (finding 2);
-- 1205, the library's `LabelException` and its text, which no review cites for rows 1040 and 1041 (section 2);
+- 1205, the library's `LabelException` and its text, which no review cites for R-1040 and R-1041 (section 2);
 - 1206, P-50 not in rung L's briefing, and the label case filed without it (Part 1);
 - 1207, rung V's reading first meets pairs over the five number types in rung O, which the merge's probe ran without (Part 5);
-- 1208, rows 1043, 1050, 1052 and 1053 with no line of their own in PLAN or the review queue; the run's seventeen forks and fork H2 in no review-queue entry; items 517 and 520 still open there (Part 4);
+- 1208, R-1043, R-1050, R-1052 and R-1053 with no line of their own in PLAN or the review queue; the run's seventeen forks and fork H2 in no review-queue entry; items 517 and 520 still open there (Part 4);
 - 1209, F-34, F-352, F-354, F-361, F-174 and F-87, and four lines of PLAN (Part 1);
 - 1210, F-240's fall of the count stage against the rung's timings (section 4);
 - 1211, the file that the skill's text attaches to every agent (section 5);
@@ -402,32 +402,32 @@ The sentences of `fortress-repo` that the landing makes false, read on `main` at
 
 **False:**
 1. `references/compiler.md:40`: "`label` and `exit`, `spawn`, and `atomic` used as an expression;". The code generator compiles `label`, `exit` and `atomic e`. `spawn` alone stays in the line.
-2. `references/revival-changes.md:41`: "A compiled body of `T` that returns `self` fails the JVM's verification when its class loads (row 695)." It runs. What still fails: a function expression or a local function that returns `self` so (row 1050), a conditional with `self` in one arm (row 1051), and a default body that calls a method on a value of the self parameter where the object lists the trait first (row 1052). The same sentence is the one that judge-review.2 names.
+2. `references/revival-changes.md:41`: "A compiled body of `T` that returns `self` fails the JVM's verification when its class loads (R-695)." It runs. What still fails: a function expression or a local function that returns `self` so (R-1050), a conditional with `self` in one arm (R-1051), and a default body that calls a method on a value of the self parameter where the object lists the trait first (R-1052). The same sentence is the one that judge-review.2 names.
 3. `references/gate.md:47`: "The atomic runs compile twenty-two programs", with the list at `:49-54`. The gate's list holds twenty-four since the base, with `AtomicExprCompiled` and `AtomicFieldCompiled`.
 
 **A change of a rule's meaning, for the coordinator to judge before the writer takes it:**
 - `references/tests-writing.md:85`, the second way of "How a defect is recorded". The gate judge kept a defect that the specification settles as a ledger row and a probe, with no gated test, because the checker's answer varies with what the JVM compiled before (section 2). The rule has no words for that case. If the coordinator takes it, the second way gains one sentence: where no gated test gives one verdict in every order of the suite, the row names a program under the rung's `probes/` folder, and its notes give the lone command and its output.
 
 **Incomplete, on no list:**
-- `references/compiler.md:75` and `SKILL.md:124`: a `var` field of an object, a `var` value parameter among them, is now such a variable, in a cell that the object holds; every access of one first asks `inATransaction` (row 641); a loop body or a function expression in the object's method works on the field, not on a copy.
-- `references/compiler.md:106`: a `finally` clause does not run when an `exit` leaves the `try` (row 890).
-- `references/compiler.md:108`: a `label` block and an atomic expression fail in the same way as a call's later argument (row 322).
+- `references/compiler.md:75` and `SKILL.md:124`: a `var` field of an object, a `var` value parameter among them, is now such a variable, in a cell that the object holds; every access of one first asks `inATransaction` (R-641); a loop body or a function expression in the object's method works on the field, not on a copy.
+- `references/compiler.md:106`: a `finally` clause does not run when an `exit` leaves the `try` (R-890).
+- `references/compiler.md:108`: a `label` block and an atomic expression fail in the same way as a call's later argument (R-322).
 - `references/compiler.md`, the traps of the compiled path:
-  - bind a number that a label block yields beside an exit's value to a typed variable first (row 340);
-  - an exit out of an `atomic` block loses the block's writes on both paths (row 1039);
-  - an exit that runs after its label block has completed ends a compiled program (row 1041);
-  - write `atomic do ... end` where the body's value is a numeral at a declared type (row 1043);
-  - an assignment from outside an object to its `var` field, of a value of a strict subtype, dies at run time (row 1053);
-  - an object's own functional method with `self` not first beside an inherited one answers wrongly with no error (rows 1038 and 573);
-  - a `value` object with a `var` field is not strictly equivalent to its like (row 112);
-  - the checker's choice among generic declarations that fit a call at one parameter type varies with what the JVM compiled before, so no test hangs on it (rows 499, 1046 and 1047).
-- `references/interpreter.md:18`: row 1019's sentence gains the declared return type and the field of an object (row 1036).
-- `references/interpreter.md:63-77`, "What walk checks": a generic declaration beside a plain one over an object type is read by the Return Type Rule on the declared domains; the pair is not judged where the plain declaration writes no return type (row 1044); the valid pair at a trait that comprises one object is refused (row 550); an invalid pair over an arrow type loads (row 1049); the check of value types passes a type parameter.
-- `references/revival-changes.md`, "Dispatch and overloading": on the compiled path the Return Type Rule sets aside the instances that cannot meet an object type, and still compares them at a tuple of object types (F-75; row 1048).
-- `references/revival-changes.md`, "Traits and objects": a compiled trait may declare again a method that it inherits through a trait that is not its first, and an api's trait need not be first in an `extends` clause (F-372); the diamond through a redeclaring trait is not settled (row 1037).
+  - bind a number that a label block yields beside an exit's value to a typed variable first (R-340);
+  - an exit out of an `atomic` block loses the block's writes on both paths (R-1039);
+  - an exit that runs after its label block has completed ends a compiled program (R-1041);
+  - write `atomic do ... end` where the body's value is a numeral at a declared type (R-1043);
+  - an assignment from outside an object to its `var` field, of a value of a strict subtype, dies at run time (R-1053);
+  - an object's own functional method with `self` not first beside an inherited one answers wrongly with no error (R-1038 and R-573);
+  - a `value` object with a `var` field is not strictly equivalent to its like (R-112);
+  - the checker's choice among generic declarations that fit a call at one parameter type varies with what the JVM compiled before, so no test hangs on it (R-499, R-1046 and R-1047).
+- `references/interpreter.md:18`: R-1019's sentence gains the declared return type and the field of an object (R-1036).
+- `references/interpreter.md:63-77`, "What walk checks": a generic declaration beside a plain one over an object type is read by the Return Type Rule on the declared domains; the pair is not judged where the plain declaration writes no return type (R-1044); the valid pair at a trait that comprises one object is refused (R-550); an invalid pair over an arrow type loads (R-1049); the check of value types passes a type parameter.
+- `references/revival-changes.md`, "Dispatch and overloading": on the compiled path the Return Type Rule sets aside the instances that cannot meet an object type, and still compares them at a tuple of object types (F-75; R-1048).
+- `references/revival-changes.md`, "Traits and objects": a compiled trait may declare again a method that it inherits through a trait that is not its first, and an api's trait need not be first in an `extends` clause (F-372); the diamond through a redeclaring trait is not settled (R-1037).
 - `SKILL.md:101`: the quoted first line of a cache entry (process finding 6).
 
-**Sentences that hold, met by the batch:** `references/tests-writing.md:77`, "An `XXX` compile test with a `compile_err_contains` key, whose program compiles, reports 'Saw wrong failure', which is red", which is what the first gate showed; `references/revival-changes.md:17`, "Walk's load check is not the verdict of these rules"; `references/revival-changes.md:85`, the sentence of row 307, which rung K left as it is.
+**Sentences that hold, met by the batch:** `references/tests-writing.md:77`, "An `XXX` compile test with a `compile_err_contains` key, whose program compiles, reports 'Saw wrong failure', which is red", which is what the first gate showed; `references/revival-changes.md:17`, "Walk's load check is not the verdict of these rules"; `references/revival-changes.md:85`, the sentence of R-307, which rung K left as it is.
 
 ## Part 4. Routing
 
@@ -436,29 +436,29 @@ The routing check of the manual's "After the landing: the coordinator's routing"
 **Items for him: each has a home.** The 36 entries of the rungs, the gather, the review, the two judges and the two routed steps are 22 lines of `PLAN.md:826-847`, "Climb batch 31, listed for his review", and one item under his answers, M.skeptic.1 (`PLAN.md:143`, item 96). A worker's and its skeptic's entry on one question share a line.
 
 **Open rows.**
-- With a line of that group or of item 96: 1037, 1038, 1039, 1040, 1041, 1042, 1044, 1045, 1046, 1047, 1048, 1049 and 1051, and the rewritten rows 573, 340, 550 and 1036 by their items.
+- With a line of that group or of item 96: 1037, 1038, 1039, 1040, 1041, 1042, 1044, 1045, 1046, 1047, 1048, 1049 and 1051, and the rewritten R-573, R-340, R-550 and R-1036 by their items.
 - **Four have no line of their own in `PLAN.md` or `review-queue.md`:** 1043, 1050, 1052 and 1053. Owed, as parked lines or with a batch (the homes are mine):
-  - row 1043, a numeral as the value of an atomic expression: rung E of run 2, as kin by a run (Part 5);
-  - rows 1050 and 1052, the closure and the call on a value of the self parameter: finding 1's rung, with row 1051;
-  - row 1053, an assignment from outside to a `var` field of a value of a strict subtype: the code generator's next rung on a field, in the batch after.
-- Rows 322, 890, 641, 112 and 115, rewritten or noted: each keeps its earlier lines, and needs none beyond its row.
+  - R-1043, a numeral as the value of an atomic expression: rung E of run 2, as kin by a run (Part 5);
+  - R-1050 and R-1052, the closure and the call on a value of the self parameter: finding 1's rung, with R-1051;
+  - R-1053, an assignment from outside to a `var` field of a value of a strict subtype: the code generator's next rung on a field, in the batch after.
+- R-322, R-890, R-641, R-112 and R-115, rewritten or noted: each keeps its earlier lines, and needs none beyond its row.
 
 **Record defaults: none of this run's forks is in the review queue.** The plan gives the 27 forks to the queue as new items after the landing (`CLIMB-BATCH-31.md:953`). Owed for run 1, each as an entry with its default as landed: B1, B2, B3, H1, S (with item 522), M1 (with M.worker.1), M2, K1 (with K.skeptic.1), L1 (with L.worker.4 and finding 2), L2 (with L.worker.1), A1, V1, V2, V3 (with V.worker.3), V4 (with X.skeptic.2) and X1 (with X.worker.2); O2 and O5 as the answers of items 517 and 520, which still read "Landed: Nothing"; and **a new item for fork H2,** the one consequential fork of the record, which no item holds yet.
 
 **The coordinator's decisions between the go and the launch.** For each: whether a list holds it, and what landed.
 1. **Fork V4, the second way of the check's point B1.** No line of the group names V4. Landed: kept. `OverloadedFunction.java:882-904` reads no `comprises` clause, and `tests/XXXGenericBesidePlainReturnParam.fss` is unchanged.
-2. **The guard of the check's point B2,** a plain declaration with no written return type beside a generic one. The group holds its consequence, V.worker.1 (row 1044), and not the decision. Landed: `tests/GenericBesidePlainObjectNoReturnTypeWalk.fss` passes, and the invalid form of such a pair loads.
+2. **The guard of the check's point B2,** a plain declaration with no written return type beside a generic one. The group holds its consequence, V.worker.1 (R-1044), and not the decision. Landed: `tests/GenericBesidePlainObjectNoReturnTypeWalk.fss` passes, and the invalid form of such a pair loads.
 3. **The check's point B3,** forks O3 and O4 put to him before run 2 if he is back. Findings 3 and 4.
 4. **One run on the night, not two.** At 23:09 UTC the coordinator wrote to him that it would keep the night under about 7M for the weekly limit and launch one run. The record says "Run 2 starts when run 1 has landed". No list holds the change; the boot note holds the state.
 
 **The lines that the lists lack, for a record writer to file:**
-- "Fork V4 of climb batch 31's record, the coordinator's decision after the check of the record, told: walk's load check reads no `comprises` clause, so the valid pair at `ZZ64` (row 550) stayed an expected failure in run 1; rung O of run 2 makes `ZZ64` an object and promotes the test. The other way read a `comprises` clause that lists one object as that object (P-60). As landed: kept. Evidence: `reviews/batch-31-review.md`, Part 4; `coordinator/climb-batch-31-review.md`, B1."
-- "Row 1043 of climb batch 31's rung A, told: the checker carries no declared type into the body of an atomic expression, so a numeral there is refused or fails verification; `atomic do ... end` runs. Default: tried by rung E of run 2 as kin, by a run. Evidence: `compiler_tests/XXXAtomicExprNumeralArms.test`, `XXXAtomicExprNumeralBody.test`."
-- "Rows 1050 and 1052 of climb batch 31's rung K, told: a closure that returns `self` at a listed type or as the self parameter fails verification, and a default body that calls a method on a value of the self parameter dies with `ClassCircularityError` where the object lists the trait first. Default: one rung with row 1051, first in the batch after (`reviews/batch-31-review.md`, finding 1)."
-- "Row 1053 of climb batch 31's rung K, told: an assignment from outside an object to its `var` field, of a value of a strict subtype, dies with `NoSuchMethodError`; the checker accepts it and walk runs it. Default: no rung planned; a program binds the value at the field's type first."
+- "Fork V4 of climb batch 31's record, the coordinator's decision after the check of the record, told: walk's load check reads no `comprises` clause, so the valid pair at `ZZ64` (R-550) stayed an expected failure in run 1; rung O of run 2 makes `ZZ64` an object and promotes the test. The other way read a `comprises` clause that lists one object as that object (P-60). As landed: kept. Evidence: `reviews/batch-31-review.md`, Part 4; `coordinator/climb-batch-31-review.md`, B1."
+- "R-1043 of climb batch 31's rung A, told: the checker carries no declared type into the body of an atomic expression, so a numeral there is refused or fails verification; `atomic do ... end` runs. Default: tried by rung E of run 2 as kin, by a run. Evidence: `compiler_tests/XXXAtomicExprNumeralArms.test`, `XXXAtomicExprNumeralBody.test`."
+- "R-1050 and R-1052 of climb batch 31's rung K, told: a closure that returns `self` at a listed type or as the self parameter fails verification, and a default body that calls a method on a value of the self parameter dies with `ClassCircularityError` where the object lists the trait first. Default: one rung with R-1051, first in the batch after (`reviews/batch-31-review.md`, finding 1)."
+- "R-1053 of climb batch 31's rung K, told: an assignment from outside an object to its `var` field, of a value of a strict subtype, dies with `NoSuchMethodError`; the checker accepts it and walk runs it. Default: no rung planned; a program binds the value at the field's type first."
 - "Fork H2 of climb batch 31's record, consequential, a decision not taken: in which way the compiler's prelude takes the form of P-178. Way (a): the code generator writes for the number objects the classes that it writes for a trait today; small, and it goes with the prelude. Way (b): a value object holds a JVM `int`, `long` or `double`; the switch-over needs it in any case; about three rungs. Default: a probe of way (a), then one rung, with the prelude's `NN32` and `RR32`. Evidence: `coordinator/CLIMB-BATCH-31.md`, section 2, 'The merge'; `compile-ladder/plan-31/PROBES.md`, section 8."
 
-**The steps that the merged-diff review routed.** review-routed.1, the test of row 1051 at a self-type parameter, for "the next rung that touches `CodeGen.forIf` or `castToTypeBelow`": no rung of run 2 is given either member, so its home is finding 1's rung. review-routed.2, the walk test of row 1049, for "the next rung that touches walk's load check": rung O's section puts that check on its "Not" list, so its home is the batch after, or run 2's gather as one expected-failure walk test with no code.
+**The steps that the merged-diff review routed.** review-routed.1, the test of R-1051 at a self-type parameter, for "the next rung that touches `CodeGen.forIf` or `castToTypeBelow`": no rung of run 2 is given either member, so its home is finding 1's rung. review-routed.2, the walk test of R-1049, for "the next rung that touches walk's load check": rung O's section puts that check on its "Not" list, so its home is the batch after, or run 2's gather as one expected-failure walk test with no code.
 
 **PLAN lines that the batch built or made stale, FACTS and the review queue:** Part 1, "Corrections owed in the record". **The skill:** Part 3. **The manual and the script:** process findings 1 to 10.
 
@@ -467,7 +467,7 @@ The routing check of the manual's "After the landing: the coordinator's routing"
 Run 2 holds T, O and E, and launches on this landed tree. The record says that its sections are read again first (`CLIMB-BATCH-31.md:925`). For its planner:
 
 **Line numbers that moved** (the record's lines are of `c0c35b4f9e`, whose code is the base's).
-- **T.** `Specification/appendices/changes.tex:3323`, which names row 832, is `:3333`. `forVarDeclPrePass`, on its "Not" list at `:6481`, is `CodeGen.java:6614`. Its members by name: `generateForwardingFor` `:793`, `forMethodInvocation` `:7071`, `receiverPrependedDomainType` `:7211`. `compiler/NamingCzar.java` is unchanged.
+- **T.** `Specification/appendices/changes.tex:3323`, which names R-832, is `:3333`. `forVarDeclPrePass`, on its "Not" list at `:6481`, is `CodeGen.java:6614`. Its members by name: `generateForwardingFor` `:793`, `forMethodInvocation` `:7071`, `receiverPrependedDomainType` `:7211`. `compiler/NamingCzar.java` is unchanged.
 - **O.** `changes.tex:4812-4815` is `:4826-4829`, and `:4847` is `:4861`. Every other file that its section names is unchanged by run 1: `LanguageTypes.java`, `interpreter/glue/`, `BuildEnvironments.java`, `BuildNativeEnvironment.java`, `BuiltinPrimitiveRewriter.java`, `Library/`, `ProjectFortress/LibraryBuiltin/` and its three named tests.
 - **E.** `changes.tex:5421-5427` is `:5435-5441`. `scala_src/typechecker/` is unchanged. The members of `CodeGen.java` that write a reference to a function as a value are `forFnRef` `:4101` and `forFunctionalRef` `:4182`.
 - The briefing keys cite code by member; each is checked again with `facts-extract.sh --check`.
@@ -482,14 +482,14 @@ Run 2 holds T, O and E, and launches on this landed tree. The record says that i
 - **`scala_src/useful/STypesUtil.scala`:** rung M added 76 lines; no rung of run 2 is given the file.
 
 **Whether rung O still finds what it needs from V and X: yes, with two points to add to its section.**
-- From V: the check of value types passes a type parameter (row 997, the probe's obstacle 5), and the load check refuses the invalid generic-beside-plain pair at an object type (row 998, obstacle 6). The valid pair is taken where the plain result is the object type at a parameter of the returned type parameter (`OverloadedFunction.java:895-901`), which is what `tests/XXXGenericBesidePlainReturnParam.fss` needs once `ZZ64` is an object. O promotes that test, as its step 5 says.
+- From V: the check of value types passes a type parameter (R-997, the probe's obstacle 5), and the load check refuses the invalid generic-beside-plain pair at an object type (R-998, obstacle 6). The valid pair is taken where the plain result is the object type at a parameter of the returned type parameter (`OverloadedFunction.java:895-901`), which is what `tests/XXXGenericBesidePlainReturnParam.fss` needs once `ZZ64` is an object. O promotes that test, as its step 5 says.
 - From X: the checker accepts such a pair over an object type (F-75), so the count and the distance stages of O's step 7 should bring no refusal to pairs over the five types.
 - **To add, 1.** V's reading acts only where a parameter type is an object type. The merge makes five more types objects, so each generic-beside-plain pair over them, in the one library and in the tests, is read on its declared domains for the first time in rung O. The probe of the merge ran without this reading (F-361). O's `ant testSystem` is the first run of the two together. Its points to report should name each pair that walk refuses at load after the merge and loaded before, with the rule that refuses it; a pair of the library among them is a reserved point.
-- **To add, 2.** A plain declaration that writes no return type: over a trait type walk refuses such a pair (row 785), over an object type it loads it unjudged (row 1044). After the merge, pairs over the five move from the first to the second. `pick[\T extends Number\](a: T): ZZ32 = 1` beside `pick(a: ZZ64) = 2` is refused today and loads after. It belongs in O's point "What a program sees differently".
+- **To add, 2.** A plain declaration that writes no return type: over a trait type walk refuses such a pair (R-785), over an object type it loads it unjudged (R-1044). After the merge, pairs over the five move from the first to the second. `pick[\T extends Number\](a: T): ZZ32 = 1` beside `pick(a: ZZ64) = 2` is refused today and loads after. It belongs in O's point "What a program sees differently".
 
 **New rows and routed steps that belong in it** (the judgement is mine; the planner weighs each).
-- **Rung E, three kin by a run each:** `compiler_tests/XXXAtomicExprNumeralArms` and `XXXAtomicExprNumeralBody` (row 1043), and `XXXLabelNumeralValueCompiled` (row 340's label case). They are of E's family, a numeral at the end of a body at a declared type, and row 1043's cause is in E's files: the checker's join of numerals has no case for an atomic expression (`scala_src/typechecker/impls/Functionals.scala:1304-1356`). P-50 is the decision for the label's case; E's briefing can hold it. E promotes what passes and builds nothing more for them, as for row 1031.
-- **Not run 2's:** rows 1038 and 573 (item 96), 1037, 1048, 1053, and the checker's tie (rows 499, 1046 and 1047). Rows 1039 to 1042 wait for finding 2. Rows 1050 to 1052 are finding 1's.
+- **Rung E, three kin by a run each:** `compiler_tests/XXXAtomicExprNumeralArms` and `XXXAtomicExprNumeralBody` (R-1043), and `XXXLabelNumeralValueCompiled` (R-340's label case). They are of E's family, a numeral at the end of a body at a declared type, and R-1043's cause is in E's files: the checker's join of numerals has no case for an atomic expression (`scala_src/typechecker/impls/Functionals.scala:1304-1356`). P-50 is the decision for the label's case; E's briefing can hold it. E promotes what passes and builds nothing more for them, as for R-1031.
+- **Not run 2's:** R-1038 and R-573 (item 96), 1037, 1048, 1053, and the checker's tie (R-499, R-1046 and R-1047). R-1039, R-1040, R-1041, R-1042 wait for finding 2. R-1050, R-1051, R-1052 are finding 1's.
 - **review-routed.2:** Part 4.
 
 **The run's frame.**
@@ -505,7 +505,7 @@ Run 2 holds T, O and E, and launches on this landed tree. The record says that i
 1. **His word on findings 3 and 4,** the forks O3 and O4. Each default stands in the record and bends no decision; the check before the launch asked that both go to him if he is back before run 2.
 2. **The measure on the landed tree:** `explorations/compile-ladder/plan-31/probes/planner/codegen-measure.sh <scratch-worktree> <out-dir>`, once, in a scratch worktree seeded from a build of the landed head. The record expects 19 to 21. F-34 and `PLAN.md:66` take the figure.
 3. **The record-landing workflow for run 1** (`tools/record-landing/README.md`; `args: { batch: '31', base: 'c1ce2a35e1', landing: '7858d0e97b' }`), which the boot note holds for his word. It routes Part 4, corrects F-34, F-352, F-354, F-361, F-174, F-87 and F-240, moves the 15 citations, and runs the orientation and the skill updates with Part 3's list. The record asks that run 2's workers read the updated skill.
-4. **The routing that no list holds yet** (Part 4): the lines for rows 1043, 1050, 1052 and 1053, for fork V4 and for fork H2; the review-queue entries of the run's forks; items 517 and 520 answered; PLAN's four lines.
+4. **The routing that no list holds yet** (Part 4): the lines for R-1043, R-1050, R-1052 and R-1053, for fork V4 and for fork H2; the review-queue entries of the run's forks; items 517 and 520 answered; PLAN's four lines.
 5. **`compiler_tests/OverloadReturnObjectDomain.fss:26` traced** (judge-gate.3): whether the call that two declarations fit at `Box[\Square\]` can change its answer with the suite's order. If it can, its assertion is changed before run 2's gate reads it.
 6. **Run 2's sections read again on the landed tree** (Part 5): T's, O's and E's lines; O's two added points; E's three kin and P-50; the comparands; the atomic list; the estimate with its reserve; then the generator's block for `--run 2`, its check by a fresh reader, and a new base build.
 7. **The script, between the runs:** process finding 2, the second gate's reach; finding 10, the two tool faults; finding 8, the sentence for a second launch.
@@ -640,13 +640,13 @@ All tests passed at the second gate: 3,484 tests, and no failure. The two measur
 - **A `var` field is kept in a cell (fork A1).** A cell is a small object that holds one value that can change. Each `var` field costs one more object, and one more check at each read and each write. The other way kept the value in the object. The model program has no `var` field.
 - **Walk refuses more pairs than the plan told you (fork V2).** The plan named one pair. Two more kinds of pair loaded before and are refused now. The rule of the specification refuses each of them, and the checker refuses them also.
 - **The valid pair at `ZZ64` stays refused until run 2 (fork V4).** The coordinator decided this after the check of the plan. Run 2 makes `ZZ64` an object, and then the pair loads.
-- **The checker's rule was built for an object only (fork X1).** A pair over a tuple of objects is valid and is still refused. It is row 1048.
+- **The checker's rule was built for an object only (fork X1).** A pair over a tuple of objects is valid and is still refused. It is R-1048.
 - **Rung X added one cast in a file that the plan did not give it.** The pair could not run without it.
 - **The gate was red on one test, and a judge took the test out.** The test asserts a crash of the checker. The crash shows or does not show by the order in which the test suite compiles its files. No form of test is stable for it today. The defect stays as a row with its program. The other ways were to repair the cause in the same night, or to give each test its own JVM.
 - **The prelude's half of your decision P-178 is in no run (fork H2).** It is not designed. The record recommends a probe of about one hour first.
 - **The coordinator launched one run that night, not two,** to stay inside the weekly limit.
 
-One change replaces an error with a wrong answer. An object that declares its own method with `self` in the second place, beside an inherited method, did not load before task M. Now it loads, and one call gives 3 where walk gives 1. It is row 1038, and item 96 of your answers asks if its repair comes before the switch-over.
+One change replaces an error with a wrong answer. An object that declares its own method with `self` in the second place, beside an inherited method, did not load before task M. Now it loads, and one call gives 3 where walk gives 1. It is R-1038, and item 96 of your answers asks if its repair comes before the switch-over.
 
 **What waits for your word before run 2.** Two questions. Each has a default that I recommend.
 
@@ -654,9 +654,9 @@ One change replaces an error with a wrong answer. An object that declares its ow
   - Option a: `ZZ64`. Nothing changes for a program. The later task of P-68 changes `round`, `truncate` and the brackets together.
   - Option b: `ZZ` now. `round` changes its type before `truncate` and the brackets change.
   - I recommend option a.
-- **A `typecase` arm at a name that the merge removes.** After the merge, `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` are not types. An arm at a name that is not a type takes each value, with no message. This is an old defect, row 959.
-  - Option a: the merge does not wait. The repair of row 959 stays in the batch after.
-  - Option b: row 959 is repaired first. Run 2 becomes four tasks.
+- **A `typecase` arm at a name that the merge removes.** After the merge, `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` are not types. An arm at a name that is not a type takes each value, with no message. This is an old defect, R-959.
+  - Option a: the merge does not wait. The repair of R-959 stays in the batch after.
+  - Option b: R-959 is repaired first. Run 2 becomes four tasks.
   - I recommend option a. No file of the model program names one of the five.
 
 **Two more findings need your word. They do not hold run 2.**

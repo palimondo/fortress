@@ -1,6 +1,6 @@
 # Mechanical check of c26, the judge's files, base c124c6b65
 
-## Row 754, rewritten (947 characters)
+## R-754, rewritten (947 characters)
 - lengths: row 947 of 1,200, claim 291 of 300, notes 457 of 700
 - reproducer `ProjectFortress/tests/XXXComprisesWhereBoundExtender.fss`: exists
 - citations:
@@ -9,7 +9,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 755, rewritten (1008 characters)
+## R-755, rewritten (1008 characters)
 - lengths: row 1008 of 1,200, claim 292 of 300, notes 516 of 700
 - reproducer `ProjectFortress/tests/XXXWhereVariableMemberWalk.fss`: exists
 - citations:
@@ -20,7 +20,7 @@
 - in the old line, not in the new: `BuildEnvironments.java:948-970`, `BuildTraitEnvironment.java:148`
 - every check passes
 
-## Row 756, rewritten (1050 characters)
+## R-756, rewritten (1050 characters)
 - lengths: row 1050 of 1,200, claim 272 of 300, notes 672 of 700
 - reproducer `none`: exists
 - citations:
@@ -30,14 +30,14 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 777, rewritten (882 characters)
+## R-777, rewritten (882 characters)
 - lengths: row 882 of 1,200, claim 295 of 300, notes 396 of 700
 - reproducer `ProjectFortress/tests/XXXWhereBoundDottedCallWalk.fss`: exists
 - citations: none with lines
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 805, rewritten (1109 characters)
+## R-805, rewritten (1109 characters)
 - lengths: row 1109 of 1,200, claim 295 of 300, notes 674 of 700
 - reproducer `none`: exists
 - citations:
@@ -47,7 +47,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 831, rewritten (1114 characters)
+## R-831, rewritten (1114 characters)
 - lengths: row 1114 of 1,200, claim 263 of 300, notes 697 of 700
 - reproducer `none`: exists
 - citations:
@@ -58,28 +58,28 @@
 - in the old line, not in the new: `explorations/perf-probes/anyintegral-comprises-where/REPORT.md`, `row 17`
 - every check passes
 
-## Row 869, rewritten (837 characters)
+## R-869, rewritten (837 characters)
 - lengths: row 837 of 1,200, claim 245 of 300, notes 392 of 700
 - reproducer `ProjectFortress/tests/XXXWhereVariableObjectWalk.fss`: exists
 - citations: none with lines
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 17, closed by 3924e7ec3, test none
+## R-17, closed by 3924e7ec3, test none
 - commit: 3924e7ec3 2026-09-26 The specification states instantiation exclusion, and its refused examples take the library's shapes
 - test: none
 - every check passes
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 754: row 754: rewritten (947 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 755: row 755: rewritten (1008 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 756: row 756: rewritten (1050 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 777: row 777: rewritten (882 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 805: row 805: rewritten (1109 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 831: row 831: rewritten (1114 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 869: row 869: rewritten (837 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied close 17: row 17: FIXED by 3924e7ec3, test none; its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 754: R-754: rewritten (947 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 755: R-755: rewritten (1008 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 756: R-756: rewritten (1050 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 777: R-777: rewritten (882 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 805: R-805: rewritten (1109 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 831: R-831: rewritten (1114 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 869: R-869: rewritten (837 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied close 17: R-17: FIXED by 3924e7ec3, test none; its earlier line is in fortress-gap-ledger-history.md
     apply.py: 8 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

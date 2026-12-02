@@ -144,7 +144,7 @@ coordinator's explanation.
 `reviews/c4-flatarrays-review.md`, 191 lines with 95 probe files, committed `88cf9833a`. It
 found the coordinator "was missing more" (four refused operator families, nine declarations, not
 one) and confirmed his premise (C4 does use the standard arrays; there is no flat-array type).
-**Accepted.** In part. The findings were accepted at once (ledger row 341 corrected, the rename
+**Accepted.** In part. The findings were accepted at once (ledger R-341 corrected, the rename
 withdrawn). Its recommended default was refused: when the one model line it would change was
 shown at 18:08:05, he answered "NO. NO! NOOOOO! That's not Fortress!" (18:13:00), and POSITIONS
 now carries that as a standing order.

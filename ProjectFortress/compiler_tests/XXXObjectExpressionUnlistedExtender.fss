@@ -1,4 +1,4 @@
-(* An object expression that explicitly extends a trait with a comprises clause and is below none of the listed types is refused (traits.tex, section "Trait Declarations"); ledger row 597. *)
+(* An object expression that explicitly extends a trait with a comprises clause and is below none of the listed types is refused (traits.tex, section "Trait Declarations"); ledger R-597. *)
 component XXXObjectExpressionUnlistedExtender
 export Executable
 

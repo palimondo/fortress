@@ -59,14 +59,14 @@ By date, the idiom is later than walk's 2008 F-bounds at every step: in the chec
 **What would change.**
 
 - The tree: the one library declares `comprises T` on its seven self-typed traits: `StandardPartialOrder`, `StandardTotalOrder`, `LexicographicOrder`, `AdditiveGroup`, `MultiplicativeRing`, `Integral` and `StandardMutableArrayType` (`self-typed-bodies-ways.md`, way 5). The F-bounds can stay, because the clause implies them.
-- Walk: row 407 is fixed first. Walk overflows its stack on `comprises T`, and a 6-line edit in `BuildEnvironments.finishTrait` repairs it.
+- Walk: R-407 is fixed first. Walk overflows its stack on `comprises T`, and a 6-line edit in `BuildEnvironments.finishTrait` repairs it.
 - The checker: it reads `self` from the clause by the team's own rule. The extender rule then becomes the clause's own check.
 - The specification: the self-type paragraph already stands. The text on the clause's grammar must admit a type variable, which F-171 records as unsaid.
 - The record: P-146 and F-225 are rewritten. The specificity half of P-146's plain signatures stays, now on Steele's ground. P-157's exclusion reading comes from the clause.
 
 The cost on record: the clause also closes each trait to its parameter, so walk's exclusion verdicts at load can move. On the nested number tower, eight such clauses overflowed the checker. On the flat library this is unmeasured.
 
-**Default.** Run a probe of the idiom on the flat library: the seven clauses, with walk's row 407 edit as a shadow, measured by the count and the distance (the checker's two counts of errors on the library, F-53) and by the checker's time. If it is clean, the library takes the idiom, and P-146 is restated as the team's rule read from the clause. Either way, P-146's "Why" changes now, because its present ground is the earlier code. The probe can run beside phase 4.
+**Default.** Run a probe of the idiom on the flat library: the seven clauses, with walk's R-407 edit as a shadow, measured by the count and the distance (the checker's two counts of errors on the library, F-53) and by the checker's time. If it is clean, the library takes the idiom, and P-146 is restated as the team's rule read from the clause. Either way, P-146's "Why" changes now, because its present ground is the earlier code. The probe can run beside phase 4.
 
 ## 2. P-156: the index bound and the tuple rule
 
@@ -76,11 +76,11 @@ The cost on record: the clause also closes each trait to its parameter, so walk'
 
 **What the later texts do.** The 2012 Types chapter says that "every trait type excludes … every tuple type" and "a tuple type excludes … every trait type" (`types.tick:341`, `:424`). The paper's matching rule [M-Tuple-Trait] (`appendix.tex:559-560`) never matches a tuple against a trait. So the tuple rule, which is the revival's own, departs from a later team text. S5 departs only from earlier text: the Working Draft's list of constraint forms (`trait-parameters.tex:319-331`), and P-151's own scope.
 
-**The rule's test.** The code generator's refusal of a header `where` clause was a limit of the build, which the rule does not count. The refusal has also gone: rung G of climb batch 24 (`c324b841c`) compiles such clauses (`compiler_tests/WhereBoundMethodCompiled`; row 701 now holds only contracts). The only team code on the point is the prelude's two-parameter subscript, `opr[i:ZZ32, j:ZZ32]` on the monomorphic `ZZ32Vector`. It is a stub for a vector that has no generic element type.
+**The rule's test.** The code generator's refusal of a header `where` clause was a limit of the build, which the rule does not count. The refusal has also gone: rung G of climb batch 24 (`c324b841c`) compiles such clauses (`compiler_tests/WhereBoundMethodCompiled`; R-701 now holds only contracts). The only team code on the point is the prelude's two-parameter subscript, `opr[i:ZZ32, j:ZZ32]` on the monomorphic `ZZ32Vector`. It is a stub for a vector that has no generic element type.
 
 **The paper.** It writes a subscript of two indices as a method whose domain is a tuple of parameter types, which is the prelude's form. `Index` as a trait that excludes `Range` uses the nominal exclusion that the paper leaves out and says can be added. The tuple rule departs from [M-Tuple-Trait]. S5 is outside the paper, which has no `where` clauses.
 
-**What would change.** If S5 is taken: the `Index` bound and the tuple rule go, the 40 library edits are reversed, rows 805 and 806 close, and the parser, the checker and walk gain an `excludes` constraint, with the specification gaining a constraint form. If P-156 is kept: only its "Why" changes.
+**What would change.** If S5 is taken: the `Index` bound and the tuple rule go, the 40 library edits are reversed, R-805 and R-806 close, and the parser, the checker and walk gain an `excludes` constraint, with the specification gaining a constraint form. If P-156 is kept: only its "Why" changes.
 
 **Default.** Keep the tuple rule. Every way departs from a team text or from P-151 (`perf-probes/symbolic-operators-2/REPORT.md`, section 3.1), so the goal decides (P-8). The tuple rule is the way that is built and costs least. Restate the "Why": the tuple rule departs from the 2012 Types chapter and from the paper's matching. Cut the code generator's reason. Question 3 of `popl2019-rules-map.md`, the dispatcher case in phase 5, stays.
 
@@ -110,11 +110,11 @@ The cost on record: the clause also closes each trait to its parameter, so walk'
 
 **What the early text does.** The Working Draft's sentence forbade overloads that differ in their static parameters. P-45 dropped the sentence and kept this one rule from it.
 
-**What the later word does.** The check is the revival's: `satisfiesPositionalRule` (`scala_src/overloading/OverloadingOracle.scala:153-175`, `e2f1aa7e8`, 2026-09-30). Its reason is a habit of the team's code generator. The code generator hands a call's written static arguments, by position, to whichever declaration dispatch reaches (rows 398 and 499; `OverloadSet.java:1342-1353`). That is a limit of the build. The paper decides return types by [Return-Test] alone (`rules.tex:81-95`), renames static parameters freely, and instantiates a dispatched declaration by substitution ([Dispatch]; `decisions-review/popl-recheck.md`, section 1.3). The revised specification already says: "The compiled implementation adds one restriction that is not a rule of the language" (`Specification/advanced/overloading.tex:644-652`; `appendices/changes.tex:2831-2837`).
+**What the later word does.** The check is the revival's: `satisfiesPositionalRule` (`scala_src/overloading/OverloadingOracle.scala:153-175`, `e2f1aa7e8`, 2026-09-30). Its reason is a habit of the team's code generator. The code generator hands a call's written static arguments, by position, to whichever declaration dispatch reaches (R-398 and R-499; `OverloadSet.java:1342-1353`). That is a limit of the build. The paper decides return types by [Return-Test] alone (`rules.tex:81-95`), renames static parameters freely, and instantiates a dispatched declaration by substitution ([Dispatch]; `decisions-review/popl-recheck.md`, section 1.3). The revised specification already says: "The compiled implementation adds one restriction that is not a rule of the language" (`Specification/advanced/overloading.tex:644-652`; `appendices/changes.tex:2831-2837`).
 
 **The paper.** The positional rule departs from it.
 
-**What would change.** No code changes now. P-45's sentence becomes a restriction of the compiled implementation, which ends when phase 5's dispatcher instantiates by substitution. Then the check goes, which is way (c) of question 5 in `popl2019-rules-map.md`. Row 499 is tied to that dispatcher.
+**What would change.** No code changes now. P-45's sentence becomes a restriction of the compiled implementation, which ends when phase 5's dispatcher instantiates by substitution. Then the check goes, which is way (c) of question 5 in `popl2019-rules-map.md`. R-499 is tied to that dispatcher.
 
 **Default.** Restate the sentence so. Keep the check until phase 5.
 
@@ -137,7 +137,7 @@ The cost on record: the clause also closes each trait to its parameter, so walk'
 Each line gives the decision and the ground on which the rule confirms it.
 
 - P-12: walk has no static types, and the paper's dispatch needs the static types of calls at run time (`popl-recheck.md`, section 1.11), so walk's limit is only a limit.
-- P-38: Steele's prelude spelling, with `BOXPLUS` wrapping and `DOTPLUS` saturating, passes the test: it is built alike on four types and asserted in his `Integer3` (`9ce7d8189`, 2011-09-08). But his own 2012 Operators chapter restates the Working Draft's spelling, "Wraparound … `\dotplus`" (`91e71e62e`, 2012-05-28; `operator-overview.tick:205-208`). The later text wins, so row 348 stays a defect.
+- P-38: Steele's prelude spelling, with `BOXPLUS` wrapping and `DOTPLUS` saturating, passes the test: it is built alike on four types and asserted in his `Integer3` (`9ce7d8189`, 2011-09-08). But his own 2012 Operators chapter restates the Working Draft's spelling, "Wraparound … `\dotplus`" (`91e71e62e`, 2012-05-28; `operator-overview.tick:205-208`). The later text wins, so R-348 stays a defect.
 - P-40: the checked sizes finish the team's sizes in types. The team's checker left them as "Todo", and no later word disagrees.
 - P-41: the team's code generator already emitted the descriptor field for a size.
 - P-42: Steele's implicit `Object` bound passes the test (`91e71e62e`, 2012-05-28, "amazingly, this was not yet implemented"). The later paper says "each type parameter has an upper bound Any" (`lang.tex:125`), so this is the paper's form.
@@ -146,7 +146,7 @@ Each line gives the decision and the ground on which the rule confirms it.
 - P-46: promotion fills a gap where no team text speaks.
 - P-47: it takes the prelude's own `MIN`, `MAX` and `MINMAX`, built alike on each integer type.
 - P-48: Steele's `fail(s: String): Zilch` (`0886e9654`, 2011-06-13) passes the test. But the later texts make `Bottom` inexpressible (`types.tick:151-153`; `lang.tex:236`), and [Solve-Step] is P-48's rule.
-- P-49: the team's checker tried the expected type first (row 508). I found no team message or text that states that order as a rule.
+- P-49: the team's checker tried the expected type first (R-508). I found no team message or text that states that order as a rule.
 - P-50: it fills the inference gap, and no team code or text speaks against it.
 - P-51: as P-50.
 - P-52: it is a library body with no prelude counterpart and no later word.

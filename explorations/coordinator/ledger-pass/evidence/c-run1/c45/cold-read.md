@@ -1,8 +1,8 @@
-# Cold read: c45 (rows 268, 291, 123, 532, 757)
+# Cold read: c45 (R-268, R-291, R-123, R-532, R-757)
 
 Read with `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and greps of `references/` (records.md, tests-writing.md, tests-running.md, build-and-caches.md, compiler.md, gate.md, worktrees.md, toolchain.md). The meaning of each status word is in the ledger's row template, which a cold reader may not read; `records.md` only lists the seven words and says the last three close a row. So for all five rows, `NEGATIVE-VERIFIED` reads to me as "a confirmed, open defect" by its name alone.
 
-## Row 268
+## R-268
 
 - **Defect:** The nine `Syntax…Use.fss` programs in `ProjectFortress/syntax_abstraction_tests/transformer/` are written in an old syntax-abstraction spelling (`Expr |Expr:=` with a bare `do … end` transformer). The current grammar no longer accepts it, so each fails with `Syntax Error` while parsing its api (`SyntaxHelloWorld.fsi:18:11`, `SyntaxTest.fsi:20:13`). The grammar now wants `Expr |:=`, `SyntaxDef ::= SyntaxSymbols => PreTransformerDecl`, and a transformer as `<[ … ]>` or `case … of` (`parser/Syntax.rats:85-92`, `:148-153`, `:186-199`). Nothing in the routine build runs them: the JUnit lister takes only the top-directory Use files, and `testsyntax` hangs only off `testNightly`.
 - **Where:** parser (both paths, since they share it); the test files under `syntax_abstraction_tests/transformer/` and their `.fsi` apis; `SyntaxAbstractionJUTestAll.java:36,39`; root `build.xml` targets `testsyntax` (`:1507` at c124c6b65) and `testNightly` (`:1564`).
@@ -13,9 +13,9 @@ Read with `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and greps of `ref
   - "transformer", `PreTransformerDecl`, "bare `do … end` transformer": syntax-abstraction concepts that the skill does not cover (it defines only "DSL grammar"). Concept lacked.
   - "a green suite says nothing of syntax abstraction": the skill (`tests-running.md`) says the gated suite does run `syntax_abstraction_tests/ForUse.fss`, so "nothing" overstates or means "nothing of the transformer form". Unclear wording.
   - "Found by: apl feasibility": a batch name with no meaning to me; harmless.
-  - "full text: history, row 268": I take it to mean `explorations/fortress-gap-ledger-history.md`, row 268. Clear enough from `records.md`.
+  - "full text: history, R-268": I take it to mean `explorations/fortress-gap-ledger-history.md`, R-268. Clear enough from `records.md`.
 
-## Row 291
+## R-291
 
 - **Defect:** The static type checker has no case for template syntax (`<[ … ]>` bodies of syntax abstraction, the `TemplateGap` and `_SyntaxTransformation` nodes). On the compiled path, (a) a template that names a function of the component that uses the grammar crashes with `ClassCastException: scala.runtime.BoxedUnit cannot be cast to AbstractNode` in the assertion run after type checking, because the template body still holds `OutAfterTypeChecking` nodes; (b) a typed lambda inside a template gives `Unbound type: ZZ32`, because the disambiguator never entered the template's types. Walk runs both programs.
 - **Where:** compiled path only, `fortress compile`: `STypesUtil.scala:2150` (c124c6b65) called from `compiler/StaticChecker.java:264` ← `:126` ← `TypeCheckPhase.java:43`; `TypeWellFormedChecker.scala:252`; `scala_src/typechecker/` as a whole (missing cases).
@@ -25,21 +25,21 @@ Read with `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and greps of `ref
   - "template ASTs", "template", `TemplateGap`, `_SyntaxTransformation`, `OutAfterTypeChecking`: syntax-abstraction AST concepts not in the skill. Note "template" collides with the skill's other meaning (a generic declaration compiled "as a template class"); the row means the `<[ … ]>` form, but a cold reader could read it two ways. Concept lacked / ambiguous word.
   - "the post-typecheck assertion": which check this is is not named beyond the stack; unclear wording.
   - "No import fixes it.": which imports were tried, and why an import would be expected to help, is not said. Unclear wording.
-  - "rows 270, 282 and 285 hold under walk only": reads two ways, "those rows' defects are shown only under walk (not tested compiled)" or "those rows' working capabilities work only on walk". Unclear wording; I could not read the rows.
+  - "R-270, R-282 and R-285 hold under walk only": reads two ways, "those rows' defects are shown only under walk (not tested compiled)" or "those rows' working capabilities work only on walk". Unclear wording; I could not read the rows.
   - "Reproducer: none" beside named probes: the probes are scratch and deleted, I assume; fine.
 
-## Row 123
+## R-123
 
 - **Defect:** The library has no `TestSuite` object, though the specification (`basic/tests.tex`, "Test Suites") says the convenience object `TestSuite` is defined in the library. A program naming it fails with `Variable TestSuite is not defined.` The only declaration is in the team's unused draft `Library/incomplete/basic/Fortress.Standard.fss:52` (`test object TestSuite(testFunctions = {})`, api `.fsi:92`), which no build reads.
 - **Where:** the library (`Library/FortressLibrary.fss`); the error shown is walk's (it says nothing of the compiled path); spec `Specification/basic/tests.tex`.
 - **Reproduce:** a program that refers to `TestSuite`, run under walk; expect `Variable TestSuite is not defined.` The probe is `explorations/run-b2/probes/g1c_testsuite.fss`, from `git show 22ea0cd90^:<path>`.
-- **Status:** open, confirmed library gap against the specification; a worker can build it, likely by porting the draft object into `FortressLibrary.fss`. Meanwhile use the `test` modifier (row 120). No waiting question named.
+- **Status:** open, confirmed library gap against the specification; a worker can build it, likely by porting the draft object into `FortressLibrary.fss`. Meanwhile use the `test` modifier (R-120). No waiting question named.
 - **Could not resolve:**
   - The row does not say whether the compiled path was tried; `SKILL.md` asks rows to name the paths. Gap in the row, not in my vocabulary.
-  - "`test` modifier (row 120), which is the harness the interpreter has": the `test` modifier is not described in the skill (it describes the suites' harness, `.test` files). Concept lacked; "harness" here collides with the skill's defined "harness" (the suites' runner). Reads two ways.
+  - "`test` modifier (R-120), which is the harness the interpreter has": the `test` modifier is not described in the skill (it describes the suites' harness, `.test` files). Concept lacked; "harness" here collides with the skill's defined "harness" (the suites' runner). Reads two ways.
   - "test object": a modifier on an object declaration, I assume; not in the skill.
 
-## Row 532
+## R-532
 
 - **Defect:** Under walk, `ProjectFortress/tests/ReflectiveQuickCheckTest.fss` takes 146 s to 581 s depending on machine load. `count-run.sh` kills each test at 600 s (`timeout -k 10 600`, line 57 at c124c6b65), so a comparison run of the interpreter tests can show this test as `rc=124` (timed out) though nothing about it changed. The test itself is correct: run to the end it exits 0 with identical output. `QuickCheckTest` behaves the same.
 - **Where:** walk; the test `ProjectFortress/tests/ReflectiveQuickCheckTest.fss` (and `QuickCheckTest`); the tool `explorations/coordinator/tools/count-run/count-run.sh` (used per `gate.md`, "Comparing with an earlier run").
@@ -51,7 +51,7 @@ Read with `CLAUDE.md`, the `fortress-repo` skill's `SKILL.md`, and greps of `ref
   - "changed output 6": a numbered item inside that report section, I assume. Minor.
   - "Runs at 600 s per test: 581 s and 173 s on one tree; cut at 600 s ... then 261 s": the clause sequence is dense; I read it as several separate runs, but which tree and which commit each is is not said. Unclear wording, does not block.
 
-## Row 757
+## R-757
 
 - **Defect:** If you run `fortress typecheck P.fss` and then `fortress compile P.fss` on the same unchanged file, the compile writes no jar yet exits 0. A later `fortress run P` fails with `Could not load P` and `Resource not found : P.class`. Cause, by reading: `repository/GraphRepository.java:283` treats a component as done when its `analyzed_cache` entry is no older than its source, and `isStale` (`:614`) compares only those dates, never whether the jar exists. `typecheck` writes the analyzed entry, so the compile thinks there is nothing to do.
 - **Where:** compiled path, the `fortress` commands and the caches (`analyzed_cache/`, `bytecode_cache/`); `ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java:283`, `:614` (at c124c6b65).

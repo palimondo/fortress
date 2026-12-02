@@ -181,7 +181,7 @@ Title: "The interpreter's overload-ambiguity message names its two declarations 
 Files: compile-ladder/rung-wrap-operators/JUDGE.md ok
 Rows (status at HEAD): none
 Detail (headings): none
-Title written (-S): eb83706de5 2026-09-26 Rung D's notes folded: rows 403, 348 and 379, two FACTS lines, the h | last -S: d52210a046 2026-11-24 FACTS and POSITIONS restored to their state before the consolidation
+Title written (-S): eb83706de5 2026-09-26 Rung D's notes folded: R-403, R-348 and R-379, two FACTS lines, the h | last -S: d52210a046 2026-11-24 FACTS and POSITIONS restored to their state before the consolidation
 Line first/last changed (-G): a88e52bf78 2026-10-13 The record numbered: F-7 to F-219 and P-7 to P-145, the histories re | d52210a046 2026-11-24 FACTS and POSITIONS restored to their state before the consolidation (8 commits)
 History "- F-108" texts: 5; sizes 504-909; first 1763 (909 ch, 2026-10-13 19:03Z); last 9762 (878 ch, 2026-11-24 01:48Z)
 History lines with the title words under other numbers/prose: none
@@ -192,16 +192,16 @@ Cited in FACTS lines: none; POSITIONS lines: none
 Data from the sorting map, /home/user/fortress-pilot/explorations/coordinator/postmortem-2026-11-24-record-regrowth/evidence/sorting-map/map.json (MAP.md beside it, sections 3 to 5), and the claims files beside it. For each entry: the map's line, which gives its disposition; the subjects of its claims, each with the entry that owns it; where each part goes; its claims as the claims file numbers them. Each other entry is marked as in this chunk or not.
 
 ### F-374
-- The map's line: F-374 · split: keeps "the compiled runtime: the cells of mutable variables and var fields" (owner) · parts: "the compiled runtime: transactions and atomic expressions" (7, 8) to F-351 · out: history 4; detail 11 · defects: row 641 (5); row 1043 (8); row 112 (10).
+- The map's line: F-374 · split: keeps "the compiled runtime: the cells of mutable variables and var fields" (owner) · parts: "the compiled runtime: transactions and atomic expressions" (7, 8) to F-351 · out: history 4; detail 11 · defects: R-641 (5); R-1043 (8); R-112 (10).
 - Shape: several subjects. Disposition: split.
 - Subjects of its claims: R-cells "the compiled runtime: the cells of mutable variables and var fields", owner F-374 (claims 1, 2, 3, 5, 6, 9, 10, 11, 12, 13); R-tx "the compiled runtime: transactions and atomic expressions", owner F-351 (claims 4, 7, 8).
 - A part goes to another entry: claims 7, 8, subject "the compiled runtime: transactions and atomic expressions", owner F-351, to F-351 (in this chunk).
 - Claims to move out of the entry, by kind: history 4; detail 11; tests 12.
-- Defect: claim 5, ledger row 641.
-- Defect: claim 8, ledger row 1043.
-- Defect: claim 10, ledger row 112.
-- Group of overlap O2, "The transaction check on a mutable local": the check at each use of a mutable local in a loop (row 641); with F-12 (not in this chunk, chunk runtime), F-40 (not in this chunk, chunk sizes), F-358 (not in this chunk, chunk runtime).
-- Group of overlap O19, "Exits and transactions": an exit out of an atomic block (rows 1041, 322); with F-351 (in this chunk), F-373 (not in this chunk, chunk runtime), F-401 (not in this chunk, chunk runtime).
+- Defect: claim 5, ledger R-641.
+- Defect: claim 8, ledger R-1043.
+- Defect: claim 10, ledger R-112.
+- Group of overlap O2, "The transaction check on a mutable local": the check at each use of a mutable local in a loop (R-641); with F-12 (not in this chunk, chunk runtime), F-40 (not in this chunk, chunk sizes), F-358 (not in this chunk, chunk runtime).
+- Group of overlap O19, "Exits and transactions": an exit out of an atomic block (R-1041, R-322); with F-351 (in this chunk), F-373 (not in this chunk, chunk runtime), F-401 (not in this chunk, chunk runtime).
 - Group of overlap O79, "Equality": =/=, SEQV, Number's equality; with F-131 (not in this chunk, chunk integers), F-280 (not in this chunk, chunk integers), F-324 (not in this chunk, chunk integers), F-326 (not in this chunk, chunk integers), F-328 (not in this chunk, chunk natives), F-341 (not in this chunk, chunk numerals), F-343 (not in this chunk, chunk numerals), F-366 (not in this chunk, chunk numerals).
 - Sent here by the map: claim 6 of F-12 (not in this chunk, chunk runtime), subject "the compiled runtime: the cells of mutable variables and var fields", owner F-374.
 - Its claims, from claims-landed-3.md, word for word:
@@ -213,13 +213,13 @@ Claims:
 1. On the compiled path a `var` value parameter or `var` field of an object is a `MutableFValue` cell in a `public final` JVM field, made by the constructor — the code generator: var fields — property
 2. Each read and write checks `BaseTask.inATransaction()` and goes through the transaction or the cell, by the code of a top-level `var`, and a loop body or function expression in the object's method captures the cell — the code generator: var fields — property
 3. The batch's planner chose the cell as a default, and the curator has not decided it — the code generator: var fields — choice
-4. So an `atomic` block tracks a `var` field (row 319, fixed) — the compiled runtime: transactions — history
-5. Every access of a `var` field pays the transaction check, outside `atomic` too (row 641) — the code generator: var fields — defect (row 641)
+4. So an `atomic` block tracks a `var` field (R-319, fixed) — the compiled runtime: transactions — history
+5. Every access of a `var` field pays the transaction check, outside `atomic` too (R-641) — the code generator: var fields — defect (R-641)
 6. A field without `var` holds its value and has no check — the code generator: var fields — property
-7. `atomic e` is compiled by `CodeGen.forAtomicBlock` on the block that holds `e` (row 875, fixed), with the block's limits (row 322) — the code generator: atomic expressions — property
-8. A numeral as an atomic expression's value at a place of declared type is refused or fails verification, since the checker carries no declared type into it (row 1043) — the checker: atomic expressions — defect (row 1043)
+7. `atomic e` is compiled by `CodeGen.forAtomicBlock` on the block that holds `e` (R-875, fixed), with the block's limits (R-322) — the code generator: atomic expressions — property
+8. A numeral as an atomic expression's value at a place of declared type is refused or fails verification, since the checker carries no declared type into it (R-1043) — the checker: atomic expressions — defect (R-1043)
 9. So a change of the transaction's variable code reaches fields with no second edit, and a new kind of nested context must capture a var field's cell as it does a top-level `var`'s — the code generator: var fields — property
-10. A `value` object with a `var` field, which the specification forbids and nothing refuses (row 112), is not strictly equivalent to another built alike: `V(1) === V(1)` is `false` — the code generator: var fields — defect (row 112)
+10. A `value` object with a `var` field, which the specification forbids and nothing refuses (R-112), is not strictly equivalent to another built alike: `V(1) === V(1)` is `false` — the code generator: var fields — defect (R-112)
 11. The one library declares one such object, `Lazy` (`Library/Lazy.fss:18`) — the library: value objects with var fields — detail
 12. Tests: three compiled tests — the code generator: var fields — tests
 13. Detail in `rung-atomic-expr-field/REPORT.md` — the code generator: var fields — pointer
@@ -227,26 +227,26 @@ Claims:
 Overlap:
 - 1, 2, 6, 9: F-353 (`MutableFValue` among the classes named against a prelude class); F-377 ("An assignment from outside an object to its `var` field passes the value at the field's type", F-406). Searched [MutableFValue], [`var` field]. Skill: `compiler.md:103`, `SKILL.md:124`.
 - 3: none found. Searched [chose the cell].
-- 5: F-358 ("the transaction check and the box on the accumulator (F-12, row 641)"); F-12 (the transaction check on a top-level `var` accumulator). Searched [row 641].
-- 7: F-373 (row 322 on a label block). Searched [row 875], [row 322].
-- 8: none found. Searched [row 1043].
-- 10: F-330 (a worker avoided a buffer in a `var` field). Searched [row 112], [Lazy]. Skill: `compiler.md:152` states 10.
+- 5: F-358 ("the transaction check and the box on the accumulator (F-12, R-641)"); F-12 (the transaction check on a top-level `var` accumulator). Searched [R-641].
+- 7: F-373 (R-322 on a label block). Searched [R-875], [R-322].
+- 8: none found. Searched [R-1043].
+- 10: F-330 (a worker avoided a buffer in a `var` field). Searched [R-112], [Lazy]. Skill: `compiler.md:152` states 10.
 
-Checks: sound as checked; rows 319 and 875 FIXED; rows 112, 322, 1043 NEGATIVE-VERIFIED; row 641 NEGATIVE-BOUNDED; agree.
+Checks: sound as checked; R-319 and R-875 FIXED; R-112, R-322, R-1043 NEGATIVE-VERIFIED; R-641 NEGATIVE-BOUNDED; agree.
 
 Shape: several subjects (the code generator: var fields; the code generator: atomic expressions; the checker: atomic expressions), with a planner's choice.
 Title: two facts joined by "and", the `var` field's cell and `atomic e`; the body serves both, and adds the `value`-object equivalence gap.
 ~~~
 
 ### F-351
-- The map's line: F-351 · split: keeps "the compiled runtime: transactions and atomic expressions" (owner) · parts: "the code generator: label and exit" (6) to F-373 · out: detail 8 · defects: row 984 (7) · check: cites a thing that is gone.
+- The map's line: F-351 · split: keeps "the compiled runtime: transactions and atomic expressions" (owner) · parts: "the code generator: label and exit" (6) to F-373 · out: detail 8 · defects: R-984 (7) · check: cites a thing that is gone.
 - Shape: one subject. Disposition: split.
 - Subjects of its claims: R-tx "the compiled runtime: transactions and atomic expressions", owner F-351 (claims 1, 2, 3, 4, 5, 7, 8, 9); G-exit "the code generator: label and exit", owner F-373 (claims 6).
 - A part goes to another entry: claim 6, subject "the code generator: label and exit", owner F-373, to F-373 (not in this chunk, chunk runtime).
 - Claims to move out of the entry, by kind: detail 8; tests 9.
-- Defect: claim 7, ledger row 984.
+- Defect: claim 7, ledger R-984.
 - Today's checks: cites a thing that is gone or moved.
-- Group of overlap O19, "Exits and transactions": an exit out of an atomic block (rows 1041, 322); with F-373 (not in this chunk, chunk runtime), F-374 (in this chunk), F-401 (not in this chunk, chunk runtime).
+- Group of overlap O19, "Exits and transactions": an exit out of an atomic block (R-1041, R-322); with F-373 (not in this chunk, chunk runtime), F-374 (in this chunk), F-401 (not in this chunk, chunk runtime).
 - Sent here by the map: claim 4 of F-333 (not in this chunk, chunk natives), subject "the compiled runtime: transactions and atomic expressions", owner F-351.
 - Its claims, from claims-exec.md, word for word:
 
@@ -260,21 +260,21 @@ Title: two facts joined by "and", the `var` field's cell and `atomic e`; the bod
    - C4. The block's handler ends the transaction, restarts it for an abort naming it or none, commits on a `LabelExit` and throws it on (F-401), and throws all else after handing reads to the parent. Subject: the compiled runtime: transactions. Kind: property.
    - C5. A nested commit hands its parent its reads and writes. Subject: the compiled runtime: transactions. Kind: property.
    - C6. The exception-table entry of a block or `try` follows its body, so a nested one is taken first. Subject: the code generator: exception tables. Kind: property.
-   - C7. A nested block sees a plain write by another thread that runs its outer block (row 984). Subject: the compiled runtime: transactions. Kind: defect (row 984).
+   - C7. A nested block sees a plain write by another thread that runs its outer block (R-984). Subject: the compiled runtime: transactions. Kind: defect (R-984).
    - C8. Source lines in `Transaction.java`, `BaseTask.java`, `CodeGen.java`. Kind: detail.
    - C9. Nine tests. Kind: tests.
-2. Overlaps: C1-C5: none found for validation (searched "validates", "Transaction.java"). C4: F-401 [exit commits the block's transaction, `leaveTransaction`], F-373 [`LabelExit`]. C6: none found (searched "exception-table"). C7: none found (searched "row 984"). F-374 [atomic expression is its body in an atomic block] touches the subject.
-3. Checks: cites a thing that is gone or moved: `CodeGen.java:2148-2180` (`forAtomicBlock` now `:2142`/`:2155`), `forTry` now `:2485`, `ArrayStoreJUTest` not under `tests/` (stale; scout). Rest sound (row 984 agrees).
+2. Overlaps: C1-C5: none found for validation (searched "validates", "Transaction.java"). C4: F-401 [exit commits the block's transaction, `leaveTransaction`], F-373 [`LabelExit`]. C6: none found (searched "exception-table"). C7: none found (searched "R-984"). F-374 [atomic expression is its body in an atomic block] touches the subject.
+3. Checks: cites a thing that is gone or moved: `CodeGen.java:2148-2180` (`forAtomicBlock` now `:2142`/`:2155`), `forTry` now `:2485`, `ArrayStoreJUTest` not under `tests/` (stale; scout). Rest sound (R-984 agrees).
 4. Shape: one subject (transactions) with C6 beside it. Title matches; the body serves it.
 ~~~
 
 ### F-279
-- The map's line: F-279 · rewritten in place: "the library: array views and slices" (owner F-157) · out: detail 2 · defects: row 808 (3, 4).
+- The map's line: F-279 · rewritten in place: "the library: array views and slices" (owner F-157) · out: detail 2 · defects: R-808 (3, 4).
 - Shape: one subject. Disposition: rewritten.
 - Subjects of its claims: L-views "the library: array views and slices", owner F-157 (claims 1, 2, 3, 4, 5, 6).
 - Claims to move out of the entry, by kind: detail 2; tests 5.
-- Defect: claim 3, ledger row 808.
-- Defect: claim 4, ledger row 808.
+- Defect: claim 3, ledger R-808.
+- Defect: claim 4, ledger R-808.
 - Its claims, from claims-arrays.md, word for word:
 
 ~~~
@@ -283,25 +283,25 @@ Title: two facts joined by "and", the `var` field's cell and `atomic e`; the bod
 - Claims:
   1. [property] {walk: array slices} `Array2.subarray` and `Array3.subarray` hand their 0-based views the offset less the base, and `Array3`'s `[:]` passes its base, as `Array1`'s do.
   2. [detail] {walk: array slices} `FortressLibrary.fss:2999`, `:3401`, `:3380`, `:2711`, `:3083`.
-  3. [defect] {walk: array slices} `SubArray2`'s `subarray` subtracts the output base, so a slice of a shifted `Array2` reads the wrong elements (row 808).
-  4. [defect] {walk: array slices} A shift of a slice, column, row or shifted `Array2` ends in `ArrayIndexOutOfBoundsException` (row 808).
+  3. [defect] {walk: array slices} `SubArray2`'s `subarray` subtracts the output base, so a slice of a shifted `Array2` reads the wrong elements (R-808).
+  4. [defect] {walk: array slices} A shift of a slice, column, row or shifted `Array2` ends in `ArrayIndexOutOfBoundsException` (R-808).
   5. [tests] {walk: array slices} `Array2SliceAtNonzeroBase`, `Array3SliceAtNonzeroBase`, `XXXArray2ShiftedSlice`.
   6. [pointer] Detail in `rung-slices-list-equality/REPORT.md`.
 - Overlaps:
   - 1: F-35, F-68 (`subarray`'s size parameters, another subject) [subarray].
-  - 3, 4: none found [row 808, SubArray2].
-- Checks: all line cites hold; tests found; row 808 NEGATIVE-VERIFIED, agrees (scout 4). No stale finding.
+  - 3, 4: none found [R-808, SubArray2].
+- Checks: all line cites hold; tests found; R-808 NEGATIVE-VERIFIED, agrees (scout 4). No stale finding.
 - Shape: one subject (walk: array slices).
 - Title: states the rule and its exception; the body serves it.
 ~~~
 
 ### F-157
-- The map's line: F-157 · rewritten in place: "the library: array views and slices" (owner) · out: history 3 · defects: row 298 (4); row 299 (5).
+- The map's line: F-157 · rewritten in place: "the library: array views and slices" (owner) · out: history 3 · defects: R-298 (4); R-299 (5).
 - Shape: several subjects. Disposition: rewritten.
 - Subjects of its claims: L-views "the library: array views and slices", owner F-157 (claims 1, 2, 3, 4, 5, 6).
 - Claims to move out of the entry, by kind: history 3.
-- Defect: claim 4, ledger row 298.
-- Defect: claim 5, ledger row 299.
+- Defect: claim 4, ledger R-298.
+- Defect: claim 5, ledger R-299.
 - Its claims, from claims-arrays.md, word for word:
 
 ~~~
@@ -311,14 +311,14 @@ Title: two facts joined by "and", the `var` field's cell and `atomic e`; the bod
   1. [property] {the library: array views} An array is a trait with `get` and `put`, and a view is an object that implements it over other storage, as `TransposedMatrix` is.
   2. [property] {walk: array views} Under walk a subtype of `Matrix` that overrides `mul` gets its own product through the library's juxtaposition and `DOT`, with no api line.
   3. [history] {walk: array views} The override was measured under walk only.
-  4. [defect] {the library: array views} At `b176a4b79`, the row slice `m[i,:]` took five times as long as a six-line user view (row 298).
-  5. [defect] {the library: array views} The library's product with a plain `Matrix` diagonal view took 13 times a row-scaling operator at n = 16, and 58 to 63 times at n = 64 (row 299, which says 54).
+  4. [defect] {the library: array views} At `b176a4b79`, the row slice `m[i,:]` took five times as long as a six-line user view (R-298).
+  5. [defect] {the library: array views} The library's product with a plain `Matrix` diagonal view took 13 times a row-scaling operator at n = 16, and 58 to 63 times at n = 64 (R-299, which says 54).
   6. [pointer] Detail in `reviews/c4-flatarrays-review.md` and `run-c4/probes/vocabulary/diag-override.md`.
 - Overlaps:
   - 1: F-90 (names `TransposedMatrix` in the family) [TransposedMatrix]; none for the idiom.
   - 2: F-90 (`Matrix`'s `mul`) [mul`]; none for the override.
-  - 4, 5: none found [row 298, row 299].
-- Checks: commit and rows found; rows 298, 299 POSITIVE-VERIFIED; the entry notes row 299's 54 (scout 4). No stale finding.
+  - 4, 5: none found [R-298, R-299].
+- Checks: commit and rows found; R-298, R-299 POSITIVE-VERIFIED; the entry notes R-299's 54 (scout 4). No stale finding.
 - Shape: several subjects: the library: array views; walk: array views.
 - Title: states the idiom; the timings (4-5) answer what views cost, another question.
 ~~~
@@ -330,8 +330,8 @@ Title: two facts joined by "and", the `var` field's cell and `atomic e`; the bod
 - A part goes to another entry: claim 8, subject "the checker: comprises clauses and closed traits", owner F-72, to F-64 (in this chunk).
 - Claims to move out of the entry, by kind: history 5, 7.
 - Today's checks: cites a thing that is gone or moved; false today; unsettled, to investigate.
-- Group of overlap O7, "The ellipsis comprises": the refusal of a type that extends a trait whose comprises has ... (row 354); with F-64 (in this chunk), F-72 (not in this chunk, chunk comprises).
-- Group of overlap O56, "The export check and abstract members": the rule, rows 834, 839, 842, the abstract members counted; with F-83 (not in this chunk, chunk arrays), F-281 (not in this chunk, chunk overloading), F-282 (not in this chunk, chunk export), F-286 (in this chunk), F-287 (not in this chunk, chunk export), F-288 (not in this chunk, chunk export), F-294 (not in this chunk, chunk export), F-297 (in this chunk).
+- Group of overlap O7, "The ellipsis comprises": the refusal of a type that extends a trait whose comprises has ... (R-354); with F-64 (in this chunk), F-72 (not in this chunk, chunk comprises).
+- Group of overlap O56, "The export check and abstract members": the rule, R-834, R-839, R-842, the abstract members counted; with F-83 (not in this chunk, chunk arrays), F-281 (not in this chunk, chunk overloading), F-282 (not in this chunk, chunk export), F-286 (in this chunk), F-287 (not in this chunk, chunk export), F-288 (not in this chunk, chunk export), F-294 (not in this chunk, chunk export), F-297 (in this chunk).
 - Its claims, from claims-checker-2.md, word for word:
 
 ~~~
@@ -351,22 +351,22 @@ Overlap:
 - 1: F-286 (the api writes `abstract` on `split`, `splitWithOffsets`), F-297 (the 12 members the component lacked, among them both). Searched "splitWithOffsets".
 - 2: none found (F-396 names `zip` for another point). Searched "zip".
 - 3: none found. Searched "Condition.map", "Condition[\G\]".
-- 4, 8: F-64 (row 354), F-72. Searched "comprises { ... }", "row 354".
+- 4, 8: F-64 (R-354), F-72. Searched "comprises { ... }", "R-354".
 - 6: none found. Searched "export rules".
 
-Checks: claim 1's reason (the component defines neither `split`) is stale since `cc47b637d8`, the form holds: false today (SC, F-63, pilot). "No test gates that edit" stale in part: false today (SC, F-63). The report's `QQ` clause differs from the tree: cites a thing that is gone (SC). The ground of the `Condition.map` error (override rule or export check) is unsettled (SC). The referents of claims 5 and 7 are not in the entry: unsettled (SC). The cited line of `trait Condition` moved, now `:1008`: cites a thing that is gone (SC; S2). Same claim as F-286 and F-297, rows 355 and 357 not named: unsettled (SC). Rows 355 and 357 are open (SC, F-63).
+Checks: claim 1's reason (the component defines neither `split`) is stale since `cc47b637d8`, the form holds: false today (SC, F-63, pilot). "No test gates that edit" stale in part: false today (SC, F-63). The report's `QQ` clause differs from the tree: cites a thing that is gone (SC). The ground of the `Condition.map` error (override rule or export check) is unsettled (SC). The referents of claims 5 and 7 are not in the entry: unsettled (SC). The cited line of `trait Condition` moved, now `:1008`: cites a thing that is gone (SC; S2). Same claim as F-286 and F-297, R-355 and R-357 not named: unsettled (SC). R-355 and R-357 are open (SC, F-63).
 
 Shape: several subjects inside the library's api (four separate repairs) and mostly history. Title: four api forms; the body tells how each came about, which serves the title only in part.
 ~~~
 
 ### F-286
-- The map's line: F-286 · rewritten in place: "the library: the api's members against its components" (owner) · cut: copied gate value (4) · defects: row 607 (5) · check: cites a thing that is gone.
+- The map's line: F-286 · rewritten in place: "the library: the api's members against its components" (owner) · cut: copied gate value (4) · defects: R-607 (5) · check: cites a thing that is gone.
 - Shape: one subject. Disposition: rewritten.
 - Subjects of its claims: L-apialign "the library: the api's members against its components", owner F-286 (claims 1, 2, 3, 5, 6, 7); H-values "the gate: the values of the checker count and the distance", owner F-53 (claims 4).
 - Claims to move out of the entry, by kind: tests 6.
-- Defect: claim 5, ledger row 607.
+- Defect: claim 5, ledger R-607.
 - Today's checks: cites a thing that is gone or moved.
-- Group of overlap O56, "The export check and abstract members": the rule, rows 834, 839, 842, the abstract members counted; with F-63 (in this chunk), F-83 (not in this chunk, chunk arrays), F-281 (not in this chunk, chunk overloading), F-282 (not in this chunk, chunk export), F-287 (not in this chunk, chunk export), F-288 (not in this chunk, chunk export), F-294 (not in this chunk, chunk export), F-297 (in this chunk).
+- Group of overlap O56, "The export check and abstract members": the rule, R-834, R-839, R-842, the abstract members counted; with F-63 (in this chunk), F-83 (not in this chunk, chunk arrays), F-281 (not in this chunk, chunk overloading), F-282 (not in this chunk, chunk export), F-287 (not in this chunk, chunk export), F-288 (not in this chunk, chunk export), F-294 (not in this chunk, chunk export), F-297 (in this chunk).
 - Sent here by the map: claims 5, 6, 7 of F-282 (not in this chunk, chunk export), subject "the library: the api's members against its components", owner F-286.
 - Sent here by the map: claim 2 of F-287 (not in this chunk, chunk export), subject "the library: the api's members against its components", owner F-286.
 - Its claims, from claims-checker-4.md, word for word:
@@ -378,7 +378,7 @@ Shape: several subjects inside the library's api (four separate repairs) and mos
 2. `FlatString`, `CatString`, `EmptyString` and `SubString` each define all 14 under walk. — *the library: string objects*; kind: **property**; overlap: none found (searched `StringMembersPromised`); checks: test found (scout).
 3. `String`'s `excludes` is `{ Number, Char, AnyMultiplicativeRing }` on both sides, and `AnyList` states its exclusion of `String` itself. — *the library: export alignment*; kind: **property**; overlap: F-282 (same); checks: stale: `List.fsi:55` is a comment; the line is `:57` (cites a thing that moved).
 4. So `String` has no entry in the export error (F-282). — *the harness and the gate: distance and count*; kind: **property**; overlap: F-282, F-83; checks: sound (scout).
-5. `CatString`'s `rangeContains` answers what its halves answer, so it carries row 607's miss. — *the library: string objects*; kind: **defect** (row 607); overlap: F-83 (row 607); checks: row 607 NEGATIVE-VERIFIED (scout).
+5. `CatString`'s `rangeContains` answers what its halves answer, so it carries R-607's miss. — *the library: string objects*; kind: **defect** (R-607); overlap: F-83 (R-607); checks: R-607 NEGATIVE-VERIFIED (scout).
 6. Gated by `StringMembersPromisedWalk.fss` and the per-site list. — kind: **tests**; checks: found (scout).
 7. Detail in `rung-string-members` report. — kind: **pointer**.
 
@@ -387,15 +387,15 @@ Shape: several subjects inside the library's api (four separate repairs) and mos
 ~~~
 
 ### F-297
-- The map's line: F-297 · split: keeps "the checker: the export check and types taken from the api" (owner F-282) · parts: "the library: the api's members against its components" (2) to F-286 · out: detail 3, 6 · defects: row 842 (5); row 841 (7).
+- The map's line: F-297 · split: keeps "the checker: the export check and types taken from the api" (owner F-282) · parts: "the library: the api's members against its components" (2) to F-286 · out: detail 3, 6 · defects: R-842 (5); R-841 (7).
 - Shape: one subject. Disposition: split.
 - Subjects of its claims: C-export "the checker: the export check and types taken from the api", owner F-282 (claims 1, 3, 4, 5, 7, 8, 9); L-apialign "the library: the api's members against its components", owner F-286 (claims 2, 6).
 - A part goes to another entry: claim 2, subject "the library: the api's members against its components", owner F-286, to F-286 (in this chunk).
 - Claims to move out of the entry, by kind: detail 3, 6; tests 8.
-- Defect: claim 5, ledger row 842.
-- Defect: claim 7, ledger row 841.
-- Group of overlap O51, "Omitted types": a type left out taken from the api (rows 405, 1032); with F-232 (not in this chunk, chunk export), F-254 (not in this chunk, chunk export), F-266 (not in this chunk, chunk export), F-370 (not in this chunk, chunk export), F-371 (not in this chunk, chunk harness).
-- Group of overlap O56, "The export check and abstract members": the rule, rows 834, 839, 842, the abstract members counted; with F-63 (in this chunk), F-83 (not in this chunk, chunk arrays), F-281 (not in this chunk, chunk overloading), F-282 (not in this chunk, chunk export), F-286 (in this chunk), F-287 (not in this chunk, chunk export), F-288 (not in this chunk, chunk export), F-294 (not in this chunk, chunk export).
+- Defect: claim 5, ledger R-842.
+- Defect: claim 7, ledger R-841.
+- Group of overlap O51, "Omitted types": a type left out taken from the api (R-405, R-1032); with F-232 (not in this chunk, chunk export), F-254 (not in this chunk, chunk export), F-266 (not in this chunk, chunk export), F-370 (not in this chunk, chunk export), F-371 (not in this chunk, chunk harness).
+- Group of overlap O56, "The export check and abstract members": the rule, R-834, R-839, R-842, the abstract members counted; with F-63 (in this chunk), F-83 (not in this chunk, chunk arrays), F-281 (not in this chunk, chunk overloading), F-282 (not in this chunk, chunk export), F-286 (in this chunk), F-287 (not in this chunk, chunk export), F-288 (not in this chunk, chunk export), F-294 (not in this chunk, chunk export).
 - Its claims, from claims-checker-4.md, word for word:
 
 ~~~
@@ -405,9 +405,9 @@ Shape: several subjects inside the library's api (four separate repairs) and mos
 2. The `FortressLibrary` component declares them all. — *the library: export alignment*; kind: **property**; overlap: F-282 ("the 66 members written `abstract`"); checks: sound (scout).
 3. `equalListMembers` counts every api member and matches an abstract one through `equalAbstractMember`, the team's 2009 comparison, with two refusal messages. — *the checker: export check*; kind: **detail**; checks: `:831`, `:863` agree (scout).
 4. An abstract getter is also met by a non-`hidden`, non-`private` component field of its name and type, since a field declaration declares its getter. — *the checker: export check*; kind: **property**; overlap: F-282 (same), library.md:46-48; checks: `:867`, `traits.tex:722` agree (scout).
-5. An api's field met by a component's getter stays refused (row 842). — *the checker: export check*; kind: **defect** (row 842); overlap: F-294 (row 842); checks: row 842 NEGATIVE-VERIFIED (scout).
+5. An api's field met by a component's getter stays refused (R-842). — *the checker: export check*; kind: **defect** (R-842); overlap: F-294 (R-842); checks: R-842 NEGATIVE-VERIFIED (scout).
 6. The 12 members the traits lacked (named) are declared bodyless; the prelude declares its 85. — *the library: export alignment*; kind: **detail**; overlap: F-286 (`String`'s members).
-7. Walk compares no component with its apis (row 841). — *walk: export check*; kind: **defect** (row 841); overlap: F-370 (row 841); checks: row 841 NEGATIVE-VERIFIED (scout).
+7. Walk compares no component with its apis (R-841). — *walk: export check*; kind: **defect** (R-841); overlap: F-370 (R-841); checks: R-841 NEGATIVE-VERIFIED (scout).
 8. Gated by five `compiler_tests` and the per-site list. — kind: **tests**; checks: found (scout).
 9. Detail in `rung-abstract-declared` report and `JUDGE.md`. — kind: **pointer**.
 
@@ -416,32 +416,32 @@ Shape: several subjects inside the library's api (four separate repairs) and mos
 ~~~
 
 ### F-64
-- The map's line: F-64 · split: keeps "the checker: comprises clauses and closed traits" (owner F-72) · parts: "the specification: comprises clauses" (4) to F-171 · defects: row 354 (1).
+- The map's line: F-64 · split: keeps "the checker: comprises clauses and closed traits" (owner F-72) · parts: "the specification: comprises clauses" (4) to F-171 · defects: R-354 (1).
 - Shape: mostly a defect. Disposition: split.
 - Subjects of its claims: C-compr "the checker: comprises clauses and closed traits", owner F-72 (claims 1, 2, 3, 5); S-compr "the specification: comprises clauses", owner F-171 (claims 4).
 - A part goes to another entry: claim 4, subject "the specification: comprises clauses", owner F-171, to F-171 (not in this chunk, chunk comprises).
 - Claims to move out of the entry, by kind: tests 5.
-- Defect: claim 1, ledger row 354.
-- Group of overlap O7, "The ellipsis comprises": the refusal of a type that extends a trait whose comprises has ... (row 354); with F-63 (in this chunk), F-72 (not in this chunk, chunk comprises).
+- Defect: claim 1, ledger R-354.
+- Group of overlap O7, "The ellipsis comprises": the refusal of a type that extends a trait whose comprises has ... (R-354); with F-63 (in this chunk), F-72 (not in this chunk, chunk comprises).
 - Its claims, from claims-checker-2.md, word for word:
 
 ~~~
 ## F-64 "The compiled checker refuses every type that an api declares ... that extends a trait whose `comprises` clause has `...`"
 
 Claims:
-1. The checker refuses every api-declared type that extends a trait whose `comprises` has `...`, listed or not (row 354). *the checker: ellipsis comprises* | defect (row 354)
+1. The checker refuses every api-declared type that extends a trait whose `comprises` has `...`, listed or not (R-354). *the checker: ellipsis comprises* | defect (R-354)
 2. So `comprises { T, ... }` cannot stand in an api that declares `T`. *the checker: ellipsis comprises* | property
 3. The refusal runs only when the checker checks an api, so a component's types may extend such a trait. *the checker: ellipsis comprises* | property
 4. The specification allows `...` in an api and a listed extender; only a draft note refuses it, and a release build leaves draft notes out. *the specification: ellipsis comprises* | property
 5. `XXX3q` and `XXX10p` pin the refusal, so a fix for listed types turns them red. *the checker: ellipsis comprises* | tests
 
 Overlap:
-- 1: F-72 ("leaves the ellipsis refusal of F-64 (row 354, open)"), F-63. Searched "row 354", "ellipsis".
+- 1: F-72 ("leaves the ellipsis refusal of F-64 (R-354, open)"), F-63. Searched "R-354", "ellipsis".
 - 4: F-171 (the specification's reading of `comprises`). Searched "traits.tex".
 
-Checks: tests found; row 354 NEGATIVE-VERIFIED, agrees; `traits.tex` heading found (S2). No SC finding.
+Checks: tests found; R-354 NEGATIVE-VERIFIED, agrees; `traits.tex` heading found (S2). No SC finding.
 
-Shape: mostly a defect (the checker: ellipsis comprises, row 354). Title: the refusal; the body serves it.
+Shape: mostly a defect (the checker: ellipsis comprises, R-354). Title: the refusal; the body serves it.
 ~~~
 
 ### F-240
@@ -534,12 +534,12 @@ Shape: one subject (the checker: overloading memo), mostly a defect without a ro
 
 - Claims:
   1. [property] {the repository: two runtimes} Tasks and transactions are implemented twice, in `interpreter/evaluator/` and `runtimeSystem/`, independently.
-  2. [property] {the repository: two runtimes} A fix in one copy does not reach the other: row 302's fix is in the compiled copy only.
+  2. [property] {the repository: two runtimes} A fix in one copy does not reach the other: R-302's fix is in the compiled copy only.
   3. [pointer] Detail in `coordinator/map/modules-and-phases.md`, "B.11".
 - Overlaps:
   - 1: none in FACTS [runtimeSystem names it for other questions]; the skill's `SKILL.md:111` says it word for word (scout 5).
-  - 2: none found [row 302].
-- Checks: directories found; row 302 FIXED, consistent (scout 4). No stale finding.
+  - 2: none found [R-302].
+- Checks: directories found; R-302 FIXED, consistent (scout 4). No stale finding.
 - Shape: one subject (the repository: two runtimes).
 - Title: states the fact; the body serves it.
 ~~~
@@ -632,11 +632,11 @@ Shape: one subject (the checker: overloading memo), mostly a defect without a ro
 ~~~
 
 ### F-108
-- The map's line: F-108 · split: keeps "both paths: deterministic order" (owner F-232) · parts: "the harness: XXX tests and refusals at load" (4) to F-102 · defects: row 430 (1).
+- The map's line: F-108 · split: keeps "both paths: deterministic order" (owner F-232) · parts: "the harness: XXX tests and refusals at load" (4) to F-102 · defects: R-430 (1).
 - Shape: one subject. Disposition: split.
 - Subjects of its claims: B-order "both paths: deterministic order", owner F-232 (claims 1, 2, 3); H-xxx "the harness: XXX tests and refusals at load", owner F-102 (claims 4).
 - A part goes to another entry: claim 4, subject "the harness: XXX tests and refusals at load", owner F-102, to F-102 (in this chunk).
-- Defect: claim 1, ledger row 430.
+- Defect: claim 1, ledger R-430.
 - Group of overlap O63, "Candidate order and hashes": the linear extension, identity hashes, order of emitted code; with F-76 (not in this chunk, chunk overloading), F-232 (not in this chunk, chunk export), F-334 (not in this chunk, chunk export), F-354 (not in this chunk, chunk export), F-377 (not in this chunk, chunk comprises), F-396 (not in this chunk, chunk runtime), F-408 (not in this chunk, chunk export).
 - Its claims, from claims-harness.md, word for word:
 
@@ -644,11 +644,11 @@ Shape: one subject (the checker: overloading memo), mostly a defect without a ro
 ### F-108, "The interpreter's overload-ambiguity message names its two declarations in an order that is not a property of the program."
 
 1. Claims
-   - C1. Walk's overload-ambiguity message names its two declarations in an order that varies from run to run as `bin/fortress` and the suites run walk. Subject: walk: ambiguity message order. Kind: defect (row 430).
+   - C1. Walk's overload-ambiguity message names its two declarations in an order that varies from run to run as `bin/fortress` and the suites run walk. Subject: walk: ambiguity message order. Kind: defect (R-430).
    - C2. With three JVM flags set together the order is fixed for a given library, and a library edit can flip it. Subject: walk: ambiguity message order. Kind: property.
    - C3. Which of the three fixes the order is not known. Subject: walk: ambiguity message order. Kind: property.
    - C4. The harness reads only that the `XXX` test fails, and no gate stage compares the message (P-103). Subject: the harness and the gate: XXX tests. Kind: property.
-2. Overlaps: C1: F-232 [row 430, walk's `_WrappedFValue` identity hash]. Searched "ambiguity": only F-108. Skill `interpreter.md:109` (pilot).
+2. Overlaps: C1: F-232 [R-430, walk's `_WrappedFValue` identity hash]. Searched "ambiguity": only F-108. Skill `interpreter.md:109` (pilot).
 3. Checks: sound; consistency fails with the skill, whose `interpreter.md:109` names one core as the cause (pilot; stale's skill list: the skill is wrong).
 4. Shape: one subject (ambiguity message order). Title matches.
 ~~~

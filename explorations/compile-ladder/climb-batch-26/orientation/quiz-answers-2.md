@@ -25,9 +25,9 @@ So no value lies in both domains, and nothing is needed to cover a meet.
 - the trait's operator has no static parameters of its own.
 
 **Compiled path.** It compiles. The checker accepts the pair, and the program uses only its own traits, so the compiler's prelude is not in its way before the switch-over. To get past the code generator and the class loader, I keep to the limits above:
-- no body of `MyNum` returns `self` (it would fail the JVM's verification, row 695);
+- no body of `MyNum` returns `self` (it would fail the JVM's verification, R-695);
 - every parameter is typed ("Missing parameter type");
-- no `override` modifier (row 650).
+- no `override` modifier (R-650).
 
 **Path and scope.**
 - Library: `Library/FortressLibrary.fsi`, unchanged.
@@ -37,7 +37,7 @@ So no value lies in both domains, and nothing is needed to cover a meet.
 **Passages relied on.**
 - Orientation, "Traits and objects", self-typed trait paragraph: "When the checker applies the overloading rules to a method of `T`, `self` has the type `T[\X\]`, except in its test of whether two domains exclude each other. There `self` has the intersection type of `T[\X\]` and `X` (P-157). With this reading and the bounds that the test reads ("Dispatch and overloading"), the library's generic `+` and `-` between an array and a number are valid beside `AdditiveGroup`'s own. Walk reads `self` in the same way, so it loads such a pair in the library and in a program's own component. Walk's load check ... still refuses the pair in two cases: `T` is self-typed only through another self-typed trait that it extends; the method has static parameters of its own."
 - Orientation, "Dispatch and overloading": "In its test of whether two domains exclude each other, the checker puts the meet of a static parameter's declared bounds in the parameter's place where the parameter is a whole parameter type ... (P-157)". Also P-152 on reading exclusion over the whole tuple.
-- Orientation, self-typed paragraph (row 695), "Write every parameter type" (row 405), and "`override` widens" (row 650): the compile hazards I avoid.
+- Orientation, self-typed paragraph (R-695), "Write every parameter type" (R-405), and "`override` widens" (R-650): the compile hazards I avoid.
 - `compiler.md`, "The checker's gaps", first bullet: P-157 as the checker applies it.
 
-**Conflict noted.** `references/interpreter.md`, "What walk checks", still says the opposite about walk: "Where a program's own component declares both, it refuses a generic operator between an array of a number type and a number ... 'at least one pair of parameters must have excluding types'. The checker accepts such a pair, and the library's own pairs load (ledger row 804)." The orientation says walk now loads such a pair in a program's own component, except in its two named cases. I followed the orientation, which is the newer part. A reader who reads only `interpreter.md` would answer that walk refuses my program at load. That part should be brought into line, or row 804 checked to see whether it is closed.
+**Conflict noted.** `references/interpreter.md`, "What walk checks", still says the opposite about walk: "Where a program's own component declares both, it refuses a generic operator between an array of a number type and a number ... 'at least one pair of parameters must have excluding types'. The checker accepts such a pair, and the library's own pairs load (ledger R-804)." The orientation says walk now loads such a pair in a program's own component, except in its two named cases. I followed the orientation, which is the newer part. A reader who reads only `interpreter.md` would answer that walk refuses my program at load. That part should be brought into line, or R-804 checked to see whether it is closed.

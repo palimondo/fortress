@@ -303,7 +303,7 @@ class LedgerTest(unittest.TestCase):
         led = ledger.Ledger(self.path)
         lines = led.lines
         r5, r6, r7 = led.one(5), led.one(6), led.one(7)
-        # row 5 rewritten with its earlier line in the history; row 6 moved to section 16 unchanged
+        # R-5 rewritten with its earlier line in the history; R-6 moved to section 16 unchanged
         lines[r5.lineno - 1] = GOOD.replace('| ? |', '| 5 |')
         target = led.section('Syntax extension')
         last = target.rows[-1]
@@ -314,7 +314,7 @@ class LedgerTest(unittest.TestCase):
         out = self.run_tool('check', '--base', self.base, ok=False).stdout
         self.assertFalse({'base-line', 'base-numbers'} & failed_rules(out))
         self.assertEqual(ledger.Ledger(self.path).one(6).section, target.title)
-        # row 7 changed with no history; row 8 gone
+        # R-7 changed with no history; R-8 gone
         led = ledger.Ledger(self.path)
         lines = led.lines
         lines[led.one(7).lineno - 1] = r7.line.replace('|', '| changed', 2).replace('| changed', '|', 1)
@@ -501,7 +501,7 @@ class LedgerTest(unittest.TestCase):
         self.assertRegex(out, r'(?m)^commit-says-fixed: 054c4bcfd .*row 642 \(CONTESTED\)')
         self.assertNotRegex(out, r'commit-says-fixed: .*row (644|651) ')                # closed in the range
         self.assertRegex(out, r'(?m)^template: row 642 \(line \d+\): reproducer-path: ')
-        self.assertNotIn('base-', out)                                                   # rows 660 to 670 are new: allowed
+        self.assertNotIn('base-', out)                                                   # R-660, R-661, R-662, R-663, R-664, R-665, R-666, R-667, R-668, R-669, R-670 are new: allowed
         # the gather's FACTS entry for rung C called the row fixed
         self.assertRegex(out, r'(?m)^record: FACTS\.md, "The compiled checker gives a call its expected type.*": row 642 \(CONTESTED\) called fixed: .*rows 560, 627, 642, 644 and 651 fixed')
         self.assertEqual(len(re.findall(r'(?m)^record: ', out)), 1)
@@ -519,7 +519,7 @@ class LedgerTest(unittest.TestCase):
         self.assertRegex(out, r'(?m)^record: FACTS\.md, "The one library\'s `narrowToRange`.*": row 642 \(CONTESTED\) called fixed: .*R-642 is fixed')
         self.assertRegex(out, r'(?m)^record: FACTS\.md, "The one library\'s `narrowToRange`.*": row 644 \(FIXED\) called open: .*R-644 stays open')
         self.assertNotIn('row 6420', out)
-        # an entry the range did not change is not read: from the end of the batch, the entry that calls row 642 fixed is unchanged
+        # an entry the range did not change is not read: from the end of the batch, the entry that calls R-642 fixed is unchanged
         with open(facts, 'w', encoding='utf-8') as f:
             f.write(facts_text)
         out = self.run_tool('landing-check', end, '--head', end, '--facts', facts, '--positions', positions, ok=False).stdout

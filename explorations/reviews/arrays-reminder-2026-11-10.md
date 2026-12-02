@@ -86,7 +86,7 @@ Since climb batch 30, a piece of at most 16 elements runs in sequence. A matrix'
 
 **The specification** names two devices. Neither is built.
 
-- Matrix unpasting: `[lefttop; leftbottom] = left` binds the parts of a matrix. Its motivating example is this same product: "break the input apart on its largest dimension, and recursively attack the resulting smaller and more compact problems" (`Specification/basic/matrix-unpasting.tex:52-56`). Not built on either path (ledger row 108). The library's `mul` is that plan written with indices.
+- Matrix unpasting: `[lefttop; leftbottom] = left` binds the parts of a matrix. Its motivating example is this same product: "break the input apart on its largest dimension, and recursively attack the resulting smaller and more compact problems" (`Specification/basic/matrix-unpasting.tex:52-56`). Not built on either path (ledger R-108). The library's `mul` is that plan written with indices.
 - Distributions: a `Distribution` "organizes its indices into the leaves of a tree whose inner nodes correspond to potential levels of parallelism and locality" (`Specification/advanced/parallelism-locality/distributions.tex:37-41`). The list holds `Par` (chunks of 1) and `Blocked(n)` (n chunks) (`:72-83`). The library declares none.
 
 **The papers** are on types and dispatch; none treats parallel matrix computation (grep).

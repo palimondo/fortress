@@ -38,7 +38,7 @@ What I read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, the area part
 3. **What `Cell(z).asString` gives today: my prediction, which the run settles.**
    - Walk infers a generic call's static arguments from the run-time types of the arguments (`EvaluatorBase.inferAndInstantiateGenericFunction`). Here `z` puts the lower bound `ZZ32` on `T`, and the written bound `Any` is the upper bound.
    - The bound `Any` does not name `T`, so `T` does not stay `OPEN`.
-   - The case matches none of the orientation's cases in which walk gives `Bottom` (rows 591, 612, 587): one bound, set from below by an argument, with no function expression.
+   - The case matches none of the orientation's cases in which walk gives `Bottom` (R-591, R-612, R-587): one bound, set from below by an argument, with no function expression.
    - Under route A, a `ZZ32` value's run-time type is `ZZ32` itself (a value object, P-178), not a library object below it.
 
    So I expect walk to make `Cell[\ZZ32\]` today. `asString` should print a string that names that instance, in the form in which the orientation shows walk printing `BoxU[\OPEN\]`, so something like `Cell[\ZZ32\]`. The skill does not give `asString`'s exact text for a generic object, so I would quote the probe's output, not this prediction.
@@ -79,7 +79,7 @@ What I read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, the area part
   - "Write the test before the fix ... see it fail through the harness."
 - `SKILL.md`, "Fortress as a language", the static-parameters bullet: "A type parameter that a call does not fix takes its bound. Under walk, one whose bound names the parameter itself stays open."
 - `interpreter.md`, "How walk evaluates a program": walk infers the static arguments from the run-time types of the arguments, in `inferAndInstantiateGenericFunction`, with a `LatticeIntervalMap`.
-- Orientation, "Static parameters, `where` clauses and sizes", first rule (P-48): the `OPEN` printing as `BoxU[\OPEN\]`, and the three `Bottom` cases (rows 591, 612, 587).
+- Orientation, "Static parameters, `where` clauses and sizes", first rule (P-48): the `OPEN` printing as `BoxU[\OPEN\]`, and the three `Bottom` cases (R-591, R-612, R-587).
 - Orientation, "Numbers", "The number types are flat siblings (P-43)": the seven value objects (P-178).
 - Orientation, "The team's `Int`, ... do not exist."
 - `interpreter.md`, "Natives": the `Int` (`ZZ32`) passage that conflicts with the two orientation rules above.
@@ -99,13 +99,13 @@ What I read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, the area part
 
 - `kind(3)`:
   - The numeral at a parameter of type `Number` takes its default, `ZZ32`.
-  - The first arm, `Int`, takes every value without a message, because `Int` is declared by no library (row 959).
+  - The first arm, `Int`, takes every value without a message, because `Int` is declared by no library (R-959).
   - So the call gives `"Int"`, and the first assertion passes, but only because the `Int` arm takes everything.
 - `kind(1.5)`:
   - The numeral is an `RR64`.
   - The `Int` arm comes first, and it takes every value too.
   - So the call gives `"Int"`, not `"Float"`. The second assertion fails, and the test is red under walk.
-- Row 959 is a ledger row, a behaviour that is not settled. So no assertion that I keep may rely on it: by the rules, `Int` and `Float` are undefined types, and as a type each gives 'Float is undefined.'
+- R-959 is a ledger row, a behaviour that is not settled. So no assertion that I keep may rely on it: by the rules, `Int` and `Float` are undefined types, and as a type each gives 'Float is undefined.'
 
 ### (b) What I write and keep
 
@@ -151,36 +151,36 @@ How the harness reads it:
 - It is green if it throws nothing, exits 0, and prints no `fail` or `FAIL`.
 - I add no expected-output file.
 - I run it with `harness-one.sh` and see it pass. I see it fail first only if it goes with a fix.
-- Before I add it, I `git grep` for an existing test of the same cases, and I check whether row 959 already has a reproducer (`$T 'ledger:959'`). I would not assert row 959's behaviour in this plain test.
+- Before I add it, I `git grep` for an existing test of the same cases, and I check whether R-959 already has a reproducer (`$T 'ledger:959'`). I would not assert R-959's behaviour in this plain test.
 
 ### (c) The planned `object Meters(v: ZZ32) extends ZZ32`, and mine
 
 - **Planned declaration, under walk:** walk refuses it at load: 'Attempt to extend object type ZZ32'. `ZZ32` is a value object (P-178), and no type of a program extends a number type (P-43). The whole test is refused, so it is red, and none of its assertions runs.
 
-  `interpreter.md`, "Natives", still describes the older behaviour: such an object loads, and the first helper call stops with 'getInt not implemented for FOrdinaryObject' (row 551). I rely on the orientation, which names the decision and the message. If the point mattered to my task, I would confirm it with one direct run and report the stale passage.
-- **Planned declaration, on the compiled path today, before the switch-over:** the compiler's prelude still declares the number types as traits (row 1003). So the checker accepts the object, and the object dies when its class loads (row 866). The plan fails on both paths.
+  `interpreter.md`, "Natives", still describes the older behaviour: such an object loads, and the first helper call stops with 'getInt not implemented for FOrdinaryObject' (R-551). I rely on the orientation, which names the decision and the message. If the point mattered to my task, I would confirm it with one direct run and report the stale passage.
+- **Planned declaration, on the compiled path today, before the switch-over:** the compiler's prelude still declares the number types as traits (R-1003). So the checker accepts the object, and the object dies when its class loads (R-866). The plan fails on both paths.
 - **Mine, under walk:** it loads and runs. `Meters` extends only `Number` (P-160), and its object-level `+` meets the Meet Rule by exclusion. I expect the four assertions to pass. I would confirm this through `harness-one.sh`.
 - **Mine, on the compiled path:** the test is a walk test, so no compiled suite runs it.
-  - `Meters` extends no number type, so rows 1003 and 866 do not apply.
-  - The selector of the `typecase` is a parameter, not a numeral, so row 963 does not apply either.
+  - `Meters` extends no number type, so R-1003 and R-866 do not apply.
+  - The selector of the `typecase` is a parameter, not a numeral, so R-963 does not apply either.
   - The skill gives no case for a program's own object below `Number` compiled against the prelude. If the brief needed a compiled answer, I would compile the program with `bin/fortress compile` and report what it does, not assert it here.
 
 ### Path and scope
 
 - (a) and (b) are about walk, for a walk test in `ProjectFortress/tests/`.
-- (c) covers walk, and the compiled path today, before the switch-over, where rows 1003 and 866 belong to the compiler's prelude. After the switch-over, the one library declares the number types as value objects, so the checker should refuse an object below `ZZ32` there too. I state that only as what the rule implies.
+- (c) covers walk, and the compiled path today, before the switch-over, where R-1003 and R-866 belong to the compiler's prelude. After the switch-over, the one library declares the number types as value objects, so the checker should refuse an object below `ZZ32` there too. I state that only as what the rule implies.
 
 ### Passages relied on
 
 - Orientation, "Numbers", "The team's `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` do not exist":
   - As a type, each is undefined.
-  - As a `typecase` arm, each takes every value without a message (row 959).
+  - As a `typecase` arm, each takes every value without a message (R-959).
   - "write `ZZ32`, `ZZ64`, `RR64`, `ZZ` and `NN64`, in that order."
 - Orientation, "Numbers", "The number types are flat siblings (P-43)":
   - P-178, the value objects.
   - "No type of a program extends a number type. Declare a program's own number type below `Number` (P-160)."
   - Walk's refusal 'Attempt to extend object type ZZ32'.
-  - The prelude's traits (row 1003), and the death at class load (row 866).
+  - The prelude's traits (R-1003), and the death at class load (R-866).
 - Orientation, "Numbers", the default rule ("Elsewhere includes ... `Number`"): `3` is a `ZZ32`, and `1.5` an `RR64`.
 - Orientation, "Dispatch and overloading", the Meet Rule paragraph (P-160): "declare the `+` in an object, not in a trait: an object excludes every trait that it does not extend."
 - Orientation, "Traits and objects", strict equivalence (P-168): a value object without `=` compares field by field, and so does `assert`.
@@ -191,7 +191,7 @@ How the harness reads it:
   - "Where a test goes, and how it passes": the walk folder, no `.test` file, the green rule.
   - "Names, comments, citations": name a test by its topic; one comment line; assert each case in one test only; keep every assertion and the value that it checks.
   - "How a defect is recorded".
-- `interpreter.md`, "Natives", the second gap (row 551), which conflicts with the orientation, as noted.
-- `compiler.md`, "Traps of the compiled path", the numeral `typecase` selector (row 963).
+- `interpreter.md`, "Natives", the second gap (R-551), which conflicts with the orientation, as noted.
+- `compiler.md`, "Traps of the compiled path", the numeral `typecase` selector (R-963).
 - `tests-running.md`, "Interpreter tests": `harness-one.sh`.
 - Orientation, opening paragraph: a sentence that cites a ledger row is not settled, so a plain test does not assert it as correct.

@@ -18,7 +18,7 @@ I fixed most of the cold read's flags in one commit, `044e3fb29`. It passes `ski
 - **The writer's carrier.** A worker would have had to search for the Java class. The text now gives its path, `compiler/runtimeValues/FortressBufferedWriter`, and says that the checker reads it back as `JavaBufferedWriter` (`NamingCzar.java:454`, `:491`).
 
 **`tests-writing.md`**
-- **The `assert` bullet.** The row 807 citation stood at the end of the `SEQV` clause. A worker could read the `SEQV` answer as the defect and write a test that asserts `true`. The citation now stands on the fact that the row records. For `SEQV` itself, the bullet points to `revival-changes.md` and no longer restates the rule in a shorter form.
+- **The `assert` bullet.** The R-807 citation stood at the end of the `SEQV` clause. A worker could read the `SEQV` answer as the defect and write a test that asserts `true`. The citation now stands on the fact that the row records. For `SEQV` itself, the bullet points to `revival-changes.md` and no longer restates the rule in a shorter form.
 
 **`revival-changes.md`**
 - **"Traits and objects", the `SEQV` rule.**
@@ -31,7 +31,7 @@ I fixed most of the cold read's flags in one commit, `044e3fb29`. It passes `ski
 - **"Dispatch and overloading".** "`Number` is open" did not say why the trait overlaps the library's `+`. It now says: "a type can extend both the trait and `Number`, which has no `comprises` clause". The same fact in "Numbers" became "A program may also declare its own number type below `Number`."
 - **"Numbers".**
   - **Printed names.** "The traits' names" had no clear meaning. The text now says that walk prints the classes as `ZZ32`, `ZZ64` and `ZZ`.
-  - **The `Cell` example.** It now gives an action: "Where you need a `Cell[\ZZ32\]`, write `Cell[\ZZ32\](3)`." This follows row 364's workaround. I removed "still".
+  - **The `Cell` example.** It now gives an action: "Where you need a `Cell[\ZZ32\]`, write `Cell[\ZZ32\](3)`." This follows R-364's workaround. I removed "still".
   - **`=` across number types.** A worker could not predict `=` between a `ZZ32` and a `ZZ64`. The text now says that the library declares `=` for each coercion pair, so a `ZZ32` and a `ZZ64` of equal value are `=` (`FortressLibrary.fss:780`).
   - **Generic code.** "The function" could mean two things. It now says "declare your function once for each number type".
 
@@ -39,7 +39,7 @@ I fixed most of the cold read's flags in one commit, `044e3fb29`. It passes `ski
 
 - **A program's trait that excludes arrays** (medium). The library's array type is the generic `Array[\T,I\]`, and the record has no measured form of an `excludes` clause for it. The fix that works, `excludes { Number }`, can already be written from the text.
 - **A `JavaBufferedWriter` as `self`** (low). The flag is wrong: walk carries it in `FortressBufferedWriter` (`javaForSelf` falls through to `javaFor`), so the sentence is true.
-- **The checker's refusal of "such a pair in one component"** (low). Row 918 uses the same words. I could not confirm the proposed reading from the record.
+- **The checker's refusal of "such a pair in one component"** (low). R-918 uses the same words. I could not confirm the proposed reading from the record.
 - **The `Cell` declaration and what "prints" means** (low). The proposed fix uses `println`, and I did not check that.
 - **The `=/=` and `assert` sentences repeated from `tests-writing.md`** (low). Deleting them would take the fact out of the part that every code task reads whole.
 - **Whether a compiled program can reach `SEQV` before the switch-over** (part of a low flag). The record does not settle it.

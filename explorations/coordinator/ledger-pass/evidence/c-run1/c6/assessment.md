@@ -49,7 +49,7 @@ Marks: scope, present meaning, evidence, comprehension, ownership, consistency. 
 - Change: reproducer `none`; the notes say how to see it (compile and run that program, compare with walk) and keep the old compiled output's history path.
 
 ## Overlaps
-Rows 321, 363, 369, 374, 75, 76 share files (CompilerBuiltin, FortressBuiltin, the String `||` block) but state different defects; 369 and 374 already name each other, 76 and 316 likewise. No duplicate, no cross-chunk pair (314 in c11 is named by 76 only as a user of `||`).
+R-321, R-363, R-369, R-374, R-75, R-76 share files (CompilerBuiltin, FortressBuiltin, the String `||` block) but state different defects; 369 and 374 already name each other, 76 and 316 likewise. No duplicate, no cross-chunk pair (314 in c11 is named by 76 only as a user of `||`).
 
 ## mech.py
 Last line: "MECH: 10 lines, 0 failing, every check passes."

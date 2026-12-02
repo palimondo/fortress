@@ -4,7 +4,7 @@ You take the planning and status references out of the Fortress revival's record
 
 ## The curator's rule (2026-10-22, condensed from his words)
 
-POSITIONS (his decisions) and FACTS (what is established about the tree) are timeless or describe the present. The future lives in PLAN (`explorations/coordinator/PLAN.md`), and what waits for his review lives in the review queue (`explorations/coordinator/review-queue.md`). Each PLAN item or queue item points to the entry it concerns; an entry does not point back to PLAN or the queue. A worker reads FACTS and POSITIONS and should meet nothing of the coordinator's planning there. "row N" always means a row of the gap ledger, so "gap-ledger row 537" is written "row 537". He approved a scrape, not a rewrite: the entries' wording stays, and only these references go.
+POSITIONS (his decisions) and FACTS (what is established about the tree) are timeless or describe the present. The future lives in PLAN (`explorations/coordinator/PLAN.md`), and what waits for his review lives in the review queue (`explorations/coordinator/review-queue.md`). Each PLAN item or queue item points to the entry it concerns; an entry does not point back to PLAN or the queue. A worker reads FACTS and POSITIONS and should meet nothing of the coordinator's planning there. "row N" always means a row of the gap ledger, so "gap-ledger R-537" is written "R-537". He approved a scrape, not a rewrite: the entries' wording stays, and only these references go.
 
 ## What to delete
 
@@ -18,7 +18,7 @@ List the entries with `grep -nE 'Built\.|Still to build:|\bPLAN\b|[Pp]hase [0-9]
 
 What stays:
 - Everything else in the entry, word for word.
-- A row pointer in a deleted sentence: keep it as a pointer built from the deleted sentence's own words, such as "Row 537: the compiled dispatch between two generic declarations of one name with different bounds." The row holds the gap's status.
+- A row pointer in a deleted sentence: keep it as a pointer built from the deleted sentence's own words, such as "R-537: the compiled dispatch between two generic declarations of one name with different bounds." The row holds the gap's status.
 - A decision about the order of work stays where the order is the decision itself, in the words it has, without the PLAN pointer ("Nothing of decision D is applied before microGPT compiles" keeps its words; drop only "PLAN's phase 5, where").
 - A sentence that says an agent's choice is not the curator's decision may lose its queue number, but keep that distinction.
 - Fix grammar only by deleting words: a clause left dangling goes with its pointer.

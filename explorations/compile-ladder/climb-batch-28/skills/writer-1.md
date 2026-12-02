@@ -6,7 +6,7 @@ I brought the `fortress-repo` skill in line with the landing of climb batch 28 i
 
 ## Sections installed from the orientation
 The judge marked two sections "install" and held none. `revival-changes.md` went from 24,152 to 25,123 characters.
-- **"Numbers"**: the part had no rule for converting one integer type to another. It now has one. A getter (`asZZ32`, `asZZ64`, `asNN32`, `asNN64`, `asZZ`) keeps the value or raises `IntegerOverflow`. `narrow`, `widen`, `signed`, `unsigned` and `big` keep the low bits and never raise. `ZZ` has only `big`. The rule also says what the compiler's prelude lacks until the switch-over. Grounds: P-161, F-331, row 349.
+- **"Numbers"**: the part had no rule for converting one integer type to another. It now has one. A getter (`asZZ32`, `asZZ64`, `asNN32`, `asNN64`, `asZZ`) keeps the value or raises `IntegerOverflow`. `narrow`, `widen`, `signed`, `unsigned` and `big` keep the low bits and never raise. `ZZ` has only `big`. The rule also says what the compiler's prelude lacks until the switch-over. Grounds: P-161, F-331, R-349.
   - The judged text said "has 8 of the 25 getters", which the lint flags. I wrote "has only 8 of the getters", the fix that the judgement gives as its default.
 - **"Dispatch and overloading"**: in the Meet Rule paragraph, "but no other type can extend it" became "because no other type can extend it". Ground: `Specification/basic/types-vals-vars.tex:285-288`.
 
@@ -18,7 +18,7 @@ The judge marked two sections "install" and held none. `revival-changes.md` went
 - **`SKILL.md`, "Parallelism and mutable state".** Now: "the compiled code tracks each mutable variable, and from the switch-over each array element, that the block reads or writes". Ground: F-333.
 - **`records.md`, "The repository's history".** The history commands fail in a shallow clone, and the part did not say so. New bullet: "In a shallow clone, these commits do not resolve, so the commands above fail. Then `git rev-parse --is-shallow-repository` prints `true`. Tell the team's files there by their copyright header, of Sun Microsystems or Oracle, as in `Library/Format.fss`." Ground: the review's process finding 4. This container's clone is shallow; I checked.
 - **`compiler.md`, "The checker's time", step 4.** The step asked for a second count run even when the second pass changed nothing. It now opens "If the second pass changed code, run the count stage once more…" and ends "If it changed nothing, cite `change` as `pass`." Ground: process finding 9.
-- **`compiler.md`, "Natives".** The citation "(ledger row 895)" pointed to a row that is now fixed. It became "(F-321)". The sentence's meaning still holds. Ground: the changed P-170.
+- **`compiler.md`, "Natives".** The citation "(ledger R-895)" pointed to a row that is now fixed. It became "(F-321)". The sentence's meaning still holds. Ground: the changed P-170.
 - **`compiler.md`, its size.** It was 30,491 characters, and 30,794 after the changes above. It is now 29,995. I cut only text that states no rule:
   - two back references to `SKILL.md`;
   - "Which commands rewrite is below the list";
@@ -34,7 +34,7 @@ The judge marked two sections "install" and held none. `revival-changes.md` went
 
 ## Decisions not taken
 - **Size of `compiler.md`.** I trimmed it. The other way is to move "The checker's time" into a part of its own. That would also change the coordinator skill's `batch.md:53` and `library.md:52`, which cite the section in `compiler.md`.
-- **The prelude's `DOTPLUS`.** Step 3 of the judgement's install proposes a sentence: until the switch-over, the prelude's `DOTPLUS` saturates, its `BOXPLUS` wraps, and it has no `DOTTIMES` (row 348). This landing's list of false sentences does not include it, so I did not add it. It could go in `library.md`'s wrapping bullet or in `compiler.md`'s prelude section.
+- **The prelude's `DOTPLUS`.** Step 3 of the judgement's install proposes a sentence: until the switch-over, the prelude's `DOTPLUS` saturates, its `BOXPLUS` wraps, and it has no `DOTTIMES` (R-348). This landing's list of false sentences does not include it, so I did not add it. It could go in `library.md`'s wrapping bullet or in `compiler.md`'s prelude section.
 
 ## For the coordinator
 - **Another skill:** the `cloud-container` skill's `references/container-loss.md` does not mention the shallow clone after a rebuild. The review proposes `git fetch --unshallow origin`, which nobody has tried.

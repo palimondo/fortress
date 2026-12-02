@@ -4,8 +4,8 @@
 #     python3 -I edits22c.py <tree> [edit ...]        (no edit named: every edit but the measured variants)
 # The edits, by rung, in the order of the planner's brief (the gather applies the rungs O, B, L, A, section 3);
 # applied in this order they give text22c.patch, and each rung's alone gives its rung-<X>.patch:
-#     A, row 816 (P-158):  count816 absMaybe absArray absReduction absRange absString
-#     O, row 782 and 827:  opr782 hdrRange hdrBig hdrList
+#     A, R-816 (P-158):  count816 absMaybe absArray absReduction absRange absString
+#     O, R-782 and R-827:  opr782 hdrRange hdrBig hdrList
 #     L, List's imports:   covcoll varparam stage14
 #     B, the bound Any:    bound412 stageCompile
 # Measured variants that the batch does not take (section 4): count816strict, the team's count with the header
@@ -20,7 +20,7 @@ VARIANTS = ('count816strict', 'oneshotApi')
 def ed(name, path, old, new):
     E.setdefault(name, []).append((path, old, new))
 
-# ---------------------------------------------------------------- rung A: row 816's repair (P-158)
+# ---------------------------------------------------------------- rung A: R-816's repair (P-158)
 # The export check counts every member of an api trait or object again, as the team's equalListMembers did
 # (5a68404fd); an api member written abstract is matched by a component member of the same name and header,
 # with a body or without one (P-158), through the team's ignoreAbstract.
@@ -144,10 +144,10 @@ ed('absString', FL, '''    uncheckedSubstring(r0: Range[\\ZZ32\\]) : String
     balanced(): String
 ''')
 
-# ---------------------------------------------------------------- rung O: rows 782 and 827
+# ---------------------------------------------------------------- rung O: R-782 and R-827
 # The export check reads every top-level operator by the rules it applies to any function (P-155 read to cover
 # the export check), and reads each function under its name only, not under the unambiguous name made from its
-# span, under which IndexBuilder.buildFunction also files it (the double key of row 782).
+# span, under which IndexBuilder.buildFunction also files it (the double key of R-782).
 ed('opr782', EC, '''      for ( f <- toSet(fnsInAPI.firstSet) ;
             if overloadingChecker.isDeclaredName(f) ) {''', '''      for ( f <- toSet(fnsInAPI.firstSet) ;
             if overloadingChecker.isCheckedName(f) && isDeclarationName(fnsInAPI, f) ) {''')
@@ -163,7 +163,7 @@ ed('opr782', EC, '''  /* Returns true if two names of declarations are same. */'
     }
 
   /* Returns true if two names of declarations are same. */''')
-# The 9 headers (row 827), by the library's rule (the fortress-repo skill's library.md, "Designing a change"):
+# The 9 headers (R-827), by the library's rule (the fortress-repo skill's library.md, "Designing a change"):
 # the component's # and : take the api's types, which the api cannot name otherwise (RangeInternals' types);
 # the api's BIG || and BIG ||| take the component's generic header; List's api takes its component's
 # comprehension type, importing AnyCovColl as IntMap's and PrefixSet's apis do.

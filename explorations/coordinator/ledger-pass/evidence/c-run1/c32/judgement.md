@@ -1,8 +1,8 @@
 # Judgement: chunk c32, run c-run1 (base c124c6b65)
 
-- 37: apply, corrected. The check's correction made exactly: the sentence "Natural companion to the complex-numbers goal." deleted (no such goal in POSITIONS, PLAN or FACTS; home: the history, row 37).
+- 37: apply, corrected. The check's correction made exactly: the sentence "Natural companion to the complex-numbers goal." deleted (no such goal in POSITIONS, PLAN or FACTS; home: the history, R-37).
 - 101: apply as written (check passes). The check's note stands: the Map with IntMap clash is claimed from library text that matches the declarations measured at cdd25b95d.
-- 199: apply, corrected. "all 65 functions of `AplCore.fss` retyped" became "all 65 functions of the retired `AplCore.fss` retyped"; "1 trait + 2 variants + 1 carrier for 1 carrier" became "... replace 1 carrier". Its clause "its nested arrays meet row 219's wall" follows row 219, held below; it agrees with row 219's present line.
+- 199: apply, corrected. "all 65 functions of `AplCore.fss` retyped" became "all 65 functions of the retired `AplCore.fss` retyped"; "1 trait + 2 variants + 1 carrier for 1 carrier" became "... replace 1 carrier". Its clause "its nested arrays meet R-219's wall" follows R-219, held below; it agrees with R-219's present line.
 - 278: hold. The check's correction (each counterpart row's relation) takes the notes to 736 of 700 and the row to 1,225 of 1,200; the check's own fallback shortening saves 14 characters, not 36, so the line cannot be made exactly from the check's sources. The row keeps its line; the candidate is in queue.md.
 - 460: hold. The check's two corrections (both probes, `TcTrait.fss` and `TcBind.fss`, by path; the parked question pointed to `explorations/coordinator/PLAN-history.md:409` with its default) take the notes to 877 of 700 and the row to 1,321 of 1,200; the check's one allowed cut ("Walk runs the shorthand form.") saves 30. Not exact within the limits: held, candidate in queue.md.
 - 39: keep, applied as kept (check passes; no line written).

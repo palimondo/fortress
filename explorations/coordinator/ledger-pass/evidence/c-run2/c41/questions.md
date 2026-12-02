@@ -1,6 +1,6 @@
 # Questions for the prober, chunk c41
 
-## Row 852 (CONTESTED): are duplicate parameter names, or duplicate static parameter names, refused?
+## R-852 (CONTESTED): are duplicate parameter names, or duplicate static parameter names, refused?
 
 Question: does a declaration with two parameters of one name, or two static parameters of one name, load, on walk and on the compiled path? The row's reading (`ExprDisambiguator.scala:837-841` collects names into a span-distinguished `Set[Id]`; `checkForShadowingVars`, `:766-783`, loops `i` below `size - 2`, so two names are never compared) says neither the set nor the loop refuses them; another phase may.
 

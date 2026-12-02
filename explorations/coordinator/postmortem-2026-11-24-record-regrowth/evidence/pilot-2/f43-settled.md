@@ -1,15 +1,15 @@
 # F-43 settled: what the overloading checker's memo does on `main` today
 
-<!-- Settles the dispute between the hand writer's new F-43 (pilot-2/round-1.md) and the clarity workflow's assessor (pilot-workflow/chunks/pilot-1/assessment.md) about whether F-43 is true of the tree, from the code at 63be760519, commit 70d5486f99, rows 562 and 547, and two small compiles. -->
+<!-- Settles the dispute between the hand writer's new F-43 (pilot-2/round-1.md) and the clarity workflow's assessor (pilot-workflow/chunks/pilot-1/assessment.md) about whether F-43 is true of the tree, from the code at 63be760519, commit 70d5486f99, R-562 and R-547, and two small compiles. -->
 
 Tree read: `main` at `63be760519`. Every `OverloadingChecker.scala` below is
 `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala` (OC).
 
 ## Verdict
 
-- F-43 as it stands is false today in its central claim: the memo is no longer keyed on a pair of declarations, and no run since the rekey (70d5486f99, 2026-10-02, row 562 FIXED) has shown it hiding an error. The hand writer was right about that, and about the history.
+- F-43 as it stands is false today in its central claim: the memo is no longer keyed on a pair of declarations, and no run since the rekey (70d5486f99, 2026-10-02, R-562 FIXED) has shown it hiding an error. The hand writer was right about that, and about the history.
 - The hand writer's new text overstates in two places: "keyed on everything that its check reads" (the check also reads an identity map of exclusion arrows that a later commit, 64fa505c4e, added outside the key), and "a pair valid in one context is not taken as valid in another" (it is, wherever the key is equal; that is the memo's purpose). Its on/off count is of the fix's commit, not of today's tree.
-- The assessor was right that the key holds no oracle, and wrong in effect: the oracle is built from the static parameters in scope, which the key holds. The workflow wrote no text for F-43 (`proposals.md` and `final.apply` hold no F-43). Row 547 cannot come from this memo, which is made per compilation unit.
+- The assessor was right that the key holds no oracle, and wrong in effect: the oracle is built from the static parameters in scope, which the key holds. The workflow wrote no text for F-43 (`proposals.md` and `final.apply` hold no F-43). R-547 cannot come from this memo, which is made per compilation unit.
 
 ## 1. The old F-43, sentence by sentence
 
@@ -45,7 +45,7 @@ The two signatures as instantiated in the context, their `self` positions, the s
 **Can a verdict depend on order?** Only through input 3, and only if such a pair exists. No run on record shows it after the rekey:
 
 - Rung O's evidence on the fix (`compile-ladder/rung-overloading-checker/REPORT.md` section 7): `XXXFunctionalMethodMeetBetweenTraits` refused in all four declaration orders with the memo on and off; the count stage gave 89 with the memo on and off, "identical output once sorted and stripped of timings". That count is of the first pass's edit, `bf759afcbf` (2026-10-02), and "the repair round's edit does not touch the memo"; it predates 64fa505c4e and every later checker change (`git log 70d5486f99..HEAD -- OC` lists 10 commits). **A run on record, of that commit, not of today's tree.**
-- The harness compiles with the memo on (no test or build file sets the property: `grep -rn "overload.cache"` finds it only in OC:79 and in `explorations/` scripts), so `compiler_tests/XXXFunctionalMethodMeetJoinOfClosedTraits`, row 562's reproducer, gates the memo-on refusal at every gate.
+- The harness compiles with the memo on (no test or build file sets the property: `grep -rn "overload.cache"` finds it only in OC:79 and in `explorations/` scripts), so `compiler_tests/XXXFunctionalMethodMeetJoinOfClosedTraits`, R-562's reproducer, gates the memo-on refusal at every gate.
 - My two compiles today, at `63be760519`, of a copy of that test and of a copy with `Left` and `Right` swapped, each with the memo on and off (command below): all four print the same refusal and exit 255.
 
 ```
@@ -60,7 +60,7 @@ File F43JoinSwapped.fss has 1 error.
 (cache=false gave the same lines for both.) Command, from `tmp/f43/` with the skill's call setup:
 `JAVA_FLAGS="-Xmx4g -Xss64m -Djava.io.tmpdir=$TMPDIR -Dfortress.analyzer.overload.cache=$c" $FORTRESS_HOME/bin/fortress compile $p.fss`.
 
-**Row 547** ("the compiled checker's verdict on an overload set can depend on the components compiled before it in the same JVM", CONTESTED) is not evidence for F-43: this memo is made per compilation unit (`StaticChecker.java:275`), as the row's own note and REPORT.md section 7 say, and the row's note records that at c124c6b65 `fortress junit` refuses `SkFnBetween` alone and after `CoverageReturnGood.test`. Whatever state row 547 saw carried across units lives elsewhere.
+**R-547** ("the compiled checker's verdict on an overload set can depend on the components compiled before it in the same JVM", CONTESTED) is not evidence for F-43: this memo is made per compilation unit (`StaticChecker.java:275`), as the row's own note and REPORT.md section 7 say, and the row's note records that at c124c6b65 `fortress junit` refuses `SkFnBetween` alone and after `CoverageReturnGood.test`. Whatever state R-547 saw carried across units lives elsewhere.
 
 ## 3. The new texts and F-80
 
@@ -71,7 +71,7 @@ File F43JoinSwapped.fss has 1 error.
 | Title: "keyed on everything that its check reads" | **No.** The check also reads the exclusion arrows (OC:621, :566-579), not in the key. True in effect at 70d5486f99, before 64fa505c4e. |
 | Title: "so a pair of declarations valid in one context is not taken as valid in another" | **No, as worded.** It is taken as valid in another context whose key is equal: that is the reuse REPORT.md section 7 kept ("a pair inherited unchanged by many types without static parameters"). True for a context whose key differs, e.g. the top level against a trait. |
 | Title: "the gate's checker count and distance run with the memo off all the same" | **Yes**: `checker-count/run.sh:79`, `distance/run.sh:86`. |
-| "The key holds the two declarations' types as instantiated ..., with their `self` positions, the set of the other declarations there, whether they are dotted methods, and the static parameters in scope (row 562, the fix)." | **Yes**: OC:592-593. ("The set of the other declarations" is the set of all the context's signatures, the pair's own included; harmless.) |
+| "The key holds the two declarations' types as instantiated ..., with their `self` positions, the set of the other declarations there, whether they are dotted methods, and the static parameters in scope (R-562, the fix)." | **Yes**: OC:592-593. ("The set of the other declarations" is the set of all the context's signatures, the pair's own included; harmless.) |
 | "The memo is on by default (:79); the JVM property ... turns it off, and the gate's two stages set it." | **Yes.** |
 | "After the fix the count stage gave the same errors with the memo on and off, in one measurement." | **Yes, but of the fix's commit** (`bf759afcbf`, 89 both ways), not of today's tree; it should say so. |
 | Detail pointer to REPORT.md section 7 | **Yes.** |
@@ -83,14 +83,14 @@ File F43JoinSwapped.fss has 1 error.
 
 **Corrected F-43**, claiming no more than the evidence shows:
 
-> F-43 **The overloading checker's memo reuses a "valid" verdict only between contexts with the same key, and the gate's checker count and distance run with it off.** The key holds the pair's two signatures as instantiated where it is checked, with their `self` positions, every signature of that context, whether they are dotted methods, and the static parameters in scope; each context's oracle is built from those static parameters, so the key fixes it (row 562). The exclusion test also reads a self-typed trait's own signatures, which the key does not hold; no run has shown a hit that this makes wrong. The memo is on by default (`scala_src/typechecker/OverloadingChecker.scala:79`); the JVM property `-Dfortress.analyzer.overload.cache=false` turns it off, and the gate's two stages set it. At the fix, the count stage gave the same errors with the memo on and off, in one run; no run has compared them since. Gated by `compiler_tests/XXXFunctionalMethodMeetJoinOfClosedTraits`, which the harness compiles with the memo on. Detail: `compile-ladder/rung-overloading-checker/REPORT.md` section 7; `coordinator/postmortem-2026-11-24-record-regrowth/evidence/pilot-2/f43-settled.md` section 2.
+> F-43 **The overloading checker's memo reuses a "valid" verdict only between contexts with the same key, and the gate's checker count and distance run with it off.** The key holds the pair's two signatures as instantiated where it is checked, with their `self` positions, every signature of that context, whether they are dotted methods, and the static parameters in scope; each context's oracle is built from those static parameters, so the key fixes it (R-562). The exclusion test also reads a self-typed trait's own signatures, which the key does not hold; no run has shown a hit that this makes wrong. The memo is on by default (`scala_src/typechecker/OverloadingChecker.scala:79`); the JVM property `-Dfortress.analyzer.overload.cache=false` turns it off, and the gate's two stages set it. At the fix, the count stage gave the same errors with the memo on and off, in one run; no run has compared them since. Gated by `compiler_tests/XXXFunctionalMethodMeetJoinOfClosedTraits`, which the harness compiles with the memo on. Detail: `compile-ladder/rung-overloading-checker/REPORT.md` section 7; `coordinator/postmortem-2026-11-24-record-regrowth/evidence/pilot-2/f43-settled.md` section 2.
 
 **Still to investigate:**
 
 1. One count stage, or one distance stage, of today's tree with the memo on, compared with the gate's memo-off run (`OVERLOAD_CACHE=true` in a copy of `checker-count/run.sh`, as rung O's `run-memo-on.sh` did). Not run here: the brief forbids a stage.
 2. Whether two contexts can have equal plain arrows and different exclusion arrows (input 3). Either build one, or close the gap in the code by putting `forExclusion(first._1)` and `forExclusion(second._1)` in the key; the latter is a checker edit with its own test and audit (`compiler.md`, the checker-change steps 1-6).
 3. The stale header comments of `checker-count/run.sh:44-47` and `distance/run.sh:39-42`.
-4. Row 547's carried state, which is not this memo.
+4. R-547's carried state, which is not this memo.
 
 ## Defects
 

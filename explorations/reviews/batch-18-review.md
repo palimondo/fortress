@@ -91,11 +91,11 @@ Per agent, in order of start (UTC; ids are the transcripts' `agent-<id>.jsonl`):
 | Gate, after the repair | a9f5d097 | 154K | 55K | 45 | 17.8 | 04:19-04:37 |
 | Commit | aaa01924 | 151K | 60K | 41 | 5.8 | 04:37-04:42 |
 
-**Beside the run** (`spend.py` on the session's agents): the row 766 probe 245K (19:24 to 19:59 UTC on 2026-10-17), the planner 482K (20:01 to 20:33), the preparation worker 253K (00:25 to 00:46 on 2026-10-18) and the Fable review of the record 314K (00:26 to 00:41): 1.29M. The landing's routing wrote 399K (04:44 to 05:05). This review, the skill writer and the cold reads come after.
+**Beside the run** (`spend.py` on the session's agents): the R-766 probe 245K (19:24 to 19:59 UTC on 2026-10-17), the planner 482K (20:01 to 20:33), the preparation worker 253K (00:25 to 00:46 on 2026-10-18) and the Fable review of the record 314K (00:26 to 00:41): 1.29M. The landing's routing wrote 399K (04:44 to 05:05). This review, the skill writer and the cold reads come after.
 
 ### 4. The tail
 
-- **The gather** (538K, 24 minutes) applied X, K and W in that order, by the new order rule (`ac74e11c4`); no rung declared `landsOnlyWith`, and no patch conflicted (`RECORD.md:20-31`). On the merged tree: 61 walk programs, 'OK (61 tests)', and 33 compiled `.test` files, 'OK (34 tests)' (`:35-43`). Its interaction checks found the rungs agree: X's conditional extension lets K's trait-type check accept `SkExtendsAccept`, and row 773 holds beside K's dotted-call check (`:45-47`). It opened rows 773 to 780, closed eight, and folded F-255 to F-257. Eleven of the records' ledger notes were refused (`:140-155`). Rows 779 and 780 went in twice, and the ledger was restored before any commit (`:55`).
+- **The gather** (538K, 24 minutes) applied X, K and W in that order, by the new order rule (`ac74e11c4`); no rung declared `landsOnlyWith`, and no patch conflicted (`RECORD.md:20-31`). On the merged tree: 61 walk programs, 'OK (61 tests)', and 33 compiled `.test` files, 'OK (34 tests)' (`:35-43`). Its interaction checks found the rungs agree: X's conditional extension lets K's trait-type check accept `SkExtendsAccept`, and R-773 holds beside K's dotted-call check (`:45-47`). It opened R-773, R-774, R-775, R-776, R-777, R-778, R-779, R-780, closed eight, and folded F-255 to F-257. Eleven of the records' ledger notes were refused (`:140-155`). R-779 and R-780 went in twice, and the ledger was restored before any commit (`:55`).
 - **The merged-diff review** (390K, 21 minutes): one blocking finding in rung X's code, the header checked under every condition, and four record corrections in `7d6c65881` (Part 2).
 - **The gate** (156K, 21 minutes), green on `632f73d60`:
   - `testFast` 2,054 tests in 54 suites, the compiler track 1,251 to 1,266;
@@ -123,7 +123,7 @@ As in `reviews/batch-16-review.md`: each rung's commit, its `REPORT.md` and `SKE
 
 ### The verdicts
 
-- **Rung X, conditional extension in the checker: in the spirit, with two choices where the text and the principles split** (below). P-151's last form is built in the checker, with its member half still open (row 773).
+- **Rung X, conditional extension in the checker: in the spirit, with two choices where the text and the principles split** (below). P-151's last form is built in the checker, with its member half still open (R-773).
 - **Rung K, the `where` conditions where they apply: in the spirit.** Five rows closed; one case left unread with no row.
 - **Rung W, a trait's generic method's bounds and the rule's name: in the spirit.** P-46, P-48 and P-74 now hold for a trait's generic dotted method.
 - **Two rulings, both upheld**: X's skeptic's contested fix, and the merged-diff review's blocking finding. No rung was refused, and none stopped.
@@ -133,12 +133,12 @@ As in `reviews/batch-16-review.md`: each rung's commit, its `REPORT.md` and `SKE
 **1. Rung X's question 2: a list of partially ordered elements has no order on the checker.**
 - What landed: `LexicographicOrder`'s element is bounded by `StandardTotalOrder`, and `List` and `PureList`'s `List` extend it under that condition, one entry. On the checker a list of `RR64`, `QQ` or `Range` values has no `<` and no `CMP` (Appendix I, "Conditional extension", `Specification/appendices/changes.tex:216-228`).
 - The text it departs from: a lexicographic order "may be partial or total depending on whether the ordering of the elements is partial or total" (`Specification/advanced-lib/algebraic-constraints.tex:519-522`); lists are compared "when ... their elements support these same comparison operators" (`Specification/basic/operators/opr-overview.tex:293-295`), which is now false on the checker for floats. The record's brief said that sentence holds after the change. X's skeptic found it false and named it in the Effect (`cfed7411b`).
-- How the principles split (the Fable judgement, part 2, entries 25 and 29): the team's earlier word is the text above; its later word, the incomplete advanced library, bounds the element of both lexicographic traits by a total order (`Library/incomplete/advanced/Fortress.PartialTotalOrders.fss:117-140`); the live library gave every list an order, and walk still does (row 774). The peers split too: Rust orders a vector partially over `PartialOrd`; Haskell and Scala order a sequence only over a total order; Swift gives arrays none.
+- How the principles split (the Fable judgement, part 2, entries 25 and 29): the team's earlier word is the text above; its later word, the incomplete advanced library, bounds the element of both lexicographic traits by a total order (`Library/incomplete/advanced/Fortress.PartialTotalOrders.fss:117-140`); the live library gave every list an order, and walk still does (R-774). The peers split too: Rust orders a vector partially over `PartialOrd`; Haskell and Scala order a sequence only over a total order; Swift gives arrays none.
 - It builds on item 43 (the tuple comparisons' way 1b, his answer pending; `PLAN.md:154`), which the record did not name.
 - **Was he told?** In part. The ask of 20:34 UTC on 2026-10-17 (22:34 his time) said "A partially ordered type such as `RR64` gets no order under conditional extension, with one `StandardTotalOrder` entry. That is the default, so you need not decide it", with no word that it departs from the text and none of item 43 (the session's transcript, line 36541; post-mortem part 2, entry 25). His reply at 00:26 UTC on 2026-10-18, "If Fable reviewed it, go for 18" (transcript line 36591), approved the launch with that default inside it. The Fable review of the record called the default right, reading it only through the record (`climb-batch-18-review.md`, section 1, question 2; part 2, entry 27). The landing report of 04:44 UTC did not name it. It is on no review list and in no review-queue item (Part 4).
 
 **2. Judge-review.1: an object's value parameters fall under a conditional extension's condition.**
-- What landed: the repair checks an object's value parameters with every condition, with the members (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala:225-229`, `:235`). So a parameter typed only under the condition is accepted, and the object can be made where the condition fails: row 773's hole, made at construction.
+- What landed: the repair checks an object's value parameters with every condition, with the members (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala:225-229`, `:235`). So a parameter typed only under the condition is accepted, and the object can be made where the condition fails: R-773's hole, made at construction.
 - The text: a non-transient value parameter is a field (`Specification/basic/objects.tex:271-272`), and P-151 puts the members under the condition; but the constructor's arrow holds at every instance (`objects.tex:204-206`). Nothing on record settles it (`JUDGE-review.md`, section 6).
 - The principles: the team's text points both ways; the peers P-151 names (Swift, Rust, Haskell) put a type's fields outside any conditional conformance, so they point to the header (Fable judgement, part 2, entry 29, whose default is the header, built in the rung that scopes the members).
 - **Was he told?** In part. The landing report of 04:44 UTC on 2026-10-18 (06:44 his time) said: "the batch took the default. They are checked with the members, so an object can be made where its condition fails ... it is yours to overrule". It did not say that nothing on record settles it or name the other way. It is on the review list with "Default, taken" (`PLAN.md:481`; review-queue item 177), and P-151's status in POSITIONS now reads "its default taken: with the members" (Part 4).
@@ -151,12 +151,12 @@ As in `reviews/batch-16-review.md`: each rung's commit, its `REPORT.md` and `SKE
 - In the specification: a revision box in "Where Clauses" (`Specification/basic/trait-parameters.tex:368-391`) and Appendix I's "Conditional extension" (`changes.tex:156-254`).
 - Tests: `CondExtendChecker`, `CondExtendInheritedMember`, `XXXCondExtendRefuseChecker`, `XXXCondExtendUnconditionalEntryChecker`, the repair's four, and `XXXConditionalExtensionTypeTestWalk`.
 
-**Standard 1.** The meaning of an `extends` entry's `where` clause was stated nowhere; the grammar only (`Specification-1.0-frozen/basic/traits.tex:83`). The box states it by P-151. Its departures, each stated in the Effect: question 2 (above); members callable where the condition fails (row 773); walk and the compiled run time read the extension at every instance (row 774); the code generator refuses a declaration's own `where` clause (row 701). The front matter's "where clauses and conditional extension" as not supported stays true (`Specification/fortress/preamble.tex:95`).
+**Standard 1.** The meaning of an `extends` entry's `where` clause was stated nowhere; the grammar only (`Specification-1.0-frozen/basic/traits.tex:83`). The box states it by P-151. Its departures, each stated in the Effect: question 2 (above); members callable where the condition fails (R-773); walk and the compiled run time read the extension at every instance (R-774); the code generator refuses a declaration's own `where` clause (R-701). The front matter's "where clauses and conditional extension" as not supported stays true (`Specification/fortress/preamble.tex:95`).
 
 **Standard 2.** The team meant the checker to read such clauses ("TODO: Extend to handle non-empty where clauses.", `TypeHierarchyChecker.scala:89` at `a874948ac`). The bound follows the team's advanced library. The element-wise `=` copies `LexicographicOrder`'s own body (`FortressLibrary.fss:2067-2069`). The team's sketch of conditional subtyping writes entries under boolean constraints and `where`-clause variables (`Specification-1.0-frozen/appendices/internal-document.tex:483-512`); the rung reads trait constraints only (call 7), and names the sketch in the Effect.
 
 **Standard 3.**
-- **P-151**: "is that type only where the condition holds" is built in the subtype relation; "its members are checked under the condition" is built, with row 773's hole, since a member so checked is not scoped to the condition (call 4). The curator's reading of 12:35 UTC on 2026-10-16, "the condition holds inside the declaration while its members and overrides are checked", is built as: the entry itself, the value parameters and the members under the condition; the header and the other entries without it (the skeptic's `bd18b6a47` and the repair).
+- **P-151**: "is that type only where the condition holds" is built in the subtype relation; "its members are checked under the condition" is built, with R-773's hole, since a member so checked is not scoped to the condition (call 4). The curator's reading of 12:35 UTC on 2026-10-16, "the condition holds inside the declaration while its members and overrides are checked", is built as: the entry itself, the value parameters and the members under the condition; the header and the other entries without it (the skeptic's `bd18b6a47` and the repair).
 - **P-151's "add nothing it did not"**: one declaration added, the element-wise `=` on `List` (call 6, the tuple-comparisons judgement's way 3). It keeps a list of pairs' `=` on the checker, which `NumberOrderListDeclarations.fss:48` uses. `PureList`'s `List` did not get it (X.worker.4).
 - **Calls 4 to 8**: built as the table below gives.
 - **P-148**: base 76.4 s, change 72.4 s, pass 76.5 s; the second pass is a fast path, since the profile showed 0.50 % (`REPORT.md` section 13, decision 4); the skeptic's pair 66.3 s and 67.1 s; tables and masked outputs equal (`RECORD.md:179`).
@@ -166,19 +166,19 @@ As in `reviews/batch-16-review.md`: each rung's commit, its `REPORT.md` and `SKE
 ### Rung K, `396e4ed8d`
 
 **What landed.**
-- Row 748: a dotted call's candidate whose `where` clause constrains its trait's or object's parameter is not applicable where the receiver's argument breaks it (`scala_src/typechecker/impls/Functionals.scala:973-1029`).
-- Row 749: a `where` clause's own variables are static parameters of the arrow, inferred at the call (`scala_src/useful/STypesUtil.scala:195-221`), and the solver fixes once a size that only the bounds name (`Formula.scala:649-656`, a file beyond the five named, reported).
-- Row 750: a trait's or object's own constraint is checked where its type is used (`TypeWellFormedChecker.scala:259-289`).
-- Rows 753 and 771: a `comprises` clause's type variable is bounded by its binding and the clause's constraints, at its opening and in the extender check (`TypeHierarchyChecker.scala:318-333`; `TypeAnalyzer.scala:870-875`, `:903-924` with the skeptic's `deabd50f6`).
-- Appendix I's "The traits that extend a closed trait", revised (`changes.tex:1585-1600`), and the gather's clause on row 778 (`:1617-1620`).
+- R-748: a dotted call's candidate whose `where` clause constrains its trait's or object's parameter is not applicable where the receiver's argument breaks it (`scala_src/typechecker/impls/Functionals.scala:973-1029`).
+- R-749: a `where` clause's own variables are static parameters of the arrow, inferred at the call (`scala_src/useful/STypesUtil.scala:195-221`), and the solver fixes once a size that only the bounds name (`Formula.scala:649-656`, a file beyond the five named, reported).
+- R-750: a trait's or object's own constraint is checked where its type is used (`TypeWellFormedChecker.scala:259-289`).
+- R-753 and R-771: a `comprises` clause's type variable is bounded by its binding and the clause's constraints, at its opening and in the extender check (`TypeHierarchyChecker.scala:318-333`; `TypeAnalyzer.scala:870-875`, `:903-924` with the skeptic's `deabd50f6`).
+- Appendix I's "The traits that extend a closed trait", revised (`changes.tex:1585-1600`), and the gather's clause on R-778 (`:1617-1620`).
 
-**Standard 1.** The rows follow "Where Clauses" (`trait-parameters.tex`), the where calculus's invocation rule and witnesses (`Specification/appendices/calculi/where/static.tex:241-257`, `:287-324`, `:399-410`) and "Trait Declarations" for the extender (`Specification/basic/traits.tex`). One departure is left unread without a word: a constraint whose bound names the method's own static parameters or a `where`-clause variable, at a dotted call or at a type's use, is accepted as on the base (`REPORT.md` section 9, decision 4; `SKEPTIC.md`, "The failure-mode question"). It has F-256's sentence and PLAN's line on `where` clauses, and no ledger row. Row 776's placement is the specification's silence; rows 777 and 778 are walk's.
+**Standard 1.** The rows follow "Where Clauses" (`trait-parameters.tex`), the where calculus's invocation rule and witnesses (`Specification/appendices/calculi/where/static.tex:241-257`, `:287-324`, `:399-410`) and "Trait Declarations" for the extender (`Specification/basic/traits.tex`). One departure is left unread without a word: a constraint whose bound names the method's own static parameters or a `where`-clause variable, at a dotted call or at a type's use, is accepted as on the base (`REPORT.md` section 9, decision 4; `SKEPTIC.md`, "The failure-mode question"). It has F-256's sentence and PLAN's line on `where` clauses, and no ledger row. R-776's placement is the specification's silence; R-777 and R-778 are walk's.
 
 **Standard 2.** The precedents: the fold that already checks a constraint on the declaration's own parameter (`STypesUtil.scala:189-204` at the base), `Functionals.scala:974-978`, `TypeHierarchyChecker.scala:420-421` and `atArgs`. The team's TODO on iterating the solver to a fixed point was respected: one solve, not a loop (decision 6).
 
 **Standard 3.**
 - **P-151**, "a method's `where` condition bounds its static parameters", with the coordinator's call on the peers' way (a method's condition on its trait's parameter checked at its calls): built.
-- **Call 3**: K took rows 748, 749, 750, 753 and 771, row 753 first.
+- **Call 3**: K took R-748, R-749, R-750, R-753 and R-771, R-753 first.
 - **Call 9**: the team's walk test `ProjectFortress/tests/GenericFnWithExcludes.fss:44`, `g(O, P)` with `P` a `Y[\2\]`, is refused by the checker as the text says, and walk runs it as the test expects (`RECORD.md:193`). It follows the text, against the team's own test, which only walk runs. It is in the record's calls, and on no review list.
 - **The guard**: no declaration of either library refused; `SumReduction`'s two conditions are reached by no dotted call with a `SumReduction` receiver (`RECORD.md:190`).
 - **P-148**: base 75.1 s, change 77.0 s (load 5.66), no pass, since the profile showed no sample in the added code; the skeptic's pair 65.9 s and 70.7 s (`RECORD.md:192`).
@@ -190,9 +190,9 @@ As in `reviews/batch-16-review.md`: each rung's commit, its `REPORT.md` and `SKE
 **What landed.**
 - Way A, the probe's patch as it was: walk reads a trait's generic method's bounds and coercion targets in the trait's method environment (`interpreter/evaluator/EvaluatorBase.java:491`, `:567`, `:646`, `:651`; `values/GenericMethod.java:106`), and `inferByUnification` keeps the team's read (`EvaluatorBase.java:886`).
 - The refusal of a pair read on its declared domains names its rule: "fails the Return Type Rule", "fails the Meet Rule", and the team's "fails because their parameter lists have the same types" (`values/OverloadedFunction.java:817-839`; F-257).
-- Two tests promoted, six rekeyed, four new; walk's box in `inference.tex` and Appendix I's "The inference of a call's static arguments" edited (`changes.tex:2268-2270`, `:2278-2288`); the gather's clause on rows 779 and 780 (`:2810-2815`).
+- Two tests promoted, six rekeyed, four new; walk's box in `inference.tex` and Appendix I's "The inference of a call's static arguments" edited (`changes.tex:2268-2270`, `:2278-2288`); the gather's clause on R-779 and R-780 (`:2810-2815`).
 
-**Standard 1.** `inference.tex:81-106`'s narrowest type and its rule that inference never instantiates at `BottomType` hold now for a trait's method; the rules are named as `overloading.tex:531-564` names them. Departures, recorded: rows 779 and 780; the old message for a pair not read on its declared domains (a varargs pair, lengths that differ; `RECORD.md:202`).
+**Standard 1.** `inference.tex:81-106`'s narrowest type and its rule that inference never instantiates at `BottomType` hold now for a trait's method; the rules are named as `overloading.tex:531-564` names them. Departures, recorded: R-779 and R-780; the old message for a pair not read on its declared domains (a varargs pair, lengths that differ; `RECORD.md:202`).
 
 **Standard 2.** The team kept the two environments apart ("not yet, it changes overloading semantics", `GenericMethod.java:92`). Way A leaves `getEvalEnv` alone (decision 2), so the separation stands. No team line changed (`git blame db8fecd22`; `RECORD.md:204`).
 
@@ -202,23 +202,23 @@ As in `reviews/batch-16-review.md`: each rung's commit, its `REPORT.md` and `SKE
 
 ### P-152, where it bears
 
-No rung touched rows 740 and 741. Rung W's message now calls row 740's pair "fails the Meet Rule" (its note refused, gather.1). The record put P-152's probe after the batch, the third deferral of a probe that needs no go and no answer (Fable judgement, section C, 4). It is now item 2 of D.2.
+No rung touched R-740 and R-741. Rung W's message now calls R-740's pair "fails the Meet Rule" (its note refused, gather.1). The record put P-152's probe after the batch, the third deferral of a probe that needs no go and no answer (Fable judgement, section C, 4). It is now item 2 of D.2.
 
 ### The record's questions and calls, against what landed
 
 | Question or call | Rung | Landed |
 |---|---|---|
-| Q1, item 60: way A | W | Built as the patch; rows 766 and 765 closed |
+| Q1, item 60: way A | W | Built as the patch; R-766 and R-765 closed |
 | Q2: one entry under `StandardTotalOrder` | X | Built; a list of partially ordered elements has no order on the checker; stated in Appendix I |
 | 1, way A's two lines as the probe left them | W | Built; `inferByUnification` unchanged |
 | 2, the message names the rule | W | Built, and for one branch more (decision 5) |
-| 3, conditional extension apart from the four rows, row 753 with K | X, K | Built |
-| 4, members checked under the condition, not scoped | X | Built; row 773 |
-| 5, walk's half waits | X | Built; row 774, `XXXConditionalExtensionTypeTestWalk` |
+| 3, conditional extension apart from the four rows, R-753 with K | X, K | Built |
+| 4, members checked under the condition, not scoped | X | Built; R-773 |
+| 5, walk's half waits | X | Built; R-774, `XXXConditionalExtensionTypeTestWalk` |
 | 6, an element-wise `=` on `List` | X | Built on `List`; not on `PureList` (X.worker.4) |
 | 7, only a clause of constraints alone is conditional | X | Built, by one predicate (decision 3) |
 | 8, the team's comment at `:3232` removed | X | Built (`:3231` on the base) |
-| 9, row 749 refuses the team's walk test's `g(O, P)` | K | Built; walk still runs it |
+| 9, R-749 refuses the team's walk test's `g(O, P)` | K | Built; walk still runs it |
 
 ### The global questions
 
@@ -227,7 +227,7 @@ No rung touched rows 740 and 741. Rung W's message now calls row 740's pair "fai
   - "`opr-overview.tex:293-295` ... holds for the checker after your change" (`CLIMB-BATCH-18.md:160`): false for lists of floats;
   - the brief's "check the declaration with them holding" (`:126`): read whole, it is the defect that the skeptic and the review found in two steps;
   - the cost, about 4.0M: 5.13M;
-  - the ruling's contract test, keyed from the base: the base accepts it (row 781).
+  - the ruling's contract test, keyed from the base: the base accepts it (R-781).
 - **Built twice: no.** The review's check 1.
 - **The library's way:** yes for each, with the precedents above.
 - **Together:** X and K share `TypeAnalyzer.scala` and `TypeWellFormedChecker.scala` in different declarations, as planned, and meet in K's trait-type check reading X's analyzer. That is the cross-rung face of the blocking finding; the repair gives K's check the header's analyzer, and K's code is unchanged (`JUDGE-review.md` section 4).
@@ -236,7 +236,7 @@ No rung touched rows 740 and 741. Rung W's message now calls row 740's pair "fai
 
 Ranked by what they cost or risk next, each with its home.
 
-1. **Question 2 is his and is on no list.** It departs from the text and the principles split, he was told it was not his, and no entry or queue item holds it. Row 774, walk's half, still stands in PLAN's item 17 as a batch 19 candidate (`PLAN.md:57`), which would carry the default into walk's values under the standing go (Fable judgement, section C, 1). Home: an entry under "Climb batch 18, listed for his review" and a queue item, with item 43 beside it; row 774's line in item 17 marked held until he answers.
+1. **Question 2 is his and is on no list.** It departs from the text and the principles split, he was told it was not his, and no entry or queue item holds it. R-774, walk's half, still stands in PLAN's item 17 as a batch 19 candidate (`PLAN.md:57`), which would carry the default into walk's values under the standing go (Fable judgement, section C, 1). Home: an entry under "Climb batch 18, listed for his review" and a queue item, with item 43 beside it; R-774's line in item 17 marked held until he answers.
 2. **POSITIONS records a default he did not give.** P-151's status says "where an object's value parameters fall under the condition (judge-review.1 of climb batch 18, its default taken: with the members)" (`POSITIONS.md:65`). POSITIONS holds his decisions; the Fable judgement's default is the other way. Home: P-151's "Still to build" names the open question without a default, through `record.py`; item 177 keeps the landed state.
 3. **The record's calls 1 to 9 and its "Points the batch lists for you, not questions" have no entry** (`CLIMB-BATCH-18.md:59-79`). This is batch 16's finding 4 again. Home: one entry, "Calls and points of climb batch 18, for his sight", default as landed.
 4. **The header defect was seen by reading and passed on.** X's judge noted that the `excludes` and `comprises` clauses were checked under every condition, and neither ruled nor measured it (X.judge.2). It surfaced at the review and cost the review's judge, the repair and a second gate: 0.77M and 51 minutes. Home: the manual, "Judge". Proposed (mine): a judge that finds by reading a defect of the contested fix's own shape, in the rung's own declarations, orders it into a repair round of the rung, test first, before the gather.
@@ -244,8 +244,8 @@ Ranked by what they cost or risk next, each with its home.
 6. **The skill writer's pass and the cold reads have not run for this batch** (Part 3); batch 17's writer ran before its review, and two of that review's points still stand false in the skill.
 7. **Two defaults cannot be carried out.** gather.1 and gather.3 say "Default: the coordinator's hand edit ... it cannot be carried out, since `ledger.py` is the ledger's only writer" (`PLAN.md:490`, `:492`). Review-queue item 165 is in its sixth batch. Proposed (mine): `ledger.py` gains a command that rewrites an open row's claim, with the old claim kept in the history file, as `close --claim` does for a close.
 8. **The second gate ran walk's suites again on code that walk runs unchanged.** The repair changed one Scala file of the checker; by the manual's rule the whole gate runs again (`climb-batch-workflow.md:197`). Walk switches the checker off (`fortress-repo` skill, "The phases"), and `testSystem` and `testSpecData` run under walk alone (`SpecDataJUTest.java`, `interpreterPhaseOrder` with the compiled desugaring off), so neither could move; about 4 of the gate's 18 minutes. Proposed (mine): after a repair of the checker alone, the gate runs `testFast`, the atomic runs, the ladder and the two stages.
-9. **Item 43's line still gives row 634 as its home** (`PLAN.md:154`), and row 634 is closed; rung X's bound rests on item 43's way. Home: item 43's line, with question 2's entry.
-10. **X.skeptic.2, row 775, has no default** (`PLAN.md:487`). Proposed (mine): the row stays open as a candidate of a later checker rung, where item 17 already lists it.
+9. **Item 43's line still gives R-634 as its home** (`PLAN.md:154`), and R-634 is closed; rung X's bound rests on item 43's way. Home: item 43's line, with question 2's entry.
+10. **X.skeptic.2, R-775, has no default** (`PLAN.md:487`). Proposed (mine): the row stays open as a candidate of a later checker rung, where item 17 already lists it.
 11. **The microGPT lines name no program** (section 5). Proposed (mine): the commit stage's `sed` writes each file's name into its line.
 
 ## Part 2. Did the practice hold
@@ -281,7 +281,7 @@ No miss of order, as in batches 11 to 17. One test was too weak: `XXXCondExtendR
 
 - **The finding.** After `bd18b6a47`, `TypeWellFormedChecker`'s trait and object cases still checked the static parameters, the declaration's own `where` clause, its `throws` clause and contract, and its `excludes` and `comprises` clauses with every condition holding. The review ran three programs that the base refuses, 'Ill-formed type: W[\E\] ... does not satisfy the corresponding bound Shows.', and that main accepted (`JUDGE-review.md` section 2). K's own-constraint check reads the same analyzer.
 - **The repair** (377K, 22 minutes), test first: five expected failures red on main, 'Tests run: 5, Failures: 5'; after the edit, four green and the contract's still red (`REPAIR-review.md` section 1).
-- **Its one deviation, and why it was right.** The ruling keyed the contract test from the base, which "refuses each for the reason the text gives". The base accepts it: the disambiguator drops every trait's and object's `throws` clause and contract (`compiler/disambiguator/TypeDisambiguator.java:112-113`, `:137-138`), as the team's own lines did, so neither path checks or evaluates them. The repair committed no red test and no edit that no program can observe, and filed row 781 (`REPAIR-review.md` section 2). The ruling's premise was not checked against a run.
+- **Its one deviation, and why it was right.** The ruling keyed the contract test from the base, which "refuses each for the reason the text gives". The base accepts it: the disambiguator drops every trait's and object's `throws` clause and contract (`compiler/disambiguator/TypeDisambiguator.java:112-113`, `:137-138`), as the team's own lines did, so neither path checks or evaluates them. The repair committed no red test and no edit that no program can observe, and filed R-781 (`REPAIR-review.md` section 2). The ruling's premise was not checked against a run.
 - **The gate ran again**, as the manual asks after a code repair; it measured the merged tree green (section 4).
 - **The cost**: the review's judge, the repair and the second gate, 0.77M and 51 minutes (03:46 to 04:37 UTC, the second gate's 18 among them).
 
@@ -338,11 +338,11 @@ No miss of order, as in batches 11 to 17. One test was too weak: `XXXCondExtendR
 
 ### Batch 17's findings, a batch later
 
-1. **Row 766**: repaired by rung W (`5262a2412`); review-queue item 173 settled.
+1. **R-766**: repaired by rung W (`5262a2412`); review-queue item 173 settled.
 2. **The gather's order**: the rule fixed before this batch (`ac74e11c4`) and applied here; item 174 now says he has not answered it (`c34bfb465`).
 3. **Walk's message**: built by rung W.
-4. **Row 759 in the specification**: still named nowhere (`grep row~759 Specification/` prints nothing); a text fix waiting in item 17's list.
-5. **P-45's "Built"**: narrowed; its "Not built" now names F-26, row 539, rows 779 and 780, and rows 740 and 741.
+4. **R-759 in the specification**: still named nowhere (`grep row~759 Specification/` prints nothing); a text fix waiting in item 17's list.
+5. **P-45's "Built"**: narrowed; its "Not built" now names F-26, R-539, R-779 and R-780, and R-740 and R-741.
 6. **P-151's `AnyList`**: review-queue item 188 (`c34bfb465`), P-151's sentence waiting on his yes.
 7. **Minor**: the comment at `:3232` removed by rung X; `ownGeneric`'s comment still stands (gather.2, item 186); `XXXExpectedTypeFixRungT.fss` line 1 still a record pointer (`PLAN.md:182`).
 
@@ -361,13 +361,13 @@ Found inside the batch:
   - 531, the record's "holds for the checker" of `opr-overview.tex:293-295`, and X's report's "none" (`cfed7411b`, skeptic X);
   - 532, X's report, sections 1 and 10 (skeptic X);
   - 533, K's report on `openWhereSizes`, and a precedent's line (`ae1aecdcd`, skeptic K);
-  - 534, W's record: row 779's claim, rows 713 and 539 left out, F-253's text, a citation (`eb5a6a73d`, `f3c031c47`, skeptic W);
-  - 535, the gather's copy of X's revival change, F-256's count sentence, row 773's note, two citations (`7d6c65881`, the review);
-  - 536, the review's judge's premise that the base refuses the contract test (the repair; row 781).
+  - 534, W's record: R-779's claim, R-713 and R-539 left out, F-253's text, a citation (`eb5a6a73d`, `f3c031c47`, skeptic W);
+  - 535, the gather's copy of X's revival change, F-256's count sentence, R-773's note, two citations (`7d6c65881`, the review);
+  - 536, the review's judge's premise that the base refuses the contract test (the repair; R-781).
 - **A new rule's effect elsewhere:**
   - 537, W's rule names reach a generic-beside-plain pair the brief did not name (worker W, reported);
   - 538, K's trait-type check under X's analyzer, the cross-rung face of 528 (the review).
-- **The team's code, found by the rungs:** 539, rows 775 (skeptic X), 776 and 777 (K), 778 (skeptic K), 779 (W), 780 (skeptic W), 781 (the repair).
+- **The team's code, found by the rungs:** 539, R-775 (skeptic X), 776 and 777 (K), 778 (skeptic K), 779 (W), 780 (skeptic W), 781 (the repair).
 - **Form:** 540, two skeptics' first commits carry the session's footer, not the skill's (X `37f5f8c84`, W `b03b77e8b`; their own notes).
 - **Process:**
   - 541, three report writes refused (by design);
@@ -375,37 +375,37 @@ Found inside the batch:
 
 Found by this review: 543 to 553, findings 1 to 11 above.
 
-**Against the earlier notes.** 17 found inside the batch (526 to 542), 5.7 a rung, against batch 16's 4.3. The skeptics found three of the four defects; the review found the fourth, which X's judge had seen by reading. No test-first miss. Landed: no wrong value is known. The known costs are rows 773 and 774, the unread case of finding 5, and the false sentences.
+**Against the earlier notes.** 17 found inside the batch (526 to 542), 5.7 a rung, against batch 16's 4.3. The skeptics found three of the four defects; the review found the fourth, which X's judge had seen by reading. No test-first miss. Landed: no wrong value is known. The known costs are R-773 and R-774, the unread case of finding 5, and the false sentences.
 
 ## Part 3. Skill sentences the batch made false
 
 For the skill writer, with the record's revival-change material (`compile-ladder/climb-batch-18/RECORD.md`, "Revival changes, for the skill writer", `:238-295`, and its correction paragraph at `:250`). Every line below is of `.claude/skills/fortress-repo/`, under `references/` but for `SKILL.md`; no commit has changed the skills since `0707ac9ac`.
 
 **Made false by batch 18:**
-1. **`revival-changes.md:148`**, its last sentence (rung W): "A generic method that a trait declares is still instantiated without coercion and without its bound (ledger row 766)." Walk now reads such a method's bounds and coercion targets in the trait's method environment (F-253; `TraitGenericMethodInference`).
-2. **`revival-changes.md:189-192`** (rung K): "Four cases are not built yet:" with row 748 (`:190`), row 749, "it refuses every call" (`:191`), and row 750 (`:192`). All three are built; only `:193`, row 470, stands. The case K left unread goes in their place: a constraint whose bound names the method's own static parameters or a `where`-clause variable, at a dotted call or at a type's use (F-256), with walk's row 777 beside it.
-3. **`revival-changes.md:217`** (rung K): "the argument takes the listed type at a type of its own, bounded as the binding is". It is now bounded by the binding and by the clause's constraints on the variable, and a bound that names the variable names it opened (F-256; row 771, `deabd50f6`).
-4. **`revival-changes.md:220`** (rung K): "the checker and walk read the extenders at every type of a bounded variable (ledger rows 753 and 754)". The checker's half is fixed (row 753); walk's, row 754, stands; row 778 is a new walk departure of the same clause.
-5. **`compiler.md:39`** (rung X and the repair): "It also refuses a function, object or trait declaration with a `where` clause or a contract (`requires`, `ensures`, `invariant`)." The code generator compiles a declaration whose `extends` entry carries a `where` clause (X.worker.5; F-181; `CondExtendInheritedMember`, 'run ... PASS'), and it never sees a trait's or an object's contract, which the disambiguator drops (row 781; `object V(x: ZZ32) requires { x > 0 }` compiles, and its run prints `made`, `REPAIR-review.md` section 2). The contract half was false before the batch; the repair measured it.
-6. **`revival-changes.md:222`** (rung X): "the code generator does not compile a trait with a `where` clause (ledger row 701)". True of a trait's own clause, as `AnyList`'s is; false of a trait whose `extends` entry carries one. "with a `where` clause of its own" makes it true.
+1. **`revival-changes.md:148`**, its last sentence (rung W): "A generic method that a trait declares is still instantiated without coercion and without its bound (ledger R-766)." Walk now reads such a method's bounds and coercion targets in the trait's method environment (F-253; `TraitGenericMethodInference`).
+2. **`revival-changes.md:189-192`** (rung K): "Four cases are not built yet:" with R-748 (`:190`), R-749, "it refuses every call" (`:191`), and R-750 (`:192`). All three are built; only `:193`, R-470, stands. The case K left unread goes in their place: a constraint whose bound names the method's own static parameters or a `where`-clause variable, at a dotted call or at a type's use (F-256), with walk's R-777 beside it.
+3. **`revival-changes.md:217`** (rung K): "the argument takes the listed type at a type of its own, bounded as the binding is". It is now bounded by the binding and by the clause's constraints on the variable, and a bound that names the variable names it opened (F-256; R-771, `deabd50f6`).
+4. **`revival-changes.md:220`** (rung K): "the checker and walk read the extenders at every type of a bounded variable (ledger R-753 and R-754)". The checker's half is fixed (R-753); walk's, R-754, stands; R-778 is a new walk departure of the same clause.
+5. **`compiler.md:39`** (rung X and the repair): "It also refuses a function, object or trait declaration with a `where` clause or a contract (`requires`, `ensures`, `invariant`)." The code generator compiles a declaration whose `extends` entry carries a `where` clause (X.worker.5; F-181; `CondExtendInheritedMember`, 'run ... PASS'), and it never sees a trait's or an object's contract, which the disambiguator drops (R-781; `object V(x: ZZ32) requires { x > 0 }` compiles, and its run prints `made`, `REPAIR-review.md` section 2). The contract half was false before the batch; the repair measured it.
+6. **`revival-changes.md:222`** (rung X): "the code generator does not compile a trait with a `where` clause (ledger R-701)". True of a trait's own clause, as `AnyList`'s is; false of a trait whose `extends` entry carries one. "with a `where` clause of its own" makes it true.
 
 **Not false, but now incomplete:**
-- **`revival-changes.md:46`** (rung W): "In four cases, walk or the checker departs from these rules". Rows 779 and 780 are two more, for generic functional methods. The resolution may name the rules' messages (F-257).
-- **Conditional extension** has no sentence in the skill. X's revival change is the material, as the review's correction paragraph amends it. `interpreter.md:45` ("a generic trait or object that extends a type under a `where` clause") stays true, since walk reads the extension at every instance (row 774).
+- **`revival-changes.md:46`** (rung W): "In four cases, walk or the checker departs from these rules". R-779 and R-780 are two more, for generic functional methods. The resolution may name the rules' messages (F-257).
+- **Conditional extension** has no sentence in the skill. X's revival change is the material, as the review's correction paragraph amends it. `interpreter.md:45` ("a generic trait or object that extends a type under a `where` clause") stays true, since walk reads the extension at every instance (R-774).
 - **`compiler.md:125`**, "about 1.5 minutes": the stage took 66 s to 77 s in this batch and 76 s at batch 17's gate. The batch did not change it; the writer may round it.
 
 **Checked and not false:** `SKILL.md:126` (some cases still take `Bottom` under walk); `revival-changes.md:139-142`; `:228` (the tuples' `StandardPartialOrder` bound, which rung X did not touch); `:321` (the comment X removed is quoted as the original); `tests-writing.md:44`; for rung W, no file outside `OverloadedFunction.java` held the old message (`rung-walk-trait-method-bounds/SKEPTIC.md` section 1, item 10).
 
 **Batch 17's review, against the writer's commit `0707ac9ac`.** That review named no sentence of a skill: its brief did not ask for them (post-mortem part 2, entry 13), and its findings cite FACTS, POSITIONS, the specification and the code. Its points that bear on a skill sentence:
-- **Finding 1, row 766**: `revival-changes.md:148` names it. Fixed by `0707ac9ac`; false again since rung W (item 1 above).
-- **Finding 4, row 759**: `revival-changes.md:50` names it. Fixed by `0707ac9ac`.
+- **Finding 1, R-766**: `revival-changes.md:148` names it. Fixed by `0707ac9ac`; false again since rung W (item 1 above).
+- **Finding 4, R-759**: `revival-changes.md:50` names it. Fixed by `0707ac9ac`.
 - **Finding 5, P-45's "Built" claims more than rung G built**: `revival-changes.md:46`, "walk reads every pair of generic declarations on the declared domains, each over its own instances", and `interpreter.md:38`, "It reads every pair of generic declarations on their declared domains, each over its own instances". **Not fixed**: `0707ac9ac` wrote both. Walk reads pairs of functions so; a functional method of a generic trait or object is still compared on the instance a call makes (F-26; F-252's limits), as P-45's "Not built" now says.
 - **Section 1, rung W, "The declared-domain comparison is partial: it applies only where exactly one domain lies inside the other"**: `revival-changes.md:148`, "It chooses such a method against the set's other methods on its declared domain". **Not fixed**: only where exactly one of the two declared domains lies inside the other (F-26, F-253).
 - **Finding 3, walk's message**: no sentence claimed it current; `0707ac9ac` moved it to the original (`:45`). Nothing false; rung W built the message.
 - **Finding 6, P-151's `AnyList`**: `revival-changes.md:217`, "`AnyList`'s `addLeft` and `addRight` are written with `||`", true as built.
-- **Section 4's library and checker changes** (the generic `distribute`, `embiggen`, a constraint as a bound, rows 737, 738 and 739): `:97`, `:189`, `:322`, `:328`, `:336` state them as built.
+- **Section 4's library and checker changes** (the generic `distribute`, `embiggen`, a constraint as a bound, R-737, R-738 and R-739): `:97`, `:189`, `:322`, `:328`, `:336` state them as built.
 
-Outside the skills: row 701's claim (X.worker.5) and row 539's claim (gather.3), which no command can rewrite while the rows are open.
+Outside the skills: R-701's claim (X.worker.5) and R-539's claim (gather.3), which no command can rewrite while the rows are open.
 
 ## Part 4. Routing
 
@@ -418,21 +418,21 @@ All 18 are in PLAN under "Climb batch 18, listed for his review", as 14 entries 
 - **X.judge.2 and review.1** (the header): item 176, default as repaired. Sound.
 - **judge-review.1** (the value parameters): item 177, "Default, taken". Sound on the list; P-151 should not carry the default (finding 2).
 - **X.worker.2** (members scoped): item 178, a PLAN line in item 17. Sound.
-- **X.worker.1 with X.skeptic.3** (row 773's test pair): item 179. Sound.
-- **X.worker.3** (a compile after a typecheck): item 180, row 757. Sound.
+- **X.worker.1 with X.skeptic.3** (R-773's test pair): item 179. Sound.
+- **X.worker.3** (a compile after a typecheck): item 180, R-757. Sound.
 - **X.worker.4** (`PureList`'s `=`): item 181. Sound.
-- **X.worker.5** (row 701's claim): item 182; F-181 rewritten by `9332e8ec0` says what is measured. The claim stays false.
-- **X.skeptic.2** (row 775): item 183, "No default on record, so none is taken". **Missing: a default** (finding 10).
+- **X.worker.5** (R-701's claim): item 182; F-181 rewritten by `9332e8ec0` says what is measured. The claim stays false.
+- **X.skeptic.2** (R-775): item 183, "No default on record, so none is taken". **Missing: a default** (finding 10).
 - **X.skeptic.3**: spread over the four entries above. Sound.
 - **K.worker.1** (a memo for P-148's pass): item 184, default no memo. Sound.
 - **W.worker.1 and W.skeptic.1** (`XXXGenericBesidePlainReturnRule`): item 185. Sound.
-- **gather.1** (eleven notes): item 165. **Its default cannot be carried out** (finding 7). Two of the notes carry facts that no other home holds: row 470's (a call that writes its static arguments clears the `where`-clause variables, so their constraints go unchecked, `RECORD.md:143`) and row 701's compile stop (`:144`).
+- **gather.1** (eleven notes): item 165. **Its default cannot be carried out** (finding 7). Two of the notes carry facts that no other home holds: R-470's (a call that writes its static arguments clears the `where`-clause variables, so their constraints go unchecked, `RECORD.md:143`) and R-701's compile stop (`:144`).
 - **gather.2** (`ownGeneric`'s comment): item 186. Sound.
-- **gather.3** (row 539's claim): item 187. **Its default cannot be carried out** (finding 7).
+- **gather.3** (R-539's claim): item 187. **Its default cannot be carried out** (finding 7).
 
 ### New rows
 
-- **773 to 781**: each in PLAN's item 17 (`PLAN.md:57-59`): 773 and 774 as the record's items for batch 19, 775, 776 and 781 among the checker's rows, 777 to 780 among walk's. **Missing: row 774 marked held** until question 2 is answered (finding 1).
+- **773 to 781**: each in PLAN's item 17 (`PLAN.md:57-59`): 773 and 774 as the record's items for batch 19, 775, 776 and 781 among the checker's rows, 777 to 780 among walk's. **Missing: R-774 marked held** until question 2 is answered (finding 1).
 - **The eight closed rows**: settled by F-255 (634), F-256 (748, 749, 750, 753, 771) and F-253 (765, 766).
 - **No row**: K's unread constraint case (finding 5).
 
@@ -440,8 +440,8 @@ All 18 are in PLAN under "Climb batch 18, listed for his review", as 14 entries 
 
 - **Question 2** (`CLIMB-BATCH-18.md:57`): no entry and no queue item (finding 1).
 - **Question 1, item 60**: settled at its default by rung W; PLAN-history and item 173. Sound.
-- **The coordinator's calls 1 to 9** (`:59-71`) and **the points for his sight** (`:73-79`): no entry (finding 3). Call 4 is covered by X.worker.2's entry, call 5 by item 17's line on row 774, and call 6's gap by X.worker.4's; calls 1, 2, 3, 7, 8 and 9 and the points have none. Call 9, the checker refusing the team's walk test's call, is the one a reader would want to see.
-- **Item 43** (`PLAN.md:154`): its line still names row 634 as open (finding 9).
+- **The coordinator's calls 1 to 9** (`:59-71`) and **the points for his sight** (`:73-79`): no entry (finding 3). Call 4 is covered by X.worker.2's entry, call 5 by item 17's line on R-774, and call 6's gap by X.worker.4's; calls 1, 2, 3, 7, 8 and 9 and the points have none. Call 9, the checker refusing the team's walk test's call, is the one a reader would want to see.
+- **Item 43** (`PLAN.md:154`): its line still names R-634 as open (finding 9).
 
 ### Answered, stale or overlong in the record
 
@@ -461,9 +461,9 @@ All 18 are in PLAN under "Climb batch 18, listed for his review", as 14 entries 
 
 In the order they need you, each with its default:
 
-1. **A list of floats, rationals or ranges has no `<` on the checker since rung X (question 2), against the specification's sentence that lists compare where their elements do.** Item 43's tuple bound is beside it. Default: as landed; walk's half (row 774) waits for your answer.
+1. **A list of floats, rationals or ranges has no `<` on the checker since rung X (question 2), against the specification's sentence that lists compare where their elements do.** Item 43's tuple bound is beside it. Default: as landed; walk's half (R-774) waits for your answer.
 2. **An object's value parameters are checked as if a conditional extension's condition held, so the object can be made where the condition fails (judge-review.1).** Default, the Fable judgement's: check them with the header, in the rung that scopes the members; as landed until then.
-3. **A member of a conditional extension stays callable where the condition fails (row 773).** Default: scope members to the condition in a later batch.
+3. **A member of a conditional extension stays callable where the condition fails (R-773).** Default: scope members to the condition in a later batch.
 4. **A conditional entry's condition holds in that entry and the members only, not in the other entries or the header (items 175 and 176).** Default: as ruled and repaired.
 5. **The coordinator's nine calls and the batch's points, for your sight**, among them the checker now refusing the call `g(O, P)` that the team's walk test runs (call 9), and team lines changed in `LexicographicOrder`, `List` and `PureList`. Default: as landed.
 

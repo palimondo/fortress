@@ -177,7 +177,7 @@ ed('strexcl', FLI, '''trait String extends { StandardTotalOrder[\\String\\], Zer
 ed('strexcl', FL, '''             excludes {Number, Char, AnyMultiplicativeRing, AnyList}
 ''', '''             excludes {Number, Char, AnyMultiplicativeRing}
 ''')
-# --- row 731: the static argument written, the library's own way (SUM[\\T\\] at fss:2553; Format.fss:438)
+# --- R-731: the static argument written, the library's own way (SUM[\\T\\] at fss:2553; Format.fss:438)
 ed('min731', FL, '''        n = BIG MIN[i <- self.indices, self[i]=c] i
         self[ 0#n ]
 ''', '''        n = BIG MIN[\\ZZ32\\][i <- self.indices, self[i]=c] i

@@ -15,13 +15,13 @@ Weight none. The entry is unchanged and the gate's figures stand.
 New: "no coercion from a numeral into the type parameter `T` itself can be declared, since such a coercion is refused as a cyclic hierarchy". The ground gave the two fixes. The writer made both: "the type parameter `T`", and "generic" dropped. It grows by 5, the clause that the change owes.
 
 ### C3, F-79: pass
-Kept. The ground says that the entry need not carry row 442's prelude half.
+Kept. The ground says that the entry need not carry R-442's prelude half.
 
 ### C4, F-112: pass
 Kept, as the ground gives.
 
 ### C5, F-118: pass
-New: "becomes its default through that type's own coercion, which the checker inserts (`Functionals.scala`, `defaultNumeral`); only a numeral that the checker leaves without a coercion reaches the code generator's fallback, a `ZZ32`, `ZZ64` or `ZZ` by exact bit length (`CodeGen.java`, `forIntLiteralExpr`), and which numerals do is not measured." This is what the ground holds: correction B, and section 1, item 3. `Functionals.scala:1027-1028` was read: `defaultNumeral` converts through `numeralInto`. The cuts that offset the growth are row 328's leftover and a parenthesis that F-341 holds, and the provenance line names both.
+New: "becomes its default through that type's own coercion, which the checker inserts (`Functionals.scala`, `defaultNumeral`); only a numeral that the checker leaves without a coercion reaches the code generator's fallback, a `ZZ32`, `ZZ64` or `ZZ` by exact bit length (`CodeGen.java`, `forIntLiteralExpr`), and which numerals do is not measured." This is what the ground holds: correction B, and section 1, item 3. `Functionals.scala:1027-1028` was read: `defaultNumeral` converts through `numeralInto`. The cuts that offset the growth are R-328's leftover and a parenthesis that F-341 holds, and the provenance line names both.
 
 ### C6, F-168; C7, F-169; C8, F-173; C9, F-175: pass
 Each is kept, as its ground gives.
@@ -36,9 +36,9 @@ New: "That no overload can tell the two exponents apart is by reading." This sco
 Each is kept. No sentence of F-340 is past 600 characters.
 
 ### C14, F-341: fail (form)
-- Passage: "(row 973; no test pins it)". The old text was "(row 973; a walk program on climb batch 29b's merged tree printed 'h = 0.5: false', no test pins it)".
+- Passage: "(R-973; no test pins it)". The old text was "(R-973; a walk program on climb batch 29b's merged tree printed 'h = 0.5: false', no test pins it)".
 - Source: the brief's rule of form, "the commit or the code state that bounds a one-time measurement stays in the entry ... A change that drops either fails form". `h = 0.5` being `false` was seen once, and no test pins it. F-341's history block of 00:31Z names that tree as "climb batch 29b's merged tree at 17e93a7da8". The batch's name goes to the history, but the code state is the only bound of the observation, and the change dropped it. The entry now gives no kind of evidence for the claim (`record.md`, "What an entry is": "whether it was observed").
-- Correction: "(row 973; observed once at `17e93a7da8`, no test pins it)".
+- Correction: "(R-973; observed once at `17e93a7da8`, no test pins it)".
 
 ### C15, F-342: fail (form)
 - Passage: the entry's second sentence, 1,048 characters, "Where no place's type has a coercion from the numeral's type (an untyped binding, ... (`scala_src/typechecker/staticenv/KindEnv.scala`, `getType`)."
@@ -53,10 +53,10 @@ Each is kept. No sentence of F-340 is past 600 characters.
 ### C17, F-346: pass
 - New title: "Under walk the library's `=` and `=/=` over `Any` meet a numeral at its default, so a number and a numeral of one value answer both as if the values differed."
 - New body: "Under walk `u = 0` is `false` and `u =/= 0` is `true` ..., and so are `q = 0.5` and `q =/= 0.5` ...; So walk's `=/=` stays `NOT (e = e')`."
-- This is the ground: rows 966 and 973 as rewritten. The `opr-overview.tex` clause goes with the old title, as the ground says.
+- This is the ground: R-966 and R-973 as rewritten. The `opr-overview.tex` clause goes with the old title, as the ground says.
 
 ### C18, F-347: pass
-- The title is limited to "whose type names no type parameter", which is row 957's case, as the ground asks.
+- The title is limited to "whose type names no type parameter", which is R-957's case, as the ground asks.
 - The spawn sentence is widened to the parallelism analyzer's rule. `ParallelismAnalyzer.java:44` was read: `ARG_THRESHOLD = 2`.
 - The workaround stays, as what the fact means for a worker.
 - The method names that were cut are in `rung-static-numerals/REPORT.md` section 1, at lines 30, 54 and 58. The net growth is less than the widened clause.
@@ -75,13 +75,13 @@ The title now reads "at each number type", as the ground asks.
 - The count is bounded to its one `javap` reading, "before `nativeHelpers/simpleIntLiteralArith.java` was deleted".
 
 ### C22, F-128: pass
-New: "a coercion with its own static parameter, unless it is a numeral coercion (row 513)". This is the claim of row 513 as rewritten.
+New: "a coercion with its own static parameter, unless it is a numeral coercion (R-513)". This is the claim of R-513 as rewritten.
 
 ### C23, F-129: fail (fidelity; form)
 - Passage: "or, beyond 31 bits, `FZZ32.makeSize` of its digits, which raises 'Not in range for ZZ32' (`runtimeSystem/MethodInstantiater.java:225-237`, by reading)".
-- Fidelity: "raises" leaves out what row 962 and F-140 state about this raise: it is a `java.lang.Error`, at run time, "which no `catch` sees". A reader can take it for a Fortress exception that a `catch` handles. The code agrees with the row: `FZZ32.java:26-30` has `throw new Error("Not in range for ZZ32: " + s)`.
-- Form: the ground's clause is "the class loader stamps it as a `ZZ32`, `FZZ32.make` of an `int`, or `FZZ32.makeSize` of its digits beyond 31 bits". The raise clause is more than the change owes. It grows an entry already past 600, by +162, and it restates row 962 and F-140 without a pointer to either (question 5).
-- Correction: "..., or, beyond 31 bits, `FZZ32.makeSize` of its digits, a `java.lang.Error` at run time (row 962) (`runtimeSystem/MethodInstantiater.java:225-237`, by reading)". The other way is to drop the raise clause and keep "(row 962)".
+- Fidelity: "raises" leaves out what R-962 and F-140 state about this raise: it is a `java.lang.Error`, at run time, "which no `catch` sees". A reader can take it for a Fortress exception that a `catch` handles. The code agrees with the row: `FZZ32.java:26-30` has `throw new Error("Not in range for ZZ32: " + s)`.
+- Form: the ground's clause is "the class loader stamps it as a `ZZ32`, `FZZ32.make` of an `int`, or `FZZ32.makeSize` of its digits beyond 31 bits". The raise clause is more than the change owes. It grows an entry already past 600, by +162, and it restates R-962 and F-140 without a pointer to either (question 5).
+- Correction: "..., or, beyond 31 bits, `FZZ32.makeSize` of its digits, a `java.lang.Error` at run time (R-962) (`runtimeSystem/MethodInstantiater.java:225-237`, by reading)". The other way is to drop the raise clause and keep "(R-962)".
 
 ### C24, F-240's history: pass
 The note gives 00:12:52 and 00:13:09 and the understated start load. Its provenance line says that the figures and sentences are unchanged.
@@ -121,16 +121,16 @@ For F-285, the writer re-anchored seven citations of `FortressLibrary.fss` beyon
 - Where it applies: the clause cut is the one that the record names for this workflow ("P-174 rules the second out ... The record writer brings P-173 in line", `CLIMB-BATCH-29b.md:412`). The review's correction A names it too. Under P-174, a numeral type is written only as a parameter's type, and the patch refuses a binding at one. The words-subset check passes for this cut-only line.
 
 ### C52, P-174: fail (fidelity)
-- Before: "Rows 969 and 970 hold the tree's run-time numeral with its four numbers as fields."
-- After: "Rows 960 and 974 hold where the tree departs: the digit count of `00.5`, and walk running a numeral type written outside a parameter's type."
-- What he decided, where it applies and what it requires are unchanged. Row 442 is left out, and the writer's question explains why: whether the prelude's lack is a departure turns on P-37's exception, and that is his to say (C62, C88). This is no failure.
+- Before: "R-969 and R-970 hold the tree's run-time numeral with its four numbers as fields."
+- After: "R-960 and R-974 hold where the tree departs: the digit count of `00.5`, and walk running a numeral type written outside a parameter's type."
+- What he decided, where it applies and what it requires are unchanged. R-442 is left out, and the writer's question explains why: whether the prelude's lack is a departure turns on P-37's exception, and that is his to say (C62, C88). This is no failure.
 - Failure, passage: "walk running a numeral type written outside a parameter's type".
-- Source: row 974's claim is narrower: "a numeral type written as a type that an object or a trait extends, or as a static argument, loads and runs". Its notes say that walk refuses a numeral type where a numeral meets it, "as a variable, a field or a declared return type of a numeral type ('Type mismatch binding 3')". So walk does not run every numeral type written outside a parameter's type. P-174's own rule is also narrower than "a parameter's type": it says "a coercion's or an operator's parameter type".
+- Source: R-974's claim is narrower: "a numeral type written as a type that an object or a trait extends, or as a static argument, loads and runs". Its notes say that walk refuses a numeral type where a numeral meets it, "as a variable, a field or a declared return type of a numeral type ('Type mismatch binding 3')". So walk does not run every numeral type written outside a parameter's type. P-174's own rule is also narrower than "a parameter's type": it says "a coercion's or an operator's parameter type".
 - Correction: "... and walk running a numeral type written as a static argument or as a type that an object or a trait extends."
 
 ### C53, P-176: pass
-- Before: "Rows 969 and 970 hold where the tree departs."
-- After: "Rows 957 and 971 hold where the tree departs: a place whose type names a type parameter, and a coercion that spawns a task."
+- Before: "R-969 and R-970 hold where the tree departs."
+- After: "R-957 and R-971 hold where the tree departs: a place whose type names a type parameter, and a coercion that spawns a task."
 - This names the departures that correction A gives. One value per place, made once, a constant or a `static final` field, is unchanged.
 
 ### C54, P-76: pass
@@ -167,17 +167,17 @@ Weight none. Each waits for his word, and no writer is assigned.
 
 ## The gap ledger
 
-### C64, row 971: pass
+### C64, R-971: pass
 - The claim is widened to "an operator or an argument list over two calls of the program's own functions spawns, as `small(n) - small(m)` does".
 - The notes hold the analyzer's rule (`:44`, `:158-212`) and the class load before the pool (`MainWrapper.java:61-64` at `a2be3e9e1d`). They also hold the run at 1 and at 4 threads, P-174's example by reading, and the workaround. Each of these is from the review's Findings, 1.
 - The status is unchanged.
 
-### C65, row 960: fail (fidelity)
+### C65, R-960: fail (fidelity)
 - Passage: "A new reproducer is owed: a program's coercion over `RadixPointNumeral[\n, m, r, v\]` that returns `n` for `00.5`, asserting 3."
-- Source: the ground's condition says when the reproducer is owed: "for the next batch that edits walk's numerals or the parser's float text" (the review, Part 4, "960: a note"). `entries-report.md` says that this condition "is left to PLAN". No PLAN line holds it, and no queue item does: `PLAN.md` names row 960 only in item 473's line. So the condition is lost.
-- Correction: write the condition in the note: "A new reproducer is owed, for the next batch that edits walk's numerals or the parser's float text: ...". If the note's size forbids it, the routing writer files a line under "Climb batch 29b, listed for his review" beside review-routed.1 and .2, as climb batch 29's review-routed.1 held row 968's owed expected failure.
+- Source: the ground's condition says when the reproducer is owed: "for the next batch that edits walk's numerals or the parser's float text" (the review, Part 4, "960: a note"). `entries-report.md` says that this condition "is left to PLAN". No PLAN line holds it, and no queue item does: `PLAN.md` names R-960 only in item 473's line. So the condition is lost.
+- Correction: write the condition in the note: "A new reproducer is owed, for the next batch that edits walk's numerals or the parser's float text: ...". If the note's size forbids it, the routing writer files a line under "Climb batch 29b, listed for his review" beside review-routed.1 and .2, as climb batch 29's review-routed.1 held R-968's owed expected failure.
 
-### C66, row 442: pass
+### C66, R-442: pass
 - `FortressLibrary.fss:389` is `coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])` on `RR64`.
 - `NumeralFoldFloats.fss:11` is `h: RR32 = 16777217.0`.
 - The sentence that was cut to fit the row is in its history.
@@ -204,7 +204,7 @@ Answered. The routing report gives item 482 in (a), his words of 16:40 and 17:14
 ### C76, the new line on the one library's numeral coercions: pass
 The ground's claim, placed beside the names batch, where the F5 to F7 lines stood.
 
-### C77, the new line on row 971: fail (fidelity)
+### C77, the new line on R-971: fail (fidelity)
 - Passage: "Fork A6's default, the task pool started before the program's classes load (`.../MainWrapper.java:61-64`), is not built".
 - Source: the record's fork A6 (`CLIMB-BATCH-29b.md:206`) has two defaults. One is "Its default, for when it is built, stays the probe's way (a), the task pool started before the program's classes load". The other is the batch's: "**Default: left as the row, with its workaround**". The review's (a) says "Build fork A6's own default next ... the fork's own default for when it is built". The line drops "for when it is built". Item 78 under "Pavol's answers", and queue item 488, then give "Default: fork A6's, as landed, way (c)". A reader finds two different "fork A6's default" in one PLAN.
 - Correction: "Fork A6's default for when it is built, the task pool started before the program's classes load (...), is not built".
@@ -212,7 +212,7 @@ The ground's claim, placed beside the names batch, where the F5 to F7 lines stoo
 ## PLAN: "Pavol's answers" and "Off the path", with the queue's new items
 
 ### C78, item 75 and its group line to PLAN-history: fail (coverage)
-- The move stands. It is answered: item 448 in (a), his word of 17:28 UTC on 2026-11-09, and built by `a26e74f5c`. Rows 961 and 968 were closed at `c6ef2f0b8`.
+- The move stands. It is answered: item 448 in (a), his word of 17:28 UTC on 2026-11-09, and built by `a26e74f5c`. R-961 and R-968 were closed at `c6ef2f0b8`.
 - Failure, passage: `PLAN.md:719`, the paragraph of "Climb batch 29, listed for his review": "The ones that wait on him before the switch-over are under 'Pavol's answers' above, with items 75 and 76, which come before the next batch."
 - Source: after this move, no item 75 is under "Pavol's answers". `routing-report.md`, "For the coordinator", names the sentence as stale and leaves it, "since no change names it". This move made it stale.
 - Correction: "... with item 76, which comes before the next batch." The text that it replaces goes to PLAN-history, as for the other changed lines.
@@ -252,22 +252,22 @@ Answered. Each is his confirmation of 16:02 UTC on 2026-11-09, and for 478 also 
 - Correction: "is P-176's 'filled when the class loads' the component's class, ...".
 
 ### C93, :733; C94, :741; C95, :745: pass
-- C93: "keeps its own numeral type, as `NaturalNumeral[\1,10,7\]`", from row 963.
+- C93: "keeps its own numeral type, as `NaturalNumeral[\1,10,7\]`", from R-963.
 - C94: "`u = 0` is `false` under walk too, so the question stands beside item 77".
 - C95: "the text says that `Literal` is not built, the radix being the static argument `r`". `literals.tex:146-159` was read.
 
 ### C96, review-routed.1 of climb batch 29 to PLAN-history: fail (routing)
-- Passage, `routing-report.md`: "C96, C97 ... moved to PLAN-history. Ground: row 968 is FIXED; row 973 makes the respelling's `true` false."
-- Source: the routing rule, "built, by a named commit". C96 is a move of kind built, and its reason names no commit. `owed.md` gives `a26e74f5c8`, row 968's repair, and `c6ef2f0b80`, the commit that closes row 968.
-- Correction: the report's reason for C96 reads "built: row 968's repair by `a26e74f5c8`, the row closed at `c6ef2f0b80`, its reproducer `tests/NumeralStaticDesignWalk.fss` passing".
+- Passage, `routing-report.md`: "C96, C97 ... moved to PLAN-history. Ground: R-968 is FIXED; R-973 makes the respelling's `true` false."
+- Source: the routing rule, "built, by a named commit". C96 is a move of kind built, and its reason names no commit. `owed.md` gives `a26e74f5c8`, R-968's repair, and `c6ef2f0b80`, the commit that closes R-968.
+- Correction: the report's reason for C96 reads "built: R-968's repair by `a26e74f5c8`, the row closed at `c6ef2f0b80`, its reproducer `tests/NumeralStaticDesignWalk.fss` passing".
 
 ### C97, review-routed.2 of climb batch 29 to PLAN-history: pass
-Stale, by the landed change: the pairs were deleted, and row 973 holds the effect. The messages of `NumeralTypesWalk.fss:41-42` go to item 495 (C107).
+Stale, by the landed change: the pairs were deleted, and R-973 holds the effect. The messages of `NumeralTypesWalk.fss:41-42` go to item 495 (C107).
 
 ### C99, :754-761: pass
 - The paragraph takes the list's form.
 - Lines :756 to :761 become one line each, with what is asked, the default and the queue item, by the routing's rule for an item that has another home. Their earlier text is in PLAN-history.
-- The ledger citations `:570` and `:492` become rows 581 and 694.
+- The ledger citations `:570` and `:492` become R-581 and R-694.
 - Lines :763 and :764 stand as work lines.
 
 ### C100 to C105, queue items 490 to 495: pass
@@ -295,7 +295,7 @@ Item 495 holds the class comment of `Numerals` (`:46-57`), `bestMatchForNumerals
 - The change from "climb batch 29's gate" to "climb batch 29b's gate" for 403 has its ground: the review's "Confirmations".
 
 ### C113, item 449: pass
-It is re-scoped to finding 3, with rows 961, 968 and 362 closed and 957 narrowed, and ways (a) to (c). Its "Needed by" stands.
+It is re-scoped to finding 3, with R-961, R-968 and R-362 closed and 957 narrowed, and ways (a) to (c). Its "Needed by" stands.
 
 ### C114, item 450: pass
 - Since `a26e74f5c`, a place whose type names no type variable is one object.
@@ -305,12 +305,12 @@ It is re-scoped to finding 3, with rows 961, 968 and 362 closed and 957 narrowed
 ### C115, item 462; C116, item 470; C117, item 473: pass
 - C115: its title "keeps `IntLiteral`" changed.
 - C116: "`=/=` answers as `NOT (e = e')`", beside item 487.
-- C117: "`Literal[\v\]` not built", with its "Needed by" tail on row 969 dropped, since that rewrite landed.
+- C117: "`Literal[\v\]` not built", with its "Needed by" tail on R-969 dropped, since that rewrite landed.
 
 ### C118, item 477; C119, item 475; C120, item 479: pass
-- C118: in the past tense, with row 969 closed.
-- C119: N7 to N10 went with row 969, and N11 stays.
-- C120: "C6 built by climb batch 29b", with rows 961 and 968 closed.
+- C118: in the past tense, with R-969 closed.
+- C119: N7 to N10 went with R-969, and N11 stays.
+- C120: "C6 built by climb batch 29b", with R-961 and R-968 closed.
 
 ### C121, item 448; C122, the homes of items 443, 456, 458, 478 and 482: pass
 - C121: built by `a26e74f5c`, and its home is PLAN-history. His decision and words are unchanged.

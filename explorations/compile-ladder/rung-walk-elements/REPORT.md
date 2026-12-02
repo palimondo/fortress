@@ -1,9 +1,9 @@
 # Climb batch 15, rung B (`rung-walk-elements`): walk's big operator by a declared type, its elements or its bound
 
-problem: on the base the checker count's one error was the untyped `body(i)` at `Library/FortressLibrary.fss:1314`. Walk could not type it `I` while D2 kept a big operator's plain-bounded parameter at `BottomType` (F-53, F-220; row 703, `explorations/fortress-gap-ledger.md:562`). Rows 645, 646 and 662 stayed open beside it (`ProjectFortress/tests/XXXUnwrittenEmptyFloatSumWalk.fss:6`, `XXXComprehensionTypedBindingWalk.fss:8`, `XXXUnwrittenSetBigOperatorsWalk.fss:8` on the base)
+problem: on the base the checker count's one error was the untyped `body(i)` at `Library/FortressLibrary.fss:1314`. Walk could not type it `I` while D2 kept a big operator's plain-bounded parameter at `BottomType` (F-53, F-220; R-703, `explorations/fortress-gap-ledger.md:562`). R-645, R-646 and R-662 stayed open beside it (`ProjectFortress/tests/XXXUnwrittenEmptyFloatSumWalk.fss:6`, `XXXComprehensionTypedBindingWalk.fss:8`, `XXXUnwrittenSetBigOperatorsWalk.fss:8` on the base)
 spec: `Specification/advanced/parallelism-locality/defining-generators.tex:154-197` (figure `generatedExpressions`: a clause form is desugared with the type `N` of the expression); `Specification/basic/inference.tex:99-104` (a type parameter that nothing fixes takes the intersection of its upper bounds and what the expected type requires); `inference.tex:128-133` (the expected type of a variable's or a function's value, also as a block's last expression)
 precedent: `Library/CovariantCollection.fss:27-40` (`APPCOV`: a generic join of two typed collections beside an `AnyCovColl` fallback, at the join of their element types); `CovariantCollection.fss:108-112` (`AnySingleton`'s `getter x(): Any`, provided by `Singleton[\T\](x:T)`); `Library/FortressLibrary.fss:1420-1423` (`__resolveBottomArgumentType`: a typecase that casts to a static parameter, else `throw CastError`); `Library/Map.fsi:104` and `Library/PrefixSet.fsi:33` (a comprehension operator declared `Comprehension[\...,AnyCovColl,AnyCovColl\]`, the api importing `AnyCovColl`)
-deviation: the replay is a top-level generic function, `__replay[\I,L\]`, called with its static arguments written, not a method, since walk does not infer a generic method's static arguments (row 21) `FortressLibrary.fss:1360`; a second hook, `__bigOperatorElements`, applies the collected elements beside `__bigOperator`, since walk cannot fix a typed replay function's static parameters from an argument that does not mention them `FortressLibrary.fss:1371-1372`; under walk the declared type of the clause form's value, or its elements' run-time join, stands for the specification's static type `N`, by the coordinator's call under P-48 `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:787-804`
+deviation: the replay is a top-level generic function, `__replay[\I,L\]`, called with its static arguments written, not a method, since walk does not infer a generic method's static arguments (R-21) `FortressLibrary.fss:1360`; a second hook, `__bigOperatorElements`, applies the collected elements beside `__bigOperator`, since walk cannot fix a typed replay function's static parameters from an argument that does not mention them `FortressLibrary.fss:1371-1372`; under walk the declared type of the clause form's value, or its elements' run-time join, stands for the specification's static type `N`, by the coordinator's call under P-48 `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:787-804`
 historical: `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildLetEnvironments.java`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FunctionClosure.java`, `Library/FortressLibrary.fss`, `Library/IntMap.fsi`, `Library/IntMap.fss`, `Specification/basic/inference.tex`, `Specification/basic/expressions/reductions.tex`, `Specification/appendices/changes.tex` (each in the team's tree: `git cat-file -e a874948ac:<path>`)
 
 ## 1. What changed and why
@@ -34,7 +34,7 @@ The code:
 - `BuildLetEnvironments.java:35-48`, `:80`, `:92-99`, `:140`: `evalAt` evaluates a typed local variable's right-hand side. It also evaluates the body of a local declaration that ends a block with a declared type.
 - `values/FunctionClosure.java:199-205`: a function declared with a return type evaluates its body by `evalAt` where an unwritten clause form is its tail.
 - `Library/FortressLibrary.fss:1314`: `body(i: I): L`. `:1318-1373`: the collector (section 5.4).
-- `Library/IntMap.fsi:13`, `:83` and `Library/IntMap.fss:732`: `opr BIG {|->[\Val\] }` is declared `Comprehension[\(ZZ64,Val),IntMap[\Val\],AnyCovColl,AnyCovColl\]`, as `Map`'s is, and the api imports `CovariantCollection.{AnyCovColl}` as `PrefixSet`'s does (row 715).
+- `Library/IntMap.fsi:13`, `:83` and `Library/IntMap.fss:732`: `opr BIG {|->[\Val\] }` is declared `Comprehension[\(ZZ64,Val),IntMap[\Val\],AnyCovColl,AnyCovColl\]`, as `Map`'s is, and the api imports `CovariantCollection.{AnyCovColl}` as `PrefixSet`'s does (R-715).
 - `Specification/basic/inference.tex:265-269`, `:371-395`; `Specification/basic/expressions/reductions.tex:30-42`; `Specification/appendices/changes.tex` (section 8).
 
 Not taken from the patch: its two `ThreadLocal` hints, its node-keyed `expectedFor`, and its bypass of the per-argument caches (`OverloadedFunction.java:1414`, `:1430`; `GenericFunctionOrConstructor.java:52`, `:55`). `OverloadedFunction.java` and `GenericFunctionOrConstructor.java` are unchanged (decision 1).
@@ -42,7 +42,7 @@ Not taken from the patch: its two `ThreadLocal` hints, its node-keyed `expectedF
 ## 2. The tests: their failing runs and the passing run
 
 New tests, in `ProjectFortress/tests/`:
-- `UnwrittenListMapComprehensionWalk` (row 703): `<| 2 k | k <- 0#3 |>` is `<|0, 2, 4|>`; `{ widen(k) |-> k | k <- 0#3 }` has 3 entries and maps 2 to 2.
+- `UnwrittenListMapComprehensionWalk` (R-703): `<| 2 k | k <- 0#3 |>` is `<|0, 2, 4|>`; `{ widen(k) |-> k | k <- 0#3 }` has 3 entries and maps 2 to 2.
 - `UnwrittenComprehensionElementsWalk` (way 6):
   - `BIG CONCAT[k <- 0#3] <|[\ZZ32\] k|>` is `<|[\ZZ32\] 0, 1, 2|>`;
   - `BIG CONCAT[ys <- <|<|1, 2|>, <|3|>|>] <| 2 y | y <- ys |>` is `<|2, 4, 6|>`;
@@ -53,14 +53,14 @@ New tests, in `ProjectFortress/tests/`:
   - `evens(n): List[\ZZ32\] = <| 2 k | k <- 0#n |>` at 3 and at 0;
   - `evensAfter(n)`, whose comprehension follows a local declaration.
 - `NestedListComprehensionWalk` (a guard): `<| <| j | j <- 0#i |> | i <- 1#2 |>` equals `<|<|0|>, <|0, 1|>|>`.
-- `IntMapComprehensionTypedWalk` (row 715): `m: IntMap[\ZZ32\] = { widen(k) |-> 10 k | k <- 0#3 }` has 3 entries and maps 2 to 20.
+- `IntMapComprehensionTypedWalk` (R-715): `m: IntMap[\ZZ32\] = { widen(k) |-> 10 k | k <- 0#3 }` has 3 entries and maps 2 to 20.
 
 Promoted, each renamed before the code was edited (`git mv`, and the `component` line changed):
-- `XXXComprehensionTypedBindingWalk` to `ComprehensionTypedBindingWalk` (row 646);
-- `XXXUnwrittenSetBigOperatorsWalk` to `UnwrittenSetBigOperatorsWalk` (row 662);
-- `XXXUnwrittenEmptyFloatSumWalk` to `UnwrittenEmptyFloatSumWalk` (row 645).
+- `XXXComprehensionTypedBindingWalk` to `ComprehensionTypedBindingWalk` (R-646);
+- `XXXUnwrittenSetBigOperatorsWalk` to `UnwrittenSetBigOperatorsWalk` (R-662);
+- `XXXUnwrittenEmptyFloatSumWalk` to `UnwrittenEmptyFloatSumWalk` (R-645).
 
-New expected failures (section 11): `XXXUnwrittenEmptyFloatSumUntypedWalk` (row 716) and `XXXNestedComprehensionDeclaredTypeWalk` (row 717).
+New expected failures (section 11): `XXXUnwrittenEmptyFloatSumUntypedWalk` (R-716) and `XXXNestedComprehensionDeclaredTypeWalk` (R-717).
 
 **The failing runs, on the base's code**, before the edit was first built. The build started at 11:11, and its log reads `BUILD SUCCESSFUL`, `Total time: 1 minute 10 seconds`.
 
@@ -76,7 +76,7 @@ New expected failures (section 11): `XXXUnwrittenEmptyFloatSumUntypedWalk` (row 
 
 `UnwrittenListMapComprehensionWalk` and `NestedListComprehensionWalk` read `OK` there, as the brief expects. The first's defect shows only with the line typed; the second is a guard.
 
-Row 703 on the base's walk with only `body(i: I)` typed at `FortressLibrary.fss:1314`, the same command, at 10:58:03Z:
+R-703 on the base's walk with only `body(i: I)` typed at `FortressLibrary.fss:1314`, the same command, at 10:58:03Z:
 
     . interpret tmp/rung-walk-elements/h-703/tests/UnwrittenListMapComprehensionWalk
     Unification error: Closure/Constructor for body param 1 (i:BOTTOM) got arg 4: ZZ32 of type Int
@@ -94,7 +94,7 @@ Row 703 on the base's walk with only `body(i: I)` typed at `FortressLibrary.fss:
     RHS expression type NodeIM[\Any\] is not assignable to LHS type IntMap[\ZZ32\]
     Tests run: 12,  Failures: 1,  Errors: 0
 
-The brief expected this test green on the base. It is red there too, at the binding (`NodeIM[\Int\]`), which is the map face of rows 646 and 20.
+The brief expected this test green on the base. It is red there too, at the binding (`NodeIM[\Int\]`), which is the map face of R-646 and R-20.
 
 **The passing runs**, after the last change of code (`IntMap`'s line, 11:13). `harness-one.sh .../h-new2` at 11:13:32Z ran:
 - the eight files;
@@ -153,7 +153,7 @@ The expected failures, `harness-one.sh .../h-xxx` at 11:23:29Z: `OK Saw expected
 
 - The step runs for every unwritten clause form whose big operator value has static parameters, `SUM`, `BIG MAX` and `BIG AND[\T\]` among them (`EvaluatorBase.instantiable`: a generic function, or an overloaded one with a generic overload).
 - It does not run where a declared type fixes the instance first. It does not run for an operator without static parameters (`BIG ||`, `BIG LEXICO`), which runs as written.
-- It must reach `Set`'s F-bounded `BIG UNION` and `BIG INTERSECTION` (row 662), whose open instance fails. It also reaches `SUM`, whose open instance runs. The declaration does not cheaply show which open instances fail, so the step is not restricted further.
+- It must reach `Set`'s F-bounded `BIG UNION` and `BIG INTERSECTION` (R-662), whose open instance fails. It also reaches `SUM`, whose open instance runs. The declaration does not cheaply show which open instances fail, so the step is not restricted further.
 - It keeps every element until the reduction runs: one `__ElemsOne` and one `__ElemsTwo` for each element. These ran at one thread and at four, the second at `-Xmx768m -Xss32m` (`tmp/rung-walk-elements/edge/EBigList.fss`):
   - a 20,000-element `SUM` over a range;
   - a list comprehension over a 20,000-element list;
@@ -178,8 +178,8 @@ Not reached, each with its reason:
 - an assignment to a declared variable;
 - a function expression's declared return type, since its `def` is not a `FnDecl`;
 - an `if` or `typecase` branch;
-- an argument of a call: row 510's general repair, and row 705's;
-- the body of another clause form (row 717).
+- an argument of a call: R-510's general repair, and R-705's;
+- the body of another clause form (R-717).
 
 ### 5.4 The library additions (decision 2), `Library/FortressLibrary.fss:1318-1373`
 
@@ -199,7 +199,7 @@ Each is in the component and not in its api, by the coordinator's call 5. Each i
 
 The patch's declarations at `Any` are gone: `r.empty()`, `u(v)` and `desugaredClauses(...)` on `Any`, and `__replayOf`'s untyped `fn (r, u) => e.__replay(r, u)`. Walk's values are unchanged, as the suites and section 7 show. The distance stage checks every declaration above and finds no error in them (section 6).
 
-`__elemsJoin`'s fallback also takes the case where walk's dispatch passes over the generic declaration, because its arguments have several minimal common supertypes (row 589). The fallback builds `__ElemsTwo[\Any\]`, so such elements take `Any`. `<| (if k = 0 then 1 else 2.5 end) | k <- 0#2 |>` stays `ArrayList[\Number\]`, as on the base, since the comprehension's own lift decides it (section 7).
+`__elemsJoin`'s fallback also takes the case where walk's dispatch passes over the generic declaration, because its arguments have several minimal common supertypes (R-589). The fallback builds `__ElemsTwo[\Any\]`, so such elements take `Any`. `<| (if k = 0 then 1 else 2.5 end) | k <- 0#2 |>` stays `ArrayList[\Number\]`, as on the base, since the comprehension's own lift decides it (section 7).
 
 ### 5.5 `__bigOperator2` (decision 5)
 
@@ -226,7 +226,7 @@ It stands, and no clause form reaches it:
       ---
       > #locations	0
 
-- `#total` is 1 before and after, and every api row is 0. The one error is now row 680's crash in `Array3`, as F-53 predicted. The run's last lines:
+- `#total` is 1 before and after, and every api row is 0. The one error is now R-680's crash in `Array3`, as F-53 predicted. The run's last lines:
 
       @@PROBE checkComponent FortressLibrary
       ** bug! TryChecker returned an untyped expr: FnExpr at /home/user/fortress-elements/Library/FortressLibrary.fss:2978.13
@@ -246,7 +246,7 @@ It stands, and no clause form reaches it:
           crash new    decl	TraitDecl FortressLibrary.fss:2942:1-3055:2	InterpreterBug	** bug! TryChecker returned an untyped expr: FnExpr at FortressLibrary.fss:2978.13 ...
 
 - No `#kind` or `#class` row moved. The `Array3` crash is the same declaration, 56 lines lower, and `__bigOperator`'s crash is gone.
-- Read by row and line (row 577), with every `FortressLibrary.fss` line at or after `:1374` mapped back by 56, each of the 54 sites of `tmp/rung-walk-elements/dist-post/errors.tsv` matches the per-site list `explorations/compile-ladder/gate/distance-sites.tsv` in kind, family, location and message. A one-pass Python comparison of the two files found 0 rows that differ in either direction.
+- Read by row and line (R-577), with every `FortressLibrary.fss` line at or after `:1374` mapped back by 56, each of the 54 sites of `tmp/rung-walk-elements/dist-post/errors.tsv` matches the per-site list `explorations/compile-ladder/gate/distance-sites.tsv` in kind, family, location and message. A one-pass Python comparison of the two files found 0 rows that differ in either direction.
 - So `__bigOperator`'s body and the collector bring no site. The stage is tolerant, checks every declaration, and finds no error in them.
 
 **The ladder subset**: `IntMapTest.fss`, the one file whose recorded first error in the baseline names something that the change touched ("Comprehension is undefined.", from `IntMap.fsi`).
@@ -268,7 +268,7 @@ Each program is under `tmp/rung-walk-elements/edge/`, run under walk by `tmp/run
 | `EMapComp` (`Map`'s comprehension untyped, then `t: Map[\ZZ32,ZZ32\]`) | `NodeMap[\Int,Int\]`, then refused | `NodeMap[\Int,Int\]`, then `NodeMap[\ZZ32,ZZ32\]` |
 | `ESetComp` (`{ n^2 \| n <- -2:2 }`; an empty `BIG UNION`) | `NodeSet[\Int\]`; `EmptySet[\OPEN\]` | `NodeSet[\ZZ32\]`; `EmptySet[\OPEN\]` |
 | `ENestedFused` (the nested `BIG CONCAT`) | stops, 'lift param 1 (r:List[\BOTTOM\])' | `<\|2, 4, 6\|> : ArrayList[\Int\]` |
-| `ENestedFusedTyped` (the same, bound to `List[\ZZ32\]`) | stops, 'lift param 1 (r:List[\BOTTOM\])' | stops, 'body param 1 (i:List[\ZZ32\]) got arg ArrayList[\Int\]' (row 717) |
+| `ENestedFusedTyped` (the same, bound to `List[\ZZ32\]`) | stops, 'lift param 1 (r:List[\BOTTOM\])' | stops, 'body param 1 (i:List[\ZZ32\]) got arg ArrayList[\Int\]' (R-717) |
 | `EDeclaredMismatch` (`xs: List[\String\] = <\| k \| k <- 0#3 \|>`, ill-typed) | refused, 'RHS expression type ArrayList[\Int\] is not assignable to LHS type List[\String\]' | refused, 'Unification error: Closure/Constructor for body param 1 (i:String) got arg 2: ZZ32 of type Int' |
 | `ESqCupCap` (`BIG SQCUP[k <- 0#1] Just(k)`, `BIG SQCAP[k <- 0#2] Just(7)`) | stops, 'lift param 1 (r:UniqueItem[\BOTTOM\])' | `Just(0) : Just[\Int\]`, `Just(7) : Just[\Int\]` |
 | `EArgPosition` (`f(<\| k \| k <- 0#3 \|>)` with `f(xs: List[\ZZ32\])`), `EDeclaredGen` (`xs: Generator[\ZZ32\] = ...`) | refused | refused, with the same messages |
@@ -282,9 +282,9 @@ The probe measured seven tests that the bound alone turns red, and the specifica
 Corrected here. Each is a revival box or an Appendix I sentence; the normative text is unchanged.
 - `Specification/basic/inference.tex:265` on the base: "It does not yet fix a type parameter by the expected type." Now `:265-269`.
 - `inference.tex:367-380` on the base, now `:371-395`:
-  - the open parameter's reduction: "an empty such reduction takes the identity of \EXP{\mathbb{Z}32} ... (row~645 ...), and the library's set reductions ... stop at their first element (row~662)";
-  - "It still erases to \TYP{BottomType} the other static parameters of a big operator that a reduction or a comprehension invokes without its static arguments ... (row~424 ...)".
-- `Specification/basic/expressions/reductions.tex:30-37` on the base, now `:30-42`: "Neither implementation directs it by type yet. ... the interpreter leaves that parameter open ..., except that an empty one takes the identity of \EXP{\mathbb{Z}32} ... (row~645 ...)". The checker's sentences beside it (`:38-44` on the base, row 425) stay.
+  - the open parameter's reduction: "an empty such reduction takes the identity of \EXP{\mathbb{Z}32} ... (R-645 ...), and the library's set reductions ... stop at their first element (R-662)";
+  - "It still erases to \TYP{BottomType} the other static parameters of a big operator that a reduction or a comprehension invokes without its static arguments ... (R-424 ...)".
+- `Specification/basic/expressions/reductions.tex:30-37` on the base, now `:30-42`: "Neither implementation directs it by type yet. ... the interpreter leaves that parameter open ..., except that an empty one takes the identity of \EXP{\mathbb{Z}32} ... (R-645 ...)". The checker's sentences beside it (`:38-44` on the base, R-425) stay.
 - `Specification/appendices/changes.tex`, "Reductions whose element type nothing fixes":
   - the Change gains the revision of 14 October 2026 (`:1033-1045`);
   - the Rationale gains its decision, what it replaced and its way back (`:1066-1092`); the way back of the 9 October revision (`:1048-1052` on the base) stands, and the new way back is stated beside it;
@@ -300,20 +300,20 @@ Corrected here. Each is a revival box or an Appendix I sentence; the normative t
 - `cd Specification/fortress && ./ant genSource && ./ant tex`: both `BUILD SUCCESSFUL`. The log's 41 matches of `grep 'Reference .* undefined\|multiply defined\|Undefined control sequence'` are each the line `x@warning {Reference `#1' on page \thepage \space undefined}}{}`, a macro's text that the log echoes. The log has no `LaTeX Warning: Reference` line and no `! Undefined` line. The citation of `717` was added after that build, plain text in two sentences.
 
 Made false and not corrected here, for the gather and the skill writer:
-- FACTS: F-141 (its D2 departure), F-143 (its open rows 645, 646 and 662), F-220 (that `body` cannot be typed `I`), and F-53 (the count's error at `body(i)`). Their record lines are in `record.md`.
+- FACTS: F-141 (its D2 departure), F-143 (its open R-645, R-646 and R-662), F-220 (that `body` cannot be typed `I`), and F-53 (the count's error at `body(i)`). Their record lines are in `record.md`.
 - The skill:
   - `SKILL.md:126`, "Static parameters": "Under walk, one whose bound names the parameter itself, such as `SUM`'s, stays open".
-  - `references/revival-changes.md:108-109`: "Walk still gives `Bottom` to these: a big operator's static parameters with a plain bound (ledger row 424)".
-  - `references/revival-changes.md:124`, "A type parameter whose bound names itself, under walk": "An empty reduction gives `ZZ32`'s identity, whatever the type of its elements (ledger row 645). ... So `Set`'s `BIG UNION` and `BIG INTERSECTION` still stop at their first element ... (ledger row 662)", and its Reason.
-  - `references/revival-changes.md:219`: "With a plain bound, it still gives `Bottom`, so `BIG SQCAP`, `BIG SQCUP` and `List`'s `BIG CONCAT` without static arguments stop at their first element (ledger row 424)".
-  - `references/library.md:25`: "Walk runs such a call, but an empty one gives `ZZ32`'s identity (ledger row 645), and `Set`'s `BIG UNION` and `BIG INTERSECTION` stop (ledger row 662)".
+  - `references/revival-changes.md:108-109`: "Walk still gives `Bottom` to these: a big operator's static parameters with a plain bound (ledger R-424)".
+  - `references/revival-changes.md:124`, "A type parameter whose bound names itself, under walk": "An empty reduction gives `ZZ32`'s identity, whatever the type of its elements (ledger R-645). ... So `Set`'s `BIG UNION` and `BIG INTERSECTION` still stop at their first element ... (ledger R-662)", and its Reason.
+  - `references/revival-changes.md:219`: "With a plain bound, it still gives `Bottom`, so `BIG SQCAP`, `BIG SQCUP` and `List`'s `BIG CONCAT` without static arguments stop at their first element (ledger R-424)".
+  - `references/library.md:25`: "Walk runs such a call, but an empty one gives `ZZ32`'s identity (ledger R-645), and `Set`'s `BIG UNION` and `BIG INTERSECTION` stop (ledger R-662)".
 
   Each is revival-change material in `record.md`.
 
 ## 9. Points to report
 
 1. **A walk test, a team test or a specification example whose verdict changes, other than the three promotions.** None: `ant testSystem` (611) and `ant testSpecData` (130) have 0 failures each (section 6). No assertion of any test changed.
-2. **The count's table, its error and the stage's time; whether `body(i)` landed; any site of `__bigOperator`'s body or the collector.** The count is 1: row 680's crash at `FortressLibrary.fss:2978`, after 493 s against the 900 s limit. `body(i: I)` landed (`FortressLibrary.fss:1314`). The distance is 54, and no site moved (section 6).
+2. **The count's table, its error and the stage's time; whether `body(i)` landed; any site of `__bigOperator`'s body or the collector.** The count is 1: R-680's crash at `FortressLibrary.fss:2978`, after 493 s against the 900 s limit. `body(i: I)` landed (`FortressLibrary.fss:1314`). The distance is 54, and no site moved (section 6).
 3. **The hint's design, the caches, and why no other task reads it; the reach of the collection step and of way 7's contexts; the suite's time.** Sections 5.1, 5.2 and 5.3:
    - the hint is an argument to the operator's own instantiation, the caches are not touched, and `choosing` is set only around `bestMatch`;
    - the step runs for every generic operator unless a declared type decides first;
@@ -346,7 +346,7 @@ One more change of this kind, outside the list: an ill-typed program's refusal m
 
    Ways not taken:
    - the patch's methods and functions at `Any`, which the checker refuses by reading;
-   - generic methods `__replay[\I,L\]` and `__joinAfter[\A\]` on the trait: walk does not infer a generic method's static arguments, and an abstract generic method in a non-generic object meets walk's load checks (row 21);
+   - generic methods `__replay[\I,L\]` and `__joinAfter[\A\]` on the trait: walk does not infer a generic method's static arguments, and an abstract generic method in a non-generic object meets walk's load checks (R-21);
    - a typed `__replayOf[\I,L\](e)` passed to `__bigOperator`: no argument fixes its `I` and `L` under walk, so they would take `Any`, and a `Reduction[\AnyCovColl\]` is not a `Reduction[\Any\]`.
 
    Evidence: section 5.4; the distance stage finds no error in the collector (section 6).
@@ -357,7 +357,7 @@ One more change of this kind, outside the list: an ill-typed program's refusal m
 
    Ways not taken:
    - collecting for every clause form, the patch's way, which collects even where the declared type decides;
-   - restricting the step to plain-bounded operators, which would leave row 662.
+   - restricting the step to plain-bounded operators, which would leave R-662.
 
    Evidence: section 5.2.
 5. **`__bigOperator2` stands, unrouted**, since no clause form reaches it (`DesugarerUtil.java:279`). Not taken: routing it through the collector, which would add code that no program runs.
@@ -366,17 +366,17 @@ One more change of this kind, outside the list: an ill-typed program's refusal m
    Not taken: the patch's fall to `inferByUnification`, and its unification of the elements' join straight into the map.
 
    Evidence: `ESumMixed` and `EListMixed` are unchanged (section 7).
-7. **`IntMap`'s declared result is corrected** to match `Map`'s (row 715).
+7. **`IntMap`'s declared result is corrected** to match `Map`'s (R-715).
 
    Not taken: reading the operator's `BigOperator` supertype from its value (the probe's decision 4).
 
    Evidence: `IntMapComprehensionTypedWalk` is red with the line as it was and green with it corrected (section 2).
-8. **Row 645 closes with its claim corrected to the declared case.** The empty reduction that no declared type directs is a new row, 716, with `XXXUnwrittenEmptyFloatSumUntypedWalk`.
+8. **R-645 closes with its claim corrected to the declared case.** The empty reduction that no declared type directs is a new row, 716, with `XXXUnwrittenEmptyFloatSumUntypedWalk`.
 
    Ways not taken:
    - closing 645 as written, whose general claim still holds without a declared type;
    - keeping 645 open, though its example and its test are repaired.
-9. **The nested comprehension under a declared type is a new row**, 717, with `XXXNestedComprehensionDeclaredTypeWalk`. Not taken: a note on row 20, whose root it shares, since row 20's notes cell has no room (692 of 700 characters).
+9. **The nested comprehension under a declared type is a new row**, 717, with `XXXNestedComprehensionDeclaredTypeWalk`. Not taken: a note on R-20, whose root it shares, since R-20's notes cell has no room (692 of 700 characters).
 10. **The promotions' names drop the prefix**, since each name already says its topic.
 11. **`resultArgOf` matches the last segment of the trait's name exactly.** Not taken: the patch's `endsWith`, which a `MyComprehension` would match.
 12. **No decision record.** The section asks for none. The reasoning behind the specification's change is in this report and the probe's, which Appendix I cites.
@@ -384,14 +384,14 @@ One more change of this kind, outside the list: an ill-typed program's refusal m
 
 ## 11. Defects, each with its home
 
-- **Row 703**, walk refuses `body(i: I)`: home 1, `UnwrittenListMapComprehensionWalk`. It is red at `(i:BOTTOM)` with the line typed on the base's walk, and green now.
-- **Row 646**, a set comprehension built at `Int` and refused at `Set[\ZZ32\]`: home 1, `ComprehensionTypedBindingWalk`.
-- **Row 662**, `Set`'s unwritten `BIG UNION` and `BIG INTERSECTION` stop: home 1, `UnwrittenSetBigOperatorsWalk`.
-- **Row 645**, the empty sum declared `RR64`: home 1, `UnwrittenEmptyFloatSumWalk`, with its claim corrected to the declared case.
-- **The list face of row 20 at a declared type**: home 1, `UnwrittenComprehensionDeclaredTypeWalk`. Row 20 stays open for what no declared type reaches.
-- **Row 715**, `IntMap`'s comprehension operator declared `IntMap[\Val\]` while its body is a `Comprehension`: home 1, `IntMapComprehensionTypedWalk`.
-- **Row 716**, an empty reduction with no static argument and no declared type takes `ZZ32`'s identity whatever its expression's type: home 2, `XXXUnwrittenEmptyFloatSumUntypedWalk`. The specification settles it (`SUM[\RR64\]`'s zero), and walk has no static type to give it.
-- **Row 717**, a comprehension nested in another clause form whose instance a declared type fixes is built at its elements' run-time class, which the outer's element type refuses: home 2, `XXXNestedComprehensionDeclaredTypeWalk`.
+- **R-703**, walk refuses `body(i: I)`: home 1, `UnwrittenListMapComprehensionWalk`. It is red at `(i:BOTTOM)` with the line typed on the base's walk, and green now.
+- **R-646**, a set comprehension built at `Int` and refused at `Set[\ZZ32\]`: home 1, `ComprehensionTypedBindingWalk`.
+- **R-662**, `Set`'s unwritten `BIG UNION` and `BIG INTERSECTION` stop: home 1, `UnwrittenSetBigOperatorsWalk`.
+- **R-645**, the empty sum declared `RR64`: home 1, `UnwrittenEmptyFloatSumWalk`, with its claim corrected to the declared case.
+- **The list face of R-20 at a declared type**: home 1, `UnwrittenComprehensionDeclaredTypeWalk`. R-20 stays open for what no declared type reaches.
+- **R-715**, `IntMap`'s comprehension operator declared `IntMap[\Val\]` while its body is a `Comprehension`: home 1, `IntMapComprehensionTypedWalk`.
+- **R-716**, an empty reduction with no static argument and no declared type takes `ZZ32`'s identity whatever its expression's type: home 2, `XXXUnwrittenEmptyFloatSumUntypedWalk`. The specification settles it (`SUM[\RR64\]`'s zero), and walk has no static type to give it.
+- **R-717**, a comprehension nested in another clause form whose instance a declared type fixes is built at its elements' run-time class, which the outer's element type refuses: home 2, `XXXNestedComprehensionDeclaredTypeWalk`.
   - `zs: List[\ZZ32\] = BIG CONCAT[ys <- <|<|1, 2|>, <|3|>|>] <| 2 y | y <- ys |>` stops, 'body param 1 (i:List[\ZZ32\]) got arg ArrayList[\Int\]'.
   - It stopped on the base too, at `lift`.
 - **The dead fusion of nested reductions** (`DesugarerUtil.java:279`) is no defect of this rung's area: it is the team's own switch, and no program depends on it. It is listed for the curator below, with no row.
@@ -405,7 +405,7 @@ Commands worked out:
 - `git cat-file -e a874948ac:<path>`: whether a file is in the team's 2012 tree.
 
 Questions for the curator (decisions not taken):
-1. **An empty unwritten reduction with no declared type** (row 716) still takes `ZZ32`'s identity, or its operator's bound: walk has no element and no static type to stand for `N`. Alternatives:
+1. **An empty unwritten reduction with no declared type** (R-716) still takes `ZZ32`'s identity, or its operator's bound: walk has no element and no static type to stand for `N`. Alternatives:
    - (a) accept it as walk's limit until the switch-over, as P-59 accepts walk's coercion by value, with the expected failure as its record;
    - (b) keep it a defect, for a later rung that gives walk a static type there.
 

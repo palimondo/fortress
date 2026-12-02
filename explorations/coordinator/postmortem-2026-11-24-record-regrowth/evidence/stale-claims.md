@@ -58,7 +58,7 @@
 - "otherwise it is read from the export check's comparison of return types": the rung's record and the brief give the override rule as the error's ground, `REPORT.md:52` gives the export check as the reason to choose `Condition[\G\]`; the gap left on 2026-10-22 (`assessment.md:111`) is not settled. Kind: unsettled, to investigate. Source: evidence/f63-traced.md, 2.3 table, Evidence (c).
 - "The other repairs tried ... read the same count", "The `Condition.map` error was seen only under a checker change that did not land", "In their earlier forms": the referents (count 103 of 2026-09-22, rung P) are not in the entry; present meaning and comprehension fail. Kind: unsettled, to investigate. Source: evidence/f63-traced.md, 2.3 table, Present meaning and Comprehension; In short 7.
 - the cited line of `trait Condition` moved eight times after 2026-10-22 (`FortressLibrary.fsi:1053` now `:1017` in climb batch 29b's owed list; the scout found the trait at `:1008`). Kind: cites a thing that is gone or moved. Source: evidence/f63-traced.md, 1.6 and 1.7; evidence/consolidation/scout-checker-2.md, F-63, Exists today.
-- the same claim as F-286 and F-297 on `String`'s abstract `split` pair, and neither entry points to the other; row 355 (`zip` in `PureList.fsi:75`, open) and row 357 (`QQ`'s shape in `IntMap.fsi`, open) are not named by F-63; overlap with F-64 (row 354) on `QQ`. Kind: unsettled, to investigate. Source: evidence/f63-traced.md, 1.6 and 2.3 table, Consistency; evidence/consolidation/scout-checker-2.md, F-63, Said elsewhere.
+- the same claim as F-286 and F-297 on `String`'s abstract `split` pair, and neither entry points to the other; R-355 (`zip` in `PureList.fsi:75`, open) and R-357 (`QQ`'s shape in `IntMap.fsi`, open) are not named by F-63; overlap with F-64 (R-354) on `QQ`. Kind: unsettled, to investigate. Source: evidence/f63-traced.md, 1.6 and 2.3 table, Consistency; evidence/consolidation/scout-checker-2.md, F-63, Said elsewhere.
   - Two sources disagree in emphasis: the scout reported F-63's `Condition` line and `comprises { ... }` at `:397` as found and flagged nothing; the pilot and f63-traced found its reason and its test claim stale. f63-traced has no section named "Points to know before relying on it"; its findings are in 1.6, 1.7 and the 2.3 table, which are what is used here.
 
 ### F-65
@@ -75,11 +75,11 @@
 - status words cut (see F-67: the same followup line, shared with F-90). Kind: false today. Source: evidence/consolidation/followups-checker-2.md, "Made true of the tree" (F-67, F-75 and F-90).
 
 ### F-76
-- the entry calls rows 487, 546, 547 and 559 open; row 547 is CONTESTED. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-checker-2.md, F-76, Exists today.
+- the entry calls R-487, R-546, R-547 and R-559 open; R-547 is CONTESTED. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-checker-2.md, F-76, Exists today.
 
 ### F-77
-- row 555 was not called contested; it is now called contested. Kind: a ledger row's status disagrees. Source: evidence/consolidation/followups-checker-2.md, "Made true of the tree".
-  - Two sources disagree: evidence/consolidation/scout-checker-2.md, F-77, reports rows 555 CONTESTED and 589 NEGATIVE-VERIFIED with the note "entry only cites them" and flags nothing; the writer found the entry's words about row 555 wrong and changed them.
+- R-555 was not called contested; it is now called contested. Kind: a ledger row's status disagrees. Source: evidence/consolidation/followups-checker-2.md, "Made true of the tree".
+  - Two sources disagree: evidence/consolidation/scout-checker-2.md, F-77, reports R-555 CONTESTED and 589 NEGATIVE-VERIFIED with the note "entry only cites them" and flags nothing; the writer found the entry's words about R-555 wrong and changed them.
 
 ### F-78
 - `Functionals.scala:962-966` does not hold the attempt order (it holds `counted` and `holds` helpers); the order is in the list `attempts` in `Functionals.scala`. Kind: cites a thing that is gone or moved. Source: evidence/consolidation/scout-checker-2.md, F-78, Exists today; evidence/consolidation/followups-checker-2.md, "Made true of the tree".
@@ -117,23 +117,23 @@
 - the cut sentence on five examples that pass by walk's open parameter was not checked again (they may pass by F-228's join now); P-124 says every example must pass, while the five of `library/` run in no suite. Kind: unsettled, to investigate. Source: evidence/consolidation/followups.md, harness, "Open".
 
 ### F-129
-- cites row 962 without saying it is CONTESTED (F-140 says contested). Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-landed-1.md, F-129, Exists.
+- cites R-962 without saying it is CONTESTED (F-140 says contested). Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-landed-1.md, F-129, Exists.
 
 ### F-138
-- row 442's text (read to 330 characters) names `^` on `ZZ64`, shifts, `GCD` and `LCM` on `NN32`/`NN64`, not MIN or MAX or "NN32 with ZZ32 answers ZZ". Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-landed-1.md, F-138, Exists.
+- R-442's text (read to 330 characters) names `^` on `ZZ64`, shifts, `GCD` and `LCM` on `NN32`/`NN64`, not MIN or MAX or "NN32 with ZZ32 answers ZZ". Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-landed-1.md, F-138, Exists.
 
 ### F-144
-- row 665's text is about the load check of an inherited abstract method that "skips generic objects"; the entry cites it for a reduction with static parameters that "stops at its first join". Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-landed-1.md, F-144, Exists.
+- R-665's text is about the load check of an inherited abstract method that "skips generic objects"; the entry cites it for a reduction with static parameters that "stops at its first join". Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-landed-1.md, F-144, Exists.
 
 ### F-155
-- "loads and runs (F-155, F-258)" for the `h[\I\](a: Array[\RR64,I\])` beside `h[\J\](a: Array[\ZZ32,J\])` pair: no test under `tests/` or `compiler_tests/` writes the pair; one walk run observed it (`coordinator-work-2026-11-05.md`, item 260); F-155 and F-252 cite each other for it; `rung-walk-generic-pairs/REPORT.md` section 5 shows the same pair refused (row 416). Kind: beyond its support. Source: pilot/pilot.md, F-252, Findings 1.
-- the probe's `x` "is refused beside the library's MultiplicativeRing.x (row 341)" without saying that row 341 is FIXED. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-arrays.md, F-155, Exists.
+- "loads and runs (F-155, F-258)" for the `h[\I\](a: Array[\RR64,I\])` beside `h[\J\](a: Array[\ZZ32,J\])` pair: no test under `tests/` or `compiler_tests/` writes the pair; one walk run observed it (`coordinator-work-2026-11-05.md`, item 260); F-155 and F-252 cite each other for it; `rung-walk-generic-pairs/REPORT.md` section 5 shows the same pair refused (R-416). Kind: beyond its support. Source: pilot/pilot.md, F-252, Findings 1.
+- the probe's `x` "is refused beside the library's MultiplicativeRing.x (R-341)" without saying that R-341 is FIXED. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-arrays.md, F-155, Exists.
 
 ### F-156
 - "question 5" is not a heading of `run-c4/probes/vocabulary/REPORT.md` (`--check doc:...#5` NOT FOUND; it is item (5) under "## The five questions"). Kind: cites a thing that is gone or moved. Source: evidence/consolidation/scout-arrays.md, F-156, Sources.
 
 ### F-175
-- states row 547 as a departure without saying it is CONTESTED. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-spec.md, F-175, Exists.
+- states R-547 as a departure without saying it is CONTESTED. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-spec.md, F-175, Exists.
 
 ### F-180
 - `gap5-helper-raise.patch` NOT FOUND (`find . -name gap5-helper-raise.patch -not -path './.git/*'` empty); `nativeHelpers/simpleIntLiteralArith.java` is only a build `.class` (the entry says it was deleted). Kind: cites a thing that is gone or moved. Source: evidence/consolidation/scout-arrays.md, F-180, Exists.
@@ -154,12 +154,12 @@
 - a measurement given without its bounds; it now says it holds for climb batch 21's base, with its 8 cited to P-157. Kind: beyond its support. Source: evidence/consolidation/followups-checker-3.md, "Made true of the tree".
 
 ### F-251
-- the tree departs from P-151: `addLeft` and `addRight` stay in `AnyList` (row 799, contested); the entry did not say so. Kind: false today. Source: evidence/consolidation/followups-checker-3.md, "Made true of the tree".
+- the tree departs from P-151: `addLeft` and `addRight` stay in `AnyList` (R-799, contested); the entry did not say so. Kind: false today. Source: evidence/consolidation/followups-checker-3.md, "Made true of the tree".
 
 ### F-252
 - "unifies a symbolic size with a size parameter" is in none of the sections the old text cites (its source is `rung-walk-overload-if/SKEPTIC.md` section 2, commit `aa4b46d6e`, gated by `tests/GenericSizePairNestedWalk.fss`). Kind: beyond its support. Source: pilot/pilot.md, F-252, Findings 2.
-- "loads and runs (F-155, F-258)" for the `h` pair has no test and was observed once (see F-155); the cited section 5 of `rung-walk-generic-pairs/REPORT.md` shows the pair "refused, the same (row 416)" and predates the whole-type reading. Kind: beyond its support. Source: pilot/pilot.md, F-252, Findings 1.
-  - Two sources differ: evidence/consolidation/scout-landed-2.md, F-252, reports every test the entry names as found (14 tests, none not found) and its rows 416, 539, 787 as agreeing; the pilot found that the `h` pair itself has no test.
+- "loads and runs (F-155, F-258)" for the `h` pair has no test and was observed once (see F-155); the cited section 5 of `rung-walk-generic-pairs/REPORT.md` shows the pair "refused, the same (R-416)" and predates the whole-type reading. Kind: beyond its support. Source: pilot/pilot.md, F-252, Findings 1.
+  - Two sources differ: evidence/consolidation/scout-landed-2.md, F-252, reports every test the entry names as found (14 tests, none not found) and its R-416, R-539, R-787 as agreeing; the pilot found that the `h` pair itself has no test.
 
 ### F-254
 - the scout read `Library/FortressLibrary.fss:131` as `BIG LEXICO` text (the scout lists it under Exists without saying which claim the line should hold). Kind: unsettled, to investigate. Source: evidence/consolidation/scout-checker-3.md, F-254, Exists.
@@ -168,11 +168,11 @@
 - the checker's other readers of an `extends` clause ignore a conditional parent, and no ledger row holds this. Kind: unsettled, to investigate. Source: evidence/consolidation/followups-checker-3.md, "Investigate".
 
 ### F-265
-- its evidence was not stated: observed once, by a probe that is no longer in the tree; row 471 has no reproducer. Kind: beyond its support. Source: evidence/consolidation/followups-checker-3.md, "Made true of the tree" and "Investigate".
+- its evidence was not stated: observed once, by a probe that is no longer in the tree; R-471 has no reproducer. Kind: beyond its support. Source: evidence/consolidation/followups-checker-3.md, "Made true of the tree" and "Investigate".
 - (same entry) does walk still stop with an `InterpreterBug` at an `Object`-bounded type variable given a tuple?. Kind: unsettled, to investigate. Source: evidence/consolidation/followups-checker-3.md, "Investigate".
 
 ### F-266
-- states its Java exception as plain fact; row 1032 is CONTESTED. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-checker-3.md, F-266, Exists.
+- states its Java exception as plain fact; R-1032 is CONTESTED. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-checker-3.md, F-266, Exists.
 
 ### F-267
 - does the checker still refuse a subtrait that inherits an abstract method named by an operator static argument? no ledger row or test holds it. Kind: unsettled, to investigate. Source: evidence/consolidation/followups-checker-3.md, "Investigate".
@@ -186,7 +186,7 @@
 - "Fork 3, way 4a, under Q13.3" is not a heading of `rung-size-expressions/REPORT.md` (a bold lead at line 23, inside section 1). Kind: cites a thing that is gone or moved. Source: evidence/consolidation/scout-landed-2.md, F-270, Sources.
 
 ### F-276
-- row 342 is about walk's cache; its text does not say that the library is analysed afresh. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-checker-3.md, F-276, Exists.
+- R-342 is about walk's cache; its text does not say that the library is analysed afresh. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-checker-3.md, F-276, Exists.
 
 ### F-277
 - the old text named `FunctionalMethod.ast`, which does not exist; the file is `compiler/index/FunctionalMethod.java`. Kind: cites a thing that is gone or moved. Source: evidence/consolidation/followups-checker-3.md, "Made true of the tree".
@@ -205,7 +205,7 @@
 - "twelve commands of Shell.java:411-469": 11 `useCompilerLibraries()` call lines lie in 411-469 (12 with :471). Kind: false today. Source: evidence/consolidation/scout-checker-4.md, F-296, Exists.
 
 ### F-298
-- gives row 849 as a refusal case without a status word; row 849 is CONTESTED. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-checker-4.md, F-298, Exists.
+- gives R-849 as a refusal case without a status word; R-849 is CONTESTED. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-checker-4.md, F-298, Exists.
 
 ### F-299
 - "373 of 401" `builtinPrimitive` bindings: today 372 with the package, 402 without. Kind: false today. Source: evidence/consolidation/scout-checker-4.md, F-299, Exists.
@@ -235,26 +235,26 @@
 - the test `XXXGenericBesidePlainReturnParam` NOT FOUND; it is now `tests/GenericBesidePlainReturnParam.fss` (promoted 2026-11-17, `f6e24650e7`). Kind: cites a thing that is gone or moved. Source: evidence/consolidation/scout-arrays.md, F-361, Exists.
 
 ### F-370
-- states row 1032's Java exception as plain fact; row 1032 is CONTESTED. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-checker-5.md, F-370, Exists.
+- states R-1032's Java exception as plain fact; R-1032 is CONTESTED. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-checker-5.md, F-370, Exists.
 
 ### F-390
-- gives its `println` case as a plain exception; row 1098 is CONTESTED. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-checker-5.md, F-390, Exists.
+- gives its `println` case as a plain exception; R-1098 is CONTESTED. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-checker-5.md, F-390, Exists.
 
 ### F-393
-- refers to "its stand-in for row 1078" without saying row 1078 is FIXED. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-checker-5.md, F-393, Exists.
+- refers to "its stand-in for R-1078" without saying R-1078 is FIXED. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-checker-5.md, F-393, Exists.
 
 ### F-396
-- "`=` of two lists" at row 1137 claims more than its evidence: the skeptic compared two empty lists (`SkOneList`); the worker's program on two lists built by `addRight` died first on a size known only at run time (rows 25 and 307). Kind: beyond its support. Source: pilot/pilot.md, F-396, Findings 1.
-- row 1103 is listed among the departures "against the one library"; the row and the skill's trap say "against either library". Kind: false today. Source: pilot/pilot.md, F-396, Findings 2.
-- that a `Vector`'s `+` and `-` die at row 643 was observed by the skeptic (`SkOneVecOps`), but row 643's text names no vector; the tie is the skeptic's reading. Kind: beyond its support. Source: pilot/pilot.md, F-396, Findings 3.
-- row 1140 has reproducer "none"; the failure was observed once, in the gate's run of `tests/NumeralCoercionNumberAtCallWalk.fss` under the one library (`reviews/batch-36-review.md`, finding 3). Kind: beyond its support. Source: pilot/pilot.md, F-396, Findings 4.
-- lists row 1098 (CONTESTED) as a departure without marking it contested. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-checker-5.md, F-396, Exists.
+- "`=` of two lists" at R-1137 claims more than its evidence: the skeptic compared two empty lists (`SkOneList`); the worker's program on two lists built by `addRight` died first on a size known only at run time (R-25 and R-307). Kind: beyond its support. Source: pilot/pilot.md, F-396, Findings 1.
+- R-1103 is listed among the departures "against the one library"; the row and the skill's trap say "against either library". Kind: false today. Source: pilot/pilot.md, F-396, Findings 2.
+- that a `Vector`'s `+` and `-` die at R-643 was observed by the skeptic (`SkOneVecOps`), but R-643's text names no vector; the tie is the skeptic's reading. Kind: beyond its support. Source: pilot/pilot.md, F-396, Findings 3.
+- R-1140 has reproducer "none"; the failure was observed once, in the gate's run of `tests/NumeralCoercionNumberAtCallWalk.fss` under the one library (`reviews/batch-36-review.md`, finding 3). Kind: beyond its support. Source: pilot/pilot.md, F-396, Findings 4.
+- lists R-1098 (CONTESTED) as a departure without marking it contested. Kind: a ledger row's status disagrees. Source: evidence/consolidation/scout-checker-5.md, F-396, Exists.
 
 ## Skill sentences to change (the skill is wrong, the fact is right)
 
 These are the writers' own lists; the skill is `.claude/skills/fortress-repo/`. Each is given with the entry whose fact it repeats, and the source.
 
-- `references/interpreter.md:109`, now "On one core, the order is fixed for a given library". Should read: "With three JVM flags set together, `-XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=1`, the order is fixed for a given library, but a library edit can change it; which flag fixes it is not known." Entry F-108 (row 430). Source: followups.md, harness, "Skill sentences to change"; pilot/chunk-harness-gate.md, F-108 Consistency and "Found beside the entries".
+- `references/interpreter.md:109`, now "On one core, the order is fixed for a given library". Should read: "With three JVM flags set together, `-XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=1`, the order is fixed for a given library, but a library edit can change it; which flag fixes it is not known." Entry F-108 (R-430). Source: followups.md, harness, "Skill sentences to change"; pilot/chunk-harness-gate.md, F-108 Consistency and "Found beside the entries".
 - `references/build-and-caches.md:113`, names two caches folders. Should read: "At its end, the build keeps each of the three caches folders, `default_repository/caches`, `default_repository/caches-one` and `local_repository/caches`, only if the build's sources and build are as the last build left them and the folder holds that build's stamp, and empties it if not." Entry F-100. Source: followups.md, harness; chunk-harness-gate.md, F-100 Consistency.
 - `references/build-and-caches.md:114`, "`ant cleanCache` deletes both folders". Should read: "`ant cleanCache` deletes the three folders, whatever their stamp, and starts each again, empty, with the build's stamp." Entry F-100. Source: followups.md, harness; chunk-harness-gate.md, "Found beside the entries".
 - `references/tests-running.md:24`, "the specification's 130 extracted examples". Should read: "runs 130 of the specification's 135 extracted examples (...) under walk; the five of `SpecData/examples/library/` run in no suite." Entry F-114. Source: followups.md, harness; chunk-harness-gate.md, "Found beside the entries".
@@ -264,8 +264,8 @@ These are the writers' own lists; the skill is `.claude/skills/fortress-repo/`. 
 - `references/interpreter.md`, "What walk checks", first bullet. Now: "It accepts them if `comprises` clauses cover the overlap." Should read: "It accepts two top-level functions without static parameters, not methods, if declarations without static parameters below both cover the overlap through `comprises` clauses." Source: followups.md, exec, "Skill sentences to change".
 - `references/revival-changes.md`, "Dispatch and overloading". Now: "It compares declared domains where one lies strictly inside the other. Otherwise it compares the instances that the call makes." Should read: "Where one of the two declarations has static parameters of its own, it compares declared domains where one lies strictly inside the other. Otherwise, as for two functional methods of a generic trait or object, it compares the instances that the call makes." Source: followups.md, exec.
 - `SKILL.md`, "The phases" (optional). "as a failed dispatch" becomes "as a failed dispatch or another run-time error, such as an `if` on a non-`Boolean` (F-239)". Source: followups.md, exec.
-- `references/revival-changes.md`, "Traits and objects", after "...as `(1,2) < (1,2.5)` (row 511).": add "Operands declared with one type at each position, as `p: (ZZ32,RR64) = (1,2)`, compare." Entry F-92 then leaves FACTS. Source: followups-checker-2.md, "Skill sentence to change".
-- `references/sources.md:1193`, cites "row 962 (F-74, F-140)"; F-74 is now F-341. Source: followups-checker-2.md, "Skill sentence to change".
+- `references/revival-changes.md`, "Traits and objects", after "...as `(1,2) < (1,2.5)` (R-511).": add "Operands declared with one type at each position, as `p: (ZZ32,RR64) = (1,2)`, compare." Entry F-92 then leaves FACTS. Source: followups-checker-2.md, "Skill sentence to change".
+- `references/sources.md:1193`, cites "R-962 (F-74, F-140)"; F-74 is now F-341. Source: followups-checker-2.md, "Skill sentence to change".
 - `references/compiler.md`, "The checker's time", the hash sentence: add "Inference variables, walk's wrapped values and the nodes that hold them hash by the JVM's identity hashes, as the checker's `DeclaredFunction`s do; no count-stage output and no checker choice reads that order." (F-232 could then leave.) Source: followups-checker-3.md, "Skill sentences to change".
 - `references/compiler.md`, "The checker's time", `MethodSizeJUTest`: add "and if a listed method is gone or back under the limit". Source: followups-checker-3.md.
 - `references/compiler.md`, "The checker's time": "about 80 to 180 seconds" should read "about 60 to 180 seconds" (F-240: about 65 s). Source: followups-checker-3.md.

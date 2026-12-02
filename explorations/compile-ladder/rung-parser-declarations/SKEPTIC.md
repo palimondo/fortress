@@ -31,9 +31,9 @@ The branch already carried REPORT.md and record.md (`434c8290f2`), so nothing wa
    | O3: `opr SUM`, `opr PROD` in ASCII | `4 5` | `4 5` | | |
 
    Walk and the compiled path agree wherever both ran. The commands are the brief's: `old-fortress.sh <base build> <caches> P.fss`, and `compile P.fss` then `run P`; `bin/fortress` for the new code (`link` for Pfx, which imports an api).
-7. **The homes.** Rows 133 and 5: home 1, the four tests. The report's defects 3 and 4: home 3, row 1004 and row 42's new line, as written.
-8. **The ledger.** `ledger.py find` on the signs gives rows 5, 42, 65 and 904; 65 (Fortify) is not reached, and 904 is why a compiled program prints `?` for a sign in a string, on both trees.
-9. **The report and the record.** The cited lines say what they are cited for (`Symbol.rats:175-181`, `:255-260`; `NodeUtil.java:1455`, `:1471`; `Operators.java:2080-2082`; `Expression.rats:45-49`; `concrete-syntax.tex:737-740`). The suites are those the skill asks of a parser edit, at `285255aa77`: `ant testQuick`, `BUILD SUCCESSFUL`; `ant testSystem`, one red of 832, row 985's expected failure passing once. No sentence of the specification is made false. One omission: fix 2.
+7. **The homes.** R-133 and R-5: home 1, the four tests. The report's defects 3 and 4: home 3, R-1004 and R-42's new line, as written.
+8. **The ledger.** `ledger.py find` on the signs gives R-5, R-42, R-65 and R-904; 65 (Fortify) is not reached, and 904 is why a compiled program prints `?` for a sign in a string, on both trees.
+9. **The report and the record.** The cited lines say what they are cited for (`Symbol.rats:175-181`, `:255-260`; `NodeUtil.java:1455`, `:1471`; `Operators.java:2080-2082`; `Expression.rats:45-49`; `concrete-syntax.tex:737-740`). The suites are those the skill asks of a parser edit, at `285255aa77`: `ant testQuick`, `BUILD SUCCESSFUL`; `ant testSystem`, one red of 832, R-985's expected failure passing once. No sentence of the specification is made false. One omission: fix 2.
 10. **Names.** `ApiPostfixExponentOpLib` is the only new name on the source path; nothing else in the tree declares it.
 11. **A loud failure made quiet.** None. The other way: a program's own prefix `∑` or `∏` with an operator after its operand changes its value without a message (O6). Fork P1 gives it: the sign begins a reduction, whose body is the whole expression. No line of the tree is such a program.
 

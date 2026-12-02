@@ -16,10 +16,10 @@ Written on `main` above `b3bfdf2526`, the judge's ruling (`explorations/compile-
 
 The built PDF, `pdftotext -layout Specification/fortress/fortress.pdf -`:
 
-    (row 652). The code generator refuses a varargs parameter under the compiled path's own library, which de-
+    (R-652). The code generator refuses a varargs parameter under the compiled path's own library, which de-
     clares no ImmutableArray; against the Fortress standard libraries it compiles one, but a program compiled
-    against the Fortress standard libraries does not run yet (row 1062), and Section I.1.38 names the forms that it
-    does not yet compile. An object takes no varargs parameter (row 11). The code generator refuses the modifier
+    against the Fortress standard libraries does not run yet (R-1062), and Section I.1.38 names the forms that it
+    does not yet compile. An object takes no varargs parameter (R-11). The code generator refuses the modifier
 
     The Working Draft said that keyword parameters and variable size argument lists are supported. Keyword parameters are not
     built, and no program with a variable size argument list runs on the compiled path yet.
@@ -28,5 +28,5 @@ Section I.1.38 of the same PDF is "The type of a varargs parameter", the entry `
 
 ## Deviations from the ruling
 
-- Step 5 asks for the Effect's sentence "quoted at `c799851472` with file and line" as `changes.tex:6407-6409`. Those are its lines on the merged tree; at `c799851472` the sentence is at `:6393-6395` (`git show c799851472:Specification/appendices/changes.tex | sed -n '6393,6395p'` prints "Keyword parameters are built in neither implementation (row~652); the code / generator refuses a varargs parameter (row~624), and an object takes none / (row~11)."), since G's commit added 14 lines to the `revival-varargs` entry above it (`git diff --stat c799851472 b3bfdf2526 -- Specification`: `changes.tex | 18 ++++++++++++++++--`). The item gives `:6393-6395` at `c799851472` and names `:6407-6409` as the merged tree's lines. `nutshell.tex:110-111` is the same at both.
+- Step 5 asks for the Effect's sentence "quoted at `c799851472` with file and line" as `changes.tex:6407-6409`. Those are its lines on the merged tree; at `c799851472` the sentence is at `:6393-6395` (`git show c799851472:Specification/appendices/changes.tex | sed -n '6393,6395p'` prints "Keyword parameters are built in neither implementation (R-652); the code / generator refuses a varargs parameter (R-624), and an object takes none / (R-11)."), since G's commit added 14 lines to the `revival-varargs` entry above it (`git diff --stat c799851472 b3bfdf2526 -- Specification`: `changes.tex | 18 ++++++++++++++++--`). The item gives `:6393-6395` at `c799851472` and names `:6407-6409` as the merged tree's lines. `nutshell.tex:110-111` is the same at both.
 - Step 7 commits four paths; this file, which the repair stage's brief asks for when a step deviates, is a fifth in the same commit.

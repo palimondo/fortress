@@ -105,22 +105,22 @@ It also notes one error in the history. The block of 2026-10-13 19:09Z names `bc
 
 **Before.**
 
-> - P-123 **Row 366's three-line fix waits for a rung of its own, and route C gets no entry in the specification's Proposed Features.** Both are batch 5's defaults, which he took: the fix is not in design B as he decided it (P-41), and Appendix I already carries route C, the alternative to the flat tower (P-96).
+> - P-123 **R-366's three-line fix waits for a rung of its own, and route C gets no entry in the specification's Proposed Features.** Both are batch 5's defaults, which he took: the fix is not in design B as he decided it (P-41), and Appendix I already carries route C, the alternative to the flat tower (P-96).
 
 **After.** Struck.
 
 **Why.**
 - **Rule 3: a one-time approval, carried out, that carries no standing rule.**
   - His only word is "Batch 5 go", at 2026-09-26T11:08:59.285Z. It answers the coordinator's ask of 10:49:36.728Z, which I read whole in the transcript (B1:6966).
-  - The ask said: "Three small choices left, each with a default the batch uses unless you say otherwise". Two of the three were "A related three-line fix (row 366) waits for a later rung instead of riding with the size work." and "The spec gets no extra appendix entry for route C. The changes appendix and the decision record already keep it."
+  - The ask said: "Three small choices left, each with a default the batch uses unless you say otherwise". Two of the three were "A related three-line fix (R-366) waits for a later rung instead of riding with the size work." and "The spec gets no extra appendix entry for route C. The changes appendix and the decision record already keep it."
   - It ended: "The ask: go for batch 5 with those defaults." So each default was for that batch.
-  - Both were carried out. Rung Z left row 366: "Row 366 was not touched (Q3 = (b))" (`compile-ladder/climb-batch-5/RECORD.md:49`). Rung S wrote route C into Appendix I (`3924e7ec3`; `changes.tex:4119`) and wrote no entry in Proposed Features (`future.tex` has no "route").
+  - Both were carried out. Rung Z left R-366: "R-366 was not touched (Q3 = (b))" (`compile-ladder/climb-batch-5/RECORD.md:49`). Rung S wrote route C into Appendix I (`3924e7ec3`; `changes.tex:4119`) and wrote no entry in Proposed Features (`future.tex` has no "route").
 - **Rule 12: his later word settles it.**
   - At 2026-09-27T02:26:42.155Z he quoted a line from the coordinator's proposal of 02:04:55.936Z, its Q1: "One-off gos like "Batch 5 go" or "(a), push" live only in that batch's record." He wrote that this does not need to be entered into the permanent record at all.
   - `892687076` then removed the pure gos but kept this one. `03f215fe4` kept it again, as "the go that took the three defaults, which stand". But the defaults were the batch's, and the batch has landed.
 - **The reason clause would fail rule 8 if the entry stayed.**
   - "the fix is not in design B as he decided it (P-41)" is the coordinator's: `ab933086b` added it from Q3 of `CLIMB-BATCH-5.md`. It was not in the ask that he answered.
-  - Its premise is doubtful. His "All right. B it is." (2026-09-24T16:17:27.464Z) answered the coordinator's ask of 15:39:10.560Z. That ask said that what B commits him to is in its earlier message and in § 9 of the design brief. § 9 lists "row 366's three `ONLY` lines taken with it" under B (`reviews/size-runtime-design-brief.md:349`).
+  - Its premise is doubtful. His "All right. B it is." (2026-09-24T16:17:27.464Z) answered the coordinator's ask of 15:39:10.560Z. That ask said that what B commits him to is in its earlier message and in § 9 of the design brief. § 9 lists "R-366's three `ONLY` lines taken with it" under B (`reviews/size-runtime-design-brief.md:349`).
 - "Appendix I already carries route C" is true today. It was not true when he gave the go: the ask said "already keep it", but rung S wrote it later that day. This does not change the verdict.
 
 **Rules in conflict.** Rule 6 and rule 3 point different ways on the route C half.
@@ -130,9 +130,9 @@ It also notes one error in the history. The block of 2026-10-13 19:09Z names `bc
 - So I strike the whole entry, and put the route C half to him as question 1. I did not force it.
 
 **What leaves POSITIONS, and where it goes.**
-- **Row 366's fix.** The open failure stays in the gap ledger as row 366 (NEGATIVE-VERIFIED, with the expected failure `XXXOprParamRungS.test`). No line of PLAN, the review queue, HELD or BOOT schedules its rung (scout §5). Scheduling it is the coordinator's work, not a question for him. It gets no queue item: he took the default, so nothing waits for his review.
+- **R-366's fix.** The open failure stays in the gap ledger as R-366 (NEGATIVE-VERIFIED, with the expected failure `XXXOprParamRungS.test`). No line of PLAN, the review queue, HELD or BOOT schedules its rung (scout §5). Scheduling it is the coordinator's work, not a question for him. It gets no queue item: he took the default, so nothing waits for his review.
 - **Route C.** P-96 holds Appendix I as its place.
-- **F-39.** It ends "...works on its reproducer, and the row waits (P-123)". `record.py` refuses `remove` while a pointer to the entry remains, so the apply rewrites F-39 to end "...works on its reproducer, and the row is open." Its source is the ledger's row 366. This is the one line outside the chunk that the apply touches. The brief says to edit none of them, but the strike cannot run without this one.
+- **F-39.** It ends "...works on its reproducer, and the row waits (P-123)". `record.py` refuses `remove` while a pointer to the entry remains, so the apply rewrites F-39 to end "...works on its reproducer, and the row is open." Its source is the ledger's R-366. This is the one line outside the chunk that the apply touches. The brief says to edit none of them, but the strike cannot run without this one.
 
 **History line.** The tool writes one block with the removal, and one with F-39's rewrite. "What record.py wrote" gives both whole. The removal's block puts back the three sources that the judgement names: the go, his word of 09-27, and "B it is". Each comes with the coordinator's text that it answered.
 
@@ -143,10 +143,10 @@ It also notes one error in the history. The block of 2026-10-13 19:09Z names `bc
 - `FACTS.md:32`, F-39: rewritten in the apply (above).
 - `review-queue.md:393` and `:394` cite "P-123's history, its block of 2026-10-13 20:01Z". The history stays, so they need nothing.
 - `.claude/skills/coordinator/references/sources.md:48`, "Masked differences and respelled lines: P-123's clause.". These clauses were cut on 2026-10-13 (`1632b5dfa`, `9dd34a1f2`). After the strike, the line would name P-123's history, its blocks of 2026-10-13 19:58Z and 20:01Z.
-- `.claude/skills/fortress-repo/references/sources.md:617` names "POSITIONS P-123, "Row 366's three-line fix waits ...", its masking sentence". It would name P-123's history, its block of 2026-10-13 20:01Z, where the masking sentence stood. The tool does not check this quote, since it is outside the record.
+- `.claude/skills/fortress-repo/references/sources.md:617` names "POSITIONS P-123, "R-366's three-line fix waits ...", its masking sentence". It would name P-123's history, its block of 2026-10-13 20:01Z, where the masking sentence stood. The tool does not check this quote, since it is outside the record.
 - `sources.md:618` ("P-123's last sentence ... was already in "Names, comments, citations"; no change") is a record of its day. It could name P-123's history, its block of 19:58Z.
 - `sources.md:161` and `:228` cite POSITIONS "The gate's comparisons.". That is P-123's title before `ab933086b`, so both lines were stale before this audit. Each would name P-123's history, its block of 2026-10-13 19:09Z. `pointers.py` does not find them, since they give no number.
-- `coordinator-skill-outline.md:460` ("Stays: row 366 waits; no route C entry goes into Proposed Features.") is a record of the outline's day. It needs nothing.
+- `coordinator-skill-outline.md:460` ("Stays: R-366 waits; no route C entry goes into Proposed Features.") is a record of the outline's day. It needs nothing.
 - P-41 and P-96: only P-123 points to them here, and nothing points back.
 
 ## P-124
@@ -284,9 +284,9 @@ What changed, against the run before the apply:
 
 ### P-123
 
-2026-10-22 01:17Z · removed · from `explorations/coordinator/positions-audit/full/evidence/corrections-c8.md`, "P-123" · from `explorations/coordinator/positions-audit/full/evidence/judgement-c8.md`, "P-123" · by the POSITIONS audit's writer for chunk c8 (Opus), proposed for his review: struck as a one-time approval, carried out, that carries no standing rule, and at his word of 2026-09-27T02:26:42.155Z: on the coordinator's line "One-off gos like "Batch 5 go" or "(a), push" live only in that batch's record." (its proposal of 02:04:55.936Z), this does not need to be entered into the permanent record at all; `892687076` removed the pure gos but kept this one, and `03f215fe4` kept it as the go that took three defaults which stand. Its source: his "Batch 5 go" at 2026-09-26T11:08:59.285Z, to the coordinator's 10:49:36.728Z ask to go for batch 5 with its defaults, each one a default the batch uses: row 366's three-line fix waits for a later rung instead of riding with the size work, and the specification gets no extra appendix entry for route C, since the changes appendix and the decision record keep it. Both were carried out: rung Z left row 366 (`compile-ladder/climb-batch-5/RECORD.md`), and rung S wrote route C into Appendix I (`3924e7ec3`), not into Proposed Features. The reason "the fix is not in design B as he decided it" was the coordinator's, added at `ab933086b` from `CLIMB-BATCH-5.md`'s Q3, and doubtful: his "All right. B it is." at 2026-09-24T16:17:27.464Z answered the coordinator's 15:39:10.560Z ask, which named the design brief's section 9, and section 9 lists row 366's three lines under B. Row 366 stays open in the gap ledger; route C's place is Appendix I (P-96). Whether route C stays out of Proposed Features as a standing rule is put to him.
+2026-10-22 01:17Z · removed · from `explorations/coordinator/positions-audit/full/evidence/corrections-c8.md`, "P-123" · from `explorations/coordinator/positions-audit/full/evidence/judgement-c8.md`, "P-123" · by the POSITIONS audit's writer for chunk c8 (Opus), proposed for his review: struck as a one-time approval, carried out, that carries no standing rule, and at his word of 2026-09-27T02:26:42.155Z: on the coordinator's line "One-off gos like "Batch 5 go" or "(a), push" live only in that batch's record." (its proposal of 02:04:55.936Z), this does not need to be entered into the permanent record at all; `892687076` removed the pure gos but kept this one, and `03f215fe4` kept it as the go that took three defaults which stand. Its source: his "Batch 5 go" at 2026-09-26T11:08:59.285Z, to the coordinator's 10:49:36.728Z ask to go for batch 5 with its defaults, each one a default the batch uses: R-366's three-line fix waits for a later rung instead of riding with the size work, and the specification gets no extra appendix entry for route C, since the changes appendix and the decision record keep it. Both were carried out: rung Z left R-366 (`compile-ladder/climb-batch-5/RECORD.md`), and rung S wrote route C into Appendix I (`3924e7ec3`), not into Proposed Features. The reason "the fix is not in design B as he decided it" was the coordinator's, added at `ab933086b` from `CLIMB-BATCH-5.md`'s Q3, and doubtful: his "All right. B it is." at 2026-09-24T16:17:27.464Z answered the coordinator's 15:39:10.560Z ask, which named the design brief's section 9, and section 9 lists R-366's three lines under B. R-366 stays open in the gap ledger; route C's place is Appendix I (P-96). Whether route C stays out of Proposed Features as a standing rule is put to him.
 
-- P-123 **Row 366's three-line fix waits for a rung of its own, and route C gets no entry in the specification's Proposed Features.** Both are batch 5's defaults, which he took: the fix is not in design B as he decided it (P-41), and Appendix I already carries route C, the alternative to the flat tower (P-96).
+- P-123 **R-366's three-line fix waits for a rung of its own, and route C gets no entry in the specification's Proposed Features.** Both are batch 5's defaults, which he took: the fix is not in design B as he decided it (P-41), and Appendix I already carries route C, the alternative to the flat tower (P-96).
 ```
 
 `FACTS-history.md`:
@@ -294,9 +294,9 @@ What changed, against the run before the apply:
 ```
 ### F-39
 
-2026-10-22 01:17Z · rewritten · from `explorations/coordinator/positions-audit/full/evidence/corrections-c8.md`, "P-123" · by the POSITIONS audit's writer for chunk c8 (Opus), proposed for his review: the pointer to P-123 dropped, since this correction strikes P-123, batch 5's go, carried out; the row's state stated for itself: open in the gap ledger, row 366, with its expected failure `XXXOprParamRungS`; no line of PLAN schedules its fix.
+2026-10-22 01:17Z · rewritten · from `explorations/coordinator/positions-audit/full/evidence/corrections-c8.md`, "P-123" · by the POSITIONS audit's writer for chunk c8 (Opus), proposed for his review: the pointer to P-123 dropped, since this correction strikes P-123, batch 5's go, carried out; the row's state stated for itself: open in the gap ledger, R-366, with its expected failure `XXXOprParamRungS`; no line of PLAN schedules its fix.
 
-- F-39 **An operator static argument is a compile-time name on both paths and by the specification, and no code reads it at run time.** The specification and walk substitute its name into the trait's methods; the compiled path carries it in the class name, with no descriptor. Only two tests declare an `opr` static parameter. Compiled, `Op[\+\]()` dies with `NoSuchMethodError` on its descriptor's `factory()` (row 366). A three-line fix in `MethodInstantiater` works on its reproducer, and the row waits (P-123). Detail: `perf-probes/nat/opr-kind-history.md` sections 2 and 3.
+- F-39 **An operator static argument is a compile-time name on both paths and by the specification, and no code reads it at run time.** The specification and walk substitute its name into the trait's methods; the compiled path carries it in the class name, with no descriptor. Only two tests declare an `opr` static parameter. Compiled, `Op[\+\]()` dies with `NoSuchMethodError` on its descriptor's `factory()` (R-366). A three-line fix in `MethodInstantiater` works on its reproducer, and the row waits (P-123). Detail: `perf-probes/nat/opr-kind-history.md` sections 2 and 3.
 ```
 
 **What check does not see.** It checks pointers only inside FACTS and POSITIONS, and only for a live target and its quoted words. The lines elsewhere that this proposal leaves stale, and the ones that were stale before it, pass. Each entry's "Pointers elsewhere" lists them. They are:

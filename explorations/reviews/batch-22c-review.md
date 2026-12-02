@@ -95,7 +95,7 @@ From `batch-measures.py` on the five runs, and this review's scripts on this run
 - **Cache refills:** 0. **Refusal cycles:** 1 rung, A, its judge 146K (3.2 %).
 - **The skill's load** (`skill-load.py`): 629K, 13.6 %: 126K of load text (2.7 %) and 503K over 190 part reads (10.9 %), against 12.5 % at 22. `revival-changes.md` was read 14 times (80K), `compiler.md` 12 times (47K). Five calls read `sources.md`, which the skill keeps for its own upkeep: rung B, skeptic B twice, the gather and the review, each to list or check a sentence the batch made false.
 - **Builds:** each rung built its tree, O twice (the change and its pass); skeptic A built its fix; the gather built the merged tree; the gate built `main`. Every build but the gate's was of new code (finding 5).
-- **Rows:** 11 opened (834 to 844); 7 closed (782, 827, 828, 829, 412, 759 and 816); 11 rewritten (71, 96, 339, 470, 592, 603, 653, 691, 719, 825 and 832), and rows 834 and 835 again by the review. Every note asked for is in (`RECORD.md:170-172`): row 592's, refused for length, went in by a rewrite.
+- **Rows:** 11 opened (834 to 844); 7 closed (782, 827, 828, 829, 412, 759 and 816); 11 rewritten (71, 96, 339, 470, 592, 603, 653, 691, 719, 825 and 832), and R-834 and R-835 again by the review. Every note asked for is in (`RECORD.md:170-172`): R-592's, refused for length, went in by a rewrite.
 
 Per agent, in order of start (UTC; ids are the transcripts' `agent-<id>.jsonl`; messages are distinct message ids):
 
@@ -123,12 +123,12 @@ Rung A's judge started 17 minutes after skeptic A's verdict (00:42:00), when ske
 
 - **The gather** (501K, 44.2 minutes):
   - It composed the four rung commits on `main` one patch at a time (`git apply --3way --index`), each folded and committed before the next, in the order O, L, B, A, as the record foresaw: L before B by `run.sh`'s header, O before A by the manifest where two files order them both ways (`RECORD.md:19-33`). No conflict.
-  - It seeded `/home/user/fortress-gather22c` from the base build, applied the four patches, built it and ran the library order. Its index tree `811d7f717` equals `main`'s code after `cc47b637d` but for two comment lines and `changes.tex` (`RECORD.md:7`). Under `nice -n 19`, one at a time, by one detached script: the 25 compiled `.test` files the rungs add or change, 'OK (31 tests)'; four walk tests, 'OK (4 tests)'; the distance stage, '#total 0', 215 s; the count stage, 0, 161 s (01:17:36 to 01:20:17); the 52 demos, 'demos: 52 run, 52 reached their end', 01:20:17 to 01:49:06; and one compile of `ListTest.fss` for row 71.
-  - It opened rows 834 to 844 and closed seven. It added F-295, F-296 and F-297 and rewrote F-282, F-286, F-287, F-288, F-289, F-292, F-294, F-53 and others. It re-anchored by symbol the lines that earlier hunks moved, in rung A's commit (`RECORD.md:32-39`).
-  - It found the one interaction of text with code, rung L's check against rung A's "same header", and filed it as row 844 and gather.1, with two sentences in the Appendix I entry's Effect.
-  - Misses: it stopped at row 844 where rows 839 and 842, opened in the same composition against the same sentence, were owed in the Effect too (the judge's ruling, section 3; finding 2). It ran both stages, which the gate ran again on the same code (finding 5).
-- **The merged-diff review** (376K, 26.6 minutes, beside the gate): **not approved**, one blocking finding: the Effect of rung A's entry named rows 841 and 844 and not rows 839 and 842. Its corrections in `f8bb64872`: rows 834 and 835's `source-code.tex` lines, row 71's notes, F-295's and PLAN's `shadow-patch.py` lines, F-292's tree, `sources.md:869` for the skill writer, and review.1, review-routed.1 and review-routed.2 in PLAN. It checked every skeptic's fix as applied.
-- **The review's judge** (231K, 16.0 minutes): repair. It upheld the finding for rows 839 and 842 and extended it to row 834's half for a method that is not abstract, the sentence to go in only if a probe showed the refusal. Rows 834's top-level half and 835 are not owed in this entry, since it revises one sentence of the subsection (judge-review.2). Three more departures found by reading went to PLAN as judge-review.1 (`climb-batch-22c/JUDGE-review.md`, sections 1 to 4).
+  - It seeded `/home/user/fortress-gather22c` from the base build, applied the four patches, built it and ran the library order. Its index tree `811d7f717` equals `main`'s code after `cc47b637d` but for two comment lines and `changes.tex` (`RECORD.md:7`). Under `nice -n 19`, one at a time, by one detached script: the 25 compiled `.test` files the rungs add or change, 'OK (31 tests)'; four walk tests, 'OK (4 tests)'; the distance stage, '#total 0', 215 s; the count stage, 0, 161 s (01:17:36 to 01:20:17); the 52 demos, 'demos: 52 run, 52 reached their end', 01:20:17 to 01:49:06; and one compile of `ListTest.fss` for R-71.
+  - It opened R-834, R-835, R-836, R-837, R-838, R-839, R-840, R-841, R-842, R-843, R-844 and closed seven. It added F-295, F-296 and F-297 and rewrote F-282, F-286, F-287, F-288, F-289, F-292, F-294, F-53 and others. It re-anchored by symbol the lines that earlier hunks moved, in rung A's commit (`RECORD.md:32-39`).
+  - It found the one interaction of text with code, rung L's check against rung A's "same header", and filed it as R-844 and gather.1, with two sentences in the Appendix I entry's Effect.
+  - Misses: it stopped at R-844 where R-839 and R-842, opened in the same composition against the same sentence, were owed in the Effect too (the judge's ruling, section 3; finding 2). It ran both stages, which the gate ran again on the same code (finding 5).
+- **The merged-diff review** (376K, 26.6 minutes, beside the gate): **not approved**, one blocking finding: the Effect of rung A's entry named R-841 and R-844 and not R-839 and R-842. Its corrections in `f8bb64872`: R-834 and R-835's `source-code.tex` lines, R-71's notes, F-295's and PLAN's `shadow-patch.py` lines, F-292's tree, `sources.md:869` for the skill writer, and review.1, review-routed.1 and review-routed.2 in PLAN. It checked every skeptic's fix as applied.
+- **The review's judge** (231K, 16.0 minutes): repair. It upheld the finding for R-839 and R-842 and extended it to R-834's half for a method that is not abstract, the sentence to go in only if a probe showed the refusal. R-834's top-level half and 835 are not owed in this entry, since it revises one sentence of the subsection (judge-review.2). Three more departures found by reading went to PLAN as judge-review.1 (`climb-batch-22c/JUDGE-review.md`, sections 1 to 4).
 - **The repair** (214K, 8.2 minutes): `39f28f2f4`. The probe showed the method half ('due to different method m', 'Saw expected failure', 'OK (2 tests)'), so the Effect gained all three sentences (`Specification/appendices/changes.tex:4390-4409`). It corrected rung A's decision record (`rung-abstract-declared/decision-record.md:68`), built the specification clean and removed the build, and ran the two checks. The gate did not run again: no path it reads changed (`repairRerun`).
 - **The gate** (132K, 25.4 minutes): green on `a0c48211c`, as section 1 gives.
 - **The commit** (136K, 7.2 minutes): it landed the tables, the per-site list and the `# repair-ungated` line, ran the quick microGPT walk check, rebuilt `Specification/fortress.pdf` (689 pages), and pushed `main` to the three refs on the first try. It changed F-53's title to name climb batch 22c and named F-240's title as false, leaving it. It removed the four rung worktrees and kept the gather's.
@@ -142,15 +142,15 @@ Its verdict lines (`summary.txt:123`, `:125`): "VERDICT: 7 PASS, 0 FAIL of 7 -- 
 
 **The exit as stated.** P-33: "Phase 3 ends when the compiled checker reports no error on the apis and components of the interpreter's library that the distance to the switch-over counts (F-53 defines the distance, says what it counts and holds its value)" (`POSITIONS.md:30`). F-53 now names the fourteen components (`FACTS.md:48`), and F-289 the setting `compile` (`FACTS.md:124`).
 
-The gate's distance stage reads `#total 0`, every kind 0 and `#crash none`, over the fourteen, under the compile command's own setting, with every top-level operator read by the export check (P-155) and every api member counted (P-158). The count stage reads 0. **So the zero meets phase 3's exit as P-33 states it.** His framing of 26 October, 07:30 UTC, named this batch as phase 3's close (`conversations/02-phase3-exit-foundations.md`, sections 6 and 9), which the record's question 1 put with the default yes (`CLIMB-BATCH-22c.md:65-71`). Of the three readings that climb batch 22's zero rested on (`reviews/batch-22-review.md`, section 6), rung A removed the first (row 816) and rung O the third (row 782). Row 731's checker gap stays, for user programs and the demos, not the library (F-285).
+The gate's distance stage reads `#total 0`, every kind 0 and `#crash none`, over the fourteen, under the compile command's own setting, with every top-level operator read by the export check (P-155) and every api member counted (P-158). The count stage reads 0. **So the zero meets phase 3's exit as P-33 states it.** His framing of 26 October, 07:30 UTC, named this batch as phase 3's close (`conversations/02-phase3-exit-foundations.md`, sections 6 and 9), which the record's question 1 put with the default yes (`CLIMB-BATCH-22c.md:65-71`). Of the three readings that climb batch 22's zero rested on (`reviews/batch-22-review.md`, section 6), rung A removed the first (R-816) and rung O the third (R-782). R-731's checker gap stays, for user programs and the demos, not the library (F-285).
 
 **What the zero rests on now**, named so that the landing report states it beside phase 3's end:
-- **Fork 8's reading of `var` (row 844; gather.1).** The export check compares an object's value parameter less `var` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:694`). The text asks a satisfying object declaration for "the same header" (`Specification/basic/components/source-code.tex:373-375`; `apis.tex:256`), and an object's header holds its parameters' modifiers (`objects.tex:104-109`). Under the text's reading, `OneShotFlag` has one export error, 'different parameters for object constructors' (the planner's run b14, `CLIMB-BATCH-22c.md:310`), and the api cannot write `var`, since the parser refuses it (row 838). **So the zero over the fourteen holds only under this reading.** Its default: as landed. Home: gather.1 (`PLAN.md:612`) and L.worker.1 (`:607`).
-- **The check's stricter readings hide nothing.** Rows 834 (a narrower return refused), 835 (a functional method never satisfies), 836 (static parameters compared by name) and 842 (a getter does not satisfy a field), and judge-review.1's three by reading, each refuse more than the text. A zero under them is a zero under the text.
-- **Row 839, the one other laxer reading,** compares no name of an object's value parameter. By this review's read of the 14 components' files (`objparams.py`), the 42 objects declared in both an api and its component have equal parameter names, so it hides nothing today. That is a read of the text, not a run.
+- **Fork 8's reading of `var` (R-844; gather.1).** The export check compares an object's value parameter less `var` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:694`). The text asks a satisfying object declaration for "the same header" (`Specification/basic/components/source-code.tex:373-375`; `apis.tex:256`), and an object's header holds its parameters' modifiers (`objects.tex:104-109`). Under the text's reading, `OneShotFlag` has one export error, 'different parameters for object constructors' (the planner's run b14, `CLIMB-BATCH-22c.md:310`), and the api cannot write `var`, since the parser refuses it (R-838). **So the zero over the fourteen holds only under this reading.** Its default: as landed. Home: gather.1 (`PLAN.md:612`) and L.worker.1 (`:607`).
+- **The check's stricter readings hide nothing.** R-834 (a narrower return refused), 835 (a functional method never satisfies), 836 (static parameters compared by name) and 842 (a getter does not satisfy a field), and judge-review.1's three by reading, each refuse more than the text. A zero under them is a zero under the text.
+- **R-839, the one other laxer reading,** compares no name of an object's value parameter. By this review's read of the 14 components' files (`objparams.py`), the 42 objects declared in both an api and its component have equal parameter names, so it hides nothing today. That is a read of the text, not a run.
 - **The scope:** the fourteen. The library's other components are cleared as the need arises, `System` by the switch-over (P-33, his answer of 22:29 UTC on 2026-10-29, review-queue item 283).
 
-**What stands between the library and the switch-over** is as climb batch 22's review gave it (section 6 there), with two changes: rows 816 and 782 are gone, and the compile command's bound is `Any`. The natives come first (P-33; climb batch 23, `coordinator/CLIMB-BATCH-23.md`), then the code generator's 52 refusals (F-34), row 701, and the names batch.
+**What stands between the library and the switch-over** is as climb batch 22's review gave it (section 6 there), with two changes: R-816 and R-782 are gone, and the compile command's bound is `Any`. The natives come first (P-33; climb batch 23, `coordinator/CLIMB-BATCH-23.md`), then the code generator's 52 refusals (F-34), R-701, and the names batch.
 
 ## Part 1. Conformance
 
@@ -160,28 +160,28 @@ As in `reviews/batch-22-review.md`. For each rung I read its commit, its `REPORT
 
 ### The verdicts
 
-- **Rung O, the export check reads top-level operators: in the spirit of P-155 and the library's rule for headers.** The check admits every operator by the overloading check's `isCheckedName`, under its declared name only (`ExportChecker.scala:275`, `:597-606`). The 9 headers follow `library.md`'s rule. One split: the check asks the api's own header where the text accepts a narrower return (question 4, row 834).
-- **Rung L, `List`'s two imports: in the spirit of P-27, F-264 and F-75.** `CovariantCollection` is cleared by its own devices; `OneShotFlag` by the check reading a parameter less `var`, as it reads a field. One split: the text's "same header" (gather.1, row 844).
+- **Rung O, the export check reads top-level operators: in the spirit of P-155 and the library's rule for headers.** The check admits every operator by the overloading check's `isCheckedName`, under its declared name only (`ExportChecker.scala:275`, `:597-606`). The 9 headers follow `library.md`'s rule. One split: the check asks the api's own header where the text accepts a narrower return (question 4, R-834).
+- **Rung L, `List`'s two imports: in the spirit of P-27, F-264 and F-75.** `CovariantCollection` is cleared by its own devices; `OneShotFlag` by the check reading a parameter less `var`, as it reads a field. One split: the text's "same header" (gather.1, R-844).
 - **Rung B, the bound `Any` for `fortress compile`: in the spirit of P-42 and the specification's text.** One line, the stage's setting read from it, the tests respelled to keep their values. It makes P-42's own last sentence false (gather.2).
 - **Rung A, the abstract members declared: in the spirit of P-158, P-26 and the revision form, after the judge's repair.** The team's 2009 count restored, 12 bodyless declarations in the component's own form, the specification revised. Its Effect named too few departures until the repair.
 - **The rulings.** Rung A's judge upheld the skeptic's contested fix, a field matching an api's abstract getter (`JUDGE.md`, section 1). The review's judge ruled a repair of the Effect, built in `39f28f2f4`. No rung was refused, and no worker stopped.
 
 ### Where the text, the brief or the principles split
 
-**1. A component's `var` parameter against the text's "same header" (gather.1; rows 844 and 838).**
+**1. A component's `var` parameter against the text's "same header" (gather.1; R-844 and R-838).**
 - **For the check as landed:** the team's own library writes `object OneShot( var canTryIt : Boolean )` against its api's `OneShot( canTryIt : Boolean )` (`Library/OneShotFlag.fss:15`, `.fsi:14`); the team's parser refuses `var` on an api object's parameter (`ProjectFortress/src/com/sun/fortress/parser_util/SyntaxChecker.java:154-157`); a field is matched less `var` already (`ExportChecker.scala:905`, F-282), and `var` without `settable` affects only implementations (`Specification/basic/traits.tex:759-761`).
 - **Against it:** `source-code.tex:373-375` and `apis.tex:256` ask the same header, and `objects.tex:104-109` puts the modifiers in it. The api grammar admits `var` there (`apis.tex:87-88`), so the record's premise that "the api grammar's `ApiFldMod` has no `var`" (fork 8, `CLIMB-BATCH-22c.md:116`) holds for the syntax check, not the grammar (L.worker.1).
-- **Who saw it:** rung L's skeptic (`rung-list-imports/SKEPTIC.md` section 9), the gather (row 844, the Effect's sentences), the review (it found the record complete).
+- **Who saw it:** rung L's skeptic (`rung-list-imports/SKEPTIC.md` section 9), the gather (R-844, the Effect's sentences), the review (it found the record complete).
 - **The zero rests on it** (section 6). Its PLAN entry says "Default: as landed" without saying so (`PLAN.md:612`).
 
-**2. A narrower return type (question 4; row 834).** The text accepts a component declaration whose return type is a subtype (`source-code.tex:356-361`, methods `:413-418`); the check asks the api's header, return type included (`existsMatching`, `ExportChecker.scala:431-437`, the team's), and a compiled call names the api's descriptor, so a narrower one dies (row 827's probe). Rung O carried the check's rule to operators; the judge's repair named its method half in Appendix I. The library's 9 lines satisfy both rules. Built at its default, the check's rule; on the list (`PLAN.md:605`).
+**2. A narrower return type (question 4; R-834).** The text accepts a component declaration whose return type is a subtype (`source-code.tex:356-361`, methods `:413-418`); the check asks the api's header, return type included (`existsMatching`, `ExportChecker.scala:431-437`, the team's), and a compiled call names the api's descriptor, so a narrower one dies (R-827's probe). Rung O carried the check's rule to operators; the judge's repair named its method half in Appendix I. The library's 9 lines satisfy both rules. Built at its default, the check's rule; on the list (`PLAN.md:605`).
 
-**3. Rung A's Effect: what a one-sentence revision's "new text" is (judge-review.2).** The revision form asks the Effect to name "each departure: each way in which walk or the compiled path does not do what the new text says" (`.claude/skills/fortress-repo/references/specification.md:22`). The judge read the new text as the revised sentence with the rules for fields and methods it invokes, so rows 839, 842 and 834's method half are named, and rows 834's top-level half, 835, 768 and 769 are not (`JUDGE-review.md`, sections 2.2 and 2.3). A decision taken where nothing on record settles it; on the list (`PLAN.md:618`).
+**3. Rung A's Effect: what a one-sentence revision's "new text" is (judge-review.2).** The revision form asks the Effect to name "each departure: each way in which walk or the compiled path does not do what the new text says" (`.claude/skills/fortress-repo/references/specification.md:22`). The judge read the new text as the revised sentence with the rules for fields and methods it invokes, so R-839, R-842 and R-834's method half are named, and R-834's top-level half, 835, 768 and 769 are not (`JUDGE-review.md`, sections 2.2 and 2.3). A decision taken where nothing on record settles it; on the list (`PLAN.md:618`).
 
-**4. A field for an abstract getter (A.skeptic.1, A.judge.1).** The skeptic's `eee518f60` lets an api's `abstract getter x(): ZZ32` be met by a component trait's field `x: ZZ32`, on `traits.tex:722-723` ("abstract field declarations that are implicit declarations of abstract getter methods"). Without it, the restored count refused a program the base compiled and ran. The other direction, an api field met by a component getter, stays refused (row 842), against `source-code.tex:407-411`. No library site depends on either (skeptic A's grep of the 71 `abstract getter` lines). On the list (`PLAN.md:609`).
+**4. A field for an abstract getter (A.skeptic.1, A.judge.1).** The skeptic's `eee518f60` lets an api's `abstract getter x(): ZZ32` be met by a component trait's field `x: ZZ32`, on `traits.tex:722-723` ("abstract field declarations that are implicit declarations of abstract getter methods"). Without it, the restored count refused a program the base compiled and ran. The other direction, an api field met by a component getter, stays refused (R-842), against `source-code.tex:407-411`. No library site depends on either (skeptic A's grep of the 71 `abstract getter` lines). On the list (`PLAN.md:609`).
 
 **5. Walk's values moved only in where a failure is raised.**
-- An open element type's `CastError` is now raised by `upward`'s new cast arm (`Library/CovariantCollection.fss:17`), where it was raised at `List`'s unwrap (`Library/List.fss:179`); row 825 rewritten by L's skeptic. PLAN's entry for row 825 still cites `List.fss:179` (`PLAN.md:594`).
+- An open element type's `CastError` is now raised by `upward`'s new cast arm (`Library/CovariantCollection.fss:17`), where it was raised at `List`'s unwrap (`Library/List.fss:179`); R-825 rewritten by L's skeptic. PLAN's entry for R-825 still cites `List.fss:179` (`PLAN.md:594`).
 - A user's `NonEmpty` object's `toArray` now fails in `iaf`'s new arm, 'FAIL: initArrayFrom: NonEmpty but not Singleton/Append', where dispatch failed at the trait's `|self|` (skeptic L's `SkCovUserNE`).
 - A user object extending `AnyMaybe` without `holds` is refused at load as before, its message now naming `AnyMaybe` at `FortressLibrary.fss:1614` where it named `AnyUniqueItem` (skeptic A's `SkMaybeObject`).
 - The record said "What walk does differently: nothing" (`CLIMB-BATCH-22c.md:135`). No decision covers these; each is the team's device or a message, and no gated test pins the old text.
@@ -211,7 +211,7 @@ As in `reviews/batch-22-review.md`. For each rung I read its commit, its `REPORT
 
 **What landed.** `rung-L.patch` as it is, `equalParams`' comment re-cited to `objects.tex` (`ExportChecker.scala:683-689`, the comparison at `:694`), `run.sh`'s header and list (`run.sh:3`, `:59-62`, `:87-90`, `:118-121`), `Library/CovariantCollection.fsi:19`, `:24`, `:31-33`, `:44-48` and `.fss:15-28`, `:53-55`, `:70-72`, `:87`, `:125`, `:135`, `table.py`'s api lines with their canned case, and the tests `ExportVarObjectParameter`, `XXXObjectFieldWithoutType` and `CovariantCollectionArmsWalk`.
 
-**Standard 1.** The field rule lets a getter satisfy a field (`source-code.tex:407-411`), which a `var` parameter gives; the header rule is split 1. A field may leave out its type (`objects.tex:243-244`), so row 837, the checker's 'Must provide type for initializer', is home 2 with its `XXX` test.
+**Standard 1.** The field rule lets a getter satisfy a field (`source-code.tex:407-411`), which a `var` parameter gives; the header rule is split 1. A field may leave out its type (`objects.tex:243-244`), so R-837, the checker's 'Must provide type for initializer', is home 2 with its `XXX` test.
 
 **Standard 2.** The team's devices in the file: the failing arm (`upward`'s `NonEmpty` arm) for `iaf` and `aaf`; the cast (F-264, as `List.fss:179` uses it) for `upward`'s general arm and `Singleton`'s `dirtyIAF`; `fail[\()\]` with its static argument (`library.md`); the api stating the component's members and `abstract` on the bodyless ones (`library.md:43`). In the checker, `equalLValue`'s `remove(Modifiers.Var)` (`ExportChecker.scala:905`, the revival's `031c38bbc`). Team lines changed: `CovariantCollection.fsi` and `.fss`, unchanged since 2012, and `equalParams`.
 
@@ -221,13 +221,13 @@ As in `reviews/batch-22-review.md`. For each rung I read its commit, its `REPORT
 
 ### Rung B, `1bc0a9083`
 
-**What landed.** `Shell.java:372` reads `setExtendsObjectPreDesugaring(false)`, the planner's blob `1df7072b8`; `DistanceMulti -setting compile` reads that line at each run and stops if it is gone (`DistanceMulti.java:79-92`), and `run.sh`'s default is `compile` (`run.sh:84`); `XXXImplicitBoundAny` promoted to `ImplicitBoundAny`; nine compiled tests and the team's `doubledOverloading.fss` respelled; row 840's run-time pair; the skeptic's `NoDuplicatesRuleUnboundedBesideAny` with its `XXX` test. The specification: `trait-parameters.tex:62-64`, `inference.tex:38` and `:356-360`, and in Appendix I revival-inference's Change (`changes.tex:2010-2016`), revival-overloading's Effect (`:2914-2921`, the skeptic's), and revival-bound's Change and Effect (`:3069-3074`, `:3101-3111`).
+**What landed.** `Shell.java:372` reads `setExtendsObjectPreDesugaring(false)`, the planner's blob `1df7072b8`; `DistanceMulti -setting compile` reads that line at each run and stops if it is gone (`DistanceMulti.java:79-92`), and `run.sh`'s default is `compile` (`run.sh:84`); `XXXImplicitBoundAny` promoted to `ImplicitBoundAny`; nine compiled tests and the team's `doubledOverloading.fss` respelled; R-840's run-time pair; the skeptic's `NoDuplicatesRuleUnboundedBesideAny` with its `XXX` test. The specification: `trait-parameters.tex:62-64`, `inference.tex:38` and `:356-360`, and in Appendix I revival-inference's Change (`changes.tex:2010-2016`), revival-overloading's Effect (`:2914-2921`, the skeptic's), and revival-bound's Change and Effect (`:3069-3074`, `:3101-3111`).
 
-**Standard 1.** "If a type parameter does not have an extends clause, it has an implicit "extends Any" clause" (`trait-parameters.tex:52-53`), and tuple types instantiate type parameters (`:67`). The flip ends the compiled path's departure. The No Duplicates Rule (`advanced/overloading.tex:548-549`) now refuses row 759's pair on both paths.
+**Standard 1.** "If a type parameter does not have an extends clause, it has an implicit "extends Any" clause" (`trait-parameters.tex:52-53`), and tuple types instantiate type parameters (`:67`). The flip ends the compiled path's departure. The No Duplicates Rule (`advanced/overloading.tex:548-549`) now refuses R-759's pair on both paths.
 
 **Standard 2.** The precedent is the line beside it, `useInterpreterLibraries()` (`Shell.java:380`). The `comprises` tests take the library's `where [\E\]` form (`Library/List.fsi:58`). Team lines changed: Steele's 2012 `Shell.java:372`; the team's `XXX6bu.test:16` and `XXX6bv.test:16`, pinned diagnostics; `tests/doubledOverloading.fss:36-41`, `a[\E extends Object\]` and `b[\F extends Object\]`, which keep the test's subject, a doubled overloading table.
 
-**Standard 3.** P-42 built; its last sentence, "The compiled path departs from it until the switch-over", is now false (gather.2). Forks 11 to 14 built. Rows 412 and 759 closed. P-45's "walk and the checker disagree on four kinds of pair (rows 759 and 786 to 788)" is now false (gather.2). P-95 and P-96: the boxes and entries say what the code does; the specification built clean. Not a checker rung (fork 14). The skeptic found that the switch reaches twelve commands, not the four the record names (`rung-bound-any/SKEPTIC.md` section 1): F-296 is incomplete (finding 4).
+**Standard 3.** P-42 built; its last sentence, "The compiled path departs from it until the switch-over", is now false (gather.2). Forks 11 to 14 built. R-412 and R-759 closed. P-45's "walk and the checker disagree on four kinds of pair (R-759 and R-786, R-787, R-788)" is now false (gather.2). P-95 and P-96: the boxes and entries say what the code does; the specification built clean. Not a checker rung (fork 14). The skeptic found that the switch reaches twelve commands, not the four the record names (`rung-bound-any/SKEPTIC.md` section 1): F-296 is incomplete (finding 4).
 
 **Verdict: in the spirit,** with split 6.
 
@@ -239,7 +239,7 @@ As in `reviews/batch-22-review.md`. For each rung I read its commit, its `REPORT
 
 **Standard 2.** The count is the team's 2009 comparison (`edb516dba`, Sukyoung Ryu) through the team's `ignoreAbstract`. The 12 lines take the form of the bodyless members beside them in the component and of the compiler's prelude, which writes 80 of its 85 abstract members without the modifier (`rung-abstract-declared/REPORT.md` section 10). The getters stand among the getters.
 
-**Standard 3.** P-158, at his informed yes to question 3 (21:34 UTC on 2026-10-29), built; P-26, the team's later word, its ground. The revision form of P-96, whole after the repair. Forks 2 to 4 built. P-158's own sentence "The specification's export rule asks no declaration of an abstract member (F-294)" is now false (gather.2). P-12: walk's missing export check (row 841) has its home at P-12's step, as the record planned; its reproducer is `none` by the brief's leave, where the skill's rule for a deferred defect the text settles asks a gated `XXX` test (`.claude/skills/fortress-repo/references/tests-writing.md:84`; finding 10).
+**Standard 3.** P-158, at his informed yes to question 3 (21:34 UTC on 2026-10-29), built; P-26, the team's later word, its ground. The revision form of P-96, whole after the repair. Forks 2 to 4 built. P-158's own sentence "The specification's export rule asks no declaration of an abstract member (F-294)" is now false (gather.2). P-12: walk's missing export check (R-841) has its home at P-12's step, as the record planned; its reproducer is `none` by the brief's leave, where the skill's rule for a deferred defect the text settles asks a gated `XXX` test (`.claude/skills/fortress-repo/references/tests-writing.md:84`; finding 10).
 
 **Verdict: in the spirit,** after the repair, with splits 3 and 4.
 
@@ -250,16 +250,16 @@ As in `reviews/batch-22-review.md`. For each rung I read its commit, its `REPORT
 | Question 1, phase 3 closes with this batch | all | His framing of 2026-10-26 answered it; the exit is met (section 6) |
 | Question 2, P-155 covers the export check | O | Answered option 1; built |
 | Question 3, P-158 against the text | A | Answered option 1; built, the text revised |
-| Question 4, a narrower return type | O | Default, the check's rule; row 834 `CONTESTED`; Appendix I names its method half |
+| Question 4, a narrower return type | O | Default, the check's rule; R-834 `CONTESTED`; Appendix I names its method half |
 | 1, one run, four rungs | all | Built; applied O, L, B, A |
 | 2, P-158's letter, `ignoreAbstract` | A | Built; the skeptic's field arm added (split 4) |
 | 3, the 12 bodyless, no `abstract` | A | Built |
-| 4, `ExportAbstractMemberAbsent` turned | A | Built; row 816 closed by it |
+| 4, `ExportAbstractMemberAbsent` turned | A | Built; R-816 closed by it |
 | 5, the double key in the check | O | Built (`isDeclarationName`) |
 | 6, the 9 headers by the library's rule | O | Built |
 | 7, `CovariantCollection` by its own devices | L | Built; walk's failure sites move (split 5) |
 | 8, `OneShot`'s parameter by the check | L | Built; the zero rests on it (split 1) |
-| 9, a field with no type as a new row | L | Row 837 with its `XXX` test |
+| 9, a field with no type as a new row | L | R-837 with its `XXX` test |
 | 10, the stage reads every api's count | L | Built (F-295); `COMPONENT-CRASH` unread (L.worker.2) |
 | 11, `CoercionGenericFnCompiledRungC` with `T extends Object` | B | Built |
 | 12, `doubledOverloading.fss` respelled | B | Built; the ladder row stays `pass` |
@@ -272,9 +272,9 @@ As in `reviews/batch-22-review.md`. For each rung I read its commit, its `REPORT
 
 ### The global questions
 
-- **Promised against landed.** The distance 0 over the fourteen under the compile setting and the count 0, as planned. Rows planned to close, 782, 827, 412, 828, 829 and 816, closed, and 759 beside them. Planned rows opened: 834, 837 and 841. Beyond the plan: rows 835, 836, 838, 839, 840, 842, 843 and 844, and judge-review.1's three by reading.
+- **Promised against landed.** The distance 0 over the fourteen under the compile setting and the count 0, as planned. Rows planned to close, 782, 827, 412, 828, 829 and 816, closed, and 759 beside them. Planned rows opened: 834, 837 and 841. Beyond the plan: R-835, R-836, R-838, R-839, R-840, R-842, R-843 and R-844, and judge-review.1's three by reading.
 - **The record's premises that failed:**
-  - rung A's brief, "the compiled path has none once your check lands" (`CLIMB-BATCH-22c.md:155`): rows 839, 842 and 834's method half depart; rung A wrote the premise into its decision record and Effect (finding 2);
+  - rung A's brief, "the compiled path has none once your check lands" (`CLIMB-BATCH-22c.md:155`): R-839, R-842 and R-834's method half depart; rung A wrote the premise into its decision record and Effect (finding 2);
   - fork 8's grammar premise (split 1);
   - "What walk does differently: nothing" (`:135`; split 5);
   - the gate's forecasts 684 and 1,323 (`:501-502`), against 685 and 1,332: the skeptics' and the workers' unplanned tests;
@@ -288,7 +288,7 @@ As in `reviews/batch-22-review.md`. For each rung I read its commit, its `REPORT
 Ranked by what they cost or risk next, each with its home.
 
 1. **Phase 3's zero rests on one reading he has not confirmed, fork 8's `var`** (section 6; split 1). Its PLAN entry gives the default as landed, without saying that the zero over the fourteen holds only under it (`PLAN.md:612`). Proposed (mine): the landing report names it beside phase 3's end, with its default, as landed; the entry gains that sentence. Home: the routing; gather.1.
-2. **The review's block began in the brief, and the gather's fold did not catch it.** Rung A's brief told it "the compiled path has none once your check lands" (`CLIMB-BATCH-22c.md:155`). Rung A wrote that into its decision record (`rung-abstract-declared/decision-record.md:68`, before the repair) and its Effect. Skeptic A gated row 842 but named no departure (`rung-abstract-declared/SKEPTIC.md` section 3). The gather added row 844's sentences and stopped (`RECORD.md:156`). The judge and the repair then cost 445K and 24 minutes after a green gate. This is the third batch in which an Appendix I Effect drew a review judge and a repair: the manual names batches 8 and 9, 0.53M and 0.39M (`coordinator/climb-batch-workflow.md:161`). Proposed (mine): a planner writes no "none" into a brief's Effect; the gather's "Corrections still owed" gains one check, that every row the batch opens against a passage which an Appendix I entry of the batch revises is named in that entry's Effect. Home: the manual, "Gather"; the planner's record form.
+2. **The review's block began in the brief, and the gather's fold did not catch it.** Rung A's brief told it "the compiled path has none once your check lands" (`CLIMB-BATCH-22c.md:155`). Rung A wrote that into its decision record (`rung-abstract-declared/decision-record.md:68`, before the repair) and its Effect. Skeptic A gated R-842 but named no departure (`rung-abstract-declared/SKEPTIC.md` section 3). The gather added R-844's sentences and stopped (`RECORD.md:156`). The judge and the repair then cost 445K and 24 minutes after a green gate. This is the third batch in which an Appendix I Effect drew a review judge and a repair: the manual names batches 8 and 9, 0.53M and 0.39M (`coordinator/climb-batch-workflow.md:161`). Proposed (mine): a planner writes no "none" into a brief's Effect; the gather's "Corrections still owed" gains one check, that every row the batch opens against a passage which an Appendix I entry of the batch revises is named in that entry's Effect. Home: the manual, "Gather"; the planner's record form.
 3. **The record's forks, its points for his sight, the team's test lines rewritten and a hidden difference have no entry on the review list.** For climb batch 22 the routing added the forks and the points (`PLAN.md:598-599`). For this batch `PLAN.md:601-618` holds the items of the rungs, the gather, the review and the judge only. Missing:
    - the record's forks 1 to 18, taken at their defaults (`CLIMB-BATCH-22c.md:105-127`), fork 13's change of the distance's setting among them;
    - its points for his sight (`:128-137`; `RECORD.md`, "Points to report"): the team's lines each rung changed; walk's moves (split 5); the checker's new refusals and acceptances, the compile command's print and concatenation limit among them (split 6);
@@ -298,20 +298,20 @@ Ranked by what they cost or risk next, each with its home.
    Home: the routing.
 4. **FACTS left false or incomplete at the landing:**
    - **F-240** (`FACTS.md:101`): "at the last landed gate, climb batch 22's", about 150 s and 227 s. Now about 170 s by the gate's call times and 238 s (`FortressLibrary` 174 s) at load 1.70. The commit stage named it, as its brief says; climb batch 22's finding 4, to write F-240's figures at the commit stage, is not built.
-   - **F-294** (`:128`): "The compiled check departs from the rule's "same header" for an object's value parameter written `var` in the component only (row 844)". The Effect now names four compiled departures: rows 844, 839, 842 and 834's method half.
-   - **F-282** (`:119`): "and an object's value parameter likewise, by its modifiers other than `var`". "Likewise" follows "a field by its name ...", but the check compares no parameter name (row 839).
+   - **F-294** (`:128`): "The compiled check departs from the rule's "same header" for an object's value parameter written `var` in the component only (R-844)". The Effect now names four compiled departures: R-844, R-839, R-842 and R-834's method half.
+   - **F-282** (`:119`): "and an object's value parameter likewise, by its modifiers other than `var`". "Likewise" follows "a field by its name ...", but the check compares no parameter name (R-839).
    - **F-296** (`:129`): "so `compile`, `link`, `build` and `typecheck` read ...". Twelve commands call `useCompilerLibraries()` (`Shell.java:402-460`; skeptic B, section 1). Incomplete, not false.
 
    Home: the routing, by `record.py`.
 5. **Code states measured again.**
-   - The gather ran the distance stage (215 s) and the count stage (161 s) on the merged tree, and the gate ran both on the same code (238 s, about 170 s). The gather also built the merged tree, and the gate built `main`, whose code is the same but for two comment lines. Rows 827 and 828 close on the distance stage, and the manual's "After the rungs" asks a closing test to pass on the merged tree before the close commit, so the gather ran it. That is climb batch 22's finding 7, proposed (a row whose test is a stage closes in the commit stage on the gate's table; the gather runs no stage) and not built. About 6.3 minutes of one core, and a build.
+   - The gather ran the distance stage (215 s) and the count stage (161 s) on the merged tree, and the gate ran both on the same code (238 s, about 170 s). The gather also built the merged tree, and the gate built `main`, whose code is the same but for two comment lines. R-827 and R-828 close on the distance stage, and the manual's "After the rungs" asks a closing test to pass on the merged tree before the close commit, so the gather ran it. That is climb batch 22's finding 7, proposed (a row whose test is a stage closes in the commit stage on the gate's table; the gather runs no stage) and not built. About 6.3 minutes of one core, and a build.
    - The base's count stage ran six times on one code state: three workers (O, L and A, each P-148's base timing) and three skeptics (the allowed exception, `batch.md:49`). About 17 minutes of one core. The workers' three runs are not the skeptic's exception. Proposed (mine): with several checker rungs in a batch, the base build is timed once before the launch, under the load of nothing else, and each worker cites it and times only its tree; the skeptics' runs stay. Home: `compiler.md`, "The checker's time", and the manual's "Before the launch".
    - The specification was built twice on one text: the repair's step 7, then removed with `git clean`, and the commit stage's build on the same `Specification/` (`39f28f2f4` and `b81d86b75` hold the same text). About 1.5 minutes each. Proposed (mine): the repair keeps its PDF when its brief allows the commit stage to land it. Home: the manual, "Commit".
 6. **Skill sentences made false or left incomplete beyond the record's list** (Part 3). The writer ran on the record's list at 03:02 UTC, before this review, so a second task is owed. Home: the skill writer.
-7. **The record left stale by the landing** (Part 4): PLAN's "Where we stand", phase 3's item list and opening paragraph, phase 4's two lines on rows 816 and 782, the phase-3 candidates' lines on rows 759 and 782, phase 3's end entry, row 825's entry, the review queue's head and items 288 and 262, and the manual's "The distance stage". Home: the routing.
+7. **The record left stale by the landing** (Part 4): PLAN's "Where we stand", phase 3's item list and opening paragraph, phase 4's two lines on R-816 and R-782, the phase-3 candidates' lines on R-759 and R-782, phase 3's end entry, R-825's entry, the review queue's head and items 288 and 262, and the manual's "The distance stage". Home: the routing.
 8. **Agents wrote outside their worktrees again.** Rungs L and O saved their briefings as `brief1.txt` to `brief3.txt` in the session's scratchpad, skeptic A its slice as `slice1.txt`, and the repair the four slices as `O1.txt`, `B1.txt`, `L1.txt` and `A1.txt`. The file names collide across agents; L and O used the same name an hour apart. This is batch 20's finding 13, met in a fourth batch (`PLAN.md:172`). And rung O's call `cd <tree> && export ... && nohup bash -c '...' &` sent the whole list, its `cd` too, to the background, so the call's next line made `tmp/rung-export-operators/audit/` in the main tree; the worker removed it 20 s later (its calls at 23:33:59 to 23:34:21 UTC). The skill shows the detached line after the setup lines (`.claude/skills/fortress-repo/references/session.md:24-26`) but does not say why they stay on lines of their own. Home: `PLAN.md:172`; the skill writer (Part 3).
 9. **Rung O's speed pass is a second copy of a rule** (split 7). Proposed (mine): one line in phase 4's list, for the next rung that edits `OverloadingChecker.scala`: make the cover test reusable and have `uncoveredDeclarations` call it. Home: the routing.
-10. **Row 841's reproducer is `none`.** The text settles it (the revised export rule), so the skill's rule asks a gated `XXX` test (`tests-writing.md:84`). Rung A's brief allowed `none`, and walk has no refusal to assert yet. The review routed row 839's owed test (review-routed.1) and not this one. Proposed (mine): row 841's notes say which test the walk rung at P-12's step writes. Home: row 841.
+10. **R-841's reproducer is `none`.** The text settles it (the revised export rule), so the skill's rule asks a gated `XXX` test (`tests-writing.md:84`). Rung A's brief allowed `none`, and walk has no refusal to assert yet. The review routed R-839's owed test (review-routed.1) and not this one. Proposed (mine): R-841's notes say which test the walk rung at P-12's step writes. Home: R-841.
 11. **A skeptic rewrote a pushed commit.** Skeptic O amended its own first commit for its footer and pushed it again with `--force-with-lease` (`rung-export-operators/SKEPTIC.md` section 7). Nothing came of it: the gather composes new commits on `main`, so a branch's footers never reach it. No rule covers a force push on a branch. Proposed (mine): the skeptic's brief says a branch's commit is never rewritten after it is pushed. Home: the script's skeptic brief, between batches.
 
 ## Part 2. Did the practice hold
@@ -322,21 +322,21 @@ From the journal's results and each `SKEPTIC.md`: 14 fix commits, four of them a
 
 | Rung | Fix commits | Defects of the change | Test first |
 |---|---|---|---|
-| O | `a39ea1e8e` (from the journal), `2f67e57aa` (one sentence of each file), `9756d5017` (rows 835 and 836, two `XXX` tests) | 0 | each `XXX` test red on the old code through the harness ('Saw wrong failure', 'Tests run: 2, Failures: 2'), green on the head ('OK (5 tests)'), and the first red with its defect removed for one run |
-| L | `479f16405` (from the journal), `42890b433` (a test's citation), `f8dc80a2a` (row 825, row 839, two sentences of the text, F-288's clause, a team line), `9d18f3c2b` (the suites' commit) | 0 | comments and records; the corrected test green on the head ('OK (1 test)') |
-| B | `8feb78b84` (from the journal), `1bd87dcf7` (row 759's test, two Effects), `e2df28a4b` (the record's row 691 and the made-false list) | 0 | red on the old code ('Saw failure, but did not satisfy compile_err_matches', 'Tests run: 1, Failures: 1'), green on the head ('OK (1 test)') |
-| A | `4e054ec89` (from the journal), `40402a981` (Appendix I's macro and number), `31c01f44c` (rows 842 and 843, two `XXX` tests), `eee518f60` (the field arm, contested) | 1, upheld | red on the worker's head ('due to different method x', 'Tests run: 3, Failures: 2'), green on the fix ('OK (23 tests)' over the folder's 18 export tests), `ant testQuick` 1,321 with no failure |
+| O | `a39ea1e8e` (from the journal), `2f67e57aa` (one sentence of each file), `9756d5017` (R-835 and R-836, two `XXX` tests) | 0 | each `XXX` test red on the old code through the harness ('Saw wrong failure', 'Tests run: 2, Failures: 2'), green on the head ('OK (5 tests)'), and the first red with its defect removed for one run |
+| L | `479f16405` (from the journal), `42890b433` (a test's citation), `f8dc80a2a` (R-825, R-839, two sentences of the text, F-288's clause, a team line), `9d18f3c2b` (the suites' commit) | 0 | comments and records; the corrected test green on the head ('OK (1 test)') |
+| B | `8feb78b84` (from the journal), `1bd87dcf7` (R-759's test, two Effects), `e2df28a4b` (the record's R-691 and the made-false list) | 0 | red on the old code ('Saw failure, but did not satisfy compile_err_matches', 'Tests run: 1, Failures: 1'), green on the head ('OK (1 test)') |
+| A | `4e054ec89` (from the journal), `40402a981` (Appendix I's macro and number), `31c01f44c` (R-842 and R-843, two `XXX` tests), `eee518f60` (the field arm, contested) | 1, upheld | red on the worker's head ('due to different method x', 'Tests run: 3, Failures: 2'), green on the fix ('OK (23 tests)' over the folder's 18 export tests), `ant testQuick` 1,321 with no failure |
 
 - Every fix stays inside its rung's work, and the review checked each as applied (`fixesChecked`).
 - Against the batches before: 22 made 8 with 0 defects, 21b 7 with 1, run 1 13 with 1, batch 20 11 with 0.
-- Skeptic A gated row 842 and did not name it as a departure the Effect owed, against the revision form's "each departure" (the judge's ruling, section 3).
+- Skeptic A gated R-842 and did not name it as a departure the Effect owed, against the revision form's "each departure" (the judge's ruling, section 3).
 
 ### Workers, test first
 
 From the skeptics' reading of each worker's transcript (each `SKEPTIC.md`, section 1 or 2):
 - **O:** red on the base's code at 23:11:45 ('Saw wrong failure', 'Tests run: 3, Failures: 1') before the first build at 23:13:06; green at 23:42:31 after the last change of code ('OK (3 tests)'); the `XXX` test red with a deliberate fix for one run. In the letter.
 - **L:** `ExportVarObjectParameter` red at 22:24:08 on the base's code ('different parameters for object constructors'), the edit built at 22:29:02, green at 22:31:09; `table.py`'s canned case red at 22:20:10 ('FAILED (failures=2)'), green at 22:28:49; the walk guard green at 22:25:18 before the library's edit at 22:27:01; `XXXObjectFieldWithoutType` shown both ways. In the letter.
-- **B:** the ten tests edited from 23:18:53 to 23:20:02, red on the base build at 23:20:21 ('Tests run: 13, Failures: 9'), `Shell.java` edited at 23:22:40, green at 23:25:57 ('OK (13 tests)'); row 840's pair shown both ways. In the letter.
+- **B:** the ten tests edited from 23:18:53 to 23:20:02, red on the base build at 23:20:21 ('Tests run: 13, Failures: 9'), `Shell.java` edited at 23:22:40, green at 23:25:57 ('OK (13 tests)'); R-840's pair shown both ways. In the letter.
 - **A:** red at 22:17:36 ('Tests run: 5, Failures: 2'), the patch at 22:19:15, the build at 22:21:45, green at 22:23:27 ('OK (12 tests)'). In the letter.
 
 No miss of order.
@@ -344,13 +344,13 @@ No miss of order.
 ### The rulings and the repair
 
 - **Rung A's judge** (146K, 5.0 minutes): `eee518f60` stands; nothing reverted. Read, not run.
-- **The review's judge** (231K, 16.0 minutes): repair, with a probe first for row 834's method half, and judge-review.1 and judge-review.2 for him.
+- **The review's judge** (231K, 16.0 minutes): repair, with a probe first for R-834's method half, and judge-review.1 and judge-review.2 for him.
 - **The repair** (214K, 8.2 minutes): as section 4 gives. It ran its probe in the main tree's `tmp/judge22c-probe/`, after the gate, as its instructions said.
 
 ### The merged-diff review
 
 - Not approved: one blocking finding, upheld and extended by the judge. Six corrections in `f8bb64872`, two tests routed (review-routed.1 and .2), one item for him (review.1).
-- It did not see row 834's method half (the judge's ruling, section 3), F-294's and F-282's sentences (finding 4), or the missing forks and points entries (finding 3).
+- It did not see R-834's method half (the judge's ruling, section 3), F-294's and F-282's sentences (finding 4), or the missing forks and points entries (finding 3).
 - Cost: 376K beside the gate.
 
 ### Builds and runs, repeated or not
@@ -371,7 +371,7 @@ No miss of order.
 - **Six `Edit` calls were refused** for a file not read first: rung A once, L twice, O twice (O then applied the same edits with a script), skeptic A once.
 - **One removal refused** by the built-in check (skeptic A, 00:29:44). **One `sleep` blocked** (skeptic L, 00:15:27); the next call waited with `wait_for`.
 - **Two structured results refused by the schema** (skeptics A and L, a fix's `kind` outside `correction` and `defect`), each sent again at once.
-- **Length refusals:** row 592's note (813 characters), written by a rewrite; skeptic B's row 691 line (739), cut and written. None left out.
+- **Length refusals:** R-592's note (813 characters), written by a rewrite; skeptic B's row 691 line (739), cut and written. None left out.
 - No refusal cost a cache refill.
 
 ### The commit stage's fold of FACTS
@@ -398,12 +398,12 @@ Its brief asks for the landed figures, numbers only. It kept F-53's two totals a
 
 ### Climb batch 22's findings, a batch later
 
-1. Phase 3's zero on question 1: answered by P-158 (his reversal of 25 October, his informed yes of 29 October) and built by rung A; row 816 closed.
+1. Phase 3's zero on question 1: answered by P-158 (his reversal of 25 October, his informed yes of 29 October) and built by rung A; R-816 closed.
 2. The distance in phase 4's gates: climb batch 23's question 1, default yes (the boot note, "Next", item 3). Not yet decided.
 3. The model's imports outside the distance: P-33 now says the other components are cleared as the need arises, `System` by the switch-over (his answer of 29 October). The probe is climb batch 23's planner's debt (the boot note).
 4. FACTS left false at the landing: F-281, F-34, F-245 and F-61 were rewritten in the routing; F-240 was rewritten for climb batch 22 and is false again; the commit stage's instruction is not changed (finding 4).
 5. The count stage's 150 s: `compiler.md:139` and F-240 say it; about 170 s now (section 2).
-6. Rows 756 and 735: both notes written.
+6. R-756 and R-735: both notes written.
 7. The merged tree's stages run twice: not built; met again (finding 5).
 8. Phase 3's left candidates: moved to "Phase 3's candidates at its end" (`PLAN.md:224`); two of its lines are now stale (Part 4).
 9. A walk premise from reading: met again, `CLIMB-BATCH-22c.md:135` (split 5).
@@ -419,22 +419,22 @@ Found inside the batch:
 - **The change wrong:**
   - 764, rung A's restored count refused a component trait's field that declares its api's abstract getter, a program the base compiled and ran (skeptic A, `eee518f60`, contested, upheld).
 - **A test that reached too little:**
-  - 765, rung B's tests did not reach row 759's pair, which the flip repairs (skeptic B, `1bd87dcf7`).
+  - 765, rung B's tests did not reach R-759's pair, which the flip repairs (skeptic B, `1bd87dcf7`).
 - **A defect without its home:**
-  - 766, rows 835 and 836, the export check's functional methods and static parameter names (skeptic O);
-  - 767, row 839, no parameter name compared (skeptic L);
-  - 768, row 825's claim, made false by rung L and missing from its record (skeptic L);
-  - 769, rows 842 and 843, a getter for a field, and walk's `List.map` on pairs (skeptic A);
-  - 770, row 844, the text mismatch of rungs L and A (the gather);
+  - 766, R-835 and R-836, the export check's functional methods and static parameter names (skeptic O);
+  - 767, R-839, no parameter name compared (skeptic L);
+  - 768, R-825's claim, made false by rung L and missing from its record (skeptic L);
+  - 769, R-842 and R-843, a getter for a field, and walk's `List.map` on pairs (skeptic A);
+  - 770, R-844, the text mismatch of rungs L and A (the gather);
   - 771, three departures by reading with no row (judge-review.1, the review's judge).
 - **Text claiming more than the code or the evidence:**
   - 772, rung O's "admits exactly what `isDeclaredName` admitted" (skeptic O, `2f67e57aa`);
   - 773, rung L's test citation of a section that is a subsection, its F-288 clause "compiles after the switch-over", its revival change's team line, and its suites' commit unnamed (skeptic L);
-  - 774, rung B's "row 691 is no longer reached through a tuple" (skeptic B, `e2df28a4b`);
+  - 774, rung B's "R-691 is no longer reached through a tuple" (skeptic B, `e2df28a4b`);
   - 775, rung B's Effect naming the concatenation and not `print` and `println` (skeptic B, `1bd87dcf7`);
   - 776, rung A's `\library\` at a sentence's start (skeptic A, `40402a981`);
   - 777, rung A's Effect and decision record: no compiled departure, where three depart (the review, blocking; the judge's repair);
-  - 778, rows 834 and 835's lines with no commit, row 71's notes, F-295's and PLAN's `shadow-patch.py` lines, F-292's tree (the review, `f8bb64872`);
+  - 778, R-834 and R-835's lines with no commit, R-71's notes, F-295's and PLAN's `shadow-patch.py` lines, F-292's tree (the review, `f8bb64872`);
   - 779, the export check's comment quoting the Working Draft's rule (the review, review.1, not corrected).
 - **Sentences made false and not listed:**
   - 780, F-274, P-45, `compiler.md:80`, `sources.md:383` and the comment at `OverloadSet.java:1501` (skeptic B);
@@ -445,7 +445,7 @@ Found inside the batch:
   - 784, fork 8's grammar premise (worker L, L.worker.1);
   - 785, "What walk does differently: nothing" (skeptics L and A);
   - 786, the gate's forecasts and the expected minutes (the gate; this review).
-- **The team's code, found by the rungs:** rows 835, 836, 839 and 842 (the team's export check), 837 (the team's `Thunker`), 838 (the team's syntax check), 840 (a component named `Tuple...`) and 843 (walk's inference through `List.map`); counted above.
+- **The team's code, found by the rungs:** R-835, R-836, R-839 and R-842 (the team's export check), 837 (the team's `Thunker`), 838 (the team's syntax check), 840 (a component named `Tuple...`) and 843 (walk's inference through `List.map`); counted above.
 - **Process:**
   - 787, four report writes refused (by design);
   - 788, skeptic L's journal lines run before its folder existed;
@@ -458,14 +458,14 @@ Found inside the batch:
   - 795, the briefing files and the repair's slices in the session's scratchpad;
   - 796, the review's block, 445K and 24 minutes;
   - 797, F-240 left false at a fourth landing (named by the commit stage).
-- **The review's own error:** 798, it missed row 834's method half (the judge).
+- **The review's own error:** 798, it missed R-834's method half (the judge).
 
 Found by this review: 799 to 809, findings 1 to 11 above.
 
 **Against the earlier notes.**
 - 35 found inside the batch (764 to 798), against 22's 36.
 - One was a fault of the change (764), caught by its skeptic and upheld by the judge. The others are homes, text claims, premises and process. The batch landed with no known wrong value.
-- The known costs: the zero resting on fork 8's reading (finding 1); rows 834, 836, 838, 839, 842 and 844 open on the export check, and judge-review.1's three unprobed; the compile command's print and concatenation limit until the switch-over.
+- The known costs: the zero resting on fork 8's reading (finding 1); R-834, R-836, R-838, R-839, R-842 and R-844 open on the export check, and judge-review.1's three unprobed; the compile command's print and concatenation limit until the switch-over.
 
 ## Part 3. Skill sentences the batch made false
 
@@ -476,9 +476,9 @@ For the skill writer. The record lists seven (`RECORD.md:276`): `compiler.md:69`
 
 **Left incomplete by the batch, each owed by its revival-change material (`RECORD.md:278-337`):**
 - **`fortress-repo/references/compiler.md:67-71`, "Traps of the compiled path":** the writer cut the `Object`-bound trap and wrote nothing for the limit that replaces it. Until the switch-over, a compiled generic that prints a value of a type parameter declared without a bound, or concatenates it onto a `String`, is refused ('Object->() is not applicable to an argument of type T.', '(String, Object)->String is not applicable to an argument of type (String, T).'), since the compiler's prelude declares `print`, `println` and `||` at `Object` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:37`, `:55`, `:61`; F-296). Write `T extends Object` there, as `compiler_tests/CoercionGenericFnCompiledRungC.fss:20-21` does. The orientation's admission proposes the same (`climb-batch-22c/orientation/admission.md`, F-296's row).
-- **`fortress-repo/references/library.md:38`:** "The parameters' names and a `where` clause do not count." For an object's value parameters the names are its fields' names: the check compares none (row 839), and a compiled client's `Np(3).a` dies with `NoSuchMethodError` where the component renames one (`rung-list-imports/SKEPTIC.md` section 6). And static parameters' names do count: the check refuses a renaming (row 836, `CONTESTED`). Proposed: "A function's parameters' names and a `where` clause do not count. An object's value parameters and every static parameter keep the api's names."
-- **`fortress-repo/references/library.md:44`:** "It matches a field by its name, its type and its modifiers other than `var`." Since the batch it also matches an object's value parameter by its type and its modifiers other than `var` (rung L), and an api's abstract getter by a component field of its name and type that is neither `hidden` nor `private` (rung A's upheld fix, F-297); it does not match an api's field by a component's getter (row 842). The orientation's admission proposes the first two.
-- **`fortress-repo/references/interpreter.md:32-80`, "What walk checks":** walk compares no component with the apis it exports, so a component that leaves out an api member, or declares it at another header, loads and runs under walk (row 841; the revival change of rung A, "Walk still runs a component that leaves one out"). A worker who edits a library api meets this only through the distance stage.
+- **`fortress-repo/references/library.md:38`:** "The parameters' names and a `where` clause do not count." For an object's value parameters the names are its fields' names: the check compares none (R-839), and a compiled client's `Np(3).a` dies with `NoSuchMethodError` where the component renames one (`rung-list-imports/SKEPTIC.md` section 6). And static parameters' names do count: the check refuses a renaming (R-836, `CONTESTED`). Proposed: "A function's parameters' names and a `where` clause do not count. An object's value parameters and every static parameter keep the api's names."
+- **`fortress-repo/references/library.md:44`:** "It matches a field by its name, its type and its modifiers other than `var`." Since the batch it also matches an object's value parameter by its type and its modifiers other than `var` (rung L), and an api's abstract getter by a component field of its name and type that is neither `hidden` nor `private` (rung A's upheld fix, F-297); it does not match an api's field by a component's getter (R-842). The orientation's admission proposes the first two.
+- **`fortress-repo/references/interpreter.md:32-80`, "What walk checks":** walk compares no component with the apis it exports, so a component that leaves out an api member, or declares it at another header, loads and runs under walk (R-841; the revival change of rung A, "Walk still runs a component that leaves one out"). A worker who edits a library api meets this only through the distance stage.
 
 **A trap the batch met, not a false sentence:**
 - **`fortress-repo/references/session.md:24-26`:** the detached form follows "the setup lines". Rung O joined them into one line, `cd <tree> && export ... && nohup bash -c '...' &`, which sends the whole list, its `cd` too, to the background; the call's next line then ran in the main tree and wrote its `tmp/` (finding 8). Proposed: one sentence, that the setup lines and the `nohup` line stay separate lines, since `A && nohup B &` runs `A` in the background too.
@@ -506,12 +506,12 @@ Checked against `main` at `ea220f03e`: the gather's PLAN entries (`bb3925156` to
 
 ### The items of the rungs, the gather, the review and the judges
 
-- O.worker.1 with O.skeptic.1 (question 4, row 834), `PLAN.md:605`: default the check's rule. Sound; the Effect now names its method half, which the entry could say.
-- O.skeptic.2 (row 836), `:606`: equal names. Sound.
-- L.worker.1 with L.skeptic.1 (row 838), `:607`: no default on record; the refusal stands. Proposed (mine): default "the syntax check's refusal stands until the curator answers gather.1", since the two are one question.
+- O.worker.1 with O.skeptic.1 (question 4, R-834), `PLAN.md:605`: default the check's rule. Sound; the Effect now names its method half, which the entry could say.
+- O.skeptic.2 (R-836), `:606`: equal names. Sound.
+- L.worker.1 with L.skeptic.1 (R-838), `:607`: no default on record; the refusal stands. Proposed (mine): default "the syntax check's refusal stands until the curator answers gather.1", since the two are one question.
 - L.worker.2 with L.skeptic.2 (`COMPONENT-CRASH`), `:608`: the stage as landed. Sound.
 - A.skeptic.1 with A.judge.1, A.judge.2 and A.judge.3, `:609-611`: as landed. Sound.
-- gather.1 (row 844), `:612`: as landed; it lacks the sentence that the zero rests on it (finding 1).
+- gather.1 (R-844), `:612`: as landed; it lacks the sentence that the zero rests on it (finding 1).
 - gather.2 (P-42, P-45, P-158), `:613`: no default; the boot note puts P-42 first for the morning. Sound.
 - review.1, review-routed.1 and review-routed.2, `:614-616`: sound; the routed two are tests owed.
 - judge-review.1 and judge-review.2, `:617-618`: sound.
@@ -523,23 +523,23 @@ Checked against `main` at `ea220f03e`: the gather's PLAN entries (`bb3925156` to
 
 ### Answered, stale or overlong in the record
 
-- **PLAN's "Where we stand"** (`:9-13`): "Runs" ends at climb batch 22; the live thread gives 22's gate, "The zero rests on three readings" (rows 816, 731 and 782) and "The distance covers the twelve prelude components only"; "Landed" ends at 22, with phase 3's end "his call"; "Next" names phase 4's first batch as N0, where the boot note names climb batch 23. All want this landing: the distance 0 over the fourteen under the compile setting, the count 0, phase 3 closed, its one open reading, and climb batch 23 next.
+- **PLAN's "Where we stand"** (`:9-13`): "Runs" ends at climb batch 22; the live thread gives 22's gate, "The zero rests on three readings" (R-816, R-731 and R-782) and "The distance covers the twelve prelude components only"; "Landed" ends at 22, with phase 3's end "his call"; "Next" names phase 4's first batch as N0, where the boot note names climb batch 23. All want this landing: the distance 0 over the fourteen under the compile setting, the count 0, phase 3 closed, its one open reading, and climb batch 23 next.
 - **Phase 3's item list** (`:40-60`): no line for this batch. One line, item 21, with `b81d86b75` and this review; then the phase closed.
 - **Phase 3's opening paragraph** (`:39`): "0 at climb batch 22's gate", "resting on three readings ... whether it is done is his call". Stale.
-- **Phase 4** (`:67`): "Row 816's repair ..., in the next batch": built by rung A. To history. And (`:68`) the names line's "row 782, the export check's skip of top-level symbolic names, on which phase 3's zero rests": closed by rung O. Drop it.
-- **"Phase 3's candidates at its end"** (`:224-246`): its lead names P-45's row 759 and "Rows the names batch meets, 782 and 813 with 814"; `:228` ends "After it: row 782, ... latent while `isDeclaredName` stays"; `:236` lists rows 759 and 691 among item 18's candidates. Rows 759 and 782 are closed. Row 691 stays open, its line rewritten.
-- **`PLAN.md:573`** (climb batch 21b's E.worker.1 with E.skeptic.2): its two departures by reading are now row 842 and judge-review.1's (a), and its `source-code.tex` lines moved (`:393-396` is `:407-410`, `:398-403` is `:412-417`), as is `:481`'s `:355-360` (now `:356-361`; `RECORD.md:39`). One line each, with pointers to the rows.
+- **Phase 4** (`:67`): "R-816's repair ..., in the next batch": built by rung A. To history. And (`:68`) the names line's "R-782, the export check's skip of top-level symbolic names, on which phase 3's zero rests": closed by rung O. Drop it.
+- **"Phase 3's candidates at its end"** (`:224-246`): its lead names P-45's R-759 and "Rows the names batch meets, 782 and 813 with 814"; `:228` ends "After it: R-782, ... latent while `isDeclaredName` stays"; `:236` lists R-759 and R-691 among item 18's candidates. R-759 and R-782 are closed. R-691 stays open, its line rewritten.
+- **`PLAN.md:573`** (climb batch 21b's E.worker.1 with E.skeptic.2): its two departures by reading are now R-842 and judge-review.1's (a), and its `source-code.tex` lines moved (`:393-396` is `:407-410`, `:398-403` is `:412-417`), as is `:481`'s `:355-360` (now `:356-361`; `RECORD.md:39`). One line each, with pointers to the rows.
 - **The review queue:**
   - its head: "The next batch, climb batch 22c, which closes phase 3: 0" and "Needed by the next batch, climb batch 22c": answered;
   - item 288 (`review-queue.md:662-668`), "P-155's second sentence has been false since climb batch 21b": the sentence it quotes, "Today its overloading check reads ...", is gone since P-155's rewrite at his answer to question 2 (`POSITIONS-history.md:3236`). To (a);
-  - item 262 (`:820-826`), F-223's rewrite, "Needed by: before the checker rung on row 759": row 759 closed with rung B's flip, with no checker rung; both paths now refuse its pair. Its needed-by is never, or the item is answered.
+  - item 262 (`:820-826`), F-223's rewrite, "Needed by: before the checker rung on R-759": R-759 closed with rung B's flip, with no checker rung; both paths now refuse its pair. Its needed-by is never, or the item is answered.
 - **FACTS:** F-240, F-294, F-282 and F-296 (finding 4). F-282, F-286, F-287, F-288, F-296 and F-297 are past the record's 600 characters, as `record.py check` reports.
-- **POSITIONS:** P-42's last sentence, P-45's row 759 and P-158's sentence on the export rule are false (gather.2), all his text. P-155 is built for both checks and is true. P-33 is met and true. P-12 is untouched; row 841 waits at its step.
+- **POSITIONS:** P-42's last sentence, P-45's R-759 and P-158's sentence on the export rule are false (gather.2), all his text. P-155 is built for both checks and is true. P-33 is met and true. P-12 is untouched; R-841 waits at its step.
 - **The manual:** "The distance stage" says the stage runs "over the twelve prelude components" (`climb-batch-workflow.md:234`); it runs over fourteen, under the compile command's setting.
 
 ### The steps due before climb batch 23
 
-1. **This review committed;** then the routing above: PLAN's "Where we stand", phase 3's item 21 and its close, phase 4's two lines, the candidates' lines on rows 759 and 782, `:573`, `:586` and `:594`, the forks' and points' entries with the team's test lines and the hidden first-error change, gather.1's sentence, and the queue's head and items 288 and 262.
+1. **This review committed;** then the routing above: PLAN's "Where we stand", phase 3's item 21 and its close, phase 4's two lines, the candidates' lines on R-759 and R-782, `:573`, `:586` and `:594`, the forks' and points' entries with the team's test lines and the hidden first-error change, gather.1's sentence, and the queue's head and items 288 and 262.
 2. **FACTS:** F-240 at this gate (the count stage about 170 s by the gate's call times; the distance stage 238 s, `FortressLibrary` 174 s, at load 1.70), and F-294, F-282 and F-296 as finding 4 gives, by `record.py`.
 3. **The skills:** a second task for the writer with Part 3 (the writer has done the record's list), a cold read of its changes, the writer's fixes, and the push, before climb batch 23's planner is briefed (the manual's routing, steps 4 and 5).
 4. **The tools, between batches:** finding 2's gather check; finding 5's stages at the gather and base timing; climb batch 22's finding 4 (the commit stage's fold of F-240) and batch 20's finding 13 (the briefing's output file), each met again; finding 11's line in the skeptic's brief.

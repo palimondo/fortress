@@ -48,7 +48,7 @@ The writer's base is `main` at `4caa90c81`, as `assessment.md` read it. I read a
 
 **1. The transaction check: present, cost not measured, and cited to another loop's fact (uncertain fidelity, settled).** Quoted: "and each read and write of the mutable accumulator asks `BaseTask.inATransaction` (F-40)". The writer added this cost from F-40 and `perf-probes/nat/size-cost.md:89`. Both hold a different program: `SizedSum`, a `while` loop over a `ZZ32Vector`, with "six times per iteration". F-40 says "boxing and a transaction check per local variable cost about 31 ns per element" for that sized loop.
 - For `bench1t` itself, the check is in the boxing report's section 4: "Offsets 0-26 and 59-91 of the same method guard the read and the write with `BaseTask.inATransaction()`", and section 5's "called twice per iteration".
-- That the call remains after the fix of row 302 is settled by rung 0's diff (`compile-ladder/rung0/REPORT.md`, "What changed"): the fix wraps only the debug message, `if (debug) debug(...)`, and keeps the call.
+- That the call remains after the fix of R-302 is settled by rung 0's diff (`compile-ladder/rung0/REPORT.md`, "What changed"): the fix wraps only the debug message, `if (debug) debug(...)`, and keeps the call.
 - What the call costs now is measured nowhere. Section 5's 34 % was the debug string, and rung 0 says "The transaction check is what `bench1h`'s own 8.0872 s drop measures", meaning the string's removal.
 
 So the entry may say that the loop still makes the check, cited to the boxing report's section 4, with F-40 as the general fact on mutable locals. It should not suggest a measured share. The title's "remaining costs" invites that reading.
@@ -65,7 +65,7 @@ So the entry may say that the loop still makes the check, cited to the boxing re
 
 ### Comprehension
 
-- "remaining" and "What remains": the reader asked "remaining after what?" The fixes of rows 302 and 303 left the entry, so nothing in it says what came before. The fix is to say what the loop still does, not what remains.
+- "remaining" and "What remains": the reader asked "remaining after what?" The fixes of R-302 and R-303 left the entry, so nothing in it says what came before. The fix is to say what the loop still does, not what remains.
 - "with both float literals written inside the loop": the reader could not tell that `a` and `b` are the literals, or why it matters. The program's own text answers both. What matters is that `bench1t` keeps the literals in the loop, where `bench1h` hoists them.
 - `countedseqloop`, "a recursive split over boxed indices": the reader took "recursive split" for parallel work and asked whether the loop runs in parallel at more than one thread. It does not. `bench1t`'s generator is `seq(...)`, and `countedseqloop` calls its two halves one after the other (`CompilerLibrary.fss:373-381`). A `for` without `seq` becomes `parloop` instead, which forks its halves by `also do` (`:359-371`). This is a concept the skill lacks (below).
 - "F-40" here and in F-20: the reader suspected a wrong citation, since F-40 is cited for a transaction check here and for "no optimization" there. F-40 holds both: it is the fact on what a size costs at run time, and its sized loop shows both costs. The pointer needs words.
@@ -140,30 +140,30 @@ The conclusion "a program cannot count on parallel runs" holds, and the specific
 
 ### Fidelity
 
-**1. Two rows become a rule over every sized array type (uncertain fidelity, settled against the entry).** Quoted: "Under walk, a sized array type takes its size from an array built at run time" and "Only the array-type syntax `T[n]` with a `nat` parameter fails to unify with such an array". Row 214 shows that `Vector[\RR64,s\]` and `Matrix[\RR64,r,c\]` take their sizes from `array[\RR64\](3)` and `array[\RR64\](2,4)`. Its note: "Sharpens row 23: the `T[n]` array-type syntax does not unify with a runtime-built array, but `Vector[\RR64,s\]` does." Row 23 shows only that `T[n]` fails. No source tries any other sized type (`Array1`, `ReadableArray1`, a sized type of the program's own) against a run-time array. So "a sized array type" and "Only" claim more than the two rows show. The assessment's disposition said "only the `T[n]` array-type syntax fails" too, which may be where the "only" came from. But the rows support "`T[n]` fails where `Vector` and `Matrix` succeed", not "nothing else fails".
+**1. Two rows become a rule over every sized array type (uncertain fidelity, settled against the entry).** Quoted: "Under walk, a sized array type takes its size from an array built at run time" and "Only the array-type syntax `T[n]` with a `nat` parameter fails to unify with such an array". R-214 shows that `Vector[\RR64,s\]` and `Matrix[\RR64,r,c\]` take their sizes from `array[\RR64\](3)` and `array[\RR64\](2,4)`. Its note: "Sharpens R-23: the `T[n]` array-type syntax does not unify with a runtime-built array, but `Vector[\RR64,s\]` does." R-23 shows only that `T[n]` fails. No source tries any other sized type (`Array1`, `ReadableArray1`, a sized type of the program's own) against a run-time array. So "a sized array type" and "Only" claim more than the two rows show. The assessment's disposition said "only the `T[n]` array-type syntax fails" too, which may be where the "only" came from. But the rows support "`T[n]` fails where `Vector` and `Matrix` succeed", not "nothing else fails".
 
-**2. The mismatch example misdescribes its measurement (wording).** Quoted: "A mismatch, such as a `DOT` of two arrays of different lengths, is a `ProgramError`". Row 254's reproducer, `explorations/apl/rung-6/w01_dot.fss` (read at `1ee3b0bc5^`), case (f): "a MISMATCHED matrix product, 2x3 by 2x3 ... `Failed to find any matching overload, args = (__DefaultMatrix[\RR64,2,3\],__DefaultMatrix[\RR64,2,3\])`". The two arrays have the same shape. What differs is the inner size: 3 columns against 2 rows.
+**2. The mismatch example misdescribes its measurement (wording).** Quoted: "A mismatch, such as a `DOT` of two arrays of different lengths, is a `ProgramError`". R-254's reproducer, `explorations/apl/rung-6/w01_dot.fss` (read at `1ee3b0bc5^`), case (f): "a MISMATCHED matrix product, 2x3 by 2x3 ... `Failed to find any matching overload, args = (__DefaultMatrix[\RR64,2,3\],__DefaultMatrix[\RR64,2,3\])`". The two arrays have the same shape. What differs is the inner size: 3 columns against 2 rows.
 
 **3. The rest holds.**
 - `trait-parameters.tex:97`: "These parameters are instantiated at runtime with numeric values."
 - F-40: "No optimisation uses a size", and a shape is checked once per arm and per type test.
 - F-67 and F-129, as cited.
-- Row 254: "a `ProgramError` no `catch` clause takes", and "The shared `nat` does catch the mismatch, at the dispatch".
-- Not a failure: row 214 also names a compiled twin, `compiler_tests/NatRtDisp.test`, "which prints as walk does at one and four threads". The entry's "Under walk" is narrower than the row. F-129's "dispatches ... compiled" covers the compiled side.
+- R-254: "a `ProgramError` no `catch` clause takes", and "The shared `nat` does catch the mismatch, at the dispatch".
+- Not a failure: R-214 also names a compiled twin, `compiler_tests/NatRtDisp.test`, "which prints as walk does at one and four threads". The entry's "Under walk" is narrower than the row. F-129's "dispatches ... compiled" covers the compiled side.
 
 ### Comprehension
 
-- "row 214", "row 23", "row 254": the reader took them for gap-ledger rows, correctly. `concepts.md` already lists "gap-ledger row".
+- "R-214", "R-23", "R-254": the reader took them for gap-ledger rows, correctly. `concepts.md` already lists "gap-ledger row".
 - "(F-40)": see F-12. The pointer needs words.
-- `DOT`: the reader read it as the dot product, rightly. The skill names only the wrapping `DOTPLUS`, `DOTMINUS` and `DOTTIMES`. The library's `opr DOT` is the inner product of a vector or matrix pair (`FortressLibrary.fsi:1650-1651`, `:1754-1773`, row 254).
+- `DOT`: the reader read it as the dot product, rightly. The skill names only the wrapping `DOTPLUS`, `DOTMINUS` and `DOTTIMES`. The library's `opr DOT` is the inner product of a vector or matrix pair (`FortressLibrary.fsi:1650-1651`, `:1754-1773`, R-254).
 - `ProgramError`: the reader guessed walk's Java error class, rightly, from `interpreter.md`'s "A `catch` sees no other Java exception".
-- "fails to unify": the reader asked what the program then sees. Row 23 gives the message, `Cannot unify __DefaultVector[\RR64,3\] with ArrayType`. Whether `T[n]` fails compiled too is not recorded: row 23's class is "implementation gap (walk)". The entry is right to say "Under walk".
+- "fails to unify": the reader asked what the program then sees. R-23 gives the message, `Cannot unify __DefaultVector[\RR64,3\] with ArrayType`. Whether `T[n]` fails compiled too is not recorded: R-23's class is "implementation gap (walk)". The entry is right to say "Under walk".
 
 ### Class
 
 - **Uncertain fidelity, settled** (1), with **wording**. In place of the third and fourth sentences:
 
-  > Under walk, `Vector` and `Matrix` take their sizes from an array built at run time: `f[\nat s\](v: Vector[\RR64,s\])` takes `s` from `array[\RR64\](3)`, and overloads on `Vector` and `Matrix` dispatch by rank (row 214). The array-type syntax `T[n]` with a `nat` parameter does not unify with such an array, "Cannot unify ... with ArrayType", where `T[3]` with a literal size does (row 23).
+  > Under walk, `Vector` and `Matrix` take their sizes from an array built at run time: `f[\nat s\](v: Vector[\RR64,s\])` takes `s` from `array[\RR64\](3)`, and overloads on `Vector` and `Matrix` dispatch by rank (R-214). The array-type syntax `T[n]` with a `nat` parameter does not unify with such an array, "Cannot unify ... with ArrayType", where `T[3]` with a literal size does (R-23).
 
 - **Wording** (2): "A mismatch, such as a `DOT`, the library's inner product, of a 2×3 matrix by a 2×3 matrix, whose inner sizes differ, is a `ProgramError` ...".
 - **Wording**: "(F-40, what a size costs at run time)".
@@ -176,7 +176,7 @@ The conclusion "a program cannot count on parallel runs" holds, and the specific
 The rewrite's corrections are supported, and nothing in it goes past its sources.
 - The declaration: `Specification-1.0-frozen/basic-lib/convenience.tex:40`, `object Nothing extends Maybe[\T\] excludes Just[\T\] where {T extends Object}`.
 - The stop at `excludes`: `reviews/spec-refused-examples.md`, E4, "both paths stop at a syntax error there **[measured, `SpecNothing`]**".
-- `T is undefined`: `compile-ladder/rung-maybe/REPORT.md` section 5, `probes/WhereClauseNothing.fss`, "the same single error from `fortress compile` and from `fortress walk`, both rc=255: `T is undefined`, at the `T` inside the extends clause". Row 17 holds the trait's case.
+- `T is undefined`: `compile-ladder/rung-maybe/REPORT.md` section 5, `probes/WhereClauseNothing.fss`, "the same single error from `fortress compile` and from `fortress walk`, both rc=255: `T is undefined`, at the `T` inside the extends clause". R-17 holds the trait's case.
 - Today's specification: `Specification/basic-lib/convenience.tex:50` declares `value object Nothing[\T\] extends Maybe[\T\]`. Lines `:58-70` mark the bare form "Not allowed!" because "instantiation exclusion forbids" it and an object has no `excludes` clause.
 - Dropping "the reason is name resolution, not code generation" follows from F-167 and that callout.
 - P-90's text and review-queue item 224 ("Does the bare `Nothing` wait for `where` clauses, or is it never tried (P-90)?") are as the entry says.
@@ -186,7 +186,7 @@ The rewrite's corrections are supported, and nothing in it goes past its sources
 - "compiles on neither path": the reader noted that walk does not compile and read it as "is accepted on neither path". The record's title had the same word.
 - "the parametric `Nothing[\T\]` that the library writes": the entry does not say which library. The interpreter's library writes `value object Nothing[\T\] extends Maybe[\T\]` (`Library/FortressLibrary.fsi:1008`). The compiler's prelude writes a bare `value object Nothing end` that extends no `Maybe`, with a `coerce(_: Nothing)` into `NothingObject[\T\]` (`Library/CompilerLibrary.fsi:224-236`; the rung-maybe report's section 5, the very section the entry cites as its detail). A reader who follows the detail meets a bare `Nothing` that compiles. The entry should name the library.
 - "instantiation exclusion": `concepts.md` lists it. The skill's core states the rule, "No type may extend two instantiations of one generic trait", but not its name. The reader found it there.
-- "a `where` clause ... binds no type variable": the reader lacked the concept that a `where` clause can declare a type variable (`Specification/basic/trait-parameters.tex`, "Where Clauses"). Row 17, F-47, P-90 and P-151 all lean on it.
+- "a `where` clause ... binds no type variable": the reader lacked the concept that a `where` clause can declare a type variable (`Specification/basic/trait-parameters.tex`, "Where Clauses"). R-17, F-47, P-90 and P-151 all lean on it.
 - What a worker follows while item 224 is open: P-90 says "it is not tried before then", and both answers to item 224 leave the bare form untried. The entry can say so in a clause, from P-90's own text.
 
 ### Class
@@ -194,7 +194,7 @@ The rewrite's corrections are supported, and nothing in it goes past its sources
 - **Wording.** Title: "... is accepted on neither path: ..." in place of "compiles on neither path".
 - **Wording.** "beside the parametric `Nothing[\T\]` that the interpreter's library writes (F-167)".
 - **Wording.** End the P-90 sentence: "...; review-queue item 224 holds that conflict for the curator, and until he answers no work tries the bare form (P-90)."
-- **Concept: a `where` clause that declares type variables.** For example, `trait C[\S\] extends C[\T\] where {S extends T}` introduces `T`, and neither path binds it in the `extends` clause (row 17). Define it for every worker in the `fortress-repo` core, "Fortress as a language", in the point on static parameters, and name instantiation exclusion at the rule that point already states.
+- **Concept: a `where` clause that declares type variables.** For example, `trait C[\S\] extends C[\T\] where {S extends T}` introduces `T`, and neither path binds it in the `extends` clause (R-17). Define it for every worker in the `fortress-repo` core, "Fortress as a language", in the point on static parameters, and name instantiation exclusion at the rule that point already states.
 
 ## F-22
 
@@ -206,7 +206,7 @@ The rewrite's corrections are supported, and nothing in it goes past its sources
 - `linker/README` describes this flow. `GraphRepository.nodeDependsOnApi` asks the linker for the implementer only on the link path (`:337-350`, `if (link && !b)`).
 - So the api-named reference (`NamingCzar.repairedApiName`, `NamingCzar.java:1673-1679`) is what the link step rewrites. The missing step is the repository's discovery of which component exports the api, as the report and the record's entry said.
 
-The report also names the code generator's forwarder as a second repair, and that stays true as an alternative. But neither repair was built or measured. The report's probes show that walk and `fortress link` refuse in the repository before any code is generated (`link-and-walk-preedit.txt:4-9`, `:45-60`). So a forwarder alone would not fix them. That answers the cold reader's question: "I cannot tell whether either fix alone is enough for both paths." Row 320's class, "implementation gap (codegen)", disagrees with the report and the code. That is a ledger matter for the coordinator, not a reason to change the fact.
+The report also names the code generator's forwarder as a second repair, and that stays true as an alternative. But neither repair was built or measured. The report's probes show that walk and `fortress link` refuse in the repository before any code is generated (`link-and-walk-preedit.txt:4-9`, `:45-60`). So a forwarder alone would not fix them. That answers the cold reader's question: "I cannot tell whether either fix alone is enough for both paths." R-320's class, "implementation gap (codegen)", disagrees with the report and the code. That is a ledger matter for the coordinator, not a reason to change the fact.
 
 **2. "looks only under the api's name" drops the by-hand mapping (wording).** Quoted: "The tree looks only under the api's name." The report: "Nothing populates that map except the user, by hand, through `LinkShell.main`'s `alink` and `clink` verbs" (`linker/LinkShell.java:41-70`). The record's text of 2026-10-13 kept this ("only `LinkShell`'s `alink`/`clink` register another"), and the cut of that day dropped it.
 
@@ -214,16 +214,16 @@ The report also names the code generator's forwarder as a second repair, and tha
 
 **4. The rest holds.**
 - `overview.tex:24-35`: "the references of a component to an imported api are resolved to a component that exports that api".
-- The two messages: row 320 and the report's probes.
+- The two messages: R-320 and the report's probes.
 - The test: `XXXExportVarRungXLinked.test` holds `link` and `link_err_contains=Could not find an implementation for API ExportVarRungXLibApi`.
-- The workaround: row 320.
+- The workaround: R-320.
 - The title's "for an exported function or variable alike" is what the probes measured. The report says the step is shared "by every kind of declaration", which the title does not claim, rightly.
 
 ### Comprehension
 
 - "A fix can go on either side": the reader saw the gap the evidence leaves. See Fidelity 1.
 - "reserved": the reader could not tell a stub from a comment. The report: "the api-named forwarder the team reserved in three comments in `CodeGen.java`", one of them `/* Need wrappers for the API, too. */`.
-- "files compiled one by one": the reader's reading, each file compiled by its own `fortress compile` and run without `fortress link`, is right. Row 320: "reachable only by hand-compiling each file with `fortress compile`".
+- "files compiled one by one": the reader's reading, each file compiled by its own `fortress compile` and run without `fortress link`, is right. R-320: "reachable only by hand-compiling each file with `fortress compile`".
 - "The linker's component repository" was understood. `concepts.md` lists it.
 
 ### Class
@@ -233,4 +233,4 @@ The report also names the code generator's forwarder as a second repair, and tha
   > The tree looks only under the api's name, unless a user maps the api to its component by hand with `LinkShell`'s `alink` or `clink`. The linker's component repository does so (`Linker.whoIsImplementingMyAPI`), so `fortress link` and walk print "Could not find an implementation for API … on path" before any code is generated. The code generator names a reference to an exported declaration after the api, and the declaring class after the component; the link step would rewrite the reference to the component once the repository names it, so files compiled one by one, unlinked, die with `NoClassDefFoundError`. The missing step is the repository's: finding the component that exports the api. The report names two repairs, neither built: the repository could search the source path for it, or the code generator could emit the api-named forwarders for which three comments in `CodeGen.java` leave a place; walk and `fortress link` need the first.
 
   The proposal's "Meaning" should then read: the title's comparison of functions and variables replaced by the lookup by the api's name; "the repository" named; the by-hand mapping restored; "not codegen's" kept in substance, as "the missing step is the repository's", by `Linker.java:62-89`, `:222-250` and `GraphRepository.java:204`.
-- For the coordinator: row 320's class "implementation gap (codegen)" disagrees with the report's "the repository's assumption, not codegen's" and with the linker's code. That is a ledger correction, outside this entry.
+- For the coordinator: R-320's class "implementation gap (codegen)" disagrees with the report's "the repository's assumption, not codegen's" and with the linker's code. That is a ledger correction, outside this entry.

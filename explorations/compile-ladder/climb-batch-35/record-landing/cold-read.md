@@ -35,18 +35,18 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
     - any other exception is thrown on, after a nested transaction has handed its reads to its parent.
   - A nested commit hands its reads and writes to its parent, even when it wrote nothing.
   - The JVM exception-table entry of a block or a `try` comes after its body's code, so the innermost handler is found first.
-- **Conditions:** Compiled path only (`runtimeSystem/`, `CodeGen.forAtomicBlock`, `forTry`). Still open: a nested block sees a plain write by another thread that runs its outer block (row 984).
-- **Consequence:** A worker can nest `atomic` blocks on the compiled path and rely on the abort, retry and exit rules above, except in row 984's case. `abort()` restarts the innermost block.
+- **Conditions:** Compiled path only (`runtimeSystem/`, `CodeGen.forAtomicBlock`, `forTry`). Still open: a nested block sees a plain write by another thread that runs its outer block (R-984).
+- **Consequence:** A worker can nest `atomic` blocks on the compiled path and rely on the abort, retry and exit rules above, except in R-984's case. `abort()` restarts the innermost block.
 - **Evidence:** `Transaction.java:228-367`, `BaseTask.java:295-322`, `CodeGen.java:2148-2180` and `:2490-2494`. Eight compiled tests and `ArrayStoreJUTest`.
 - **Could not resolve:**
   - "once the global lock has moved" and "a commit that did not get the lock at its snapshot": I read the global lock as a version counter, and "moved" as its version changing. The entry never says what the lock is. Unclear wording (implementation jargon).
   - "a read of an empty array element with a mark": the entry does not say what "empty" means (never written? a null slot?) or what the mark is. Unclear wording.
-  - Row 984, "a plain write by another thread that runs its outer block". Two readings:
+  - R-984, "a plain write by another thread that runs its outer block". Two readings:
     - (a) another task running inside the same outer block writes without a transaction, and the nested block sees that write;
     - (b) a thread outside writes plainly while this thread runs the outer block.
     Unclear wording.
   - "after a nested transaction has handed its reads to its parent": does this apply only to "throws everything else on", or to every case? Minor.
-  - **Conflict with the skill:** `SKILL.md` line 126 tells every worker: "An `exit` out of an `atomic` block loses the block's writes, on both paths (ledger row 1039). Set a flag in the block, and exit after the block." This entry, and F-401, say an exit commits. A worker who has only the skill and this file meets two contradicting rules and cannot tell which holds. The entry is not badly worded; either the skill is stale or the entry is wrong.
+  - **Conflict with the skill:** `SKILL.md` line 126 tells every worker: "An `exit` out of an `atomic` block loses the block's writes, on both paths (ledger R-1039). Set a flag in the block, and exit after the block." This entry, and F-401, say an exit commits. A worker who has only the skill and this file meets two contradicting rules and cannot tell which holds. The entry is not badly worded; either the skill is stale or the entry is wrong.
 
 ## 3. F-397 (fact)
 
@@ -71,12 +71,12 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
     - a numeral converts to its name's declared type.
 
     If the right side does not convert, walk's message names the temporary ('... to *tuple_<span> ...'), not the name. A worker left the message so.
-- **Conditions:** Walk only. The entry covers top-level and field bindings and does not mention local ones. Open: an array literal inside a right side that is not a tuple expression, bound at an array type, is not built, and the program stops at load (row 1105).
+- **Conditions:** Walk only. The entry covers top-level and field bindings and does not mention local ones. Open: an array literal inside a right side that is not a tuple expression, bound at an array type, is not built, and the program stops at load (R-1105).
 - **Consequence:** A program for both paths may write these subscripts without parentheses, and may bind a call's tuple to names directly, as `(a, b) = f()`.
 - **Evidence:** `Evaluator.java:1069-1071` and `DesugarerVisitor.java:854-897`. Four walk tests.
 - **Could not resolve:**
   - "a subscript that is a math item": "math item" is a grammar term that I could not find in the skill. I worked out its meaning from the examples. Language concept I lack.
-  - Row 1105's form: "An array literal inside a right side that is not a tuple expression, bound at an array type". Two readings: the name that receives the literal is declared at an array type, or the literal sits somewhere inside a right side such as a call's argument. "Is not built" is unclear too. Unclear wording.
+  - R-1105's form: "An array literal inside a right side that is not a tuple expression, bound at an array type". Two readings: the name that receives the literal is declared at an array type, or the literal sits somewhere inside a right side such as a call's argument. "Is not built" is unclear too. Unclear wording.
   - Local (block-level) tuple bindings: the entry does not say whether they already ran their right side once or are outside the fix. Limit not stated.
   - "at a default": as in F-397.
 
@@ -84,8 +84,8 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
 
 - **Established:** On the compiled path, a trait's or object's functional method has a dispatch method. It is an instance method of the receiver's class, with `self` in local 0 and the other arguments after it in their order. `OverloadSet.argumentLocal` (overridden in `ForTraitOrObject`) gives an argument that comes before `self` in the parameter list the local numbered its position plus one. Both the type tests and the casts use it. So the dispatch method reads every argument correctly, wherever `self` stands.
 - **Conditions:** A call goes through the dispatch method only where the declaration that top-level dispatch chooses has a more specific declaration below it. A declaration with none below it is called directly, at its exact signature. Two forms never reach the dispatch method:
-  - a generic functional method overloaded beside a plain one: the code generator stops first (row 724);
-  - a generic functional method with `self` not first: it fails at another site (row 594).
+  - a generic functional method overloaded beside a plain one: the code generator stops first (R-724);
+  - a generic functional method with `self` not first: it fails at another site (R-594).
 - **Consequence:** An object or trait may overload an inherited, non-generic functional method with `self` in any position.
 - **Evidence:** `OverloadSet.java:2357-2363`, `:2495-2508`, `:1538` and `:1876`. Four compiled tests.
 - **Could not resolve:**
@@ -101,16 +101,16 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
 
   The checker refuses an `override` that overrides nothing, that is, one that is in no overriding pair of `providedAndOverridden` (equal parameter types count), as the traits chapter and walk do. The message is quoted in the entry.
 - **Conditions:**
-  - Two forms are still code-generator walls (row 1106): an override of, or by, a method with static parameters of its own; and an override in a generic type whose parameter types name a static parameter.
-  - The checker refuses an override that overrides a declaration inherited under a conditional extension "only by the clause's bound". Walk runs it (row 1107).
-  - The checker checks no override in an object expression (row 1108).
-  - Under walk, an object's override hides every inherited declaration of its name, not only those it overrides (row 1109).
+  - Two forms are still code-generator walls (R-1106): an override of, or by, a method with static parameters of its own; and an override in a generic type whose parameter types name a static parameter.
+  - The checker refuses an override that overrides a declaration inherited under a conditional extension "only by the clause's bound". Walk runs it (R-1107).
+  - The checker checks no override in an object expression (R-1108).
+  - Under walk, an object's override hides every inherited declaration of its name, not only those it overrides (R-1109).
 - **Consequence:** On the compiled path, a program may write `override` wherever no static parameter is involved.
 - **Evidence:** `STypesUtil.scala:1798-1812`, `CodeGen.java:1224-1237` and `:1476-1484`, `OverloadingChecker.scala:424` and `:763-789`. Tests `OverrideModifierCodeGeneration`, `OverrideBridgesCompiled` and `XXXOverrideNothingCompiled`. In a compiled test folder an `XXX` test's commands must each fail (`tests-writing.md`), so this one gates the refusal.
 - **Could not resolve:**
   - "overrides a declaration inherited under a conditional extension only by the clause's bound": `compiler.md` defines a conditional extension, but not "only by the clause's bound". Perhaps the override matches the inherited declaration only once the `where` clause's bound replaces the static parameter. Unclear wording.
   - "checks none in an object expression": two readings. The checker may not refuse an `override` that overrides nothing in an object expression, or it may check no overriding there at all, return types included.
-  - The conclusion ("wherever no static parameter is involved") looks wider than the limits it follows. Row 1107's refusal is not named in it, unless a conditional extension counts as "a static parameter involved". Unclear scope.
+  - The conclusion ("wherever no static parameter is involved") looks wider than the limits it follows. R-1107's refusal is not named in it, unless a conditional extension counts as "a static parameter involved". Unclear scope.
 
 ## 7. F-401 (fact)
 
@@ -120,13 +120,13 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
 
   A failed commit runs the block again. An exception other than an exit still discards the writes. A nested block's commit hands its writes to the outer block, whose commit on the same exit stores them.
 - **Conditions:**
-  - Neither path can tell an exit to an enclosing label from a late exit to a label block that has already completed. So a late exit also commits the atomic blocks it passes (row 1041).
-  - Under walk, an exit or an exception out of a `tryatomic` block that no `atomic` block encloses is wrapped in a `RuntimeException`, and reaches neither its label nor a `catch` (rows 1110 and 1111).
+  - Neither path can tell an exit to an enclosing label from a late exit to a label block that has already completed. So a late exit also commits the atomic blocks it passes (R-1041).
+  - Under walk, an exit or an exception out of a `tryatomic` block that no `atomic` block encloses is wrapped in a `RuntimeException`, and reaches neither its label nor a `catch` (R-1110 and R-1111).
 - **Consequence:** A program may exit out of an atomic block (`Specification/basic/expressions/atomic.tex:59-63`).
 - **Evidence:** `BaseTask.java:303-309` and `FortressTaskRunner.java:133-141`. Tests `tests/ExitOutOfAtomicWalk.fss` and `compiler_tests/ExitOutOfAtomicCompiled`.
 - **Could not resolve:**
-  - `tryatomic`: a construct that the skill does not describe. I guess it is an atomic block that throws, rather than retrying, when it cannot commit. Rows 1110 and 1111 depend on it. Language concept I lack.
-  - **Conflict with the skill:** `SKILL.md` line 126 says the opposite: an exit loses the block's writes on both paths (row 1039), and gives the flag workaround. The entry does not mention row 1039, so a reader cannot tell whether that row is closed or which statement holds. The entry is not badly worded, but with the skill beside it, it does not stand alone.
+  - `tryatomic`: a construct that the skill does not describe. I guess it is an atomic block that throws, rather than retrying, when it cannot commit. R-1110 and R-1111 depend on it. Language concept I lack.
+  - **Conflict with the skill:** `SKILL.md` line 126 says the opposite: an exit loses the block's writes on both paths (R-1039), and gives the flag workaround. The entry does not mention R-1039, so a reader cannot tell whether that row is closed or which statement holds. The entry is not badly worded, but with the skill beside it, it does not stand alone.
 
 ## 8. P-174 (position)
 
@@ -154,7 +154,7 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
   - Give numeral types no members.
   - Do not rely on coercions chaining.
 - **Unfinished:**
-  - Row 981: walk runs a numeral type written in a `comprises` clause.
+  - R-981: walk runs a numeral type written in a `comprises` clause.
   - With no row yet: the numeral coercions of the one library and of many tests call getters on the four numbers, as `v.asZZ32`.
   - With no row yet: the checker and the literals chapter read each of the four as a `ZZ` wherever it stands, instead of converting it by its place (F-342, F-345).
 - **Could not resolve:**
@@ -182,9 +182,9 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
   - Treat `Vec[\3\]` and `Vec[\4\]` as different instantiations.
   - Check array lengths against 2^31-1 when arrays are created.
 - **Unfinished:**
-  - The JVM length check waits for the array design. Under walk, such an array stops at its store's factory with walk's own error, which no `catch` sees (row 527).
-  - The checker still passes over a declaration whose unfixed size occurs in its own parameter type (row 400).
-  - The checker compares no boolean arguments (row 406).
+  - The JVM length check waits for the array design. Under walk, such an array stops at its store's factory with walk's own error, which no `catch` sees (R-527).
+  - The checker still passes over a declaration whose unfixed size occurs in its own parameter type (R-400).
+  - The checker compares no boolean arguments (R-406).
 - **Could not resolve:**
   - "an error only when it reaches a type, a name or a value": the entry does not say what it means for a size to "reach a name". Unclear wording.
   - "converts to `ZZ32` where one is needed, as a numeral does". Two readings:
@@ -192,7 +192,7 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
     - (b) it converts like a numeral into whatever type its place fixes, `ZZ32` being one case.
 
     "As a numeral does" points to (b); the other entries point to (a). Unclear wording.
-  - "once the checker has boolean parameters": row 764 shows that the checker already meets `bool` parameters (it crashes on one), so it is unclear what milestone this names. Unclear wording.
+  - "once the checker has boolean parameters": R-764 shows that the checker already meets `bool` parameters (it crashes on one), so it is unclear what milestone this names. Unclear wording.
 
 ## 10. P-173 (position)
 
@@ -213,11 +213,11 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
   - Use the stated defaults elsewhere.
   - Fold expressions of numerals alone before the checker.
   - List the Draft's contradicted text in Appendix I.
-- **Unfinished:** Under walk, a numeral beside a value typed `Any` departs (row 1016). On both paths, a numeral at a bare type parameter's declaration departs (row 1017). Row 946 may be a departure (see below).
+- **Unfinished:** Under walk, a numeral beside a value typed `Any` departs (R-1016). On both paths, a numeral at a bare type parameter's declaration departs (R-1017). R-946 may be a departure (see below).
 - **Could not resolve:**
   - "walk converts from the exact value at the same places, place by place, before it runs the checker (P-12)": the skill says that walk switches the checker off (`SKILL.md`, phase 5). Either walk runs some checking for this, or "before" means "in place of the checker". Unclear wording, and an apparent conflict with the skill.
   - "a float numeral whose conversions into `QQ` and `RR64` tie reads `RR64`": the entry does not say when the two conversions tie (two candidate declarations? a type parameter that the numeral fixes?). Unclear wording.
-  - "(row 946)" after "`bigN = 3000000000` is a `ZZ64` at its binding": is row 946 a place where the tree departs, or only the source of the example? Unclear wording.
+  - "(R-946)" after "`bigN = 3000000000` is a `ZZ64` at its binding": is R-946 a place where the tree departs, or only the source of the example? Unclear wording.
   - "It bends P-26 in two places": P-26 is not in this file. I can only guess what is bent from the context ("the compiler's prelude, the team's later word, keeps the numeral's own type"). The entry does not stand without P-26.
   - "the 2012 restart gives `NN` and `QQ`, `literals.tick:25`": the entry does not say what the 2012 restart is. Unclear reference, not needed to act.
   - "What it keeps and changes in form: the judgement's section 3, but for the numeral types' form, which P-174 holds.": I read it as saying that P-173 takes section 3 of `reviews/literal-design-judgement-2026-11-08.md`, except the form of the numeral types, which P-174 sets. The subject "What it keeps and changes in form" is cryptic: does it mean "what it keeps, and what it changes only in form"? Unclear wording.
@@ -230,7 +230,7 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
   - A program's type with no coercion from the numeral's type refuses the numeral.
   - `NaturalNumeral` and `RadixPointNumeral` may be written only as a parameter's type, never as a type that an object or a trait extends.
   - A `nat` or `int` parameter read as a value is a `ZZ32`, but a `ZZ` where it is one of a numeral coercion's four numbers (`KindEnv.getType`).
-- **Conditions:** The compiled checker. This builds P-173's checker, P-174's rule on where a numeral type may be written, and P-40's size value. It does not build P-174's conversion of the four numbers where they stand: they read as `ZZ` everywhere, with no row yet. A `typecase`'s selector keeps its own numeral type (row 963).
+- **Conditions:** The compiled checker. This builds P-173's checker, P-174's rule on where a numeral type may be written, and P-40's size value. It does not build P-174's conversion of the four numbers where they stand: they read as `ZZ` everywhere, with no row yet. A `typecase`'s selector keeps its own numeral type (R-963).
 - **Consequence:** On the compiled path, an untyped numeral is a `ZZ32`, `ZZ64`, `ZZ` or `RR64`. An out-of-range numeral is refused at compile time. In a coercion's body, the four numbers are `ZZ` values.
 - **Evidence:** `KindEnv.scala`, `getType`. Nine compiled tests, the `XXX` ones being refusals.
 - **Could not resolve:**
@@ -265,7 +265,7 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
 - **Established:** The library's float natives that took `Number` or `AnyIntegral` are now declared at `RR64`, or convert in Fortress.
   - `random`, `RR64`'s `atan2`, `printThreadInfo` and `RR64`'s `^` take an `RR64`, which coercion reaches from a `ZZ32`, an `RR32` or a numeral. Any other number type must write `asFloat(x)`.
   - `RR64`'s power over `AnyIntegral` converts its exponent with each type's own `asFloat`, around a public bare `^` at `ZZ32` that binds `simpleDoubleArith.doublePowInt` (P-162).
-  - `RR64`'s and `RR32`'s mixed powers, `RR64`'s floor and ceiling brackets, and `FlatString`'s `=` and `flatConcat` at a `Char` bind new helpers, which compute as their glue classes did. `flatConcat` past U+FFFF keeps only the low 16 bits (row 872).
+  - `RR64`'s and `RR32`'s mixed powers, `RR64`'s floor and ceiling brackets, and `FlatString`'s `=` and `flatConcat` at a `Char` bind new helpers, which compute as their glue classes did. `flatConcat` past U+FFFF keeps only the low 16 bits (R-872).
   - `printThreadInfo` at `RR64` is written in Fortress, through `asString`, so a numeral argument prints as a float: `3.0`.
 - **Conditions:** P-165 names the getter `x.asRR64`, which no type declares (no row yet).
 - **Consequence:** Pass these functions an `RR64`, or a type that coerces to `RR64`. For another number type, write `asFloat(x)`.
@@ -300,20 +300,20 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
   - The one library's seven number types, `Boolean`, `Char` and `FlatString` are objects whose classes extend payload classes. All are value objects except `FlatString`, a reference object.
   - A helper raises an exception by its simple name, and each set's `LibraryNames` maps that name to its library's class.
 - **Conditions:** Against the one library, the compiled path still departs from walk:
-  - a varargs call (row 1091);
-  - a reduction over a range (row 1099);
-  - `println` of a number or a boolean (row 1098);
-  - `=` of two strings or two booleans, and `<` of two strings (row 994);
-  - `u.asString` in a generic body at `U extends ZZ32` (row 1101);
-  - the report of an uncaught exception (row 1102);
-  - a caught exception that a helper raises, which is not the object itself (row 1103).
+  - a varargs call (R-1091);
+  - a reduction over a range (R-1099);
+  - `println` of a number or a boolean (R-1098);
+  - `=` of two strings or two booleans, and `<` of two strings (R-994);
+  - `u.asString` in a generic body at `U extends ZZ32` (R-1101);
+  - the report of an uncaught exception (R-1102);
+  - a caught exception that a helper raises, which is not the object itself (R-1103).
 
-  The checker's choice at a tie follows the JVM's identity-hash order (row 935), except that a tie which `self`'s type makes, in a trait whose `comprises` clause lists types, keeps the trait's own declaration (row 1100).
+  The checker's choice at a tie follows the JVM's identity-hash order (R-935), except that a tie which `self`'s type makes, in a trait whose `comprises` clause lists types, keeps the trait's own declaration (R-1100).
 - **Consequence:** Programs can be compiled and run against the one library, if they avoid the constructs listed above.
 - **Evidence:** `OneLibraryJUTest.java:44`, `NamingCzar.java:637-655`, `FlatString.fss:32`. Tests `OneLibraryComponents.test`, `OneLibraryRunHello.test` and `OneLibraryCatchHelperRaises.test`.
 - **Could not resolve:**
   - "the one library's seven number types": this count disagrees with the eight in the skill and in P-173 (see F-324). Inconsistency.
-  - "`println` of a number or a boolean, which the export check's rule decides as much as the code generator (row 1098)": the entry does not explain how the export check's rule has a part in how `println` behaves. Unclear wording.
+  - "`println` of a number or a boolean, which the export check's rule decides as much as the code generator (R-1098)": the entry does not explain how the export check's rule has a part in how `println` behaves. Unclear wording.
 
 ## 16. F-281 (fact)
 
@@ -321,10 +321,10 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
   - An on-demand import adds an api's declarations once, and leaves out a name that its `except` clause lists.
   - Outside its trait, a self type whose `comprises` clause lists types at a `where`-clause variable is read as the trait type (`TypeAnalyzer.selfComprised`). So `AnyList`'s `||` is checked.
 - **Conditions:** Open gaps:
-  - the check still reads an on-demand api's declaration of a name that the component imports by name from another api (row 813);
-  - an `except` that lists an operator leaves the operator imported, on both paths (row 814).
+  - the check still reads an on-demand api's declaration of a name that the component imports by name from another api (R-813);
+  - an `except` that lists an operator leaves the operator imported, on both paths (R-814).
 
-  Row 812 is fixed (F-384).
+  R-812 is fixed (F-384).
 - **Consequence:** The distance stage is the full check of F-245. Its totals should be '#total 0' and '#crash none', so any new error or crash there is a regression.
 - **Evidence:** `OverloadingChecker.scala:828-831`. Five compiled tests, and the stages' outputs.
 - **Could not resolve:**
@@ -348,9 +348,9 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
   - Where a call reaches two declarations only by coercion and they are not ordered, the declaration whose parameter the numeral's default fits as it is runs. So `1.0 s`, for `s: ZZ32`, checks against the one library at `RR64`'s juxtaposition.
   - The checker compares only where the declaration that fits has a numeral at a parameter that is not of the numeral's default type, so `i + 1` costs nothing more.
 - **Conditions:**
-  - On the compiled path until the switch-over: the checker refuses `u =/= 0` at `RR32` and `RR64` (row 1059), and `u = 0` at `RR32` overflows the stack (row 528).
-  - Under walk, a numeral beside a value typed `Any` is converted by the value's run-time type (row 1016).
-  - On both paths, a numeral at a bare type parameter's declaration does not go to a more specific declaration (row 1017).
+  - On the compiled path until the switch-over: the checker refuses `u =/= 0` at `RR32` and `RR64` (R-1059), and `u = 0` at `RR32` overflows the stack (R-528).
+  - Under walk, a numeral beside a value typed `Any` is converted by the value's run-time type (R-1016).
+  - On both paths, a numeral at a bare type parameter's declaration does not go to a more specific declaration (R-1017).
 - **Consequence:** A model line may compare a number of any type with a numeral, and write a float numeral beside an integer value, on both paths, minding the prelude's rows until the switch-over.
 - **Evidence:** `Functionals.scala:980-1021`, `:1066` and `:1143`, and `OverloadedFunction.java:2422-2525`. Six tests.
 - **Could not resolve:**
@@ -358,20 +358,20 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
   - "`1.0 s` for `s: ZZ32` checks against the one library at `RR64`'s juxtaposition": the entry does not say which two declarations are "reached only by coercion" here, or how a `ZZ32` declaration could take `1.0`. The example is too short to follow. Unclear wording.
   - "the report says which choices walk keeps in its dispatch cache": a pointer only. The entry does not say whether walk's cache can ever give another answer. Minor.
 
-## 18. Ledger row 1100 (NEGATIVE-VERIFIED, implementation gap (checker))
+## 18. Ledger R-1100 (NEGATIVE-VERIFIED, implementation gap (checker))
 
 - **Established:** On the compiled path, take a trait whose `comprises` clause lists one object, and a functional method that both declare. A call of it on `self` in the trait takes the object's arrow (signature) when the overloadings come in that order, and the trait's default methods then fail verification: 'VerifyError: Bad type on operand stack'. The one library's `QQ` did so.
   - Cause: `self` is the trait met with the listed type, so the checker ties the two declarations. The tie kept the first declaration in identity-hash order, and the call's descriptor followed it, with no cast.
   - Since the gate repair, a tie that `self`'s type makes keeps the trait's own declaration (`Functionals.scala:1103-1134`).
 - **Conditions:** The outcome depends on the JVM's hash order. In climb batch 35's gate, the call chose `denominator` at `(Ratio)` in ant's onelibrary JVM, and at `(QQ)` in one-JVM runs of the same build.
 - **Consequence:** The test `ComprisesSelfAbstractFunctionalMethodCall.test` guards the fix only under `-XX:hashCode=0`. In the default hash mode it also passed on the unfixed code.
-- **Evidence:** The test above, the specification's "Overloading Resolution", and `TopLevelEnv.java:465-466`. The siblings are rows 935, 815 and 996.
+- **Evidence:** The test above, the specification's "Overloading Resolution", and `TopLevelEnv.java:465-466`. The siblings are R-935, R-815 and R-996.
 - **Could not resolve:**
   - The status against the notes: the row is open (NEGATIVE-VERIFIED) and its claim reads as current, but its notes say the gate repair makes the tie keep the trait's declaration. Can the `VerifyError` still happen? `records.md` says that a row states its gap as it stands now, and I cannot tell which state this row describes. Unclear wording.
   - Its reading of the specification against row `?`'s: this row's notes say that `self` is the trait met with the listed type, "so the checker ties the two declarations", which reads as if the tie were right. Row `?` says the specification makes the listed type's declaration more specific, so there is no tie. A reader cannot tell whether this row endorses the tie. Unclear wording.
   - "`denominator` at `(Ratio)` in ant's onelibrary JVM, `(QQ)` in one-JVM runs of the same build": I read it as the chosen declaration differing between two ways of running the JVM. "One-JVM runs" probably means `ONE_JVM=1` (`tests-running.md`). Partly unclear.
 
-## 19. Ledger row 815 (NEGATIVE-VERIFIED, implementation gap (codegen))
+## 19. Ledger R-815 (NEGATIVE-VERIFIED, implementation gap (codegen))
 
 - **Established:** On the compiled path, take a functional method of a trait that comprises an object, such as `num(self)` in `trait Q comprises { R }` and in `object R extends Q`. Called on a value whose static type is the object, it dies at run time with `NoSuchMethodError`. The missing method is the pair's overload method, `\=num{...}(Q)`, which the component's class does not hold; the link step succeeds.
   - It fails the same way when the trait's `num(self)` is not abstract.
@@ -381,15 +381,15 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
 - **Consequence:** Workaround: call through a value typed as the trait.
 - **Evidence:** `XXXFunctionalMethodComprisedObject.test`, and `rung-export-align/REPORT.md` section 8.
 - **Could not resolve:**
-  - "Since `b7b5b0c02b` so does a call on `self` in the trait: '\=width{...}(SelfGetterValueProbe$Solid)'". This sentence follows "Workaround: call through a value typed as the trait", so "so does" can mean that a call on `self` also works as a workaround. But the quoted text looks like a missing method's name, which reads as "a call on `self` now dies the same way". Row `?` ("names the overload method that row 815 finds missing") fits the second reading. But `b7b5b0c02b` is the commit that makes the tie keep the trait's declaration, which would avoid the missing method rather than reach it. Unclear wording.
+  - "Since `b7b5b0c02b` so does a call on `self` in the trait: '\=width{...}(SelfGetterValueProbe$Solid)'". This sentence follows "Workaround: call through a value typed as the trait", so "so does" can mean that a call on `self` also works as a workaround. But the quoted text looks like a missing method's name, which reads as "a call on `self` now dies the same way". Row `?` ("names the overload method that R-815 finds missing") fits the second reading. But `b7b5b0c02b` is the commit that makes the tie keep the trait's declaration, which would avoid the missing method rather than reach it. Unclear wording.
 
-## 20. Ledger row 935 (NEGATIVE-VERIFIED, implementation gap (checker))
+## 20. Ledger R-935 (NEGATIVE-VERIFIED, implementation gap (checker))
 
 - **Established:** The compiled checker orders a call's candidate declarations, and a tie among the most specific follows that order. The order is not a property of the program:
   - one file at one path gets two orders from two builds of one commit at two tree paths;
   - one build gives two orders, by a direct compile and through the harness.
 
-  The order is the hash order of the overloadings (`ExprDisambiguator.scala:870-874`). A tie keeps the first minimal candidate (row 929), except that a tie which `self`'s type makes, in a trait that comprises types, keeps the trait's own declaration (row 1100).
+  The order is the hash order of the overloadings (`ExprDisambiguator.scala:870-874`). A tie keeps the first minimal candidate (R-929), except that a tie which `self`'s type makes, in a trait that comprises types, keeps the trait's own declaration (R-1100).
 - **Conditions:** The specification is silent, and no test holds it.
 - **Consequence:** A program whose meaning depends on a tie among the most specific declarations can compile differently from build to build. Do not rely on one.
 - **Evidence:** Shuffle runs at `157323e51` of `PartialOrderCandidatesCompiled.fss` and `TieAmongMostSpecificCompiled.fss`.
@@ -397,15 +397,15 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
   - "shuffles 100 to 115 of `PartialOrderCandidatesCompiled.fss`": the row does not say what a shuffle is (perhaps a copy of the program with its declarations reordered by a numbered seed). Unclear wording.
   - "three stop the base build, six of 100 to 125 the worktree's build, none both": the two ranges differ (100 to 115, and 100 to 125), so it is unclear over which shuffles "none both" was measured. Unclear wording.
 
-## 21. Ledger row 594 (NEGATIVE-VERIFIED, implementation gap (codegen))
+## 21. Ledger R-594 (NEGATIVE-VERIFIED, implementation gap (codegen))
 
-- **Established:** On the compiled path, a generic functional method whose `self` parameter is not first compiles and links, then dies at run time with `NoSuchMethodError`. The example is `tag[\R extends Any\](x: R, self): R` in `trait Shape`. The same method with `self` first runs, and walk runs both. The fault is not at the dispatch method: since row 573's fix the reproducer dies with the same message. It is not located yet; the first place to look is `CodeGen.functionalMethodWrapper`, which names the method by its `self` index.
+- **Established:** On the compiled path, a generic functional method whose `self` parameter is not first compiles and links, then dies at run time with `NoSuchMethodError`. The example is `tag[\R extends Any\](x: R, self): R` in `trait Shape`. The same method with `self` first runs, and walk runs both. The fault is not at the dispatch method: since R-573's fix the reproducer dies with the same message. It is not located yet; the first place to look is `CodeGen.functionalMethodWrapper`, which names the method by its `self` index.
 - **Conditions:** Compiled path, generic functional methods only.
 - **Consequence:** On the compiled path, put `self` first in a generic functional method.
 - **Evidence:** `XXXGenericFunctionalMethodSelfSecond.test`, and the probe `SkFnMethPlain` in `rung-walk-instance/SKEPTIC.md` section 4.
 - **Could not resolve:** Nothing. Clear.
 
-## 22. Ledger row 119 (NEGATIVE-VERIFIED, implementation gap (walk))
+## 22. Ledger R-119 (NEGATIVE-VERIFIED, implementation gap (walk))
 
 - **Established:** A bare `ensures { e }`, with the `provided` subclause left out as the grammar allows, crashes walk's desugarer: '** bug! Non-top-level reference to imported FortressLibrary.true'. `DesugarerVisitor.translateEnsures` puts a qualified `FortressLibrary.true` in place of the missing guard, and the interpreter refuses that reference outside the top level.
 - **Conditions:** Walk. The row does not say whether the compiled path shows it too.
@@ -413,7 +413,7 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
 - **Evidence:** `DesugarerVisitor.java:1576` and `:1594-1598`. The probe `run-b2/probes/g1b_ensures_bare.fss`. There is no test.
 - **Could not resolve:** The row names walk only. The skill asks a row to say which paths show its defect, so the compiled path's behaviour is a limit not stated. Minor; otherwise clear.
 
-## 23. Ledger row 406 (NEGATIVE-VERIFIED, implementation gap (checker))
+## 23. Ledger R-406 (NEGATIVE-VERIFIED, implementation gap (checker))
 
 - **Established:** The compiled checker's rule against extending two instantiations of one generic trait does not compare boolean arguments. `object F extends { Flag[\true\], Flag[\false\] }`, for `trait Flag[\bool b\]`, passes the checker, and the compile then dies in code generation: "Only emitting RTTI for types right now". Walk runs it.
   - Cause: `checkP`'s `cP` treats a pair of arguments that are neither types nor two literal sizes as no exclusion (the source has the comment "Todo: Handle bool args"). Code generation's `BoolArg` branch then falls through to a throw.
@@ -423,7 +423,7 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
 - **Evidence:** `XXXBoolExtendsTwice.test`, `TypeAnalyzer.scala:544-552`, `CodeGen.java:6795-6817`.
 - **Could not resolve:** "for one boolean instantiation in an `extends` clause, a decision on what code generation emits": this implies, but does not state, that a single `Flag[\true\]` in an `extends` clause also stops code generation today. Minor.
 
-## 24. Ledger row 470 (NEGATIVE-VERIFIED, implementation gap (checker))
+## 24. Ledger R-470 (NEGATIVE-VERIFIED, implementation gap (checker))
 
 - **Established:** The compiled checker does not check a static argument written at a top-level function call against its parameter's bound. It accepts `n[\String\]("d")` for `n[\T extends Number\]`, and a tuple argument where the bound is `Object`. Walk accepts both too.
   - A dotted call does check it (F-70).
@@ -434,7 +434,7 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
 - **Evidence:** `STypesUtil.scala:729-741` and `:782-801`, `Functionals.scala:1774`, and `perf-probes/bound-any-compiled/REPORT.md`. There is no test.
 - **Could not resolve:** "No gated test can hold it (F-70)": the reason is in F-70, not in the row. I guess it is the harness rule in `tests-writing.md`: an `XXX` compile test whose program compiles reports 'Saw wrong failure'. Cross-reference, minor.
 
-## 25. Ledger row 526 (NEGATIVE-VERIFIED, implementation gap (codegen))
+## 25. Ledger R-526 (NEGATIVE-VERIFIED, implementation gap (codegen))
 
 - **Established:** On the compiled path, a `try` expression used as an operand or call argument after another value, as in `"a" || (try f() catch e InvalidRange => "c" end)`, compiles and then fails verification at load: 'Inconsistent stackmap frames'.
   - Cause, by reading: `CodeGen.forTry` emits the handler inline. The JVM clears the operand stack at a handler, so the value pushed before the `try` is gone on the `catch` path.
@@ -444,23 +444,23 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
 - **Evidence:** `XXXTryOperandRungE.test` with the link test `TryOperandRungELink.test`, and `CodeGen.java:2478`.
 - **Could not resolve:** Nothing. Clear.
 
-## 26. Ledger row 724 (NEGATIVE-VERIFIED, implementation gap (codegen))
+## 26. Ledger R-724 (NEGATIVE-VERIFIED, implementation gap (codegen))
 
-- **Established:** The code generator stops on an object that overloads a functional method with static parameters of its own beside a plain one of the same name: `ClassCastException: FunctionalMethod cannot be cast to Method` in `OverloadSet.getFunctionToCall`. The checker accepts the pair. `ForTraitOrObject.getFunctionToCall` casts any member with static parameters to `Method`, as if it came from a dotted method's overload set. The same happens in a trait that an object extends. Walk stops at load (row 723).
+- **Established:** The code generator stops on an object that overloads a functional method with static parameters of its own beside a plain one of the same name: `ClassCastException: FunctionalMethod cannot be cast to Method` in `OverloadSet.getFunctionToCall`. The checker accepts the pair. `ForTraitOrObject.getFunctionToCall` casts any member with static parameters to `Method`, as if it came from a dotted method's overload set. The same happens in a trait that an object extends. Walk stops at load (R-723).
 - **Conditions:** Compiled path, at code generation.
 - **Consequence:** Do not overload a generic functional method beside a plain one of the same name. Neither path runs it.
 - **Evidence:** `XXXGenericFunctionalMethodBesidePlain.test`, `OverloadSet.java:2574-2578`, and `CodeGen.java:4989` and `:5331`.
 - **Could not resolve:** Nothing. Clear.
 
-## 27. Ledger row 764 (NEGATIVE-VERIFIED, implementation gap (checker))
+## 27. Ledger R-764 (NEGATIVE-VERIFIED, implementation gap (checker))
 
-- **Established:** The compiled checker crashes when a method's own `bool` static parameter is written at the call: `O.unflag[\true\](Flag[\true\](7))`, for `unflag[\bool b\](f: Flag[\b\])` in `object O`, gives 'ClassCastException: TraitType cannot be cast to BoolExpr'. `FnNameInfo.normalizedSchema` replaces each static parameter with `boundsFor`, which is a type argument even for a `bool` parameter. So the `b` in `Flag[\b\]` becomes a `TraitType`. A generic function's written `[\true\]` passes the checker (row 763).
+- **Established:** The compiled checker crashes when a method's own `bool` static parameter is written at the call: `O.unflag[\true\](Flag[\true\](7))`, for `unflag[\bool b\](f: Flag[\b\])` in `object O`, gives 'ClassCastException: TraitType cannot be cast to BoolExpr'. `FnNameInfo.normalizedSchema` replaces each static parameter with `boundsFor`, which is a type argument even for a `bool` parameter. So the `b` in `Flag[\b\]` becomes a `TraitType`. A generic function's written `[\true\]` passes the checker (R-763).
 - **Conditions:** Compiled checker; a method (not a top-level function) with its own `bool` static parameter written at the call.
 - **Consequence:** Do not write a method's `bool` static argument at the call on the compiled path. A top-level generic function is fine.
 - **Evidence:** `XXXBoolStaticArgMethodWritten.test`, `FnNameInfo.java:168-206`, `StaticTypeReplacer.java:121-131`, and F-36.
 - **Could not resolve:** The row does not say what walk does with the program. Minor. Otherwise clear.
 
-## 28. Ledger row 835 (NEGATIVE-VERIFIED, implementation gap (checker))
+## 28. Ledger R-835 (NEGATIVE-VERIFIED, implementation gap (checker))
 
 - **Established:** The compiled export check never lets a component's functional method satisfy an api's top-level function or operator. An api's `opr <->(a: T, b: T): ZZ32`, met by `object T opr <->(self, o: T): ZZ32 = 5 end`, is refused with 'does not define all declarations', though the specification ("is satisfied by a set of top-level function and functional method declarations") accepts it.
   - Cause: `uncoveredDeclarations` and `coverOverloading` keep only `SDeclaredFunction`s.
@@ -471,7 +471,7 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
 - **Evidence:** `XXXExportOperatorFunctionalMethod.test`, `ExportChecker.scala:613-620` and `:251`, `OverloadingChecker.scala:910-914`, and `source-code.tex:356-361`.
 - **Could not resolve:** Nothing. Clear.
 
-## 29. Ledger row 889 (NEGATIVE-VERIFIED, implementation gap (codegen))
+## 29. Ledger R-889 (NEGATIVE-VERIFIED, implementation gap (codegen))
 
 - **Established:** The code generator crashes with a `NullPointerException` on a trait or object whose `extends` clause gives a generic trait a tuple static argument that holds `Any`, as in `object PairHolder extends Holder[\(Any, ZZ32)\]`. The checker accepts it.
   - Cause: `generateTypeReference`'s tuple branch passes an element that is neither a trait type nor a type variable back into itself with a null name, and `NamingCzar.repairedApiName` dereferences that null.
@@ -481,7 +481,7 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
 - **Evidence:** `XXXExtendsGenericAtTupleOfAny.test`, `CodeGen.java:6024` and `:6760`, `NamingCzar.java:1720`.
 - **Could not resolve:** Nothing. Clear.
 
-## 30. Ledger row 983 (NEGATIVE-BOUNDED, implementation gap (codegen))
+## 30. Ledger R-983 (NEGATIVE-BOUNDED, implementation gap (codegen))
 
 - **Established:** On the compiled path, a task captures every variable in scope whose name is a static parameter in the type of a function that the task's expression calls. Every numeral's coercion is `coerce[\nat n, nat r, nat v\]`, so variables named `n`, `r` or `v` are captured wherever a numeral appears. The extra value is passed to the task and never read.
   - Cause: `FreeVariables.forId` collects the names of static parameters and `IntRef`s in a `FnRef`'s arrow type, and `CodeGen.getFreeVars` keeps each one that names a variable in scope.
@@ -492,7 +492,7 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
 - **Could not resolve:**
   - The status `NEGATIVE-BOUNDED`: `records.md` says the ledger's row template defines each status, and I was not to read it. From this row I guess that it means "verified, with its harm bounded (here, a cost only)". Record term I lack.
 
-## 31. Ledger row 995 (NEGATIVE-BOUNDED, implementation gap (codegen))
+## 31. Ledger R-995 (NEGATIVE-BOUNDED, implementation gap (codegen))
 
 - **Established:** On the compiled path, some types are carried by a hand-written class. Except for an object over a payload class, such a type has two names at run time: its `RTTIc` holds the trait's interface, and method descriptors hold the carrier class. So a static argument inferred from a value's run-time type makes a second instance.
   - An object over a payload class has one name, because its RTTI is named by the payload class. These are the prelude's seven number types, and the one library's seven number types, `Boolean`, `Char` and `FlatString`.
@@ -504,9 +504,9 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
 - **Could not resolve:**
   - "`RTTIc`": I could not find it in the skill. I read it as the class that carries a type's run-time type information. Term I lack.
   - "makes another instance": I read it as another instantiation, that is, a second specialised class or a second type object for the same type. It could also mean a second value. Unclear wording.
-  - `NEGATIVE-BOUNDED`: as row 983.
+  - `NEGATIVE-BOUNDED`: as R-983.
 
-## 32. Ledger row 1088 (NEGATIVE-VERIFIED, implementation gap (codegen))
+## 32. Ledger R-1088 (NEGATIVE-VERIFIED, implementation gap (codegen))
 
 - **Established:** The code generator stops at a call made at an assumption of a generic trait, of a method whose parameter has the trait's type parameter. An example is `stamp(Q asif Tagged[\String\], s asif String)` for `stamp(self, x: T)` in `Tagged[\T\]`: 'Can't find the body that Tagged[\String\] gives stamp at ...'.
   - A dotted call fails the same way. A method whose parameters do not name `T` compiles.
@@ -518,7 +518,7 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
 - **Evidence:** `XXXAsIfGenericTraitParamCompiled.test`, and `CodeGen.java:7291-7316`.
 - **Could not resolve:** Nothing. Clear, with `compiler.md`'s section on type assumptions.
 
-## 33. Ledger row 1103 (NEGATIVE-VERIFIED, implementation gap (runtime))
+## 33. Ledger R-1103 (NEGATIVE-VERIFIED, implementation gap (runtime))
 
 - **Established:** On the compiled path, when a helper raises an exception object that has no value parameters, the exception is a second instance of the object. So a caught `IntegerOverflow`, or the one library's `FileNotFoundException`, is not `SEQV` the object. Walk gives the object itself.
   - Cause: `Utility.makeFortressException(name)` builds the exception with its constructor without parameters. The rung's fallback for an object without a constructor over `String` does the same. The code generator keeps an object's one instance in the static field `ONLY`.
@@ -533,13 +533,13 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
 - **Established:** On the compiled path, take a trait whose `comprises` clause lists types, where the trait's declaration and a listed type's declaration tie for a call on `self`. The call takes the trait's declaration, and its return type. The specification takes the listed type's declaration, which is more specific and may have a narrower return type.
   - In such a trait, `self` has the trait's type met with the listed types (`var-ref.tex:63-69`). So a listed type's declaration, such as `Ratio`'s `denominator(self)`, applies at `self` and is the more specific (`overloading.tex:355-358`).
   - The checker reads the trait's own `self` parameter as the same meet, and ties the two. Since `b7b5b0c02b` the tie keeps the trait's declaration (`Functionals.scala:1103-1134`). So the call's static type is the trait's return type, which is wider where the listed type's is narrower.
-  - A call at the listed type's arrow would name the overload method that row 815 finds missing.
+  - A call at the listed type's arrow would name the overload method that R-815 finds missing.
 - **Conditions:** Compiled checker.
-- **Consequence:** In such a trait, a call on `self` has the trait's return type. A worker who needs the narrower type cannot get it from the call. Choosing the listed type's declaration would run into row 815.
+- **Consequence:** In such a trait, a call on `self` has the trait's return type. A worker who needs the narrower type cannot get it from the call. Choosing the listed type's declaration would run into R-815.
 - **Evidence:** Reading of the specification and the code. `climb-batch-35/REPAIR-gate.md`, "Deviations from the ruling", 3. There is no test.
 - **Could not resolve:**
-  - "Neither library has such a pair": the row's own example is `Ratio`'s `denominator(self)`, and row 1100 places `denominator` at `(Ratio)` in the one library. So "such a pair" must mean something narrower, perhaps a pair whose return types differ. A reader cannot tell whether any library code meets the departure. Unclear wording.
-  - Row 1100's notes say "so the checker ties the two declarations" as if the tie followed from the specification, while this row says the specification gives no tie (see row 1100). Unclear wording.
+  - "Neither library has such a pair": the row's own example is `Ratio`'s `denominator(self)`, and R-1100 places `denominator` at `(Ratio)` in the one library. So "such a pair" must mean something narrower, perhaps a pair whose return types differ. A reader cannot tell whether any library code meets the departure. Unclear wording.
+  - R-1100's notes say "so the checker ties the two declarations" as if the tie followed from the specification, while this row says the specification gives no tie (see R-1100). Unclear wording.
   - The status `NEGATIVE-VERIFIED` with no test and only a source report: what verified it (a probe? reading?) is not said. Minor.
 
 ---
@@ -548,11 +548,11 @@ Context used: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and these lo
 
 These come from reading the entries side by side, or beside the skill. No single entry shows them.
 
-1. **Exit out of an atomic block.** F-351 and F-401 say an exit commits the block's writes on both paths. `SKILL.md` line 126 says it loses them, cites row 1039, and gives a workaround. A worker with only the skill and this file meets a direct contradiction.
+1. **Exit out of an atomic block.** F-351 and F-401 say an exit commits the block's writes on both paths. `SKILL.md` line 126 says it loses them, cites R-1039, and gives a workaround. A worker with only the skill and this file meets a direct contradiction.
 2. **Walk and the checker.** P-173 says walk converts numerals "before it runs the checker". `SKILL.md`, phase 5, says walk switches the checker off.
-3. **The number of number types.** "the nine types" (F-324), "the eight types" (F-324's norm, P-173, the skill), and "the one library's seven number types" (F-396, row 995).
+3. **The number of number types.** "the nine types" (F-324), "the eight types" (F-324's norm, P-173, the skill), and "the one library's seven number types" (F-396, R-995).
 4. **A size used as a value.** P-40 says it "converts to `ZZ32` where one is needed, as a numeral does". F-342 and P-173 say it "is a `ZZ32`".
-5. **Self-type ties in a comprising trait.** Rows 1100, 815, 935, `?` and F-396 all describe the tie and the commit `b7b5b0c02b`, but they do not agree:
+5. **Self-type ties in a comprising trait.** R-1100, R-815, R-935, `?` and F-396 all describe the tie and the commit `b7b5b0c02b`, but they do not agree:
    - row 1100 calls the tie the reading of the specification, while row `?` calls it a departure from the specification;
-   - row 815's "so does a call on `self`" reads two ways.
-6. **Cross-references the file does not carry.** Entries lean on these to be understood: P-26 (what P-173 bends), P-160 (F-324), P-171 (F-345), F-245 and F-287 (F-281), F-70 (row 470), and "group 3" (F-323). The rest of the numbered references (F-387, F-369, F-400, P-46, P-76, P-172, P-176 and others) are glossed enough where they stand.
+   - R-815's "so does a call on `self`" reads two ways.
+6. **Cross-references the file does not carry.** Entries lean on these to be understood: P-26 (what P-173 bends), P-160 (F-324), P-171 (F-345), F-245 and F-287 (F-281), F-70 (R-470), and "group 3" (F-323). The rest of the numbered references (F-387, F-369, F-400, P-46, P-76, P-172, P-176 and others) are glossed enough where they stand.

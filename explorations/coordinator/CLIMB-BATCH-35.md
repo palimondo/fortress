@@ -1,7 +1,7 @@
-<!-- The record of climb batch 35, in two runs (climb batch 35 and climb batch 35b), for the coordinating session, the curator and the batch's workers: the housekeeping batch of P-180, the low-hanging fruit of the inventory of the fortress-repo skill's workaround passages, each fix closing its ledger row, test first, chosen where walk and the compiled path behave differently or depart from the specification. Run 1, five rungs: a numeral with a radix point keeps its leading zeros in its digit count (R, row 960); walk's subscript before a superscript and its top-level tuple binding run once (W, rows 1 and 1026); the compiled dispatch method of a functional method whose self is not first (S, rows 573 and 1038); the modifier override compiled and checked (O, rows 650 and 653); an exit out of an atomic block keeps its writes on both paths (A, row 1039). Run 2, three rungs on run 1's landed tree: the logical equivalence of two booleans in the one library (E, row 184); three departures of walk's load check and dispatch (L, rows 1057, 1058 and 981); two run-time failures of compiled calls that the checker accepts (M, rows 1053 and 815). -->
+<!-- The record of climb batch 35, in two runs (climb batch 35 and climb batch 35b), for the coordinating session, the curator and the batch's workers: the housekeeping batch of P-180, the low-hanging fruit of the inventory of the fortress-repo skill's workaround passages, each fix closing its ledger row, test first, chosen where walk and the compiled path behave differently or depart from the specification. Run 1, five rungs: a numeral with a radix point keeps its leading zeros in its digit count (R, R-960); walk's subscript before a superscript and its top-level tuple binding run once (W, R-1 and R-1026); the compiled dispatch method of a functional method whose self is not first (S, R-573 and R-1038); the modifier override compiled and checked (O, R-650 and R-653); an exit out of an atomic block keeps its writes on both paths (A, R-1039). Run 2, three rungs on run 1's landed tree: the logical equivalence of two booleans in the one library (E, R-184); three departures of walk's load check and dispatch (L, R-1057, R-1058 and R-981); two run-time failures of compiled calls that the checker accepts (M, R-1053 and R-815). -->
 <!-- History. Drafted 2026-11-23 by the planning worker of climb batch 35, on Opus, against `main` with the code of `295c215c2c`, the base build `/home/user/fortress-base42` (`git diff --stat 295c215c2c HEAD -- . ':!explorations' ':!docs' ':!.claude'` prints nothing on `414a1aef42`). -->
-<!-- Checked 2026-11-23 before the launch by a fresh reader on Fable, its changes in place (`coordinator/climb-batch-35-review.md`, section A): rung W's test gains the second half of row 1, a subscript after a subscript; section 2 gains three definitions, rung S's program whole, rung O's message and forks O1 and A1 with their other ways; run 2's fixed roles are 1.1 million. -->
-<!-- Read again 2026-11-23 before run 2's launch, against run 1's landed tree `0a83a70498` (the base build `/home/user/fortress-base43`), by a fresh reader on Opus, its changes in place, as the post-batch review of run 1 asked (`reviews/batch-35-review.md`, Part 5 and "The steps due before run 2"): rung L's Appendix I lines and the P-174 sentence that its landing makes false; rung M's `castToTypeBelow` line, its expected failures as the promoted tests print them, the call on `self` of row 815 and its `ant testOneLibrary`; rung E's expected failure in the one library and its program over `AplCore`; the record-landing's list and run 2's skill passages at their lines on `main` (`3bd9664540`); run 1's cost and today's disk. Each rung's failing programs ran once on the base, in a worktree seeded from the base build and removed after, and failed as their sections say. -->
+<!-- Checked 2026-11-23 before the launch by a fresh reader on Fable, its changes in place (`coordinator/climb-batch-35-review.md`, section A): rung W's test gains the second half of R-1, a subscript after a subscript; section 2 gains three definitions, rung S's program whole, rung O's message and forks O1 and A1 with their other ways; run 2's fixed roles are 1.1 million. -->
+<!-- Read again 2026-11-23 before run 2's launch, against run 1's landed tree `0a83a70498` (the base build `/home/user/fortress-base43`), by a fresh reader on Opus, its changes in place, as the post-batch review of run 1 asked (`reviews/batch-35-review.md`, Part 5 and "The steps due before run 2"): rung L's Appendix I lines and the P-174 sentence that its landing makes false; rung M's `castToTypeBelow` line, its expected failures as the promoted tests print them, the call on `self` of R-815 and its `ant testOneLibrary`; rung E's expected failure in the one library and its program over `AplCore`; the record-landing's list and run 2's skill passages at their lines on `main` (`3bd9664540`); run 1's cost and today's disk. Each rung's failing programs ran once on the base, in a worktree seeded from the base build and removed after, and failed as their sections say. -->
 <!-- **The go.** The curator's go, dictated at 08:4x UTC on 2026-11-23: "Clean up row and workarounds the skill teaches. Fix low hanging fruit!", with the Fable review of this record given in advance. The batch launches after that review. A fix that needs a decision of his stays out of the batch. -->
 <!-- Sources: the planner's brief (`<scratchpad>/batch35/planner-35-brief.md`); POSITIONS P-180 with its history, P-174, P-37, P-148, P-12; FACTS F-53, F-88, F-257, F-292, F-315, F-341, F-363, F-369, F-372, F-373, F-374, F-375, F-377, F-387; the inventory `compile-ladder/plan-35/probes/skill-workarounds.md` (`161b673e65`), whole; `reviews/batch-34-review.md` and `reviews/batch-34b-review.md`, section 6 and Part 5; review-queue items 44, 73, 401, 461, 462, 473, 502, 503, 540, 557, 558, 559, 561, 562, 564, 576, 585, 592, 598; the ledger rows named in section 1; the `coordinator` skill's `references/batch.md`, "The go" and "The workflow"; the manual `climb-batch-workflow.md`, "Preparing a batch record" and "Before the launch"; `CLIMB-BATCH-34.md` for the form; the code at the sites. -->
 <!-- The planner's probes: `compile-ladder/plan-35/probes/fixes-35.md`, with its programs in `programs/` beside it, run in a worktree of the planner's own, `/home/user/fortress-p35`, seeded from the base build and removed after. Every defect that a rung takes was reproduced there on the base, walk and compiled, through the harness; two marked hacks sized rungs O and E. No gate stage, no whole suite and no timing ran. -->
@@ -35,10 +35,10 @@ Fields common to the eight rungs:
 - **slug:** `rung-radix-point-leading-zeros`
 - **worktree:** `/home/user/fortress-radix-point-leading-zeros`
 - **section:** `R. A numeral with a radix point keeps its leading zeros in its digit count, on both paths (row 960)`
-- **blurb:** the parser's node for a numeral with a radix point keeps only one of its leading zeros, so a program's coercion over the numeral's four numbers reads the digit count n = 2 for 00.5, where the count is 3 (row 960), on walk and on the compiled path alike. The rung makes the node keep the digits as written, so that both paths count them.
+- **blurb:** the parser's node for a numeral with a radix point keeps only one of its leading zeros, so a program's coercion over the numeral's four numbers reads the digit count n = 2 for 00.5, where the count is 3 (R-960), on walk and on the compiled path alike. The rung makes the node keep the digits as written, so that both paths count them.
 - **points to report:**
   - The fix as made, and every reader of the node's text that now sees the leading zeros.
-  - Row 960's test promoted and its compiled twin, each failing on the base and passing after.
+  - R-960's test promoted and its compiled twin, each failing on the base and passing after.
   - Each sentence of the specification that your change makes false, before and after.
   - The two stages' tables on your final tree against the comparand.
   - A file edited beyond those named.
@@ -57,17 +57,17 @@ Fields common to the eight rungs:
 - **slug:** `rung-walk-subscript-tuple-binding`
 - **worktree:** `/home/user/fortress-walk-subscript-tuple-binding`
 - **section:** `W. Walk's subscript before a superscript, and its top-level tuple binding run once (rows 1 and 1026)`
-- **blurb:** two forms that the compiled path runs as the specification says and walk does not. Walk applies a subscript followed by a superscript without its first index, so m[3,7]^2 is (m[7])^2 and x[5]^2 stops (row 1). Walk runs the right side of a top-level tuple binding once for each name and once more, from a field of the right side in place of the temporary that it binds (row 1026). The rung repairs both in walk.
+- **blurb:** two forms that the compiled path runs as the specification says and walk does not. Walk applies a subscript followed by a superscript without its first index, so m[3,7]^2 is (m[7])^2 and x[5]^2 stops (R-1). Walk runs the right side of a top-level tuple binding once for each name and once more, from a field of the right side in place of the temporary that it binds (R-1026). The rung repairs both in walk.
 - **points to report:**
   - Each fix as made, by file and member.
-  - Row 1's new test and row 1026's promoted one, each failing on the base and passing after; the form after a dotted call, B.f()[5]^2, and two subscripts, m[3][7].
-  - Row 152's notes as rewritten.
+  - R-1's new test and R-1026's promoted one, each failing on the base and passing after; the form after a dotted call, B.f()[5]^2, and two subscripts, m[3][7].
+  - R-152's notes as rewritten.
   - Walk's suite: every test that failed after your change, with its cause.
   - A file edited beyond those named.
 - **briefing** (11 keys, 7 checks):
   - ledger:1 (check): the subscript before a superscript, which closes.
   - ledger:1026 (check): the tuple binding, which closes.
-  - ledger:152: its notes say that an earlier model program's corpus loads once, which row 1026 contradicts.
+  - ledger:152: its notes say that an earlier model program's corpus loads once, which R-1026 contradicts.
   - F-387: the compiled path's reading of the same primary, the answer walk must give.
   - F-369: the compiled tuple binding, whose right side runs once.
   - SPEC `basic/variables.tex#Top-Level Variable Declarations` (check): what a top-level tuple binding does.
@@ -81,11 +81,11 @@ Fields common to the eight rungs:
 - **slug:** `rung-self-not-first-dispatch`
 - **worktree:** `/home/user/fortress-self-not-first-dispatch`
 - **section:** `S. The dispatch method of an object's functional method whose self is not first tests the arguments, not the receiver, on the compiled path (rows 573 and 1038)`
-- **blurb:** where an object overloads an inherited functional method by declarations of its own whose self is not first, its class's dispatch method tests and casts the receiver where it should test an argument: a call dies with ClassCastException (row 573), or answers the object's declaration for every argument with no error (row 1038). Walk dispatches by the arguments. The rung makes the dispatch method test each argument at its own place.
+- **blurb:** where an object overloads an inherited functional method by declarations of its own whose self is not first, its class's dispatch method tests and casts the receiver where it should test an argument: a call dies with ClassCastException (R-573), or answers the object's declaration for every argument with no error (R-1038). Walk dispatches by the arguments. The rung makes the dispatch method test each argument at its own place.
 - **points to report:**
   - The dispatch method as fixed: which local each type test and cast reads, for self first, second and last.
   - The three expected failures promoted, each failing on the base and passing after.
-  - Row 594's test after your fix: still failing, or not.
+  - R-594's test after your fix: still failing, or not.
   - The files you edited, for `STAGE_BLIND`; a file edited beyond those named.
 - **briefing** (8 keys, 6 checks):
   - ledger:573 (check): the cast of the receiver, which closes.
@@ -101,11 +101,11 @@ Fields common to the eight rungs:
 - **slug:** `rung-override-compiled`
 - **worktree:** `/home/user/fortress-override-compiled`
 - **section:** `O. The modifier override on the compiled path: the code generator compiles it, and the checker refuses one that overrides nothing (rows 650 and 653)`
-- **blurb:** walk runs a method declared override and refuses at load one that overrides nothing, as the traits chapter says. The code generator refuses every declaration with the modifier (row 650); let through, the object's class gets the override and a second method of its name for the declaration that it hides, and fails to load. The checker accepts an override that overrides nothing (row 653). The rung compiles the modifier, the class holding what the checker reads as provided, and has the checker refuse an override that overrides nothing.
+- **blurb:** walk runs a method declared override and refuses at load one that overrides nothing, as the traits chapter says. The code generator refuses every declaration with the modifier (R-650); let through, the object's class gets the override and a second method of its name for the declaration that it hides, and fails to load. The checker accepts an override that overrides nothing (R-653). The rung compiles the modifier, the class holding what the checker reads as provided, and has the checker refuse an override that overrides nothing.
 - **points to report:**
   - Where the code generator now reads the override's hiding, and the methods of the object's class for the promoted test.
   - Where the checker now refuses an override that overrides nothing, its message, and the cases of walk's tests that it follows.
-  - The tests, each failing on the base and passing after; row 694's form after your fix.
+  - The tests, each failing on the base and passing after; R-694's form after your fix.
   - Every line of the libraries or the tests that the checker now refuses, and what you did with each.
   - The two stages' tables on your final tree against the comparand, and the checker's timing before and after.
   - Each sentence of the specification that your change makes false, before and after.
@@ -128,7 +128,7 @@ Fields common to the eight rungs:
 - **slug:** `rung-exit-out-of-atomic`
 - **worktree:** `/home/user/fortress-exit-out-of-atomic`
 - **section:** `A. An exit out of an atomic block keeps the block's writes, on both paths (row 1039)`
-- **blurb:** the specification keeps the writes of an atomic block that an exit leaves for an enclosing label. Both paths discard them: the compiled handler ends the transaction without a commit for anything but an abort, and walk's transaction runner commits only after a normal end (row 1039). The rung commits the block's transaction when an exit leaves it, on both paths.
+- **blurb:** the specification keeps the writes of an atomic block that an exit leaves for an enclosing label. Both paths discard them: the compiled handler ends the transaction without a commit for anything but an abort, and walk's transaction runner commits only after a normal end (R-1039). The rung commits the block's transaction when an exit leaves it, on both paths.
 - **points to report:**
   - The commit as built on each path, and what a failed commit does.
   - The two expected failures promoted, and the nested case, each failing on the base and passing after, at one thread and at four.
@@ -151,12 +151,12 @@ Fields common to the eight rungs:
 - **slug:** `rung-boolean-equivalence`
 - **worktree:** `/home/user/fortress-boolean-equivalence`
 - **section:** `E. The logical equivalence of two booleans in the one library (row 184)`
-- **blurb:** the specification's Boolean has the operator EQV, logical equivalence, and the compiler's prelude declares it and its negation NEQV. The one library declares neither, so walk stops on t EQV f with an internal error (row 184), and the compiled path would lose the operator at the switch-over. The rung declares the two operators over two booleans in the one library, in its own form beside its operator <->.
+- **blurb:** the specification's Boolean has the operator EQV, logical equivalence, and the compiler's prelude declares it and its negation NEQV. The one library declares neither, so walk stops on t EQV f with an internal error (R-184), and the compiled path would lose the operator at the switch-over. The rung declares the two operators over two booleans in the one library, in its own form beside its operator <->.
 - **points to report:**
   - The declarations as written, and their place.
-  - The tests, each failing on the base and passing after; row 184's own program, two objects compared, after your change.
+  - The tests, each failing on the base and passing after; R-184's own program, two objects compared, after your change.
   - The program over AplCore on your final tree, against its output on the base.
-  - Row 184 as rewritten.
+  - R-184 as rewritten.
   - The onelibrary track, and the two stages' tables on your final tree against the comparand.
   - A file edited beyond those named.
 - **briefing** (9 keys, 5 checks):
@@ -174,13 +174,13 @@ Fields common to the eight rungs:
 - **slug:** `rung-walk-load-check-generic-numeral`
 - **worktree:** `/home/user/fortress-walk-load-check-generic-numeral`
 - **section:** `L. Three of walk's departures at generic and numeral declarations: dotted methods of two arities, a tuple result, and a numeral type in a comprises clause (rows 1057, 1058 and 981)`
-- **blurb:** three places where walk departs and the compiled path is right: two generic dotted methods of one name that differ in their number of parameters fail at a call (row 1057); a valid pair whose generic result is a tuple that holds its type parameter is refused at load (row 1058); a numeral type in a comprises clause loads, where walk refuses one in an extends clause (row 981). The rung repairs the three in walk.
+- **blurb:** three places where walk departs and the compiled path is right: two generic dotted methods of one name that differ in their number of parameters fail at a call (R-1057); a valid pair whose generic result is a tuple that holds its type parameter is refused at load (R-1058); a numeral type in a comprises clause loads, where walk refuses one in an extends clause (R-981). The rung repairs the three in walk.
 - **points to report:**
   - Each fix as made, by file and member.
   - The three expected failures promoted, each failing on the base and passing after.
   - Walk's suite: every test that failed after your change, with its cause; a line of the library that walk now refuses at load.
   - Each sentence of the specification that your change makes false, before and after.
-  - P-174's sentence on row 981 that your change makes false, quoted, for the record-landing.
+  - P-174's sentence on R-981 that your change makes false, quoted, for the record-landing.
   - The files you edited, for `STAGE_BLIND`; a file edited beyond those named.
 - **briefing** (11 keys, 7 checks):
   - ledger:1057 (check): the dotted methods of two arities, which closes.
@@ -199,22 +199,22 @@ Fields common to the eight rungs:
 - **slug:** `rung-compiled-missing-methods`
 - **worktree:** `/home/user/fortress-compiled-missing-methods`
 - **section:** `M. Two compiled calls that the checker accepts and that die at run time: a var field assigned a narrower value, and a functional method of a comprised object (rows 1053 and 815)`
-- **blurb:** two compiled calls link clean and die with NoSuchMethodError where walk runs them: an assignment from outside an object to its var field of a value of a strict subtype, whose setter call names the value's type in place of the field's (row 1053); a functional method of an object that a trait's comprises clause lists, called on a value typed as the object, whose overload method the component's class does not hold (row 815), and since run 1's gate repair also called on self inside the trait. The rung makes each call name a method that the class holds.
+- **blurb:** two compiled calls link clean and die with NoSuchMethodError where walk runs them: an assignment from outside an object to its var field of a value of a strict subtype, whose setter call names the value's type in place of the field's (R-1053); a functional method of an object that a trait's comprises clause lists, called on a value typed as the object, whose overload method the component's class does not hold (R-815), and since run 1's gate repair also called on self inside the trait. The rung makes each call name a method that the class holds.
 - **points to report:**
-  - Each fix as made, by file and member, and where row 815's overload method is now written.
-  - The two expected failures promoted, row 1053's second form and row 815's call on self, each failing on the base and passing after.
+  - Each fix as made, by file and member, and where R-815's overload method is now written.
+  - The two expected failures promoted, R-1053's second form and R-815's call on self, each failing on the base and passing after.
   - The onelibrary track, ant testOneLibrary, on your final code.
   - The files you edited, for `STAGE_BLIND`; a file edited beyond those named.
 - **briefing** (10 keys, 6 checks):
   - ledger:1053 (check): the setter call, which closes.
   - ledger:815 (check): the missing overload method, which closes.
-  - F-377 (check): the cast of a value that has self's type, which row 1053's second form needs.
+  - F-377 (check): the cast of a value that has self's type, which R-1053's second form needs.
   - F-374: a compiled var field in a cell, and its setter.
   - SPEC `basic/expressions/bindings.tex#Assignments` (check): what an assignment to a field does.
   - SPEC `basic/traits.tex#Method Declarations`: a functional method declared in a trait and defined in an object.
   - SRC `compiler/codegen/CodeGen.java#public void forAssignment(Assignment x)` (check): the assignment's code.
   - SRC `compiler/codegen/CodeGen.java#private void castToTypeBelow(Expr expr, Type declared)`: the cast, the precedent.
-  - `doc:explorations/compile-ladder/rung-export-align/REPORT.md#8. Defects and their homes`: row 815's program and outputs.
+  - `doc:explorations/compile-ladder/rung-export-align/REPORT.md#8. Defects and their homes`: R-815's program and outputs.
   - REC `Forks the batch takes` (check): the defaults you build.
 
 ## 2. For the curator
@@ -245,7 +245,7 @@ You gave it today at 08:4x UTC: "Clean up row and workarounds the skill teaches.
 - **Run 1, climb batch 35, five rungs:** R, W, S, O and A. Each closes one or two rows where walk and the compiled path give different answers, or both depart from the specification.
 - **Run 2, climb batch 35b, three rungs:** E, L and M, the same kind, on run 1's landed tree.
 - **Why two runs.** The disk. The batch script needs 1.5 GB a rung plus 4 GB free before it starts. About 12.0 GB is free, so a run holds five rungs at most. No rung of run 2 needs one of run 1.
-- **How they were chosen.** From the inventory of 98 fixes with no fork, those where the two paths differ or depart from the specification, that a person writing Fortress meets, and that are cheap. Row 960, the leading zeros you named, is rung R.
+- **How they were chosen.** From the inventory of 98 fixes with no fork, those where the two paths differ or depart from the specification, that a person writing Fortress meets, and that are cheap. R-960, the leading zeros you named, is rung R.
 
 ### What the probes found
 
@@ -254,7 +254,7 @@ I reproduced every defect that a rung takes on today's code, through the test ha
 - **Override (rung O).** Letting the code generator accept the word `override` is not enough: the object's compiled class then fails to load, because it gets the overriding method and a second method of the same name. So rung O is a real rung, not a one-line fix.
 - **Boolean equivalence (rung E).** Adding the operator to the one library makes walk's test pass, turns its internal error into an ordinary type error for two objects, and leaves microGPT's quick checks at 7 of 7 for both programs.
 
-Three entries of the inventory turned out to need a decision of yours, so they left the batch (section "The forks that wait for you", item 3 and 6). One more, row 1017, is real and needs no decision, but it is not small: its fix changes which declaration many calls with numerals run, so it waits for a later batch with a count of what it changes.
+Three entries of the inventory turned out to need a decision of yours, so they left the batch (section "The forks that wait for you", item 3 and 6). One more, R-1017, is real and needs no decision, but it is not small: its fix changes which declaration many calls with numerals run, so it waits for a later batch with a count of what it changes.
 
 ### Run 1, rung by rung
 
@@ -371,36 +371,36 @@ Each program is shortened to the lines that matter.
 
 ### What the batch leaves out
 
-- **The rest of the 98 fixes with no fork** stay for later batches. Among them: walk's other load-check departures (rows 779, 780, 787, 788, 539, 416), the compiled path's walls (array literals, object expressions, `spawn`), and the record's tools (a failed compile that leaves an empty jar, and the like). Row 1017 waits for a count of the calls it changes.
+- **The rest of the 98 fixes with no fork** stay for later batches. Among them: walk's other load-check departures (R-779, R-780, R-787, R-788, R-539, R-416), the compiled path's walls (array literals, object expressions, `spawn`), and the record's tools (a failed compile that leaves an empty jar, and the like). R-1017 waits for a count of the calls it changes.
 - **The 50 fixes that work on the road removes,** most of them with the switch-over, stay with that work.
-- **The batch after this one** keeps the list from climb batch 34b's review: rows 994 and 1091, then `Arr` and `Dot` as run tests, then rows 1098 to 1103.
+- **The batch after this one** keeps the list from climb batch 34b's review: R-994 and R-1091, then `Arr` and `Dot` as run tests, then R-1098, R-1099, R-1100, R-1101, R-1102, R-1103.
 
 ### The forks that wait for you
 
 These fixes need your answer first. In the order they bear on coherence, one at a time when you are ready:
 
-1. **Tuples of any length compared by `=`, `<` and `CMP`** (row 923): a rule of the language for every length, declarations in the library up to some length, or as now (pairs and triples). Review-queue item 401.
-2. **How a program writes infinity** (rows 95, 863, 980): the specification's `∞`, a library constant, or both; whether a float division by zero gives infinity or NaN (row 863); whether a decimal numeral too large for `RR64` is an error (row 980, item 502). Items 557 and 502.
-3. **The arms of a `typecase`** (rows 1064, 964, 963, 1081): is a bare name in a tuple arm a binder or a type (item 592; rows 964 and 963 follow its answer, item 462), and is an arm that the selector's type excludes an error (item 598). One rung can then answer them together.
-4. **An exit that runs after its label block finished** (row 1041): caught as a library exception under walk, or ends the compiled program. Item 562.
-5. **A size parameter of 2^31 or more used as a number** (row 962): refused, an overflow, or a `ZZ64`. Item 461.
-6. **Walk's load check where a declaration writes no return type** (row 1044): refuse valid pairs too, or load invalid ones, until walk can type a body. Item 564.
-7. **A generic pair over `Box` that the checker refuses and walk loads** (row 786). Item 9.
-8. **A pair that walk refuses and the checker accepts through bounds and `comprises` clauses** (row 713). Appendix I's passages not yet revised.
-9. **An object that reaches a generic trait's method along two paths** (row 1037). Item 559.
-10. **The checker's refusal of a top-level function more specific than a functional method of its name** (row 894). Item 356.
-11. **A `Maybe` as an `if` condition under walk** (row 746). A default that waits for your review (F-239).
-12. **A parameter without a type in a method that implements an abstract one** (row 405). Items 551 and 552.
-13. **The compiled choice among functions passed as arguments** ignores contravariance (row 851). No item.
-14. **A generic object whose type parameter stayed open, called with a tuple** (row 663). Item 526.
-15. **A member checked under a conditional extension, called where the condition fails** (row 773). Item 177.
-16. **A `comprises` clause over a `where` variable: extenders it does not list, and a crash at a call** (rows 752, 756). No item.
-17. **A numeral at a generic place converted at each evaluation** (row 957). Item 450.
-18. **Library code that should reach a program's own `=`** (row 807). No item.
-19. **A program's object that extends the library's writer trait** (row 928). Item 385.
+1. **Tuples of any length compared by `=`, `<` and `CMP`** (R-923): a rule of the language for every length, declarations in the library up to some length, or as now (pairs and triples). Review-queue item 401.
+2. **How a program writes infinity** (R-95, R-863, R-980): the specification's `∞`, a library constant, or both; whether a float division by zero gives infinity or NaN (R-863); whether a decimal numeral too large for `RR64` is an error (R-980, item 502). Items 557 and 502.
+3. **The arms of a `typecase`** (R-1064, R-964, R-963, R-1081): is a bare name in a tuple arm a binder or a type (item 592; R-964 and R-963 follow its answer, item 462), and is an arm that the selector's type excludes an error (item 598). One rung can then answer them together.
+4. **An exit that runs after its label block finished** (R-1041): caught as a library exception under walk, or ends the compiled program. Item 562.
+5. **A size parameter of 2^31 or more used as a number** (R-962): refused, an overflow, or a `ZZ64`. Item 461.
+6. **Walk's load check where a declaration writes no return type** (R-1044): refuse valid pairs too, or load invalid ones, until walk can type a body. Item 564.
+7. **A generic pair over `Box` that the checker refuses and walk loads** (R-786). Item 9.
+8. **A pair that walk refuses and the checker accepts through bounds and `comprises` clauses** (R-713). Appendix I's passages not yet revised.
+9. **An object that reaches a generic trait's method along two paths** (R-1037). Item 559.
+10. **The checker's refusal of a top-level function more specific than a functional method of its name** (R-894). Item 356.
+11. **A `Maybe` as an `if` condition under walk** (R-746). A default that waits for your review (F-239).
+12. **A parameter without a type in a method that implements an abstract one** (R-405). Items 551 and 552.
+13. **The compiled choice among functions passed as arguments** ignores contravariance (R-851). No item.
+14. **A generic object whose type parameter stayed open, called with a tuple** (R-663). Item 526.
+15. **A member checked under a conditional extension, called where the condition fails** (R-773). Item 177.
+16. **A `comprises` clause over a `where` variable: extenders it does not list, and a crash at a call** (R-752, R-756). No item.
+17. **A numeral at a generic place converted at each evaluation** (R-957). Item 450.
+18. **Library code that should reach a program's own `=`** (R-807). No item.
+19. **A program's object that extends the library's writer trait** (R-928). Item 385.
 20. **A program's own type named like a library type, such as `Index`**: may it reuse the name? No row yet, no item.
-21. **Native bindings with a varargs parameter** (row 849). No item.
-22. **The export check and the names of static parameters** (row 836). Item 605.
+21. **Native bindings with a varargs parameter** (R-849). No item.
+22. **The export check and the names of static parameters** (R-836). Item 605.
 
 ### Cost and time
 
@@ -414,16 +414,16 @@ The agents run on the regular tiers (`tier-mode.sh status` prints `regular`).
   - The reserve: run 1 of 34 spent 0.16 million of its 0.8; run 2 none of its 0.6.
   - The minutes: run 1 of 34's workers took 34 to 58 minutes and its skeptics 13 to 32; its rung stage 2 hours 57 for five rungs, a machine restart among them; the gather 55 minutes; the review 21 beside the gate's 29; the commit stage 3½. Run 2 of 34: the gather 41, the review 12 beside the gate's 30.
   - A restart of the machine is left outside the estimate; run 1 of 34's cost about 0.43 million.
-- **Run 2 after run 1** (`reviews/batch-35-review.md`, section 7). Run 1 wrote 5.69 million: its five rungs with their skeptics 3.20 against 3.3, its fixed roles 1.19 against 1.2, its reserve 1.31 against 0.8, of which the red gate's ruling, repair and second gate 0.79. So run 2's rungs and fixed roles stand as priced. Its reserve, 0.6 million, holds no red gate of that size, and E and M are the rungs that can move the identity-hash order again (the review's Part 5 and process finding 4). M's section now also asks for row 815's call on `self` and for `ant testOneLibrary` at its end, about 200 seconds of the machine; its price is left at 0.75 million, inside the range.
+- **Run 2 after run 1** (`reviews/batch-35-review.md`, section 7). Run 1 wrote 5.69 million: its five rungs with their skeptics 3.20 against 3.3, its fixed roles 1.19 against 1.2, its reserve 1.31 against 0.8, of which the red gate's ruling, repair and second gate 0.79. So run 2's rungs and fixed roles stand as priced. Its reserve, 0.6 million, holds no red gate of that size, and E and M are the rungs that can move the identity-hash order again (the review's Part 5 and process finding 4). M's section now also asks for R-815's call on `self` and for `ant testOneLibrary` at its end, about 200 seconds of the machine; its price is left at 0.75 million, inside the range.
 - **The disk.** The script stops a run under 1.5 GiB a rung plus 4 GiB. Run 1 needs 11.5 GiB, run 2 8.5 GiB. Free on 23 November before the planner's probe: 11.99 GiB (`df -P /home/user`, 12,573,244 blocks of 1,024 bytes available), so run 1's margin is about half a gigabyte. If the free space is under 11.5 GiB at the launch, free disk by the `cloud-container` skill, or move rung A to run 2, which then holds four rungs, 10 GiB. Before run 2, with its base build in place: 12.94 GiB free at 17:46 UTC on 23 November (13,564,228 blocks), against its 8.5 GiB.
 
 ### Your review list from this record
 
 - The forks of section 3, each at its default. By my reading none is consequential by the rule.
-- Six review-queue items whose "other way" the batch builds, settled by P-180 and your go: item 558 (rows 573 and 1038), 561 (row 1039), 540's first point (row 1026), 576 (row 1053), 585 (rows 1057 and 1058), and 503 for its `comprises` clause (row 981). Item 503's three other forms, a numeral type as a variable's, a field's or a return type, stay as they are.
+- Six review-queue items whose "other way" the batch builds, settled by P-180 and your go: item 558 (R-573 and R-1038), 561 (R-1039), 540's first point (R-1026), 576 (R-1053), 585 (R-1057 and R-1058), and 503 for its `comprises` clause (R-981). Item 503's three other forms, a numeral type as a variable's, a field's or a return type, stay as they are.
 - Item 44 of the old queue, closed as learning, asked whether the code generator should accept `override`: rung O does, by the traits chapter's rule and item 73's default, "strict".
-- Rows 964, 963 and 1044, which the inventory counted as fixes with no fork, move to the forks that wait for you (items 3 and 6 above).
-- Two ledger notes by the planner: row 960 reproduces on the compiled path too; row 650's second wall.
+- R-964, R-963 and R-1044, which the inventory counted as fixes with no fork, move to the forks that wait for you (items 3 and 6 above).
+- Two ledger notes by the planner: R-960 reproduces on the compiled path too; R-650's second wall.
 
 ## 3. The forks, with their defaults
 
@@ -438,7 +438,7 @@ None, by the planner's reading. What the record settles, and so is no fork:
 - **What an exit out of an atomic block keeps:** `Specification/basic/expressions/atomic.tex:59-63`, "writes within the block are retained".
 - **That `EQV` belongs to `Boolean`:** the specification's `Boolean` (`Specification/basic-lib/booleans.tex:252-263`) and the compiler's prelude (`CompilerBuiltin.fsi:465-466`) agree; the one library is silent, not contrary. P-37 keeps the prelude unchanged.
 - **The digit count:** P-174, `n` the count of the numeral's digits; review-queue item 473 (`Literal[\v\]`) is a separate question, untouched.
-- **What stays the curator's:** each fork of section 2, "The forks that wait for you"; rows 1041 (item 562), 694 and 594 stay open beside rungs A, O and S.
+- **What stays the curator's:** each fork of section 2, "The forks that wait for you"; R-1041 (item 562), 694 and 594 stay open beside rungs A, O and S.
 
 Two effects that come near microGPT, neither consequential by the rule: fork W2 makes the model's top-level constants run once under walk, at load, with the same values and no line changed; fork E1 adds an operator that no component of the model declares or uses, and the quick pair passed with it (PRB section 4).
 
@@ -447,13 +447,13 @@ Two effects that come near microGPT, neither consequential by the rule: fork W2 
 Each fork below builds within a decision on record or chooses where the record leaves an implementation open, and each can be undone.
 
 1. **B1. One record, two runs.** Run 1 is R, W, S, O and A; run 2 is E, L and M on run 1's landed tree. **Default: so.** The reason: the disk floor, 1.5 GiB a rung and 4 GiB, against about 12.0 GiB free; no rung of run 2 needs run 1. Way not taken: one run of eight rungs, 16 GiB.
-2. **B2. What the batch takes.** The fixes of section 1, chosen from the inventory's group (a) where the two paths differ or depart from the specification, a program meets the defect, and the fix is small. **Default: so.** Rows 964, 963 and 1044 move to the forks that wait (section 2): each needs an answer first (PRB section 5). Row 1017 stays in group (a) for a later batch: its fix reaches every numeral at a generic declaration, and needs a count first. A program that writes any of these meets today's behaviour.
+2. **B2. What the batch takes.** The fixes of section 1, chosen from the inventory's group (a) where the two paths differ or depart from the specification, a program meets the defect, and the fix is small. **Default: so.** R-964, R-963 and R-1044 move to the forks that wait (section 2): each needs an answer first (PRB section 5). R-1017 stays in group (a) for a later batch: its fix reaches every numeral at a generic declaration, and needs a count first. A program that writes any of these meets today's behaviour.
 3. **R1. The node of a numeral with a radix point keeps its digits as written, apostrophes and narrow no-break spaces removed, its leading zeros among them;** `NumeralNumbers.of` counts them; the value is unchanged. **Default: so.** A message that quotes the numeral's text then shows it as written, `00.5`. Way not taken: a separate count kept beside a trimmed text.
 4. **W1. A subscript that follows a primary's front evaluates all its indices,** as `forSubscriptExpr` does. **Default: so.**
 5. **W2. Each name of a top-level tuple binding reads its element from the temporary,** so the right side runs once. **Default: so.**
 6. **S1. An object's dispatch method tests and casts each argument at its own local, whatever the position of `self`.** **Default: so.**
 7. **O1. The code generator compiles the modifier `override`, and an object's class holds a method for the override and none for the declarations that it overrides, by the checker's own table of what it keeps from being inherited** (`STypesUtil.providedAndOverridden`), not by a second reading of the rule. **Default: so.** Way not taken: the modifier compiled with the overridden declarations kept in the dispatch, so that `f(B, 17)` runs `A`'s `f`, where walk runs `B`'s.
-8. **O2. The checker refuses an `override` that overrides nothing, by the traits chapter's rule (`Specification/basic/traits.tex:680-683`), with walk's words "does not override any inherited declaration"; the worker reports each form that the checker refuses and walk loads (row 693), and copies no gap of walk's.** **Default: so.** Row 694, the checker's choice for numerals at a dotted call, stays open.
+8. **O2. The checker refuses an `override` that overrides nothing, by the traits chapter's rule (`Specification/basic/traits.tex:680-683`), with walk's words "does not override any inherited declaration"; the worker reports each form that the checker refuses and walk loads (R-693), and copies no gap of walk's.** **Default: so.** R-694, the checker's choice for numerals at a dotted call, stays open.
 9. **A1. An exit out of an atomic block commits the block's transaction, then leaves; a failed commit runs the block again, as at a normal end; an exception other than an exit discards the writes as today.** A nested block's commit hands its writes to the outer transaction, as at a normal end. **Default: so.**
 10. **E1. The one library declares `opr EQV(a: Boolean, b: Boolean): Boolean` and its negation `NEQV` (the operators ≡ and ≢) as top-level operators beside `<->`, in its own form for the boolean operators;** the specification and the prelude write them as methods of `Boolean`. **Default: so.** A program that applies `EQV` to two objects of its own then gets a dispatch error, 'Unification error ...', in place of the internal error.
 11. **L1. Walk's dotted call of a generic method chooses among the overloads that fit the call's number of arguments.** **Default: so.**
@@ -466,7 +466,7 @@ Each fork below builds within a decision on record or chooses where the record l
 
 Each rung's section is its worker's brief. The briefing keys of section 1 give the decisions, rows and code that the rung rests on. A line citation is of `main`'s code: in run 1's sections `295c215c2c`, in run 2's `0a83a70498`, run 1's landing. The record's forks are section 3's. The planner's probe programs are in `explorations/compile-ladder/plan-35/probes/programs/`, its notes in `fixes-35.md` beside them (PRB); a test is written new in the test folders, and no file is moved from there. Run 2's sections are read again on run 1's landed tree before its launch.
 
-### R. A numeral with a radix point keeps its leading zeros in its digit count, on both paths (row 960)
+### R. A numeral with a radix point keeps its leading zeros in its digit count, on both paths (R-960)
 
 **The mission.** `ExprFactory.makeFloatLiteralExpr` deletes every leading zero but one from the text that it keeps in the node (`nodes_util/ExprFactory.java:1640-1643`, the team's lines), and both paths count that text's digits for a numeral's number `n` (`nodes_util/NumeralNumbers.java:71-100`, `of(FloatLiteralExpr)`). So a program's coercion over `RadixPointNumeral[\n, m, r, v\]` reads `n` = 2 for `00.5`, where P-174 makes `n` the count of the numeral's digits, 3. `makeIntLiteralExpr` trims none: `007` has 3. You make the node keep the digits as written, so that both paths count them.
 
@@ -482,7 +482,7 @@ Each rung's section is its worker's brief. The briefing keys of section 1 give t
 
 **Rows.** Close 960.
 
-**Specification.** `grep -rn '~960' Specification --include=*.tex` prints one line on the base, in Appendix I's entry "The numeral types, their conversion and their default", whose effect names the departure: `Specification/appendices/changes.tex:5485-5488`, "a numeral with a radix point keeps only one of its leading zeros in its digit count, as the parser gives the numeral to both implementations (row~960);". Take that clause out of the effect, keeping the sentence's other clauses whole, and list it before and after. Change no sentence of `literals.tex`: review-queue item 473, on `Literal`, is another question.
+**Specification.** `grep -rn '~960' Specification --include=*.tex` prints one line on the base, in Appendix I's entry "The numeral types, their conversion and their default", whose effect names the departure: `Specification/appendices/changes.tex:5485-5488`, "a numeral with a radix point keeps only one of its leading zeros in its digit count, as the parser gives the numeral to both implementations (R-960);". Take that clause out of the effect, keeping the sentence's other clauses whole, and list it before and after. Change no sentence of `literals.tex`: review-queue item 473, on `Literal`, is another question.
 
 **Files.** `nodes_util/ExprFactory.java` (`makeFloatLiteralExpr`); `Specification/appendices/changes.tex:5485-5488`; your tests. Not: the parser grammars; microGPT.
 
@@ -490,46 +490,46 @@ Each rung's section is its worker's brief. The briefing keys of section 1 give t
 
 **Overlaps by file.** None.
 
-### W. Walk's subscript before a superscript, and its top-level tuple binding run once (rows 1 and 1026)
+### W. Walk's subscript before a superscript, and its top-level tuple binding run once (R-1 and R-1026)
 
 **The mission.** Two forms that the compiled path runs as the specification says, and walk does not.
-- Row 1. In a primary whose math items are a subscript and then a superscript or a second subscript, as `m[3,7]^2`, `x[5]^2` or `m[3][7]`, walk applies the subscript through `evalAndInvokeMethod`, whose `evalInvocationArgs` drops the first element of its list (`interpreter/evaluator/Evaluator.java:1167-1189`, `mathItemApplication`; `:1386-1397`): right for a juxtaposition's list, wrong for a subscript's indices. So `m[3,7]^2` is `(m[7])^2`, 11449 for 1075369, and `x[5]^2` stops, 'Failed to find any matching overload, args = ()' (PRB section 1). The compiled path is right (F-387; PRB section 2, `P35SubscriptThenSuperscriptCompiled` passes on the base). `forSubscriptExpr` evaluates all its indices (`:1034-1045`), the precedent.
-- Row 1026. `DesugarerVisitor.forVarDecl` binds a temporary to a top-level tuple binding's right side, then initializes each name from a field reference on the right side itself, not on the temporary (`interpreter/rewrite/DesugarerVisitor.java:865-875`). So the right side runs once for each name and once more. The compiled path runs it once (F-369).
+- R-1. In a primary whose math items are a subscript and then a superscript or a second subscript, as `m[3,7]^2`, `x[5]^2` or `m[3][7]`, walk applies the subscript through `evalAndInvokeMethod`, whose `evalInvocationArgs` drops the first element of its list (`interpreter/evaluator/Evaluator.java:1167-1189`, `mathItemApplication`; `:1386-1397`): right for a juxtaposition's list, wrong for a subscript's indices. So `m[3,7]^2` is `(m[7])^2`, 11449 for 1075369, and `x[5]^2` stops, 'Failed to find any matching overload, args = ()' (PRB section 1). The compiled path is right (F-387; PRB section 2, `P35SubscriptThenSuperscriptCompiled` passes on the base). `forSubscriptExpr` evaluates all its indices (`:1034-1045`), the precedent.
+- R-1026. `DesugarerVisitor.forVarDecl` binds a temporary to a top-level tuple binding's right side, then initializes each name from a field reference on the right side itself, not on the temporary (`interpreter/rewrite/DesugarerVisitor.java:865-875`). So the right side runs once for each name and once more. The compiled path runs it once (F-369).
 
 **The decisions this rung builds.** None names the mechanism. Section 3's forks W1 and W2.
 
 **What you build, in order.**
-1. **The tests first.** Row 1 has no test: write `tests/SubscriptThenSuperscriptWalk.fss` from `plan-35/probes/programs/tests/SubscriptThenSuperscriptWalk.fss`, which asserts two indices, one index and an array element, `x[5]^2` for `x: ZZ32[7]`; add the form after a dotted call, `B.f()[5]^2` (row 1's notes), and a subscript after a subscript, `m[3][7]` and `m[3,7][2]` for an `M` whose subscript answers an object with a subscript of its own, the other half of row 1's claim (on the base `m[3][7]` stops, 'Failed to find any matching overload, args = ()'; F-387 gives the compiled answer, `(m[3])[7]`). Promote `tests/XXXTopLevelTupleBindingOnceWalk.fss`. Seen failing on the base through `harness-one.sh`: 'FAIL: a ZZ32: 11449 =/= a ZZ32: 1075369; two indices, then a superscript', and 'FAIL: a ZZ32: 3 =/= a ZZ32: 1; the right side ran once' (PRB section 1).
+1. **The tests first.** R-1 has no test: write `tests/SubscriptThenSuperscriptWalk.fss` from `plan-35/probes/programs/tests/SubscriptThenSuperscriptWalk.fss`, which asserts two indices, one index and an array element, `x[5]^2` for `x: ZZ32[7]`; add the form after a dotted call, `B.f()[5]^2` (R-1's notes), and a subscript after a subscript, `m[3][7]` and `m[3,7][2]` for an `M` whose subscript answers an object with a subscript of its own, the other half of R-1's claim (on the base `m[3][7]` stops, 'Failed to find any matching overload, args = ()'; F-387 gives the compiled answer, `(m[3])[7]`). Promote `tests/XXXTopLevelTupleBindingOnceWalk.fss`. Seen failing on the base through `harness-one.sh`: 'FAIL: a ZZ32: 11449 =/= a ZZ32: 1075369; two indices, then a superscript', and 'FAIL: a ZZ32: 3 =/= a ZZ32: 1; the right side ran once' (PRB section 1).
 2. **The subscript** (fork W1). The first test passes.
-3. **The tuple binding** (fork W2). The second test passes. Then rewrite row 152's notes, which say of an earlier model program's `loadCorpus` binding that its corpus "loads once", in line with the fix, with `ledger.py rewrite`.
+3. **The tuple binding** (fork W2). The second test passes. Then rewrite R-152's notes, which say of an earlier model program's `loadCorpus` binding that its corpus "loads once", in line with the fix, with `ledger.py rewrite`.
 4. **The whole suite once,** `ant testSystem`.
 
 **The stages.** None. List your files (`STAGE_BLIND`).
 
-**Rows.** Close 1 and 1026; row 152's notes as step 3 gives.
+**Rows.** Close 1 and 1026; R-152's notes as step 3 gives.
 
 **Specification.** `grep -rn 'row~1[^0-9]' Specification --include=*.tex` and `grep -rn '~1026' Specification --include=*.tex` print nothing on the base. List any sentence that your change makes false, or none.
 
-**Files.** `interpreter/evaluator/Evaluator.java` (`mathItemApplication`, and `evalInvocationArgs` only if its other callers keep their behaviour); `interpreter/rewrite/DesugarerVisitor.java` (`forVarDecl`); your tests; row 152. Not: the compiled path; microGPT.
+**Files.** `interpreter/evaluator/Evaluator.java` (`mathItemApplication`, and `evalInvocationArgs` only if its other callers keep their behaviour); `interpreter/rewrite/DesugarerVisitor.java` (`forVarDecl`); your tests; R-152. Not: the compiled path; microGPT.
 
 **Reserved points.** A model line: none. An interpreter output that changed. microGPT's two programs bind their constants by top-level tuple bindings of literal tuples (`explorations/run-c4/src/MicroGptFlat.fss:17-19`, `explorations/apl/mg/MicroGptApl.fss:26-28`), whose right sides now run once, with the same values.
 
 **Overlaps by file.** `Evaluator.java` with rung A, if A edits `forAtomicExpr`: you keep to `mathItemApplication` and the helpers it calls.
 
-### S. The dispatch method of an object's functional method whose self is not first tests the arguments, not the receiver, on the compiled path (rows 573 and 1038)
+### S. The dispatch method of an object's functional method whose self is not first tests the arguments, not the receiver, on the compiled path (R-573 and R-1038)
 
-**The mission.** Where an object overloads a functional method that it inherits, by declarations of its own whose `self` is not the first parameter, its class's dispatch method loads the receiver, `aload_0`, for its type test and cast at the position of an argument that is `aload_1` or later (row 573's notes; `compiler/OverloadSet.java:2420`, `ForTraitOrObject`, its `selfIndex` and `firstArg`, and the type tests that `generateCall` emits for each parameter but self's, `:1489`). So a call dies with `ClassCastException` (row 573), or, where the receiver itself has the own declaration's parameter type, runs the object's declaration for every argument, with no error (row 1038; F-372). Walk runs each call by its arguments' run-time types. With `self` first, both paths agree. You make each test read its argument at its own place.
+**The mission.** Where an object overloads a functional method that it inherits, by declarations of its own whose `self` is not the first parameter, its class's dispatch method loads the receiver, `aload_0`, for its type test and cast at the position of an argument that is `aload_1` or later (R-573's notes; `compiler/OverloadSet.java:2420`, `ForTraitOrObject`, its `selfIndex` and `firstArg`, and the type tests that `generateCall` emits for each parameter but self's, `:1489`). So a call dies with `ClassCastException` (R-573), or, where the receiver itself has the own declaration's parameter type, runs the object's declaration for every argument, with no error (R-1038; F-372). Walk runs each call by its arguments' run-time types. With `self` first, both paths agree. You make each test read its argument at its own place.
 
 **The decisions this rung builds.** None names the mechanism. Section 3's fork S1.
 
 **What you build, in order.**
-1. **The tests first.** Promote the three expected failures, each a run test whose link test is already plain: `compiler_tests/XXXFunctionalMethodOverloadSelfLast` (self last), `XXXFunctionalMethodCoverSelfSecond` (self second, a cover through `comprises` clauses) and `XXXFunctionalMethodSelfSecondReceiverTested` (row 1038's). Seen failing on the base, as plain copies through `junit.sh`: 'ClassCastException: class ...$C cannot be cast to class ...$N1'; '...$Pq cannot be cast to class ...$Ka'; 'FAIL:  3 =/= 1; mark(1, Pq): only the inherited declaration applies, though the receiver is a K' (PRB section 2).
+1. **The tests first.** Promote the three expected failures, each a run test whose link test is already plain: `compiler_tests/XXXFunctionalMethodOverloadSelfLast` (self last), `XXXFunctionalMethodCoverSelfSecond` (self second, a cover through `comprises` clauses) and `XXXFunctionalMethodSelfSecondReceiverTested` (R-1038's). Seen failing on the base, as plain copies through `junit.sh`: 'ClassCastException: class ...$C cannot be cast to class ...$N1'; '...$Pq cannot be cast to class ...$Ka'; 'FAIL:  3 =/= 1; mark(1, Pq): only the inherited declaration applies, though the receiver is a K' (PRB section 2).
 2. **The dispatch method** (fork S1). The three pass.
 3. **Your own tests and the compiler track's tests of functional methods,** in one JVM: `git ls-files 'ProjectFortress/compiler_tests/*FunctionalMethod*.test'`. Leave the whole tracks to the gate.
 
 **The stages.** None. List your files (`STAGE_BLIND`).
 
-**Rows.** Close 573 and 1038. Row 594, a generic functional method with `self` not first that dies with `NoSuchMethodError`, is a sibling at another site: run its test, `compiler_tests/XXXGenericFunctionalMethodSelfSecond`, once after your fix and report whether it still fails; do not repair it here.
+**Rows.** Close 573 and 1038. R-594, a generic functional method with `self` not first that dies with `NoSuchMethodError`, is a sibling at another site: run its test, `compiler_tests/XXXGenericFunctionalMethodSelfSecond`, once after your fix and report whether it still fails; do not repair it here.
 
 **Specification.** `grep -rn '~573\|~1038' Specification --include=*.tex` prints nothing on the base. List any sentence that your change makes false, or none.
 
@@ -539,28 +539,28 @@ Each rung's section is its worker's brief. The briefing keys of section 1 give t
 
 **Overlaps by file.** None expected: rung O keeps out of `OverloadSet.java`.
 
-### O. The modifier override on the compiled path: the code generator compiles it, and the checker refuses one that overrides nothing (rows 650 and 653)
+### O. The modifier override on the compiled path: the code generator compiles it, and the checker refuses one that overrides nothing (R-650 and R-653)
 
 **The mission.** By the traits chapter, a method declaration may have the modifier `override`, which overrides each inherited declaration whose parameter types are strictly narrower than its own, and an `override` that overrides nothing is a static error (`Specification/basic/traits.tex:673-683`). Walk builds both: it runs the team's `tests/disp0.fss`, and refuses an `override` that overrides nothing at load, 'has the modifier override and does not override any inherited declaration' (`interpreter/evaluator/values/Constructor.java:699`; `tests/OverrideNothingWalk.fss` and its siblings `OverrideNothing*Walk.fss`, `OverrideEqualTypesWalk.fss`, `OverrideGenericInstanceEqualTypesWalk.fss`). The compiled path builds neither:
-- the code generator refuses every declaration with the modifier, 'Don't know how to compile this kind of FnDecl' (`compiler/codegen/CodeGen.java:3381-3383`, `fnDeclCompilableModifiers`; `forFnDecl`, `:3455-3459`), row 650;
+- the code generator refuses every declaration with the modifier, 'Don't know how to compile this kind of FnDecl' (`compiler/codegen/CodeGen.java:3381-3383`, `fnDeclCompilableModifiers`; `forFnDecl`, `:3455-3459`), R-650;
 - with the modifier let through, the object's class fails to load, 'ClassFormatError: Duplicate method name "f?0"': the class gets the override and a second method of the same name for the pair with the declaration that the override hides (PRB section 3). The checker reads that hiding (`scala_src/useful/STypesUtil.scala:1698`, `providedAndOverridden`; F-88); the code generator gathers an object's inherited methods through `STypesUtil`'s other tables (`CodeGen.java:1096`, `allMethodsNotReplaced`; `:1287`, `properlyInheritedMethodsNotIdenticallyCovered`);
-- the checker accepts an `override` that overrides nothing (row 653): a `typecheck` of walk's `OverrideNothingWalk` program passes.
+- the checker accepts an `override` that overrides nothing (R-653): a `typecheck` of walk's `OverrideNothingWalk` program passes.
 
 You compile the modifier, the class holding what the checker reads as provided, and make the checker refuse an `override` that overrides nothing.
 
 **The decisions this rung builds.** P-148 for the checker's timing. Review-queue item 73's default, "strict": an `override` at an inherited declaration's own parameter types overrides nothing. Section 3's forks O1 and O2.
 
 **What you build, in order.**
-1. **The tests first.** Promote `compiler_tests/XXXOverrideModifierCodeGeneration` to a run test with its link test, checking both of its lines, `f PASS` and `g PASS`. Seen failing on the base through `junit.sh`: 'CompilerError: ... Don't know how to compile this kind of FnDecl. node = f(self:B,other:Number):String' (PRB section 2). Write a compiled `typecheck` test of row 653 from walk's `tests/OverrideNothingWalk.fss`, `typecheck_err_contains=does not override any inherited declaration`: seen failing on the base, 'Must satisfy typecheck_err_contains' (PRB section 2, `P35OverrideNothingCompiled`, whose key was the bare word `override`).
+1. **The tests first.** Promote `compiler_tests/XXXOverrideModifierCodeGeneration` to a run test with its link test, checking both of its lines, `f PASS` and `g PASS`. Seen failing on the base through `junit.sh`: 'CompilerError: ... Don't know how to compile this kind of FnDecl. node = f(self:B,other:Number):String' (PRB section 2). Write a compiled `typecheck` test of R-653 from walk's `tests/OverrideNothingWalk.fss`, `typecheck_err_contains=does not override any inherited declaration`: seen failing on the base, 'Must satisfy typecheck_err_contains' (PRB section 2, `P35OverrideNothingCompiled`, whose key was the bare word `override`).
 2. **The code generator** (fork O1). The first test passes, with the verifier on.
 3. **The checker** (fork O2). The second test passes. Then what the checker now refuses elsewhere: `ant testQuick`, and the two stages. The library has no `override` (`grep -n '^\s*override ' Library/*.fss ProjectFortress/LibraryBuiltin/*.fss` prints nothing on the base).
 4. **The stages** once on your final tree, and the checker's timing before and after (P-148).
 
 **The stages.** Both, once.
 
-**Rows.** Close 650 and 653. Row 694 stays open: run its form, `B.f(3, 4)` with `B`'s `override f(x: Number, y: NN32)` over `A`'s `f(x: NN32, y: NN32)`, once after your fix, and report what the checker says.
+**Rows.** Close 650 and 653. R-694 stays open: run its form, `B.f(3, 4)` with `B`'s `override f(x: Number, y: NN32)` over `A`'s `f(x: NN32, y: NN32)`, once after your fix, and report what the checker says.
 
-**Specification.** `grep -rn '~650\|~653' Specification --include=*.tex` prints one line on the base, in Appendix I's entry "The features not yet supported, in the preface and the introduction": `Specification/appendices/changes.tex:6422-6423`, "The code generator refuses the modifier \KWD{override} (row~650); nothing checks \KWD{io}, and nothing reads \KWD{atomic} on a function." Take the clause on `override` out, keeping the rest, and list it before and after. The team's draft note `Specification/basic/traits.tex:15-16`, "the \KWD{override} modifier ... not yet supported", becomes false: list it, and change no team note.
+**Specification.** `grep -rn '~650\|~653' Specification --include=*.tex` prints one line on the base, in Appendix I's entry "The features not yet supported, in the preface and the introduction": `Specification/appendices/changes.tex:6422-6423`, "The code generator refuses the modifier \KWD{override} (R-650); nothing checks \KWD{io}, and nothing reads \KWD{atomic} on a function." Take the clause on `override` out, keeping the rest, and list it before and after. The team's draft note `Specification/basic/traits.tex:15-16`, "the \KWD{override} modifier ... not yet supported", becomes false: list it, and change no team note.
 
 **Files.** `compiler/codegen/CodeGen.java` (`fnDeclCompilableModifiers`, `forFnDecl`, and the gathering of an object's inherited methods at `:1096-1158` and `:1287`); `scala_src/useful/STypesUtil.scala`, or the checker's file where an object's provided methods are checked (`scala_src/typechecker/OverloadingChecker.scala`); `Specification/appendices/changes.tex:6422-6423`; your tests. Not: `compiler/OverloadSet.java` (rung S); walk; microGPT.
 
@@ -568,7 +568,7 @@ You compile the modifier, the class holding what the checker reads as provided, 
 
 **Overlaps by file.** `CodeGen.java` with rung A, only if A edits `forAtomicBlock`: you keep to the members named.
 
-### A. An exit out of an atomic block keeps the block's writes, on both paths (row 1039)
+### A. An exit out of an atomic block keeps the block's writes, on both paths (R-1039)
 
 **The mission.** The specification: "If it completes abruptly by exiting to an enclosing \KWD{label} expression, writes within the block are retained and become visible to other threads." (`Specification/basic/expressions/atomic.tex:59-63`). Both paths discard them. Compiled, the block's handler takes every abrupt completion, and `BaseTask.leaveTransaction` ends the transaction without a commit for anything that is not an abort (`runtimeSystem/BaseTask.java:293-314`); the exit is a `LabelExit` thrown through it (F-373). Walk runs an atomic block in `FortressTaskRunner.doItOnce`, which commits only after a normal end and gives the transaction up in its `finally` (`interpreter/evaluator/tasks/FortressTaskRunner.java:121-138`, called from `Evaluator.forAtomicExpr`, `interpreter/evaluator/Evaluator.java:184-203`); walk's exit is a `LabelException` (`exceptions/LabelException.java`). An uncaught exception discards the block's writes, as the same paragraph says, and stays so. You make an exit commit the block's transaction, on both paths.
 
@@ -583,7 +583,7 @@ You compile the modifier, the class holding what the checker reads as provided, 
 
 **The stages.** None. List your files (`STAGE_BLIND`).
 
-**Rows.** Close 1039. Row 1041, an exit that runs after its label block has completed, is the curator's question (review-queue item 562): leave its behaviour as it is on both paths, and run its tests once after your fix.
+**Rows.** Close 1039. R-1041, an exit that runs after its label block has completed, is the curator's question (review-queue item 562): leave its behaviour as it is on both paths, and run its tests once after your fix.
 
 **Specification.** `grep -rn '~1039' Specification --include=*.tex` prints nothing on the base. List any sentence that your change makes false, or none.
 
@@ -593,48 +593,48 @@ You compile the modifier, the class holding what the checker reads as provided, 
 
 **Overlaps by file.** `Evaluator.java` with rung W, `CodeGen.java` with rung O: each keeps to its own members.
 
-### E. The logical equivalence of two booleans in the one library (row 184)
+### E. The logical equivalence of two booleans in the one library (R-184)
 
-**The mission.** The specification's `Boolean` has the operator IDENTICAL TO (U+2261), written `EQV` in ASCII: "returns true if both arguments are true or both arguments are false" (`Specification/basic-lib/booleans.tex:252-263`, under the trait `Fortress.Core.Boolean`). The compiler's prelude declares it and its negation, `opr EQV(self, other:Boolean)` and `opr NEQV` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:465-466`), and a compiled `t EQV t` runs against it (PRB section 2). The one library declares neither; its boolean operators are top-level functions, the nearest `opr <->(a: Boolean, b:Boolean):Boolean = a=b` (`Library/FortressLibrary.fsi:2792`, `.fss:4922`). So walk stops on `t EQV f` with an internal error, '** bug! Expect all oprefs to be top level EQV' (`interpreter/evaluator/Evaluator.java:893-909`, `getOp`), row 184, and at the switch-over the compiled path would lose the operator. You declare the two operators over two booleans in the one library.
+**The mission.** The specification's `Boolean` has the operator IDENTICAL TO (U+2261), written `EQV` in ASCII: "returns true if both arguments are true or both arguments are false" (`Specification/basic-lib/booleans.tex:252-263`, under the trait `Fortress.Core.Boolean`). The compiler's prelude declares it and its negation, `opr EQV(self, other:Boolean)` and `opr NEQV` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:465-466`), and a compiled `t EQV t` runs against it (PRB section 2). The one library declares neither; its boolean operators are top-level functions, the nearest `opr <->(a: Boolean, b:Boolean):Boolean = a=b` (`Library/FortressLibrary.fsi:2792`, `.fss:4922`). So walk stops on `t EQV f` with an internal error, '** bug! Expect all oprefs to be top level EQV' (`interpreter/evaluator/Evaluator.java:893-909`, `getOp`), R-184, and at the switch-over the compiled path would lose the operator. You declare the two operators over two booleans in the one library.
 
 **The decisions this rung builds.** P-37: the prelude gains no declaration. Section 3's fork E1.
 
 **What you build, in order.**
-1. **The tests first.** `tests/BooleanEquivalenceWalk.fss`, from `plan-35/probes/programs/tests/BooleanEquivalenceWalk.fss`, with cases for `NEQV`. Seen failing on the base through `harness-one.sh`: 'InterpreterBug: ... ** bug! Expect all oprefs to be top level EQV' (PRB section 1). A compile test in `one_library_tests/` that the checker accepts `t EQV f` and `t NEQV f` for two booleans; see it fail on the base before the library's edit. On the base, through `junit.sh` with `FORTRESS_LIBRARY=one` and `OneLibraryComponents.test` named first, a program that binds the two failed its compile with 'Operator EQV is not defined.' and 'Operator NEQV is not defined.' (run on `0a83a70498` before the launch). A run test there would meet rows 994 and 1098 (`=` and `println` of booleans), so write none.
-2. **The library** (fork E1), beside `<->` in `FortressLibrary.fsi` and `.fss`. The tests pass. Run row 184's own program once, `a EQV b` for two objects of a program's `object Pt(x: ZZ32)`: with the planner's trial it stopped with 'Unification error: Closure/Constructor for EQV param 1 (a:Boolean) got arg Pt of type Pt' (PRB section 4). Report what it gives. Then run once, on your final tree, a program of your own in your tree's `tmp/` that imports `AplCore.{...}`, whose `explorations/apl/base/AplCore.fss:226` declares a prefix `NEQV` (the glyph U+2262) beside the infix one that you add, with `FORTRESS_SOURCE_PATH` as `explorations/apl/rung-1/Rung1.fss:9-11` gives it. It prints AplCore's prefix `NEQV` of the `RR64` 3.0, its `EQV` of 3.0 with 3.0 and of 3.0 with 4.0, written with the glyphs, and `t EQV f` and `t NEQV f` of two booleans. On the base such a program, without the booleans' two, printed '1.0', '1.0' and '0.0' (run before the launch). Report its output. No APL rung program serves: `explorations/apl/rung-1/Rung1.fss`, which applies both glyphs, stops on the base at its first APL expression, 'Unification error: Closure/Constructor for fill param 1 (v:RR64) got arg FnExpr ...', since `AplCore.fss:52` passes a function to `fill`, which takes a value since `f3b62bc83a`.
+1. **The tests first.** `tests/BooleanEquivalenceWalk.fss`, from `plan-35/probes/programs/tests/BooleanEquivalenceWalk.fss`, with cases for `NEQV`. Seen failing on the base through `harness-one.sh`: 'InterpreterBug: ... ** bug! Expect all oprefs to be top level EQV' (PRB section 1). A compile test in `one_library_tests/` that the checker accepts `t EQV f` and `t NEQV f` for two booleans; see it fail on the base before the library's edit. On the base, through `junit.sh` with `FORTRESS_LIBRARY=one` and `OneLibraryComponents.test` named first, a program that binds the two failed its compile with 'Operator EQV is not defined.' and 'Operator NEQV is not defined.' (run on `0a83a70498` before the launch). A run test there would meet R-994 and R-1098 (`=` and `println` of booleans), so write none.
+2. **The library** (fork E1), beside `<->` in `FortressLibrary.fsi` and `.fss`. The tests pass. Run R-184's own program once, `a EQV b` for two objects of a program's `object Pt(x: ZZ32)`: with the planner's trial it stopped with 'Unification error: Closure/Constructor for EQV param 1 (a:Boolean) got arg Pt of type Pt' (PRB section 4). Report what it gives. Then run once, on your final tree, a program of your own in your tree's `tmp/` that imports `AplCore.{...}`, whose `explorations/apl/base/AplCore.fss:226` declares a prefix `NEQV` (the glyph U+2262) beside the infix one that you add, with `FORTRESS_SOURCE_PATH` as `explorations/apl/rung-1/Rung1.fss:9-11` gives it. It prints AplCore's prefix `NEQV` of the `RR64` 3.0, its `EQV` of 3.0 with 3.0 and of 3.0 with 4.0, written with the glyphs, and `t EQV f` and `t NEQV f` of two booleans. On the base such a program, without the booleans' two, printed '1.0', '1.0' and '0.0' (run before the launch). Report its output. No APL rung program serves: `explorations/apl/rung-1/Rung1.fss`, which applies both glyphs, stops on the base at its first APL expression, 'Unification error: Closure/Constructor for fill param 1 (v:RR64) got arg FnExpr ...', since `AplCore.fss:52` passes a function to `fill`, which takes a value since `f3b62bc83a`.
 3. **`ant testOneLibrary`** (`library.md`, "Designing a change"), and **the stages** once on your final tree.
 
 **The stages.** Both, once.
 
-**Rows.** Rewrite row 184 first with `ledger.py rewrite`: its specification cell reads "silent" where `booleans.tex:252-263` declares the operator, and its notes do not name the prelude's declaration. Then close it.
+**Rows.** Rewrite R-184 first with `ledger.py rewrite`: its specification cell reads "silent" where `booleans.tex:252-263` declares the operator, and its notes do not name the prelude's declaration. Then close it.
 
 **Specification.** `grep -rn '~184' Specification --include=*.tex` prints nothing on the base. List any sentence that your change makes false, or none.
 
-**Files.** `Library/FortressLibrary.fsi` and `Library/FortressLibrary.fss`, beside `opr <->`; your tests; row 184. Not: the prelude (P-37); walk's Java; microGPT.
+**Files.** `Library/FortressLibrary.fsi` and `Library/FortressLibrary.fss`, beside `opr <->`; your tests; R-184. Not: the prelude (P-37); walk's Java; microGPT.
 
 **Reserved points.** A model line: none. microGPT's components declare no `EQV`, and the quick pair passed 7 of 7 with the planner's trial (PRB section 4). The APL experiments' `explorations/apl/base/AplCore.fss:207-224` declares seven of its own, which join the library's in one overload set, and `:226-228` and `:1265` four prefix `NEQV`, beside the infix one that you add; no gated program imports it (step 2's program over it).
 
 **Overlaps by file.** None.
 
-### L. Three of walk's departures at generic and numeral declarations: dotted methods of two arities, a tuple result, and a numeral type in a comprises clause (rows 1057, 1058 and 981)
+### L. Three of walk's departures at generic and numeral declarations: dotted methods of two arities, a tuple result, and a numeral type in a comprises clause (R-1057, R-1058 and R-981)
 
 **The mission.** Three places where walk departs and the compiled path is right.
-- Row 1057. Two generic dotted methods of one name and one static parameter that differ in their number of parameters, `tk[\U\](y: U, z: U)` beside `tk[\U\](y: U, z: U, w: U)` in `object Two`, load, and a call fails, 'Cannot find definition for method tk given receiver Two' (`interpreter/evaluator/values/DottedMethodApplication.java:106`). The compiled path runs both.
-- Row 1058. Walk refuses at load a valid pair, `pt[\T extends Number\](a: T): (T, ZZ32)` beside `pt(a: Dot): (Dot, ZZ32)` with `object Dot extends Number`, 'fails the Return Type Rule': its reading at object arguments takes a returned type parameter only (`interpreter/evaluator/values/OverloadedFunction.java:882-904`, `returnRuleAtObjectArguments`), where tuple types are covariant (`Specification/basic/types-vals-vars.tex`, "Tuple Types"). The compiled path compiles and runs the pair.
-- Row 981. A numeral type in a `comprises` clause loads and runs, as `trait T comprises { NaturalNumeral[\1, 10, 3\] } end`, where P-174 writes a numeral type only as a parameter's type. Walk's check refuses one in an `extends` clause or as a static argument (`interpreter/evaluator/BuildEnvironments.java:1210-1228`, `checkNumeralTypesWritten`), and the checker refuses all three: 'NaturalNumeral cannot be written in a program except as a parameter's type.'
+- R-1057. Two generic dotted methods of one name and one static parameter that differ in their number of parameters, `tk[\U\](y: U, z: U)` beside `tk[\U\](y: U, z: U, w: U)` in `object Two`, load, and a call fails, 'Cannot find definition for method tk given receiver Two' (`interpreter/evaluator/values/DottedMethodApplication.java:106`). The compiled path runs both.
+- R-1058. Walk refuses at load a valid pair, `pt[\T extends Number\](a: T): (T, ZZ32)` beside `pt(a: Dot): (Dot, ZZ32)` with `object Dot extends Number`, 'fails the Return Type Rule': its reading at object arguments takes a returned type parameter only (`interpreter/evaluator/values/OverloadedFunction.java:882-904`, `returnRuleAtObjectArguments`), where tuple types are covariant (`Specification/basic/types-vals-vars.tex`, "Tuple Types"). The compiled path compiles and runs the pair.
+- R-981. A numeral type in a `comprises` clause loads and runs, as `trait T comprises { NaturalNumeral[\1, 10, 3\] } end`, where P-174 writes a numeral type only as a parameter's type. Walk's check refuses one in an `extends` clause or as a static argument (`interpreter/evaluator/BuildEnvironments.java:1210-1228`, `checkNumeralTypesWritten`), and the checker refuses all three: 'NaturalNumeral cannot be written in a program except as a parameter's type.'
 
-**The decisions this rung builds.** P-174 for row 981. Section 3's forks L1, L2 and L3.
+**The decisions this rung builds.** P-174 for R-981. Section 3's forks L1, L2 and L3.
 
 **What you build, in order.**
 1. **The tests first.** Promote `tests/XXXGenericMethodOverloadArity.fss`, `tests/XXXGenericBesidePlainTupleReturnWalk.fss`, and `tests/XXXNumeralTypeComprisedWalk.fss` with its `.test`. Seen failing on the base, as plain copies through `harness-one.sh`: 'Cannot find definition for method tk given receiver Two'; refused at load, 'Overloading of pt(a:Dot):(Dot, FortressLibrary.ZZ32) ... and pt[\T extends FortressLibrary.Number\](a:T):(T, FortressLibrary.ZZ32) ...'; and 'REACHED: a numeral type is in a comprises clause', then 'Missing expected refusal at load' (PRB section 1).
-2. **Row 1057** (fork L1), **row 1058** (fork L2), **row 981** (fork L3), each test passing after its fix. After each, run one program that loads the library, since walk's load check reads every program's library (`interpreter.md`, "What walk checks").
+2. **R-1057** (fork L1), **R-1058** (fork L2), **R-981** (fork L3), each test passing after its fix. After each, run one program that loads the library, since walk's load check reads every program's library (`interpreter.md`, "What walk checks").
 3. **The whole suite once,** `ant testSystem`.
 
 **The stages.** None. List your files (`STAGE_BLIND`).
 
-**Rows.** Close 1057, 1058 and 981. Closing row 981 makes P-174's sentence "Row 981 holds where the tree departs: walk running a numeral type written in a `comprises` clause." false, and the "too" of the sentence after it, "The tree departs too, with no row, where ...". Edit no POSITIONS entry: quote both sentences in your report, with the words that would make them true after your change, for the record-landing, which brings P-174 in line; the coordinator names the change to the curator.
+**Rows.** Close 1057, 1058 and 981. Closing R-981 makes P-174's sentence "R-981 holds where the tree departs: walk running a numeral type written in a `comprises` clause." false, and the "too" of the sentence after it, "The tree departs too, with no row, where ...". Edit no POSITIONS entry: quote both sentences in your report, with the words that would make them true after your change, for the record-landing, which brings P-174 in line; the coordinator names the change to the curator.
 
-**Specification.** `grep -rn '~1057\|~1058\|~981' Specification --include=*.tex` prints one line on the base, in Appendix I's entry "The numeral types, their conversion and their default": `Specification/appendices/changes.tex:5486-5487`, "the interpreter loads and runs a program that writes a numeral type in a \KWD{comprises} clause (row~981);". Run 1 took out the clause on row 960 before it, so this clause now opens the sentence's list. Take it out, keeping the sentence's other clauses whole, so that the list opens at "the compiled path keeps a numeral's own type", and list it before and after.
+**Specification.** `grep -rn '~1057\|~1058\|~981' Specification --include=*.tex` prints one line on the base, in Appendix I's entry "The numeral types, their conversion and their default": `Specification/appendices/changes.tex:5486-5487`, "the interpreter loads and runs a program that writes a numeral type in a \KWD{comprises} clause (R-981);". Run 1 took out the clause on R-960 before it, so this clause now opens the sentence's list. Take it out, keeping the sentence's other clauses whole, so that the list opens at "the compiled path keeps a numeral's own type", and list it before and after.
 
 **Files.** `interpreter/evaluator/values/DottedMethodApplication.java`, or where walk builds a generic dotted method's overloads; `interpreter/evaluator/values/OverloadedFunction.java` (`returnRuleAtObjectArguments`); `interpreter/evaluator/BuildEnvironments.java` (`checkNumeralTypesWritten`); `Specification/appendices/changes.tex:5486-5487`; your tests. Not: the compiled path; the library; microGPT.
 
@@ -642,24 +642,24 @@ You compile the modifier, the class holding what the checker reads as provided, 
 
 **Overlaps by file.** None.
 
-### M. Two compiled calls that the checker accepts and that die at run time: a var field assigned a narrower value, and a functional method of a comprised object (rows 1053 and 815)
+### M. Two compiled calls that the checker accepts and that die at run time: a var field assigned a narrower value, and a functional method of a comprised object (R-1053 and R-815)
 
 **The mission.** Two compiled calls link clean and die with `NoSuchMethodError`, where walk runs them.
-- Row 1053. `c.t := High`, for `object Cell(var t: T)` and `object High extends T`, dies with 'NoSuchMethodError: ... FVoid ...$Cell.t(...$High)': the setter's call names the value's static type, not the field's. The same for `c.r := self` at a listed type, in `trait Q comprises { R }` beside `object Cell(var r: R)`: '...$Cell.r(...$Q)'; once the call names the field's type, that value needs the cast of `CodeGen.castToTypeBelow` (`compiler/codegen/CodeGen.java:8199`; F-377).
-- Row 815. `num(R)`, for `abstract num(self): ZZ32` in `trait Q comprises { R }` and `num(self): ZZ32 = 1` in `object R extends Q`, dies with 'NoSuchMethodError: ... FZZ32 ....\=num{...}': the call names the pair's overload method, which the component's class does not hold. Through a value typed as the trait, the call runs. The one library's `QQ` and `Ratio` met the same at `denominator` (the row's notes; `compile-ladder/rung-export-align/REPORT.md`, section 8). Since run 1's gate repair (`b7b5b0c02b`), a call on `self` inside such a trait dies the same way: it takes the trait's arrow and names the pair's overload method, as `width(self)` in `trait Solid comprises { Brick }` (row 815's notes; `compile-ladder/climb-batch-35/REPAIR-gate.md`, "Deviations from the ruling", 4). By that report's reading, the one library's `QQ` methods that call `numerator` or `denominator` on `self` load, and would meet the same once called.
+- R-1053. `c.t := High`, for `object Cell(var t: T)` and `object High extends T`, dies with 'NoSuchMethodError: ... FVoid ...$Cell.t(...$High)': the setter's call names the value's static type, not the field's. The same for `c.r := self` at a listed type, in `trait Q comprises { R }` beside `object Cell(var r: R)`: '...$Cell.r(...$Q)'; once the call names the field's type, that value needs the cast of `CodeGen.castToTypeBelow` (`compiler/codegen/CodeGen.java:8199`; F-377).
+- R-815. `num(R)`, for `abstract num(self): ZZ32` in `trait Q comprises { R }` and `num(self): ZZ32 = 1` in `object R extends Q`, dies with 'NoSuchMethodError: ... FZZ32 ....\=num{...}': the call names the pair's overload method, which the component's class does not hold. Through a value typed as the trait, the call runs. The one library's `QQ` and `Ratio` met the same at `denominator` (the row's notes; `compile-ladder/rung-export-align/REPORT.md`, section 8). Since run 1's gate repair (`b7b5b0c02b`), a call on `self` inside such a trait dies the same way: it takes the trait's arrow and names the pair's overload method, as `width(self)` in `trait Solid comprises { Brick }` (R-815's notes; `compile-ladder/climb-batch-35/REPAIR-gate.md`, "Deviations from the ruling", 4). By that report's reading, the one library's `QQ` methods that call `numerator` or `denominator` on `self` load, and would meet the same once called.
 
 You make each call name a method that the class holds.
 
 **The decisions this rung builds.** None names the mechanism. Section 3's forks M1 and M2.
 
 **What you build, in order.**
-1. **The tests first.** Promote `compiler_tests/XXXVarFieldAssignedSubtypeRun` and `XXXFunctionalMethodComprisedObject`, each a run test whose link test is plain. Add to the first row 1053's second form, `c.r := self`. Add to `compiler_tests/ComprisesSelfAbstractFunctionalMethodCall`, row 1100's plain test, the value of its getter `total`, which calls the four functional methods on `self`: `s.total` is 4321. Seen failing on the base through `junit.sh`, as the promoted tests print it, each run after its `REACHED`: 'NoSuchMethodError: ... FVoid VarFieldAssignedSubtypeRun$Cell.t(VarFieldAssignedSubtypeRun$High)' and 'NoSuchMethodError: ... FZZ32 FunctionalMethodComprisedObject.\=num{...}' (PRB section 2 has the same under the planner's names). The first run stops at `c.t := High`, before the second form; that form, run alone in a program of its own, dies 'NoSuchMethodError: ... FVoid <its component>$Cell.r(<its component>$Q)'. The getter's value dies 'NoSuchMethodError: ... FZZ32 ComprisesSelfAbstractFunctionalMethodCall.\=width{...}'. The last two were run on `0a83a70498` before the launch, as copies under other names.
-2. **Row 1053** (fork M1), then **row 815** (fork M2), in both its forms: find where the call is emitted, and where the component's class gets its overload methods. Each test passes, with the verifier on.
-3. **Your own tests, and the compiler track's tests of fields and of functional methods,** in one JVM. Then **`ant testOneLibrary`** once, at the end, on your final code: run 1's first gate turned red in that track and no rung had run it, and the one library's `QQ` and `Ratio` are row 815's library instance. Leave the other tracks to the gate.
+1. **The tests first.** Promote `compiler_tests/XXXVarFieldAssignedSubtypeRun` and `XXXFunctionalMethodComprisedObject`, each a run test whose link test is plain. Add to the first R-1053's second form, `c.r := self`. Add to `compiler_tests/ComprisesSelfAbstractFunctionalMethodCall`, R-1100's plain test, the value of its getter `total`, which calls the four functional methods on `self`: `s.total` is 4321. Seen failing on the base through `junit.sh`, as the promoted tests print it, each run after its `REACHED`: 'NoSuchMethodError: ... FVoid VarFieldAssignedSubtypeRun$Cell.t(VarFieldAssignedSubtypeRun$High)' and 'NoSuchMethodError: ... FZZ32 FunctionalMethodComprisedObject.\=num{...}' (PRB section 2 has the same under the planner's names). The first run stops at `c.t := High`, before the second form; that form, run alone in a program of its own, dies 'NoSuchMethodError: ... FVoid <its component>$Cell.r(<its component>$Q)'. The getter's value dies 'NoSuchMethodError: ... FZZ32 ComprisesSelfAbstractFunctionalMethodCall.\=width{...}'. The last two were run on `0a83a70498` before the launch, as copies under other names.
+2. **R-1053** (fork M1), then **R-815** (fork M2), in both its forms: find where the call is emitted, and where the component's class gets its overload methods. Each test passes, with the verifier on.
+3. **Your own tests, and the compiler track's tests of fields and of functional methods,** in one JVM. Then **`ant testOneLibrary`** once, at the end, on your final code: run 1's first gate turned red in that track and no rung had run it, and the one library's `QQ` and `Ratio` are R-815's library instance. Leave the other tracks to the gate.
 
 **The stages.** None. List your files (`STAGE_BLIND`).
 
-**Rows.** Close 1053 and 815. Row 1112, the checker's choice at the tie that `self`'s type makes in such a trait, stays open: its fix is in the checker (`scala_src/typechecker/impls/Functionals.scala:1103-1134`), which this rung does not edit.
+**Rows.** Close 1053 and 815. R-1112, the checker's choice at the tie that `self`'s type makes in such a trait, stays open: its fix is in the checker (`scala_src/typechecker/impls/Functionals.scala:1103-1134`), which this rung does not edit.
 
 **Specification.** `grep -rn '~1053\|~815' Specification --include=*.tex` prints nothing on the base. List any sentence that your change makes false, or none.
 
@@ -687,7 +687,7 @@ You make each call name a method that the class holds.
 
 The planner's brief, piece by piece, with its home here.
 
-- **Row 960, which the curator named:** rung R.
+- **R-960, which the curator named:** rung R.
 - **The low-hanging fruit of the inventory's group (a), by coherence, then by cost:** rungs W, S, O and A in run 1; E, L and M in run 2.
 - **The checks of each fix first:** `plan-35/probes/fixes-35.md`, sections 1 to 4; the three that moved to group (b), section 5.
 - **The skill passages that go:** section 6, "For the skill writer".
@@ -698,16 +698,16 @@ The planner's brief, piece by piece, with its home here.
 
 `compile-ladder/plan-35/probes/fixes-35.md` holds the runs with their commands and output: walk on the base (section 1), compiled on the base (section 2), the override modifier let through (section 3), the logical equivalence in the one library with microGPT's quick pair (section 4), what the checks moved (section 5), the disk (section 6), and the ledger (section 7). Its programs are in `programs/tests/` and `programs/compiler_tests/`.
 
-**Not run:** a gate stage, a whole suite, a timing; the compiled form of rows 1058 and 1057 and walk's form of rows 573, 1038 and 650, which their rows state.
+**Not run:** a gate stage, a whole suite, a timing; the compiled form of R-1058 and R-1057 and walk's form of R-573, R-1038 and R-650, which their rows state.
 
 ### Rows filed by plan
 
-None new. Notes, with `ledger.py note`: row 960, the compiled reproduction; row 650, the second wall. Row 184's notes have 13 characters left, so its facts go to rung E, which rewrites the row. A rung's new rows go in its `record.md` as `NEW-<rung>-<n>`.
+None new. Notes, with `ledger.py note`: R-960, the compiled reproduction; R-650, the second wall. R-184's notes have 13 characters left, so its facts go to rung E, which rewrites the row. A rung's new rows go in its `record.md` as `NEW-<rung>-<n>`.
 
 ### Left out, each with its home
 
-- Rows 964, 963 and 1044: section 2, "The forks that wait for you", items 3 and 6.
-- Row 1017: group (a), a later batch, with a count of the calls whose choice changes.
+- R-964, R-963 and R-1044: section 2, "The forks that wait for you", items 3 and 6.
+- R-1017: group (a), a later batch, with a count of the calls whose choice changes.
 - The rest of group (a): later batches. Walk's other load-check rows (779, 780, 787, 788, 539, 416, 697, 1049, 1044's sibling 785) are PLAN's walk rung on the load check (`PLAN.md:308-309`).
 - Group (c): with its road. The batch after keeps climb batch 34b's list (`reviews/batch-34b-review.md`, Part 5).
 
@@ -779,34 +779,34 @@ The comparands for run 1 are climb batch 34b's, in `compile-ladder/climb-batch-3
 
 New rows go into the ledger only through `ledger.py add`, by the gather.
 
-- **Run 1, closed:** 960 (R); 1 and 1026 (W), row 152's notes rewritten; 573 and 1038 (S); 650 and 653 (O); 1039 (A).
+- **Run 1, closed:** 960 (R); 1 and 1026 (W), R-152's notes rewritten; 573 and 1038 (S); 650 and 653 (O); 1039 (A).
 - **Run 2, closed:** 184, rewritten first (E); 1057, 1058 and 981 (L); 1053 and 815 (M).
 
 ### After the landing
 
-- **PLAN:** the lines that name these rows as waiting: item 96 of "Pavol's answers" (rows 573 and 1038, `PLAN.md:149`); the batch 31 lists' lines on rows 1039 (`:844`), 1053 (`:865`); batch 31b's on rows 1057 and 1058 (`:878`); batch 32's on row 1026 (`:828`); batch 30's on row 981 (`:808`); the climb batch 11 list's question on `override` (`:428`); and phase 5's line on the code generator's gaps, for rows 573 and 815 (`:118`). "Next" and the lines of climb batches 35 and 35b. After run 1's landing the plan's update (`9322330fa8`) moved the lines on rows 1053, 1057, 1058 and 981 to `PLAN-history.md` ("Climb batch 35's landing, 2026-11-23"), so after run 2 only phase 5's line on row 815 names one of its rows as waiting, now `PLAN.md:119`, beside "Next" and the lines of climb batch 35b.
-- **The review queue:** this record's forks as new items; items 558, 561, 540 (point 1), 576, 585 and 503 (its `comprises` form) built; items 592 and 462 gain rows 964 and 963 as fixes that follow their answers; item 564 gains that the batch left row 1044 for its answer.
+- **PLAN:** the lines that name these rows as waiting: item 96 of "Pavol's answers" (R-573 and R-1038, `PLAN.md:149`); the batch 31 lists' lines on R-1039 (`:844`), 1053 (`:865`); batch 31b's on R-1057 and R-1058 (`:878`); batch 32's on R-1026 (`:828`); batch 30's on R-981 (`:808`); the climb batch 11 list's question on `override` (`:428`); and phase 5's line on the code generator's gaps, for R-573 and R-815 (`:118`). "Next" and the lines of climb batches 35 and 35b. After run 1's landing the plan's update (`9322330fa8`) moved the lines on R-1053, R-1057, R-1058 and R-981 to `PLAN-history.md` ("Climb batch 35's landing, 2026-11-23"), so after run 2 only phase 5's line on R-815 names one of its rows as waiting, now `PLAN.md:119`, beside "Next" and the lines of climb batch 35b.
+- **The review queue:** this record's forks as new items; items 558, 561, 540 (point 1), 576, 585 and 503 (its `comprises` form) built; items 592 and 462 gain R-964 and R-963 as fixes that follow their answers; item 564 gains that the batch left R-1044 for its answer.
 - **The post-batch review** of each run.
 
 ### For the record-landing workflow
 
-No rung edits a FACTS or POSITIONS entry; in run 1 the gather rewrote P-174's last sentence with `record.py` when row 960 closed (`POSITIONS-history.md`, P-174, 2026-11-23 12:12Z). After run 1, these are false or name a closed row as open:
+No rung edits a FACTS or POSITIONS entry; in run 1 the gather rewrote P-174's last sentence with `record.py` when R-960 closed (`POSITIONS-history.md`, P-174, 2026-11-23 12:12Z). After run 1, these are false or name a closed row as open:
 
-- **F-363:** "`x[5]^2` or `B.f()[5]^2`, compiles (F-387) and fails under walk (row 1)" (W).
-- **F-387:** "Walk still fails on these forms (row 1), so a program for both paths writes `(x[5])^2`" (W).
-- **F-369:** "Under walk the same right side runs once for each name and once more (row 1026)" (W).
-- **F-372:** "`mark(1, Pq)` gives 3 where walk gives 1 (rows 1038 and 573)" (S).
-- **F-88:** "The code generator refuses `override` (row 650)" (O).
-- **F-315:** "and the `override` modifier (row 650) are still refused" (O).
-- **F-292:** "since under `Any` its override overrides nothing (row 653)": the test's reason stays, but the checker now refuses such an override (O).
-- **F-373:** "an exit out of an `atomic` block loses the block's writes (row 1039)" (A).
+- **F-363:** "`x[5]^2` or `B.f()[5]^2`, compiles (F-387) and fails under walk (R-1)" (W).
+- **F-387:** "Walk still fails on these forms (R-1), so a program for both paths writes `(x[5])^2`" (W).
+- **F-369:** "Under walk the same right side runs once for each name and once more (R-1026)" (W).
+- **F-372:** "`mark(1, Pq)` gives 3 where walk gives 1 (R-1038 and R-573)" (S).
+- **F-88:** "The code generator refuses `override` (R-650)" (O).
+- **F-315:** "and the `override` modifier (R-650) are still refused" (O).
+- **F-292:** "since under `Any` its override overrides nothing (R-653)": the test's reason stays, but the checker now refuses such an override (O).
+- **F-373:** "an exit out of an `atomic` block loses the block's writes (R-1039)" (A).
 
 After run 2:
 
-- **F-257:** "rows 539, 779 and 1058 hold valid pairs that walk refuses" (L).
-- **F-341:** "one in a `comprises` clause loads (row 981)" (L).
-- **F-377:** the run-time failure of an assignment to a `var` field of a value of a strict subtype (row 1053) (M).
-- **P-174:** "Row 981 holds where the tree departs: walk running a numeral type written in a `comprises` clause.", and the "too" of the sentence after it, "The tree departs too, with no row, where ..." (L). Rung L quotes both in its report; the record-landing brings P-174 in line, as run 1's did on 2026-11-23 at 16:08Z, and the coordinator names the change to the curator.
+- **F-257:** "R-539, R-779 and R-1058 hold valid pairs that walk refuses" (L).
+- **F-341:** "one in a `comprises` clause loads (R-981)" (L).
+- **F-377:** the run-time failure of an assignment to a `var` field of a value of a strict subtype (R-1053) (M).
+- **P-174:** "R-981 holds where the tree departs: walk running a numeral type written in a `comprises` clause.", and the "too" of the sentence after it, "The tree departs too, with no row, where ..." (L). Rung L quotes both in its report; the record-landing brings P-174 in line, as run 1's did on 2026-11-23 at 16:08Z, and the coordinator names the change to the curator.
 
 P-37 and P-180 stay true.
 
@@ -816,22 +816,22 @@ The batch writes no skill text. After each landing, the record-landing workflow'
 
 After run 1:
 
-- `references/interpreter.md:26` (a1): the bullet "A numeral with a radix point keeps only one of its leading zeros ... (ledger row 960)". Goes (R).
-- `references/tests-writing.md:34` (a39): "and `(x[5])^2`" and "and `x[5]^2` compiles, but under walk fails or gives the wrong element (ledger row 1)". Goes; `f(x)^T`'s refusal stays, the grammar's (F-363) (W).
-- `references/interpreter.md:35` (a35): the bullet "The right side of a top-level tuple binding runs once for each name and once more ... (ledger row 1026). Bind the call to one name ...". Goes; the lead-in at `:33` stays for rows 1024 and 1025 (W).
-- `references/compiler.md:157` (a77): the bullet "Where an object overloads an inherited functional method ... (ledger row 573) ... (ledger row 1038). Put `self` first in such overloads." Goes (S).
-- `references/revival-changes.md:32` (a50, a63): "Two departures: the checker accepts such an `override` (row 653), and the code generator refuses every `override` modifier, so a program that writes one does not compile (row 650)." Goes (O).
-- `references/compiler.md:89` (a63): "It refuses a function or method with a modifier other than `getter`, `setter`, `io`, `private`, `abstract` and `test`, such as `override` (ledger row 650)." Rewritten: `override` compiles (O).
-- `SKILL.md:126` (a41): "An `exit` out of an `atomic` block loses the block's writes, on both paths (ledger row 1039). Set a flag in the block, and exit after the block." Goes, or becomes the rule that an exit keeps the writes (A).
+- `references/interpreter.md:26` (a1): the bullet "A numeral with a radix point keeps only one of its leading zeros ... (ledger R-960)". Goes (R).
+- `references/tests-writing.md:34` (a39): "and `(x[5])^2`" and "and `x[5]^2` compiles, but under walk fails or gives the wrong element (ledger R-1)". Goes; `f(x)^T`'s refusal stays, the grammar's (F-363) (W).
+- `references/interpreter.md:35` (a35): the bullet "The right side of a top-level tuple binding runs once for each name and once more ... (ledger R-1026). Bind the call to one name ...". Goes; the lead-in at `:33` stays for R-1024 and R-1025 (W).
+- `references/compiler.md:157` (a77): the bullet "Where an object overloads an inherited functional method ... (ledger R-573) ... (ledger R-1038). Put `self` first in such overloads." Goes (S).
+- `references/revival-changes.md:32` (a50, a63): "Two departures: the checker accepts such an `override` (R-653), and the code generator refuses every `override` modifier, so a program that writes one does not compile (R-650)." Goes (O).
+- `references/compiler.md:89` (a63): "It refuses a function or method with a modifier other than `getter`, `setter`, `io`, `private`, `abstract` and `test`, such as `override` (ledger R-650)." Rewritten: `override` compiles (O).
+- `SKILL.md:126` (a41): "An `exit` out of an `atomic` block loses the block's writes, on both paths (ledger R-1039). Set a flag in the block, and exit after the block." Goes, or becomes the rule that an exit keeps the writes (A).
 
 After run 2, each now as on `main` at `3bd9664540`, where run 1's skill update moved all but the first (the line at `f4b33d0fad` in brackets):
 
-- `references/revival-changes.md:57` (a40): "The interpreter's library declares it for no type, and walk stops on it (row 184): write `a <-> b`." Rewritten: the one library declares `≡` and `≢` over two booleans (E).
+- `references/revival-changes.md:57` (a40): "The interpreter's library declares it for no type, and walk stops on it (R-184): write `a <-> b`." Rewritten: the one library declares `≡` and `≢` over two booleans (E).
 - `references/interpreter.md:82` (`:84`; a17): the bullet on two generic dotted methods that differ in their number of parameters, "Give the two methods two names." Goes (L).
-- `references/interpreter.md:80` (`:82`; a14): the bullet on a valid pair whose generic result is a tuple that holds its type parameter (row 1058). Goes (L).
-- `references/interpreter.md:29` (`:30`; a26): the bullet "A numeral type written in a `comprises` clause loads and runs ... (ledger row 981)". Goes (L).
+- `references/interpreter.md:80` (`:82`; a14): the bullet on a valid pair whose generic result is a tuple that holds its type parameter (R-1058). Goes (L).
+- `references/interpreter.md:29` (`:30`; a26): the bullet "A numeral type written in a `comprises` clause loads and runs ... (ledger R-981)". Goes (L).
 - `references/compiler.md:174` (`:177`; a82): the bullet on an assignment from outside an object to its `var` field, "Bind the value at the field's type first". Goes (M).
-- `references/compiler.md:172` (`:175`; a81): the bullet on a call of a functional method of an object that a `comprises` clause lists, "Call it through a value typed as the trait". Goes; the lead-in at `:171` stays for row 839 at `:173` (M).
+- `references/compiler.md:172` (`:175`; a81): the bullet on a call of a functional method of an object that a `comprises` clause lists, "Call it through a value typed as the trait". Goes; the lead-in at `:171` stays for R-839 at `:173` (M).
 
 ## 7. Files cited, with their links
 

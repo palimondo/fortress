@@ -49,4 +49,4 @@ The sentences of the comment that the batch's tests show:
 
 ## 5. The way back
 
-Restore the sixteen lines of section 2, put the 21 strings back on their glue classes (`Int$Eq` to `ZZ32$ToNN32`, `Int$ToString`), drop the loader's hook, and the compiled path again has no binding of the one library's natives that it can call (row 309). The alternative not taken in P-58, `import java` declarations written in the library, would need the comment to say that the library also binds natives that way, and walk's `import java` path, which five gaps stop (F-180).
+Restore the sixteen lines of section 2, put the 21 strings back on their glue classes (`Int$Eq` to `ZZ32$ToNN32`, `Int$ToString`), drop the loader's hook, and the compiled path again has no binding of the one library's natives that it can call (R-309). The alternative not taken in P-58, `import java` declarations written in the library, would need the comment to say that the library also binds natives that way, and walk's `import java` path, which five gaps stop (F-180).

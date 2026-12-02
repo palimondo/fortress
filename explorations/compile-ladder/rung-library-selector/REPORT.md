@@ -53,8 +53,8 @@ After `cleanCache`, `default_repository/caches-one/implementation.stamp` equals 
 The track's first tests:
 
 - `OneLibraryHalf.fss` and `.test`: probe Y's `Half.fss`, `q: QQ = 1/2` and `println(q)`, with `println("REACHED")` first; it compiles.
-- `OneLibraryPrintBig.fss` and `.test`: `run(): () = println(big(7))`. `big` is declared by the one library on each integer type (`Library/FortressLibrary.fsi:569`) and by no prelude file (row 349); it compiles.
-- `XXXOneLibraryRunHalf.test`: `tests=OneLibraryHalf`, `run`, `run_out_does_not_contain=REACHED`. The run dies at the first library class before `run()` prints: the one library has no jars (new row 1062; rows 874, 624 and 315).
+- `OneLibraryPrintBig.fss` and `.test`: `run(): () = println(big(7))`. `big` is declared by the one library on each integer type (`Library/FortressLibrary.fsi:569`) and by no prelude file (R-349); it compiles.
+- `XXXOneLibraryRunHalf.test`: `tests=OneLibraryHalf`, `run`, `run_out_does_not_contain=REACHED`. The run dies at the first library class before `run()` prints: the one library has no jars (new R-1062; R-874, R-624 and R-315).
 
 ## The tests: the failing run on the base, the passing run
 
@@ -101,7 +101,7 @@ Nothing: the specification names neither a selector nor a caches folder (the gre
 ## Programs run old against new
 
 - The three track tests, under the selection: old above (two refusals), new above (three green).
-- Probe Arr (`explorations/compile-ladder/plan-33/probes/programs/Arr.fss`, copied to the scratch), new only, under the selection, for row 1061, whose before is the planner's (PROBES.md, section 6):
+- Probe Arr (`explorations/compile-ladder/plan-33/probes/programs/Arr.fss`, copied to the scratch), new only, under the selection, for R-1061, whose before is the planner's (PROBES.md, section 6):
 
       FORTRESS_LIBRARY=one bin/fortress compile Arr.fss
       Exception in thread "main" java.lang.RuntimeException: Not in the trait table: Array1
@@ -126,7 +126,7 @@ No mark in a jar stops a wrong pairing (S3). Measured, from `ProjectFortress/`:
     FORTRESS_CACHES=X bin/fortress compile library_tests/Integer1.fss; FORTRESS_LIBRARY=one FORTRESS_CACHES=X bin/fortress run Integer1
       PASS                                                                                              rc=0
 
-So a program run against the other library's caches folder is not found ('Could not load P'); with one caches folder named for both, a prelude program runs under the selection as without it, since the run's class path differs only by the caches folder (no second set of classes, S5); and a one-library program dies at its first library class. The property `fortress.library` steers a JVM; the scripts read only the environment variable, so `-Dfortress.library=one` in `JAVA_FLAGS` gives the compile `caches-one` and the run's class path `caches` (the `expand` lines above): a run then finds no jar. Under the selection the compile of a program writes only its own jar; the one library has none (new row 1062).
+So a program run against the other library's caches folder is not found ('Could not load P'); with one caches folder named for both, a prelude program runs under the selection as without it, since the run's class path differs only by the caches folder (no second set of classes, S5); and a one-library program dies at its first library class. The property `fortress.library` steers a JVM; the scripts read only the environment variable, so `-Dfortress.library=one` in `JAVA_FLAGS` gives the compile `caches-one` and the run's class path `caches` (the `expand` lines above): a run then finds no jar. Under the selection the compile of a program writes only its own jar; the one library has none (new R-1062).
 
 ## The whole suites
 
@@ -206,12 +206,12 @@ The reserved point, a change of what a compiled-path command does without the se
 8. **Without the selection, `OneLibraryJUTest` is one failing test that names the selection.** Ways not taken: running the folder against the prelude, where each test fails as on the base ('QQ is undefined.'); an empty suite, which `gate_compare` reads as `EMPTY`, red.
 9. **The second test names `big`.** Ways not taken: `println()`, whose one-library declaration (`Library/FortressLibrary.fsi:2737`) the prelude has commented out (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:64`), a test whose difference is a call's arity; a type name such as `Char` or `Index`, which needs a binding beside the `println`.
 10. **The XXX run test checks `run_out_does_not_contain=REACHED`, the program printing `REACHED` first in `run()`** (`tests-writing.md`, "Writing an XXX test"). Way not taken: `run_err_contains` with today's missing class, which a fix of the first wall alone would turn red.
-11. **Row 1061 gets a note, not a test** (the brief: rung R of the next run writes it).
+11. **R-1061 gets a note, not a test** (the brief: rung R of the next run writes it).
 
 ## Defects and their homes
 
-- Row 1062, a program compiled under the selection does not run, since the one library has no jars: home 2, deferred, its answer settled (a program runs, `basic/programs.tex`, "Programs"); the gated `XXX` test `ProjectFortress/one_library_tests/XXXOneLibraryRunHalf.test`, and a new row that names it, since three rows (874, 624, 315) and F-352's second kind of walls stand behind it and none of them names the test.
-- Row 1061, reproduced on `main` under the selection (Arr above): its existing row, a note in `record.md`; rung R of the next run writes its test.
+- R-1062, a program compiled under the selection does not run, since the one library has no jars: home 2, deferred, its answer settled (a program runs, `basic/programs.tex`, "Programs"); the gated `XXX` test `ProjectFortress/one_library_tests/XXXOneLibraryRunHalf.test`, and a new row that names it, since three rows (R-874, R-624, R-315) and F-352's second kind of walls stand behind it and none of them names the test.
+- R-1061, reproduced on `main` under the selection (Arr above): its existing row, a note in `record.md`; rung R of the next run writes its test.
 
 ## Commands worked out
 

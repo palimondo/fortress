@@ -39,7 +39,7 @@ The gate's ladder regression compiles and runs the 85 files of the baseline's pa
 
 ## Probe 6. The rows that the batch rewrites, against `ledger.py`'s limits
 
-`ledger.py show N`, the row's length and its notes' (limits 1,200 and 700): 957, 994 and 510; 960, 803 and 350; 962, 1105 and 666; 963, 886 and 417; 966, 1026 and 563; 513, 1172 and 689. Rows 962 and 513 take no note: each is rewritten as a whole new line.
+`ledger.py show N`, the row's length and its notes' (limits 1,200 and 700): 957, 994 and 510; 960, 803 and 350; 962, 1105 and 666; 963, 886 and 417; 966, 1026 and 563; 513, 1172 and 689. R-962 and R-513 take no note: each is rewritten as a whole new line.
 
 ## Probe 7. The disk
 

@@ -61,10 +61,10 @@ F-175: rewritten
 `python3 /home/user/fortress/explorations/coordinator/tools/record-landing/../ledger-clarity/apply.py /home/user/fortress-landing-31/tmp/rows.oP4ltP --root /home/user/fortress-landing-31`, exit 0.
 
 ```
-row 112: rewritten (959 characters); its earlier line is in fortress-gap-ledger-history.md
-row 340: rewritten (1149 characters); its earlier line is in fortress-gap-ledger-history.md
-row 996: rewritten (955 characters); its earlier line is in fortress-gap-ledger-history.md
-row 1003: rewritten (1103 characters); its earlier line is in fortress-gap-ledger-history.md
+R-112: rewritten (959 characters); its earlier line is in fortress-gap-ledger-history.md
+R-340: rewritten (1149 characters); its earlier line is in fortress-gap-ledger-history.md
+R-996: rewritten (955 characters); its earlier line is in fortress-gap-ledger-history.md
+R-1003: rewritten (1103 characters); its earlier line is in fortress-gap-ledger-history.md
 apply.py: 4 changes
 
 ```

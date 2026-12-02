@@ -104,6 +104,6 @@ No file under `compiler_tests/`, `other_compiler_tests/`, `library_tests/` or `n
 
 ## Boundary
 
-Files changed by this rung: `Library/CompilerLibrary.fsi` and `Library/CompilerLibrary.fss` (the trait), `ProjectFortress/library_tests/HasRankRung2.fss` and `.test` (new), this directory, `explorations/fortress-gap-ledger.md` (notes on rows 71 and 288, neither closed), `explorations/coordinator/FACTS.md` (one line), `explorations/microgpt-run-c-handover.md` (one sentence). Nothing was committed or pushed.
+Files changed by this rung: `Library/CompilerLibrary.fsi` and `Library/CompilerLibrary.fss` (the trait), `ProjectFortress/library_tests/HasRankRung2.fss` and `.test` (new), this directory, `explorations/fortress-gap-ledger.md` (notes on R-71 and R-288, neither closed), `explorations/coordinator/FACTS.md` (one line), `explorations/microgpt-run-c-handover.md` (one sentence). Nothing was committed or pushed.
 
-Ledger row 71 ("`CompilerLibrary` has no `HasRank`, `LexicographicOrder`, `Maybe`") is the row this touches; the rung removes one of its three names and does not close it, so it takes a note and not a `fixed <hash>`. Row 288 names the same six `List.fsi` names and is likewise noted, not closed.
+Ledger R-71 ("`CompilerLibrary` has no `HasRank`, `LexicographicOrder`, `Maybe`") is the row this touches; the rung removes one of its three names and does not close it, so it takes a note and not a `fixed <hash>`. R-288 names the same six `List.fsi` names and is likewise noted, not closed.

@@ -33,7 +33,7 @@ Comparison of floating-point values by these four operators returns
 \TYP{Unordered}.
 ```
 
-and the callout `\revision{revival-nan-comparison}{...}` (`:292-300`), which quotes the original in prose, says that the text now gives the chapter on rational numbers' answers, which walk computes, and for floating-point values those of both paths; that both exception types stay declared and nothing throws them; and that walk still answers `true` for `0/0 <= 0/0` and `0/0 >= 0/0` (row 440).
+and the callout `\revision{revival-nan-comparison}{...}` (`:292-300`), which quotes the original in prose, says that the text now gives the chapter on rational numbers' answers, which walk computes, and for floating-point values those of both paths; that both exception types stay declared and nothing throws them; and that walk still answers `true` for `0/0 <= 0/0` and `0/0 >= 0/0` (R-440).
 
 "These four operators" are the paragraph's own `<`, `<=`, `>=` and `>` (`:281`). The rational sentence follows the chapter, `Specification/basic-lib/numbers.tex:372-378` ("for compatibility with floating-point arithmetic, 0/0 is unordered with respect to itself, and therefore these five comparison operators always return false if either argument is 0/0. The value -infinity is less than any finite rational value, and +infinity is greater than any finite rational value."), cited by `\secref{basic-rationals}` (`numbers.tex:17`). `CMP` is named for floats only, as the batch record's fork 5 gives the text; the rationals chapter gives `CMP` its own entry.
 
@@ -45,7 +45,7 @@ P-159 (POSITIONS.md, "A float compared with a NaN answers: `<`, `<=`, `>` and `>
 - The rationals chapter reads so (above); the comparison chapter's `Unordered` is the fourth value of `CMP` on a partial order (`Specification/advanced-lib/comparison.tex:119-124`); the overview's own `MAX` and `MIN` subsection answers a NaN with a value (`opr-overview.tex:246-250`).
 - The peers answer `false`: Java, Swift, Python's floats, Julia, Haskell (P-159).
 - A NaN test in software costs 15 to 20 percent of a comparison on unboxed doubles in Java (`explorations/perf-probes/nan-check-cost/REPORT.md:95`), noise on today's boxed compiled path; whether it stops vectorisation is open.
-- The rational twin: walk already gives what the chapter gives at 0/0 against a finite value and at the infinities ("-1/0 < 2 true, 2 < 1/0 true, 0/0 < 2 false, 2 >= 0/0 false, 0/0 CMP 2 Unordered", review section 2.4), except at 0/0 against itself (row 440).
+- The rational twin: walk already gives what the chapter gives at 0/0 against a finite value and at the infinities ("-1/0 < 2 true, 2 < 1/0 true, 0/0 < 2 false, 2 >= 0/0 false, 0/0 CMP 2 Unordered", review section 2.4), except at 0/0 against itself (R-440).
 
 The tests that guard the stated values: `ProjectFortress/tests/ComparisonAtNaNWalk.fss` (walk, `RR64`, `RR32`, `QQ`), and the NaN asserts in `ProjectFortress/compiler_tests/NativeHelperFamilyFloatCompiled.fss` and `NativeHelperFamilyRR32Compiled.fss` (the helpers `doubleLT` to `doubleGE` and `floatLT` to `floatGE`).
 

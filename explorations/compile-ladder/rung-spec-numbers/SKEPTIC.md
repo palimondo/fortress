@@ -1,6 +1,6 @@
 # Skeptic, rung T (`rung-spec-numbers`): the second judgement
 
-*Row numbers, noted at the merged-diff review of climb batch 6: the rows 431, 432, 433 and 434 this file cites are rung T's provisional numbers, which the gather opened as ledger rows 440, 441, 442 and 443 in that order; the ledger's rows 431-434 are rung F's (`explorations/compile-ladder/climb-batch-6/RECORD.md`, "Final row numbers").*
+*Row numbers, noted at the merged-diff review of climb batch 6: the R-431, R-432, R-433 and R-434 this file cites are rung T's provisional numbers, which the gather opened as ledger R-440, R-441, R-442 and R-443 in that order; the ledger's R-431, R-432, R-433, R-434 are rung F's (`explorations/compile-ladder/climb-batch-6/RECORD.md`, "Final row numbers").*
 
 **Verdict: approved, with two required corrections.** The repair round fixes both grounds of the first refusal. The four method-entry originals are now quoted byte for byte, and the reductions callout is scoped to what was measured. The judge's other steps are carried out as instructed. One sentence the repair round wrote is false as written. That is the last clause of the coercion callout (`Specification/basic/conversions-coercions.tex:86-88`), which says the compiled path converts "each" integer type to ℝ64 explicitly, but three of its integer types have no conversion into ℝ64 at all (correction 1). It is one clause of a non-normative callout, and the gather rebuilds the PDF on the merged tree anyway, so it is a correction and not a second refusal. No stop the batch record's intro reserves for Pavol is met.
 
@@ -64,7 +64,7 @@ The rung is prose, so no test goes red. The batch record's rule for T ("How it i
   - The rebuilt text prints the four signatures as lines (`opr /(self, other : Q): Q∗`, `opr CMP(self, other : Q): TotalComparison`, `opr |self| : N`, `lowBits(self, k: IndexInt): N`).
 
 **Steps 4 and 5, the reductions callout (`Specification/basic/expressions/reductions.tex:27-44`) and I.1.16 (`changes.tex:985-1016`).**
-- The checker clause is scoped to "the compiled type checker when it checks the libraries this specification describes", which is what row 425 measured, on a library copy.
+- The checker clause is scoped to "the compiled type checker when it checks the libraries this specification describes", which is what R-425 measured, on a library copy.
 - The added sentence is true on the compiled path as it runs, and my probes extend the first judgement's `SUM` measurement to the other operator and to a non-integer body:
   - `BIG MAX[\ZZ32\][j <- 0#4] j` is refused, "Wrong number or kind of static arguments for function: BIG MAX" (`Sk2MaxTyped.t1.txt`);
   - `BIG MAX[j <- 0#4] j` runs, giving 3 on both paths (`Sk2MaxClause.t1.txt`);
@@ -103,7 +103,7 @@ The rung is prose, so no test goes red. The batch record's rule for T ("How it i
 
 ## 3. The precedent search
 
-Rung S's S1 form is followed, as the first judgement found. The local redefinition of `\Method` has no precedent in Appendix I; it is disclosed as decision 14, with the two alternatives it rejects. Rows 314 and 316 are the right precedent for row 433 (prelude gaps kept as rows), and row 317 for the fourth-case rows.
+Rung S's S1 form is followed, as the first judgement found. The local redefinition of `\Method` has no precedent in Appendix I; it is disclosed as decision 14, with the two alternatives it rejects. R-314 and R-316 are the right precedent for R-433 (prelude gaps kept as rows), and R-317 for the fourth-case rows.
 
 ## 4. The test
 
@@ -123,10 +123,10 @@ I re-ran it over `ProjectFortress/tests`, `compiler_tests`, `library_tests`, `Pr
   - `opr-overview.tex:166`;
   - `RatValues.walk.txt:3-10`.
   - "Quote every original" is true after the repair. The sentence "the gather checked the chapters against the landed library and rebuilt the PDF on the merged tree" is the gather's to make true.
-- **Row 431** is true as written: `SkRatSpec.t1.txt:21-22`, `RatValues.walk.txt:8-9`, `Library/FortressLibrary.fss:215-219`, `:533`; `numbers.tex:355-359`, where the five operators include `=` (`:351-352`), and `:365-369`.
-- **Rows 432, 433 and 434** are true as written. I recommend two additions below, to 432 and 433.
+- **R-431** is true as written: `SkRatSpec.t1.txt:21-22`, `RatValues.walk.txt:8-9`, `Library/FortressLibrary.fss:215-219`, `:533`; `numbers.tex:355-359`, where the five operators include `=` (`:351-352`), and `:365-369`.
+- **R-432, R-433 and R-434** are true as written. I recommend two additions below, to 432 and 433.
 - **Numbering.** Nothing is renumbered, and the provisional numbers are marked as the gather's.
-- **The notes** to rows 404, 424 and 425 and to worklist item 12 are as the first judgement found, plus the scope sentence.
+- **The notes** to R-404, R-424 and R-425 and to worklist item 12 are as the first judgement found, plus the scope sentence.
 
 ## 7. The defect homes
 
@@ -138,10 +138,10 @@ This is a prose rung, so for a text repair "the assertion in the rung's gated te
 | The unscoped reductions callout (first refusal, b) | 1, repaired | `reductions.tex:27-44`, `changes.tex:985-1016`; `Sk2MaxTyped`, `Sk2MaxClause`, `Sk2SumFloat` |
 | The `opr-overview` citations; Example 1; the decision record's section 6; the report's section 10 | 1, repaired | as the worker lists |
 | "There each converts to ℝ64 only explicitly" (this judgement) | 1, by correction 1 at the commit stage, checked in the gather's rebuilt text | `conversions-coercions.tex:86-88`; `Sk2Z64AsRR64.t1.txt` |
-| `0/0 = 0/0`, `0/0 CMP 0/0` under walk | fourth case, row 431 with its owed `XXX` test | `record.md` |
-| The negative power | 3: the specification is silent after the revision (the callout at `basic-integers.tex:286-291` says "This chapter does not give it"), captures committed | row 432; my `Sk2PowNegEdge.t1.txt` adds its edges (recommended) |
-| The compiled prelude's missing conversions and checks | fourth case, row 433 | my `Sk2FloatParam`, `Sk2IntDiv`, `Sk2Z64AsRR64` add three faces (recommended) |
-| Walk's numeral narrowing | fourth case, row 434 with its owed `XXX` walk test | `record.md` |
+| `0/0 = 0/0`, `0/0 CMP 0/0` under walk | fourth case, R-431 with its owed `XXX` test | `record.md` |
+| The negative power | 3: the specification is silent after the revision (the callout at `basic-integers.tex:286-291` says "This chapter does not give it"), captures committed | R-432; my `Sk2PowNegEdge.t1.txt` adds its edges (recommended) |
+| The compiled prelude's missing conversions and checks | fourth case, R-433 | my `Sk2FloatParam`, `Sk2IntDiv`, `Sk2Z64AsRR64` add three faces (recommended) |
+| Walk's numeral narrowing | fourth case, R-434 with its owed `XXX` walk test | `record.md` |
 | No spelling for an explicit conversion into ℝ64 on the base one library | the gather's statement 11 (`decision-record.md` section 6); a row only if the landed api declares none | `Sk2Z64AsFloat.t1.txt`, `Sk2Z32AsRR64.t1.txt` (recommended row, conditional) |
 
 ## 8. The count
@@ -158,15 +158,15 @@ There is no count table. The rung names none and declares 125 "by construction, 
 
 | Probe | Walk | Compiled | The revised text | Outcome (rule 4) |
 |---|---|---|---|---|
-| `Sk2FloatParam`: `half(x: RR64)` called with `3` and `3000000000` (Example 1's own form, a parameter) | `1.5`, `1.5E9` (on the base the `Long` passes by the nested subtyping) | refused twice, "RR64->RR64 is not applicable to an argument of type IntLiteral" | a numeral may be used for any floating-point parameter (`conversions-coercions.tex:158-159`, answer 8) | The specification settles it against the compiled side: its prelude, row 433 (fourth case, closed by the switch-over). |
+| `Sk2FloatParam`: `half(x: RR64)` called with `3` and `3000000000` (Example 1's own form, a parameter) | `1.5`, `1.5E9` (on the base the `Long` passes by the nested subtyping) | refused twice, "RR64->RR64 is not applicable to an argument of type IntLiteral" | a numeral may be used for any floating-point parameter (`conversions-coercions.tex:158-159`, answer 8) | The specification settles it against the compiled side: its prelude, R-433 (fourth case, closed by the switch-over). |
 | `Sk2Z32AsRR64`: `z.asRR64() / 2.0` for a `ZZ32` | refused, "Cannot find definition for method asRR64 given receiver 3: ZZ32" | `1.5` | a conversion into ℝ64 other than the coercions is explicit; no function named | Silent on the name. The one library has no `asRR64`; the gather's statement 11. |
-| `Sk2Z64AsRR64`: `w.asRR64() / 2.0` for a `ZZ64` | refused (walk holds `5` as a `ZZ32`, the row-146 mechanism) | refused, "No such method ZZ64.asRR64." | explicit | Correction 1: the compiled path has no conversion from `ZZ64` at all. |
+| `Sk2Z64AsRR64`: `w.asRR64() / 2.0` for a `ZZ64` | refused (walk holds `5` as a `ZZ32`, the R-146 mechanism) | refused, "No such method ZZ64.asRR64." | explicit | Correction 1: the compiled path has no conversion from `ZZ64` at all. |
 | `Sk2Z64AsFloat`: `asFloat(w) / 2.0` | refused, "Variable asFloat is not defined." (`asFloat` is declared in `Library/FortressLibrary.fss:358`, not in the api) | the same refusal | explicit | Silent on the name. On the base no path gives a program a way to write the conversion from ℤ64; the gather's statement 11. |
 | `Sk2MaxTyped`: `BIG MAX[\ZZ32\][j <- 0#4] j` | `3` | refused, "Wrong number or kind of static arguments for function: BIG MAX" | the callout: a written static argument is refused there | Agrees with the callout. |
 | `Sk2MaxClause`: `BIG MAX[j <- 0#4] j` | `3` | `3` | the clause form runs unwritten there | Agree. |
 | `Sk2SumFloat`: `SUM[j <- 0#4] 0.5` | `2.0` | refused, `__generate` "ZZ32->ZZ32 is not applicable to an argument of type FloatLiteral" | "range over ℤ32 only" | Agrees with the callout. The specification's type-directed desugaring (`Specification/advanced/parallelism-locality/defining-generators.tex:147-157`) settles it for walk; the compiled side is its prelude, closed by the switch-over. |
-| `Sk2PowNegEdge`: `(-2)^(-1)`, `2^(-2)`, `0^(-1)`, `ZZ32` operands | `-0.5`, `0.25`, `Infinity` | `0`, `0`, then a raw `java.lang.RuntimeException: Overflow Error:` from `simpleIntArith.intExp` | nothing (the Working Draft: −1/2, 1/4, and 1/0 by ℚ's `^`) | Silent after the revision: home 3, row 432 (recommended addition). |
-| `Sk2IntDiv`: `7/2`, `ZZ32` operands | `7/2` | refused, "(RR64, RR64)->RR64 is not applicable to an argument of type (ZZ32, ZZ32)" | ℤ's `/` returns ℚ; an integer quotient is rational (`Specification/basic/expressions/literals.tex:151-159`) | Settled against the compiled side, which has no `/` on `ZZ32` and no ℚ: row 433 (recommended addition). |
+| `Sk2PowNegEdge`: `(-2)^(-1)`, `2^(-2)`, `0^(-1)`, `ZZ32` operands | `-0.5`, `0.25`, `Infinity` | `0`, `0`, then a raw `java.lang.RuntimeException: Overflow Error:` from `simpleIntArith.intExp` | nothing (the Working Draft: −1/2, 1/4, and 1/0 by ℚ's `^`) | Silent after the revision: home 3, R-432 (recommended addition). |
+| `Sk2IntDiv`: `7/2`, `ZZ32` operands | `7/2` | refused, "(RR64, RR64)->RR64 is not applicable to an argument of type (ZZ32, ZZ32)" | ℤ's `/` returns ℚ; an integer quotient is rational (`Specification/basic/expressions/literals.tex:151-159`) | Settled against the compiled side, which has no `/` on `ZZ32` and no ℚ: R-433 (recommended addition). |
 
 **The compiled power's mechanism.**
 - The prelude's `ZZ32` `^` is `jIntExp` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:744`).
@@ -183,7 +183,7 @@ For the second, the value each path gives is now measured:
 - walk quietly gives an ℝ64: 0.5, −0.5, 0.25, and ∞ for `0^(-1)`;
 - the compiled path quietly gives 0 for every such power of a base other than 0 and ±1, and fails loudly for `0^(-1)` with a raw Java `RuntimeException` rather than a Fortress exception.
 
-The quiet compiled 0 is the costly one. It matches no source (row 432), and the next person to meet it gets a number instead of an error. It goes to Pavol with row 432.
+The quiet compiled 0 is the costly one. It matches no source (R-432), and the next person to meet it gets a number instead of an error. It goes to Pavol with R-432.
 
 ## Stops
 
@@ -211,11 +211,11 @@ The negative power meets T's own section stop ("A passage whose new text neither
 
 The gather opens or refuses each in one sentence.
 
-- **Row 432, append.**
+- **R-432, append.**
   - "Measured further by rung T's second skeptic: with `ZZ32` operands, `(-2)^(-1)` and `2^(-2)` are `-0.5` and `0.25` under walk and `0` and `0` on the compiled path.
   - `0^(-1)` is `Infinity` under walk and a raw `java.lang.RuntimeException: Overflow Error:` on the compiled path (`compile-ladder/rung-spec-numbers/probes/skeptic/Sk2PowNegEdge.fss` with `Sk2PowNegEdge.t1.txt`).
   - The compiled `ZZ32` `^` is `jIntExp` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:744`), which casts `Math.pow` to `int` and throws only above `Integer.MAX_VALUE` (`ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleIntArith.java:400-405`). So every negative power of a base other than 0 and ±1 is a quiet 0, and a zero base fails with a Java exception, not a Fortress one."
-- **Row 433, append.**
+- **R-433, append.**
   - "Three more faces, measured by rung T's second skeptic:
     - Example 1's own form, a numeral for an `RR64` parameter, is refused: `half(3)` gives 'RR64->RR64 is not applicable to an argument of type IntLiteral' (`compile-ladder/rung-spec-numbers/probes/skeptic/Sk2FloatParam.t1.txt`).
     - The prelude declares no `/` on `ZZ32`, so `7/2` is refused, '(RR64, RR64)->RR64 is not applicable to an argument of type (ZZ32, ZZ32)', where the chapters give ℤ's `/` a ℚ result and `Specification/basic/expressions/literals.tex:151-159` makes an integer quotient rational (`Sk2IntDiv.t1.txt`).
@@ -240,7 +240,7 @@ The first judgement follows, word for word as committed at `1c9f12c72`.
 
 # Skeptic, rung T (`rung-spec-numbers`), first judgement
 
-**Verdict: refused.** The one thing that must change: the revised text must be true as written about the original and about both implementations. Two places are not. (a) Appendix I says the method entries carried the listing's signatures (`Specification/appendices/changes.tex:730-731`, `:810-811`) and quotes none of them, but four entries carried other types: `Specification-1.0-frozen/basic-lib/numbers.tex:339` (division returning ℚ\*), `:387` (`CMP` taking ℚ), `Specification-1.0-frozen/basic-lib/basic-integers.tex:622` (absolute value returning ℕ) and `:816` (`lowBits` returning ℕ, where the listing already said ℤ). Those four originals are nowhere readable in the revised document, against the brief's "Every original stays readable in Appendix I, verbatim" and the FACTS line the rung proposes. (b) The reductions callout (`Specification/basic/expressions/reductions.tex:27-38`, with I.1.16 at `changes.tex:967-969`) says the compiled type checker takes `BottomType` for an unfixed element type and advises writing `SUM[\ZZ32\][j <- 0#i]`. The compiled path refuses that spelling today ("Wrong number or kind of static arguments for function: BIG +", `probes/skeptic/SkSumClauseTyped.t1.txt`, `.t4.txt`) and runs the unwritten one (`probes/skeptic/SkSumClause.t1.txt`). Rows 424 and 425 were measured on the one library, 425 through the checker on a library copy, not on the compiled path as it runs programs. The other required corrections below are the checklist for the repair round.
+**Verdict: refused.** The one thing that must change: the revised text must be true as written about the original and about both implementations. Two places are not. (a) Appendix I says the method entries carried the listing's signatures (`Specification/appendices/changes.tex:730-731`, `:810-811`) and quotes none of them, but four entries carried other types: `Specification-1.0-frozen/basic-lib/numbers.tex:339` (division returning ℚ\*), `:387` (`CMP` taking ℚ), `Specification-1.0-frozen/basic-lib/basic-integers.tex:622` (absolute value returning ℕ) and `:816` (`lowBits` returning ℕ, where the listing already said ℤ). Those four originals are nowhere readable in the revised document, against the brief's "Every original stays readable in Appendix I, verbatim" and the FACTS line the rung proposes. (b) The reductions callout (`Specification/basic/expressions/reductions.tex:27-38`, with I.1.16 at `changes.tex:967-969`) says the compiled type checker takes `BottomType` for an unfixed element type and advises writing `SUM[\ZZ32\][j <- 0#i]`. The compiled path refuses that spelling today ("Wrong number or kind of static arguments for function: BIG +", `probes/skeptic/SkSumClauseTyped.t1.txt`, `.t4.txt`) and runs the unwritten one (`probes/skeptic/SkSumClause.t1.txt`). R-424 and R-425 were measured on the one library, 425 through the checker on a library copy, not on the compiled path as it runs programs. The other required corrections below are the checklist for the repair round.
 
 Base `e5414f5bf`; branch tip `265c85eae`; worktree `/home/user/fortress-numbers`. The branch carried the worker's seven commits and a clean tree. I re-ran the build and the quote comparison myself and did not rely on the worker's logs.
 
@@ -307,8 +307,8 @@ The names the chapters drop (`QQ_star`, `QQ_splat`, `ZZ_star`, the `_LT`/`_LE`/`
 - The FACTS line cites `opr-overview.tex:182-183` for the rational division sentence, which is at `:166`.
 - The FACTS line says the entries "quote every original". That is false until correction 1 is made.
 - The handover line omits the negative-power question.
-- The ledger notes for rows 404, 424 and 425 and worklist item 12 are correct as written, and nothing is renumbered.
-- Row 431 is true as written (`probes/examples/RatValues.walk.txt:8-9`; the specification's `numbers.tex:355-359`; the fix sites `FortressLibrary.fss:534-535`, `:547-556`, `:593-596`). It omits the `CMP` face of the same defect: `0/0 CMP 0/0` is `EqualTo` (`probes/skeptic/SkRatSpec.t1.txt`), where `CMP` should answer `Unordered` for an unordered pair.
+- The ledger notes for R-404, R-424 and R-425 and worklist item 12 are correct as written, and nothing is renumbered.
+- R-431 is true as written (`probes/examples/RatValues.walk.txt:8-9`; the specification's `numbers.tex:355-359`; the fix sites `FortressLibrary.fss:534-535`, `:547-556`, `:593-596`). It omits the `CMP` face of the same defect: `0/0 CMP 0/0` is `EqualTo` (`probes/skeptic/SkRatSpec.t1.txt`), where `CMP` should answer `Unordered` for an unordered pair.
 
 ## 7. Defect homes
 
@@ -316,7 +316,7 @@ This is a prose rung, so home 1's "assertion in the rung's gated test" has no ca
 
 - **The two refusal items, and corrections 2-4.** They are defects of the rung's own text, repaired in the repair round and checked in the rebuilt text by the second skeptic.
 - **ℤ `^` with a negative power.** After the revision the specification is silent on it, and the original's answer, 1/2, came only through the nesting that route A removes. So it goes to home 3: my captures `probes/skeptic/SkIntPowerNeg.t1.txt` and `SkIntPowerType.t1.txt`, and a ledger row (recommended below). It also goes to Pavol as an unsettled passage, since the rung may not choose.
-- **`0/0 CMP 0/0`.** It is row 431's defect and belongs in that row's text.
+- **`0/0 CMP 0/0`.** It is R-431's defect and belongs in that row's text.
 - **The compiled prelude's missing declarations.** It lacks ℝ64 from ℤ32 and from numerals, ℤ64 from ℕ32, and `check`/`check_star` (`probes/skeptic/SkIntFloat.t1.txt`, `SkNumeralFloat.t1.txt`, `SkNN32Wide.t1.txt`, `SkRRCheck.t1.txt`). The revised chapters settle these. The prelude takes no new declaration before the switch-over (`POSITIONS.md:46`), which replaces it, and this rung may add no test. That is the fourth case, with a recommended row.
 
 ## 8. The count
@@ -338,17 +338,17 @@ Every probe below is my own, under `probes/skeptic/`. Each one ran under walk (`
 | `SkIntFloat`: ℤ32 bound to ℝ64 | `3` (the Int, unconverted) | refused, "Right-hand side has type ZZ32, but declared type is RR64" | coercion, 3.0 | Both paths differ on the base. Walk's side is F's group 2. The compiled side is the prelude's, closed at the switch-over (recommended row). |
 | `SkNumeralFloat`: numerals 3 and 3000000000 bound to ℝ64 | `3`, `3000000000` | both refused ("IntLiteral") | 3.0; the large numeral is not coerced | Correction 5 (Example 1). |
 | `SkWideFloat`: ℤ64 bound to ℝ64 | `5` | refused | explicit only | Compiled agrees with the text. Walk's side is F's. |
-| `SkNarrowWide`: ℤ32 max bound to ℤ64, plus 1 | `-2147483648` | `2147483648` | 2147483648 (ℤ64 from ℤ32; also the coercion chapter's own ℤ32/ℤ64/ℤ128 example) | The specification settles against walk. It is row 146's mechanism with a variable (row 19), and F's group 2 repairs it. |
+| `SkNarrowWide`: ℤ32 max bound to ℤ64, plus 1 | `-2147483648` | `2147483648` | 2147483648 (ℤ64 from ℤ32; also the coercion chapter's own ℤ32/ℤ64/ℤ128 example) | The specification settles against walk. It is R-146's mechanism with a variable (R-19), and F's group 2 repairs it. |
 | `SkNN32Wide`: ℕ32 7 bound to ℤ64 | refused at `n: NN32 = 7`, "RHS expression type Int is not assignable to LHS type NN32" | numeral accepted; `l: ZZ64 = n` refused | 7 | Both paths differ. F declares the pair. The prelude lacks it (`CompilerBuiltin.fsi:147-149`; `CLIMB-BATCH-6.md` section 1). |
 | `SkIntPower`: `2^3` | `8` | `8` | ℤ | Agree. |
 | `SkIntPowerNeg`, `SkIntPowerType`: `2^(-1)` | `0.5`, an ℝ64 at run time | `0`, a ℤ32 (the ℝ64 `typecase` clause is "unreachable") | nothing (the original: 1/2) | Disagree. Rule 4: the revised specification is silent, so home 3 and a question for Pavol. The compiled `0` is wrong under every reading. |
-| `SkIntDivZero`: `1 DIV 0` | raw `java.lang.ArithmeticException` | `DivisionByZero` | throws | Both are loud. Walk's side is row 336. |
+| `SkIntDivZero`: `1 DIV 0` | raw `java.lang.ArithmeticException` | `DivisionByZero` | throws | Both are loud. Walk's side is R-336. |
 | `SkIntCmp` | `LessThan`, `EqualTo` | same | `TotalComparison` | Agree. |
 | `SkRRCheck`: `check`/`check_star` on ℝ64 | `Nothing`, `Just(Infinity)`, `Nothing`, `Just(2.5)` | refused, "RR64 has no getter called check" (×4) | as walk (`numbers.tex:51-65`) | Walk agrees. The prelude lacks the getters (recommended row). |
-| `SkSumClause`: `SUM[j <- 0#4] j`, at 1 and 4 threads | `6` | `6` | write the static argument | Runs on both paths on the base. On the merged tree walk refuses it (row 424). |
+| `SkSumClause`: `SUM[j <- 0#4] j`, at 1 and 4 threads | `6` | `6` | write the static argument | Runs on both paths on the base. On the merged tree walk refuses it (R-424). |
 | `SkSumClauseTyped`: `SUM[\ZZ32\][j <- 0#4] j`, at 1 and 4 threads | `6` | refused, "Wrong number or kind of static arguments for function: BIG +" | the recommended spelling | Refusal item (b). |
 | `SkIntToRat`: ℤ32 bound to ℚ, then `/2` | `7`, `7/2` | "QQ is undefined" | coercion; 7/2 | Walk agrees in value. The prelude has no ℚ, so this is not a finding (F's section, "For the skeptic"). |
-| `SkRatSpec`: 35 statements of ℚ's method entries | all as the entries say, except `0/0 = 0/0` `true` and `0/0 CMP 0/0` `EqualTo` | "QQ is undefined" | false; `Unordered` | Row 431 (the specification settles it against the library), with the `CMP` face added. |
+| `SkRatSpec`: 35 statements of ℚ's method entries | all as the entries say, except `0/0 = 0/0` `true` and `0/0 CMP 0/0` `EqualTo` | "QQ is undefined" | false; `Unordered` | R-431 (the specification settles it against the library), with the `CMP` face added. |
 | `SkRatFloor`: `floor(1/0)` | `1/0` | "QQ is undefined" | "return the argument", declared ℤ | The team's slip the list names (L14). |
 | `SkRatSignum`: `signum(0/0)` | "Variable signum is not defined" | "QQ is undefined" | declared | The library has no `signum`. This predates the rung, and the rung does not touch it. |
 
@@ -375,7 +375,7 @@ The ℤ `^` passage meets T's own section stop, "A passage whose new text neithe
 
 1. In I.1.11 and I.1.12, quote the method-entry originals that differ from the listing, or all the changed `\Method` lines. The "with the same signatures" sentences are false for frozen `numbers.tex:338-339` and `:385-388` and for `basic-integers.tex:622` and `:816`.
 2. Replace every `opr-overview.tex:182-183` with `:166`, and every `opr-overview.tex:181` with `:165`. They appear in `record.md` (the FACTS line), `decision-record.md` sections 2 and 5, `probes/list.txt` (preamble and L4, whose `:176-183` should be `:164-169`), and `reportText` sections 3 and 4 with its `specCitations`.
-3. Scope the reductions callout (`reductions.tex:27-38`) and I.1.16 (`changes.tex:967-969`) to what was measured. Rows 424 and 425 were measured with the library these chapters describe. Until the switch-over, the compiled path's own prelude declares `SUM` without a static parameter, so it runs the clause form unwritten and refuses the written one.
+3. Scope the reductions callout (`reductions.tex:27-38`) and I.1.16 (`changes.tex:967-969`) to what was measured. R-424 and R-425 were measured with the library these chapters describe. Until the switch-over, the compiled path's own prelude declares `SUM` without a static parameter, so it runs the clause form unwritten and refuses the written one.
 4. ℤ's `^` and negative powers:
    - Add to the integer listing's callout (or the `^` entry's neighbourhood) that the chapter does not give the result of a negative power, which the original answered through ℚ.
    - Report it in `reportText` section 9 and in the handover line as unsettled, with the three measured answers.

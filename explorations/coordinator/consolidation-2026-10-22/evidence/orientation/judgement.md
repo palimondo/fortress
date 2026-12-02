@@ -2,7 +2,7 @@
 
 # The orientation: the judgement
 
-Mode: consolidate. Read, in this folder: `orientation.md` (the final text), `outline.md`, `disposition.md`, `sources-mapping.md`, `preserve.md`, `cold-read.md`, `cold-read-2.md`, `quiz-grade-1.md`, `quiz-grade-2.md`, and the two writers' logs. Also read: the old part, `.claude/skills/fortress-repo/references/revival-changes.md` (unchanged since `df58b05b8`, so the text at `cc1da1cda` that the disposition names); `SKILL.md`; `interpreter.md`, "What walk checks"; FACTS F-225, F-255 and F-263; every gap-ledger row that the text cites, and row 542; `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:433-456` and `CompilerBuiltin.fss:955-971`; `Library/List.fsi:67-68`; `Library/FortressLibrary.fsi:2005-2011`; `ProjectFortress/compiler_tests/XXXOverloadReturnEveryInstance.test`. The preservation check ran on the first text only. So I read each of its 22 failures against the final text, and each sentence that the fix round added against its source (`git diff` of `orientation.md`). I ran only reads, greps and `skills-lint.py` on scratch copies (both the text and the part as installed below pass).
+Mode: consolidate. Read, in this folder: `orientation.md` (the final text), `outline.md`, `disposition.md`, `sources-mapping.md`, `preserve.md`, `cold-read.md`, `cold-read-2.md`, `quiz-grade-1.md`, `quiz-grade-2.md`, and the two writers' logs. Also read: the old part, `.claude/skills/fortress-repo/references/revival-changes.md` (unchanged since `df58b05b8`, so the text at `cc1da1cda` that the disposition names); `SKILL.md`; `interpreter.md`, "What walk checks"; FACTS F-225, F-255 and F-263; every gap-ledger row that the text cites, and R-542; `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:433-456` and `CompilerBuiltin.fss:955-971`; `Library/List.fsi:67-68`; `Library/FortressLibrary.fsi:2005-2011`; `ProjectFortress/compiler_tests/XXXOverloadReturnEveryInstance.test`. The preservation check ran on the first text only. So I read each of its 22 failures against the final text, and each sentence that the fix round added against its source (`git diff` of `orientation.md`). I ran only reads, greps and `skills-lint.py` on scratch copies (both the text and the part as installed below pass).
 
 Line numbers are those of the final `orientation.md`; "old line" is the old part's.
 
@@ -11,7 +11,7 @@ Line numbers are those of the final `orientation.md`; "old line" is the old part
 | Part | Lines | Verdict | Rests on |
 |---|---|---|---|
 | The opening | 1-7 | install | `preserve.md` P18, P22 fixed; `cold-read-2.md` 2.1 met by the install |
-| Dispatch and overloading | 9-23 | **hold** | `cold-read-2.md` 2.4 and 3.3; ledger row 536 `FIXED` |
+| Dispatch and overloading | 9-23 | **hold** | `cold-read-2.md` 2.4 and 3.3; ledger R-536 `FIXED` |
 | Traits and objects | 25-42 | install | P2, P4, P18, P19 fixed; cases 11-13, 18 right twice |
 | Static parameters, `where` clauses and sizes | 44-63 | install | P1, P5, P9, P10, P16, P18 fixed; case 10 right twice |
 | Numbers | 65-73 | **hold** | `quiz-grade-2.md`, "The failed case" (case 7); a preservation failure left |
@@ -28,18 +28,18 @@ The text does not install whole. Each held section keeps its old entries in the 
 
 ### Dispatch and overloading: hold
 
-- Line 11 ends: "The more specific declaration's return type must be a subtype of the other's at every instance, not at one only (row 536)." Line 7, which the fix round added, reads every such citation: "A sentence that cites a ledger row states a known departure of one path from a rule. A fix can change it, so do not assert it as correct in a test."
-- Row 536 is `FIXED` (`e2f1aa7e8`): the checker checks the Return Type Rule at every instance, and the pinned refusal `compiler_tests/XXXOverloadReturnEveryInstance.test` asserts it (`compile_err_contains=the return type of Round->Round @`). Read by line 7, line 11 tells a worker that a rule which the checker enforces and a gated test asserts is a known departure, and not to assert it in a test. The sentence says the contrary of its source: a preservation failure that the fix round's reading rule made. The second cold reader could not tell which path departs, or how (2.4, medium-high; 3.3).
-- The old part cites no row here: its entry 2 gives the fix as history. The rule's one open departure is row 542: the checker refuses `ident[\T\](x: T): T` beside `ident(x: Circle): Circle`, with `Circle` an object. Neither the old part nor the new names it.
+- Line 11 ends: "The more specific declaration's return type must be a subtype of the other's at every instance, not at one only (R-536)." Line 7, which the fix round added, reads every such citation: "A sentence that cites a ledger row states a known departure of one path from a rule. A fix can change it, so do not assert it as correct in a test."
+- R-536 is `FIXED` (`e2f1aa7e8`): the checker checks the Return Type Rule at every instance, and the pinned refusal `compiler_tests/XXXOverloadReturnEveryInstance.test` asserts it (`compile_err_contains=the return type of Round->Round @`). Read by line 7, line 11 tells a worker that a rule which the checker enforces and a gated test asserts is a known departure, and not to assert it in a test. The sentence says the contrary of its source: a preservation failure that the fix round's reading rule made. The second cold reader could not tell which path departs, or how (2.4, medium-high; 3.3).
+- The old part cites no row here: its entry 2 gives the fix as history. The rule's one open departure is R-542: the checker refuses `ident[\T\](x: T): T` beside `ident(x: Circle): Circle`, with `Circle` an object. Neither the old part nor the new names it.
 - The rest of the section passes. P3 (line 13), P11 (line 17), P12 (line 15), P13 (line 22) and P20 (line 19) are fixed. Cases 3, 14 and 18 are right in both rounds, and reader 1's hedge on case 14 is gone. 2.9 to 2.12 change no action.
 
 ### Traits and objects: install
 
-- Preservation: P2 (line 42), P4 (lines 37-40), P18 for T1 and T5 (lines 27, 37) and P19 (line 33) are fixed. The sentences that the fix round added hold against their sources: row 416 (line 27); row 650, "every `override` modifier" (line 31); the specification's "Not allowed" (old line 90).
+- Preservation: P2 (line 42), P4 (lines 37-40), P18 for T1 and T5 (lines 27, 37) and P19 (line 33) are fixed. The sentences that the fix round added hold against their sources: R-416 (line 27); R-650, "every `override` modifier" (line 31); the specification's "Not allowed" (old line 90).
 - Quiz: cases 11, 12, 13 and 18 are right in both rounds, and reader 1's thin point on case 18 is resolved by line 27.
 - Second cold read:
   - 2.3 (high): `comprises { ... }` (line 35), literal or an elision. It is literal: F-225's "one that lists only `...`", and old line 147. The reader itself notes that the other reading "excludes nothing", so only the literal reading gives the condition a sense. No wrong action follows.
-  - 2.16 (medium): line 40 drops F-225's condition "when the trait's self-type parameter is an object type". This narrows a warning: a worker who heeds it avoids or recognises the `VerifyError` in the case that F-225 and row 695 name, and no promise of the text fails.
+  - 2.16 (medium): line 40 drops F-225's condition "when the trait's self-type parameter is an object type". This narrows a warning: a worker who heeds it avoids or recognises the `VerifyError` in the case that F-225 and R-695 name, and no promise of the text fails.
   - 2.13 to 2.15 and 2.17 change no action.
 - For a later update, not a hold: "lists only `...`" beside `comprises { ... }`; "when `X` is an object type" in line 40; `Tg` named as one generic trait (line 27).
 
@@ -69,7 +69,7 @@ The text does not install whole. Each held section keeps its old entries in the 
 
 - Preservation: P14 (line 91) and P18 for L1 (line 89) are fixed.
 - Quiz: case 1 is right in both rounds. The fix round dropped "A walk run does not prove a program well typed"; the core holds it ("A program that runs under walk can be ill-typed").
-- Second cold read: 2.26: row 405 says that the compiled path refuses an untyped parameter "wherever it appears", so "Write every parameter type" sends no worker wrong. 2.27 changes no action.
+- Second cold read: 2.26: R-405 says that the compiled path refuses an untyped parameter "wherever it appears", so "Write every parameter type" sends no worker wrong. 2.27 changes no action.
 
 ## Size
 
@@ -92,11 +92,11 @@ For the coordinator and the skill writer:
 2. **Their form.** The held entries keep the form Original, Resolution, Reason, which the new opening does not explain. Keep above them the old opening's sentence, "Each resolution is the rule of this tree" (old line 11), or a line that says so. Every row that they cite is open, so line 7's reading rule holds for them.
 3. **A broken name.** Entry 36 points to "Comparing pairs and triples", which the installed Traits section renames. Point it to "Pairs and triples are ordered only where each element type extends `StandardPartialOrder`".
 4. **Moves for the installed sections**, at the install (`disposition.md`):
-   - row 10, to `interpreter.md`;
-   - rows 27, 28 and 31, to `compiler.md`;
-   - row 32, with P15's correction: walk's row 755 goes to `interpreter.md`, "What walk checks", not to `compiler.md`;
-   - row 44: settle U1, so that `library.md`'s `SUM` bullet takes F-59's rule, as line 79 does.
-5. **Moves for the held sections**, which wait for the items' answers: rows 5 and 6 (to `interpreter.md` and `compiler.md`); row 38's typed `fail` (to `library.md`; entry 38 keeps it meanwhile). While Dispatch is held, the pointer at `interpreter.md:38` to "Walk's check of two generic declarations" stays valid.
+   - R-10, to `interpreter.md`;
+   - R-27, R-28 and R-31, to `compiler.md`;
+   - R-32, with P15's correction: walk's R-755 goes to `interpreter.md`, "What walk checks", not to `compiler.md`;
+   - R-44: settle U1, so that `library.md`'s `SUM` bullet takes F-59's rule, as line 79 does.
+5. **Moves for the held sections**, which wait for the items' answers: R-5 and R-6 (to `interpreter.md` and `compiler.md`); R-38's typed `fail` (to `library.md`; entry 38 keeps it meanwhile). While Dispatch is held, the pointer at `interpreter.md:38` to "Walk's check of two generic declarations" stays valid.
 6. **Provenance.** Add `sources-mapping.md` to `sources.md` for the installed headings only. The Dispatch and Numbers headings go in with the items' answers.
 7. **Pointers.** The core's line for the part (`SKILL.md:194`) and the core's description change at the install, to read the part whole before work (the opening's verdict depends on it). `SKILL.md:132`'s pointer to "Static parameters" still works (line 44). `exploring.md:41-42` changes as `outline.md` says. U2 and U3 of `outline.md` lie outside the text.
 8. Then the cold read of the installed part (the workflow's README).

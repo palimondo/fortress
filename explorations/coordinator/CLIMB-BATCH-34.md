@@ -1,4 +1,4 @@
-<!-- The record of climb batch 34, in two runs (climb batch 34 and climb batch 34b), for the coordinating session, the curator and the batch's workers: the first program compiled to bytecode and run against the one library, under the gate, the aim that the curator took on 2026-11-18. Run 1, five walls that stand between the fourteen components and that run, each with a test of its own: a variable read by a label body's code on a path that never set it (L, row 1078); an overloaded call with an assumption at some arguments (P, row 818); a generic method called on a receiver typed by a type variable (T, row 1076); NN32's two getters and the checker's acceptance of a getter that widens an inherited one (G, row 993); walk's strings freed of the line that names FlatString as a value (F, row 1090). Run 2, on run 1's landed tree: the carriers of the one library's built-in types, fork N4 among them, the run time's prelude names, the fourteen components compiled to jars in the gate's onelibrary track, and Hello run there (C, rows 874 and 1062). -->
+<!-- The record of climb batch 34, in two runs (climb batch 34 and climb batch 34b), for the coordinating session, the curator and the batch's workers: the first program compiled to bytecode and run against the one library, under the gate, the aim that the curator took on 2026-11-18. Run 1, five walls that stand between the fourteen components and that run, each with a test of its own: a variable read by a label body's code on a path that never set it (L, R-1078); an overloaded call with an assumption at some arguments (P, R-818); a generic method called on a receiver typed by a type variable (T, R-1076); NN32's two getters and the checker's acceptance of a getter that widens an inherited one (G, R-993); walk's strings freed of the line that names FlatString as a value (F, R-1090). Run 2, on run 1's landed tree: the carriers of the one library's built-in types, fork N4 among them, the run time's prelude names, the fourteen components compiled to jars in the gate's onelibrary track, and Hello run there (C, R-874 and R-1062). -->
 <!-- History. Drafted 2026-11-18 by the planning worker of climb batch 34, on Opus, against `main` with the code of `ba3c7c876d`, the base build `/home/user/fortress-base39` (`git diff --stat ba3c7c876d HEAD -- . ':!explorations' ':!docs' ':!.claude'` prints nothing). -->
 <!-- **No go.** The curator took the aim on 2026-11-18 at about 07:5x UTC ("Okay, let's go with that."), and gave no go. This record launches nothing. A Fable review reads it after the weekly reset of Friday 2026-11-20, 10:00 UTC; section 2 is written for his go or his refusal. -->
 <!-- Sources: the planner's brief (`<scratchpad>/batch33b/planner-34-brief.md`); POSITIONS P-33 with its history, P-37, P-164, P-169, P-178, P-148; FACTS F-34, F-53, F-352, F-353, F-381, F-388, F-390, F-391; `coordinator/CLIMB-BATCH-33.md`, section 2, "For the batch after, in this order" and its last paragraph; `reviews/batch-33b-review.md`, sections 3 and 5, Part 5 and "The steps due before the batch after"; `reviews/batch-33-review.md`, section 5; `compile-ladder/plan-33/probes/measure-ba3c7c876d.txt`; `compile-ladder/rung-number-payload-objects/REPORT.md`; `compile-ladder/plan-31/probes/switch-rehearsal.md`, `probe-y.md` and its patch; `reviews/carriers-ways-2026-11-13.md`, whole; `reviews/arrays-primer-2026-11-17.md`, section 11; review-queue items 513, 521, 592, 597 and 601; the ledger rows named in section 1; the `coordinator` skill's `references/batch.md`, "The go" and "The workflow"; the manual `climb-batch-workflow.md`, "Preparing a batch record" and "Before the launch"; the code at the sites. -->
@@ -33,7 +33,7 @@ Fields common to the six rungs:
 - **slug:** `rung-label-local-verify`
 - **worktree:** `/home/user/fortress-label-local-verify`
 - **section:** `L. The JVM's verifier and a label body's local in the one library's simplestRationalBetween: the cause traced, a test against the prelude, and the repair (row 1078)`
-- **blurb:** compiled against the one library, every program dies as the library's main class loads: 'VerifyError: Bad local variable type' in simplestRationalBetween, a function with mutable locals, exits in typecase and if arms and a local function in one label block, where a local is read on a path that never set it (row 1078). The planner's probe met it on climb batch 33b's landed code with the carriers' walls hacked past; two ZZ32 copies of the shape verify against the prelude. The rung traces the cause in a scratch copy, writes a test against the prelude that shows it, and repairs it in the code generator.
+- **blurb:** compiled against the one library, every program dies as the library's main class loads: 'VerifyError: Bad local variable type' in simplestRationalBetween, a function with mutable locals, exits in typecase and if arms and a local function in one label block, where a local is read on a path that never set it (R-1078). The planner's probe met it on climb batch 33b's landed code with the carriers' walls hacked past; two ZZ32 copies of the shape verify against the prelude. The rung traces the cause in a scratch copy, writes a test against the prelude that shows it, and repairs it in the code generator.
 - **points to report:**
   - The cause as found: the local, the path that leaves it unset, and the bytecode around the refused instruction.
   - The test against the prelude that shows the cause, failing on the base and passing after, at one thread and at four; or, if none can be written, why not.
@@ -57,11 +57,11 @@ Fields common to the six rungs:
 - **slug:** `rung-partial-assumption`
 - **worktree:** `/home/user/fortress-partial-assumption`
 - **section:** `P. An overloaded call with a type assumption at some of its dispatched arguments but not all, on the compiled path (row 818)`
-- **blurb:** the code generator refuses a call of an overloaded function or functional method with asif at some of its dispatched arguments and not at the others: 'Can't compile a dispatched call whose arguments are not all type assumptions' (row 818). The one library's String has the form twice, concatAndBalanceIfNecessary(s1 asif String, s2), so the component does not compile under the selector, and every program against the one library needs String. The rung compiles the form: the call chooses among the declarations as if each assumed argument had its assumed type, and by run-time type at the others, as walk does.
+- **blurb:** the code generator refuses a call of an overloaded function or functional method with asif at some of its dispatched arguments and not at the others: 'Can't compile a dispatched call whose arguments are not all type assumptions' (R-818). The one library's String has the form twice, concatAndBalanceIfNecessary(s1 asif String, s2), so the component does not compile under the selector, and every program against the one library needs String. The rung compiles the form: the call chooses among the declarations as if each assumed argument had its assumed type, and by run-time type at the others, as walk does.
 - **points to report:**
   - The call as compiled: how the declarations applicable at the assumed types are found, and what is emitted when one is left and when several are.
-  - Row 818's test promoted, failing on the base and passing after, and walk's answer for it; `String`'s compile under the selector, before and after.
-  - The other forms of row 818's notes, each still refused: unchanged, or their message.
+  - R-818's test promoted, failing on the base and passing after, and walk's answer for it; `String`'s compile under the selector, before and after.
+  - The other forms of R-818's notes, each still refused: unchanged, or their message.
   - Whether the distance stage's shadow patch still applies to your `CodeGen.java`.
   - The files you edited, for `STAGE_BLIND`; a file edited beyond those named.
 - **briefing** (9 keys, 6 checks):
@@ -79,10 +79,10 @@ Fields common to the six rungs:
 - **slug:** `rung-type-variable-receiver`
 - **worktree:** `/home/user/fortress-type-variable-receiver`
 - **section:** `T. A generic method called on a receiver typed by a type variable, on the compiled path (row 1076)`
-- **blurb:** the code generator crashes on a generic method called on a receiver whose static type is a type variable, as x.m[ZZ32](3) with x: F and F extends Gen: 'ClassCastException: VarType cannot be cast to TraitType' (row 1076). The one library's __bigOperator2 meets it, the one declaration of the fourteen components that F-34's measure counts as refused. The rung reads the receiver at the variable's bound that declares the method, and casts it there, as rung I does for an intersection.
+- **blurb:** the code generator crashes on a generic method called on a receiver whose static type is a type variable, as x.m[ZZ32](3) with x: F and F extends Gen: 'ClassCastException: VarType cannot be cast to TraitType' (R-1076). The one library's __bigOperator2 meets it, the one declaration of the fourteen components that F-34's measure counts as refused. The rung reads the receiver at the variable's bound that declares the method, and casts it there, as rung I does for an intersection.
 - **points to report:**
   - The owner as found: the bound that is chosen where several are, and the cast.
-  - Row 1076's test against the prelude, failing on the base and passing after, and walk's answer; the planner's measure on a scratch copy of your final tree.
+  - R-1076's test against the prelude, failing on the base and passing after, and walk's answer; the planner's measure on a scratch copy of your final tree.
   - Whether the distance stage's shadow patch still applies to your `CodeGen.java`.
   - The files you edited, for `STAGE_BLIND`; a file edited beyond those named.
 - **briefing** (9 keys, 5 checks):
@@ -100,7 +100,7 @@ Fields common to the six rungs:
 - **slug:** `rung-widening-getter`
 - **worktree:** `/home/user/fortress-widening-getter`
 - **section:** `G. NN32's two getters at NN32, and the checker's refusal of a getter that widens the return type of a getter it inherits (row 993)`
-- **blurb:** the one library's NN32 declares getter zero(): Number and getter one(): Number, wider than the zero(): I and one(): I that it inherits at I = NN32. The checker accepts them, and the code generator then stops the whole of FortressBuiltin: 'Likely bug in static analysis, apparently malformed overload set not rejected' (row 993). A program's own object that widens an inherited getter so stops the same way against the prelude. The rung gives the library's two getters their type, NN32, and has the checker refuse such a getter by the rule of return types.
+- **blurb:** the one library's NN32 declares getter zero(): Number and getter one(): Number, wider than the zero(): I and one(): I that it inherits at I = NN32. The checker accepts them, and the code generator then stops the whole of FortressBuiltin: 'Likely bug in static analysis, apparently malformed overload set not rejected' (R-993). A program's own object that widens an inherited getter so stops the same way against the prelude. The rung gives the library's two getters their type, NN32, and has the checker refuse such a getter by the rule of return types.
 - **points to report:**
   - Where the checker now refuses the form, by file and member, its message, and the rule it follows.
   - The test against the prelude, failing on the base and passing after; the one library's NN32 getters typed NN32, their refusal by the new checker seen before their edit (the distance stage or a compile of FortressBuiltin under the selector) and gone after.
@@ -125,7 +125,7 @@ Fields common to the six rungs:
 - **slug:** `rung-flatstring-name`
 - **worktree:** `/home/user/fortress-flatstring-name`
 - **section:** `F. Walk's native strings work without the library's line that names the object FlatString as a value (row 1090)`
-- **blurb:** under walk the native strings work only after the object FlatString has been made from its name, so the one library's FlatString component names it as a value, ignore(FlatString), before its first native string; without the line walk dies at its first string, 'NullPointerException: ... getConstructor() is null'. Once FlatString is written over a payload class, as the next run does, the compiled path refuses that line, 'Can't compile the number type FlatString as a value yet', and what such a name denotes is an open question on record (row 1082). The rung sets walk's native string constructor without the name and takes the line out.
+- **blurb:** under walk the native strings work only after the object FlatString has been made from its name, so the one library's FlatString component names it as a value, ignore(FlatString), before its first native string; without the line walk dies at its first string, 'NullPointerException: ... getConstructor() is null'. Once FlatString is written over a payload class, as the next run does, the compiled path refuses that line, 'Can't compile the number type FlatString as a value yet', and what such a name denotes is an open question on record (R-1082). The rung sets walk's native string constructor without the name and takes the line out.
 - **points to report:**
   - Where walk now sets the constructor, by file and member, and why it is ready there.
   - The line taken out; walk's suites and the compiled tracks with it out; each test that failed, with its cause.
@@ -147,7 +147,7 @@ Fields common to the six rungs:
 - **slug:** `rung-first-run-one-library`
 - **worktree:** `/home/user/fortress-first-run-one-library`
 - **section:** `C. The first program compiled and run against the one library under the gate: the carriers of its built-in types, the run time's prelude names, and its fourteen components compiled to jars in the onelibrary track (rows 874 and 1062)`
-- **blurb:** under the selector a program compiles against the one library but does not run, since no compile writes the library's jars (row 1062): the code generator refuses FortressLibrary, FortressBuiltin and FlatString whole at the wrappers of their helper classes, because no run-time class carries the one library's built-in types (row 874). By the decisions on record each number type is a value object over a payload class (fork N4), Boolean, Char and FlatString take the same form, and the reader, the writer and the two array stores are hand-written classes of the one library's traits, in one build that serves both libraries. The planner's probe built it in scratch and ran Hello. The rung builds it, compiles the fourteen in the onelibrary track and runs Hello there.
+- **blurb:** under the selector a program compiles against the one library but does not run, since no compile writes the library's jars (R-1062): the code generator refuses FortressLibrary, FortressBuiltin and FlatString whole at the wrappers of their helper classes, because no run-time class carries the one library's built-in types (R-874). By the decisions on record each number type is a value object over a payload class (fork N4), Boolean, Char and FlatString take the same form, and the reader, the writer and the two array stores are hand-written classes of the one library's traits, in one build that serves both libraries. The planner's probe built it in scratch and ran Hello. The rung builds it, compiles the fourteen in the onelibrary track and runs Hello there.
 - **points to report:**
   - The design as built: the second set of run-time classes and how the class path chooses it, the payload table's rows, the names that the second set's LibraryNames gives, the converters, the raise strings, and each place that names a prelude class at run.
   - The fourteen compiles in the track: their form, their seconds, and how a run step finds the jars.
@@ -172,7 +172,7 @@ Fields common to the six rungs:
   - ledger:1090: the line of FlatString, which run 1's rung F takes out.
   - PRB `2. The hacks, each marked PROBE 34 HACK in the patch` (check): each piece as the probe built it in scratch.
   - PRB `3. The walls, in the order met` (check): what the probe met, and what it took out again.
-  - PRB `5. How the gate can build the jars` (check): the compiles in the track, and row 757.
+  - PRB `5. How the gate can build the jars` (check): the compiles in the track, and R-757.
   - RN `The one library's seven (fork N4, a point to report)` (check): where the entries of the seven go.
   - CW `Way C. The object's class carries the value, and the trait stays an interface` (check): form 2, and the four other shapes.
   - PY `2. How the library is selected` (check): the second folder and the class path.
@@ -218,12 +218,12 @@ Before cutting the rungs, I rehearsed the batch in a scratch tree on today's cod
 
 The walls met, in order:
 
-1. `String` did not compile: an assumption at one argument of two (row 818). The count on record missed it. Rung P.
-2. With the verifier on, every program died as the library loaded, in `simplestRationalBetween` (row 1078). Rung L.
+1. `String` did not compile: an assumption at one argument of two (R-818). The count on record missed it. Rung P.
+2. With the verifier on, every program died as the library loaded, in `simplestRationalBetween` (R-1078). Rung L.
 3. With the verifier off, the first number made died: the one library's number types are not yet written over their payload classes (fork N4). Rung C.
-4. `FlatString` did not compile once it had its carrier: a line of the library names the object as a value, and walk needs that line (new row 1090). Rungs F and C.
+4. `FlatString` did not compile once it had its carrier: a line of the library names the object as a value, and walk needs that line (new R-1090). Rungs F and C.
 5. Then `Hello` ran.
-6. The two array programs, `Arr` and `Dot`, met two more walls: the first `for` loop (row 994), and, with the verifier on, a method written twice into `Vector`'s class (new row 1091). Those go to the batch after.
+6. The two array programs, `Arr` and `Dot`, met two more walls: the first `for` loop (R-994), and, with the verifier on, a method written twice into `Vector`'s class (new R-1091). Those go to the batch after.
 
 The fixes before the run, which nothing met because they were in already: the carriers' tables of the measure on record, the `Boolean`, `Char` and string carriers, the reader and writer carriers, and the run time's prelude names. Two parts of earlier temporary fixes proved unneeded and were taken out: the old trait table search, and a special package for `FlatString`.
 
@@ -252,7 +252,7 @@ Each program is shortened to the lines that matter.
 - Today: the compile stops: 'Can't compile a dispatched call whose arguments are not all type assumptions'. The one library's `String` has this form twice, so `String` does not compile, and every program needs `String`.
 - After: it compiles and prints `Named, Named`, as walk does.
 - The choice (fork P1): the compiler builds the form. The other way: rewrite the library's two lines. Then a program that writes the form is still refused.
-- What stays refused (fork P2): four rarer forms of row 818, such as an assumption at the receiver of a generic method. A program that writes one gets the refusal that it gets today.
+- What stays refused (fork P2): four rarer forms of R-818, such as an assumption at the receiver of a generic method. A program that writes one gets the refusal that it gets today.
 
 **T. A generic method called on a value whose type is a type parameter.**
 
@@ -263,7 +263,7 @@ Each program is shortened to the lines that matter.
       f[\F extends Gen\](x: F): ZZ32 = x.m[\ZZ32\](3)
       println(f[\G\](G))
 
-- Today: the compile crashes: 'ClassCastException: VarType cannot be cast to TraitType' (row 1076). The one library's `__bigOperator2` stops so.
+- Today: the compile crashes: 'ClassCastException: VarType cannot be cast to TraitType' (R-1076). The one library's `__bigOperator2` stops so.
 - After: it compiles and runs as under walk.
 - The choice (fork T1): the compiler reads the value at the bound of its type parameter that has the method, here `Gen`. The other way: it reads the value at `Any` and looks the method up at the run. The code generator does that nowhere else.
 
@@ -284,7 +284,7 @@ Each program is shortened to the lines that matter.
 **F. One line of the string library.**
 
 - What it changes: walk, and one line of the one library.
-- Today: the library's `FlatString` part holds `ignore(FlatString)`, only to make walk ready for strings. Once strings have their carrier, as run 2 gives them, the compiled path cannot compile that line, since it names the type as a value. What such a name means is an open question of yours (review-queue item 599, row 1082), and this rung does not answer it.
+- Today: the library's `FlatString` part holds `ignore(FlatString)`, only to make walk ready for strings. Once strings have their carrier, as run 2 gives them, the compiled path cannot compile that line, since it names the type as a value. What such a name means is an open question of yours (review-queue item 599, R-1082), and this rung does not answer it.
 - After: walk gets ready for strings by itself, and the line goes. Nothing that a program prints changes.
 - The choice (fork F1): walk changes, and the line goes. The other way: the compiled path compiles the name `FlatString` as a value. That would answer your open question for you.
 - With the default, a program that itself writes `ignore(FlatString)` is refused under the selector after run 2, as `x: Object = ZZ32` is today.
@@ -298,7 +298,7 @@ Each program is shortened to the lines that matter.
 
       run(): () = println("Hello, one library")
 
-- Today: it compiles. When it runs: 'NoClassDefFoundError: fortress/FortressLibrary$String' (row 1062). No compile writes the one library's jars, since nothing carries its built-in types (row 874).
+- Today: it compiles. When it runs: 'NoClassDefFoundError: fortress/FortressLibrary$String' (R-1062). No compile writes the one library's jars, since nothing carries its built-in types (R-874).
 - After: it prints `Hello, one library`, in the gate, with the verifier on.
 - The parts, each by a decision on record or by a default on your review list:
   - the one library's seven number types written over their payload classes, as rung N wrote the prelude's (fork N4, P-178);
@@ -324,26 +324,26 @@ Each program is shortened to the lines that matter.
 ### The measures
 
 - **Declarations of the one library that the code generator refuses** (F-34):
-  - Before: 2, on `ba3c7c876d`. The measure's script counts 1, `__bigOperator2` (row 1076). The probe found the second, which the script does not count: `String`'s two calls with a partial assumption (row 818), which stop `String`'s whole compile.
-  - After run 1, on its landed code (`285efad802`): 0, with 754 emitted, and `String` compiles whole (`plan-34/probes/measure-285efad802.txt`). The real compile of the fourteen still stops at the three parts that wait for the carriers (row 874); it is run 2's.
+  - Before: 2, on `ba3c7c876d`. The measure's script counts 1, `__bigOperator2` (R-1076). The probe found the second, which the script does not count: `String`'s two calls with a partial assumption (R-818), which stop `String`'s whole compile.
+  - After run 1, on its landed code (`285efad802`): 0, with 754 emitted, and `String` compiles whole (`plan-34/probes/measure-285efad802.txt`). The real compile of the fourteen still stops at the three parts that wait for the carriers (R-874); it is run 2's.
   - After run 2: 0 with no patch at all: the fourteen compile to jars in every gate.
-- **Programs that run compiled against the one library:** none on `main` today (row 1062). After run 2: `Hello`, with the verifier on, in the gate; and the varargs, `AND:` and `QQ` programs where they pass. `Arr` and `Dot` wait for rows 994 and 1091.
+- **Programs that run compiled against the one library:** none on `main` today (R-1062). After run 2: `Hello`, with the verifier on, in the gate; and the varargs, `AND:` and `QQ` programs where they pass. `Arr` and `Dot` wait for R-994 and R-1091.
 - **The checker's two measures** stay 0 and 0. Rung G's change of the checker must keep them so.
 - **microGPT:** no line changes. Its quick checks under walk stay 7 of 7 for both programs.
-- **How far this brings microGPT compiled against the one library.** After run 2, the first program runs there: one line that prints. microGPT doesn't compile there yet. Its arrays stop first at rows 994 and 1091, which the batch after takes. Then the checker stops its flat program at 42 places of its own (F-58).
+- **How far this brings microGPT compiled against the one library.** After run 2, the first program runs there: one line that prints. microGPT doesn't compile there yet. Its arrays stop first at R-994 and R-1091, which the batch after takes. Then the checker stops its flat program at 42 places of its own (F-58).
 
 ### What the batch leaves out
 
-- **Rows 994 and 1091,** which only `Arr` and `Dot` meet: the first `for` over `seq`, and `Vector`'s `-` written twice. Row 994 is four lines in `OverloadSet.java`, a file that only rung P may edit, for another purpose.
-- **The other forms of row 818,** such as an assumption at the receiver of a generic method. No library line has them.
-- **Your three questions on `typecase` arms:** review-queue item 592 (row 1064), row 1081 and row 1068. They are of one kind, and one rung on the static rules of a `typecase` clause could answer all three. They wait for you.
+- **R-994 and R-1091,** which only `Arr` and `Dot` meet: the first `for` over `seq`, and `Vector`'s `-` written twice. R-994 is four lines in `OverloadSet.java`, a file that only rung P may edit, for another purpose.
+- **The other forms of R-818,** such as an assumption at the receiver of a generic method. No library line has them.
+- **Your three questions on `typecase` arms:** review-queue item 592 (R-1064), R-1081 and R-1068. They are of one kind, and one rung on the static rules of a `typecase` clause could answer all three. They wait for you.
 
 ### For the batch after, in this order
 
-1. Rows 994 and 1091, then `Arr` and `Dot` as run tests: the first array programs on the one library.
-2. The verifier's count over the library's generic classes, which the probe's count skipped (1,092 classes), and row 1054, which two methods of `RangeInternals` have.
-3. Row 996, the stable order, with the next rung on the dispatch's order; rows 1055, 1056 and 1035; the checker's other gaps (rows 1007, 1009, 1010, 1012, 1015, 1067, 1070 to 1075, 1080, 1084, 1088); row 1085's build or refusal; row 1086; the other forms of row 818.
-4. If you answer them: one rung on the static rules of a `typecase` clause, for item 592 (row 1064), row 1081 and row 1068.
+1. R-994 and R-1091, then `Arr` and `Dot` as run tests: the first array programs on the one library.
+2. The verifier's count over the library's generic classes, which the probe's count skipped (1,092 classes), and R-1054, which two methods of `RangeInternals` have.
+3. R-996, the stable order, with the next rung on the dispatch's order; R-1055, R-1056 and R-1035; the checker's other gaps (R-1007, R-1009, R-1010, R-1012, R-1015, R-1067, R-1070, R-1071, R-1072, R-1073, R-1074, R-1075, R-1080, R-1084, R-1088); R-1085's build or refusal; R-1086; the other forms of R-818.
+4. If you answer them: one rung on the static rules of a `typecase` clause, for item 592 (R-1064), R-1081 and R-1068.
 5. The matrix and the library's `DOT` as tests; then microGPT's own needs under the checker (F-58).
 
 The default of item 597 stands: no mode lets the compiler skip a declaration that it refuses.
@@ -366,8 +366,8 @@ The agents run on the regular tiers (`tier-mode.sh status` prints `regular`).
 ### Your review list from this record
 
 - The forks of section 3. Each takes its default. By the planner's reading none is consequential by the rule; the check of 20 November names fork L1's fallback as one.
-- Rows 1090 and 1091, filed by the planner.
-- The count on record of refused declarations (F-34) missed one wall, row 818's. F-34 now says so: the code generator refuses 2, and the measure's script counts 1.
+- R-1090 and R-1091, filed by the planner.
+- The count on record of refused declarations (F-34) missed one wall, R-818's. F-34 now says so: the code generator refuses 2, and the measure's script counts 1.
 - The second set of run-time classes comes back for `Boolean`, `Char`, the strings, the reader, the writer and the stores. Your P-33 lost its words on the second set today, since the numbers need none. Its decision, one build for both libraries, stays true.
 - Item 597's default stands: no skipping mode.
 
@@ -385,22 +385,22 @@ None, by the planner's reading. The check of 2026-11-20 (`coordinator/climb-batc
 - `Boolean`, `Char` and `FlatString`: review-queue item 513, which leaves "the form that gives `FlatString`'s class while it stays an object, the same work as for `Boolean`, `Char`" and the choice between way C's forms to the builder, not to the curator; the default follows rung N's form 2.
 - The second set of classes for those types: review-queue item 521's default, files of their own, by probe Y's mechanism (F-353). The probe showed no real fork.
 - No skipping mode: review-queue item 597, at its default.
-- What a payload object's name denotes as a value (row 1082) stays the curator's question: fork F1's default does not answer it.
+- What a payload object's name denotes as a value (R-1082) stays the curator's question: fork F1's default does not answer it.
 
 ### Forks the batch takes
 
 Each fork below builds within a decision on record or chooses where the record leaves an implementation open, and each can be undone. For a fork that leaves a form unbuilt, it says what a program that writes the form gets.
 
 1. **B1. One record, two runs.** Run 1 is L, P, T, G and F; run 2 is C on run 1's landed tree. **Default: so.** Way not taken: one run, in which C's test, `Hello`'s run, cannot pass on C's own branch. The reason: `references/batch.md`, "The go"; a rung cannot build on another of its own run.
-2. **B2. What the batch takes.** The brief's pieces (row 874 with fork N4, the run time's prelude names, row 993, row 1076, the fourteen jars in the gate with `Hello` and the run tests of varargs and of row 315) and the probe's walls between them and `Hello`'s run under the gate (rows 818, 1078 and 1090). **Default: so.** Rows 994 and 1091 wait: only `Arr` and `Dot` meet them, and row 994's file, `OverloadSet.java`, is in no rung's list but P's, which names it only for the dispatch of fork P1 (the brief's rule). Their programs get a failure at the run, as today: 'NoClassDefFoundError: FortressLibrary' at the first `for` over `seq` with the verifier off; 'ClassFormatError: Duplicate method name' at an `array1` of a number type with it on.
-3. **B3. Row 1078's rung is in run 1, its cause traced in scratch.** **Default: so;** its worker builds the probe's scratch tree from the committed patch, traces the cause, and writes a test against the prelude that shows it (fork L1). Way not taken: the repair inside C, which would put the run's whole risk on one rung.
-4. **L1. If no test against the prelude can show row 1078's cause,** the rung lands its repair with the scratch tree's evidence, its test `one_library_tests/XXXOneLibraryRunHello` written as an expected failure, which C promotes. **Default: a test against the prelude first;** the fallback only if the worker shows why none can be written, and the skeptic checks the repair in the same scratch tree.
+2. **B2. What the batch takes.** The brief's pieces (R-874 with fork N4, the run time's prelude names, R-993, R-1076, the fourteen jars in the gate with `Hello` and the run tests of varargs and of R-315) and the probe's walls between them and `Hello`'s run under the gate (R-818, R-1078 and R-1090). **Default: so.** R-994 and R-1091 wait: only `Arr` and `Dot` meet them, and R-994's file, `OverloadSet.java`, is in no rung's list but P's, which names it only for the dispatch of fork P1 (the brief's rule). Their programs get a failure at the run, as today: 'NoClassDefFoundError: FortressLibrary' at the first `for` over `seq` with the verifier off; 'ClassFormatError: Duplicate method name' at an `array1` of a number type with it on.
+3. **B3. R-1078's rung is in run 1, its cause traced in scratch.** **Default: so;** its worker builds the probe's scratch tree from the committed patch, traces the cause, and writes a test against the prelude that shows it (fork L1). Way not taken: the repair inside C, which would put the run's whole risk on one rung.
+4. **L1. If no test against the prelude can show R-1078's cause,** the rung lands its repair with the scratch tree's evidence, its test `one_library_tests/XXXOneLibraryRunHello` written as an expected failure, which C promotes. **Default: a test against the prelude first;** the fallback only if the worker shows why none can be written, and the skeptic checks the repair in the same scratch tree.
 5. **P1. A call with an assumption at some arguments** dispatches among the set of declarations that take the assumed types at the assumed places and that the other arguments' static types do not exclude: the call tests the other arguments' run-time types over that set, as walk's dispatch does, and where the set holds one declaration, the call names it. The specification gives an assumed type only to the assumed expression ("considers both the static and the dynamic type of the value of the expression to be the specified type", `Specification/basic/expressions/type-annotation.tex:44-47`), and walk dispatches the other arguments on their run-time types: `forAsIfExpr` wraps only the assumed value (`interpreter/evaluator/Evaluator.java:109-116`). So for `pair(x: Named, y: Named)` beside `pair(x: Named, y: Leaf)`, the call `pair(a asif Named, n)` with `n: Named = Leaf(2)` keeps both in the set and runs `pair(x: Named, y: Leaf)`, as walk does on the base (`climb-batch-34-review.md`, B8, run 2). A rule by the other arguments' static types would call `pair(x: Named, y: Named)` there. **Default: so.** The reason: the specification's "Type Assumption"; walk's precedent. Way not taken: a rewrite of the library's two lines, which leaves the form refused for programs.
-6. **P2. The other forms of row 818** (a generic method at an assumed receiver, an overloaded generic function, another component's overloaded function, a functional method whose `self` is not first) are not built. **Default: so; a program that writes one gets the code generator's refusal, as today,** and their tests stay expected failures.
+6. **P2. The other forms of R-818** (a generic method at an assumed receiver, an overloaded generic function, another component's overloaded function, a functional method whose `self` is not first) are not built. **Default: so; a program that writes one gets the code generator's refusal, as today,** and their tests stay expected failures.
 7. **T1. A receiver typed by a type variable** is read at the variable's bound that declares or inherits the method, the most specific where several do, and cast to it, as rung I's `intersectionMethodOwner` does for an intersection. **Default: so.** Way not taken: the receiver read at `Any` with a dynamic lookup, which the code generator has nowhere else.
 8. **G1. The checker refuses a getter whose return type is not a subtype of the return type of a getter that it keeps from being inherited at the same parameter types,** with the message of `returnTypeCheck`: "For ...,\nthe return type of ... should be a subtype of the\n    return type of ..." (`OverloadingChecker.scala:742-743`). A method redeclared at the same parameter types is checked already: `checkOverridingReturnType` checks the pair as an overloading (`:712-714`), so only the getter is new. **Default: so.** The reason: the Return Type Rule of the revised overloading chapter (`Specification/advanced/overloading.tex:555-559`, section "Declarations with Static Parameters"): where one declaration is more specific than another, as the object's getter is by its receiver at the same parameter types, its return type must be a subtype of the other's; and the checker's own check for methods. The Subtype Rule for dotted methods (`:203-208`) asks for strictly narrower parameter types, which a getter does not have.
 9. **G2. A line of the libraries or of the team's tests that the checker then refuses** is repaired in the library's own spelling where its intent is plain, as `NN32`'s two lines; a team test's checked value that would change is a reserved point. **Default: so.**
-10. **F1. Walk sets each native string's constructor when its native component's environment is made, not when the name `FlatString` is first evaluated, and `Library/FlatString.fss:29` loses `ignore(FlatString)`.** **Default: so.** Way not taken: the compiled path compiles `FlatString` as a value, which answers row 1082, the curator's open question. With F1, a program that itself writes `ignore(FlatString)` gets, after run 2, the code generator's refusal under the selector: 'Can't compile the number type FlatString as a value yet', as `x: Object = ZZ32` gets today.
+10. **F1. Walk sets each native string's constructor when its native component's environment is made, not when the name `FlatString` is first evaluated, and `Library/FlatString.fss:29` loses `ignore(FlatString)`.** **Default: so.** Way not taken: the compiled path compiles `FlatString` as a value, which answers R-1082, the curator's open question. With F1, a program that itself writes `ignore(FlatString)` gets, after run 2, the code generator's refusal under the selector: 'Can't compile the number type FlatString as a value yet', as `x: Object = ZZ32` gets today.
 11. **C1. `Boolean`, `Char` and `FlatString` take rung N's form 2 under the selector:** the code generator writes `FortressBuiltin$Boolean`, `FortressBuiltin$Char` and `FlatString$FlatString` over payload classes `FBoolean`, `FCharacter` and `FJavaString` of the second set, whose `make` reaches the object's class by the name that the second set's `LibraryNames` gives. **Default: so, as the probe built it.** The class of `FlatString` keeps its component's name: the probe showed `fortress/FlatStringC` unneeded.
 12. **C2. The second set is a second class folder, `ProjectFortress/build-one` from sources in `ProjectFortress/src-one`, under the first set's names, which `bin/fortress_classpath` and the onelibrary track's JVM put first where `FORTRESS_LIBRARY=one`; the build's stamp covers it.** It holds the three payload classes of C1, `FJavaBufferedReader` and `FJavaBufferedWriter` over the one library's traits, the stores' `FJavaArrayStore` and `FJavaRR64ArrayStore`, the stub of the one library's traits that these extend, and its own `LibraryNames`. **Default: so,** probe Y's mechanism (F-353) with item 521's files of their own. Way not taken: new class names for the one library's carriers, which every place that names a carrier would follow (the code generator's constants, `equalityRule`, the converters, the loader's tables).
 13. **C3. The run time names no prelude class where the second set is in use:** `FValue.asString()` and `MutableFValue.asString()` are typed at `FValue` in both sets; `Utility` looks up the exception's constructor over the library's `String`; a helper names an exception by its simple name, and each set's `LibraryNames` gives the component (probe Y's section 3, item 4). **Default: so.**
@@ -412,14 +412,14 @@ Each fork below builds within a decision on record or chooses where the record l
 
 Each rung's section is its worker's brief. The briefing keys of section 1 give the decisions, rows and code that the rung rests on. A line citation in run 1's sections is of `main`'s code, `95611a87c5`: the check of 2026-11-20 lowered by one each of the six citations of `CodeGen.java` after `:2611`, which were of `ba3c7c876d`. Section C's citations are of run 1's landed code, `285efad802`, where it was read again on 2026-11-20 before run 2's launch. The record's forks are section 3's. The planner's probe programs are in `explorations/compile-ladder/plan-34/probes/programs/`; a test is written new in the test folders, and no file is moved from there.
 
-### L. The JVM's verifier and a label body's local in the one library's simplestRationalBetween: the cause traced, a test against the prelude, and the repair (row 1078)
+### L. The JVM's verifier and a label body's local in the one library's simplestRationalBetween: the cause traced, a test against the prelude, and the repair (R-1078)
 
-**The mission.** Compiled against the one library, the library's main class `fortress/FortressLibrary` fails the JVM's verification as it loads: 'VerifyError: Bad local variable type ... fortress/FortressLibrary.simplestRationalBetween(...) @1297: aload ... Type top (current frame, locals[8]) is not assignable to reference type' (row 1078). Every program dies there with the verifier on. `simplestRationalBetween` (`Library/FortressLibrary.fss:578`) holds mutable locals of type `ZZ`, a `typecase` on `a CMP b` whose arms exit or assign a tuple, `if` blocks that exit, `exit done with Ratio(0, 1)` and `0/0`, a local function, and a tuple binding, in one `label` block. The planner's probe met it on `ba3c7c876d`'s code (PROBES, wall 2); ASM's verifier finds the same method, a local unset on one path. Two copies of the shape against the prelude, with `ZZ32` for `QQ` and `ZZ` (`plan-34/probes/programs/LabelLocals3.fss`, `LabelLocals4.fss`), verify and run, so the cause lies in what those copies left out. You find it, show it against the prelude, and repair it.
+**The mission.** Compiled against the one library, the library's main class `fortress/FortressLibrary` fails the JVM's verification as it loads: 'VerifyError: Bad local variable type ... fortress/FortressLibrary.simplestRationalBetween(...) @1297: aload ... Type top (current frame, locals[8]) is not assignable to reference type' (R-1078). Every program dies there with the verifier on. `simplestRationalBetween` (`Library/FortressLibrary.fss:578`) holds mutable locals of type `ZZ`, a `typecase` on `a CMP b` whose arms exit or assign a tuple, `if` blocks that exit, `exit done with Ratio(0, 1)` and `0/0`, a local function, and a tuple binding, in one `label` block. The planner's probe met it on `ba3c7c876d`'s code (PROBES, wall 2); ASM's verifier finds the same method, a local unset on one path. Two copies of the shape against the prelude, with `ZZ32` for `QQ` and `ZZ` (`plan-34/probes/programs/LabelLocals3.fss`, `LabelLocals4.fss`), verify and run, so the cause lies in what those copies left out. You find it, show it against the prelude, and repair it.
 
 **The decisions this rung builds.** None names the mechanism. Section 3's forks B3 and L1.
 
 **What you build, in order.**
-1. **The scratch copy.** A worktree of your own beside your rung's, seeded from the base build, with `explorations/compile-ladder/plan-34/probes/rehearsal-34.patch` applied but its row 1078 stand-in (the commented `label` body, `Library/FortressLibrary.fss:578-626` in the patch) left out; `ant compileAll`, then `plan-34/probes/lib14.sh` and `runprog.sh <copy> Hello`: the `VerifyError` above. `javap -c -p` of the method, and the probe's `verify/VerifyJars.java`, give the refused instruction and its local.
+1. **The scratch copy.** A worktree of your own beside your rung's, seeded from the base build, with `explorations/compile-ladder/plan-34/probes/rehearsal-34.patch` applied but its R-1078 stand-in (the commented `label` body, `Library/FortressLibrary.fss:578-626` in the patch) left out; `ant compileAll`, then `plan-34/probes/lib14.sh` and `runprog.sh <copy> Hello`: the `VerifyError` above. `javap -c -p` of the method, and the probe's `verify/VerifyJars.java`, give the refused instruction and its local.
 2. **The cause**, by the bytecode: which local, which path leaves it unset, and which construct of the source makes that path. Cut the function in the copy until one construct is left.
 3. **The test first** (fork L1): a compiled test against the prelude, in `compiler_tests/`, that dies with the verifier's message on the base and runs after; also at four threads. If no such program can be written, say why, and take L1's fallback.
 4. **The repair** in the code generator, then the scratch copy rebuilt with it: `Hello` runs with the verifier on, and `VerifyJars` refuses no method of `fortress/FortressLibrary`.
@@ -437,9 +437,9 @@ Each rung's section is its worker's brief. The briefing keys of section 1 give t
 
 **Overlaps by file.** P and T edit `CodeGen.java`: "The rule the rungs keep". If the cause lies in a member that P or T names, report it and build the repair outside it.
 
-### P. An overloaded call with a type assumption at some of its dispatched arguments but not all, on the compiled path (row 818)
+### P. An overloaded call with a type assumption at some of its dispatched arguments but not all, on the compiled path (R-818)
 
-**The mission.** A type assumption `e asif T` makes the call around it choose its declaration as if `e` were a `T` (`Specification/basic/expressions/type-annotation.tex`, "Type Assumption"). The code generator compiles one at a dotted call's receiver, and at a call whose every dispatched argument is an assumption, by the declaration that the checker resolves (`CodeGen.assumedArgumentsCall`, `:7256`, from `forFunctionalRef`, `:4468`). At some arguments but not all it refuses: 'Can't compile a dispatched call whose arguments are not all type assumptions' (row 818; `compiler_tests/XXXAsIfPartialCallCompiled`). The one library's `String` has the form twice, `concatAndBalanceIfNecessary(s1 asif String, s2)` (`Library/String.fss:67`, `:69`), so under the selector `String` does not compile, and every program against the one library needs it (PROBES, wall 1). F-34's measure does not count it. You compile the form.
+**The mission.** A type assumption `e asif T` makes the call around it choose its declaration as if `e` were a `T` (`Specification/basic/expressions/type-annotation.tex`, "Type Assumption"). The code generator compiles one at a dotted call's receiver, and at a call whose every dispatched argument is an assumption, by the declaration that the checker resolves (`CodeGen.assumedArgumentsCall`, `:7256`, from `forFunctionalRef`, `:4468`). At some arguments but not all it refuses: 'Can't compile a dispatched call whose arguments are not all type assumptions' (R-818; `compiler_tests/XXXAsIfPartialCallCompiled`). The one library's `String` has the form twice, `concatAndBalanceIfNecessary(s1 asif String, s2)` (`Library/String.fss:67`, `:69`), so under the selector `String` does not compile, and every program against the one library needs it (PROBES, wall 1). F-34's measure does not count it. You compile the form.
 
 **The decisions this rung builds.** None names the mechanism. Section 3's forks P1 and P2.
 
@@ -462,9 +462,9 @@ Each rung's section is its worker's brief. The briefing keys of section 1 give t
 
 **Overlaps by file.** L and T edit `CodeGen.java`: "The rule the rungs keep".
 
-### T. A generic method called on a receiver typed by a type variable, on the compiled path (row 1076)
+### T. A generic method called on a receiver typed by a type variable, on the compiled path (R-1076)
 
-**The mission.** The branch of `CodeGen.forMethodInvocation` (`:7313`) for a call with static arguments casts the receiver's type to `TraitType` (`TraitType rt_tt = ((TraitType)receiverType)`, `:7404`); a receiver typed by a type variable crashes it: 'ClassCastException: class com.sun.fortress.nodes.VarType cannot be cast to class com.sun.fortress.nodes.TraitType' (row 1076). The one library's `__bigOperator2` (`Library/FortressLibrary.fss:1656-1677`) has it at `xs.generate[\L1\](...)` with `xs: F` and `F extends Generator[\E\]` (`:1675`), the one refused declaration of F-34's measure. Against the prelude the planner's seven lines show it (`plan-34/probes/programs/VarRecv.fss`). Rung I of climb batch 33 found a method's owner among an intersection's conjuncts (`intersectionMethodOwner`, `:7601`); you do the like for a type variable's bounds.
+**The mission.** The branch of `CodeGen.forMethodInvocation` (`:7313`) for a call with static arguments casts the receiver's type to `TraitType` (`TraitType rt_tt = ((TraitType)receiverType)`, `:7404`); a receiver typed by a type variable crashes it: 'ClassCastException: class com.sun.fortress.nodes.VarType cannot be cast to class com.sun.fortress.nodes.TraitType' (R-1076). The one library's `__bigOperator2` (`Library/FortressLibrary.fss:1656-1677`) has it at `xs.generate[\L1\](...)` with `xs: F` and `F extends Generator[\E\]` (`:1675`), the one refused declaration of F-34's measure. Against the prelude the planner's seven lines show it (`plan-34/probes/programs/VarRecv.fss`). Rung I of climb batch 33 found a method's owner among an intersection's conjuncts (`intersectionMethodOwner`, `:7601`); you do the like for a type variable's bounds.
 
 **The decisions this rung builds.** None names the mechanism. Section 3's fork T1.
 
@@ -486,9 +486,9 @@ Each rung's section is its worker's brief. The briefing keys of section 1 give t
 
 **Overlaps by file.** L and P edit `CodeGen.java`: "The rule the rungs keep".
 
-### G. NN32's two getters at NN32, and the checker's refusal of a getter that widens the return type of a getter it inherits (row 993)
+### G. NN32's two getters at NN32, and the checker's refusal of a getter that widens the return type of a getter it inherits (R-993)
 
-**The mission.** The one library's `NN32` declares `getter zero(): Number = unsigned(0)` and `getter one(): Number = unsigned(1)` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:264-265`), wider than `zero(): I` and `one(): I` that it inherits at `I = NN32` (`Library/FortressLibrary.fss:753-754`). The checker accepts them, and the code generator stops the whole of `FortressBuiltin`: 'Likely bug in static analysis, apparently malformed overload set not rejected for FortressBuiltin..NN32.one():Number' (row 993; the rehearsal's W4). A program's object below a trait of its own stops the same way against the prelude (`plan-34/probes/programs/WidenGetter.fss`). The checker has the rule of return types for a declaration that keeps another from being inherited (`OverloadingChecker.checkOverridingReturnType`, `:702`, by its comment at `:696-701`): at the same parameter types it checks the pair as an overloading (`:712-714`; the message of `returnTypeCheck`, `:742-743`), and an `override` that widens at `:726`. The object's getter passes all the same (PROBES, section 6), so the gap is the getter's; why the check does not reach it is yours to find. You repair the two lines and the checker.
+**The mission.** The one library's `NN32` declares `getter zero(): Number = unsigned(0)` and `getter one(): Number = unsigned(1)` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:264-265`), wider than `zero(): I` and `one(): I` that it inherits at `I = NN32` (`Library/FortressLibrary.fss:753-754`). The checker accepts them, and the code generator stops the whole of `FortressBuiltin`: 'Likely bug in static analysis, apparently malformed overload set not rejected for FortressBuiltin..NN32.one():Number' (R-993; the rehearsal's W4). A program's object below a trait of its own stops the same way against the prelude (`plan-34/probes/programs/WidenGetter.fss`). The checker has the rule of return types for a declaration that keeps another from being inherited (`OverloadingChecker.checkOverridingReturnType`, `:702`, by its comment at `:696-701`): at the same parameter types it checks the pair as an overloading (`:712-714`; the message of `returnTypeCheck`, `:742-743`), and an `override` that widens at `:726`. The object's getter passes all the same (PROBES, section 6), so the gap is the getter's; why the check does not reach it is yours to find. You repair the two lines and the checker.
 
 **The decisions this rung builds.** P-148 for the checker's timing. Section 3's forks G1 and G2.
 
@@ -513,9 +513,9 @@ Each rung's section is its worker's brief. The briefing keys of section 1 give t
 
 **Overlaps by file.** None.
 
-### F. Walk's native strings work without the library's line that names the object FlatString as a value (row 1090)
+### F. Walk's native strings work without the library's line that names the object FlatString as a value (R-1090)
 
-**The mission.** Walk's native `FlatString` sets the strings' constructor only when the object is made from its name (`interpreter/glue/prim/FlatString.java:32-35`, `makeNativeObject`), so the `FlatString` component names it, `ignore(FlatString)`, before its first native string (`Library/FlatString.fss:29`, under its comment "This initializes the constructor for FlatString before its type is used"; the team's line, `5a68404fdf`, respelled by the revival). Without the line walk's first string dies: 'NullPointerException: Cannot read field "selfType" because the return value of "...FNativeObject.getConstructor()" is null' (PROBES, wall 4). Once the next run writes `FlatString` over a payload class, the compiled path refuses that line: 'Can't compile the number type FlatString as a value yet' (`CodeGen.java:7019`). What such a name denotes is an open question on record (row 1082), which this rung leaves open (fork F1). You make walk ready for strings without the line, and take the line out.
+**The mission.** Walk's native `FlatString` sets the strings' constructor only when the object is made from its name (`interpreter/glue/prim/FlatString.java:32-35`, `makeNativeObject`), so the `FlatString` component names it, `ignore(FlatString)`, before its first native string (`Library/FlatString.fss:29`, under its comment "This initializes the constructor for FlatString before its type is used"; the team's line, `5a68404fdf`, respelled by the revival). Without the line walk's first string dies: 'NullPointerException: Cannot read field "selfType" because the return value of "...FNativeObject.getConstructor()" is null' (PROBES, wall 4). Once the next run writes `FlatString` over a payload class, the compiled path refuses that line: 'Can't compile the number type FlatString as a value yet' (`CodeGen.java:7019`). What such a name denotes is an open question on record (R-1082), which this rung leaves open (fork F1). You make walk ready for strings without the line, and take the line out.
 
 **The decisions this rung builds.** None names the mechanism. Section 3's fork F1.
 
@@ -537,16 +537,16 @@ Each rung's section is its worker's brief. The briefing keys of section 1 give t
 
 **Overlaps by file.** None.
 
-### C. The first program compiled and run against the one library under the gate: the carriers of its built-in types, the run time's prelude names, and its fourteen components compiled to jars in the onelibrary track (rows 874 and 1062)
+### C. The first program compiled and run against the one library under the gate: the carriers of its built-in types, the run time's prelude names, and its fourteen components compiled to jars in the onelibrary track (R-874 and R-1062)
 
-**The mission.** Under `FORTRESS_LIBRARY=one` a program compiles against the one library and does not run: no compile writes the library's jars (row 1062), since the code generator stops `FortressLibrary`, `FortressBuiltin` and `FlatString` whole at the wrappers of their helper classes, for no run-time class carries the one library's built-in types (row 874). The decisions on record fix each carrier: the seven number types as value objects over rung N's payload classes (P-178; fork N4, F-388); `Boolean`, `Char` and `FlatString` in the same form (review-queue item 513); the reader, the writer and the two stores as classes of the one library's traits (P-164, P-169); one build for both libraries (P-33), the second set of classes in a second folder (F-353; item 521's files of their own). The planner's probe built all of it in scratch on climb batch 33b's code, with run 1's five walls hacked past, compiled the fourteen in 197 s and ran `Hello` with the verifier on (PROBES, sections 2 and 3, the patch `plan-34/probes/rehearsal-34.patch`). It replaced the prelude's classes in place; you build them as a second set beside them. On the tree you start from, `285efad802`, run 1 has removed the five walls that the probe hacked past: rows 1078, 1076 and 993 are closed; row 1090 is closed for walk, and `FlatString.fss` names `FlatString` as a value no more; row 818 is rewritten to the partial forms that stay refused, none of which the fourteen components have. Under the selector `String` compiles whole, and the planner's measure counts 0 refused and 754 emitted (`plan-34/probes/measure-285efad802.txt`). In rung L's scratch copy, the probe's patch without row 1078's stand-in, the fourteen compiled and `Hello` ran with the verifier on (`compile-ladder/rung-label-local-verify/REPORT.md`, "The repair in the scratch copy"; F-393).
+**The mission.** Under `FORTRESS_LIBRARY=one` a program compiles against the one library and does not run: no compile writes the library's jars (R-1062), since the code generator stops `FortressLibrary`, `FortressBuiltin` and `FlatString` whole at the wrappers of their helper classes, for no run-time class carries the one library's built-in types (R-874). The decisions on record fix each carrier: the seven number types as value objects over rung N's payload classes (P-178; fork N4, F-388); `Boolean`, `Char` and `FlatString` in the same form (review-queue item 513); the reader, the writer and the two stores as classes of the one library's traits (P-164, P-169); one build for both libraries (P-33), the second set of classes in a second folder (F-353; item 521's files of their own). The planner's probe built all of it in scratch on climb batch 33b's code, with run 1's five walls hacked past, compiled the fourteen in 197 s and ran `Hello` with the verifier on (PROBES, sections 2 and 3, the patch `plan-34/probes/rehearsal-34.patch`). It replaced the prelude's classes in place; you build them as a second set beside them. On the tree you start from, `285efad802`, run 1 has removed the five walls that the probe hacked past: R-1078, R-1076 and R-993 are closed; R-1090 is closed for walk, and `FlatString.fss` names `FlatString` as a value no more; R-818 is rewritten to the partial forms that stay refused, none of which the fourteen components have. Under the selector `String` compiles whole, and the planner's measure counts 0 refused and 754 emitted (`plan-34/probes/measure-285efad802.txt`). In rung L's scratch copy, the probe's patch without R-1078's stand-in, the fourteen compiled and `Hello` ran with the verifier on (`compile-ladder/rung-label-local-verify/REPORT.md`, "The repair in the scratch copy"; F-393).
 
 **The decisions this rung builds.** P-33, P-37, P-178 with its detail, P-164, P-169. Section 3's forks C1 to C6.
 
 **What you build, in order.**
-1. **The tests first,** in `one_library_tests/`: the fourteen components' compile tests (fork C4), and `OneLibraryRunHello`, `Hello`'s `run` with `run_out_contains=` its line. Seen failing on the base (`285efad802`), through `junit.sh` with `FORTRESS_LIBRARY=one` exported, as the onelibrary track's JVM has it, in two calls with `ONE_JVM=1` (the re-read of 2026-11-20): the compiles of `FortressBuiltin`, `FlatString` and `FortressLibrary` red, each 'java.lang.RuntimeException: Can't generate header for method floatToString with jvm desc =Ljava/lang/String; stripped = FortressLibrary$String' and 'File FortressBuiltin.fss has 1 error.', and the same for the other two (row 874), which the harness reports as 'Must satisfy FAIL or fail should not appear in output compile'; `Hello`'s compile 'OK' and its run red, 'Exception in thread "main" java.lang.NoClassDefFoundError: fortress/FortressLibrary$String' and 'Failed to satisfy run_out_contains; expected Hello, one library' (row 1062).
+1. **The tests first,** in `one_library_tests/`: the fourteen components' compile tests (fork C4), and `OneLibraryRunHello`, `Hello`'s `run` with `run_out_contains=` its line. Seen failing on the base (`285efad802`), through `junit.sh` with `FORTRESS_LIBRARY=one` exported, as the onelibrary track's JVM has it, in two calls with `ONE_JVM=1` (the re-read of 2026-11-20): the compiles of `FortressBuiltin`, `FlatString` and `FortressLibrary` red, each 'java.lang.RuntimeException: Can't generate header for method floatToString with jvm desc =Ljava/lang/String; stripped = FortressLibrary$String' and 'File FortressBuiltin.fss has 1 error.', and the same for the other two (R-874), which the harness reports as 'Must satisfy FAIL or fail should not appear in output compile'; `Hello`'s compile 'OK' and its run red, 'Exception in thread "main" java.lang.NoClassDefFoundError: fortress/FortressLibrary$String' and 'Failed to satisfy run_out_contains; expected Hello, one library' (R-1062).
 2. **The second set** (fork C2): `src-one`, `build-one`, `build.xml`'s compile of it, the stamp over it, `bin/fortress_classpath` and the onelibrary track's JVM.
-3. **The tables:** `NamingCzar.payloadObjects`' rows for the one library's seven and for `Boolean`, `Char` and `FlatString` (fork C1), with `FlatString` read as an api of the selected library; the carried types' rows for the one library and the run's copy in `runtimeSystem/Naming.java`; the converters for a helper's `String`, `Object` and the stores (`FortressMethodAdapter`); a carried parent named by its interface (`NamingCzar.extendsClauseToInterfaces`). The probe's patch, `explorations/compile-ladder/plan-34/probes/rehearsal-34.patch`, holds each, marked; on this base it no longer applies whole (`git apply --check` fails on `Library/FlatString.fss` and `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss`), so take from it by hand only the pieces that this rung builds: the carriers, the tables, the converters, the names and the classes of the second set. Leave out its stand-ins for run 1's walls, in `FlatString.fss`, `FortressBuiltin.fss`, `FortressLibrary.fss` (rows 1078 and 1076) and `String.fss` (row 818), which run 1 landed or made unneeded, and its `OverloadSet.java` hunks marked "row 994", which are the batch after's.
+3. **The tables:** `NamingCzar.payloadObjects`' rows for the one library's seven and for `Boolean`, `Char` and `FlatString` (fork C1), with `FlatString` read as an api of the selected library; the carried types' rows for the one library and the run's copy in `runtimeSystem/Naming.java`; the converters for a helper's `String`, `Object` and the stores (`FortressMethodAdapter`); a carried parent named by its interface (`NamingCzar.extendsClauseToInterfaces`). The probe's patch, `explorations/compile-ladder/plan-34/probes/rehearsal-34.patch`, holds each, marked; on this base it no longer applies whole (`git apply --check` fails on `Library/FlatString.fss` and `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss`), so take from it by hand only the pieces that this rung builds: the carriers, the tables, the converters, the names and the classes of the second set. Leave out its stand-ins for run 1's walls, in `FlatString.fss`, `FortressBuiltin.fss`, `FortressLibrary.fss` (R-1078 and R-1076) and `String.fss` (R-818), which run 1 landed or made unneeded, and its `OverloadSet.java` hunks marked "R-994", which are the batch after's.
 4. **The classes of the second set** (forks C1, C2): payload classes `FBoolean`, `FCharacter`, `FJavaString`; `FJavaBufferedReader`, `FJavaBufferedWriter`, `FJavaArrayStore`, `FJavaRR64ArrayStore` over the one library's traits and their stub; its `LibraryNames`, which names the one library's seven and the three (`fortress.FortressLibrary$ZZ32`, `fortress.FortressBuiltin$NN32`, `fortress.FortressBuiltin$Boolean`, `FlatString$FlatString`, and so on).
 5. **The prelude's names at run** (fork C3): `FValue` and `MutableFValue`, `Utility`, and the raise strings of `nativeHelpers` and `runtimeValues` (88 lines in `nativeHelpers` name `fortress.CompilerBuiltin$` or `fortress.CompilerLibrary$` today: 87 raises, and the constant `FAIL_CALLED` of `runtime.java:29`, which four more raises name; and 11 raises in `runtimeValues`' `FortressBufferedReader` and `FortressBufferedWriter`); a test in which a compiled program against the one library catches `IntegerOverflow`.
 6. **The varargs indices and the numeral sites** (review-queue item 601): `emitVarargsArray` (`CodeGen.java:7985`), whose `FZZ32.make` of each index is at `:8014-8015`, and `forIntLiteralExpr` (`:4668`), whose `FZZ32.make` stands at `:4676-4677` for a numeral at `ZZ32` or `NN32` and at `:4717-4718` for a numeral at its default (item 601's `:7904` and `:4708` are of `ba3c7c876d`); by the probe, the one library's carried rows make their descriptors agree with `FZZ32`; show it with the varargs run test.
@@ -558,7 +558,7 @@ Each rung's section is its worker's brief. The briefing keys of section 1 give t
 
 **Rows.** Close 874 and 1062; 995 for `Boolean`, `Char` and `FlatString` if each now has one name at run, else a note; 1090's compiled half, a note. A new row for each wall that stops a run test.
 
-**Specification.** `Specification/appendices/changes.tex:6413-6414` ("against \library\ it compiles one, but a program compiled against \library\ does not run yet (row~1062)") and `:4052-4054` ("a program compiled against \library\ does not run yet, so no program with a varargs parameter runs on the compiled path"): before and after. `grep -rn '~874\|~1062' Specification --include=*.tex` for others.
+**Specification.** `Specification/appendices/changes.tex:6413-6414` ("against \library\ it compiles one, but a program compiled against \library\ does not run yet (R-1062)") and `:4052-4054` ("a program compiled against \library\ does not run yet, so no program with a varargs parameter runs on the compiled path"): before and after. `grep -rn '~874\|~1062' Specification --include=*.tex` for others.
 
 **Files.** `ProjectFortress/src-one/` (new); `build.xml` (the compile of `src-one`, the stamp, the onelibrary track's class path); `bin/fortress_classpath`; `compiler/NamingCzar.java`, its tables and `extendsClauseToInterfaces`; `compiler/nativeInterface/FortressMethodAdapter.java`; `runtimeSystem/Naming.java`; `compiler/runtimeValues/FValue.java`, `MutableFValue.java`, `Utility.java`, `LibraryNames.java`; the raise strings in `nativeHelpers/` and `runtimeValues/`; `CodeGen.java` only where item 601's sites need it; `one_library_tests/`. Not: the prelude's text and the first set's carriers but where fork C3 names them; the one library's text; walk; microGPT.
 
@@ -584,27 +584,27 @@ Each rung's section is its worker's brief. The briefing keys of section 1 give t
 
 The planner's brief, piece by piece, with its home here.
 
-- **The carriers (row 874), fork N4, the run time's prelude names:** rung C, run 2. Item 513's leftovers (the class of `FlatString` while it stays an object, `Boolean`, `Char`, the Java-backed traits, the stores) are C's, by rung N's machinery with classes of their own (item 521's default).
-- **`NN32`'s two getters (row 993):** rung G, with the checker's half, which reproduces against the prelude.
-- **`__bigOperator2`'s wall (row 1076):** rung T, with a test against the prelude.
-- **The one library compiled whole into jars, `Hello` run against it in the gate, the run tests of varargs and of row 315 promoted:** rung C, forks C4 and C6.
-- **The walls that the probe showed between `Hello` and its run under the gate:** row 818 (rung P), row 1078 (rung L), row 1090 (rung F and rung C).
+- **The carriers (R-874), fork N4, the run time's prelude names:** rung C, run 2. Item 513's leftovers (the class of `FlatString` while it stays an object, `Boolean`, `Char`, the Java-backed traits, the stores) are C's, by rung N's machinery with classes of their own (item 521's default).
+- **`NN32`'s two getters (R-993):** rung G, with the checker's half, which reproduces against the prelude.
+- **`__bigOperator2`'s wall (R-1076):** rung T, with a test against the prelude.
+- **The one library compiled whole into jars, `Hello` run against it in the gate, the run tests of varargs and of R-315 promoted:** rung C, forks C4 and C6.
+- **The walls that the probe showed between `Hello` and its run under the gate:** R-818 (rung P), R-1078 (rung L), R-1090 (rung F and rung C).
 - **Item 597:** its default stands.
-- **Item 592, row 1081 and row 1068:** the batch after's list, item 4.
+- **Item 592, R-1081 and R-1068:** the batch after's list, item 4.
 
 ### The planner's probes
 
-`compile-ladder/plan-34/probes/rehearsal.md` holds the rehearsal with its commands and output: the hacks (section 2), the walls in order (section 3), the verifier's count (section 4), how the gate can build the jars (section 5), and the rows (section 6). Its programs against the prelude: `VarRecv.fss` (row 1076), `WidenGetter.fss` (row 993), `ExitNumeral.fss` (row 340's kind), `LabelLocals3.fss` and `LabelLocals4.fss` (row 1078's shape, which verify).
+`compile-ladder/plan-34/probes/rehearsal.md` holds the rehearsal with its commands and output: the hacks (section 2), the walls in order (section 3), the verifier's count (section 4), how the gate can build the jars (section 5), and the rows (section 6). Its programs against the prelude: `VarRecv.fss` (R-1076), `WidenGetter.fss` (R-993), `ExitNumeral.fss` (R-340's kind), `LabelLocals3.fss` and `LabelLocals4.fss` (R-1078's shape, which verify).
 
 **Not run:** a gate stage, a whole suite, a timing, walk's answers for the prelude programs but `ExitNumeral`'s.
 
 ### Rows filed by plan
 
-By this planner on 2026-11-18, with `ledger.py add`: 1090, walk's native strings and the line that names `FlatString` as a value; 1091, `Vector`'s `-` written twice into its template class. Notes on rows 1054 and 1076. The probe's facts for rows 818, 993, 994, 1078 and 340 did not fit their rows' notes (each row within 210 characters of its 700); they are in the rehearsal's section 6 and in the rungs' sections, and each rung that closes one rewrites it. A rung's new rows go in its `record.md` as `NEW-<rung>-<n>`.
+By this planner on 2026-11-18, with `ledger.py add`: 1090, walk's native strings and the line that names `FlatString` as a value; 1091, `Vector`'s `-` written twice into its template class. Notes on R-1054 and R-1076. The probe's facts for R-818, R-993, R-994, R-1078 and R-340 did not fit their rows' notes (each row within 210 characters of its 700); they are in the rehearsal's section 6 and in the rungs' sections, and each rung that closes one rewrites it. A rung's new rows go in its `record.md` as `NEW-<rung>-<n>`.
 
 ### Left out, each with its home
 
-Section 2, "What the batch leaves out" and "For the batch after". Rows 994 and 1091 are the batch after's first item; row 1054 its second; the other forms of row 818, rows 996, 1055, 1056, 1035, 1085, 1086 and the checker's gaps its third; items 592, 1081 and 1068 its fourth, on the curator's answer.
+Section 2, "What the batch leaves out" and "For the batch after". R-994 and R-1091 are the batch after's first item; R-1054 its second; the other forms of R-818, R-996, R-1055, R-1056, R-1035, R-1085, R-1086 and the checker's gaps its third; items 592, 1081 and 1068 its fourth, on the curator's answer.
 
 ## 6. How it is run
 
@@ -649,7 +649,7 @@ The coordinator, for run 1, after the curator's go:
 5. **The launch from a turn that no message of the curator's started,** a check-in's turn.
 6. **Check-ins** for about 5 hours and a half, 45 minutes apart; the check-in file `<scratchpad>/batch34/checkins.txt`.
 
-For run 2, after run 1's landing: section C and "The rule the rungs keep" read again against the landed tree, with L's, P's and T's members of `CodeGen.java` as landed, rows 1078, 1076, 993 and 1090 closed and row 818 rewritten; a base build at run 1's landing (`/home/user/fortress-base41`, at `285efad802`); the generator's block for `--run 2`, checked and spliced; then steps 4 to 6 with 5.5 G free and check-ins for about 4 hours.
+For run 2, after run 1's landing: section C and "The rule the rungs keep" read again against the landed tree, with L's, P's and T's members of `CodeGen.java` as landed, R-1078, R-1076, R-993 and R-1090 closed and R-818 rewritten; a base build at run 1's landing (`/home/user/fortress-base41`, at `285efad802`); the generator's block for `--run 2`, checked and spliced; then steps 4 to 6 with 5.5 G free and check-ins for about 4 hours.
 
 ### The launch arguments
 
@@ -677,7 +677,7 @@ New rows go into the ledger only through `ledger.py add`, by the gather.
 
 ### After the landing
 
-- **PLAN:** phase 4's F-34 line with the count after each run; the line on the walls that only the switch shows: rows 874, 993 and 1062 closed, row 994 and the new row 1091 the batch after's; the run tests promoted; "Next" and the lines of climb batches 34 and 34b.
+- **PLAN:** phase 4's F-34 line with the count after each run; the line on the walls that only the switch shows: R-874, R-993 and R-1062 closed, R-994 and the new R-1091 the batch after's; the run tests promoted; "Next" and the lines of climb batches 34 and 34b.
 - **The review queue:** this record's forks as new items; items 513, 521 and 601 built; item 597 unchanged.
 - **The post-batch review** of each run; after run 2, the measure's script retired or taught to run without its patch.
 
@@ -685,17 +685,17 @@ New rows go into the ledger only through `ledger.py add`, by the gather.
 
 The batch edits no FACTS or POSITIONS entry. After run 1, these are false or name a closed row as open:
 
-- **F-34:** "the code generator refuses 2 declarations ... the measure's script counts 1 of them", with its sentences on `__bigOperator2` (row 1076) and on `String`'s call (row 818): both walls are gone.
-- **F-352:** "`NN32`'s two getters (row 993)" named as a wall that stands.
+- **F-34:** "the code generator refuses 2 declarations ... the measure's script counts 1 of them", with its sentences on `__bigOperator2` (R-1076) and on `String`'s call (R-818): both walls are gone.
+- **F-352:** "`NN32`'s two getters (R-993)" named as a wall that stands.
 
 After run 2:
 
 - **F-34:** "the count can be taken only on a patched tree", "No emitted class of the measure is run", "after the switch-over the code generator still stands between the library and bytecode": the fourteen compile to jars in each gate.
-- **F-352:** "A compiled program has run against the interpreter's library only in a scratch tree": `Hello` runs on `main` in the gate; the walls named open (rows 874 and 995; row 993 it marks fixed since run 1).
+- **F-352:** "A compiled program has run against the interpreter's library only in a scratch tree": `Hello` runs on `main` in the gate; the walls named open (R-874 and R-995; R-993 it marks fixed since run 1).
 - **F-353:** "the one library's seven are not yet compiled over them (F-388)", and "`main` has ... one set of run-time classes": a second set serves the one library's other carried types.
-- **F-381:** "A program compiled under the selection does not run yet, since the one library has no jars (F-34; row 1062)", and its list of tests.
+- **F-381:** "A program compiled under the selection does not run yet, since the one library has no jars (F-34; R-1062)", and its list of tests.
 - **F-388:** "for the prelude only (the one library's seven have no rows yet, fork N4)".
-- **F-390:** "By reading, a run there would fail at the array ... no program runs on the one library yet (row 1062)".
+- **F-390:** "By reading, a run there would fail at the array ... no program runs on the one library yet (R-1062)".
 - **P-164:** "At the switch-over, the run-time classes `FJavaBufferedWriter` and `FJavaBufferedReader` implement the one library's traits": under the selection they do from run 2, in the second set; the words stay true of the first set.
 - **P-33, P-37, P-178** stay true. P-33's words lost "by a second set of the run time's value classes" on 2026-11-18; the second set returns for the carried types other than the numbers, and the decision, one build for both libraries, is what the text says.
 
@@ -705,16 +705,16 @@ The batch writes no skill text. After the landings, the record-landing workflow'
 
 After run 1:
 
-- `references/compiler.md`, the type assumptions: "It refuses these forms (ledger row 818): a call of a functional method or an overloaded function with an assumption at some of its arguments but not all: 'Can't compile a dispatched call whose arguments are not all type assumptions'": it compiles (P).
-- No sentence names rows 1076, 1078, 993 or 1090; T, L, G and F make none false. `references/compiler.md`, the checker's gaps, lacks one that stays true after G: the checker refuses a getter that widens an inherited one's return type. A sentence to add (G).
+- `references/compiler.md`, the type assumptions: "It refuses these forms (ledger R-818): a call of a functional method or an overloaded function with an assumption at some of its arguments but not all: 'Can't compile a dispatched call whose arguments are not all type assumptions'": it compiles (P).
+- No sentence names R-1076, R-1078, R-993 or R-1090; T, L, G and F make none false. `references/compiler.md`, the checker's gaps, lacks one that stays true after G: the checker refuses a getter that widens an inherited one's return type. A sentence to add (G).
 
 After run 2:
 
 - `SKILL.md`, "How a program runs": "With the environment variable `FORTRESS_LIBRARY=one`, `fortress compile` reads the one library instead, and a program compiled so does not run yet": it runs once the fourteen jars are compiled (C).
-- `references/build-and-caches.md`, "The caches": "No compile writes the one library's jars yet, so a program compiled with the variable dies at its first library class: 'NoClassDefFoundError: fortress/FortressLibrary$String' (ledger row 1062)"; and the library order, which has a second form under the variable (C).
+- `references/build-and-caches.md`, "The caches": "No compile writes the one library's jars yet, so a program compiled with the variable dies at its first library class: 'NoClassDefFoundError: fortress/FortressLibrary$String' (ledger R-1062)"; and the library order, which has a second form under the variable (C).
 - `references/compiler.md`, varargs: "With `FORTRESS_LIBRARY=one`, it compiles a varargs parameter, though such a program does not run yet" (C).
 - `references/compiler.md`, "What the two paths share": the compiled `runtimeValues/` now has a second set in `src-one` for the one library (C).
-- `references/tests-writing.md`: "Give a plain test there a `compile` command only: a program compiled so does not run yet (ledger row 1062)" (C).
+- `references/tests-writing.md`: "Give a plain test there a `compile` command only: a program compiled so does not run yet (ledger R-1062)" (C).
 - `references/tests-running.md`: the onelibrary track compiles the fourteen components first, about 200 s (C).
 - `SKILL.md`, "The compiled runtime": "under the compiler's prelude, an `RR64`'s class extends `FRR64`": also under the one library (C).
 

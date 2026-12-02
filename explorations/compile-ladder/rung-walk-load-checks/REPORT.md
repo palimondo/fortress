@@ -1,6 +1,6 @@
 # Climb batch 12, rung W: walk's load checks of abstract methods, `override` and generic providers, and a top-level object expression
 
-- problem: rows 647, 648 and 649, measured through the harness by batch 11 rung W's skeptic (`explorations/compile-ladder/rung-walk-open-param/SKEPTIC.md:46-50`, `:63-66`), and row 653, measured by batch 11 rung C's skeptic (`explorations/compile-ladder/rung-checker-overloading/SKEPTIC.md:58-62`); the rows: `explorations/fortress-gap-ledger.md:309` (647), `:242` (648), `:243` (649), `:363` (653)
+- problem: R-647, R-648 and R-649, measured through the harness by batch 11 rung W's skeptic (`explorations/compile-ladder/rung-walk-open-param/SKEPTIC.md:46-50`, `:63-66`), and R-653, measured by batch 11 rung C's skeptic (`explorations/compile-ladder/rung-checker-overloading/SKEPTIC.md:58-62`); the rows: `explorations/fortress-gap-ledger.md:309` (647), `:242` (648), `:243` (649), `:363` (653)
 - spec: "any object inheriting an abstract method must define a body expression for the method" and "It is a static error if a declaration with the modifier override does not override any inherited declaration" (`Specification/basic/traits.tex:571`, `:594-595`); the Meet Rule for Functional Methods over "declarations occurring in trait or object declarations or object expressions" (`Specification/advanced/overloading.tex:471`); "Object expressions denote object values" (`Specification/basic/expressions/object.tex:31`)
 - precedent: the team's `Constructor.checkForDef` and its refusal "Object ... does not define an abstract method declared in type ..." (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:409` at 7fa767d48)
 - deviation: an inherited abstract method counts as defined by a declaration with a body at or below its parameter types, where the chapter's inheritance leaves the object inheriting the abstract declaration (`Specification/basic/traits.tex:521`)
@@ -13,46 +13,46 @@
 
 Four repairs of walk, under `interpreter/evaluator/` and `interpreter/env/`, in commit 8803d2f45, after the tests in 4c2ee7772. No line of the library, the checker, the harness or the specification changes.
 
-**An inherited abstract method left without a body (row 649).** Walk builds an object's methods in `Constructor.finishInitializing`, as a map from each signature to the type that gives it: the object's own declarations first, then its traits' declarations by specificity. The team's `checkForDef` refused a declaration that was neither a function declaration nor a native. But it returned for every `FnDecl`, a bodiless one included (`Constructor.java:414` at 7fa767d48). So `object O extends S end` loaded, where `S` declares `tag(self, x: ZZ32): ZZ32` with no body, and `tag(O, 3)` stopped with "MethodClosure tag(...) has neither body nor def instanceof Method".
+**An inherited abstract method left without a body (R-649).** Walk builds an object's methods in `Constructor.finishInitializing`, as a map from each signature to the type that gives it: the object's own declarations first, then its traits' declarations by specificity. The team's `checkForDef` refused a declaration that was neither a function declaration nor a native. But it returned for every `FnDecl`, a bodiless one included (`Constructor.java:414` at 7fa767d48). So `object O extends S end` loaded, where `S` declares `tag(self, x: ZZ32): ZZ32` with no body, and `tag(O, 3)` stopped with "MethodClosure tag(...) has neither body nor def instanceof Method".
 
 Now `checkForDef` returns only for a declaration with a body (`Constructor.java:428-429`), so the team's own refusal fires on an abstract one: "Object O does not define an abstract method declared in type S". This covers:
 - object expressions, which walk lifts to objects and finishes at load (`ComponentWrapper.registerObjectExprs`);
-- the case that row 614 reached anew: an object below a trait whose abstract `override` overrides a concrete declaration inherits only the abstract one.
+- the case that R-614 reached anew: an object below a trait whose abstract `override` overrides a concrete declaration inherits only the abstract one.
 
-The check accepts an abstract declaration when the object also provides a declaration with a body of the same name and self position whose parameter types are each a subtype of the abstract one's (`definedBelow`, `Constructor.java:466-484`). The library needs this. `NewlineReduction` declares `simpleJoin(a: String, b: String)` under `AssociativeReduction`'s abstract `simpleJoin(a: Any, b: Any)` (`Library/FortressLibrary.fss:3496-3499`, `:3116`). Without the allowance, walk refused the library at load, and so every program (section 4). Decision 2 lists the ways weighed; row 666 gates the residue.
+The check accepts an abstract declaration when the object also provides a declaration with a body of the same name and self position whose parameter types are each a subtype of the abstract one's (`definedBelow`, `Constructor.java:466-484`). The library needs this. `NewlineReduction` declares `simpleJoin(a: String, b: String)` under `AssociativeReduction`'s abstract `simpleJoin(a: Any, b: Any)` (`Library/FortressLibrary.fss:3496-3499`, `:3116`). Without the allowance, walk refused the library at load, and so every program (section 4). Decision 2 lists the ways weighed; R-666 gates the residue.
 
-**An `override` that overrides nothing (row 653, walk's half).** `Constructor.checkOverrides` (`Constructor.java:555-576`) refuses an `override` declaration when, among the declarations the type's immediate supertraits provide, it overrides none of those with its name and its self position. "Overrides" is judged by `overriddenBy`, row 614's reading. The check runs:
+**An `override` that overrides nothing (R-653, walk's half).** `Constructor.checkOverrides` (`Constructor.java:555-576`) refuses an `override` declaration when, among the declarations the type's immediate supertraits provide, it overrides none of those with its name and its self position. "Overrides" is judged by `overriddenBy`, R-614's reading. The check runs:
 - for an object's own declarations (`:267`);
 - for each trait above an object, as `providedByTrait` computes what that trait provides (`:527`);
 - for a trait without static parameters that declares an `override`, when pass 3 meets it (`BuildEnvironments.forTraitDecl3`, `BuildEnvironments.java:874`), so such a trait that no object extends is checked too. A generic trait's is checked only where an object without static parameters extends one of its instances.
 
-A generic declaration is not refused, and neither is one beside an inherited declaration of the same name that is generic or that walk cannot read. The message is "Invalid override of f in B: f(x:FortressLibrary.String):FortressLibrary.String... has the modifier override and does not override any inherited declaration". The checker's half waits on row 650.
+A generic declaration is not refused, and neither is one beside an inherited declaration of the same name that is generic or that walk cannot read. The message is "Invalid override of f in B: f(x:FortressLibrary.String):FortressLibrary.String... has the modifier override and does not override any inherited declaration". The checker's half waits on R-650.
 
-**The Meet Rule for a generic provider (row 647).** Batch 10's check ran over the traits and objects without static parameters, and batch 11's over the object expressions without them (`BuildEnvironments.java:1217`, `:993` at 7fa767d48). Now:
+**The Meet Rule for a generic provider (R-647).** Batch 10's check ran over the traits and objects without static parameters, and batch 11's over the object expressions without them (`BuildEnvironments.java:1217`, `:993` at 7fa767d48). Now:
 - `checkFunctionalMethodMeets` also checks each trait or object with static parameters (`BuildEnvironments.java:1278-1280`);
 - `registerObjectExprs` checks each object expression with static parameters (`ComponentWrapper.java:186`), which is how walk lifts an object expression inside a generic function.
 
 Each is checked through a stand-in for all its instances (`symbolicInstance`, `BuildEnvironments.java:1032-1055`). The stand-in is a trait or object with the declaration's members. Its static parameters are symbolic types, made the way walk makes a generic method's (`SingleFcn.createSymbolicInstantiation`, now public, `SingleFcn.java:163`), and its extends clause is read in that environment. It is bound nowhere and adds its functional methods to no overloading. `FunctionalMethodMeets` reads it as it reads a declared type. It does not read a pair whose parameter types mention a static parameter, or a pair that a symbolic supertype provides (`OverloadedFunction.java:1076-1110`, `:1170`). So a pair is refused only where it is refused for every instance. Decision 1 says why the check reads the declaration and not the instance.
 
-**A top-level variable holding an object expression (row 648).** `CUWrapper.initVars` first visited the component's declarations, which initializes its top-level variables, and only then bound the object expressions' constructors (`registerObjectExprs`). So `zz = object extends A end` stopped with "Missing value: *objectexpr_ObjectExpr". It now binds the constructors first (`CUWrapper.java:284-286`).
+**A top-level variable holding an object expression (R-648).** `CUWrapper.initVars` first visited the component's declarations, which initializes its top-level variables, and only then bound the object expressions' constructors (`registerObjectExprs`). So `zz = object extends A end` stopped with "Missing value: *objectexpr_ObjectExpr". It now binds the constructors first (`CUWrapper.java:284-286`).
 
 ## 2. The tests: failing, then passing
 
 The tests are in `ProjectFortress/tests/`. They were committed first (4c2ee7772) and run through the harness on the base's code before the edit was built.
 
 Promoted:
-- `AbstractMethodUndefinedWalk` (row 649); its key now names the refusal: `load_exception_contains=does not define an abstract method declared in type S`.
-- `FunctionalMethodMeetGenericProviderWalk` (row 647).
-- `ObjectExpressionTopLevelVariableWalk` (row 648).
+- `AbstractMethodUndefinedWalk` (R-649); its key now names the refusal: `load_exception_contains=does not define an abstract method declared in type S`.
+- `FunctionalMethodMeetGenericProviderWalk` (R-647).
+- `ObjectExpressionTopLevelVariableWalk` (R-648).
 
-Written first as the owed expected failure, then promoted: `XXXOverrideNothingWalk`, now `OverrideNothingWalk` (row 653), keyed `load_exception_contains=does not override any inherited declaration`.
+Written first as the owed expected failure, then promoted: `XXXOverrideNothingWalk`, now `OverrideNothingWalk` (R-653), keyed `load_exception_contains=does not override any inherited declaration`.
 
 Added beside them:
-- `AbstractMethodUndefinedObjectExpressionWalk`: row 649 on an object expression.
-- `AbstractOverrideUndefinedWalk`: row 649 through a trait's abstract `override`.
-- `OverrideNothingInTraitWalk`: row 653 on a trait.
-- `FunctionalMethodMeetGenericObjectExpressionWalk`: row 647 on an object expression in a generic function, alone. It is needed because the provider test's first refusal, at its generic object, masks the refusal at its object expression.
-- `FunctionalMethodMeetGenericTraitWalk`: row 647 on a generic trait.
+- `AbstractMethodUndefinedObjectExpressionWalk`: R-649 on an object expression.
+- `AbstractOverrideUndefinedWalk`: R-649 through a trait's abstract `override`.
+- `OverrideNothingInTraitWalk`: R-653 on a trait.
+- `FunctionalMethodMeetGenericObjectExpressionWalk`: R-647 on an object expression in a generic function, alone. It is needed because the provider test's first refusal, at its generic object, masks the refusal at its object expression.
+- `FunctionalMethodMeetGenericTraitWalk`: R-647 on a generic trait.
 
 Gated residues (section 12): `XXXAbstractMethodUndefinedGenericWalk`, `XXXOverrideNothingGenericWalk`, `XXXAbstractMethodPartlyDefinedWalk`.
 
@@ -75,7 +75,7 @@ The promoted `OverrideNothingWalk` on the old code (`FORTRESS_HOME=/home/user/fo
 
 The first expected failure added, `XXXOverrideNothingWalk`, ran red on the fix, through the harness on the new code before its promotion (10:38:53Z): " Refused at load as its keys name".
 
-The passing run, after the last change of code (`explorations/compile-ladder/rung-inference-walk/harness-one.sh $PWD/tmp/rung-walk-load-checks/h-final ...`, 10:47:42Z, tree 8803d2f45), covered the rung's 14 tests and the 7 whose verdicts the section keeps (`ObjectExpressionTopLevelVariableWalk`, `OverrideInTraitWalk`, `disp0`, `disp1`, `FunctionalMethodMeetProvided`, `FileConversion`, `XXXUnimplementedMethod`): "OK (21 tests)". `FunctionalMethodMeetObjectExpressionWalk` and `FunctionalMethodOverrideOtherPathWalk` (row 615's pin) are among the 14, each " OK Saw expected refusal at load". The four refusals and row 648's test ran again on the filled cache (10:48:11Z, "cache filled"): "OK (5 tests)". The expected failures of rows 591, 592, 612 and 616 stayed green (10:38:53Z run, each " OK Saw expected exception").
+The passing run, after the last change of code (`explorations/compile-ladder/rung-inference-walk/harness-one.sh $PWD/tmp/rung-walk-load-checks/h-final ...`, 10:47:42Z, tree 8803d2f45), covered the rung's 14 tests and the 7 whose verdicts the section keeps (`ObjectExpressionTopLevelVariableWalk`, `OverrideInTraitWalk`, `disp0`, `disp1`, `FunctionalMethodMeetProvided`, `FileConversion`, `XXXUnimplementedMethod`): "OK (21 tests)". `FunctionalMethodMeetObjectExpressionWalk` and `FunctionalMethodOverrideOtherPathWalk` (R-615's pin) are among the 14, each " OK Saw expected refusal at load". The four refusals and R-648's test ran again on the filled cache (10:48:11Z, "cache filled"): "OK (5 tests)". The expected failures of R-591, R-592, R-612 and R-616 stayed green (10:38:53Z run, each " OK Saw expected exception").
 
 The interpreter suite ran once, on 8803d2f45 (`ant testSystem`, 10:44:26Z): "BUILD SUCCESSFUL", "Total time: 2 minutes 50 seconds". Shards 132, 135, 134 and 134: 535 tests, no failure. Batch 11's gate ran 526 (`explorations/compile-ladder/climb-batch-11/gate/summary.txt`); the nine new files make up the difference. `ant testSpecData` is the gate's.
 
@@ -114,16 +114,16 @@ The library and every test now load as before, because of two choices (decisions
 
 The Meet Rule check of generic declarations refused none of the library's 146: the logging build logged "PROBE647made" 146 times per load of a one-file program, all made. The `override` check refused only the rung's tests.
 
-The library defects found this way are rows 667 (`IntMap.genComb`), 668 (`SeededRandomGen`'s `seedSize`, `reseed` and `perturbed`) and 669 (`AnyGen.perturb`), each measured on the old code (section 6). `simpleJoin` is row 628's, which rung G of this batch types at `R`.
+The library defects found this way are R-667 (`IntMap.genComb`), 668 (`SeededRandomGen`'s `seedSize`, `reseed` and `perturbed`) and 669 (`AnyGen.perturb`), each measured on the old code (section 6). `simpleJoin` is R-628's, which rung G of this batch types at `R`.
 
-The demos (section 6): five now meet the rung's refusals: `BirdCount1z`, `BirdCount2a`, `GenomeUtil1z`, `GenomeUtil2a` and `npbft` (row 670).
+The demos (section 6): five now meet the rung's refusals: `BirdCount1z`, `BirdCount2a`, `GenomeUtil1z`, `GenomeUtil2a` and `npbft` (R-670).
 
 ## 5. What the specification settles
 
-- The traits chapter makes rows 649 and 653 static errors (`traits.tex:570-572`, `:594-595`).
+- The traits chapter makes R-649 and R-653 static errors (`traits.tex:570-572`, `:594-595`).
 - The Meet Rule names object expressions and generic declarations alike (`overloading.tex:470-471`).
-- Row 648 is a defect against `object.tex:31`.
-- The chapter's inheritance (`traits.tex:521-529`) also refuses an abstract method defined only at narrower types (row 666). Read literally, it also refuses one that narrower bodies cover through a `comprises` clause (Q1).
+- R-648 is a defect against `object.tex:31`.
+- The chapter's inheritance (`traits.tex:521-529`) also refuses an abstract method defined only at narrower types (R-666). Read literally, it also refuses one that narrower bodies cover through a `comprises` clause (Q1).
 - The chapter defines "overrides" by a strict subtype (`:589`), where both paths use a plain subtype (Q2).
 - `grep -rn 'row~64[6-9]\|row~653' Specification/` finds nothing.
 
@@ -147,7 +147,7 @@ Each program was run on the old code with `explorations/coordinator/tools/old-fo
   - `CoverAbstractProbe` (`dna`'s shape: `trait D comprises { P, Q }` with abstract `f(self, other: D)`, and `P` declaring `f` over `P` and over `Q`) exits 0, and walk prints `2`;
   - `PartAbstractProbe` (`XXXAbstractMethodPartlyDefinedWalk`'s program) exits 255 with "Domain Number is not a subtype of ZZ32".
 - The 62 demos, each for at most 60 s from `ProjectFortress/demos` (a scratch loop over `../../bin/fortress $f`; output in `tmp/`):
-  - Five meet the rung's refusals (row 670):
+  - Five meet the rung's refusals (R-670):
     - `BirdCount1z` and `BirdCount2a`: new "Object FileBasedReadList does not define an abstract method declared in type ReadList: .../GenomeUtil1z.fss:68:3-17: nextRange():()" (and `GenomeUtil2a.fss:74`); old, they print their events and exit 0.
     - `GenomeUtil1z` and `GenomeUtil2a`: the same refusal; old "Missing value: run".
     - `npbft`: new "Object Complex does not define an abstract method declared in type Number: ... asFloat():RR64"; old "Failed to find any matching overload" at `npbft.fss:31:5-7`, at run time.
@@ -170,7 +170,7 @@ The distance (`explorations/coordinator/tools/distance/run.sh tmp/rung-walk-load
         class OT                     67 -> 33     (-34)
         class G1                      0 -> 18     (+18)
 
-with R4 2 -> 1 too. No site moved, read by row (row 577): `diff <(sort explorations/compile-ladder/gate/distance-sites.tsv) <(sort tmp/rung-walk-load-checks/dist-post/errors.tsv)` prints nothing. The per-site list is newer than batch 11's tables (f9d3ec826), and the classes moved with classify.py's change after it (9d24290fb, "Distance classes: classify.py finds its library places by declaration (row 577)"), not with this rung. The stage's own list holds the compiled checker's eight refusals of `simpleJoin`'s partial definitions ("The inherited abstract method simpleJoin(a:Any,b:Any):Any from the trait AssociativeReduction[\T\] has no concrete implementation in the object MinReduction"), the compiled side of 666's library instances.
+with R4 2 -> 1 too. No site moved, read by row (R-577): `diff <(sort explorations/compile-ladder/gate/distance-sites.tsv) <(sort tmp/rung-walk-load-checks/dist-post/errors.tsv)` prints nothing. The per-site list is newer than batch 11's tables (f9d3ec826), and the classes moved with classify.py's change after it (9d24290fb, "Distance classes: classify.py finds its library places by declaration (R-577)"), not with this rung. The stage's own list holds the compiled checker's eight refusals of `simpleJoin`'s partial definitions ("The inherited abstract method simpleJoin(a:Any,b:Any):Any from the trait AssociativeReduction[\T\] has no concrete implementation in the object MinReduction"), the compiled side of 666's library instances.
 
 The ladder subset is empty, so nothing ran. No file of the baseline's `raw/` names a class the rung edits or one of its messages (`grep -rlE 'interpreter\.(env|evaluator)|BuildEnvironments|CUWrapper|ComponentWrapper|SingleFcn|values\.Constructor|does not define an abstract method|registerObjectExprs' explorations/compile-ladder/baseline-2026-09-19/raw | wc -l` prints 0), and no code outside `interpreter/` uses those classes.
 
@@ -179,16 +179,16 @@ The ladder subset is empty, so nothing ran. No file of the baseline's `raw/` nam
 None in the specification. Its sentences on the interpreter (`grep -rn -i interpreter` over `Specification/basic/traits.tex`, `Specification/advanced/overloading.tex`, `Specification/basic/expressions/object.tex` and `Specification/appendices/changes.tex`) concern other checks (`overloading.tex:617`, `changes.tex:105`, `:1367-1374`).
 
 In the record and the skill, for the gather:
-- `explorations/coordinator/FACTS.md:146`: "`BuildEnvironments.checkComprisesClauses` runs `OverloadedFunction.FunctionalMethodMeets` over every trait and object without static parameters, and `BuildEnvironments.finishObjectTrait` runs it over every object expression without static parameters", and "the residues are rows 611, 612, 616 and 647".
-- `explorations/coordinator/FACTS.md:147`: "one in a generic function takes the function's static parameters and is not checked, as a generic object is not (row 647)"; "`XXXFunctionalMethodMeetGenericProviderWalk.fss`" among the residues; and "an object below a trait whose abstract `override` declaration overrides a concrete one inherits only the abstract one, which walk does not refuse at load (row 649)".
-- `.claude/skills/fortress-repo/references/revival-changes.md:60`: "unless the object has static parameters: walk checks no generic object (ledger row 647)".
+- `explorations/coordinator/FACTS.md:146`: "`BuildEnvironments.checkComprisesClauses` runs `OverloadedFunction.FunctionalMethodMeets` over every trait and object without static parameters, and `BuildEnvironments.finishObjectTrait` runs it over every object expression without static parameters", and "the residues are R-611, R-612, R-616 and R-647".
+- `explorations/coordinator/FACTS.md:147`: "one in a generic function takes the function's static parameters and is not checked, as a generic object is not (R-647)"; "`XXXFunctionalMethodMeetGenericProviderWalk.fss`" among the residues; and "an object below a trait whose abstract `override` declaration overrides a concrete one inherits only the abstract one, which walk does not refuse at load (R-649)".
+- `.claude/skills/fortress-repo/references/revival-changes.md:60`: "unless the object has static parameters: walk checks no generic object (ledger R-647)".
 - `.claude/skills/fortress-repo/references/interpreter.md:36-41`, "What walk checks": its list of refusals lacks the two new ones.
 
 record.md gives the replacements.
 
 ## 9. Decisions
 
-1. **Row 647 is checked on the declaration, at load, through a symbolic stand-in** (`BuildEnvironments.java:1032-1055`). The rule's condition is a type that provides both declarations. A pair whose parameter types do not mention the static parameters is provided alike by every instance, so the declaration answers for all of them. It answers at load, where the section's test keys the refusal (`load_exception_contains=`). Not taken:
+1. **R-647 is checked on the declaration, at load, through a symbolic stand-in** (`BuildEnvironments.java:1032-1055`). The rule's condition is a type that provides both declarations. A pair whose parameter types do not mention the static parameters is provided alike by every instance, so the declaration answers for all of them. It answers at load, where the section's test keys the refusal (`load_exception_contains=`). Not taken:
    - The check at each instantiation walk makes (`FTypeGeneric.make`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTypeGeneric.java:199-290`). It refuses at run time, when an instance is first made, which the harness reports as "Failed after load" (`ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java:509`). It never checks a generic type that no run instantiates, and it runs at every instantiation.
    - A symbolic instance made through `FTypeGeneric.make` itself. It would enter the generic's memo. And an object instance with symbolic arguments is not marked symbolic (`types/FTypeObjectInstance.java:26-37`), so it would add its functional methods to the top-level overloads (`types/FTraitOrObjectOrGeneric.java:123-124`).
    - Reading the declaration's syntax without a type: `FunctionalMethodMeets` needs a type below its supertypes as the self parameter's type (`OverloadedFunction.java:1086-1098`).
@@ -196,19 +196,19 @@ record.md gives the replacements.
    - The chapter read literally (`traits.tex:521-529`, `:571-572`). It refuses `NewlineReduction` at load, and so every program, and the team's `FileConversion.fss` (section 4).
    - The compiled checker's coverage (`AbstractMethodChecker.scala:94-118`). It refuses `NewlineReduction` too, since `(String, String)` does not cover `(Any, Any)`.
 
-   Either reading becomes possible once the library's partial definitions are repaired (rows 628, 668, 669). Row 666 gates the residue, and Q1 asks which reading should then hold.
-3. **Generic objects are not checked for rows 649 and 653** (`Constructor.java:261`). Not taken:
-   - Checking each instance as its constructor is made, at run time. That refuses, at their first instance, `IntMap`'s three objects and `SeededRandomGenWithDistribution` (rows 667, 668), and their tests then stop.
+   Either reading becomes possible once the library's partial definitions are repaired (R-628, R-668, R-669). R-666 gates the residue, and Q1 asks which reading should then hold.
+3. **Generic objects are not checked for R-649 and R-653** (`Constructor.java:261`). Not taken:
+   - Checking each instance as its constructor is made, at run time. That refuses, at their first instance, `IntMap`'s three objects and `SeededRandomGenWithDistribution` (R-667, R-668), and their tests then stop.
    - Checking a symbolic stand-in through `Constructor`. That builds closures and overloads over symbolic types, and would refuse the same library objects at load.
 
-   Row 665 gates the residue.
-4. **"Overrides" means a subtype, equal types included**, for row 653's check. This is the reading of `overriddenBy` (`Constructor.java:615-634`), of row 614's decision 3 (`explorations/compile-ladder/rung-walk-open-param/REPORT.md:193`) and of the checker's `providedAndOverridden` (`ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:1663`). Not taken: the chapter's "strict subtype" (`traits.tex:589`), which refuses an `override` that repeats an inherited declaration's parameter types (Q2).
+   R-665 gates the residue.
+4. **"Overrides" means a subtype, equal types included**, for R-653's check. This is the reading of `overriddenBy` (`Constructor.java:615-634`), of R-614's decision 3 (`explorations/compile-ladder/rung-walk-open-param/REPORT.md:193`) and of the checker's `providedAndOverridden` (`ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:1663`). Not taken: the chapter's "strict subtype" (`traits.tex:589`), which refuses an `override` that repeats an inherited declaration's parameter types (Q2).
 5. **A trait's `override` is checked where pass 3 meets a trait that declares one, and where an object's constructor reads the traits above it.** Not taken:
    - Every trait at load: that builds the members of every trait no object extends (`types/FTypeTrait.java:107-116` builds them lazily).
    - Objects only: that misses a trait no object extends.
 6. **The constructors of the object expressions are bound before the top-level variables**, in `CUWrapper.initVars` (`CUWrapper.java:284-286`), as the section says. Not taken: binding every component's constructors before any component's variables, in `Driver.evalComponent` (`ProjectFortress/src/com/sun/fortress/interpreter/Driver.java:243-245`), which is outside the section's files. A variable of one component that evaluates another component's object expression is not measured. Superseded on the branch: the skeptic's fix `c17cff594`, which the judge upheld (`JUDGE.md`), binds every component's constructors before any component's variables in `Driver.evalComponent`, the way not taken here, and gates that variable (`ProjectFortress/tests/ObjectExpressionImportedVariableWalk.fss`).
-7. **`XXXComprisesLibraryTraitUnlistedExtender.fss` is respelled** with `asFloat(self): RR64 = 0.0` in `Value`, so that it still measures row 22 (the library's `comprises` clause, unchecked) and not the new refusal. Not taken: leaving it red; rekeying it, which would change what it measures.
-8. **The library's slips get rows with `none` as reproducer** (667, 668, 669). While the library is ill-formed, a gated test can pass only by calling the undefined method, and the specification gives no result for these components. Each row's notes hold the command and its output. The demos' slip (670) takes the demo as reproducer, as row 449 does.
+7. **`XXXComprisesLibraryTraitUnlistedExtender.fss` is respelled** with `asFloat(self): RR64 = 0.0` in `Value`, so that it still measures R-22 (the library's `comprises` clause, unchecked) and not the new refusal. Not taken: leaving it red; rekeying it, which would change what it measures.
+8. **The library's slips get rows with `none` as reproducer** (667, 668, 669). While the library is ill-formed, a gated test can pass only by calling the undefined method, and the specification gives no result for these components. Each row's notes hold the command and its output. The demos' slip (670) takes the demo as reproducer, as R-449 does.
 
 No decision of the curator covers decisions 2, 3, 4, 7 and 8. Each acts on the reading given above, and each can be undone.
 
@@ -236,15 +236,15 @@ No decision of the curator covers decisions 2, 3, 4, 7 and 8. Each acts on the r
 
 ## 12. Defects and their homes
 
-- Row 649: repaired, home 1: `AbstractMethodUndefinedWalk`, `AbstractMethodUndefinedObjectExpressionWalk`, `AbstractOverrideUndefinedWalk`.
-- Row 653, walk's half: repaired, home 1: `OverrideNothingWalk`, `OverrideNothingInTraitWalk`. The checker's half stays with row 650.
-- Row 647: repaired, home 1: `FunctionalMethodMeetGenericProviderWalk`, `FunctionalMethodMeetGenericObjectExpressionWalk`, `FunctionalMethodMeetGenericTraitWalk`.
-- Row 648: repaired, home 1: `ObjectExpressionTopLevelVariableWalk`.
-- Row 665, walk checks no generic object for rows 649 and 653: home 2, `XXXAbstractMethodUndefinedGenericWalk` and `XXXOverrideNothingGenericWalk`, green on the old code (10:40:27Z) and the new (10:47:42Z).
-- Row 666, walk accepts an abstract method defined only at narrower types: home 2, `XXXAbstractMethodPartlyDefinedWalk`, green on both. The checker refuses its program.
-- Rows 667, 668 and 669, the library's objects that leave inherited abstract methods undefined: home 3, rows only (decision 8).
-- Row 670, the demos that leave inherited abstract methods undefined: home 3, a row whose reproducer is the demo.
-- Row 570 (the checker's half of rows 618 and 647): after the rung, walk refuses at load a generic provider and an object expression in a generic function that the compiled checker accepts. This is a note, not a repair. The row's notes are nearly full (658 of 700 characters), so the record gives it no note.
+- R-649: repaired, home 1: `AbstractMethodUndefinedWalk`, `AbstractMethodUndefinedObjectExpressionWalk`, `AbstractOverrideUndefinedWalk`.
+- R-653, walk's half: repaired, home 1: `OverrideNothingWalk`, `OverrideNothingInTraitWalk`. The checker's half stays with R-650.
+- R-647: repaired, home 1: `FunctionalMethodMeetGenericProviderWalk`, `FunctionalMethodMeetGenericObjectExpressionWalk`, `FunctionalMethodMeetGenericTraitWalk`.
+- R-648: repaired, home 1: `ObjectExpressionTopLevelVariableWalk`.
+- R-665, walk checks no generic object for R-649 and R-653: home 2, `XXXAbstractMethodUndefinedGenericWalk` and `XXXOverrideNothingGenericWalk`, green on the old code (10:40:27Z) and the new (10:47:42Z).
+- R-666, walk accepts an abstract method defined only at narrower types: home 2, `XXXAbstractMethodPartlyDefinedWalk`, green on both. The checker refuses its program.
+- R-667, R-668 and R-669, the library's objects that leave inherited abstract methods undefined: home 3, rows only (decision 8).
+- R-670, the demos that leave inherited abstract methods undefined: home 3, a row whose reproducer is the demo.
+- R-570 (the checker's half of R-618 and R-647): after the rung, walk refuses at load a generic provider and an object expression in a generic function that the compiled checker accepts. This is a note, not a repair. The row's notes are nearly full (658 of 700 characters), so the record gives it no note.
 
 ## 13. Commands worked out
 

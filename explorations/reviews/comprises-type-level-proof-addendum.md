@@ -135,7 +135,7 @@ order. The same family with an incompatible resolving return must be refused.
 
 **Remaining boundary, not new work in this note:** coverage must hold across
 all legal extenders. The already-recorded cross-component closure gap
-(row 487) is not discharged by this proof or by passing local examples.
+(R-487) is not discharged by this proof or by passing local examples.
 Generic instantiation, coercion resolution, coverage-search termination,
 and actual code generation likewise retain their existing proof or
 implementation obligations. No new probes, build, implementation change,
@@ -203,7 +203,7 @@ with cycle detection; do not infer termination merely from a supposed
 finite clause depth. Return a conservative failure on an unresolved case.
 
 `TypeHierarchyChecker.everyKnownSubtypeListed` (275–289) checks the extenders
-in its available trait table. Row 487 records that a later component can
+in its available trait table. R-487 records that a later component can
 escape this check. Therefore the implementation does not yet establish the
 proof's closed-world premise for every accepted program. This limitation
 predates the new meet search and remains a real limitation.
@@ -213,7 +213,7 @@ repair broken closure or prove coverage. If an outside object escapes the
 listed cases, uniqueness is no longer justified. A complete implementation
 must enforce closure at extension/link/load boundaries, or restrict/guard
 the cases that rely on it. This review does not add that repair to 7b:
-retain row 487 as an explicit dependency of the full guarantee. If full
+retain R-487 as an explicit dependency of the full guarantee. If full
 cross-component soundness is required before enabling coverage, closing
 487 or choosing a checked restricted domain is prerequisite; calling it
 a runtime obligation without a mechanism is insufficient.

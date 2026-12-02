@@ -66,7 +66,7 @@ What I would do:
 - Expect an integer power to answer its base's type. Never write an integer base other than 1 or -1 with a negative exponent: I would write `2.0^(-1)`. Remember that the compiled `ZZ32` power gives 0 there until the switch-over.
 
 Limits:
-- I cannot tell whether line 54's "IntLiteral's arithmetic answers a ZZ32 (row 578)" is the rule or a defect.
+- I cannot tell whether line 54's "IntLiteral's arithmetic answers a ZZ32 (R-578)" is the rule or a defect.
 
 ### Reductions and comprehensions (lines 60-64)
 
@@ -98,7 +98,7 @@ Limits:
 - **When to read the file conflicts with the core (line 3). Confidence: high.** The file says "Read the part whole, after `SKILL.md`, before work". Its title is the one that the core gives `references/revival-changes.md`. The core tells a worker to load that part only "when a team source, an old note or your training disagrees with this skill", and says it holds "each change with its contradiction and reason", which this file mostly drops. The core also points to `revival-changes.md`, "Static parameters", but the heading here is "Static parameters, `where` clauses and sizes". Until the core names this file as the orientation, a worker gets two instructions.
 - **Rule or tree? (line 5 against line 7 and the body). Confidence: medium-high.** Line 5 says "Each rule states the tree as it stands", yet line 7 says that a ledger row names each departure "from a rule". So a rule is a target, and the tree may depart from it.
   - The bold headlines mix both readings. "Overloads may differ in their static parameters" states a rule. "The compiled checker applies the exclusion rule, and walk does not" and "A reduction's static argument depends on the path" state tree behaviour.
-  - A worker cannot tell whether a sentence that cites a row, such as an empty `SUM` giving integer 0 (row 716) or `IntLiteral` answering `ZZ32` (row 578), is a fact to build on and test for, or a defect that a fix will remove. Suggested fix: say once that a sentence citing a row states a known departure that may change, so never assert it in a test as correct and never depend on it.
+  - A worker cannot tell whether a sentence that cites a row, such as an empty `SUM` giving integer 0 (R-716) or `IntLiteral` answering `ZZ32` (R-578), is a fact to build on and test for, or a defect that a fix will remove. Suggested fix: say once that a sentence citing a row states a known departure that may change, so never assert it in a test as correct and never depend on it.
 
 ### Dispatch and overloading
 
@@ -122,7 +122,7 @@ Limits:
 - **"Several declarations can cover the meet of two overloads together" (line 25). Confidence: medium.** It is about overload validity, so it belongs in Dispatch beside the core's "a third covers their meet". In the `comprises` paragraph it reads as if it were about `comprises`.
 - **"Main component" (line 25). Confidence: medium.** The core does not define it. I read it as the program's own component, not the library's.
 - **"Only where the inherited parameter types are strictly narrower" (line 27). Confidence: medium.** It inverts Java and Scala, and "narrower" does not say than what (than the overriding declaration's).
-- **"Exceptions: the checker accepts it (row 653), and the code generator refuses the modifier (row 650)" (line 27). Confidence: medium-high.**
+- **"Exceptions: the checker accepts it (R-653), and the code generator refuses the modifier (R-650)" (line 27). Confidence: medium-high.**
   - "Exceptions" to what? These are departures, not exceptions to the rule.
   - "Refuses the modifier" reads two ways: every `override`, or only a Java-style one. If it is every `override`, no compiled program can use the rule that line 27 teaches. A worker cannot tell whether to write `override` in code that must compile.
 - **"Needs a split" (line 29). Confidence: medium.** It is not defined. I read it as a cover made of several narrower bodies.
@@ -147,7 +147,7 @@ Limits:
 
 - **"Route A", "Route C", "the forest rule", "the team's 2012 patent applications" (line 52). Confidence: high (terms not given).** "Route A" and "Route C" also imply a route B that the line never mentions. The patents are not among the team's sources that the core lists (specification, papers, library, implementations), so a worker cannot tell whether they count as evidence.
 - **"Walk gives it the class `Int`, `Long` or `BigNum` by its value, as `ZZ32`, `ZZ64` or `ZZ`" (line 54). Confidence: medium-high.** "As" reads two ways: "which is", or "standing for". If `Int` is `ZZ32`, then `Box[\Int\]` being unlike `Box[\ZZ32\]` makes no sense. The intended reading is presumably that `Int` is a leaf below `ZZ32`, which should be said.
-- **"`IntLiteral`'s arithmetic answers a `ZZ32` (row 578)" (line 54). Confidence: medium.** It does not say on which path. The row reads as a departure, but the sentence reads as a rule.
+- **"`IntLiteral`'s arithmetic answers a `ZZ32` (R-578)" (line 54). Confidence: medium.** It does not say on which path. The row reads as a departure, but the sentence reads as a rule.
 - **"A tie that only a numeral makes" (line 56). Confidence: medium.** I read it as an ambiguity that arises only because a numeral coerces to every number type. That needs saying.
 - **`(2/3)^(-1)` (line 58). Confidence: medium.** It implies that `/` on two integers gives a rational. The orientation never states that, and a Java reader assumes integer division.
 
@@ -175,7 +175,7 @@ I read Astra's two questions, as the brief gives them, as: does the passage chan
 - **"As the team's walk did" (line 13).** History. It is marginal: it helps only to explain old team tests, which line 7 already warns about in general. Confidence: low.
 
 **Detail that changes no action:**
-- **The nine-row list "(rows 539, 416, 786, 412, 759, 779, 780, 788, 787)" (line 17).** It is unsorted and gives no content. The action ("find the row in `interpreter.md`") does not need it. Confidence: medium.
+- **The nine-row list "(R-539, R-416, R-786, R-412, R-759, R-779, R-780, R-788, R-787)" (line 17).** It is unsorted and gives no content. The action ("find the row in `interpreter.md`") does not need it. Confidence: medium.
 - **"Walk is unchanged" (line 31).** Walk has no static types (core and line 68), so no action depends on this. Confidence: medium.
 - **"The checker computes any power of 0, 1 or -1, and other powers up to the exponent 4096" (line 48).** This is a limit that almost no work meets. It could shrink to "the checker refuses size powers above 4096 or below 0". Confidence: low.
 - **"This holds until walk runs the checker (P-12, P-76)" (line 54).** It describes a future state and changes no action now. Confidence: low.

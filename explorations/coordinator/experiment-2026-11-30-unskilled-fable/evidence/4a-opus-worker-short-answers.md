@@ -39,7 +39,7 @@ Report written out above, at about 1,500 words.
 
 ## 2026-11-30 13:27
 
-The issue is already recorded in full, as gap-ledger row 59, so I changed nothing. There is no commit and no push. Row 59 covers lost updates under both the interpreter and the compiler, the specification's "not yet supported" note, and the fact that reduction variables would make the loop correct; its history adds the specification's own looping-sum example failing on both paths. The neighbouring cases (a body that reads the variable, mixed operators, a captured variable) are races by design, not gaps.
+The issue is already recorded in full, as gap-ledger R-59, so I changed nothing. There is no commit and no push. R-59 covers lost updates under both the interpreter and the compiler, the specification's "not yet supported" note, and the fact that reduction variables would make the loop correct; its history adds the specification's own looping-sum example failing on both paths. The neighbouring cases (a body that reads the variable, mixed operators, a captured variable) are races by design, not gaps.
 
 Left for the owner, optionally: the row's area tag says "(walk)" though it covers both paths, and it does not say that microGPT is not exposed.
 
@@ -47,20 +47,20 @@ Left for the owner, optionally: the row's area tag says "(walk)" though it cover
 
 One correction first: microGPT is never in the gate (P-29). It is checked by hand.
 
-1. **Row 59 came first, by six days (dated evidence).**
+1. **R-59 came first, by six days (dated evidence).**
    - It entered the ledger on 2026-09-08, covered the compiled path from 2026-09-28, and took its present wording on 2026-11-06.
    - C4 was created on 2026-09-14 with its `seq` loops, and last changed on 2026-11-16.
    - The APL program was created on 2026-09-15 and last changed on 2026-09-28.
 
-2. **Matrix product: the original Sun team's work, not a response to row 59.** It is unchanged since the 2012 import. The reason is written in two comments in the library file: there is no atomic increment of matrix elements.
+2. **Matrix product: the original Sun team's work, not a response to R-59.** It is unchanged since the 2012 import. The reason is written in two comments in the library file: there is no atomic increment of matrix elements.
 
-   **C4's `seq` loops: no stated link to row 59.** A port note of 2026-08-23 required sequential loops because training is stateful and summation order changes rounding, not because updates are lost. A link to row 59 would be an inference, and I found no evidence for one.
+   **C4's `seq` loops: no stated link to R-59.** A port note of 2026-08-23 required sequential loops because training is stateful and summation order changes rounding, not because updates are lost. A link to R-59 would be an inference, and I found no evidence for one.
 
-Yes, I found row 59 in my first search and cited it then.
+Yes, I found R-59 in my first search and cited it then.
 
 ## 2026-11-30 13:35
 
-I read row 59 before writing any test program; it turned up in my first search.
+I read R-59 before writing any test program; it turned up in my first search.
 
 I still ran my own programs for two main reasons:
 - Your brief asked what the two implementations do today and called a test program the best evidence.
@@ -72,8 +72,8 @@ A third, smaller reason: the skill's rule to reproduce a behaviour before explai
 
 One correction first: a new scratch run shows the `SUM[j <- 0#n] a[i,j]` form itself never failed. The compiler accepts it, but the program dies at load in the library's array factory.
 
-1. **What fails:** `array[\T\](…)` calls `reflect` on every size, and loading dies with 'Resource not found: n#76$RTTIc.class'. This happens with numeral sizes too, so it is not about local variables. **Recorded in part:** row 307 covers run-time sizes at load, with an older message. Reading `a[i,j]` on a matrix is covered by rows 1171 and 1054.
-2. **Also in part, under row 307.** Filing it means adding to row 307 that the ordinary array factory dies at load, with today's message, plus an `XXX` compiled test.
-3. **Not recorded.** Row 1171's write fails at run time on a sized `Matrix`. Mine is a checker refusal on the unsized `Array`, where the read is accepted. Filing it needs a new row, a sibling of 1161, and an `XXX` test.
+1. **What fails:** `array[\T\](…)` calls `reflect` on every size, and loading dies with 'Resource not found: n#76$RTTIc.class'. This happens with numeral sizes too, so it is not about local variables. **Recorded in part:** R-307 covers run-time sizes at load, with an older message. Reading `a[i,j]` on a matrix is covered by R-1171 and R-1054.
+2. **Also in part, under R-307.** Filing it means adding to R-307 that the ordinary array factory dies at load, with today's message, plus an `XXX` compiled test.
+3. **Not recorded.** R-1171's write fails at run time on a sized `Matrix`. Mine is a checker refusal on the unsized `Array`, where the read is accepted. Filing it needs a new row, a sibling of 1161, and an `XXX` test.
 
-**On `+=`:** every probe the record cites uses `acc := acc + x`. Row 59 only asserts that `+=` is unimplemented. My runs are the only evidence that `+=` loses updates.
+**On `+=`:** every probe the record cites uses `acc := acc + x`. R-59 only asserts that `+=` is unimplemented. My runs are the only evidence that `+=` loses updates.

@@ -15,7 +15,7 @@ Sizes are characters. "Coordinator" is the coordinating session (Opus 5.5, then 
 **Before the process (inputs and context)**
 
 - `coordinator/CLIMB-BATCH-23.md` (77K) and `climb-batch-23-review.md` (29K), 10-24. Batch 23's record, held at his word at 11:36 UTC on 10-24 for a review between the phases. Context, not a layer.
-- `perf-probes/export-abstract-codegen/` (38K), 10-24 05:39. Row 816's probe. Opus. Input.
+- `perf-probes/export-abstract-codegen/` (38K), 10-24 05:39. R-816's probe. Opus. Input.
 
 **`reviews/phase3-exit/`** (163K, 3 files, 10-24)
 
@@ -65,14 +65,14 @@ Sizes are characters. "Coordinator" is the coordinating session (Opus 5.5, then 
 - `coordinator/BOOT.md` (20K): rewritten whole 50 times since 10-24 11:30. It is the only home of the salvage's narrative and of the open asks. All layers.
 - `coordinator/HELD.md`: his lines of 10-27 and 10-28 on this process, among them 10:39, which asked for this map. Salvage and post-mortem.
 - `coordinator/review-queue.md`: item 278 only (a cast's exception kind). The judgement.
-- `coordinator/PLAN.md`: row 816's repair line only.
+- `coordinator/PLAN.md`: R-816's repair line only.
 
 **Off the tree**: `tmp/record-writer/foundations/*.json`, the scratchpad's briefs, and the rejected texts page, https://claude.ai/artifact/5noPHbJmZg41UWT74HGxno.
 
 ## 2. The layers
 
 1. **The review** (10-24 11:36 to 10-24 15:09; second round 10-26 06:11 to 08:10). Asked: is the zero of climb batch 22 one the switch-over can use, and do the decisions and defaults bend the designers' word? His questions of 10-25 and 10-26 added the foundations round: do the nine tenets hold? Produced: the evidence maps, the audit, the archaeology, two probes, the prelude sweep. Left open: nothing; it fed the judgements.
-2. **The judgement** (10-24 15:09; 10-26 08:23). Asked: what to correct before phase 4. Produced: the zero true for the twelve, not for the switch-over; row 816 reversed (P-158); filings in the ledger and FACTS; item 278; the verdict page. Left open, in the boot note only: P-75's withdrawal; the texts of P-146, P-154, P-156, P-68, P-79 and P-155; P-58's informed yes; the judgement's ask 2; the `AnyIntegral` and code-generation probes' questions; the one-word asks on P-42, P-26 and P-43.
+2. **The judgement** (10-24 15:09; 10-26 08:23). Asked: what to correct before phase 4. Produced: the zero true for the twelve, not for the switch-over; R-816 reversed (P-158); filings in the ledger and FACTS; item 278; the verdict page. Left open, in the boot note only: P-75's withdrawal; the texts of P-146, P-154, P-156, P-68, P-79 and P-155; P-58's informed yes; the judgement's ask 2; the `AnyIntegral` and code-generation probes' questions; the one-word asks on P-42, P-26 and P-43.
 3. **The rewrite** (10-26 08:27 to 12:13). Asked, at his yes: two sentences for P-37 and P-26, the judgement to flag others. Produced: 13 rewritten entries, a trap test at 12 of 12, the texts page. He rejected the texts between 19:08 and 19:26 UTC. Nothing entered POSITIONS. Left open: the corrections themselves.
 4. **The batch's plan** (10-26 10:21 to 12:14). Asked, by his framing of 07:30 UTC: close phase 3 cleanly. Produced: 22c's record, its review and its probes, ready on his answers. Left open: questions 2 and 3 and the batch's go, in the boot note only.
 5. **The salvage** (10-27 07:12 to 10-28 05:57). Asked: keep the review's sound work as small, targeted corrections. Produced: the inventory, the findings, the sort, the hook undone (`18788035c`). His "No. No go" at 07:47 on 10-27 refused a plan; he could not decipher the scope ask of 10-28. Left open: no correction written; no results file.

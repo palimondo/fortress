@@ -39,7 +39,7 @@ Context read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and from its
 
 **Conditions:** Compiled path only, at the first use of each instantiation. The classes exist only in memory (SKILL.md: never on disk).
 
-**Consequence:** A failure while a generic instantiation loads can be a defect of the class loader (SKILL.md and `compiler.md` say to read ledger rows 408 and 559 first). Do not look on disk for an instantiated class. A size shows up in the class name and as an `RTTIsize` descriptor.
+**Consequence:** A failure while a generic instantiation loads can be a defect of the class loader (SKILL.md and `compiler.md` say to read ledger R-408 and R-559 first). Do not look on disk for an instantiated class. A size shows up in the class name and as an `RTTIsize` descriptor.
 
 **Evidence:** The skill's "The compiled run time"; F-129; `perf-probes/nat/java.md` section 1. No test named.
 
@@ -71,10 +71,10 @@ Context read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and from its
 
 **Consequence:** Under walk, write sized parameters as `Vector[\RR64,s\]` (or the equivalent generic form), not `RR64[n]`. A wrong size is fatal, not catchable, so a test of a size mismatch must expect the run to end. Making sizes drive an optimisation would be new work.
 
-**Evidence:** `Specification/basic/trait-parameters.tex:97`; rows 214, 23 and 254; F-40, F-67, F-129.
+**Evidence:** `Specification/basic/trait-parameters.tex:97`; R-214, R-23 and R-254; F-40, F-67, F-129.
 
 **Could not resolve:**
-- "row 214", "row 23", "row 254": these are bare "row" numbers. I take them as gap-ledger rows (`records.md`: "Reports cite a row by its number"), but the entry does not say "ledger". Minor wording.
+- "R-214", "R-23", "R-254": these are bare "row" numbers. I take them as gap-ledger rows (`records.md`: "Reports cite a row by its number"), but the entry does not say "ledger". Minor wording.
 - "no optimization uses them (F-40)": F-12 cites F-40 for the `BaseTask.inATransaction` check, a different subject. I cannot tell whether F-40 is a broader fact on compiled-code cost or whether one of the two citations is wrong. Unclear wording, or a wrong citation.
 - `DOT`: I read it as the dot-product operator. The skill names only `DOTPLUS`, `DOTMINUS` and `DOTTIMES` (wrapping operators). This is a library concept I could not confirm.
 - `ProgramError`: not in the skill. I take it as walk's Java error class. `interpreter.md` says a `catch` sees only a `FortressError`, which fits "no `catch` takes".
@@ -82,13 +82,13 @@ Context read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and from its
 
 ## F-21, "The February 2011 Working Draft's bare `Nothing` ... compiles on neither path"
 
-**Established:** The February 2011 Working Draft declares `Nothing` as one object that is a `Maybe[\T\]` for every `T`: `object Nothing extends Maybe[\T\] excludes Just[\T\] where {T extends Object}`. Neither path accepts it. Both stop with a syntax error at `excludes`, because the grammar allows no `excludes` clause on an object. With that clause removed, both report `T is undefined` at the `T` in the `extends` clause: a `where` clause on an object does not bind a type variable used in its `extends` clause (row 17 says the same for traits). The current specification rejects this form in any case, by instantiation exclusion. It marks the form "Not allowed" beside the generic `Nothing[\T\]`, which is what the library uses (F-167). Position P-90 still calls the bare `Nothing` future work, waiting for such `where` clauses. Review-queue item 224 holds this disagreement for the curator.
+**Established:** The February 2011 Working Draft declares `Nothing` as one object that is a `Maybe[\T\]` for every `T`: `object Nothing extends Maybe[\T\] excludes Just[\T\] where {T extends Object}`. Neither path accepts it. Both stop with a syntax error at `excludes`, because the grammar allows no `excludes` clause on an object. With that clause removed, both report `T is undefined` at the `T` in the `extends` clause: a `where` clause on an object does not bind a type variable used in its `extends` clause (R-17 says the same for traits). The current specification rejects this form in any case, by instantiation exclusion. It marks the form "Not allowed" beside the generic `Nothing[\T\]`, which is what the library uses (F-167). Position P-90 still calls the bare `Nothing` future work, waiting for such `where` clauses. Review-queue item 224 holds this disagreement for the curator.
 
 **Conditions:** Both paths. It holds for the Working Draft's exact declaration and for that declaration without `excludes`.
 
 **Consequence:** Do not try to build or use the bare `Nothing`. Use the library's `Nothing[\T\]`. The conflict between P-90 and today's specification is the curator's to settle (item 224). A worker should not settle it.
 
-**Evidence:** `Specification-1.0-frozen/basic-lib/convenience.tex:40`; measured in `reviews/spec-refused-examples.md`, E4; row 17; F-167; `compile-ladder/rung-maybe/REPORT.md` section 5.
+**Evidence:** `Specification-1.0-frozen/basic-lib/convenience.tex:40`; measured in `reviews/spec-refused-examples.md`, E4; R-17; F-167; `compile-ladder/rung-maybe/REPORT.md` section 5.
 
 **Could not resolve:**
 - "instantiation exclusion": not defined in the skill. The skill's "No type may extend two instantiations of one generic trait" seems to be the rule, since one object extending `Maybe[\T\]` for every `T` extends many instantiations. This is a language concept, only partly found.
@@ -102,9 +102,9 @@ Context read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and from its
 
 **Conditions:** Only when the component's name and the api's name differ. Both paths.
 
-**Consequence:** Name each api after the component that implements it (as `compiler.md`'s traps also say). Whoever fixes this promotes the expected-failure test `compiler_tests/XXXExportVarRungXLinked.test` (it turns red when the fix lands) and closes row 320.
+**Consequence:** Name each api after the component that implements it (as `compiler.md`'s traps also say). Whoever fixes this promotes the expected-failure test `compiler_tests/XXXExportVarRungXLinked.test` (it turns red when the fix lands) and closes R-320.
 
-**Evidence:** `Specification/basic/components/overview.tex`; the expected-failure test above; row 320; `compile-ladder/rung-export-var/REPORT.md`, "The measurement that separates them".
+**Evidence:** `Specification/basic/components/overview.tex`; the expected-failure test above; R-320; `compile-ladder/rung-export-var/REPORT.md`, "The measurement that separates them".
 
 **Could not resolve:**
 - "A fix can go on either side": walk fails in the repository and the separately compiled run fails in the code generator's naming. A code-generator fix alone would seem to leave walk failing, and a repository fix alone might not fix the separately compiled run. I cannot tell whether either fix alone is enough for both paths. Unclear wording.

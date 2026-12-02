@@ -118,13 +118,13 @@ The ways the language and the library offer, by kind of entry:
 - the coordinator's call of way A+ for `Condition` (the batch record's section 2, "Defaults already taken", 2);
 - fork 3 for `RR64`'s rounding, in place of the call that brought 3 errors ("Defaults already taken", 3);
 - P-90's reading: it speaks of the bare `Nothing` only;
-- P-68: the float brackets, `round` and `truncate` become `ZZ` in row 330's own rung, after the switch-over. Today they are `ZZ64` under walk, which these lines now say.
+- P-68: the float brackets, `round` and `truncate` become `ZZ` in R-330's own rung, after the switch-over. Today they are `ZZ64` under walk, which these lines now say.
 
 ## 6. Old against new
 
 - `ProjectFortress/tests/ExportAlignedMembersWalk.fss` through the harness: 'OK (1 test)' on the base (02:08:28Z) and on the edit (02:09:59Z).
 - A probe of `RR64`'s rounding under walk on the base, before the edit: `bin/fortress ProbeRounding.fss` in my tree at `64386618b` (scratch). It printed 'floor-bracket lit 2 ZZ64', 'ceil-bracket lit 3 ZZ64', 'truncate lit 2 ZZ64', 'truncate float 2 ZZ64'. So before the edit, walk already answered `ZZ64` from the literal's `RR64` methods, though they declared `ZZ` and `RR64`. The edit's `ZZ64` states what walk answered.
-- Rows 188 and 283 on the old code: `explorations/coordinator/tools/old-fortress.sh /home/user/fortress-base22 /home/user/fortress-exportlast/tmp/old-caches ProbeNarrow.fss` printed 'narrow floor-bracket 7 ZZ32' and 'truncate 7.0 7 ZZ64'. Neither row's failure reproduces at the base: 'Cannot find definition for method truncate given receiver 7.0' for row 188, and '... narrow given receiver 3: ZZ64' for row 283.
+- R-188 and R-283 on the old code: `explorations/coordinator/tools/old-fortress.sh /home/user/fortress-base22 /home/user/fortress-exportlast/tmp/old-caches ProbeNarrow.fss` printed 'narrow floor-bracket 7 ZZ32' and 'truncate 7.0 7 ZZ64'. Neither row's failure reproduces at the base: 'Cannot find definition for method truncate given receiver 7.0' for R-188, and '... narrow given receiver 3: ZZ64' for R-283.
 
 ## 7. Sentences made false
 
@@ -133,16 +133,16 @@ The ways the language and the library offer, by kind of entry:
 - I grepped for a sentence that states any of these: `Condition`'s or `Maybe`'s supertypes, a range subscript of `Just` or `Nothing`, the parameters of `BigReduction` or `Comprehension`, the signatures of the distributes, `TotalComparison`'s `=`, or `RR64`'s rounding at a float type. What it found:
   - `Specification/basic/expressions/if.tex:53` and `while.tex:29`, 'A \TYP{Condition} is a generator that generates 0 or 1 element.', which stay true;
   - `Specification/basic/inference.tex:410` and `Specification/appendices/changes.tex:1291`, which name `BigReduction` and `Comprehension` but not their parameters;
-  - `changes.tex:3885-3887`, which leaves the floating-point rounding to row 330, still so;
+  - `changes.tex:3885-3887`, which leaves the floating-point rounding to R-330, still so;
   - `Specification/advanced-lib/comparison.tex:25-39`, which shows no `=`.
 - No Appendix I Effect and no note on walk or the compiled path is made false.
 
 **In the record, for the gather:**
 - F-282's 'the `FortressLibrary` export error names 15 traits and objects' and its list: now one, `String`.
 - P-68's 'and `round` and `truncate` are `ZZ64`, `ZZ` or `RR64` by declaration'. No float `truncate` is declared `RR64` now: `fss:501` is `ZZ64`. `round` stays `ZZ` at `fss:502`, and `ZZ64` in `Float` (`FortressBuiltin.fss:192`).
-- Row 330's notes: '`truncate` is `RR64` in `trait RR64`'s body (`Library/FortressLibrary.fss:498`)'.
+- R-330's notes: '`truncate` is `RR64` in `trait RR64`'s body (`Library/FortressLibrary.fss:498`)'.
 - F-63's '`Condition` is the sequential generator trait at `Library/FortressLibrary.fsi:933`': it is now at `:934`, still a sequential generator, and now a `ZeroIndexed` in the api too.
-- Row 533's claim (added by the skeptic): '`10.0^(-5)` ... ties `RR64`'s `opr ^(self, b:RR64)` with `MultiplicativeRing`'s `opr ^(self, other:ZZ64)`'. The api's `RR64` power now takes `b:Number` (`Library/FortressLibrary.fsi:367`), and the tie does not reproduce at the base either (`SKEPTIC.md`, section 3).
+- R-533's claim (added by the skeptic): '`10.0^(-5)` ... ties `RR64`'s `opr ^(self, b:RR64)` with `MultiplicativeRing`'s `opr ^(self, other:ZZ64)`'. The api's `RR64` power now takes `b:Number` (`Library/FortressLibrary.fsi:367`), and the tie does not reproduce at the base either (`SKEPTIC.md`, section 3).
 
 ## 8. Points to report
 
@@ -160,7 +160,7 @@ The ways the language and the library offer, by kind of entry:
   - `DelegatedIndexed`'s `size`: the same body it inherited.
 - **Sentences made false:** none in the specification (section 7); four in the record, for the gather.
 - **Files edited beyond those named, and edits of String, the checker or walk's Java:** none. The edit is `Library/FortressLibrary.fsi` and `Library/FortressLibrary.fss` at the lines the brief names, plus the guard in `ProjectFortress/tests/`.
-- **A template check of row 330's new line** by `explorations/coordinator/tools/ledger.py rewrite 330 <line> --ledger <scratch copy> --history <scratch copy>`, once, on scratch copies under `tmp/`. It refused for length ('notes-length: 724 characters; at most 700') and wrote nothing tracked. The ledger and its history are untouched; later length checks were by my own count.
+- **A template check of R-330's new line** by `explorations/coordinator/tools/ledger.py rewrite 330 <line> --ledger <scratch copy> --history <scratch copy>`, once, on scratch copies under `tmp/`. It refused for length ('notes-length: 724 characters; at most 700') and wrote nothing tracked. The ledger and its history are untouched; later length checks were by my own count.
 
 ## 9. Decisions
 
@@ -169,7 +169,7 @@ The ways the language and the library offer, by kind of entry:
    - Not taken: a comment, as climb batch 20's fork 5 did for `immutableArray`'s ranks (`fsi:1530-1533`), whose component held them in a comment; `abstract` in the api.
    - Evidence: the component has no text of them, now or at `a874948ac`, so there is nothing to mirror; the brief names them out.
 3. **`RR64`'s rounding: the component at `ZZ64`** (fork 3).
-   - Not taken: the api at the component's `ZZ` and `RR64`, the call, which brought 3 return-type errors at `Float`'s three; `Float`'s results changed now, which is P-68's own rung (row 330).
+   - Not taken: the api at the component's `ZZ` and `RR64`, the call, which brought 3 return-type errors at `Float`'s three; `Float`'s results changed now, which is P-68's own rung (R-330).
    - Evidence: walk already answered `ZZ64` (section 6), which is what the api and `Float` declare.
 4. **`DelegatedIndexed`'s `size` stated in the component** (fork 9).
    - Not taken: the api's line out (4 abstract-method errors, measured by the planner); a check rule that counts inherited bodies (a checker change).
@@ -181,10 +181,10 @@ The ways the language and the library offer, by kind of entry:
    - Not taken: ways A, R, B, B+, C, D, D+ and E (`explorations/perf-probes/condition-zeroindexed/REPORT.md`, sections 3 and 4).
 7. **The api at the component's headers for `TotalComparison`'s `=`, `^`, `Just`'s meets and joins, the distributes and the big operators' parameters** (forks 5, 7, 8 and 12).
    - Not taken: the component at the api's headers, since the api's distributes are built nowhere and the component's `TotalComparison` forms avoid the ambiguity its comment names; a check rule that lets a value parameter meet an api getter (a checker change no text asks for).
-8. **Row 330 given by its whole new line**, where the brief names a note.
+8. **R-330 given by its whole new line**, where the brief names a note.
    - Not taken: the note alone.
    - Evidence: the row's notes say '`truncate` is `RR64` in `trait RR64`'s body', which the edit makes false, so a note beside them would contradict the row. The brief's note text is folded into the new line (record.md).
-9. **Notes for rows 188 and 283**, which the brief does not name. Evidence: section 6.
+9. **Notes for R-188 and R-283**, which the brief does not name. Evidence: section 6.
 10. **The ladder subset of three files** whose first error names a touched member, with the eighteen microGPT components.
     - Not taken: running none, on the ground that no ladder file compiles against the interpreter's library.
     - Evidence: the baseline's `ladder.tsv` rows.
@@ -195,14 +195,14 @@ No decision of the curator's is acted against, and no step was taken that cannot
 ## 10. Defects, each with its home
 
 - **The 14 export entries (F-282):** home 1, repaired by this change. The test is the distance stage's per-site list (`explorations/compile-ladder/gate/distance-sites.tsv` before; the merged gate's list after). The walk guard `ExportAlignedMembersWalk` keeps the members' values.
-- **Rows 188 and 283:** they no longer reproduce at the base (section 6). This is the absence of a defect, not a defect measured. record.md has a note for each row; the gather can close or retire them.
+- **R-188 and R-283:** they no longer reproduce at the base (section 6). This is the absence of a defect, not a defect measured. record.md has a note for each row; the gather can close or retire them.
 - No other defect was found, and no new row is opened.
 
 ## 11. For FACTS
 
 F-282, rewritten after this rung:
 - The fact: the `FortressLibrary` export error names one trait, `String` (rung T's). The 14 others are gone: the api states its component's members at the component's headers, and seven component lines take the api's types.
-- What it means: with T, the export error's site leaves the distance. The zero rests on the landed reading of `abstract` (question 1, row 816).
+- What it means: with T, the export error's site leaves the distance. The zero rests on the landed reading of `abstract` (question 1, R-816).
 - Its test: the distance stage's per-site list; walk's values by `ProjectFortress/tests/ExportAlignedMembersWalk.fss`.
 - Detail: this report, sections 1 and 2.
 

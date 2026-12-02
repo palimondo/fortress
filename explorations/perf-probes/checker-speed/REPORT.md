@@ -1,7 +1,7 @@
 <!-- Why the compiled checker becomes many times slower when the one library's array family is bounded
 `T extends { Number, MultiplicativeRing[\T\] }`, whether the cost is the rules' or the checker's, and a
 prototype fix that keeps every answer. For the curator; a prototype outside climb batch 13, which held fork 2's
-library half (d3d31b5b2) for this cost (row 688). Method: a throwaway worktree of main at 7c9fd1833 seeded from
+library half (d3d31b5b2) for this cost (R-688). Method: a throwaway worktree of main at 7c9fd1833 seeded from
 the main tree, d3d31b5b2's two library files applied, and taken out for the base runs; JFR on the count stage's
 checker; instrumented copies of TypeAnalyzer.scala for the counts; the fix compiled with the build's scalac into
 a shadow folder put ahead of ProjectFortress/build on the classpath. The copies of the two stage scripts that
@@ -420,7 +420,7 @@ Both ran through the harness: `Shell junit` in one JVM, with the fix's classes f
 - `fix.patch`, applied and built for real with `ant compileAll`, and its two tests.
 - The gate: the count and distance tables equal to the landed ones.
 - A rewrite of FACTS' entry on the 17 minutes ("The compiled checker keeps a type parameter's bound list as it is ...").
-- Row 688 closed by the fix's commit. Its test is the stage, as rung M's memo declared `testIsStage`. A timing is
+- R-688 closed by the fix's commit. Its test is the stage, as rung M's memo declared `testIsStage`. A timing is
   not a test; `XXXBoundCheckSameNameTwoScopes` pins exactness, not speed.
 - Then d3d31b5b2's library files (Q13.2), in the same rung or the next: with the fix the count stage takes 371 s.
 - **Further steps, outside this patch, with their measured shares after the fix:**

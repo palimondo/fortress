@@ -1,4 +1,4 @@
-(* Row 680's fix: a recursive local function without a declared return type gets the reference-cycle refusal, not a crash. *)
+(* R-680's fix: a recursive local function without a declared return type gets the reference-cycle refusal, not a crash. *)
 component LocalRecursiveUntyped
 export Executable
 run(): () = do

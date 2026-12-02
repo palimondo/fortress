@@ -6,7 +6,7 @@ Applied 12 (9 rewrites, 3 keeps that need no line); held 0. No closes, duplicate
 - 112: keep, applied (no line). Check passes.
 - 122: apply with the check's corrections. Class `implementation gap (walk)` -> `implementation gap (checker)` (both sites are in `IndexBuilder.scala:189`, `:349`; F-182). Notes: "Seen under walk, which runs the checker's index builder, and by reading on the compiled path (F-182)." (the check's text, shortened by me to fit 700 notes characters; verified `IndexBuilder.scala:189` and `:349` at the base).
 - 124: apply as written; check passes.
-- 125: apply with the check's correction of the workaround: "Workaround: none while row 122 stands; a property before the methods passes this check, then stops as row 122 records." To fit the notes limit I also shortened "that would have to be fixed too" to "that must be fixed too".
+- 125: apply with the check's correction of the workaround: "Workaround: none while R-122 stands; a property before the methods passes this check, then stops as R-122 records." To fit the notes limit I also shortened "that would have to be fixed too" to "that must be fixed too".
 - 354: apply with the check's correction: "or a stale cache shows the `XXX` test red".
 - 357: apply as written; check passes.
 - 762: apply as written; check passes.

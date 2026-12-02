@@ -1,4 +1,4 @@
-(* In a trait that comprises one object, a call on self of a functional method that the trait and the object both declare takes the object's declaration statically, the more specific by its declared parameter types, with its narrower return type (overloading.tex, section "Overloading Resolution"; var-ref.tex, section "Identifier References"; rows 1100, 1112 and 1127). *)
+(* In a trait that comprises one object, a call on self of a functional method that the trait and the object both declare takes the object's declaration statically, the more specific by its declared parameter types, with its narrower return type (overloading.tex, section "Overloading Resolution"; var-ref.tex, section "Identifier References"; R-1100, R-1112 and R-1127). *)
 component P36ComprisesSelfListedTypeCompiled
 export Executable
 

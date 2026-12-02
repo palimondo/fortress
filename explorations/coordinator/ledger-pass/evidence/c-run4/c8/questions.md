@@ -1,6 +1,6 @@
 # c8 questions for the prober
 
-## Row 377: does the fifteen-value `stringOps` program still stop the code generator?
+## R-377: does the fifteen-value `stringOps` program still stop the code generator?
 
 The row's only evidence is a probe run of 2026-09 on climb batch 3's tree; its probes left the tree (ab067d9b6), and `CodeGen.java` has changed by +289 -9 lines since the pin 052a7c3fe. The message's throw site is now `CodeGen.java:2874` at c124c6b65.
 

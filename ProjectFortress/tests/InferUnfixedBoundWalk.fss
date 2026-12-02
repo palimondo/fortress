@@ -1,7 +1,7 @@
 component InferUnfixedBoundWalk
 export Executable
 
-(* A type parameter that no argument fixes, its bound not mentioning it, takes its declared bound, Any if it has none, never BottomType (ledger row 424). *)
+(* A type parameter that no argument fixes, its bound not mentioning it, takes its declared bound, Any if it has none, never BottomType (ledger R-424). *)
 
 object BoxU[\T\]() end
 

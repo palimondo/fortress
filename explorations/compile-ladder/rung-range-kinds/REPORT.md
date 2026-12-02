@@ -1,9 +1,9 @@
 # Rung R of climb batch 12: the ranges' last generic bodies, the open range's five methods, and two slips
 
-- problem: the nine range and array sites of rows 654, 655, 656 and 608 in the landed per-site list, `explorations/compile-ladder/gate/distance-sites.tsv:105-106` (`checkSelection`, row 655), `:132` (row 654), `:38`, `:39`, `:55`, `:56`, `:57` (row 656) and `:114` (row 608); row 657's pin, `ProjectFortress/tests/RangeKindBodies.fss:94` at the base; row 658's walk stop at `Library/PrefixSet.fss:478`
+- problem: the nine range and array sites of R-654, R-655, R-656 and R-608 in the landed per-site list, `explorations/compile-ladder/gate/distance-sites.tsv:105-106` (`checkSelection`, R-655), `:132` (R-654), `:38`, `:39`, `:55`, `:56`, `:57` (R-656) and `:114` (R-608); R-657's pin, `ProjectFortress/tests/RangeKindBodies.fss:94` at the base; R-658's walk stop at `Library/PrefixSet.fss:478`
 - spec: none: `grep -rn "narrowToRange\|checkSelection\|TrivialOpenRange\|PrefixSet\|truncL\|imposeStride" Specification --include=*.tex` prints nothing, and `Specification/basic/expressions/ranges.tex:12-147` (section "Ranges") describes no range of rank 2 and no method of the open range
 - precedent: rung L's move of `CMP` to the `ZZ32` kinds, `ScalarRange`'s `opr CMP` (`Library/RangeInternals.fss:189-191`) and its rank-2 and rank-3 twins (`:246-248`, `:316-318`), the generic one abstract (`Library/FortressLibrary.fsi:2184`); the declarations on the meet of the range kinds (FACTS, "The one library's range types provide a declaration on the meet ..."), as `BoundedRange2D`'s two `CAP` (`Library/RangeInternals.fsi:267-268`); the rank-suffixed helpers `combine2D`/`combine3D` (`Library/RangeInternals.fsi:64`, `:96`); the team's typecase in `FullRange.narrowToRange` (`Library/FortressLibrary.fss:3940-3946` at the base); `ZeroIndexed`'s bounds `0 # |self|` (`Library/FortressLibrary.fss:1909`); `Array1`'s `r'.left.get` (`Library/FortressLibrary.fss:2313`)
-- deviation: the bounds check is three functions named by rank, `checkSelection`, `checkSelection2D` and `checkSelection3D` (`Library/RangeInternals.fss:125-172`), not three overloads of one name, which walk refuses (row 416); at rank 2 and 3 the team's `tfl > ofl` and `tfr < ofr` are spelled `(tfl PCMP ofl) = GreaterThan OR (tfl PCMP ofl) = Unordered` and `(tfr PCMP ofr) = LessThan OR (tfr PCMP ofr) = Unordered` (`Library/RangeInternals.fss:144`, `:149`, `:161`, `:166`); each kind and each open range also declares `narrowToRange` over an open range, the meet the checker asks for (`Library/RangeInternals.fss:194`, `:251`, `:321`, `:368`, `:392`, `:411`, `:596`, `:649`, `:662`, `:1093`, `:1181`, `:1259`; `Library/FortressLibrary.fss:3886`); the stops of row 656 are tested as five refusals at load, not one test that catches them (decision 8)
+- deviation: the bounds check is three functions named by rank, `checkSelection`, `checkSelection2D` and `checkSelection3D` (`Library/RangeInternals.fss:125-172`), not three overloads of one name, which walk refuses (R-416); at rank 2 and 3 the team's `tfl > ofl` and `tfr < ofr` are spelled `(tfl PCMP ofl) = GreaterThan OR (tfl PCMP ofl) = Unordered` and `(tfr PCMP ofr) = LessThan OR (tfr PCMP ofr) = Unordered` (`Library/RangeInternals.fss:144`, `:149`, `:161`, `:166`); each kind and each open range also declares `narrowToRange` over an open range, the meet the checker asks for (`Library/RangeInternals.fss:194`, `:251`, `:321`, `:368`, `:392`, `:411`, `:596`, `:649`, `:662`, `:1093`, `:1181`, `:1259`; `Library/FortressLibrary.fss:3886`); the stops of R-656 are tested as five refusals at load, not one test that catches them (decision 8)
 - historical: `Library/FortressLibrary.fss`, `Library/FortressLibrary.fsi`, `Library/RangeInternals.fss`, `Library/RangeInternals.fsi`, `Library/PrefixSet.fss` (first edits `Library/FortressLibrary.fss:2255`, `Library/FortressLibrary.fsi:2180`, `Library/RangeInternals.fss:125`, `Library/RangeInternals.fsi:42`, `Library/PrefixSet.fss:478`)
 
 The harness refused the write of this file; the text is the report.
@@ -12,9 +12,9 @@ Branch `wip/rung-range-kinds`, base `7fa767d48`. Commits: the tests `44f6651a5`;
 
 ## 1. What changed, and why
 
-The answers followed: item 40's way (a) (batch 11's Q3; POSITIONS, "The order of the work after batch 10."), Q50 way (a) (POSITIONS, "A range of rank 2 or 3 checks containment corner by corner (item 50, row 657)."), and Q49 at its default, way (a), the curator's word pending. All nine sites are gone, one site that row 608's error hid shows (664), and the distance falls 207 to 198; the count stays 1 (section 3).
+The answers followed: item 40's way (a) (batch 11's Q3; POSITIONS, "The order of the work after batch 10."), Q50 way (a) (POSITIONS, "A range of rank 2 or 3 checks containment corner by corner (item 50, R-657)."), and Q49 at its default, way (a), the curator's word pending. All nine sites are gone, one site that R-608's error hid shows (664), and the distance falls 207 to 198; the count stays 1 (section 3).
 
-### 1.1 Row 655: the bounds check moves to the `ZZ32` kinds (2 sites)
+### 1.1 R-655: the bounds check moves to the `ZZ32` kinds (2 sites)
 
 - `checkSelection` is declared at `ZZ32` (`Library/RangeInternals.fss:125-138`, `.fsi:42`), with `checkSelection2D` and `checkSelection3D` at pairs and triples (`:140-155`, `:157-172`; `.fsi:44`, `:46`). Each keeps the team's shape: forward both ranges, a loop over their left bounds and one over their right, `errorPrintln` and `throw IndexOutOfBounds[\…\](this, …)`, then `r`.
 - The generic `narrowToRange(other: Range[\I\])` of `Range`, `BoundedRange` and `FullRange` is abstract (`Library/FortressLibrary.fss:3839`, `:3915`, `:3951`; `.fsi:2180`, `:2235`, `:2265`).
@@ -27,31 +27,31 @@ The answers followed: item 40's way (a) (batch 11's Q3; POSITIONS, "The order of
 
 ### 1.2 The meets over an open range (no site; asked for by the checker)
 
-Moving the `Range`-taking body to the kinds broke a Meet Rule pair at each of them: the kind's `narrowToRange(other: Range[\…\])`, whose receiver is the kind, against the generic `narrowToRange(other: OpenRange[\I\])`, whose receiver is the generic trait. The first count run on the edit read 91 errors (section 3). Each of the nine kinds therefore declares `narrowToRange(other: OpenRange[\…\])` at its own type (`Library/RangeInternals.fss:194`, `:251`, `:321`, `:596`, `:649`, `:662`, `:1093-1099`, `:1181-1187`, `:1259-1265`). Its body is the generic one, `self INTERSECTION other`, and at a full kind row 654's typecase. `OpenScalarRange`, `OpenRange2D`, `OpenRange3D` and `TrivialOpenRange` declare it too (`:368`, `:392`, `:411`; `Library/FortressLibrary.fss:3886`), the meet of `OpenRange`'s own declaration and the kind's. The api declares each one (`Library/RangeInternals.fsi:58`, `:82`, `:116`, `:147`, `:164`, `:180`, `:256`, `:270`, `:280`, `:426`, `:452`, `:474`; `Library/FortressLibrary.fsi:2213`). This is the library's practice for its range kinds (FACTS, "The one library's range types provide a declaration on the meet for each of their Meet Rule pairs ..."). With it the count is batch 11's again.
+Moving the `Range`-taking body to the kinds broke a Meet Rule pair at each of them: the kind's `narrowToRange(other: Range[\…\])`, whose receiver is the kind, against the generic `narrowToRange(other: OpenRange[\I\])`, whose receiver is the generic trait. The first count run on the edit read 91 errors (section 3). Each of the nine kinds therefore declares `narrowToRange(other: OpenRange[\…\])` at its own type (`Library/RangeInternals.fss:194`, `:251`, `:321`, `:596`, `:649`, `:662`, `:1093-1099`, `:1181-1187`, `:1259-1265`). Its body is the generic one, `self INTERSECTION other`, and at a full kind R-654's typecase. `OpenScalarRange`, `OpenRange2D`, `OpenRange3D` and `TrivialOpenRange` declare it too (`:368`, `:392`, `:411`; `Library/FortressLibrary.fss:3886`), the meet of `OpenRange`'s own declaration and the kind's. The api declares each one (`Library/RangeInternals.fsi:58`, `:82`, `:116`, `:147`, `:164`, `:180`, `:256`, `:270`, `:280`, `:426`, `:452`, `:474`; `Library/FortressLibrary.fsi:2213`). This is the library's practice for its range kinds (FACTS, "The one library's range types provide a declaration on the meet for each of their Meet Rule pairs ..."). With it the count is batch 11's again.
 
-### 1.3 Row 657, under Q50: corner by corner at rank 2 and 3
+### 1.3 R-657, under Q50: corner by corner at rank 2 and 3
 
 `checkSelection2D` and `checkSelection3D` compare the left bounds and the right bounds with `PCMP` (`Library/RangeInternals.fss:113-121`), not with the tuples' lexicographic `>` and `<`. The other range's left corner must be at or above this range's on every axis, and its right corner at or below. An unordered pair raises. So `((0,0):(9,9)).narrowToRange((2,-1):(5,5))` raises `IndexOutOfBounds[\(ZZ32,ZZ32)\]` as `(-1,2):(5,5)` does. The pin at `ProjectFortress/tests/RangeKindBodies.fss:94` changes with it (section 6). Rank 1 keeps `ZZ32`'s own `>` and `<`.
 
-### 1.4 Row 654: a full range narrowed to an open one (1 site)
+### 1.4 R-654: a full range narrowed to an open one (1 site)
 
 `FullRange.narrowToRange(other: OpenRange[\I\]): FullRange[\I\]` keeps its declaration and type, and takes its sibling's typecase: `r = self INTERSECTION other; typecase r of r':FullRange[\I\] => r' else => fail(...)` (`Library/FortressLibrary.fss:3944-3950`). It has no comparison on `I`, so it stays generic. The full kinds' meets of section 1.2 carry the same body at their index type (decision 5). Walk answers as before: `(0:9).narrowToRange(::2)` is `0:8:2` (`ProjectFortress/tests/RangeDeclarations.fss:104`), and ranks 2 and 3 are pinned in `ProjectFortress/tests/RangeNarrowKinds.fss:37-38`.
 
-### 1.5 Row 656, under Q49's default way (a): the open range's five methods fail (5 sites)
+### 1.5 R-656, under Q49's default way (a): the open range's five methods fail (5 sites)
 
 `TrivialOpenRange`'s `truncL`, `truncR`, `every`, `imposeStride` and `atMost` keep their declared types. Their bodies are `fail("<method> of the trivial open range (:), whose index type is Any")` (`Library/FortressLibrary.fss:3872-3883`), as the team's `else` in `FullRange.narrowToRange` and batch 11's `BoundedRange2D` and `BoundedRange3D` meets fail (`Library/RangeInternals.fss:643-646`, `:656-659`). The five values that walk printed become stops (section 6). Two library operators reach two of the five: `(:):3` reaches `imposeStride` and `(:)#3` reaches `atMost` (section 8, point 2).
 
-### 1.6 Row 658: a prefix set's index-value pairs have indices
+### 1.6 R-658: a prefix set's index-value pairs have indices
 
 `IndexValuePrefixSetGenerator.indices` reads `0 # |s|` where it read `s.indices`, which `PrefixSet` does not declare (`Library/PrefixSet.fss:478`). This is the shape of `ZeroIndexed`'s bounds, `0 # |self|` (`Library/FortressLibrary.fss:1909`), the precedent line under the library rule (`explorations/coordinator/process-engineering/library-extension-rule-archaeology.md`, section 5). There is no new api declaration. Walk answers where it stopped.
 
-### 1.7 Row 608: `ImmutableArray1`'s range subscript (1 site)
+### 1.7 R-608: `ImmutableArray1`'s range subscript (1 site)
 
 `l = reflect(r'.left.get)` where it read `r'.lower` (`Library/FortressLibrary.fss:2255`), as its twin in `Array1` reads (`:2313`). The stride stays separate, `m = r'.stride` (`:2256`). Walk stopped on every strided subscript of an immutable array of rank 1, "Cannot find definition for method lower given receiver StridedFullParScalarRange", and now answers (section 6). The brief expected this test to pass before the edit. It failed, and so it is the rung's test of the repair.
 
 ## 2. The tests: the failing run and the passing run
 
-Nine tests are written first (`44f6651a5`). Four are plain tests, three of the repaired values and one a changed pin: `RangeNarrowKinds.fss` (each moved body at rank 1 to 3, raises that both orders give, row 654 at each rank, `(:)` narrowed to itself), the changed pin in `RangeKindBodies.fss`, `PrefixSetIndices.fss` and `ImmutableArrayRangeSubscript.fss`. The other five are refusal pairs: `TrivialOpenRange{TruncL,TruncR,Every,ImposeStride,AtMost}Stop.fss` with their `.test` keys.
+Nine tests are written first (`44f6651a5`). Four are plain tests, three of the repaired values and one a changed pin: `RangeNarrowKinds.fss` (each moved body at rank 1 to 3, raises that both orders give, R-654 at each rank, `(:)` narrowed to itself), the changed pin in `RangeKindBodies.fss`, `PrefixSetIndices.fss` and `ImmutableArrayRangeSubscript.fss`. The other five are refusal pairs: `TrivialOpenRange{TruncL,TruncR,Every,ImposeStride,AtMost}Stop.fss` with their `.test` keys.
 
 The failing run on the base's code, before any library edit:
 
@@ -84,7 +84,7 @@ The interpreter suite, once, after the last edit, at `7425daa51` (`ant testSyste
 
 Before: batch 11's landed tables (`explorations/compile-ladder/climb-batch-11/gate/checker-count.txt`, `distance.txt`) and the per-site list (`explorations/compile-ladder/gate/distance-sites.tsv`). After: one run each on the final code.
 
-The count, `explorations/coordinator/tools/checker-count/run.sh tmp/rung-range-kinds/checker-count-postedit.txt tmp/rung-range-kinds/cc-post`, at 12:06:51Z. `diff` against the landed table prints nothing: `#total 1`, `#locations 2`, `FortressLibrary 2` (`isLeftZero`, row 582), every other api 0.
+The count, `explorations/coordinator/tools/checker-count/run.sh tmp/rung-range-kinds/checker-count-postedit.txt tmp/rung-range-kinds/cc-post`, at 12:06:51Z. `diff` against the landed table prints nothing: `#total 1`, `#locations 2`, `FortressLibrary 2` (`isLeftZero`, R-582), every other api 0.
 
 The edit of `a121ab660` alone read 91. The run at 11:58:04Z printed
 
@@ -103,7 +103,7 @@ The distance, `explorations/coordinator/tools/distance/run.sh tmp/rung-range-kin
         kind typecheck              156 -> 147    (-9)
         class I1                      1 -> 0      (-1)  integers in generic code: the bound AnyIntegral or none where Integral[\I\] is used
         class S1                     28 -> 29     (+1)  self type: a generic trait's self is not its type parameter
-        class R4                      2 -> 1      (-1)  StandardMinMax's (T,T) slip in bodies (row 421)
+        class R4                      2 -> 1      (-1)  StandardMinMax's (T,T) slip in bodies (R-421)
         class V1                     27 -> 44     (+17)  arrays: element type bounded by Number, which declares no arithmetic
         class V2                     32 -> 33     (+1)  arrays: a sized array's body or factory (sizes lost in joins and factories)
         class BR                      4 -> 3      (-1)  big operators: a reduction's body typed as the element, not the BigReduction or Comprehension declared
@@ -113,7 +113,7 @@ The distance, `explorations/coordinator/tools/distance/run.sh tmp/rung-range-kin
         unit component RangeInternals      2 -> 0      (-2)
         class G1                      0 -> 18     (+18)  generic code with no bound compares its values (tuples' <, CMP; LexicographicOrder)
 
-The class moves are the stale line ranges of row 577. By site, the run's `errors.tsv` is read against the per-site list with every line of the two edited components mapped back to the base through `git diff -U0 7fa767d48 HEAD`:
+The class moves are the stale line ranges of R-577. By site, the run's `errors.tsv` is read against the per-site list with every line of the two edited components mapped back to the base through `git diff -U0 7fa767d48 HEAD`:
 
 | per-site list | site at the base | message | row | moved |
 |---|---|---|---|---|
@@ -129,7 +129,7 @@ The class moves are the stale line ranges of row 577. By site, the run's `errors
 | (`BIG LEXICO`'s body) | `FortressLibrary.fss:130` | body has type `TotalComparison` | 488 | gone, not this rung's |
 | new | `FortressLibrary.fss:2257` | call to `__subarrayI` not applicable, sizes `NatReflect.NatParam` | 664 | new |
 
-The site at `:130` is a declaration the rung does not touch, `BIG LEXICO`'s body, and its loss is row 488's run-to-run variation. The new site is the call two lines below row 608's. With `r'.lower` refused, the checker could not type `l` and did not check the call. Now it refuses the call's `reflect`ed sizes, as at `Array1`'s twin `:2315`, which is on the landed list (class V2). That is 664 (section 10). The nine sites of rows 654, 655, 656 and 608 are gone, and no other site of the edited files moved. No table is committed: the gate's tables on the merged tree are the record.
+The site at `:130` is a declaration the rung does not touch, `BIG LEXICO`'s body, and its loss is R-488's run-to-run variation. The new site is the call two lines below R-608's. With `r'.lower` refused, the checker could not type `l` and did not check the call. Now it refuses the call's `reflect`ed sizes, as at `Array1`'s twin `:2315`, which is on the landed list (class V2). That is 664 (section 10). The nine sites of R-654, R-655, R-656 and R-608 are gone, and no other site of the edited files moved. No table is committed: the gate's tables on the merged tree are the record.
 
 ## 4. Where the fix belongs, and the precedent search
 
@@ -199,7 +199,7 @@ Two stops became values:
     f[2:8:3], f the frozen array of 0, 10, ..., 90         stop: Cannot find definition for method lower given receiver StridedFullParScalarRange  ->  [0#3](immutable)[ 20 50 80 ]
     ps.indexValuePairs.indices, ps = {/<|1, 2|>, <|3|>/}   stop: Cannot find definition for method indices given receiver fastPrefixSet[\ZZ32,List[\ZZ32\]\]  ->  [0,1]
 
-Unchanged, and checked: `(:).narrowToRange(:)` is `TrivialOpenRange()`, and `(:).narrowToRange(0:5)` finds no overload before and after: `(:)` is a range over `Any`, and generics are invariant. Row 659's `(((0,0)#).every(-1,1))` still stops, "shouldn't happen: combine2D of non-uniform ranges ...4,3,2,1,0] and [0,1,2,3,4...".
+Unchanged, and checked: `(:).narrowToRange(:)` is `TrivialOpenRange()`, and `(:).narrowToRange(0:5)` finds no overload before and after: `(:)` is a range over `Any`, and generics are invariant. R-659's `(((0,0)#).every(-1,1))` still stops, "shouldn't happen: combine2D of non-uniform ranges ...4,3,2,1,0] and [0,1,2,3,4...".
 
 ## 7. The other checks
 
@@ -209,7 +209,7 @@ Unchanged, and checked: `(:).narrowToRange(:)` is `TrivialOpenRange()`, and `(:)
 
 ## 8. Points to report
 
-1. **Values that walk prints change** (section 6). These are item 50's four raises, with the pin at `ProjectFortress/tests/RangeKindBodies.fss:94` before and after, and the raises of the arrays' range subscripts and subarrays of rank 2 and 3 with a corner outside on one axis, which the base cut to the bounds or read past them (`ProjectFortress/tests/ArrayRangeCornerBounds.fss`, the skeptic's); item 49's five stops, and two more through library operators; and two stops that become values (rows 608 and 658).
+1. **Values that walk prints change** (section 6). These are item 50's four raises, with the pin at `ProjectFortress/tests/RangeKindBodies.fss:94` before and after, and the raises of the arrays' range subscripts and subarrays of rank 2 and 3 with a corner outside on one axis, which the base cut to the bounds or read past them (`ProjectFortress/tests/ArrayRangeCornerBounds.fss`, the skeptic's); item 49's five stops, and two more through library operators; and two stops that become values (R-608 and R-658).
 2. **Library callers of the open range's five methods**, found by reading. `opr :[\I\](r: Range[\I\], stride:I) = r.imposeStride(stride)` (`Library/FortressLibrary.fss:4110`) reaches `imposeStride` for `(:):3`. `opr #[\I\](r: PartialRange[\I\], size:I) = r.atMost(size)` (`:4115`) reaches `atMost` for `(:)#3`. Both now stop. `Range.truncR`'s default (`:3815`) calls `truncL`, but `TrivialOpenRange` overrides `truncR`. No stop came in the interpreter suite (534 tests, 0 failures) or in the merged tree's run.
 3. **New api declarations beyond the moved bodies**:
    - `checkSelection2D` and `checkSelection3D` (`Library/RangeInternals.fsi:44`, `:46`). `checkSelection`'s own declaration is narrowed from generic in `I` to `ZZ32` (`:42`).
@@ -224,7 +224,7 @@ Unchanged, and checked: `(:).narrowToRange(:)` is `TrivialOpenRange()`, and `(:)
 
 ## 9. Decisions
 
-1. **The bounds check is three functions named by rank** (`checkSelection` at `ZZ32`, `checkSelection2D`, `checkSelection3D`). Walk refuses two overloads of one name over `Range[\ZZ32\]` and `Range[\(ZZ32,ZZ32)\]`. A probe of plain overloads printed "first parameters this:[Range[\(ZZ32,ZZ32)\],Range[\(ZZ32,ZZ32)\]] and this:[Range[\ZZ32\],Range[\ZZ32\]] are unrelated (neither subtype, excludes, nor equal) and no excluding pair is present". A probe of generic ones printed "... have parameters with generic type, at least one pair of parameters must have excluding types". This is row 416: walk applies no instantiation exclusion. RangeInternals names its other per-rank helpers by rank (`combine2D`/`combine3D`, `fullRange2D`/`fullRange3D`). The rank-1 function keeps the team's name, at its index type. Not taken:
+1. **The bounds check is three functions named by rank** (`checkSelection` at `ZZ32`, `checkSelection2D`, `checkSelection3D`). Walk refuses two overloads of one name over `Range[\ZZ32\]` and `Range[\(ZZ32,ZZ32)\]`. A probe of plain overloads printed "first parameters this:[Range[\(ZZ32,ZZ32)\],Range[\(ZZ32,ZZ32)\]] and this:[Range[\ZZ32\],Range[\ZZ32\]] are unrelated (neither subtype, excludes, nor equal) and no excluding pair is present". A probe of generic ones printed "... have parameters with generic type, at least one pair of parameters must have excluding types". This is R-416: walk applies no instantiation exclusion. RangeInternals names its other per-rank helpers by rank (`combine2D`/`combine3D`, `fullRange2D`/`fullRange3D`). The rank-1 function keeps the team's name, at its index type. Not taken:
    - overloads of one name, which walk refuses;
    - methods of `ScalarRange`, `Range2D` and `Range3D`, three new api methods in place of the team's top-level function;
    - a typecase or overloaded helpers inside one generic function, rung L's decision 6, not taken by the brief.
@@ -237,7 +237,7 @@ Unchanged, and checked: `(:).narrowToRange(:)` is `TrivialOpenRange()`, and `(:)
    - making the generic `OpenRange` overloads abstract as well, which needs the same meets and leaves `TrivialOpenRange` with two more to declare;
    - removing the generic `OpenRange` overloads, which removes three team declarations, and whose pair with `OpenRange`'s own still needs meets at the open kinds;
    - a generic default body for `narrowToRange(other: Range[\I\])` without the check, the generic fallback that item 40's way (a) replaces.
-5. **Row 654 takes the sibling's typecase** in the generic `FullRange` (`Library/FortressLibrary.fss:3944-3950`), the team's own body for the same mismatch, `INTERSECTION` answering `BoundedRange` where `FullRange` is declared. The full kinds' meets carry the same typecase. Not taken:
+5. **R-654 takes the sibling's typecase** in the generic `FullRange` (`Library/FortressLibrary.fss:3944-3950`), the team's own body for the same mismatch, `INTERSECTION` answering `BoundedRange` where `FullRange` is declared. The full kinds' meets carry the same typecase. Not taken:
    - a `FullRange` meet of `INTERSECTION` over an `OpenRange`, a new api declaration with bodies at the kinds;
    - widening the declared type, which breaks the return-type rule against the sibling;
    - a body at each kind only, with the generic abstract, which removes the team's body for no site.
@@ -247,10 +247,10 @@ Unchanged, and checked: `(:).narrowToRange(:)` is `TrivialOpenRange()`, and `(:)
    - one plain test catching the five, red by the harness's rule;
    - throwing `FailCalled` without `fail`, not the library's way;
    - a file name holding `QuickCheckTest`, the harness's exemption, which no such test uses.
-9. **Row 658 is repaired at its site**: the getter reads `0 # |s|`. Not taken:
+9. **R-658 is repaired at its site**: the getter reads `0 # |s|`. Not taken:
    - an `indices` on `PrefixSet`, a new api declaration, which the brief excludes;
    - removing the getter so that `ZeroIndexed`'s is inherited, which removes a team declaration.
-10. **Row 608 reads `r'.left.get`** as `Array1`'s twin does, the stride kept. The twin's `(*'*)` comment is not copied, since a comment after an expression becomes part of its declaration's span (`library.md`, "Editing").
+10. **R-608 reads `r'.left.get`** as `Array1`'s twin does, the stride kept. The twin's `(*'*)` comment is not copied, since a comment after an expression becomes part of its declaration's span (`library.md`, "Editing").
 11. **The tests split by direction.** `RangeNarrowKinds` asserts only the values and raises that both orders give, so it passes before and after. The values that Q50 changes are in `RangeKindBodies`, failing on the base.
 12. **The merged tree with W was checked in a scratch worktree** (section 7), because W's check could refuse the library at load in the gate. Not taken: leaving it to the gate.
 
@@ -258,23 +258,23 @@ Unchanged, and checked: `(:).narrowToRange(:)` is `TrivialOpenRange()`, and `(:)
 
 **Home 1, repaired, with an assertion in a plain test:**
 
-- row 655: the count and distance stages, and `RangeNarrowKinds.fss`;
-- row 657: `RangeKindBodies.fss:94-97`, and at the arrays' subscripts and subarrays `ArrayRangeCornerBounds.fss` (the skeptic's);
-- row 654: the stages, and `RangeNarrowKinds.fss:36-38`;
-- row 656: the stages, and the five `TrivialOpenRange*Stop` pairs;
-- row 658: `PrefixSetIndices.fss`;
-- row 608: the stages, and `ImmutableArrayRangeSubscript.fss`. The walk stop on a strided subscript was not in the row. It is a note on the row, which the test closes.
+- R-655: the count and distance stages, and `RangeNarrowKinds.fss`;
+- R-657: `RangeKindBodies.fss:94-97`, and at the arrays' subscripts and subarrays `ArrayRangeCornerBounds.fss` (the skeptic's);
+- R-654: the stages, and `RangeNarrowKinds.fss:36-38`;
+- R-656: the stages, and the five `TrivialOpenRange*Stop` pairs;
+- R-658: `PrefixSetIndices.fss`;
+- R-608: the stages, and `ImmutableArrayRangeSubscript.fss`. The walk stop on a strided subscript was not in the row. It is a note on the row, which the test closes.
 
-**Home 3, a new row (`664` in record.md):** the range subscripts of `ImmutableArray1` and `Array1` pass `reflect`'s `NatParam` sizes to `__subarrayI` and `__subarray`, which take `N[\s\]`. The immutable site (`Library/FortressLibrary.fss:2257`) showed once row 608's site typed; the mutable one (`:2315`) is on the landed list, class V2. The specification is silent on how `reflect`'s result types (the array forks' fork 4, `explorations/reviews/array-design-ways.md` section 4), and no program compiles against the one library, so the row is the record: reproducer, the per-site list.
+**Home 3, a new row (`664` in record.md):** the range subscripts of `ImmutableArray1` and `Array1` pass `reflect`'s `NatParam` sizes to `__subarrayI` and `__subarray`, which take `N[\s\]`. The immutable site (`Library/FortressLibrary.fss:2257`) showed once R-608's site typed; the mutable one (`:2315`) is on the landed list, class V2. The specification is silent on how `reflect`'s result types (the array forks' fork 4, `explorations/reviews/array-design-ways.md` section 4), and no program compiles against the one library, so the row is the record: reproducer, the per-site list.
 
 **Notes, not repairs:**
 
-- rows 599 and 600, closed: their last sites, rows 654 to 656, are gone;
-- row 634: `narrowToRange` no longer reaches the tuples' order, and its 18 sites stay;
-- row 659: unchanged, it still stops;
-- row 416: walk's refusal of overloads over two instantiations decided the per-rank names;
-- row 488: the `BIG LEXICO` site's loss in this run;
-- row 577: the classes again.
+- R-599 and R-600, closed: their last sites, R-654, R-655, R-656, are gone;
+- R-634: `narrowToRange` no longer reaches the tuples' order, and its 18 sites stay;
+- R-659: unchanged, it still stops;
+- R-416: walk's refusal of overloads over two instantiations decided the per-rank names;
+- R-488: the `BIG LEXICO` site's loss in this run;
+- R-577: the classes again.
 
 ## 11. Commands worked out
 

@@ -1,4 +1,4 @@
-<!-- The design for the curator's decision on how walk's native bindings over strings move from the glue classes to the helpers of `nativeHelpers/`, which both paths call: whether walk's loader flattens a rope before it calls a helper, or each such binding is declared over `FlatString` and the library's callers flatten, and how the loader tells the library's own `FlatString` (review-queue items 310 and 340; ledger row 846 with its siblings 864, 877 and 878), written 2026-11-05 by an Opus worker, reading only, with probe runs on walk and on the compiled path in a worktree seeded from the base build at `dc571c1f3`. -->
+<!-- The design for the curator's decision on how walk's native bindings over strings move from the glue classes to the helpers of `nativeHelpers/`, which both paths call: whether walk's loader flattens a rope before it calls a helper, or each such binding is declared over `FlatString` and the library's callers flatten, and how the loader tells the library's own `FlatString` (review-queue items 310 and 340; ledger R-846 with its siblings 864, 877 and 878), written 2026-11-05 by an Opus worker, reading only, with probe runs on walk and on the compiled path in a worktree seeded from the base build at `dc571c1f3`. -->
 
 # Strings at the natives: the design for the curator's decision
 
@@ -88,7 +88,7 @@ The tree is `main` at `4259eeba1`. Every Fortress run below took place in the wo
     - `printThreadInfo(a:String)`, `printWithThread(a:String)` and `printlnWithThread(a:String)`, under the comment "These are useful temporary hacks for debugging multi-threaded programs";
     - `getEnvironment(name:String, defaultValue:String):String` and `getProperty(name:String, defaultValue:String):String`, in the component `System`.
 
-    A sixth, `throwError(a:String)`, is commented out: "time to get rid of this". Row 846 of the gap ledger records the fault of these bindings (section 2.3). Its notes name four of the five and leave out `getEnvironment`. Climb batch 25's record names all five.
+    A sixth, `throwError(a:String)`, is commented out: "time to get rid of this". R-846 of the gap ledger records the fault of these bindings (section 2.3). Its notes name four of the five and leave out `getEnvironment`. Climb batch 25's record names all five.
 2. The rest of the string family is declared over `FlatString` [2]:
     - the 13 methods of `FlatString`, whose `self` is a `FlatString`. Five of them, `cmp`, `cicmp`, `flatConcat` at a `FlatString`, `javaRegExpMatches` and `javaRegExpSplit`, also take a `FlatString` parameter. All 13 name glue classes of `FlatString`;
     - `match(regex:FlatString, some:FlatString)`, on `StringPrim$Match`;
@@ -102,7 +102,7 @@ The tree is `main` at `4259eeba1`. Every Fortress run below took place in the wo
 6. The glue classes of `FlatString` first cast the value to the flat box, as `((FString) self).getString()`. They can, because dispatch lets only a `FlatString` reach them [6].
 7. A helper receives a Java value that the loader makes. For a Java `String` parameter, the loader also calls `getString()`. It carries the declared types `String`, `FlatString` and `JavaString` in a Java `String`, chosen by the type's name. For `self` it carries no `FlatString` and no `JavaString`, because a program may give its own type either name. That gap is item 340 [7].
 
-### 2.3 Where it fails: row 846
+### 2.3 Where it fails: R-846
 
 8. A small program, run under walk [8]:
 
@@ -139,10 +139,10 @@ The tree is `main` at `4259eeba1`. Every Fortress run below took place in the wo
     - `getProperty` looks up a property named "CatString", finds none, and answers the default.
     - The native over `FlatString`, `match`, never reads a rope wrongly. The call stops, and the message names the parameter and the rope's type.
     - Every native gives the right answer when the caller passes `s.asFlatString`.
-10. Row 846 records the first of these. Its test, `NativeHelperNonFlatStringWalk`, asserts the 9 of today. Its siblings [10]:
-    - row 877: a helper binding with a parameter declared at a program's own type named `FlatString` passes that type's name, and answers 10;
-    - row 878: a program component named `FlatString` crashes walk's linker with a `NullPointerException`;
-    - row 864: a helper binding in a dotted method of a generic trait or object is checked only when an instance is made.
+10. R-846 records the first of these. Its test, `NativeHelperNonFlatStringWalk`, asserts the 9 of today. Its siblings [10]:
+    - R-877: a helper binding with a parameter declared at a program's own type named `FlatString` passes that type's name, and answers 10;
+    - R-878: a program component named `FlatString` crashes walk's linker with a `NullPointerException`;
+    - R-864: a helper binding in a dotted method of a generic trait or object is checked only when an instance is made.
 
 ### 2.4 The compiled path today
 
@@ -157,7 +157,7 @@ The tree is `main` at `4259eeba1`. Every Fortress run below took place in the wo
 
 **References**
 
-1. `Library/FortressLibrary.fss:4627-4632`, `:4634-4636`; `Library/System.fss:40`, `:45`; `interpreter/glue/prim/StringPrim.java:64-110`; row 846's notes (`explorations/coordinator/tools/facts-extract.sh 'ledger:846'`); `CLIMB-BATCH-25.md:409`.
+1. `Library/FortressLibrary.fss:4627-4632`, `:4634-4636`; `Library/System.fss:40`, `:45`; `interpreter/glue/prim/StringPrim.java:64-110`; R-846's notes (`explorations/coordinator/tools/facts-extract.sh 'ledger:846'`); `CLIMB-BATCH-25.md:409`.
 2. `Library/FlatString.fss:35-101`, `:25-26`; `Library/FortressLibrary.fss:4615`.
 3. `Library/Writer.fss:33-35`, `:55-57`; `Library/File.fss:22`, `:66`, `:73-75`; F-32.
 4. `StaticNativeApp.java:253`; `interpreter/glue/prim/Util.java:246`; `interpreter/glue/prim/FlatString.java:47`.
@@ -166,7 +166,7 @@ The tree is `main` at `4259eeba1`. Every Fortress run below took place in the wo
 7. `StaticNativeApp.java:47-58` (`javaFor`, `String`, `FlatString` and `JavaString` at `:54`), `:81-95` (`javaForSelf`, `:88`), `:231` (`unbox`); review-queue item 340 (`explorations/coordinator/review-queue.md:23`, `:192`).
 8. `/home/user/fortress-strrev/tmp/probe/RopeAtNative.fss`, run from that folder as `../../bin/fortress RopeAtNative.fss`; the output above, `rc=1`.
 9. The output of point 8; `interpreter/evaluator/values/FObject.java:33-35`.
-10. Row 846; `ProjectFortress/tests/NativeHelperNonFlatStringWalk.fss:11`; rows 877, 878 and 864 (`facts-extract.sh 'ledger:877' 'ledger:878' 'ledger:864'`).
+10. R-846; `ProjectFortress/tests/NativeHelperNonFlatStringWalk.fss:11`; R-877, R-878 and R-864 (`facts-extract.sh 'ledger:877' 'ledger:878' 'ledger:864'`).
 11. `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:389-417`, `:421-449`, `:432`; `compiler/runtimeValues/FJavaString.java` (`final String val`, `getValue()`).
 12. `CompilerBuiltin.fss:13-19`, `:281-287`; `Library/CompilerSystem.fss:13-14`; `compiler/NamingCzar.java:452`; `compiler/nativeInterface/FortressMethodAdapter.java:147-148`.
 13. `CompilerBuiltin.fss:452`, `:460`; `Library/CompilerSystem.fss:20`.
@@ -230,7 +230,7 @@ Three principles settle a fork: the team's later word (P-26), the library as the
 11. Points 9 and 10; `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:421-460`.
 12. Points 4 to 8.
 13. P-26 (`facts-extract.sh 'P-26'`); points 4, 8, 9 and 10.
-14. `.claude/skills/coordinator/SKILL.md:95`; section 4, point 5; `Specification/basic/expressions/literals.tex:57`; `grep -rn -i 'FlatString\|CatString\|maxLeafSize' Specification/ --include=*.tex` prints nothing; row 846's specification cell, "silent".
+14. `.claude/skills/coordinator/SKILL.md:95`; section 4, point 5; `Specification/basic/expressions/literals.tex:57`; `grep -rn -i 'FlatString\|CatString\|maxLeafSize' Specification/ --include=*.tex` prints nothing; R-846's specification cell, "silent".
 15. `explorations/perf-probes/loader-declaring-type/REPORT.md`, section 2, way 1; `Specification/basic/components/apis.tex:191-192`, `:210-211`.
 
 ## 4. The peers, as context
@@ -299,11 +299,11 @@ A *rung* is one task that one agent builds and lands with its tests, in a batch.
         C slen(EmptyString) = 0
          Thread 26: CatString
 
-    The helper binding now reads the characters. The glue binding `printlnWithThread` still prints `CatString`: the loader does not reach a glue class. Row 877's program, a parameter at a program's own `object FlatString`, now stops at the call ("Cannot find definition for method asFlatString given receiver FlatString") where today it answers 10.
+    The helper binding now reads the characters. The glue binding `printlnWithThread` still prints `CatString`: the loader does not reach a glue class. R-877's program, a parameter at a program's own `object FlatString`, now stops at the call ("Cannot find definition for method asFlatString given receiver FlatString") where today it answers 10.
 5. **Files and lines, walk.** `StaticNativeApp.java:231` and a new method of about 10 lines. The five bindings' strings, `Library/FortressLibrary.fss:4628`, `:4631`, `:4632` and `Library/System.fss:40`, `:45`, must name helpers, since the loader does not reach glue. `systemOps.getProperty` computes as the glue does. `simplePrintln.nativePrintlnWithThreadInfo` prints another form than the glue, so the three prints and `getEnvironment` need four new one-line helpers [5].
 6. **Files and lines, compiled path.** At the switch-over the compiled path must flatten too, since it has no walk loader. The compiled rewrite already wraps each argument declared `NN32`, `NN64` or `Char` in a transfer call, and a flattening of a parameter declared `String` would go in the same place. It is neither designed nor probed. So "one place" becomes two places, one in each path's Java [6].
 7. **Bindings moved:** the five over `String`.
-8. **Tests that change:** `NativeHelperNonFlatStringWalk.fss:11` asserts 52 in place of 9, and its comment line changes; a new walk test checks each of the five at a rope, a `SubString` and `EmptyString`; a compiled guard binds the new helpers over `JavaString`, as `NativeHelperBindingCompiled` does; row 846 closes; row 877 becomes an error at the call, not at load [8].
+8. **Tests that change:** `NativeHelperNonFlatStringWalk.fss:11` asserts 52 in place of 9, and its comment line changes; a new walk test checks each of the five at a rope, a `SubString` and `EmptyString`; a compiled guard binds the new helpers over `JavaString`, as `NativeHelperBindingCompiled` does; R-846 closes; R-877 becomes an error at the call, not at load [8].
 9. **Size:** one walk rung, the loader and the five; and one compiled rung at the switch-over, not sized.
 10. **Model:** no line, no value (section 5).
 
@@ -322,9 +322,9 @@ A *rung* is one task that one agent builds and lands with its tests, in a batch.
 15. **P-58's form.** Each native stays a public binding whose body is exactly `builtinPrimitive("…")`, as `Writer`'s `write(s:FlatString)` is. The overload over `String` is ordinary library code. If the curator reads item 332, a converting declaration around a bare binding, as covering such a pair, then (b) needs that item's yes too [15].
 16. **Files and lines, walk and library.** `Library/FortressLibrary.fss:4628-4632`: three natives over `FlatString` and three overloads over `String`, with their api lines at `Library/FortressLibrary.fsi:2633-2636`, which already imports `FlatString`. `Library/System.fss:40`, `:45` and `Library/System.fsi:32`, `:37`: two of each, and an import of `FlatString` in both files, which have none. The same helpers as in (a): `systemOps.getProperty` and four new one-line helpers. The loader is not changed [16].
 17. **Files and lines, compiled path.** None of its own. After the switch-over the overload over `String` is library text, so both paths run the same flattening. The native over `FlatString` needs only the carrier of the one library's `FlatString` as a Java string, which `FlatString`'s 13 methods need under every option (section 2.4, point 15) [17].
-18. **An optional step.** The loader could stop carrying a parameter declared `String`, as it refuses every type that no Java type carries: "no Java type carries the declared type of parameter a". Then row 846 cannot come back in a program's own binding: it is refused at load. `NativeHelperNonFlatStringWalk` would become a refusal test. This step was not run [18].
+18. **An optional step.** The loader could stop carrying a parameter declared `String`, as it refuses every type that no Java type carries: "no Java type carries the declared type of parameter a". Then R-846 cannot come back in a program's own binding: it is refused at load. `NativeHelperNonFlatStringWalk` would become a refusal test. This step was not run [18].
 19. **Bindings moved:** the five over `String`, each now a native over `FlatString` beside an overload.
-20. **Tests that change:** a new walk test checks each of the five at a rope, a `SubString` and `EmptyString`; a compiled guard binds the new helpers over `JavaString`; `NativeHelperNonFlatStringWalk` stays as it is, since a program's own binding over `String` still reads the type name, unless the optional step is taken. Row 846 then narrows to programs' own bindings, or closes with the optional step [20].
+20. **Tests that change:** a new walk test checks each of the five at a rope, a `SubString` and `EmptyString`; a compiled guard binds the new helpers over `JavaString`; `NativeHelperNonFlatStringWalk` stays as it is, since a program's own binding over `String` still reads the type name, unless the optional step is taken. R-846 then narrows to programs' own bindings, or closes with the optional step [20].
 21. **Size:** part of the string family's rung. No Java of walk beyond the helpers.
 22. **Model:** no line, no value. The checks' `getProperty` with two literals goes straight to the native over `FlatString`.
 
@@ -334,7 +334,7 @@ A *rung* is one task that one agent builds and lands with its tests, in a batch.
 24. **Measured by the probe.** 44 lines added and 4 changed in `StaticNativeApp.java`, 1 line changed in `NativeApp.java`, with `FlatString`'s `size` moved onto `simpleConcatenate.nativeStrlen`. The 25 walk tests that the probe ran as its gate pass (the native-helper tests and three string tests), `ant testSystem` passes 724 tests, and the 52 team demos reach their end. Without the loader change, the same move stops 20 of the 25 tests at load: "no Java type carries FlatString, the type of self." [24]
 25. **Bindings moved:** `FlatString`'s 13 methods can move. Five fit existing helpers: `size` and `|self|` onto `nativeStrlen`, `cmp` onto `stringOps.compareTo`, `javaSubstr` onto `stringOps.substring` (which clamps), and `flatConcat` at a `FlatString` onto `nativeConcatenate`. The other eight need new helpers. `match` and `natLineSeparator` need nothing of item 340, since the loader carries a `FlatString` parameter by its name and `natLineSeparator` has none [25].
 26. **Files and lines.** `interpreter/glue/StaticNativeApp.java`, `interpreter/glue/NativeApp.java:201`, `Library/FlatString.fss:35-101`. The probe's new test `NativeHelperCarriedSelfFlatStringWalk`, and `NativeHelperUncarriedSelfFlatStringWalk`, whose binding should name a helper that no library binding uses (the probe's defect 3). F-299 and two sentences of the skill's `interpreter.md` become false [26].
-27. **What it leaves undone.** The five over `String` stay on `StringPrim`'s glue, which the compiled path cannot run, so the switch-over still waits on item 310. Row 846 stays open. Row 877 stays open; the probe's solution 4, the same reading for parameters, would close it, at a cost not measured [27].
+27. **What it leaves undone.** The five over `String` stay on `StringPrim`'s glue, which the compiled path cannot run, so the switch-over still waits on item 310. R-846 stays open. R-877 stays open; the probe's solution 4, the same reading for parameters, would close it, at a cost not measured [27].
 28. **Size:** one walk rung, built in the probe as `shadow.patch`, and the 13 inside the string family's rung.
 29. **Model:** no line. The loaders' string operations run on helpers, with the same values (section 5, point 4).
 
@@ -343,7 +343,7 @@ A *rung* is one task that one agent builds and lands with its tests, in a batch.
 1. `StaticNativeApp.java:225-234`; `interpreter/evaluator/values/DottedMethodApplication.java:120-123`; the shadow, `/home/user/fortress-strrev/tmp/shadowA/src/StaticNativeApp.java`.
 2. `interpreter/evaluator/values/FString.java:18`, `:22`, `:40-42`; `grep -rn 'extends FString\b' --include=*.java ProjectFortress/src/com/sun/fortress/interpreter` prints nothing.
 3. `Library/String.fss:83-87`; `interpreter/glue/prim/FlatString.java:173-177` (`return x + y;`); `Library/String.fss:44`, `:53-59`; section 5, point 2.
-4. The shadow compiled by `javac -nowarn -cp "$CP" -d tmp/shadowA/classes tmp/shadowA/src/StaticNativeApp.java`, and the programs run as `java $JAVA_FLAGS -Dfortress.caches=tmp/shadowA/caches -cp "tmp/shadowA/classes:$CP" com.sun.fortress.Shell RopeAtNative.fss` and `OwnFlatParam.fss` from `tmp/probe/`, with a fresh copy of the caches (the skill's `references/compiler.md`, "Testing an edit here"); row 877.
+4. The shadow compiled by `javac -nowarn -cp "$CP" -d tmp/shadowA/classes tmp/shadowA/src/StaticNativeApp.java`, and the programs run as `java $JAVA_FLAGS -Dfortress.caches=tmp/shadowA/caches -cp "tmp/shadowA/classes:$CP" com.sun.fortress.Shell RopeAtNative.fss` and `OwnFlatParam.fss` from `tmp/probe/`, with a fresh copy of the caches (the skill's `references/compiler.md`, "Testing an edit here"); R-877.
 5. `nativeHelpers/systemOps.java:20-22` against `interpreter/glue/prim/StringPrim.java:96-100`; `nativeHelpers/simplePrintln.java:32-34` against `StringPrim.java:77-81`.
 6. `compiler/BuiltinPrimitiveRewriter.java:133-152`; F-308.
 8. `ProjectFortress/tests/NativeHelperNonFlatStringWalk.fss:1`, `:11`; `ProjectFortress/compiler_tests/NativeHelperBindingCompiled.fss`.
@@ -355,18 +355,18 @@ A *rung* is one task that one agent builds and lands with its tests, in a batch.
 16. `Library/FortressLibrary.fsi:15`, `:2633-2636`; `Library/System.fsi:12-37`, with no `import`; section (a), point 5.
 17. Section 2.4, point 15; `compiler/NamingCzar.java:488`; `Library/FlatString.fss:34`, `object FlatString extends { String, ... }`.
 18. `StaticNativeApp.java:54`, `:127-129`.
-20. `ProjectFortress/tests/NativeHelperNonFlatStringWalk.fss:5`, `:11`; row 846.
+20. `ProjectFortress/tests/NativeHelperNonFlatStringWalk.fss:5`, `:11`; R-846.
 23. `explorations/perf-probes/loader-declaring-type/REPORT.md`, sections 2 and 3; review-queue items 310 and 340 (`review-queue.md:22-23`, `:192-198`, `:368-375`).
 24. The same report, sections 3 and 5.1 to 5.4; `explorations/perf-probes/loader-declaring-type/shadow.patch`.
 25. The same report, section 7, decision 3; `StaticNativeApp.java:54`; `Library/FlatString.fss:25-26`; `CLIMB-BATCH-25.md:409`.
 26. The same report, sections 6 (defect 3) and 8.
-27. F-32; rows 846 and 877; the same report, section 11, solution 4.
+27. F-32; R-846 and R-877; the same report, section 11, solution 4.
 
 ## 7. How the options weigh against each other
 
 1. **The team's sources.** Option (b) is the team's way where it met a rope at a native, and its later word in the prelude of 2011 and 2012, which wrote `getProperty` so (section 3). Option (a) is in no text of the team: no glue class and no part of the prelude flattens a string inside the native's machinery. Option (c) is neutral on item 310, and it is needed with either (a) or (b) for `FlatString`'s 13 methods.
 2. **The two paths.** P-58's aim is one binding that both paths run. Under (b) the flattening is library text, so after the switch-over both paths run the same Fortress code. Under (a) the flattening is Java, once in walk's loader and once more in the compiled rewrite, and the second is not designed. Two copies of one rule can drift apart, as walk's glue `PrintlnWithThread` and the helper `nativePrintlnWithThreadInfo` already print one operation in two forms (section 6, point 5).
-3. **Safety.** Option (a) closes row 846 for every helper binding, a program's own included, and turns row 877 into an error at the call. Option (b) closes it for the library's bindings; with its optional step it also refuses a program's binding over `String` at load, which is earlier and clearer than an error at the call.
+3. **Safety.** Option (a) closes R-846 for every helper binding, a program's own included, and turns R-877 into an error at the call. Option (b) closes it for the library's bindings; with its optional step it also refuses a program's binding over `String` at load, which is earlier and clearer than an error at the call.
 4. **Cost.** The work for a rope is the same under both: one flattening by the library's `asFlatString`. Option (b) shows the copy in the source, at the call. Option (a) hides it in the loader, where no reader of the library sees it. The team's comment over `CatString`'s `asFlatString` notes that the copy needs a better form "if this were to be used heavily".
 5. **The glue classes.** Neither option reaches a binding that still names a glue class (measured for (a)). So under both, the five move onto helpers in the same rung.
 6. **Size.** Option (a): one walk rung, and one compiled rung at the switch-over that nobody has sized. Option (b): a part of the string family's rung, with no Java of walk beyond the helpers. Option (c): one walk rung, already built as the probe's shadow.
@@ -377,7 +377,7 @@ A *rung* is one task that one agent builds and lands with its tests, in a batch.
 
 1. Sections 3.3 to 3.5; `Library/CompilerSystem.fss:20`; `interpreter/glue/prim/Util.java:234-289`; section 6, the first paragraph.
 2. P-58; section 6, points 5, 6 and 17; `nativeHelpers/simplePrintln.java:32-34` against `interpreter/glue/prim/StringPrim.java:77-81`.
-3. Section 6, points 4, 8 and 18; rows 846 and 877.
+3. Section 6, points 4, 8 and 18; R-846 and R-877.
 4. Section 6, point 3; `Library/String.fss:82`.
 5. Section 6, point 4.
 6. Section 6, points 9, 21 and 28; `explorations/perf-probes/loader-declaring-type/shadow.patch`.

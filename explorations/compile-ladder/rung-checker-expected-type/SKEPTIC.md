@@ -16,11 +16,11 @@ Verdict: **approved**. The rung is right with one fix of the change, settled by 
    - `InheritedMethodByNameStaticParamSameName`: old code 01:01:31 (`…23DJEw`) 'Tests run: 3, Failures: 1'; new code 01:01:19 (`…9RZgGH`, `junit.sh new5`) 'OK (3 tests)'.
    - The rule of tests-writing.md, "The order", holds.
 3. **The diff**, line by line, against the section, `inference.tex` "The Static Arguments of a Call", `typecase.tex`, `if.tex:68`, `blocks.tex:55-56` and the POSITIONS entries printed. The four contexts and the renaming do what the report says. One departure, the loose juxtaposition's multifix choice (finding 1, fixed).
-4. **Precedents.** Rung I's `expected` at the tight juxtaposition (`8dc1a74d9`) and the `if` with `else` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala:526-530`) for the contexts; row 561's `ownStaticParamsApart` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:184-202`) for the renaming. The rung follows them. Its clash criterion (names the arguments mention) is the exact condition of capture where no environment is at hand; I agree with it. The same file holds one more site of the shape the rung changed for the loose juxtaposition, `SAmbiguousMultifixOpExpr` (`impls/Operators.scala:382-387`), which gives no expected type at all (finding 3).
+4. **Precedents.** Rung I's `expected` at the tight juxtaposition (`8dc1a74d9`) and the `if` with `else` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala:526-530`) for the contexts; R-561's `ownStaticParamsApart` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:184-202`) for the renaming. The rung follows them. Its clash criterion (names the arguments mention) is the exact condition of capture where no environment is at hand; I agree with it. The same file holds one more site of the shape the rung changed for the loose juxtaposition, `SAmbiguousMultifixOpExpr` (`impls/Operators.scala:382-387`), which gives no expected type at all (finding 3).
 5. **The tests** exercise the defects (each fails on the base for its context). Each cites its section by file and section, never a line, and the sections say what the messages say (`if.tex` "If Expressions", `blocks.tex` "Do Expressions", `typecase.tex` "Typecase Expressions", `var-ref.tex` "Identifier References", `traits.tex` "Method Declarations", `inference.tex` "The Static Arguments of a Call"). Each file has one comment line and is named by its topic.
 6. **Differentials**, below.
 7. **Homes**, below, for the worker's defects and mine.
-8. **Ledger and sibling sites.** `ledger.py find` on "expected type", "typecase", "label", "else", "same name", "capture": rows 21, 29, 76, 81, 340, 412, 455, 560, 627 bear on the rung; nothing else. The siblings in the files the rung edits: the `label` body (`Misc.scala:706`, 642), the `for` body (`Misc.scala:613-623`, the chapter's item), and `SAmbiguousMultifixOpExpr` (finding 3). Other callers of the instantiation: `uberInheritedMethods`' substitution of a trait's arguments into its extends clauses has no binders; the code generator's own instantiation (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:1402`) is not the rung's path and is not traced (643's death is on that side). Walk: the rung edits no walk code; walk runs every program of the four contexts and row 627's.
+8. **Ledger and sibling sites.** `ledger.py find` on "expected type", "typecase", "label", "else", "same name", "capture": R-21, R-29, R-76, R-81, R-340, R-412, R-455, R-560, R-627 bear on the rung; nothing else. The siblings in the files the rung edits: the `label` body (`Misc.scala:706`, 642), the `for` body (`Misc.scala:613-623`, the chapter's item), and `SAmbiguousMultifixOpExpr` (finding 3). Other callers of the instantiation: `uberInheritedMethods`' substitution of a trait's arguments into its extends clauses has no binders; the code generator's own instantiation (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:1402`) is not the rung's path and is not traced (643's death is on that side). Walk: the rung edits no walk code; walk runs every program of the four contexts and R-627's.
 9. **The report.** Its five provenance lines: each cited line opened with `sed -n`. One citation was wrong: `trait-parameters.tex:22-23` holds the start of the sentence; "in scope of the entire body of the declaration" is at `:24` (corrected to `:21-24`, in REPORT.md twice and record.md once). The suite run `ant testQuick` (BUILD SUCCESSFUL, 1056/86/263) was on the code state of `587ce436d`; the later commits added test files only, run through the harness. record.md's FACTS entry, notes and rows checked against the tree; 642, 643 and my 644 pass `ledger.py check --rows` but for the placeholder number ('3 rows, 3 fail the template; rows (or places) failing each rule: number 3').
 10. **Competing declarations.** `instantiateMethodApart`, every new component name and `\seclabel{revival-expected-contexts}` each occur once in `ProjectFortress/src/com/sun/fortress/`, the test folders and `Specification/`; none of the batch's other branches adds a clashing label or test name.
 11. **Failure modes.** The rung turns refusals into accepted programs whose values are the text's (a `fail`-like call still throws at run time). Before the fix it turned one refusal into a quiet value: the binary reading of a multifix juxtaposition (finding 1). It turns one quiet acceptance into a loud failure: a checker bug report where the base accepted (finding 2).
@@ -40,7 +40,7 @@ The rung passed the expected type into the try of the multifix application (`imp
         Right-hand side has type Boolean, but declared type is ZZ32.
     File SkJuxtMultifixGen.fss has 1 error.
 
-Walk does not apply a multifix juxtaposition at all (row 29): `old-fortress.sh … SkJuxtMultifixGen.fss` prints 'RHS expression type Int is not assignable to LHS type Boolean' at line 10. The specification answers: "the compiler first checks to see whether there is a definition for that operator that will accept $n$ arguments. If so, that definition is used" (`Specification/basic/operators/chained-multifix.tex:45-47`), which `Specification/basic/operators/juxtameaning.tex:108-110` applies to a juxtaposition; the result then must fit, "the call is accepted only if the return type of the instance then found is a subtype of the expected type or can be coerced to it" (`Specification/basic/inference.tex:154-156`). Boolean is neither, so the text refuses the program.
+Walk does not apply a multifix juxtaposition at all (R-29): `old-fortress.sh … SkJuxtMultifixGen.fss` prints 'RHS expression type Int is not assignable to LHS type Boolean' at line 10. The specification answers: "the compiler first checks to see whether there is a definition for that operator that will accept $n$ arguments. If so, that definition is used" (`Specification/basic/operators/chained-multifix.tex:45-47`), which `Specification/basic/operators/juxtameaning.tex:108-110` applies to a juxtaposition; the result then must fit, "the call is accepted only if the return type of the instance then found is a subtype of the expected type or can be coerced to it" (`Specification/basic/inference.tex:154-156`). Boolean is neither, so the text refuses the program.
 
 The ways: (a) decide whether the multifix application applies without the expected type, as the base did, then check it again with the expected type and keep the plain result where that fails; (b) try with the expected type, then without it on failure, which costs a second failed try at every loose juxtaposition that no multifix declaration accepts, the common case; (c) give the multifix try no expected type, which loses it where a generic multifix's result-only parameter needs it. Taken: (a), `impls/Operators.scala:176-184`. With the fix a generic multifix still takes the expected type: `s: String = f 1 f 2 f 3` with `opr juxtaposition[\T extends Any\](a: ZZ32, b: ZZ32, c: ZZ32): T = throw InvalidRange` compiles and its run prints 'thrown', where the old code prints 'Right-hand side has type Any, but declared type is String.'.
 
@@ -59,7 +59,7 @@ On the old code the test is green ('Saw expected failure'): the base refused the
 
 Where I differ from the worker: decision 5 gives the expected type to the multifix attempt. I keep that where the multifix applies; what the fix changes is only that the expected type no longer decides whether it applies. The worker argued for the form, not for that choice, so the fix is settled, not contested.
 
-### 2. A written static argument whose bound names a renamed parameter: the base's acceptance turns into rung C's row 651 crash (correction, home 2)
+### 2. A written static argument whose bound names a renamed parameter: the base's acceptance turns into rung C's R-651 crash (correction, home 2)
 
 `chain[\G, K extends Gen[\G\]\](f: E->G, k: K): ZZ32` invoked as `g.chain[\G, Gen[\G\]\](fn (e: G): G => e, h)` inside `object Use[\G\](g: Gen[\G\])`:
 
@@ -71,9 +71,9 @@ Where I differ from the worker: decision 5 gives the expected type to the multif
     G$1 is not in the kind env [][][G -> KindBinding(G,G extends Object)][][]
     File SkCaptureBound.fss has 1 error.
 
-Walk prints 11. With the caller's parameter named `H` both codes print 'G is not in the kind env [][][H -> KindBinding(H,H extends Object)][][]'; with the static arguments inferred both compile and print 11. The stack (`-debug stacktrace`) runs `Functionals.getCandidatesForMethod` → `STypesUtil.staticInstantiationForApp` → `staticArgsMatchStaticParamsForApp` (`ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:771-795`) → `TypeAnalyzer.scala:797`: a written argument is checked against its parameter's bound with the other written arguments not put in. That is rung C's row 651 (`XXXMethodStaticArgsBoundNamesOther` on `wip/rung-checker-overloading`, 'R is not in the kind env'). The base accepted the same-name shape only through row 627's capture: the bound's `G` was the caller's. The renaming is right; it exposes the deferred defect at one more shape.
+Walk prints 11. With the caller's parameter named `H` both codes print 'G is not in the kind env [][][H -> KindBinding(H,H extends Object)][][]'; with the static arguments inferred both compile and print 11. The stack (`-debug stacktrace`) runs `Functionals.getCandidatesForMethod` → `STypesUtil.staticInstantiationForApp` → `staticArgsMatchStaticParamsForApp` (`ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:771-795`) → `TypeAnalyzer.scala:797`: a written argument is checked against its parameter's bound with the other written arguments not put in. That is rung C's R-651 (`XXXMethodStaticArgsBoundNamesOther` on `wip/rung-checker-overloading`, 'R is not in the kind env'). The base accepted the same-name shape only through R-627's capture: the bound's `G` was the caller's. The renaming is right; it exposes the deferred defect at one more shape.
 
-Not fixed here. The repair belongs in `staticArgsMatchStaticParamsForApp` (put the written arguments into the bounds, as `StaticTypeReplacer` does elsewhere), but it would turn rung C's `XXXMethodStaticArgsBoundNamesOther` red at the gate, and it repairs a defect another rung of this batch recorded and deferred. Recorded instead: `ProjectFortress/compiler_tests/XXXMethodStaticArgsBoundNamesOtherSameName` (home 2), with notes on row 651 and row 627 in record.md:
+Not fixed here. The repair belongs in `staticArgsMatchStaticParamsForApp` (put the written arguments into the bounds, as `StaticTypeReplacer` does elsewhere), but it would turn rung C's `XXXMethodStaticArgsBoundNamesOther` red at the gate, and it repairs a defect another rung of this batch recorded and deferred. Recorded instead: `ProjectFortress/compiler_tests/XXXMethodStaticArgsBoundNamesOtherSameName` (home 2), with notes on R-651 and R-627 in record.md:
 
     old-fortress.sh … junit …/XXXMethodStaticArgsBoundNamesOtherSameName.test …        # base, 02:40:37Z
      Saw failure, but did not satisfy compile_err_contains; expected
@@ -84,7 +84,7 @@ Not fixed here. The repair belongs in `staticArgsMatchStaticParamsForApp` (put t
 
 The base run is also the run in which the defect does not show, and it is red. The library has no such site: the distance's per-site list gains none.
 
-### 3. An operator repeated between three operands gets no expected type (correction, home 2, row 644)
+### 3. An operator repeated between three operands gets no expected type (correction, home 2, R-644)
 
 With `opr OPLUS[\T\](a: Any, b: ZZ32): BoxV[\T\] = throw InvalidRange`, `x: BoxV[\ZZ64\] = 1 OPLUS 2` checks, but `y: BoxV[\ZZ64\] = 1 OPLUS 2 OPLUS 3` is refused on both codes:
 
@@ -92,21 +92,21 @@ With `opr OPLUS[\T\](a: Any, b: ZZ32): BoxV[\T\] = throw InvalidRange`, `x: BoxV
     SkChainOpr.fss:13:31-23:
         Right-hand side has type BoxV[\Object\], but declared type is BoxV[\ZZ64\].
 
-Walk prints 'thrown' twice. `SAmbiguousMultifixOpExpr` (`impls/Operators.scala:382-387`) tries the multifix and the binary applications with no expected type, though the chapter's sentence after the list, which the rung revised, gives an operator application the expected type. Not the rung's to fix: its section gives it the four contexts and row 627, and this is rung I's form. Recorded: `ProjectFortress/compiler_tests/XXXInferRepeatedOperatorContext`, row 644 in record.md, and the departure named in the Effect of the rung's Appendix I entry (`Specification/appendices/changes.tex:1989-1993`). The test is green on both codes ('Saw expected failure'); changed for one run to `1 OPLUS 2`, it is red ('Saw wrong failure. compile', `junit.sh skxxxred`), then restored. The workaround `(1 OPLUS 2) OPLUS 3` checks and runs ('thrown') on the old code.
+Walk prints 'thrown' twice. `SAmbiguousMultifixOpExpr` (`impls/Operators.scala:382-387`) tries the multifix and the binary applications with no expected type, though the chapter's sentence after the list, which the rung revised, gives an operator application the expected type. Not the rung's to fix: its section gives it the four contexts and R-627, and this is rung I's form. Recorded: `ProjectFortress/compiler_tests/XXXInferRepeatedOperatorContext`, R-644 in record.md, and the departure named in the Effect of the rung's Appendix I entry (`Specification/appendices/changes.tex:1989-1993`). The test is green on both codes ('Saw expected failure'); changed for one run to `1 OPLUS 2`, it is red ('Saw wrong failure. compile', `junit.sh skxxxred`), then restored. The workaround `(1 OPLUS 2) OPLUS 3` checks and runs ('thrown') on the old code.
 
 ### 4. The list of contexts claimed too much of a typecase (correction)
 
-"…the expected type of the \KWD{typecase} expression, of which the union of the types of its clauses … is then a subtype" (`Specification/basic/inference.tex:140-142`) is false where a clause is not a call: `typecase a of String => 3 else => z end` with `z: ZZ64` under the declared return type `ZZ64` has the type `OR(IntLiteral, ZZ64)`, which the checker accepts by coercion on both codes. Corrected to "is then a subtype where the type of each clause is", the condition the entry's rationale already states (`changes.tex:1961`). Its compiled run meets row 340's code-generator crash on both codes ('Error trying to close method scope'), as does a typecase of numerals alone; walk prints the values.
+"…the expected type of the \KWD{typecase} expression, of which the union of the types of its clauses … is then a subtype" (`Specification/basic/inference.tex:140-142`) is false where a clause is not a call: `typecase a of String => 3 else => z end` with `z: ZZ64` under the declared return type `ZZ64` has the type `OR(IntLiteral, ZZ64)`, which the checker accepts by coercion on both codes. Corrected to "is then a subtype where the type of each clause is", the condition the entry's rationale already states (`changes.tex:1961`). Its compiled run meets R-340's code-generator crash on both codes ('Error trying to close method scope'), as does a typecase of numerals alone; walk prints the values.
 
 ### Not new
 
-- Walk ignores a multifix juxtaposition: row 29. Walk does not fix a static argument by the expected type ('RHS expression type BoxV[\Int\] is not assignable to LHS type BoxV[\ZZ64\]' for `wrapV 3`): the inference chapter's callout says so ("It does not yet fix a type parameter by the expected type", `Specification/basic/inference.tex`, section "The Static Arguments of a Call"). Walk's unification error on an inferred generic method call with a function argument: row 21. The compiled `"a" "b"` prints `a b`, walk `ab`: row 76.
+- Walk ignores a multifix juxtaposition: R-29. Walk does not fix a static argument by the expected type ('RHS expression type BoxV[\Int\] is not assignable to LHS type BoxV[\ZZ64\]' for `wrapV 3`): the inference chapter's callout says so ("It does not yet fix a type parameter by the expected type", `Specification/basic/inference.tex`, section "The Static Arguments of a Call"). Walk's unification error on an inferred generic method call with a function argument: R-21. The compiled `"a" "b"` prints `a b`, walk `ab`: R-76.
 
 ## Differentials (my programs; walk on the old code, the rung edits no walk code)
 
 | program | what it varies | worker's head | old code | walk |
 |---|---|---|---|---|
-| SkJuxtMultifixGen | generic multifix vs binary under ZZ32 | accepted, prints `true`, `6` | refused, 'Right-hand side has type Boolean' | binary reading (row 29) |
+| SkJuxtMultifixGen | generic multifix vs binary under ZZ32 | accepted, prints `true`, `6` | refused, 'Right-hand side has type Boolean' | binary reading (R-29) |
 | same, after `2579d7e5b` | | refused as the old code | | |
 | SkJuxtMultifix | non-generic multifix returning String | refused, 'type String, but declared type is ZZ32' | the same | binary reading |
 | SkJuxtMultifixStop (after the fix) | multifix whose result-only `T` the expected String fixes | `thrown` | refused, 'type Any' | binary reading |
@@ -116,12 +116,12 @@ Walk prints 'thrown' twice. `SAmbiguousMultifixOpExpr` (`impls/Operators.scala:3
 | SkLocalDecls | `var`, a tuple declaration, typed declarations, nested `do` before the last call | `3`, `3`, `11`, `thrown` | four refusals | the same values |
 | SkLetFn (typecheck) | a local function before the last call | checks | 'Function body has type BoxV[\ZZ32\]' | `3` |
 | SkTcBoxed | typecase clauses `wrapV(3)`, a nested `if` and `do` in clauses | `3`, `s`, `6`, `7` | two refusals | the same values |
-| SkTcNum | typecase of numerals under ZZ64 | code-generator crash (row 340) | the same | `3` |
+| SkTcNum | typecase of numerals under ZZ64 | code-generator crash (R-340) | the same | `3` |
 | SkOverloadCtx | `h(3)` with `h(ZZ32): String`, `h(ZZ64): ZZ64` after a declaration and in a typecase | the old code's two errors: the expected type does not choose the overload | | `z32` twice |
-| SkCapture2 | two own parameters, both clashing; written and inferred; `mp[\K\]` | `1`, `1`, `1` | three refusals | `1`, then row 21 |
+| SkCapture2 | two own parameters, both clashing; written and inferred; `mp[\K\]` | `1`, `1`, `1` | three refusals | `1`, then R-21 |
 | SkCaptureBound | bound naming a renamed parameter, written | 'G$1 is not in the kind env' | compiles, `11` | `11` |
 | SkCaptureBoundH | the same, caller's parameter `H` | 'G is not in the kind env' | the same | `11` |
-| SkCapBoundInfG, SkCapBoundInfH | the same, arguments inferred | `11` | `11` | row 21 |
+| SkCapBoundInfG, SkCapBoundInfH | the same, arguments inferred | `11` | `11` | R-21 |
 | SkChainOpr | `1 OPLUS 2` and `1 OPLUS 2 OPLUS 3` | refuses the second | the same | `thrown`, `thrown` |
 
 Commands: the worker's head, `FORTRESS_HOME=/home/user/fortress-expected FORTRESS_CACHES=<private copy of its caches> bin/fortress compile P.fss` then `run P`; the old code, the brief's `old-fortress.sh` lines. No program of the rung writes a mutable variable, field or library state; the one program with a top-level `var` ran at one and four threads.
@@ -130,15 +130,15 @@ Commands: the worker's head, `FORTRESS_HOME=/home/user/fortress-expected FORTRES
 
 | defect | home |
 |---|---|
-| row 560's four contexts | 1: the rung's four tests |
-| row 627 at a method invocation and by name in a trait | 1: `MethodStaticArgReceiverSameName`, `InheritedMethodByNameStaticParamSameName` |
-| row 455's juxtaposition face; its argument faces | 1: `InferLooseJuxtContext`; 2: `XXXInferContextDrops` |
-| the `label` body (642) | 3: `XXXInferResultOnlyLabelBody` pins today's refusal, row 642 |
+| R-560's four contexts | 1: the rung's four tests |
+| R-627 at a method invocation and by name in a trait | 1: `MethodStaticArgReceiverSameName`, `InheritedMethodByNameStaticParamSameName` |
+| R-455's juxtaposition face; its argument faces | 1: `InferLooseJuxtContext`; 2: `XXXInferContextDrops` |
+| the `label` body (642) | 3: `XXXInferResultOnlyLabelBody` pins today's refusal, R-642 |
 | the by-name run's `NoSuchMethodError` (643) | 2: the `XXXInheritedGenericMethodCalledByName` pair |
-| a numeral `try` body (row 340) | 2, already |
+| a numeral `try` body (R-340) | 2, already |
 | finding 1, the multifix choice | 1: `XXXLooseJuxtMultifixExpectedType` |
-| finding 2, the bound naming a renamed parameter | 2: `XXXMethodStaticArgsBoundNamesOtherSameName`, under rung C's row 651 |
-| finding 3, the repeated operator | 2: `XXXInferRepeatedOperatorContext`, row 644 |
+| finding 2, the bound naming a renamed parameter | 2: `XXXMethodStaticArgsBoundNamesOtherSameName`, under rung C's R-651 |
+| finding 3, the repeated operator | 2: `XXXInferRepeatedOperatorContext`, R-644 |
 
 ## The suite my fix needed
 
@@ -156,6 +156,6 @@ Commands: the worker's head, `FORTRESS_HOME=/home/user/fortress-expected FORTRES
 The worker's three stand (`REPORT.md` section 7). Added:
 
 - A compiled test whose verdict changes other than by the rung's intent: none; testQuick is green on the fix.
-- A program the text allows that the checker now refuses: a written static argument whose bound names a parameter the renaming renamed (finding 2), accepted on the base through the capture, now rung C's row 651 crash (`ProjectFortress/compiler_tests/XXXMethodStaticArgsBoundNamesOtherSameName.fss:14`). Reversible.
+- A program the text allows that the checker now refuses: a written static argument whose bound names a parameter the renaming renamed (finding 2), accepted on the base through the capture, now rung C's R-651 crash (`ProjectFortress/compiler_tests/XXXMethodStaticArgsBoundNamesOtherSameName.fss:14`). Reversible.
 - A program the text refuses that the checker accepted at the worker's head (finding 1, `ProjectFortress/compiler_tests/XXXLooseJuxtMultifixExpectedType.fss:12`): repaired by `2579d7e5b`, so it does not land.
 - Normative text: the rung's own list sentence made conditional (`Specification/basic/inference.tex:140-142`) and its own entry's Effect extended (`Specification/appendices/changes.tex:1989-1993`); both inside the inference chapter's list and the rung's own entry.

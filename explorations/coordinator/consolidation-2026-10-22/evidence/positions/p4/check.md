@@ -2,7 +2,7 @@
 
 # Check of chunk p4: nine entries
 
-What I read: `proposals.md`, `cold-read.md` and `concepts.md` in this folder. The entries now and the audit's evidence came from `entries.py`, with the scout reports and the c4 and c5 judgement, corrections and takeaway sections (P-55's from the trial). I checked his messages with `show.py`. The coordinator's texts came from the transcript: item 44 at 07:19:47.208Z (`000.jsonl:7504`), item 15 at 07:59:01.341Z (`:7697`) and item 35 at 00:17:43.858Z (`:10115`). I also read the tree: `Library/FortressLibrary.fss:116-130`, `:645-658` and `:3338-3346`; `Formula.scala:97-139`; `Specification/advanced/overloading.tex:306-324` and `:696-735`; `basic/types-vals-vars.tex:603-612`; `basic-lib/numbers.tex:466-478`; gap-ledger rows 404, 665, 725 and 728; the batch 12 and 13 `checker-count.txt` files; `ProjectFortress/tests/FileConversion.fss:60-84`; `Library/Pairs.fss:76-100`. `proposals.md`, `clean.txt` and `proposals.apply` hold the same nine entry lines.
+What I read: `proposals.md`, `cold-read.md` and `concepts.md` in this folder. The entries now and the audit's evidence came from `entries.py`, with the scout reports and the c4 and c5 judgement, corrections and takeaway sections (P-55's from the trial). I checked his messages with `show.py`. The coordinator's texts came from the transcript: item 44 at 07:19:47.208Z (`000.jsonl:7504`), item 15 at 07:59:01.341Z (`:7697`) and item 35 at 00:17:43.858Z (`:10115`). I also read the tree: `Library/FortressLibrary.fss:116-130`, `:645-658` and `:3338-3346`; `Formula.scala:97-139`; `Specification/advanced/overloading.tex:306-324` and `:696-735`; `basic/types-vals-vars.tex:603-612`; `basic-lib/numbers.tex:466-478`; gap-ledger R-404, R-665, R-725 and R-728; the batch 12 and 13 `checker-count.txt` files; `ProjectFortress/tests/FileConversion.fss:60-84`; `Library/Pairs.fss:76-100`. `proposals.md`, `clean.txt` and `proposals.apply` hold the same nine entry lines.
 
 On the evidence, every entry keeps its meaning but one: P-58. The cold reader's open points come down to three wordings that drop a condition the source gives (P-54, P-59, P-60), one sentence that states a target as done (P-58), and concepts already listed in `concepts.md`.
 
@@ -49,7 +49,7 @@ It also asks whether the brackets are still built on `floor` and `ceiling` after
 - It cannot tell whether "the count's last error in an api file" means that the whole count reached zero. It did not: the component's own errors keep the count above zero (F-53; `ddd73d967`'s reason, "every api row is 0 and the count stays 1 from the component check's stop").
 - It has to infer that `TotalComparison` lies below `Comparison`, though the mechanism ("more specific") rests on that.
 
-What `Unordered` answers now is the point moved out. It is filed: review-queue item 211 (`329d866a9`), which landed at 08:51Z, after the writer's base `df0728b81`. So the writer's P-57 pointer is out of date. The queue now holds the item, and the settled line for row 582 names item 211. Only the `PLAN.md:382` part of that pointer still stands ("the `isLeftZero` pins are answered by P-57").
+What `Unordered` answers now is the point moved out. It is filed: review-queue item 211 (`329d866a9`), which landed at 08:51Z, after the writer's base `df0728b81`. So the writer's P-57 pointer is out of date. The queue now holds the item, and the settled line for R-582 names item 211. Only the `PLAN.md:382` part of that pointer still stands ("the `isLeftZero` pins are answered by P-57").
 
 **Class.**
 - Wording. Write "This change removed the last of the count's errors in an api file. Other errors keep the count above zero (F-53)."
@@ -94,13 +94,13 @@ It also asks about a call that needs a coercion. The specification's Meet Rule c
 
 ## P-62
 
-**Fidelity.** It passes. Off the path, the hole, the owed tests and the attempt ("a rung tries to bring back", his "we try this. Let me try to resurrect this.", 11:38:29.550Z) match his "Agreed." (08:18:07.238Z), the 08:05:53 text and row 404. "As with Scala's `+S`" is an explanatory gloss that no source holds. It is accurate and decides nothing.
+**Fidelity.** It passes. Off the path, the hole, the owed tests and the attempt ("a rung tries to bring back", his "we try this. Let me try to resurrect this.", 11:38:29.550Z) match his "Agreed." (08:18:07.238Z), the 08:05:53 text and R-404. "As with Scala's `+S`" is an explanatory gloss that no source holds. It is accurate and decides nothing.
 
 **Comprehension.** The reader matches the decision. It cannot tell two things:
 - what the sign-refined number types are;
 - whether P-80 records the rejection or the design.
 
-"Owed in a batch rung" with no PLAN line is the record's real state. The writer's pointer, a PLAN line beside row 404, is the remedy, not the entry.
+"Owed in a batch rung" with no PLAN line is the record's real state. The writer's pointer, a PLAN line beside R-404, is the remedy, not the entry.
 
 **Class.**
 - Wording. Write "(which P-80 keeps word for word in the specification as a superseded design)" in place of "(P-80, a superseded design)". This rests on P-80's own text ("stays word for word, marked superseded").
@@ -109,15 +109,15 @@ It also asks about a call that needs a coercion. The specification's Meet Rule c
 
 ## P-147
 
-**Fidelity.** The meaning holds. The rule, its 2012 sources, the revision and the end of walk's allowance match option 1 of 23:39:05.946Z and his answers of 23:43:34.199Z and 23:49:12.486Z. Rows 725 and 728 are refusals of valid objects, as the state line says (ledger lines 298-299). Two small points:
+**Fidelity.** The meaning holds. The rule, its 2012 sources, the revision and the end of walk's allowance match option 1 of 23:39:05.946Z and his answers of 23:43:34.199Z and 23:49:12.486Z. R-725 and R-728 are refusals of valid objects, as the state line says (ledger lines 298-299). Two small points:
 - "Their objects define an inherited abstract operator once for each type that a `comprises` clause lists" is too broad for `FileConversion`. There `dnaSequence` splits `OPLUS` at `dnaSequence` and `EmptySequence`, but `EmptySequence` defines it once at `dna`, the plain case (`FileConversion.fss:65-82`). In `Pairs` both objects split (`Pairs.fss:78-99`).
-- "Walk applies the same rule at load" leaves out a gap that F-145 states: "A generic object is not checked (row 665)". Walk's load check skips generic objects, so the rule does not reach them under walk.
+- "Walk applies the same rule at load" leaves out a gap that F-145 states: "A generic object is not checked (R-665)". Walk's load check skips generic objects, so the rule does not reach them under walk.
 
 **Comprehension.** It matches. The reader's two open points are minor. It asks whether "as the compiled checker reads it" is P-60's value reading. It is: a closed trait is covered by its listed types (`types-vals-vars.tex:607-611`; `59fdeff62`). It also asks how several parameters work. F-145 says "each position is split through the clauses, and every combination of parts must lie inside one body".
 
 **Class.**
 - Wording. Write "an object in each defines an inherited abstract operator once for each type that a `comprises` clause lists".
-- Uncertain fidelity, settled by F-145. Add to the state line "and walk does not yet check a generic object at all (row 665)".
+- Uncertain fidelity, settled by F-145. Add to the state line "and walk does not yet check a generic object at all (R-665)".
 - Wording, optional. Write "A `comprises` clause counts as the compiled checker reads it, which is P-60's reading: ...".
 
 ## Across the chunk

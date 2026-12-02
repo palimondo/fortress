@@ -1,7 +1,7 @@
 component InferLoneBoundWalk
 export Executable
 
-(* A lone type parameter that the arguments do not fix, bounded by Number, takes its bound (ledger row 516). *)
+(* A lone type parameter that the arguments do not fix, bounded by Number, takes its bound (ledger R-516). *)
 
 object BoxU[\T\]() end
 

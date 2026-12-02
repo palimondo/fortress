@@ -1,6 +1,6 @@
-# Checker bound defects: rows 680 and 685 to 690 traced, with a fix for each (climb batch 15 probe)
+# Checker bound defects: R-680 and R-685, R-686, R-687, R-688, R-689, R-690 traced, with a fix for each (climb batch 15 probe)
 
-problem: six compiled-checker defects, five distance sites and one crash row. Climb batch 14's record kept them out until they were traced (`explorations/coordinator/CLIMB-BATCH-14.md` section 4, "Kept out for want of a measurement"; F-94). Rows 680, 685, 686, 687, 689 and 690.
+problem: six compiled-checker defects, five distance sites and one crash row. Climb batch 14's record kept them out until they were traced (`explorations/coordinator/CLIMB-BATCH-14.md` section 4, "Kept out for want of a measurement"; F-94). R-680, R-685, R-686, R-687, R-689 and R-690.
 base: `main` at 873d65f0c. A base build was made at `/home/user/fortress-b15probe-base`, and a worktree was seeded from it. Both were removed after the run.
 measured: the distance stage, run once with all three fixes in place: 54 sites became 49. The compiler, othercompiler and library tracks were run twice, once with the minimal fixes and once with the sibling fix added.
 committed: `patches/`, `repro/` and `mini-distance.sh` beside this note (`32269d57d`). Nothing in the original tree was committed.
@@ -16,11 +16,11 @@ committed: `patches/`, `repro/` and `mini-distance.sh` beside this note (`32269d
 | 685 | 4 (`:2464`, `:2837`, two each) | A library line, not the checker's scope. `array1` and `array2` call `vector[\T,s0\]()` (`:2454`) and `matrix[\T,s0,s1\]()` (`:2826`) with their own unbounded `T`, inside a `typecase` on `__thrower[\T\]`, which does not bound `T`. The checker's refusal is right. It names the callee's declared result because the call's type keeps the declaration's spans (`typechecker/TypeWellFormedChecker.scala:137`, `:183`, `:158-165`) | `row-685-array-factories.patch`: the witness `typecase` per number type with `cast`, which is the library's own way (`additiveIdentity`, `:3229`) |
 | 680 | crash row, 0 sites behind it | Nothing in `plane`'s body fails. The local function group's return-type thunks are primed with a TryChecker over the environment before the group is added (`typechecker/impls/Decls.scala:414`). So `plane`'s inferred return type is checked without its sibling `row` ('Variable `<row's unambiguous name>` not found', which the TryErrorLog keeps). `plane(k)` then comes back untyped in the loop's function expression (`typechecker/STypeChecker.scala:598-603`) | `row-680-local-function-group.patch`: prime the thunks with the checker that holds the group |
 
-Fixed together: 54 → 49 (section 6). The sites cleared are the five that the brief names, 686's one and 685's four. No site appears that was not there before. Row 680's crash row is gone, and `Array3`'s body checks with no error, so nothing was hidden behind it.
+Fixed together: 54 → 49 (section 6). The sites cleared are the five that the brief names, 686's one and 685's four. No site appears that was not there before. R-680's crash row is gone, and `Array3`'s body checks with no error, so nothing was hidden behind it.
 
 A sibling outside the rows' tests (section 2.5): a call through a type parameter whose second bound names no type parameter (`T extends { K, Q }` with `Q excludes { C }`) still crashes after the normal-form fix. Two cases of the union rule repair it (`sibling-ground-bound.patch`). Its tracks are green, and it was not run in the distance stage.
 
-## 2. Rows 686, 687, 689 and 690: one cause, in the analyzer's normal form
+## 2. R-686, R-687, R-689 and R-690: one cause, in the analyzer's normal form
 
 ### 2.1 Reproduction
 
@@ -93,7 +93,7 @@ What precision it gives up: the exclusion of a meet over a variable from a type 
 - `K ∩ Q` is ground, so it is still expanded, here to `OR(A,B)`.
 - `$T <: OR(A,B)` is split by the union rule into an `Or`, which `slv` stops on.
 - `T <: OR(A,B)` is split before `T`'s bound `OR(A,B)` is read.
-- The claims of rows 686 and 689 cover this shape, since their bound excluding a listed type need not name `T`. Their tests do not.
+- The claims of R-686 and R-689 cover this shape, since their bound excluding a listed type need not name `T`. Their tests do not.
 
 `patches/sibling-ground-bound.patch`, on top of 2.4, adds two cases before `TypeAnalyzer.scala:165`, both only when not negated:
 
@@ -110,9 +110,9 @@ Measured:
 - **Alone, without 2.4.** It clears 687 and the sibling, but not 686, 689 or 690 (the quick loop's switches).
 - **Removing the expansion** from `normConjunct` altogether also clears all five (the quick loop). It was not run through the tracks.
 - **Not measured.** The distance stage and the count stage with this patch.
-- **Row 518's mechanism.** It changes the mechanism that row 518 names, a union on the right taken before the inference-variable cases. `InferUnionInstanceArg` stays green.
+- **R-518's mechanism.** It changes the mechanism that R-518 names, a union on the right taken before the inference-variable cases. `InferUnionInstanceArg` stays green.
 
-## 3. Row 685: a library line, by the team's own TODO
+## 3. R-685: a library line, by the team's own TODO
 
 `repro/FactoryUnboundedCaller.fss` copies `array1`'s shape: a bounded factory, called inside a `typecase` on `__thrower[\T\]` against `() -> K`, from a function whose `T` has no bound. On the base:
 
@@ -150,9 +150,9 @@ What changes (`repro/ArrayFactoryAbstract.fss`): at an abstract number type, `ar
 
 `Vector[\Number,n\]` is not a well-formed type under the family's bound, since `Number` is not a `MultiplicativeRing[\Number\]`. So the old result was an instance that the static semantics refuses. Its sentence in `future.tex:263-264` becomes false (section 8). The array literal goes through `__builtinFactory1` → `array1`, so `[1 2 3]` is unaffected. Walk refuses the literal on both trees anyway ('Can't infer element type for array construction').
 
-A second, smaller defect stays: the checker reports the ill-formed instance at the callee's declared type, not at the call (proposed row 3, section 9).
+A second, smaller defect stays: the checker reports the ill-formed instance at the callee's declared type, not at the call (proposed R-3, section 9).
 
-## 4. Row 680: the local function group, not `plane`'s body
+## 4. R-680: the local function group, not `plane`'s body
 
 **The bisection.** `repro/Array3AsStringProbe.fss` is a trait `P3` extending `Array3` whose getter repeats `asString`'s body. It is checked by the distance stage's own checker over the interpreter library, with the apis not checked by every stage (`mini-distance.sh`, beside this note: about 3 minutes). The base gives the same crash as the stage's `#crash` row. Variants of the body (the outputs are not kept), with one result each:
 
@@ -231,27 +231,27 @@ The run is `ant testQuick`: the compiler, othercompiler and library tracks of `t
 **The per-site comparison.** It compares the run's `errors.tsv` against `explorations/compile-ladder/gate/distance-sites.tsv`, with the base's lines moved by the patch: +9 between the two factories, +16 after `array2`.
 
 - Cleared:
-  - the four `wellformed` sites of `Vector[\T,s0\]` and `Matrix[\T,s0,s1\]`, against `Number` and `MultiplicativeRing[\T\]` (row 685);
-  - `squaredNorm`'s 'not applicable to an argument of type Vector[\T,k\]' (row 686).
-- Behind row 680: none.
+  - the four `wellformed` sites of `Vector[\T,s0\]` and `Matrix[\T,s0,s1\]`, against `Number` and `MultiplicativeRing[\T\]` (R-685);
+  - `squaredNorm`'s 'not applicable to an argument of type Vector[\T,k\]' (R-686).
+- Behind R-680: none.
 - New sites: none. Three rows differ only in a second line number inside a span, which the comparison does not move.
 
-**What the timings say.** The stage ran beside the tracks and other sessions' work, so its time is not comparable with batch 14's (1714 s at load 1.85). The patches' effect on the checker's speed is not measured. The count stage, with its 900-second limit (row 688), was not run. The normal-form patch makes the variable-bounded array family's bounds smaller, not larger, but that is a reading, not a measurement.
+**What the timings say.** The stage ran beside the tracks and other sessions' work, so its time is not comparable with batch 14's (1714 s at load 1.85). The patches' effect on the checker's speed is not measured. The count stage, with its 900-second limit (R-688), was not run. The normal-form patch makes the variable-bounded array family's bounds smaller, not larger, but that is a reading, not a measurement.
 
 ## 7. The rungs
 
 The three fixes touch three declarations in three files: `TypeAnalyzer.normConjunct`, the `SLetFn` case of `impls/Decls.scala`, and `array1` and `array2` in `Library/FortressLibrary.fss`. None needs another: each was measured alone on its own reproducers, and the sites they clear are disjoint by site.
 
-1. **The normal form (checker): rows 686, 687, 689, 690.** `rows-686-687-689-690-normal-form.patch`.
+1. **The normal form (checker): R-686, R-687, R-689, R-690.** `rows-686-687-689-690-normal-form.patch`.
    - **Tests first:** promote the four `XXX` tests, with plain names, `link`, `run` and `run_out_contains=PASS`, as the skill's "Promoting an XXX test" says. Each fails on the base as a plain test (section 2.1) and passes with the patch.
-   - **Distance:** -1 site. Row 688's count stage should be run once, since the normal form of every variable-bounded meet changes.
+   - **Distance:** -1 site. R-688's count stage should be run once, since the normal form of every variable-bounded meet changes.
    - **Specification:** no sentence found that it makes false. The places searched were the Appendix I entries on bounds and closed traits, `basic/inference.tex` and `advanced/overloading.tex`.
    - **The sibling patch** belongs in this rung or in a later one, not in a parallel rung of the same batch. Alone, it also turns `XXXCoerceTwoBoundsClosedTrait` red, so two parallel rungs would both promote that test. Its test first is `repro/BoundsGround.fss` as a plain compiled test, which crashes on the base. With it, the rung should run the distance and count stages once more.
-2. **The local function group (checker): row 680.** `row-680-local-function-group.patch`.
+2. **The local function group (checker): R-680.** `row-680-local-function-group.patch`.
    - **Tests first:** `LocalFunctionSiblingInLoop` and `LocalFunctionSiblingCall` as `compiler_tests` with `typecheck` (from `repro/LocalSibling*.fss`; `link` is blocked by the LetFn wall). Both crash on the base. A third test from `repro/LocalRecursiveUntyped.fss`, with `compile_err_contains=reference cycle`, can carry the recursive case.
    - **Distance:** the crash row goes, 0 sites.
-   - **Specification:** none made false. The rationale of Appendix I's "revival-paramtype" entry (`changes.tex:3317-3333`) lists the crash messages of rows 620 to 622 as history, and it stays true.
-3. **The array factories (library): row 685.** `row-685-array-factories.patch`.
+   - **Specification:** none made false. The rationale of Appendix I's "revival-paramtype" entry (`changes.tex:3317-3333`) lists the crash messages of R-620, R-621, R-622 as history, and it stays true.
+3. **The array factories (library): R-685.** `row-685-array-factories.patch`.
    - **Tests first:** a walk test in `ProjectFortress/tests/` from `repro/ArrayFactoryWalk.fss`, which is a guard that passes before and after. Beside it, the assertions of `repro/ArrayFactoryAbstract.fss` that an abstract number type gives a plain array, which fail on the base.
    - **Distance:** -4 sites.
    - **Specification:** `Specification/appendices/future.tex:263-264` becomes false (section 8).
@@ -268,18 +268,18 @@ The three fixes touch three declarations in three files: `TypeAnalyzer.normConju
 
 ## 9. Defects, each with its home
 
-- **Rows 686, 687, 689 and 690.** These are home 2, gated by their `XXX` tests. The cause is traced (section 2), and the rows' notes are at their 1,200-character limit. Their close writes the cause into history.
-- **Row 680.** Home 3, a row only. Its note "A compiler-world program of the same shape typechecks" is contradicted: `repro/LocalSiblingInLoop.fss` crashes the compiled checker on the base. The row is at 1,122 characters, so the correction goes with its close. A test can now carry it: rung 2's.
-- **Row 685.** Its claim is falsified: the checker's refusal is right, and its cause is the library's call. It needs a decision (section 11). Proposed rows 2 and 3 below carry the true defects.
-- **Three new rows, proposed.** The brief commits nothing to the ledger. Each passes `ledger.py check --rows`, apart from the `?` in the number cell. Rows 1 and 2 belong in section 2 of the ledger, "Types: generics, static parameters, inference and coercion"; row 3 in the same section or section 12.
+- **R-686, R-687, R-689 and R-690.** These are home 2, gated by their `XXX` tests. The cause is traced (section 2), and the rows' notes are at their 1,200-character limit. Their close writes the cause into history.
+- **R-680.** Home 3, a row only. Its note "A compiler-world program of the same shape typechecks" is contradicted: `repro/LocalSiblingInLoop.fss` crashes the compiled checker on the base. The row is at 1,122 characters, so the correction goes with its close. A test can now carry it: rung 2's.
+- **R-685.** Its claim is falsified: the checker's refusal is right, and its cause is the library's call. It needs a decision (section 11). Proposed R-2 and R-3 below carry the true defects.
+- **Three new rows, proposed.** The brief commits nothing to the ledger. Each passes `ledger.py check --rows`, apart from the `?` in the number cell. R-1 and R-2 belong in section 2 of the ledger, "Types: generics, static parameters, inference and coercion"; R-3 in the same section or section 12.
   1. The ground-bound sibling. Its home is 2 once a rung writes `BoundsGround` as an `XXX` test, else 3.
   2. The library's factories at an unbounded `T`. Home 1 with rung 3.
   3. The well-formedness error located at the callee's declaration. Home 3, a row only.
 
 ```
-| ? | the compiled checker crashes on a call through a type parameter bounded by a closed trait and a bound naming no type parameter that excludes one of its listed types: `h(x)` in `g[\T extends { K, Q }\](x: T): T` with `trait Q excludes { C }`, 'Applied a substitution to an And and got an Or' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | `explorations/perf-probes/checker-bound-defects/repro/BoundsGround.fss` | climb batch 15 checker probe | siblings: 686, 689. `TypeAnalyzer.normConjunct` (`ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:692-698` at 873d65f0c) normalizes `K` and `Q` to `OR(A,B)`; the union rule (`:165-166`) splits `$T <: OR(A,B)` before the inference-variable case and `T <: OR(A,B)` before T's bound is read, so the solver meets an Or (`typechecker/Formula.scala:640`). Rows 686 to 690's fix leaves it. Walk runs it. Workaround: `h[\T\](x)`. Fix: `explorations/perf-probes/checker-bound-defects/REPORT.md` section 2.5. |
-| ? | the library's `array1` and `array2` call the factories `vector[\T,s0\]()` and `matrix[\T,s0,s1\]()` with their own unbounded `T`, an instance the family's bound refuses: four distance sites, which the compiled checker reports at the callee's declared result (row 685) | NEGATIVE-VERIFIED | library bug (library) | `basic/trait-parameters.tex`, "Type Parameters" | `explorations/perf-probes/checker-bound-defects/repro/FactoryUnboundedCaller.fss` | climb batch 15 checker probe | siblings: 685. `Library/FortressLibrary.fss:2454`, `:2826` at 873d65f0c: a `typecase` over `__thrower[\T\]` against `() -> Number` does not bound `T`. The checker's refusal is right; it names `:2464` and `:2837`, the callee's declared result, since the call's type keeps the declaration's spans (`TypeWellFormedChecker.scala:183`, `:158-165`). Fix: the witness `typecase` per number type with `cast`, as `additiveIdentity` (`:3229`); walk keeps its vectors, and `array1[\Number,n\]()` becomes a plain array. |
-| ? | the compiled checker reports a call's static argument that fails the callee's bound at the callee's declared type, not at the call: 'Ill-formed type: Vector[\T,s0\] The static argument T does not satisfy the corresponding bound', at `vector`'s result, for `vector[\T,s0\]()` in `array1` | NEGATIVE-VERIFIED | implementation gap (checker) | silent | `explorations/perf-probes/checker-bound-defects/repro/FactoryUnboundedCaller.fss` | climb batch 15 checker probe | siblings: 685. The well-formedness walk of a function body (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala:137` at 873d65f0c) meets the call's type, alone and in the typecase's union (`:183`), whose nodes keep the spans of the callee's declaration, and reports there (`:158-165`). The reproducer's two errors name its line 11, the callee's result type, not the call on line 16. |
+| ? | the compiled checker crashes on a call through a type parameter bounded by a closed trait and a bound naming no type parameter that excludes one of its listed types: `h(x)` in `g[\T extends { K, Q }\](x: T): T` with `trait Q excludes { C }`, 'Applied a substitution to an And and got an Or' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | `explorations/perf-probes/checker-bound-defects/repro/BoundsGround.fss` | climb batch 15 checker probe | siblings: R-686, R-689. `TypeAnalyzer.normConjunct` (`ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:692-698` at 873d65f0c) normalizes `K` and `Q` to `OR(A,B)`; the union rule (`:165-166`) splits `$T <: OR(A,B)` before the inference-variable case and `T <: OR(A,B)` before T's bound is read, so the solver meets an Or (`typechecker/Formula.scala:640`). R-686, R-687, R-688, R-689, R-690's fix leaves it. Walk runs it. Workaround: `h[\T\](x)`. Fix: `explorations/perf-probes/checker-bound-defects/REPORT.md` section 2.5. |
+| ? | the library's `array1` and `array2` call the factories `vector[\T,s0\]()` and `matrix[\T,s0,s1\]()` with their own unbounded `T`, an instance the family's bound refuses: four distance sites, which the compiled checker reports at the callee's declared result (R-685) | NEGATIVE-VERIFIED | library bug (library) | `basic/trait-parameters.tex`, "Type Parameters" | `explorations/perf-probes/checker-bound-defects/repro/FactoryUnboundedCaller.fss` | climb batch 15 checker probe | siblings: R-685. `Library/FortressLibrary.fss:2454`, `:2826` at 873d65f0c: a `typecase` over `__thrower[\T\]` against `() -> Number` does not bound `T`. The checker's refusal is right; it names `:2464` and `:2837`, the callee's declared result, since the call's type keeps the declaration's spans (`TypeWellFormedChecker.scala:183`, `:158-165`). Fix: the witness `typecase` per number type with `cast`, as `additiveIdentity` (`:3229`); walk keeps its vectors, and `array1[\Number,n\]()` becomes a plain array. |
+| ? | the compiled checker reports a call's static argument that fails the callee's bound at the callee's declared type, not at the call: 'Ill-formed type: Vector[\T,s0\] The static argument T does not satisfy the corresponding bound', at `vector`'s result, for `vector[\T,s0\]()` in `array1` | NEGATIVE-VERIFIED | implementation gap (checker) | silent | `explorations/perf-probes/checker-bound-defects/repro/FactoryUnboundedCaller.fss` | climb batch 15 checker probe | siblings: R-685. The well-formedness walk of a function body (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala:137` at 873d65f0c) meets the call's type, alone and in the typecase's union (`:183`), whose nodes keep the spans of the callee's declaration, and reports there (`:158-165`). The reproducer's two errors name its line 11, the callee's result type, not the call on line 16. |
 ```
 
 ## 10. Decisions
@@ -290,26 +290,26 @@ The three fixes touch three declarations in three files: `TypeAnalyzer.normConju
   - a guard in `slv`, which clears 687 only and turns 689 into a refusal.
 
   The kept fix is the smallest change that clears the four rows, and it holds the POPL 2019 condition that no union built by the checker holds a type parameter (section 2.4). No decision of the curator covers the analyzer's normal form.
-- **Row 685's fix follows the library's witness `typecase` with `cast`,** not a checker rule that would let a `typecase` on `__thrower[\T\]` bound `T`. That would be a language change, which is the curator's. The patch's one change in walk's results, abstract number types, is listed in section 3 and section 8.
-- **Row 680's fix is the checker's.** `plane`'s line is valid Fortress by `basic/functions.tex`. The library workaround, writing `: ()`, is noted and not used.
+- **R-685's fix follows the library's witness `typecase` with `cast`,** not a checker rule that would let a `typecase` on `__thrower[\T\]` bound `T`. That would be a language change, which is the curator's. The patch's one change in walk's results, abstract number types, is listed in section 3 and section 8.
+- **R-680's fix is the checker's.** `plane`'s line is valid Fortress by `basic/functions.tex`. The library workaround, writing `: ()`, is noted and not used.
 - **The distance stage is `distance/run.sh`.** The brief's parenthesis names `explorations/coordinator/tools/count-run/`, which is the walk test-count runner. The stage it describes, the distance (26 to 29 minutes), is `explorations/coordinator/tools/distance/run.sh`, and that is what ran.
 - **The note itself.** It could not be written as a file by the probe agent: the session's tool guard refused it. The probe committed the patches, the reproducers and the script (`32269d57d`), and handed this text over.
 
 ## 11. For the curator
 
-**Row 685's record.** The question: is row 685 retired, its claim falsified (the checker's refusal is right), and replaced by proposed rows 2 and 3?
+**R-685's record.** The question: is R-685 retired, its claim falsified (the checker's refusal is right), and replaced by proposed R-2 and R-3?
 
 - Sources: this note, section 3; `Specification/appendices/future.tex:257-264` (the revival's box, 2026); the team's TODO at `Library/FortressLibrary.fss:2451`.
 - Solutions:
-  - (a) Retire 685 and add rows 2 and 3.
-  - (b) Rewrite 685's claim to row 2's and add row 3.
+  - (a) Retire 685 and add R-2 and R-3.
+  - (b) Rewrite 685's claim to R-2's and add R-3.
 - Current behaviour: the record stays as it is, either way, until rung 3 lands.
 
 **The sibling patch's place.** The question: does `sibling-ground-bound.patch` go into rung 1, wait for a later rung, or give way to removing the expansion?
 
 - Sources: section 2.5. `Papers/Types/fig-subtype.tick` is the team's 2011 paper; the POPL 2019 paper is one of the type group's late positions.
 - Each changes:
-  - In rung 1: no library site needs it, and it changes row 518's mechanism.
+  - In rung 1: no library site needs it, and it changes R-518's mechanism.
   - A later rung: the sibling row stays open.
   - Removing the expansion: the team's precision for ground meets is lost, unmeasured on the tracks.
 - The current behaviour stays with "a later rung".
@@ -317,18 +317,18 @@ The three fixes touch three declarations in three files: `TypeAnalyzer.normConju
 ## 12. For FACTS
 
 - **F-94 is to be rewritten.**
-  - **The fact:** the compiled checker's failures at a type parameter bounded by a closed trait and a bound excluding one of its listed types (rows 686, 687, 689, 690) have one cause. `TypeAnalyzer.normConjunct` expands the closed trait over a conjunct that holds a variable, and the first-match union rule then loses the variable's instance. One change there clears all four, and a solver guard does not.
+  - **The fact:** the compiled checker's failures at a type parameter bounded by a closed trait and a bound excluding one of its listed types (R-686, R-687, R-689, R-690) have one cause. `TypeAnalyzer.normConjunct` expands the closed trait over a conjunct that holds a variable, and the first-match union rule then loses the variable's instance. One change there clears all four, and a solver guard does not.
   - **What it means:** one checker rung, not an inference rung, and a second change for the ground sibling.
   - **The number:** 1 distance site (686).
   - **The tests:** the four `XXX` tests, which turn red with the fix.
   - **Detail:** this note, sections 2.2 to 2.5.
 - **A new fact.**
   - **The fact:** the compiled checker infers a local function's return type without its group in scope (`impls/Decls.scala:414`). So a local function with no written return type that calls a sibling crashes the checker, from a loop body or directly, and `Array3`'s `asString` is the library's case.
-  - **What it means:** row 680 is a one-line checker rung, and nothing waits behind it.
+  - **What it means:** R-680 is a one-line checker rung, and nothing waits behind it.
   - **The number:** 0 sites.
   - **The test:** `repro/LocalSiblingInLoop.fss` with `fortress typecheck`, which crashes on the base.
   - **Detail:** section 4.
-- **Row 685 is a library line.**
+- **R-685 is a library line.**
   - **The fact:** `array1` and `array2` instantiate the bounded factories at their unbounded `T`.
   - **The number:** 4 distance sites.
   - **The check:** the distance stage's two `wellformed` pairs.

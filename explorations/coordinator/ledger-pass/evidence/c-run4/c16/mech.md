@@ -1,6 +1,6 @@
 # Mechanical check of c16, the writer's files, base c124c6b65
 
-## Row 365, rewritten (1155 characters)
+## R-365, rewritten (1155 characters)
 - lengths: row 1155 of 1,200, claim 230 of 300, notes 628 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXUnionReturnRungS.test`: exists
 - citations:
@@ -10,7 +10,7 @@
 - in the old line, not in the new: `ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java:1398-1401`, `SkUnionReturn.fss`, `SkUnionReturnDeclared.fss`
 - every check passes
 
-## Row 732, rewritten (936 characters)
+## R-732, rewritten (936 characters)
 - lengths: row 936 of 1,200, claim 223 of 300, notes 570 of 700
 - reproducer `none`: exists
 - citations:
@@ -18,7 +18,7 @@
 - in the old line, not in the new: `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:965`
 - every check passes
 
-## Row 849, rewritten (1104 characters)
+## R-849, rewritten (1104 characters)
 - lengths: row 1104 of 1,200, claim 285 of 300, notes 607 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXNativeHelperVarargsCompiled.test`: exists
 - citations:
@@ -28,7 +28,7 @@
 - in the old line, not in the new: `ProjectFortress/src/com/sun/fortress/compiler/BuiltinPrimitiveRewriter.java:105`, `explorations/coordinator/CLIMB-BATCH-23.md`, `explorations/coordinator/CLIMB-BATCH-23.md:139`, `row 847`
 - every check passes
 
-## Row 865, rewritten (1157 characters)
+## R-865, rewritten (1157 characters)
 - lengths: row 1157 of 1,200, claim 298 of 300, notes 618 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXNativeHelperLocalFunctionCompiled.test`: exists
 - citations:
@@ -38,7 +38,7 @@
 - in the old line, not in the new: `:66-85`, `ProjectFortress/src/com/sun/fortress/compiler/BuiltinPrimitiveRewriter.java:51`
 - every check passes
 
-## Row 886, rewritten (1130 characters)
+## R-886, rewritten (1130 characters)
 - lengths: row 1130 of 1,200, claim 270 of 300, notes 693 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXNativeHelperOwnCharCompiled.test`: exists
 - citations:
@@ -48,7 +48,7 @@
 - in the old line, not in the new: `compiler/BuiltinPrimitiveRewriter.java`, `compiler/BuiltinPrimitiveRewriter.java:169-173`
 - every check passes
 
-## Row 288, rewritten (1004 characters)
+## R-288, rewritten (1004 characters)
 - lengths: row 1004 of 1,200, claim 237 of 300, notes 663 of 700
 - reproducer `none`: exists
 - citations:
@@ -60,7 +60,7 @@
 - in the old line, not in the new: `BigReduction`, `Comprehension`, `FortressAst.fsi`, `FortressAst.fsi:6`, `LexicographicOrder`, `MonoidReduction`, `WellKnownNames.java:114-127`
 - every check passes
 
-## Row 290, rewritten (1029 characters)
+## R-290, rewritten (1029 characters)
 - lengths: row 1029 of 1,200, claim 235 of 300, notes 691 of 700
 - reproducer `none`: exists
 - citations:
@@ -71,13 +71,13 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 365: row 365: rewritten (1155 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 732: row 732: rewritten (936 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 849: row 849: rewritten (1104 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 865: row 865: rewritten (1157 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 886: row 886: rewritten (1130 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 288: row 288: rewritten (1004 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 290: row 290: rewritten (1029 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 365: R-365: rewritten (1155 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 732: R-732: rewritten (936 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 849: R-849: rewritten (1104 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 865: R-865: rewritten (1157 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 886: R-886: rewritten (1130 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 288: R-288: rewritten (1004 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 290: R-290: rewritten (1029 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 7 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

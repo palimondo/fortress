@@ -11,11 +11,11 @@ The curator read the pilot's first entries and asked of each, as a reader who kn
 Answer each from the source (the code, the specification, the report that the entry cites, the ledger row), not from the entry's words. Print an entry with `explorations/coordinator/tools/facts-extract.sh 'F-N'`.
 
 - **F-351, compiled transactions.** Both rewrites name its tests by a wildcard. Several of its tests do not follow that naming and are left out. Which tests guard the entry's claims, which of them do the rewrites no longer name, and does a cited report name them?
-- **F-279, shifted array views**, and row 808. What does the entry say, in plain words: what is a shifted `Array2`, what goes wrong, and what has `Array3` to do with it? A three-line example.
-- **F-157.** What is the takeaway: what is slow, against what, and what should a worker or the curator do with it? Explain rows 298 and 299 in two sentences each.
+- **F-279, shifted array views**, and R-808. What does the entry say, in plain words: what is a shifted `Array2`, what goes wrong, and what has `Array3` to do with it? A three-line example.
+- **F-157.** What is the takeaway: what is slow, against what, and what should a worker or the curator do with it? Explain R-298 and R-299 in two sentences each.
 - **F-63.** What does it say, and which of its sentences can a worker act on?
-- **F-286, `String`'s abstract members.** Is `String` wholly abstract, and what are its implementations (`FlatString`, `CatString`, `EmptyString`, `SubString`): does a `SubString` work over a `CatString`? What do `verify` and `writeOn` do? Why does `String` exclude `Number`, `Char` and every `MultiplicativeRing`: what would break without it (he suspects a bug; look at juxtaposition and the overloading rules)? Why does `AnyList` exclude `String`, and what follows from it? What is row 607's defect, and is its fix small?
-- **F-297, the export check.** What does "a component's field of an abstract getter's name and type also meets the getter" mean, with an example? Is row 842 the reverse case, and does the specification allow it? Which of the entry's sentences say more than "the tree does what the specification says"?
+- **F-286, `String`'s abstract members.** Is `String` wholly abstract, and what are its implementations (`FlatString`, `CatString`, `EmptyString`, `SubString`): does a `SubString` work over a `CatString`? What do `verify` and `writeOn` do? Why does `String` exclude `Number`, `Char` and every `MultiplicativeRing`: what would break without it (he suspects a bug; look at juxtaposition and the overloading rules)? Why does `AnyList` exclude `String`, and what follows from it? What is R-607's defect, and is its fix small?
+- **F-297, the export check.** What does "a component's field of an abstract getter's name and type also meets the getter" mean, with an example? Is R-842 the reverse case, and does the specification allow it? Which of the entry's sentences say more than "the tree does what the specification says"?
 - **F-64.** What it says, in two sentences.
 
 ## Part 2: the rest, one by one

@@ -1,6 +1,6 @@
 # Skeptic, rung Q (rung-numeral-library), second judgement
 
-*The gather of climb batch 8 corrected the provisional row numbers to the final ones: 559 is row 575, 560 row 576, 562 row 577, 563 row 578 and 564 row 579; the first pass's provisional 561 was never opened, and the final row 561 is another rung's. The second skeptic's two refusals are rows 580 and 581.*
+*The gather of climb batch 8 corrected the provisional row numbers to the final ones: 559 is R-575, 560 R-576, 562 R-577, 563 R-578 and 564 R-579; the first pass's provisional 561 was never opened, and the final R-561 is another rung's. The second skeptic's two refusals are R-580 and R-581.*
 
 **Verdict: approved, with required corrections.** The repair round did what the judge's ruling asked. `IntLiteral` now declares the members that a numeral no longer reaches through `ZZ32`. `ZZ`'s api states its arithmetic. The two new tests fail where they should and pass at the head, and the `XXX` test is a real check. The Appendix I Effect, the test messages and the provenance block now say what the tree does.
 
@@ -77,9 +77,9 @@ This holds for all five library files (`cmp` against `git show`).
      - `floor(x)` is `0 IntLiteral`;
      - `odd(x)` is `false`.
    - The object, on the base: the run dies at its first use, "Value 0 does not fit in ZZ64.".
-   - The `ZZ32` answers are row 578 (home 3, pinned).
+   - The `ZZ32` answers are R-578 (home 3, pinned).
 2. **`SkqR2c` and `SkqR2c2`, compiled (the compiler library).**
-   - `odd(3)` compiles and throws `CompilerFailureDetectedAtRunTime` at run time; walk answers `true`. The specification settles this against the compiled run. The compiler library's `IntLiteral` declares `even` and `odd` with no implementation, which ledger row 318 lists among its stubbed family. That library is deleted at the switch-over, so this is not this rung's.
+   - `odd(3)` compiles and throws `CompilerFailureDetectedAtRunTime` at run time; walk answers `true`. The specification settles this against the compiled run. The compiler library's `IntLiteral` declares `even` and `odd` with no implementation, which ledger R-318 lists among its stubbed family. That library is deleted at the switch-over, so this is not this rung's.
    - So the model the repair round followed for `even` and `odd` (`CompilerBuiltin.fsi:429-430`) exists only in its api.
    - `3 4` at `ZZ32` is `12 ZZ32` on both paths.
 3. **`ZZ` arithmetic.**
@@ -87,7 +87,7 @@ This holds for all five library files (`cmp` against `git show`).
    - Compiled (`SkqR2c2`, the compiler library's `ZZ`): the same values wherever that library declares the operator (`7 -1 -3 ZZ`, `12 12`, `4 4 6`, `7 -1 -3`). The paths agree.
 4. **`SkqR2in`, a numeral `IN` a range.**
    - Walk: `3 IN (0#5)`, `3 IN (1:5)`, `7 IN (0#z)` and `(3 + 1) IN (0#5)` print `true true false true`, the same on base and head.
-   - Compiled: `false` four times. That is row 479: the compiler library's `IN` is always `false`, so it is not this rung's.
+   - Compiled: `false` four times. That is R-479: the compiler library's `IN` is always `false`, so it is not this rung's.
    - The checker over the one library (5 below): refused at the head, accepted on the base.
 5. **The compiled checker over the one library** (the worker's `check.sh`, `-stop typecheck`, with the libraries `base` and `edit3`):
    - `SkqR2b`, ten `IN` calls. On `base`: no error. On `edit3`: five errors, `3 IN r` for `r: CompactFullRange[\ZZ32\]` or `FullRange[\ZZ32\]`, `3 IN (1:5)`, `3 IN (0#z)` and `(3 + 1) IN (0#5)`:
@@ -98,7 +98,7 @@ This holds for all five library files (`cmp` against `git show`).
      Accepted on both: a typed `z IN (0#5)`, and `3 IN r` for `r` a `Range[\ZZ32\]`, a `Generator[\ZZ32\]` or an `Array`.
    - `SkqR2g`. `4 IN (2:6)`, the form of `ProjectFortress/tests/RangeZZ32RungJ.fss:71`, is refused on `edit3` only, with the same message. Accepted on both: `5 IN (1:10:2)`, `3 IN Just(3)`, `3 IN l` for a `List`, `3 IN <|1, 2, 3|>`, `3 IN m` for a `Maybe` and `3 IN r` for a `Range`.
    - `SkqR2f`. `(3).minimum` and `(3).maximum` are "IntLiteral has no getter called minimum" (and `maximum`) on `edit3` only. Accepted on both: `big(3)`, `narrow(3)`, `partitionL(3)`, `asFloat(3)`, `(3).asString`, `|3|`, `3 =/= 4` and `z.zero + 3`.
-   - `SkqR2c`, 27 operators by `RR64` and `QQ`, each with a numeral. Both libraries give the same two errors: `x^2` and `x^(-1)` for an `RR64` `x` tie `RR64`'s `^` with `MultiplicativeRing`'s, which is row 533. `QQ` checks throughout.
+   - `SkqR2c`, 27 operators by `RR64` and `QQ`, each with a numeral. Both libraries give the same two errors: `x^2` and `x^(-1)` for an `RR64` `x` tie `RR64`'s `^` with `MultiplicativeRing`'s, which is R-533. `QQ` checks throughout.
    - `SkqR2d`: no error on either library. It covers generic functions bounded by `Integral[\I\]`, `AnyIntegral`, `Number` or nothing, applied to a numeral at `ZZ32`; the array-and-scalar operators with a numeral; the tuple comparisons; `a[0] := 1`; `a.fill(0)`; `vector[\RR64,3\](0)`; and `+3`.
    - `SkqR2e`, indexing with a numeral on strings, ranges, arrays, vectors and matrices, and string juxtaposition and power: the same on both libraries, only my own slip (`r.shift`).
    - `SkqR2a`: the half-open ranges `3#`, `3:`, `#3` and `:3` at `ZZ32` ranges, `Just(3)`, `(3, 4)`, `"a" || 3`, `array[\ZZ32\](3)`, `3 DOTTIMES 4`, `3 TIMES z` and `7 REM 2` are accepted on both. Only `3 IN (0#5)` is new.
@@ -123,7 +123,7 @@ This holds for all five library files (`cmp` against `git show`).
    - The FACTS entry's title, "declares the members a numeral no longer reaches through `ZZ32`", reads as complete, and is not.
    - The `IN` case is the one that matters at the switch-over. An interpreter test of the corpus writes it (`ProjectFortress/tests/RangeZZ32RungJ.fss:71-75`, `4 IN (2:6)` among them, the `:` range form that `SkqR2g` refuses). The checker over the one library will meet it there when the switch-over compiles those programs.
 2. **The dormant-code map goes stale.**
-   - `explorations/coordinator/map/dormant-code.md:44` lists `IntLiteral`'s 19 operators as "finished, unwired" under the team's warning, and ledger row 318's note says the same arithmetic "stays open" under that note.
+   - `explorations/coordinator/map/dormant-code.md:44` lists `IntLiteral`'s 19 operators as "finished, unwired" under the team's warning, and ledger R-318's note says the same arithmetic "stays open" under that note.
    - This rung enables the block.
    - The map is the document every agent is told to read. `record.md` should carry the line for the gather.
 3. **Checked and holding.**
@@ -134,9 +134,9 @@ This holds for all five library files (`cmp` against `git show`).
      - `IntLiteralValue.fss` and `XXXNumeralWithNN32.fss` carry one comment line each.
      - Their citations name sections whose text says what the message says: `literals.tex`, section "Literals" (`:146-153`); `conversions-coercions.tex`, section "Principles of Coercion" (integer numerals convert to `RR64`); section "Coercion Resolution"; and `basic-integers.tex`, section "Integers" (`opr ^`: "If the power is 0, then the result is always 1, even if the base is 0"; `MAXNUM`).
      - The six reworded messages of `IntegerOrderNumerals.fss:70-75` say what they pin, with no citation.
-   - `record.md`. Its cited lines are right (`FortressLibrary.fss:732-733`, `:824-825`, `:907-908`, `:992-993`; `FortressBuiltin.fss:413-414`, `:553`; `FortressLibrary.fsi:299`, `:400`, `:486`, `:531`, `:588`, `:646`; `FortressBuiltin.fsi:132`; `FortressLibrary.fss:702-704`). Row 561 is dropped as the judge allowed. Row 578 states that the specification is silent, and my grep above confirms it.
+   - `record.md`. Its cited lines are right (`FortressLibrary.fss:732-733`, `:824-825`, `:907-908`, `:992-993`; `FortressBuiltin.fss:413-414`, `:553`; `FortressLibrary.fsi:299`, `:400`, `:486`, `:531`, `:588`, `:646`; `FortressBuiltin.fsi:132`; `FortressLibrary.fss:702-704`). R-561 is dropped as the judge allowed. R-578 states that the specification is silent, and my grep above confirms it.
    - The Appendix I Effect now says what walk reaches. Its "or answered at Q" wording matches my first round's `SkqNN` on the base (`u MAXNUM 1` gave `5 QQ`).
-   - The precedent. `zero` and `one` take `ZZ32`'s form (`Library/FortressLibrary.fss:711-712`). `floor`, `ceiling` and `truncate` take `Integral`'s bodies (`:671-673`). `DIVIDES`, `even` and `odd` read through `asZZ`, as `QQ`'s coercion does (`:566`). The `TIMES` api line matches its body. `ZZ`'s api lines take `ZZ64`'s form (`Library/FortressLibrary.fsi:609-618`). The same api omission elsewhere is counted: `Integral`'s floor brackets and `round`, row 579.
+   - The precedent. `zero` and `one` take `ZZ32`'s form (`Library/FortressLibrary.fss:711-712`). `floor`, `ceiling` and `truncate` take `Integral`'s bodies (`:671-673`). `DIVIDES`, `even` and `odd` read through `asZZ`, as `QQ`'s coercion does (`:566`). The `TIMES` api line matches its body. `ZZ`'s api lines take `ZZ64`'s form (`Library/FortressLibrary.fsi:609-618`). The same api omission elsewhere is counted: `Integral`'s floor brackets and `round`, R-579.
    - The decisions. The numeral switch's Q-lib is built as worded and the compiler library is untouched. Answer 8 holds (first round, `SkqCmp` `B10`). R9 remains a fork for Pavol, as the judge ruled.
    - Check 7. The repair round adds no top-level name. `IntLiteral`'s and `ZZ`'s members are members of types this rung owns.
 
@@ -151,7 +151,7 @@ This holds for all five library files (`cmp` against `git show`).
    - The structured summary says the same.
 2. **`record.md` carries a line for the gather.**
    - `explorations/coordinator/map/dormant-code.md:44`, the row of `IntLiteral`'s operators "finished, unwired", is wired by this rung (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:194-219`, `.fss:515-559`).
-   - Ledger row 318's sentence that the interpreter's arithmetic "stays open" under the team's note gets a note saying the same.
+   - Ledger R-318's sentence that the interpreter's arithmetic "stays open" under the team's note gets a note saying the same.
 
 ## Stops met
 
@@ -177,7 +177,7 @@ No other reserved stop is met by the repair round:
    - The base accepted all of them, and a typed `z IN (0#5)` is still accepted.
    - The cause: `FullRange[\I\]` provides `Range[\I\]`'s `IN` and `Generator[\I\]`'s through `Indexed` (`Library/FortressLibrary.fsi:2179`, `:828`, `:1245`) and declares none on their meet (`:2254-2262`). That is a Meet Rule gap the base hid, because a numeral was a `ZZ32` there and the call needed no coercion.
    - Specification: `Specification/advanced/overloading.tex`, "Meet Rule" (functional methods); `Specification/basic/conversions-coercions.tex`, section "Coercion Resolution" (the restrictions guarantee a unique most specific declaration).
-   - Probe: the skeptic's `SkqR2b.fss` and `SkqR2g.fss`, `check.sh <Name> base` against `edit3`. Walk prints `true` for each, on base and head alike (`SkqR2in`), and the compiled run prints `false` (row 479).
+   - Probe: the skeptic's `SkqR2b.fss` and `SkqR2g.fss`, `check.sh <Name> base` against `edit3`. Walk prints `true` for each, on base and head alike (`SkqR2in`), and the compiled run prints `false` (R-479).
    - The repair: an `opr IN(n: I, self)` on `FullRange`. It is in the ranges' declarations, which climb batch 8 gives to no rung.
    - Status: NEGATIVE-VERIFIED, library gap vs spec. The row is the home, since no gated program observes the checker over the one library before the switch-over. `ProjectFortress/tests/RangeZZ32RungJ.fss:71` is the corpus line the switch-over will meet.
 2. **Under the compiled checker over the one library, `(3).minimum` and `(3).maximum` are refused, "IntLiteral has no getter called minimum".**
@@ -222,9 +222,9 @@ With the tree's own library the test prints `PASS`, rc=0.
 
 1. **`SkqCmp`: comparisons, `CMP`, `MAXNUM` and `MINNUM`, mixed widths, `/`, `^`, `LSHIFT`, `TIMES`, `unsigned`.** It includes `NN32`'s maximum against 1 (`A1`-`A8`: `true true false GT LT EQ`, `4294967295 NN32`, `1 NN32`).
    - Walk, head: every line answers.
-   - Walk, base: the run dies at `B5` (`w MAXNUM z`, row 517).
+   - Walk, base: the run dies at `B5` (`w MAXNUM z`, R-517).
    - `SkqCmpB`, the same program without the four `MAXNUM`/`MINNUM` lines on mixed widths: walk gives byte-identical output on the base library and the head library (`walkwith.sh base` against `walkwith.sh tree`). No comparison answers differently.
-   - Compiled (`SkqCmpC`, the subset the compiler library can check): the same as walk except `D1`/`D2`, where compiled prints `-1 NN64` and `-1 NN32` and walk prints `18446744073709551615` and `4294967295`. That is row 326, the compile path rendering unsigned values signed. It is not this rung's.
+   - Compiled (`SkqCmpC`, the subset the compiler library can check): the same as walk except `D1`/`D2`, where compiled prints `-1 NN64` and `-1 NN32` and walk prints `18446744073709551615` and `4294967295`. That is R-326, the compile path rendering unsigned values signed. It is not this rung's.
 2. **`SkqLit`: the object `IntLiteral` (`FIntLiteral.ZERO`, `glue/prim/IntLiteral.java:35-37`), the one `IntLiteral` value a walk program can name.**
    - Head: the seven typed bindings print `0 ZZ32`, `0 ZZ64`, `0 ZZ`, `0 QQ`, `0.0 RR64`, `0 NN32`, `0 NN64`. `x = (w - w)` is `true` (Number's `=` with the new `exactValue` arm), `x = 1/2` and `x = 0.5` are `false`, and `|x|` is `0 IntLiteral`. `x + x` prints `0 ZZ32`: `FIntLiteral.make` normalises the result, so the declared `IntLiteral` is not kept.
    - Base: the run dies at the `ZZ64` binding with `Value 0 does not fit in ZZ32.`
@@ -271,7 +271,7 @@ My probes also confirm what the rung built. `n + 1`, `n - 1`, `2 n`, `n DIV 2`, 
    - No value moved: `unsigned` of `ZZ32` and `ZZ64` -1 prints the same on base and head (`SkqCmpB`).
    - It is listed below. Whether the landed form stays is Pavol's.
 5. **REPORT section 3 says "no walk call reaches the block".** A program that names the object `IntLiteral` reaches it (`SkqLit` `N2`, `x + x`). The block's results come back as a `ZZ32` through `FIntLiteral.make`.
-6. **The Appendix I entry's Effect** (`Specification/appendices/changes.tex`, "The type of an integer numeral") says of the interpreter that "its calls reach the declarations they reached before". That is false for `MAXNUM` and `MINNUM`, whose walk calls now reach each type's own declaration (row 517 is a walk repair; `SkqNN` `u MAXNUM 1` went from `QQ` to `ZZ64`). Under walk, `CMP` and the comparisons that `ZZ32`, `NN32` and `NN64` now state also take those types' own declarations.
+6. **The Appendix I entry's Effect** (`Specification/appendices/changes.tex`, "The type of an integer numeral") says of the interpreter that "its calls reach the declarations they reached before". That is false for `MAXNUM` and `MINNUM`, whose walk calls now reach each type's own declaration (R-517 is a walk repair; `SkqNN` `u MAXNUM 1` went from `QQ` to `ZZ64`). Under walk, `CMP` and the comparisons that `ZZ32`, `NN32` and `NN64` now state also take those types' own declarations.
 7. **`IntLiteral`'s `TIMES`** has a body in the enabled block (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:523`) and no api line. So `3 TIMES 4` checks at `ZZ32`, through the `TIMES` the rung added to `ZZ32`'s api, while every other operator of the block answers `IntLiteral` (`SkqCk2.fss:16`).
 8. **Check 8, record.md.** The worker's write was refused, so I read its `recordText` from its structured result. The cited lines are right: I opened `Library/FortressLibrary.fsi:299`, `:400`, `:486`, `:531`, `:588`, `:646`, `FortressBuiltin.fsi:132`, and the `MAXNUM`/`MINNUM` lines. One sentence of the FACTS entry is false: "Walk reaches none of it". Walk reaches the per-type `MAXNUM`, `MINNUM`, `CMP` and comparisons; it does not reach `IntLiteral`'s declarations. The entry's "6 after" is scoped to the 135 calls and does not name the numeral-only refusals.
 9. **Check 10.**
@@ -330,5 +330,5 @@ No other reserved stop is met:
 
 - **The eight refusals, if not repaired.** "Against the one library the compiled checker refuses numeral-only calls it accepted while `IntLiteral` was below `ZZ32`: `odd(3)` and `even(4)` (Integral's generic self is not applicable to `IntLiteral`), `2^3` and `2^(-1)` (`IntLiteral`'s `^(self, b: AnyIntegral)` ties with `ZZ32`'s and `NN32`'s `^(self, b: IntLiteral)`), `floor(3)`, `ceiling(3)`, `truncate(3)` (`RR64`'s and `QQ`'s tie), `3 DIVIDES 6`." The specification's numeral default reads such a numeral as a `ZZ32` (`inference.tex`, section "A Numeral Whose Conversions Tie"). Probe: `skeptic/check/SkqCk2.fss` and `SkqCk3.fss`, `check.sh <name> edit2` against `base`.
 - **The object name `IntLiteral` under walk.** "Under walk the object name `IntLiteral` is the value `0 : IntLiteral` (`glue/prim/IntLiteral.java:35-37`). Its enabled arithmetic answers a `ZZ32` (`FIntLiteral.make` normalises), against its declared `IntLiteral`, so `x + x` prints `0 ZZ32`." Probe: `skeptic/p/SkqLit.fss`, `walkwith.sh tree`. The specification is silent on a numeral type's value; the compiler library declares a trait.
-- **Candidate 1's cost, as a note on the provisional R9 row 575.** With a mixed-width pair declared for `+`, the checker reads `u + 1` for an `NN32` `u` at `ZZ64` (`SkqC1`, `check.sh SkqC1 c1` against `edit2`).
+- **Candidate 1's cost, as a note on the provisional R9 R-575.** With a mixed-width pair declared for `+`, the checker reads `u + 1` for an `NN32` `u` at `ZZ64` (`SkqC1`, `check.sh SkqC1 c1` against `edit2`).
 - **`IntLiteral`'s `TIMES`,** declared in the body and not in the api (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:523`, absent from `.fsi:178-209`), unless the repair round adds the api line.

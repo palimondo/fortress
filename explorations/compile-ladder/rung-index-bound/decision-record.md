@@ -15,7 +15,7 @@ The Working Draft's appendix of proposed features, item "Array indexing" (`Speci
 
 > The above overloaded declarations are not really a valid overloading. We want to say that the type variable I extends a type, say, Index which either excludes Range[I] or is a supertype of Range[I]. However, we cannot say that because when we invoke that subscripting method, we write a[1, 2, 3] where the arguments are passed as a tuple, (1, 2, 3). If we want to use Index, we need a magic to convert that tuple argument expression to something of type Index.
 
-The bound is the first branch of their wish. Unbounded, `opr[i: I]` beside `opr[r: Range[\I\]]` is invalid at `I = Any`: the range subscript is the more specific there, and its result `Indexed[\E,I\]` is no `E` (row 783). The compiled checker, made to read symbolic operators, reported 124 errors of this family over the library (F-245).
+The bound is the first branch of their wish. Unbounded, `opr[i: I]` beside `opr[r: Range[\I\]]` is invalid at `I = Any`: the range subscript is the more specific there, and its result `Indexed[\E,I\]` is no `E` (R-783). The compiled checker, made to read symbolic operators, reported 124 errors of this family over the library (F-245).
 
 ## 3. Why the rule is the revival's departure
 

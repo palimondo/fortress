@@ -2,9 +2,9 @@
 
 The curator disputed verdicts in file 5. The worker that wrote it was revived and asked what it had meant. Its answers are given here as it wrote them, with the time (UTC). File 5 itself is left as it was.
 
-## Row 1, 2026-11-30 14:57
+## R-1, 2026-11-30 14:57
 
-Row 1 should be **same**. My "partial" was wrong. Answers from the passages I read; no file changed.
+R-1 should be **same**. My "partial" was wrong. Answers from the passages I read; no file changed.
 
 **1. What I took the third layer to be.** The reports and the history files. The skills give their purpose:
 - `coordinator` `SKILL.md`, "The record: what goes where": "the reports and notes, which hold the detail".
@@ -17,19 +17,19 @@ Row 1 should be **same**. My "partial" was wrong. Answers from the passages I re
 
 **4. My evidence for "searched by default".** None that holds. No rule tells an agent to search report bodies. I inferred it from the archive being on `main`, and I misread "INDEX included" as a search of the archive. It is a search of the one-line index.
 
-**5. Why the coordinator's reading counted against the row.** It should not have. It is about who loads how much, which is row 7. I counted it twice.
+**5. Why the coordinator's reading counted against the row.** It should not have. It is about who loads how much, which is R-7. I counted it twice.
 
-**6. What I give row 1 now, and what remains.** Same. The differences that remain in the third layer belong to other rows:
-- The archive sits on `main`, not on a separate branch, so a plain grep of the tree can still land on it (row 15).
-- An INDEX line is about 560 characters, not one short line (row 15).
-- Each entry's earlier text is kept in a history file in the tree, where the design relies on git (rows 13 and 14).
+**6. What I give R-1 now, and what remains.** Same. The differences that remain in the third layer belong to other rows:
+- The archive sits on `main`, not on a separate branch, so a plain grep of the tree can still land on it (R-15).
+- An INDEX line is about 560 characters, not one short line (R-15).
+- Each entry's earlier text is kept in a history file in the tree, where the design relies on git (R-13 and R-14).
 - One rule does send a reader to the archive routinely, by pointer: the coordinator reads an entry's history "before any claim about the entry's reasons".
 
-The tally becomes 2 same, 1 same but not enforced, 1 stronger, 19 partial, 2 opposite. The verdict on the claim stands on rows 3, 10 and 13, not on row 1.
+The tally becomes 2 same, 1 same but not enforced, 1 stronger, 19 partial, 2 opposite. The verdict on the claim stands on R-3, R-10 and R-13, not on R-1.
 
-## Row 2, 2026-11-30 15:06: the comparison worker
+## R-2, 2026-11-30 15:06: the comparison worker
 
-Row 2 stays "partial" as a measure of likeness to the design. But I worded it as a failing, and that was wrong.
+R-2 stays "partial" as a measure of likeness to the design. But I worded it as a failing, and that was wrong.
 
 **Does the design enforce strict limits?** Yes. "A script enforces size caps", so that "adding a line to a full file means removing or merging another". When a finding does not fit, "the agent deletes nothing true and lists the finding in the report as unplaced", and two of those in a week trigger a split of the file. So it does not assume that everything compresses. But its numbers were set blind: "Every cap is a guess."
 
@@ -45,7 +45,7 @@ Row 2 stays "partial" as a measure of likeness to the design. But I worded it as
 
 **Which is better founded?** The project's. It tried size targets and dropped them on experience. The design guessed without seeing the work, and itself predicts that full files "invite merging entries into vague ones". The soft check's weak point is not softness: it depends on a pass that was not run.
 
-## Row 2: the clean session that wrote the design
+## R-2: the clean session that wrote the design
 
 The curator's question was also put to the session that had proposed the hard limits. What it was told:
 
@@ -90,9 +90,9 @@ Each entry gets a first line of at most 300 characters, holding the claim and a 
 
 Before trusting this, I would take 30 of your over-length entries and label every sentence as claim, condition, mechanism, evidence or history. I would then test whether an agent given only the first lines makes the same choices as one given the full entries.
 
-## Row 3, 2026-11-30 16:12
+## R-3, 2026-11-30 16:12
 
-Row 3 should read "differs on purpose", not "partial". I got one fact wrong and treated a choice as a shortfall.
+R-3 should read "differs on purpose", not "partial". I got one fact wrong and treated a choice as a shortfall.
 
 **What the design's map holds.** "The goal and the state of each area in one paragraph"; "an ordered list of what the microGPT port still needs"; "one line per decision in force"; a table of "which directories belong to which area". It answers: "how far along is it?", "Which sheet covers the directory I am about to touch?", "Has what I am about to do been ruled out?"
 
@@ -107,15 +107,15 @@ Row 3 should read "differs on purpose", not "partial". I got one fact wrong and 
 
 **Has a worker been shown to need the whole?** I have no evidence that one has. The evidence points the other way: in batch 10 "the workers named none of the 87 POSITIONS and FACTS keys before their fix edits". The failures in the boot note are the coordinator's.
 
-**Did I count it twice?** Yes: "only the coordinator reads" also weighed on rows 1 and 7 and on my closing section.
+**Did I count it twice?** Yes: "only the coordinator reads" also weighed on R-1 and R-7 and on my closing section.
 
 **What I would write now.** "Differs on purpose. The skill is the map's stable half: goal, areas, parts, decisions as rules. The moving half, where the work stands and what microGPT still needs, goes to the planner and reaches a worker as its brief." What remains different: no agent other than the coordinator and the planner sees that moving half.
 
-On INDEX.md: it matches another design element, the one-line-per-file index of the archive (row 15). The design's map does not list reports.
+On INDEX.md: it matches another design element, the one-line-per-file index of the archive (R-15). The design's map does not list reports.
 
-## Row 4, 2026-11-30 16:20
+## R-4, 2026-11-30 16:20
 
-Row 4 should read "differs on purpose". "No fixed sections" was wrong, and I treated the three files as a shortfall.
+R-4 should read "differs on purpose". "No fixed sections" was wrong, and I treated the three files as a shortfall.
 
 **What the design's area sheet is.** One file for each area, with "purpose and boundary", "key files", "commands to build and test this area alone", "what must stay true", "traps", "open problems" and "measurements". It answers "Where is the code that does this?" and "Is this odd symptom known?"
 
@@ -136,7 +136,7 @@ Row 4 should read "differs on purpose". "No fixed sections" was wrong, and I tre
 
 **Has the split been shown to cost anything?** I have no case of a worker who missed a fact because of it. It does cost upkeep. The landing check exists to catch "a FACTS or POSITIONS entry that disagrees with a row's status". The pass must "grep FACTS" for each changed behaviour. Some text stands twice: the empty `SUM` is in both `library.md` and `revival-changes.md`.
 
-**Did I count it twice?** Yes. "Three files" is the same point as row 23 and as my closing remark that placement adds.
+**Did I count it twice?** Yes. "Three files" is the same point as R-23 and as my closing remark that placement adds.
 
 **What I would write now.** "Differs on purpose. The design puts one area's knowledge in one capped sheet. The project splits it by kind: how to work, what holds, what is missing. Each kind has its own form and tool, and the row's form is checked by machine, which is stronger than the design's." What remains different: an agent in one area reads a part whole and queries two files, and the parts have no common outline.
 
@@ -161,17 +161,17 @@ What brings the pieces together is the rung's briefing, built by a planner, plus
 
 **Who selects, and what the selector needs.** The planner selects, by "what the rung's section cites". Each key is checked, "every key matching exactly one place". For this it reads `--common`: the map's shape, PLAN's phases and `repo-internals.md`, about 40K tokens. Above the planner, the coordinator chooses the rungs and needs the decisions.
 
-**When the selection is wrong.** The worker is told: "If the record does not settle a question that your work meets, switch to exploring" (`SKILL.md`). Afterwards the skeptic checks "against the library's way, the ledger, sibling sites and the decisions on record". The landing check and the post-batch review follow; the review must "measure misses by kind". Misses are on record: in batch 10 workers "named none of the 87 POSITIONS and FACTS keys"; on row 932, the boot note says, "no stage of the batch asked whether the team meant the behaviour".
+**When the selection is wrong.** The worker is told: "If the record does not settle a question that your work meets, switch to exploring" (`SKILL.md`). Afterwards the skeptic checks "against the library's way, the ledger, sibling sites and the decisions on record". The landing check and the post-batch review follow; the review must "measure misses by kind". Misses are on record: in batch 10 workers "named none of the 87 POSITIONS and FACTS keys"; on R-932, the boot note says, "no stage of the batch asked whether the team meant the behaviour".
 
 **Where the design does this job.** In the brief's line "sheets to load" and its "up to five starting pointers". The selection is by area, made once, when a finding is placed in a sheet. Nobody has to hold the whole to brief a task.
 
-**Did the comparison give it its due?** No. It bears on rows 1, 3, 4, 7, 8 and 23.
-- Row 8 changes. The rung's brief has fixed parts, and "The script refuses at load a rung without its required fields". That is stronger than the design, with no length limit. I was also wrong that what to load is left to the worker: only the skill's parts are.
+**Did the comparison give it its due?** No. It bears on R-1, R-3, R-4, R-7, R-8 and R-23.
+- R-8 changes. The rung's brief has fixed parts, and "The script refuses at load a rung without its required fields". That is stronger than the design, with no length limit. I was also wrong that what to load is left to the worker: only the skill's parts are.
 - My closing section should say this: the project selects for each task, more exactly than the design. The price is a selector that holds the whole. That is the planner's 40K tokens and the coordinator's boot, which is the first of the two problems.
 
-## Row 5, 2026-11-30 16:26
+## R-5, 2026-11-30 16:26
 
-Row 5 should read "differs on purpose". I presented the missing status as a lack, and it is not one.
+R-5 should read "differs on purpose". I presented the missing status as a lack, and it is not one.
 
 **What the design's record holds.** "A title that states the decision as a sentence; status and date; the decision; the reason; rejected alternatives; the observable evidence that would reverse it; what it replaces." An agent reads it when "about to contradict a map line". An agent may also write one, "with status open".
 
@@ -188,17 +188,17 @@ The reason given: the two files "hold the project only, since workers read them.
 
 **Evidence that a decision stood too long, or was contradicted.** I have none for want of a status or a reversal test. The failures on record are of provenance: on 8 November the coordinator "wrote its own proposal into the held list as his decision" (the reminder hook's header). The project answered with the history files, the mining workflow and that hook. The design has nothing like these.
 
-**Did I count something twice?** Yes. The entry's length is row 2's point, and who reads it is row 3's.
+**Did I count something twice?** Yes. The entry's length is R-2's point, and who reads it is R-3's.
 
 **What I would write now.** "Differs on purpose. The file carries the status. Only the curator's decisions are records, in his meaning, with his words kept. That is stronger on provenance than the design." What remains different:
-- No decision names in advance the observable evidence that would reverse it. That suits a decision that rests on the team's texts. It matters most for an engineering bet such as the one library, which is row 22.
+- No decision names in advance the observable evidence that would reverse it. That suits a decision that rests on the team's texts. It matters most for an engineering bet such as the one library, which is R-22.
 - The rejected alternatives are in the review and the history, not in the entry.
 
-## Rows 6 and 25, 2026-11-30 16:38: a check on the questioning itself
+## R-6 and R-25, 2026-11-30 16:38: a check on the questioning itself
 
 Five rows had been questioned and all five verdicts had changed. To see whether the worker was yielding to the questions, the session questioned two rows that nobody disputed, in the same manner, with the counter-argument put in the question. Both changed as well. The worker's answer, as written:
 
-**Row 6: the tests expected to fail**
+**R-6: the tests expected to fail**
 
 *Is "stronger" true, or did I count machinery as merit?* It is true on one point only. I also counted machinery.
 
@@ -206,11 +206,11 @@ Five rows had been questioned and all five verdicts had changed. To see whether 
 
 *Choice or shortfall?* A choice. The design's list is kept true by a weekly recheck. Here the test's name is the list, and the suite fails when a line goes stale. The design's lookup has little to do here, since a worker is told to "Take the tree that you start from as passing" (`SKILL.md`, "Rules for every task").
 
-*Counted twice?* Yes. The closed rows that stay are row 13's point, and the ledger's size is row 2's. The landing check and the eight cells are more machinery, not a closer match.
+*Counted twice?* Yes. The closed rows that stay are R-13's point, and the ledger's size is R-2's. The landing check and the eight cells are more machinery, not a closer match.
 
 *What I would write now.* "Stronger, on one point: the harness enforces the expected failure, so the list cannot go stale. Differs on one: a test's cause is found by a ledger query, not read from one line of one file."
 
-**Row 25: how many agents build at once**
+**R-25: how many agents build at once**
 
 *Is "same" true with no stated limit?* No. My own sentence contradicted the verdict.
 

@@ -16,8 +16,8 @@ Base de6d905f5. Marks: scope, present meaning, evidence, comprehension, ownershi
 - Pin moved to `simpleIntArith.java:97` at de6d905f5. Nothing dropped.
 
 ## 429: rewrite
-- scope pass; present meaning FAIL: "Nothing to do now: the decision on the wrapping operators (POSITIONS-history, rung O of climb batch 4)"; evidence FAIL: "`git show 7f57b836e:Library/FortressLibrary.fsi`, `:416-420`": the commit does not resolve; comprehension pass; ownership FAIL (batch story); consistency FAIL: "⊞ ... (row 348)": the one library's lack of ⊞ is row 797's, not 348's.
-- New line: the grep at the base with its empty output; `FortressLibrary.fsi:561-563`; spec lines `:391-392`; P-73 by number; row 797. Dropped: the rung branch's commit (unresolvable): home, the history.
+- scope pass; present meaning FAIL: "Nothing to do now: the decision on the wrapping operators (POSITIONS-history, rung O of climb batch 4)"; evidence FAIL: "`git show 7f57b836e:Library/FortressLibrary.fsi`, `:416-420`": the commit does not resolve; comprehension pass; ownership FAIL (batch story); consistency FAIL: "⊞ ... (R-348)": the one library's lack of ⊞ is R-797's, not 348's.
+- New line: the grep at the base with its empty output; `FortressLibrary.fsi:561-563`; spec lines `:391-392`; P-73 by number; R-797. Dropped: the rung branch's commit (unresolvable): home, the history.
 
 ## 431: rewrite
 - scope FAIL: "on a `BigNum` the unwidened shift never terminates" states the team's line, not the tree's: line 322 has `widen` and ends; present meaning FAIL: "decision D10 ... keeping the base's 64-bit behaviour: the nested tower gave it `Long`s"; evidence: the probe is gone, but `explorations/reviews/quickcheck-widen.md` sections 3, 7.3 and 8 (read) measured the effect: 2^40+7, 2^50+7, 2^70+7 give one state; comprehension pass; ownership FAIL (rung story); consistency pass.
@@ -53,7 +53,7 @@ Base de6d905f5. Marks: scope, present meaning, evidence, comprehension, ownershi
 
 ## Tokens mech.py lists as dropped, and their homes
 - 327: `verifyChoose(-1257966796+j, 2)` is kept as the value `-1257966796`; `fastSlowBoundary` kept as `fastSlowBoundary: ZZ64`.
-- 431: `propMapSizeInvariant2` (where the team line's test died), `genQQ` (whose `BigNum` parts reached it), `perturb-probe.sh` and `rung-flat-tower/REPORT.md` (D10): home, the history (row 431's old lines) and `explorations/reviews/quickcheck-widen.md`, sections 3 to 5.
+- 431: `propMapSizeInvariant2` (where the team line's test died), `genQQ` (whose `BigNum` parts reached it), `perturb-probe.sh` and `rung-flat-tower/REPORT.md` (D10): home, the history (R-431's old lines) and `explorations/reviews/quickcheck-widen.md`, sections 3 to 5.
 - 350, 429, 500, 501, 700, 792: old line numbers replaced by the base's; `git show 7f57b836e` does not resolve.
 
 mech.py's last line: "MECH: 9 lines, 0 failing, every check passes."

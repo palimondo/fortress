@@ -60,7 +60,7 @@ not an oracle: `coordinator/REPAIR-BATCH.md:65` counts 55 rows of
 `explorations/fortress-gap-ledger.md` that concern the interpreter, and records
 that the static checker never runs on that path.  Where a compiled run and
 `walk` disagree, the specification settles it, and it can settle it in either
-direction -- ledger row 322 against the compiled run, ledger row 323 against
+direction -- ledger R-322 against the compiled run, ledger R-323 against
 the interpreter.  Where the specification is silent the divergence is a question
 rather than a verdict.  This qualification was ordered by `REPAIR-BATCH.md:65`
 and written here by the review stage of the repair batch, 2026-09-19.

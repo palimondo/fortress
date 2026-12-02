@@ -46,11 +46,11 @@ From `diff.md, "For the coordinator", its bullets that name the skill`:
 
 From `owed.md, "For the coordinator", its bullets that name the skill`:
 
-- The skill sentences that the batch made false, the review's Part 3, ten in all, for the skill update: `fortress-repo` `references/interpreter.md:43`, `:53`, `:95`, `:99`, `:102`, `:107`, `:116` (with finding C's latent `self` half), `references/revival-changes.md:43`, `references/compiler.md:41` (local functions, F-320, row 304), and `compiler.md:90`, incomplete (the checker reads every method of a helper class against the interpreter's prelude, F-321, row 895); gather.1 (`PLAN.md:651`) leaves the line once it lands.
+- The skill sentences that the batch made false, the review's Part 3, ten in all, for the skill update: `fortress-repo` `references/interpreter.md:43`, `:53`, `:95`, `:99`, `:102`, `:107`, `:116` (with finding C's latent `self` half), `references/revival-changes.md:43`, `references/compiler.md:41` (local functions, F-320, R-304), and `compiler.md:90`, incomplete (the checker reads every method of a helper class against the interpreter's prelude, F-321, R-895); gather.1 (`PLAN.md:651`) leaves the line once it lands.
 
 ### The changed decisions of the curator, from `diff.md`, "POSITIONS"
 
-- C27, P-159, made false: "Both sentences are to be revised, in the form of Appendix I, ... and the infinities are ordered. Row 672: that edit, which closes the row." becomes "Both sentences are revised, in the form of Appendix I, ... and the infinities are ordered (F-319). Row 672 closed with that edit."; decision unchanged. Ground: `3eabf8435` revised `opr-overview.tex`, "Comparisons Operators" (F-319); row 672 FIXED.
+- C27, P-159, made false: "Both sentences are to be revised, in the form of Appendix I, ... and the infinities are ordered. R-672: that edit, which closes the row." becomes "Both sentences are revised, in the form of Appendix I, ... and the infinities are ordered (F-319). R-672 closed with that edit."; decision unchanged. Ground: `3eabf8435` revised `opr-overview.tex`, "Comparisons Operators" (F-319); R-672 FIXED.
 
 ### The orientation update
 

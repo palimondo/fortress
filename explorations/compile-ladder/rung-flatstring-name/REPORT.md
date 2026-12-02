@@ -1,7 +1,7 @@
 # Rung F (climb batch 34, run 1): walk's native strings without the library's line that names the object FlatString
 
-problem: under walk the native strings work only after the object `FlatString` has been made from its name, so the string component names it, `ignore(FlatString)`, and the compiled path refuses that line once `FlatString` is over a payload class (row 1090; explorations/compile-ladder/plan-34/probes/rehearsal.md:40)
-spec: none: `grep -rn '~1090' Specification --include=*.tex` prints nothing, and row 1090's spec cell is `silent`; no passage of Specification/basic or basic-lib governs when walk registers a native object's constructor (none)
+problem: under walk the native strings work only after the object `FlatString` has been made from its name, so the string component names it, `ignore(FlatString)`, and the compiled path refuses that line once `FlatString` is over a payload class (R-1090; explorations/compile-ladder/plan-34/probes/rehearsal.md:40)
+spec: none: `grep -rn '~1090' Specification --include=*.tex` prints nothing, and R-1090's spec cell is `silent`; no passage of Specification/basic or basic-lib governs when walk registers a native object's constructor (none)
 precedent: the native number objects of FortressLibrary, whose constructor walk applies as it binds the singleton (ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java:531-533, since f6e24650e7)
 deviation: none from the precedent's form; the comment's wording names a native singleton and a string, not a number (ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildNativeEnvironment.java:161-162)
 historical: Library/FlatString.fss and ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildNativeEnvironment.java (Library/FlatString.fss:29-30 at a874948ac; BuildNativeEnvironment.java:144-162 at a874948ac, the singleton branch of forObjectDecl1)
@@ -63,11 +63,11 @@ The ways the tree offers, before the choice:
 2. Register the constructor in each glue class's Java constructor (`FlatString(Environment, FTypeObject, ObjectConstructor)` and its four siblings): five files of `glue/prim/`, and a form the precedent does not use.
 3. Register it in `nativeConstructorOfClass` (`BuildNativeEnvironment.java:53-106`), which also makes the constructors of objects with parameters and those of the number objects: it would apply a constructor with parameters to no arguments.
 4. Force the singleton's cell earlier, for example at the end of the first pass: an evaluation of a Fortress expression before the types are built.
-5. Keep the library's line and compile `FlatString` as a value on the compiled path: fork F1's way not taken, which answers row 1082, the curator's open question.
+5. Keep the library's line and compile `FlatString` as a value on the compiled path: fork F1's way not taken, which answers R-1082, the curator's open question.
 
 ## 4. What the specification settles
 
-Nothing: when walk registers a native object's constructor is an implementation matter. `grep -rn '~1090' Specification --include=*.tex` prints nothing. The specification's sentences on `FlatString` (`Specification/appendices/changes.tex:4841`, `:4855`, `:4890`) speak of its natives' bindings, not of its start-up. What the name of such an object denotes as a value is row 1082's open question (`basic/objects.tex`, "Object Declarations"), which this rung leaves open.
+Nothing: when walk registers a native object's constructor is an implementation matter. `grep -rn '~1090' Specification --include=*.tex` prints nothing. The specification's sentences on `FlatString` (`Specification/appendices/changes.tex:4841`, `:4855`, `:4890`) speak of its natives' bindings, not of its start-up. What the name of such an object denotes as a value is R-1082's open question (`basic/objects.tex`, "Object Declarations"), which this rung leaves open.
 
 ## 5. Programs run old against new
 
@@ -102,7 +102,7 @@ Empty. No file of the ladder's recorded first errors names what the change touch
 
 ## 9. Sentences of the specification made false
 
-None. The grep for row 1090 prints nothing; no `\revision`, `\note{}` or Appendix I effect states that walk needs the library to name a native object, and the three sentences that name `FlatString` (`Specification/appendices/changes.tex:4841`, `:4855`, `:4890`) stay true.
+None. The grep for R-1090 prints nothing; no `\revision`, `\note{}` or Appendix I effect states that walk needs the library to name a native object, and the three sentences that name `FlatString` (`Specification/appendices/changes.tex:4841`, `:4855`, `:4890`) stay true.
 
 ## 10. Points to report
 
@@ -116,21 +116,21 @@ Reserved points: no model line changed; no interpreter output changed (section 5
 
 ## 11. Decisions
 
-1. **The constructor is applied where the native singleton is bound, in `BuildNativeEnvironment.forObjectDecl1`.** Ways not taken: each glue class's Java constructor (five files, a form the precedent does not use); `nativeConstructorOfClass` (it also makes constructors with parameters, which it would apply to no arguments); an earlier forcing of the singleton's cell (an evaluation before the types exist); the compiled path compiling `FlatString` as a value (fork F1's way not taken; row 1082 open). Evidence: the precedent `BuildEnvironments.java:531-533`; fork F1 of `explorations/coordinator/CLIMB-BATCH-34.md`, "Forks the batch takes".
+1. **The constructor is applied where the native singleton is bound, in `BuildNativeEnvironment.forObjectDecl1`.** Ways not taken: each glue class's Java constructor (five files, a form the precedent does not use); `nativeConstructorOfClass` (it also makes constructors with parameters, which it would apply to no arguments); an earlier forcing of the singleton's cell (an evaluation before the types exist); the compiled path compiling `FlatString` as a value (fork F1's way not taken; R-1082 open). Evidence: the precedent `BuildEnvironments.java:531-533`; fork F1 of `explorations/coordinator/CLIMB-BATCH-34.md`, "Forks the batch takes".
 2. **Every native singleton, not `FlatString` alone.** The branch applies each native singleton's constructor, as the precedent applies each it makes. Way not taken: a test of the name `FlatString`, which leaves `Boolean`, `Char`, `NN32` and `RR32` set only when walk's fourth pass reads their names. Evidence: the five `makeNativeObject` bodies only register and answer a static value (section 1); `ant testSystem` and `ant testFast` green.
 3. **`Reflect`'s two constructor objects and their library lines are left as they are.** They are objects with a parameter list, whose values the library makes by a call (`Library/Reflect.fss:365-367`), a valid expression on both paths, and `Reflect` is not one of the fourteen components of the one library (`Library/Reflect.fss` is not among the distance stage's targets). Way not taken: apply them at binding too and take the two lines out, an edit of `Library/Reflect.fss` beyond the rung's files.
-4. **The two lines alone are taken out; `LineSeparator()` keeps its `do` block.** Ways not taken: `private LineSeparator(): String = natLineSeparator()`, or `lineSeparator` bound to `natLineSeparator()` directly; each moves more lines for no gain. The two lines moved the lines below them two up, so record.md gives the whole new lines of the three rows that cite them without naming a commit (rows 138, 141, 674), each cited line's text checked the same at its new number; rows 607, 912, 913, 914 and 915 cite them at a named commit and stay as they are.
+4. **The two lines alone are taken out; `LineSeparator()` keeps its `do` block.** Ways not taken: `private LineSeparator(): String = natLineSeparator()`, or `lineSeparator` bound to `natLineSeparator()` directly; each moves more lines for no gain. The two lines moved the lines below them two up, so record.md gives the whole new lines of the three rows that cite them without naming a commit (R-138, R-141, R-674), each cited line's text checked the same at its new number; R-607, R-912, R-913, R-914 and R-915 cite them at a named commit and stay as they are.
 5. **A plain walk test, not an `XXX` test.** The change repairs the defect (the first home of tests-writing.md). Named by its topic, `NativeStringsReadyAtLoadWalk`; it asserts a bound string's length and the line separator's, and prints both. No competing declaration: `grep -rn NativeStringsReadyAtLoadWalk` over `ProjectFortress/tests`, `ProjectFortress/*_tests` and `ProjectFortress/src/com/sun/fortress` finds only the test's own `component` line.
 6. **Both suites, `ant testFast` and `ant testSystem`, once.** The rung's section asks for both; the brief's order of work names `ant testSystem` for an edit of walk. The section's list holds.
 
 ## 12. Defects and their homes
 
-- **Row 1090**, walk's native strings work only after the object `FlatString`'s name is evaluated: home 1, repaired by this change; the assertion is in `ProjectFortress/tests/NativeStringsReadyAtLoadWalk.fss`. Row 1090 closes for walk (record.md).
+- **R-1090**, walk's native strings work only after the object `FlatString`'s name is evaluated: home 1, repaired by this change; the assertion is in `ProjectFortress/tests/NativeStringsReadyAtLoadWalk.fss`. R-1090 closes for walk (record.md).
 - No new defect measured. The `IntLiteral` and `FloatLiteral` constructors that walk never makes are an observation: no run of this rung asked the type of such a value.
 
 ## 13. For FACTS, the ledger, the handover
 
-In `explorations/compile-ladder/rung-flatstring-name/record.md`: the FACTS entry, row 1090's close, the three moved rows' new lines (linted: `explorations/coordinator/tools/ledger.py check --rows`, "3 rows, 0 fail the template"; a simulation of row 1090's closed line, 974 characters, also "0 fail the template"), no new row, the handover line and the section "Revival change".
+In `explorations/compile-ladder/rung-flatstring-name/record.md`: the FACTS entry, R-1090's close, the three moved rows' new lines (linted: `explorations/coordinator/tools/ledger.py check --rows`, "3 rows, 0 fail the template"; a simulation of R-1090's closed line, 974 characters, also "0 fail the template"), no new row, the handover line and the section "Revival change".
 
 ## 14. Commands worked out
 

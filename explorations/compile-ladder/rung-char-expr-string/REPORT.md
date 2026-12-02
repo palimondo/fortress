@@ -1,6 +1,6 @@
 # Rung C, climb batch 27: Char's asExprString on the completed helper, the parser's hexadecimal codes, the list of character-literal forms
 
-- problem: row 861, walk's glue and the compiled helper write a `Char`'s `asExprString` differently, and walk's text outside printable ASCII never reads back (`explorations/reviews/char-asexprstring-2026-11-06.md:116-149`, section 2.4); row 898, the parser refuses six-digit codes and lower-case five-digit codes whose first four are decimal digits (`ProjectFortress/src/com/sun/fortress/parser/Literal.rats:460-464` at the base)
+- problem: R-861, walk's glue and the compiled helper write a `Char`'s `asExprString` differently, and walk's text outside printable ASCII never reads back (`explorations/reviews/char-asexprstring-2026-11-06.md:116-149`, section 2.4); R-898, the parser refuses six-digit codes and lower-case five-digit codes whose first four are decimal digits (`ProjectFortress/src/com/sun/fortress/parser/Literal.rats:460-464` at the base)
 - spec: `Specification/basic/lexical-structure.tex:797-931`, section "Character Literals", its list of forms at `:861-881`
 - precedent: the compiled prelude's binding of the same helper, `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:232`; the other 39 `Char` bindings on `simpleChar` helpers, as `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:612-613`; the Appendix I entry form of `Specification/appendices/changes.tex:4563-4635`
 - deviation: none from the precedent; the specification's list gains one form (the revision callout at `Specification/basic/lexical-structure.tex:882`)
@@ -50,7 +50,7 @@ Passing after the edit, built (`ant compileAll`, `BUILD SUCCESSFUL`, 25 s, which
     . run ProjectFortress/compiler_tests/NativeHelperFamilyCharCompiled (239ms) PASS
     OK (2 tests)
 
-The expected failure `ProjectFortress/tests/XXXCharLiteralSupplementary.fss` (row 924), through the harness: as written, " OK Saw expected exception", "OK (1 test)"; with both literals changed for one run to `'1f600'`, " Missing expected failure", "Tests run: 1,  Failures: 1"; then restored, byte for byte.
+The expected failure `ProjectFortress/tests/XXXCharLiteralSupplementary.fss` (R-924), through the harness: as written, " OK Saw expected exception", "OK (1 test)"; with both literals changed for one run to `'1f600'`, " Missing expected failure", "Tests run: 1,  Failures: 1"; then restored, byte for byte.
 
 ## Suites
 
@@ -69,7 +69,7 @@ A scratch class (`tmp/rung-char-expr-string/sweep/CharSweepC.java`) parses `comp
     helper 100000..10FFFF step 1: tried 65536, not read back 0 []
     redL 0..FFFF step 1: tried 65536, not read back 71 [0:error, 1:error, ...]
 
-and on the base, `helper 0..FFFF ... not read back 6`, `helper 10000..1FFFF ... 6000`, `helper 20000..FFFFF step 7 ... 6857`, `helper 100000..10FFFF ... 65536`, the review's counts (section 2.4, point 12). Compared code point by code point (a `python3 -I` over the two folders of failures): in no form and range does a code point fail on this tree that the base read, and no literal reads as another character on either. So every literal that parses today parses to the same character (the reserved point is not reached). The 71 of the BMP that the redundant form refuses are the 65 controls, `"`, `\`, U+201C, U+201D, U+2028 and U+2029, exactly those the helper writes otherwise. The redundant form fails at every code point past U+FFFF on both trees (row 924). One run of the base's sweep, `redU` over planes 2 to 15, printed no line and wrote an empty file the first time; run again alone it printed `redU 20000..FFFFF step 7: tried 131072, not read back 131072`.
+and on the base, `helper 0..FFFF ... not read back 6`, `helper 10000..1FFFF ... 6000`, `helper 20000..FFFFF step 7 ... 6857`, `helper 100000..10FFFF ... 65536`, the review's counts (section 2.4, point 12). Compared code point by code point (a `python3 -I` over the two folders of failures): in no form and range does a code point fail on this tree that the base read, and no literal reads as another character on either. So every literal that parses today parses to the same character (the reserved point is not reached). The 71 of the BMP that the redundant form refuses are the 65 controls, `"`, `\`, U+201C, U+201D, U+2028 and U+2029, exactly those the helper writes otherwise. The redundant form fails at every code point past U+FFFF on both trees (R-924). One run of the base's sweep, `redU` over planes 2 to 15, printed no line and wrote an empty file the first time; run again alone it printed `redU 20000..FFFFF step 7: tried 131072, not read back 131072`.
 
 ## Where the fix belongs, and the precedent
 
@@ -77,7 +77,7 @@ and on the base, `helper 0..FFFF ... not read back 6`, `helper 10000..1FFFF ... 
 
 ## What the specification settles
 
-The section names no `asExprString`; P-163 decides the text. The list gave four or more digits (`lexical-structure.tex:864-866`), so the six-digit and lower-case five-digit codes were gaps of the parser (row 898), and the list did not name the redundant form, now revised (P-96, P-95). The section's "a character literal evaluates to a value of type Char, which represents an abstract Unicode character" (`:815-817`) settles that a character past U+FFFF written as itself is a literal, so row 924 is a deferred defect of home 2.
+The section names no `asExprString`; P-163 decides the text. The list gave four or more digits (`lexical-structure.tex:864-866`), so the six-digit and lower-case five-digit codes were gaps of the parser (R-898), and the list did not name the redundant form, now revised (P-96, P-95). The section's "a character literal evaluates to a value of type Char, which represents an abstract Unicode character" (`:815-817`) settles that a character past U+FFFF written as itself is a literal, so R-924 is a deferred defect of home 2.
 
 ## The stages
 
@@ -94,36 +94,36 @@ Empty: no file of the baseline's `raw/` names a character literal, a hexadecimal
 ## Sentences made false
 
 - `Specification/appendices/changes.tex:4486`, entry "A native binding that names a static helper": "forty of \TYP{Char}" now undercounts by one, and `:4495` "The other 143 still name a glue class" by one; the gather corrects the entry (fork 7).
-- `explorations/coordinator/FACTS.md:138`, F-308: "only `Char`'s `asExprString` stays on a glue class (row 861)" and "`Char`'s 39 bindings", and with them its two counts "each of the 93" and "the 93 keep the glue classes' values", which become 94; F-299 (`FACTS.md:134`), 306 becomes 307; F-32 (`FACTS.md:30`), 143 becomes 142.
-- Row 861's claim, closed by the gather; row 898's claim, closed by the gather.
+- `explorations/coordinator/FACTS.md:138`, F-308: "only `Char`'s `asExprString` stays on a glue class (R-861)" and "`Char`'s 39 bindings", and with them its two counts "each of the 93" and "the 93 keep the glue classes' values", which become 94; F-299 (`FACTS.md:134`), 306 becomes 307; F-32 (`FACTS.md:30`), 143 becomes 142.
+- R-861's claim, closed by the gather; R-898's claim, closed by the gather.
 - The `fortress-repo` skill: no text on the two forms (`grep -rn "asExprString\|redundant" .claude/skills/fortress-repo/references/` outside `sources.md` prints nothing).
 - No note on walk or the compiled path in the specification names the text.
 
 ## Points to report reached
 
 - The helper's change as written, and the binding's string: `simpleChar.java:24-39`; `FortressBuiltin.fss:615`.
-- The parser's rule before and after: `Literal.rats:460-466`; its gap was already row 898 (see decisions), now closed by `CharExprStringReadBack`; the new row is row 924 with `XXXCharLiteralSupplementary`.
+- The parser's rule before and after: `Literal.rats:460-466`; its gap was already R-898 (see decisions), now closed by `CharExprStringReadBack`; the new row is R-924 with `XXXCharLiteralSupplementary`.
 - The tests before and after through the harness and `junit.sh`: above.
 - The revised list and callout, and the entry's Effect: `lexical-structure.tex:867-870`, `:882-887`; `changes.tex:4668-4693`.
 - The specification's build: not run (disk).
 - The count and distance tables: not run (disk).
 - Verdicts changed in `ant testSystem`: none, 758 pass; `ParserJUTest` 188 pass; `ant testQuick` not measured.
-- Files edited beyond those named: the three generated parsers (`85c982f03`), which `ant compileAll` writes from `Literal.rats`; and `ProjectFortress/tests/XXXCharLiteralSupplementary.fss`, the expected failure of row 924.
+- Files edited beyond those named: the three generated parsers (`85c982f03`), which `ant compileAll` writes from `Literal.rats`; and `ProjectFortress/tests/XXXCharLiteralSupplementary.fss`, the expected failure of R-924.
 
 ## Decisions
 
-1. Row 898 instead of a new row for the parser's two gaps. The brief asks for row 924 for them; the ledger already holds them as row 898 (`fortress-gap-ledger.md:89`, added at `ad25f570a` on 2026-11-06 from the same review). Taken: `CharExprStringReadBack` as row 898's reproducer, its whole line given for the gather's rewrite and close. Not taken: a duplicate row. row 924 goes to the defect that the sweep measured and no row held.
+1. R-898 instead of a new row for the parser's two gaps. The brief asks for R-924 for them; the ledger already holds them as R-898 (`fortress-gap-ledger.md:89`, added at `ad25f570a` on 2026-11-06 from the same review). Taken: `CharExprStringReadBack` as R-898's reproducer, its whole line given for the gather's rewrite and close. Not taken: a duplicate row. R-924 goes to the defect that the sweep measured and no row held.
 2. The helper's quotation mark and reverse solidus routed into the switch's branch rather than two early returns, so the switch's own two cases are what answer, as the brief says. Not taken: two `if` returns before the printable line, the same values.
 3. U+201C, U+201D, U+2028, U+2029 tested by value and the surrogates by `Character.isSurrogate`. Not taken: a test through the parser's `InvalidCharLiteralContent`, which the helper cannot call.
 4. The parser's rule as six choices, exact counts, upper case before lower case at each length. Not taken: keeping `[0-9A-F]?` for the fifth digit, which commits to four where five lower-case digits follow.
 5. The list's new item placed after the hexadecimal item and written "a single character as above", so that it inherits the single-character form's restrictions, which the parser's `!InvalidCharLiteralContent` applies to both (`Literal.rats:447`, `:453`). Not taken: naming `U+` (fork C2).
-6. Row 924 recorded as an expected failure (home 2): the section settles it. Not taken: a ledger row only (home 3).
+6. R-924 recorded as an expected failure (home 2): the section settles it. Not taken: a ledger row only (home 3).
 7. The read-back test also asserts `'Σ 03a3'`, `'0005'`, `'1000A'` and `'100000'`, so that it holds each of the helper's kinds and both cases of the rule; the brief's nine are among its 15.
 8. The suites, the specification's build and the stages that the disk refused are left to the gate rather than run on a full disk.
 
 ## Defects and their homes
 
-- Row 861, the two paths' texts: home 1, `NativeHelperFamilyCharWalk` and `NativeHelperFamilyCharCompiled`.
-- Row 898, the parser's six-digit and lower-case five-digit codes: home 1, `CharExprStringReadBack`.
-- Row 924, a character past U+FFFF written as itself, alone or with its code, refused by the parser: home 2, `XXXCharLiteralSupplementary`, red on the deliberate fix.
+- R-861, the two paths' texts: home 1, `NativeHelperFamilyCharWalk` and `NativeHelperFamilyCharCompiled`.
+- R-898, the parser's six-digit and lower-case five-digit codes: home 1, `CharExprStringReadBack`.
+- R-924, a character past U+FFFF written as itself, alone or with its code, refused by the parser: home 2, `XXXCharLiteralSupplementary`, red on the deliberate fix.
 - The full disk: not a defect of the tree; the allowance of this session is spent.

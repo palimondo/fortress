@@ -10,7 +10,7 @@ Cases: 36. Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, every par
 
 If the program got past that check, the selectors would be: `3` at `x: Number` takes its default, `ZZ32`, and `1.5` takes `RR64`. `Number` has no coercion from a numeral, so it is one of the places where a numeral "takes its default". So the port only needs to respell the arms.
 
-**Path and scope.** The same on both paths: "On both paths, each is undefined as a type". The switch-over does not change this, because no library declares these names. The tuple-arm departure (row 1064, where an undefined name in a tuple arm is read as a binder) does not apply, because these arms are plain types.
+**Path and scope.** The same on both paths: "On both paths, each is undefined as a type". The switch-over does not change this, because no library declares these names. The tuple-arm departure (R-1064, where an undefined name in a tuple arm is read as a binder) does not apply, because these arms are plain types.
 
 **Passage.** Orientation, "Numbers", the rule "The team's `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` do not exist": "On both paths, each is undefined as a type: 'Float is undefined.' In their place, write `ZZ32` for `Int` … `RR64` for `Float` … A `typecase` arm at such a name, or at any name that names no type in scope, gets the same message." For the defaults: orientation, "Numbers", "A numeral converts where it stands": "Elsewhere includes an untyped binding, `Any`, `Object`, `Number`, …".
 
@@ -90,10 +90,10 @@ The test is green if it throws nothing, exits 0, and prints no `fail` or `FAIL`.
 
 - Under walk, it loads and the four assertions pass. Its one `+` has `self` first and lies in an object that extends neither `HasRank` nor `AdditiveGroup`. So it excludes the library's array-and-number `+` and the number types' own `+`, and the Meet Rule check passes.
 - On the compiled path, the checker accepts it: a program's own number type below `Number` "runs on both paths". The rest of the program also fits the compiled path's known traps:
-  - The selector is the variable `x`, not a numeral, so the numeral-selector trap (row 963) does not apply.
-  - The `typecase` arms have no binders, so rows 964, 1067 and 1072 do not apply.
+  - The selector is the variable `x`, not a numeral, so the numeral-selector trap (R-963) does not apply.
+  - The `typecase` arms have no binders, so R-964, R-1067 and R-1072 do not apply.
   - The compiler's library declares the two-value `assert` for `String` and `ZZ32`.
-  - The `+` puts `self` first (row 573).
+  - The `+` puts `self` first (R-573).
 
   The file in `tests/` runs only under walk. A compiled copy would be a separate `compiler_tests/` test, with a `.test` file holding `link` and `run`, and `println("PASS")` at the end of `run()`.
 
@@ -101,6 +101,6 @@ The test is green if it throws nothing, exits 0, and prints no `fail` or `FAIL`.
 
 - Orientation, "Numbers", "The number types are flat siblings (P-43)": "Both paths refuse an object declaration below one of the seven, as `object Mine extends ZZ32`. Walk refuses it at load: 'Attempt to extend object type ZZ32'. The compiled checker refuses it: 'Invalid type in extends clause: ZZ32'."
 - `SKILL.md`, "Fortress as a language": "An object is a leaf."
-- `compiler.md`, "Traps of the compiled path": rows 963, 964, 1067, 1072 and 573.
+- `compiler.md`, "Traps of the compiled path": R-963, R-964, R-1067, R-1072 and R-573.
 - `tests-writing.md`, "A test program", on the compiled `assert` and `println("PASS")`.
 - `tests-writing.md`, "Where a test goes, and how it passes", on `load_exception_contains`.

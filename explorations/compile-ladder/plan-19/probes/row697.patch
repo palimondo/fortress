@@ -29,7 +29,7 @@ index de7f8f1a3..5a6489061 100644
                  }
  
 -                distinct |= unequal && (allObjInstance1 || allObjInstance2);
-+                /* PROBE row 697: the object-type shortcut removed */
++                /* PROBE R-697: the object-type shortcut removed */
              }
              //      }
  

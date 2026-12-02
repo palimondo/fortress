@@ -45,7 +45,7 @@ opr ⊖[\nat r, nat c\](n: RR64, m: Matrix[\RR64,r,c\]): Array[\RR64,(ZZ32,ZZ32)
     aplMat(rows, cols, fn (i: ZZ32, j: ZZ32): RR64 => m[((((i + k) MOD rows) + rows) MOD rows), j])
   end
 
-(* (d) a PREFIX * : APL's monadic exp.  Note the hazard of gap row 40: at the
+(* (d) a PREFIX * : APL's monadic exp.  Note the hazard of gap R-40: at the
    USE site `( * x)` needs the space after the parenthesis. *)
 opr *(x: RR64): RR64 = 2.718281828459045^x
 

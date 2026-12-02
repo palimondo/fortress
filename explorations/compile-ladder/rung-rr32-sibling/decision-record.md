@@ -43,4 +43,4 @@ The passage does not state `ℝ32`'s operators, as it states none of `ℝ64`'s; 
 
 ## 5. What reversing would take
 
-Restoring `value object RR32 extends RR64`, `RR64`'s `comprises` of `RR32` and the `b:RR64` parameters of `RR32`'s natives, and this text; row 435's defect returns with it (`ProjectFortress/tests/RR32MixedRungF.fss` would fail), and the specification's sentence of mutual exclusion would again be contradicted by the library.
+Restoring `value object RR32 extends RR64`, `RR64`'s `comprises` of `RR32` and the `b:RR64` parameters of `RR32`'s natives, and this text; R-435's defect returns with it (`ProjectFortress/tests/RR32MixedRungF.fss` would fail), and the specification's sentence of mutual exclusion would again be contradicted by the library.

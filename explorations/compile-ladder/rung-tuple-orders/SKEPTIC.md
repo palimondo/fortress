@@ -37,7 +37,7 @@ I compared the sites row by row with a script of my own. It maps each location i
 The 20 are:
 - the `isLeftZero` pair in the api and in the component;
 - the 17 "Could not check call to operator CMP" rows at `FortressLibrary.fss:4459`, `:4469`, `:4479`, `:4489`, `:4499` (twice), `:4511` (twice), `:4521` (twice), `:4531` (twice), `:4541` (twice) and `:4551` (three times);
-- row 488's site at `:130`.
+- R-488's site at `:130`.
 
 This is what the report says.
 
@@ -100,9 +100,9 @@ The library's other callers of a tuple order, which the suite does not run:
 - `QuickCheck`'s `checkResult` sorts `(freq, objs)` pairs (`Library/QuickCheck.fss:1128`), whose `objs` is a `List[\Any\]`;
 - `Relation` keeps sets of `(T,T)` pairs (`Library/Relation.fss:221-227`) over a `T` that its `Set[\T\]` already orders.
 
-Both pass the bound: a list is a `LexicographicOrder` at every element type (row 634). My `Sk2_anyList`, `(1, <|[\Any\] 1, "a"|>) < (1, <|[\Any\] 2|>)`, is `true` on both trees. `Map.fromCopiedArray` sorts `(Key,Val)` pairs by its own `lt` on the keys (`Library/Map.fss:157-160`).
+Both pass the bound: a list is a `LexicographicOrder` at every element type (R-634). My `Sk2_anyList`, `(1, <|[\Any\] 1, "a"|>) < (1, <|[\Any\] 2|>)`, is `true` on both trees. `Map.fromCopiedArray` sorts `(Key,Val)` pairs by its own `lt` on the keys (`Library/Map.fss:157-160`).
 
-`TotalComparison`'s three `LEXICO` overloads (strict, `()->TotalComparison`, `()->Comparison`) are ordered by their arrow types, since `()->TotalComparison` is below `()->Comparison`. So they are not the thunk-only ambiguity that row 553 repaired in `openRangeHelper`, whose arrow types are unrelated. The distance's overloading stage reads 0.
+`TotalComparison`'s three `LEXICO` overloads (strict, `()->TotalComparison`, `()->Comparison`) are ordered by their arrow types, since `()->TotalComparison` is below `()->Comparison`. So they are not the thunk-only ambiguity that R-553 repaired in `openRangeHelper`, whose arrow types are unrelated. The distance's overloading stage reads 0.
 
 The sibling rungs' branches touch none of O's declarations, and `git merge-tree` of O's head with each of the four branches reports no conflict:
 - N's library hunks are in `Array2` and `Array3`;
@@ -188,11 +188,11 @@ The last is what walk now answers, where walk stopped at the base (finding 7). T
 
 1. **A value walk prints that changes, not in the report: a position whose numbers have two run-time types is now refused.**
    - The cases: `(1,2) < (1,2.5)` was `true`, `(1,2) CMP (1,2.5)` was `LessThan`, and `(1,2) < (widen(1),2)` was `false`; each is now refused (section 4).
-   - The cause: walk takes the element type at the join of the two run-time types, which is no `StandardPartialOrder`. That is row 511's tuple shape ("a tuple parameter `(T, T)` is not promoted"), on which the specification is silent, now meeting the bound.
+   - The cause: walk takes the element type at the join of the two run-time types, which is no `StandardPartialOrder`. That is R-511's tuple shape ("a tuple parameter `(T, T)` is not promoted"), on which the specification is silent, now meeting the bound.
    - The judgement's list of unchanged values (`explorations/reviews/tuple-comparisons-judgement.md:83`) names only element types that are alike in both pairs.
    - What I did:
      - pinned the refusal, as the worker's decision 3 pinned `(1,()) < (2,())`: `ProjectFortress/tests/TupleOrderMixedRefused.fss` and `.test`, `load_exception_contains=Failed to find any matching overload, args = ((1,2): (Int,Int),(1,2.5): (Int,FloatLiteral))` (`9322ecb28`);
-     - added it to the report's value changes, to the record's FACTS entry and row 634 note, to a new note for row 511, and to the revival-change entry (`782c547c1`);
+     - added it to the report's value changes, to the record's FACTS entry and R-634 note, to a new note for R-511, and to the revival-change entry (`782c547c1`);
      - listed it as a point and a question for the curator.
    - The pin's runs, through the harness:
 
@@ -215,8 +215,8 @@ The last is what walk now answers, where walk stopped at the base (finding 7). T
    - "name-type pairs *are* unique" at `Library/Reflect.fss:130`, which is `:131` at the base;
    - "Returns a list of every members" at `:121`, which is `:123` on the head.
 
-4. **Row 457's note, in `record.md`, attributed `LessThan LEXICO: Unordered` to the lazy `LEXICO` the rung adds.**
-   - The thunk that `LEXICO:` builds is typed `()->BOTTOM` under walk (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FunctionClosure.java:239`; row 587), so a total comparison on the left keeps the team's `()->TotalComparison` arm.
+4. **R-457's note, in `record.md`, attributed `LessThan LEXICO: Unordered` to the lazy `LEXICO` the rung adds.**
+   - The thunk that `LEXICO:` builds is typed `()->BOTTOM` under walk (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FunctionClosure.java:239`; R-587), so a total comparison on the left keeps the team's `()->TotalComparison` arm.
    - That value is `LessThan` at the base too, and my `GreaterThan LEXICO: Unordered` gives `GreaterThan` on both.
    - The note now says so (`f7e3f3ca4`, refined in `dc97a82f5`).
 
@@ -229,7 +229,7 @@ The last is what walk now answers, where walk stopped at the base (finding 7). T
    - A function expression with a declared return type `Comparison` is typed `()->Comparison` and reaches them. At the base no declaration took it, and walk stopped: `EqualTo LEXICO (fn (): Comparison => Unordered)` gave "Failed to find any matching overload, args = (EqualTo,FnExpr ... ()->Comparison ...)". On the rung's tree it is `Unordered`, the compiled path's answer.
    - What I did:
      - wrote `ProjectFortress/tests/ComparisonLazyLexico.fss` (`4eaf4530f`). For a thunk `fn (): Comparison => ...`, it asserts the `LEXICO` table's answer with `LessThan`, `GreaterThan`, `EqualTo` (twice) and `Unordered` on the left;
-     - corrected the report's sentence, its value changes, points and homes, and the record's FACTS entry, "Gated by" line and row 457 note (`dc97a82f5`).
+     - corrected the report's sentence, its value changes, points and homes, and the record's FACTS entry, "Gated by" line and R-457 note (`dc97a82f5`).
    - Its runs, through the harness:
 
          FORTRESS_HOME=/home/user/fortress-base13 /home/user/fortress-base13/explorations/compile-ladder/rung-inference-walk/harness-one.sh <tree>/tmp/sk2-old-harness ProjectFortress/tests/ComparisonLazyLexico.fss
@@ -243,25 +243,25 @@ The last is what walk now answers, where walk stopped at the base (finding 7). T
    - Settled by `Specification/advanced-lib/comparison.tex`, trait `Fortress.Standard.Comparison`, `opr LEXICO`: "The operator LEXICO returns its right argument if the left argument is EqualTo; otherwise it returns its left argument" (`:168-169`). Also by the section's arms, "its default = Unordered beside :138, TotalComparison's = self beside :177 and EqualTo's = other() beside :211" (`explorations/coordinator/CLIMB-BATCH-13.md:223`).
 
 8. **A value walk prints that changes, not in the report: `LexicographicReduction.isLeftZero(Unordered)` was `true` and is now refused**, "Failed to find any matching overload, args = (Unordered)" (`s2/Sk2_ilzU.fss`).
-   - At the base the team's `isLeftZero(_:Comparison)` took it. The curator's decision declares that overload over `TotalComparison`, the reduction's own element type (POSITIONS, "`LexicographicReduction.isLeftZero` takes `TotalComparison`, so the team's answers are reached (row 582).").
+   - At the base the team's `isLeftZero(_:Comparison)` took it. The curator's decision declares that overload over `TotalComparison`, the reduction's own element type (POSITIONS, "`LexicographicReduction.isLeftZero` takes `TotalComparison`, so the team's answers are reached (R-582).").
    - The specification says `isLeftZero` is "true for all other comparison values", `Unordered` among them (`comparison.tex`, trait `Fortress.Standard.Comparison`). That sentence is about a method of the comparison values themselves, which takes an `Operator[\LEXICO\]`, not about this reduction object over `TotalComparison`. So it is no evidence against the decision.
    - "Nothing calls `isLeftZero`" (the decision).
-   - What I did: added the value change to the report's section 6 and its points, and to the record's row 582 note, its handover and its revival-change line (`dc97a82f5`). There is no pin: the call is outside the reduction's declared domain, which the decision sets.
+   - What I did: added the value change to the report's section 6 and its points, and to the record's R-582 note, its handover and its revival-change line (`dc97a82f5`). There is no pin: the call is outside the reduction's declared domain, which the decision sets.
 
 9. **A citation, corrected in `99b8bbc3c`.** The report cited the tuple reductions' bounds at `Library/FortressLibrary.fsi:2011-2027`, which are the base's lines. They are `:2014-2030` on the head.
 
 ## 6. Homes
 
-- Row 634's tuple half, row 582, row 667 and `Reflect`'s members: home 1, each with its test.
-- The lazy `LEXICO` with a thunk declared `()->Comparison` (finding 7): home 1, part of row 634's repair; `ComparisonLazyLexico`.
-- row 671 (`IntMap`'s `SYMDIFF`; the specification is silent on `IntMap`): home 3, `IntMapSymdiffSingleton`. I confirmed the cause at `Library/IntMap.fss:544-545` at the base, `self.seek(other.key) SYMDIFF other`, beside the singleton's own `:352-355`.
-- row 672: home 3, `TupleOrderBounds.fss:19`, `CONTESTED`.
+- R-634's tuple half, R-582, R-667 and `Reflect`'s members: home 1, each with its test.
+- The lazy `LEXICO` with a thunk declared `()->Comparison` (finding 7): home 1, part of R-634's repair; `ComparisonLazyLexico`.
+- R-671 (`IntMap`'s `SYMDIFF`; the specification is silent on `IntMap`): home 3, `IntMapSymdiffSingleton`. I confirmed the cause at `Library/IntMap.fss:544-545` at the base, `self.seek(other.key) SYMDIFF other`, beside the singleton's own `:352-355`.
+- R-672: home 3, `TupleOrderBounds.fss:19`, `CONTESTED`.
   - `opr-overview.tex`, "Comparisons Operators", says a float comparison with a NaN throws `FloatingComparisonError`.
   - `numbers.tex`, "Rational Numbers", makes `QQ`'s 0/0 comparisons `false` "for compatibility with floating-point arithmetic".
   - Both libraries declare `FloatingComparisonError` (`Library/FortressLibrary.fss:1719`, `Library/CompilerLibrary.fss:239`), and nothing throws it.
   - The same paragraph of `opr-overview.tex` also says a rational comparison at 0/0 throws `RationalComparisonError`, so the two passages disagree for rationals as well. That is beside the row, and adds nothing to its repair.
 - Both new rows pass `ledger.py check --rows`, apart from their placeholder numbers.
-- Finding 1: home 3. The specification is silent on the tuple shape (row 511's citation cell), so it gets a test of today's value, `TupleOrderMixedRefused`, and a note on row 511.
+- Finding 1: home 3. The specification is silent on the tuple shape (R-511's citation cell), so it gets a test of today's value, `TupleOrderMixedRefused`, and a note on R-511.
 - Finding 8: not a defect. The decision on record sets the domain.
 
 ## 7. The failure-mode question
@@ -269,7 +269,7 @@ The last is what walk now answers, where walk stopped at the base (finding 7). T
 - Where walk stopped on a pair or triple whose deciding elements are unordered, with a `MatchFailure` or a missing `LEXICO` arm, it now answers:
   - `false` to `<`, `<=`, `>` and `>=`. That is the judgement's default (`explorations/reviews/tuple-comparisons-judgement.md`, section 3), and what `RR64`'s own comparisons answer;
   - `Unordered` to `CMP`, as the specification's `LEXICO` table gives (`Specification/advanced-lib/comparison.tex`, trait `Fortress.Standard.Comparison`, `opr LEXICO`).
-- The specification is silent on tuples. For a NaN element, the quiet `false` agrees with `numbers.tex` and not with `opr-overview.tex` (row 672).
+- The specification is silent on tuples. For a NaN element, the quiet `false` agrees with `numbers.tex` and not with `opr-overview.tex` (R-672).
 - A comparison followed by a thunk declared `()->Comparison` stopped walk, and now gets the `LEXICO` table's answer, the compiled path's (finding 7).
 - `combine` turns walk's `InterpreterBug` into a map, and my programs show that map is right.
 - In the other direction, values become refusals: findings 1, 2 and 8, and the worker's pins.
@@ -283,9 +283,9 @@ The last is what walk now answers, where walk stopped at the base (finding 7). T
   - The new test names, `TupleOrderMixedRefused` and `ComparisonLazyLexico` included, occur only in their own files across `ProjectFortress/src`, `tests`, `test_library`, `compiler_tests`, `library_tests`, `other_compiler_tests` and `Library`.
   - No sibling rung adds a file of those names.
 - The ledger:
-  - `ledger-find` for tuples, `LEXICO`, `isLeftZero`, thunk, `IntMap`, `Reflect`, NaN, `Unordered`, `FloatingComparisonError`, `RationalComparisonError` and `SYMDIFF` turns up rows 511, 457, 462, 440, 488, 553, 587, 665 and 667.
-  - The record notes each that the rung reaches. Row 511 is now among them. Rows 553 and 587 need no note (section 3, finding 4).
-  - No existing row covers row 671 or row 672.
+  - `ledger-find` for tuples, `LEXICO`, `isLeftZero`, thunk, `IntMap`, `Reflect`, NaN, `Unordered`, `FloatingComparisonError`, `RationalComparisonError` and `SYMDIFF` turns up R-511, R-457, R-462, R-440, R-488, R-553, R-587, R-665 and R-667.
+  - The record notes each that the rung reaches. R-511 is now among them. R-553 and R-587 need no note (section 3, finding 4).
+  - No existing row covers R-671 or R-672.
 - The model program's sources compare no tuples, by grep. No spec example under `SpecData/examples` compares tuples.
 - A whole suite for my fixes: none. They are two test files and a `.test`, with no Java, Scala or library change.
 
@@ -297,9 +297,9 @@ The worker's eleven hold. Findings 1, 2, 7 and 8 add to the first, "a value walk
 
 The worker's four stand.
 
-One more, from finding 1. Under item 43's default, walk refuses a pair whose elements at one position are numbers of two run-time types: `(1,2) < (1,2.5)`, which answered `true`. The cause is that walk does not promote a tuple position before it checks the bound (row 511's tuple shape). The ways:
+One more, from finding 1. Under item 43's default, walk refuses a pair whose elements at one position are numbers of two run-time types: `(1,2) < (1,2.5)`, which answered `true`. The cause is that walk does not promote a tuple position before it checks the bound (R-511's tuple shape). The ways:
 - keep the refusal, the default as built;
-- have walk promote the position first, a walk edit under row 511;
+- have walk promote the position first, a walk edit under R-511;
 - bound the operators otherwise.
 
-Evidence: `ProjectFortress/tests/TupleOrderMixedRefused.test:1`; `explorations/fortress-gap-ledger.md:161` (row 511); `explorations/reviews/tuple-comparisons-judgement.md:83`.
+Evidence: `ProjectFortress/tests/TupleOrderMixedRefused.test:1`; `explorations/fortress-gap-ledger.md:161` (R-511); `explorations/reviews/tuple-comparisons-judgement.md:83`.

@@ -23,7 +23,7 @@ The map part that is the yardstick for this survey, `map/design-intent-sources.m
 | 5 | Re-derived ranking with the four spent names removed; everything above `//` checked one by one and found behind a fork or a substantial feature; `//` is 4 files | `rung5/REPORT.md` §"Why this name" |
 | 6 | A cluster that appears in no ranking, because no name is missing: 7 files that compile, link and die in the same throwing stub, found by the worker in the raw run outputs and argued as "the files closest to passing anywhere on the ladder" | `rung6/REPORT.md` §"Why this name" |
 | 7 | Rung 6's own named leftover: the three files it could not clear, and the arithmetic family it said it could not write | `rung7/REPORT.md` §"Why this name"; `rung6/REPORT.md` §"What is deliberately not in the rung" |
-| 8 | Gap-ledger row 74 (G4, no `SUM`), plus a full re-run of the ladder at head to re-derive the ranking rather than trust a seven-rung-stale table | `rung8/REPORT.md` §"Why this name" and §"The defect"; `rung8/probes/ladder-at-head.tsv` |
+| 8 | Gap-ledger R-74 (G4, no `SUM`), plus a full re-run of the ladder at head to re-derive the ranking rather than trust a seven-rung-stale table | `rung8/REPORT.md` §"Why this name" and §"The defect"; `rung8/probes/ladder-at-head.tsv` |
 
 Two patterns in that column. Six of the eight problems were defined by a measurement the worker made or re-made itself, not by a list handed to it; only rung 8 was defined by an existing ledger row, and only rungs 1 and 4 by something the previous stage had written down. And three rungs in a row (3, 6, 7) left the missing-name ranking entirely, because everything at the head of it is behind the two forks reserved for Pavol — the ranking stopped being a work queue after rung 2.
 
@@ -52,7 +52,7 @@ Classification as Pavol set it: (a) the specification in `Specification/`; (b) t
 
 **Rung 8 copied the shape of the `opr BIG MAX` pair already in the file** — confirmed; the new pair sits immediately above it at `CompilerLibrary.fss:477-478` and `.fsi:178-179` and differs only in the reduction object.
 
-**The rung 6 repair cited `Specification/basic-lib/basic-integers.tex:114-117` on overflow** — **not confirmed, and the attribution is wrong.** The string `basic-integers` appears in no transcript of this workflow. What the rung 6 repair opened is `Specification/basic/expressions/literals.tex` and `basic/lexical-structure.tex`, and what it cited is `basic/expressions/literals.tex:83-85` in gap-ledger row 317. The `basic-lib/basic-integers.tex:114-117` citation is real but belongs to a later, non-climb piece of work: `explorations/performance-roadmap.md:92`, committed as `679d62af3`, whose message says it was "found while reading how the compiler world spells `+`, after the rung 6 skeptic's finding", and copied from there into `FACTS.md:28` by `6dc8f3e6e`. The rung-6 line of work produced the finding; the spec citation on overflow was made by someone else afterwards.
+**The rung 6 repair cited `Specification/basic-lib/basic-integers.tex:114-117` on overflow** — **not confirmed, and the attribution is wrong.** The string `basic-integers` appears in no transcript of this workflow. What the rung 6 repair opened is `Specification/basic/expressions/literals.tex` and `basic/lexical-structure.tex`, and what it cited is `basic/expressions/literals.tex:83-85` in gap-ledger R-317. The `basic-lib/basic-integers.tex:114-117` citation is real but belongs to a later, non-climb piece of work: `explorations/performance-roadmap.md:92`, committed as `679d62af3`, whose message says it was "found while reading how the compiler world spells `+`, after the rung 6 skeptic's finding", and copied from there into `FACTS.md:28` by `6dc8f3e6e`. The rung-6 line of work produced the finding; the spec citation on overflow was made by someone else afterwards.
 
 ## 4. How often the specification was consulted, against the interpreter's library
 
@@ -74,7 +74,7 @@ Zero tool calls in 36 agents touched `Papers/`, `research/`, `Specification/appe
 
 The honest summary: the interpreter's library was the source of truth about ten times as often as the specification's prose, the specification entered the climb mainly as a generated listing of that same library, and its prose entered once, in a repair, after review, about something the rung did not change.
 
-There is one countervailing fact, and it matters for the proposal below. The gap ledger has a **spec citation column** (`fortress-gap-ledger.md`, "The row template"), and the rows the climb wrote carry it: row 312 and 313 (rung 3), 314 and 315 (rung 4), 316 (rung 5), 317 (rung 6), 318 (rung 7) and the update to 74 (rung 8) all name a spec location; only row 311 (rung 1) has `—`. So a citation was demanded at commit time in seven of eight rungs. Two of those citations were written without the file being opened, and both are wrong in a way that matters; see §6.
+There is one countervailing fact, and it matters for the proposal below. The gap ledger has a **spec citation column** (`fortress-gap-ledger.md`, "The row template"), and the rows the climb wrote carry it: R-312 and R-313 (rung 3), 314 and 315 (rung 4), 316 (rung 5), 317 (rung 6), 318 (rung 7) and the update to 74 (rung 8) all name a spec location; only R-311 (rung 1) has `—`. So a citation was demanded at commit time in seven of eight rungs. Two of those citations were written without the file being opened, and both are wrong in a way that matters; see §6.
 
 ## 5. Where a worker deviated, did it argue the deviation
 
@@ -86,7 +86,7 @@ Rung 4 replaced the spec's and the interpreter's single generic vararg `assert(x
 
 Rung 5 wrote the separator as `makeCharacter(10).asString` where the interpreter's `//` uses `newline`, which is `lineSeparator`, a system property (`Library/String.fss:557`, used at `FortressLibrary.fss:4057-4060`). The report argues it deliberately. The consequence is that on any platform whose line separator is not U+000A the two worlds now disagree about what `//` produces, and nothing in the tree says so — the argument is in `explorations/`, not beside the code.
 
-Rung 6 wrote the comparisons over `asZZ64` where the interpreter uses `cmp`; argued, because `cmp` in the interpreter is a `builtinPrimitive` and the compiled path has no counterpart (ledger row 309). One half of that argument was wrong when first written — the report claimed `asZZ64` was the widest available getter, and `asZZ` (`CompilerBuiltin.fsi:374`) is wider — and the report was corrected after review to say so and to leave the choice open. That correction is the system working, and it happened in review, not in the rung.
+Rung 6 wrote the comparisons over `asZZ64` where the interpreter uses `cmp`; argued, because `cmp` in the interpreter is a `builtinPrimitive` and the compiled path has no counterpart (ledger R-309). One half of that argument was wrong when first written — the report claimed `asZZ64` was the widest available getter, and `asZZ` (`CompilerBuiltin.fsi:374`) is wider — and the report was corrected after review to say so and to leave the choice open. That correction is the system working, and it happened in review, not in the rung.
 
 Rung 1 narrowed the checker; see the next section.
 
@@ -100,9 +100,9 @@ Rung 5's hardcoded U+000A is the weaker second candidate: argued, semantically d
 
 **Two ledger citations were written without opening the file, and both are wrong.**
 
-Row 312 (rung 3) cites `appendices/grammars/concrete-syntax.tex:1125-1128` for "both spellings" of a mutable variable declaration. Line 1125 is the **`LocalVarDecl`** production; the top-level `VarDecl` production is at `concrete-syntax.tex:346`. The local form is exactly the one that already worked and whose absence at top level was the whole rung, so the citation points at the wrong side of the distinction the rung was about. Its companion, "`basic/declarations.tex` (top-level declarations and their initialization order)" in row 313, is loose in the same way: the four occurrences of "initializ" in that 635-line file (`:26`, `:285`, `:288`, `:574`) are about local variables. Rung 3's four agents made zero `Specification/` accesses.
+R-312 (rung 3) cites `appendices/grammars/concrete-syntax.tex:1125-1128` for "both spellings" of a mutable variable declaration. Line 1125 is the **`LocalVarDecl`** production; the top-level `VarDecl` production is at `concrete-syntax.tex:346`. The local form is exactly the one that already worked and whose absence at top level was the whole rung, so the citation points at the wrong side of the distinction the rung was about. Its companion, "`basic/declarations.tex` (top-level declarations and their initialization order)" in R-313, is loose in the same way: the four occurrences of "initializ" in that 635-line file (`:26`, `:285`, `:288`, `:574`) are about local variables. Rung 3's four agents made zero `Specification/` accesses.
 
-Row 317's citation was first written as `basic/literals.tex`, a path that does not exist in the tree, and was corrected to `basic/expressions/literals.tex:83-85` in the same session only after the repair agent grepped for it (`rung6:repair`, two successive `python3` rewrites of the row with a `grep -n "value of the numeral"` between them). Rung 4 did the same thing in miniature: it wrote row 315 citing `basic/operators.tex` and then `sed -i`'d it to `basic/conversions-coercions.tex`.
+R-317's citation was first written as `basic/literals.tex`, a path that does not exist in the tree, and was corrected to `basic/expressions/literals.tex:83-85` in the same session only after the repair agent grepped for it (`rung6:repair`, two successive `python3` rewrites of the row with a `grep -n "value of the numeral"` between them). Rung 4 did the same thing in miniature: it wrote R-315 citing `basic/operators.tex` and then `sed -i`'d it to `basic/conversions-coercions.tex`.
 
 Three mis-citations written, two corrected within the session, one still in the ledger. All three would have been caught by the same one-line rule: open every line you cite.
 
@@ -162,7 +162,7 @@ Whether `Specification/basic/declarations.tex` or another chapter does state an 
 
 ## Forks this survey does not take
 
-Whether the ledger's spec-citation column should be retrofitted for the rows the climb wrote with unopened citations (312, 313) — correcting row 312's `concrete-syntax.tex:1125-1128` to `:346` is a one-line edit, but the ledger's rule is that rows are never re-kinded and this is Pavol's file.
+Whether the ledger's spec-citation column should be retrofitted for the rows the climb wrote with unopened citations (312, 313) — correcting R-312's `concrete-syntax.tex:1125-1128` to `:346` is a one-line edit, but the ledger's rule is that rows are never re-kinded and this is Pavol's file.
 
 Whether the asymmetry rung 1 left in `TypeWellFormedChecker.scala` — `SFunctionalRef` narrowed, `SMethodInvocation` and `SOverloading` unchanged — should be closed in either direction, which is a checker decision and not a rung.
 

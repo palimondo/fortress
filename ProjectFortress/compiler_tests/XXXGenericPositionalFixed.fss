@@ -1,4 +1,4 @@
-(* A Fixed[Red] held as a Tag[Blue] gets the declaration on Fixed, whose parameter the value fixes at Red; ledger row 499. *)
+(* A Fixed[Red] held as a Tag[Blue] gets the declaration on Fixed, whose parameter the value fixes at Red; ledger R-499. *)
 component XXXGenericPositionalFixed
 export Executable
 

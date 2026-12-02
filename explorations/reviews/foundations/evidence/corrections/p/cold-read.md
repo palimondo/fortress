@@ -94,7 +94,7 @@ The curator's concern is that specialised code runs fast, not the mechanism that
 - The team's export check refused a component trait that omitted a member of its api's trait.
 - By P-26, that later practice wins over the interpreter's library, which was written earlier for walk and omits some.
 - The specification asks for declarations only of fields and non-abstract methods, so the decision rests on the team's later work alone.
-- If the declaration is missing, a compiled client's call dies with `NoSuchMethodError` (ledger row 816).
+- If the declaration is missing, a compiled client's call dies with `NoSuchMethodError` (ledger R-816).
 
 **Applies:** Every component that exports an api with `abstract` members, in the one library and elsewhere. It concerns the compiled path: the export check, the checker, and the run-time failure.
 
@@ -111,4 +111,4 @@ The curator's concern is that specialised code runs fast, not the mechanism that
 - "by P-26 ... that way wins over the interpreter's library": P-26 is about later positions against the specification's early text, or "unfinished text". The entry applies it to a conflict between two of the team's libraries, and I cannot tell which clause of P-26 covers that. Unclear wording.
 - "with a body or without one": `library.md` says to write `abstract` in the api on each member that the component leaves without a body. That suggests a member with a body should not be `abstract` in the api. The entry allows a body. A slight tension, from unclear wording or a gap between the record and the skill.
 - "The specification's export rule asks a declaration only for ... so the decision rests on the team's later work alone": I cannot tell whether the specification is then to be revised to require these declarations (P-26's "the specification is revised"), or left as it is. Unclear wording.
-- "row 816": it is not called a ledger row, but the skill's `compiler.md` cites ledger row 816 for the same trap. Resolved from the skill.
+- "R-816": it is not called a ledger row, but the skill's `compiler.md` cites ledger R-816 for the same trap. Resolved from the skill.

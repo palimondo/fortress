@@ -1,6 +1,6 @@
 # Questions for the prober, chunk c1
 
-## Row 772: what does the compiled path infer for a trait's generic method on a `ZZ32` and an `RR64`, since `1bc0a9083`?
+## R-772: what does the compiled path infer for a trait's generic method on a `ZZ32` and an `RR64`, since `1bc0a9083`?
 
 The row says `Box[\Object\]`, with the `ZZ32` unconverted, measured at `5dd54b64b`. Since then `1bc0a9083` (2026-10-30) bounds a type parameter declared without a bound by `Any` under `fortress compile`. `wrap[\T\]` has no bound, so the inferred instance may now be `Box[\Any\]`, or something else; the row's exact value may be stale. The program of the row's probe (`CompRowProbe.fss`) was never committed, so this one rebuilds it from `ProjectFortress/tests/TraitGenericMethodInference.fss` and `explorations/perf-probes/trait-generic-method-inference/REPORT.md`, section 7.
 
@@ -54,4 +54,4 @@ Outcomes:
 
 ## `XXX` tests I believe now pass
 
-None. (Rows 188 and 283 carry no `XXX` test; their functional-form values are asserted by `ProjectFortress/tests/NativeHelperFamilyFloatWalk.fss:240` and `NativeHelperFamilyIntegersWalk.fss:71`, both plain tests.)
+None. (R-188 and R-283 carry no `XXX` test; their functional-form values are asserted by `ProjectFortress/tests/NativeHelperFamilyFloatWalk.fss:240` and `NativeHelperFamilyIntegersWalk.fss:71`, both plain tests.)

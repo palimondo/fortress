@@ -37,17 +37,17 @@ Source: `explorations/coordinator/positions-audit/full/evidence/rewritten-c5.txt
 
 ## P-152: exclusion between generic declarations, over the whole parameter type
 
-1. **What it tells me to do.** When checking overloads between generic declarations, decide exclusion over the whole parameter type (existential reduction), not one parameter at a time, in both walk and the compiled checker. A pair that excludes only because a shared static parameter would have to take two values is valid wherever the overloading rules then hold. Still open: pairs where one declaration has a `where` clause (row 787), and object types over a static parameter (row 788).
-2. **What it decides, and why.** It decides that both paths read exclusion as the specification and the type group's 2011 paper do, closing rows 740 and 741.
+1. **What it tells me to do.** When checking overloads between generic declarations, decide exclusion over the whole parameter type (existential reduction), not one parameter at a time, in both walk and the compiled checker. A pair that excludes only because a shared static parameter would have to take two values is valid wherever the overloading rules then hold. Still open: pairs where one declaration has a `where` clause (R-787), and object types over a static parameter (R-788).
+2. **What it decides, and why.** It decides that both paths read exclusion as the specification and the type group's 2011 paper do, closing R-740 and R-741.
 3. **What is unclear.**
    - "exclude each other only together, through a shared parameter that fixes one static argument" is hard to parse without an example. I take "shared parameter" to mean a static parameter that occurs in several positions (as in `f[\T\](T, T)` against `f(ZZ32, String)`), but it could also mean a value parameter.
    - "valid where the declared domains meet the overloading rules": is "where" a condition ("if") or a place? And which overloading rules are meant?
    - "walk loads the program that it refused after climb batch 16": did walk start refusing the program after batch 16, or will it load the program after batch 16? The phrase can attach to either verb. The entry also does not say which program.
-   - "Walk and the compiled checker both change": done or still to do? Only rows 787 and 788 are listed as still to build, which suggests the main change is in, but the present tense leaves it open.
+   - "Walk and the compiled checker both change": done or still to do? Only R-787 and R-788 are listed as still to build, which suggests the main change is in, but the present tense leaves it open.
 
 ## P-154: lists compare only totally ordered elements
 
-1. **What it tells me to do.** On the checker, give a list `<` only when its element type is totally ordered, so a list of floats or of `QQ` has no `<`. Do not add a lexicographic trait for partially ordered elements. Still to do: walk's half (row 774), and revision notes at the two specification sentences that say every list is ordered.
+1. **What it tells me to do.** On the checker, give a list `<` only when its element type is totally ordered, so a list of floats or of `QQ` has no `<`. Do not add a lexicographic trait for partially ordered elements. Still to do: walk's half (R-774), and revision notes at the two specification sentences that say every list is ordered.
 2. **What it decides, and why.** It decides that lists order lexicographically only over total orders, because the team's later library bounds both lexicographic traits that way and the case affects neither the distance nor microGPT.
 3. **What is unclear.**
    - "while a pair of floats is ordered" sits oddly against the rest. Why may a pair of floats be ordered when a list of floats may not? Ordered how: lexicographically, componentwise, partially, totally? If a pair is lexicographic over partially ordered floats, that seems to contradict the refusal to add a lexicographic trait for partially ordered elements.
@@ -59,7 +59,7 @@ Source: `explorations/coordinator/positions-audit/full/evidence/rewritten-c5.txt
 
 ## P-155: overloading checks for symbolic operators before the switch-over
 
-1. **What it tells me to do.** Make the compiled checker's overloading check cover `+`, `^`, `||`, subscripts and every other symbolic operator, by the same rules as any function, so that the switch-over's zero count is real. Every design question this raises goes to the decision-maker, with the probe's measurement, before its rung is built. The check and its rungs are not built yet (row 584; PLAN items 38 and 59).
+1. **What it tells me to do.** Make the compiled checker's overloading check cover `+`, `^`, `||`, subscripts and every other symbolic operator, by the same rules as any function, so that the switch-over's zero count is real. Every design question this raises goes to the decision-maker, with the probe's measurement, before its rung is built. The check and its rungs are not built yet (R-584; PLAN items 38 and 59).
 2. **What it decides, and why.** It decides to end the operator skip before the switch-over, because the skip is a known gap rather than a rule, and an unchecked zero hides errors.
 3. **What is unclear.**
    - "brought to him": "him" has no antecedent in the entry. I assume the curator, but the entry never says so.
@@ -76,7 +76,7 @@ Source: `explorations/coordinator/positions-audit/full/evidence/rewritten-c5.txt
 
 ## P-68: `floor` and `ceiling` against the bracket forms
 
-1. **What it tells me to do.** `floor` and `ceiling` on float types return a float. The bracket forms ⌊x⌋ and ⌈x⌉, and `round` and `truncate`, return unbounded ℤ. Tidy the library's `truncate` and `round` to match. A library rung after the switch-over is still to come (row 330); it starts by counting the interpreter tests whose output changes.
+1. **What it tells me to do.** `floor` and `ceiling` on float types return a float. The bracket forms ⌊x⌋ and ⌈x⌉, and `round` and `truncate`, return unbounded ℤ. Tidy the library's `truncate` and `round` to match. A library rung after the switch-over is still to come (R-330); it starts by counting the interpreter tests whose output changes.
 2. **What it decides, and why.** It decides the result types of the rounding family. The entry gives no reason.
 3. **What is unclear.**
    - The named `floor` and the bracket ⌊x⌋ now return different types. A reader could easily take them as one operation, so the split deserves a sentence confirming it is intended.
@@ -96,7 +96,7 @@ Source: `explorations/coordinator/positions-audit/full/evidence/rewritten-c5.txt
 
 ## P-70: `GCD` and `LCM`
 
-1. **What it tells me to do.** `GCD` and `LCM` return nonnegative results on both paths, and `LCM` raises an overflow error when the result does not fit. This is built, except for compiled `NN32` and `NN64`, which get both operators at the switch-over (row 442).
+1. **What it tells me to do.** `GCD` and `LCM` return nonnegative results on both paths, and `LCM` raises an overflow error when the result does not fit. This is built, except for compiled `NN32` and `NN64`, which get both operators at the switch-over (R-442).
 2. **What it decides, and why.** It decides the sign of the results and the overflow behavior, because the specification says so.
 3. **What is unclear.**
    - What should `GCD` do when its nonnegative result does not fit, for instance `GCD(minimum ZZ32, 0)` = 2^31? Only `LCM` is said to raise.

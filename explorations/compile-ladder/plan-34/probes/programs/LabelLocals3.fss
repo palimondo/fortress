@@ -1,4 +1,4 @@
-(* Row 1078's shape, simplestRationalBetween's, copied with ZZ32 for QQ and an if for the typecase: against the prelude it compiles, verifies and prints 12 twice. *)
+(* R-1078's shape, simplestRationalBetween's, copied with ZZ32 for QQ and an if for the typecase: against the prelude it compiles, verifies and prints 12 twice. *)
 component LabelLocals3
 export Executable
 pick(a: ZZ32, b: ZZ32): ZZ32 = label done

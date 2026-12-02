@@ -31,8 +31,8 @@ The branch already held both files, at `967e595ca`. So the brief's two `journal-
 
    Both stage drivers call `Shell.useInterpreterLibraries()` before they parse (`explorations/coordinator/tools/checker-count/WorldFlip.java:41`, `tools/distance/DistanceMulti.java:48`). So the parse-time reading in `transfer` is the one-library reading (`NamingCzar.java:368-372`, `:493-504`). On the merged tree, that leaves rung S's four transfer strings (`signed` twice, `codePoint`, `char`) without a second transfer, by reading `:182`. The gate's stages measure it.
 4. **The library's way.** The worker found the team's device, the six transfers composed around each helper (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:768`, `:815`, `:1112`, `:1065`), and the rewrite writes that composition. No device was invented. The sibling sites of the repaired defect have homes:
-   - `REM` and `MOD` by zero on `NN32`, `NN64` and `ZZ`: row 848, rewritten, with `XXXNN32RemainderByZeroWalk`;
-   - those on `ZZ32` and `ZZ64`: rung Z's row 336, still on glue at `NN32.java:137-141`, `:164-168`, `UnsignedLong.java:138-142`, `:164-168` and `BigNum.java:166`, `:205`, lines I opened.
+   - `REM` and `MOD` by zero on `NN32`, `NN64` and `ZZ`: R-848, rewritten, with `XXXNN32RemainderByZeroWalk`;
+   - those on `ZZ32` and `ZZ64`: rung Z's R-336, still on glue at `NN32.java:137-141`, `:164-168`, `UnsignedLong.java:138-142`, `:164-168` and `BigNum.java:166`, `:205`, lines I opened.
 5. **The tests.**
    - The guards call every one of the 20, 17 and 39 bindings, at the brief's values. I counted the 23 predicates of `NativeHelperFamilyCharWalk.fss` against `FortressBuiltin.fss:671-716`.
    - Each file has one comment line, and its name is its topic.
@@ -41,22 +41,22 @@ The branch already held both files, at `967e595ca`. So the brief's two `journal-
    - The pair has the skill's form: `tests=XXX…` with `link` in `NN64WrappingNegationHelperCompiledLink.test`, and `run` with `run_out_contains=REACHED` in `XXXNN64WrappingNegationHelperCompiled.test`. The program prints 'REACHED', then fails at the defect's assertion, 'FAIL:  the wraparound negation of the NN64 1 is 2^64-1'.
 6. **My own programs**, below.
 7. **The homes**:
-   - the `DIV` half of row 848: home 1, repaired;
+   - the `DIV` half of R-848: home 1, repaired;
    - its rest: home 2;
-   - row 860: home 2;
-   - Row 872: home 3, with a pin and a row draft that passes the template.
+   - R-860: home 2;
+   - R-872: home 3, with a pin and a row draft that passes the template.
 
    My programs measured no defect of the rung. One is a property of the device, which I report as the failure mode below.
 8. **The ledger.**
-   - `ledger.py find --cites BuiltinPrimitiveRewriter.java` gives row 849 only (varargs, untouched).
-   - `ledger-find` for supplementary, surrogate, transfer and "Char asString" finds nothing, so row 872 is new.
-   - "NN32 helper" gives rows 521, 848 and 855. The rung touches 848's text only; 521 and 855 are rung K's.
-   - Row 860's rewrite keeps its claim and moves its walk run into the reproducer's compiled pair.
-   - Row 848's notes cite lines I opened, each saying what the row says.
+   - `ledger.py find --cites BuiltinPrimitiveRewriter.java` gives R-849 only (varargs, untouched).
+   - `ledger-find` for supplementary, surrogate, transfer and "Char asString" finds nothing, so R-872 is new.
+   - "NN32 helper" gives R-521, R-848 and R-855. The rung touches 848's text only; 521 and 855 are rung K's.
+   - R-860's rewrite keeps its claim and moves its walk run into the reproducer's compiled pair.
+   - R-848's notes cite lines I opened, each saying what the row says.
 9. **The report.**
    - Its five provenance lines: I opened `hard-set.md:8`, `NativeHelperTransferCompiled.fss:5`, `opr-overview.tex:164-165`, `CompilerBuiltin.fss:768` and the rewrite's lines, and each says what is claimed.
    - The counts: `git diff --numstat` gives '95 12' for the rewrite. `grep -c 'builtinPrimitive("com.sun.fortress.nativeHelpers\.'` gives 36 and 61 on the head, 19 and 2 on the base, so 97 of 449. The suites are 1348, 86 and 263, and 182+167+179+173 = 701, against the gate's 1338, 86, 263 and 694 (`climb-batch-23/gate/summary.txt:2-3`, `:55`, `:57-60`).
-   - The sentences made false: `changes.tex:4466`, `:4472` and `:4484-4488`; row 848; F-298, F-299 and F-32; `compiler.md:85`; `CLIMB-BATCH-24.md:431`. I found no other. `interpreter.md`'s "Natives", F-24 and `FortressBuiltin.fsi:19` stay true. F-24 only grows: corrected below.
+   - The sentences made false: `changes.tex:4466`, `:4472` and `:4484-4488`; R-848; F-298, F-299 and F-32; `compiler.md:85`; `CLIMB-BATCH-24.md:431`. I found no other. `interpreter.md`'s "Natives", F-24 and `FortressBuiltin.fsi:19` stay true. F-24 only grows: corrected below.
    - The suites: `ant testQuick` 'BUILD SUCCESSFUL' and `ant testSystem` 'BUILD SUCCESSFUL', on the edit's code, after its last change.
    - The commits are c4424fd10's code: the `.fss` test written at 11:33 is in testSystem's 701.
 10. **Competing names.** I searched for each of the 15 component and test names the rung adds, in `ProjectFortress/src`, every `ProjectFortress/*tests*` folder, `test_library` and `Library`. Each is declared once, and none clashes with a test of the six sibling rungs (`git diff --name-only` of each). The rewrite's new methods `alias`, `simpleName`, `transfer` and `soleMethod` are private.
@@ -142,7 +142,7 @@ These are record text only, so no test or suite applies. My commits change no co
 
 ## Where I differ from the worker, not fixed
 
-- Decision 6 (row 872 at home 3): the row's spec cell says "silent". The specification does say that a character literal "evaluates to a value of type \TYP{Char}, which represents an abstract Unicode character" (`Specification/basic/lexical-structure.tex:816-817`), and that a string is "a sequence of \unicode\ characters" (`expressions/literals.tex:57-58`). It names no `asString` of `Char`, so I leave the worker's home. The curator may read the two sentences as settling it, which would make the row home 2.
+- Decision 6 (R-872 at home 3): the row's spec cell says "silent". The specification does say that a character literal "evaluates to a value of type \TYP{Char}, which represents an abstract Unicode character" (`Specification/basic/lexical-structure.tex:816-817`), and that a string is "a sequence of \unicode\ characters" (`expressions/literals.tex:57-58`). It names no `asString` of `Char`, so I leave the worker's home. The curator may read the two sentences as settling it, which would make the row home 2.
 - The worker's question on `CLIMB-BATCH-24.md:431` stands as it put it, with its default.
 
 ## Points to report

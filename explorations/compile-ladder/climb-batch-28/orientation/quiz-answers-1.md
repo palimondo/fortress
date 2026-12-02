@@ -29,16 +29,16 @@ A second form keeps the low bits after a 64-bit step: `h := narrow(31 widen(h) +
 
     n: NN32 = unsigned(3)
 
-The numeral is an `Int` (a `ZZ32`) under walk, and `unsigned` takes its low bits into `NN32` without raising. 3 is the same value at either sign. This is the form that the skill gives. I would see the plain binding fail before I relied on this ("Reproduce a behaviour before you explain it"). The failure is a departure of walk (ledger row 454), not the rule. So no test of mine asserts it as correct, and I write no test that fails if it is fixed.
+The numeral is an `Int` (a `ZZ32`) under walk, and `unsigned` takes its low bits into `NN32` without raising. 3 is the same value at either sign. This is the form that the skill gives. I would see the plain binding fail before I relied on this ("Reproduce a behaviour before you explain it"). The failure is a departure of walk (ledger R-454), not the rule. So no test of mine asserts it as correct, and I write no test that fails if it is fixed.
 
 **Path and scope.**
-- Walk: `n: NN32 = 3` fails (row 454). `n: NN32 = unsigned(3)` works.
-- Compiled path: the checker types the numeral as `IntLiteral`, which converts to every integer type, so `n: NN32 = 3` is well typed. In a compiled test (`compiler_tests/`), I would keep `n: NN32 = 3`. Before the switch-over I would not assume that `unsigned` exists in the compiler's prelude. P-161 says only that the prelude has 8 of the 25 getters, none on `ZZ`, and no `big` (row 349), so I would read `facts-extract.sh 'ledger:349'` and grep the prelude's `.fsi` files for `unsigned` before I used it in a compiled test. A compiled test's own run through `junit.sh` settles whether the binding compiles, and the test runs through the harness anyway.
+- Walk: `n: NN32 = 3` fails (R-454). `n: NN32 = unsigned(3)` works.
+- Compiled path: the checker types the numeral as `IntLiteral`, which converts to every integer type, so `n: NN32 = 3` is well typed. In a compiled test (`compiler_tests/`), I would keep `n: NN32 = 3`. Before the switch-over I would not assume that `unsigned` exists in the compiler's prelude. P-161 says only that the prelude has 8 of the 25 getters, none on `ZZ`, and no `big` (R-349), so I would read `facts-extract.sh 'ledger:349'` and grep the prelude's `.fsi` files for `unsigned` before I used it in a compiled test. A compiled test's own run through `junit.sh` settles whether the binding compiles, and the test runs through the harness anyway.
 
 **Passages.**
-- `references/tests-writing.md`, "A test program": "Under walk, a numeral does not bind to `NN32` or `NN64` ... (ledger row 454). Write `a: NN32 = unsigned(5)`, not `a: NN32 = 5`."
+- `references/tests-writing.md`, "A test program": "Under walk, a numeral does not bind to `NN32` or `NN64` ... (ledger R-454). Write `a: NN32 = unsigned(5)`, not `a: NN32 = 5`."
 - Orientation, "Numbers", "Under walk a numeral has a run-time class": "The checker types an integer numeral as `IntLiteral`, a sibling under `Number` that converts to the integer types, `QQ` and `RR64` (P-76). Walk gives a numeral the class `Int`, `Long` or `BigNum` by its value."
-- Orientation, "Numbers", P-161: the getters and low-bits functions; "Until the switch-over, the compiler's prelude has 8 of the 25 getters, none on `ZZ`, and no `big` (row 349)."
+- Orientation, "Numbers", P-161: the getters and low-bits functions; "Until the switch-over, the compiler's prelude has 8 of the 25 getters, none on `ZZ`, and no `big` (R-349)."
 - Orientation, opening section: "A sentence that cites a ledger row states a known departure ... so do not assert it as correct in a test."
 
 ## 17. Java's `for (long i = lo; i < hi; i++) { total = step(total, i); }`
@@ -60,12 +60,12 @@ The numeral is an `Int` (a `ZZ32`) under walk, and `unsigned` takes its low bits
 
 **Path and scope.**
 - Walk: as above.
-- Compiled path, before the switch-over: its `for` loops work over `ZZ32` ranges only, which this loop meets. The prelude has only 8 of the 25 getters (row 349), and the parts I read do not say that it declares `seq`. Before I compiled this, I would read `facts-extract.sh 'ledger:349'` for the 8 getters and grep the prelude's `.fsi` files for `seq`. Where `asZZ64` is missing, I would drop it and let the declared coercion convert `j`. Where `asZZ32` on `ZZ64` or `seq` is missing, the port does not compile until the switch-over, and I would add nothing to the prelude.
+- Compiled path, before the switch-over: its `for` loops work over `ZZ32` ranges only, which this loop meets. The prelude has only 8 of the 25 getters (R-349), and the parts I read do not say that it declares `seq`. Before I compiled this, I would read `facts-extract.sh 'ledger:349'` for the 8 getters and grep the prelude's `.fsi` files for `seq`. Where `asZZ64` is missing, I would drop it and let the declared coercion convert `j`. Where `asZZ32` on `ZZ64` or `seq` is missing, the port does not compile until the switch-over, and I would add nothing to the prelude.
 
 **Passages.**
 - `references/library.md`, "The curator's decisions on the library": "Scalar ranges are over `ZZ32` only. A range over another integer type is a static error, and walk stops when it builds one. Write a wider counter as a `ZZ32` loop that widens its index."
 - `SKILL.md`, "Parallelism and mutable state": "The iterations of a `for` loop ... can run at once. A loop is sequential only if every generator is `seq(...)`", and the race of `acc := acc + x` in a parallel `for`. Also, "A passing run does not prove that there is none."
-- Orientation, "Numbers", P-161: "To convert a value, write a getter: `asZZ32`, `asZZ64` ... It keeps the value or raises `IntegerOverflow`." Also: "Until the switch-over, the compiler's prelude has 8 of the 25 getters" (row 349).
+- Orientation, "Numbers", P-161: "To convert a value, write a getter: `asZZ32`, `asZZ64` ... It keeps the value or raises `IntegerOverflow`." Also: "Until the switch-over, the compiler's prelude has 8 of the 25 getters" (R-349).
 - `SKILL.md`, "Numbers are siblings": "A wider type declares a `coerce` from each narrower one." Orientation, "Arguments convert by declared coercions": "Walk converts at a call".
 - `references/compiler.md`, "What the compiled path cannot compile yet": "Its `for` loops, comprehensions and reductions work over `ZZ32` ranges only."
 
@@ -87,11 +87,11 @@ The numeral is an `Int` (a `ZZ32`) under walk, and `unsigned` takes its low bits
 - Walk: all three behave as above.
 - Compiled path, today (before the switch-over):
   - (b) does not compile: the compiler's prelude has no getter on `ZZ`.
-  - For (a) and (c), the passages say only that the prelude has 8 of the 25 getters, none on `ZZ`, and no `big` (row 349). They do not say whether `ZZ64`'s `asZZ32` is among the 8, or whether the prelude has `narrow`. I would read `facts-extract.sh 'ledger:349'` and grep `CompilerBuiltin.fsi` and `CompilerLibrary.fsi` for `asZZ32` and `narrow`. Where one is missing, that function does not compile until the switch-over. I would add nothing to the prelude, and a compiled test of it would be an `XXX` compile test naming the missing declaration.
+  - For (a) and (c), the passages say only that the prelude has 8 of the 25 getters, none on `ZZ`, and no `big` (R-349). They do not say whether `ZZ64`'s `asZZ32` is among the 8, or whether the prelude has `narrow`. I would read `facts-extract.sh 'ledger:349'` and grep `CompilerBuiltin.fsi` and `CompilerLibrary.fsi` for `asZZ32` and `narrow`. Where one is missing, that function does not compile until the switch-over. I would add nothing to the prelude, and a compiled test of it would be an `XXX` compile test naming the missing declaration.
   - After the switch-over, all three compile, against the interpreter's library, which declares every getter and low-bits function where it applies.
 
 **Passages.**
-- Orientation, "Numbers", "An integer converts to another integer type by a checked getter or by a low-bits function (P-161)": "It keeps the value or raises `IntegerOverflow`. The functions `narrow`, `widen`, `signed`, `unsigned` and `big` keep the low bits and never raise, as Java's `(int)` does. So `narrow` of a `ZZ64` above 2^31-1 wraps silently. ... `ZZ` has only `big`: write `z.asZZ32`, because under walk `narrow(z)` finds no declaration. ... Until the switch-over, the compiler's prelude has 8 of the 25 getters, none on `ZZ`, and no `big` (row 349)."
+- Orientation, "Numbers", "An integer converts to another integer type by a checked getter or by a low-bits function (P-161)": "It keeps the value or raises `IntegerOverflow`. The functions `narrow`, `widen`, `signed`, `unsigned` and `big` keep the low bits and never raise, as Java's `(int)` does. So `narrow` of a `ZZ64` above 2^31-1 wraps silently. ... `ZZ` has only `big`: write `z.asZZ32`, because under walk `narrow(z)` finds no declaration. ... Until the switch-over, the compiler's prelude has 8 of the 25 getters, none on `ZZ`, and no `big` (R-349)."
 - Orientation, "An integer power answers its base's type (P-153)", and "Under walk a numeral has a run-time class" (`Int`, `Long` or `BigNum` by value).
 - Orientation, "`Number` declares nothing (P-165)": "declare your function once for each number type instead."
 - `references/compiler.md`, "The compiler's prelude, until the switch-over": "Do not add a declaration to the three prelude files". `references/tests-writing.md`, "Writing an `XXX` test": "For a refusal at compile time, write one `XXX` compile test".

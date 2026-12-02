@@ -20,7 +20,7 @@ epsRms: RR64 = 10.0^(-5)
 beta1: RR64 = 0.85
 ```
 
-Note: one declaration per line, fourteen in all (the four above and ten more of the same shape); a strand assignment has no Fortress form, and the interpreter binds a top-level array literal as a tuple (ledger row 142).
+Note: one declaration per line, fourteen in all (the four above and ten more of the same shape); a strand assignment has no Fortress form, and the interpreter binds a top-level array literal as a tuple (ledger R-142).
 
 ## 2. RMS normalisation of a vector
 
@@ -46,7 +46,7 @@ Fortress:
 sm(z: Array[\RR64,ZZ32\]): Array[\RR64,ZZ32\] = do e = exp(z - (BIG MAX[t <- z] t)); e / (SUM e) end
 ```
 
-Note: `SUM e` is the library's reduction over an array; `BIG MAX` has no prefix form over an array (ledger row 102), so its generator is written.
+Note: `SUM e` is the library's reduction over an array; `BIG MAX` has no prefix form over an array (ledger R-102), so its generator is written.
 
 ## 4. The causal mask
 
@@ -145,7 +145,7 @@ Fortress:
 corpus: Corpus = loadCorpus(corpusPath, blockSize, bosId)
 ```
 
-Note: `loadCorpus` (`FlatData`, five lines) fills a (documents × 17) integer matrix with BOS and interns the characters; the `Corpus` object carries the matrix, the lengths and the key functions of row 11.
+Note: `loadCorpus` (`FlatData`, five lines) fills a (documents × 17) integer matrix with BOS and interns the characters; the `Corpus` object carries the matrix, the lengths and the key functions of R-11.
 
 ## 11. The keys of a batch
 
@@ -197,7 +197,7 @@ Fortress:
 xp = rows(rmsn, x); x1 = rows(rmsn, xp)
 ```
 
-Note: `rows(f, m)` is the vocabulary's `⍤1`: `f` on every row, stacked; `rmsn` is the vector function of row 2, written once.
+Note: `rows(f, m)` is the vocabulary's `⍤1`: `f` on every row, stacked; `rmsn` is the vector function of R-2, written once.
 
 ## 15. Queries, keys, values
 
@@ -223,7 +223,7 @@ Fortress:
 heads(f, a, b) = cells(f, a, b, blockSize, nHead)
 ```
 
-Note: no data moves. The Dyalog's rank-4 array with axes permuted is, in the flat layout, a matrix whose per-head cells are 16 × 4 blocks; `heads` (`cells` in the vocabulary, seven lines) applies a function to the (document, head) cells of its arguments and lays the results out the same way, so `Qh Kh Vh` never exist as values and the `u` of row 25 is the identity.
+Note: no data moves. The Dyalog's rank-4 array with axes permuted is, in the flat layout, a matrix whose per-head cells are 16 × 4 blocks; `heads` (`cells` in the vocabulary, seven lines) applies a function to the (document, head) cells of its arguments and lays the results out the same way, so `Qh Kh Vh` never exist as values and the `u` of R-25 is the identity.
 
 ## 17. Attention weights
 
@@ -288,7 +288,7 @@ Fortress:
 dL = rows(fn (w, r) => w r, vm / nv, pr - onehot(tg, vocabSize)); gLM = (dL^T) x4; dX4 = dL lm
 ```
 
-Note: the `×⍤0 1` is the rank-0-1 form of `rows`: each row scaled by its element of the vector, the lambda being the scalar product because an operator cannot be passed as a function value (ledger row 165); `onehot` is the vocabulary's `∘.=⍳`.
+Note: the `×⍤0 1` is the rank-0-1 form of `rows`: each row scaled by its element of the vector, the lambda being the scalar product because an operator cannot be passed as a function value (ledger R-165); `onehot` is the vocabulary's `∘.=⍳`.
 
 ## 22. Backward: the MLP
 
@@ -314,7 +314,7 @@ Fortress:
 dX2 = dX4 + rows(rmsnB, dX3, x2); gWO = (dX2^T) hc; dH = dX2 wo
 ```
 
-Note: the dyadic `rows` is the `rmsn_b⍤1`; the Dyalog re-heads `dH` with `h`, the Fortress does not need to (row 16).
+Note: the dyadic `rows` is the `rmsn_b⍤1`; the Dyalog re-heads `dH` with `h`, the Fortress does not need to (R-16).
 
 ## 24. Backward: attention, values and scores
 
@@ -380,7 +380,7 @@ Fortress:
 yi = onehot(ids, vocabSize); yp = onehot(pos, blockSize); gWTE = (yi^T) dX; gWPE = (yp^T) dX
 ```
 
-Note: the one-hots are bound first because a call cannot be followed by a postfix operator, even in parentheses (ledger rows 4 and 144, sharpened in ledger row 158).
+Note: the one-hots are bound first because a call cannot be followed by a postfix operator, even in parentheses (ledger R-4 and R-144, sharpened in ledger R-158).
 
 ## 29. The step's result
 

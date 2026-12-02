@@ -1,4 +1,4 @@
-# Rung P of climb batch 34: the judge's ruling (row 818)
+# Rung P of climb batch 34: the judge's ruling (R-818)
 
 One launch of the judge ruled the rung. It ran no build and no test. It read the briefing extract, the contested commit `d2dad41bfb`, `REPORT.md`, `SKEPTIC.md`, `record.md`, and the passages and code cited below. Head ruled on: `2d91b7b6e1`, the skeptic's verdict.
 
@@ -35,7 +35,7 @@ A call that the base refused thus compiled to a value that the specification, fo
 
 **Why refusing is the right repair.**
 
-1. *The record gives forms not built a refusal.* For row 818's forms that the batch does not build, fork P2's default is "a program that writes one gets the code generator's refusal, as today" (`CLIMB-BATCH-34.md:398`). P2 does not list this form, because nobody had met it. Its rule still covers it: a form that the rung does not build correctly gets the base's refusal and an expected failure.
+1. *The record gives forms not built a refusal.* For R-818's forms that the batch does not build, fork P2's default is "a program that writes one gets the code generator's refusal, as today" (`CLIMB-BATCH-34.md:398`). P2 does not list this form, because nobody had met it. Its rule still covers it: a form that the rung does not build correctly gets the base's refusal and an expected failure.
 2. *The worker refused the same mechanism elsewhere.* The worker's Decision 1 (`REPORT.md`, "Decisions") leaves the partial form at a functional method refused (`CodeGen.java:7274`, kept from the base's `:7264`). Its reason is that the bodies "are a trait's static springboard methods that `OverloadSet` emits no arm for". The fix applies that reason to the one emission path that Decision 1 overlooked, where a functional method is a member of the overload set of a top-level function.
 3. *The code generator already refuses in this case.* `forMethodInvocation` refuses a partial assumption at a dotted call for this same cause: `throw sayWhat(x, ASSUMPTION_PARTIAL_CALL); // the receiver dispatches too` (`CodeGen.java:7537`, from the base's `:7447`). The fix (`CodeGen.java:7351-7352`) is that refusal, with that message, in the third branch of `partiallyAssumedCall`.
 4. *The mission does not need the form.* `String`'s two calls (`Library/String.fss:67`, `:69`) assume `String` at `s1`. Of the two declarations (`:53`, `:61`), only `(s1: String, s2: String)` takes `String` at `s1`. So the call reaches one declaration and takes the first branch (`CodeGen.java:7346-7347`), and the fix's loop never runs. The skeptic compiled `String` under the selector on `6a56a39123`, the head after the fix: 'compile exit=0' and `String.jar` of 84,833 bytes, the same as on the worker's head (`SKEPTIC.md`, "Finding 1").
@@ -45,7 +45,7 @@ A call that the base refused thus compiled to a value that the specification, fo
 **Which claims were right.**
 
 - **The skeptic** is right on each point: the wrong value and its cause (`OverloadSet.java:2337`, `:2523`), the specification's answer (`type-annotation.tex:45-48`), fork P1 (`CLIMB-BATCH-34.md:397`), and P2's default (`:398`).
-- The skeptic's own limit is also right: the refusal is wider than it needs to be. Where an object declares the method only once, its springboard reaches the body directly (`SKEPTIC.md`, "What was checked", item 11). That breadth fails with an error, not a wrong value. Row 818's new line in `record.md` records it ("a dispatch holding a functional method").
+- The skeptic's own limit is also right: the refusal is wider than it needs to be. Where an object declares the method only once, its springboard reaches the body directly (`SKEPTIC.md`, "What was checked", item 11). That breadth fails with an error, not a wrong value. R-818's new line in `record.md` records it ("a dispatch holding a functional method").
 - **The worker's argument** is right that its stated scope covers only "the partial call of an overloaded function or operator of the component" (`REPORT.md`, "Decisions", 1). It is wrong that the scope therefore lets this form compile:
   - The form is in the scope. The call is a call of a top-level overloaded function, `pick`, whose resolved declaration is the top-level `pick(Named, Named)`.
   - What the scope did not consider is the emission for a functional method among the reached members. For that, the worker's own reason in Decision 1 gives a refusal.
@@ -53,11 +53,11 @@ A call that the base refused thus compiled to a value that the specification, fo
 
 ## What lands
 
-The branch as it stands: `e9b92aad8d`, `a95eb01926`, `b6e00326be`, `d2dad41bfb`, `6a56a39123`, `ea9f17ab75`, `2d91b7b6e1`, and this file. The gather applies row 818's rewrite from `record.md`. That rewrite names `XXXAsIfPartialWithFunctionalMethodCompiled` among the forms that stay refused. The gate's compiler track counts one test more than the worker's run, 1774 (`SKEPTIC.md`, "What was checked", 9).
+The branch as it stands: `e9b92aad8d`, `a95eb01926`, `b6e00326be`, `d2dad41bfb`, `6a56a39123`, `ea9f17ab75`, `2d91b7b6e1`, and this file. The gather applies R-818's rewrite from `record.md`. That rewrite names `XXXAsIfPartialWithFunctionalMethodCompiled` among the forms that stay refused. The gate's compiler track counts one test more than the worker's run, 1774 (`SKEPTIC.md`, "What was checked", 9).
 
 ## For the curator
 
 One decision is taken where nothing on record settles it. The specification does not leave the answer open. What is open is whether this rung builds the form or refuses it.
 
 - **Taken:** a partial-assumption call whose dispatch among some declarations would include a functional method is refused, with the base's message (`CodeGen.java:7351-7352`), and has the expected-failure test `XXXAsIfPartialWithFunctionalMethodCompiled`. It falls under fork P2's default by analogy (`CLIMB-BATCH-34.md:398`) and follows the code generator's own refusal at `CodeGen.java:7537`. Cost: a program that writes the form gets a refusal. The library has no such call (`SKEPTIC.md`, "What was checked", 8). The refusal is also wider than needed for an object that declares the method once.
-- **Not taken:** building it, with an arm that calls a functional method's body directly, past its receiver's virtual and overload dispatch, in `OverloadSet`'s arms (`invokeParticularMethod`, `OverloadSet.java:2499-2524`). Cost: a change to how every dispatch arm reaches an object's or a trait's method. That is later work for row 818, which holds the form.
+- **Not taken:** building it, with an arm that calls a functional method's body directly, past its receiver's virtual and overload dispatch, in `OverloadSet`'s arms (`invokeParticularMethod`, `OverloadSet.java:2499-2524`). Cost: a change to how every dispatch arm reaches an object's or a trait's method. That is later work for R-818, which holds the form.

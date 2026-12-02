@@ -1,4 +1,4 @@
-# Row 388 with a container-fixed type variable: the `Box` probe
+# R-388 with a container-fixed type variable: the `Box` probe
 
 This probe settles the prediction in section 3 of
 [the integration review](../numeric-hierarchy-integration-review.md): a spelling that
@@ -49,12 +49,12 @@ The exact errors:
 - **Case 3, walk** (`BoxInferred.walk.txt:4-5`):
   `Unification error: Closure/Constructor for acceptBox param 1 (b:Box[\Object\]) got arg Box[\Wide\] of type Box[\Wide\]`.
   Walk's inference does not stop at `n`. It instantiates `T` as `Object` and then fails
-  to bind the invariant `Box` parameter (`NonPrimitive.java:256-258`). Row 388's own
+  to bind the invariant `Box` parameter (`NonPrimitive.java:256-258`). R-388's own
   walk message names the converted argument instead (`Cannot unify NarrowOf ... with Wide`).
 - **Case 3, compiled** (`BoxInferred.comp.txt:3-4`):
   `Could not check call to function acceptBox` /
   `[\T extends Object\](Box[\T\], T)->T is not applicable to an argument of type (Box[\Wide\], Narrow).`
-  This has the form of row 388's compiled message.
+  This has the form of R-388's compiled message.
 - **Case 4, walk** (`BoxJuxt.walk.txt:4-5`):
   `Failed to find any matching overload, args = (Box[\Wide\],NarrowOf)`, followed by the
   whole `juxtaposition` overload set, the probe's generic operator first.
@@ -99,10 +99,10 @@ shape here: `RR64.coerce(RR32)`, with the two types excluding each other.
 
 So the result holds today on a library type, not only on test traits.
 
-## Row 388: an extension, not a new case
+## R-388: an extension, not a new case
 
-The compiled mechanism is row 388's: `checkApplicableWithInference` infers by
-subtyping and does not retry with coercion. The walk entry points are row 388's too:
+The compiled mechanism is R-388's: `checkApplicableWithInference` infers by
+subtyping and does not retry with coercion. The walk entry points are R-388's too:
 `EvaluatorBase.inferAndInstantiateGenericFunction` and the skip of generic overloads
 at `OverloadedFunction.java:826`. The row's note should gain:
 
@@ -130,13 +130,13 @@ container, and the scalar is `other: T` (`FortressLibrary.fss:2273-2283`,
 
 After flattening, `ZZ32` is no longer a subtype of `RR64`. With `RR64.coerce(ZZ32)`
 added, `m.scale(i)` has case 1's shape and converts. `m i` has case 4's shape and is
-refused on both paths while row 388 stands. The two spellings then no longer accept the
+refused on both paths while R-388 stands. The two spellings then no longer accept the
 same arguments, although one forwards to the other.
 
 Explicit static arguments (case 2) avoid the refusal on both paths, but a user does not
 write them on an operator. Moving the operator into the trait, as `MultiplicativeRing`
 does (`FortressLibrary.fss:347`), helps only the compiled path today (case 5).
 
-So mixed-width scalar products that rely on the new coercions need row 388 fixed on both
+So mixed-width scalar products that rely on the new coercions need R-388 fixed on both
 paths, with the widening in items 3 and 4. This note measures no alternative spelling
 beyond case 5 and chooses none.

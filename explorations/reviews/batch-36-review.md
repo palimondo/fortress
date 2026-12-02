@@ -9,7 +9,7 @@
 
 Lines are `main`'s at `61b50cd34a`. Java and Scala paths are under `ProjectFortress/src/com/sun/fortress/`. The gather applied the rungs as N, G, K, C, not the manifest's K, G, N, C: its order rule met a cycle (G before K, K before N, N before G) and it broke the manifest's pair K and N (`compile-ladder/climb-batch-36/RECORD.md`, "The rungs applied, in order"). One conflict, in the gate's compiled list `explorations/compile-ladder/gate/suite-compiled.tsv`, resolved by hand and measured (`RECORD.md`, "Conflicts"). The merged-diff review found the rungs' members disjoint (its result, point 1).
 
-**K, the checker's choice among a call's declarations (rows 1100, 935, 1112, 1127, 543 closed, with 1046 by fork K7 and the skeptic's 879 and 1047; rows 499, 528, 770, 1094 rewritten; row 1136 opened; F-408 added; F-225, F-377, F-76 rewritten). Forks K1, K2, K4, K5, K6, K8 as the plan says; K3 narrower than its words; K7 wider.**
+**K, the checker's choice among a call's declarations (R-1100, R-935, R-1112, R-1127, R-543 closed, with 1046 by fork K7 and the skeptic's 879 and 1047; R-499, R-528, R-770, R-1094 rewritten; R-1136 opened; F-408 added; F-225, F-377, F-76 rewritten). Forks K1, K2, K4, K5, K6, K8 as the plan says; K3 narrower than its words; K7 wider.**
 - The signature (fork K1): `FunctionalMethod.parameters()` gives `self` its plain trait type wherever its declared type is a `TraitSelfType` that lists types, a `comprises` clause's trait and the prelude's `comprises T` among them (`compiler/index/FunctionalMethod.java:152-168`); the bodies keep the meet. The specification says so, in the revision form (`Specification/basic/expressions/var-ref.tex:64-84`). P-146 holds this rule for the self-typed traits; K1 takes it to the `comprises` traits, which is why the Fable review judged K1 consequential and it waits as review-queue item 621.
 - The order (fork K4): each attempt's candidates are sorted by their declarations' places, file, line, column, before the partial order (`scala_src/typechecker/impls/Functionals.scala:956-961`, `place`, `candidatesOf`). No hashed set orders them now.
 - The tie (forks K2, K3, K5): `decided` takes the candidate that the declared signatures order above every other, `CoercionOracle.moreSpecificDeclared` on `declaredOf`, `self` at its trait (`Functionals.scala:978-990`, `:1180-1184`); P-60's coverage tie keeps the intersection type within the text's boundary, `tieType` with `mayRun` (`:997-1015`); one declaration met twice counts once (`:1170-1174`). Then `head` (`:1197-1219`): the error 'Ambiguous call ...' for any other tie, except, at `:1212-1213`, where the tie lies among arrows that no declaration gives, among duplicates, or among declarations all of the unit being checked: there the first by place is kept, with no error. That last exception is not in fork K3's words ("A tie that the rules leave is a static error ... except P-60's coverage tie"); the worker added it so that the overloading check's own refusals, which gated tests pin, stay the ones reported (`rung-checker-most-specific/REPORT.md`, "Decisions", 3). Section 3 weighs it.
@@ -18,73 +18,73 @@ Lines are `main`'s at `61b50cd34a`. Java and Scala paths are under `ProjectFortr
 - Decisions: P-45 and the text's "more specific" (`Specification/basic/overloading.tex:353-372`, a dotted method's receiver among the parameter types, a generic declaration on its declared domain): held. P-60: held; its last sentence is false since K (Part 1). P-37: the prelude's text unchanged by K. P-148: the count stage timed 65.7 s on the base and 68.6 s on the change by the worker, 75.2 s and 65.7 s by the skeptic: same order.
 - The library: the one library's `QQ` and `Ratio` declarations of `denominator` and `numerator` no longer tie; its census found 24 ties, all decided (REPORT.md, "The ties").
 
-**G, three of walk's departures (rows 1125, 1122, 1124 closed; rows 1133, 1134, 1135 opened by the skeptic; row 780 rewritten; F-405, F-26, F-253, F-257, F-341 rewritten). Forks G2 and G3 as the plan says; G1 wider than its words.**
-- Row 1125 (fork G1): `genericKey` writes each static parameter's kind and bounds, the parameters renamed by position and names without their apis (`interpreter/evaluator/values/Constructor.java:906-963`, `BoundWriter` from `:933`). Beyond the section's members, walk now judges two generic dotted methods' symbolic instances at load on their declared domains where one lies inside the other (`values/OverloadedFunction.java:1126`, `methodPairValid`; `:789-801`). Its three consequences that the section did not foresee: a valid Meet Rule set refused at load (row 1133); two bounds of one simple name from two apis read as one key (row 1134); a nested pair of a generic trait's generic functional methods now refused at the extending object's first instance (row 780, section 3).
-- Row 1122 (fork G2): `returnRuleAtEveryInstance` reads a tuple result element by element through `belowAtEveryInstance` (`OverloadedFunction.java:1364`, `:1392`), as `belowAtObjectArguments` does at object arguments.
-- Row 1124 (fork G3): `checkNumeralTypesWritten` refuses a numeral type in a return type, a variable's type and an object's value parameters (`interpreter/evaluator/BuildEnvironments.java:1212-1272`, `forFnHeader`, `forLValue`, `forObjectDecl`), with the `extends` clause's message. P-174 ("written only as a coercion's or an operator's parameter type"): held for these forms; a bound and a `typecase` arm still load (row 1135).
+**G, three of walk's departures (R-1125, R-1122, R-1124 closed; R-1133, R-1134, R-1135 opened by the skeptic; R-780 rewritten; F-405, F-26, F-253, F-257, F-341 rewritten). Forks G2 and G3 as the plan says; G1 wider than its words.**
+- R-1125 (fork G1): `genericKey` writes each static parameter's kind and bounds, the parameters renamed by position and names without their apis (`interpreter/evaluator/values/Constructor.java:906-963`, `BoundWriter` from `:933`). Beyond the section's members, walk now judges two generic dotted methods' symbolic instances at load on their declared domains where one lies inside the other (`values/OverloadedFunction.java:1126`, `methodPairValid`; `:789-801`). Its three consequences that the section did not foresee: a valid Meet Rule set refused at load (R-1133); two bounds of one simple name from two apis read as one key (R-1134); a nested pair of a generic trait's generic functional methods now refused at the extending object's first instance (R-780, section 3).
+- R-1122 (fork G2): `returnRuleAtEveryInstance` reads a tuple result element by element through `belowAtEveryInstance` (`OverloadedFunction.java:1364`, `:1392`), as `belowAtObjectArguments` does at object arguments.
+- R-1124 (fork G3): `checkNumeralTypesWritten` refuses a numeral type in a return type, a variable's type and an object's value parameters (`interpreter/evaluator/BuildEnvironments.java:1212-1272`, `forFnHeader`, `forLValue`, `forObjectDecl`), with the `extends` clause's message. P-174 ("written only as a coercion's or an operator's parameter type"): held for these forms; a bound and a `typecase` arm still load (R-1135).
 - Decisions: P-45's "Walk and the checker must accept the same pairs" is not held in one case that G's own test asserts as valid: Part 1, finding 2.
 - Walk's suite 900 of 900 on the worker's final code; no line of the library or a test newly refused at load; the 52 demos reach their end on the merged tree (`RECORD.md`, "The tests on the merged tree").
 
-**N, a numeral coercion's four numbers convert where they stand (no row closed; rows 1131 and 1132 opened; F-407 added; F-341, F-342, F-345, F-347 rewritten). Forks N1 and N2 as the plan says, N1 narrower on the compiled path, N2 wider in the prelude.**
+**N, a numeral coercion's four numbers convert where they stand (no row closed; R-1131 and R-1132 opened; F-407 added; F-341, F-342, F-345, F-347 rewritten). Forks N1 and N2 as the plan says, N1 narrower on the compiled path, N2 wider in the prelude.**
 - Walk: each number is bound as a `Site` that converts where it stands, a `ZZ` by default (`interpreter/evaluator/values/Numerals.java:104-128`, `number`; `:531`, `convert`).
 - The checker: a number is converted where a place fixes a bounded number type (`scala_src/typechecker/CoercionOracle.scala`, `buildCoercion` and `NumeralConversion`; `staticenv/KindEnv.scala:72-75`); at a call, a number is read as a `ZZ` first, and converted only where no declaration takes a `ZZ` (`impls/Functionals.scala:884-899`, `typedApplication`, outside K's member). The skeptic's fix `fed896a1a7` converts a number in a join's result positions (`numeralResult`, `joinInto`).
 - The code generator: the fold and the coercion's method read the converted numbers (`compiler/codegen/NumeralCoercionFold.java:229-238`; `compiler/runtimeValues/FZZ.java:42-73`; `CodeGen.java:7136`, `forVarRef`).
 - The library's way: the one library's six coercions carry no getter, as P-174's example `Byte(v)` writes them: `= v` at `ZZ32`, `ZZ64`, `NN64` (`Library/FortressLibrary.fss:847`, `:954`, `:1065`), `numeralRR64(v, r, 0)` and `numeralRR64(v, r, m)` (`:388-389`), `v / r^m` (`:635`); `FortressBuiltin.fss:67-68`, `:263` alike.
-- Decisions: P-174, its history of 2026-11-23 ("This is all compile time computation. No method invocations."): held for the library's and the tests' coercions. Its sentence "a number used as a value there converts where it stands, as a numeral does (P-173)" is not held on the compiled path at a call (row 1132) and across components (row 1131). P-37's exception for the numerals covers the prelude's coercions: N rewrote eight, at `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:578`, `:663`, `:754`, `:819`, `:894-895`, `:956-957`, where the section named two.
+- Decisions: P-174, its history of 2026-11-23 ("This is all compile time computation. No method invocations."): held for the library's and the tests' coercions. Its sentence "a number used as a value there converts where it stands, as a numeral does (P-173)" is not held on the compiled path at a call (R-1132) and across components (R-1131). P-37's exception for the numerals covers the prelude's coercions: N rewrote eight, at `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:578`, `:663`, `:754`, `:819`, `:894-895`, `:956-957`, where the section named two.
 - The suites: `ant testSystem`, `ant testQuick`, `ant testOneLibrary` with no failure on the worker's code; `ant testQuick` again on the skeptic's fix. The count 0 and the distance the same, both by the worker.
 
-**C, three walls of a compiled program against the one library (rows 994, 1091, 1099 closed; rows 1137 and 1138 opened; F-409 added; F-396 rewritten). Forks C1, C2, C3 as the plan says.**
-- Row 994 (fork C1): the four places ask `NamingCzar.javaPackageClassForApi` (`compiler/OverloadSet.java:962`, `:1421`, `:1784`, `:1788`), the switch rehearsal's repair.
-- Rows 1091 and 1099 (fork C2): `CodeGenClassWriter` holds the methods written between `startBridges` and `endBridges` until the class ends, and writes each only where the class has no method of its name and descriptor (`compiler/codegen/CodeGenClassWriter.java:40-113`); the bridge blocks are marked at `CodeGen.java:1162-1165`, `:1236-1243`, `:5337-5343`, `:6114-6122`. The specification's own rule: a type's own declaration replaces an inherited one at the same parameter types (`Specification/basic/traits.tex`, "Method Declarations").
-- Row 1098's program stays an expected failure (`XXXOneLibraryRunVarargs`), and a reduction over a zip of lists stops at row 1137 (`XXXOneLibraryRunConditionalReduction`).
+**C, three walls of a compiled program against the one library (R-994, R-1091, R-1099 closed; R-1137 and R-1138 opened; F-409 added; F-396 rewritten). Forks C1, C2, C3 as the plan says.**
+- R-994 (fork C1): the four places ask `NamingCzar.javaPackageClassForApi` (`compiler/OverloadSet.java:962`, `:1421`, `:1784`, `:1788`), the switch rehearsal's repair.
+- R-1091 and R-1099 (fork C2): `CodeGenClassWriter` holds the methods written between `startBridges` and `endBridges` until the class ends, and writes each only where the class has no method of its name and descriptor (`compiler/codegen/CodeGenClassWriter.java:40-113`); the bridge blocks are marked at `CodeGen.java:1162-1165`, `:1236-1243`, `:5337-5343`, `:6114-6122`. The specification's own rule: a type's own declaration replaces an inherited one at the same parameter types (`Specification/basic/traits.tex`, "Method Declarations").
+- R-1098's program stays an expected failure (`XXXOneLibraryRunVarargs`), and a reduction over a zip of lists stops at R-1137 (`XXXOneLibraryRunConditionalReduction`).
 - The onelibrary track 50 of 50 on the worker's and on the skeptic's code. The skeptic's `TraitBridgesWrittenOnce` shows that the prelude's own classes held a method twice on the base too.
 
 **What the two paths still do differently after this run.** Each is a row, but for the two that Part 1, findings 2 and 3, name.
-- Two generic dotted methods that differ only in their bounds: walk answers 3, as the text; compiled, 'duplicate entry' (row 537).
-- Two generic declarations with tuple results, one inside the other: walk loads and runs them; compiled, 'duplicate entry' (row 537).
+- Two generic dotted methods that differ only in their bounds: walk answers 3, as the text; compiled, 'duplicate entry' (R-537).
+- Two generic declarations with tuple results, one inside the other: walk loads and runs them; compiled, 'duplicate entry' (R-537).
 - An object that inherits `tb[\U extends Number\](y: U)` from one trait and `tb[\U extends ZZ32\](y: U)` from another, unrelated: walk runs it and answers 3 and 2; the checker refuses it, 'Invalid overloading of tb in object Both' (step 7's candidate `tests/GenericMethodBoundsDifferWalk.fss`, both libraries). No row (Part 1, finding 2).
-- A Meet Rule set of generic dotted methods: walk refuses it at load, the checker accepts it (row 1133). Bounds that name types of one simple name in two apis: walk reads one declaration, the checker two (row 1134).
-- A nested pair of a generic trait's generic functional methods: walk stops at the extending object's first instance; compiled, the code generator's 'ClassCastException' (rows 780 and 724).
-- Two generic functional methods excluding at a plain parameter: walk never chooses the second (row 1123); compiled, row 724.
-- A numeral type as a static parameter's bound or a `typecase` arm's type: walk loads it, the checker refuses it (row 1135).
-- A numeral coercion's number at a call: walk runs `tag(x: ZZ32)`, the compiled path `tag(x: Number)` (row 1132). Another component's coercion whose number does not fit its place: walk refuses when the place runs; compiled, `IntegerOverflow` at class initialization, or a silent infinity at `RR64` and `RR32` (row 1131).
-- A tie among one unit's own declarations that the overloading check accepts: compiled, the first by place, the same call through an api 'Ambiguous call' (row 1136); walk chooses at run time.
+- A Meet Rule set of generic dotted methods: walk refuses it at load, the checker accepts it (R-1133). Bounds that name types of one simple name in two apis: walk reads one declaration, the checker two (R-1134).
+- A nested pair of a generic trait's generic functional methods: walk stops at the extending object's first instance; compiled, the code generator's 'ClassCastException' (R-780 and R-724).
+- Two generic functional methods excluding at a plain parameter: walk never chooses the second (R-1123); compiled, R-724.
+- A numeral type as a static parameter's bound or a `typecase` arm's type: walk loads it, the checker refuses it (R-1135).
+- A numeral coercion's number at a call: walk runs `tag(x: ZZ32)`, the compiled path `tag(x: Number)` (R-1132). Another component's coercion whose number does not fit its place: walk refuses when the place runs; compiled, `IntegerOverflow` at class initialization, or a silent infinity at `RR64` and `RR32` (R-1131).
+- A tie among one unit's own declarations that the overloading check accepts: compiled, the first by place, the same call through an api 'Ambiguous call' (R-1136); walk chooses at run time.
 - A failing `assert` with a message, compiled against the one library: 'java.lang.AbstractMethodError ... does not define or inherit an implementation of the resolved method ... map' in `BIG ||` from `assert` (`Library/FortressLibrary.fss:318`); walk prints its `FAIL` line (step 7's candidate `tests/NumeralCoercionNumberAtCallWalk.fss`, `tmp/gate-batch-36/suite-compiled/one/raw/tests/NumeralCoercionNumberAtCallWalk.fss.run`). No row (Part 1, finding 3).
-- A closure over `self` in an object's generic method called through a trait (row 1137); a narrowing bridge's target renamed by a parent's parameter (row 1138): compiled only.
-- `c = 0` for `c: RR32` under the prelude: refused, 'Ambiguous coercion' (row 528, fork K8); walk answers. An api whose trait and object both declare a functional method: the export check refuses (row 770). A narrower dotted return in an object of a `comprises` trait: the checker refuses (row 1094).
-- Climb batch 35b's list stands for rows 1126, 744, 1118, 1121 (run 2's rung B), 1119.
-- Now the same, where the base differed: a numeral type as a return, a variable's, a field's or an object parameter's type, refused on both; a call on `self` in a `comprises` trait, its return type and an object's narrower return type (rows 1100, 1112, 1127, 879); a direct call on two generic declarations (rows 935, 1047), in every JVM; row 543's typing; row 1046's crash; `Byte(v)` on both paths; `=` and `<` of two strings, a varargs call and a reduction over a range against the one library.
+- A closure over `self` in an object's generic method called through a trait (R-1137); a narrowing bridge's target renamed by a parent's parameter (R-1138): compiled only.
+- `c = 0` for `c: RR32` under the prelude: refused, 'Ambiguous coercion' (R-528, fork K8); walk answers. An api whose trait and object both declare a functional method: the export check refuses (R-770). A narrower dotted return in an object of a `comprises` trait: the checker refuses (R-1094).
+- Climb batch 35b's list stands for R-1126, R-744, R-1118, R-1121 (run 2's rung B), 1119.
+- Now the same, where the base differed: a numeral type as a return, a variable's, a field's or an object parameter's type, refused on both; a call on `self` in a `comprises` trait, its return type and an object's narrower return type (R-1100, R-1112, R-1127, R-879); a direct call on two generic declarations (R-935, R-1047), in every JVM; R-543's typing; R-1046's crash; `Byte(v)` on both paths; `=` and `<` of two strings, a varargs call and a reduction over a range against the one library.
 
 ### 2. The decisions that landed at a default
 
 The record's section 3 gives run 1's forks X1, X2, K1 to K8, G1 to G3, N1, N2 and C1 to C3. The run's result holds thirteen ids for the curator: twelve in nine entries of `PLAN.md:814-822`, and G.reserved.1, named only in `RECORD.md`, "The reserved point filed". "Consequential" is the `coordinator` skill's rule (`SKILL.md`, "The curator's role and decisions"). Since 2026-11-24 the review queue holds only questions: a default that is not consequential lands and is named in one line at the landing. Each line ends with its route. Forks X1 and X2 change no program.
 
 **The forks that change what a program does or accepts.**
-- **K1, `self` at its plain trait type in a `comprises` trait's signatures:** as the plan says; consequential (item 621); can be undone. It makes rows 1112, 1127 and 879 compile, and, with K2, refuses `c = 0` at the prelude's `RR32` (K8).
+- **K1, `self` at its plain trait type in a `comprises` trait's signatures:** as the plan says; consequential (item 621); can be undone. It makes R-1112, R-1127 and R-879 compile, and, with K2, refuses `c = 0` at the prelude's `RR32` (K8).
 - **K2, the declared signatures decide:** as the plan says; not consequential: the text's "more specific" and P-45. Lands.
 - **K3, a tie that the rules leave is a static error:** narrower than its words. Landed with three exceptions, each keeping the first by place: arrows that no declaration gives, duplicates, and a tie among the unit's own declarations. The third departs from fork K3 and from the curator's words of 2026-11-23 for a set that the overloading check accepts (section 3). Not consequential to repair: the fork's words and his settle it. A repair for the batch after.
 - **K4, the order by place:** as the plan says. Not consequential. Lands. The skeptic's note: the order between a library declaration and a program's own follows their paths' spelling, the same in every run of one layout.
 - **K5, P-60's tie typed by the intersection within the text's boundary:** as the plan says. Not consequential; P-60's last sentence goes to the record-landing (review.1). Lands.
 - **K6, the cast of `self`:** as the plan says. Lands.
-- **K7, rows 1094 and 1046:** wider: row 1046 closed by the same edit, as the fork allows; row 1094 rewritten with its `comprises` form. Lands.
+- **K7, R-1094 and R-1046:** wider: R-1046 closed by the same edit, as the fork allows; R-1094 rewritten with its `comprises` form. Lands.
 - **K8, `c = 0` at the prelude's `RR32` refused:** as the plan says; it follows K1 and goes with item 621; the prelude goes at the switch-over (P-37). Lands.
-- **G1, bounds in the key:** wider than its words (section 1). Not consequential; its residue is rows 780, 1133, 1134 and finding 2. Lands.
+- **G1, bounds in the key:** wider than its words (section 1). Not consequential; its residue is R-780, R-1133, R-1134 and finding 2. Lands.
 - **G2 and G3:** as the plan says, G3 with an object's value parameters too. Not consequential. Land.
-- **N1, the numbers convert where they stand:** as the plan says under walk; narrower on the compiled path at a call (row 1132) and across components (row 1131). Not consequential: P-174 settles the rule, P-180 the repair. Lands.
+- **N1, the numbers convert where they stand:** as the plan says under walk; narrower on the compiled path at a call (R-1132) and across components (R-1131). Not consequential: P-174 settles the rule, P-180 the repair. Lands.
 - **N2, the coercions without a getter:** wider in the prelude, eight coercions under P-37's exception for the numerals, and `FortressBuiltin`'s three. Lands.
 - **C1, C2, C3:** as the plan says. Land.
 
 **The items for him, one line each.**
-- K.worker.1 and K.skeptic.1 (`PLAN.md:817`, row 1136): his words of 2026-11-23 and fork K3 settle it for a set that the overloading check accepts: the error, as through an api. The overloading check's refusals of the sets that it refuses can stay the ones reported, so no pinned message changes. A repair, not a question; off his list.
-- K.worker.2 (`:818`, row 770): P-180 settles it; a row for a later batch. A default that informs.
-- K.worker.3 (`:819`, row 1094): the same.
-- K.skeptic.2 (`:820`, row 879): section 3.
-- G.worker.1 and G.skeptic.1 (`:816`, row 1135): P-174 writes a numeral type only as a parameter's type, and the record's section 3 already reasoned for row 1124 that "P-12 does not keep walk's load check from refusing them"; with P-180, way (a). A repair, not a question; off his list.
-- N.worker.1 and N.skeptic.1 (`:814`, row 1132): P-174 says that a number "converts where it stands, as a numeral does (P-173)", and P-46 says where a numeral goes at a call. A repair, not a question; off his list.
-- N.skeptic.2 (`:815`, rows 1131 and 1132): P-180 answers it ("a defect is fixed, not only recorded"). Off his list.
+- K.worker.1 and K.skeptic.1 (`PLAN.md:817`, R-1136): his words of 2026-11-23 and fork K3 settle it for a set that the overloading check accepts: the error, as through an api. The overloading check's refusals of the sets that it refuses can stay the ones reported, so no pinned message changes. A repair, not a question; off his list.
+- K.worker.2 (`:818`, R-770): P-180 settles it; a row for a later batch. A default that informs.
+- K.worker.3 (`:819`, R-1094): the same.
+- K.skeptic.2 (`:820`, R-879): section 3.
+- G.worker.1 and G.skeptic.1 (`:816`, R-1135): P-174 writes a numeral type only as a parameter's type, and the record's section 3 already reasoned for R-1124 that "P-12 does not keep walk's load check from refusing them"; with P-180, way (a). A repair, not a question; off his list.
+- N.worker.1 and N.skeptic.1 (`:814`, R-1132): P-174 says that a number "converts where it stands, as a numeral does (P-173)", and P-46 says where a numeral goes at a call. A repair, not a question; off his list.
+- N.skeptic.2 (`:815`, R-1131 and R-1132): P-180 answers it ("a defect is fixed, not only recorded"). Off his list.
 - G.reserved.1 (not in `PLAN.md`): a revival test's pinned message changed, since walk refuses a variable of a numeral type at load before its numeral binds. Not consequential; the landing's one line.
 - review.1 (`:821`): P-60's last sentence, for the record-landing, which the coordinator names to him with old and new words.
-- judge-review.1 (`:822`, row 724's clause in Appendix I): the skill's rule settles it (`references/specification.md:22`); the first rung that edits the entry names it. Off his list.
+- judge-review.1 (`:822`, R-724's clause in Appendix I): the skill's rule settles it (`references/specification.md:22`); the first rung that edits the entry names it. Off his list.
 
 Only K1 is consequential, and it is item 621. None of the others reverses or bends a decision of his, none touches microGPT's lines or speed, each can be undone, and where the record is silent nothing landed.
 
@@ -108,14 +108,14 @@ The overloading check accepts `f`: the two bounds exclude. At `f(x)` neither dec
 
 **So the exception for an accepted set is a repair, not his question** (Part 1, finding 1). The worker's reason for it holds for the sets that the overloading check refuses: there the program is refused anyway, and the check's message is the one that the team's `XXX7e.test` pins. The repair keeps that, and reports 'Ambiguous call' where the check accepts the set.
 
-**Row 879 (K.skeptic.2).** The row was `CONTESTED`, "Open: plain trait (P-146) or intersection". The gather closed it with `--settled` naming fork K1. Fork K1 is itself the open question of item 621, and `ledger.py`'s own help says that `--settled` names "the curator's answer, a POSITIONS entry" (`explorations/coordinator/tools/ledger.py:91-93`). **So the row should stay unsettled until his answer.** Its fix landed and its test passes; only its status misstates the question. `ledger.py` does not turn a `FIXED` row back. The least change is a `ledger.py note` on row 879 that its question is item 621's and settles with his answer (Part 4).
+**R-879 (K.skeptic.2).** The row was `CONTESTED`, "Open: plain trait (P-146) or intersection". The gather closed it with `--settled` naming fork K1. Fork K1 is itself the open question of item 621, and `ledger.py`'s own help says that `--settled` names "the curator's answer, a POSITIONS entry" (`explorations/coordinator/tools/ledger.py:91-93`). **So the row should stay unsettled until his answer.** Its fix landed and its test passes; only its status misstates the question. `ledger.py` does not turn a `FIXED` row back. The least change is a `ledger.py note` on R-879 that its question is item 621's and settles with his answer (Part 4).
 
 ### 4. The expected-failure rule, rung by rung
 
 The form: `tests-writing.md`, "The order", step 2. Read by call from the transcripts (`ef36.py`, `echoes.py`; the call ids are the last six characters of each tool call's id).
 
 **Every worker echoed its `Expected failure:` lines in the call that first ran its tests through the harness, before any edit of code, and every run failed as stated.**
-- K: `uQsciv` (02:00:42), four lines and one 'Expected pass:' for row 1100's old reproducer, through `old-fortress.sh ... junit` on the base build: 'FAIL:  2 =/= 12; each direct call on a Box runs the declaration on Box, ...', 'Function body has type Q, but declared return type is R.', '... should be a subtype of the', 'Right-hand side has type RightResult, but declared type is LeftResult.', 'Tests run: 15,  Failures: 10'. The line said "n below 12 and varying". First edit 02:05:08, first build 02:07:23.
+- K: `uQsciv` (02:00:42), four lines and one 'Expected pass:' for R-1100's old reproducer, through `old-fortress.sh ... junit` on the base build: 'FAIL:  2 =/= 12; each direct call on a Box runs the declaration on Box, ...', 'Function body has type Q, but declared return type is R.', '... should be a subtype of the', 'Right-hand side has type RightResult, but declared type is LeftResult.', 'Tests run: 15,  Failures: 10'. The line said "n below 12 and varying". First edit 02:05:08, first build 02:07:23.
 - N: `2Tte3z` (02:10:58), "NumeralCoercionBodyWalk red on the base, its first coercion stopping with 'Unification error: ... got arg 200:ZZ of type ZZ'; NumeralCoercionNumberRangeWalk red, its load refusal naming 'got arg 5:ZZ' ...", and 'Tests run: 2,  Failures: 2', as stated; `CN1StW` (02:11:13), the compiled pair, 'ZZ32->Byte is not applicable to an argument of type ZZ.', 'Tests run: 4,  Failures: 4', as stated. First edit 02:13:50 (`cPXpfD`). One gap, which the skeptic closed: at 03:05:27 the worker renamed two range tests' variables and did not run the renamed files on the base's code; the skeptic ran them on the old code with its line echoed (`91Xe5x`, 04:39:53; N's `SKEPTIC.md:9`).
 - G: `6m3frC` (03:26:09), seven lines, 'Tests run: 7,  Failures: 7', each as stated ('FAIL: a ZZ32: 2 =/= a ZZ32: 3', 'fails the Return Type Rule', four 'Missing expected refusal at load', 'Type mismatch binding 3'). First edit 03:28:56. The three cases added to `GenericMethodBoundsDifferWalk` after the fix were seen failing on the old code with their own line (`REPORT.md:50-60`).
 - C: `SAx3pn` (03:13:59), one line for six run cases, 'Tests run: 15,  Failures: 6', the 'NoClassDefFoundError', 'Duplicate method name "narrowToRange"', '"copy"' and '"-?0"' lines as stated. First edit 03:24:42.
@@ -128,36 +128,36 @@ The form: `tests-writing.md`, "The order", step 2. Read by call from the transcr
 
 ### 5. P-180 in this batch, and step 7's first run
 
-**The passages made needless.** The record's list for run 1 (`CLIMB-BATCH-36.md:819-826`) names eight, each on `main` as quoted, each made needless or false by the landing (Part 3 gives them at their lines): `references/compiler.md:178` (the tie), `:137` (row 528), `:49`, `:50`, `:52` (rows 1091, 1099, 994); `references/revival-changes.md:15` (row 1125), `:99` (`Byte(v.asZZ32)`); `references/interpreter.md:29` (row 1124).
+**The passages made needless.** The record's list for run 1 (`CLIMB-BATCH-36.md:819-826`) names eight, each on `main` as quoted, each made needless or false by the landing (Part 3 gives them at their lines): `references/compiler.md:178` (the tie), `:137` (R-528), `:49`, `:50`, `:52` (R-1091, R-1099, R-994); `references/revival-changes.md:15` (R-1125), `:99` (`Byte(v.asZZ32)`); `references/interpreter.md:29` (R-1124).
 
 **Each closed row, path by path.**
-- 1125 and 1122: walk now answers as the text; the compiled path still stops on both forms (row 537).
-- 1124: both paths now refuse the return, variable, field and object-parameter forms; the bound and the `typecase` arm load under walk (row 1135).
+- 1125 and 1122: walk now answers as the text; the compiled path still stops on both forms (R-537).
+- 1124: both paths now refuse the return, variable, field and object-parameter forms; the bound and the `typecase` arm load under walk (R-1135).
 - 935, 1047: compiled, now the same in every JVM; walk never chose by a hash.
 - 1100, 1112, 1127, 879: compiled now as walk.
 - 543: the compiled typing now P-60's; walk has no static type to give.
 - 1046: compiled now runs, as walk.
-- 994, 1091, 1099: compiled against the one library now as walk; their programs stop next at row 1098 (varargs `println`) and row 1137 (a reduction over a zip of lists).
+- 994, 1091, 1099: compiled against the one library now as walk; their programs stop next at R-1098 (varargs `println`) and R-1137 (a reduction over a zip of lists).
 
-**The rows opened against the rows closed.** Fourteen closed, against the record's twelve: 1100, 935, 1112, 1127, 543, 1046 (K), 879 and 1047 (K's skeptic), 1125, 1122, 1124 (G), 994, 1091, 1099 (C); row 770, which K closes "if its test passes", stays open with the export check's refusal. Eight opened:
-- six departures that the rungs' own designs leave: 1131 and 1132 (N), 1133 and 1134 (G1's key and load reading), 1135 (row 1124's other forms), 1136 (K3's exception);
+**The rows opened against the rows closed.** Fourteen closed, against the record's twelve: 1100, 935, 1112, 1127, 543, 1046 (K), 879 and 1047 (K's skeptic), 1125, 1122, 1124 (G), 994, 1091, 1099 (C); R-770, which K closes "if its test passes", stays open with the export check's refusal. Eight opened:
+- six departures that the rungs' own designs leave: 1131 and 1132 (N), 1133 and 1134 (G1's key and load reading), 1135 (R-1124's other forms), 1136 (K3's exception);
 - two older defects that C's probes found: 1137, 1138.
 - Not filed, found by this review: the `Both` set and the one library's crash in `assert` (Part 1, findings 2 and 3).
-- Row 780 is rewritten, not opened: its quiet wrong answer became a stop, earlier than any call (below).
+- R-780 is rewritten, not opened: its quiet wrong answer became a stop, earlier than any call (below).
 
 So the balance is 14 closed against 8 opened, against climb batch 35b's 7 against 10. Of the 8, 6 are the batch's own departures, each with its expected failure.
 
 **The items that the rung left as `XXX` tests or open rows, each with the batch that should build it.**
-- N.worker.1 and N.skeptic.1, row 1132: the checker checks a numeral coercion's body at each numeral's instance, as P-176 instantiates it, so that a number at a call goes where a numeral goes. A checker rung of climb batch 37, in N's files.
-- N.skeptic.2, row 1131: the same rung, which then reads another component's checked coercion; the worker built and removed a first form that hung on the order of the compiles (`REPORT.md`, D6). Climb batch 37, with row 1132.
-- G.worker.1 and G.skeptic.1, row 1135: `checkNumeralTypesWritten` reads a static parameter's bound, a `typecase` arm, an `excludes`, `throws` or `where` clause and an ascription. A few lines of one walk method. Climb batch 37's walk rung, with the `Both` set, row 780 and rows 1133 and 1134; run 2 has no rung in that file and no room for a fifth.
+- N.worker.1 and N.skeptic.1, R-1132: the checker checks a numeral coercion's body at each numeral's instance, as P-176 instantiates it, so that a number at a call goes where a numeral goes. A checker rung of climb batch 37, in N's files.
+- N.skeptic.2, R-1131: the same rung, which then reads another component's checked coercion; the worker built and removed a first form that hung on the order of the compiles (`REPORT.md`, D6). Climb batch 37, with R-1132.
+- G.worker.1 and G.skeptic.1, R-1135: `checkNumeralTypesWritten` reads a static parameter's bound, a `typecase` arm, an `excludes`, `throws` or `where` clause and an ascription. A few lines of one walk method. Climb batch 37's walk rung, with the `Both` set, R-780 and R-1133 and R-1134; run 2 has no rung in that file and no room for a fifth.
 
-**Row 780: a quiet wrong answer turned into an earlier stop.** On the base, an object `H[\ZZ32\]()` of `trait Holds[\S\]` with `which[\T extends Shape\](self, x: T)` beside `which[\U extends Round\](self, x: U)` was made, and `which(h, Circle)` answered "shape" where the text answers "round". Now walk stops at `H[\ZZ32\]()`, 'with generic type, at least one pair of parameters must have excluding types' (G's `SKEPTIC.md`, point 3). The pair is valid. By reading, a program that makes such an object and calls only `which(h, Square)`, or never calls `which`, printed its values on the base and now stops: the stop is in `Constructor.finishInitializing` (`Constructor.java:388`). No test or library line meets it: walk's suite 900 of 900, the demos 52 of 52. It is the kind of change that climb batch 35b's skeptic L fixed as a defect of a change (miss 1429); here the skeptic recorded it. By P-180 and climb batch 35b's process finding 7, it goes first among the walk rows of the next list.
+**R-780: a quiet wrong answer turned into an earlier stop.** On the base, an object `H[\ZZ32\]()` of `trait Holds[\S\]` with `which[\T extends Shape\](self, x: T)` beside `which[\U extends Round\](self, x: U)` was made, and `which(h, Circle)` answered "shape" where the text answers "round". Now walk stops at `H[\ZZ32\]()`, 'with generic type, at least one pair of parameters must have excluding types' (G's `SKEPTIC.md`, point 3). The pair is valid. By reading, a program that makes such an object and calls only `which(h, Square)`, or never calls `which`, printed its values on the base and now stops: the stop is in `Constructor.finishInitializing` (`Constructor.java:388`). No test or library line meets it: walk's suite 900 of 900, the demos 52 of 52. It is the kind of change that climb batch 35b's skeptic L fixed as a defect of a change (miss 1429); here the skeptic recorded it. By P-180 and climb batch 35b's process finding 7, it goes first among the walk rows of the next list.
 
 **Step 7 at its first run** (`tmp/gate-batch-36/suite-compiled.txt`, 06:42:44; `compile-ladder/climb-batch-36/gate/suite-compiled/verdicts.tsv`).
 - Listed 278 programs, 157 under the one library and 121 under the prelude: the base's 197, and 81 that rung C added after measuring them on its code, two of them N's too (the gather resolved those two lines and measured them under both libraries). Ran 278, passed 278: 'LISTED 278 PASS 278 FAIL 0 LEAVES 0 GONE 0'.
-- Tried 14 candidates, the batch's new or changed programs of `tests/`, each under both libraries. Six joined, all under the one library: `NumeralCoercionBodyWalk`, `NumeralTypeFieldTypeWalk`, `NumeralTypeObjectParameterWalk`, `NumeralTypeVariableTypeWalk`, and the walk expected failures `XXXNumeralTypeBoundWalk` and `XXXNumeralTypeTypecaseWalk`, which the compile refuses as their `.test` names (row 1135's two-path difference, as the README provides). The list is 284 programs after the commit stage.
-- The eight that did not join, read by nobody in the run: `GenericMethodBoundsDifferWalk` refused under both libraries, 'Invalid overloading of tb in object Both' (finding 2); `NumeralCoercionNumberAtCallWalk`, under the prelude row 1132's 'FAIL:  1 =/= 2', under the one library the `AbstractMethodError` of finding 3; `XXXGenericMethodBoundsMeetWalk`, 'duplicate entry' (row 537); `XXXGenericMethodBoundSameNameWalk`, 1 error (row 1134); `NumeralStaticDesignWalk`, 'NoClassDefFoundError: Reflect' under the one library, a walk-only import; `NumeralCoercionNumberRangeWalk` and `NumeralWhereRefusedWalk`, refused at compile, as P-174 asks, with another message than walk's that their `.test` names; `NumeralOwnTypeWalk`, 'Ambiguous coercion in call to operator RSHIFT' on a line that the batch did not change (whether a row holds it I did not establish).
+- Tried 14 candidates, the batch's new or changed programs of `tests/`, each under both libraries. Six joined, all under the one library: `NumeralCoercionBodyWalk`, `NumeralTypeFieldTypeWalk`, `NumeralTypeObjectParameterWalk`, `NumeralTypeVariableTypeWalk`, and the walk expected failures `XXXNumeralTypeBoundWalk` and `XXXNumeralTypeTypecaseWalk`, which the compile refuses as their `.test` names (R-1135's two-path difference, as the README provides). The list is 284 programs after the commit stage.
+- The eight that did not join, read by nobody in the run: `GenericMethodBoundsDifferWalk` refused under both libraries, 'Invalid overloading of tb in object Both' (finding 2); `NumeralCoercionNumberAtCallWalk`, under the prelude R-1132's 'FAIL:  1 =/= 2', under the one library the `AbstractMethodError` of finding 3; `XXXGenericMethodBoundsMeetWalk`, 'duplicate entry' (R-537); `XXXGenericMethodBoundSameNameWalk`, 1 error (R-1134); `NumeralStaticDesignWalk`, 'NoClassDefFoundError: Reflect' under the one library, a walk-only import; `NumeralCoercionNumberRangeWalk` and `NumeralWhereRefusedWalk`, refused at compile, as P-174 asks, with another message than walk's that their `.test` names; `NumeralOwnTypeWalk`, 'Ambiguous coercion in call to operator RSHIFT' on a line that the batch did not change (whether a row holds it I did not establish).
 - The step's minutes: its cache copies at 06:12:06, its run from 06:27:56 to 06:42:44, about 15 minutes for 278 programs and 28 tries, after `testSpecData` and before the count stage.
 
 ### 6. The gate, the count, the distance and microGPT
@@ -248,34 +248,34 @@ By each agent's commands (`runs3.py`):
 ## Part 1. Conformance
 
 No departure from a decision of the curator's landed, but for one case that a plain test pins as valid (finding 2): it acts against P-45's "Walk and the checker must accept the same pairs", and its repair carries P-45 out. **No finding of this review would change a decision of his.** The near ones, and why each is not one:
-- Row 1136, K3's exception: his own words of 2026-11-23 and fork K3 settle it; it needs a repair, not his answer.
-- Row 879 closed by a fork default: the status misstates an open question that item 621 already holds; it needs a note, not his answer.
+- R-1136, K3's exception: his own words of 2026-11-23 and fork K3 settle it; it needs a repair, not his answer.
+- R-879 closed by a fork default: the status misstates an open question that item 621 already holds; it needs a note, not his answer.
 - Item 621's ground: the record and the item date the team's sentence on `self` to 2012 by the repository's import commit; the sentence is older (finding 6). Both dates are after the 1.0 release, so the weighing by P-26 does not move.
 - G.worker.1, N.worker.1, N.skeptic.1 and N.skeptic.2: P-174, P-46 and P-180 settle them.
 - The `Both` set against P-45: P-45 decides it; a repair.
 
 ### Findings for the record, with no decision of his changed
 
-1. **A tie among one unit's own declarations that the overloading check accepts still takes the first written** (section 3; row 1136). Owed: the repair, first in the batch after's list: `head`'s branch at `Functionals.scala:1212-1213` keeps the first only where the overloading check refuses the set or the declarations are duplicates, and signals 'Ambiguous call' elsewhere; `GenericTieInUnitFirstByPlace` becomes the error's test. K.worker.1 and K.skeptic.1 leave his list.
+1. **A tie among one unit's own declarations that the overloading check accepts still takes the first written** (section 3; R-1136). Owed: the repair, first in the batch after's list: `head`'s branch at `Functionals.scala:1212-1213` keeps the first only where the overloading check refuses the set or the declarations are duplicates, and signals 'Ambiguous call' elsewhere; `GenericTieInUnitFirstByPlace` becomes the error's test. K.worker.1 and K.skeptic.1 leave his list.
 2. **A plain test pins as valid a set that the text refuses.** `tests/GenericMethodBoundsDifferWalk.fss:30-38` declares `tb[\U extends Number\](y: U)` in `trait Ta` and `tb[\U extends ZZ32\](y: U)` in `trait Tb`, and `object Both extends { Ta, Tb }`; it asserts `Both.tb(n)` is 3 and `Both.tb(m)` is 2, "a valid overloading" by its comment. The Meet Rule for dotted methods asks, of two dotted methods provided by `Both` neither of which is more specific, as `(Ta, U extends Number)` and `(Tb, U extends ZZ32)`, a declaration `R0.tb(...)` provided by `Both` with `R0` below `Ta ∩ Tb` (`Specification/advanced/overloading.tex:411-430`); there is none. The checker refuses it, 'Invalid overloading of tb in object Both', under both libraries (step 7). P-45: "Walk and the checker must accept the same pairs." Walk loaded the set on the base too, and dropped one of the two; G made walk run it and pinned the answer (`REPORT.md:50`, the case added after the fix; `bc8330a285`). Neither the skeptic, the review nor the judge read the case against the text. Owed: a row, the case moved out of the plain test into an expected failure that asserts the refusal at load, and walk's load check refusing such a set (the batch after's walk rung).
-3. **A failing `assert` with a message dies compiled against the one library.** `NumeralCoercionNumberAtCallWalk`'s run under the one library: 'Caused by: java.lang.AbstractMethodError: Receiver class NativeArray$\=PrimImmutableArray... does not define or inherit an implementation of the resolved method ... map ...', from `BIG ||` in `assert` (`Library/FortressLibrary.fss:318`). The program's assertion fails there for row 1132's reason, and the failure's message then crashes. Loud, but every failing compiled `assert` with a message under the one library reports this crash in place of its `FAIL` line. No row names it (`grep` of the ledger for `AbstractMethodError`, `PrimImmutableArray` and `BIG ||`). Owed: a row, with run 2's rung Y, whose rows 1101 and 1102 are the one library's run-time names, or the batch after.
-4. **Row 780 stops programs that ran** (section 5). Owed: first among the walk rows of the batch after; its row already says it.
-5. **Row 879's status** (section 3). Owed: a `ledger.py note` that its question is item 621's; the gather's brief: `--settled` names his answer or a POSITIONS entry, never a fork's default.
+3. **A failing `assert` with a message dies compiled against the one library.** `NumeralCoercionNumberAtCallWalk`'s run under the one library: 'Caused by: java.lang.AbstractMethodError: Receiver class NativeArray$\=PrimImmutableArray... does not define or inherit an implementation of the resolved method ... map ...', from `BIG ||` in `assert` (`Library/FortressLibrary.fss:318`). The program's assertion fails there for R-1132's reason, and the failure's message then crashes. Loud, but every failing compiled `assert` with a message under the one library reports this crash in place of its `FAIL` line. No row names it (`grep` of the ledger for `AbstractMethodError`, `PrimImmutableArray` and `BIG ||`). Owed: a row, with run 2's rung Y, whose R-1101 and R-1102 are the one library's run-time names, or the batch after.
+4. **R-780 stops programs that ran** (section 5). Owed: first among the walk rows of the batch after; its row already says it.
+5. **R-879's status** (section 3). Owed: a `ledger.py note` that its question is item 621's; the gather's brief: `--settled` names his answer or a POSITIONS entry, never a fork's default.
 6. **Item 621 and the batch record date the team's sentence to 2012.** The sentence on `self` in a `comprises` trait (`var-ref.tex:63-69`) came into this repository with `5a68404fdf`, David Chase's commit of 2012-07-19, which imports the whole tree ('Added odd random longs to MagicNumbers'; it adds `.antrc_Linux`, `BasicCoreFortress/` and more). The frozen copy holds the sentence (`Specification-1.0-frozen/basic/expressions/var-ref.tex:63-69`), and the skill cites that copy as "the Working Draft of February 2011" (`references/specification.md:6`); the 1.0 release of March 2008 does not hold it (`pdftotext Specification-1.0-frozen/fortress.1.0.pdf`: 'The type of self is the ...' only). Rung K's own revision note says "The Working Draft of February 2011". Owed: item 621's and `CLIMB-BATCH-36.md`'s "of 2012" corrected in the item's text, as a correction of its ground; the weighing by P-26 does not change.
 7. **Items that the record settles reached his list** (section 2): K.worker.1, G.worker.1, N.worker.1, N.skeptic.1, N.skeptic.2, judge-review.1. Owed: off his list, each with the entry that settles it; under tonight's rule the group "Climb batch 36, listed for his review" holds only item 621's pointer.
-8. **The plan's words were wider or narrower than what landed:** K3 (three exceptions), K7 (row 1046), G1 (the load reading and names without apis), G3 (object parameters), N1 (the compiled path at a call and across components), N2 (eight prelude coercions and `FortressBuiltin`'s three); and G's section gave the Appendix I clause of row 1124 but not of row 1123, which the judge's repair added.
-9. **The skeptics' work was right:** one defect of the change fixed (N's join positions), two older defects that the change repairs recorded with tests (rows 879, 1047), five rows filed with expected failures, one trim, and the reports' times and citations corrected. Row 780's earlier stop they recorded, where climb batch 35b's skeptic L fixed the like.
+8. **The plan's words were wider or narrower than what landed:** K3 (three exceptions), K7 (R-1046), G1 (the load reading and names without apis), G3 (object parameters), N1 (the compiled path at a call and across components), N2 (eight prelude coercions and `FortressBuiltin`'s three); and G's section gave the Appendix I clause of R-1124 but not of R-1123, which the judge's repair added.
+9. **The skeptics' work was right:** one defect of the change fixed (N's join positions), two older defects that the change repairs recorded with tests (R-879, R-1047), five rows filed with expected failures, one trim, and the reports' times and citations corrected. R-780's earlier stop they recorded, where climb batch 35b's skeptic L fixed the like.
 
 ### Corrections owed in the record
 
-- **POSITIONS, false and on the record's list:** P-174's sentence on row 1124 and its last sentence (G's and N's `REPORT.md` give the words); P-60's last sentence, "Rows 543 and 551: the compiled checker gives no call an intersection type where any declaration of the family has static parameters" (review.1).
-- **POSITIONS, false and on no list:** P-45's last sentence, "walk ... fails at a call on such a pair in a generic trait (rows 779 and 780)" (`POSITIONS.md:44`): since G, walk refuses row 780's valid pair at the extending object's first instance, before any call.
+- **POSITIONS, false and on the record's list:** P-174's sentence on R-1124 and its last sentence (G's and N's `REPORT.md` give the words); P-60's last sentence, "R-543 and R-551: the compiled checker gives no call an intersection type where any declaration of the family has static parameters" (review.1).
+- **POSITIONS, false and on no list:** P-45's last sentence, "walk ... fails at a call on such a pair in a generic trait (R-779 and R-780)" (`POSITIONS.md:44`): since G, walk refuses R-780's valid pair at the extending object's first instance, before any call.
 - **FACTS, false and not reworded by the gather or the review:**
-  - F-366 (`FACTS.md:279`): "and `u = 0` at `RR32` overflows the stack (row 528)": since K, `u = 0` for `u: RR32` is refused under the prelude, 'Ambiguous coercion in call to operator =' (fork K8; row 528 rewritten); `u = u` still overflows.
-  - F-174 (`FACTS.md:337`): "in a trait with static parameters it loads them, but a call to which both apply fails" (rows 779 and 780): since G, walk stops at the extending object's first instance.
+  - F-366 (`FACTS.md:279`): "and `u = 0` at `RR32` overflows the stack (R-528)": since K, `u = 0` for `u: RR32` is refused under the prelude, 'Ambiguous coercion in call to operator =' (fork K8; R-528 rewritten); `u = u` still overflows.
+  - F-174 (`FACTS.md:337`): "in a trait with static parameters it loads them, but a call to which both apply fails" (R-779 and R-780): since G, walk stops at the extending object's first instance.
   - F-232: "`DeclaredFunction`s ... still hash by identity" holds, made stronger; on the record's list.
-  - F-139 (row 528): "`=` at the prelude's `RR32` overflows the stack" holds for two `RR32` values.
-- **The ledger:** rows 1131 to 1138 filed; 499, 528, 770, 780, 1094 rewritten, 762 noted; 14 rows closed; `ledger.py landing-check` printed 'no finding' at the gather and the review. Row 879's note (finding 5). Two rows to file (findings 2 and 3).
+  - F-139 (R-528): "`=` at the prelude's `RR32` overflows the stack" holds for two `RR32` values.
+- **The ledger:** R-1131, R-1132, R-1133, R-1134, R-1135, R-1136, R-1137, R-1138 filed; 499, 528, 770, 780, 1094 rewritten, 762 noted; 14 rows closed; `ledger.py landing-check` printed 'no finding' at the gather and the review. R-879's note (finding 5). Two rows to file (findings 2 and 3).
 
 ## Part 2. Did the practice hold
 
@@ -321,20 +321,20 @@ Numbered on from `batch-35b-review.md`'s 1445.
 Found before the launch or inside the batch:
 - **The planner's text wrong, caught before the launch:** 1446, the Fable review's six corrections (`9bbd1bab2b`): fork K1's ground, fork K8's ground, the varying count of K's first test, G's tests of the variable's and the field's forms.
 - **The planner's text narrower than what landed:** 1447, fork K3's three exceptions; 1448, fork N1 on the compiled path; 1449, fork G1's load reading and key; 1450, the files beyond the sections (N's `typedApplication`, `forVarRef`, `FZZ.java`, `FortressBuiltin.fss`; C's `CodeGenClassWriter.java`, `forObjectDeclPrePass`, `forTraitDecl`; G's members of `OverloadedFunction.java` and its test api).
-- **A clause of the specification left out, caught:** 1451, row 1123 in Appendix I (the review; the judge's repair `6a0f7ffc62`).
+- **A clause of the specification left out, caught:** 1451, R-1123 in Appendix I (the review; the judge's repair `6a0f7ffc62`).
 - **A defect of a change, caught before landing:** 1452, a number in a join's result position refused on the compiled path (N's skeptic, `fed896a1a7`).
-- **Older defects that the change repairs, recorded with tests:** 1453, rows 879 and 1047 (K's skeptic).
-- **A defect of the tree found and filed, not the batch's:** 1454, rows 1137 (C) and 1138 (C's skeptic).
-- **A remaining form or a departure of the rung's design, filed:** 1455, rows 1131, 1132 (N), 1133, 1134, 1135 (G's skeptic), 1136 (K's skeptic).
-- **A quiet wrong answer turned into an earlier stop, recorded:** 1456, row 780 (G's skeptic).
-- **A report that said what was not so:** 1457, K's skeptic's fork lines; K's and N's reports' first-build times; N's words for P-174 at `RR64`; row 1138's found-by cell; the review's `CLIMB-BATCH-36.md:112`.
+- **Older defects that the change repairs, recorded with tests:** 1453, R-879 and R-1047 (K's skeptic).
+- **A defect of the tree found and filed, not the batch's:** 1454, R-1137 (C) and 1138 (C's skeptic).
+- **A remaining form or a departure of the rung's design, filed:** 1455, R-1131, R-1132 (N), 1133, 1134, 1135 (G's skeptic), 1136 (K's skeptic).
+- **A quiet wrong answer turned into an earlier stop, recorded:** 1456, R-780 (G's skeptic).
+- **A report that said what was not so:** 1457, K's skeptic's fork lines; K's and N's reports' first-build times; N's words for P-174 at `RR64`; R-1138's found-by cell; the review's `CLIMB-BATCH-36.md:112`.
 - **Sentences of the record made false, caught:** 1458, F-334, F-175, F-406, F-390, F-403, F-34, F-352 and P-60's last sentence (the review).
 
 Found by this review:
 - 1459, the `Both` set pinned as valid against the text and P-45 (Part 1, finding 2);
 - 1460, the crash of a failing `assert` under the one library, no row (finding 3);
-- 1461, row 1136's exception settled by his words, filed as his question (finding 1);
-- 1462, row 879 closed by a fork default (finding 5);
+- 1461, R-1136's exception settled by his words, filed as his question (finding 1);
+- 1462, R-879 closed by a fork default (finding 5);
 - 1463, P-45's, F-366's and F-174's sentences false, not reworded (Corrections owed);
 - 1464, sentences of the skill false on no list (Part 3);
 - 1465, item 621's date of the team's sentence (finding 6);
@@ -349,20 +349,20 @@ The sentences of `fortress-repo` that the landing makes false or needless, read 
 
 **Needless or false, on the record's list, checked at their lines:**
 1. `references/compiler.md:178`: "A tie: where two generic candidates fit a call equally, the checker sorts the candidates and keeps the first. The sort's order varies with what the same JVM compiled before. ... If a compiled test passes alone and fails in the suite, look for such a tie first." Goes; no tie follows a JVM's history now.
-2. `references/compiler.md:137`: "At `RR32`, `=` compiles and overflows the stack when it runs (ledger row 528)." Rewritten: `c = 0` is refused statically, 'Ambiguous coercion in call to operator ='; `=` of two `RR32` values still overflows.
-3. `references/revival-changes.md:15`: "In a departure, where two generic dotted methods of one name and parameter count differ only in their static parameters' bounds, walk drops one at load. ... a call on a `ZZ32` runs the first (row 1125)." Goes.
-4. `references/interpreter.md:29`: "A numeral type written as a return type, a variable's or a field's type loads. ... (ledger row 1124)." Goes, or narrows to the forms that still load: a static parameter's bound and a `typecase` arm (row 1135).
+2. `references/compiler.md:137`: "At `RR32`, `=` compiles and overflows the stack when it runs (ledger R-528)." Rewritten: `c = 0` is refused statically, 'Ambiguous coercion in call to operator ='; `=` of two `RR32` values still overflows.
+3. `references/revival-changes.md:15`: "In a departure, where two generic dotted methods of one name and parameter count differ only in their static parameters' bounds, walk drops one at load. ... a call on a `ZZ32` runs the first (R-1125)." Goes.
+4. `references/interpreter.md:29`: "A numeral type written as a return type, a variable's or a field's type loads. ... (ledger R-1124)." Goes, or narrows to the forms that still load: a static parameter's bound and a `typecase` arm (R-1135).
 5. `references/revival-changes.md:99`: "The tree departs: walk, the checker and the code generator read each as a `ZZ`, so walk refuses `Byte(v)` (F-341, F-342, F-347). Under walk, write `Byte(v.asZZ32)`, as the one library does: the getter raises `IntegerOverflow` outside `ZZ32`'s range." Goes.
-6. `references/compiler.md:49`, `:50`, `:52`: a varargs call (row 1091), a reduction over a range (row 1099), `=` and `<` of two strings and `=` of two booleans (row 994). Go; the list's lead-in and its last line stay for rows 1098, 1101, 1102.
+6. `references/compiler.md:49`, `:50`, `:52`: a varargs call (R-1091), a reduction over a range (R-1099), `=` and `<` of two strings and `=` of two booleans (R-994). Go; the list's lead-in and its last line stay for R-1098, R-1101, R-1102.
 
 **False, on no list:**
-- `references/interpreter.md:68`: "At load, it does not check two functional methods of a generic trait or object on their declared domains. It compares them at each call ... So such a pair that breaks the rules loads, and a call can fail with "Cannot find definition for method" (ledger row 780)." Since G, row 780's valid pair of generic functional methods stops at the extending object's first instance. Rewritten to say so, or the example dropped.
-- `references/revival-changes.md:17`: "For example, walk compares two functional methods of a generic trait or object at each call, not at load (row 780)." The same; the example needs another row or goes.
+- `references/interpreter.md:68`: "At load, it does not check two functional methods of a generic trait or object on their declared domains. It compares them at each call ... So such a pair that breaks the rules loads, and a call can fail with "Cannot find definition for method" (ledger R-780)." Since G, R-780's valid pair of generic functional methods stops at the extending object's first instance. Rewritten to say so, or the example dropped.
+- `references/revival-changes.md:17`: "For example, walk compares two functional methods of a generic trait or object at each call, not at load (R-780)." The same; the example needs another row or goes.
 
 **Short, on no list** (the writer judges whether a line is needed):
 - `references/revival-changes.md:36-43`: the plain trait type in the signatures now holds for a trait whose `comprises` clause lists types too (fork K1, item 621); the section speaks of self-typed traits only. The orientation update states K1 in FACTS beside F-225, as the record asks.
-- `references/revival-changes.md:99`, "A numeral whose number does not fit there is refused statically": not across components on the compiled path (row 1131), and a number at a call stays a `ZZ` compiled (row 1132). Since `403a0e60cb` the writer adds no sentence for a new trap; the rows go to the coordinator.
-- C's proposal for `references/compiler.md`'s list, rows 1137 and 1138 (`RECORD.md`, "Left for the coordinator and the skill writer"): two new traps, which by the same rule go to the coordinator, not into the skill.
+- `references/revival-changes.md:99`, "A numeral whose number does not fit there is refused statically": not across components on the compiled path (R-1131), and a number at a call stays a `ZZ` compiled (R-1132). Since `403a0e60cb` the writer adds no sentence for a new trap; the rows go to the coordinator.
+- C's proposal for `references/compiler.md`'s list, R-1137 and R-1138 (`RECORD.md`, "Left for the coordinator and the skill writer"): two new traps, which by the same rule go to the coordinator, not into the skill.
 
 **Sentences that hold, met by the batch:** `references/tests-writing.md:94`, the order; `references/tests-writing.md:140`, a line of the team's tests respelled with its value kept (no team test changed); `references/revival-changes.md:17`'s first sentence, "Walk's load check is not the verdict of these rules", which the `Both` set shows again.
 
@@ -371,12 +371,12 @@ The sentences of `fortress-repo` that the landing makes false or needless, read 
 The routing check of the manual's "After the landing: the coordinator's routing", step 2: each open row, record default and item for him has a home. Each item carries its kind in one line: a question that waits for him, or a default that only informs him.
 
 **Items for him: each has a home in `PLAN.md:814-822`; only K1 has a review-queue item (621).**
-- N.worker.1 and N.skeptic.1 (`:814`): settled by P-174 and P-46; off his list; row 1132 to the batch after.
+- N.worker.1 and N.skeptic.1 (`:814`): settled by P-174 and P-46; off his list; R-1132 to the batch after.
 - N.skeptic.2 (`:815`): settled by P-180; off his list.
-- G.worker.1 and G.skeptic.1 (`:816`): settled by P-174, P-180 and the record's reasoning for row 1124; off his list; row 1135 to the batch after.
-- K.worker.1 and K.skeptic.1 (`:817`): settled by his words and fork K3; off his list; row 1136 first in the batch after.
-- K.worker.2 (`:818`), K.worker.3 (`:819`): defaults that inform him; rows 770 and 1094 to the batch after.
-- K.skeptic.2 (`:820`): row 879's status; a note, with item 621 as its home.
+- G.worker.1 and G.skeptic.1 (`:816`): settled by P-174, P-180 and the record's reasoning for R-1124; off his list; R-1135 to the batch after.
+- K.worker.1 and K.skeptic.1 (`:817`): settled by his words and fork K3; off his list; R-1136 first in the batch after.
+- K.worker.2 (`:818`), K.worker.3 (`:819`): defaults that inform him; R-770 and R-1094 to the batch after.
+- K.skeptic.2 (`:820`): R-879's status; a note, with item 621 as its home.
 - review.1 (`:821`): P-60's sentence to the record-landing; the coordinator names the change to him with old and new words.
 - judge-review.1 (`:822`): settled by `references/specification.md:22`; off his list; with the first rung that edits the entry.
 - G.reserved.1: the landing's one line.
@@ -385,13 +385,13 @@ The routing check of the manual's "After the landing: the coordinator's routing"
 - With a home in a list or an item: 1131 and 1132 (`:814-815`), 1135 (`:816`), 1136 (`:817`), 770 (`:818`, and phase 5's line at `PLAN.md:120`), 1094 (`:819`), 724 (`:822`, and phase 5), 1098 (item 616).
 - **Five have no line of their own in `PLAN.md` or `review-queue.md`:** 1133, 1134, 1137, 1138 and 780 (rewritten). Owed (the homes are mine): 780, 1133 and 1134 with the `Both` row in the batch after's walk rung; 1137 and 1138 with the compiled one library's next walls.
 - **Two rows not yet filed:** the `Both` set and the `assert` crash (Part 1, findings 2 and 3).
-- Rows 528 (the prelude's `RR32`, until the switch-over, P-37), 499 (the dispatcher's half, phase 5), 762 (a note): their homes stand.
+- R-528 (the prelude's `RR32`, until the switch-over, P-37), 499 (the dispatcher's half, phase 5), 762 (a note): their homes stand.
 
 **Record defaults.** By the queue's head (his rule of 2026-11-24), forks K2 to K8, G1 to G3, N1, N2 and C1 to C3, none consequential, need no queue item: F-407, F-408 and F-409 and the rewritten entries state what N, K and C built, F-405 what G built, and the batch record keeps the forks. K1 is item 621.
 
-**Queue items that the landing built or made stale:** 621 stays, with rung K landed as its work; the record's "After the landing" names items 58 (row 543, built), 503 (its other forms, built but for row 1135) and 617 (run 2's Y), none of them in the queue's open list today. Item 616 still holds row 1098, which still stops `XXXOneLibraryRunVarargs`.
+**Queue items that the landing built or made stale:** 621 stays, with rung K landed as its work; the record's "After the landing" names items 58 (R-543, built), 503 (its other forms, built but for R-1135) and 617 (run 2's Y), none of them in the queue's open list today. Item 616 still holds R-1098, which still stops `XXXOneLibraryRunVarargs`.
 
-**PLAN lines that the batch built or made stale.** "Next" (`PLAN.md:13`), which names this batch as planned; phase 4's line for this batch, not yet written; `:60`'s list, which lacks this run's rows; the "Runs" line (`:9`), which can name the one-library programs that now run (`OneLibraryRunStringEquality`, `OneLibraryVarargsArguments`, `OneLibraryRangeReduction`, `OneLibraryArr`, `OneLibraryDot`); phase 5's line (`:120`) for row 770.
+**PLAN lines that the batch built or made stale.** "Next" (`PLAN.md:13`), which names this batch as planned; phase 4's line for this batch, not yet written; `:60`'s list, which lacks this run's rows; the "Runs" line (`:9`), which can name the one-library programs that now run (`OneLibraryRunStringEquality`, `OneLibraryVarargsArguments`, `OneLibraryRangeReduction`, `OneLibraryArr`, `OneLibraryDot`); phase 5's line (`:120`) for R-770.
 
 **The manual and the script:** process findings 1 to 5 and 7. **The skill:** Part 3. **FACTS and POSITIONS:** Part 1, "Corrections owed in the record".
 
@@ -399,19 +399,19 @@ The routing check of the manual's "After the landing: the coordinator's routing"
 
 **Run 2 of the record, climb batch 36b (F, Y, B, T), read again on this landed tree.**
 - F: `RR64`'s `coerce(x: ZZ32) = asFloat(x)` and `coerce(x: RR32) = asFloat(x)` stand at `Library/FortressLibrary.fss:386-387`, N's lines at `:388-389` beside them; `one_library_tests/OneLibraryDot.fss:9` calls `asFloat(i)`; the section's citations of `Specification/appendices/changes.tex` past `:4512` moved by K's new entry and the judge's four lines (`:4855`, `:5254`, `:5262`, `:5322`, `:5658` in the section; `revival-asfloat` stays at `:2882`).
-- Y: the crash of a failing `assert` with a message under the one library (Part 1, finding 3) is a run-time difference of the same family as rows 1101 and 1102; Y's section should name it, or the coordinator files its row first and routes it.
+- Y: the crash of a failing `assert` with a message under the one library (Part 1, finding 3) is a run-time difference of the same family as R-1101 and R-1102; Y's section should name it, or the coordinator files its row first and routes it.
 - B and T: run 1 touched none of their files.
 - The four rungs and the disk's four-rung floor stand.
 
-**The record's list for the later batch** (`CLIMB-BATCH-36.md`, "What the batch leaves out"): row 996; row 1098 after item 616; rows 1104 and 1105; rows 1106 to 1109; row 594; rows 1123, 1126 and 1118; row 1094 (fork K7); rows 744 and 1120 once their questions are settled; rows 1128 and 1129. review.1's Appendix I clauses of climb batch 35b are met in both halves and leave the list (`RECORD.md`, the judge's item).
+**The record's list for the later batch** (`CLIMB-BATCH-36.md`, "What the batch leaves out"): R-996; R-1098 after item 616; R-1104 and R-1105; R-1106, R-1107, R-1108, R-1109; R-594; R-1123, R-1126 and R-1118; R-1094 (fork K7); R-744 and R-1120 once their questions are settled; R-1128 and R-1129. review.1's Appendix I clauses of climb batch 35b are met in both halves and leave the list (`RECORD.md`, the judge's item).
 
 **Does it still hold?** Yes, with this landing's rows before it, by P-180 and in this order:
-1. Row 1136: the checker's error at a tie among one unit's own declarations that the overloading check accepts (Part 1, finding 1), with the error's test in place of `GenericTieInUnitFirstByPlace`.
-2. Walk's load check of generic methods, one rung: row 780 (the valid nested pair stopping at an object's first instance), the `Both` set refused at load with its row, rows 1133 and 1134; and row 1135 in `checkNumeralTypesWritten`, the same rung or beside it.
-3. Rows 1132 and 1131: the checker checks a numeral coercion's body at each numeral's instance (P-176), so a number at a call goes where a numeral goes and another component's coercion refuses statically, `RR64`'s and `RR32`'s infinity included.
-4. Rows 1137 and 1138, the compiled one library's next walls, with row 643, and the `assert` crash's row if Y does not take it.
-5. Row 770 (the export check) and row 1094 (the dotted form in a `comprises` trait).
-6. Row 724's clause in Appendix I with the first rung that edits the entry "Overloading with static parameters" (judge-review.1).
+1. R-1136: the checker's error at a tie among one unit's own declarations that the overloading check accepts (Part 1, finding 1), with the error's test in place of `GenericTieInUnitFirstByPlace`.
+2. Walk's load check of generic methods, one rung: R-780 (the valid nested pair stopping at an object's first instance), the `Both` set refused at load with its row, R-1133 and R-1134; and R-1135 in `checkNumeralTypesWritten`, the same rung or beside it.
+3. R-1132 and R-1131: the checker checks a numeral coercion's body at each numeral's instance (P-176), so a number at a call goes where a numeral goes and another component's coercion refuses statically, `RR64`'s and `RR32`'s infinity included.
+4. R-1137 and R-1138, the compiled one library's next walls, with R-643, and the `assert` crash's row if Y does not take it.
+5. R-770 (the export check) and R-1094 (the dotted form in a `comprises` trait).
+6. R-724's clause in Appendix I with the first rung that edits the entry "Overloading with static parameters" (judge-review.1).
 7. The merged-diff review's open findings: none after the judge's repair.
 
 ## What I did not do
@@ -421,7 +421,7 @@ The routing check of the manual's "After the landing: the coordinator's routing"
 - A workflow's journal holds no times. The run's times are the agents' first and last records, the commits' times and the reflogs.
 - These are by reading, not run:
   - that swapping the two `f` declarations in section 3's program makes the checker refuse `g`, and that no value reaches a tie that the overloading check accepts;
-  - that a program that never calls row 780's pair stops at its object's first instance;
+  - that a program that never calls R-780's pair stops at its object's first instance;
   - that the `Both` set breaks the Meet Rule for dotted methods (the checker's refusal is run, by the gate);
   - that the trim's `cw` is one writer between `startBridges` and `endBridges`.
 - I did not check each rung's reported runs against its logs; the skeptics and the merged-diff review did, and I cite them. I read the source diffs of the four rungs whole, and of the tests the programs that the decisions and findings name.
@@ -430,9 +430,9 @@ The routing check of the manual's "After the landing: the coordinator's routing"
 ## The steps due before the batch after
 
 1. **The landing's own steps** (`references/batch.md`, "The landing"): the batch's to-dos swept (no reminder held one); each decision named in one line: forks K1 to K8, G1 to G3, N1, N2, C1 to C3, and G.reserved.1.
-2. **The record-landing workflow for run 1** (`tools/record-landing/README.md`, with `batch: '36'`, `base: 'b5a758846dd8695c25d13a5885088454fb02dae3'`, `landing:` `61b50cd34a`'s full hash), with Part 3's list for the skill writer, P-174's two sentences, P-60's last sentence, P-45's clause on row 780, and F-366, F-174 and F-232; the coordinator then names each POSITIONS change to him with old and new words.
-3. **The record's corrections** (Part 1): row 879's note; item 621's and the batch record's date of the team's sentence; rows for the `Both` set and the `assert` crash, and the `Both` case moved out of `GenericMethodBoundsDifferWalk` into an expected failure.
-4. **The routing that no list holds yet** (Part 4): homes for rows 780, 1133, 1134, 1137 and 1138; the group "Climb batch 36, listed for his review" cut to the items that no entry settles, which leaves item 621's pointer; "Next", phase 4's line, `:60`'s list, the "Runs" line and phase 5's line.
+2. **The record-landing workflow for run 1** (`tools/record-landing/README.md`, with `batch: '36'`, `base: 'b5a758846dd8695c25d13a5885088454fb02dae3'`, `landing:` `61b50cd34a`'s full hash), with Part 3's list for the skill writer, P-174's two sentences, P-60's last sentence, P-45's clause on R-780, and F-366, F-174 and F-232; the coordinator then names each POSITIONS change to him with old and new words.
+3. **The record's corrections** (Part 1): R-879's note; item 621's and the batch record's date of the team's sentence; rows for the `Both` set and the `assert` crash, and the `Both` case moved out of `GenericMethodBoundsDifferWalk` into an expected failure.
+4. **The routing that no list holds yet** (Part 4): homes for R-780, R-1133, R-1134, R-1137 and R-1138; the group "Climb batch 36, listed for his review" cut to the items that no entry settles, which leaves item 621's pointer; "Next", phase 4's line, `:60`'s list, the "Runs" line and phase 5's line.
 5. **The base build of the landed tree** at `61b50cd34a` (the manual's routing, step 1a).
 6. **Run 2's sections read again on the landed tree** (Part 5): F's citations of `changes.tex`, its two `asFloat` coercions and `OneLibraryDot`; Y and the `assert` crash; then the generator's block for `--run 2`, its checks and the splice, the disk and the check-ins, as the record's "Before the launch" gives them.
 7. **The script and the manual** (process findings 1 to 5 and 7), before the next launch: step 7's candidates read and routed; the gather's cycle rule; the review's own clause where no stage reads the path; the gather's one-library tests in one call; `batch-measures.py`'s build pattern.
@@ -478,7 +478,7 @@ The words that this section uses:
         f[\T extends B\](x: T): String = "b"
         g[\X extends { A, B }\](x: X): ZZ32 = do r = f(x); r end
 
-    The checker keeps the first `f` that is written, and `g` compiles. Write the two `f` lines the other way round, and `g` is refused. Put `f` in another component, and the call is refused, 'Ambiguous call'. No value is both an `A` and a `B`, so no run is affected. Only whether the program compiles depends on the order. By your words this must be a static failure. The next batch makes it one. It is row 1136.
+    The checker keeps the first `f` that is written, and `g` compiles. Write the two `f` lines the other way round, and `g` is refused. Put `f` in another component, and the call is refused, 'Ambiguous call'. No value is both an `A` and a `B`, so no run is affected. Only whether the program compiles depends on the order. By your words this must be a static failure. The next batch makes it one. It is R-1136.
 
 - **G. Three walk errors that the rules settle.** Walk changed.
 
@@ -499,7 +499,7 @@ The words that this section uses:
   - Before: walk ran this, against your rule that a numeral type is only a parameter's type. Now: walk refuses it, as the checker does.
   - Two steps that need repair:
     - A walk test now says that an object can take `tb[\U extends Number\]` from one trait and `tb[\U extends ZZ32\]` from another. The specification refuses this, and the checker refuses it. Walk runs it. The next batch makes walk refuse it.
-    - An object of a trait with two valid generic `which` methods, one inside the other, now stops when the object is made. Before, it was made, and one call gave a wrong answer. No test or demo meets this. The next batch repairs it (row 780).
+    - An object of a trait with two valid generic `which` methods, one inside the other, now stops when the object is made. Before, it was made, and one call gave a wrong answer. No test or demo meets this. The next batch repairs it (R-780).
 
 - **N. `Byte(v)`, as you said.** Walk, the checker, the code generator, the libraries and seventeen tests changed.
 
@@ -510,7 +510,7 @@ The words that this section uses:
 
   - Before: both paths refused `Byte(v)`. The library and the tests wrote `v.asZZ32`.
   - Now: `v` converts where it stands, on both paths. The one library's coercions read `= v`, with no method call.
-  - Two places do not follow your rule yet on the compiled path. A number in a call goes to the declaration for a `ZZ`. And a number from another component that does not fit is not refused statically. Your rule P-174 settles both. They are rows 1131 and 1132 for the next batch.
+  - Two places do not follow your rule yet on the compiled path. A number in a call goes to the declaration for a `ZZ`. And a number from another component that does not fit is not refused statically. Your rule P-174 settles both. They are R-1131 and R-1132 for the next batch.
 
 - **C. Three crashes of compiled programs against the one library.** The code generator changed.
 
@@ -530,11 +530,11 @@ The words that this section uses:
 - **K4. The candidates are sorted by where they are written, before the rules order them.** The other way: sort them in an earlier phase that both paths run.
 - **K5. A tie that several declarations cover together has the intersection of their result types, as your rule P-60 says.** No other way was proposed.
 - **K6. The code generator casts `self` where the call takes a listed type's declaration.** The other way: a cast before every such call.
-- **K7. Two neighbouring defects are only reported, unless the same change repairs them.** One was repaired (row 1046).
+- **K7. Two neighbouring defects are only reported, unless the same change repairs them.** One was repaired (R-1046).
 - **K8. Under the prelude, `c = 0` for an `RR32` value is now refused.** Before, it compiled and overflowed the stack. The other way: add `=` to the prelude, which your rule P-37 forbids. It goes with item 621.
 - **G1. Walk tells generic methods apart by their bounds.** No other way was proposed.
 - **G2. Walk reads a tuple result element by element.** No other way was proposed.
-- **G3. Walk refuses a numeral type as a result, a variable's or a field's type when it loads the program.** Two places still load: a bound and a `typecase` arm (row 1135).
+- **G3. Walk refuses a numeral type as a result, a variable's or a field's type when it loads the program.** Two places still load: a bound and a `typecase` arm (R-1135).
 - **N1. A coercion's numbers convert where they stand, on both paths.** No other way was proposed.
 - **N2. No coercion calls a method on its numbers, in the libraries, the prelude and the tests.** No other way was proposed.
 - **C1. A generic function's class is named with its package.** No other way was proposed.

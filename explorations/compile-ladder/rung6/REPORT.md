@@ -2,7 +2,7 @@
 
 # Rung 6: the comparing operators of `IntLiteral`
 
-Landed. Eight bodies in one file, no api change, no Java, no Scala, no `ant compileAll`; `ant testFast` and `ant testSystem` both at zero failures and zero errors; three of the seven blocked files go from a run-time throw to a clean run whose output is byte-identical to the interpreter's, which moves the ladder's pass count from 75 to 78. It also opens one new gap, ledger row 317, recorded and not repaired: on an integer literal the code generator has wrapped negative, the comparisons now answer the opposite of the interpreter where the stub used to throw.
+Landed. Eight bodies in one file, no api change, no Java, no Scala, no `ant compileAll`; `ant testFast` and `ant testSystem` both at zero failures and zero errors; three of the seven blocked files go from a run-time throw to a clean run whose output is byte-identical to the interpreter's, which moves the ladder's pass count from 75 to 78. It also opens one new gap, ledger R-317, recorded and not repaired: on an integer literal the code generator has wrapped negative, the comparisons now answer the opposite of the interpreter where the stub used to throw.
 
 This is the first rung whose files reach a run. Rungs 1 to 5 all moved files between compile phases; this one is past disambiguation, past the checker, past codegen and past the link, and the defect it closes is in the library's bodies rather than in its declarations.
 
@@ -12,17 +12,17 @@ The baseline's missing-name ranking is five times spent. Re-derived after rungs 
 
 Every entry above 4 is behind a fork the plan reserves or behind a substantial feature, and each was checked rather than assumed; rung 5's report carries that derivation for all of them but `Char`.
 
-`Char` is the largest clean one at 6 files and is not a library rung at all. The compiler world already carries the same entity under the name `Character` (`CompilerBuiltin.fsi:483-530`) and char literals type as `Character`, so the only honest shape is `type Char = Character`; type aliases are unimplemented, `IndexBuilder.scala:187` is `case d:TypeAlias => bug("Not yet implemented: " + d)`, which is ledger row 18. Of the six files only two name `Char` on their own; the other four reach it through interpreter-only apis (`File.fsi`, `FileSupport.fsi`, `FlatString.fsi`, `Stream.fsi`, `Format.fsi`) that carry `Maybe` and the generator tower behind them. None of the six could reach a run.
+`Char` is the largest clean one at 6 files and is not a library rung at all. The compiler world already carries the same entity under the name `Character` (`CompilerBuiltin.fsi:483-530`) and char literals type as `Character`, so the only honest shape is `type Char = Character`; type aliases are unimplemented, `IndexBuilder.scala:187` is `case d:TypeAlias => bug("Not yet implemented: " + d)`, which is ledger R-18. Of the six files only two name `Char` on their own; the other four reach it through interpreter-only apis (`File.fsi`, `FileSupport.fsi`, `FlatString.fsi`, `Stream.fsi`, `Format.fsi`) that carry `Maybe` and the generator tower behind them. None of the six could reach a run.
 
 The cluster this rung takes does not appear in the missing-name ranking at all, because no name is missing. Seven files of `ProjectFortress/tests/` compile clean, link clean and then die in the same place: `fortress.CompilerBuiltin$IntLiteral$DefaultTraitMethods`, `CompilerFailureDetectedAtRunTime`. They are the files closest to passing anywhere on the ladder, and they are the only remaining cluster where a library edit reaches the run phase.
 
 ## The defect
 
-A binding written without a declared type from an integer literal keeps the static type `IntLiteral` on the compile path. That is the same typing ledger row 79 records from the other side, where `typecase` reads it and gives a different answer than the interpreter.
+A binding written without a declared type from an integer literal keeps the static type `IntLiteral` on the compile path. That is the same typing ledger R-79 records from the other side, where `typecase` reads it and gives a different answer than the interpreter.
 
 The compiler world declares the whole operator family on `trait IntLiteral`, 33 declarations at `CompilerBuiltin.fsi:378-410`, and every body at `.fss:816-848` is `throw CompilerFailureDetectedAtRunTime`.
 
-Because an applicable `IntLiteral` overload is therefore always found, coercion to `ZZ32` or `ZZ64` never runs, and the program reaches the throwing body. Declaring the family is what causes the failure; the stubs are not a fallback behind a coercion, they are in front of it. That is ledger row 80.
+Because an applicable `IntLiteral` overload is therefore always found, coercion to `ZZ32` or `ZZ64` never runs, and the program reaches the throwing body. Declaring the family is what causes the failure; the stubs are not a fallback behind a coercion, they are in front of it. That is ledger R-80.
 
 ## Where the line goes, and why it is the interpreter's own line
 
@@ -59,7 +59,7 @@ The two differ observably at one boundary: a literal of `bitLength` above 64 is 
 
 Below that boundary neither getter helps, because the value is already wrong when the getter runs: see "What this rung opened".
 
-The comparisons are written over the getter rather than over a `cmp`, because the compiler world's `IntLiteral` has no `cmp`: the interpreter's is a `builtinPrimitive` (ledger row 309), which the compile path has no counterpart for.
+The comparisons are written over the getter rather than over a `cmp`, because the compiler world's `IntLiteral` has no `cmp`: the interpreter's is a `builtinPrimitive` (ledger R-309), which the compile path has no counterpart for.
 
 `MIN` and `MAX` are written over this trait's own `<=` rather than over `asZZ64`, so that the two families cannot drift apart, and so that the three-way relation between `MIN`, `MAX` and `<=` holds by construction.
 
@@ -109,7 +109,7 @@ All three were also run under `walk` and the compiled output is byte-identical (
 
 ## What this rung opened
 
-Giving the comparisons bodies turned one loud failure into a silent wrong answer, which is the class ledger row 79 calls the most dangerous item in the ledger. It is ledger row 317, and it is recorded rather than repaired: the cause is in the code generator and a codegen edit is a rung of its own, with its own test.
+Giving the comparisons bodies turned one loud failure into a silent wrong answer, which is the class ledger row 79 calls the most dangerous item in the ledger. It is ledger R-317, and it is recorded rather than repaired: the cause is in the code generator and a codegen edit is a rung of its own, with its own test.
 
 `CodeGen.forIntLiteralExpr` (`CodeGen.java:3859-3893`) splits on `BigInteger.bitLength()`. `bitLength() <= 32` goes through `BigInteger.intValue()` and `bitLength() <= 64` through `BigInteger.longValue()`, but `bitLength()` of a non-negative `BigInteger` does not count a sign bit, so a positive literal in `[2^31, 2^32)` has bitLength exactly 32 and a positive literal in `[2^63, 2^64)` has bitLength exactly 64, and both wrap negative. `4294967295` and `18446744073709551615` are each stored as `-1`. The author's own comment on the line above the split is "This might not work".
 
@@ -133,6 +133,6 @@ The whole arithmetic family: juxtaposition, unary and binary `-`, `+`, `DOT`, `D
 
 That is rung 7, and its shape is known: a `nativeHelpers` method plus an entry in `NamingCzar.java:367-377` beside `charMakeCharacterWithSpecialCompilerHackForCharacterResultType`, which is the precedent for exactly this problem on `Character`. Three of this rung's seven files wait on it.
 
-Row 80's own probe, `explorations/compiler-probes/p36.fss`, now compiles and runs. It answers `p36  1` against the interpreter's `p36 1`: the value is the interpreter's, and the one remaining character of difference is row 76's inserted space in string juxtaposition, which is not this row's.
+R-80's own probe, `explorations/compiler-probes/p36.fss`, now compiles and runs. It answers `p36  1` against the interpreter's `p36 1`: the value is the interpreter's, and the one remaining character of difference is R-76's inserted space in string juxtaposition, which is not this row's.
 
-Ledger row 79, the `typecase` reading of the same `IntLiteral` typing, is not closed by this rung and keeps its state. The typing is unchanged; only the bodies reached through it are.
+Ledger R-79, the `typecase` reading of the same `IntLiteral` typing, is not closed by this rung and keeps its state. The typing is unchanged; only the bodies reached through it are.

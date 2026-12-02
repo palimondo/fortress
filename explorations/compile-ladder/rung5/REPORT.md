@@ -20,7 +20,7 @@ Everything above `//` is behind a fork the plan reserves or behind a substantial
 
 `Thread` is 6 files (`Spawn1`-`Spawn6`) whose only error is `Thread is undefined.`, but `CodeGen.java` has no `Spawn` visitor, so the rung is a runtime and codegen feature.
 
-`builtinPrimitive` is ledger row 309, the interpreter's native convention with no compiled-path counterpart, and three of its five files are `XXX` negative tests.
+`builtinPrimitive` is ledger R-309, the interpreter's native convention with no compiled-path counterpart, and three of its five files are `XXX` negative tests.
 
 `Missing parameter type for x` is 5 files raised at `staticenv/STypeEnv.scala:191` for a `Param` with no declared type; the rung is real parameter-type inference.
 
@@ -36,7 +36,7 @@ It pins the separator four ways, so that a body concatenating with the wrong cha
 
 The newline is built with `makeCharacter(10).asString` (`CompilerBuiltin.fsi:481`) rather than written as a string escape, so the test pins the operator and not the lexer.
 
-The right operand is exercised at `Object` as well as at `String`, because the four blocked programs put a `ZZ32` there. The left operand is written with `||` and not with juxtaposition, although the blocked programs write `"z = " z.n // "w = " w.n`: juxtaposition inserts a space on the compiled path (ledger row 76) and that difference is not this rung's.
+The right operand is exercised at `Object` as well as at `String`, because the four blocked programs put a `ZZ32` there. The left operand is written with `||` and not with juxtaposition, although the blocked programs write `"z = " z.n // "w = " w.n`: juxtaposition inserts a space on the compiled path (ledger R-76) and that difference is not this rung's.
 
 Only the infix form is exercised. The interpreter also carries the prefix and postfix forms (`opr //(self)` at `Library/FortressLibrary.fss:4057`, the top-level `opr (x:Any)//` at `:4206`) and the doubled `///`; no blocked program reaches them, so they are not in the rung.
 
@@ -58,7 +58,7 @@ One declaration, not the interpreter's four. The interpreter separates `(self, a
 
 The api declaration is written without `abstract`, which is the spelling `CompilerBuiltin.fsi` uses for every other `String` method that has a default body in the component (`opr <`, `opr =`, `opr CMP` and the rest); `abstract opr juxtaposition` is the one exception in the file and is not the model followed.
 
-The body uses `||` and not `|||`. `|||` is the "smart" concatenation that inserts a space, which is ledger row 76; `//` must insert exactly the newline, which is what the test's length assertion catches.
+The body uses `||` and not `|||`. `|||` is the "smart" concatenation that inserts a space, which is ledger R-76; `//` must insert exactly the newline, which is what the test's length assertion catches.
 
 `makeCharacter(10).asString` rather than a `"\n"` literal, so the rung is independent of how a string escape survives into a constant pool. The interpreter's own `newline` is `lineSeparator` (`Library/String.fss:557`), a system property, which the compiler world has no counterpart for and which this rung deliberately does not import.
 
@@ -80,7 +80,7 @@ The four files whose first error was this name, run before and after with the ba
 |---|---|---|---|
 | `tests/wrapZZ.fss` | disambiguate | typecheck | `Cannot infer type for functional method WrapZZ.+ … reference cycle` (2), then `Could not check call to operator /` |
 | `tests/overloadGenericNon.fss` | disambiguate | typecheck | `Cannot infer type for function +(s:WrapZZ, o:WrapZZ) … reference cycle` (2) |
-| `tests/OverloadBuiltinParam.fss` | disambiguate | typecheck | `java.lang.Error: Not yet implemented`, `STypesUtil.makeInferenceArg` (ledger row 307) |
+| `tests/OverloadBuiltinParam.fss` | disambiguate | typecheck | `java.lang.Error: Not yet implemented`, `STypesUtil.makeInferenceArg` (ledger R-307) |
 | `tests/compoundArray.fss` | disambiguate | typecheck | `NoSuchElementException: head of empty list`, `impls/Misc.scala:876` |
 
 All four clear the name: `Operator // is not defined.` appears in none of the four after-outputs. Nothing moved down; none of the four passed before and none passes now, so the ladder's pass count stays at 75. No file reaches a run, so there is no differential check against `walk` for this rung.
@@ -93,7 +93,7 @@ Two of them are one defect. `wrapZZ.fss` and `overloadGenericNon.fss` both decla
 
 `wrapZZ.fss` carries a third error past that, `Could not check call to operator /` with `(RR64, RR64)->RR64 is not applicable to an argument of type (IntLiteral, IntLiteral)`, from its `1 / 0` deliberate failure path: the compiler world declares `/` only on `RR64`. A small library name, and its own rung.
 
-`OverloadBuiltinParam.fss` declares `opr +[\T extends Number, nat n, nat m\]` and crashes in `STypesUtil.makeInferenceArg` (`STypesUtil.scala:557`) with `java.lang.Error: Not yet implemented`. That is exactly ledger row 307, the checker's total absence of `nat`-kinded static parameters, which until now had been measured only from the prelude probe's own six-line program; this rung is the first time the interpreter test corpus reaches it. It is step 4 of the plan (`reviews/nat-checking-plan.md`) and not a library rung.
+`OverloadBuiltinParam.fss` declares `opr +[\T extends Number, nat n, nat m\]` and crashes in `STypesUtil.makeInferenceArg` (`STypesUtil.scala:557`) with `java.lang.Error: Not yet implemented`. That is exactly ledger R-307, the checker's total absence of `nat`-kinded static parameters, which until now had been measured only from the prelude probe's own six-line program; this rung is the first time the interpreter test corpus reaches it. It is step 4 of the plan (`reviews/nat-checking-plan.md`) and not a library rung.
 
 `compoundArray.fss` writes `a : RR64[2,2] = [ … ]` and crashes at `impls/Misc.scala:876`, `val first = dims.head` on an empty list after every element of the `ArrayElements` literal failed to check. It is the `head of empty list` class, 10 files in the re-derived ranking, and behind it is the array-representation fork. Predicted before the run and confirmed.
 

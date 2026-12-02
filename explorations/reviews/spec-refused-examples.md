@@ -142,14 +142,14 @@ two libraries, the papers and the history, the library's own way first.
    - **Walk: refused, even with rung C [measured, `AltEmptyCoerce`].** The typed binding fails
      with `RHS expression type SEmptyMark is not assignable to LHS type SList[\ZZ32\]`.
    - **Why:** under walk a coercion declared in a *generic* trait is not applied. Rung C left
-     this open as ledger row 389, with the expected-failure test
+     this open as ledger R-389, with the expected-failure test
      `ProjectFortress/tests/XXXCoercionGenericTraitRungC.fss`.
    - **What it is not:** round 3's `AltGenericCoerceArg` puts the trait's parameter into the
      coercion's argument type (`coerce(m: Mark[\T\])`). Walk still refuses it, and the compiled
-     path runs it [measured]. So the cause is row 389 itself, not the fact that `SEmptyMark`
+     path runs it [measured]. So the cause is R-389 itself, not the fact that `SEmptyMark`
      leaves `T` to be found from the declared type.
    - **Overturned:** the first version said walk would get this way from batch 4's coercion
-     rung. Rung C landed and does not give it; row 389 must be fixed first.
+     rung. Rung C landed and does not give it; R-389 must be fixed first.
 3. **A covariant generic and one object at the bottom type**, Scala's `Nil` and Kotlin's
    `EmptyList`: `trait List[\covariant T\]`, `object Empty extends List[\BottomType\]`. The
    `covariant` keyword exists (below). The bottom type cannot be written: the specification's
@@ -181,8 +181,8 @@ two libraries, the papers and the history, the library's own way first.
    `Empty[\ZZ32\]` where a `List[\ZZ32\]` is expected. Not implemented on either path
    **[measured earlier: `FACTS.md` § Execution model, the entry of 2026-09-19 on generic objects
    without static arguments]**; the specification's inference chapter is a stub
-   (`basic/inference.tex`, ledger row 21). **[read]**
-7. **Binding the where-clause variable**, the specification's own way, which ledger row 331 and
+   (`basic/inference.tex`, ledger R-21). **[read]**
+7. **Binding the where-clause variable**, the specification's own way, which ledger R-331 and
    worklist item 12 (the ledger's revival worklist, now in `explorations/fortress-gap-ledger-history.md`) hold as future work. Under route A this way
    is closed, not only postponed: a bound `T` in an extends clause makes the type a member of
    every instantiation, which is what the rule refuses. **[inferred from the rule's definition;
@@ -238,7 +238,7 @@ two libraries, the papers and the history, the library's own way first.
      itself.` Its acyclicity check records a coercion's source by trait name only, dropping the
      static arguments (`TypeHierarchyChecker.scala:102-121`). So `C[\T\]`'s coercion from
      `C[\S\]` reads as `C` coercing from `C`. **[read]**
-   - Walk refuses the binding, by ledger row 389, as in Idea 1's way 2.
+   - Walk refuses the binding, by ledger R-389, as in Idea 1's way 2.
    - **New finding:** the specification's own example of this spelling, `Vector[\T\]` coercing
      from `Vector[\S\]` (`conversions-coercions.tex:213-216`), is the same shape. By that code the
      compiled checker would refuse it too. **[inferred from the probe and the code; the
@@ -307,9 +307,9 @@ two libraries, the papers and the history, the library's own way first.
     - compile: `T is not in the kind env`;
     - walk: `InterpreterBug ... uninstantiated`.
   - `AltEmptyCoerce`, a marker object plus a `coerce` in `SList[\T\]`: 0, 0, 1. Walk fails by
-    row 389: a generic trait's coercion is not applied.
+    R-389: a generic trait's coercion is not applied.
   - `AltGenericCoerceArg`, the same with `T` in the coercion's argument: 0, 0, 1. Walk fails by
-    row 389.
+    R-389.
   - `AltEmptyBottom`, a covariant list with `Empty extends SList[\BottomType\]`: 255, none, 255.
     Both paths report `BottomType is undefined`.
   - `AltCovariantBounded`, the widening function `widen[\T, S extends T\]`: 0, 0, 0. It prints
@@ -319,7 +319,7 @@ two libraries, the papers and the history, the library's own way first.
     - walk: the binding is not assignable.
   - `AltCovariantCoerce`, `coerce[\S extends T\](c: C[\S\])`: 255, none, 1.
     - compile: the checker reports `Cyclic type hierarchy`;
-    - walk: row 389.
+    - walk: R-389.
   - `AltEveryContra`, `D[\contravariant T\]` with `C extends D[\Any\]`: 1, none, 1.
     - compile: the code generator crashes on `Any`;
     - walk: the binding is not assignable.
@@ -329,7 +329,7 @@ two libraries, the papers and the history, the library's own way first.
 
   Rung C's coercion does apply at typed bindings under walk: `Coercions.coerceToDeclared`, one
   of the three places named in its commit. The walk failures of the two coercion rows are
-  therefore row 389 and nothing more general.
+  therefore R-389 and nothing more general.
 
   What the round-2 and round-3 results come to:
   - **Two ways run on both paths:** the library's parametric object and the library's widening
@@ -504,7 +504,7 @@ and keeps the original text and route C recoverable (2026-09-24, `POSITIONS.md:8
   and the marker coercion 2011, variance 2011-2012, Naden 2012. For E1, the type group's late
   spelling of covariance is the `covariant` keyword, not the self-extension. For E3 and E4 the
   group's late shapes are Steele's marker plus coercion (compiled world) and the parametric object
-  (interpreter library, decided for the one library in row 331).
+  (interpreter library, decided for the one library in R-331).
 - **Library practice**: parametric objects with factories (E3, E4), invariant parameters with
   widening functions (E1), no algebra on `Object` (E7), and, after the flattening rung, flat
   numbers (E5, E6).
@@ -521,11 +521,11 @@ and keeps the original text and route C recoverable (2026-09-24, `POSITIONS.md:8
     position describes a checker feature the team never finished at run time.
   - The library's widening function runs on both paths (`AltCovariantBounded`). Late-over-early
     and library practice no longer conflict for anything that can be written today.
-- **Row 331 is changed in meaning, not in outcome.** Its "future work gated on where clauses"
+- **R-331 is changed in meaning, not in outcome.** Its "future work gated on where clauses"
   (`POSITIONS.md:51`) now leads to a refusal. Under route A the specification's bare `Nothing`
   has only two roads left:
   - A coercion from a marker. It runs compiled today (`AltEmptyCoerce`, `MaybeRungM`). Walk needs
-    ledger row 389 fixed, which rung C did not cover **[measured]**. The first version said
+    ledger R-389 fixed, which rung C did not cover **[measured]**. The first version said
     "walk needs batch 4's coercion rung"; that is **overturned**.
   - Covariance plus a writable bottom type. That is a language addition, and both halves are now
     measured absent at run time.
@@ -562,11 +562,11 @@ and keeps the original text and route C recoverable (2026-09-24, `POSITIONS.md:8
      parameters. It is not yet written, and the code generator refuses any object with a where
      clause today (`CodeGen.java:4088`).
 2. The compiled prelude's way: `object Empty end` and `coerce(_: Empty) = EmptyList[\T\]` in
-   `List[\T\]`. Runs compiled; walk refuses it until ledger row 389 is fixed (`AltEmptyCoerce`).
+   `List[\T\]`. Runs compiled; walk refuses it until ledger R-389 is fixed (`AltEmptyCoerce`).
    Commits him to:
    - the example moving to the coercion chapter;
    - a walk fix beyond rung C;
-   - two names for one idea, against row 331's choice for `Nothing`.
+   - two names for one idea, against R-331's choice for `Nothing`.
 3. Covariance and a bottom object, `object Empty extends List[\BottomType\]`. Measured dead on
    both paths: the name is unbound (`AltEmptyBottom`), and variance does not reach run time
    (`AltCovariantVariance`). Commits him to three new things:
@@ -609,20 +609,20 @@ and keeps the original text and route C recoverable (2026-09-24, `POSITIONS.md:8
    requirement forbids.
 3. The coercion chapter's spelling: `coerce[\S extends T\](x: C[\S\])`. Measured refused on both
    paths (`AltCovariantCoerce`): the compiled checker reports `Cyclic type hierarchy` by its
-   name-only cycle check, and walk fails by row 389. Commits him to:
+   name-only cycle check, and walk fails by R-389. Commits him to:
    - fixing both;
    - noting that the coercion chapter's own `Vector` example has the same shape.
 
-**E4, `Nothing`** (decided as row 331; what route A adds):
+**E4, `Nothing`** (decided as R-331; what route A adds):
 1. Write the library's `value object Nothing[\T\] extends Maybe[\T\]` into `convenience.tex`, drop
    the `excludes` clause (ill-formed on an object), keep `Maybe comprises { Nothing[\T\], Just[\T\] }`,
    spell the defaults in `basic/exceptions.tex:114-124` as `Nothing[\String\]` and
-   `Nothing[\Exception\]`, and record that route A closes the where-clause road of row 331.
+   `Nothing[\Exception\]`, and record that route A closes the where-clause road of R-331.
    Commits him to: explicit arguments until inference; the rung M lines and the gated
    `MaybeRungM` line 15 going at the switch-over, as already decided.
 2. The compiled prelude's marker plus coercion in the specification. Commits him to:
-   - reopening row 331, a closed decision;
-   - fixing row 389 in walk (`AltEmptyCoerce`).
+   - reopening R-331, a closed decision;
+   - fixing R-389 in walk (`AltEmptyCoerce`).
 
 **E5 and E6, the tower** (decided by route A; the specification follows):
 1. Rewrite the chapters' headers and "subtype of" lists to the flat library once the flattening

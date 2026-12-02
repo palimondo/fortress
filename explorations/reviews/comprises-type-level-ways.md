@@ -1,4 +1,4 @@
-<!-- PLAN item 26, ledger row 491: do the specification's passages that read a `comprises` clause at the level of types still follow from the clauses for every program since climb batch 7C, and if not, what should the specification and the two implementations do. The nine steps and every way, for Pavol through the coordinator, written 2026-09-28 by a clean worker (Opus), finished at 19:52 UTC, no recommendation but its reading, marked. Read: CLAUDE.md, protocol.md, POSITIONS.md whole, the two FACTS entries on `comprises`, ledger rows 487-492, rung X's REPORT.md, decision-record.md section 4 and SKEPTIC.md sections 9-14, climb-batch-7C/RECORD.md, merged-tests/between-y.txt, reviews/batch-7C-review.md, reviews/anyintegral-comprises-ways.md and -judgement.md, PLAN.md items 26-27 and batch 7b's line, CLIMB-BATCH-7.md rung S; the four passages; Documentation/Specification/Prose/Language/types.tick; Papers/Types/exc-spec.tick; Papers/Welterweight (grammar, static, fig-subtyping, fig-meetrule, fig-covered, evaluation); the checker's TypeAnalyzer, TypeHierarchyChecker, AbstractMethodChecker, Functionals; walk's FType and BuildEnvironments. Cited from the record and not re-measured: SkBetweenAssign, SkThroughOwnClause, SkMeetSingle, MeetExample, BetweenTwoClosed. Measured now (nothing on record answered them): eight small programs and the team's Compiled240.fss, on both paths of the landed 7C build in /home/user/fortress-intprose (d2d5f7e24: 7C's checker and interpreter, two library comments changed since), private caches, one thread; and a scan of the one library's clauses. Scripts, probes and captures in explorations/reviews/comprises-type-level-ways/. Nothing tracked was edited; nothing heavy was run; no timing is reported. -->
+<!-- PLAN item 26, ledger R-491: do the specification's passages that read a `comprises` clause at the level of types still follow from the clauses for every program since climb batch 7C, and if not, what should the specification and the two implementations do. The nine steps and every way, for Pavol through the coordinator, written 2026-09-28 by a clean worker (Opus), finished at 19:52 UTC, no recommendation but its reading, marked. Read: CLAUDE.md, protocol.md, POSITIONS.md whole, the two FACTS entries on `comprises`, ledger R-487, R-488, R-489, R-490, R-491, R-492, rung X's REPORT.md, decision-record.md section 4 and SKEPTIC.md sections 9-14, climb-batch-7C/RECORD.md, merged-tests/between-y.txt, reviews/batch-7C-review.md, reviews/anyintegral-comprises-ways.md and -judgement.md, PLAN.md items 26-27 and batch 7b's line, CLIMB-BATCH-7.md rung S; the four passages; Documentation/Specification/Prose/Language/types.tick; Papers/Types/exc-spec.tick; Papers/Welterweight (grammar, static, fig-subtyping, fig-meetrule, fig-covered, evaluation); the checker's TypeAnalyzer, TypeHierarchyChecker, AbstractMethodChecker, Functionals; walk's FType and BuildEnvironments. Cited from the record and not re-measured: SkBetweenAssign, SkThroughOwnClause, SkMeetSingle, MeetExample, BetweenTwoClosed. Measured now (nothing on record answered them): eight small programs and the team's Compiled240.fss, on both paths of the landed 7C build in /home/user/fortress-intprose (d2d5f7e24: 7C's checker and interpreter, two library comments changed since), private caches, one thread; and a scan of the one library's clauses. Scripts, probes and captures in explorations/reviews/comprises-type-level-ways/. Nothing tracked was edited; nothing heavy was run; no timing is reported. -->
 
 # The passages that read `comprises` at the level of types: every way, with the nine steps
 
@@ -27,7 +27,7 @@
   - exclusion, on both paths;
   - a type below a union, in the checker (Steele, June 2012);
   - the covering check for abstract methods, in the checker.
-  The one place neither path uses a clause is finding a meet. That is row 492.
+  The one place neither path uses a clause is finding a meet. That is R-492.
 - Top-level abstract function declarations are refused by both paths. The team's own 2009 test of them (`Compiled240.fss`) has no harness file. This is a candidate ledger row.
 
 **The ways, in short.**
@@ -38,11 +38,11 @@
 5. Keep the type statements, with a proviso "for this program".
 6. For P3 only, read "every immediate subtype" literally.
 
-**My reading.** Way 2. Batch 7b's rung S writes P2's part, and rungs C and W take row 492's repair with it.
+**My reading.** Way 2. Batch 7b's rung S writes P2's part, and rungs C and W take R-492's repair with it.
 
 **For batch 7b.**
-- Under way 2, rung S's new Meet rule is a rule that no path runs until C and W repair row 492. That is rung S's own stop, so the three must land together.
-- Once row 492 is repaired, a call whose argument's static type sits in between has two minimal candidates. How that call is typed needs one sentence.
+- Under way 2, rung S's new Meet rule is a rule that no path runs until C and W repair R-492. That is rung S's own stop, so the three must land together.
+- Once R-492 is repaired, a call whose argument's static type sits in between has two minimal candidates. How that call is typed needs one sentence.
 
 ## 1. The mathematics
 
@@ -57,7 +57,7 @@
 
 Cited from the record:
 - `SkBetweenAssign` (the static-parameter case under two closed traits, `v: V = g`). The checker refuses the assignment, "Right-hand side has type G[\ZZ32\], but declared type is V". Walk prints `PASS` (`compile-ladder/rung-spec-comprises/probes/skeptic/SkBetweenAssign.txt`; `compile-ladder/climb-batch-7C/merged-tests/between-y.txt`).
-- The Meet Rule's own example and its one-member form are refused by both paths. Neither path looks for a meet in the clauses at all (row 492; `SkMeetSingle.txt`, `MeetExample.txt`).
+- The Meet Rule's own example and its one-member form are refused by both paths. Neither path looks for a meet in the clauses at all (R-492; `SkMeetSingle.txt`, `MeetExample.txt`).
 - `SkThroughOwnClause` (a trait with a clause of its own between `T` and its listed types) is accepted by the base's checker, before rung Y (`compile-ladder/rung-spec-comprises/probes/skeptic/SkThroughOwnClause.txt`).
 
 Measured now, both paths of the landed 7C build (`comprises-type-level-ways/captures/`; `run.sh`):
@@ -73,7 +73,7 @@ Measured now, both paths of the landed 7C build (`comprises-type-level-ways/capt
 - `AbsMethodMissing` (only `name(o: O)` defined): the checker refuses, "The inherited abstract method name(a:A):String from the trait Namer has no concrete implementation". Walk prints `PASS`, since only `O` is called.
 - `AbsMethodGeneric` (one definition `name[\X\](g: Gen[\X\])` for the immediate subtype):
   - The checker refuses, "Domain A is not a subtype of Gen[\X$2\]".
-  - Walk stops with an `InterpreterBug`, "MethodClosure name(a:A) … has neither body nor def": it chose the abstract declaration. Rows 100 and 405 record the same symptom.
+  - Walk stops with an `InterpreterBug`, "MethodClosure name(a:A) … has neither body nor def": it chose the abstract declaration. R-100 and R-405 record the same symptom.
 - `AbsFnBetween`, `AbsFnMissing`, `AbsFnGeneric` (the same three shapes as top-level functions, P3's own feature) and the team's `ProjectFortress/compiler_tests/Compiled240.fss` (2009, "Tests top-level abstract function signature and comprises-based overloading", no `.test` file):
   - Walk refuses every one at load, "bug! Function definition should have a body expression" (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java:292`).
   - The compiled checker accepts all four with no error, the missing arm included (`captures/typecheck-abstract-functions.txt`).
@@ -118,7 +118,7 @@ Read, where each implementation already uses a clause:
   - rule Sub-Comprises: a trait with a clause is below whatever every listed type is below (`fig-subtyping.tick:207-211`);
   - the Covered judgement for abstract declarations, "considered to be covered if it is implemented for all the types comprised" (`static.tick:27-47`, `fig-covered.tick:9-13`).
   - Its Meet rule still asks for a declaration whose domain is equivalent to the intersection (Meet-Third, `fig-meetrule.tick:56-60`).
-  - Its intersection rule asks one side to be below `V`, or the two sides to exclude each other (`fig-subtyping.tick:48-51`). So, by reading, the calculus cannot derive `S ∩ T` below `V` for the example either. That agrees with row 492 on both paths.
+  - Its intersection rule asks one side to be below `V`, or the two sides to exclude each other (`fig-subtyping.tick:48-51`). So, by reading, the calculus cannot derive `S ∩ T` below `V` for the example either. That agrees with R-492 on both paths.
   - Its typing rule for a call wants exactly one most specific declaration by the static types (`evaluation.tick:63`).
 
 ## 4. What the library does in the same family
@@ -170,7 +170,7 @@ The ways note surveyed closure itself (Java, Scala 3, Kotlin, Rust, Haskell; its
 - What it costs:
   - P1's sentence is false for programs the text allows. Three are measured, one of them accepted by the compiled checker since 2009.
   - P2's justification rests on P1.
-  - Row 492's repair has no stated rule to build. The Meet rule's words ask for a declaration equal to `S ∩ T`, and after 7C the clauses no longer fix that.
+  - R-492's repair has no stated rule to build. The Meet rule's words ask for a declaration equal to `S ∩ T`, and after 7C the clauses no longer fix that.
   - Batch 7b's rung S rewrites P2's chapter around a stale argument.
   - P3 names a set, the immediate subtypes, that the checker's own method check does not use.
 
@@ -185,11 +185,11 @@ The ways note surveyed closure itself (Java, Scala 3, Kotlin, Rust, Haskell; its
   - The Types chapter's copy of the example is outside `Specification/` and is cited, not edited.
 - **Compiled checker.**
   - Exclusion, below-a-union and the abstract-method check stay as they are.
-  - Row 492's repair finds the meet by coverage in the overloading check (`scala_src/typechecker/OverloadingChecker.scala:418`), rung C's file. The clause expansion of an intersection exists in part (`TypeAnalyzer.scala:645`, `normConjunct`).
+  - R-492's repair finds the meet by coverage in the overloading check (`scala_src/typechecker/OverloadingChecker.scala:418`), rung C's file. The clause expansion of an intersection exists in part (`TypeAnalyzer.scala:645`, `normConjunct`).
   - One sentence and its check for a call whose static type sits in between. Two minimal candidates remain. By reading, taking either one's return type is sound: the declaration that runs is more specific than both, so the Return Type Rule keeps its return type below each. That is what `Functionals.scala:462` does by accident today.
-- **Walk.** Exclusion already reads values. Row 492's meet search reads coverage (`interpreter/evaluator/values/OverloadedFunction.java:439-472`, `:645`), rung W's file.
+- **Walk.** Exclusion already reads values. R-492's meet search reads coverage (`interpreter/evaluator/values/OverloadedFunction.java:439-472`, `:645`), rung W's file.
 - **Assignment does not change.** `v: V = g` stays a static error, and a program narrows with `typecase`, as in Ceylon, Scala and Java.
-- **Tests.** Row 492's two `XXX` tests flip on purpose with the repair. A gated `BetweenTwoClosed`-shaped test would show `f(g)` running `f(V)`.
+- **Tests.** R-492's two `XXX` tests flip on purpose with the repair. A gated `BetweenTwoClosed`-shaped test would show `f(g)` running `f(V)`.
 - **What it costs.**
   - Text in four files and their Appendix I entries.
   - The repair already routed to 7b's rungs C and W becomes a requirement.
@@ -200,7 +200,7 @@ The ways note surveyed closure itself (Java, Scala 3, Kotlin, Rust, Haskell; its
   - Welterweight's Sub-Comprises, taken generally; the 2011 paper's commented-out equivalence; Steele's commented-out trait rule.
   - With intersections expanded by their clauses, `S ∩ T` is equivalent to `V`.
   - The own-clause case becomes equivalent to its listed type, so `OwnClauseBetween`'s assignment is accepted.
-  - The static-parameter case `G` still breaks P1, since it has no clause. Fixing that would need a clause read from its known extenders, which only sees one unit (row 487).
+  - The static-parameter case `G` still breaks P1, since it has no clause. Fixing that would need a clause read from its known extenders, which only sees one unit (R-487).
 - What it touches:
   - the checker's trait-below-trait rule (`TypeAnalyzer.scala:264-273`, where Steele stopped) and its normalization;
   - walk's subtype test;
@@ -219,7 +219,7 @@ The ways note surveyed closure itself (Java, Scala 3, Kotlin, Rust, Haskell; its
   - It refuses `OwnClauseBetween` and `OneClosedBetween`. The first is a shape the checker has accepted since 2009.
   - It keeps the library, by the scan: `Integral`'s closed supertypes are `AnyIntegral` and `Number`, and `Number` is above `AnyIntegral`.
   - It is checked where the in-between trait is declared, so it works across units.
-- What it touches: a clause in `TypeHierarchyChecker.scala` beside rung Y's; a sentence in `traits.tex`; nothing in walk, which never checks clauses (row 22).
+- What it touches: a clause in `TypeHierarchyChecker.scala` beside rung Y's; a sentence in `traits.tex`; nothing in walk, which never checks clauses (R-22).
 - What it costs:
   - It is a rule of ours with no source in the team's texts.
   - P3 and P4 still need way 2's or way 6's text, since `AnyIntegral`'s immediate subtype is `Integral` under any narrowing that keeps the library.
@@ -227,7 +227,7 @@ The ways note surveyed closure itself (Java, Scala 3, Kotlin, Rust, Haskell; its
 ### Way 5. Keep the type statements, with a proviso
 - What it does: P1 and P2 say that their conclusion holds "for this program, where no trait stands unlisted between S or T and their listed types"; P3 says that for `Molecule` the immediate subtypes are the listed types.
 - What it touches: text only.
-- What it costs: the Meet rule still asks for a declaration equal to `S ∩ T`, which a checker cannot establish from the clauses. A later unit may add a trait in between. So row 492's repair has no sound rule under this way except one that checks the whole program.
+- What it costs: the Meet rule still asks for a declaration equal to `S ∩ T`, which a checker cannot establish from the clauses. A later unit may add a trait in between. So R-492's repair has no sound rule under this way except one that checks the whole program.
 
 ### Way 6. For P3 alone, "every immediate subtype" as written
 - What it does: a program over `AnyIntegral` defines `f` for `Integral[\I\]`, generically.
@@ -248,34 +248,34 @@ The ways note surveyed closure itself (Java, Scala 3, Kotlin, Rust, Haskell; its
   - Under your weighting of 2026-09-23 and 2026-09-26 that is the governing word. The type statements in P1 and P2 are 2009 text, left unreconciled in the 2012 chapter.
 - **The library's practice.** The library never builds the diamond and has one trait in between. No way but 3b moves a library line.
 - **What the paths already do.**
-  - Both read values wherever they use a clause, except for the meet, which neither computes (row 492).
-  - Way 2 changes no measured verdict except row 492's two expected failures.
+  - Both read values wherever they use a clause, except for the meet, which neither computes (R-492).
+  - Way 2 changes no measured verdict except R-492's two expected failures.
   - Ways 3 and 4 change verdicts the checker has given since 2009.
 - **7C's decision.** Way 2 finishes the reading 7C adopted. Way 4 takes part of it back with a rule of ours. Way 3 goes further than the designers went.
 - **The question for you, in one line:** state the four passages as coverage (way 2), or keep them at the level of types by narrowing the rule (way 4), or leave them (way 1)?
 
 **My reading: way 2.**
-- Rung S of batch 7b writes P2's Meet rule and example in the coverage form, and rungs C and W take row 492's repair with it, so that rung S's stop does not fire.
+- Rung S of batch 7b writes P2's Meet rule and example in the coverage form, and rungs C and W take R-492's repair with it, so that rung S's stop does not fire.
 - P1, P3 and P4 go in the same rung if its file list grows, or else in a small specification rung.
 - The sentence for a call typed in between goes with rung C.
 
 ## For batch 7b's record
 
-- Rung S rewrites `advanced/overloading.tex`, which holds P2. Without your answer it names row 491 among the passages it leaves (`PLAN.md`, batch 7b's line).
-- Under way 2, rung S's Meet rule in the coverage form is "normative text for a rule neither path will run" unless rungs C and W repair row 492 in the same batch (`CLIMB-BATCH-7.md:123`). The repair has to be written into C's and W's sections as a requirement, not left as an option.
+- Rung S rewrites `advanced/overloading.tex`, which holds P2. Without your answer it names R-491 among the passages it leaves (`PLAN.md`, batch 7b's line).
+- Under way 2, rung S's Meet rule in the coverage form is "normative text for a rule neither path will run" unless rungs C and W repair R-492 in the same batch (`CLIMB-BATCH-7.md:123`). The repair has to be written into C's and W's sections as a requirement, not left as an option.
 - Answer 9 revises the chapter to the 2011 paper's rules. The paper's Meet rule asks for the meet as a type. Way 2 adds the coverage form beside it. I read that as an extension, since answer 9 is about static parameters, but the record should say so.
-- Once row 492 is repaired, a call whose static type is in between has two minimal candidates.
+- Once R-492 is repaired, a call whose static type is in between has two minimal candidates.
   - The checker takes the head of a sort (`Functionals.scala:462`), and Welterweight wants exactly one.
   - Rung C meets this shape. It exists since 2009 through a trait with a clause of its own (`OwnClauseBetween`).
 
 ## For the next gather
 
-- Row 491, a note: the own-clause case breaks P1 at the level of types too, with no static parameters, on the compiled path since 2009 (`OwnClauseBetween`). Candidate (b) is not sufficient (`OneClosedBetween`).
+- R-491, a note: the own-clause case breaks P1 at the level of types too, with no static parameters, on the compiled path since 2009 (`OwnClauseBetween`). Candidate (b) is not sufficient (`OneClosedBetween`).
 - A candidate row: top-level abstract function declarations refused by both paths.
   - Walk refuses at `BuildEnvironments.java:292`.
   - The checker accepts, including the missing arm. The code generator refuses at `CodeGen.java:2999` on `main`.
   - The team's `Compiled240.fss` has no `.test` file.
-- `AbsMethodGeneric` under walk, the abstract declaration chosen over a generic definition: check it against rows 100 and 405.
+- `AbsMethodGeneric` under walk, the abstract declaration chosen over a generic definition: check it against R-100 and R-405.
 
 ## Files, and what was run
 

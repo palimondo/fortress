@@ -2,14 +2,14 @@
 # Generates climb batch 6.5's MANIFEST block from section 3 of the record (CLIMB-BATCH-6.5.md) and the
 # briefing and checks lists of lists65.py, into $OUT65/manifest65.js ($FORTRESS_HOME/tmp by default); check65.js
 # checks it. The planner's generator as the top-tier review changed it (2026-09-27, climb-batch-6.5-review.md),
-# brought to the tree of 2026-09-28: rung E widened to the nine natives rung O left and to rows 450 and 451, rung G's
+# brought to the tree of 2026-09-28: rung E widened to the nine natives rung O left and to R-450 and R-451, rung G's
 # test of andCondCombine's shape, and Pavol's two process changes of 2026-09-28 (the landed gate's tables as a
 # rung's "before", in the intro and the rungs' sections; a reason on each briefing key, rendered at the end of each
 # tail from lists65.py). CHECKER_BASE, like LEDGER_FROM, is set at launch and the block refuses to load without it.
 # The runs re-split on 2026-09-28 as Pavol's decision puts G first: 'first' is G and P, 'second' E and V.
-# Amended on 2026-09-28 at the routing after the first run's review: E's intro and overlap strings name row 503's probe.
+# Amended on 2026-09-28 at the routing after the first run's review: E's intro and overlap strings name R-503's probe.
 # Amended on 2026-09-29 for the second run, after batch N's first run: RUN is 'second', LEDGER_FROM 519 and
-# CHECKER_BASE 75, as the coordinator gave them at N's landing (3fb0cd8c1); E's strings carry the tests batch N owes for rows 447
+# CHECKER_BASE 75, as the coordinator gave them at N's landing (3fb0cd8c1); E's strings carry the tests batch N owes for R-447
 # and 505 (Pavol, 2026-09-29); the intro and the second run's overlaps name batch N's landed rungs and tables; the
 # record is read from $REC65 when it is set (a draft), else from the committed record.
 import json, re, sys, os

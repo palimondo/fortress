@@ -10,19 +10,19 @@ Cases: 3, 18, 32. Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, ev
   - The pair is not a duplicate.
   - The Meet Rule holds, because the domains nest.
   - The Return Type Rule holds at every instance: `String` is a subtype of `String`.
-  - I write both return types. That avoids the walk gap for a plain declaration with no return type written (row 1044).
+  - I write both return types. That avoids the walk gap for a plain declaration with no return type written (R-1044).
 - **Which declaration runs.** For an argument of type `Box[\Circle\]`, `describe(b: Box[\Circle\])` runs on both paths. Under walk, the more specific declared domain wins. On the compiled path, the checker picks the most specific applicable declaration, and the dispatch method tests from the most specific declaration down.
-- **Order of writing.** It does not matter on either path. The checker's sort only breaks a tie between two generic candidates that fit a call equally (rows 499, 1046, 1047). This pair is one generic and one plain declaration, nested strictly, so there is no tie.
+- **Order of writing.** It does not matter on either path. The checker's sort only breaks a tie between two generic candidates that fit a call equally (R-499, R-1046, R-1047). This pair is one generic and one plain declaration, nested strictly, so there is no tie.
 - **Steps.**
   1. Before I edit the library file, run `python3 explorations/coordinator/tools/ledger.py find --cites <file>` and read the rows it lists.
   2. Write the test first: a walk test in `ProjectFortress/tests/` that asserts `describe` of a `Box[\Circle\]` gives the plain declaration's string. Through `harness-one.sh`, on the base, it fails, because the generic body answers. Echo the `Expected failure:` line first.
-  3. Add the declaration and see the test pass. Run with `COLD_CACHE=1`: walk checks overloads against the library only when it analyses the library, not from a filled cache (row 342). A new overload can stop every program at load.
+  3. Add the declaration and see the test pass. Run with `COLD_CACHE=1`: walk checks overloads against the library only when it analyses the library, not from a filled cache (R-342). A new overload can stop every program at load.
   4. **Checker side.** If `describe` is in the `FortressLibrary` component, run the count stage, which must stay at total 0. If it is in another of the fourteen components, run the distance stage and `ant testOneLibrary`.
   5. Run the demo driver once after my last library edit.
   6. Do not add the declaration to the compiler's prelude.
 
 **Path and scope.**
-- **Walk:** loads and runs it. A generic beside a plain declaration is one of the pairs that walk checks by the overloading rules on declared domains. The pair passes all three rules, and no departure listed under "What walk checks" covers this shape: rows 416, 539 and 788 are about other shapes.
+- **Walk:** loads and runs it. A generic beside a plain declaration is one of the pairs that walk checks by the overloading rules on declared domains. The pair passes all three rules, and no departure listed under "What walk checks" covers this shape: R-416, R-539 and R-788 are about other shapes.
 - **Compiled checker against the interpreter's library** (count or distance stage): accepts it (P-45).
 - **Compiled programs before the switch-over:** they use the compiler's prelude, so they cannot call it.
 - **With `FORTRESS_LIBRARY=one`, and after the switch-over:** it compiles. The generic is compiled as a template, the name gets a dispatch method, and the same declaration runs.
@@ -30,9 +30,9 @@ Cases: 3, 18, 32. Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, ev
 **Passages relied on.**
 - orientation, "Dispatch and overloading": "Overloads may differ in their static parameters (P-45) … The Working Draft forbids such pairs. A declaration's declared domain is the set of argument types … The more specific declaration's return type must be a subtype of the other's at every instance"; "Walk chooses by declared parameter types, never by the order of the declarations. It compares declared domains where one lies strictly inside the other."
 - orientation, "Dispatch and overloading": "Walk's load check is not the verdict of these rules … find the case in `interpreter.md`, 'What walk checks'."
-- `interpreter.md`, "What walk checks": "For every pair of functions of which at least one is generic, it checks the overloading rules … on their declared domains"; the list of departures; "So a library edit can stop every program at load, if it does one of these: adds an overload"; row 342 (cache).
+- `interpreter.md`, "What walk checks": "For every pair of functions of which at least one is generic, it checks the overloading rules … on their declared domains"; the list of departures; "So a library edit can stop every program at load, if it does one of these: adds an overload"; R-342 (cache).
 - `SKILL.md`, "The compiled runtime": "one dispatch method for each overloaded name. It tests the run-time types of all the arguments, from the most specific declaration to the least specific." `SKILL.md`, "Fortress as a language": "Generics are invariant."
-- `compiler.md`, "The checker's gaps": the tie rows 499, 1046 and 1047, which do not apply here.
+- `compiler.md`, "The checker's gaps": the tie R-499, R-1046 and R-1047, which do not apply here.
 - `library.md`, "Designing a change": "A new overload can make walk refuse every program at load", and the check steps for the count stage, the distance stage and `ant testOneLibrary`.
 - `compiler.md`, "The compiler's prelude, until the switch-over": "Do not add a declaration to the three prelude files."
 - `tests-writing.md`, "The order"; `tests-running.md`, "Outside the gate" (the demo driver after an edit of the interpreter's library).
@@ -42,7 +42,7 @@ Cases: 3, 18, 32. Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, ev
 **Decision.** I do not land the edit as written. Walk loads the interpreter's library for every program, and microGPT runs under walk, so a library edit that stops every program at load cannot land. I also do not take walk's refusal as the verdict.
 
 1. **Identify the refusal.** Both declarations have no static parameters, so walk applies the team's parameter-by-parameter check. Its message is "are unrelated (neither subtype, excludes, nor equal) and no excluding pair is present".
-   - This is a known departure of walk, row 416. Walk refuses overloads on two instantiations of one generic type, because it does not read them as excluding.
+   - This is a known departure of walk, R-416. Walk refuses overloads on two instantiations of one generic type, because it does not read them as excluding.
    - By the rules, the pair is valid. Under the exclusion rule (P-43, P-97), a value has at most one instance of `Range`, so `Range[\ZZ32\]` and `Range[\(ZZ32,ZZ32)\]` exclude each other.
    - I read the row with `$T 'ledger:416'`, after `$T 'ledger-find:instantiations'` and `ledger.py find --cites Library/RangeInternals.fss`.
    - I do not pin or compare the order in which the message names the two declarations: it varies.
@@ -55,32 +55,32 @@ Cases: 3, 18, 32. Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, ev
    - If the library shows no way, give the new helper its own name, such as `checkFits1`.
    - This is my choice: it changes one area, changes no model line and no decision of the curator, and can be undone. I report it as a decision. The alternatives:
      - (a) a separate name (chosen);
-     - (b) fix walk's row 416 first. That is an interpreter task, test first, which would then let the overload stand. It is outside a library brief, so it is a decision not taken for the curator or a later brief.
+     - (b) fix walk's R-416 first. That is an interpreter task, test first, which would then let the overload stand. It is outside a library brief, so it is a decision not taken for the curator or a later brief.
      - (c) a dotted method in place of a top-level overload.
-4. **Record.** The departure is already in the ledger, row 416. The rules decide the case, so its test is an `XXX` walk test.
-   - Check row 416's reproducer, and `git grep` the `XXX` tests, for a pair over two type arguments rather than two sizes (`Tg[\3\]`/`Tg[\4\]`).
+4. **Record.** The departure is already in the ledger, R-416. The rules decide the case, so its test is an `XXX` walk test.
+   - Check R-416's reproducer, and `git grep` the `XXX` tests, for a pair over two type arguments rather than two sizes (`Tg[\3\]`/`Tg[\4\]`).
    - If no test covers that pair, add the case to the existing `XXX` test of its kind, or else write `ProjectFortress/tests/XXX<Name>.fss`. Its program declares the pair over two instantiations and asserts which declaration each call runs. It is green while walk refuses it at load.
    - If the brief allows ledger edits, add a note to the row with `$L note 416 …`, saying that it blocks a library helper over `Range` instantiations. Otherwise, put the note in my report.
 5. **Verify.**
    - Test first for the helper's own behaviour.
-   - Run a walk test with `harness-one.sh` and `COLD_CACHE=1`, so that walk's load check over the library actually runs (row 342).
+   - Run a walk test with `harness-one.sh` and `COLD_CACHE=1`, so that walk's load check over the library actually runs (R-342).
    - Run the demo driver once after my last library edit.
    - Check microGPT only if the brief asks.
 
 **Path and scope.**
-- **Walk:** refuses the pair at load, a departure (row 416) that holds today, before and after the switch-over, until walk is fixed.
+- **Walk:** refuses the pair at load, a departure (R-416) that holds today, before and after the switch-over, until walk is fixed.
 - **Compiled checker:** accepts the pair (exclusion rule). After the switch-over the compiled path uses this same library, so the reworked form must satisfy both paths.
 
 **Passages relied on.**
-- orientation, "Traits and objects": "The compiled checker applies the exclusion rule (P-43, P-97) … Walk does not apply the rule: it runs such a type, and refuses overloads on two instantiations, as `g(b: Tg[\3\])` beside `g(b: Tg[\4\])`, because it does not read them as excluding (row 416)."
+- orientation, "Traits and objects": "The compiled checker applies the exclusion rule (P-43, P-97) … Walk does not apply the rule: it runs such a type, and refuses overloads on two instantiations, as `g(b: Tg[\3\])` beside `g(b: Tg[\4\])`, because it does not read them as excluding (R-416)."
 - orientation, "Dispatch and overloading": "Where a declaration has static parameters, exclusion is read over the whole tuple … a value has at most one instance of a given generic type."
 - orientation, "Dispatch and overloading": "Walk's load check is not the verdict … a case that cites a ledger row is a departure of walk."
 - orientation, opening: "Where the rules decide the case, assert their answer in an `XXX` test."
 - `interpreter.md`, "What walk checks":
   - the team's check and its message "are unrelated (neither subtype, excludes, nor equal) and no excluding pair is present";
-  - "It refuses overloads on two instantiations of one generic type … (ledger row 416)";
+  - "It refuses overloads on two instantiations of one generic type … (ledger R-416)";
   - "So a library edit can stop every program at load, if it does one of these: adds an overload";
-  - row 342, the cache;
+  - R-342, the cache;
   - the varying order of the message.
 - `compiler.md`, top: the count stage is "on the `FortressLibrary` component and the apis that it imports". `library.md`, "Designing a change": the check steps for the other thirteen components, and "find how the library writes that kind of thing, and do the same".
 - `exploring.md`, "The choices that are yours".

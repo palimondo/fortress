@@ -7,8 +7,8 @@ Context read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and greps of
 ## P-42: an unbounded type parameter is bounded by `Any`, not `Object`
 
 - **Decided:** A type parameter with no written bound has the implicit bound `Any`. `Object` is not the default, because `Any` also holds tuples, functions and `()`. The library needs this because it instantiates generic containers at tuple types, such as arrays indexed by `(ZZ32,ZZ32)`. The specification says `Any` and has a callout recording that the February 2011 Working Draft said `Object`.
-- **Applies:** Every type parameter declared without a bound, in the library, walk and the specification. The compiled path is the exception until the switch-over. While it runs on the compiler's prelude it bounds such a parameter by `Object`, so it refuses any generic instantiated at a tuple (gap-ledger row 412). The switch-over ends that.
-- **Requires:** Treat an unbounded parameter as `Any`-bounded. Do not add `extends Object` to "fix" one. Expect compiled-path refusals of tuple instantiations before the switch-over, and do not take them as new defects (row 412 holds them).
+- **Applies:** Every type parameter declared without a bound, in the library, walk and the specification. The compiled path is the exception until the switch-over. While it runs on the compiler's prelude it bounds such a parameter by `Object`, so it refuses any generic instantiated at a tuple (gap-ledger R-412). The switch-over ends that.
+- **Requires:** Treat an unbounded parameter as `Any`-bounded. Do not add `extends Object` to "fix" one. Expect compiled-path refusals of tuple instantiations before the switch-over, and do not take them as new defects (R-412 holds them).
 - **Unfinished:** No separate build is named. The compiled path's departure goes away at the switch-over.
 - **Could not resolve:** Nothing that blocks. "which ends the departure" sits awkwardly in the middle of the sentence, but the meaning is clear: the departure lasts until the switch-over.
 
@@ -28,9 +28,9 @@ Context read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and greps of
 ## P-44: `AnyIntegral` stays closed, and the checker accepts `Integral[\I\]` below it
 
 - **Decided:** `AnyIntegral`'s `comprises` clause lists the five integer types, `ZZ32`, `ZZ64`, `ZZ`, `NN32` and `NN64`, and stays as written. The team's `NOT YET` comment beside it also stays: `comprises Integral[\I\] where [\I\]`, a form the language cannot express yet. `Integral[\I\]` extends `AnyIntegral` but is not listed. The compiled checker accepts it anyway, because every type that the checker knows below it is listed. The library text and walk are unchanged. The reason given is that the team's 2012 texts (Luchangco's Types chapter, Welterweight) read the clause this way.
-- **Applies:** The compiled checker's reading of a generic trait that sits below a closed trait without being listed. The limit: the hole in gap-ledger row 487. A program's own subtype of `Integral`, declared in another component, is accepted even though no listed type is above it. Every way of closing `AnyIntegral` has this hole except the team's 2008 way, a `comprises` clause on `Integral[\I\]` itself. This decision does not close it.
-- **Requires:** Leave the clause and the `NOT YET` comment as they are. Do not add `Integral` to the list, and do not rewrite walk's handling. Do not treat the row-487 hole as new.
-- **Unfinished:** Built. The hole (row 487) stays open, and no task to close it is named.
+- **Applies:** The compiled checker's reading of a generic trait that sits below a closed trait without being listed. The limit: the hole in gap-ledger R-487. A program's own subtype of `Integral`, declared in another component, is accepted even though no listed type is above it. Every way of closing `AnyIntegral` has this hole except the team's 2008 way, a `comprises` clause on `Integral[\I\]` itself. This decision does not close it.
+- **Requires:** Leave the clause and the `NOT YET` comment as they are. Do not add `Integral` to the list, and do not rewrite walk's handling. Do not treat the R-487 hole as new.
+- **Unfinished:** Built. The hole (R-487) stays open, and no task to close it is named.
 - **Could not resolve:**
   - "every type that the checker knows below it is listed": the antecedent of "it" reads two ways. It could be the generic trait (`Integral[\I\]`) or the closed trait (`AnyIntegral`). Only the first reading is consistent, since `Integral` itself is below `AnyIntegral` and unlisted. "that the checker knows" also leaves the scope unclear: the current component and its imports, or all compiled components? The hole suggests the first.
   - "Welterweight": a language concept or document I lack, not in the skill. I cannot tell whether it is a calculus, a paper or a chapter.
@@ -43,7 +43,7 @@ Context read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and greps of
 - **Decided:** Overload resolution ignores conversions. Among the declarations that apply, the most specific is chosen by declared parameter types (P-45). A generic declaration applies if some type within its bounds takes the arguments. Only after that choice is the winner instantiated by promotion, at the narrowest type into which the arguments coerce (P-74). Example: with `op(a: Any, b: Any)` beside `op[\T extends Number\](a: T, b: T)`, a call on a `ZZ32` and a `ZZ64` finds the generic one applicable at `T = Number`. It is the more specific, so it is chosen, and it runs at `T = ZZ64`. The curator's own broader rule (try any conversion that reaches a more specific declaration, and fall back otherwise) was not adopted.
 - **Applies:** Every call with overloads, on both paths. The compiled path inserts the conversions statically. Walk promotes from run-time types, a choice made without the curator's word (review-queue item 85). The order in which the checker tries a call is P-49's.
 - **Requires:** Do not let coercion pick or change the winning declaration. Use coercion only to set the instance of the declaration already chosen. Do not settle walk's run-time promotion while item 85 is open.
-- **Unfinished:** Compiled dispatch between two generic declarations of one name with different bounds. Such a run dies today (gap-ledger row 537; PLAN.md phase 5, microGPT compiles).
+- **Unfinished:** Compiled dispatch between two generic declarations of one name with different bounds. Such a run dies today (gap-ledger R-537; PLAN.md phase 5, microGPT compiles).
 - **Could not resolve:**
   - "some type within its bounds takes the arguments": "takes" reads two ways, by subtyping only or by coercion too. The example works by subtyping (`ZZ32 <: Number`), and the title implies subtyping only, but it is not stated. Unclear wording that matters, since it decides applicability.
   - "fall back to a plain one": "plain" reads two ways, a non-generic declaration or one that fits without conversion. Unclear wording (it only describes the rejected rule, so it is low impact).
@@ -66,12 +66,12 @@ Context read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and greps of
 - **Applies:** Unfixed type parameters on the compiled path. Walk is an exception: it always takes the value's type at dispatch, since it has no static types. The rule changes nothing in microGPT, whose types are concrete. The library's `fail`, `builtinPrimitive` and `List`'s empty comprehension stay unbounded as the team wrote them, without the `extends Object` a batch had added.
 - **Requires:** Do not instantiate an unfixed parameter at `Bottom` or at a union. Do not re-add `extends Object` to those three library declarations.
 - **Unfinished:**
-  - A compiled dispatcher that carries the call's static type, so a generic reached only at run time gets this instance (gap-ledger row 538; PLAN.md phase 5).
-  - Three walk cases that still give `Bottom` (rows 587, 591, 612).
-  - Row 591's `Bottom` is also held for review (review-queue item 81).
+  - A compiled dispatcher that carries the call's static type, so a generic reached only at run time gets this instance (gap-ledger R-538; PLAN.md phase 5).
+  - Three walk cases that still give `Bottom` (R-587, R-591, R-612).
+  - R-591's `Bottom` is also held for review (review-queue item 81).
 - **Could not resolve:**
   - "never the value's type alone" versus "Under walk, dispatch takes the value's type, and always will": these read as a contradiction unless the "never" holds only for the compiled path. "the value's type" also reads two ways, the argument's run-time type or the call result's type. Unclear wording that matters, because it decides what walk must do.
-  - Row 591 is listed both as "still to build" and as "kept without the curator's word, for his review" (item 81). It is unclear whether a worker should fix row 591 or leave it until the review. Unclear wording.
+  - R-591 is listed both as "still to build" and as "kept without the curator's word, for his review" (item 81). It is unclear whether a worker should fix R-591 or leave it until the review. Unclear wording.
   - "intersection of its upper bounds": clear, but "narrowed by what the call's expected type requires of the declared return type" does not say how the narrowing is computed. A worker could guess (solve the return type against the expected type) but might guess wrong.
 
 ## P-49: the checker tries subtyping before coercion

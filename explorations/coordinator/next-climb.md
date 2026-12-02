@@ -127,7 +127,7 @@ Where the solutions did come from, rung by rung (`provenance.md` §2): the inter
 
 Deviations were argued, which is the system working: every deviation found was argued in its rung's report, and rungs 2 and 4 put the argument beside the code. Rungs 5, 6, 7 and 8 did not, so a later reader of `CompilerBuiltin.fss` sees `asZZ64` bodies interleaved with throwing stubs and no note about where the line falls.
 
-Citations were not checked: **three ledger spec-citations were written without the file being opened and all three were wrong**; two were corrected inside the session, row 312's `concrete-syntax.tex:1125-1128` (the `LocalVarDecl` production, where the rung was about the top-level `VarDecl` at `:346`) is still in the ledger.
+Citations were not checked: **three ledger spec-citations were written without the file being opened and all three were wrong**; two were corrected inside the session, R-312's `concrete-syntax.tex:1125-1128` (the `LocalVarDecl` production, where the rung was about the top-level `VarDecl` at `:346`) is still in the ledger.
 
 The cause is the brief, not the worker (`provenance.md` §7). The rung planner's brief handed each worker a ranking whose `where` field was the interpreter's declaration site, named the interpreter's library first, `dormant-code.md` second, `spec-to-implementation.md` third as a pointer, and the specification **only once, as a prohibition**. The workers did exactly that, item for item.
 

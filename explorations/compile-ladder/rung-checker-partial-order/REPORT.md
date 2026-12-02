@@ -1,4 +1,4 @@
-# Rung K of climb batch 28: the checker's four sorts by a partial order (row 929; P-148)
+# Rung K of climb batch 28: the checker's four sorts by a partial order (R-929; P-148)
 
 - problem: the distance stage at climb batch 27's gate stops in `value object Char`, `#crash decl ObjectDecl FortressBuiltin.fss:661:1-773:2 IllegalArgumentException Comparison method violates its general contract!`, explorations/compile-ladder/climb-batch-27/gate/distance.txt:12
 - spec: "If multiple declarations are applicable to the call at run time, then we choose an arbitrary declaration among the declarations such that no other applicable declaration is more specific than them.", Specification/basic/overloading.tex:309-311
@@ -14,7 +14,7 @@ Commits on `wip/rung-checker-partial-order`: `151e2be6` (the test), `9dc409c3` (
 
 ## 1. What changed and why
 
-The compiled checker sorted three kinds of list with Scala's `sortWith` by an order that is partial: a call's candidates by `moreSpecific` (`Functionals.scala:761`, and `callType` at `:728`), a coercion's candidates by `moreSpecificCandidate` (`CoercionOracle.scala:255`), and a trait's ancestors by subtyping (`Formula.scala:609`), all at 157323e51. `sortWith(lt)` reads two elements that neither precedes as equal; on a partial order that equality is not transitive, and Java's TimSort, which checks the contract when it merges 32 elements or more, throws `IllegalArgumentException: Comparison method violates its general contract!` (row 929). Since climb batch 27 the distance stage stops so inside `value object Char`, at `x = -1` in `digit` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:692`), which meets 33 candidates of `=`.
+The compiled checker sorted three kinds of list with Scala's `sortWith` by an order that is partial: a call's candidates by `moreSpecific` (`Functionals.scala:761`, and `callType` at `:728`), a coercion's candidates by `moreSpecificCandidate` (`CoercionOracle.scala:255`), and a trait's ancestors by subtyping (`Formula.scala:609`), all at 157323e51. `sortWith(lt)` reads two elements that neither precedes as equal; on a partial order that equality is not transitive, and Java's TimSort, which checks the contract when it merges 32 elements or more, throws `IllegalArgumentException: Comparison method violates its general contract!` (R-929). Since climb batch 27 the distance stage stops so inside `value object Char`, at `x = -1` in `digit` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:692`), which meets 33 candidates of `=`.
 
 The change:
 
@@ -63,7 +63,7 @@ The generator was run at the test's own name and path, seeds 100 upward, each sh
 - Through this worktree's own build, before the edit (`java ... Shell compile` of the absolute path, a fresh copy of the caches each time): shuffles 105, 106, 107, 122, 123 and 125 of 100 to 125 stop; the others compile. 105, 106, 107, 122, 123 and 125 all compile under `old-fortress.sh`.
 - Each build gave one answer on every repeat: shuffle 100 with the test's comment, at the test's path, stopped twice under the base build (by the relative and the absolute path) and compiled four times under the worktree's (the harness, two direct compiles at one and four threads, and the search).
 
-So the same file at the same path, under two builds of one commit at two tree paths, reaches the sort in two orders. The order is the hash order of the overloadings' names (`ExprDisambiguator.scala:870-874`; row 929's notes). The test holds shuffle 105, which stops the base's code at its own path in this worktree through the harness; at another tree's path it may not stop the base's code, though it checks the call there all the same. Since the fix, the order still decides a tie among the most specific candidates (the first minimal, `Functionals.scala:831-836`) and the order of the call's candidates in its result. Recorded as row 935 (section 13).
+So the same file at the same path, under two builds of one commit at two tree paths, reaches the sort in two orders. The order is the hash order of the overloadings' names (`ExprDisambiguator.scala:870-874`; R-929's notes). The test holds shuffle 105, which stops the base's code at its own path in this worktree through the harness; at another tree's path it may not stop the base's code, though it checks the call there all the same. Since the fix, the order still decides a tie among the most specific candidates (the first minimal, `Functionals.scala:831-836`) and the order of the call's candidates in its result. Recorded as R-935 (section 13).
 
 ## 4. Where the fix belongs, and the precedent search
 
@@ -75,7 +75,7 @@ The ways the language's implementation offers, and the choice: the class of fork
 
 ## 5. What the specification settles
 
-`Specification/basic/overloading.tex:309-311`: where several declarations apply, an arbitrary one among those that no other applicable declaration is more specific than. `minimal` is that set; the head of the linear extension is its first. The passage speaks of the declaration a call dispatches to at run time; the arrow the checker gives a tie statically, fork K2's first minimal candidate, it does not fix, and it says nothing of an order beyond the head (row 935's "silent"). The compiled call still runs the most specific declaration applicable to the value (`compiler_tests/TieAmongMostSpecificCompiled`, section 13). (Skeptic's correction: the sentence here read that the tie is one of the choices the specification allows.) `grep -rn -i "comparison method\|timsort\|929" Specification/ --include=*.tex` finds no sentence on the crash.
+`Specification/basic/overloading.tex:309-311`: where several declarations apply, an arbitrary one among those that no other applicable declaration is more specific than. `minimal` is that set; the head of the linear extension is its first. The passage speaks of the declaration a call dispatches to at run time; the arrow the checker gives a tie statically, fork K2's first minimal candidate, it does not fix, and it says nothing of an order beyond the head (R-935's "silent"). The compiled call still runs the most specific declaration applicable to the value (`compiler_tests/TieAmongMostSpecificCompiled`, section 13). (Skeptic's correction: the sentence here read that the tie is one of the choices the specification allows.) `grep -rn -i "comparison method\|timsort\|929" Specification/ --include=*.tex` finds no sentence on the crash.
 
 ## 6. The checker's time (P-148)
 
@@ -127,13 +127,13 @@ Old against new, besides: the test program (section 2), shuffles 100 to 125 (sec
 
 No sentence of the specification (section 5). Of the record, which the gather corrects:
 
-- `explorations/coordinator/FACTS.md:51`, F-54: "That gate's `distance.txt` holds two `#crash` rows: the check of `value object Char` stops in the checker's sort of a call's candidate declarations, and then the `FortressBuiltin` component's leftover stage reports the inference nodes that the stopped check left (row 929)." On the merged tree the distance holds none.
-- `FACTS.md:50`, F-53: "At that gate its check of `value object Char` did not finish, so the 0 holds no completed check of that declaration's body (F-54; row 929, the checker's crash)."
-- `FACTS.md:120`, F-281's title, "the distance with two crash rows from its check of `value object Char` (row 929)", and its gating "('#total 0' with two `#crash` rows; ...)".
-- `FACTS.md:125`, F-288's title, "though its check of `value object Char` does not finish (row 929)", and "Over the fourteen, the stage reads '#total 0', with two `#crash` rows in the `FortressBuiltin` component (F-54)."
-- `explorations/coordinator/PLAN.md:10`, "Where we stand": "but the distance holds two crash rows: the checker's check of `value object Char` does not finish (F-54; row 929)."
-- `PLAN.md:63`: the line on row 929 ("the compiled checker crashes, ... The row's way through: order the candidates by rank, at a cost in time."); its last sentence, item 403, stays.
-- Row 929 itself, which closes.
+- `explorations/coordinator/FACTS.md:51`, F-54: "That gate's `distance.txt` holds two `#crash` rows: the check of `value object Char` stops in the checker's sort of a call's candidate declarations, and then the `FortressBuiltin` component's leftover stage reports the inference nodes that the stopped check left (R-929)." On the merged tree the distance holds none.
+- `FACTS.md:50`, F-53: "At that gate its check of `value object Char` did not finish, so the 0 holds no completed check of that declaration's body (F-54; R-929, the checker's crash)."
+- `FACTS.md:120`, F-281's title, "the distance with two crash rows from its check of `value object Char` (R-929)", and its gating "('#total 0' with two `#crash` rows; ...)".
+- `FACTS.md:125`, F-288's title, "though its check of `value object Char` does not finish (R-929)", and "Over the fourteen, the stage reads '#total 0', with two `#crash` rows in the `FortressBuiltin` component (F-54)."
+- `explorations/coordinator/PLAN.md:10`, "Where we stand": "but the distance holds two crash rows: the checker's check of `value object Char` does not finish (F-54; R-929)."
+- `PLAN.md:63`: the line on R-929 ("the compiled checker crashes, ... The row's way through: order the candidates by rank, at a cost in time."); its last sentence, item 403, stays.
+- R-929 itself, which closes.
 
 ## 11. Points to report
 
@@ -164,11 +164,11 @@ No step that cannot be undone, and none against a decision on record. None of th
 
 ## 13. Defects and their homes
 
-- Row 929, the crash: home 1, repaired; `compiler_tests/PartialOrderCandidatesCompiled` and `PartialOrderJUTest`; the distance stage's `#crash none`. The row closes with `9dc409c3`.
-- Row 935, the order of a call's candidates follows the build's tree path, and under one build the run, a direct compile or the harness, as well as the program (section 3; the skeptic's tie shuffles, below): home 3. The specification is silent on the order (section 5), and no gated test can show it, since which order a build reaches depends on where it is; reproducer `none`, the commands in its notes.
+- R-929, the crash: home 1, repaired; `compiler_tests/PartialOrderCandidatesCompiled` and `PartialOrderJUTest`; the distance stage's `#crash none`. The row closes with `9dc409c3`.
+- R-935, the order of a call's candidates follows the build's tree path, and under one build the run, a direct compile or the harness, as well as the program (section 3; the skeptic's tie shuffles, below): home 3. The specification is silent on the order (section 5), and no gated test can show it, since which order a build reaches depends on where it is; reproducer `none`, the commands in its notes.
 - `Common.scala:69`, `:82`, `min` over a partial order: noticed by reading, not measured; no row.
-- Found by the rung's skeptic: on the base, a tie among the most specific candidates whose sort (TimSort's binary insertion below 32) put a less specific candidate first took that candidate as the call's arrow, so the call named a dispatcher over it and the tied candidate below it, which is never emitted, and the compiled run died: `NoSuchMethodError: ... \=f{...16..., ...17...}(TieAmongMostSpecificCompiled$S)`, `Tests run: 3,  Failures: 1` (`old-fortress.sh /home/user/fortress-base28 ... junit .../compiler_tests/TieAmongMostSpecificCompiled.test`). Home 1, repaired by fork K2: `compiler_tests/TieAmongMostSpecificCompiled`, `OK (3 tests)` on the rung's head. Which shuffle shows it follows row 935's order: of shuffles 1 to 12 at the test's path, 9 and 11 die by a direct compile and run under the base build, 7 through its harness.
-- Found by the rung's skeptic, beside the rung, on walk: walk refuses at load an overload set whose overlap declarations below both cover only through a further `comprises` clause (record.md, finding 9), which the compiled checker accepts and runs on both codes. Home 2, settled by `Specification/advanced/overloading.tex`, "The Meet Rule for Functions": `ProjectFortress/tests/XXXComprisesCoverNestedWalk.fss`, a path outside the rung's section; row 936.
+- Found by the rung's skeptic: on the base, a tie among the most specific candidates whose sort (TimSort's binary insertion below 32) put a less specific candidate first took that candidate as the call's arrow, so the call named a dispatcher over it and the tied candidate below it, which is never emitted, and the compiled run died: `NoSuchMethodError: ... \=f{...16..., ...17...}(TieAmongMostSpecificCompiled$S)`, `Tests run: 3,  Failures: 1` (`old-fortress.sh /home/user/fortress-base28 ... junit .../compiler_tests/TieAmongMostSpecificCompiled.test`). Home 1, repaired by fork K2: `compiler_tests/TieAmongMostSpecificCompiled`, `OK (3 tests)` on the rung's head. Which shuffle shows it follows R-935's order: of shuffles 1 to 12 at the test's path, 9 and 11 die by a direct compile and run under the base build, 7 through its harness.
+- Found by the rung's skeptic, beside the rung, on walk: walk refuses at load an overload set whose overlap declarations below both cover only through a further `comprises` clause (record.md, finding 9), which the compiled checker accepts and runs on both codes. Home 2, settled by `Specification/advanced/overloading.tex`, "The Meet Rule for Functions": `ProjectFortress/tests/XXXComprisesCoverNestedWalk.fss`, a path outside the rung's section; R-936.
 
 ## 14. Commands worked out
 

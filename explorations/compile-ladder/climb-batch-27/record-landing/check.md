@@ -20,7 +20,7 @@ Read against `owed.md`, the worktree's `git diff 38887293f -- explorations/ ':!e
 
 **C6, F-325: pass.** Kept but for C12.
 
-**C7, F-326: pass.** Kept; rows 908 and 923 as rows.md has them.
+**C7, F-326: pass.** Kept; R-908 and R-923 as rows.md has them.
 
 **C8, F-327: pass.** "(F-299, F-32 change by 16)" became "among F-299's helper bindings"; the plan clause is gone.
 
@@ -28,11 +28,11 @@ Read against `owed.md`, the worktree's `git diff 38887293f -- explorations/ ':!e
 
 **C10, F-329: pass.** The Detail names "Old against new: every code point in six forms", the heading of [S11].
 
-**C11, F-330: pass.** Kept; `FileWriteStream`'s reason is row 926's.
+**C11, F-330: pass.** Kept; `FileWriteStream`'s reason is R-926's.
 
 ## FACTS: sentences that the landing made false or stale
 
-**C12, F-325: pass.** "Under walk the assumption stays on a bound value (row 919), a tuple under one cannot be taken apart (row 920), and a generic method on an assumed receiver stops (row 922); an overloaded one runs (`tests/AsIfOverloadedMethodWalk`)": row 921 FIXED by `4445d848b`, its reproducer `ProjectFortress/tests/AsIfOverloadedMethodWalk.fss` (rows.md), the other three open; each pointer says what its row holds.
+**C12, F-325: pass.** "Under walk the assumption stays on a bound value (R-919), a tuple under one cannot be taken apart (R-920), and a generic method on an assumed receiver stops (R-922); an overloaded one runs (`tests/AsIfOverloadedMethodWalk`)": R-921 FIXED by `4445d848b`, its reproducer `ProjectFortress/tests/AsIfOverloadedMethodWalk.fss` (rows.md), the other three open; each pointer says what its row holds.
 
 **C13, F-240: pass.** "which no batch moved beyond noise" cut, the fewest words; the new sentence, "Both stages about halved at climb batch 27's gate, and no run measured why: ... neither the emptied `Number` (F-324) nor the distance's check stopped at `Char` (F-54) is shown to be the cause", is the review's section 2 ("Both stages about halved. No run measured why. ... neither is shown to be the cause"); the Detail gains that section.
 
@@ -40,12 +40,12 @@ Read against `owed.md`, the worktree's `git diff 38887293f -- explorations/ ':!e
 - fidelity. Passage: "no gate's `distance.txt` from climb batch 24's to 27's holds `#class` rows." Source: the distance table's writer prints a class row only for a class that occurs: `explorations/coordinator/tools/distance/table.py:22`, "#class <code> <n> <name>  in classify.py's order, the classes that occur", and `:112`, `if cc[code]: print("#class\t..."`. Over the gates (`for d in explorations/compile-ladder/climb-batch-2*/gate/distance.txt; do grep -c '^#class' $d; grep '^#total' $d; done`): climb batches 20, 21 and 21b, 3 `#class` rows each at '#total 5'; 22, 22c and 23 to 27, 0 rows at '#total 0'. So the rows are absent because the distance is 0, since climb batch 22; the review's "an older slip" (section 7, point 6) is not one. The new sentence lets a reader conclude that the gate stopped classing, and the old sentence it replaces, "The `#class` rows of each gate's `distance.txt` hold the count of each class", was true with that condition. Correction: "The `#class` rows of a gate's `distance.txt` hold the count of each class that occurs, such as X1 ..., BR ..., and OT ...; `explorations/coordinator/tools/distance/classify.py` assigns them, and at a distance of 0 there are none (`tools/distance/table.py:112`)." The crash sentence, the F-233 pointer and the Detail stand.
 
 **C15, F-281: 1 failure.**
-- fidelity. Passage: the title's "the distance with two crash rows in `value object Char` (row 929)" and "by the stages ('#total 0' with two `#crash` rows; '#total 0', '#crash none')". Source: the figures are climb batch 27's gate's (the review, section 1, its two `#crash` rows and the count's '#crash none'), but the Detail is only "`compile-ladder/rung-symbolic-check/REPORT.md` sections 1, 3 and 5", which holds the rung's own figures. By the brief, a claim extended to the landing's batch needs its source in the Detail. Correction: the Detail gains "`reviews/batch-27-review.md`, section 1". The title and figures stand.
+- fidelity. Passage: the title's "the distance with two crash rows in `value object Char` (R-929)" and "by the stages ('#total 0' with two `#crash` rows; '#total 0', '#crash none')". Source: the figures are climb batch 27's gate's (the review, section 1, its two `#crash` rows and the count's '#crash none'), but the Detail is only "`compile-ladder/rung-symbolic-check/REPORT.md` sections 1, 3 and 5", which holds the rung's own figures. By the brief, a claim extended to the landing's batch needs its source in the Detail. Correction: the Detail gains "`reviews/batch-27-review.md`, section 1". The title and figures stand.
 
 **C16, F-288: 1 failure.**
-- fidelity. Passage: "Over the fourteen, the stage reads '#total 0', with two `#crash` rows in the `FortressBuiltin` component (F-54)." Source: the Detail is only "`compile-ladder/rung-list-imports/REPORT.md`, sections 1 to 3", the rung's figures; the two crash rows are climb batch 27's gate's (the review, section 1; section 7, point 6). Correction: the Detail gains "`reviews/batch-27-review.md`, section 1". The title's "finds no error in them, though its check of `value object Char` does not finish (row 929)" stands.
+- fidelity. Passage: "Over the fourteen, the stage reads '#total 0', with two `#crash` rows in the `FortressBuiltin` component (F-54)." Source: the Detail is only "`compile-ladder/rung-list-imports/REPORT.md`, sections 1 to 3", the rung's figures; the two crash rows are climb batch 27's gate's (the review, section 1; section 7, point 6). Correction: the Detail gains "`reviews/batch-27-review.md`, section 1". The title's "finds no error in them, though its check of `value object Char` does not finish (R-929)" stands.
 
-**C17, F-53: pass.** One clause added, "At that gate its check of `value object Char` did not finish, so the 0 holds no completed check of that declaration's body (F-54; row 929, the checker's crash)", pointing to F-54's rows and row 929, as the sort allows; every other sentence and figure stands.
+**C17, F-53: pass.** One clause added, "At that gate its check of `value object Char` did not finish, so the 0 holds no completed check of that declaration's body (F-54; R-929, the checker's crash)", pointing to F-54's rows and R-929, as the sort allows; every other sentence and figure stands.
 
 **C18, F-32: pass.** 102 of 443 and F-299's 341 (RECORD.md, "The count of the bindings"); "`println` writes through `stdOut`, a plain Fortress `Writer` over `JavaBufferedWriter`, whose natives name `fileOps` helpers (F-330)" matches F-330; the bounded classification at `a1f8c4b8b` stays; the Detail gains the count's section.
 
@@ -57,7 +57,7 @@ Read against `owed.md`, the worktree's `git diff 38887293f -- explorations/ ':!e
 - fidelity. Passage: the title's "`NN32`'s 27, `NN64`'s 24, `UnsignedLong`'s 3 and `Char`'s 40 bindings name their helpers" and "All 94 bindings over these types name helpers". Source: F-299 as this run wrote it, "`NN32` 30, `NN64` 27, `UnsignedLong` 3 and `Char` 40 (F-308, F-313, F-327)"; rung I's report, "What changed and why", three new bare bindings each at `NN32` and `NN64` (`simpleUnsignedIntArith.unsignedIntBitLeftShift(int,int):int` ...) and "At `NN32` and `NN64` the rewrite passes `self` and the result through the transfers of F-308". The six are inside F-308's subject, so the two entries now disagree, and owed C21 asks for "the 94 by the gather's count". The writer's decision 2 says no source settles it; that report does. Correction: the title "`NN32`'s 30, `NN64`'s 27, `UnsignedLong`'s 3 and `Char`'s 40"; "All 100 bindings over these types name helpers, ..."; and the guards' sentence "each of them but `Char`'s `asExprString` and F-327's six shifts and powers, which its own tests check, names the unsigned helper", so that "those 93" keeps its referent.
 - fidelity. Passage: "`Char`'s 40". Source: the 40 is the gather's count of the merged tree (C +1), but the Detail names only `rung-natives-hard/REPORT.md` and its `SKEPTIC.md`. Correction: the Detail gains "`compile-ladder/climb-batch-27/RECORD.md`, \"The count of the bindings\"".
 
-**C22, F-131: pass.** "`Number` declares no `=`; each type declares one at each type it coerces from or into (F-324)"; row 434 FIXED.
+**C22, F-131: pass.** "`Number` declares no `=`; each type declares one at each type it coerces from or into (F-324)"; R-434 FIXED.
 
 **C23, F-151: 1 failure.**
 - fidelity. Passage: "and the checker finds no error in them (F-53); no report says what now makes them exclude." Source: the entry before gave the exclusion to the element type, "so an element type excludes `String`"; owed C23, "the sentence says only what F-324 and the tree show". "them exclude" makes the juxtapositions the subject of the exclusion, and "no report says" states the record, not the evidence. Correction: "...and the checker finds no error in them (F-53); no run measures what now keeps a scalar `T` apart from `String`." The rest of the change stands (no `comprises` clause, F-324; the norm at the eight types). The writer's question 1 for the curator, whether `String`'s own `excludes { Number, Char, AnyMultiplicativeRing }` (`Library/FortressLibrary.fsi:2524`) gives it, is a question of fact for a probe, not a decision of his: it goes to the coordinator, not to his list.
@@ -67,11 +67,11 @@ Read against `owed.md`, the worktree's `git diff 38887293f -- explorations/ ':!e
 **C25, F-318: pass.** "with `Number`'s `comprises` clause removed, in a scratch copy before F-324 removed it from the library": the code state bounds the measurement.
 
 **C26, F-34: 1 failure.**
-- fidelity. Passage: "the type assumption (row 818, now only a dispatched call with an assumption at some of its arguments; F-325)". Source: F-325, "A dispatched call with an assumption beside an argument that is not one is refused ...; so are a generic method on an assumed receiver and an overloaded generic function"; row 818's notes (rows.md), "Also refused: a call of another component's overloaded function, a functional method whose `self` is not first, a generic method on an assumed receiver (XXXAsIfGenericMethodCompiled) and an overloaded generic function (XXXAsIfGenericFunctionCompiled)". "only" drops the refused forms beside the partial call, and "now" tells the change. Correction: "the type assumption (row 818, the forms that F-325 lists as refused)". The added "The count on today's code, with F-325's forms compiled, is not measured." and the bound "Measured once, on `dbf4825e0`'s code" stand.
+- fidelity. Passage: "the type assumption (R-818, now only a dispatched call with an assumption at some of its arguments; F-325)". Source: F-325, "A dispatched call with an assumption beside an argument that is not one is refused ...; so are a generic method on an assumed receiver and an overloaded generic function"; R-818's notes (rows.md), "Also refused: a call of another component's overloaded function, a functional method whose `self` is not first, a generic method on an assumed receiver (XXXAsIfGenericMethodCompiled) and an overloaded generic function (XXXAsIfGenericFunctionCompiled)". "only" drops the refused forms beside the partial call, and "now" tells the change. Correction: "the type assumption (R-818, the forms that F-325 lists as refused)". The added "The count on today's code, with F-325's forms compiled, is not measured." and the bound "Measured once, on `dbf4825e0`'s code" stand.
 
-**C27, F-29: pass.** "three team tests and two demos whose objects extend `Exception` directly (row 596)", as row 596 now reads; the repairs stay his.
+**C27, F-29: pass.** "three team tests and two demos whose objects extend `Exception` directly (R-596)", as R-596 now reads; the repairs stay his.
 
-**C28, F-123: pass.** "through the prelude's `Object`, ... (row 321), though not through the one library's `Object`, whose `asString` is `self.ilkName`", row 321's rewritten claim.
+**C28, F-123: pass.** "through the prelude's `Object`, ... (R-321), though not through the one library's `Object`, whose `asString` is `self.ilkName`", R-321's rewritten claim.
 
 **C29, F-324's history: pass.** The noted block holds the review's three facts (no `SKEPTIC.md`, no journal line, N landed on its judge's reading of the diff); the entry is unchanged.
 
@@ -79,18 +79,18 @@ Read against `owed.md`, the worktree's `git diff 38887293f -- explorations/ ':!e
 
 **C30, P-160: pass.** Before: "Then the clause is removed from `Library/FortressLibrary.fss` and `.fsi`; ... and the tests that lean on the clause are repaired." After: "Then the clause was removed from `Library/FortressLibrary.fss` and `.fsi` (F-324); ... and the tests that leaned on the clause were repaired." What he decided (the clause goes, so a program may declare its own number type below `Number`), where (the one library's `Number`, `AnyIntegral`'s clause kept) and what it requires (the two steps, first walk's) are the same; tense and the F-324 pointer only.
 
-**C31, P-163: pass.** `:615` to `:665` and `:460-464` to `:460-466`, each checked in the tree (`FortressBuiltin.fss:665`, `Literal.rats:460-466`); the sentence on row 861's close and the three counts, a plan carried out, cut. The decision, its reach and its requirement are the same.
+**C31, P-163: pass.** `:615` to `:665` and `:460-464` to `:460-466`, each checked in the tree (`FortressBuiltin.fss:665`, `Literal.rats:460-466`); the sentence on R-861's close and the three counts, a plan carried out, cut. The decision, its reach and its requirement are the same.
 
 **C32, P-165: 2 failures.**
 - fidelity. Passage: before, "The vector norm takes a bound that promises a float; climb batch 27's rung chooses its form as a fork with a default, which its review list shows."; after, "The vector norm takes a bound that promises a float; its form landed at a worker's default, the norm at each of the eight number types by its own `asFloat` (F-324)." Source: the default is the batch record's, not a worker's: `coordinator/CLIMB-BATCH-27.md:519`, "34. **N8. The vector norm at each of the eight number types.** Default: ...", and `:428`, "P-165 sends this fork to the review list with its default"; review-queue item 393 files it. The new text also drops "which its review list shows", the requirement that the form go to his review list. Correction: "The vector norm takes a bound that promises a float; its form is the default of a fork on his review list: the norm at each of the eight number types, each by its own `asFloat` (F-324)."
 - fidelity. Passage: "The specification's sentence changes with the rung." cut. Source: what P-165 requires loses its clause on the specification; owed C32, "changed, `Specification/basic-lib/numbers.tex:46-54` with an Appendix I entry"; the tree's sentence, "written \EXP{\VAR{asFloat}(x)} with the method that each of these types declares; \TYP{Number} itself declares no conversion", with `\revision{revival-asfloat}`. P-166 keeps its own clause on the specification in the present. Correction: "The specification's sentence follows (`Specification/basic-lib/numbers.tex:46-54`)."
 
 **C33, P-166: 1 failure.**
-- fidelity. Passage: "`QQ`'s object `Ratio` (`Library/FortressLibrary.fss:648`) is a `value object` too (F-326)." Source: F-326 names no `Ratio` ("Both paths answer `SEQV` by the specification's rule: ... value objects of one type field by field ..."); the line citation holds the claim (`value object Ratio(num: ZZ, den: ZZ) extends { QQ }` at `:648`, checked by the writer). The pointer gives a support that does not hold it, a wrong premise in a POSITIONS entry. Correction: drop "(F-326)". The rest, before "a plain object today, becomes a `value object` too (row 911 ...)" and "in the rung that fixes what `SEQV` means (P-162)", after the same decision and requirement, stands.
+- fidelity. Passage: "`QQ`'s object `Ratio` (`Library/FortressLibrary.fss:648`) is a `value object` too (F-326)." Source: F-326 names no `Ratio` ("Both paths answer `SEQV` by the specification's rule: ... value objects of one type field by field ..."); the line citation holds the claim (`value object Ratio(num: ZZ, den: ZZ) extends { QQ }` at `:648`, checked by the writer). The pointer gives a support that does not hold it, a wrong premise in a POSITIONS entry. Correction: drop "(F-326)". The rest, before "a plain object today, becomes a `value object` too (R-911 ...)" and "in the rung that fixes what `SEQV` means (P-162)", after the same decision and requirement, stands.
 
-**C34, P-167: pass.** "which removes one native and, once the compiled path reads the one library, the compiled stack overflow of row 321" keeps row 321's condition; "the rung works out the way", built (F-328), cut. Decision, reach and requirement the same.
+**C34, P-167: pass.** "which removes one native and, once the compiled path reads the one library, the compiled stack overflow of R-321" keeps R-321's condition; "the rung works out the way", built (F-328), cut. Decision, reach and requirement the same.
 
-**C35, P-168: pass.** "(rows 906 and 907; the prelude's own `===` keeps row 908 until the switch-over)" as row 908 now reads; "A program with a `value object CC64` tests it on both paths beside the review's 14 cases (F-326)": `tests/ValueObjectCC64Walk.fss` and `compiler_tests/StrictEquivalenceRuleCompiled.fss` both hold `CC64` (`grep -c CC64`: 9 and 3), and "it" is `SEQV`, which the compiled test checks; the compiled `=` that waits (fork E9) is PLAN's stress-test line, not P-168's.
+**C35, P-168: pass.** "(R-906 and R-907; the prelude's own `===` keeps R-908 until the switch-over)" as R-908 now reads; "A program with a `value object CC64` tests it on both paths beside the review's 14 cases (F-326)": `tests/ValueObjectCC64Walk.fss` and `compiler_tests/StrictEquivalenceRuleCompiled.fss` both hold `CC64` (`grep -c CC64`: 9 and 3), and "it" is `SEQV`, which the compiled test checks; the compiled `=` that waits (fork E9) is PLAN's stress-test line, not P-168's.
 
 **C36, P-164: pass.** Weight none; unchanged (word diff: identical).
 
@@ -98,15 +98,15 @@ Read against `owed.md`, the worktree's `git diff 38887293f -- explorations/ ':!e
 
 ## The gap ledger
 
-**C38, row 52: pass.** The claim's "but only under the illegal `extends Number`" and the note's "It works only because walk never checks `comprises` (row 22)" rewritten by its ground, "`Number` has no `comprises` clause (P-160), so a program's type may extend it"; status `POSITIVE-VERIFIED` kept, no close; the probe's commit kept; the old line in the ledger's history.
+**C38, R-52: pass.** The claim's "but only under the illegal `extends Number`" and the note's "It works only because walk never checks `comprises` (R-22)" rewritten by its ground, "`Number` has no `comprises` clause (P-160), so a program's type may extend it"; status `POSITIVE-VERIFIED` kept, no close; the probe's commit kept; the old line in the ledger's history.
 
-**C39, row 929: pass.** Weight none; filed at `38887293f`.
+**C39, R-929: pass.** Weight none; filed at `38887293f`.
 
 ## PLAN: "Where we stand" and phase 4
 
-**C40, PLAN.md:9: pass.** "to climb batch 27", the review's section 5; "(F-283; row 921)".
+**C40, PLAN.md:9: pass.** "to climb batch 27", the review's section 5; "(F-283; R-921)".
 
-**C41, PLAN.md:10: pass.** Climb batch 27's gate with its two crash rows (F-54; row 929), 341 of 443 and 102, the code generator's `asif` (F-325), P-160's two steps (F-318, F-324); "Neither stage reads `System`'s two helper strings" in place of a count the record does not hold for the merged tree.
+**C41, PLAN.md:10: pass.** Climb batch 27's gate with its two crash rows (F-54; R-929), 341 of 443 and 102, the code generator's `asif` (F-325), P-160's two steps (F-318, F-324); "Neither stage reads `System`'s two helper strings" in place of a count the record does not hold for the merged tree.
 
 **C42, PLAN.md:11: pass.**
 
@@ -130,15 +130,15 @@ Read against `owed.md`, the worktree's `git diff 38887293f -- explorations/ ':!e
 
 **C52, PLAN.md:53: pass.** `fc860b655`.
 
-**C53, PLAN.md:54: pass.** "rows 872, 915 and 927, a `Char` past U+FFFF".
+**C53, PLAN.md:54: pass.** "R-872, R-915 and R-927, a `Char` past U+FFFF".
 
 **C54, PLAN.md:57 to history: pass.** `c21780408`; `FileWriteStream` to the reader rung's line.
 
-**C55, PLAN.md:58: pass.** The reader rung takes `FileWriteStream` and its 5 bindings (row 926; item 373); "F-32's 143 becomes 107" became "(F-32 holds the count)".
+**C55, PLAN.md:58: pass.** The reader rung takes `FileWriteStream` and its 5 bindings (R-926; item 373); "F-32's 143 becomes 107" became "(F-32 holds the count)".
 
-**C56, PLAN.md:62: pass.** Row 818 narrowed by rung G, as its claim reads; the merged tree not measured.
+**C56, PLAN.md:62: pass.** R-818 narrowed by rung G, as its claim reads; the merged tree not measured.
 
-**C57, PLAN.md:67: pass.** The built half's old text is in history; what stays, "Row 321 holds the stack overflow of the prelude's `Object` only, which goes with the prelude", keeps the open row filed in PLAN beside the tuple question, which stays word for word. The routing report should give that reason for keeping a row-321 clause where owed.md moves the half.
+**C57, PLAN.md:67: pass.** The built half's old text is in history; what stays, "R-321 holds the stack overflow of the prelude's `Object` only, which goes with the prelude", keeps the open row filed in PLAN beside the tuple question, which stays word for word. The routing report should give that reason for keeping a R-321 clause where owed.md moves the half.
 
 **C58, PLAN.md:88: pass.** "Its first five batches, climb batches 23 to 27, landed".
 
@@ -163,10 +163,10 @@ Read against `owed.md`, the worktree's `git diff 38887293f -- explorations/ ':!e
 **C66, PLAN.md:638 to history: 1 failure.**
 - routing. Passage: "C66 | `PLAN.md:638` | moved | P-162, item 332 in (a)." Source: owed C66, the same decision of 08:5x to 09:3x UTC on 2026-11-06 (`review-queue.md:1017`). Correction: as C65, with item 332.
 
-**C67, PLAN.md:645: pass.** "Nothing on the path waits on them"; row 861's form pointed to the new history section.
+**C67, PLAN.md:645: pass.** "Nothing on the path waits on them"; R-861's form pointed to the new history section.
 
 **C68, PLAN.md:658 to history: 1 failure.**
-- routing. Passage: "C68 | `PLAN.md:658` | moved | P-163, item 354 in (a)."; PLAN-history, "row 861's form (P-163)". Source: owed C68, "his \"regarding the char question, I guess D\" at about 10:1x UTC on 2026-11-06 (`review-queue.md:1019`)". Correction: "his word of about 10:1x UTC on 2026-11-06, \"regarding the char question, I guess D\" (P-163; item 354 in (a))", in both places.
+- routing. Passage: "C68 | `PLAN.md:658` | moved | P-163, item 354 in (a)."; PLAN-history, "R-861's form (P-163)". Source: owed C68, "his \"regarding the char question, I guess D\" at about 10:1x UTC on 2026-11-06 (`review-queue.md:1019`)". Correction: "his word of about 10:1x UTC on 2026-11-06, \"regarding the char question, I guess D\" (P-163; item 354 in (a))", in both places.
 
 **C69, PLAN.md:669 to history: 1 failure.**
 - routing. Passage: "C69 | `PLAN.md:669` | moved | P-162, item 361 in (a)."; PLAN-history, "T.worker.3 (P-162)". Source: owed C69, the decision of 08:5x to 09:3x UTC on 2026-11-06 (`review-queue.md:1018`). Correction: as C65, with item 361.
@@ -188,11 +188,11 @@ Read against `owed.md`, the worktree's `git diff 38887293f -- explorations/ ':!e
 
 **C76, item 378: pass.** In (a), his go of 05:5x UTC on 2026-11-07 quoted with its time (`HELD.md`).
 
-**C77 to C89, items 379 to 391: pass.** Each PLAN line cut to its pointer, each item with what is asked or told, its default as PLAN held it, its "Needed by" (no planned work, 390 before the batch that fixes row 919, set by the workflow) and the kind owed.md gives (390 consequential, the rest routine).
+**C77 to C89, items 379 to 391: pass.** Each PLAN line cut to its pointer, each item with what is asked or told, its default as PLAN held it, its "Needed by" (no planned work, 390 before the batch that fixes R-919, set by the workflow) and the kind owed.md gives (390 consequential, the rest routine).
 
 **C90 to C98, items 392 to 400: pass.** One PLAN line naming them, one item per rung, each at the record's defaults; 397 says W5 not taken.
 
-**C99, item 401: pass.** Fork E7 with row 923, beside E.worker.2's line.
+**C99, item 401: pass.** Fork E7 with R-923, beside E.worker.2's line.
 
 **C100, item 402: pass.** "a default that it took, not his word".
 
@@ -212,10 +212,10 @@ Read against `owed.md`, the worktree's `git diff 38887293f -- explorations/ ':!e
 
 ## PLAN: the open rows that the batch filed with no line
 
-**C108, PLAN.md:81, rows 919, 920 and 922: 1 failure.**
-- fidelity. Passage: "whether row 919 comes before the rest is review-queue item 390." Source: item 390, "**Was row 921 the right one to fix first, before row 919?** ... Default: as repaired, row 919 open for a later batch." and "Needed by: before the batch that fixes row 919". The item asks about row 921 against row 919, not row 919 against the rest. Correction: "item 390 holds judge.1's note that row 921 was fixed before row 919, which the batch that fixes row 919 builds on." The rest of the line stands.
+**C108, PLAN.md:81, R-919, R-920 and R-922: 1 failure.**
+- fidelity. Passage: "whether R-919 comes before the rest is review-queue item 390." Source: item 390, "**Was R-921 the right one to fix first, before R-919?** ... Default: as repaired, R-919 open for a later batch." and "Needed by: before the batch that fixes R-919". The item asks about R-921 against R-919, not R-919 against the rest. Correction: "item 390 holds judge.1's note that R-921 was fixed before R-919, which the batch that fixes R-919 builds on." The rest of the line stands.
 
-**C109, PLAN.md, row 929: pass.** The row's claim and way through, with item 403.
+**C109, PLAN.md, R-929: pass.** The row's claim and way through, with item 403.
 
 ## Other notes
 

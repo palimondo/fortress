@@ -48,7 +48,7 @@ The first run, on the list of 198 that the count gave, printed one failure, the 
     JOINS	one	tests/XXXNumeralTypeReturnTypeWalk.fss
     JOINS	one	tests/XXXUndeclaredChainOperatorWalk.fss
 
-The program fails in 8 of 8 compiles from the caches that the library order leaves, and passes once any other program's compile has written the api `Executable`'s analyzed entry there; the count had compiled it after `tests/OverloadConstructor1.fss`, the driver pruning only every tenth file (ledger row 1130). So the step now prunes after every file, and the list leaves the program out. The second run, on the list of 197, printed what was expected, with `EXIT=0`, in 8 min 19 s:
+The program fails in 8 of 8 compiles from the caches that the library order leaves, and passes once any other program's compile has written the api `Executable`'s analyzed entry there; the count had compiled it after `tests/OverloadConstructor1.fss`, the driver pruning only every tenth file (ledger R-1130). So the step now prunes after every file, and the list leaves the program out. The second run, on the list of 197, printed what was expected, with `EXIT=0`, in 8 min 19 s:
 
     LISTED	197	PASS 197	FAIL 0	LEAVES 0	GONE 0
     CANDIDATES	15	JOINS 3

@@ -206,7 +206,7 @@ Each append made a node one level deeper. At depth 30 the rope is unbalanced, bu
 ```
 opr ||(self, b:Object): JavaString =  jConcatenate(self, b.asString.asJavaString)
 ```
-Its juxtaposition is `|||`, which adds a space (`:406`; row 76). The trait's own `<` and `=` answer `false` until `JavaString` overrides them: "Needs to be replaced by generic definition once big operators work" (`:394-399`).
+Its juxtaposition is `|||`, which adds a space (`:406`; R-76). The trait's own `<` and `=` answer `false` until `JavaString` overrides them: "Needs to be replaced by generic definition once big operators work" (`:394-399`).
 28. A compiled probe classified each result with `typecase s of JavaString => "JavaString" else => "another String" end`. Compiled and run, rc 0:
 
 ```
@@ -221,8 +221,8 @@ Its juxtaposition is `|||`, which adds a space (`:406`; row 76). The trait's own
 29. The compiled path then compiles the one library with `String.fss` and `FlatString.fss`. Ropes, views and the balancer arrive in compiled programs.
 30. What has been measured:
 - **The checker.** `String.fss` and `FlatString.fss` hold no checker error (F-83). The gate's distance stage checks both (`explorations/coordinator/tools/distance/run.sh:88`).
-- **The code generator.** A probe of 2026-10-23 at `aa5c67d48` ran it on each declaration (`explorations/perf-probes/codegen-distance/REPORT.md`, sections 0 and 4). `String`: 16 checked, 14 emitted, 5 refused: `CatString` and `EmptyString` at calls of the varargs `assert`; `SubString` and `concatAndBalanceIfNecessary` at `asif`, which has no code generation (row 818; `String.fss` holds 8 of the library's 13 sites); `test stringifyChars` at its modifier. `FlatString`: 1 refused, at `assert`. Four `label`s wait behind.
-- **The natives.** The string family's 18 helper bindings, and their compiled guard `compiler_tests/NativeHelperFamilyStringCompiled` (F-299). In the one library's world the code generator refuses `FortressLibrary` at the helper classes' wrappers, for want of a converter of `FortressLibrary$String` (row 874). How the compiled path carries the one library's `FlatString` as a Java string is not designed yet (`reviews/string-natives-2026-11-05.md`, section 2.4, point 15).
+- **The code generator.** A probe of 2026-10-23 at `aa5c67d48` ran it on each declaration (`explorations/perf-probes/codegen-distance/REPORT.md`, sections 0 and 4). `String`: 16 checked, 14 emitted, 5 refused: `CatString` and `EmptyString` at calls of the varargs `assert`; `SubString` and `concatAndBalanceIfNecessary` at `asif`, which has no code generation (R-818; `String.fss` holds 8 of the library's 13 sites); `test stringifyChars` at its modifier. `FlatString`: 1 refused, at `assert`. Four `label`s wait behind.
+- **The natives.** The string family's 18 helper bindings, and their compiled guard `compiler_tests/NativeHelperFamilyStringCompiled` (F-299). In the one library's world the code generator refuses `FortressLibrary` at the helper classes' wrappers, for want of a converter of `FortressLibrary$String` (R-874). How the compiled path carries the one library's `FlatString` as a Java string is not designed yet (`reviews/string-natives-2026-11-05.md`, section 2.4, point 15).
 31. Other compiled rows on strings (a grep of the ledger): 849 (varargs bindings), 76 and 316 (the prelude's juxtaposition and one-sided `||`), 377 (`stringOps` natives at fifteen values), 904 (`?` for non-ASCII in print).
 
 ## 3. Characters, down a level
@@ -230,7 +230,7 @@ Its juxtaposition is `|||`, which adds a space (`:406`; row 76). The trait's own
 ### 3.1 What a `Char` is
 
 32. `Char` is a value object over one Unicode *code point*, the number that Unicode gives a character, from 0 to U+10FFFF (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:611`). Walk holds it in a Java `int`: "Fortress chars are not equivalent to Java chars. Fortress supports 21-bit Unicode, so we use int to represent char instead of just Java char." (`interpreter/evaluator/values/FChar.java:19-21`).
-33. `c.codePoint` answers the number (`FortressBuiltin.fss:616-617`), and so does `|c|` (`:618`). `char(n)` makes a `Char` from it (`Library/FortressLibrary.fss:4540`); both name helpers (F-307). `char` also takes a number outside the range (row 857). The literal `'1F600'` is the character of hexadecimal code 1F600, 😀.
+33. `c.codePoint` answers the number (`FortressBuiltin.fss:616-617`), and so does `|c|` (`:618`). `char(n)` makes a `Char` from it (`Library/FortressLibrary.fss:4540`); both name helpers (F-307). `char` also takes a number outside the range (R-857). The literal `'1F600'` is the character of hexadecimal code 1F600, 😀.
 34. P-163 decides how a `Char` writes itself as Fortress text, `asExprString`, with a form for a surrogate; walk's binding still names glue until it lands (`FortressBuiltin.fss:614-615`).
 
 ### 3.2 What the Java string counts
@@ -274,7 +274,7 @@ Under walk, rc 0 (lines chosen; 55357 is U+D83D, 56832 is U+DE00, 62976 is U+F60
 - `indexOf`: it searches by code point, through Java's `indexOf(int)`, but answers a unit index (`stringOps.java:35-37`). So `e.indexOf('1F600')` is `Just(1)`, and `e[1]` is U+D83D, not the character.
 - `IN`: by code point, the same native, so `'1F600' IN e` is `true` (`FlatString.fss:115`).
 - A substring across the character: `e[0#2]` ends in a lone high surrogate, and `e[2#2]` starts with a lone low one. Joined again, they give `e` back (line 10).
-- `||` with `'1F600'`: neither. The character loses its top bits and becomes U+F600 (line 11). Walk's glue reads `FChar.getString`, `String.valueOf((char) val)`, under the comment "This needs to get fixed" (`FChar.java:97-102`). `asString` does the same (line 12; row 872). Only joining the two surrogate `Char`s builds the right string (line 13).
+- `||` with `'1F600'`: neither. The character loses its top bits and becomes U+F600 (line 11). Walk's glue reads `FChar.getString`, `String.valueOf((char) val)`, under the comment "This needs to get fixed" (`FChar.java:97-102`). `asString` does the same (line 12; R-872). Only joining the two surrogate `Char`s builds the right string (line 13).
 - `<` and `CMP`: Java units. So 😀 sorts below U+FFFD, while the two `Char`s compare by code point, the other way (line 16).
 - `reverse`: Java units, so the pair comes out low before high, which is not valid text (line 17).
 - With `l`, all agree: 3, and 97 955 98.
@@ -292,7 +292,7 @@ Under walk, rc 0 (lines chosen; 55357 is U+D83D, 56832 is U+DE00, 62976 is U+F60
 7 "?" < "?" as strings: true, '1F600' < 'FFFD' as characters: false
 8 printed between bars: |a?b|
 ```
-The prelude's `upto` is right, but its `beyond` cuts one unit early, at `k+1` (`CompilerBuiltin.fss:446`), and starts with the low surrogate. The `?` of lines 7 and 8 is the compiled printing of non-ASCII (row 904).
+The prelude's `upto` is right, but its `beyond` cuts one unit early, at `k+1` (`CompilerBuiltin.fss:446`), and starts with the low surrogate. The `?` of lines 7 and 8 is the compiled printing of non-ASCII (R-904).
 41. The team knew: "This implementation is incorrect for supplementary characters!" (`nativeHelpers/simpleChar.java:17`).
 
 ### 3.3 Swift, Java, and where Fortress stands
@@ -400,7 +400,7 @@ Closure/Constructor for match parameter 2 (some:FlatString) got type Rep
 60. What the specification says of strings:
 - **Characters.** "every character in a Fortress program is associated with a single code point" (`basic/lexical-structure.tex:121-126`). A footnote treats canonically equivalent characters as identical, in program text (`:107-113`).
 - **Character literals.** A character literal "evaluates to a value of type Char, which represents an abstract Unicode character" (`:816-817`). It may also be written as hexadecimal digits, `'1D11E'`, or a name (`:860-891`).
-- **String literals.** A string literal "evaluates to a value of type String, which represents a finite sequence of abstract Unicode characters" (`:945-946`). Straight or curly double quotes delimit it. It has three kinds of escape: the character-literal escapes, restricted-word escapes as `\AND`, and quoted-character escapes as `\'beta'` (`:966-1016`). The parser builds only the first kind (row 200).
+- **String literals.** A string literal "evaluates to a value of type String, which represents a finite sequence of abstract Unicode characters" (`:945-946`). Straight or curly double quotes delimit it. It has three kinds of escape: the character-literal escapes, restricted-word escapes as `\AND`, and quoted-character escapes as `\'beta'` (`:966-1016`). The parser builds only the first kind (R-200).
 - **Typing.** "A string literal has type String." (`basic/expressions/literals.tex:57`). `String` is among the "simple standard types for literals", and "Values of these types are immutable." (`basic/types-vals-vars.tex:572-581`).
 - **The library part** "is largely automatically generated from the API code" (`library/structure.tex:25-31`), from a `FortressLibrary.tex` that the tree does not hold; so the type's mention there is the api's text (F-162). The chapters `basic-lib/` and `advanced-lib/` have none on strings.
 61. So the representation, the four objects, `maxLeafSize`, the balancing and the substring view are the team's library text alone, written by one author in 2008. The specification fixes only that a string is an immutable sequence of characters, each one code point.
@@ -410,9 +410,9 @@ Closure/Constructor for match parameter 2 (some:FlatString) got type Rep
 62. **Size, index, loop and slice count Java units, not characters.** `"a😀b"` has size 4, and `s[1]` is a surrogate; both paths (3.2, lines 1 to 9). No row: draft A.
 63. **Strings order by units, `Char`s by code point.** `"😀" < "�"` is `true`, `'1F600' < 'FFFD'` is `false`; both paths (line 16). No row: draft B, `CONTESTED`, since the specification says nothing of order.
 64. **`upto` and `beyond` at a character past U+FFFF.** Walk stops with `EmptyReduction`; the compiled `beyond` starts with a lone surrogate (points 38, 40). No row: draft C.
-65. **`||` with a `Char` past U+FFFF keeps its low 16 bits**, on both paths (line 11). Row 872 has the mechanism for `asString`, but its claim names only `asString`, and its notes have 70 characters left (`ledger.py note 872 … --check`). Draft D, its sibling; or the coordinator rewrites 872 to cover both.
+65. **`||` with a `Char` past U+FFFF keeps its low 16 bits**, on both paths (line 11). R-872 has the mechanism for `asString`, but its claim names only `asString`, and its notes have 70 characters left (`ledger.py note 872 … --check`). Draft D, its sibling; or the coordinator rewrites 872 to cover both.
 66. **`indexOf` answers a unit index**, so `s[s.indexOf(c).get]` is not `c` for such a character (line 6). In draft A.
-67. **No library function makes a string from a code point past U+FFFF.** `char(n).asString` and `||` truncate (row 872, draft D); only a literal, or two surrogate `Char`s joined, works (line 13). No row.
+67. **No library function makes a string from a code point past U+FFFF.** `char(n).asString` and `||` truncate (R-872, draft D); only a literal, or two surrogate `Char`s joined, works (line 13). No row.
 68. **Strings under `SEQV`: decided.** P-168 makes strings reference objects, strictly equivalent only when they are one object; text equality is `=`. It overrules the equivalence review's recommendation of value objects (`reviews/string-equivalence-2026-11-06.md`, section 9).
 69. **`indexOf` differs by representation:** `Just(0)` flat, `Just(26)` as a rope (point 57); the api allows "an index" (`FortressLibrary.fsi:1356-1358`). No row: should `String` promise the first?
 70. **A program's string has no `asExprString`:** `no expression for aaaaa` (point 57). No row.
@@ -427,7 +427,7 @@ Closure/Constructor for match parameter 2 (some:FlatString) got type Rep
 
 Draft A:
 
-    | ? | a `String` sizes, indexes, slices and iterates by Java's 16-bit units, not by characters: under walk `"a😀b"`, three characters, has size 4, `s[1]` and `s[2]` are the surrogates U+D83D and U+DE00, a `for` over it gives four `Char`s, and `s[0#2]` ends in a lone surrogate | NEGATIVE-VERIFIED | library gap vs spec (library) | `basic/lexical-structure.tex`, "String Literals" | none | review strings-in-fortress-2026-11-07 | siblings: 872. `FlatString`'s `size` and `get` name `simpleConcatenate.nativeStrlen` and `stringOps.charAt`, Java's `length()` and `charAt` (`Library/FlatString.fss:35-36`, `:83-84`, at 1176c7979); the rope's `get` and the generators rest on them. `indexOf('1F600')` answers 1, a unit index; `reverse` puts U+DE00 before U+D83D. The team's own comment: 'This implementation is incorrect for supplementary characters!' (`nativeHelpers/simpleChar.java:17`). Compiled, the prelude's `JavaString` answers 4, 55357 and 56832 too. `bin/fortress` on `e = "a😀b"` printing `\|e\|` and each `e[i].codePoint`: '4', '97 55357 56832 98'. |
+    | ? | a `String` sizes, indexes, slices and iterates by Java's 16-bit units, not by characters: under walk `"a😀b"`, three characters, has size 4, `s[1]` and `s[2]` are the surrogates U+D83D and U+DE00, a `for` over it gives four `Char`s, and `s[0#2]` ends in a lone surrogate | NEGATIVE-VERIFIED | library gap vs spec (library) | `basic/lexical-structure.tex`, "String Literals" | none | review strings-in-fortress-2026-11-07 | siblings: R-872. `FlatString`'s `size` and `get` name `simpleConcatenate.nativeStrlen` and `stringOps.charAt`, Java's `length()` and `charAt` (`Library/FlatString.fss:35-36`, `:83-84`, at 1176c7979); the rope's `get` and the generators rest on them. `indexOf('1F600')` answers 1, a unit index; `reverse` puts U+DE00 before U+D83D. The team's own comment: 'This implementation is incorrect for supplementary characters!' (`nativeHelpers/simpleChar.java:17`). Compiled, the prelude's `JavaString` answers 4, 55357 and 56832 too. `bin/fortress` on `e = "a😀b"` printing `\|e\|` and each `e[i].codePoint`: '4', '97 55357 56832 98'. |
 
 Draft B:
 
@@ -439,7 +439,7 @@ Draft C:
 
 Draft D:
 
-    | ? | `\|\|` of a string and a `Char` past U+FFFF keeps only the character's low 16 bits: under walk `"x" \|\| '1F600'` is two units, `x` and U+F600, and compiled the same | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/lexical-structure.tex`, "Character Literals" | none | review strings-in-fortress-2026-11-07 | siblings: 872. Walk: `FlatString`'s `\|\|(self, b:Char)` calls `flatConcat(self, b)`, bound to the glue `FlatString$Concat`, which takes `other.getString()`, and `FChar.getString` is `String.valueOf((char) val)` (`Library/FlatString.fss:96-97`, `:144-149`; `interpreter/glue/prim/FlatString.java:173-178`; `interpreter/evaluator/values/FChar.java:97-102`, at 1176c7979). Compiled: `JavaString`'s `\|\|` takes `b.asString`, row 872's helper (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:432`). Workaround: join the two surrogates as `Char`s, `("x" \|\| e[1]) \|\| e[2]`. `bin/fortress` on `"x" \|\| '1F600'`, each unit's code point: '120 62976'. |
+    | ? | `\|\|` of a string and a `Char` past U+FFFF keeps only the character's low 16 bits: under walk `"x" \|\| '1F600'` is two units, `x` and U+F600, and compiled the same | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/lexical-structure.tex`, "Character Literals" | none | review strings-in-fortress-2026-11-07 | siblings: R-872. Walk: `FlatString`'s `\|\|(self, b:Char)` calls `flatConcat(self, b)`, bound to the glue `FlatString$Concat`, which takes `other.getString()`, and `FChar.getString` is `String.valueOf((char) val)` (`Library/FlatString.fss:96-97`, `:144-149`; `interpreter/glue/prim/FlatString.java:173-178`; `interpreter/evaluator/values/FChar.java:97-102`, at 1176c7979). Compiled: `JavaString`'s `\|\|` takes `b.asString`, R-872's helper (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:432`). Workaround: join the two surrogates as `Char`s, `("x" \|\| e[1]) \|\| e[2]`. `bin/fortress` on `"x" \|\| '1F600'`, each unit's code point: '120 62976'. |
 
 76. **Sentences of the specification made false:** none. Nothing was changed.
 77. **Decisions** (mine; no decision of the curator covers them): draft B is `CONTESTED`, since the specification is silent on order and Java orders as walk does; the `||` truncation is a new row, D, since 872's notes are nearly full. Section 4's JVM languages with strings of their own were added at the curator's request.

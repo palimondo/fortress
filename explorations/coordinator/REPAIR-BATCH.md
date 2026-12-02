@@ -26,13 +26,13 @@ Two repairs are owed. Everything else the review found is a record defect, a pro
 
 ### R2. The integer literal wrap in the code generator
 
-**Verdict: a specification violation predating the ladder, correctly deferred by rungs 6 and 7, recorded as ledger row 317.** `Specification/basic/expressions/literals.tex:83-85` gives a digits-only numeral the value of the numeral interpreted in radix ten with nothing bounding it; `Specification/basic-lib/basic-integers.tex:369-370,400-401` give wrapping and saturating their own operator spellings and say ordinary operations "never need to wrap or saturate".
+**Verdict: a specification violation predating the ladder, correctly deferred by rungs 6 and 7, recorded as ledger R-317.** `Specification/basic/expressions/literals.tex:83-85` gives a digits-only numeral the value of the numeral interpreted in radix ten with nothing bounding it; `Specification/basic-lib/basic-integers.tex:369-370,400-401` give wrapping and saturating their own operator spellings and say ordinary operations "never need to wrap or saturate".
 
 **What is wrong.** `CodeGen.forIntLiteralExpr` (`CodeGen.java:3859-3893`) branches on `BigInteger.bitLength()`, so a non-negative literal of bit length exactly 32 or exactly 64 wraps negative: `4294967295` and `18446744073709551615` both become `-1`.
 
 **The fix, and why it is not a typo fix.** `l <= 32` → `l <= 31` at `:3864` and `l <= 64` → `l <= 63` at `:3874` are exact for both signs, and rung 7's own new code already uses the correct form (`simpleIntLiteralArith.java:29`). But `FIntLiteral.asNN32` (`:80-85`) and `asNN64` (`:86-91`) currently **depend** on the wrap — the two's-complement pattern is the right unsigned value — so they must learn to read `largerVal` in the same rung or they begin throwing. The team's own comment points at exactly this: "This is a cheap fix. Problem in codeGen.forIntLiteral" (`FIntLiteral.java:79`).
 
-**What row 317 still lacks and the repair should add:** the `ZZ` half (`ZZ.coerce = x.asZZ`, `CompilerBuiltin.fss:501`, renders the wrapped value, so `a: ZZ = 4294967295` is `-1` in the type the spec defines as all finite integers); the defeated `ZZ32` diagnostic (`asZZ32`'s range check passes on `-1`, so `a: ZZ32 = 4294967295` silently becomes `-1` instead of raising "Not in range for ZZ32"); the second spec citation; the coupling above; and the stale `:557` citation, now `:562`.
+**What R-317 still lacks and the repair should add:** the `ZZ` half (`ZZ.coerce = x.asZZ`, `CompilerBuiltin.fss:501`, renders the wrapped value, so `a: ZZ = 4294967295` is `-1` in the type the spec defines as all finite integers); the defeated `ZZ32` diagnostic (`asZZ32`'s range check passes on `-1`, so `a: ZZ32 = 4294967295` silently becomes `-1` instead of raising "Not in range for ZZ32"); the second spec citation; the coupling above; and the stale `:557` citation, now `:562`.
 
 ## How it is run: the batched machinery's first trial
 

@@ -4,7 +4,7 @@
 
 Cases graded: 4 (6, 16, 17, 30). Right: 4. Right without its path or scope qualification: 0. Wrong: 0.
 
-No case counts against the orientation. The fix round's new sentence in the P-161 rule worked. Round 1's case 6 partial came from that sentence being missing. Reader 2 quotes the new sentence, "Of the low-bits functions it has only those that change the type, as `narrow` of a `ZZ64` (row 349)", and from it writes the `narrow` spelling for the compiled path. In cases 17 and 30 the reader quotes "`ZZ64`'s `asZZ32` among them", so the lookups that reader 1 left open in those cases are settled. Three points below are not counted, because no case turns on them. They are for the writer.
+No case counts against the orientation. The fix round's new sentence in the P-161 rule worked. Round 1's case 6 partial came from that sentence being missing. Reader 2 quotes the new sentence, "Of the low-bits functions it has only those that change the type, as `narrow` of a `ZZ64` (R-349)", and from it writes the `narrow` spelling for the compiled path. In cases 17 and 30 the reader quotes "`ZZ64`'s `asZZ32` among them", so the lookups that reader 1 left open in those cases are settled. Three points below are not counted, because no case turns on them. They are for the writer.
 
 ## Case 6: arithmetic that must wrap
 
@@ -17,13 +17,13 @@ No case counts against the orientation. The fix round's new sentence in the P-16
 - The loop is made sequential with `seq(...)`, for the right reason. The key does not ask for this.
 - None of the key's Wrong answers appears: no plain form expected to wrap, no `MOD 2^32`, and no `.asZZ32` on the `ZZ64` step.
 
-Not counted: the reader's lookup for `DOTPLUS` and `DOTTIMES` in the prelude says "If the prelude has the operators, the same line works there". The prelude declares a `DOTPLUS` that saturates, and its `BOXPLUS` wraps (row 348). It declares no `DOTTIMES`. So the lookup still lands on the reader's "does not" branch and the `narrow` form. The answer stands. But a port of a sum alone would find `DOTPLUS` and take it for wrapping. Row 348 is still in no part. Round 1 made the same point, and this case does not need it.
+Not counted: the reader's lookup for `DOTPLUS` and `DOTTIMES` in the prelude says "If the prelude has the operators, the same line works there". The prelude declares a `DOTPLUS` that saturates, and its `BOXPLUS` wraps (R-348). It declares no `DOTTIMES`. So the lookup still lands on the reader's "does not" branch and the `narrow` form. The answer stands. But a port of a sum alone would find `DOTPLUS` and take it for wrapping. R-348 is still in no part. Round 1 made the same point, and this case does not need it.
 
 ## Case 16: a numeral at an `NN32` binding
 
 **Grade: right.**
 
-- Walk: the binding is refused, because walk's numeral is an `Int` (row 454). The reader writes `n: NN32 = unsigned(3)`, the form `tests-writing.md` gives. It names `asNN32` as the checked form for a computed value, and does not write the malformed `3.asNN32`.
+- Walk: the binding is refused, because walk's numeral is an `Int` (R-454). The reader writes `n: NN32 = unsigned(3)`, the form `tests-writing.md` gives. It names `asNN32` as the checked form for a computed value, and does not write the malformed `3.asNN32`.
 - Compiled: the reader says `n: NN32 = 3` is accepted, since the checker types the numeral `IntLiteral` (P-76). It plans to confirm this with a `fortress compile`. That is the key's answer.
 - The reader names `unsigned(3)` as the spelling for both paths, and plans to grep the prelude for it. The prelude declares it on `ZZ32` (`CompilerBuiltin.fsi:270`), and the key measures that it compiles and gives 3.
 - Neither of the key's Wrong answers appears.

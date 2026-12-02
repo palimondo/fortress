@@ -10,7 +10,7 @@ Totals: 7 pass, 5 fail (327, 350, 429, 700, 792).
 - Source: FACTS F-118 (at the base a numeral reaches the compiled world with its value, gated by `compiler_tests/IntLiteralWrapRepairR2`), and `explorations/compile-ladder/repair-r2-literal-wrap/REPORT.md`, "What part one uncovered": once the wrap was repaired, the identical line of `IntegerChoose2.fss` raised `Not in range for ZZ32: 3037000500`, and the report names `ChooseTest3.fss:125` as the sixth out-of-range numeral, left unedited. So at the base the compiled call does not take `-1257966796`; by that measurement it stops with the range error. The wrapped value is the line's past, which the assessment itself marked as a present-meaning fail and then kept.
 - Correction, claim: "`ProjectFortress/library_tests/ChooseTest3.fss:125` does not reach the `ZZ64` algorithm's fast/slow boundary that its comment at `:122-123` names: in `verifyChoose(3037000500+j, 2)` the numeral is taken at `ZZ32`, `j`'s type, which does not hold it".
 - Correction, notes, first sentence: "Compiled, the numeral keeps its value (F-118), so the call stops with `Not in range for ZZ32: 3037000500`, as the identical line of `IntegerChoose2.fss` did before it was repaired (`explorations/compile-ladder/repair-r2-literal-wrap/REPORT.md`, "What part one uncovered"); not run on this file, which no gate runs, so nothing shows." Keep the rest. Also "the file's own idiom" becomes "the folder's idiom" (the idiom is `IntegerChoose2.fss`'s, not this file's; cold read).
-- Token `verifyChoose(-1257966796+j, 2)`: home, the history (row 327's earlier line); `fastSlowBoundary`: kept.
+- Token `verifyChoose(-1257966796+j, 2)`: home, the history (R-327's earlier line); `fastSlowBoundary`: kept.
 
 ## 348: pass
 
@@ -29,7 +29,7 @@ Four ranges hold the bindings at the base (`BOX` to `Wrapping`, `DOT` to `Satura
 - Source: run at the base, it prints four lines: `Library/incomplete/basic/Fortress.Number.fsi:27` (`opr +(self): QQ`), `:109-111` (`opr +(self): ZZ`, `opr BOXPLUS(self): ZZ`, `opr DOTPLUS(self): ZZ`). With `--exclude-dir=incomplete` it prints nothing (exit 1). `Library/incomplete/` is not on the source path (`fortress-repo` skill, `references/library.md`).
 - Correction: "At de6d905f5, `grep -rn -E '…' --exclude-dir=incomplete Library/ ProjectFortress/LibraryBuiltin/` prints nothing; only the team's unloaded draft declares the three (`Library/incomplete/basic/Fortress.Number.fsi:109-111`)."
 - Second failure (cold read, status): with "Nothing to do now" removed, the reader could not tell whether unary `+` and ∔ can be built now. Correction: after "P-73 names the binary wrapping operators only", add "so no decision covers the unary forms, and they wait for one". This restates the earlier line's "nothing to do now" without the batch story.
-- Holds: `FortressLibrary.fsi:561-563` (unary `DOTMINUS`, binary `DOTPLUS` on `ZZ32`); `basic-integers.tex:391-392` quoted right; ⊞ comes with row 797 (P-73). Tokens `.fss`, `:416-420`, `git show 7f57b836e:…`: the commit does not resolve, so the history is their home.
+- Holds: `FortressLibrary.fsi:561-563` (unary `DOTMINUS`, binary `DOTPLUS` on `ZZ32`); `basic-integers.tex:391-392` quoted right; ⊞ comes with R-797 (P-73). Tokens `.fss`, `:416-420`, `git show 7f57b836e:…`: the commit does not resolve, so the history is their home.
 
 ## 431: pass
 

@@ -54,11 +54,11 @@
 
 ## P-33 The plan holds the phases in the order he approved
 
-1. **Do / don't.** Work the phases in PLAN's approved order. Still to build: 3, the checker at a true zero; 4, the switch-over (natives, then names); 5, microGPT compiles (static types, the array design, the code generator's holes); 6, microGPT fast. Current status is in PLAN's "Where we stand". Re-approval row 41 is handled within the switch-over's design.
+1. **Do / don't.** Work the phases in PLAN's approved order. Still to build: 3, the checker at a true zero; 4, the switch-over (natives, then names); 5, microGPT compiles (static types, the array design, the code generator's holes); 6, microGPT fast. Current status is in PLAN's "Where we stand". Re-approval R-41 is handled within the switch-over's design.
 2. **Decides, and why.** The phase order 3 to 6 is fixed. The reason: he approved it (no other reason given).
 3. **Unclear.**
    - "in the order he approved": is the order strict (no phase-5 work before phase 4 is done) or a priority order? Other entries describe later-phase work that goes on now: P-37's "code-generator rungs go on", and P-40's phase-5 items.
-   - "Re-approval row 41 (ledger row 320 ...)" uses two numbering systems. Which list holds "re-approval row 41"? Does "joins the switch-over's design" mean it gets fixed in phase 4, or only that the design must take it into account?
+   - "Re-approval R-41 (ledger R-320 ...)" uses two numbering systems. Which list holds "re-approval R-41"? Does "joins the switch-over's design" mean it gets fixed in phase 4, or only that the design must take it into account?
    - "a component named apart from its api does not link": does this mean a component whose name differs from its api's name, or a component declared separately from its api?
    - "the checker at a true zero" seems to clash with P-39, where the checker count never turns the gate red. How is phase 3's zero reached and then held?
 
@@ -74,13 +74,13 @@
 
 ## P-38 The compiler prelude keeps these five items as they are until the switch-over deletes it
 
-1. **Do / don't.** Leave the prelude's `Maybe` block and its `REM` guard `if other = -1 then 0` as they are, with their tests, until the prelude is deleted. After that: respell the compiled tests' reversed wrapping and saturating operators (row 348), close `ZZ64`'s compiled shift (row 381), get the specification's `shift` onto the compiled path (row 383), and promote `XXXShiftDeclRungI`. The switch-over batch also finds the compiler tests that bind `shift`, which becomes a reserved name.
+1. **Do / don't.** Leave the prelude's `Maybe` block and its `REM` guard `if other = -1 then 0` as they are, with their tests, until the prelude is deleted. After that: respell the compiled tests' reversed wrapping and saturating operators (R-348), close `ZZ64`'s compiled shift (R-381), get the specification's `shift` onto the compiled path (R-383), and promote `XXXShiftDeclRungI`. The switch-over batch also finds the compiler tests that bind `shift`, which becomes a reserved name.
 2. **Decides, and why.** The prelude's landed items are frozen until deletion, and the follow-ups are set for the switch-over. The reason: not stated, presumably because the prelude is being removed (P-37).
 3. **Unclear.**
-   - The title says the prelude keeps "these five items", but only two are kept (the `Maybe` block and the `REM` guard). The other three (rows 348, 381, 383) are actions taken after deletion. Which five are meant?
+   - The title says the prelude keeps "these five items", but only two are kept (the `Maybe` block and the `REM` guard). The other three (R-348, R-381, R-383) are actions taken after deletion. Which five are meant?
    - "Then": after the deletion, or within the same switch-over batch?
    - "the switch-over batch finds the compiler tests that bind `shift`": finds them in order to rename them? The action after "finds" is missing.
-   - "`ZZ64`'s compiled shift closes (row 381)": does the row get closed, or does the shift operation get completed?
+   - "`ZZ64`'s compiled shift closes (R-381)": does the row get closed, or does the shift operation get completed?
    - "stay as landed": does the freeze hold even if one of them is found to be wrong?
 
 ## P-39 The checker count is measured in every gate, and its total never turns the gate red
@@ -96,15 +96,15 @@
 
 ## P-40 Sizes are checked, and a size left unknown is an error only where it is used
 
-1. **Do / don't.** The checker checks `nat`/`int` static parameters and refuses values beyond `NN32`/`ZZ32` (F-140). JVM array creation refuses lengths over 2^31-1 (not built; phase 5; walk side at row 527). An inferred size left unknown errors only where it reaches a type, name or value. A call that cannot fix a size is refused, even inside an overload set. Every static argument except an operator counts in the exclusion rule, and booleans join later (row 406). A size used as a value converts to `ZZ32` (row 485). The 17 vector and matrix operators' unused sizes follow decision E's diff.
+1. **Do / don't.** The checker checks `nat`/`int` static parameters and refuses values beyond `NN32`/`ZZ32` (F-140). JVM array creation refuses lengths over 2^31-1 (not built; phase 5; walk side at R-527). An inferred size left unknown errors only where it reaches a type, name or value. A call that cannot fix a size is refused, even inside an overload set. Every static argument except an operator counts in the exclusion rule, and booleans join later (R-406). A size used as a value converts to `ZZ32` (R-485). The 17 vector and matrix operators' unused sizes follow decision E's diff.
 2. **Decides, and why.** These are the rules for static sizes. The last rule's reason: decision E finishes the original team's 2008 fix, which removed the unused sizes from the component only (F-35).
 3. **Unclear.**
    - The title says "where it is used" and the body says "when it reaches a type, a name or a value". Are these the same test? Nearly everything reaches a type or a value, so in which case is an unknown size not an error?
    - "refuses the call, also inside an overload set, instead of dropping the arm": is the whole call an error even when another arm of the overload set would apply? That reading is surprising, but "instead of dropping the arm" seems to require it.
-   - "not built yet (PLAN phase 5; under walk, row 527)": does this mean the walk side is tracked as row 527, or that it already works under walk?
+   - "not built yet (PLAN phase 5; under walk, R-527)": does this mean the walk side is tracked as R-527, or that it already works under walk?
    - "go by decision E's diff" has two readings. (a) The unused sizes are governed by the diff. (b) They are removed by it (the 2008 note, "took them out of the component only", suggests removal). "which he read and took for the switch-over": approved to land at the switch-over, or adopted as part of its design?
    - "the api's 17 vector and matrix operators": which api?
-   - The entry mixes rules that hold now, rules half built (row 400's compiled half open) and rules not built (the array length check). A worker cannot easily tell which rules the checker enforces today.
+   - The entry mixes rules that hold now, rules half built (R-400's compiled half open) and rules not built (the array length check). A worker cannot easily tell which rules the checker enforces today.
 
 ## Across the chunk
 

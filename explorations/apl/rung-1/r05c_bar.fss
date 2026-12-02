@@ -1,5 +1,5 @@
 (* r05c -- APL's | is monadic magnitude and dyadic residue; in Fortress a run of
-   vertical lines is an encloser (merged ledger rows 9, 87, 88). *)
+   vertical lines is an encloser (merged ledger R-9, R-87, R-88). *)
 component r05c_bar
 export Executable
 object D(n: ZZ32) getter asString(): String = ("D" n) end

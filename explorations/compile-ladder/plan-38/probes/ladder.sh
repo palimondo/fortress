@@ -28,7 +28,7 @@ for p in "$@"; do
   export FORTRESS_LIBRARY=one
   rm -f "$J/$p.jar"
   timeout 600 "$T/bin/fortress" compile $p.fss > $p.compile.txt 2>&1; crc=$?
-  [ $crc -eq 0 ] && [ ! -s "$J/$p.jar" ] && crc=99      # exit 0 with no jar (row 757's form)
+  [ $crc -eq 0 ] && [ ! -s "$J/$p.jar" ] && crc=99      # exit 0 with no jar (R-757's form)
   if [ $crc -eq 0 ]; then
     timeout 600 "$T/bin/fortress" run $p > $p.run.txt 2>&1; rrc=$?
     if [ $wrc -eq 0 ] && [ $rrc -eq 0 ] && cmp -s $p.walk.txt $p.run.txt; then same=yes; else same=no; fi

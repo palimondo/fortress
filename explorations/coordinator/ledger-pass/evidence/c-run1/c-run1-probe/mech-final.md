@@ -1,6 +1,6 @@
 # Mechanical check of c-run1-probe, the judge's files, base c124c6b65
 
-## Row 772, rewritten (1129 characters)
+## R-772, rewritten (1129 characters)
 - lengths: row 1129 of 1,200, claim 253 of 300, notes 694 of 700
 - reproducer `none`: exists
 - citations:
@@ -8,7 +8,7 @@
 - in the old line, not in the new: `5dd54b64b`, `Box[\Object\]`, `explorations/perf-probes/trait-generic-method-inference/REPORT.md`
 - every check passes
 
-## Row 545, rewritten (1120 characters)
+## R-545, rewritten (1120 characters)
 - lengths: row 1120 of 1,200, claim 291 of 300, notes 659 of 700
 - reproducer `none`: exists
 - citations:
@@ -17,7 +17,7 @@
 - in the old line, not in the new: `:617`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:580-584`, `SkFnMixedTop`, `explorations/compile-ladder/rung-return-type-rule/SKEPTIC.md`
 - every check passes
 
-## Row 315, rewritten (1092 characters)
+## R-315, rewritten (1092 characters)
 - lengths: row 1092 of 1,200, claim 251 of 300, notes 694 of 700
 - reproducer `none`: exists
 - citations:
@@ -27,7 +27,7 @@
 - in the old line, not in the new: `() -> ZZ32`, `()->ZZ32`, `2147483647`, `ByteCodeWriter.java`, `ByteCodeWriter.java:40`, `CodeGen.evaluateSubExprsAppropriately`, `CodeGen.forOpExpr`, `CodeGen.java`, `CodeGen.java:3486`, `CodeGen.java:4852`, `CodeGenClassWriter.dumpClass0`, `ConditionalOpTruncation$\=fn@20\!15.class`, `row 315`
 - every check passes
 
-## Row 853, rewritten (1140 characters)
+## R-853, rewritten (1140 characters)
 - lengths: row 1140 of 1,200, claim 278 of 300, notes 683 of 700
 - reproducer `none`: exists
 - citations:
@@ -38,7 +38,7 @@
 - in the old line, not in the new: `Formula.scala`, `Formula.scala:597-599`, `STypesUtil.scala`, `STypesUtil.scala:1068`, `STypesUtil.scala:2126-2129`, `T = Bottom`, `TypeSchemaAnalyzer.scala`, `TypeSchemaAnalyzer.scala:141`, `TypeSchemaAnalyzer.scala:189-196`, `solve`, `solveToBounds`, `subUA`
 - every check passes
 
-## Row 24, rewritten (1076 characters)
+## R-24, rewritten (1076 characters)
 - lengths: row 1076 of 1,200, claim 238 of 300, notes 671 of 700
 - reproducer `none`: exists
 - citations:
@@ -50,7 +50,7 @@
 - in the old line, not in the new: `Closure/Constructor for f param 1 (a:Matrix [\V\]^(3))`, `Matrix`, `Number`
 - every check passes
 
-## Row 53, rewritten (1136 characters)
+## R-53, rewritten (1136 characters)
 - lengths: row 1136 of 1,200, claim 264 of 300, notes 686 of 700
 - reproducer `none`: exists
 - citations:
@@ -66,7 +66,7 @@
 - in the old line, not in the new: `+ - scale pmul .t()`, `:1746-1786`, `AdditiveGroup`, `DOT`, `Library/FortressLibrary.fsi:1638-1670`, `Library/FortressLibrary.fss:2403-2404`, `SUM`, `Specification-1.0-frozen/basic/expressions/aggregate.tex`, `Specification-1.0-frozen/basic/expressions/aggregate.tex:152-170`, `Specification/basic/traits.tex`, `Vector.dot`, `[\T extends Number\]`, `cast[\Number\]`, `comprises`, `row 53`
 - every check passes
 
-## Row 254, rewritten (973 characters)
+## R-254, rewritten (973 characters)
 - lengths: row 973 of 1,200, claim 216 of 300, notes 667 of 700
 - reproducer `none`: exists
 - citations:
@@ -77,7 +77,7 @@
 - in the old line, not in the new: `+.×`, `1ee3b0bc5`, `:1610`, `:1754-1773`, `Ex 7c`, `Library/FortressLibrary.fsi:1650-1651`, `Matrix`, `Rung6.out`, `explorations/apl/rung-6/w01_dot.fss`, `nat`, `w01_dot.out`, `w01_dot.out.0`
 - every check passes
 
-## Row 216, rewritten (1183 characters)
+## R-216, rewritten (1183 characters)
 - lengths: row 1183 of 1,200, claim 246 of 300, notes 628 of 700
 - reproducer `explorations/apl/rung-1/r05a_comma.fss`: exists
 - citations:
@@ -90,7 +90,7 @@
 - in the old line, not in the new: `explorations/apl-probes/c13_shared_glyphs.fss`, `explorations/apl/rung-1/r04_glyphs.fss`, `row 216`, `row 279`, `∘ ⊖`
 - every check passes
 
-## Row 219, rewritten (1035 characters)
+## R-219, rewritten (1035 characters)
 - lengths: row 1035 of 1,200, claim 225 of 300, notes 661 of 700
 - reproducer `none`: exists
 - citations:
@@ -98,7 +98,7 @@
 - in the old line, not in the new: `Failed to find any matching overload, args = (PrimitiveArray[\Char,5\])`, `Library/FortressLibrary.fsi`, `Library/FortressLibrary.fsi:1530-1531`, `Rank1`, `ReadableArray1 extends { …, Rank1, … }`, `T extends Number`, `aplShowC`, `aplTallyC`, `explorations/apl/rung-1/REPORT.md`, `explorations/apl/rung-1/r14_nested.fss`, `r08_edge.fss`, `row 199`, `showN`, `… have parameters with generic type, at least one pair of parameters must have excluding types`
 - every check passes
 
-## Row 200, rewritten (904 characters)
+## R-200, rewritten (904 characters)
 - lengths: row 904 of 1,200, claim 222 of 300, notes 548 of 700
 - reproducer `none`: exists
 - citations:
@@ -109,7 +109,7 @@
 - in the old line, not in the new: `0ff5eae27~1`, `9 2 6 ¯1 5 8 7 4 0 1`, `ProjectFortress/src/com/sun/fortress/parser/Literal.rats:182-195`, `Unmatched delimiter "component"`, `Unmatched delimiters "\"" and "]"`, `v[3] ← ¯1`
 - every check passes
 
-## Row 342, rewritten (1053 characters)
+## R-342, rewritten (1053 characters)
 - lengths: row 1053 of 1,200, claim 209 of 300, notes 694 of 700
 - reproducer `none`: exists
 - citations:
@@ -123,17 +123,17 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 772: row 772: rewritten (1129 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 545: row 545: rewritten (1120 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 315: row 315: rewritten (1092 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 853: row 853: rewritten (1140 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 24: row 24: rewritten (1076 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 53: row 53: rewritten (1136 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 254: row 254: rewritten (973 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 216: row 216: rewritten (1183 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 219: row 219: rewritten (1035 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 200: row 200: rewritten (904 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 342: row 342: rewritten (1053 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 772: R-772: rewritten (1129 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 545: R-545: rewritten (1120 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 315: R-315: rewritten (1092 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 853: R-853: rewritten (1140 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 24: R-24: rewritten (1076 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 53: R-53: rewritten (1136 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 254: R-254: rewritten (973 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 216: R-216: rewritten (1183 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 219: R-219: rewritten (1035 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 200: R-200: rewritten (904 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 342: R-342: rewritten (1053 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 11 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

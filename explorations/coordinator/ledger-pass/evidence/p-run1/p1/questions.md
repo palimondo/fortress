@@ -8,4 +8,4 @@ None. The compiled `XXX` tests the chunk's rows name (`XXXZZNarrowRungP`, `XXXSh
 
 ## A note for the prober (not a measure)
 
-Row 581 rests on a run of rung Q's checker (`SKEPTIC.md:100`) whose probe was never committed. The tree at the base still has no `minimum` or `maximum` on either `IntLiteral` (`FortressBuiltin.fsi:179`, `CompilerBuiltin.fsi:390-431`), so the claim was kept; a committed reproducer would need a compiled program checked over the one library, which only the switch-over gives.
+R-581 rests on a run of rung Q's checker (`SKEPTIC.md:100`) whose probe was never committed. The tree at the base still has no `minimum` or `maximum` on either `IntLiteral` (`FortressBuiltin.fsi:179`, `CompilerBuiltin.fsi:390-431`), so the claim was kept; a committed reproducer would need a compiled program checked over the one library, which only the switch-over gives.

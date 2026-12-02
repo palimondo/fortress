@@ -1,4 +1,4 @@
-(* A generic call whose lone type parameter has three argument types and no narrowest takes its bound and runs; ledger row 512. *)
+(* A generic call whose lone type parameter has three argument types and no narrowest takes its bound and runs; ledger R-512. *)
 component InferLoneBoundThree
 export Executable
 

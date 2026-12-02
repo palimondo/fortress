@@ -35,12 +35,12 @@ In each state the sites are the same errors at the same places. With diff 1, the
 
 `MicroGptFlat`'s 8 sites on the landed tree: `DOT` on unsized arrays (27:72, 31:26, 34:86); `view` (45:92); `gather` twice (57:9, 57:28); a scalar beside an unsized array, `beta1 m` and `(1 - beta1) g` (77:10, 77:21). `FlatArrays`' 31: lines 25 to 32 (23 sites, the index bound), 42:9, 131:23, 145:22, 151:22, 157:33, 163:33, 169:52, 184:20.
 
-**As diff 1 was written.** The review gives the headers and the declarations but not their place. In `FlatArrays.fsi`, the two `opr (…)^T` headers stand under the two `transpose` headers, and the comment above loses its sentence on row 133. In `FlatArrays.fss`, the two declarations of the model's lines 23 and 24 stand under the two `transpose` definitions, unchanged, and the comment loses its sentences on rows 133, 144 and 158. `transpose` stays in the api in every state. The review says that it can leave the api once diffs 1 and 2 are in; that was not measured.
+**As diff 1 was written.** The review gives the headers and the declarations but not their place. In `FlatArrays.fsi`, the two `opr (…)^T` headers stand under the two `transpose` headers, and the comment above loses its sentence on R-133. In `FlatArrays.fss`, the two declarations of the model's lines 23 and 24 stand under the two `transpose` definitions, unchanged, and the comment loses its sentences on R-133, R-144 and R-158. `transpose` stays in the api in every state. The review says that it can leave the api once diffs 1 and 2 are in; that was not measured.
 
 ## 3. What the checker's count does and does not show
 
 - **Line 43 has no site on the landed tree, with or without the static argument.** The review's item 5 cites rung C's report for "43 errors to 42" when the argument is removed. On `c0c35b4f9e` the count is 42 both ways. So for the checker, diff 3 changes nothing.
-- **In `step`, the checker reports nothing after line 57.** Its two sites there are the `gather` calls of line 57. Lines 58 to 70 apply `^T` to unsized arrays, which the checker refuses in a small program (section 4), yet it reports none of them. So the count does not reach the lines that diffs 1 and 2 concern (`wq^T` at line 58 and on, and line 70). F-58 gives the cause as row 474, "the checker stops a block at its first failing statement"; row 474 is now FIXED with another claim, and the behaviour is still there.
+- **In `step`, the checker reports nothing after line 57.** Its two sites there are the `gather` calls of line 57. Lines 58 to 70 apply `^T` to unsized arrays, which the checker refuses in a small program (section 4), yet it reports none of them. So the count does not reach the lines that diffs 1 and 2 concern (`wq^T` at line 58 and on, and line 70). F-58 gives the cause as R-474, "the checker stops a block at its first failing statement"; R-474 is now FIXED with another claim, and the behaviour is still there.
 
 ## 4. The forms in a small program, under the checker against the one library
 
@@ -77,12 +77,12 @@ By the distance stage's driver (`model-closure/run.sh check`), against the one l
 - `FortressLibrary` and its apis: `errors=0` (103 s).
 - `Library/System.fss`: 0. `Library/FileSupport.fss`: 24 errors at 17 line-and-column positions (`errors=72` over three stages). `Library/File.fss`: 1.
 - C4: **42 distinct sites: `FlatArrays` 31, `FlatData` 3, `MicroGptFlat` 8; `MicroGptFlatQuick` 0.**
-- Against F-58's text for `832f7d0d91`: the total and each file's count are equal, and `FlatArrays`' and `FlatData`'s sites are the same. `MicroGptFlat`'s 8 are other sites than before. Gone: `matShape`'s `if` of pairs (41) and line 82's `1.0 s` (rows 474 and 989, closed). New: line 77 twice, `beta1 m` at 77:10 and `(1 - beta1) g` at 77:21, a scalar beside an unsized array, which the typed tuple names of lines 17 to 19 uncovered. The other six are as before: `DOT` at 27, 31 and 34, `view` at 45, `gather` twice at 57.
+- Against F-58's text for `832f7d0d91`: the total and each file's count are equal, and `FlatArrays`' and `FlatData`'s sites are the same. `MicroGptFlat`'s 8 are other sites than before. Gone: `matShape`'s `if` of pairs (41) and line 82's `1.0 s` (R-474 and R-989, closed). New: line 77 twice, `beta1 m` at 77:10 and `(1 - beta1) g` at 77:21, a scalar beside an unsized array, which the typed tuple names of lines 17 to 19 uncovered. The other six are as before: `DOT` at 27, 31 and 34, `view` at 45, `gather` twice at 57.
 - Line 43 is no site, with or without `[\ZZ32\]`.
 
 A sentence ready for F-58, in place of "the counts above are those before climb batch 32": "On `c0c35b4f9e`, after climb batch 32, the same command gives the same 42: `FlatArrays` 31 and `FlatData` 3 at the same sites, `MicroGptFlat` 8, of which `matShape`'s `if` of pairs and line 82 are gone and line 77's `beta1 m` and `(1 - beta1) g` are new; `MicroGptFlatQuick` has none."
 
-F-58's words "The checker stops a block at its first failing statement (row 474)" need another source: row 474 is FIXED with another claim (section 3).
+F-58's words "The checker stops a block at its first failing statement (R-474)" need another source: R-474 is FIXED with another claim (section 3).
 
 ## 6. Failures and defects
 

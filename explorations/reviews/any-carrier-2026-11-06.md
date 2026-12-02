@@ -36,7 +36,7 @@ The tree is `main` at `16dfc29b7`. Its build is current: `ProjectFortress/build/
         compiled:  Pt
                    SEQV:  true   false   true   false   false
 
-    Both paths print the object's type name, and both find a reference object equivalent only to itself. They differ on a `ZZ32` 3 beside an `RR64` 3.0, and on two equal tuples. (The compiled spaces around each value are row 76, the prelude's juxtaposition.)
+    Both paths print the object's type name, and both find a reference object equivalent only to itself. They differ on a `ZZ32` 3 beside an `RR64` 3.0, and on two equal tuples. (The compiled spaces around each value are R-76, the prelude's juxtaposition.)
 
 **Why the three have no bare helper.**
 
@@ -55,7 +55,7 @@ The tree is `main` at `16dfc29b7`. Its build is current: `ProjectFortress/build/
 9. `interpreter/evaluator/values/FValue.java:85-88`; `compiler/NamingCzar.java:304-315` (`jvmTypeExtendsAny`), `:333-336`.
 10. `parser/Literal.rats:303` (`"SEQV"` read as U+2263); `parser/Symbol.rats:140` (`"==="`); a scratch program `AcWalkSpell.fss`, `println("12 ===: " (three === three) " " (3 === 3.0))`, under walk, `rc=0`; a scratch program `AcComp.fss`, its line 8, compiled and run, `compile rc=0`, `run rc=0`.
 11. `hard-set-natives-2026-11-06.md`, section 1, point 9.
-12. A scratch program `AcPrimer.fss` with the lines quoted; under walk `rc=0`; `java … com.sun.fortress.Shell compile AcPrimer.fss` ('compile rc=0') and `bin/fortress run AcPrimer` ('run rc=0'), both with `FORTRESS_CACHES` and `-Dfortress.caches` at a private copy of the warm caches; row 76 (`facts-extract.sh 'ledger:76'`).
+12. A scratch program `AcPrimer.fss` with the lines quoted; under walk `rc=0`; `java … com.sun.fortress.Shell compile AcPrimer.fss` ('compile rc=0') and `bin/fortress run AcPrimer` ('run rc=0'), both with `FORTRESS_CACHES` and `-Dfortress.caches` at a private copy of the warm caches; R-76 (`facts-extract.sh 'ledger:76'`).
 13. `nativeHelpers/stringOps.java:82-85`, `:108-118`; `nativeHelpers/equality.java:14-19`; a scratch program `AcBind.fss` with `myIlk(x: Any): String = builtinPrimitive("com.sun.fortress.nativeHelpers.stringOps.typeName")`, `myStr` on `defaultAsString`, `mySeqv(a: Any, b: Any): Boolean` on `equality.sEquiv`, and `trait Named getter ilk(): String = builtinPrimitive("…stringOps.typeName") end`; compiled 'compile rc=0', run 'run rc=0'; under walk 'rc=1' with the message quoted.
 
 ## 2. The three today on each path
@@ -83,11 +83,11 @@ The tree is `main` at `16dfc29b7`. Its build is current: `ProjectFortress/build/
         11 default =: false true true
 
 5. **What the lines show.**
-    - Line 1: `ilkName` names walk's own class of a number, `Int`, `FloatLiteral`, `BigNum`, not `ZZ32`, `RR64` or `ZZ`; an inferred static argument is the run-time class, `Box[\FlatString\]` (row 364).
+    - Line 1: `ilkName` names walk's own class of a number, `Int`, `FloatLiteral`, `BigNum`, not `ZZ32`, `RR64` or `ZZ`; an inferred static argument is the run-time class, `Box[\FlatString\]` (R-364).
     - Line 5: a `ZZ32` 3 is equivalent to a `ZZ64` 3 and to an `RR64` 3.0, but not to an `NN32` 3 or a `ZZ` 3. Two `ZZ` 3s built apart are equivalent. Floats compare by their bits: `0.0` and `-0.0` are not equivalent, though `=` holds; a NaN is equivalent to itself.
     - Line 6: `(1,2)` and `(1,2)`, `(1,2)` and `(1,2.0)`, and `()` and `()` are equivalent; tuples of two equal `Pt`s are not.
     - Line 7: two flat strings of one text are equivalent; two equal strings longer than 32 characters are ropes, `CatString` objects, and are not.
-    - Line 9: `p SEQV p` true, `p SEQV q` false, `Blank SEQV Blank` true; `VPlain(1,2) SEQV VPlain(1,3)` true and `Just(1) SEQV Just(2)` true, row 113's defect; `VField(1,2) SEQV VField(1,3)` false; two `Box[\ZZ32\](1)` false.
+    - Line 9: `p SEQV p` true, `p SEQV q` false, `Blank SEQV Blank` true; `VPlain(1,2) SEQV VPlain(1,3)` true and `Just(1) SEQV Just(2)` true, R-113's defect; `VField(1,2) SEQV VField(1,3)` false; two `Box[\ZZ32\](1)` false.
     - Line 10: a function value is equivalent to itself; two equal lambdas are not.
     - Line 11: `p = q` is `false` and `VPlain(1,2) = VPlain(1,3)` `true`, because the library's `=` at `Any` is `a SEQV b` [5].
 
@@ -129,10 +129,10 @@ The tree is `main` at `16dfc29b7`. Its build is current: `ProjectFortress/build/
     | two flat strings of one text | false by `object FlatString`; strings not named | true | true |
     | two equal ropes | as the row above | false | not run |
     | two `Pt(1,2)`; a `Pt` with itself | false; true | false; true | false; true |
-    | `VPlain(1,2)`, `VPlain(1,3)` | false, fields differ | true, row 113 | the `value` modifier has no effect |
+    | `VPlain(1,2)`, `VPlain(1,3)` | false, fields differ | true, R-113 | the `value` modifier has no effect |
     | two equal lambdas | may be false | false | not run |
 
-13. **Where they differ.** Walk departs from the rule at numbers of different types and at tuples of them, and at row 113's value objects. The compiled path departs at floats (it uses `=`, not the bit pattern) and at tuples (it compares references). The rule itself is split on two kinds: strings, which it does not name and which the library declares as a reference object, and `ZZ`, which its list names as a reference object and the library declares `value`. Both paths compare flat strings by their text [13].
+13. **Where they differ.** Walk departs from the rule at numbers of different types and at tuples of them, and at R-113's value objects. The compiled path departs at floats (it uses `=`, not the bit pattern) and at tuples (it compares references). The rule itself is split on two kinds: strings, which it does not name and which the library declares as a reference object, and `ZZ`, which its list names as a reference object and the library declares `value`. Both paths compare flat strings by their text [13].
 
 **References**
 
@@ -140,7 +140,7 @@ The tree is `main` at `16dfc29b7`. Its build is current: `ProjectFortress/build/
 2. `ObjectPrims.java:31-41`; `interpreter/evaluator/values/FObject.java:33-39`; `AnyPrim.java:23-32`; `FValue.java:85-88`.
 3. `grep -ln 'public String getString()' interpreter/evaluator/values/*.java`, of which the `FObject` kinds are `FAsIf`, `FBigNum`, `FBool`, `FChar`, `FFloat`, `FFloatLiteral`, `FInt`, `FIntLiteral`, `FLong`, `FNN32`, `FNN64`, `FRR32` and `FString`; `grep -n 'getter asString' FortressBuiltin.fss` (`:55`, `:197`, `:209`, `:370`, `:379`, `:391`, `:478`, `:499`, `:566`, `:579`, `:612`); `Library/FlatString.fss:40`; the counter's lines 'GLUE3 ObjectPrims$ToString FOrdinaryObject …' (section 5, reference 3).
 4. A scratch program `AcWalk.fss` with the objects named and lines 1 to 11 as quoted, under walk, `rc=0`.
-5. Its lines; row 364 (`facts-extract.sh 'ledger:364'`); row 113 and row 114 (`'ledger:113' 'ledger:114'`); `interpreter/evaluator/values/FInt.java:53-61`, `FFloat.java:42-50`, `FNN32.java:55-63`, `FBigNum.java:60-65`, `FString.java:35-38`, `FTupleLike.java:71-81`, `FOrdinaryObject.java:46-57`, `FunctionClosure.java:131-140`; `Library/FortressLibrary.fss:96`.
+5. Its lines; R-364 (`facts-extract.sh 'ledger:364'`); R-113 and R-114 (`'ledger:113' 'ledger:114'`); `interpreter/evaluator/values/FInt.java:53-61`, `FFloat.java:42-50`, `FNN32.java:55-63`, `FBigNum.java:60-65`, `FString.java:35-38`, `FTupleLike.java:71-81`, `FOrdinaryObject.java:46-57`, `FunctionClosure.java:131-140`; `Library/FortressLibrary.fss:96`.
 6. `CompilerBuiltin.fss:287`, `:354-357`, `:358-386`; `nativeHelpers/stringOps.java:107-118`; `Library/CompilerLibrary.fss:19`, `:62-71`, `:293-295`; `nativeHelpers/equality.java:14-19`.
 7. `AcComp.fss`: `object Pt`, `object Blank`, `object Box[\T\](v: T)`, `x: ZZ32 = 3`, `y: ZZ32 = 3`, `z: ZZ64 = 3`, `r: RR64 = 3.0`, `nan: RR64 = zero / zero`, `a: Any = x`, `b: Any = y`, `c: Any = r`; compiled 'compile rc=0', run 'run rc=0'; `.claude/skills/fortress-repo/SKILL.md`, "The compiled run time", on the dispatch method.
 8. A scratch program `AcCompIlk.fss`; its compile.
@@ -262,11 +262,11 @@ Each option says how the three leave glue and what it does to `SEQV`'s meaning. 
 
 16. **What it is.** Nothing moves now [16].
 17. **Where it ends.** P-12 puts walk's run of the checker after the switch-over, and the switch-over waits until every binding has one that the compiled path runs. So the three would hold the switch-over behind a step that comes after it. P-12 also gives walk the checker's static types and coercions, not the compiled representation: walk's values stay `FValue`, so no carrier comes with it [17].
-18. **Files, tests, size, model**: none now. Row 113 and the two meanings stay [18].
+18. **Files, tests, size, model**: none now. R-113 and the two meanings stay [18].
 
 ### (e) Fewer natives, in the library
 
-19. **(e1) `asString` over `ilkName`.** Write `Object`'s `getter asString(): String = self.ilkName` in Fortress. It is P-91's rule as text: an object with no `asString` of its own prints its type name. Under walk it gives the same text for every value that reaches it (section 2.1, point 3; section 2.2, line 3). On the compiled path it avoids row 321's recursion. A compiled program with two traits, each with a `toString` member beside its `asString`, printed `1 asString over typeName, with a toString member:  A1` and then ended in `java.lang.StackOverflowError` for the trait whose `asString` is `defaultAsString`. The one library's `Object` declares `getter toString(): String = self.asString`, so every object would meet that recursion through `defaultAsString`, as P-91 notes; over `ilkName` it does not. Java's and Swift's default texts are written so: library code over the type's name (section 4). It leaves two natives, `ilkName` and `SEQV`, for (a), (b) or (c) [19].
+19. **(e1) `asString` over `ilkName`.** Write `Object`'s `getter asString(): String = self.ilkName` in Fortress. It is P-91's rule as text: an object with no `asString` of its own prints its type name. Under walk it gives the same text for every value that reaches it (section 2.1, point 3; section 2.2, line 3). On the compiled path it avoids R-321's recursion. A compiled program with two traits, each with a `toString` member beside its `asString`, printed `1 asString over typeName, with a toString member:  A1` and then ended in `java.lang.StackOverflowError` for the trait whose `asString` is `defaultAsString`. The one library's `Object` declares `getter toString(): String = self.asString`, so every object would meet that recursion through `defaultAsString`, as P-91 notes; over `ilkName` it does not. Java's and Swift's default texts are written so: library code over the type's name (section 4). It leaves two natives, `ilkName` and `SEQV`, for (a), (b) or (c) [19].
 20. **(e2) `SEQV` as library overloads.** Write `SEQV` in the library as Chase's family: one declaration at each number type by its bits, at `Boolean`, `Char` and strings, at tuples of each arity element by element, as `String`'s `||` is written for tuples, and the native at `Any` for references and walk's value objects. The rule is then text that both paths read. But the team called the family incomplete, and Ryu's TODO wants no top-level definition at all (section 3.2). The native at `Any` still needs (a), (b) or (c). **Size**: one rung. **The model**: none of its calls; each `=` at `Any` dispatches among about a dozen declarations [20].
 21. **Files and lines.** (e1): `FortressBuiltin.fss:40-41`, and a test on each path. (e2): `FortressLibrary.fss:4650-4651` and its api line `FortressLibrary.fsi:2645` [21].
 
@@ -290,8 +290,8 @@ Each option says how the three leave glue and what it does to `SEQV`'s meaning. 
 16. P-162.
 17. P-12 (`facts-extract.sh 'P-12'`); `.claude/skills/fortress-repo/SKILL.md`, "The phases", the paragraph on the switch-over; `explorations/coordinator/PLAN.md:10`, "the natives first (P-33)".
 18. Section 2.4.
-19. `FortressBuiltin.fss:42-51`; P-91; F-123; row 321 (`facts-extract.sh 'ledger:321'`), its test `ProjectFortress/compiler_tests/XXXFortToStringRungS.test`; a scratch program `AcRow321.fss` with `trait ByName getter asString(): String = tName(self) getter toString(): String = self.asString end`, `trait ByDefault` the same over `dStr(self)`, `tName` and `dStr` bound bare to `stringOps.typeName` and `stringOps.defaultAsString`, `object A1 extends ByName`, `object A2 extends ByDefault`; compiled 'compile rc=0', run 'run rc=1', its first line and 'java.lang.StackOverflowError'.
-20. `Library/CompilerLibrary.fss:62-71`; `Library/FortressLibrary.fss:4425-4433`, `String`'s `||` over tuples (row 369); section 3.2, points 6 and 7.
+19. `FortressBuiltin.fss:42-51`; P-91; F-123; R-321 (`facts-extract.sh 'ledger:321'`), its test `ProjectFortress/compiler_tests/XXXFortToStringRungS.test`; a scratch program `AcRow321.fss` with `trait ByName getter asString(): String = tName(self) getter toString(): String = self.asString end`, `trait ByDefault` the same over `dStr(self)`, `tName` and `dStr` bound bare to `stringOps.typeName` and `stringOps.defaultAsString`, `object A1 extends ByName`, `object A2 extends ByDefault`; compiled 'compile rc=0', run 'run rc=1', its first line and 'java.lang.StackOverflowError'.
+20. `Library/CompilerLibrary.fss:62-71`; `Library/FortressLibrary.fss:4425-4433`, `String`'s `||` over tuples (R-369); section 3.2, points 6 and 7.
 21. The lines cited.
 
 ## 7. How the options weigh against each other
@@ -301,7 +301,7 @@ Each option says how the three leave glue and what it does to `SEQV`'s meaning. 
 3. **One meaning on both paths.** No way of moving the bindings makes the meaning one by itself. Prototype A kept walk's answers on walk and the compiled answers compiled; prototype C did the same. (b) writes the rule once, in Java; (e2) writes most of it once, in Fortress; (a) and (c) keep two implementations, held together by tests on both paths [3].
 4. **The paths' code.** (a) gives `nativeHelpers/` its first dependency on walk's classes, and the compiled wrapper a converter for `Object`. (b) adds an interface to `NamingCzar`'s tables and the wrapper's converters. (c) adds a table of names to walk's loader and nothing to the compiled path [4].
 5. **Size.** (a): one rung, about 4 loader lines, 2 wrapper lines and a 22-line helper, measured. (b): two rungs. (c): one rung, about 8 loader lines, measured. (d): none now, and it holds the switch-over. (e1): one library line and a test on each path. (e2): one rung, and still one native. Each way also needs the meaning's rung [5].
-6. **Safety.** (e1) removes row 321's recursion from the one library's `Object` on the compiled path, by the probe. Row 113, walk's value objects, stays under every way until the meaning's rung repairs it. The meaning's rung changes six lines of the team's `sequivTest.fss`, a test that the team wrote [6].
+6. **Safety.** (e1) removes R-321's recursion from the one library's `Object` on the compiled path, by the probe. R-113, walk's value objects, stays under every way until the meaning's rung repairs it. The meaning's rung changes six lines of the team's `sequivTest.fss`, a test that the team wrote [6].
 7. **The model.** It reaches none of the three on walk, measured, and none on the compiled path by reading. No way changes a model line or value [7].
 8. **Undoing.** Each way is undone in one commit; (e1) is one line [8].
 9. **What none of them settles: the meaning.** A decision not taken, with its parts:
@@ -310,7 +310,7 @@ Each option says how the three leave glue and what it does to `SEQV`'s meaning. 
     - two equal tuples: element by element, as the specification and walk say, or by reference, as the compiled path does today;
     - strings: by their text, as both paths do, or by reference, as the specification's definition reads with the library's `object FlatString`;
     - `ZZ`: by value, as the library's `value object BigNum` and walk say, or by reference, as the specification's list says;
-    - value objects: by every field, the repair of row 113 [9].
+    - value objects: by every field, the repair of R-113 [9].
 
 **References**
 
@@ -319,11 +319,11 @@ Each option says how the three leave glue and what it does to `SEQV`'s meaning. 
 3. Section 6, points 3, 4, 7, 11 and 20.
 4. Section 6, points 4, 8 and 11.
 5. Section 6, points 2, 3, 5, 8, 11, 14, 18, 19 and 20.
-6. Section 6, point 19; row 113; section 3.1, point 2.
+6. Section 6, point 19; R-113; section 3.1, point 2.
 7. Section 5.
 8. Section 6.
 9. Section 2.4; section 3.4, point 12.
 
 ## 8. Recommendation
 
-Take (e1) with (c): write `Object`'s `asString` in the library as `self.ilkName`, P-91's rule as text, which leaves two natives and keeps the one library's `Object` clear of row 321's recursion on the compiled path; bind `ilkName` and `SEQV` bare to the compiled path's existing helpers `stringOps.typeName` and `equality.sEquiv`, and let walk's loader answer those two names with walk's own operations, as the specification makes `SEQV` the language's own, as walk and the type group each answer it in their run time, and as Java, Swift and Julia answer identity and a value's type; this move keeps every value of walk, as prototype C showed, changes nothing on the compiled path, which runs those helpers today, and needs no carrier of `Any` at all. It takes two decisions not taken: whether P-58's walk half admits a loader that answers a named helper with its own operation, and, before the compiled path reads the one library, what `SEQV` means, where the review proposes the specification's rule (values of different types never equivalent, floats by their bits, tuples element by element, references by identity), which the Working Draft states, whose first part the type group's family shares, and from which walk's earlier code of 2008 departs, with strings and `ZZ` for the curator, and with `equality.sEquiv` and walk's value classes each brought to that meaning under one test on both paths, six lines of the team's `sequivTest.fss` changing with it. If the curator keeps P-58's walk half as written, take (a) instead, measured in prototype A at about 28 lines with the wrapper's converter for `Object`.
+Take (e1) with (c): write `Object`'s `asString` in the library as `self.ilkName`, P-91's rule as text, which leaves two natives and keeps the one library's `Object` clear of R-321's recursion on the compiled path; bind `ilkName` and `SEQV` bare to the compiled path's existing helpers `stringOps.typeName` and `equality.sEquiv`, and let walk's loader answer those two names with walk's own operations, as the specification makes `SEQV` the language's own, as walk and the type group each answer it in their run time, and as Java, Swift and Julia answer identity and a value's type; this move keeps every value of walk, as prototype C showed, changes nothing on the compiled path, which runs those helpers today, and needs no carrier of `Any` at all. It takes two decisions not taken: whether P-58's walk half admits a loader that answers a named helper with its own operation, and, before the compiled path reads the one library, what `SEQV` means, where the review proposes the specification's rule (values of different types never equivalent, floats by their bits, tuples element by element, references by identity), which the Working Draft states, whose first part the type group's family shares, and from which walk's earlier code of 2008 departs, with strings and `ZZ` for the curator, and with `equality.sEquiv` and walk's value classes each brought to that meaning under one test on both paths, six lines of the team's `sequivTest.fss` changing with it. If the curator keeps P-58's walk half as written, take (a) instead, measured in prototype A at about 28 lines with the wrapper's converter for `Object`.

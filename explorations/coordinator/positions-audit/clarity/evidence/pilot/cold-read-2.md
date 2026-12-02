@@ -10,7 +10,7 @@ How I sorted each unresolved item:
 - **wording**: the words are unclear, or can be read two ways.
 - **pointer**: a reference that the skill does not explain, such as PLAN.
 
-Plain citations of entries or ledger rows (F-26, row 539, P-49) are not listed below. A worker can print them.
+Plain citations of entries or ledger rows (F-26, R-539, P-49) are not listed below. A worker can print them.
 
 ---
 
@@ -27,9 +27,9 @@ Plain citations of entries or ledger rows (F-26, row 539, P-49) are not listed b
    - Repair a refused library overload set with library declarations, never by editing microGPT's two programs.
 4. **Unfinished:**
    - Walk compares functional methods of a generic trait or object per call, not at load (F-26).
-   - Both paths refuse the paper's own valid example (row 539).
-   - Walk refuses two "nested generic functional methods" of a plain trait, and fails at a call on them in a generic trait (rows 779 and 780).
-   - Walk and the checker disagree on four kinds of pair (rows 759, 786 to 788).
+   - Both paths refuse the paper's own valid example (R-539).
+   - Walk refuses two "nested generic functional methods" of a plain trait, and fails at a call on them in a generic trait (R-779 and R-780).
+   - Walk and the checker disagree on four kinds of pair (R-759, R-786, R-787, R-788).
    - The PLAN item lists all of these rows except 539.
 5. **Could not resolve:**
    - "each pair of two generic declarations": must both be generic, or only one? `interpreter.md` says walk checks "every pair of functions of which at least one is generic". The two texts disagree, or this one is loose. **wording**
@@ -40,7 +40,7 @@ Plain citations of entries or ledger rows (F-26, row 539, P-49) are not listed b
    - "The library repairs, by declarations of its own, the overload sets that the checker refused": a record of work already done, or a rule for future refusals? And "refused": under the old rule, or still refused now? **wording**
    - "where walk or the checker still judges a pair against these rules": the context means "contrary to these rules", but "against" can also mean "by". **wording**
    - "nested generic functional methods of a plain trait": what is nested in what? A generic method inside a trait, or a method with static parameters inside another generic scope? **concept**
-   - "PLAN, phase 3, item 19, the next checker batch's candidates": the skill defines neither PLAN nor "checker batch". Is leaving out row 539 a choice, so that a worker should not take it up, or an oversight? **pointer + wording**
+   - "PLAN, phase 3, item 19, the next checker batch's candidates": the skill defines neither PLAN nor "checker batch". Is leaving out R-539 a choice, so that a worker should not take it up, or an oversight? **pointer + wording**
 
 ## P-50: A `label` body and its `exit` values take the `label`'s expected type
 
@@ -115,17 +115,17 @@ Plain citations of entries or ledger rows (F-26, row 539, P-49) are not listed b
    - Treat instantiations that differ in a size as different.
    - Convert a size used as a value to `ZZ32` where one is needed.
 4. **Unfinished:**
-   - The run-time JVM length check waits for the array design (PLAN, phase 5). Under walk, such an array dies with a raw Java exception (row 527).
-   - The checker still passes over a declaration whose unfixed size occurs in its own parameter type (row 400).
-   - The checker compares no boolean arguments (row 406).
+   - The run-time JVM length check waits for the array design (PLAN, phase 5). Under walk, such an array dies with a raw Java exception (R-527).
+   - The checker still passes over a declaration whose unfixed size occurs in its own parameter type (R-400).
+   - The checker compares no boolean arguments (R-406).
 5. **Could not resolve:**
    - "reaches a type, a name or a value": a type and a value I follow. What is it for a size to reach a name? **wording**
    - The entry seems to pull two ways on a call of a declaration whose size is unused, so that no argument can fix it. On one side: "an error only when it reaches a type, a name or a value", and "a declaration may declare a size that none of its types uses, and pass". On the other: "a call that cannot fix a size of the declaration that it would choose is refused". Is such a call refused? Then the declaration is legal but cannot be called without written static arguments. The removal of the 17 operators' unused sizes hints yes. Or does the call rule cover only sizes that are used? **wording**, and this one blocks a builder.
    - "the declaration that it would choose": chosen by what, before the size is fixed? The most specific applicable declaration by the argument types? **wording**
    - "the array design": the skill does not define it. `compiler.md` points to two POSITIONS entries by title words ("Storage is", "array design"), not by number. **pointer**
-   - "under walk such an array dies with a raw Java exception (row 527)": this sits inside the unfinished JVM check. Is walk also to get a clean length error, or is this only a note on how walk fails today? **wording**
+   - "under walk such an array dies with a raw Java exception (R-527)": this sits inside the unfinished JVM check. Is walk also to get a clean length error, or is this only a note on how walk fails today? **wording**
    - "any static argument but an operator differs": read literally, a type may extend both `T[\+\]` and `T[\*\]`. That is plain, but surprising, and no reason is given. I would want it confirmed. **wording**
-   - "once the checker has boolean parameters" against "The checker compares no boolean arguments (row 406)": does the checker lack `bool` static parameters, or have them but not compare them? **wording**
+   - "once the checker has boolean parameters" against "The checker compares no boolean arguments (R-406)": does the checker lack `bool` static parameters, or have them but not compare them? **wording**
    - "lose their unused sizes by `explorations/perf-probes/array-sites/e3-rebased.patch`": is the patch already applied to `Library/`, or still to apply? "Built" suggests applied, but the source is a patch file under `explorations/`. **wording**
    - "F-140, the bound on both paths": does walk also refuse a size beyond `NN32` or `ZZ32`? The sentence names only the compiled checker. **wording**
 
@@ -176,9 +176,9 @@ Plain citations of entries or ledger rows (F-26, row 539, P-49) are not listed b
    - Do not make an integer base return a fraction.
    - Do not split the overloads on the exponent's sign by type.
    - Raise the named Fortress exceptions, not raw Java ones.
-4. **Unfinished:** The compiled path. Its powers give 0 at a negative exponent and a raw Java exception at base 0 (row 441), and they overflow silently or with a raw Java exception (row 523). PLAN, phase 4, the natives, binds the library's `^` to compiled helpers.
+4. **Unfinished:** The compiled path. Its powers give 0 at a negative exponent and a raw Java exception at base 0 (R-441), and they overflow silently or with a raw Java exception (R-523). PLAN, phase 4, the natives, binds the library's `^` to compiled helpers.
 5. **Could not resolve:**
-   - "Still to build: the same rule on the compiled path": before the switch-over, the compiled path's powers are the compiler's prelude, which `compiler.md` says must not gain declarations. Is the fix to wait for phase 4, the binding of the interpreter's library's `^` to compiled helpers? Or are today's compiled helpers to be fixed now, with rows 441 and 523? **wording**
+   - "Still to build: the same rule on the compiled path": before the switch-over, the compiled path's powers are the compiler's prelude, which `compiler.md` says must not gain declarations. Is the fix to wait for phase 4, the binding of the interpreter's library's `^` to compiled helpers? Or are today's compiled helpers to be fixed now, with R-441 and R-523? **wording**
    - "Built in the interpreter's library and under walk": two places, such as the library's `.fss` code and walk's natives, or one said twice? **wording**, minor.
    - `0^0` is not stated. **wording**, minor.
 

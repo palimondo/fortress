@@ -77,7 +77,7 @@ Each refusal cost a judge, a repair and a second skeptic. For each: what it was 
 
 Which were worth their cost:
 
-- **S and R were worth their 1.41 M tokens.** S caught a regression in output that already worked on the compiled path, which the rung's own test never checked. R caught a divergence from the specification that the rung itself made worse. Its cycle produced a gated expected-failure test and row 360, and its second skeptic found two more defects (rows 361 and 362). A cheap check would not have caught either one; each needed a probe the rung had not thought to run.
+- **S and R were worth their 1.41 M tokens.** S caught a regression in output that already worked on the compiled path, which the rung's own test never checked. R caught a divergence from the specification that the rung itself made worse. Its cycle produced a gated expected-failure test and R-360, and its second skeptic found two more defects (R-361 and R-362). A cheap check would not have caught either one; each needed a probe the rung had not thought to run.
 - **C and M were not worth their 1.28 M tokens and 67.2 agent-minutes.** Both defects were real, and both were textual. In both, the skeptic's refusal already spelled out the exact fix: drop "a number or"; change `:757` to `:756`.
 - The cheaper check already exists: an approval that carries required corrections, which the commit stage must close (`climb-batch-workflow.js:610`). It would have closed both for nothing. M could not use it, because the script's check 0 makes any mismatch in the provenance block a refusal (`climb-batch-workflow.js:582`).
 

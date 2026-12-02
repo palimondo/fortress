@@ -1,6 +1,6 @@
 # Rung V, rung-walk-value-bound: walk before the merge of the number types
 
-- problem: the number-object merge probe met two defects of walk that stand today at `NN32` and `RR32`, rows 997 and 998: explorations/compile-ladder/plan-31/probes/number-object-merge.md:111
+- problem: the number-object merge probe met two defects of walk that stand today at `NN32` and `RR32`, R-997 and R-998: explorations/compile-ladder/plan-31/probes/number-object-merge.md:111
 - spec: the Return Type Rule over every instance of the less specific declaration that applies to an argument: Specification/advanced/overloading.tex:555
 - precedent: `returnRuleAtEveryInstance`, the rule at every instance for two generic declarations: ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:1262
 - deviation: a more specific declaration that writes no return type is not judged by the rule where its domain is an object type, since walk has no type for a body; a `comprises` clause is not read: ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:520
@@ -13,7 +13,7 @@ One launch worked this rung. The worktree was seeded by `seed-worktree.sh` (exit
 1. `FTraitOrObject.enforceValueness` (ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTraitOrObject.java:102-103) returns at once for a `SymbolicType`. The check refuses a type that is not a value type below a value type. The symbolic type that walk makes for a type parameter is a trait type that extends its bound, and where the bound is a value object the check refused it. A declared type that is not a value type is still refused below a value type.
 2. The load check, `completeOverloadingCheck` (OverloadedFunction.java:513-527). The team's shortcut takes two parameter lists to exclude where every parameter at which they differ is an object type of one of them. For an own generic beside a declaration without static parameters whose domain lies inside the generic's declared domain (`plainInsideGeneric`, :837), the pair is now first read on its declared domains (`validOnDeclaredDomains`, :792). A reading that names a rule refuses the pair with that rule's message. A valid reading, and a reading that does not read the pair, leave the pair accepted as before. A Return Type Rule reading against a more specific declaration that writes no return type (`writesReturnType`, :862) is not acted on.
 3. The reading on declared domains, plain declaration inside the generic one (OverloadedFunction.java:814-820). It was: the plain result below the generic result, its type parameters standing for themselves. It is now that, or `returnRuleAtObjectArguments` (:882): each static parameter that the generic's return type mentions is fixed by a static argument of one of its parameter types, or the generic returns that type parameter itself and the plain declaration has, at a parameter whose type in the generic is that type parameter, an object type below which its result lies; and the plain result lies below the result of the instance that holds the plain domain. An argument at an object type has that type itself, so every instance of the generic that applies returns a type at or above it. Below a trait type a lower argument selects a lower instance, so a trait type gives nothing.
-4. `Specification/basic/inference.tex:267-268`: the box names the declared return type and the field of an object, row 1036, beside the immutable top-level variable.
+4. `Specification/basic/inference.tex:267-268`: the box names the declared return type and the field of an object, R-1036, beside the immutable top-level variable.
 
 ## The tests, failing and passing
 
@@ -76,9 +76,9 @@ Walk's suite, once, on the final code (the tree of fcdf7bc2da before its commit,
 
 ## What the specification settles
 
-- The Return Type Rule compares at every argument type to which the more specific declaration applies, and at every instance of the other that applies to it (Specification/advanced/overloading.tex:555-559). So the pair of row 998 is invalid, the pair at `NN32` with result `NN32` is valid, and `ident[\T extends Shape\](x: T): T` beside `ident(x: Round): Round` stays refused (overloading.tex:607-621).
+- The Return Type Rule compares at every argument type to which the more specific declaration applies, and at every instance of the other that applies to it (Specification/advanced/overloading.tex:555-559). So the pair of R-998 is invalid, the pair at `NN32` with result `NN32` is valid, and `ident[\T extends Shape\](x: T): T` beside `ident(x: Round): Round` stays refused (overloading.tex:607-621).
 - A value trait's subtypes are value traits and value objects (Specification/basic/traits.tex:957-960). A type parameter is no declared subtype, and the passage does not speak of it.
-- A function's unwritten return type is its body's type; walk has no static types before the switch-over (P-12), so it cannot read it. The rule refuses `pick(a: NN32) = "two"` beside `pick[\T extends Number\](a: T): ZZ32`, and walk loads it (row 1044).
+- A function's unwritten return type is its body's type; walk has no static types before the switch-over (P-12), so it cannot read it. The rule refuses `pick(a: NN32) = "two"` beside `pick[\T extends Number\](a: T): ZZ32`, and walk loads it (R-1044).
 
 ## Programs run old against new
 
@@ -95,7 +95,7 @@ Each under walk, new from the worktree and old by `explorations/coordinator/tool
 
 The third row shows that the base also stopped a function's own type parameter bounded by a value object; the repair of the check covers it, and the pair is then a duplicate by the No Duplicates Rule. The fourth and fifth are refusals that the rule asks for and that the shortcut hid: at an `Ob` argument the instance at `Ob` returns an `Ob`, and `String` is not below it; `Box[\NN32\]` is not below `Box[\Number\]`, the result of the instance at `Number`, which applies to an `NN32`.
 
-The planner's probes on the edit only: `PArrowRet.fss` and `PArrowField.fss` (explorations/compile-ladder/plan-31/probes/planner/) each print 'ran at size 2', as row 1036 gives for the base.
+The planner's probes on the edit only: `PArrowRet.fss` and `PArrowField.fss` (explorations/compile-ladder/plan-31/probes/planner/) each print 'ran at size 2', as R-1036 gives for the base.
 
 On the compiled path, from the base build (the checker is unchanged): `pick[\T extends Number\](a: T): ZZ32 = 1` beside `pick(a: NN32) = "two"` is refused by `fortress compile`: 'the return type of NN32->String ... should be a subtype of the return type of [\T extends Number\]T->ZZ32'.
 
@@ -103,10 +103,10 @@ On the compiled path, from the base build (the checker is unchanged): `pick[\T e
 
 None. The box edited, before and after (Specification/basic/inference.tex:266-268):
 
-- before: "though not of an immutable top-level variable (row~1019), and runs both forms that this paragraph refuses"
-- after: "though not of an immutable top-level variable (row~1019), of a declared return type or of the field of an object (row~1036), and runs both forms that this paragraph refuses"
+- before: "though not of an immutable top-level variable (R-1019), and runs both forms that this paragraph refuses"
+- after: "though not of an immutable top-level variable (R-1019), of a declared return type or of the field of an object (R-1036), and runs both forms that this paragraph refuses"
 
-Not made false by this change, and left for the gather: the Effect of the same entry names row 1019 alone for the places that keep the generic function (Specification/appendices/changes.tex:2717-2718), and so omits the declared return type and the field of row 1036. No Effect names rows 997, 998 or 550 (`grep -n 'row~550\|row~697\|row~997\|row~998\|row~785' -r Specification --include=*.tex` prints nothing). The form is not the full S1 form: the change is inside an existing callout of the entry `revival-expected-contexts`, it changes no rule, and no decision record is asked for.
+Not made false by this change, and left for the gather: the Effect of the same entry names R-1019 alone for the places that keep the generic function (Specification/appendices/changes.tex:2717-2718), and so omits the declared return type and the field of R-1036. No Effect names R-997, R-998 or R-550 (`grep -n 'row~550\|row~697\|row~997\|row~998\|row~785' -r Specification --include=*.tex` prints nothing). The form is not the full S1 form: the change is inside an existing callout of the entry `revival-expected-contexts`, it changes no rule, and no decision record is asked for.
 
 ## The stages
 
@@ -116,12 +116,12 @@ The ladder subset is empty: no recorded first error of the baseline names someth
 
 ## Points to report
 
-1. **The check of a value type as built.** `enforceValueness` refuses every `FTraitOrObject` that is not a value type and extends a value type, except a `SymbolicType` (FTraitOrObject.java:102-108). The team's test of it, `tests/XXXNonValueOfValue.fss`, does not reach the check: it fails on 'Variable f is not defined.' (row 1045). `tests/NonValueBelowValueTypeWalk.fss` holds the refusal: 'non-value subtype of value type Stamp'.
+1. **The check of a value type as built.** `enforceValueness` refuses every `FTraitOrObject` that is not a value type and extends a value type, except a `SymbolicType` (FTraitOrObject.java:102-108). The team's test of it, `tests/XXXNonValueOfValue.fss`, does not reach the check: it fails on 'Variable f is not defined.' (R-1045). `tests/NonValueBelowValueTypeWalk.fss` holds the refusal: 'non-value subtype of value type Stamp'.
 2. **The load check as built.** Two lists count as excluding where they differ only at object types of one of them, as before, except for an own generic beside a plain declaration whose domain some instance of the generic holds; that pair is read on its declared domains (OverloadedFunction.java:513-527). The two results are compared with the generic's type parameters standing for themselves, or at the instance that holds the plain domain where every static parameter in the generic's result is fixed by a static argument or is the result itself and meets an object type of the plain declaration below which the plain result lies (:882-903).
-3. **Rows 997 and 998**: each test failed on the base and passes after, above. Row 550's test at `ZZ64` is still an expected failure after: `XXXGenericBesidePlainReturnParam`, ' OK Saw expected exception' in the passing run, and `cd ProjectFortress && ../bin/fortress tests/XXXGenericBesidePlainReturnParam.fss` prints 'fails the Return Type Rule: the first is more specific ...'. The plain declaration with no written return type still loads: `GenericBesidePlainObjectNoReturnTypeWalk`, `PASS`. It did not load after the first form of the edit, which read it by the rule ('NN32->BOTTOM ... fails the Return Type Rule'); the exemption was added then, and all runs quoted as passing are after it.
+3. **R-997 and R-998**: each test failed on the base and passes after, above. R-550's test at `ZZ64` is still an expected failure after: `XXXGenericBesidePlainReturnParam`, ' OK Saw expected exception' in the passing run, and `cd ProjectFortress && ../bin/fortress tests/XXXGenericBesidePlainReturnParam.fss` prints 'fails the Return Type Rule: the first is more specific ...'. The plain declaration with no written return type still loads: `GenericBesidePlainObjectNoReturnTypeWalk`, `PASS`. It did not load after the first form of the edit, which read it by the rule ('NN32->BOTTOM ... fails the Return Type Rule'); the exemption was added then, and all runs quoted as passing are after it.
 4. **Pairs of the one library or of an existing test whose verdict at load changed**: none found. `ant testSystem` passes whole from empty caches, which analyses the library and every test of `tests/`. The demos and microGPT were not run by this rung. Three kinds of a program's own pair change, by the table above: a plain declaration at an object type whose result is not below it, beside a generic that returns its type parameter, is now refused, a functional method of an object beside a top-level generic among them; a plain declaration at an object type whose result is an instance of a generic type over the type parameter is now refused; a plain declaration over a mix of object and trait types, its result below the object type, now loads.
-5. **Row 697's test**, `XXXReturnRuleObjectParamWalk`: unchanged, ' Saw expected failure: loaded and ran, not refused at load' in the passing run.
-6. **Row 1036**: `tests/XXXGenericFunctionArrowReturnWalk.fss` with its `.test`, an expected failure, shown red on a deliberate fix; the box's sentence before and after, above.
+5. **R-697's test**, `XXXReturnRuleObjectParamWalk`: unchanged, ' Saw expected failure: loaded and ran, not refused at load' in the passing run.
+6. **R-1036**: `tests/XXXGenericFunctionArrowReturnWalk.fss` with its `.test`, an expected failure, shown red on a deliberate fix; the box's sentence before and after, above.
 7. **Files edited**: the three of STAGE_BLIND above; none beyond those named.
 
 No reserved point was reached as a step taken: no model line changed; no pair of the library or of an existing test is newly refused; no call runs another declaration (the choice at a call and `bestMatchForNumerals` are untouched, and each program that loads on both codes prints the same).
@@ -129,22 +129,22 @@ No reserved point was reached as a step taken: no model line changed; no pair of
 ## Decisions
 
 1. **The value check passes every symbolic type** (fork V1). Ways not taken: make the symbolic type a value type where its bound is one, which changes what every later check of the type reads; override the check in `SymbolicType`, which needs the private method opened. Evidence: the probe's suite passed with the one line; `ant testSystem` passes.
-2. **Where the shortcut would fire, the reading on declared domains decides, and anything but a named rule leaves the pair accepted.** Ways not taken: (a) withdraw the shortcut and let the check's ordinary flow run, in which a plain declaration better at a parameter without a symbolic type meets the team's Subtype Rule branch and row 785's refusal for an unwritten return type; (b) remove the shortcut for every pair, which is row 697 and refuses pairs of the library. Evidence: row 785; the brief's section, "the shortcut stays as it is for them".
-3. **A more specific declaration that writes no return type is not judged at an object type.** Ways not taken: read its range as walk gives it, `Any`, which refused the brief's guard (seen in the first run after the edit); read it as `BottomType`, which changes `Simple_fcn` for every caller. No decision on record covers the unwritten return type; I acted on the brief's guard, and recorded the invalid pair that loads as row 1044.
+2. **Where the shortcut would fire, the reading on declared domains decides, and anything but a named rule leaves the pair accepted.** Ways not taken: (a) withdraw the shortcut and let the check's ordinary flow run, in which a plain declaration better at a parameter without a symbolic type meets the team's Subtype Rule branch and R-785's refusal for an unwritten return type; (b) remove the shortcut for every pair, which is R-697 and refuses pairs of the library. Evidence: R-785; the brief's section, "the shortcut stays as it is for them".
+3. **A more specific declaration that writes no return type is not judged at an object type.** Ways not taken: read its range as walk gives it, `Any`, which refused the brief's guard (seen in the first run after the edit); read it as `BottomType`, which changes `Simple_fcn` for every caller. No decision on record covers the unwritten return type; I acted on the brief's guard, and recorded the invalid pair that loads as R-1044.
 4. **The new reading is added to the old one, not put in its place.** The old comparison, type parameters standing for themselves, is sound and settles results that mention no static parameter. Way not taken: the new reading alone; the old one is kept so that no pair read valid before is refused.
 5. **The reading applies in `validOnDeclaredDomains` wherever the plain declaration lies inside the generic, not only where the shortcut would have fired.** So a plain declaration over a mix of object and trait types loads where it was refused. Way not taken: a flag that limits it to the shortcut's pairs, which would keep a refusal that the rule does not make.
-6. **A `comprises` clause is not read** (fork V4). Row 550's pair at `ZZ64` stays refused.
-7. **Two guards in two files, and a test of the value check's refusal added.** The brief names `XXXNonValueOfValue` as the test of the check; it is not (row 1045), so a plain test with a `load_exception_contains` key was written. The team's test is left as it is: it is beyond the files the section names.
+6. **A `comprises` clause is not read** (fork V4). R-550's pair at `ZZ64` stays refused.
+7. **Two guards in two files, and a test of the value check's refusal added.** The brief names `XXXNonValueOfValue` as the test of the check; it is not (R-1045), so a plain test with a `load_exception_contains` key was written. The team's test is left as it is: it is beyond the files the section names.
 8. **The Effect at changes.tex:2717 is not edited**: the section names the box alone.
 
 ## Defects, each with its home
 
-- Row 997, a type parameter bounded by a value object: home 1, `tests/TraitGenericMethodValueBoundWalk.fss`.
-- Row 998, the invalid pair that loaded at an object type: home 1, `tests/GenericBesidePlainObjectReturnRuleWalk.fss` and its `.test`.
-- Row 550, the valid pair at a trait that comprises one object: deferred, home 2, its `XXX` test stays; the row's whole new line is in record.md.
-- Row 1036: deferred, home 2, `tests/XXXGenericFunctionArrowReturnWalk.fss` and its `.test`; the row's whole new line.
-- row 1044, an invalid pair whose plain declaration writes no return type loads at an object type: deferred, the specification settles it, home 2, `tests/XXXGenericBesidePlainObjectNoReturnTypeWalk.fss` and its `.test`, with a row. Walk only; the checker refuses it.
-- row 1045, the team's `XXXNonValueOfValue` fails before the check it names: a defect of a test, home 3 by its kind (a ledger row; the test as it stands is the reproducer), and the check's refusal is asserted by `tests/NonValueBelowValueTypeWalk.fss`.
+- R-997, a type parameter bounded by a value object: home 1, `tests/TraitGenericMethodValueBoundWalk.fss`.
+- R-998, the invalid pair that loaded at an object type: home 1, `tests/GenericBesidePlainObjectReturnRuleWalk.fss` and its `.test`.
+- R-550, the valid pair at a trait that comprises one object: deferred, home 2, its `XXX` test stays; the row's whole new line is in record.md.
+- R-1036: deferred, home 2, `tests/XXXGenericFunctionArrowReturnWalk.fss` and its `.test`; the row's whole new line.
+- R-1044, an invalid pair whose plain declaration writes no return type loads at an object type: deferred, the specification settles it, home 2, `tests/XXXGenericBesidePlainObjectNoReturnTypeWalk.fss` and its `.test`, with a row. Walk only; the checker refuses it.
+- R-1045, the team's `XXXNonValueOfValue` fails before the check it names: a defect of a test, home 3 by its kind (a ledger row; the test as it stands is the reproducer), and the check's refusal is asserted by `tests/NonValueBelowValueTypeWalk.fss`.
 
 ## For FACTS
 
@@ -156,5 +156,5 @@ None beyond the skill's.
 
 ## Questions for the curator
 
-1. Should walk's load check refuse, at an object type, a more specific declaration that writes no return type (as it does at a trait type, row 785), or load it unjudged (as built, row 1044)? Evidence: OverloadedFunction.java:520-521; `tests/GenericBesidePlainObjectNoReturnTypeWalk.fss`; row 785.
+1. Should walk's load check refuse, at an object type, a more specific declaration that writes no return type (as it does at a trait type, R-785), or load it unjudged (as built, R-1044)? Evidence: OverloadedFunction.java:520-521; `tests/GenericBesidePlainObjectNoReturnTypeWalk.fss`; R-785.
 2. `tests/XXXNonValueOfValue.fss` is green for a reason other than the one it was written for (ProjectFortress/tests/XXXNonValueOfValue.fss:18). Repair the team's test, or delete it for `NonValueBelowValueTypeWalk`?

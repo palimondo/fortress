@@ -30,14 +30,14 @@ Commit `f5be3b7e7` on `wip/rung-any-carrier` (cut from ed8652dc0; the worktree s
 - The 48 lines of `ProjectFortress/tests/ArrayElementAlgebra.fss` and `ProjectFortress/tests/FlatTowerRungF.fss` (below).
 - New tests: `ProjectFortress/tests/AnyNativesIntrinsicWalk.fss`; `ProjectFortress/compiler_tests/AnyNativesIntrinsicCompiled.fss` and `.test`.
 
-Why: P-167. `ilkName` and `SEQV` keep P-58's form and name the compiled helpers, whose answers are the definition; walk answers them as a virtual machine answers an intrinsic; `asString` over `ilkName` is P-91's rule as text and keeps row 321's recursion out of the one library; the ilk is the trait's name (fork A1), only for the five (fork A2). What `SEQV` answers is rung E's: walk's `AnyPrim$SEquiv` still answers, and every SEQV answer is the base's.
+Why: P-167. `ilkName` and `SEQV` keep P-58's form and name the compiled helpers, whose answers are the definition; walk answers them as a virtual machine answers an intrinsic; `asString` over `ilkName` is P-91's rule as text and keeps R-321's recursion out of the one library; the ilk is the trait's name (fork A1), only for the five (fork A2). What `SEQV` answers is rung E's: walk's `AnyPrim$SEquiv` still answers, and every SEQV answer is the base's.
 
 ## Tests, failing then passing
 
 Failing on the base's code, before the edit was first built (08:17:05 to 08:17:14 UTC; the build began after 08:18):
 
     $ explorations/compile-ladder/rung-inference-walk/harness-one.sh $PWD/tmp/rung-any-carrier/h1 ProjectFortress/tests/AnyNativesIntrinsicWalk.fss ProjectFortress/tests/ArrayElementAlgebra.fss ProjectFortress/tests/FlatTowerRungF.fss
-    FAIL: J17/0:2147483648 : Long =/= J17/0:2147483648 : ZZ64; row 146, POSITIONS.md:159: a ZZ64 bound to a numeral holds 64 bits
+    FAIL: J17/0:2147483648 : Long =/= J17/0:2147483648 : ZZ64; R-146, POSITIONS.md:159: a ZZ64 bound to a numeral holds 64 bits
     FAIL: J8/0:32 : Int =/= J9/0:32 : ZZ32; an integer vector's dot product stays an integer; Library/FortressLibrary.fsi, trait Vector, dot
     FAIL: J10/0:Box[\Int\] =/= J11/0:Box[\ZZ32\]; an inferred static argument is named by the trait
     Tests run: 3,  Failures: 3,  Errors: 0
@@ -69,7 +69,7 @@ Passing after, the last run after the last change of code (the `match` form and 
 
 ## Where the fix belongs, and the precedent
 
-`map/compile-path-walkthrough.md`, section 7, gives the two bindings, walk's `builtinPrimitive` and the compiled `import java`; the binding's text is the library's, the table walk's loader (`interpreter/glue/`), the ilk walk's glue operation. The ways the language and the tree offer: (a) a helper over `Object` that both paths call, which the review's prototype A needed four edits of `StaticNativeApp` and one of the wrapper generator for; (b) the mirror form, glue strings in the library mapped by the compiled path (against P-58); (c) the table, P-167's choice. For the ilk: change `FType.toString` or `FTraitOrObject.toString` (every message of walk would change, row 364's 'RHS expression type BoxT[\Int\]' among them, and the load check's texts); render in `ClassName` only (taken). Precedent sites counted: walk's loader tells a library type by its component at one site (`StaticNativeApp.java:121-125`, `FlatString`); the library's overloads over `String` that flatten by `typecase` on `asFlatString`: five (`FortressLibrary.fss` `printThreadInfo`, `printWithThread`, `printlnWithThread`; `System.fss` `getEnvironment`, `getProperty`), two of them over two arguments in the pair form followed here.
+`map/compile-path-walkthrough.md`, section 7, gives the two bindings, walk's `builtinPrimitive` and the compiled `import java`; the binding's text is the library's, the table walk's loader (`interpreter/glue/`), the ilk walk's glue operation. The ways the language and the tree offer: (a) a helper over `Object` that both paths call, which the review's prototype A needed four edits of `StaticNativeApp` and one of the wrapper generator for; (b) the mirror form, glue strings in the library mapped by the compiled path (against P-58); (c) the table, P-167's choice. For the ilk: change `FType.toString` or `FTraitOrObject.toString` (every message of walk would change, R-364's 'RHS expression type BoxT[\Int\]' among them, and the load check's texts); render in `ClassName` only (taken). Precedent sites counted: walk's loader tells a library type by its component at one site (`StaticNativeApp.java:121-125`, `FlatString`); the library's overloads over `String` that flatten by `typecase` on `asFlatString`: five (`FortressLibrary.fss` `printThreadInfo`, `printWithThread`, `printlnWithThread`; `System.fss` `getEnvironment`, `getProperty`), two of them over two arguments in the pair form followed here.
 
 ## What the specification settles
 
@@ -161,8 +161,8 @@ Empty. No file of the newest landed `climb-batch-26/gate/ladder/ladder.tsv` or o
 - F-32's "143" (140 for this rung); F-299's "306" (308) and its "Walk loads a `builtinPrimitive` string that names a static helper", false for the table's two names.
 - F-57's "which it prints `Int`, `Long` and `BigNum`" (`FACTS.md:54`): walk now prints `ZZ32`, `ZZ64`, `ZZ`.
 - Review-queue item 372 (`explorations/coordinator/review-queue.md:46`, `:292`): its default is now built; the five stay public.
-- PLAN's natives line (`explorations/coordinator/PLAN.md:49`): the three over `Any` have left glue; and `PLAN.md:67`, that once the compiled path reads the one library every object meets row 321's overflow, which the one library's `Object` no longer reaches.
-- Row 364's claim, "`Cell(3)` `Cell[\Int\]`" (record.md gives its new line); row 321's (narrowed).
+- PLAN's natives line (`explorations/coordinator/PLAN.md:49`): the three over `Any` have left glue; and `PLAN.md:67`, that once the compiled path reads the one library every object meets R-321's overflow, which the one library's `Object` no longer reaches.
+- R-364's claim, "`Cell(3)` `Cell[\Int\]`" (record.md gives its new line); R-321's (narrowed).
 - The fortress-repo skill: `references/revival-changes.md:80` ("Walk gives a numeral the class `Int`, `Long` or `BigNum` ... `Box[\Int\]` is not `Box[\ZZ32\]`") stays true of the classes; it says nothing of their printed names, so none is false, but a reader can no longer see `Int` in walk's printed output; `references/interpreter.md:101` stays true.
 
 ## Points to report
@@ -184,16 +184,16 @@ Reserved points: no model line calls the three (the review, section 5); no helpe
 
 1. The table maps each helper name to the glue class's name and replaces the string before the loader's cache and helper test, so the loader's own glue path makes and initialises the operation. Not taken: a table of `NativeApp` instances (a second construction path); a check after `isHelperString` in `StaticNativeApp` (rung W's file).
 2. The five told by their declaring component, by a copy of `declaringComponent`'s lines in `ObjectPrims`. Not taken: matching by name only, as the planner's prototype did (a program's own top-level `Long` is refused anyway, but a type of that name in another component would print as a trait); making `StaticNativeApp.declaringComponent` public (rung W's file).
-3. The rendering inside `ClassName` only, recursive over generic instances, tuples and arrows. Not taken: `FType.toString` or `FTraitOrObject.toString` (would rename walk's types in every message, the load check's and row 364's 'RHS expression type BoxT[\Int\]' among them); the top level only (keeps `Box[\Int\]`, fork A1); generic instances only (keeps `Box[\(Int,Long)\]`).
+3. The rendering inside `ClassName` only, recursive over generic instances, tuples and arrows. Not taken: `FType.toString` or `FTraitOrObject.toString` (would rename walk's types in every message, the load check's and R-364's 'RHS expression type BoxT[\Int\]' among them); the top level only (keeps `Box[\Int\]`, fork A1); generic instances only (keeps `Box[\(Int,Long)\]`).
 4. `match` over `String` in `System`'s pair `typecase` (`System.fss:42-46`), with `fail[\Boolean\]` so that the checker types the arm. Not taken: the nested single `typecase` of `printlnWithThread` that the brief names (my first draft; two `typecase`s where the library's own two-argument overloads use one); the one-line `match(regex.asFlatString, some.asFlatString)` (fork A6).
 5. The walk test asserts SEQV only at a reference object with itself, two of equal fields and one against a `ZZ32` (fork A5); it also asserts `match(rope, rope)`, a rope pattern, beyond the brief's one case.
-6. Row 321 keeps its class `implementation gap (runtime)`: the recursion runs through the runtime's `FValue.toString`, which stays; only the claim narrows to the prelude's `Object` (fork A4).
+6. R-321 keeps its class `implementation gap (runtime)`: the recursion runs through the runtime's `FValue.toString`, which stays; only the claim narrows to the prelude's `Object` (fork A4).
 7. The distance stage was run twice: the first run ended at 'java.io.IOException: No space left on device' in `FortressLibrary.fss` (the container's disk, 23 MB left, filled by the batch), with no table; after this rung's scratch caches were deleted, the second run (below).
 
 ## Defects and their homes
 
 - Walk's ilk printed walk's classes, `Int` for a `ZZ32`: home 1, repaired; `AnyNativesIntrinsicWalk`.
 - Three bindings over `Any` on glue classes: home 1, repaired; `AnyNativesIntrinsicWalk`, `AnyNativesIntrinsicCompiled` (both paths), the count stage.
-- `match` refused a rope (row 916): home 1, repaired; `AnyNativesIntrinsicWalk`. The gather closes the row.
-- Row 321 in the one library: home 1 for the one library (`AnyNativesIntrinsicCompiled`); the prelude's remains home 2, `XXXFortToStringRungS`, unchanged.
-- Row 364's printed `Cell[\Int\]`: text repaired; the row's gap, instantiation at the run-time class, stays home 2 (`XXXInferredStaticArgRungS`); new line in record.md.
+- `match` refused a rope (R-916): home 1, repaired; `AnyNativesIntrinsicWalk`. The gather closes the row.
+- R-321 in the one library: home 1 for the one library (`AnyNativesIntrinsicCompiled`); the prelude's remains home 2, `XXXFortToStringRungS`, unchanged.
+- R-364's printed `Cell[\Int\]`: text repaired; the row's gap, instantiation at the run-time class, stays home 2 (`XXXInferredStaticArgRungS`); new line in record.md.

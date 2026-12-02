@@ -14,7 +14,7 @@ Read only `rewritten-c3.txt`. A note for all entries: "he" (P-41, P-43, P-46, P-
 
 ## P-42: an unbounded type parameter's implicit bound is `Any`, not `Object`
 
-1. Do: treat an unbounded type parameter as bounded by `Any`. The specification states this bound, with a callout that records the Working Draft's `Object`. The compile path keeps `Object` until the switch-over (row 412).
+1. Do: treat an unbounded type parameter as bounded by `Any`. The specification states this bound, with a callout that records the Working Draft's `Object`. The compile path keeps `Object` until the switch-over (R-412).
 2. Decides: the bound is `Any`. Why: `Any` holds tuples, functions and `()`, `Object` does not, and the library instantiates its generic containers at tuples.
 3. Unclear:
    - "arrays indexed by pairs among them" can be read two ways. Either such arrays are among the containers instantiated at tuples, or they are a separate case.
@@ -35,7 +35,7 @@ Read only `rewritten-c3.txt`. A note for all entries: "he" (P-41, P-43, P-46, P-
 ## P-44: `AnyIntegral`'s closure stands; the checker reads `comprises` the 2012 way
 
 1. Do: keep `AnyIntegral comprises { ... }` with a `NOT YET` comment in the team's wording. Let the checker accept a generic child of a closed trait when every type the checker knows below it is listed. Leave the clause's text and walk unchanged.
-2. Decides: the closure stays, with the 2012 reading of `comprises`. Why: not stated. The only reason given is that every reading except the 2008 one has the same hole (row 487).
+2. Decides: the closure stays, with the 2012 reading of `comprises`. Why: not stated. The only reason given is that every reading except the 2008 one has the same hole (R-487).
 3. Unclear:
    - In "every type that the checker knows below it", "it" may be the generic child or the closed trait.
    - "The clause's text" may mean the specification's `comprises` clause or the `AnyIntegral` declaration.
@@ -50,7 +50,7 @@ Read only `rewritten-c3.txt`. A note for all entries: "he" (P-41, P-43, P-46, P-
    - require two generic declarations in the more-specific relation to agree on their static parameters position by position.
 
    Walk dispatches on declared domains, not on the order of declarations. Walk's load check uses the checker's rules, with no parameter pair required to exclude. Fix the library's refused families with exclusions.
-2. Decides: the 2011 model, which allows such overloads. Why: so that walk and the checker accept the same pairs (row 159).
+2. Decides: the 2011 model, which allows such overloads. Why: so that walk and the checker accept the same pairs (R-159).
 3. Unclear:
    - The headline seems to conflict with the agreement rule: overloads "may differ in their static parameters", but declarations related by specificity must "agree on their static parameters". Presumably only unrelated overloads may differ, but the entry does not say so.
    - "as Java's overriding rule does" cites an overriding rule for an overloading question.
@@ -87,7 +87,7 @@ Read only `rewritten-c3.txt`. A note for all entries: "he" (P-41, P-43, P-46, P-
    - "never ... the value's type alone" conflicts with walk taking the value's type. It is unclear whether that is an accepted deviation or a gap to close.
    - P-42 makes the bound of an unbounded parameter `Any`, but the compile path still uses `Object`. Which bound the compile path should apply here is not said.
 
-## P-49: the checker tries a call without the expected type first, and with coercion only after (row 508)
+## P-49: the checker tries a call without the expected type first, and with coercion only after (R-508)
 
 1. Do: first check the call by subtyping without the expected type. Keep that result if it converts to the expected type. Only otherwise, retry with coercion and the context.
 2. Decides: subtyping without context first, coercion with context second. Why: a declaration that fits the arguments as they are must not be passed over for one reached by coercion.

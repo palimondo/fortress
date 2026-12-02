@@ -2,13 +2,13 @@
 
 Head judged: `a95aabd2c`, the worker's last commit on `wip/rung-library-distribute`. My commits after it: `e70aad5a6` (the worker's report and record, from the run's journal), `dbf98fb90`, `4ff9a9a62` and `adb99ed92` (corrections of the report and the record), and this file. None changes code, so no build and no suite ran for them.
 
-Verdict: **approved**. The change does what the section asks, as the probes built it, and its test-first order holds. My findings are corrections of the record and one new row (row 750); none is a defect of the code that a fix here owes, and none is contested.
+Verdict: **approved**. The change does what the section asks, as the probes built it, and its test-first order holds. My findings are corrections of the record and one new row (R-750); none is a defect of the code that a fix here owes, and none is contested.
 
 ## 1. What I checked
 
 1. The count stage, run myself on the base build and on the worker's head (section 2); the distance table and its per-site list, read from the worker's files.
 2. Test first, in the worker's transcript (section 4).
-3. The diff, line by line, against the section, P-151, P-148, F-242, F-248, rows 433 and 677, and the probes' sections the slice printed (section 5).
+3. The diff, line by line, against the section, P-151, P-148, F-242, F-248, R-433 and R-677, and the probes' sections the slice printed (section 5).
 4. The precedent and the library's way (section 5).
 5. The tests: each exercises its defect, carries one comment line, cites no line, and is named by its topic.
 6. My own programs, old code against new, under walk and on the compiled path (section 3).
@@ -41,7 +41,7 @@ My two tables differ from each other only in the total, and equal the worker's:
     TABLE-SAME-PASS
     BASE-TABLE-SAME
 
-My `run.txt` files, each tree's path replaced by `TREE`, equal the worker's base, change and pass `run.txt` (`diff` prints nothing for each pair). Against the base, the head's output loses exactly seven errors, `FortressLibrary.fss:3367`, `:3384`, `:3421` to `:3424` and `:3715`, and moves the later positions by the edit's three removed lines; `:130` (row 737) is in both. The pass made no edit, so the head is the commit of step 1 and of step 4 alike.
+My `run.txt` files, each tree's path replaced by `TREE`, equal the worker's base, change and pass `run.txt` (`diff` prints nothing for each pair). Against the base, the head's output loses exactly seven errors, `FortressLibrary.fss:3367`, `:3384`, `:3421` to `:3424` and `:3715`, and moves the later positions by the edit's three removed lines; `:130` (R-737) is in both. The pass made no edit, so the head is the commit of step 1 and of step 4 alike.
 
 The distance: `explorations/coordinator/tools/distance/compare.sh explorations/compile-ladder/climb-batch-16/gate/distance.txt <worker's distance-postedit.txt>` prints `DISTANCE DOWN   49 -> 40 (-9)`. Read site by site against `explorations/compile-ladder/gate/distance-sites.tsv`, with the edit's three lines mapped back and positions masked, 9 sites are gone, those at its lines 5, 6, 10, 40, 41 and 47 to 50, and none is new. The report's tables are those of the worker's head.
 
@@ -77,15 +77,15 @@ So no team program's value moved, and the walk changes are four: the generic sto
 | the same, `g(JustA)` | the same two | '[\U extends Object A B\]U->String is not applicable to an argument of type OnlyA' | |
 | `g[\U extends A\](u: U): String where { U extends B }`, `g(Both)` | 'No such method U.b.' | exit 0 | |
 | `h[\U, V\](u: U, v: V): V where { U extends Holds[\V\] } = u.get()`, `h(HoldsStr, "x")`; then `h(HoldsStr, 3)` | 'No such method U.get.' each | exit 0; then '[\U extends Object Holds[\V\], V extends Object\](U, V)->V is not applicable to an argument of type (HoldsStr, IntLiteral)' | |
-| `object O m[\U\](u: U): String where { U extends Shows } = u.show() end`, `O.m(S)`; then `O.m("s")` | 'No such method U.show.' each | exit 0; then 'Could not check method invocation O.m - [\U extends Object Shows\]U->String is not applicable to an argument of type String' | `O.m("s")`: '** bug! Symbolic type U... is being matched to value "s"' (row 21) |
+| `object O m[\U\](u: U): String where { U extends Shows } = u.show() end`, `O.m(S)`; then `O.m("s")` | 'No such method U.show.' each | exit 0; then 'Could not check method invocation O.m - [\U extends Object Shows\]U->String is not applicable to an argument of type String' | `O.m("s")`: '** bug! Symbolic type U... is being matched to value "s"' (R-21) |
 | `object Holder[\T\](x: T) describe(self): String where { T extends Shows } = x.show() end`, `describe(Holder[\S\](S))`; then `describe(Holder[\String\]("s"))` | 'No such method T.show.' each | exit 0; then 'Could not check call to function describe - [\T extends Object Shows\]Holder[\T\]->String is not applicable to an argument of type Holder[\String\]' | 'Cannot find definition for method show given receiver "s"' |
 | a local `g[\U\](u: U): String where { U extends Shows }`, `g(S)` | 'No such method U.show.' | exit 0 | |
 | `k[\U\](u: U): String where { U extends A } = "k"`, `k(S)` | exit 0 | '[\U extends Object A\]U->String is not applicable to an argument of type S' | |
-| `g[\U\](u: U): String where { U extends Shows } = "g"`, `g[\String\]("s")` | exit 0 | exit 0 (row 470) | |
-| `g[\U\](u: U): String where [\nat n\]{U extends {X[\n\]}} = "g"`, `g(O)`, `O` an `X[\1\]` | exit 0; the compile stops, 'Don't know how to compile this kind of FnDecl' | '[\U extends Object X[\n\]\]U->String is not applicable to an argument of type O' (row 749) | `g` |
+| `g[\U\](u: U): String where { U extends Shows } = "g"`, `g[\String\]("s")` | exit 0 | exit 0 (R-470) | |
+| `g[\U\](u: U): String where [\nat n\]{U extends {X[\n\]}} = "g"`, `g(O)`, `O` an `X[\1\]` | exit 0; the compile stops, 'Don't know how to compile this kind of FnDecl' | '[\U extends Object X[\n\]\]U->String is not applicable to an argument of type O' (R-749) | `g` |
 | `object Wrap[\T\](x: T) where { T extends Shows } twice(): String = x.show() x.show() end`, `Wrap[\S\](S).twice()`; then `Wrap[\String\]("s").twice()` | 'No such method T.show.' twice, each | exit 0, each; the compile of the second stops, 'Can't compile ObjectDecl Wrap' | the second: 'String must subtype Shows' |
-| that `Wrap`, with `useIt(w: Wrap[\String\]): String = "u"` | 'No such method T.show.' twice | exit 0 (row 750) | 'String must subtype Shows' |
-| `trait Tr[\T\] where { T extends Shows } showOf(x: T): String = x.show() end`, `object Ob extends Tr[\String\] end`, `Ob.showOf("s")` | 'No such method T.show.' | exit 0 (row 750) | 'String must subtype Shows' |
+| that `Wrap`, with `useIt(w: Wrap[\String\]): String = "u"` | 'No such method T.show.' twice | exit 0 (R-750) | 'String must subtype Shows' |
+| `trait Tr[\T\] where { T extends Shows } showOf(x: T): String = x.show() end`, `object Ob extends Tr[\String\] end`, `Ob.showOf("s")` | 'No such method T.show.' | exit 0 (R-750) | 'String must subtype Shows' |
 | `f[\U\](u: U): String where { U extends A } = "a"` beside the same over `B`, `f(JustA)` | 'There are multiple declarations of f with the same parameter type: U' | the same | |
 | `h[\U\](u: U): String where [\W\] { U extends Holds[\W\] } = "ok"`, `h(HoldsStr)` | 'W is undefined.' | the same (rung A's opening) | |
 
@@ -112,7 +112,7 @@ The compiled tests read the compiler's prelude, which the rung does not edit, so
 
 ## 5. The diff, the precedent and the library's way
 
-The diff is the section's, file by file: L4 in `ActualReduction` (`Library/FortressLibrary.fss:3224-3234`), the hack's comment kept at `:3232`; the two `where` conditions (`:3418`, `:3420`); the cast at the identities (`:3377`, `:3394`); `embiggen` typed (`:3711-3712`, `.fsi:2152`) and its callers; B.2 in `KindEnv.scala:44-59`, `:108-128` and `STypesUtil.scala:189-204`, the probe's code. The api's `ActualReduction` and the end of `object KindEnv` are untouched. P-151's rule, "a method's `where` condition bounds its static parameters", is built neither narrower nor broader inside a declaration; at calls the fold covers a function's and a method's own parameters, and a functional method's trait parameter through its lifted arrow (`getStaticParameters`, `STypesUtil.scala:123-127`), not a dotted method's (row 748). The fold also reaches the overloading checker's lifted arrows, which now see `SumReduction`'s overloads as applying where `T extends StandardMax[\T\]`; the count shows no change from it beyond the seven errors.
+The diff is the section's, file by file: L4 in `ActualReduction` (`Library/FortressLibrary.fss:3224-3234`), the hack's comment kept at `:3232`; the two `where` conditions (`:3418`, `:3420`); the cast at the identities (`:3377`, `:3394`); `embiggen` typed (`:3711-3712`, `.fsi:2152`) and its callers; B.2 in `KindEnv.scala:44-59`, `:108-128` and `STypesUtil.scala:189-204`, the probe's code. The api's `ActualReduction` and the end of `object KindEnv` are untouched. P-151's rule, "a method's `where` condition bounds its static parameters", is built neither narrower nor broader inside a declaration; at calls the fold covers a function's and a method's own parameters, and a functional method's trait parameter through its lifted arrow (`getStaticParameters`, `STypesUtil.scala:123-127`), not a dotted method's (R-748). The fold also reaches the overloading checker's lifted arrows, which now see `SumReduction`'s overloads as applying where `T extends StandardMax[\T\]`; the count shows no change from it beyond the seven errors.
 
 `embiggen`'s way. The brief asked for a weighing, and I take the worker's: `BigReduction[\T,T\](MapReduceReduction[\T\](j,z))` is the library's own typed shape (`BIG MINNUM`, `Library/FortressLibrary.fss:3476-3478`), which the coordinator's call names (`explorations/reviews/open-asks-2026-10-16.md` section 4, "the library's own typed shape, `MapReduceReduction[\R\](j, z: R)`"), and it leaves the team test alone. Two pieces of evidence the worker's search did not cite:
 
@@ -121,13 +121,13 @@ The diff is the section's, file by file: L4 in `ActualReduction` (`Library/Fortr
 
 ## 6. Defects and their homes
 
-- **Row 433, row 677, row 631**: home 1, as the report says. The closes fit the template (`ledger.py close` on a copy of the ledger, with the record's texts: 'row 677: FIXED by cdd25b95d', 'row 631: FIXED by cdd25b95d', 'row 433: FIXED by cdd25b95d').
-- **row 748**: home 3, as the brief says. Its notes now say that a functional method's condition is checked at its call (section 3's `describe` rows).
-- **row 749**: home 2, `XXXWhereVariableBoundCall`. Its notes now say that the base's checker accepted `g(O)` when the body needs no bound, so the change turns a checker acceptance into a refusal, though both stop before a run on the compiled path; and that the team's test `GenericFnWithExcludes` calls `g(O,P)`, which no `n` meets, and expects it to run (`ProjectFortress/tests/GenericFnWithExcludes.fss:44-45`).
-- **row 750** (mine): a trait's or object's own `where` constraint is not checked where its type is used; the checker now accepts `Wrap[\String\]` and `Ob extends Tr[\String\]`, which it refused on the base only for their bodies, and walk refuses at load. A refusal not made: home 3, the row only, reproducer none, in record.md. Not repaired here: no check of a type's use reads a `where` constraint, and building one is a new checker path the section does not give the rung.
-- **Row 470**: a static argument written at a top-level call is not checked against a folded bound (`g[\String\]("s")` accepted). The row holds the defect; it has no room for a note, so the FACTS entry carries it.
-- **Row 21**: the lone inherited generic and the overloaded set alike stop on this branch alone, and walk's `** bug! Symbolic type U ... is being matched to value "s"` for a generic dotted method called with a value that breaks its condition is the row's 'Symbolic type T ... matched to value 3: ZZ32' face. Rung W's.
-- **Row 436**: the cast clears the sites, not the defect; the filtered sum over a user group reaches it too (section 3). The row has no room; the FACTS entry carries it.
+- **R-433, R-677, R-631**: home 1, as the report says. The closes fit the template (`ledger.py close` on a copy of the ledger, with the record's texts: 'R-677: FIXED by cdd25b95d', 'R-631: FIXED by cdd25b95d', 'R-433: FIXED by cdd25b95d').
+- **R-748**: home 3, as the brief says. Its notes now say that a functional method's condition is checked at its call (section 3's `describe` rows).
+- **R-749**: home 2, `XXXWhereVariableBoundCall`. Its notes now say that the base's checker accepted `g(O)` when the body needs no bound, so the change turns a checker acceptance into a refusal, though both stop before a run on the compiled path; and that the team's test `GenericFnWithExcludes` calls `g(O,P)`, which no `n` meets, and expects it to run (`ProjectFortress/tests/GenericFnWithExcludes.fss:44-45`).
+- **R-750** (mine): a trait's or object's own `where` constraint is not checked where its type is used; the checker now accepts `Wrap[\String\]` and `Ob extends Tr[\String\]`, which it refused on the base only for their bodies, and walk refuses at load. A refusal not made: home 3, the row only, reproducer none, in record.md. Not repaired here: no check of a type's use reads a `where` constraint, and building one is a new checker path the section does not give the rung.
+- **R-470**: a static argument written at a top-level call is not checked against a folded bound (`g[\String\]("s")` accepted). The row holds the defect; it has no room for a note, so the FACTS entry carries it.
+- **R-21**: the lone inherited generic and the overloaded set alike stop on this branch alone, and walk's `** bug! Symbolic type U ... is being matched to value "s"` for a generic dotted method called with a value that breaks its condition is the row's 'Symbolic type T ... matched to value 3: ZZ32' face. Rung W's.
+- **R-436**: the cast clears the sites, not the defect; the filtered sum over a user group reaches it too (section 3). The row has no room; the FACTS entry carries it.
 
 ## 7. The report and the record
 
@@ -136,7 +136,7 @@ Corrected, in `dbf98fb90`, `4ff9a9a62` and `adb99ed92`:
 - The report's problem line cited `distance-sites.tsv:2`, the export site; the cleared rows are `:5-6`, `:10`, `:40-41` and `:47-50`. The other provenance lines say what their lines hold (`sed -n` of each: `trait-parameters.tex:333`, `:350`; `FortressLibrary.fss:3235` at 3aea3da53, `:3367`, `:3476-3478`; `Generator2.fss:172`; the three `.fsi` lines; `XXXWhereBoundChecker.test:3` at 3aea3da53).
 - Section 5's "The one change of walk behaviour is the nested reduction" was false; it now lists the four of section 3.
 - Section 11's team lines held four of the revival's: `FortressLibrary.fss:3380` and `:3397` (`git blame -L 3380,3380 3aea3da53` gives `d846e3644c (Claude 2026-09-27)`), the identities the revival wrote, and `:3421`, `:3423` (`aadd02f236 (Claude 2026-10-09)`), `SumReduction`'s overloads, which the revival made generic; the team's `SumReduction` was over `Number` (`Library/FortressLibrary.fss:3021-3039` at a874948ac). record.md's Revival change said "The team's library" of both; it now says whose they are.
-- Five of the worker's ledger notes did not fit their rows: `ledger.py note` on a copy refused 436 ('row-length: 1520 characters; at most 1200'), 701 (1397), 737 (1352), 21 (1452) and 101 ('notes-length: 850 characters; at most 700'), and 744 overran by 4. 701, 744 and 101 now carry texts that fit ('row 701: note added (1199 characters)', 'row 744: note added (1127 characters)', 'row 101: note added (1033 characters)'); the others say there is no room and where the fact is kept. With row 748 to row 750 added on the same copy, `ledger.py check --summary` reports the same 10 failing rows as the ledger has today.
+- Five of the worker's ledger notes did not fit their rows: `ledger.py note` on a copy refused 436 ('row-length: 1520 characters; at most 1200'), 701 (1397), 737 (1352), 21 (1452) and 101 ('notes-length: 850 characters; at most 700'), and 744 overran by 4. 701, 744 and 101 now carry texts that fit ('R-701: note added (1199 characters)', 'R-744: note added (1127 characters)', 'R-101: note added (1033 characters)'); the others say there is no room and where the fact is kept. With R-748 to R-750 added on the same copy, `ledger.py check --summary` reports the same 10 failing rows as the ledger has today.
 - The FACTS entry named two holes; it names the four, and walk's stop of every dotted `distribute` that writes no static argument, and the `CastError`.
 - The entries made false lacked F-85 ("three sites of the distance are left there": the identities' fallback and `embiggen`, two of the three, are gone).
 
@@ -148,12 +148,12 @@ In `Specification/`: none. The Appendix I entry on `where`-clause variables (`Sp
 
 ## 9. The failure-mode question
 
-- The checker now accepts programs it refused on the base, for a wrong reason, and that the specification refuses: row 748's dotted call, row 750's uses of a constrained trait or object, and row 470's written static argument. The accepted value is a well-typed verdict where the code generator or walk then stops (row 701's wall; walk's 'String must subtype Shows' or 'Cannot find definition for method show').
-- It refuses one it accepted, row 749's.
+- The checker now accepts programs it refused on the base, for a wrong reason, and that the specification refuses: R-748's dotted call, R-750's uses of a constrained trait or object, and R-470's written static argument. The accepted value is a well-typed verdict where the code generator or walk then stops (R-701's wall; walk's 'String must subtype Shows' or 'Cannot find definition for method show').
+- It refuses one it accepted, R-749's.
 - Under walk the identities' fallback stays loud: `CastError` for a 'Unification error'.
 - No loud failure became a quiet value.
 
 ## 10. Questions for the curator
 
-- row 749's fold, as the worker asks, with two more facts: the base's checker accepted a call whose body needs no bound (`g(O)` above), and the team's test `GenericFnWithExcludes` expects the call that no `n` meets to run (`ProjectFortress/tests/GenericFnWithExcludes.fss:44-45`), so the team's test and the text, as the worker and I read it, disagree on it.
+- R-749's fold, as the worker asks, with two more facts: the base's checker accepted a call whose body needs no bound (`g(O)` above), and the team's test `GenericFnWithExcludes` expects the call that no `n` meets to run (`ProjectFortress/tests/GenericFnWithExcludes.fss:44-45`), so the team's test and the text, as the worker and I read it, disagree on it.
 - `MIMapReduceReduction`, as the worker asks; `ProjectFortress/BirdyLib/Util.fss:29` is the team's typed form of it, `MonoidReduction[\R\]` over `(R,R)->R`.

@@ -1,8 +1,8 @@
-<!-- Climb batch 31b, rung O (rung-number-objects): the one library's ZZ32, ZZ64, ZZ, NN64 and RR64 each merged with its one native object (Int, Long, BigNum, UnsignedLong, Float) into one value object under the type's own name, and walk's five native number objects removed (P-178; rows 1003, 1000, 551, 550); the change, its tests, the stages, what a program sees differently, and the record it hands over. -->
+<!-- Climb batch 31b, rung O (rung-number-objects): the one library's ZZ32, ZZ64, ZZ, NN64 and RR64 each merged with its one native object (Int, Long, BigNum, UnsignedLong, Float) into one value object under the type's own name, and walk's five native number objects removed (P-178; R-1003, R-1000, R-551, R-550); the change, its tests, the stages, what a program sees differently, and the record it hands over. -->
 
 # Rung O: the five number types as value objects in the one library and walk
 
-- problem: on the base the one library declares each of the five as a trait that comprises one native object (`Library/FortressLibrary.fss:384-387` at 647163a9c4, row 1003), and a program's object below `ZZ32` loads and prints `Mine` (`ProjectFortress/tests/NumberTypeExtendRefusedWalk.fss:5`, row 551)
+- problem: on the base the one library declares each of the five as a trait that comprises one native object (`Library/FortressLibrary.fss:384-387` at 647163a9c4, R-1003), and a program's object below `ZZ32` loads and prints `Mine` (`ProjectFortress/tests/NumberTypeExtendRefusedWalk.fss:5`, R-551)
 - spec: `Specification/basic/objects.tex:166-168` ("Object declarations extend a set of traits"), with P-178 for the library's form
 - precedent: `value object NN32` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:262` at 3fd0924cb0) and `value object RR32` (`:65`), the probe's patch `explorations/compile-ladder/plan-31/probes/number-object-merge.patch:1`
 - deviation: the five stay in `FortressLibrary`, not beside `NN32` in the native component `FortressBuiltin` (fork O1), so walk names them in a table (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java:459`)
@@ -14,7 +14,7 @@ Two launches: no. This launch seeded the worktree (the seeding script exited 0) 
 
 ## What changed and why
 
-P-178 asks that each built-in number type be one `value object` under its own name, as `NN32` and `RR32` already are, and that walk's native objects `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` go. The one library had the pattern `trait ZZ32 ... excludes {...} comprises { Int }` with `value object Int extends ZZ32` in `FortressBuiltin`; a program could not name the object as a type to good effect, but it could extend the trait (row 551), and the trait's 56 bodies through `asFloat(self)` ran only under `asif RR64`.
+P-178 asks that each built-in number type be one `value object` under its own name, as `NN32` and `RR32` already are, and that walk's native objects `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` go. The one library had the pattern `trait ZZ32 ... excludes {...} comprises { Int }` with `value object Int extends ZZ32` in `FortressBuiltin`; a program could not name the object as a type to good effect, but it could extend the trait (R-551), and the trait's 56 bodies through `asFloat(self)` ran only under `asif RR64`.
 
 ### The library's text, by file (`git diff --numstat -M 647163a9c4 HEAD`)
 
@@ -67,11 +67,11 @@ The excludes clauses go because an object excludes each type that it does not ex
 
 - `ProjectFortress/tests/NumberTypesAreObjectsWalk.fss` (new, a guard): `asif` at each of the five is the value itself, `(3.0 asif RR64) + 17` is `20.0`, a `typecase` arm at each name takes its values and no other number type's (NN32, RR32, QQ included), and the ilk of each is its name.
 - `ProjectFortress/tests/NumberTypeExtendRefusedWalk.fss` and `.test` (new): `object Mine extends ZZ32` with its own `asFloat` is refused at load, `load_exception_contains=Attempt to extend object type ZZ32`.
-- `ProjectFortress/tests/GenericBesidePlainReturnParam.fss`: row 550's `XXXGenericBesidePlainReturnParam` promoted (renamed, its component line and comment).
+- `ProjectFortress/tests/GenericBesidePlainReturnParam.fss`: R-550's `XXXGenericBesidePlainReturnParam` promoted (renamed, its component line and comment).
 - `tests/NativeHelperFloatCarriedWalk.fss:5-6`: the two bindings declared `Float` name `RR64`; its comment and one message.
 - `tests/NumberPrintTest.fss:31`, `:35` (the team's): `BigNum => println "BigNum"` became `ZZ => println "ZZ"`, and `UnsignedLong => println "UnsignedLong"` became `NN64 => println "NN64"`; the test asserts nothing there, and its output is the same, `ZZ64` twice.
 - Comments and assertion messages that named the objects, no checked value changed: walk tests `FloatNextUpSignedZeroWalk`, `NativeHelperFamilyFloatBitsWalk`, `NativeHelperFamilyFloatWalk`, `NativeHelperFamilySmallWalk`, `NativeHelperFamilyUnsignedWalk`, `NativeHelperFamilyZZ32Walk`, `NativeHelperFloatMixedWalk`, `NumberOrderListDeclarations` (`"a BigNum is a ZZ"` became `"big(5) is a ZZ"`), `OverloadZZ32BesideUserTraitWalk`, `RoundHalfEvenRungR` (`"RR64 Float round(...)"` became `"RR64 round(...)"`); compiled tests `NativeHelperFamilyFloatBitsCompiled`, `NativeHelperFamilyFloatCompiled`, `NativeHelperFamilySmallCompiled`, `NativeHelperFamilyUnsignedCompiled`, `XXXOverloadZZ32BesideUserTrait`.
-- `compiler_tests/XXXNativeHelperOwnUnsignedLongCompiled.test:3`, a pinned message changed: `compile_err_contains=NN64->ZZ64 is not applicable to an argument of type UnsignedLong` became `compile_err_contains=ZZ64->ZZ64 is not applicable to an argument of type UnsignedLong`, with its comment; the program, its own `trait UnsignedLong`, is left. The brief asked to leave this test; its step 4 removes the rewriter's `UnsignedLong` clause, and with the clause gone a program's own `UnsignedLong` takes no NN64 transfer, so the refusal names the helper's own type (row 886's `UnsignedLong` half).
+- `compiler_tests/XXXNativeHelperOwnUnsignedLongCompiled.test:3`, a pinned message changed: `compile_err_contains=NN64->ZZ64 is not applicable to an argument of type UnsignedLong` became `compile_err_contains=ZZ64->ZZ64 is not applicable to an argument of type UnsignedLong`, with its comment; the program, its own `trait UnsignedLong`, is left. The brief asked to leave this test; its step 4 removes the rewriter's `UnsignedLong` clause, and with the clause gone a program's own `UnsignedLong` takes no NN64 transfer, so the refusal names the helper's own type (R-886's `UnsignedLong` half).
 - Left: `tests/simpleExp.fss:15`, the team's comment "that Int and Long exponentiation work", and `tests/BigNum.fss`, the team's test of that component name and its message "BigNum + doesn't work"; `CompilerLibrary/FortressLibrary.fsi`, the stubs off the source path; `ProjectFortress/not_working_static_tests/BuiltinTest.fss`, which nothing runs and which binds `Int$Eq` and the like.
 
 ## The failing run and the passing run
@@ -130,7 +130,7 @@ No site moved: `dist-post/errors.tsv` holds its header only, as `explorations/co
 
 ## The ladder subset
 
-Ten files, after the edit only (`tmp/rung-number-objects/ladder/`, the drivers copied as `gate.md` says): the edited `NumberPrintTest.fss`; the five whose first error in `explorations/compile-ladder/baseline-2026-09-19/ladder.tsv` names `builtinPrimitive`, the rewriter's subject (`XXXarityTestFn`, `XXXfailTestFn`, `XXXnoclassNativeFn`, `nativeTestFn`, `testPrim`); and the four new or changed tests. The newest landed `ladder.tsv` (`explorations/compile-ladder/climb-batch-31/gate/ladder/ladder.tsv`) holds none of them, so the comparand is the baseline's: the six that it holds keep their phase and first error (`disambiguate`, 'Variable big is not defined.' for `NumberPrintTest`; `disambiguate`, 'Variable builtinPrimitive is not defined.' for the five). Of the new: `NumberTypeExtendRefusedWalk.fss` compiles against the prelude and dies at link, 'class NumberTypeExtendRefusedWalk$Mine can not implement com.sun.fortress.compiler.runtimeValues.FZZ32, because it is not an interface' (row 866, the prelude's open `ZZ32`).
+Ten files, after the edit only (`tmp/rung-number-objects/ladder/`, the drivers copied as `gate.md` says): the edited `NumberPrintTest.fss`; the five whose first error in `explorations/compile-ladder/baseline-2026-09-19/ladder.tsv` names `builtinPrimitive`, the rewriter's subject (`XXXarityTestFn`, `XXXfailTestFn`, `XXXnoclassNativeFn`, `nativeTestFn`, `testPrim`); and the four new or changed tests. The newest landed `ladder.tsv` (`explorations/compile-ladder/climb-batch-31/gate/ladder/ladder.tsv`) holds none of them, so the comparand is the baseline's: the six that it holds keep their phase and first error (`disambiguate`, 'Variable big is not defined.' for `NumberPrintTest`; `disambiguate`, 'Variable builtinPrimitive is not defined.' for the five). Of the new: `NumberTypeExtendRefusedWalk.fss` compiles against the prelude and dies at link, 'class NumberTypeExtendRefusedWalk$Mine can not implement com.sun.fortress.compiler.runtimeValues.FZZ32, because it is not an interface' (R-866, the prelude's open `ZZ32`).
 
 ## Where the fix belongs, and the precedent
 
@@ -144,9 +144,9 @@ Ten files, after the edit only (`tmp/rung-number-objects/ladder/`, the drivers c
 
 Each on the old code with `explorations/coordinator/tools/old-fortress.sh /home/user/fortress-base36 $PWD/tmp/rung-number-objects/old-caches P.fss` and on the edit with `bin/fortress P.fss`, from `tmp/rung-number-objects/progs/`.
 
-- A plain declaration with no written return type beside a generic one over `ZZ64` (`pick[\T extends Number\](a: T): ZZ32 = 1`, `pick(a: ZZ64) = 2`): old, refused at load, 'Overloading of pick(a:FortressLibrary.ZZ64) ZZ64->BOTTOM ... fails the Return Type Rule', rc=1 (row 785); new, `pick(ZZ64) 2`, `pick(ZZ32) 1`, rc=0 (row 1044's reading, now over the five).
+- A plain declaration with no written return type beside a generic one over `ZZ64` (`pick[\T extends Number\](a: T): ZZ32 = 1`, `pick(a: ZZ64) = 2`): old, refused at load, 'Overloading of pick(a:FortressLibrary.ZZ64) ZZ64->BOTTOM ... fails the Return Type Rule', rc=1 (R-785); new, `pick(ZZ64) 2`, `pick(ZZ32) 1`, rc=0 (R-1044's reading, now over the five).
 - What a value shows: the arms `ZZ32 ZZ64 ZZ NN64 RR64` of a `typecase` over the eight number types, the ilks `ZZ32 ZZ64 ZZ NN64 RR64`, `Cell[\ZZ32\] Cell[\RR64\] Cell[\ZZ64\] Cell[\NN64\]`, `ArrayList[\ZZ32\]`, `asString` and `asExprString`, `asif 18.5 20.0`, `round 2 ZZ64 ZZ64`, `zero one 0 1 NN64`, `isNaN`, `rawBits`, `signBit`, `=/=`, `^` at `RR64`, `ZZ64` and `RR32`, and `SUM 5050`: line for line the same on both (`diff` printed nothing).
-- A `typecase` with arms `Int`, `Float` and `else`, on `3`, `1.5` and `"s"`: old `3 Int; 1.5 Float; s else`; new `3 Int; 1.5 Int; s Int` (row 959: the names declare no type now).
+- A `typecase` with arms `Int`, `Float` and `else`, on `3`, `1.5` and `"s"`: old `3 Int; 1.5 Float; s else`; new `3 Int; 1.5 Int; s Int` (R-959: the names declare no type now).
 - `f(x: Float): RR64 = x`: old prints `1.5`; new is refused, 'Float is undefined.', rc=255.
 - `x + "s"` for `x: RR64`: 'Failed to find any matching overload' lists 34 lines of overloads on the old code and 33 on the new: the old list holds two `(RR64,RR64)->RR64`, the object's native one and the trait's `+(self:(FortressLibrary.RR64 & {FortressBuiltin.Float}),b:FortressLibrary.RR64)`, the one place where a message showed `Float`; the new holds one, at `Library/FortressLibrary.fss:455`. Positions of the five types' members name `FortressLibrary.fss`.
 
@@ -154,10 +154,10 @@ Each on the old code with `explorations/coordinator/tools/old-fortress.sh /home/
 
 - A printed type: none for a value; a type's text, the ilk and `Reflect` print the five names as before (F-344's reading at the trait now has nothing to read for numbers: the values' type is the object of that name).
 - A message: 'Attempt to extend object type ZZ32' for a program's object below one of the five, which loaded before; 'Float is undefined.' (and so for `Int`, `Long`, `BigNum`, `UnsignedLong`) where a program names one as a type; the list of overloads for `+` one entry shorter; on the compiled path, the refusal of a binding over a program's own `UnsignedLong` names `ZZ64->ZZ64`, not `NN64->ZZ64`.
-- A `typecase` arm at `Int`, `Long`, `Float`, `BigNum` or `UnsignedLong` takes every value, with no message (row 959; fork O4).
-- An overloading: `pickFirst[\T extends Number\](a: T, b: T): T` beside `pickFirst(a: ZZ64, b: ZZ64): ZZ64` loads (row 550, the promoted test); a plain declaration with no written return type beside a generic one over the five loads unjudged (row 1044), where it was refused (row 785).
+- A `typecase` arm at `Int`, `Long`, `Float`, `BigNum` or `UnsignedLong` takes every value, with no message (R-959; fork O4).
+- An overloading: `pickFirst[\T extends Number\](a: T, b: T): T` beside `pickFirst(a: ZZ64, b: ZZ64): ZZ64` loads (R-550, the promoted test); a plain declaration with no written return type beside a generic one over the five loads unjudged (R-1044), where it was refused (R-785).
 - `x asif RR64` and the like are the value itself; `(3.0 asif RR64) + 17` runs the object's `+`, where the base ran the trait's body through `asFloat(self)`, with the same value.
-- Added by the skeptic: an overloading that loads where the base refused it, two plain declarations over one of the five whose more specific one breaks the Subtype Rule: `f(x: Number): ZZ32` beside `f(x: ZZ64): String` is refused on the base, 'Overloading of f(x:FortressLibrary.ZZ64):FortressLibrary.String ZZ64->String ... and f(x:FortressLibrary.Number):FortressLibrary.ZZ32 Number->ZZ32', and loads after, printing `f(ZZ64) s f(ZZ32) s`; so too at `RR64` (row 697's reading of an object type as excluding; `SKEPTIC.md`, "Programs").
+- Added by the skeptic: an overloading that loads where the base refused it, two plain declarations over one of the five whose more specific one breaks the Subtype Rule: `f(x: Number): ZZ32` beside `f(x: ZZ64): String` is refused on the base, 'Overloading of f(x:FortressLibrary.ZZ64):FortressLibrary.String ZZ64->String ... and f(x:FortressLibrary.Number):FortressLibrary.ZZ32 Number->ZZ32', and loads after, printing `f(ZZ64) s f(ZZ32) s`; so too at `RR64` (R-697's reading of an object type as excluding; `SKEPTIC.md`, "Programs").
 
 ## Every pair that walk refuses at load after the change and loaded before
 
@@ -175,9 +175,9 @@ Changed, in the Effect of the entry on the natives' bindings, in place, as Appen
 - before: "twenty-nine bindings of the trait ℕ64, its getter asNN32 among them, and of the interpreter's objects thirty-one of ℕ32, three of UnsignedLong, forty-one of Char, sixty-two of Float and fifty-one of ℝ32; the getters asString, asExprString and asFloat of the interpreter's objects Int, Long and BigNum" / after: "thirty-two bindings of the object ℕ64, its getter asNN32 among them, thirty-one of ℕ32, forty-one of Char, sixty-one of ℝ64 and fifty-one of ℝ32; the getters asString, asExprString and asFloat of ℤ32, ℤ64 and ℤ".
 - before: "Where a binding declares ℕ32, ℕ64 or Char at a position at which its helper takes or answers a Java int or long, or UnsignedLong, the interpreter's object of ℕ64, at an argument, the compiler composes ..." / after: "... a Java int or long, the compiler composes ...".
 
-Made false and not edited, for the gather: `Specification/appendices/changes.tex:4882-4886`, "and it reads the declaring type, not the value's, so a program's object that extends a carried trait of \library\ against its \KWD{comprises} clause, which the interpreter loads (row~551 of the revival's gap ledger), still reaches the helper with a value that no Java type carries": no carried type of the library has a `comprises` clause now (the five were the ones), and a program's object below one of the five is refused at load. No other Effect or note names the five objects (a grep of `Specification/` for the five names as words finds only these lines and the dimensions chapter's unrelated `Float` example). The trait wording of `Specification/basic-lib/basic-integers.tex:16`, `:106`, `:229` is the chapter's presentation of a built-in type, as for `Boolean`; it is listed under the questions.
+Made false and not edited, for the gather: `Specification/appendices/changes.tex:4882-4886`, "and it reads the declaring type, not the value's, so a program's object that extends a carried trait of \library\ against its \KWD{comprises} clause, which the interpreter loads (R-551 of the revival's gap ledger), still reaches the helper with a value that no Java type carries": no carried type of the library has a `comprises` clause now (the five were the ones), and a program's object below one of the five is refused at load. No other Effect or note names the five objects (a grep of `Specification/` for the five names as words finds only these lines and the dimensions chapter's unrelated `Float` example). The trait wording of `Specification/basic-lib/basic-integers.tex:16`, `:106`, `:229` is the chapter's presentation of a built-in type, as for `Boolean`; it is listed under the questions.
 
-Added by the skeptic: that sentence is brought in line on the branch, after the change, citing row 928 (`SKEPTIC.md`, "Corrections").
+Added by the skeptic: that sentence is brought in line on the branch, after the change, citing R-928 (`SKEPTIC.md`, "Corrections").
 
 ## Points to report
 
@@ -185,7 +185,7 @@ Added by the skeptic: that sentence is brought in line on the branch, after the 
 - Walk's Java by file: the five get native values at `BuildEnvironments.java:459-470`, `:526-533`; the classes renamed `Int` to `ZZ32`, `Long` to `ZZ64`, `Float` to `RR64`, `BigNum` to `ZZ`, `UnsignedLong` to `NN64`; the lines deleted that served the two names: `LanguageTypes.java`'s five entries, `NUMBERS_COMPONENT`, `numberTraitName`; `ObjectPrims.java`'s call and import; `StaticNativeApp.java`'s five names; the rewriter's clause.
 - The tests of step 1: failing on the base, passing after (above); `asifTest`, `NumberPrintTest`, `NativeHelperFloatCarriedWalk` pass after.
 - Tests whose pinned message changed: `XXXNativeHelperOwnUnsignedLongCompiled.test:3` (not the team's). The team's `NumberPrintTest.fss:31`, `:35` changed two arms, no checked value. No checked value of any test changed.
-- Row 550's test promoted: failing on the base ('fails the Return Type Rule'), passing after.
+- R-550's test promoted: failing on the base ('fails the Return Type Rule'), passing after.
 - What a program sees differently: the section above; the plain declaration with no written return type beside a generic one over `ZZ64` refused on the base and loading after.
 - Pairs refused at load after and loaded before: none among the library and the plain tests; the expected-failure tests not compared (the refusal above).
 - The stages: count identical to the gate's, 0; distance `DISTANCE SAME 0`.
@@ -211,14 +211,14 @@ Added by the skeptic: that sentence is brought in line on the branch, after the 
 
 ## Defects and their homes
 
-- Row 1003's one-library half (the five as traits with one object): repaired, home 1, `ProjectFortress/tests/NumberTypesAreObjectsWalk.fss`; the prelude's half remains, row 1003 rewritten.
-- Row 551 at the five types (a program's object below one loads): repaired for the five, home 1, `ProjectFortress/tests/NumberTypeExtendRefusedWalk.fss`; the row stays for other library clauses.
-- Row 550 (the valid pair at `ZZ64` refused): repaired, home 1, `ProjectFortress/tests/GenericBesidePlainReturnParam.fss`.
-- Row 1000 (`round` declared twice at two types): one declaration now, by the text; what remains is the api's missing `round` and P-68's type, home 3, row 1000 rewritten, its reproducer `RoundHalfEvenRungR` asserting the values.
-- Row 886's `UnsignedLong` half (the message names the library's transfer): repaired, home 1, `ProjectFortress/compiler_tests/XXXNativeHelperOwnUnsignedLongCompiled.test` (a refusal at compile time, which compiled folders write as an `XXX` compile test); the `Char` half stays, row 886 rewritten.
-- Row 959 widened to the five removed names: home 2, its test `ProjectFortress/tests/XXXTypecaseUndefinedArmWalk.fss`, a note.
-- Row 1044 widened to the five types: home 2, its test `ProjectFortress/tests/XXXGenericBesidePlainObjectNoReturnTypeWalk.fss`, a note.
-- The compiled path's `object Mine extends ZZ32`: row 866, home 2, `ProjectFortress/compiler_tests/XXXObjectExtendsZZ32Compiled.test`.
+- R-1003's one-library half (the five as traits with one object): repaired, home 1, `ProjectFortress/tests/NumberTypesAreObjectsWalk.fss`; the prelude's half remains, R-1003 rewritten.
+- R-551 at the five types (a program's object below one loads): repaired for the five, home 1, `ProjectFortress/tests/NumberTypeExtendRefusedWalk.fss`; the row stays for other library clauses.
+- R-550 (the valid pair at `ZZ64` refused): repaired, home 1, `ProjectFortress/tests/GenericBesidePlainReturnParam.fss`.
+- R-1000 (`round` declared twice at two types): one declaration now, by the text; what remains is the api's missing `round` and P-68's type, home 3, R-1000 rewritten, its reproducer `RoundHalfEvenRungR` asserting the values.
+- R-886's `UnsignedLong` half (the message names the library's transfer): repaired, home 1, `ProjectFortress/compiler_tests/XXXNativeHelperOwnUnsignedLongCompiled.test` (a refusal at compile time, which compiled folders write as an `XXX` compile test); the `Char` half stays, R-886 rewritten.
+- R-959 widened to the five removed names: home 2, its test `ProjectFortress/tests/XXXTypecaseUndefinedArmWalk.fss`, a note.
+- R-1044 widened to the five types: home 2, its test `ProjectFortress/tests/XXXGenericBesidePlainObjectNoReturnTypeWalk.fss`, a note.
+- The compiled path's `object Mine extends ZZ32`: R-866, home 2, `ProjectFortress/compiler_tests/XXXObjectExtendsZZ32Compiled.test`.
 
 No new defect, so no new row.
 

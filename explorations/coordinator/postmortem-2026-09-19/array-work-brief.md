@@ -53,7 +53,7 @@ No line of code exists for any of it. The two commits touched only the document 
 
 ## 5. What was measured and how
 
-Each run below started from a freshly created empty directory named by `FORTRESS_CACHES`, so the first run is the one that analyzes the library and runs the overload check (the check that every earlier C4 number had skipped, ledger rows 341 and 342).
+Each run below started from a freshly created empty directory named by `FORTRESS_CACHES`, so the first run is the one that analyzes the library and runs the overload check (the check that every earlier C4 number had skipped, ledger R-341 and R-342).
 
 - The repair, after landing (`explorations/run-c4/cold-cache/repair/`): `MicroGptFlatCheck-threads1.txt` 40 PASS, 0 FAIL, check total 946 s (wall 968 s); `MicroGptFlatCheck-threads4.txt` 40 PASS, 395 s (419 s); `MicroGptAplCheck-threads1.txt` 40 PASS, 926 s (958 s); `MicroGptAplCheck-threads4.txt` 40 PASS, 362 s (395 s). The worker's record (`ROWS.md`, "Landed 2026-09-19") says every non-timing line matches the committed warm captures `run-c4/checks/threads{1,4}.txt` and `apl/mg/checks/threads{1,4}_flatarrays2.txt`; I did not re-run that comparison. Also there: `MicroGptAplCheck-threads1-second-run.txt`, the same program on the cache the cold run left, 847 s, 40 PASS.
 - Before landing, the same run under a copy of the library with the edit (`operators/C/run1.txt`): 40 PASS cold, 923 s. And the earlier in-place repair you stopped (`max-shapes/H3/run1.txt`): the five batch-1 losses, identical digits.
@@ -62,10 +62,10 @@ Each run below started from a freshly created empty directory named by `FORTRESS
 
 ## 6. Open questions the reports raise that you have not ruled on
 
-- Ledger row 342 stays open: the interpreter writes a component to its cache before it runs the overload check on it, so a rejection appears once and never again; worklist item 24 asks for the check to run on a cache hit, an edit under `ProjectFortress/src/`.
+- Ledger R-342 stays open: the interpreter writes a component to its cache before it runs the overload check on it, so a rejection appears once and never again; worklist item 24 asks for the check to run on a cache hit, an edit under `ProjectFortress/src/`.
 - A single user declaration of a library operator name is never checked against the library's (measured, `ROWS.md`); C4's remaining plane-wise `+` and batched juxtaposition, one each, load by that gap. Whether that stands is not ruled.
-- Your ruling says all of microGPT's invented extensions go into the standard library; only the scalar extension went. The rest (`×`, `/`, `>`, `SQRT`, `exp`, `log`; `Matrix + Array3`; the batched product; the view objects; `gather`, `onehot`, `pick`, `flat`, `rows`) stay in C4's file; row 341's append sketches a library home for each and says `rows` has no precedent. When, or whether, is not ruled.
+- Your ruling says all of microGPT's invented extensions go into the standard library; only the scalar extension went. The rest (`×`, `/`, `>`, `SQRT`, `exp`, `log`; `Matrix + Array3`; the batched product; the view objects; `gather`, `onehot`, `pick`, `flat`, `rows`) stay in C4's file; R-341's append sketches a library home for each and says `rows` has no precedent. When, or whether, is not ruled.
 - `operators/B/adjudication.md` reads the specification as refusing the library's own old integer block beside `AdditiveGroup.+`; the interpreter accepts the new generic block through exclusion. Whether the new block is legal by the specification's letter, and whether a trait's `T` counts as its functional method's own static parameter, are flagged as unadjudicated.
-- Ledger row 296 ("a user declaration against an imported one is not checked and works") was contradicted twice on 2026-09-19 and still stands; the review proposed retiring it. Row 342 says of itself it "should probably be folded into row 98"; not done.
+- Ledger R-296 ("a user declaration against an imported one is not checked and works") was contradicted twice on 2026-09-19 and still stands; the review proposed retiring it. R-342 says of itself it "should probably be folded into R-98"; not done.
 - The review's option 4: whether the APL sub-language becomes the only readable layer of the showcase, "a decision for Pavol, not a repair".
 - The design document's questions 2, 3 and 5 and its smaller defaults (section 4) are defaults awaiting a ruling.

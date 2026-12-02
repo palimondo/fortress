@@ -1,6 +1,6 @@
 # Mechanical check of c32, the writer's files, base c124c6b65
 
-## Row 37, rewritten (853 characters)
+## R-37, rewritten (853 characters)
 - lengths: row 853 of 1,200, claim 144 of 300, notes 549 of 700
 - reproducer `none`: exists
 - citations:
@@ -9,7 +9,7 @@
 - in the old line, not in the new: `Library/FortressLibrary.fss:3032`
 - every check passes
 
-## Row 101, rewritten (1031 characters)
+## R-101, rewritten (1031 characters)
 - lengths: row 1031 of 1,200, claim 186 of 300, notes 686 of 700
 - reproducer `none`: exists
 - citations:
@@ -23,7 +23,7 @@
 - in the old line, not in the new: `3aea3da53`, `Overloading of BIG CUP[\Key,Val\]():…/Library/Map.fss:197 and BIG CUP[\R extends StandardTotalOrder[\R\]\]():…/Library/Set.fss:115 fails because…`, `cdd25b95d`
 - every check passes
 
-## Row 199, rewritten (970 characters)
+## R-199, rewritten (970 characters)
 - lengths: row 970 of 1,200, claim 225 of 300, notes 659 of 700
 - reproducer `none`: exists
 - citations:
@@ -32,7 +32,7 @@
 - in the old line, not in the new: `.out`, `Rung2.out`
 - every check passes
 
-## Row 278, rewritten (1158 characters)
+## R-278, rewritten (1158 characters)
 - lengths: row 1158 of 1,200, claim 176 of 300, notes 669 of 700
 - reproducer `none`: exists
 - citations:
@@ -45,7 +45,7 @@
 - in the old line, not in the new: `Symbol.rats`, `Symbol.rats:175-178`, `null`, `unicode/OperatorStuffGenerator.java`
 - every check passes
 
-## Row 460, rewritten (1103 characters)
+## R-460, rewritten (1103 characters)
 - lengths: row 1103 of 1,200, claim 244 of 300, notes 659 of 700
 - reproducer `none`: exists
 - citations:
@@ -60,11 +60,11 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 37: row 37: rewritten (853 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 101: row 101: rewritten (1031 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 199: row 199: rewritten (970 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 278: row 278: rewritten (1158 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 460: row 460: rewritten (1103 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 37: R-37: rewritten (853 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 101: R-101: rewritten (1031 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 199: R-199: rewritten (970 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 278: R-278: rewritten (1158 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 460: R-460: rewritten (1103 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 5 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

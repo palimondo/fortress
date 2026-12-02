@@ -1,6 +1,6 @@
 # Mechanical check of c45, the writer's files, base c124c6b65
 
-## Row 268, rewritten (1064 characters)
+## R-268, rewritten (1064 characters)
 - lengths: row 1064 of 1,200, claim 213 of 300, notes 690 of 700
 - reproducer `ProjectFortress/syntax_abstraction_tests/transformer/SyntaxHelloWorldUse.fss`: exists
 - citations:
@@ -19,7 +19,7 @@
 - in the old line, not in the new: `*Use.fss`, `63e420a33`, `Syntax*Use.fss`, `Syntax.rats`, `Syntax.rats:85-92`, `Use.fss`, `Use.out`, `explorations/apl-probes/existing-tests/b_Syntax*Use.out`
 - every check passes
 
-## Row 291, rewritten (988 characters)
+## R-291, rewritten (988 characters)
 - lengths: row 988 of 1,200, claim 213 of 300, notes 671 of 700
 - reproducer `none`: exists
 - citations:
@@ -31,7 +31,7 @@
 - in the old line, not in the new: `STypesUtil.scala:1991`, `StaticChecker.java`, `StaticChecker.java:264`, `TypeWellFormedChecker.scala:144`, `explorations/reviews/template-checking-plan.md`
 - every check passes
 
-## Row 123, rewritten (756 characters)
+## R-123, rewritten (756 characters)
 - lengths: row 756 of 1,200, claim 85 of 300, notes 555 of 700
 - reproducer `none`: exists
 - citations:
@@ -40,7 +40,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 532, rewritten (1089 characters)
+## R-532, rewritten (1089 characters)
 - lengths: row 1089 of 1,200, claim 264 of 300, notes 672 of 700
 - reproducer `ProjectFortress/tests/ReflectiveQuickCheckTest.fss`: exists
 - citations:
@@ -48,7 +48,7 @@
 - in the old line, not in the new: `ReflectiveQuickCheckTest`, `walk-pass.sh`
 - every check passes
 
-## Row 757, rewritten (935 characters)
+## R-757, rewritten (935 characters)
 - lengths: row 935 of 1,200, claim 198 of 300, notes 625 of 700
 - reproducer `none`: exists
 - citations:
@@ -59,11 +59,11 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 268: row 268: rewritten (1064 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 291: row 291: rewritten (988 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 123: row 123: rewritten (756 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 532: row 532: rewritten (1089 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 757: row 757: rewritten (935 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 268: R-268: rewritten (1064 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 291: R-291: rewritten (988 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 123: R-123: rewritten (756 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 532: R-532: rewritten (1089 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 757: R-757: rewritten (935 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 5 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

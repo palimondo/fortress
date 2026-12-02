@@ -40,8 +40,8 @@ cd $FORTRESS_HOME/explorations/apl/probes-4b && $FORTRESS_HOME/bin/fortress y01_
   dispatches on its declared arrow type exactly as a hand-written one does, and
   it does so with the lambda bare before the argument list's comma -- the fn
   body does not eat the comma, so the parenthesised variant is not needed.
-- **Q2c (`y04_split.fss`).** No, exactly as ledger row 204 predicts, and the
-  error is reported against the grammar api's line 1 as row 243 says.
+- **Q2c (`y04_split.fss`).** No, exactly as ledger R-204 predicts, and the
+  error is reported against the grammar api's line 1 as R-243 says.
 
 ## Q1 -- a named host function through a template
 
@@ -82,7 +82,7 @@ hand-written host call beside every macro line. `y01_named.out`:
 done
 ```
 
-So row 171's dispatch is reached through row 270's free-identifier resolution,
+So R-171's dispatch is reached through R-270's free-identifier resolution,
 with no diagnostic and no difference from the hand-written call. Both spellings
 work, so a grammar may either splice the name from a name nonterminal (what the
 base does) or hard-code it in the calling template.
@@ -142,7 +142,7 @@ Both `w`s are template text; `(a)` and `(r)` are gaps. `y02_lambda.out`:
 (1'') host direct  shape 3 x 2  [1,1] = 10.75  sum = 22.5
 ```
 
-So the gensym of row 204 is applied consistently across one template: binder and
+So the gensym of R-204 is applied consistently across one template: binder and
 reference are renamed together. Note also that a template may carry a full
 Fortress TYPE, `Array[\RR64,(ZZ32,ZZ32)\]` with its `[\ \]` and its tuple index
 -- nothing in the base has one.
@@ -176,11 +176,11 @@ done
 ```
 
 (1) is a 3x4 matrix and (5) a 3-vector out of the same argument, so the declared
-arrow type of a template-written lambda selects the overload exactly as row 171
+arrow type of a template-written lambda selects the overload exactly as R-171
 says a hand-written one's does. A locally declared `rows` overload also coexists
 with the imported ones with no declaration-time complaint (this source version's
 FIRST run is the one recorded, so the verdict is a cold one in the sense of
-ledger row 98). And `bf` works bare: the lambda body does not swallow the comma
+ledger R-98). And `bf` works bare: the lambda body does not swallow the comma
 of the argument list, so the parentheses of `bg` are optional.
 
 ## Q2c -- the negative control: binder and reference in DIFFERENT templates
@@ -198,11 +198,11 @@ Ybody :Expr:= ⍵ => <[ (w) ]>
     Variable w is not defined.
 ```
 
-This is ledger row 204 seen from the `⍵` side and row 243's reporting position:
+This is ledger R-204 seen from the `⍵` side and R-243's reporting position:
 a STATIC error, before anything runs, located at line 1 column 2 of the GRAMMAR
 API -- not at the use site, not at the rule. The two halves of a name can only
-meet if both come from outside the macro (row 201's gap, or the use site's own
-declarations, row 270). A sub-language whose `⍵` is written by a rule other than
+meet if both come from outside the macro (R-201's gap, or the use site's own
+declarations, R-270). A sub-language whose `⍵` is written by a rule other than
 the one that binds it is therefore not expressible; the binder and every one of
 its references must be written by a single template, which Q2a shows is enough.
 

@@ -1,7 +1,7 @@
 component XXXFunctionalMethodMeetOperator
 export Executable
 
-(* An object that inherits two operator declarations of one symbolic name whose parameter types overlap, and provides no declaration on their meet, is no valid overloading, so the program is refused at load (row 611); Specification/advanced/overloading.tex, section "Meet Rule". *)
+(* An object that inherits two operator declarations of one symbolic name whose parameter types overlap, and provides no declaration on their meet, is no valid overloading, so the program is refused at load (R-611); Specification/advanced/overloading.tex, section "Meet Rule". *)
 
 trait S excludes { String }
   opr ||(self, b: ZZ32): ZZ32 = 1

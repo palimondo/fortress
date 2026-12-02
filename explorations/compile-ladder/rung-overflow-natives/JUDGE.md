@@ -23,9 +23,9 @@ The judge read:
   because the harness refused the worker's write);
 - the skeptic's captures under `probes/skeptic/` that the rulings below cite;
 - the batch record's section 1 and section 3, O (`explorations/coordinator/CLIMB-BATCH-6.md:181-209`);
-- the briefing's slice (POSITIONS 2026-09-24 row 379, 2026-09-26 rung O of climb batch 4, the fifth
-  batch-5 answer, rung D's stop; ledger rows 379 and 427; FACTS.md, "The compiled path's integer
-  rules"), plus POSITIONS.md:120, ledger rows 325 and 403, and `explorations/reviews/wrap-dependent-code.md`
+- the briefing's slice (POSITIONS 2026-09-24 R-379, 2026-09-26 rung O of climb batch 4, the fifth
+  batch-5 answer, rung D's stop; ledger R-379 and R-427; FACTS.md, "The compiled path's integer
+  rules"), plus POSITIONS.md:120, ledger R-325 and R-403, and `explorations/reviews/wrap-dependent-code.md`
   sections 6 and 9;
 - every specification passage cited below, ten lines either side.
 
@@ -105,18 +105,18 @@ Nothing was built or run for this ruling.
 - **The right line.** The sentence "For integer results, division by zero throws a DivisionByZero"
   is at `Specification/basic/operators/opr-overview.tex:164-165` (read `:150-170`).
 - **Only that line needs the fix.** Section 6 of the report says "Division by zero is not touched
-  (row 336)" and cites no line.
+  (R-336)" and cites no line.
 
 ## 3. The skeptic's other corrections
 
-- **The count on row 427's note.** `record.md:42` cites
+- **The count on R-427's note.** `record.md:42` cites
   `probes/demo/HeapShakedown-base-logshadow.txt` for "11,940 lines", but that capture's line 2 reads
   `OVERFLOW-PROBE lines: 11952`. The 11,940 comes from `probes/overflow-probe-summary-base.txt:11`,
   1,068 `Int$Add` and 10,872 `Int$Mul`: `probe-summary.py:26` keeps only lines that start with the
   tag, and 12 tags follow the demo's progress dots. The skeptic is right. No file-level verdict
   changes (the skeptic's substring recount).
 - **The stop in the record.** The skeptic asks for the correction in the FACTS "Measured" line
-  (`record.md:13`), in the row 403 note (`:48`) and in the handover line (`:62`). It is right on
+  (`record.md:13`), in the R-403 note (`:48`) and in the handover line (`:62`). It is right on
   all three.
 - **The test's comment line.** `ProjectFortress/tests/FixedWidthOverflowRungB.fss:1` points at a
   `REPORT.md` that is not on the branch, so the report must be written. Instruction 7 does this.
@@ -176,7 +176,7 @@ assigns them here, so that the second skeptic sees them in place.
   - **The judge's decision.** The skeptic's structured result gives this defect "a new ledger row
     (fourth case)" in one field and "Home. 2" in another. The judge takes home 2, as the prefix
     requires for a settled answer.
-- **E. The compiled path's numeral folding: a note on row 325. The skeptic is wrong that the
+- **E. The compiled path's numeral folding: a note on R-325. The skeptic is wrong that the
   specification is silent.**
   - **What the specification says.** An expression composed of numerals and `+` is a numeric
     constant expression whose type encodes its value: "the type of a constant expression `3+5` …
@@ -184,21 +184,21 @@ assigns them here, so that the second skeptic sees them in place.
     Numeric static expressions combined with `+`, `-` and `·` give a numeric constant expression
     "as long as the constant traits provided by the library can encode the value" (`:123-133`).
   - **So the compiled side's value is right.** `2147483647 + 1` is exactly 2147483648.
-  - **So the declaration is row 325's static error.** Declaring that value `ZZ32` is the static
-    error row 325 already names (its citation, `literals.tex:83-86`).
+  - **So the declaration is R-325's static error.** Declaring that value `ZZ32` is the static
+    error R-325 already names (its citation, `literals.tex:83-86`).
   - **Both paths report it at run time.** The compiled path raises the uncatchable `java.lang.Error`
-    of row 325 (`SkLitFold32a-compiled.txt`). Walk, which checks nothing statically (the prefix's
+    of R-325 (`SkLitFold32a-compiled.txt`). Walk, which checks nothing statically (the prefix's
     rule 4), raises the catchable `IntegerOverflow` (`SkLitFold32a-walk-edit.txt`).
-  - **So it is a measurement of an existing row.** It gets a note on row 325 citing
+  - **So it is a measurement of an existing row.** It gets a note on R-325 citing
     `constant.tex:44-51`, `:123-133`. It is not a home-3 probe, since the specification is not silent
     here.
-- **F. Row 315's duplicate closure class through a numeral-bodied thunk: a note on row 315**, as the
+- **F. R-315's duplicate closure class through a numeral-bodied thunk: a note on R-315**, as the
   skeptic says (`SkLitThunk-compiled.txt`).
-- **G. Row 326 met again.** The worker's six lines (`probes/bounds/OverflowBounds-differential.txt`)
+- **G. R-326 met again.** The worker's six lines (`probes/bounds/OverflowBounds-differential.txt`)
   and the skeptic's ten (`SkRoutes-differential.txt`) belong to the existing row: a note, as the
   worker wrote it.
-- **H. The worker's row 449 and its decision against an `XXX` test.** Both stand. The skeptic
-  accepted them. Row 427 is the precedent: the defective code is a demo that no suite runs, and an
+- **H. The worker's R-449 and its decision against an `XXX` test.** Both stand. The skeptic
+  accepted them. R-427 is the precedent: the defective code is a demo that no suite runs, and an
   `XXX` copy would gate the copy.
 
 ## 5. What each side got right and wrong
@@ -376,17 +376,17 @@ Rules for the whole round:
      bodies that answer right there only by wrapping and now raise `IntegerOverflow`:
      `RangeInternals.fss:1423`, `:989` and `FortressLibrary.fss:3877`. Cite
      `compile-ladder/rung-overflow-natives/probes/skeptic/SkTopHash-walk-edit.txt`,
-     `SkEmptySize-walk-edit.txt` and `SkEmptyAbs-walk-edit.txt`, and row 450.
-   - **The FACTS "Still open" line** (`:14`). Add rows 450 to 453, one clause each.
-   - **Row 427's note** (`:42`). "against 11,940 lines on the base, `…HeapShakedown-base-logshadow.txt`"
+     `SkEmptySize-walk-edit.txt` and `SkEmptyAbs-walk-edit.txt`, and R-450.
+   - **The FACTS "Still open" line** (`:14`). Add R-450, R-451, R-452, R-453, one clause each.
+   - **R-427's note** (`:42`). "against 11,940 lines on the base, `…HeapShakedown-base-logshadow.txt`"
      becomes "against 11,952 probe tags on the base
      (`probes/demo/HeapShakedown-base-logshadow.txt:2`; `probes/overflow-probe-summary-base.txt:11`
      counts the 11,940 that start a line, because 12 follow the demo's progress dots)".
-   - **Row 403's note** (`:47-50`). Add a bullet: the logging pass reached no range body at the
+   - **R-403's note** (`:47-50`). Add a bullet: the logging pass reached no range body at the
      integer bounds. The skeptic's probes found three that relied on wrapping and now raise. They are
-     row 450 (provisional), the reserved stop met and lifted as reversible (`coordinator/POSITIONS.md`,
+     R-450 (provisional), the reserved stop met and lifted as reversible (`coordinator/POSITIONS.md`,
      2026-09-27, on the stops a batch record reserves for him).
-   - **New row 450 (A).** Section 10, after 449.
+   - **New R-450 (A).** Section 10, after 449.
      - **Claim:** under `walk` after rung O, a range at the integer bounds whose base answer was right
        only by wrapping raises `IntegerOverflow`. The cases are:
        - `MAX # 1` and `(MAX-2) # 3` on `ZZ32` and `ZZ64`, at `Library/RangeInternals.fss:1423`;
@@ -412,7 +412,7 @@ Rules for the whole round:
          shown red on that fix (`probes/repair/xxx-range-bounds-goes-red.txt`).
        - It is the reserved stop "a library body found to rely on wrapping", met, lifted as
          reversible, and listed for Pavol.
-   - **New row 451 (B).**
+   - **New R-451 (B).**
      - **Claim:** a sequential range steps past its last element. The sites are
        `CompactFullSeqScalarRange.generate` and `loop` (`RangeInternals.fss:1073`, `:1081`) and
        `StridedFullSeqScalarRange` (`:1298`, `:1304`, `:1314`, `:1320`). On the base,
@@ -423,7 +423,7 @@ Rules for the whole round:
        range), or count the elements.
      - **Gated by:** `XXXSeqRangeTopRungO.fss`.
      - **Probes:** `SkSeqTop` (stock and edit), `SkRangeEdges` E11, E14, E16, and `probes/repair/xxx-seq-range-top.txt`.
-   - **New row 452 (C).**
+   - **New R-452 (C).**
      - **Claim:** under walk, `|r|` of a `ZZ64` range ends the run with "typecase match failure given
        Long". `Library/FortressLibrary.fss:3874-3880` has only `ZZ32` arms, while `.size` answers 3.
        This predates rung O.
@@ -431,7 +431,7 @@ Rules for the whole round:
      - **Fix:** add the `ZZ64` arms, or answer through the `size` getter.
      - **Gated by:** `XXXRangeSizeZZ64RungO.fss`.
      - **Probes:** `SkWideSize-walk-edit.txt`, and `SkRangeEdges-walk-stock.txt` (the E07 failure).
-   - **New row 453 (D), compiled path.**
+   - **New R-453 (D), compiled path.**
      - **Claim:** the compiler prelude's range generators split at `z = lo+hi`
        (`Library/CompilerLibrary.fss:363`, `:377`, `:387`, `:395`, `:404`, `:414`, under the team's
        "Danger of overflow here"), and its `#` is `lo : (lo+sz-1)` (`:446`). So a range whose bounds
@@ -446,7 +446,7 @@ Rules for the whole round:
        files. It goes green when the split is fixed or the prelude leaves at the switch-over.
      - **Probes:** `SkMidRange` (compiled and walk-edit), `SkSeqTop-compiled.txt`, and
        `probes/repair/xxx-seq-midpoint-compiled.txt`.
-   - **A note on row 325.** Numeral-only arithmetic whose exact value does not fit is folded exactly
+   - **A note on R-325.** Numeral-only arithmetic whose exact value does not fit is folded exactly
      by the compiled path, which then dies at run time with the uncatchable
      `Not in range for ZZ32: 2147483648` (and `4294967296`, and `ZZ64` `9223372036854775808`). Walk
      after rung O raises the catchable `IntegerOverflow`; it wrapped before.
@@ -455,16 +455,16 @@ Rules for the whole round:
        static error measured again.
      - **Probes:** `probes/skeptic/SkLitFold32a`, `SkLitFold32b` and `SkLitFold64`, with their
        `-walk-stock`, `-walk-edit` and `-compiled` captures.
-   - **A note on row 315.** It uses the skeptic's recommended text, with `probes/skeptic/SkLitThunk.fss`
+   - **A note on R-315.** It uses the skeptic's recommended text, with `probes/skeptic/SkLitThunk.fss`
      and `SkLitThunk-compiled.txt`.
-   - **Row 326's note.** Add the skeptic's ten lines (`probes/skeptic/SkRoutes-differential.txt`)
+   - **R-326's note.** Add the skeptic's ten lines (`probes/skeptic/SkRoutes-differential.txt`)
      beside the worker's six.
    - **The handover line** (`:62`). Replace "No reserved stop was met beyond the two standing ones …"
      with:
      - the reserved stop "a library body found to rely on wrapping", met through the skeptic's
-       probes at three range bodies and lifted as reversible (Pavol, 2026-09-27), with row 450 and
+       probes at three range bodies and lifted as reversible (Pavol, 2026-09-27), with R-450 and
        its expected failure;
-     - the four new expected-failure tests and rows 450 to 453;
+     - the four new expected-failure tests and R-450, R-451, R-452, R-453;
      - "The `testSystem` count rises by three and the compiler suite gains two `.test` files".
 
      Also remove "The `testSystem` count is unchanged (a rename)".
@@ -521,21 +521,21 @@ Rules for the whole round:
     `IntegerOverflow` under `walk`.
   - **What reaches it.** No test, demo or microGPT check.
   - **What happens now.** It lands under your rule for reversible stops (`POSITIONS.md:120`), with
-    row 450 and a gated expected failure.
+    R-450 and a gated expected failure.
   - **The alternative, not taken.** Reorder the three bodies in this rung now, keeping the checked
     operators, as you decided for the strided distance. That costs an edit to the library outside
     the rung's files, and a re-run of the three-pass comparison and the logging pass.
   - **The judge's reason.** The batch record says the library is not this rung's and the site is
     reported. The fix is one small library step whose shape you already decided.
 - **Four new expected-failure tests, outside the rung's named files.**
-  - **What they are.** Three under `walk` (rows 450 to 452) and one compiled pair (row 453). The
+  - **What they are.** Three under `walk` (R-450, R-451, R-452) and one compiled pair (R-453). The
     `testSystem` count rises by three, and the compiler suite gains two `.test` files.
   - **Why they are there.** The prefix's home rule requires them. They are reversible and listed.
 - **A judge's reading, not a decision under silence.** The skeptic called numeral-only arithmetic
   silent in the specification. `constant.tex:44-51` and `:123-133` make it a constant expression
-  with its exact value. So the compiled path's run-time `Not in range` error is row 325 measured
+  with its exact value. So the compiled path's run-time `Not in range` error is R-325 measured
   again, and gets a note, not a new row.
 - **Carried from the worker, unchanged.**
-  - Provisional row 449: `HeapShakedown`'s timing is rational on the flat library, and the demo
+  - Provisional R-449: `HeapShakedown`'s timing is rational on the flat library, and the demo
     stops at `:128`.
   - No ledger row for the seventeen run-to-run files, as rungs D and F judged them.

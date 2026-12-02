@@ -17,25 +17,25 @@ Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` (the core), and `expl
 - With generics, I would judge exclusion over the whole parameter tuple: a generic type named at the same position in both forces equal static arguments; if exclusion then needs a parameter that nothing ties, both paths refuse the pair.
 - I would never rely on declaration order for choice, and never take walk's load check as the verdict either way; I would look the case up in `interpreter.md`, "What walk checks", before changing code to satisfy walk.
 - I would treat two functional methods with equal parameter types as duplicates wherever `self` stands; never put an abstract and a concrete method with equal types in one trait; and redeclare in the object a functional method whose abstract comes from one trait and body from another (Scala accepts that, Fortress does not).
-- When a program's trait declares its own functional `+`, `-`, `MIN` or `MAX`, I would add `excludes { Number }` (or `excludes { HasRank }` if the trait extends `Number`), or put the operator in an object. Otherwise walk refuses at load with "fails the Meet Rule", even though the checker accepts it (row 918).
+- When a program's trait declares its own functional `+`, `-`, `MIN` or `MAX`, I would add `excludes { Number }` (or `excludes { HasRank }` if the trait extends `Number`), or put the operator in an object. Otherwise walk refuses at load with "fails the Meet Rule", even though the checker accepts it (R-918).
 
 ### Traits and objects (lines 26-64)
 
-- I would never let a type extend two instantiations of one generic trait (the checker refuses it, walk runs it), and not copy the specification's "Not allowed" examples. Under walk I would not overload on two instantiations of one trait (row 416).
+- I would never let a type extend two instantiations of one generic trait (the checker refuses it, walk runs it), and not copy the specification's "Not allowed" examples. Under walk I would not overload on two instantiations of one trait (R-416).
 - I would read `comprises` as a statement about values, and accept several declarations that jointly cover a meet.
 - **`override`**: I would write `override` only when my parameter types are strictly wider than the inherited ones. To replace a method at the same types I would redeclare it without `override`; a Java-style `override` overrides nothing and both paths refuse it (under walk, in the library it stops every program). This is the rule I would most likely get wrong from training.
-- For an object implementing an abstract method, I would give bodies that together cover the abstract's parameter types, and prefer one body at those types where static parameters take part (the checker refuses a multi-body cover there, row 725; walk skips the check for generic objects, row 665).
-- Self-typed traits: inside one, `self` is `T[\X\]` met with `X`, so I return `self` at `X` without a cast, and I never declare a type extending `T[\A\]` that is not an `A`. In compiled code I would avoid a `typecase` returning `self` in one arm and another value in the other, binding `do r: X = self; r end` instead (row 1070). Before a compiled program relies on a body of `T` calling a method on an `X` in a generic object that lists `T` first, I would write a compiled test (row 1052). Where an object redeclares an abstract dotted method of `T` at the same parameter types, I would keep `T`'s return type (row 1094), or use getters for a method without parameters.
-- `Index`: I would index with `ZZ32` or tuples of `Index` types only (`ZZ64` is no `Index`, `()` is none, `Range` excludes it), write `I extends Index` in generics checked against the interpreter's library, and pass a tuple expression at an `I extends Index` parameter rather than at `Index` (row 805). I would not give a function over `Index` and one over a tuple of `Index` types without a cover of their meet.
-- Ordering: I would compare tuples only where every element type extends `StandardPartialOrder`, not mix number types at one position under walk (row 511), and not sort a list of `RR64` on the compiled path (P-154).
-- Equality: I would expect `=` on a type without its own `=` to be `SEQV`: strings by identity, floats by bits, value objects field by field. So I would give every value object with a string field its own `=`, never compare tuples of four or more by `=` (row 923), and never use `EQV`/`≡` on non-booleans.
+- For an object implementing an abstract method, I would give bodies that together cover the abstract's parameter types, and prefer one body at those types where static parameters take part (the checker refuses a multi-body cover there, R-725; walk skips the check for generic objects, R-665).
+- Self-typed traits: inside one, `self` is `T[\X\]` met with `X`, so I return `self` at `X` without a cast, and I never declare a type extending `T[\A\]` that is not an `A`. In compiled code I would avoid a `typecase` returning `self` in one arm and another value in the other, binding `do r: X = self; r end` instead (R-1070). Before a compiled program relies on a body of `T` calling a method on an `X` in a generic object that lists `T` first, I would write a compiled test (R-1052). Where an object redeclares an abstract dotted method of `T` at the same parameter types, I would keep `T`'s return type (R-1094), or use getters for a method without parameters.
+- `Index`: I would index with `ZZ32` or tuples of `Index` types only (`ZZ64` is no `Index`, `()` is none, `Range` excludes it), write `I extends Index` in generics checked against the interpreter's library, and pass a tuple expression at an `I extends Index` parameter rather than at `Index` (R-805). I would not give a function over `Index` and one over a tuple of `Index` types without a cover of their meet.
+- Ordering: I would compare tuples only where every element type extends `StandardPartialOrder`, not mix number types at one position under walk (R-511), and not sort a list of `RR64` on the compiled path (P-154).
+- Equality: I would expect `=` on a type without its own `=` to be `SEQV`: strings by identity, floats by bits, value objects field by field. So I would give every value object with a string field its own `=`, never compare tuples of four or more by `=` (R-923), and never use `EQV`/`≡` on non-booleans.
 
 ### Static parameters, `where` clauses and sizes (lines 66-85)
 
 - I would expect an unfixed type parameter to take its bound (not `Nothing`), and under walk a self-bounded one to be `OPEN`; I would remember the three cases where walk still gives `Bottom`.
-- I would write the static arguments of a generic call nested as another call's argument (`mk[\ZZ64\]()`), since walk gives it no expected type (row 705).
-- I would use only the three built `where` forms, knowing any other `extends ... where` is silently unconditional, that walk and the compiled runtime do not enforce conditions (rows 774, 777), and that a compiled call of a function whose own clause introduces a variable such as `where [\nat n\]` dies at run time (row 867).
-- I would compare sizes only by written form after numeral arithmetic, keep size exponents in 0..4096, and keep `reflect`/`NatParam` out of compiled code (row 307), also after the switch-over.
+- I would write the static arguments of a generic call nested as another call's argument (`mk[\ZZ64\]()`), since walk gives it no expected type (R-705).
+- I would use only the three built `where` forms, knowing any other `extends ... where` is silently unconditional, that walk and the compiled runtime do not enforce conditions (R-774, R-777), and that a compiled call of a function whose own clause introduces a variable such as `where [\nat n\]` dies at run time (R-867).
+- I would compare sizes only by written form after numeral arithmetic, keep size exponents in 0..4096, and keep `reflect`/`NatParam` out of compiled code (R-307), also after the switch-over.
 
 ### Numbers (lines 87-116)
 
@@ -44,14 +44,14 @@ Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` (the core), and `expl
 - I would bind a numeral at a typed place to get exact conversion (`q: QQ = 0.1` is 1/10), knowing an untyped binding fixes the default (`x = 0.1` is an `RR64` for good) and that a `nat`/`int` parameter used as a value is a `ZZ32`.
 - For my own number type I would declare a numeral coercion generic over `NaturalNumeral[\n, r, v\]` (and `RadixPointNumeral[\n, m, r, v\]`), bound it with `where`, and under walk convert with `v.asZZ32`; I would know its body runs once per written place (compiled: at class load), and that negative constants need my type's prefix `-`.
 - In a test of run-time arithmetic or concatenation I would always use a typed variable operand, because expressions of numerals alone (and `||` of string literals) fold before the checker.
-- I would not rely on walk converting at a return type (row 387) or between arrow types (row 1083); I would expect promotion at the narrowest common coercion target, "Ambiguous coercion" where coercions tie, and a numeral to pick a strictly more specific declaration that its coercion reaches.
+- I would not rely on walk converting at a return type (R-387) or between arrow types (R-1083); I would expect promotion at the narrowest common coercion target, "Ambiguous coercion" where coercions tie, and a numeral to pick a strictly more specific declaration that its coercion reaches.
 - I would convert integers with checked getters (`asZZ32` ...) where overflow must raise, and with `narrow`/`widen`/`signed`/`unsigned`/`big` only where I want low bits; for a `ZZ`, only `big` and the getters exist.
 - I would write `asFloat(x)` (not `x.asRR64`) under the one library, never call arithmetic on a `T extends Number` (declare per type instead), and never compare a `ZZ64` with an `RR64` by `=`, which silently answers `false`.
 - I would write `2.0^(-1)` or a `QQ` base for negative exponents, expect `/` on integers to give a `QQ`, and truncate with `DIV`.
 
 ### Reductions and comprehensions (lines 118-130)
 
-- I would write the static argument of `SUM`, `PROD`, `BIG MAX`, `BIG MIN` in any program meant for both paths, at least at a method's return type, a field, a top-level variable and an assignment (row 1008), and both arguments of `BIG MIN_MAX` (row 1007).
+- I would write the static argument of `SUM`, `PROD`, `BIG MAX`, `BIG MIN` in any program meant for both paths, at least at a method's return type, a field, a top-level variable and an assignment (R-1008), and both arguments of `BIG MIN_MAX` (R-1007).
 - When declaring my own reduction without an identity I would type `simpleJoin` at `R`, never `Any` or untyped, and not copy the team's tests.
 
 ### Implementation limits (lines 132-136)
@@ -60,7 +60,7 @@ Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` (the core), and `expl
 
 ## 2. Passages that send a worker wrong, read two ways, or use a term the core does not give
 
-1. **Lines 7 with 64, 110, 114: a sentence with both markers.** Line 7 sorts sentences into "cites a row" (write an `XXX` or plain test) and "opens Until the switch-over" (a prelude limit, do not fix). Lines 64 (row 908), 110 (row 349) and 114 (rows 441, 523) open "Until the switch-over" and cite rows. A worker cannot tell whether to write a test against the prelude's behaviour or leave it alone. Confidence: high. Fix: say that "Until the switch-over" wins and the row only records it, or drop the rows from those sentences.
+1. **Lines 7 with 64, 110, 114: a sentence with both markers.** Line 7 sorts sentences into "cites a row" (write an `XXX` or plain test) and "opens Until the switch-over" (a prelude limit, do not fix). Lines 64 (R-908), 110 (R-349) and 114 (R-441, R-523) open "Until the switch-over" and cite rows. A worker cannot tell whether to write a test against the prelude's behaviour or leave it alone. Confidence: high. Fix: say that "Until the switch-over" wins and the row only records it, or drop the rows from those sentences.
 
 2. **Line 7 with 81, 85, 89: departures with no marker.** Line 5 says to build on a sentence without a P-N as settled. Line 81 ("The code generator accepts a declaration's own `where` clause but emits no code for it, so the compiled runtime does not check it"), line 89 ("The compiler's prelude declares no `QQ`") and line 85 ("Such a call runs only under walk, also after the switch-over") are departures or limits with neither a row nor "Until the switch-over". Read literally, line 81 is a settled fact to build on, not a gap. Confidence: medium.
 
@@ -72,11 +72,11 @@ Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` (the core), and `expl
 
 6. **Line 5: "Most rules follow the team's later type papers (`Papers/`) over the specification's early text (P-26; `exploring.md`)."** Reads either as a description of how the existing rules were made or as a precedence a worker may apply to a new conflict. The core says a conflict with no curator decision sends the worker to exploring. Confidence: medium. Fix: say whether P-26 itself settles future paper-versus-specification conflicts.
 
-7. **Lines 57-64: "`SEQV` follows the specification on both paths".** Line 64 then says the compiler's library's `≣` compares strings and four number types by `=`, not by identity or bits (row 908). "Both paths" holds only with the interpreter's library on the compiled path. A worker compiling against the prelude would expect identity on strings. Confidence: medium.
+7. **Lines 57-64: "`SEQV` follows the specification on both paths".** Line 64 then says the compiler's library's `≣` compares strings and four number types by `=`, not by identity or bits (R-908). "Both paths" holds only with the interpreter's library on the compiled path. A worker compiling against the prelude would expect identity on strings. Confidence: medium.
 
 8. **Line 99: "Under walk, write `Byte(v.asZZ32)`".** The sentence before says walk, the checker and the code generator all read `v` as a `ZZ`. Then `Byte(v)` should fail the checker too, and the workaround is for both paths, but the text limits it to walk. In the same passage, "A numeral whose number does not fit there is refused statically" mixes the numeral at the use site with the static argument in the body. Confidence: medium.
 
-9. **Line 43: four references with two readings.** "Declare the object's method at `T`'s return type, with the object's type for `X`" (the object's own type as return type, or `T[\Obj\]`?); "which the rule accepts" (which rule: overriding, or the overloading rules?); "Walk reads `self` in the same way" (as the checker's overloading rules, `T[\X\]`, or as its exclusion test, the meet?); "refuses the valid pair (row 999)" (which pair?). Confidence: medium.
+9. **Line 43: four references with two readings.** "Declare the object's method at `T`'s return type, with the object's type for `X`" (the object's own type as return type, or `T[\Obj\]`?); "which the rule accepts" (which rule: overriding, or the overloading rules?); "Walk reads `self` in the same way" (as the checker's overloading rules, `T[\X\]`, or as its exclusion test, the meet?); "refuses the valid pair (R-999)" (which pair?). Confidence: medium.
 
 10. **Line 15: "Otherwise it compares the instances that the call makes."** Does "otherwise" cover equal domains as well as overlapping ones, and does walk then pick the more specific instance, or refuse? Confidence: medium.
 
@@ -96,7 +96,7 @@ Read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` (the core), and `expl
 
 18. **Terms not in the core or used before their definition.** "self-typed" at line 32, defined at 36. "Count stage" (48) is used, but not defined, in the core too. `0#n` (120) is not given (n elements from 0, or 0 to n?). What an `XXX` test does (an expected failure) is only named in the core's description. "Instance" (11, 15) is used for "instantiation", the core's word. Confidence: low.
 
-19. **Line 105, row 1016: "as `a = 0` for `a: Any`".** The outcome is not stated, so the worker cannot recognise the departure or test it. Confidence: low.
+19. **Line 105, R-1016: "as `a = 0` for `a: Any`".** The outcome is not stated, so the worker cannot recognise the departure or test it. Confidence: low.
 
 20. **Line 19: "So the checker refuses `f(self, y: S)` beside `f(x: S, self)`".** Walk's verdict is not given and no row is cited, so a worker cannot tell whether walk agrees or departs. Confidence: low.
 
@@ -108,14 +108,14 @@ The file holds no repair history in the strict sense: no passage says what was f
 
 1. **Line 43:** "By this reading of the exclusion test, the library's generic `+` and `-` between an array and a number are valid beside `AdditiveGroup`'s own." This justifies library code and gives the worker nothing to do.
 2. **Line 93:** "The compiler's prelude follows the same design (P-37)." No action follows, before or after the switch-over.
-3. **Line 32:** "The code generator refuses some forms where static parameters take part (`compiler.md`, row 1106)." It names no form, so it is only a pointer.
-4. **Line 30:** "At load, walk checks extenders only against the clauses of the program's main component (row 551)." No action is stated. It would earn its place only as "walk's acceptance does not show that a library's `comprises` clause holds".
-5. **Line 68:** the `OPEN`/`pick((1, 2))` example (row 663). A narrow walk dispatch case; it belongs in `interpreter.md`.
-6. **Line 83:** "The class loader computes a size without checking its kind, and stops on a negative exponent with a Java exception (row 675)." The action (no negative size exponents) already follows from walk refusing them.
+3. **Line 32:** "The code generator refuses some forms where static parameters take part (`compiler.md`, R-1106)." It names no form, so it is only a pointer.
+4. **Line 30:** "At load, walk checks extenders only against the clauses of the program's main component (R-551)." No action is stated. It would earn its place only as "walk's acceptance does not show that a library's `comprises` clause holds".
+5. **Line 68:** the `OPEN`/`pick((1, 2))` example (R-663). A narrow walk dispatch case; it belongs in `interpreter.md`.
+6. **Line 83:** "The class loader computes a size without checking its kind, and stops on a negative exponent with a Java exception (R-675)." The action (no negative size exponents) already follows from walk refusing them.
 7. **Line 91:** the second half, from "In a tuple arm ..." to the checker's "unreachable" message. These are observations. The one action, "check every name in a tuple arm, since a misspelt type there matches anything under walk", is not written.
-8. **Lines 110 and 114:** the inventory of the prelude's getters and powers, including "At a base of 0 it throws a Java exception that no `catch` sees (rows 441, 523)". By line 7 the worker must not fix these. They change an action only for a program compiled against the prelude, which the file never says a worker writes (section 2, item 3). If workers target the one library, these belong in `compiler.md`.
-9. **Line 124:** the walk departures for rows 717 and 436 ("a written static argument that is not a number type ends an empty `SUM` in `CastError`"). Narrow; row 716 (empty `SUM` gives integer 0) is the only one a model-program worker is likely to meet.
-10. **Line 105, row 1016:** with no outcome stated (section 2, item 19), it changes nothing as written.
+8. **Lines 110 and 114:** the inventory of the prelude's getters and powers, including "At a base of 0 it throws a Java exception that no `catch` sees (R-441, R-523)". By line 7 the worker must not fix these. They change an action only for a program compiled against the prelude, which the file never says a worker writes (section 2, item 3). If workers target the one library, these belong in `compiler.md`.
+9. **Line 124:** the walk departures for R-717 and R-436 ("a written static argument that is not a number type ends an empty `SUM` in `CastError`"). Narrow; R-716 (empty `SUM` gives integer 0) is the only one a model-program worker is likely to meet.
+10. **Line 105, R-1016:** with no outcome stated (section 2, item 19), it changes nothing as written.
 11. **Line 134:** "Walk will run the checker only after the switch-over (P-12)." A plan, with no action today. The core already says walk switches the checker off.
 12. **Line 5:** "Where a rule changed the specification, Appendix I keeps the original text (`specification.md`)." It belongs in `specification.md`. The definition of "Working Draft" in the same line is needed, since lines 11, 28 and 50 use it.
 

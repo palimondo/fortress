@@ -32,7 +32,7 @@ No changed section holds repair history. The removals take text out and leave no
 - Kind: a term not defined where it is used.
 - Problem: the worker meets "value parameter" one sentence before its definition, and the condition comes after a long clause on the effect, so it reads the sentence twice to find when the trap applies.
 - Confidence: low.
-- Fix: restate the bullet, the definition and the condition first: "- A clean link does not prove that every call has its method. A value parameter is a parameter of an object's constructor, and also a field. The export check compares no value parameter's name. So where the component that exports an object names a value parameter otherwise than the api, as `object Np(z: ZZ32)` for the api's `object Np(a: ZZ32)`, a read of the parameter from a component that imports the api, as `Np(3).a`, dies at run time with `NoSuchMethodError` (ledger row 839). Give each value parameter the api's name."
+- Fix: restate the bullet, the definition and the condition first: "- A clean link does not prove that every call has its method. A value parameter is a parameter of an object's constructor, and also a field. The export check compares no value parameter's name. So where the component that exports an object names a value parameter otherwise than the api, as `object Np(z: ZZ32)` for the api's `object Np(a: ZZ32)`, a read of the parameter from a component that imports the api, as `Np(3).a`, dies at run time with `NoSuchMethodError` (ledger R-839). Give each value parameter the api's name."
 
 ### `references/interpreter.md`
 
@@ -48,16 +48,16 @@ No changed section holds repair history. The removals take text out and leave no
 - Kind: a sentence that reads two ways.
 - Problem: `never` calls itself without end, so "runs" reads as "a call of it runs"; a worker that calls it in a test gets a run that never ends, while the point is that the declaration loads because its body returns no numeral.
 - Confidence: medium.
-- Fix: restate: "So walk loads `never(x: ZZ32): NaturalNumeral[\1, 10, 3\] = never(x)`, whose body returns no value (ledger row 1124)."
+- Fix: restate: "So walk loads `never(x: ZZ32): NaturalNumeral[\1, 10, 3\] = never(x)`, whose body returns no value (ledger R-1124)."
 
 ### `references/revival-changes.md`
 
 **F4. Line 15.**
-- Passage: "In a departure, of two generic dotted methods of one name that differ only in their bounds, it keeps the first that it meets (row 1125)."
+- Passage: "In a departure, of two generic dotted methods of one name that differ only in their bounds, it keeps the first that it meets (R-1125)."
 - Kind: a sentence that reads two ways.
 - Problem: "the first that it meets" names no order, right after the bold rule that walk never chooses by the order of the declarations; "keeps" can mean that walk drops the other at load or that it runs the first at each call; "their bounds" does not say that these are the bounds of the methods' static parameters, with the same parameter types.
 - Confidence: high.
-- Fix: restate, with an example and the order: "Walk departs at two generic dotted methods of one name with the same parameter types, whose static parameters differ only in their bounds, as `m[\T extends Shape\](x: T)` beside `m[\T extends Round\](x: T)`: at every call it runs <the one that the source declares first, or the true order> (row 1125)."
+- Fix: restate, with an example and the order: "Walk departs at two generic dotted methods of one name with the same parameter types, whose static parameters differ only in their bounds, as `m[\T extends Shape\](x: T)` beside `m[\T extends Round\](x: T)`: at every call it runs <the one that the source declares first, or the true order> (R-1125)."
 
 **F5. Line 15.**
 - Passage: the same sentence.
@@ -113,7 +113,7 @@ No changed section holds repair history. The removals take text out and leave no
 ## 5. The gotchas
 
 - A worker that writes two generic dotted methods of one name, differing only in their bounds, gets the first one under walk, not the more specific one, and is given no workaround (`revival-changes.md`, line 15).
-- A worker that calls `never` to show the case of row 1124 gets a run that never ends (`interpreter.md`, line 29).
+- A worker that calls `never` to show the case of R-1124 gets a run that never ends (`interpreter.md`, line 29).
 - A worker that compiles with `FORTRESS_LIBRARY=one` in a newly seeded worktree gets a failed run, with no step to fill `caches-one` (`worktrees.md`, line 36).
 - A worker that writes `EQV` or `NEQV` in a compiled program against the prelude cannot tell whether the prelude declares them (`revival-changes.md`, line 57).
 

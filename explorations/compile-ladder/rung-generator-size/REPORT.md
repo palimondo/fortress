@@ -1,6 +1,6 @@
-# Rung G of climb batch 13: a generator's size and index (row 629, item 45 at ways 1, 3 and 6)
+# Rung G of climb batch 13: a generator's size and index (R-629, item 45 at ways 1, 3 and 6)
 
-- problem: the nine sites of row 629 in the landed per-site list, `explorations/compile-ladder/gate/distance-sites.tsv:81-85` (shape A, `|_|` on a `Generator`), `:94`, `:132`, `:133` (shape B, `cond`'s size) and `:108` (shape C, the default pairs); the walk stops of `|g|` on a filter and of `cond` on a filter and on an array indexed from 5 (section 2)
+- problem: the nine sites of R-629 in the landed per-site list, `explorations/compile-ladder/gate/distance-sites.tsv:81-85` (shape A, `|_|` on a `Generator`), `:94`, `:132`, `:133` (shape B, `cond`'s size) and `:108` (shape C, the default pairs); the walk stops of `|g|` on a filter and of `cond` on a filter and on an array indexed from 5 (section 2)
 - spec: `Specification/advanced/parallelism-locality/defining-generators.tex:22-25`, "An instance of Generator[\E\] only needs to define the generate method"
 - precedent: `Generator`'s `opr IN`, a naive O(n) default (`Library/FortressLibrary.fss:1238`, `.fsi:826-828` at the base); Generator2's fused relational reduction (`Library/Generator2.fss:207-229`) with the component's own `Maybe` join (`StringJoinReduction.join`, `Library/FortressLibrary.fss:4290-4300` at the base); `SimpleMappedIndexed` (`Library/FortressLibrary.fss:3600-3618` at the base) and the api's way to write a range subscript, `(bounds())[r]` (`Library/FortressLibrary.fsi:1291-1297` at the base)
 - deviation: the pairs' range subscript maps the narrowed bounds, `self.g.bounds[r].map(...)`, not the brief's `SimpleIndexValuePairs(g[r])`, which would number a slice's pairs from 0 (decision 1; `Library/FortressLibrary.fss:3631-3632`); the meet test is the component's nested `Maybe` binding, not Generator2's `typecase` on the pair, and `takeleft`/`takeright` are `if h1.holds then h1 else h2 end` and its mirror, written in place (decision 2; `Library/FortressLibrary.fss:4676-4682`); `GeneratorSize` asserts the cross of two ranges among the passing-before cases, since it answers 12 on the base, and takes its failing crosses and naive `seq` from unsized generators (decision 6; `ProjectFortress/tests/GeneratorSize.fss:35-40`, `:46`)
@@ -12,12 +12,12 @@ Branch `wip/rung-generator-size`, base `a1a75716a`. Commits: the tests `24a924bc
 
 ## 1. What changed, and why
 
-The answer followed: item 45 is not answered, and the rung builds it at the default of `explorations/reviews/generator-size-judgement.md`, ways 1, 3 and 6, on the curator's standing go, listed for his review. All nine sites of row 629 are gone and no site came. The distance falls 153 to 143 on this tree: the nine, and one site of row 488's run-to-run variation. The count stays 1 (section 3).
+The answer followed: item 45 is not answered, and the rung builds it at the default of `explorations/reviews/generator-size-judgement.md`, ways 1, 3 and 6, on the curator's standing go, listed for his review. All nine sites of R-629 are gone and no site came. The distance falls 153 to 143 on this tree: the nine, and one site of R-488's run-to-run variation. The count stays 1 (section 3).
 
 ### 1.1 Shape A: `Generator` gains a counted `opr |self|` (5 sites)
 
 - The api declares `opr |self| : ZZ32` after `opr IN`, with a comment in `opr IN`'s words: "By default this is implemented using the naive $O(n)$ algorithm, which runs the generator; a generator that knows its size overrides it." (`Library/FortressLibrary.fsi:829-833`).
-- The component's default counts by `mapReduce` over `generate`: `self.mapReduce[\ZZ32\](fn (_:E):ZZ32 => 1, fn (a:ZZ32, b:ZZ32):ZZ32 => a + b, 0)` (`Library/FortressLibrary.fss:1239-1242`). It uses `mapReduce`, not `SUM`, so that the body does not meet row 425's rewriting of a reduction by its element type.
+- The component's default counts by `mapReduce` over `generate`: `self.mapReduce[\ZZ32\](fn (_:E):ZZ32 => 1, fn (a:ZZ32, b:ZZ32):ZZ32 => a + b, 0)` (`Library/FortressLibrary.fss:1239-1242`). It uses `mapReduce`, not `SUM`, so that the body does not meet R-425's rewriting of a reduction by its element type.
 - The five bodies stay as written: `DelegatedIndexed`'s `|self.indices|` (`:1965`), `PairGenerator`'s `|self.e| |self.f|` (`:3739`), and `NaiveSeqGenerator`'s `size` and `|self|` (`:3817`, `:3819`). Each now types, since `|_|` applies to a `Generator`.
 - A type with its own `|self|` keeps it, because dispatch picks the most specific declaration. `GeneratorSize`'s `Claimed` declares `|self| = 99` over three elements, and answers 99 before and after.
 - This is the one new api declaration. Its precedent line is `opr IN`'s (`Library/FortressLibrary.fss:1238`, `.fsi:826-828` at the base), the derived default of the same trait, for the curator to judge (`explorations/coordinator/process-engineering/library-extension-rule-archaeology.md`, section 5, point 4).
@@ -94,7 +94,7 @@ The interpreter suite ran once, after the last edit, at `af2127f5d` (`ant testSy
 
 Before: batch 12's landed tables (`explorations/compile-ladder/climb-batch-12/gate/checker-count.txt`, `distance.txt`) and the per-site list (`explorations/compile-ladder/gate/distance-sites.tsv`). After: one run each on the final code, `af2127f5d`.
 
-The count, `explorations/coordinator/tools/checker-count/run.sh tmp/rung-generator-size/checker-count-postedit.txt tmp/rung-generator-size/cc-post`, ran at 19:24:54Z. `diff` against the landed table prints nothing: `#total 1`, `#locations 2`, `FortressLibrary 2` (`isLeftZero`, row 582), every other api 0. So `Indexed`'s api line `abstract opr |self|` (`Library/FortressLibrary.fsi:1288`), now under a concrete inherited declaration, draws nothing, and the line keeps `abstract`.
+The count, `explorations/coordinator/tools/checker-count/run.sh tmp/rung-generator-size/checker-count-postedit.txt tmp/rung-generator-size/cc-post`, ran at 19:24:54Z. `diff` against the landed table prints nothing: `#total 1`, `#locations 2`, `FortressLibrary 2` (`isLeftZero`, R-582), every other api 0. So `Indexed`'s api line `abstract opr |self|` (`Library/FortressLibrary.fsi:1288`), now under a concrete inherited declaration, draws nothing, and the line keeps `abstract`.
 
 The distance, `explorations/coordinator/tools/distance/run.sh tmp/rung-generator-size/distance-postedit.txt tmp/rung-generator-size/dist-post`, ran from 19:27:53Z for 1,259 s on one core. `explorations/coordinator/tools/distance/compare.sh explorations/compile-ladder/climb-batch-12/gate/distance.txt tmp/rung-generator-size/distance-postedit.txt` prints:
 
@@ -111,7 +111,7 @@ The distance, `explorations/coordinator/tools/distance/run.sh tmp/rung-generator
         crash new    decl	TraitDecl FortressLibrary.fss:2495:1-2609:2	TypeError	FortressLibrary.fss:2504:9: Missing parameter type for i
         crash new    decl	FnDecl FortressLibrary.fss:1306:1-1310:4	TypeError	FortressLibrary.fss:1308:10: Missing parameter type for i
 
-The three crash rows are the same three declarations, four lines lower below `Generator`'s new lines. The class moves are row 577's stale ranges.
+The three crash rows are the same three declarations, four lines lower below `Generator`'s new lines. The class moves are R-577's stale ranges.
 
 By site, the run's `errors.tsv` is read against the per-site list. Every line of the two edited files is mapped back to the base through `git diff -U0 a1a75716a -- Library/FortressLibrary.fss Library/FortressLibrary.fsi`:
 
@@ -130,7 +130,7 @@ By site, the run's `errors.tsv` is read against the per-site list. Every line of
 | `:4` | `FortressLibrary.fss:12` | the export error's 44 unmatched declarations | — | same |
 
 - The export error's text differs only in its positions, shifted by the new lines, and in the order in which it lists the same 44 declarations, a set.
-- `BIG LEXICO`'s body is a declaration the rung does not touch. Its loss is row 488's run-to-run variation, as in batch 12's rung R.
+- `BIG LEXICO`'s body is a declaration the rung does not touch. Its loss is R-488's run-to-run variation, as in batch 12's rung R.
 - No new site: none for `|_|`, none at `Indexed`'s api line, none in `SimpleIndexValuePairs` or in the new `cond`.
 - The five families that declare `indexValuePairs` as `Generator` did not move: `List` stays 5 and `RangeInternals` 0. `PureList` and `Sparse` are not among the stage's twelve components.
 
@@ -271,15 +271,15 @@ What it costs, by reading (POSITIONS, "Interpreter performance is irrelevant."):
    - Generator2's `typecase (l1,h2) of (l1':Just[\E\], h2':Just[\E\]) => ...`, the precedent's own spelling; among the component's checked bodies, only `__bigOperator2` uses a tuple `typecase`.
    - `takeleft` and `takeright` as overloads on `Nothing[\T\]`, Generator2's spelling. `FortressLibrary` cannot import them, and they would add two top-level overloads to the prelude.
 3. **`cond` calls `generate` with a `MapReduceReduction`**, as the brief and Generator2 do. Not taken: `target().mapReduce(...)`, the same reduction through the derived method.
-4. **The default `|self|` counts with `mapReduce`**, as the brief writes it. Not taken: `SUM[\ZZ32\][_ <- self] 1`, which meets row 425; `generate` with `SumReduction[\ZZ32\]`, the same count spelled through a reduction object.
+4. **The default `|self|` counts with `mapReduce`**, as the brief writes it. Not taken: `SUM[\ZZ32\][_ <- self] 1`, which meets R-425; `generate` with `SumReduction[\ZZ32\]`, the same count spelled through a reduction object.
 5. **`SimpleIndexValuePairs` follows `SimpleMappedIndexed`'s form**: a parameter `g0` and a getter `g`, `bounds` at the api's `CompactFullRange[\I\]`, no `size` getter (`Indexed`'s is `|self|`), and no own `reverse`, `ivmap` or `map`. Not taken: the brief's parameter name `g` without a getter; `SimpleMappedIndexed`'s wider `bounds(): Range[\I\]`.
 6. **`GeneratorSize`'s cases.**
    - The brief lists the cross of two ranges among the cases that stop walk on the base. It answers 12 there (`|(0#3).cross(0#4)|`, by `PairGenerator`'s body, since a range has a size), so it is asserted among the passing-before cases.
    - The failing crosses are a filter crossed with `0#3` and with itself: the product, by `PairGenerator`'s own body.
    - A naive `seq` of a filter cannot be built, because `FilterGenerator.seq` answers `SimpleSeqFilterGenerator` (`Library/FortressLibrary.fss:3642` at the base). So the test takes a naive `seq` of a generator that defines only `generate`, and the sequential filter separately.
    - `Claimed` is added to show that a type's own size wins over the count.
-7. **The relational predicate's value is read through `if _ <- c then`**, the binding the `if` chapter requires for a `Condition` (`Specification/basic/expressions/if.tex:49-54`). A plain `if c then` takes the `else` branch under walk whatever `c` holds (row 673, section 10).
-8. **Row 673 is a ledger row, its `XXX` test owed**: the brief's files name three tests. Not taken: a fourth test file.
+7. **The relational predicate's value is read through `if _ <- c then`**, the binding the `if` chapter requires for a `Condition` (`Specification/basic/expressions/if.tex:49-54`). A plain `if c then` takes the `else` branch under walk whatever `c` holds (R-673, section 10).
+8. **R-673 is a ledger row, its `XXX` test owed**: the brief's files name three tests. Not taken: a fourth test file.
 
 No decision of the curator's is reversed or bent; item 45 is built at the record's default, listed for his review.
 
@@ -287,9 +287,9 @@ No decision of the curator's is reversed or bent; item 45 is built at the record
 
 **Home 1, repaired, with an assertion in a plain test:**
 
-- row 629, shape A: `GeneratorSize.fss`, and the distance stage (five sites gone);
-- row 629, shape B: `RelationalPredicateTargets.fss`, and the distance stage (three sites gone);
-- row 629, shape C: the distance stage (one site gone), with `IndexValuePairsDefault.fss` for the values kept.
+- R-629, shape A: `GeneratorSize.fss`, and the distance stage (five sites gone);
+- R-629, shape B: `RelationalPredicateTargets.fss`, and the distance stage (three sites gone);
+- R-629, shape C: the distance stage (one site gone), with `IndexValuePairsDefault.fss` for the values kept.
 
 The row closes at the gather by the landed commit and `GeneratorSize`.
 
@@ -299,13 +299,13 @@ The row closes at the gather by the landed commit and `GeneratorSize`.
 - The compiled checker refuses it: "Filter expressions in generator clauses must have type Boolean, but O had type O."
 - The specification settles it: without a binding, the clause "must be an expression of type Boolean" (`Specification/basic/expressions/if.tex:49-54`).
 - Its home is an `XXX` walk test with a `.test` naming the refusal. The rung's files name three tests, so the row is the record, reproducer `none`, with the command and its output in its notes.
-- Skeptic's correction: the skeptic wrote that home, `ProjectFortress/tests/XXXIfClauseObjectWalk.fss` and its `.test` (`fc4e8e6ad`), and added row 674, the api's advice `(bounds())[r]` reading positions, with its home-3 test `RangeSubscriptPositions.fss`.
+- Skeptic's correction: the skeptic wrote that home, `ProjectFortress/tests/XXXIfClauseObjectWalk.fss` and its `.test` (`fc4e8e6ad`), and added R-674, the api's advice `(bounds())[r]` reading positions, with its home-3 test `RangeSubscriptPositions.fss`.
 
 **Notes, not repairs:**
 
-- row 488: `BIG LEXICO`'s body site (`Library/FortressLibrary.fss:130`) was lost in this run, with no edit of that declaration;
-- row 425: why the default counts with `mapReduce`;
-- row 577: the classes again.
+- R-488: `BIG LEXICO`'s body site (`Library/FortressLibrary.fss:130`) was lost in this run, with no edit of that declaration;
+- R-425: why the default counts with `mapReduce`;
+- R-577: the classes again.
 
 ## 11. Commands worked out
 
@@ -316,4 +316,4 @@ The row closes at the gather by the landed commit and `GeneratorSize`.
 
 - Item 45 (Q45) is built at its default, ways 1, 3 and 6. `Generator`'s counted `opr |self|` is the one new api declaration, shown its precedent line, `opr IN` (section 1.1). Under the judgement's alternative, ways 5, 3 and 6, the declaration is dropped, the three bodies and `DelegatedIndexed`'s api line are deleted, and `GeneratorSize`'s failing half changes.
 - The pairs' range subscript keeps each pair's index (decision 1), where the brief's example would renumber from 0, as `Set`'s and `PrefixSet`'s own pairs do. The record holds no decision on whether a slice of index-value pairs keeps its indices.
-- Row 673's `XXX` walk test (home 2) is owed by a later rung. (Skeptic's correction: written, `XXXIfClauseObjectWalk`.)
+- R-673's `XXX` walk test (home 2) is owed by a later rung. (Skeptic's correction: written, `XXXIfClauseObjectWalk`.)

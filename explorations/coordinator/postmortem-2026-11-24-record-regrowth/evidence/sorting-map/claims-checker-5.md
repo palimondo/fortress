@@ -14,18 +14,18 @@ Each claim reads: number, [kind], {subject}, sentence.
   3. [property] {the code generator: type assumptions} Where only some are, a call of an overloaded function or operator of its own component dispatches among the reachable declarations at or below the resolved one, on the other arguments' run-time types, as walk does.
   4. [detail] {the code generator: type assumptions} Such a call takes a direct call, the resolved dispatch method, or a dispatch method of its own in a class `<component>$asif@<span>`.
   5. [property] {the code generator: type assumptions} Elsewhere an assumption is the value at `T`.
-  6. [defect] {the code generator: type assumptions} The partial calls of a functional method, of an overloaded method on an assumed receiver, a dotted call with an assumed argument, and one whose dispatch would hold a functional method are refused (row 818).
-  7. [defect] {the code generator: type assumptions} A generic declaration at or below the resolved one, a generic method on an assumed receiver and an overloaded generic function are refused with messages of their own (row 818).
-  8. [defect] {walk: type assumptions} Under walk an assumption stays on a bound value (row 919), a tuple under one cannot be taken apart (row 920), and a generic method on an assumed receiver stops (row 922).
+  6. [defect] {the code generator: type assumptions} The partial calls of a functional method, of an overloaded method on an assumed receiver, a dotted call with an assumed argument, and one whose dispatch would hold a functional method are refused (R-818).
+  7. [defect] {the code generator: type assumptions} A generic declaration at or below the resolved one, a generic method on an assumed receiver and an overloaded generic function are refused with messages of their own (R-818).
+  8. [defect] {walk: type assumptions} Under walk an assumption stays on a bound value (R-919), a tuple under one cannot be taken apart (R-920), and a generic method on an assumed receiver stops (R-922).
   9. [property] {walk: type assumptions} Under walk an overloaded method on an assumed receiver runs.
   10. [detail] {the code generator: type assumptions} The source methods are `forAsIfExpr`, `assumedReceiverCall`, `assumedArgumentsCall`, `partiallyAssumedCall`, `membersUnderAssumptions`, `generateDispatchAmong`.
   11. [tests] {the code generator: type assumptions} `AsIfCallsCompiled`, `AsIfPartialCallCompiled`, `AsIfPartialDispatchCompiled`, `AsIfCallsWalk`, `AsIfOverloadedMethodWalk`.
   12. [pointer] Detail in `rung-partial-assumption/REPORT.md` and `rung-codegen-asif/REPORT.md`.
 - Overlaps:
   - 1-3, 5: F-391 ("a call at an assumption runs the trait's body, also over an object's override" [assumption]); F-34 ("`String`'s two calls with a type assumption at one argument" [assumption]); F-379 ("`asif` at one of the five is the identity" [asif]).
-  - 6-7: none found [row 818, partiallyAssumed].
-  - 8: none found [row 919, row 920, row 922].
-- Checks: all tests, files and methods found; rows 818, 919, 920, 922 NEGATIVE-VERIFIED and agree (scout 4). No stale finding.
+  - 6-7: none found [R-818, partiallyAssumed].
+  - 8: none found [R-919, R-920, R-922].
+- Checks: all tests, files and methods found; R-818, R-919, R-920, R-922 NEGATIVE-VERIFIED and agree (scout 4). No stale finding.
 - Shape: several subjects: the code generator: type assumptions; walk: type assumptions. Mostly property, with two defect claims.
 - Title: states which assumption forms compile and which stay refused; the body serves it, except claims 8-9, on walk, which the title does not name.
 
@@ -119,20 +119,20 @@ Each claim reads: number, [kind], {subject}, sentence.
   4. [property] {the compiled runtime: transactions} The compiled transaction keys an `FortressArrayStore` element by array and index (`TXReadSlot`, `TXWriteSlot`).
   5. [property] {the checker: walk-world type table} NamingCzar's walk-world table reads the two classes as the two traits.
   6. [property] {walk: own operations for helpers} Walk answers each `arrayOps` name with `ArrayOps$<name>` over private objects, an `AtomicArray` and a `double[]`, and refuses an unknown name at load.
-  7. [defect] {the library: array stores} A second initialisation is ignored in both arrays, on both paths (row 466).
+  7. [defect] {the library: array stores} A second initialisation is ignored in both arrays, on both paths (R-466).
   8. [property] {the library: array stores} The two RR64 stores write a second initialisation and answer `true`, as the old glue did.
   9. [pointer] The bindings leave glue classes; F-299 holds the count.
   10. [choice] {the repository: dead glue classes} A worker left the base's three array glue classes in the tree, named by no file (climb batch 28, rung A, decision 9).
   11. [tests] {the library: array stores} `ArrayStoreWalk`, `ArrayStoreRR64Walk`, `ArrayInitOnceWalk`, `ArrayOpsMisspeltWalk`, `ArrayStoreJUTest`.
   12. [pointer] Detail in `rung-array-store/REPORT.md`.
 - Overlaps:
-  - 1, 3: F-140 (`makeJavaArrayStore`, row 527 [JavaArrayStore]); F-32, F-299 (`arrayOps` helpers and their 7 [arrayOps]).
+  - 1, 3: F-140 (`makeJavaArrayStore`, R-527 [JavaArrayStore]); F-32, F-299 (`arrayOps` helpers and their 7 [arrayOps]).
   - 4: none in FACTS [FortressArrayStore]; the skill's `compiler.md:103` (scout 5).
   - 5: F-330 claim 3 (the same table, for the I/O classes).
   - 6: F-299 ("`arrayOps`' seven by one rule (F-333)" [arrayOps]); none for `AtomicArray`.
-  - 7, 8: none found [row 466, PrimImmutableRR64Array].
+  - 7, 8: none found [R-466, PrimImmutableRR64Array].
   - 10: none found for dead array glue; F-332's history names the reader's glue left by fork R3 (in the entry's own text).
-- Checks: all found; the three glue classes still in the tree; row 466 NEGATIVE-VERIFIED, agrees (scout 4). No stale finding.
+- Checks: all found; the three glue classes still in the tree; R-466 NEGATIVE-VERIFIED, agrees (scout 4). No stale finding.
 - Shape: several subjects: the library: array stores; the compiled runtime: array stores; the compiled runtime: transactions; walk: own operations for helpers; the repository: dead glue classes.
 - Title: states the store-in-a-field shape and walk's answer; the body serves it, with the transaction keying (4) and the dead glue (10) on other questions.
 
@@ -163,7 +163,7 @@ Each claim reads: number, [kind], {subject}, sentence.
   3. [property] {the compiled runtime: tasks and transactions} Compiled, `abort` throws `TransactionAbortException` inside a transaction and does nothing outside one.
   4. [property] {the compiled runtime: tasks and transactions} Compiled, `printTaskTrace` prints one line `Task: <class>` per task from the current to the primordial one.
   5. [choice] {the compiled runtime: tasks and transactions} A worker chose to read `BaseTask`'s package-private `parent` by reflection, since the rung's brief kept `runtimeSystem/` out (climb batch 28, rung H, decision 6).
-  6. [defect] {the compiled runtime: tasks and transactions} Compiled, `Thread`'s four raise `FailCalled` "spawn is not compiled yet" until `spawn` compiles (row 82).
+  6. [defect] {the compiled runtime: tasks and transactions} Compiled, `Thread`'s four raise `FailCalled` "spawn is not compiled yet" until `spawn` compiles (R-82).
   7. [pointer] P-58's form, P-162's pair, P-169.
   8. [tests] {walk: own operations for helpers} `tests/RuntimeOwnOperationsWalk`, `compiler_tests/RuntimeOwnOperationsCompiled`.
   9. [pointer] Detail in `rung-runtime-threads/REPORT.md`, section 1.
@@ -171,8 +171,8 @@ Each claim reads: number, [kind], {subject}, sentence.
   - 1: F-32 ("`Thread`'s four, `abort` and `printTaskTrace` name `runtime` helpers (F-335)" [printTaskTrace]); F-299.
   - 2: F-328, F-299 [OWN_OPERATIONS].
   - 3, 4, 5: none found [threadWait, printTaskTrace, reflection].
-  - 6: none found in FACTS [row 82, spawn is not compiled].
-- Checks: all found; row 82 NEGATIVE-VERIFIED, agrees (scout 4). No stale finding.
+  - 6: none found in FACTS [R-82, spawn is not compiled].
+- Checks: all found; R-82 NEGATIVE-VERIFIED, agrees (scout 4). No stale finding.
 - Shape: several subjects: the library: native helper bindings; walk: own operations for helpers; the compiled runtime: tasks and transactions.
 - Title: states the binding of six names; the compiled behaviour (3-6) answers another question.
 
@@ -181,7 +181,7 @@ Each claim reads: number, [kind], {subject}, sentence.
 - Claims:
   1. [property] {the compiled runtime: helper raises} `Utility.makeFortressException` takes the exception's class by the name that the class path's `LibraryNames` gives its simple name.
   2. [property] {the compiled runtime: helper raises} It passes the message as an `FJavaString` to a constructor over that library's `String`.
-  3. [defect] {the compiled runtime: helper raises} An exception without that constructor, such as the one library's `IOFailure` and `FileNotFoundException`, is made without the message, and as a second instance of the object (row 1103).
+  3. [defect] {the compiled runtime: helper raises} An exception without that constructor, such as the one library's `IOFailure` and `FileNotFoundException`, is made without the message, and as a second instance of the object (R-1103).
   4. [property] {the compiled runtime: helper raises} A helper's `FailCalled`, `FileNotFoundException` and `IOFailure` reach a `catch` against the prelude, and its `IntegerOverflow` and `FileNotFoundException` against the one library.
   5. [property] {walk: helper raises} Under walk a helper's raise becomes the library's object of the same name, without the message (F-299).
   6. [detail] {the compiled runtime: helper raises} `Utility.java:34-52`.
@@ -190,10 +190,10 @@ Each claim reads: number, [kind], {subject}, sentence.
 - Overlaps:
   - 1: F-24, F-312, F-388, F-396 (each "the class path's `LibraryNames`" maps a simple name [LibraryNames]); F-353 (raise strings by simple name).
   - 2: F-343 (`FJavaString` in `sEquiv`, another use [FJavaString]).
-  - 3: F-396 ("a caught exception that a helper raises, which is not its object (row 1103)" [row 1103]).
+  - 3: F-396 ("a caught exception that a helper raises, which is not its object (R-1103)" [R-1103]).
   - 4: F-332 claim 7.
   - 5: F-299 (cited).
-- Checks: all found; row 1103 NEGATIVE-VERIFIED, agrees (scout 4). Pilot finding on F-396: row 1103 holds "against either library" (stale, F-396), which bears on claim 3's scope here; no finding on F-336 itself.
+- Checks: all found; R-1103 NEGATIVE-VERIFIED, agrees (scout 4). Pilot finding on F-396: R-1103 holds "against either library" (stale, F-396), which bears on claim 3's scope here; no finding on F-336 itself.
 - Shape: one subject (the compiled runtime: helper raises), with a walk side (5).
 - Title: states the rule; the body serves it.
 
@@ -237,7 +237,7 @@ Each claim reads: number, [kind], {subject}, sentence.
   6. [property] {the checker: sizes as values} A `nat` or `int` parameter read as a value is a `ZZ32`.
   7. [property] {the checker: numerals} One of a numeral coercion's four numbers is a `ZZ` where nothing fixes a type and converts where a place fixes a bounded number type.
   8. [pointer] It builds P-173, P-174 (twice) and P-40; F-407.
-  9. [defect] {the checker: numerals} A `typecase`'s selector keeps its own numeral type (row 963).
+  9. [defect] {the checker: numerals} A `typecase`'s selector keeps its own numeral type (R-963).
   10. [detail] {the checker: numerals} `KindEnv.scala`, `getType`; `CoercionOracle.buildCoercion`.
   11. [tests] {the checker: numerals} Nine tests from `LiteralDefaultCompiled` to `NumeralStaticDesignCompiled`.
   12. [pointer] Detail in `rung-numeral-checker/REPORT.md`.
@@ -248,8 +248,8 @@ Each claim reads: number, [kind], {subject}, sentence.
   - 5: F-345 ("the numeral types written only as parameter types", the specification's side [written only]); F-79, F-131 on the numeral types.
   - 6: F-140 ("The checker types such a value `ZZ32` (P-173, F-342)"); F-129 (compiled run reads it as `ZZ32`) [P-40, NatValueZZ32].
   - 7: F-407 (title: "the four numbers ... a `ZZ` where nothing fixes a type") [P-174].
-  - 9: none found [row 963].
-- Checks: all tests found; row 963 NEGATIVE-VERIFIED, agrees (scout 4). No stale finding.
+  - 9: none found [R-963].
+- Checks: all tests found; R-963 NEGATIVE-VERIFIED, agrees (scout 4). No stale finding.
 - Shape: several subjects: the checker: numerals; the checker: sizes as values.
 - Title: states the default, the range refusal and the written-only rule; the body serves it, and adds the size value (6) and the coercion's four numbers (7), which F-140 and F-407 own.
 
@@ -279,8 +279,8 @@ Each claim reads: number, [kind], {subject}, sentence.
   3. [detail] {the compiled runtime: one library run} The run needed the fourteen components as bytecode, compiled in about 200 s.
   4. [history] {the compiled runtime: one library run} Three programs ran and printed walk's output: a line, an `Array1` build and read, a dot loop.
   5. [history] {the compiled runtime: one library run} Rank 2 and 3 arrays, `DOT`, `SUM` and microGPT were not run; microGPT is stopped by the checker (F-58).
-  6. [history] {the code generator: switch-over walls} The runs met sixteen walls; the first kind shows against the prelude (rows 624, 81, 315, 990, 991, 992, 732), all fixed since or, for 624, under the selection.
-  7. [defect] {the code generator: switch-over walls} Of the second kind, row 995 holds for carried types other than those over payload classes; rows 874, 866, 942, 994, 993 are fixed.
+  6. [history] {the code generator: switch-over walls} The runs met sixteen walls; the first kind shows against the prelude (R-624, R-81, R-315, R-990, R-991, R-992, R-732), all fixed since or, for 624, under the selection.
+  7. [defect] {the code generator: switch-over walls} Of the second kind, R-995 holds for carried types other than those over payload classes; R-874, R-866, R-942, R-994, R-993 are fixed.
   8. [property] {the code generator: trait table} The trait table's search by the prelude's api names stays, and no compiled test reaches it (F-391).
   9. [property] {the compiled runtime: one library run} The one library's seven numbers, `Boolean`, `Char` and `FlatString` compile over payload classes (F-396).
   10. [history] {the compiled runtime: one library run} Every run had the verifier off, so the number of emitted methods the verifier refuses was not known.
@@ -288,12 +288,12 @@ Each claim reads: number, [kind], {subject}, sentence.
   12. [pointer] Detail in `plan-31/probes/switch-rehearsal.md` and `model-closure-check.md`.
 - Overlaps:
   - 2: F-9 ("`useCompilerLibraries()` ... follows the selection (F-381)"), F-381 (title), F-396 (title), F-293 [useCompilerLibraries].
-  - 7: none found [row 995, row 942].
+  - 7: none found [R-995, R-942].
   - 8: F-391 (title: "no compiled test reaches the trait table's search by the prelude's names").
   - 9: F-396, F-353, F-388 [payload class].
   - 10: F-393 (ASM's verifier refuses 2 methods over the one library's compiled components), F-396 and F-390 (runs with the verifier on) [verifier].
   - 1, 11: F-353, F-358, F-361 (other scratch-tree probes) [scratch tree].
-- Checks: both probe files found; rows 81, 315, 624, 732, 866, 874, 942, 990-994 FIXED and 995 NEGATIVE-BOUNDED, agree with the entry (scout 4). No stale finding.
+- Checks: both probe files found; R-81, R-315, R-624, R-732, R-866, R-874, R-942, R-990, R-991, R-992, R-993, R-994 FIXED and 995 NEGATIVE-BOUNDED, agree with the entry (scout 4). No stale finding.
 - Shape: mostly history or plan; several subjects: the compiled runtime: library selection; the compiled runtime: one library run; the code generator: switch-over walls; the code generator: trait table.
 - Title: states a probe's history and, after the semicolon, the present selection; the body is mostly the probe's walls, which serve the history half only.
 
@@ -309,15 +309,15 @@ Each claim reads: number, [kind], {subject}, sentence.
   7. [property] {the compiled runtime: helper raises} On `main` a raise string names the exception by its simple name (F-336).
   8. [property] {the compiled runtime: library selection} `main` has its own selector (F-381) and builds such a second set by the same mechanism with its own files (F-396).
   9. [property] {the compiled runtime: library selection} Its seven number types need no second set, since their payload classes serve the object classes for either library (F-388).
-  10. [defect] {the compiled runtime: one library run} Except the `asString` bridge that compiled generic code calls, typed at the prelude's `String` (row 1101).
+  10. [defect] {the compiled runtime: one library run} Except the `asString` bridge that compiled generic code calls, typed at the prelude's `String` (R-1101).
   11. [history] {the compiled runtime: library selection} The hacks did not land as such, and no test holds the runs.
   12. [pointer] Detail in `plan-31/probes/probe-y.md`.
 - Overlaps:
   - 2, 8: F-396 (title: "compiles to jars over a second set of run-time classes"), F-381 [second set].
   - 7: F-336, F-24, F-312 [LibraryNames].
   - 9: F-388 ("the second set's `LibraryNames`"), F-396 [payload class].
-  - 10: F-396 ("`u.asString` in a generic body at `U extends ZZ32` (row 1101)") [row 1101].
-- Checks: probe found; row 1101 NEGATIVE-VERIFIED, agrees; the sample and the 105 raise strings not rechecked (scout 4). No stale finding.
+  - 10: F-396 ("`u.asString` in a generic body at `U extends ZZ32` (R-1101)") [R-1101].
+- Checks: probe found; R-1101 NEGATIVE-VERIFIED, agrees; the sample and the 105 raise strings not rechecked (scout 4). No stale finding.
 - Shape: mostly history or plan; several subjects: the compiled runtime: library selection; the compiled runtime: one library run; the compiled runtime: helper raises.
 - Title: states a probe's finding; the present mechanism (8-9) is F-396's subject.
 
@@ -329,9 +329,9 @@ Each claim reads: number, [kind], {subject}, sentence.
   3. [property] {the checker: reduction inference} A call's argument has no expected type where the call is accepted without one (P-51), so a reduction there runs at its body's type.
   4. [property] {the checker: reduction inference} `SUM`, `PROD`, `BIG MIN` and `BIG MAX` need no written static argument for the checker.
   5. [property] {the library: reduction sites} The library still writes it (F-285), and the model's one clause-form sum does not (F-59).
-  6. [defect] {the checker: reduction inference} The two paths give such a reduction different instances at a method's return type, a field, a top-level variable and an assignment (row 1008).
-  7. [defect] {the checker: reduction inference} A big operator with two or more static parameters is refused (row 1007).
-  8. [defect] {the checker: reduction inference} Where the bound names its parameter, a type error in an unwritten reduction's body is reported as the big operator's refusal (row 1015).
+  6. [defect] {the checker: reduction inference} The two paths give such a reduction different instances at a method's return type, a field, a top-level variable and an assignment (R-1008).
+  7. [defect] {the checker: reduction inference} A big operator with two or more static parameters is refused (R-1007).
+  8. [defect] {the checker: reduction inference} Where the bound names its parameter, a type error in an unwritten reduction's body is reported as the big operator's refusal (R-1015).
   9. [history] {the checker: reduction inference} Observed once in copies without the argument: the library's two `BIG MIN` sites, its list comprehension and the model's sum give no error.
   10. [detail] {the checker: reduction inference} `reductionApplication` in `Functionals.scala`; `MicroGptFlat.fss:38`.
   11. [tests] {the checker: reduction inference} `InferBigOperatorSelfBound`; guards `InferBigOperatorExpectedType`, `InferBigOperatorUnwritten`.
@@ -340,8 +340,8 @@ Each claim reads: number, [kind], {subject}, sentence.
   - 1, 4: F-59 ("the compiled checker takes an unwritten one from the reduction's expected type, else from the type of its body"); F-221 ("one whose bound names its parameter takes that type, else its body's (F-364)") [F-364, expected type].
   - 3: F-56, F-78 (expected type at a call) [expected type].
   - 5: F-285 ("The checker now infers such an unwritten argument itself (F-364); the library's sites stay written"); F-58 (line 38's sum) [F-364].
-  - 6, 7, 8: none found [row 1008, row 1007, row 1015]; the skill's `revival-changes.md:122` on the two paths (scout 5).
-- Checks: all found; row 731 FIXED, rows 1007, 1008 NEGATIVE-VERIFIED and 1015 NEGATIVE-BOUNDED, agree; line 38 not checked (scout 4). Stale lists a skill pointer (`sources.md` cites F-59 where F-364 is meant), not a finding on this entry.
+  - 6, 7, 8: none found [R-1008, R-1007, R-1015]; the skill's `revival-changes.md:122` on the two paths (scout 5).
+- Checks: all found; R-731 FIXED, R-1007, R-1008 NEGATIVE-VERIFIED and 1015 NEGATIVE-BOUNDED, agree; line 38 not checked (scout 4). Stale lists a skill pointer (`sources.md` cites F-59 where F-364 is meant), not a finding on this entry.
 - Shape: one subject (the checker: reduction inference), with defects and a library pointer.
 - Title: states the rule; the body serves it.
 
@@ -356,16 +356,16 @@ Each claim reads: number, [kind], {subject}, sentence.
   6. [property] {the checker: generic function as value} A function's own static parameter counts as unbound also where the kind environment holds its name for another declaration (`carriesOwnStaticParams`).
   7. [property] {the checker: memos} The memo of normalized arrow types keys an arrow type by its static parameters too.
   8. [plan] {the checker: generic function as value} No test compiles the model's row-lift form, `rows(rmsn, x)`, a generic callee whose sizes its other argument fixes.
-  9. [defect] {the checker: generic function as value} A name with several declarations of which one is generic (row 1009), and an untyped binding never applied (row 1010), are still refused or stopped.
-  10. [defect] {the checker: generic function as value} A reference at a non-arrow expected type (row 1012) and a generic trait's functional method passed inside the trait (row 1013) are accepted and dead at run time.
+  9. [defect] {the checker: generic function as value} A name with several declarations of which one is generic (R-1009), and an untyped binding never applied (R-1010), are still refused or stopped.
+  10. [defect] {the checker: generic function as value} A reference at a non-arrow expected type (R-1012) and a generic trait's functional method passed inside the trait (R-1013) are accepted and dead at run time.
   11. [tests] {the checker: generic function as value} Four tests, `GenericFunctionAsValue*`.
   12. [pointer] Detail in `rung-static-argument-inferred/REPORT.md`, step 2.
 - Overlaps:
   - 1: F-367 (walk's side: "Under walk a generic function is a value, received at the arrow type of its parameter or variable" [F-367, generic function]); the skill's `compiler.md:154` (scout 5).
   - 6: F-384 ("The code generator's kind environment holds the static parameters in scope", another phase) [kind env].
   - 7: F-235 (the checker's memos) [memo]; none for the arrow memo.
-  - 9, 10: none found [row 1009, row 1010, row 1012, row 1013].
-- Checks: all found; `instantiatedReference` not grepped; rows 758 FIXED, 1009, 1010, 1012, 1013 NEGATIVE-VERIFIED, agree (scout 4). No stale finding.
+  - 9, 10: none found [R-1009, R-1010, R-1012, R-1013].
+- Checks: all found; `instantiatedReference` not grepped; R-758 FIXED, 1009, 1010, 1012, 1013 NEGATIVE-VERIFIED, agree (scout 4). No stale finding.
 - Shape: one subject (the checker: generic function as value), with a memo claim (7).
 - Title: states the rule and the refusal; the body serves it.
 
@@ -375,19 +375,19 @@ Each claim reads: number, [kind], {subject}, sentence.
   1. [property] {the checker: types from the api} The checker takes a parameter, return, value-parameter, field or top-level variable type that a component leaves out from the exported api's declaration.
   2. [property] {the checker: types from the api} A method is covered only where the api's declaration of its own trait or object lists it.
   3. [property] {the checker: types from the api} So a component may leave all its types to its api on both paths, and the checker checks the bodies with the api's types.
-  4. [defect] {walk: export check} Walk compares no component with its api (row 841).
+  4. [defect] {walk: export check} Walk compares no component with its api (R-841).
   5. [pointer] F-254 gives the api declaration that an overloaded name's return type comes from.
-  6. [defect] {the checker: types from the api} Where no api gives the type, a parameter is refused (F-266; row 405).
-  7. [defect] {the checker: types from the api} An object's untyped value parameter stops the checker with a Java exception (row 1032).
+  6. [defect] {the checker: types from the api} Where no api gives the type, a parameter is refused (F-266; R-405).
+  7. [defect] {the checker: types from the api} An object's untyped value parameter stops the checker with a Java exception (R-1032).
   8. [detail] {the checker: types from the api} Observed by a component that writes no type; read in `ApiTypeExtractor.scala:52-188`.
   9. [tests] {the checker: types from the api} `OmittedReturnTypeFromApi` gates the return type only; no test gates the whole.
   10. [pointer] Detail in `reviews/omitted-types-intent-2026-11-16.md`.
 - Overlaps:
   - 1-3: F-254 ("the one declaration of the exported api whose parameter types are the function's own" [ApiTypeExtractor]); F-371 ("beyond copying them from the exported api" [from the exported api]); F-232 [ApiTypeExtractor].
-  - 4: F-297 ("Walk compares no component with its apis (row 841)") [row 841].
-  - 6: F-266, F-371 [row 405].
-  - 7: F-266 ("an object's own untyped value parameter stops the checker with a Java exception (row 1032)") [row 1032].
-- Checks: rows 841, 405 NEGATIVE-VERIFIED agree; row 1032 is CONTESTED while the entry states its exception as plain fact: a ledger row's status disagrees (scout 4; stale, F-370).
+  - 4: F-297 ("Walk compares no component with its apis (R-841)") [R-841].
+  - 6: F-266, F-371 [R-405].
+  - 7: F-266 ("an object's own untyped value parameter stops the checker with a Java exception (R-1032)") [R-1032].
+- Checks: R-841, R-405 NEGATIVE-VERIFIED agree; R-1032 is CONTESTED while the entry states its exception as plain fact: a ledger row's status disagrees (scout 4; stale, F-370).
 - Shape: one subject (the checker: types from the api), with a walk defect (4).
 - Title: states the rule; the body serves it.
 
@@ -396,15 +396,15 @@ Each claim reads: number, [kind], {subject}, sentence.
 - Claims:
   1. [property] {the code generator: dispatcher casts} Where an overload set's principal declaration returns one of its static parameters, the dispatcher casts each arm's result of another declared type to that parameter.
   2. [property] {the code generator: dispatcher casts} So a generic declaration beside one on an object type verifies at every instance, where before it failed 'VerifyError: Bad return type'.
-  3. [defect] {the code generator: dispatcher casts} A dispatcher whose range is no static parameter has no such cast (row 699).
+  3. [defect] {the code generator: dispatcher casts} A dispatcher whose range is no static parameter has no such cast (R-699).
   4. [property] {the checker: choice among declarations} The test's call at `Box[\Square\]` takes `Box`'s `keep(self)` by F-408's rules, read and not observed in a run.
   5. [detail] {the code generator: dispatcher casts} `OverloadSet`, `generateCall`, `generateLeafCall`.
   6. [tests] {the code generator: dispatcher casts} The `run` step of `OverloadReturnObjectDomain`.
   7. [pointer] Detail in `rung-return-rule-object/REPORT.md`.
 - Overlaps:
-  - 1-2: F-75 (gated by `OverloadReturnObjectDomain`; generic beside object declaration "the pair runs (row 542, fixed; F-376)" [OverloadReturnObjectDomain]); F-393 ('VerifyError: Bad local variable type', another cause [VerifyError]).
-  - 3: none found [row 699].
-- Checks: test found; row 699 NEGATIVE-VERIFIED, agrees (scout 4). No stale finding.
+  - 1-2: F-75 (gated by `OverloadReturnObjectDomain`; generic beside object declaration "the pair runs (R-542, fixed; F-376)" [OverloadReturnObjectDomain]); F-393 ('VerifyError: Bad local variable type', another cause [VerifyError]).
+  - 3: none found [R-699].
+- Checks: test found; R-699 NEGATIVE-VERIFIED, agrees (scout 4). No stale finding.
 - Shape: one subject (the code generator: dispatcher casts).
 - Title: states the cast; the body serves it, with a reading of the checker's choice (4).
 
@@ -432,23 +432,23 @@ Each claim reads: number, [kind], {subject}, sentence.
   2. [defect] {the code generator: varargs} Against the compiler's prelude, which declares no such type, the code generator refuses the declaration.
   3. [property] {the code generator: varargs} The array is made at the call or in a dispatch method's branch and filled with `init`, as walk makes it; a single tuple argument passes its elements.
   4. [property] {the code generator: varargs} A call reaches the declaration by the specification's expansion rule (`OverloadSet.VarargsExpansion`).
-  5. [defect] {the code generator: varargs} Under the selection the code generator stops on a varargs method, or a generic varargs function, beside another declaration with as many parameters (row 1086).
-  6. [defect] {the code generator: varargs} A spread argument, `f(1, ys...)`, is dropped without a message on both paths (row 1085).
+  5. [defect] {the code generator: varargs} Under the selection the code generator stops on a varargs method, or a generic varargs function, beside another declaration with as many parameters (R-1086).
+  6. [defect] {the code generator: varargs} A spread argument, `f(1, ys...)`, is dropped without a message on both paths (R-1085).
   7. [property] {the code generator: varargs} So under the selection the library's varargs declarations that a program reaches, such as `println` and `assert`, compile.
   8. [property] {the compiled runtime: one library run} Each element's index, made by `FZZ32.make`, agrees with `init`, since the one library's `ZZ32` is `FZZ32` in every descriptor.
   9. [property] {the compiled runtime: one library run} With the verifier on, a program that calls a varargs declaration runs, each class holding a method once (F-409).
-  10. [defect] {the compiled runtime: one library run} Except where it prints a number by `println` (row 1098).
+  10. [defect] {the compiled runtime: one library run} Except where it prints a number by `println` (R-1098).
   11. [detail] {the code generator: varargs} `NamingCzar.varargsParamType`, `CodeGen.evalVarargsArgs`, `emitVarargsArray`.
   12. [tests] {the code generator: varargs} Six `OneLibraryVarargs*.test`, `XXXOneLibraryRunVarargs.test`, `XXXVarargsCodeGeneration.test`, `XXXVarargsMethodCodeGeneration.test`.
   13. [pointer] Detail in `rung-varargs/REPORT.md`, `rung-first-run-one-library/REPORT.md`, `reviews/batch-33b-review.md`.
 - Overlaps:
-  - 1, 2: F-86 ("types a varargs parameter as the team's `ImmutableArray[\T, ZZ32\]`", the checker side, and "the code generator refuses a varargs declaration with 'Can't compile VarArgs yet'"); F-320 (the same refusal against the prelude); F-352 (row 624) [varargs].
-  - 5, 6: none found [row 1086, row 1085].
+  - 1, 2: F-86 ("types a varargs parameter as the team's `ImmutableArray[\T, ZZ32\]`", the checker side, and "the code generator refuses a varargs declaration with 'Can't compile VarArgs yet'"); F-320 (the same refusal against the prelude); F-352 (R-624) [varargs].
+  - 5, 6: none found [R-1086, R-1085].
   - 7: F-315 ("the code generator compiles varargs" for the library's `stringifyChars`); F-396 (title: "calls a varargs declaration") [varargs].
   - 8: F-388, F-396 (cited).
   - 9: F-409 (cited); F-396 (verifier on).
-  - 10: F-396 ("`println` of a number or a boolean ... (row 1098)") [row 1098].
-- Checks: all found; the `OneLibraryVarargs*` glob matches 7 files where the entry says six (scout 4, a count, not marked a finding); rows 1085, 1086 agree; row 1098 is CONTESTED while the entry gives its `println` case as a plain exception: a ledger row's status disagrees (scout 4; stale, F-390).
+  - 10: F-396 ("`println` of a number or a boolean ... (R-1098)") [R-1098].
+- Checks: all found; the `OneLibraryVarargs*` glob matches 7 files where the entry says six (scout 4, a count, not marked a finding); R-1085, R-1086 agree; R-1098 is CONTESTED while the entry gives its `println` case as a plain exception: a ledger row's status disagrees (scout 4; stale, F-390).
 - Shape: several subjects: the code generator: varargs; the compiled runtime: one library run.
 - Title: states the convention and the prelude's refusal; the body serves it, with run results (8-10) that F-396 also holds.
 
@@ -459,16 +459,16 @@ Each claim reads: number, [kind], {subject}, sentence.
   2. [property] {the code generator: trait table} A functional method's special arrow names its trait with the api of its self type (`nameBySelfType`).
   3. [property] {the code generator: trait table} So an object's overload beside a method inherited from an api's trait, a call at an assumption of such a trait and the one library's `Array1` compile.
   4. [property] {the code generator: type assumptions} A call at an assumption runs the trait's body, also over an object's override (`hasBodyInItsTrait`).
-  5. [defect] {the code generator: type assumptions} Except a method of a generic trait whose parameter has the trait's type parameter, where the code generator stops (row 1088).
+  5. [defect] {the code generator: type assumptions} Except a method of a generic trait whose parameter has the trait's type parameter, where the code generator stops (R-1088).
   6. [property] {the code generator: trait table} No compiled test reaches the trait table's search by the prelude's names.
   7. [tests] {the code generator: trait table} Five `compiler_tests` and `OneLibraryArray1.test`.
   8. [pointer] Detail in `rung-api-method-index/REPORT.md`.
 - Overlaps:
   - 1-3: F-338 (title: an imported api's trait as first supertrait [imported api]); F-372 (forwards to a body of an imported api's trait).
   - 4: F-325 (claims 1-3, the assumption forms) [assumption].
-  - 5: none found [row 1088].
+  - 5: none found [R-1088].
   - 6: F-352 ("the search stays, and no compiled test reaches it, F-391") [trait table].
-- Checks: all found; `hasBodyInItsTrait` not grepped; row 1088 NEGATIVE-VERIFIED, agrees (scout 4). No stale finding.
+- Checks: all found; `hasBodyInItsTrait` not grepped; R-1088 NEGATIVE-VERIFIED, agrees (scout 4). No stale finding.
 - Shape: several subjects: the code generator: trait table; the code generator: type assumptions.
 - Title: states the naming and that no test reaches the prelude-name search; the body serves it, with assumption claims (4-5) on F-325's subject.
 
@@ -477,13 +477,13 @@ Each claim reads: number, [kind], {subject}, sentence.
 - Claims:
   1. [property] {the code generator: type-variable receivers} The code generator casts the receiver to the variable's bound that declares or inherits the method, the most specific where several do, and the receiver object's own method runs.
   2. [property] {the code generator: type-variable receivers} The bounds include a `where` clause's, also that of a calling method with no static parameters of its own whose clause bounds its trait's parameter.
-  3. [defect] {the checker: type-variable receivers} A bound that is another type variable is not read, since the checker refuses the call first (row 1093).
+  3. [defect] {the checker: type-variable receivers} A bound that is another type variable is not read, since the checker refuses the call first (R-1093).
   4. [tests] {the code generator: type-variable receivers} `TypeVariableReceiverGenericMethod`.
   5. [pointer] Detail in `rung-type-variable-receiver/REPORT.md`.
 - Overlaps:
   - 1-2: none found for the cast [type variable]; F-256 and F-250 read `where` clauses in the checker, another phase.
-  - 3: none in FACTS [row 1093]; the skill's `compiler.md:174` (scout 5).
-- Checks: test found; row 1093 NEGATIVE-VERIFIED, agrees (scout 4). No stale finding.
+  - 3: none in FACTS [R-1093]; the skill's `compiler.md:174` (scout 5).
+- Checks: test found; R-1093 NEGATIVE-VERIFIED, agrees (scout 4). No stale finding.
 - Shape: one subject (the code generator: type-variable receivers).
 - Title: states the compile; the body serves it.
 
@@ -491,18 +491,18 @@ Each claim reads: number, [kind], {subject}, sentence.
 
 - Claims:
   1. [property] {the code generator: local variable scope} `CodeGen.forLocalVarDecl` adds a declaration's bindings to the environment of its body only, after the initializer, so a later closure or task reads no slot of a nested block's bindings.
-  2. [history] {the code generator: local variable scope} Before, such a closure captured an arm's slot, unset on the other path, and failed 'VerifyError: Bad local variable type' (row 1078, with row 983's coercion parameter `r`).
-  3. [history] {the code generator: bytecode verification} In one run on a scratch copy with the rehearsal patch less its stand-in for row 1078, `Hello` ran against the one library with the verifier on.
-  4. [detail] {the code generator: bytecode verification} Over that copy, ASM's verifier refused none of `FortressLibrary`'s 4,694 methods and 2 in all, both in `RangeInternals` (row 1054), with 1,092 template classes skipped.
-  5. [defect] {the code generator: bytecode verification} Two methods of `RangeInternals` fail ASM's verifier (row 1054).
+  2. [history] {the code generator: local variable scope} Before, such a closure captured an arm's slot, unset on the other path, and failed 'VerifyError: Bad local variable type' (R-1078, with R-983's coercion parameter `r`).
+  3. [history] {the code generator: bytecode verification} In one run on a scratch copy with the rehearsal patch less its stand-in for R-1078, `Hello` ran against the one library with the verifier on.
+  4. [detail] {the code generator: bytecode verification} Over that copy, ASM's verifier refused none of `FortressLibrary`'s 4,694 methods and 2 in all, both in `RangeInternals` (R-1054), with 1,092 template classes skipped.
+  5. [defect] {the code generator: bytecode verification} Two methods of `RangeInternals` fail ASM's verifier (R-1054).
   6. [detail] {the code generator: local variable scope} `CodeGen.java:4904-4910`.
   7. [tests] {the code generator: local variable scope} `BlockBindingScopeCompiled`.
   8. [pointer] Detail in `rung-label-local-verify/REPORT.md`.
 - Overlaps:
-  - 1: none found [row 1078, Bad local].
-  - 5: F-378 ("an object's method overloaded at a pair (row 1054)") [row 1054].
+  - 1: none found [R-1078, Bad local].
+  - 5: F-378 ("an object's method overloaded at a pair (R-1054)") [R-1054].
   - 3-5: F-352 (verifier off), F-396, F-390 (verifier on) [verifier].
-- Checks: test found; the rehearsal patch not checked; rows 983 NEGATIVE-BOUNDED, 1054 NEGATIVE-VERIFIED; the entry refers to "its stand-in for row 1078" without saying the row is FIXED: a ledger row's status disagrees (scout 4; stale, F-393).
+- Checks: test found; the rehearsal patch not checked; R-983 NEGATIVE-BOUNDED, 1054 NEGATIVE-VERIFIED; the entry refers to "its stand-in for R-1078" without saying the row is FIXED: a ledger row's status disagrees (scout 4; stale, F-393).
 - Shape: several subjects: the code generator: local variable scope; the code generator: bytecode verification.
 - Title: states the scope rule; the body serves it, with a scratch-copy verification run (3-5) on another question.
 
@@ -511,19 +511,19 @@ Each claim reads: number, [kind], {subject}, sentence.
 - Claims:
   1. [property] {the checker: getter return types} At the same parameter types, a pair of getters is checked by the Return Type Rule as a pair of methods is, each receiver read as the plain type that declares it (P-146, P-157).
   2. [property] {the checker: getter return types} So a narrowing getter below a self-typed trait compiles, and a widening one is refused, also where its return type is inferred.
-  3. [defect] {the checker: self-typed traits} A dotted method so redeclared reads the trait's receiver as the intersection and is refused where it narrows, against P-146 and P-157 (row 1094).
-  4. [defect] {the checker: getter return types} An object expression's getter or dotted method is not checked so (row 1097).
-  5. [defect] {the code generator: object expressions} The code generator stops at 'Can't compile ObjectExpr' (row 375), so no compiled program reaches row 1097.
+  3. [defect] {the checker: self-typed traits} A dotted method so redeclared reads the trait's receiver as the intersection and is refused where it narrows, against P-146 and P-157 (R-1094).
+  4. [defect] {the checker: getter return types} An object expression's getter or dotted method is not checked so (R-1097).
+  5. [defect] {the code generator: object expressions} The code generator stops at 'Can't compile ObjectExpr' (R-375), so no compiled program reaches R-1097.
   6. [property] {the library: getter return types} In the one library's fourteen components no getter widens, so the count and the distance stay 0.
-  7. [defect] {the library: getter return types} The library's other components still hold some widening getters (row 1095).
+  7. [defect] {the library: getter return types} The library's other components still hold some widening getters (R-1095).
   8. [tests] {the checker: getter return types} `XXXGetterReturnTypeNotSubtype`, `XXXInferredGetterReturnTypeNotSubtype`, `SelfTypedGetterNarrowedReturn`.
   9. [pointer] Detail in `rung-widening-getter/REPORT.md` and `SKEPTIC.md`.
 - Overlaps:
   - 1-2: F-225 ("a getter so redeclared reads the plain type and compiles (F-394)") [getter].
-  - 3: F-225 ("in the Return Type check of a dotted method redeclared below the trait (row 1094)") [row 1094].
-  - 5: none in FACTS [row 375, ObjectExpr]; the skill's `compiler.md` lists the construct.
-  - 6, 7: none found [row 1095].
-- Checks: tests found; rows 375, 1094, 1095, 1097 NEGATIVE-VERIFIED, agree (scout 4). No stale finding.
+  - 3: F-225 ("in the Return Type check of a dotted method redeclared below the trait (R-1094)") [R-1094].
+  - 5: none in FACTS [R-375, ObjectExpr]; the skill's `compiler.md` lists the construct.
+  - 6, 7: none found [R-1095].
+- Checks: tests found; R-375, R-1094, R-1095, R-1097 NEGATIVE-VERIFIED, agree (scout 4). No stale finding.
 - Shape: several subjects: the checker: getter return types; the checker: self-typed traits; the code generator: object expressions; the library: getter return types.
 - Title: states the check and its gap at object expressions; the body serves it.
 
@@ -536,13 +536,13 @@ Each claim reads: number, [kind], {subject}, sentence.
   4. [property] {the code generator: number objects} The one library's seven numbers, `Boolean`, `Char` and `FlatString` are objects whose classes the code generator writes over payload classes.
   5. [property] {the library: value objects} All of them are value objects but `FlatString`, a reference object.
   6. [property] {the compiled runtime: helper raises} A helper's raise names its exception by its simple name, which each set's `LibraryNames` maps to its library's class.
-  7. [defect] {the compiled runtime: one library run} `println` of a number or a boolean departs from walk (row 1098).
-  8. [defect] {the compiled runtime: one library run} `u.asString` in a generic body at `U extends ZZ32` departs (row 1101).
-  9. [defect] {the compiled runtime: one library run} The report of an uncaught exception departs (row 1102).
-  10. [defect] {the compiled runtime: helper raises} A caught exception that a helper raises is not its object (row 1103).
-  11. [defect] {the compiled runtime: one library run} A reduction over a zip of two lists, or `=` of two lists, departs (row 1137).
-  12. [defect] {the compiled runtime: one library run} A `Vector`'s `+` and `-` (row 643) and its `copy` (row 1138) depart.
-  13. [defect] {the compiled runtime: one library run} A failing `assert` with a message dies with an `AbstractMethodError` (row 1140).
+  7. [defect] {the compiled runtime: one library run} `println` of a number or a boolean departs from walk (R-1098).
+  8. [defect] {the compiled runtime: one library run} `u.asString` in a generic body at `U extends ZZ32` departs (R-1101).
+  9. [defect] {the compiled runtime: one library run} The report of an uncaught exception departs (R-1102).
+  10. [defect] {the compiled runtime: helper raises} A caught exception that a helper raises is not its object (R-1103).
+  11. [defect] {the compiled runtime: one library run} A reduction over a zip of two lists, or `=` of two lists, departs (R-1137).
+  12. [defect] {the compiled runtime: one library run} A `Vector`'s `+` and `-` (R-643) and its `copy` (R-1138) depart.
+  13. [defect] {the compiled runtime: one library run} A failing `assert` with a message dies with an `AbstractMethodError` (R-1140).
   14. [property] {the checker: choice among declarations} A call on `self` in `QQ comprises { Ratio }` takes `Ratio`'s declaration in every JVM (F-408).
   15. [tests] {the harness and the gate: one library} Seven `one_library_tests`.
   16. [pointer] Detail in `rung-first-run-one-library/REPORT.md` and `rung-one-library-run-walls/REPORT.md`.
@@ -552,14 +552,14 @@ Each claim reads: number, [kind], {subject}, sentence.
   - 3: F-353 (the scratch-tree second set), F-381, F-404 (`build-one`) [second set].
   - 4, 5: F-388 ("number types as value objects, whose classes the code generator writes over the run time's payload classes"), F-302, F-352, F-353 [payload class]; F-379 (seven of eight objects).
   - 6: F-336, F-24, F-312 [LibraryNames].
-  - 7: F-390 claim 10 [row 1098]; 8: F-353 claim 10 [row 1101]; 10: F-336 claim 3 [row 1103]; 11: F-34 ("such a class, as row 1137's" [row 1137]); 9, 12, 13: none found [row 1102, row 643, row 1140].
+  - 7: F-390 claim 10 [R-1098]; 8: F-353 claim 10 [R-1101]; 10: F-336 claim 3 [R-1103]; 11: F-34 ("such a class, as R-1137's" [R-1137]); 9, 12, 13: none found [R-1102, R-643, R-1140].
   - 14: F-408, F-377 ("`QQ`'s calls on `self` that take `Ratio`'s (F-408)") [Ratio].
 - Checks (stale, F-396; pilot findings 1-4 and scout 4):
-  - 11: "`=` of two lists" at row 1137 is beyond its support: the skeptic compared two empty lists.
-  - 10: false today: row 1103 holds against either library, not only the one library.
-  - 12: the `Vector` tie to row 643 is beyond its support: the row names no vector.
-  - 13: beyond its support: row 1140's reproducer is none, observed once.
-  - 7: row 1098 is CONTESTED and not marked so: a ledger row's status disagrees.
+  - 11: "`=` of two lists" at R-1137 is beyond its support: the skeptic compared two empty lists.
+  - 10: false today: R-1103 holds against either library, not only the one library.
+  - 12: the `Vector` tie to R-643 is beyond its support: the row names no vector.
+  - 13: beyond its support: R-1140's reproducer is none, observed once.
+  - 7: R-1098 is CONTESTED and not marked so: a ledger row's status disagrees.
   - Others: all tests and files found (scout 4).
 - Shape: several subjects: the harness and the gate: one library; the compiled runtime: one library run; the compiled runtime: library selection; the code generator: number objects; the compiled runtime: helper raises; the checker: choice among declarations. Seven of its claims are defects.
 - Title: states that the jars build and that programs run; the list of departures (7-13) serves a different question, what does not yet run.
@@ -569,11 +569,11 @@ Each claim reads: number, [kind], {subject}, sentence.
 - Claims:
   1. [property] {the checker: choice among declarations} The checker chooses among a call's declarations by their declared signatures, with `self` in them (P-45, P-60, F-225).
   2. [property] {the checker: candidate order} The candidates are in the order of their declarations' places, file then line then column.
-  3. [defect] {the checker: candidate order} Where the order decides a call, the tree departs from P-181 (rows 1136, 1143, 1145).
+  3. [defect] {the checker: candidate order} Where the order decides a call, the tree departs from P-181 (R-1136, R-1143, R-1145).
   4. [property] {the checker: choice among declarations} Of a tie's candidates, a declaration met twice counts once, and one more specific than every other on its declared arrow decides.
   5. [property] {the checker: choice among declarations} P-60's tie is typed by its intersection where the tied declarations, and every more specific one the call may run, have no static parameters.
   6. [property] {the checker: choice among declarations} Any other tie is 'Ambiguous call', save one the overloading check reports instead, among the unit's own declarations or duplicates.
-  7. [defect] {the checker: choice among declarations} A tie that no rule decides among the unit's own declarations, in a set the overloading check accepts, keeps the first by place with no error (row 1136).
+  7. [defect] {the checker: choice among declarations} A tie that no rule decides among the unit's own declarations, in a set the overloading check accepts, keeps the first by place with no error (R-1136).
   8. [pointer] The code generator casts `self` where the chosen declaration takes a listed type (F-377).
   9. [property] {the checker: choice among declarations} So a call's choice and type no longer follow the JVM's identity hashes.
   10. [property] {the checker: choice among declarations} The one library's calls on `self` in `QQ` take `Ratio`'s declarations.
@@ -582,10 +582,10 @@ Each claim reads: number, [kind], {subject}, sentence.
 - Overlaps:
   - 1, 5: F-76 ("returns the intersection of the return types of its most specific declarations, when they tie", P-60), F-27, F-386, F-175 [P-60].
   - 2: F-334 ("a call's candidates come in the order of their declarations' places") [by place].
-  - 3, 7: F-403 (P-181's overload set) [P-181]; none for rows 1136, 1143, 1145 [row 1136].
-  - 9: F-232 ("The syntax tree's hashes do not depend on the JVM's identity hashes, except ..."), F-354 (the code generator's order follows identity hashes, row 996) [identity hash].
+  - 3, 7: F-403 (P-181's overload set) [P-181]; none for R-1136, R-1143, R-1145 [R-1136].
+  - 9: F-232 ("The syntax tree's hashes do not depend on the JVM's identity hashes, except ..."), F-354 (the code generator's order follows identity hashes, R-996) [identity hash].
   - 10: F-396 claim 14, F-377 [Ratio].
-- Checks: all found; rows 1136, 1143, 1145 NEGATIVE-VERIFIED, agree (scout 4). The curator's words of 2026-11-24, "File order cannot decide! There must be a language rule that decides definitively or its static error!", are in the history (scout 6; review-queue item 419). No stale finding.
+- Checks: all found; R-1136, R-1143, R-1145 NEGATIVE-VERIFIED, agree (scout 4). The curator's words of 2026-11-24, "File order cannot decide! There must be a language rule that decides definitively or its static error!", are in the history (scout 6; review-queue item 419). No stale finding.
 - Shape: several subjects: the checker: choice among declarations; the checker: candidate order.
 - Title: states the choice by declared signatures, the order by place and the kept tie; the body serves it.
 
@@ -601,7 +601,7 @@ Each claim reads: number, [kind], {subject}, sentence.
   7. [tests] {the code generator: methods written once} Four `one_library_tests` and `TraitBridgesWrittenOnce.test`.
   8. [pointer] Detail in `rung-one-library-run-walls/REPORT.md` and its `SKEPTIC.md`.
 - Overlaps:
-  - 1, 2: F-352 ("a method written twice (row 990)", fixed) [twice]; F-400 ("at each hidden declaration's JVM signature, a bridge that runs it"), F-378 (two bridges join a boxed tuple) [bridge].
+  - 1, 2: F-352 ("a method written twice (R-990)", fixed) [twice]; F-400 ("at each hidden declaration's JVM signature, a bridge that runs it"), F-378 (two bridges join a boxed tuple) [bridge].
   - 6: none found; no ledger row named.
 - Checks: all found; `SKEPTIC.md`'s heading not checked (scout 1, 4). No stale finding.
 - Shape: one subject (the code generator: methods written once).
@@ -660,7 +660,7 @@ Each claim reads: number, [kind], {subject}, sentence.
 ## Entries that overlap
 
 - Library selection and the one library's run: F-352 (claim 2), F-353 (8-9), F-381 (1-4), F-396 (1-3), with F-9, F-293, F-34, F-404 and F-388 outside the chunk. F-352 and F-353 are probes in one scratch tree whose present half F-381 and F-396 own.
-- One-library run departures by row: F-396 (rows 1098, 1101, 1103), F-390 (row 1098), F-353 (row 1101), F-336 (row 1103), F-34 (row 1137).
+- One-library run departures by row: F-396 (R-1098, R-1101, R-1103), F-390 (R-1098), F-353 (R-1101), F-336 (R-1103), F-34 (R-1137).
 - Helper raises and `LibraryNames`: F-336, F-332 (claim 7), F-353 (7), F-396 (6), with F-24, F-312, F-388, F-299 outside.
 - Walk's own operations for helpers (`OWN_OPERATIONS` and private native objects): F-328, F-335, F-330, F-332, F-333, with F-299 outside, which counts them all.
 - Native helper bindings and their counts: F-327, F-328, F-330, F-332, F-333, F-335, all pointing at F-299's count, and F-32 outside.
@@ -668,7 +668,7 @@ Each claim reads: number, [kind], {subject}, sentence.
 - Candidate order and choice: F-334 (claim 3) and F-408 (2); F-408 with F-76, F-232, F-354, F-377 outside; F-396 (14) and F-408 (10) on `QQ`'s `Ratio`.
 - Trait table and api traits: F-338, F-391, F-352 (8), with F-372 outside.
 - Type assumptions: F-325 and F-391 (4-5), with F-34, F-379 outside.
-- Varargs: F-390 with F-86, F-320, F-315 outside, and F-352 (row 624).
+- Varargs: F-390 with F-86, F-320, F-315 outside, and F-352 (R-624).
 - Bytecode verification: F-352 (10), F-393 (3-5), F-390 (9), F-396 (2), F-409, with F-34, F-378 outside.
 - Numerals' default and size value: F-342 with F-73, F-74, F-140, F-341, F-407, F-57, F-345 outside.
 - Reduction inference: F-364 with F-59, F-221, F-285, F-58 outside.
@@ -683,5 +683,5 @@ Each claim reads: number, [kind], {subject}, sentence.
 - F-409 claim 6 names a gap with no ledger row; the search found none.
 - F-352 and F-353: their history and their present halves could not be told apart by search alone where the entry gives no date (F-352 claim 9, F-353 claims 8-9).
 - F-390 cites "the six `OneLibraryVarargs*.test`"; the scout's glob found 7 files. Not marked a finding; not settled here.
-- F-336 claim 3 against the pilot's finding on F-396 (row 1103 "against either library"): the finding names F-396 only, so whether F-336's scope is wrong is not settled.
+- F-336 claim 3 against the pilot's finding on F-396 (R-1103 "against either library"): the finding names F-396 only, so whether F-336's scope is wrong is not settled.
 - F-337: `mustUseSystemLoader` was not checked by the scout; F-365: `instantiatedReference`; F-391: `hasBodyInItsTrait`; F-393: the rehearsal patch.

@@ -1,6 +1,6 @@
 # Mechanical check of c-run1-probe, the writer's files, base c124c6b65
 
-## Row 24, rewritten (1053 characters)
+## R-24, rewritten (1053 characters)
 - lengths: row 1053 of 1,200, claim 238 of 300, notes 644 of 700
 - reproducer `none`: exists
 - citations:
@@ -12,7 +12,7 @@
 - in the old line, not in the new: `Closure/Constructor for f param 1 (a:Matrix [\V\]^(3))`, `Matrix`, `Number`
 - every check passes
 
-## Row 53, rewritten (1074 characters)
+## R-53, rewritten (1074 characters)
 - lengths: row 1074 of 1,200, claim 269 of 300, notes 651 of 700
 - reproducer `none`: exists
 - citations:
@@ -27,7 +27,7 @@
 - in the old line, not in the new: `+ - scale pmul .t()`, `:1746-1786`, `AdditiveGroup`, `DOT`, `Library/FortressLibrary.fsi:1638-1670`, `Library/FortressLibrary.fss:2403-2404`, `SUM`, `Specification-1.0-frozen/basic/expressions/aggregate.tex`, `Specification-1.0-frozen/basic/expressions/aggregate.tex:152-170`, `Specification/basic/traits.tex`, `Vector.dot`, `[\T extends Number\]`, `cast[\Number\]`, `comprises`
 - every check passes
 
-## Row 200, rewritten (1020 characters)
+## R-200, rewritten (1020 characters)
 - lengths: row 1020 of 1,200, claim 222 of 300, notes 664 of 700
 - reproducer `none`: exists
 - citations:
@@ -37,7 +37,7 @@
 - in the old line, not in the new: `0ff5eae27~1`, `ProjectFortress/src/com/sun/fortress/parser/Literal.rats:182-195`, `Unmatched delimiter "component"`
 - every check passes
 
-## Row 216, rewritten (1171 characters)
+## R-216, rewritten (1171 characters)
 - lengths: row 1171 of 1,200, claim 246 of 300, notes 616 of 700
 - reproducer `explorations/apl/rung-1/r05a_comma.fss`: exists
 - citations:
@@ -50,7 +50,7 @@
 - in the old line, not in the new: `explorations/apl-probes/c13_shared_glyphs.fss`, `explorations/apl/rung-1/r04_glyphs.fss`, `r05d_prefix.fss`, `row 279`, `∘ ⊖`, `≢ ≡ * ∘`
 - every check passes
 
-## Row 254, rewritten (968 characters)
+## R-254, rewritten (968 characters)
 - lengths: row 968 of 1,200, claim 216 of 300, notes 662 of 700
 - reproducer `none`: exists
 - citations:
@@ -61,7 +61,7 @@
 - in the old line, not in the new: `+.×`, `1ee3b0bc5`, `:1610`, `:1754-1773`, `Ex 7c`, `Library/FortressLibrary.fsi:1650-1651`, `Matrix`, `Rung6.out`, `explorations/apl/rung-6/w01_dot.fss`, `w01_dot.out`, `w01_dot.out.0`
 - every check passes
 
-## Row 315, rewritten (1054 characters)
+## R-315, rewritten (1054 characters)
 - lengths: row 1054 of 1,200, claim 251 of 300, notes 656 of 700
 - reproducer `none`: exists
 - citations:
@@ -70,7 +70,7 @@
 - in the old line, not in the new: `() -> ZZ32`, `()->ZZ32`, `2147483647`, `ByteCodeWriter.java`, `ByteCodeWriter.java:40`, `CodeGen.evaluateSubExprsAppropriately`, `CodeGen.forOpExpr`, `CodeGen.java`, `CodeGen.java:3486`, `CodeGen.java:4852`, `CodeGenClassWriter.dumpClass0`, `ConditionalOpTruncation$\=fn@20\!15.class`, `ProjectFortress/tests/ConditionalOpTruncation.fss`, `explorations/compile-ladder/rung-overflow-natives/probes/skeptic/SkLitThunk.fss`
 - every check passes
 
-## Row 545, rewritten (1137 characters)
+## R-545, rewritten (1137 characters)
 - lengths: row 1137 of 1,200, claim 291 of 300, notes 659 of 700
 - reproducer `none`: exists
 - citations:
@@ -79,7 +79,7 @@
 - in the old line, not in the new: `:617`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:580-584`, `SkFnMixedTop`, `explorations/compile-ladder/rung-return-type-rule/SKEPTIC.md`
 - every check passes
 
-## Row 772, rewritten (1072 characters)
+## R-772, rewritten (1072 characters)
 - lengths: row 1072 of 1,200, claim 253 of 300, notes 637 of 700
 - reproducer `none`: exists
 - citations:
@@ -87,7 +87,7 @@
 - in the old line, not in the new: `5dd54b64b`, `Box[\Object\]`
 - every check passes
 
-## Row 853, rewritten (1140 characters)
+## R-853, rewritten (1140 characters)
 - lengths: row 1140 of 1,200, claim 278 of 300, notes 683 of 700
 - reproducer `none`: exists
 - citations:
@@ -98,23 +98,23 @@
 - in the old line, not in the new: `Formula.scala`, `Formula.scala:597-599`, `STypesUtil.scala`, `STypesUtil.scala:1068`, `STypesUtil.scala:2126-2129`, `T = Bottom`, `TypeSchemaAnalyzer.scala`, `TypeSchemaAnalyzer.scala:141`, `TypeSchemaAnalyzer.scala:189-196`, `solve`, `solveToBounds`, `subUA`
 - every check passes
 
-## Row 44, closed by d846e3644, test none
+## R-44, closed by d846e3644, test none
 - commit: d846e3644 2026-09-27 The one library's number types are siblings under Number, SUM and PROD are typed, and rationals are exact
 - test: none
 - every check passes
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 24: row 24: rewritten (1053 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 53: row 53: rewritten (1074 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 200: row 200: rewritten (1020 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 216: row 216: rewritten (1171 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 254: row 254: rewritten (968 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 315: row 315: rewritten (1054 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 545: row 545: rewritten (1137 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 772: row 772: rewritten (1072 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 853: row 853: rewritten (1140 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied close 44: row 44: FIXED by d846e3644, test none; its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 24: R-24: rewritten (1053 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 53: R-53: rewritten (1074 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 200: R-200: rewritten (1020 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 216: R-216: rewritten (1171 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 254: R-254: rewritten (968 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 315: R-315: rewritten (1054 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 545: R-545: rewritten (1137 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 772: R-772: rewritten (1072 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 853: R-853: rewritten (1140 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied close 44: R-44: FIXED by d846e3644, test none; its earlier line is in fortress-gap-ledger-history.md
     apply.py: 10 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

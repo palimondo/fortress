@@ -169,7 +169,7 @@ POSITIONS): (a) the interpreter's library becomes the prelude: it disambiguates 
 raises 92 checker errors in the tower under the exclusion rules and needs its 108
 `builtinPrimitive` bindings redone as `import java` …; (b) the compiler library grows
 `AdditiveGroup`/`MultiplicativeRing` above `Number`, then `Array`/`Vector`/`Matrix`/`Array3`
-and generic reductions (rows 71-82, 305; worklist item 2, about 4,000 lines by the earlier
+and generic reductions (R-71, R-72, R-73, R-74, R-75, R-76, R-77, R-78, R-79, R-80, R-81, R-82, R-305; worklist item 2, about 4,000 lines by the earlier
 estimate of `compiled-path-gaps.md:454-458`; `GeneratorLibrary.fss` is the candidate seed for
 reductions)."
 

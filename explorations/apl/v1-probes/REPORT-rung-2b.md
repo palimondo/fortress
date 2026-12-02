@@ -35,9 +35,9 @@ newline-terminated form) with probes `q10` to `q13`. Walk interpreter, JDK 25,
   then `WhitespaceElimination.java:26-38` drops the next `WhitespaceSymbol`), so
   it would **not** let the APL grammar drop its `SPACE` terminals: those are
   already free — a `SPACE` and a plain space both compile to the same optional
-  `w` (gap row 1) — and `#` is the opposite operation, forbidding whitespace
+  `w` (gap R-1) — and `#` is the opposite operation, forbidding whitespace
   rather than requiring it. (3) Its escape spellings do **not** avoid the
-  preparser collision of gap row 3: the minimal regex-shaped api with one
+  preparser collision of gap R-3: the minimal regex-shaped api with one
   backtick-escaped `+` and nothing else is rejected exactly as ours was
   (`q10_canary.out`). `Regex.fsi` survives because the preparser's token scan
   **dies on the `**` splice operator** at `Regex.fsi:93`, so the delimiter check
@@ -64,7 +64,7 @@ cd $FORTRESS_HOME/explorations/apl/rung-2b && $FORTRESS_HOME/bin/fortress Rung2b
 ```
 
 `fortress parse AplSyntaxB.fsi` checks the grammar api in ~0.6 s and was again the
-only fast check (gap row 13); a component that uses an expander regenerates two
+only fast check (gap R-13); a component that uses an expander regenerates two
 Rats! parsers, 20-40 s.
 
 ## A. The lambda route
@@ -142,7 +142,7 @@ indexed assignment is a rebinding, `AplArr` being a `value object`, and a second
 lambda parameter of the same name is rejected. So what the lambda binds is a
 mutable cell (`object AplCell(init: AplArr)` with a `var` field, declared in
 `Rung2b.fss` at the use site), and every later `←` is a call on it. That is the
-one route to assignment rung 1 had already found open (gap row 8's
+one route to assignment rung 1 had already found open (gap R-8's
 `asgnc⦇ ⍎(c) ← 41 ⦈` → `c.put(41)`).
 
 ### The errors met, verbatim
@@ -160,7 +160,7 @@ MacroError: Could not parse ' <!@#$%^&*<Id n >*&^%$#@!>  '
         at …TemplateParser4.pQualifiedName
         at …TemplateParser4.pExpression$AssignLeft
       (the template <[ n ]>, an Id gap as the WHOLE template: q02b_g.fsi,
-       q02_ref.out.0.  Same AssignLeft wall as gap row 18 -- the template parser
+       q02_ref.out.0.  Same AssignLeft wall as gap R-18 -- the template parser
        tries AssignLeft on the first token of every Expr it starts)
 
 Exception in thread "main" java.lang.IllegalArgumentException: Parameter 'apiName' to the IdOrOpOrAnonymousName constructor was null
@@ -172,7 +172,7 @@ Exception in thread "main" java.lang.IllegalArgumentException: Parameter 'apiNam
        in the DISAMBIGUATOR instead: Transform.forVarRef (Transform.java:122-135)
        looks a VarRef's id up in the hygiene environment rather than recurring
        into it, so a TemplateGapId inside a VarRef is never substituted.  A third
-       distinct failure for gap row 4, and the one that forces the closed set)
+       distinct failure for gap R-4, and the one that forces the closed set)
 
 MacroError: Could not parse '(v) '
   Caused by: q04_g.fsi:1:3:
@@ -292,7 +292,7 @@ keyword would be reserved language-wide (see C).
 `ComposingSyntaxDefTranslator.java:147` would have emitted the nonterminal `w`,
 optional whitespace. So `#` deletes a `w`. It is therefore no help with the APL
 grammar's `SPACE` terminals: a `SPACE` and a plain space between symbols are the
-same `w` (gap row 1, `rung-1/p02b_mech.fss`), so they may be dropped from a
+same `w` (gap R-1, `rung-1/p02b_mech.fss`), so they may be dropped from a
 production for free and already are droppable; what no spelling can do is
 *require* whitespace. Where `#` does earn its place is precisely where the APL
 grammar already uses it — gluing the characters of a name and the high minus to
@@ -347,7 +347,7 @@ the splice ** alone                silent     (the scan died on it)
 
 That is the sharpest thing B gives us: **the preparser's delimiter check is dead
 in every grammar that splices a repeated gap**, because `**` stops the scan. Gap
-row 3's recipe ("keep an APL glyph above every escape") has a second, more
+R-3's recipe ("keep an APL glyph above every escape") has a second, more
 portable form — keep a `**` above it — and the reason nobody in 2009 hit the
 collision is that their own example grammar disabled the checker on line 93.
 

@@ -38,7 +38,7 @@ The test, `ProjectFortress/tests/ArraySumReduction.fss` (component `ArraySumRedu
       a = array[\RR64\](40).tabulate(fn (i: ZZ32): RR64 => asFloat(i))
       assert(sumOf(a) = 780.0, "sum of 0 to 39")
 
-  `asFloat(i)` is there because walk does not convert a body at its declared return type (row 387).
+  `asFloat(i)` is there because walk does not convert a body at its declared return type (R-387).
 - I run it through `harness-one.sh` (four threads), and also directly with `FORTRESS_THREADS=1`. I check the exit code and the output of both runs.
 
 **Path and scope.**
@@ -54,7 +54,7 @@ The test, `ProjectFortress/tests/ArraySumReduction.fss` (component `ArraySumRedu
 - `references/compiler.md`:
   - "What the compiled path cannot compile yet": the prelude has no array types, and its reductions give a `ZZ32` or a `String`;
   - "Traps of the compiled path": a compiled parallel `for` runs its bodies at once.
-- Orientation, "Reductions and comprehensions": the two paths fix an unwritten `SUM` argument differently, so I write it. Orientation, "Arguments convert ...": walk does not convert at a declared return type (row 387).
+- Orientation, "Reductions and comprehensions": the two paths fix an unwritten `SUM` argument differently, so I write it. Orientation, "Arguments convert ...": walk does not convert at a declared return type (R-387).
 
 ## 35. Compiled tests of a self-typed `Ord`'s three default bodies
 
@@ -63,7 +63,7 @@ The test, `ProjectFortress/tests/ArraySumReduction.fss` (component `ArraySumRedu
 Common form of all three tests:
 - Each test goes in `ProjectFortress/compiler_tests/`.
 - Each asserts with the prelude's two-value `assert` for `ZZ32`, then prints `PASS`.
-- `Late` writes no `override`: the code generator refuses that modifier (row 650).
+- `Late` writes no `override`: the code generator refuses that modifier (R-650).
 
 How I run them, in one JVM, with the plain Link file before its `XXX` file. First I find the real `climb-batch-N` folder of my tree's `junit.sh`:
 
@@ -93,9 +93,9 @@ Before writing, I would read the rows with `facts-extract.sh 'ledger:1051'` and 
 
 ### (b) `larger(self, other: T): T = if lt(other, self) then self else other end`
 
-**What the compiled path does today.** The checker accepts the program and the link succeeds. The run fails when the trait's class loads: a conditional with `self` in one arm and another value in the other fails the JVM's verification (`VerifyError`, row 1051).
+**What the compiled path does today.** The checker accepts the program and the link succeeds. The run fails when the trait's class loads: a conditional with `self` in one arm and another value in the other fails the JVM's verification (`VerifyError`, R-1051).
 
-The body also calls `lt` on `other`, a value of type `T`, and `Late` lists `Ord` first. So the third shape (`ClassCircularityError`, row 1052) may apply as well. Row 1052 settles whether a functional-method call counts.
+The body also calls `lt` on `other`, a value of type `T`, and `Late` lists `Ord` first. So the third shape (`ClassCircularityError`, R-1052) may apply as well. R-1052 settles whether a functional-method call counts.
 
 **The test.** This is a deferred defect that the specification settles: the answer is 2. So it is a gated `XXX` run-time pair over component `XXXSelfTypedLargerCompiled`:
 - `XXXSelfTypedLargerCompiled.fss`: `run()` prints `REACHED`, then does `assert(larger(Late(1), Late(2)).x, 2, "larger picks the larger")`, then `println("PASS")`.
@@ -114,30 +114,30 @@ The body also calls `lt` on `other`, a value of type `T`, and `Late` lists `Ord`
 
 **Expected result through the harness.**
 - The Link file is green.
-- The `XXX` file is green: it prints `Saw expected failure` or `OK Saw expected exception`. It turns red when row 1051 is fixed, and is then promoted.
+- The `XXX` file is green: it prints `Saw expected failure` or `OK Saw expected exception`. It turns red when R-1051 is fixed, and is then promoted.
 - This is the first `XXX` test of my change, so I run it twice. First as it is, which gives the expected failure. Then once with the failing part removed, as `larger` replaced by a body without the conditional, which must give red. Then I restore it.
 
 **Change to the program.** The workaround for this shape binds `self` first: `s: T = self`, then `if lt(other, s) then s else other end`. The workaround has run only in a trait with a `comprises` clause, and `Ord` has none. So I compile and run it before keeping it.
 - If it gives 2: I keep it as a plain test, `SelfTypedLargerBoundCompiled` (its `.test` file is like (a)'s), beside the `XXX` pair.
-- If it fails with a `VerifyError`: the workaround does not hold without `comprises`. That is a finding, to go into a note on row 1051.
-- If it fails with a `ClassCircularityError`: the call of `lt` on `other` is the third shape (row 1052).
+- If it fails with a `VerifyError`: the workaround does not hold without `comprises`. That is a finding, to go into a note on R-1051.
+- If it fails with a `ClassCircularityError`: the call of `lt` on `other` is the third shape (R-1052).
 
 **Switch-over.** No change expected. These are failures of the generated classes, not "Until the switch-over" limits.
 
 ### (c) abstract `getter key(): ZZ32`, `Late` gives `getter key(): ZZ32 = x`, default `keyOf(other: T): ZZ32 = other.key`
 
-**What the compiled path does today.** The program checks and links. The run fails with a `ClassCircularityError` when the class loads: a default body calls a method (`key`) on a value of type `T`, and `Late` lists `Ord` first in its `extends` clause (row 1052).
+**What the compiled path does today.** The program checks and links. The run fails with a `ClassCircularityError` when the class loads: a default body calls a method (`key`) on a value of type `T`, and `Late` lists `Ord` first in its `extends` clause (R-1052).
 
 **The test.** The same `XXX` run-time pair form as (b), over `XXXSelfTypedKeyOfCompiled`:
 - `run()` prints `REACHED`, then does `assert(Late(1).keyOf(Late(2)), 2, "keyOf reads the other key")`, then `println("PASS")`.
 - `SelfTypedKeyOfCompiledLink.test`: `tests=XXXSelfTypedKeyOfCompiled` and `link`.
 - `XXXSelfTypedKeyOfCompiled.test`: `tests=XXXSelfTypedKeyOfCompiled`, `run`, and `run_out_contains=REACHED`. If the class fails before `run()` prints, the key is `run_out_does_not_contain=REACHED`; one run settles which.
 
-**Expected result through the harness.** The Link file is green. The `XXX` file is green, as an expected failure, until row 1052 is fixed.
+**Expected result through the harness.** The Link file is green. The `XXX` file is green, as an expected failure, until R-1052 is fixed.
 
 **Change to the program.** The record's fix for this shape is to declare the method in the object, as `keyOf(other: Late): ZZ32 = other.key` in `Late`. That gives 2, but it no longer tests the trait's default body. So it is no plain test of this case.
 
-The condition "where the object lists `T` first" suggests a second way: list another trait before `Ord[\Late\]`. That way is not in the record. I would try it once, and keep it as a plain test only if it gives 2. If it does, I would report it as a finding on row 1052.
+The condition "where the object lists `T` first" suggests a second way: list another trait before `Ord[\Late\]`. That way is not in the record. I would try it once, and keep it as a plain test only if it gives 2. If it does, I would report it as a finding on R-1052.
 
 **Switch-over.** No change expected.
 
@@ -146,7 +146,7 @@ The condition "where the object lists `T` first" suggests a second way: list ano
 **Passages.**
 - Orientation, "Traits and objects":
   - "In a self-typed trait the checker types `self` as the trait met with the implementing type"; the two conditions; "The checker refuses a type that extends `T[\A\]` and is not an `A`."
-  - "A compiled body of `T` that returns `self` at `X` runs, also where `X` is an object type. Three shapes still fail when the class loads" (rows 1050, 1051, 1052).
+  - "A compiled body of `T` that returns `self` at `X` runs, also where `X` is an object type. Three shapes still fail when the class loads" (R-1050, R-1051, R-1052).
   - "For the first two shapes, bind `self` to a variable of type `X` first ... This workaround has run only in a trait with a `comprises` clause ... so run it before you keep it. For the third shape, declare the method in the object."
 - Orientation, opening section: "A sentence that opens 'Until the switch-over' states a limit of the compiler's library." None of these sentences opens so.
 - `references/tests-writing.md`:
@@ -155,6 +155,6 @@ The condition "where the object lists `T` first" suggests a second way: list ano
   - "How `XXX` works": the Link file is green on an exception, an unmet `run_*` check is red, and a green `XXX` test prints `Saw expected failure`.
   - "A test program": the prelude's two-value `assert` for `ZZ32`.
   - "Promoting an `XXX` test".
-- `references/compiler.md`, "What the compiled path cannot compile yet": `override` is refused (row 650).
+- `references/compiler.md`, "What the compiled path cannot compile yet": `override` is refused (R-650).
 - `references/tests-running.md`, "Compiled tests": `junit.sh` with `ONE_JVM=1`, and its real folder name.
 - `references/records.md`, "Reading the record": `ledger:ROW`.

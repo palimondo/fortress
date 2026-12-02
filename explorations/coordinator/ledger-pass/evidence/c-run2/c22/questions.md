@@ -1,6 +1,6 @@
 # c22 questions for the prober
 
-## Row 789: does the compiled checker still refuse the overlapping pair with 'V is not in the kind env'?
+## R-789: does the compiled checker still refuse the overlapping pair with 'V is not in the kind env'?
 
 Why a run: the row's only evidence is a run on 612869b4a; since then 64fa505c4 ("the overloading check's exclusion test reads ... the static parameters' bounds") and 108ab82d6 changed `OverloadingChecker.scala`, the code that reads exactly this pair's bound `T extends R[\ZZ32\]`. The reproducer is `none`.
 
@@ -23,13 +23,13 @@ Command, from the program's folder with `FORTRESS_CACHES` at the copied caches: 
 
 Outcomes:
 - 'P789.fss:8:19: V is not in the kind env' and '1 error': the row stands; rewrite it with this probe as the command and output in its notes (reproducer stays `none`, or a new `XXX` compiler test), and drop "on 612869b4a and the rung's head".
-- 'Invalid overloading of h': the defect is fixed; close row 789 by the commit that changed the message (look between 612869b4a and the base in `OverloadingChecker.scala`'s history, likely 64fa505c4), test `none` with the probe's output as the reason unless a compiler test asserts it.
-- It compiles and runs (prints 1 or 2): a new defect, the checker accepts an overlapping pair; rewrite the row's claim to that, keeping walk's side as row 788.
+- 'Invalid overloading of h': the defect is fixed; close R-789 by the commit that changed the message (look between 612869b4a and the base in `OverloadingChecker.scala`'s history, likely 64fa505c4), test `none` with the probe's output as the reason unless a compiler test asserts it.
+- It compiles and runs (prints 1 or 2): a new defect, the checker accepts an overlapping pair; rewrite the row's claim to that, keeping walk's side as R-788.
 - Control, only if the first outcome: the second declaration alone compiles and runs (the row's own control).
 
-## Row 341: does walk, from an empty cache, still refuse a program's generic pair of a library operator beside the library's generic declaration?
+## R-341: does walk, from an empty cache, still refuse a program's generic pair of a library operator beside the library's generic declaration?
 
-Why a run: since the row was written (2026-10-08), 6d187d069, 9879d4386, 14e91723f and c41c3d2b0 changed walk's load check (`OverloadedFunction.java`, +939 lines), c41c3d2b0 for "a program's generic operators between an array and a number beside a self-typed group's own" (row 804, FIXED). F-269 still states the refusal of C4's former `MAX` pair.
+Why a run: since the row was written (2026-10-08), 6d187d069, 9879d4386, 14e91723f and c41c3d2b0 changed walk's load check (`OverloadedFunction.java`, +939 lines), c41c3d2b0 for "a program's generic operators between an array and a number beside a self-typed group's own" (R-804, FIXED). F-269 still states the refusal of C4's former `MAX` pair.
 
 Program `P341.fss` (walk), whole:
 
@@ -45,7 +45,7 @@ end
 Command, from the program's folder, with a new empty private caches folder (the check runs only when walk analyses the library again, F-269): `FORTRESS_CACHES=<new empty folder> ... bin/fortress P341.fss`; then the same command again on that now warm folder.
 
 Outcomes:
-- the cold run dies with 'have parameters with generic type, at least one pair of parameters must have excluding types' naming `StandardTotalOrder`'s `MAX`, and the warm run prints 4.0: the row's refusal stands; rewrite it with this probe in its notes and the cold-cache half pointed to row 342 (pairs.txt).
+- the cold run dies with 'have parameters with generic type, at least one pair of parameters must have excluding types' naming `StandardTotalOrder`'s `MAX`, and the warm run prints 4.0: the row's refusal stands; rewrite it with this probe in its notes and the cold-cache half pointed to R-342 (pairs.txt).
 - both runs print 4.0: the refusal beside the library is gone for this shape; the row closes by the commit that lifted it (likely c41c3d2b0 or 6d187d069, found in git) with test `none` and this output, unless a test under `ProjectFortress/tests/` asserts it; F-269's sentence on `MAX` then needs its own correction (hand-over to FACTS).
 - another refusal: rewrite the claim to that refusal.
 

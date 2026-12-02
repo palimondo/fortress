@@ -16,7 +16,7 @@
 - Option A, keep `asFloat` as landed. It costs nothing now; a coercion body may write `asFloat(x)`.
 - Option B, drop `asFloat` from both numeral types, and perhaps `asString` too, leaving the four getters and the pairs. A body gets the same double by `d: RR64 = x` (my probe shows the two bit-equal). Cost: a small library rung, P-165's list, one specification sentence and one skill sentence reverted. It brings the types nearer to your picture, but the run-time objects stay, since the pairs and the coercions need them under walk.
 
-**Finding 2, needs your word: a negative constant at a program's own type (queue item 448).** You took repair 3 at 23:23: a program's coercion sees the four numbers of a numeral as written, so `-3` reaches a program's type as the type's `-` applied to the coercion of `3`. You also asked at 23:10 whether a natural numeral has no sign. The landed tree, on both paths, hands the coercion a signed value: under walk `t: Tally = -3` passes `NaturalNumeral(1, 10, -3)`, whose `digitValue` is -3, whose `digits` is 1, and whose `asString` prints `7` (my probe, lines I and J); a type without `-` takes it. This is a departure from a repair you took, on both paths (rows 961, 968). It is the post-batch review's finding 1.
+**Finding 2, needs your word: a negative constant at a program's own type (queue item 448).** You took repair 3 at 23:23: a program's coercion sees the four numbers of a numeral as written, so `-3` reaches a program's type as the type's `-` applied to the coercion of `3`. You also asked at 23:10 whether a natural numeral has no sign. The landed tree, on both paths, hands the coercion a signed value: under walk `t: Tally = -3` passes `NaturalNumeral(1, 10, -3)`, whose `digitValue` is -3, whose `digits` is 1, and whose `asString` prints `7` (my probe, lines I and J); a type without `-` takes it. This is a departure from a repair you took, on both paths (R-961, R-968). It is the post-batch review's finding 1.
 - Option A, restore: walk applies the type's `-` to the coercion of `3` and refuses the numeral at a type without `-` (fork C6's rule), with an expected-failure test; the compiled half comes with the names batch, since the fold makes `-3` one node before the checker. Cost: a small walk rung.
 - Option B, accept: amend repair 3 so a negative constant reaches the coercion signed. Then `NaturalNumeral`'s value can be negative, against its name and the Draft's `nat v`, and P-174, the specification (`literals.tex:215-218`) and the skill change.
 
@@ -28,17 +28,17 @@
 - Option A, keep as landed and widen P-174's words to "a parameter type".
 - Option B, narrow the checker to coercions and operators and refuse the inferred cases. Cost: checker code and its timing check, two library tests respelled; walk follows only when it runs the checker (P-12).
 
-**Smaller points for your word.** P-168's exception was built across both numeral types, so inside a body `2 SEQV 2.0` is true (item 458); your words do not settle it. A numeral too large for `RR32` or `RR64` is a static error compiled and `Infinity` under walk (row 967, item 459); your "maximum precision" of 12:36 does not say which.
+**Smaller points for your word.** P-168's exception was built across both numeral types, so inside a body `2 SEQV 2.0` is true (item 458); your words do not settle it. A numeral too large for `RR32` or `RR64` is a static error compiled and `Infinity` under walk (R-967, item 459); your "maximum precision" of 12:36 does not say which.
 
 **Record wording to fix, built thing right.** P-174 says the Draft's `Literal[\v\]` folds into the radix field; the specification says into the digit count, which is right, since `Literal` marks a numeral without leading zeros (item 473). P-165's history should quote your words of 09:27, not the boot note's paraphrase.
 
-**Gaps that your decisions ask for, each held by a row.** The compiled coercion at a program's generic type runs at each evaluation (row 957, item 450). The compiled `typecase` selector keeps the numeral type (row 963). The library's `=/=` over `Any` answers `true` where `=` is (row 966). Walk keeps one leading zero (row 960). None has a batch yet beyond item 449's question.
+**Gaps that your decisions ask for, each held by a row.** The compiled coercion at a program's generic type runs at each evaluation (R-957, item 450). The compiled `typecase` selector keeps the numeral type (R-963). The library's `=/=` over `Any` answers `true` where `=` is (R-966). Walk keeps one leading zero (R-960). None has a batch yet beyond item 449's question.
 
 **Confirmations, one line each.**
 - Machine defaults where no type is declared: `x = 3` is a `ZZ32` and `x SEQV z` is true, `bigN = 3000000000` a `ZZ64`, `y = 0.1` an `RR64`, on both paths (probes).
 - Your weighing of `ZZ` and `QQ` as defaults, declined at 22:40, is recorded in P-173 and Appendix I with its reason.
 - `QQ` loses nothing: `q: QQ = 0.1` is `1/10`; `h: QQ = 1/2` gives `h = 0.5` true (probe).
-- A float of fixed size rounds once: `r: RR64 = 0.1` is `SEQV` a computed `0.1`; compiled `0.9999999999999999` prints itself (row 862 fixed).
+- A float of fixed size rounds once: `r: RR64 = 0.1` is `SEQV` a computed `0.1`; compiled `0.9999999999999999` prints itself (R-862 fixed).
 - The Draft's names in the one library, the four numbers as fields, `IntLiteral` and `FloatLiteral` gone with their 24 glue bindings.
 - Your reason, "finishing the specification by removing temporary hacks", was conditional on the team's comments; the scout found none calling the names temporary or final, and P-173, P-174 and Appendix I own the bend of P-26 as yours.
 - Your reading B over B′ (19:38 to 19:47): `y = 0.1` then `q: QQ = y` is refused, as you were told (probe W3).
@@ -57,7 +57,7 @@ His words: "We'll go with machine defaults. When the type is not declared." (22:
 - (a) P-173 (`POSITIONS.md:104`): "where nothing fixes one, into the machine default, a `ZZ32`, or a `ZZ64` or `ZZ` when its value does not fit, and with a radix point an `RR64`"; the places that fix a type and the places that take the default are listed; the declined exact defaults with his reason (microGPT's hyperparameters, `asZZ32` on every index). Faithful. The repair of "fixes a type" (the judgement, section 1, line 9) is the coordinator's default he took at 23:23.
 - (b) `CLIMB-BATCH-29.md`, rung C's section and forks C1 to C8; rung N's fork N7 for walk. The Fable review changed fork C4 to P-173's reading of `gg(5, w)` (`climb-batch-29-review.md:38`). Faithful.
 - (c) Compiled: `CoercionOracle.scala`, `NumeralConversion.defaultName` and `isDefault`; `Functionals.scala`, `preDefault`, `defaultAtUnfixedEach`; `LiteralDefaultCompiled.test`. Walk: `Numerals.java:160-179`, `integer()`, the default as an `FInt`, `FLong` or `FBigNum` subclass carrying the site. Probe W1 lines A, B, K; probe C1 lines A, K, B. Faithful.
-- (d) F-74 rewritten to P-173's rule; P-76's walk gaps cut (rows 443, 454 fixed); the skill's "Numbers": "Elsewhere the numeral takes its default". Faithful.
+- (d) F-74 rewritten to P-173's rule; P-76's walk gaps cut (R-443, R-454 fixed); the skill's "Numbers": "Elsewhere the numeral takes its default". Faithful.
 
 ### D2. The Working Draft's names, the four numbers as fields
 
@@ -74,17 +74,17 @@ His words: "Coerce is just invocation of the numeric type constructor that gets 
 
 - (a) P-174: "which the compiler calls once per class, when the class loads"; "a numeral at a program's type denotes one object per site, as a string literal does (P-171)". Faithful to his accepted picture.
 - (b) Fork F5 (the component's class; a raising coercion fails the load); fork N7 for walk (one result per site and type). Faithful.
-- (c) Compiled: `CodeGen.java:7189-7234`, `numeralCoercionSiteDesc` and `emitNumeralCoercionSites`, a `static final` field `numeral$coercion$N` set in the component class's static initializer; `NumeralCoercionOnceCompiled`. A site at a program's generic type is not hoisted (row 957). Walk: `Numerals.converted` (`Numerals.java:327-337`), one value per site and type; `NumeralOwnTypeWalk.fss` asserts `made() SEQV made()`. Faithful, with row 957 as the gap (item 450).
-- (d) `compiler.md`, "What the code generator does": "once for each place ... in the component class's static initializer, except at a generic type"; row 957 listed under its traps. Faithful.
+- (c) Compiled: `CodeGen.java:7189-7234`, `numeralCoercionSiteDesc` and `emitNumeralCoercionSites`, a `static final` field `numeral$coercion$N` set in the component class's static initializer; `NumeralCoercionOnceCompiled`. A site at a program's generic type is not hoisted (R-957). Walk: `Numerals.converted` (`Numerals.java:327-337`), one value per site and type; `NumeralOwnTypeWalk.fss` asserts `made() SEQV made()`. Faithful, with R-957 as the gap (item 450).
+- (d) `compiler.md`, "What the code generator does": "once for each place ... in the component class's static initializer, except at a generic type"; R-957 listed under its traps. Faithful.
 
 ### D4. Exact into `QQ`, one rounding into a float
 
 His words: "whatever ends up in QQ doesn't lose this precision. Whenever we know that we are saving the literal into float with fixed size, we should do the relevant conversion with maximum precision." (12:36); "I think we are aligned on 1A." (12:48).
 
 - (a) P-172 (`POSITIONS.md:103`) and P-76 (`:91`): exact into the five integer types and `QQ`, one rounding into `RR64` and `RR32`, on both paths. Faithful.
-- (b) Rung N's coercions and the helper pair (fork N5); rung F's typed-place constants (fork F8); row 862 closed.
-- (c) `FortressLibrary.fss:565-569` (`QQ` from `RadixPointNumeral` as `digitValue / radix^fractionDigits`), `:669-670` and `simpleDoubleArith.numeralToDouble` (one rounding), `FortressBuiltin.fss:214-215` (`RR32`); compiled `CodeGen.roundToDouble`, `roundToFloat` (`CodeGen.java:4234-4327`), the skeptic's fix for subnormals. Probe W1 lines C, D, F, H; probe C1 line R. Faithful. A numeral too large for the float is `Infinity` under walk and a static error compiled (row 967): neither his words nor P-173 settle it (item 459).
-- (d) P-172's "(row 862 ...)" clause cut; F-122 and F-128 rewritten; the skill's "Numbers" states the one rounding and row 967. Faithful.
+- (b) Rung N's coercions and the helper pair (fork N5); rung F's typed-place constants (fork F8); R-862 closed.
+- (c) `FortressLibrary.fss:565-569` (`QQ` from `RadixPointNumeral` as `digitValue / radix^fractionDigits`), `:669-670` and `simpleDoubleArith.numeralToDouble` (one rounding), `FortressBuiltin.fss:214-215` (`RR32`); compiled `CodeGen.roundToDouble`, `roundToFloat` (`CodeGen.java:4234-4327`), the skeptic's fix for subnormals. Probe W1 lines C, D, F, H; probe C1 line R. Faithful. A numeral too large for the float is `Infinity` under walk and a static error compiled (R-967): neither his words nor P-173 settle it (item 459).
+- (d) P-172's "(R-862 ...)" clause cut; F-122 and F-128 rewritten; the skill's "Numbers" states the one rounding and R-967. Faithful.
 
 ### D5. The fold of numeral expressions on both paths
 
@@ -128,8 +128,8 @@ His words: the six repairs taken at 23:23, repair 3 among them: "a program's coe
 
 - (a) P-174 does not carry repair 3's clause (the post-batch review's process finding 1); the specification does (`literals.tex:215-218`: a negative constant reaches the coercion as the prefix `-` applied to the coercion's result for the natural numeral).
 - (b) Fork C6 states it as rung C's default.
-- (c) Not built on either path: the fold makes `-3` one node before the checker (`IntegerLiteralFoldingVisitor.java:373-377` at `7daf51fe8a`), so compiled `coerce(x: IntLiteral)` receives -3 (row 961; probe C1 line I), and walk's `Numerals.integer` keeps the negative value as `digitValue` with the digits of the unsigned text (row 968; probe W1 lines I, J: `-3 1 '7'`). Departure (finding 2).
-- (d) The skill's "Numbers" states the rule; `interpreter.md` and `compiler.md` list rows 968 and 961 as departures; PLAN item 75 and queue item 448 hold the question. Faithful as record; the code departs.
+- (c) Not built on either path: the fold makes `-3` one node before the checker (`IntegerLiteralFoldingVisitor.java:373-377` at `7daf51fe8a`), so compiled `coerce(x: IntLiteral)` receives -3 (R-961; probe C1 line I), and walk's `Numerals.integer` keeps the negative value as `digitValue` with the digits of the unsigned text (R-968; probe W1 lines I, J: `-3 1 '7'`). Departure (finding 2).
+- (d) The skill's "Numbers" states the rule; `interpreter.md` and `compiler.md` list R-968 and R-961 as departures; PLAN item 75 and queue item 448 hold the question. Faithful as record; the code departs.
 
 ### D10. Both paths the same, before the switch-over
 
@@ -137,7 +137,7 @@ His words: "We must fix it once and for all, even before switchover, and bring t
 
 - (a) The record has no entry for this aim; HELD.md:23 and the batch record quote it (`CLIMB-BATCH-29.md`, fork C4's reason).
 - (b) Forks N2 (the prelude keeps its names, P-37), F5 to F7 (the four numbers, the pairs' fold and `QQ` on the compiled path wait for the names batch); the Fable review: "served where both paths can show it" (`climb-batch-29-review.md:24`).
-- (c) The post-batch review's section 7 (`batch-29-review.md:198-228`): the agreements, four planned deferrals, and nine unplanned differences with rows 957, 958, 961, 968, 962, 963, 966, 967, 362, 446. Probe C1 shows the compiled path still writing `coerce(x: IntLiteral)`.
+- (c) The post-batch review's section 7 (`batch-29-review.md:198-228`): the agreements, four planned deferrals, and nine unplanned differences with R-957, R-958, R-961, R-968, R-962, R-963, R-966, R-967, R-362, R-446. Probe C1 shows the compiled path still writing `coerce(x: IntLiteral)`.
 - (d) PLAN lines 72 to 75 for F5 to F7 and N11; PLAN item 76 and queue item 449 for the nine. Faithful as record; the aim is met in part (finding 3).
 
 ### Other choices made where his words were silent
@@ -146,8 +146,8 @@ His words: "We must fix it once and for all, even before switchover, and bring t
 - `asString` on the numeral types printing the numeral as written (fork N10; `FortressLibrary.fss:698`, `:711-715`). His idea at 23:02 was a program type's own method for the round trip; the landed test's `Written` copies the numeral's `asString` (probe W1 line O).
 - Walk converts into the eight number types through the library's coercion, not walk's Java (N.worker.2, item 456): the same value by construction.
 - A numeral at `Index` takes the default (item 471): fits repair 1, which he took.
-- The library's `=/=` over `Any` (row 966): the specification settles it and the judge named it a departure; it fits his aim of coherence.
-- `10^k` tie and `strToFloat`'s typed base (item 455); the `typecase` selector (row 963); the generic own type (row 957).
+- The library's `=/=` over `Any` (R-966): the specification settles it and the judge named it a departure; it fits his aim of coherence.
+- `10^k` tie and `strToFloat`'s typed base (item 455); the `typecase` selector (R-963); the generic own type (R-957).
 
 ### Record wording
 
@@ -157,7 +157,7 @@ His words: "We must fix it once and for all, even before switchover, and bring t
 
 ## 3. Sources and commands
 
-**Sources read.** His words: `scratchpad/numeral-fidelity/words-1.md`, `words-2.md`; his messages of 2026-11-09 from the transcript by a filter script (`his-words-1109.py`, user text lines 02:00 to 23:59 UTC); `literals-recovery/evidence.md` (his page comments), `numeral-names/evidence.md`, `frozen-spec/evidence.md`. The design's ground: `explorations/reviews/literals-one-picture-2026-11-08.md`, `literal-fork-2026-11-08.md`, `literal-design-judgement-2026-11-08.md`, `explorations/compile-ladder/plan-29/probes/literal-default.md` (by sections), `Specification-1.0-frozen/basic/expressions/literals.tex:75-230`. The record: P-76, P-165, P-168, P-169, P-171 to P-175 now and at `7daf51fe8a`, their histories, F-74, F-79, F-169, F-339, F-341, F-342, F-345, F-346; rows 360, 362, 446, 946, 957, 958, 961 to 963, 966 to 968; `HELD.md`, `BOOT.md`, `PLAN.md:60-80`, `:136-142`, `:711-760`, `review-queue.md` items 438 to 486. The batch: `scratchpad/numeral-fidelity/batch29.md` by section, `CLIMB-BATCH-29.md` sections 2 to 4, `climb-batch-29-review.md` whole, `climb-batch-29/RECORD.md`, the rung reports of N, C, F and T with their skeptics and judges, `reviews/batch-29-review.md` section 7 and Part 1. The record-landing: `record-landing/diff.md`; commits `2db5619187`, `5febd82a78`, `523a69054b`, `dfcb7eb18f`, `a41378d7a2`. The tree: `Specification/basic/expressions/literals.tex:75-260`, `basic-lib/numbers.tex:36-75`, `appendices/changes.tex:4995-5383`; the landed code as `batch29.md` section 3 quotes it; `ProjectFortress/tests/NumeralOwnTypeWalk.fss`, `NumeralFoldWalk.fss`, `compiler_tests/LiteralDefaultCompiled.fss`, `NumeralCoercionOnceCompiled.fss`.
+**Sources read.** His words: `scratchpad/numeral-fidelity/words-1.md`, `words-2.md`; his messages of 2026-11-09 from the transcript by a filter script (`his-words-1109.py`, user text lines 02:00 to 23:59 UTC); `literals-recovery/evidence.md` (his page comments), `numeral-names/evidence.md`, `frozen-spec/evidence.md`. The design's ground: `explorations/reviews/literals-one-picture-2026-11-08.md`, `literal-fork-2026-11-08.md`, `literal-design-judgement-2026-11-08.md`, `explorations/compile-ladder/plan-29/probes/literal-default.md` (by sections), `Specification-1.0-frozen/basic/expressions/literals.tex:75-230`. The record: P-76, P-165, P-168, P-169, P-171 to P-175 now and at `7daf51fe8a`, their histories, F-74, F-79, F-169, F-339, F-341, F-342, F-345, F-346; R-360, R-362, R-446, R-946, R-957, R-958, R-961, R-962, R-963, R-966, R-967, R-968; `HELD.md`, `BOOT.md`, `PLAN.md:60-80`, `:136-142`, `:711-760`, `review-queue.md` items 438 to 486. The batch: `scratchpad/numeral-fidelity/batch29.md` by section, `CLIMB-BATCH-29.md` sections 2 to 4, `climb-batch-29-review.md` whole, `climb-batch-29/RECORD.md`, the rung reports of N, C, F and T with their skeptics and judges, `reviews/batch-29-review.md` section 7 and Part 1. The record-landing: `record-landing/diff.md`; commits `2db5619187`, `5febd82a78`, `523a69054b`, `dfcb7eb18f`, `a41378d7a2`. The tree: `Specification/basic/expressions/literals.tex:75-260`, `basic-lib/numbers.tex:36-75`, `appendices/changes.tex:4995-5383`; the landed code as `batch29.md` section 3 quotes it; `ProjectFortress/tests/NumeralOwnTypeWalk.fss`, `NumeralFoldWalk.fss`, `compiler_tests/LiteralDefaultCompiled.fss`, `NumeralCoercionOnceCompiled.fss`.
 
 **Commands run.** Each probe ran on `main`'s build with private caches under the scratchpad, by `explorations/coordinator/tools/old-fortress.sh /home/user/fortress <caches> <program>`, with the environment of `build-and-caches.md` and `TMPDIR` in the scratchpad.
 
@@ -185,4 +185,4 @@ Compiled, `probes/NumFidC1.fss`, `compile` then `run` against the prelude:
     R r: RR64 = 0.9999999999999999 prints 0.9999999999999999
     K y = 0.5 has type RR64     B bigN has type ZZ64
 
-Record queries: `facts-extract.sh` for each entry, `history:P-165`, `history:P-172`, `ledger:ROW` for the rows above, `ledger-find:asFloat numeral` (no row), `ledger-find:negative numeral` (rows 961, 968 among 27), `ledger-find:numeral type written` (row 968 only). Nothing in the tree was edited or committed; the probe programs and caches are under the scratchpad.
+Record queries: `facts-extract.sh` for each entry, `history:P-165`, `history:P-172`, `ledger:ROW` for the rows above, `ledger-find:asFloat numeral` (no row), `ledger-find:negative numeral` (R-961, R-968 among 27), `ledger-find:numeral type written` (R-968 only). Nothing in the tree was edited or committed; the probe programs and caches are under the scratchpad.

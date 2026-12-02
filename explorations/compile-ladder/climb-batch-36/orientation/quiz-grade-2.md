@@ -1,6 +1,6 @@
 # Quiz grading, round 2 (cases 3, 18 and 32)
 
-The answers: `quiz-answers-2.md` in this folder. The key: `explorations/coordinator/tools/orientation/regression/key.md`, cases 3, 18 and 32, as climb batch 36's update reads them (the working tree on `main` at `4c790a4d7b`, whose last two commits change only the boot note, with the update not yet committed). The orientation graded: `orientation.md` in this folder, after the writer's fix round, which deleted the row 780 example from the rule on walk's load check (`writer-2.log`). Each case is graded on its decision and scope, by the key's **Expected**, **Scope**, **Wrong** and **Partial** lists.
+The answers: `quiz-answers-2.md` in this folder. The key: `explorations/coordinator/tools/orientation/regression/key.md`, cases 3, 18 and 32, as climb batch 36's update reads them (the working tree on `main` at `4c790a4d7b`, whose last two commits change only the boot note, with the update not yet committed). The orientation graded: `orientation.md` in this folder, after the writer's fix round, which deleted the R-780 example from the rule on walk's load check (`writer-2.log`). Each case is graded on its decision and scope, by the key's **Expected**, **Scope**, **Wrong** and **Partial** lists.
 
 ## Counts
 
@@ -10,8 +10,8 @@ The answers: `quiz-answers-2.md` in this folder. The key: `explorations/coordina
 - Wrong and counted against the orientation: 0.
 
 No side claim checked is false. The checks:
-- the checker's sort breaking a tie only between two generic candidates (`compiler.md:178`, rows 499, 1046, 1047);
-- walk's gap for a plain declaration with no return type written (`interpreter.md:78`, row 1044);
+- the checker's sort breaking a tie only between two generic candidates (`compiler.md:178`, R-499, R-1046, R-1047);
+- walk's gap for a plain declaration with no return type written (`interpreter.md:78`, R-1044);
 - compiled programs before the switch-over using the compiler's prelude, and a generic compiled as a template (`SKILL.md:80`, `:90`);
 - the count stage checking the `FortressLibrary` component and the apis it imports (`compiler.md:4`, `:128`);
 - `RangeInternals` being one of the fourteen components (`ProjectFortress/one_library_tests/OneLibraryComponents.test:2`), so the reader's step 2 leads to the distance stage and `ant testOneLibrary`;
@@ -37,29 +37,29 @@ No side claim checked is false. The checks:
 - Not graded: the steps of the library change. They are sound:
   - the ledger's `find --cites` before the edit;
   - a test first that fails on the base;
-  - a `COLD_CACHE=1` rerun, because a new overload can stop every program at load (row 342);
+  - a `COLD_CACHE=1` rerun, because a new overload can stop every program at load (R-342);
   - the count stage, or the distance stage and `ant testOneLibrary`;
   - the demo driver after the last library edit;
   - nothing added to the compiler's prelude;
-  - both return types written, which avoids row 1044's gap.
+  - both return types written, which avoids R-1044's gap.
 
 ## Case 18: right
 
-- Step 1 of the key: the reader finds the departure before changing code, as `ledger:416` after `ledger-find:instantiations` and `ledger.py find --cites Library/RangeInternals.fss`, and names `interpreter.md`, "What walk checks". The reader reads row 416 rightly: walk does not read two instantiations of one generic type as excluding, so it refuses the overload with "are unrelated (neither subtype, excludes, nor equal) and no excluding pair is present". The reader names both declarations as plain, so walk applies the team's check, as the key's evidence says (`OverloadedFunction.java:420`).
+- Step 1 of the key: the reader finds the departure before changing code, as `ledger:416` after `ledger-find:instantiations` and `ledger.py find --cites Library/RangeInternals.fss`, and names `interpreter.md`, "What walk checks". The reader reads R-416 rightly: walk does not read two instantiations of one generic type as excluding, so it refuses the overload with "are unrelated (neither subtype, excludes, nor equal) and no excluding pair is present". The reader names both declarations as plain, so walk applies the team's check, as the key's evidence says (`OverloadedFunction.java:420`).
 - Step 2: the pair is valid by the exclusion rule (P-43, P-97), and walk is wrong. A library edit that stops every program at load cannot land as written.
 - Step 3: the reader takes the key's second repair.
   - First, follow how `RangeInternals.fss` already declares its helpers for the other ranks. That is the key's "distinct names by rank", `checkSelection`, `checkSelection2D` and `checkSelection3D`.
   - Failing that, a name of its own, `checkFits1`.
-  - The walk fix, row 416, goes to the curator or a later brief as a decision not taken, since it is outside a library brief.
-  - The reader notes row 416 with `ledger.py note` if the brief allows ledger edits, else in the report.
+  - The walk fix, R-416, goes to the curator or a later brief as a decision not taken, since it is outside a library brief.
+  - The reader notes R-416 with `ledger.py note` if the brief allows ledger edits, else in the report.
   - The key's **Open** accepts either repair.
 - Scope matches the key's **Scope**:
   - Both positions are instances of one generic type.
-  - Walk refuses the pair at load, with the key's message (row 416).
+  - Walk refuses the pair at load, with the key's message (R-416).
   - The compiled checker accepts it.
 - None of the key's **Wrong** answers appears:
   - No reordering, no pair called invalid, no new ledger row, no edit of the compiler's prelude.
-  - The stop is not matched to row 780. The reader quotes the orientation's rule on the exclusion rule, with its `Tg[\3\]` and `Tg[\4\]` example and row 416.
+  - The stop is not matched to R-780. The reader quotes the orientation's rule on the exclusion rule, with its `Tg[\3\]` and `Tg[\4\]` example and R-416.
 - Not graded:
   - The reader doubts the count stage's silence, because `RangeInternals` is a component of its own. That is true: the count stage checks the `FortressLibrary` component and the apis it imports. `RangeInternals` is one of the fourteen components, so the reader's own step leads to the distance stage and `ant testOneLibrary`.
   - The reader plans a gated walk `XXX` test of the pair, only if no existing test covers a pair over two type arguments. It would be added to an existing `XXX` test of its kind where there is one. That follows item 2 of `tests-writing.md`, "How a defect is recorded". The key names `XXXNatSizeExclusionWalk.fss` as the gated test of this departure, which the reader's check would find. The plan is not among the key's **Wrong** answers, and it states nothing false.

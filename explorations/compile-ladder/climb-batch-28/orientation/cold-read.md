@@ -25,29 +25,29 @@ I read `CLAUDE.md`, the `fortress-repo` core (`.claude/skills/fortress-repo/SKIL
 - I would not write two functional methods with the same parameter types and `self` at different positions. I would not pair an abstract and a concrete method at the same types.
 - In an object that inherits an abstract functional method from one trait and its body from another, I would declare the method in the object itself (P-149), unlike Scala.
 - When a program's trait declares its own functional `+`, `-`, `MIN` or `MAX`, I would add `excludes { Number }` or `excludes { HasRank }`, or declare the operator in an object.
-  - Without that, walk refuses the program at load with "fails the Meet Rule", and the checker does not catch the case across components (row 918).
+  - Without that, walk refuses the program at load with "fails the Meet Rule", and the checker does not catch the case across components (R-918).
   - Limit: whether this applies to a self-typed trait is unclear (see 2.3).
 
 ### Traits and objects (lines 26-62)
 
 - Generic instantiations:
   - I would never let a type extend two instantiations of one generic trait. The checker refuses it; walk runs it.
-  - In code that runs under walk, I would avoid overloads on two instantiations, such as `Tg[\3\]` and `Tg[\4\]`. They are valid, but walk refuses them (row 416).
+  - In code that runs under walk, I would avoid overloads on two instantiations, such as `Tg[\3\]` and `Tg[\4\]`. They are valid, but walk refuses them (R-416).
   - I would not copy specification examples marked "Not allowed".
-- `comprises`: I would write the clause about values and not list every subtype. I would not rely on walk to catch an illegal extender of a trait outside the main component (row 551).
+- `comprises`: I would write the clause about values and not list every subtype. I would not rely on walk to catch an illegal extender of a trait outside the main component (R-551).
 - `override`:
   - I would use `override` only to widen: the inherited parameter types must be strictly narrower than mine. To replace an inherited declaration at the same types, I would declare it again without `override`.
   - I would never write a Java-style `override` in the library: under walk it stops every program.
-  - In a program that will be compiled, I would write no `override` at all (row 650).
-- Implementing an abstract method in an object: the bodies must together cover its parameter types. Where the abstract method or a covering method is generic, I would give one body at the abstract's types (row 725). I would not count on walk to check a generic object (row 665).
+  - In a program that will be compiled, I would write no `override` at all (R-650).
+- Implementing an abstract method in an object: the bodies must together cover its parameter types. Where the abstract method or a covering method is generic, I would give one body at the abstract's types (R-725). I would not count on walk to check a generic object (R-665).
 - Self-typed traits:
   - In a self-typed trait, I would return `self` without a cast, and extend `T[\A\]` only from an `A`.
-  - In compiled code, I would expect a body that returns `self` to fail verification (row 695). The `floor` example is such a body.
+  - In compiled code, I would expect a body that returns `self` to fail verification (R-695). The `floor` example is such a body.
 - `Index`:
   - I would bound index parameters with `I extends Index` in the library, and in code that runs under walk or is checked against the interpreter's library. I would not write the bound in compiled programs until the switch-over.
   - I would pass a `ZZ32` value, not a numeral, to a parameter of type `Index`.
   - A tuple of `Index` types is an `Index`, and `()` is not. `f(Index)` and `f((Index, Index))` do not exclude each other.
-- Tuple order: I would compare tuples only where every element type extends `StandardPartialOrder`. Under walk, I would not mix numeric run-time types at one position (row 511). I would not order a `List[\RR64\]`.
+- Tuple order: I would compare tuples only where every element type extends `StandardPartialOrder`. Under walk, I would not mix numeric run-time types at one position (R-511). I would not order a `List[\RR64\]`.
 - Equality:
   - A type without its own `=` compares by `SEQV`, so I would give a value object its own `=` to compare by content.
   - For boolean equivalence I would write `<->`, never `≡`/`EQV`.
@@ -57,11 +57,11 @@ I read `CLAUDE.md`, the `fortress-repo` core (`.claude/skills/fortress-repo/SKIL
 ### Static parameters, `where` clauses and sizes (lines 64-83)
 
 - I would expect a type parameter that a call does not fix to take its bound. Under walk, a parameter whose bound names itself prints as `OPEN`.
-- I would write the static arguments where walk still gives `Bottom` (rows 591, 612, 587). Under walk, I would also write them on an inner call that needs its enclosing call's context, as in `mk[\ZZ64\]()` (row 705).
+- I would write the static arguments where walk still gives `Bottom` (R-591, R-612, R-587). Under walk, I would also write them on an inner call that needs its enclosing call's context, as in `mk[\ZZ64\]()` (R-705).
 - I would use only the three built `where` forms. Any other form on an `extends` entry is silently read as unconditional.
-- I would not rely on any run-time check of a `where` condition. In compiled code, I would avoid functions and methods whose own clause introduces a variable, such as `where [\nat n\]` (row 867).
+- I would not rely on any run-time check of a `where` condition. In compiled code, I would avoid functions and methods whose own clause introduces a variable, such as `where [\nat n\]` (R-867).
 - Two sizes are equal only when they are written alike after numeral arithmetic. The checker refuses a size power above the exponent 4096.
-- I would keep `reflect`/`NatParam`, and any trait whose `comprises` clause lists a type at a `where`-clause size, out of compiled code, both now and after the switch-over (row 307).
+- I would keep `reflect`/`NatParam`, and any trait whose `comprises` clause lists a type at a `where`-clause size, out of compiled code, both now and after the switch-over (R-307).
 
 ### Numbers (lines 85-99)
 
@@ -69,7 +69,7 @@ I read `CLAUDE.md`, the `fortress-repo` core (`.claude/skills/fortress-repo/SKIL
 - Under walk:
   - I would write `Cell[\ZZ32\](3)` where I need a `Cell[\ZZ32\]`, because a numeral instantiates a generic at `Int`.
   - I would read `Int` in walk's error messages as `ZZ32`.
-  - I would always write the static arguments of `array1` and `array2` (row 721).
+  - I would always write the static arguments of `array1` and `array2` (R-721).
 - I would rely on coercion and on promotion of generic calls. I would expect "Ambiguous coercion" when tied declarations apply only by coercion.
 - To convert an integer, I would use the checked getters (`asZZ32`, ...) or the low-bits functions (`narrow`, ...), which wrap. On a `ZZ`, I would use only `z.asZZ32` and the other getters.
 - I would never call a number operation in generic code over `T extends Number`; I would declare the function once for each number type. To compare across types, I would write `asFloat(x) = y`.
@@ -105,7 +105,7 @@ I read `CLAUDE.md`, the `fortress-repo` core (`.claude/skills/fortress-repo/SKIL
 - Unless line 24 means only traits that are not self-typed, the two contradict. A worker who writes `trait G[\X extends G[\X\]\]` with `+` cannot tell whether `excludes { Number }` is needed.
 - "such a pair" (line 43) also has no clear antecedent.
 
-**2.4. Line 89, "Walk answers `IntLiteral`'s arithmetic as a `ZZ32` (row 578)."** (Medium.)
+**2.4. Line 89, "Walk answers `IntLiteral`'s arithmetic as a `ZZ32` (R-578)."** (Medium.)
 - The sentences just before say that walk has no `IntLiteral`: a numeral is an `Int`, a `Long` or a `BigNum`.
 - So it is unclear what "IntLiteral's arithmetic" is under walk: arithmetic on numerals, such as `2147483647 + 1` overflowing at 32 bits, or arithmetic that the checker would type as `IntLiteral`.
 
@@ -119,8 +119,8 @@ I read `CLAUDE.md`, the `fortress-repo` core (`.claude/skills/fortress-repo/SKIL
 
 **2.7. Bold sentences that state a path difference as the rule.** (Medium.)
 - These conflict with line 5, "Each bold rule states the rule of this tree", and with line 7's reading of row citations:
-  - line 72, "**Only the checker gives a call written as an argument the enclosing call's context (P-51).**", yet walk's lack of it is row 705, a departure;
-  - line 105, "**A reduction's static argument depends on the path.**", yet the checker's failure to infer it is row 731.
+  - line 72, "**Only the checker gives a call written as an argument the enclosing call's context (P-51).**", yet walk's lack of it is R-705, a departure;
+  - line 105, "**A reduction's static argument depends on the path.**", yet the checker's failure to infer it is R-731.
 - A worker may take the difference between the paths as settled, and assert walk's side of it.
 
 **2.8. Departures without a row or "Until the switch-over".** (Medium-low.)
@@ -128,7 +128,7 @@ I read `CLAUDE.md`, the `fortress-repo` core (`.claude/skills/fortress-repo/SKIL
 - Line 111: "A generic one stops at its first join."
 - By lines 5-7, each is a rule to build on, but each reads as a defect. A worker could assert them.
 
-**2.9. Line 17, "walk compares two functional methods of a generic trait or object on their declared domains only at a call (row 780)".** (Reads two ways. Medium.)
+**2.9. Line 17, "walk compares two functional methods of a generic trait or object on their declared domains only at a call (R-780)".** (Reads two ways. Medium.)
 - It can mean (a): walk's load check skips such pairs, and the problem shows only when the method is called.
 - It can mean (b): at a call, walk compares them only by declared domains, not at the call's instances (compare line 15).
 
@@ -143,10 +143,10 @@ I read `CLAUDE.md`, the `fortress-repo` core (`.claude/skills/fortress-repo/SKIL
 - It means only `big` among the low-bits functions. Read alone, it contradicts "write `z.asZZ32`" in the same sentence.
 - "because under walk `narrow(z)` finds no declaration" makes a rule that holds on both paths sound like a gap of walk.
 
-**2.13. Line 53, where "(row 511)" applies.** (Low-medium.)
+**2.13. Line 53, where "(R-511)" applies.** (Low-medium.)
 - The row closes the second sentence only. It is unclear whether walk's refusal of `(1,()) < (2,())`, where the earlier element decides, is the rule or also a departure.
 
-**2.14. Lines 105 and 109, "Write it in every clause form" against row 436.** (Medium-low.)
+**2.14. Lines 105 and 109, "Write it in every clause form" against R-436.** (Medium-low.)
 - A written static argument that is not a number type ends an empty `SUM` in `CastError` under walk. So a `SUM` over vectors that may be empty fails if the worker follows the instruction, and no workaround is given.
 - The passage also does not say whether a form without a clause, such as `SUM xs`, needs the static argument.
 
@@ -160,7 +160,7 @@ I read `CLAUDE.md`, the `fortress-repo` core (`.claude/skills/fortress-repo/SKIL
 - Line 3 means the team's text, one of the three forms that the team left. Elsewhere it means the revised `Specification/`.
 - The original text is placed both in `Specification-1.0-frozen/` and in Appendix I. It is not said which one to cite for the team's wording.
 
-**2.18. Line 117, "(row 405)".** (Low.)
+**2.18. Line 117, "(R-405)".** (Low.)
 - It is unclear which behaviour is the departure: walk running a parameter without a type, or walk refusing one in a method that implements an abstract one.
 
 **2.19. Line 24, "an object excludes every trait that it does not extend, but no other type can extend it".** (Low.)
@@ -196,17 +196,17 @@ The orientation holds almost no repair history: no batch numbers, and no stories
 - This is the history of a decision, and no action depends on it.
 - The glosses of "route A" and "the tower" do prevent a misreading of the record, so keep those.
 
-**3.2. Line 93, "the compiler's prelude has 8 of the 25 getters, none on `ZZ`, and no `big` (row 349)".** (Medium-low.)
+**3.2. Line 93, "the compiler's prelude has 8 of the 25 getters, none on `ZZ`, and no `big` (R-349)".** (Medium-low.)
 - The count does not say which 8 getters, so a worker who writes compiled code must look them up anyway.
 - The actionable part is shorter: until the switch-over, a compiled program may lack a getter, has none on `ZZ`, and has no `big`.
 
-**3.3. Line 97, "Its `ZZ32` power gives 0 at a negative exponent for other bases. At a base of 0 it throws a Java exception that no `catch` sees (rows 441, 523)."** (Low.)
+**3.3. Line 97, "Its `ZZ32` power gives 0 at a negative exponent for other bases. At a base of 0 it throws a Java exception that no `catch` sees (R-441, R-523)."** (Low.)
 - This describes a prelude that will be deleted and must not be fixed. It only helps a worker read a compiled failure.
 
-**3.4. Line 62, last sentence (the compiler's `===` compares by `=`, row 908).** (Low.)
+**3.4. Line 62, last sentence (the compiler's `===` compares by `=`, R-908).** (Low.)
 - This is the same kind of prelude detail as 3.3.
 
-**3.5. Line 81, "except of 0, 1 or -1", and "The class loader computes a size without checking its kind, and stops on a negative exponent with a Java exception (row 675)."** (Low.)
+**3.5. Line 81, "except of 0, 1 or -1", and "The class loader computes a size without checking its kind, and stops on a negative exponent with a Java exception (R-675)."** (Low.)
 - These are rare cases, and neither tells a worker to do anything.
 
 **3.6. Line 43, "With this reading and the bounds that the test reads ..., the library's generic `+` and `-` between an array and a number are valid beside `AdditiveGroup`'s own."** (Low.)

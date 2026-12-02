@@ -5,11 +5,11 @@
 2. Commit: 3ba2d005ff 2026-10-14; history block 1 2026-10-14 04:44Z.
 3. Cited by: FACTS F-140, F-176; POSITIONS none; skills sources.md:794.
 4. Exists today: tests found NatArithPowerWalk; none not found; rows now: 675 NEGATIVE-VERIFIED; entry's words agree. Tests: the wildcard `NatPower*Walk` matches NatPowerNegativeExponentWalk, NatPowerOutOfRangeWalk, NatPowerOverflowWalk (`ls ProjectFortress/tests/NatPower*Walk*`).
-5. Said elsewhere: revival-changes.md:83 "Walk refuses a negative exponent. The class loader computes a size without checking its kind, and stops on a negative exponent with a Java exception (row 675)."
+5. Said elsewhere: revival-changes.md:83 "Walk refuses a negative exponent. The class loader computes a size without checking its kind, and stops on a negative exponent with a Java exception (R-675)."
 6. Curator: none in the history.
 
 ### F-228
-1. Sources: cl/rung-walk-elements/REPORT.md (file ok; #1 ok, #5 ok, #10 ok); cl/rung-walk-overload-if/REPORT.md (file ok; "Row 718" ok, #1 ok).
+1. Sources: cl/rung-walk-elements/REPORT.md (file ok; #1 ok, #5 ok, #10 ok); cl/rung-walk-overload-if/REPORT.md (file ok; "R-718" ok, #1 ok).
 2. Commit: 20474c1449 2026-10-14; history block 1 2026-10-14 15:00Z.
 3. Cited by: FACTS F-59, F-220, F-141, F-143, F-144; POSITIONS none; skills sources.md:796/1198.
 4. Exists today: tests found UnwrittenListMapComprehensionWalk, ComprehensionTypedBindingWalk, UnwrittenSetBigOperatorsWalk, UnwrittenEmptyFloatSumWalk, IntMapComprehensionTypedWalk, UserBigOperatorResultTraitWalk; none not found; rows now: 510 NEGATIVE-VERIFIED, 705 NEGATIVE-VERIFIED, 716 NEGATIVE-VERIFIED, 717 NEGATIVE-VERIFIED, 718 FIXED; entry's words agree.
@@ -25,7 +25,7 @@
 6. Curator: none in the history.
 
 ### F-239
-1. Sources: cl/rung-walk-overload-if/REPORT.md (file ok; "Row 673" ok, #1 ok).
+1. Sources: cl/rung-walk-overload-if/REPORT.md (file ok; "R-673" ok, #1 ok).
 2. Commit: 9879d43860 2026-10-16; history block 1 2026-10-16 17:36Z.
 3. Cited by: FACTS F-7; POSITIONS none; skills sources.md:797.
 4. Exists today: tests found IfClauseObjectWalk, IfClauseNumberWalk, IfClauseStringWalk; none not found; files found if.tex; rows now: 746 NEGATIVE-VERIFIED; entry's words agree.
@@ -49,7 +49,7 @@
 6. Curator: none in the history.
 
 ### F-252
-1. Sources: cl/rung-walk-generic-pairs/REPORT.md (file ok; #1 ok, #5 ok); cl/rung-walk-overload-if/REPORT.md (file ok; "Row 373" ok, #1 ok, #9 ok).
+1. Sources: cl/rung-walk-generic-pairs/REPORT.md (file ok; #1 ok, #5 ok); cl/rung-walk-overload-if/REPORT.md (file ok; "R-373" ok, #1 ok, #9 ok).
 2. Commit: 6d187d0697 2026-10-17; history block 1 2026-10-17 17:40Z.
 3. Cited by: FACTS F-27, F-253, F-257, F-155; POSITIONS none; skills sources.md:710/711/721/732/748/792.
 4. Exists today: tests found DispatchRenamedGenericArmWalk, DispatchSwappedGenericArmWalk, GenericPairNestedBoundsWalk, XXXOverloadExistentialMeetWalk, GenericBoundsNoMeetWalk, NoDuplicatesRuleWalk, NoDuplicatesRuleSizeWalk, GenericOverloadInstancesApartWalk, GenericBoundsMeetWalk, GenericFBoundsMeetWalk, GenericPairExcludingWalk, GenericSizePairNestedWalk, ShuffleTest, GenericPairExcludesTogetherWalk; none not found; rows now: 416 NEGATIVE-VERIFIED, 539 NEGATIVE-VERIFIED, 787 NEGATIVE-VERIFIED; entry's words agree.
@@ -124,7 +124,7 @@
 1. Sources: cl/rung-walk-generic-pairs/REPORT.md (file ok; #1 ok, #5 ok); cl/rung-existential-reduction/REPORT.md (file ok; #5 ok).
 2. Commit: e06bd068e7 2026-10-22; history block 1 2026-10-22 12:13Z, split from F-252.
 3. Cited by: FACTS F-252, F-257; POSITIONS none; skills sources.md:792.
-4. Exists today: tests found GenericBesideGenericSameDomain, GenericBesidePlainSameDomain, NoDuplicatesRuleWalk, NoDuplicatesRuleSizeWalk; none not found; files found XXXNoDuplicatesRuleUnboundedBesideAny.test; rows now: 759 FIXED; entry's words agree. Row 759 FIXED (`1bc0a9083`); the entry names `compiler_tests/XXXNoDuplicatesRuleUnboundedBesideAny.test` (found; `ls ProjectFortress/compiler_tests/*NoDuplicatesRuleUnboundedBesideAny*` gives that .test and NoDuplicatesRuleUnboundedBesideAny.fss, the row's reproducer).
+4. Exists today: tests found GenericBesideGenericSameDomain, GenericBesidePlainSameDomain, NoDuplicatesRuleWalk, NoDuplicatesRuleSizeWalk; none not found; files found XXXNoDuplicatesRuleUnboundedBesideAny.test; rows now: 759 FIXED; entry's words agree. R-759 FIXED (`1bc0a9083`); the entry names `compiler_tests/XXXNoDuplicatesRuleUnboundedBesideAny.test` (found; `ls ProjectFortress/compiler_tests/*NoDuplicatesRuleUnboundedBesideAny*` gives that .test and NoDuplicatesRuleUnboundedBesideAny.fss, the row's reproducer).
 5. Said elsewhere: interpreter.md:61 "two declarations of one name that its parameter-by-parameter check cannot order. It accepts them if `comprises` clauses cover the overlap."; (FACTS F-257  not matched)
 6. Curator: none in the history.
 
@@ -141,7 +141,7 @@
 2. Commit: ff19305cca 2026-10-23; history block 1 2026-10-23 16:54Z.
 3. Cited by: FACTS none; POSITIONS none; skills sources.md:827/1307.
 4. Exists today: tests found XXXNotEqualOwnEquality, ListEqualityElementwise; none not found; files found FortressLibrary.fss, List.fsi; rows now: 807 NEGATIVE-VERIFIED; entry's words agree.
-5. Said elsewhere: tests-writing.md:32 "It and `=/=` call a type's own `=` only if the type extends a `FortressLibrary` trait that declares `=`, such as `Equality` (ledger row 807)."
+5. Said elsewhere: tests-writing.md:32 "It and `=/=` call a type's own `=` only if the type extends a `FortressLibrary` trait that declares `=`, such as `Equality` (ledger R-807)."
 6. Curator: none in the history.
 
 ### F-304
@@ -225,11 +225,11 @@
 6. Curator: none in the history.
 
 ### F-341
-1. Sources: cl/rung-numeral-types/REPORT.md (file ok; "What changed and why" ok); cl/rung-static-numerals/REPORT.md (file ok); cl/rung-numeral-leftovers/REPORT.md (file ok); cl/rung-walk-load-check-generic-numeral/REPORT.md (file ok; "Row 981: a numeral type in a comprises c" ok); cl/rung-walk-bounds-tuple-numeral-type/REPORT.md (file ok).
+1. Sources: cl/rung-numeral-types/REPORT.md (file ok; "What changed and why" ok); cl/rung-static-numerals/REPORT.md (file ok); cl/rung-numeral-leftovers/REPORT.md (file ok); cl/rung-walk-load-check-generic-numeral/REPORT.md (file ok; "R-981: a numeral type in a comprises c" ok); cl/rung-walk-bounds-tuple-numeral-type/REPORT.md (file ok).
 2. Commit: 3de571bac7 2026-11-09; history block 1 2026-11-09 07:05Z.
 3. Cited by: FACTS F-57, F-74, F-79, F-118, F-123, F-128, F-131, F-262, F-326; POSITIONS none; skills sources.md:1190/1193/1207/1234/1237/1238/1239/1269/1569/1653.
 4. Exists today: tests found NumeralTypesWalk, NumeralOwnTypeWalk, NumeralNoCoercionRefusedWalk, NumeralAtReturnWalk, NumeralWhereRefusedWalk, NumeralFoldedConstantLibraryWalk, NumeralRoundsToInfinityWalk, NumeralPointRoundsToInfinityWalk, NumeralPointRoundsToInfinityAtParameterWalk, NumeralFoldedRoundsToInfinityWalk; none not found; files found Numerals.java, NumeralTypesWalk.fss; rows now: 1135 NEGATIVE-VERIFIED; entry's words agree.
-5. Said elsewhere: revival-changes.md:93 "A numeral converts where it stands (P-173).** A numeral's own type is `NaturalNumeral[\n, r, v\]`, or `RadixPointNumeral[\n, m, r, v\]` with a radix point (P-174)."; interpreter.md:29 "A numeral type written as a static parameter's bound or a `typecase` arm's type loads and runs, as in `bnd[\T extends NaturalNumeral[\1, 10, 3\]\](x: ZZ32): ZZ32 = x` (ledger row 1135)."
+5. Said elsewhere: revival-changes.md:93 "A numeral converts where it stands (P-173).** A numeral's own type is `NaturalNumeral[\n, r, v\]`, or `RadixPointNumeral[\n, m, r, v\]` with a radix point (P-174)."; interpreter.md:29 "A numeral type written as a static parameter's bound or a `typecase` arm's type loads and runs, as in `bnd[\T extends NaturalNumeral[\1, 10, 3\]\](x: ZZ32): ZZ32 = x` (ledger R-1135)."
 6. Curator: none in the history.
 
 ### F-343

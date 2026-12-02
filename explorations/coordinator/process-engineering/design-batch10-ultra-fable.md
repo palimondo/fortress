@@ -1,12 +1,12 @@
 # Design: the four-piece step in ultracode, Fable-led (blind design)
 
-Designed from `blind-brief/content.md` and `blind-brief/requirements.md`, the project skill `.claude/skills/fortress-repo/`, the source tree at the base, the specification, the gap ledger and `repo-internals.md`; no batch record, workflow script or other design was read. The base is the commit the brief's line numbers belong to (`cec70988b`; its `changes.tex` entries sit at the brief's lines 1004, 1257, 1559 and 2127, and the ledger ends at row 609). Models are named by tier only: Fable (strongest), Opus, Sonnet. No cost is estimated here.
+Designed from `blind-brief/content.md` and `blind-brief/requirements.md`, the project skill `.claude/skills/fortress-repo/`, the source tree at the base, the specification, the gap ledger and `repo-internals.md`; no batch record, workflow script or other design was read. The base is the commit the brief's line numbers belong to (`cec70988b`; its `changes.tex` entries sit at the brief's lines 1004, 1257, 1559 and 2127, and the ledger ends at R-609). Models are named by tier only: Fable (strongest), Opus, Sonnet. No cost is estimated here.
 
 ## 1. The design in plain words
 
 **Shape.** Five workflows in sequence, each one resumable, with the coordinator (a Fable session) reading the results between them: *Read*, *Build*, *Review*, *Integrate and gate*, *Record and land*. The four pieces W, C, G and N each get a branch cut from the base (`step10/w`, `step10/c`, `step10/g`, `step10/n`) in a worktree seeded from one base build. Inside a piece the work is cut into *groups*: a defect or a crash for W and C, a library section for G and N (twenty-four groups in all, listed in section 2). A group is the unit of reading, of test-first implementation and of review; a piece is the unit of branch, suite run, measurement and report; the merged tree is the unit of the gate and of landing.
 
-**Read.** Every group is diagnosed twice, independently, by two Fable readers with different starting points (one from the error and the body outward, one from the specification passage and the library's precedents inward), and a third Fable adjudicator resolves them against the code into a *work order*: the cause, the precedent at file and line, the edit as a sketch, the tests to write with their keys and asserted values, the failing text expected on the base, and the sites to leave with a ledger row because only the checker could repair them. The six hardest groups (rows 593, 604 and 597, the four crashes, and row 588) go through a judge panel instead: three independent approaches, scored by a judge on fit to the cited passage, blast radius on the "must keep its verdict" lists and testability through the harness keys. A boundary auditor then reads all twenty-four work orders at once for two pieces touching one declaration, a test name used twice, or an item the brief lists under "not this piece's". Readers run probes only against the base build through `old-fortress.sh`; they edit nothing.
+**Read.** Every group is diagnosed twice, independently, by two Fable readers with different starting points (one from the error and the body outward, one from the specification passage and the library's precedents inward), and a third Fable adjudicator resolves them against the code into a *work order*: the cause, the precedent at file and line, the edit as a sketch, the tests to write with their keys and asserted values, the failing text expected on the base, and the sites to leave with a ledger row because only the checker could repair them. The six hardest groups (R-593, R-604 and R-597, the four crashes, and R-588) go through a judge panel instead: three independent approaches, scored by a judge on fit to the cited passage, blast radius on the "must keep its verdict" lists and testability through the harness keys. A boundary auditor then reads all twenty-four work orders at once for two pieces touching one declaration, a test name used twice, or an item the brief lists under "not this piece's". Readers run probes only against the base build through `old-fortress.sh`; they edit nothing.
 
 **Build.** One agent per piece writes all of the piece's tests first (the promotions by `git mv` and re-key, the owed tests, the pins), commits them test-only, one commit per group, and sees them fail or pin on the unedited seeded worktree, which is the base's code; for the library sites that no walk test can see fail, the before is the error's row in the landed per-site list, cited. Then one fresh agent per group, in sequence on the piece's branch, makes its fix, builds what its edit reaches (W and C: `ant compileAll`; G and N: nothing), sees its tests pass through the harness, commits with the original-tree flag and the footer, and pushes. A finisher per piece runs the suite the piece reaches once on its final code and the measurements once (C: checker count and distance; G and N: distance; W: none, by the skill's rule), reads the per-site list with lines mapped through the diff, and writes the committed piece report. The machine runs two agents at a time, so the four pieces advance two abreast, and the script serializes the heavy runs (a whole suite, a distance, the gate) so that at most one holds the four JVMs or the 4 GB at once.
 
@@ -59,30 +59,30 @@ Your final text is data for the script: fill the schema; quote runs as two to fi
 // Groups: the unit of reading, test-first implementation and review. Sites and lines are the brief's.
 const GROUPS = [
   // W: walk's evaluator only. Tests in ProjectFortress/tests/.
-  { id:'W1', piece:'W', hard:false, title:'rows 544 and 534: load-time refusal of an uncovered functional-method meet and of a written-Any single parameter',
+  { id:'W1', piece:'W', hard:false, title:'R-544 and R-534: load-time refusal of an uncovered functional-method meet and of a written-Any single parameter',
     files:['interpreter/evaluator/values/OverloadedFunction.java','interpreter/evaluator/BuildEnvironments.java'],
     tests:{ promote:['XXXFunctionalMethodMeetInherited','XXXOverloadSingleParamBoundAny'],
             owed:['meet declared and covered-by-two-declarations both load (plain, passes before and after)',
                   'no-extends type parameter beside a written Any still loads (pin)'] },
     keep:['ComprisesMeetWalk','GenericBesidePlainTwoBounds','ComprisesUnlistedExtender','String symbolic families load'] },
-  { id:'W2', piece:'W', hard:true,  title:'row 588, the lone-parameter pin, the stale reductions sentence',
+  { id:'W2', piece:'W', hard:true,  title:'R-588, the lone-parameter pin, the stale reductions sentence',
     files:['interpreter/evaluator/EvaluatorBase.java','types/FType.java','types/TypeLatticeOps.java',
            'Specification/basic/inference.tex','Specification/basic/expressions/reductions.tex','Specification/appendices/changes.tex'],
     tests:{ promote:['XXXInferContravariantWalk'], owed:['lone-parameter pin: Fruit,Fruit over Apple,Pear,Pear; Any,Any over Apple,Cherry,Apple'] },
     keep:['InferUnfixedBoundWalk','InferLoneUnboundedWalk','simpleSum','setSum','expected failures 549 587 589 591 592','unwritten SUM stays an expected failure'] },
   // C: the compiled checker. Tests in ProjectFortress/compiler_tests/. Each fix: ant compileAll, global.map, library order.
-  { id:'C1', piece:'C', hard:false, title:'row 563: abstract-method check renames the inherited method\'s static parameters apart (note on row 561)',
+  { id:'C1', piece:'C', hard:false, title:'R-563: abstract-method check renames the inherited method\'s static parameters apart (note on R-561)',
     files:['scala_src/typechecker/AbstractMethodChecker.scala'], tests:{ promote:['XXXInheritedAbstractMethodStaticParamSameName'] } },
-  { id:'C2', piece:'C', hard:true,  title:'row 593: a lone type parameter with a dependent bound takes the narrowest candidate',
+  { id:'C2', piece:'C', hard:true,  title:'R-593: a lone type parameter with a dependent bound takes the narrowest candidate',
     files:['scala_src/typechecker/impls/Functionals.scala'], tests:{ promote:['XXXInferDependentBound','InferDependentBoundLink'] } },
-  { id:'C3', piece:'C', hard:true,  title:'row 604: varargs applicability (none, five, six) and the body type ImmutableArray[T, ZZ32]; functions.tex callout and a new Appendix I entry',
+  { id:'C3', piece:'C', hard:true,  title:'R-604: varargs applicability (none, five, six) and the body type ImmutableArray[T, ZZ32]; functions.tex callout and a new Appendix I entry',
     files:['nodes_util/NodeUtil.java','compiler/Types.java','scala_src/typechecker/impls/Functionals.scala','Specification/basic/functions.tex','Specification/appendices/changes.tex'],
     tests:{ promote:['XXXVarargsNoTrailingArgument'], owed:['five and six varargs arguments','a varargs parameter used as a sequence in its body'] } },
-  { id:'C4', piece:'C', hard:false, title:'row 605: a naked field reference reads the field, not the inherited getter',
+  { id:'C4', piece:'C', hard:false, title:'R-605: a naked field reference reads the field, not the inherited getter',
     files:['scala_src/typechecker/ (where an object\'s names are bound for its body)'], tests:{ promote:['XXXFieldBesideInheritedGetter'] } },
-  { id:'C5', piece:'C', hard:false, title:'row 574: the duplicate-domain message names the first parameter',
+  { id:'C5', piece:'C', hard:false, title:'R-574: the duplicate-domain message names the first parameter',
     files:['scala_src/typechecker/OverloadingChecker.scala (message only)'], tests:{ owed:['functional method with self second, keyed on the fixed message, failing on the base'] } },
-  { id:'C6', piece:'C', hard:true,  title:'row 597, checker half: an object expression read against comprises; changes.tex entry "The traits that extend a closed trait"',
+  { id:'C6', piece:'C', hard:true,  title:'R-597, checker half: an object expression read against comprises; changes.tex entry "The traits that extend a closed trait"',
     files:['scala_src/typechecker/TypeHierarchyChecker.scala','scala_src/typechecker/AbstractMethodChecker.scala','Specification/appendices/changes.tex'],
     tests:{ owed:['compile_err_contains test of the new error, or the row note saying what blocks it'] } },
   { id:'C7', piece:'C', hard:true,  title:'crash 1: __bigOperator\'s local body(i), "Type is not inferred"' , files:['the file the trace names'], tests:{ owed:['minimal program as an XXX test keyed on the crash output, or the row alone'] } },
@@ -95,9 +95,9 @@ const GROUPS = [
   { id:'G4', piece:'G', hard:false, title:'reductions II, 11 sites: BIG MIN, BIG MINNUM, BIG //, embiggen (BR), MIMapReduceReduction, SimpleMappedIndexed, NestedGenerator, PairGenerator, NaiveSeqGenerator', lines:'.fss 3022-3777 part' },
   { id:'G5', piece:'G', hard:false, title:'generators of generators and relational predicates, 17 sites (mostly NM)', lines:'.fss 4564-4695, .fsi 2634-2692' },
   // N: numbers, orderings, List, natives. No build. Tests in ProjectFortress/tests/.
-  { id:'N7', piece:'N', hard:false, title:'row 590: MatchFailure extends UncheckedException in both files', tests:{ promote:['XXXTypecaseNoMatchUncheckedWalk'] }, keep:['TypecaseNoMatchWalk'] },
-  { id:'N8', piece:'N', hard:false, title:'row 602: StridedFullRange3D\'s shiftLeft and shiftRight', tests:{ promote:['XXXStridedRange3DShiftWalk'] } },
-  { id:'N1', piece:'N', hard:false, title:'the drop: builtinPrimitive, fail, nullary BIG <| back to the team\'s unbounded declaration; 18 sites; row 560 first part; FACTS line', tests:{ owed:['pins: fail, a List comprehension, a Writer call'] } },
+  { id:'N7', piece:'N', hard:false, title:'R-590: MatchFailure extends UncheckedException in both files', tests:{ promote:['XXXTypecaseNoMatchUncheckedWalk'] }, keep:['TypecaseNoMatchWalk'] },
+  { id:'N8', piece:'N', hard:false, title:'R-602: StridedFullRange3D\'s shiftLeft and shiftRight', tests:{ promote:['XXXStridedRange3DShiftWalk'] } },
+  { id:'N1', piece:'N', hard:false, title:'the drop: builtinPrimitive, fail, nullary BIG <| back to the team\'s unbounded declaration; 18 sites; R-560 first part; FACTS line', tests:{ owed:['pins: fail, a List comprehension, a Writer call'] } },
   { id:'N3', piece:'N', hard:false, title:'numeric hierarchy, 11 sites: simplestRationalBetween, QQ, Integral (I3), ZZ64, ZZ' },
   { id:'N4', piece:'N', hard:false, title:'LexicographicOrder, partition, strToFloat, the tuples\' < and CMP (G1, 18 sites), 21 sites' },
   { id:'N5', piece:'N', hard:false, title:'List.fss, 20 sites, and its export check' },
@@ -228,7 +228,7 @@ Commit the fix with the original-tree flag and the footer; push. Return RESULT.\
 
 const finishPrompt = (P, results) => PREAMBLE(PARTS[P].concat(['checker-measurements','tests-running']), args.wt[P]) + `
 Piece ${P} is implemented (results below). On this final code, once: ${P === 'W' ? 'ant testSystem' : P === 'C' ? 'ant testFast, then the checker count and the distance (background, polled)' : 'ant testSystem, then the distance (background, polled)'}.
-${P === 'W' ? 'Do not run the measurements: every path of this piece is one they cannot see; say so, naming the paths.' : 'Read the distance by the per-site list (tmp/dist/errors.tsv) against the landed list at the base, mapping lines through git diff ' + args.base + '..HEAD; never by the class table (row 577). Name every site cleared, every site that stayed with its row, and every error that appeared, as unmasked (behind a repaired crash) or as caused.'}
+${P === 'W' ? 'Do not run the measurements: every path of this piece is one they cannot see; say so, naming the paths.' : 'Read the distance by the per-site list (tmp/dist/errors.tsv) against the landed list at the base, mapping lines through git diff ' + args.base + '..HEAD; never by the class table (R-577). Name every site cleared, every site that stayed with its row, and every error that appeared, as unmasked (behind a repaired crash) or as caused.'}
 Write ${args.stepDir}/report-${P}.md in the form the newest landed piece report has (find it with git log -1 --name-only on the stepDir pattern of the skill): what done means item by item, each repair with the way not taken, the failing and passing lines with their commands, the sites left with their rows, walk values changed with before and after, the specification passages changed, and the finished prose for the ledger, FACTS and PLAN lines. Commit the report alone; push. Return RESULT (group '${P}-final').\n${JSON.stringify(results)}`
 
 const built = await parallel(PIECES.map(P => async () => {
@@ -371,13 +371,13 @@ export const meta = { name:'batch10-record', description:'Fold the ledger, FACTS
 
 phase('Record')
 await once(() => agent(PREAMBLE(['area-records','committing','area-specification'], args.wt.I) + `
-You work alone, so you may edit the coordinator's files. On ${args.br.I}: in the ledger close rows 544, 534, 588, 563,
-593, 604, 605, 574, 590 and 602 (each when its test passes, as the piece reports show); close row 597's checker half or
-note what blocks it; close row 560's first part; open rows for the lone-parameter pin, the four crashes (closed where
-repaired) and every site G and N left; notes on rows 425, 561, 577 and 488 as the brief says; rows are never renumbered.
+You work alone, so you may edit the coordinator's files. On ${args.br.I}: in the ledger close R-544, R-534, R-588, R-563,
+R-593, R-604, R-605, R-574, R-590 and R-602 (each when its test passes, as the piece reports show); close R-597's checker half or
+note what blocks it; close R-560's first part; open rows for the lone-parameter pin, the four crashes (closed where
+repaired) and every site G and N left; notes on R-425, R-561, R-577 and R-488 as the brief says; rows are never renumbered.
 Correct the FACTS entry on the written bound Object; mark PLAN item 20 built. Write ${args.stepDir}/README.md (or the
 name the newest landed step record uses) from the four piece reports, the gate summary and the distance reading below:
-the aim's three lines answered, each piece's "what done means" as built, the sets walk now refuses, row 588's instance,
+the aim's three lines answered, each piece's "what done means" as built, the sets walk now refuses, R-588's instance,
 the revised passages, the distance by class, the questions left for Pavol. Commit the record files alone (explorations/
 only, so no re-gate); push. Return the commit.\n${JSON.stringify(args.readings)}`,
   { phase:'Record', label:'records', model:T.fable, effort:'max' }))
@@ -414,7 +414,7 @@ Each piece's branch is linear: per group a test-only commit, then a fix commit; 
 2. Diagnoses are made twice from different starting points and adjudicated against the code; a disagreement neither side settles becomes a row or a question, never a guess. The six hard groups get three independent approaches and a judge. A boundary auditor reads all orders together before anything is built, because section 3's ownership is the one thing no single piece can see.
 3. Tests first, mechanically: the tests-first agent works on the unedited seeded worktree, so every failing run is the base's code without `old-fortress.sh` subtleties; any later test change goes through `old-fortress.sh`. Promotions are `git mv`, so the suite would have gone red the day the defect went without the rename.
 4. Each group is a fresh agent on the piece's branch: a short context, a clean recovery point, and the previous groups' results handed in as data; the finisher is another fresh context, so the suite verdict and the measurement reading are not written by the hand that made the edits.
-5. The piece's own suite runs once on its final code (W, G and N `testSystem`; C `testFast`), so a regression is attributed to a piece before the merge; the measurements run once per piece, read by the per-site list through the diff, never by the class table (row 577).
+5. The piece's own suite runs once on its final code (W, G and N `testSystem`; C `testFast`), so a regression is attributed to a piece before the merge; the measurements run once per piece, read by the per-site list through the diff, never by the class table (R-577).
 6. Review refutes rather than confirms: two mechanical audits whose checks the tree itself answers; three lenses, one of them a different tier; a completeness critic with the brief's checklist. Repairs loop at most three times, and a code repair re-runs the finisher, since a verdict stands only for the code it ran on.
 7. Only the merged gate decides, once per code state: build, smoke (the whole library under W's new load-time checks, the one interaction the brief names), both suites, counts against the landed summary, the atomic runs, the ladder, the checker count, the distance. Red is triaged to a piece and fixed on the integration branch, test-first, and gated again; three reds stop the step for Pavol.
 8. The record is written by one agent working alone (the parallel-edit rule of `area-records.md`) and checked by another against the brief's lists; `main` moves by fast-forward only after `git log origin/main..main` shows only the step.
@@ -432,7 +432,7 @@ Each piece's branch is linear: per group a test-only commit, then a fix commit; 
 5. **The harness's slot count and the agent type.** Confirm two agents at a time on this machine (the harness caps at CPUs minus two). Decide whether the preamble and the skill parts common to a piece go into project agent types (`.claude/agents/`) before the run; a type written now is found only after the next process restart, so it is a decision for the start, not mid-step.
 6. **The wall clock across the stop.** Time one reader and one group fix on this machine before committing to the schedule; with two slots the reading phase alone is about sixty agents, and the stop falls inside the build phase whatever the order, so the first check-in series is armed before Workflow 1 starts.
 7. **"A few lines" for a crash repair.** The brief repairs a crash only where the trace finds a few lines and the text says what to report; give the judge a number (the design proposes about twenty lines in one file) or leave it to the judge and have the critic flag anything larger.
-8. **Row 604's test shape for the over-acceptance.** A varargs parameter typed as its element compiles today; an expected-failure compile test cannot hold it, and the owed test "a varargs parameter used as a sequence in its body" is a positive program the fix makes compile; confirm that the over-acceptance face is held by the row until the fix, then by that test.
+8. **R-604's test shape for the over-acceptance.** A varargs parameter typed as its element compiles today; an expected-failure compile test cannot hold it, and the owed test "a varargs parameter used as a sequence in its body" is a positive program the fix makes compile; confirm that the over-acceptance face is held by the row until the fix, then by that test.
 9. **N2's contested sites.** `assert`'s and `deny`'s `x: Any` and the bare `throw ForbiddenException`: the brief lists the ways and leaves the reading open; decide whether the adjudicator may choose among the library's devices or must list them for Pavol and leave the sites as rows for this step.
 10. **Landing.** Whether Pavol wants the gate summary shown before Workflow 5 lands, or his yes to the step covers it (the protocol's "a step his yes already covers is taken without asking again").
 11. **Disk and memory at start.** 10 GB free of 252 GB today; five worktrees, their caches and the gate's cache copies need a few GB; sweep `/tmp/fortress*rats` once, with no agent live, before seeding.

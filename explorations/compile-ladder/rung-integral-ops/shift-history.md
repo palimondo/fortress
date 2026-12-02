@@ -1,7 +1,7 @@
 <!-- Where LSHIFT and RSHIFT sit in the numeric tower, what the library assumes about
 out-of-range counts, when the interpreter's saturating test was written, and how the
 specification's `shift` relates to either spelling; by a delegated worker on 2026-09-22 for
-Pavol's four questions on ledger row 335.  Read-only on sources; the four ZZ numbers below
+Pavol's four questions on ledger R-335.  Read-only on sources; the four ZZ numbers below
 were measured with `./bin/fortress` on a throwaway probe outside the tree. -->
 
 # LSHIFT and RSHIFT: the tower, the uses, the history, the spec

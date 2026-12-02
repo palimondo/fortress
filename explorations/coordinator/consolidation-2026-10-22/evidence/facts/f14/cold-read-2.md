@@ -34,18 +34,18 @@ General notes:
 
 **Established:** Walk's load check first compares two overloads parameter by parameter. A pair that this check finds excluding loads. If it refuses a pair of two declarations that each have static parameters of their own (a generic function, a generic object's constructor, or a functional method that declares its own static parameters in a non-generic trait or object), walk reads the pair again on the declared domains, each over all its own instances. It loads the pair if it satisfies the No Duplicates Rule, the Return Type Rule and the Meet Rule. A pair that the parameter check orders is read again only for No Duplicates (`F-?1`). The Return Type reading is in `F-?2`. Limits of the readings:
 
-- The parameter check does not see `Tg[\3\]` and `Tg[\4\]` (one generic type at two different ground static arguments) as excluding, so two plain declarations with such parameter types are refused (row 416).
-- For the Meet Rule, walk looks for a covering third declaration only if, at each position, the two types are equal, or one is a static parameter, or both are instances of one generic type whose arguments match by the same three tests. Otherwise it refuses (row 539).
-- A pair whose domains exclude when read as whole tuples also loads, if neither declaration has a `where` clause of its own (F-258, row 787).
+- The parameter check does not see `Tg[\3\]` and `Tg[\4\]` (one generic type at two different ground static arguments) as excluding, so two plain declarations with such parameter types are refused (R-416).
+- For the Meet Rule, walk looks for a covering third declaration only if, at each position, the two types are equal, or one is a static parameter, or both are instances of one generic type whose arguments match by the same three tests. Otherwise it refuses (R-539).
+- A pair whose domains exclude when read as whole tuples also loads, if neither declaration has a `where` clause of its own (F-258, R-787).
 - A pair with a varargs parameter is not read again and stays refused (F-257).
 
 At a call, a functional method of a generic trait or object is compared on the instance that the call makes. A generic dotted method is compared the same way, except that when exactly one of the two declared domains lies inside the other, walk picks the inner one (F-253).
 
 **Conditions:** Under walk, at load. Applies to pairs of declarations with static parameters of their own. Functional methods of a generic trait or object are not read at load but at each call. Varargs pairs are left out.
 
-**Consequence:** A worker can expect walk to load a valid generic overload pair that the parameter check alone would refuse, within the limits above. Rows 416, 539 and 787 name valid pairs that walk still refuses. When a pair is refused, the worker should check those limits before suspecting the library.
+**Consequence:** A worker can expect walk to load a valid generic overload pair that the parameter check alone would refuse, within the limits above. R-416, R-539 and R-787 name valid pairs that walk still refuses. When a pair is refused, the worker should check those limits before suspecting the library.
 
-**Evidence:** Gated by `tests/DispatchRenamedGenericArmWalk`, `DispatchSwappedGenericArmWalk`, `GenericPairNestedBoundsWalk` (load and dispatch), and the expected failure `XXXOverloadExistentialMeetWalk` (row 539). Detail in `compile-ladder/rung-walk-generic-pairs/REPORT.md` sections 1 and 5.
+**Evidence:** Gated by `tests/DispatchRenamedGenericArmWalk`, `DispatchSwappedGenericArmWalk`, `GenericPairNestedBoundsWalk` (load and dispatch), and the expected failure `XXXOverloadExistentialMeetWalk` (R-539). Detail in `compile-ladder/rung-walk-generic-pairs/REPORT.md` sections 1 and 5.
 
 **Could not resolve:**
 
@@ -58,17 +58,17 @@ At a call, a functional method of a generic trait or object is compared on the i
 
 ## F-?1: equal declared domains are refused by No Duplicates
 
-**Established:** Under walk, two declarations with equal declared domains are refused under the No Duplicates Rule ("fails because their parameter lists have the same types"). This holds when at least one of them has static parameters of its own, and even when the parameter check orders them. The parameter check treats a type parameter as strictly below its bound, so it would order `h[\T extends Number\](x: T, y: T)` before `h(x: Number, y: Number)`, though both cover the same arguments. Walk compares the domains and refuses the pair. An unbounded type parameter (bound `Any`) counts too: `g[\T\](a: T)` beside `g(a: Any)` is refused by walk, but the compiled checker accepts it (row 759).
+**Established:** Under walk, two declarations with equal declared domains are refused under the No Duplicates Rule ("fails because their parameter lists have the same types"). This holds when at least one of them has static parameters of its own, and even when the parameter check orders them. The parameter check treats a type parameter as strictly below its bound, so it would order `h[\T extends Number\](x: T, y: T)` before `h(x: Number, y: Number)`, though both cover the same arguments. Walk compares the domains and refuses the pair. An unbounded type parameter (bound `Any`) counts too: `g[\T\](a: T)` beside `g(a: Any)` is refused by walk, but the compiled checker accepts it (R-759).
 
 **Conditions:** Under walk, at load. At least one of the two declarations is generic in its own right.
 
-**Consequence:** Do not overload a generic declaration beside another declaration whose declared domain equals its domain, even when one looks "more specific" because of a bound. On this pattern, walk and the checker disagree (row 759).
+**Consequence:** Do not overload a generic declaration beside another declaration whose declared domain equals its domain, even when one looks "more specific" because of a bound. On this pattern, walk and the checker disagree (R-759).
 
 **Evidence:** Gated by `tests/GenericBesideGenericSameDomain`, `GenericBesidePlainSameDomain`, `NoDuplicatesRuleWalk`, `NoDuplicatesRuleSizeWalk` (refused). Detail in `compile-ladder/rung-walk-generic-pairs/REPORT.md` sections 1 and 5, and `compile-ladder/rung-existential-reduction/REPORT.md` section 5.
 
 **Could not resolve:**
 
-- Row 759: which path is wrong, walk in refusing or the checker in accepting. The entry gives no verdict or status. I would guess that the checker is wrong under the No Duplicates Rule, but that is a guess. Unclear wording.
+- R-759: which path is wrong, walk in refusing or the checker in accepting. The entry gives no verdict or status. I would guess that the checker is wrong under the No Duplicates Rule, but that is a guess. Unclear wording.
 
 ---
 
@@ -119,20 +119,20 @@ Otherwise walk refuses the pair with "fails the Return Type Rule". The two `Shap
 
 ## F-257: walk names the rule that a refused generic pair breaks
 
-**Established:** When walk's load check refuses a pair after reading it on its declared domains, the message names the rule that the pair breaks. Such pairs are those that the parameter check refused where both declarations, or one of them, have static parameters of their own (F-252, F-27), and those that the check ordered, which are read for No Duplicates only (`F-?1`). The three messages are quoted: Return Type ("fails the Return Type Rule: … not found to be a subtype …"), Meet ("fails the Meet Rule: … no declaration is found …") and No Duplicates ("fails because their parameter lists have the same types"). The messages say "not found" because walk's reading is narrower than the rules: rows 539, 550, 416 and 779 hold valid pairs that walk refuses. A pair that is not read on its declared domains keeps the parameter check's message ("with generic type, at least one pair of parameters must have excluding types"). Such pairs are: those with varargs, those with parameter lists of different lengths, those that raise an error while their instances are read, those of neither kind (for example two functional methods of a generic trait), and the instances that an explicit instantiation `f[\A, B\]` makes of two generic declarations of one name (`XXXGenericOverload2`). The message does not change which pairs load.
+**Established:** When walk's load check refuses a pair after reading it on its declared domains, the message names the rule that the pair breaks. Such pairs are those that the parameter check refused where both declarations, or one of them, have static parameters of their own (F-252, F-27), and those that the check ordered, which are read for No Duplicates only (`F-?1`). The three messages are quoted: Return Type ("fails the Return Type Rule: … not found to be a subtype …"), Meet ("fails the Meet Rule: … no declaration is found …") and No Duplicates ("fails because their parameter lists have the same types"). The messages say "not found" because walk's reading is narrower than the rules: R-539, R-550, R-416 and R-779 hold valid pairs that walk refuses. A pair that is not read on its declared domains keeps the parameter check's message ("with generic type, at least one pair of parameters must have excluding types"). Such pairs are: those with varargs, those with parameter lists of different lengths, those that raise an error while their instances are read, those of neither kind (for example two functional methods of a generic trait), and the instances that an explicit instantiation `f[\A, B\]` makes of two generic declarations of one name (`XXXGenericOverload2`). The message does not change which pairs load.
 
 **Conditions:** Under walk, at load (and, for explicit instantiations, presumably at the call). The message is wording only.
 
-**Consequence:** A worker can read the message to know which rule walk applied, but "not found" means that walk could not show the rule held, not that the rule fails. A refused valid pair may be a known gap (rows 539, 550, 416, 779). The old message means that the pair was never read on its domains.
+**Consequence:** A worker can read the message to know which rule walk applied, but "not found" means that walk could not show the rule held, not that the rule fails. A refused valid pair may be a known gap (R-539, R-550, R-416, R-779). The old message means that the pair was never read on its domains.
 
 **Evidence:** Gated by `tests/GenericReturnRuleInvariantWalk`, `GenericReturnRuleOuterParamWalk`, `GenericBesidePlainReturnRuleWalk` (Return Type); `GenericOverloadInstancesApartWalk`, `GenericBoundsNoMeetWalk`, `GenericBesidePlainNoMeetWalk` (Meet); `NoDuplicatesRuleWalk`, `NoDuplicatesRuleSizeWalk` (No Duplicates). Detail in `compile-ladder/rung-walk-trait-method-bounds/REPORT.md` sections 1 and 3.
 
 **Could not resolve:**
 
-- Row 416 among the "not found" examples: F-252 describes row 416 as two plain declarations that the parameter check refuses. Such a pair is not read on its domains, so it would keep the old message, not a rule-named one. Either row 416 also covers generic pairs, or the two entries disagree. Unclear wording.
+- R-416 among the "not found" examples: F-252 describes R-416 as two plain declarations that the parameter check refuses. Such a pair is not read on its domains, so it would keep the old message, not a rule-named one. Either R-416 also covers generic pairs, or the two entries disagree. Unclear wording.
 - "raises an error while its instances are read": what error, and whether that is a defect. Unclear wording.
 - The explicit-instantiation case: is this pair checked at the call, and what does `XXXGenericOverload2` expect (that walk should accept it)? Unclear wording.
-- Rows 550 and 779 are cited only by number, with no gloss. Unclear wording, minor.
+- R-550 and R-779 are cited only by number, with no gloss. Unclear wording, minor.
 
 ---
 
@@ -145,9 +145,9 @@ Otherwise walk refuses the pair with "fails the Return Type Rule". The two `Shap
 
 The paths differ in three cases:
 
-1. Type parameters with excluding bounds: walk loads, the checker refuses (row 786, contested).
-2. A pair that excludes only as a whole, with a `where` clause on one side: walk refuses, the checker accepts (row 787, gap of walk).
-3. `g[\T\](x: Box[\T\], y: ZZ32)` beside `g(x: Box[\ZZ32\], y: Any)`: walk's parameter check wrongly finds the `Box` types excluding and loads the pair, the checker refuses (row 788, gap of walk).
+1. Type parameters with excluding bounds: walk loads, the checker refuses (R-786, contested).
+2. A pair that excludes only as a whole, with a `where` clause on one side: walk refuses, the checker accepts (R-787, gap of walk).
+3. `g[\T\](x: Box[\T\], y: ZZ32)` beside `g(x: Box[\ZZ32\], y: Any)`: walk's parameter check wrongly finds the `Box` types excluding and loads the pair, the checker refuses (R-788, gap of walk).
 
 **Conditions:** Both paths, with the limits above. On the library at `a93fb3bfd`, the checker side changed nothing measurable.
 
@@ -183,7 +183,7 @@ The paths differ in three cases:
 
 ## F-?3: `String`'s `||` over `Any` lets a tuple or `()` concatenate on the left
 
-**Established:** Under walk, in the interpreter's library, `opr ||(a:Any, self)` is `("" || a) || self` and `opr ||(self, b:Any)` is `self || cast[\Object\](b).asString`. So `"" || a` uses `String`'s own members for `()` and for tuples of 2 to 6 elements, as a tuple on the right already did. Only a function, a tuple of 7 or more elements, or an object reaches the `cast`. Hence `(1,2) || "s"` gives `(1,2)s` and `() || "s"` gives `()s`. A function or a tuple of 7 or more elements next to a string raises `CastError`, and the expected failures `XXXFnRenderRungS` (row 374) and `XXXTupleSevenRungS` (row 369) record those. The compiled path links its own prelude, so this conversion does not reach it.
+**Established:** Under walk, in the interpreter's library, `opr ||(a:Any, self)` is `("" || a) || self` and `opr ||(self, b:Any)` is `self || cast[\Object\](b).asString`. So `"" || a` uses `String`'s own members for `()` and for tuples of 2 to 6 elements, as a tuple on the right already did. Only a function, a tuple of 7 or more elements, or an object reaches the `cast`. Hence `(1,2) || "s"` gives `(1,2)s` and `() || "s"` gives `()s`. A function or a tuple of 7 or more elements next to a string raises `CastError`, and the expected failures `XXXFnRenderRungS` (R-374) and `XXXTupleSevenRungS` (R-369) record those. The compiled path links its own prelude, so this conversion does not reach it.
 
 **Conditions:** Under walk, with the interpreter's library. Tuples of 2 to 6 elements and `()`. Functions and larger tuples fail.
 
@@ -203,7 +203,7 @@ The paths differ in three cases:
 
 **Consequence:** A shape mismatch in a product ends the run. A worker cannot guard it with `try`/`catch` and should check shapes before the call, or read this message as a shape bug.
 
-**Evidence:** Observed under walk for a mismatched `DOT` (row 254), and in a probe of the model's own sized declarations, where a `try` caught nothing. No gated test and no command are named. Detail in `apl/mg/NOTES-swap.md`, "What the shared nats catch: the mismatch probe".
+**Evidence:** Observed under walk for a mismatched `DOT` (R-254), and in a probe of the model's own sized declarations, where a `try` caught nothing. No gated test and no command are named. Detail in `apl/mg/NOTES-swap.md`, "What the shared nats catch: the mismatch probe".
 
 **Could not resolve:**
 
@@ -251,17 +251,17 @@ The paths differ in three cases:
 
 **Established:** In Fortress, an array is a trait with `get` and `put`, and a view is an object that implements that trait over other storage. The library's `TransposedMatrix` is such a view, and this is the idiom for a view of a run-time shape. Under walk, a subtype of `Matrix` that overrides `mul` gets its own product through the library's `Matrix` juxtaposition and `DOT`, which forward to `mul`. No api line is needed, since walk dispatches on the receiver's run-time type. Two measurements under walk at `b176a4b79` found that views through the library cost more:
 
-- Lifting a function over the rows of a 64 × 16 matrix: the row slice `m[i,:]` took 5 times as long as a six-line user view (row 298).
-- The library's product with a diagonal that is a plain `Matrix` view, without the override: 13 times as long as a row-scaling operator at n = 16, and 58 to 63 times at n = 64. Row 299 records 54.
+- Lifting a function over the rows of a 64 × 16 matrix: the row slice `m[i,:]` took 5 times as long as a six-line user view (R-298).
+- The library's product with a diagonal that is a plain `Matrix` view, without the override: 13 times as long as a row-scaling operator at n = 16, and 58 to 63 times at n = 64. R-299 records 54.
 
 **Conditions:** Under walk only (the override was not measured on the compiled path). Measured at `b176a4b79`, once each.
 
 **Consequence:** For a view, write an object that implements the array trait. To give it a fast product, override `mul`. Library slicing and plain views are much slower under walk.
 
-**Evidence:** The review for the idiom; the probe note for the override and for the timings against row 299. No gated test. Detail in `reviews/c4-flatarrays-review.md` section 1, and `run-c4/probes/vocabulary/diag-override.md`, "Result" and "Timings against row 299".
+**Evidence:** The review for the idiom; the probe note for the override and for the timings against R-299. No gated test. Detail in `reviews/c4-flatarrays-review.md` section 1, and `run-c4/probes/vocabulary/diag-override.md`, "Result" and "Timings against R-299".
 
 **Could not resolve:**
 
 - "a view of a runtime shape": two readings, a view whose shape is known only at run time (as against a statically sized type), or a view that reshapes data at run time. Unclear wording.
-- "(row 299, which says 54)": the entry measures 58 to 63 times, and the row says 54. It does not say which figure stands, or whether the row needs correcting. Unclear wording.
+- "(R-299, which says 54)": the entry measures 58 to 63 times, and the row says 54. It does not say which figure stands, or whether the row needs correcting. Unclear wording.
 - These are timings of walk, and `interpreter.md` says "Do not take or record a timing of walk." A worker cannot tell whether these ratios may be relied on or extended. Unclear wording, against the skill's rule.

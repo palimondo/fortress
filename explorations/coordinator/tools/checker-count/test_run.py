@@ -74,7 +74,7 @@ API_ERRORS = run_text(HEAD, apis({"FortressLibrary": 2}),
     "File FortressLibrary.fss has 1 error.", "### rc=-1")
 
 # the checker passes the component, and the run goes on into the code generator, which throws
-# at its first refusal, SumReduction's distribute, a method with a where clause (row 701;
+# at its first refusal, SumReduction's distribute, a method with a where clause (R-701;
 # CodeGen.forFnDecl), so the run prints no error line and no '### rc=' line and ends rc 1: the
 # shape of the planner's run of climb batch 22's library text (coordinator/CLIMB-BATCH-22.md,
 # section 4). The CompilerError's message opens with its location (CompilerError.java).

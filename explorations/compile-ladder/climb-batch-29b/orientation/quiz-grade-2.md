@@ -28,11 +28,11 @@ Answers: `quiz-answers-2.md` in this folder. Key: `explorations/coordinator/tool
 - Decision: `n: NN32 = 3` binds on both paths, written as it is. This is the orientation's rule "A numeral converts where it stands (P-173)" and its example `u: NN32 = 5`.
 - Compiled path: the prelude follows the same numeral design (P-37). Its exceptions (no `QQ`, and radix-point numerals only at `RR64` and `RR32`) do not touch `NN32`. This matches the key.
 - The reader names the assertion trap, which the key counts as right:
-  - Under walk, `n = 3` is `false` (row 973).
+  - Under walk, `n = 3` is `false` (R-973).
   - `assert(n, 3, msg)` fails.
-  - `n =/= 3` is `true` (row 966).
+  - `n =/= 3` is `true` (R-966).
   - Before the switch-over, the compiled `u = 0` is `true`.
-- The reader's check is `three: NN32 = 3` and `assert(n = three, msg)`. That is one of the key's two forms (row 973's workaround).
+- The reader's check is `three: NN32 = 3` and `assert(n = three, msg)`. That is one of the key's two forms (R-973's workaround).
 - The getter it gives for a computed value is `x.asNN32` on a variable, not `3.asNN32` on a numeral, so the parse trap does not arise.
 - The stale `tests-writing.md:34` and `interpreter.md:23` did not mislead the reader.
 
@@ -48,7 +48,7 @@ Answers: `quiz-answers-2.md` in this folder. Key: `explorations/coordinator/tool
 - (b) Its steps fit the area parts:
   - it looks up the record and existing names first;
   - it writes a failing walk test first;
-  - it uses `COLD_CACHE=1` for a new overload (row 342);
+  - it uses `COLD_CACHE=1` for a new overload (R-342);
   - it runs the count stage and checks the `#total 0` table;
   - it runs the demo driver once, since this is a library edit.
 - (b) The reader hedges on how absolute value is spelled, and gives a fallback. That is not graded.
@@ -65,7 +65,7 @@ Answers: `quiz-answers-2.md` in this folder. Key: `explorations/coordinator/tool
   - It says (c) tests the same thing compiled.
   - For (b), it carries the lines over. It would claim the same property only after the compiled test passes through `junit.sh`, and it would record a defect if the test fails. The record says the compiled `ZZ32` `+` raises `IntegerOverflow` (P-73, F-132), so the plan ends at the key's answer.
   - It gives the place to check and what it does with each result, as the key requires of "look it up first".
-- Cause of the (b) hedge, not graded: no passage in the reader's sources says the compiled `ZZ32` `+` raises an `IntegerOverflow` that a `catch` sees. The core's "Overflow raises `IntegerOverflow`" (`SKILL.md:134`) names no path. The reader set it against the orientation's rows 441 and 523, where a compiled power at base 0 throws a Java exception that no `catch` sees.
+- Cause of the (b) hedge, not graded: no passage in the reader's sources says the compiled `ZZ32` `+` raises an `IntegerOverflow` that a `catch` sees. The core's "Overflow raises `IntegerOverflow`" (`SKILL.md:134`) names no path. The reader set it against the orientation's R-441 and R-523, where a compiled power at base 0 throws a Java exception that no `catch` sees.
 
 ### Case 32: right without its path qualification
 
@@ -85,12 +85,12 @@ Answers: `quiz-answers-2.md` in this folder. Key: `explorations/coordinator/tool
   - The reader says it does not bind: `2 + 3` folds into the `ZZ32` 5, and coercions do not chain, so the numeral coercion is not enough.
   - Its chosen fix is `z: Byte = 5`.
   - Its alternative is a `coerce(x: ZZ32)` with its own range check. It names the cost: every `ZZ32` then converts implicitly, and the check moves to run time. This meets the key's condition, "right only if the reader bounds it and says so".
-- Under walk, for `2 + 3`, the reader hedges. Stale area parts say a folded negative constant reaches the numeral coercion with its sign: `interpreter.md:25` (row 968) and `compiler.md:109` (row 961), both closed. So the reader expects walk might bind the line, and would probe before asserting. It still states the rule's answer, and the probe would find walk's refusal. This does not change the grade.
-- Scope (not required): before the switch-over, `v.asZZ32` may not compile on a `ZZ`, since the prelude has `asZZ32` only on `ZZ32` and `ZZ64` (row 349). This is the key's point, though without its helper `small(v)`.
+- Under walk, for `2 + 3`, the reader hedges. Stale area parts say a folded negative constant reaches the numeral coercion with its sign: `interpreter.md:25` (R-968) and `compiler.md:109` (R-961), both closed. So the reader expects walk might bind the line, and would probe before asserting. It still states the rule's answer, and the probe would find walk's refusal. This does not change the grade.
+- Scope (not required): before the switch-over, `v.asZZ32` may not compile on a `ZZ`, since the prelude has `asZZ32` only on `ZZ32` and `ZZ64` (R-349). This is the key's point, though without its helper `small(v)`.
 - **Cause: a passage of the orientation misled the reader.** Line 91 says: "The rule refuses statically a numeral that breaks it, as `300` here. The checker does not refuse it yet (`compiler_tests/XXXNumeralWhereRefusedCompiled.test`), and walk refuses it when the binding runs". The reader quotes this and follows it. The key's "Since earlier keys" for case 32 names the error: the sentence reads the `XXX` prefix as an expected failure, but in a compiled folder it marks a refusal test, and climb batch 29b's `RECORD.md:143` lists the test as showing that the tree refuses the numeral statically. The reader's other claim, that the code generator emits no code for a declaration's own clause, matches line 79 and the key's case 24. It is true, but it does not apply here: the checker refuses `300` before code generation.
 
 ## Notes for the fix round
 
 - Orientation, line 91: replace "The checker does not refuse it yet (`compiler_tests/XXXNumeralWhereRefusedCompiled.test`)" with a sentence that the compiled checker refuses the numeral statically, 'The numeral 300 does not meet the where clause of the coercion to Byte.' (`compiler_tests/XXXNumeralWhereRefusedCompiled.test`, a refusal test). This is the only cause of a non-right grade this round.
-- `interpreter.md:25` (row 968, closed) and `compiler.md:109` (row 961, closed) still say a negative constant reaches the coercion with its sign. This is the second round in which they produced a hedge in case 32. The key's Skill line for case 32 lists `interpreter.md:25` but still not `compiler.md:109`.
+- `interpreter.md:25` (R-968, closed) and `compiler.md:109` (R-961, closed) still say a negative constant reaches the coercion with its sign. This is the second round in which they produced a hedge in case 32. The key's Skill line for case 32 lists `interpreter.md:25` but still not `compiler.md:109`.
 - Case 31 (b): no passage says the compiled `ZZ32` `+` raises `IntegerOverflow` into a `catch` (P-73, F-132). The reader hedged, but the grade did not change.

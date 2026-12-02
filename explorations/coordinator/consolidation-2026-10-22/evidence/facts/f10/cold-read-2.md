@@ -14,7 +14,7 @@ Seven entries, all facts.
 
 **Consequence:** If I add or change a method in a `com.sun.fortress.nativeHelpers` class that a library component imports with `import java`, every method of that class that the generator wraps must have a signature that maps to Fortress. That includes private helpers. If it doesn't, the whole import fails and the library rebuild breaks. A private helper with a `Class<?>` parameter is the known example. Another fix is to give the method a signature that the generator skips (for example one with an array or `byte` type). This matches `compiler.md`, "Natives", and adds the skip list.
 
-**Evidence:** Seen in practice: a private helper with a `Class<?>` parameter broke the rebuild (`compile-ladder/rung-default-rendering/REPORT.md`, "The repair round"). The skips were read in the code, in `FortressMethodAdapter.visitMethod` and `SignatureParser.unsayable`. Gap-ledger row 368 records the refusal.
+**Evidence:** Seen in practice: a private helper with a `Class<?>` parameter broke the rebuild (`compile-ladder/rung-default-rendering/REPORT.md`, "The repair round"). The skips were read in the code, in `FortressMethodAdapter.visitMethod` and `SignatureParser.unsayable`. Gap-ledger R-368 records the refusal.
 
 **Could not resolve:**
 - "a type that has no Fortress counterpart": neither the entry nor the skill lists which Java types do map (`int`, `long`, `double`, `boolean`, `String`, `Object`?). So I can tell that `Class<?>` fails and `byte` is skipped, but I can't check a new signature without reading `SignatureParser`. In `setFinalStatic(Field, Object)` I can't tell whether `Object` fails as well as `Field`, or only `Field`. This is a gap in the skill, not unclear wording.
@@ -26,7 +26,7 @@ Seven entries, all facts.
 ## F-107: three heaps run the interpreter
 
 **Established:** Walk runs at one of three maximum heap sizes, depending on how it is started:
-1. `bin/fortress` (walk) with `JAVA_FLAGS` unset: 256 MB. Gap-ledger row 67: a 2-million-element array runs out of memory at this size.
+1. `bin/fortress` (walk) with `JAVA_FLAGS` unset: 256 MB. Gap-ledger R-67: a 2-million-element array runs out of memory at this size.
 2. The test harness inside the suites' JUnit JVM: 768 MB (`junitMem` in `build.xml`).
 3. A shell set up by `env.sh` or by the skill's setup lines: `JAVA_FLAGS` gives 4 GB with 64 MB stacks.
 
@@ -50,12 +50,12 @@ The same gated test can pass at two of these and run out of memory at the third.
 
 **Conditions:** This is about walk's ambiguity message only. "Stable" holds only with all three flags and an unchanged library.
 
-**Consequence:** Don't assert on or compare the order (the same as `interpreter.md`). If a comparison of outputs shows only that the order changed, and the test still passes or fails as before, it isn't a regression. It is credited to gap-ledger row 430, which records this order, and the batch doesn't stop for it.
+**Consequence:** Don't assert on or compare the order (the same as `interpreter.md`). If a comparison of outputs shows only that the order changed, and the test still passes or fails as before, it isn't a regression. It is credited to gap-ledger R-430, which records this order, and the batch doesn't stop for it.
 
 **Evidence:** Seen in practice: `compile-ladder/rung-wrap-operators/JUDGE.md` sections 3 to 5.
 
 **Could not resolve:**
-- "the move goes in gap-ledger row 430": I can read this two ways. (a) Each time this happens, someone writes it into row 430. (b) The change is classed as explained by row 430, and nothing new is written. It also doesn't say whether a worker or the coordinator does it. The pointer for the procedure is the `coordinator` skill's `references/batch.md`, which a worker doesn't have, so I can't follow it. Unclear wording, and the pointer is outside a worker's context.
+- "the move goes in gap-ledger R-430": I can read this two ways. (a) Each time this happens, someone writes it into R-430. (b) The change is classed as explained by R-430, and nothing new is written. It also doesn't say whether a worker or the coordinator does it. The pointer for the procedure is the `coordinator` skill's `references/batch.md`, which a worker doesn't have, so I can't follow it. Unclear wording, and the pointer is outside a worker's context.
 - "If an output comparison sees the order move": which comparison? The gate's ladder STDOUT mark, `count-run`'s `compare-normalised.py` (`gate.md`, "Comparing with an earlier run"), or any comparison? Unclear wording.
 - "With three JVM flags set" and "The three were always set together": the entry doesn't say who set them, or in which runs (a JUDGE's runs? a tool?). So I can't tell when I would meet the stable order. Unclear wording.
 - Conflict with the skill: `interpreter.md` says "On one core, the order is fixed for a given library". That credits the stable order to the single core (`ActiveProcessorCount=1`). This entry says which flag does it is not known. A worker who has read both can't tell which one to trust. Disagreement between sources, not a missing concept.

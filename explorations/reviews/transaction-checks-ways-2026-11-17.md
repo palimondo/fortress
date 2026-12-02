@@ -1,4 +1,4 @@
-<!-- A review of the ways to make compiled code outside `atomic` pay nothing for its transaction checks, written by a delegated worker for the coordinator on 2026-11-17, for Pavol's question on gap-ledger row 641. Read only, at main 41894ec7d6: nothing was changed, built or run. It builds on reviews/parallelism-foundations-2026-11-08.md. A peer's claim with a link was checked online; one marked "by my knowledge" was not. -->
+<!-- A review of the ways to make compiled code outside `atomic` pay nothing for its transaction checks, written by a delegated worker for the coordinator on 2026-11-17, for Pavol's question on gap-ledger R-641. Read only, at main 41894ec7d6: nothing was changed, built or run. It builds on reviews/parallelism-foundations-2026-11-08.md. A peer's claim with a link was checked online; one marked "by my knowledge" was not. -->
 
 # The transaction checks: what the language requires, and the ways to remove them
 
@@ -31,7 +31,7 @@ end
 
 **Why every read and write asks.** `add` is compiled once, to one JVM method. In the loop it runs inside a transaction; in the last line, outside any. It can't know which, so before each read and write of `total` it calls `BaseTask.inATransaction()`, which asks the current thread for its task, and the task for its transaction. If there's one, the access goes to the transaction; if not, it reads or writes the variable's *cell*, the small object that holds a mutable variable's value. Outside `atomic` the answer is always no, at about 1 to 2 ns a question.
 
-**What it costs today.** A probe measured the checks at one thread, against a copy whose check always answers no (gap-ledger row 641, the record of this cost):
+**What it costs today.** A probe measured the checks at one thread, against a copy whose check always answers no (gap-ledger R-641, the record of this cost):
 
 - TxArray, a `while` loop over an array with mutable locals, 7 checks an element: 23.17 ns an element with the checks, 8.39 ns without, so 64 % of the time.
 - TxScalar, a `for` loop over 20 M steps that updates one `var acc: RR64`, 2 checks a step: 9 to 15 %.
@@ -67,7 +67,7 @@ References: `explorations/perf-probes/transactions/REPORT.md`, sections 1 and 2;
   - `MutableFieldVar`, an object's `var` field, whose cell the object holds (`:207-239`).
 - An immutable field has no check (`FieldVar`, `:174-199`).
 - **The array store** checks too, in Java, in every `get` and `put` (`compiler/runtimeValues/FortressArrayStore.java:35-57`). This is the element side of the same question.
-- **The compiled STM** is in the form of NOrec: one global sequence lock, buffered writes, validation by value (`runtimeSystem/Transaction.java:83`, `:228-248`, `:302-371`; parallelism review, section 1.4). A plain access neither takes nor checks the lock, so the compiled path is weakly atomic (gap-ledger row 948).
+- **The compiled STM** is in the form of NOrec: one global sequence lock, buffered writes, validation by value (`runtimeSystem/Transaction.java:83`, `:228-248`, `:302-371`; parallelism review, section 1.4). A plain access neither takes nor checks the lock, so the compiled path is weakly atomic (gap-ledger R-948).
 - **What the check reads.** The current thread, a cast, a non-final boxed static `Boolean debug` (`BaseTask.java:50`), the thread's `volatile` task field twice (`runtimeSystem/FortressTaskRunner.java:19`), and the task's transaction (`BaseTask.java:255-263`).
 
 ### 2.4 Who wrote it, and whether they planned to remove it
@@ -82,10 +82,10 @@ References: `explorations/perf-probes/transactions/REPORT.md`, sections 1 and 2;
 
 - FACTS, the record's established facts: F-12 (a scalar loop pays a check at each use of its accumulator), F-351 (a compiled transaction validates itself and every ancestor), F-374 (a `var` field is a cell, and every access pays the check). POSITIONS, the curator's decisions: P-169 (the compiled store is an `Object[]` whose elements the transaction tracks by array and index; F-333). No other decision is on `atomic` or transactions (searched by title and by grep).
 - **Moved since the parallelism review** (2026-11-08, at f5aa647de):
-  - The transaction's repairs (594da41299; F-351) closed gap-ledger rows 933, 934, 937 and 324, and the review's defects N3 and N4 (rows 949, 950).
-  - Climb batch 30's rung P (76b21f4981; F-350; P-175, the decision that a call's arguments fork) joins every forked arm (rows 947, 951), and the one library's parallel range stops at a grain of 16 elements (`Library/RangeInternals.fss:1312-1330`).
-  - Row 319 is closed, so a `var` field now pays the check (F-374); the review's section 1.6 predates this.
-- **Still open:** row 948, strong atomicity, which is review-queue item 510 (question D2, not yet asked); row 984, the same for a nested block; row 953, unboxed array elements outside the transaction, which is item 509 (question D1, not yet asked).
+  - The transaction's repairs (594da41299; F-351) closed gap-ledger R-933, R-934, R-937 and R-324, and the review's defects N3 and N4 (R-949, R-950).
+  - Climb batch 30's rung P (76b21f4981; F-350; P-175, the decision that a call's arguments fork) joins every forked arm (R-947, R-951), and the one library's parallel range stops at a grain of 16 elements (`Library/RangeInternals.fss:1312-1330`).
+  - R-319 is closed, so a `var` field now pays the check (F-374); the review's section 1.6 predates this.
+- **Still open:** R-948, strong atomicity, which is review-queue item 510 (question D2, not yet asked); R-984, the same for a nested block; R-953, unboxed array elements outside the transaction, which is item 509 (question D1, not yet asked).
 
 ### 2.6 So: which variables can a transaction reach, by the specification?
 
@@ -154,7 +154,7 @@ A *rung* below is one worker's change in a batch. Rung counts are my estimates.
 - **Changes.** The run time marks each cell and object local or shared, and publishes a structure when it's stored into a shared object or a task runs in parallel (`shared-local.tex:37-53`). The code generator tests the mark at a plain access.
 - **Cost.** A mark per object. Publication can be deep: "an apparently short atomic expression ... run arbitrarily long" (`:55-58`). Many rungs, in the run time and the code generator.
 - **Inside `atomic`.** A local object needs undo, not conflict tracking (inferred from `:21-23`).
-- **What it clears.** Under D2(a), none of the checks: a local object inside a transaction still needs undo, so the code still asks. Under (b) and (c) it removes the barrier for local objects. It is D2's answer (c), not a cure for row 641.
+- **What it clears.** Under D2(a), none of the checks: a local object inside a transaction still needs undo, so the code still asks. Under (b) and (c) it removes the barrier for local objects. It is D2's answer (c), not a cure for R-641.
 - **Decisions.** It bends none.
 - **Peers.** Intel's STM for Java marks objects private or public at run time ("dynamic escape analysis"), so that private objects get shorter barriers: Shpeisman et al., "Enforcing isolation and ordering in STM", PLDI 2007, doi 10.1145/1250734.1250744 (read in its abstract, [summary](https://typeset.io/papers/enforcing-isolation-and-ordering-in-stm-8nbb5fqzpp)).
 

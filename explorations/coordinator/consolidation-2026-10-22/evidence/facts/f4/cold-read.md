@@ -23,8 +23,8 @@ One point applies to every entry: the "Detail:" paths (`reviews/...`, `compile-l
 
 - **Established:** At the last landed gate the distance is 5 and the checker count is 3. The distance's five errors are:
   - 1, class X1: an export error, where the `FortressLibrary` component does not match its api.
-  - 2, class BR: two `BIG MIN` sites of ledger row 731.
-  - 2, class OT: row 731's site at `List.fss:146`, and the fused arm of `__bigOperator2`, whose `typecase` arm returns the wrong type (row 632, review-queue item 46).
+  - 2, class BR: two `BIG MIN` sites of ledger R-731.
+  - 2, class OT: R-731's site at `List.fss:146`, and the fused arm of `__bigOperator2`, whose `typecase` arm returns the wrong type (R-632, review-queue item 46).
 
   The checker count stops when the checker crashes or meets an error it cannot get past. Nothing stops it now (F-233). Its 3 are the fused arm and the two `BIG MIN` sites, and every api counts 0. Neither number turns the gate red (P-39).
 - **Conditions:** These values are as of the last landed gate only. The entry does not name that batch.
@@ -34,10 +34,10 @@ One point applies to every entry: the "Detail:" paths (`reviews/...`, `compile-l
   - "every stage of every unit, by root cause": I cannot tell what a "stage" is (a pass of the checker? the api check, component check and export check?) or what a "unit" is (component and api?). "Counts ... by root cause" can also be read two ways: errors with one root cause count once, or every error is counted and then sorted by cause. Unclear wording.
   - "its 3 are the `FortressLibrary` component's own errors, the fused arm and the two `BIG MIN` sites": read as a list of three items it comes to more than 3. Only by the arithmetic (1 + 2 = 3) can I tell the first phrase is an appositive. Unclear wording.
   - Why the count leaves out the export error and the `List.fss:146` site even though "nothing stops it" is not explained. The skill defines the checker count as "the errors up to each component's first error", which does not obviously leave them out. My guess is that the count stage covers only the `FortressLibrary` component and the apis, and not the export check or `List`. Unclear wording, or a missing condition.
-  - "OT": the class is never defined, here or in F-54 (perhaps "other"). Two sites of row 731 fall in BR and one in OT, and the entry does not say why. A missing definition.
+  - "OT": the class is never defined, here or in F-54 (perhaps "other"). Two sites of R-731 fall in BR and one in OT, and the entry does not say why. A missing definition.
   - "fused arm" of `__bigOperator2`: not defined. The skill's `library.md` says no desugaring calls `__bigOperator2`, so I cannot tell what "fused" refers to. A library concept I lack.
   - "that batch's `gate/distance.txt` and `compile-ladder/gate/distance-sites.tsv`": the second path could be inside the batch folder or a fixed top-level location. Which batch is "last landed" has to be found elsewhere. Unclear wording.
-  - Rows 731 and 632, P-39 and F-233 are cited by number only. Their content is outside what I may read, but the entry is understandable without them.
+  - R-731 and R-632, P-39 and F-233 are cited by number only. Their content is outside what I may read, but the entry is understandable without them.
 
 ## F-54 "The gate classes the distance to the switch-over by root cause"
 
@@ -56,7 +56,7 @@ One point applies to every entry: the "Detail:" paths (`reviews/...`, `compile-l
   - The compiled checker uses the arguments' static types and the expected type.
   - Walk uses the arguments' run-time types.
 
-  So a call whose arguments have different widths takes the narrowest type that all of them convert into (as P-74 decides). Under walk, the call's result is converted to the type of a typed binding after the call. A static parameter that appears only in the result type is not fixed by that binding (row 510). On the compiled path, a parameter with no written bound is bounded by `Object`, not `Any` (row 412), so a parameter that nothing fixes becomes `Object` there (F-78).
+  So a call whose arguments have different widths takes the narrowest type that all of them convert into (as P-74 decides). Under walk, the call's result is converted to the type of a typed binding after the call. A static parameter that appears only in the result type is not fixed by that binding (R-510). On the compiled path, a parameter with no written bound is bounded by `Object`, not `Any` (R-412), so a parameter that nothing fixes becomes `Object` there (F-78).
 - **Conditions:** It holds for generic calls with coercible arguments. The walk limit covers static parameters named only by the result. The `Object` bound applies on the compiled path only, until the switch-over (`compiler.md` agrees).
 - **Consequence:** A mixed-width call can be written without static arguments on either path. Under walk, a declared result type is not enough to fix a static parameter named only in the result. On the compiled path, an unfixed parameter becomes `Object`, which excludes tuples and so on. F-73, F-137 and F-87 give the details.
 - **Evidence:** Gated by `compiler_tests/InferCoercionShapes` and `tests/InferCoercionRungK`. Detail in `compile-ladder/rung-inference-checker/REPORT.md` 3.2 and `rung-inference-walk/REPORT.md` 2 and 9.
@@ -80,8 +80,8 @@ One point applies to every entry: the "Detail:" paths (`reviews/...`, `compile-l
 - **Established:**
   - Typing: the checker gives an integer numeral the type `IntLiteral` and a decimal one `FloatLiteral`, by its form (F-79). Walk gives an integer numeral `Int`, `Long` or `BigNum`, by its size.
   - Generic code: only `x.zero`, `x.one` and the witness `typecase` yield a value of `T` on both paths. In code generic over `Integral`, `x + 1` fails the checker but runs under walk. No coercion into an arbitrary self-bounded `I extends Integral[\I\]` can be declared.
-  - Binding numerals: a numeral bound to `NN32` or `NN64` fails under walk, and `1.5` bound to `RR32` fails on both paths (row 454).
-  - Out-of-range numerals: neither path rejects them statically. The compiled run raises `Not in range for ZZ32` at run time (row 325). Walk refuses one at its use, and also when a numeral beyond `ZZ32`'s range is bound to `RR64` (row 443).
+  - Binding numerals: a numeral bound to `NN32` or `NN64` fails under walk, and `1.5` bound to `RR32` fails on both paths (R-454).
+  - Out-of-range numerals: neither path rejects them statically. The compiled run raises `Not in range for ZZ32` at run time (R-325). Walk refuses one at its use, and also when a numeral beyond `ZZ32`'s range is bound to `RR64` (R-443).
 - **Conditions:** The behaviour differs by path, and the entry says it also depends on the library in scope. The detail was measured before the numeral switch (F-79).
 - **Consequence:** In generic numeric code, get constants of `T` from `x.zero`, `x.one` or a witness `typecase`, not from numerals. Do not bind numerals to `NN32`, `NN64` or `RR32`; `tests-writing.md` agrees for walk. Do not expect a static error for an out-of-range numeral.
 - **Evidence:** No test named. Detail in `perf-probes/prelude/distance-triage.md` 2.2 and `reviews/numerics-plan-coordinator/evidence-B.md` 3.1, 4.1 and 6.2, "measured before the numeral switch (F-79)".
@@ -97,10 +97,10 @@ One point applies to every entry: the "Detail:" paths (`reviews/...`, `compile-l
 
 - **Established:** On an earlier library, the compiled checker found 26 errors in C4's own code. None came from the type of a numeral.
   - 15 were arrays declared without sizes, such as `Array[\RR64,ZZ32\]`, where the library expects `Vector`, `Matrix` or `Array3`.
-  - 5 were numeral powers such as `10.0^(-5)`, refused as ambiguous because both declarations of `^` needed the integer converted (row 533).
+  - 5 were numeral powers such as `10.0^(-5)`, refused as ambiguous because both declarations of `^` needed the integer converted (R-533).
   - 6 were small slips.
 
-  With the array-sizing diff (P-87), 14 remained: the 5 powers, 3 `DOT` calls that failed on the api's unused sizes, 1 bridge that passes arrays sized only at run time, and 5 slips. Since then the unused sizes have been removed (F-35), so by reading the 3 `DOT` errors are gone. Both `^` declarations have also changed, and whether the powers still tie has not been measured. Every count is a lower bound, because the checker stops a block at its first failing statement (row 474).
+  With the array-sizing diff (P-87), 14 remained: the 5 powers, 3 `DOT` calls that failed on the api's unused sizes, 1 bridge that passes arrays sized only at run time, and 5 slips. Since then the unused sizes have been removed (F-35), so by reading the 3 `DOT` errors are gone. Both `^` declarations have also changed, and whether the powers still tie has not been measured. Every count is a lower bound, because the checker stops a block at its first failing statement (R-474).
 - **Conditions:** These are old measurements on an older library, and they count only C4's own errors.
 - **Consequence:** The current count of C4's errors is unknown. A rough lower bound is 11, assuming the `DOT` errors are gone by reading. The powers may or may not still fail. A worker must measure again rather than cite 26 or 14.
 - **Evidence:** No test. Detail in `reviews/array-design-ways.md` section 2 and `compile-ladder/rung-integer-power/REPORT.md` section 7. The `DOT` clearing is "by reading", not measured.
@@ -112,15 +112,15 @@ One point applies to every entry: the "Detail:" paths (`reviews/...`, `compile-l
 
 ## F-59 "`SUM` and `PROD` take their identity from the static argument"
 
-- **Established:** `SUM` and `PROD` get their zero or one from the static type argument, which implements P-78 with a `() -> T` witness `typecase`. The compiled checker needs that argument written whenever nothing at the call fixes the element type. A declared type that receives the result does not count as fixing it. The checker refuses an unfixed call for every generic big operator whose bound names its own parameter: `SUM`, `PROD`, `BIG MAX` and `BIG MIN`. Such an unfixed parameter has no instance at its bound (row 731). Walk leaves such an F-bounded `T` open, so the same call runs there (F-143). A big operator whose bound does not name its parameter takes the reduction's expected type instead (F-221). C4 and the team's tests write the static argument. `SUM e` and `DOT` need none.
+- **Established:** `SUM` and `PROD` get their zero or one from the static type argument, which implements P-78 with a `() -> T` witness `typecase`. The compiled checker needs that argument written whenever nothing at the call fixes the element type. A declared type that receives the result does not count as fixing it. The checker refuses an unfixed call for every generic big operator whose bound names its own parameter: `SUM`, `PROD`, `BIG MAX` and `BIG MIN`. Such an unfixed parameter has no instance at its bound (R-731). Walk leaves such an F-bounded `T` open, so the same call runs there (F-143). A big operator whose bound does not name its parameter takes the reduction's expected type instead (F-221). C4 and the team's tests write the static argument. `SUM e` and `DOT` need none.
 - **Conditions:** The rule covers the generic big operators whose bound names their parameter. The refusal is on the compiled checker; walk accepts such calls. Plain-bounded big operators are exempt.
 - **Consequence:** Write the static argument, for example `SUM[\ZZ32\][...]`, on `SUM`, `PROD`, `BIG MAX` and `BIG MIN` when the generators and the body do not fix the element type, even when the result goes to a typed variable. `library.md` agrees for `SUM` and `PROD`.
-- **Evidence:** Gated by `compiler_tests/WitnessIdentityRungG` and `InferBigOperatorUnwritten`. Detail in `reviews/sum-replacement-judgement.md` section 5, measured before P-48. Row 731 gives today's mechanism.
+- **Evidence:** Gated by `compiler_tests/WitnessIdentityRungG` and `InferBigOperatorUnwritten`. Detail in `reviews/sum-replacement-judgement.md` section 5, measured before P-48. R-731 gives today's mechanism.
 - **Could not resolve:**
   - "It builds P-78, with a `() -> T` witness `typecase`": "It" seems to mean the library's implementation of `SUM` and `PROD`. "Builds" means "implements", following the POSITIONS "Built." vocabulary. I do not know what the witness is or how the `typecase` uses it. A language and library concept I lack.
   - "`SUM e`": the form is not explained (`SUM` over a single collection expression, without generators?). A language concept I lack.
   - "Walk leaves an F-bounded `T` open, so such a call runs there": the skill's `library.md` says walk runs such a call at the value's declared type, or else at the join of its elements' run-time types. I cannot tell whether "open" contradicts that or describes an earlier step. Unclear wording.
-  - "measured before P-48": I cannot tell which parts of the detail are stale. Only row 731 is said to be current.
+  - "measured before P-48": I cannot tell which parts of the detail are stale. Only R-731 is said to be current.
 
 ## F-60 "The coercions between number types carry a sum's zero and a product's one into every wider type by themselves"
 

@@ -32,14 +32,14 @@ The head judged is `a1e405289`, the worker's last commit. My commits, in order:
    - Each test is named by its topic and has one comment line.
    - The two assertion messages cite file and section, and the sections exist (`inference.tex:47`, "The Static Arguments of a Call"; `reductions.tex:12`, "Summations and Other Reduction Expressions").
    - Each test exercises its shape.
-   - Finding 4: `InferCallArgumentKeepsFit` pinned a value that only row 412 gives.
+   - Finding 4: `InferCallArgumentKeepsFit` pinned a value that only R-412 gives.
 6. **My own programs.** Section 3 gives them, under walk and on the compiled path, with old against new.
    - The diff has no mutable variable, field, `atomic` block or write to a library's state. So I ran my programs at `FORTRESS_THREADS=1` only, and the harness runs ran at 4.
    - Walk's code is not touched, and walk gave the same output on the old code and the new for every program.
 7. **Homes.** Section 4.
 8. **The ledger and the sibling sites.**
-   - I searched the ledger for "expected type argument", "only its result", "retry", "TryChecker", "static argument bound" and "expected type walk", and read rows 425, 455, 510, 535 and 642.
-   - Row 510, walk's typed binding, is 705's sibling. Row 412, the `Object` bound, bears on finding 4. Row 425 is half repaired.
+   - I searched the ledger for "expected type argument", "only its result", "retry", "TryChecker", "static argument bound" and "expected type walk", and read R-425, R-455, R-510, R-535 and R-642.
+   - R-510, walk's typed binding, is 705's sibling. R-412, the `Object` bound, bears on finding 4. R-425 is half repaired.
    - The other path, walk, is 705.
 9. **The report.**
    - I opened each line that the five provenance lines cite. Each says what is claimed: `var-ref.tex:38-40`, `inference.tex:129-154`, `Functionals.scala:510-537`, `:892-895`, `:903-908`, and `argument-context-probe.md:38-161`.
@@ -97,12 +97,12 @@ These corrections are in `07f8b31bc`. They are settled by P-49 (`POSITIONS.md:48
 
 ### Finding 3 (a correction): sentences the change makes false, which the worker listed and left
 
-1. The entry's Effect said "Until 9 October 2026 it gave none there (row 455)". The checker changed with `778ab8db1`, on 14 October 2026; 9 October is the decision's date. The entry's earlier Effects date the checker's change by its commit (rows 644 and 660, `054c4bcfd` and `7207e2719`, 9 October). The Effect now says 14 October (`changes.tex:2182`).
+1. The entry's Effect said "Until 9 October 2026 it gave none there (R-455)". The checker changed with `778ab8db1`, on 14 October 2026; 9 October is the decision's date. The entry's earlier Effects date the checker's change by its commit (R-644 and R-660, `054c4bcfd` and `7207e2719`, 9 October). The Effect now says 14 October (`changes.tex:2182`).
 2. The Effect now says three more things:
    - an argument that writes its static arguments fixes a generic enclosing declaration (finding 1);
    - walk can run another declaration, not only fail (`SkPassedOver`, `SkMultifix`; `changes.tex:2222-2224`);
    - the condition is a call "with static arguments".
-3. The three row-425 boxes of REPORT.md's section 7 now say that the reduction's expected type reaches the big operator where the type at its bound does not fit it:
+3. The three R-425 boxes of REPORT.md's section 7 now say that the reduction's expected type reaches the big operator where the type at its bound does not fit it:
    - `inference.tex:345-352`, the revival-inference box;
    - `reductions.tex:38-44`, the revival-reductions box, outside the rung's files;
    - `changes.tex:1056-1060`, the Rationale of "Reductions whose element type nothing fixes", outside the rung's entry.
@@ -111,9 +111,9 @@ These corrections are in `07f8b31bc`. They are settled by P-49 (`POSITIONS.md:48
 
 These corrections are also in `07f8b31bc`. The specification builds: `./ant genSource` and `./ant tex` both end `BUILD SUCCESSFUL`, and the skill's grep of `fortress.log` matches the 41 lines of the macro's own definition, as on the worker's build. Settled by the brief ("List every other sentence your change makes false"), my role's "a sentence of the specification the change makes false. Make it", and `specification.md`, "the text claims no more than holds".
 
-### Finding 4 (a correction): `InferCallArgumentKeepsFit` pinned row 412's bound
+### Finding 4 (a correction): `InferCallArgumentKeepsFit` pinned R-412's bound
 
-The test printed `over3(Any) BoxT[Object]`. `BoxT[Object]` is `mk()`'s instance at the compiled path's `Object` bound, which is row 412's departure from the bound `Any` that `\secref{type-param}` gives. The test is about the declaration kept (P-49). It now prints `another instance` for every instance but `BoxT[ZZ64]`, which holds under either bound (`641ccf235`). It is a guard, and it passes on the old code (`old-fortress.sh ... junit .../InferCallArgumentKeepsFit.test`: `over3(mk()) -> over3(Any) another instance`, not among the failures) and on the head (`junit.sh skfix`, above).
+The test printed `over3(Any) BoxT[Object]`. `BoxT[Object]` is `mk()`'s instance at the compiled path's `Object` bound, which is R-412's departure from the bound `Any` that `\secref{type-param}` gives. The test is about the declaration kept (P-49). It now prints `another instance` for every instance but `BoxT[ZZ64]`, which holds under either bound (`641ccf235`). It is a guard, and it passes on the old code (`old-fortress.sh ... junit .../InferCallArgumentKeepsFit.test`: `over3(mk()) -> over3(Any) another instance`, not among the failures) and on the head (`junit.sh skfix`, above).
 
 ### Finding 5 (a correction): a chosen declaration changed, and no test showed it
 
@@ -127,7 +127,7 @@ On the head it passes (`junit.sh skfix`, above). This is a point to report.
 
 ### Finding 6 (a correction): the record
 
-- `record.md`'s FACTS hand-over named F-87 only. F-55 and F-56 also say that the checker keeps the expected type "not at another call's argument (row 455)" (`FACTS.md:48`, `:49`).
+- `record.md`'s FACTS hand-over named F-87 only. F-55 and F-56 also say that the checker keeps the expected type "not at another call's argument (R-455)" (`FACTS.md:48`, `:49`).
 - The fact now names the written argument and the multifix choice.
 - 705's notes now give walk's other face, running another declaration. The notes are 696 characters and the row 1,125.
 - The handover and the Revival change section are brought up to date.
@@ -164,9 +164,9 @@ Each program ran on the compiled path, both on the head's build (`FORTRESS_CACHE
 
 | Defect | Home | Where |
 |---|---|---|
-| Row 455's faces | 1, repaired | `InferCallArgumentContext`, and the shape tests |
-| Row 535's pinned refusal | 1, repaired | `InferLoneUnionClosedTrait` |
-| Row 425, the plain-bounded half | 1, repaired | `InferBigOperatorExpectedType`; the F-bounded half stands (`InferBigOperatorUnwritten` and the row) |
+| R-455's faces | 1, repaired | `InferCallArgumentContext`, and the shape tests |
+| R-535's pinned refusal | 1, repaired | `InferLoneUnionClosedTrait` |
+| R-425, the plain-bounded half | 1, repaired | `InferBigOperatorExpectedType`; the F-bounded half stands (`InferBigOperatorUnwritten` and the row) |
 | Finding 1, the written argument | 1, repaired by my fix | `InferCallArgumentWrittenStaticArgs` |
 | Walk gives an argument no expected type, so it fails or runs another declaration | 2 | `ProjectFortress/tests/XXXInferCallArgumentWalk.fss` and 705 (`record.md`); `SkPassedOver` and `SkMultifix` are its other face, noted in the row |
 
@@ -189,9 +189,9 @@ The compiler track has 1,144 tests, the worker's 1,135 plus 9: `InferBigOperator
 
 - REPORT.md section 8 says that fork 5 is retried "to the same type, and passed over". On the worker's head, such an argument also stopped fixing a generic enclosing call (finding 1). "No departure from the probe's patch" no longer holds after my fix.
 - REPORT.md section 8, "Not reached", says that no call's chosen declaration changes beyond the reduction. `SkMultifix` and `InferCallArgumentMultifix` show one (finding 5).
-- Decision 7 left the three row-425 boxes for the gather. My role makes such corrections on the branch, so they are made (finding 3).
+- Decision 7 left the three R-425 boxes for the gather. My role makes such corrections on the branch, so they are made (finding 3).
 - The worker's commits carry the skill's footer. My first commit's footer names the model by its tier, "Claude Opus 5.5", where the skill gives "Claude". It is pushed and stays; my later commits use the skill's footer.
 
 ## 7. For the gather
 
-`changes.tex:2224` cites "row~705". The row gets its number when the gather adds it, and the gather puts the number in that line. The ledger's notes and closes in `record.md` are the gather's too: row 455's close by `778ab8db1` with `InferCallArgumentContext`; rows 535, 425, 642, 577 and 510.
+`changes.tex:2224` cites "R-705". The row gets its number when the gather adds it, and the gather puts the number in that line. The ledger's notes and closes in `record.md` are the gather's too: R-455's close by `778ab8db1` with `InferCallArgumentContext`; R-535, R-425, R-642, R-577 and R-510.

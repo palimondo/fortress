@@ -15,7 +15,7 @@ Ground: `types-vals-vars.tex:136`, `:215-216` against `types.tick:232-238`; his 
 **P-42** (b), the departure. At issue: "which ends the departure"
 Reports: "the switch-over ends nothing by itself; `Shell.java:372` does, and no step named it (F-289, 685 errors under the command's setting)" (§4).
 Plain: False: one line holds `Object` (Steele's 2012 setting for one path); no plan step flips it. `()` and tuple-typed dotted methods fail under either bound too.
-Ground: `Shell.java:371-386`; Steele's 91e71e62e, c61723f61, afb02f41d (2012-05-28 to 30). Elsewhere: F-289, F-291, rows 412, 339, 832 (0d2206c5f); rung B of climb batch 22c. The claim also stands in the specification's callout (`trait-parameters.tex:62-65`) and the skill's `compiler.md`.
+Ground: `Shell.java:371-386`; Steele's 91e71e62e, c61723f61, afb02f41d (2012-05-28 to 30). Elsewhere: F-289, F-291, R-412, R-339, R-832 (0d2206c5f); rung B of climb batch 22c. The claim also stands in the specification's callout (`trait-parameters.tex:62-65`) and the skill's `compiler.md`.
 
 **P-42** (c), grounds missing. At issue: "The specification states the bound `Any`"
 Reports: "(1) cite POPL 2019, the [Working Draft's] instantiation sentence and the library's practice as the grounds" (§7).
@@ -53,6 +53,6 @@ Plain: Missing: his lean of 2026-09-20, as a lean to confirm.
 Ground: the coordinator's text of 2026-09-20 14:34:56 ("Recorded as your leans, to confirm"). Elsewhere: no.
 
 **P-155**, symbolic operators. At issue: "checks the overloads of symbolic operators"
-Reports: "Row 782: the export check reads top-level symbolic operators (P-155 read to cover the export check …)" (§5, rung 2).
+Reports: "R-782: the export check reads top-level symbolic operators (P-155 read to cover the export check …)" (§5, rung 2).
 Plain: The entry speaks of the overloading check; the batch reads it as covering the export check. His yes is open.
-Ground: dialogue §6; row 782. Elsewhere: BOOT.md ask 1; climb batch 22c, question 2; F-287.
+Ground: dialogue §6; R-782. Elsewhere: BOOT.md ask 1; climb batch 22c, question 2; F-287.

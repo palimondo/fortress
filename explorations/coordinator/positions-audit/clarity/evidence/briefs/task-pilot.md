@@ -25,7 +25,7 @@ The reader knows the language, or can look its terms up in the `fortress-repo` s
 2. The bold title states the decision in plain words.
 3. Then give its scope and its exact conditions: which programs, types, paths or tools it covers, and what it excludes. Keep every condition that limits the decision.
 4. Then give the reason, after "Why:", only if the entry has one from the curator or from the question that he accepted.
-5. Then give the state, apart from the decision: "Built.", or "Still to build:" with where the work is tracked. Say in words what each pointer names, such as "gap-ledger row 442" or "P-77, the rule on ranges".
+5. Then give the state, apart from the decision: "Built.", or "Still to build:" with where the work is tracked. Say in words what each pointer names, such as "gap-ledger R-442" or "P-77, the rule on ranges".
 6. Name each thing. Write "microGPT, the model program" where an entry says "the model". Say which call or which checker, when a sentence has two of them. Use no handle that makes sense only in the conversation, such as "answer 9", "ask 3", "item 48" or "decision E", unless a skill defines it.
 7. Do not add a claim, a reason or a scope that the sources do not hold. Do not make a claim stronger or broader. Where the sources leave the meaning open, keep the audit's wording for that part, and write a question for the curator.
 8. Your standing order says that a rewrite is never longer than the text it replaces. Here clarity comes first: keep each entry near 600 characters as a check, not as a cap.

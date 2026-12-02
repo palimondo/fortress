@@ -20,7 +20,7 @@ compiler.md, "The checker's gaps" (the "A tie" bullet deleted, between lines 174
 
 interpreter.md, "How walk evaluates a program", the list of departures from "Numbers" (line 29). I would expect walk to load and run a numeral type written as a static parameter's bound or as a `typecase` arm's type, and to refuse it at load in other places, with the message given. A test of the bound or the arm asserts the refusal, as an `XXX` test (the list's opening sentence, line 24). Limit: "other places" is not listed (flag below).
 
-interpreter.md, "What walk checks", the row 780 departure (line 68). I would expect walk to load a pair of functional methods of a generic trait or object without checking their declared domains, and later to refuse a valid pair whose domains nest. I cannot tell when the refusal comes, so I cannot choose the test's key (flag below).
+interpreter.md, "What walk checks", the R-780 departure (line 68). I would expect walk to load a pair of functional methods of a generic trait or object without checking their declared domains, and later to refuse a valid pair whose domains nest. I cannot tell when the refusal comes, so I cannot choose the test's key (flag below).
 
 revival-changes.md, "Dispatch and overloading", "Walk chooses by declared parameter types" (line 15). I would take walk's choice as independent of the order of declarations, with no exception for two generic dotted methods that differ only in their bounds.
 
@@ -35,11 +35,11 @@ Second question: no changed sentence holds repair history or detail that changes
 ### compiler.md
 
 **Flag 1.** compiler.md:134.
-- Passage: "At `RR32`, the checker refuses `c = 0`, and `=` of two values compiles and overflows the stack when it runs (ledger row 528). Bind an `RR32` value `c` at `RR64` first, as `r: RR64 = c`, and compare `r`."
+- Passage: "At `RR32`, the checker refuses `c = 0`, and `=` of two values compiles and overflows the stack when it runs (ledger R-528). Bind an `RR32` value `c` at `RR64` first, as `r: RR64 = c`, and compare `r`."
 - Kind: a sentence that reads two ways.
 - Problem: the bullet opens "Until the switch-over, the compiler's prelude declares no `=/=`", so a worker cannot tell whether the new `RR32` refusal and the overflow are limits of the prelude (leave them, `revival-changes.md` line 7) or hold with `FORTRESS_LIBRARY=one` too; "two values" does not say two `RR32` values; and `c` is used one sentence before it is introduced. The refusal also has no message, so a worker who meets it cannot match it to this trap.
 - Confidence: medium.
-- Fix: restate as a bullet of its own: "At `RR32`, the checker refuses `c = 0` for an `RR32` value `c`: '<message>'. `c = d` for two `RR32` values compiles, and overflows the stack when it runs (ledger row 528). [This holds until the switch-over. | This holds against either library.] Bind `c` at `RR64` first, as `r: RR64 = c`, and compare `r`." The writer keeps the bracketed sentence that holds, and fills in the message.
+- Fix: restate as a bullet of its own: "At `RR32`, the checker refuses `c = 0` for an `RR32` value `c`: '<message>'. `c = d` for two `RR32` values compiles, and overflows the stack when it runs (ledger R-528). [This holds until the switch-over. | This holds against either library.] Bind `c` at `RR64` first, as `r: RR64 = c`, and compare `r`." The writer keeps the bracketed sentence that holds, and fills in the message.
 
 **Flag 2.** compiler.md:174-175 (the "A tie" bullet, deleted).
 - Passage (deleted): "A tie: where two generic candidates fit a call equally, the checker sorts the candidates and keeps the first. ... If a compiled test passes alone and fails in the suite, look for such a tie first."
@@ -58,11 +58,11 @@ Second question: no changed sentence holds repair history or detail that changes
 - Fix: restate, with the list the writer confirms: "The rules refuse it, as the compiled checker does. Walk refuses it at load everywhere else except as a parameter's type: as a return type, a variable's or a field's type, in an `extends` or `comprises` clause, and as a static argument: 'NaturalNumeral cannot be written in a program except as a parameter's type.'"
 
 **Flag 4.** interpreter.md:68.
-- Passage: "It compares them at each call, on the instance that the call makes. So when walk first makes an instance of an object that extends the trait, it can refuse a valid pair, one inside the other: 'at least one pair of parameters must have excluding types' (ledger row 780)."
+- Passage: "It compares them at each call, on the instance that the call makes. So when walk first makes an instance of an object that extends the trait, it can refuse a valid pair, one inside the other: 'at least one pair of parameters must have excluding types' (ledger R-780)."
 - Kind: a sentence that reads two ways.
 - Problem: the "So" sentence moves the check from the call to the first time walk "makes an instance of an object", which reads either as the first construction of an object value at run time or as the first instantiation of the generic type at static arguments (the sense of "instance" on lines 59 and 67); so a worker cannot tell when the refusal shows, whether its test names a refusal at load (`load_exception_contains`) or a failure at run time, which valid pairs "can" be refused, or what happens where the generic declaration is itself an object, which no object extends. "one inside the other" also lacks its noun.
 - Confidence: high.
-- Fix: restate, with the writer keeping the reading that holds: "At load, it does not check two functional methods of a generic trait or object on their declared domains. [At run time, when the program first constructs a value of an object that extends the trait or is the generic object, | At load, for each object declared to extend the trait at given static arguments,] it checks the pair at that instance, and can refuse a valid pair whose declared domains lie one inside the other: 'at least one pair of parameters must have excluding types' (ledger row 780). [It refuses where ... ; it loads where ... .]"
+- Fix: restate, with the writer keeping the reading that holds: "At load, it does not check two functional methods of a generic trait or object on their declared domains. [At run time, when the program first constructs a value of an object that extends the trait or is the generic object, | At load, for each object declared to extend the trait at given static arguments,] it checks the pair at that instance, and can refuse a valid pair whose declared domains lie one inside the other: 'at least one pair of parameters must have excluding types' (ledger R-780). [It refuses where ... ; it loads where ... .]"
 
 ### revival-changes.md
 
@@ -92,7 +92,7 @@ Second question: no changed sentence holds repair history or detail that changes
 - A worker who meets the `RR32` refusal with `FORTRESS_LIBRARY=one` cannot tell whether it is a prelude limit to leave or a one-library defect to record: compiler.md:134.
 - A worker whose compiled test passes alone and fails in its suite has no first place to look, now that the tie bullet is gone: compiler.md:174-175.
 - A worker writes a plain test that walk loads a numeral type as a variable's or field's type, or an `XXX` test where walk already refuses it: interpreter.md:29.
-- A worker writes the row 780 test with a load-refusal key when the refusal comes at run time, or the reverse; or adds such a pair to a library trait and stops every program that builds an object of it: interpreter.md:68.
+- A worker writes the R-780 test with a load-refusal key when the refusal comes at run time, or the reverse; or adds such a pair to a library trait and stops every program that builds an object of it: interpreter.md:68.
 - A worker matches the wrong walk message ('got arg' or 'Type mismatch binding') in a test of a numeral too big for a coercion's body: revival-changes.md:99.
 - A worker copies `v.asZZ32` from the one library's coercions into a new coercion: revival-changes.md:99.
 

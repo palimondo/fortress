@@ -82,7 +82,7 @@ The shadow keeps the stock verdict, so S1's table equals the gate's: `#total 5`,
 
 ## 2. Every difference
 
-The stock check's message on the landed tree names these 43 traits and objects (`compile-ladder/gate/distance-sites.tsv`, row 1):
+The stock check's message on the landed tree names these 43 traits and objects (`compile-ladder/gate/distance-sites.tsv`, R-1):
 
 - Equality, Comparison, EqualTo, StandardMin, StandardMax, Number, RR64, QQ, Integral;
 - Condition, AnyMaybe, Maybe, Just, Nothing, AnyUniqueItem;
@@ -307,7 +307,7 @@ No sentence of `Specification/` was searched for them.
    - `equalFnHeaders` binds the header's name to `_` (`ExportChecker.scala:600`, `SFnHeader(sparamsL, modsL, _, …)`), and `equalMember` compares nothing else.
    - So an api member is satisfied by any component member with its header, and a component abstract member is "declared in the API" by any api member with its header.
    - On this library that hides 4 differences (section 2) and lets 32 pairs pass on the api's half. `String`'s `||(self, b:String)` passes through `|||` (fsi:2496, fss:4417), and `Integral`'s `+` through `MINNUM`.
-   - The text asks for "a definition d' with the same name as d" (`Specification/basic/components/apis.tex:252-253`). No ledger row holds it (`ledger-find:ExportChecker`, `ledger-find:export check`: rows 637, 737, 768, 769, 782, 584, 603, 604, 784 are other gaps).
+   - The text asks for "a definition d' with the same name as d" (`Specification/basic/components/apis.tex:252-253`). No ledger row holds it (`ledger-find:ExportChecker`, `ledger-find:export check`: R-637, R-737, R-768, R-769, R-782, R-584, R-603, R-604, R-784 are other gaps).
    - Shown by the shadow's `api-matched-by-other-name` lines; no test.
 2. **Its field comparison ignores names and modifiers.** `equalLValue` (`ExportChecker.scala:812-821`) writes `equalIds(nameL, nameR) && modsL.equals(modsR)` on one line and the type `match` on the next. Scala reads a newline before `(` as the end of a statement, so the first line is discarded and only the types are compared.
    - A ten-line Scala program of the same shape, compiled with the tree's scalac 2.13.18, prints 'names compared' and 'different names, same type: true'.

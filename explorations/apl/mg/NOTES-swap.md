@@ -46,7 +46,7 @@ with, which is the review's rule for dropping them.
 | 22-23 | `object Diag[\nat s\]`, `diag[\nat s\]` | as here | `Diag` a `Matrix` view | the `s` carries the diagonal's length into the type, for #24 |
 | 24 | `opr juxtaposition[\nat s, nat c\](dg: Diag[\s\], m: Matrix[\RR64,s,c\])` | `[\nat s, nat r, nat c\]` | no operator | **shared `s`**: the diagonal's length IS the matrix's row count |
 | 25 | `transpose[\nat r, nat c\](m: Matrix[\RR64,r,c\])` | as here | dropped (`m.t()`) | the result's shape, `c x r` |
-| 26 | `transpose[\nat a, nat b, nat c\](t: Array3[…])` | as here | nat-free over `Array[\RR64,(ZZ32,ZZ32,ZZ32)\]` | the result's shape; the `Array3` spelling is forced by the family (row 289) |
+| 26 | `transpose[\nat a, nat b, nat c\](t: Array3[…])` | as here | nat-free over `Array[\RR64,(ZZ32,ZZ32,ZZ32)\]` | the result's shape; the `Array3` spelling is forced by the family (R-289) |
 | 27-30 | `view`, `heads`, `unheads`, `plane` | one to five nats each | as here | none: one array argument, the shapes are run-time or come from `reflect` |
 | 31 | `opr juxtaposition[\nat p, nat n, nat d, nat m\](x: Array3[\RR64,0,p,0,n,0,d\], y: Array3[\RR64,0,p,0,d,0,m\])` | six independent nats | nat-free | **shared `p` and `d`**: the same plane count, and x's columns are y's rows |
 | 32 | `opr +[\nat p, nat n, nat d\](m: Matrix[\RR64,n,d\], t: Array3[\RR64,0,p,0,n,0,d\])` | five independent nats | `[\nat r, nat c\]` on the matrix only | **shared `n` and `d`**: the matrix's shape IS a plane's shape |
@@ -57,7 +57,7 @@ with, which is the review's rule for dropping them.
 | 37 | `onehot(ks, width)` | `[\nat k\]` | as here | none |
 | 38 | `pick[\nat k, nat c\](m: Matrix[\RR64,k,c\], ks: Vector[\ZZ32,k\])` | `[\nat r, nat c, nat k\]` | nat-free | **shared `k`**: one key per row of `m` |
 | 39 | `flat(ms…)` | as here | as here | none |
-| (40-41) | the model's `^T` pair, `MicroGptApl.fss` | as here (C4:23-24) | unchanged | the result's shape; the `Array3` spelling is the one place a family dispatches on rank (row 289) |
+| (40-41) | the model's `^T` pair, `MicroGptApl.fss` | as here (C4:23-24) | unchanged | the result's shape; the `Array3` spelling is the one place a family dispatches on rank (R-289) |
 
 Twelve declarations carry a shared nat: #16-18 and #19-21 (the elementwise
 `×` and `/`), #24, #31, #32, #34, #35, #38.  Every other nat in the api spells a
@@ -72,7 +72,7 @@ rank declarations all agree, every one of them.
 `mismatch_probe.fss`, output `checks/mismatch_probe.out`.  Case 0 is every
 agreeing call; cases 1 and up are the mismatches, one per run, the case number
 passed as `-Dmm=N` in `JAVA_FLAGS`.  Every mismatch is caught, at the call, and
-every failing case was run twice (ledger row 98).
+every failing case was run twice (ledger R-98).
 
 The file holds two runs, both kept.  The first is the run of the swap: six
 agreeing calls in case 0, cases 1-7.  The second is the run after `×` and the
@@ -113,7 +113,7 @@ vector of 5 does not unify with it (case 7).  Where the name is overloaded the
 message is the generic one, but it prints the argument types with their sizes
 (`HeadsView[\4,2,3\]` against `HeadsView[\2,3,2\]`) and, for `rows`, the
 declarations with their shared nats, so the mismatch is readable off the two
-lines.  Ledger row 83's "uncatchable overload error" is confirmed for the
+lines.  Ledger R-83's "uncatchable overload error" is confirmed for the
 overloaded declarations and CORRECTED for the unoverloaded one, which fails
 earlier and more precisely.
 
@@ -128,9 +128,9 @@ earlier and more precisely.
 2. **The matrix `transpose` stays.**  The review calls it a habit because the
    library's `m.t()` spells it.  In this base it is forced: the grammar's `⍉`
    rule writes `transpose((r))` around an arbitrary expression
-   (`AplMgSyntax.fsi:253`), and `^T` may not follow a call (rows 144, 158).
+   (`AplMgSyntax.fsi:253`), and `^T` may not follow a call (R-144, R-158).
    The model's `^T` pair is over it, as C4 has it.
-3. **The `Diag` product stays an operator**, per the brief and row 291: the
+3. **The `Diag` product stays an operator**, per the brief and R-291: the
    `Matrix`-view form costs 13x at n = 16 and 54x at n = 64.
 4. **The dyadic row lift takes its rank pair back.**  The sketch merges the two
    ranks into one index-generic declaration with a `typecase`; a shape can only
@@ -144,7 +144,7 @@ earlier and more precisely.
    - the specialised declaration BESIDE the index-generic one, in one component,
      is refused (`elemwise_nat_probe.fss`, `checks/elemwise_nat_probe.out.0`):
      `BY[\T extends FortressLibrary.Number,nat n,nat d\](a:Matrix[\T,n,d\],b:Matrix[\T,n,d\]):Matrix[\T,n,d\] … and BY[\T extends FortressLibrary.Number,I\](a:Array[\T,I\],b:Array[\T,I\]):Array[\T,I\] … have parameters with generic type, at least one pair of parameters must have excluding types`
-     (ledger row 159, now with the element-generic bound);
+     (ledger R-159, now with the element-generic bound);
    - the three ranks with shared nats and NO index-generic declaration are
      accepted and all three run (`elemwise_rank_probe.fss`,
      `checks/elemwise_rank_probe.out`: `rank 1 4.0 rank 2 25.0 rank 3 121.0`).
@@ -187,7 +187,7 @@ earlier and more precisely.
    reaches the transposes through the grammar, which writes a call.  The pair is
    back in `MicroGptApl.fss`, C4:23-24 verbatim, over FlatArrays2's two
    `transpose`s, as the brief asks and because it is the one signature where the
-   `Array3` spelling dispatches (row 289).  It is declared and unused by the APL
+   `Array3` spelling dispatches (R-289).  It is declared and unused by the APL
    text.
 
 Nothing else had to be bent.  No shared nat had to be dropped because the
@@ -223,7 +223,7 @@ closed), same conditions, caches wiped first:
 A cold first run failed twice here with a bogus overload conflict against a
 declaration nobody had touched (`MAX` against the library's
 `StandardTotalOrder.MAX`, and `BY` against `MultiplicativeRing.BY`); the second
-run of the same file was green both times.  Ledger row 98, again: run twice
+run of the same file was green both times.  Ledger R-98, again: run twice
 before believing.
 
 Corrected 2026-09-19: the conflict was not bogus and "run twice" was not the
@@ -231,7 +231,7 @@ answer.  The interpreter's verdict was right -- the pairs are illegal
 overloadings under `Specification/basic/overloading.tex:100-105` and the Meet
 Rule of `advanced/overloading.tex:247-262` -- and the cache hid it, because a
 component is written to `interpreter_cache` before the check runs on it and is
-never re-checked (ledger rows 341, 342).  The repair is in the standard library,
+never re-checked (ledger R-341, R-342).  The repair is in the standard library,
 commit 02d09a39f: `FlatArrays2` no longer declares the scalar extension of
 `+`, `-` and `MAX`, nor the `Diag` product, all of which the library now
 serves, and `Diag` is a read-only `Matrix` view.  The check is 40 PASS at the
@@ -239,7 +239,7 @@ FIRST run of an empty cache, at one and at four threads, every non-timing line
 identical to `checks/threads1_flatarrays2.txt` and `checks/threads4_flatarrays2.txt`
 (`../../run-c4/cold-cache/repair/MicroGptAplCheck-threads{1,4}.txt`).
 
-Per-step times, ms.  The model was run twice (ledger row 98's discipline), the
+Per-step times, ms.  The model was run twice (ledger R-98's discipline), the
 first run on a cold cache for every component in this directory:
 
 | step | FlatArrays2, run 1 (cold) | FlatArrays2, run 2 | FlatArrays (`checks/model_run.out`) |

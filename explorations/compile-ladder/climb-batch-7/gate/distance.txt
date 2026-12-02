@@ -18,7 +18,7 @@
 #class	D2	18	abstract method: RangeInternals' CAP, IN, |_|
 #class	X1	11	export: component against api
 #class	Z1	11	sizes: arithmetic on nat static arguments
-#class	F1	4	reductions: fusion pairs' bound (row 433)
+#class	F1	4	reductions: fusion pairs' bound (R-433)
 #class	I2	20	integers in generic code: the dummy-ZZ32 device of # and :
 #class	I5	15	integers in generic code: Integral[\I\] declares no |self|
 #class	I1	82	integers in generic code: the bound AnyIntegral or none where Integral[\I\] is used
@@ -26,7 +26,7 @@
 #class	I4	3	integers in generic code: a fixed width where a type parameter is expected
 #class	I6	8	integers in generic code: [\ZZ32,ZZ32\] written for [\I,J\]
 #class	S1	28	self type: a generic trait's self is not its type parameter
-#class	R4	4	StandardMinMax's (T,T) slip in bodies (row 421)
+#class	R4	4	StandardMinMax's (T,T) slip in bodies (R-421)
 #class	V1	36	arrays: element type bounded by Number, which declares no arithmetic
 #class	V2	32	arrays: a sized array's body or factory (sizes lost in joins and factories)
 #class	G1	12	generic code with no bound compares its values (tuples' <, CMP; LexicographicOrder)

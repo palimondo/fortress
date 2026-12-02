@@ -14,7 +14,7 @@ answered the other, that the `.` of `∘.g` and `f.g` is a plain item.
 
 **Question.** `FortressLibrary.fsi:1508` declares `opr DOT(Vector[\T,n\],
 Vector[\T,n\]): T` and `:1614-1631` the three matrix forms, all with the shared
-extent as **one** nat. Row 37 says a nat is inferred from a runtime-built array,
+extent as **one** nat. R-37 says a nat is inferred from a runtime-built array,
 but a matrix product needs two **different** arrays to agree on one nat, and
 nothing at run time checks that. Does `DOT` work on the arrays this base builds,
 in all four rank pairs? And what happens when the extents disagree?
@@ -55,7 +55,7 @@ row; and both mismatched products are `CallerViolation`.
 **One fix came out of it.** The general outer product `1 2 3∘.{⍺<⍵}1 2 3` was a
 `CallerViolation` from `aplAsmV`'s `requires { aplAllScalar(rs) }`, because a
 comparison of two **scalars** is the host's `Boolean` and not APL's 0/1
-(gap row 41), so the cell results were not `RR64`. `aplIsScalar` now accepts a
+(gap R-41), so the cell results were not `RR64`. `aplIsScalar` now accepts a
 `Boolean` and `aplScalarOf` maps it to 1.0 / 0.0. Rung 5's each gains the same:
 `{⍺<⍵}` is now a legal operand of `¨` as well.
 
@@ -80,7 +80,7 @@ cells, with `+.×` as the operand.
   `l ∘ . g:AplFnD r` and `l f:AplFnD . g:AplFnD r`. At the `+` of `A +.× B`,
   `AplFnD`'s first alternative succeeds and is memoized as `+.×`; the general
   rule then looks for a `.` that is no longer there, and PEG does not re-enter a
-  nonterminal that has already succeeded (gap row 60).
+  nonterminal that has already succeeded (gap R-60).
 
 ## w04 — what the direct rule buys
 
@@ -105,7 +105,7 @@ the three spellings agree: 1.0
 in the same library, which is why `aplMatMul` **is** `DOT` with a contract above
 it rather than a loop of its own. The general route pays one `aplCall` per
 multiply and one per addition — 2·16³ = 8192 frame pushes per product — which is
-rung 4's frame stack (row 72) priced on a real workload.
+rung 4's frame stack (R-72) priced on a real workload.
 
 The probe calls `aplInner(add, mul, a, b)` directly, which is exactly what the
 grammar expands `A{⍺+⍵}.{⍺×⍵}B` to (`w03_gram.out` (d)); it imports no grammar,

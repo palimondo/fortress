@@ -33,14 +33,14 @@ Sizes are in characters, before and after. The old line of each entry is its lin
 
 - Old title: "A numeral's value reaches the compiled world intact, and the compiled path prints a large unsigned value unsigned, but it cannot compare a numeral beyond `ZZ64` with another numeral."
 - New title: "A numeral's value reaches the compiled world intact, and the compiled path prints a large `NN32` or `NN64` value unsigned, but it cannot compare a numeral beyond `ZZ64` with another numeral." (Fix round: the compiled path is back in the printing clause. Size 1221 to 1218.)
-- Old: "(F-313; row 326, fixed; `compiler_tests/UnsignedPrintingCompiled`)". New: "(F-313; test `compiler_tests/UnsignedPrintingCompiled`)".
+- Old: "(F-313; R-326, fixed; `compiler_tests/UnsignedPrintingCompiled`)". New: "(F-313; test `compiler_tests/UnsignedPrintingCompiled`)".
 - Meaning: unchanged. The closed row went to the history.
 
 ## C6, F-125 (668 to 662)
 
-- Old: "`CHOOSE` answers 0 for `k < 0` or `k > n` on the four fixed widths; on `ZZ` it answers 1 there (row 887, `tests/XXXChooseZZOutOfRangeWalk.fss`)."
-- New: "On the four fixed widths `CHOOSE` answers 0 for `k < 0` or `k > n`; on `ZZ` it answers 1 there, where the specification gives 0 (row 887)."
-- Meaning: unchanged. "Where the specification gives 0" is row 887's claim. The reproducer is row 887's (question 5).
+- Old: "`CHOOSE` answers 0 for `k < 0` or `k > n` on the four fixed widths; on `ZZ` it answers 1 there (R-887, `tests/XXXChooseZZOutOfRangeWalk.fss`)."
+- New: "On the four fixed widths `CHOOSE` answers 0 for `k < 0` or `k > n`; on `ZZ` it answers 1 there, where the specification gives 0 (R-887)."
+- Meaning: unchanged. "Where the specification gives 0" is R-887's claim. The reproducer is R-887's (question 5).
 
 ## C7, F-240 (1833 to 1969)
 
@@ -54,14 +54,14 @@ Sizes are in characters, before and after. The old line of each entry is its lin
 
 ## C8, F-268 (611 to 598)
 
-- Old: "**The code generator emits `Any` as a static argument of an `extends` entry, but crashes ...** It emits ... (`CodeGen.java:5845-5851`); for `Holder[\(Any, ZZ32)\]` it stops with '...'. Row 889. Test: ..."
-- New: "**The code generator emits `Any` as a static argument in an `extends` clause, but crashes on a tuple static argument that holds `Any`.** It emits ... (`CodeGen.java:5845-5851`). For `Holder[\(Any, ZZ32)\]` it stops with '...' (row 889). Test: `compiler_tests/ExtendsGenericAtAnyCompiled.test`, `XXXExtendsGenericAtTupleOfAny.test`."
+- Old: "**The code generator emits `Any` as a static argument of an `extends` entry, but crashes ...** It emits ... (`CodeGen.java:5845-5851`); for `Holder[\(Any, ZZ32)\]` it stops with '...'. R-889. Test: ..."
+- New: "**The code generator emits `Any` as a static argument in an `extends` clause, but crashes on a tuple static argument that holds `Any`.** It emits ... (`CodeGen.java:5845-5851`). For `Holder[\(Any, ZZ32)\]` it stops with '...' (R-889). Test: `compiler_tests/ExtendsGenericAtAnyCompiled.test`, `XXXExtendsGenericAtTupleOfAny.test`."
 - Fix round: "emits" is back in the title, and the second test drops its repeated folder, so the entry no longer grows.
 - Meaning: unchanged. The bare pointer is now in the sentence of the crash that the row holds.
 
 ## C9, F-298: keep
 
-The added sentences on rows 882 to 886 hold by `rows.md`. I did not split the rewrite's limits into their own entry: no question of "What an entry is" asks for it, and they change with the rewrite that the entry owns.
+The added sentences on R-882, R-883, R-884, R-885, R-886 hold by `rows.md`. I did not split the rewrite's limits into their own entry: no question of "What an entry is" asks for it, and they change with the rewrite that the entry owns.
 
 ## C10, F-299: keep
 
@@ -83,8 +83,8 @@ The counts 26, 22, 48, 29 and 11 hold by the merged-diff review's block.
 
 ## C14, F-308 (1950 to 1950)
 
-- Old: "One of the 94 bindings over these types, `UnsignedLong`'s `asFloat` at `RR64` among them, stays on a glue class: `Char`'s `asExprString` (row 861)."
-- New: "Of the 94 bindings over these types, `UnsignedLong`'s `asFloat` at `RR64` among them, only `Char`'s `asExprString` stays on a glue class (row 861)."
+- Old: "One of the 94 bindings over these types, `UnsignedLong`'s `asFloat` at `RR64` among them, stays on a glue class: `Char`'s `asExprString` (R-861)."
+- New: "Of the 94 bindings over these types, `UnsignedLong`'s `asFloat` at `RR64` among them, only `Char`'s `asExprString` stays on a glue class (R-861)."
 - Meaning: unchanged; the old sentence could be read as if `UnsignedLong`'s `asFloat` stayed on a glue class.
 - A correction to owed.md: it says rung A moved `UnsignedLong`'s `asFloat`. Rung U moved it, onto `unsignedLongToDouble` (`rung-natives-unsigned/REPORT.md`, "1. What changed and why"). Rung A moved the other five `asFloat`s.
 
@@ -105,11 +105,11 @@ The counts 26, 22, 48, 29 and 11 hold by the merged-diff review's block.
 
 ## C17, F-312: keep
 
-It holds against rows 336 and 848 FIXED. Fix round: my rewording of "626 printed pairs are the old code's" made the entry grow without a ground, so I took it out. `record.apply` has no F-312 block now.
+It holds against R-336 and R-848 FIXED. Fix round: my rewording of "626 printed pairs are the old code's" made the entry grow without a ground, so I took it out. `record.apply` has no F-312 block now.
 
 ## C18, F-313: keep
 
-It holds against rows 326, 860 and 873 FIXED, and it states that the compiled prelude's `NN64` printing and prefix `BOXMINUS` move with the helpers.
+It holds against R-326, R-860 and R-873 FIXED, and it states that the compiled prelude's `NN64` printing and prefix `BOXMINUS` move with the helpers.
 
 ## C19, F-314 (1150 to 1035)
 
@@ -117,18 +117,18 @@ It holds against rows 326, 860 and 873 FIXED, and it states that the compiled pr
 
 - Old: "The strings are at `Library/FortressLibrary.fss:785`, ... `:468`; the helpers at the ends of ..., every fixed width's divisor from one unsigned Euclid, `simpleUnsignedLongArith.unsignedLongGcd`."
 - New: "The helpers stand at the ends of `simpleIntArith`, ... and `simpleArbitraryPrecisionArith`, and the fixed widths' helpers share one unsigned Euclid's algorithm, `simpleUnsignedLongArith.unsignedLongGcd`." The Detail says that the report's table gives each string's line and its helper.
-- "`ZZ`'s `CHOOSE` keeps `BigNum`'s 1 ... (row 887)" now adds "where the specification gives 0".
+- "`ZZ`'s `CHOOSE` keeps `BigNum`'s 1 ... (R-887)" now adds "where the specification gives 0".
 - Meaning: unchanged. I checked the shared algorithm in the code: `simpleIntArith`, `simpleLongArith` and `simpleUnsignedIntArith` call `unsignedLongGcd`.
 
 ## C20, F-315 (866 to 1210)
 
-- Fix round: the `forbid` sentence now reads "An exception of a listed type that no catch clause took is thrown again as a `ForbiddenException` chained to it, made by the library's own constructor, and the `finally` clause does not run (row 890)." This replaces "throws on, as ...", which the cold reader could not parse. It also replaces the clause on the compiled `try` in general, which belongs to the row. "Does not run" is row 890's claim. "The library's `test stringifyChars` stops next at a varargs call (row 624)." is back: it says what the fact still blocks.
+- Fix round: the `forbid` sentence now reads "An exception of a listed type that no catch clause took is thrown again as a `ForbiddenException` chained to it, made by the library's own constructor, and the `finally` clause does not run (R-890)." This replaces "throws on, as ...", which the cold reader could not parse. It also replaces the clause on the compiled `try` in general, which belongs to the row. "Does not run" is R-890's claim. "The library's `test stringifyChars` stops next at a varargs call (R-624)." is back: it says what the fact still blocks.
 
 - Old title: "... and a function declared `test`." New title: "... and a function or a method declared `test`."
-- Added: "It throws before the `finally` clause runs, and so does the compiled `try` when it passes on an exception that no clause takes (row 890). The code generator's guard of modifiers, which functions and methods share, admits `test` (`CodeGen.java:2947-2949`, read in the code); a method declared `test` compiled and ran in one probe, and no test gates it."
-- Added: "F-34 gives what the code generator still refuses in the library." Tests: "for row 890, `XXXFinallyOnEscape.test`". Detail: the review's splits 3 and 4.
+- Added: "It throws before the `finally` clause runs, and so does the compiled `try` when it passes on an exception that no clause takes (R-890). The code generator's guard of modifiers, which functions and methods share, admits `test` (`CodeGen.java:2947-2949`, read in the code); a method declared `test` compiled and ran in one probe, and no test gates it."
+- Added: "F-34 gives what the code generator still refuses in the library." Tests: "for R-890, `XXXFinallyOnEscape.test`". Detail: the review's splits 3 and 4.
 - Moved out first: the fall of the refusals from 50 to 47 in 14 to 11 kinds (F-34 holds it, question 5).
-- Meaning: changed, by the review's finding 5 and its splits 3 and 4. The scope of `test` widens to methods, from the code (`fnDeclCompilableModifiers` is the guard of `forFnDecl`, which compiles functions and methods) and from the review's probe. The `forbid` path's order against `finally` is row 890's claim.
+- Meaning: changed, by the review's finding 5 and its splits 3 and 4. The scope of `test` widens to methods, from the code (`fnDeclCompilableModifiers` is the guard of `forFnDecl`, which compiles functions and methods) and from the review's probe. The `forbid` path's order against `finally` is R-890's claim.
 - Over 600: each added sentence answers question 1: a worker who writes a method declared `test`, or a `forbid` with a `finally`, acts otherwise without it.
 
 ## C21, P-38 (562 to 702)
@@ -139,8 +139,8 @@ It holds against rows 326, 860 and 873 FIXED, and it states that the compiled pr
 - Not cut only: the change adds words.
 - The decision, before and after: the prelude's defects are not repaired; they go with the prelude at the switch-over. The body is unchanged.
 - Its reach, before: the title read as the whole prelude, the helpers that it binds included. After: the prelude's own text, its `Maybe` block, its `REM` guard and its reversed spellings, as the body names them. A shared helper of `nativeHelpers/` is fixed for the one library.
-- Its requirement, before and after, the same: the `Maybe` block and the `REM` guard stay as landed until the prelude is deleted, with their tests; then the respelling, rows 381 and 383, and `XXXShiftDeclRungI`, as the body says.
-- Ground: the review's split 1 and finding 4. Climb batch 25's rung U fixed `unsignedLongToString` and `unsignedLongWrappingNeg` (`f7a33b97b`), and the prelude's `NN64` printing and prefix `BOXMINUS` changed with them. Climb batch 24's rung K did the same for the prelude's compiled `CHOOSE` (rows 521 and 855). The new words are the review's own proposal (finding 4).
+- Its requirement, before and after, the same: the `Maybe` block and the `REM` guard stay as landed until the prelude is deleted, with their tests; then the respelling, R-381 and R-383, and `XXXShiftDeclRungI`, as the body says.
+- Ground: the review's split 1 and finding 4. Climb batch 25's rung U fixed `unsignedLongToString` and `unsignedLongWrappingNeg` (`f7a33b97b`), and the prelude's `NN64` printing and prefix `BOXMINUS` changed with them. Climb batch 24's rung K did the same for the prelude's compiled `CHOOSE` (R-521 and R-855). The new words are the review's own proposal (finding 4).
 - This change lands under his rule of 2026-10-31 ("you don't need my approval to bring the record in line with reality"). The landing report names it to him.
 
 ## The entries over 600 characters
@@ -168,13 +168,13 @@ For the skill writer, from the cold read: `ProgramError`, "abbreviated type", `p
 ## Decisions not taken
 
 - F-299: split into the loader's rules and the count (the boot note's open item). Alternatives: split now, with F-299 keeping the loader and a new entry the count by type; or keep it whole. I kept it whole: the sort owes no split, and a split repoints F-32, F-303, F-306, F-310 and others that cite the count.
-- F-298: split the rewrite's limits (rows 882 to 886) into their own entry. Alternatives as for F-299. I kept it whole.
+- F-298: split the rewrite's limits (R-882, R-883, R-884, R-885, R-886) into their own entry. Alternatives as for F-299. I kept it whole.
 - F-311: name `UnsignedLong`'s `asFloat`, which answers `RR64` too (F-313; rung U's report). Alternatives: add one sentence to F-311, which grows it past what C16 owes; or leave F-313 and F-308 to state it, as now. I left it out.
 - F-240: bring the range "from climb batch 22's gate to climb batch 24's" to climb batch 25's, with the count stage's runs of 151 s to 197 s on climb batch 25's rung trees (review section 2). C7 changes no figure, so I left the range as it is.
 
 ## For the skill writer
 
-- The modifier guard admits `test` on a function and a method (F-315), and a `forbid` path throws before `finally` (row 890). The `fortress-repo` skill's `references/compiler.md` does not say this; the sort lists it under "For the coordinator".
+- The modifier guard admits `test` on a function and a method (F-315), and a `forbid` path throws before `finally` (R-890). The `fortress-repo` skill's `references/compiler.md` does not say this; the sort lists it under "For the coordinator".
 
 ## Questions for the curator
 

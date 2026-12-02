@@ -10,7 +10,7 @@
 # The rungs, in the manifest's order, which is the gather's applied order: D, P, A, R, U, N, C (the record's fork 1).
 # D, P and N have the planner's samples (plan-25/probes/sample-D.patch, sample-P.patch, sample-N.patch); A, R and U
 # its whole texts (rung-A.patch, rung-R.patch, rung-U.patch); C none.
-# U also carries PLAN's list "Climb batch 24, listed for his review" and rows 865 and 866: the steps PLAN owes the next rung
+# U also carries PLAN's list "Climb batch 24, listed for his review" and R-865 and R-866: the steps PLAN owes the next rung
 # that edits the rewrite (the Fable review's change of 2026-11-02).
 # `python3 -B lists25.py` checks every key with facts-extract.sh --check (each must match exactly one place) and every
 # reason's form; it is run again on the tree the batch is cut from.

@@ -114,7 +114,7 @@ Share of the +337199: rung commits 194474 (57.7%), clarity workflow 82635 (24.5%
 | 5 | 5064f7f80 | 2026-11-13 23:39 | 14903 | coordinator edit (no code; not a landing run, clarity run or consolidation) | FACTS: the probes of 2026-11-10 to 2026-11-13 filed: F-34's measure on today's code, F-18 and F-58 c |
 | 6 | 7a58250bf | 2026-10-16 19:13 | 5959 | coordinator edit (no code; not a landing run, clarity run or consolidation) | FACTS and POSITIONS after climb batch 16's landing and the probes of 2026-10-16 |
 | 7 | f2251f937 | 2026-11-05 15:27 | 5501 | coordinator edit (no code; not a landing run, clarity run or consolidation) | FACTS and POSITIONS: the coordinator's line fixes from the queue cleanup of 2026-11-05 |
-| 8 | 0d2206c5f | 2026-10-26 08:56 | 5018 | coordinator edit (no code; not a landing run, clarity run or consolidation) | The foundations review's findings filed: rows 832 (tuple-typed dotted method) and 833 (walk cannot r |
+| 8 | 0d2206c5f | 2026-10-26 08:56 | 5018 | coordinator edit (no code; not a landing run, clarity run or consolidation) | The foundations review's findings filed: R-832 (tuple-typed dotted method) and 833 (walk cannot r |
 | 9 | d159b7197 | 2026-11-16 04:30 | 4175 | batch rung commit (code, tests, draft entries) | The compiled checker fixes a reduction's unwritten static argument and instantiates a generic functi |
 | 10 | 6d187d069 | 2026-10-17 17:41 | 3460 | batch rung commit (code, tests, draft entries) | Walk's load check reads every pair of generic declarations on its declared domains by the checker's  |
 | 11 | 70e335bf1 | 2026-10-31 09:21 | 3366 | coordinator edit (no code; not a landing run, clarity run or consolidation) | FACTS from the helper-calls probe (999a1f6d2): F-301, a native helper's call through its generated w |
@@ -125,8 +125,8 @@ Share of the +337199: rung commits 194474 (57.7%), clarity workflow 82635 (24.5%
 | 16 | b71495ca4 | 2026-10-31 15:29 | 2739 | batch rung commit (code, tests, draft entries) | The compiled path's rewrite composes a native binding over NN32, NN64 or Char with the six transfer  |
 | 17 | 09e1338df | 2026-10-22 09:34 | 2726 | clarity workflow | FACTS: the calibration's three entries applied as judged (F-151 reworded, F-263 and F-264 reorganize |
 | 18 | 640acb4a1 | 2026-10-30 06:05 | 2585 | batch rung commit (code, tests, draft entries) | Walk loads a builtinPrimitive string that names a static helper of nativeHelpers, and ZZ32's first f |
-| 19 | c00e592a5 | 2026-11-23 17:37 | 2511 | coordinator edit (no code; not a landing run, clarity run or consolidation) | Record: the queue triage's missing homes filed, F-402 and six FACTS clauses, rows 1113 to 1116 |
-| 20 | bd00ad997 | 2026-10-24 03:43 | 2508 | batch rung commit (code, tests, draft entries) | Row 731's three library sites write their static argument, and __bigOperator2's fused arm casts its  |
+| 19 | c00e592a5 | 2026-11-23 17:37 | 2511 | coordinator edit (no code; not a landing run, clarity run or consolidation) | Record: the queue triage's missing homes filed, F-402 and six FACTS clauses, R-1113, R-1114, R-1115, R-1116 |
+| 20 | bd00ad997 | 2026-10-24 03:43 | 2508 | batch rung commit (code, tests, draft entries) | R-731's three library sites write their static argument, and __bigOperator2's fused arm casts its  |
 | 21 | 955cad76d | 2026-11-09 06:59 | 2434 | batch rung commit (code, tests, draft entries) | Fold numerals alone exactly on both paths; round a compiled numeral constant once |
 | 22 | 14e91723f | 2026-10-20 02:45 | 2402 | batch rung commit (code, tests, draft entries) | Walk and the compiled checker read exclusion between two declarations with static parameters over th |
 | 23 | f6469d96e | 2026-11-21 00:10 | 2355 | batch rung commit (code, tests, draft entries) | Compile the one library to jars over a second set of run-time classes, so a program compiled against |
@@ -157,9 +157,9 @@ Share of the +337199: rung commits 194474 (57.7%), clarity workflow 82635 (24.5%
 | 59b1d0a4d | 2026-10-14 15:05 | 956 | batch rung commit | The compiled checker refuses duplicate functional methods wherever their self parameters stand and c |
 | 219d485eb | 2026-10-14 15:28 | 113 | batch review-fold or repair commit | Fold the review's corrections |
 | c40489978 | 2026-10-14 15:55 | 0 | batch landing | Record the gate's tables and the microGPT walk check |
-| 4dbf3ff4c | 2026-10-14 15:58 | 182 | coordinator edit | FACTS: F-53 and F-54 after climb batch 15, the count at row 680's crash and its repair held |
+| 4dbf3ff4c | 2026-10-14 15:58 | 182 | coordinator edit | FACTS: F-53 and F-54 after climb batch 15, the count at R-680's crash and its repair held |
 | dfc92d9a5 | 2026-10-15 00:15 | 1564 | coordinator edit | FACTS: climb batch 15b, the count 39 and the distance 49; F-231 the walker split, F-232 identity has |
-| e2906af77 | 2026-10-15 00:48 | 0 | coordinator edit | After PLAN's consolidation: row 425's citations repointed to row 731, P-148's built part out, INDEX  |
+| e2906af77 | 2026-10-15 00:48 | 0 | coordinator edit | After PLAN's consolidation: R-425's citations repointed to R-731, P-148's built part out, INDEX  |
 | a479a1abe | 2026-10-16 09:15 | 607 | coordinator edit | FACTS F-234, POSITIONS P-150: one-off commands' JVM start-up measured too small for a resident compi |
 | ee6bfcb8d | 2026-10-16 17:27 | 2225 | batch rung commit | The compiled checker reduces each formula once and answers repeated exclusions and type lookups from |
 | d2fe4e1d9 | 2026-10-16 17:29 | 712 | batch rung commit | Syntax tree nodes hash from their class's name, not the JVM's identity hash, so the checker's output |
@@ -187,7 +187,7 @@ Share of the +337199: rung commits 194474 (57.7%), clarity workflow 82635 (24.5%
 | 14e91723f | 2026-10-20 02:45 | 2402 | batch rung commit | Walk and the compiled checker read exclusion between two declarations with static parameters over th |
 | 4190069c4 | 2026-10-20 02:47 | 1157 | batch rung commit | An object or trait whose extends clause names Any alone extends Object, String's two // members over |
 | 25b55a1a1 | 2026-10-20 03:12 | 126 | batch review-fold or repair commit | Fold the review's corrections |
-| cf4ec59ea | 2026-10-20 03:26 | 264 | batch review-fold or repair commit | Climb batch 19's repair after the merged-diff review: row 788 named in Appendix I's Effect of "Overl |
+| cf4ec59ea | 2026-10-20 03:26 | 264 | batch review-fold or repair commit | Climb batch 19's repair after the merged-diff review: R-788 named in Appendix I's Effect of "Overl |
 | ebd39a6bd | 2026-10-20 03:31 | 0 | batch landing | Record the gate's tables and the microGPT walk check |
 | 36d53bdd6 | 2026-10-20 03:59 | 1681 | coordinator edit | FACTS: F-260, the array sites by the library's own devices; F-261 and F-262 from the item 58 judgeme |
 | 273ed00db | 2026-10-20 05:38 | 377 | coordinator edit | FACTS: F-35, where the api's dead sizes came from |
@@ -216,16 +216,16 @@ Share of the +337199: rung commits 194474 (57.7%), clarity workflow 82635 (24.5%
 | 7341a2ad8 | 2026-10-23 23:37 | 65 | batch review-fold or repair commit | Fold the review's corrections |
 | 08c95c708 | 2026-10-24 00:36 | -387 | coordinator edit | Climb batch 21b's routing: item 19 landed, the last-5 batch next; the review's findings and defaults |
 | 8dd64e8fc | 2026-10-24 03:39 | 716 | batch rung commit | FortressLibrary's api states its component's last members at the component's headers, all but String |
-| bd00ad997 | 2026-10-24 03:43 | 2508 | batch rung commit | Row 731's three library sites write their static argument, and __bigOperator2's fused arm casts its  |
+| bd00ad997 | 2026-10-24 03:43 | 2508 | batch rung commit | R-731's three library sites write their static argument, and __bigOperator2's fused arm casts its  |
 | c8e013faf | 2026-10-24 03:46 | 1999 | batch rung commit | String's api writes abstract on its bodyless and undeclared members, and the string objects define t |
 | 2bff2fe23 | 2026-10-24 04:34 | -3 | batch landing | Record the gate's tables and the microGPT walk check |
 | 89d488872 | 2026-10-24 04:39 | -348 | coordinator edit | F-53 at climb batch 22's gate: the distance 0 and the count 0, the five it cleared named by their en |
 | e0ec620a9 | 2026-10-24 05:23 | 264 | coordinator edit | Climb batch 22's routing: phase 3 at its exit, phase 4's natives next on his go; the review's findin |
 | e21ab5389 | 2026-10-24 15:33 | 2942 | coordinator edit | The phase 3 exit review's audit filed in the record: the ledger and FACTS |
-| 081099714 | 2026-10-24 15:34 | 88 | coordinator edit | F-281: row 782 measured, not latent |
-| e15da7608 | 2026-10-24 16:32 | 903 | coordinator edit | The AnyIntegral comprises-where probe filed: row 831, notes on rows 804 and 487, F-121 |
-| edbd0d4f5 | 2026-10-25 19:11 | 160 | coordinator edit | Row 816 decided: P-158, a member that an api writes abstract is declared in the component |
-| 0d2206c5f | 2026-10-26 08:56 | 5018 | coordinator edit | The foundations review's findings filed: rows 832 (tuple-typed dotted method) and 833 (walk cannot r |
+| 081099714 | 2026-10-24 15:34 | 88 | coordinator edit | F-281: R-782 measured, not latent |
+| e15da7608 | 2026-10-24 16:32 | 903 | coordinator edit | The AnyIntegral comprises-where probe filed: R-831, notes on R-804 and R-487, F-121 |
+| edbd0d4f5 | 2026-10-25 19:11 | 160 | coordinator edit | R-816 decided: P-158, a member that an api writes abstract is declared in the component |
+| 0d2206c5f | 2026-10-26 08:56 | 5018 | coordinator edit | The foundations review's findings filed: R-832 (tuple-typed dotted method) and 833 (walk cannot r |
 | 8c99e258e | 2026-10-29 13:02 | 1185 | coordinator edit | POSITIONS corrected from the phase 3 exit review, each finding in its home, at his yes of 12:5x UTC  |
 | bb3925156 | 2026-10-30 01:18 | 335 | batch rung commit | The export check reads every top-level operator under its declared name, and the library's 9 operato |
 | 96fcd051f | 2026-10-30 01:23 | 1528 | batch rung commit | List's two imports enter the distance stage and pass the checker: CovariantCollection by its own api |
@@ -271,7 +271,7 @@ Share of the +337199: rung commits 194474 (57.7%), clarity workflow 82635 (24.5%
 | 40d1deca5 | 2026-11-05 22:24 | 0 | batch review-fold or repair commit | Fold the review's corrections |
 | a12ab5c60 | 2026-11-05 22:42 | 0 | batch landing | Record the gate's tables and the microGPT walk check |
 | 410c84ed9 | 2026-11-06 00:14 | 145 | record-landing run commit | Record landing of climb batch 26: FACTS, POSITIONS and the ledger brought in line with the landing |
-| 7ecb207b0 | 2026-11-06 00:48 | 66 | coordinator edit | Climb batch 26's held record changes: F-240, F-319, F-321, P-160 and P-159 made true, row 896 for ge |
+| 7ecb207b0 | 2026-11-06 00:48 | 66 | coordinator edit | Climb batch 26's held record changes: F-240, F-319, F-321, P-160 and P-159 made true, R-896 for ge |
 | abac858c4 | 2026-11-06 16:11 | -2 | coordinator edit | FACTS: F-11 and F-18 cite the worker skill's heading by its new name, The compiled runtime |
 | e4872ad93 | 2026-11-07 09:40 | 1173 | batch rung commit | The floats' natives over Number and AnyIntegral are declared at RR64 or convert in Fortress, and gro |
 | a97d60dc6 | 2026-11-07 09:44 | 1074 | batch rung commit | Number declares nothing in the one library; each number type declares its own asFloat and an = at ea |
@@ -282,7 +282,7 @@ Share of the +337199: rung commits 194474 (57.7%), clarity workflow 82635 (24.5%
 | fc860b655 | 2026-11-07 09:49 | 798 | batch rung commit | A Char's asExprString writes one text on both paths, which the parser reads back at every code point |
 | c21780408 | 2026-11-07 09:52 | 1065 | batch rung commit | stdOut, Writer and BufferedWriter are plain Fortress objects over a Java-backed JavaBufferedWriter w |
 | ecccddeab | 2026-11-07 10:34 | 563 | batch review-fold or repair commit | Fold the review's corrections |
-| 151cb4126 | 2026-11-07 11:36 | 125 | batch review-fold or repair commit | Climb batch 27's repair after the merged-diff review: row 921 closed, the 52 team demos reach their  |
+| 151cb4126 | 2026-11-07 11:36 | 125 | batch review-fold or repair commit | Climb batch 27's repair after the merged-diff review: R-921 closed, the 52 team demos reach their  |
 | 29e52a3dc | 2026-11-07 11:56 | -2 | batch landing | Record the gate's tables and the microGPT walk check |
 | d131d92c5 | 2026-11-07 15:13 | 1169 | record-landing run commit | Record landing of climb batch 27: FACTS, POSITIONS and the ledger brought in line with the landing |
 | bd1174a2c | 2026-11-08 02:19 | 1 | coordinator edit | POSITIONS: P-84 and P-85 widened to every number type's unboxed store, at his word of 02:0x UTC on 1 |
@@ -297,7 +297,7 @@ Share of the +337199: rung commits 194474 (57.7%), clarity workflow 82635 (24.5%
 | 5c5ec47e9 | 2026-11-08 08:39 | 47 | batch review-fold or repair commit | Fold the review's corrections |
 | f56d6516c | 2026-11-08 08:46 | 1 | batch landing | Record the gate's tables and the microGPT walk check |
 | bec01c578 | 2026-11-08 10:30 | -271 | record-landing run commit | Record landing of climb batch 28: FACTS, POSITIONS and the ledger brought in line with the landing |
-| 9aa65eed0 | 2026-11-08 15:25 | 68 | coordinator edit | Record: rows 943-945 for literal behaviours the decisions settle, F-326 cites row 943 |
+| 9aa65eed0 | 2026-11-08 15:25 | 68 | coordinator edit | Record: R-943, R-944, R-945 for literal behaviours the decisions settle, F-326 cites R-943 |
 | 69427e942 | 2026-11-08 23:52 | 146 | coordinator edit | Record: P-173 and P-174, the numeral design, and P-175, parallel reductions, his decisions of 22:3x  |
 | 955cad76d | 2026-11-09 06:59 | 2434 | batch rung commit | Fold numerals alone exactly on both paths; round a compiled numeral constant once |
 | 3de571bac | 2026-11-09 07:06 | 975 | batch rung commit | Give numerals the types NaturalNumeral and RadixPointNumeral, and convert them where walk's places f |
@@ -334,7 +334,7 @@ Share of the +337199: rung commits 194474 (57.7%), clarity workflow 82635 (24.5%
 | 9683fef67 | 2026-11-16 06:44 | 557 | record-landing run commit | Record: FACTS and POSITIONS in line with climb batch 32's landing |
 | 25c0d1cb0 | 2026-11-16 07:45 | 981 | coordinator edit | Record: F-58 rewritten from the count on the landed tree, F-366 after the curator's review, and the  |
 | 0002f96f1 | 2026-11-16 12:29 | 2742 | coordinator edit | FACTS: F-370, the api gives each type that a component leaves out; F-371, the team's texts describe  |
-| fdf55072b | 2026-11-16 12:48 | 17 | coordinator edit | FACTS: F-266's pointer to row 405 brought to the row's new words |
+| fdf55072b | 2026-11-16 12:48 | 17 | coordinator edit | FACTS: F-266's pointer to R-405 brought to the row's new words |
 | 74f53ec88 | 2026-11-17 02:48 | 1753 | batch rung commit | The code generator writes each inherited method once into a class and forwards to a body in an api's |
 | 3f7fd7281 | 2026-11-17 02:50 | 2098 | batch rung commit | Compile label and exit: an exit leaves its label's block with its value |
 | 5a076e9bc | 2026-11-17 02:50 | 1597 | batch rung commit | Compile an atomic expression, and keep an object's var field in a cell |
@@ -350,7 +350,7 @@ Share of the +337199: rung commits 194474 (57.7%), clarity workflow 82635 (24.5%
 | caa5363d7 | 2026-11-17 10:06 | 50 | batch review-fold or repair commit | Fold the review's corrections |
 | 00dd16a89 | 2026-11-17 10:18 | 2 | batch landing | Record the gate's tables and the microGPT walk check |
 | b95570a64 | 2026-11-17 11:49 | -169 | record-landing run commit | Record: FACTS and POSITIONS in line with climb batch 31b's landing, run 2 of climb batch 31 |
-| 97218ba6a | 2026-11-17 14:33 | -204 | coordinator edit | FACTS F-34 and row 812: the code generator's measure on climb batch 31b's landed tree, 17 refused in |
+| 97218ba6a | 2026-11-17 14:33 | -204 | coordinator edit | FACTS F-34 and R-812: the code generator's measure on climb batch 31b's landed tree, 17 refused in |
 | 1e9b2cf9c | 2026-11-17 18:00 | 124 | coordinator edit | Record: climb batch 31b's points for a writer, items 513, 514, 518, 519 and 576, F-318, F-372, F-374 |
 | c7ba100d1 | 2026-11-17 21:28 | 1093 | batch rung commit | The compile command reads the one library where FORTRESS_LIBRARY=one selects it |
 | 18240c9d8 | 2026-11-17 21:30 | 1756 | batch rung commit | A typecase arm at a name that no declaration defines is refused on both paths |
@@ -360,16 +360,16 @@ Share of the +337199: rung commits 194474 (57.7%), clarity workflow 82635 (24.5%
 | 8979406af | 2026-11-17 21:38 | 1251 | batch rung commit | Four of the compiled checker's smaller gaps repaired |
 | f470e902b | 2026-11-17 22:29 | 580 | batch review-fold or repair commit | Fold the review's corrections |
 | d3747846c | 2026-11-17 22:36 | -2 | batch landing | Record the gate's tables and the microGPT walk check |
-| fdd4a2cdd | 2026-11-18 00:16 | 28 | record-landing run commit | Record after climb batch 33's landing, run 1: 23 FACTS entries, P-12 and row 1052 |
-| f4889acd9 | 2026-11-18 01:56 | -430 | coordinator edit | F-34 on run 1's landed tree, 13 refused in 4 kinds, and rows 1076 to 1079 |
+| fdd4a2cdd | 2026-11-18 00:16 | 28 | record-landing run commit | Record after climb batch 33's landing, run 1: 23 FACTS entries, P-12 and R-1052 |
+| f4889acd9 | 2026-11-18 01:56 | -430 | coordinator edit | F-34 on run 1's landed tree, 13 refused in 4 kinds, and R-1076, R-1077, R-1078, R-1079 |
 | 75f9f2fbf | 2026-11-18 05:32 | 1351 | batch rung commit | The compiler's prelude declares its seven number types as value objects, each written by the code ge |
 | 5af98dbca | 2026-11-18 05:34 | 1631 | batch rung commit | Each function expression of a component gets a class name of its own: a later one at a span already  |
 | e9bc2ed3e | 2026-11-18 05:37 | 1618 | batch rung commit | A varargs parameter is compiled as one immutable array of the arguments that no plain parameter take |
 | 90ee716db | 2026-11-18 05:40 | 1017 | batch rung commit | A method of an imported api's trait is found by its api on the compiled path |
 | 17b55bcc7 | 2026-11-18 06:25 | 611 | batch review-fold or repair commit | Fold the review's corrections |
 | ba3c7c876 | 2026-11-18 06:41 | 2 | batch landing | Record the gate's tables and the microGPT walk check |
-| 8626629ea | 2026-11-18 08:15 | -1 | record-landing run commit | Record after climb batch 33b's landing: 16 FACTS entries, P-33 and P-178, row 1089 and three rows |
-| 7dc81f4e5 | 2026-11-18 09:36 | 433 | coordinator edit | F-34: the code generator refuses 2 declarations on ba3c7c876d; the measure misses row 818's in Strin |
+| 8626629ea | 2026-11-18 08:15 | -1 | record-landing run commit | Record after climb batch 33b's landing: 16 FACTS entries, P-33 and P-178, R-1089 and three rows |
+| 7dc81f4e5 | 2026-11-18 09:36 | 433 | coordinator edit | F-34: the code generator refuses 2 declarations on ba3c7c876d; the measure misses R-818's in Strin |
 | 069df3a2a | 2026-11-18 15:26 | 379 | coordinator edit | F-377: a conditional whose arms are pairs holding self needs no cast, and an all-self typecase is ca |
 | 8e4cc0c16 | 2026-11-20 17:53 | 984 | batch rung commit | The code generator compiles a generic method called on a receiver typed by a type variable, reading  |
 | bd933455e | 2026-11-20 17:56 | 1365 | batch rung commit | The code generator compiles a call of an overloaded function with a type assumption at some of its d |
@@ -390,15 +390,15 @@ Share of the +337199: rung commits 194474 (57.7%), clarity workflow 82635 (24.5%
 | d56eb8a88 | 2026-11-23 12:21 | 1854 | batch rung commit | The code generator compiles the modifier override, and the checker refuses one that overrides nothin |
 | e8b20935d | 2026-11-23 12:22 | 1319 | batch rung commit | An exit out of an atomic block keeps the block's writes, on both paths |
 | b0a5943e7 | 2026-11-23 13:01 | 126 | batch review-fold or repair commit | Fold the review's corrections |
-| 693fa9ec8 | 2026-11-23 13:18 | 68 | batch review-fold or repair commit | Climb batch 35's repair after the merged-diff review: Appendix I's clause on row 1107 narrowed to wh |
+| 693fa9ec8 | 2026-11-23 13:18 | 68 | batch review-fold or repair commit | Climb batch 35's repair after the merged-diff review: Appendix I's clause on R-1107 narrowed to wh |
 | 0a83a7049 | 2026-11-23 14:31 | -4 | batch landing | Record the gate's tables and the microGPT walk check |
 | 2af3ec103 | 2026-11-23 16:09 | 949 | record-landing run commit | Record after climb batch 35's landing: P-174, P-40 and P-173 in line with P-174's rewrite; F-396, th |
-| c00e592a5 | 2026-11-23 17:37 | 2511 | coordinator edit | Record: the queue triage's missing homes filed, F-402 and six FACTS clauses, rows 1113 to 1116 |
+| c00e592a5 | 2026-11-23 17:37 | 2511 | coordinator edit | Record: the queue triage's missing homes filed, F-402 and six FACTS clauses, R-1113, R-1114, R-1115, R-1116 |
 | e5cf04d47 | 2026-11-23 20:05 | 2740 | batch rung commit | The one library declares EQV and NEQV over two booleans, beside <-> |
 | 5c31f2b68 | 2026-11-23 20:07 | 2290 | batch rung commit | Walk runs overloaded generic dotted methods, reads a tuple result by element, and refuses a numeral  |
 | 08860c527 | 2026-11-23 20:08 | 1589 | batch rung commit | Compiled calls name methods that the class holds: a setter at the field's type, and an overload meth |
 | 1caac80b3 | 2026-11-23 20:59 | 1 | batch landing | Record the gate's tables and the microGPT walk check |
-| 96cd5ade2 | 2026-11-23 21:56 | 862 | record-landing run commit | Record after climb batch 35b's landing: P-174 names row 1124; F-253 and F-26 name row 1125's excepti |
+| 96cd5ade2 | 2026-11-23 21:56 | 862 | record-landing run commit | Record after climb batch 35b's landing: P-174 names R-1124; F-253 and F-26 name R-1125's excepti |
 | 0308671be | 2026-11-24 01:40 | 320 | coordinator edit | The gate's step 7 under P-103: the interpreter's suite on the compiled path, each program by its own |
 | ef81c4e6c | 2026-11-24 01:50 | -239 | coordinator edit | The record brought in line with P-103's gate change and the seeding fix: F-404, F-108, F-109, F-203, |
 | 2a969fed6 | 2026-11-24 05:37 | 1791 | batch rung commit | A numeral coercion's four numbers convert where they stand, on both paths, and the coercions carry n |
@@ -513,7 +513,7 @@ Characters (Python `len`) at the two commits, from `git show COMMIT:PATH`. Scrip
 |---|---|---|---|---|
 | 24a49044b | 2026-11-09 18:57 | 4125 | (did not change FACTS) | Post-mortem of the numeral design: the recovery scout's files join the folder at his word (the inven |
 | a1f8c4b8b | 2026-10-30 02:51 | 3421 | (did not change FACTS) | Merge branch 'postmortem/final-reports' |
-| ad25f570a | 2026-11-06 05:40 | 3072 | (did not change FACTS) | Record: INDEX lines for the four reviews of 2026-11-06; ledger rows 897-904 from them, row 861 corre |
+| ad25f570a | 2026-11-06 05:40 | 3072 | (did not change FACTS) | Record: INDEX lines for the four reviews of 2026-11-06; ledger R-897, R-898, R-899, R-900, R-901, R-902, R-903, R-904 from them, R-861 corre |
 | 732d05e5f | 2026-10-14 11:22 | 2412 | (did not change FACTS) | BOOT.md rewritten whole after the compaction; INDEX lines for batch 15's record, its review and the  |
 | 9e04ee19e | 2026-10-16 14:01 | 2190 | (did not change FACTS) | INDEX lines for the day's notes; the profile held for the coordinator skill; BOOT.md: the profile do |
 | 85b2998e9 | 2026-10-31 17:25 | 1997 | (did not change FACTS) | INDEX: lines for the seven notes of the post-mortem of 2026-10-28 that check-index.sh reports withou |

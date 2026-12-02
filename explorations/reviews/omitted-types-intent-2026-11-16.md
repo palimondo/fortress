@@ -95,7 +95,7 @@ end
 - What the words promise: fields, method parameters and return values without written types. This program leaves out all three kinds, and an object's parameters too.
 - What is inferred, and from where: every type, from the api's declaration of the same name. This is the one rule that the team wrote down (below).
 - Today: walk prints `area 42cm` and `84`. Compiled (`fortress compile Shapes.fss`, `fortress link UseShapes.fss`, `fortress run UseShapes`) prints `area 42cm` and `84`.
-- The difference between the paths: the compiled checker really gives `k` the type `ZZ32` and checks the body with it (the answer to note 9 measured this: a wrong body is refused). Walk never compares a component with its api (ledger row 841). It runs because it checks nothing.
+- The difference between the paths: the compiled checker really gives `k` the type `ZZ32` and checks the body with it (the answer to note 9 measured this: a wrong body is refused). Walk never compares a component with its api (ledger R-841). It runs because it checks nothing.
 
 This answers the question of note 9 for a component: nothing defaults to `Any`. The signature is stated once, in the interface, and not repeated in the implementation.
 
@@ -124,7 +124,7 @@ end
 - Today, compiled refuses it: "Inherit.fss:9:11-13: Missing parameter type for name".
 - With `greet(name: String)` written, both paths print `Good day, Pavol`.
 
-The specification's own examples have this shape: `catalyze(reaction)` in trait `Enzyme` and `append(xs)` in object `Cons` (below). Ledger row 405 holds the gap.
+The specification's own examples have this shape: `catalyze(reaction)` in trait `Enzyme` and `append(xs)` in object `Cons` (below). Ledger R-405 holds the gap.
 
 ### 4. Only the use states the type. Shown by the team, described nowhere.
 
@@ -167,7 +167,7 @@ end
 
 - What the words promise: a field without a written type.
 - What is inferred, and from where: `ZZ32`, from the value `2`, by the same rule as the variable `n` in program 1.
-- Today: walk prints `42`. Compiled refuses it: "Field.fss:5:5-100: Must provide type for initializer List(step)" (ledger row 837). The same line at the top level of a component, `limit = 40`, compiles and runs.
+- Today: walk prints `42`. Compiled refuses it: "Field.fss:5:5-100: Must provide type for initializer List(step)" (ledger R-837). The same line at the top level of a component, `limit = 40`, compiles and runs.
 
 ### 6. A parameter's default value states its type. Written in one sentence, built on neither path.
 
@@ -183,7 +183,7 @@ end
 ```
 
 - What is inferred, and from where: the type of `factor` from its default value `3`.
-- Today, walk stops: "The number of parameters (2) does not match with the number of arguments (1)". Compiled refuses it: "Missing parameter type for factor". Parameters with default values are built on neither path (ledger row 652), so this case cannot run whatever is inferred.
+- Today, walk stops: "The number of parameters (2) does not match with the number of arguments (1)". Compiled refuses it: "Missing parameter type for factor". Parameters with default values are built on neither path (ledger R-652), so this case cannot run whatever is inferred.
 
 ### 7. A function expression with nothing around it. Refused when compiled.
 
@@ -311,8 +311,8 @@ So the team's work on inference from 2009 on went into one thing: the type argum
 - Types from the api: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ApiTypeExtractor.scala`, the team's, of 2009 (`084b460abd`). Its header says: "Get types from exported APIs. PropertyDecl is not yet handled. Abstract function declarations coverage is not yet handled. Varargs types are not yet handled." It fills in a parameter's type (`forParam`, `:146-155`), a return type, a field's and a top-level variable's type (`forLValue`, `:157-188`) and an object's parameters. The revival changed how it picks the api's declaration when a name is overloaded (F-254).
 - A function expression's parameters from the expected function type: `scala_src/typechecker/impls/Functionals.scala:1845-1857`, with the team's comment "If expecting an arrow type, use its domain to infer param types", and the refusal "Could not determine all parameter types of function expression" when nothing is expected. The team's commit: `cc9221e026`, 2009-07-21, jrhil47, "Parameter types of FnExprs will now be inferred if there is a context for the FnExpr".
 - The refusal of every other untyped parameter: `scala_src/typechecker/staticenv/STypeEnv.scala:199-200`, "Missing parameter type for", the team's line (it is in their last commit, `a874948ac`, at `:190-191`). The line at `:75`, for a local function, is the revival's (F-266). The team's code has no comment there that says inference was planned at this point. Two messages of the team's overloading check do speak as if it were expected upstream: "Type checking couldn't infer the type of" a parameter list (`scala_src/typechecker/OverloadingChecker.scala:817`, `:832`).
-- A field without a type: refused at `scala_src/typechecker/Thunker.scala:91`, the team's line (row 837).
-- Walk has no static types. It runs an untyped parameter with any value (row 176), and treats an untyped method as not implementing a typed abstract one (program 3; row 405).
+- A field without a type: refused at `scala_src/typechecker/Thunker.scala:91`, the team's line (R-837).
+- Walk has no static types. It runs an untyped parameter with any value (R-176), and treats an untyped method as not implementing a typed abstract one (program 3; R-405).
 
 ### Peers, as context only
 
@@ -328,13 +328,13 @@ Built, on both paths:
 - A variable's type from its value, in a block and at a component's top level.
 - A function's or method's return type from its body. (For a component's function that an api declares, from the api: F-254.)
 - A function expression's parameter types and result from the function type that the context expects.
-- Every type of a component's declaration from the api's declaration of it: parameters of functions, of methods and of objects, return types, fields, top-level variables. Walk runs these with no check against the api (row 841).
+- Every type of a component's declaration from the api's declaration of it: parameters of functions, of methods and of objects, return types, fields, top-level variables. Walk runs these with no check against the api (R-841).
 
 Designed by the team, in a sentence or a printed example, and not built:
 
-- A method's types from the declaration that it implements in a supertrait. Printed examples: `Enzyme`, `Cons.append`. No written rule. Refused on both paths (row 405).
-- A field's type from its value. The rule is the variable's rule. Walk runs it; compiled refuses it (row 837).
-- A parameter's type from its default value. One sentence. Refused on both paths, with the parameters themselves (row 652).
+- A method's types from the declaration that it implements in a supertrait. Printed examples: `Enzyme`, `Cons.append`. No written rule. Refused on both paths (R-405).
+- A field's type from its value. The rule is the variable's rule. Walk runs it; compiled refuses it (R-837).
+- A parameter's type from its default value. One sentence. Refused on both paths, with the parameters themselves (R-652).
 - A method of an object that the api declares, where only the api's trait lists the method, and the api's object does not. I measured this while preparing program 2: the compiled checker refuses the parameter. It is the first item again, met through an api.
 
 Described by no source of the team:
@@ -373,14 +373,14 @@ Exception in thread "main" java.util.NoSuchElementException: None.get
 	at com.sun.fortress.scala_src.typechecker.staticenv.STypeEnv$.$anonfun$extractTypeConsBindings$1(STypeEnv.scala:246)
 ```
 
-- I searched the ledger for `None.get`, `NoSuchElementException`, `extractTypeConsBindings`, "Constructors must have" and "object value parameter without type", and FACTS for the message. Row 405 says that an untyped value parameter "is refused on the compiled path wherever it appears"; here it is not refused, the checker stops.
-- The row, ready to file (it passes `ledger.py check --rows` except for its number). Section: "1. Syntax: lexing, expressions and declarations", beside row 405.
+- I searched the ledger for `None.get`, `NoSuchElementException`, `extractTypeConsBindings`, "Constructors must have" and "object value parameter without type", and FACTS for the message. R-405 says that an untyped value parameter "is refused on the compiled path wherever it appears"; here it is not refused, the checker stops.
+- The row, ready to file (it passes `ledger.py check --rows` except for its number). Section: "1. Syntax: lexing, expressions and declarations", beside R-405.
 
 ```
-| ? | the compiled checker stops with a Java exception, `NoSuchElementException: None.get`, on an object whose value parameter has no type and that no exported api declares, where a function's untyped parameter is refused with a message; walk runs the program | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/objects.tex`, "Object Declarations"; `basic/components/type-inference.tex`, "Type Inference for Components" | none | omitted-types note | siblings: 405, 837. `object Pair(a, b) sum(): ZZ32 = 2 end` with `run(): () = println Pair(1, 1).sum()`: `bin/fortress compile ObjParam.fss` prints that exception and a stack, rc 1; walk prints 2. The constructor's arrow type is made with `makeDomainType(...).get` under the comment 'Constructors must have all param types' (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/STypeEnv.scala:244-246` at b1e3205e9e, the team's). Workaround: type each value parameter. Program: `explorations/reviews/omitted-types-intent-2026-11-16.md`, "A new defect". |
+| ? | the compiled checker stops with a Java exception, `NoSuchElementException: None.get`, on an object whose value parameter has no type and that no exported api declares, where a function's untyped parameter is refused with a message; walk runs the program | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/objects.tex`, "Object Declarations"; `basic/components/type-inference.tex`, "Type Inference for Components" | none | omitted-types note | siblings: R-405, R-837. `object Pair(a, b) sum(): ZZ32 = 2 end` with `run(): () = println Pair(1, 1).sum()`: `bin/fortress compile ObjParam.fss` prints that exception and a stack, rc 1; walk prints 2. The constructor's arrow type is made with `makeDomainType(...).get` under the comment 'Constructors must have all param types' (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/STypeEnv.scala:244-246` at b1e3205e9e, the team's). Workaround: type each value parameter. Program: `explorations/reviews/omitted-types-intent-2026-11-16.md`, "A new defect". |
 ```
 
-One observation on an existing row, not a new defect: row 405 says that under walk a method that leaves its parameter's type out and implements an abstract declaration "stops at its first call" with an `InterpreterBug`. Today walk refuses the object at load, with the message of program 3. The answer to note 9 already quotes that message.
+One observation on an existing row, not a new defect: R-405 says that under walk a method that leaves its parameter's type out and implements an abstract declaration "stops at its first call" with an `InterpreterBug`. Today walk refuses the object at load, with the message of program 3. The answer to note 9 already quotes that message.
 
 ## Decisions not taken
 
@@ -388,8 +388,8 @@ These are the curator's. I give the sources and the possible answers, and recomm
 
 **1. Whether a method takes its left-out types from the declaration that it implements.**
 
-- Sources: the printed examples `Enzyme` (`Specification-1.0-frozen/basic/traits.tex:536-544`) and `Cons` (`basic/objects.tex:224-231`), in the Working Draft of February 2011 and in the earlier versions; no written rule; no late position of the type group speaks to it; neither path builds it (row 405).
-- Possible answers: (a) the text states the rule and both paths build it; (b) the text says that such a method must write its types, and the two examples are changed; (c) nothing changes, and row 405 stays open.
+- Sources: the printed examples `Enzyme` (`Specification-1.0-frozen/basic/traits.tex:536-544`) and `Cons` (`basic/objects.tex:224-231`), in the Working Draft of February 2011 and in the earlier versions; no written rule; no late position of the type group speaks to it; neither path builds it (R-405).
+- Possible answers: (a) the text states the rule and both paths build it; (b) the text says that such a method must write its types, and the two examples are changed; (c) nothing changes, and R-405 stays open.
 - (c) keeps the current behaviour.
 
 **2. What the specification says of a parameter whose type only its uses could give.**

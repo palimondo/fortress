@@ -1,4 +1,4 @@
-<!-- The design for the curator's decision on which text `Char`'s `asExprString` writes for a character outside ASCII, walk's form or the compiled helper's or another (review-queue item 354; ledger row 861, `CONTESTED`), written 2026-11-06 by an Opus worker, reading only, with runs of walk and of the compiled path from the main tree's build and a sweep of the code points through the tree's own parser. -->
+<!-- The design for the curator's decision on which text `Char`'s `asExprString` writes for a character outside ASCII, walk's form or the compiled helper's or another (review-queue item 354; ledger R-861, `CONTESTED`), written 2026-11-06 by an Opus worker, reading only, with runs of walk and of the compiled path from the main tree's build and a sweep of the code points through the tree's own parser. -->
 
 # `Char`'s `asExprString` outside ASCII: the design for the curator's decision
 
@@ -37,7 +37,7 @@ The tree is `main` at `cf76ed3fa`. Its code is that of `b88d26f52`: `git diff --
    - the emoji `😀`, GRINNING FACE, is U+1F600, the number 128,512.
 5. *ASCII* is the first 128 code points, U+0000 to U+007F. *Printable ASCII* is the 95 of them from the space U+0020 to the tilde U+007E. The others are *control characters*, such as the line feed U+000A. "A character outside ASCII" means a code point of 128 or more.
 6. Unicode has 1.11M code points, U+0000 to U+10FFFF, in 17 *planes* of 65.5K each, numbered 0 to 16. Plane 0, U+0000 to U+FFFF, is the *Basic Multilingual Plane* (BMP). `é` is in it. The emoji is past it, in plane 1. Plane 16, U+100000 to U+10FFFF, is for private use: Unicode gives its code points no meaning of their own (section 1, reference 10). The difference matters because a Java `char` holds 16 bits, so only a BMP code point. A Java string holds a code point past U+FFFF as two `char` units, a *surrogate pair*; each unit is a *surrogate*, a code point in U+D800 to U+DFFF that Unicode reserves for this use [6].
-7. Walk keeps a `Char` as a whole code point. But its conversion to a Java string keeps only the low 16 bits. So walk writes U+1F600 as if it were U+F600 (ledger row 872) [7].
+7. Walk keeps a `Char` as a whole code point. But its conversion to a Java string keeps only the low 16 bits. So walk writes U+1F600 as if it were U+F600 (ledger R-872) [7].
 
 **How a character literal is written.** The specification's section "Character Literals" gives the rules [8]:
 
@@ -64,12 +64,12 @@ The tree is `main` at `cf76ed3fa`. Its code is that of `b88d26f52`: `git diff --
 **References**
 
 1. `.claude/skills/fortress-repo/SKILL.md`, the words *walk*, *compiled path* and *one library*, and "Each path has its own library today".
-2. P-58 (`explorations/coordinator/POSITIONS.md:55`); F-32 (`FACTS.md:30`); F-308 (`FACTS.md:138`): "Of the 94 bindings over these types … only `Char`'s `asExprString` stays on a glue class (row 861)."
+2. P-58 (`explorations/coordinator/POSITIONS.md:55`); F-32 (`FACTS.md:30`); F-308 (`FACTS.md:138`): "Of the 94 bindings over these types … only `Char`'s `asExprString` stays on a glue class (R-861)."
 3. `ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:32-36`.
 4. `Library/String.fss:336-346`, the `test` declaration `stringifyChars` (no suite runs it: no `.test` file names `String.fss` or `stringifyChars`).
 5. `java -Dstdout.encoding=UTF-8 CharPeers.java`, a scratch class that prints `Character.getName(0xE9)` and `Character.getName(0x1F600)`: "LATIN SMALL LETTER E WITH ACUTE", "GRINNING FACE".
 6. The same class: `Character.toString(0x1F600)` has length 2, and `(char) 0x1F600` is `f600`.
-7. `interpreter/evaluator/values/FChar.java:97-102`, with the team's comment "right now val is an int type, but the String.valueOf only handles 16-bit chars"; ledger row 872.
+7. `interpreter/evaluator/values/FChar.java:97-102`, with the team's comment "right now val is an int type, but the String.valueOf only handles 16-bit chars"; ledger R-872.
 8. `Specification/basic/lexical-structure.tex:797-922`.
 9. `ProjectFortress/src/com/sun/fortress/parser/Literal.rats:447-452` (the redundant form), `:456-458` (`U+`), `:460-480` (the digits, with the error for mixed case at `:476-480`); `nodes_util/ExprFactory.java:687-709`, which reads the redundant form's character.
 10. 33 programs, one form each, as `component RbHexLower export Executable run():() = do c = '00e9' println("RbHexLower " || c.codePoint.asString) end end`, each run as `bin/fortress <name>.fss`. Outputs, among them: `RbHexLower 233`, `RbHelperEacute 233`, `RbHexUplus 233`, `RbRawEacute 233`, `RbHexEmojiLower 128512`, `RcUplusEmoji 128512`, `RbEscBackslash 92`, `RbApostrophe 39`, `RcSurrogate 55296`; and `RbNameSpaces.fss:5:9: Syntax Error`, `RbRawEmoji.fss:5:9: Syntax Error`, `RcTenFFFF.fss:5:8-13: Syntax Error: a numeral contains letters and does not have a radix specifier.`, `RbHexMixed.fss:5:8-12:` the same message; `RdLower5.fss:5:8-12:` (`'1000a'`) and `RdLowerCjk.fss:5:8-12:` (`'2000a'`), the same message; `RdUpper5 65546` (`'1000A'`). The names: `python3 -I -c` with `unicodedata.name` (Unicode 15.1.0): `0x1000a LINEAR B SYLLABLE B057 JA`, `0x2000a CJK UNIFIED IDEOGRAPH-2000A`, `0x1300a EGYPTIAN HIEROGLYPH A008`, `0x100000 (no name) Co` (private use).
@@ -110,7 +110,7 @@ The tree is `main` at `cf76ed3fa`. Its code is that of `b88d26f52`: `git diff --
    - `😀`, U+1F600: `'\'0f600''`, `'1f600'`
    - U+F600: `'\'0f600''`, U+F600 itself, a space and `f600`
    - U+10400: `'\'400''`, `'10400'`
-9. 10 of the 13 differ. Row 861 says that "the ASCII ones agree". That holds for the printable ASCII characters other than `\` and `"`, and for the escapes. It does not hold for `\`, `"` and the other control characters. Over all 1.11M code points, the two forms are the same text at 98 only: the 93 printable ASCII characters other than `\` and `"`, and `\b`, `\t`, `\n`, `\f`, `\r` [8].
+9. 10 of the 13 differ. R-861 says that "the ASCII ones agree". That holds for the printable ASCII characters other than `\` and `"`, and for the escapes. It does not hold for `\`, `"` and the other control characters. Over all 1.11M code points, the two forms are the same text at 98 only: the 93 printable ASCII characters other than `\` and `"`, and `\b`, `\t`, `\n`, `\f`, `\r` [8].
 10. Walk writes U+1F600 and U+F600 as one text, `'\'0f600''`, and U+10400 as `'\'400''`, the text of U+0400. So past U+FFFF walk's form does not even name the right character [7].
 
 ### 2.4 Whether each form reads back
@@ -136,7 +136,7 @@ The tree is `main` at `cf76ed3fa`. Its code is that of `b88d26f52`: `git diff --
 **References**
 
 1. `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:614-615`; `interpreter/glue/prim/Char.java:177-181`; `interpreter/evaluator/values/FChar.java:104-106`.
-2. `interpreter/evaluator/values/FChar.java:100-102`; row 872.
+2. `interpreter/evaluator/values/FChar.java:100-102`; R-872.
 3. `nodes_util/Unprinter.java:454-479`, `:481-483` (`needsUnicoding`: below `' '` or above `'~'`).
 4. `nodes_util/Unprinter.java:16-20` ("converting from a readable AST to an AST data structure. It assumes input generated by the companion class Printer"); `:403-421` (`deQuote`'s `\'` state: "Character.isDigit(escaped.charAt(0))"); `nodes_util/Printer.java:116`; `nodes_util/ASTIO.java:105-108`; the unit test `tests/unit_tests/ASTJUTest.java:403-416` (`"\\'555'"` for U+0555).
 5. `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:231-232`, `:1066`.
@@ -173,7 +173,7 @@ The tree is `main` at `cf76ed3fa`. Its code is that of `b88d26f52`: `git diff --
 ### 3.4 The library's `asExprString` on other types
 
 12. Numbers write a numeral that reads back as the same value. `Int`, `Long`, `NN32`, `UnsignedLong` and `BigNum` name their `toString` helpers, `Float` and `RR32` `doubleToString` and `floatToString`. `Boolean` writes `true` or `false`, and a range writes `1:3`. Under walk: `-3`, `3000000000`, `1.5`, `0.3333333333333333`, `true`, `1:3` [12].
-13. Strings write the string in double quotes through the same `Unprinter.enQuote`. The team's `FlatString` bound `asExprString` to the glue class `FlatString$ToString`, whose `FString.toString` is `"\"" + Unprinter.enQuote(val) + "\""`. The revival's helper `stringOps.asExprString` (climb batch 26, `93884be8d`) keeps that form. So a string writes what it cannot write plainly in the dump's escape too: `"xéy"` gives `"x\'0e9'y"`. The parser does not read that back: a string literal has no `\'` escape in the parser, though the specification gives one (row 200) [13].
+13. Strings write the string in double quotes through the same `Unprinter.enQuote`. The team's `FlatString` bound `asExprString` to the glue class `FlatString$ToString`, whose `FString.toString` is `"\"" + Unprinter.enQuote(val) + "\""`. The revival's helper `stringOps.asExprString` (climb batch 26, `93884be8d`) keeps that form. So a string writes what it cannot write plainly in the dump's escape too: `"xéy"` gives `"x\'0e9'y"`. The parser does not read that back: a string literal has no `\'` escape in the parser, though the specification gives one (R-200) [13].
 14. The compiler's prelude gives strings and numbers no `asExprString` of their own: a compiled `"xéy".asExprString` is `[no expression for  xéy ]`, and `(-3).asExprString` is `[no expression for  -3 ]` [14].
 
 ### 3.5 Which way they point
@@ -197,7 +197,7 @@ The tree is `main` at `cf76ed3fa`. Its code is that of `b88d26f52`: `git diff --
 10. `git diff 6aa202537 c2c769094 -- ProjectFortress/src/com/sun/fortress/parser/Literal.rats ProjectFortress/src/com/sun/fortress/nodes_util/ExprFactory.java`; `git show -s 6aa202537`.
 11. `nativeHelpers/simpleChar.java:24-37`.
 12. `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:56-58` (`Float`), `:210-213` (`RR32`), `:371-374` (`Int`), `:380-383` (`Long`), `:392-395` (`NN32`), `:479-482` (`UnsignedLong`), `:567-570` (`BigNum`), `:579-580` (`Boolean`); `Library/RangeInternals.fss:1284`. A scratch component `OtherExprWalk`, run as `bin/fortress OtherExprWalk.fss`: `ZZ32 -3`, `ZZ64 3000000000`, `RR64 1.5`, `RR64 third 0.3333333333333333`, `Boolean true`, `range 1:3`. A scratch component `NumBack`, which compares each text, written back as a literal, with the value: `RR64 0.3333333333333333 reads back: true`, `ZZ64 3000000000 reads back: true`, `ZZ32 -3 reads back: true`.
-13. `git show a874948ac:Library/FlatString.fss` lines 37-38; `interpreter/glue/prim/FlatString.java:159-164`; `interpreter/evaluator/values/FString.java:31-33`; `Library/FlatString.fss:37-38`; `nativeHelpers/stringOps.java:43-46`. `OtherExprWalk`: `string e-acute "x\'0e9'y"`, `string newline quote "a\nb\"c"`. A program `s = "\'0e9'"`: `RcStrWalkForm.fss:5:8: Invalid string literal content: \`; the same for `"\'00e9'"`; `"é"` reads as one character, 233. Row 200; `Specification/basic/lexical-structure.tex:985-998` (quoted-character escape sequences).
+13. `git show a874948ac:Library/FlatString.fss` lines 37-38; `interpreter/glue/prim/FlatString.java:159-164`; `interpreter/evaluator/values/FString.java:31-33`; `Library/FlatString.fss:37-38`; `nativeHelpers/stringOps.java:43-46`. `OtherExprWalk`: `string e-acute "x\'0e9'y"`, `string newline quote "a\nb\"c"`. A program `s = "\'0e9'"`: `RcStrWalkForm.fss:5:8: Invalid string literal content: \`; the same for `"\'00e9'"`; `"é"` reads as one character, 233. R-200; `Specification/basic/lexical-structure.tex:985-998` (quoted-character escape sequences).
 14. `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:356`; `CharReadCompiled` (section 2, reference 9): `string [no expression for  xéy ]`, `ZZ32 [no expression for  -3 ]`.
 
 ## 4. The peers, as context
@@ -233,8 +233,8 @@ The tree is `main` at `cf76ed3fa`. Its code is that of `b88d26f52`: `git diff --
 Every option that moves the binding shares these parts:
 
 - **Walk's binding.** `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:615` names `com.sun.fortress.nativeHelpers.simpleChar.charToExprString`. Walk carries the `Char` as `self` in a Java `int`, and the compiled path's rewrite passes it through the `Char` transfer, as for `Char`'s other 39 helpers (F-308). The glue class `Char$ToExprString` stays, unbound, as `Char$ToString` stayed when `asString` moved [1].
-- **The guards.** The walk guard `ProjectFortress/tests/NativeHelperFamilyCharWalk.fss` asserts `asExprString` at printable ASCII, `'`, `\`, `"`, a control character, `é`, U+2028, U+1F600 and a surrogate. The compiled guard `ProjectFortress/compiler_tests/NativeHelperFamilyCharCompiled.fss` binds `cToExprString(x:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charToExprString")` and asserts the same. Row 861 names no test; no test of the tree pins the helper's form or walk's form outside ASCII [2].
-- **The record.** Row 861 closes with `--settled`. F-308's last clause ("only `Char`'s `asExprString` stays on a glue class"), F-299's 306 and F-32's 143 change by one, and so does Appendix I's "forty of \TYP{Char}" [3].
+- **The guards.** The walk guard `ProjectFortress/tests/NativeHelperFamilyCharWalk.fss` asserts `asExprString` at printable ASCII, `'`, `\`, `"`, a control character, `é`, U+2028, U+1F600 and a surrogate. The compiled guard `ProjectFortress/compiler_tests/NativeHelperFamilyCharCompiled.fss` binds `cToExprString(x:ZZ32):JavaString = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleChar.charToExprString")` and asserts the same. R-861 names no test; no test of the tree pins the helper's form or walk's form outside ASCII [2].
+- **The record.** R-861 closes with `--settled`. F-308's last clause ("only `Char`'s `asExprString` stays on a glue class"), F-299's 306 and F-32's 143 change by one, and so does Appendix I's "forty of \TYP{Char}" [3].
 - **The model.** No change (section 5).
 
 The parser's two gaps (section 2, point 12) touch the options unequally. Codes in lower case, as the helper writes them today, miss 119.5K code points past U+FFFF: 54K in planes 1 to 9 and all 65.5K of plane 16. Codes in upper case miss plane 16 only. One fix closes both gaps: at `parser/Literal.rats:460-464`, try the longer choices first, six digits, then exactly five, then four. It is an edit of the parser, so it needs its own ledger row and test, and the build. It can go in the same rung or before it [4].

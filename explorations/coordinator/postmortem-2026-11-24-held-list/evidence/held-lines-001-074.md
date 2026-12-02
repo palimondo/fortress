@@ -14,9 +14,9 @@
 ## Open lines, most important first
 
 ### Line 22. 08:30 on 11-23, change 42: "Why do you keep pushing [this] forward, inflating skills with workaround instructions..."
-- **Raised:** fix walk's defect, do not teach it in the skill as a workaround. He said the same principle before, on 11-08 (row 364). The line holds his exact words.
+- **Raised:** fix walk's defect, do not teach it in the skill as a workaround. He said the same principle before, on 11-08 (R-364). The line holds his exact words.
 - **Verdict:** open: needs his word.
-- **Evidence:** the case itself is settled. Row 960 is FIXED by `6f0e48f187` (11-23 12:13 UTC, "A numeral with a radix point keeps its leading zeros", climb batch 29 rung N's skeptic). The skill line went in `0cb867d174` (11-23 16:57). `grep 00.5` in `fortress-repo` now finds nothing. The general rule is not settled. On 11-23 at 08:39 the coordinator proposed in chat: "a defect that the skill teaches as a workaround becomes a rung". The process review then turned this into ask A1: "Which rows P-180 binds" (`explorations/reviews/process-dead-ends-2026-11-23.md:104`, three options, recommends 2 then 1). `BOOT.md:64` says: "The ask of 11:5x: which open rows P-180 makes a batch fix ... No answer yet." A1 has no review-queue item (`grep P-180` in the queue finds only items that cite P-180 as their answer). The trap-sentence rule of the record-landing workflow was changed (`403a0e60cb`, process review C1).
+- **Evidence:** the case itself is settled. R-960 is FIXED by `6f0e48f187` (11-23 12:13 UTC, "A numeral with a radix point keeps its leading zeros", climb batch 29 rung N's skeptic). The skill line went in `0cb867d174` (11-23 16:57). `grep 00.5` in `fortress-repo` now finds nothing. The general rule is not settled. On 11-23 at 08:39 the coordinator proposed in chat: "a defect that the skill teaches as a workaround becomes a rung". The process review then turned this into ask A1: "Which rows P-180 binds" (`explorations/reviews/process-dead-ends-2026-11-23.md:104`, three options, recommends 2 then 1). `BOOT.md:64` says: "The ask of 11:5x: which open rows P-180 makes a batch fix ... No answer yet." A1 has no review-queue item (`grep P-180` in the queue finds only items that cite P-180 as their answer). The trap-sentence rule of the record-landing workflow was changed (`403a0e60cb`, process review C1).
 - **Owed:** his answer to ask A1, which rows a batch must fix. It also needs a review-queue item as its one home.
 
 ### Line 72. 06:4x on 11-17: "His go for run 2 of climb batch 31, at the planner's defaults..."
@@ -26,10 +26,10 @@
 - **Owed:** ask him whether his rule covers consequential forks that have a planner's default. Then the skill writer puts the answer into `batch.md`, "The go", with a cold read. This touches "The curator's role and decisions", so the words wait for his yes.
 
 ### Line 31. 06:19 on 11-22, change 39: "Mostly LGTM." Walk's tuple comparison should work on tuples of any length.
-- **Raised:** walk's `=` on tuples of any length, as the specification defines it (row 923), and the skill's caveats go away. "This is a signal where we should focus impl. energy." The line holds his exact words in part.
+- **Raised:** walk's `=` on tuples of any length, as the specification defines it (R-923), and the skill's caveats go away. "This is a signal where we should focus impl. energy." The line holds his exact words in part.
 - **Verdict:** open: needs work.
-- **Evidence:** review-queue item 401 is "Settled or stale ... with P-180, that answers it; row 923 holds the repair" (`review-queue.md:845`). Row 923 is still `NEGATIVE-VERIFIED` (`fortress-gap-ledger.md:463`). No plan names it: `grep 923` in `PLAN.md`, `BOOT.md` and `CLIMB-BATCH-36.md` finds nothing. In chat at 11:29 on 11-23 the coordinator said the specification gives `Tuple` only `Any`'s operators (`Specification/basic-lib/objects.tex:185`).
-- **Owed:** a rung that repairs row 923, put in a planned batch.
+- **Evidence:** review-queue item 401 is "Settled or stale ... with P-180, that answers it; R-923 holds the repair" (`review-queue.md:845`). R-923 is still `NEGATIVE-VERIFIED` (`fortress-gap-ledger.md:463`). No plan names it: `grep 923` in `PLAN.md`, `BOOT.md` and `CLIMB-BATCH-36.md` finds nothing. In chat at 11:29 on 11-23 the coordinator said the specification gives `Tuple` only `Any`'s operators (`Specification/basic-lib/objects.tex:185`).
+- **Owed:** a rung that repairs R-923, put in a planned batch.
 
 ### Line 35. 06:2x on 11-19: "His objection to the lists in the expected-failure step, a rule on how skills are written..."
 - **Raised:** do not write a rule as a list of example cases that grows with each new edge case. Lists that come in through cold-read flags show the fault. The line holds his exact words. The transcript has them at 2026-11-19T06:23:25Z.
@@ -46,8 +46,8 @@
 ### Line 66. 12:05 on 11-16, note 9: "Before dismissing this as utterly wrong ... can you find a favorable reading..."
 - **Raised:** a favourable reading of the introduction's sentences on types that a declaration leaves out. The line holds his exact words.
 - **Verdict:** open: needs his word, for two of the three decisions.
-- **Evidence:** the answer is `explorations/reviews/omitted-types-intent-2026-11-16.md` (the file exists). Item 553 is settled by P-179 (`review-queue.md:923`). Items 551 and 552 are open, "a decision not taken", with no default on record and "Needed by: no planned work" (`review-queue.md:158`, `:165`). Row 1032 stays CONTESTED until he answers.
-- **Owed:** his answer to review-queue items 551 and 552, put when work needs them (row 1032's repair waits on 552).
+- **Evidence:** the answer is `explorations/reviews/omitted-types-intent-2026-11-16.md` (the file exists). Item 553 is settled by P-179 (`review-queue.md:923`). Items 551 and 552 are open, "a decision not taken", with no default on record and "Needed by: no planned work" (`review-queue.md:158`, `:165`). R-1032 stays CONTESTED until he answers.
+- **Owed:** his answer to review-queue items 551 and 552, put when work needs them (R-1032's repair waits on 552).
 
 ### Line 27. 07:19 on 11-22, change 40, `value object Byte(b: ZZ32)`: how would a program declare a true `Byte` stored in `byte`, or a `Float16`?
 - **Raised:** how the language maps onto JVM primitives, for the speed work. "But we cannot avoid it, if we are to meet our goal." The line holds his exact words in part.
@@ -93,9 +93,9 @@
 - **Line 23. 08:27 on 11-23, change 41, the `QQ` caveat.** Answered in chat at 11:29 on 11-23, point 4: "we're in the middle of the switch-over ... the compiler still reads its own prelude, which has no `QQ`."
 - **Line 24. 08:13 on 11-22, `asFloat` on every number type.** Answered at 11:29 and 12:53 on 11-23. His decision followed: P-165 ("each built-in number type declares its own conversion into `RR64`, the getter `asRR64`", `POSITIONS.md:101`).
 - **Line 25. 07:30 on 11-22, batch 29's paragraph on numerals' `asFloat`.** Answered at 08:39 on 11-23: "You remember right ... the numeral types no `asFloat` ... The skill's sentence now says the eight number types."
-- **Line 26. 07:24 on 11-22, define walk's `Infinity` properly.** The library's `infinity` in `Constants` is now what the skill teaches: `revival-changes.md:95`, "To get an `RR64` infinity, write `import Constants.{infinity}`. Test a value `x` with `x.isInfinite`." It was answered at 11:29 on 11-23, point 3. Rows 863 and 980 (item 502, division by zero and an unplaced numeral) are open questions in the queue, but they are separate from this line.
+- **Line 26. 07:24 on 11-22, define walk's `Infinity` properly.** The library's `infinity` in `Constants` is now what the skill teaches: `revival-changes.md:95`, "To get an `RR64` infinity, write `import Constants.{infinity}`. Test a value `x` with `x.isInfinite`." It was answered at 11:29 on 11-23, point 3. R-863 and R-980 (item 502, division by zero and an unplaced numeral) are open questions in the queue, but they are separate from this line.
 - **Line 28. 07:03 on 11-22, what an `int` parameter is.** Answered at 08:39 on 11-23 from `Specification/basic/trait-parameters.tex:94-95`.
-- **Line 29. 06:49 on 11-22, `Byte(v.asZZ32)`.** Decided in P-174 (`POSITIONS.md:107`, rewritten 11-23 14:33, `POSITIONS-history.md:4244`). The library's departures are row 1148. The incident itself is line 16.
+- **Line 29. 06:49 on 11-22, `Byte(v.asZZ32)`.** Decided in P-174 (`POSITIONS.md:107`, rewritten 11-23 14:33, `POSITIONS-history.md:4244`). The library's departures are R-1148. The incident itself is line 16.
 - **Line 30. 06:35 on 11-22, `x.isInfinite` and an infinity constant.** As line 26: `revival-changes.md:95`. The answer was given at 11:29 on 11-23.
 - **Line 36. 06:2x on 11-19, the comparison of tiers shelved.** His own word closes it. Nothing is owed. `delegating.md:28` keeps Fable work to the four kinds that have a go in advance.
 - **Line 40. 15:4x on 11-18, test-first and the skeptic.** In `fortress-repo` `tests-writing.md:94`: "echo a line that starts `Expected failure:` ... If the test passes, or fails another way, find out why and correct it before you make the fix" (`2a442fbf84`, `82bb989f2f`). The skeptic reads it from the transcript (`batch.md:54`; `climb-batch-workflow.js:725`). The skeptic's trim, "smaller in the forms the code around it uses ... Correctness comes first" (`climb-batch-workflow.js:726`, `:750`). There is no ablation rule. The part of his rule that cuts (an unexpected failure is not test-first) is kept.

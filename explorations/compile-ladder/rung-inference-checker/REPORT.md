@@ -6,7 +6,7 @@ precedent: ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Func
 deviation: the attempts keep an expected type only when the result converts, the attempt by subtyping counts only candidates without a coercion the call needs so that the attempt with coercion ranks every declaration applicable with coercion, a call no attempt accepts takes the first attempt holding a candidate (with the context, or for f(x) without it), the promotion chooses among named types and their coercion targets, a promoted candidate and a generic one of the coercion attempt are ranked on their declared domains, the tie check reads the specification's maximal element, and a numeral tie resolves the numeral's reading over every candidate: explorations/reviews/inference-rule-shadow/rule.patch:200
 historical: ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:126, ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Operators.scala:85, ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:1073, ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala:81, ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala:101
 
-The problem line is row 401's call `scale(Box[\3\](2), 3)`. The base refuses it: "[\nat k\](Box[\k\], ZZ32)->Box[\k\] is not applicable to an argument of type (Box[\3\], IntLiteral)" (`explorations/compile-ladder/rung-inference-checker/probes/pre-edit/NatLitArgChecker.txt:6`).
+The problem line is R-401's call `scale(Box[\3\](2), 3)`. The base refuses it: "[\nat k\](Box[\k\], ZZ32)->Box[\k\] is not applicable to an argument of type (Box[\3\], IntLiteral)" (`explorations/compile-ladder/rung-inference-checker/probes/pre-edit/NatLitArgChecker.txt:6`).
 - The specification line is the coercion chapter's order of choice: a declaration applicable without coercion first, then coercion. It is read with `:417-432`, applicability with coercion by substitutability, and `:533-553`, the sets Σ and Σ′ and their most specific element.
 - The inference chapter the overloading rules point to (`Specification/basic/overloading.tex:170-175`) is notes only (`Specification/basic/inference.tex:15-26`).
 - The precedent line is `checkApplicableWithoutInference` building a coercion for an argument of a non-generic candidate.
@@ -74,7 +74,7 @@ Not changed:
 - Inference by subtyping is `checkApplicableWithInference`, which calls `inferStaticParams` (`useful/STypesUtil.scala:928-947`), which calls the solver.
 - The coercions for a non-generic candidate are built in `checkApplicableWithoutInference`.
 - The ranking is `moreSpecificCandidate`.
-- The expected type is dropped in `Operators.scala` (row 455; evidence B section 3.3).
+- The expected type is dropped in `Operators.scala` (R-455; evidence B section 3.3).
 
 So the rule lives beside the applicability methods and in `checkApplication`, and the solver is left alone, which is the batch's stop. The walkthrough's routing (`explorations/coordinator/map/compile-path-walkthrough.md:236-243`) puts applications, method invocations and operators in `Functionals` and juxtapositions in `Operators`, which are the two files edited.
 
@@ -139,7 +139,7 @@ A plain candidate is checked once and its entry reused by every attempt, since i
    - The shadow kept any attempt with the context that found a candidate. That lets the context remove a generic candidate and hand the call to a less specific plain one.
    - For example, `h[\T\](x: T): T` beside `h(x: Any): Any`, with `a: ZZ64 = h(z)`, would take `h(Any)`, and the binding would refuse `Any`, where the base compiles it.
    - The probe `R/probes/CtxOverload.fss` compiles and prints `PASS` on the base, on the first pass's build and on the repaired tree (`R/probes/ctxoverload/CtxOverload.base.txt`, `.after.txt`, `.repair.txt`).
-3. **An attempt by subtyping counts only the candidates without a coercion the call needs.** The first attempt is by subtyping under the expected type, so a declaration that fits the call's arguments but whose result the expected type refuses is not among its candidates. So when no candidate fits under the expected type, the attempt with coercion ranks Σ′ whole, and a declaration reached by coercion whose result fits can win over one that fits the arguments as they are: `a: V = k(NOf(1))`, with `k[\T extends N\](x: T): T` beside `k(x: V): V`, runs `k(V)` where the base and walk run the generic (`R/probes/skeptic/S2CtxConvWinsW.diff.txt:6` against `:14`, `:19`). That is new at a call written `f(x)`, and the base's behaviour at a method invocation (`R/probes/skeptic/S2CtxConvWins.diff.txt:8`, `:17`); it is a reserved stop, met (section 9), gated as `XXXInferContextKeepsFit` (row 508). This is the repair round's (section 10.1). The first pass kept the first attempt whenever it held any candidate, which split Σ′. (Corrected at the gather by the second skeptic's correction 1.)
+3. **An attempt by subtyping counts only the candidates without a coercion the call needs.** The first attempt is by subtyping under the expected type, so a declaration that fits the call's arguments but whose result the expected type refuses is not among its candidates. So when no candidate fits under the expected type, the attempt with coercion ranks Σ′ whole, and a declaration reached by coercion whose result fits can win over one that fits the arguments as they are: `a: V = k(NOf(1))`, with `k[\T extends N\](x: T): T` beside `k(x: V): V`, runs `k(V)` where the base and walk run the generic (`R/probes/skeptic/S2CtxConvWinsW.diff.txt:6` against `:14`, `:19`). That is new at a call written `f(x)`, and the base's behaviour at a method invocation (`R/probes/skeptic/S2CtxConvWins.diff.txt:8`, `:17`); it is a reserved stop, met (section 9), gated as `XXXInferContextKeepsFit` (R-508). This is the repair round's (section 10.1). The first pass kept the first attempt whenever it held any candidate, which split Σ′. (Corrected at the gather by the second skeptic's correction 1.)
 4. **A call no attempt accepts takes the first attempt that holds a candidate.**
    - A call written `f(x)` takes it among the attempts without the context, so that a call the rule accepts is reported by the binding.
    - Every other call takes it among the attempts with the context, which keeps the base's message for them (`XXX6bu`).
@@ -150,7 +150,7 @@ A plain candidate is checked once and its entry reused by every attempt, since i
    - It follows the iteration batch 7C's rung Y wrote over the same table (`typechecker/TypeHierarchyChecker.scala:277`), taking the type from `typeOfSelf` rather than from a name's text.
    - It leaves out traits and coercions with static parameters. No number type has either.
    - The alternatives were a global index built at startup, or the shadow's members of the union.
-6. **The promotion runs only where subtyping bound a union,** the shadow's trigger. A binding to a named type is already the narrowest type the arguments are substitutable for whenever it is one argument's type. Running the lookup on every generic call would add subtype queries to every call, and row 488 shows that such queries can move other diagnostics.
+6. **The promotion runs only where subtyping bound a union,** the shadow's trigger. A binding to a named type is already the narrowest type the arguments are substitutable for whenever it is one argument's type. Running the lookup on every generic call would add subtype queries to every call, and R-488 shows that such queries can move other diagnostics.
 7. **A ranked candidate carries its declared arrow, and whether it was promoted, beside the candidate in `checkApplication`, not in `AppCandidate`.** `AppCandidate` is a five-field case class matched positionally at 17 sites in four files.
 8. **The declared-domain comparison is the overloading oracle's**, by subtyping on quantified domains. That is the comparison the checker's overloading rules already use for declarations (answer 9's model). Between two candidates with a counted coercion, it decides when it relates them one way, and the coercion chapter's order on the instances decides otherwise. Section 10.4 gives the judge's reasons and the ways not taken.
 9. **The tie check takes the specification's maximal element.** The base's comment reads "more specific than every other". The maximal element is the definition the specification writes, and it does not refuse a chain the relation leaves non-transitive (`:493-500`). Candidates with one parameter type are one element, as Σ′ makes them.
@@ -163,13 +163,13 @@ A plain candidate is checked once and its entry reused by every attempt, since i
     - A numeral too large for every declaration is refused: `pickn(3000000000)` with only `pickn(NN32)` and `pickn(ZZ32)` (listed for Pavol).
     - The narrower way, "take the declaration whose parameter is named `ZZ32`", would not settle `f(x: ZZ64)` beside `f(x: NN64)` for `f(3)`.
     - The reading type is found by its name among the numeral type's supertypes and coercion targets. So the same code serves the compiler library (a sibling `IntLiteral`) and the one library (`IntLiteral extends ZZ32`).
-12. **The promoted test of row 388 keeps its assertion and respells the body.** `gf`'s body joins its parts with `||`, which both paths print alike; the juxtaposition printed "gf got  2  and  two" compiled (row 76).
+12. **The promoted test of R-388 keeps its assertion and respells the body.** `gf`'s body joins its parts with `||`, which both paths print alike; the juxtaposition printed "gf got  2  and  two" compiled (R-76).
     - The changed line is `ProjectFortress/compiler_tests/CoercionGenericFnCompiledRungC.fss:20`.
     - Before: `gf[\T\](x: Wide, y: T): String = "gf got " x.big " and " y`.
     - After: `gf[\T\](x: Wide, y: T): String = "gf got " || x.big || " and " || y`.
-    - The alternative, asserting the compiled spacing, would pin row 76's defect.
-13. **The tests' names** start with `Infer`, since `RungI` is taken by an earlier rung's `XXXShiftDeclRungI`. The judgement's programs keep their names after the prefix, and join their strings with `||` so that their assertions do not depend on row 76.
-14. **Answer 8's `ZZ32` with `NN32` gives `ZZ` under the compiler library,** its narrowest type both convert into, since its `ZZ64` declares no coercion from `NN32` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:147-149`, against `ZZ`'s `:103-108`; row 442).
+    - The alternative, asserting the compiled spacing, would pin R-76's defect.
+13. **The tests' names** start with `Infer`, since `RungI` is taken by an earlier rung's `XXXShiftDeclRungI`. The judgement's programs keep their names after the prefix, and join their strings with `||` so that their assertions do not depend on R-76.
+14. **Answer 8's `ZZ32` with `NN32` gives `ZZ` under the compiler library,** its narrowest type both convert into, since its `ZZ64` declares no coercion from `NN32` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:147-149`, against `ZZ`'s `:103-108`; R-442).
     - It gives `ZZ64` under the one library (`R/probes/onelib/RuleLI.repair.L0.txt`, `pick(z, u)`).
     - The specification's answer is `ZZ64` (`Specification/basic-lib/basic-integers.tex:25`, `:36-37`). So the compiled test of it is an expected failure, `XXXInferPromoteNN32`, promoted at the switch-over (section 10.2).
     - The narrowest type that is neither argument's own is asserted green with the test's own traits: `pick(pp, qq)`, for a `P` and a `Q` that exclude each other and an `R` coercing from both, is `R,R` (`InferCoercionShapes.fss:71`).
@@ -216,9 +216,9 @@ The tests are in `ProjectFortress/compiler_tests/`.
 
 | test | what it asserts | base (`R/probes/pre-edit/`) | first pass's build (`post-edit/`, `repair-pre/`) | repaired (`R/probes/repair-post/`) |
 |---|---|---|---|---|
-| `NatLitArgChecker` (promoted from `XXXNatLitArgChecker`, row 401) | a numeral for a declared `ZZ32` parameter of a generic, sizes and types | compile fails, 2 errors, "not applicable to an argument of type (Box[\\3\\], IntLiteral)" | PASS | PASS |
-| `CoercionGenericFnCompiledRungC` (promoted, row 388's compiled half) | a `Narrow` for a declared `Wide` parameter of a generic converts | compile fails, "not applicable to an argument of type (NarrowOf, String)" | PASS | PASS |
-| `InferCoercionShapes` | row 401's shape with sizes (`hd`, 128); a numeral and a `ZZ32` for a declared `ZZ64` (`scale64`); a lone parameter fixed by another argument (`scale(bL, 3)`, `scale(bL, z)`: `ZZ64`); the promotion (`pick(z, l)`, `pick(3, l)`: `ZZ64,ZZ64`; `pick(3, z)`: `ZZ32,ZZ32`); the narrowest type neither argument's own (`pick(pp, qq)`: `R,R`, `:71`); numerals alone (`IntLiteral,IntLiteral`); a bound numerals do not meet (`lohi32(2, 46)`: `ZZ32,ZZ32`); the expected type fixing a parameter (`a: BoxV[\ZZ64\] = wrapV(3)`, `a.v` a `ZZ64`; `b: BoxT[\ZZ64\] = wrapT(3)`); a numeral under an expected type (`c: ZZ64 = idt(3)`); the retry (`d: ZZ64 = fst(bz)`) | compile fails, 8 errors (the first pass's version) | PASS (the repair round's version; section 10.2) | PASS |
+| `NatLitArgChecker` (promoted from `XXXNatLitArgChecker`, R-401) | a numeral for a declared `ZZ32` parameter of a generic, sizes and types | compile fails, 2 errors, "not applicable to an argument of type (Box[\\3\\], IntLiteral)" | PASS | PASS |
+| `CoercionGenericFnCompiledRungC` (promoted, R-388's compiled half) | a `Narrow` for a declared `Wide` parameter of a generic converts | compile fails, "not applicable to an argument of type (NarrowOf, String)" | PASS | PASS |
+| `InferCoercionShapes` | R-401's shape with sizes (`hd`, 128); a numeral and a `ZZ32` for a declared `ZZ64` (`scale64`); a lone parameter fixed by another argument (`scale(bL, 3)`, `scale(bL, z)`: `ZZ64`); the promotion (`pick(z, l)`, `pick(3, l)`: `ZZ64,ZZ64`; `pick(3, z)`: `ZZ32,ZZ32`); the narrowest type neither argument's own (`pick(pp, qq)`: `R,R`, `:71`); numerals alone (`IntLiteral,IntLiteral`); a bound numerals do not meet (`lohi32(2, 46)`: `ZZ32,ZZ32`); the expected type fixing a parameter (`a: BoxV[\ZZ64\] = wrapV(3)`, `a.v` a `ZZ64`; `b: BoxT[\ZZ64\] = wrapT(3)`); a numeral under an expected type (`c: ZZ64 = idt(3)`); the retry (`d: ZZ64 = fst(bz)`) | compile fails, 8 errors (the first pass's version) | PASS (the repair round's version; section 10.2) | PASS |
 | `InferNumeralTie` | `pickn(3)` with `pickn(NN32)` declared first takes `pickn(ZZ32)`; `pickb(3000000000)` beside `pickb(NN32)`, `pickb(ZZ32)`, `pickb(ZZ64)` takes `pickb(ZZ64)` and `pickb(3)` takes `pickb(ZZ32)` (`:27-28`); `cast[\ZZ64\](widen(0))` and `widen(1)` in the witness `typecase`, as `WitnessIdentityRungG` wrote them before batch 6.5's repair | run fails: "NN32 =/= ZZ32" | compile fails at `pickb(3000000000)`, "Ambiguous coercion" | PASS |
 | `InferSigmaWhole` (repair round) | `g(NOf(1), 5)` runs `g[\T\](x: W1, y: T)` beside `g(x: W2, y: Any)` (`:28`); `p(NOf(1), 5)` runs `p(W1, Any)`; `h(NOf(1), 3)` runs the plain `h(x: W2, y: ZZ64)` beside `h[\T\](x: W2, y: T)` (`:30`) | not run (the base runs `g(W2, Any)`, `R/probes/repair/SkSigmaMore.diff.txt:14`) | run fails: "g(W2, Any) =/= g(W1, T)" | PASS |
 | `InferOpAnyZW` (the fork) | `op(z, w)` is `op generic[ZZ64,ZZ64]`; `op(z, z)` is `generic[ZZ32,ZZ32]` | "op generic[ZZ32,ZZ64] =/= op generic[ZZ64,ZZ64]" | PASS | PASS |
@@ -228,15 +228,15 @@ The tests are in `ProjectFortress/compiler_tests/`.
 | `InferO2Pos` (guard) | `gg(5, w)` is `plain[IntLiteral,ZZ64]`; `ee(5)` is 2 | PASS | PASS | PASS |
 | `InferBetweenTie` (guard, item 26) | `f(g)` for `g: G[\ZZ32\] = H`, whose static type sits between `f(S)` and `f(T)`, runs `f(V)`'s body; `f(Vo)` 3, `f(Uo)` 1 | PASS | PASS | PASS |
 | `XXXInferNarrowing` (guard) | `a: BoxT[\ZZ32\] = wrapT(l)` for `l: ZZ64` is refused, "Right-hand side has type BoxT[\\ZZ64\\], but declared type is BoxT[\\ZZ32\\]." | Saw expected failure | Saw expected failure | Saw expected failure |
-| `XXXInferAmbiguousCoercion` (row 391) | `f(A)`, `f(B)`, with `A` and `B` coercing from `N` and excluding each other: `f(NOf(1))` is refused, "Ambiguous coercion in call to function f" | compiles, "Saw wrong failure" | Saw expected failure | Saw expected failure |
-| `XXXInferSigmaTie` (repair round, row 391) | `f[\T\](x: A, y: T)` beside `f(x: B, y: Any)`: `f(NOf(1), 5)` is refused, "Ambiguous coercion in call to function f" | not run (the base compiles it, `R/probes/repair/SkSigmaTie.diff.txt:17-19`) | compiles, "Saw wrong failure" | Saw expected failure |
+| `XXXInferAmbiguousCoercion` (R-391) | `f(A)`, `f(B)`, with `A` and `B` coercing from `N` and excluding each other: `f(NOf(1))` is refused, "Ambiguous coercion in call to function f" | compiles, "Saw wrong failure" | Saw expected failure | Saw expected failure |
+| `XXXInferSigmaTie` (repair round, R-391) | `f[\T\](x: A, y: T)` beside `f(x: B, y: Any)`: `f(NOf(1), 5)` is refused, "Ambiguous coercion in call to function f" | not run (the base compiles it, `R/probes/repair/SkSigmaTie.diff.txt:17-19`) | compiles, "Saw wrong failure" | Saw expected failure |
 | `XXXInferFallbackMessage` (repair round) | `s: String = scale64(bS, 3)` is refused by the binding, "Right-hand side has type ZZ64, but declared type is String." | not run (the base's message is the call's, `R/probes/repair/SkCtxMsg.diff.txt:19-21`) | "not applicable to an argument of type (BoxT[\\String\\], IntLiteral)", "Saw wrong failure" | Saw expected failure |
-| `XXXInferPromoteNN32` with `InferPromoteNN32Link` (repair round, row 442) | `pick(z, u)` for a `ZZ32` and an `NN32` is `ZZ64,ZZ64` | not run | link OK; run REACHED, then "ZZ,ZZ =/= ZZ64,ZZ64", Saw expected failure | the same |
-| `XXXInferLambdaArg` (repair round, row 401's face) | `appl(bS, fn x => x, 3)` is refused, "is not applicable to any type of the form (BoxT[\\String\\], _->_, IntLiteral)" | not run | Saw expected failure | Saw expected failure |
-| `XXXInferComboCap` (repair round, row 401's face) | `g3(1, 2, 3, 4)` is refused, "is not applicable to an argument of type (IntLiteral, IntLiteral, IntLiteral, IntLiteral)" | not run | Saw expected failure | Saw expected failure |
-| `XXXInferContextDrops` (repair round, row 455's faces) | `b07(): ZZ32 = takesBox64(wrapT(3))`, `b11(): ZZ32 = takesBox64(mk())` and `e: BoxV[\ZZ64\] = wrapV 3` are refused, "File XXXInferContextDrops.fss has 3 errors." | not run | Saw expected failure | Saw expected failure |
+| `XXXInferPromoteNN32` with `InferPromoteNN32Link` (repair round, R-442) | `pick(z, u)` for a `ZZ32` and an `NN32` is `ZZ64,ZZ64` | not run | link OK; run REACHED, then "ZZ,ZZ =/= ZZ64,ZZ64", Saw expected failure | the same |
+| `XXXInferLambdaArg` (repair round, R-401's face) | `appl(bS, fn x => x, 3)` is refused, "is not applicable to any type of the form (BoxT[\\String\\], _->_, IntLiteral)" | not run | Saw expected failure | Saw expected failure |
+| `XXXInferComboCap` (repair round, R-401's face) | `g3(1, 2, 3, 4)` is refused, "is not applicable to an argument of type (IntLiteral, IntLiteral, IntLiteral, IntLiteral)" | not run | Saw expected failure | Saw expected failure |
+| `XXXInferContextDrops` (repair round, R-455's faces) | `b07(): ZZ32 = takesBox64(wrapT(3))`, `b11(): ZZ32 = takesBox64(mk())` and `e: BoxV[\ZZ64\] = wrapV 3` are refused, "File XXXInferContextDrops.fss has 3 errors." | not run | Saw expected failure | Saw expected failure |
 
-**The recorded failure** is `R/probes/pre-edit/NatLitArgChecker.txt:5-6`: the promoted row-401 test, refused at compile on the base.
+**The recorded failure** is `R/probes/pre-edit/NatLitArgChecker.txt:5-6`: the promoted R-401 test, refused at compile on the base.
 - Every other first-pass test's base capture is beside it.
 - The final first-pass `InferCoercionShapes.fss` was type-checked on the base's build too, and is refused there with the same 8 errors (`R/probes/pre-edit/InferCoercionShapes-final-base-typecheck.txt`).
 - The repair round's recorded failures were each captured on the first pass's build, before the repair's Scala edit was built:
@@ -260,10 +260,10 @@ The tests are in `ProjectFortress/compiler_tests/`.
 
 **The `XXX` files shown red on a deliberate local fix.**
 - The first pass's: with `f(x: N): String = "f(N)"` added to `XXXInferAmbiguousCoercion.fss` for one run and removed after it, the program compiles and the harness reports "Saw wrong failure" (`R/probes/xxx-red/XXXInferAmbiguousCoercion-deliberate-fix.txt`).
-- The repair round's first `XXX` run test: with its expected string set to `"ZZ,ZZ"` for one run and restored after it, the run passes and the harness reports "Did not see expected failure" (`R/probes/xxx-red/XXXInferPromoteNN32-deliberate-fix.txt:6-8`). That is the red the gate shows the day row 442 is repaired without this test being promoted.
+- The repair round's first `XXX` run test: with its expected string set to `"ZZ,ZZ"` for one run and restored after it, the run passes and the harness reports "Did not see expected failure" (`R/probes/xxx-red/XXXInferPromoteNN32-deliberate-fix.txt:6-8`). That is the red the gate shows the day R-442 is repaired without this test being promoted.
 
 **The tie picks, printed.** `R/probes/TiePicks.fss` and `TiePicksNumeral.fss` print which declaration each tie takes.
-- On the base, one compile: `pickn(3)` is `NN32`; `widen(0)` and `widen(1)` are `ZZ32`'s (`ZZ64`); and `f(NOf(1))` is `f(A)` (`R/probes/ties/TiePicks.base.txt`). Row 391's own capture read `f(B)`.
+- On the base, one compile: `pickn(3)` is `NN32`; `widen(0)` and `widen(1)` are `ZZ32`'s (`ZZ64`); and `f(NOf(1))` is `f(A)` (`R/probes/ties/TiePicks.base.txt`). R-391's own capture read `f(B)`.
 - After: `pickn(3)` is `ZZ32`, and `widen(0)` and `widen(1)` are `ZZ64` (`R/probes/ties/TiePicksNumeral.after.txt`). `TiePicks` itself is refused at `f(NOf(1))` (`R/probes/ties/TiePicks.after.txt`).
 
 ## 6. The measurements
@@ -280,8 +280,8 @@ Every capture's first line carries its machine: nproc 4, Intel Xeon @ 2.10 GHz, 
   - the repaired tree: `typecheck-repair.txt` (289 s to 357 s under load).
 - **The comparisons:** `R/probes/ctests/diff.txt` (base against the first pass) and `diff-repair.txt` (the repaired tree against both).
 - **Against the base**, 4 of the 415 common files differ, 493 errors to 483. Files with a non-zero code go from 243 to 241; the two that throw throw alike.
-  - `NatLitArgChecker.fss`: 2 errors to 0 (row 401).
-  - `CoercionGenericFnCompiledRungC.fss`: 1 to 0 (row 388).
+  - `NatLitArgChecker.fss`: 2 errors to 0 (R-401).
+  - `CoercionGenericFnCompiledRungC.fss`: 1 to 0 (R-388).
   - `InferCoercionShapes.fss`: 8 to 0 (the rung's own).
   - `XXXInferAmbiguousCoercion.fss`: 0 to 1, the ambiguity check's refusal of the test's own call at `:24`.
 - **Against the first pass's build**, the 415 common files have identical diagnostics, except for the order of `XXXInferAmbiguousCoercion`'s two tied declarations in its message. The seven new files give the errors their tests pin:
@@ -294,7 +294,7 @@ Every capture's first line carries its machine: nproc 4, Intel Xeon @ 2.10 GHz, 
   - rung R's three refusals (`XXXNatUnknownSizeArm`, `XXXNatUnknownSizeVal`, `XXXNatUnknownSizeFnValue`);
   - `XXXCoercionAnyOverloadRungC`;
   - `NatRtBigSize`.
-- **Row 401's method-invocation and constructor forms** (`explorations/compile-ladder/rung-nat-checker/probes/skeptic/SrLitMeth.fss`, `SrLitCtor.fss`) go from 4 refusals to none on the first pass's build (`R/probes/row401/SrLit.base.txt`, `.after.txt`).
+- **R-401's method-invocation and constructor forms** (`explorations/compile-ladder/rung-nat-checker/probes/skeptic/SrLitMeth.fss`, `SrLitCtor.fss`) go from 4 refusals to none on the first pass's build (`R/probes/row401/SrLit.base.txt`, `.after.txt`).
 
 ### 6.2 The ladder
 
@@ -313,7 +313,7 @@ Every capture's first line carries its machine: nproc 4, Intel Xeon @ 2.10 GHz, 
   - `explorations/coordinator/tools/distance/compare.sh` prints "DISTANCE SAME 626".
   - Its `#kind`, `#class`, `#total` and `#crash` rows are the landed table's.
   - The per-site list, `R/probes/distance-sites-repair.tsv`, sorted, is identical site for site and message for message to `explorations/compile-ladder/climb-batch-6.5/gate/distance-sites.tsv`, as the first pass's was (`R/probes/distance-postedit.txt`, `distance-sites-postedit.tsv`).
-- Nothing moved in the BR family or anywhere else, so row 488's control was not needed. The ambiguity check and Σ′ ranked whole add no error to either table.
+- Nothing moved in the BR family or anywhere else, so R-488's control was not needed. The ambiguity check and Σ′ ranked whole add no error to either table.
 - **This was the expectation, by arithmetic.** Batch 7's rung B had cleared the natives and `fail` calls by a written bound, which were the shadow's whole distance effect (`explorations/reviews/inference-rule-shadow.md` section 4). And on today's one library the numeral is an `IntLiteral` below `ZZ32`, so a numeral needs no coercion there and no numeral tie arises.
 - The manifest's expected checker total for this rung is 75, with the crash row `none`.
 
@@ -341,7 +341,7 @@ Every capture's first line carries its machine: nproc 4, Intel Xeon @ 2.10 GHz, 
 - **The repaired tree against the first pass.** On every program the first pass ran, the repaired tree gives its sites and messages exactly (`R/probes/onelib/compare-after-repair.txt`: no site cleared or new, no message changed).
 - **`RuleL`.**
   - What stays refused on both libraries: `l#3`, `0#l` and `z:l`, ranges over `ZZ64`, a static error since batch 7R made ranges `ZZ32`-only (`Specification/basic/expressions/ranges.tex:47-48`); and `bx8`, the narrowing, with today's message.
-  - On A0 the rule clears row 401's five shapes (`hd`, `uh`, `oh`, `scaleT`) and `lohi(2, 46)`, `lohi(2, z)`, `lohi32(2, 46)`, `twice(3, 4)`, `twice(l, 3)` and `twice(l, z)`. The shadow left the numerals-alone cases refused (its section 7); here Q1's default takes them at `ZZ32`.
+  - On A0 the rule clears R-401's five shapes (`hd`, `uh`, `oh`, `scaleT`) and `lohi(2, 46)`, `lohi(2, z)`, `lohi32(2, 46)`, `twice(3, 4)`, `twice(l, 3)` and `twice(l, z)`. The shadow left the numerals-alone cases refused (its section 7); here Q1's default takes them at `ZZ32`.
   - It also clears `w: ZZ64 = widen(4)`, which the base refused because A0's numeral picked `NN32`'s `widen`.
 - **`OneShapeW` on A0.** 27 of the 31 cleared sites are `w: ZZ64 = widen(4)`'s shape ("Right-hand side has type NN64"), now read at `ZZ32`'s `widen`. The others are two `lohi` calls and two `scale` calls.
 - **`DArg`.** `a03` (`s: String = idt(3)`) stays refused with the base's message, and `a04` is accepted. On A0, `inc(5)` into `ZZ64` is accepted too.
@@ -353,7 +353,7 @@ Every capture's first line carries its machine: nproc 4, Intel Xeon @ 2.10 GHz, 
     - `lohi(2, 46)` and `twice(3, 4)` are `ZZ32`, and `lohi(2, 3000000000)` is `ZZ64`. All three were refused.
     - `widen(4)` is `ZZ64`, where the base had `NN64`. `pickn(3)` is `ZZ32`, where the base had `NN32`. `w: ZZ64 = widen(4)` is accepted.
     - `pick(z, u)` is `ZZ64`. `pick(3, u)` is `NN32`, since A0's `NN32` takes a numeral.
-    - `z CMP 0` is refused, "Ambiguous coercion in call to operator CMP ... (StandardTotalOrder[\\ZZ32\\], ZZ32)->TotalComparison; ((ZZ64 & {Long}), ZZ64)->TotalComparison; ((RR64 & {Float, FloatLiteral, RR32}), RR64)->Comparison". It answered `TotalComparison` on the base. This is row 484's shape through the inherited `CMP`, for run 2's rung Q.
+    - `z CMP 0` is refused, "Ambiguous coercion in call to operator CMP ... (StandardTotalOrder[\\ZZ32\\], ZZ32)->TotalComparison; ((ZZ64 & {Long}), ZZ64)->TotalComparison; ((RR64 & {Float, FloatLiteral, RR32}), RR64)->Comparison". It answered `TotalComparison` on the base. This is R-484's shape through the inherited `CMP`, for run 2's rung Q.
     - The six new sites are: the three reveal lines of calls now accepted, the `CMP` refusal, and the two `seq` calls the strides' refusal hid.
 - **The library's two numeral strides.** `seq((|x| - 2):0:-1)` (`Library/FortressLibrary.fss:4600`) and `seq((|a| - 1):-1:-1)` (`Library/Shuffle.fss:23`) are copied as `st1` and `st2`, with `st3` the stride alone.
   - On A0 the base refuses the strided `:` ("not applicable to an argument of type (CompactFullRange[\\ZZ32\\], IntLiteral)"). The rule takes both: the range argument fixes `I` at `ZZ32` and the numeral stride converts, and `st3` is a `Range[\ZZ32\]`. On L0 both are taken already.
@@ -410,8 +410,8 @@ These are `R/probes/judgement/<Name>.{base,after}.txt` from the first pass, and 
 | `SkNumeralBig` (`pickn` over `NN32`, `ZZ32` and `ZZ64`) | `ZZ64` | `NN32` | `ZZ64` |
 | `SkNumeralSmall` | `ZZ32` for all five calls | `NN32`, then "Not in range for NN32: -1" | `ZZ32` for all five calls |
 | `SkCtxMsg` | both lines report the binding, "Right-hand side has type ZZ64, but declared type is String." | the generic's call reported not applicable (`:19-21`) | not recorded here |
-| `SkCtxForms` | only the loose juxtaposition `wrapV 3` (`:28`) refused | all five forms refused | stops at the generic method (row 21) |
-| `SkPromoteForms` | `ZZ64,ZZ64` for the method, the operator and `pick(idt(z), w)`; `ZZ,ZZ,ZZ` for `pick3(z, u, w)` (row 442); `ZZ32,String` for `pick(z, "s")` | `ZZ32,ZZ64` for the first two, then `NoSuchMethodError: Union$RTTIc.factory` | not recorded here |
+| `SkCtxForms` | only the loose juxtaposition `wrapV 3` (`:28`) refused | all five forms refused | stops at the generic method (R-21) |
+| `SkPromoteForms` | `ZZ64,ZZ64` for the method, the operator and `pick(idt(z), w)`; `ZZ,ZZ,ZZ` for `pick3(z, u, w)` (R-442); `ZZ32,String` for `pick(z, "s")` | `ZZ32,ZZ64` for the first two, then `NoSuchMethodError: Union$RTTIc.factory` | not recorded here |
 | `SkBottomRun` | compiles, then fails JVM verification, as on the first pass's build | refuses `c1` "without context" | `c1: -1` |
 
 The repair round's own probe, `SigmaResultOnly` (`R/probes/repair/SigmaResultOnly.diff.txt`), is section 8, item 12.
@@ -441,7 +441,7 @@ The repaired tree takes about 5 percent more. The skeptic's run of the first pas
   - one comment marks where the most-specific check belonged (`:463`);
   - one other caller of the ranking (`CoercionOracle.scala:228` on the base, `:252` on the branch), left on the two-argument form, unchanged.
 - **The test precedents of the repair round:**
-  - an `XXX` compiled test promoted at the switch-over (`XXXShiftDeclRungI`, POSITIONS 2026-09-24, row 383);
+  - an `XXX` compiled test promoted at the switch-over (`XXXShiftDeclRungI`, POSITIONS 2026-09-24, R-383);
   - an `XXX` run step with a plain link test beside it, printing `REACHED` before the assertion (`XXXCoercionAnyOverloadRungC.test` with `CoercionAnyOverloadRungCLink.test`; `XXXDispatchMethodArmRungG`, `XXXRangeEqRungJ`, `XXXNumeralPrintRungR`).
 - **The peers** (the judgement's section 1):
   - Java and Scala use the expected type when inferring;
@@ -451,34 +451,34 @@ The repaired tree takes about 5 percent more. The skeptic's run of the first pas
 
 ## 8. Every defect measured, and its home
 
-1. **Rows 401 and 388's compiled half.** Home 1, repaired: `NatLitArgChecker.fss:13-16`, `CoercionGenericFnCompiledRungC.fss:24`, `InferCoercionShapes.fss:61-65`.
-2. **Row 401's two sibling faces that the coercion attempt refuses,** measured by the skeptic (`R/probes/skeptic/SkLambdaArg.diff.txt:6`, `SkComboCap.diff.txt:6`): an untyped function argument (`Functionals.scala:303`), and more than 64 combinations of chosen types (`:356`).
+1. **R-401 and R-388's compiled half.** Home 1, repaired: `NatLitArgChecker.fss:13-16`, `CoercionGenericFnCompiledRungC.fss:24`, `InferCoercionShapes.fss:61-65`.
+2. **R-401's two sibling faces that the coercion attempt refuses,** measured by the skeptic (`R/probes/skeptic/SkLambdaArg.diff.txt:6`, `SkComboCap.diff.txt:6`): an untyped function argument (`Functionals.scala:303`), and more than 64 combinations of chosen types (`:356`).
    - Home 2, deferred. The specification settles both as applicable with coercion (`Specification/basic/conversions-coercions.tex:95-98`, `:417-432`).
    - Each has a gated expected failure, `XXXInferLambdaArg` and `XXXInferComboCap`, and a new row (provisional 506 and 507).
    - Not repaired: the cap cannot simply be made per parameter while the context couples the chosen parameters (`:365-367`), and the lambda needs `checkApplicableWithInference`'s argument-inference loop (`:193-277`) inside the coercion attempt.
-3. **Row 455.**
+3. **R-455.**
    - Home 1 for the faces repaired: a call written `f(x)` (`InferCoercionShapes.fss:74-82`), and the method, prefix, infix and parenthesised forms, whose numerals the context refused on the base (`R/probes/skeptic/SkCtxForms.diff.txt:4-5` against `:17-30`; `R/probes/repair/SkCtxForms.diff.txt:3-6` against `:17-30`).
    - Home 2 for the faces the rule does not reach, which the specification settles (`Specification/basic/expressions/var-ref.tex:35-40`): an enclosing call's argument (`takesBox64(wrapT(3))`, `takesBox64(mk())`) and a loose juxtaposition (`wrapV 3`). They are gated by `XXXInferContextDrops`.
    - Measurement D section 1.3's other drops (a `let` body, an `if` with no `else`, a `typecase` `else`, a `for` body) were not measured here and stay in the row.
 4. **The fallback's message,** measured by the skeptic (`R/probes/skeptic/SkCtxMsg.diff.txt:6`). Home 1, repaired: `XXXInferFallbackMessage`.
 5. **Σ′ split,** measured by the skeptic (`R/probes/skeptic/SkSigmaMore.diff.txt:6`, `SkSigmaTie.diff.txt:4-6`). Home 1, repaired: `InferSigmaWhole.fss:28-30` and `XXXInferSigmaTie`.
-6. **Row 391.**
+6. **R-391.**
    - Home 1 for the call-site half, repaired both ways. The non-numeral tie is refused, among plain declarations (`XXXInferAmbiguousCoercion`) and with a generic one (`XXXInferSigmaTie`). The numeral tie is settled by the default (`InferNumeralTie.fss:26-32`).
    - The declarations half is not built and keeps the row open: the overloading rules' refusal of such sets (`Specification/advanced/overloading.tex:196-216`, `:247-273`), which belongs in `OverloadingChecker`.
 7. **The numeral tie by magnitude,** measured by the skeptic (`R/probes/skeptic/SkNumeralBig.diff.txt:5`). Home 1, repaired: `InferNumeralTie.fss:27-28`.
 8. **A promoted generic beside `op(ZZ64, ZZ64)`.** It crashed before rung G; on this base it ran the generic at the union instance. Home 1, repaired: `InferO2Z64.fss:17-21`. It is a new row, opened and closed (provisional 504).
 9. **Answer 8's promotion and the fork.** Home 1, repaired: `InferCoercionShapes.fss:66-71`, `InferOpAnyZW.fss:17`, `InferO2Num.fss:17-19`.
-10. **`ZZ32` with `NN32` giving `ZZ` under the compiler library,** from row 442's missing coercion from `NN32` into `ZZ64` (`CompilerBuiltin.fsi:147-149`).
+10. **`ZZ32` with `NN32` giving `ZZ` under the compiler library,** from R-442's missing coercion from `NN32` into `ZZ64` (`CompilerBuiltin.fsi:147-149`).
     - Home 2. The specification gives `ZZ64` (`Specification/basic-lib/basic-integers.tex:25`, `:36-37`), so `XXXInferPromoteNN32` asserts `ZZ64,ZZ64` and fails today, shown red on a deliberate fix.
-    - It is promoted at the switch-over, which closes row 442. Under the library route, the prelude takes no new declaration before it.
+    - It is promoted at the switch-over, which closes R-442. Under the library route, the prelude takes no new declaration before it.
 11. **The solver's two behaviours for a type parameter that only the result mentions.**
     - Home 3. The specification is silent: `Specification/basic/inference.tex:24-25` asks "Do we want to forbid such cases where type inference infers BottomTypes for static parameters?", and the question is Pavol's through `PLAN.md` items 18 and 20.
     - The probe is `R/probes/SolverResultOnly.fss` with its captures, and the row is new (provisional 505).
-12. **A call the rule newly types with a type parameter bound to `BottomType` fails at run time.** Home 3: the same silence, row 447.
+12. **A call the rule newly types with a type parameter bound to `BottomType` fails at run time.** Home 3: the same silence, R-447.
     - `c1(): ZZ32 = fAny()` compiles and fails JVM verification at load (`R/probes/skeptic/SkBottomRun.diff.txt:4-6`, `:26`, `:38`).
     - Newly reached by Σ′ ranked whole: `q[\T\](x: W1): BoxT[\T\]` beside `q(x: W2): Any`, called `q(NOf(1))`, now takes the generic, more specific by its declared domain, with `T` bound to `BottomType`. The compiled run dies loading its instance, "NoClassDefFoundError: java/lang/Object$RTTIc", where the base, the first pass and walk print `q(W2)` (`R/probes/repair/SigmaResultOnly.fss`; `R/probes/repair/SigmaResultOnly.diff.txt:6-7`, `:16`, `:23`, `:27`).
-    - Both are row 447's failure modes, and both are listed for Pavol.
-13. **`z CMP 0`, refused on the numeral switch's copy only.** It is not reachable in the tree until run 2's switch. It is a note on row 484, for rung Q. The check behaves as the specification asks, since no declaration is most specific.
+    - Both are R-447's failure modes, and both are listed for Pavol.
+13. **`z CMP 0`, refused on the numeral switch's copy only.** It is not reachable in the tree until run 2's switch. It is a note on R-484, for rung Q. The check behaves as the specification asks, since no declaration is most specific.
 14. **`seq` refusing a `Range[\ZZ32\]` at `FortressLibrary.fss:4600`.** It is already a site of the landed distance, and is neither new nor this rung's.
 
 ## 9. Stops met, and the divergences from walk
@@ -490,11 +490,11 @@ The repaired tree takes about 5 percent more. The skeptic's run of the first pas
     - Its cost: the compiled run fails JVM verification (`R/probes/skeptic/SkBottomRun.diff.txt:4-6`).
   - **`q(NOf(1))`** (`R/probes/repair/SigmaResultOnly.diff.txt:6-7`): a generic with a result-only parameter joins Σ′ and wins by decision 1's order, bound to `BottomType`. Its cost: the compiled run's `NoClassDefFoundError`.
   - Both are reversible, and land under POSITIONS 2026-09-27, on the stops a batch record reserves for him.
-  - The alternative for both, listed for Pavol: do not take a candidate whose instance binds a type parameter nothing at the call fixes to `BottomType` where the base's typing refuses less. That restores the base's typing, and it is row 447's choice.
+  - The alternative for both, listed for Pavol: do not take a candidate whose instance binds a type parameter nothing at the call fixes to `BottomType` where the base's typing refuses less. That restores the base's typing, and it is R-447's choice.
 - **A ranking that lets a declaration needing a conversion win over one that fits the call as it is.** Met at a call written `f(x)` (added at the gather by the second skeptic's correction 1).
   - The first attempt is by subtyping under the expected type; a declaration that fits the call's arguments but whose result the expected type refuses is not among its candidates, so a declaration reached by coercion whose result fits can win.
   - `a: V = k(NOf(1))`, with `k[\T extends N\](x: T): T` beside `k(x: V): V` and `V` coercing from `N`, prints 99 on the rung's build and 1 on the base's and under walk (`R/probes/skeptic/S2CtxConvWinsW.diff.txt:6` against `:14`, `:19`). At a method invocation the base already does this (`R/probes/skeptic/S2CtxConvWins.diff.txt:8`, `:17`).
-  - Gated as the expected failure `XXXInferContextKeepsFit` with `InferContextKeepsFitLink` (row 508). Reversible, and lands under POSITIONS 2026-09-27, on the stops a batch record reserves for him.
+  - Gated as the expected failure `XXXInferContextKeepsFit` with `InferContextKeepsFitLink` (R-508). Reversible, and lands under POSITIONS 2026-09-27, on the stops a batch record reserves for him.
 - **The standing stops the intro lifts, all met:**
   - the checker accepts calls it refuses today;
   - it refuses a call with no most specific declaration that it compiles today (`XXXInferAmbiguousCoercion`'s and `XXXInferSigmaTie`'s programs; none in the compiler tests, the count or the distance);
@@ -516,10 +516,10 @@ The repaired tree takes about 5 percent more. The skeptic's run of the first pas
   - Walk refuses each set at load; for `InferSigmaWhole`'s `h` pair it says "at least one pair of parameters must have excluding types" (`R/probes/walk/InferSigmaWhole.walk.txt`). That is batch 7b's rung W's.
   - On the skeptic's `SkSigmaMore` (`InferSigmaWhole`'s `g` and `p`, without the `h` pair), walk runs `g(W2, Any)`, since its coercion pass skips generic declarations (`R/probes/repair/SkSigmaMore.diff.txt:19`). Decision 1 favours the compiled answer, and rung K removes the skip.
 - **`SkSigmaTie`.** Walk runs `f(B, Any)`; the compiled path refuses the call, as walk refuses its all-plain twin. Decision 1 and `conversions-coercions.tex:533-553` favour the refusal; this is rung K's.
-- **`SigmaResultOnly`.** Walk runs `q(W2)`; the compiled path takes the generic and dies loading it. Decision 1 favours the compiled choice of declaration; the specification is silent on the binding (row 447).
+- **`SigmaResultOnly`.** Walk runs `q(W2)`; the compiled path takes the generic and dies loading it. Decision 1 favours the compiled choice of declaration; the specification is silent on the binding (R-447).
 - **`InferBetweenTie`.** Walk refuses the set at load. That is batch 7b's rung C's.
-- **`CoercionGenericFnCompiledRungC`.** Walk says "Cannot unify NarrowOf ... with Wide". That is row 388's walk half, rung K's.
-- **`InferCoercionShapes` and `XXXInferPromoteNN32`.** Walk stops at `u: NN32 = 5`, "RHS expression type Int is not assignable to LHS type NN32" (`R/probes/walk/XXXInferPromoteNN32.walk.txt`), since the one library's `NN32` takes no numeral. That is row 454's and rung Q's family.
+- **`CoercionGenericFnCompiledRungC`.** Walk says "Cannot unify NarrowOf ... with Wide". That is R-388's walk half, rung K's.
+- **`InferCoercionShapes` and `XXXInferPromoteNN32`.** Walk stops at `u: NN32 = 5`, "RHS expression type Int is not assignable to LHS type NN32" (`R/probes/walk/XXXInferPromoteNN32.walk.txt`), since the one library's `NN32` takes no numeral. That is R-454's and rung Q's family.
 - **`NatLitArgChecker` and `InferNumeralTie`** print PASS under walk too (`R/probes/walk/InferNumeralTie.walk.txt`).
 
 ## 10. The repair round
@@ -537,15 +537,15 @@ The skeptic refused the first pass (`R/SKEPTIC.md`), and the judge ordered a rep
   - Asserted by `InferSigmaWhole.fss:28-29` and `XXXInferSigmaTie`.
 - **2.2, a generic compared on its declared domain.** A generic candidate of the coercion attempt carries its declared arrow (`:639`). `moreSpecificCandidate` compares two converted candidates on declared domains when `lteq` relates them one way (`STypesUtil.scala:1107-1110`). The guard `h(NOf(1), 3)`, whose plain `h(W2, ZZ64)` lies below `h[\T\](W2, T)`'s declared domain, runs the plain declaration (`InferSigmaWhole.fss:30`).
 - **2.3, the numeral tie over every candidate.** `numeralTie` keeps its gate over the tied candidates and chooses over every candidate of the kept attempt, the reading's own Σ first (`:693-739`). `pickb(3000000000)` takes `pickb(ZZ64)` (`InferNumeralTie.fss:27`; `R/probes/repair/SkNumeralBig.diff.txt`).
-- **2.4, row 442 moved to an expected failure.** `InferCoercionShapes.fss`'s `"ZZ,ZZ"` assertion is gone. `XXXInferPromoteNN32` asserts `ZZ64,ZZ64`, and `InferCoercionShapes.fss:71` asserts, with the test's own traits, a narrowest type that is neither argument's own (section 10.2).
+- **2.4, R-442 moved to an expected failure.** `InferCoercionShapes.fss`'s `"ZZ,ZZ"` assertion is gone. `XXXInferPromoteNN32` asserts `ZZ64,ZZ64`, and `InferCoercionShapes.fss:71` asserts, with the test's own traits, a narrowest type that is neither argument's own (section 10.2).
 - **2.5, the fallback.** A call written `f(x)` that no attempt keeps takes the first attempt without the context that holds a candidate (`:657-663`). So `s: String = scale64(bS, 3)` reports the binding (`XXXInferFallbackMessage`).
-- **2.6, row 401's sibling faces.** Two expected failures, `XXXInferLambdaArg` and `XXXInferComboCap`, and two rows.
-- **2.7 and 2.8, rows 391 and 455 stay open.** The record says what is closed and what is not. `XXXInferContextDrops` gates row 455's faces the rule does not reach.
+- **2.6, R-401's sibling faces.** Two expected failures, `XXXInferLambdaArg` and `XXXInferComboCap`, and two rows.
+- **2.7 and 2.8, R-391 and R-455 stay open.** The record says what is closed and what is not. `XXXInferContextDrops` gates R-455's faces the rule does not reach.
 - **2.9, the record's corrections:**
   - `c3` (section 6.6);
   - `c1`'s `VerifyError` (sections 8 and 9);
   - the citations of section 3.1;
-  - row 455's faces (section 8).
+  - R-455's faces (section 8).
 
 ### 10.2 The new tests, before and after
 
@@ -612,12 +612,12 @@ The repair round's first build, with the judge's fallback, was measured over the
 - The lookup behind answer 8, with its `ZZ` and `ZZ64` answers, and `XXXInferPromoteNN32` for the switch-over.
 - A numeral too large for every declaration is refused.
 - The solver stop, met on two shapes, with its two run-time failures (section 9).
-- Rows 391 and 455 stay open, against the batch record's "What it closes".
+- R-391 and R-455 stay open, against the batch record's "What it closes".
 - The switch copy's `z CMP 0`, for rung Q.
   - The two devices: `ZZ32`'s own `CMP`, as rung M gives `MIN`, `MAX` and `MINMAX`; or an inherited functional method's `self` read at the receiver's type.
   - The shadow saw three such library sites on that copy (`FortressBuiltin.fss:488`, `FlatString.fss:74`, `:77`).
 - The judgement's stock crash, gone on this base since rung G.
-- The reserved stop "a ranking that lets a declaration needing a conversion win over one that fits the call as it is", met at a call written `f(x)` because the first attempt is taken under the expected type (section 9; row 508), with the alternative order of the attempts (added at the gather).
+- The reserved stop "a ranking that lets a declaration needing a conversion win over one that fits the call as it is", met at a call written `f(x)` because the first attempt is taken under the expected type (section 9; R-508), with the alternative order of the attempts (added at the gather).
 
 The same list with its evidence is `R/probes/for-pavol.txt`, and the stops met are `R/probes/stops-met.txt`.
 
@@ -631,7 +631,7 @@ The same list with its evidence is `R/probes/for-pavol.txt`, and the stops met a
 - These are gated as expected failures, not repaired:
   - the coercion attempt's refusal of an untyped function argument;
   - its combination cap;
-  - the argument and loose-juxtaposition faces of row 455.
+  - the argument and loose-juxtaposition faces of R-455.
 
 ## 13. The briefing, entry by entry
 
@@ -643,7 +643,7 @@ Every entry was read in the first pass, and the repair round read again the entr
 - Answer 9: declared domains (3.3, item 8).
 - A numeral's type: why Q1 arises, measured on A0 (6.4).
 - Route A: the tower converts by `coerce`, which the lookup reads.
-- The library's practice and the library route: no library edit; row 442 waits for the switch-over.
+- The library's practice and the library route: no library edit; R-442 waits for the switch-over.
 - Answer 12: rung R's refusal kept, and run first (6.1).
 - A size used as a value: `isNumeral` (6.6).
 - The JVM principle: the ground for the `ZZ32` default.
@@ -652,19 +652,19 @@ Every entry was read in the first pass, and the repair round read again the entr
 - The launch of phase 3's batches: nothing re-asked.
 - The stops a record reserves: the solver stop lands and is listed (9).
 - Rung D's stop: applied to the ladder's timing lines, and to the order of the tied declarations in the ambiguity message (6.1, 6.2).
-- The ledger rows (8):
-  - rows 401, 388, 455 and 391: repaired, in part for 455 and 391;
-  - rows 447, 485 and 484: notes;
-  - row 390: its test keeps its verdict (5, 6.1);
-  - row 488: nothing moved (6.3);
-  - row 442: its expected failure.
+- The ledger rows (R-8):
+  - R-401, R-388, R-455 and R-391: repaired, in part for 455 and 391;
+  - R-447, R-485 and R-484: notes;
+  - R-390: its test keeps its verdict (5, 6.1);
+  - R-488: nothing moved (6.3);
+  - R-442: its expected failure.
 - The judgement's sections 1, 4, 5 and 7: built as stated (3.2, 8).
 - `before-n-questions` A.1 and A.2, and `option-2-soundness` sections 2 and 5: measured again on this base (6.5).
 - The shadow's sections, `rule.patch` and `RuleCRun.fss`: 3.4 and 5.
 - Evidence B sections 3.2 to 3.4, and measure D section 2.2: 3.1 and 6.4.
 - The 6b-7 conformance review's finding 5: section 8, item 11.
 - The 7R conformance review's findings 1 and 7: 6.6 and 6.4.
-- Row 488's probe: 6.3.
+- R-488's probe: 6.3.
 - Batch 6.5's judge section 7, and its review's findings 2 and 7: 5 and 9.
 - Item 26's judgement and `MeetViaExclusion.fss`: `InferBetweenTie`.
 - The specification entries: 4.

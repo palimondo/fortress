@@ -10,17 +10,17 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and the ref
   - Phase 5: microGPT compiles. This covers its static types, the array design and the code generator's open gaps.
   - Phase 6: microGPT runs fast.
 
-  Code-generator work may go on in parallel, against either library (P-37). Ledger row 320 (an api implemented by a component with a different name does not link) belongs to the design of the switch-over.
+  Code-generator work may go on in parallel, against either library (P-37). Ledger R-320 (an api implemented by a component with a different name does not link) belongs to the design of the switch-over.
 - **Applies:** To the order of all work toward compiled microGPT. Limits:
   - Phase 3 covers only the 24 counted units. The library's other components are outside it, and F-290 counts their errors.
   - Code-generator work is not bound by the order.
-- **Requires:** Take the phases in order. Do not count the errors of the other library components against phase 3. Handle row 320 within the switch-over's design.
-- **Unfinished:** Phases 4 to 6, and row 320. The entry does not say whether phase 3 is reached (see below).
+- **Requires:** Take the phases in order. Do not count the errors of the other library components against phase 3. Handle R-320 within the switch-over's design.
+- **Unfinished:** Phases 4 to 6, and R-320. The entry does not say whether phase 3 is reached (see below).
 - **Could not resolve:**
   1. "(the distance at zero; ...)" is unclear wording. It reads either as phase 3's end condition or as the present state. The skill says the compiled checker already finds no error in the interpreter's library (count-stage total 0). P-155 says the distance must reach zero with the symbolic operators checked. So I cannot tell whether phase 3 is done or reopened.
   2. "distance to the switch-over" is a record term not in the skill. The skill's count stage covers `FortressLibrary` and the apis it imports. The entry counts "twelve apis and twelve components". It does not say whether the two measures are the same. Only F-53, which I may not read, would settle it.
   3. "Code-generator work goes on beside that order" can be read two ways against phase 5's "the code generator's open gaps". I cannot tell which code-generator work is free of the order and which waits for phase 5.
-  4. "Row 320 ... is part of the switch-over's design" can mean that the switch-over must fix row 320, or only that its design must decide how to treat it (for example, the linker's same-name rule against renaming).
+  4. "R-320 ... is part of the switch-over's design" can mean that the switch-over must fix R-320, or only that its design must decide how to treat it (for example, the linker's same-name rule against renaming).
   5. "in the order that the curator approved" does not say how strict the order is. A phase may or may not start before the previous one ends. P-85 and P-155 explicitly put some work before the switch-over, so some overlap exists.
   6. "after two earlier ones": phases 1 and 2 are not named, and the entry does not say they are done. This is minor.
 
@@ -31,15 +31,15 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and the ref
   - the POPL 2019 paper gives the default bound `Any`;
   - the Working Draft itself instantiates parameters at tuple and arrow types.
 - **Applies:** To every type parameter declared without a bound. Limits:
-  - The compiled path departs today. `fortress compile` sets `Object` through `Shell.useCompilerLibraries()` and refuses a generic instantiated at a tuple (row 412).
+  - The compiled path departs today. `fortress compile` sets `Object` through `Shell.useCompilerLibraries()` and refuses a generic instantiated at a tuple (R-412).
   - The switch-over alone does not end the departure; only changing that setting does.
-  - Even with `Any`, the compiled path still fails on `()` (row 339) and on a generic dotted method with one tuple-typed parameter (row 832).
-- **Requires:** Treat `Any` as the rule and the compiled path's `Object` as a departure. Do not expect the switch-over to clear row 412.
-- **Unfinished:** The change of the compiled path's setting to `Any`, and the errors it brings (F-289). Rows 412, 339 and 832.
+  - Even with `Any`, the compiled path still fails on `()` (R-339) and on a generic dotted method with one tuple-typed parameter (R-832).
+- **Requires:** Treat `Any` as the rule and the compiled path's `Object` as a departure. Do not expect the switch-over to clear R-412.
+- **Unfinished:** The change of the compiled path's setting to `Any`, and the errors it brings (F-289). R-412, R-339 and R-832.
 - **Could not resolve:**
   1. "F-289 measures the errors under it" is unclear wording. "It" can be the changed setting (the errors that the bound `Any` would show) or the current setting. I read it as the former.
   2. The entry does not say whether the setting change is ordered, or when (which phase). This is unclear wording, or a decision missing.
-  3. The skill's `compiler.md` ("Traps of the compiled path") says the compiled path rejects tuple-instantiated generics "until the switch-over (ledger row 412)". That contradicts this entry's "The switch-over does not end this departure by itself". I follow the entry, but a reader who holds both gets two answers.
+  3. The skill's `compiler.md` ("Traps of the compiled path") says the compiled path rejects tuple-instantiated generics "until the switch-over (ledger R-412)". That contradicts this entry's "The switch-over does not end this departure by itself". I follow the entry, but a reader who holds both gets two answers.
   4. "`fortress compile` sets the bound" may be narrower than the skill, which says every command except walk and `test` calls `useCompilerLibraries()`. This is minor.
   5. "a generic dotted method with one tuple-typed parameter" can be read two ways: a method whose only parameter is a tuple, or one tuple parameter among several. This is minor.
 
@@ -51,13 +51,13 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and the ref
   - Bindings move one at a time. Each moved binding is checked from then on against the helper's Java signature, not all at once at the switch-over.
   - Rejected: `import java` declarations written in the library itself.
   - Reason: the language has no foreign-function interface, so the library's own practice decides the form (P-27).
-- **Applies:** To every native binding of the interpreter's library. Today none has moved: every string still names a glue class, walk loads strings only as glue classes (row 796), and the compiled path has no `builtinPrimitive` (row 309).
+- **Applies:** To every native binding of the interpreter's library. Today none has moved: every string still names a glue class, walk loads strings only as glue classes (R-796), and the compiled path has no `builtinPrimitive` (R-309).
 - **Requires:**
   - Keep the `builtinPrimitive` form, and point each string at a `nativeHelpers` static method.
   - Do not write `import java` in the library.
   - Move bindings step by step.
   - Make the compiled path refuse non-helper strings.
-- **Unfinished:** The helpers, walk's loader, the compiled path's rewrite, and the move of every binding (rows 796 and 309).
+- **Unfinished:** The helpers, walk's loader, the compiled path's rewrite, and the move of every binding (R-796 and R-309).
 - **Could not resolve:**
   1. "a loader beside its glue classes" is unclear wording. It may mean a second loading route kept alongside glue-class loading during the move, or a loader placed next to `interpreter/glue/` in the code. The entry also does not say how walk, whose natives take the evaluator's boxed values (`interpreter.md`, "Natives"), calls helpers over plain Java values.
   2. "refuse a string that names no helper" can be read two ways during the move. The interpreter's library still holds glue-class strings, and the compiled checker already reads it (count stage). The refusal may apply as soon as the rewrite exists, which would refuse every unmoved binding and raise the count. Or it may apply only once the compiled path reads the library at the switch-over.
@@ -120,14 +120,14 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and the ref
   - Reason: the skip is a known gap, not a rule. The specification's future-features appendix calls the library's two subscript operators "not really a valid overloading", and a zero with them unchecked would hide known errors.
   - Each design that the check needs goes to the curator before its rung, with the probe's measurement (`perf-probes/symbolic-operators-2/REPORT.md`).
   - Two designs are decided: P-156 (the subscripts' index bound) and P-157 (vectors stay additive groups through a change to the checker's exclusion test, which `compiler.md` describes).
-  - Row 584 tracks the check and its rungs.
+  - R-584 tracks the check and its rungs.
 - **Applies:** To the compiled checker's overloading check. It is part of reaching phase 3's zero, before the switch-over.
 - **Requires:**
   - Extend the check to symbolic operators.
   - Do not report the distance as zero while they are unchecked.
   - Bring each further design to the curator, with measurement, before building it.
   - Follow P-156 and P-157.
-- **Unfinished:** The check (row 584), any further designs, and the errors that the check will surface.
+- **Unfinished:** The check (R-584), any further designs, and the errors that the check will surface.
 - **Could not resolve:**
   1. "rung", in "before its rung" and "its rungs", is a record term that the skill does not define. It appears only in folder and test names (`rung-...`, `...RungC`) and in gate.md's "compile ladder". I read a rung as one step of the incremental work.
   2. "reaches zero with them checked" does not say whether the distance is zero today with them unchecked. This is the same open point as P-33 item 1.

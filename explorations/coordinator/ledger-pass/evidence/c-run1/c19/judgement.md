@@ -5,7 +5,7 @@ Applied 10 (rewrites), held 2 (545, 315). No closes, duplicates, pairs or silent
 - **565: apply, corrected.** Check FAIL on one phrase only. Correction made from SKEPTIC.md:133 as the check gives it: "or in an object of an instance" -> "or in an object that extends an instance of it" (1168 characters, claim 231).
 - **594: apply.** Check passes; pin `CodeGen.java:3212` holds; batch story removed.
 - **724: apply.** Check passes; pins re-read at the base (`OverloadSet.java:2574-2578`, `CodeGen.java:4375`, `:4666`, `:6897`).
-- **539: apply, corrected.** Check FAIL on lost content: "Compiled: row 537." -> "Compiled, the checker accepts it and the run dies (row 537)."; " over an array list and a list" deleted from the claim to fit (1197 characters, notes 694).
+- **539: apply, corrected.** Check FAIL on lost content: "Compiled: R-537." -> "Compiled, the checker accepts it and the run dies (R-537)."; " over an array list and a list" deleted from the claim to fit (1197 characters, notes 694).
 - **550: apply.** Check passes; `:772`, `:1165` hold.
 - **723: apply.** Check passes; pins `GenericMethod.java:149`, `:144-145`, `OverloadedFunction.java:163` hold; 317fc0ef5 pin dropped.
 - **744: apply, corrected.** Check FAIL on fidelity (528438ac5 is a revival commit, not the team's tree) and an ambiguous compiled sentence: "..., and the team's tree stops so too." removed; "Compiled, the call runs the plain method." -> "Compiled, the explicit call runs the plain overload." (REPORT.md section 7, line 84; 1122 characters).

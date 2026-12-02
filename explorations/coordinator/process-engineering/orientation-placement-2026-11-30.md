@@ -45,7 +45,7 @@ Judged:
 - **Already there:** In part. `SKILL.md:130` states the Return Type Rule, but not "at every instance". `interpreter.md:61` uses the term "declared domain" and points here for it.
 - **Fit:** P-45 departs from the Working Draft, and every writer of overloads meets it: a library edit (regression quiz, question 3), a test, the model. Its term "declared domain" is used by `interpreter.md:61`, `:68` and `:75`, and by the orientation's own L15. `compiler.md:172` and `:173` speak of domains too. No area part defines the term, and no one part reaches all its readers.
 - **Conflicts:** none.
-- **Checked:** `ProjectFortress/compiler_tests/XXXOverloadReturnEveryInstance.test` pins the checker's refusal at the instance `T = Circle`: "the return type of Round->Round @". P-45 (`POSITIONS.md:44`). The example's shape, two generic declarations with different bounds, compiles, but the compiled run dies (row 537, `NEGATIVE-VERIFIED`, `compiler_tests/XXXOverloadTwoGenericBare.test`). No part of the skill cites row 537.
+- **Checked:** `ProjectFortress/compiler_tests/XXXOverloadReturnEveryInstance.test` pins the checker's refusal at the instance `T = Circle`: "the return type of Round->Round @". P-45 (`POSITIONS.md:44`). The example's shape, two generic declarations with different bounds, compiles, but the compiled run dies (R-537, `NEGATIVE-VERIFIED`, `compiler_tests/XXXOverloadTwoGenericBare.test`). No part of the skill cites R-537.
 - **Verdict:** **stays.** Every writer of overloads needs the rule, and three parts use its term.
 
 ### 2. L13: exclusion read over the whole tuple
@@ -62,7 +62,7 @@ Judged:
     > Overloads: in its test of whether two domains exclude each other, the checker puts the meet of a static parameter's declared bounds in the parameter's place where the parameter is a whole parameter type, an element of a tuple or a member of an intersection or union (P-157). Inside a static argument, as `T` in `Box[\T\]`, the parameter stays.
 - **Already there:** The P-157 sentences are `compiler.md:172`, word for word (a string comparison of the two). For the rule, `interpreter.md:67` states walk's half: it reads exclusion over the whole tuple "at the instance that the equalities force". It does not say what the equalities are.
 - **Fit:** Three readers act on the rule: a fix of walk's load check, a fix of the checker's overloading check, and a library edit that adds a generic overload. `interpreter.md` reaches the first and the third; a checker fix reads `compiler.md`. `interpreter.md:61` already states both paths' rules inside walk's section, so a both-paths rule there has precedent. The checker's reader reaches it through `compiler.md:172`, which keeps the P-157 half.
-- **Conflicts:** none. `compiler.md:172`'s `tint` case (row 786) is where the bounds reading splits the paths, not a contradiction.
+- **Conflicts:** none. `compiler.md:172`'s `tint` case (R-786) is where the bounds reading splits the paths, not a contradiction.
 - **Checked:** `compiler_tests/GenericPairExcludesTogether.test` (compile, link, run, PASS) holds the valid `o` pair. `compiler_tests/XXXGenericPairFreeArgument.test` pins the checker's refusal of the free pair: "Invalid overloading of o". `tests/GenericPairExcludesTogetherWalk.fss` and `tests/GenericPairFreeArgumentWalk.test` hold walk's. P-152 (`POSITIONS.md:66`), P-157 (`:70`).
 - **Verdict:** **the P-157 sentences: already there, delete. The rule: move**, merged into `interpreter.md:67`, with a pointer from `compiler.md:172`.
 
@@ -80,7 +80,7 @@ Judged:
     > two functional methods that break the Meet Rule for Functional Methods in a type that provides both, where their name is an identifier or an operator named by a word, as `MAX`.
 - **Already there:** For walk, in substance. `:61` says that walk refuses two declarations whose declared domains are equal. My two probes show that this covers both shapes of the passage (below). `:84` is the inherited-body case: P-149 says "Walk already refuses it at load, by the Meet Rule for Functional Methods". Not there: that `self`'s position does not matter, that abstract declarations count, that the checker refuses too, and that Scala accepts the mixin.
 - **Fit:** The reader who would declare these is a library editor, who loads `interpreter.md` beside `library.md`. A walk fixer reads the same section. The checker already refuses both shapes, so a checker fixer needs no correction. Second choice: `library.md`, "Designing a change", after `:34` and `:35` (dotted and functional methods); it reaches library editors only.
-- **Conflicts:** `interpreter.md:77` says that walk loads two functional symbolic operators that break the Meet Rule for Functional Methods (row 611). `:84` limits walk's refusal to an identifier or an operator named by a word. So L22's "both paths refuse" holds under walk only for such names. The merged text must keep `:84`'s limit.
+- **Conflicts:** `interpreter.md:77` says that walk loads two functional symbolic operators that break the Meet Rule for Functional Methods (R-611). `:84` limits walk's refusal to an identifier or an operator named by a word. So L22's "both paths refuse" holds under walk only for such names. The merged text must keep `:84`'s limit.
 - **Checked:**
   - Compiled: `compiler_tests/XXXNoDuplicatesRuleSelfPositions.test` and `XXXNoDuplicatesRuleAbstractSelfPositions.test` ("There are multiple declarations of f"), `XXXNoDuplicatesRuleAbstract.test`, and `XXXFunctionalMethodMeetAbstractSibling.test` ("Invalid overloading of pick in").
   - Walk: no gated test holds an abstract and a concrete method in one trait, or the two places of `self`. I ran two probes, `bin/fortress P.fss` on this tree. Probe 1 is a trait `S` with `f(self, y: ZZ32): ZZ32` and `f(self, y: ZZ32): ZZ32 = 2`. Probe 2 is a trait `S` with `f(self, y: S): ZZ32 = 1` and `f(x: S, self): ZZ32 = 2`. Walk refused each at load: "fails because their parameter lists have the same types".
@@ -100,7 +100,7 @@ Judged:
 - **Fit:** Readers: a library editor who writes or relies on a closed trait (`AnyIntegral`, `AnyList`), and the fixers of walk's and the checker's Meet Rule. `interpreter.md` reaches the first two. P-60 also underlies the covers of L34, which are already at `:88`, so the two would sit together.
 - **Conflicts:** none.
 - **Checked:** `Library/FortressLibrary.fsi:468`: `trait AnyIntegral extends { Number } comprises { ZZ, ZZ64, ZZ32, NN64, NN32 }`. `:473`: `Integral[\I extends Integral[\I\]\]` extends `AnyIntegral` and is not listed, as the passage says. P-60 (`POSITIONS.md:59`).
-- **Rest of the paragraph:** "At load, walk checks extenders only against the clauses of the program's main component (row 551)." This is already `interpreter.md:86`.
+- **Rest of the paragraph:** "At load, walk checks extenders only against the clauses of the program's main component (R-551)." This is already `interpreter.md:86`.
 - **Verdict:** **move**, merged into `interpreter.md:61`.
 
 ### 5. L34: bodies that together cover an inherited abstract method
@@ -117,7 +117,7 @@ Judged:
 - **Fit:** Good. Walk fixers and library editors read `:88`. The checker already applies the rule.
 - **Conflicts:** none.
 - **Checked:** P-147 (`POSITIONS.md:62`), against `interpreter.md:88` as quoted.
-- **Rest of the paragraph:** row 665 (`:88`'s "without static parameters" says it), the pointer to `:88`'s limits, and row 725, which no part holds.
+- **Rest of the paragraph:** R-665 (`:88`'s "without static parameters" says it), the pointer to `:88`'s limits, and R-725, which no part holds.
 - **Verdict:** **already there: delete**, and add "(P-147), on both paths" to `interpreter.md:88`.
 
 ### 6. L36 to L41: self-typed traits
@@ -139,7 +139,7 @@ Judged:
 - **Fit:** `SKILL.md:134` already sends the algebra to `library.md`: "The algebra is self-typed traits ... `references/library.md` gives the rest". The library's `Integral`, `AdditiveGroup` and the other algebra traits are self-typed, so the library editor is the main reader. P-146 is a decision on the library: its text gains no self type, and the checker reads `self` so. A checker fixer reaches it from `compiler.md:173` and `:175`, and a walk fixer from `interpreter.md:74`, once their pointers name `library.md`.
 - **Conflicts:** none.
 - **Checked:** P-146 (`POSITIONS.md:61`). `Library/FortressLibrary.fsi:473` declares `Integral[\I extends Integral[\I\]\]`. F-225: "The checker also takes a parameter bounded by a self-typed trait that the trait extends at that parameter", the passage's second condition.
-- **Rest of the paragraph:** L41's history sentence (rows 695, 1050 and 1051, fixed), row 1070's shape and workaround, and row 1052's two sentences, false since that row was fixed (the review, section 3).
+- **Rest of the paragraph:** L41's history sentence (R-695, R-1050 and R-1051, fixed), R-1070's shape and workaround, and R-1052's two sentences, false since that row was fixed (the review, section 3).
 - **Verdict:** **move** as is, and repoint `interpreter.md:74`, `compiler.md:173` and `:175`.
 
 ### 7. L43: `self` in the checker's overloading rules
@@ -152,9 +152,9 @@ Judged:
     > Overloads: in its test of whether two domains exclude each other, the checker puts the meet of a static parameter's declared bounds in the parameter's place where the parameter is a whole parameter type, an element of a tuple or a member of an intersection or union (P-157). Inside a static argument, as `T` in `Box[\T\]`, the parameter stays.
 - **Already there:** The bounds half of the same exclusion test (P-157) is `:172`. The `self` half is not.
 - **Fit:** Exact: the same test of the same checker, from the same POSITIONS entry. The reader is a checker fixer. Walk reads `self` the same way (L43's next sentences; F-318); `interpreter.md` does not say so.
-- **Conflicts:** none. `compiler.md:173` holds row 1094, the departure from it.
+- **Conflicts:** none. `compiler.md:173` holds R-1094, the departure from it.
 - **Checked:** P-157 (`POSITIONS.md:70`): "the exclusion test reads a self-typed trait's `self` as `C[\X\] & X`". P-146 (`:61`): "The method signatures keep the plain trait type."
-- **Rest of the paragraph:** row 1094's departure and two workarounds (`compiler.md:173` holds the refusal, not the workarounds), the library's array `+` beside `AdditiveGroup`'s, walk's reading of `self`, and row 999's two cases (L45, L46).
+- **Rest of the paragraph:** R-1094's departure and two workarounds (`compiler.md:173` holds the refusal, not the workarounds), the library's array `+` beside `AdditiveGroup`'s, walk's reading of `self`, and R-999's two cases (L45, L46).
 - **Verdict:** **move**, merged into `compiler.md:172`.
 
 ### 8. L50: what is an `Index`
@@ -172,7 +172,7 @@ Judged:
 - **Fit:** Good for a library editor: `:26` is P-156's bound, and these sentences are the rest of P-156. A program that overloads over `Index` (regression quiz, question 22b) is written by a test writer, who may not load `library.md`.
 - **Conflicts:** none.
 - **Checked:** `Library/FortressLibrary.fsi:579`: `value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }`. `ZZ64` (`:649`), `NN64` (`:518`), `ZZ` (`:720`) and `NN32` (`LibraryBuiltin/FortressBuiltin.fsi:123`) do not extend `Index`. `:2334`-`2335`: `Range` `excludes { Number, String, Index }`. `:1383`-`1387`: `trait Index extends Any end`, with a comment that says the tuple rule.
-- **Rest of the paragraph:** rows 805 and 806 (L52, L53). Row 806 is already `interpreter.md:76`.
+- **Rest of the paragraph:** R-805 and R-806 (L52, L53). R-806 is already `interpreter.md:76`.
 - **Verdict:** **move** to `library.md:26`, without its numeral sentence (already L97).
 
 ### 9. L55: which tuples and lists are ordered
@@ -191,7 +191,7 @@ Judged:
 - **Fit:** Moderate. P-154 is a decision on the library's `List`, and the order of pairs and triples is the library's own declarations. The library editor is a reader. But a test or the model that compares tuples is written by any worker, who would not see it. The default it corrects, Python's order on any tuple, is common; the case is rare in this tree's work.
 - **Conflicts:** none.
 - **Checked:** `Library/FortressLibrary.fsi:2816`-`2826` declare `<`, `<=`, `>`, `>=` and `CMP` on pairs and triples, each element bounded by `StandardPartialOrder`. `Library/List.fsi:69`-`70`: `LexicographicOrder[\List[\E\],E\] where { E extends StandardTotalOrder[\E\] }`. `tests/TupleOrderUnitRefused.fss` holds walk's refusal. P-154 (`POSITIONS.md:67`) says "The tuples' own rule is not decided here."
-- **Rest of the paragraph:** rows 511 and 774.
+- **Rest of the paragraph:** R-511 and R-774.
 - **Verdict:** **move** to `library.md` as a new bullet. The weakest fit of the moves to `library.md`.
 
 ### 10. L74: the checker types a call written as an argument again
@@ -201,14 +201,14 @@ Judged:
 - **Goes to:** `compiler.md`, "The checker's gaps" (heading at `:170`), a new bullet before `:180` (the reduction without its static argument, also an inference bullet).
 - **Around it:**
   - `compiler.md:179`:
-    > a static argument written at a top-level call, against its parameter's bound (ledger row 470).
+    > a static argument written at a top-level call, against its parameter's bound (ledger R-470).
   - `compiler.md:180`:
-    > A reduction without its static argument, whose bound names its parameter, such as `SUM`: the checker reports a type error in its body as the big operator's refusal, 'is not applicable to an argument of type ()' (ledger row 1015). Write the static argument to read the body's error.
+    > A reduction without its static argument, whose bound names its parameter, such as `SUM`: the checker reports a type error in its body as the big operator's refusal, 'is not applicable to an argument of type ()' (ledger R-1015). Write the static argument to read the body's error.
 - **Already there:** no. P-51 and F-221 hold it in the record.
-- **Fit:** Weak. The reader is a checker fixer who works on inference. The heading names gaps, but most bullets open with the rule they fall short of (`:172`, `:176`, `:183`, `:184`). The default it corrects is weak: Java and Scala also type an argument against its parameter (the review); this departs from them only at an overloaded call. A program writer acts only on walk's half, row 705, a defect.
+- **Fit:** Weak. The reader is a checker fixer who works on inference. The heading names gaps, but most bullets open with the rule they fall short of (`:172`, `:176`, `:183`, `:184`). The default it corrects is weak: Java and Scala also type an argument against its parameter (the review); this departs from them only at an overloaded call. A program writer acts only on walk's half, R-705, a defect.
 - **Conflicts:** none.
 - **Checked:** `compiler_tests/InferCallArgumentContext.fss:16`: `b11(): String = takesBox64(mk())`, run by `InferCallArgumentForms.test`. P-51 (`POSITIONS.md:50`), F-221.
-- **Rest of the paragraph:** row 705 and its workaround; `interpreter.md` does not hold them.
+- **Rest of the paragraph:** R-705 and its workaround; `interpreter.md` does not hold them.
 - **Verdict:** **move** to `compiler.md` as a new bullet.
 
 ### 11. L76 to L79: the three `where` forms
@@ -230,7 +230,7 @@ Judged:
 - **Fit:** Good for a checker fixer: the three bullets are the checker's reading of the three forms. Partial for a library editor, who writes `where` clauses (`library.md:26` shows one) and does not load `compiler.md`. The mistake the passage prevents, a fourth form read as unconditional (L81; no row), is a program writer's.
 - **Conflicts:** A tension. `compiler.md:176` says that "A trait's or object's own constraint is checked where its type is used". That is a fourth form that the checker reads, beside L76's "Three `where` forms are built". P-151 (`POSITIONS.md:65`) names only the three. The merged text has to say where the fourth stands.
 - **Checked:** P-151; `Library/List.fsi:69`-`70` for L76's example; `compiler.md:176`, `:183` and `:184` as quoted.
-- **Rest of the paragraph:** L81: the fourth form read as unconditional (no row), rows 774, 777 and 867, and the code generator's silence on a declaration's own clause (no row; also `compiler.md:84`).
+- **Rest of the paragraph:** L81: the fourth form read as unconditional (no row), R-774, R-777 and R-867, and the code generator's silence on a declaration's own clause (no row; also `compiler.md:84`).
 - **Verdict:** **L78 and L79: already there, delete. L76: move**, merged into `compiler.md:176` and `:183`.
 
 ### 12. L83: sizes compared by their written form
@@ -240,12 +240,12 @@ Judged:
 - **Goes to:** `compiler.md`, "The checker's gaps" (heading at `:170`), a new "Sizes" bullet after `:184`, which already speaks of fresh sizes.
 - **Around it:**
   - `compiler.md:184`:
-    > A `comprises` clause that lists a type at a `where`-clause variable, as `NatParam comprises { N[\n\] } where [\ nat n \]` or `AnyList comprises List[\E\] where [\E\]`: at a call, the checker gives the variable a fresh size or type, equal only to itself. Where the variable is a size, a compiled call that passes a value of such a trait where a listed type is expected fails the JVM's verification (ledger row 307).
+    > A `comprises` clause that lists a type at a `where`-clause variable, as `NatParam comprises { N[\n\] } where [\ nat n \]` or `AnyList comprises List[\E\] where [\E\]`: at a call, the checker gives the variable a fresh size or type, equal only to itself. Where the variable is a size, a compiled call that passes a value of such a trait where a listed type is expected fails the JVM's verification (ledger R-307).
 - **Already there:** In part. `SKILL.md:90`: "A static argument is a type, or a size as a descriptor from `RTTIsize.of`." That is the runtime half of the first sentence. The rest is in no part.
 - **Fit:** Good for the compiled path: the checker's and the class loader's sizes. A worker who compiles the APL model program, written over sizes, loads `compiler.md`. Walk's one sentence ("Walk refuses a negative exponent.", 33 characters) would sit in a compiled part.
 - **Conflicts:** none.
 - **Checked:** The checker refuses a size outside its kind's values: "Ill-formed static argument", "out of range for a nat parameter" (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala:156`-`185`). A power of a base other than 0, 1 or -1 above the exponent 4096 is left uncomputed, and so refused (`runtimeSystem/Naming.java:1220`-`1237`, `sizeOp`). Both are revival code: neither name is at `a874948ac`; `7fd8fddc8` built them for P-55. The limit follows from the kinds: such a power is at least 2^4097, outside `NN32` and `ZZ32`. So it is not a defect. P-55 (`POSITIONS.md:54`) holds the written form and the reachable `typecase` arm.
-- **Rest of the paragraph:** row 675, the class loader's Java exception.
+- **Rest of the paragraph:** R-675, the class loader's Java exception.
 - **Verdict:** **move** to `compiler.md` as a new bullet.
 
 ### 13. L99: a numeral type, and a program's own number type
@@ -263,11 +263,11 @@ Judged:
     > `ZZ32` and numerals convert into `RR64` implicitly. `ZZ64` converts into `RR64` only explicitly, by `asFloat`.
   - `library.md:24`:
     > For arithmetic that wraps on overflow, use the wrapping operators ∔ `DOTPLUS`, ∸ `DOTMINUS` and ⨰ `DOTTIMES`.
-- **Already there:** The first two sentences, in substance: `interpreter.md:29` ("The rules refuse it, as the compiled checker does. Walk refuses it at load as a return type, a variable's, a field's or an object's value parameter's type, ...") and `compiler.md:145` (the checker's message). But `:29` is the bullet of row 1135, so the rule leaves with it when that row is fixed. `compiler.md:93` holds the compiled half of the paragraph's sentence on when the coercion runs.
+- **Already there:** The first two sentences, in substance: `interpreter.md:29` ("The rules refuse it, as the compiled checker does. Walk refuses it at load as a return type, a variable's, a field's or an object's value parameter's type, ...") and `compiler.md:145` (the checker's message). But `:29` is the bullet of R-1135, so the rule leaves with it when that row is fixed. `compiler.md:93` holds the compiled half of the paragraph's sentence on when the coercion runs.
 - **Fit:** Moderate. `SKILL.md:134` sends the number types' details to `library.md`. The library's eight types declare these same coercions (`Library/FortressLibrary.fsi:298`-`299`, `:405`-`406`), so a program's own type copies the library's form, and a library editor who adds a coercion is a reader. But the workers who most often declare an own number type are those of the number rungs, in tests (`tests/NumeralCoercionBodyWalk.fss`, `NumeralMostSpecificWalk.fss`, `NumeralStaticDesignWalk.fss` each declare `Byte`). They load `library.md` only for a library edit.
 - **Conflicts:** none with this text. `library.md:23` beside it is false today (item 14).
 - **Checked:** the `Byte` coercion of the three walk tests; the checker's message, `scala_src/typechecker/CoercionOracle.scala:232` and `compiler_tests/XXXNumeralWhereRefusedCompiled.test`; P-174 and P-176 (`POSITIONS.md:107`, `:108`).
-- **Rest of the paragraph:** when each path computes the coercion and "Each run of that place reuses it (P-176)" (the compiled half is `compiler.md:93`); the `array1` and `array2` sentence, row 729, uncited; the pointer.
+- **Rest of the paragraph:** when each path computes the coercion and "Each run of that place reuses it (P-176)" (the compiled half is `compiler.md:93`); the `array1` and `array2` sentence, R-729, uncited; the pointer.
 - **Verdict:** **the numeral type: already there, delete. The own number type: move** to `library.md` as a new bullet.
 
 ### 14. L103: conversion at a call, and promotion
@@ -289,7 +289,7 @@ Judged:
 - **Fit:** Good subject: `:23` is the library's conversions between number types, and promotion is the next step of the same rule (P-74). `SKILL.md:134` sends it there. Reader: a library editor who writes generic numeric code. A test that calls a generic at mixed widths is written by any worker.
 - **Conflicts:** Yes, in the receiving sentence. `library.md:23` says "`ZZ64` converts into `RR64` only explicitly, by `asFloat`." No library file declares `asFloat` since `dad1b1c96` (grep of `Library/*.fsi`, `*.fss` and `ProjectFortress/LibraryBuiltin/`: no hit). Each number type declares `getter asRR64()` (`Library/FortressLibrary.fsi:323`, `:414`, `:528`). The review found this word false in the orientation (L93, L112, L116), not here. Correct `:23` in the same edit.
 - **Checked:** `compiler_tests/XXXInferAmbiguousCoercion.test` ("Ambiguous coercion"); P-74 (`POSITIONS.md:91`); P-46 (`:45`) for the numeral at its default.
-- **Rest of the paragraph:** rows 387 (`interpreter.md:30`), 1083, 395 and 511.
+- **Rest of the paragraph:** R-387 (`interpreter.md:30`), 1083, 395 and 511.
 - **Verdict:** **the first sentence: already there, delete. Promotion and ambiguity: move**, merged into `library.md:23`, with its `asFloat` corrected.
 
 ### 15. L105: a numeral can run a more specific declaration
@@ -302,11 +302,11 @@ Judged:
     > A test of run-time arithmetic or concatenation needs a variable operand, not a literal, because an expression of literals alone folds before the run (`revival-changes.md`, "Numbers").
   - `SKILL.md:134`:
     > A conversion does not change which declaration runs when one already fits. A numeral is the one exception: it can run a more specific declaration that its coercion reaches.
-- **Already there:** In part. `SKILL.md:134` gives its one-line form (quoted above). `interpreter.md:27` holds walk's departure (row 1016).
+- **Already there:** In part. `SKILL.md:134` gives its one-line form (quoted above). `interpreter.md:27` holds walk's departure (R-1016).
 - **Fit:** Almost every test passes numerals to overloads over number types, on both paths, and asserts which declaration ran. The one-line form does not say when the numeral's declaration wins: strict subtypes, else the declaration that the default fits. Nor does it give the counter-example, `f(1.5)` beside `f(x: RR32)`. Those decide what a test should assert (regression quiz, question 34). `tests-writing.md` reaches the same workers, but the rule governs the library and the model too.
 - **Conflicts:** none.
 - **Checked:** `tests/NumeralMostSpecificWalk.fss`, `compiler_tests/NumeralMostSpecificCompiled.fss`; P-46 (`POSITIONS.md:45`).
-- **Rest of the paragraph:** rows 1016 (`interpreter.md:27`) and 1017.
+- **Rest of the paragraph:** R-1016 (`interpreter.md:27`) and 1017.
 - **Verdict:** **stays.** Every worker who writes a test needs it, on both paths.
 
 ### 16. L122: the reduction's unwritten static argument
@@ -339,7 +339,7 @@ Judged:
 - **Fit:** As item 16.
 - **Conflicts:** none.
 - **Checked:** F-221: the checker retries an argument only where the enclosing call is not accepted otherwise, and a big operator is an argument of `__bigOperator` once desugared.
-- **Rest of the paragraph:** rows 1008 and 1007, and walk's departures 716 and 436 (both already `library.md:25`) and 717.
+- **Rest of the paragraph:** R-1008 and R-1007, and walk's departures 716 and 436 (both already `library.md:25`) and 717.
 - **Verdict:** **move**, with item 16.
 
 ### 18. L136: a function without a return type takes the api's
@@ -349,12 +349,12 @@ Judged:
 - **Goes to:** `library.md`, "Designing a change" (heading at `:29`), `:38`, after its third sentence.
 - **Around it:**
   - `library.md:38`:
-    > In an api, declare each top-level function and each member of a trait or object at the header that the component gives it. A function's header is its name, its static parameters with their bounds, its modifiers, its `throws` clause, its parameters' modifiers and types, and its return type. A function's parameters' names and a `where` clause do not count, but each static parameter's name counts (ledger row 836). Give an object's value parameters the api's names, because they are its fields (`compiler.md`, "Traps of the compiled path").
+    > In an api, declare each top-level function and each member of a trait or object at the header that the component gives it. A function's header is its name, its static parameters with their bounds, its modifiers, its `throws` clause, its parameters' modifiers and types, and its return type. A function's parameters' names and a `where` clause do not count, but each static parameter's name counts (ledger R-836). Give an object's value parameters the api's names, because they are its fields (`compiler.md`, "Traps of the compiled path").
 - **Already there:** no. F-254 holds it in the record.
 - **Fit:** Good. The bullet is how an api's header and a component's header match, for the export check. The library's components are where a function leaves out its return type (F-254 names `BIG LEXICO`, `Library/FortressLibrary.fss:131`). A compiled program with its own api meets it too; `compiler.md:166` and `:168` hold that path's api traps.
 - **Conflicts:** none. `:38` asks the api to declare the component's header; a component that leaves out its return type takes the api's. It is the same match from the other side.
 - **Checked:** `compiler_tests/OmittedReturnTypeFromApi.test` (link, run, PASS); F-254 (`scala_src/typechecker/ApiTypeExtractor.scala:77`-`126`): "With none or several, it takes none".
-- **Rest of the paragraph:** "Write every parameter type" and row 405. The curator's answer of 2026-11-30 (`HELD.md`, 21:3x) keeps that rule until inference is built.
+- **Rest of the paragraph:** "Write every parameter type" and R-405. The curator's answer of 2026-11-30 (`HELD.md`, 21:3x) keeps that rule until inference is built.
 - **Verdict:** **move** to `library.md:38`.
 
 ## Totals
@@ -414,7 +414,7 @@ Each item there is a defect with its row and a workaround. None of the passages 
 - `interpreter.md`: 387, 416, 806, 962, 1016.
 - `compiler.md`: 307, 867, 962, 1037, 1094, 1106.
 - `library.md`: 436, 716.
-- Row 551 is in `interpreter.md:86` in substance, without its number.
+- R-551 is in `interpreter.md:86` in substance, without its number.
 
 ## Decisions
 
@@ -440,7 +440,7 @@ Each item there is a defect with its row and a workaround. None of the passages 
 
 ## Report items
 
-- **Defects.** None newly measured in the tree. In the skill: `library.md:23` says that `ZZ64` converts into `RR64` "by `asFloat`", false since `dad1b1c96` (item 14). The review did not list it, since it read only the orientation. The tension between `compiler.md:176` and L76 (item 11). Row 537 (item 1) is open and in no part of the skill.
+- **Defects.** None newly measured in the tree. In the skill: `library.md:23` says that `ZZ64` converts into `RR64` "by `asFloat`", false since `dad1b1c96` (item 14). The review did not list it, since it read only the orientation. The tension between `compiler.md:176` and L76 (item 11). R-537 (item 1) is open and in no part of the skill.
 - **Sentences of the specification made false.** None: no change to the tree.
 - **Points to report.** The brief's six points, for each passage, in items 1 to 18; the totals and the growth in "Totals".
 - **For FACTS.** None.

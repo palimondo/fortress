@@ -1,7 +1,7 @@
 # Climb batch 18, rung K: the where conditions checked where they apply
 
-- problem: rows 748, 749, 750, 753 and 771 of the gap ledger, `explorations/fortress-gap-ledger.md:211`, `:212`, `:213`, `:216`, `:225`
-- spec: `Specification/basic/trait-parameters.tex:313` ("Where Clauses"); rows 753 and 771 also rest on `Specification/basic/traits.tex`, "Trait Declarations"
+- problem: R-748, R-749, R-750, R-753 and R-771 of the gap ledger, `explorations/fortress-gap-ledger.md:211`, `:212`, `:213`, `:216`, `:225`
+- spec: `Specification/basic/trait-parameters.tex:313` ("Where Clauses"); R-753 and R-771 also rest on `Specification/basic/traits.tex`, "Trait Declarations"
 - precedent: the fold of a constraint into a declaration's arrow, `ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:189-204` at the base; the drop of a candidate whose written static argument fails its bound, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:974-978` at the base; the bound check of a trait type, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala:234-244`; the where-size inference variables of the extender check, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala:318-325` and `:420-421` at the base; the binding's bound of an opened type, `ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:867-868` and `:908-910` at the base
 - deviation: a dotted call none of whose candidates meets its where clause gets a message of its own; the precedent's drop ends in "No such method", `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:1024`
 - deviation: a constraint whose bound names the method's own static parameters or a where-clause variable is not read at a dotted call, nor at a type's use, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:973-978`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala:245-248`
@@ -14,34 +14,34 @@ Base: `db8fecd22`. Commits on `wip/rung-checker-where-checks`:
 - `abf898756`: the tests, red on the base.
 - `294a4990d`: the change, P-148's step 1.
 - `bd82e4fcc`: one more test, and the Appendix I clauses.
-- `43bca5e63`: row 777's walk test.
+- `43bca5e63`: R-777's walk test.
 - `32cf49fb6`: record.md.
 
 ## 1. What changed and why
 
 All five rows are built, in the order the section gives.
 
-- **Row 748.** `getCandidatesForMethod` (`Functionals.scala:973-1029`) now drops a candidate whose where clause constrains its trait's or object's static parameter, where the receiver's static argument breaks the constraint.
+- **R-748.** `getCandidatesForMethod` (`Functionals.scala:973-1029`) now drops a candidate whose where clause constrains its trait's or object's static parameter, where the receiver's static argument breaks the constraint.
   - The dropped candidate is not applicable, so another overload is chosen.
   - The methods come instantiated at the receiver. The argument for the trait's parameter is read off the instantiated method's self type, at the position that parameter has in its original's self type. `SelfParamDisambiguator.scala:56-81` builds both from the declaration's static parameters, in order.
   - When every candidate is dropped, the call is refused: "Method Holder[\String\].showIt is not applicable: its where clause requires String to extend Shows."
   - The fold of a functional method's lifted arrow (`STypesUtil.scala:212-221`) is kept.
   - Both callers of `getCandidatesForMethod` get the check: the subscript (`Functionals.scala:1100`) and the method invocation (`:1129`).
-- **Row 749.** `makeArrowFromFunctional` (`STypesUtil.scala:195-221`) binds the where clause's own type, `nat` and `int` variables as static parameters of the arrow, after the declared ones, so the call infers them.
+- **R-749.** `makeArrowFromFunctional` (`STypesUtil.scala:195-221`) binds the where clause's own type, `nat` and `int` variables as static parameters of the arrow, after the declared ones, so the call infers them.
   - That alone did not build the row. The arrow `[\U extends Object X[\n\], V extends Object Y[\n\], nat n\](U, V)->String` was still "not applicable to an argument of type (O, P)".
   - The cause is in the solver (`Formula.scala:644-652` at the base). It fixes `U` and `V` from their lower bounds, then finds the size constraint `O <: X[\$n\]` left over and gives up. Its own comment says so: "TODO: We can solve more constraints if we iterate 1), 2) 3) until we hit a fixed point" (`Formula.scala:578`, the team's line; `:441` at `a874948ac`).
   - `Formula.slv` now solves, once, what the type variables' solutions leave when that is sizes alone (`Formula.scala:649-656`). The retry runs only where the first attempt failed, so no call accepted before changes its solution.
   - `GenericFnWithExcludes.fss:44`, `g(O, P)` with `P` a `Y[\2\]`, stays refused: no `n` meets both constraints.
-- **Row 750.** The trait-type case of `TypeWellFormedChecker.walk` (`TypeWellFormedChecker.scala:245-275`) checks the declaration's own trait constraints on its static parameters at the type's static arguments, with the bound's message.
+- **R-750.** The trait-type case of `TypeWellFormedChecker.walk` (`TypeWellFormedChecker.scala:245-275`) checks the declaration's own trait constraints on its static parameters at the type's static arguments, with the bound's message.
   - The constructor calls `Wrap[\String\]("s")` and `Wrap("s")` (no static argument) are refused through this case, at the call's type: "Ill-formed type: Wrap[\String\] The static argument String does not satisfy the corresponding bound Shows.", at `XXXWhereConstraintTypeUseChecker.fss:14:27-42`.
   - They are not refused through the constructor's arrow, whose where clause (`STypesUtil.scala:178-181`) is not read at a call.
-- **Row 753.** `checkDeclComprises` (`TypeHierarchyChecker.scala:318-333`) gives each type where-clause variable's inference variable its bounds.
+- **R-753.** `checkDeclComprises` (`TypeHierarchyChecker.scala:318-333`) gives each type where-clause variable's inference variable its bounds.
   - The bounds are a conjunct of the formula that `comprisesContains` solves (`:422-438`), passed down through `isEligibleToExtend` and `everyKnownSubtypeListed`.
   - `object NBox[\E extends Object\](item: E) extends AnyNumBox` is refused; `NBox[\E extends Number\]` is taken.
-- **Row 771.** `whereSizes` (`TypeAnalyzer.scala:856-882`) bounds a type where-clause variable by its binding and by each trait constraint of the clause on it.
+- **R-771.** `whereSizes` (`TypeAnalyzer.scala:856-882`) bounds a type where-clause variable by its binding and by each trait constraint of the clause on it.
   - So `openWhereSizes`, unchanged, bounds the opened type by both.
-  - The extender check of row 753 reads the same bounds (`XXXComprisesWhereConstraintExtenderChecker`).
-- **Specification.** Appendix I's entry "The traits that extend a closed trait": its clauses on rows 771 and 753 are revised in the revision form, with the dates (`Specification/appendices/changes.tex:1486-1501`). The specification build ended in BUILD SUCCESSFUL twice, with no undefined reference.
+  - The extender check of R-753 reads the same bounds (`XXXComprisesWhereConstraintExtenderChecker`).
+- **Specification.** Appendix I's entry "The traits that extend a closed trait": its clauses on R-771 and R-753 are revised in the revision form, with the dates (`Specification/appendices/changes.tex:1486-1501`). The specification build ended in BUILD SUCCESSFUL twice, with no undefined reference.
 
 ## 2. The failing runs and the passing runs
 
@@ -76,7 +76,7 @@ In the same run, these were green:
 This ran on `294a4990d`, built, with the library order run.
 - The same list, as `new1`, printed ' Saw expected failure' for each new `XXX` test and 'OK' for each plain one.
 - The two `XXX` originals turned red:
-  - `XXXWhereVariableBoundCall`: 'Did not satisfy compile_err_contains'. Its compile now stops at row 701's wall: 'Don't know how to compile this kind of FnDecl'.
+  - `XXXWhereVariableBoundCall`: 'Did not satisfy compile_err_contains'. Its compile now stops at R-701's wall: 'Don't know how to compile this kind of FnDecl'.
   - `XXXOpenTypeWhereConstraintChecker`: 'Saw wrong failure'. It now typechecks.
 - The two originals were then removed, and their plain promotions kept.
 - `junit.sh new2 ... XXXComprisesWhereConstraintExtenderChecker.test` printed 'OK (1 test)'.
@@ -99,7 +99,7 @@ The first `XXX` test added, `XXXWhereBoundDottedCallChecker`, was shown red on a
 - `junit.sh reddemo ... XXXWhereBoundDottedCallChecker.test` printed 'Saw wrong failure. typecheck' and 'Tests run: 1,  Failures: 1'.
 - The file was restored, and `git status` was clean.
 
-`XXXWhereBoundDottedCallWalk` (row 777) through the harness:
+`XXXWhereBoundDottedCallWalk` (R-777) through the harness:
 
     harness-one.sh <tree>/tmp/h1 ProjectFortress/tests/XXXWhereBoundDottedCallWalk.fss ProjectFortress/tests/XXXWhereBoundDottedCallWalk.test
 
@@ -109,26 +109,26 @@ It printed 'h', ' Saw expected failure: loaded and ran, not refused at load' and
 
 The brief named the five sites by reading. `explorations/coordinator/map/spec-to-implementation.md:237` (where clauses) dates from September and names only the bindings' `NI.nyi`. Before the build, I confirmed each site by compiling the edited file into a scratch folder and running the row's test.
 
-- **Row 748.** The team's precedent, in the same function, is the drop of a candidate whose written static argument fails its bound.
+- **R-748.** The team's precedent, in the same function, is the drop of a candidate whose written static argument fails its bound.
   - It is at `Functionals.scala:974-978` at the base, through `staticInstantiationForApp` and `staticArgsMatchStaticParamsForApp` (`STypesUtil.scala:712-814` at the base).
   - It is the one such site in the file. `getCandidatesForMethod` has two callers, and both are covered.
   - The where calculus checks a method's bounds at the call (`Specification/appendices/calculi/where/static.tex:287-324`, the invocation rule). So the check is at the candidates, before applicability.
-- **Row 749.** Rung L's fold (`STypesUtil.scala:189-204` at the base) is the precedent.
+- **R-749.** Rung L's fold (`STypesUtil.scala:189-204` at the base) is the precedent.
   - The where variables' static parameters are made as `KindEnv.extractNodeBindings` makes them (`KindEnv.scala:145-158`).
   - The solver's retry follows the team's TODO (`Formula.scala:578`).
-- **Row 750.** The precedent is the bound check in the same case (`TypeWellFormedChecker.scala:234-244`), the one such site in the file. Its message is reused, since P-151 reads a constraint as a bound.
-- **Rows 753 and 771.** The precedents are rung A's where-size inference variables (`TypeHierarchyChecker.scala:318-325` at the base) and its `openWhereSizes` (`TypeAnalyzer.scala:901-916`).
+- **R-750.** The precedent is the bound check in the same case (`TypeWellFormedChecker.scala:234-244`), the one such site in the file. Its message is reused, since P-151 reads a constraint as a bound.
+- **R-753 and R-771.** The precedents are rung A's where-size inference variables (`TypeHierarchyChecker.scala:318-325` at the base) and its `openWhereSizes` (`TypeAnalyzer.scala:901-916`).
   - `comprisesContains` has three callers in the file (`:94`, `:390`, `:414`). The two in the extender check get the bounds. The object-expression check reads opened types, which `openWhereSizes` already bounds.
   - `whereSizes` has four callers (`TypeAnalyzer.scala:887`, `:896`, `:907`, `TypeHierarchyChecker.scala:321`). Each reads the new bound.
 
 ## 4. What the specification settles
 
-- **Rows 748, 749 and 750.** A constraint holds for the declaration and bounds the variable it names (`Specification/basic/trait-parameters.tex`, "Where Clauses"). The where calculus:
+- **R-748, R-749 and R-750.** A constraint holds for the declaration and bounds the variable it names (`Specification/basic/trait-parameters.tex`, "Where Clauses"). The where calculus:
   - checks a method's bounds at a dotted call (`static.tex:287-324`, the invocation rule);
   - asks for witnesses of the where-clause variables (`static.tex:241-257`, validWitness);
   - reads a type as well-formed where its arguments meet the declaration's bounds at some witnesses (`static.tex:399-410`).
-- **Rows 753 and 771.** A comprises clause lists a type at every value of its where-clause variable, and an extender is a subtype of a listed type (`Specification/basic/traits.tex`, "Trait Declarations").
-- **Row 776.** How many times, and where, a checker reports one ill-formed type: the specification is silent.
+- **R-753 and R-771.** A comprises clause lists a type at every value of its where-clause variable, and an extender is a subtype of a listed type (`Specification/basic/traits.tex`, "Trait Declarations").
+- **R-776.** How many times, and where, a checker reports one ill-formed type: the specification is silent.
 
 No normative sentence changes.
 
@@ -141,8 +141,8 @@ No normative sentence changes.
 | `probe/ConstraintExtender.fss`, an extender outside a where constraint | accepted | 'Invalid comprises clause: AnyBox ...' |
 | `probe/WhereVarNoValue.fss`, `g(O, P)` with `P` a `Y[\2\]`, and `h(O)` | both refused ('has 2 errors') | `g` refused, `h` accepted ('has 1 error') |
 | `probe/WhereVarNoValue.fss` under walk | prints `OPO` | (walk unchanged) |
-| `probe/WalkDottedWhere.fss` under walk, `Holder[\String\]("s").showIt()` | prints `h` | (walk unchanged; row 777) |
-| `probe/NestedBoundCall.fss`, the judge's nested call | 'has 2 errors': `:11:36-46`, the inner call of `both`, and `single`'s call | (the error places are unchanged; row 776) |
+| `probe/WalkDottedWhere.fss` under walk, `Holder[\String\]("s").showIt()` | prints `h` | (walk unchanged; R-777) |
+| `probe/NestedBoundCall.fss`, the judge's nested call | 'has 2 errors': `:11:36-46`, the inner call of `both`, and `single`'s call | (the error places are unchanged; R-776) |
 | the ladder subset's nine moved files, `typecheck` | the same first error as new, for each | the same as old |
 
 The probes are scratch, under the tree's `tmp/rung-checker-where-checks/probe/`.
@@ -217,10 +217,10 @@ No other sentence of `Specification/` is made false. I searched `Specification/`
 
 Made false outside the specification, for the gather and the skill writer:
 
-- **F-250:** "Four holes remain: a method's condition on its trait's parameter is not checked at a dotted call (row 748), ...; a trait's or object's own constraint is not checked where its type is used (row 750); ...; and a constraint whose bound names a `where`-clause variable refuses every call (row 749, `XXXWhereVariableBoundCall`)." Three of the four are now built; row 470's stays.
-- **F-244:** "A method's constraint on its trait's parameter bounds that parameter inside the method and is not checked at a dotted call (row 748; F-250)" and "The built forms' other departures are rows 749 to 753 and 771."
+- **F-250:** "Four holes remain: a method's condition on its trait's parameter is not checked at a dotted call (R-748), ...; a trait's or object's own constraint is not checked where its type is used (R-750); ...; and a constraint whose bound names a `where`-clause variable refuses every call (R-749, `XXXWhereVariableBoundCall`)." Three of the four are now built; R-470's stays.
+- **F-244:** "A method's constraint on its trait's parameter bounds that parameter inside the method and is not checked at a dotted call (R-748; F-250)" and "The built forms' other departures are R-749, R-750, R-751, R-752, R-753 and R-771."
 - **F-251:** "bounded as the binding is": the opened type is now also bounded by the clause's constraints.
-- **The skill's revival-changes part:** `.claude/skills/fortress-repo/references/revival-changes.md:189-193` ("Four cases are not built yet") and `:220` ("the checker and walk read the extenders at every type of a bounded variable (ledger rows 753 and 754)").
+- **The skill's revival-changes part:** `.claude/skills/fortress-repo/references/revival-changes.md:189-193` ("Four cases are not built yet") and `:220` ("the checker and walk read the extenders at every type of a bounded variable (ledger R-753 and R-754)").
 
 ## 8. Points to report
 
@@ -233,7 +233,7 @@ Made false outside the specification, for the gather and the skill writer:
 - **Count runs:** base 75.1 s, change 77.0 s, no pass run.
 - **Tests promoted:** `XXXWhereVariableBoundCall` became `WhereVariableBoundCallChecker` (`typecheck`), and `XXXOpenTypeWhereConstraintChecker` became `OpenTypeWhereConstraintChecker` (`typecheck`). None rekeyed.
 - **The team test `GenericFnWithExcludes.fss:44`,** `g(O,P)` with `P` a `Y[\2\]`: the compiled checker still refuses it, as the text does, since no `n` meets both constraints; its message now names `nat n` in the arrow. Walk runs it, and the test expects it to run (`:45`).
-- **The judge's nested call reproduced (§5):** row 776.
+- **The judge's nested call reproduced (§5):** R-776.
 - **Sentences made false:** §7. The Appendix I clauses edited are `changes.tex:1489-1501`.
 - **Edits beyond the five named checker files and declarations:**
   - a sixth checker file, `Formula.scala` (`slv`, `:649-656`);
@@ -242,7 +242,7 @@ Made false outside the specification, for the gather and the skill writer:
 
 ## 9. Decisions
 
-1. **Row 748's check filters the candidates in `getCandidatesForMethod`.** Evidence: the precedent at `Functionals.scala:974-978`; the brief's site. Not taken:
+1. **R-748's check filters the candidates in `getCandidatesForMethod`.** Evidence: the precedent at `Functionals.scala:974-978`; the brief's site. Not taken:
    - a field on `PreAppCandidate` that `checkApplicable` reads. It would print the call's arrow as "not applicable to an argument of type ()", naming no constraint, and it would change a declaration of `STypesUtil` that the brief does not name;
    - lifting the trait's parameter into the dotted method's arrow, as a functional method's is. The method arrives instantiated, and the code generator reads the arrow's static parameters;
    - a check of the chosen candidate only. It would not pass over a candidate for another overload.
@@ -253,21 +253,21 @@ Made false outside the specification, for the gather and the skill writer:
    - the analyzer's ancestors of the receiver, a second search for what the instantiation already did;
    - re-running the instantiation's replacer, which `instantiateMethodApart` (`STypesUtil.scala:1854`) does not keep.
 4. **A constraint whose bound names the method's own static parameters or a where-clause variable is not read at a dotted call or at a type's use.** Evidence: P-151 builds the forms the team wrote, and the library's one method condition, `T extends StandardMax[\T\]`, names neither. Not taken: checking such a constraint by inference at the candidate.
-5. **The where-clause variables become unlifted static parameters, after the declared ones, made only when the clause has a trait constraint.** A call that writes its static arguments clears these variables along with the declared parameters (row 470's territory). Not taken:
+5. **The where-clause variables become unlifted static parameters, after the declared ones, made only when the clause has a trait constraint.** A call that writes its static arguments clears these variables along with the declared parameters (R-470's territory). Not taken:
    - lifted parameters, which `inferLiftedStaticParams` infers only for a method (`STypesUtil.scala:1089-1093`);
    - making them for every clause with bindings. A variable named only in a parameter type would then change inference beyond the row.
 6. **The size that the type variables leave is solved in `Formula.slv`, once.** Evidence: the quick-loop run of the arrow change alone still printed 'is not applicable to an argument of type (O, P)'. Not taken:
-   - stopping row 749 at the solver, with a note;
+   - stopping R-749 at the solver, with a note;
    - a retry in `inferStaticParamsHelper` (`STypesUtil.scala:1014`), which sees only the solver's failure;
    - iterating to a fixed point, whose termination the team's TODO warns about.
-7. **Row 750 goes through the call's type, not the constructor's arrow.** Evidence: `XXXWhereConstraintTypeUseChecker` reports the call at `:14:27-42` as an ill-formed type; `probe/WrapInferred.fss` does the same. Not taken: folding the constructor's where clause into its arrow as well.
-8. **Row 753 carries the bound as a conjunct of the solved formula.** Not taken:
+7. **R-750 goes through the call's type, not the constructor's arrow.** Evidence: `XXXWhereConstraintTypeUseChecker` reports the call at `:14:27-42` as an ill-formed type; `probe/WrapInferred.fss` does the same. Not taken: folding the constructor's where clause into its arrow as well.
+8. **R-753 carries the bound as a conjunct of the solved formula.** Not taken:
    - a check of the solution after solving, which would repeat `comprisesContains` inside `checkDeclComprises`;
    - an opened variable in place of the inference variable. An opened variable equals only itself, so no extender would be listed.
 9. **No second-pass edit.** compiler.md, "The checker's time", step 3: where the profile shows no gain, say so. The profile (§6) shows no sample in the code this rung added. The one share above 1 % in its declarations is the bound check that was already there; a memo of it would give about 2 % at most, under the difference between two runs, at the cost of a memo and its audit. Not taken:
    - that memo;
    - one `makeArrowFromFunctional` call per candidate instead of two (0.80 %).
-10. **Row 776's home is 3:** a test that asserts today's placement, and a row. The specification says nothing of how often a checker reports one error. Not taken: the row alone.
+10. **R-776's home is 3:** a test that asserts today's placement, and a row. The specification says nothing of how often a checker reports one error. Not taken: the row alone.
 11. **The promotions ran in both orders, the brief's and tests-writing.md's.** Before the originals were removed:
     - the `XXX` originals ran on the base (green) and on the change (red);
     - their plain-named copies ran on the base (red) and on the change (green).
@@ -278,15 +278,15 @@ No decision of the curator covers 1 to 11 beyond P-151 and P-148.
 
 | defect | home | where |
 |---|---|---|
-| row 748 | 1, repaired | `XXXWhereBoundDottedCallChecker`, `WhereBoundDottedCallChecker` |
-| row 749 | 1, repaired | `WhereVariableBoundCallChecker` |
-| row 750 | 1, repaired | `XXXWhereConstraintTypeUseChecker`, `XXXWhereConstraintExtendsChecker` |
-| row 753 | 1, repaired | `XXXComprisesWhereBoundExtenderChecker`, `ComprisesWhereBoundExtenderChecker` |
-| row 771 | 1, repaired | `OpenTypeWhereConstraintChecker`, `XXXComprisesWhereConstraintExtenderChecker` |
-| Row 776, the outer of two nested calls is not reported | 3: the specification is silent on placement | `XXXStaticArgBoundNestedCall`, and the row |
-| Row 777, walk runs a dotted call that breaks a method's where condition | 2: the specification settles it | `ProjectFortress/tests/XXXWhereBoundDottedCallWalk.fss` and `.test`, and the row |
+| R-748 | 1, repaired | `XXXWhereBoundDottedCallChecker`, `WhereBoundDottedCallChecker` |
+| R-749 | 1, repaired | `WhereVariableBoundCallChecker` |
+| R-750 | 1, repaired | `XXXWhereConstraintTypeUseChecker`, `XXXWhereConstraintExtendsChecker` |
+| R-753 | 1, repaired | `XXXComprisesWhereBoundExtenderChecker`, `ComprisesWhereBoundExtenderChecker` |
+| R-771 | 1, repaired | `OpenTypeWhereConstraintChecker`, `XXXComprisesWhereConstraintExtenderChecker` |
+| R-776, the outer of two nested calls is not reported | 3: the specification is silent on placement | `XXXStaticArgBoundNestedCall`, and the row |
+| R-777, walk runs a dotted call that breaks a method's where condition | 2: the specification settles it | `ProjectFortress/tests/XXXWhereBoundDottedCallWalk.fss` and `.test`, and the row |
 
-Walk's run of a `g(O, P)` that no `n` meets is already in row 749's notes ("Walk runs both").
+Walk's run of a `g(O, P)` that no `n` meets is already in R-749's notes ("Walk runs both").
 
 ## 11. Commands worked out
 

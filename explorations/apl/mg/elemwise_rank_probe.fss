@@ -1,8 +1,8 @@
 (* elemwise_rank_probe -- the other way to say it: no index-generic declaration
    at all, one declaration per rank with SHARED nats, Vector, Matrix and Array3
-   excluding each other by rank (ledger row 214).  If this is accepted, the
+   excluding each other by rank (ledger R-214).  If this is accepted, the
    elementwise product can carry its shape agreement at the price of three
-   declarations per operator instead of one.  Run cold (row 98). *)
+   declarations per operator instead of one.  Run cold (R-98). *)
 component elemwise_rank_probe
 export Executable
 

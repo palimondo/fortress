@@ -29,9 +29,9 @@ A pattern across the entries: paths are written in two ways. Most are relative t
 **Established:** At the most recent landed gate, the distance is 5 and the checker count is 3.
 - *Distance:* the compiled checker's distinct errors over the interpreter's library, meaning its twelve apis and their twelve components. Every stage of each unit runs whatever the earlier stages reported, and each error gets a root-cause class (F-54). The five errors are:
   1. one export error, where the `FortressLibrary` component does not match its api (class X1);
-  2. and 3. two `BIG MIN` sites under ledger row 731 (class BR);
-  4. a row-731 site at `List.fss:146` (class OT);
-  5. the "fused arm" of `__bigOperator2` (class OT). `__bigOperator2` is the library's function for two nested big operators, and no desugaring calls it. Its `typecase` arm returns an `I0` where an `O0` is declared (row 632; PLAN, "Pavol's answers, in the order they are needed", item 46; review-queue item 40).
+  2. and 3. two `BIG MIN` sites under ledger R-731 (class BR);
+  4. a R-731 site at `List.fss:146` (class OT);
+  5. the "fused arm" of `__bigOperator2` (class OT). `__bigOperator2` is the library's function for two nested big operators, and no desugaring calls it. Its `typecase` arm returns an `I0` where an `O0` is declared (R-632; PLAN, "Pavol's answers, in the order they are needed", item 46; review-queue item 40).
 - *Checker count:* covers only the `FortressLibrary` component and the apis it imports, and each unit stops at its first failing stage. Nothing crashes (F-233), so the 3 are that component's type errors: the fused arm and the two `BIG MIN` sites. Every api counts 0.
 
 **Conditions:** These values hold at the last landed gate. A rise in either number is reported but does not turn a gate red by itself. The count stage can still turn the gate red on the faults F-66 lists, such as a crash that no rung declared (P-39).
@@ -45,9 +45,9 @@ A pattern across the entries: paths are written in two ways. Most are relative t
 **Evidence:** The landed gate tables named above. The entry names no test, and none is expected for a gate measurement.
 
 **Could not resolve:**
-- "two `BIG MIN` sites of row 731": I could not tell whether these are places inside `BIG MIN`'s own body or call sites of `BIG MIN`. F-54 defines BR as "a big operator's body", which suggests the body, but the entry never says so. Unclear wording.
-- Why the row-731 site at `List.fss:146` is OT and not BR, when the other row-731 sites are BR. My guess is that BR covers only errors inside a big operator's own body, and `List.fss:146` is an ordinary body. The entry does not say. Unclear wording.
-- The OT clause is a comma list inside a comma list: "and in class OT, the other body errors, row 731's site at `List.fss:146` and the fused arm of `__bigOperator2`, the library's function for ..., which no desugaring calls: its `typecase` arm ...". I had to count to five to be sure that "the other body errors" labels OT and is not a sixth item. Unclear wording.
+- "two `BIG MIN` sites of R-731": I could not tell whether these are places inside `BIG MIN`'s own body or call sites of `BIG MIN`. F-54 defines BR as "a big operator's body", which suggests the body, but the entry never says so. Unclear wording.
+- Why the R-731 site at `List.fss:146` is OT and not BR, when the other row-731 sites are BR. My guess is that BR covers only errors inside a big operator's own body, and `List.fss:146` is an ordinary body. The entry does not say. Unclear wording.
+- The OT clause is a comma list inside a comma list: "and in class OT, the other body errors, R-731's site at `List.fss:146` and the fused arm of `__bigOperator2`, the library's function for ..., which no desugaring calls: its `typecase` arm ...". I had to count to five to be sure that "the other body errors" labels OT and is not a sixth item. Unclear wording.
 - "fused arm": not defined. I take it to be the `typecase` arm that handles the two nested operators fused into one, but that is a guess. The term is local, not in the skill. Unclear wording.
 - `I0` and `O0`: presumably `__bigOperator2`'s static parameters (input and output?). They are not explained, but the point, that the arm returns the wrong type, still comes through.
 - "Nothing crashes now (F-233), so its 3 are ...": the "so" implies that a crash would change which errors are counted, but the entry does not say how. Unclear wording, minor.
@@ -84,8 +84,8 @@ A pattern across the entries: paths are written in two ways. Most are relative t
 ## F-55 "Static arguments are inferred with coercion on both paths"
 
 **Established:** Both paths let coercion take part when they infer a call's static arguments. The compiled checker works from the arguments' static types and the expected type. Walk works from the arguments' run-time types. So a call whose arguments have different widths infers the narrowest type that all of its arguments convert into, as P-74 decides.
-- Under walk, a typed binding converts the call's result after the call, and has no effect on the call's static arguments. In `a: BoxK[\ZZ64\] = wrapK(3)`, walk infers `T` from `3` as `Int` and then refuses the binding, because no coercion converts a `BoxK[\Int\]` (row 510).
-- On the compiled path, a static parameter with no written bound is bounded by `Object`, not `Any` (row 412). So a parameter that nothing fixes becomes `Object` there (F-78).
+- Under walk, a typed binding converts the call's result after the call, and has no effect on the call's static arguments. In `a: BoxK[\ZZ64\] = wrapK(3)`, walk infers `T` from `3` as `Int` and then refuses the binding, because no coercion converts a `BoxK[\Int\]` (R-510).
+- On the compiled path, a static parameter with no written bound is bounded by `Object`, not `Any` (R-412). So a parameter that nothing fixes becomes `Object` there (F-78).
 
 **Conditions:** F-73 gives the checker's exact rule, F-137 walk's, and F-87 the places where the checker has an expected type. Walk's typed-binding limit is about calls. The skill says separately that walk does use the declared type for reductions and comprehensions.
 
@@ -126,9 +126,9 @@ A pattern across the entries: paths are written in two ways. Most are relative t
   - Walk gives an integer numeral `ZZ32`, `ZZ64` or `ZZ` by its size, and prints these as `Int`, `Long` and `BigNum`.
 - *Behaviours:*
   - With `T extends Integral[\T\]`, `x + 1` fails the checker but runs under walk. No coercion from a numeral into an arbitrary such `T` can be declared, because a generic coercion is refused as a cyclic hierarchy.
-  - A numeral bound to `NN32` or `NN64` fails under walk, and `1.5` bound to `RR32` fails on both paths (row 454).
-  - Neither path refuses an out-of-range numeral statically. A compiled run raises `Not in range for ZZ32` at run time. Walk refuses the numeral when it runs, at the typed binding that it does not fit (row 325).
-  - Walk, against the specification, refuses a numeral beyond `ZZ32`'s range bound to `RR64`, which should hold the float (row 443).
+  - A numeral bound to `NN32` or `NN64` fails under walk, and `1.5` bound to `RR32` fails on both paths (R-454).
+  - Neither path refuses an out-of-range numeral statically. A compiled run raises `Not in range for ZZ32` at run time. Walk refuses the numeral when it runs, at the typed binding that it does not fit (R-325).
+  - Walk, against the specification, refuses a numeral beyond `ZZ32`'s range bound to `RR64`, which should hold the float (R-443).
 
 **Conditions:** The checker's typing depends on which builtin library is in scope. Part of the evidence was measured before "the numeral switch" (F-79). The claim about `x.zero` comes from reading the code, not from a measurement.
 
@@ -137,7 +137,7 @@ A pattern across the entries: paths are written in two ways. Most are relative t
 - Under walk, convert explicitly for `NN32`, `NN64` and `RR32` (for example `unsigned(5)`, as `tests-writing.md` says).
 - Do not expect a compile-time error for an out-of-range numeral.
 
-**Evidence:** Detail: `perf-probes/prelude/distance-triage.md` section 2.3; `reviews/numerics-plan-coordinator/evidence-B.md` sections 3.1, 4.1 and 6.2; ledger rows 454, 325 and 443. No gated test is named for any part of the entry, and none of it gives a command and its output in place of a test.
+**Evidence:** Detail: `perf-probes/prelude/distance-triage.md` section 2.3; `reviews/numerics-plan-coordinator/evidence-B.md` sections 3.1, 4.1 and 6.2; ledger R-454, R-325 and R-443. No gated test is named for any part of the entry, and none of it gives a command and its output in place of a test.
 
 **Could not resolve:**
 - "measured before the numeral switch (F-79)": the entry does not say what the switch changed, or which of its claims the earlier measurement supports. If the switch is what made numerals `IntLiteral`/`FloatLiteral` in the checker, then the checker-side claims may not have been re-measured since: `x + 1` failing, `1.5` to `RR32` failing on both paths, and the compiled `Not in range` raise. I cannot tell which claims are current measurements and which are carried over. Unclear wording, and it matters for trusting the entry.
@@ -152,7 +152,7 @@ A pattern across the entries: paths are written in two ways. Most are relative t
 
 **Established:** On an earlier library, the compiled checker reported 26 errors in C4's own code, and none of them came from a numeral's type:
 - 15 arrays without sizes (`Array[\RR64,ZZ32\]` where the library wants `Vector`, `Matrix` or `Array3`);
-- 5 numeral powers such as `10.0^(-5)`, refused as ambiguous because each of two `^` declarations needed the integer converted (row 533);
+- 5 numeral powers such as `10.0^(-5)`, refused as ambiguous because each of two `^` declarations needed the integer converted (R-533);
 - 6 small slips.
 
 On a copy patched with "decision D's" diff, which gives the model's arrays sizes, 14 errors remained:
@@ -165,7 +165,7 @@ Since that measurement:
 - The 17 vector and matrix operators no longer have unused sizes (F-35). So, by reading, the 3 `DOT` refusals should be gone.
 - `MultiplicativeRing`'s `^` takes an `AnyIntegral` exponent, and `RR64` declares `^(self, b:AnyIntegral)` next to `^(self, b:RR64)` (`Library/FortressLibrary.fsi:283`, `:365-366`). Nobody has measured whether the powers still tie, or between which two declarations.
 
-**Conditions:** The counts are from an earlier library, and each is a lower bound, because the checker stops a block at its first failing statement (row 474). Decision D's diff is not applied until PLAN's phase 5 (P-87).
+**Conditions:** The counts are from an earlier library, and each is a lower bound, because the checker stops a block at its first failing statement (R-474). Decision D's diff is not applied until PLAN's phase 5 (P-87).
 
 **Consequence:** The current C4 error count is not known. A worker must re-measure it, and should expect more errors than counted, and possibly a different picture for the powers. A worker must not apply the array-sizing diff before phase 5.
 
@@ -183,7 +183,7 @@ Since that measurement:
 
 **Established:**
 - *Identity:* `SUM` and `PROD` compute their identity (zero or one) from their static argument, by a witness `typecase`. This is the built form of P-78.
-- *Compiled checker:* it takes the element type neither from the generator clauses nor from a declared type that receives the value (row 731). So when a generic big operator's bound names its own parameter (`SUM`, `PROD`, `BIG MAX`, `BIG MIN`), a call without a written static argument has no instance at its bound, and the checker refuses it. A big operator whose bound is plain takes that bound, or the reduction's expected type where the bound does not fit (F-221).
+- *Compiled checker:* it takes the element type neither from the generator clauses nor from a declared type that receives the value (R-731). So when a generic big operator's bound names its own parameter (`SUM`, `PROD`, `BIG MAX`, `BIG MIN`), a call without a written static argument has no instance at its bound, and the checker refuses it. A big operator whose bound is plain takes that bound, or the reduction's expected type where the bound does not fit (F-221).
 - *Walk:* runs such a call. It instantiates the operator at the type declared for the value, or else at the join of the elements' types. It leaves the parameter open only when it has neither (F-228, F-143).
 - *What needs no argument:* C4 writes the static argument, as the team's tests do (`SUM[\ZZ32\][j <- 0#i] matCount(j)`). `SUM e` over a collection, and `x DOT y`, need no static argument (P-78).
 
@@ -191,7 +191,7 @@ Since that measurement:
 
 **Consequence:** In any program meant for the compiled path, write the static argument on every `SUM`, `PROD`, `BIG MAX` or `BIG MIN` that has generator clauses, even when a declared type receives the value.
 
-**Evidence:** Gated by `compiler_tests/WitnessIdentityRungG` and `InferBigOperatorUnwritten`, for the witness and for a plain bound. The refusal itself is row 731's, and no test pins it. Detail: `reviews/sum-replacement-judgement.md` section 5, Table 2, measured before P-48. Row 731 gives the current mechanism.
+**Evidence:** Gated by `compiler_tests/WitnessIdentityRungG` and `InferBigOperatorUnwritten`, for the witness and for a plain bound. The refusal itself is R-731's, and no test pins it. Detail: `reviews/sum-replacement-judgement.md` section 5, Table 2, measured before P-48. R-731 gives the current mechanism.
 
 **Could not resolve:**
 - "in every clause form": two readings.
@@ -203,7 +203,7 @@ Since that measurement:
 - The body is not covered. `references/library.md` says to write the static argument "if the generators and the body do not fix the element type". That implies a body that fixes the type is enough. This entry says the checker needs the argument "in every clause form" and mentions only the clauses and a declared type. I cannot tell whether a body of known type is enough for the compiled checker. This is a tension between the entry and the skill, from unclear wording.
 - "It builds P-78": "It" has no clear antecedent. Probably "this identity mechanism". Unclear wording, minor.
 - "a generic big operator whose bound names its parameter": I read this as an F-bounded parameter, such as `T extends AdditiveGroup[\T\]`, which the skill's "a bound that names the parameter itself" supports. Clear enough.
-- "measured before P-48": I do not know what P-48 changed, so I cannot tell which parts of Table 2 are stale. The entry says that row 731 has today's mechanism, which helps. Missing information.
+- "measured before P-48": I do not know what P-48 changed, so I cannot tell which parts of Table 2 are stale. The entry says that R-731 has today's mechanism, which helps. Missing information.
 - `InferBigOperatorUnwritten`: no folder is given. I assume `compiler_tests/`, like the other test named with it.
 
 ---

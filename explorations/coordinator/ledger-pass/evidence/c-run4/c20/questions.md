@@ -1,6 +1,6 @@
 # Questions for the prober, chunk c20
 
-## Row 547: does the compiled checker's verdict on SkFnBetween still depend on what the same JVM compiled before it?
+## R-547: does the compiled checker's verdict on SkFnBetween still depend on what the same JVM compiled before it?
 
 The row's program has no file in the tree, and its reproducer is the harness script, not a test. Since the row was written the checker's memos changed (`ee6bfcb8d`, `3c67d5204`), so only a run tells whether the order dependence stands.
 
@@ -47,7 +47,7 @@ Outcomes:
 - Refused in both runs: the order dependence is gone; close the row with `none` as test, the reason "two runs at c124c6b65 refuse SkFnBetween alone and after CoverageReturnGood", unless a commit since `ae4f8e38a` can be named for it (the memo commits above are the candidates).
 - Accepted in both runs: the order dependence is gone and the checker accepts a family that the Meet Rule refuses; rewrite the row as that defect, beside `XXXFunctionalMethodMeetBetweenTraits` (which asserts the refusal of the same shape over `ZZ32`).
 
-## Row 555: what does walk do now with the F-bounded form?
+## R-555: what does walk do now with the F-bounded form?
 
 The row has no reproducer; its one run is `RpFJoin` in `explorations/compile-ladder/rung-walk-instance/REPORT.md` section 12, before the walk inference commits `9879d4386`, `743eb5286` and `5262a2412`. Note too that `Apple` here extends both `Cmp[\Red\]` and `Cmp[\Round\]`, two instantiations of one generic trait, which Fortress forbids; the run should show whether walk refuses that at load.
 

@@ -21,7 +21,7 @@ How I counted: I judged each entry from its text in `POSITIONS.md` alone. A shor
 - P-29: actionable. "no performance decision of any kind... until microGPT runs compiled"; the gate "compiles them and records the phase".
 - P-30: actionable. The check "runs in under a minute"; "The full check programs run only when asked".
 - P-32: actionable. Sets the map's depth, "down to where the design intent is written". Not actionable also fair: it describes an artifact.
-- P-33: partly. Actionable: phases "approved with their workers"; "row 41... joins the switch-over's design". "Phases 1 and 2 are landed" is state.
+- P-33: partly. Actionable: phases "approved with their workers"; "R-41... joins the switch-over's design". "Phases 1 and 2 are landed" is state.
 - P-37: actionable. "no declaration goes into it"; files "deleted at the switch-over with their tests kept"; "not a question to ask again".
 - P-38: actionable. The defects "are not repaired: they go with it". Orders the switch-over's respellings and promotions.
 - P-39: actionable. The count is "measured in every gate and never turns the gate red"; the distance is "a report-only stage".
@@ -35,11 +35,11 @@ How I counted: I judged each entry from its text in `POSITIONS.md` alone. A shor
 - P-47: actionable. "Each integer type declares its own `MIN`, `MAX` and `MINMAX`", and names the open `NN32` half.
 - P-48: partly. Actionable: "takes its bound, never `Bottom`"; "The library keeps the team's unbounded declarations". "He ranks the team's later work" restates P-26.
 - P-49: actionable. Fixes the checker's order: "without the expected type first, and with coercion only after".
-- P-50: actionable. "takes the expected type of the whole `label`"; row 642 is `CONTESTED` "only because the ledger's tool cannot close it".
+- P-50: actionable. "takes the expected type of the whole `label`"; R-642 is `CONTESTED` "only because the ledger's tool cannot close it".
 - P-51: partly. Actionable: the retry rule; "The trigger is wide". "Its probe moves no error" and "Its rung promotes" narrate a landed rung.
 - P-52: actionable. Settles the semantics: containment "corner by corner", by `PCMP`, "not by the tuple order".
 - P-53: actionable. Settles the answer: "they return `Just` of the first and of the last character".
-- P-54: actionable. "keep `ZZ` and raise at +∞, −∞ and 0/0"; the paragraph "is revised"; a later rung follows row 330.
+- P-54: actionable. "keep `ZZ` and raise at +∞, −∞ and 0/0"; the paragraph "is revised"; a later rung follows R-330.
 - P-55: actionable. Size arithmetic is "compared by its written form"; forks 3 and 2 "stand at defaults while his answers are pending".
 - P-56: actionable. "`TrivialOpenRange` stays `OpenRange[\Any\]`"; the methods "are `fail` bodies"; "Way (c)... is not taken".
 - P-57: actionable. Fixes the overload's domain, "declared over `TotalComparison`". Not actionable also fair: "Nothing calls `isLeftZero`", and it is built.

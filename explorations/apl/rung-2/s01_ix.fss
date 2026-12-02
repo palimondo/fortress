@@ -3,14 +3,14 @@
 
    (a) is a library array reached through a Vector/Matrix PARAMETER mutable?
        If it is, APL's v[3] ← ¯1 is an in-place put and needs no cell and no
-       rebinding (which rung 2b found impossible anyway, gap row 29).
+       rebinding (which rung 2b found impossible anyway, gap R-29).
    (b) does overloading on the INDEX's rank work -- f(v, i: RR64) beside
        f(v, i: Vector) -- so that "index by a scalar lowers the rank, index by a
        vector keeps it" is dispatch and not a run-time shape test?
    (c) is the library's own row view m[1,:] usable as an APL row?  (merged
-       ledger row 54 says it extends Array1 and never Vector; asked again here
+       ledger R-54 says it extends Array1 and never Vector; asked again here
        over a RUNTIME-sized matrix.)
-   (d) can a user object recover the view AND the algebra (ledger row 55) when
+   (d) can a user object recover the view AND the algebra (ledger R-55) when
        its nat parameters must be INFERRED from a runtime-built matrix? *)
 component s01_ix
 import AplCore.{...}

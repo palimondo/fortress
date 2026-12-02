@@ -1,12 +1,12 @@
-<!-- The audit of phase 3's zero for the curator: whether climb batch 22's distance 0 and checker count 0 (F-53) are correct, what the two stages see and leave unseen, every library change made since `sealed-tree` to clear a checker error sorted into four kinds, and the debt that goes into phase 4. Written 2026-10-24 by an Opus audit worker against `main` at `30373c041` (`ef103a417` by the end, record commits only: `git diff --stat 2bff2fe23 ef103a417 -- Library ProjectFortress build.xml bin Specification` is empty, so the code is climb batch 22's landing). I read the main tree only. I measured in one worktree, `/home/user/fortress-zaudit`, seeded detached from `/home/user/fortress-base23` (`e0ec620a9`, whose code is `main`'s), and removed it after. The measurements: the stock distance stage, and copies of it with one shadow class each, compiled into a scratch folder ahead of the build: an instrument for row 470, two for row 782, the planner's `export-check-alt4i.patch` for row 816, a reversed component order, the `compile` setting, other target lists, and `-order full` for code generation. Also two small compiled programs and two walk programs. Machine: nproc 4, Intel Xeon @ 2.10 GHz, openjdk 25.0.4.1, `FORTRESS_THREADS=1`. Up to two stage runs went side by side, so I give no timing. I changed nothing in the main tree or the base build and committed nothing. -->
+<!-- The audit of phase 3's zero for the curator: whether climb batch 22's distance 0 and checker count 0 (F-53) are correct, what the two stages see and leave unseen, every library change made since `sealed-tree` to clear a checker error sorted into four kinds, and the debt that goes into phase 4. Written 2026-10-24 by an Opus audit worker against `main` at `30373c041` (`ef103a417` by the end, record commits only: `git diff --stat 2bff2fe23 ef103a417 -- Library ProjectFortress build.xml bin Specification` is empty, so the code is climb batch 22's landing). I read the main tree only. I measured in one worktree, `/home/user/fortress-zaudit`, seeded detached from `/home/user/fortress-base23` (`e0ec620a9`, whose code is `main`'s), and removed it after. The measurements: the stock distance stage, and copies of it with one shadow class each, compiled into a scratch folder ahead of the build: an instrument for R-470, two for R-782, the planner's `export-check-alt4i.patch` for R-816, a reversed component order, the `compile` setting, other target lists, and `-order full` for code generation. Also two small compiled programs and two walk programs. Machine: nproc 4, Intel Xeon @ 2.10 GHz, openjdk 25.0.4.1, `FORTRESS_THREADS=1`. Up to two stage runs went side by side, so I give no timing. I changed nothing in the main tree or the base build and committed nothing. -->
 
 # Phase 3's zero, audited
 
 ## In short
 
 - **The number is correct for what it measures.** I re-ran the gate's distance stage on `main`'s code and got `#total 0`, every `#kind` 0 and `#crash none`. All 12 targets ended rc 0, and all 168 stage lines read `errors=0`, 5 for each api and 9 for each component. Nothing is caught, filtered or classed away before the total. `classify.py` only labels the errors, and the total is `len(rows)` (`tools/distance/table.py`). A reversed component order also gives 0.
-- **I found no error left uncounted on purpose.** The limits of the zero are named in the record: row 816's reading of `abstract`, row 782, and the twelve-component scope. They are wider than the record says, in three places:
-  1. **Row 782 hides 9 real differences.** The export check skips top-level symbolic operators. With them admitted, the api's 157 top-level operator declarations in the twelve are 148 matches and **9 real differences**: `#` ×3, `:` ×3, `BIG ||`, `BIG |||` and `List`'s `BIG <|[\T\]|>`. The 157 "missing declarations" that the stock rules then print are the check's own defect: it files each operator twice, once under a key made from its span. I showed the cost on a two-file program: such a difference compiles, links and dies with `NoSuchMethodError` at the call. `#` and `:` build every range loop. The library fix is 10 lines, and with it every operator matches and no type error comes.
+- **I found no error left uncounted on purpose.** The limits of the zero are named in the record: R-816's reading of `abstract`, R-782, and the twelve-component scope. They are wider than the record says, in three places:
+  1. **R-782 hides 9 real differences.** The export check skips top-level symbolic operators. With them admitted, the api's 157 top-level operator declarations in the twelve are 148 matches and **9 real differences**: `#` ×3, `:` ×3, `BIG ||`, `BIG |||` and `List`'s `BIG <|[\T\]|>`. The 157 "missing declarations" that the stock rules then print are the check's own defect: it files each operator twice, once under a key made from its span. I showed the cost on a two-file program: such a difference compiles, links and dies with `NoSuchMethodError` at the call. `#` and `:` build every range loop. The library fix is 10 lines, and with it every operator matches and no type error comes.
   2. **The twelve are not closed under import.** `List` imports `CovariantCollection` and `OneShotFlag` (`Library/List.fss:13`, `:15`). Neither is checked. Checked once: `CovariantCollection` has 12 errors and 2 crashes, `OneShotFlag` 1 export error. Every `ArrayList` holds `OneShot` fields (`List.fss:253-254`), and every list comprehension goes through `covariantCompr` (`List.fss:178-179`).
   3. **The zero holds at the setting P-42 promises, which the compiled path does not have yet.** `Shell.useCompilerLibraries()` still sets the extends-`Object` pre-desugaring (`ProjectFortress/src/com/sun/fortress/Shell.java:371-372`). Under that `compile` setting the same twelve give 685 errors, 580 of them "bound Object". No PLAN line holds the flip.
 - **Library changes made to clear checker errors (Part B): 57 entries.**
@@ -14,7 +14,7 @@
   - kind 2, a restoration of the team's text: 8;
   - kind 3, a reading of ours: 13 groups, about 180 retyped sites among them;
   - kind 4, a giveaway by the brief's letter: 22 items. 9 rest on a decision of the curator, and their judgement belongs to the decisions map. 13 landed at a rung's or a planner's default: 9 of these lose nothing a program could use, and 4 cost something real (the casts in items 12 to 14, item 19's weaker type).
-- **The largest debt after the switch-over** (Part C): P-42's flip; row 782's 9 operators; the 449 natives, which the checker reads none of until climb batch 23's rung C; code generation, which refuses 52 declarations of the twelve on `main` (F-34 counted 58 on an older base); row 701, where 4 of the 5 walls are lines the revival added to clear checker errors; `List`'s two unchecked imports; the model's four imports (31 errors); row 816's 12 members.
+- **The largest debt after the switch-over** (Part C): P-42's flip; R-782's 9 operators; the 449 natives, which the checker reads none of until climb batch 23's rung C; code generation, which refuses 52 declarations of the twelve on `main` (F-34 counted 58 on an older base); R-701, where 4 of the 5 walls are lines the revival added to clear checker errors; `List`'s two unchecked imports; the model's four imports (31 errors); R-816's 12 members.
 
 ## Part A. What the two stages see, and what they don't
 
@@ -76,7 +76,7 @@ In its `run.txt`, every `### done` line reads `rc=0`, and all 168 `@@SC STAGE` l
 
 I listed the 86 open checker rows (`python3 explorations/coordinator/tools/ledger.py heads`, filtered to open rows of area checker or specification) and read each where the checker accepts what the text or the designers refuse.
 
-**Row 816, the reading of `abstract` (CONTESTED).** I measured it again on the landed tree with the planner's `compile-ladder/plan-22/probes/export-check-alt4i.patch` as a shadow class:
+**R-816, the reading of `abstract` (CONTESTED).** I measured it again on the landed tree with the planner's `compile-ladder/plan-22/probes/export-check-alt4i.patch` as a shadow class:
 
     #total 1   #kind export 1   #crash none
     (TraitDecl ReadableArray at FortressLibrary.fsi:1427.1, due to missing members ...),
@@ -85,7 +85,7 @@ I listed the 86 open checker rows (`python3 explorations/coordinator/tools/ledge
 
 This is the planner's figure: 5 entries over 12 members (`CLIMB-BATCH-22.md`, question 1). So the zero rests on question 1's default, as the batch 22 review's finding 1 says. Today it costs nothing, since no compiled client reads the library. After the switch-over, a compiled call of any of the 12 through the trait's type dies with `NoSuchMethodError`, except the 3 that resolve through a parent at the same descriptor (`perf-probes/export-abstract-codegen/REPORT.md`, "In short").
 
-**Row 782, top-level symbolic operators (NEGATIVE-BOUNDED): measured and sorted.**
+**R-782, top-level symbolic operators (NEGATIVE-BOUNDED): measured and sorted.**
 - The stock check reads only `isDeclaredName` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:275`).
 - `perf-probes/export-check-full/` admits no operators, so I wrote two shadows of `ExportChecker.scala`:
   - (a) under an environment switch, `isCheckedName` in place of `isDeclaredName` at `:275`, with one line printed for each api declaration that finds no match;
@@ -93,7 +93,7 @@ This is the planner's figure: 5 entries over 12 members (`CLIMB-BATCH-22.md`, qu
 - Results on the twelve:
   - (a): `#total 3` (`#kind export 3`, units `FortressLibrary`, `List`, `RangeInternals`, `#crash none`), with 157 "absent" entries and 9 headers that differ.
   - (b): FortressLibrary.fsi 138 match and 8 differ, List.fsi 4 and 1, RangeInternals.fsi 6 and 0. Each operator is listed twice, once under its name and once under its span key, so the raw counts are doubled.
-- **The defect of the check.** The api's function relation files each top-level operator declaration under two keys: its operator name, and a name made from its span, such as `_|Library|FortressLibrary.fsi:1800:1-1801:59`. The span key can never occur in the component. The 157 "missing" entries are exactly those span keys. This is the cause that row 782's "Not traced" leaves open. It is not `equalFnHeaders`: under (b), `RangeInternals`' `SCMP` and `PCMP` match.
+- **The defect of the check.** The api's function relation files each top-level operator declaration under two keys: its operator name, and a name made from its span, such as `_|Library|FortressLibrary.fsi:1800:1-1801:59`. The span key can never occur in the component. The 157 "missing" entries are exactly those span keys. This is the cause that R-782's "Not traced" leaves open. It is not `equalFnHeaders`: under (b), `RangeInternals`' `SCMP` and `PCMP` match.
 - **The 9 real differences:**
 
   | api | component | what differs |
@@ -115,7 +115,7 @@ This is the planner's figure: 5 entries over 12 members (`CLIMB-BATCH-22.md`, qu
 - **So after the switch-over**, every compiled `lo#n` and `lo:hi` reached through the api's header dies the same way, by this mechanism. `#` and `:` build every range loop. I did not run this on the one library, since no compiled program can link it yet.
 - **The fix, measured with the checker only.** It makes 10 library lines say one header on both sides. The component's six `#` and `:` take the api's types, the library's own rule where the api cannot name the component's type (the `fortress-repo` skill's `library.md`, "Designing a change"). The api's `BIG ||` and `BIG |||` take the component's generic header. `List.fsi` imports `CovariantCollection.{AnyCovColl}` and takes the component's type. With these lines and shadow (b), all 157 match, and the stage reads `#total 3` export (the span-key entries) with no other kind. So no type error comes. I did not run walk's suite on these lines.
 
-**Row 731, unwritten reduction arguments.** The checker refuses here; it cannot hide an error. The library writes the argument at its sites (F-285), so the gap stays for user programs and the team demos.
+**R-731, unwritten reduction arguments.** The checker refuses here; it cannot hide an error. The library writes the argument at its sites (F-285), so the gap stays for user programs and the team demos.
 
 **Every other open row of this kind:**
 
@@ -144,7 +144,7 @@ This is the planner's figure: 5 entries over 12 members (`CLIMB-BATCH-22.md`, qu
 
 - **Scope.** Commits from `sealed-tree` (`75cca6683`) to `main` that change `Library/` or `ProjectFortress/LibraryBuiltin/` without the compiler's prelude, and whose message, rung report or FACTS entry gives a checker error as the reason. 65 commits touch those paths: `git log 75cca6683..main -- 'Library/*.fs?' 'ProjectFortress/LibraryBuiltin/*.fs?'`.
 - **Excluded, with the reason on record:**
-  - walk: `02d09a39f` (walk's load refusal), `57600bc27`, `d6faad28f`, `2770550c3`, `f9fe5c874`, `a0f839ad7` (row 721; it adds 16 casts, `fss:2597-2604`, `:2984-2991`), `ff19305cc`, `5e60e356a`, and the walk half of `20474c144`;
+  - walk: `02d09a39f` (walk's load refusal), `57600bc27`, `d6faad28f`, `2770550c3`, `f9fe5c874`, `a0f839ad7` (R-721; it adds 16 casts, `fss:2597-2604`, `:2984-2991`), `ff19305cc`, `5e60e356a`, and the walk half of `20474c144`;
   - the specification or a semantic decision: `ab914b6e0`, `413f36ac0`, `5ad4a9957` (P-153);
   - comments: `c2b4e2c95`, `581356f32`;
   - the compiled run's arms: `fd5cb4864`;
@@ -175,7 +175,7 @@ This is the planner's figure: 5 entries over 12 members (`CLIMB-BATCH-22.md`, qu
 |---|---|---|---|---|
 | 1 | `a7ced6764`; team `List.fsi:99` | `List`'s `zip[\F\](other: List[\F\])` removed. R | None: the inherited `ZeroIndexed.zip` answers (F-63). | One api line, which the checker refuses as a covariant redeclaration. |
 | 2 | `952892a00`; `fsi:981` | `AnyMaybe` no longer extends `Equality[\AnyMaybe\]`; it writes its own `=`. D (P-43/P-97; F-44) | Generic code over `Equality` cannot take a `Maybe`. | The exclusion rule refuses it. |
-| 3 | `952892a00`; `fss:4883-4892` | The component's second `ANDCOND`, over relational predicates, is now `andRelCond`, reached by a `typecase`. D (the same) | A program's `p1 ANDCOND p2` of two relational predicates is no relational predicate, so the filter fusion is lost; the values are the same (row 458). | The same. |
+| 3 | `952892a00`; `fss:4883-4892` | The component's second `ANDCOND`, over relational predicates, is now `andRelCond`, reached by a `typecase`. D (the same) | A program's `p1 ANDCOND p2` of two relational predicates is no relational predicate, so the filter fusion is lost; the values are the same (R-458). | The same. |
 | 4 | `f3b62bc83` | `fill(f: I -> E)` becomes `tabulate`; the factories become `tabulatedArray1` to `3` and `tabulatedVector`. D (answer 10) | A program that passes a function to `fill` stores the function. | A respelling. |
 | 5 | `d846e3644`, `e455ccd98` | `Number`'s operators move to the flat siblings; `BIG MAXN`, `MINN` and `MINMAXN` are removed; `RR32` is no longer below `RR64`. D (P-43; answers 7, 8) | As decided. | — |
 | 6 | `3be1fecd7` | Ranges over `ZZ32` only. D (the ranges decision) | A range over another integer type stops at construction. | — |
@@ -244,12 +244,12 @@ Of the 13 items marked R, 9 lose nothing that any program could use (1, 8, 9, 11
 - R7: `Generator`'s counted size default (`8f90e1e8c`; item 45's default), a new api member.
 - R8: the ranges of rank 2 and 3 get bounded kinds, `narrowToRange` and the bounds check move to the `ZZ32` kinds, ranges compare corner by corner (Q50), and `SimpleMappedSeqIndexed` is new.
 - R9: typed bodies: `__bigOperator`'s `body(i: I)` (F-220), local functions' parameter types (`7fd8fddc8`), `Matrix`'s `mul` as `do … also …`, `__whileCond` answering `Boolean`.
-- R10: `SUFFIX_SUM` loops over `seq((0 # (|x| - 1)).reverse)`, row 661's workaround (`74b28e9d4`).
+- R10: `SUFFIX_SUM` loops over `seq((0 # (|x| - 1)).reverse)`, R-661's workaround (`74b28e9d4`).
 - R11: decided semantics: `String`'s `left` and `right` answer `Just` (item 42), `QQ`'s rounding raises (item 44, P-54), `isLeftZero` over `TotalComparison` (P-57), `TotalComparison` extends `StandardMinMax` (item 22).
 - R12: `AnyList`'s `addLeft` and `addRight` through `singleton`, and `Comparison`'s lazy `LEXICO`.
 - R13: `RR64`'s brackets and `truncate` answer `ZZ64` in the component, and `RR64`'s `^` takes a `Number` (`8dd64e8fc`; forks 3 and `rr64pow`).
 
-**A side effect the record does not draw.** Row 701's walls in the twelve (B.5 and Part C):
+**A side effect the record does not draw.** R-701's walls in the twelve (B.5 and Part C):
 - `SumReduction`'s two `distribute`s with a `where` clause (`fss:3445-3447`, `2b1cd8e63`, R11's neighbour);
 - `atMost`'s `where { I extends Index }` (`fss:4109`, `153887360`, P-156);
 - `AnyList`'s and `NatParam`'s clauses (kind 2, items 1 and 2).
@@ -260,10 +260,10 @@ So 4 of the 5 refusals with that message are lines that clearing checker errors 
 
 In order of what it costs after the switch-over. "Now" is before it, when no compiled client reads the one library.
 
-1. **P-42's flip of the compiled path's implicit bound.** Home: P-42, row 412. No PLAN line names the step.
+1. **P-42's flip of the compiled path's implicit bound.** Home: P-42, R-412. No PLAN line names the step.
    - Now: nothing.
    - After: the zero holds only if `fortress compile` takes walk's pre-desugaring. Under today's `compile` setting the twelve give 685 errors (A.3). The 27 compiled tests that import `CompilerSystem`, and their siblings, were never run with the bound `Any`.
-2. **Row 782's 9 operators, and the check that cannot read operators.** Home: row 782; PLAN phase 4's names line.
+2. **R-782's 9 operators, and the check that cannot read operators.** Home: R-782; PLAN phase 4's names line.
    - Now: nothing.
    - After: every compiled `#` and `:` call reached through the api, so every compiled range loop, dies with `NoSuchMethodError` (A.4). `BIG ||`, `BIG |||` and list comprehensions likewise.
    - To fix: the 10 lines, measured clean by the checker, and the check's double key, a checker change.
@@ -271,23 +271,23 @@ In order of what it costs after the switch-over. "Now" is before it, when no com
    - 449 live bindings (A 154, B 59, C 158, D1 36, D2 42), 393 of them in the twelve. The checker reads none until rung C.
    - Now: walk's values only.
    - After: the switch-over waits on all of them, and microGPT needs `Writer`'s natives, `nanoTime`, `getProgramArgsPrim` and `NativeArray` (F-32).
-4. **Code generation over the twelve.** Home: F-34; PLAN phase 4's last bullet and phase 5; rows 304, 733, 818 to 823, 624.
+4. **Code generation over the twelve.** Home: F-34; PLAN phase 4's last bullet and phase 5; R-304, R-733, R-818, R-819, R-820, R-821, R-822, R-823, R-624.
    - Measured again on `main`, `DistanceMulti -order full -setting any` with dispatch skipped, as F-34 ran it: **52 declarations refused**: `FortressLibrary` 28, `RangeInternals` 11, `List` 5, `String` 5, `FlatString`, `Stream` and `NatReflect` 1 each. 666 `@@CG OK` lines; the checker passes all 52. F-34's 58 were on `aa5c67d48`.
-   - The kinds: local functions (`LetFn`), varargs, `asif`, `label`, "Not in the trait table" (4 kinds ×2), `forbid`, "not in the kind env" ×3, two duplicate closure names (`ZipException`), and row 701's five.
+   - The kinds: local functions (`LetFn`), varargs, `asif`, `label`, "Not in the trait table" (4 kinds ×2), `forbid`, "not in the kind env" ×3, two duplicate closure names (`ZipException`), and R-701's five.
    - After: the first wall between the library and bytecode.
-5. **Row 701, the code generator's `where` clauses.** Home: PLAN's phase-3 `where`-clauses line, "after the switch-over"; review-queue item 182.
+5. **R-701, the code generator's `where` clauses.** Home: PLAN's phase-3 `where`-clauses line, "after the switch-over"; review-queue item 182.
    - Its five walls in the twelve, four of them revival lines (B.4). The first wall `fortress compile` meets in `FortressLibrary` is `SumReduction`'s `distribute`.
 6. **`List`'s two imports, unchecked.** Home: none on record; new.
    - `CovariantCollection` has 12 errors and 2 crashes, `OneShotFlag` 1.
    - After: `List` cannot compile without them, and nearly every library collection path uses `List`.
 7. **The model's four imports, 31 errors.** Home: the names batch (`CLIMB-BATCH-23.md`, section 4, "Left out"). The rest of the library: at least 716 errors and 25 crashes in 40 components, and `Avl.fss` stops at name binding on both paths. No home.
-8. **Row 816, 12 members.**
+8. **R-816, 12 members.**
    - Home: question 1 (`PLAN.md:575`); `perf-probes/export-abstract-codegen/` gives the code generator's third way, about 30 lines, which closes 8 of the 12. 3 already resolve.
    - After: a compiled call of those members through the trait's type dies.
 9. **The casts.** About 50 revival casts in the twelve, 16 more from walk's `a0f839ad7`.
    - After: each is a run-time type test in compiled code, and items 12 to 14 can raise `CastError`.
-   - When row 352's `throws` check is built, `cast`'s `CastError` needs a `throws` clause or an unchecked `CastError` (A.4). No home for that interaction.
-10. **Row 731's checker gap.** Home: row 731; review-queue items 51 and 247.
+   - When R-352's `throws` check is built, `cast`'s `CastError` needs a `throws` clause or an unchecked `CastError` (A.4). No home for that interaction.
+10. **R-731's checker gap.** Home: R-731; review-queue items 51 and 247.
     - Now: the team demos are refused by the checker, and so are user programs that omit the argument.
     - After: the same for every compiled program.
 11. **The review queue's 13 items before the switch-over**: 2, 20, 21, 30, 35, 36, 39, 108, 194, 212, 214, 229, 230 (`review-queue.md:34`). Each holds its own cost.
@@ -295,13 +295,13 @@ In order of what it costs after the switch-over. "Now" is before it, when no com
     - Without the distance stage, a moved native outside `FortressLibrary` is checked by no gate.
     - With it, the stage still cannot see `List`'s imports (item 6), operators (item 2) or code generation (item 4).
 13. **Record that the zero made stale:**
-    - row 308 ("the compiled checker refuses the interpreter's library") and row 399 (six sites, cleared) are open;
-    - row 19 says "`CoercionOracle.scala` exists, unwired", but `STypeChecker.scala` uses it (`grep -l CoercionOracle scala_src`).
+    - R-308 ("the compiled checker refuses the interpreter's library") and R-399 (six sites, cleared) are open;
+    - R-19 says "`CoercionOracle.scala` exists, unwired", but `STypeChecker.scala` uses it (`grep -l CoercionOracle scala_src`).
 
 ## Defects
 
-- **The export check cannot read operators.** Once it admits symbolic names, the check cannot match any top-level operator: the api's function relation files each one under a span key as well as its name. This is row 782's untraced cause. Row 782 is to be rewritten by `ledger.py rewrite`, with the 9 real differences and the probe.
-- **9 api and component differences of top-level operators** (A.4's table). A library defect hidden by row 782. Its run-time failure is shown on a two-file compiled program. A new row, `library bug (library)`, in section 3.
+- **The export check cannot read operators.** Once it admits symbolic names, the check cannot match any top-level operator: the api's function relation files each one under a span key as well as its name. This is R-782's untraced cause. R-782 is to be rewritten by `ledger.py rewrite`, with the 9 real differences and the probe.
+- **9 api and component differences of top-level operators** (A.4's table). A library defect hidden by R-782. Its run-time failure is shown on a two-file compiled program. A new row, `library bug (library)`, in section 3.
 - **`List`'s imports have checker errors**: `CovariantCollection`'s 12 errors and 2 crashes, and `OneShotFlag`'s export error (`OneShot`'s constructor parameters). A new row or two, outside the distance.
 - **The tool drops some api errors.** `table.py` reads no `@@TC API … errors=N` line, so an error in an api that only a later target checks is not counted. Latent; it holds 0 today.
 - **`Avl.fss` stops at name binding on both paths**, with 25 'Variable … is not defined' (key, val, depth, asDebugStriing). No row holds it.
@@ -315,7 +315,7 @@ In order of what it costs after the switch-over. "Now" is before it, when no com
 
 ## For FACTS
 
-1. Row 782 sorted.
+1. R-782 sorted.
    - The fact: of the 157 top-level operator declarations in the twelve apis, 148 match their components and 9 differ (`#` ×3, `:` ×3, `BIG ||`, `BIG |||`, `List`'s `BIG <|[\T\]|>`). The 157 entries the check lists when it reads operators are its double keys.
    - What it means: phase 3's export zero excludes 9 real differences; the switch-over meets them at every compiled range loop.
    - Shown by: a shadow of `ExportChecker.scala:275` (`isCheckedName`) with a per-declaration comparison: 276 matches and 16 differences in `FortressLibrary.fsi`, counted twice; 10 library lines turn all 314 into matches. Detail: A.4.
@@ -324,14 +324,14 @@ In order of what it costs after the switch-over. "Now" is before it, when no com
    - Shown by: the stage's driver with each one as its first target. Detail: A.2.
 3. The zero's setting.
    - The fact: under `run.sh … compile` the twelve give `#total 685` (`bound-Object 580`). The zero needs P-42's flip in `Shell.useCompilerLibraries()`. Detail: A.3.
-4. Row 470 hides no error.
+4. R-470 hides no error.
    - The fact: all 491 top-level call sites with written static arguments meet their bounds (1,190 tests). Detail: A.4.
 5. Code generation on `main`.
    - The fact: 52 declarations of the twelve are refused, against F-34's 58, which stays as the older base's figure. Detail: Part C, item 4.
 6. The library outside the twelve.
    - The fact: 624 component errors in 30 of 40 components, at least 92 api errors in 10 apis, 25 crashes; `Avl` stops at name binding. Detail: A.2.
-7. Row 816 on the landed tree: `#total 1`, 5 entries, the planner's figure (A.4).
-8. A reversed order of the later eleven targets gives `#total 0` (A.4, row 547).
+7. R-816 on the landed tree: `#total 1`, 5 entries, the planner's figure (A.4).
+8. A reversed order of the later eleven targets gives `#total 0` (A.4, R-547).
 
 ## Commands I worked out
 
@@ -341,42 +341,42 @@ In order of what it costs after the switch-over. "Now" is before it, when no com
 ## Questions for the curator (decisions not taken)
 
 1. **Should the distance's list take `List`'s two imports now?** Default (mine): yes, report-only, so the stage reads 13 errors; a rung clears them before the names batch. The other way: they wait for the names batch, and the zero stays a zero of twelve. Consequential: it reads anew F-53's definition.
-2. **When are row 782's 9 differences and the check's double key fixed?** Default (mine): one rung before the names batch, in phase 4's first library batch. The other way: in the names batch, where PLAN already places row 782.
+2. **When are R-782's 9 differences and the check's double key fixed?** Default (mine): one rung before the names batch, in phase 4's first library batch. The other way: in the names batch, where PLAN already places R-782.
 3. **Should PLAN carry P-42's flip as a step of the switch-over, with the compiled tests run under it first?** Default (mine): yes.
 
 ## For the curator
 
-**Can the zero be trusted?** Yes, in this sense. On `main`'s code the compiled checker reports no error and no crash over the twelve prelude components and their apis, with every stage run, the memo off and the bound `Any`. The number reproduces, is stable under another order, and has nothing filtered out. Two of the named blind spots hide nothing: row 470 (measured) and rows 474, 781, 393, 404, 406, 414 and 570 (none of their constructs in the twelve).
+**Can the zero be trusted?** Yes, in this sense. On `main`'s code the compiled checker reports no error and no crash over the twelve prelude components and their apis, with every stage run, the memo off and the bound `Any`. The number reproduces, is stable under another order, and has nothing filtered out. Two of the named blind spots hide nothing: R-470 (measured) and R-474, R-781, R-393, R-404, R-406, R-414 and R-570 (none of their constructs in the twelve).
 
 It is not yet a zero for the switch-over. Six things lie outside it:
 - the compiled path's own setting (685 errors until P-42's flip);
-- top-level operators (9 real differences behind row 782, `#` and `:` among them);
+- top-level operators (9 real differences behind R-782, `#` and `:` among them);
 - `List`'s two imports (13 errors, 2 crashes);
 - code generation (52 declarations);
 - the natives (449, unchecked by construction until climb batch 23's rung C);
-- row 816's 12 members.
+- R-816's 12 members.
 
 **The library was bent to reach it mostly by decisions on record.** Of the 22 giveaways, 9 are decided: the flat tower, ranges over `ZZ32`, `Index`, `fill` and `tabulate`, the conditional list order, `(:)`'s fails, and the exclusion rule's two. Of the 13 taken at defaults, 9 lose nothing (promises of members the component never built, an immutable `put`, a meet's `fail`). Four cost something real: the `cast` in `||(String, Any)`, the nine `Vector` and `Matrix` casts, the column and row casts, and `Just`'s range subscript typed as a `Condition`. Every other change follows the team's devices, restores their text, or takes one side where their texts split.
 
 **The debt, in order of what it costs after the switch-over:**
 1. P-42's flip;
-2. row 782's 9 operators, which every compiled loop meets;
+2. R-782's 9 operators, which every compiled loop meets;
 3. the natives;
-4. code generation's 52 refusals with row 701's five walls, four of them lines the revival added;
+4. code generation's 52 refusals with R-701's five walls, four of them lines the revival added;
 5. `List`'s imports;
 6. the model's four imports, and the 40 other components;
-7. row 816;
-8. the casts, with row 352's latent `CastError`;
-9. row 731;
+7. R-816;
+8. the casts, with R-352's latent `CastError`;
+9. R-731;
 10. the review queue's 13.
 
 **Actions before phase 4, each mine until you say yes:**
 1. Add `CovariantCollection` and `OneShotFlag` to the distance stage's list, report-only. Default: yes. Cost: none to measure, 1 rung to clear.
-2. Fix row 782's 9 differences (the 10 lines above) and the check's double key, test first, with walk's suite on the lines. Default: one rung, before the names batch. Cost: 1 rung, about half library text and half a checker edit.
+2. Fix R-782's 9 differences (the 10 lines above) and the check's double key, test first, with walk's suite on the lines. Default: one rung, before the names batch. Cost: 1 rung, about half library text and half a checker edit.
 3. Put P-42's flip on PLAN's phase 4 as a named step, with the compiled tracks run under the bound `Any` once before it lands. Default: yes. Cost: a probe now, then part of the names batch.
-4. Rewrite row 782, add rows for the 9 operators, `List`'s imports and `Avl`, and close or rewrite rows 19, 308 and 399. Default: the routing does it. Cost: no rung.
-5. Bring F-34 up to `main` (52) and name row 701's four revival walls in its row. Default: the routing does it. Cost: no rung.
-6. Leave question 1 (row 816) as asked, with the landed tree's figure confirmed: 5 entries, 12 members. Default: as landed. Cost: none now; the code generator's third way, 1 rung, after the switch-over.
+4. Rewrite R-782, add rows for the 9 operators, `List`'s imports and `Avl`, and close or rewrite R-19, R-308 and R-399. Default: the routing does it. Cost: no rung.
+5. Bring F-34 up to `main` (52) and name R-701's four revival walls in its row. Default: the routing does it. Cost: no rung.
+6. Leave question 1 (R-816) as asked, with the landed tree's figure confirmed: 5 entries, 12 members. Default: as landed. Cost: none now; the code generator's third way, 1 rung, after the switch-over.
 7. Keep the nine `Vector` and `Matrix` casts until phase 6 measures their cost. Default: keep. The other way, redeclaring `map` and `ivmap` at the two types, costs 1 rung.
 
 The worktree `/home/user/fortress-zaudit` is removed. `/home/user/fortress-base23` is as it was (`git status --porcelain` prints nothing), and so is the main tree.

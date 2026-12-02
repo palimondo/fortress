@@ -1,8 +1,8 @@
 # c33 questions for the prober (c-run3, base c124c6b65, gate a12ab5c60 holds)
 
-Save each program under `tmp/ledger-pass/c-run3/probe/` and run it from there under walk, with the main tree's build, on a fresh private caches folder (row 342: a warm cache skips walk's overload check, so a load refusal shows only cold). Each command is `cd /home/user/fortress/tmp/ledger-pass/c-run3/probe && /home/user/fortress/bin/fortress FILE.fss; echo "exit $?"` unless it says otherwise.
+Save each program under `tmp/ledger-pass/c-run3/probe/` and run it from there under walk, with the main tree's build, on a fresh private caches folder (R-342: a warm cache skips walk's overload check, so a load refusal shows only cold). Each command is `cd /home/user/fortress/tmp/ledger-pass/c-run3/probe && /home/user/fortress/bin/fortress FILE.fss; echo "exit $?"` unless it says otherwise.
 
-## Row 30: does `SUM` over a user `Number` whose `+` is top-level still fall back silently to a library overload?
+## R-30: does `SUM` over a user `Number` whose `+` is top-level still fall back silently to a library overload?
 
 Since the row's run, the number tower became flat and `Number` has no catch-all operators (P-43), so the library overload the old `6.0` came from may be gone; the outcome may now be a dispatch error, a load refusal (an object that extends `Number` directly), or `W(6.0)`.
 
@@ -27,11 +27,11 @@ end
 
 Outcomes:
 - `SUM ... = 6.0`: the row stands; rewrite it with this program as its probe and pin the library `+` that `SUM` reached.
-- `SUM ... = W(6.0)`: the library's reduction now sees the user's top-level `+`; close is owed (find the commit), or rewrite to POSITIVE-VERIFIED beside rows 31 and 215.
+- `SUM ... = W(6.0)`: the library's reduction now sees the user's top-level `+`; close is owed (find the commit), or rewrite to POSITIVE-VERIFIED beside R-31 and R-215.
 - a dispatch error (`Failed to find any matching overload`) at the `SUM`: the fallback is no longer silent; rewrite the claim to "library generic code cannot see a top-level `opr` and the reduction fails to dispatch", dropping "silently falls back" and "the silent fallback is a library bug".
 - a refusal at load naming `W` or `Number`: the probe no longer reaches the claim; rewrite the probe with `W` extending an algebraic trait the library's `SUM` uses (`AdditiveMonoid`-like) and ask again.
 
-## Row 145: does a bare `false AND bump()` still run `bump` once under walk, and `false AND (fn () => bump())` zero times?
+## R-145: does a bare `false AND bump()` still run `bump` once under walk, and `false AND (fn () => bump())` zero times?
 
 The row's reproducer exits 255 as the evidence ran it, because `AplCore` is not on the default source path. The program is the tree's `explorations/apl/rung-3/t03_and.fss`, unchanged. Command (from `explorations/apl/rung-3/REPORT.md`, "How to run"):
 
@@ -46,7 +46,7 @@ Outcomes:
 - `bump ran 0 time(s)` for the bare form: walk now takes the thunk overload for a bare right operand, against the row; rewrite to the measured behaviour and check it against `conditionalops.tex:13-27`.
 - any other failure: say which; the reproducer needs replacing by a program free of `AplCore` (the row needs no APL: `false AND bump()` on a `var count`).
 
-## Row 164: does an untyped lambda still take the first declared of two overloads that differ only in a function parameter's arrow type?
+## R-164: does an untyped lambda still take the first declared of two overloads that differ only in a function parameter's arrow type?
 
 Walk's dispatch has changed much since run-c3's run (`a0a0c7c99`'s parent). Program `G158.fss` (from `git show a0a0c7c99^:explorations/run-c3/probes/g158_untyped_overload/G158.fss`):
 
@@ -68,13 +68,13 @@ end
 
 Outcomes:
 - `(3) untyped scalar lambda -> vector-result overload: 3.0`: the row stands; rewrite with this program as its probe (or an `XXX` test asserting `scalar-result overload` for line 3) and a pinned site in walk's dispatch of a `FnExpr` argument.
-- `(3) ... scalar-result overload: 3.0`: the gap is gone on this shape; find the commit and close, or rewrite to POSITIVE-VERIFIED beside row 171.
+- `(3) ... scalar-result overload: 3.0`: the gap is gone on this shape; find the commit and close, or rewrite to POSITIVE-VERIFIED beside R-171.
 - a load refusal of the pair (two overloads that differ only in an arrow's result type): the claim changes to that refusal; rewrite.
 - a dispatch error at (3): the failure is no longer silent; rewrite the claim to it.
 
-## Row 240: does an overloaded function whose declared result is `Any` still fail every call with `Failed to find any matching overload` under walk?
+## R-240: does an overloaded function whose declared result is `Any` still fail every call with `Failed to find any matching overload` under walk?
 
-Row 157 (`Any` as a parameter or a `nat`-generic function's result) is fixed, and walk's overload code changed since. Program `A01AnyResult.fss` (from `git show e879b6a44^:explorations/gap-ledger-probes/apl-merge/a01_any_result.fss`):
+R-157 (`Any` as a parameter or a `nat`-generic function's result) is fixed, and walk's overload code changed since. Program `A01AnyResult.fss` (from `git show e879b6a44^:explorations/gap-ledger-probes/apl-merge/a01_any_result.fss`):
 
 ```
 component A01AnyResult
@@ -100,10 +100,10 @@ end
 
 Outcomes:
 - (a) prints `1.5` and `2.5`, (b) fails `Failed to find any matching overload`: the row stands; rewrite with this program as its probe and the site pinned (the candidate list prints `Any` unqualified).
-- (b) prints `1.5`: fixed; find the commit and close, naming this program or a test; then row 258's sentence "`Any` as the result kills the family's dispatch (row 240), so `Object` is the only declarable type" is false and row 258 needs a rewrite (which is in this chunk).
+- (b) prints `1.5`: fixed; find the commit and close, naming this program or a test; then R-258's sentence "`Any` as the result kills the family's dispatch (R-240), so `Object` is the only declarable type" is false and R-258 needs a rewrite (which is in this chunk).
 - (a) fails too: the failure is not about `Any`; rewrite the claim to the `nat`-generic family.
 
-## Row 297: is the `^T` pair over `Matrix[\RR64,r,c\]` and the plain `Array[\RR64,(ZZ32,ZZ32,ZZ32)\]` still refused at load?
+## R-297: is the `^T` pair over `Matrix[\RR64,r,c\]` and the plain `Array[\RR64,(ZZ32,ZZ32,ZZ32)\]` still refused at load?
 
 Walk's load check of generic pairs was rewritten after the row's run (`6d187d069`, `14e91723f`, `c41c3d2b0`). The refusal's text still exists (`OverloadedFunction.java:585`). The row's probes import a gone library (`FlatArrays2`); this program needs none. Program `V18Pair.fss`:
 
@@ -124,11 +124,11 @@ end
 ```
 
 Outcomes:
-- refused at load, `has a parameter with generic type, at least one pair of parameters must have excluding types` (or another overloading refusal): the row stands; rewrite with this program as its probe and pin `OverloadedFunction.java:585`. Its diagnosis "because `Array[\E,I\]` carries no `Rank`" should then name instantiation exclusion too: `Matrix` extends a rank-2 instantiation of `Array`, which excludes the rank-3 one (row 416, pairs.txt).
-- runs and prints both: closed by a later walk change; find the commit and close, or keep as POSITIVE-VERIFIED; row 97's `siblings: 297` then goes.
+- refused at load, `has a parameter with generic type, at least one pair of parameters must have excluding types` (or another overloading refusal): the row stands; rewrite with this program as its probe and pin `OverloadedFunction.java:585`. Its diagnosis "because `Array[\E,I\]` carries no `Rank`" should then name instantiation exclusion too: `Matrix` extends a rank-2 instantiation of `Array`, which excludes the rank-3 one (R-416, pairs.txt).
+- runs and prints both: closed by a later walk change; find the commit and close, or keep as POSITIVE-VERIFIED; R-97's `siblings: 297` then goes.
 - a different error: say which.
 
-## Row 444: does walk still accept and dispatch a dotted method's overloading across inheritance that the Meet Rule refuses?
+## R-444: does walk still accept and dispatch a dotted method's overloading across inheritance that the Meet Rule refuses?
 
 Walk's load check changed after the row was written (`6d187d069`, `14e91723f`, `c41c3d2b0`); the size-arm variant is generic and may now be refused. Two programs, from `git show ab067d9b6^:explorations/compile-ladder/rung-unknown-size-arm/probes/skeptic/Sk2InheritedPlain.fss` and `Sk2Inherited.fss`:
 
@@ -173,7 +173,7 @@ end
 ```
 
 Outcomes:
-- both print `1` and `2`: the row stands; rewrite it with an `XXX` test under `ProjectFortress/tests/` (`load_exception_contains=Invalid overloading of m`) as reproducer, and drop its sentence "Diamond: `XXXDottedMethodMeetInheritedWalk` (batch 12 W's skeptic)": that test is row 735's shape (sibling traits, abstract beside a body) and is now row 735's reproducer.
+- both print `1` and `2`: the row stands; rewrite it with an `XXX` test under `ProjectFortress/tests/` (`load_exception_contains=Invalid overloading of m`) as reproducer, and drop its sentence "Diamond: `XXXDottedMethodMeetInheritedWalk` (batch 12 W's skeptic)": that test is R-735's shape (sibling traits, abstract beside a body) and is now R-735's reproducer.
 - the plain one runs, the size one is refused: rewrite, dropping the claim's size variant.
 - both are refused with an overloading error: fixed; find the commit and close.
 

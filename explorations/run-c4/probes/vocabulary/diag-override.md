@@ -1,6 +1,6 @@
 # The diagonal's product as an override of `mul`
 
-Probe for row 39 of the re-approval table (POSITIONS 2026-09-24): the
+Probe for R-39 of the re-approval table (POSITIONS 2026-09-24): the
 microGPT vocabulary's `Diag[\nat s\]` stays a subtype of the library's
 `Matrix[\RR64,s,s\]` and gets its row-scaling product back by overriding
 `mul`, the method the library's `Matrix Matrix` juxtaposition and `DOT`
@@ -53,11 +53,11 @@ index d93d809b6..7df8def3c 100644
     Kept from C4 and not from the sketch: the four constructors, because
     FlatData2, AplMg, the model and the check call them; the matrix transpose,
     because the grammar's ⍉ rule writes a call and a postfix ^T may not follow
--   one (rows 144, 158, 293); and the Diag product operator, because the
--   diagonal as a Matrix view costs 13-54x on its line (row 291).
-+   one (rows 144, 158, 293); and the row-scaling Diag product, now Diag's own
+-   one (R-144, R-158, R-293); and the Diag product operator, because the
+-   diagonal as a Matrix view costs 13-54x on its line (R-291).
++   one (R-144, R-158, R-293); and the row-scaling Diag product, now Diag's own
 +   mul, because the library's product over a plain Matrix view costs 13-54x
-+   on its line (row 299).
++   on its line (R-299).
     39 declarations against C4's 38 and the sketch's 28. *)
  api FlatArrays2
  
@@ -134,7 +134,7 @@ The `mul` body is the old operator's (`git show
 the product is the library's (`FlatArrays.fss:34-35`, `FlatArrays.fsi:22`,
 `FlatArrays2.fss:43`, `FlatArrays2.fsi:78-79`). The header of
 `FlatArrays2.fsi` (lines 22-24 now) still named "the Diag product operator" and
-cited row 291 for the cost. The cost is ledger row 299; row 291 is now a
+cited R-291 for the cost. The cost is ledger R-299; R-291 is now a
 compiler row. One line that went stale with `8590d7a9e` and is not about the
 diagonal was left alone: `FlatArrays2.fsi:25`, "39 declarations against C4's
 38 and the sketch's 28", has not been recounted since the seven drops.
@@ -198,11 +198,11 @@ the override ran:
 
 ```
 (0) replicas before any product: 0
-(1) diagM(v) cm, the plain view: replicas 0; row 2 = 15.0 18.0
-(2) diag(v) cm, FlatArrays' Diag: replicas 1; row 2 = 15.0 18.0
-(3) viaMatrix(diag(v), cm), both typed Matrix: replicas 2; row 2 = 15.0 18.0
-(4) diag(v) DOT cm: replicas 3; row 2 = 15.0 18.0
-(5) viaMatrix(diagM(v), cm), the plain view again: replicas 3; row 2 = 15.0 18.0
+(1) diagM(v) cm, the plain view: replicas 0; R-2 = 15.0 18.0
+(2) diag(v) cm, FlatArrays' Diag: replicas 1; R-2 = 15.0 18.0
+(3) viaMatrix(diag(v), cm), both typed Matrix: replicas 2; R-2 = 15.0 18.0
+(4) diag(v) DOT cm: replicas 3; R-2 = 15.0 18.0
+(5) viaMatrix(diagM(v), cm), the plain view again: replicas 3; R-2 = 15.0 18.0
 ```
 
 `viaMatrix[\nat n, nat m, nat p\](a: Matrix[\RR64,n,m\], b: Matrix[\RR64,m,p\]) = a b`
@@ -210,7 +210,7 @@ receives the `Diag` as a `Matrix`, and the library's juxtaposition still
 reaches `Diag.mul`. The APL vocabulary's `Diag` is the same code, and its
 timing below (Time2b, 57 ms) shows the same dispatch there.
 
-## Timings against row 299
+## Timings against R-299
 
 Method: the committed runner `run-c4/probes/vocabulary/run.sh` (env.sh,
 threads 1, source path `.` then `run-c4/src` then the shipped libraries, run
@@ -237,14 +237,14 @@ these runs.
   with `apl/mg` first on the source path. Run in place, it stops before
   timing anything, as described below.
 
-| measurement | 2026-09-15 (row 299) | 2026-09-25, same run |
+| measurement | 2026-09-15 (R-299) | 2026-09-25, same run |
 |---|---|---|
 | n = 16, plain view (library product) | 94 ms (v07) | 203, 215 ms |
 | n = 16, row scaling | 7 ms (the operator, v07) | override 14, 14 ms; operator 13, 13 ms |
 | n = 64, plain view (library product) | 1379 ms (v07); 1499 ms (Time2, sketch) | 3126, 3001 ms |
 | n = 64, row scaling | 22 ms (the operator, v07); 26 ms (Time1) | override 55, 52 ms; operator 53, 52 ms (v07b); override 55 ms (Time1b, C4), 57 ms (Time2b, APL) |
 | ratio view / row scaling, n = 16 | 13x (v07) | 14-15x |
-| ratio view / row scaling, n = 64 | 63x (v07), 58x (Time2 against Time1); row 299 and the review say 54x | 57-58x |
+| ratio view / row scaling, n = 64 | 63x (v07), 58x (Time2 against Time1); R-299 and the review say 54x | 57-58x |
 
 The absolute numbers of 2026-09-25 are about twice those of 2026-09-15
 everywhere, including in columns that never touch the diagonal. Time1b
@@ -298,4 +298,4 @@ committed captures. Shape 1 is not needed.
 
 ## The machine
 
-Added by the coordinator on 2026-09-25 at 22:37 UTC, after the runs: 4 CPUs, `Intel(R) Xeon(R) Processor @ 2.80GHz` (2800 MHz), load average 1.04 at that time with one other worker running, JDK 25, `FORTRESS_THREADS=1`; the VM had booted at 21:25 UTC that day. The 09-15 captures of row 299 name no machine.
+Added by the coordinator on 2026-09-25 at 22:37 UTC, after the runs: 4 CPUs, `Intel(R) Xeon(R) Processor @ 2.80GHz` (2800 MHz), load average 1.04 at that time with one other worker running, JDK 25, `FORTRESS_THREADS=1`; the VM had booted at 21:25 UTC that day. The 09-15 captures of R-299 name no machine.

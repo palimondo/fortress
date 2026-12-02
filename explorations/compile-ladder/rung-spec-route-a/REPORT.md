@@ -22,7 +22,7 @@ E1, E2, E3, Nothing and Object's algebraic clause are kept as "Not allowed", eac
 
 Both builds pass. At 6030e4b36, genSource took 49 s and tex 40 s, 600 pages; after the edit, 54 s and 38 s, 610 pages, with no undefined reference. No tracked file changed. The base-vs-edit pdftotext diff has 29 hunks, each a revised passage, a callout, the appendix, the front matter or the title. The committed PDF differs from the base build only in Part IV, which is rendered from 15 later .fsi commits. Specification/fortress.pdf is the edited build's output.
 
-I ran the new examples both ways. The widening function, Empty[\T\] and the Nothing[\T\] shape run on both paths. The rule's Child example is refused compiled and runs under walk. The library's Nothing[\String\] is refused compiled (row 331).
+I ran the new examples both ways. The widening function, Empty[\T\] and the Nothing[\T\] shape run on both paths. The rule's Child example is refused compiled and runs under walk. The library's Nothing[\String\] is refused compiled (R-331).
 
 Stop met, per passage: Appendix A's three calculi admit what the rule refuses (Where Core, ACFFD, Basic Core). No inventory had them, and neither the rule nor the verdicts settle their text. I report them to Pavol with three candidates, and Appendix I names them as not yet revised. By the batch rule this holds the commit stage's push until he chooses. The rest lands, as rung C did in batch 4.
 
@@ -30,7 +30,7 @@ The three number chapters and Specification-1.0-frozen/ are untouched.
 
 REPORT.md was refused by the harness ("Subagents should return findings as text"); its content is carried in these fields. record.md and decision-record.md were written.
 
-One defect found on the way goes to home 3: an untyped parameter in a method implementing an abstract one is refused by both paths (walk InterpreterBug), and the specification is silent. It is row 405 (its provisional number, kept as final).
+One defect found on the way goes to home 3: an untyped parameter in a method implementing an abstract one is refused by both paths (walk InterpreterBug), and the specification is silent. It is R-405 (its provisional number, kept as final).
 
 The checker count is 125 and was not run; this rung touches neither the checker nor Library/.
 
@@ -70,7 +70,7 @@ Precedent search (rule 2): the spec revises a refused example one way only, keep
 - Specification/basic/trait-parameters.tex:15-17: the chapter's examples are not tested nor run
 - Specification/basic/traits.tex:174-180, :195-197: Luchangco's notes on self-extension through hidden type variables
 - Specification/basic/traits.tex:218-222, :286-292 (base): exclusive traits, no trait can extend them both; the Not allowed form
-- Specification/basic/traits.tex:509-514 (base): an object must define inherited abstract methods; abstract declarations may not omit parameter types (row 405's silence)
+- Specification/basic/traits.tex:509-514 (base): an object must define inherited abstract methods; abstract declarations may not omit parameter types (R-405's silence)
 - Specification/basic/functions.tex:134-143: a parameter may be written without a declared type
 - Specification/basic/objects.tex:84-86 and types-vals-vars.tex:221-224 (base): objects have no excludes clause; an object trait type excludes every non-supertype
 - Specification/basic-lib/convenience.tex:34-53, basic/exceptions.tex:111-130, basic-lib/exception.tex:21-24 (base): the refused Nothing and its bare uses
@@ -93,7 +93,7 @@ Precedent search (rule 2): the spec revises a refused example one way only, keep
 - Luchangco's two notes kept and answered by one callout; rejected: replacing them
 - Where-clause section order kept (E1, E2, E3) with the rule's sentence at its head naming E2 as the reason; rejected: moving E2 first
 - The new Empty[\T\] printed typed, with throw NotFound (declared in both libraries) and Cons[\T\](x, self), so it runs on both paths; rejected: the draft's untyped bodies and throw Error under the new header, which both paths refuse (SpecEmptyUntyped)
-- The size case's status stated by ledger row 402, so the text is true whether or not rung Z lands; rejected: saying the checker does or does not compare sizes
+- The size case's status stated by ledger R-402, so the text is true whether or not rung Z lands; rejected: saying the checker does or does not compare sizes
 - Appendix A's calculi named in Appendix I as not yet revised, pending Pavol; rejected: silence until he decides (a discrepancy left silent in the PDF)
 - The rest of the rung lands with the calculi stop met, per passage (the stop's text: 'reports it and does not choose'; precedent rung C, batch 4); rejected: reporting the whole rung stopped
 - The Appendix I section is set \sloppy and paths use \nolinkurl; rejected: \texttt, which ran past the margin
@@ -110,16 +110,16 @@ At the gather, after correction 1: `explorations/compile-ladder/rung-spec-route-
 ## 6. The examples run both ways
 
 - SpecDeclRule (the rule's Child extends {Parent[\ZZ32\], Parent[\String\]}): walk runs it ('f took a Parent[String]'), compiled refuses it. The specification as revised favours the compiled side; walk not checking the rule is the known walk gap (FACTS, the exclusion entry)
-- SpecNothingLib (the library's Nothing[\String\] as a Maybe[\String\]): walk prints 'false', compiled refuses it with 'Unexpected type for a singleton object reference'. The revised specification (and row 331's decision) favours walk / the one library; the compiled prelude's marker Nothing is row 331 and closes at the switch-over
-- SpecEmptyUntyped: both paths refuse, differently (compiled static error vs walk run-time InterpreterBug). The specification is silent (row 405)
+- SpecNothingLib (the library's Nothing[\String\] as a Maybe[\String\]): walk prints 'false', compiled refuses it with 'Unexpected type for a singleton object reference'. The revised specification (and R-331's decision) favours walk / the one library; the compiled prelude's marker Nothing is R-331 and closes at the switch-over
+- SpecEmptyUntyped: both paths refuse, differently (compiled static error vs walk run-time InterpreterBug). The specification is silent (R-405)
 - SpecWiden, SpecEmptyTyped, SpecNothingT: both paths agree
 
 ## 7. Defect homes
 
 - Appendix A's calculi (Where Core types where-clause variables in supertypes; ACFFD admits a self-extension at the bound; Basic Core claims all its programs are valid Fortress) contradict the rule. Not an implementation defect: a passage of the standard whose new text neither the rule nor the verdicts settle, so it is reported to Pavol under the brief's stop with three candidates (decision-record.md section 4.2). Not one of the three homes; the stop holds the push
-- An untyped parameter in a method implementing an abstract one is refused by both paths: compiled 'Missing parameter type for x', walk InterpreterBug 'MethodClosure cons(_:T):List[\T\] ... has neither body nor def instanceof Method'. Home 3, because the specification is silent: functions.tex:134-143 permits untyped parameters and traits.tex:509-514 requires the object to define the abstract method, but nothing says the untyped parameter takes its type. Probe at explorations/compile-ladder/rung-spec-route-a/probes/examples/SpecEmptyUntyped.fss with .walk.txt and .compile.txt; ledger row 405, whose provisional number is its final one (record.md)
+- An untyped parameter in a method implementing an abstract one is refused by both paths: compiled 'Missing parameter type for x', walk InterpreterBug 'MethodClosure cons(_:T):List[\T\] ... has neither body nor def instanceof Method'. Home 3, because the specification is silent: functions.tex:134-143 permits untyped parameters and traits.tex:509-514 requires the object to define the abstract method, but nothing says the untyped parameter takes its type. Probe at explorations/compile-ladder/rung-spec-route-a/probes/examples/SpecEmptyUntyped.fss with .walk.txt and .compile.txt; ledger R-405, whose provisional number is its final one (record.md)
 
-At the gather, row 405 is widened to the scope the skeptic measured (its second correction): the compiled path refuses every untyped value parameter, and `walk` fails only on a method that implements an abstract declaration (`decision-record.md` section 3.10; the ledger row).
+At the gather, R-405 is widened to the scope the skeptic measured (its second correction): the compiled path refuses every untyped value parameter, and `walk` fails only on a method that implements an abstract declaration (`decision-record.md` section 3.10; the ledger row).
 
 ## 8. The stop: the calculi of Appendix A
 
@@ -131,8 +131,8 @@ Appendix A's three calculi admit what the rule refuses: the calculus with `where
 - REPORT.md is not written: the harness refused it. Its content is in this result (the provenance block in precedentSearch; builds, diffs, probes and decisions in the other fields), and the decision record's section 8 carries the checks
 - The three number chapters are deferred to the flattening rung (POSITIONS.md:132), listed in Appendix I.1.9
 - The stray \tracingcommands line at Specification/basic-lib/objects.tex:17 stays (the brief), which makes the build's fortress.log about 377 MB; the log is not kept
-- Not traced: where either path would take an untyped implementing parameter's type from (row 405)
-- Row 404's expected-failure tests are not written (not this batch's, CLIMB-BATCH-5.md section 5)
+- Not traced: where either path would take an untyped implementing parameter's type from (R-405)
+- R-404's expected-failure tests are not written (not this batch's, CLIMB-BATCH-5.md section 5)
 - Checker count not run (125 by construction); the gate is the coordinator's
 
 ## 10. The tracked-path check
@@ -149,14 +149,14 @@ Every build log opens with its machine line: nproc 4, Intel(R) Xeon(R) Processor
 
 1. The calculi of Appendix A (section 8): his choice among the three candidates; the stop holds the batch's push until he chooses.
 2. The revision's form choices, each reported as a decision (section 4): the `\revision` callout's look and name, the front-matter paragraph and the title-page line.
-3. Row 405, found on the way: an untyped value parameter is refused compiled wherever it appears, and the specification's own `Cons` fails on both paths; home 3, because the specification says the type is inferred and gives no rule.
-4. Row 406, from the skeptic: the checker does not compare boolean arguments, which the revised text counts; a `bool` case in `cP` and its expected-failure test are owed in a later rung. The test was added at the merged-diff review's repair: `ProjectFortress/compiler_tests/XXXBoolExtendsTwice` (`compile-ladder/climb-batch-5/JUDGE-review.md`, finding 2).
+3. R-405, found on the way: an untyped value parameter is refused compiled wherever it appears, and the specification's own `Cons` fails on both paths; home 3, because the specification says the type is inferred and gives no rule.
+4. R-406, from the skeptic: the checker does not compare boolean arguments, which the revised text counts; a `bool` case in `cP` and its expected-failure test are owed in a later rung. The test was added at the merged-diff review's repair: `ProjectFortress/compiler_tests/XXXBoolExtendsTwice` (`compile-ladder/climb-batch-5/JUDGE-review.md`, finding 2).
 
 ## 13. At the gather
 
 - This report was composed (section 0).
-- Correction 1, the checker's coverage stated as measured: Appendix I's entry on the rule now says the checker does not compare `bool` arguments, though it accepts boolean parameters written out (row 406), and cites `\secref{boolparams}` beside `\secref{natparams}` (`Specification/appendices/changes.tex:82-91`); the callout at the rule says the checker enforces it "for type arguments" and points at that entry (`Specification/basic/types-vals-vars.tex:247-248`); the front-matter paragraph says "for type arguments" (`Specification/fortress/preamble.tex:57-60`). The specification was rebuilt with `./ant genSource` and `./ant tex`, the PDF copied to `Specification/fortress.pdf`, and `probes/build/base-vs-edit-pdftotext-diff.txt` regenerated. `record.md`'s note on row 402 says that `checkP` accepts boolean pairs and that rung Z's size case leaves them open, and the decision record's section 3.1 no longer says booleans "follow once the checker supports boolean parameters".
-- Correction 2: row 405 in `record.md` and the ledger, and the decision record's section 3.10, give each half its measured scope, show the grep (`probes/untyped-param-grep.txt`), and engage `Specification/preliminaries/overview.tex:75-76`, `Specification/basic/components/type-inference.tex:44-45` and the specification's own `Cons` at `Specification/basic/objects.tex:224-226`.
+- Correction 1, the checker's coverage stated as measured: Appendix I's entry on the rule now says the checker does not compare `bool` arguments, though it accepts boolean parameters written out (R-406), and cites `\secref{boolparams}` beside `\secref{natparams}` (`Specification/appendices/changes.tex:82-91`); the callout at the rule says the checker enforces it "for type arguments" and points at that entry (`Specification/basic/types-vals-vars.tex:247-248`); the front-matter paragraph says "for type arguments" (`Specification/fortress/preamble.tex:57-60`). The specification was rebuilt with `./ant genSource` and `./ant tex`, the PDF copied to `Specification/fortress.pdf`, and `probes/build/base-vs-edit-pdftotext-diff.txt` regenerated. `record.md`'s note on R-402 says that `checkP` accepts boolean pairs and that rung Z's size case leaves them open, and the decision record's section 3.1 no longer says booleans "follow once the checker supports boolean parameters".
+- Correction 2: R-405 in `record.md` and the ledger, and the decision record's section 3.10, give each half its measured scope, show the grep (`probes/untyped-param-grep.txt`), and engage `Specification/preliminaries/overview.tex:75-76`, `Specification/basic/components/type-inference.tex:44-45` and the specification's own `Cons` at `Specification/basic/objects.tex:224-226`.
 - Correction 3: the `FACTS.md` line gives the machine for its build timings and names the moved margin note beside Part IV.
 - Correction 4: the provenance block's `problem:` and `historical:` lines, above.
 - The line citations of the decision record, `record.md` and this report that the gather's three edits moved are re-anchored: `types-vals-vars.tex` callout `:238-249` to `:238-250` and `:254-257` to `:255-258`, `changes.tex:18-414` to `:18-416`, `:363-374` to `:365-376`, `:376-384` to `:378-386`, `preamble.tex:54-63` to `:54-64`. The skeptic's `SKEPTIC.md` keeps its author's line numbers and ends with a note giving the moved ones.

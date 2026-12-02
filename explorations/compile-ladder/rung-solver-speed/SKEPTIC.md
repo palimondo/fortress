@@ -40,7 +40,7 @@ other, fresh scratch folders).
       diff <(sed 's|/home/user/fortress-base16|TREE|g' skeptic/count/base/run.txt) <(sed 's|/home/user/fortress-solverspeed|TREE|g' count/change/run.txt)   -> equal
       diff <(sed 's|/home/user/fortress-solverspeed|TREE|g' skeptic/count/head/run.txt) <(sed 's|/home/user/fortress-solverspeed|TREE|g' count/change/run.txt)   -> equal
 
-  `#total 39`, `#locations 38`, `#crash none`; 178 lines of output, row 488's `:130` present. No
+  `#total 39`, `#locations 38`, `#crash none`; 178 lines of output, R-488's `:130` present. No
   line moved, not even in order.
 - I read the worker's own files too: `tmp/count/base2.log` "seconds 437 rc=0", `change.log`
   "seconds 149 rc=0", the pass's "seconds 97"; its loads 5.60, 6.55 and 3.59; its three tables equal
@@ -147,7 +147,7 @@ through `old-fortress.sh` with `tmp/old-caches`.
 | `SkSolverOkWalk` | the same without the generic trait pair | | | both `PASS`, outputs equal |
 | `SkSolverRefused` | eight refusals the solver decides: a bound that does not fit, `Mm[\Cc\]` against both instances, a join of excluding types, a bound broken at a call | 8 errors | the same 8 errors, text and places equal (`diff` prints nothing) | both refuse at load, equal |
 | `SkSolverGen` | generic overloads told apart by excluding bounds | "Invalid overloading of sel" | the same | |
-| `SkSolverGen2` | the same without `sel` | code generation stops, "duplicate entry ... $f..." (row 537's known face, both type parameters named `T`) | the same | both `PASS`, equal |
+| `SkSolverGen2` | the same without `sel` | code generation stops, "duplicate entry ... $f..." (R-537's known face, both type parameters named `T`) | the same | both `PASS`, equal |
 | `SkSolverOkT4`, `SkSolverRefusedT4` | the first and third at `FORTRESS_THREADS=4` | compile and refusals equal; run `PASS` | the same; run `PASS` | |
 
 The rung adds fields (the memos), so I ran at one thread and at four: the same results. Walk shares
@@ -157,11 +157,11 @@ errors, not a missed Meet Rule: alone, the pair is refused, "Invalid overloading
 
 ## 7. Defects and their homes; the ledger; siblings
 
-- The worker's three defects are repaired with home 1 and recorded in row 736 (record.md). My
-  programs measured no new defect: `SkSolverGen2`'s stop is row 537's, and walk's refusal of the
-  generic pair is rung W's row 373 territory, both on the old code too.
-- Ledger finds (`memo*`, `solver`, `count stage`, `huge method`, `8,000`, `Meet Rule`) give rows 370,
-  488, 547, 562, 688 and 730 as bearing on the rung. Row 547 (a verdict that depends on the units
+- The worker's three defects are repaired with home 1 and recorded in R-736 (record.md). My
+  programs measured no new defect: `SkSolverGen2`'s stop is R-537's, and walk's refusal of the
+  generic pair is rung W's R-373 territory, both on the old code too.
+- Ledger finds (`memo*`, `solver`, `count stage`, `huge method`, `8,000`, `Meet Rule`) give R-370,
+  R-488, R-547, R-562, R-688 and R-730 as bearing on the rung. R-547 (a verdict that depends on the units
   compiled before it in one JVM): the new memos live on an analyzer or a table, both per unit, and the
   only JVM-wide state added is the list of renamed variables, which never reaches an answer.
 - The guard on the other rungs: the worker's scan of each rung's present build finds the same twelve
@@ -209,8 +209,8 @@ errors, not a missed Meet Rule: alone, the pair is refused, "Invalid overloading
   But the change's audit also counted 116,461 reductions whose memo answer equals the recomputed one
   as a formula and lists its members in another order (REPORT.md section 6, `text-mismatches`): the
   change also hands later questions sets in another order, a second way, besides identity hashes, in
-  which it moves "what the checker queried earlier" (row 488's claim). The conclusion stands: no answer
-  is wrong, and the site is row 488's.
+  which it moves "what the checker queried earlier" (R-488's claim). The conclusion stands: no answer
+  is wrong, and the site is R-488's.
 - **The second pass's tests** were seen red on the change's code, not on the base's; they are red on
   the base's code too (section 2).
 - **"Idle".** Neither the worker's pair nor mine ran on an idle machine; both gains are far past 6 %.

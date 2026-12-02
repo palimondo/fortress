@@ -1,4 +1,4 @@
-problem: the checker count's one error and the distance's crash row at `__bigOperator`'s untyped `body(i)`, and the distance's sites `FortressLibrary.fss:2525` (row 679) and `:688` (P-146's thirtieth), at the last landed gate (`explorations/compile-ladder/climb-batch-13b/gate/checker-count.txt:14`, `explorations/compile-ladder/climb-batch-13b/gate/distance.txt:28`; `explorations/compile-ladder/gate/distance-sites.tsv:61`, `:78`); row 671's walk values, pinned as today's at `ProjectFortress/tests/IntMapSymdiffSingleton.fss:12-13` (at 5bf8a7c84)
+problem: the checker count's one error and the distance's crash row at `__bigOperator`'s untyped `body(i)`, and the distance's sites `FortressLibrary.fss:2525` (R-679) and `:688` (P-146's thirtieth), at the last landed gate (`explorations/compile-ladder/climb-batch-13b/gate/checker-count.txt:14`, `explorations/compile-ladder/climb-batch-13b/gate/distance.txt:28`; `explorations/compile-ladder/gate/distance-sites.tsv:61`, `:78`); R-671's walk values, pinned as today's at `ProjectFortress/tests/IntMapSymdiffSingleton.fss:12-13` (at 5bf8a7c84)
 spec: `Specification/basic-lib/basic-integers.tex:664-668` (numerator and denominator on each integer type); the specification is silent on `IntMap` (`grep -rn "SYMDIFF" Specification/basic Specification/basic-lib` names only `BooleanInterval`, `booleans.tex:392`, `:447`)
 precedent: `Library/FortressLibrary.fss:2241-2245` (Array1's `offset`) and `:2933-2940` (Array3's); `Library/FortressLibrary.fsi:675` and `Library/FortressLibrary.fss:1002` (ZZ's `numerator`); `Library/IntMap.fss:361-363` (the singleton map's own `SYMDIFF`), with `:528-534` (the node map's `union` with a singleton, `self.updateWith` at the singleton's key)
 deviation: `__bigOperator`'s `body(i)` stays untyped, against the section's repair `body(i: I): L`: walk refuses it on an unwritten list or map comprehension (section 2); `Library/FortressLibrary.fss:1314`
@@ -13,7 +13,7 @@ Branch `wip/rung-library-followups`, cut from 5bf8a7c84. Code commit 313541641 (
 
 ## 1. What changed, and why
 
-**Row 679, Array2's `offset` (`Library/FortressLibrary.fss:2528-2535`).** It answered `oops(...)` in two branches of an `if ... elif ... else (c0,c1) end`. `oops` is declared `()` (`:1781`), so the checker typed the body `OR((ZZ32, ZZ32),())` against the declared `(ZZ32, ZZ32)`. Now each bound check is a statement, `if NOT (0 <= c0 < s0) then oops(1, b0, s0, a0) end`, then the same for `c1`, then the pair. This is the shape of Array1's `offset` (`:2241-2245`) and Array3's (`:2933-2940`). Walk answers the same values: in bounds the pair, out of bounds `oops`'s `fail`.
+**R-679, Array2's `offset` (`Library/FortressLibrary.fss:2528-2535`).** It answered `oops(...)` in two branches of an `if ... elif ... else (c0,c1) end`. `oops` is declared `()` (`:1781`), so the checker typed the body `OR((ZZ32, ZZ32),())` against the declared `(ZZ32, ZZ32)`. Now each bound check is a statement, `if NOT (0 <= c0 < s0) then oops(1, b0, s0, a0) end`, then the same for `c1`, then the pair. This is the shape of Array1's `offset` (`:2241-2245`) and Array3's (`:2933-2940`). Walk answers the same values: in bounds the pair, out of bounds `oops`'s `fail`.
 
 **P-146's thirtieth site, Integral's `numerator` (`:688`).** The revival's default `numerator(self):ZZ = do z: ZZ = self; z end` (d846e3644) converted a value of the type parameter `I` into `ZZ`. No coercion does that: "Right-hand side has type Integral[\I\], but declared type is ZZ." Now `Integral` declares `numerator(self):ZZ` with no body. Each integer type writes the same body at its own type, where `z: ZZ = self` converts by ZZ's coercion from that type:
 - `ZZ32`, `ZZ64`, `NN64`: `numerator(self): ZZ = do z: ZZ = self; z end` (`Library/FortressLibrary.fss:812`, `:905`, `:985`), api lines `numerator(self): ZZ` (`Library/FortressLibrary.fsi:580`, `:638`, `:527`);
@@ -23,7 +23,7 @@ The precedent is ZZ's own `numerator(self): ZZ` (`Library/FortressLibrary.fsi:67
 
 Every object below `Integral` reaches a body. `Int`, `Long` and `UnsignedLong` reach it through their traits, `NN32` declares it, and `BigNum` reaches it through `ZZ`. The only other type below `Integral` in the corpora is `MyIntegral`, a trait (`ProjectFortress/tests/XXXComprisesGenericChildAcrossComponents.fss:6`), which walk's abstract-method check does not visit. `ant testSystem` is green (section 4).
 
-**Row 671, IntMap's node map `SYMDIFF` a singleton (`Library/IntMap.fss:570-572`).** `self.seek(other.key) SYMDIFF other` kept of the node map only the singleton `seek` finds. That is the shape of `INTERSECTION`'s (`:542`), where keeping one entry is right. Now the node map is updated at the singleton's key: the key is dropped if the node map holds it, and given the singleton's value if not. This is what the library's comment says, "returns the key/value mappings contained in exactly one input map" (`:568`). It is the singleton map's own `SYMDIFF` (`:361-363`) with the two maps' roles exchanged. The node map's `union` with a singleton (`:528-534`) already updates `self` at the singleton's key in this way. Under walk `{0,1,2} SYMDIFF {5}` is now `{0,1,2,5}` (was `{2,5}`), and `{0,1,2} SYMDIFF {1}` is `{0,2}` (was empty). (Skeptic's addition: a `SYMDIFF` of two many-entry maps whose `nodeNode` split reaches a node map and a singleton changes too, keys 2 to 7 `SYMDIFF` keys 0, 3, ..., 15 from 4 entries to the right 8; `ProjectFortress/tests/IntMapSymdiffManyEntry.fss`, SKEPTIC.md.)
+**R-671, IntMap's node map `SYMDIFF` a singleton (`Library/IntMap.fss:570-572`).** `self.seek(other.key) SYMDIFF other` kept of the node map only the singleton `seek` finds. That is the shape of `INTERSECTION`'s (`:542`), where keeping one entry is right. Now the node map is updated at the singleton's key: the key is dropped if the node map holds it, and given the singleton's value if not. This is what the library's comment says, "returns the key/value mappings contained in exactly one input map" (`:568`). It is the singleton map's own `SYMDIFF` (`:361-363`) with the two maps' roles exchanged. The node map's `union` with a singleton (`:528-534`) already updates `self` at the singleton's key in this way. Under walk `{0,1,2} SYMDIFF {5}` is now `{0,1,2,5}` (was `{2,5}`), and `{0,1,2} SYMDIFF {1}` is `{0,2}` (was empty). (Skeptic's addition: a `SYMDIFF` of two many-entry maps whose `nodeNode` split reaches a node map and a singleton changes too, keys 2 to 7 `SYMDIFF` keys 0, 3, ..., 15 from 4 entries to the right 8; `ProjectFortress/tests/IntMapSymdiffManyEntry.fss`, SKEPTIC.md.)
 
 ## 2. `__bigOperator`'s `body(i)`: written, run, held
 
@@ -61,7 +61,7 @@ So an unwritten list or map comprehension is refused. Written static arguments r
 - Walk keeps a big operator's plain-bounded parameter at `BottomType` (F-141, D2; `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java:170`, `:181`).
 - So `BIG <|[\T\]|>`'s `T` (`Library/List.fss:178`), and with it `__bigOperator`'s `I`, are `BottomType`.
 
-By the section I did not land the line and ran no suite on it: `git checkout -- Library/FortressLibrary.fss` restored it before any other edit. The count's error stays at `body(i)`, now `:1314` (three `numerator` lines above it). Typing it waits on `explorations/coordinator/review-queue.md` item 17 and the walk rung on rows 645 and 662. The measured defect is row 703 (record lines).
+By the section I did not land the line and ran no suite on it: `git checkout -- Library/FortressLibrary.fss` restored it before any other edit. The count's error stays at `body(i)`, now `:1314` (three `numerator` lines above it). Typing it waits on `explorations/coordinator/review-queue.md` item 17 and the walk rung on R-645 and R-662. The measured defect is R-703 (record lines).
 
 One way around it was measured on walk only: `body` as an untyped function expression passed straight to `desugaredClauses`, `(o.unwrap)(r.unlift(desugaredClauses(r, fn (i) => r.lift((o.body)(i)))))`. The checker types a function expression's untyped parameters from the expected arrow's domain (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:1141-1147`), here `I->L`, and walk checks no untyped parameter. On that line walk printed `<|0, 2, 4|>`, `{ 0 |-> 0, 1 |-> 1, 2 |-> 2 }` and `3` for three of the probes above, and I restored the file at once (`git status` clean). Whether the checker then types the call is not measured: the stage runs once, on the final code, and the section names `body(i: I)`. It is a question for the curator (section 8).
 
@@ -83,7 +83,7 @@ After the edit (the same command with `IntMapTest.fss`, `IntMapCombine.fss` and 
 The tests:
 - `ProjectFortress/tests/IntMapSymdiffSingleton.fss` (the revival's, 9ba86f7da): the two pins of today's values changed (section 6). A node map of five entries `SYMDIFF` a singleton, on a key it holds and on one it lacks, each asserted against the reverse order and by its size.
 - `ProjectFortress/tests/NumeratorPerType.fss`, new: `numerator(x)` for a `ZZ32`, `ZZ64`, `NN32`, `NN64` and `ZZ` against its `ZZ` value, each result checked to be a `ZZ` by a `typecase`, and `denominator(x)` against `big(1)`.
-- `ProjectFortress/tests/Array2SubscriptInBounds.fss`, new: reads and writes of a 2-by-3 array's subscripts in bounds, directly, through a subarray based at `(1,1)`, through a column and through a row. Its out-of-bounds path ends in `fail`, which no interpreter test can hold (row 639).
+- `ProjectFortress/tests/Array2SubscriptInBounds.fss`, new: reads and writes of a 2-by-3 array's subscripts in bounds, directly, through a subarray based at `(1,1)`, through a column and through a row. Its out-of-bounds path ends in `fail`, which no interpreter test can hold (R-639).
 
 The stage is the failing-then-passing test of `:2525` and `:688` (section 5).
 
@@ -121,7 +121,7 @@ Its error, from the run's output:
         Missing parameter type for i
     File FortressLibrary.fss has 1 error.
 
-`body(i)` was held, so the error stays at `body(i)`, moved from `:1311` to `:1314` by the three `numerator` lines above it. Row 680's crash is not yet the count's next error. No site comes from `body`.
+`body(i)` was held, so the error stays at `body(i)`, moved from `:1311` to `:1314` by the three `numerator` lines above it. R-680's crash is not yet the count's next error. No site comes from `body`.
 
 **The distance** (`explorations/coordinator/tools/distance/run.sh tmp/rung-library-followups/distance-postedit.txt tmp/rung-library-followups/dist-post`, 1562 s, FortressLibrary 849 s). `explorations/coordinator/tools/distance/compare.sh explorations/compile-ladder/climb-batch-13b/gate/distance.txt tmp/rung-library-followups/distance-postedit.txt` prints:
 
@@ -134,14 +134,14 @@ Its error, from the run's output:
 
 It also prints the two crash rows as "gone" and "new". They are the same two, at moved lines:
 - `FnDecl FortressLibrary.fss:1312:1-1316:4 TypeError ... Missing parameter type for i`;
-- `TraitDecl FortressLibrary.fss:2886:1-2999:2 InterpreterBug ** bug! TryChecker returned an untyped expr` (row 680).
+- `TraitDecl FortressLibrary.fss:2886:1-2999:2 InterpreterBug ** bug! TryChecker returned an untyped expr` (R-680).
 
-By row (row 577), I read `tmp/rung-library-followups/dist-post/errors.tsv` against `explorations/compile-ladder/gate/distance-sites.tsv`. Each `FortressLibrary.fss` line is mapped back through the diff (`git diff -U0 5bf8a7c84 313541641 -- Library/FortressLibrary.fss`: +1 after `:811`, +2 after `:903`, +3 after `:982`, -4 at Array2's `offset`), and messages are compared with library positions masked. Three sites are gone and none is new:
-- `FortressLibrary.fss:2525` 'Function body has type OR((ZZ32, ZZ32),()), but declared return type is (ZZ32, ZZ32).' (row 679, class OT): this rung's repair.
+By row (R-577), I read `tmp/rung-library-followups/dist-post/errors.tsv` against `explorations/compile-ladder/gate/distance-sites.tsv`. Each `FortressLibrary.fss` line is mapped back through the diff (`git diff -U0 5bf8a7c84 313541641 -- Library/FortressLibrary.fss`: +1 after `:811`, +2 after `:903`, +3 after `:982`, -4 at Array2's `offset`), and messages are compared with library positions masked. Three sites are gone and none is new:
+- `FortressLibrary.fss:2525` 'Function body has type OR((ZZ32, ZZ32),()), but declared return type is (ZZ32, ZZ32).' (R-679, class OT): this rung's repair.
 - `FortressLibrary.fss:688` 'Right-hand side has type Integral[\I\], but declared type is ZZ.' (class S1): this rung's repair.
-- `FortressLibrary.fss:130` 'Function body has type TotalComparison, but declared return type is BigReduction[\TotalComparison,TotalComparison\].' (class BR): `BIG LEXICO(g)`. This rung did not touch it, and row 488's notes name it as the file's one big operator over a generator without a return type. A big operator's body error that moves when an edit adds queries elsewhere is row 488's variation (F-53: 2 to 4 errors), so I read it as that, not as this rung's.
+- `FortressLibrary.fss:130` 'Function body has type TotalComparison, but declared return type is BigReduction[\TotalComparison,TotalComparison\].' (class BR): `BIG LEXICO(g)`. This rung did not touch it, and R-488's notes name it as the file's one big operator over a generator without a return type. A big operator's body error that moves when an edit adds queries elsewhere is R-488's variation (F-53: 2 to 4 errors), so I read it as that, not as this rung's.
 
-The two `distribute` return-type rows print at `:3096` for `:3097`, the line map's -1. The three classes that moved are the three sites' classes, so the table's classes read right here: row 577's fix holds.
+The two `distribute` return-type rows print at `:3096` for `:3097`, the line map's -1. The three classes that moved are the three sites' classes, so the table's classes read right here: R-577's fix holds.
 
 ## 6. Pins and lines changed in tests
 
@@ -170,11 +170,11 @@ The names added were checked against both test corpora and `ProjectFortress/src/
    - `body` as an untyped function expression passed to `desugaredClauses`: walk runs it (measured). The checker's verdict is not measured, and this way leaves the parameter's type to the checker's inference, where item 47's answer has the library write it (F-42).
    - `body(i: Any)`: by reading, the checker refuses `(o.body)(i)`, whose domain is `I`; not measured.
    - A walk edit giving the parameter its bound or the open type: review-queue item 17, the curator's; walk is outside this rung's files.
-2. **Row 671's shape.** Chosen: the singleton's own `SYMDIFF` body with the roles exchanged, `self.updateWith(..., other.key)` (`Library/IntMap.fss:361-363`, `:528-534`). Ways not taken:
+2. **R-671's shape.** Chosen: the singleton's own `SYMDIFF` body with the roles exchanged, `self.updateWith(..., other.key)` (`Library/IntMap.fss:361-363`, `:528-534`). Ways not taken:
    - Delegating, `other SYMDIFF self`: one line, and the same answer by the library's comment. But the test's check against the reverse order would then compare one body with itself.
    - Splitting by `nodeNode`, as the node-node case does: not the singleton's shape, and more work.
    - A `typecase` on `other`: the overload already dispatches.
-3. **Row 679's shape.** Chosen: Array1's statement form. Ways not taken:
+3. **R-679's shape.** Chosen: Array1's statement form. Ways not taken:
    - Array3's `oops(...); end`: the same shape, one token more.
    - Keeping `if ... elif ... else` and giving `oops` a result type that joins with any: no such declared type in the library, and an api change of the array family.
    - Raising `IndexOutOfBounds` in place of `oops`: it changes walk's failure, and it is not the library's shape.
@@ -185,8 +185,8 @@ The names added were checked against both test corpora and `ProjectFortress/src/
 
    The bodies sit after each type's `opr /`, in both files, so each component and api pair reads alike; ZZ's component has it after its getters.
 5. **NumeratorPerType's check of the type.** Chosen: a `typecase` helper beside the value checks, since walk's `=` across `ZZ32` and `ZZ` could pass on a result left unconverted. Not taken: values only.
-6. **Row 703.** Chosen: a new row (home 3, reproducer `none`). Ways not taken:
-   - A note on row 645 or 662: other symptoms and other parameters (`SUM`'s open `T`, `Set`'s open `R`).
+6. **R-703.** Chosen: a new row (home 3, reproducer `none`). Ways not taken:
+   - A note on R-645 or R-662: other symptoms and other parameters (`SUM`'s open `T`, `Set`'s open `R`).
    - Leaving review-queue item 17 as its only record: it records the instance, not this consequence for the count.
 7. **The ladder subset.** Chosen: the seven files whose recorded first error in the baseline's `ladder.tsv` names something this rung touched (`Integral`, `big`/`numerator`, `Array1`, `Array2`): BitTwiddle, RationalTest, ColonOperator, objectExprMystery, rightOverload, wrongOverload, ReplicaTest. None is in the 85 of the landed `ladder.tsv` or in the baseline's `raw/`, so each is compared with its baseline `ladder.tsv` row. Not taken: IntMapTest, whose first error names `Comprehension`.
 
@@ -216,7 +216,7 @@ None. `Specification/basic-lib/basic-integers.tex:667-668`, "For finite integers
 
 - A comprehension refused at `body`'s parameter: `ProbeListComp` (section 2), with `I = BottomType`, and `(ZZ64,BOTTOM)` for an unwritten map comprehension. This holds on the typed line only, which did not land. No gated test's verdict changes (section 4).
 - The count's table after the edit: byte-equal to 13b's, total 1, its error `Library/FortressLibrary.fss:1314:10` 'Missing parameter type for i', 303 s against the 900 s limit (13b's 387 s). No site comes from `body`.
-- The distance moved one site more than by reading: `FortressLibrary.fss:130` (`BIG LEXICO(g)`, class BR), untouched, row 488's variation (section 5).
+- The distance moved one site more than by reading: `FortressLibrary.fss:130` (`BIG LEXICO(g)`, class BR), untouched, R-488's variation (section 5).
 - Each repair's precedent line: `Library/FortressLibrary.fss:2241-2245` and `:2933-2940`; `Library/FortressLibrary.fsi:675`; `Library/IntMap.fss:361-363`. No api declaration beyond the four `numerator` lines.
 - The pins changed in `IntMapSymdiffSingleton.fss`, lines 12 and 13 (section 6).
 - A site whose repair, as the section gives it, waits on a walk change: `body(i)` at `:1314` (review-queue item 17). The untyped function expression is a library-only way, not measured on the checker (section 2).
@@ -225,11 +225,11 @@ Not reached: a type below `Integral` refused at load; a team test line changed; 
 
 ## 12. Defects and their homes
 
-- Row 671, the node map `SYMDIFF` a singleton: home 1, repaired. `IntMapSymdiffSingleton` asserts it (red before, green after).
-- Row 679, Array2's `offset` typed `OR((ZZ32, ZZ32),())`: home 1, repaired. The distance stage is its test (site gone), and `Array2SubscriptInBounds` keeps walk's values.
+- R-671, the node map `SYMDIFF` a singleton: home 1, repaired. `IntMapSymdiffSingleton` asserts it (red before, green after).
+- R-679, Array2's `offset` typed `OR((ZZ32, ZZ32),())`: home 1, repaired. The distance stage is its test (site gone), and `Array2SubscriptInBounds` keeps walk's values.
 - `:688`, Integral's `numerator` default: home 1, repaired. The distance stage is its test (site gone), and `NumeratorPerType` checks walk's values.
-- Walk refuses `body(i: I)` on an unwritten list or map comprehension: home 3, row 703, reproducer `none`. No program on the tree as it stands shows it, since the line it needs is not landed; the row's notes give the program and the message. Review-queue item 17 holds the open choice behind it.
-- `BIG LEXICO(g)`'s site gone untouched: row 488's variation, already recorded there; a note for it is in the record lines.
+- Walk refuses `body(i: I)` on an unwritten list or map comprehension: home 3, R-703, reproducer `none`. No program on the tree as it stands shows it, since the line it needs is not landed; the row's notes give the program and the message. Review-queue item 17 holds the open choice behind it.
+- `BIG LEXICO(g)`'s site gone untouched: R-488's variation, already recorded there; a note for it is in the record lines.
 
 ## 13. For FACTS
 

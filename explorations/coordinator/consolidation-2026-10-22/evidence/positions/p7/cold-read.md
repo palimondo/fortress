@@ -6,16 +6,16 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` and the allo
 
 **Decided:** The programs in `ProjectFortress/demos/` must keep working. A change that breaks a demo repairs the demo in the same batch, when the repair is known (example: the integer-power change, P-153, rewrote `10^(-4)` as `10.0^(-4)` in the BiCGSTAB demos and `10^(-6)` as `10.0^(-6)` in `npbft.fss`). A demo that breaks because a feature is missing is brought back once the feature exists. The demos that fail today are to be rewritten where the way is known.
 
-**Applies:** to every change that breaks a demo, and to the demos that fail now. The entry lists four groups of today's failures: five demos that walk refuses at load for an inherited abstract method with no body (row 670); `trips.fss`, whose `generator` object the compiled checker's self-type rule refuses (row 710); the timing line of the two BiCGSTAB demos, which stops walk (row 791); and reductions without a written static argument, which the compiled checker refuses because P-48's bound rule gives them no instance (row 731).
+**Applies:** to every change that breaks a demo, and to the demos that fail now. The entry lists four groups of today's failures: five demos that walk refuses at load for an inherited abstract method with no body (R-670); `trips.fss`, whose `generator` object the compiled checker's self-type rule refuses (R-710); the timing line of the two BiCGSTAB demos, which stops walk (R-791); and reductions without a written static argument, which the compiled checker refuses because P-48's bound rule gives them no instance (R-731).
 
 **Requires:** a worker whose change breaks a demo and who knows the repair must rewrite the demo in the same batch. A worker must not leave a known repair for later.
 
 **Unfinished:** measure which demos run; then rewrite those with a known repair. Both are candidates for the next batch (PLAN, phase 3, item 19), not yet scheduled.
 
 **Could not resolve:**
-- "kept running": on which path, walk, the compiled path, or both? The failure list mixes walk refusals (rows 670, 791) and compiled-checker refusals (rows 710, 731), which suggests both, but the entry never says so. Unclear wording.
-- "each demo that fails today is to be respelled where the way is known: [list]": reads two ways. Either the four groups are the failures whose repair is known, or they are all of today's failures and only some of them have a known repair. For `trips.fss` and the row-731 reductions it is not said what the rewrite would be, or whether the fault is in the demo or in the checker. Unclear wording.
-- The line between "respelled" and "made to run again once the feature is built": when a checker refusal (rows 710, 731) is a missing feature or a checker defect, does the worker rewrite the demo or wait? Unclear wording.
+- "kept running": on which path, walk, the compiled path, or both? The failure list mixes walk refusals (R-670, R-791) and compiled-checker refusals (R-710, R-731), which suggests both, but the entry never says so. Unclear wording.
+- "each demo that fails today is to be respelled where the way is known: [list]": reads two ways. Either the four groups are the failures whose repair is known, or they are all of today's failures and only some of them have a known repair. For `trips.fss` and the R-731 reductions it is not said what the rewrite would be, or whether the fault is in the demo or in the checker. Unclear wording.
+- The line between "respelled" and "made to run again once the feature is built": when a checker refusal (R-710, R-731) is a missing feature or a checker defect, does the worker rewrite the demo or wait? Unclear wording.
 - "the five that walk refuses at load": the five demos are not named. Unclear wording (the ledger row presumably names them).
 - "the compiled checker's self-type rule": not in the skill. Language concept I lack.
 - "P-48's bound rule" and "get no instance": the skill says a type parameter that a call does not fix takes its bound, but "get no instance" (no instantiation is inferred? no overload instance exists?) can be read two ways. Partly a concept I lack, partly unclear wording.
@@ -139,7 +139,7 @@ Read with only `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` and the allo
 
 **Requires:** a worker must not add a marker, Java class name or hash code to the default print.
 
-**Unfinished:** on the compiled path: an `asDebugString` that prints as walk's does, `a Box: Box`, where the compiled one prints `Box` (row 363); and a fix for printing an object that declares or inherits a zero-argument member named `toString`, which overflows the stack (row 321). PLAN's phase 4, "From the reviews", holds the latter, which will reach every object with no `asString` once the compiled path reads the one library.
+**Unfinished:** on the compiled path: an `asDebugString` that prints as walk's does, `a Box: Box`, where the compiled one prints `Box` (R-363); and a fix for printing an object that declares or inherits a zero-argument member named `toString`, which overflows the stack (R-321). PLAN's phase 4, "From the reviews", holds the latter, which will reach every object with no `asString` once the compiled path reads the one library.
 
 **Could not resolve:**
 - "A debug marker, such as the Java class name that the curator first leaned to, goes in `asDebugString` instead" against "an `asDebugString` that prints as walk's does, `a Box: Box`": walk's form is not the Java class name. So does `asDebugString` carry the Java class name, or walk's `a Box: Box`? Reads two ways. Unclear wording.

@@ -48,7 +48,7 @@ I set aside the cold reader's questions about the project's terms (walk, rung, t
 - **How it misled.** The reader asks whether `ceiling` is one of "the methods", and whether "keep the type" means `QQ` or keeping `ZZ`. `truncate` is a method too, yet it is listed as giving ℤ. So the reader cannot tell which state is the target. A worker building P-68's rung could keep `ceiling` at `ZZ`, or turn `truncate` into `QQ`.
 - **What he meant.** His "later make it consistent with the ruling on float" took way 3 of 07:19:47 as the later step: "the `floor` and `ceiling` methods return `QQ` and pass infinities through, while the brackets and `truncate` return `ZZ` and raise". The float ruling, P-68, names the same split: `floor` and `ceiling` keep the type; ⌊x⌋, ⌈x⌉, `round` and `truncate` give ℤ.
 - **Where it comes from.** The last sentence was kept word for word. The rewrite changed only "peer methods" into "peer languages". The mix of `ZZ` and ℤ in one entry adds to the doubt. They are one type, but a reader without context cannot know it.
-- **Fix.** "A rung after the switch-over makes `QQ` follow the float ruling (row 330): `floor` and `ceiling` then keep `QQ`, and the brackets, `round` and `truncate` give `ZZ`." This rests on 2026-10-09T07:28:28.361Z and on way 3 of the 07:19:47.208Z text that it took.
+- **Fix.** "A rung after the switch-over makes `QQ` follow the float ruling (R-330): `floor` and `ceiling` then keep `QQ`, and the brackets, `round` and `truncate` give `ZZ`." This rests on 2026-10-09T07:28:28.361Z and on way 3 of the 07:19:47.208Z text that it took.
 
 **Not drifts.**
 - "Is the paragraph revised already?" It is: Appendix I records the change, and names `DivisionByZero` as the exception (`Specification/appendices/changes.tex:3815-3820`). The reader lacks this status.
@@ -120,7 +120,7 @@ I set aside the cold reader's questions about the project's terms (walk, rung, t
 
 **Not drifts.**
 - "Values" in the title against "type-level" in the addendum's file name. The file is named after the question, whether a clause is read at the level of types, so this is project context.
-- Astra's third point, that the proof holds only where closed families are in fact closed (rows 487 and 551), has been absent since the consolidation. The writer names it for the coordinator. The reader takes away nothing wrong from its absence, and the specification states the assumption (`overloading.tex:731-734`).
+- Astra's third point, that the proof holds only where closed families are in fact closed (R-487 and R-551), has been absent since the consolidation. The writer names it for the coordinator. The reader takes away nothing wrong from its absence, and the specification states the assumption (`overloading.tex:731-734`).
 
 ## P-62
 

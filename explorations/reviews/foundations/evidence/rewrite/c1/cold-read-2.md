@@ -121,21 +121,21 @@ The specification already states `Any`, with a callout that the Feb 2011 Working
 
 **Applies:**
 - The rule applies to the language on both paths.
-- The compiled path's `Object` bound comes from Steele's 2012 setting at `Shell.java:372` (in `useCompilerLibraries()`). It is implementation only and not the language's rule. Because of it, `fortress compile` refuses generics instantiated at a tuple (row 412), or sometimes compiles them wrong (row 691).
+- The compiled path's `Object` bound comes from Steele's 2012 setting at `Shell.java:372` (in `useCompilerLibraries()`). It is implementation only and not the language's rule. Because of it, `fortress compile` refuses generics instantiated at a tuple (R-412), or sometimes compiles them wrong (R-691).
 - The switch-over alone does not fix this. Changing that one line does.
-- Two compiled-path failures do not depend on the bound, so the line change will not fix them: `()` as a static argument (row 339), and a generic dotted method with one tuple-typed parameter (no ledger row yet).
+- Two compiled-path failures do not depend on the bound, so the line change will not fix them: `()` as a static argument (R-339), and a generic dotted method with one tuple-typed parameter (no ledger row yet).
 - Java interoperability gives no ground for `Object`: `java.lang.Object` maps to Fortress `Any` (`NamingCzar.java:447`).
 
 **Requires:**
 - Treat `Any` as the bound in the language, the specification and the library.
 - Do not take the compiled path's `Object` behaviour as the rule, or as a reason to bound library parameters by `Object`.
-- Do not expect the switch-over to fix rows 412 and 691, and do not expect the line change to fix row 339 or the dotted-method case.
+- Do not expect the switch-over to fix R-412 and R-691, and do not expect the line change to fix R-339 or the dotted-method case.
 
 **Unfinished:** Change the line at `Shell.java:372` to `false`, in climb batch 22c.
 
 **Could not resolve:**
 - "its `Object` sentence is not in the 1.0 release of 2008" (unclear wording). The entry does not say what this shows. I read it as "the sentence is a late addition, not the original design", but under P-26 a later sentence would weigh more, not less. So I cannot tell how this point weighs.
-- The entry conflicts with the skill (unclear wording across sources). `references/compiler.md` line 69 says the compiled path rejects generics instantiated at a tuple type "until the switch-over (ledger row 412)". This entry says "The switch-over does not end this by itself; that one line does." A worker who reads both gets two answers. The entry is the more specific and is presumably right.
+- The entry conflicts with the skill (unclear wording across sources). `references/compiler.md` line 69 says the compiled path rejects generics instantiated at a tuple type "until the switch-over (ledger R-412)". This entry says "The switch-over does not end this by itself; that one line does." A worker who reads both gets two answers. The entry is the more specific and is presumably right.
 - "Steele's setting of 2012" (unclear wording, mild). From "the change of that line to `false`", I read it as a boolean flag set to true at that line, but the entry never names the flag.
 - "(no ledger row yet)" (unclear wording, mild). The entry does not say whether a worker who meets this failure should add the row.
 
@@ -169,7 +169,7 @@ The ground: the specification is ambiguous.
 - "Component and API Identity" (`Specification/basic/components/apis.tex`) asks for no body and is silent on the declaration.
 - "Export Statements" (`Specification/basic/components/source-code.tex`) reads either way.
 
-Where the text is silent or ambiguous, the team's checker rule binds (P-37). The team's prelude restates each such member without a body, and the team's export check refused a component that left one out (in their tree by Dec 2011). The `NoSuchMethodError` that compiled clients hit without the declaration (row 816) is the cost of the other reading, not the ground for this one.
+Where the text is silent or ambiguous, the team's checker rule binds (P-37). The team's prelude restates each such member without a body, and the team's export check refused a component that left one out (in their tree by Dec 2011). The `NoSuchMethodError` that compiled clients hit without the declaration (R-816) is the cost of the other reading, not the ground for this one.
 
 **Applies:** To every component that exports an api with `abstract` members, the library included. It is a source rule, so it holds whichever path runs the code. The compiled export check enforces it, and the checker then checks that each object defines the member.
 
@@ -179,7 +179,7 @@ Where the text is silent or ambiguous, the team's checker rule binds (P-37). The
 - Do not justify the rule by the `NoSuchMethodError`. The ground is the ambiguous text plus the team's checker rule.
 
 **Unfinished:**
-- Repair row 816.
+- Repair R-816.
 - Restore the export check's "count".
 - Add 12 bodyless declarations in five component traits.
 

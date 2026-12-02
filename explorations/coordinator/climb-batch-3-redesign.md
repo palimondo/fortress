@@ -29,7 +29,7 @@
 - The finishing worker's wall is 39.7 minutes, not the handover's "about 50" (`:74`), which was the worker's own guess in its hand-back. 15 of the 39.7 were the full gate, 04:20-04:35 (RECORD.md:142).
 - Against the run [C]: the downstream is 7.5% of its 8,187,390 harness tokens and 11.0% of its 598.8 M processed. The coordinator's 8.5 M on the session's tier is 73% of what the run's six judges processed there (11,662,348).
 - Elapsed from the run's end to the landing commit, 01:31:23 to 04:37:31: 186 minutes, of which 138.9 were waiting for Pavol's "Finish" (01:39:05 to 03:57:57) [T].
-- What the finishing worker did (its hand-back): the 103 declaration in four records and the manifest, `review2`'s B1 (row 362 to home 2, a gated compiler pair) and B2 (rows 374-377, two more gated tests), three record corrections the stop analysis found, rung L's owed `REPORT.md` and `SKEPTIC.md`, the full gate, the commit stage's landing commit, push and cleanup. Nobody reviewed its B2 homes before they landed.
+- What the finishing worker did (its hand-back): the 103 declaration in four records and the manifest, `review2`'s B1 (R-362 to home 2, a gated compiler pair) and B2 (R-374, R-375, R-376, R-377, two more gated tests), three record corrections the stop analysis found, rung L's owed `REPORT.md` and `SKEPTIC.md`, the full gate, the commit stage's landing commit, push and cleanup. Nobody reviewed its B2 homes before they landed.
 - Not counted as downstream: the cost worker (190,063 tokens, 7.8 min) and this note's worker, both Pavol's questions about the run, not steps to land it.
 
 ## 2. The coordinator's own turns, 01:30 to 04:40
@@ -59,7 +59,7 @@
 (a) **Allow N review repairs.**
 - Each extra round costs 618,402 tokens and 36.5 min without a new ruling, or 810,131 tokens, 48.0 min and 191,729 on the session's tier with one [C]. The round that approves also re-runs the full gate, which a landing needs anyway.
 - In batch 3 alone, neither N = 2 nor N = 3 lands anything: the count stops the run at the gate.
-- What the second refusal caught: B1 and B2. Both were already in the gathered tree when the first review read it, both concern records and homes ("neither is a source-hunk defect", `review2` [J]), and together they produced four new ledger rows, row 362 moved to home 2, and three expected-failure tests at the landing (RECORD.md:128-138).
+- What the second refusal caught: B1 and B2. Both were already in the gathered tree when the first review read it, both concern records and homes ("neither is a source-hunk defect", `review2` [J]), and together they produced four new ledger rows, R-362 moved to home 2, and three expected-failure tests at the landing (RECORD.md:128-138).
 - A third pass would probably have found more. Each fresh reader did: the review 2 blocking and 10 fixed, `review2` 2 and 8, and then the stop analysis 3 errors `review2` missed, one of them `judge:review`'s false "green on every stage" (JUDGE-review.md:11, corrected at the landing).
 - The risk of a larger N is not a looser check but a loop that does not converge, at 0.6-0.8 M tokens and 36-48 minutes a round.
 
@@ -67,8 +67,8 @@
 - Skeptics: this absorbs M (three textual corrections, RECORD.md:69) and C (six, the dropped "a number or" among them, RECORD.md:28), but not S (a source change and new assertions) or R (a new gated home) [C §4].
 - The saving is 1,279,923 tokens, 356,587 of them on the session's tier, and 67.2 agent-minutes. A replay of the two-slot queue with the run's own walls reproduces the gather's start within 13 s and moves it from 23:45:46 to 23:15:50, **29.7 minutes** earlier.
 - It needs check 0 (`:582`) to take a wrong line number as a required correction, and `:610` to name the case.
-- The risk: the second passes found real things. `skeptic2:M` found the soundness-paragraph correction and row 373; `skeptic2:C` found the row-293 append (RECORD.md:69, :76, :35, :74). Under (b) those rest on the review. Required corrections are closed by the gather (`:786`) and checked by the review (`:849`), and this batch's all were (RECORD.md:28, :39, :52, :69).
-- The review: its rule already sends record defects to its own commit (`:855`) and allows a source file when a correction needs one (`:863`). If a missing home 2 were named as the review's to place (write the `XXX` test, show it red on a deliberate fix, return the path, which re-runs the gate by `:1311`), it would have absorbed the first review's finding 1 (rows 356 and 369) and `review2`'s B1 and B2. It would not have absorbed finding 2, `Condition.map` left ungated, which was a decision (JUDGE-review.md §3).
+- The risk: the second passes found real things. `skeptic2:M` found the soundness-paragraph correction and R-373; `skeptic2:C` found the R-293 append (RECORD.md:69, :76, :35, :74). Under (b) those rest on the review. Required corrections are closed by the gather (`:786`) and checked by the review (`:849`), and this batch's all were (RECORD.md:28, :39, :52, :69).
+- The review: its rule already sends record defects to its own commit (`:855`) and allows a source file when a correction needs one (`:863`). If a missing home 2 were named as the review's to place (write the `XXX` test, show it red on a deliberate fix, return the path, which re-runs the gate by `:1311`), it would have absorbed the first review's finding 1 (R-356 and R-369) and `review2`'s B1 and B2. It would not have absorbed finding 2, `Condition.map` left ungated, which was a decision (JUDGE-review.md §3).
 - Saving when only homes are at stake: 810,131 tokens, 191,729 on the session's tier, 48.0 min. Risk: the review grades tests it wrote. The gate proves they fail as expected, not that they assert the right answer; the finishing pass had the same property.
 
 (c) **Judges on the workers' tier.**
@@ -76,7 +76,7 @@
 - All six on the workers' tier moves all of it; the totals stay about the same, although the judges' 1.7 calls per request may not carry over.
 - Keeping `judge:stop` and `judge:gate` on the session's tier saves 902,401 (82%) in batch 3: `judge:P:stop` ruled a reserved fork, the ruling the session's tier exists for. `judge:gate` alone saves all 1,094,949 here, since no gate judge ran.
 - Wall time does not change.
-- Risk: a weaker ruling costs a repair, and every ruling's result is re-read by a second skeptic or a re-review. The session's tier was not error-free here: `judge:review` read the red gate as green and put row 369's fix at `FTupleLike.java:60`, which the repair measured wrong (REPAIR-review.md §1).
+- Risk: a weaker ruling costs a repair, and every ruling's result is re-read by a second skeptic or a re-review. The session's tier was not error-free here: `judge:review` read the red gate as green and put R-369's fix at `FTupleLike.java:60`, which the repair measured wrong (REPAIR-review.md §1).
 - Lines: `:1226`, `:1319`, and the tier comments at `:21-22` and `:38`.
 
 (d) **The shared prefix in the system prompt.**
@@ -91,7 +91,7 @@
 
 (f) **Others from the numbers.**
 - f1, **check the declaration at the rung stage.**
-  - L's own table read 103 when `rung:L` ended at 19:43, and `skeptic:L` re-ran it by 21:52 [C]; the manifest said 102, and only the gate said so, at 00:43. Pavol was deciding rows 333, 334 and 346 in between (21:17-21:49).
+  - L's own table read 103 when `rung:L` ended at 19:43, and `skeptic:L` re-ran it by 21:52 [C]; the manifest said 102, and only the gate said so, at 00:43. Pavol was deciding R-333, R-334 and R-346 in between (21:17-21:49).
   - The change: `RUNG_SCHEMA` and `SKEPTIC_SCHEMA` (`:713-760`) carry the post-edit total, the script logs a mismatch after the skeptic stage, and the gate reads its declarations from a tracked file when it starts rather than from `:1272`, so an answer given during the run applies to it.
   - Price about 0 tokens. It removes the stop no loop could pass. With (a) at N = 2 or the review half of (b) as well, batch 3 could have landed inside the run.
 - f2, **leave nothing untracked after a stopped run.**

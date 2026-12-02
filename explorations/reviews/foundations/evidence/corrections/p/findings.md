@@ -15,7 +15,7 @@ Ground: the judge's reasoning; his caution of 2026-10-26 07:30:36. Old reader: s
 **P-37** (c), the premise. At issue: "the compiled path reads the interpreter's library with it"
 Reports: "the premise is unmeasured, not refuted … F-34 and [the phase 3 exit judgement's] two phase-4 zeros are now the answer, and the entry should carry it" (tenet 3).
 Plain: The library is shown to check, not to run, compiled.
-Ground: F-34 (52 refusals); his doubt of 2026-09-20 15:18:35. Elsewhere: F-34, F-291, rows 339, 832 (0d2206c5f); the entry: no.
+Ground: F-34 (52 refusals); his doubt of 2026-09-20 15:18:35. Elsewhere: F-34, F-291, R-339, R-832 (0d2206c5f); the entry: no.
 
 **P-37** (d), three files. At issue: "`CompilerLibrary`, `CompilerBuiltin` and `CompilerAlgebra`"
 Reports: "names three files, so that `CompilerSystem` falls outside its letter" (trap key, scenario 4).
@@ -55,4 +55,4 @@ Ground: `Specification/basic/components/source-code.tex:372-385`; the team's che
 **P-158** (b), the date. At issue: "export check of 2012 enforces it"
 Reports: "the count is Sukyoung Ryu's, `ac0d41de0`, 2009-05-08; `5a68404fd` and `a9c625b1e` of 2012 are parentless snapshots" (rewrite note, "Still owed").
 Plain: False date: the member count is of 2009-05-08.
-Ground: commit ac0d41de0 (sukyoungryu). Elsewhere: row 816 (60aaeb6bb); the entry: no.
+Ground: commit ac0d41de0 (sukyoungryu). Elsewhere: R-816 (60aaeb6bb); the entry: no.

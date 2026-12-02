@@ -154,18 +154,18 @@ The rules for the row-wise operations are in their definitions above (`rmsnorm`,
 
 {{fig:def_sum}}
 
-The library's `SUM` is sealed to `Number` (ledger rows 44 and 45). The specification's `except` clause on the library import hides its `BIG +`, and one five-line reduction object reopens Σ to matrices and to gradient environments (rows 41 and 46). Every Σ in the program, over scalars in RMSNorm and softmax, over positions in the loss, over heads in the concatenation's pullback, is that one operator.
+The library's `SUM` is sealed to `Number` (ledger R-44 and R-45). The specification's `except` clause on the library import hides its `BIG +`, and one five-line reduction object reopens Σ to matrices and to gradient environments (R-41 and R-46). Every Σ in the program, over scalars in RMSNorm and softmax, over positions in the loss, over heads in the concatenation's pullback, is that one operator.
 
 ## The carriers
 
 {{fig:def_mat}}
 {{fig:def_params}}
 
-What the language gives: a runtime-sized matrix from `array[\RR64\](n, m)` that dispatches as the library's `Matrix`, with `+`, `-`, juxtaposition as the product, `scale`, `t()`, `map` and `ivmap` (ledger rows 52 and 57); generators, comprehensions and big operators; closures; `value object`; operator declarations including postfix, prefix and enclosing forms; a `Map` with a combining union; and rendering rules that set `_W` bold, `x_bar` as x̄, `m_hat` as m̂, `d_k` with its subscript, `SUM` as Σ and `ODOT` as ⊙.
+What the language gives: a runtime-sized matrix from `array[\RR64\](n, m)` that dispatches as the library's `Matrix`, with `+`, `-`, juxtaposition as the product, `scale`, `t()`, `map` and `ivmap` (ledger R-52 and R-57); generators, comprehensions and big operators; closures; `value object`; operator declarations including postfix, prefix and enclosing forms; a `Map` with a combining union; and rendering rules that set `_W` bold, `x_bar` as x̄, `m_hat` as m̂, `d_k` with its subscript, `SUM` as Σ and `ODOT` as ⊙.
 
-What the user level adds, and why: `Mat` exists to name the array type once, since `type` aliases are specified but unimplemented (row 18), and to spell the library's `t()` and `scale` as `^T` and juxtaposition and add ⊙, elementwise `/` and √. `Params` exists so that θ, ∇θL and Adam's moments are one kind of thing with `+`, `-`, ⊙, `/` and √ over the whole family, which is what makes Adam four lines. `Node` and its rules are the differentiation engine, 54 lines. The Σ object is five.
+What the user level adds, and why: `Mat` exists to name the array type once, since `type` aliases are specified but unimplemented (R-18), and to spell the library's `t()` and `scale` as `^T` and juxtaposition and add ⊙, elementwise `/` and √. `Params` exists so that θ, ∇θL and Adam's moments are one kind of thing with `+`, `-`, ⊙, `/` and √ over the whole family, which is what makes Adam four lines. `Node` and its rules are the differentiation engine, 54 lines. The Σ object is five.
 
-Where a mismatch remains: the node's value is reached as `.data` and its pullback as `.pull`, so the backward rules carry those two words the formulas do not; a superscript cannot follow a dotted field directly (`(B.data)^T`, a parser gap, `probes/g4a_*`); a list element cannot be followed by a field or a superscript without parentheses (`(hs[h])`, rows 1 to 3); a reduction cannot be an infix operand without parentheses (row 6); and the row-wise operations are written entry by entry, a choice: the library has no row broadcasting, but a `diag` product on `Mat` would set RMSNorm as a matrix formula (`run-b2-review-probes/RvwBroadcast.out`).
+Where a mismatch remains: the node's value is reached as `.data` and its pullback as `.pull`, so the backward rules carry those two words the formulas do not; a superscript cannot follow a dotted field directly (`(B.data)^T`, a parser gap, `probes/g4a_*`); a list element cannot be followed by a field or a superscript without parentheses (`(hs[h])`, R-1, R-2, R-3); a reduction cannot be an infix operand without parentheses (R-6); and the row-wise operations are written entry by entry, a choice: the library has no row broadcasting, but a `diag` product on `Mat` would set RMSNorm as a matrix formula (`run-b2-review-probes/RvwBroadcast.out`).
 
 ## Adam, training and sampling
 
@@ -214,19 +214,19 @@ Every notational departure that remains, classified. Reproducers are under `prob
 |---|---|---|
 | `(Q K^T)/(SQRT d_k)` needs its parentheses to set as a stacked fraction; the loose `/` sets inline | typesetter | `figures/variants.png` |
 | `(B.data)^T`: a superscript cannot follow a dotted field access | implementation gap (parser) | `probes/g4a_*`; spec grammar admits it |
-| `(hs[h]).pull`, `(hs[0]).rows`: a list element cannot be followed by a field | implementation gap | ledger rows 1 to 3 |
-| `transpose(mat(…))` in the checker: a superscript cannot follow a call's argument list | design limit | ledger row 4 (the spec's own static error) |
+| `(hs[h]).pull`, `(hs[0]).rows`: a list element cannot be followed by a field | implementation gap | ledger R-1, R-2, R-3 |
+| `transpose(mat(…))` in the checker: a superscript cannot follow a call's argument list | design limit | ledger R-4 (the spec's own static error) |
 | `_Wq[h]` for W^Q_h | typesetter | rendering rules, appendix D.1 |
 | `X'` for the residual stream: `X1` sets in roman | typesetter | `probes/../figures/g1f_render.png`; Fortify deviates from the spec's rule (c) |
-| `positions` as a list rather than `_Wp[0 # T]` | justified choice | two subscript overloads on `List` and `Range` need an `excludes` pair (Meet Rule, `advanced/overloading.tex:224-272`, ledger row 33); a user trait with `excludes`, a `typecase`, or one overload on `Generator[\ZZ32\]` would admit both (`probes/g4e_*`, `run-b-vs-run-b2-probes/RvwGenSubscript.out`); the list was kept |
+| `positions` as a list rather than `_Wp[0 # T]` | justified choice | two subscript overloads on `List` and `Range` need an `excludes` pair (Meet Rule, `advanced/overloading.tex:224-272`, ledger R-33); a user trait with `excludes`, a `typecase`, or one overload on `Generator[\ZZ32\]` would admit both (`probes/g4e_*`, `run-b-vs-run-b2-probes/RvwGenSubscript.out`); the list was kept |
 | `concat` by a fill instead of `[ h1 h2 h3 h4 ]` | implementation gap | `probes/g1d_*`: rank-one pasting and non-square blocks fail; unpasting unimplemented |
-| `SUM` redeclared over `Any`; Unicode ∑ is not an accumulator | library gap vs spec; implementation gap | ledger rows 41, 44, 5 |
-| `(SUM[…])` inside an infix expression | design limit | ledger row 6 |
+| `SUM` redeclared over `Any`; Unicode ∑ is not an accumulator | library gap vs spec; implementation gap | ledger R-41, R-44, R-5 |
+| `(SUM[…])` inside an infix expression | design limit | ledger R-6 |
 | `pull` as a method over the `pullback` field: `A.pullback(x)` is a method invocation by the spec's dotted-chain rule, so a field holding a function needs `(A.pullback)(x)`, `A.pullback (x)` or a method | design limit | `probes/g4d_*`; `basic/operators/juxtameaning.tex` |
 | `-infinity` from `import Constants.{...}` rather than the spec's `∞` object, which never shipped | library gap vs spec | `probes/g4h_*`; `basic/expressions/literals.tex:225-228`; `Library/Constants.fss:17` |
-| `10.0^(-5)` for 1e-5 | design limit | ledger rows 14 and 16 |
-| `Transformer` rather than `GPT` | design limit | ledger row 7: an all-capital word is an operator |
-| `data` for the node's value: `value` is reserved | design limit | ledger row 8 |
+| `10.0^(-5)` for 1e-5 | design limit | ledger R-14 and R-16 |
+| `Transformer` rather than `GPT` | design limit | ledger R-7: an all-capital word is an operator |
+| `data` for the node's value: `value` is reserved | design limit | ledger R-8 |
 | `epsilon_adam` beside `epsilon` | naming | two constants named ε in the reference |
 | entry-by-entry row operations | justified choice, corrected after review | the library has no row broadcasting, but `diag(1/r) X` on this program's own `Mat` gives the same RMSNorm (`run-b2-review-probes/RvwBroadcast.out`); the entry-by-entry form was a choice, not a limit |
 | `value object` declared, not enforced | implementation gap | `probes/g1a_varfield.out`: a `var` field in a value object is accepted; `probes/g1a_equality2.out`: value equality degenerates |
@@ -251,10 +251,10 @@ Added after the Phase 1 review (`explorations/reviews/run-b2-phase1.md`), which 
 | ASCII source beside each render, Python where it helps | adopted | every render carries its source; the reference is quoted with line numbers |
 | the literature line typeset at parity | adopted | `figures/formulas/` through the same pipeline |
 | render the Adam and sampling pairs | adopted, sampling not judged | `def_adam`, `def_sample`; the by-eye table above had no sampling row until the review pointed it out: sampling does not read as the formula (two `var` loops) |
-| correct the ledger row on chained subscripting | not applicable | the brief forbids editing the ledger; rows 1 to 3 already carry the finding |
+| correct the ledger row on chained subscripting | not applicable | the brief forbids editing the ledger; R-1, R-2, R-3 already carry the finding |
 | letter-subscript weight names where the paper uses letters | missed for the unindexed weights | `_W_o` and `_W_lm` render as **W**_o and **W**_lm (`run-b2-review-probes/pairs/rvw_names3.png`); only the indexed `_W_q[h]` is blocked by a double subscript |
 | figure provenance hashes and a departures table with reproducer links | table adopted, hashes missed | the departures table above |
-| a reduction identity that is the carrier's own zero | missed | `PlusReduction.empty(): Any = 0` reproduces ledger row 45 at user level; harmless here only because every Σ runs over a non-empty range |
+| a reduction identity that is the carrier's own zero | missed | `PlusReduction.empty(): Any = 0` reproduces ledger R-45 at user level; harmless here only because every Σ runs over a non-empty range |
 
 Eight adopted, three partial, five missed, one rejected with a reason, two not applicable.
 
@@ -262,9 +262,9 @@ Eight adopted, three partial, five missed, one rejected with a reason, two not a
 
 <span class="mark">POSITIVE-VERIFIED</span> means a run whose output is in `checks/` or `probes/`; <span class="mark">NEGATIVE-VERIFIED</span> means the specification settles it and a reproducer confirms; <span class="mark">NEGATIVE-BOUNDED</span> means the spellings tried are listed and are not exhaustive.
 
-- <span class="mark">POSITIVE-VERIFIED</span> A runtime-sized `array[\RR64\](n, m)` carries the full matrix algebra, and closures over it compose (`checks/check_run.txt`; `explorations/matrix-ad-probes`, ledger rows 52, 57).
+- <span class="mark">POSITIVE-VERIFIED</span> A runtime-sized `array[\RR64\](n, m)` carries the full matrix algebra, and closures over it compose (`checks/check_run.txt`; `explorations/matrix-ad-probes`, ledger R-52, R-57).
 
-- <span class="mark">POSITIVE-VERIFIED</span> A functional-method operator inside a user object is visible to library generic code, so `PlusReduction.join` reaches `Mat.+` and `Params.+` (`checks/check_run.txt`; ledger row 31).
+- <span class="mark">POSITIVE-VERIFIED</span> A functional-method operator inside a user object is visible to library generic code, so `PlusReduction.join` reaches `Mat.+` and `Params.+` (`checks/check_run.txt`; ledger R-31).
 
 - <span class="mark">POSITIVE-VERIFIED</span> `Map.union` with a combining function, map comprehensions with explicit static arguments, and `for (k, v) <- seq(m)` (`probes/g1e_*`).
 

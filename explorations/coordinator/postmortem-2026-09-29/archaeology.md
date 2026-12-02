@@ -44,7 +44,7 @@ f. 09-17 16:09 to 16:52. Batched-climb plan: 3f3f766a2, then 3cbcfffb6.
    - Pavol's own statement, 16:50:18: "The workers should be writing the failing test, verifying that it is failing, doing the fix, and proving that it is working." He wanted a permanent test in the suite, and said a "one-off proof that does not leave a permanent check in the gate is not an acceptable process."
    - The step from "verify" to "capture the output to a .txt and keep it" is the coordinator's. He was not asked.
 
-g. 09-17 17:40, ffb58a405. The coordinator praises row 317 because it "keeps probes both ways with committed outputs" and calls the record "exemplary".
+g. 09-17 17:40, ffb58a405. The coordinator praises R-317 because it "keeps probes both ways with committed outputs" and calls the record "exemplary".
    - This came after Pavol defended rungs 6 and 7 (17:38:24). His point was that they recorded the divergence and did not stop. He said nothing about committing probes.
 
 h. 09-17 19:22:10, in the transcript. The coordinator's repair-batch brief has "Your probe programs and captured outputs under explorations/compile-ladder/<slug>/probes/".
@@ -70,7 +70,7 @@ l. 09-19 12:50:41. The nearest Pavol came to being asked. On the six batch-2 pro
    - Recorded in POSITIONS (24a7da450, 14:56): "no full logs committed", "he did not read the full text".
 
 m. 09-19 17:06, a0fcf0a96. The script implements the decisions of l. It adds:
-   - A capture that will be committed is named `.txt`, never `.out` or `.log`. The reason is that `.gitignore:42,46` swallowed four captures cited by rows 329 and 330.
+   - A capture that will be committed is named `.txt`, never `.out` or `.log`. The reason is that `.gitignore:42,46` swallowed four captures cited by R-329 and R-330.
    - "Every path you cite is tracked".
    - Home 3 for a defect under a silent specification: "a probe file with its captured output, named .txt, committed under probes/, and a ledger row that cites it". The stated reason is that the specification is silent, "not because it was easier".
    - The gather's per-file list, "each probe and capture named one by one".
@@ -156,12 +156,12 @@ Files added inside the rung folders `explorations/compile-ladder/<slug>/` by eac
   - He called a batch's tool calls "recorded in the transcripts" (09-29).
 
 5. ADDENDUM 1: HOW THE INTERPRETER-OUTPUT COMPARISON BECAME STANDING
-- Step 1, 09-21. On row 330 (floor/ceiling), the coordinator's ask at 17:12:15 said a worker "can count [how many of the 384 interpreter tests change output] before the rung". At 20:46:02 it recommended "the count of interpreter tests whose output changes measured first". Pavol, 20:54:48: "Record that as my decision." Recorded in b82a03276 (09-21 20:55). A one-time measurement inside a package of decisions.
-- Step 2, 09-24. Row 379: coordinator 09:00:30, "per your rule of 09-21". Pavol, 09:14:36: "Agreed with the recommendation. Next". Recorded in accaf9a0b (09:15): "count … measured first and brought to him if not zero". "Rule of 09-21" is the coordinator's label for the earlier one-off.
+- Step 1, 09-21. On R-330 (floor/ceiling), the coordinator's ask at 17:12:15 said a worker "can count [how many of the 384 interpreter tests change output] before the rung". At 20:46:02 it recommended "the count of interpreter tests whose output changes measured first". Pavol, 20:54:48: "Record that as my decision." Recorded in b82a03276 (09-21 20:55). A one-time measurement inside a package of decisions.
+- Step 2, 09-24. R-379: coordinator 09:00:30, "per your rule of 09-21". Pavol, 09:14:36: "Agreed with the recommendation. Next". Recorded in accaf9a0b (09:15): "count … measured first and brought to him if not zero". "Rule of 09-21" is the coordinator's label for the earlier one-off.
 - Step 3, 09-23. The runner: 2f9f04beb (08:19). `mie-probes/keep/nestprobe/run-tests.sh`, one JVM per test with private caches, made by a worker for a design-pricing probe. Later called "the precedent runner".
 - Step 4, 09-26. Batch 4.
   - aad1f169c (01:07), a planning worker: rung C gets "every file … before and after … plus a second run of the base to find lines that vary on their own" and "Stops. A change in any interpreter test's output". The batch 4 record's stated purpose: "on the nested tower nothing should convert, so a change means the brief's reading is wrong".
-  - 9cef0b17a (01:28), Fable review: row 379's nonzero count becomes a stop a judge cannot continue past.
+  - 9cef0b17a (01:28), Fable review: R-379's nonzero count becomes a stop a judge cannot continue past.
   - Rung O (488b47934, 06:03) then built the base-twice runner `count-run.sh` and found 17 files that vary on their own.
   - Pavol was first told of the stop when it was met. His reply, 07:11:16: "(a), push".
 - Step 5, 09-26. Batch 5.
@@ -236,7 +236,7 @@ WHAT WAS BUILT AND WHAT CAME OF IT
    - Never reversed. It is still in the shared prefix (about line 1151 of the script). Pavol was not told this part stood. His next objection is 09-29 18:25:19.
    - In the 09-29 exchange the coordinator (17:58:20) proposed "commit only the captures a report cites, keep build logs to their summary lines, and leave scratch in the worker's own directory". That is the mechanism he asked about on 09-19; it awaits his yes.
 
-ROWS 329 AND 330 (the "rename")
+R-329 AND R-330 (the "rename")
 - No rename of those captures happened. They were force-added.
 - The four files (`probes/RoundHalfWalkProbe.out`, `RoundHalfCompiledProbe.out`, `rebuild.log`, `lib-baseline.log`) were found untracked by the relaunch's verification pass. Rung F's REPORT.md:29 and :202: "They are now committed with `git add -f`, which is what the eighteen `.out` probes of the earlier rungs … already do."
 - Force-added on the rung's branch, then landed by the gather in b70ed4590 (09-19 10:37). That is two hours before Pavol's 12:50 question.

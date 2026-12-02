@@ -151,7 +151,7 @@ clause with a comment and settle the rung when the library is actually put throu
 
 Sources for the designers: `run-c4/cold-cache/operators/{RESULT.txt per route, D/SURVEY.md,
 B/adjudication.md}`, the FACTS entry beginning "`MicroGptFlatCheck` does not start from a cold
-interpreter cache", ledger row 341's appends. The reviewer was blinded from all of them, so every
+interpreter cache", ledger R-341's appends. The reviewer was blinded from all of them, so every
 overlap below is independent corroboration.
 
 | # | change | where they agree | where they disagree | who holds evidence in the tree |

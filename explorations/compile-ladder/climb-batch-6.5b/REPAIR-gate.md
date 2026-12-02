@@ -40,7 +40,7 @@ With the key at `REACHED`, the run prints the marker and exits 1. So `trueFailur
 
 ## 4. The homes of what the repair measured
 
-The repair measured no new defect. The one red line was a test key, and `b6ee84f70` repaired it. Its gated check is the placed run's "Saw expected failure" in the gate's `fast-library/LibraryJUTest`. Row 528 keeps home 2: the link test `RR32EqualityRungVLink.test` and the `XXX` run test, keyed on `REACHED` in batch N's form. The run test was shown red through the harness on the local fix (`repair-review-tests/junit-localfix.txt`).
+The repair measured no new defect. The one red line was a test key, and `b6ee84f70` repaired it. Its gated check is the placed run's "Saw expected failure" in the gate's `fast-library/LibraryJUTest`. R-528 keeps home 2: the link test `RR32EqualityRungVLink.test` and the `XXX` run test, keyed on `REACHED` in batch N's form. The run test was shown red through the harness on the local fix (`repair-review-tests/junit-localfix.txt`).
 
 ## 5. For the gate, and the checks
 

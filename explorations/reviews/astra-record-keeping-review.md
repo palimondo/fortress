@@ -13,7 +13,7 @@ Skills read for this work:
 - `.claude/skills/fortress-repo/SKILL.md` and its record-keeping reference.
 - `.claude/skills/coordinator/references/record.md` only. The coordinator core was not loaded, and no coordinator duties were undertaken.
 
-The history queries were `history:F-70`, `history:F-87`, `history:F-140`, `history:F-170`, `history:P-86`, and `history:F-151`, through `facts-extract.sh`. Ledger rows 470 and 486 were then read, followed by the cited reports and relevant implementation source. No workers were launched for this review.
+The history queries were `history:F-70`, `history:F-87`, `history:F-140`, `history:F-170`, `history:P-86`, and `history:F-151`, through `facts-extract.sh`. Ledger R-470 and R-486 were then read, followed by the cited reports and relevant implementation source. No workers were launched for this review.
 
 ## 2. What the Zettelkasten comparison established
 
@@ -64,8 +64,8 @@ F-70 says the checker checks no written static argument against its bound. F-87 
 
 The evidence trail resolves the apparent contradiction:
 
-- Ledger row 470 explicitly ends: “a dotted call now checks it; a top-level call does not.”
-- `explorations/compile-ladder/rung-checker-contexts/REPORT.md`, section 1, describes the dotted-method repair for row 651.
+- Ledger R-470 explicitly ends: “a dotted call now checks it; a top-level call does not.”
+- `explorations/compile-ladder/rung-checker-contexts/REPORT.md`, section 1, describes the dotted-method repair for R-651.
 - F-87’s history preserves the narrower wording “a written static argument of a method.” That qualification was lost during consolidation.
 - `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala` uses `staticInstantiationForApp` for dotted methods and `staticInstantiation` for function references.
 - In `scala_src/useful/STypesUtil.scala`, the former path checks substituted bounds; the latter matching step checks kinds, not bounds.
@@ -76,7 +76,7 @@ Proposed repair: narrow both entries. Do not mark F-70’s issue simply fixed; t
 
 ### 3.2 F-140 and F-170: a small value became a universal claim
 
-F-170’s supporting range investigation used `n = 3`. Ledger row 486 and `ProjectFortress/tests/XXXNatValueNN32RungK.fss` also concern a small size assigned to `NN32`.
+F-170’s supporting range investigation used `n = 3`. Ledger R-486 and `ProjectFortress/tests/XXXNatValueNN32RungK.fss` also concern a small size assigned to `NN32`.
 
 That case remains valid: walk produces a signed `ZZ32`, and the `NN32` binding is refused. It does not establish that every `nat` parameter becomes an `Int`.
 
@@ -87,7 +87,7 @@ F-140’s broader account is supported by:
 - `interpreter/evaluator/values/FIntLiteral.java`: the factory produces `FInt` within the signed 32-bit range and `FLong` above it for valid larger `nat` sizes.
 - `ProjectFortress/tests/NatBigSizeWalk.fss`, with sizes `3000000000` and `4294967295`.
 
-Classification: F-170’s final sentence overgeneralizes a measured case. F-140 does not invalidate row 486.
+Classification: F-170’s final sentence overgeneralizes a measured case. F-140 does not invalidate R-486.
 
 Proposed repair: preserve the small-size binding example and refer to F-140 for the general representation rule.
 
@@ -163,7 +163,7 @@ F-87 combines three independently changing behaviors:
 
 1. Expected-type propagation. Keep this in F-87. Refer to F-221 for the enclosing-call retry.
 2. Renaming inherited methods’ static parameters. Give this its own entry, with its specific report and tests.
-3. Checking written static arguments on dotted methods. Give this its own entry, explicitly distinguishing the unchecked top-level calls covered by F-70 and row 470.
+3. Checking written static arguments on dotted methods. Give this its own entry, explicitly distinguishing the unchecked top-level calls covered by F-70 and R-470.
 
 Before splitting, check whether another entry already owns either latter claim. Reuse it if so. Do not preassign new IDs in this handover. Preserve history and the meaning of incoming references through the repository’s record tools.
 

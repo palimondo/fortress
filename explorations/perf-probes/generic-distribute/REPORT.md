@@ -15,10 +15,10 @@ Everything ran under `nice -n 19`, one JVM of mine at a time, each started with 
 | Question | Answer |
 |---|---|
 | Do the 2 return-type errors clear? | **Only if the generic's result is written over `K`**, `PossibleReductionPair[\K\]` with body `NoReductionPair[\K\]`, in place of the `Any` method. The team's text as written, `PossibleReductionPair[\R\]`, does not clear them, whether it replaces the `Any` method or sits beside it: the errors move from the `Any` method to the generic. |
-| The distance | 49 to **42** with variant L4: the generic over `K`, `leftDistribute` and `rightDistribute` given the same `K`, and the two `where` conditions. Exactly the fusion's 6 sites go, and nothing is new; a 7th site, `FortressLibrary.fss:130`, goes with the checker shadow alone (row 737's order, section 4). Without the change to `leftDistribute` and `rightDistribute` (variant L3): 49 to 44, because those two then call `distribute` with a `Reduction[\R\]`, which the generic does not take. |
+| The distance | 49 to **42** with variant L4: the generic over `K`, `leftDistribute` and `rightDistribute` given the same `K`, and the two `where` conditions. Exactly the fusion's 6 sites go, and nothing is new; a 7th site, `FortressLibrary.fss:130`, goes with the checker shadow alone (R-737's order, section 4). Without the change to `leftDistribute` and `rightDistribute` (variant L3): 49 to 44, because those two then call `distribute` with a `Reduction[\R\]`, which the generic does not take. |
 | Walk answers | Unchanged with L3 or L4 and Generator2 as it is (G0). `GeneratorDeclarations` passes, with its fused maxima 6, 4, 6, 4 and 5. `Generator2Test` prints `res = 46, ggres = 46`, `15, 15` and `8, 8`. `ExclusionRemainderRungH` passes. microGPT's quick pair passes 7 of 7 each. |
 | Does walk still take the fused path? | **Yes, with G0**, for `MAX` and `MIN` over `SUM` and for `SUM` over `PROD`. Walk prints the team's own trace "use efficient implementaion" exactly where the base prints it (twice in `GeneratorDeclarations`). |
-| What walk loses | With the `Any` method gone, a nested reduction over a generator of generators whose inner reduction has no fused pair now stops under walk. `SUM` of `SUM`s over `inits` gave 11 and now stops with "Failed to find any matching overload"; `MAX` of `MAX`es gave 3 and now stops with row 21's "Unification error". No test in the suite reaches this. |
+| What walk loses | With the `Any` method gone, a nested reduction over a generator of generators whose inner reduction has no fused pair now stops under walk. `SUM` of `SUM`s over `inits` gave 11 and now stops with "Failed to find any matching overload"; `MAX` of `MAX`es gave 3 and now stops with R-21's "Unification error". No test in the suite reaches this. |
 | The team's other commented line, `r.distribute[\L1\](q)` in `Generator2.distributes` (G1) | Under walk it stops every fused pair with the team's 2009 error, "Don't actually resolve overloading of generic methods yet." `GeneratorDeclarations` fails. This is a new walk defect (section 8). |
 | The generic beside the `Any` method (L1) | Under walk it stops **every** program at load, `explorations/claude_demo.fss` included: "This should have been an environment with a Top Level". |
 
@@ -176,7 +176,7 @@ Each run used `explorations/coordinator/tools/distance/run.sh`, niced, from the 
 | Variant | `#total` | return-type | wellformed | Sites gone against the file | Sites new |
 |---|---|---|---|---|---|
 | shadow, library unedited | 48 | 2 | 4 | `:130` | — |
-| L0 (conditions only) | 44 | 2 | 0 | `:130`; the 4 wellformed of row 433 | — |
+| L0 (conditions only) | 44 | 2 | 0 | `:130`; the 4 wellformed of R-433 | — |
 | L1 (generic beside `Any`, over `R`) | 46 | 4 | 0 | `:130`; the 4 wellformed | 2 return-type, against the generic: "...should be a subtype of the return type of [\K\](ActualReduction[\T,T\], ActualReduction[\T,K\])->PossibleReductionPair[\T\]" |
 | L2 (generic in place, over `R`) | 46 | 2 | 0 | `:130`; the 4 wellformed; the 2 return-type against `Any` | the 2 return-type against the generic; 2 typecheck at `:3225` and `:3229` |
 | L3 (generic in place, over `K`) | 44 | 0 | 0 | `:130`; the 4 wellformed; the 2 return-type | 2 typecheck: "Could not check call to function distribute - [\K\]ActualReduction[\R,K\]->PossibleReductionPair[\K\] is not applicable to an argument of type Reduction[\R\]." at `:3225` (`leftDistribute`) and `:3229` (`rightDistribute`) |
@@ -184,10 +184,10 @@ Each run used `explorations/coordinator/tools/distance/run.sh`, niced, from the 
 
 L4's table: `#kind typecheck 39`, `#kind export 3`, every other kind 0. Its classes are `X1 3, I3 2, V2 17, G1 1, BR 3, NM 3, GF 1, OT 12`: `R3` (2) and `F1` (4) are gone. Its units are `FlatString 1, FortressLibrary 36, List 5`.
 
-**`FortressLibrary.fss:130`** is `opr BIG LEXICO(g: Generator[\TotalComparison\]) = ...`, which declares no return type. It goes in every run with the shadow, including the run with the library unedited. Row 737 says the checker gives such a function the return type of the api's first declaration of its name in identity-hash order, and the batch 16 record says ":130 still moving through row 737". So it is that order, moved by the shadow's code, and not an effect of `distribute`. Against the shadow's own control, 48, L4 removes exactly the 6 sites of row 433.
+**`FortressLibrary.fss:130`** is `opr BIG LEXICO(g: Generator[\TotalComparison\]) = ...`, which declares no return type. It goes in every run with the shadow, including the run with the library unedited. R-737 says the checker gives such a function the return type of the api's first declaration of its name in identity-hash order, and the batch 16 record says ":130 still moving through R-737". So it is that order, moved by the shadow's code, and not an effect of `distribute`. Against the shadow's own control, 48, L4 removes exactly the 6 sites of R-433.
 
 So, with the method conditions:
-- The team's text as written (L1, L2) clears row 433's 4 wellformed errors and none of its 2 return-type errors.
+- The team's text as written (L1, L2) clears R-433's 4 wellformed errors and none of its 2 return-type errors.
 - Written over `K` (L3), it clears all 6 and costs the 2 forwarders. L4 removes that cost.
 
 ## 5. Walk
@@ -226,11 +226,11 @@ L2 and L3 with G0 give the three tests the same results as L4 with G0. The resul
 **How the team's 2009 diagnosis reads today.** Walk still has both problems that `Generator2.fss:75-83` names:
 
 - G1's explicit `[\L1\]` on a receiver that overloads `distribute` stops with "Don't actually resolve overloading of generic methods yet." The message comes from `DottedMethodApplication.typeApply`, which refuses every `OverloadedMethod` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/DottedMethodApplication.java:130`).
-- G0's inferred call fails wherever only the generic fits: row 21, a generic method's own static arguments are not inferred under walk. On a receiver that also has plain overloads, the same cause prints as "Failed to find any matching overload".
+- G0's inferred call fails wherever only the generic fits: R-21, a generic method's own static arguments are not inferred under walk. On a receiver that also has plain overloads, the same cause prints as "Failed to find any matching overload".
 
 So under walk the team's generic keeps the three fused pairs only with G0, and only because those pairs are plain overloads.
 
-`Generator2Test`'s comprehension forms never reach `generate2` under walk, on the base too (no trace line). Row 632 already says walk's desugaring does not reach `__bigOperator2`. So that test does not exercise the fusion, and its `ggres` answers come from the plain path.
+`Generator2Test`'s comprehension forms never reach `generate2` under walk, on the base too (no trace line). R-632 already says walk's desugaring does not reach `__bigOperator2`. So that test does not exercise the fusion, and its `ggres` answers come from the plain path.
 
 ## 6. microGPT
 
@@ -272,13 +272,13 @@ The base build does the same (`old-fortress.sh`, the same exception at `:404`). 
 
    `| ? | under walk, a dotted call with explicit static arguments to a method name its receiver overloads stops with 'InterpreterBug ... Don't actually resolve overloading of generic methods yet.': Sm[\ZZ32\].distribute[\Lifted[\ZZ32\]\](Mx[\ZZ32\]), an inherited distribute[\K\] beside a plain distribute(r: Mx[\T\]) | NEGATIVE-VERIFIED | implementation gap (walk) | basic/overloading.tex, "Applicability to Dotted Method Calls" | none | probe generic-distribute | siblings: 21, 723. DottedMethodApplication.typeApply refuses any OverloadedMethod (ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/DottedMethodApplication.java:130 at 07c83a40a); the team met it in 2009 (Library/Generator2.fss:75-76). The same on the base 528438ac5. One declaration of the name runs. The compiled path dispatches the call to the plain method. Program and output: explorations/perf-probes/generic-distribute/REPORT.md sections 3, 5 and 7. |`
 
-2. **Known, and widened by this library: row 21.** Walk infers no static argument of a generic method. On a receiver that overloads the name, it prints "Failed to find any matching overload" (`RtGenKWi` under walk, base and `main`). A note for row 21, if it has room: "With the team's generic `distribute` live (`explorations/perf-probes/generic-distribute/REPORT.md` section 5), `Generator2.fss:73`'s `r.distribute(q)` meets this for every nested reduction over a generator of generators without a fused pair; on an overloaded receiver the message is 'Failed to find any matching overload'."
+2. **Known, and widened by this library: R-21.** Walk infers no static argument of a generic method. On a receiver that overloads the name, it prints "Failed to find any matching overload" (`RtGenKWi` under walk, base and `main`). A note for R-21, if it has room: "With the team's generic `distribute` live (`explorations/perf-probes/generic-distribute/REPORT.md` section 5), `Generator2.fss:73`'s `r.distribute(q)` meets this for every nested reduction over a generator of generators without a fused pair; on an overloaded receiver the message is 'Failed to find any matching overload'."
 
-3. **Known: row 723's trait case, for a dotted pair.** A dotted `distribute[\K\]` beside a dotted `distribute(r: Any)` in one trait stops walk with "This should have been an environment with a Top Level" (`RtGenBeside`, base and `main`). In the library this happens at the first object extending the trait, so every program stops. Row 723's notes give this message for functional methods in a trait. A note there, or on row 21: "the dotted pair in a trait gives the same message, at the first object extending it (generic-distribute probe, section 5)".
+3. **Known: R-723's trait case, for a dotted pair.** A dotted `distribute[\K\]` beside a dotted `distribute(r: Any)` in one trait stops walk with "This should have been an environment with a Top Level" (`RtGenBeside`, base and `main`). In the library this happens at the first object extending the trait, so every program stops. R-723's notes give this message for functional methods in a trait. A note there, or on R-21: "the dotted pair in a trait gives the same message, at the first object extending it (generic-distribute probe, section 5)".
 
-4. **Known family, new form: row 495.** On the compiled path, the inherited generic arm of an object's overloaded method dies in the class loader with `IndexOutOfBoundsException` at `InstantiatingClassloader.java:404` (`RtGenKWi`, section 7; the same on the base). Row 495 has generic dotted methods failing in the compiled dispatch with `ClassCastException`, from the dispatcher's template, which puts "the trait's parameters ahead of the method's". A note for row 495: "an inherited generic method beside a plain one in an object dies at its arm with IndexOutOfBoundsException in readAndExpandGenericThing (generic-distribute probe, section 7)". If the curator wants it apart, it is a new row in section 5 with the same evidence.
+4. **Known family, new form: R-495.** On the compiled path, the inherited generic arm of an object's overloaded method dies in the class loader with `IndexOutOfBoundsException` at `InstantiatingClassloader.java:404` (`RtGenKWi`, section 7; the same on the base). R-495 has generic dotted methods failing in the compiled dispatch with `ClassCastException`, from the dispatcher's template, which puts "the trait's parameters ahead of the method's". A note for R-495: "an inherited generic method beside a plain one in an object dies at its arm with IndexOutOfBoundsException in readAndExpandGenericThing (generic-distribute probe, section 7)". If the curator wants it apart, it is a new row in section 5 with the same evidence.
 
-5. **Row 433's notes.** Its designed fix, "`where { T extends StandardMax[\T\] }` per overload", clears 4 of 6. The other 2 need the generic over `K` (sections 3 and 4).
+5. **R-433's notes.** Its designed fix, "`where { T extends StandardMax[\T\] }` per overload", clears 4 of 6. The other 2 need the generic over `K` (sections 3 and 4).
 
 ## 9. Decisions
 
@@ -292,8 +292,8 @@ No POSITIONS entry covers any of these:
 
 ## 10. For FACTS
 
-- **The team's commented generic `distribute` clears the fusion's two return-type errors only with its result over its own `K`.** With the method `where` conditions (B.2), the distance falls from 49 to 42 with `leftDistribute` and `rightDistribute` given the same `K` (L4), or to 44 without (L3). The team's literal `PossibleReductionPair[\R\]` moves the 2 errors onto the generic (L1, L2: 46). The command is `explorations/coordinator/tools/distance/run.sh` on the worktree, and sections 3 and 4 hold the outputs. Against the shadow's control (48), L4 removes exactly row 433's 6 sites. `FortressLibrary.fss:130` moves with the shadow alone (row 737).
-- **Under walk, L4 with `Generator2` as it is keeps every answer of `GeneratorDeclarations`, `Generator2Test`, `ExclusionRemainderRungH` and microGPT's quick pair, and takes the fused path for `MAX` and `MIN` over `SUM` and `SUM` over `PROD`. But nested reductions over a generator of generators with no fused pair stop**: rows 21 and the new walk row (section 8). `GeneratorDeclarations` gates the first half. Nothing in the suite gates the second, and the trace runs of section 5 show it.
+- **The team's commented generic `distribute` clears the fusion's two return-type errors only with its result over its own `K`.** With the method `where` conditions (B.2), the distance falls from 49 to 42 with `leftDistribute` and `rightDistribute` given the same `K` (L4), or to 44 without (L3). The team's literal `PossibleReductionPair[\R\]` moves the 2 errors onto the generic (L1, L2: 46). The command is `explorations/coordinator/tools/distance/run.sh` on the worktree, and sections 3 and 4 hold the outputs. Against the shadow's control (48), L4 removes exactly R-433's 6 sites. `FortressLibrary.fss:130` moves with the shadow alone (R-737).
+- **Under walk, L4 with `Generator2` as it is keeps every answer of `GeneratorDeclarations`, `Generator2Test`, `ExclusionRemainderRungH` and microGPT's quick pair, and takes the fused path for `MAX` and `MIN` over `SUM` and `SUM` over `PROD`. But nested reductions over a generator of generators with no fused pair stop**: R-21 and the new walk row (section 8). `GeneratorDeclarations` gates the first half. Nothing in the suite gates the second, and the trace runs of section 5 show it.
 - **The team's `r.distribute[\L1\](q)` (G1) stops every fused pair under walk** with "Don't actually resolve overloading of generic methods yet.", and so does `GeneratorDeclarations` (section 5).
 
 ## 11. Commands worked out
@@ -314,7 +314,7 @@ No POSITIONS entry covers any of these:
    - (i) Give `leftDistribute` and `rightDistribute` the same `K` (L4, distance 42).
    - (ii) Leave them, with 2 new errors (L3, 44).
 2. **What walk does about the inferred call.** Removing the `Any` method makes walk stop on nested non-fusable reductions over generators of generators, which it answered before. The options:
-   - (a) Fix row 21 in walk first, so `r.distribute(q)` infers `K`.
+   - (a) Fix R-21 in walk first, so `r.distribute(q)` infers `K`.
    - (b) Fix the new walk row, and take G1, the team's explicit `[\L1\]`. The compiled path already dispatches that call to the plain overloads (section 7).
    - (c) Land L4 anyway, since no test or microGPT reaches the case.
-3. **The compiled path at the switch-over.** The same library shape meets row 495's family in the class loader (section 8, item 4). Should that be on the switch-over's list now?
+3. **The compiled path at the switch-over.** The same library shape meets R-495's family in the class loader (section 8, item 4). Should that be on the switch-over's list now?

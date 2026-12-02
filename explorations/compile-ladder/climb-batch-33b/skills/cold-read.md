@@ -18,13 +18,13 @@ Output: nothing. Exit status 0. No hits.
 
 **compiler.md, "The compiler's prelude, until the switch-over" (line 34).** The second exception now says that the prelude declares each number type as one `value object`. A worker cannot tell what edit this exception still allows (flag 2). "The form that both libraries are to take" states a plan's status, and revival-changes.md line 89 says the plan is done.
 
-**compiler.md, "What the compiled path cannot compile yet" (lines 43, 45, 58, 60).** A worker would not name a number type as a value in a compiled program. It would not write a varargs parameter against the prelude. With the one library, it would give a varargs method or generic varargs function its own name. It would not call, at an assumption of a generic trait, a method whose parameter has the trait's type parameter. It would expect a call at an assumption of a trait to run the trait's body, not the object's override. Limits left unclear: what the varargs stop prints and how parameters are counted, which call form row 1088 refuses, and what walk does at an assumption (flags 3 to 7).
+**compiler.md, "What the compiled path cannot compile yet" (lines 43, 45, 58, 60).** A worker would not name a number type as a value in a compiled program. It would not write a varargs parameter against the prelude. With the one library, it would give a varargs method or generic varargs function its own name. It would not call, at an assumption of a generic trait, a method whose parameter has the trait's type parameter. It would expect a call at an assumption of a trait to run the trait's body, not the object's override. Limits left unclear: what the varargs stop prints and how parameters are counted, which call form R-1088 refuses, and what walk does at an assumption (flags 3 to 7).
 
-**compiler.md, "Traps of the compiled path" (lines 126, 139 to 143).** A worker would avoid a `typecase` arm at a type that the selector's type excludes. It would compare strings without `asif String`. It would bind a tuple to an `Any` variable before passing it to an `Any` parameter. It would declare a function argument at the parameter's own arrow type. It would pass varargs elements one by one, not as `ys...`. It would write no matrix return type in a compiled program. Limits left unclear: the remedy for the unreachable arm, why strings compare correctly without an assumption, which call dies in the arrow case, and how the compiled half of row 1085 can be seen (flags 8 to 11). Line 143 repeats line 64's limit (no array types), but its crash message helps a worker recognise the crash, so it is not flagged.
+**compiler.md, "Traps of the compiled path" (lines 126, 139 to 143).** A worker would avoid a `typecase` arm at a type that the selector's type excludes. It would compare strings without `asif String`. It would bind a tuple to an `Any` variable before passing it to an `Any` parameter. It would declare a function argument at the parameter's own arrow type. It would pass varargs elements one by one, not as `ys...`. It would write no matrix return type in a compiled program. Limits left unclear: the remedy for the unreachable arm, why strings compare correctly without an assumption, which call dies in the arrow case, and how the compiled half of R-1085 can be seen (flags 8 to 11). Line 143 repeats line 64's limit (no array types), but its crash message helps a worker recognise the crash, so it is not flagged.
 
 **revival-changes.md, introduction (line 7).** A worker now knows which test to write for a sentence that cites a ledger row: an `XXX` test of the rules' answer where the rules decide, and a plain test of today's behaviour, citing the row, where they do not. The old explicit ban on a plain test of a departure is gone (flag 12). No repair history.
 
-**revival-changes.md, "Numbers" (lines 89, 103, 112).** A worker learns that both libraries declare the seven number types as value objects. Both paths refuse `object Mine extends ZZ32`, and each path's message is given. Walk does not convert a function argument by an arrow coercion. `h = 0.5` for a `QQ` holds under walk only. The term "arrow coercion" is not defined (flag 13). No repair history: the removed rows 1003 and 866 leave no trace.
+**revival-changes.md, "Numbers" (lines 89, 103, 112).** A worker learns that both libraries declare the seven number types as value objects. Both paths refuse `object Mine extends ZZ32`, and each path's message is given. Walk does not convert a function argument by an arrow coercion. `h = 0.5` for a `QQ` holds under walk only. The term "arrow coercion" is not defined (flag 13). No repair history: the removed R-1003 and R-866 leave no trace.
 
 ## 3. Flags
 
@@ -54,18 +54,18 @@ Output: nothing. Exit status 0. No hits.
 - Fix: "With `FORTRESS_LIBRARY=one`, it compiles a varargs parameter, but the program does not run yet (`SKILL.md`, "How a program runs")."
 
 **Flag 4. compiler.md:45.**
-- Passage: "It still stops on a varargs method, or a generic varargs function, beside another declaration of its name with as many parameters (ledger row 1086)."
+- Passage: "It still stops on a varargs method, or a generic varargs function, beside another declaration of its name with as many parameters (ledger R-1086)."
 - Kind: a sentence that reads two ways; a gotcha.
 - Problem: no message is given, so a worker cannot recognise the stop. "As many parameters" does not say as many as what, or how the varargs parameter counts. "Still" leaves unclear whether this holds only with the one library.
 - Confidence: medium.
-- Fix: "With `FORTRESS_LIBRARY=one`, the code generator stops with '<message>' on a varargs method, or a generic varargs function, where another declaration of the same name has the same number of parameters, the varargs parameter counted as one (ledger row 1086)." The writer fills in the message and checks the count rule.
+- Fix: "With `FORTRESS_LIBRARY=one`, the code generator stops with '<message>' on a varargs method, or a generic varargs function, where another declaration of the same name has the same number of parameters, the varargs parameter counted as one (ledger R-1086)." The writer fills in the message and checks the count rule.
 
 **Flag 5. compiler.md:58.**
 - Passage: "a call, at an assumption of a generic trait, of a method whose parameter has the trait's type parameter, as `stamp(self, x: T)` in `Tagged[\T\]`"
 - Kind: a sentence that reads two ways.
 - Problem: the example shows the declaration, not the call. Line 53 says a functional call compiles only where every argument is an assumption, so a worker cannot tell which call form gives 'Can't find the body': dotted, functional with every argument assumed, or another.
 - Confidence: low.
-- Fix: add the refused call that row 1088 records, as "..., as `stamp(t asif Tagged[\String\], <arg>)` for `stamp(self, x: T)` in `Tagged[\T\]`", with the form that the row holds.
+- Fix: add the refused call that R-1088 records, as "..., as `stamp(t asif Tagged[\String\], <arg>)` for `stamp(self, x: T)` in `Tagged[\T\]`", with the form that the row holds.
 
 **Flag 6. compiler.md:60.**
 - Passage: "(F-391)"
@@ -82,32 +82,32 @@ Output: nothing. Exit status 0. No hits.
 - Fix: end the sentence with "on both paths", or add "Walk runs ..." with walk's answer and its row, whichever holds.
 
 **Flag 8. compiler.md:126.**
-- Passage: "The checker also refuses as unreachable a clause at a type that the selector's static type excludes, as a program's trait `Shape` for `x: ZZ32` (ledger row 1081)."
+- Passage: "The checker also refuses as unreachable a clause at a type that the selector's static type excludes, as a program's trait `Shape` for `x: ZZ32` (ledger R-1081)."
 - Kind: a gotcha; a term not defined where it is used.
 - Problem: no remedy is given, so a worker whose `typecase` over a number value has an arm at its own trait is stuck. "Excludes" here is the implicit exclusion of an object type (revival-changes.md line 24: an object excludes every trait that it does not extend), and this line does not say so, so a worker does not see that every number type, now a value object, excludes every program trait.
 - Confidence: medium.
-- Fix: restate: "The checker also refuses as unreachable a clause at a type that the selector's static type excludes. A number type is an object, so it excludes every trait that it does not extend, as a program's trait `Shape` for `x: ZZ32` (ledger row 1081)." Then give the remedy, such as binding the selector at `Any` first, if that compiles.
+- Fix: restate: "The checker also refuses as unreachable a clause at a type that the selector's static type excludes. A number type is an object, so it excludes every trait that it does not extend, as a program's trait `Shape` for `x: ZZ32` (ledger R-1081)." Then give the remedy, such as binding the selector at `Any` first, if that compiles.
 
 **Flag 9. compiler.md:139.**
-- Passage: "Until the switch-over, the prelude's `String` gives `<`, `=`, `>`, `<=`, `>=` and `=/=` the placeholder body `false`. So at an assumption, `("ab" asif String) < ("cd" asif String)` is `false` (ledger row 1089). Compare strings without an assumption."
+- Passage: "Until the switch-over, the prelude's `String` gives `<`, `=`, `>`, `<=`, `>=` and `=/=` the placeholder body `false`. So at an assumption, `("ab" asif String) < ("cd" asif String)` is `false` (ledger R-1089). Compare strings without an assumption."
 - Kind: a sentence that reads two ways.
 - Problem: read alone, the first sentence says that every compiled string comparison is `false`. Why a call without an assumption is right is left for the worker to infer from line 60, which this trap does not name.
 - Confidence: medium.
-- Fix: "Until the switch-over, the prelude's trait `String` gives `<`, `=`, `>`, `<=`, `>=` and `=/=` the placeholder body `false`, and the type of a string value overrides them. A call at an assumption of a trait runs the trait's body ("What the compiled path cannot compile yet"), so `("ab" asif String) < ("cd" asif String)` is `false` (ledger row 1089). Compare strings without an assumption." The writer checks the override clause.
+- Fix: "Until the switch-over, the prelude's trait `String` gives `<`, `=`, `>`, `<=`, `>=` and `=/=` the placeholder body `false`, and the type of a string value overrides them. A call at an assumption of a trait runs the trait's body ("What the compiled path cannot compile yet"), so `("ab" asif String) < ("cd" asif String)` is `false` (ledger R-1089). Compare strings without an assumption." The writer checks the override clause.
 
 **Flag 10. compiler.md:141.**
-- Passage: "A function argument whose arrow type of no parameters coerces to its parameter's, as `() -> ZZ32` at `() -> ZZ64`, dies when called with `NoClassDefFoundError` (ledger row 1084)."
+- Passage: "A function argument whose arrow type of no parameters coerces to its parameter's, as `() -> ZZ32` at `() -> ZZ64`, dies when called with `NoClassDefFoundError` (ledger R-1084)."
 - Kind: a sentence that reads two ways; a gotcha.
 - Problem: "dies when called" can mean the call that passes the function, or the callee's call of it. "Of no parameters" leaves a worker unsure whether an arrow with parameters, as `ZZ32 -> ZZ32` at `ZZ32 -> ZZ64`, is safe.
 - Confidence: medium.
-- Fix: "Where a function of no parameters is passed at a parameter of an arrow type that its own type coerces to, as a `() -> ZZ32` at `() -> ZZ64`, the program dies with `NoClassDefFoundError` when <the callee calls the parameter, or the call is made> (ledger row 1084)." Then say what an arrow with parameters does, or that no test covers it.
+- Fix: "Where a function of no parameters is passed at a parameter of an arrow type that its own type coerces to, as a `() -> ZZ32` at `() -> ZZ64`, the program dies with `NoClassDefFoundError` when <the callee calls the parameter, or the call is made> (ledger R-1084)." Then say what an arrow with parameters does, or that no test covers it.
 
 **Flag 11. compiler.md:142.**
-- Passage: "A spread argument to a varargs parameter, as `f(1, ys...)`, is dropped on both paths (ledger row 1085)."
+- Passage: "A spread argument to a varargs parameter, as `f(1, ys...)`, is dropped on both paths (ledger R-1085)."
 - Kind: a claim that a worker could not check.
 - Problem: on the compiled path a varargs parameter is refused against the prelude (line 45), and a program compiled with the one library does not run yet (SKILL.md line 80), so a worker cannot see the compiled half or tell where it shows. "Is dropped" also does not say whether the elements are lost or the call fails.
 - Confidence: medium.
-- Fix: "Under walk, a spread argument to a varargs parameter, as `f(1, ys...)`, passes none of the elements of `ys` (ledger row 1085)." Then say where the compiled path shows it: in a phase that both paths run, or with `FORTRESS_LIBRARY=one`.
+- Fix: "Under walk, a spread argument to a varargs parameter, as `f(1, ys...)`, passes none of the elements of `ys` (ledger R-1085)." Then say where the compiled path shows it: in a phase that both paths run, or with `FORTRESS_LIBRARY=one`.
 
 ### revival-changes.md
 
@@ -119,11 +119,11 @@ Output: nothing. Exit status 0. No hits.
 - Fix: "Where the rules decide the case, assert their answer in an `XXX` test, and assert today's behaviour in no plain test."
 
 **Flag 13. revival-changes.md:103.**
-- Passage: "Nor does walk convert a function argument by an arrow coercion: 'Unification error' (row 1083)."
+- Passage: "Nor does walk convert a function argument by an arrow coercion: 'Unification error' (R-1083)."
 - Kind: a term not defined where it is used; a gotcha.
 - Problem: a worker who knows Java and Scala does not know that a coercion can carry a function from one arrow type to another, so it cannot tell which calls this covers. The remedy that compiler.md line 141 gives for the same call is missing here.
 - Confidence: high.
-- Fix: "Nor does walk convert a function argument from its arrow type to the parameter's, as a `() -> ZZ32` passed at `() -> ZZ64`: 'Unification error' (row 1083). The compiled path fails on it too (`compiler.md`, "Traps of the compiled path"). Declare the function at the parameter's arrow type." The writer checks the example against row 1083.
+- Fix: "Nor does walk convert a function argument from its arrow type to the parameter's, as a `() -> ZZ32` passed at `() -> ZZ64`: 'Unification error' (R-1083). The compiled path fails on it too (`compiler.md`, "Traps of the compiled path"). Declare the function at the parameter's arrow type." The writer checks the example against R-1083.
 
 ## 4. Undefined terms
 
@@ -136,7 +136,7 @@ Output: nothing. Exit status 0. No hits.
 
 - SKILL.md line 94: a worker on the one library assumes that its `RR64` class extends `FRR64`.
 - compiler.md line 45: a worker writes a varargs test under `FORTRESS_LIBRARY=one` and expects it to run.
-- compiler.md line 45: a worker meets row 1086's stop and cannot recognise it, as no message is given.
+- compiler.md line 45: a worker meets R-1086's stop and cannot recognise it, as no message is given.
 - compiler.md line 60: a worker asserts the trait-body rule in a walk test without knowing walk's answer.
 - compiler.md line 126: a worker's `typecase` over a number value, with an arm at its own trait, is refused, and no remedy is given.
 - compiler.md line 139: a worker avoids every compiled string comparison, or does not see why `asif String` changes the answer.

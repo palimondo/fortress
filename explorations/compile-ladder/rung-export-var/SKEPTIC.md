@@ -201,13 +201,13 @@ components share their api's name (`MicroGptApl.fss:12-13`,
 reads `corpus` at `:38,40,72`. The correction to the batch record's premise
 stands.
 
-The ledger note cites row 320, which exists in `explorations/fortress-gap-ledger.md`,
+The ledger note cites R-320, which exists in `explorations/fortress-gap-ledger.md`,
 appends without renumbering, and is consistent with what the row already says --
 the row itself derived the two-part fix and predicted that fixing the class name
 alone would only move the exception. A reader six months out can check it: the
 probes, the captures and the line numbers are all in the tree.
 
-The second FACTS line and the proposed row 344 are the corrections.
+The second FACTS line and the proposed R-344 are the corrections.
 
 ## 7. The three homes
 
@@ -273,11 +273,10 @@ Nothing in the gate says so, which is correction 3.
 
 **Import aliasing is absent, not newly broken.** `SkAlias.fss` fails identically
 on both paths, which is `map/spec-to-implementation.md:155`'s row --
-"import aliasing (`as`, `=>`) ... absent on both ... 13" -- so this is ledger row
-13 and not a new defect. It is worth appending my two-path capture to that row.
+"import aliasing (`as`, `=>`) ... absent on both ... 13" -- so this is ledger R-13 and not a new defect. It is worth appending my two-path capture to that row.
 
 **The interpreter divergence is not what the rung says it is.** The report's
-section "The divergence with the interpreter" and the proposed row 344 say "the
+section "The divergence with the interpreter" and the proposed R-344 say "the
 interpreter cannot see a mutable top-level variable exported through an api at
 all". My `SkMinApi`/`SkMinMain` pair is the rung's own shape with the two
 variables renamed `alpha` and `beta`, and walk reads the mutable one and the
@@ -338,14 +337,14 @@ for a change.
 
 ## 10. Required corrections
 
-*Note added by the merged-diff review of 2026-09-20: "row 344" in this file (`:210`, `:280`,
+*Note added by the merged-diff review of 2026-09-20: "R-344" in this file (`:210`, `:280`,
 `:341`) is the rung's own provisional number for the row this judgement refutes, and that
 row was never opened. The landed rows of this rung are **343**, the unreported collision
 between an api-declared variable and the implicitly imported `shared`, which is the
 replacement this judgement proposed, and **344**, the compiler prelude's missing locality
 functions.*
 
-1. **`record.md`'s provisional row 344 and `REPORT.md`'s section "The divergence
+1. **`record.md`'s provisional R-344 and `REPORT.md`'s section "The divergence
    with the interpreter" must be rewritten.** As they stand they assert, as
    NEGATIVE-VERIFIED, that the interpreter cannot see a mutable top-level
    variable exported through an api; `probes/skeptic/skeptic-name-isolation.txt`

@@ -85,16 +85,16 @@ Against the batches before (B26, B27, B28, B29):
   - **His literals design session, 13:00 to 00:19, 3.61M over 15 agents** (Opus 2.90M, Fable 290K, Sonnet 424K):
     - the one-picture review 351K (`855d8c1c9b`), with the scout that recovered his words 116K;
     - the scout of the page's changes 39 to 45, 72K;
-    - rows 943 to 945 and F-326, 131K (`9aa65eed0`, `2dac82be0`);
+    - R-943, R-944, R-945 and F-326, 131K (`9aa65eed0`, `2dac82be0`);
     - the de-mixing skill writer, headless `6e607825`, 113K (`6ec749a8e`, `71272d748`, `6d7a9b1ad`, `624b7a79e`), its cold read 64K and the page worker 271K;
-    - the fork probe, 462K (`7314879755`, row 946);
-    - the scout of the frozen specification, 75K; row 362's note, 41K (`7b372460f`);
+    - the fork probe, 462K (`7314879755`, R-946);
+    - the scout of the frozen specification, 75K; R-362's note, 41K (`7b372460f`);
     - the prototype of reading B, 703K (`ecf918d41`);
     - the scout of the team's words on the two names, 161K;
     - the Fable judgement of the design, 290K (`b0e6b89700`);
     - the record writer of P-173, P-174 and P-175, 455K (`69427e9422`, `1001bff8a3`);
     - the record writer of the rows, the PLAN line and the evidence, 305K (`f495e545b0` to `40680b856d`).
-  - **The row writer for rows 954 and 955, 97K** (`2f4b3d7d01`, 00:51 to 00:56). Its rows come from the planner's probe 3, so it can also count with the preparation; the brief lists it with the design records.
+  - **The row writer for R-954 and R-955, 97K** (`2f4b3d7d01`, 00:51 to 00:56). Its rows come from the planner's probe 3, so it can also count with the preparation; the brief lists it with the design records.
   - **Climb batch 29's own preparation, 1.99M:** the planner 1.08M (`65c47187c6`, `56814c92a0`, `127f6509cf`), the Fable review 431K (`9900408dc9`, `fefd1ed44c`), the manifest generator 475K (`75451ee35c`, `75cfc26839`; the coordinator's `db667226f3`).
   - **Fable's share of span 2, seen: 1.76M.** The judgement 290K and the batch review 431K, and the coordinating session's own Fable writes, 1.04M (below). So the design work's Fable writes are 1.33M, the preparation's 431K.
 - **Span 3, 7.41M:** the run's 20 transcripts that last changed by 08:49:18. No agent of the coordinator's ran beside the run.
@@ -166,17 +166,17 @@ Per agent, in order of start (UTC; ids are the transcripts' `agent-<id>.jsonl`; 
 ### 4. The tail
 
 - **The judge of N** (161K, 5.1 minutes): "stands" on skeptic N's defect fix `953d050966`, a numeral at a declared return type converted there. Its ground: fork N7 names the declared return type among walk's places; `Specification/basic/conversions-coercions.tex:118-127` makes "body expressions of functionals ... where the return types are declared" a coercion context; walk's binding, parameter and assignment already refuse what does not convert. No revert.
-- **The judge of T** (153K, 7.4 minutes): "stands" on skeptic T's fix `1184add1d9`, which names the library's `=/=` at a numeral as a departure of the library, with row 966 and `XXXNotEqualNumeral`. Its ground: `opr-overview.tex:272-273`, `Fortress.NegatedOperators.tex:46-47`, and row 807 as the precedent. T.judge.2: the row's second way, `=/=` on each number type, would not be chosen while `=/=` over `Any` stands.
+- **The judge of T** (153K, 7.4 minutes): "stands" on skeptic T's fix `1184add1d9`, which names the library's `=/=` at a numeral as a departure of the library, with R-966 and `XXXNotEqualNumeral`. Its ground: `opr-overview.tex:272-273`, `Fortress.NegatedOperators.tex:46-47`, and R-807 as the precedent. T.judge.2: the row's second way, `=/=` on each number type, would not be chosen while `=/=` over `Any` stands.
 - **The gather** (548K, 64.8 minutes, 06:51:39 to 07:56:26):
   - It applied F, N, C, S, G, T with no conflict, by `landsOnlyWith` and the shared files' lines; N and S, ordered both ways by two files, kept the manifest's order (gather.1).
-  - It re-anchored N's citations in `Functionals.scala` and `Evaluator.java` and G's in `EvaluatorBase.java`, and left row 591 pinned (gather.6).
+  - It re-anchored N's citations in `Functionals.scala` and `Evaluator.java` and G's in `EvaluatorBase.java`, and left R-591 pinned (gather.6).
   - On the merged tree: the walk tests 'OK (58 tests)' and 'OK (3 tests)'; `NumeralFoldJUTest` 9, 0 failures; 73 compiled cases with one failure, rung C's `XXXFloatLiteralValuePrint`, whose run now dies in the component class's initializer before `run()` prints; it repaired the key to `run_out_does_not_contain=REACHED` (`8d93b7d196`); the demos 'demos: 52 run, 52 reached their end'; the specification built once, 715 pages, 0 warnings.
   - It promoted `XXXZZOneGetterWalk` on the tree of F and N, which N's upheld fix repairs.
-  - It opened rows 956 to 967, closed 21, added F-339 to F-346, rewrote 16 FACTS entries, revised Appendix I's natives effect to 374 of 402 (`changes.tex:4655`, `:4676-4679`, `:4703-4704`) and three other Effects, and routed 36 items and its own six into PLAN (`PLAN.md:140`, `:711-757`).
-  - It found T's text and N's walk apart on a numeral that rounds to an infinity, kept the text, and filed row 967 with a gated `XXX` test (gather.2).
-- **The merged-diff review** (467K, 29.0 minutes, beside the gate): **not approved**, two blocking findings, both in rung T's Appendix I text: walk's halves of row 968 (a negative constant at a program's own type) and of row 962 (a size of 2^31 or more read as a value) were missing. Its corrections in `6a654baa13`: row 968 added; rows 961 and 962 noted; row 328 rewritten; 18 FACTS entries made true of the merged tree; `RECORD.md` re-anchored; `JUDGE.md`'s placeholder numbered; PLAN's item 75 and two routed test items (review-routed.1 and .2). Its walk probes used a private caches folder; its two compiled probes wrote into the main tree's caches at 08:15 and 08:16, while the gate ran there (process finding 5).
+  - It opened R-956, R-957, R-958, R-959, R-960, R-961, R-962, R-963, R-964, R-965, R-966, R-967, closed 21, added F-339 to F-346, rewrote 16 FACTS entries, revised Appendix I's natives effect to 374 of 402 (`changes.tex:4655`, `:4676-4679`, `:4703-4704`) and three other Effects, and routed 36 items and its own six into PLAN (`PLAN.md:140`, `:711-757`).
+  - It found T's text and N's walk apart on a numeral that rounds to an infinity, kept the text, and filed R-967 with a gated `XXX` test (gather.2).
+- **The merged-diff review** (467K, 29.0 minutes, beside the gate): **not approved**, two blocking findings, both in rung T's Appendix I text: walk's halves of R-968 (a negative constant at a program's own type) and of R-962 (a size of 2^31 or more read as a value) were missing. Its corrections in `6a654baa13`: R-968 added; R-961 and R-962 noted; R-328 rewritten; 18 FACTS entries made true of the merged tree; `RECORD.md` re-anchored; `JUDGE.md`'s placeholder numbered; PLAN's item 75 and two routed test items (review-routed.1 and .2). Its walk probes used a private caches folder; its two compiled probes wrote into the main tree's caches at 08:15 and 08:16, while the gate ran there (process finding 5).
 - **The review's judge** (171K, 6.7 minutes): "repair", text only; it found a third passage that claimed `ZZ32` on both paths, `changes.tex:2237-2238`. Its ruling is `JUDGE-review.md` (`13005a5734`).
-- **The repair** (244K, 12.6 minutes): the two `.tex` files in `58860ed41c`, its record in `e82f3ef175`; the specification built once, 715 pages, 0 warnings; one compiled probe for its new clause ('bare  -3', 'bare2  -3'). It noted that row 893's citation `changes.tex:4105-4110` had moved before the repair (for the routing).
+- **The repair** (244K, 12.6 minutes): the two `.tex` files in `58860ed41c`, its record in `e82f3ef175`; the specification built once, 715 pages, 0 warnings; one compiled probe for its new clause ('bare  -3', 'bare2  -3'). It noted that R-893's citation `changes.tex:4105-4110` had moved before the repair (for the routing).
 - **The gate** (137K, 25.2 minutes): green, as section 1 gives.
 - **The commit** (131K, 5.7 minutes):
   - The microGPT walk check, then `7daf51fe8a`: the tables, the per-site list, F-53's title, F-240's figures by `record.py set` ('0 failures').
@@ -210,19 +210,19 @@ His words: "We must fix it once and for all, even before switchover, and bring t
 6. **A program's coercion that raises** stops the compiled program before `run()` (fork F5's default), and raises under walk when the place is first evaluated (fork N7). Planned by the two forks, but the record does not name the two answers as a difference, and no row holds it.
 
 **Where they still answer differently, not planned, each with its row:**
-7. **Row 967:** a float numeral that rounds to an infinity is a static error compiled (`CoercionOracle.scala:476-483`) and `Infinity` under walk.
-8. **Row 963:** `typecase 7 of ZZ32 => ...` is refused compiled as unreachable; walk takes the arm.
-9. **Row 958:** `2.5 + a` for an `RR32` `a` runs `RR64`'s `+` under walk; by the Effect the compiled path runs `RR32`'s.
-10. **Row 966:** `u =/= 0` for a zero `NN32` is `true` under walk and `false` compiled. After the switch-over the compiled path reads the same `=/=` over `Any`, so both would answer `true` unless the library is repaired first.
-11. **Row 962 (CONTESTED):** a size of 2^31 or more read as a value raises `java.lang.Error` compiled, which no `catch` sees, and is a `ZZ64` under walk; P-173 makes it a `ZZ32` on both.
-12. **Rows 961 and 968:** a negative constant at a program's own type reaches the coercion with its sign on both paths, compiled as the `IntLiteral` -3 and under walk as `NaturalNumeral(1, 10, -3)`; both against the text (`literals.tex:215-218`) and fork C6 (findings, 1).
-13. **Row 957:** at a program's own generic type the compiled path calls the coercion at each evaluation; walk keeps one value for each site and type (`Numerals.java:55-64`, by reading).
-14. **Row 362:** inside a program's `coerce(x: FloatLiteral)`, the compiled `"" x` throws `NullPointerException`; walk prints the numeral object as written (fork N10).
-15. **Row 446:** `ee(5)` with `ee[\nat n\](x: ZZ32): ZZ32 = n` beside `ee(x: Any)` dies compiled with `NumberFormatException` and under walk with 'undefined variable [n]'. The compiled path answered 2 at the base (C.skeptic.1).
+7. **R-967:** a float numeral that rounds to an infinity is a static error compiled (`CoercionOracle.scala:476-483`) and `Infinity` under walk.
+8. **R-963:** `typecase 7 of ZZ32 => ...` is refused compiled as unreachable; walk takes the arm.
+9. **R-958:** `2.5 + a` for an `RR32` `a` runs `RR64`'s `+` under walk; by the Effect the compiled path runs `RR32`'s.
+10. **R-966:** `u =/= 0` for a zero `NN32` is `true` under walk and `false` compiled. After the switch-over the compiled path reads the same `=/=` over `Any`, so both would answer `true` unless the library is repaired first.
+11. **R-962 (CONTESTED):** a size of 2^31 or more read as a value raises `java.lang.Error` compiled, which no `catch` sees, and is a `ZZ64` under walk; P-173 makes it a `ZZ32` on both.
+12. **R-961 and R-968:** a negative constant at a program's own type reaches the coercion with its sign on both paths, compiled as the `IntLiteral` -3 and under walk as `NaturalNumeral(1, 10, -3)`; both against the text (`literals.tex:215-218`) and fork C6 (findings, 1).
+13. **R-957:** at a program's own generic type the compiled path calls the coercion at each evaluation; walk keeps one value for each site and type (`Numerals.java:55-64`, by reading).
+14. **R-362:** inside a program's `coerce(x: FloatLiteral)`, the compiled `"" x` throws `NullPointerException`; walk prints the numeral object as written (fork N10).
+15. **R-446:** `ee(5)` with `ee[\nat n\](x: ZZ32): ZZ32 = n` beside `ee(x: Any)` dies compiled with `NumberFormatException` and under walk with 'undefined variable [n]'. The compiled path answered 2 at the base (C.skeptic.1).
 
-**Limits of the prelude, which retire with it (P-38), not F5 to F7:** row 965 (a `Character` value before `||` refused compiled) and row 328 (two `IntLiteral` parameters compared at `ZZ64`).
+**Limits of the prelude, which retire with it (P-38), not F5 to F7:** R-965 (a `Character` value before `||` refused compiled) and R-328 (two `IntLiteral` parameters compared at `ZZ64`).
 
-**One against the text on both paths alike, not a difference:** rows 956 and 959. Row 960 is walk's alone today, since the compiled path has no four numbers yet. And one difference after the switch-over, with no row: `10^k` for `k: ZZ32`, which the checker then refuses against the one library and walk runs (N.worker.1).
+**One against the text on both paths alike, not a difference:** R-956 and R-959. R-960 is walk's alone today, since the compiled path has no four numbers yet. And one difference after the switch-over, with no row: `10^k` for `k: ZZ32`, which the checker then refuses against the one library and walk runs (N.worker.1).
 
 So the landing meets his aim where both paths can show it today, as the Fable review read it (`climb-batch-29-review.md`, section 1, F5 to F7). But nine differences that the record did not plan stand, each with its row: 957, 958, 961 and 968, 962, 963, 966, 967, 362, 446. Six of them were found by the skeptics, the gather or the review inside the run (finding 4).
 
@@ -264,35 +264,35 @@ Where the batch's record and the tree disagree, the tree rules. I ran nothing of
 - **Rung N, the numeral types and walk's numerals (P-174, P-76, P-172, P-173): in the spirit,** with splits 2, 5, 6 and 14.
 - **Rung C, the checker's numerals (P-173, P-174, P-40): in the spirit,** with splits 1, 4, 7 and 10.
 - **Rung S, the strings (P-171): in the letter.** Its question, two character literals (S.worker.1), stands.
-- **Rung G, walk's generics and messages at language types (row 364's way A): in the spirit,** with splits 11 and 12.
+- **Rung G, walk's generics and messages at language types (R-364's way A): in the spirit,** with splits 11 and 12.
 - **Rung T, the specification (P-173, P-174, P-172, P-171, P-96): in the spirit,** with splits 8 and 9.
 - **Rulings:** the judges of N and T, "stands" on two contested fixes; the review's judge, "repair", text only, and the repair landed. Every other skeptic approved, with corrections.
 
 ### Where the text, the brief or the principles split
 
-**1. A negative constant at a program's own type: fork C6 not built, and repair 3 broken under walk (rungs C, F and N; rows 961, 968).** C6's default makes `-3` at a program's type the prefix `-` on the coercion's result for the natural numeral, "so the program's coercion sees the four numbers of a written numeral only (the judgement's repair 3, which he took)" (`CLIMB-BATCH-29.md:369`). C could not build it: the fold makes `-3` one negative node and keeps no reference to the prefix operator (`IntegerLiteralFoldingVisitor.java:148-153`), and the fold is F's. Compiled, the prelude's `IntLiteral` carries the sign until the switch-over (row 961). Under walk, F put the fold into walk's order (`PhaseOrder.java:130`), and N's site hands the coercion `NaturalNumeral(1, 10, -3)` (`Numerals.java:160-179`; the review's probe: 't 1 -3', and 'w 7' for its `asString`; row 968). So under walk a program's coercion now sees four numbers that no program wrote. C.skeptic.3 with review.1, item 75 (`PLAN.md:140`); review-routed.1 (`:756`). Default: as landed, both halves named in the Effect (`changes.tex:5191-5207`). Findings, 1.
+**1. A negative constant at a program's own type: fork C6 not built, and repair 3 broken under walk (rungs C, F and N; R-961, R-968).** C6's default makes `-3` at a program's type the prefix `-` on the coercion's result for the natural numeral, "so the program's coercion sees the four numbers of a written numeral only (the judgement's repair 3, which he took)" (`CLIMB-BATCH-29.md:369`). C could not build it: the fold makes `-3` one negative node and keeps no reference to the prefix operator (`IntegerLiteralFoldingVisitor.java:148-153`), and the fold is F's. Compiled, the prelude's `IntLiteral` carries the sign until the switch-over (R-961). Under walk, F put the fold into walk's order (`PhaseOrder.java:130`), and N's site hands the coercion `NaturalNumeral(1, 10, -3)` (`Numerals.java:160-179`; the review's probe: 't 1 -3', and 'w 7' for its `asString`; R-968). So under walk a program's coercion now sees four numbers that no program wrote. C.skeptic.3 with review.1, item 75 (`PLAN.md:140`); review-routed.1 (`:756`). Default: as landed, both halves named in the Effect (`changes.tex:5191-5207`). Findings, 1.
 
 **2. Walk converts by the library's coercion, not by walk's Java (rung N; fork N7).** N7 named a Java conversion into the eight number types; N calls the place type's own coercion from the numeral type with the numeral object (`Coercions.java:96-118`). The value is the same by construction, and both paths will then run one library declaration. N.worker.2, `PLAN.md:734`. Default: as landed. The library's way: yes.
 
-**3. "Once per class, when the class loads" (rung F; fork F5; row 957).** F reads the class as the component's: its static initializer sets every site's field, wherever the site is (`CodeGen.java:7189-7234`), and a coercion that raises stops the program before `run()`. At a program's own generic type F hoists nothing, so the coercion runs at each evaluation (row 957). F.worker.1 and F.skeptic.1, `PLAN.md:728`. Default: as landed.
+**3. "Once per class, when the class loads" (rung F; fork F5; R-957).** F reads the class as the component's: its static initializer sets every site's field, wherever the site is (`CodeGen.java:7189-7234`), and a coercion that raises stops the program before `run()`. At a program's own generic type F hoists nothing, so the coercion runs at each evaluation (R-957). F.worker.1 and F.skeptic.1, `PLAN.md:728`. Default: as landed.
 
 **4. The written-only rule, broader than P-174's words (rung C; fork C2).** P-174: "A numeral type is written only as a parameter type, of a coercion or an operator". C allows a numeral type as any parameter's whole type (`TypeWellFormedChecker.scala:48-73`), and the skeptic's respelling of two library tests rests on it (`library_tests/IntLiteralArithRung7.fss:35-36`, `IntLiteralRung6.fss:41-42`). C.skeptic.5, `PLAN.md:741`. Default: as landed.
 
 **5. P-168's one exception, built across both numeral types (rung N; fork N9).** P-168: "two values of a numeral type inside a coercion's body are strictly equivalent when their reduced values are equal". N applies it across `NaturalNumeral` and `RadixPointNumeral`, so `2` and `2.0` there are `SEQV` (`FOrdinaryObject.java:48-49`), where P-168's first rule keeps values of different types apart. N.skeptic.1, `PLAN.md:736`. Default: as landed.
 
-**6. A numeral that rounds to an infinity (rungs N, C and T; fork C3; row 967).** T's text makes it a static error (`literals.tex:189-190`), and C's checker refuses it, by fork C3's default (P-173's "a numeral outside the type's range", read as one rounding past the largest value too). N's walk converts it to `Infinity` (`simpleDoubleArith.java:268-290`). N.skeptic.2 and gather.2, `PLAN.md:737`. Default: the text stands; walk departs, with `XXXNumeralRoundsToInfinityWalk`.
+**6. A numeral that rounds to an infinity (rungs N, C and T; fork C3; R-967).** T's text makes it a static error (`literals.tex:189-190`), and C's checker refuses it, by fork C3's default (P-173's "a numeral outside the type's range", read as one rounding past the largest value too). N's walk converts it to `Infinity` (`simpleDoubleArith.java:268-290`). N.skeptic.2 and gather.2, `PLAN.md:737`. Default: the text stands; walk departs, with `XXXNumeralRoundsToInfinityWalk`.
 
-**7. A size used as a value (rung C; P-173, P-40; row 962).** Compiled, a `nat` or `int` size of 2^31 or more read as a value raises `java.lang.Error` 'Not in range for ZZ32'; walk makes it a `ZZ64` (F-140). Three passages of the text claimed `ZZ32` on both; the repair qualifies them (`58860ed41c`). Row 962 is `CONTESTED`. C.worker.2, C.skeptic.2, review.2, `PLAN.md:739`. No default on record.
+**7. A size used as a value (rung C; P-173, P-40; R-962).** Compiled, a `nat` or `int` size of 2^31 or more read as a value raises `java.lang.Error` 'Not in range for ZZ32'; walk makes it a `ZZ64` (F-140). Three passages of the text claimed `ZZ32` on both; the repair qualifies them (`58860ed41c`). R-962 is `CONTESTED`. C.worker.2, C.skeptic.2, review.2, `PLAN.md:739`. No default on record.
 
 **8. `Literal[\v\]`, by T's text and by P-174's words (rung T).** T writes that the explicit-radix types fold into the radix, "and `Literal` into the digit count, which tells whether a numeral has leading zeros" (`literals.tex:147-150`). P-174 says "the Draft's explicit-radix variants and `Literal[\v\]` fold into the radix field", from the judgement's section 3 (`literal-design-judgement-2026-11-08.md:27`). The Working Draft gives `Literal[\v\]` "for a numeral without leading zeros" (`literals.tex:144`). gather.5, `PLAN.md:754`. Default: T's text, as landed. Findings, 2.
 
-**9. The library's `=/=` at a numeral (rung T; row 966).** `opr =/=(a:Any, b:Any) = NOT (a=b)` (`Library/FortressLibrary.fss:98`) takes a numeral at its default, so `u =/= 0` is `true` for a zero `NN32`, `NN64` or `RR32` under walk, against `opr-overview.tex:272-273`. The prelude declares `=/=` per integer type, so compiled it is `false`. T.worker.1, T.skeptic.1, T.judge.2, `PLAN.md:748`. Default: as landed, a departure of the library, with its `XXX` test.
+**9. The library's `=/=` at a numeral (rung T; R-966).** `opr =/=(a:Any, b:Any) = NOT (a=b)` (`Library/FortressLibrary.fss:98`) takes a numeral at its default, so `u =/= 0` is `true` for a zero `NN32`, `NN64` or `RR32` under walk, against `opr-overview.tex:272-273`. The prelude declares `=/=` per integer type, so compiled it is `false`. T.worker.1, T.skeptic.1, T.judge.2, `PLAN.md:748`. Default: as landed, a departure of the library, with its `XXX` test.
 
-**10. The checker's default at a `typecase`'s selector (rung C; row 963).** C does not apply the default at the selector (`Misc.scala:660`), since it moves `XXX5r.test`'s pinned span and makes `XXXPatternMatchingc.test` reach row 964's crash in the code generator. So `typecase 7 of ZZ32` is refused as unreachable, where walk takes the arm. C.skeptic.4, `PLAN.md:740`. Default: as landed.
+**10. The checker's default at a `typecase`'s selector (rung C; R-963).** C does not apply the default at the selector (`Misc.scala:660`), since it moves `XXX5r.test`'s pinned span and makes `XXXPatternMatchingc.test` reach R-964's crash in the code generator. So `typecase 7 of ZZ32` is refused as unreachable, where walk takes the arm. C.skeptic.4, `PLAN.md:740`. Default: as landed.
 
 **11. Rung G's readings of fork G3 and P-167.** "A type a program names, as a `typecase` arm `Int` or `BigNum`, keeps its name" is built as identity, not text, so a message about a written `Int` prints `ZZ32` (`FTraitOrObject.java:189-192`; G.worker.1, G.skeptic.1, `PLAN.md:743`). A string object's ilk stays `FlatString` (`ObjectPrims.java:64`; team test `tests/StringTests.fss:82`), against P-167's "stop being types that a program sees or prints" (G.worker.2, `:744`). `typeOf(z)` answers the value's own type (G.skeptic.2, `:746`); `Ratio` is not read at `QQ` (G.skeptic.3, `:747`). Default: each as landed.
 
-**12. The batch's first rule for tests against G's own test list (rung G).** The rule forbids a test that asserts a static argument of a generic built from a numeral under walk (`CLIMB-BATCH-29.md:657`); G's section lists `Cell(3)`, `Just(3)` and `SUM <|1, 2, 3|>` among its tests. G wrote them, relying on N's default, and they pass on the merged tree (G.worker.3, `:745`). By the same rule the gather closed row 20 with no test (gather.4, `:753`).
+**12. The batch's first rule for tests against G's own test list (rung G).** The rule forbids a test that asserts a static argument of a generic built from a numeral under walk (`CLIMB-BATCH-29.md:657`); G's section lists `Cell(3)`, `Just(3)` and `SUM <|1, 2, 3|>` among its tests. G wrote them, relying on N's default, and they pass on the merged tree (G.worker.3, `:745`). By the same rule the gather closed R-20 with no test (gather.4, `:753`).
 
 **13. The fold of a comparison of numerals alone (rung F; F-339).** His default of 22:3x reads "a comparison of literals alone folds". So `1/2 = 0.5` is `true` before walk runs, and `NumeralTypesWalk.fss:41-42` no longer reach the `QQ` pairs that they name (review-routed.2, `:757`); and `0.1 = 0.1000000000000000000001` is `false`, where the base answered `true` (F.worker.2, F.skeptic.3, `:729`). Default: as landed.
 
@@ -301,7 +301,7 @@ Where the batch's record and the tree disagree, the tree rules. I ran nothing of
 ### The rungs, briefly
 
 **Rung F, `955cad76df`.**
-- What it did: the fold in walk's phase order after `PRETYPECHECKDESUGAR` (`PhaseOrder.java:130`); numerals alone, integer and radix-point, folded exactly into fork F1's forms; the wrapping and saturating operators, the bitwise ones and a division by zero left; `CHOOSE` outside `0..n` 0 (row 954) and `BOXPLUS` left (row 955); a typed-place constant rounded once (row 862); a program's coercion once per site in the component class's initializer; two natural numerals concatenated; the harness key `run_exits_nonzero` (`tests/unit_tests/FileTests.java:595-606`); row 338 closed by the fold.
+- What it did: the fold in walk's phase order after `PRETYPECHECKDESUGAR` (`PhaseOrder.java:130`); numerals alone, integer and radix-point, folded exactly into fork F1's forms; the wrapping and saturating operators, the bitwise ones and a division by zero left; `CHOOSE` outside `0..n` 0 (R-954) and `BOXPLUS` left (R-955); a typed-place constant rounded once (R-862); a program's coercion once per site in the component class's initializer; two natural numerals concatenated; the harness key `run_exits_nonzero` (`tests/unit_tests/FileTests.java:595-606`); R-338 closed by the fold.
 - Standard 1: the Working Draft's static expressions, exact, with one rounding (`Specification-1.0-frozen/basic/expressions/literals.tex:163-173`; `constant.tex:75-82`).
 - Standard 2: the team's fold extended in place, its two defects repaired.
 - Standard 3: P-173's fold, P-172's one rounding, P-174's once per class; splits 3 and 13.
@@ -310,22 +310,22 @@ Where the batch's record and the tree disagree, the tree rules. I ran nothing of
 - What it did: `trait Numeral` and the two value objects with their four fields, getters, `asFloat` and `asString` (`FortressLibrary.fsi:454-494`, `.fss:669-728`); 11 coercions and their pairs both ways; `IntLiteral` and `FloatLiteral` removed with their 24 glue bindings; the two rounding helpers; the checker's names switched by library (`Types.java`) and the float tie (`Functionals.scala`, `isNumeral`, `numeralReading`); walk's numerals converted place by place, its choice for a numeral argument (`OverloadedFunction.java:2306-2342`), and `SEQV` of two numeral objects by their reduced value.
 - Standard 1: the Working Draft's numeral types and four numbers (`Specification-1.0-frozen/basic/expressions/literals.tex:83-148`).
 - Standard 2: `value object Ratio`'s form; P-58's helpers; the library's coercions and pairs (`FortressLibrary.fss:418`'s form).
-- Standard 3: P-174, P-76, P-172 and P-173's walk half; rows 943, 944, 454, 443, 484, 361 and 578 closed; splits 2, 5, 6 and 14.
+- Standard 3: P-174, P-76, P-172 and P-173's walk half; R-943, R-944, R-454, R-443, R-484, R-361 and R-578 closed; splits 2, 5, 6 and 14.
 
 **Rung C, `53a6074ed7`.**
 - What it did: the default where nothing fixes a type, also at a result with no declared return type and inside a tuple (the skeptic's `f5f4c57922`, `b212f67a0e`); the narrowest default for a type parameter (`Functionals.scala`, `numeralDefault`); the written-only rule (`TypeWellFormedChecker.scala:48-73`); the range refusal, also for rounding to an infinity (`CoercionOracle.scala:459-483`); a size read as a value a `ZZ32` (`KindEnv.scala:71-72`, `CodeGen.java:6460-6483`); fork C4's narrow step 5; nine team tests and two pinned texts respelled.
 - Standard 1: the Working Draft's "library designers decide ... by defining coercion operations" (`literals.tex:141-145`).
-- Standard 3: P-173, P-174, P-40 and P-49; rows 79, 946, 486 and 325 closed; P-148's runs, no slowdown; splits 1, 4, 7 and 10.
+- Standard 3: P-173, P-174, P-40 and P-49; R-79, R-946, R-486 and R-325 closed; P-148's runs, no slowdown; splits 1, 4, 7 and 10.
 
 **Rung S, `e53480fc6e`.**
-- What it did: walk interns each literal's text and compares flat strings' carried Java strings by `==` (`Evaluator.java:1018-1021`, `FString.java:35-39`); `equalityRule.sEquiv` compares two `FJavaString`s' carried strings by `==` (`:62-66`); `PRETYPECHECKDESUGAR` folds `||` of string and character literals (`PreTypeCheckDesugaringVisitor.java:207-245`); row 945 closed, row 965 filed.
+- What it did: walk interns each literal's text and compares flat strings' carried Java strings by `==` (`Evaluator.java:1018-1021`, `FString.java:35-39`); `equalityRule.sEquiv` compares two `FJavaString`s' carried strings by `==` (`:62-66`); `PRETYPECHECKDESUGAR` folds `||` of string and character literals (`PreTypeCheckDesugaringVisitor.java:207-245`); R-945 closed, R-965 filed.
 - Standard 1: "Literals are values" (`literals.tex:25-26`); the fold of `Specification-1.0-frozen/basic/expressions/constant.tex:75-79`.
 - Standard 3: P-171 as decided; P-168 stands.
 
 **Rung G, `12292add28`.**
-- What it did: `interpreter/evaluator/types/LanguageTypes.java` reads a value of the five number objects and the four string objects at its trait where walk infers a static argument (`EvaluatorBase.java:603`, `:784`, `:938`), and prints the nine by their traits (`FTraitOrObject.java:184-193`); six `XXX` tests promoted; rows 364, 432, 721 and 722 closed, 20 closed by the gather.
+- What it did: `interpreter/evaluator/types/LanguageTypes.java` reads a value of the five number objects and the four string objects at its trait where walk infers a static argument (`EvaluatorBase.java:603`, `:784`, `:938`), and prints the nine by their traits (`FTraitOrObject.java:184-193`); six `XXX` tests promoted; R-364, R-432, R-721 and R-722 closed, 20 closed by the gather.
 - Standard 1: `literals.tex:57`, "A string literal has type String"; `inference.tex:237-238`.
-- Standard 3: row 364's way A, his go; P-167; splits 11 and 12.
+- Standard 3: R-364's way A, his go; P-167; splits 11 and 12.
 
 **Rung T, `4978a9b16e`.**
 - What it did: the literals chapter's numeral types, conversion, default and fold, the constant chapter's fold and both concatenations, the coercion and inference chapters, a string literal as one object, eight binary-chapter callouts and one at `nat` parameters; Appendix I's `revival-numerals` (`changes.tex:4993-5379`) and `revival-string-literals` (`:5380-5459`), four entries revised; the specification built clean.
@@ -345,7 +345,7 @@ The results that stand on a reading he has not confirmed:
 
 ### The global questions
 
-- **Promised against landed.** All six rungs, the 24 glue bindings gone as planned, two helpers added. 21 rows closed, 19 of them planned. Beyond the plan: rows 338 and 20 closed; rows 956 to 968 filed.
+- **Promised against landed.** All six rungs, the 24 glue bindings gone as planned, two helpers added. 21 rows closed, 19 of them planned. Beyond the plan: R-338 and R-20 closed; rows 956 to 968 filed.
 - **The record's premises that failed:**
   - fork C6, buildable by rung C alone (split 1);
   - fork N7's Java conversion (split 2);
@@ -355,7 +355,7 @@ The results that stand on a reading he has not confirmed:
   - the gate's expected counts (section 1); the judges' cost (section 3).
 - **Built twice: nothing.** The shared files composed cleanly; the review found every shared file equal to the base with both rungs' patches applied.
 - **The library's way: yes for each,** as above; split 14 is a library line changed for the checker, told.
-- **Together.** F and N made walk's negative constant (row 968). F and C made `XXXFloatLiteralValuePrint` die before `run()`, which the gather repaired. F and N repaired `ZZOneGetterWalk`, which the gather promoted. T's text and N's walk differ on an infinity (row 967). F's fold made two lines of N's test vacuous (review-routed.2).
+- **Together.** F and N made walk's negative constant (R-968). F and C made `XXXFloatLiteralValuePrint` die before `run()`, which the gather repaired. F and N repaired `ZZOneGetterWalk`, which the gather promoted. T's text and N's walk differ on an infinity (R-967). F's fold made two lines of N's test vacuous (review-routed.2).
 
 ### Findings
 
@@ -363,8 +363,8 @@ Sorted by what each needs.
 
 **Findings that would change a decision of his, each with its options:**
 
-1. **Under walk, the landed tree gives a program's coercion a numeral that no program wrote, against repair 3, which he took at 23:3x** (split 1; rows 968 and 961; item 75). The push was not held, since repair 3's clause ("a program's coercion sees the four numbers of a written numeral only") is in no POSITIONS entry, and the review's judge ruled a repair of the text only. Options:
-   - (a) Keep repair 3, and repair walk now: walk's numeral site applies the type's prefix `-` to the coercion of the natural numeral where a negative folded constant meets a program's type, and refuses it where the type declares no `-` (`Numerals.java:160-179`), with review-routed.1's `XXXNegativeNumeralOwnTypeWalk` as its test; the compiled half goes with the names batch (row 961). This is fork C6's default on walk.
+1. **Under walk, the landed tree gives a program's coercion a numeral that no program wrote, against repair 3, which he took at 23:3x** (split 1; R-968 and R-961; item 75). The push was not held, since repair 3's clause ("a program's coercion sees the four numbers of a written numeral only") is in no POSITIONS entry, and the review's judge ruled a repair of the text only. Options:
+   - (a) Keep repair 3, and repair walk now: walk's numeral site applies the type's prefix `-` to the coercion of the natural numeral where a negative folded constant meets a program's type, and refuses it where the type declares no `-` (`Numerals.java:160-179`), with review-routed.1's `XXXNegativeNumeralOwnTypeWalk` as its test; the compiled half goes with the names batch (R-961). This is fork C6's default on walk.
    - (b) Keep repair 3, and leave both halves to item 75's answer, as landed.
    - (c) Amend repair 3: a negative constant reaches the coercion as a natural numeral of negative value; P-174, the text (`literals.tex:215-218`) and fork C6 change. This reverses a repair he took.
    - In each case, the record writer carries repair 3's clause into P-174, so that a later departure holds a push (process finding 1).
@@ -379,7 +379,7 @@ Sorted by what each needs.
    - **C.skeptic.5, the written-only rule** (split 4). (a) Keep it at any parameter, as landed, P-174's "of a coercion or an operator" read as examples; (b) narrow it, and give the two library tests another device.
 
 4. **His aim of 15:0x is not met yet: nine differences that the record did not plan stand, each with its row** (section 7). This touches phase 4's order, which puts the natives' remainder and then the names batch next. Options:
-   - (a) One small batch next, before the natives' remainder, for those testable on both paths today: rows 958, 963, 967, 968, and 966 by a library repair (T.judge.2's ways), since after the switch-over both paths would answer `true` there. Rows 957, 962, 446 and 362, whose compiled halves are in the code generator or the prelude, go with the names batch.
+   - (a) One small batch next, before the natives' remainder, for those testable on both paths today: R-958, R-963, R-967, R-968, and R-966 by a library repair (T.judge.2's ways), since after the switch-over both paths would answer `true` there. R-957, R-962, R-446 and R-362, whose compiled halves are in the code generator or the prelude, go with the names batch.
    - (b) All of them with the names batch, when the compiled path reads the one library.
    - (c) Each at its row, as later batches meet them.
 
@@ -387,13 +387,13 @@ Sorted by what each needs.
 
 A. FACTS: **F-169**, "The revised text ... gives an integer numeral the type `IntLiteral`", which T made false, and its citation `literals.tex:154-156`; **F-173** (`inference.tex:234-296`, now 3 lines lower) and **F-272** (`conversions-coercions.tex:500-516`, now 21 lower), moved by T; **F-78** and **F-334** (`Functionals.scala:718`, `:738-742`), moved by N and C (`RECORD.md`, "Left for the coordinator"). None of these is on the gather's or the review's lists.
 
-B. POSITIONS (his text; the record writer under his rule of 2026-10-31, named to him): **P-171**'s citation `Specification/basic/expressions/constant.tex:81-85` now points at the numeral fold; the concatenation of literals is at `:118-122`, the Working Draft's at `Specification-1.0-frozen/basic/expressions/constant.tex:75-79`. **P-76**'s "Walk gaps": rows 454 and 443 are closed; rows 395 and 511 stand. **P-172**'s "(row 862: the compiled path rounds two or three times)" is closed, and walk converts at a declared return type too. **P-165**'s list (finding 3).
+B. POSITIONS (his text; the record writer under his rule of 2026-10-31, named to him): **P-171**'s citation `Specification/basic/expressions/constant.tex:81-85` now points at the numeral fold; the concatenation of literals is at `:118-122`, the Working Draft's at `Specification-1.0-frozen/basic/expressions/constant.tex:75-79`. **P-76**'s "Walk gaps": R-454 and R-443 are closed; R-395 and R-511 stand. **P-172**'s "(R-862: the compiled path rounds two or three times)" is closed, and walk converts at a declared return type too. **P-165**'s list (finding 3).
 
 C. PLAN, the review queue and the skills: Part 4 and Part 3.
 
 **Corrections of an entry's ground that change no decision, for the entries' histories:**
 - F-240's distance figure, 224 s, was taken beside `testFast` and the review's walk probe; its count figure, 125 s, against a base that this session timed at 108 s to 123 s (section 2).
-- Row 893 cites `changes.tex:4105-4110`, which no longer holds its passage (the repair's note).
+- R-893 cites `changes.tex:4105-4110`, which no longer holds its passage (the repair's note).
 
 **Confirmations:**
 - The count's table equals climb batch 28's; the distance reads 0 with no crash.
@@ -409,19 +409,19 @@ C. PLAN, the review queue and the skills: Part 4 and Part 3.
 ### The skeptics' fixes
 
 From `RECORD.md`, "Each rung", and the review's `fixesChecked`: 25 fix commits, 10 of them defects, two contested and upheld.
-- N: `e3f9f07dfb` (radix-point radix), `794f7d908e` (`inRange` at `NN32`), `43d019ed3b` (a generic own type's coercion), `6408011e9b` (the dispatch caches' key), `953d050966` (a numeral at a declared return type; contested, upheld), all **defects**; `a5f3cab523`, `55de601879`, `2690c5aa15` (corrections; rows 959 and 960).
-- C: `f5f4c57922` (the default at a result with no declared return type) and `b212f67a0e` (the range refusal inside a tuple), **defects**; `c4c17302e6`, `76efb477a7` (rows 963 and 964).
-- F: `c68437686d` (one rounding below the least normal value), **defect**; `5fdaeab699` (row 957 and `XXXZZOneGetterWalk`), `5c68eb91ac`, `61abbd8d7f`.
+- N: `e3f9f07dfb` (radix-point radix), `794f7d908e` (`inRange` at `NN32`), `43d019ed3b` (a generic own type's coercion), `6408011e9b` (the dispatch caches' key), `953d050966` (a numeral at a declared return type; contested, upheld), all **defects**; `a5f3cab523`, `55de601879`, `2690c5aa15` (corrections; R-959 and R-960).
+- C: `f5f4c57922` (the default at a result with no declared return type) and `b212f67a0e` (the range refusal inside a tuple), **defects**; `c4c17302e6`, `76efb477a7` (R-963 and R-964).
+- F: `c68437686d` (one rounding below the least normal value), **defect**; `5fdaeab699` (R-957 and `XXXZZOneGetterWalk`), `5c68eb91ac`, `61abbd8d7f`.
 - G: `8cf51d2117`, `06fcd043b6`, `703dec12d3` (corrections).
 - S: `91762b1a68` (three tests that the fold made pass without checking `||`), **defect**; `a8c2d0b2a7`.
 - T: `1184add1d9` (the `=/=` departure; contested, upheld), **defect**; `8a2b7ae816`, `11e753f17c`, `4fe2cb1ab3`.
 
-The skeptics found 4 of the 13 rows (957, 960, 963, 964) and 10 defects. Against the batches before: 28 made 16 with 1 defect, 27 9 with 1, 26 2 with 0. Each code rung's test failed first through the harness, by its result's `recordedFailure` (N 'Tests run: 1,  Failures: 1'; C 'Tests run: 8,  Failures: 5'; F 'Tests run: 9,  Failures: 5'; G 'Tests run: 12,  Failures: 12'; S 'Tests run: 2,  Failures: 1'); T edits prose only.
+The skeptics found 4 of the 13 rows (R-957, R-960, R-963, R-964) and 10 defects. Against the batches before: 28 made 16 with 1 defect, 27 9 with 1, 26 2 with 0. Each code rung's test failed first through the harness, by its result's `recordedFailure` (N 'Tests run: 1,  Failures: 1'; C 'Tests run: 8,  Failures: 5'; F 'Tests run: 9,  Failures: 5'; G 'Tests run: 12,  Failures: 12'; S 'Tests run: 2,  Failures: 1'); T edits prose only.
 
 ### The merged-diff review
 
 - **Not approved**, two blocking findings of the text, both upheld; the repair round ran once and landed.
-- It found what the gather missed: walk's halves of rows 968 and 962, 18 FACTS entries false of the merged tree, and one test made vacuous (review-routed.2).
+- It found what the gather missed: walk's halves of R-968 and R-962, R-18 FACTS entries false of the merged tree, and one test made vacuous (review-routed.2).
 - It did not name: F-169, P-171's citation, F-173's and F-272's, `revival-changes.md:108`, the PLAN lines that F5 to F7 and N11 need, and the forks' review-queue entries (Part 4).
 - It wrote nothing outside `explorations/`, and no held list or boot note.
 
@@ -500,18 +500,18 @@ Found inside the batch:
 - **The planner's text wrong, caught before landing:**
   - 994, fork C6 given to rung C, which could not build it alone (split 1);
   - 995, fork N7's Java conversion (split 2);
-  - 996, fork F5's once per class at a program's generic type (split 3; row 957);
+  - 996, fork F5's once per class at a program's generic type (split 3; R-957);
   - 997, the batch's first rule for tests against G's list (split 12);
   - 998, briefing keys on lines a rung removes (process finding 3);
   - 999, the gate's expected counts, 795 and 1,485 against 813 and 1,506;
-  - 1000, the record's six errors that the Fable review corrected before the launch (C4, rows 954 and 955's places, S's two skill sentences, F1's forms, N1's ground, T's citation).
+  - 1000, the record's six errors that the Fable review corrected before the launch (C4, R-954 and R-955's places, S's two skill sentences, F1's forms, N1's ground, T's citation).
 - **A defect of a change, caught before landing:** 1001, N's five; 1002, C's two; 1003, F's one; 1004, S's three vacuous tests; 1005, T's `=/=` stated as the design's answer (Part 2).
 - **A defect of the merged tree, caught at the gather or the review:**
   - 1006, `XXXFloatLiteralValuePrint`'s key under F's initializer (gather, `8d93b7d196`);
-  - 1007, T's text against N's walk on an infinity (gather.2, row 967);
-  - 1008, F's fold with N's site (review.1, row 968);
+  - 1007, T's text against N's walk on an infinity (gather.2, R-967);
+  - 1008, F's fold with N's site (review.1, R-968);
   - 1009, three passages claiming `ZZ32` on both paths for a size used as a value (review.2 and its judge).
-- **A test that reached too little:** 1010, `NumeralTypesWalk.fss:41-42`, vacuous on `main` (review-routed.2); 1011, rows 20, 578 and 955 closed with no test in the test folders.
+- **A test that reached too little:** 1010, `NumeralTypesWalk.fss:41-42`, vacuous on `main` (review-routed.2); 1011, R-20, R-578 and R-955 closed with no test in the test folders.
 - **A defect without its home:** 1012, rows 956 to 968 (the rungs, four skeptics, the gather and the review).
 - **Sentences and citations made wrong and not listed:** 1013, 18 FACTS entries (the review, `6a654baa13`); 1014, `RECORD.md`'s citations and `JUDGE.md`'s placeholder (the review); 1015, the Effects of `revival-rr32`, `revival-index` and `revival-expected-contexts`, the `types-vals-vars.tex` and `ranges.tex` boxes and `preamble.tex`'s list (the gather).
 - **Process:**
@@ -527,14 +527,14 @@ Found by this review:
 - 1023, F-169 made false by T, on no list;
 - 1024, P-171's citation made false by T, on no list;
 - 1025, F-173's and F-272's citations moved by T, on no list;
-- 1026, `revival-changes.md:108`'s "(rows 20, 717)" made false, not on the skill list (Part 3);
+- 1026, `revival-changes.md:108`'s "(R-20, R-717)" made false, not on the skill list (Part 3);
 - 1027, no PLAN line for forks F5 to F7 and N11, which the record's "After the landing" and the Fable review ask (Part 4);
 - 1028, no review-queue entry for the record's forks and its points for his sight, as climb batch 28's routing wrote them (items 428 to 436);
 - 1029, repair 3 outside POSITIONS, so its breach landed (process finding 1);
 - 1030, the count stage's rise read across sessions (section 2);
 - 1031, the revival page's stage stopped at the landing before, its take-over command broken (process finding 11).
 
-**Against the earlier notes.** 29 found inside the batch (994 to 1022), against climb batch 28's 22, for six rungs against seven. One departure from a decision he took landed and stands (row 968, finding 1); the other faults found inside the batch were cured or filed before landing.
+**Against the earlier notes.** 29 found inside the batch (994 to 1022), against climb batch 28's 22, for six rungs against seven. One departure from a decision he took landed and stands (R-968, finding 1); the other faults found inside the batch were cured or filed before landing.
 
 ## Part 3. For the skill writer
 
@@ -542,18 +542,18 @@ The sentences of the skills that the batch made false or incomplete, from `RECOR
 
 **False, on the gather's list:**
 1. **`SKILL.md:77`**, "Before the checker, it folds integer literals.", and the phase list at `:65-73`, which lacks the fold. Ground: F-339; P-173. Proposed: "Both paths fold an expression of numerals alone, integer or with a radix point, exactly, after the desugaring before the checker (`PhaseOrder.java`)."
-2. **`SKILL.md:132`**, "(`nat` is an `NN32` value, `int` a `ZZ32`)". Ground: P-173, P-40; F-140; row 962. Proposed: "a `nat` holds an `NN32` value and an `int` a `ZZ32`; used as a value, either is a `ZZ32` (under walk a `ZZ64` from 2^31, row 962)".
-3. **`references/interpreter.md:20-23`** (rows 943, 944, 945 and 364, all closed), **`:25`** (walk computes on numerals at `ZZ32` where the checker types `IntLiteral`; row 578), and **`:126`** (S's and G's). Ground: F-341, F-343, F-344; P-171, P-173.
-4. **`references/compiler.md:106`** (row 945, closed). Ground: P-171; F-343.
-5. **`references/revival-changes.md:48`**, the `Index` paragraph: "To the checker a numeral is an `IntLiteral` ... So it refuses `f(3)` ... Walk takes it (row 364)." Ground: `changes.tex:4444-4448`; P-173. Proposed: "A numeral at `Index` takes its default, `ZZ32`, which is an `Index`, on both paths against the one library."
-6. **`revival-changes.md:62`**, "Walk departs from both answers (rows 943, 945), and the compiled path from the string answer (row 945)". Ground: rows closed; P-171, P-172.
-7. **`revival-changes.md:89`**, the numeral paragraph (`IntLiteral`, `FloatLiteral`, row 364, rows 721, 943, 944). Ground: P-173, P-174, P-76, P-172; F-79, F-342. Its new text holds the default, the conversion where a place fixes a type, the fold, the numeral types written only as a parameter type, and walk's departures with their rows (958, 960, 962, 966, 967, 968).
+2. **`SKILL.md:132`**, "(`nat` is an `NN32` value, `int` a `ZZ32`)". Ground: P-173, P-40; F-140; R-962. Proposed: "a `nat` holds an `NN32` value and an `int` a `ZZ32`; used as a value, either is a `ZZ32` (under walk a `ZZ64` from 2^31, R-962)".
+3. **`references/interpreter.md:20-23`** (R-943, R-944, R-945 and R-364, all closed), **`:25`** (walk computes on numerals at `ZZ32` where the checker types `IntLiteral`; R-578), and **`:126`** (S's and G's). Ground: F-341, F-343, F-344; P-171, P-173.
+4. **`references/compiler.md:106`** (R-945, closed). Ground: P-171; F-343.
+5. **`references/revival-changes.md:48`**, the `Index` paragraph: "To the checker a numeral is an `IntLiteral` ... So it refuses `f(3)` ... Walk takes it (R-364)." Ground: `changes.tex:4444-4448`; P-173. Proposed: "A numeral at `Index` takes its default, `ZZ32`, which is an `Index`, on both paths against the one library."
+6. **`revival-changes.md:62`**, "Walk departs from both answers (R-943, R-945), and the compiled path from the string answer (R-945)". Ground: rows closed; P-171, P-172.
+7. **`revival-changes.md:89`**, the numeral paragraph (`IntLiteral`, `FloatLiteral`, R-364, R-721, R-943, R-944). Ground: P-173, P-174, P-76, P-172; F-79, F-342. Its new text holds the default, the conversion where a place fixes a type, the fold, the numeral types written only as a parameter type, and walk's departures with their rows (R-958, R-960, R-962, R-966, R-967, R-968).
 8. **`revival-changes.md:95`**, "Each of the eight number types, and `IntLiteral`, declares its own `asFloat`". Ground: fork N4; P-165 as the record writer changes it.
-9. **`references/tests-writing.md:34`** (row 454, closed: walk now binds a numeral at `NN32`), and the new key `run_exits_nonzero` (F.worker.4).
+9. **`references/tests-writing.md:34`** (R-454, closed: walk now binds a numeral at `NN32`), and the new key `run_exits_nonzero` (F.worker.4).
 10. **`references/library.md:56`**, "as for `IntLiteral`'s bindings": those bindings are gone; `Reflect`'s are the example now.
 
 **False or incomplete, not on the list:**
-11. **`revival-changes.md:108`**, "a comprehension inside another clause form is built at its elements' run-time types (rows 20, 717)": row 20 is closed (gather.4), and row 717 is narrowed by G. Ground: the rows.
+11. **`revival-changes.md:108`**, "a comprehension inside another clause form is built at its elements' run-time types (R-20, R-717)": R-20 is closed (gather.4), and R-717 is narrowed by G. Ground: the rows.
 12. **`revival-changes.md`, "Numbers", "Arguments convert ..."**: "the checker reads the numeral as `ZZ32`, or `ZZ64` or `ZZ` where the value does not fit" lacks the float numeral, which reads `RR64` (P-173).
 
 **Sentences that hold, met by the batch:**
@@ -578,18 +578,18 @@ Checked against `main` at `7daf51fe8a`: the gather's PLAN entries (`1d50c6bbbf`)
 
 **The gather's and the review's items, all in PLAN:**
 - gather.1, .3, .4, .6, told: `PLAN.md:751-755`; with the record's forks (below), to one review-queue entry.
-- gather.2 with N.skeptic.2 (row 967): `:737`.
+- gather.2 with N.skeptic.2 (R-967): `:737`.
 - gather.5 (`Literal[\v\]`): `:754`; finding 2.
-- review.1 with C.skeptic.3 (rows 961, 968): item 75, `:140`; it needs a review-queue entry, as item 74 has item 408; finding 1.
-- review.2 with C.worker.2 and C.skeptic.2 (row 962): `:739`.
-- review-routed.1 (row 968's reproducer) and review-routed.2 (`NumeralTypesWalk.fss:41-42`): `:756`, `:757`; both for the next batch that edits walk's numerals or the fold.
+- review.1 with C.skeptic.3 (R-961, R-968): item 75, `:140`; it needs a review-queue entry, as item 74 has item 408; finding 1.
+- review.2 with C.worker.2 and C.skeptic.2 (R-962): `:739`.
+- review-routed.1 (R-968's reproducer) and review-routed.2 (`NumeralTypesWalk.fss:41-42`): `:756`, `:757`; both for the next batch that edits walk's numerals or the fold.
 
 **Rows the batch filed or rewrote, open:**
 - 956: F.worker.3 (`:730`). 957: F.worker.1 (`:728`). 958: N.worker.3 (`:735`). 960: gather.5 (`:754`). 961 and 968: item 75 (`:140`), `:756`. 962: `:739`. 963 and 964: C.skeptic.4 (`:740`). 966: T.worker.1 (`:748`), `:750`. 967: `:737`.
 - 959 (a `typecase` arm naming an undefined type, both paths) and 965 (the prelude's `||` with a `Character` value first): no PLAN line. 959 goes with the checker's and walk's load-check rows; 965 with the prelude (P-38).
 - Rewritten: 318, 328 and 362 (the prelude, no line; they retire with it), 387 (`:86`, `:273`, `:732`), 446 (`:738`), 360, 506, 675, 390, and G's rows (`RECORD.md`, "Rows opened").
 
-**Rows closed** (21, by `a711ca76ba`): each PLAN mention to `PLAN-history.md`, among them `PLAN.md:12` (row 364 in "Next"), `:55` and `:69` (578, the numeral bindings), `:69-:76` (the batch's own line), `:86` (443, 486 in Q-walk), `:87` (578's own line), `:106` (721 in phase 5).
+**Rows closed** (21, by `a711ca76ba`): each PLAN mention to `PLAN-history.md`, among them `PLAN.md:12` (R-364 in "Next"), `:55` and `:69` (578, the numeral bindings), `:69-:76` (the batch's own line), `:86` (443, 486 in Q-walk), `:87` (578's own line), `:106` (721 in phase 5).
 
 **Record defaults the batch took, each to a review-queue entry** (`review-queue.md` holds none of this batch's forks yet):
 - The forks at their defaults (`CLIMB-BATCH-29.md`, section 3): one entry for the whole batch (1 to 8) and one per rung, N1 to N12, C1 to C8, F1 to F8, G1 to G5, S1 and S2, T1 to T3, default as landed, with the departures named: N7 (split 2), C6 (split 1), C4 as the Fable review changed it, and N1, N4 and F5 to F7 as consequential.
@@ -607,12 +607,12 @@ Checked against `main` at `7daf51fe8a`: the gather's PLAN entries (`1d50c6bbbf`)
 - Phase 4's natives line, "372 of the 424 live bindings name helpers and 52 still name glue classes" (`:47`), and its sub-lines N3 (`:52`, "the 17 of `IntLiteral`'s 25, which leave the library with climb batch 29's rename") and N5 (`:55`, "`IntLiteral`'s 21 ... and `FloatLiteral`'s 3 leave the library"): built; to history, or cut to their open parts.
 - The line "Climb batch 29, the literals" and its sub-lines (`:68-76`): built; to history, keeping the parallelism note (P-175).
 - **New lines owed for the names batch** (`CLIMB-BATCH-29.md`, section 6, "After the landing"; the Fable review, F5 to F7): the compiled four numbers at a program's coercion (F5); the pairs' compiled fold (F6); a numeral at a compiled `QQ` place and the compiled numeral `SEQV` by reduced value (F7); walk's unused glue classes `IntLiteral.java` and `FloatLiteral.java` removed (N11).
-- Q-walk (`:86`): "the fit rule for a numeral too large for `ZZ32`" (row 443) and "row 486's size value" are built; walk's `ZZ64` above 2^31 is row 962.
-- Row 578's line (`:87`): to history.
-- Row 579's line (`:80`): "`IntLiteral` its own" now names a type the one library no longer has.
+- Q-walk (`:86`): "the fit rule for a numeral too large for `ZZ32`" (R-443) and "R-486's size value" are built; walk's `ZZ64` above 2^31 is R-962.
+- R-578's line (`:87`): to history.
+- R-579's line (`:80`): "`IntLiteral` its own" now names a type the one library no longer has.
 - "His answers needed before the switch-over" (`:93`): item 75's review-queue entry joins the list.
 
-**POSITIONS** (his text; the record writer under his rule of 2026-10-31, named to him): P-165's list (N4, his to confirm); P-171's citation; P-76's walk gaps; P-172's row 862 clause (correction B); P-174's `Literal[\v\]` (finding 2) and repair 3's clause (finding 1), each only on his word.
+**POSITIONS** (his text; the record writer under his rule of 2026-10-31, named to him): P-165's list (N4, his to confirm); P-171's citation; P-76's walk gaps; P-172's R-862 clause (correction B); P-174's `Literal[\v\]` (finding 2) and repair 3's clause (finding 1), each only on his word.
 
 **FACTS:** correction A.
 

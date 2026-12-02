@@ -1,4 +1,4 @@
-(* Row 686: a call whose argument's type holds the caller's own type parameter, under the callee's two bounds. *)
+(* R-686: a call whose argument's type holds the caller's own type parameter, under the callee's two bounds. *)
 component BoundsBoxArg
 export Executable
 trait R[\T extends R[\T\]\] end

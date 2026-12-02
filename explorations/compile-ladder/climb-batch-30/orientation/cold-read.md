@@ -34,7 +34,7 @@ says, not a checked fact about the tree.
   functional method from one trait and its body from another declares the method itself.
 - A trait of mine with a functional `+`, `-`, `MIN` or `MAX` gets `excludes { Number }` or
   `excludes { HasRank }`, or I declare the operator in an object. Limit: the checker misses this pair
-  against the library (row 918); walk refuses it at load.
+  against the library (R-918); walk refuses it at load.
 
 ### Traits and objects
 
@@ -44,11 +44,11 @@ says, not a checked fact about the tree.
   type need not be listed.
 - I write `override` only where the inherited parameter types are strictly narrower than mine. To replace
   at the same types I redeclare without `override`. A wrong `override` in the library stops every walk
-  run. Limit: the code generator refuses every `override` (row 650).
+  run. Limit: the code generator refuses every `override` (R-650).
 - An object covers an inherited abstract method with one body or several narrower ones. Limits: walk
-  skips generic objects; the checker refuses a multi-body cover with static parameters (row 725).
+  skips generic objects; the checker refuses a multi-body cover with static parameters (R-725).
 - In a self-typed trait I return `self` at the parameter type without a cast. Limit: compiled, such a
-  body fails verification (row 695).
+  body fails verification (R-695).
 - I bound an index parameter with `I extends Index`, but only in code that walk runs or that is checked
   against the interpreter's library; the compiler's prelude has no `Index`. A tuple of `Index` types is
   an `Index`; `()` is not; only `ZZ32` among the integers is. I do not overload a function over `Index`
@@ -58,7 +58,7 @@ says, not a checked fact about the tree.
 - Where a type declares no `=`, `=` is `SEQV`: reference objects, strings among them, only equal
   themselves. I give a value object an `=` to compare by content, do not rely on `=` of tuples longer
   than triples, and write `a <-> b`, not `≡`. Limit: the compiler's library has no `=` over `Any` or
-  tuples, and its `===` compares by `=` (row 908).
+  tuples, and its `===` compares by `=` (R-908).
 
 ### Static parameters, `where` clauses and sizes
 
@@ -67,12 +67,12 @@ says, not a checked fact about the tree.
   parameter and `Bottom` in three listed cases.
 - I use only the three built `where` forms. Another `where` on an `extends` entry is read as
   unconditional, silently. The compiled runtime checks no `where` clause; a compiled call whose clause
-  introduces a variable dies (row 867).
+  introduces a variable dies (R-867).
 - Sizes are equal only when written alike after numeral arithmetic; I do not rely on commutativity
   (`s0 s1` against `s1 s0`), and I expect a `typecase` arm at a numeral to be reachable for a parameter.
   No size power above exponent 4096; no negative exponent.
 - A run-time size comes from `reflect`, under walk only. I pass no value of a trait that lists a type at
-  a `where`-clause size where the listed type is expected in compiled code (row 307).
+  a `where`-clause size where the listed type is expected in compiled code (R-307).
 
 ### Numbers
 
@@ -85,7 +85,7 @@ says, not a checked fact about the tree.
 - An all-numeral expression folds exactly before checking, so a test of run-time arithmetic,
   overflow or concatenation needs a variable operand. A folded constant reaches my own type only by a
   coercion from its default type (`coerce(q: QQ)` for `10/20`).
-- Coercions apply at calls, typed bindings and assignments; walk skips the declared return type (row 387)
+- Coercions apply at calls, typed bindings and assignments; walk skips the declared return type (R-387)
   and does not promote tuple or varargs elements. I expect "Ambiguous coercion" for ties.
 - Integer conversion: a checked getter (`x.asZZ32`) to keep the value, a low-bits function (`narrow`, ...)
   to wrap. `ZZ` has only `big`. In compiled code I use only the prelude's listed getters.
@@ -100,7 +100,7 @@ says, not a checked fact about the tree.
 ### Reductions and comprehensions
 
 - I write the static argument on `SUM`, `PROD`, `BIG MAX`, `BIG MIN` in clause form
-  (`SUM[\ZZ32\][j <- 0#n] f(j)`), because the checker does not infer it (row 731).
+  (`SUM[\ZZ32\][j <- 0#n] f(j)`), because the checker does not infer it (R-731).
 - Under walk without one, the instance comes from a local variable's type or a function's return type,
   not from a method's return type, a field, a top-level variable, a parameter or an assignment.
 - In a reduction of mine without an identity, `simpleJoin` takes and answers `R`, never `Any` or untyped;
@@ -134,7 +134,7 @@ Confidence is that the passage is a real problem for a cold reader.
    dispatch?). Medium.
 5. **Traits and objects, `Index`**: "An indexed type is a type whose values `a[i]` subscripts, such as an
    array." The clause does not parse. Medium-high.
-6. **Dispatch, row 780**: "walk compares two functional methods of a generic trait or object on their
+6. **Dispatch, R-780**: "walk compares two functional methods of a generic trait or object on their
    declared domains only at a call." "Only" attaches to "declared domains" or to "at a call" (not at
    load). Medium-high.
 7. **Dispatch, Meet Rule**: "An abstract functional method also counts for it." Counts as an overload
@@ -145,19 +145,19 @@ Confidence is that the passage is a real problem for a cold reader.
    universal. Also the bold sentence "A reduction's static argument depends on the path" states no rule,
    unlike the opening's promise for bold sentences. Medium.
 9. **`where` forms**: "Walk and the compiled runtime apply a conditional extension at every instance
-   (row 774)." "Apply" reads as "enforce the condition" or as "extend unconditionally". The list rule
-   above (walk orders every list, row 774) suggests the second. Medium.
-10. **`override`**: the code generator refuses every `override` modifier (row 650), and walk refuses a
+   (R-774)." "Apply" reads as "enforce the condition" or as "extend unconditionally". The list rule
+   above (walk orders every list, R-774) suggests the second. Medium.
+10. **`override`**: the code generator refuses every `override` modifier (R-650), and walk refuses a
     wrong one. The text does not say whether I may write `override` in the interpreter's library, which
     the compiled path will use after the switch-over, or in a program meant to compile. Medium.
 11. **Pairs and triples**: "Walk refuses another element type at the call, also where earlier elements
-    decide ... It also refuses numbers of two run-time types at one position ... (row 511)." It is not
-    clear which sentence row 511 covers, so which is rule and which is departure. "Unordered deciding
+    decide ... It also refuses numbers of two run-time types at one position ... (R-511)." It is not
+    clear which sentence R-511 covers, so which is rule and which is departure. "Unordered deciding
     elements give `false`" uses "unordered" for values (NaN?) right after using "ordered" for types.
     Medium.
 12. **Opening**: "A sentence that cites a ledger row states a known departure of one path from a bold
-    rule." Several cited rows are not that: row 774 names walk and the compiled runtime, row 923 "holds
-    the question of longer tuples", rows 441 and 523 sit in an "Until the switch-over" sentence. "Do not
+    rule." Several cited rows are not that: R-774 names walk and the compiled runtime, R-923 "holds
+    the question of longer tuples", R-441 and R-523 sit in an "Until the switch-over" sentence. "Do not
     assert it as correct in a test" also leaves open whether an `XXX` expected failure may assert it.
     Medium.
 13. **Dispatch, P-45**: "must be a subtype of the other's at every instance, not at one only." Instance
@@ -211,7 +211,7 @@ I found no narrative of past repairs (no batch, date or "was fixed"). The candid
 6. "Walk stops its search for a cover at limits that `interpreter.md` gives, and the checker at the same
    limits." A pointer with no content here; one clause would do.
 7. "The class loader computes a size without checking its kind" — the action is in the second half
-   (a negative exponent stops with a Java exception, row 675).
+   (a negative exponent stops with a Java exception, R-675).
 8. "`NatParam` is declared `comprises { N[\n\] } where [\nat n\]`, which lists a type at a `where`-clause
    size." It explains the cause; the next sentence carries the rule for my own traits.
 9. "The coercion gives one value for each place where the numeral is written, and each run of that place

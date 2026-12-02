@@ -31,7 +31,7 @@ Source: `rewritten-c4.txt`, ten entries (P-51 to P-62), read with nothing else f
 
 ## P-54
 
-1. **Do.** `QQ`'s `ceiling` and `truncate` return `ZZ` and raise at +∞, −∞ and 0/0. `floor`, `round` and "the two brackets" raise there too. The specification paragraph that returns the argument at an infinity is revised. A later rung, after the switch-over, moves `QQ` to the float ruling (row 330).
+1. **Do.** `QQ`'s `ceiling` and `truncate` return `ZZ` and raise at +∞, −∞ and 0/0. `floor`, `round` and "the two brackets" raise there too. The specification paragraph that returns the argument at an infinity is revised. A later rung, after the switch-over, moves `QQ` to the float ruling (R-330).
 2. **Decides.** The declared integer result and the peer languages win over the specification's paragraph.
 3. **Unclear.**
    - The last sentence seems to reverse the first. Now "ceiling and truncate keep ZZ". After the later rung, "the methods keep the type, and the brackets, round and truncate give ℤ". Is `ceiling` one of "the methods"? If so, does it then return `QQ`? Does "keep the type" mean the argument's type (`QQ`) or keeping `ZZ`? `truncate` is a method too, yet it is listed as giving ℤ. Which state is the target, and why it changes, is not said.
@@ -91,7 +91,7 @@ Source: `rewritten-c4.txt`, ten entries (P-51 to P-62), read with nothing else f
 
 ## P-62
 
-1. **Do.** Don't work on `covariant` now: it is off the path to microGPT. Expected-failure tests for row 404's hole (the checker accepts variance, but neither path carries it to run time) are owed in a batch rung. Later, declaration-site variance goes to run time on both paths, and then a rung tries to bring back the specification's sign-refined number types as covariant static parameters.
+1. **Do.** Don't work on `covariant` now: it is off the path to microGPT. Expected-failure tests for R-404's hole (the checker accepts variance, but neither path carries it to run time) are owed in a batch rung. Later, declaration-site variance goes to run time on both paths, and then a rung tries to bring back the specification's sign-refined number types as covariant static parameters.
 2. **Decides.** Variance is deferred as future work because microGPT does not need it.
 3. **Unclear.**
    - "the checker accepts variance": does it check variance statically, or accept the keyword and ignore it? With run time ignoring it, may a worker write `covariant` in the library today, or must they avoid it? Not said.

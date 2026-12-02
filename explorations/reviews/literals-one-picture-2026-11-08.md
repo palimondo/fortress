@@ -128,7 +128,7 @@ Seven rungs, sized by reading; tests on both paths unless marked.
 
 **Where the three asks departed**, at 11:58, 12:26 and 13:25:
 - They were asks 1 to 3 of seven, one per kind. Each was a menu, with keeping today's behaviour among the options.
-- Ask 1 moved strings in generics, `Cell("s")` a `Cell[\FlatString\]`, to "the row 364 ask", the ask on walk's generics. Ask 3 was that ask, and it left strings out.
+- Ask 1 moved strings in generics, `Cell("s")` a `Cell[\FlatString\]`, to "the R-364 ask", the ask on walk's generics. Ask 3 was that ask, and it left strings out.
 - The float clause for a place that fixes no type came from the coordinator: ask 2 ("exact where nothing is declared") and its reply of 12:37 ("Where nothing fixes a type, as in `Cell(0.5)`, it stays exact"). He accepted it: "I think we are aligned on 1A". His own words named only `QQ` and floats of fixed size.
 - Ask 3 came after a compaction. It did not say that this clause settles the integer case. It offered a default type for integers alone, which splits the numeral kinds, and did not say so.
 - Ask 3 offered "No walk fix now" as option 1a, though at 07:51 the coordinator had agreed with him: "Fixing walk is the right move."
@@ -161,7 +161,7 @@ Seven rungs, sized by reading; tests on both paths unless marked.
 - Checker: `scala_src/typechecker/impls/Misc.scala:461-480` types literals `String`, `Character`, `IntLiteral`, `FloatLiteral`, `Boolean`. The team's integer fold, 2012: `compiler/desugarer/IntegerLiteralFoldingVisitor.java`, compiled only.
 - Walk: `interpreter/evaluator/Evaluator.java:1018-1020`, a new `FString` per evaluation; `:1631-1637`, `FFloatLiteral` with its text, `FIntLiteral.make` to `Int`, `Long` or `BigNum`. Compiled: `compiler/codegen/CodeGen.java:2035`, `:4207`, `:5268`.
 
-**The float tie, by reading.** After rung 2, `QQ` and `RR64` each convert from `FloatLiteral` and from `ZZ32`, and `QQ` excludes `RR64`. So `1.0 s`, `1 - beta1` and `beta1^t` find two declarations, neither more specific: "Ambiguous coercion". A tie given to `QQ` would make `beta1^t` an exact rational. A numeral tie on these lines stopped the checker before: `10.0^(-5)` (F-58, row 533). `beta1`, `beta2`, `lr0` and `epsilon_A` are bound without a type (flat `:18`, APL `:27`), so they stay `FloatLiteral` and convert at each use: a few times a step, outside the element loops (flat `:77-79`).
+**The float tie, by reading.** After rung 2, `QQ` and `RR64` each convert from `FloatLiteral` and from `ZZ32`, and `QQ` excludes `RR64`. So `1.0 s`, `1 - beta1` and `beta1^t` find two declarations, neither more specific: "Ambiguous coercion". A tie given to `QQ` would make `beta1^t` an exact rational. A numeral tie on these lines stopped the checker before: `10.0^(-5)` (F-58, R-533). `beta1`, `beta2`, `lr0` and `epsilon_A` are bound without a type (flat `:18`, APL `:27`), so they stay `FloatLiteral` and convert at each use: a few times a step, outside the element loops (flat `:77-79`).
 
 **Measured for this page.** `javac` and `java` on `literals-recovery/powcheck/PowCheck.java` in the scratchpad: `Math.pow(10.0, -5.0) == 1e-5`, `(10.0, -8.0) == 1e-8` and `(10.0, 10.0) == 1e10` print `true`; `0.1 + 0.2 == 0.3` prints `false`. So rung 6 keeps microGPT's three numeral powers on today's bits, and changes `0.1 + 0.2`.
 
@@ -183,12 +183,12 @@ Fetch each with `facts-extract.sh 'P-n+'` and `'history:P-n'`. "History" marks a
 - P-25: the 2012 restart counts for its Types chapter only, so its literals text is context. History.
 - P-26: the team's later word wins; it ranks the compiler's `FloatLiteral` above the interpreter's. History.
 - P-37: one library, the interpreter's; the switch-over carries its `FloatLiteral` to the compiled path. History.
-- P-38: the compiler's library is not repaired; its `===` by `=` (row 908) lasts until it goes.
+- P-38: the compiler's library is not repaired; its `===` by `=` (R-908) lasts until it goes.
 - P-43: the number types are flat siblings, so every numeral needs a conversion. History: the route not taken.
 - P-46: a conversion never changes which declaration runs; why a numeral at `Any` stays itself. History.
 - P-48: an unfixed type parameter takes its bound; "under walk, dispatch takes the value's type" needs a reading for rung 4. History.
 - P-49: the checker tries a call by subtyping first; so `Cell(3)` keeps `IntLiteral`.
-- P-51: only the checker gives an inner call its context; walk lacks it (row 705).
+- P-51: only the checker gives an inner call its context; walk lacks it (R-705).
 - P-59: walk converts by the run-time value until it runs the checker. History.
 - P-74: exact conversions are implicit, lossy ones written; mixed widths promote.
 - P-76: an integer numeral's own type, `IntLiteral`; walk's half waits for P-12. History: his "walk needs to be corrected and switched to using IntLiteral", and his doubt on the split.
@@ -208,7 +208,7 @@ Fetch each with `facts-extract.sh 'P-n+'` and `'history:P-n'`. "History" marks a
 - F-53: the distance 0 and the checker count 0 at climb batch 28's gate.
 - F-55: the checker infers static arguments from static types, walk from run-time types: the root of walk's `Int`.
 - F-57: a numeral's type depends on the path and the library.
-- F-58: microGPT's `10.0^(-5)` once tied (row 533).
+- F-58: microGPT's `10.0^(-5)` once tied (R-533).
 - F-73: the checker infers a static argument at the narrowest type every argument converts into.
 - F-74: walk's integer numeral by its size; probe Q's cost.
 - F-79: `IntLiteral` in the interpreter's library, on the compiler's model.
@@ -222,7 +222,7 @@ Fetch each with `facts-extract.sh 'P-n+'` and `'history:P-n'`. "History" marks a
 - F-173: the checker chooses the declaration first, then its static arguments.
 - F-249, F-276: the string concatenation operators, where rung 1's fold meets `||`.
 - F-262: a numeral's sign does not reach its type.
-- F-304: compiled float numerals round two or three times (row 862).
+- F-304: compiled float numerals round two or three times (R-862).
 - F-324: `Number` declares nothing; each number type declares `=` at each type it converts from or into.
 - F-326: `SEQV` by the rule on both paths; its walk float sentence turns false at rung 3.
 - F-328: walk prints traits, but builds generics at its classes.

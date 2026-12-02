@@ -1,6 +1,6 @@
 # Mechanical check of c40, the judge's files, base c124c6b65
 
-## Row 14, rewritten (591 characters)
+## R-14, rewritten (591 characters)
 - lengths: row 591 of 1,200, claim 69 of 300, notes 405 of 700
 - reproducer `none`: exists
 - citations:
@@ -9,7 +9,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 177, rewritten (1094 characters)
+## R-177, rewritten (1094 characters)
 - lengths: row 1094 of 1,200, claim 180 of 300, notes 612 of 700
 - reproducer `none`: exists
 - citations:
@@ -19,7 +19,7 @@
 - in the old line, not in the new: `MicroGptFlat.fss`, `MicroGptFlat.fss:88:5-7: Variable p is not defined.`, `explorations/run-c4/probes/types/E`, `explorations/run-c4/probes/types/G`, `null…/MicroGptFlat.fss:88:9: The type of p is required.`, `row 21`
 - every check passes
 
-## Row 251, rewritten (821 characters)
+## R-251, rewritten (821 characters)
 - lengths: row 821 of 1,200, claim 190 of 300, notes 382 of 700
 - reproducer `none`: exists
 - citations:
@@ -30,7 +30,7 @@
 - in the old line, not in the new: `basic/declarations.tex`, `v01_tuple.out`
 - every check passes
 
-## Row 405, rewritten (1198 characters)
+## R-405, rewritten (1198 characters)
 - lengths: row 1198 of 1,200, claim 220 of 300, notes 637 of 700
 - reproducer `none`: exists
 - citations:
@@ -41,10 +41,10 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 14: row 14: rewritten (591 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 177: row 177: rewritten (1094 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 251: row 251: rewritten (821 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 405: row 405: rewritten (1198 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 14: R-14: rewritten (591 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 177: R-177: rewritten (1094 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 251: R-251: rewritten (821 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 405: R-405: rewritten (1198 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 4 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

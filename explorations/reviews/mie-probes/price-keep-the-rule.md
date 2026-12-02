@@ -110,7 +110,7 @@ The library's own nesting takes the same calls today: `h(3)` for `h(x: ZZ64)`, `
 - **microGPT.** The survey on `explorations/microgpt.fss` ran 50 of its 250 training steps and found 37 dependent sites in its text (`keep/nestprobe/showcase-microgpt-sites.tsv`). All 37 go through `Number`'s catch-alls.
   - **7 mix an integer with a float**: the `n 1.0` idiom (`:86`, `:241`, `:243`, `:250-251`), `(… - 48) / 100.0` (`:63`), and `SQRT(hd 1.0)` (`:208`). They need a coercion from the integer, or `asFloat`.
   - **30 are floats only.** `var grad: RR64 := 0.0` (`:17`) stores a `FloatLiteral`, and adding it to a `Float` goes through `Number`'s `+`: 941K calls at `:50` alone. `RR64`'s own arithmetic in the library fixes these 30.
-- **Row 330** (`POSITIONS.md:49`: "ℤ sits under ℚ under ℝ64 in the tower, so an integer result goes back into float arithmetic by promotion"). In the flat shape `ZZ` is under neither, so there is no promotion by subtyping.
+- **R-330** (`POSITIONS.md:49`: "ℤ sits under ℚ under ℝ64 in the tower, so an integer result goes back into float arithmetic by promotion"). In the flat shape `ZZ` is under neither, so there is no promotion by subtyping.
   - The promotion survives only as the sketch's `RR64` `coerce(x: ZZ)`. The prelude does not have that coercion today.
   - On the compiled path it is static: in `floor(x) + y` with `y: RR64`, no `+` applies without coercion, and `RR64`'s applies once `floor(x)` is coerced.
   - Under walk the promotion needs remedy (i). With remedy (ii) the program writes `asFloat(floor(x))`.

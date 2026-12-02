@@ -46,8 +46,8 @@ New in this session:
 ## 1. The answers this rung follows
 
 Section 1 of `explorations/coordinator/CLIMB-BATCH-7R.md` asks no question. Read from the record:
-- rows 450 and 451 stay open: their tests are restated and still fail at their `ZZ32` lines;
-- row 452 closes: its test is restated and promoted to a plain test;
+- R-450 and R-451 stay open: their tests are restated and still fail at their `ZZ32` lines;
+- R-452 closes: its test is restated and promoted to a plain test;
 - the `Character` crash is left for batch 8 or later.
 
 ## 2. Where the fix belongs
@@ -104,7 +104,7 @@ The api writes the clause for `Rank` and the arrays but none for `Range` (`Libra
 - `Library/Random.fsi:49`, `:51`, `:258`, and `Random.fss:55`, `:58`, `:370`.
 
 The edit is made by `explorations/compile-ladder/rung-ranges-zz32/respell.py`, and every step asserts its count:
-1. **Row 358's bounds aligned.** The range parameters bounded `AnyIntegral`, or unbounded, in the component are made `Integral[\I\]` as in the api (`explorations/perf-probes/prelude/distance-triage/variants.py BOUNDS`, unchanged), so that step 2 finds the same parameters on both sides.
+1. **R-358's bounds aligned.** The range parameters bounded `AnyIntegral`, or unbounded, in the component are made `Integral[\I\]` as in the api (`explorations/perf-probes/prelude/distance-triage/variants.py BOUNDS`, unchanged), so that step 2 finds the same parameters on both sides.
 2. **Measurement C's `z32.py`, unchanged.**
    - Every static parameter of `RangeInternals` and of `FortressLibrary`'s operator block that is bounded `Integral[\X\]` or `AnyIntegral` is removed and its name replaced by `ZZ32`: 95 declarations and 173 parameters in each `RangeInternals` file, 18 and 36 in each `FortressLibrary` file.
    - Every written static argument list of those names is shortened: in `RangeInternals`, in `FortressLibrary`'s bounds getters and `zeroIndices`, and in `Random`.
@@ -146,7 +146,7 @@ The edit is made by `explorations/compile-ladder/rung-ranges-zz32/respell.py`, a
 - *The tests' names:*
   - the refusal test `XXXRangeWideRungJ.fss`;
   - the guard test `RangeZZ32RungJ.fss`;
-  - row 452's test renamed `RangeSizeRungO.fss`, keeping its provenance in the name and dropping the `XXX` and the width;
+  - R-452's test renamed `RangeSizeRungO.fss`, keeping its provenance in the name and dropping the `XXX` and the width;
   - the compiled test `XXXRangeInRungJ.fss`, with `RangeInRungJLink.test` and `XXXRangeInRungJ.test`.
 
 **The checker fix.** Files and lines: `ProjectFortress/src/com/sun/fortress/compiler/Types.java:133-139`; `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:15` and `:866-883`.
@@ -157,7 +157,7 @@ The edit is made by `explorations/compile-ladder/rung-ranges-zz32/respell.py`, a
 - The operator is then chosen as before: `IN` when the guard is a `Contains` and the condition is not, `=` otherwise.
 - For a guard whose type is a trait type this is the specification's rule: "If the type of the guarding expression is a subtype of type `Contains` and the condition expression does not, the default operator is ∈; otherwise, it is =" (`Specification/basic/expressions/case.tex:47-51`). The one-library branch tests the guard's type only when it is a trait type, and that type's ancestors, and answers `=` for any other type.
   - For a guard typed by a type variable bounded by a `Contains`, or by a union of `Contains` types, it picks `=`. That differs from `case.tex:47-51`, which gives ∈; from walk, which tests the guard's value (`Evaluator.java:415`) and picks ∈; and, for the type variable, from the compiler's world, whose `isSubtype` reads the bound and picks ∈ (the skeptic's `probes/skeptic/sk-case-op-fix.txt`, `SkCaseGuards-walk.txt`, `sk-compile-op-C.txt`).
-  - `=` applies to such a guard without error, so nothing reports it, and a compiled clause of that shape would never match. Row 480 holds it, homed in those probes as the crash is (section 10).
+  - `=` applies to such a guard without error, so nothing reports it, and a compiled clause of that shape would never match. R-480 holds it, homed in those probes as the crash is (section 10).
 - The edit outside the `case` rule's lines is the import of `WellKnownNames` at `Functionals.scala:15` and the helper in `Types.java`.
 - Ways not taken:
   - re-pointing `makeGeneratorZZ32Type` to `Generator[\ZZ32\]` in the one-library world: a `Generator` is not what the specification asks, and a `Contains` that is not a `Generator` would get `=`;
@@ -172,7 +172,7 @@ The edit is made by `explorations/compile-ladder/rung-ranges-zz32/respell.py`, a
   - The draft's own examples build `ZZ64` and `ZZ` ranges (FACTS.md, "The specification never wrote static-argument inference, a numeral's type hierarchy or a range's integer width").
   - The decision settles the width (POSITIONS.md, 2026-09-27, the numerics plans, decision 1), and rung U writes it into the chapter.
 - **Why generic range code cannot be checked.** "Types named by type parameters *do not have coercions*" (`Specification/basic/conversions-coercions.tex:363-365`; read `:267-387`), so a numeral never becomes an `I`. A `ZZ32` parameter takes a numeral through the library's coercion.
-- **The `case` rule**: `Specification/basic/expressions/case.tex:47-51` (read `:25-75`), quoted above. The fix follows it in the one-library world for a guard whose type is a trait type. For a guard typed by a type variable bounded by a `Contains`, or by a union of `Contains` types, it answers `=` where the rule gives ∈, as walk (`Evaluator.java:415`, on the value) and, for the type variable, the compiler's world do not (section 4; `probes/skeptic/sk-case-op-fix.txt`, `SkCaseGuards-walk.txt`, `sk-compile-op-C.txt`; row 480).
+- **The `case` rule**: `Specification/basic/expressions/case.tex:47-51` (read `:25-75`), quoted above. The fix follows it in the one-library world for a guard whose type is a trait type. For a guard typed by a type variable bounded by a `Contains`, or by a union of `Contains` types, it answers `=` where the rule gives ∈, as walk (`Evaluator.java:415`, on the value) and, for the type variable, the compiler's world do not (section 4; `probes/skeptic/sk-case-op-fix.txt`, `SkCaseGuards-walk.txt`, `sk-compile-op-C.txt`; R-480).
 - **`Range` and `String` excluding each other**: "If a trait T excludes a trait U, the two traits are mutually exclusive … the exclusion relation is symmetric" (`Specification/basic/traits.tex:223-233`; read `:215-260`).
 - **Whether a `String` operator may overload a generic range operator: not settled by the text as it stands.**
   - `Specification/basic/overloading.tex:100-107` makes it "an error for their static parameters to differ … or for one declaration to have static parameters and another to not have them". Every such set in the library breaks this, for example `opr #()` beside `opr #[\I\](r: PartialRange[\I\], size:I)`, on the base as after.
@@ -255,17 +255,17 @@ The gate's distance stage declares nothing. The record states the move 940 → 6
   - The test's own `opr #(x: String, y: String)` and `opr #(x: String, y: ZZ32)` beside the library's generic `opr #[\I\](r: PartialRange[\I\], size:I)`. Walk refuses the pair on the base, and on the edit without `Range`'s `String` exclusion; it accepts it with the exclusion (`probes/guard-walk-base2.txt`, `guard-walk-noexclusion.txt`, `guard-walk-edit2.txt`).
 - Two conditions limit that check:
   - Walk checks a program's declaration against the library's only for a name the program declares at least twice (FACTS.md, "The library's scalar extension is eight generic declarations"); hence the test's two declarations.
-  - It checks only on a run that analyses `FortressLibrary` afresh (rows 98 and 342). A private cache does that; a warm shard of `testSystem` may not. The captures here are cold.
+  - It checks only on a run that analyses `FortressLibrary` afresh (R-98 and R-342). A private cache does that; a warm shard of `testSystem` may not. The captures here are cold.
 
 **The four restated files.** Each changed line, before and after (every line is also in `probes/restated-lines.txt`):
-- `ProjectFortress/tests/XXXRangeBoundsRungO.fss` (row 450): its `ZZ64` range and the line that reads it.
+- `ProjectFortress/tests/XXXRangeBoundsRungO.fss` (R-450): its `ZZ64` range and the line that reads it.
   - `:19` `wideTop = (lMax - widen(2)) # widen(three)` → `wideTop = 0 # three`
   - `:20` `wideTopSize = wideTop.size` → `wideTopSize = SUM[\ZZ32\][k <- wideTop, (lMax - widen(2)) + widen(k) <= lMax] 1`
-- `ProjectFortress/tests/XXXSeqRangeTopRungO.fss` (row 451): its `ZZ64` range and the loop over it.
+- `ProjectFortress/tests/XXXSeqRangeTopRungO.fss` (R-451): its `ZZ64` range and the loop over it.
   - `:19` `wideTop = seq(lLo:lMax)` → `wideTop = seq(0:2)`
   - `:21` `for i <- wideTop do` → `for k <- wideTop do`
   - `:22` `assert(i >= lLo, "ranges.tex:47")` → `assert(lLo + widen(k) >= lLo, "ranges.tex:47")`
-- `ProjectFortress/tests/XXXRangeSizeZZ64RungO.fss` → `ProjectFortress/tests/RangeSizeRungO.fss` (row 452, `git mv`). It is restated to what a program holding `ZZ64` and `NN32` bounds writes: a `ZZ32` range of converted bounds.
+- `ProjectFortress/tests/XXXRangeSizeZZ64RungO.fss` → `ProjectFortress/tests/RangeSizeRungO.fss` (R-452, `git mv`). It is restated to what a program holding `ZZ64` and `NN32` bounds writes: a `ZZ32` range of converted bounds.
   - `:1` `(*) explorations/compile-ladder/rung-overflow-natives/REPORT.md` → `(*) explorations/compile-ladder/rung-ranges-zz32/REPORT.md`
   - `:3` `component XXXRangeSizeZZ64RungO` → `component RangeSizeRungO`
   - `:10` `r = widen(one):widen(three)` → `r = narrow(widen(one)):narrow(widen(three))`
@@ -300,11 +300,11 @@ In the one-library world, `probes/CaseProbeJ.fss` has two `case` expressions wit
   - The compiler library's `GeneratorZZ32` declares `opr IN(x:ZZ32, self): Boolean = false` (`Library/CompilerLibrary.fss:311`), and its `FilteredRange` does not override it. So on the compiled path no integer is in any range.
   - The specification settles it (`ranges.tex:94`, `:47`, `:64-65`).
   - The repair is not this rung's: the compiler library takes no new declaration before the switch-over (POSITIONS 2026-09-21, the library route), and the one library's `IN` replaces it at the switch-over. Home 2 (section 10).
-- The compiled output's second space after `sum` is row 76.
+- The compiled output's second space after `sum` is R-76.
 
 **The ladder subset**: `run-subset.sh` over the 23 files of `subset.txt` (the range tests, the `case` tests, and the files whose first recorded error names a range operator), before and after (`probes/ladder-before/`, `probes/ladder-after/`, `probes/ladder-compare.txt`).
 - 22 files keep their exit codes and first messages.
-- Row 452's file keeps its phase and exit code 255, with a new first message: "Range has no getter called size" in place of "Could not check call to operator :", since its `:` now finds a `ZZ32` operator.
+- R-452's file keeps its phase and exit code 255, with a new first message: "Range has no getter called size" in place of "Could not check call to operator :", since its `:` now finds a `ZZ32` operator.
 - No file moves down.
 
 ## 7. `rangeOperators`: cause and repair
@@ -351,8 +351,8 @@ The passes were compared by `compare-normalised.py` (batch 5's normalisation: Ja
 - **390 same**, and **7 same once positions are mapped**: `XXXArrayLiteralArgRungC`, `XXXFnRenderRungS`, `XXXSeqRangeTopRungO`, `XXXTupleSevenRungS`, `XXXUnwrittenSumRungF`, `XXXloopError` and `XXXseqLoopError` print the same messages at moved lines of `FortressLibrary.fss` and `RangeInternals.fss`.
 - **4 changed**, each with its cause:
   - `BadBounds.fss` (a team test), exit 0 in all three passes. It prints `b.bounds.ilkName` (`:24`, `:45`), the name of the bounds object's type: `CompactFullRange2D[\ZZ32,ZZ32\]` and `CompactFullRange3D[\ZZ32,ZZ32,ZZ32\]` on the base, `CompactFullRange2D` and `CompactFullRange3D` after, since those objects lost their static parameters. No line of the test changes.
-  - `XXXRangeBoundsRungO.fss` and `XXXRangeEmptyHashRungO.fss` (row 450's), exit 1 in all three passes: the same `IntegerOverflow` at `sized1Range`'s `lo+ex-1`, whose line was rewritten (base `RangeInternals.fss:1423:39`, now `:1379:34`, with the caller's span at `FortressLibrary.fss:3905`).
-  - `XXXInheritedOverload.fss`, exit 1 in all three passes: its two ambiguous overloads are named in the other order (row 430). Listed as unstable.
+  - `XXXRangeBoundsRungO.fss` and `XXXRangeEmptyHashRungO.fss` (R-450's), exit 1 in all three passes: the same `IntegerOverflow` at `sized1Range`'s `lo+ex-1`, whose line was rewritten (base `RangeInternals.fss:1423:39`, now `:1379:34`, with the caller's span at `FortressLibrary.fss:3905`).
+  - `XXXInheritedOverload.fss`, exit 1 in all three passes: its two ambiguous overloads are named in the other order (R-430). Listed as unstable.
 - **20 unstable**, where the two base runs differ:
   - 16 fall within the base's own variation: every line where the edit differs from base A is a line where base B differs too (`unstable-3pass.txt`);
   - `taskTrace3` equals both base runs once positions are mapped;
@@ -394,17 +394,17 @@ The names this rung adds are the components `RangeZZ32RungJ`, `XXXRangeWideRungJ
      - Declared at `RangeZZ32RungJ.fss:6-7` and asserted at `:95-96`, with the message `traits.tex:223-233`.
      - Refused on the base and without the clause; passes with it (`probes/guard-walk-base2.txt`, `guard-walk-noexclusion.txt`, `guard-walk-edit2.txt`).
      - `rangeOperators.fss` gates it too: it exits 1 without the clause (`probes/rangeoperators/ro-trace.txt`).
-   - **The checker's integer and `CAP` families (the decision's subject), and row 358's bound mismatch** (its parameters are gone): gated by the count stage's table, which the manifest makes the rung's test.
-   - **Row 452, `|r|` of a `ZZ64` or `NN32` range**: no such range can be built. Its restated test `RangeSizeRungO.fss` passes, and the refusal test `XXXRangeWideRungJ.fss` fails at the construction.
+   - **The checker's integer and `CAP` families (the decision's subject), and R-358's bound mismatch** (its parameters are gone): gated by the count stage's table, which the manifest makes the rung's test.
+   - **R-452, `|r|` of a `ZZ64` or `NN32` range**: no such range can be built. Its restated test `RangeSizeRungO.fss` passes, and the refusal test `XXXRangeWideRungJ.fss` fails at the construction.
 2. **Home 2: deferred, and the specification settles it.**
    - **The compiled path's `IN` on a range is always false** (`Library/CompilerLibrary.fss:311`).
-     - Gated by `ProjectFortress/compiler_tests/XXXRangeInRungJ.fss` with `RangeInRungJLink.test` (link, passes) and `XXXRangeInRungJ.test` (run, `run_out_contains=REACHED`, an expected failure): the two-file shape of rows 348 and 453.
+     - Gated by `ProjectFortress/compiler_tests/XXXRangeInRungJ.fss` with `RangeInRungJLink.test` (link, passes) and `XXXRangeInRungJ.test` (run, `run_out_contains=REACHED`, an expected failure): the two-file shape of R-348 and R-453.
      - Commands: `fortress junit compiler_tests/RangeInRungJLink.test` and `fortress junit compiler_tests/XXXRangeInRungJ.test`.
      - Shown red on a deliberate local fix of the stub (`probes/xxx-in-red.txt`, `xxx-in-red.sh`). The fix gave `FilteredRange` an `opr IN(x:ZZ32, self): Boolean = lo <= x AND x <= hi AND p(x)`, and the three compiler-library components were recompiled into a private cache. The run printed "PASS" and "Did not see expected failure", one failure; with the fix undone, the expected failure came back.
      - This is the rung's first `XXX` file in `compiler_tests/`. Its first in the interpreter corpus, `XXXRangeWideRungJ.fss`, was shown red on the base's library (`probes/refusal-harness-base.txt`).
-   - **The compiled path's range equality is always `false`** (`Library/CompilerLibrary.fss:314`; row 481, measured by the skeptic).
+   - **The compiled path's range equality is always `false`** (`Library/CompilerLibrary.fss:314`; R-481, measured by the skeptic).
      - Gated, on the judge's ruling at the merged-diff review, by `ProjectFortress/compiler_tests/XXXRangeEqRungJ.fss` with `RangeEqRungJLink.test` (link, passes) and `XXXRangeEqRungJ.test` (run, `run_out_contains=REACHED`, an expected failure); shown red on a local fix of the stub (section 14).
-   - **An extremum expression stops the compiled checker** (`ProjectFortress/src/com/sun/fortress/compiler/Types.java:363-368`; row 482, measured by the skeptic).
+   - **An extremum expression stops the compiled checker** (`ProjectFortress/src/com/sun/fortress/compiler/Types.java:363-368`; R-482, measured by the skeptic).
      - Gated, on the same ruling, by `ProjectFortress/compiler_tests/XXXExtremumRungJ.fss` with `XXXExtremumRungJ.test` (compile, `compile_exception_contains=Not yet implemented`, an expected failure); walk passes the same file (section 14).
 3. **Home 3: deferred, and the specification is silent.**
    - **Walk's shared symbolic instantiation** (section 7). Probes: `probes/rangeoperators/Bound*.fss` with their captures, and `ro-trace.txt`.
@@ -413,7 +413,7 @@ The names this rung adds are the components `RangeZZ32RungJ`, `XXXRangeWideRungJ
    - **The `GeneratorZZ32` crash, fixed here.** No program can yet be compiled against the one library, and the count stage never reaches a component. So, as the record instructs, its record is:
      - the distance stage's crash row, before and after;
      - `probes/CaseProbeJ.fss` with `case-probe-base.txt`, `case-probe-fix.txt` and `case-probe-fix-rerun.txt`.
-   - **The fix's reach** (found by the skeptic): for a guard typed by a type variable bounded by a `Contains`, or by a union of `Contains` types, the one-library branch answers `=` where `Specification/basic/expressions/case.tex:47-51` gives ∈ (section 4). Its home is the skeptic's probes, as the crash's is: `probes/skeptic/SkCaseGuards.fss` with `sk-case-op-fix.txt`, `SkCaseGuards-walk.txt`, and `SkCaseGuardsC.fss` with `sk-compile-op-C.txt`; row 480.
+   - **The fix's reach** (found by the skeptic): for a guard typed by a type variable bounded by a `Contains`, or by a union of `Contains` types, the one-library branch answers `=` where `Specification/basic/expressions/case.tex:47-51` gives ∈ (section 4). Its home is the skeptic's probes, as the crash's is: `probes/skeptic/SkCaseGuards.fss` with `sk-case-op-fix.txt`, `SkCaseGuards-walk.txt`, and `SkCaseGuardsC.fss` with `sk-compile-op-C.txt`; R-480.
    - **The `Character` crash**: `Types.CHARACTER` is not re-pointed, and five declarations crash. The evidence is `explorations/perf-probes/prelude/switch-over-distance.md` section 2.6 and the five `Character` rows of this rung's three distance tables. Left for batch 8 or later.
 4. **Unrepaired, and not new:**
    - the extent helpers' and `ScalarRange.truncL`'s declared types (section 6): class RG, the range methods' declared-type family, batch 8's by the record's section 5;
@@ -445,12 +445,12 @@ Every capture carries its machine line (`machine.sh`: date, `nproc`, CPU model a
 
 ## 14. Repair after the merged-diff review
 
-The merged-diff review found that rows 481 and 482, which this rung's skeptic measured and placed in home 2 (`SKEPTIC.md:198-199`), had landed without their gated tests. The judge ruled a repair (`explorations/compile-ladder/climb-batch-7R/JUDGE-review.md`, committed as `d7424cb28`), and the repair ran on `main` at `d7424cb28`, after the gate had finished. Nothing outside `ProjectFortress/compiler_tests/` and `explorations/` changed.
+The merged-diff review found that R-481 and R-482, which this rung's skeptic measured and placed in home 2 (`SKEPTIC.md:198-199`), had landed without their gated tests. The judge ruled a repair (`explorations/compile-ladder/climb-batch-7R/JUDGE-review.md`, committed as `d7424cb28`), and the repair ran on `main` at `d7424cb28`, after the gate had finished. Nothing outside `ProjectFortress/compiler_tests/` and `explorations/` changed.
 
 **The five files**, in `ProjectFortress/compiler_tests/`, each with the one comment line pointing at this report; the assert messages cite the specification's lines as they read at `9c46c2206`:
 - `XXXRangeEqRungJ.fss` prints `REACHED`, asserts `(1:3) = (1#3)` (`:8`, "ranges.tex:124-126, :51, :68-69"), `(3:1) = (5:4)` (`:9`, both empty) and `NOT ((2:4) = (2:5))` (`:10`, which keeps the file failing under a `=` that answers `true` always), and prints `PASS`.
 - `RangeEqRungJLink.test`: `link` of that file; it passes.
-- `XXXRangeEqRungJ.test`: `run` with `run_out_contains=REACHED`; an expected failure. With the link test, row 479's two-file shape.
+- `XXXRangeEqRungJ.test`: `run` with `run_out_contains=REACHED`; an expected failure. With the link test, R-479's two-file shape.
 - `XXXExtremumRungJ.fss`: `pick()` is `case most > of 1 => "one"; 3 => "three"; 2 => "two" end`, and `run` asserts `pick() = "three"` ("case.tex:107-112") and prints `PASS`.
 - `XXXExtremumRungJ.test`: `compile` with `compile_exception_contains=Not yet implemented`, the shape of `XXXTryAtomicCodegenRungB.test`; an expected failure whose failure is named, so that a change that moves the crash elsewhere turns it red.
 
@@ -468,7 +468,7 @@ The merged-diff review found that rows 481 and 482, which this rung's skeptic me
 - `junit-new.txt`, phase 3, the fix undone (`:61-87`): the three compiles rc=0 (`:62-64`); the link test OK (`:66`, `:70`); `REACHED`, the failure at `:8`, "Saw expected failure", OK (1 test) (`:74-85`).
 - `junit-new.sh`: the script. After it, `git status --short Library ProjectFortress default_repository` listed only the five new files, and `default_repository/caches` held the same 67 files, none newer than the ruling.
 
-**No red demonstration for row 482**, as the ruling holds (`JUDGE-review.md`, section 3): the deliberate fix would be two Java sites and a rebuild. The walk run of the same file (`cross-path-extremum.txt:3-4`) shows that its one assertion is the answer where the construct is implemented.
+**No red demonstration for R-482**, as the ruling holds (`JUDGE-review.md`, section 3): the deliberate fix would be two Java sites and a rebuild. The walk run of the same file (`cross-path-extremum.txt:3-4`) shows that its one assertion is the answer where the construct is implemented.
 
 **The machine.** `nproc` 4, Intel(R) Xeon(R) Processor @ 2.10GHz, 2100.000 MHz, openjdk 25.0.4 (2026-07-21), `FORTRESS_THREADS=1`. The load average was 0.22 0.51 1.87 at the first capture's start (`cross-path-eq.txt:1`, 10:59:08 UTC), and 0.36 to 1.43 at the later starts, each in its capture's machine line. No `ant` target, no gate and no interpreter pass beyond the two walk runs ran.
 
@@ -476,4 +476,4 @@ The merged-diff review found that rows 481 and 482, which this rung's skeptic me
 
 **Fallbacks.** None was taken: the caches were current, the local fix compiled at the first attempt, and `XXXExtremumRungJ` showed the expected exception with the key as written.
 
-**Where the repair departs from the ruling's text**, with the line that settles it (`explorations/compile-ladder/climb-batch-7R/REPAIR-review.md`): row 482's note cites `CaseExprDesugarer.java:89-92`, since the `throw` is at `:92`; and it says that a fix of the checker's extremum rule alone, not of `makeTotalOperatorOrder` alone, moves the failure to the desugarer, since no library declares a `TotalOperatorOrder` for the rule's subtype test (`Functionals.scala:894-899`).
+**Where the repair departs from the ruling's text**, with the line that settles it (`explorations/compile-ladder/climb-batch-7R/REPAIR-review.md`): R-482's note cites `CaseExprDesugarer.java:89-92`, since the `throw` is at `:92`; and it says that a fix of the checker's extremum rule alone, not of `makeTotalOperatorOrder` alone, moves the failure to the desugarer, since no library declares a `TotalOperatorOrder` for the rule's subtype test (`Functionals.scala:894-899`).

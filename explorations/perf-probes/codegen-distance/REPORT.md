@@ -18,7 +18,7 @@
    - a postfix operator applied to a tuple operand ("Error trying to close method scope"): 4;
    - `label`: 3.
 
-   Rows 304, 81, 315, 540, 624, 701 and 733 hold kinds. Row 650 holds the modifier guard, for `override` only. Six forms have no row:
+   R-304, R-81, R-315, R-540, R-624, R-701 and R-733 hold kinds. R-650 holds the modifier guard, for `override` only. Six forms have no row:
    - `asif`;
    - the tuple-operand postfix operator;
    - the static argument `Any` in an `extends` clause;
@@ -87,8 +87,8 @@ The command and its counts, setting `any`:
          6  @@CG PREFAIL (object/variable pre-pass)
 
 The checker errors that this run kept are the distance's own three in this component (F-53), each printed twice:
-- `Library/FortressLibrary.fss:1466:39`, "Function body has type OR(I0,O0), but declared return type is O0", in `__bigOperator2` (row 632);
-- the two `BIG MIN` calls at `:4395:13` and `:4401:13` (row 731).
+- `Library/FortressLibrary.fss:1466:39`, "Function body has type OR(I0,O0), but declared return type is O0", in `__bigOperator2` (R-632);
+- the two `BIG MIN` calls at `:4395:13` and `:4401:13` (R-731).
 
 The export error is not reached in tolerant mode without `-Dprobe.all`. The two declarations with errors are `__bigOperator2` (`:1462`, `errors=1`) and trait `String` (`:4335`, `errors=2`). Trait `String` is still emitted (`@@CG OK TraitDecl String`); the probe does not show what is emitted at the two `BIG MIN` calls.
 
@@ -147,23 +147,23 @@ Under the switch-over's setting, over all twelve components (section 4), 58 decl
 | `Can't compile AsIfExpr` | 7 | 7 | FortressLibrary 4, RangeInternals 1, String 2 | 13 (FL 4, RI 1, String 8) | trait `SequentialGenerator`, `Library/FortressLibrary.fss:1496`, `(self asif Generator[\E\]).asString` | none |
 | `Can't compile VarArgs yet` | 6 | 6 | FortressLibrary 2, List 1, String 2, FlatString 1 | 5 varargs parameters (FL 2, List 1, Stream 2) | `assert`, `Library/FortressLibrary.fss:307`, `failMsg: Any...`; see note (a) for three objects | 624 (declarations; the claim does not name a call) |
 | `OptionUnwrapException` in `NamingCzar.jvmSignatureFor` from `dumpTraitMethodSigs` | 1 | 1 | Stream 1 | | trait `WriteStream`, `Library/Stream.fss:33`, `print(args:Any...)`, `println(args:Any...)` | 624 ("a trait method with `OptionUnwrapException`") |
-| `Error trying to close method scope` | 4 | 4 | FortressLibrary 4 | | `opr (x:(ZZ32,ZZ32)): : LeftRange[\(ZZ32,ZZ32)\] = x#`, `Library/FortressLibrary.fss:4193` | none (rows 340 and 377 hold the message for other causes) |
+| `Error trying to close method scope` | 4 | 4 | FortressLibrary 4 | | `opr (x:(ZZ32,ZZ32)): : LeftRange[\(ZZ32,ZZ32)\] = x#`, `Library/FortressLibrary.fss:4193` | none (R-340 and R-377 hold the message for other causes) |
 | `Can't compile Label` | 3 | 3 | FortressLibrary 3 | 8 labels (FL 4, String 4) | `simplestRationalBetween`, `Library/FortressLibrary.fss:530`, `label done` | 81 |
 | `Don't know how to compile this kind of FnDecl` | 3 | 3 | FortressLibrary 2 (a method's `where` clause), String 1 (the `test` modifier) | | `BoundedRange.atMost`, `Library/FortressLibrary.fss:4108`, `where { I extends Index }`; `test stringifyChars()`, `Library/String.fss:328` | 701 for the `where` clause; see note (b) for `test` |
 | `Can't compile TraitDecl` | 2 | 2 | List 1, NatReflect 1 | | `AnyList`, `Library/List.fss:86`, `comprises { List[\E\] } where [\E\]`; `NatParam`, `ProjectFortress/LibraryBuiltin/NatReflect.fss:23`, `comprises { N[\n\] } where [\ nat n \]` | 701 (its reproducer is this form) |
-| `Only handling some static args of generic types in extends clause` | 2 | 2 | FortressLibrary 2 | | `MIMapReduceReduction`, `Library/FortressLibrary.fss:3723`, `extends MonoidReduction[\Any\]`; `TrivialOpenRange`, `:4064`, `extends OpenRange[\Any\]` | none (row 411, closed, is the same message at a dispatched arm) |
+| `Only handling some static args of generic types in extends clause` | 2 | 2 | FortressLibrary 2 | | `MIMapReduceReduction`, `Library/FortressLibrary.fss:3723`, `extends MonoidReduction[\Any\]`; `TrivialOpenRange`, `:4064`, `extends OpenRange[\Any\]` | none (R-411, closed, is the same message at a dispatched arm) |
 | `CompilerBug: <X> is not in the kind env` | 2 | 2 | List 2 | | `ArrayList[\E\]` (`List.fss:252`) and `app` (`List.fss:93`); see note (c) | none |
 | `ZipException: duplicate entry` (a closure class name) | 2 | 1 | FortressLibrary 1, List 1 (on trait `List`, which has an error) | | trait `LexicographicOrder`, `Library/FortressLibrary.fss:2080:12-52`, `(BIG AND [(a,b)<-self.zip[\E\](other)] a=b)`: `duplicate entry: FortressLibrary$\=fn@2080\!12-52??.class` | 315 |
 | `NYI: Forbid clauses are not yet implemented` (`CodeGen.forTry`, `CodeGen.java:2030`) | 1 | 1 | FortressLibrary 1 | 1 `try` | `shouldRaise`, `Library/FortressLibrary.fss:339` | none |
 | `ClassCastException: IntersectionType … NamedType` (`CodeGen.forMethodInvocation`) | 1 | 1 | FortressLibrary 1 | | `__filter`, `Library/FortressLibrary.fss:1295` | 540 |
-| `Variable being bound lacks type information!` | 1 | 0 | FortressLibrary 1 | | `__bigOperator2`, `Library/FortressLibrary.fss:1467` (the checker's error, row 632) | 632 (the checker's) |
+| `Variable being bound lacks type information!` | 1 | 0 | FortressLibrary 1 | | `__bigOperator2`, `Library/FortressLibrary.fss:1467` (the checker's error, R-632) | 632 (the checker's) |
 | `OptionUnwrapException` in `for_RewriteFnOverloadDecl` (a rewrite with no type) | 6 | 0 | FortressLibrary 1, List 5 | | see note (d) | 632, 731 (the checker's) |
 
 Notes to the table:
 - (a) The objects `CatString` (`String.fss:75`), `EmptyString` (`:275`) and `FlatString` (`FlatString.fss:34`) stop at the arrow type of a call of `assert`, at `String.fss:129`, `:306` and `FlatString.fss:107` (`NamingCzar.forArrowType` → `forTupleType`).
-- (b) The `test` modifier fails the modifier guard of row 650. That row's claim names `override` only.
+- (b) The `test` modifier fails the modifier guard of R-650. That row's claim names `override` only.
 - (c) `ArrayList[\E\]` (`List.fss:252`) stops in `CodeGen`'s constructor (`CodeGen.java:485`, `STypesUtil.properlyInheritedMethodsNotIdenticallyCovered` → `TypeAnalyzer.lteq`): "E is not in the kind env". `app[\T,E extends T,F extends T\]` (`List.fss:93`) stops in its `typecase` (`CodeGen.forVarRef` → `TypeAnalyzer.normalize` → `pExc`): "T is not in the kind env".
-- (d) The rewrites are at `Library/List.fss:147:16` … `:151:16`, inside trait `List`, whose `List.fss:146` is the distance's row-731 site, and at `FortressLibrary.fss:1469:23`, inside `__bigOperator2`.
+- (d) The rewrites are at `Library/List.fss:147:16` … `:151:16`, inside trait `List`, whose `List.fss:146` is the distance's R-731 site, and at `FortressLibrary.fss:1469:23`, inside `__bigOperator2`.
 
 Reproduced apart from the library, under the compiler's prelude (`bin/fortress compile` in the worktree), for three kinds that hold no row:
 - **`asif`**: `run():() = println((Leaf asif Named).name)`, with `trait Named getter name(): String = "Named" end` and `object Leaf extends Named getter name(): String = "Leaf" end`. The compile stops: `AsIfProbe.fss:11:25-35: Can't compile AsIfExpr` (`CodeGen.defaultCase`, `CodeGen.java:1673`). The code generator has no visitor for `AsIfExpr`.
@@ -197,7 +197,7 @@ The run: `DistanceMulti -order full -setting any` over the twelve components in 
 
 - **`RangeInternals`** (2026-09-27, compile setting: 56 emitted, 97 refused). All 11 refusals are in the pre-pass.
   - Eight are "Not in the trait table", on the 2-D and 3-D `OpenRange`, `ExtentRange`, `LeftRange` and `RightRange` objects. Each extends an api trait of `FortressLibrary` first, then `RangeInternals`' own `ActualRange2D` or `ActualRange3D`.
-  - A second copy of the `CodeGen` shadow printed the stack to 70 frames (step `deep`): `CodeGen.forObjectDeclPrePass` → `dumpMethodChaining` (`CodeGen.java:1006`) → `TypeAnalyzer.equiv` → `typeCons` (`TypeAnalyzer.scala:866`). That is row 733's mechanism and the line it cites.
+  - A second copy of the `CodeGen` shadow printed the stack to 70 frames (step `deep`): `CodeGen.forObjectDeclPrePass` → `dumpMethodChaining` (`CodeGen.java:1006`) → `TypeAnalyzer.equiv` → `typeCons` (`TypeAnalyzer.scala:866`). That is R-733's mechanism and the line it cites.
   - Two are `LetFn` (`CompactFullParScalarRange`, `RangeInternals.fss:1313`; `StridedFullParScalarRange`, `:1495`). One is `asif` (`CompactFullSeqScalarRange`, `:1354`).
 - **`FortressBuiltin`** (2026-09-27: 17 emitted, 17 refused) now refuses nothing: 19 of 19 emitted.
 - **`List`**: 4 refusals on checked declarations: `AnyList`'s `where`, the varargs `<|[\E\] xs: E... |>` at `List.fss:177`, and the kind env in `app` and `ArrayList`. The other 6 are on trait `List` (`List.fss:106`), which holds the checker's one error at `:146`: its duplicate closure class, and 5 overload rewrites inside it at `:147`-`:151`.
@@ -238,20 +238,20 @@ The commands and their output:
 **Defects measured.** None is written to the ledger, because the brief keeps this worker out of the tree.
 - **`asif`**: the code generator has no case for `AsIfExpr` (`e asif T`, `Specification/basic/expressions/type-annotation.tex`). 7 library declarations, 13 sites. No ledger row. Reproducer: `AsIfProbe.fss` (section 3).
 - **Postfix operator on a tuple operand**: where the operator's one parameter is a tuple, the call passes the tuple as one value to a method whose JVM signature takes the elements, and ASM's frame computation fails ("Error trying to close method scope"). 4 library declarations: the range operators `:` and `::` over pairs and triples. No row. Reproducer: `TupleParamOpr.fss` (section 3).
-- **Static argument `Any` in an `extends` clause** stops the code generator. By my reading of `CodeGen.java:5786-5805`, `Bottom`, `Self` or an abbreviated type would stop it too. 2 declarations. No open row (row 411 is closed). Reproducer: `ExtendsAnyArg.fss`.
+- **Static argument `Any` in an `extends` clause** stops the code generator. By my reading of `CodeGen.java:5786-5805`, `Bottom`, `Self` or an abbreviated type would stop it too. 2 declarations. No open row (R-411 is closed). Reproducer: `ExtendsAnyArg.fss`.
 - **`try … forbid`** stops the code generator: "NYI: Forbid clauses are not yet implemented" (`CodeGen.java:2030`). 1 declaration, `shouldRaise`. No row. Not reproduced apart from the library.
 - **"<X> is not in the kind env"**: the code generator's type analyzer lacks a declaration's own static parameters in two places, and stops there:
   - computing an object's inherited methods (`ArrayList[\E\]`, `CodeGen.java:485`);
   - normalizing a type inside a generic function's `typecase` (`app[\T,E,F\]`).
 
-  2 declarations of `List`. No row in the code generator (rows 557 and 789 hold the message in the checker). Not reproduced apart from the library.
-- **The `test` modifier** fails the code generator's modifier guard (`fnDeclCompilableModifiers`, `CodeGen.java:2897`, checked at `:2972`). 1 declaration. Row 650 holds that guard, for `override` only.
-- **A call of a varargs function** (`assert`) stops an object's pre-pass at the call's arrow type. 3 objects. Row 624's claim names the declarations, not the call.
+  2 declarations of `List`. No row in the code generator (R-557 and R-789 hold the message in the checker). Not reproduced apart from the library.
+- **The `test` modifier** fails the code generator's modifier guard (`fnDeclCompilableModifiers`, `CodeGen.java:2897`, checked at `:2972`). 1 declaration. R-650 holds that guard, for `override` only.
+- **A call of a varargs function** (`assert`) stops an object's pre-pass at the call's arrow type. 3 objects. R-624's claim names the declarations, not the call.
 
 **Not settled**:
 - **The refusals undercount the walls**, because a declaration is refused at its first wall. The parsed-tree site counts in section 3 bound the main constructs: 16 local-function groups against 9 refused declarations, 13 `asif` sites against 7, 8 `label`s against 3.
 - **A refusal is caught, not undone.** `CodeGen` writes into one class writer as it goes, and the probe restores only the declaration-level state (`desugar-codegen.md` section 3, caveat 5). The kinds and their counts are the finding; a row after the first failure of a declaration is not certified.
-  - The `duplicate entry` on `LexicographicOrder` fits row 315's mechanism by its message and stack (`CodeGen.forFnExpr` → `CodeGenClassWriter.dumpClass` → `ByteCodeWriter.writeJarredFile`).
+  - The `duplicate entry` on `LexicographicOrder` fits R-315's mechanism by its message and stack (`CodeGen.forFnExpr` → `CodeGenClassWriter.dumpClass` → `ByteCodeWriter.writeJarredFile`).
   - It is not reproduced apart from the library, so it may instead be a closure written once before a caught failure and once after (my reading).
 - **An emitted declaration is not a working one**: no emitted class was loaded or run.
   - Trait `String` is emitted although the checker reports its two `BIG MIN` calls.

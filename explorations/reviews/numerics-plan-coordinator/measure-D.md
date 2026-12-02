@@ -222,7 +222,7 @@ Each case of `DCtx` below gives the stock result under walk's setting and `any` 
   - **RG (2):** `RangeInternals.fss:180`, `:243`.
     - Example `:180`, `truncL(l_i:I, l_j:J): RangeWithLeft[\(I,J)\] = combine2D(…)`. Stock: "Function body has type RangeInternals.Range2D[\I,J\], but declared return type is RangeWithLeft[\(I, J)\]." Shadow: "Could not check call to function combine2D - … is not applicable to an argument of type …".
     - `:243` is the same with `combine3D`.
-  - **OT (1):** `FortressLibrary.fss:3030` (row 422), `empty(): Nothing[\R\] = Just(org.empty())`. Stock: "Function body has type Just[\R\], but declared return type is Nothing[\R\]." Shadow: "Could not check call to function Just - [\T\]T->Just[\T\] is not applicable to an argument of type R."
+  - **OT (1):** `FortressLibrary.fss:3030` (R-422), `empty(): Nothing[\R\] = Just(org.empty())`. Stock: "Function body has type Just[\R\], but declared return type is Nothing[\R\]." Shadow: "Could not check call to function Just - [\T\]T->Just[\T\] is not applicable to an argument of type R."
   - O1 accounts for the rest of the message differences: 3 new under walk, 4 under `any`.
 - **Unchanged:** the eight declaration crashes and, under `any`, the variance checker's `Stream` crash (`dist/run-*.txt`).
 
@@ -251,7 +251,7 @@ Each case of `DCtx` below gives the stock result under walk's setting and `any` 
 
 ## 5. What this does not settle
 
-- **What code generation makes of `BottomType`.** Each native now type-checks as `builtinPrimitive[\BottomType\]`, which is what the compile path's `Object` bound already records today (§ 2.1, compile column). Whether that serves the compiled path's natives (phase 4, row 309) was not probed.
+- **What code generation makes of `BottomType`.** Each native now type-checks as `builtinPrimitive[\BottomType\]`, which is what the compile path's `Object` bound already records today (§ 2.1, compile column). Whether that serves the compiled path's natives (phase 4, R-309) was not probed.
 - **The four edits' split on the distance.** Only all four together were run there. On the probes `:90` changes nothing (§ 1.2).
 - **The drops in § 1.3.** Passing the expected type through them would clear some of the 14 N2 left. Those edits were not made or measured.
 - **The refusals of § 2.2.** None occurs in the library or the compiler's tests. A program such as microGPT that writes `x: ZZ64 = f(3)` for a generic `f` would meet them, but that was not measured.

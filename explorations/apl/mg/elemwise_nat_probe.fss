@@ -2,8 +2,8 @@
    have the SAME SIZES, beside the index-generic declaration FlatArrays2 uses?
    The sizes are not in the index type, so saying it means a rank-specialised
    declaration, and this is that declaration standing beside the generic one in
-   ONE component, which is where the interpreter checks (ledger rows 159, 288).
-   Must be run cold (row 98). *)
+   ONE component, which is where the interpreter checks (ledger R-159, R-288).
+   Must be run cold (R-98). *)
 component elemwise_nat_probe
 export Executable
 

@@ -14,7 +14,7 @@ The skeptic contested one fix. The finding is right, and so is its way. The work
 
 At `a79a51661`, a moved error was keyed on its message and on the place of the node, `n.at` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala:48` at `a79a51661`). Only one error was kept per key (`:55-59` there). A second place that did not lie inside the first fell to `case _ =>` at `:59`, and was not reported.
 
-A call's type keeps the spans of the callee's declared type (ledger row 720). So for two calls of one callee whose static arguments print alike, `n.at` is the same: the callee's result type. The two calls therefore had one key and one error.
+A call's type keeps the spans of the callee's declared type (ledger R-720). So for two calls of one callee whose static arguments print alike, `n.at` is the same: the callee's result type. The two calls therefore had one key and one error.
 
 At `491a5631a`, a moved error is kept for each type node met, at the innermost expression that the walk met that node in (`TypeWellFormedChecker.scala:75-85`). The errors are made at the end of `check` (`:41-58`):
 - If one place of a key lies strictly inside another place of the same key, the outer place gives no error (`:50-56`).
@@ -34,11 +34,11 @@ At `491a5631a`, a moved error is kept for each type node met, at the innermost e
    - Call 4's precedent is javac and scalac, which report a bound violation at each use of the type argument (`CLIMB-BATCH-16.md:84`). That is one error for each call, not one for each declaration.
    - The specification says nothing about where an error is reported (`REPORT.md`, its grep under the provenance lines). So nothing outweighs call 4 here.
 
-2. **The worker's precedent, read exactly, gives the skeptic's answer.** The worker took its key from the driver's de-duplication (`REPORT.md` section 8, decision 5; section 3, "Precedent for row 720").
+2. **The worker's precedent, read exactly, gives the skeptic's answer.** The worker took its key from the driver's de-duplication (`REPORT.md` section 8, decision 5; section 3, "Precedent for R-720").
    - The driver drops an error whose `toString()` it has already seen (`ProjectFortress/src/com/sun/fortress/exceptions/MultipleStaticError.java:31-39`).
    - That string is the place where the error is reported, followed by its description (`ProjectFortress/src/com/sun/fortress/exceptions/StaticError.java:70-73`).
    - Once an error moves to its call, the reported place is the call's. Two calls then give two strings, and the driver keeps both.
-   - The worker's key used `n.at`, the place before the move (`:48` at `a79a51661`). That is the callee's declaration, the wrong place that row 720 repairs. So the worker's key was not the driver's key. It carried the base's wrong place into the de-duplication.
+   - The worker's key used `n.at`, the place before the move (`:48` at `a79a51661`). That is the callee's declaration, the wrong place that R-720 repairs. So the worker's key was not the driver's key. It carried the base's wrong place into the de-duplication.
 
 3. **A printed name does not identify a type variable across declarations.**
    - With the worker's key, whether `second`'s call is reported depends on whether `second` calls its parameter `T` or `U` (`SkTwoCalls` against `SkTwoCallsU`, above).
@@ -52,9 +52,9 @@ At `491a5631a`, a moved error is kept for each type node met, at the innermost e
    - The skeptic's runs on `491a5631a`: the rung's 35 test files, 'OK (47 tests)'; `ant testQuick`, 'Tests run: 1222, Failures: 0, Errors: 0', 'BUILD SUCCESSFUL' (`SKEPTIC.md` sections 5.2 and 11).
 
 5. **The library's sites hold by reading.**
-   - The rung's section says that row 720's repair "moves two sites without adding one" (`CLIMB-BATCH-16.md`, rung K, "Distance sites").
+   - The rung's section says that R-720's repair "moves two sites without adding one" (`CLIMB-BATCH-16.md`, rung K, "Distance sites").
    - `MaxSumReductionPair` and `MinSumReductionPair` appear in `Library/` only at their declarations (`Library/FortressLibrary.fss:3405`, `:3411`) and at one call each (`:3422`, `:3424`). So each moved key has one place, and the fix gives one error for each, as the worker's code did.
-   - The skeptic's instrumented runs agree on the tables' api rows and on the two moved sites (`SKEPTIC.md` 5.2, "Row 488").
+   - The skeptic's instrumented runs agree on the tables' api rows and on the two moved sites (`SKEPTIC.md` 5.2, "R-488").
 
 ## 4. Each side's claims
 
@@ -74,7 +74,7 @@ At `491a5631a`, a moved error is kept for each type node met, at the innermost e
 ## 5. What lands unmeasured or unrepaired: for the gather and the curator
 
 1. **No count stage or distance stage ran on `491a5631a`** (`SKEPTIC.md` 5.2 and 11).
-   - The skeptic's instrumented count run with this code lost row 488's site at `FortressLibrary.fss:130` ('#total 38', '#locations 37'). The worker's file, compiled the same way, did not.
+   - The skeptic's instrumented count run with this code lost R-488's site at `FortressLibrary.fss:130` ('#total 38', '#locations 37'). The worker's file, compiled the same way, did not.
    - The mechanism was not found. The symptom is the one F-232 records: two instrumented runs that shifted the JVM's identity-hash sequence lost `:130` (`explorations/perf-probes/checker-speed-2/REPORT.md:282-283`, `:350`).
    - Rung H makes the checker's output the same under any identity-hash sequence. Call 3 names `:130` going or staying as H's own cost (`CLIMB-BATCH-16.md`, call 3).
    - So the gate on the merged tree is the first measure of this fix. If the gate's count or distance moves at any site other than `:130` and the two moved sites `:3422` and `:3424`, the gather looks at `491a5631a` first.

@@ -1,6 +1,6 @@
 # Mechanical check of c25, the judge's files, base c124c6b65
 
-## Row 7, rewritten (920 characters)
+## R-7, rewritten (920 characters)
 - lengths: row 920 of 1,200, claim 143 of 300, notes 654 of 700
 - reproducer `none`: exists
 - citations:
@@ -9,7 +9,7 @@
 - in the old line, not in the new: `row 78`
 - every check passes
 
-## Row 133, rewritten (1069 characters)
+## R-133, rewritten (1069 characters)
 - lengths: row 1069 of 1,200, claim 184 of 300, notes 699 of 700
 - reproducer `none`: exists
 - citations:
@@ -21,7 +21,7 @@
 - in the old line, not in the new: `(Op \| ExponentOp \| ^)`, `:115`, `:159`, `:171-172`, `AbsOpHeaderFront`, `OpHeaderFront`, `Parameter.rats`, `Parameter.rats:141-142`, `Symbol.rats`, `Symbol.rats:104-106`, `Tr1.fsi`, `Tr1.fsi:3:1`, `UseTr4.fss`, `UseTr5.fss`, `^T^`
 - every check passes
 
-## Row 144, rewritten (906 characters)
+## R-144, rewritten (906 characters)
 - lengths: row 906 of 1,200, claim 156 of 300, notes 593 of 700
 - reproducer `none`: exists
 - citations:
@@ -31,7 +31,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 158, rewritten (1194 characters)
+## R-158, rewritten (1194 characters)
 - lengths: row 1194 of 1,200, claim 231 of 300, notes 697 of 700
 - reproducer `none`: exists
 - citations:
@@ -45,7 +45,7 @@
 - in the old line, not in the new: `(oh^T) dX`, `lift_g4.fss`, `lift_g4.fss:11:11-22`, `lift_g4b.fss`, `oh = onehot(…)`, `q04a_varargs.fss`, `q04a_varargs.fss:35:45-56`, `q04f_callsuper.fss`, `q04f_callsuper.fss:18:48-59`
 - every check passes
 
-## Row 193, rewritten (1079 characters)
+## R-193, rewritten (1079 characters)
 - lengths: row 1079 of 1,200, claim 257 of 300, notes 688 of 700
 - reproducer `none`: exists
 - citations:
@@ -55,14 +55,14 @@
 - in the old line, not in the new: `NodeUtil.java`, `NodeUtil.java:1460-1477`, `Symbol.rats`, `Symbol.rats:108-116`, `explorations/apl/v1-probes/p12_name.out.0`, `p12_g.fsi`, `p12_g.fsi:20:7: Syntax Error`
 - every check passes
 
-## Row 257, rewritten (1065 characters)
+## R-257, rewritten (1065 characters)
 - lengths: row 1065 of 1,200, claim 286 of 300, notes 686 of 700
 - reproducer `none`: exists
 - citations: none with lines
 - in the old line, not in the new: `), so row 193 bars only words of two or more capitals.`, `, and a closed-set name with an underscore must stand above its prefix in the set | NEGATIVE-VERIFIED | implementation gap (parser) | silent | none | apl microgpt rung | siblings: 193, 250. The names hold: a closed-set name may carry a digit after a capital (`, `, as row 250); the order matters because`, `holds the bare class's failure; the api is`, `terminator succeeds after the prefix.`
 - every check passes
 
-## Row 286, rewritten (985 characters)
+## R-286, rewritten (985 characters)
 - lengths: row 985 of 1,200, claim 196 of 300, notes 696 of 700
 - reproducer `none`: exists
 - citations:
@@ -74,13 +74,13 @@
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 7: row 7: rewritten (920 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 133: row 133: rewritten (1069 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 144: row 144: rewritten (906 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 158: row 158: rewritten (1194 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 193: row 193: rewritten (1079 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 257: row 257: rewritten (1065 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 286: row 286: rewritten (985 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 7: R-7: rewritten (920 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 133: R-133: rewritten (1069 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 144: R-144: rewritten (906 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 158: R-158: rewritten (1194 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 193: R-193: rewritten (1079 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 257: R-257: rewritten (1065 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 286: R-286: rewritten (985 characters); its earlier line is in fortress-gap-ledger-history.md
     apply.py: 7 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

@@ -1,4 +1,4 @@
-(* Twelve pairs of generic declarations, each a declaration over any type beside one over Box, the more specific by its declared parameter types: each direct call on a Box runs the Box declaration, whatever the order in which the checker meets the pair (overloading.tex, section "Overloading Resolution"; rows 499 and 935). *)
+(* Twelve pairs of generic declarations, each a declaration over any type beside one over Box, the more specific by its declared parameter types: each direct call on a Box runs the Box declaration, whatever the order in which the checker meets the pair (overloading.tex, section "Overloading Resolution"; R-499 and R-935). *)
 component P36GenericTiesDeclaredCompiled
 export Executable
 

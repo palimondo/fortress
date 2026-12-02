@@ -29,7 +29,7 @@ Recorded pass: `repair/junit-tryatomic-rungb.txt` —
 `Passed`, `OK (2 tests)`, which is the state `rung-tryatomic/raw/junit-after.txt` records on
 the same name.
 
-## 2. Row 353's gated home: the two new files (judge steps 2-3)
+## 2. R-353's gated home: the two new files (judge steps 2-3)
 
 `ProjectFortress/compiler_tests/XXXTryAtomicCodegenRungB.fss` and
 `XXXTryAtomicCodegenRungB.test`. The `.fss` asserts what the specification says, so that on
@@ -133,14 +133,14 @@ the commit message of `4ed46558d` is history and was not rewritten.
 
 ## 4. The ledger and the records (judge steps 8-11)
 
-- Ledger row 353 (`explorations/fortress-gap-ledger.md`): the judge's sentences appended
+- Ledger R-353 (`explorations/fortress-gap-ledger.md`): the judge's sentences appended
   inside the last column, naming the two new files, the pin, the red capture and the harness
-  path. Row 352 (`:363`): the judge's sentence on why home 3 is right for a missing static
+  path. R-352 (`:363`): the judge's sentence on why home 3 is right for a missing static
   error, citing `FileTests.java:384` and `:1029` ("Test passes, if and only if it fails") and
   the author's first kind at `:855`. Both rows were appended to; no row was renumbered or
   moved. `compiler_tests/XXX0a.test` and the 222 files carrying `compile_err_equals` were
   both checked before the row cited them.
-- `rung-tryatomic/REPORT.md`: a new "Home 2, the `tryatomic` codegen wall (row 353), added by
+- `rung-tryatomic/REPORT.md`: a new "Home 2, the `tryatomic` codegen wall (R-353), added by
   the repair of 2026-09-20" paragraph after the "Home 3, the typecase site" paragraph,
   carrying the harness path, the pin and its stream, the three captures by path, and that
   this is the first use of `compile_exception_contains` in either corpus.
@@ -148,7 +148,7 @@ the commit message of `4ed46558d` is history and was not rewritten.
   that 352 keeps home 3.
 - `explorations/coordinator/FACTS.md`: a new bullet at `:133`, after the bullet on what the
   `XXX` mechanism can express, recording the third harness path; and the sentence appended to
-  `:131` that row 353 is now gated.
+  `:131` that R-353 is now gated.
 
 ## Deviations from the judge's numbered steps, and what forced each
 

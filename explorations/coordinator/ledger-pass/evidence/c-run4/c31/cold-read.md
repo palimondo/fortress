@@ -2,7 +2,7 @@
 
 Read with `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` and `references/records.md`, `tests-writing.md`, `interpreter.md`, `compiler.md` (term lookups only). Common to all five rows: the skill names the seven status words but defines them only in the ledger's row template, which a cold reader may not open. I read `NEGATIVE-VERIFIED` as "the gap is reproduced and still present"; nothing I could read says so. Likewise the class kinds (`deliberate`, `implementation gap`) are not defined in the skill.
 
-## Row 592
+## R-592
 
 - **Defect:** For `ap[\T, A extends T\](a: A): BoxU[\T\]`, `T` appears in no parameter type, only in `A`'s bound; the argument fixes `A`. Walk then sets `T` to the argument's type (`ap(Apple)` gives `BoxU[\Apple\]`), the compiled path sets it to `T`'s own bound (`BoxU[Any]`; with `T extends Fruit`, `BoxU[Fruit]`). The paths disagree, and walk's answer is the departure.
 - **Where:** walk, generic function call inference: `EvaluatorBase.java` (`fixedThroughBounds` counts `T` as fixed, and a recheck unifies `A`'s instance with `T`). Library reason: `APPCOV[\T, A extends T, B extends T\]` in `Library/CovariantCollection.fss:30` needs `T` at the argument's type; at `Any`, `booleanGuard` and `RangePrototype` fail.
@@ -16,9 +16,9 @@ Read with `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` and `references/r
   - "the recheck": a walk mechanism not named in the skill.
   - "`booleanGuard` and `RangePrototype` then fail": tests, library functions or both? Not said.
   - `BoxU`, `Apple`: test-program types, not declared in the row (I assume `Apple extends Fruit`).
-  - "full text: history, row 592": I read it as "the earlier text is in the ledger history file"; terse.
+  - "full text: history, R-592": I read it as "the earlier text is in the ledger history file"; terse.
 
-## Row 675
+## R-675
 
 - **Defect:** On the compiled path, a static `nat` size computed from static parameters at instantiation is not checked against the `nat` range: `next[\4294967295\]()` with `sz64[\k + 1\]` gives 4294967296, and `i - 1` at `i = 0` gives -1. A power it cannot compute (`2^k` at k = 5000, `2^e` at e = -1) stops the run with a Java exception. Walk refuses each when it binds the parameter.
 - **Where:** compiled path, run time: `runtimeSystem/Naming.java` `Naming.foldSize`, which folds exactly and cannot tell a `nat` from an `int` because both share the mangled spelling `Naming.XL_INTNAT` (`compiler/NamingCzar.java`). The checker checks sizes folded from numerals but not from static parameters. Walk's check: `interpreter/evaluator/EvalType.java:252-260`.
@@ -31,7 +31,7 @@ Read with `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` and `references/r
   - `XXXNatArithRangeChecker`, `NatPowerNegativeExponentWalk`: test names without folder or extension.
   - "a nat and an int share one spelling": a code-generator concept (the mangled name); clear only by inference.
 
-## Row 712
+## R-712
 
 - **Defect:** The compiled checker refuses `h(x)` inside `g[\T extends { K, Q }\](x: Box[\T\]): T`, where `h` has the same two bounds on its type parameter, `K` is a closed trait (`comprises { A, B }`) and `Q` is ground and excludes one of `K`'s listed types: 'is not applicable to an argument of type Box[\T\]'. The call should check; walk runs it.
 - **Where:** compiled checker, `scala_src/types/TypeAnalyzer.scala`: `normConjunct` expands `K` to `OR(A,B)` and `pNorm` distributes the meet with `T` into `OR(AND(T,A),AND(T,B))`; the subtype test then does not find `T` below that union.
@@ -43,7 +43,7 @@ Read with `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` and `references/r
   - "ground", "closed trait": standard terms, not defined in the skill; I took closed trait as one with a `comprises` clause.
   - "traced at f237148ac, lines at c124c6b65": clear enough, two commits for trace and line numbers.
 
-## Row 714
+## R-714
 
 - **Defect:** The compiled checker refuses `mk(A)` for `mk[\T extends R[\T\]\](x: K): Box[\T\]`: `T` is fixed by no argument and its bound names `T` itself. Message 'is not applicable to an argument of type A'. Walk runs it.
 - **Where:** compiled checker, generic call inference; the code location is not traced.
@@ -54,7 +54,7 @@ Read with `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md` and `references/r
   - "applicable, at the instance `A`": `A` is the argument object; is `A` also the instance chosen for `T`? The workaround suggests `T = A`, but the next sentence says the instantiation rule (the bound's intersection) does not describe a self-naming bound. So the specification is silent on `T`'s instance, yet the Specification cell is not "silent": unclear what answer the `XXX` test asserts.
   - `R`, `K`, `A`: not declared (I assume `A` extends `K` and `R[\A\]`).
 
-## Row 776
+## R-776
 
 - **Defect:** In `next[\T\](next[\T\](x))`, with `next[\T extends K\](x: Any): V[\T\]` and `trait V[\T extends K\]`, both calls have an ill-formed result type, but the compiled checker reports only the inner call ('File XXXStaticArgBoundNestedCall.fss has 1 error.', line 13, columns 36 to 46). The program is still refused; only the second report is lost.
 - **Where:** compiled checker, `scala_src/typechecker/TypeWellFormedChecker.scala:50-56`: errors are keyed by message and place; both calls' types are the same `V[\T\]` built from `next`'s declared type, so they share a key, and the outer call, whose span contains the inner's, is dropped.

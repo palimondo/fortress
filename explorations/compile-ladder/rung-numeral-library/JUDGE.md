@@ -1,10 +1,10 @@
 # Judge, rung Q (rung-numeral-library): the skeptic's refusal
 
-*The gather of climb batch 8 corrected the provisional row numbers to the final ones: 559 is row 575, 560 row 576, 562 row 577, 563 row 578 and 564 row 579; the first pass's provisional 561 was never opened, and the final row 561 is another rung's. The second skeptic's two refusals are rows 580 and 581.*
+*The gather of climb batch 8 corrected the provisional row numbers to the final ones: 559 is R-575, 560 R-576, 562 R-577, 563 R-578 and 564 R-579; the first pass's provisional 561 was never opened, and the final R-561 is another rung's. The second skeptic's two refusals are R-580 and R-581.*
 
 **Decision: repair.** The skeptic's refusal ground holds. With `IntLiteral` a sibling under `Number`, the compiled checker over the one library refuses numeral-only calls that the base accepted, and the rung gives them no home. The skeptic is also right on six of its seven corrections. The seventh, the `unsigned` stop, is ruled in section 3: the landed form stays and is listed for Pavol.
 
-The worker is right on the rest: the model, kind A's device, row 517, the reflective-generator guard, the measurement, and the choice not to build R9. R9 is a fork between two of Pavol's decisions and goes to him.
+The worker is right on the rest: the model, kind A's device, R-517, the reflective-generator guard, the measurement, and the choice not to build R9. R9 is a fork between two of Pavol's decisions and goes to him.
 
 This ruling reads the net diff `493b4076f...3ab32e5a9`, `SKEPTIC.md` beside this file, the worker's structured report (its `REPORT.md` and `record.md` texts, whose write the harness refused), the specification passages below, and the skeptic's probe outputs.
 
@@ -68,12 +68,12 @@ I take `IntLiteral`'s own declarations. They are the smallest device, and they a
 3. **The provenance block.** Right.
    - `CMP` is at `Specification/basic-lib/basic-integers.tex:625-630`, and `:633-645` holds `MAX`, `MIN`, `MAXNUM` and `MINNUM` only. The citation becomes `:625-645`.
    - The `deviation:` line must name `Library/ReflectiveQuickCheck.fss:147` and `unsigned`'s two api lines.
-4. **The Appendix I entry's Effect.** Right. "its calls reach the declarations they reached before" (`Specification/appendices/changes.tex`, the entry "The type of an integer numeral", item Effect) is false under walk. Since this rung, walk's `MAXNUM` and `MINNUM` reach each type's own declaration: row 517's repair is a walk repair, and `SkqNN`'s `u MAXNUM 1` went from `QQ` to `ZZ64`. So do `CMP` and the comparisons that `ZZ32`, `NN32` and `NN64` now state (`Library/FortressLibrary.fss:721-727`, `:896-902`; `FortressBuiltin.fss:402-408`).
+4. **The Appendix I entry's Effect.** Right. "its calls reach the declarations they reached before" (`Specification/appendices/changes.tex`, the entry "The type of an integer numeral", item Effect) is false under walk. Since this rung, walk's `MAXNUM` and `MINNUM` reach each type's own declaration: R-517's repair is a walk repair, and `SkqNN`'s `u MAXNUM 1` went from `QQ` to `ZZ64`. So do `CMP` and the comparisons that `ZZ32`, `NN32` and `NN64` now state (`Library/FortressLibrary.fss:721-727`, `:896-902`; `FortressBuiltin.fss:402-408`).
 5. **A home-2 test for walk's `NN32` with a numeral.** Right.
    - On the base library a numeral was below `ZZ32`, so `u + 1` for an `NN32` `u` answered `ZZ64` by answer 8 on both readings.
    - This rung makes `NN32` coerce from a sibling `IntLiteral` (`FortressBuiltin.fsi:132`, `.fss:386`). Under the specification and the landed library, the call has no declaration applicable without coercion, and `NN32`'s own is the unique most specific (`conversions-coercions.tex:475-480`, and the relation of `:510-518`): `NN32` excludes `ZZ64`, coerces into it, and rejects it. So the answer is `NN32`.
    - Walk answers `ZZ64` because its numeral is an `Int`; the skeptic's `SkqNN` shows `u MAX 1` = `5 ZZ64`, `u + 1` = `6 ZZ64` and `u MAXNUM 1` = `5 ZZ64`.
-   - The divergence arises with this rung's library, the specification settles it, and the repair is Q-walk's, which is home 2. The rule that the test is owed in the batch that measures the defect applies (the shared prefix, "What a measured defect is worth"). Row 484's note ("The `NN32` and `NN64` calls with a numeral answer `ZZ64` and `ZZ` while `walk`'s numeral is a `ZZ32`; rung Q's switch decides them", `explorations/fortress-gap-ledger.md` row 484) is not a test.
+   - The divergence arises with this rung's library, the specification settles it, and the repair is Q-walk's, which is home 2. The rule that the test is owed in the batch that measures the defect applies (the shared prefix, "What a measured defect is worth"). R-484's note ("The `NN32` and `NN64` calls with a numeral answer `ZZ64` and `ZZ` while `walk`'s numeral is a `ZZ32`; rung Q's switch decides them", `explorations/fortress-gap-ledger.md` R-484) is not a test.
 6. **record.md's FACTS entry, "Walk reaches none of it".** Right, for the same reason as correction 4.
 7. **REPORT section 3, "no walk call reaches the block".** Right. The object name `IntLiteral` is the value `FIntLiteral.ZERO` (`ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/IntLiteral.java:34-37`). A program that names it reaches the block: the skeptic's `SkqLit` `x + x` prints `0 ZZ32`.
 
@@ -106,7 +106,7 @@ The repair round verifies the cost by one probe before the report states it (ins
 - **Its conversions.** On the base, `w: ZZ64 = IntLiteral` stopped with "Value 0 does not fit in ZZ32."; on the head every number type takes it. That is a loud failure turned into the value the specification's coercions give, repaired in this rung, so it is home 1 and owes an assertion. Its `exactValue` arm is also observable through it (`IntLiteral = widen(0)` is `true`), against the record's "cannot be seen under walk".
 - **`x + x` printing `0 ZZ32`** against the declared `IntLiteral`. The specification's prose does not say what type a numeral type's own arithmetic answers; only the library's `.fsi`, which this rung wrote, does, and citing it is circular (rule 3). So this is home 3: a pin and a ledger row. Q-walk's `FIntLiteral.make` change will move it.
 
-**`ZZ`'s api arithmetic** (the worker's provisional row 561). The specification declares `ZZ`'s operators (`Specification/basic-lib/basic-integers.tex`, section "Integers"). The bodies exist (`Library/FortressLibrary.fss:1000-1013`), and the device is the one the rung used for `ZZ`'s comparisons. The repair round states them in the api (instruction 5). If they bring a new distance error, it reverts them and keeps the row.
+**`ZZ`'s api arithmetic** (the worker's provisional R-561). The specification declares `ZZ`'s operators (`Specification/basic-lib/basic-integers.tex`, section "Integers"). The bodies exist (`Library/FortressLibrary.fss:1000-1013`), and the device is the one the rung used for `ZZ`'s comparisons. The repair round states them in the api (instruction 5). If they bring a new distance error, it reverts them and keeps the row.
 
 **`z = 0` resolving to `Number`'s catch-all `=` on the checker.** The skeptic is right that this follows the specification's order (`conversions-coercions.tex:475-480`). `Number`'s `=` (`Library/FortressLibrary.fss:366-375`) applies without coercion now that `IntLiteral` is under `Number`. It is not a defect. It does contradict the premise of `explorations/reviews/numeral-switch-judgement.md` section 4.5. It goes to Pavol with the one device that would change it (each integer type's own `=(self, b: IntLiteral)`, not built).
 
@@ -144,7 +144,7 @@ Work in `/home/user/fortress-numlib` on `wip/rung-numeral-library`, with the she
      - `x = widen(0)` is `true`, its message a pin of the library's `exactValue` numeral case with no citation.
      - `shown(x + x)` is `0 : ZZ32`, its message saying that it pins today's interpreter, where `IntLiteral`'s own `+` answers a `ZZ32`.
      - Show it failing on the base library: `tmp/rung-numeral-library/walklib.sh base <out> ProjectFortress/tests/IntLiteralValue.fss`, expected to stop at the `ZZ64` binding with "Value 0 does not fit in ZZ32.". Show it passing with `walklib.sh tree`.
-   - (b) **`ProjectFortress/tests/XXXNumeralWithNN32.fss`.** One comment line, which may name row 484.
+   - (b) **`ProjectFortress/tests/XXXNumeralWithNN32.fss`.** One comment line, which may name R-484.
      - For `u: NN32 = unsigned(5)`, assert `shown(u + 1)` = `6 : NN32`, `shown(u MAX 1)` = `5 : NN32` and `shown(u MAXNUM 1)` = `5 : NN32`.
      - The messages cite `literals.tex`, section "Literals" (a numeral has its own type, which the libraries convert), and `conversions-coercions.tex`, section "Coercion Resolution" (`NN32`'s own declaration is the most specific). For `MAXNUM`, they also cite `basic-integers.tex`, section "Integers".
      - Show it through the harness as an expected failure: `bash explorations/compile-ladder/rung-inference-walk/harness-one.sh tmp/rung-numeral-library/h6 ProjectFortress/tests/XXXNumeralWithNN32.fss`.
@@ -172,7 +172,7 @@ Work in `/home/user/fortress-numlib` on `wip/rung-numeral-library`, with the she
    - If a body does not check or does not run on the object `IntLiteral` under walk, use `Integral`'s body form (`Library/FortressLibrary.fss:676-677`), and say so.
    - For any further member that instruction 2 found refused on the head and accepted on the base, add the same device: `IntLiteral`'s own declaration, with `Integral`'s body at `IntLiteral` where `Integral` returns `I`, or through `asZZ` where it does not. If one cannot be given that way, it gets a provisional ledger row quoting its probe line.
 
-5. **`ZZ`'s api** (same commit or the next). In `Library/FortressLibrary.fsi`, inside `trait ZZ` (`:639-662`), state the operators its body declares at `Library/FortressLibrary.fss:996-1013`, with the body's signatures: unary `-` and `DOTMINUS`, `+`, `DOTPLUS`, binary `-` and `DOTMINUS`, `DOT`, `juxtaposition`, `TIMES`, `DOTTIMES`. If instruction 10's distance shows a new error at any of them, remove those lines again and keep provisional row 561 as the worker wrote it.
+5. **`ZZ`'s api** (same commit or the next). In `Library/FortressLibrary.fsi`, inside `trait ZZ` (`:639-662`), state the operators its body declares at `Library/FortressLibrary.fss:996-1013`, with the body's signatures: unary `-` and `DOTMINUS`, `+`, `DOTPLUS`, binary `-` and `DOTMINUS`, `DOT`, `juxtaposition`, `TIMES`, `DOTTIMES`. If instruction 10's distance shows a new error at any of them, remove those lines again and keep provisional R-561 as the worker wrote it.
 
 6. **Re-probe.**
    - Copy the worktree's `Library/` and `ProjectFortress/LibraryBuiltin/` into `tmp/rung-numeral-library/check/libs/edit3/`, as `libs/edit2` holds them.
@@ -206,7 +206,7 @@ Work in `/home/user/fortress-numlib` on `wip/rung-numeral-library`, with the she
 11. **The named measurement, once after the last library edit.**
     - Run `explorations/coordinator/tools/count-run/count-run.sh tmp/rung-numeral-library/edit-pass/q-edit3` in the background with the shared prefix's `run_bg`.
     - Then run `compare-normalised.py` against the coordinator's base pass, exactly as REPORT section 12 ran it for `q-edit2`.
-    - Every changed output gets its cause: two new tests, the promotion, any overload listing that now names an added `IntLiteral` or `ZZ` declaration, row 430's order.
+    - Every changed output gets its cause: two new tests, the promotion, any overload listing that now names an added `IntLiteral` or `ZZ` declaration, R-430's order.
     - Any change the cause list does not account for is the record's stop. Name it in stopsMet with liftedBy "Reversible stops do not hold a batch".
     - Do not re-run the microGPT checks. State in REPORT why not (section 3, last paragraph).
 
@@ -236,13 +236,13 @@ Work in `/home/user/fortress-numlib` on `wip/rung-numeral-library`, with the she
 
 15. **Write `record.md`** from the extracted `record.md`, corrected:
     - **The FACTS entry.** Replace "Walk reaches none of it" with: walk's numeral is still an `Int` and reaches none of `IntLiteral`'s declarations, while walk's comparisons, `CMP`, `MAXNUM` and `MINNUM` on an integer type reach the type's own. Name `IntLiteral`'s own `even`, `odd`, `floor`, `ceiling`, `truncate`, `DIVIDES` and `^`. Scope the "48 / 6" figures to their probe and add instruction 6's numeral-only figures. Add the two new tests to "Gated by".
-    - **Row 484's note.** Add that `XXXNumeralWithNN32.fss` is the home-2 test of its `NN32` sentence.
+    - **R-484's note.** Add that `XXXNumeralWithNN32.fss` is the home-2 test of its `NN32` sentence.
     - **New provisional row: the object `IntLiteral`'s own arithmetic answering a `ZZ32` under walk.**
       - Home 3: `IntLiteralValue.fss` pins it.
       - Quote the skeptic's `SkqLit` lines "N2 x + x: 0 ZZ32" and "N3 x + 1: 1 ZZ32" with `walkwith.sh tree`.
       - Cause: `FIntLiteral.make` normalises (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FIntLiteral.java:40-56`).
       - Q-walk's.
-    - **Row 561.** Drop it if instruction 5 held, and record the fix in REPORT instead.
+    - **R-561.** Drop it if instruction 5 held, and record the fix in REPORT instead.
     - **Unrepaired refusals.** Add a provisional row for any refusal instruction 6 leaves.
     - **The handover line.** Correct it to the final count and distance.
 
@@ -264,4 +264,4 @@ Work in `/home/user/fortress-numlib` on `wip/rung-numeral-library`, with the she
 - **Taken under this ruling.** `IntLiteral` declares its own `even`, `odd`, `floor`, `ceiling`, `truncate`, `DIVIDES`, `TIMES` and `^(self, b: IntLiteral)`, because no declaration whose `self` is `Integral[\I\]` is applicable to a sibling numeral, even with coercion (`Specification/basic/conversions-coercions.tex:405-410`). The model declares only `even` and `odd`. The alternatives were rows, per-type declarations, or a checker change outside the rung. The consequence for the switch-over: every operation numerals are to support is declared on `IntLiteral` itself.
 - **`z = 0` for a `ZZ32` `z`.** On the checker over the one library it resolves to `Number`'s catch-all `=` (`Library/FortressLibrary.fss:366-375`), which applies without coercion, by the specification's order (`conversions-coercions.tex:475-480`). The numeral-switch judgement's section 4.5 assumed `ZZ32`'s own `=`, so the `exactValue` path is what a compiled `i = 0` runs after the switch-over. One device would change it, each integer type's own `=(self, b: IntLiteral)`; it is not built.
 - **`Library/ReflectiveQuickCheck.fss:147`.** This is an edit outside the record's file list: `IntLiteral`'s reflective generator, `genZZ32`.
-- **The two microGPT checks cannot run on the tree** since the cleaning `1ee3b0bc5` removed their inputs (the worker's provisional row 576). The commit stage's microGPT step stops at `FileNotFound` unless the main tree holds them.
+- **The two microGPT checks cannot run on the tree** since the cleaning `1ee3b0bc5` removed their inputs (the worker's provisional R-576). The commit stage's microGPT step stops at `FileNotFound` unless the main tree holds them.

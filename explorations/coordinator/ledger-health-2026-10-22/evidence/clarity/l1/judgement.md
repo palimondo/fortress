@@ -1,10 +1,10 @@
-<!-- Ledger clarity pass, chunk l1: the judge's verdict on each of the twelve rows (8, 20, 25, 71, 75, 101, 219, 268, 305, 307, 314, 316) and on the chunk's closes, with the corrections made from the check's sources. -->
+<!-- Ledger clarity pass, chunk l1: the judge's verdict on each of the twelve rows (R-8, R-20, R-25, R-71, R-75, R-101, R-219, R-268, R-305, R-307, R-314, R-316) and on the chunk's closes, with the corrections made from the check's sources. -->
 
 # Chunk l1: judgement
 
 Tree: `HEAD` `8a210ee22`. `git diff --stat 63e420a33 HEAD -- ProjectFortress Library Specification build.xml explorations/fortress-gap-ledger.md` is empty, so the writer's base, the check's reading at `b3dad547d` and `HEAD` agree, and each row reads in the ledger (`ledger.py show N`) as the assessment quoted it. `ledger.py check --rows final.rewrite`: "10 rows, 0 fail the template".
 
-Result: 10 applied (6 as the check passed them, 4 with the check's corrections), 1 held (row 219, investigate), 1 kept unchanged (row 8, keep). No close: `closes.txt` proposes none, so `final.closes` is empty.
+Result: 10 applied (6 as the check passed them, 4 with the check's corrections), 1 held (R-219, investigate), 1 kept unchanged (R-8, keep). No close: `closes.txt` proposes none, so `final.closes` is empty.
 
 | Row | Verdict | Reason |
 |---|---|---|
@@ -23,4 +23,4 @@ Result: 10 applied (6 as the check passed them, 4 with the check's corrections),
 
 ## Closes
 
-None proposed (`closes.txt`), none applied. Row 219's possible close waits on the run of its question (`queue.md`).
+None proposed (`closes.txt`), none applied. R-219's possible close waits on the run of its question (`queue.md`).

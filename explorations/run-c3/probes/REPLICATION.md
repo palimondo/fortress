@@ -128,8 +128,8 @@ exact: `FortressLibrary.fss:2341` is `(*` and `:2357` is `*)`, wrapping the four
 subscript context, not the `0#cols` form the probe uses.
 
 **166 — CONFIRMED WITH CORRECTION** (library line). `F lift_c2.fss` → exit 0,
-`(c2) [0#4,0#3]` with row 1 printed as `1.0 2.0 3.0` and every other row zero,
-so `Row[\4,3\](out, 1).assign(y)` did write the vector into row 1. The matrix
+`(c2) [0#4,0#3]` with R-1 printed as `1.0 2.0 3.0` and every other row zero,
+so `Row[\4,3\](out, 1).assign(y)` did write the vector into R-1. The matrix
 half is at `src/MicroGptFlat.fss:47-48` (`view(g,0).assign(g0)` … `view(g,8).assign(g8)`
 inside `flat`, declared at :44), and `checks/threads1.txt` ends
 `VERDICT: 36 PASS, 0 FAIL of 36 -- ALL PASS` / `exit status 0`. *Corrections:*

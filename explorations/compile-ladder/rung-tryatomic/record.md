@@ -15,7 +15,7 @@ a run-time defect will need.
   same component compiled before this rung. It is sanctioned — `Specification/basic/declarations.tex:528-533`,
   "No other shadowing is permitted in a Fortress program" — `walk` has always behaved this way against
   `FortressLibrary` (`skepshadow.txt:40-50`, the same message naming `FortressLibrary.TryAtomicFailure`),
-  ledger row 262 is the existing authority, and no file in any corpus declares such an object
+  ledger R-262 is the existing authority, and no file in any corpus declares such an object
   (`grep -rln 'object TryAtomicFailure'` over the six corpora finds nothing). Every later rung
   reviving a name from that dormant block pays the same price, and that is why the clause is in the
   FACTS line and not only here.
@@ -51,7 +51,7 @@ a run-time defect will need.
 
 ## Gap ledger
 
-**Folded 2026-09-20 as row 351**, the manifest order (X, W, B) having given 343-344 to rung X
+**Folded 2026-09-20 as R-351**, the manifest order (X, W, B) having given 343-344 to rung X
 and 345-350 to rung W. Two further rows came from this rung's skeptic and are folded beside it:
 **352**, the throws-clause static check performed on neither path (`Specification/basic/exceptions.tex:77-87`
 requires it; `probes/skeptic/SkepThrowsClause.fss`), and **353**, the compiled path having no
@@ -64,7 +64,7 @@ shown to go red on a deliberate local fix
 (`explorations/compile-ladder/climb-batch-2/repair/junit-xxx-tryatomic-goes-red.txt`); row
 **352** keeps home 3 because a missing static error has no green-today expected-failure shape
 in this harness, and the row now says so.
-A narrowing was appended to existing **row 79** rather than opened as a row of its own: the
+A narrowing was appended to existing **R-79** rather than opened as a row of its own: the
 compiled `typecase` is sound for every runtime kind but the integer literal
 (`probes/skeptic/SkepTypecaseKinds.fss`, `SkepTypecaseBind.fss`). Every `CodeGen.java` line
 number below, and in `REPORT.md` and the probes, reads **lower than the landed tree**, by
@@ -75,7 +75,7 @@ below are each one lower than the landed file, and `forVarRef`'s `:5953-5974`, `
 `:5967` are sixteen lower (landed `:5969-5990`, `:5972`, `:5983`). The ledger rows are
 re-anchored; this text is not. (The uniform "one lower" this paragraph first claimed was
 wrong for the `forVarRef` numbers; corrected by the merged-diff review of 2026-09-20,
-which corrected the same sentence in ledger row 351.)
+which corrected the same sentence in ledger R-351.)
 
 > **351. A `catch` or `typecase` clause binding cannot be read in the clause body on the
 > compiled path.** `CodeGen.forTry` takes the catch name at `CodeGen.java:2041`
@@ -107,8 +107,8 @@ which corrected the same sentence in ledger row 351.)
 > referenced a clause binding before this rung, which is why 5,397 commits and three campaigns
 > had not seen it.
 
-**One existing row appended to**, on the skeptic's recommendation: row 79, as above. Rows 319,
-322 and 324 (`atomic` conformance) and row 320 (the exported variable) were not touched.
+**One existing row appended to**, on the skeptic's recommendation: R-79, as above. R-319,
+R-322 and R-324 (`atomic` conformance) and R-320 (the exported variable) were not touched.
 
 ## Handover state line
 

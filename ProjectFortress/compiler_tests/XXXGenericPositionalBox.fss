@@ -1,4 +1,4 @@
-(* A call through a generic caller dispatches on the value: a Box value gets the declaration on Box whatever the caller's type argument; ledger row 499. *)
+(* A call through a generic caller dispatches on the value: a Box value gets the declaration on Box whatever the caller's type argument; ledger R-499. *)
 component XXXGenericPositionalBox
 export Executable
 

@@ -1,6 +1,6 @@
 # Skeptic of rung W (rung-walk-meet), first judgement
 
-*The row numbers are the final ones the gather of climb batch 10 assigned: the rung's provisional rows W-a to W-e are rows 610 to 614.*
+*The row numbers are the final ones the gather of climb batch 10 assigned: the rung's provisional rows W-a to W-e are R-610, R-611, R-612, R-613, R-614.*
 
 Judged head: `a5d443a46c5272fc5d1a01b56c3de53d3967e85d`. Verdict: **approved, with required corrections** (section 8). No finding needs a change to the rung's Java code. Each one is a test line, a home-2 or home-3 test, a sentence of text, a ledger row or a sentence of the report.
 
@@ -38,13 +38,13 @@ The historical line lists the three Java files and three `.tex` files the diff e
 
 ## 3. The diff against the text (check 4)
 
-- **Row 534** (`OverloadedFunction.java:256-259`, `:635-654`). The condition is `checkBoundAny`'s: a single parameter whose type is a type parameter with `AnyType` written in its extends clause, in a set of two or more. Walk leaves methods out. A functional method always has two parameters with `self`, so that costs nothing.
+- **R-534** (`OverloadedFunction.java:256-259`, `:635-654`). The condition is `checkBoundAny`'s: a single parameter whose type is a type parameter with `AnyType` written in its extends clause, in a set of two or more. Walk leaves methods out. A functional method always has two parameters with `self`, so that costs nothing.
   - Mine, under walk: `SkAnyTwoSingles` (`k(x: ZZ32)` beside `k[\T extends { Any }\](x: T)`) is refused on the head with the checker's words; the base prints `k(3) = 1`; compiled refuses, "A functional which takes a single parameter of a parametric type bound by Any".
   - `SkAnyBeside` (`f[\T\](x: T)` beside `f[\U extends Any\](x: U, y: ZZ32)`, and `h[\T extends Any\](x: Maybe[\T\])`) loads on both trees. The restriction reaches a written `Any` only, as the callout and POSITIONS, "The implicit bound of an unbounded type parameter is `Any`", say.
-- **Row 544** (`OverloadedFunction.java:1076-1320`, `BuildEnvironments.java:1062-1072`, `:1206-1213`). The meet search does what `meetRule` with `withoutSelf` does. A candidate must have its self type below both declaring types (`:1277`, over every position including self), and the overlap is cut over the other positions only (`:1291`). The cover reuses walk's `overlapPieces` and `someBelow`.
+- **R-544** (`OverloadedFunction.java:1076-1320`, `BuildEnvironments.java:1062-1072`, `:1206-1213`). The meet search does what `meetRule` with `withoutSelf` does. A candidate must have its self type below both declaring types (`:1277`, over every position including self), and the overlap is cut over the other positions only (`:1291`). The cover reuses walk's `overlapPieces` and `someBelow`.
   - "Provides" is read as the traits chapter's inheritance, override counted only for a declaration of the type itself (`inherited`, `:1211-1233`). Finding 1 is about that reading.
   - Names are `isDeclaredName`'s (`checkedName`, `:1237-1241`).
-- **Row 588** (`EvaluatorBase.java:156-240`, `:450-451`, `:783-784`). A type parameter that the declared parameter types mention only in an odd number of arrow domains, and never in a static argument, takes `boundOf`, the interval's upper end, where its lower end is `BottomType`. Big operators and `rechecks` are excluded.
+- **R-588** (`EvaluatorBase.java:156-240`, `:450-451`, `:783-784`). A type parameter that the declared parameter types mention only in an odd number of arrow domains, and never in a static argument, takes `boundOf`, the interval's upper end, where its lower end is `BottomType`. Big operators and `rechecks` are excluded.
   - This is the paper's solving step (extract section 4.2: "taking the intersection of the upper bounds", "never instantiates method type parameters with Bottom").
   - It is also POSITIONS, "A type parameter the arguments do not fix takes its bound, never `Bottom`": declared bound `Any` if none, met with what the arguments require.
 
@@ -54,13 +54,13 @@ The historical line lists the three Java files and three `.tex` files the diff e
 |---|---|---|---|---|
 | `SkMeetParam`: `S.f(self, Number)`, `T.f(self, ZZ32)`, the meet declared on `object Ob` | `3`, `1` | same | loads; `f(Ob, 1) = 1`, `f(Ob, r) = 1` | loads on all three. The numeral is the documented departure (`literals.tex`, box of "Literals"). |
 | `SkCoverTraits`: a cover by two declarations of a trait `R` below both, `X1` a closed trait | `3 4 1 2` | same | refused, "Invalid overloading of mark in trait R" | walk right by the cover paragraph; finding 7 |
-| the worker's `FunctionalMethodMeetProvided` | `PASS` | | refused at `Pq` (the cover) and `Ko` (row 610) | finding 7 |
+| the worker's `FunctionalMethodMeetProvided` | `PASS` | | refused at `Pq` (the cover) and `Ko` (R-610) | finding 7 |
 | `SkPartialCover`: only `X1` of the overlap `{X1, X2}` covered | refused, the new message | refused, "first parameters x:[A] and x:[B] are unrelated" | refused | agree; see finding 3 |
 | `SkNoOwn`: `object Ob extends { P, Q } end` over `mark(self, x: A)` / `(self, x: B)` | refused at `Ob` | refused at `Ob` by the object-level check | | finding 3 |
 | `SkDiamondOverride`: `W extends S` overrides `S.tag`; `object Dio extends { W, S }` | refused at `Dio` | `tag(Wo, 3) = 1`, `tag(Dio, 3) = 1` | refused at `W` and `Dio` | finding 1 |
 | `SkSelfPositions`, `SkSelfPositions2`: self at different positions | the base's top-level check, unchanged | same | refused | not the rung's |
 | `SkOprMeet`: two traits with `opr ||(self, b: ZZ32)`, `object Vo extends { S, T }` | `Vo \|\| 3 = 1` | same | "Ambiguous coercion in call to operator \|\|" | finding 5 |
-| `SkAnyTwoSingles` | refused, row 534's words | `k(3) = 1`, `k("s") = 2` | refused | the repair |
+| `SkAnyTwoSingles` | refused, R-534's words | `k(3) = 1`, `k("s") = 2` | refused | the repair |
 | `SkAnyBeside` | `1 2 3 4` | same | `f(3) = 1`, `f(3, 4) = 1`, `3`, `4` | finding 4 |
 | `SkUnboundedVars` (`f[\T\](x: T)` beside `f(x: ZZ32, y: ZZ32)`; and the worker's `OverloadSingleParamUnbounded`) | `f(a, b) = 2`, `f(3, 4) = 2` | same | `f(a, b) = 2`, `f(3, 4) = 1`; the worker's test `FAIL: 1 =/= 2; f(3, 4) runs the declaration of two parameters` | finding 4 |
 | `SkAnyDotted`: `object Ob` with `m[\T extends Any\](x: T)` beside `m(x: ZZ32, y: ZZ32)` | "Missing type T" | same | compiles; `Ob.m(3) = 1`, then `ClassCastException` at `Ob.m(3, 4)` | recommended row |
@@ -70,7 +70,7 @@ The historical line lists the three Java files and three `.tex` files the diff e
 | `SkAbove`: `apBoth[\T\](g: T -> ZZ32, x: T)` with `Fruit`, `Apple` | `BoxU[Apple]` | same | same | bounded below, unchanged |
 | `SkAbove`: `typecase x of T => g(x)` in a body, `T` bounded from above by a `ZZ32` function, `x = 5` | `6` | `-1` | | the instance reaches the body |
 | `SkAbove`: `apN[\T extends Number\]` given a function of a `String` | "Cannot unify String->ZZ32 ... abm=T=(BOTTOM,Number)" | same | "not applicable" | stays loud |
-| `SkAbove`: `ap2[\T\](g, h)` with functions of a `Red` and of a `Round` | "Cannot unify Round->ZZ32 ... abm=T=(BOTTOM,Red)" | same | compiles; dies loading `Intersection??` (row 559) | finding 6 |
+| `SkAbove`: `ap2[\T\](g, h)` with functions of a `Red` and of a `Round` | "Cannot unify Round->ZZ32 ... abm=T=(BOTTOM,Red)" | same | compiles; dies loading `Intersection??` (R-559) | finding 6 |
 | `SkLoneD5`: `loneS`/`loneT` over `Apple, Apple, Apple`, `Pear, Pear, Apple` and `Apple, Pear, Pear` | `Apple Apple Fruit Pear Fruit` | same | refused, "not applicable to an argument of type (Apple, Pear, Pear)" | the pin's values match batch 9's second skeptic (`rung-walk-instance/SKEPTIC.md` section 3) |
 | `SkUnwrittenBig`: unwritten `SUM` | "join param 1 (a:BOTTOM) got arg 2" | same | | F-bounded half unchanged |
 | `SkOddForms`: a generic supertrait `S[\ZZ32\]`, tuple, arrow, varargs and default parameters | loads; the same values on both trees | | | no crash in the check |
@@ -103,7 +103,7 @@ One divergence the specification settles against the compiled checker: `SkCoverT
      first parameters x:[A] and x:[B] are unrelated (neither subtype, excludes, nor equal) and no excluding pair is present
      Context: .../SkNoOwn.fss:12:3-28: .../SkNoOwn.fss:17:1-29:
      ```
-   - It misses row 544's program because both declarations have empty parameter lists once self is dropped, and it does not reach traits. That is a reason for the new check, but the report must cite the precedent and say why it was not extended. I found no program that the old check refuses and the new one accepts.
+   - It misses R-544's program because both declarations have empty parameter lists once self is dropped, and it does not reach traits. That is a reason for the new check, but the report must cite the precedent and say why it was not extended. I found no program that the old check refuses and the new one accepts.
 4. **`OverloadSingleParamUnbounded` asserts, under a citation that does not say it, the value that the specification's coercion order contradicts.**
    - `ProjectFortress/tests/OverloadSingleParamUnbounded.fss:14` is `assert(f(3, 4), 2, "f(3, 4) runs the declaration of two parameters (advanced/overloading.tex, section \"Principles of Overloading\")")`, and `:16` is the same for `g`.
    - "Principles of Overloading" says the set may be declared, not which declaration a call runs.
@@ -115,9 +115,9 @@ One divergence the specification settles against the compiled checker: `SkCoverT
      ```
    - Walk's 2 is its documented numeral departure, which a gated assertion should not present as the text's answer.
    - With `ZZ32` variables both paths and the text agree: `SkUnboundedVars`, `f(a, b) = 2` on all three. `g(3, 4) = 4` is right either way (a tuple is not an `Object`), but it carries the same citation.
-5. **Row 611's home is 2, not 3.**
-   - The specification settles it: the Meet Rule for Functional Methods applies to operators as to identifiers (row 584's citation, `Specification/basic/operators/intro.tex`, chapter Operators, with `advanced/overloading.tex`, section "Meet Rule").
-   - A walk expected failure can hold a user program, as `XXXFunctionalMethodMeetInherited` held row 544 until this rung: `SkOprMeet` loads and runs `Vo || 3 = 1` on both trees.
+5. **R-611's home is 2, not 3.**
+   - The specification settles it: the Meet Rule for Functional Methods applies to operators as to identifiers (R-584's citation, `Specification/basic/operators/intro.tex`, chapter Operators, with `advanced/overloading.tex`, section "Meet Rule").
+   - A walk expected failure can hold a user program, as `XXXFunctionalMethodMeetInherited` held R-544 until this rung: `SkOprMeet` loads and runs `Vo || 3 = 1` on both trees.
    - What no test can hold is the library's five sites. The user program can be held, with a `.test` keyed `load_exception_contains=Invalid overloading of ||`. "Home 3 by necessity" (REPORT section 7) is not right.
 6. **The interpreter box's new sentence overstates.**
    - `Specification/basic/inference.tex:199-207`: "it instantiates at the intersection of the upper bounds that its declared bound and the arguments place on it ... such a type parameter whose bound mentions a static parameter, or that is declared with several bounds that it cannot meet, it still instantiates at BottomType."
@@ -126,32 +126,32 @@ One divergence the specification settles against the compiled checker: `SkCoverT
      $ bin/fortress SkAbove.fss   (ap2(fn (x: Red) ..., fn (x: Round) ...), T unbounded; head and base alike)
      Cannot unify Round->ZZ32(...) with T->FortressLibrary.ZZ32(...) abm=T=(BOTTOM,Red)
      ```
-   - The chapter gives `Red ∩ Round`. This is a pre-existing walk defect, row 588's sibling, with no home. The box and the Effect at `changes.tex:1851-1854` need the case named.
+   - The chapter gives `Red ∩ Round`. This is a pre-existing walk defect, R-588's sibling, with no home. The box and the Effect at `changes.tex:1851-1854` need the case named.
 7. **The rung's own guard test is refused by the compiled checker for a reason the report does not name.**
    - `compiler: Invalid overloading of mark in trait Pq: (P, A)->ZZ32 ... and (Q, B)->ZZ32`, and the same for `SkCoverTraits` at `R` and `Ro`.
    - The per-provider meet compares the other parameters without self (`OverloadingChecker.scala:584-586`). The cover is handed the whole arrows (`:615`), so the open self types' overlap `P ∩ Q` is never covered.
    - The Meet Rule for Functional Methods asks the cover of "declarations provided by C, having self parameter at i" (`overloading.tex:509-513`), read per provider as the dotted rule's `R0 <: (P0 ∩ Q0)` is. So the text settles it against the checker.
-   - The report's divergences list row 610 for `disp0` but not this. A compiled expected failure is owed in `compiler_tests/`, rung C's directory, as for row 610.
-8. **The object-expression sibling of row 544 has no home.**
+   - The report's divergences list R-610 for `disp0` but not this. A compiled expected failure is owed in `compiler_tests/`, rung C's directory, as for R-610.
+8. **The object-expression sibling of R-544 has no home.**
    - Walk's check reaches no object expression (`BuildEnvironments.java:1206-1213`). The worker measured `XXXFunctionalMethodMeetObjectExpression`'s program running `A` on both trees.
    - The Meet Rule covers declarations "occurring in trait or object declarations or object expressions" (`overloading.tex:470-471`), so the text settles it: home 2. An interpreter expected failure keyed on the refusal at load is owed.
    - The report lists the case only under "what walk's check does not reach".
 
 Nothing else found against the decisions on record (check 12):
 - the naked-`Any` reach is a written bound only;
-- row 588's instance is the meet of the declared bound and the arguments' upper bounds;
+- R-588's instance is the meet of the declared bound and the arguments' upper bounds;
 - the covers read `comprises` at the level of values.
 
-No loud failure became quiet. The row 534 and 544 changes add refusals. Row 588 replaces a silent `BottomType` instance with the upper end, and a function argument outside the declared bound still fails with a unification error (`SkAbove`, `apN`). The check swallows `FortressException` only to skip a pair (`:1108`, `:1229`, `:1257`, `:1280`), never in a program's run.
+No loud failure became quiet. The R-534 and R-544 changes add refusals. R-588 replaces a silent `BottomType` instance with the upper end, and a function argument outside the declared bound still fails with a unification error (`SkAbove`, `apN`). The check swallows `FortressException` only to skip a pair (`:1108`, `:1229`, `:1257`, `:1280`), never in a program's run.
 
 ## 6. Homes (check 9)
 
 The rung's own homes hold:
-- Rows 544, 534 and 588: home 1. Assertions and keys passed in `h-dev3`, `h-xxx` and the suite on `c3d077fa9`.
+- R-544, R-534 and R-588: home 1. Assertions and keys passed in `h-dev3`, `h-xxx` and the suite on `c3d077fa9`.
 - The `disp0` over-refusal: home 1, `over(Ko, 3)`, which passed in `h-xxx`.
-- row 612 (`XXXInferAboveBoundMentionsParamWalk`) and row 614 (`XXXOverrideInTraitWalk`): home 2, XXX names, shown red on stand-ins.
-- row 613: home 3, with the pin `InferLoneBoundMentionsParamWalk`. Its values match the measurement.
-- row 610: owed in `compiler_tests/`, whose text the record carries.
+- R-612 (`XXXInferAboveBoundMentionsParamWalk`) and R-614 (`XXXOverrideInTraitWalk`): home 2, XXX names, shown red on stand-ins.
+- R-613: home 3, with the pin `InferLoneBoundMentionsParamWalk`. Its values match the measurement.
+- R-610: owed in `compiler_tests/`, whose text the record carries.
 
 What is still owed is findings 1, 5, 6, 7 and 8 (section 8).
 
@@ -161,7 +161,7 @@ What is still owed is findings 1, 5, 6, 7 and 8 (section 8).
 - The new Java names occur in the rung's files only. `checkedName` also occurs as a local in `scala_src/typechecker/impls/Functionals.scala`.
 - The new test names collide with nothing in any corpus.
 - Ledger rows read: 544, 534, 588, 584, 424, 425, 546, 551, 556, 570 and 591. None changes what the rung should have built.
-- Row 591's `XXXInferSeveralBoundsWalk.fss` holds no function-argument form. So the Rationale's "gated by expected failures" (`changes.tex:1755-1761`) reaches `co2B` through row 591's mechanism only. A note, not a correction.
+- R-591's `XXXInferSeveralBoundsWalk.fss` holds no function-argument form. So the Rationale's "gated by expected failures" (`changes.tex:1755-1761`) reaches `co2B` through R-591's mechanism only. A note, not a correction.
 
 ## 8. Required corrections
 
@@ -169,10 +169,10 @@ What is still owed is findings 1, 5, 6, 7 and 8 (section 8).
 2. **`Specification/appendices/changes.tex:2749-2752`, section "Passages not yet revised"** (finding 2). The sentence on the reductions box goes; the gather makes the edit. REPORT section 8 names it as a sentence the rung made false.
 3. **REPORT section 2** (finding 3). Cite the object-level check, `interpreter/evaluator/values/Constructor.java:358-367`. Replace "which no code implemented" and "no other path refused one" with what it does: it refuses at an object, with self dropped, a pair whose other parameters are unrelated, and misses self-only pairs and traits. Say why the rung did not extend it.
 4. **`Specification/basic/inference.tex:199-207` and the Effect at `changes.tex:1851-1854`** (finding 6). Name the case where the arguments place on such a type parameter two upper bounds the interpreter cannot meet: the call fails, as for functions of a `Red` and of a `Round`. The home-2 test and row are recommended below.
-5. **REPORT section 6 and the divergences list** (finding 7). Name the compiled checker's refusal of `FunctionalMethodMeetProvided` at `Pq` and its cause, beside row 610.
+5. **REPORT section 6 and the divergences list** (finding 7). Name the compiled checker's refusal of `FunctionalMethodMeetProvided` at `Pq` and its cause, beside R-610.
 6. **Homes owed that need no code** (the rows below):
    - finding 1, a plain pin;
-   - finding 5, row 611's home 2, replacing "home 3 by necessity" in REPORT section 7 and the record;
+   - finding 5, R-611's home 2, replacing "home 3 by necessity" in REPORT section 7 and the record;
    - finding 6 and finding 8, home 2 each;
    - finding 7, a compiled expected failure in `compiler_tests/`.
 

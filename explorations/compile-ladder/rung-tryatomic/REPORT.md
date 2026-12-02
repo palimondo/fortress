@@ -15,7 +15,7 @@ declaration lines to that file, two in each of the four fixed-size integer trait
 `:753`, `:753-754` and `:762-764` in the landed tree; `:17-18` is above the first insertion
 and is unchanged. And every `CodeGen.java` citation here reads one lower than the landed
 file above `CodeGen.java:5951` and sixteen lower below it (rung X's two insertions), as
-ledger row 351 and `record.md` now state.
+ledger R-351 and `record.md` now state.
 
 ## What landed
 
@@ -355,8 +355,8 @@ ledger row as the catch site. It is here and not in the `XXX` file because the p
 silent on the per-clause spelling, as above — not because it was easier; the same file could
 have carried a second assert.
 
-**Home 2, the `tryatomic` codegen wall (row 353), added by the repair of 2026-09-20.**
-The rung's skeptic measured this defect and the gather opened row 353 for it, but neither
+**Home 2, the `tryatomic` codegen wall (R-353), added by the repair of 2026-09-20.**
+The rung's skeptic measured this defect and the gather opened R-353 for it, but neither
 placed it in a home; the judge of the merged-diff review ordered home 2
 (`explorations/compile-ladder/climb-batch-2/JUDGE-review.md`). The file is
 `ProjectFortress/compiler_tests/XXXTryAtomicCodegenRungB.fss` with

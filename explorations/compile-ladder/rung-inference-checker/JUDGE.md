@@ -18,7 +18,7 @@ Below, `R/` stands for `explorations/compile-ladder/rung-inference-checker/`, `F
 
 - **The briefing slice**, all three parts of `explorations/coordinator/tools/facts-extract.sh` with the judge's keys:
   - the six POSITIONS entries;
-  - rows 401, 388, 455, 447, 484 and 391;
+  - R-401, R-388, R-455, R-447, R-484 and R-391;
   - the conversion judgement's sections 1 and 4, and the shadow's sections 5 and 7;
   - the applicability section;
   - `F:126-488` and `S:1071-1104`;
@@ -33,11 +33,11 @@ Below, `R/` stands for `explorations/compile-ladder/rung-inference-checker/`, `F
   - `Specification/advanced/overloading.tex:186-216`.
 - **The code**: `F:540-729`, and the `CoercionOracle.scala` and `TraitTable.scala` hunks.
 - **The skeptic's programs and captures** in `R/probes/skeptic/`: `SkSigmaMore`, `SkSigmaTie`, `SkNumeralBig`, `SkCtxMsg`, `SkLambdaArg`, `SkComboCap`, `SkBottomRun` and `SkCtxForms`. Also `R/probes/solver/SolverResultOnly.{base,after}.txt`.
-- **Ledger rows 442 and 455 in full**, measurement D section 1.3 (`explorations/reviews/numerics-plan-coordinator/measure-D.md:71-90`) and `probes-B/BCtxCk.fss`.
+- **Ledger R-442 and R-455 in full**, measurement D section 1.3 (`explorations/reviews/numerics-plan-coordinator/measure-D.md:71-90`) and `probes-B/BCtxCk.fss`.
 - **The test precedents**:
   - `XXXNatLitArgChecker.test` and `XXXCoercionGenericFnCompiledRungC.test` as they were at `bce66f1fa`;
   - `XXXCoercionAnyOverloadRungC.test` with `CoercionAnyOverloadRungCLink.test`;
-  - `XXXShiftDeclRungI.test` with POSITIONS 2026-09-24, row 383.
+  - `XXXShiftDeclRungI.test` with POSITIONS 2026-09-24, R-383.
 
 I built nothing and ran nothing.
 
@@ -87,14 +87,14 @@ The judgement's section 4 reads the numeral as a type (`conversion-overloading-j
 
 A numeral too large for every declaration stays refused, as the decision's words give. For example, `pickn(3000000000)` with only `pickn(NN32)` and `pickn(ZZ32)`: the reading `ZZ64` fits neither. It is listed for Pavol (the skeptic's second item; section 5).
 
-### 2.4 `InferCoercionShapes.fss:50` pins row 442: the skeptic is right
+### 2.4 `InferCoercionShapes.fss:50` pins R-442: the skeptic is right
 
-The assertion expects `"ZZ,ZZ"` for `pick(z, u)`. That is the compiler prelude's answer, because its `ZZ64` declares no coercion from `NN32` (`CompilerBuiltin.fsi:147-149`). Row 442 records that gap (ledger `:453`). The row is "Closed by the switch-over ... the prelude takes no new declaration before it", as POSITIONS 2026-09-21, the library route, requires.
+The assertion expects `"ZZ,ZZ"` for `pick(z, u)`. That is the compiler prelude's answer, because its `ZZ64` declares no coercion from `NN32` (`CompilerBuiltin.fsi:147-149`). R-442 records that gap (ledger `:453`). The row is "Closed by the switch-over ... the prelude takes no new declaration before it", as POSITIONS 2026-09-21, the library route, requires.
 
 The specification gives `ZZ64` coercing from `NN32` (`Specification/basic-lib/basic-integers.tex:25`, `:36-37`). Answer 8 (POSITIONS 2026-09-26) and the batch record's test list both ask for `ZZ64` (`CLIMB-BATCH-N.md`, rung I, "The test, first").
 
 A deferred defect that the specification settles belongs in an `XXX` test asserting the specification's answer, not in a green assertion of the defect. The precedents for that are:
-- an `XXX` compiled test promoted at the switch-over (POSITIONS 2026-09-24, row 383, `XXXShiftDeclRungI`);
+- an `XXX` compiled test promoted at the switch-over (POSITIONS 2026-09-24, R-383, `XXXShiftDeclRungI`);
 - an `XXX` run step with a plain link test beside it (`XXXCoercionAnyOverloadRungC.test` and `CoercionAnyOverloadRungCLink.test`).
 
 The worker's measurement, `ZZ` under this library, is right and stays in the report. What the assertion was also doing is covering a narrowest type that is neither argument's own. The repair keeps that coverage with the test's own traits.
@@ -105,9 +105,9 @@ When no attempt is kept, `F:643-645` falls back to `withoutContext`, the subtypi
 
 The words are today's, but today they were true and now they are not. The worker's aim was that a refusal be "reported where and as it is without the context" (its decision 3). Its fallback meets that aim only when the attempt without the context is the first that finds a candidate. The plain twin reports the binding (`:8`), and so must the generic.
 
-### 2.6 The two sibling faces of row 401: the skeptic is right
+### 2.6 The two sibling faces of R-401: the skeptic is right
 
-Two faces of row 401's shape stay refused:
+Two faces of R-401's shape stay refused:
 - an untyped lambda argument, refused outright at `F:303` (`SkLambdaArg.diff.txt:6`);
 - three lone parameters fixed by numerals, refused by the 64-combination cap at `F:356` (`SkComboCap.diff.txt:6`).
 
@@ -115,29 +115,29 @@ The specification settles both: a coercion at an argument whose declared paramet
 
 Repairing them is not required. The cap cannot simply be made per parameter, since the context couples the chosen parameters (`F:365-367`). The lambda case needs the argument-inference loop of `checkApplicableWithInference` (`F:193-277`) inside the coercion attempt. Both are recorded as rows.
 
-### 2.7 Row 391 is not closed: the skeptic is right
+### 2.7 R-391 is not closed: the skeptic is right
 
-Row 391's specification answer is that the declarations are refused (`Specification/advanced/overloading.tex:196-216`, the incompatibility rule; `:247-273`, the Meet rule). The rung refuses the call. The declarations still compile, and the row's own note says the repair of the declarations belongs in `OverloadingChecker`.
+R-391's specification answer is that the declarations are refused (`Specification/advanced/overloading.tex:196-216`, the incompatibility rule; `:247-273`, the Meet rule). The rung refuses the call. The declarations still compile, and the row's own note says the repair of the declarations belongs in `OverloadingChecker`.
 
-The batch record's "Row 391 (fixed: the non-numeral tie refused as walk refuses it ...)" (`CLIMB-BATCH-N.md`, rung I, "What it closes") is read as the call-site half. The row stays open for the declarations. The difference from the record is listed for Pavol.
+The batch record's "R-391 (fixed: the non-numeral tie refused as walk refuses it ...)" (`CLIMB-BATCH-N.md`, rung I, "What it closes") is read as the call-site half. The row stays open for the declarations. The difference from the record is listed for Pavol.
 
-### 2.8 Row 455 is not closed whole (not named by the skeptic as a closure, but its measurement shows it)
+### 2.8 R-455 is not closed whole (not named by the skeptic as a closure, but its measurement shows it)
 
-Row 455's claim names three faces:
+R-455's claim names three faces:
 - a call written `f(x)`;
 - the method, prefix and infix forms under a context, whose numerals the context refused;
 - "an enclosing call's parameter (`takesBox64(wrapT(3))`, `takesBox64(mk())`)".
 
 The rung repairs the first and the second (`SkCtxForms.diff.txt:4-5` against `:17-30`). Measurement D section 1.3 says arguments still drop the context. The skeptic measured the loose juxtaposition `wrapV 3` still dropping it (`SkCtxForms.diff.txt:4-5`).
 
-So row 455 stays open for those faces. The faces this rung measured and did not repair get one gated expected failure, since the specification settles them: "the static arguments are statically inferred from the context of the function call" (`Specification/basic/expressions/var-ref.tex:35-40`).
+So R-455 stays open for those faces. The faces this rung measured and did not repair get one gated expected failure, since the specification settles them: "the static arguments are statically inferred from the context of the function call" (`Specification/basic/expressions/var-ref.tex:35-40`).
 
 ### 2.9 The record's other corrections: the skeptic is right on each
 
 - **`c3`'s message changes under `TestsD`.** It goes from "without context" to "not applicable to an argument of type ()" (`R/probes/solver/SolverResultOnly.base.txt:12-14` against `.after.txt:9-11`). Under `fortress compile` it does not change (`SkSolverCopy.diff.txt`). The report says one line of the probe changed, when two did. The repair explains the path, since section 2.5's fallback may change it again.
-- **The newly accepted `c1(): ZZ32 = fAny()` compiles and dies at load** with "java.lang.VerifyError: Bad return type" (`SkBottomRun.diff.txt:4-6`, `:26`, `:38`). This is the cost of the reserved stop the worker met. It is row 447's naked-`T` shape, which batch 7's rung B's skeptic recorded under a written bound, now reached under `Any` too. The stop lands as the worker listed it. The record carries the cost.
+- **The newly accepted `c1(): ZZ32 = fAny()` compiles and dies at load** with "java.lang.VerifyError: Bad return type" (`SkBottomRun.diff.txt:4-6`, `:26`, `:38`). This is the cost of the reserved stop the worker met. It is R-447's naked-`T` shape, which batch 7's rung B's skeptic recorded under a written bound, now reached under `Any` too. The stop lands as the worker listed it. The record carries the cost.
 - **The citation lines.** `F:842` and `F:1028` should be `:838` and `:1024` (checked: `:838` is the subscript's `checkApplication`, `:1024` the operator's).
-- **Row 455's faces.** They are as in section 2.8.
+- **R-455's faces.** They are as in section 2.8.
 
 ### 2.10 What the worker got right, which the skeptic confirms and I do not reopen
 
@@ -164,7 +164,7 @@ The chapter defines `⪯` on types (`conversions-coercions.tex:486-513`). Decisi
 - **(d), taken: `lteq` strictly one way decides; when it relates neither, (a) decides.**
   - It reuses the two relations already in the tree.
   - By reading, it agrees with (c) wherever `lteq` decides, and in the example of (b).
-  - It departs from (c) where (c) finds a tie and the instance's narrower type at a parameter position decides. Example: `f[\T\](x: ZZ32, y: T)` beside `f(x: ZZ64, y: ZZ32)`. Under the full overloading rules such sets are invalid (`Specification/advanced/overloading.tex:196-216`, `:247-273`: both reached from one coercion source, so a Meet is required). That half of row 391 is unbuilt.
+  - It departs from (c) where (c) finds a tie and the instance's narrower type at a parameter position decides. Example: `f[\T\](x: ZZ32, y: T)` beside `f(x: ZZ64, y: ZZ32)`. Under the full overloading rules such sets are invalid (`Specification/advanced/overloading.tex:196-216`, `:247-273`: both reached from one coercion source, so a Meet is required). That half of R-391 is unbuilt.
   - Listed for Pavol.
 
 ### 3.2 Where a numeral's reading fits a generic
@@ -193,10 +193,10 @@ The steps are in the structured result's `instructions` and are the same as belo
    - c. **`InferNumeralTie.fss`**: add a family `pickb(x: NN32)`, `pickb(x: ZZ32)`, `pickb(x: ZZ64)` with `pickb(3000000000)` = `"ZZ64"` and `pickb(3)` = `"ZZ32"`, message: the conversion judgement's decision 1, POSITIONS 2026-09-28. The existing `pickn` lines stay unchanged.
    - d. **`XXXInferFallbackMessage.fss` and `.test`** (`compile`, `compile_err_contains=Right-hand side has type ZZ64, but declared type is String.`). `SkCtxMsg.fss` with only its `scale64` line (`:10`) and what that line needs.
    - e. **`InferCoercionShapes.fss:50`**: remove the `"ZZ,ZZ"` assertion. In its place, a narrowest type neither argument's, with the test's own traits: two traits `P` and `Q`, each excluding the other, and a trait `R` declaring a coercion from each, with objects for all three; `pick`-shaped over `T`, asserting `"R,R"` through a typecase on `R`, `P` and `Q`. First check on `tmp/build-r1` (`R/comp.sh` with `BUILD=tmp/build-r1` and `tmp/caches-r1`) that subtyping binds that call to a union, since the promotion runs only there (`F:624`). If the solver binds a named supertype instead, choose traits for which it binds the union, and say which in the report.
-   - f. **`XXXInferPromoteNN32.fss`**, **`XXXInferPromoteNN32.test`** (`run`, `run_out_contains=PASS`) and **`InferPromoteNN32Link.test`** (`tests=XXXInferPromoteNN32`, `link`). It asserts `pick(z, u)` = `"ZZ64,ZZ64"` for `z: ZZ32`, `u: NN32`, message: `Specification/basic-lib/basic-integers.tex:25`; answer 8, POSITIONS 2026-09-26; ledger row 442.
+   - f. **`XXXInferPromoteNN32.fss`**, **`XXXInferPromoteNN32.test`** (`run`, `run_out_contains=PASS`) and **`InferPromoteNN32Link.test`** (`tests=XXXInferPromoteNN32`, `link`). It asserts `pick(z, u)` = `"ZZ64,ZZ64"` for `z: ZZ32`, `u: NN32`, message: `Specification/basic-lib/basic-integers.tex:25`; answer 8, POSITIONS 2026-09-26; ledger R-442.
    - g. **`XXXInferLambdaArg.fss` and `.test`** (`compile`, `compile_err_contains=is not applicable to any type of the form (BoxT[\\String\\], _->_, IntLiteral)`). `SkLambdaArg.fss`'s untyped line (`:10`) only.
    - h. **`XXXInferComboCap.fss` and `.test`** (`compile`, `compile_err_contains=is not applicable to an argument of type (IntLiteral, IntLiteral, IntLiteral, IntLiteral)`). `SkComboCap.fss`'s `g3(1, 2, 3, 4)` only.
-   - i. **`XXXInferContextDrops.fss` and `.test`** (`compile`, `compile_err_contains=File XXXInferContextDrops.fss has N errors.`). Row 455's faces that `tmp/build-r1` still drops:
+   - i. **`XXXInferContextDrops.fss` and `.test`** (`compile`, `compile_err_contains=File XXXInferContextDrops.fss has N errors.`). R-455's faces that `tmp/build-r1` still drops:
      - the loose juxtaposition `e: BoxV[\ZZ64\] = wrapV 3` (`SkCtxForms.fss:28`);
      - `b07(): ZZ32 = takesBox64(wrapT(3))` and `b11(): ZZ32 = takesBox64(mk())` (`explorations/reviews/numerics-plan-coordinator/probes-B/BCtxCk.fss:17`, `:21`).
 
@@ -243,7 +243,7 @@ The steps are in the structured result's `instructions` and are the same as belo
    - Commit and push.
 7. **Measure the repaired tree**, reading `df` before each run and deleting each run's scratch after its outputs are captured. Name every changed file or site with its call and cause.
    - a. **The compiler tests' diagnostics**: `R/ctests.sh` over `R/probes/ctests/gate-list.txt` into `R/probes/ctests/typecheck-repair.txt`, with `diff-repair.txt` against `typecheck-after.txt` and against `typecheck-base.txt`.
-   - b. **The checker-count stage and the distance stage** against the landed `explorations/compile-ladder/climb-batch-6.5/gate/` tables, into `R/probes/checker-count-repair.txt`, `R/probes/distance-repair.txt` and `R/probes/distance-sites-repair.tsv`. Classify each new site as unmasked or caused, and use row 488's control for any move in the BR family.
+   - b. **The checker-count stage and the distance stage** against the landed `explorations/compile-ladder/climb-batch-6.5/gate/` tables, into `R/probes/checker-count-repair.txt`, `R/probes/distance-repair.txt` and `R/probes/distance-sites-repair.tsv`. Classify each new site as unmasked or caused, and use R-488's control for any move in the BR family.
    - c. **The ladder's 85 files**: `R/run-subset.sh` into `R/probes/ladder/results-repair.tsv` and `compare-repair.txt`.
    - d. **The one library**: `R/onelib.sh` for `RuleL`, `RuleLI`, `DCtx`, `DArg`, `DMore` and `OneShapeW` on L0 and A0, compared by `R/compare-onelib.py`, into `R/probes/onelib/*.repair.*.txt`.
    - e. **`R/probes/SolverResultOnly.fss`** through `TestsD` and through `fortress compile`, into `R/probes/solver/SolverResultOnly.repair.txt` and `.repair-compile.txt`. Explain `c3` under each: which `checkApplication` form and flag reached it, and why the message is what it is.
@@ -256,15 +256,15 @@ The steps are in the structured result's `instructions` and are the same as belo
 9. **Write `R/REPORT.md` and `R/record.md`** from the first pass's texts with these corrections. If the harness refuses the writes, say so, carry both texts whole in the structured result, and update `R/probes/for-pavol.txt` and `R/probes/stops-met.txt` either way.
    - A section "The repair round": what changed and why (this ruling, by section), the new tests with their before and after captures, every measurement of step 7, and the decisions of section 3 with their alternatives.
    - The FACTS lines and the handover line state only what is built after the repair: Σ′ ranked whole with a generic compared on its declared domain; the numeral tie resolved over every candidate.
-   - **Row 391** stays open. Status appends "the call-site half POSITIVE-VERIFIED (`8dc1a74d9`)". The note says the declarations half (`Specification/advanced/overloading.tex:196-216`, `:247-273`; `OverloadingChecker`) remains, that the batch record's "fixed" is read as the call-site half, and names `XXXInferAmbiguousCoercion` and `XXXInferSigmaTie`.
-   - **Row 455** stays open. Status appends the faces fixed: `f(x)`, and the method, prefix, infix and parenthesised forms (`R/probes/skeptic/SkCtxForms.diff.txt`). The note names `XXXInferContextDrops` for the faces still dropped, and keeps measurement D section 1.3's other drops.
-   - **Row 442**: a note naming `XXXInferPromoteNN32` with `InferPromoteNN32Link` as its gated expected failure, promoted at the switch-over as `XXXShiftDeclRungI` is.
-   - **Row 401**: a note naming the two sibling faces and their tests `XXXInferLambdaArg` and `XXXInferComboCap`.
+   - **R-391** stays open. Status appends "the call-site half POSITIVE-VERIFIED (`8dc1a74d9`)". The note says the declarations half (`Specification/advanced/overloading.tex:196-216`, `:247-273`; `OverloadingChecker`) remains, that the batch record's "fixed" is read as the call-site half, and names `XXXInferAmbiguousCoercion` and `XXXInferSigmaTie`.
+   - **R-455** stays open. Status appends the faces fixed: `f(x)`, and the method, prefix, infix and parenthesised forms (`R/probes/skeptic/SkCtxForms.diff.txt`). The note names `XXXInferContextDrops` for the faces still dropped, and keeps measurement D section 1.3's other drops.
+   - **R-442**: a note naming `XXXInferPromoteNN32` with `InferPromoteNN32Link` as its gated expected failure, promoted at the switch-over as `XXXShiftDeclRungI` is.
+   - **R-401**: a note naming the two sibling faces and their tests `XXXInferLambdaArg` and `XXXInferComboCap`.
    - **Two new rows** (provisional 506 and 507, the gather numbering them): the 64-combination cap (`F:355-356`) and the untyped lambda argument (`F:303`), from the skeptic's `recommendedRows`, each citing its `XXX` test (home 2).
-   - **Rows 447 and 505** carry `c1`'s `VerifyError` (`R/probes/skeptic/SkBottomRun.diff.txt:4-6`, `:26`, `:38`), as does the solver stop's evidence.
+   - **R-447 and R-505** carry `c1`'s `VerifyError` (`R/probes/skeptic/SkBottomRun.diff.txt:4-6`, `:26`, `:38`), as does the solver stop's evidence.
    - **Report section 3.1**: `F:838` and `F:1024`.
    - **Report section 6.6**: `c3` under both paths, from step 7e.
-   - **Report section 9**: row 455's faces.
+   - **Report section 9**: R-455's faces.
    - The count of compiler-track JUnit tests that the manifest gains, recounted.
 10. **Run the prefix's tracked-paths loop** over `R/REPORT.md` and `R/record.md`, or over the explicit list if they were refused, and fix every line it prints. Commit and push.
 
@@ -272,5 +272,5 @@ The steps are in the structured result's `instructions` and are the same as belo
 
 - **How a generic in Σ′ is compared** (section 3.1): the overloading oracle's subtyping on declared domains decides when it can, and the coercion chapter's `⪯` on the instances otherwise. The alternatives, with their costs, are in section 3.1.
 - **A numeral too large for every declaration**: `pickn(3000000000)` with only `pickn(NN32)` and `pickn(ZZ32)` is refused, since the reading `ZZ64` fits neither. The base compiled it to `NN32`, which holds the value. The alternative is the narrowest declaration whose type holds the value.
-- **The reserved stop's cost.** `c1(): ZZ32 = fAny()` for `fAny[\T extends Any\](): T`, refused on the base, now compiles and fails JVM verification at load (`SkBottomRun.diff.txt:4-6`). The alternative is not to keep an attempt with the context that binds a result-only type parameter to `BottomType` where the attempt without it refuses the call, which restores the base's refusal. Row 447's choice is his (`PLAN.md` items 18 and 20).
-- **Rows 391 and 455 stay open**, against the batch record's "What it closes". Row 391 stays open for the declarations the overloading rules refuse. Row 455 stays open for the argument and loose-juxtaposition faces.
+- **The reserved stop's cost.** `c1(): ZZ32 = fAny()` for `fAny[\T extends Any\](): T`, refused on the base, now compiles and fails JVM verification at load (`SkBottomRun.diff.txt:4-6`). The alternative is not to keep an attempt with the context that binds a result-only type parameter to `BottomType` where the attempt without it refuses the call, which restores the base's refusal. R-447's choice is his (`PLAN.md` items 18 and 20).
+- **R-391 and R-455 stay open**, against the batch record's "What it closes". R-391 stays open for the declarations the overloading rules refuse. R-455 stays open for the argument and loose-juxtaposition faces.

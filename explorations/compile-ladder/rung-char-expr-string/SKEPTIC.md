@@ -21,18 +21,18 @@ Head judged: `f06b95ad3` (the worker's last commit). The branch already carried 
      - Errors stay errors with the same message: `same '1100000' | old: error Invalid character literal:  | new: error Invalid character literal: ` and `same 'AbCdE' | ... contains both uppercase and lowercase letter`.
      - So the reserved point, a literal that parses today and reads as another character after, is not reached.
    - **Walk on the head.** `SkCharText.fss` was run with `bin/fortress SkCharText.fss` and exited `rc=0`. It covers characters the worker's tests do not hold: `160 '  00a0'` (no-break space), `65279 '﻿ feff'`, `65535 '￿ ffff'`, `57344 ' e000'`, `128 '0080'`, `8221 '201d'`, `8233 '2029'`, `57343 'dfff'`, `1114111 '10ffff'`, `32 ' '`. Those texts read back from a UTF-8 source file: `readback true true true true true`.
-   - **Not run.** The old walk and the compiled run of `SkCharText` were not run. The old code's private caches copy needs 36 MB, and the disk had 41 MB to 66 MB left, shared with running agents. The helper is the same Java on both paths, `NativeHelperFamilyCharCompiled` pins its texts, and the old walk texts are row 861's. The diff has no mutable state, so no thread variation applies.
+   - **Not run.** The old walk and the compiled run of `SkCharText` were not run. The old code's private caches copy needs 36 MB, and the disk had 41 MB to 66 MB left, shared with running agents. The helper is the same Java on both paths, `NativeHelperFamilyCharCompiled` pins its texts, and the old walk texts are R-861's. The diff has no mutable state, so no thread variation applies.
 7. **Homes.**
-   - Row 861: home 1, in both guards.
-   - Row 898: home 1, `CharExprStringReadBack`. The worker rightly used the row that already exists (`fortress-gap-ledger.md:89`, from `ad25f570a`, an ancestor of the base) rather than a duplicate row 924.
-   - Row 924: home 2, `XXXCharLiteralSupplementary`. The parser's single-`char` choices at `Literal.rats:447`, `:453` refuse a supplementary character. The section's "represents an abstract Unicode character" settles it.
-   - Row 925: a new defect that my programs measured. It is in the parser, not caused by the rung, and the rung does not repair it. See the finding below.
+   - R-861: home 1, in both guards.
+   - R-898: home 1, `CharExprStringReadBack`. The worker rightly used the row that already exists (`fortress-gap-ledger.md:89`, from `ad25f570a`, an ancestor of the base) rather than a duplicate R-924.
+   - R-924: home 2, `XXXCharLiteralSupplementary`. The parser's single-`char` choices at `Literal.rats:447`, `:453` refuse a supplementary character. The section's "represents an abstract Unicode character" settles it.
+   - R-925: a new defect that my programs measured. It is in the parser, not caused by the rung, and the rung does not repair it. See the finding below.
 8. **Ledger.** `ledger.py find "character literal"` gives 200, 898 and 477, and `find BETA` gives none of its own.
 9. **The report.** I opened its cited lines. Four citations were off by a line or a path, corrected in `bcaf61e27`. One sentence made false was missing from its list, F-308's count of 93, added there.
 10. **Competing declarations.** `cToExprString`, `CharExprStringReadBack` and `XXXCharLiteralSupplementary` each occur only in their own file.
 11. **Failure mode.** The parser now reads as a character some literals that were a static error: six-digit codes and lower-case five-digit codes. The specification's "four or more hexadecimal digits" names those forms. No throw becomes a quiet value. The helper throws nowhere, before or after.
 
-## Finding: row 925, short names that begin with two hexadecimal digits
+## Finding: R-925, short names that begin with two hexadecimal digits
 
 `SkForms` on the head printed these lines:
 
@@ -56,7 +56,7 @@ Its row, 925, is in record.md, linted, with only its number rule failing. Its `X
 - REPORT.md: the section range (`:797-931`), the Effect's lines (`changes.tex:4668-4693`), the map's path (`explorations/coordinator/map/spec-to-implementation.md:159-168`) and the helper's range (`simpleChar.java:21-47`).
 - record.md: the helper's range.
 - REPORT.md's sentences made false: F-308's "each of the 93" and "the 93 keep", which become 94.
-- record.md: row 925.
+- record.md: R-925.
 
 No code changed, so no build and no suite ran.
 
@@ -65,8 +65,8 @@ No code changed, so no build and no suite ran.
 - The count stage and the distance stage on this code.
 - `ant testQuick`, which failed for the full disk.
 - The specification's build: both `BUILD SUCCESSFUL` lines and the warnings grep.
-- `changes.tex`'s Effect cites "row~924". It prints that placeholder until the gather numbers the row and replaces it.
-- The `XXX` test of row 925.
+- `changes.tex`'s Effect cites "R-924". It prints that placeholder until the gather numbers the row and replaces it.
+- The `XXX` test of R-925.
 - The other sentences that the change makes false: `changes.tex:4486`, `:4495`; F-308, F-299 and F-32.
 
 ## Verdict

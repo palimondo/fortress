@@ -135,7 +135,7 @@ From `batch-measures.py` on both runs, and `spend.py` and this review's scripts 
   - 3 opened: 824 and 825 (R and R's skeptic) and 826.
   - 11 rewritten: 731, 330, 533 and 607, and 387, 674, 611, 316, 823, 138 and 141 for moved lines.
   - 2 noted: 188 and 283.
-  - Not written: row 756's note, which the record asked for, and row 735's new instance (finding 6).
+  - Not written: R-756's note, which the record asked for, and R-735's new instance (finding 6).
 
 Per agent, in order of start (UTC; ids are the transcripts' `agent-<id>.jsonl`; messages are distinct message ids):
 
@@ -163,17 +163,17 @@ I did not measure the preparation beside the run: the planner, the Fable review,
     - the distance stage, '#total 0', 204 s;
     - the count stage, 0, 151 s;
     - the 52 demos, 'demos: 52 run, 52 reached their end', 03:38:54 to 04:06:41.
-  - It opened rows 824 to 826 and closed 632 and 826.
+  - It opened R-824, R-825, R-826 and closed 632 and 826.
   - It folded F-285 and F-286, and rewrote F-282 (twice), F-83, F-85, F-59, F-81, F-58, F-143 and F-53's account. Its own grep found F-58 and F-81 made false.
   - It re-anchored F-35, F-44, F-63, F-276 and F-279 and seven rows for moved lines. This is 21b's finding 6, practised without being built.
   - Misses:
-    - It left row 756's note out, though `CLIMB-BATCH-22.md:443` names it, and wrote "Every note a record asked for is written" (`RECORD.md:132`).
-    - It did not try row 735's instance as a note (finding 6).
+    - It left R-756's note out, though `CLIMB-BATCH-22.md:443` names it, and wrote "Every note a record asked for is written" (`RECORD.md:132`).
+    - It did not try R-735's instance as a note (finding 6).
     - It held T.skeptic.1 under `PLAN.md:575` without writing its evidence there (finding 1).
     - It ran the count stage, which the gate then ran again on the same code (finding 7).
 - **The merged-diff review** (335K, 16.1 minutes, beside the gate): approved, nothing blocking. Its corrections in `a101e30ea`:
-  - rows 138, 141 and 387, whose citations were already wrong at the base;
-  - `PLAN.md:11`'s row-731 sentence;
+  - R-138, R-141 and R-387, whose citations were already wrong at the base;
+  - `PLAN.md:11`'s R-731 sentence;
   - `rung-body-arguments/REPORT.md:108`'s count;
   - review.1 and review-routed.1 at `PLAN.md:595-596`.
 
@@ -199,16 +199,16 @@ The gate's distance stage reads `#total 0`, every kind 0 and `#crash none`, with
 P-155's aim, "so that the distance to the switch-over reaches zero with them checked", is met. Its second sentence has been false since 21b (C.skeptic.1, no default). P-33 is not made false.
 
 **What the zero rests on**, each named so that his call on phase 3's end is made with it:
-- **Row 816's reading (question 1, taken at its default overnight).** Under the other reading, the planner's shadow measured the distance 1, an export error of 5 entries over 12 members. By R's measurement the count would read it too (`CLIMB-BATCH-22.md:36`, `:295`; `rung-body-arguments/REPORT.md` section 8). So the zero holds only under the reading as landed. Home: question 1, `PLAN.md:575`, row 816 (finding 1).
-- **The export check's skip of symbolic top-level names** (row 782, `NEGATIVE-BOUNDED`). Its top-level loop reads only `overloadingChecker.isDeclaredName(f)` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:275`). So an api's top-level symbolic operators are not compared with the component at all. When the probe admitted them, 'Missing declarations' grew to 165 entries of names spelled alike: a defect of the check, by the row. Home: row 782; `PLAN.md:66`'s "After it: row 782". The record names it only as "latent" (`CLIMB-BATCH-22.md:327`).
+- **R-816's reading (question 1, taken at its default overnight).** Under the other reading, the planner's shadow measured the distance 1, an export error of 5 entries over 12 members. By R's measurement the count would read it too (`CLIMB-BATCH-22.md:36`, `:295`; `rung-body-arguments/REPORT.md` section 8). So the zero holds only under the reading as landed. Home: question 1, `PLAN.md:575`, R-816 (finding 1).
+- **The export check's skip of symbolic top-level names** (R-782, `NEGATIVE-BOUNDED`). Its top-level loop reads only `overloadingChecker.isDeclaredName(f)` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:275`). So an api's top-level symbolic operators are not compared with the component at all. When the probe admitted them, 'Missing declarations' grew to 165 entries of names spelled alike: a defect of the check, by the row. Home: R-782; `PLAN.md:66`'s "After it: R-782". The record names it only as "latent" (`CLIMB-BATCH-22.md:327`).
 - **The distance's scope is the twelve prelude components** (F-53; `distance.txt:1`). It does not cover the rest of `Library/`, 53 components in all. That bears on the switch-over (finding 3).
 
 **What stands between the library and the switch-over beyond the distance**, each with its home:
-- **The natives (F-32), phase 4's first step by P-33.** F-32 counts 424 live bindings at `e455ccd98` in four classes: 147 the prelude binds, 61 with a helper, 138 needing one, 78 other. Since `9d2e4c856`, 24 more `IntLiteral` bindings are not classified, and every batch since has edited the library. P-58 gives the form, `builtinPrimitive` naming a static helper. The plan, N0 to N4 before the switch-over and N5 on its day, is `perf-probes/prelude/natives-shape.md` section 3. "Not yet designed as briefs" (PLAN, phase 4, first bullet and `:106`). Rows 796 and 309.
+- **The natives (F-32), phase 4's first step by P-33.** F-32 counts 424 live bindings at `e455ccd98` in four classes: 147 the prelude binds, 61 with a helper, 138 needing one, 78 other. Since `9d2e4c856`, 24 more `IntLiteral` bindings are not classified, and every batch since has edited the library. P-58 gives the form, `builtinPrimitive` naming a static helper. The plan, N0 to N4 before the switch-over and N5 on its day, is `perf-probes/prelude/natives-shape.md` section 3. "Not yet designed as briefs" (PLAN, phase 4, first bullet and `:106`). R-796 and R-309.
 - **F-34's code-generation refusals:** 58 declarations of the twelve components refused, 50 that the checker passes, in 14 kinds, measured once on 21b's base `aa5c67d48`. F-34 says that "after the switch-over the code generator stands between the library and bytecode at 50 declarations at least". Each kind has its row (304, 733, 818, 624, 818 to 823). Home: PLAN, phase 4's last bullet, and phase 5. Not measured on this landing, though R's cast is in `__bigOperator2`, one of the refusals' places. The boot note asks whether the gate should run code generation per declaration (default no).
-- **Row 701**, the code generator's refusal of a method with a `where` clause. It is the first wall `fortress compile` meets in `FortressLibrary`: 'Don't know how to compile this kind of FnDecl' at `SumReduction`'s `distribute` (`CLIMB-BATCH-22.md:298`). Its PLAN line puts it "after the switch-over, with row 812 beside it" (`PLAN.md`, phase 3's `where`-clauses line; review-queue item 182). The boot note's type-decisions asks include "row 701 as a PLAN line".
-- **Row 731's checker gap.** The checker still takes no element type from a clause form's clauses, and narrows no comprehension's bound by the expected type. The library now writes the argument at its sites (F-285), so this is a gap for user programs and the team demos (row 731's demo half; review-queue item 247), not for the library. A grep of both model programs' folders finds no clause-form `SUM`, `PROD`, `BIG MAX` or `BIG MIN` without its static argument. Homes: row 731; `PLAN.md:62` and `:67`; review-queue item 51, whose "Needed by" is now stale (Part 4).
-- **The names batch:** the prelude's deletion with its tests respelled (P-37, P-38); row 320's linker step, part of the switch-over's design by P-33 (row 41); `GCD` and `LCM` (P-70); row 579's brackets. Home: PLAN, phase 4.
+- **R-701**, the code generator's refusal of a method with a `where` clause. It is the first wall `fortress compile` meets in `FortressLibrary`: 'Don't know how to compile this kind of FnDecl' at `SumReduction`'s `distribute` (`CLIMB-BATCH-22.md:298`). Its PLAN line puts it "after the switch-over, with R-812 beside it" (`PLAN.md`, phase 3's `where`-clauses line; review-queue item 182). The boot note's type-decisions asks include "R-701 as a PLAN line".
+- **R-731's checker gap.** The checker still takes no element type from a clause form's clauses, and narrows no comprehension's bound by the expected type. The library now writes the argument at its sites (F-285), so this is a gap for user programs and the team demos (R-731's demo half; review-queue item 247), not for the library. A grep of both model programs' folders finds no clause-form `SUM`, `PROD`, `BIG MAX` or `BIG MIN` without its static argument. Homes: R-731; `PLAN.md:62` and `:67`; review-queue item 51, whose "Needed by" is now stale (Part 4).
+- **The names batch:** the prelude's deletion with its tests respelled (P-37, P-38); R-320's linker step, part of the switch-over's design by P-33 (R-41); `GCD` and `LCM` (P-70); R-579's brackets. Home: PLAN, phase 4.
 
 ## Part 1. Conformance
 
@@ -243,7 +243,7 @@ Three standards, kept apart:
 
 ### Where the text, the brief or the principles split
 
-**1. Question 1 at its default against the skill's rule (row 816; T.skeptic.1).**
+**1. Question 1 at its default against the skill's rule (R-816; T.skeptic.1).**
 - **For the default:**
   - "a definition $d'$ ... that includes definitions for all declarations other than the methods or fields declared \KWD{abstract} in $d$" (`Specification/basic/components/apis.tex:252-256`);
   - the team's `String` api above;
@@ -260,24 +260,24 @@ Three standards, kept apart:
 - **Was he told?** Question 1 was put with the record and taken at its default. Its PLAN entry (`:575`) holds neither this batch's figures nor T's evidence (finding 1).
 
 **2. R and Appendix I's rationale (R.skeptic.1).**
-- `Specification/appendices/changes.tex:2470-2473` gives as the reason for a choice at row 560's `fail` calls that "the library's own practice is the standard, and the library does not route round a gap of the type checker".
-- R writes `BIG MIN[\ZZ32\]` and `<|[\E\] ... |>` where the checker cannot infer them, with row 731 open. That is P-78's workaround and the library's own practice. In the spirit of P-78 and P-27, against the sentence's general reading; its narrow reading, of row 560's calls, stands.
+- `Specification/appendices/changes.tex:2470-2473` gives as the reason for a choice at R-560's `fail` calls that "the library's own practice is the standard, and the library does not route round a gap of the type checker".
+- R writes `BIG MIN[\ZZ32\]` and `<|[\E\] ... |>` where the checker cannot infer them, with R-731 open. That is P-78's workaround and the library's own practice. In the spirit of P-78 and P-27, against the sentence's general reading; its narrow reading, of R-560's calls, stands.
 - It is on the list at `PLAN.md:592`, with no default.
 
-**3. The zero with row 731's checker gap open (fork 17).**
+**3. The zero with R-731's checker gap open (fork 17).**
 - P-155's own reason for checking the operators was that "A zero with them unchecked would hide known errors".
 - Here the zero hides no library error: the three sites are written, and the checker accepts them. The gap is in user programs.
 - The record lists it for his sight, and R.worker.1's entry (`PLAN.md:591`) holds it. Sound.
 
-**4. R's two walk values (rows 824 and 825).** The brief said "no value moves" (`CLIMB-BATCH-22.md:201`). Two did:
-- **The strided subscript's type.** `List`'s strided range subscript now answers a `List[\E\]`, where it answered an `ArrayList[\Int\]` that its own type refused. This repairs the team's comprehension at `List.fss:150` (`a874948ac`). `PureList.fss:73` keeps the defect, as row 824's `XXX` test.
-- **The open element type.** On a list whose element type walk left open, the subscript now ends in `CastError` at `List.fss:179`, as a list comprehension written at that open type already did on the base. This is row 825, `CONTESTED`, home 3, under a silent text, and only in programs the checker refuses (F-59).
+**4. R's two walk values (R-824 and R-825).** The brief said "no value moves" (`CLIMB-BATCH-22.md:201`). Two did:
+- **The strided subscript's type.** `List`'s strided range subscript now answers a `List[\E\]`, where it answered an `ArrayList[\Int\]` that its own type refused. This repairs the team's comprehension at `List.fss:150` (`a874948ac`). `PureList.fss:73` keeps the defect, as R-824's `XXX` test.
+- **The open element type.** On a list whose element type walk left open, the subscript now ends in `CastError` at `List.fss:179`, as a list comprehension written at that open type already did on the base. This is R-825, `CONTESTED`, home 3, under a silent text, and only in programs the checker refuses (F-59).
 
-No decision covers either. Row 824's one-row form, `NEGATIVE-VERIFIED` with one half fixed, is the worker's reading (its decision 3). The skeptic would class it `implementation gap (walk)`, as row 717 is. Row 825 is on the list (`PLAN.md:593`, default today's behaviour).
+No decision covers either. R-824's one-row form, `NEGATIVE-VERIFIED` with one half fixed, is the worker's reading (its decision 3). The skeptic would class it `implementation gap (walk)`, as R-717 is. R-825 is on the list (`PLAN.md:593`, default today's behaviour).
 
 **5. E's restated `size` moves a value in a program the checker refuses.**
 - `DelegatedIndexed` now declares `getter size(): ZZ32 = |self|` (`fss:2101`), the body it inherits from `Indexed` (fork 9; the library's own form at `DefaultZip`, `fss:2060`, and `ArrayList`, `List.fss:256`).
-- So an object extending `{ DelegatedIndexed, Sized }` answers 3 where it answered 77 under walk. That is row 735's departure: walk keeps the first trait's body (`rung-export-last/SKEPTIC.md` section 3, `SkMix2`). No library type is in that case, by the skeptic's reading.
+- So an object extending `{ DelegatedIndexed, Sized }` answers 3 where it answered 77 under walk. That is R-735's departure: walk keeps the first trait's body (`rung-export-last/SKEPTIC.md` section 3, `SkMix2`). No library type is in that case, by the skeptic's reading.
 - No decision covers it. The instance is in no row (finding 6).
 
 **6. The checker's verdicts on clients against the one library move.** The record says "What the checker does differently: nothing" (`CLIMB-BATCH-22.md:127`). That holds for its code, not for its verdicts. By skeptic E's `SkClient`, run against the interpreter's library:
@@ -311,7 +311,7 @@ The edits are `totalcmp`, `rr64pow`, `rr64comp`, `condA`, `maybeA2`, `justsq`, `
 
 **Standard 3.**
 - **P-27:** built.
-- **P-68:** the component's three lines state today's `ZZ64` (fork 3), and the move to `ZZ` stays row 330's rung after the switch-over. Its text "`ZZ64`, `ZZ` or `RR64` by declaration" is now false for `RR64` (E.worker.1, `PLAN.md:589`, no default).
+- **P-68:** the component's three lines state today's `ZZ64` (fork 3), and the move to `ZZ` stays R-330's rung after the switch-over. Its text "`ZZ64`, `ZZ` or `RR64` by declaration" is now false for `RR64` (E.worker.1, `PLAN.md:589`, no default).
 - **P-90:** the bare `Nothing` untouched; `Nothing[\T\]` kept.
 - **The coordinator's calls:** way A+ built with A++, and the rounding call replaced by fork 3 on measurement.
 
@@ -366,7 +366,7 @@ The edits are `totalcmp`, `rr64pow`, `rr64comp`, `condA`, `maybeA2`, `justsq`, `
 - **P-27:** built.
 - **Question 1:** at its default.
 - **Forks 13 to 16:** built.
-- **Row 607:** untouched. Its miss now reaches through `CatString`, in row 607's rewritten line and F-83.
+- **R-607:** untouched. Its miss now reaches through `CatString`, in R-607's rewritten line and F-83.
 
 **Verdict: in the spirit of the text and the team's api,** against the skill's rule (split 1).
 
@@ -374,8 +374,8 @@ The edits are `totalcmp`, `rr64pow`, `rr64comp`, `condA`, `maybeA2`, `justsq`, `
 
 | Fork or item | Rung | Landed |
 |---|---|---|
-| Question 1, row 816's reading | T, E | Default, the reading as landed; row 816 open; the skill's rule crossed (split 1) |
-| Default taken 1, item 46's `cast[\O0\]` | R | Built (`fss:1476`); row 632 closed |
+| Question 1, R-816's reading | T, E | Default, the reading as landed; R-816 open; the skill's rule crossed (split 1) |
+| Default taken 1, item 46's `cast[\O0\]` | R | Built (`fss:1476`); R-632 closed |
 | Default taken 2, `Condition` by way A+ | E | Built with A++ (`condA`, `maybeA2`) |
 | Default taken 3, the rounding call | E | Replaced by fork 3, as the record asked; `PLAN.md:567` revised |
 | 1, one run, three rungs | all | Built, E and T first, R after T |
@@ -393,9 +393,9 @@ The edits are `totalcmp`, `rr64pow`, `rr64comp`, `condA`, `maybeA2`, `justsq`, `
 | 13, `String`'s nine `abstract` | T | Built; split 1 |
 | 14, one `excludes` text | T | Built |
 | 15, the four bodies | T | Built; a fifth route asserted by the skeptic |
-| 16, NEW-T-1 | T | Row 826, opened and closed |
-| 17, row 731's sites by the written argument | R | Built; row 731 rewritten; split 2 |
-| 18, row 632 closed by the cast | R | Closed in `30ead0f11` |
+| 16, NEW-T-1 | T | R-826, opened and closed |
+| 17, R-731's sites by the written argument | R | Built; R-731 rewritten; split 2 |
+| 18, R-632 closed by the cast | R | Closed in `30ead0f11` |
 | 19, the count stage's clean check | coordinator | `36ec68cab`; the gate's first clean run read 0 |
 | 20, the 52 demos at the gather | gather | 52 of 52 |
 | 21, nothing declared | all | Kept; nothing came |
@@ -405,9 +405,9 @@ The edits are `totalcmp`, `rr64pow`, `rr64comp`, `condA`, `maybeA2`, `justsq`, `
 
 - **Promised against landed.**
   - The distance 0 and the count 0, as planned; the export entries 15 to 0.
-  - Rows closed as planned: 632 and NEW-T-1 (826). Row 731 rewritten as planned.
-  - Beyond the plan: rows 824 and 825; row 533 rewritten; notes on rows 188 and 283.
-  - Planned and not done: row 756's note.
+  - Rows closed as planned: 632 and NEW-T-1 (826). R-731 rewritten as planned.
+  - Beyond the plan: R-824 and R-825; R-533 rewritten; notes on R-188 and R-283.
+  - Planned and not done: R-756's note.
 - **The record's premises that failed:**
   - R's guard "passing on the base and after ... so no value moves" (`CLIMB-BATCH-22.md:201`). F-228 says that "A method's return type ... do not direct it", and `List.fss:151` is a method's body. The planner's walk suites held no test of the subscript's type.
   - R's count "its total is 0" on its tree alone (`:191`). It read 1, the export error reached. The Fable review's own reasoning on question 1 implied it, but it left this sentence.
@@ -442,19 +442,19 @@ Ranked by what they cost or risk next, each with its home.
    The commit stage's instruction caused F-53's swap (Part 2). Proposed (mine): the routing rewrites the five entries. The commit stage's brief (`coordinator/climb-batch-workflow.js:1360`) and the manual (`climb-batch-workflow.md:249`) name F-53 and F-240 by number, write F-240's two figures from `distance.txt` and the count stage's call times, and hand F-53's sentences that list the sites to the coordinator. This widens 21b's finding 5. Home: `PLAN.md:204`.
 5. **The count stage now takes about 150 s, not 90 s,** since the component's check runs to its end (section 2). `compiler.md:142` and F-240 say "about 90 to 100 seconds" and "about 90 s". Home: F-240; the skill writer.
 6. **Two ledger notes left out.**
-   - Row 756's note, which the record names (`CLIMB-BATCH-22.md:443`, its text at `:319`), is not in the row. The row still cites `TypeAnalyzer.scala:981` and `:207`, now `:1077` and `:208`. `RECORD.md:132` says every note asked for is written.
-   - Row 735's new instance (skeptic E's `SkMix2`) is only in `RECORD.md:89` and `SKEPTIC.md`. The manual's fold asks a note refused for length to go in "with the notes cut back; none is left out".
+   - R-756's note, which the record names (`CLIMB-BATCH-22.md:443`, its text at `:319`), is not in the row. The row still cites `TypeAnalyzer.scala:981` and `:207`, now `:1077` and `:208`. `RECORD.md:132` says every note asked for is written.
+   - R-735's new instance (skeptic E's `SkMix2`) is only in `RECORD.md:89` and `SKEPTIC.md`. The manual's fold asks a note refused for length to go in "with the notes cut back; none is left out".
 
    Home: the routing: `ledger.py note 756`, and `ledger.py rewrite 735` with its notes cut.
-7. **The merged tree's stages ran twice.** Row 632's close asks its test, the distance stage, to pass on the merged tree before the close commit (the manual, "After the rungs"). So the gather ran it, and the gate ran it again on the same code. The gather also ran the count stage, which no rule asked. Together that is about 6 minutes of one core, against "No stage runs a build, a suite or a measurement again on a code state that another stage ran" (`coordinator/references/batch.md:43`). Proposed (mine): a row whose test is a stage closes in the commit stage, on the gate's table, and the gather runs no stage. Home: the manual, "After the rungs".
+7. **The merged tree's stages ran twice.** R-632's close asks its test, the distance stage, to pass on the merged tree before the close commit (the manual, "After the rungs"). So the gather ran it, and the gate ran it again on the same code. The gather also ran the count stage, which no rule asked. Together that is about 6 minutes of one core, against "No stage runs a build, a suite or a measurement again on a code state that another stage ran" (`coordinator/references/batch.md:43`). Proposed (mine): a row whose test is a stage closes in the commit stage, on the gate's table, and the gather runs no stage. Home: the manual, "After the rungs".
 8. **Phase 3's left candidates have no phase.** With phase 3's batches done (the boot note, "The go"), these stand under a phase that is over:
-   - item 19's candidate lines (`PLAN.md:66-76`): rows 782, 731's demo half with 817, 774, 773, 808, 806 with 611, 813 and 814, 786, and item 18's other candidates;
+   - item 19's candidate lines (`PLAN.md:66-76`): R-782, R-731's demo half with 817, 774, 773, 808, 806 with 611, 813 and 814, 786, and item 18's other candidates;
    - "Rows on phase 3's road with no batch named": 480, 487, the `where` clauses, 652 and 404.
 
    Proposed (mine): moved word for word under "Off the path, parked", as "Phase 3's candidates at its end", each with what it waits on. Rows the names batch meets (782; 813 and 814) also go in phase 4's names line. Home: the routing.
 9. **The record's walk premise was a reading, not a run** (the global questions). Proposed (mine): a planner states "no walk value moves" only from its guard's run on the base. Home: this note.
 10. **The session's scratchpad again.** Each skeptic wrote its briefing to `scratchpad/slice1.txt` and `slice2.txt`; skeptics E and R ran at once. This is batch 20's finding 13, met in a third batch (`PLAN.md:197`). Home: that line.
-11. **Stale review-queue items:** 40 (item 46, built), 51 (row 731's "Needed by"), 29 (`fsi:366`'s `^(self, b:AnyIntegral)`, now `fsi:367`'s `b:Number`, the tie not reproduced), and the queue's head line for "the next batch". Home: the routing (Part 4).
+11. **Stale review-queue items:** 40 (item 46, built), 51 (R-731's "Needed by"), 29 (`fsi:366`'s `^(self, b:AnyIntegral)`, now `fsi:367`'s `b:Number`, the tie not reproduced), and the queue's head line for "the next batch". Home: the routing (Part 4).
 12. **The record's points omit the clients' verdicts** (split 6). Home: the points for his sight.
 
 ## Part 2. Did the practice hold
@@ -465,8 +465,8 @@ From the journal's results and each `SKEPTIC.md`: 8 fix commits, three of them t
 
 | Rung | Fix commits | Defects of the change | Test first |
 |---|---|---|---|
-| E | `1623254e8` (from the journal), `8526d727d` (the guard's eight section comments and a `ranges.tex` citation), `2e83f38d1` (the provenance block, four lines, row 533 handed over) | 0 | comments and prose; the guard re-run 'OK (1 test)' on the head and on the base build |
-| R | `68b527766` (from the journal), `aafa12827` (`OpenParameterListComprehensionWalk`, row 825, the second walk move) | 0 | red on the base build at 03:19:50, 'FAIL: a Boolean: false =/= a Boolean: true', 'Tests run: 1,  Failures: 1'; green on the head at 03:20:10 |
+| E | `1623254e8` (from the journal), `8526d727d` (the guard's eight section comments and a `ranges.tex` citation), `2e83f38d1` (the provenance block, four lines, R-533 handed over) | 0 | comments and prose; the guard re-run 'OK (1 test)' on the head and on the base build |
+| R | `68b527766` (from the journal), `aafa12827` (`OpenParameterListComprehensionWalk`, R-825, the second walk move) | 0 | red on the base build at 03:19:50, 'FAIL: a Boolean: false =/= a Boolean: true', 'Tests run: 1,  Failures: 1'; green on the head at 03:20:10 |
 | T | `7263f23ea` (from the journal), `4680740cb` (three assertions of `SubString`'s `rangeContains`), `8d10d0cae` (seven citations of the batch record) | 0 | red on the base build at 02:47:52, 'Library/String.fss:430:9-64: Cannot find definition for method rangeContains given receiver CatString', 'Tests run: 2,  Failures: 2'; green on the head at 02:48:21 |
 
 - Every fix is sound and stays inside its rung's work. The review checked all five, as applied (`fixesChecked`).
@@ -498,7 +498,7 @@ None: no fix was contested, no rung refused, no worker stopped.
 ### The merged-diff review
 
 - Approved, nothing blocking. Six corrections in `a101e30ea` (section 4). review.1 and review-routed.1 are at `PLAN.md:595-596`.
-- It did not see the T evidence missing from `PLAN.md:575`, row 756's note, or F-281, F-34 and F-245.
+- It did not see the T evidence missing from `PLAN.md:575`, R-756's note, or F-281, F-34 and F-245.
 - Cost: 335K beside the gate, and no wait at the tail.
 
 ### The briefing in each agent's first turn
@@ -532,7 +532,7 @@ For the share that `coordinator/references/batch.md:45` asks at a landing: 6 of 
 - **Six `Edit` calls were refused:** rung R once for a file not read (02:37:27); skeptic R four times on `REPORT.md` (03:23:04 to 03:23:11); skeptic T once for a file modified since read (02:49:32).
 - **One built-in safety check refused a removal:** skeptic E's `rm -rf $K/$side-caches $K/$side-jt` at 03:16:32. Its next call ran the probe without it, 12 s later.
 - **No `sleep` was blocked.** Every wait was a polling loop.
-- **Two length refusals,** both on scratch or in the skeptic's own check, neither left out: E's worker's draft of row 330 at 724 characters of notes, on scratch copies; skeptic E's note on row 533 at 1,508 characters, which the gather wrote as a rewrite.
+- **Two length refusals,** both on scratch or in the skeptic's own check, neither left out: E's worker's draft of R-330 at 724 characters of notes, on scratch copies; skeptic E's note on R-533 at 1,508 characters, which the gather wrote as a rewrite.
 - **No structured result was refused.** No refusal cost a cache refill.
 
 ### The commit stage's fold of FACTS
@@ -570,14 +570,14 @@ It found F-53 this time, by its old title, so the search 21b's finding 5 describ
 2. The 15 entries' differences: answered by the planner's run-to-the-end shadow, 41 differences; all gone.
 3. 4i's bearing on the floor: question 1 was put with the record and taken at its default. Its entry is not updated (finding 1).
 4. Routing gaps:
-   - rows 812 to 815 now have PLAN lines (phase 3's `where` line, item 19's name-binding line, phase 5);
+   - R-812, R-813, R-814, R-815 now have PLAN lines (phase 3's `where` line, item 19's name-binding line, phase 5);
    - P-79's stale list is on the list (`PLAN.md:580`);
    - C.skeptic.1 still has no default.
 5. The FACTS names and F-240: not built, met a third time (Part 2; finding 4).
 6. Moved citations across files: practised by this gather without being asked, not built in the manual.
 7. The demos at the gather: practised by the record's fork 20, not built in the manual.
 8. `batch-measures.py`'s library-order column: not built. No library order ran this batch.
-9. Row 756: tried by the planner, and the crash stands. Its note was not written (finding 6).
+9. R-756: tried by the planner, and the crash stands. Its note was not written (finding 6).
 10. The skill sentences: installed by the writer after 21b. `tests-running.md:57-62` now holds the demos, so batch 20's Part 3 line at `PLAN.md:200` is built (Part 4).
 11. Rung C's second timing pair: not met; no checker change.
 12. The session's scratchpad: met again (finding 10).
@@ -592,17 +592,17 @@ Found inside the batch:
   - 716, T's test asserted no value of `SubString`'s `rangeContains` route (skeptic T, `4680740cb`);
   - 717, R's report held one of two walk moves (skeptic R, `aafa12827`).
 - **A defect without its home:**
-  - 718, row 825 (skeptic R);
-  - 719, row 824 (worker R, by its guard's red run);
-  - 720, row 735's new instance (skeptic E; left out by the gather);
-  - 721, rows 188, 283 and 533 not reproducing (worker E, skeptic E, the gather's gather.1).
+  - 718, R-825 (skeptic R);
+  - 719, R-824 (worker R, by its guard's red run);
+  - 720, R-735's new instance (skeptic E; left out by the gather);
+  - 721, R-188, R-283 and R-533 not reproducing (worker E, skeptic E, the gather's gather.1).
 - **Text claiming more than the code or the evidence:**
   - 722, E's guard's comments and `ranges.tex` citation (`8526d727d`);
   - 723, E's provenance block and four lines (`2e83f38d1`);
   - 724, T's seven citations of the batch record (`8d10d0cae`);
   - 725, R's "the gate counts 680" (the review);
-  - 726, rows 138, 141 and 387, wrong at the base (the review);
-  - 727, `PLAN.md:11`'s row-731 sentence (the review);
+  - 726, R-138, R-141 and R-387, wrong at the base (the review);
+  - 727, `PLAN.md:11`'s R-731 sentence (the review);
   - 728, `OpenParameterListComprehensionWalk.fss:25`'s section (the review, routed);
   - 729, E's decision 4's zip (skeptic E, not corrected);
   - 730, the gather's "Every note a record asked for is written" (this review).
@@ -618,9 +618,9 @@ Found inside the batch:
   - 738, R's count "0" alone (worker R);
   - 739, the expected minutes and the skeptics' 0.8M (this review).
 - **The team's code, found by the rungs:**
-  - 740, row 824's two comprehensions, `List.fss:150` and `PureList.fss:73`, both the team's;
-  - 741, row 826's four missing members, absent at `a874948ac`;
-  - 742, row 607's reach through `CatString`.
+  - 740, R-824's two comprehensions, `List.fss:150` and `PureList.fss:73`, both the team's;
+  - 741, R-826's four missing members, absent at `a874948ac`;
+  - 742, R-607's reach through `CatString`.
 - **Process:**
   - 743, three report writes refused (by design);
   - 744, six `Edit` calls and one removal refused;
@@ -628,8 +628,8 @@ Found inside the batch:
   - 746, the gather's stages repeated by the gate;
   - 747, the commit stage's fold of F-53 by word, and F-240 left a third time;
   - 748, the skeptics' briefing files in the session's scratchpad;
-  - 749, row 756's note not written;
-  - 750, row 735's instance left out of the ledger;
+  - 749, R-756's note not written;
+  - 750, R-735's instance left out of the ledger;
   - 751, T.skeptic.1's evidence held by a PLAN entry that does not hold it.
 - **The review's own error:** none found.
 
@@ -639,7 +639,7 @@ Found by this review: 752 to 763, findings 1 to 12 above.
 - 36 found inside the batch (716 to 751), against 21b's 30.
 - None was a fault of the code. They are text claims, homes, premises and process, which the skeptics, the gather and the review caught, all but the last nine.
 - Landed with no known wrong value.
-- The known costs: question 1 open with the zero resting on it; rows 824 and 825 open; and 12 api members whose compiled call can die (row 816).
+- The known costs: question 1 open with the zero resting on it; R-824 and R-825 open; and 12 api members whose compiled call can die (R-816).
 
 ## Part 3. Skill sentences the batch made false
 
@@ -649,7 +649,7 @@ For the skill writer. Lines are of `.claude/skills/` at `024dad24f`, unchanged b
 - **`fortress-repo/SKILL.md:100`,** the example cache entry's span `FlatString.fss":12:1~156:2`. It is now `12:1~158:2`, since T's `balanced` adds two lines. The gather's and the orientation's item.
 - **`fortress-repo/references/library.md:39`,** "So declare each such member in the component too, at the api's header", and **`references/compiler.md:74`,** "Declare such a member in it". The library itself now departs at 12 members, five of them added by T under question 1's default (split 1).
   - As a rule for new work, they stand. As a description of the library, they need its departure named.
-  - Proposed (mine): after his answer to question 1. Under the default, add "The library's `String` and four other traits leave 12 such members out of their components, a known departure (row 816)". Under the other reading, the sentence stands and a rung writes the 12.
+  - Proposed (mine): after his answer to question 1. Under the default, add "The library's `String` and four other traits leave 12 such members out of their components, a known departure (R-816)". Under the other reading, the sentence stands and a rung writes the 12.
 - **`fortress-repo/references/library.md:38`,** "In an api, declare each ... member ... at the header that the component gives it". Incomplete: rung E moved the component to the api's type in seven lines, where the api's type is the contract callers use, or the only type the api can name (`RangeInternals`' types import it), as F-282 states. A sentence of that other direction, with `RR64`'s rounding as its example, is the material.
 - **`fortress-repo/references/compiler.md:142`,** the count stage "about 90 to 100 seconds, more under load". With the component's check clean and run to its end, it took 149 s on R's tree, 151 s on the merged tree and about 150 s at the gate.
 - **`fortress-repo/references/compiler.md:3-4`,** the glossary's count stage. It says nothing of a clean check read as 0 (`36ec68cab`), nor that the component's run reaches the export check only once its type errors are gone (R's 3 to 1).
@@ -657,7 +657,7 @@ For the skill writer. Lines are of `.claude/skills/` at `024dad24f`, unchanged b
 
 **Not false, but incomplete, each met by this batch:**
 - **`fortress-repo/references/revival-changes.md:89`,** "Other reductions take their bound, or the expected type where the bound does not fit". The planner's probe shows a list comprehension at a type parameter refused under a declared `List[\E\]` as a function's body, in a branch and at a typed local (`CLIMB-BATCH-22.md:308-313`). "Where the bound does not fit" means where the enclosing call fails (F-221), which a reader will not take from the sentence. The orientation also notes that the walk half there names reductions only, where `SKILL.md:132` names comprehensions too.
-- **Walk's list subscript and open types:** `List`'s strided subscript now answers a `List[\E\]` and `PureList`'s does not (row 824). A comprehension written at an open type parameter ends in `CastError` (row 825, `CONTESTED`). These are in R's revival change. The orientation holds the second until his ruling.
+- **Walk's list subscript and open types:** `List`'s strided subscript now answers a `List[\E\]` and `PureList`'s does not (R-824). A comprehension written at an open type parameter ends in `CastError` (R-825, `CONTESTED`). These are in R's revival change. The orientation holds the second until his ruling.
 - **`rangeContains`'s range:** the non-flat strings clip, and `FlatString` raises (review.1). This is library state, for the area part if he rules.
 
 **Rules the batch met that stay true:**
@@ -665,7 +665,7 @@ For the skill writer. Lines are of `.claude/skills/` at `024dad24f`, unchanged b
 - `SKILL.md:132`'s walk rule, which R's premise missed and which held.
 - `tests-running.md:57-62`, the demos, met by the gather.
 - `library.md:25`'s `SUM` bullet.
-- `records.md`'s 700-character notes limit, which E's draft of row 330 met.
+- `records.md`'s 700-character notes limit, which E's draft of R-330 met.
 
 **The coordinator skill** (edited only with his yes on its wording, by the boot note):
 - `references/batch.md:56`, "the distance in phase 3", is now the rule that drops the distance from phase 4's gates (finding 2).
@@ -681,31 +681,31 @@ Checked against `main` at `024dad24f`: the gather's PLAN entries (`8dd64e8fc`, `
 
 - **Question 1:** taken at its default overnight; PLAN's item 19 says so (`PLAN.md:59`). Its entry, `:575`, is stale (finding 1).
 - **The record's forks taken at their defaults,** 1 to 22, and defaults already taken 1 to 3 (`CLIMB-BATCH-22.md:83-118`): no entry, against 21b's at `PLAN.md:581`. Default 3's entry (`:567`) is revised but not marked built. Default 2's (`:568`) still ends "For the last-5 batch".
-- **The record's points for his sight** (`:120-128`; `RECORD.md`, "Points to report"): only R.worker.1's entry covers row 731's part. No entry holds the rest:
+- **The record's points for his sight** (`:120-128`; `RECORD.md`, "Points to report"): only R.worker.1's entry covers R-731's part. No entry holds the rest:
   - E: 24 api lines out or rewritten and 18 written, with Part IV losing six subscripts and four getters, gaining 7 lines and renaming four parameters; and 9 component lines.
   - T: nine of `String`'s api lines now `abstract`; the component's `excludes` losing `AnyList`.
   - R: three lines and the arm.
   - Under walk: the four `String` calls run, `List`'s strided subscript answers its own type, and an open element type ends in `CastError`.
   - The checker's verdicts on clients (split 6).
-  - The zero with rows 731 and 816 open.
+  - The zero with R-731 and R-816 open.
 - **"Phase 3's end ... the curator's to call"** (`:447`): no entry. It is in the boot note only.
 
 ### The items of the gather and the review
 
 - E.worker.1 with E.skeptic.1 (P-68's sentence), `PLAN.md:589`: no default on record. Proposed under "For the curator".
-- E.worker.2, E.skeptic.2 and gather.1 (rows 188, 283, 533), `:590`: default none, each open. Sound.
-- R.worker.1 with R.skeptic.3 (row 731's gap), `:591`: as landed. Sound.
+- E.worker.2, E.skeptic.2 and gather.1 (R-188, R-283, R-533), `:590`: default none, each open. Sound.
+- R.worker.1 with R.skeptic.3 (R-731's gap), `:591`: as landed. Sound.
 - R.skeptic.1 (`changes.tex:2470-2473`), `:592`: no default. Proposed under "For the curator".
-- R.skeptic.2 (row 825), `:593`: today's behaviour. Sound.
-- R.worker.2 with R.skeptic.4 (`PureList.fss:73`, row 824), `:594`: waits. Sound.
+- R.skeptic.2 (R-825), `:593`: today's behaviour. Sound.
+- R.worker.2 with R.skeptic.4 (`PureList.fss:73`, R-824), `:594`: waits. Sound.
 - review.1 (`rangeContains`'s range), `:595`; review-routed.1 (a test's citation), `:596`: sound. review-routed.1 is a test owed, not a question, as 21b's was.
-- T.worker.1 and T.skeptic.1: held by `:575` without their text (finding 1). T.worker.2: held by `:333` (row 607), with the route in row 607's line and F-83. Sound.
+- T.worker.1 and T.skeptic.1: held by `:575` without their text (finding 1). T.worker.2: held by `:333` (R-607), with the route in R-607's line and F-83. Sound.
 
 ### New rows
 
 - **824:** at `:594`. **825:** at `:593`. **826:** closed.
 - **Rewritten 533:** at `:590`; review-queue item 29 is stale (below). **Rewritten 330:** P-68's rung after the names (`PLAN.md`, phase 4). **Rewritten 607:** `:333`.
-- **No row:** row 735's new instance, and row 756's note (finding 6).
+- **No row:** R-735's new instance, and R-756's note (finding 6).
 
 ### Answered, stale or overlong in the record
 
@@ -719,9 +719,9 @@ Checked against `main` at `024dad24f`: the gather's PLAN entries (`8dd64e8fc`, `
 - **Phase 3's item 19** (`:59-65`): its "Next, climb batch 22, ..." sentence is landed. Its six "The last-5 batch" lines are each built or done:
   - the before: taken;
   - the export error: E and T;
-  - row 731's sites: R;
+  - R-731's sites: R;
   - item 46's arm: R;
-  - row 756: tried, its note owed;
+  - R-756: tried, its note owed;
   - the 52 demos: the gather.
 
   To `PLAN-history.md`, under the landing's dated heading. Item 19's own line becomes one line with `2bff2fe23` and this review.
@@ -735,8 +735,8 @@ Checked against `main` at `024dad24f`: the gather's PLAN entries (`8dd64e8fc`, `
 - **Phase 3's opening paragraph** (`:39`), "1,747 under the setting `any`", and "which this phase brings to zero": the phase is at its exit. One line saying so, with his call.
 - **The review queue:**
   - the head's "Needed by the next batch, the one for the distance's last 5 errors ...: 40", and the count "The next batch ...: 1": answered;
-  - item 40 (`review-queue.md:404-410`): "Landed: As it is (row 632)" and "Needed by: the next batch" are stale. Landed: `cast[\O0\]` at `bd00ad997`; its needed-by is now never;
-  - item 51 (`:632-636`): "Refused ..., three sites of the distance" and "Needed by: before the switch-over; row 731's 3 sites are a checker project" are stale. The sites are written (F-285), and the gap is user programs' and the demos'. Proposed needed-by: with item 247's probe of the checker over each demo;
+  - item 40 (`review-queue.md:404-410`): "Landed: As it is (R-632)" and "Needed by: the next batch" are stale. Landed: `cast[\O0\]` at `bd00ad997`; its needed-by is now never;
+  - item 51 (`:632-636`): "Refused ..., three sites of the distance" and "Needed by: before the switch-over; R-731's 3 sites are a checker project" are stale. The sites are written (F-285), and the gap is user programs' and the demos'. Proposed needed-by: with item 247's probe of the checker over each demo;
   - item 29 (`:286-292`): cites `fsi:366`'s `opr ^(self, b:AnyIntegral):RR64`, now `fsi:367`'s `b:Number`. The tie does not reproduce (gather.1). It joins `:590`.
 - **FACTS:** F-240, F-281, F-34, F-245 and F-61 (finding 4). F-282, F-285 and F-286 are past the record's 600 characters, as `record.py check` reports and the gather said.
 - **POSITIONS:**
@@ -750,7 +750,7 @@ Checked against `main` at `024dad24f`: the gather's PLAN entries (`8dd64e8fc`, `
 
 1. **This review committed;** then the routing above. PLAN's "Where we stand", item 19 and its six lines, item 46, `:567-568`, `:575` with batch 22's figures and T's evidence, `:200`, the batch's forks and points as entries, phase 3's left candidates rehomed (finding 8), and the queue's items 40, 51 and 29 and its head.
 2. **FACTS:** F-240 at batch 22's gate (the count stage about 150 s by the gate's call times, its table recording no seconds; the distance stage 227 s, `FortressLibrary` 168 s, at load 0.35), and F-281, F-34, F-245 and F-61 read against the zero, by `record.py`.
-3. **The ledger:** row 756's note from `CLIMB-BATCH-22.md:319`, its citations to `TypeAnalyzer.scala:1077` and `:208`; row 735's instance by a rewrite with its notes cut.
+3. **The ledger:** R-756's note from `CLIMB-BATCH-22.md:319`, its citations to `TypeAnalyzer.scala:1077` and `:208`; R-735's instance by a rewrite with its notes cut.
 4. **The skills:**
    - the orientation update is done (`024dad24f`, no entry admitted);
    - the writer's task with `RECORD.md`'s revival changes and Part 3, the `library.md:39` and `compiler.md:74` lines after his answer to question 1;
@@ -783,11 +783,11 @@ In order of consequence, each with its default and when it is needed:
 
 1. **Phase 3's end: the checker reports no error on the interpreter's library, the distance and the count both 0, which is P-33's exit as written.** It rests on three readings, named here so that your call is made with them:
    - how the export check reads an api member written `abstract` (item 2);
-   - the checker's gap with unwritten reduction arguments, which the library now avoids by writing them and user programs still meet (row 731);
-   - the export check's skip of top-level symbolic operators (row 782).
+   - the checker's gap with unwritten reduction arguments, which the library now avoids by writing them and user programs still meet (R-731);
+   - the export check's skip of top-level symbolic operators (R-782).
 
    Default: phase 3 is done at this landing, with the three named beside it. **Needed before phase 4's first batch is launched.**
-2. **Question 1 (row 816), with this batch's evidence.** As landed, a component may leave out a member its api writes `abstract`. A program compiled against the api that calls it dies at run time. The library now has 12 such members, 5 of them added by this batch to `String`. The other reading asks the component to declare each one: a checker change, and 12 bodyless lines, with the distance and the count at 1 until then. The team's own `String` api already did it the landed way, for two members. The workers' skill and an earlier rung went the other way. Default: as landed, with the skill's rule reworded to name the departure. **Needed before phase 3's end is called, and before the switch-over's names batch.**
+2. **Question 1 (R-816), with this batch's evidence.** As landed, a component may leave out a member its api writes `abstract`. A program compiled against the api that calls it dies at run time. The library now has 12 such members, 5 of them added by this batch to `String`. The other reading asks the component to declare each one: a checker change, and 12 bodyless lines, with the distance and the count at 1 until then. The team's own `String` api already did it the landed way, for two members. The workers' skill and an earlier rung went the other way. Default: as landed, with the skill's rule reworded to name the departure. **Needed before phase 3's end is called, and before the switch-over's names batch.**
 3. **The go for phase 4's first batch: the natives' mechanism, so that the library's Java bindings can run on the compiled path** (P-33, P-58). No default: your go. A planner may draft it first.
 4. **Whether the distance keeps being measured in phase 4's gates.** Today's rule measures it only in phase 3. The natives batches edit the library's binding bodies, and only the distance would see a new checker error outside `FortressLibrary`. Default (mine): kept in every gate until the switch-over, report-only, with any new error put on your list. Not blocking the planner.
 5. **The library components microGPT imports that the distance does not check:** `System` and `File` for both programs, and the syntax apis `FortressSyntax` and `FortressAst` for the APL program. Default (mine): one report-only check of them by the phase-4 planner; the distance's definition unchanged. Not blocking.
@@ -802,8 +802,8 @@ In order of consequence, each with its default and when it is needed:
    Default: as landed. Not blocking.
 7. **Three open points of the batch's list without a default.**
    - P-68's account of today: default (mine), "`ZZ64` or `ZZ` by declaration".
-   - Appendix I's rationale that the library does not route round a gap of the checker, which this batch's written arguments read against: default (mine), narrowed to row 560's calls, with P-78's workaround named as the library's own practice.
-   - Rows 188, 283 and 533, which no longer reproduce: default, open with their notes until the ledger repair.
+   - Appendix I's rationale that the library does not route round a gap of the checker, which this batch's written arguments read against: default (mine), narrowed to R-560's calls, with P-78's workaround named as the library's own practice.
+   - R-188, R-283 and R-533, which no longer reproduce: default, open with their notes until the ledger repair.
 
    Not blocking.
 

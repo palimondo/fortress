@@ -1,6 +1,6 @@
 # Climb batch 22c, rung L (`rung-list-imports`): List's two imports in the distance stage, and cleared
 
-- problem: List imports `CovariantCollection` and `OneShotFlag` (`Library/List.fss:13`, `:15`), which the distance did not check; the planner's run of the stock stage with the two added gave '#total 13', 'export 2', 'return-type 2', 'typecheck 9' and two crashes, all in the two components (`explorations/coordinator/CLIMB-BATCH-22c.md:310`; F-288; rows 828 and 829)
+- problem: List imports `CovariantCollection` and `OneShotFlag` (`Library/List.fss:13`, `:15`), which the distance did not check; the planner's run of the stock stage with the two added gave '#total 13', 'export 2', 'return-type 2', 'typecheck 9' and two crashes, all in the two components (`explorations/coordinator/CLIMB-BATCH-22c.md:310`; F-288; R-828 and R-829)
 - spec: `Specification/basic/components/source-code.tex:393-397`, "A field declaration is satisfied by a (possibly implicit) getter and/or setter declaration, depending on whether the field is declared to be hidden and/or settable by the exported declaration"; `Specification/basic/traits.tex:759-761`, "the var modifier without settable only affects implementations"; `Specification/basic/objects.tex:243-244`, a field may be written `BindIdOrBindIdTuple = Expr`
 - precedent: the export check's field comparison less `var`, `modsL.remove(Modifiers.Var).equals(modsR.remove(Modifiers.Var))` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:852`, from `031c38bbc`; F-282); in the library, the team's devices in this file, an arm that fails for a case no narrower arm takes (upward's `NonEmpty` arm, `Library/CovariantCollection.fss:20-22`, the team's at the base's `:17-19`) and the cast (`Library/FortressLibrary.fss:33-37`; F-264); the api at the component's header (`fortress-repo` skill, `library.md`, "Designing a change")
 - deviation: equalParams' comment cites `objects.tex`, "Field Declarations", where the planner's patch cited `apis.tex`; both hold the production `ApiFldMod` (`Specification/basic/components/apis.tex:121`, `Specification/basic/objects.tex:256`) (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:657-663`)
@@ -29,7 +29,7 @@ I took `explorations/compile-ladder/plan-22c/probes/rung-L.patch` as it is (`git
 - `:125` (rewritten): `Singleton`'s `dirtyIAF` writes `a.init(i,cast[\R\](x))` (the team's `a.init(i,x)`).
 - `:135` (rewritten): `sz: ZZ32 = |a| + |b|` (the team's `sz = |a| + |b|`).
 
-Why each, by the planner's table (`explorations/coordinator/CLIMB-BATCH-22c.md:312-321`): the api did not declare `dirtyIAF`, `AnyEmpty` and `AnySingleton`, so the export check refused the component (export 1); `upward`'s `R` was fixed by no argument, so the Return Type Rule over every instance (F-75) refused its arms, and the `NonEmpty` arm answered `Singleton[\R\]`, which `Append[\R,A,B\]` is not (return-type 2); no arm took a `CovariantCollection[\B\]` or an `AnyCovColl` (now `:35`, `:156`; typecheck 2); `iaf` and `aaf` took only an `Append`, and the `typecase`'s `else` passes a `CovariantCollection[\T\]` (typecheck 2); `|self|` was declared only on the objects (typecheck 4); `Singleton`'s `dirtyIAF` initialised an array of `R` with its `T` (typecheck 1); `Append`'s untyped field crashed the checker, and the object went unchecked (2 crashes; row 837). Every call of `upward` already passes the target type in its first argument (`:35`, `:37`, `:156`, `upward(Empty[\T\], ...)`), so taking `R` from `Empty[\R\]` changes no call.
+Why each, by the planner's table (`explorations/coordinator/CLIMB-BATCH-22c.md:312-321`): the api did not declare `dirtyIAF`, `AnyEmpty` and `AnySingleton`, so the export check refused the component (export 1); `upward`'s `R` was fixed by no argument, so the Return Type Rule over every instance (F-75) refused its arms, and the `NonEmpty` arm answered `Singleton[\R\]`, which `Append[\R,A,B\]` is not (return-type 2); no arm took a `CovariantCollection[\B\]` or an `AnyCovColl` (now `:35`, `:156`; typecheck 2); `iaf` and `aaf` took only an `Append`, and the `typecase`'s `else` passes a `CovariantCollection[\T\]` (typecheck 2); `|self|` was declared only on the objects (typecheck 4); `Singleton`'s `dirtyIAF` initialised an array of `R` with its `T` (typecheck 1); `Append`'s untyped field crashed the checker, and the object went unchecked (2 crashes; R-837). Every call of `upward` already passes the target type in its first argument (`:35`, `:37`, `:156`, `upward(Empty[\T\], ...)`), so taking `R` from `Empty[\R\]` changes no call.
 
 **The export check** (`ExportChecker.scala:657-669`): `equalParams` compares a parameter's modifiers less `var`, as `equalLValue` compares a field's (`:852`). It is called by `equalListParams` (`:679-681`), for function headers (`:618`) and for object value parameters (`:372-374` and `:709`, both through `equalOptListParams`). A function's parameter has no modifiers: `f(var x: ZZ32): ZZ32 = x` is a syntax error at the `var` (`bin/fortress compile VarFnParam.fss`: 'VarFnParam.fss:3:6: Syntax Error'), since only the object's `Param` takes `Mods` (`ProjectFortress/src/com/sun/fortress/parser/TraitObject.rats:202-204`, against `Parameter.rats:96-101`). So the change reaches only an object's value parameters.
 
@@ -85,7 +85,7 @@ After (2026-10-29T22:28:49Z), the whole file:
 
 The rows the canned case makes: '#total	none: 1 api(s) with errors that print no line the stage counts, checked only by a later target: OneShotFlag errors=1', and '#crash	api	CovariantCollection	NullPointerException	no type here'.
 
-**`ProjectFortress/compiler_tests/XXXObjectFieldWithoutType`** (row 837; `compile`, `compile_err_contains=Must provide type for initializer`) is the first `XXX` test this rung adds. It is shown both ways through the harness:
+**`ProjectFortress/compiler_tests/XXXObjectFieldWithoutType`** (R-837; `compile`, `compile_err_contains=Must provide type for initializer`) is the first `XXX` test this rung adds. It is shown both ways through the harness:
 
     ONE_JVM=1 explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh xxx1 ProjectFortress/compiler_tests XXXObjectFieldWithoutType.test
         Must provide type for initializer List(sz)
@@ -160,8 +160,8 @@ Each ran on the code of `720285d7c`, which is the head's code: `681dd8605` adds 
 ## 7. What the specification settles
 
 - The field rule (`source-code.tex:393-397`) lets a getter satisfy a field, and `var` without `settable` only affects implementations (`traits.tex:759-761`). An object's value parameter is a field (`objects.tex`, "Object Declarations": only a `transient` parameter is not one, `:211-213`). So `OneShot(var canTryIt: Boolean)` satisfies the api's `OneShot(canTryIt: Boolean)`.
-- A field may leave out its type (`objects.tex:243-244`, `FldDecl ::= ... | BindIdOrBindIdTuple = Expr`). So row 837 is a checker gap that the specification settles: home 2.
-- Found by reading, and not settled: the api grammar's `AbsObjectDecl` takes the component's `ObjectHeader` (`Specification/basic/components/apis.tex:87-88`), whose `ObjectParam` admits `var` (`Specification/basic/objects.tex:104-109`). The Working Draft has the same text (`Specification-1.0-frozen/basic/components/apis.tex:87-88`, `objects.tex:104-109`). The parser's syntax check allows an api object's parameter only `ApiFldMod` (`ProjectFortress/src/com/sun/fortress/parser_util/SyntaxChecker.java:154-157`), and traits.tex says that abstract field declarations do not include `var`. So "an api cannot write `var` on an object's parameter" is the rule of the syntax check and of the prose, not of the grammar (row 838, `CONTESTED`; for the curator). The rung's check holds under either answer, since it compares a parameter less `var` on both sides.
+- A field may leave out its type (`objects.tex:243-244`, `FldDecl ::= ... | BindIdOrBindIdTuple = Expr`). So R-837 is a checker gap that the specification settles: home 2.
+- Found by reading, and not settled: the api grammar's `AbsObjectDecl` takes the component's `ObjectHeader` (`Specification/basic/components/apis.tex:87-88`), whose `ObjectParam` admits `var` (`Specification/basic/objects.tex:104-109`). The Working Draft has the same text (`Specification-1.0-frozen/basic/components/apis.tex:87-88`, `objects.tex:104-109`). The parser's syntax check allows an api object's parameter only `ApiFldMod` (`ProjectFortress/src/com/sun/fortress/parser_util/SyntaxChecker.java:154-157`), and traits.tex says that abstract field declarations do not include `var`. So "an api cannot write `var` on an object's parameter" is the rule of the syntax check and of the prose, not of the grammar (R-838, `CONTESTED`; for the curator). The rung's check holds under either answer, since it compares a parameter less `var` on both sides.
 - No sentence of `Specification/` speaks of an api object's parameter modifiers, or of `CovariantCollection` or `OneShotFlag`: `grep -rln 'CovariantCollection\|OneShot\|row~82[89]' Specification/` prints nothing, and `grep -n -i 'object parameter\|value parameter' Specification/basic/components/*.tex` prints nothing.
 
 ## 8. Old against new
@@ -182,7 +182,7 @@ In the record, for the gather:
 - F-288: "`List` imports `CovariantCollection` and `OneShotFlag`, which the compiled checker refuses" and "The distance checks only their apis, during its `List` run". The checker now accepts both, and the distance checks both components.
 - F-53: "its twelve apis and their twelve components". The stage now runs fourteen components: twelve apis with every stage, and two apis by the tracked method.
 - F-290: "Outside the twelve ... 30 of the library's 40 other components". `CovariantCollection` and `OneShotFlag` were among them, with 12 errors and 1.
-- Rows 828 and 829: their claims (both closed by this rung).
+- R-828 and R-829: their claims (both closed by this rung).
 - `explorations/reviews/phase3-exit/zero-audit.md:72`, "`table.py` reads no `@@TC API ... errors=N`, `API-CRASH` ... line": it reads both now. It still does not read `COMPONENT-CRASH`.
 - F-282, "a field by its name, its modifiers other than `var` and its type", and the `fortress-repo` skill's `library.md`, "It matches a field by its name, its type and its modifiers other than `var`": not false, but an object's value parameter is now matched the same way.
 - `CLIMB-BATCH-22c.md`'s and the brief's "An api cannot write var on an object's parameter (the api grammar's ApiFldMod ...)": the grammar admits it, and the syntax check refuses it (section 7).
@@ -193,7 +193,7 @@ In the record, for the gather:
 - **The distance over the fourteen**: before, 13 errors and two crashes (the planner's run); after, 0 and `#crash none`. No site comes (section 3). **The count**: 0, equal to the landed table.
 - **The count's seconds**: base 179, change 221; the profile's top frames, and no gain to take (section 4).
 - **Walk**: no value moves and no test's verdict changes. `OpenParameterListComprehensionWalk` passes; its `CastError` is now raised at `Library/CovariantCollection.fss:17` instead of `Library/List.fss:179` (section 8).
-- **row 837**, with its gated `XXX` test `compiler_tests/XXXObjectFieldWithoutType`. **Rows 828 and 829** are the gather's to close: 828 by the distance stage, 829 by `ExportVarObjectParameter`. Also **row 838** (section 7).
+- **R-837**, with its gated `XXX` test `compiler_tests/XXXObjectFieldWithoutType`. **R-828 and R-829** are the gather's to close: 828 by the distance stage, 829 by `ExportVarObjectParameter`. Also **R-838** (section 7).
 - **table.py's change and its canned case**: sections 1 and 2.
 - **Sentences made false**: section 10.
 - **Files beyond those named**: `ProjectFortress/compiler_tests/XXXObjectFieldWithoutType.fss` and `.test`, in a folder the brief gives me for tests; and `run.sh:60-62`, the `#total` row's description, beyond the header's three places.
@@ -204,7 +204,7 @@ In the record, for the gather:
 2. **`OneShot`'s parameter matched by the check less `var`** (fork 8). Not taken:
    - the api writing `var`, which the parser refuses before the checker ('var cannot modify an object parameter, canTryIt', the planner's l1; `SyntaxChecker.java:154-157`);
    - `OneShotFlag`'s component keeping its flag in a `var` field of its own beside a plain parameter: `OneShotFlag`'s files are not mine, and it changes the team's object;
-   - the syntax check admitting `var` in an api: the parser is not mine (row 838);
+   - the syntax check admitting `var` in an api: the parser is not mine (R-838);
    - dropping `var` only for object parameters, in `equalOptListParams`: the same effect, since a function's parameter carries no modifiers, and the brief names `equalParams`.
 3. **The export entry**: the api states the component's members and headers. Not taken: removing `AnyEmpty`, `AnySingleton` or `AnyCovColl`'s bodyless `dirtyIAF` from the component. `Append`'s `dirtyIAF` calls `dirtyIAF` through `NonEmpty` (`:140`, `:142`), and the traits are the team's design.
 4. **`upward`'s return types**: the first argument `Empty[\R\]` carries `R`, and the `NonEmpty` arm answers `NonEmpty[\R\]`. Not taken: explicit static arguments at the three calls, which already pass `Empty[\T\]`; and one `upward` with a `typecase`, which replaces the team's arms.
@@ -212,9 +212,9 @@ In the record, for the gather:
 6. **`iaf` and `aaf`**: one arm each that fails, the team's device. Not taken: a cast of `c` to `Append`, whose `A` and `B` the `else` branch cannot name.
 7. **`|self|`**: declared bodyless on the trait. Not taken: declaring it on `NonEmpty` only, which leaves the trait's own `toImmutableArray` and `toArray` (`:89`, `:94`) without it.
 8. **`Singleton`'s `dirtyIAF`**: the cast. Not taken: a bound `T extends R`, which `AnyCovColl`'s `dirtyIAF[\R\]` cannot state, since `T` is the object's.
-9. **`Append`'s field**: its type written. Not taken: fixing the checker's refusal (row 837), which is not this rung's.
+9. **`Append`'s field**: its type written. Not taken: fixing the checker's refusal (R-837), which is not this rung's.
 10. **`table.py`'s reading** (fork 10): `none:` when an api's errors print no line. Not taken: adding the api's `errors=` into `#total`, which would put a number with no sites and no class into the table; and a `#check` row beside an unchanged total, which would leave a total that misses errors. `API-CRASH` becomes a `#crash` row of kind `api`. `COMPONENT-CRASH` is left unread, since the brief names the api lines only.
-11. **row 837 as a gated `XXX` compile test** (home 2), not a row with reproducer `none`: the grammar settles it.
+11. **R-837 as a gated `XXX` compile test** (home 2), not a row with reproducer `none`: the grammar settles it.
 12. **The base timing in my worktree, before my edit**, not in `/home/user/fortress-base23`. The brief lets nobody run anything in the base build but the old code through `old-fortress.sh`, and the skill's setup for a call there would write its `tmp/`. My worktree was seeded from the base build, and no source but my tests had been edited when the timing ran.
 13. **The speed pass changes nothing**: `equalParams` is 1 sample of 12,981. The export check's hot loop is rung O's, and the brief keeps me to `equalParams`.
 14. **The ladder subset**: the 46 programs that import `CovariantCollection` or an importer of it. I compared them with the baseline's `ladder.tsv` and with the old code, since the gate runs none of them.
@@ -225,10 +225,10 @@ No decision of the curator covers 10 to 16 beyond the brief's defaults.
 
 ## 13. Defects and their homes
 
-- Row 828, `CovariantCollection`'s 12 errors and 2 crashes: home 1, repaired. Its test is the distance stage over the fourteen ('#total 0', '#crash none'), and `CovariantCollectionArmsWalk` guards walk's values.
-- Row 829, `OneShotFlag`'s export error: home 1, repaired; tested by `compiler_tests/ExportVarObjectParameter`.
-- row 837, the checker's refusal of an object's field without a type: home 2; gated by `compiler_tests/XXXObjectFieldWithoutType`.
-- row 838, the syntax check's refusal of `var` on an api object's parameter, where the api grammar admits it: home 3 (a conflict, `CONTESTED`). Its reproducer is `none`: no plain gated test can pin a compile refusal, and an `XXX` test would assert one side's answer.
+- R-828, `CovariantCollection`'s 12 errors and 2 crashes: home 1, repaired. Its test is the distance stage over the fourteen ('#total 0', '#crash none'), and `CovariantCollectionArmsWalk` guards walk's values.
+- R-829, `OneShotFlag`'s export error: home 1, repaired; tested by `compiler_tests/ExportVarObjectParameter`.
+- R-837, the checker's refusal of an object's field without a type: home 2; gated by `compiler_tests/XXXObjectFieldWithoutType`.
+- R-838, the syntax check's refusal of `var` on an api object's parameter, where the api grammar admits it: home 3 (a conflict, `CONTESTED`). Its reproducer is `none`: no plain gated test can pin a compile refusal, and an `XXX` test would assert one side's answer.
 - The distance stage's unread api lines (the zero audit's A.3, gap 1, its api half): home 1, tested by `test_classify.py`'s `Readings`. Its `COMPONENT-CRASH` half is not repaired; it is a tool's gap with no ledger row, and the gather has it in the notes.
 
 ## 14. For FACTS

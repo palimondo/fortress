@@ -7,7 +7,7 @@ Conventions. E = `explorations/`. "Doc found" = `facts-extract.sh --check 'doc:P
 Sources: E/compile-ladder/climb-batch-28/RECORD.md "The count of the bindings" found; E/perf-probes/prelude/natives-shape.md s.2 found; E/coordinator/CLIMB-BATCH-23.md s.4 found, "The planner's probes" found, "On the new base" NOT FOUND and "The count" NOT FOUND as headings (`--check 'doc:E/coordinator/CLIMB-BATCH-23.md#On the new base'`; the file's headings are ### level: "What the record owes", "The planner's probes", "Left out...").
 Commit: C0.
 Cited by: FACTS F-61, F-299, F-323; POSITIONS P-58, P-162; skills: sources.md only.
-Exists today: row 348 NEGATIVE-VERIFIED (prelude inverts wrap/saturate spellings; agrees with the entry's "12 wrapping operators"). Entry also cites F-298/F-299/F-330/F-314/F-337/F-333/F-335, P-58, P-170, F-79 (not opened).
+Exists today: R-348 NEGATIVE-VERIFIED (prelude inverts wrap/saturate spellings; agrees with the entry's "12 wrapping operators"). Entry also cites F-298/F-299/F-330/F-314/F-337/F-333/F-335, P-58, P-170, F-79 (not opened).
 Said elsewhere: compiler.md:112 "If the string names a glue class or anything else outside that package: 'Variable builtinPrimitive is not defined.'"; compiler.md:26 "Both paths run the helpers, the public static methods of classes under `nativeHelpers/`."; FACTS F-298, F-299 (the 373/28 split).
 Curator: none.
 
@@ -16,7 +16,7 @@ Curator: none.
 Sources: E/compile-ladder/rung-first-run-one-library/REPORT.md "The stages (a point to report)" found; E/compile-ladder/plan-34/probes/measure-285efad802.txt exists; E/compile-ladder/plan-31/PROBES.md "3. The measure: ..." found.
 Commit: C0.
 Cited by: FACTS F-315, F-320, F-384, F-389; POSITIONS none; skills: sources.md:1524.
-Exists today: ProjectFortress/one_library_tests/OneLibraryComponents.test found; OneLibraryJUTest.java found, line 44 is the `OneLibraryComponents.test` suite line (agrees); Library/String.fss:67 and :69 hold `concatAndBalanceIfNecessary(s1 asif String, s2)` (agree); E/compile-ladder/plan-31/probes/planner/codegen-measure.sh found; row 1137 NEGATIVE-VERIFIED (JVM verifier failure of a function expression reading a getter of self; agrees).
+Exists today: ProjectFortress/one_library_tests/OneLibraryComponents.test found; OneLibraryJUTest.java found, line 44 is the `OneLibraryComponents.test` suite line (agrees); Library/String.fss:67 and :69 hold `concatAndBalanceIfNecessary(s1 asif String, s2)` (agree); E/compile-ladder/plan-31/probes/planner/codegen-measure.sh found; R-1137 NEGATIVE-VERIFIED (JVM verifier failure of a function expression reading a getter of self; agrees).
 Said elsewhere: library.md:54 "...`OneLibraryComponents.test` compiles them, so it also fails on a declaration that the code generator refuses."; build-and-caches.md:73 names the test as compiling the fourteen; FACTS F-396.
 Curator: none.
 
@@ -43,7 +43,7 @@ Curator: none.
 Sources: E/perf-probes/nat/size-probes.md s.4 found ("## 4. Probe 3: a type test on a size").
 Commit: C0.
 Cited by: FACTS none; POSITIONS none; skills none.
-Exists today: ProjectFortress/compiler_tests/NatRtCase.test and NatRtCaseGen.test found (with .fss). Row 340 NEGATIVE-VERIFIED (typecase as function body with coerced integer-literal clause values crashes code generator; agrees with the entry's limit). Cites P-41.
+Exists today: ProjectFortress/compiler_tests/NatRtCase.test and NatRtCaseGen.test found (with .fss). R-340 NEGATIVE-VERIFIED (typecase as function body with coerced integer-literal clause values crashes code generator; agrees with the entry's limit). Cites P-41.
 Said elsewhere: grep 'NatRtCase', 'INSTANCEOF' in fortress-repo/ and FACTS: no hits. P-41 (POSITIONS.md:40) "On the compiled path, a size static argument travels at run time as a descriptor object".
 Curator: none.
 
@@ -52,16 +52,16 @@ Curator: none.
 Sources: E/perf-probes/nat/size-probes.md s.2 found ("## 2. Probe 1: a dispatched arm generic in a size").
 Commit: C0.
 Cited by: FACTS none; POSITIONS none; skills none.
-Exists today: compiler/OverloadSet.java:1561-1562 is the comment "a size has no bound its descriptor could meet, so its extends clause is skipped" and the `KindNat || KindInt` continue (agrees). compiler_tests/NatRtDisp, NatRtDispSize, NatRtDispTrait found (.test and .fss). Row 410 FIXED ("the checker dropped a size parameter from a generic arrow"; agrees with entry's wording about the return-type rule comparing arms' own sizes).
+Exists today: compiler/OverloadSet.java:1561-1562 is the comment "a size has no bound its descriptor could meet, so its extends clause is skipped" and the `KindNat || KindInt` continue (agrees). compiler_tests/NatRtDisp, NatRtDispSize, NatRtDispTrait found (.test and .fss). R-410 FIXED ("the checker dropped a size parameter from a generic arrow"; agrees with entry's wording about the return-type rule comparing arms' own sizes).
 Said elsewhere: grep 'NatRtDisp' in fortress-repo/ and FACTS: none. F-129 (FACTS.md:225) and F-136 (:232) cover the dispatcher's call at its own static parameters.
 Curator: none.
 
 ## F-39
 
-Sources: E/perf-probes/nat/opr-kind-history.md s.2, s.3 found; E/perf-probes/nat/size-probes.md s.5 found ("## 5. Also measured: ledger row 366").
+Sources: E/perf-probes/nat/opr-kind-history.md s.2, s.3 found; E/perf-probes/nat/size-probes.md s.5 found ("## 5. Also measured: ledger R-366").
 Commit: C0.
 Cited by: FACTS none; POSITIONS P-41; skills none.
-Exists today: compiler_tests/XXXOprParamRungS.test found. NOT FOUND: E/compile-ladder/rung-default-rendering/probes/skeptic/SkOprParam.fss (`ls` fails; `find explorations -name 'SkOprParam*'` empty). Row 366 NEGATIVE-VERIFIED (agrees: "open"). Library comments: `embiggen[\T,opr OP\]` at FortressLibrary.fsi:2301 and `trait Monoid[\ T, opr OPLUS \]` at .fss:3475 sit in `(*` comments (agree). "Nine test files declare one": not reproduced; a loose grep `opr +[A-Z]+ *(\\]|,)` over tests/, compiler_tests/, other_compiler_tests/ gives 15 files, a strict one gives 2.
+Exists today: compiler_tests/XXXOprParamRungS.test found. NOT FOUND: E/compile-ladder/rung-default-rendering/probes/skeptic/SkOprParam.fss (`ls` fails; `find explorations -name 'SkOprParam*'` empty). R-366 NEGATIVE-VERIFIED (agrees: "open"). Library comments: `embiggen[\T,opr OP\]` at FortressLibrary.fsi:2301 and `trait Monoid[\ T, opr OPLUS \]` at .fss:3475 sit in `(*` comments (agree). "Nine test files declare one": not reproduced; a loose grep `opr +[A-Z]+ *(\\]|,)` over tests/, compiler_tests/, other_compiler_tests/ gives 15 files, a strict one gives 2.
 Said elsewhere: interpreter.md:59 "...for a declaration with an `opr` static parameter..." (walk's load check); P-41.
 Curator: none.
 
@@ -106,7 +106,7 @@ Curator: none.
 Sources: E/reviews/multiple-instantiation-exclusion.md s.1, s.2, s.3 found.
 Commit: C0.
 Cited by: FACTS F-48 (only); POSITIONS none; skills: sources.md:793.
-Exists today: OverloadingOracle.scala:81-105 holds `satisfiesReturnTypeRule` (found, line 83); Papers/Implementation/TypeMapping.tex:125 found ("Because instantiated generic types can only extend other ground types..."); FortressLibrary.fsi:123-125 `TotalComparison extends { Comparison, StandardMinMax[\TotalComparison\] }` and :1055 `AnyMaybe extends { AnyUniqueItem }` agree; .fss:5172-5180 holds `andRelCond`/`andCondCombine` (:5174). Rows 458, 416 NEGATIVE-VERIFIED (agree). NOT FOUND: probe `ProbeMIEPick` (`find explorations -iname '*ProbeMIEPick*'` empty; named in E/reviews/multiple-instantiation-exclusion.md and others).
+Exists today: OverloadingOracle.scala:81-105 holds `satisfiesReturnTypeRule` (found, line 83); Papers/Implementation/TypeMapping.tex:125 found ("Because instantiated generic types can only extend other ground types..."); FortressLibrary.fsi:123-125 `TotalComparison extends { Comparison, StandardMinMax[\TotalComparison\] }` and :1055 `AnyMaybe extends { AnyUniqueItem }` agree; .fss:5172-5180 holds `andRelCond`/`andCondCombine` (:5174). R-458, R-416 NEGATIVE-VERIFIED (agree). NOT FOUND: probe `ProbeMIEPick` (`find explorations -iname '*ProbeMIEPick*'` empty; named in E/reviews/multiple-instantiation-exclusion.md and others).
 Said elsewhere: SKILL.md:132 "No type may extend two instantiations of one generic trait. This exclusion rule is why the number types are flat"; P-43 (POSITIONS.md:42) "The exclusion rule stays, and the number tower is flat (route A)."; F-45, F-47, F-48, F-50 cite it.
 Curator: none.
 
@@ -133,7 +133,7 @@ Curator: none.
 Sources: E/reviews/spec-refused-examples.md "What was found" found.
 Commit: C0.
 Cited by: FACTS none; POSITIONS none; skills none.
-Exists today: rows 331 NEGATIVE-VERIFIED (compiled prelude's non-parametric `Nothing`; agrees), 389 FIXED ("under walk, a generic trait's coercion is not applied"; entry says "walk applies such a coercion (row 389)": agrees), 404 NEGATIVE-VERIFIED (covariant accepted, not carried to run time; agrees). Cites F-46, F-167. `AltEmptyCoerce` not searched.
+Exists today: R-331 NEGATIVE-VERIFIED (compiled prelude's non-parametric `Nothing`; agrees), 389 FIXED ("under walk, a generic trait's coercion is not applied"; entry says "walk applies such a coercion (R-389)": agrees), 404 NEGATIVE-VERIFIED (covariant accepted, not carried to run time; agrees). Cites F-46, F-167. `AltEmptyCoerce` not searched.
 Said elsewhere: grep 'spec-refused', 'E1 to E10' in fortress-repo/: none; FACTS F-21, F-48, F-267 cite spec-refused-examples.
 Curator: none.
 
@@ -142,7 +142,7 @@ Curator: none.
 Sources: E/reviews/spec-refused-examples-judgement.md s.6 found ("## 6. Sizes and boolean arguments: one probe").
 Commit: C0.
 Cited by: FACTS F-44; POSITIONS none; skills none.
-Exists today: compiler_tests/XXXBoolExtendsTwice, XXXNatExtendsTwice, XXXNatExcludeChecker found (.test and .fss). TypeAnalyzer.scala:548-555 shows `//Todo: Handle bool args` then `pEqv` for type and int args (agrees). Rows 406 NEGATIVE-VERIFIED, 414 NEGATIVE-VERIFIED, 402 FIXED ("covers type arguments only"; entry: "(row 402, fixed)"): all agree.
+Exists today: compiler_tests/XXXBoolExtendsTwice, XXXNatExtendsTwice, XXXNatExcludeChecker found (.test and .fss). TypeAnalyzer.scala:548-555 shows `//Todo: Handle bool args` then `pEqv` for type and int args (agrees). R-406 NEGATIVE-VERIFIED, 414 NEGATIVE-VERIFIED, 402 FIXED ("covers type arguments only"; entry: "(R-402, fixed)"): all agree.
 Said elsewhere: grep 'NatExtendsTwice' in fortress-repo/ and FACTS: none besides itself. F-44 (FACTS.md:49) "F-48 gives the kinds of static argument that the rule compares."
 Curator: none.
 
@@ -160,7 +160,7 @@ Curator: none.
 Sources: E/reviews/overload-static-params-ways.md s.2, s.3 found.
 Commit: C0.
 Cited by: FACTS none; POSITIONS none; skills: sources.md:792.
-Exists today: rows 537 NEGATIVE-VERIFIED ("two generic declarations of one name whose parameters have different bounds compile and link, and the compiled run dies"; agrees), 400 NEGATIVE-VERIFIED ("drops an overload arm whose size, unfixed by the call, ... walk runs such arms"; agrees). Cites P-45, F-174, F-75, F-69.
+Exists today: R-537 NEGATIVE-VERIFIED ("two generic declarations of one name whose parameters have different bounds compile and link, and the compiled run dies"; agrees), 400 NEGATIVE-VERIFIED ("drops an overload arm whose size, unfixed by the call, ... walk runs such arms"; agrees). Cites P-45, F-174, F-75, F-69.
 Said elsewhere: F-75 (positional rule) is the only FACTS hit for 'positional rule'; grep 'differ in static parameters' in fortress-repo/: none.
 Curator: none.
 
@@ -169,7 +169,7 @@ Curator: none.
 Sources: E/reviews/numeric-hierarchy-integration-review/row388-container-probe.md exists.
 Commit: C0.
 Cited by: FACTS none; POSITIONS none; skills none.
-Exists today: ProjectFortress/tests/InferCoercionRungK.fss found (no .test beside it; `find` shows only .fss); compiler_tests/InferCoercionShapes.test found. Row 388 FIXED ("on both paths, a generic function's parameter of a declared, non-generic type is not converted by coercion"; entry says "(row 388, fixed)": agrees).
+Exists today: ProjectFortress/tests/InferCoercionRungK.fss found (no .test beside it; `find` shows only .fss); compiler_tests/InferCoercionShapes.test found. R-388 FIXED ("on both paths, a generic function's parameter of a declared, non-generic type is not converted by coercion"; entry says "(R-388, fixed)": agrees).
 Said elsewhere: F-73 (FACTS.md:78) and F-137 (:233) give each path's rule; F-55 and F-137 name InferCoercionRungK. grep in fortress-repo/: none.
 Curator: none.
 
@@ -205,7 +205,7 @@ Curator: none.
 Sources: E/compile-ladder/rung-inference-checker/REPORT.md s.3.2 found; E/compile-ladder/rung-inference-walk/REPORT.md s.2 and s.9 found.
 Commit: C0.
 Cited by: FACTS none; POSITIONS none; skills: sources.md:795.
-Exists today: tests/InferCoercionRungK.fss and compiler_tests/InferCoercionShapes.test found. Row 510 NEGATIVE-VERIFIED (typed binding does not fix a static argument that only a call's result mentions; agrees). Cites P-74, F-73, F-137, F-87, F-78.
+Exists today: tests/InferCoercionRungK.fss and compiler_tests/InferCoercionShapes.test found. R-510 NEGATIVE-VERIFIED (typed binding does not fix a static argument that only a call's result mentions; agrees). Cites P-74, F-73, F-137, F-87, F-78.
 Said elsewhere: revival-changes.md:68 "A type parameter that a call does not fix takes its bound ... The checker takes the intersection of its upper bounds, narrowed by the expected type."; F-137 (FACTS.md:233) "Under `walk`, a generic call's static arguments are inferred with coercion"; F-73 (:78).
 Curator: none.
 
@@ -268,7 +268,7 @@ Curator: 2026-10-22 12:03Z block (FACTS-history.md:3445), by the clarity pass: '
 Sources: E/compile-ladder/rung-comprises-checker/REPORT.md s.4 found ("## 4. What the specification settles").
 Commit: C0.
 Cited by: FACTS F-121; POSITIONS none; skills none.
-Exists today: rows 595, 596, 407 all NEGATIVE-VERIFIED (595: Reflect breaks Type's comprises; 596: tests extend Exception below none of its listed types; 407: walk's exclusion test overflows on `comprises T`); entry's words agree. Cites P-44, F-72, F-171.
+Exists today: R-595, R-596, R-407 all NEGATIVE-VERIFIED (595: Reflect breaks Type's comprises; 596: tests extend Exception below none of its listed types; 407: walk's exclusion test overflows on `comprises T`); entry's words agree. Cites P-44, F-72, F-171.
 Said elsewhere: revival-changes.md:30 "A `comprises` clause speaks of values (P-60). Every value of the trait that declares it is a value of a listed type. So a generic trait need not be listed if every type below it is below a listed type, as `Integral[\I\]` below `AnyIntegral`."; F-171 (FACTS.md:334), F-72 (:77); SKILL.md:132 on comprises.
 Curator: none.
 

@@ -42,7 +42,7 @@ nothing outside `explorations/apl/` touched, nothing built.
   nonterminal of 31 alternatives, each an untyped host lambda, and `⍨` is two
   rules that apply it. The lambda keeps APL's rank polymorphism: the overload is
   chosen from the arguments at the call, so `v↑⍨1`, `q⊖⍨1`, `=⍨1 2 3 4 5` and
-  `5⍴⍨3` all work off the same 31 lines (gap row 59). Rungs 4, 5 and 6 need
+  `5⍴⍨3` all work off the same 31 lines (gap R-59). Rungs 4, 5 and 6 need
   exactly this for `/ ¨ ⍤ ∘.` and `.`.
 
 ## How to run
@@ -77,16 +77,16 @@ opr ≠[\nat s, nat t\](a: Vector[\RR64,s\], b: Vector[\RR64,t\]): Array[\RR64,Z
 
 | what | spelling that worked | why |
 |---|---|---|
-| `≠ < > ≥`, and `= ≤` over the shapes they lacked | `opr` in the five or six array shapes each — `(V,V)`, `(s,V)`, `(V,s)`, `(M,M)`, `(s,M)`, `(M,s)` | the host table takes all six glyphs with an **array** result (gap row 58); `(s,s)` is left alone so the library's Boolean comparison survives |
+| `≠ < > ≥`, and `= ≤` over the shapes they lacked | `opr` in the five or six array shapes each — `(V,V)`, `(s,V)`, `(V,s)`, `(M,M)`, `(s,M)`, `(M,s)` | the host table takes all six glyphs with an **array** result (gap R-58); `(s,s)` is left alone so the library's Boolean comparison survives |
 | `∧ ∨` | `opr` in the same six shapes | same |
 | `↑ ↓` | `aplTake` / `aplDrop`, with a third parameter for the two-numeral form `a b↑m` | the result keeps the argument's **rank**: `1↑mat` is a one-row matrix, not a vector |
 | `⌽ ⊖` with a count | `aplRotate(n, v)`, `aplRotate(n, m)`; `opr ⊖(n, v)`, `opr ⊖(n, m)`, `opr ⊖(ks: Vector, m: Matrix)` | `⊖` is `OMINUS` and takes a dyadic declaration beside the monadic one; the vector left argument of Ex 8 rotates each column by its own count |
 | `⍳` Index of, `⍸` Interval index | `aplIndexOf(v, x)` / `(v, w)`, `aplBin(v, x)` / `(v, w)` | not found is `≢⍺`; a boundary goes to the higher bin and below the first bin is `¯1` |
-| `\|` residue and magnitude | `aplResidue` in six shapes, `aplAbs` in three | `\|` is a host encloser in both arities (row 39), so the glyph is a terminal and the function is named |
+| `\|` residue and magnitude | `aplResidue` in six shapes, `aplAbs` in three | `\|` is a host encloser in both arities (R-39), so the glyph is a terminal and the function is named |
 | `∊ ∪ ∩ ~` | `aplIn`, `aplEnlist`, `aplUnion`, `aplUnique`, `aplIntersect`, `aplWithout`, `aplNot` | Dyalog's Union keeps the left argument's duplicates (Ex 53), which is `a, (b not already present)` |
 | `,` and `⍪` over two ranks | `aplCat` for `(M,M)`, `(M,V)`, `(V,M)`, `(M,s)`; `aplCatFirst` for `(V,V)`, `(M,M)`, `(V,M)`, `(M,V)`; `aplTable` for monadic `⍪` | the rank pairs the chapter uses; the shape mismatches are `requires` contracts |
-| matrix arithmetic | `× ÷ *` in `(M,M)`, `(s,M)`, `(M,s)`; `-` and `+` only in the direction the library lacks | the shipped `Matrix` gives `+` and `-` between two matrices and no elementwise `×` (gap row 64) |
-| monadic `*` and `⍟` | `opr *(x: RR64)` and two more; `aplLog` monadic and dyadic, three shapes each | a prefix `*` is declarable (row 58); the use site still needs the space after a parenthesis (row 40) |
+| matrix arithmetic | `× ÷ *` in `(M,M)`, `(s,M)`, `(M,s)`; `-` and `+` only in the direction the library lacks | the shipped `Matrix` gives `+` and `-` between two matrices and no elementwise `×` (gap R-64) |
+| monadic `*` and `⍟` | `opr *(x: RR64)` and two more; `aplLog` monadic and dyadic, three shapes each | a prefix `*` is declarable (R-58); the use site still needs the space after a parenthesis (R-40) |
 | `⍋ ⍒` | `aplGradeUp`, `aplGradeDown`: a stable insertion sort of the index vector | the chapter's `⍋data` has two 18s and keeps their order |
 | `⌊/ ⌊⌿ ⌈⌿ ×⌿` | `aplMinLast`, `aplMinFirst`, `aplMaxFirst`, `aplProdFirst`, three ranks each | `BIG MIN` exists beside `BIG MAX`, so the bodies are the shipped big operators |
 | LENGTH ERROR on a matrix | `requires { (aplRowsOf(a) = aplRowsOf(b)) AND (aplColsOf(a) = aplColsOf(b)) }` | a `requires` clause cannot destructure `m.sizes`, so two one-line readers stand in |
@@ -97,7 +97,7 @@ meant; a 0/1 argument behaves exactly as it did in rung 2, and rung 2's `X1` and
 `X2` still pass.
 
 The one guard that had to be rewritten is the grade's inner loop. `AND` is
-strict (gap row 56), so `while (j > 0) AND (v[idx[j-1]] > v[idx[j]])` evaluates
+strict (gap R-56), so `while (j > 0) AND (v[idx[j-1]] > v[idx[j]])` evaluates
 the index at `¯1`; the loops break out with `else j := 0` instead.
 
 ## What the grammar needed (`../base/AplSyntax.fsi`)
@@ -119,14 +119,14 @@ the index at `¯1`; the loops break out with `else j := 0` instead.
    ```
 
    The lambda is untyped and resolves the overload at the call, so one
-   alternative per glyph covers every rank (gap row 59, measured first in
+   alternative per glyph covers every rank (gap R-59, measured first in
    `t01_ops.out` (f) and then through the expansion in `t05_gram.out`).
 
 2. **`(a,b)⍴x`, and where it has to stand.** The gaps must be **atoms**: with
    `a:AplE` the first gap parses `a , b` as one catenation and the rule never
-   matches (gap row 60). The rule must also stand **above** the plain dyadic `⍴`
+   matches (gap R-60). The rule must also stand **above** the plain dyadic `⍴`
    rules, or `AplAtom`'s own `( AplE )` eats the parenthesis first and `(2,3)⍴5`
-   becomes `aplReshapeV(vector, 5)` (gap row 61, `t02_gram.out.5`). This is
+   becomes `aplReshapeV(vector, 5)` (gap R-61, `t02_gram.out.5`). This is
    enough for the microGPT spelling `(n,NE)⍴x`; `(2+1,3)⍴x` is out of reach.
 
 3. **Two-numeral `↑` and `↓`**, with the `⍴` and `⌷` rules at the top of `AplE`,
@@ -135,7 +135,7 @@ the index at `¯1`; the loops break out with `else j := 0` instead.
 
 4. **19 dyadic rules, 9 monadic ones, 4 reductions.** Every glyph of the chapter
    parses as a terminal; only `|` needs the backtick escape, and `<` and `>` do
-   not collide with `<[` `]>` (gap row 57). `≠ < > ≥ ∧ ∨ ⊖` expand to host
+   not collide with `<[` `]>` (gap R-57). `≠ < > ≥ ∧ ∨ ⊖` expand to host
    operators, the rest to calls.
 
 5. **Nine names** — `mat nums code rate limits bin abv simple minidx` — added to
@@ -145,7 +145,7 @@ The book's layout survives less well than in rung 2. A line break separates two
 statements only when the next line cannot extend the previous phrase, and with
 rung 3's dyadic rules in place that now fails for a line beginning with any
 dyadic glyph, not only with a numeral: `mat ← 3 4⍴3 0 5 …` followed by `⌽mat` is
-one rotate (gap row 63). Seven lines of `Rung3.fss` carry `⋄` for this, where
+one rotate (gap R-63). Seven lines of `Rung3.fss` carry `⋄` for this, where
 rung 2 needed one.
 
 ## Errors met, verbatim
@@ -153,7 +153,7 @@ rung 2 needed one.
 ```
 T02Syn.fsi:25:7:
     Syntax Error
-      (the probe grammar's nonterminals were called TE and TA.  Gap row 15: a
+      (the probe grammar's nonterminals were called TE and TA.  Gap R-15: a
        name of two or more uppercase letters is an operator word.  Renamed TExp
        and TAtom)
 
@@ -166,26 +166,26 @@ t02_gram.fss:101:45-46:
     Variable tst is not defined.
       (t02_gram.out.1: `("" tst⦇ 2 < 3 ⦈)`.  A use of the expander may not be an
        operand of a juxtaposition, though it may be a function argument or the
-       right-hand side of a binding — gap row 65, isolated in t07_juxt)
+       right-hand side of a binding — gap R-65, isolated in t07_juxt)
 
 FAIL: Index of dimension 1 out of bounds; got -1 which is not in 0#3
 /home/user/fortress/Library/FortressLibrary.fss:56:5-23: FailCalled
       (t02_gram.out.2: `while (j > 0) AND (v[idx[j-1]] > v[idx[j]])`.  AND is
-       strict — gap row 56 — so the guard does not protect the index)
+       strict — gap R-56 — so the guard does not protect the index)
 
 /home/user/fortress/explorations/apl/rung-3/T02Syn.fsi:1:1-76:
 Failed to find any matching overload,
   args = (__DefaultVector[\RR64,2\],5.0:RR64), overload = { aplReshapeV(…) }
       (t02_gram.out.5: `(2,3)⍴5` with the `(a,b)⍴` rule BELOW the plain dyadic ⍴.
        The parenthesis was eaten by the atom rule, so the left argument arrived as
-       a 2-element vector.  Gap row 61, and note the span: the grammar api's line
-       1, gap row 35 again)
+       a 2-element vector.  Gap R-61, and note the span: the grammar api's line
+       1, gap R-35 again)
 
 t06_break.fss:14:31:
     Syntax Error
       (t06_break.out.0: `⌽mat` on the line after `mat ← 3 4⍴3 0 5 1 …`.  The line
        break is optional whitespace, so the two lines read as one dyadic rotate
-       and the binding is left without a following statement.  Gap row 63.
+       and the binding is left without a following statement.  Gap R-63.
        .out.1 is the same thing for `,simple`, at :14:34)
 
 t08_prec.fss:9:41-64:
@@ -193,11 +193,11 @@ t08_prec.fss:9:41-64:
     Loose operators MOD and + have incomparable precedence.
       (t08_prec.out.0: `(i + k) MOD n + n MOD n`, the rotation arithmetic as it
        was first written.  Fortress assigns no integer precedences; where no
-       relationship is specified, parentheses are required.  Gap row 66)
+       relationship is specified, parentheses are required.  Gap R-66)
 
 t07_juxt.fss:20:24-25:
     Variable apl is not defined.
-      (t07_juxt.out.0: `("" apl⦇ 5 ⦈)`.  The same diagnostic as gap row 53, for a
+      (t07_juxt.out.0: `("" apl⦇ 5 ⦈)`.  The same diagnostic as gap R-53, for a
        use that is in fact well formed — it is only in the wrong position)
 ```
 
@@ -205,18 +205,18 @@ t07_juxt.fss:20:24-25:
 
 - **A comparison of two scalars is the host's Boolean**, not APL's 0/1: `2<3` is
   `true`. The array shapes are redeclared, `(s,s)` is not. It could be
-  (gap row 62) at the price of changing every host use of `<` in the component.
+  (gap R-62) at the price of changing every host use of `<` in the component.
 - **Monadic `↑` and `↓`** — Mix and Split — are absent: both make nested arrays.
   The dyadic take and drop are here in full.
 - **`⍸` of a matrix** is absent for the same reason: its result is a vector of
   coordinate vectors.
 - **A reshape's rank is read off the source text**, so `5⍴⍨⍴m` (Ex 51) has no
   production. `(a,b)⍴x` covers a shape that is two *expressions*, not a shape
-  that is one vector (gap rows 47, 60).
+  that is one vector (gap R-47, R-60).
 - **No characters, no nesting, no `?` Deal** — Ex 2 is bound to the permutation
   the book printed — and no `⎕` names or `]` commands.
 - **A line break is not a statement separator** when the next line starts with a
-  dyadic glyph; seven of the chapter's lines need `⋄` (gap row 63).
+  dyadic glyph; seven of the chapter's lines need `⋄` (gap R-63).
 - **`~` is Without and NOT only**; `⍷`, `⍕`, dfns, `¨`, `⍤` and tacit definitions
   belong to later rungs.
 
@@ -231,7 +231,7 @@ glyph value that still dispatches on rank at the call (59); a gap inside a
 delimited rule is greedy too (60); a parenthesised-left rule must stand above the
 plain rule for the same glyph (61); a component `opr` with a library operator's
 exact parameter types but a different result type wins silently (62); the
-line-break trap of row 52 widens to every dyadic glyph (63); the shipped `Matrix`
+line-break trap of R-52 widens to every dyadic glyph (63); the shipped `Matrix`
 gives `+` and `-` and no elementwise `×` (64); an expander use may not be an
 operand of a juxtaposition (65); two loose operators of incomparable precedence
 are a static error (66).
@@ -243,7 +243,7 @@ are a static error (66).
 | probe | question | outcome |
 |---|---|---|
 | `t01_ops` | can `≠ < > ≥ ∧ ∨` be oprs with array results, a dyadic `⊖` beside the monadic one, a prefix `*`; what does the library already give for two matrices; does an untyped lambda dispatch on rank? | yes / yes / yes / `+` and `-` / **yes** — the five answers the rung is built on |
-| `t02_gram` | `\|` behind the backtick escape, `<` and `>` beside `<[` `]>`, the other eleven glyphs as terminals, commute through a nonterminal of lambdas, `(a,b)⍴x` with expression gaps | all of it except the expression gaps; `.out.0`-`.out.5` are the earlier spellings, including the two that made gap rows 60 and 61 |
+| `t02_gram` | `\|` behind the backtick escape, `<` and `>` beside `<[` `]>`, the other eleven glyphs as terminals, commute through a nonterminal of lambdas, `(a,b)⍴x` with expression gaps | all of it except the expression gaps; `.out.0`-`.out.5` are the earlier spellings, including the two that made gap R-60 and R-61 |
 | `t03_and` | is `AND` short-circuiting; what happens to a component `opr` with the library's exact parameter types? | no / it wins, silently |
 | `t04_lib` | the whole rung-3 library through its api, no grammar | every value the chapter prints, plus the shapes it does not |
 | `t05_gram` | the extended base grammar with **no** APL names, values entering through `⍎(…)` | all 37 new `AplE` alternatives, and rungs 1 and 2 unchanged |

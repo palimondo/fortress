@@ -13,7 +13,7 @@ The landed per-site lists (`explorations/compile-ladder/gate/distance-sites.tsv`
 - Rung O's capture fix, 22: `generate` 7, the reduction pairs' `map` 9 and `ivmap` 3, and `cross` 3, which the record had given to rung M (`compile-ladder/rung-library-meets/REPORT.md` section 4).
 - Rung M's declarations on the meet, 19: `Maybe`'s `map` and `ivmap` 5, `copy` 2, `lift` 6, `String`'s juxtaposition 3, the two sequential generators' `map` 2 and `nest` 1.
 
-**What is left of the old 123: 4.** `isLeftZero` 2 and the full sequential ranges' `map` 2, which rung M left with rows 582 and 583 because each repair changes a walk value or needs a new type.
+**What is left of the old 123: 4.** `isLeftZero` 2 and the full sequential ranges' `map` 2, which rung M left with R-582 and R-583 because each repair changes a walk value or needs a new type.
 
 **What is new: 95, all from the per-provider check made correct.**
 - The base's per-provider check kept only functional methods with a body (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:133` at `493b4076f`). An api declaration has no body, so the check read nothing in an api. In a component it skipped every declaration inherited from an api.
@@ -27,17 +27,17 @@ The landed per-site lists (`explorations/compile-ladder/gate/distance-sites.tsv`
 **Reading.**
 - The prediction held. What the record did not see is that the per-provider check it relied on read almost nothing, so a correct check would find pairs the old one never looked at. The record's Q1 described that check as working ("The one for functional methods asks it only of a type that provides both", and the checker "applies both") without reading what it read. One `sed` of `:130-135` would have shown it.
 - The 95 are defects of the library by the specification's own rule (`Specification/advanced/overloading.tex`, "Meet Rule", the Meet Rule for Functional Methods): a type that provides both declarations provides none on their meet. They are not artefacts. M1 now measures the text's rule; the 103 did not.
-- They are rung M's kind of work: declarations on the meet in the range types, P2's device M, or a decision on what the range types provide. Row 580 (a numeral `IN` a `#` or `:` range, refused since rung Q) is the same `IN` pair met from the call side; one declaration of `IN` on `FullRange` serves both (`PLAN.md`, the row 580 entry).
+- They are rung M's kind of work: declarations on the meet in the range types, P2's device M, or a decision on what the range types provide. R-580 (a numeral `IN` a `#` or `:` range, refused since rung Q) is the same `IN` pair met from the call side; one declaration of `IN` on `FullRange` serves both (`PLAN.md`, the row 580 entry).
 
 ### 2. The bodies' kind, 386 to 404, and whether rung I's refusals are in the spirit
 
 **The rise by cause** (the landed per-site lists, classified with the stage's own `explorations/coordinator/tools/distance/classify.py`, messages compared with line numbers masked):
-- +29, rung I's bound (row 560). 18 where `()` is expected against the `Object` bound that climb batch 7's rung B wrote: `Library/Writer.fss` 8, `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss` 3, `ProjectFortress/LibraryBuiltin/NativeArray.fss` 1 and `Library/FortressLibrary.fss` 6, all "Function body has type Object, but declared return type is ()". 11 where no expected type reaches the call: an `if` without `else`, a `typecase` branch, a block's last expression, a loose juxtaposition. The refusal is made at `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala:538-539`: the meet of the upper bounds, and no instance when it is empty.
-- +6, unmasked by rung O's `Character` fix (row 477): the bodies the five crash rows hid, `Library/String.fss:331` 4 and `Library/FortressLibrary.fss:4358`, `:4374`.
+- +29, rung I's bound (R-560). 18 where `()` is expected against the `Object` bound that climb batch 7's rung B wrote: `Library/Writer.fss` 8, `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss` 3, `ProjectFortress/LibraryBuiltin/NativeArray.fss` 1 and `Library/FortressLibrary.fss` 6, all "Function body has type Object, but declared return type is ()". 11 where no expected type reaches the call: an `if` without `else`, a `typecase` branch, a block's last expression, a loose juxtaposition. The refusal is made at `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala:538-539`: the meet of the upper bounds, and no instance when it is empty.
+- +6, unmasked by rung O's `Character` fix (R-477): the bodies the five crash rows hid, `Library/String.fss:331` 4 and `Library/FortressLibrary.fss:4358`, `:4374`.
 - −6, rung I's bound: the class GB, a function argument inferred at `BottomType` (`SimpleFilterGenerator`, `SimpleMappedGenerator`, `SimpleMappedIndexed`, `generate`, and `FortressLibrary.fss:4137` and `:4143` at the base). The seventh GB site, `List.fss:150`, is respelled from `BottomType` to `Object`; it is item 20's.
 - About −10, rungs M and Q: M's retyped bodies (`seq` twice, `relationalPredicate`, `List.fss:119-120`, `avFlat`, `RightScalarRange.every`, the unary `BIG MAX` and `BIG MINMAX`), Q's two at `FortressBuiltin.fss:474` at the base.
 
-**The class table misleads by 16 sites.** OT reads +42, but 16 of those are the classifier's fixed line ranges meeting rung Q's and M's inserted lines (row 577): V1's −8, G1's −6 and a net 2 from I1 are the same errors filed under OT. No one of them was repaired. OT's real rise is 26: row 560's 28 in OT, the 6 unmasked and the `List.fss:150` respelling, less the 9 that M and Q repaired. FACTS already says V1's and G1's falls are such moves ("The distance to the switch-over by root cause"); the gate's `summary.txt` still prints them as class moves.
+**The class table misleads by 16 sites.** OT reads +42, but 16 of those are the classifier's fixed line ranges meeting rung Q's and M's inserted lines (R-577): V1's −8, G1's −6 and a net 2 from I1 are the same errors filed under OT. No one of them was repaired. OT's real rise is 26: R-560's 28 in OT, the 6 unmasked and the `List.fss:150` respelling, less the 9 that M and Q repaired. FACTS already says V1's and G1's falls are such moves ("The distance to the switch-over by root cause"); the gate's `summary.txt` still prints them as class moves.
 
 **Is it in the spirit? Yes.**
 - The paper's instance rule, as decided, gives a parameter nothing fixes "the intersection of its upper bounds, its declared bound (`Any` if none) under the constraint of the call's static return type; never `Bottom`" (POSITIONS, "A type parameter the arguments do not fix takes its bound"). With a written bound `Object` and an expected `()`, that intersection is empty, since `Object` excludes `()` (`Specification/basic/types-vals-vars.tex`, "Special Types"). Refusing is the rule. Falling back to `Bottom` is what the decision forbids.
@@ -48,11 +48,11 @@ The landed per-site lists (`explorations/compile-ladder/gate/distance-sites.tsv`
 **The 11 are less of a question than item 36 says.** Item 36 asks whether those four contexts pass an expected type and says no default is on record. The text answers three of them:
 - an `if` without `else`: "then every clause must have type `()`" (`Specification/basic/expressions/if.tex:67-68`);
 - a block: "the value and type of this expression are the value and type of the expression block as a whole" (`Specification/basic/expressions/blocks.tex:54-57`);
-- a loose juxtaposition: row 455 already reads `Specification/basic/expressions/var-ref.tex:35-40` as settling it, and gates the drop with `XXXInferContextDrops`.
+- a loose juxtaposition: R-455 already reads `Specification/basic/expressions/var-ref.tex:35-40` as settling it, and gates the drop with `XXXInferContextDrops`.
 - The `typecase` branch follows by reading from the union rule (`Specification/basic/expressions/typecase.tex:110`) under an enclosing expected type.
 - So the 11 need two things, both on record: item 20's drop (each of the 11 calls `fail` or `builtinPrimitive`, bounded `Object`), and a checker change that passes the type the text already requires into those contexts. Only the second is new work; it is not a fork for Pavol.
 
-### 3. The cleaning and the microGPT checks' inputs (row 576)
+### 3. The cleaning and the microGPT checks' inputs (R-576)
 
 - `1ee3b0bc5` removed `explorations/apl/reference/dzaima/docs.txt` and `w/*.txt`. The two check programs read them by relative paths: `"../../apl/reference/dzaima/docs.txt"` at `explorations/run-c4/src/MicroGptFlat.fss:19`, `"../reference/dzaima/docs.txt"` at `explorations/apl/mg/MicroGptApl.fss:28`.
 - The rule in the cleaning's own message keeps "the scripts and data a gate, the batch script, a tool or a briefing runs or reads by path". `coordinator/tools/mg-run.sh` is such a tool (the cleanup review keeps the script it calls, `coordinator/postmortem-2026-09-29/cleanup-review.md`, "Tools a script calls by path"), and it runs those programs. By the rule the ten files stay.
@@ -60,7 +60,7 @@ The landed per-site lists (`explorations/compile-ladder/gate/distance-sites.tsv`
 - Nothing caught it for two days. The cleaning reached `main` at 08:12 on 2026-09-30 (`d2d5e83a8`), three minutes after batch 7b's commit stage had started its microGPT run; the gate never runs microGPT (POSITIONS, "Interpreter performance is irrelevant"); rung Q's run at 13:38 on 2026-10-02 was the first after it and stopped at FileNotFound.
 - Cost inside the batch: small. One failed run (52 and 71 s), about two minutes of diagnosis, the files restored untracked from `1ee3b0bc5^`. Q's repair round's library changes went unchecked until the commit stage's run on the landed tree, which finished at 20:40 with both checks 40 of 40 and then removed the inputs again (`tmp/gate-batch-8/microgpt-walk/`, untracked).
 - Where it belongs:
-  - The tree's repair is the coordinator's (row 576; PLAN, the row 576 entry). By the rule the files are kept data, so restoring them as tracked files is the rule's own answer. Having `mg-run.sh` take them from history adds a path no manual run follows.
+  - The tree's repair is the coordinator's (R-576; PLAN, the row 576 entry). By the rule the files are kept data, so restoring them as tracked files is the rule's own answer. Having `mg-run.sh` take them from history adds a path no manual run follows.
   - The lesson goes with the rule. Any later cleaning, and the planned cleaner pass of `main` (PLAN, "Housekeeping"), classes a file by who reads it, follows the reads of every program a kept tool runs, relative paths included, and runs each kept tool once on the cleaned tree before it lands.
   - Until the files are tracked, the main tree holds them untracked during each commit stage's run. That collides with a launch's precondition, `git status --porcelain` empty (`CLIMB-BATCH-8.md` section 6).
 
@@ -133,13 +133,13 @@ Against 7b (6.03M of work, 7.27M with the restart and the limit; `reviews/batch-
 - The record estimated 6M to 8M, 15 to 20 agents and 8 to 11 hours (`CLIMB-BATCH-8.md`, "Cost"). It took 7.72M, 21 agents and 7 hours 37 minutes, with no stop.
 
 **What the batch spent against what it changed.** 7.7M written and 7 hours 37 minutes bought:
-- the compiled checker on the paper's instance rule and the decided order of attempts (rows 447, 505, 508, 512, 515, 518 and 535 fixed, 541 and 516's compiled half on the checker's side);
-- functional methods judged by the specification's own Meet Rule in every type that provides both, with the capture, the memo and the two crashes gone (rows 556, 557, 477, 561, 562, 568 and 569);
-- the one library's numeral as the compiler library's sibling `IntLiteral`, with each integer type's own comparisons, `CMP`, `MAXNUM` and `MINNUM` (row 517, item 33);
-- the library's Meet Rule pairs inside one type and 23 slips repaired by its own devices (rows 483, 531, 356 and 472, and 473 in part);
+- the compiled checker on the paper's instance rule and the decided order of attempts (R-447, R-505, R-508, R-512, R-515, R-518 and R-535 fixed, 541 and 516's compiled half on the checker's side);
+- functional methods judged by the specification's own Meet Rule in every type that provides both, with the capture, the memo and the two crashes gone (R-556, R-557, R-477, R-561, R-562, R-568 and R-569);
+- the one library's numeral as the compiler library's sibling `IntLiteral`, with each integer type's own comparisons, `CMP`, `MAXNUM` and `MINNUM` (R-517, item 33);
+- the library's Meet Rule pairs inside one type and 23 slips repaired by its own devices (R-483, R-531, R-356 and R-472, and R-473 in part);
 - 45 compiled and 10 interpreter tests more; the distance 598 to 565 and the count 59 to 56.
 
-It also cost: one decision not built (R9, item 37); one regression of runs on the compiled path (row 559); 29 library refusals that two small repairs would clear (section 2); 28 rows opened, 4 of them fixed inside the batch. About 1.4M of the 7.7M (18 %) went where a cheaper route existed:
+It also cost: one decision not built (R9, item 37); one regression of runs on the compiled path (R-559); 29 library refusals that two small repairs would clear (section 2); 28 rows opened, 4 of them fixed inside the batch. About 1.4M of the 7.7M (18 %) went where a cheaper route existed:
 - the cache rewrite, 0.46M;
 - the review's judge, repair and second gate for one sentence already known to be wrong, 0.53M;
 - the rest of section 4's repeated builds and runs, about 0.4M.
@@ -161,7 +161,7 @@ Three standards, kept apart: the specification (with the 2012 Types chapter wher
 
 - **Rung I, the instance rule and the order of attempts: in the spirit**, with one narrowing of the order, listed.
 - **Rung Q, the numeral's own type in the library: in the spirit of the numeral switch.** R9, `NN32` into `RR64`, is not built: it conflicts with answer 8, and it went back to Pavol as item 37.
-- **Rung O, the overloading checker: in the spirit**, made so by its first skeptic's refusal. The judge's decision 1 rests on a premise that does not hold (row 572), listed.
+- **Rung O, the overloading checker: in the spirit**, made so by its first skeptic's refusal. The judge's decision 1 rests on a premise that does not hold (R-572), listed.
 - **Rung M, the Meet Rule's library devices and the slips: in the spirit.** `String`'s juxtaposition became three top-level operators where the team wrote functional methods, listed.
 
 ### Rung I, `f3032eed8`
@@ -169,17 +169,17 @@ Three standards, kept apart: the specification (with the 2012 Types chapter wher
 **What landed.**
 - `Formula.scala`: `solveToBounds` (`:496`). A variable no lower bound fixes takes the meet of its upper bounds, and the call is refused when that meet is empty (`:538-539`). A variable left unconstrained takes `Any` (`STypesUtil.topIvars`).
 - `Functionals.scala`: the attempts in the order subtyping without the expected type, subtyping with it, coercion with it, coercion without it (`:703-708`). The union candidate becomes the bound.
-- `TypeAnalyzer.scala`: two lines, an intersection as a whole lower bound (row 541), as the record allowed.
+- `TypeAnalyzer.scala`: two lines, an intersection as a whole lower bound (R-541), as the record allowed.
 - The inference chapter and its Appendix I entry; 59 files of `ProjectFortress/compiler_tests/` added, promoted, rewritten or removed.
 
-**Standard 1.** The decision's words are built: the bound under the expected type, never `Bottom`, never the union, never the value's type. The team's draft note is answered in the S1 form. Row 559 is the rule's own cost: the specification gives an intersection instance, and the compiled run time has no class for one.
+**Standard 1.** The decision's words are built: the bound under the expected type, never `Bottom`, never the union, never the value's type. The team's draft note is answered in the S1 form. R-559 is the rule's own cost: the specification gives an intersection instance, and the compiled run time has no class for one.
 
-**Standard 2.** The solver's two branches by bound (row 505) are now one rule. `killIvars` stays for the other callers. The promoted expected failures and the rewritten row 535 pair use the harness's own keys.
+**Standard 2.** The solver's two branches by bound (R-505) are now one rule. `killIvars` stays for the other callers. The promoted expected failures and the rewritten R-535 pair use the harness's own keys.
 
 **Standard 3.**
 - The order has a middle attempt the decision did not name, subtyping with the expected type, for a lambda argument whose instance only the expected type fixes and which the coercion attempt cannot check (`rung-instance-bound/decision-record.md`, D4). By reading it keeps the decision's point, that a declaration that fits as the arguments are is not passed over for one reached by coercion. It is on Pavol's list.
-- Row 425 is not closed. The bound is built, but a reduction's element type needs the desugaring (PLAN entry).
-- Row 512's expected failure turned green and was promoted, a stop met and lifted.
+- R-425 is not closed. The bound is built, but a reduction's element type needs the desugaring (PLAN entry).
+- R-512's expected failure turned green and was promoted, a stop met and lifted.
 
 **Verdict: in the spirit.** The 29 refusals are the rule meeting rung B's device and the checker's dropped expected types (section 2).
 
@@ -200,7 +200,7 @@ Three standards, kept apart: the specification (with the 2012 Types chapter wher
 - The numeral switch is built as its judgement lists it. The one named measurement was taken, on each of three code states.
 - `unsigned`'s stop was met (two api lines where the record allowed one) and lifted, listed.
 - `ReflectiveQuickCheck.fss`, outside the record's files, is listed.
-- R9 is not built. With `RR64`'s `coerce(x: NN32)`, a `ZZ32` with an `NN32` is ambiguous between `RR64`'s and `ZZ64`'s operators on both paths, against answer 8's `ZZ64` (`rung-numeral-library/REPORT.md` section 8; row 575). The worker found it in its first quarter hour with a probe. Returning it as a fork rather than choosing is what POSITIONS asks ("A decision made inside a worker's report ... is a decision not made").
+- R9 is not built. With `RR64`'s `coerce(x: NN32)`, a `ZZ32` with an `NN32` is ambiguous between `RR64`'s and `ZZ64`'s operators on both paths, against answer 8's `ZZ64` (`rung-numeral-library/REPORT.md` section 8; R-575). The worker found it in its first quarter hour with a probe. Returning it as a fork rather than choosing is what POSITIONS asks ("A decision made inside a worker's report ... is a decision not made").
 - The conflict was knowable before the batch, and "Forks are probed before a batch is briefed" (POSITIONS). The record wrote R9 as "One api line, one body line, a test" and ran no probe.
 
 **Verdict: in the spirit**, with one of the decisions it carried returned to Pavol.
@@ -210,13 +210,13 @@ Three standards, kept apart: the specification (with the 2012 Types chapter wher
 **What landed.**
 - `OverloadingChecker.scala`: two functional methods at one self position are valid among the top-level functionals (`:534`, `:563-567`). The per-provider check reads every declaration in an api and, in a component, those with bodies and every one inherited from an api (`:135-158`). The meet is compared without self wherever it sits (`:584-586`).
 - An inherited method's own static parameters are renamed apart with the checker's own `SNodeUtil.alphaRename` (`:184` on). The memo is keyed on the instantiated signatures and the scope (`:496-515`).
-- `TypeAnalyzer.scala`: the reciprocal excludes entry read with its parameters in scope (row 557). `Types.java`: the character type re-pointed by the world switch's own pattern (row 477).
+- `TypeAnalyzer.scala`: the reciprocal excludes entry read with its parameters in scope (R-557). `Types.java`: the character type re-pointed by the world switch's own pattern (R-477).
 
-**Standard 1.** The Meet Rule for Functional Methods, per providing type, is the text's. The mixed family is left as the text leaves it (row 545). Object expressions are not visited per provider (row 570), a stop met and lifted.
+**Standard 1.** The Meet Rule for Functional Methods, per providing type, is the text's. The mixed family is left as the text leaves it (R-545). Object expressions are not visited per provider (R-570), a stop met and lifted.
 
 **Standard 2.** Every device is the tree's own: `alphaRename`, the world switch, the top-level set's convention for what a component reads.
 
-**Standard 3.** Q1 = (a) is built. The capture is fixed in the checker, not by renaming the library's `R`. The judge's decision 1 leaves a component's own abstract functional methods unread "as 2012 did", on a premise the second skeptic disproved (`SkAbsConc`, row 572). The three ways are on Pavol's list.
+**Standard 3.** Q1 = (a) is built. The capture is fixed in the checker, not by renaming the library's `R`. The judge's decision 1 leaves a component's own abstract functional methods unread "as 2012 did", on a premise the second skeptic disproved (`SkAbsConc`, R-572). The three ways are on Pavol's list.
 
 **Verdict: in the spirit.** The first pass checked fewer providers than the text asks, and the skeptic's refusal made it whole. That is the reason M1 reads 99 (section 1).
 
@@ -225,7 +225,7 @@ Three standards, kept apart: the specification (with the 2012 Types chapter wher
 **What landed.**
 - Declarations on the meet: `Maybe`'s `map` and `ivmap`; `StandardMutableArrayType`'s `abstract copy():T`, its `abstract` added at the gather; the two sequential generators' `map` and `nest`.
 - `String`'s juxtaposition as three top-level operators.
-- 23 declared types set to what their bodies answer; row 483 by `FullRange[\T\]`; row 531 by `narrow`.
+- 23 declared types set to what their bodies answer; R-483 by `FullRange[\T\]`; R-531 by `narrow`.
 
 **Standard 1.** Each device answers the Meet Rule or the Subtype Rule as the text words them. The juxtaposition pair's self positions differ, which the text refuses outright, and as top-level functions the Meet Rule for functions is met.
 
@@ -238,26 +238,26 @@ Three standards, kept apart: the specification (with the 2012 Types chapter wher
 ### The global questions
 
 - **What "go" promised, against what landed** (`CLIMB-BATCH-8.md` section 1, "What 'go' commits you to"):
-  - Rows 447, 505, 508, 515, 518 and 535 close: held. 541 closes for the checker; 425 does not.
-  - Row 556's rule: held. Rows 557 and 477: held.
-  - Row 517 and item 33: held.
+  - R-447, R-505, R-508, R-515, R-518 and R-535 close: held. 541 closes for the checker; 425 does not.
+  - R-556's rule: held. R-557 and R-477: held.
+  - R-517 and item 33: held.
   - "`NN32` converts into `RR64`, and the specification says so in three passages": not held, item 37.
-  - Rows 483 and 531: held.
+  - R-483 and R-531: held.
   - "No walk answer, model line or team test line changes": no model line and no team test line changed. Walk answers changed in rung M's repairs and in rung Q's per-type `MAXNUM`, `MINNUM` and `CMP`, each listed as a stop met and lifted or in rung Q's measurement.
-- **Built twice.** Rungs I and O are the checker's alone. Walk's halves are the walk rung's (rows 424, 516) and Q-walk's (rows 454 and 578).
+- **Built twice.** Rungs I and O are the checker's alone. Walk's halves are the walk rung's (R-424, R-516) and Q-walk's (R-454 and R-578).
 - **The library's way.** Yes in M and Q. O and I use the tree's own devices.
 
 ### Findings
 
 Ranked by what they cost or risk next. Each gives its home.
 
-1. **The next record must take M1's 95 per-provider pairs as library work, with row 580's `IN` on `FullRange`.** Severity: the largest class the batch left, and the switch-over meets the `IN` case in interpreter tests (`ProjectFortress/tests/RangeZZ32RungJ.fss:71`). Home: the next batch's line in PLAN's phase 3, which is not yet written; today only the "listed for his review" entry holds them.
+1. **The next record must take M1's 95 per-provider pairs as library work, with R-580's `IN` on `FullRange`.** Severity: the largest class the batch left, and the switch-over meets the `IN` case in interpreter tests (`ProjectFortress/tests/RangeZZ32RungJ.fss:71`). Home: the next batch's line in PLAN's phase 3, which is not yet written; today only the "listed for his review" entry holds them.
 2. **Item 20 is now one way, and item 36 is mostly settled by the text.** Severity: 29 refusals of the library's own `fail` and `builtinPrimitive`, all on the switch-over's path. Home: item 20 re-put to Pavol with its default changed to dropping the three written bounds (the evidence is the rung's and its skeptic's); item 36 narrowed to the `typecase` face at most, the rest a checker rung that passes the type the text requires (section 2).
 3. **One decision of Pavol's was not probed against another before the brief.** R9 against answer 8. Severity: a promised change did not land; caught inside the rung at little cost. Home: the manual's "Preparing a batch record" — a decision that adds a coercion or a declaration to a shared type gets a probe of what it makes ambiguous before it is briefed.
-4. **The class table's line ranges misfile 16 sites** (row 577). Severity: the next record is to be drafted "class by class from this batch's landed table" (`CLIMB-BATCH-8.md` section 1). FACTS guards V1 and G1 but not OT's +42. Home: the tools line; `classify.py`'s site ranges read by declaration rather than by line, before the next record is drafted.
+4. **The class table's line ranges misfile 16 sites** (R-577). Severity: the next record is to be drafted "class by class from this batch's landed table" (`CLIMB-BATCH-8.md` section 1). FACTS guards V1 and G1 but not OT's +42. Home: the tools line; `classify.py`'s site ranges read by declaration rather than by line, before the next record is drafted.
 5. **The wait bound and the cache.** Severity: 0.46M in one call. Home: the script line. `wait_for` caps its bound at 270 whatever the caller passes, or the default comes down to 240.
 6. **Spec-text findings take the expensive route.** Severity: 0.53M and 36 minutes for one sentence. Home: the script and the manual. The gather corrects an Effect its own record shows false; the review fixes a text-only finding in its corrections commit; the gate rerun is judge-review.1 on Pavol's list.
-7. **The cleaning took data a kept program reads for captures** (row 576). Severity: the microGPT checks could not run on any tree for two days. Home: the coordinator restores the ten files as tracked data; the cleaner pass of `main` (PLAN, "Housekeeping") carries the run-each-kept-tool check.
+7. **The cleaning took data a kept program reads for captures** (R-576). Severity: the microGPT checks could not run on any tree for two days. Home: the coordinator restores the ten files as tracked data; the cleaner pass of `main` (PLAN, "Housekeeping") carries the run-each-kept-tool check.
 8. **The record asked a skeptic to re-measure, and the skeptics still lack the worker's record text.** Severity: a 14-minute stage run that gained nothing; skeptics I and O skipped check 8 ("record.md is not on the branch, and recordText was not in my brief"). Home: the script line and the manual, folded into the skeptic changes Pavol has taken (`coordinator/skeptic-scope-judgement.md` section 5, items 2 and 5).
 9. **Open rows without a line.** Part 3.
 
@@ -292,14 +292,14 @@ Ranked by what they cost or risk next. Each gives its home.
 Numbered on from `batch-7b-review.md`'s 189. "Found by" names the first to catch it.
 
 Found inside the batch:
-- **The change wrong.** 190, Q's eight numeral-only refusals (skeptic Q); 191, O's per-provider check skipping api-inherited declarations (row 568, skeptic O); 192, O's meet compared without the first element (row 569, skeptic O); 193, M's `copy` without `abstract` (skeptic M). All repaired before landing.
-- **A new rule's effect on a sibling path.** 194, intersection instances: programs that ran now die (row 559, skeptic I); 195, a numeral `IN` a range (row 580, second skeptic Q); 196, `(3).minimum` (row 581, second skeptic Q); 197, a meet with self not first written twice (row 571, second skeptic O); 198, object expressions unchecked per provider (row 570, worker O); 199, row 546's expected failure now accepted and dying (row 566, worker O).
-- **A premise of a decision or the record that does not hold.** 200, the judge's decision 1 on abstract functional methods (row 572, second skeptic O); 201, "rung B's written bounds become unnecessary" (row 560, worker I); 202, R9 against answer 8 (row 575, worker Q); 203, the numeral-switch judgement's premise that `i = 0` converts the numeral (worker Q, judge Q); 204, the record's `cross` and `MINMAX` body given to M (worker M).
-- **The team's own code, found by the rungs' probes.** 205, symbolic operators never checked (row 584, skeptic M); 206, `String`'s four families (row 585, skeptic M); 207, `UniformDistribution` over a strided range (row 586, skeptic M); 208, a self-last cast (row 573, second skeptic O); 209, the duplicate-declaration message (row 574, second skeptic O); 210, the abstract-method checker's capture (row 563, worker O); 211, generic functional methods of generic traits (rows 564, 565 and 567, worker O).
+- **The change wrong.** 190, Q's eight numeral-only refusals (skeptic Q); 191, O's per-provider check skipping api-inherited declarations (R-568, skeptic O); 192, O's meet compared without the first element (R-569, skeptic O); 193, M's `copy` without `abstract` (skeptic M). All repaired before landing.
+- **A new rule's effect on a sibling path.** 194, intersection instances: programs that ran now die (R-559, skeptic I); 195, a numeral `IN` a range (R-580, second skeptic Q); 196, `(3).minimum` (R-581, second skeptic Q); 197, a meet with self not first written twice (R-571, second skeptic O); 198, object expressions unchecked per provider (R-570, worker O); 199, R-546's expected failure now accepted and dying (R-566, worker O).
+- **A premise of a decision or the record that does not hold.** 200, the judge's decision 1 on abstract functional methods (R-572, second skeptic O); 201, "rung B's written bounds become unnecessary" (R-560, worker I); 202, R9 against answer 8 (R-575, worker Q); 203, the numeral-switch judgement's premise that `i = 0` converts the numeral (worker Q, judge Q); 204, the record's `cross` and `MINMAX` body given to M (worker M).
+- **The team's own code, found by the rungs' probes.** 205, symbolic operators never checked (R-584, skeptic M); 206, `String`'s four families (R-585, skeptic M); 207, `UniformDistribution` over a strided range (R-586, skeptic M); 208, a self-last cast (R-573, second skeptic O); 209, the duplicate-declaration message (R-574, second skeptic O); 210, the abstract-method checker's capture (R-563, worker O); 211, generic functional methods of generic traits (R-564, R-565 and R-567, worker O).
 - **Text or a record claiming more than the paths do.** 212, I's Effect silent on programs that now die (skeptic I); 213, Q's Effect "reach the declarations they reached before" (skeptic Q); 214, Q's Effect on `=` (judge Q; blocked by the review); 215, `InferCoercionShapes.fss:79` (skeptic I); 216, "no walk call reaches the block" (skeptic Q); 217, three sentences of O's report (skeptic O).
 - **Provenance and citations.** 218, three cited lines off by a few (skeptics I, Q and O); 219, eight test messages citing sections that do not say it (skeptic Q, second skeptic O).
-- **Process.** 220, row 576 (worker Q); 221, row 577 (workers M and Q); 222, no `recordText` for the skeptic (skeptics I and O); 223, the harness refusing report writes again (workers, skeptic M, repair round Q).
-- **Other, record.** The reports left on their rungs' trees, row 314 as `assert`'s home (the review); the stale dormant-code line (second skeptic Q); M's slip count (skeptic M).
+- **Process.** 220, R-576 (worker Q); 221, R-577 (workers M and Q); 222, no `recordText` for the skeptic (skeptics I and O); 223, the harness refusing report writes again (workers, skeptic M, repair round Q).
+- **Other, record.** The reports left on their rungs' trees, R-314 as `assert`'s home (the review); the stale dormant-code line (second skeptic Q); M's slip count (skeptic M).
 
 Found by this review:
 - 224, the per-provider check read nothing in an api before; the record's M1 forecast did not look (section 1).
@@ -329,7 +329,7 @@ Found by this review:
 
 ### Measures the evidence supports, each with its cost
 
-1. **The next record takes M1's 95 and row 580 as library work.** Evidence: section 1. Cost: a library rung.
+1. **The next record takes M1's 95 and R-580 as library work.** Evidence: section 1. Cost: a library rung.
 2. **Item 20 re-put with "drop" as its default, and item 36 narrowed.** Evidence: section 2. Cost: three declarations, and one checker change for the contexts.
 3. **A probe for any decision that adds a coercion or declaration to a shared type, before the brief.** Evidence: 202. Cost: about one probe per such decision.
 4. **`classify.py` reads its site ranges by declaration.** Evidence: 225. Cost: a tool change, before the next record.
@@ -364,13 +364,13 @@ Checked against `main` at `7266ed23c`.
 - No row is new: the same twelve apis.
 - One row rose: `RangeInternals`, 12 to 102. The stage prints each api's own count, which counts each error twice; 6 errors to 51 (`tmp/gate-batch-8/checker-count/run.txt`, "checkApi RangeInternals -> errors=102").
   - `CAP` 32 and `IN` 17: rung O, `70d5486f9`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:138-141`, the per-provider check reading every functional method in an api, where at `493b4076f` it kept only those with a body (`:133`) and so read none. The pairs are those of section 1: `Library/FortressLibrary.fsi:2228` against `Library/RangeInternals.fsi:46`, `:63-64`, `:94-95`; `FortressLibrary.fsi:828`, `:2203`, `:2220` against `:2182` and `RangeInternals.fsi:65`, `:96`.
-  - `map` 2, unchanged: row 583.
+  - `map` 2, unchanged: R-583.
   - Gone from the row: the top-level `IN` (rung O's rule, `OverloadingChecker.scala:534`, `:563-567`), and `atMost` 2 and `every` 1 (rung M, its `RangeInternals.fsi` retypings).
-- The other rows fell. `FortressLibrary` 106 to 10, 53 errors to 5: the 3 per-provider `IN`s on `FullRange`, `CompactFullRange` and `StridedFullRange` and `SQCAP` on `Just` are new by the same edit, and `isLeftZero` stays (row 582). `#total` 59 to 56 and `#locations` 48 to 18. `#crash none` unchanged.
+- The other rows fell. `FortressLibrary` 106 to 10, 53 errors to 5: the 3 per-provider `IN`s on `FullRange`, `CompactFullRange` and `StridedFullRange` and `SQCAP` on `Just` are new by the same edit, and `isLeftZero` stays (R-582). `#total` 59 to 56 and `#locations` 48 to 18. `#crash none` unchanged.
 - The distance's risen units, for completeness:
   - `api RangeInternals` 6 to 51 and `component RangeInternals` 73 to 112: rung O's per-provider check, as above.
-  - `component Writer` 1 to 9 and `NativeArray` 0 to 1: rung I's bound, row 560, `Formula.scala:538-539`. `FortressBuiltin` 6 to 8: +4 by the same edit, less rung Q's two at the base's `:474`.
-  - `component String` 67 to 69: +4 unmasked by rung O's `Types.java` edit (row 477) at `Library/String.fss:331`, +1 row 560 at `:426`, −3 by rung M.
+  - `component Writer` 1 to 9 and `NativeArray` 0 to 1: rung I's bound, R-560, `Formula.scala:538-539`. `FortressBuiltin` 6 to 8: +4 by the same edit, less rung Q's two at the base's `:474`.
+  - `component String` 67 to 69: +4 unmasked by rung O's `Types.java` edit (R-477) at `Library/String.fss:331`, +1 R-560 at `:426`, −3 by rung M.
 
 ## What I did not do
 

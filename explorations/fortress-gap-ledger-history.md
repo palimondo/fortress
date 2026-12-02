@@ -12401,3 +12401,6423 @@ rewritten
 rewritten
 
 | 746 | walk's `if` takes a clause without a binding whose value is a `Just` or a `Nothing` of a trait named `Maybe` as true or false, where the chapter says such a clause "must be an expression of type Boolean"; every other value that is not a `Boolean` is refused | NEGATIVE-VERIFIED | deliberate (walk) | `Specification/basic/expressions/if.tex`, "If Expressions" | `ProjectFortress/tests/maybeTest.fss` | climb batch 16 rung W | The reproducer asserts walk's reading, which departs from the chapter (`Specification/basic/expressions/if.tex:54`). `forIf` and `maybeType` test the names `Just`, `Nothing` and `Maybe` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:595`, `:617-621`, at c124c6b65). The team's `maybeTest` and `naturalsTest` (their lines 21-22, at 5a68404fd) write `if` on a `Maybe`. The reading is a default awaiting the curator's review, not a decision (F-239). No gated test asserts the chapter's rule, and `if.tex` has no `\revision` box for this reading. |
+
+### Row 1
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1 | `x[i][j]` and `x[i]^2` are grammatical, but walk invokes a subscript followed by a subscript or a superscript without its first index: one index fails … | FIXED | implementation gap (walk) | `appendices/grammars/concrete-syntax.tex`, "Expressions"; `basic/operators/precedence.tex`, "Operator Precedence and Associativity"; `basic/operators/juxtameaning.tex`, "Juxtaposition" | `ProjectFortress/tests/SubscriptThenSuperscriptWalk.fss` | astra, blinded, review | fixed `f8b05668e`; also g[1][2]^2, B.f()[5]^2 and x[5]k; full text: history, row 1 |
+
+### Row 2
+
+its citations written R-N by rewrite-row-citations.py
+
+| 2 | a subscript of two indices then a superscript, `m[3,7]^2`, silently evaluates `(m[7])^2` under walk | DUPLICATE | implementation gap (walk) | `appendices/grammars/concrete-syntax.tex`, "Expressions" | none | gap ledger merge | duplicate of row 1. Probe `explorations/gap-ledger-probes/g02.fss`, in the parent of `e879b6a44`. full text: history, row 2 |
+
+### Row 3
+
+its citations written R-N by rewrite-row-citations.py
+
+| 3 | `x[i]^2`, a subscript then a superscript, fails under walk as `x[i][j]` does | DUPLICATE | implementation gap (walk) | `basic/operators/juxtameaning.tex`, "Juxtaposition" | none | astra, blinded, review | duplicate of row 1. Probe `explorations/gap-ledger-probes/g02.fss`, in the parent of `e879b6a44`. full text: history, row 3 |
+
+### Row 4
+
+its citations written R-N by rewrite-row-citations.py
+
+| 4 | `f()[i]`, a call then a subscript, is a static error by the specification, not an implementation defect | NEGATIVE-VERIFIED | design limit (walk) | `Specification-1.0-frozen/basic/operators/juxtameaning.tex:156-162`, "Juxtaposition" | none | blinded | siblings: 144. Walk reports the specification's sentence verbatim: the argument is immediately followed by a non-expression element. Workaround `(f())[i]`. Probe `explorations/gap-ledger-probes/g03.fss`, in the parent of `e879b6a44`. |
+
+### Row 5
+
+its citations written R-N by rewrite-row-citations.py
+
+| 5 | U+2211 `∑` lexes as a prefix operator, never as an accumulator; only ASCII `SUM` is a big operator | FIXED | implementation gap (parser) | `basic/expressions/reductions.tex`, "Summations and Other Reduction Expressions" (`:20`, `Accumulator ::= $\sum$ ∣ $\prod$ ∣ BIG (Encloser ∣ Op)`) | `ProjectFortress/tests/SumSignAccumulator.fss` | ours | fixed `5c8055dee`; full text: history, row 5 |
+
+### Row 7
+
+its citations written R-N by rewrite-row-citations.py
+
+| 7 | an all-uppercase word with at least two different letters (`BOS`, `GPT`, `BLK`) is an **operator word** by the specification, not an identifier | NEGATIVE-VERIFIED | design limit (parser) | `basic/lexical-structure.tex`, "Operator Tokens" | none | blinded | siblings: 193. `Operator prefix BOS is not defined.` Workaround: rename (`Blk`). The spec's operator word has at least two different letters; the parser's test is looser, so `AAA` is an operator too (row 193, `ProjectFortress/src/com/sun/fortress/nodes_util/NodeUtil.java:1466-1485`). In an APL sub-language name, `BLK ← 4 ⋄ BLK` is a `Syntax Error` where `Blk ← 4 ⋄ Blk` runs, and single capitals (`Q`, `K`) are fine: `explorations/apl/rung-5/v06_caps.fss` holds the working half, its `.out.0` (in the parent of `1ee3b0bc5`) the error. Probe `explorations/fable-review-probes/RvwNameKeywords.fss`, in the parent of `e879b6a44`. full text: history, row 7 |
+
+### Row 8
+
+its citations written R-N by rewrite-row-citations.py
+
+| 8 | `value`, `at`, `type`, `unit`, `of`, `most`, `label` … are reserved words | NEGATIVE-VERIFIED | design limit (parser) | `basic/lexical-structure.tex`, "Reserved Words" (86 reserved words, `label` among them; the list is generated at the specification's build from `SpecData/tables/fortress-keywords`) | none | blinded, run-c | siblings: 262. `value = 3` → `Syntax Error`. Workaround: rename (`tag`). A *parameter* named `label` is rejected twice with `Missing label from a label expression.`, at the parameter's own position (`5:6-9`) and at its use (`5:44-47`), a message about the `label` expression rather than about the name: that diagnostic is an implementation gap (`explorations/run-c/probes/g148_label.fss`). Run C's row 148 is merged here, so the numbering skips 148 and `run-c/gaps.md`'s row 148 resolves to this row. Probe `explorations/gap-ledger-probes/g08.fss`, in the parent of `e879b6a44`. full text: history, row 8 |
+
+### Row 9
+
+its citations written R-N by rewrite-row-citations.py
+
+| 9 | a two-line `a \|\| b` does not parse, with the `\|\|` at the end of the first line or at the start of the second | NEGATIVE-VERIFIED | design limit (parser) | `basic/lexical-structure.tex`, "Operator Tokens" (a run of ≥2 vertical lines is a base operator); `basic/operators/enclosingops.tex`, "Enclosing Operators" (the fixity table's *line break* row: no whitespace before ⇒ right encloser) | none | blinded, run-b | siblings: 86, 88. The lexer takes a run of vertical lines as an encloser, not as a continued infix operator. `Unmatched delimiter "component"` for the trailing form; `Syntax Error` at the `\|\|` for the leading form (`explorations/gap-ledger-probes/g26.fss`). Workaround: parenthesise the whole expression, which allows a break anywhere inside it (`explorations/run-b/probes/c17_bar_continuation.fss`: `<\|[\String\] "a", "b" \|> \|\|` / `<\|[\String\] "c" \|>` inside parentheses prints `<\|a, b, c\|>`). Probe `explorations/fable-review-probes/RvwBarEnd.fss`, in the parent of `e879b6a44`. full text: history, row 9 |
+
+### Row 10
+
+its citations written R-N by rewrite-row-citations.py
+
+| 10 | `do … end` is allowed as a comprehension body | RETIRED | — | `basic/expressions/comprehensions.tex`, "Comprehensions" | none | blinded | `<\|[\ZZ32\] do i + 1 end \| i <- 0#3 \|>` prints `<\|1, 2, 3\|>`. Falsifies half of the blinded run's gap #14, which claimed the opposite; its `\|\|` half (row 9) stands. Probe `explorations/gap-ledger-probes/g11.fss`, in the parent of `e879b6a44`. |
+
+### Row 13
+
+its citations written R-N by rewrite-row-citations.py
+
+| 13 | import aliasing is unusable: the spec's `as` form is a parse error, the implementation's `=>` form parses but binds nothing | NEGATIVE-VERIFIED | implementation gap (parser) | `Specification-1.0-frozen/basic/components/source-code.tex:93`, "Components" (`AliasedSimpleName ::= Id [as Id]`) | none | ours | `AliasedSimpleName` (`ProjectFortress/src/com/sun/fortress/parser/Compilation.rats:308-336` at c124c6b65) takes `=>` where the specification writes `as`. The `as` form fails with `Missing comma.`, the `=>` form with `Seq is undefined.` (`explorations/alias-units-probes/p12_import_arrow.fss`). Both paths refuse a read and an assignment of `ctr` after `import SkVarApi.{counter => ctr}`, `Variable ctr is not defined.`, at 1 and 4 threads (`explorations/compile-ladder/rung-export-var/probes/skeptic/SkAlias.fss`; its capture beside it, both in the parent of `ab067d9b6`). Probe `explorations/alias-units-probes/p10_import_as.fss`, in the parent of `e879b6a44`. full text: history, row 13 |
+
+### Row 15
+
+its citations written R-N by rewrite-row-citations.py
+
+| 15 | `W_1` is not an identifier: `_1` is read as a radix specifier and radix 1 is a static error | NEGATIVE-VERIFIED | design limit (parser) | `basic/lexical-structure.tex`, "Numerals" (radix specifier; the radix must be 2–16) | none | ours (ledger in the page template) | `Syntax Error`. The spec's spelling for a numeric subscript is `w17` (row 66), not `w_17`. Probe `explorations/gap-ledger-probes/g05.fss`, in the parent of `e879b6a44`. |
+
+### Row 84
+
+its citations written R-N by rewrite-row-citations.py
+
+| 84 | a superscript may not follow a dotted access: `x.v^T`, `B.data^T`, `B.n^2`, `B.data^*`, and the same after a getter or a method call, give a bare … | FIXED | implementation gap (parser) | `Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:947-952`, "Expressions"; `Specification-1.0-frozen/basic/operators/juxtameaning.tex:137-142`, "Juxtaposition" | `ProjectFortress/tests/SuperscriptAfterDottedAccess.fss` | run-b, run-b2 | fixed `a10f1cd59`; full text: history, row 84 |
+
+### Row 85
+
+its citations written R-N by rewrite-row-citations.py
+
+| 85 | a prefix operator application as the second operand of a juxtaposition (`"text " SQRT(d)`, `std SQRT(x) cos(y)`) is a `Syntax Error` | NEGATIVE-VERIFIED | design limit (parser) | `Specification-1.0-frozen/basic/operators/juxtameaning.tex:145-178`, "Juxtaposition" | none | run-b | The reassociation procedure cannot place a bare operator token inside a juxtaposition (lines 156-162 of the cited file, as in row 4). Workaround: parenthesize, `std (SQRT(x)) (cos(y))` prints `2.0` (`explorations/run-b/probes/c20_pi_and_syntax.fss` (3a)). Probe `explorations/run-b/probes/c20c_prefix_juxtaposition.fss`, in the parent of `ed6dafb52`. |
+
+### Row 86
+
+its citations written R-N by rewrite-row-citations.py
+
+| 86 | `(x DOT x)/\|x\|` does not lex: `/\|` is taken as one operator token | NEGATIVE-VERIFIED | design limit (parser) | `basic/lexical-structure.tex`, "Operator Tokens" (a run of operator characters is one token) | none | run-b | siblings: 9. `Unmatched delimiters "(" and "/\|".` Workaround `/(\|x\|)`, which is also the form Fortify sets as a stacked fraction. Probe `explorations/gap-ledger-probes/g20.fss`, in the parent of `e879b6a44`. |
+
+### Row 87
+
+its citations written R-N by rewrite-row-citations.py
+
+| 87 | "a value juxtaposed with a bar-enclosed expression (`w \|hs\|`) is a syntax error" | RETIRED | — | `basic/operators/enclosingops.tex`, "Enclosing Operators" (fixity table: left context *primary tail*, whitespace before *yes*, after *no* ⇒ **left encloser**) | none | run-b2 (its own first reading) | It works: `w \|hs\| = 15`, and as an operand, as an argument, in conditions, and with the bar expression first (`\|hs\| w = 15`, `explorations/run-b2/probes/g4c_bars_first.fss`). Only the tight form fails — row 88. Recorded so the misreading of the fixity table is not made again. Probe `explorations/run-b2/probes/g4c_bars_bare.fss`, in the parent of `22ea0cd90`. |
+
+### Row 88
+
+its citations written R-N by rewrite-row-citations.py
+
+| 88 | the tight form `w\|hs\|`, with no space anywhere, does fail — and the fixity table says it should | NEGATIVE-VERIFIED | design limit (parser) | `basic/operators/enclosingops.tex`, "Enclosing Operators" (same table row: whitespace before *no*, after *no* ⇒ **infix**) | none | run-b2 | siblings: 9. `Resolution of operator property failed for: … Right encloser without left encloser.`, the resolver's dump showing `TightInfix: op = \|`: the first bar is taken as an infix operator, leaving the second unmatched. Workaround: a space before the bar (row 87). A different claim from row 9, which is about a line-final `\|\|`. Probe `explorations/run-b2/probes/g4c_bars_tight.fss`, in the parent of `22ea0cd90`. |
+
+### Row 89
+
+its citations written R-N by rewrite-row-citations.py
+
+| 89 | `-` and `AND` have incomparable precedence, so an expression mixing them across a comparison needs both halves parenthesised | NEGATIVE-VERIFIED | design limit (parser) | `Specification-1.0-frozen/basic/operators/precedence.tex:162-169`, "Operator Precedence and Associativity" | none | run-b2, apl rung 3 | `Loose operators - and AND have incomparable precedence.` from `Resolver.java:598-601`. The check is on adjacent operators in the flat infix chain, so any grouping that removes the adjacency is accepted, and operands with no arithmetic need no parentheses. Workaround `(k < \|p\| - 1) AND (acc + p[k] <= u)` (`explorations/run-b2/probes/g4f_both.fss`). The same for `MOD` and `+`: `(i + k) MOD rows + rows` is refused, `((((i + k) MOD rows) + rows) MOD rows)` is accepted (`explorations/apl/rung-3/t08_prec.fss`). Probe `explorations/run-b2/probes/g4f_bare.fss`, in the parent of `22ea0cd90`. full text: history, row 89 |
+
+### Row 90
+
+its citations written R-N by rewrite-row-citations.py
+
+| 90 | a postfix operator declaration whose operator is `!` needs a space before the return-type colon: `opr (A: Mat)!: Mat` is rejected, `opr (A: Mat)! : Mat` is accepted | NEGATIVE-BOUNDED | implementation gap (parser) | `basic/lexical-structure.tex`, "Operator Tokens" (a base operator is one ordinary operator character, so `!:` lexes as one token); `appendices/grammars/concrete-syntax.tex`, "Parameters" | none | run-b2 | `Invalid top-level declaration.` spans the whole `opr` line; the spaced form (`explorations/run-b2/probes/g4a_postfix2.fss`) prints `101`. Only these two spellings were tried. `^T` needs no space (`g4a_base.fss`'s declaration parses), so the trap is specific to ordinary operator characters. Same family as row 63. Probe `explorations/run-b2/probes/g4a_postfix.fss`, in the parent of `22ea0cd90`. full text: history, row 90 |
+
+### Row 91
+
+its citations written R-N by rewrite-row-citations.py
+
+| 91 | walk answers `b.f(3)`, where the field `f` holds a function, with an internal bug report; by the specification `b.f(3)` is a method invocation, so the program is erroneous | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification-1.0-frozen/basic/operators/juxtameaning.tex:137-142`, "Juxtaposition" | none | run-b2, blinded | `** bug! The number of parameters (0) does not match with the number of arguments (1).`: the getter for `f` is invoked with one argument. The gap is the diagnostic. Workarounds: `b.f (3)` with a space, `(b.f)(3)`, or bind first (`explorations/run-b2/probes/g4d_loose.fss`). Probe `explorations/run-b2/probes/g4d_dotcall.fss`, in the parent of `22ea0cd90`. full text: history, row 91 |
+
+### Row 93
+
+its citations written R-N by rewrite-row-citations.py
+
+| 93 | a prime-marked identifier (`X'`) is a legal name | POSITIVE-VERIFIED | — | `basic/lexical-structure.tex`, "Characters" (identifier characters include prime characters and apostrophe); `appendices/rendering.tex`, "Rendering of Fortress Identifiers" (renders them as primes) | none | run-b2 | `X' = 4.0` alongside `d_k = 4`, `epsilon_adam = 1.0E-8`, `lr_t = 0.01`, `SQRT d_k = 2.0`. The mathematical register for "the updated value of X"; contrast row 15, where `W_1` is not a name at all. Probe `explorations/run-b2/probes/p_names.fss`, in the parent of `22ea0cd90`. |
+
+### Row 133
+
+its citations written R-N by rewrite-row-citations.py
+
+| 133 | a postfix operator declaration whose symbol is an exponent operator, `opr (self)^T` or `opr (A: Mat)^T`, is a `Syntax Error` in an API, while the same … | FIXED | implementation gap (parser) | `Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:737-738`, "Parameters" | `ProjectFortress/tests/ApiPostfixExponentOp.fss` | run-b2, run-c2, run-c3 | fixed `5c8055dee`; full text: history, row 133 |
+
+### Row 144
+
+its citations written R-N by rewrite-row-citations.py
+
+| 144 | a call immediately followed by a postfix or superscript operator, `onehot(ids, vocabSize)^T`, is a static error by the specification, as `f()[i]` is (row 4) | NEGATIVE-VERIFIED | design limit (walk) | `Specification-1.0-frozen/basic/operators/juxtameaning.tex:156-162`, "Juxtaposition" | none | run-c | siblings: 4, 158. `Syntax Error: the argument should not be immediately followed by a non-expression element.` at the `^`: walk's reassociation of the call and the superscript refuses it (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:1132-1135`, `stepTwo`), as for row 4. Workarounds: bind first, `oh = onehot(…); (oh^T) dX`, or a dotted method call, `onehot(ks, 5).t()` (row 301). The compiled path accepts the call and runs it; `compiler_tests/XXXSuperscriptAfterCallRefusedCompiled.test` expects its refusal. Probe `explorations/run-c/probes/g144_callsuper.fss`, in the parent of `4ebf80aec`. full text: history, row 144 |
+
+### Row 147
+
+its citations written R-N by rewrite-row-citations.py
+
+| 147 | inside an object extending `Matrix`, a method parameter named `t` is `Variable t is already declared.`, colliding with the inherited transpose method `t()`; a local `big` in a top-level function collides likewise with the functional method `big` | NEGATIVE-VERIFIED | design limit (checker) | `Specification-1.0-frozen/basic/declarations.tex:476-533`, "Reach and Scope of Declarations" (no other shadowing is permitted, `:533`) | none | run-c | siblings: 92, 167. Row 92's check (`ExprDisambiguator.scala:745-762`) reaches the method names of every trait in scope, which are bare names inside an object body (`Library/FortressLibrary.fsi:1767`). The probe gives it once per method naming its parameter `t`. The `big` half: `explorations/gap-ledger-probes/g29.fss`, in the parent of `e879b6a44`, a local `big: ZZ32 = 10 x` (`big(self):ZZ` of `ZZ32` and `ZZ64`, `Library/FortressLibrary.fsi:590`, `:648`). Workaround: rename (`ij`, `bigv`), after a grep of `Library/FortressLibrary.fsi` for the name. Probe `explorations/run-c/probes/g147_param_t.fss`, in the parent of `4ebf80aec`. full text: history, row 147 |
+
+### Row 149
+
+its citations written R-N by rewrite-row-citations.py
+
+| 149 | a postfix operator's static parameters follow the operator symbol: `opr (m: Matrix[\RR64,r,c\])^T[\nat r, nat c\]: Matrix[\RR64,c,r\] = m.t()` runs on a runtime-sized matrix, and the prefix placement is a `Syntax Error` | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:721-731`, "Parameters" | none | run-c | The grammar has `opr ValParam (Op \| ExponentOp \| ^) StaticParams?`. `p04b`: `m^T sizes 3x2 t[2,1] = 12.0`. `opr [\nat r, nat c\](m: …)^T` gives a bare `Syntax Error` at the `opr` line (`explorations/run-c/probes/p04a_transpose.fss`, `3:5`). Row 99 names `nat` parameters after the operator in passing. The same `^T` works on the `PView`, `Block` and transposed receivers of row 150. Probe `explorations/run-c/probes/p04b_transpose.fss`, in the parent of `4ebf80aec`. full text: history, row 149 |
+
+### Row 158
+
+its citations written R-N by rewrite-row-citations.py
+
+| 158 | a parenthesised call followed by `^T`, `(onehot(ks, 5))^T dx` or `((onehot(ks, 5))^T) dx`, is refused like row 144's call-then-postfix, though the … | FIXED | implementation gap (walk) | `Specification-1.0-frozen/basic/expressions/operator-app.tex:29-32`, "Operator Applications"; `Specification-1.0-frozen/basic/operators/juxtameaning.tex:156-162`, "Juxtaposition" | `ProjectFortress/tests/SuperscriptAfterParenthesisedCall.fss` | run-c2, run-c3 | fixed `a10f1cd59`; full text: history, row 158 |
+
+### Row 166
+
+its citations written R-N by rewrite-row-citations.py
+
+| 166 | static parameters placed after the value parameters of an ordinary function (`f(x: ZZ32)[\nat n\]`) are a bare `Syntax Error`, prefixed by `null`; only the postfix `opr` form allows that placement (row 149) | NEGATIVE-VERIFIED | design limit (parser) | `Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:402-403`, "Function Declarations" (`NamedFnHeaderFront ::= Id (StaticParams)? ValParam`: the static parameters follow the name); `:721-731`, "Parameters" (`OpHeaderFront`, which permits the postfix placement) | none | run-c3 | The probe declares `sumOf(m: Matrix[\RR64,r,c\])[\nat r, nat c\]: RR64`; the error is `null/…/att_f_staticparams.fss:5:29:` then `Syntax Error`, the column being the `[\` of the trailing static parameters. Row 149 is the same placement accepted, for a postfix operator only. Probe `explorations/run-c3/probes/att_f_staticparams.fss`, in the parent of `a0a0c7c99`. |
+
+### Row 167
+
+its citations written R-N by rewrite-row-citations.py
+
+| 167 | a top-level value may not share its name with a `nat` static parameter of a function in the same component: with `q` at top level, `f[\nat r, nat c, nat p, nat q\](…)` is `Variable q is already declared.` at the generic's declaration | NEGATIVE-VERIFIED | design limit (checker) | `Specification-1.0-frozen/basic/declarations.tex:476-533`, "Reach and Scope of Declarations" (no other shadowing is permitted, `:533`) | none | run-c3 | siblings: 92, 147. The static-parameter names of every generic in a component share one namespace with its top-level values, under row 92's check, whose message this is (`ExprDisambiguator.scala:761`): the probe's message is reported at 6:38, line 6 being the `assignInto[\nat r, nat c, nat p, nat q\](…)` declaration, column 38 its `q`, and line 5 the top-level `q`. The run's `rows` and `block` clashes, functions against parameters of those names, are row 92's (`explorations/run-c3/gaps.md`, row 163, in the parent of `a0a0c7c99`). Workaround: rename the static parameter. Probe `explorations/run-c3/probes/att_g_staticname.fss`, in the parent of `a0a0c7c99`. full text: history, row 167 |
+
+### Row 168
+
+its citations written R-N by rewrite-row-citations.py
+
+| 168 | row 92's rule holds inside api files too: an api that declares `rows(n: ZZ32): ZZ32` and `area(rows: ZZ32, cols: ZZ32): ZZ32` fails at the parameter … | DUPLICATE | design limit (checker) | `Specification-1.0-frozen/basic/declarations.tex:476-533`, "Reach and Scope of Declarations" (no other shadowing is permitted, `:533`) | none | run-c3 | duplicate of row 92; full text: history, row 168 |
+
+### Row 175
+
+its citations written R-N by rewrite-row-citations.py
+
+| 175 | top-level declarations may be written untyped and several to a line, separated by semicolons: `nEmbd = 16; blockSize = 16; nHead = 4` and `epsilon = 10.0^(-5); lr0 = 0.01` bind, each with its literal's type (`ZZ32`, `RR64`), and compose in arithmetic | POSITIVE-VERIFIED | — | `basic/declarations.tex`, "Kinds of Declarations"; `basic/expressions/blocks.tex`, "Do Expressions" (the semicolon as a separator) | none | run-c4 | Output (`run.txt` beside the probe): `ints 16 16 4 4 27 26 product 256` / `floats 1.0E-5 0.01 0.85 0.99 1.0E-8 1000 sqrt 2.0 lr 0.00997` / `typed use 16 0.6141249999999999`, so `nEmbd blockSize` is 256, `SQRT (1.0 headDim)` is 2.0 and `beta1^3` is a float. An alternative to tuple bindings (row 152), set aside in the model because the APL sub-language expands a strand assignment to a tuple binding (`explorations/run-c4/design.md`). The model in this form passes its 40 checks with the same losses (`threads1.txt` and `smoke.txt` beside the probe). Probe `explorations/run-c4/probes/semicolon/SemiTop.fss`, in the parent of `11bf69c39`. full text: history, row 175 |
+
+### Row 176
+
+its citations written R-N by rewrite-row-citations.py
+
+| 176 | a named function may be declared with untyped parameters, at top level (`rmsn(x) = x / SQRT (…)`) and locally (`h(m) = heads(m, …)`), and is accepted where a parameter of type `Array[\RR64,ZZ32\] -> Array[\RR64,ZZ32\]` is declared (`rows(rmsn, x)`) | POSITIVE-VERIFIED | — | `basic/declarations.tex`, "Kinds of Declarations" (function declarations; a parameter's type is optional) | none | run-c4 | Variants `B` and `C` (beside it, output in each `run.txt`) print the typed control's five losses to the last digit (3.3659669475848513, 3.424272783871772, 3.177802125458053, 3.066355684224198, 3.2208830897506235). Before it the ledger had only untyped lambdas (rows 131, 164, 171). It says nothing about arrow-type resolution: the four `rows` overloads differ in the number and rank of their array arguments, so the arrow type never decides between them (`explorations/run-c4/probes/types/REPORT.md`, at its end); hence it does not extend row 171. This is walk: the compiled path refuses an untyped parameter (row 405). probe and full text: history, row 176 |
+
+### Row 177
+
+its citations written R-N by rewrite-row-citations.py
+
+| 177 | a mutable local needs its declared type: `p := loadParams(…)` with no prior declaration is `Variable p is not defined.`, and `var p = loadParams(…)` is `The type of p is required.` | NEGATIVE-VERIFIED | implementation gap (parser) | `Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:1125-1128`, "Local Declarations" (`LocalVarDecl ::= [var] VarMayTypes = Expr \| [var] VarWTypes := Expr`); `:1135-1137` (`VarMayType ::= BindId [IsType]`) | none | run-c4 | The `var … =` half is the gap: `var p = e` is `VarMayTypes`, grammatical untyped, but `forLocalVarDeclOnly` refuses every mutable local without a type (`ProjectFortress/src/com/sun/fortress/parser_util/SyntaxChecker.java:179-181` at c124c6b65), its message prefixed by `null` before the file name, as in row 166. The `:=` half is the grammar's: `p := e` needs `VarWTypes`. Workaround: `var p: T = e`. It is the only annotation of Run C4's model that walk requires (rows 176, 178, 131). Probe `explorations/run-c4/probes/types/E2` (`E` for the `:=` half), in the parent of `11bf69c39`. full text: history, row 177 |
+
+### Row 178
+
+its citations written R-N by rewrite-row-citations.py
+
+| 178 | a component need not repeat the parameter types of the functions its api declares: `matName(i) = …`, `step(p, b) = …`, `adam(p, m, v, g, t, lr) = …` beside an api that types them compile and run, as does `corpus = loadCorpus(…)` beside `corpus: Corpus` in the api | POSITIVE-VERIFIED | — | `basic/components/components.tex`, "Components and APIs" (api and component correspondence) | none | run-c4 | Variants `F` and `D` (beside it, output in each `run.txt`) print the typed control's five losses to the last digit. The api carries the contract once. Row 173 is the neighbour on the same boundary: there an api-declared object is constructed and used through the api; here the component's own definitions are checked against the api's types without repeating them. Probe `explorations/run-c4/probes/types/F`, in the parent of `11bf69c39`. |
+
+### Row 193
+
+its citations written R-N by rewrite-row-citations.py
+
+| 193 | a word of **two or more uppercase letters** cannot name a nonterminal, being an operator word, and the implementation's rule is looser than the spec's “at least two different letters”: `AAA` is an operator in the implementation and an identifier in the spec | NEGATIVE-VERIFIED | implementation gap (parser) | `basic/lexical-structure.tex`, "Operator Tokens" | none | apl rung 2 | siblings: 7, 257. A nonterminal `WE` is a bare `Syntax Error`; workaround: `WEx`. `ProjectFortress/src/com/sun/fortress/parser/Symbol.rats:117-118` lexes `OpName = id &{NodeUtil.validOp(opn)}`; `nodes_util/NodeUtil.java:1466-1484` (at f9d6b40514) is the rule: length ≥ 2, all uppercase or underscore, no leading or trailing `_`, and only `AA`-style repeats and `AA_…` excluded. The `AA_` exemption keeps radix words of numerals, such as `FF_SIXTEEN` (`tests/NumeralTest.fss:57`), out of the operator words, where the specification's rule would make them operators. Probes `explorations/apl/v1-probes/p12a_oprword.sh`, `p12_name.out.0`, in the parent of `1ee3b0bc5`. full text: history, row 193 |
+
+### Row 200
+
+its citations written R-N by rewrite-row-citations.py
+
+| 200 | a string literal takes only the escapes `\b \t \n \f \r \" \\` and the curly quotes: the specification's quoted-character escape (`"\'03B2'"`, `"\'beta'"`) and restricted-word escape are `Invalid string literal content: \` | NEGATIVE-VERIFIED | implementation gap (parser) | `basic/lexical-structure.tex`, "String Literals" | none | apl rung 2 | The refusal: `ProjectFortress/src/com/sun/fortress/parser/Literal.rats:175-176`; the escapes taken: `EscapeSequence`, `:182-195`. At c124c6b65, bin/fortress q200a.fss (`println("\'03B2'")`, `println("\'beta'")`) gives `Invalid string literal content: \` at `4:12` and `5:12`, and q200b.fss (`"x\ALPHA y"`) at `3:19`. Workaround: the glyph itself, the sources being UTF-8 as `aplFmt` writes `"¯"` (`explorations/apl/base/AplCore.fss:41`). Old probe `explorations/apl/v1-probes/p18_uesc.fss`, in the parent of `1ee3b0bc5`. full text: history, row 200 |
+
+### Row 217
+
+its citations written R-N by rewrite-row-citations.py
+
+| 217 | an open parenthesis **immediately followed by `*`** opens a comment, and Fortress comments **nest**, so a prefix `*` application written `(* x)` eats the rest of the file — and so does the text `"(*"` inside a comment | NEGATIVE-VERIFIED | design limit (parser) | `basic/lexical-structure.tex`, "Comments" (comments are `(* … *)` and nest) | `explorations/apl/rung-1/r05f_starparen.fss` | apl redesign | `Unmatched delimiter "component"` + `Unbalanced comment: '*)' is expected.` Workaround: a space — `( * x)`. The same failure arose from the text inside a comment in `explorations/apl/base/AplCore.fss` while it was being written. Matters for APL because `*` is APL's power and exponential. full text: history, row 217 |
+
+### Row 257
+
+its citations written R-N by rewrite-row-citations.py
+
+| 257 | in a grammar api a bare `[_]` character class is a Syntax Error at the character and must be written `` [`_] ``, and a closed-set name (spelled one character class per letter, ended by `NOT [A:Za:z0:9]`, `AplSyntax.fsi:610-617`) with an underscore must stand above its prefix in the set | NEGATIVE-VERIFIED | design limit (parser) | silent | none | apl microgpt rung | siblings: 193, 250. `_` is one of the macro language's SpecialChars (`ProjectFortress/src/com/sun/fortress/parser/Syntax.rats:395-398`, as row 250), so a bare `[_]` fails. The order matters because `_` is outside `[A:Za:z0:9]` and the `NOT` predicate succeeds after the prefix: `explorations/apl/base/AplSyntax.fsi:610-617` has `rmsn_b` above `rmsn`, with a comment saying why. A closed-set name may carry a digit after a capital (`B1 Lr0 M0 X1`) and an underscore (`rmsn_b`), so row 193 bars only words of two or more capitals. Probes `explorations/apl/microgpt/probes/X01Syn.fsi`, `x01_names.out.0` (the bare class's failure), in the parent of `1ee3b0bc5`. full text: history, row 257 |
+
+### Row 262
+
+its citations written R-N by rewrite-row-citations.py
+
+| 262 | `wrapped` and `at` are **keywords** and cannot name a declaration, and a **local whose spelling is an imported name** is "Variable rows is already declared" — the unusable spellings in a component are the host's keywords plus every name it imports | NEGATIVE-VERIFIED | design limit (parser) | `basic/lexical-structure.tex`, "Reserved Words"; `basic/declarations.tex`, "Reach and Scope of Declarations" (no shadowing) | none | apl microgpt rung | siblings: 8. The keywords are deliberate, `wrapped` being listed in `ProjectFortress/src/com/sun/fortress/parser/Keyword.rats:48`; the bar on shadowing an import is a design limit (`rows`: `explorations/apl/microgpt/checks/model_run.out.0`). Workaround: rename; the component's locals are `nr nc`. Probe `explorations/apl/microgpt/probes/x02_host.out.0`, in the parent of `1ee3b0bc5`. |
+
+### Row 263
+
+its citations written R-N by rewrite-row-citations.py
+
+| 263 | chained indexing on an array of arrays, `rs[k][j]`, fails under walk with `args = ()` | DUPLICATE | implementation gap (walk) | `appendices/grammars/concrete-syntax.tex`, "Expressions" | none | apl microgpt rung | duplicate of row 1. Probe `explorations/apl/microgpt/probes/x03_lib.out.1`, in the parent of `1ee3b0bc5`. full text: history, row 263 |
+
+### Row 278
+
+its citations written R-N by rewrite-row-citations.py
+
+| 278 | the APL functional-symbol block U+2336-U+237A is **not** an operator character set, by specification as well as by implementation, and `⍳` is not an identifier character either | NEGATIVE-VERIFIED | design limit (parser) | `basic/lexical-structure.tex`, "Characters" (the operator characters are those the operator appendix enumerates); `appendices/operators.tex`, "Bracket Pairs for Enclosing Operators" (of U+2300-U+23FF it lists only U+2308-U+230B) | none | apl feasibility | `opr ⍳(n: ZZ32)` and the plain function `⍳(n: ZZ32)` (`explorations/apl-probes/c16_glyph_identifier.fss`) are each a bare `Syntax Error` (the second prefixed `null`) at the declaration. `singleOp` (`Symbol.rats:175-178`) gates on `PrecedenceMap.isOperator` (`PrecedenceMap.java:176-179`), a lookup in `Operators.java`, generated by `unicode/OperatorStuffGenerator.java` from `parser_util/precedence_resolver/operators.txt`, whose only `\u23xx` entries are `⌈ ⌉ ⌊ ⌋`; adding `⍳` changes the language. Row 185 is the positive counterpart (`≡`, `≢`); rows 216 and 233 list the glyphs that are operators; row 276 is where the glyphs work. probe and full text: history, row 278 |
+
+### Row 301
+
+its citations written R-N by rewrite-row-citations.py
+
+| 301 | a dotted method call may follow a call where a postfix operator may not: `onehot(ks, 5).t() dx` runs, where `onehot(ks, 5)^T dx` is row 144's static error; in parentheses the call takes the operator, `(onehot(ks, 5))^T dx` | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/operators/juxtameaning.tex:156-162`, "Juxtaposition" | none | run-c4 vocabulary | The rule names non-expression elements, and a dotted call is a `Primary`. A workaround of row 144 beside binding first, a `transpose` function and parentheses around the call (`ProjectFortress/tests/SuperscriptAfterParenthesisedCall.fss`): none is needed when the library has the method. The output's two lines are identical to the `transpose` spelling. Probe `explorations/run-c4/probes/vocabulary/v17_calldot.fss`, in the parent of `11bf69c39`. full text: history, row 301 |
+
+### Row 359
+
+its citations written R-N by rewrite-row-citations.py
+
+| 359 | **a declaration's source span, and the unambiguous name the parser derives from it, runs to the end of the comments that follow the declaration when the declaration ends in an expression or a type** | NEGATIVE-BOUNDED | implementation gap (parser) | silent | none | climb batch 3 rung C | `f(x: ZZ32): ZZ32 = x + 1` followed by a line comment spans `4:1~5:63` and is named `…SpanAbsorb.fss:4:1-5:63`, while `g(x: ZZ32): ZZ32 = do … end` followed by a comment spans `9:1~11:2`; walk's dispatch-failure listing prints the widened ranges. `createSpan` (`ProjectFortress/src/com/sun/fortress/parser/Fortress.rats:145-157`) steps back over spaces only, so a comment consumed at the end of a production stays in the span; which productions consume it was not traced. Only diagnostics and location-derived names (`_unambiguousName`, `_\|<path>\|<file>:<span>`) change. Account: `explorations/compile-ladder/rung-library-comments/REPORT.md`, D1. probe and full text: history, row 359 |
+
+### Row 376
+
+its citations written R-N by rewrite-row-citations.py
+
+| 376 | **a static argument written as an arrow type whose domain is itself an arrow type fails on both paths**: `Tag[\(ZZ32 -> ZZ32) -> ZZ32\]()`, for a `Tag[\T extends Any\]` | NEGATIVE-VERIFIED | implementation gap (parser) | `appendices/grammars/concrete-syntax.tex`, "Headers" (a `StaticArg` is a `BoolExpr` or a `Type`); `appendices/operators.tex`, "Boolean Operators" (U+2192 is `->` or `IMPLIES`) | none | climb batch 3 rung S | Walk: `InterpreterBug: EvalType: … BoolBinaryOp is not a subtype of BoolExpr`; the checker: "Wrong number or kind of static arguments for function: Tag". The parser reads an implication: `->` is `IMPLIES` (`parser/Symbol.rats:222`, `:226`; `parser/Literal.rats:365-366`), and `StaticArg` tries `BoolExpr` before `Type` (`parser/MayNewlineHeader.rats:464-492`), behind a lookahead that keeps a `QualifiedName` before `->` out of the Boolean reading (`:475-477`) but not a parenthesized domain, which `BoolPrimaryFront` takes as `( BoolExpr )` (`:360-363`). The spec chooses neither reading; the lookahead intends the type one. `ZZ32 -> (ZZ32 -> ZZ32)` works. probe and full text: history, row 376 |
+
+### Row 405
+
+its citations written R-N by rewrite-row-citations.py
+
+| 405 | a function's or method's untyped value parameter that no exported api types is refused on the compiled path (an object's own stops the checker, row 1032), and under walk fails when its method implements an abstract declaration, so the specification's `Cons` fails on both paths | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/type-inference.tex`, "Type Inference", box `revival-paramtype` (the compiled refusal; inference asked, undescribed); `appendices/changes.tex`, "The type of a parameter that a declaration leaves out" (both paths) | none | climb batch 5 rung S, its skeptic | siblings: 652, 1032. Compiled: `Missing parameter type for x` (`scala_src/typechecker/staticenv/STypeEnv.scala:200` at d4d454f9d; a local function, `:72-75`). Walk runs a function and a method implementing nothing. Of a method implementing an abstract one, walk refuses a non-generic object at load, 'Object One does not define an abstract method ...'; a generic one, as `Cons` (`SpecData/examples/basic/Object.Decl.Cons.fss`), loads and stops at the first call, `InterpreterBug`, '... has neither body nor def ...'. Workaround: write the types. probe and full text: history, row 405 |
+
+### Row 652
+
+its citations written R-N by rewrite-row-citations.py
+
+| 652 | keyword parameters are built on neither path: the compiled checker reads a keyword parameter as a positional one, so a call that leaves out its argument is refused, and refuses one written without a type; walk stops on such a call | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/functions.tex`, "Function Declarations" | `ProjectFortress/compiler_tests/XXXKeywordParamOmitted.test` | climb batch 11 rung C | siblings: 405. `k(x: ZZ32, y: ZZ32 = 3)` called as `k(4)`: compiled, 'Could not check call to function k - (ZZ32, ZZ32)->ZZ32 is not applicable to an argument of type NaturalNumeral[\1,10,4\].'; with `y = 3`, 'Missing parameter type for y' (`STypeEnv.scala:199-200`), where `functions.tex:171-172` takes the type of the default expression; walk, 'InterpreterBug ... The number of parameters (2) does not match with the number of arguments (1).' The chapter's draft note says keyword parameters are not supported yet. |
+
+### Row 898
+
+its citations written R-N by rewrite-row-citations.py
+
+| 898 | the parser's hexadecimal character literal reads no code of six digits and no lower-case five-digit code whose first four are decimal digits: … | FIXED | implementation gap (parser) | `basic/lexical-structure.tex`, "Character Literals" | `ProjectFortress/tests/CharExprStringReadBack.fss` | review char-asexprstring-2026-11-06 | fixed `fc860b655`; full text: history, row 898 |
+
+### Row 924
+
+its citations written R-N by rewrite-row-citations.py
+
+| 924 | the parser reads one 16-bit unit as the character of a character literal, so a character past U+FFFF written as itself is refused, alone, `'😀'`, or … | FIXED | implementation gap (parser) | `basic/lexical-structure.tex`, "Character Literals" | `ProjectFortress/tests/CharLiteralSupplementary.fss` | climb batch 27 | fixed `8eb16ab54`; full text: history, row 924 |
+
+### Row 925
+
+its citations written R-N by rewrite-row-citations.py
+
+| 925 | a character literal of a short name that the parser lists and that begins with two hexadecimal digits of one case, as `'BETA'`, `'delta'`, `'CAP'` or … | FIXED | implementation gap (parser) | `appendices/ascii-to-unicode.tex`, "Converting Names of Unicode Characters and ASCII Shorthand" | `ProjectFortress/tests/CharLiteralShortName.fss` | climb batch 27 | fixed `8eb16ab54`; full text: history, row 925 |
+
+### Row 1005
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1005 | on the compiled path a subscript followed by a superscript, `x[5]^2`, `(B.f())[5]^2` or `B.f()[5]^2`, stops the compile: '** bug! Result of … | FIXED | implementation gap (checker) | `basic/operators/juxtameaning.tex`, "Juxtaposition" | `ProjectFortress/compiler_tests/SubscriptThenSuperscriptCompiled.test` | climb batch 32 rung S | fixed `8979406af`; full text: history, row 1005 |
+
+### Row 1006
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1006 | under walk a postfix operator directly after an exponentiation, `n^2!` or `n^T!`, is refused, where the reassociation applies the operator to the … | FIXED | implementation gap (walk) | `basic/operators/juxtameaning.tex`, "Juxtaposition" | `ProjectFortress/tests/PostfixAfterExponentiation.fss` | climb batch 32 rung S | fixed `6fdfb985d`; full text: history, row 1006 |
+
+### Row 1114
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1114 | a selector after a superscript, `B.data^T.v` or `B.data.v^T.asString`, is a bare `Syntax Error` on both paths, though the specification left-associates a tight juxtaposition that holds a dot | NEGATIVE-VERIFIED | implementation gap (parser) | `basic/operators/juxtameaning.tex`, "Juxtaposition" | none | climb batch 32 rung S | siblings: 84, 158, 1006. The grammar's `PrimaryItem` takes a primary with a dot and the math items after it, and no selector after them (`ProjectFortress/src/com/sun/fortress/parser/Expression.rats:386-400`, at `e03ad90feb`). Measured by the rung's probes, one program for each form under walk and compiled, on the code of `21045c6c65` (not kept): 'SE on both' (`explorations/compile-ladder/rung-superscript-after/REPORT.md`, "Programs run old against new"). Workaround: `(B.data^T).v`, which `ProjectFortress/tests/SuperscriptAfterDottedAccess.fss` checks. |
+
+### Row 1120
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1120 | the parser reads `NOTEQUIV`, `NOTSUBSET` and `NOTSUBSETEQ`, which the specification's overview gives as ASCII shorthands for `≢`, `⊄` and `⊈`, as operators of their own that nothing declares: both paths refuse `t NOTEQUIV f` for two booleans, 'Operator NOTEQUIV is not defined.' | CONTESTED | implementation gap (parser) | `preliminaries/overview.tex`, "Rendering"; `appendices/operators.tex`, "Equivalence and Inequivalence Operators" | ProjectFortress/tests/NotEquivShorthandWalk.fss | climb batch 35b rung E's skeptic | siblings: 184. The overview's table of ASCII shorthands lists the three; the operators appendix, whose lines give "any ASCII shorthand or short names" of each character, gives `NEQV`, `NSUBSET` and `NSUBSETEQ` only. The parser's alias table follows the appendix (`ProjectFortress/src/com/sun/fortress/parser_util/precedence_resolver/Operators.java:1584-1585`, `:2108` at 5a59551554) and reads the overview's three only in a character literal (`ProjectFortress/src/com/sun/fortress/parser/Literal.rats:441-443`). Unsettled: whether the overview's names are spellings. Workaround: write `NEQV` or `≢`. |
+
+### Row 1163
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1163 | under walk a postfix operator after the exponentiation of a subscripted element, `a[1]^2!`, is refused, 'Syntax Error: an exponentiation should not be immediately followed by a postfix operator.', where the reassociation applies the operator to the power and the compiled path runs it | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/operators/juxtameaning.tex`, "Juxtaposition" | `ProjectFortress/tests/XXXPostfixAfterSubscriptPower.fss` | climb batch 37b rung W's skeptic | siblings: 1006. `Evaluator.forMathPrimary` refuses a math primary that ends in an exponentiation where a postfix operator follows (`interpreter/evaluator/Evaluator.java:1255-1259`, at `fc9b75abb`). The team made this refusal a rule in `d115a03b46`, beside `db28b3291e`'s `a^b!` (both 2008-01-17); its later word refuses only a subscripting or an exponentiation after an exponentiation (`juxtameaning.tex:150-151`, 2009; the checker, 2011; the 2012 restart), so by P-26 it goes, as row 1006's did. Compiled, `V[1]^2!` is `1036` for an object `V` whose `opr [i: ZZ32]` gives `i + 5` and `opr (x: ZZ32)!` adding 1000. Workaround: `(a[1]^2)!`. |
+
+### Row 17
+
+its citations written R-N by rewrite-row-citations.py
+
+| 17 | the spec's declaration-site covariance idiom `trait C[\S\] extends C[\T\] where {S extends T}` is rejected: where-clause type variables are not bound … | FIXED | implementation gap (checker) | `Specification-1.0-frozen/basic/trait-parameters.tex:339-346`, "Where Clauses" | none | ours | fixed `3924e7ec3`; the revised specification forbids a where-clause variable as a static argument in an extends clause and marks the covariance idiom "Not allowed" (basic/trait-parameters.tex, "Where Clauses"; P-97); both paths refuse it, T is undefined, as the text now requires; full text: history, row 17 |
+
+### Row 19
+
+its citations written R-N by rewrite-row-citations.py
+
+| 19 | under walk, coercion declarations parse and are then ignored; the compiled checker applies them, so that half of the claim never held | FIXED | implementation gap (walk) | `Specification-1.0-frozen/basic/conversions-coercions.tex:152-153`, "Coercion Declarations" | `ProjectFortress/tests/CoercionCallRungC.fss` | ours | fixed `b628871a2`; walk converts at a parameter, at an overloaded call and at a typed binding or assignment (`ProjectFortress/tests/CoercionCallRungC.fss` and five more); its open sites are rows 387, 395 and 513, and its choice by the run-time value is P-59's limit (`XXXCoercionStaticRungC`). The compiled checker applies coercion declarations through `CoercionOracle`, wired by the team (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/STypeChecker.scala:159`, `:483`; `impls/Functionals.scala:386`), gated by `compiler_tests/CoercionGenericFnCompiledRungC` and `InferCoercionShapes`; full text: history, row 19 |
+
+### Row 20
+
+its citations written R-N by rewrite-row-citations.py
+
+| 20 | under walk, a list display takes its element type from its elements' run-time types, and `List` is invariant: `<\|1.0, 1.0\|>` is a … | FIXED | implementation gap (walk) | `basic/expressions/aggregate.tex`, "List Expressions" (the element type is the union of the element types) | none | ours, blinded | fixed `12292add2`; with rung N's default a float numeral is an RR64 value under walk and rung G reads it at RR64, so on the merged tree l: List[\RR64\] = <\|1.0, 1.0\|> binds and SUM <\|1.5, 2.5\|> is 4.0 (the gather's probe); no gated test, since the batch's rule forbids asserting a static argument of a generic built from a numeral under walk; full text: history, row 20 |
+
+### Row 21
+
+its citations written R-N by rewrite-row-citations.py
+
+| 21 | under walk a generic method's own static arguments are not inferred: `O.get(Box[\ZZ32\](z))` with `get[\T\](b: Box[\T\]): T` fails "Unification error: … | FIXED | implementation gap (walk) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/MethodStaticArgInference.fss` | ours | fixed `743eb5286`; climb batch 17 rung W (74c928e7e on its branch); also MethodStaticArgInheritedGeneric, MethodStaticArgOverloadedReceiver, MethodStaticArgCases and MethodStaticArgDeclaredDomain. Its notes' cases have homes of their own: the expected type is row 510; a generic method beside a plain one is row 760; `bool` is rows 307 and 761; sizes, mixed widths and the nested reductions of `Generator2.fss:73` run (`NestedReductionFusion`); mixed widths at a method that a trait declares is row 766.; full text: history, row 21 |
+
+### Row 25
+
+its citations written R-N by rewrite-row-citations.py
+
+| 25 | a `nat` static argument cannot be a run-time value: `vector[\RR64,n\](1.0)` with `n` a variable is `n is undefined.`; the escape is `reflect(n)`, a `NatParam` that binds `n` where it is passed to a generic's `N[\n\]` parameter | NEGATIVE-VERIFIED | design limit (specification) | `basic/trait-parameters.tex`, "Nat and Int Parameters" (a `nat` is a *static* parameter) | none | ours | siblings: 150, 304, 1173. A static argument resolves in the type namespace. `NatParam` comprises `N[\n\] where [\ nat n \]` (`ProjectFortress/LibraryBuiltin/NatReflect.fsi:22-31`). Used by `array[\E\](x) = __arr1(__thrower[\E\], reflect(x))` (`Library/FortressLibrary.fss:2259` at `c124c6b65`). Compiled, it type checks (`compiler_tests/NatOpenChecker`) and does not run (row 1173). `__refl'` is top-level, generic local functions being incomplete (`NatReflect.fss:33-35`); `:38-40` ask to build it in. Probes `explorations/libvector-probes/p09_runtime_size.fss` and `explorations/libvector-probes/p22_runtime_sized.fss`, parent of `e879b6a44`. full text: history, row 25 |
+
+### Row 26
+
+its citations written R-N by rewrite-row-citations.py
+
+| 26 | dimensions and units are not built: the type grammar and the syntax tree exist, walk cannot evaluate a dimension type, and the compiled checker throws on a `dim` declaration | NEGATIVE-VERIFIED | design limit (specification) | `Specification-1.0-frozen/basic/dimensions.tex:15-17`, "Dimensions and Units"; `Specification-1.0-frozen/fortress/preamble.tex:79` | none | ours | The specification marks them not yet supported; the throws are implementation gaps. Walk: `Can't EvalType this node type … TaggedDimType` (`interpreter/evaluator/EvalType.java:320`, `explorations/alias-units-probes/q8_dimtype_parse.fss`); `Operator in is not defined.` (`explorations/alias-units-probes/q18_in_operator.fss`). `typecheck`: `java.lang.Error: Not yet implemented: class … DimDecl` (`explorations/alias-units-probes/q16_dimcheck.fss`), the default case of `checkMisc` (`impls/Misc.scala:199`, via `Dispatch.scala:73`). All three probes in the parent of `e879b6a44`. full text: history, row 26 |
+
+### Row 27
+
+its citations written R-N by rewrite-row-citations.py
+
+| 27 | `dim X` without a `default` clause is refused at parse, "null is not a valid unit name.", though the grammar makes the clause optional: the parser … | FIXED | implementation gap (parser) | `Specification-1.0-frozen/advanced/defining-dimensions.tex:23-25, 97-100`, "Dimension and Unit Declarations" | `ProjectFortress/tests/DimWithoutDefaultWalk.fss` | ours | fixed `e3623bfec`; full text: history, row 27 |
+
+### Row 83
+
+its citations written R-N by rewrite-row-citations.py
+
+| 83 | `nat`-generic functions mis-unify on a second instantiation when called through an exported API | CONTESTED | implementation gap (walk) | `basic/trait-parameters.tex`, "Nat and Int Parameters" | none | blinded | No reproducer: blinded's evidence is a transcript timestamp (`17:29`, the `src/MicroGPT.fsi` attempt). Not reproduced by run-b2's `apix` probes (rows 132, 133), Run C's `explorations/run-c/probes/api/` pair, in the parent of `4ebf80aec` (row 151), nor a `nat` static parameter in the API's own signature: `vsum[\nat n\](a: Array1[\RR64, 0, n\]): RR64` in an api, called from another component at sizes 3, 5, 3, prints `first 3.0`, `second 10.0`, `first again 3.0` under walk at c124c6b65; compiled, `Array1 is undefined.` (the prelude). Every case named is tried; whether it is retired is the curator's. full text: history, row 83 |
+
+### Row 96
+
+its citations written R-N by rewrite-row-citations.py
+
+| 96 | a map or list comprehension whose values are two `nat` instantiations of one generic object fails inside the library's covariant collection | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/aggregate.tex`, "Map Expressions", "List Expressions" (the element type is the union of the element types) | none | run-b | siblings: 20. `FAIL: Singleton[\(String,__DefaultMatrix[\RR64,2,3\])\] APPCOV Singleton[\(String,__DefaultMatrix[\RR64,4,3\])\] have no common supertype!`, raised from `Library/CovariantCollection.fss:43`. In the probe (a) and (d) fail, (b) `BIG UNION` and (c) a fold work; also `explorations/run-b/probes/worker/w05_mapcompr.fss`. Explicit static arguments do not help; with uniform shapes the comprehension works, and `update` accepts any shapes. Workaround: build the record by a fold of `union` (row 134). Probe `explorations/run-b/probes/c18_map_of_shapes.fss`, in the parent of `ed6dafb52`. full text: history, row 96 |
+
+### Row 146
+
+its citations written R-N by rewrite-row-citations.py
+
+| 146 | a `ZZ64` variable initialised from an integer literal holds a `ZZ32`, and `a := 10 a + 7` then wraps at 2^31 (17 iterations give `266148977`) | FIXED | implementation gap (walk) | `Specification-1.0-frozen/basic/conversions-coercions.tex:152-153`, "Coercion Declarations" | `ProjectFortress/tests/FlatTowerRungF.fss` | run-c | fixed d846e3644 (climb batch 6, rung F); the declared-return position is row 387; full text: history, row 146 |
+
+### Row 153
+
+its citations written R-N by rewrite-row-citations.py
+
+| 153 | the declared return type of a `fill` function is not enforced: `array[\RR64\](4,4).fill(fn (i: ZZ32, j: ZZ32): RR64 => 100 bb + 10 hh + 2 i + j)` … | DUPLICATE | implementation gap (walk) | `basic/expressions/function.tex`, "Function Expressions" (the return type of a function expression) | none | run-c | duplicate of row 387; full text: history, row 153 |
+
+### Row 156
+
+its citations written R-N by rewrite-row-citations.py
+
+| 156 | under walk, a `nat`-generic function is not a value: passed as an argument it fails at the call with `Unification error: … of type null` (a plain … | FIXED | implementation gap (walk) | `basic/functions.tex`, "Function Declarations"; `basic/types-vals-vars.tex`, "Relationships between Types" | `ProjectFortress/tests/GenericFunctionAsValueWalk.fss` | run-c2, run-c3 | fixed `754a0f29d`; full text: history, row 156 |
+
+### Row 157
+
+its citations written R-N by rewrite-row-citations.py
+
+| 157 | `Any` as a parameter type or as the return type of a `nat`-generic function is `InterpreterBug: Missing visitor for class … AnyType` | FIXED | implementation gap (walk) | `basic/types-vals-vars.tex`, "Relationships between Types" | `ProjectFortress/tests/GenericReturningAny.fss` | run-c2 | fixed 8f7e183d4 (climb batch 7b, rung W); full text: history, row 157 |
+
+### Row 300
+
+its citations written R-N by rewrite-row-citations.py
+
+| 300 | **a library scalar function is a value that `map` takes**: `v.map[\RR64\](exp)`, `v.map[\RR64\](log)` and `m.map[\RR64\](exp)` apply the library's functional methods `exp(self)`, `log(self)` elementwise; and `array[\T\](…).fill` takes untyped lambdas at rank 1, 2 and 3 | POSITIVE-VERIFIED | — | `basic/functions.tex`, "Functions" (functional methods are functions); `basic/expressions/function.tex`, "Function Expressions" | none | run-c4 vocabulary | Rows 131 and 176 for the untyped lambdas; new here for the functional method as a value — the contrast is row 156, the `nat`-generic function that is *not* one. `explorations/run-c4/probes/vocabulary/FlatArrays2.fss` uses `exp`, `log`. Output: `(2) v.map[\RR64\](exp) = [0#3][ 2.718281828459045 7.38905609893065 20.085536923187668 ]`. Probe `explorations/run-c4/probes/vocabulary/v09_mapfn.fss`, in the parent of `11bf69c39`. full text: history, row 300 |
+
+### Row 307
+
+its citations written R-N by rewrite-row-citations.py
+
+| 307 | **the compiled checker refuses by name to infer a `bool`, `dim` or `unit` static parameter** | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/trait-parameters.tex`, "Bool Parameters"; `Specification/basic/inference.tex`, "Type Inference" | `ProjectFortress/compiler_tests/XXXNatBoolChecker.test` | ours (prelude probe) | siblings: 761, 763, 764. `makeInferenceArg` throws '… bool static parameter b is not supported by the type checker.' (`STypesUtil.scala:585-606` at `63e420a33`) at the declaration's parameter, not the call, hiding the component's other errors; `nat` and `int` ones are inferred. Walk does not unify a `bool` one. A size that `reflect` makes at run time runs compiled (F-129); a call that opens one is row 1173. full text: history, row 307 |
+
+### Row 311
+
+its citations written R-N by rewrite-row-citations.py
+
+| 311 | the type well-formedness checker walks synthesized overloading types in the kind environment of the reference site | FIXED | implementation gap (checker) | silent | `ProjectFortress/library_tests/EqualityRung1.test` | ours (ladder rung 1) | fixed 1bd8d3ad1 (ladder rung 1); full text: history, row 311 |
+
+### Row 315
+
+its citations written R-N by rewrite-row-citations.py
+
+| 315 | the code generator writes two closure classes under one name where two function expressions share a source position, and the compile dies with … | FIXED | implementation gap (codegen) | `basic/conversions-coercions.tex`, "Coercion Invocations" | `ProjectFortress/one_library_tests/OneLibraryConditionalReduction.test` | ladder rung 4 | fixed `5af98dbca`; the thunk of a conditional operator's right operand, or of a binding if's else part, and a reduction's outer closure shared the reduction's span; a later function expression at a span takes #2, #3; compiler_tests/ConditionalReductionCompiled.test runs the form under the prelude, a program's own conditional operator over a SUM, and compiler_tests/ArrowCoercionFnExprCompiled.test an arrow coercion's function expression around a function expression argument; full text: history, row 315 |
+
+### Row 364
+
+its citations written R-N by rewrite-row-citations.py
+
+| 364 | **walk infers a generic object's static argument from the argument's run-time class**: for `object Cell[\T extends Any\](v: T) end`, `Cell("s")` … | FIXED | implementation gap (walk) | `basic/expressions/literals.tex`, "Literals" (a string literal has type `String`); `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/LanguageTypeInstancesWalk.fss` | climb batch 3 rung S | fixed `12292add2`; full text: history, row 364 |
+
+### Row 366
+
+its citations written R-N by rewrite-row-citations.py
+
+| 366 | **a generic object with an `opr` static parameter cannot be instantiated on the compiled path**: for `object Op[\opr ODOT\]() end`, … | FIXED | implementation gap (codegen) | `Specification/basic/trait-parameters.tex`, "Operator Parameters" | `ProjectFortress/compiler_tests/OprParamOnlyObjectCompiled.test` | climb batch 3 rung S's skeptic | fixed `e0b8983db`; full text: history, row 366 |
+
+### Row 387
+
+its citations written R-N by rewrite-row-citations.py
+
+| 387 | under `walk`, a body whose return type is declared is not converted by coercion: `r(): Wide = NarrowOf(3)` returns the `NarrowOf`, and `r().big` ends the run with "Cannot find definition for method", where the compiled run converts and answers `3` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/conversions-coercions.tex`, "Principles of Coercion" | `ProjectFortress/tests/XXXCoercionReturnRungC.fss` | climb batch 4 rung C | siblings: 153. The team switched the interpreter's return check off: `if (true \|\| t.typeMatch(x)) return x;` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Simple_fcn.java:45` at c124c6b65), so a return converts nothing: `retR64(x: RR32): RR64 = x` answers `1.5 : RR32`. A numeral at a declared return type converts there (climb batch 29 rung N), so `ZZ`'s `zero` and `one` getters, whose bodies the numeral fold makes numerals, answer `ZZ` values (`ProjectFortress/tests/ZZOneGetterWalk.fss`). Workaround: write the value at the declared type (`1.0 headDim`). full text: history, row 387 |
+
+### Row 388
+
+its citations written R-N by rewrite-row-citations.py
+
+| 388 | on both paths, a generic function's parameter of a declared, non-generic type is not converted by coercion | FIXED | implementation gap (walk) | `basic/conversions-coercions.tex`, "Principles of Coercion" | `ProjectFortress/tests/CoercionGenericFnRungC.fss` | climb batch 4 rung C | fixed 8dc1a74d9 (climb batch N, rung I; the compiled half, `ProjectFortress/compiler_tests/CoercionGenericFnCompiledRungC.test`) and 041682188 (climb batch N, rung K; walk's half); full text: history, row 388 |
+
+### Row 389
+
+its citations written R-N by rewrite-row-citations.py
+
+| 389 | under `walk`, a generic trait's coercion is not applied: `f(x: WideG[\ZZ32\])` with a `NarrowGOf[\ZZ32\]` is refused | FIXED | implementation gap (walk) | `basic/conversions-coercions.tex`, "Coercion Declarations" | `ProjectFortress/tests/CoercionGenericTraitRungC.fss` | climb batch 4 rung C | fixed 041682188 (climb batch N, rung K), for a coercion whose static parameters are the trait's own; one with its own static parameter is row 513; full text: history, row 389 |
+
+### Row 390
+
+its citations written R-N by rewrite-row-citations.py
+
+| 390 | on the compiled path, an overloaded call that one declaration takes without coercion and another only by a value's coercion dies with … | FIXED | implementation gap (checker) | `basic/conversions-coercions.tex`, "Coercion Resolution" | `ProjectFortress/compiler_tests/CoercionAnyOverloadRungC.test` | climb batch 4 rung C | fixed `08860c527`; full text: history, row 390 |
+
+### Row 391
+
+its citations written R-N by rewrite-row-citations.py
+
+| 391 | on the compiled path, two overloads that one argument reaches only by coercion, neither more specific, compile, though the incompatibility and meet rules refuse them: `f(x: A)` and `f(x: B)`, with `A` and `B` excluding each other and both coercing from `N` | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Incompatibility Rule"; "Meet Rule" | none | climb batch 4 rung C | siblings: 392. Call-site half fixed `8dc1a74d9`: the call is refused, "Ambiguous coercion", and a numeral tie reads `ZZ32` (`XXXInferAmbiguousCoercion`, `InferNumeralTie`). Open: neither compiled `OverloadingChecker` (`scala_src/overloading/`, `scala_src/typechecker/`) reads a coercion, at c124c6b65. Other faces: `k(x: Wide, y: Narrow)` beside `k(x: Narrow, y: Wide)`; `g(z: T64)` beside `g(z: T128)`, both coercing from `T32`. No gated test: an expected-failure compile test is red while the compile succeeds (`tests/unit_tests/FileTests.java:394-410`). Probe `explorations/compile-ladder/rung-interp-coercion/probes/CompiledAmbiguous.fss`, removed by `ab067d9b6`. full text: history, row 391 |
+
+### Row 392
+
+its citations written R-N by rewrite-row-citations.py
+
+| 392 | on the compiled path, a type ascription coerces: `x = NarrowOf(1) typed Wide` compiles and `x` holds the coerced `WideOf`, where the specification excludes ascriptions from coercion and walk refuses, "The type of expression NarrowOf is not a subtype of Wide" | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/conversions-coercions.tex`, "Principles of Coercion"; `basic/expressions/type-annotation.tex`, "Type Ascription" | none | climb batch 4 rung C's skeptic | siblings: 391. The checker checks a `typed` subexpression against the ascribed type as an expected type (`scala_src/typechecker/impls/Misc.scala:684-686` at c124c6b65), and that check builds a coercion where the type is no subtype (`STypeChecker.scala:479-481`); `x.big` is `1` at 1 and 4 threads. No gated test: the answer is a static error, and an expected-failure compile test is red while the compile succeeds (`ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java:394-410`). Probe `explorations/compile-ladder/rung-interp-coercion/probes/skeptic/SkAscribe.fss`, removed by `ab067d9b6`. full text: history, row 392 |
+
+### Row 393
+
+its citations written R-N by rewrite-row-citations.py
+
+| 393 | a cycle of coercion declarations is accepted on both paths: with `P` declaring `coerce(x: Q)` and `Q` declaring `coerce(x: P)`, `fp(QOf(1))` and `fq(POf(2))` print 1 and 2, compiled and under walk | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/conversions-coercions.tex`, "Restrictions on Coercion Declarations" | none | climb batch 4 rung C's skeptic | The specification rejects such cycles statically. `bin/fortress compile` of `SkCycle` compiles, and `bin/fortress run SkCycle` prints `fp(QOf(1)) =  1` and `fq(POf(2)) =  2`; walk (`bin/fortress` of `SkCycle`) prints the same. The compiled checker, beside its coercion-overloading checks, does not check the extends-plus-coerce graph for cycles; walk has no checker. It owes an `XXX` compile test with `compile_err_contains`. Probe `explorations/compile-ladder/rung-interp-coercion/probes/skeptic/SkCycle.fss`, in the parent of `ab067d9b6`. full text: history, row 393 |
+
+### Row 394
+
+its citations written R-N by rewrite-row-citations.py
+
+| 394 | the specification's own ZZ32/ZZ64/ZZ128 coercion example is refused by both paths | FIXED | design limit (specification) | `basic/conversions-coercions.tex`, "Coercion Resolution" | `ProjectFortress/tests/CoercionMostSpecificRungC.fss` | climb batch 4 rung C's skeptic | fixed 581356f32 (climb batch 6.5, rung P); full text: history, row 394 |
+
+### Row 395
+
+its citations written R-N by rewrite-row-citations.py
+
+| 395 | under `walk`, an overloaded function's tuple-typed parameter, and an assignment to a tuple-typed field, are not converted by coercion: `over((NarrowOf(3), 4))` for `over(p: (Wide, ZZ32))` beside `over(s: String)` is "Failed to find any matching overload", where the compiled run converts | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/conversions-coercions.tex`, "Principles of Coercion"; "Coercions for Tuple and Arrow Types" | `ProjectFortress/tests/XXXCoercionTupleOverloadRungC.fss` | climb batch 4 rung C | siblings: 397, 511. `OverloadedFunction.bestMatchWithCoercion` (`interpreter/evaluator/values/OverloadedFunction.java:2311` at c124c6b65) asks `Coercions.coercionFor` (`values/Coercions.java:58`) for each position, and it finds only a trait's or object's lifted `coerce_` functions, so a tuple-typed position is never applicable with coercion; `Coercions.moreSpecific` (`:329`) has no tuple rule. A field's setter is an overloaded method, so `h.pair := (NarrowOf(10), 11)` for `var pair: (Wide, ZZ32)` fails the same way. A single function's, a local's, a top-level's and a field initialiser's tuple sites convert. full text: history, row 395 |
+
+### Row 396
+
+its citations written R-N by rewrite-row-citations.py
+
+| 396 | on the compiled path, a local mutable variable declared with a tuple type fails at class load: `var m: (Wide, ZZ32) = (WideOf(0), 0); m := (WideOf(4), … | FIXED | implementation gap (codegen) | `basic/variables.tex`, "Local Variable Declarations" | `ProjectFortress/compiler_tests/TupleLocalVarCompiled.test` | climb batch 4 rung C | fixed `e0b8983db`; full text: history, row 396 |
+
+### Row 397
+
+its citations written R-N by rewrite-row-citations.py
+
+| 397 | on the compiled path, an object's `var` field declared with a tuple type fails verification in its setter: `h.pair := (WideOf(10), 11)` for `var pair: … | FIXED | implementation gap (codegen) | `basic/objects.tex`, "Field Declarations"; `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/TupleVarFieldCompiled.test` | climb batch 4 rung C | fixed `06cd09470`; full text: history, row 397 |
+
+### Row 401
+
+its citations written R-N by rewrite-row-citations.py
+
+| 401 | a compiled generic call whose static arguments are inferred refuses a numeral argument for a parameter of declared type `ZZ32` | FIXED | implementation gap (checker) | `Specification/basic/conversions-coercions.tex`, "Principles of Coercion" | `ProjectFortress/compiler_tests/NatLitArgChecker.fss` | climb batch 4 rung N's skeptic | fixed 8dc1a74d9 (climb batch N, rung I); full text: history, row 401 |
+
+### Row 402
+
+its citations written R-N by rewrite-row-citations.py
+
+| 402 | the compiled checker's multiple instantiation exclusion covers type arguments only | FIXED | implementation gap (checker) | `Specification/basic/types-vals-vars.tex`, "Trait Types" | `ProjectFortress/compiler_tests/NatExcludeOverload.test` | climb batch 4 rung N's skeptic | fixed e893a3e00 (climb batch 5, rung Z); full text: history, row 402 |
+
+### Row 404
+
+its citations written R-N by rewrite-row-citations.py
+
+| 404 | **the compiled checker accepts declaration-site variance (`covariant`, `contravariant`) and neither path carries it to run time**: binding a `CImpl[\Dog\]` to `a: C[\Animal\]` under `trait C[\covariant S\]` type-checks and the compiled run dies with `IncompatibleClassChangeError`; walk refuses it | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/trait-parameters.tex`, "Where Clauses" | none | ours (S2 of batch 4's specification rung) | siblings: 850. A contravariant `D` bound the same way dies alike. Probe: `explorations/reviews/spec-refused-examples/probes/AltCovariantVariance.fss`, and its contravariant twin AltEveryContraObject beside it, read from the parent of `84aef6a4f`. The team's design: keywords `26718e298`, subtyping by variance `20a8febe9`, `Documentation/Specification/Prose/Language/types.tick:320-339`; the ten `compiler_tests/VarianceTest*` test the checker only. Workaround: widening functions (`Library/CovariantCollection.fss`). Fix: variance carried to run time on both paths, future work (P-62); design: `research/extracts/ParkPOPL2019-extract.md` sections 3 and 5. full text: history, row 404 |
+
+### Row 406
+
+its citations written R-N by rewrite-row-citations.py
+
+| 406 | the compiled checker's instantiation exclusion does not compare boolean arguments: `object F extends { Flag[\true\], Flag[\false\] }` with `trait Flag[\bool b\]` passes the checker and the compile dies in code generation, "Only emitting RTTI for types right now"; walk runs it | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/types-vals-vars.tex`, "Trait Types"; `Specification/basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/XXXBoolExtendsTwice.test` | climb batch 5 rung S's skeptic | siblings: 414, 768, 850. `checkP`'s `cP` counts as no exclusion for a pair of arguments that are neither types nor two literal sizes (`scala_src/types/TypeAnalyzer.scala:548-556` at 5657631793, "Todo: Handle bool args" at `:550`); code generation's `BoolArg` branch then falls to the throw at `compiler/codegen/CodeGen.java:6810-6832`. Fix: a `bool` case in `cP` beside the size case, minding that `pEqv(BoolArg, BoolArg)` answers `pTrue` for any two (`:384`), so the checker refuses the clause as it refuses two literal sizes (F-48); code generation then needs a decision for one boolean instantiation. full text: history, row 406 |
+
+### Row 408
+
+its citations written R-N by rewrite-row-citations.py
+
+| 408 | **a `ZZ32Vector` passed to a generic object's constructor fails at load on the compiled path** with `NoClassDefFoundError: FZZ32Vector$RTTIc` | NEGATIVE-VERIFIED | implementation gap (runtime) | `Specification/basic/objects.tex`, "Object Declarations" | `ProjectFortress/compiler_tests/XXXVecCtorLoad.test` | size cost probes; climb batch 5 rung Z's gather | The hand-written vector classes name their descriptor `RTTIv` (`ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FZZ32Vector.java:79-82`) while stamped code asks for `<class>$RTTIc` (`ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java:134-141`). No size is involved. Walk cannot run it: `ZZ32Vector` is the compiler library's. Fix: name the descriptor `RTTIc`, or have the loader ask the class for it. full text: history, row 408 |
+
+### Row 409
+
+its citations written R-N by rewrite-row-citations.py
+
+| 409 | every size descriptor hashed alike: the one `RTTI.hashCode` gave the seventeen sizes 0 to 16 one hash | FIXED | implementation gap (runtime) | silent | `ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/RTTIsizeJUTest.java` | the size cost probes | fixed e893a3e00 (climb batch 5, rung Z); test `testSeventeenSizesHashApart`; full text: history, row 409 |
+
+### Row 410
+
+its citations written R-N by rewrite-row-citations.py
+
+| 410 | the checker dropped a size parameter from a generic arrow | FIXED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "Principles of Overloading" | `ProjectFortress/compiler_tests/NatDispArmChecker.test` | the size probes | fixed 3f297441c (climb batch 4, rung N); full text: history, row 410 |
+
+### Row 412
+
+its citations written R-N by rewrite-row-citations.py
+
+| 412 | **the compile path gives every static parameter with an empty `extends` clause the bound `Object`, sizes included**, where the specification's … | FIXED | implementation gap (checker) | `Specification/basic/trait-parameters.tex`, "Type Parameters", "Nat and Int Parameters" | `ProjectFortress/compiler_tests/ImplicitBoundAny.test` | size probes; climb batch 5 rung Z's gather | fixed `1bc0a9083`; full text: history, row 412 |
+
+### Row 414
+
+its citations written R-N by rewrite-row-citations.py
+
+| 414 | **the declaration rule is not applied when an extended instantiation's argument is a static parameter**: `object O[\nat n\] extends { Vec[\n\], Vec[\3\] }` and the type twin with `Vt[\T\], Vt[\ZZ32\]` pass the compiled checker and die at load, `ClassFormatError` "Duplicate interface name" | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/XXXNatExtendsTwice.test` | climb batch 5 rung Z (D4) | siblings: 406, 489, 790. The extends check asks `definitelyExcludes` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala:297` at c124c6b65), which means "provably different" because overloading uses it, where the rule needs "not provably the same"; fix: a declaration-rule check of its own there. Walk runs both programs (row 371). With row 489's name capture, `079f54ea9` accepts by the same gap `trait Odd[\T\] extends { Full[\T\], Tag[\ZZ32, T\] }` over `trait Box[\T\] comprises { Full[\T\] }` and `Tag[\T, U\] extends Box[\T\]`; renamed `Odd[\V\]` it is refused. full text: history, row 414 |
+
+### Row 415
+
+its citations written R-N by rewrite-row-citations.py
+
+| 415 | RTTI serial numbers repeated when descriptors were made on two threads at once | FIXED | implementation gap (runtime) | `Specification/basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/RTTIsizeJUTest.java` | climb batch 5 rung Z (D5) | fixed e893a3e00 (climb batch 5, rung Z); test `testSizesMadeAtOnceHaveDistinctSerialNumbers`; full text: history, row 415 |
+
+### Row 416
+
+its citations written R-N by rewrite-row-citations.py
+
+| 416 | **walk's overloading check applies no instantiation exclusion**: it refuses `g(b: Tg[\3\])` beside `g(b: Tg[\4\])`, "first parameters b:[Tg[\4\]] and b:[Tg[\3\]] are unrelated", and refuses overloads on two traits extending `Tg[\3\]` and `Tg[\4\]`; the compiled run prints 3 and 4 | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/types-vals-vars.tex`, "Trait Types" | `ProjectFortress/tests/XXXNatSizeExclusionWalk.fss` | climb batch 5 rung Z | siblings: 97. Instantiation exclusion makes the pair valid. Walk refuses alike row 97's `Array[\RR64,ZZ32\]` beside `Array[\RR64,(ZZ32,ZZ32)\]`; the compiled checker accepts and dispatches `Tag[\ZZ32\]` beside `Tag[\String\]` (`explorations/compile-ladder/rung-exclusion-relax/REPORT.md`, "The three homes", item 5). The refusal is raised in `OverloadedFunction.java:589-604` at c124c6b65; by reading, `FType.excludesOther` (`FType.java:197-210`) has no case for two instances of one generic type. Generic pairs load (F-155). The refusal over `Range[\ZZ32\]` and `Range[\(ZZ32,ZZ32)\]` is why `checkSelection` is named by rank (`Library/RangeInternals.fss:125-172`; F-91). full text: history, row 416 |
+
+### Row 417
+
+its citations written R-N by rewrite-row-citations.py
+
+| 417 | the compiled run's first load of an instantiated closure class is not safe on two threads | FIXED | implementation gap (runtime) | `Specification/basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/compiler_tests/FirstLoadThreadsRungG.test` | climb batch 5 rung Z's skeptic (F3) | fixed fd5cb4864 (climb batch 6.5, rung G). Unchanged, by reading: a name whose load failed stays in `history`, and a later load of it returns null (`ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java:189-193` at 052a7c3fe); full text: history, row 417 |
+
+### Row 418
+
+its citations written R-N by rewrite-row-citations.py
+
+| 418 | walk reads a `nat` static argument as a signed 32-bit integer: `Box[\3000000000\]` fails with "Negative nats are unNATural: -1294967296" | FIXED | implementation gap (walk) | `Specification-1.0-frozen/basic/trait-parameters.tex:84-85`, "Nat and Int Parameters" | `ProjectFortress/tests/NatBigSizeWalk.fss` | climb batch 5 rung Z | fixed 413f36ac0 (climb batch 6.5b, rung E); full text: history, row 418 |
+
+### Row 419
+
+its citations written R-N by rewrite-row-citations.py
+
+| 419 | a parallel task in a generic declaration is not generic over its free static parameters, for a type as for a size | FIXED | implementation gap (codegen) | `Specification/basic/trait-parameters.tex`, "Static Parameters"; `Specification/basic/expressions/also.tex`, "Parallel Do Expressions" | `ProjectFortress/compiler_tests/NatRtTask.test` | climb batch 5 rung Z's repair round | fixed fd5cb4864 (climb batch 6.5, rung G); full text: history, row 419 |
+
+### Row 420
+
+its citations written R-N by rewrite-row-citations.py
+
+| 420 | a generic method of a generic object that constructs instances over both the object's and its own static parameter fails compiled | FIXED | implementation gap (codegen) | `Specification/basic/trait-parameters.tex`, "Static Parameters" | `ProjectFortress/compiler_tests/NatRtMethBoth.fss` | climb batch 5 rung Z's repair round | fixed fd5cb4864 (climb batch 6.5, rung G); full text: history, row 420 |
+
+### Row 424
+
+its citations written R-N by rewrite-row-citations.py
+
+| 424 | under walk, a type parameter whose bound mentions itself and that nothing at a call fixes erased to BottomType, so an unwritten clause form, SUM[j <- 0#4] j, died at its first element | FIXED | implementation gap (walk) | `Specification/basic/expressions/reductions.tex`, "Summations and Other Reduction Expressions" | `ProjectFortress/tests/UnwrittenReductionWalk.fss` | ours (sum-replacement judgement) | fixed `369982d85`; the F-bounded half; a big operator's plain-bounded static parameters stay at `BottomType` by decision D2 (PLAN, "Decision D2 of climb batch 9's rung W"); full text: history, row 424 |
+
+### Row 425
+
+its citations written R-N by rewrite-row-citations.py
+
+| 425 | the compiled checker fixes a generic big operator's static parameter in an unwritten clause form by its bound or the expected type only, never from the clauses; its corrected text is row 731 | DUPLICATE | implementation gap (checker) | `Specification/advanced/parallelism-locality/defining-generators.tex`, "Simple Desugaring of Expressions with Generators" | `ProjectFortress/compiler_tests/InferBigOperatorUnwritten.fss` | ours (sum-replacement judgement) | duplicate of row 731; full text: history, row 425 |
+
+### Row 432
+
+its citations written R-N by rewrite-row-citations.py
+
+| 432 | **under `walk`, a bare big operator over a list literal of numerals is refused**: `SUM <\|1, 2, 3\|>`, `PROD <\|1, 2, 3\|>`, `SUM <\|1.5, 2.5\|>` and … | FIXED | implementation gap (walk) | silent | `ProjectFortress/tests/LanguageTypeInstancesWalk.fss` | climb batch 6 rung F | fixed `12292add2`; full text: history, row 432 |
+
+### Row 447
+
+its citations written R-N by rewrite-row-citations.py
+
+| 447 | a type parameter that only a function's return type mentions, with nothing at the call to fix it, is bound to `BottomType` by the compiled checker | FIXED | implementation gap (checker) | `Specification/basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/compiler_tests/InferResultOnlyOverloaded.fss` | climb batch 6 rung R and its skeptic | fixed f3032eed8 (climb batch 8, rung I), with `InferResultOnlyCoerced`; row 505, its duplicate, measured the two branches before the fix, with no expected type `f[\T extends Any\]()` refused 'without context' and any written bound accepted at `BottomType`, and `c1(): ZZ32 = fAny()` failing JVM verification, now tested by `InferResultOnlyAny`; full text: history, row 447 |
+
+### Row 455
+
+its citations written R-N by rewrite-row-citations.py
+
+| 455 | **the compiled checker drops the expected type at an enclosing call's argument and at a loose juxtaposition**, so a declared type never fixes a static … | FIXED | implementation gap (checker) | `Specification/basic/expressions/var-ref.tex`, "Identifier References"; `Specification/basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/compiler_tests/InferCallArgumentContext.test` | ours (the coordinator's numerics plan) | fixed `0856f3e6a`; the argument faces repaired by climb batch 14 rung A's argument retry (`impls/Functionals.scala`, `retypedApplication`); walk's side is row 705; full text: history, row 455 |
+
+### Row 464
+
+its citations written R-N by rewrite-row-citations.py
+
+| 464 | **`ProjectFortress/demos/mg.fss:20` passes its constructor field `I`, the value `0` or a three-argument function, to `fill`**, so a function argument … | FIXED | library bug (tests) | `advanced/parallelism-locality/arrays-distributed.tex`, "Distributed Arrays" (`fill` initializes with a value of the element type; `tabulate` calls a function) | none | climb batch 7 rung A | fixed `5e60e356a`; the demos run in no suite; with a typecase on I choosing tabulate or fill (mg.fss:20-23) and asFloat in its two timing lines (:162, :170), mg runs to its end under walk, 'L2 Norm is 0.0' (compile-ladder/rung-team-demos/REPORT.md section 3), and on the merged tree; full text: history, row 464 |
+
+### Row 470
+
+its citations written R-N by rewrite-row-citations.py
+
+| 470 | the compiled checker does not check a static argument written at a top-level function call against its parameter's bound: it accepts `n[\String\]("d")` for `n[\T extends Number\](s: String): T` and `k[\(ZZ32, ZZ32)\]((1, 2))` for `k[\T extends Object\](x: T)`; walk accepts them too | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification-1.0-frozen/appendices/calculi/basic/static.tex:190-201`, "Static Semantics" (rule T-Invk, the premise at `:195`) | none | climb batch 7 rung B | A dotted call checks it (`staticInstantiationForApp`, `ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:729-741`, at d4d454f9d; F-70). A top-level call takes `staticInstantiation` (`scala_src/typechecker/impls/Functionals.scala:1774`), which matches kinds only (`STypesUtil.scala:782-801`), so a `where` constraint goes unchecked too (F-250). The bound is checked where the argument is inferred and in a type. So `id[\(ZZ32,ZZ32)\]` and `id[\ZZ32->ZZ32\]` for `id[\T extends Object\](x: T)` compile and run (`explorations/perf-probes/bound-any-compiled/REPORT.md`). No gated test can hold it (F-70). full text: history, row 470 |
+
+### Row 471
+
+its citations written R-N by rewrite-row-citations.py
+
+| 471 | under walk, an argument whose type is a tuple, `()` or an arrow, at a parameter typed by a type variable bounded by `Object`, stops the program with an `InterpreterBug`, not a type error: `k((1, 2))` for `k[\T extends Object\](x: T): T` gives "** bug! Meet((ZZ32,ZZ32), Object) not a singleton: []" | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification-1.0-frozen/basic/types-vals-vars.tex:135-136`, "Relationships between Types" | none | climb batch 7 rung B | `k(())` gives "Meet((), Object)", an arrow "Meet(ZZ32->BOTTOM, Object)". The `Index` bound stops too, at an argument that is no `Index`: `ident((1, "a"))` for `ident[\I extends Index\](x: I): I` gives 'Meet((ZZ32,String), Index)', `ident("a")` 'Meet(String, Index)', `ident(())` 'Meet((), Index)'. Walk installs a written bound as an upper bound before it unifies the arguments (`abm.meetPut`, `EvaluatorBase.java:585`, `:989`, at 5657631793), so `TypeLatticeOps.java:42` finds the meet empty. The verdict is right, since a tuple, `()` or an arrow is no `Object`; the message is an internal bug's, as row 184's. The specification does not say how a run reports it. full text: history, row 471 |
+
+### Row 484
+
+its citations written R-N by rewrite-row-citations.py
+
+| 484 | under `walk`, an `NN32` operator with a numeral answers a `ZZ64`, not the `NN32` the specification gives: `u + 1`, `u MAX 1` and `u MAXNUM 1` for an … | FIXED | implementation gap (walk) | `basic/conversions-coercions.tex`, "Coercion Resolution" | `ProjectFortress/tests/NumeralWithNN32.fss` | climb batch 7R rung U | fixed `3de571bac`; full text: history, row 484 |
+
+### Row 486
+
+its citations written R-N by rewrite-row-citations.py
+
+| 486 | the compiled checker accepts `u: NN32 = n` for a `nat n`, and the run answers 3, where P-173 makes a `nat` parameter used as a value a `ZZ32`, from … | FIXED | implementation gap (checker) | `Specification-1.0-frozen/basic/trait-parameters.tex:83-86`, "Nat and Int Parameters" | `ProjectFortress/compiler_tests/NatValueZZ32Compiled.test` | climb batch 7R rung U | fixed `53a6074ed`; also XXXNatValueNN32Refused.test and tests/NatValueZZ32Walk.fss; full text: history, row 486 |
+
+### Row 504
+
+its citations written R-N by rewrite-row-citations.py
+
+| 504 | a compiled `op(z, w)` (`ZZ32`, `ZZ64`) runs `op[\T extends Number\](a: T, b: T)` at the union `OR(ZZ32,ZZ64)` beside a plain `op(a: ZZ64, b: ZZ64)` | FIXED | implementation gap (checker) | `Specification/basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/compiler_tests/InferO2Z64.fss` | the conversion judgement; climb batch N rung I | fixed 8dc1a74d9 (climb batch N, rung I); with a written static argument the paths differ, the specification silent: walk runs `op[\ZZ64\](z, w)` at the generic's instance and the compiled run `plain64` (`ProjectFortress/tests/DispatchWrittenStaticArgWalk.fss`); full text: history, row 504 |
+
+### Row 505
+
+its citations written R-N by rewrite-row-citations.py
+
+| 505 | the compiled checker's solver treats a type parameter that only the result mentions two ways by its bound | DUPLICATE | implementation gap (checker) | `Specification/basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/compiler_tests/InferResultOnlyAny.fss` | batch 6b-7 conformance review; climb batch N rung I | duplicate of row 447; full text: history, row 505 |
+
+### Row 506
+
+its citations written R-N by rewrite-row-citations.py
+
+| 506 | **the compiled checker's coercion attempt tries at most 64 combinations of the types it chooses for a generic's lone type parameters, and refuses a call beyond them**: `g4(z, z, z, z, z)` for a `ZZ32` `z` with `g4[\A, B, C, D\](a: A, b: B, c: C, d: D, m: ZZ64)` is refused | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/conversions-coercions.tex`, "Applicability with Coercion" | `ProjectFortress/compiler_tests/XXXInferComboCap.fss` | climb batch N rung I | siblings: 507. The cap is `combos.size > 64` (`scala_src/typechecker/impls/Functionals.scala:394` at fa13e6383c). A lone parameter that numerals alone fix takes their default, its one choice, so `g3(1, 2, 3, 4)` is accepted. A `ZZ32` argument has four choices on the prelude (none, `ZZ32`, `ZZ64`, `ZZ`), so three such parameters make 64 and pass, and four make 256. The choices of independent lone parameters could be made one parameter at a time, except that the expected type couples them (`context` in `constraint`). Workaround: write the static arguments. full text: history, row 506 |
+
+### Row 507
+
+its citations written R-N by rewrite-row-citations.py
+
+| 507 | **the compiled checker's coercion attempt refuses any call with an untyped function argument**: `appl(bS, fn x => x, 3)` with `appl[\T\](b: BoxT[\T\], f: ZZ32 -> ZZ32, m: ZZ64)` is refused, while the typed `fn (x: ZZ32): ZZ32 => x` is accepted | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/conversions-coercions.tex`, "Principles of Coercion"; "Applicability with Coercion" | `ProjectFortress/compiler_tests/XXXInferLambdaArg.fss` | climb batch N rung I | siblings: 506. The shape of row 401 (closed) with a function argument. `checkApplicableWithCoercion` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:296`) returns not applicable for any untyped function argument (`:305`, `args.exists(_.isRight)`); the argument-inference loop of `checkApplicableWithInference` (`:181`) does not run inside it. Workaround: type the function's parameter. full text: history, row 507 |
+
+### Row 508
+
+its citations written R-N by rewrite-row-citations.py
+
+| 508 | the compiled checker tries a call first under the expected type, so a generic that fits the arguments but whose result the context refuses is left out | FIXED | implementation gap (checker) | `Specification/basic/conversions-coercions.tex`, "Coercion Resolution" | `ProjectFortress/compiler_tests/InferContextKeepsFit.fss` | climb batch N rung I's second skeptic | fixed f3032eed8 (climb batch 8, rung I), with `ExpectedTypeChoice` and `ExpectedTypeFnChoice` for the operator, method and numeric `f(x)` faces; full text: history, row 508 |
+
+### Row 509
+
+its citations written R-N by rewrite-row-citations.py
+
+| 509 | where a static type is wider than its value, the compiled run and `walk` run one generic body at different instances: `op(n, m)`, with `n: Number` holding a `ZZ32` and `m: Number` a `ZZ64`, is `op generic[ ZZ32 , ZZ64 ]` compiled and `op generic[ZZ64,ZZ64]` under `walk` | NEGATIVE-VERIFIED | deliberate (walk) | silent | none | climb batch N rung K | Walk promotes from run-time types (P-59); the specification resolves coercion statically ("Coercion Resolution") and is silent on walk. With concrete static types, as microGPT's, the paths agree. For an argument typed `Any` the compiled run takes the plain `op(a: Any, b: Any)` and walk the generic `op[\T extends Number\]`: the compiled dispatcher joins two run-time types only when one is a subtype of the other (`joinStackNoUnion`, `ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java:1887-1906` at c124c6b65). Programs `explorations/reviews/option-2-soundness/O2Wide.fss` and `O2Lone` beside it, in the parent of `84aef6a4f`. full text: history, row 509 |
+
+### Row 510
+
+its citations written R-N by rewrite-row-citations.py
+
+| 510 | under `walk`, a typed binding does not fix a static argument that only a call's result mentions: `a: BoxK[\ZZ64\] = wrapK(3)` is refused, 'RHS expression type BoxK[\ZZ32\] is not assignable to LHS type BoxK[\ZZ64\]', and a method's `a: BoxT[\ZZ64\] = Fac.mk()` takes `BoxT[\Any\]` | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/expressions/var-ref.tex`, "Identifier References"; `Specification/basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/XXXInferExpectedTypeRungK.fss` | climb batch N rung K | siblings: 705, 706. `i: ZZ64 = idK(3)` answers `3 : ZZ64`, since the binding converts a result that is the type parameter itself, and no coercion converts a `BoxK[\ZZ32\]` (F-55). The method form is `XXXExpectedTypeFixRungT`, which also asserts an assignment and a field declaration. A clause form takes the binding's declared type (F-228); a generic call does not. The compiled checker fixes `T = ZZ64`. Repair: pass the declared type into the call's inference (`LHSEvaluator`, `BuildEnvironments`); whether before the switch-over (P-12) is the curator's. Workaround: `wrapK[\ZZ64\](3)`. full text: history, row 510 |
+
+### Row 511
+
+its citations written R-N by rewrite-row-citations.py
+
+| 511 | under `walk`, a generic call over mixed widths through a varargs parameter `T...` or a tuple parameter `(T, T)` is not promoted: `varS[\T\](xs: T...)` with a `ZZ32` and a `ZZ64`, and `tupS[\T\](p: (T, T))` with `(z, w)`, run at the join, unconverted | NEGATIVE-VERIFIED | implementation gap (walk) | the varargs shape: `Specification/basic-lib/basic-integers.tex`, "Integers"; the tuple shape silent | `ProjectFortress/tests/XXXInferVarargsRungK.fss` | climb batch N rung K's skeptic | siblings: 395. The first pass unifies a varargs argument, and a tuple type holding `T`, unpromoted (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java:606-610`, `:634-637`, at d4d454f9d). A lone `T` over tuples of mixed widths stays at the join too (`firstR(a: T, b: T)` with `((z, z), (w, w))`): `Coercions.coercionTargets` finds no coercion of a tuple (`values/Coercions.java:199-219`). So the pair order refuses mixed numbers at a position, `(1,2) < (1,2.5)` (`TupleOrderMixedRefused`). Compiled, the varargs program is refused, 'No such method T._[_]', and the tuple runs at the join. Workaround: `varR[\ZZ64\](z, w)`. full text: history, row 511 |
+
+### Row 512
+
+its citations written R-N by rewrite-row-citations.py
+
+| 512 | a generic call whose lone type parameter is inferred as the union of three types dies compiled, `NoSuchMethodError: ... Union$RTTIc.factory` | FIXED | implementation gap (codegen) | `Specification/basic/overloading.tex`, "Applicability to Named Functional Calls" | `ProjectFortress/compiler_tests/InferLoneBoundThree.fss` | ours (climb batch N, rung K's skeptic) | fixed f3032eed8 (climb batch 8, rung I), the lone parameter instantiated at its bound; the number shapes (`triS`) were not re-measured; full text: history, row 512 |
+
+### Row 513
+
+its citations written R-N by rewrite-row-citations.py
+
+| 513 | under `walk`, a generic trait's coercion that declares its own static parameter is not applied, unless it is a numeral coercion: `fR(x: WideR[\ZZ32\])` with a `TagROf[\String\]`, where `trait WideR[\T\]` declares `coerce[\S\](x: TagR[\S\])`, is refused, "Unification error"; the compiled run converts | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/conversions-coercions.tex`, "Coercion Declarations" | `ProjectFortress/tests/XXXCoercionOwnStaticRungK.fss` | climb batch N rung K's second skeptic | siblings: 389. The lifted coercion's static parameters are the trait's followed by its own (`ProjectFortress/src/com/sun/fortress/compiler/desugarer/CoercionLifter.scala:151-153`); `Coercions.genericCoercionFor` skips one whose static parameters outnumber the target's, so `coercionFor` infers from the value alone and fails. A coercion generic over a numeral's four numbers, as `Gen[\T\]`'s, walk applies through `Coercions.numeralCoercions` with the four numbers bound as values (`tests/NumeralGenericOwnTypeWalk.fss`). The checker fixes the leading ones from the target's arguments, the rest from the value. |
+
+### Row 515
+
+its citations written R-N by rewrite-row-citations.py
+
+| 515 | the compiled checker refuses a generic call whose lone type parameter's arguments have no narrowest named type when another argument needs a coercion | FIXED | implementation gap (checker) | `Specification/basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/compiler_tests/InferUnionCoercedArg.fss` | climb batch N's gather | fixed f3032eed8 (climb batch 8, rung I); full text: history, row 515 |
+
+### Row 516
+
+its citations written R-N by rewrite-row-citations.py
+
+| 516 | the inference chapter gives a lone type parameter with no narrowest candidate the union of its arguments' types; both paths take a written bound | FIXED | implementation gap (checker) | `Specification/basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/InferLoneUnboundedWalk.fss` | climb batch N's gather | fixed 669b77d03 (climb batch 9, rung W), the compiled half f3032eed8 (climb batch 8, rung I) with `ProjectFortress/compiler_tests/InferLoneUnbounded.fss`; full text: history, row 516 |
+
+### Row 517
+
+its citations written R-N by rewrite-row-citations.py
+
+| 517 | under `walk`, `MAXNUM` and `MINNUM` over the integer types stop the run with "Ambiguous coercion" once a conversion is needed | FIXED | library gap vs spec (library) | `basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/tests/IntegerMaxNumMinNum.fss` | climb batch N rung M's skeptic | fixed 9d2e4c856 (climb batch 8, rung Q); full text: history, row 517 |
+
+### Row 518
+
+its citations written R-N by rewrite-row-citations.py
+
+| 518 | the compiled checker refuses a generic call whose argument is an instance at a union type, where the argument fixes the type parameter it mentions | FIXED | implementation gap (checker) | `Specification/basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/compiler_tests/InferUnionInstanceArg.fss` | climb batch N's judge's repair | fixed f3032eed8 (climb batch 8, rung I), which builds no union instance for a lone parameter; the mechanism, a union on the right taken before the inference-variable cases (`ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:152-162` before `:166-169` at 052a7c3fe), is unchanged, reached by an argument whose own static type is a union; full text: history, row 518 |
+
+### Row 527
+
+its citations written R-N by rewrite-row-citations.py
+
+| 527 | under walk an array of a static size from 2^31 to 2^32-1 stops at its store's factory, where no catch sees it: `array1[\ZZ32, 3000000000\](7)` ends with 'Closure/Constructor for makeJavaArrayStore parameter 1 (n:ZZ32) got type ZZ64' at `NativeArray.fss:16` | NEGATIVE-VERIFIED | implementation gap (prelude) | silent | none | climb batch 6.5b rung E | Such a size is a `ZZ64` value (row 418), and `PrimitiveArray`'s field passes `s0` to `makeJavaArrayStore(n: ZZ32)` (`ProjectFortress/LibraryBuiltin/NativeArray.fss:16`, at fe19fdad), which takes no `ZZ64`; `PrimImmutableArray` and `PrimImmutableRR64Array` likewise (`:28`, `:38`). Fix: refuse a size above 2147483647 with a Fortress error naming it, the refusal P-40 places with the array design. No gated test can tell such a stop from a refusal. Probe `explorations/compile-ladder/rung-size-range/probes/skeptic/SkArraySize.fss`, in the parent of `ab067d9b6`. full text: history, row 527 |
+
+### Row 533
+
+its citations written R-N by rewrite-row-citations.py
+
+| 533 | the compiled checker refuses the model's numeral powers as an ambiguous coercion, and a refused power ends the check of its block: `10.0^(-5)` … | FIXED | implementation gap (checker) | `basic/conversions-coercions.tex`, "Coercion Resolution" | none | array-design-ways review | fixed `5ad4a9957`; the distance stage's driver at 317d0ced9 (setting compile, the one library) checks a probe component of 10.0^(-5), -(10.0^10) and 0.85^t at t: ZZ32 with 0 errors: no ambiguous coercion; no compiled test of the three powers yet; full text: history, row 533 |
+
+### Row 535
+
+its citations written R-N by rewrite-row-citations.py
+
+| 535 | the compiled checker's union for a lone type parameter reaches code generation; the run fails verification when the union lists a closed trait's types | FIXED | implementation gap (checker) | `Specification/basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/compiler_tests/InferLoneUnionClosedTrait.test` | climb batch 7b rung S's skeptic | fixed f3032eed8 (climb batch 8, rung I); since `0856f3e6a` (climb batch 14) `k(pk0(Tri, Sq))` compiles and answers `BoxT[Fig]`, which the promoted test asserts; full text: history, row 535 |
+
+### Row 540
+
+its citations written R-N by rewrite-row-citations.py
+
+| 540 | a method call on the result of a call typed by the intersection of its candidates' return types crashes `fortress compile` with a … | FIXED | implementation gap (codegen) | `advanced/overloading.tex`, "Coercion and Overloading Resolution" | `ProjectFortress/compiler_tests/CoverageReturnMethodCall.test` | climb batch 7b rung C, its skeptic | fixed `e501de7a1`; the receiver is cast to the conjunct that has the checker's chosen declaration, the most specific where several do (`CodeGen.intersectionMethodOwner`); a generic method on such a value, and a method on a typecase binder typed by an intersection, the shape of the library's `__filter` (`compiler_tests/TypecaseBinderMethodCall.test`), compile and run too; full text: history, row 540 |
+
+### Row 541
+
+its citations written R-N by rewrite-row-citations.py
+
+| 541 | generic inference on an argument whose static type is an intersection binds the type parameter to one conjunct | FIXED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/compiler_tests/CoverageReturnInferred.test` | climb batch 7b rung C, its skeptic | fixed f3032eed8 (climb batch 8, rung I); its run is row 559; full text: history, row 541 |
+
+### Row 543
+
+its citations written R-N by rewrite-row-citations.py
+
+| 543 | in a family the compiled checker accepts by coverage, a call whose argument's static type sits between two closed traits is typed by its first minimal … | FIXED | deliberate (checker) | `advanced/overloading.tex`, "Coercion and Overloading Resolution" | `ProjectFortress/compiler_tests/CoverageReturnGenericFamily.test` | climb batch 7b rung C, its skeptic | fixed `da5f70777`; full text: history, row 543 |
+
+### Row 555
+
+its citations written R-N by rewrite-row-citations.py
+
+| 555 | under walk, a call to a generic function whose lone type parameter is fixed by arguments whose types share two or more unrelated minimal supertypes fails when the parameter's bound mentions itself, as `T extends Cmp[\T\]` does: the arguments' join is `Any`, which fails the bound | CONTESTED | implementation gap (walk) | `basic/inference.tex`, "The Static Arguments of a Call" | none | climb batch 7b rung L | siblings: 589, 591. With `trait Red extends { Fruit, Cmp[\Red\] }`, `trait Round extends { Fruit, Cmp[\Round\] }`, `object Apple extends { Red, Round }` and `Cherry` alike, `fF[\T extends Cmp[\T\]\](a: T, b: T)` called `fF(Apple, Cherry)` under walk at c124c6b65 stops rc=1: 'Cannot unify Any(...FTypeTop) with Cmp[\T\](...TraitType) abm=T=(Any,Any)' (`RpFJoin`, `explorations/compile-ladder/rung-walk-instance/REPORT.md` section 12). `Apple` extends two instantiations of `Cmp`, which Fortress forbids and walk does not refuse at load; a legal form of the claim is not written. The specification does not settle an F-bounded parameter (the report's P1, unanswered). full text: history, row 555 |
+
+### Row 559
+
+its citations written R-N by rewrite-row-citations.py
+
+| 559 | on the compiled path, a generic declaration instantiated at an intersection type dies loading its instance, 'Unable to read serialized data for Intersection??', and the checker gives such an instance by four routes | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/inference.tex`, "The Static Arguments of a Call"; `basic/types-vals-vars.tex`, "Intersection and Union Types" | `ProjectFortress/compiler_tests/XXXCoverageReturnInferred.test` | climb batch 8 rung I, its skeptic | siblings: 448, 616. No run-time class for an intersection type; each ends at `InstantiatingClassloader.java:2519` at c124c6b65 (`xlationForGeneric`). Route 1, an intersection argument fixes a bare type parameter: `pass[\X\](x: X): X` on `choose(m)` (`CoverageReturnInferred.test` gates the link). Route 2, an unfixed parameter takes the meet of its bound and an unrelated expected trait: `mk[\T extends A\](): T`, `g(): B = mk()` (`XXXInferBoundMeetsExpectedTrait.test`). Route 3, an overloaded function passed to `idy[\X\]`. Route 4, a function expression so typed, `fn () => choose(m)`, as its closure is made (`XXXIntersectionClosureResult.test`). Walk runs all four. full text: history, row 559 |
+
+### Row 560
+
+its citations written R-N by rewrite-row-citations.py
+
+| 560 | **where the compiled checker passes no expected type, a `fail`-like call whose result-only type parameter nothing fixes takes its bound `Any`, a type … | FIXED | implementation gap (checker) | silent | `ProjectFortress/compiler_tests/InferResultOnlyIfWithoutElse.test` | climb batch 8 rung I | fixed `27cb9e93b`; Climb batch 11 rung E (`587ce436d`): the four contexts give their expected types, and 12 of the 13 sites clear, gated by `InferResultOnlyIfWithoutElse`, `InferResultOnlyAfterLocalDecl`, `InferResultOnlyTypecaseBranch` and `InferLooseJuxtContext`. The thirteenth, `Library/String.fss:431`, is a `typecase` that ends a `label`'s body: row 642.; full text: history, row 560 |
+
+### Row 575
+
+its citations written R-N by rewrite-row-citations.py
+
+| 575 | `RR64`'s `coerce(x: NN32)`, which P-75 decides and the tree lacks, conflicts with P-74's rule: with it, every operator that both `RR64` and `ZZ64` declare is ambiguous for an `NN32` with a `ZZ32`, on both paths, where P-74 gives `ZZ64` | CONTESTED | design limit (library) | `basic/conversions-coercions.tex`, "Coercion Resolution"; `basic/inference.tex`, "A Numeral Whose Conversions Tie" | none | climb batch 8 rung Q | Neither `ZZ64` nor `RR64` coerces into the other, so neither is more specific, and a non-numeral tie is a static error. Measured with the coercion on a copy of the library (`explorations/compile-ladder/rung-numeral-library/REPORT.md`, section 8): under walk 5 of the 18 interpreter tests that use `NN32` go red, `UnsignedTest.fss:51`, `fib13.fss:17`, `IntegerMinMaxRungM.fss:59`, `InferCoercionRungK` and `IntegerOrderNumerals`; the checker refuses `z + u` and `u MAX z`. The ways to build it and their costs are in that section; P-75 leaves the way to the curator. The specification still says the conversion is explicit ("Principles of Coercion", the callout). full text: history, row 575 |
+
+### Row 587
+
+its citations written R-N by rewrite-row-citations.py
+
+| 587 | under walk, a function expression that declares no return type has a `BOTTOM` result type, so a type parameter that only its result fixes is instantiated at `BottomType`: `thunk[\T\](g: () -> T)` given `fn () => Apple` is a `BoxU[\BOTTOM\]`, compiled a `BoxU[Apple]` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/inference.tex`, "The Static Arguments of a Call"; `basic/types-vals-vars.tex`, "Special Types", "Arrow Types"; `basic/expressions/function.tex`, "Function Expressions" | `ProjectFortress/tests/XXXInferUntypedLambdaResultWalk.fss` | climb batch 9 rung W | `thunkF[\T extends Fruit\](fn () => Apple)` is at `BOTTOM` too under walk and a `BoxU[Apple]` compiled. Walk prints such a function's type as `()->BOTTOM`. The function returns an `Apple`, so the instance is a supertype of `Apple`, never `BottomType`; which supertype the specification leaves open, since it does not yet describe the inference of an elided return type, so the test asserts only a supertype of `Apple`. Workaround: declare the return type (`fn (): Apple => Apple` gives `BoxU[\Apple\]`) or write the static argument. full text: history, row 587 |
+
+### Row 588
+
+its citations written R-N by rewrite-row-citations.py
+
+| 588 | under walk, a type parameter that an argument bounds only from above, as `g: T -> ZZ32` bounds `T`, is instantiated at `BottomType` | FIXED | implementation gap (walk) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/InferContravariantWalk.fss` | climb batch 9 rung W | fixed 833420ce4 (climb batch 10, rung W); left open in rows 591, 612 and 616; full text: history, row 588 |
+
+### Row 592
+
+its citations written R-N by rewrite-row-citations.py
+
+| 592 | under walk, a type parameter that only another fixed parameter's bound mentions takes that parameter's instance, not its own bound: `ap[\T, A extends T\](a: A): BoxU[\T\]` called `ap(Apple)` is a `BoxU[\Apple\]` under walk and a `BoxU[Any]` compiled | NEGATIVE-VERIFIED | deliberate (walk) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/XXXInferThroughBoundWalk.fss` | climb batch 9 rung W, its skeptic | `apF[\T extends Fruit, A extends T\](Apple)` is a `BoxU[\Apple\]` under walk and a `BoxU[Fruit]` compiled. `fixedThroughBounds` counts `T` as fixed (`interpreter/evaluator/EvaluatorBase.java:458-473` at c124c6b65), and the recheck unifies `A`'s instance with its bound `T` (`:699-703`, `:1024-1043`). A deliberate departure from P-48 (F-141): `APPCOV[\T, A extends T, B extends T\]` (`Library/CovariantCollection.fss:30`) builds its result at `T`, at `Any`, and the tests `tests/booleanGuard.fss` and `tests/RangePrototype.fss` then fail; walk has no expected type. Open for the curator: whether walk moves once it has one. full text: history, row 592 |
+
+### Row 593
+
+its citations written R-N by rewrite-row-citations.py
+
+| 593 | the compiled checker instantiates a lone type parameter at its declared bound when the bound of another type parameter mentions it | FIXED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/compiler_tests/InferDependentBound.test` | climb batch 9 rung W, its skeptic | fixed aa07efb31 (climb batch 10, rung C); full text: history, row 593 |
+
+### Row 612
+
+its citations written R-N by rewrite-row-citations.py
+
+| 612 | under walk, a type parameter that an argument bounds only from above, and whose bound mentions another static parameter, keeps `BottomType`: `coS[\S, T extends S\](g: T -> ZZ32, s: S)` given `fn (x: ZZ32): ZZ32 => x` and a `ZZ32` gives `BoxU[\BOTTOM\]` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/XXXInferAboveBoundMentionsParamWalk.fss` | climb batch 10 rung W | siblings: 591. Such a parameter is in `rechecks`, so `instanceOf` does not give it its bound (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java:375` at c124c6b65), and its last loop (`:397-399`) does not meet `boundAtInstances` with the interval's upper end. Workaround: write the static arguments, `coS[\ZZ32, ZZ32\]`. full text: history, row 612 |
+
+### Row 613
+
+its citations written R-N by rewrite-row-citations.py
+
+| 613 | under walk, a lone type parameter whose bound mentions another static parameter takes the arguments' narrowest named common supertype: `loneS`/`loneT[\S, T extends S\](a: T, b: T, s: S)` give `Fruit` for `S` and `T` over `Apple, Pear, Pear`, and `Any` for both over `Apple, Cherry, Apple` | POSITIVE-VERIFIED | — | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/InferLoneBoundMentionsParamWalk.fss` | climb batch 9 rung W's second skeptic; batch 10 rung W | The test pins today's behaviour (D5's reach). The chapter does not say whether a call's type parameters are solved jointly: its items give `S` the type of `s` alone, `Pear`, and then `T` has no instance over `Apple`. Open for the curator (PLAN, "Climb batch 9, listed for his review", D5's reach). full text: history, row 613 |
+
+### Row 616
+
+its citations written R-N by rewrite-row-citations.py
+
+| 616 | under walk, a call fails when its function arguments place on a type parameter bounded only from above two upper bounds that walk cannot meet: `ap2[\T\](g: T -> ZZ32, h: T -> ZZ32)` given `fn (x: Red)` and `fn (x: Round)` stops with a unification error | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/XXXInferAboveTwoBoundsWalk.fss` | climb batch 10 rung W, its skeptic | siblings: 591. The error: 'Cannot unify Round->ZZ32(...) with T->FortressLibrary.ZZ32(...) abm=T=(BOTTOM,Red)'. The specification gives the intersection of the upper bounds, `Red` ∩ `Round`; walk has no intersection type (row 591). Compiled, the instance dies loading 'Intersection??' (row 559). The box in `Specification/basic/inference.tex` and Appendix I's entry "The inference of a call's static arguments" name the case. full text: history, row 616 |
+
+### Row 642
+
+its citations written R-N by rewrite-row-citations.py
+
+| 642 | the compiled checker gives the body of a `label` expression no expected type, so a call that ends the body and whose type parameter only its result … | FIXED | implementation gap (checker) | `basic/expressions/label.tex`, "Label and Exit"; `basic/inference.tex`, "A Numeral Whose Conversions Tie" | `ProjectFortress/compiler_tests/InferResultOnlyLabelBody.test` | climb batch 11 rung E | fixed `054c4bcfd`; settled by the curator's answer to Q48(a); climb batch 12 rung C; full text: history, row 642 |
+
+### Row 644
+
+its citations written R-N by rewrite-row-citations.py
+
+| 644 | the compiled checker gives no expected type to an operator repeated between three or more operands that no multifix declaration accepts: with `opr … | FIXED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call"; `basic/operators/chained-multifix.tex`, "Chained and Multifix Operators" | `ProjectFortress/compiler_tests/InferRepeatedOperatorContext.test` | climb batch 11 rung E | fixed `054c4bcfd`; the multifix shape too: `1 OTIMES 2 OTIMES 3` under `opr OTIMES[\T\](a: ZZ32, b: ZZ32, c: ZZ32): BoxV[\T\]` was refused on 7fa767d48, 'Right-hand side has type BoxV[\Object\], but declared type is BoxV[\ZZ64\].'; the same change repairs it and the same test asserts it (climb batch 12 rung C); full text: history, row 644 |
+
+### Row 646
+
+its citations written R-N by rewrite-row-citations.py
+
+| 646 | under walk, a set comprehension with no static argument is built at its elements' run-time class, `NodeSet[\Int\]` for `ZZ32` elements, which a … | FIXED | implementation gap (walk) | `basic/expressions/comprehensions.tex`, "Comprehensions" | `ProjectFortress/tests/ComprehensionTypedBindingWalk.fss` | climb batch 11 rung W | fixed `20474c144`; climb batch 15 rung B (branch 5dad832f3): the declared `Set[\ZZ32\]` instantiates the comprehension; without a declared type its elements' join does, which the F-bound's recheck takes from `Int` to `ZZ32` (`{ n^2 \| n <- -2:2 }` is `NodeSet[\ZZ32\]`). `XXXComprehensionTypedBindingWalk` promoted to `ComprehensionTypedBindingWalk`; full text: history, row 646 |
+
+### Row 660
+
+its citations written R-N by rewrite-row-citations.py
+
+| 660 | the compiled checker gives no expected type to a tight juxtaposition of items none of which is a function: with `opr juxtaposition[\T\](a: Any, b: K): … | FIXED | implementation gap (checker) | `basic/operators/juxtameaning.tex`, "Juxtaposition"; `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/compiler_tests/InferTightJuxtContext.test` | climb batch 12 rung C | fixed `7207e2719`; climb batch 13 rung V: the `SMathPrimary` case gives the expected type to the multifix juxtaposition where it applies, and otherwise to the outermost left-associated binary one (`impls/Operators.scala:362-386` at 816251130); `a(b)(c)` is asserted with it; no distance site was this row's; full text: history, row 660 |
+
+### Row 675
+
+its citations written R-N by rewrite-row-citations.py
+
+| 675 | the compiled class loader makes a size computed at instantiation beyond its kind: with `prev[\nat k\](): ZZ64 = sz64[\k - 1\](Box[\k - 1\](0))`, `prev[\0\]()` answers -1, where walk refuses a `nat` below 0 when it binds it | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/trait-parameters.tex`, "Nat and Int Parameters" | `ProjectFortress/compiler_tests/NatArithBeyondRun.test` | climb batch 13 rung N | siblings: 962. `Naming.foldSize` (`runtimeSystem/Naming.java:1238-1257` at c124c6b65) computes exactly and checks no kind: a `nat` and an `int` share one spelling, `Naming.XL_INTNAT` (`compiler/NamingCzar.java:1951`). The checker checks a size folded from numerals (`XXXNatArithRangeChecker`) but not one computed from static parameters. The test asserts today's value, red on a fix. Above 4294967295 too: `next[\4294967295\]()` over `k + 1` makes 4294967296, whose read as a value now raises (962). A power it cannot compute stops the run: `Box[\2^k\]` at k = 5000 (NumberFormatException). Walk refuses each (`interpreter/evaluator/EvalType.java:252-260`). |
+
+### Row 676
+
+its citations written R-N by rewrite-row-citations.py
+
+| 676 | under walk, a power in a size stops the program: `Box[\2^3\]` raises 'EvalType: class com.sun.fortress.nodes.IntBinaryOp is not yet implemented.', an … | FIXED | implementation gap (walk) | `basic/expressions/constant.tex`, "Static Expressions" | `ProjectFortress/tests/NatArithPowerWalk.fss` | climb batch 13 rung N | fixed `3ba2d005f`; climb batch 14 rung P: `EvalType.forIntBinaryOp` computes a power in a size exactly and refuses a negative exponent; `XXXNatArithPowerWalk` promoted; full text: history, row 676 |
+
+### Row 677
+
+its citations written R-N by rewrite-row-citations.py
+
+| 677 | the compiled checker reads no where-clause constraint as a bound: in `g[\U\](u: U): String where { U extends T } = u.f()` the call `u.f()` is refused, … | FIXED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/WhereBoundMethodChecker.test` | climb batch 13 rung N | fixed `2b1cd8e63`; climb batch 17 rung L (cdd25b95d on its branch): `KindEnv.constraintBounds` and the fold in `makeArrowFromFunctional`. Its program, once `XXXWhereBoundChecker`, compiles and runs as `WhereBoundFunctionCompiled`. A call that breaks a function's own constraint is refused (`XXXWhereBoundFunctionCall`). Left: the dotted call (row 748), a `where`-clause variable's constraint (row 749), and a trait's or object's own constraint where its type is used (row 750).; full text: history, row 677 |
+
+### Row 681
+
+its citations written R-N by rewrite-row-citations.py
+
+| 681 | the compiled checker infers no static argument written with a static parameter in it: in `pred[\int i\](): ZZ32 = get(IBox[\i - 1\](0))` the call of … | FIXED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/compiler_tests/NatArithInferChecker.test` | climb batch 13 rung N's skeptic | fixed `091ec54df`; climb batch 17 rung C (68b58b237 on its branch): `Formula.isNatTerm` accepts an operation on static parameters and numerals (`Formula.scala:156-162` at 9697e3838); a parameter written inside an operation of the parameter type is row 767.; full text: history, row 681 |
+
+### Row 683
+
+its citations written R-N by rewrite-row-citations.py
+
+| 683 | the compiled checker counts two different size parameters as different sizes: in `two[\nat a, nat b\]()`, `typecase Nt[\a\] of Nt[\b\]` is refused, 'The typecase clause, Nt[\b\], is unreachable.', where walk runs `two[\3, 3\]()` to that clause | CONTESTED | implementation gap (checker) | `basic/types-vals-vars.tex`, "Types" | `ProjectFortress/compiler_tests/XXXNatTwoParamArmChecker.test` | climb batch 13 rung N's skeptic | siblings: 767. Unsettled: "Types" says two different numerals are known to differ and a static parameter is not known to differ from a numeral, and says nothing of two parameters; the team's Q&A (`Specification/appendices/internal-document.tex`, "Overloaded operators") reads a parameter as possibly equal to what it may be instantiated at. `Formula.nDiffer` answers that two size references differ when they are not written alike and neither is an opened size (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala:137` at c124c6b65). The reading is the curator's to choose. |
+
+### Row 685
+
+its citations written R-N by rewrite-row-citations.py
+
+| 685 | the library's `array1` and `array2` call the factories `vector[\T,s0\]()` and `matrix[\T,s0,s1\]()` with their own unbounded `T`, an instance the family's bound refuses: four distance sites, which the compiled checker reports at the callee's declared result | FIXED | library bug (library) | `basic/trait-parameters.tex`, "Type Parameters" | `ProjectFortress/tests/ArrayFactoryAbstractNumber.fss` | climb batch 13 rung V | fixed `a0f839ad7`; `Library/FortressLibrary.fss:2454`, `:2826` at ee1aa1a95, reported at `:2464` and `:2837`. The checker's refusal was right; the factories now build the vector and the matrix at each number type by a witness of the result type and `cast`; the four sites are gone in the distance stage on the rung's tree (54 to 50); the error's location is row 720; full text: history, row 685 |
+
+### Row 686
+
+its citations written R-N by rewrite-row-citations.py
+
+| 686 | the compiled checker refuses a call whose argument carries the caller's type parameter, bounded as the callee's by a closed trait and a bound that names it and excludes a listed type: in `g[\T extends { K, R[\T\] }\](x: Box[\T\]): T = h(x)`, `h` 'is not applicable to an argument of type Box[\T\]' | FIXED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/compiler_tests/InferCallerTwoBoundsClosedTrait.test` | climb batch 13 rung V | fixed `f237148ac`; full text: history, row 686 |
+
+### Row 687
+
+its citations written R-N by rewrite-row-citations.py
+
+| 687 | the compiled checker crashes on a call that converts a numeral when the callee's type parameter is bounded by a closed trait and a bound excluding one … | FIXED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/compiler_tests/CoerceTwoBoundsClosedTrait.test` | climb batch 13 rung V | fixed `f237148ac`; Its ground face is gated by CoerceTwoGroundBoundsClosedTrait.; full text: history, row 687 |
+
+### Row 689
+
+its citations written R-N by rewrite-row-citations.py
+
+| 689 | the compiled checker crashes on a call whose argument is the caller's own type parameter, bounded as the callee's by a closed trait and a bound … | FIXED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/compiler_tests/CallerParamTwoBoundsClosedTrait.test` | climb batch 13 rung V's skeptic | fixed `f237148ac`; full text: history, row 689 |
+
+### Row 691
+
+its citations written R-N by rewrite-row-citations.py
+
+| 691 | the compiled checker accepts a call of a generic function with more arguments than parameters and the code drops the extra ones: `g(a, a, a, a)` for `g[\T\](a: K, b: K, c: K)` runs `g(a, a, a)`; a tight juxtaposition `a(b)(c)(d)` runs a generic ternary `opr juxtaposition` on `a`, `b`, `c` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/function-calls.tex`, "Function Calls" | none | climb batch 13 rung V's skeptic | Under the bound `Any`, `q = id((3, 4))` for `id[\T\](x: T): T` binds the pair and `q + 1` is refused, '(ZZ32, ZZ32)->ZZ32 is not applicable to an argument of type ((NaturalNumeral[\1,10,3\], NaturalNumeral[\1,10,4\]), NaturalNumeral[\1,10,1\])', where `Object` ran `id(3)`; with `T extends Object` written, `idO((z, w))` still runs `idO(z)` (rung-bound-any's SKEPTIC.md). A non-generic `g` is refused. Measured on a1a75716a: `g` returning `900 + 100 a.i + 10 b.i + c.i`, `a.i = 1`, prints `1011`; `(a(b)(c)(d)).i` prints `1023`, where binary applications give `1234`. Walk stops: 'The number of parameters (3) does not match with the number of arguments (4).' full text: history, row 691 |
+
+### Row 692
+
+its citations written R-N by rewrite-row-citations.py
+
+| 692 | under walk, a `where` clause that bounds an unbounded static parameter of a generic trait or object bounds every other unbounded static parameter of … | FIXED | implementation gap (walk) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/tests/WhereBoundOverloadWalk.fss` | climb batch 13 rung W's skeptic | fixed `efd6bb2f2`; climb batch 13 rung W's skeptic (7b625cdf9, upheld): `SymbolicType.addExtend` and `addExtends` put a `where` bound into an extends list of the parameter's own (`interpreter/evaluator/types/SymbolicType.java:46-63`); full text: history, row 692 |
+
+### Row 705
+
+its citations written R-N by rewrite-row-citations.py
+
+| 705 | under walk, a call written as another call's argument gets no expected type, so a static argument only its result mentions takes its bound: `takesBox64(mk())` with `mk[\T\](): BoxT[\T\]` fails at run time, 'got arg BoxT[\Any\]' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/XXXInferCallArgumentWalk.fss` | climb batch 14 rung A | siblings: 510. 'Unification error: Closure/Constructor for takesBox64 param 1 (b:BoxT[\ZZ64\]) got arg BoxT[\Any\]' at `XXXInferCallArgumentWalk.fss:15`; `takesBox64(wrapT(3))` gets `BoxT[\ZZ32\]` the same way. Walk infers a call's static arguments at dispatch from its arguments' run-time types and fixes none by an expected type. Where another declaration accepts the argument at its bound, walk runs it: `s: String = f(mk())` runs `f(x: Any): Any`, not `f(b: BoxT[\ZZ64\])`. The compiled checker retries such an argument against each declaration's parameter type (`impls/Functionals.scala`, `retypedApplication`; row 455, fixed). Workaround: write the static argument, `mk[\ZZ64\]()`. |
+
+### Row 711
+
+its citations written R-N by rewrite-row-citations.py
+
+| 711 | the compiled checker crashes on a call through a type parameter bounded by a closed trait and a bound naming no type parameter that excludes one of … | FIXED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/compiler_tests/CallerParamTwoGroundBoundsClosedTrait.test` | climb batch 15 checker probe | fixed `f237148ac`; full text: history, row 711 |
+
+### Row 717
+
+its citations written R-N by rewrite-row-citations.py
+
+| 717 | under walk, a comprehension with no static argument inside another clause form whose instance a declared type fixes is built at its elements' run-time types, which the outer's element type refuses: `zs: List[\Shape\] = BIG CONCAT[ys <- xss] <\| y \| y <- ys \|>` stops where `ys` holds `Circle`s | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/comprehensions.tex`, "Comprehensions" | `ProjectFortress/tests/XXXNestedComprehensionObjectElementsWalk.fss` | climb batch 15 rung B | siblings: 20, 510, 705. 'Unification error: Closure/Constructor for body param 1 (i:List[\Shape\]) got arg ArrayList[\Circle\]'. The declared type instantiates the outer `BIG CONCAT` at `Shape` (F-228), while the inner comprehension, which no declared type reaches, is built at its elements' join, `Circle`, and `List` is invariant. A value of the five native number objects or the four string objects is read at its trait (`LanguageTypes.java`), so the integer case holds (`tests/NestedComprehensionDeclaredTypeWalk`). The specification gives the inner one the type `List[\Shape\]` of its expression. Workaround: `<\|[\Shape\] y \| y <- ys \|>`. |
+
+### Row 720
+
+its citations written R-N by rewrite-row-citations.py
+
+| 720 | the compiled checker reports a call's static argument that fails the callee's bound at the callee's declared type, not at the call: 'Ill-formed type: … | FIXED | implementation gap (checker) | silent | `ProjectFortress/compiler_tests/XXXStaticArgBoundAtCall.test` | climb batch 15 checker probe | fixed `c23b85fdc`; climb batch 16 rung K (branch `a79a51661`, with the skeptic's `f7d2cd80b` and `491a5631a`): reported at the call, once for each call (`XXXStaticArgBoundAtCallOnce`, `XXXStaticArgBoundAtEachCall`); a type ill-formed where it is written keeps its error at the declaration (`XXXIllFormedTypeAtDeclarationOnce`); a call whose value a local variable holds is reported at the call, not at a later use (`XXXStaticArgBoundAtCallNotAtUse`); the reproducer's two errors are at its :16:20-17:8, the call; full text: history, row 720 |
+
+### Row 721
+
+its citations written R-N by rewrite-row-citations.py
+
+| 721 | under walk, `array[\T\]`, `array1` and `array2` at a `T` that walk instantiates at a value's run-time class give a plain array where the … | FIXED | implementation gap (walk) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/ArrayInferredElementVectorWalk.fss` | climb batch 15 rung L | fixed `12292add2`; full text: history, row 721 |
+
+### Row 722
+
+its citations written R-N by rewrite-row-citations.py
+
+| 722 | under walk, `openRange[\I\]()` at an `I` that walk instantiates at `Int` from a `ZZ32` value throws `CastError` at its container `cast`, where the … | FIXED | implementation gap (walk) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/OpenRangeInferredIndexWalk.fss` | climb batch 15 rung L | fixed `12292add2`; full text: history, row 722 |
+
+### Row 731
+
+its citations written R-N by rewrite-row-citations.py
+
+| 731 | **the compiled checker fixes a generic big operator's static parameter in an unwritten clause form by its bound or the expected type only, never from … | FIXED | implementation gap (checker) | `Specification/advanced/parallelism-locality/defining-generators.tex`, "Simple Desugaring of Expressions with Generators" | `ProjectFortress/compiler_tests/InferBigOperatorSelfBound.test` | ours (sum-replacement judgement) | fixed `d159b7197`; full text: history, row 731 |
+
+### Row 748
+
+its citations written R-N by rewrite-row-citations.py
+
+| 748 | the compiled checker does not check a method's `where` condition on its trait's or object's static parameter at a dotted call: in `Holder[\T\]`, with … | FIXED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/XXXWhereBoundDottedCallChecker.test` | climb batch 17 rung L | fixed `396e4ed8d`; Climb batch 18 rung K (294a4990d): a constraint whose bound names the method's own static parameters or a where-clause variable is not read at the dotted call; walk's sibling is row 777.; full text: history, row 748 |
+
+### Row 749
+
+its citations written R-N by rewrite-row-citations.py
+
+| 749 | the compiled checker refuses each call to a function whose `where` constraint bounds a type parameter by a `where`-clause variable: `g(O, P)` for … | FIXED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/WhereVariableBoundCallChecker.test` | climb batch 17 rung L | fixed `396e4ed8d`; Climb batch 18 rung K (294a4990d), promoted from XXXWhereVariableBoundCall: the arrow binds the clause's variables only when the clause has a trait constraint; the solver's retry is Formula.slv; GenericFnWithExcludes.fss:44 stays refused, no n meeting both constraints, and walk runs it.; full text: history, row 749 |
+
+### Row 750
+
+its citations written R-N by rewrite-row-citations.py
+
+| 750 | the compiled checker does not check a trait's or object's own `where` constraint at a use of its type: with `object Wrap[\T\](x: T) where { T extends … | FIXED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/XXXWhereConstraintTypeUseChecker.test` | climb batch 17 rung L's skeptic | fixed `396e4ed8d`; Climb batch 18 rung K (294a4990d), with XXXWhereConstraintExtendsChecker: the constructor call is refused through the call's type in the trait-type case, not through the constructor's arrow; a constraint whose bound names a where-clause variable is not read.; full text: history, row 750 |
+
+### Row 753
+
+its citations written R-N by rewrite-row-citations.py
+
+| 753 | the compiled checker reads a listed type at every type of a bounded type `where`-clause variable when it checks the trait's extenders: it accepts … | FIXED | implementation gap (checker) | `basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/XXXComprisesWhereBoundExtenderChecker.test` | climb batch 17 rung A's skeptic | fixed `396e4ed8d`; Climb batch 18 rung K (bd82e4fcc), with ComprisesWhereBoundExtenderChecker; walk's sibling, row 754, is unchanged.; full text: history, row 753 |
+
+### Row 754
+
+its citations written R-N by rewrite-row-citations.py
+
+| 754 | under walk, the comprises check at load reads a listed type at every type of a bounded type `where`-clause variable: it loads `object NBox[\E\](item: E) extends AnyNumBox` for `trait AnyNumBox comprises { NBox[\E\] } where [\E extends Number\]`, and runs `b: AnyNumBox = NBox[\String\]("s")` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/traits.tex`, "Trait Declarations" | `ProjectFortress/tests/XXXComprisesWhereBoundExtender.fss` | climb batch 17 rung A's skeptic | siblings: 753. The check reads a `where`-clause variable as a variable for any type, before the environment (`BuildEnvironments.java:1463-1467` at c124c6b65; its term at `:1513`, in `named`), without its binding's bound; a size has none. The text lists the type at every value of the variable, the types below its bound, and an object that extends the trait must be a subtype of a listed type. The compiled checker refuses such an extender (row 753, fixed). |
+
+### Row 755
+
+its citations written R-N by rewrite-row-citations.py
+
+| 755 | under walk, a trait whose `comprises` clause lists a type at a `where`-clause variable is refused at load when a member's type names the variable: `getter item(): E` in `trait AnyBox comprises { Box[\E\] } where [\E\]` stops with 'Missing type E', and a size's `Nt[\n\]` with 'Missing type n' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/tests/XXXWhereVariableMemberWalk.fss` | climb batch 17 rung A's skeptic | siblings: 756. The member's type is read by `BuildTraitEnvironment.forFnDecl3` (`BuildTraitEnvironment.java:126`, `:148` at c124c6b65), which the binding of `processWhereClauses` (`BuildEnvironments.java:943`, its bindings at `:948-970`) does not reach. The size face, `trait NatParamT comprises { Nt[\n\] } where [\nat n\]`, is refused at 3aea3da53 too. The compiled checker accepts both declarations. The text: every static variable of a trait is a static parameter or a `where`-clause variable of its declaration. |
+
+### Row 756
+
+its citations written R-N by rewrite-row-citations.py
+
+| 756 | the compiled checker crashes on a call, outside its trait, of a member whose type names a type `where`-clause variable: `println(mk().item)`, with `getter item(): E` in `trait AnyBox comprises { Box[\E\] } where [\E extends Object\]`, stops with 'E is not in the kind env' | CONTESTED | implementation gap (checker) | silent | none | climb batch 17 rung A's skeptic | siblings: 755. `TypeAnalyzer.staticParam` calls `bug` (`TypeAnalyzer.scala:1077` at 08c95c708) from the variable case of `pSubInner` (`:208`), under `Functionals.checkApplicableWithoutInference` (`Functionals.scala:458`): the call's type keeps the unopened variable; without the outside call the program checks. Row 809's fix, for a functional method, does not reach it. The size face is accepted: `sz(mk().me)` with `getter me(): Nt[\n\]`. The text does not say what type such a call has, an opened type or none; a crash is neither. No gated test: the refusal is a crash. Probe: `bin/fortress typecheck` on "Row 756's program" in `compile-ladder/plan-22/probes/NOTES.md`. |
+
+### Row 758
+
+its citations written R-N by rewrite-row-citations.py
+
+| 758 | the compiled checker crashes on a generic function passed as a value: `useOne(count)`, for `count[\F extends Object\](b: Box[\F\]): ZZ32` and … | FIXED | implementation gap (checker) | `basic/functions.tex`, "Function Declarations"; `basic/types-vals-vars.tex`, "Relationships between Types" | `ProjectFortress/compiler_tests/GenericFunctionAsValueCompiled.test` | climb batch 17 rung A | fixed `d159b7197`; full text: history, row 758 |
+
+### Row 761
+
+its citations written R-N by rewrite-row-citations.py
+
+| 761 | under walk, an object or trait whose method has a parameter type with a `bool` static argument stops at load, 'subtypeCompareTo(BoolArg, BoolArg) is … | FIXED | implementation gap (walk) | `basic/trait-parameters.tex`, "Bool Parameters" | `ProjectFortress/tests/BoolStaticArgMethod.fss` | walk-generic-static probe | fixed `7ae58b5ef`; full text: history, row 761 |
+
+### Row 764
+
+its citations written R-N by rewrite-row-citations.py
+
+| 764 | the compiled checker stops on a method's own `bool` static parameter written at the call, 'ClassCastException: TraitType cannot be cast to BoolExpr': `O.unflag[\true\](Flag[\true\](7))` for `unflag[\bool b\](f: Flag[\b\])` in `object O` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Bool Parameters" | `ProjectFortress/compiler_tests/XXXBoolStaticArgMethodWritten.test` | climb batch 17 rung W | siblings: 307, 761, 763. `FnNameInfo.normalizedSchema` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/FnNameInfo.java:185-206` at c124c6b65), called from `Functionals.checkExprFunctionals` (`scala_src/typechecker/impls/Functionals.scala:1735`), replaces each static parameter by `boundsFor`, a type argument for a `bool` parameter (`FnNameInfo.java:168-182`, F-36), so the `BoolRef` `b` in `Flag[\b\]` becomes a `TraitType` (`compiler/typechecker/StaticTypeReplacer.java:121-131`). A generic function's written `[\true\]` passes the checker (763). |
+
+### Row 766
+
+its citations written R-N by rewrite-row-citations.py
+
+| 766 | under walk, a trait's generic dotted method, called with no static argument, is instantiated without coercion or bound: `wrap[\T\](a: T, b: T): … | FIXED | implementation gap (walk) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/TraitGenericMethodInference.fss` | climb batch 17 rung W | fixed `5262a2412`; Climb batch 18 rung W (5c5dee93d), way A of the row 766 probe, promoted from XXXTraitGenericMethodInference.; full text: history, row 766 |
+
+### Row 767
+
+its citations written R-N by rewrite-row-citations.py
+
+| 767 | neither path infers a static parameter that a parameter type writes inside an operation: `getp[\int i\](b: IBox[\i + 1\])` called with an `IBox[\3\]` is refused, 'is not applicable to an argument of type IBox[\3\]', and fails under walk, 'Cannot unify IBox[\3\]', where the instance at 2 fits | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/compiler_tests/XXXNatArithInferFromSum.test` | climb batch 17 rung C | siblings: 683. `IBox[\2 + 1\]` is `IBox[\3\]` by the identity of sizes (`basic/types-vals-vars.tex`, "Types"). Compiled: `TypeAnalyzer.pEqv` binds an inference variable only where it stands bare, so `$i+1` and `3` are not known equal (`ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:402-409` at c124c6b65); no solver of size arithmetic (Appendix I, "When two sizes are the same"). Walk: `IntNat.unifyStaticArg` binds only a numeral or a bare parameter (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/IntNat.java:133-146`), test `ProjectFortress/tests/XXXNatArithInferFromSumWalk.fss`. Workaround: `getp[\2\]` prints 2 on both paths. |
+
+### Row 771
+
+its citations written R-N by rewrite-row-citations.py
+
+| 771 | the compiled checker bounds a type `where`-clause variable it opens at a call by the variable's binding alone, not by a trait constraint of the clause … | FIXED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/OpenTypeWhereConstraintChecker.test` | climb batch 17 merged-diff review | fixed `396e4ed8d`; Climb batch 18 rung K (294a4990d), promoted from XXXOpenTypeWhereConstraintChecker: the extender check reads the constraint's bound too (XXXComprisesWhereConstraintExtenderChecker); a bound that names the variable names it opened, for the binding's bound too (OpenTypeWhereSelfBoundChecker, the skeptic's deabd50f6).; full text: history, row 771 |
+
+### Row 772
+
+its citations written R-N by rewrite-row-citations.py
+
+| 772 | on the compiled path, a generic function or a trait's generic method on a `ZZ32` and an `RR64` infers `Any`, the `ZZ32` unconverted: `wrap[\T\](a: T, b: T): Box[\T\]` on `3: ZZ32` and `2.5: RR64` gives `Box[\Any\]`, where walk gives `Box[\RR64\]` (P-74) | NEGATIVE-VERIFIED | library gap vs spec (prelude) | `basic/inference.tex`, "The Static Arguments of a Call" | none | climb batch 17's landing review, probe of row 766 | the compiler prelude's `trait RR64` declares `coerce(x: FloatLiteral)` and `coerce(x: RR32)` and no `coerce(x: ZZ32)` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:433-435` at c124c6b65), so nothing narrower than the bound fits, `Any` since `1bc0a9083` (it was `Object`). The row waits for the one library (P-38); the test `TraitGenericMethodInference` asserts walk's trait line. At c124c6b65, bin/fortress compile TraitWrapCompiled.fss and `run` print `trait wrap z r:  Box[Any]  v= ZZ32` and `top wrap z r:  Box[Any]  v= ZZ32`; walk `Box[RR64] v=RR64`; the program: `object Box[\T\](v: T)`, `wrap` in a trait and a top-level `top` of that form, called on `z: ZZ32 = 3`, `r: RR64 = 2.5` |
+
+### Row 773
+
+its citations written R-N by rewrite-row-citations.py
+
+| 773 | the compiled checker lets a member that it checked under a conditional extension's condition be called where the condition fails: `Lst[\Fn\](Fn(inc), Fn(inc)).lt(...)` is accepted for `object Lst[\E\](a: E, b: E) extends { Ord[\Lst[\E\]\] where { E extends Ord[\E\] } }` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 18 rung X | siblings: 774. `lt(o: Lst[\E\]): Boolean = a.lt(o.a)` is checked with `E extends Ord[\E\]` holding (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala:134-136` at c124c6b65); the dotted call reads `lt` at every instance. With `trait Ord[\T extends Ord[\T\]\] lt(o: T): Boolean end` and `object Fn(f: ZZ32 -> ZZ32) end`, `bin/fortress compile` exits 0, the run dies, 'NoSuchMethodError: ... CondExtendMember$Fn.lt(CondExtendMember$Fn)', and walk stops, 'Cannot find definition for method lt given receiver Fn'. A method's own `where` clause is checked at a dotted call (row 748, fixed); a conditional extension's is not. |
+
+### Row 774
+
+its citations written R-N by rewrite-row-citations.py
+
+| 774 | walk, and the compiled run time, read an `extends` entry under a `where` clause as holding at every instance: `Box[\ZZ32\](1)` passes a type test against `Shows` for `object Box[\E\](x: E) extends { Shows where { E extends Shows } }` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/tests/XXXConditionalExtensionTypeTestWalk.fss` | climb batch 18 rung X | siblings: 773, 701. Walk reads the extension without its clause (`Constructor.boundsUnread`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:725-737` at db8fecd22). Compiled, `typecase v of Shows => true else => false end` prints `true` for `Box[\ZZ32\](1)`. So walk gives `List`'s conditional `<` to a list of tuples or floats, to which the checker gives no order. `List` extends `Equality[\List[\E\]\]` unconditionally (`Library/List.fsi:69`), so its `=` stays element-wise once walk reads the clause. Displays of integers or strings are built at `ZZ32` or `String` (`tests/LanguageTypeInstancesWalk`), so by reading they keep `<`. full text: history, row 774 |
+
+### Row 775
+
+its citations written R-N by rewrite-row-citations.py
+
+| 775 | the compiled checker crashes on a generic trait that lists a type at a type `where`-clause variable in its `comprises` clause and overrides an … | FIXED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/ComprisesWhereOverrideChecker.test` | climb batch 18 rung X's skeptic | fixed `108ab82d6`; full text: history, row 775 |
+
+### Row 777
+
+its citations written R-N by rewrite-row-citations.py
+
+| 777 | under walk, a dotted call of a method whose `where` clause constrains its object's static parameter runs where the receiver's static argument breaks the constraint: with `showIt(): String where { T extends Shows } = "h"` in `object Holder[\T\](x: T)`, `Holder[\String\]("s").showIt()` prints `h` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/tests/XXXWhereBoundDottedCallWalk.fss` | climb batch 18 rung K | siblings: 748, 750, 754. The compiled checker refuses the call: 'Method Holder[\String\].showIt is not applicable: its where clause requires String to extend Shows.' Walk refuses an object's own constraint at a use of its type, 'String must subtype Shows' (row 750). With a body that needs the bound, `x.show()`, walk stops in the body instead: 'Cannot find definition for method show' (row 748). |
+
+### Row 778
+
+its citations written R-N by rewrite-row-citations.py
+
+| 778 | under walk, a `where`-clause variable of a `comprises` clause captures the same name in another declaration's bound: for `AnyC comprises { CBox[\E\] } where [\E\] { E extends StandardTotalOrder[\E\] }`, `pick[\E extends StandardTotalOrder[\E\]\](b: CBox[\E\])` fails on `CBox[\ZZ32\](3)` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/tests/XXXWhereVariableScopeWalk.fss` | climb batch 18 rung K's skeptic | siblings: 754, 755. 'Unification error: ... Cannot unify CBox[\ZZ32\] ... with CBox[\E\] ... abm=E=(BOTTOM,StandardTotalOrder[\E@.../XXXWhereVariableScopeWalk.fss:2:1-15:2\])': the bound's `E` is read at the component's span, as the clause's variable, not as `pick`'s own. Renaming `pick`'s parameter to `F` runs it, as does a `CBox` that extends a trait with no such clause; a bound that does not name the parameter, `[\E extends Foo\]`, is not captured (row 771's program prints 7). The base shows it too (`db8fecd22`). The compiled checker accepts the program. |
+
+### Row 805
+
+its citations written R-N by rewrite-row-citations.py
+
+| 805 | the compiled checker refuses a tuple expression of indices at a function whose one parameter's type is `Index`: `takesIndex((i, j))` and `takesIndex(i, j)` for `takesIndex(x: Index)`, `i, j: ZZ32`: 'Index->ZZ32 is not applicable to an argument of type (ZZ32, ZZ32).', yet takes `p: (ZZ32, ZZ32)` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/types-vals-vars.tex`, "Tuple Types" | none | climb batch 21 rung B | siblings: 783. `checkApplicableWithoutInference` zips the call's separate arguments with the domain's types, one for a non-tuple domain, and refuses unless as many remain (`Functionals.scala:452`, `:494` at c124c6b65); only a domain `Any` keeps the whole list (`:481`). A generic `[\I extends Index\](x: I)` takes the tuple. Walk runs both calls. No gated test can hold it: compiled tests use the prelude, which has no `Index`, and no library line makes the call. Probe: `WorldFlip -stop typecheck` (`coordinator/tools/checker-count/`) on such a call under the interpreter's library: 'Could not check call to function takesIndex'. Workaround: a typed variable for the tuple. |
+
+### Row 809
+
+its citations written R-N by rewrite-row-citations.py
+
+| 809 | the compiled checker crashes on a functional method of a trait whose `comprises` clause lists a type at a type `where`-clause variable, read outside … | FIXED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/ComprisesWhereFunctionalMethodChecker.test` | the symbolic-operators probe | fixed `108ab82d6`; the bounds path by XXXComprisesWhereFunctionalMethodBounds; the code generator's crash behind it is row 812; full text: history, row 809 |
+
+### Row 825
+
+its citations written R-N by rewrite-row-citations.py
+
+| 825 | under walk, a list comprehension written at a self-bounded type parameter that nothing fixed ends in `CastError` at `upward`'s cast (`Library/CovariantCollection.fss:17`), and so does `List`'s range subscript at a stride other than 1 on a list of that open element type | CONTESTED | implementation gap (walk) | silent | `ProjectFortress/tests/OpenParameterListComprehensionWalk.fss` | climb batch 22 rung R | siblings: 663, 716, 824. With `emptyOf[\T extends SelfBound[\T\]\](): List[\T\] = <\|[\T\] \|>` and `xs = emptyOf().addRight(Leaf)`, `<\|[\T\] x \| x <- xs \|>` over `T` stops at `upward`'s `cast[\CovariantCollection[\R\]\](s)`. The subscript is such a comprehension: it writes `<\|[\E\] self[i] \| i <- r \|>` (`Library/List.fss:151`); stride 1 runs through `drop` and `take`. Unsettled: the `revival-inference` callout of `basic/inference.tex` has walk admit every value checked against the open type, and is silent on a generic type that holds it, as `CovariantCollection[\OPEN\]`; the checker refuses the call that leaves it open (F-59). Workaround: `emptyOf[\Leaf\]()`. |
+
+### Row 843
+
+its citations written R-N by rewrite-row-citations.py
+
+| 843 | under walk, `map` of a `List` whose element type is a tuple cannot infer its static argument from a function argument: `p.map(fn (i: ZZ32, s: String): String => s)` on a `List[\(ZZ32, String)\]` fails 'Cannot unify (ZZ32,String)->String with E->G', so `SubString`'s `split()` fails at every call | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/XXXListMapPairFunctionWalk.fss` | climb batch 22c rung A's skeptic | siblings: 587. The call is `map[\G\](f:E->G)` (`Library/List.fss:469`), at `c3c22817c` and on the rung's head; the same with a function of one tuple parameter; it runs with the static argument written, `p.map[\String\](...)`, or at a non-tuple element type. `SubString`'s `split()` is `self.splitWithOffsets().map(fn (_, str) => str)` (`Library/String.fss:478`), so `("abcdefghijklmnopqrstuvwxyz0123456789" \|\| "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")[3#40].split()` stops there. Workaround: write map's static argument. |
+
+### Row 850
+
+its citations written R-N by rewrite-row-citations.py
+
+| 850 | the compiled checker's exclusion test reads each static parameter as invariant: in `trait C[\covariant S\]`, with `Dog`, `Cat` below `Animal`, it refuses `object D extends { C[\Dog\], C[\Animal\] }`, which the POPL 2019 paper admits, and takes `f(x: C[\Dog\])` beside `f(x: C[\Cat\])` as excluding | CONTESTED | implementation gap (checker) | `Specification/basic/trait-parameters.tex`, "Where Clauses" | none | the POPL 2019 rules map | siblings: 404, 406. `bin/fortress compile` of `D` prints 'Types C[\Dog\] and C[\Animal\] exclude each other.  D must not extend them.' (4 errors); the `f` pair with `object DogCatC extends C[\DogCat\]` (`DogCat` extends `Dog` and `Cat`) compiles, and `f(DogCatC)` prints 1. `checkP` (`scala_src/types/TypeAnalyzer.scala:541-555`) excludes wherever an argument pair is not equivalent (`:547-551`). The rules: constructability (`Papers/Variance/appendix.tex:203-206`), [Anc-Same-Trait] (`lang.tex:393-397`). Contested: variance is future work (P-62); no library or microGPT line uses it. |
+
+### Row 854
+
+its citations written R-N by rewrite-row-citations.py
+
+| 854 | the compiled checker does not check that a static parameter's bound names only parameters declared before it, the POPL 2019 paper's [Binding-Step] restriction (1); only the code generator's dispatch inference refuses a bare-variable bound that names a later one; by reading, no consequence shown | CONTESTED | implementation gap (checker) | silent | none | the POPL 2019 rules map | By reading, not run (`explorations/reviews/popl2019-rules-map.md`, finding 5 and section 4, at 501140f96): the checker binds a declaration's static parameters together (`KindEnv.scala:40-51`); `OverloadSet.java:1501-1515` reads `Y extends X`, `X` earlier, as a lower bound on `X`, the dual of the paper's orientation, and stops on a later name, 'Bad Scoping of static parameters found during runtime inference codegen'. The rule (`Papers/Variance/lang.tex:407-411`, `:438-439`) lets dispatch solve a call's parameters right to left in one pass (`resolve.tex:509-523`). Settles it: phase 5's dispatcher design (row 538), which must fix one orientation. |
+
+### Row 868
+
+its citations written R-N by rewrite-row-citations.py
+
+| 868 | under walk, an object's method whose own `where` clause introduces a `where`-clause variable stops at the clause, 'Missing type n': `m[\U\](u: U): String where [\nat n\]{U extends {X[\n\]}}` in `object Q`, with `Q.m(O)` for `O extends X[\1\]` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/tests/XXXWhereVariableMethodWalk.fss` | climb batch 24 rung G's skeptic | siblings: 755, 760, 867. The same clause on a top-level function runs, 'OP' for `g(O, P)`; with `where { U extends T }` the method runs. The compiled checker accepts the method; compiled, its call dies (row 867). Walk is the same on the base, b0f6cd6b7. A top-level function's own where-clause variable loads and stops at its first use in the body, 'Missing type n': y: X[\n\] = u, or a typecase arm X[\n\] =>, in g[\U\](u: U): String where [\nat n\]{U extends {X[\n\]}} (climb batch 33 rung D's skeptic, on 1609258002's code and after). |
+
+### Row 869
+
+its citations written R-N by rewrite-row-citations.py
+
+| 869 | under walk, an object or trait whose own `where` clause introduces a `where`-clause variable is refused at its use: `W[\O\](O)` for `object W[\U\](u: U) where [\nat n\]{U extends {X[\n\]}}`, with `O extends X[\1\]`, stops 'O must subtype X[\n\]' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/tests/XXXWhereVariableObjectWalk.fss` | climb batch 24 rung G's skeptic | siblings: 750, 754, 777, 868. A trait does the same at `S[\O\](O)` for `trait Shelf[\U\] where [\nat n\]{U extends {X[\n\]}}` and `object S[\U\](u: U) extends Shelf[\U\]`. P-151 lists neither form among those built; the compiled checker accepts both, and both run compiled, 'w O' and 'shelf O'. With `where { U extends T }` the object runs under walk. Walk is the same on the base, b0f6cd6b7. |
+
+### Row 962
+
+its citations written R-N by rewrite-row-citations.py
+
+| 962 | on the compiled path a `nat` or `int` parameter of size 2^31 or more read as a value raises `java.lang.Error`, 'Not in range for ZZ32', at run time, which no `catch` sees: `sz64[\nat k\](b: Box[\k\]): ZZ64 = k` dies at `Box[\2147483648\](0)`, since a size read as a value is a `ZZ32` (P-173, P-40) | CONTESTED | implementation gap (codegen) | `basic/trait-parameters.tex`, "Nat and Int Parameters" | none | climb batch 29 rung C | siblings: 675, 325. The class loader stamps a size read as a value as `FZZ32.makeSize` of its digits (`runtimeSystem/MethodInstantiater.java`, `natMethod`), which throws for more than 31 bits (`compiler/runtimeValues/FZZ32.java:26-30` at 8ec860f0b7). A numeral coercion's four numbers are not sizes at run time: its method takes them as `ZZ` values. Open: whether such a read is refused where the class loads, raises `IntegerOverflow`, or is not a `ZZ32`. Workaround: read the size through its type, by dispatch on `Box[\n\]`. Walk reads such a size as a ZZ64 (F-140). |
+
+### Row 977
+
+its citations written R-N by rewrite-row-citations.py
+
+| 977 | under walk, a generic call does not promote a numeral with a radix point beside a `QQ`, nor a numeral beside a program's own number type: `same(h, 0.5)`, `same(q, 0.1)` and `same(y, 7)` are `false`, `SEQV` run on two types, where P-74 gives the instances `QQ` and `Byte` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/inference.tex`, "The Static Arguments of a Call" | none | numeral equality ways review | siblings: 511, 973. The program declares `same[\T\](a: T, b: T): Boolean = a SEQV b`; `h` and `q` are `QQ` values, `y: Byte = 7` a value object with a numeral coercion. Walk does promote `same(u, 0)` and `same(0, u)` for `u: NN32`, and `same(f, 0)` for an `RR32`: `true`. Against the one library the checker instantiates at `QQ` and at `Byte`, the numeral converted to that type. No compiled run of these three calls is measured; the prelude has no `QQ`. Measured by a probe that is not kept (`explorations/reviews/numeral-equality-ways-2026-11-10.md`, section 6, way E, "Measured", and section 9, item 3). |
+
+### Row 978
+
+its citations written R-N by rewrite-row-citations.py
+
+| 978 | against the one library the compiled checker instantiates `same[\T\](a: T, b: T)` on `(u, 0)`, for `u: NN32`, at the union of `NN32` and `NaturalNumeral[\1,10,0\]` and converts nothing, where P-74 gives `NN32` and P-174 lets no static argument hold a numeral type | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | none | numeral equality ways review | siblings: 973. The body is `a SEQV b`. For a `QQ`, an `RR32` and a program's `Byte` beside a numeral the checker instantiates at that type, the numeral converted to it. It reports no error. On the prelude the compiled run of the call prints `true`, and under walk `same(u, 0)` is `true`. Measured by reading the checked tree that the distance stage's driver writes, `DistanceMulti -order check -setting any P.fss`, which prints `@@TC COMPONENT P errors=0`; the probe is not kept, and no compiled program runs against the one library yet (`explorations/reviews/numeral-equality-ways-2026-11-10.md`, section 6, way E, "Measured", and section 9, item 4 and "Commands"). |
+
+### Row 997
+
+its citations written R-N by rewrite-row-citations.py
+
+| 997 | under walk a generic method of a trait, whose type parameter's bound is the trait's static parameter, stops at an instance at a value object: … | FIXED | implementation gap (walk) | `basic/traits.tex`, "Trait Declarations" | `ProjectFortress/tests/TraitGenericMethodValueBoundWalk.fss` | number-object merge probe | fixed `b6fb208e2`; full text: history, row 997 |
+
+### Row 1007
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1007 | the compiled checker refuses an unwritten clause form of a big operator with two or more static parameters that nothing fixes, as `mm = BIG MIN_MAX[j <- 0#3] pr(j)` for `pr(j: ZZ32): (ZZ32, ZZ32)`: 'is not applicable to an argument of type ()' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/reductions.tex`, "Summations and Other Reduction Expressions" | none | climb batch 32 rung C | siblings: 470. The checker writes a reduction's static argument only for a big operator with one static parameter, a type (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:656-666` at e5c519a425): a written list shorter than the parameters instantiates only the first, and the second then stops the checker, 'U is not in the kind env'. `DistanceMulti -order check -setting any` on the two lines in a component: 'Could not check call to operator BIG MIN_MAX - [\T extends StandardMinMax[\T\], U extends StandardMinMax[\U\]\]()->Comprehension[...] is not applicable to an argument of type ().' Walk prints `(0,0)`. Workaround: write both static arguments. |
+
+### Row 1012
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1012 | the compiled checker accepts a reference to a generic function whose expected type is not an arrow type, as `p(count)` for `p(x: Any)` and `count[\F extends Object\](b: Box[\F\]): ZZ32`, and the compiled run dies with `NoClassDefFoundError: F$RTTIc` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | none | climb batch 32 rung C | siblings: 758, 156. The section's paragraph on a reference to a generic function makes a reference with no expected arrow type a static error. The reference keeps the function's type with its static parameters (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:1695` at e5c519a425), and an arrow type is below `Any`. `fortress compile` exits 0 on db352c1776 and at e5c519a425; `fortress run`: 'java.lang.NoClassDefFoundError: F$RTTIc'. No gated test passes while it shows: an `XXX` compile test of a program that compiles is red. Workaround: write the static argument, `p(count[\ZZ32\])`. |
+
+### Row 1015
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1015 | the compiled checker reports a type error in the body of a reduction that writes no static argument, over a big operator whose bound names its own parameter, as the big operator's refusal, 'is not applicable to an argument of type ()', and not as the body's error | NEGATIVE-BOUNDED | implementation gap (checker) | silent | none | climb batch 32 rung C | siblings: 731. `e = BIG LAST[j <- Upto(3)] (j + "a")` over the big operator of `compiler_tests/InferBigOperatorSelfBound`: 'Could not check call to operator BIG LAST - [\T extends CompilerAlgebra.Equality[\T\]\]()->Red[\T\] is not applicable to an argument of type ().' and nothing of `+`; with the bound `Number` the message holds 'Could not check call to operator +'. The body is read in a try checker, which drops its errors (`reductionBodyType`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:700` at e5c519a425), and the refusal is then the unwritten call's. Workaround: write the static argument to read the body's error. |
+
+### Row 1018
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1018 | under walk, a generic function is refused at an arrow type over the callee's own type parameter where another argument fixes that parameter: `appT(half, v)`, for `appT[\T\](f: T -> T, x: T)`, `half[\nat n\](x: Vector[\RR64,n\]): Vector[\RR64,n\]` and `v: Vector[\RR64,3\]` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/var-ref.tex`, "Identifier References" | `ProjectFortress/tests/XXXGenericFunctionAtTypeParameterWalk.fss` | climb batch 32 rung F | siblings: 156, 705. Walk fixes `T` by the run-time type of `x`, `__DefaultVector[\RR64,3\]`, since a generic function constrains no static parameter of its callee (`interpreter/evaluator/EvaluatorBase.java`, `unifyArgument`); `half` at 3 returns a `Vector[\RR64,3\]`, which is no `__DefaultVector[\RR64,3\]`, so no instance fits: 'Unification error: Closure/Constructor for appT param 1 (f:__DefaultVector[\RR64,3\]->__DefaultVector[\RR64,3\]) got arg half... of type half[\n\]'. A function without static parameters passes: its arrow type joins into `T`. Workaround: write the static argument, `appT(half[\3\], v)`, or the callee's, `appT[\Vector[\RR64,3\]\](half, v)`. |
+
+### Row 1019
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1019 | under walk, an immutable top-level variable of arrow type keeps a generic function as it is, not its instance at that type: for a top-level `g: … | FIXED | implementation gap (walk) | `basic/expressions/var-ref.tex`, "Identifier References" | `ProjectFortress/tests/GenericFunctionTopLevelVariableWalk.fss` | climb batch 32 rung F | fixed `7ae58b5ef`; full text: history, row 1019 |
+
+### Row 1020
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1020 | under walk, a function declared in a block with static parameters of its own stops where it is declared, 'Missing type T': `loc[\T\](x: T): T = x` in the body of `run`, whether it is then called or passed | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/functions.tex`, "Local Function Declarations" | `ProjectFortress/tests/XXXLocalGenericFunctionWalk.fss` | climb batch 32 rung F (skeptic) | siblings: 156, 304. The error names the position of the declared return type, before any call: 'XXXLocalGenericFunctionWalk.fss:8:21: Missing type T'. The same on the base `db352c1776`. Row 304's note "Walk runs local functions" holds for a local function without static parameters only. Workaround: declare the function at the top level. With T only in the body, as kind[\T\](v: Any): String = typecase v of T => ... end, the declaration loads and the call stops: 'Unexpected _RewriteFnRef value' (climb batch 33 rung D's skeptic, on 1609258002's code and after). |
+
+### Row 1021
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1021 | under walk a reference to a generic function that no arrow type receives, or whose receiving arrow type leaves a static parameter open, runs and is instantiated at each application, where the text makes it a static error: `g = half; g(v); g(w)` prints both sizes | NEGATIVE-VERIFIED | design limit (walk) | `basic/inference.tex`, "The Static Arguments of a Call" | none | climb batch 32 gather | siblings: 156, 1010, 1012. Walk has no static types (P-12): at an untyped place, at `Any` and at a type parameter the value stays generic, and each application infers its static arguments from its arguments' run-time types (`interpreter/evaluator/EvaluatorBase.java`, `leavesOpen`). Runs of that rung's report, "Runs to report, not tests": for `half[\nat n\](x: Vector[\RR64,n\])`, `g = half; println(g(v)); println(g(w))` prints '[0#3][ 4.0 4.0 4.0 ]' and '[0#2][ 2.0 3.0 ]', on the base too; `useTag(tag, z)` for `tag[\nat k\](x: ZZ32)` stops at the application, 'undefined variable [k]'. The checker refuses both. It ends when walk runs the checker. |
+
+### Row 1036
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1036 | under walk, a generic function returned at a declared arrow return type, or bound to an object's field declared with an arrow type, stays generic and is not its instance at that type: for `pick(): Vector[\RR64,3\] -> Vector[\RR64,3\] = half`, `pick()(w)` runs for a `w: Vector[\RR64,2\]` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/var-ref.tex`, "Identifier References" | `ProjectFortress/tests/XXXGenericFunctionArrowReturnWalk.fss` | climb batch 31 planner | siblings: 1019, 387. The test holds the return form; the field form, `g: Vector[\RR64,3\] -> Vector[\RR64,3\] = half` in an object's body, is `explorations/compile-ladder/plan-31/probes/planner/PArrowField.fss`, and both print 'ran at size 2' at fcdf7bc2da. Walk receives the instance only at a parameter, a typed local variable and an assignment (the calls of `Fcn.received`: `interpreter/evaluator/BaseEnv.java:333`, `:614`; `values/NonPrimitive.java:273`), and applies no declared return type (row 387). Compiled, the checker refuses the call (`PArrowRetC.fss` there). |
+
+### Row 1076
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1076 | the code generator stops on a generic method called on a receiver typed by a type variable, 'ClassCastException: VarType to TraitType': the one … | FIXED | implementation gap (codegen) | `basic/expressions/method-invocation.tex`, "Dotted Method Invocations" | `ProjectFortress/compiler_tests/TypeVariableReceiverGenericMethod.test` | climb batch 33 run 1's F-34 measure | fixed `8e4cc0c16`; full text: history, row 1076 |
+
+### Row 1077
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1077 | under walk a variable declared `T^n` takes a library array, and printing it stops with an internal error: `v: RR64^3 = [1.0 2.0 3.0]` binds, then `println(v)` stops, 'bug! Couldn't figure out Matrix [\RR64\]^(3) <: Object' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/aggregate.tex`, "Array Expressions" | none | the arrays teaching page's workers | siblings: 24. At d3747846c1, `bin/fortress walk` of `v: RR64^3 = [1.0 2.0 3.0]`, `println("bound")`, `println(v)` in `run()` printed 'bound', then the bug, in `cast[\Object\](b)` (`Library/FortressLibrary.fss:33-36`) of `opr \|\|(a: String, b: Any)` (`:4743`), reached from `println(a: Any)` (`:4804`). `FTypeMatrix.subtypeOf` passes every type but a matrix to `FType.subtypeOf`, which answers only for itself, the top type and `Bottom`, else a bug (`interpreter/evaluator/types/FTypeMatrix.java:42-43`, `FType.java:315-319`). Which value carries walk's matrix type is not traced. Compiled, the program is refused: 'Desugaring MatrixType … to TraitType is not yet supported' (row 24). |
+
+### Row 1083
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1083 | under walk a function argument whose arrow type coerces to its parameter's arrow type is not converted, and the call fails: `callWide(f: ZZ32 -> ZZ64, x: ZZ32)` on `inc(y: ZZ32): ZZ32`, 'Unification error: Closure/Constructor for callWide param 1' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/conversions-coercions.tex`, "Coercions for Tuple and Arrow Types" | ProjectFortress/tests/XXXArrowCoercionFnArgument.fss | climb batch 33b rung W's skeptic | siblings: 395. F-128 names the arrow coercion among the conversions that walk's code does not make. Walk on the base's code and on rung W's alike: '(f:ZZ32->ZZ64) got arg inc(y:FortressLibrary.ZZ32):FortressLibrary.ZZ32 ZZ32->ZZ32'. The compiled path converts it, wrapping the argument in `fn x => coerce(f(x))` (`ProjectFortress/src/com/sun/fortress/compiler/desugarer/CoercionDesugarer.scala:184`): 5, also for a function expression argument (`compiler_tests/ArrowCoercionFnExprCompiled.test`), but not to a type of no parameters (row 1084). Workaround: declare the function at the parameter's arrow type. |
+
+### Row 1084
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1084 | on the compiled path a function whose arrow type of no parameters coerces to its parameter's, as `() -> ZZ32` at `() -> ZZ64`, dies when called: the coercion's function expression reads its own parameter as a top-level variable, 'NoClassDefFoundError: XXXArrowCoercionThunk$CoercionDesugarer#1' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/conversions-coercions.tex`, "Coercions for Tuple and Arrow Types" | ProjectFortress/compiler_tests/XXXArrowCoercionThunk.test | climb batch 33b rung W's skeptic | siblings: 315. The coercion desugarer wraps the argument in `fn x => coerce(f(x))`, `x` of the domain type (`ProjectFortress/src/com/sun/fortress/compiler/desugarer/CoercionDesugarer.scala:165`, `:184`); at the domain `()` the wrapper's `apply` reads `x` as a member of the component's class; not traced further. The base's code and rung W's alike; at one parameter the coercion runs (`compiler_tests/ArrowCoercionFnExprCompiled.test`). Walk refuses the call (row 1083). A conditional operator's thunk of a reduction so coerced puts three function expressions at one span, which compile on rung W's code. Workaround: declare the function at the parameter's arrow type. |
+
+### Row 1093
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1093 | the compiled checker refuses a method call on a value of a type variable whose bound is another type variable bounded by the method's trait: `x.n()` with `x: F` in `chained[\H extends Gen, F extends H\]`, 'No such method F.n.'; walk runs the call | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Type Parameters" | `ProjectFortress/compiler_tests/XXXMethodThroughTypeVariableBound.test` | climb batch 34 rung T | siblings: 1076, 1072. The section lets a naked type variable stand in a type parameter's `extends` clause, excluding one only from a trait's or object's, so `F` lies below `Gen` through `H`. Under walk on 639eef1806 the program prints 7. A trait as the bound, written in the parameter's `extends` clause or in a `where` clause, is read. Once the checker accepts the form, the code generator's owner of a generic method's call (`CodeGen.typeVariableMethodOwner`) reads only bounds that are trait types, not a bound's own bounds. Workaround: bound `F` by the trait. |
+
+### Row 22
+
+its citations written R-N by rewrite-row-citations.py
+
+| 22 | under walk, an object of the program that extends the library's closed `Number` below none of its listed types, `object Value … extends Number`, loads and runs | DUPLICATE | implementation gap (walk) | `Specification/basic/traits.tex`, "Trait Declarations" | `ProjectFortress/tests/XXXComprisesLibraryTraitUnlistedExtender.fss` | ours, astra | duplicate of row 551; full text: history, row 22 |
+
+### Row 77
+
+its citations written R-N by rewrite-row-citations.py
+
+| 77 | the compiled checker refuses a call, on a value of a closed trait, of a method declared only in the trait's listed types: `t.tsum()`, with `t: Tree`, `Tree comprises { Leaf, Node }` and `tsum()` declared in `Leaf` and `Node`, is refused | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/traits.tex`, "Trait Declarations" | none | ours | siblings: 78. `No such method Tree.tsum.` at each of the three calls (two in `Node`'s `tsum`, one in `run`), exit 255, at c124c6b65. The traits chapter says every value of a closed trait is a value of a listed type. Walk runs the same program: `p20 3.0`. Probe `explorations/compiler-probes/p20.fss` (`t: Tree = Node(Leaf(1.0), Leaf(2.0))`, then `t.tsum()`), in the parent of `c69cb2064`. Workaround, not run: declare `tsum()` abstract in `Tree`. P-60 gives coverage to the compiled checker's overloading rules only, not its general subtype test, which this call needs. full text: history, row 77 |
+
+### Row 78
+
+its citations written R-N by rewrite-row-citations.py
+
+| 78 | the compiled checker refuses a call on a value of a closed trait whose overloads are declared only for the trait's listed types: with `tsum(t: Leaf)` and `tsum(t: Node)`, `tsum(t)` for `t: Tree`, `Tree comprises { Leaf, Node }`, is refused | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/overloading.tex`, "Overloading and Multiple Dispatch" | none | ours | siblings: 77. 'Could not check call to function tsum', `Leaf->RR64 is not applicable to an argument of type Tree.`, and the same for `Node`, at each of the three calls (two in `tsum(t: Node)`, one in `run`), exit 255, at c124c6b65. Walk runs the same program: `p10 3.0`. Probe `explorations/compiler-probes/p10.fss` (`t: Tree = Node(Leaf(1.0), Leaf(2.0))`, then `tsum(t)`), in the parent of `c69cb2064`. P-60 gives coverage to the compiled checker's overloading rules only, not its general subtype test, where applicability at `Tree` is decided. |
+
+### Row 112
+
+its citations written R-N by rewrite-row-citations.py
+
+| 112 | a `value` object may declare a `var` field: walk accepts it, mutates it in place, and the object then aliases like a reference object | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/objects.tex`, "Objects", "Value Objects" | none | run-b2 | `value object Counter(var n: ZZ32)` with `n := n + 1` prints `built Counter(1)` / `after bump Counter(2)`, with no diagnostic. After `d = c` and `c.bump()`, `c = VCounter(2)   d = VCounter(2)`, so the licence to copy value objects is not taken either. Nothing enforces the valueness of objects; the trait rule is enforced (row 115). Probes `explorations/run-b2/probes/g1a_varfield.fss`, `g1a_copy.fss`, in the parent of `22ea0cd90`. Compiled, `value object V(var n: ZZ32)` runs with its field in a cell, and `V(1) === V(1)` is `false`: `SEQV` compares cells by identity (`nativeHelpers/equalityRule.java:83`). The one library declares one, `Lazy` (`Library/Lazy.fss:18`). full text: history, row 112 |
+
+### Row 113
+
+its citations written R-N by rewrite-row-citations.py
+
+| 113 | `SEQV` (`===`) on two value objects compares only the fields that the object body declares; with none, it answers `true` for unequal objects | FIXED | implementation gap (walk) | `basic/objects.tex`, "Object Equivalence" | `ProjectFortress/tests/StrictEquivalenceRuleWalk.fss` | run-b2, run-b | fixed `598331c0d`; full text: history, row 113 |
+
+### Row 114
+
+its citations written R-N by rewrite-row-citations.py
+
+| 114 | the library's `Just` meets row 113's defect: `Just(1) SEQV Just(2)` is `true`, while `Just(1) = Just(2)` is `false` | DUPLICATE | implementation gap (walk) | `basic/objects.tex`, "Object Equivalence" | none | run-b2 | duplicate of row 113; full text: history, row 114 |
+
+### Row 115
+
+its citations written R-N by rewrite-row-citations.py
+
+| 115 | value traits work, and a reference object extending a value trait is rejected: the trait rule is the one valueness rule that is enforced | POSITIVE-VERIFIED | — | `basic/traits.tex`, "Value Traits" | `ProjectFortress/tests/NonValueBelowValueTypeWalk.fss` | run-b2 | The good case runs (`a.area + b.area = 18.0`, `Sq(3.0) SEQV Sq(3.0) = true`), though both instances print as `Shape(area=9.0)`, the inherited getter's rendering; `object Bad(s: RR64) extends Shape` gives `Bad: non-value subtype of value type Shape`. The check passes only the symbolic type of a type parameter (`FTraitOrObject.enforceValueness`, at fcdf7bc2da). The note at the head of `basic/traits.tex` ("Traits") that value traits are not yet supported is stale for this tree. Object valueness is not enforced (row 112). full text: history, row 115 |
+
+### Row 116
+
+its citations written R-N by rewrite-row-citations.py
+
+| 116 | the specification's `settable` abbreviation on a value object works: `z.im := 7.0` rebuilds the object | POSITIVE-VERIFIED | — | `basic/objects.tex`, "Value Objects" | none | run-b2 | `value object Cpx(settable re: RR64, settable im: RR64)`: `z = (1.0 + 2.0 i)`, after `z.im := 7.0` `z = (1.0 + 7.0 i)`, `z + z = (2.0 + 14.0 i)`. The receiver must be a `var`. This is the shipped path to the specification's own `Complex` example. Probe `explorations/run-b2/probes/g1a_settable.fss`, in the parent of `22ea0cd90`; full text: history, row 116 |
+
+### Row 117
+
+its citations written R-N by rewrite-row-citations.py
+
+| 117 | a value object with an `Array[\RR64,(ZZ32,ZZ32)\]` field and `opr +` and `opr juxtaposition` as functional methods works, and its extents can be recovered from the array alone | POSITIVE-VERIFIED | — | `basic/objects.tex`, "Value Objects"; `basic/traits.tex`, "Method Declarations" | none | run-b2 | `A + B = [ 2.0 3.5 ; 2.5 5.0 ;]` and `A B = [ 2.5 3.5 ; 4.0 5.0 ;]`. `a.bounds.extent.get` recovers the shape, so the carrier needs neither `nat` parameters nor stored extents: the escape from rows 23 and 25 that run-b2's `Mat` is built on. Probes `explorations/run-b2/probes/g1a_valobj.fss`, `g1a_valobj_arrayonly.fss`, in the parent of `22ea0cd90`. |
+
+### Row 124
+
+its citations written R-N by rewrite-row-citations.py
+
+| 124 | in an object body, field, getter and setter declarations must precede every method declaration | NEGATIVE-VERIFIED | design limit (parser) | `basic/objects.tex`, "Object Declarations"; `appendices/grammars/concrete-syntax.tex`, "Trait and Object Declarations" | none | run-b2, run-b | siblings: 125. `Field/getter/setter declarations should come before method declarations.`, from `NodeUtil.checkMembers` (`ProjectFortress/src/com/sun/fortress/nodes_util/NodeUtil.java:1561-1566` at c124c6b65); reordering fixes it (`bump = 4  twice = 6`). The grammar orders them: `GoInAnObject ::= Coercions? GoFrontInAnObject GoBackInAnObject?`, with `FldDecl` and `GetterSetterDef` only in the front group and `MdDef` only in the back. Probes `explorations/run-b2/probes/g4g_{field_after,getter_after,getter_before}.fss` (the last works) (parent of `22ea0cd90`); `explorations/run-b/probes/c14_lazy_grad_generators.fss` (parent of `ed6dafb52`); full text: history, row 124 |
+
+### Row 125
+
+its citations written R-N by rewrite-row-citations.py
+
+| 125 | a `property` placed after a method is rejected by row 124's ordering check, although the grammar allows `PropertyDecl` in both groups and the prose lets properties be freely commingled | NEGATIVE-VERIFIED | implementation gap (parser) | `appendices/grammars/concrete-syntax.tex`, "Trait and Object Declarations"; `basic/objects.tex`, "Object Declarations" | none | run-b2 | siblings: 124, 122. `Field/getter/setter declarations should come before method declarations.` is reported at the property's span: `NodeUtil.isFieldLike` counts a `PropertyDecl` as field-like (`ProjectFortress/src/com/sun/fortress/nodes_util/NodeUtil.java:1533` at c124c6b65), and `checkMembers` refuses a field-like declaration after a method (`:1561-1566`). Academic while row 122 (properties unimplemented) stands, but a separate defect, in the ordering check, that must be fixed too. Workaround: none while row 122 stands; a property before the methods passes this check, then stops as row 122 records. Probe `explorations/run-b2/probes/g4g_prop_after.fss`, in the parent of `22ea0cd90`. |
+
+### Row 126
+
+its citations written R-N by rewrite-row-citations.py
+
+| 126 | inside an object, a method cannot reach a getter by its naked name; `self.g` reaches it | NEGATIVE-VERIFIED | design limit (walk) | `basic/traits.tex`, "Method Declarations"; `basic/objects.tex`, "Field Declarations"; `basic/declarations.tex`, "Reach and Scope of Declarations" | none | run-b | siblings: 830. `Variable grad is not defined.` for the naked reference, while `self.grad` returns `6.0`. In `object Node(x: RR64)`, `getter grad(): RR64 = 2.0 x` is a method, while a naked reference reaches fields such as `x`; the specification's note: "Getters must always be called with the special syntax: receiver.getterName" (`Specification/basic/traits.tex:438-439`). Workaround: `self.g`. Probe `explorations/gap-ledger-probes/g24.fss`, in the parent of `e879b6a44`. |
+
+### Row 127
+
+its citations written R-N by rewrite-row-citations.py
+
+| 127 | the fields of an object expression are registered as top-level names, so two object expressions declaring the same field name collide, and so does … | FIXED | implementation gap (checker) | `basic/expressions/object.tex`, "Object Expressions" | `ProjectFortress/tests/ObjectExprFieldNamesWalk.fss` | run-b2 | fixed `e3623bfec`; full text: history, row 127 |
+
+### Row 128
+
+its citations written R-N by rewrite-row-citations.py
+
+| 128 | a getter declared in an object expression that sits inside a `do` block is rejected as a local function declaration | FIXED | implementation gap (parser) | `basic/expressions/object.tex`, "Object Expressions" | `ProjectFortress/tests/ObjectExprGetterInBlockWalk.fss` | run-b2 | fixed `e3623bfec`; full text: history, row 128 |
+
+### Row 130
+
+its citations written R-N by rewrite-row-citations.py
+
+| 130 | a trailing varargs parameter of a trait type, after a closure parameter, receives zero to n objects of different subtypes as a generator | POSITIVE-VERIFIED | — | `basic/functions.tex`, "Function Declarations" | none | run-b, run-c2 | `vec(4.0) children: <\|a, b, vec(1.0)\|>`: the factory shape that row 11 forces on object constructors. So does a runtime-sized array type: `flat(ms: Array[\RR64,(ZZ32,ZZ32)\]...)` takes nine matrices of five shapes in one call, and with `SUM[m <- ms] \|m\|` and `for m <- seq(ms)` inside, `flat(a, b) = [0#10][ 0.0 1.0 … 13.0 ]`, `\|flat(a, b, a)\| = 16`. A list comprehension of the same matrices fails (row 96): the parameter's declared type is runtime-sized, so no element-type join is computed. Probes `explorations/run-b/probes/c15b_factory_varargs.fss`, in the parent of `ed6dafb52`; `explorations/run-c/probes/q04a_varargs.fss`, in the parent of `4ebf80aec`; full text: history, row 130 |
+
+### Row 131
+
+its citations written R-N by rewrite-row-citations.py
+
+| 131 | function-expression parameters may be written without types, `fn (C_bar) => …`, including one stored in an object field and applied later | POSITIVE-VERIFIED | — | `basic/expressions/function.tex`, "Function Expressions" | none | run-b2 | Every pullback in run-b2's skeleton B is `fn (C_bar) => …`, and the skeleton reproduces its finite-difference check (`err = 2.79E-11`, `7.36E-13`, `9.79E-11`); `g1e_bigmerge` does it for a two-parameter closure. Contrast row 21, where static arguments on a generic method must be given. Probes `explorations/run-b2/probes/skelB.fss`, `g1e_bigmerge.fss`, in the parent of `22ea0cd90`; full text: history, row 131 |
+
+### Row 132
+
+its citations written R-N by rewrite-row-citations.py
+
+| 132 | an API can export an object whose operators are functional methods: `opr +`, `opr juxtaposition` and `opr[i,j]` declared in the `.fsi` all reach the importing component | POSITIVE-VERIFIED | — | `Specification/basic/components/source-code.tex`, "Export Statements"; `Specification/basic/traits.tex`, "Method Declarations" (functional methods) | none | run-b2 | `B[1,1] = 2.0  (A + A)[1,2] = 6.0`: matrix multiplication by juxtaposition and subscripting both cross the component boundary. The positive counterpart of row 30, where a *top-level* `opr` does not cross. Probes `explorations/run-b2/probes/apix/Core.fsi`, `Core.fss`, `UseCore.fss`, in the parent of `22ea0cd90`. |
+
+### Row 151
+
+its citations written R-N by rewrite-row-citations.py
+
+| 151 | a component may `export Executable` and its own API on two `export` lines, and an importing component calls its runtime-typed API functions (`Array[\RR64,ZZ32\]`, `Array[\ZZ32,ZZ32\]`) whose bodies call `nat`-generic functions, at two different sizes, correctly | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:162-164`, "Components and APIs" (`Exports ::= Export+`) | none | run-c | `Chk.run: l = 3.0 g = [0#6][ 0.0 1.0 2.0 3.0 4.0 5.0 ]` and `Chk.run: l2 = 7.5 \|g2\| = 9`: two sizes through one API, both right. Bears on contested row 83: no mis-unification when the `nat` generics stay behind runtime-sized API signatures. An API file must end with `end` (`Unmatched delimiter "api"` otherwise). The importer must run with the API's directory as the working directory (the source path starts at `.`). Probes `explorations/run-c/probes/api/` (`Prog.fsi`, `Prog.fss`, `Chk.fss`), in the parent of `4ebf80aec`. |
+
+### Row 152
+
+its citations written R-N by rewrite-row-citations.py
+
+| 152 | top-level values are initialised at component load in declaration order, including a tuple binding whose right-hand side reads a file (`(corpusTokens, corpusLengths) = loadCorpus(corpusPath)`) and a matrix built by a function declared above it (`causalMask`); functions declared later use them | POSITIVE-VERIFIED | — | `Specification/basic/variables.tex`, "Top-Level Variable Declarations" | `explorations/run-c/src/MicroGptFlat.fss` | run-c, run-c2 | Run from `explorations/run-c/src/`: `microgpt flat \| params 4192 \| corpus 2000 x 17 \| batch 1, 5 steps`, then `step 1 loss 3.3659669475848513` … `step 5 loss 3.2208830897506235`, the committed check's goldens. The corpus loads once, on import as on run: a top-level tuple binding's right side runs once (`tests/TopLevelTupleBindingOnceWalk`). A top-level tuple binding of literals, untyped (`(nEmbd, blockSize, nHead, headDim, vocabSize, bosId) = (16, 16, 4, 4, 27, 26)`) or typed (`(a: ZZ32, b: RR64) = (3, 2.5)`), binds every name: `(1) 16 16 4 4 27 26`, `(3) 3 2.5` (probe `explorations/run-c/probes/q04d_toplevel.fss`, in the parent of `4ebf80aec`); full text: history, row 152 |
+
+### Row 173
+
+its citations written R-N by rewrite-row-citations.py
+
+| 173 | an object declared in an api, constructor parameters and all its methods, is constructed in its component and used through the api by two importing components, also as the type of an exported top-level value (`corpus: Corpus`); a top-level `x: ZZ32 := 0` is updated by a function of its component | POSITIVE-VERIFIED | — | `Specification/basic/components/source-code.tex`, "Export Statements"; `Specification/basic/variables.tex`, "Top-Level Variable Declarations" | `explorations/run-c3/src/MicroGptFlatCheck.fss` | run-c3 | Read, not run; Run C3's check ended `VERDICT: 36 PASS, 0 FAIL of 36 -- ALL PASS`. `object Corpus(…)` is declared in the api with six methods (`explorations/run-c3/src/FlatData.fsi:12-19`), constructed only in its component (`FlatData.fss:123`); `MicroGptFlat` (`MicroGptFlat.fsi:16`) and `MicroGptFlatCheck` call `corpus.token(d, j)` and `corpus.length(d)` through the api; the mutable top-level `passed` and `failed` are incremented inside `report` (`MicroGptFlatCheck.fss:18-22`). Neighbours: row 132 (an object's operators), row 151 (functions on two `export` lines). full text: history, row 173 |
+
+### Row 312
+
+its citations written R-N by rewrite-row-citations.py
+
+| 312 | the code generator cannot compile a **mutable variable declared at the top level of a component**, `var v: T = e` or `v: T := e` | FIXED | implementation gap (codegen) | `Specification/basic/variables.tex`, "Top-Level Variable Declarations" | `ProjectFortress/compiler_tests/MutableTopLevelVar.test` | ours (ladder rung 3) | fixed 4d419c9e8 (ladder rung 3); full text: history, row 312 |
+
+### Row 313
+
+its citations written R-N by rewrite-row-citations.py
+
+| 313 | a **singleton object's field initializer runs lazily on the compiled path and eagerly in the interpreter**: `object P ff:ZZ32 = do O.p(1); 17 end end` at component level prints its side effect first under `walk` and only at the first read of `P.ff` under `fortress compile` | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/basic/components/initialization.tex`, "Initialization Order for Components" | none | ours (ladder rung 3) | A compiled top-level object is a class whose `<clinit>` the JVM runs on demand. The side-effect count is 7 either way; only the order of the lines differs. Program: `ProjectFortress/tests/immutableTopLevel.fss`, which asserts no order: compare its compiled run with walk's. The same demand-driven `<clinit>` gives a top-level *variable* the right order (`ProjectFortress/tests/InitOrderWithMutable.fss` passes), so this is the one place the two orders part. The compiled run's output is `explorations/compile-ladder/rung3/raw/immutableTopLevel.fss.run`, in the parent of `ab067d9b6`; its other difference from walk is row 76's spaces. full text: history, row 313 |
+
+### Row 320
+
+its citations written R-N by rewrite-row-citations.py
+
+| 320 | an api implemented by a component of another name does not link: a reference to its exported variable or function resolves to a class named after the api, which no component emits | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification-1.0-frozen/basic/components/overview.tex:33-35`, "Overview"; `Specification/basic/components/source-code.tex`, "Export Statements" | `ProjectFortress/compiler_tests/XXXExportVarRungXLinked.test` | ours | Fixed half: mutability crosses the api (`Operators.scala:467`, `CodeGen.forVarRef`), fixed 4e4b80253, test `ExportVarRungX`. Open: `packageAndClassName` is the component's (`CodeGen.java:397`); `functionalRefToPackageClassAndMethod` (`:4055-4115`) and `NamingCzar.jvmClassForToplevelDecl` (`NamingCzar.java:1699-1702`) resolve to the api's; `Linker.whoIsImplementingMyAPI` returns the api's own name (`linker/Linker.java:72-76`), so `fortress link` and walk, through `GraphRepository.java:347`, refuse, 'Could not find an implementation for API'; files compiled one by one die `NoClassDefFoundError: P8Api$shared`. Workaround: name the api after its component. full text: history, row 320 |
+
+### Row 323
+
+its citations written R-N by rewrite-row-citations.py
+
+| 323 | **`walk` rejects a singleton object's field initializer that reads a top-level *mutable* variable declared later in the component**, which the compiled path runs: `ProgramError: Attempt to find type of uninitialized variable: thunk (IntLiteralExpr …)` at the field's own line | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification-1.0-frozen/basic/variables.tex:122-123`, "Top-Level Variable Declarations"; `Specification-1.0-frozen/basic/components/initialization.tex:15-17,29-30`, "Initialization Order for Components" | none | ours | Controls: with the later variable immutable (`d: ZZ32 = 5` for `d: ZZ32 := 5`) walk accepts the program, and `ProjectFortress/tests/InitOrderWithMutable.fss` shows walk accepts a *top-level* initializer reading a later mutable variable; the failure is specific to a singleton object's field. Compiled: `a = 11 b = 10 c = 12 Holder.f = 5 d = 5`. Probes `explorations/compile-ladder/repair-r1-atomic-static/probes/skeptic/SK5InitFwd.fss` and `SK26InitFwdImmutable.fss` (the control), in the parent of `ab067d9b6`. A typed or computing top-level reader of a later mutable variable fails too (row 1023). full text: history, row 323 |
+
+### Row 343
+
+its citations written R-N by rewrite-row-citations.py
+
+| 343 | **under walk, a top-level variable exported through an api is undefined when the implicitly imported library declares its name too** (`shared`), and neither path reports the static error of two declarations of one name in one namespace | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification-1.0-frozen/basic/declarations.tex:426-431`, "Reach and Scope of Declarations"; `Specification/basic/components/source-code.tex`, "Export Statements" | none | ours (rung X's skeptic) | Walk: `undefined variable [shared]`, against `shared[\T extends Any\](x:T):T` at `Library/FortressLibrary.fsi:45`. `BuildApiEnvironment.forVarDecl` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildApiEnvironment.java:118-140`) binds the name only when `getValueRaw(sname)` answers a value, else adds it to `api.unresolvedExports` (`:135`); `putValueRaw` (`:132`) copies the value. The compiled prelude has no `shared`; the static error belongs in the checker. Workaround: a free name works, mutable or immutable. Probes `explorations/compile-ladder/rung-export-var/probes/skeptic/SkKw*.fss`, in the parent of `ab067d9b6`. full text: history, row 343 |
+
+### Row 354
+
+its citations written R-N by rewrite-row-citations.py
+
+| 354 | the compiled checker refuses, in an api, every declared type that extends a trait whose `comprises` clause has `...`, listed or not, so the grammar's listed-plus-ellipsis form cannot be written in an api that declares the listed type | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/components/source-code.tex`, "Export Statements"; `Specification/basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/XXX3q.test` | climb batch 3 rung L | siblings: 357. The refusal, 'Invalid comprises clause: a trait with a comprises ..., such as T, should not be extended', is a test of `isApi` and the ellipsis alone (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala:338-341` at c124c6b65). The team's `ProjectFortress/test_library/Compiled3.q.fsi:12-15` has the shape; `compiler_tests/XXX3q.test` and `XXX10p.test` pin the refusal. Workaround: declare the extender in the component. Repair: `explorations/compile-ladder/rung-library-defects/REPORT.md`. A red/green run must clear the component's `analyzed_cache` and `bytecode_cache` entries, or a stale cache shows the `XXX` test red. full text: history, row 354 |
+
+### Row 357
+
+its citations written R-N by rewrite-row-citations.py
+
+| 357 | `Library/IntMap.fsi` declares `trait IntMap … comprises { ... }` (`:20-22`) and, in the same api, `trait NonEmptyIntMap[\Val\] extends IntMap[\Val\]` (`:64`), against the ellipsis rule; the compiled checker refuses it at `:64` | NEGATIVE-VERIFIED | library bug (library) | `Specification/basic/traits.tex`, "Trait Declarations"; `Specification/basic/components/source-code.tex`, "Export Statements" | none | climb batch 3 rung L's skeptic | siblings: 354. The refusal: 'Invalid comprises clause: a trait with a comprises ..., such as IntMap.IntMap, should not be extended'. The component's clause is `{ EmptyIM[\Val\], NonEmptyIntMap[\Val\] }` (`Library/IntMap.fss:26` at c124c6b65) and `EmptyIM` is private, so the specification's form is `comprises { NonEmptyIntMap[\Val\], ... }`, which row 354 then refuses: the repair waits on row 354. No gated test compiles `IntMap`: the count stage compiles `Library/FortressLibrary.fss` alone (`explorations/coordinator/tools/checker-count/run.sh:76`). Capture `explorations/compile-ladder/rung-library-defects/probes/skeptic/intmap-api-run.txt`, gone. full text: history, row 357 |
+
+### Row 371
+
+its citations written R-N by rewrite-row-citations.py
+
+| 371 | under walk, an `excludes` clause is not checked against an `extends` clause: `object Both extends { A, B }` with `trait A excludes { B }` runs, as do the generic and size forms, where the compiled checker refuses each | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/traits.tex`, "Trait Declarations"; `Specification/basic/types-vals-vars.tex`, "Relationships between Types" | none | climb batch 3 rung M's skeptic | siblings: 293, 551. Walk skips `TypeHierarchyChecker` (`ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java:166-190`), which refuses with 'Types A and B exclude each other' (`TypeHierarchyChecker.scala:298-300` at d4d454f9d) and 'Type Both excludes A but it extends A' (`:307-308`). Fix: that check under walk, or one where walk orders a trait's extends (`FTraitOrObject.java:237-252`). Forms that run: `U[\T\] excludes { V[\T\] }`; `Vec[\3\]`, `Vec[\4\]` (row 414); `trait Tx extends Any excludes { Object }`, whose object is an `Object`; row 293's `Matrix` and `MultiplicativeRing` carrier, whose `+` fails, 'has neither body nor def instanceof Method'. full text: history, row 371 |
+
+### Row 372
+
+its citations written R-N by rewrite-row-citations.py
+
+| 372 | under walk, a cyclic trait hierarchy, `trait X extends Y end` with `trait Y extends X end`, overflows the stack with no source location instead of … | FIXED | implementation gap (walk) | `Specification/basic/traits.tex`, "Trait Declarations" | `ProjectFortress/tests/CyclicTraitHierarchyWalk.fss` | climb batch 3 rung M's skeptic | fixed `7ae58b5ef`; full text: history, row 372 |
+
+### Row 375
+
+its citations written R-N by rewrite-row-citations.py
+
+| 375 | the compiled path cannot compile an object expression: `o: Shape = object extends Shape end` stops `fortress compile` with `CompilerError: Can't compile ObjectExpr at file:line` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/object.tex`, "Object Expressions" | `ProjectFortress/compiler_tests/XXXObjExprRungS.test` | climb batch 3 rung S's skeptic | siblings: 570. `CodeGen.defaultCase` throws it (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:1675-1677`, `throw sayWhat(x)`, at c124c6b65): `CodeGen` has no `forObjectExpr`, and the desugaring that would lift an object expression into a declaration runs only under `fortress desugar` (`Shell.getObjExprDesugaring()`, `ProjectFortress/src/com/sun/fortress/Shell.java:262-264`, set at `:446`). Walk runs the same program. Over two traits, code generation stops earlier, `emitDesc of type AND(A,B) failed` (row 570). Rows 127 and 128 are object-expression defects of the disambiguator and the syntax checker. full text: history, row 375 |
+
+### Row 407
+
+its citations written R-N by rewrite-row-citations.py
+
+| 407 | under walk, a trait that `comprises` its own type parameter, `trait BinPred[\T, opr OP\] comprises T` with one extender `trait Sample extends BinPred[\Sample, SQCAP\]` and `object S extends Sample`, overflows the stack | NEGATIVE-VERIFIED | implementation gap (walk) | silent | none | climb batch 5 rung S's skeptic | siblings: 372. The frames repeat `FType.excludesOther` (`FType.java:209` at c124c6b65), `SymbolicType.excludesOtherInner` (`SymbolicType.java:80`) and the loop over comprised types (`FType.java:288-294`); without `comprises T` it runs. The compiler library's idiom (`Library/CompilerAlgebra.fsi:16`, `:24`); `Integral[\I extends Integral[\I\]\] ... comprises I` overflows alike. Fix: stop the exclusion test at a clause's type variable (unapplied: `explorations/perf-probes/self-type-idiom/self-type-idiom.patch`). Whether a bare type variable may be listed is unsaid (F-171). Probes `explorations/compile-ladder/rung-spec-route-a/probes/skeptic/SkOprArgs*.fss`, gone. full text: history, row 407 |
+
+### Row 459
+
+its citations written R-N by rewrite-row-citations.py
+
+| 459 | `AnyIntegral`'s `comprises` clause has no library-only spelling on the flat library that both paths accept | FIXED | library gap vs spec (library) | `Specification/basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/ComprisesGenericSubtrait.test` | climb batch 7 rung H | fixed 079f54ea9 (climb batch 7C, rung Y); full text: history, row 459 |
+
+### Row 474
+
+its citations written R-N by rewrite-row-citations.py
+
+| 474 | **the compiled checker types each variable of a top-level tuple binding so that it is accepted anywhere, and an operator applied to one ends its … | FIXED | implementation gap (checker) | `Specification-1.0-frozen/basic/variables.tex:68-75`, "Top-Level Variable Declarations" (tuple notation, `:99-101`) | `ProjectFortress/compiler_tests/XXXTopLevelTupleBindingType.test` | ours (decision D's diff) | fixed `060f3ec09`; full text: history, row 474 |
+
+### Row 487
+
+its citations written R-N by rewrite-row-citations.py
+
+| 487 | the compiled checker checks a `comprises` clause at the closed trait's immediate subtypes only, so a type declared in another unit below a generic subtrait of a closed trait is accepted though no listed type is above it | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/traits.tex`, "Trait Declarations" | `ProjectFortress/tests/XXXComprisesGenericChildAcrossComponents.fss` | `anyintegral-comprises-ways.md`; climb batch 7C rung Y | siblings: 489, 490, 551. `everyKnownSubtypeListed` (`TypeHierarchyChecker.scala:405-415` at c124c6b65) sees only the extenders known at the closed trait's unit, so `trait MyIntegral extends Integral[\MyIntegral\] end` in another component compiles. The sound check is at object declarations. The test is walk's half (row 551). With the team's `NOT YET` clause live (P-44; not taken today), the program is valid and the checker no longer lets the five integer types cover `AnyIntegral`, the closure P-60 assumes; the hole stays for a program's own closed traits (`explorations/perf-probes/anyintegral-comprises-where/REPORT.md` section 2). full text: history, row 487 |
+
+### Row 489
+
+its citations written R-N by rewrite-row-citations.py
+
+| 489 | the compiled checker's `comprises` rule for a generic subtrait of a generic closed trait reads the clause in the subtrait's own type-variable names, so its verdict on an extender changes when the extender renames its type variable | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/XXXComprisesGenericRenamed.test` | climb batch 7C rung Y's skeptic | siblings: 414, 487, 490. The test's `trait Paired[\S\] extends { Filled[\S\], Marked[\S, ZZ32\] }`, under `Crate[\T\] comprises { Filled[\T\] }` and `Marked[\T, U\] extends Crate[\T\]`, is wrongly refused ('Marked is not eligible'), and accepted spelled `Paired[\T\]`; walk runs both. Cause: `TypeHierarchyChecker.scala:333` (at c124c6b65) checks `Paired` against `subst_comprises` (`:327`), in `Marked`'s variables, not `Paired`'s arguments. The same capture wrongly accepts row 414's `Odd[\T\]`, refused as `Odd[\V\]`. Repair: `explorations/compile-ladder/rung-comprises-checker/SKEPTIC.md`; it changes approved code (POSITIONS P-44, P-60), so it is the curator's. full text: history, row 489 |
+
+### Row 490
+
+its citations written R-N by rewrite-row-citations.py
+
+| 490 | the compiled checker's `comprises` rule finds the extenders of a generic subtrait by the simple text of its name, over the unit and every api in its environment, so the extenders of an unrelated trait of the same name count | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/traits.tex`, "Trait Declarations" | none | climb batch 7C rung Y's skeptic | siblings: 487, 489. The match is `st.getName.getText.equals(tt.getName.getText)` (`TypeHierarchyChecker.scala:410` at c124c6b65). Api `SkNameA` declares `trait G[\X\] extends Closed`, which nothing extends, over `Closed comprises { Listed }` (api `SkNameD`), and imports `SkNameB.{K}`, where `SkNameB` declares an unrelated `G[\X\]` and `K extends { Listed, G[\ZZ32\] }`: `K` counts as an extender of `SkNameA`'s `G`, so the checker accepts `SkNameA` and refuses it without the import. The same match can refuse a true clause. Fix: compare declarations, not names. Probes `explorations/compile-ladder/rung-comprises-checker/probes/skeptic/SkName*.fsi`, gone. full text: history, row 490 |
+
+### Row 491
+
+its citations written R-N by rewrite-row-citations.py
+
+| 491 | the specification's passages that read a `comprises` clause at the level of types are not restated for the reading climb batch 7C adopts | FIXED | implementation gap (specification) | `Specification/basic/types-vals-vars.tex`, "Intersection and Union Types"; `Specification/advanced/overloading.tex`, "Meet Rule"; `Specification/basic/functions.tex`, "Abstract Function Declarations" | `ProjectFortress/compiler_tests/ComprisesBetweenTwoClosed.test` | climb batch 7C rung X | fixed 576b4c287 (climb batch 7b, rung S); full text: history, row 491 |
+
+### Row 551
+
+its citations written R-N by rewrite-row-citations.py
+
+| 551 | under walk, the load check does not check a `comprises` clause declared outside the main component, so a type below none of its listed types loads and can dispatch to whichever of two incomparable declarations was written first | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/traits.tex`, "Trait Declarations" | `ProjectFortress/tests/XXXComprisesLibraryTraitUnlistedExtender.fss` | climb batch 7b rung W's skeptic | siblings: 487, 595, 596, 597, 598. Main component's half fixed `7ed2a8387`; `checkComprisesClauses` skips another unit's clause (`interpreter/evaluator/BuildEnvironments.java:1239`, at 046c410c43); a two-trait case in history. The reproducer's `object Value extends AnyIntegral`, below none of `AnyIntegral`'s listed types, loads and prints `Value`. A program's object below `ZZ32`, `ZZ64`, `ZZ`, `NN64` or `RR64` is refused at load, 'Attempt to extend object type ZZ32', each being an object (`ProjectFortress/tests/NumberTypeExtendRefusedWalk.fss`). A fix revises Appendix I's "The traits that extend a closed trait". full text: history, row 551 |
+
+### Row 595
+
+its citations written R-N by rewrite-row-citations.py
+
+| 595 | the library's `Reflect` component breaks `Type`'s `comprises` clause: `object Reflect[\T\]() extends Type` (`Library/Reflect.fss:305`) is below none of the six types `Type` lists (`Library/Reflect.fss:21-23`, `Library/Reflect.fsi:9-11`) | NEGATIVE-VERIFIED | library bug (library) | `Specification/basic/traits.tex`, "Trait Declarations" | none | climb batch 9 rung K | siblings: 596, 551. Walk loads it (row 551). A check that read each component's own clauses refuses at load every program importing `Reflect` (`tests/ReflectTest.fss`, `ReflectiveNumberTypes.fss`, `ReflectiveQuickCheckTest.fss`): 'Invalid comprises clause: Type has a comprises clause but its immediate subtype Reflect is not eligible to extend it'; measured in `explorations/compile-ladder/rung-walk-load-check/REPORT.md` section 5, 'BREACH same Reflect.Reflect extends Reflect.Type', the only breach among the 41 library apis walk imports. Its repair, before the check reads the library, is the curator's: `Reflect[\T\]` below a listed type, or `Type`'s clause revised. full text: history, row 595 |
+
+### Row 596
+
+its citations written R-N by rewrite-row-citations.py
+
+| 596 | three team tests and two demos declare objects extending the library's `Exception` directly, below none of its listed types: `tests/extendException.fss:17`, `atomicList.fss:24`, `typeTests.fss:15`, `demos/tictactoe.fss:29`, `newtictactoe.fss:26` | NEGATIVE-VERIFIED | library bug (tests) | `Specification/basic/exceptions.tex`, "Types of Exceptions" | none | climb batch 9 rung K | siblings: 595, 551. Walk loads them (row 551); the compiled checker over the one library refuses them, as would a walk check reading the library's clauses (`explorations/compile-ladder/rung-walk-load-check/REPORT.md` section 5, `:199`). The repair, a team-test edit, is the curator's: extend `UncheckedException`. `tests/extendNumber.fss`, once the row's fourth program, needs none: `Number` has no `comprises` clause (P-160). full text: history, row 596 |
+
+### Row 597
+
+its citations written R-N by rewrite-row-citations.py
+
+| 597 | under walk, an object expression is not read against a `comprises` clause: with row 551's set, `z = object extends { S, T } end; println(f(z))` prints `f(S)`, and with `S comprises { U, V }` alone a typecase on such a value takes neither listed arm | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/traits.tex`, "Trait Declarations" | `ProjectFortress/tests/XXXComprisesObjectExpressionUnlisted.fss` | climb batch 9 rung K's skeptic | siblings: 551. Row 551's set: `S comprises { U, V }`, `T comprises { V, W }`, `U excludes W`, `V extends { S, T }`, `f(S)`, `f(T)`, `f(V)`. Walk's closure check (`ComprisesCheck.check`, `BuildEnvironments.java:1299-1313` at c124c6b65) reads declared traits and objects only, not an object expression's `extends` clause. The compiled checker refuses such an object expression (`aa07efb31`; `checkObjectExprComprises`, `TypeHierarchyChecker.scala:64`, `:73`), asserted by `compiler_tests/XXXObjectExpressionUnlistedExtender.test`, with the guard `ObjectExpressionListedExtender.test`. full text: history, row 597 |
+
+### Row 598
+
+its citations written R-N by rewrite-row-citations.py
+
+| 598 | under walk, the load check does not check a `comprises` clause's other half, that each listed type extends the trait at every instantiation: `Expr[\T\] comprises { IntE, BoolE }` with `object IntE extends Expr[\ZZ32\]` and `object BoolE extends Expr[\Boolean\]` loads | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/traits.tex`, "Trait Declarations" | `ProjectFortress/tests/XXXComprisesListedTypeExtendsEachInstance.fss` | climb batch 9 rung K's skeptic | siblings: 551. Walk's `ComprisesCheck.check` (`BuildEnvironments.java:1299-1313` at c124c6b65) checks each extender against the listed types, never each listed type against the trait at every instantiation. The compiled checker refuses the program: 'Invalid comprises clause: IntE is included in the comprises clause of Expr but IntE does not extend Expr[\T\]' (`explorations/compile-ladder/rung-walk-load-check/SKEPTIC.md` section 3). The specification refuses it ("these statements hold of each instantiation", the same SKEPTIC section 3); the report finds walk's dispatch sound without this half (`explorations/compile-ladder/rung-walk-load-check/REPORT.md` section 5). full text: history, row 598 |
+
+### Row 605
+
+its citations written R-N by rewrite-row-citations.py
+
+| 605 | the compiled checker reads a naked reference to a field inside its object as the inherited getter of that name, typed `()->T` | FIXED | implementation gap (checker) | `basic/objects.tex`, "Field Declarations" | `ProjectFortress/compiler_tests/FieldBesideInheritedGetter.test` | climb batch 9 rung S | fixed aa07efb31 (climb batch 10, rung C); full text: history, row 605 |
+
+### Row 637
+
+its citations written R-N by rewrite-row-citations.py
+
+| 637 | **the compiled export check requires an api declaration for a component trait's private abstract method**: an api `trait Shape area(): ZZ32 end` met … | FIXED | implementation gap (checker) | `Specification/basic/components/source-code.tex`, "Export Statements" | `ProjectFortress/compiler_tests/ExportPrivateAbstractMember.test` | climb batch 10, rung N | fixed `2d22d3a35`; full text: history, row 637 |
+
+### Row 648
+
+its citations written R-N by rewrite-row-citations.py
+
+| 648 | under walk, a top-level variable initialized with an object expression stops the program at load: `zz = object extends A end` raises 'Missing value: … | FIXED | implementation gap (walk) | `basic/expressions/object.tex`, "Object Expressions" | `ProjectFortress/tests/ObjectExpressionTopLevelVariableWalk.fss` | climb batch 11 rung W's skeptic | fixed `fdd377ead`; A singleton object's field: tests/ObjectExpressionSingletonFieldWalk.fss; an importing component's top-level variable: c17cff594, tests/ObjectExpressionImportedVariableWalk.fss; full text: history, row 648 |
+
+### Row 649
+
+its citations written R-N by rewrite-row-citations.py
+
+| 649 | under walk, an object that inherits an abstract method and declares no body for it loads, and a call of the method stops with an `InterpreterBug`, … | FIXED | implementation gap (walk) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/AbstractMethodUndefinedWalk.test` | climb batch 11 rung W's skeptic | fixed `fdd377ead`; also AbstractMethodUndefinedObjectExpressionWalk and AbstractOverrideUndefinedWalk; residues rows 665 and 666; climb batch 12 rung W; full text: history, row 649 |
+
+### Row 665
+
+its citations written R-N by rewrite-row-citations.py
+
+| 665 | under walk, the load check of an inherited abstract method left without a body skips generic objects and object expressions in generic functions: `object G[\T\]() extends S end`, `S` declaring `tag(self, x: ZZ32): ZZ32` abstract, loads and runs | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/XXXAbstractMethodUndefinedGenericWalk.fss` | climb batch 12 rung W | siblings: 647, 649, 653, 693. The check runs only where the object's type is no instance of a generic: `declared = !(selfType instanceof GenericTypeInstance)` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:263` at cdb84fba5), and `checkForDef` returns for an instance (`:431`); the check reads no generic declaration. `XXXAbstractMethodUndefinedGenericObjectExpressionWalk` gates the object expression. The `override` check reads generic types at the declaration (`BuildEnvironments.java:895`). A check of each instance would ask for coverage (P-147), which by reading `IntMap`'s and `Random`'s objects now meet (rows 667, 668); not measured at instances. |
+
+### Row 666
+
+its citations written R-N by rewrite-row-citations.py
+
+| 666 | under walk, an object that inherits an abstract method and declares a body only at narrower parameter types loads: `object O extends S` declaring … | FIXED | implementation gap (walk) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/AbstractMethodPartlyDefinedWalk.test` | climb batch 12 rung W | fixed `f9fe5c874`; climb batch 14 rung W, P-147. `Constructor.definedBelow` gathers every body of the name and self position at or below the abstract parameter types, and asks that together they cover them, with `comprises` clauses read (`coverParts`; `OverloadedFunction.someBelow`). `XXXAbstractMethodPartlyDefinedWalk` is promoted to `AbstractMethodPartlyDefinedWalk`. Also `AbstractMethodNotCoveredWalk` (refused) and `AbstractMethodCoveredWalk` (covered). Rows 668 and 669 were repaired first.; full text: history, row 666 |
+
+### Row 667
+
+its citations written R-N by rewrite-row-citations.py
+
+| 667 | the library's `IntMap` objects `EmptyIM`, `SingletonIM` and `NodeIM` define no body for `IntMap`'s abstract `genComb`, which `combine` calls, so … | FIXED | library bug (library) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/IntMapCombine.fss` | climb batch 12 rung W | fixed `9ba86f7da`; climb batch 13 rung O writes `genComb` in `EmptyIM`, `SingletonIM` and `NodeIM` (`Library/IntMap.fss:213-220`, `:386-403`, `:633-648` at 636d687b3), in the shapes of `Map`'s `combine` and `IntMap`'s own `addU`, `add`, `UNION` and `intersectionOp`; `IntMapCombine` checks each result's structure against the map built directly; full text: history, row 667 |
+
+### Row 668
+
+its citations written R-N by rewrite-row-citations.py
+
+| 668 | the library's `SeededRandomGenWithDistribution` defines no body for `SeededRandomGen`'s abstract `seedSize` and `reseed(seedvec: … | FIXED | library bug (library) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/SeededRandomGenAbstractMethods.fss` | climb batch 12 rung W | fixed `f9fe5c874`; climb batch 14 rung W. The proxy's `seedSize` and `reseed` delegate to its generator, and `reseed` returns the proxy itself (`Library/Random.fss:179-182`). `MersenneTwisterInit`'s `perturbed` takes `Generator[\ZZ32\]` (`:345`). That also mends `MersenneTwister`'s `perturbed` for a generator that is not indexed, asserted in the same test.; full text: history, row 668 |
+
+### Row 669
+
+its citations written R-N by rewrite-row-citations.py
+
+| 669 | the library's QuickCheck generators define `AnyGen`'s abstract `perturb(obj: Any, g: AnySeededRandomGen)` only at their element type, so `perturb` of … | FIXED | library bug (library) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/AnyGenPerturbOtherType.fss` | climb batch 12 rung W | fixed `f9fe5c874`; climb batch 14 rung W. `AnyGen`'s `perturb` has `Gen`'s default body, `= g` (`Library/QuickCheck.fss:82`; api `QuickCheck.fsi:60`). A generator given a value of another type returns the random number generator as it is.; full text: history, row 669 |
+
+### Row 670
+
+its citations written R-N by rewrite-row-citations.py
+
+| 670 | the team's demos leave inherited abstract methods without a body, so walk refuses them at load: `FileBasedReadList` under `ReadList`'s `nextRange()` … | FIXED | library bug (tests) | `basic/traits.tex`, "Method Declarations" | none | climb batch 12 rung W | fixed `5e60e356a`; the demos run in no suite; with nextRange removed from ReadList in GenomeUtil1z.fss and GenomeUtil2a.fss, and npbft's Complex an AdditiveGroup[\Complex\] (npbft.fss:36), BirdCount1z, BirdCount2a and npbft load and run to their end under walk (compile-ladder/rung-team-demos/REPORT.md section 3), and on the merged tree; full text: history, row 670 |
+
+### Row 693
+
+its citations written R-N by rewrite-row-citations.py
+
+| 693 | under walk, an `override` over an inherited declaration whose parameter types mention a static parameter is not refused when it overrides nothing, in an object expression with static parameters or a generic declaration extending a type under a `where` clause: `override f(x: String)` over `f(x: T)` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/XXXOverrideObjectExpressionOverParamWalk.fss` | climb batch 13 rung W's skeptic | siblings: 653, 665. Walk's rewrite gives an object expression the static parameters it uses without the where clauses of the declarations around it (`ProjectFortress/src/com/sun/fortress/nodes_util/ExprFactory.java:1127` at c124c6b65), and the stand-in reads an extends clause under a where clause as unconditional (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java:1085`), so `Constructor.checkOverrides` counts such an inherited declaration, unless its parameter types equal the override's, as possibly overridden (`values/Constructor.java:688`, `boundsUnread`, `symbolicDomain`). The where-clause shape: `XXXOverrideNothingConditionalExtensionWalk`. |
+
+### Row 708
+
+its citations written R-N by rewrite-row-citations.py
+
+| 708 | under walk, the abstract-method load check does not refuse an object whose coverage search does not settle: one body `g(self, a: P1, ..., e: P1)` … | FIXED | implementation gap (walk) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/AbstractMethodCoverUnsettledWalk.test` | climb batch 14 rung W's skeptic | fixed `59b1d0a4d`; walk's definedBelow refuses where its search does not settle, and counts an unreadable body as no cover (climb batch 15 rung O); full text: history, row 708 |
+
+### Row 709
+
+its citations written R-N by rewrite-row-citations.py
+
+| 709 | the compiled checker refuses an object whose concrete methods cover an inherited abstract method of two parameters only through combinations of the … | FIXED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/AbstractMethodCoveredPairs.test` | climb batch 14 rung W's skeptic | fixed `59b1d0a4d`; AbstractMethodChecker.coveredByParts splits each position through comprises clauses within walk's bounds (climb batch 15 rung O); a method with static parameters of its own is 725; full text: history, row 709 |
+
+### Row 710
+
+its citations written R-N by rewrite-row-citations.py
+
+| 710 | the team demo `ProjectFortress/demos/trips.fss:97-98` declares `object generator(...) extends StandardTotalOrder[\trip\]`, which the self-type rule … | FIXED | library bug (tests) | `basic/traits.tex`, "Trait Declarations" | none | climb batch 14 rung S | fixed `5e60e356a`; trips.fss:96's generator extends StandardTotalOrder[\generator\]; the distance stage's driver over the demo reports no self-type error (acyclic errors=0); its other refusals are row 817 (compile-ladder/rung-team-demos/REPORT.md section 4); full text: history, row 710 |
+
+### Row 725
+
+its citations written R-N by rewrite-row-citations.py
+
+| 725 | the compiled checker splits no tuple of parameter types through `comprises` clauses where the abstract method or a concrete method below it has its own static parameters: bodies `g[\T extends Side\](self, x: Ping, y: T)` and `g(self, x: Pong, y: Side)` under `g(self, x: Side, y: Side)` are refused | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXAbstractMethodCoveredPairsGeneric.test` | climb batch 15 rung O | siblings: 723, 728. `Side comprises { Ping, Pong }`. 'Domain (Side, Side) is not a subtype of OR((Pong, Side),(Ping, T$7))': `coveredByParts` splits only where neither the abstract method's domain nor a covering domain has static parameters (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala:135-145` at c124c6b65), and the union test compares the tuple with each member alone. Without static parameters the split covers (`AbstractMethodCoveredPairs`). Walk cannot load the object (723). The object is refused too, wrongly, where its bodies without static parameters cover and another body has a static parameter of its own. |
+
+### Row 728
+
+its citations written R-N by rewrite-row-citations.py
+
+| 728 | under walk, an object whose one definition of an inherited abstract method has a static parameter of its own and covers it is refused at load: `g[\T extends Side\](self, x: T)` under `g(self, x: Side)`, 'does not define an abstract method declared in type H' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/XXXAbstractMethodGenericBodyWalk.fss` | climb batch 15 rung O's skeptic | siblings: 665, 725. `Constructor.checkForDef` refuses (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:431-433` at c124c6b65) where `definedBelow` (`:480`) finds no cover among the bodies; not located further. The compiled path compiles and runs it, and also the two-parameter shape `g[\T extends Side\](self, x: T, y: Side)` under `g(self, x: Side, y: Side)`. Both paths refuse bodies at `(U, Ping)` and `(U, Pong)`, each with `U extends Side`, under `g[\U extends Side\](self, x: U, y: Side)` (725 on the compiled path). |
+
+### Row 737
+
+its citations written R-N by rewrite-row-citations.py
+
+| 737 | the compiled checker gives a component's function that leaves out its return type the return type of the exported api's first declaration of its name, … | FIXED | implementation gap (checker) | `basic/components/type-inference.tex`, "Type Inference for Components" | `ProjectFortress/compiler_tests/OmittedReturnTypeFromApi.test` | climb batch 16 rung H | fixed `091ec54df`; climb batch 17 rung C (68b58b237 on its branch): `isExported` takes the api declaration of the function's own parameter types, compared by `ExportChecker.equalTypes`, and does the same for dotted and functional methods (`OmittedMethodReturnTypeFromApi`); `:130` is out of both stages, count 38 and distance 48 on the rung's tree. Row 488 is its duplicate.; full text: history, row 737 |
+
+### Row 743
+
+its citations written R-N by rewrite-row-citations.py
+
+| 743 | an object whose `extends` clause names `Any` is not an `Object` on either path: for `object Inf extends Any end`, `typecase Inf of Object => …` takes … | FIXED | implementation gap (walk) | `basic/traits.tex`, "Trait Declarations" | `ProjectFortress/tests/ExtendsAnyIsObjectWalk.fss` | symbolic-operators probe | fixed `4190069c4`; Climb batch 19 rung S (7ba1a846d): the pre-disambiguation desugaring gives a clause that names Any alone the parent Object; compiled: ExtendsAnyIsObject.; full text: history, row 743 |
+
+### Row 762
+
+its citations written R-N by rewrite-row-citations.py
+
+| 762 | under walk, an object that extends a generic trait whose dotted method has a static parameter of its own bounded by the trait's stops, 'Missing type R': `pick[\K extends R\](x: K)` in `trait Picker[\R\]`, `object ShapePicker extends Picker[\Shape\]` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/XXXTraitBoundGenericMethod.fss` | walk-generic-static probe | siblings: 870, 567, 21. `Constructor.finishInitializing` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:216` at 3aea3da53) makes the method's symbolic instance by `SingleFcn.createSymbolicInstantiation` (`SingleFcn.java:215`), which evaluates the bound `R` without the trait's static parameters: at load for an object, at its first instance for a generic object. A bound that names no trait parameter, `N extends Number`, loads and runs. The dotted sibling of row 567, fixed for functional methods by 669b77d03. The compiled path runs the test: PASS. A redeclaration at the instance's bound stops alike, keyed apart by `Constructor.genericKey`. |
+
+### Row 768
+
+its citations written R-N by rewrite-row-citations.py
+
+| 768 | the compiled export check never matches a declaration whose parameter type has a `bool` static argument: `f(x: Flag[\true\]): ZZ32` in an api and the … | FIXED | implementation gap (checker) | `basic/components/source-code.tex`, "Export Statements" | `ProjectFortress/compiler_tests/ExportBoolStaticArg.test` | climb batch 17 rung C's skeptic | fixed `bdee2a4c6`; full text: history, row 768 |
+
+### Row 769
+
+its citations written R-N by rewrite-row-citations.py
+
+| 769 | the compiled export check refuses an exported function satisfied by a set of declarations: `pick(q: Q): ZZ32` with `trait Q comprises { R1, R2 }`, met by `pick(r: R1): ZZ32` and `pick(r: R2): ZZ32`, is refused, 'does not define all declarations', where walk runs the program | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Export Statements" | `ProjectFortress/compiler_tests/XXXExportSetOfDeclarations.test` | climb batch 17 rung C's skeptic | siblings: 834, 835. `existsMatching` asks of each api declaration one component declaration with an equal header (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:431-437`, `:290` at c124c6b65); the text asks a set the union of whose parameter types is the exported one's (`source-code.tex:356-361`), and the union of R1 and R2 is Q (`basic/types-vals-vars.tex`, "Intersection and Union Types"). A left-out return type is taken only from the api declaration of the function's own parameter types, so a member of such a set that leaves its return type out takes none (its body's type, `ZZ32`, measured). Workaround: export `pick(q: Q)` itself. |
+
+### Row 782
+
+its citations written R-N by rewrite-row-citations.py
+
+| 782 | the compiled export check skips every top-level symbolic operator, which hides row 827's 9 real differences; admitted, it lists all 157 operator … | FIXED | implementation gap (checker) | `basic/components/source-code.tex`, "Export Statements" | `ProjectFortress/compiler_tests/XXXExportOperatorHeader.test` | the symbolic-operator sort probe | fixed `bb3925156`; full text: history, row 782 |
+
+### Row 800
+
+its citations written R-N by rewrite-row-citations.py
+
+| 800 | the compiled export check matches a trait's or object's members without their names: an api `trait T f(): ZZ32 end` is satisfied by a component `trait … | FIXED | implementation gap (checker) | `basic/components/apis.tex`, "Component and API Identity" | `ProjectFortress/compiler_tests/XXXExportMemberName.test` | the export-check-full probe | fixed `031c38bbc`; full text: history, row 800 |
+
+### Row 801
+
+its citations written R-N by rewrite-row-citations.py
+
+| 801 | the compiled export check compares a field by its type only: an api `object O x: ZZ32 end` is satisfied by a component `object O var y: ZZ32 := 1 … | FIXED | implementation gap (checker) | `basic/components/apis.tex`, "Component and API Identity" | `ProjectFortress/compiler_tests/XXXExportFieldName.test` | the export-check-full probe | fixed `031c38bbc`; its repair's own guard ExportVarFieldMatchesField: a var field satisfies the api's field of its name and type; full text: history, row 801 |
+
+### Row 802
+
+its citations written R-N by rewrite-row-citations.py
+
+| 802 | the compiled export check refuses an abstract functional method of a trait whose api writes `comprises { ... }` and component `comprises { R }`: … | FIXED | implementation gap (checker) | `basic/components/apis.tex`, "Component and API Identity" | `ProjectFortress/compiler_tests/ExportComprisesEllipsisAbstract.test` | the export-check-full probe | fixed `031c38bbc`; full text: history, row 802 |
+
+### Row 815
+
+its citations written R-N by rewrite-row-citations.py
+
+| 815 | compiled, a functional method of a trait that comprises an object, called on a value whose static type is the object, dies at run time with … | FIXED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/FunctionalMethodComprisedObject.test` | climb batch 21b rung E | fixed `08860c527`; the call on self: compiler_tests/ComprisesSelfAbstractFunctionalMethodCall.test; full text: history, row 815 |
+
+### Row 816
+
+its citations written R-N by rewrite-row-citations.py
+
+| 816 | the compiled export check accepts a component whose trait leaves out a member that its api declares `abstract`, or declares it at another header; a … | FIXED | implementation gap (checker) | `basic/components/apis.tex`, "Component and API Identity" | `ProjectFortress/compiler_tests/XXXExportAbstractMemberAbsent.test` | climb batch 21b rung E's skeptic | fixed `cc47b637d`; full text: history, row 816 |
+
+### Row 817
+
+its citations written R-N by rewrite-row-citations.py
+
+| 817 | the compiled checker's driver refuses the team demo `trips.fss`, which walk runs: 18 typecheck errors, among them seven `generator` calls whose function it types `ZZ32->List.List[\Any\]` and 'Cannot assign to immutable variable: approx' (`ProjectFortress/demos/trips.fss:76`) | NEGATIVE-BOUNDED | library bug (tests) | `basic/variables.tex`, "Local Variable Declarations" | `ProjectFortress/demos/trips.fss` | climb batch 21b rung D | siblings: 731. `DistanceMulti -order check -setting any ProjectFortress/demos/trips.fss` with the distance stage's shadow classes at c124c6b65: acyclic 0, typecheck 18 (`generator` at `:113`, `:130`, `:139`, `:146`, `:153`, `:199`, `:216`; eight `__generate` at `Reduction[\List.List[\Any\]\]`; `seq` of a `Range[\ZZ32\]`, `:303`; `perfectSqrt`'s body `AnyMaybe`, `:82`; `approx`, `:76`); crashes outside the 18: 'Missing parameter type for' `trips`, `xs`, `ps` (`:232`, `:255`, `:263`), 'TryChecker returned an untyped expr' (`:286`), and an `OptionUnwrapException` in the overloading stage (`scala_src/typechecker/OverloadingChecker.scala:129`). Causes not each established. |
+
+### Row 827
+
+its citations written R-N by rewrite-row-citations.py
+
+| 827 | 9 top-level operators' headers differ between the library's apis and components, hidden by row 782's skip of operators: the component's `#` ×3 and `:` … | FIXED | library bug (library) | `basic/components/source-code.tex`, "Export Statements" | `explorations/coordinator/tools/distance/run.sh` | the phase 3 exit review's zero audit | fixed `bb3925156`; full text: history, row 827 |
+
+### Row 830
+
+its citations written R-N by rewrite-row-citations.py
+
+| 830 | `Library/Avl.fss`, a program that the team kept in the library, stops at name binding on both paths with 25 errors, 'Variable key is not defined': its trait bodies name the getters `key`, `val`, `depth` and `asDebugStriing` without a receiver | NEGATIVE-VERIFIED | library bug (library) | `basic/traits.tex`, "Method Declarations" | `Library/Avl.fss` | the phase 3 exit review's zero audit | siblings: 126. That section's note: getters must always be called as `receiver.getterName`. For example `AvlNode`'s `check` reads `key()` (`Library/Avl.fss:103`). The file exports `Executable`, and no gate runs it. The distance stage's driver over the library's other components stops at it, 'File Avl.fss has 25 errors.', and walk reports the same names. Detail: `reviews/phase3-exit/zero-audit.md`, A.2. |
+
+### Row 834
+
+its citations written R-N by rewrite-row-citations.py
+
+| 834 | the compiled export check asks a component's top-level function or method at its api declaration's own header, where the text accepts a declaration whose return type is a subtype: a component's `opr #(a: String, b: String): B`, `B` extending `A`, does not satisfy its api's `#` answering `A` | CONTESTED | design limit (specification) | `basic/components/source-code.tex`, "Export Statements" | `ProjectFortress/compiler_tests/XXXExportOperatorHeader.test` | climb batch 22c's planner | siblings: 768, 769, 827. `existsMatching` asks one component declaration with an equal header, return type included (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:431-437` at c124c6b65); the text asks only that each return type be a subtype (`source-code.tex:356-361`, methods `:413-418`). A compiled call names the api's header, so a narrower one dies: row 827's probe, `NoSuchMethodError: 'P782Api$A P782Api.#(...)'`. Not decided: the check's rule, or the text's with the code generator emitting a bridge at the api's descriptor, which no probe has designed. The library states one header on both sides, so either rule passes it. |
+
+### Row 835
+
+its citations written R-N by rewrite-row-citations.py
+
+| 835 | the compiled export check never lets a component's functional method satisfy an api's top-level function or operator: an api's `opr <->(a: T, b: T): ZZ32` met by `object T opr <->(self, o: T): ZZ32 = 5 end` is refused, 'does not define all declarations', where the text accepts it | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Export Statements" | `ProjectFortress/compiler_tests/XXXExportOperatorFunctionalMethod.test` | climb batch 22c rung O's skeptic | siblings: 769, 834. `uncoveredDeclarations` keeps `SDeclaredFunction`s only (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:613-620` at c124c6b65), as `coverOverloading` does (`scala_src/typechecker/OverloadingChecker.scala:910-914`, called at `ExportChecker.scala:251`); the text's function "is satisfied by a set of top-level function and functional method declarations" (`source-code.tex:356-361`). Before `bb3925156` the check skipped operators: the program compiled and a client's call through the api printed PASS, and a named function was refused then as now. Walk runs both. Workaround: a top-level declaration. |
+
+### Row 836
+
+its citations written R-N by rewrite-row-citations.py
+
+| 836 | the compiled export check compares static parameters by name: a component's `opr <->[\U\](a: U, b: U): U` does not satisfy its api's `opr <->[\T\](a: T, b: T): T`, 'does not define all declarations' | CONTESTED | design limit (checker) | silent | `ProjectFortress/compiler_tests/XXXExportOperatorStaticParamName.test` | climb batch 22c rung O's skeptic | siblings: 768, 834. `equalStaticParams` asks equal names (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:654-662` at c124c6b65), read by `equalFnHeaders` (`:632-645`); a named function alike is refused. "Export Statements" names no static parameter. The code generator names a generic template by them: before `bb3925156`, when the check skipped operators, the component compiled and a client's call through the api died, 'Unable to read serialized data for' the template at the api's `T`; at one name it printed PASS. Walk runs it. Not decided: equal names, or a renaming with the template named at the api's. The library writes one name. |
+
+### Row 838
+
+its citations written R-N by rewrite-row-citations.py
+
+| 838 | the parser's syntax check refuses `var` on an api object's value parameter, 'var cannot modify an object parameter', where the api grammar's `AbsObjectDecl` takes the component's `ObjectHeader`, whose `ObjectParam` admits `var` | CONTESTED | implementation gap (parser) | `basic/objects.tex`, "Object Declarations" | none | climb batch 22c rung L | siblings: 844. `ProjectFortress/src/com/sun/fortress/parser_util/SyntaxChecker.java:154-157` allows only `ApiFldMod` there. The claim's grammar: `Specification/basic/components/apis.tex:87-88`, `basic/objects.tex:104-109`; the same in `Specification-1.0-frozen/`. Against: `basic/traits.tex`, "Abstract Field Declarations", which leaves out `var`. Open: may an api write it? `var` on the parameter of `object OneShot( canTryIt : Boolean )` (`Library/OneShotFlag.fsi:14`) gives 'var cannot modify an object parameter, canTryIt'. The export check reads a parameter less `var` (`compiler_tests/ExportVarObjectParameter.test`), so either answer matches `OneShot`. Workaround: no `var` in the api. |
+
+### Row 839
+
+its citations written R-N by rewrite-row-citations.py
+
+| 839 | the compiled export check never compares an object's value parameter names: an api's `object Np(a: ZZ32)` is satisfied by a component's `object Np(z: … | FIXED | implementation gap (checker) | `basic/components/source-code.tex`, "Export Statements" | `ProjectFortress/compiler_tests/XXXExportValueParameterNames.test` | climb batch 22c rung L's skeptic | fixed `bdee2a4c6`; full text: history, row 839 |
+
+### Row 841
+
+its citations written R-N by rewrite-row-citations.py
+
+| 841 | walk compares no component with the apis it exports, so a component whose trait leaves out a method its api declares, or declares it at another header, loads and runs under walk where the object defines it, where the text's export rule and the compiled export check refuse it | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/components/source-code.tex`, "Export Statements" | none | climb batch 22c rung A | siblings: 816. Walk's check of missing exported names is commented out (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildApiEnvironment.java:48-136`, at `733d73574`), and no pass of walk compares a trait's members with its api's. An api `trait T abstract f(): ZZ32; g(): ZZ32 end` with `mk(): T`, its component's `trait T g(): ZZ32 = 2 end` and `object O extends T f(): ZZ32 = 3 end`: `bin/fortress WalkAbsent.fss` prints 'mk().f() = 3, mk().g() = 2', rc 0; the component's `f(): String` against the api's `f(): ZZ32` prints 'mk().f() = other header', rc 0. Programs: `compile-ladder/rung-abstract-declared/REPORT.md`, section 7. Home: P-12's step. |
+
+### Row 842
+
+its citations written R-N by rewrite-row-citations.py
+
+| 842 | the compiled export check refuses a component's trait whose getter stands for its api's field: an api `trait T x: ZZ32 end` met by a component `trait … | FIXED | implementation gap (checker) | `basic/components/source-code.tex`, "Export Statements" | `ProjectFortress/compiler_tests/ExportFieldByGetter.test` | climb batch 22c rung A's skeptic | fixed `bdee2a4c6`; full text: history, row 842 |
+
+### Row 844
+
+its citations written R-N by rewrite-row-citations.py
+
+| 844 | the compiled export check compares an object's value parameter by its modifiers other than `var`, so a component's `object O(var x: ZZ32)` satisfies its api's `object O(x: ZZ32)`, where the export rule asks a satisfying object declaration for the same header | CONTESTED | deliberate (checker) | `basic/components/source-code.tex`, "Export Statements" | `ProjectFortress/compiler_tests/ExportVarObjectParameter.test` | climb batch 22c's gather | siblings: 829, 838, 839. `equalParams` drops `Modifiers.Var` on both sides (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:694`), so `OneShot( var canTryIt : Boolean )` matches its api (`Library/OneShotFlag.fss:15`). The text: a satisfying declaration "has the same header" (`source-code.tex:373-375`; also `basic/components/apis.tex:256`), and an object's header holds its value parameters with their modifiers (`basic/objects.tex:104-109`). Unsettled: whether the rule compares that `var`, which without `settable` only affects implementations (`traits.tex:759-761`). The checker accepts, so no gated test holds the text's rule. |
+
+### Row 870
+
+its citations written R-N by rewrite-row-citations.py
+
+| 870 | under walk, an object extending a generic trait whose generic dotted method has a `where` clause on the trait's static parameter stops, 'ClassCastException: … FTypeObject cannot be cast to … SymbolicInstantiatedType': `mixed[\U\](u: U): String where { T extends Named }` in `trait Pair[\T\]` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/tests/XXXGenericMethodTraitWhereWalk.fss` | climb batch 24 rung G's skeptic | siblings: 762. It stops in `SingleFcn.createSymbolicInstantiation`, at the cast of `ge.getLeafType(we_name)` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/SingleFcn.java:231` at c124c6b65), called by `Constructor.finishInitializing` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:216`), row 762's site. With the clause on the method's own parameter, `where { U extends Named }`, it runs, 'own dog'. The compiled path runs it, 'mixed cat'. No workaround keeps the constraint on `T`. Alike in a generic object's own generic method, `held[\U\](u: U): ZZ32 where { F extends Gen }` in `object Holder[\F\]`. |
+
+### Row 906
+
+its citations written R-N by rewrite-row-citations.py
+
+| 906 | on the compiled path `SEQV` (`===`) compares two value objects by reference, so the `value` modifier has no effect on it: for `value object Vpt(a: … | FIXED | implementation gap (runtime) | `basic/objects.tex`, "Object Equivalence"; `basic/objects.tex`, "Value Objects" | `ProjectFortress/compiler_tests/StrictEquivalenceRuleCompiled.test` | review any-carrier-2026-11-06 | fixed `598331c0d`; full text: history, row 906 |
+
+### Row 907
+
+its citations written R-N by rewrite-row-citations.py
+
+| 907 | on the compiled path `SEQV` (`===`) compares two equal tuples by reference, where the rule compares them element by element: `t1 === t2` for `t1, t2: … | FIXED | implementation gap (runtime) | `basic/objects.tex`, "Object Equivalence"; `basic/objects.tex`, "Objects" | `ProjectFortress/compiler_tests/StrictEquivalenceRuleCompiled.test` | review any-carrier-2026-11-06 | fixed `598331c0d`; full text: history, row 907 |
+
+### Row 926
+
+its citations written R-N by rewrite-row-citations.py
+
+| 926 | under walk, no object of a `native component` can be a plain Fortress object: walk builds each one through a glue class of its name and evaluates its … | FIXED | design limit (walk) | silent | `ProjectFortress/tests/NativeHelperReaderWalk.fss` | climb batch 27 rung W | fixed `71d1018d1`; full text: history, row 926 |
+
+### Row 928
+
+its citations written R-N by rewrite-row-citations.py
+
+| 928 | under walk, a program's object that extends `JavaBufferedWriter` or `JavaBufferedReader` loads, and its first call of an inherited native method stops, since those are natives over a Java writer or reader and neither trait has a `comprises` clause to name its private native object | NEGATIVE-VERIFIED | design limit (library) | silent | none | climb batch 27 rung W's skeptic | siblings: 551. Neither trait (`Library/FortressLibrary.fss:2072-2092`, at 046c410c43) has a `comprises` clause, since their native objects are private to `FortressBuiltin` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:535`, `:540`); the loader's `unbox` refuses any other value (`interpreter/glue/StaticNativeApp.java:296-303`). `object Fake extends JavaBufferedWriter end` with `Fake.write("x")`: 'No Java FortressBufferedWriter carries Fake'; over `JavaBufferedReader`, `Fake.readLine()`: 'No Java FortressBufferedReader carries Fake'; rc=1 each. Workaround: a program's own stream extends `WriteStream` or `ReadStream`. |
+
+### Row 988
+
+its citations written R-N by rewrite-row-citations.py
+
+| 988 | on the compiled path a top-level tuple binding whose names are used, `(nEmbd, blockSize) = (16, 4)` with `println(nEmbd)`, stops the compile, '** bug! … | FIXED | implementation gap (checker) | `basic/variables.tex`, "Top-Level Variable Declarations" | `ProjectFortress/compiler_tests/TopLevelTupleBindingCompiled.test` | plan review of 2026-11-10 | fixed `060f3ec09`; full text: history, row 988 |
+
+### Row 1023
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1023 | under walk a top-level initializer that reads a mutable top-level variable declared later fails at load: `early: ZZ32 = late + 1` above `var late: ZZ32 = 3` gives `Failed to find any matching overload, args = (thunk (IntLiteralExpr …`; the compiled path prints 4 | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/variables.tex`, "Top-Level Variable Declarations" | `ProjectFortress/tests/XXXTopLevelVarForwardRead.fss` | climb batch 32 rung B | siblings: 323. Before its own initialization a mutable variable's reference cell holds a `LazilyEvaluatedCell` (`BuildEnvironments.java:722-723` at 06b90ba6cf) that a plain reference passes on unforced: `early: ZZ32 = late` gives 'Attempt to find type of uninitialized variable: thunk', `var early: ZZ32 = late` the same. A subscript or a method call on the variable forces the cell, so `var first: ZZ32 = tally[0]` above `var tally: ZZ32[2] = [5 6]` is 5. `tests/InitOrderWithMutable.fss` passes because its reader is untyped and only printed. Workaround: declare the mutable variable first, or make the later one immutable. |
+
+### Row 1026
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1026 | under walk the right side of a top-level tuple binding is evaluated once for each name and once more: `(first, second) = pairOnce()` runs `pairOnce` … | FIXED | implementation gap (walk) | `basic/variables.tex`, "Top-Level Variable Declarations" | `ProjectFortress/tests/TopLevelTupleBindingOnceWalk.fss` | climb batch 32 rung D | fixed `f8b05668e`; also a field's tuple binding in an object or object expression, tests/FieldTupleBindingOnceWalk; typed numerals, tests/TupleBindingNumeralTypesWalk; full text: history, row 1026 |
+
+### Row 1027
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1027 | under walk a top-level initializer whose call reads a mutable top-level variable declared later fails: `early = next()` before `var counter: ZZ32 = 5`, with `next(): ZZ32 = counter + 1`, 'Failed to find any matching overload, args = (thunk …' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/variables.tex`, "Top-Level Variable Declarations" | ProjectFortress/tests/XXXInitializerCallReadsLaterMutableWalk.fss | climb batch 32 rung D | siblings: 323, 1023. The specification lets an initializer refer to a variable declared later. Walk runs an untyped initializer that only names a later mutable variable (`ProjectFortress/tests/InitOrderWithMutable.fss`; row 1023 for a typed one); read in the body of a function that the initializer calls, the variable's unevaluated thunk reaches the operator. With the later variable immutable walk prints 6, as the compiled path does in both forms. At db352c1776. Workaround: declare the mutable variable before the initializer that reaches it. |
+
+### Row 1028
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1028 | the compiled export check does not match a top-level variable that a component declares mutable by `:=` against the api's `var` declaration: `tally: … | FIXED | implementation gap (checker) | `basic/variables.tex`, "Top-Level Variable Declarations" | `ProjectFortress/compiler_tests/TopLevelVarByAssignExport.test` | climb batch 32 rung D | fixed `8979406af`; full text: history, row 1028 |
+
+### Row 1029
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1029 | the compiled checker does not check a declared type of a local tuple binding's name against its element where other names declare none and the right … | FIXED | implementation gap (checker) | `basic/variables.tex`, "Local Variable Declarations" | `ProjectFortress/compiler_tests/LocalTupleBindingMixedTypes.test` | climb batch 32 rung D | fixed `8979406af`; full text: history, row 1029 |
+
+### Row 1030
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1030 | on the compiled path a function whose body is a block that ends in a tuple with a numeral element, at a declared tuple return type, fails at run time: … | FIXED | implementation gap (codegen) | `basic/conversions-coercions.tex`, "Coercions for Tuple and Arrow Types" | `ProjectFortress/compiler_tests/BlockEndsInTupleOfNumeralCompiled.test` | climb batch 32 rung D | fixed `d3095ca77`; full text: history, row 1030 |
+
+### Row 1031
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1031 | a tuple binding with declared types whose right side is an `if` with tuple branches stops the code generator: `(m, n): (ZZ32, ZZ32) = if flag then (1, … | FIXED | implementation gap (codegen) | `basic/variables.tex`, "Local Variable Declarations" | `ProjectFortress/compiler_tests/TupleBindingIfBranchesCompiled.test` | climb batch 32 rung D | fixed `d3095ca77`; full text: history, row 1031 |
+
+### Row 1033
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1033 | the fortress operations of the components chapter other than compile, link, run and api exist on neither path: `upgrade`, `upgradeAll`, `remove`, `removeApi`, `extract`, `install`, `uninstall`, `hide` and `constrain` are no commands of `bin/fortress`, and no class builds a compound component | NEGATIVE-VERIFIED | implementation gap (tools) | `Specification-1.0-frozen/basic/components/basic.tex:248`, "Basic Fortress Operations"; `basic/components/advanced.tex`, "Advanced Features of Fortress Operations" | none | fortresses intent note | siblings: 320. `Shell.java:405-489` names no such command; `bin/fortress upgrade Gary` and `bin/fortress extract Gary` print the usage message ('Usage:', then ' parse [-out file] ...'). `fortress link` takes one component and rewrites api names to component names in its jar (`linker/Linker.java:213-269`); it makes no new named component. `Upgradable`, `Installable` and `Fortress.Components` are in no library. The preface lists 'components linking' as not yet supported (`Specification-1.0-frozen/fortress/preamble.tex:95`). Detail: `explorations/reviews/fortresses-intent-2026-11-16.md`. |
+
+### Row 1034
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1034 | `fortress api` departs from the Working Draft's text on generated apis: it prints the api and writes no file without `-out`, replaces an existing file without an error, and declares what another exported api declares, as `run` | NEGATIVE-VERIFIED | implementation gap (tools) | `Specification-1.0-frozen/preliminaries/overview.tex:428`, "Automatic Generation of APIs" | none | spec reality chapter 2 | siblings: 320. `fortress api Zeepf.fss` prints 'api Zeepf', the declarations and 'end', and leaves no `Zeepf.fsi`; `fortress api -out Zeepf.fsi Zeepf.fss` prints 'Dumped code to Zeepf.fsi', also over an existing file; `fortress api Blargh.fss`, for a component that exports `Executable`, prints 'run(): ()'. The Working Draft: the command "generates a new source file", holds what is "not declared in other APIs exported by C", and "an error is signaled" if the file exists. The revised chapter 2 states the tree's behaviour (Appendix I, `revival-environment`). Run at `3b907f8559`. |
+
+### Row 1035
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1035 | a function that an api declares in the arrow notation, `echo: String -> String`, and its component defines does not run compiled: the importer links, then a call fails, `NoClassDefFoundError: ArrowNotationDeclApi$echo`; walk runs it | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/functions.tex`, "Abstract Function Declarations" | `ProjectFortress/compiler_tests/XXXArrowNotationDecl.test` | spec chapter 2 original wording | siblings: 320. The text gives a name, a colon and an arrow type as another notation of an abstract function declaration. The checker accepts the api, its component `echo(x: String): String = x` and the importer; the importer's call names a class `<api>$echo`, as for a variable, which the component, holding a function, does not emit. Run at `73213e4be4`: `junit.sh` on `ArrowNotationDeclLink.test` and the XXX test prints 'REACHED', the error, 'Saw expected failure'; with the api's line as `echo(x: String): String` the run prints 'PASS'. Met with the Working Draft's `Zeepf.fsi` of section 2.2. Workaround: declare the function with its parameter list. |
+
+### Row 1071
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1071 | the compiled checker refuses a getter of the listed type read on `self` in a trait with a `comprises` clause: `den(): ZZ32 = self.d` in `trait Q comprises { R }`, `d` a field of `R`, is refused, '(Q & {R}) has no getter called d'; walk runs it | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/types-vals-vars.tex`, "Intersection and Union Types" | `ProjectFortress/compiler_tests/XXXComprisesSelfGetterCompiled.test` | climb batch 33 rung Q | siblings: 540, 1051. `self` there has the type `Q ∩ R` (`basic/expressions/var-ref.tex`, "Identifier References"), which equals the named type `R`, and the checker types it as `Q & {R}`, on which `SFieldRef` finds no getter `d` (`scala_src/typechecker/impls/Misc.scala:346-354`, at `1609258002`). Climb batch 31's rung K met it (its REPORT.md, program C) and recorded no row. The same for a conditional of self's type, `(if c then R(0, 7) else self end).d`. Walk prints 2. Workaround: bind `self` at the listed type first, `r: R = self`, and read `r.d`. |
+
+### Row 1167
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1167 | the one library's `Condition` api leaves out `getDefault`, which its component declares on `Condition` and which `Just` and `Nothing` declare: against the one library the checker refuses `n.getDefault(7)` for `n: Maybe[\ZZ32\]`, 'No such method Maybe[\ZZ32\].getDefault.', which walk runs | NEGATIVE-VERIFIED | library bug (library) | `basic/components/source-code.tex`, "Import Statements" | `ProjectFortress/tests/ExclusionRemainderRungH.fss` | climb batch 37b review | siblings: 579. `Library/FortressLibrary.fss:1741` gives `Condition` `getDefault(e:E): E`; `Library/FortressLibrary.fsi:1015-1044`, `Condition`, declares no `getDefault`, and `Maybe`'s api (`:1078-1087`) none, while `Just`'s and `Nothing`'s do (`:1094`). The prelude's `Condition` declares it abstract (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:626`). Climb batch 37b's gate, step 7, under the one library: `tests/ExclusionRemainderRungH.fss:89`. Device: `Condition`'s api states `getDefault(e:E): E`. |
+
+### Row 30
+
+its citations written R-N by rewrite-row-citations.py
+
+| 30 | a **top-level** `opr` declaration is component-scoped: library generic code (`SUM`) cannot see it, so `SUM` over a user `Number` `W` whose `+` is top-level fails to dispatch inside the library's reduction | NEGATIVE-VERIFIED | design limit (walk) | `Specification/basic/components/source-code.tex`, "Import Statements" | none | ours | 'Failed to find any matching overload, args = (W,W)' in `SumReduction`'s `join(a: T, b: T): T = a + b` (`Library/FortressLibrary.fss:3448` at c124c6b65), whose candidates are the library's `+` alone, while `W(1.0) + W(2.0)` in the component prints `W(3.0)`; exit 1. Walk also runs `SumReduction` at `W`, outside its bound `AdditiveGroup[\W\]`: a reading, not a row. Probe `explorations/gap-ledger-probes/g10.fss`, in the parent of e879b6a44. A user call site does see an api's top-level `opr` (row 215). Its API counterpart is row 132: an object's operators declared as *functional methods* in an `.fsi` do cross the boundary. Workaround: a functional method (row 31). |
+
+### Row 31
+
+its citations written R-N by rewrite-row-citations.py
+
+| 31 | a **functional method** crosses the component boundary: `SUM` over a user `W` whose `opr +(self, other: W)` is declared inside the object gives `W(6.0)` | POSITIVE-VERIFIED | — | `Specification/basic/traits.tex`, "Method Declarations" | none | ours (the merge) | `SUM over W (method opr +) = W(6.0)`; the same `+` declared top-level fails (row 30). This is why the library's own `AdditiveGroup` defaults work for user types. Probe `explorations/gap-ledger-probes/g09.fss`, in the parent of e879b6a44. |
+
+### Row 32
+
+its citations written R-N by rewrite-row-citations.py
+
+| 32 | "the library cannot call the user's `opr +` at all" | RETIRED | — | silent | none | ours (sum-experiment-report.md) | Over-broad. It cannot call a *top-level* one (row 30); it calls a functional method fine (row 31). The report's patch had to route through a dotted method for exactly this reason. Probes `explorations/gap-ledger-probes/g09.fss` and `g10.fss`, in the parent of e879b6a44. |
+
+### Row 33
+
+its citations written R-N by rewrite-row-citations.py
+
+| 33 | both juxtaposition directions (`M v` and `v M`) coexist when the two carriers are unrelated object types, or are made mutually `excludes` | POSITIVE-VERIFIED | — | `advanced/overloading.tex`, "Meet Rule"; `Specification-1.0-frozen/basic/trait-parameters.tex:339`, "Where Clauses" | none | ours, blinded, review | siblings: 99. Falsifies the claim that two instantiations of one generic trait are disjoint; the library's own `Rank1 excludes Rank2` is the shipped idiom. Probes `explorations/spec-probes/p7_excludes.fss`, `p14_genwrap.fss`, in the parent of `e879b6a44`. |
+
+### Row 36
+
+its citations written R-N by rewrite-row-citations.py
+
+| 36 | inheriting `AdditiveGroup` / `MultiplicativeRing` gives a user type binary `-`, unary `-`, `zero`, juxtaposition as `TIMES` and `^` for free, beside the user's own scalar overloads | POSITIVE-VERIFIED | — | `Specification/advanced-lib/algebraic-constraints.tex`, "Monoids, Groups, Rings, and Fields" | none | ours | These two traits are the *whole* of what trait compliance buys today (row 37). Probes `explorations/spec-probes/p4_addgroup.fss` and `p5_ring.fss`, in the parent of e879b6a44. |
+
+### Row 37
+
+its citations written R-N by rewrite-row-citations.py
+
+| 37 | the algebraic-constraints library (`Monoid`, `Group`, `Ring`, `Field`, `Lattice`, …), to which the specification gives 1894 lines, does not ship | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification/advanced-lib/algebraic-constraints.tex`, "Algebraic Constraints" | none | ours | `Library/incomplete/advanced/Fortress.Operators.fsi.INCOMPLETE` has every trait, every line commented out (`%trait Monoid` at :775, `%trait Field` at :1196). `trait Monoid` sits inside the comment block `Library/FortressLibrary.fss:3218-3226` at c124c6b65: `grep -n 'trait Monoid\[' Library/FortressLibrary.fss` prints only `3220:trait Monoid[\ T, opr OPLUS \]`. What exists is `AdditiveGroup` and `MultiplicativeRing` (row 36; probe `explorations/spec-probes/p5_ring.fss`, in the parent of e879b6a44). |
+
+### Row 97
+
+its citations written R-N by rewrite-row-citations.py
+
+| 97 | two overloads on unrelated, non-excluding parameter types (`AnyVector` beside `AnyMatrix`, `List[\ZZ32\]` beside `Range[\ZZ32\]`) are refused at declaration by walk's Meet Rule check, and the meet's declaration it asks for cannot be written | NEGATIVE-VERIFIED | design limit (specification) | `Specification-1.0-frozen/advanced/overloading.tex:258-262`, "Meet Rule"; `Specification-1.0-frozen/basic/types-vals-vars.tex:544-547`, "Intersection and Union Types" | none | run-b, run-b2 | siblings: 297, 416. Walk: `… are unrelated (neither subtype, excludes, nor equal)` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:603`); probe `explorations/run-b/probes/c10_anyvector_dispatch.fss`, parent of `ed6dafb52`. The meet gives `BottomType is undefined.` (`explorations/run-b2/probes/g4e_meet.fss`, parent of `22ea0cd90`). Workaround: `Vector`/`Matrix`, whose `Rank1` and `Rank2` exclude (row 214). `Array[\RR64,ZZ32\]` beside `Array[\RR64,(ZZ32,ZZ32)\]` is refused alike (`explorations/apl/rung-1/r01_native.fss`), though instantiation exclusion makes them exclude: row 416. Only a cold cache runs the check (row 342); full text: history, row 97 |
+
+### Row 98
+
+its citations written R-N by rewrite-row-citations.py
+
+| 98 | walk's declaration-time overload rejection of row 97 fires only on a cold cache; every later run of the same program is accepted and dispatches | DUPLICATE | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Meet Rule" | `explorations/apl/rung-5/v04_lib.fss` | gap ledger merge | duplicate of row 342; full text: history, row 98 |
+
+### Row 99
+
+its citations written R-N by rewrite-row-citations.py
+
+| 99 | the Meet Rule accepts four overload shapes: the library's `Vector[\RR64,n\]` beside `Matrix[\RR64,n,p\]` with `nat` parameters (through `Rank1 excludes Rank2`), a user trait declared `excludes { List[\ZZ32\] }`, a parameter of a user object type, and one `opr[k: Object]` with a `typecase` | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/advanced/overloading.tex:258-262`, "Meet Rule"; `Specification-1.0-frozen/basic/trait-parameters.tex:339`, "Where Clauses" | none | run-b, run-b2 | siblings: 33, 214. The `nat` parameters are written after the operator. `x^T` and `M^T` both dispatch, on runtime-sized arrays, from one pair of declarations; the object-typed parameter works because walk counts an all-object-instance overload as distinct (`OverloadedFunction.java:486` at `052a7c3fe`); the `typecase` route is the only one that leaves both library types unchanged. Extends row 33 from user objects to the library's own generics. Probes `explorations/run-b/probes/worker/w01_transpose.fss` (parent of `ed6dafb52`), `explorations/run-b2/probes/g4e_excludes.fss`, `g4e_objwrap.fss`, `g4e_typecase.fss` (parent of `22ea0cd90`); full text: history, row 99 |
+
+### Row 145
+
+its citations written R-N by rewrite-row-citations.py
+
+| 145 | `AND` and `OR` evaluate both operands, so `(i < \|s\|) AND (s[i] = 'e')` with `i = \|s\|` raises `IndexOutOfBounds`; the conditional forms `AND:` and `OR:` short-circuit | NEGATIVE-VERIFIED | deliberate (library) | `Specification-1.0-frozen/basic/operators/conditionalops.tex:13-27`, "Conditional Operators" | `explorations/apl/rung-3/t03_and.fss` | run-c | A bare `a AND b` takes the strict `opr AND(a:Boolean, b:Boolean)` over `opr AND(a:Boolean, b:()->Boolean)` (`Library/FortressLibrary.fsi:2649`, `:2651` at c124c6b65): in `t03_and.fss` (a), `false AND bump()` runs `bump` once, `false AND (fn (): Boolean => bump())` zero times; `true OR bump()` once. `OR`/`OR:` are the same pair (`Library/FortressLibrary.fsi:2648`, `:2650`). Specified: only an operator followed by `:` is conditional, so every `while (i < n) AND (s[i] …)` loop trips on it. Run as `explorations/apl/rung-3/REPORT.md`, "How to run", says. Probe `explorations/run-c/probes/g145_and.fss`, parent of 4ebf80aec. Workaround: `AND:`, or a thunk. full text: history, row 145 |
+
+### Row 159
+
+its citations written R-N by rewrite-row-citations.py
+
+| 159 | walk refuses at load two generic declarations of one name unless some parameter pair excludes, even when one is more specific: `grab[\X\](t: Tag[\X\])` beside `grab[\Y\](t: Sub[\Y\])` | FIXED | design limit (walk) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters"; `Specification-1.0-frozen/basic/overloading.tex:100-105`, "Principles of Overloading" | `ProjectFortress/tests/DispatchRenamedGenericArmWalk.fss` | run-c2 | fixed `6d187d069`; climb batch 17 rung G (b5a497c04, with the skeptic's fix 36afa7eb1, on its branch), by P-45: also `DispatchSwappedGenericArmWalk` and `GenericPairNestedBoundsWalk`. The earlier claim's `opr ×` pair over `Array[\RR64,I\]` twice beside `Vector[\RR64,s\]` and `Matrix[\RR64,r,c\]` stays refused, row 740's shape.; full text: history, row 159 |
+
+### Row 164
+
+its citations written R-N by rewrite-row-citations.py
+
+| 164 | two overloads that differ only in the arrow type of a function parameter are resolved by a typed lambda but not by an untyped one: `apply(fn (x) => SUM x, v)` silently takes the first declared overload | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification-1.0-frozen/basic/overloading.tex:170-175`, "Applicability to Named Functional Calls"; `Specification-1.0-frozen/basic/expressions/function.tex:28-31`, "Function Expressions" | none | run-c3 | An untyped lambda's unwritten return type is `BottomType` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FunctionClosure.java:257` at c124c6b65), so, by reading, its arrow fits both: `(3) untyped scalar lambda -> vector-result overload: 3.0`, the first declared, with no diagnostic, where typed lambdas (1) and (2) pick the right one. With a second parameter that differs, it resolves. Workaround: type the lambda. Row 171 is the positive half; walk also accepts an untyped parameter (row 131). Probe `explorations/run-c3/probes/g158_untyped_overload/G158.fss`, in the parent of `a0a0c7c99`, its `.fill(f)` (line 6) made `.tabulate(f)`; full text: history, row 164 |
+
+### Row 165
+
+its citations written R-N by rewrite-row-citations.py
+
+| 165 | an operator is not a function value: no production of the grammar makes it a primary expression, and `applyIt(opr ×, a, b)` is refused at parse time | NEGATIVE-VERIFIED | design limit (specification) | `Specification/appendices/grammars/concrete-syntax.tex`, "Expressions" | none | run-c3 | siblings: 156, 1155. No production of the grammar makes an operator a primary expression. `opr ×` as an argument: `Operator declarations are not allowed in block expressions.` (`parser/preparser/PreParserState.java:173`). `(×)` or `×` stops walk with an `InterpreterBug` (row 1155). A plain function and a lambda are values. Workaround: eta-expand, `fn (p, q) => p × q`. Probes `explorations/run-c3/probes/lift_g3.fss` and, beside it, `lift_g3b`, `lift_g3d` (fail) and `lift_g3c` (works), in the parent of a0a0c7c99. full text: history, row 165 |
+
+### Row 171
+
+its citations written R-N by rewrite-row-citations.py
+
+| 171 | overload resolution distinguishes declarations that differ only in the arrow type of a function parameter when the argument is a typed lambda or a named function: four `rows` overloads (`Vec->Vec`, `Vec->RR64`, `(Vec,Vec)->Vec`, `(RR64,Vec)->Vec`) coexist and each is picked | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/overloading.tex:170-175`, "Applicability to Named Functional Calls" | none | run-c3 | `(7) scalar-result overload: \|sv\| = 64  sv[5] = 3.7203411149839445` is the `Vec->RR64` overload picked by a typed lambda while a `Vec->Vec` one is in scope; no declaration-time diagnostic, cold cache included. The complement of row 164: what fails is the untyped lambda, not the arrow-typed overload set. This is the row lift both ports needed once row 156 had ruled out passing a `nat`-generic function. Probes `explorations/run-c3/probes/lift_c.fss` (declarations at `:47`, `:56`, `:64`, `:73`; output lines (1), (2), (5), (6), (7)) and `g158_untyped_overload/G158.fss` (1)-(2), in the parent of `a0a0c7c99`; full text: history, row 171 |
+
+### Row 172
+
+its citations written R-N by rewrite-row-citations.py
+
+| 172 | twenty-four user operator overloads at top level over `Vector[\RR64,n\]` and `Matrix[\RR64,r,c\]`, and four of `exp`/`log`, coexist in one component with the library's `+ - / > = MAX SQRT exp log` on numbers, with no ambiguity and no "already declared" | POSITIVE-VERIFIED | — | `advanced/operator-definitions.tex`, "Operator Declarations"; `Specification-1.0-frozen/basic/overloading.tex:170-175`, "Applicability to Named Functional Calls" | none | run-c3 | siblings: 161. The operators: `×` (Hadamard), `/` in six shapes, `+` and `-` with a scalar in both orders, `SQRT`, `MAX` in three shapes, `>` and `=` returning 0/1 matrices, postfix `^T`. Last output line: `library scalars still: 3.0 / 2.0 = 1.5  SQRT 9.0 = 3.0  2.0 MAX 5.0 = 5.0  1.0 > 0.0 = true  1.0 = 1.0 = true  exp 0.0 = 1.0  log 1.0 = 0.0`. Allowed because `Vector` and `Matrix` are not `Number`s, so the new declarations never overlap the library's; the `V+V` and `M+M` lines are the library's own array `+`. Probe `explorations/run-c3/probes/alg_a2.fss`, in the parent of `a0a0c7c99`; full text: history, row 172 |
+
+### Row 184
+
+its citations written R-N by rewrite-row-citations.py
+
+| 184 | walk stops on `≡` (`EQV`) with an **InterpreterBug**, '** bug! Expect all oprefs to be top level EQV', not a type error, and refuses `≢` (`NEQV`) … | FIXED | library gap vs spec (library) | `Specification-1.0-frozen/basic-lib/booleans.tex:252-263`, trait `Fortress.Core.Boolean`, `opr EQV`; `Specification/basic-lib/Fortress.NegatedOperators.tex`, "Negated Equivalence Operators" | `ProjectFortress/tests/BooleanEquivalenceWalk.fss` | apl rung 1 | fixed `e5cf04d47`; the compiled path under the one library: one_library_tests/OneLibraryBooleanEquivalence.test; full text: history, row 184 |
+
+### Row 185
+
+its citations written R-N by rewrite-row-citations.py
+
+| 185 | APL's `≡` and `≢` (U+2261, U+2262) **are** in the host operator table and are user-definable as ordinary infix operators, unlike `⍳ ⍴ ⌽ ⍉ ⍬ ⍎ ⌿ ⍝` | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/appendices/operators.tex:418,452`, "Equivalence and Inequivalence Operators" | none | apl rung 1 | `v ≡ v` → `true`, `v ≢ m` → `true` over a user value object, so match is available in plain Fortress; the glyphs absent from the table stay sub-grammar-only (row 278). The earlier line also listed `⊃` as absent: it is in the table (`SUPSET`, `Specification-1.0-frozen/appendices/operators.tex:620`) and takes prefix and infix declarations (row 216). Verified on the retired first library, in a worktree of `0ff5eae27~1`; probe `explorations/apl/v1-probes/p10_eqv.fss`, in the parent of 1ee3b0bc5. full text: history, row 185 |
+
+### Row 214
+
+its citations written R-N by rewrite-row-citations.py
+
+| 214 | rank overloading works through `Vector`/`Matrix`, with the `nat` inferred from a runtime-built array: `f(x: RR64)`, `f[\nat s\](v: Vector[\RR64,s\])` and `f[\nat r, nat c\](m: Matrix[\RR64,r,c\])` coexist, and `array[\RR64\](3)` and `array[\RR64\](2,4)` select the right one | POSITIVE-VERIFIED | — | `advanced/overloading.tex`, "Incompatibility Rule" | `explorations/apl/rung-1/r02a_rankover.fss` | apl redesign | siblings: 99, 225. Output `scalar 2.5` / `vector of 3: 0.0` / `matrix (2,4): 0.0`. `Vector` reaches `Rank1` (through `Array1`→`ReadableArray1`) and `Matrix` reaches `Rank2`, and `trait Rank1 … excludes { Rank2, … }` (`Library/FortressLibrary.fsi:1209`) is the excluding pair row 97 wants; `explorations/apl/base/AplCore.fss` uses it throughout. Sharpens row 23: the `T[n]` array-type syntax does not unify with a runtime-built array, but `Vector[\RR64,s\]` does. The cost is that `Vector` carries `T extends Number` (row 219). The compiled twin is `ProjectFortress/compiler_tests/NatRtDisp.test`, which prints as walk does at one and four threads; full text: history, row 214 |
+
+### Row 215
+
+its citations written R-N by rewrite-row-citations.py
+
+| 215 | a **top-level `opr` declared in an api reaches an importing component** at a user call site | POSITIVE-VERIFIED | — | `Specification/basic/components/source-code.tex`, "Import Statements" | `explorations/apl/rung-1/r03_apiopr.fss` | apl redesign | `2 ⊕ v = [0#4][ 2.0 3.0 4.0 5.0 ]` for `opr ⊕[\nat s\](a: RR64, v: Vector[\RR64,s\])` declared in `explorations/apl/rung-1/AplT.fsi` and defined in `AplT.fss`. Row 30 is about library generic code (`SUM` inside `FortressLibrary`) failing to see a top-level `opr`, not about a user call site. This is what makes a glyph-as-operator design possible over the library's arrays, which cannot be given functional methods (row 132's route). full text: history, row 215 |
+
+### Row 216
+
+its citations written R-N by rewrite-row-citations.py
+
+| 216 | `,` takes no operator declaration, `⌈ ⌊` take none (they are enclosers) and `\|` works only infix, while APL's other glyphs `× ÷ - + * ⊖ ⊂ ⊃ ≡ ≢ ∘` each take a prefix and an infix declaration, so APL's monadic/dyadic split is ordinary overloading | NEGATIVE-VERIFIED | design limit (parser) | `Specification-1.0-frozen/appendices/operators.tex:67-70`, "Bracket Pairs for Enclosing Operators"; `Specification-1.0-frozen/advanced/operator-definitions.tex:24-27`, "Operator Declarations" | `explorations/apl/rung-1/r05a_comma.fss` | apl redesign | At c124c6b65, under walk: `,` is `Syntax Error` at the declaration, infix (`r05a_comma.fss:6:5`) and prefix (`r05e_ravel.fss:6:5`); infix `\|` runs (`r05c_bar.fss` prints `a \| b = D3`); a prefix `\|` declaration loads but its use `(\| D(1))` is a `Syntax Error`. Not re-run: `⌈` gives `Unmatched delimiter "\|/"` at each declaration (`r05b_ceil.fss`), the preparser reading it as an encloser's opening (row 280); `r04_glyphs.fss` prints `× a = D1`, `a × b = D2` …, `r05d_prefix.fss` the monadic `≢ ≡ * ∘`. Workaround, in `explorations/apl/base/AplSyntax.fsi`: the template expands dyadic `⌈ ⌊` to `MAX`/`MIN` and `,` to a call. |
+
+### Row 218
+
+its citations written R-N by rewrite-row-citations.py
+
+| 218 | a **comparison glyph can be redeclared with a non-Boolean result**: `opr =` over two vectors returning APL's 0/1 array coexists with the library's Boolean `=`, the more specific overload winning | POSITIVE-VERIFIED | — | `Specification/basic/overloading.tex`, "Overloading Resolution" | `explorations/apl/rung-1/r06_hostops.fss` | apl redesign | `a = b = [0#3][ 0.0 1.0 0.0 ]`. With `opr =` and `opr ≤` declared in `explorations/apl/base/AplCore.fss`, `1 0 1=1 1 1` is the host's `=`, not a dispatch string (`"eq"`, `"le"`) as in the older base. The same probe: `÷` (DIV) and `*` are undefined on `RR64` by the library and free for APL's divide and power, `10 ÷ 4 = 2.5`, `2 * 10 = 1024.0`. full text: history, row 218 |
+
+### Row 219
+
+its citations written R-N by rewrite-row-citations.py
+
+| 219 | under walk a `Char` array parameter (`Array1[\Char,0,s\]`) joins one rank-overloaded family beside `RR64` ones (`Vector[\RR64,s\]`, `Matrix[\RR64,r,c\]`): the family loads and `tally(c)` on `array[\Char\](5)` dispatches to it | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/expressions/aggregate.tex:152-170`, "Array Expressions" | none | apl redesign | siblings: 159. The refusal the row held (`… at least one pair of parameters must have excluding types`) no longer occurs; the commit that removed it is not bisected (`6d187d069`, `5262a2412` and `14e91723f` changed walk's pair check). At c124c6b65, bin/fortress walk r07t_edge.fss, `explorations/apl/rung-1/r07_edge.fss` with each `.fill(` of a function (lines 9, 10, 31) made `.tabulate(`, prints `tally(c) = 5.0`, `c = [0#5][ h e l l o ]`; `r07_edge.fss` itself stops at `fill`, which takes a value since `f3b62bc83`. The compiled path cannot state the family before the switch-over: its prelude has no `Array`, `Vector` or `Char`. full text: history, row 219 |
+
+### Row 225
+
+its citations written R-N by rewrite-row-citations.py
+
+| 225 | overloading on the index's rank works: `f(v: Vector, i: RR64)` beside `f(v: Vector, i: Vector[\RR64,t\])` is accepted, because `Array1 excludes {Number, String}` supplies the excluding pair, so a scalar index lowering the rank and a vector index keeping it is dispatch, never a run-time shape test | POSITIVE-VERIFIED | — | `advanced/overloading.tex`, "Incompatibility Rule" | `explorations/apl/rung-2/s01_ix.fss` | apl rung 2 | siblings: 214. Question (b) of the probe. `trait Array1 … excludes {Number, String}` is `Library/FortressLibrary.fsi:1577-1580`. Four overloads (`aplIx1`, `aplIx2`, `aplIxRow`, `aplIxCol` in `explorations/apl/base/AplCore.fss`) give APL's whole bracket algebra for a matrix: `m[1;1]` a scalar, `m[1;1 2]` and `m[1 2;0]` vectors, `m[1 2;1 2]` a matrix. The price is one declaration per combination of index ranks, 36 declarations for the chapter, against v1's one `aplIx2` that concatenated shape lists at run time; full text: history, row 225 |
+
+### Row 233
+
+its citations written R-N by rewrite-row-citations.py
+
+| 233 | the **host operator table admits the rest of APL's dyadic glyphs**: `≠ < > ≥ ∧ ∨` take infix declarations returning an array, not a `Boolean`; `⊖` takes a dyadic declaration beside its monadic one, and `*` a prefix one (APL's exp) beside its infix one (power) | POSITIVE-VERIFIED | — | `Specification/appendices/operators.tex`, "Relational Operators", "Boolean Operators" (`⊖` is `OMINUS`) | `explorations/apl/rung-3/t01_ops.fss` | apl rung 3 | Extends row 216's fixity inventory. Cases (a) to (d) of `t01_ops.fss`; the declarations are the rung-3 block of `explorations/apl/base/AplCore.fsi`. With these, 8 of the 10 glyphs rung 3 adds in both arities are real operators, and only `⌈ ⌊ \| ,` stay named, the refusals of row 216. full text: history, row 233 |
+
+### Row 234
+
+its citations written R-N by rewrite-row-citations.py
+
+| 234 | an **untyped host lambda is a first-class glyph value and still dispatches on rank at the call**: `fn (x, y) => x × y`, handed to a rule that applies it, resolves the overload from the *arguments*, so one alternative per glyph serves every rank | POSITIVE-VERIFIED | — | silent | `explorations/apl/rung-3/t01_ops.fss` | apl rung 3 | Case (f) of `t01_ops.fss`: `f(2,3)`, `f(2, 1 2 3)`, `f(1 2 3, 1 2 3)`. `AplDy` in `explorations/apl/base/AplSyntax.fsi` is 31 one-line alternatives, and `v↑⍨1`, `=⍨1 2 3 4 5`, `q⊖⍨1` and `5⍴⍨3` all pick the right overload of `aplTake` / `=` / `⊖` / `aplReshapeV` at the call (rung 3's Ex 43, 45, `X21`-`X25`). This is what makes APL's **operators** possible on a rank-in-the-type library; rungs 4-6 (`/ ¨ ⍤ ∘. .`) reuse it. full text: history, row 234 |
+
+### Row 237
+
+its citations written R-N by rewrite-row-citations.py
+
+| 237 | under walk a component-level `opr` with exactly a library operator's parameter types but another result type is accepted, and wins, where the No Duplicates Rule refuses the pair statically: `opr <(a: RR64, b: RR64): RR64` makes `2.0 < 3.0` evaluate to `99.0` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/components/source-code.tex`, "Import Statements" | `explorations/apl/rung-3/t03_and.fss` | apl rung 3 | siblings: 218, 1150. Case (b) of `t03_and.fss`. The declarations that a component declares or imports must satisfy the overloading rules (`Specification/basic/components/source-code.tex:257-259`), and the pair breaks the No Duplicates Rule (`advanced/overloading.tex:548-549`). The APL experiments' rung 3 used the reading; P-10 closed that sub-language. A postfix `:` departs too: beside the one library's `opr (x:(ZZ32,ZZ32)):`, a component's `opr (x: (ZZ32, ZZ32)): : ZZ32 = 12` is not reached, `pr:` for `pr = (1, 2)` printing the library's range `([1,2,3,4,5... BY [2,3,4,5,6...)`; its `#` at the same type wins, `pr#` printing 12. full text: history, row 237 |
+
+### Row 240
+
+its citations written R-N by rewrite-row-citations.py
+
+| 240 | under walk, an overloaded function whose declared result type is `Any` does not dispatch: every call fails 'Failed to find any matching overload', … | FIXED | implementation gap (walk) | `Specification/basic/overloading.tex`, "Applicability to Named Functional Calls" | `ProjectFortress/tests/GenericReturningAny.fss` | apl rung 4 | fixed `8f7e183d4`; full text: history, row 240 |
+
+### Row 248
+
+its citations written R-N by rewrite-row-citations.py
+
+| 248 | the result rank of a rank-operator application can be read off the first cell's result by overload resolution: `aplAsm1From(r0: RR64, …)` builds the lower rank, `(r0: Vector, …)` the same rank, `(r0: Matrix, …)` one rank higher | POSITIVE-VERIFIED | — | silent | `explorations/apl/rung-4/u09_result.fss` | apl rung 4 | This is what makes `⍤` possible on a rank-in-the-type library: `{+/⍵}⍤1⊢m` gives a vector and `⌽⍤1⊢m` a matrix off the same rule (`aplAsm1From`, `aplAsm2From` in `explorations/apl/base/AplCore.fss`; `explorations/apl/rung-4/Rung4.fss`, checks `X13`, `X10`, `X11`). Cells of different shapes are APL's LENGTH ERROR, as a contract violation (`X29`). `asif` is a worse way to reach a value's rank than an overload is (`u09_result.out.0`, `.out.1`). The `.out` captures are in the parent of `1ee3b0bc5`; full text: history, row 248 |
+
+### Row 249
+
+its citations written R-N by rewrite-row-citations.py
+
+| 249 | the shipped library declares **no `opr ×` in any arity**: APL's `×` between two scalars needs one line of its own, though every array shape was already declared in rungs 1-3 | POSITIVE-VERIFIED | — | silent | `explorations/apl/base/AplCore.fss` | apl rung 4 | The line is `opr ×(a: RR64, b: RR64): RR64 = a b` (`AplCore.fss:1209` at 052a7c3fe); in `Library/FortressLibrary.fsi` multiplication is juxtaposition. Rungs 1-3 never wrote `2×3`; the first dfn that multiplies two scalars did, `fact ← {⍺ ← 1 ⋄ ⍵=0: ⍺ ⋄ (⍺×⍵)∇⍵-1}` (`X21` of rung 4). At 052a7c3fe `Library/FortressLibrary.fsi:338` declares `opr TIMES(self,b:RR64):RR64`, and `TIMES` is `×`'s ASCII name; the claim was not re-run against it. full text: history, row 249 |
+
+### Row 252
+
+its citations written R-N by rewrite-row-citations.py
+
+| 252 | tuples carry a strand of arrays: an overload family dispatches on tuple arity, a tuple is a legal result type of an overloaded family, a tuple may hold values of three different APL ranks, and a lambda of two or three parameters applied to one tuple-valued expression binds them all | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/functions.tex:128`, "Function Declarations" | `explorations/apl/rung-5/v01_tuple.fss` | apl rung 5 | The last is what a destructuring binding expands to; `explorations/apl/rung-5/v03_destr.fss`, and `aplEachT2`, `aplEachT3`, `aplShowT` in `explorations/apl/base/AplCore.fss` (`Rung5.out` checks `Y4`-`Y7`, in the parent of `1ee3b0bc5`). This is what makes `wq wk wv` and `Q K Vv ← …` possible without a nested APL array. The tuple result type does not hit row 240: `Any` as a result kills dispatch, `(Any, Any, Any)` does not. The specification: a function takes one argument, which may be a tuple; full text: history, row 252 |
+
+### Row 255
+
+its citations written R-N by rewrite-row-citations.py
+
+| 255 | a comparison of two SCALARS is the host's `Boolean`, not APL's 0/1, so a dfn operand like `{⍺<⍵}` under `¨` or `∘.` hands a `Boolean` to an assemble-by-cell and the scalar contract refuses it | NEGATIVE-VERIFIED | design limit (library) | silent | none | apl rung 6 | siblings: 218. `RR64`'s `opr <` (`Library/FortressLibrary.fsi:180`) returns `Boolean` and the APL base declares no `(RR64, RR64)` comparison, so only scalar against scalar is not 0/1. The first run of `explorations/apl/rung-6/w02_lib.fss` died with a `CallerViolation` from `aplAsmV`'s `requires { aplAllScalar(rs) }` (`explorations/apl/base/AplCore.fss:1698` at c124c6b65). Workaround, in place: `aplIsScalar` accepts a `Boolean` and `aplScalarOf` maps it to 1.0 / 0.0 (`explorations/apl/base/AplCore.fss:1685-1688`); with it case (b) of `w02_lib.fss` and `Rung6.fss` `Z13` pass, with `explorations/apl/base` on the source path (`rung-6/PROBES.md`). full text: history, row 255 |
+
+### Row 279
+
+its citations written R-N by rewrite-row-citations.py
+
+| 279 | monadic and dyadic declarations of the **same** shared glyph coexist: `∘ ⊂ ⊃ ⊖ × ÷` take user operator declarations over a user object | DUPLICATE | design limit (parser) | `Specification-1.0-frozen/advanced/operator-definitions.tex:24-27`, "Operator Declarations" | none | apl feasibility | duplicate of row 216; full text: history, row 279 |
+
+### Row 280
+
+its citations written R-N by rewrite-row-citations.py
+
+| 280 | `⌈ ⌉ ⌊ ⌋` are **enclosers**, not prefix or infix operators: `opr ⌈(x)` fails, and the working declaration is a bracketing one whose parameters are **not** parenthesised, `opr ⌈ x: T ⌉` | NEGATIVE-VERIFIED | design limit (parser) | `Specification-1.0-frozen/appendices/operators.tex:52-71`, "Bracket Pairs for Enclosing Operators"; `Specification-1.0-frozen/advanced/operator-definitions.tex:205-212`, "Bracketing Operator Declarations" | `explorations/apl/rung-1/r05b_ceil.fss` | apl feasibility | Row 216 meets it too. At 052a7c3fe `⌈` canonicalises to the encloser `\|/` (`ProjectFortress/src/com/sun/fortress/parser_util/precedence_resolver/Operators.java:2161`) and `isOperator` excludes `bracket`/`rbracket` (`PrecedenceMap.java:176-179`), so `opr ⌈(x)` is `Unmatched delimiter "\|/"`. `opr ⌈(b: Box)⌉` is a bare `Syntax Error`; `opr ⌈ b: Box ⌉: ZZ32` prints `107` and `-93` (`parser/MethodParam.rats:64-67`). APL's dyadic `⌈` is `MAX` (row 281) or an `apl⦇ … ⦈` terminal (row 282). Probes `explorations/apl-probes/c11_opr_ceiling_prefix.fss` and `c12_opr_ceiling_bracket.fss` (fail), `c12b_opr_ceiling_bracket.fss` (works), in the parent of 7c3218956. full text: history, row 280 |
+
+### Row 295
+
+its citations written R-N by rewrite-row-citations.py
+
+| 295 | one declaration generic in the element type by its bound serves every element type and rank: `opr +[\T extends Number, I\](a: Array[\T,I\], s: T)` and likewise `⊙` serve `RR64` and `ZZ32` arrays at rank 1, 2 and 3 | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/overloading.tex:170-175`, "Applicability to Named Functional Calls" | none | run-c4 vocabulary | siblings: 161, 172. Measured beside the library's then `opr +(x: Array[\ZZ32,ZZ32\], y: ZZ32)`; `RR64` in C4's 13 operators (`FlatArrays2.fss`) was a habit. Two findings changed with the flat tower, `d846e3644` (climb batch 6, rung F): the negative half is fixed, `RR64` now extending `AdditiveGroup[\RR64\]` and so meeting the bound `T extends AdditiveGroup[\T\]`, which gave `Failed to find any matching overload`; and an integer no longer goes into an `RR64` array's slot (`a + i` with `i: ZZ32` is refused, row 388), where a float literal does. Probes `explorations/run-c4/probes/vocabulary/v04_elemgeneric.fss`, `v04b_groupbound.fss`, in the parent of `11bf69c39`; full text: history, row 295 |
+
+### Row 296
+
+its citations written R-N by rewrite-row-citations.py
+
+| 296 | a single user generic declaration of an operator beside the library's generic declaration of it is accepted and dispatches by specificity: `opr juxtaposition[\I\](x: Array[\RR64,I\], y: Array[\RR64,I\])` leaves `m m` the library's `Matrix` product and gives `t t` the user's | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/overloading.tex:170-175`, "Applicability to Named Functional Calls" | none | run-c4 vocabulary | siblings: 341. Likewise `opr DOT[\T extends Number\](a: Array[\T,ZZ32\], b: Array[\T,ZZ32\])` beside the library's `Vector` `DOT` serves the library's `Row` view and leaves a `Vector`'s `DOT` correct; both on a cold cache. Why C4's batched product needs none of its six `nat`s. It passes because walk does not check a single user declaration against an imported one; two user declarations of one operator beside the library's are refused on a cold cache, ground ones too (row 341). Probes `explorations/run-c4/probes/vocabulary/v08_genericjuxt.fss`, `v12b_dot_generic.fss`, `v12_dot_array.fss` (non-generic), in the parent of `11bf69c39`; full text: history, row 296 |
+
+### Row 297
+
+its citations written R-N by rewrite-row-citations.py
+
+| 297 | `Array[\RR64,(ZZ32,ZZ32,ZZ32)\]` cannot join an overload family with `Matrix[\RR64,r,c\]`: the model's `^T` pair with its rank-3 member over the plain … | FIXED | design limit (library) | `Specification-1.0-frozen/advanced/overloading.tex:258-262`, "Meet Rule" | none | run-c4 vocabulary | fixed `ec01be9f5`; not shown at ec01be9f5c: the row's reduced program (Matrix ^T beside the rank-3 Array[\RR64,(ZZ32,ZZ32,ZZ32)\] ^T, no FlatArrays2 import, tabulate for fill) loads and runs under walk, '(1) m^T = [0#3,0#2]', '(2) t^T = [0#2,0#2,0#3]', rc 0, as at 120f21792c cold (plan-37 triage slice 3); the commit that removed the refusal is not bisected (candidates 6d187d069, 14e91723f, c41c3d2b0); the rank-2 Array beside the rank-3 one is row 416; full text: history, row 297 |
+
+### Row 341
+
+its citations written R-N by rewrite-row-citations.py
+
+| 341 | under walk, two or more declarations of a library operator name in a program are checked with the library's only on a cold cache, and refused beside … | FIXED | design limit (walk) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters" | none | ours, c4-parallelism measurements | fixed `c41c3d2b0`; no test runs a program generic beside the real library declarations; the prober ran C4 MAX pair (one component, and the old two-component probe run-c4/cold-cache/p4 from 11bf69c39^) and a sized Vector + pair, each on an empty private caches folder and again warm: all ran, rc 0. The commit is read, not bisected: its change admits a program generic beside a self-typed trait functional method, the shape refused here; full text: history, row 341 |
+
+### Row 342
+
+its citations written R-N by rewrite-row-citations.py
+
+| 342 | walk writes a component to its cache before it runs the overload check, and skips the check on a component it reads back, so a declaration-time overload rejection appears once, on a cold cache, and never again | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Meet Rule" | none | run-c4 cold-cache probe | siblings: 611. `populateOne` caches the component (`ProjectFortress/src/com/sun/fortress/interpreter/env/ComponentWrapper.java:112` at c124c6b65) before building the environment that checks it (`:121`); a hit (`getCached`, `:53-57`) skips `:108-114`, and `getFunctionals()` (`:199-203`) reads the cached tree. The check runs only when walk analyses the library again (`explorations/run-c4/cold-cache/CAPTURES.md`), for a program's `\|\|` that can meet `String`'s too. Row 98: `explorations/apl/rung-5/v04_lib.fss`, refused cold against `AdditiveGroup.+`, ran warm. Old reproducer `explorations/run-c4/src/MicroGptFlatCheck.fss` shows none. Workaround: judge a load cold. full text: history, row 342 |
+
+### Row 373
+
+its citations written R-N by rewrite-row-citations.py
+
+| 373 | walk accepts two generic overloads whose domains overlap and runs one for a call both apply to: `o[\T\](x: P[\T\])` beside `o[\T\](x: Q[\T\])`, … | FIXED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/GenericOverloadInstancesApartWalk.test` | climb batch 3 rung M's skeptic | fixed `9879d4386`; climb batch 16 rung W (branch `0be28a5a6`, `e9fbbff7f` and the skeptic's `aa4b46d6e`; P-45): a two-generic pair whose parameter types exclude only read at one instantiation is read over each one's instances, on its declared domains; XXXGenericBoundsNoMeetWalk and XXXNoDuplicatesRuleWalk promoted to GenericBoundsNoMeetWalk and NoDuplicatesRuleWalk; full text: history, row 373 |
+
+### Row 384
+
+its citations written R-N by rewrite-row-citations.py
+
+| 384 | under walk, overload resolution stringifies the self argument of a generic functional-method candidate it rejects, so an operator on a large `ZZ` spends its time in a decimal conversion | NEGATIVE-VERIFIED | implementation gap (walk) | silent | none | climb batch 3.5 rung I's repair round | For a self argument whose type is not a generic instance, walk builds the error message eagerly (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/EvaluatorBase.java:959-962` at 5657631793), calling its `toString`: for an `FBigNum`, `BigInteger.toString` (`values/FBigNum.java:40-42`); `bestMatchInternal` discards it (`values/OverloadedFunction.java:2393-2396`). `v RSHIFT 2147483645` on `v = 3 LSHIFT 2147483645` was still in `FBigNum.toString` after about 400 s of CPU; one size measured. The generic `RSHIFT` candidate is not identified. Probe `explorations/compile-ladder/rung-int-semantics-walk/probes/BigShiftHeapEq.fss`, in the parent of `ab067d9b6`. full text: history, row 384 |
+
+### Row 430
+
+its citations written R-N by rewrite-row-citations.py
+
+| 430 | under walk, the overload check's ambiguity message names its two declarations in an order that is not a property of the program: it varies from run to run, and with the JVM's flags and the library's contents | NEGATIVE-VERIFIED | implementation gap (walk) | silent | `ProjectFortress/tests/XXXInheritedOverload.fss` | climb batch 5 rung D | By default the test named `a(x:Sub1,y:Base)` first in 11 of 16 runs; `XXXCoercionTupleOverloadRungC.fss` varies too; F-108's three JVM flags fix it per library; verdicts never change. By reading (d4d454f9d): `Constructor` keys methods by signature in a `GHashMap`, iterated in hash order (`interpreter/evaluator/values/Constructor.java:348-349`); a signature hashes its domain `FType`s (`values/SingleFcn.java:87-95`), hashed from a global counter (`types/FType.java:96-101`); `FunctionClosure.hashCode` adds `System.identityHashCode(getEnv())` (`values/FunctionClosure.java:130-131`). `_WrappedFValue` can hash by identity (F-232). Workaround: compare without the order; full text: history, row 430 |
+
+### Row 444
+
+its citations written R-N by rewrite-row-citations.py
+
+| 444 | under walk, an overloading of a dotted method across inheritance that the Meet Rule refuses is accepted and dispatched: `m(x: ZZ32)` in `trait Tm` beside `m(x: Any)` in `object Om extends Tm` prints 1 and 2 | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Meet Rule" | none | climb batch 6 rung R's second skeptic | siblings: 544, 735. `Om` provides no `m` for `(Om, ZZ32)`, and neither `(Om, Any)` nor `(Tm, ZZ32)` is below the other; the compiled checker refuses, 'Invalid overloading of m in trait Om'. With a size on `Tm`'s `m` (`m[\nat n\](x: ZZ32)`) too: both print `1` and `2`, cold, at c124c6b65. By reading: one `OverloadedMethod` compares an object's inherited and own `m` without the receiver (`interpreter/evaluator/values/Constructor.java:383-388`; `explorations/compile-ladder/rung-walk-overload-if/REPORT.md` §11). Probes `explorations/compile-ladder/rung-unknown-size-arm/probes/skeptic/Sk2InheritedPlain.fss` and `Sk2Inherited` beside it, in the parent of `ab067d9b6`; full text: history, row 444 |
+
+### Row 465
+
+its citations written R-N by rewrite-row-citations.py
+
+| 465 | under walk, a program can call an overload that only the component declares, where the api declares others of the same name: with api `Q465` declaring `f(x: ZZ32)` and its component also `f(x: String)`, `f("a")` runs | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/components/source-code.tex`, "Import Statements" | none | climb batch 7 rung A | Probe (three files in one folder: api `Q465` with `f(x: ZZ32): ZZ32`, its component with that and `f(x: String): String = x "!"`, and `Q465Main` importing `Q465.{...}`): `bin/fortress` of `Q465Main` prints `2` and `a!`. A name only the component declares is refused: `__thrower`, 'Function __thrower is not defined' (probe `explorations/compile-ladder/rung-tabulate/probes/ComponentOnly.fss`, in the parent of `9269f7bd2`). The library's cases are gone: its api declares `Array2`'s `m[:, j]` and `m[i, :]` (`Library/FortressLibrary.fsi:1729-1730`). Where walk takes the component's overloads over the api's is not located. Workaround: declare them in the api. full text: history, row 465 |
+
+### Row 475
+
+its citations written R-N by rewrite-row-citations.py
+
+| 475 | under walk, a sized `+` cannot stand beside the library's generic scalar-extension `+` once the program declares a second `+` | DUPLICATE | design limit (walk) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters" | none | ours, decision D's diff | duplicate of row 341; full text: history, row 475 |
+
+### Row 478
+
+its citations written R-N by rewrite-row-citations.py
+
+| 478 | under walk, two generic overloads whose static parameters share a name share one symbolic instantiation, so the check reads one's bound for the other | FIXED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/GenericOverloadBoundsApart.fss` | climb batch 7R rung J | fixed 8f7e183d4 (climb batch 7b, rung W); a `where` clause is still not in the cache key (the team's TODO, `FGenericFunction.java:49-51`), reached by no test or library declaration; full text: history, row 478 |
+
+### Row 534
+
+its citations written R-N by rewrite-row-citations.py
+
+| 534 | walk does not refuse an overloaded functional whose single parameter's type is a naked type parameter of written bound `Any` | FIXED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Principles of Overloading" | `ProjectFortress/tests/OverloadSingleParamBoundAny.fss` | climb batch 7b rung S | fixed 833420ce4 (climb batch 10, rung W); the dotted form is row 619; full text: history, row 534 |
+
+### Row 539
+
+its citations written R-N by rewrite-row-citations.py
+
+| 539 | walk refuses at load the POPL 2019 paper's valid overload set, `m[\P\](x: ArraySeq[\P\])`, `m[\Q extends Num\](y: Seq[\Q\])` and `m[\R extends Num\](z: ArraySeq[\R\])`: the first two are refused, 'fails the Meet Rule', though the third holds their overlap | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXOverloadExistentialMeetWalk.fss` | climb batch 7b rung C's walk differential | siblings: 416, 550, 779. For the Meet Rule walk seeks a third declaration on a generic pair's overlap only where `matchApart` matches each position as equal types, a static parameter or instances of one generic type (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:1374`, called from `genericMeetCovered` at `:1251`, at c124c6b65). It reads no supertype, so `ArraySeq[\P\]` against `Seq[\Q\]` matches nothing, and `domainsExcludeTogether` (`:1006`) finds no exclusion. The other two pairs load (F-252). Appendix I's 'Overloading with static parameters' names it. Compiled, the checker accepts it and the run dies (row 537). full text: history, row 539 |
+
+### Row 544
+
+its citations written R-N by rewrite-row-citations.py
+
+| 544 | under walk, a type that inherits two overlapping functional methods of one name and provides no declaration covering their overlap loads and runs | FIXED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Meet Rule" | `ProjectFortress/tests/FunctionalMethodMeetInherited.fss` | climb batch 7b rung C's second skeptic | fixed 833420ce4 (climb batch 10, rung W); not checked: symbolic operators (row 611), a generic trait or object as the provider, an object expression (rows 570, 597, 618); full text: history, row 544 |
+
+### Row 548
+
+its citations written R-N by rewrite-row-citations.py
+
+| 548 | under walk, the choice between a generic declaration and a plain one depends on the order they are written in | FIXED | implementation gap (walk) | `Specification/basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/tests/DispatchDeclaredDomain.fss` | overloading judgement, defect 1 | fixed 8f7e183d4 (climb batch 7b, rung W); generic dotted methods are row 21's; full text: history, row 548 |
+
+### Row 549
+
+its citations written R-N by rewrite-row-citations.py
+
+| 549 | walk loads a generic declaration beside a plain one whose declared domains are equal: `tie[\T extends Wide\](a: T, b: T)` beside `tie(a: Wide, b: … | FIXED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Subtype Rule" | `ProjectFortress/tests/GenericBesidePlainSameDomain.test` | climb batch 7b rung W | fixed `6d187d069`; climb batch 17 rung G (b5a497c04 on its branch): refused at load, 'fails because their parameter lists have the same types' (P-45; the No Duplicates Rule on equal declared domains).; full text: history, row 549 |
+
+### Row 550
+
+its citations written R-N by rewrite-row-citations.py
+
+| 550 | walk refuses at load a plain declaration over a trait type inside a generic one that returns its type parameter, 'fails the Return Type Rule', where … | FIXED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/GenericBesidePlainReturnParam.fss` | climb batch 7b rung W | fixed `f6e24650e`; full text: history, row 550 |
+
+### Row 552
+
+its citations written R-N by rewrite-row-citations.py
+
+| 552 | walk's lifted load check reads a generic's overlap with a plain declaration only for some type-parameter shapes, refusing valid sets outside them | FIXED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/GenericBesidePlainTwoBounds.fss` | climb batch 7b rung W's skeptic | fixed 7ed2a8387 (climb batch 9, rung K), the other shapes tested by `GenericBesidePlainOverlapShapes`; full text: history, row 552 |
+
+### Row 589
+
+its citations written R-N by rewrite-row-citations.py
+
+| 589 | under walk, a generic declaration is not applicable at dispatch where its arguments have several minimal common supertypes: `g[\T extends Fruit\](a: T, b: T)` beside `g(a: Any, b: Any)` runs the plain one for `g(Apple, Cherry)`, two objects below `Red` and `Round`, each below `Fruit` | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/XXXDispatchTwoCommonParentsWalk.fss` | climb batch 9 rung W | siblings: 555, 591. The choice's unification (`bestMatchInternal`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:2309`) and the load comparison's (`instanceHolding`, `:2497`) call `EvaluatorBase.inferByUnification` without the bound (`EvaluatorBase.java:841`), at d4d454f9d. P-46 makes the generic applicable, at `T = Fruit`, and so the one to run; F-141 holds the repair for the curator, as it also changes what `declaredBelow` answers at load. Where no declaration applies without coercion the generic runs (`tests/InferTwoCommonParentsWalk.fss`). With `T` unbounded walk refuses the pair at load as duplicates. full text: history, row 589 |
+
+### Row 618
+
+its citations written R-N by rewrite-row-citations.py
+
+| 618 | walk does not check an object expression that provides two overlapping functional methods with no meet, and runs one of them: `object extends { A, B } … | FIXED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Meet Rule" | `ProjectFortress/tests/FunctionalMethodMeetObjectExpressionWalk.test` | climb batch 10 rung W's skeptic | fixed `369982d85`; full text: history, row 618 |
+
+### Row 647
+
+its citations written R-N by rewrite-row-citations.py
+
+| 647 | under walk, the load check of the Meet Rule for Functional Methods skips every type with static parameters: a generic object, and an object expression … | FIXED | implementation gap (walk) | `advanced/overloading.tex`, "Meet Rule" | `ProjectFortress/tests/FunctionalMethodMeetGenericProviderWalk.test` | climb batch 11 rung W's skeptic | fixed `fdd377ead`; also FunctionalMethodMeetGenericObjectExpressionWalk and FunctionalMethodMeetGenericTraitWalk; climb batch 12 rung W; full text: history, row 647 |
+
+### Row 697
+
+its citations written R-N by rewrite-row-citations.py
+
+| 697 | walk's load check counts two parameter lists as excluding when every parameter at which one differs is an object type, even an object below the other's type: `f(x: B): C` beside `f(x: C): B`, with `object C extends B`, loads and runs | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Subtype Rule" | `ProjectFortress/tests/XXXReturnRuleObjectParamWalk.fss` | POPL 2019 examples sorting | siblings: 99, 785, 788. The team's `distinct \|= unequal && (allObjInstance1 \|\| allObjInstance2)` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:511` at c124c6b65; not for instances of one generic object that may coincide, `:439-444`) calls the pair excluding though `C` extends `B`, so return types go unchecked. The checker refuses it. The talk's slide 4 (`explorations/reviews/popl2019-examples.md`); with `trait C`, walk refuses. So `f(x: Number): ZZ32` beside `f(x: ZZ64): String` loads, `ZZ64` being an object. Removing the shortcut alone makes walk refuse the library's pairs whose more specific declaration writes no return type (row 785). |
+
+### Row 706
+
+its citations written R-N by rewrite-row-citations.py
+
+| 706 | under walk, a generic declaration reached by dispatch whose type parameter only its return type mentions runs at its bound, not at the call's static type: `sort[\P\](x: Ltwo): Sorted[\P\]` beside `sort(x: Lst): Sorted[\A\]` gives `Sorted[\Any\]`, and `merge` of it with a `Sorted[\A\]` fails | NEGATIVE-VERIFIED | design limit (walk) | `basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/tests/XXXGenericInstanceReturnOnlyWalk.fss` | POPL 2019 examples sorting | siblings: 510, 538, 699. 'Unification error: Closure/Constructor for merge param 1 (x:Sorted[\Any\]) got arg Sorted[\A\] of type Sorted[\A\]'. Walk has no static types, so no static type of the call bounds the instance; the section's `\revision{revival-dispatch}` callout states walk's departure but names no row. The paper's p. 11:7 `sort`/`merge` example, made invariant. `explorations/reviews/popl2019-examples.md` |
+
+### Row 723
+
+its citations written R-N by rewrite-row-citations.py
+
+| 723 | under walk, an object that overloads a functional method with a static parameter of its own beside a plain one of the same name stops at load, 'Missing type T': `g[\T extends Ping\](self, x: T)` beside `g(self, x: Pong)` in an object, `Ping` and `Pong` objects | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXGenericFunctionalMethodBesidePlainWalk.fss` | climb batch 15 rung O | siblings: 567, 724, 760. `GenericMethod.finishInitializing` reads the parameter types in an environment without the method's own static parameters (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericMethod.java:149`, its TODO at `:144-145`, at c124c6b65), called from `OverloadedFunction.finishInitializingFirstPart` (`OverloadedFunction.java:163`) when the name is overloaded; alone, the generic method loads and runs. The compiled path stops in its code generator (row 724). In a trait that an object extends, the pair stops walk with 'InterpreterBug ... This should have been an environment with a Top Level'. The dotted pair is row 760. |
+
+### Row 740
+
+its citations written R-N by rewrite-row-citations.py
+
+| 740 | under walk, two generic declarations whose parameter types exclude only together are refused at load: `o[\T\](x: P[\T\], b: Box[\T\])` beside … | FIXED | design limit (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/GenericPairExcludesTogetherWalk.fss` | climb batch 16 rung W's skeptic | fixed `14e91723f`; Climb batch 19 rung P (a93fb3bfd, 84957e6ef), P-152: walk's domainsExcludeTogether reads the whole parameter type; compiled: GenericPairExcludesTogether; promoted from XXXGenericPairExcludesTogetherWalk.; full text: history, row 740 |
+
+### Row 742
+
+its citations written R-N by rewrite-row-citations.py
+
+| 742 | walk loads two generic declarations whose declared domains are equal, one's parameter types its static parameters and the other's their bounds: … | FIXED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/GenericBesideGenericSameDomain.test` | climb batch 16 merged-diff review | fixed `6d187d069`; climb batch 17 rung G (b5a497c04 on its branch): refused at load, 'fails because their parameter lists have the same types' (P-45; the No Duplicates Rule on equal declared domains).; full text: history, row 742 |
+
+### Row 744
+
+its citations written R-N by rewrite-row-citations.py
+
+| 744 | under walk, a dotted call writing static arguments to a name its receiver overloads by a plain and a generic method stops, 'Don't actually resolve overloading of generic methods yet.' at `Sm[\ZZ32\].distribute[\Lifted[\ZZ32\]\](Mx[\ZZ32\])`, an inherited `distribute[\K\]` beside a plain `distribute` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/overloading.tex`, "Applicability to Dotted Method Calls" | none | generic-distribute probe | siblings: 21, 723, 1057. `DottedMethodApplication.typeApply` refuses an `OverloadedMethod` with an overload that is no generic method's instance (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/DottedMethodApplication.java:157` at 84ca5ae101); the team met it in 2009 (`Library/Generator2.fss:75-76`). The call that writes no static argument runs (`MethodStaticArgOverloadedReceiver`). Compiled, the explicit call runs the plain overload. Program and output: `explorations/perf-probes/generic-distribute/REPORT.md` sections 3, 5, 7. With the library's generic `distribute` (`2b1cd8e63`), `SumReduction[\ZZ32\].distribute[\Maybe[\ZZ32\]\](MaxReduction[\ZZ32\])` stops so. |
+
+### Row 760
+
+its citations written R-N by rewrite-row-citations.py
+
+| 760 | under walk, an object that declares a generic dotted method beside a plain one of the same name stops at load, 'Missing type T': `genericFirst[\T extends Shape\](x: T)` beside `genericFirst(x: Circle)` in `object Describer` | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXDispatchGenericMethodBesidePlain.fss` | climb batch 7b rung W | siblings: 21, 723. `GenericMethod.finishInitializing` reads the parameter types in an environment without the method's own static parameters (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GenericMethod.java:149` at c124c6b65), called from `OverloadedFunction.finishInitializingFirstPart` (`OverloadedFunction.java:163`) when the name is overloaded. Declared in a trait that an object extends, the pair stops with 'InterpreterBug ... This should have been an environment with a Top Level'. One inherited and one the object's own loads and runs (`MethodStaticArgDeclaredDomain`). The compiled path runs the test: PASS. |
+
+### Row 765
+
+its citations written R-N by rewrite-row-citations.py
+
+| 765 | under walk, an inherited generic functional method beside an object's own plain one of the same name fails where only it fits, 'Failed to find any … | FIXED | implementation gap (walk) | `basic/overloading.tex`, "Applicability to Named Functional Calls" | `ProjectFortress/tests/InheritedGenericFunctionalMethodBesidePlain.fss` | climb batch 17 rung W | fixed `5262a2412`; Climb batch 18 rung W (5c5dee93d), promoted from XXXInheritedGenericFunctionalMethodBesidePlain.; full text: history, row 765 |
+
+### Row 779
+
+its citations written R-N by rewrite-row-citations.py
+
+| 779 | under walk, two generic functional methods of a trait or object without static parameters, one inside the other, are refused at load, 'fails the Meet Rule': `which[\T extends Shape\](self, x: T)` beside `which[\U extends Round\](self, x: U)`; the same two top-level functions load | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXGenericFunctionalMethodsNestedWalk.fss` | climb batch 18 rung W | siblings: 723, 724, 765, 780. The same declared in an object, or with `T` unbounded; in a trait with static parameters the pair stops at an extending object's first instance (780). The two are own generics read by `genericPairValid` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:960` at c124c6b65), whose `instanceHolding` (`:2573`, called at `:967-968`) finds neither domain inside the other; not traced further. The compiled path stops at compile with row 724's 'ClassCastException: ... FunctionalMethod cannot be cast to ... Method'. |
+
+### Row 780
+
+its citations written R-N by rewrite-row-citations.py
+
+| 780 | under walk, two generic functional methods of a generic trait, one inside the other, stop at an extending object's first instance, 'at least one pair of parameters must have excluding types': `which[\T extends Shape\](self, x: T)` beside `which[\U extends Round\](self, x: U)` in `Holds[\S\]` | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXGenericTraitFunctionalMethodsNestedWalk.fss` | climb batch 18 rung W's skeptic | siblings: 779, 723, 724, 1125. The object's overloaded method `which` holds both symbolic instances since climb batch 36's rung G keys generic methods by their bounds (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:388` at 750e37dea6, `OverloadedMethod`); walk does not read the pair on its declared domains, and the parameter check refuses it. Before, the two shared one key, and the call on a `Circle` gave "shape". Two dotted generic methods so nested there run. Without static parameters the pair is 779. The compiled path stops at compile with row 724's 'ClassCastException'. |
+
+### Row 785
+
+its citations written R-N by rewrite-row-citations.py
+
+| 785 | walk's load check refuses a pair whose more specific declaration writes no return type: `f(x: C) = 1` beside `f(x: B): ZZ32 = 2`, `trait C extends B` (under walk, `bin/fortress` on it), 'the second result is not a subtype of the first'; with `object C` it loads, by row 697's shortcut | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Subtype Rule" | none | climb batch 19's planner | siblings: 697, 587. The refusal ('C->BOTTOM') comes from the Subtype Rule's branch of `completeOverloadingCheck` (`interpreter/evaluator/values/OverloadedFunction.java:519-527`, message `:645` or `:654` by the pair's order, at c124c6b65); by reading, `BottomType.subtypeOf` answers true (`types/BottomType.java:20-22`), so the failing comparison is unsettled. With row 697's shortcut removed, `Nothing`'s and `NotUnique`'s `opr =` (`Library/FortressLibrary.fss:1690`, `:1737`), the `BOXPLUS` of `Library/Pairs.fss:85-91` and the `OPLUS` of `ProjectFortress/tests/FileConversion.fss:76` are refused so (`explorations/coordinator/CLIMB-BATCH-19.md` § 4). Workaround: write the return type. |
+
+### Row 787
+
+its citations written R-N by rewrite-row-citations.py
+
+| 787 | under walk, two generic declarations whose parameter types exclude only together are refused at load where one has a `where` clause: `o[\T\](x: P[\T\], b: Box[\T\]): String where { T extends Object }` beside `o[\T\](x: Q[\T\], b: Box[\T\])`, 'fails the Meet Rule'; the compiled checker accepts it | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXGenericPairWhereExcludesTogetherWalk.fss` | climb batch 19 rung P's skeptic | siblings: 871. `domainsExcludeTogether` returns false where either declaration has a `where` clause (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:1013` at c124c6b65), as `genericMeetCovered` does (`:1238`), so the pair reaches the Meet Rule's refusal. The same pair without the clause loads (`GenericPairExcludesTogetherWalk`; row 740, fixed). Workaround: drop the clause where the bound is `Object`. |
+
+### Row 788
+
+its citations written R-N by rewrite-row-citations.py
+
+| 788 | walk's load check reads an object type over a static parameter as excluding a type it may be at some instance: `g[\T\](x: Box[\T\], y: ZZ32)` beside `g(x: Box[\ZZ32\], y: Any)`, `Box` an object, loads and runs the first for `g(Box[\ZZ32\], 3)`; the checker refuses it, 'Invalid overloading of g' | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXGenericObjectInstanceBesidePlainWalk.fss` | climb batch 19 rung P's skeptic | siblings: 697, 789. Two object types exclude in `FType.excludesOtherSimply` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FType.java:214`, at c124c6b65), and an object type excludes every type not among its supertypes as written (`:236-245`); the parameter check withdraws neither for a generic beside a plain declaration, since its `coincide` test and its withdrawal read only a pair of two own generics (`OverloadedFunction.java:441`, `:470`). Through a bound, `ProjectFortress/tests/XXXGenericBoundObjectOverlapWalk.fss`: walk loads the pair, and `fortress compile` refuses it, 'Invalid overloading of h'. |
+
+### Row 804
+
+its citations written R-N by rewrite-row-citations.py
+
+| 804 | walk refuses at load, 'with generic type, at least one pair of parameters must have excluding types', a program's generic operators between an array … | FIXED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/ExclusionVectorScalarWalk.fss` | climb batch 21 rung X's skeptic | fixed `c41c3d2b0`; full text: history, row 804 |
+
+### Row 806
+
+its citations written R-N by rewrite-row-citations.py
+
+| 806 | walk loads a function over `Index` beside one over a pair whose element types neither lie below nor exclude `Index`, `h(x: Index)` beside `h(x: (Foo, Foo))` for a trait `Foo`, which the Meet Rule refuses and the compiled checker refuses; at their overlap walk runs one of the two | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Meet Rule" | `XXXIndexBesideTupleOverloadWalk` | climb batch 21 rung B skeptic | siblings: 783. Walk's load check compares the normalized domains, which spread a lone tuple parameter into its elements (`SingleFcn.java:53-61`), and returns without a check at two lists of different lengths (`OverloadedFunction.java:381` at 00f2e1bdc): `[Index]` beside `[Foo, Foo]`. Before the tuple rule no trait type but `Any` lay above or met a tuple type, so such a pair was valid. The checker over the same pair with the interpreter's library (the count stage's `WorldFlip -stop typecheck`): 'Invalid overloading of h'. With `object G extends { Foo, Index }`, `h((G, G))` runs `h(x: Index)`. Workaround: `trait Foo excludes { Index }`. |
+
+### Row 807
+
+its citations written R-N by rewrite-row-citations.py
+
+| 807 | under walk, the library's `=/=` and three-argument `assert` compare by identity two values whose own `=` no `FortressLibrary` trait declares: for `object P(x: ZZ32)` with `opr =(self, other: P)`, `P(1) = P(1)` and `P(1) =/= P(1)` are both `true`, and `assert(P(1), P(1), msg)` fails | NEGATIVE-VERIFIED | implementation gap (library) | `basic/operators/opr-overview.tex`, "GCD, LCM, and CHOOSE Operators" | `ProjectFortress/tests/XXXNotEqualOwnEquality.fss` | climb batch 21 rung N | `opr =/=(a:Any, b:Any) = NOT (a=b)` and `assert(x:Any, y:Any, ...)`, which tests `x =/= y`, call `=` in `FortressLibrary`'s scope (`Library/FortressLibrary.fss:98`, `:307` at 00f2e1bdc), where a functional `=` reaches a value's own body only through a `FortressLibrary` trait such as `Equality`; else `opr =(a:Any, b:Any) = a SEQV b` (`:96`). With `extends Equality[\P\]` the test passes. `List` extends `Equality[\List[\E\]\]` for this reason (row 774). Walk only: compiled, `P(1) =/= P(1)` is refused, 'Could not check call to operator NE'. Workaround: extend `Equality[\T\]`, as `EqualityOverloadBug` does, or write `assert(x = y, msg)`. |
+
+### Row 893
+
+its citations written R-N by rewrite-row-citations.py
+
+| 893 | under walk, an object that extends a self-typed trait at a type it is not a subtype of loads, a static error by the specification; walk's load check reads that trait's `self` as `C[\X\] & X`, so a call that the trait's operator and a generic array operator both fit runs one of them | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/traits.tex`, "Trait Declarations" | `ProjectFortress/tests/XXXSelfTypeExtenderOtherTypeWalk.fss` | climb batch 26 rung W's skeptic | siblings: 804. `object Bad extends { Arry[\Rr\], AddG[\Rr\] }` beside `MINUS[\T extends { Numb, AddG[\T\] }\](x: Arry[\T\], y: T)`: `Bad MINUS Rr` prints 'array minus number', where `AddG[\Rr\]`'s `MINUS` fits too and neither is more specific. Walk's exclusion test reads the self parameter so (`selfTypeParameter`, `OverloadedFunction.java:845-867` at c124c6b65), and walk applies no extender rule of P-146 (`Specification/appendices/changes.tex:4308-4309`); the checker refuses `Bad`, 'whose self parameter is Rr, but Bad is not a subtype of Rr.' |
+
+### Row 919
+
+its citations written R-N by rewrite-row-citations.py
+
+| 919 | under walk a type assumption outlives its enclosing call: bound to a name, `n = Leaf asif Named`, or as an `if` branch's value, the value keeps the assumed type, so `n.name` runs `Named`'s getter and `who(n)` the overload at `Named` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/type-annotation.tex`, "Type Assumption" | XXXAsIfBoundWalk | the walk guard of the code generator's asif | Walk wraps the value in an `FAsIf` (`interpreter/evaluator/Evaluator.java:109-116`) and a local binding keeps the wrapper. A parameter drops it: `caption(Leaf asif Named)` reads `Leaf`'s getter in the body (AsIfCallsWalk). A probe printing `n.name` and `who(n)` printed `Named` and `Named`. The compiled path gives the value (AsIfCallsCompiled). Library forms: `ReflectiveQuickCheck.fss:78`, `:94`, `:256`, `:313` bind an assumption to a name. The demo turnersParaffins0's keys `0 asif ZZ32` reach `Library/Map.fss:165` wrapped, through the varargs tuples of `Map.fsi:100`: `NonPrimitive.java:117-126` strips only top-level arguments. The demo runs since row 921's fix. |
+
+### Row 920
+
+its citations written R-N by rewrite-row-citations.py
+
+| 920 | under walk a binding cannot take apart a tuple under a type assumption: `(a, k) = (Leaf, 3) asif (Named, ZZ32)` stops, "RHS does not yield a tuple" | FIXED | implementation gap (walk) | `basic/expressions/type-annotation.tex`, "Type Assumption" | `ProjectFortress/tests/AsIfTupleWalk.fss` | the walk guard of the code generator's asif | fixed `6fdfb985d`; full text: history, row 920 |
+
+### Row 921
+
+its citations written R-N by rewrite-row-citations.py
+
+| 921 | under walk an overloaded dotted method called on an assumed receiver stops: `(Leaf asif Named).pick(Leaf asif Named)`, with `pick` at `Named` and at … | FIXED | implementation gap (walk) | `basic/expressions/type-annotation.tex`, "Type Assumption" | `ProjectFortress/tests/AsIfOverloadedMethodWalk.fss` | the walk guard of the code generator's asif | fixed `4445d848b`; fixed in `interpreter/evaluator/values/DottedMethodApplication.java:96-97`, `:119-138`: the assumed trait's overloads gathered into an OverloadedMethod; turnersParaffins0 reaches its end; full text: history, row 921 |
+
+### Row 936
+
+its citations written R-N by rewrite-row-citations.py
+
+| 936 | walk's load check refuses two overloads on closed traits whose overlap declarations below both cover only through a further `comprises` clause: `f(x: P)` beside `f(x: Q)`, with `P comprises { X, Pv }`, `Q comprises { X, Qv }`, `X extends { P, Q } comprises { Xa, Xb }`, `f(x: Xa)` and `f(x: Xb)` | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "The Meet Rule for Functions" | `ProjectFortress/tests/XXXComprisesCoverNestedWalk.fss` | climb batch 28 rung K | siblings: 492, 539. At `157323e51` walk refuses it at load, 'first parameters x:[Q] and x:[P] are unrelated (neither subtype, excludes, nor equal) and no excluding pair is present', and loads it where `P` and `Q` list `Xa` and `Xb` themselves, or with `f(x: X)` declared: its cover cuts the overlap by the clauses of `P` and `Q` only (F-27). The compiled checker accepts the set, and the compiled run gives `f(Xa)`'s value for an `X` that holds an `Xa`, on the base's code and on rung K's. |
+
+### Row 959
+
+its citations written R-N by rewrite-row-citations.py
+
+| 959 | on both paths a `typecase` arm that names a type no declaration defines loads, compiles and matches every value: neither library declares … | FIXED | implementation gap (checker) | `basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/tests/TypecaseUndefinedArmWalk.fss` | climb batch 29 rung N | fixed `18240c9d8`; compiled sibling compiler_tests/XXXTypecaseUndefinedArmCompiled.test; an element of a tuple of names still binds (row 1064); full text: history, row 959 |
+
+### Row 966
+
+its citations written R-N by rewrite-row-citations.py
+
+| 966 | under walk, the library's `=/=` between a number and a numeral is `true` where the numbers are equal: `u =/= 0` for a zero `u` of `NN32`, `NN64` or … | FIXED | implementation gap (library) | `basic/operators/opr-overview.tex`, "GCD, LCM, and CHOOSE Operators" | `ProjectFortress/tests/NotEqualNumeral.fss` | climb batch 29 rung T | fixed `b190b8eb2`; full text: history, row 966 |
+
+### Row 998
+
+its citations written R-N by rewrite-row-citations.py
+
+| 998 | walk's load check loads a generic declaration beside a plain one over an object type whose return type breaks the Return Type Rule: `pickFirst[\T … | FIXED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/GenericBesidePlainObjectReturnRuleWalk.fss` | number-object merge probe | fixed `b6fb208e2`; full text: history, row 998 |
+
+### Row 999
+
+its citations written R-N by rewrite-row-citations.py
+
+| 999 | walk's load check refuses a valid pair of a generic function beside a functional method of a self-typed generic trait in two cases: the trait is self-typed only through another self-typed trait that it extends, or the method has static parameters of its own | NEGATIVE-BOUNDED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | none | climb batch 26 rung W | siblings: 893, 894, 779. By reading, not run: no program of the tree shows either case. Walk reads `self` of a self-typed trait as the trait met with its parameter in the exclusion test only where the parameter's own bound is the trait at that parameter (`selfTypeParameter` in `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java`), and only for a functional method without static parameters of its own (`traitMethod`); any other pair keeps the parameter-by-parameter check's refusal (`explorations/compile-ladder/rung-walk-vector-scalar/REPORT.md`, decisions 3 and 4). The checker reads both forms (P-146, P-157). |
+
+### Row 1044
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1044 | walk loads a plain declaration on an object type that writes no return type beside a generic one whose result its body's type is not below: `pick[\T extends Number\](a: T): ZZ32 = 1` beside `pick(a: NN32) = "two"` loads and prints `two` | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXGenericBesidePlainObjectNoReturnTypeWalk.fss` | climb batch 31 rung V | siblings: 785, 697, 587. Walk has no type for a body, and reads an unwritten return type as `Any` (`interpreter/evaluator/values/Simple_fcn.java:38`, at fcdf7bc2da), so the load check does not judge such a declaration by the Return Type Rule where its domain is an object type inside the generic's (`writesReturnType`, `values/OverloadedFunction.java:862`); over a trait type it refuses every such pair, the valid ones too (row 785). The checker refuses the pair: 'the return type of NN32->String ... should be a subtype of the return type of [\T extends Number\]T->ZZ32'. Walk only. Workaround: write the return type. So too at `ZZ64` and the other number objects: `pick(a: ZZ64) = 2` loads. |
+
+### Row 1049
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1049 | walk's load check loads a generic declaration beside a plain one over an arrow type whose return type breaks the Return Type Rule: `ident[\T\](x: T): T` beside `ident(x: Circle -> Circle): (Circle -> Circle)` loads and prints `ident arrow` | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters"; `Specification/basic/types-vals-vars.tex`, "Arrow Types" | none | climb batch 31 rung X's skeptic | siblings: 998, 550. `Any -> Circle` is a subtype of `Circle -> Circle`; the generic's instance there returns that type, the plain one only a `Circle -> Circle`. The checker refuses the pair. Under walk, `bin/fortress P.fss` with `f: Circle -> Circle = ident(same)`, `same(c: Circle): Circle = c`, prints `ident arrow` and exits 0. With rung V's load check of climb batch 31 beside it the pair loads still, by the same run on the merged tree. No gated test yet. |
+
+### Row 1057
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1057 | under walk, two generic dotted methods of one name and one static parameter that differ in their number of parameters fail at a call, 'Cannot find … | FIXED | implementation gap (walk) | `basic/overloading.tex`, "Applicability to Dotted Method Calls" | `ProjectFortress/tests/GenericMethodOverloadArity.fss` | climb batch 31b rung T's skeptic | fixed `5c31f2b68`; its wider forms: tests/GenericMethodOverloadSetWalk.fss; full text: history, row 1057 |
+
+### Row 1058
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1058 | walk refuses at load a plain declaration at an object type inside a generic one whose result is a tuple holding its type parameter, 'fails the Return … | FIXED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/GenericBesidePlainTupleReturnWalk.fss` | climb batch 31b rung O's skeptic | fixed `5c31f2b68`; full text: history, row 1058 |
+
+### Row 1064
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1064 | a `typecase` arm that is a tuple of names binds each element whose name no declaration defines, so that element takes a value of every type: under walk `(NoSuchTypeHere, ZZ32) =>` takes `("s", 3)` and `(2.5, 3)`, where the chapter's grammar reads each element as a type | CONTESTED | implementation gap (checker) | `basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/tests/TypecaseTupleArmUndefinedNameBindsWalk.fss` | climb batch 33 rung D | siblings: 959, 964, 498. The disambiguator spares only an element of a tuple arm from 'X is undefined.' and rewrites the arm into a pattern whose undefined names bind over `Any` (`compiler/disambiguator/TypeDisambiguator.java`, `forTypecaseClause`, `typeToPatternBinding`): the team's binding form, which `compiler_tests/Compiled7.PatternMatching.a.fss` uses (`AfterTypeChecking.test`). Unsettled: the grammar makes `(TypeList)` types, the note defers patterns to a proposal (`typecase.tex:15`), and no decision covers the form. Compiled, with an `Any` selector, the checker refuses the arm: 'The typecase clause, Pattern at ..., is unreachable.' Workaround: test `(String, ZZ32)`, then bind. |
+
+### Row 1073
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1073 | the compiled checker accepts an object that inherits two getters of one name from sibling traits, `getter side(): String` in `Shape` and `getter side(): ZZ32` in `Marked`, where it refuses two dotted methods `m(): String` so inherited, 'Invalid overloading of m in object' | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Meet Rule" | none | climb batch 33 rung I, its skeptic | siblings: 735, 540. `fortress compile` of `object BothShape extends { Shape, Marked } end` exits 0; the same program's `object PandQ extends { P, Q } end` over two `m(): String = ...` is refused, 'Invalid overloading of m in object PandQ'. Walk runs it too. In a `typecase` arm `s': Marked` over `s: Shape`, `"binder " \|\| s'.side` prints 'binder shape side' under walk (row 735's order of the extends clause) and 'binder 7' compiled, where the receiver's owner among the conjuncts is the first that has the getter. Cause: `toMethodArrows` drops getters (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:210`); `getterArrow` (`:224`) is for a redeclared getter. |
+
+### Row 1109
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1109 | under walk, an object's `override` hides every declaration of its name that the object inherits, not only those it overrides: with trait `A`'s `f(self, other: ZZ32)` and `f(self, other: String)` and object `B`'s `override f(self, other: Number)`, `f(B, "s")` stops, 'Unification error' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/XXXOverrideKeepsOtherOverloadsWalk.fss` | climb batch 35 rung O's skeptic | siblings: 614, 650. `Constructor` records each name that the object's own declarations override and gathers no declaration of that name from its traits (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:243-250`, `:274`, `:833`, `:844` at 13f4fdea75): 'Unification error: Closure/Constructor for f param 1 (other:Number) got arg "s" of type String'; the dotted `B.g("s")` likewise. An override declared in a trait keeps them, read per declaration (`notInherited`). The compiled path runs `A`'s declarations (`compiler_tests/OverrideBridgesCompiled`). Workaround: declare the override in a trait. |
+
+### Row 1118
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1118 | walk loads a program that applies, as a link of a chain, an operator that no declaration defines, as `x APPROX y`, and a call stops in `getOp` with an … | FIXED | implementation gap (walk) | `basic/declarations.tex`, "Reach and Scope of Declarations" | `ProjectFortress/tests/UndeclaredChainOperatorWalk.fss` | climb batch 35b rung E | fixed `e3623bfec`; full text: history, row 1118 |
+
+### Row 1121
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1121 | the one library declares none of `⊕` (`OPLUS`), `⊼` (`NAND`) and `⊽` (`NOR`), which the specification gives `Boolean` and the compiler's prelude … | FIXED | library gap vs spec (library) | `Specification-1.0-frozen/basic-lib/booleans.tex:240-308`, "Booleans and Boolean Intervals", trait `Fortress.Core.Boolean` | `ProjectFortress/tests/BooleanOplusNandNorMajorityWalk.fss` | climb batch 35b rung E's skeptic | fixed `8b4f8167f`; the compiled path under the one library: one_library_tests/OneLibraryBooleanOplusNandNorMajority.test; full text: history, row 1121 |
+
+### Row 1122
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1122 | under walk, two generic declarations one inside the other whose results are tuples holding each its own type parameter are refused at load, 'fails the … | FIXED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/GenericPairTupleReturnWalk.fss` | climb batch 35b rung L | fixed `df5948e7b`; full text: history, row 1122 |
+
+### Row 1123
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1123 | under walk, of two generic functional methods of one name and arity in an object, excluding at a plain parameter, the second is never chosen: `fm(O, 4, "a")` stops, 'Failed to find any matching overload', for `fm[\T\](self, x: T, z: ZZ32)` beside `fm[\T\](self, x: T, z: String)` | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXGenericFunctionalMethodsExcludingWalk.fss` | climb batch 35b rung L | siblings: 1057, 779, 780, 724. Before 84ca5ae101 both calls stopped, 'Cannot find definition for method fm[...] given receiver O', as row 1057's dotted pair did; since, `fm(O, 4, 5)` runs, and the call over a String fails in `OverloadedMethod.getApplicableMethod`, from `FunctionalMethod.getApplicableClosure` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FunctionalMethod.java:64` at 84ca5ae101), also when it comes first; not traced further. Two such methods of two numbers of parameters run (`GenericMethodOverloadSetWalk`). Compiled, the compile stops with row 724's ClassCastException. |
+
+### Row 1125
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1125 | under walk, of two generic dotted methods of one name, number of parameters and kinds of static parameters that differ only in their bounds, one is … | FIXED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/GenericMethodBoundsDifferWalk.fss` | climb batch 35b rung L's skeptic | fixed `df5948e7b`; full text: history, row 1125 |
+
+### Row 1126
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1126 | under walk, a call on a receiver assumed at a trait of a method name that the trait overloads by two generic dotted methods stops, 'Missing type U': `(Inherits asif Tk).tk(1, 2)` with `tk[\U\](y: U, z: U)` beside `tk[\U\](y: U, z: U, w: U)` in `trait Tk` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/type-annotation.tex`, "Type Assumption" | `ProjectFortress/tests/XXXAsIfGenericMethodOverloadsWalk.fss` | climb batch 35b rung L's skeptic | siblings: 1057, 922, 760. `DottedMethodApplication.asMethodOverloads` finishes the trait's members' overloaded function (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/DottedMethodApplication.java:131` at 529e8955ba), which reads the generic methods' parameter types without their static parameters, row 760's mechanism; alike on the base. The same calls on the object itself run since rung L (`GenericMethodOverloadSetWalk`). Compiled, a type assumption at a generic method's receiver is refused (row 922). |
+
+### Row 1133
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1133 | under walk, generic dotted methods of one name that differ only in their bounds, neither domain inside the other's, are refused at load where a third covers the overlap: `m[\A extends ZZ32, B extends Number\](x: A, y: B)` beside `m[\A extends Number, B extends ZZ32\]` and one bounded by `ZZ32` twice | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/XXXGenericMethodBoundsMeetWalk.fss` | climb batch 36 rung G's skeptic | siblings: 1125, 779. 'at least one pair of parameters must have excluding types': `methodPairValid` reads two symbolic instances only where one declared domain lies inside the other (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:1126` at 750e37dea6), and the Meet Rule's readers `genericMeetCovered` and `domainsExcludeTogether` read `FGenericFunction` only (`:1457`, `:1203`). The same three top-level functions load and answer 1, 2 and 3; the compiled checker accepts the object. On the base the three shared one key, and a call stopped, 'Meet(ZZ64, ZZ32) not a singleton'. |
+
+### Row 1134
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1134 | under walk, an object's generic dotted method bounded by its own component's type, beside an inherited one bounded by an api's type of the same simple name, is read as the inherited one's redeclaration: the trait's is dropped, and a call on the api's type stops, 'Meet(Foo, Foo) not a singleton' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/XXXGenericMethodBoundSameNameWalk.fss` | climb batch 36 rung G's skeptic | siblings: 1125, 762. The key writes a bound's names without their apis (`Constructor.genericKey`, `BoundWriter`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:956` at 750e37dea6), so the two share one key; by reading, each key's symbolic instantiation is made in the object's environment (`:216`), where the trait's `Foo` names the object's type, so a key that wrote the api would not part them alone. Alike on the base, whose key read no bound. The compiled checker reads two declarations there, one bounded by each `Foo`. |
+
+### Row 1139
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1139 | under walk, an object that inherits two generic dotted methods of one name from two traits, neither more specific and none at their meet, loads and runs, where the Meet Rule refuses it: `tb[\U extends Number\](y: U)` in `Ta`, `tb[\U extends ZZ32\](y: U)` in `Tb`, `object Both extends { Ta, Tb }` | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Meet Rule" | `ProjectFortress/tests/XXXGenericMethodBoundsInheritedNoMeetWalk.fss` | climb batch 36 review | siblings: 1133, 1134, 780. The Meet Rule for dotted methods asks for a declaration that `Both` provides at the meet of `(Ta, U extends Number)` and `(Tb, U extends ZZ32)` (`Specification/advanced/overloading.tex:411-430`); there is none. The compiled checker refuses the object under both libraries, 'Invalid overloading of tb in object Both' (`explorations/compile-ladder/climb-batch-36/gate/suite-compiled/verdicts.tsv:280-281`). The expected failure asserts walk's refusal at load, 'Invalid overloading of tb' (its `.test`); walk loads the set and runs it, `Both.tb(n)` 3 for a `ZZ32`. On b5a758846 walk loaded the set too and dropped one of the two. |
+
+### Row 1146
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1146 | walk's load check refuses a unit whose own two overloads on closed traits are covered by an imported declaration at their meet: `choose(s: S)` and `choose(t: T)` beside an imported `choose(v: V)`, 'first parameters t:[T] and s:[S] are unrelated' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/components/source-code.tex`, "Cross-Component Overloading" | `explorations/compile-ladder/climb-batch-36/probes/tie-rule/CovSplitA.fss` | climb batch 36 tie-rule review | siblings: 936, 551, 1141. A unit's own and its imported declarations of a name are one overload set (`Specification/basic/components/source-code.tex:257-266`), so the cover `choose(v: V)` from api `CovV` meets the Meet Rule. Walk: '... are unrelated (neither subtype, excludes, nor equal) and no excluding pair is present'. The compiled checker accepts the unit, and its run takes the body at `S` (row 1141). |
+
+### Row 1147
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1147 | walk loads a unit that imports two declarations of one signature from two apis, and runs one of the two bodies by no rule of the language: `import DupApiA.{...}` and `import DupApiZ.{...}`, each declaring `pick(x: ZZ32): String`, print 'body of DupApiZ' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/components/source-code.tex`, "Import Statements" | `explorations/compile-ladder/climb-batch-36/probes/tie-rule/DupDem.fss` | climb batch 36 tie-rule review | siblings: 1142, 813. P-181: two imports of one signature are refused as duplicates. Imported by name, in either order (`DupUse.fss`, `DupUseR.fss` beside it), walk runs the same body; the compiled checker refuses both, 'There are multiple declarations of pick'. |
+
+### Row 1155
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1155 | under walk, an operator name in argument position, `(×)` or a bare `×`, stops the run with an `InterpreterBug`, 'The number of parameters (2) does not match with the number of arguments (0).', where a static error belongs | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/appendices/grammars/concrete-syntax.tex`, "Expressions" | none | run-c3 | siblings: 165. Walk applies the operator's declaration to no arguments (`interpreter/evaluator/values/NonPrimitive.java:216`). No production of the grammar makes an operator a primary expression (row 165), so the program is ill-formed. Workaround: eta-expand, `fn (p, q) => p × q`. Probes `explorations/run-c3/probes/lift_g3*.fss` (row 165), in the parent of a0a0c7c99. Split from row 165. |
+
+### Row 398
+
+its citations written R-N by rewrite-row-citations.py
+
+| 398 | the compiled checker's return-type rule accepts an override whose return type permutes its own static parameters, and the run then fails | FIXED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/compiler_tests/XXXOverloadPermutedStaticParams.fss` | climb batch 4 rung N | fixed e2f1aa7e8 (climb batch 7b, rung C); full text: history, row 398 |
+
+### Row 399
+
+its citations written R-N by rewrite-row-citations.py
+
+| 399 | six declarations of `Library/FortressLibrary.fss` that the compiled checker passed clean each gained one error once it reached sizes: `__builtinFactory2`, `array2(v)` and the one-argument `BIG LEXICO`, `BIG SQCUP`, `BIG MINNUM`, `BIG MAXNUM` | FIXED | library bug (library) | `Specification/advanced/overloading.tex`, "Overloaded Functional Declarations" | `explorations/coordinator/tools/distance/run.sh` | the nat shadow; climb batch 4 rung N | fixed `e487cec2d`; `BIG SQCUP`, `BIG MINNUM` and `BIG MAXNUM` declare their return types (`a9b9933e6`), `BIG LEXICO` takes its from the api (`091ec54df`, F-254), and climb batch 20's rung A casts `__builtinFactory2`'s `then` branch to its declared type (`Library/FortressLibrary.fss:2973-2978`); from climb batch 20's gate on the distance holds no array site, its five at climb batch 21b's gate are none of the six (F-53), and it reads 0 since (`reviews/phase3-exit/zero-audit.md`, A.1); full text: history, row 399 |
+
+### Row 400
+
+its citations written R-N by rewrite-row-citations.py
+
+| 400 | the compiled checker drops an overload arm whose size, unfixed by the call, occurs in its parameter type, instead of refusing the call, and walk runs such arms: with `ea[\nat n\](f: Box[\n\] -> ZZ32): ZZ32 = 1` beside `ea(f: Any): ZZ32 = 2`, `ea(fn (b: Any): ZZ32 => 3)` gives walk 1, compiled 2 | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/overloading.tex`, "Applicability to Named Functional Calls"; `basic/inference.tex`, "The Static Arguments of a Call" | none | climb batch 4 rung N's skeptic | siblings: 446. Where the size is in no parameter type the checker refuses the call (`XXXNatUnknownSizeArm`). Compiled: the refusing candidate is built only when the inferred domain holds no inference variable (`Functionals.scala:257` at `c124c6b65`), and `Box[\n\]` holds one. Walk: `ee[\nat n\](x: ZZ32)` beside `ee(x: Any)`, `ee(z)`, runs the sized arm with `n` unbound. Workaround: write the static argument. Probe `explorations/compile-ladder/rung-unknown-size-arm/probes/skeptic/Sk2ArrowDomain.fss`, in the parent of `ab067d9b6`; full text: history, row 400 |
+
+### Row 411
+
+its citations written R-N by rewrite-row-citations.py
+
+| 411 | a dispatched overload arm generic in a size did not compile: "Only handling some static args of generic types" | FIXED | implementation gap (codegen) | `basic/overloading.tex`, "Applicability to Named Functional Calls"; "Overloading Resolution" | `ProjectFortress/compiler_tests/NatRtDisp.test` | the size probes | fixed e893a3e00 (climb batch 5, rung Z), with `NatRtDispTrait`, `NatRtDispSize`, `NatRtDispLit`, `NatRtDot`; full text: history, row 411 |
+
+### Row 413
+
+its citations written R-N by rewrite-row-citations.py
+
+| 413 | a dispatched overload arm whose static parameter has a concrete generic bound fails compiled: the sized form stops the compile, "Expecting a TypeArg … | FIXED | implementation gap (codegen) | `basic/overloading.tex`, "Applicability to Named Functional Calls"; "Overloading Resolution" | `ProjectFortress/compiler_tests/NatBoundDisp.test` | climb batch 5 rung Z | fixed `e0b8983db`; full text: history, row 413 |
+
+### Row 446
+
+its citations written R-N by rewrite-row-citations.py
+
+| 446 | a call whose argument's static type lies above a sized arm's domain, with a size the call cannot fix, compiles, and at run time both paths run that arm with no size; where the arm reads its size the compiled run dies with a Java `NumberFormatException` | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/overloading.tex`, "Overloading Resolution"; "Applicability to Named Functional Calls" | none | climb batch 6 rung R's skeptic | siblings: 400. `ee[\nat n\](x: ZZ32): ZZ32 = n` beside `ee(x: Any): ZZ32 = 2`: `ee(a)` for `a: Any` holding a `ZZ32`, and `ee(5)`, its numeral read at `ee(x: Any)` and made a `ZZ32` (`scala_src/typechecker/impls/Functionals.scala:288-292` at b3a0639603), die compiled with 'NumberFormatException: For input string: "n"' (`MethodInstantiater.java:227` at `c124c6b65`); walk gives 'undefined variable [n]'; at the base `ee(5)` gave 2. P-40's refusal reads only the arm chosen for the argument's static type. Workaround: write the static argument. Probe `explorations/compile-ladder/rung-unknown-size-arm/probes/skeptic/SkDynZZ32Val.fss`, in the parent of `ab067d9b6`; full text: history, row 446 |
+
+### Row 448
+
+its citations written R-N by rewrite-row-citations.py
+
+| 448 | on the compiled path an overloaded function used as a value crashes the code generator: `f = hh` for `hh(x: ZZ32): ZZ32 = 1` beside `hh(x: Any): ZZ32 = 2` dies with `IndexOutOfBoundsException` in `OverloadSet.join`, and so does `hh` passed as an argument | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/functions.tex`, "Functions"; "Function Applications" | `ProjectFortress/compiler_tests/XXXOverloadedFnValue.test` | climb batch 6 rung R's repair round | Walk prints 1 and 2. `CodeGen.forFnRef`'s non-generic branch (`CodeGen.java:3617` at `052a7c3fe`) picks a signature by `paramCount`, which only an application's argument sets (`:6406` after a tuple's elements, `:6411` before a single argument) and is otherwise -1 (`:1519`); `OverloadSet.getRange` skips every arrow of another arity (`OverloadSet.java:708-715`), so `join` gets an empty list (`:594`). Inside `println(app2(hh, z))` `paramCount` is 1, code generation passes and the run dies, 'Unable to read serialized data for AbstractIntersection??' (`InstantiatingClassloader.xlationForFunctionOrGeneric`). Workaround: bind a lambda, `f = fn (x: Any): ZZ32 => hh(x)`. full text: history, row 448 |
+
+### Row 488
+
+its citations written R-N by rewrite-row-citations.py
+
+| 488 | the compiled checker's type errors in big operators' bodies over the one library depend on what the checker queried earlier in the same run, so an … | DUPLICATE | implementation gap (checker) | silent | `explorations/reviews/row-488-probe.md` | climb batch 7C rung Y's skeptic | duplicate of row 737; full text: history, row 488 |
+
+### Row 492
+
+its citations written R-N by rewrite-row-citations.py
+
+| 492 | both paths refuse the Meet Rule's own `comprises` example | FIXED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "The Meet Rule for Functions" | `ProjectFortress/compiler_tests/ComprisesMeetCompiled.fss` | climb batch 7C rung X | fixed e2f1aa7e8 (climb batch 7b, rung C) and 8f7e183d4 (climb batch 7b, rung W; walk's half, `ProjectFortress/tests/ComprisesMeetWalk.fss`); the closure the coverage assumes is open in rows 487 and 551; full text: history, row 492 |
+
+### Row 493
+
+its citations written R-N by rewrite-row-citations.py
+
+| 493 | a generic arm of a template dispatcher that names its static parameters differently from the dispatcher dies compiled with `ClassCastException` | FIXED | implementation gap (codegen) | `basic/overloading.tex`, "Principles of Overloading"; "Overloading Resolution"; `basic/expressions/var-ref.tex`, "Identifier References" | `ProjectFortress/compiler_tests/DispatchRenamedArmRungG.test` | the mie-probes scope note; climb batch 6.5 rung G | fixed fd5cb4864 (climb batch 6.5, rung G), with `DispatchSwappedArmRungG`; the remainder is rows 495 and 496; full text: history, row 493 |
+
+### Row 494
+
+its citations written R-N by rewrite-row-citations.py
+
+| 494 | a generic arm dispatched at `ZZ32` through the value path dies with `ClassCastException`: the run time spells `ZZ32` unlike static code | FIXED | implementation gap (runtime) | `basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/compiler_tests/DispatchZZ32ArmRungG.test` | the mie-probes scope note; climb batch 6.5 rung G | fixed fd5cb4864 (climb batch 6.5, rung G) for template dispatchers; the two spellings, `fortress\|CompilerBuiltin%ZZ32` and `…runtimeValues\|FZZ32`, remain (`RTHelpers.java:174-175`, `:18-54` at `052a7c3fe`), and rows 495 and 496 still reach the first; full text: history, row 494 |
+
+### Row 495
+
+its citations written R-N by rewrite-row-citations.py
+
+| 495 | on the compiled path, overloaded generic dotted methods die at dispatch where an arm renames its static parameters or is reached at `ZZ32`: `K`'s `grab[\X\](t: Tag[\X\])` and `grab[\Y\](t: Sub[\Y\])` die on `K.grab(b2)`, `ClassCastException` (`Marker⟦Y⟧`), as do `pair[\A,B\]` and `pair[\B,A\]` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Principles of Overloading"; "Overloading Resolution" | `ProjectFortress/compiler_tests/XXXDispatchMethodArmRungG.test` | climb batch 6.5 rung G | siblings: 496. A pair at `ZZ32` dies on the run time's spelling of `ZZ32`. The swapped pair: probe `compile-ladder/rung-generic-runtime/probes/MethSwapped.fss`, in the parent of `ab067d9b6`. The method's dispatcher template is made on the generic-function-class path, the trait's static parameters first (`ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java:2393-2414`, at d4d454f9d). Top-level functions' call-site dispatch (`DispatchSwappedArmRungG`) does not reach it. An inherited generic arm beside a plain method dies in `readAndExpandGenericThing` (`perf-probes/generic-distribute/REPORT.md` §7). full text: history, row 495 |
+
+### Row 496
+
+its citations written R-N by rewrite-row-citations.py
+
+| 496 | a generic declaration beside a plain one dies compiled when reached through an argument of static type `Any`: `grab[\X\](t: Tag[\X\]): Marker[\X\]` beside `grab(a: Any)`, at a program's object `Red`, casting to `Marker⟦X⟧` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/compiler_tests/XXXGenericBesidePlainStatic.test` | climb batch 6.5 rung G; the mie-probes scope note | siblings: 495, 538, 699, 995. The specification and walk run the generic declaration. The dispatcher is not a template, so its arms are not called at the template's parameters (`OverloadSet.java:1402-1413`), and it is not passed the static return type (`:2048` at c124c6b65; PLAN phase 5). At `ZZ32`, `peek[\X\](t: Tag[\X\])` beside `peek(a: Any)` runs the generic declaration (`GenericBesidePlainZZ32`). Also: `k(x: ZZ64): ZZ64` beside `k[\T\](x: T): T` called at `ZZ32` dies at load, 'VerifyError: Bad return type' (`explorations/compile-ladder/rung-inference-checker/probes/skeptic/S2CtxConvWinsZ.fss`, in the parent of `ab067d9b6`); walk refuses that set. full text: history, row 496 |
+
+### Row 499
+
+its citations written R-N by rewrite-row-citations.py
+
+| 499 | the compiled checker accepts generic overloads in the more-specific relation that do not agree position by position, and the dispatcher answers at the call's instantiation: through `viaT[\T\](x: T) = f(x)`, a `Box` runs `f[\T\](x: T)`, not `f[\U\](x: Box[\U\])` | NEGATIVE-VERIFIED | design limit (checker) | `Specification/basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/compiler_tests/XXXGenericPositionalBox.test` | climb batch 6.5 rung G's skeptic | siblings: 538. The dispatcher reads an arm with as many static parameters as the template at the template's parameters by position, not checking the arm's kinds (`OverloadSet.java:1342-1353` at c124c6b65). F-75's positional rule compares kinds and return types; both pairs return `String`. `XXXGenericPositionalFixed` (`grab` on `Tag[\X\]` and on `Fixed[\Y\] extends Tag[\Blue\]`) answers `tag` for `fixed`; walk's answer since row 159's fix is not measured. The direct call `f(b)` answers `box`, the declaration more specific by its declared parameter types (`compiler_tests/GenericTiesDeclaredCompiled`); full text: history, row 499 |
+
+### Row 536
+
+its citations written R-N by rewrite-row-citations.py
+
+| 536 | the compiled checker's Return Type Rule checked one solved instance of the less specific declaration where the paper asks for every instance | FIXED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/compiler_tests/XXXOverloadReturnEveryInstance.fss` | the overload-static-params ways note, defect 2 | fixed e2f1aa7e8 (climb batch 7b, rung C); stricter than the paper where the more specific domain is an object type, row 542; full text: history, row 536 |
+
+### Row 537
+
+its citations written R-N by rewrite-row-citations.py
+
+| 537 | two generic declarations of one name whose parameters have different bounds compile and link, and the compiled run dies, "Unable to read serialized data" for the overload's class: `name[\T extends Shape\](x: T)` beside `name[\U extends Round\](x: U)` | NEGATIVE-VERIFIED | implementation gap (codegen) | `advanced/overloading.tex`, "Declarations with Static Parameters"; `appendices/changes.tex`, "Overloading with static parameters" | `ProjectFortress/compiler_tests/XXXOverloadTwoGenericBare.test` | the overload-static-params-ways note, defect 3 | siblings: 413. The same message ends the paper's `ArrayList`/`List` set (`m[\P\](x: ArraySeq[\P\])`, `m[\Q extends Num\](y: Seq[\Q\])`, `m[\R extends Num\](z: ArraySeq[\R\])`, gated by `XXXOverloadExistentialMeet`), the POPL 2019 set of three over `ListI` bounded by `A`, by `B` and by both (`XXXGenericBoundsMeet`), and the compiled `f[\A, B\]` of `tests/XXXGenericOverload2.fss`; with both parameters named `T` code generation stops on a duplicate class name (`reviews/overload-static-params-ways.md` §2.3). The checker accepts these sets. PLAN phase 5 (`reviews/overloading-judgement.md` §3.7). full text: history, row 537 |
+
+### Row 538
+
+its citations written R-N by rewrite-row-citations.py
+
+| 538 | the compiled path instantiates a generic declaration reached only at run time at the value's type, where the specification gives its bound under the call's static return type: `wrap[\T extends Number\](x: T, k: Key): Box[\T\]` beside `wrap(x: Any, k: Any): Any` makes `Box⟦ZZ32⟧` and dies | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution"; `appendices/changes.tex`, "The instance at which a dispatched declaration runs" | `ProjectFortress/compiler_tests/XXXGenericInstanceUnfixed.test` | climb batch 7b rung C | siblings: 496, 699, 706. Called `wrap(z, k)` with `z: ZZ32` and `k: Any` holding a `Key`, the call resolves to the plain declaration, and the run dies casting `Box⟦ZZ32⟧` to `Box⟦T⟧`; the text gives `Box[\Number\]`. The dispatcher reads a dispatched arm's static arguments from the value's descriptor (`OverloadSet.java:1484` at c124c6b65) and is not passed the call's static return type (`:2048`); PLAN phase 5. Where the value fixes the parameter at an invariant position (rows 496, 499) the two rules agree. The static checker builds the paper's rule (`Formula.solveToBounds`). full text: history, row 538 |
+
+### Row 542
+
+its citations written R-N by rewrite-row-citations.py
+
+| 542 | the compiled checker's Return Type Rule refuses a generic declaration beside a plain one whose domain is an object type, a pair the paper's rule … | FIXED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters"; `Specification/basic/types-vals-vars.tex`, "Object Trait Types" | `ProjectFortress/compiler_tests/OverloadReturnObjectDomain.test` | climb batch 7b rung C's skeptic | fixed `1ce04203c`; full text: history, row 542 |
+
+### Row 545
+
+its citations written R-N by rewrite-row-citations.py
+
+| 545 | a family mixing a top-level function with functional methods over two closed traits is refused by both paths, and the specification does not settle which rule governs it: `tag(s: S)` beside `tag(self)` in `T` and `V`, with `S comprises { U, V }`, `T comprises { V, W }`, `V extends { S, T }` | CONTESTED | design limit (specification) | `Specification/advanced/overloading.tex`, "The Meet Rule for Functional Methods" | none | climb batch 7b rung C | At c124c6b65, bin/fortress compile SkFnMixedTop.fss: 'Invalid overloading of tag in component SkFnMixedTop: (T & {V, W})->ZZ32 ... and S->ZZ32'; bin/fortress walk SkFnMixedTop.fss: 'first parameters s:[S] and self:[T] are unrelated'. The text judges a function beside a functional method by the Meet Rule for functions, and differing self positions by the Subtype or Incompatibility Rule. The checker requires the pair and its resolving declarations at one self position (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:644-648`, `:683` at c124c6b65). The Meet Rule's example is row 492, fixed. full text: history, row 545 |
+
+### Row 546
+
+its citations written R-N by rewrite-row-citations.py
+
+| 546 | the compiled checker refuses the Meet Rule's closed-trait case for declarations with static parameters: the Meet Rule's own `comprises` example made generic, `tag[\X\]` on `S[\X\]`, `T[\X\]` and `V[\X\]`, is refused 'Invalid overloading of tag' | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/compiler_tests/XXXComprisesMeetGenericFunctions.fss` | climb batch 7b rung C's second skeptic | siblings: 543, 566. The coverage check answers false for any declaration with static parameters (`coversOverlap`, `ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala:190`, at d4d454f9d), its stated scope; the proof addendum leaves generic families out (`explorations/reviews/comprises-type-level-proof-addendum.md`, "Source and scope"). Without static parameters the example compiles (`compiler_tests/ComprisesMeetCompiled.fss`). The same family as functional methods runs (`ComprisesMeetGenericTrait.test`; row 566); walk runs it, `tag(s) = 3`. Appendix I's 'The Meet Rule for traits with comprises clauses' names this row. full text: history, row 546 |
+
+### Row 547
+
+its citations written R-N by rewrite-row-citations.py
+
+| 547 | the compiled checker's verdict on an overload set can depend on the components compiled before it in the same JVM: `SkFnBetween` is refused alone, … | FIXED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "The Meet Rule for Functional Methods" | none | climb batch 7b's gather | fixed `ec01be9f5`; settled by runs at c124c6b65 and ec01be9f5c: the compiled checker refuses SkFnBetween alone and after CoverageReturnGood in one JVM; at ec01be9f5c a copy rebuilt from the row's text, through junit.sh with ONE_JVM=1 after CoverageReturnGood.test and alone, gives 'Invalid overloading of choose in trait M' both times; the commit that removed the dependence is not named; the overloading memo is per compilation unit (f43-settled.md section 2); full text: history, row 547 |
+
+### Row 556
+
+its citations written R-N by rewrite-row-citations.py
+
+| 556 | the compiled checker checks every pair of functional methods of one name by the Meet Rule for functions, not by the rule for functional methods | FIXED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "The Meet Rule for Functional Methods" | `ProjectFortress/compiler_tests/FunctionalMethodMeetPerProvider.fss` | climb batch 7b rung L | fixed 70d5486f9 (climb batch 8, rung O); full text: history, row 556 |
+
+### Row 557
+
+its citations written R-N by rewrite-row-citations.py
+
+| 557 | a generic trait with `excludes`, a subtype providing its functional method and a same-named function stop compilation: 'T is not in the kind env' | FIXED | implementation gap (checker) | `Specification/basic/traits.tex`, "Trait Declarations"; `Specification/advanced/overloading.tex`, "Incompatibility Rule" | `ProjectFortress/compiler_tests/GenericTraitExcludesKindEnv.fss` | climb batch 7b rung L's skeptic | fixed 70d5486f9 (climb batch 8, rung O); full text: history, row 557 |
+
+### Row 561
+
+its citations written R-N by rewrite-row-citations.py
+
+| 561 | the compiled overloading checker let an inherited generic method's own static parameter capture the inheriting trait's parameter of the same name | FIXED | implementation gap (checker) | `Specification/basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/InheritedMethodStaticParamSameName.test` | ours (perf-probes/nat/triage.md (e2)); climb batch 8 rung O | fixed 70d5486f9 (climb batch 8, rung O), with `InheritedFunctionalMethodStaticParamSameName`; full text: history, row 561 |
+
+### Row 562
+
+its citations written R-N by rewrite-row-citations.py
+
+| 562 | the compiled overloading checker's memo answered 'valid' for a pair of declarations in every trait context once any context had found it valid | FIXED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "The Meet Rule for Functional Methods" | `ProjectFortress/compiler_tests/XXXFunctionalMethodMeetJoinOfClosedTraits.fss` | the nat triage; climb batch 8 rung O and its first skeptic | fixed 70d5486f9 (climb batch 8, rung O); full text: history, row 562 |
+
+### Row 563
+
+its citations written R-N by rewrite-row-citations.py
+
+| 563 | the compiled abstract-method checker lets an inherited abstract generic method's own static parameter capture the object's parameter of the same name | FIXED | implementation gap (checker) | `Specification/basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/InheritedAbstractMethodStaticParamSameName.test` | climb batch 8 rung O | fixed aa07efb31 (climb batch 10, rung C), with `InheritedAbstractOperatorTraitParamSameName`; full text: history, row 563 |
+
+### Row 564
+
+its citations written R-N by rewrite-row-citations.py
+
+| 564 | a generic functional method of a trait with static parameters, inherited by an object, compiles and dies at run time on the compiled path with `NoSuchFieldError` | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/basic/traits.tex`, "Method Declarations"; `Specification/advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/compiler_tests/XXXGenericTraitGenericFunctionalMethod.test` | climb batch 8 rung O | `trait Gen[\E\]` declaring `gen[\R\](self, x: E, f: E -> R): R = f(x)`, `object P(y: ZZ32) extends Gen[\ZZ32\]`, `gen[\String\](p, 3, fn ...)` links and gives 'NoSuchFieldError: Class ...$\=gen?fortress\|CompilerBuiltin\%String??... does not have member field ...'. Not traced. Walk's failure on it is row 567, fixed. full text: history, row 564 |
+
+### Row 565
+
+its citations written R-N by rewrite-row-citations.py
+
+| 565 | the code generator writes one wrapper class twice, and the compile stops with 'duplicate entry', when a generic functional method of a generic trait is overridden in a generic subtrait or in an object that extends an instance of it | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXGenericTraitFunctionalMethodOverride.test` | climb batch 8 rung O; climb batch 9 rung W's skeptic | siblings: 594. `Gen[\E\]` and `Cond[\E\] extends Gen[\E\]` each declaring `gen[...](self, x: E, f: E -> ...)`, with an object extending `Cond[\ZZ32\]`, give 'java.util.zip.ZipException: duplicate entry: ...$gen...' in `CodeGen.functionalMethodWrapper`, which names the wrapper by `NamingCzar.genericMethodName` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:3212` at c124c6b65). So does `Holder[\E\]` declaring `conv[\R\](self, ...)` abstract with `object Hstr extends Holder[\String\]` overriding it (probe `SkFnMeth`, `explorations/compile-ladder/rung-walk-instance/SKEPTIC.md` section 4). Walk runs both (row 567). Not row 315. full text: history, row 565 |
+
+### Row 566
+
+its citations written R-N by rewrite-row-citations.py
+
+| 566 | the compiled dispatch among functional methods of traits with static parameters casts the argument to the wrong instance and dies with … | FIXED | implementation gap (codegen) | `Specification/advanced/overloading.tex`, "Meet Rule", "Declarations with Static Parameters" | `ProjectFortress/compiler_tests/ComprisesMeetGenericTrait.test` | climb batch 8 rung O | fixed `75f9f2fbf`; passes under the default hash mode and under -XX:hashCode=0 (fork N5); full text: history, row 566 |
+
+### Row 567
+
+its citations written R-N by rewrite-row-citations.py
+
+| 567 | walk refuses a generic functional method of a trait with static parameters, 'Missing type R' | FIXED | implementation gap (walk) | `Specification/basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/GenericTraitGenericFunctionalMethodWalk.fss` | climb batch 8 rung O | fixed 669b77d03 (climb batch 9, rung W), with `GenericFunctionalMethodWalk`; full text: history, row 567 |
+
+### Row 568
+
+its citations written R-N by rewrite-row-citations.py
+
+| 568 | the compiled overloading checker judged by no rule a component's type that inherits two functional methods of one name from apis | FIXED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "The Meet Rule for Functional Methods" | `ProjectFortress/compiler_tests/XXXFunctionalMethodMeetInheritedFromApi.fss` | climb batch 8 rung O's first skeptic | fixed 70d5486f9 (climb batch 8, rung O); a component's own abstract declarations stay unread by the per-provider check; full text: history, row 568 |
+
+### Row 569
+
+its citations written R-N by rewrite-row-citations.py
+
+| 569 | the compiled per-provider check compared the meet of two functional methods without the domain's first element, self only when self is first | FIXED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "The Meet Rule for Functional Methods" | `ProjectFortress/compiler_tests/FunctionalMethodMeetSelfSecond.fss` | climb batch 8 rung O's first skeptic | fixed 70d5486f9 (climb batch 8, rung O); full text: history, row 569 |
+
+### Row 570
+
+its citations written R-N by rewrite-row-citations.py
+
+| 570 | the compiled overloading checker checks no object expression per provider, so a pair of functional methods that only an object expression provides together is checked by no rule: `object extends { A, B } end`, with `A` and `B` each declaring `pick(self)`, passes the checker | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "The Meet Rule for Functional Methods" | `ProjectFortress/compiler_tests/XXXFunctionalMethodMeetObjectExpression.fss` | climb batch 8 rung O's repair round | siblings: 375. The per-provider loop visits only the unit's named traits and objects (`typeConses`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:361-362`, at c124c6b65). The team planned to lift object expressions to named top-level objects (`AbstractMethodChecker.scala:217`; row 375). Code generation then stops, 'CompilerError: emitDesc of type AND(A,B) failed' (row 375), as the reproducer's keys assert, so no compiled program runs with the ambiguity. Walk refuses the pair at load, 'Invalid overloading of pick' (`tests/FunctionalMethodMeetObjectExpressionWalk`). full text: history, row 570 |
+
+### Row 571
+
+its citations written R-N by rewrite-row-citations.py
+
+| 571 | the compiled path writes one method twice into an object's class, a `ClassFormatError` at class load, when the object declares the meet of two … | FIXED | implementation gap (codegen) | `Specification/advanced/overloading.tex`, "Meet Rule"; `Specification/basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/compiler_tests/FunctionalMethodMeetNarrowedSelfNotFirst.test` | climb batch 8 rung O's second skeptic | fixed `74f53ec88`; full text: history, row 571 |
+
+### Row 572
+
+its citations written R-N by rewrite-row-citations.py
+
+| 572 | the compiled checkers accept an object that inherits an abstract functional method from one trait and a concrete one of the same name and parameter … | FIXED | implementation gap (checker) | `Specification-1.0-frozen/basic/traits.tex:511`, "Method Declarations"; `Specification/advanced/overloading.tex`, "Meet Rule" | `ProjectFortress/compiler_tests/XXXFunctionalMethodMeetAbstractSibling.test` | climb batch 8 rung O's second skeptic | fixed `c23b85fdc`; climb batch 16 rung K (branch `96c441771`): refused by the Meet Rule, 'Invalid overloading of pick in trait O'; walk refuses the shape at load (F-142), not by row 100's mechanism; full text: history, row 572 |
+
+### Row 573
+
+its citations written R-N by rewrite-row-citations.py
+
+| 573 | a compiled call of a functional method with self not first, overloaded in an object by its own declarations beside inherited ones, tests and casts the … | FIXED | implementation gap (codegen) | `Specification/basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/compiler_tests/FunctionalMethodOverloadSelfLast.test` | climb batch 8 rung O's second skeptic | fixed `1db0e878c`; also FunctionalMethodCoverSelfSecond.test and FunctionalMethodMeetNarrowedSelfNotFirst.test; full text: history, row 573 |
+
+### Row 574
+
+its citations written R-N by rewrite-row-citations.py
+
+| 574 | the compiled checker's "There are multiple declarations of f with the same parameter type" message prints the domain without its first element | FIXED | implementation gap (checker) | silent | `ProjectFortress/compiler_tests/XXXFunctionalMethodDuplicateSelfSecond.fss` | climb batch 8 rung O's second skeptic | fixed aa07efb31 (climb batch 10, rung C); full text: history, row 574 |
+
+### Row 594
+
+its citations written R-N by rewrite-row-citations.py
+
+| 594 | compiled, a generic functional method whose `self` parameter is not the first dies at run time with `NoSuchMethodError`, where the same method with `self` first runs | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXGenericFunctionalMethodSelfSecond.test` | climb batch 9 rung W's skeptic | siblings: 565, 724. In a plain `trait Shape`, `tag[\R extends Any\](x: R, self): R = x`, with `object Ci extends Shape end`, `tag("t", Ci)` compiles, links and dies: 'java.lang.NoSuchMethodError: ... SkFnMethPlain$Shape.\=tag?1??Arrow?...?(long, java.lang.String)' (probe `SkFnMethPlain`, `explorations/compile-ladder/rung-walk-instance/SKEPTIC.md` section 4). Walk runs it. Not the dispatch method's site: since its fix (`1db0e878c8`, row 573) the reproducer dies with the same message. Not located; the first place to look is `CodeGen.functionalMethodWrapper`, which names the method by its self index (`compiler/codegen/CodeGen.java:3212` at c124c6b65, row 565). full text: history, row 594 |
+
+### Row 610
+
+its citations written R-N by rewrite-row-citations.py
+
+| 610 | the compiled checker reads every functional method that a supertype declares as provided, so it refuses an `override` that the traits chapter allows, … | FIXED | implementation gap (checker) | `Specification/basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/OverrideFunctionalMethodWiden.test` | ours (climb batch 10, rung W) | fixed `2d22d3a35`; the program type checks since climb batch 11 rung C (`OverrideFunctionalMethodWiden`, a `typecheck` test, and `OverrideAbstractMethodWiden` for an abstract method overridden); `disp0`'s compiled run waits on the code generator's refusal of the modifier `override` (row 650, `XXXOverrideModifierCodeGeneration`).; full text: history, row 610 |
+
+### Row 614
+
+its citations written R-N by rewrite-row-citations.py
+
+| 614 | under walk, an object below a trait whose method declaration with the modifier `override` overrides an inherited one runs the overridden declaration | FIXED | implementation gap (walk) | `Specification/basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/OverrideInTraitWalk.fss` | ours (climb batch 10, rung W) | fixed `369982d85`; full text: history, row 614 |
+
+### Row 615
+
+its citations written R-N by rewrite-row-citations.py
+
+| 615 | walk refuses at load an object that extends both a trait and that trait's supertrait, where the trait's `override` declaration overrides the supertrait's functional method | POSITIVE-VERIFIED | — | `Specification/basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/FunctionalMethodOverrideOtherPathWalk.fss` | climb batch 10 rung W's skeptic | The test pins today's behaviour. `trait S` declaring `tag(self, x: ZZ32)`, `trait W extends S` declaring `override tag(self, x: Number)` and `object Dio extends { W, S }`: walk refuses 'Invalid overloading of tag in Dio', and the compiled checker refuses it at `W` and `Dio`. Walk counts as not inherited only what the type's own `override` declarations override (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:1211-1233`). Open: whether the section's "overridden", with no owner named, excludes a declaration inherited by another path; for the curator (PLAN, "Climb batch 10, listed for his review"). full text: history, row 615 |
+
+### Row 617
+
+its citations written R-N by rewrite-row-citations.py
+
+| 617 | the compiled checker's per-provider cover for functional methods counts the self position, so a cover of the other parameters through `comprises` … | FIXED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "The Meet Rule for Functional Methods" | `ProjectFortress/compiler_tests/FunctionalMethodMeetCoverWithoutSelf.test` | climb batch 10 rung W's skeptic | fixed `2d22d3a35`; full text: history, row 617 |
+
+### Row 619
+
+its citations written R-N by rewrite-row-citations.py
+
+| 619 | the compiled checker accepts an overloaded dotted method whose single parameter is a type parameter with the bound `Any` written, and the run dies: … | FIXED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "Principles of Overloading" | `ProjectFortress/compiler_tests/XXXOverloadDottedSingleParamBoundAny.test` | climb batch 10 rung W's skeptic | fixed `2d22d3a35`; full text: history, row 619 |
+
+### Row 625
+
+its citations written R-N by rewrite-row-citations.py
+
+| 625 | the compiled abstract-method and overloading checkers rename an inherited generic method's clashing static parameter apart but leave a non-clashing … | FIXED | implementation gap (checker) | `Specification/basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/InheritedAbstractMethodBoundSameName.test` | climb batch 10 rung C's first skeptic | fixed `2d22d3a35`; full text: history, row 625 |
+
+### Row 627
+
+its citations written R-N by rewrite-row-citations.py
+
+| 627 | the compiled checker lets a generic method's own static parameter capture the caller's static parameter of the same name at a method invocation | FIXED | implementation gap (checker) | `Specification/basic/trait-parameters.tex`, "Static Parameters"; `Specification/basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/MethodStaticArgReceiverSameName.test` | climb batch 10 rung N; rung G independently | fixed `27cb9e93b`; The substitution site is `STypesUtil.commonInheritedMethods` (`ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:1733` at `83b1cae78`); climb batch 11 rung E renames the method's clashing own static parameters there first (`instantiateMethodApart`), which also repairs the capture at a call by name inside a trait that inherits the method (`InheritedMethodByNameStaticParamSameName`), whose compiled run dies of row 643. A written static argument whose parameter's bound names a renamed parameter, accepted on `83b1cae78` only through the capture, now meets row 651's crash (`XXXMethodStaticArgsBoundNamesOtherSameName`).; full text: history, row 627 |
+
+### Row 651
+
+its citations written R-N by rewrite-row-citations.py
+
+| 651 | the compiled checker stops on an invocation of a dotted method with its static arguments written when one of the method's type parameters is bounded … | FIXED | implementation gap (checker) | `Specification/basic/expressions/method-invocation.tex`, "Dotted Method Invocations" | `ProjectFortress/compiler_tests/MethodStaticArgsBoundNamesOther.test` | climb batch 11 rung C | fixed `054c4bcfd`; both shapes, with MethodStaticArgsBoundNamesOtherSameName: `staticArgsMatchStaticParamsForApp` puts the written arguments into the bounds (`STypesUtil.scala:771-800`); an argument that misses its substituted bound is refused, 'No such method O.gen.' (climb batch 12 rung C); full text: history, row 651 |
+
+### Row 653
+
+its citations written R-N by rewrite-row-citations.py
+
+| 653 | the compiled checker type checks a method declaration with the modifier `override` that overrides no inherited declaration, where the traits chapter … | FIXED | implementation gap (checker) | `Specification/basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXOverrideNothingCompiled.test` | climb batch 11 rung C's skeptic | fixed `d56eb8a88`; full text: history, row 653 |
+
+### Row 684
+
+its citations written R-N by rewrite-row-citations.py
+
+| 684 | the compiled checker's overloading check crashed on two overloads whose type parameter has a bound list naming a trait with a `comprises` clause one … | FIXED | implementation gap (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters"; `basic/trait-parameters.tex`, "Type Parameters" | `ProjectFortress/compiler_tests/OverloadTwoBoundsClosedTrait.test` | climb batch 13 rung V | fixed `7207e2719`; climb batch 13 rung V (d3d31b5b2, final form 816251130): `boundsSubstitution` keeps each image variable's bounds as a list and proves the variable below each in turn (`scala_src/types/TypeSchemaAnalyzer.scala:471-495`); full text: history, row 684 |
+
+### Row 688
+
+its citations written R-N by rewrite-row-citations.py
+
+| 688 | the compiled checker's overloading check of the one library's api, its memo off as the count stage runs it, takes about 18 minutes once the array … | FIXED | implementation gap (checker) | silent | `ProjectFortress/compiler_tests/OverloadTwoBoundsClosedFamily.test` | climb batch 13 rung V | fixed `3c67d5204`; the trait table shares context-free subtype and exclusion answers (`fortress.analyzer.ground.cache`); the row's test is the count stage (`explorations/coordinator/tools/checker-count/run.sh`), as row 370's memo's was: with fork 2's library half (`749ec523e`) it ran 387 s against its 900 s limit, count 1 (`explorations/compile-ladder/climb-batch-13b/gate/`); the reproducer pins the closed family's answers and `XXXBoundCheckSameNameTwoScopes` the memo's exactness, not the speed (`explorations/perf-probes/checker-speed/REPORT.md`); full text: history, row 688 |
+
+### Row 690
+
+its citations written R-N by rewrite-row-citations.py
+
+| 690 | the compiled checker refuses a valid overloading: a generic declaration bounded by a closed trait and a bound excluding one of its listed types, … | FIXED | implementation gap (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/compiler_tests/ReturnRuleTwoBoundsClosedTrait.test` | climb batch 13 rung V's skeptic | fixed `f237148ac`; Its ground face is gated by ReturnRuleTwoGroundBoundsClosedTrait.; full text: history, row 690 |
+
+### Row 694
+
+its citations written R-N by rewrite-row-citations.py
+
+| 694 | the compiled checker's choice for a dotted call whose numeral arguments need a coercion keeps a declaration that the receiver's `override` overrides: with object `B`'s `override f(x: Number, y: NN32)` over trait `A`'s `f(x: NN32, y: NN32)`, `B.f(3, 4)` is refused as an ambiguous coercion | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations" | none | climb batch 13 rung W's skeptic | siblings: 391, 610, 650, 653. `bin/fortress typecheck` on climb batch 29b's merged tree, rc=255: 'Ambiguous coercion in method invocation B.f: of the declarations applicable to an argument of type (NaturalNumeral[\1,10,3\], NaturalNumeral[\1,10,4\]) only by coercion, none is more specific than every other: (NN32, NN32)->Any; (Number, NN32)->String.' At `ZZ32`, the numerals' default, the call checks and the override is chosen: with `A`'s `f(x: ZZ32, y: ZZ32): Any`, `s: String = B.f(3, 4)` checks, as with `ZZ32` arguments. Walk prints `B`. A `typecheck` test needs no code generator, so row 650 does not stop a reproducer. |
+
+### Row 696
+
+its citations written R-N by rewrite-row-citations.py
+
+| 696 | the specification's No Duplicates Rule for declarations with static parameters refuses no pair: it asks that two declarations be "not each more … | FIXED | design limit (specification) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/compiler_tests/XXXNoDuplicatesRule.test` | POPL 2019 full-text check | fixed `3ba2d005f`; the compiled checker's duplicate check refused such a pair before the text did, but at different self positions (row 707); walk runs one (rows 373, 549); full text: history, row 696 |
+
+### Row 698
+
+its citations written R-N by rewrite-row-citations.py
+
+| 698 | the compiler prelude's `trait ZZ32` lists no `comprises` clause, so `add(a: ZZ32, b: ZZ32)` beside `add(a: List, b: List)` over a user trait `List` is … | FIXED | implementation gap (prelude) | `advanced/overloading.tex`, "Incompatibility Rule" | `ProjectFortress/compiler_tests/OverloadZZ32BesideUserTraitCompiled.test` | POPL 2019 examples sorting | fixed `75f9f2fbf`; full text: history, row 698 |
+
+### Row 699
+
+its citations written R-N by rewrite-row-citations.py
+
+| 699 | on the compiled path, a generic declaration reached only by dispatch whose type parameter only its return type mentions fails verification: `sort[\P\](x: Ltwo): Sorted[\P\]` beside `sort(x: Lst): Sorted[\A\]` compiles, and the run dies, 'VerifyError: Bad return type' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/compiler_tests/XXXGenericInstanceReturnOnly.test` | POPL 2019 examples sorting | siblings: 496, 538, 706. The paper's p. 11:7 `sort`/`merge` example made invariant: `merge(sort(l1), sort(l2))` with `l2: Lst` holding an `Ltwo`; the text gives `Sorted[\A\]`, the bound `Any` under the call's static type. The dispatcher `sort(Lst)` returns the arm's `Sorted?P?`, the uninstantiated template, where its signature says `Sorted[\A\]`, and the main class fails to load before `run` prints. The dispatcher is not given the static return type (`OverloadSet.java:2048` at c124c6b65, row 538). Linked by `GenericInstanceReturnOnlyLink.test`. `explorations/reviews/popl2019-examples.md` |
+
+### Row 707
+
+its citations written R-N by rewrite-row-citations.py
+
+| 707 | the compiled checker refuses two functional methods of one name whose parameter types are each a subtype of the other only when their `self` … | FIXED | implementation gap (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/compiler_tests/XXXNoDuplicatesRuleSelfPositions.test` | climb batch 14 rung P's skeptic | fixed `59b1d0a4d`; the compiled checker counts two functional methods as duplicates wherever their self parameters stand (climb batch 15 rung O); the plain pair is `XXXNoDuplicatesRuleSelfPositionsPlain`; the message names the first-written declaration's domain since f537abed8; a symbolic operator's pair is 726, and a component's own abstract functional method beside a concrete one 727; full text: history, row 707 |
+
+### Row 713
+
+its citations written R-N by rewrite-row-citations.py
+
+| 713 | walk refuses at load, 'fails the Meet Rule', `f[\T extends { K, R[\T\] }\](x: T)` beside `f(x: Z)`, where `K comprises { A, B, C }`, `Z excludes { A, B }` and `C extends Z` but not `R`, which the compiled checker accepts and runs: only `C` could meet both, and the bound rules it out | CONTESTED | design limit (walk) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/OverloadTwoBoundsClosedTraitExclusionWalk.fss` | climb batch 15 rung C skeptic | siblings: 690, 786. Unsettled: Appendix I lists whether two parameter types exclude where only static arguments that a bound rules out could meet them (`appendices/changes.tex`, "Passages not yet revised"). The checker's exclusion test reads `T` at the top of the meet as its bounds, `K & R[\#T\] & Z`, which its normal form makes Bottom (`TypeSchemaAnalyzer.meetEmptyWithBounds`; P-157): `compiler_tests/OverloadTwoBoundsClosedTraitExclusion` compiles, links and prints PASS. Walk's Meet Rule check finds neither an exclusion nor a cover (`ruleFailure`, `OverloadedFunction.java:901` at c124c6b65); the walk test asserts the refusal. |
+
+### Row 724
+
+its citations written R-N by rewrite-row-citations.py
+
+| 724 | the code generator stops on an object that overloads a functional method with a static parameter of its own beside a plain one of the same name: `ClassCastException: FunctionalMethod cannot be cast to Method` in `OverloadSet.getFunctionToCall` | NEGATIVE-VERIFIED | implementation gap (codegen) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/compiler_tests/XXXGenericFunctionalMethodBesidePlain.test` | climb batch 15 rung O | siblings: 723, 594, 779, 780. The checker accepts the pair; `OverloadSet$ForTraitOrObject.getFunctionToCall` casts a member with static parameters to `Method`, assuming a dotted method's overload set (`ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java:2574-2578` at c124c6b65), reached from `CodeGen.forObjectDeclPrePass` (`CodeGen.java:4989`) through `generateTopLevelOverloads` (`:5331`, declared at `:8682`). The same in a trait that an object extends. Walk stops at load (723). |
+
+### Row 726
+
+its citations written R-N by rewrite-row-citations.py
+
+| 726 | the code generator stops on two functional methods of a symbolic operator with the same parameter types at two `self` positions, which the checker … | FIXED | implementation gap (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/compiler_tests/XXXNoDuplicatesRuleSelfPositionsOperator.test` | climb batch 15 rung O's skeptic | fixed `108ab82d6`; its key respelled to the checker's refusal, 'There are multiple declarations of \|\|'; full text: history, row 726 |
+
+### Row 727
+
+its citations written R-N by rewrite-row-citations.py
+
+| 727 | the compiled checker reads no abstract functional method of a trait the component declares, so one beside a concrete method of the same name and … | FIXED | implementation gap (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/compiler_tests/XXXNoDuplicatesRuleAbstract.test` | climb batch 15 rung O's skeptic | fixed `c23b85fdc`; climb batch 16 rung K (branch `96c441771`): the per-provider set reads a type's abstract functional methods (`OverloadingChecker.scala:137`), 'There are multiple declarations of f with the same parameter type: (S)'; the pair at two self positions is `XXXNoDuplicatesRuleAbstractSelfPositions`; no symbolic-operator site of its shape in the library (`perf-probes/symbolic-operators/REPORT.md` §1.3); full text: history, row 727 |
+
+### Row 734
+
+its citations written R-N by rewrite-row-citations.py
+
+| 734 | the compiled checker accepts an object that inherits an abstract functional method from one trait and a body of another return type from a sibling … | FIXED | implementation gap (checker) | `advanced/overloading.tex`, "Meet Rule" | `ProjectFortress/compiler_tests/XXXFunctionalMethodMeetAbstractSiblingNarrower.test` | climb batch 16's Q1 probe | fixed `c23b85fdc`; climb batch 16 rung K (branch `96c441771`): refused as row 572's shape, 'Invalid overloading of pick in trait O: A->R ... and B->R1'; full text: history, row 734 |
+
+### Row 738
+
+its citations written R-N by rewrite-row-citations.py
+
+| 738 | the compiled checker's per-provider overloading message calls every trait or object a trait: 'Invalid overloading of m in trait O' for `object O`, … | FIXED | implementation gap (checker) | silent | `ProjectFortress/compiler_tests/XXXDottedMethodMeetAbstractSibling.test` | climb batch 16 rung K | fixed `091ec54df`; climb batch 17 rung C (68b58b237 on its branch): the kind word tests the trait or object (`OverloadingChecker.scala:370` at 9697e3838); rekeyed to 'in object': `XXXDottedMethodMeetAbstractSibling`, `XXXFunctionalMethodMeetInheritedFromApi`, `XXXOverrideInheritedThroughOtherSupertype`.; full text: history, row 738 |
+
+### Row 739
+
+its citations written R-N by rewrite-row-citations.py
+
+| 739 | the compiled checker's top-level set reads no abstract functional method of a component's own trait, so `h(self): ZZ32` abstract in `S` beside a … | FIXED | implementation gap (checker) | `advanced/overloading.tex`, "Meet Rule" | `ProjectFortress/compiler_tests/XXXFunctionalMethodMeetTopLevelAbstract.test` | climb batch 16 rung K's skeptic | fixed `091ec54df`; climb batch 17 rung C (68b58b237 with b3d52f1de and 9697e3838 on its branch): the top-level set reads every functional method of a component, with the per-provider set's `implemented` filter, which finds the implementing declaration's trait among the ancestors of its declaration (`OverloadingChecker.scala:119-161` at 9697e3838); guards `AbstractFunctionalMethodImplementedByComprised` (the one library's `QQ`/`Ratio` shape) and `AbstractFunctionalMethodOfGenericTrait`.; full text: history, row 739 |
+
+### Row 741
+
+its citations written R-N by rewrite-row-citations.py
+
+| 741 | the compiled checker refuses two generic declarations whose parameter types exclude by instantiation exclusion: `copyOf[\T\](a: Thawed[\T\])` beside … | FIXED | implementation gap (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters"; `basic/types-vals-vars.tex`, "Trait Types" | `ProjectFortress/compiler_tests/GenericPairSharedSupertypeExclusion.test` | climb batch 16 rung W's skeptic | fixed `14e91723f`; Climb batch 19 rung P (a93fb3bfd), P-152: the checker's emptyED beside subtypeED; promoted from XXXGenericPairSharedSupertypeExclusion; tint goes to row 786.; full text: history, row 741 |
+
+### Row 759
+
+its citations written R-N by rewrite-row-citations.py
+
+| 759 | the compiled checker accepts a generic declaration whose parameter types are its type parameters, written with no bound, beside a plain one over … | FIXED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/compiler_tests/NoDuplicatesRuleUnboundedBesideAny.fss` | climb batch 17 rung G's skeptic | fixed `1bc0a9083`; full text: history, row 759 |
+
+### Row 770
+
+its citations written R-N by rewrite-row-citations.py
+
+| 770 | the compiled checker refuses an api whose trait and an object below it both declare a functional method of one name and parameter type, as `num(self): ZZ32` in `trait Q comprises { R }` and `object R extends Q`: its export check, 'Unmatched declarations ... due to different method num'; walk runs it | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXApiFunctionalMethodOfComprisedObject.test` | climb batch 17 rung C's skeptic | siblings: 739, 727, 815, 835. The overloading check reads `Q`'s `self` at `Q` in the signature and accepts the pair; the export check, which runs after it, matches no member of the component's `Q` with the api's `num`, 'Asbtract method num ... is not declared in the API' (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:791-800`, `:829-850` at b5a758846d); untraced further. The same at b5a758846d without a `comprises` clause, `trait Q` and `object R extends Q`. Workaround: the object's declaration out of the api. Without an api, compiled, `num(R)` on the object runs. |
+
+### Row 786
+
+its citations written R-N by rewrite-row-citations.py
+
+| 786 | walk and the compiled checker disagree on two generic declarations whose type parameters' bounds exclude: `tint[\T extends Red\](x: Box[\T\])` beside `tint[\T extends Blue\](x: Box[\T\])`, `Red`, `Blue` and `Box` objects, loads under walk and the checker refuses it, 'Invalid overloading of tint' | CONTESTED | design limit (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/GenericPairExcludingWalk.fss` | climb batch 16 rung W's skeptic | siblings: 741, 740, 713. Walk reads two type parameters whose bounds exclude as never one type (`mayBeEqual`, `OverloadedFunction.java:1539` at c124c6b65). The checker's reduction makes of the two one parameter bounded by both, `[\T$6 extends Blue Red\]Box[\T$6\]`; its exclusion test reads the bounds (`TypeSchemaAnalyzer.meetEmptyWithBounds`), but `Box[\Bottom\]` is an instance of that one, so the pair stays refused (`compiler_tests/XXXExclusionExcludingBoundsBox`). Accepting it needs a rule that an existential whose parameter has excluding bounds is empty. Bottom lies within both bounds, so which path moves is open (P-26 points to the checker's refusal). |
+
+### Row 789
+
+its citations written R-N by rewrite-row-citations.py
+
+| 789 | the compiled checker refuses an overlapping pair with 'V is not in the kind env' in place of 'Invalid overloading': `h[\T extends R[\ZZ32\]\](x: Box[\T\], y: T)` beside `h[\U, V\](x: Box[\V\], y: Ob[\U\])`, `object Ob[\U\] extends R[\U\]` | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters" | none | climb batch 19 rung P's skeptic | siblings: 557, 788. `bin/fortress compile` of `P789` of the pair with `trait R[\T\]`, `trait Box[\T\]`, `object BoxOb extends Box[\Ob[\ZZ32\]\]` and `run(): () = println(h(BoxOb, Ob[\ZZ32\]))` prints 'P789.fss:8:19: V is not in the kind env [][][]' and 'File P789.fss has 1 error.' (rc 255); the second declaration alone compiles and prints 2. Walk loads the pair (788). |
+
+### Row 803
+
+its citations written R-N by rewrite-row-citations.py
+
+| 803 | the compiled checker's solver recurses without end on an intersection that holds an inference variable beside its F-bound, as `#T & Numb & AddG[\#T\] & AddG[\#V\]`: `Formula.tImplies` and `primImp` call each other through `TypeAnalyzer.excludes` to a `StackOverflowError`, also at a 1 GB stack | NEGATIVE-BOUNDED | implementation gap (checker) | silent | `explorations/perf-probes/self-type-exclusion/REPORT.md` | the self-type exclusion probe | siblings: 736. `Formula.scala:282` (`tImplies`' `pu1.exists(t1 => primImp(p, ta.excludes(e2, t1)))`) and `:287-292` at c124c6b65; the team's comment there says a recursive implies will not terminate, and `forall`'s `stackLevel` guard (`:308-314`) is not on this path. Reached from `normConjunct`'s subtype test (`TypeAnalyzer.scala:805` at c124c6b65) under `equivalent(body, BOTTOM)`: `shadow.py bounds keepvar`, typecheck of the probe's `VecPairsLeft`. No plain-checker program is known to reach it: the exclusion test as built reads each parameter as its bounds alone and does not meet it (`compiler_tests/ExclusionBoundsScalarLeft`). |
+
+### Row 810
+
+its citations written R-N by rewrite-row-citations.py
+
+| 810 | the compiled checker's overloading check reads an api's declarations of an operator once for each name of the api with the operator's text, so a … | FIXED | implementation gap (checker) | `advanced/overloading.tex`, "Principles of Overloading" | `ProjectFortress/compiler_tests/OperatorPrefixInfixImport.test` | climb batch 21's planner | fixed `108ab82d6`; with the prelude's library order; full text: history, row 810 |
+
+### Row 811
+
+its citations written R-N by rewrite-row-citations.py
+
+| 811 | the compiled checker's overloading check ignores an on-demand import's `except` clause: a component that imports `A.{...} except { pick }` and … | FIXED | implementation gap (checker) | `basic/components/source-code.tex`, "Import Statements" | `ProjectFortress/compiler_tests/ImportExceptOverload.test` | climb batch 21b rung C | fixed `108ab82d6`; with ImportExceptByName; full text: history, row 811 |
+
+### Row 813
+
+its citations written R-N by rewrite-row-citations.py
+
+| 813 | the compiled path reads a name imported by name from one api also on demand from another: `import A.{...}` beside `import B.{ pick }`, each api declaring `pick(x: P)`, is refused, 'There are multiple declarations of pick', where only `B`'s `pick` is imported | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Import Statements" | `ProjectFortress/compiler_tests/XXXImportExplicitHidesOnDemand.test` | climb batch 21b rung C's skeptic | siblings: 814. The overloading check adds an on-demand api's declarations of a name that the component imports by name (`importsOnDemand` reads `except`, not the explicit imports: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:252-255` at c124c6b65). With the explicit imports read there too, in a scratch copy of the class, the code generator stops instead, 'Likely bug in static analysis, apparently malformed overload set not rejected': its set holds both `pick`s, so a repair is the checker's and the name binding's. Walk runs the program, 3. |
+
+### Row 851
+
+its citations written R-N by rewrite-row-citations.py
+
+| 851 | the compiled dispatcher matches the domain of an arrow-typed parameter at invariance, not contravariance: `fortress.disable.contravariance`, true by default, gives an arrow's domain positions the variance 0, where the POPL 2019 paper's [M-Arrow-Arrow] flips it; by reading, not run | CONTESTED | implementation gap (codegen) | `Specification/basic/types-vals-vars.tex`, "Arrow Types"; `Specification/basic/overloading.tex`, "Overloading Resolution" | none | the POPL 2019 rules map | By reading, not run (`explorations/reviews/popl2019-rules-map.md`, finding 2, at 501140f96): `ProjectProperties.java:327-328` sets the flag; `OverloadSet.java:1188` passes 0, `INVARIANT` (`:989`), for the domain (the map's section 20 says covariant); its branch for a contravariant occurrence throws, 'non-invariant inference with contravariance not implemented' (`:1708-1709`). The team's `c35aac139` turned it off (`explorations/coordinator/map/dormant-code.md:186`). A compiled call with function arguments can pick another declaration than walk. No decision says whether phase 5's dispatcher (row 538) turns it on. Settles it: a pair over `(Shape -> ZZ32)` and `(Circle -> ZZ32)` on both paths. |
+
+### Row 853
+
+its citations written R-N by rewrite-row-citations.py
+
+| 853 | the compiled checker's specificity test can hold by a `Bottom` instance: `f(g: Blue -> ZZ32)` beside `f[\T extends Red\](g: T -> ZZ32)`, `Red` and `Blue` objects, compiles and runs, a pair the POPL 2019 paper's rules leave unnested and that walk refuses as failing the Meet Rule | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters" | none | the POPL 2019 rules map | siblings: 542. `subEDsolution` (`ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala:177`) calls `inferStaticParamsHelper` without `toBounds` (`ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:1068` at c124c6b65); an open variable becomes `Bottom` (`explorations/reviews/popl2019-rules-map.md`, finding 4). [E-Sub] and [U-Sub] put no `Bottom` in a parameter's place (`Papers/Variance/rules.tex:159`, `:171`). At c124c6b65, bin/fortress compile BottomSpec.fss and `run` print `f =  1`; bin/fortress walk BottomSpec.fss: 'Overloading of f[\T extends Red\]... and f(g:Blue->...) fails the Meet Rule'. Pairs of the one library: unmeasured. |
+
+### Row 871
+
+its citations written R-N by rewrite-row-citations.py
+
+| 871 | the compiled overloading check reads no `where` constraint on a function's own static parameter as a bound: it accepts `pick[\U\](u: U): String where { U extends Named }` beside `pick(z: ZZ32): String`, but refuses the pair with `U extends Named` in the header, 'Invalid overloading of pick' | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters" | none | climb batch 24 rung G's skeptic | siblings: 787, 537. By P-151 a `where` condition on a function's own static parameters bounds them, so each `where` pair should get its header twin's answer. Programs `SkWhereOverload*` (`explorations/compile-ladder/rung-codegen-where/SKEPTIC.md` section 6). `bin/fortress compile` accepts the `where` pick pair, whose run prints 'named cat', 'int', as walk's does; the header pair: 'Invalid overloading of pick … [\U extends Named\]U->String'. The `h` pair, `A excludes { B }`, is refused with `where`, 'There are multiple declarations of h …', as walk refuses it; with header bounds the checker accepts it, then row 537's 'duplicate entry'. Row 677, fixed: the clause as a bound in a body. |
+
+### Row 879
+
+its citations written R-N by rewrite-row-citations.py
+
+| 879 | the compiled checker reads `self` as `C[\X\] & X` in the signatures of a trait whose `comprises` clause lists its own type parameter, so a subtrait's … | FIXED | implementation gap (checker) | basic/expressions/var-ref.tex, "Identifier References" | `ProjectFortress/compiler_tests/ComprisesOwnParameterNarrowedReturn.test` | self-type idiom probe | fixed `da5f70777`; the fix follows fork K1 of climb batch 36, a default: self at its plain trait type in each signature, comprises T included; its question, plain trait or intersection, waits on review-queue item 621, and a new row opens if his answer is the intersection; full text: history, row 879 |
+
+### Row 894
+
+its citations written R-N by rewrite-row-citations.py
+
+| 894 | the compiled checker refuses, 'Overload violation: the declaration of top-level function PLUS ... is more specific than the declaration of the functional method PLUS', a generic function inside a self-typed trait's functional method's declared domain whose return type holds, which walk loads | CONTESTED | implementation gap (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/GenericInsideTraitMethodWalk.fss` | climb batch 26 rung W's skeptic | siblings: 739, 804. `PLUS[\T extends AddG[\T\]\](x: Sub[\T\], y: T): T` beside `AddG`'s `opr PLUS(self, other: T): T`, `Sub[\T\] extends AddG[\T\]`: the Return Type Rule holds at every instance; walk loads it and runs each object's own `PLUS`. The checker's `checkFancyRule` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:413-424` at c124c6b65) refuses every top-level function more specific than a functional method of its name, a rule that `advanced/overloading.tex` does not state; contested: no decision says whether it is a rule of the language (`reviews/popl2019-rules-map.md`, section 18). |
+
+### Row 929
+
+its citations written R-N by rewrite-row-citations.py
+
+| 929 | the compiled checker crashes, 'Comparison method violates its general contract!', at a call with 32 or more applicable candidates: it sorts them by … | FIXED | implementation gap (checker) | `basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/compiler_tests/PartialOrderCandidatesCompiled.test` | climb batch 27 gate | fixed `a3eba5067`; full text: history, row 929 |
+
+### Row 935
+
+its citations written R-N by rewrite-row-citations.py
+
+| 935 | the compiled checker's order of a call's candidate declarations, which a tie among the most specific follows, is not a property of the program: one … | FIXED | implementation gap (checker) | silent | `ProjectFortress/compiler_tests/GenericTiesDeclaredCompiled.test` | climb batch 28 rung K | fixed `da5f70777`; full text: history, row 935 |
+
+### Row 990
+
+its citations written R-N by rewrite-row-citations.py
+
+| 990 | on the compiled path a generic trait that gives a body to a method which it also inherits with a body from an extended generic trait that is not its … | FIXED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/TraitOwnMethodBesideInheritedCompiled.test` | climb batch 31's planner | fixed `74f53ec88`; full text: history, row 990 |
+
+### Row 1009
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1009 | the compiled checker refuses a reference, as a value, to a name with several declarations of which one has static parameters, unless one without them fits the receiving arrow type: `useOne(len)` for `len[\T extends Object\](b: Box[\T\])` beside `len[\T extends Object\](p: Pair[\T\])` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "The Static Arguments of a Call" | none | climb batch 32 rung C | siblings: 448, 156. The checker instantiates a reference to a generic function by the arrow type that receives it only where the name has one declaration (`instantiatedReference`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:746` at e5c519a425): a functional reference holds one list of static arguments for all its declarations. `fortress compile`: 'Could not check call to function useOne - Box[\ZZ32\]->ZZ32->ZZ32 is not applicable to an argument of type AND(Pair[\T\]->ZZ32,Box[\T\]->ZZ32).' Behind it the code generator has no case for an overloaded function as a value (row 448). Workaround: pass a function of one declaration that calls the name. |
+
+### Row 1037
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1037 | the compiled checker refuses an object that reaches a generic trait's method along two paths, one of them through a trait that declares the method again at the same parameter types, and accepts the same object where the traits have no static parameters; walk runs the lower trait's declaration | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/TraitMethodDiamondRedeclaredCompiled.test` | climb batch 31 rung M | siblings: 990. Plain: `trait Top m(): String = "Top" end`, `trait Plain extends Top end`, `trait Again extends Top m(): String = "Again" end`, `object O extends { Plain, Again } end` compiles and prints `Again`, on c1ce2a35e1 and after rung M, in each order of the extends clause; the test asserts it. Generic: `P[\T extends P[\T\]\]` with `m(o: T)`, `A[\T\]` and `B[\T\]` below it, `B` declaring `m(o: T)` again, `object O extends { A[\O\], B[\O\] }`: 'There are multiple declarations of m with the same parameter type: (O)'; walk prints `B`. Which answer the traits chapter gives is not decided: by its text `O` inherits both declarations. |
+
+### Row 1038
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1038 | a compiled call of an object's own functional method with self not first, beside an inherited one over a wider parameter type, runs the object's … | FIXED | implementation gap (codegen) | `Specification/basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/compiler_tests/FunctionalMethodSelfSecondReceiverTested.test` | climb batch 31 rung M's skeptic | fixed `1db0e878c`; full text: history, row 1038 |
+
+### Row 1046
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1046 | the compiled checker crashes, 'V is not in the kind env', on a call of a generic declaration beside one on a generic object type with two static … | FIXED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/compiler_tests/OverloadGenericObjectTwoParams.test` | climb batch 31 rung X | fixed `da5f70777`; full text: history, row 1046 |
+
+### Row 1047
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1047 | the compiled checker's static type for a call of an invalid overload set depends on what the same JVM compiled before: `c: Circle = g(Circle)` for … | FIXED | implementation gap (checker) | silent | `ProjectFortress/compiler_tests/XXXGenericBesidePlainInvalidSetCallType.test` | climb batch 31 rung X | fixed `da5f70777`; full text: history, row 1047 |
+
+### Row 1048
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1048 | the compiled checker's Return Type Rule refuses a generic declaration beside a plain one whose domain is a tuple of object types, a pair the rule accepts: `ident[\T\](x: T): T` beside `ident(x: (Circle, Circle)): (Circle, Circle)`, `Circle` an object | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "Declarations with Static Parameters"; `Specification/basic/types-vals-vars.tex`, "Tuple Types" | `ProjectFortress/compiler_tests/XXXOverloadReturnTupleDomain.test` | climb batch 31 rung X's skeptic | siblings: 542, 853. Refused: 'the return type of (Circle, Circle)->(Circle, Circle) ...'. Every instance that takes a `(Circle, Circle)` has `T` at or above it. `meetingInstances` (`ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala:140` at f145926e3b) reads `T` as its union with an object type only where both domains have as many positions. Walk loads and runs the pair. An arrow type is not such a case (row 1049). |
+
+### Row 1054
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1054 | on the compiled path an object's dotted method overloaded at a pair parameter and at another type fails the JVM's verification in its dispatch method: `get(t: (ZZ32, ZZ32))` beside `get(s: String)` in `object Pairs`; walk prints 12 and 99 | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Applicability to Dotted Method Calls" | ProjectFortress/compiler_tests/XXXOverloadedMethodTupleParameterCompiled.test | climb batch 31b rung T's skeptic | siblings: 992, 397. 'VerifyError: Bad local variable type … Pairs.get(Lfortress/AnyType$Any;)…FZZ32; @21: aload_2': the dispatch method that `generateTopLevelOverloads` writes for the object (`compiler/codegen/CodeGen.java:5129-5133` at f0c76ac804) takes one value, and its arm for the pair loads two locals, one for each element. Alike on the base 647163a9c4 and after rung T, and with a generic trait over the pair above the object. Workaround: two names, or the pair's elements as two parameters. The one library's `RangeInternals` has the form at `FullRange2D`'s and `FullRange3D`'s `opr[ ]` (`explorations/compile-ladder/plan-34/probes/rehearsal.md`, section 4). |
+
+### Row 1094
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1094 | the compiled checker refuses an object's dotted method that redeclares, with a narrower return type at the same parameter types, a dotted method of a self-typed trait or of a trait that comprises the object: it reads the trait's receiver as the meet, equivalent to the object | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations" | XXXSelfTypedMethodNarrowedReturn | climb batch 34 rung G | siblings: 879, 993, 1127. `toMethodArrows` takes a dotted method's receiver from the index's self type (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:214`), the meet that the bodies read; `checkOverridingReturnType` runs `returnTypeCheck` both ways at equal parameter types (`:733-734`), at 0579b62a7f and 8f5f1912ab: 'For g, the return type of (Tn[\On\] & {On})->Number ... should be a subtype of the return type of On->ZZ32', and for `trait Q comprises { R }`, '(Q & {R})->Q ... R->R' (`XXXComprisesDottedMethodNarrowedReturn`). A getter reads the plain type (`getterArrow`, `:224`). Walk runs both. Workaround: the trait's return type. |
+
+### Row 1097
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1097 | the compiled checker checks no return type of an object expression's getter or dotted method against the declaration of its name that it keeps from being inherited: `object extends T getter g(): Number = 3 end`, `T` declaring `getter g(): ZZ32`, passes `fortress typecheck` | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters" | none | climb batch 34 rung G, its skeptic | siblings: 570, 375. `checkOverridingReturnType` runs in the per-provider loop over the unit's named traits and objects (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:377-378`, the call at `:422`), which row 570 names. At 355edea65c and on the base, `fortress typecheck` exits 0 on `mk(): T = object extends T getter g(): Number = 3 end` and on its dotted form, `g(): Number` beside `g(): ZZ32`, which both codes' checker refuses in an object declaration: 'For g, the return type of O->Number ... should be a subtype of the return type of T->ZZ32'. `fortress compile` then stops, 'Can't compile ObjectExpr' (row 375); walk runs the program. |
+
+### Row 1107
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1107 | the compiled checker refuses an `override` in a generic trait that extends a trait under a `where` clause, over an inherited declaration that it overrides only by the clause's bound: with `trait G[\T\] extends A[\T\] where { T extends ZZ32 }`, `override f(x: ZZ32)` over `A`'s `f(x: T)` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXOverrideConditionalExtensionChecker.test` | climb batch 35 rung O | siblings: 773, 774. The overloading check reads `A`'s `f` with `T` unbounded, the condition not held (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:410-411` at c5c2bd6d7a): on the base 'Invalid overloading of f in trait G', and since the override check reads the same table, also 'Invalid override of f in trait G: ... has the modifier override and does not override any inherited declaration.' Walk runs the program and prints `G` (`tests/OverrideConditionalExtensionWalk.fss`). |
+
+### Row 1108
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1108 | the compiled checker does not check an `override` in an object expression, so one that overrides nothing type checks: `object extends A override f(y: String): String = "E" end`, beside `A`'s `f(x: ZZ32)`, passes `fortress typecheck`, where walk refuses it at load | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Method Declarations" | none | climb batch 35 rung O | siblings: 570, 693. The per-provider loop that holds the check visits only the unit's named traits and objects (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:377` at c5c2bd6d7a), as for row 570. `bin/fortress typecheck` of that object expression in `mk(): A`, with `run() = println(mk().f(3))`, exits 0; walk: 'Invalid override of f in *objectexpr_ObjectExpr ... has the modifier override and does not override any inherited declaration'. No compiled test is green while the checker accepts it. |
+
+### Row 1112
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1112 | compiled, a call on `self` in a trait whose `comprises` clause lists types, where the trait's declaration and a listed type's tie, takes the trait's … | FIXED | implementation gap (checker) | `basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/compiler_tests/ComprisesSelfListedTypeCompiled.test` | climb batch 35 gate repair | fixed `da5f70777`; full text: history, row 1112 |
+
+### Row 1113
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1113 | the compiled checker takes a field's getter, or its setter, by `min(Ordering.fromLessThan(smaller))` over the subtyping of their self types, a partial order, so where two of them have unrelated self types the one taken, and the field's type, follows the order of their list | CONTESTED | implementation gap (checker) | `basic/expressions/field-access.tex`, "Dotted Field Accesses" | none | climb batch 28 rung K | siblings: 935. `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Common.scala:69` (getters) and `:82` (setters), at `e03ad90feb`: `grep -n fromLessThan` over `scala_src/` prints only these two lines. `min` is a fold and cannot throw; the checker's other orders by a partial order use `scala_src/useful/PartialOrder.scala` (F-334). By reading, not run; no program shows a consequence. The section types a field access by "its getter", and overloading resolution takes any of the most specific declarations (`basic/overloading.tex`, "Overloading Resolution"). Settles it: a program whose receiver has a field's getters on unrelated self types at different types. |
+
+### Row 1127
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1127 | the compiled checker refuses a functional method of an object that a trait's `comprises` clause lists, at a return type narrower than the trait's … | FIXED | implementation gap (checker) | `advanced/overloading.tex`, "Subtype Rule" | `ProjectFortress/compiler_tests/ComprisesFunctionalMethodNarrowedReturn.test` | climb batch 35b rung M's skeptic | fixed `da5f70777`; full text: history, row 1127 |
+
+### Row 1136
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1136 | the compiled checker keeps with no error the first by place of a tie among the unit's own declarations at a type that holds no value, and refuses the same call through an api, 'Ambiguous call': two generic declarations at excluding bounds, called at a type parameter bounded by both | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Principles of Overloading" | `ProjectFortress/compiler_tests/GenericTieInUnitFirstByPlace.test` | climb batch 36 rung K's skeptic | siblings: 935, 391. P-181 makes the call a static error, 'Ambiguous call', in the unit as through an api. `head`'s branch `top.forall(ofThisUnit)` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:1212-1213` at 61b50cd34) leaves such a tie to the overloading check, which accepts `f[\T extends A\](x: T): ZZ32` beside `f[\T extends B\](x: T): String` for `trait A excludes B`: with B's first, 'Function body has type String, but declared return type is ZZ32.'; through an api, `XXXGenericTieImportedAmbiguous`. The plain test pins the first by place. Walk loads and runs the set in both orders. |
+
+### Row 1142
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1142 | two on-demand imports of one signature pass the compiled checker, and the code generator stops: `import A.{...}` and `import Z.{...}`, each api declaring `pick(x: ZZ32): String`, 'Likely bug in static analysis, apparently malformed overload set not rejected' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Import Statements" | `explorations/compile-ladder/climb-batch-36/probes/tie-rule/DupDem.fss` | climb batch 36 tie-rule review | siblings: 813, 814. P-181: two imports of one signature are refused as duplicates, by the No Duplicates Rule, as the checker refuses them imported by name, 'There are multiple declarations of pick with the same parameter type: ZZ32'. The checker keeps the first by place with no error. Apis `DupApiA` and `DupApiZ` beside it in the folder. Walk runs it: 'body of DupApiZ'. |
+
+### Row 1143
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1143 | a compiled call of a tie that a `comprises` clause covers, among declarations of two components, runs the body of the first tied declaration by place, so the order of the apis' file names decides it: `choose(m)` at `m: M = Vo` runs `choose(s: S)` or `choose(v: V)` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/components/source-code.tex`, "Cross-Component Overloading" | `explorations/compile-ladder/climb-batch-36/probes/tie-rule/CovUse.fss` | climb batch 36 tie-rule review | siblings: 1141. P-181: the order of declarations never decides a call, and a compiled call dispatches over every visible declaration that its arguments reach. `CovUse` imports `choose(s: S)` from `CovPa`, `choose(t: T)` and `choose(v: V)` from `CovPb`, and prints 'FAIL' compiled; `CovUseQ.fss`, the same with the apis named `CovQb` and `CovQa`, prints 'PASS BothResult'. Walk prints 'PASS BothResult'. In one component both orders print 'PASS', naming different declarations. The checker names the first by place (`Functionals.scala:1197-1214`, the branch `tieType(...).isDefined`, at 61b50cd34). |
+
+### Row 1144
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1144 | the compiled checker's choice among a value's applicable coercions into one type follows the JVM's identity hashes: `object K` with coercions from `S`, `T` and `V`, at `m: M = Vo`, names `coerce_K:(T)` by default and `coerce_K:(S)` under `-XX:hashCode=2` | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Coercion and Overloading Resolution" | `explorations/compile-ladder/climb-batch-36/probes/tie-rule/CoCovA.fss` | climb batch 36 tie-rule review | siblings: 996, 391. P-181: a rule decides a call, or it is a static error; a tie among coercions is decided by a rule, the cover, or refused as 'Ambiguous coercion'. `CoercionOracle.scala:363-383` at 61b50cd34 takes the head of a list built from a hash set of `Coercion`s, which override no `hashCode`. The named method dispatches again, so both paths print 'coercion from V': only the method named changes (`javap -c` of the class `CoCovA`, its `run`). |
+
+### Row 326
+
+its citations written R-N by rewrite-row-citations.py
+
+| 326 | the compiled path renders an `NN32` or `NN64` value above its type's signed half as negative: `n32: NN32 = 4294967295` and `n64: NN64 = … | FIXED | implementation gap (runtime) | silent | `ProjectFortress/compiler_tests/UnsignedPrintingCompiled.test` | repair batch R2 | fixed `f7a33b97b`; full text: history, row 326 |
+
+### Row 327
+
+its citations written R-N by rewrite-row-citations.py
+
+| 327 | `ProjectFortress/library_tests/ChooseTest3.fss:125` does not reach the `ZZ64` algorithm's fast/slow boundary that its comment at `:122-123` names: compiled, in `verifyChoose(3037000500+j, 2)` the numeral is taken at `ZZ32`, `j`'s type, which does not hold it; walk reaches it | NEGATIVE-VERIFIED | library bug (tests) | silent | `ProjectFortress/library_tests/ChooseTest3.fss:125` | repair batch R2 | Compiled, the numeral keeps its value (F-118), so the call stops with `Not in range for ZZ32: 3037000500`, as the identical line of `IntegerChoose2.fss` did before it was repaired (`explorations/compile-ladder/repair-r2-literal-wrap/REPORT.md`, "What part one uncovered"); not run on this file. Walk: `j: ZZ32 = 1; 3037000500 + j` prints `3037000501` (at f9d6b40514, plan-37 triage slice 4). Fix: bind the constant at `ZZ64` first, the folder's idiom, as `library_tests/IntegerChoose2.fss:56` does (`fastSlowBoundary: ZZ64`, used at `:115`). No `.test` file names `ChooseTest3.fss`, and `LibraryJUTest.java:36` sweeps only `.test` files, so no gate runs it. full text: history, row 327 |
+
+### Row 333
+
+its citations written R-N by rewrite-row-citations.py
+
+| 333 | the guard `a == (-a)`, an overflow test in six compiled integer natives, is true for zero, so `\|0\|`, `-0` and `0 DIV -1` throw `IntegerOverflow` | FIXED | implementation gap (runtime) | `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/compiler_tests/IntSemanticsRungB.test` | climb batch 1 rung N and its skeptic | fixed ce0c7f453 (climb batch 3.5, rung B), with row 378; full text: history, row 333 |
+
+### Row 334
+
+its citations written R-N by rewrite-row-citations.py
+
+| 334 | walk's `GCD` and `LCM` on `ZZ32` and `ZZ64` gave negative results where the specification requires nonnegative ones, and its `LCM` wrapped silently | FIXED | implementation gap (walk) | `Specification/basic-lib/basic-integers.tex`, "Integers"; `Specification/basic/operators/opr-overview.tex`, "GCD, LCM, and CHOOSE Operators" | `ProjectFortress/tests/IntSemanticsRungI.fss` | climb batch 1 rung N and its skeptic | fixed d6faad28f (climb batch 3.5, rung I), with the unbounded `ZZ`'s `LCM`; full text: history, row 334 |
+
+### Row 335
+
+its citations written R-N by rewrite-row-citations.py
+
+| 335 | `LSHIFT` and `RSHIFT` disagree between the two paths for any shift count outside `0..31` on `ZZ32` (`0..63` on `ZZ64`), including negative counts | FIXED | implementation gap (runtime) | `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/compiler_tests/IntSemanticsRungB.test` | climb batch 1 rung N and its skeptic | fixed ce0c7f453 (climb batch 3.5, rung B, compiled) and d6faad28f (climb batch 3.5, rung I, walk; test `ProjectFortress/tests/IntSemanticsRungI.fss`); a count of another type than the receiver's is rows 380 and 381; full text: history, row 335 |
+
+### Row 336
+
+its citations written R-N by rewrite-row-citations.py
+
+| 336 | under walk, `REM` and `MOD` by zero on `ZZ32` and `ZZ64` end the run with a Java `ArithmeticException` that no Fortress `catch` sees: `widen(8) REM … | FIXED | implementation gap (walk) | `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators"; `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/tests/ZZ64RemainderByZeroWalk.fss` | climb batch 1 rung N's skeptic | fixed `41830b90c`; full text: history, row 336 |
+
+### Row 337
+
+its citations written R-N by rewrite-row-citations.py
+
+| 337 | walk's `CHOOSE` answered `1` where the specification requires `0`, for every `k > m ≥ 0` | FIXED | implementation gap (walk) | `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/tests/PowChooseLcmRungE.fss` | repair batch R2's skeptic | fixed 413f36ac0 (climb batch 6.5b, rung E); full text: history, row 337 |
+
+### Row 345
+
+its citations written R-N by rewrite-row-citations.py
+
+| 345 | the interpreter's api declares `NN64.signed` returning `NN64` where its own glue returns a `ZZ64` | FIXED | library bug (library) | silent | `ProjectFortress/tests/NumberOrderListDeclarations.fss` | climb batch 2 rung W | fixed a1b5c253d (climb batch 10, rung N), with row 439, which adds that `ZZ64`'s `coerce` from `NN32` and `ZZ`'s from `NN32` and `NN64` relied on the `ZZ64` answer; full text: history, row 345 |
+
+### Row 346
+
+its citations written R-N by rewrite-row-citations.py
+
+| 346 | `narrow` of an out-of-range `NN64` truncates under `walk` and throws `IntegerOverflow` on the compiled path | FIXED | implementation gap (prelude) | `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/library_tests/IntConversionsRungW.test` | climb batch 2 rung W | fixed ce0c7f453 (climb batch 3.5, rung B, compiled) and d6faad28f (climb batch 3.5, rung I, the signed `narrow` under walk; test `ProjectFortress/tests/IntSemanticsRungI.fss`); full text: history, row 346 |
+
+### Row 347
+
+its citations written R-N by rewrite-row-citations.py
+
+| 347 | an out-of-range signed narrowing cannot be caught under `walk` | FIXED | implementation gap (walk) | `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators"; `Specification/basic/expressions/try.tex`, "Try Expressions" | `ProjectFortress/tests/PowChooseLcmRungE.fss` | climb batch 2 rung W | fixed 413f36ac0 (climb batch 6.5b, rung E): `Int.rc` and `NN32.rc` raise a catchable `IntegerOverflow`; the `narrow` caller of `Int.rc` went with d6faad28f (climb batch 3.5, rung I); full text: history, row 347 |
+
+### Row 348
+
+its citations written R-N by rewrite-row-citations.py
+
+| 348 | the compiler prelude inverts the specification's wraparound and saturating spellings on its four fixed-size integer types: `BOXPLUS`, `BOXMINUS`, `BOXDOT` and `BOXCROSS` wrap, `DOTPLUS`, `DOTMINUS` and `DOTCROSS` saturate, and it declares no `DOTTIMES` | NEGATIVE-VERIFIED | library gap vs spec (prelude) | `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators", "Addition and Subtraction Operators" | `ProjectFortress/compiler_tests/XXXBoxDotSpellingsRungW.test` | climb batch 2 rung W's skeptic | siblings: 700, 797. At de6d905f5, `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:587-599` (`ZZ64`), `:672-684` (`ZZ32`), `:766-778` (`NN32`) and `:832-844` (`NN64`) bind `BOX` to the `Wrapping` helpers and `DOT` to the `Saturating` ones; the `NN32` maximum `BOXPLUS 1` is 0 and `DOTPLUS 1` is 4294967295. Walk's half is fixed: the one library's ∔, ∸ and ⨰ wrap (`ProjectFortress/tests/WrapOperatorsRungD.fss`). P-38: the compiled tests respell them at the switch-over; P-73: saturation is a step of its own (row 797). full text: history, row 348 |
+
+### Row 349
+
+its citations written R-N by rewrite-row-citations.py
+
+| 349 | compiled, the prelude has 8 of the 25 checked getters that `basic-integers.tex` states, none on `ZZ`, no `big`, and no `narrow`, `widen`, `signed` or `unsigned` that returns its argument, so `.asZZ32` of a `ZZ`, which walk answers, is refused | NEGATIVE-VERIFIED | library gap vs spec (prelude) | `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/compiler_tests/XXXZZNarrowRungP.test` | climb batch 2 rung W's skeptic | siblings: 442. The 8: `asZZ32` of `ZZ32` and `ZZ64`, `asNN32` of `NN32`, `asNN64` of `NN64`, `asZZ` of the fixed widths (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:150-152`, `:206-207`, `:212-214`, `:269-270`, `:275-277`, `:328-329`, `:335-337`, `:386-387`, at 157323e51); its `trait ZZ` (`:103-145`) has no conversion out. The test compiles `z.asZZ32` of a `ZZ` and is refused: 'ZZ has no getter called asZZ32'. `narrow` of a `ZZ32` 43 compiles by coercion through `ZZ64`'s `coerce(x: ZZ32)` (`CompilerBuiltin.fss:580`) and gives 43. Closes at the switch-over (P-37). |
+
+### Row 350
+
+its citations written R-N by rewrite-row-citations.py
+
+| 350 | on both paths `IntegerOverflow` carries no value, so a program that catches an overflow cannot say which number overflowed | NEGATIVE-VERIFIED | implementation gap (runtime) | silent | none | climb batch 2 rung W's skeptic | Compiled, each `IntegerOverflow` throw of `nativeHelpers/simpleIntArith.java`, `simpleLongArith.java` and the unsigned twins (`simpleIntArith.java:97` at de6d905f5) uses `Utility.makeFortressException(name)` (`compiler/runtimeValues/Utility.java:45`), the no-argument constructor; `:28` passes a message, a fix's hook (`Specification/basic/exceptions.tex:68`; `basic/operators/opr-overview.tex:155` asks only for the throw). Walk's `ZZ32.overflow()` (`interpreter/glue/prim/ZZ32.java:41`) has none. Probe `explorations/compile-ladder/rung-int-conversions/probes/skeptic/SK4Bounds.fss`, in the parent of ab067d9b6: compiled, it prints only "IntegerOverflow caught". full text: history, row 350 |
+
+### Row 378
+
+its citations written R-N by rewrite-row-citations.py
+
+| 378 | ten `x == (-x)` guards in the compiled natives, row 333's twins, are true for zero, and the `ZZ64` multiply rejects a product equal to the minimum | FIXED | implementation gap (runtime) | `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators"; `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/compiler_tests/IntSemanticsRungB.test` | climb batch 3.5's plan; rung B | fixed ce0c7f453 (climb batch 3.5, rung B), with row 333; the minimum product also made `MIN REM 2`, `MIN MOD 2`, `MIN GCD 2` and `2 GCD MIN` throw, through `REM`'s multiply (row 382); full text: history, row 378 |
+
+### Row 379
+
+its citations written R-N by rewrite-row-citations.py
+
+| 379 | under `walk`, fixed-width integer arithmetic whose result does not fit wraps silently instead of throwing `IntegerOverflow` | FIXED | implementation gap (walk) | `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators", "Addition and Subtraction Operators" | `ProjectFortress/tests/FixedWidthOverflowRungB.fss` | climb batch 3.5 rung B and its skeptic | fixed 917bb7b32 (climb batch 6b, rung O); the `Pow`, `Choose` and `Lcm` natives it left open are rows 519 and 520; full text: history, row 379 |
+
+### Row 380
+
+its citations written R-N by rewrite-row-citations.py
+
+| 380 | under `walk`, a `ZZ32` shifted by a `ZZ`, `NN32` or `NN64` count is computed by `ZZ64`'s `LSHIFT` or `RSHIFT` at width 64 and returns a `ZZ64` | FIXED | library bug (library) | `Specification/advanced/overloading.tex`, "Meet Rule" | `ProjectFortress/tests/IntSemanticsRungI.fss` | climb batch 3.5 rung I's skeptic | fixed 57600bc27 (climb batch 4, rung K); the compiled side is row 381; full text: history, row 380 |
+
+### Row 381
+
+its citations written R-N by rewrite-row-citations.py
+
+| 381 | the two paths choose different methods when a `ZZ32` receiver is shifted by a `ZZ64` count: `3 LSHIFT` a `ZZ64` 33 is `0` under `walk` and `25769803776` compiled, by `ZZ64`'s method; a `ZZ`, `NN32` or `NN64` count is refused compiled | NEGATIVE-VERIFIED | library gap vs spec (prelude) | `Specification/basic-lib/basic-integers.tex`, "Integers" | none | climb batches 3.5 (rung I) and 4 (rung K), skeptics | The prelude's `LSHIFT`/`RSHIFT` take only a count of the receiver's width (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:647-648` on `ZZ64`, `:736-737` on `ZZ32`, at de6d905f5): a `ZZ64` count takes `ZZ64`'s pair by coercing the receiver (`:580`); other counts are "Could not check call to operator LSHIFT". Walk's `ZZ32` `LSHIFT` takes any count at width 32 (`Library/FortressLibrary.fss:796`), as P-69 rules. Workaround: a count of the receiver's type. Closes at the switch-over (P-38). Probes `SkCountType` in `explorations/compile-ladder/rung-shift-count/probes/` and `SkShiftCountZZK` in its subfolder skeptic, in the parent of ab067d9b6. full text: history, row 381 |
+
+### Row 382
+
+its citations written R-N by rewrite-row-citations.py
+
+| 382 | the compiled `ZZ64` multiply rejects a product equal to `Long.MIN_VALUE` | DUPLICATE | implementation gap (runtime) | `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators"; `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/compiler_tests/IntSemanticsRungB.test` | climb batch 3.5 rung I's skeptic | duplicate of row 378; full text: history, row 382 |
+
+### Row 383
+
+its citations written R-N by rewrite-row-citations.py
+
+| 383 | the specification's `shift(self, k: IndexInt): ZZ` is declared under `walk` only: compiled, `shift(3, 33)` fails with `Variable shift is not defined.`, and a program may bind `shift` as a local or a parameter, which `walk` rejects | NEGATIVE-VERIFIED | library gap vs spec (prelude) | `Specification/basic-lib/basic-integers.tex`, "Integers"; `Specification/basic/declarations.tex`, "Reach and Scope of Declarations" | `ProjectFortress/compiler_tests/XXXShiftDeclRungI.test` | climb batch 3.5 rung I's skeptic | `shift(self, k:AnyIntegral): ZZ` is on walk's `trait ZZ` (`Library/FortressLibrary.fsi:700`, at de6d905f5); the compiler prelude declares no `shift`. Workaround compiled: `ZZ`'s `<<<` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:551`) computes the same shift. Closes at the switch-over, with no prelude declaration (P-69); then `XXXShiftDeclRungI` is promoted, and `shift` becomes a reserved name, so the compiler tests that bind it are renamed (P-38). Probes `SkShiftCall`, `SkShiftLocal` and `SkShiftParam` in `explorations/compile-ladder/rung-int-semantics-walk/probes/skeptic/`, in the parent of ab067d9b6. full text: history, row 383 |
+
+### Row 385
+
+its citations written R-N by rewrite-row-citations.py
+
+| 385 | walk's `NN32` and `NN64` `0 LCM 0` ended the run with a raw `java.lang.ArithmeticException: / by zero` that a Fortress `catch` cannot see | FIXED | implementation gap (walk) | `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/tests/IntSemanticsRungI.fss` | climb batch 3.5 rung I's second skeptic | fixed c9faa7df4 (climb batch 3.5, the merged-diff review's repair); full text: history, row 385 |
+
+### Row 386
+
+its citations written R-N by rewrite-row-citations.py
+
+| 386 | on the compiled path, the unbounded `ZZ`'s `<<<` raised a raw `java.lang.ArithmeticException` on an unrepresentable result, which `catch e IntegerOverflow` does not see | FIXED | implementation gap (runtime) | `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators" | `ProjectFortress/compiler_tests/IntSemanticsRungB.test` | climb batch 3.5 rung I's second skeptic | fixed c9faa7df4 (climb batch 3.5, the merged-diff review's repair); full text: history, row 386 |
+
+### Row 403
+
+its citations written R-N by rewrite-row-citations.py
+
+| 403 | under `walk`, the library and five team tests rely on fixed-width integer arithmetic wrapping, where the specification throws `IntegerOverflow` | FIXED | library bug (library) | `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators", "Addition and Subtraction Operators" | `ProjectFortress/tests/WrapOperatorsRungD.fss` | climb batch 4 rung O | siblings: 427, 450. fixed ab914b6e0 (climb batch 5, rung D); the natives raise since 917bb7b32 (climb batch 6b, rung O, row 379); full text: history, row 403 |
+
+### Row 427
+
+its citations written R-N by rewrite-row-citations.py
+
+| 427 | the demo `ProjectFortress/demos/HeapShakedown.fss` relies on `ZZ32` wrapping under `walk` in its `spread` | FIXED | library bug (tests) | `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators", "Addition and Subtraction Operators" | `ProjectFortress/demos/HeapShakedown.fss` | climb batch 5 rung D | siblings: 403. fixed 917bb7b32 (climb batch 6b, rung O); the demo's later stop is row 449; full text: history, row 427 |
+
+### Row 428
+
+its citations written R-N by rewrite-row-citations.py
+
+| 428 | under `walk`, `QQ`'s `opr <` cross-multiplies numerators and denominators in whatever width they hold, so with fixed-width parts the products wrap | FIXED | library bug (library) | `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators", "Addition and Subtraction Operators" | `ProjectFortress/tests/FlatTowerRungF.fss` | climb batch 5 rung D | fixed d846e3644 (climb batch 6, rung F); full text: history, row 428 |
+
+### Row 429
+
+its citations written R-N by rewrite-row-citations.py
+
+| 429 | the one library declares no unary ∔ (`DOTPLUS`), which the specification lists on `ZZ`, nor unary `+` or ⊞ beside it | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification/basic-lib/basic-integers.tex`, "Integers" | none | climb batch 5 rung D's judge | siblings: 348, 797. At de6d905f5, `grep -rn -E 'opr (\+\|DOTPLUS\|BOXPLUS\|∔\|⊞) ?\(self ?\)' --exclude-dir=incomplete Library/ ProjectFortress/LibraryBuiltin/` prints nothing; only the unloaded draft `Library/incomplete/basic/Fortress.Number.fsi:109-111` declares them. `Library/FortressLibrary.fsi` declares unary `DOTMINUS` and binary `DOTPLUS` only (`:561-563` on `ZZ32`). The specification: unary +, ⊞ and ∔ each return their argument (`Specification/basic-lib/basic-integers.tex:391-392`). P-73 names the binary wrapping operators only, so the unary forms wait for a decision. ⊞ saturates, and the one library declares no saturating operator (row 797). full text: history, row 429 |
+
+### Row 431
+
+its citations written R-N by rewrite-row-citations.py
+
+| 431 | `genZZ.perturb` in `Library/QuickCheck.fss` recurses on its argument shifted left by 32 where peeling 32 bits at a time needs a right shift, so only a … | FIXED | library bug (library) | silent | `ProjectFortress/tests/GenZZPerturbWalk.fss` | climb batch 6 rung F | fixed `c94f7cefc`; full text: history, row 431 |
+
+### Row 438
+
+its citations written R-N by rewrite-row-citations.py
+
+| 438 | the one library declares integer `^` as answering `RR64`, and its natives answer the integer for a nonnegative power: `(widen(3))^2` is `9 : Long`, … | FIXED | library bug (library) | `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/tests/IntegerPowerContractWalk.fss` | climb batch 6 rung F's repair round | fixed `5ad4a9957`; Climb batch 20 rung I (0bf22171b), P-153 contract E: every integer `^` answers its base's own type, in the component and the api; the distance stage's five sites (`fss:642` three times, `:643`, `:4556`) and `strToInt`'s `:4540` gone on the rung's tree, 31 to 25.; full text: history, row 438 |
+
+### Row 439
+
+its citations written R-N by rewrite-row-citations.py
+
+| 439 | `NN64.signed` is declared to answer `NN64` and answers a `ZZ64` | DUPLICATE | library bug (library) | silent | `ProjectFortress/tests/NumberOrderListDeclarations.fss` | climb batch 6 rung F's repair round | duplicate of row 345; full text: history, row 439 |
+
+### Row 441
+
+its citations written R-N by rewrite-row-citations.py
+
+| 441 | on the compiled path, the `ZZ32` `^` at a negative exponent breaks the integer power's contract: `2^(-1)` answers `0` and `0^(-1)` throws a raw `java.lang.RuntimeException` that no Fortress `catch` sees, where P-153 raises `IntegerOverflow` and `DivisionByZero` | NEGATIVE-VERIFIED | implementation gap (runtime) | `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/compiler_tests/XXXIntegerPowerContractCompiled.test` | climb batch 6 rung T's skeptic | siblings: 523, 524, 525. The prelude binds `^` as `jIntExp` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:744`) to `simpleIntArith.intExp`, which casts `Math.pow` to `int` (`ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleIntArith.java:415-421`): a fraction truncates to 0, and `0^(-1)` takes the overflow branch. Walk follows P-153 (`IntegerPowerContractWalk`). Closes at the switch-over (P-38): the one library binds `ZZ32`'s `^` at a `ZZ32` exponent to `simpleIntArith.intPower`, which follows P-153 on both paths (`NativeHelperFamilyShiftPowerCompiled`). Workaround: a float base, `2.0^(-1)`. full text: history, row 441 |
+
+### Row 445
+
+its citations written R-N by rewrite-row-citations.py
+
+| 445 | the one library's api declares the rational power's exponent `ZZ64` where the component and the specification take any integer, and under walk the … | FIXED | library bug (library) | `Specification/basic-lib/numbers.tex`, "Rational Numbers" | `ProjectFortress/tests/QQPowerExponent.fss` | climb batch 6 gather and merged-diff review | fixed `5ad4a9957`; Climb batch 20 rung I (b1b944089, 0bf22171b): the api's exponent `AnyIntegral`, `QQ`'s power by the library's `typecase`, and walk's power natives read an exponent of any integer type; promoted from XXXQQPowerExponent.; full text: history, row 445 |
+
+### Row 449
+
+its citations written R-N by rewrite-row-citations.py
+
+| 449 | the demo `ProjectFortress/demos/HeapShakedown.fss` stops on the flat library before its first table, `Type of expression, Ratio, not a subtype of … | FIXED | library bug (tests) | `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators"; `Specification/basic/conversions-coercions.tex`, "Principles of Coercion" | none | climb batch 6b rung O | fixed `5e60e356a`; the demos run in no suite; with asFloat((fin-start) / 10^6) at HeapShakedown.fss:108 and the list at :170 written with its static argument RR64, the demo prints its tables and exits 0 under walk (compile-ladder/rung-team-demos/REPORT.md section 3), and on the merged tree; full text: history, row 449 |
+
+### Row 500
+
+its citations written R-N by rewrite-row-citations.py
+
+| 500 | three `property` lines of the integer chapter that use `shift` are wrong or garbled: `countBits(shift(x,1)) = countBits(x)` is false for every negative `x`, the next adds 1 to both its sides, and `countFactorsOfTwo(shift(x,1)) + 1 = 0` is false for every `x` | NEGATIVE-VERIFIED | design limit (specification) | `Specification/basic-lib/basic-integers.tex`, "Integers" (the Working Draft's `Specification-1.0-frozen/basic-lib/basic-integers.tex:760-761`, `:782`) | none | climb batch 6.5 rung P and its skeptic | At de6d905f5 they are `Specification/basic-lib/basic-integers.tex:801-802` and `:823`. `:801` measured under walk with `countBits` as the chapter defines it: at `-1`, `-2` and `-3` the left side is one more than the right. `:801-802` read as a garbled case split (`x >= 0`: equal; `x < 0`: `countBits(x) + 1`). No program runs a `property`, the libraries on the source path declare none of `countBits`, `countFactorsOfTwo` and `integerLength`, and nothing settles the intended properties. Probe `explorations/compile-ladder/rung-spec-integer-rules/probes/skeptic/SkCountBits.fss`, in the parent of ab067d9b6. full text: history, row 500 |
+
+### Row 501
+
+its citations written R-N by rewrite-row-citations.py
+
+| 501 | the specification names `GCD` and `LCM` among the idempotent (semilattice) operators, which they are on the nonnegative integers only: `-4 GCD -4` and `-4 LCM -4` are `4` on `ZZ32` and `ZZ64`, on both paths | NEGATIVE-VERIFIED | design limit (specification) | `Specification/advanced-lib/algebraic-constraints.tex`, "Lattices"; `Specification/basic-lib/basic-integers.tex`, "Integers" | none | climb batch 6.5 rung P's skeptic | The passage is `Specification/advanced-lib/algebraic-constraints.tex:1159-1160`; the results are nonnegative by `Specification/basic-lib/basic-integers.tex:554-560`, and under walk on the five integer types (F-316, `tests/IntSemanticsRungI.fss`). The lattice sentence of `Specification/basic-lib/basic-integers.tex:562-564` already says "strictly positive integers". The repair is text, for example 'on the natural numbers'. No program gates a passage of the specification. Probe `explorations/compile-ladder/rung-spec-integer-rules/probes/skeptic/SkGcdIdem.fss`, in the parent of ab067d9b6. full text: history, row 501 |
+
+### Row 502
+
+its citations written R-N by rewrite-row-citations.py
+
+| 502 | under walk, `widen` of a `ZZ` outside `ZZ64`'s range keeps the low 64 bits silently: `widen(2^64+5)` is `5` and `widen(-(2^63)-1)` is … | FIXED | implementation gap (walk) | silent | `ProjectFortress/tests/IntegerConversionsWalk.fss` | climb batch 6.5 rung P's skeptic | fixed `45868b113`; full text: history, row 502 |
+
+### Row 519
+
+its citations written R-N by rewrite-row-citations.py
+
+| 519 | walk's `NN32` `LCM` handed its operands to `UnsignedLong.gcd` sign-extended and multiplied in 32 bits | FIXED | implementation gap (walk) | `Specification/basic/operators/opr-overview.tex`, "GCD, LCM, and CHOOSE Operators" | `ProjectFortress/tests/PowChooseLcmRungE.fss` | climb batch 3.5 and 4 review; climb batch 6.5b rung E | fixed 413f36ac0 (climb batch 6.5b, rung E); full text: history, row 519 |
+
+### Row 520
+
+its citations written R-N by rewrite-row-citations.py
+
+| 520 | walk's `^` and `CHOOSE` on the four fixed widths and `LCM` on `NN64` raised no catchable `IntegerOverflow` | FIXED | implementation gap (walk) | `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators"; `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/tests/PowChooseLcmRungE.fss` | climb batch 6b rung O's list; climb batch 6.5b rung E | fixed 413f36ac0 (climb batch 6.5b, rung E); the compiled powers are rows 523-525; full text: history, row 520 |
+
+### Row 521
+
+its citations written R-N by rewrite-row-citations.py
+
+| 521 | the compiled `CHOOSE` on `ZZ32`, `ZZ64` and `NN32` dies with a raw `java.lang.ArrayIndexOutOfBoundsException` when `k` is past its helper's safe-bound … | FIXED | implementation gap (runtime) | `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators"; `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/compiler_tests/ChooseTableCompiledRungE.test` | climb batch 6.5b rung E's skeptic | fixed `71249bf55`; full text: history, row 521 |
+
+### Row 524
+
+its citations written R-N by rewrite-row-citations.py
+
+| 524 | the compiled `NN32` `^` saturates at 2147483647 for every result in [2^31, 2^32): `2^31`, `65535^2` and `(2^31)^1` answer 2147483647, where walk answers 2147483648, 4294836225 and 2147483648 | NEGATIVE-VERIFIED | implementation gap (runtime) | `Specification/basic-lib/basic-integers.tex`, "Integers"; `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators" | `ProjectFortress/compiler_tests/XXXPowNN32CompiledRungE.test` | climb batch 6.5b rung E's skeptic | siblings: 523, 525. `simpleUnsignedIntArith.unsignedIntExp` computes in `double` and casts to `int`, which saturates (`ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleUnsignedIntArith.java:229-235`, at de6d905f5); bound at `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:809` (imported at `:118`). Results above 2^32-1 raise `IntegerOverflow` on both paths. Closes at the switch-over (P-38), when walk's `NN32$Pow` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:463`) gets a helper the compiled path runs: in unsigned 64 bits, checked before the narrowing, as the compiled `NN32` multiply is. full text: history, row 524 |
+
+### Row 525
+
+its citations written R-N by rewrite-row-citations.py
+
+| 525 | the compiled `NN64` `^` adds: `3^2` is 5 and `2^63` is 65, where walk answers 9 and 9223372036854775808 | NEGATIVE-VERIFIED | implementation gap (runtime) | `Specification/basic-lib/basic-integers.tex`, "Integers"; `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators" | `ProjectFortress/compiler_tests/XXXPowNN64CompiledRungE.test` | climb batch 6.5b rung E's skeptic | siblings: 523, 524. `simpleUnsignedLongArith.unsignedLongExp`, marked "NIY", is `return a + b;` (`ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleUnsignedLongArith.java:240-243`, at de6d905f5), bound at `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:878` (imported at `:156`). Closes at the switch-over (P-38), when walk's `NN64` `^` (`Library/FortressLibrary.fss:1154`, at 046c410c43) gets a helper the compiled path runs, unsigned and checked as walk's `NN64.powExact` (`ProjectFortress/src/com/sun/fortress/interpreter/glue/prim/NN64.java:101`). full text: history, row 525 |
+
+### Row 530
+
+its citations written R-N by rewrite-row-citations.py
+
+| 530 | under walk, two of `RR32`'s exponent overloads could not answer: `a^w` for a `ZZ64` `w`, and `a^2.5` and `a^(1/2)` | FIXED | library bug (library) | `Specification/basic/operators/opr-overview.tex`, "Exponentiation" | `ProjectFortress/tests/RR32SiblingRungV.fss` | climb batch 6.5b rung V | fixed e455ccd98 (climb batch 6.5b, rung V); full text: history, row 530 |
+
+### Row 581
+
+its citations written R-N by rewrite-row-citations.py
+
+| 581 | under the compiled checker over the one library, `(3).minimum` and `(3).maximum` are refused, "IntLiteral has no getter called minimum" | FIXED | library gap vs spec (library) | silent | none | climb batch 8 rung Q's second skeptic | fixed `ec01be9f5`; not shown at ec01be9f5c: FORTRESS_LIBRARY=one bin/fortress typecheck of a program printing (3).minimum and (3).maximum exits 0 with no error, where (3).noSuchGetterHere is refused, 'NaturalNumeral[\1,10,3\] has no getter called noSuchGetterHere'; the commit that removed it is not named (it did not reproduce at b5b0f82c13 either); full text: history, row 581 |
+
+### Row 700
+
+its citations written R-N by rewrite-row-citations.py
+
+| 700 | the library's `LinearCongruential[\N\]` gives wrong numbers once a step overflows, for a modulus that does not divide 2^64: `random` and `perturbed` compute `(mult DOTTIMES widen(…)) DOTPLUS add`, which wraps at 64 bits since every `widen` gives `ZZ64`, and only then take `MOD modulus` | NEGATIVE-VERIFIED | library bug (library) | silent | none | wrap-dependent-code review | siblings: 348, 403. The object is generic in its modulus (`Library/Random.fss:226` at de6d905f5); `random` at `:239` and `perturbed` at `:245` wrap and then reduce, so the state agrees with the true one modulo `modulus` only where no step overflows or where `modulus` divides 2^64 (`widen` gives `ZZ64` on `ZZ32`, `ZZ64` and `ZZ`, `Library/FortressLibrary.fsi:586`, `:646`, `:699`). The library builds it only with 2^48 (`:256-257`), where it is right. By reading, not run: `explorations/reviews/wrap-dependent-code.md` section 11; F-130. |
+
+### Row 792
+
+its citations written R-N by rewrite-row-citations.py
+
+| 792 | the integer chapter's listing writes `throws IntegerDivisionByZero` on ÷, `REM`, `MOD`, `DIVREM` and `DIVMOD`, an exception neither library declares; the operators chapter, the completion chapter and both libraries name `DivisionByZero` | CONTESTED | library gap vs spec (specification) | `Specification/basic-lib/basic-integers.tex`, "Integers" | none | climb batch 20 rung I | siblings: 881. The listing: `Specification/basic-lib/basic-integers.tex:246-250`, again at `:460-464` and `:481`. `DivisionByZero`: `Specification/basic/operators/opr-overview.tex:165`, `Specification/basic/evaluation/completion.tex:31`. `Library/FortressLibrary.fsi:1138` and `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:747` declare `DivisionByZero` only, and the power entry names it (`Specification/basic-lib/basic-integers.tex:536`, P-153). Route (`explorations/coordinator/coordinator-work-2026-11-05.md`, item 195, the default of `explorations/reviews/batch-20-review.md`): the next edit of the chapter writes `DivisionByZero` into the listing; until then the row stays `CONTESTED`. |
+
+### Row 797
+
+its citations written R-N by rewrite-row-citations.py
+
+| 797 | the one library declares none of the specification's saturating operators on the fixed-size integers: ⊞ (`BOXPLUS`), ⊟ (`BOXMINUS`), ⊡ (`BOXDOT`) and ⊠ (`BOXTIMES`) | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification/basic/operators/opr-overview.tex`, "Addition and Subtraction Operators" | none | POSITIONS cold read | siblings: 348, 429. At d4d454f9d, `grep -c -E 'BOXPLUS\|BOXMINUS\|BOXDOT\|BOXTIMES' Library/FortressLibrary.fsi Library/FortressLibrary.fss ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi ProjectFortress/LibraryBuiltin/FortressBuiltin.fss` prints 0 for each; Outside the compiler prelude (row 348), `BOXPLUS` stands in `Library/Pairs.fss`, on its own run ranges, and in the unloaded draft `Library/incomplete/basic/Fortress.Number.fsi:87-88`. The section "Multiplication, Division, Modulo, and Remainder Operators" gives saturating multiplication as ⊡ or ⊠. Decided: P-73, a step of their own after the wrapping operators. |
+
+### Row 848
+
+its citations written R-N by rewrite-row-citations.py
+
+| 848 | under walk, `REM` and `MOD` by zero on `NN32`, `NN64` and `ZZ` end the run with a Java `ArithmeticException` that no Fortress `catch` sees: … | FIXED | implementation gap (walk) | `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators"; `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/tests/NN32RemainderByZeroWalk.fss` | climb batch 23 rung W's skeptic | fixed `41830b90c`; full text: history, row 848 |
+
+### Row 855
+
+its citations written R-N by rewrite-row-citations.py
+
+| 855 | the compiled `ZZ32` `CHOOSE` helper and its `ZZ64` sibling share one static scratch array across calls, so calls in parallel corrupt each other: in a … | FIXED | implementation gap (runtime) | `Specification/basic-lib/basic-integers.tex`, "Integers"; `Specification/basic/expressions/for.tex`, "For Loops" | `ProjectFortress/compiler_tests/ChooseHelperCompiled.test` | plan-24 CHOOSE probe | fixed `71249bf55`; full text: history, row 855 |
+
+### Row 856
+
+its citations written R-N by rewrite-row-citations.py
+
+| 856 | on both paths, `signed` of an `NN32` or `NN64` above its signed half wraps to a negative value, with no `IntegerOverflow`: `signed(unsigned(-1))` is … | FIXED | deliberate (library) | silent | `ProjectFortress/tests/IntegerConversionsWalk.fss` | climb batch 24's planner | fixed `45868b113`; full text: history, row 856 |
+
+### Row 858
+
+its citations written R-N by rewrite-row-citations.py
+
+| 858 | under walk, `widen` of an `NN64` reaches `ZZ`'s `widen` by coercion and keeps the low 64 bits as a signed value: `widen` of the `NN64` 2^64-1 is the … | FIXED | implementation gap (walk) | silent | `ProjectFortress/tests/IntegerConversionsWalk.fss` | integer-conversions evidence | fixed `45868b113`; full text: history, row 858 |
+
+### Row 859
+
+its citations written R-N by rewrite-row-citations.py
+
+| 859 | under walk, the one library's integer conversions are not declared on all five integer types, so a call on a type without the member goes by coercion … | FIXED | library bug (library) | silent | `ProjectFortress/tests/IntegerConversionsWalk.fss` | integer-conversions evidence | fixed `45868b113`; full text: history, row 859 |
+
+### Row 860
+
+its citations written R-N by rewrite-row-citations.py
+
+| 860 | the `NN64` helper `simpleUnsignedLongArith.unsignedLongWrappingNeg` answers its operand, where the wraparound negation of `x` is `0 ∸ x`: under walk … | FIXED | implementation gap (runtime) | `Specification/basic/operators/opr-overview.tex`, "Addition and Subtraction Operators" | `ProjectFortress/compiler_tests/NN64WrappingNegationHelperCompiled.test` | climb batch 24's planner | fixed `f7a33b97b`; full text: history, row 860 |
+
+### Row 881
+
+its citations written R-N by rewrite-row-citations.py
+
+| 881 | `DIVREM` and `DIVMOD`, which the operators chapter specifies on the integers as the pair of quotient and remainder of the truncating and of the floor … | FIXED | library gap vs spec (library) | `basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators" | `ProjectFortress/tests/DivRemDivModWalk.fss` | climb batch 25 rung R's skeptic | fixed `c94f7cefc`; full text: history, row 881 |
+
+### Row 887
+
+its citations written R-N by rewrite-row-citations.py
+
+| 887 | `ZZ`'s `CHOOSE` answers `1` where the specification's zero rule gives `0`, at `k < 0` or `k > n` for a natural `n`: `3 CHOOSE 5`, `0 CHOOSE 1` and `5 … | FIXED | implementation gap (walk) | `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/tests/ChooseZZOutOfRangeWalk.fss` | climb batch 25 rung N | fixed `8eb16ab54`; full text: history, row 887 |
+
+### Row 905
+
+its citations written R-N by rewrite-row-citations.py
+
+| 905 | Appendix I cites the library's apis by line in nine places, and at least five of its seven citations of `Library/FortressLibrary.fsi` name other … | FIXED | implementation gap (specification) | `appendices/changes.tex`, "Changes Made by the 2026 Revival to the Working Draft" | none | climb batch 27's planner | fixed `c94f7cefc`; Appendix I's prose: its 24 citations of the library name each declaration by its name and file, not by line; full text: history, row 905 |
+
+### Row 94
+
+its citations written R-N by rewrite-row-citations.py
+
+| 94 | the spec's constant `pi` is not in the default library: it is an `RR64` in the optional `Constants` api (`Library/Constants.fsi:16`), not the spec's `RationalValueTimesPi` object, and the Unicode name is undefined | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification/basic/expressions/literals.tex`, "Pi" | none | run-b | siblings: 95. Bare: `Variable pi is not defined.`; the Unicode spelling: `Variable ? is not defined.` (the interpreter cannot echo the character). Workaround: `import Constants.{pi}` (`Library/Constants.fss:15`): `pi = 3.141592653589793`, `pi r^2 = 12.566370614359172`. Probes `explorations/run-b/probes/worker/w06_pi_bare.fss`, `w06_pi_unicode.fss` (fail), `w06_pi.fss` and `explorations/run-b/probes/c21_constants_pi.fss` (work), in the parent of ed6dafb52. full text: history, row 94 |
+
+### Row 95
+
+its citations written R-N by rewrite-row-citations.py
+
+| 95 | the spec's `∞` object is not implemented: no Unicode `∞`, no `INFINITY`, no `INF`, no bare `infinity`; only the optional `Constants` API's `infinity: RR64 = 1.0/0.0` stands in, and it behaves as IEEE infinity | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification/basic/expressions/literals.tex`, "Infinity and Zero" | none | run-b2, run-b | siblings: 94. `Syntax Error` for `∞` and `-∞`; `Operator INFINITY is not defined.` and `Operator INF is not defined.` (all-caps words are operator words, row 7); `Variable infinity is not defined.` bare. Workaround: `import Constants.{infinity}` (`Library/Constants.fss:17`): `-infinity = -Infinity`, `exp(-infinity) = 0.0`, `1.0 < inf = true`, and a causal mask of `-infinity` above the diagonal works. Probes `explorations/run-b2/probes/g4h_unicode.fss`, `g4h_uppercase.fss`, `g4h_inf_ascii.fss`, `g4h_infinity_id.fss` (fail), `g4h_constants.fss`, `p_infty.fss` (work), in the parent of 22ea0cd90. full text: history, row 95 |
+
+### Row 140
+
+its citations written R-N by rewrite-row-citations.py
+
+| 140 | the library's `strToFloat` mis-parses a sign and overflows on a long mantissa under walk (the compiled prelude has no `strToFloat`): `strToFloat … | FIXED | library bug (library) | silent | `ProjectFortress/tests/StrToFloatWalk.fss` | run-c | fixed `c94f7cefc`; full text: history, row 140 |
+
+### Row 174
+
+its citations written R-N by rewrite-row-citations.py
+
+| 174 | `/` on two `ZZ32`s yields a rational: `7 / 2` prints `7/2`, so a learning-rate schedule written `s / scheduleLength` is exact `QQ` arithmetic, not a float | POSITIVE-VERIFIED | deliberate (library) | `Specification/basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators" | none | run-c3 | Not a defect, but a `QQ` where an `RR64` was meant propagates silently. Workaround: `(1.0 s) / scheduleLength`, as both ports' schedules do. `ZZ32`'s `opr /(self, other: ZZ32): QQ` is at `Library/FortressLibrary.fss:808` (at 052a7c3fe; `Integral` declares it, `:687`). Row 153's trap from the other side: an integer-valued `fill` silently lands in an `RR64` matrix. Probe `explorations/run-c3/probes/alg_g3.fss` (5), in the parent of a0a0c7c99: `7.0 / 2.0 = 3.5  7 / 2 = 7/2`. full text: history, row 174 |
+
+### Row 188
+
+its citations written R-N by rewrite-row-citations.py
+
+| 188 | `RR64`'s `truncate`, which the api declares, runs under walk as a functional method, `truncate(7.0)`; the claim that it has no implementation came from a probe's dotted call `v.truncate()`, which no dotted method answers | RETIRED | — | `basic/traits.tex`, "Method Declarations" | none | apl rung 1 | siblings: 283. `truncate(self):ZZ64` is a functional method of `RR64` (`Library/FortressLibrary.fsi:382`, at c124c6b65), called `truncate(v)`. The probe `explorations/apl/v1-probes/p01_numfmt.fss` (read from history, in the parent of 1ee3b0bc5) wrote `v.truncate()` and `v.truncate().narrow()`, which ended 'Cannot find definition for method truncate given receiver 7.0'. At 64386618b, `truncate(7.0)` under walk is the `ZZ64` 7 (`explorations/compile-ladder/rung-export-last/REPORT.md`, section 6); `ProjectFortress/tests/NativeHelperFamilyFloatWalk.fss:240` asserts `truncate`. full text: history, row 188 |
+
+### Row 189
+
+its citations written R-N by rewrite-row-citations.py
+
+| 189 | integers can nevertheless be **printed** as integers at user level: the floor bracket's `ZZ64` stringifies without a fractional part | POSITIVE-VERIFIED | — | silent | `explorations/apl/base/AplCore.fss` | apl rung 1 | `("" (\|\ 7.0 /\|))` → `7`; `aplFmt` prints `7`, `-3`, `2.5`, `0`, `0.3333333333333333`. So an array of `RR64` displays as APL's integers with no integer type and no working narrowing (rows 188, 283). Dyalog would print `1÷3` to ten significant digits; this prints seventeen. The bracket is `opr \|\self/\| : ZZ` (`Library/FortressLibrary.fss:415`). Verified on the retired first library, in a worktree of `0ff5eae27~1`; probes `explorations/apl/v1-probes/p01b_numfmt.fss` and `p01d_numfmt.fss`, in the parent of 1ee3b0bc5; full text: history, row 189 |
+
+### Row 283
+
+its citations written R-N by rewrite-row-citations.py
+
+| 283 | `narrow` of a `ZZ64` into `ZZ32` runs under walk as a functional method, `narrow(f)` on `f = \|\ v /\|`; the claim of no working `RR64 → ZZ32` conversion came from a probe's dotted call `f.narrow()` on the floor bracket, which no dotted method answers | RETIRED | — | `basic/traits.tex`, "Method Declarations" | none | apl feasibility | siblings: 188. `ZZ64` declares the functional method `narrow(self):ZZ32` (`Library/FortressLibrary.fsi:645`, at c124c6b65), and `RR64`'s floor bracket `\|\ v /\|` answers `ZZ64` (`:379`). The probe `explorations/apl-probes/d21_narrow.fss` (read from history, in the parent of 7c3218956) wrote `f.narrow()`, which ended 'Cannot find definition for method narrow given receiver 3: ZZ64'. At 64386618b, under walk `narrow` of a floor bracket prints 'narrow floor-bracket 7 ZZ32' (`explorations/compile-ladder/rung-export-last/REPORT.md`, section 6); `ProjectFortress/tests/NativeHelperFamilyIntegersWalk.fss:71` asserts `narrow` of a `ZZ64`. full text: history, row 283 |
+
+### Row 317
+
+its citations written R-N by rewrite-row-citations.py
+
+| 317 | an integer literal whose `bitLength` is exactly 32 or exactly 64 is wrapped negative by the code generator, so `4294967295` is stored as `-1` | FIXED | implementation gap (codegen) | `Specification/basic/expressions/literals.tex`, "Literals" | `ProjectFortress/compiler_tests/IntLiteralWrapRepairR2.test` | ladder rung 6 | fixed 6a63980bb (repair batch, rung R2); the comparison it left throwing is row 328, and the one site relying on the wrap it did not close is row 327; full text: history, row 317 |
+
+### Row 318
+
+its citations written R-N by rewrite-row-citations.py
+
+| 318 | on the compiled path 21 operators of `IntLiteral` (`DOT`, `CROSS`, `DIV`, bitwise, boxed and dotted forms, `\|self\|`, `MINMAX`, `CHOOSE`, `even`, … | FIXED | implementation gap (prelude) | `basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators" | `ProjectFortress/compiler_tests/NumeralDivByZeroCompiled.test` | ladder rung 7 | fixed `a26e74f5c`; full text: history, row 318 |
+
+### Row 325
+
+its citations written R-N by rewrite-row-citations.py
+
+| 325 | a numeral outside a bounded integer type is a run-time error on the compiled path where the specification makes it a static one: `a: ZZ32 = … | FIXED | implementation gap (checker) | `Specification/basic/expressions/literals.tex`, "Literals" | `ProjectFortress/compiler_tests/XXXNumeralBeyondZZ32Range.test` | repair batch R2 | fixed `53a6074ed`; also NumeralBeyondWidthMax.test and XXXNumeralBeyondRangeInTuple.test (the skeptic's b212f67a0e), an element of a tuple at a tuple type; full text: history, row 325 |
+
+### Row 328
+
+its citations written R-N by rewrite-row-citations.py
+
+| 328 | on the compiled path, until the switch-over, two `IntLiteral` values compare at `ZZ64`, so comparing one outside `ZZ64` throws where the specification … | FIXED | implementation gap (prelude) | `Specification/basic/expressions/literals.tex`, "Literals" | none | repair batch R2's skeptic | fixed `a26e74f5c`; the prelude's IntLiteral, whose comparisons the row holds, is gone with the static numerals: lt(a: IntLiteral, b: IntLiteral) is refused, 'IntLiteral is undefined.', and a = 18446744073709551615 then a < 5 answers false (rung A's skeptic, program 9); full text: history, row 328 |
+
+### Row 329
+
+its citations written R-N by rewrite-row-citations.py
+
+| 329 | the interpreter's `round` sends an exact half to the wrong integer on a float | FIXED | library bug (walk) | `Specification/basic-lib/numbers.tex`, "Rational Numbers" | `ProjectFortress/tests/RoundHalfEvenRungR.fss` | climb batch 1 rung F | fixed 9782955b1 (climb batch 3, rung R), with `RR32$Round`; a numeral that is not its nearest double is row 360; full text: history, row 329 |
+
+### Row 330
+
+its citations written R-N by rewrite-row-citations.py
+
+| 330 | the float types' `floor` and `ceiling` return a float where the specification returns an integer, and the brackets `⌊x⌋` and `⌈x⌉` are a `ZZ64` under walk and an `RR64` compiled | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification/basic-lib/numbers.tex`, "Rational Numbers" | `ProjectFortress/library_tests/RR64FunctionsRungF.fss:75-82` | climb batch 1 rung F | Interpreter: `floor` and `ceiling` at `RR64`, the brackets and `truncate` at `ZZ64`, in the api (`Library/FortressLibrary.fsi:375-379`) and the component's `value object RR64` (`Library/FortressLibrary.fss:538-547`), at 046c410c43; `round` `ZZ64` there (`:548`, row 1000). Compiler world: `floor`, `ceiling` and the brackets at `RR64` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:457-458`, `:468-469`). P-68's rung makes the brackets, `round` and `truncate` `ZZ`. On both paths `round` and `truncate` are `0` at NaN and saturate at ±∞ and past `2^63`. Decision: P-68. full text: history, row 330 |
+
+### Row 338
+
+its citations written R-N by rewrite-row-citations.py
+
+| 338 | `walk` refuses `d: ZZ32 = -2147483648`, which is in range for the type, with `RHS expression type Long is not assignable to LHS type ZZ32`, where the … | FIXED | implementation gap (walk) | `Specification/basic/expressions/literals.tex`, "Literals" | `ProjectFortress/tests/NumeralFoldWalk.fss` | repair batch R2's skeptic | fixed `955cad76d`; the numeral fold makes -2147483648 one ZZ32 numeral under walk (climb batch 29 rung F); on the merged tree d: ZZ32 = -2147483648 binds and prints -2147483648 (the gather's probe); full text: history, row 338 |
+
+### Row 360
+
+its citations written R-N by rewrite-row-citations.py
+
+| 360 | a numeral with a radix point is rounded, floored, ceiled and truncated as its nearest double, not as the rational it denotes, on both paths: … | FIXED | library gap vs spec (library) | `Specification/basic/expressions/literals.tex`, "Literals"; `Specification/basic-lib/numbers.tex`, "Rational Numbers" | `ProjectFortress/tests/RoundNearTieNumeral.fss` | climb batch 3 rung R's skeptic | fixed `69427e942`; settled by P-173: at the argument of round, floor, ceiling or truncate a numeral with a radix point converts into QQ, RR32 or RR64, a tie that reads RR64, so round(2.50000000000000001) is 2 and round(3.49999999999999999) is 4, as both paths answer; tests/RoundNearTieNumeral.fss guards 2, 0, 4 and 2 for its four numerals; full text: history, row 360 |
+
+### Row 361
+
+its citations written R-N by rewrite-row-citations.py
+
+| 361 | `walk` throws `NumberFormatException` on any floating-point use of a radix-point numeral with an explicit radix-ten specifier: `round(2.5_10)` fails … | FIXED | implementation gap (walk) | `Specification/basic/lexical-structure.tex`, "Numerals"; `Specification/basic/expressions/literals.tex`, "Literals" | `ProjectFortress/tests/RadixTenPointNumeral.fss` | climb batch 3 rung R's second skeptic | fixed `3de571bac`; full text: history, row 361 |
+
+### Row 362
+
+its citations written R-N by rewrite-row-citations.py
+
+| 362 | the compiled path throws `NullPointerException` when it renders a float numeral's own value: inside a program's `coerce(x: FloatLiteral)`, `"" x` … | FIXED | implementation gap (runtime) | `Specification/basic-lib/objects.tex`, "Objects"; `Specification/basic/types-vals-vars.tex`, "Relationships between Types" | `ProjectFortress/compiler_tests/FloatLiteralValuePrint.test` | climb batch 3 rung R's second skeptic | fixed `a26e74f5c`; full text: history, row 362 |
+
+### Row 421
+
+its citations written R-N by rewrite-row-citations.py
+
+| 421 | the library's `StandardMinMax` declares its default `MIN` and `MAX` as returning `(T,T)` where their bodies return one `T` | FIXED | library bug (library) | `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/tests/ResultBoundsRungB.fss` | ours (overloading judgement) | siblings: 472. fixed de22fd928 (climb batch 7, rung B); full text: history, row 421 |
+
+### Row 423
+
+its citations written R-N by rewrite-row-citations.py
+
+| 423 | two slips among the three `Number`-typed big operators: `MinMaxReductionN.empty()` is declared `Number` and returns a pair, and a `distribute` returns the wrong pair | FIXED | library bug (library) | `Specification/basic/types-vals-vars.tex`, "Tuple Types" | none | ours (max-min identities judgement) | fixed d846e3644 (climb batch 6, rung F), by dropping `BIG MAXN`, `BIG MINN`, `BIG MINMAXN` and their reductions, pairs and `distribute` overloads; full text: history, row 423 |
+
+### Row 434
+
+its citations written R-N by rewrite-row-citations.py
+
+| 434 | `Number`'s `=` between a float and an exact number compares after `asFloat`, so it calls unequal values equal and is not transitive: `1/3 = … | FIXED | design limit (library) | silent | `ProjectFortress/tests/NumberMixedEqualityWalk.fss` | climb batch 6 rung F's skeptic | fixed `a97d60dc6`; full text: history, row 434 |
+
+### Row 435
+
+its citations written R-N by rewrite-row-citations.py
+
+| 435 | `RR32`'s binary natives read their argument with `getRR32()`, so `RR32` combined with any other number dies with an `InterpreterBug` | FIXED | implementation gap (walk) | `Specification/basic/conversions-coercions.tex`, "Automatic Widening" | `ProjectFortress/tests/RR32MixedRungF.fss` | climb batch 6 rung F's skeptic | fixed e455ccd98 (climb batch 6.5b, rung V), also tested by `ProjectFortress/tests/RR32SiblingRungV.fss`; full text: history, row 435 |
+
+### Row 440
+
+its citations written R-N by rewrite-row-citations.py
+
+| 440 | under `walk`, `QQ` answers 0/0 compared with itself with `true` for `=`, `<=` and `>=`, and with `EqualTo` for `CMP`, where the specification makes 0/0 unordered with itself, so that the five comparisons are false and `CMP` answers `Unordered` | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification/basic-lib/numbers.tex`, "Rational Numbers"; `basic/operators/opr-overview.tex`, "Comparisons Operators" | `ProjectFortress/tests/XXXRationalUnorderedRungP.fss` | climb batch 6 rung T and its skeptic | `QQ`'s `opr =` (`Library/FortressLibrary.fss:597-598` at c124c6b65) compares numerators and denominators, under the team's comment "0/0 = 0/0 is supposed to be true (//unlike// the behavior of floating-point NaN)" (`:596`); its `<=` and `>=` (`:605`, `:607`) and `StandardPartialOrder`'s `CMP` (`:224-229`) answer from it, while `0/0 < 0/0` is `false` and `0/0 CMP 1` `Unordered`. `MIN`, `MAX` and `MINMAX` (`:610-619`), `MINNUM` and `MAXNUM` (`:658-661`) find 0/0 by `=`. The prelude has no `QQ`. 0/0 against a finite value is gated by `ProjectFortress/tests/ComparisonAtNaNWalk.fss` (F-319). Full text: history, row 440 |
+
+### Row 443
+
+its citations written R-N by rewrite-row-citations.py
+
+| 443 | walk does not convert an integer numeral outside `ZZ32`'s range into `RR64`: `s: RR64 = 3000000000` is refused with `RHS expression type Long is not … | FIXED | implementation gap (walk) | `Specification/basic/conversions-coercions.tex`, "Principles of Coercion"; `Specification/basic-lib/numbers.tex`, "Numbers" | `ProjectFortress/tests/NumeralBeyondZZ32AtRR64.fss` | climb batch 6 rung T's judge | fixed `3de571bac`; full text: history, row 443 |
+
+### Row 454
+
+its citations written R-N by rewrite-row-citations.py
+
+| 454 | against the one library, walk refuses a numeral at a typed binding of `NN32` or `NN64`, and walk and the compiled checker refuse a radix-point numeral … | FIXED | library gap vs spec (library) | `Specification/basic/expressions/literals.tex`, "Literals"; `Specification/basic/conversions-coercions.tex`, "Principles of Coercion" | `ProjectFortress/tests/NumeralTypesWalk.fss` | the coordinator's numerics plan | fixed `3de571bac`; full text: history, row 454 |
+
+### Row 456
+
+its citations written R-N by rewrite-row-citations.py
+
+| 456 | under `walk`, `LessThan`'s and `GreaterThan`'s `CMP` against another total comparison answer the converse of their own `<`: `LessThan < EqualTo` is … | FIXED | library bug (library) | silent | `ProjectFortress/tests/ExclusionRemainderRungH.fss` | climb batch 7 rung H | fixed `c94f7cefc`; full text: history, row 456 |
+
+### Row 457
+
+its citations written R-N by rewrite-row-citations.py
+
+| 457 | under `walk`, a total comparison `LEXICO Unordered` answers `Unordered`, where the specification gives the left argument: `LessThan LEXICO Unordered` … | FIXED | library bug (library) | `Specification-1.0-frozen/advanced-lib/comparison.tex:163-177`, the trait `Comparison`'s `LEXICO` table, in `Specification-1.0-frozen/advanced-lib/advanced-lib.tex`, "Fortress APIs and Documentation for Library Writers" | `ProjectFortress/tests/LexicoUnorderedWalk.fss` | climb batch 7 rung H | fixed `c94f7cefc`; full text: history, row 457 |
+
+### Row 461
+
+its citations written R-N by rewrite-row-citations.py
+
+| 461 | under `walk`, `BIG MIN` and `BIG MAX` over total comparisons stop the run with "Failed to find any matching overload" | FIXED | library bug (library) | silent | `ProjectFortress/tests/LibraryOverloadFamilies.fss` | climb batch 7 rung H's skeptic | fixed 070ef39e5 (climb batch 7b, rung L); full text: history, row 461 |
+
+### Row 462
+
+its citations written R-N by rewrite-row-citations.py
+
+| 462 | walk's library and the compiled prelude disagree on a total comparison against `Unordered`: under walk `LessThan < Unordered` is `false` and `LessThan CMP Unordered` is `Unordered`; compiled, `true` and `LessThan` | NEGATIVE-VERIFIED | library bug (library) | silent | none | climb batch 7 rung H's skeptic | siblings: 456, 457. Walk's `TotalComparison` answers `Unordered` and `false` (`Library/FortressLibrary.fss:167-168` at c124c6b65), and `ProjectFortress/tests/ExclusionRemainderRungH.fss:45`, `:51` assert walk's half; the prelude's answer `LessThan` and `true` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1530`, `:1537`), putting every total comparison below `Unordered`; no compiled test holds it. Which governs is undecided: the specification is silent, the prelude goes at switch-over. Old probe `explorations/compile-ladder/rung-exclusion-remainder/probes/skeptic/SkCmpTable.fss`, outputs SkCmpTable-compiled.txt, SkCmpTable-walk-base.txt, at ab067d9b6^; full text: history, row 462 |
+
+### Row 472
+
+its citations written R-N by rewrite-row-citations.py
+
+| 472 | the one library's component declares the unary `BIG MAX` returning `(T,T)` where its api declares `T` and its body returns one `T` | FIXED | library bug (library) | `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/tests/LibraryMeetDeclarations.fss` | climb batch 7 rung B's skeptic | siblings: 421. fixed 0ae526b31 (climb batch 8, rung M); full text: history, row 472 |
+
+### Row 473
+
+its citations written R-N by rewrite-row-citations.py
+
+| 473 | `BIG MINMAX` over any `StandardMinMax` generator stops walk with a unification error, its nullary building a … | FIXED | library bug (library) | silent | `ProjectFortress/tests/UnwrittenBigMinMaxWalk.fss` | climb batch 7 rung B's skeptic | fixed `aadd02f23`; open half: with AssociativeReduction's simpleJoin at R, MinMaxReduction's simpleJoin implements it and BIG MINMAX[i <- 0#4] i unwritten is (0, 3); XXXUnwrittenBigMinMaxWalk.fss promoted in 17dfc355b; the four tuple forms answer too, UnwrittenTupleMinMaxWalk.fss (climb batch 12 rung G); full text: history, row 473 |
+
+### Row 528
+
+its citations written R-N by rewrite-row-citations.py
+
+| 528 | on the compiled path the prelude's `RR32` declares no `=` and takes `Equality`'s, which calls `===`, whose `RR32` declaration calls `=`: `a = b` over two `RR32` values and `a = 1.5` compile clean and overflow the stack when they run, and `c = 0` is refused, 'Ambiguous coercion in call to operator =' | NEGATIVE-VERIFIED | library gap vs spec (prelude) | silent | `ProjectFortress/library_tests/XXXRR32EqualityRungV.test` | climb batch 6.5b rung V | siblings: 529, 1059. At 647163a9c4 the prelude's `RR32` declares only its numeral coercions (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:955-958`), `Equality`'s `=` is `(self === other)` (`Library/CompilerAlgebra.fss:26`) and `opr ===(a:RR32, b:RR32)` is `a=b` (`Library/CompilerLibrary.fss:67`): 'java.lang.StackOverflowError'. At `c = 0` both `Equality[\RR32\]`'s `=`, its `self` read at the trait, and `RR64`'s need a coercion, and neither is more specific (`compiler_tests/XXXNumeralEqualsRR32Compiled`). Repair: the one library's `RR32` at the switch-over; P-37 adds no prelude declaration. Workaround: bind `r: RR64 = c` and compare `r`. |
+
+### Row 529
+
+its citations written R-N by rewrite-row-citations.py
+
+| 529 | on the compiled path `RR32` with `RR32` answers an `RR64`: `a + b`, `a - b`, `a / b`, `a MIN b`, `a MAX b`, `SQRT a` and `a^2` for two `RR32` values are `RR64`, where walk on the one library answers `RR32` | NEGATIVE-VERIFIED | library gap vs spec (prelude) | silent | none | climb batch 6.5b rung V | siblings: 528. At c124c6b65 the prelude's `RR32` declares no arithmetic, order or `MIN`/`MAX` (`LibraryBuiltin/CompilerBuiltin.fss:992-994`), so both convert by `RR64`'s `coerce(x: RR32)` (`:933`) and its operator runs. Mixed `RR32` and `RR64` agree. `a MINMAX f`, `f` an `RR64`, does not compile, `MINMAX` being declared only on the integer types; walk answers `(1.5, 3.0) : RR64`. `e: RR32 = -0.0` is refused, the prelude's `FloatLiteral` declaring no prefix `-` (`CompilerBuiltin.fsi:479`). Closes at the switch-over. Probes `explorations/compile-ladder/rung-rr32-sibling/probes/comp/RR32Comp.comp.txt`, `probes/skeptic/SkDiffC.comp.txt`, in the parent of ab067d9b6; full text: history, row 529 |
+
+### Row 531
+
+its citations written R-N by rewrite-row-citations.py
+
+| 531 | `String`'s `avFlat` is declared `RR32` and computes an `RR64` | FIXED | library bug (library) | `Specification/basic/conversions-coercions.tex`, "Principles of Coercion"; `Specification/basic-lib/numbers.tex`, "Rational Numbers" | `ProjectFortress/tests/StringAvFlat.fss` | climb batch 6.5b rung V | fixed 0ae526b31 (climb batch 8, rung M); full text: history, row 531 |
+
+### Row 578
+
+its citations written R-N by rewrite-row-citations.py
+
+| 578 | under walk, the object `IntLiteral`'s own arithmetic answers a `ZZ32`, against its declared `IntLiteral`: `x + x` prints `0 ZZ32` and `x + 1` `1 ZZ32` | FIXED | implementation gap (walk) | silent | none | climb batch 8 rung Q's skeptic | fixed `3de571bac`; the object IntLiteral left the one library with its arithmetic, and its test IntLiteralValue.fss with it (climb batch 29 rung N); full text: history, row 578 |
+
+### Row 579
+
+its citations written R-N by rewrite-row-citations.py
+
+| 579 | against the one library the compiled checker refuses the floor and ceiling brackets, `truncate` and `even` of a natural numeral, as `\|\7/\|`: the brackets and `truncate` as an ambiguous coercion between `QQ`'s and `RR32`'s, `even` as not applicable, though its default `ZZ32` takes them | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/one_library_tests/XXXOneLibraryIntegralNumeral.test` | climb batch 8 rung Q's skeptic and repair round | siblings: 1000. `Integral`'s api states both brackets and `round(self)` (`Library/FortressLibrary.fsi`, trait `Integral`), so a `ZZ32` variable's brackets and `round` compile and answer `ZZ32` (`one_library_tests/OneLibraryIntegralBrackets`). A numeral reaches no inherited method of the self-typed `Integral` through its default: 'Ambiguous coercion in call to operator \|\_/\|: ... QQ->ZZ; RR32->ZZ64.' and 'Integral[\I\]->Boolean is not applicable to an argument of type NaturalNumeral[\1,10,7\].' An `RR64`'s and a radix-point numeral's `round` is row 1000's. |
+
+### Row 582
+
+its citations written R-N by rewrite-row-citations.py
+
+| 582 | `LexicographicReduction`'s `isLeftZero(_:Comparison)` is never reached for a total comparison: under walk `isLeftZero` of `LessThan`, `EqualTo` and … | FIXED | library bug (library) | silent | `ProjectFortress/tests/LibraryMeetDeclarations.fss` | climb batch 8 rung M | fixed `9ba86f7da`; climb batch 13 rung O declares `isLeftZero(_:TotalComparison)` as the curator decided (POSITIONS, '`LexicographicReduction.isLeftZero` takes `TotalComparison` ...'): `LessThan` and `GreaterThan` answer `true`, `EqualTo` `false`, and `Unordered` is refused at the call, where the team's overload answered `true`; the two sites are gone and the count's api rows are all 0; full text: history, row 582 |
+
+### Row 634
+
+its citations written R-N by rewrite-row-citations.py
+
+| 634 | the one library's tuple comparisons and `LexicographicOrder` compare values of an unbounded type parameter: `<`, `<=`, `>`, `>=`, `CMP` on pairs and … | FIXED | design limit (library) | lists: `Specification/basic/operators/opr-overview.tex`, "Comparisons Operators"; tuples: silent | `ProjectFortress/compiler_tests/CondExtendChecker.test` | climb batch 10 rung N | fixed `372b9bf6a`; Climb batch 18 rung X (branch commits a2a068aac, ea8b4bf36): the list half, the last site Library/FortressLibrary.fss:2063, is gone from the distance stage under conditional extension; the tuple half was built by climb batch 13 rung O. PLAN item 43 stays open.; full text: history, row 634 |
+
+### Row 635
+
+its citations written R-N by rewrite-row-citations.py
+
+| 635 | `QQ`'s `ceiling` and `truncate` are declared `ZZ` and return the rational itself for ±∞ and 0/0: 'Function body has type (QQ & {Ratio}), but declared … | FIXED | design limit (specification) | `Specification/basic-lib/numbers.tex`, "Rational Numbers" | `ProjectFortress/tests/NumberOrderListDeclarations.fss` | climb batch 10 rung N | fixed `74b28e9d4`; DivisionByZero at +inf, -inf and 0/0, item 44, numbers.tex revised (climb batch 12 rung S); full text: history, row 635 |
+
+### Row 672
+
+its citations written R-N by rewrite-row-citations.py
+
+| 672 | a float compared with a NaN by `<`, `<=`, `>` or `>=` answers `false` on both paths, where `opr-overview.tex` says the comparison throws … | FIXED | library gap vs spec (library) | `basic/operators/opr-overview.tex`, "Comparisons Operators"; `basic-lib/numbers.tex`, "Rational Numbers" | `ProjectFortress/tests/ComparisonAtNaNWalk.fss` | climb batch 13 rung O | fixed `3eabf8435`; settled by P-159: the overview's float and rational sentences revised in Appendix I's form to false and Unordered; full text: history, row 672 |
+
+### Row 791
+
+its citations written R-N by rewrite-row-citations.py
+
+| 791 | the team demos `BiCGSTAB` and `BiCGSTAB2` stop under walk after their solve, at `ss = t / 1000000000.0` with `t` a `ZZ64` from `nanoTime()`: 'Failed … | FIXED | library bug (tests) | `basic-lib/numbers.tex`, "Rational Numbers" | none | climb batch 20 rung I | fixed `5e60e356a`; the demos run in no suite; with asFloat(t) at BiCGSTAB.fss:177 and BiCGSTAB2.fss:163 both run to their end under walk, 29 residuals then the elapsed-time line (compile-ladder/rung-team-demos/REPORT.md section 3), and on the merged tree (compile-ladder/climb-batch-21b/RECORD.md); full text: history, row 791 |
+
+### Row 795
+
+its citations written R-N by rewrite-row-citations.py
+
+| 795 | `QQ`'s `floor` and `ceiling` return `ZZ` and raise `DivisionByZero` at +∞, −∞ and 0/0, where the float ruling that `QQ` is to follow has them return the argument's own type and pass the infinities through | NEGATIVE-VERIFIED | deliberate (library) | `Specification/basic-lib/numbers.tex`, "Rational Numbers" | `ProjectFortress/tests/NumberOrderListDeclarations.fss` | POSITIONS cold read | siblings: 330, 635. At d4d454f9d, `Library/FortressLibrary.fss:649-657`: `ceiling` and `truncate` throw at denominator 0, and `floor`, `round` and the brackets call them, all declared `ZZ`; the test's lines 22-31 pin the six raises, which the revised paragraph states (`\revision{revival-rational-rounding}`). Decided: P-54, after the switch-over, beside the float types' change (row 330, P-68): `floor` and `ceiling` return `QQ` and pass the infinities through, and the brackets, `round` and `truncate` give `ZZ`. |
+
+### Row 862
+
+its citations written R-N by rewrite-row-citations.py
+
+| 862 | on the compiled path a numeral with a radix point becomes its `RR64` by two or three roundings, not one: `0.9999999999999999` is the double `1.0` and … | FIXED | implementation gap (codegen) | `Specification/basic/expressions/literals.tex`, "Literals" | `ProjectFortress/compiler_tests/FloatNumeralOneRounding.test` | climb batch 24 rung F | fixed `955cad76d`; full text: history, row 862 |
+
+### Row 909
+
+its citations written R-N by rewrite-row-citations.py
+
+| 909 | under walk `SEQV` answers `true` for numbers of different types and for tuples of them: `3 SEQV 3.0`, `x SEQV z` for `x: ZZ32 = 3`, `z: ZZ64 = 3`, and … | FIXED | implementation gap (walk) | `basic/objects.tex`, "Object Equivalence" | `ProjectFortress/tests/StrictEquivalenceRuleWalk.fss` | review any-carrier-2026-11-06 | fixed `598331c0d`; full text: history, row 909 |
+
+### Row 910
+
+its citations written R-N by rewrite-row-citations.py
+
+| 910 | the library declares the numeral objects `FloatLiteral` and `IntLiteral` as plain objects, not `value object`, though the specification lists numeric … | FIXED | library gap vs spec (library) | `basic/objects.tex`, "Objects"; `basic/objects.tex`, "Value Objects" | `ProjectFortress/tests/StrictEquivalenceRuleWalk.fss` | review any-carrier-2026-11-06 | fixed `598331c0d`; full text: history, row 910 |
+
+### Row 911
+
+its citations written R-N by rewrite-row-citations.py
+
+| 911 | `QQ`'s `Ratio` is declared a plain object, not `value object`, while `ZZ`'s `BigNum` is a `value object`; the specification's list makes … | FIXED | library gap vs spec (library) | `basic/objects.tex`, "Objects"; `basic/objects.tex`, "Value Objects" | `ProjectFortress/tests/StrictEquivalenceRuleWalk.fss` | review any-carrier-2026-11-06 | fixed `598331c0d`; full text: history, row 911 |
+
+### Row 943
+
+its citations written R-N by rewrite-row-citations.py
+
+| 943 | under walk a float numeral bound to an `RR64` variable, parameter or field stays a `FloatLiteral`, not `SEQV` a computed `RR64` of the same bits: `y … | FIXED | library gap vs spec (library) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/tests/NumeralTypesWalk.fss` | review literals-2026-11-08 | fixed `3de571bac`; full text: history, row 943 |
+
+### Row 944
+
+its citations written R-N by rewrite-row-citations.py
+
+| 944 | a numeral with a radix point does not convert to `QQ`, against the specification's coercion of compound numerals to rationals: under walk `q: QQ = … | FIXED | library gap vs spec (library) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/tests/NumeralTypesWalk.fss` | review literals-2026-11-08 | fixed `3de571bac`; full text: history, row 944 |
+
+### Row 946
+
+its citations written R-N by rewrite-row-citations.py
+
+| 946 | on the compiled path a variable bound from an integer numeral reads as a `ZZ32` at a numeral tie whatever its value: for `bigN = 3000000000` and `g` … | FIXED | implementation gap (checker) | `basic/inference.tex`, "A Numeral Whose Conversions Tie" | `ProjectFortress/compiler_tests/LiteralDefaultCompiled.test` | review literal-fork-2026-11-08 | fixed `53a6074ed`; also LiteralDefaultResultCompiled.test (the skeptic's f5f4c57922), a variable bound from a function's result; full text: history, row 946 |
+
+### Row 954
+
+its citations written R-N by rewrite-row-citations.py
+
+| 954 | on the compiled path the numeral fold stops `fortress compile` at a `CHOOSE` of two numerals with `k` outside `0..n`: `3 CHOOSE 5` throws … | FIXED | implementation gap (codegen) | `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/compiler_tests/LiteralFoldCompiled.test` | climb batch 29's planner | fixed `955cad76d`; also NumeralFoldJUTest.testChooseOutsideItsRangeIsZero and tests/NumeralFoldWalk.fss; full text: history, row 954 |
+
+### Row 955
+
+its citations written R-N by rewrite-row-citations.py
+
+| 955 | on the compiled path the numeral fold folds the wraparound and saturating `DOTPLUS`, `BOXPLUS`, `DOTMINUS` and `BOXMINUS` of two numerals as exact `+` … | FIXED | implementation gap (codegen) | `Specification/basic/operators/opr-overview.tex`, "Addition and Subtraction Operators" | none | climb batch 29's planner | fixed `955cad76d`; its test is the unit test NumeralFoldJUTest (testWrappingAndSaturatingOperatorsAreLeft, ProjectFortress/src/com/sun/fortress/compiler/desugarer/NumeralFoldJUTest.java), outside the test folders; ant testOnly -DtestPattern=NumeralFoldJUTest on the merged tree: Tests run: 9, Failures: 0; full text: history, row 955 |
+
+### Row 956
+
+its citations written R-N by rewrite-row-citations.py
+
+| 956 | the numeral fold leaves an expression of numerals alone as written where the form of its result needs an operator that its component writes nowhere: in a component with no prefix minus, `0.1 - 0.3` runs as two roundings and a difference, `-0.19999999999999998`, not the numeral `-0.2` | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/basic/expressions/constant.tex`, "Static Expressions" | `ProjectFortress/tests/XXXNumeralFoldNoPrefixMinusWalk.fss` | climb batch 29 rung F | siblings: 954, 955. The fold writes a negative result with a radix point as prefix minus on a numeral, and a quotient as `n / d`, reusing an operator reference written in the component, whose overloadings the disambiguator gave (`ProjectFortress/src/com/sun/fortress/compiler/desugarer/IntegerLiteralFoldingVisitor.java`, `forComponent`, at 8e4ca7b070); with none it leaves the expression. It also leaves `p.0 / d` with `p` or `d` beyond 2^53, a power whose exponent times its base's bits passes 65536, and a `CHOOSE` with `min(k, n - k)` beyond 4096 or `n` beyond 64 bits. Both paths. Workaround: a prefix minus written anywhere in the component. |
+
+### Row 957
+
+its citations written R-N by rewrite-row-citations.py
+
+| 957 | on the compiled path a numeral at a place whose type names a type parameter of its generic declaration calls the coercion's method at each evaluation: in `object Box[\T\]`, `m(): Gen[\T\] = 3` gives two objects for two calls at one instance's type, where P-176 has one value for each instance | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/compiler_tests/XXXNumeralGenericPlaceCompiled.test` | climb batch 29 rung F's skeptic | siblings: 971. A place whose type names no type variable, as `site(): Gen[\RR64\] = 3`, is one object (`compiler_tests/NumeralCoercionGenericTypeCompiled.test`). `numeralCoercionSiteDesc` (`compiler/codegen/CodeGen.java`) leaves a place whose type mentions a type variable to `emitNumeralCoercionCall` at each evaluation, since its value differs by instance and the component class holds one field per place; one value per instance needs a static field in each instantiation of the generic class, filled when it loads. Workaround: bind the value once, at a top-level variable of an instance type. |
+
+### Row 958
+
+its citations written R-N by rewrite-row-citations.py
+
+| 958 | under walk a float numeral to the left of an `RR32` operand runs `RR64`'s operator, not `RR32`'s, where the same numeral to the right runs `RR32`'s: … | FIXED | implementation gap (walk) | `basic/conversions-coercions.tex`, "Coercion Resolution" | `ProjectFortress/tests/NumeralLeftOfRR32Walk.fss` | climb batch 29 rung N | fixed `f36a65124`; full text: history, row 958 |
+
+### Row 960
+
+its citations written R-N by rewrite-row-citations.py
+
+| 960 | a numeral with a radix point loses all but one of its leading zeros before its four numbers are read: `00.5`'s digit count `n` is 2, where the Working … | FIXED | implementation gap (parser) | `Specification-1.0-frozen/basic/expressions/literals.tex:110-116`, "Literals" | `ProjectFortress/tests/RadixPointLeadingZerosWalk.fss` | climb batch 29 rung N's skeptic | fixed `6f0e48f18`; the compiled twin is ProjectFortress/compiler_tests/RadixPointLeadingZerosCompiled.test; full text: history, row 960 |
+
+### Row 961
+
+its citations written R-N by rewrite-row-citations.py
+
+| 961 | on the compiled path a negative integer numeral at a program's own number type reaches the type's `coerce(x: IntLiteral)` signed, where P-173 and … | FIXED | implementation gap (checker) | `Specification/basic/expressions/literals.tex`, "Literals" | `ProjectFortress/compiler_tests/NegativeNumeralOwnType.test` | climb batch 29 rung C | fixed `a26e74f5c`; full text: history, row 961 |
+
+### Row 963
+
+its citations written R-N by rewrite-row-citations.py
+
+| 963 | on the compiled path a numeral as a `typecase`'s selector keeps its own type, `NaturalNumeral[\1,10,7\]`, where P-173 gives it its default: `typecase 7 of ZZ32 => ...` is refused, 'The typecase clause, ZZ32, is unreachable.', where walk takes the `ZZ32` clause | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/expressions/literals.tex`, "Literals" | `ProjectFortress/compiler_tests/XXXNumeralTypecaseSelector.test` | climb batch 29 rung C's skeptic | siblings: 79. The selector is checked with no expected type and no default (`scala_src/typechecker/impls/Misc.scala`, the `typecase` case). The default there changes two team tests: the pinned span of `XXX5r.test`'s unreachable clauses, and `XXXPatternMatchingc.test`, whose `typecase (3, 4) of (x, y: ZZ32)` becomes reachable and then stops the code generator (964). Workaround: bind the selector to a variable first. |
+
+### Row 967
+
+its citations written R-N by rewrite-row-citations.py
+
+| 967 | under walk a numeral that rounds to an infinity at a typed place of `RR32` or `RR64` converts to `Infinity` with no error: `wide: RR32 = … | FIXED | implementation gap (walk) | `Specification/basic/expressions/literals.tex`, "Literals" | `ProjectFortress/tests/NumeralRoundsToInfinityWalk.fss` | climb batch 29 gather | fixed `f36a65124`; with a radix point, ProjectFortress/tests/NumeralPointRoundsToInfinityWalk.fss, the skeptic's fix; folded, NumeralFoldedRoundsToInfinityWalk.fss; full text: history, row 967 |
+
+### Row 968
+
+its citations written R-N by rewrite-row-citations.py
+
+| 968 | under walk a negative integer constant at a program's own number type reaches its `coerce(x: NaturalNumeral)` as a natural numeral of negative value, … | FIXED | implementation gap (walk) | `Specification/basic/expressions/literals.tex`, "Literals" | `ProjectFortress/tests/NumeralStaticDesignWalk.fss` | climb batch 29 merged-diff review | fixed `a26e74f5c`; full text: history, row 968 |
+
+### Row 969
+
+its citations written R-N by rewrite-row-citations.py
+
+| 969 | the one library and walk give a numeral a run-time value object whose fields are its four numbers, with getters, `asFloat`, `asString` and `=` pairs, … | FIXED | implementation gap (library) | `Specification-1.0-frozen/basic/expressions/literals.tex:83-129`, "Literals" | `ProjectFortress/tests/NumeralOwnTypeWalk.fss` | the numeral design's post-mortem | fixed `a26e74f5c`; full text: history, row 969 |
+
+### Row 970
+
+its citations written R-N by rewrite-row-citations.py
+
+| 970 | on the compiled path a numeral at a program's own type reaches its `coerce(x: IntLiteral)` or `coerce(x: FloatLiteral)` against the prelude, without … | FIXED | implementation gap (checker) | `Specification-1.0-frozen/basic/expressions/literals.tex:83-148`, "Literals" | `ProjectFortress/compiler_tests/NumeralCoercionOnceCompiled.test` | the numeral design's post-mortem | fixed `a26e74f5c`; full text: history, row 970 |
+
+### Row 971
+
+its citations written R-N by rewrite-row-citations.py
+
+| 971 | on the compiled path a numeral coercion whose body spawns a task fails its component class's load, `ClassCastException: Thread cannot be cast to … | FIXED | implementation gap (runtime) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/compiler_tests/NumeralCoercionSpawnCompiled.test` | the static numerals probe | fixed `f36a65124`; full text: history, row 971 |
+
+### Row 973
+
+its citations written R-N by rewrite-row-citations.py
+
+| 973 | under walk a number and a numeral of one value are not `=` where the numeral reaches its type only by conversion: `u = 0` and `0 = u` are `false` for … | FIXED | implementation gap (walk) | `Specification/basic/expressions/literals.tex`, "Literals" | `ProjectFortress/tests/NumeralEqualsNumberWalk.fss` | climb batch 29b rung A | fixed `b190b8eb2`; settled by P-46: a numeral at a call goes to the most specific declaration that takes it; full text: history, row 973 |
+
+### Row 974
+
+its citations written R-N by rewrite-row-citations.py
+
+| 974 | under walk a numeral type written as a type that an object or a trait extends, or as a static argument, loads and runs: `object O extends … | FIXED | implementation gap (walk) | `Specification/basic/expressions/literals.tex`, "Literals" | `ProjectFortress/tests/NumeralTypeWrittenWalk.fss` | climb batch 29b's gather | fixed `f36a65124`; one test for each form: NumeralTypeExtendedWalk.fss and NumeralTypeStaticArgumentWalk.fss; a comprises clause is row 981; full text: history, row 974 |
+
+### Row 975
+
+its citations written R-N by rewrite-row-citations.py
+
+| 975 | under walk, a `case` clause that is a numeral does not match a number of equal value whose type the numeral reaches only by conversion: `case u of 0 … | FIXED | implementation gap (walk) | `basic/expressions/case.tex`, "Case Expressions" | `ProjectFortress/tests/NumeralMostSpecificWalk.fss` | numeral equality ways review | fixed `b190b8eb2`; settled by P-46; full text: history, row 975 |
+
+### Row 976
+
+its citations written R-N by rewrite-row-citations.py
+
+| 976 | under walk, a program's own number type is not `=` to a numeral of its value: `y = 7` and `7 = y` are `false` for `y: Byte = 7`, where `Byte` is a … | FIXED | implementation gap (walk) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/tests/NumeralMostSpecificWalk.fss` | numeral equality ways review | fixed `b190b8eb2`; settled by P-46; full text: history, row 976 |
+
+### Row 979
+
+its citations written R-N by rewrite-row-citations.py
+
+| 979 | on the compiled path a numeral's place in an imported component whose coercion's body spawns a task hangs the program at four threads: the importing … | FIXED | implementation gap (runtime) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/compiler_tests/NumeralCoercionSpawnImported.test` | climb batch 30's check before the launch | fixed `f36a65124`; full text: history, row 979 |
+
+### Row 981
+
+its citations written R-N by rewrite-row-citations.py
+
+| 981 | under walk a numeral type written in a `comprises` clause loads and runs: `trait T comprises { NaturalNumeral[\1, 10, 3\] } end` runs, where the text … | FIXED | implementation gap (walk) | `Specification/basic/expressions/literals.tex`, "Literals" | `ProjectFortress/tests/NumeralTypeComprisedWalk.fss` | climb batch 30 rung N's skeptic | fixed `5c31f2b68`; the three other written forms: row 1124; full text: history, row 981 |
+
+### Row 989
+
+its citations written R-N by rewrite-row-citations.py
+
+| 989 | the compiled checker refuses a float numeral beside a value that two declarations reach only by coercion, as `1.0 s` for `s: ZZ32` against the one … | FIXED | implementation gap (checker) | `basic/conversions-coercions.tex`, "Coercion Resolution"; `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/compiler_tests/NumeralTieDefaultCompiled.test` | plan review of 2026-11-10 | fixed `b190b8eb2`; full text: history, row 989 |
+
+### Row 1000
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1000 | the one library's `RR64` declares `round(self): ZZ64` once, in its component and not in its api, so the compiled checker refuses `round` of an `RR64` and of a radix-point numeral; its helper answers `long`, and P-68 asks `ZZ` for a float's `round`, which is row 330's | NEGATIVE-BOUNDED | library bug (library) | `basic-lib/numbers.tex`, "Rational Numbers" | `ProjectFortress/one_library_tests/XXXOneLibraryRoundNumeral.test` | number-object merge probe | siblings: 330, 439, 579. `Library/FortressLibrary.fss:548`, at 046c410c43, binds `simpleDoubleArith.doubleRound`; the api's `RR64` (`Library/FortressLibrary.fsi:292-387`) declares no `round`, where `RR32`'s api does (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:114`). So for `round(3.5)` only `QQ`'s and `RR32`'s apply: "Ambiguous coercion in call to function round: ... QQ->ZZ; RR32->ZZ64." (the reproducer; walk runs it). Also at climb batch 36b's step 7: tests/NativeHelperFamilyFloatWalk.fss:251 (an `RR64`'s `round`), tests/NumeralTypesWalk.fss:74. Under walk `round(2.5).ilkName` prints `ZZ64`; `tests/RoundHalfEvenRungR.fss` asserts walk's values. full text: history, row 1000 |
+
+### Row 1003
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1003 | the compiler's prelude declares each of `ZZ32`, `ZZ64`, `ZZ`, `NN64` and `RR64` as an open trait, not as the one `value object` of P-178 that the one … | FIXED | design limit (prelude) | silent | `ProjectFortress/compiler_tests/NumberObjectsCompiled.test` | number-object merge probe | fixed `75f9f2fbf`; full text: history, row 1003 |
+
+### Row 1016
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1016 | under walk a numeral beside a value whose static type is `Any` is converted by the value's run-time type: for `a: Any` holding a zero `NN32`, `a = 0` is `true` and `same(a, 0)` runs `same(a: NN32, b: NN32)`, where the text gives the numeral its default, so `false` and `same(a: Any, b: Any)` | NEGATIVE-VERIFIED | design limit (walk) | `basic/conversions-coercions.tex`, "Principles of Coercion" | `ProjectFortress/tests/XXXNumeralBesideAnyWalk.fss` | climb batch 32 rung N | siblings: 19, 973. Walk has no static types (P-12), so its choice for a call with a numeral reads the arguments' values (`OverloadedFunction.belowByNumerals`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:2372` at 5466455249). The compiled checker gives the numeral its default: `same(a, 0)` prints `any` on the prelude (`compiler_tests/NumeralMostSpecificCompiled`), and against the one library the numeral of `a = 0` is a `ZZ32`. It ends when walk runs the checker (P-59). To compare at the default under walk, bind the numeral first: `z = 0`, then `a = z`. |
+
+### Row 1017
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1017 | on both paths a numeral beside a declaration whose parameter is a type parameter without a bound does not go to a more specific one that its own coercion reaches: `g(5)` for `g[\T\](x: T)` beside `g(x: NN32)` runs the generic declaration at `ZZ32`, where beside `k(x: Any)` it runs `k(x: NN32)` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/conversions-coercions.tex`, "Principles of Coercion" | `ProjectFortress/tests/XXXNumeralBesideTypeParameterWalk.fss` | climb batch 32 rung N's skeptic | siblings: 973. Both paths seek a declaration below the fitting one only where that one has the numeral at a parameter not of its default type, and read the instance's type, `ZZ32`, not the declared `T` (`open`, `scala_src/typechecker/impls/Functionals.scala:827-831`; `OverloadedFunction.belowByNumerals`, `:2378-2385`, at 5e436b5b19). Walk and the compiled run on the prelude print `generic` (compiled: a probe, not kept). Under walk `va(5)` for `va(xs: Any...)` beside `va(x: NN32)` prints `anys` (compiled: F-390; under the selection it does not run yet, row 1091). The repair reaches every numeral at a generic declaration (P-148). Workaround: `n: NN32 = 5`, then `g(n)`. |
+
+### Row 1059
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1059 | on the compiled path, until the switch-over, the prelude's `RR32` and `RR64` declare no `=/=`, so the checker refuses `c =/= 0` for `c: RR32 = 0`, and for an `RR64` zero, 'Could not check call to operator NE', where walk answers `false` | NEGATIVE-VERIFIED | library gap vs spec (prelude) | `basic/operators/opr-overview.tex`, "GCD, LCM, and CHOOSE Operators" | `ProjectFortress/compiler_tests/XXXNumeralNotEqualsFloatCompiled.test` | climb batch 31b rung E | siblings: 528. At 647163a9c4 the prelude's `RR32` declares only its two numeral coercions (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:955-958`), its `RR64` no `=/=` (`:893-953`), and `Equality` only `=` (`Library/CompilerAlgebra.fss:25-27`), where each integer type declares its own `=/=` (`CompilerBuiltin.fss:784`, `:850`). Walk answers `false` at `RR32` (`ProjectFortress/tests/NotEqualNumeral.fss`). P-37 adds no prelude declaration: it ends at the switch-over, which turns the test red. Workaround: at `RR64`, `NOT (r = 0)`; at `RR32`, bind `r: RR64 = c` first, since `c = 0` meets row 528. |
+
+### Row 1124
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1124 | under walk a numeral type written as a return type, a variable's or a field's type loads, and is refused only where a numeral meets it: `never(x: … | FIXED | implementation gap (walk) | `Specification/basic/expressions/literals.tex`, "Literals" | `ProjectFortress/tests/NumeralTypeReturnTypeWalk.fss` | climb batch 35b rung L | fixed `df5948e7b`; its variable's, field's and value parameter's forms: tests/NumeralTypeVariableTypeWalk.fss, NumeralTypeFieldTypeWalk.fss, NumeralTypeObjectParameterWalk.fss; a bound and a typecase arm: row 1135; full text: history, row 1124 |
+
+### Row 1135
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1135 | under walk a numeral type written as a static parameter's bound or as a `typecase` arm's type loads and runs: `bnd[\T extends NaturalNumeral[\1, 10, … | FIXED | implementation gap (walk) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/tests/NumeralTypeBoundWalk.fss` | climb batch 36 rung G's skeptic | fixed `7ae58b5ef`; full text: history, row 1135 |
+
+### Row 1148
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1148 | numeral coercions of the one library and of tests invoke a method in their bodies, where P-174 allows none, and both paths accept them: `AnyIntegral`'s coercion from `NaturalNumeral` binds `z = v` and returns `z.asZZ32` or `z.asZZ64` | NEGATIVE-VERIFIED | library gap vs spec (library) | `basic/expressions/literals.tex`, "Literals" | none | climb batch 36 rung N | siblings: 1131, 1132. Each call is on a value computed from the four numbers, not on one of them: `Library/FortressLibrary.fss:743-748`; `compiler_tests/FloatLiteralValuePrint.fss:6`, `(v DIV 10).asString`; `compiler_tests/NumeralStaticDesignCompiled.fss:52`, `t.substring`; `tests/NumeralOwnTypeWalk.fss:34`, `d.nextDown`, `:47` and `:73`, `.asZZ32` (at 91cd1db44). Rung N kept them: no place converts an expression of type `ZZ` (`compile-ladder/rung-numeral-coercion-body/REPORT.md`, D10). `AnyIntegral`'s result type follows the size of `v`, which no place fixes. Shown by `grep -n 'z.asZZ' Library/FortressLibrary.fss`; the tests pass on their paths. |
+
+### Row 40
+
+its citations written R-N by rewrite-row-citations.py
+
+| 40 | a big-operator name admits exactly one nullary declaration per program, so Σ is not extensible by addition: a user `opr SUM()` beside the library's is refused | NEGATIVE-VERIFIED | design limit (walk) | `Specification-1.0-frozen/basic/overloading.tex:99-105`, "Principles of Overloading" | none | ours, astra, blinded | Two nullary declarations have the same empty value parameter list, and static parameters must agree and do not decide overloading, so walk refuses the pair: `fails because their parameter lists have the same types`. A consequence of row 39's nullary protocol; two more: `BIG CUP` from `Set` and `Map` cannot coexist in one component (row 101), and a user big operator must be written in the library's two-declaration form (row 137). Probe `explorations/spec-probes/p6_sum.fss`, in the parent of `e879b6a44`. |
+
+### Row 41
+
+its citations written R-N by rewrite-row-citations.py
+
+| 41 | Σ is extensible by replacement: `import FortressLibrary.{...} except { opr BIG + }` plus a reduction object and two `opr SUM` declarations | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/components/source-code.tex:69-71`, "Components"; `Specification-1.0-frozen/basic/expressions/reductions.tex:27`, "Summations and Other Reduction Expressions" | none | ours, astra, blinded | 12/12 cases pass, numeric `SUM` in the same component included. Probe `explorations/sum-probes/p15_full_sum.fss`, in the parent of `e879b6a44`; full text: history, row 41 |
+
+### Row 42
+
+its citations written R-N by rewrite-row-citations.py
+
+| 42 | `except { opr SUM }` and `except { opr ∑ }` are each a syntax error, in an import's list as in its `except` list; `except { opr BIG + }` leaves out `SUM` (row 41) | NEGATIVE-VERIFIED | implementation gap (parser) | `Specification-1.0-frozen/basic/components/source-code.tex:86-88`, "Components" | none | ours, astra, blinded, review | siblings: 814. The import's `SimpleName` takes `opr (BIG)? (Encloser / Op)` with no `SUM` alternative (`ProjectFortress/src/com/sun/fortress/parser/Identifier.rats:95-104` at 285255aa77), though `SingleOp` gives one for declarations (`parser/Parameter.rats:129`). U+2211 and U+220F are read as `SUM` and `PROD` and are no `Op` (`parser/Symbol.rats:175-181`): `except { opr ∑ }` is a `Syntax Error` at the sign. Workaround: `except { opr BIG + }` (row 41). Probes `explorations/sum-probes/p20_except_spelling_sum.fss` and `explorations/fable-review-probes/RvwExceptSigma.fss`, in the parent of `e879b6a44`. |
+
+### Row 43
+
+its citations written R-N by rewrite-row-citations.py
+
+| 43 | extension by addition works for `BIG MAX`: one trait declaration (`extends StandardMax[\V\]` and `opr MAX`) opens the library's own big operator to a user type | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/expressions/reductions.tex:27`, "Summations and Other Reduction Expressions" | none | review | `BIG MAX over a user type = V(9.0)`. The asymmetry with Σ is entirely the nullary-registration protocol (rows 39, 40). Probe `explorations/gap-ledger-probes/g12.fss`, in the parent of `e879b6a44`. |
+
+### Row 44
+
+its citations written R-N by rewrite-row-citations.py
+
+| 44 | the library's `SUM` is sealed twice over, by `[\T extends Number\]` and an `unwrap` that is `cast[\Number\]`, so it reduces nothing but a `Number`, … | FIXED | library gap vs spec (library) | `Specification-1.0-frozen/basic/expressions/reductions.tex:27-34`, "Summations and Other Reduction Expressions" | none | ours | fixed `d846e3644`; read, not bisected: d846e3644c typed opr SUM as [\T extends AdditiveGroup[\T\]\] (Library/FortressLibrary.fss:3710-3713 at ec01be9f5c); under walk at ec01be9f5c SUM[u <- seq(a)] u over an array of two Array[\RR64,ZZ32\] prints '[0#2][ 3.0 3.0 ]', rc 0, and at f9d6b40514 one over Vector[\RR64,2\] values '[0#2][ 4.0 6.0 ]' (plan-37 triage slice 5); no gated test sums arrays or vectors; the old reproducer r14_nested.fss uses fill with a function (row 221); full text: history, row 44 |
+
+### Row 45
+
+its citations written R-N by rewrite-row-citations.py
+
+| 45 | `SumReduction.empty()` is the numeral `0`, monomorphic in `Number`, so an empty Σ over a user type yields `ZZ32 0` | DUPLICATE | library gap vs spec (library) | `basic/evaluation/reduction.tex`, "Reduction Variables" | `ProjectFortress/tests/XXXEmptyGroupSumRungF.fss` | ours | duplicate of row 436; full text: history, row 45 |
+
+### Row 47
+
+its citations written R-N by rewrite-row-citations.py
+
+| 47 | a user carrier gains the whole generator protocol (`\|x\|`, `x[i]`, `x[r]`, `u <- x`, comprehensions, `BIG op[u <- x]`) from `ZeroIndexed` + `DelegatedIndexed` in about six lines | POSITIVE-VERIFIED | — | `advanced/parallelism-locality/defining-generators.tex`, "Use and Definition of Generators" | none | ours, blinded | Caveat (row 100): the mix-in also brings an abstract `opr[r: Range[\ZZ32\]]`, which is selected over a user `opr[Generator[\ZZ32\]]` for a range argument and then fails. Probe `explorations/spec-probes/p14_genwrap.fss`, in the parent of `e879b6a44`; full text: history, row 47 |
+
+### Row 100
+
+its citations written R-N by rewrite-row-citations.py
+
+| 100 | `DelegatedIndexed`'s documentation (`Library/FortressLibrary.fsi:1496-1503`) does not say that a carrier that also mixes in `ZeroIndexed` must define the abstract `opr[r: Range[\ZZ32\]]` that `ZeroIndexed` declares; walk rightly refuses such a carrier at load | NEGATIVE-VERIFIED | library gap vs spec (library) | silent | none | run-b | `explorations/gap-ledger-probes/g22.fss` (parent of `e879b6a44`) under walk at c124c6b65 stops at load, rc=1: 'Object Z does not define an abstract method declared in type ZeroIndexed: .../FortressLibrary.fss:2055:5-43: _[_](Range[\ZZ32\]):ZeroIndexed[\RR64\]'; the declaration is `Library/FortressLibrary.fss:2055`. Walk's load check of an abstract method left without a body (row 649) refuses it, as P-147 asks. Workaround: define `opr[r: Range[\ZZ32\]]` in the carrier, or implement `Generator` directly. On a plain object the `List` and `Generator` subscripts coexist. Probe `explorations/run-b/probes/worker/w07_subscripts.fss` (parent of `ed6dafb52`); full text: history, row 100 |
+
+### Row 101
+
+its citations written R-N by rewrite-row-citations.py
+
+| 101 | `BIG UNION` cannot be used in a component that imports both `Set.{...}` and `Map.{...}`: each declares a nullary `opr BIG CUP()`, and one nullary declaration per name is allowed (row 40) | NEGATIVE-VERIFIED | library bug (library) | `Specification-1.0-frozen/basic/overloading.tex:99-105`, "Principles of Overloading" | none | run-b | siblings: 39, 40. Walk refuses at load: `Overloading of BIG CUP[\Key,Val\]():…/Library/Map.fss:197 and BIG CUP[…]():…/Library/Set.fss:115 fails because…`. The same pair stands for `Map` with `IntMap` (`Library/IntMap.fss:738`), and inside `PrefixMap`, which imports `PrefixSet.{...}` (`Library/PrefixMap.fss:32`; `:419` against `Library/PrefixSet.fss:425`), refused at 3aea3da53, so no program importing it loads; no gated test does. Workarounds: import one library by name, `import Set.{...} except { opr BIG CUP }`, or fold with `add`. Probes `explorations/run-b/probes/c19_bigunion_collision.fss` and `explorations/run-b/probes/worker/w17_bigunion_except.fss`, parent of `ed6dafb52`. |
+
+### Row 102
+
+its citations written R-N by rewrite-row-citations.py
+
+| 102 | the prefix form `BIG MAX g` finds no applicable overload for any `Generator[\RR64\]`, a library vector included, while the generator-clause form `BIG … | FIXED | library gap vs spec (library) | `Specification-1.0-frozen/basic/expressions/reductions.tex:82-91`, "Summations and Other Reduction Expressions" | `ProjectFortress/tests/FlatTowerRungF.fss` | run-b | fixed `d846e3644`; full text: history, row 102 |
+
+### Row 103
+
+its citations written R-N by rewrite-row-citations.py
+
+| 103 | with `except { opr BIG + }`, one user nullary `opr SUM(): BigReduction[\Any,Any\]` whose `join` dispatches on its arguments serves numbers and user objects alike, and a user prefix `opr SUM(x: T): U` on an object type coexists with it | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/expressions/reductions.tex:27-34, 82-91`, "Summations and Other Reduction Expressions" | none | run-b | `(a) SUM[t <- 0#3] nums[t] = 6.0`, `(b) SUM e over a Vec node = 10.0`, `(c) numeric SUM[i <- 1:4] i = 10`, in one component. Sharpens row 41: the replacement Σ need not be typed to a single carrier. The empty-Σ identity is still the numeral `0` (row 45). Probe `explorations/run-b/probes/c13_sum_protocol.fss`, in the parent of `ed6dafb52`. |
+
+### Row 160
+
+its citations written R-N by rewrite-row-citations.py
+
+| 160 | the prefix reduction `SUM v` over a library `RR64` vector works and equals `SUM[t <- v] t`, unlike the prefix `BIG MAX v` of row 102 | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/expressions/reductions.tex:82-91`, "Summations and Other Reduction Expressions" | none | run-c2 | `(1) SUM[t <- v] t = 6.0`, `(2) SUM v = 6.0`. The bound on `opr SUM[\T extends Number\](g: Generator[\T\])` (`Library/FortressLibrary.fss:3044` at `2d1b4a792`) is one an `RR64` vector meets; row 102's `T extends StandardMax[\T\]` is not. So the specification's equivalence holds wherever the bound does, and row 102 is a claim about that bound, not about the prefix form. Probe `explorations/run-c/probes/q04b_prefixsum.fss`, in the parent of `4ebf80aec`; full text: history, row 160 |
+
+### Row 221
+
+its citations written R-N by rewrite-row-citations.py
+
+| 221 | a library matrix generates all of its cells, so a reduction over it is APL's `+/,m` and silently not `+/m`; a library array is otherwise already a full generator, with no `ZeroIndexed` + `DelegatedIndexed` mix-in (row 47) | NEGATIVE-VERIFIED | design limit (library) | `advanced/parallelism-locality/defining-generators.tex`, "Use and Definition of Generators" | none | apl redesign | `Array2` extends `StandardMutableArrayType` (`Library/FortressLibrary.fss:2653-2655` at c124c6b65). Measured at 7f1468ca6: on a matrix `+/m = 6 22` against `SUM over seq(m) = 28.0`. `explorations/apl/rung-1/r13_generator.fss` no longer runs: with `explorations/apl/base` on `FORTRESS_SOURCE_PATH`, walk at c124c6b65 stops in `aplVec` (`explorations/apl/base/AplCore.fss:52`), 'Closure/Constructor for fill param 1 (v:RR64) got arg FnExpr', since f3b62bc83 named the function form `tabulate`; renamed in a copy, it prints `\|v\| = 5`, then stops at `AplCore.fss:42`. Workaround: a rank-overloaded wrapper per reduction, as `aplSumLast` in `AplCore.fss`; full text: history, row 221 |
+
+### Row 358
+
+its citations written R-N by rewrite-row-citations.py
+
+| 358 | eleven `RangeInternals` declarations are bounded `I extends Integral[\I\]` in the api and `AnyIntegral` or unbounded in the component | FIXED | library bug (library) | `Specification/appendices/calculi/basic/static.tex`, "Static Semantics" (W-Tapp); `Specification/basic/trait-parameters.tex`, "Type Parameters"; `Specification/basic/components/source-code.tex`, "Export Statements" | `ProjectFortress/tests/RangeZZ32RungJ.fss` | climb batch 3 rung L's skeptic | fixed 3be1fecd7 (climb batch 7R, rung J); full text: history, row 358 |
+
+### Row 422
+
+its citations written R-N by rewrite-row-citations.py
+
+| 422 | the library's `LiftedCommutativeMonoidReduction.empty()` is declared `Nothing[\R\]` and returns `Just(org.empty())` | FIXED | library bug (library) | `Specification/basic-lib/convenience.tex`, "Convenience Types" | `ProjectFortress/tests/GeneratorDeclarations.fss` | ours (max-min identities judgement) | fixed a9b9933e6 (climb batch 10, rung G); full text: history, row 422 |
+
+### Row 433
+
+its citations written R-N by rewrite-row-citations.py
+
+| 433 | the Max/Min-Sum fusion pairs are ill-formed to the checker: `SumReduction`'s two `distribute` overloads and `MaxSumReductionPair`'s and … | FIXED | library gap vs spec (library) | `Specification/basic/trait-parameters.tex`, "Where Clauses"; `Specification/basic/functions.tex`, "Functions" (not supported yet) | `ProjectFortress/tests/GeneratorDeclarations.fss` | climb batch 6 rung F | fixed `2b1cd8e63`; climb batch 17 rung L (cdd25b95d on its branch), with the distance stage's per-site list (its 6 sites gone): the generic-distribute probe's L4, `where { T extends StandardMax[\T\] }` and `StandardMin` on `SumReduction`'s overloads (`Library/FortressLibrary.fss:3418`, `:3420`), read as bounds by the checker, and `distribute[\K\](r: ActualReduction[\R,K\]): PossibleReductionPair[\K\]` in place of the `Any` method (`:3233`).; full text: history, row 433 |
+
+### Row 436
+
+its citations written R-N by rewrite-row-citations.py
+
+| 436 | under walk, an empty or filtered `SUM` over an additive group that is not a number type ends in `CastError`: the identity's fallback casts the numeral `0` to the group, not its `zero` | NEGATIVE-VERIFIED | library gap vs spec (library) | `basic/expressions/reductions.tex`, "Summations and Other Reduction Expressions"; `basic/evaluation/reduction.tex`, "Reduction Variables"; `Specification-1.0-frozen/advanced-lib/algebraic-constraints.tex:794-797`, "Operators and Their Properties" | `ProjectFortress/tests/XXXEmptyGroupSumRungF.fss` | climb batch 6 rung F | `SUM[\M7\][i <- 0#0] M7(i)` (a user `AdditiveGroup[\M7\]` with its `zero`) ends in `CastError`, and so does `SUM[\M5\][i <- 1#4, i > 2] M5(i)`; an unfiltered nonempty sum runs. `SumReduction.empty()` (`Library/FortressLibrary.fss:3702` at 5657631793) calls `additiveIdentity`, whose `else => cast[\T\](0)` (`:3663`) casts a numeral; `multiplicativeIdentity`'s `else => cast[\T\](1)` (`:3680`) does so for `PROD`. Workaround: accumulate in a `seq` loop that starts from the group's `zero`. Repair: `HasIdentity` (P-78; `perf-probes/where-clauses/REPORT.md` B.4). full text: history, row 436 |
+
+### Row 450
+
+its citations written R-N by rewrite-row-citations.py
+
+| 450 | under `walk`, three range bodies answer at the integer bounds only because an intermediate wraps, and raise `IntegerOverflow` since climb batch 6b | FIXED | library bug (library) | `Specification/basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/tests/RangeBoundsRungO.fss` | climb batch 6b rung O's skeptic | fixed 413f36ac0 (climb batch 6.5b, rung E); full text: history, row 450 |
+
+### Row 451
+
+its citations written R-N by rewrite-row-citations.py
+
+| 451 | under `walk`, a sequential range steps past its last element, so it cannot end at the type's maximum | FIXED | library bug (library) | `Specification/basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/tests/SeqRangeTopRungO.fss` | climb batch 6b rung O's skeptic | fixed 413f36ac0 (climb batch 6.5b, rung E); full text: history, row 451 |
+
+### Row 452
+
+its citations written R-N by rewrite-row-citations.py
+
+| 452 | under `walk`, `\|r\|` of a `ZZ64` or `NN32` range ends the run with a typecase match failure ("given Long", "given NN32") | FIXED | library bug (library) | `Specification/basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/tests/RangeSizeRungO.fss` | climb batch 6b rung O's skeptic | fixed 3be1fecd7 (climb batch 7R, rung J); full text: history, row 452 |
+
+### Row 453
+
+its citations written R-N by rewrite-row-citations.py
+
+| 453 | on the compiled path the compiler prelude's range generators split at the midpoint `z = lo+hi`, so a range whose bounds sum beyond `ZZ32` raises `IntegerOverflow` before its first element; its `#` raises on `MAX # 1` and `MIN # 0` | NEGATIVE-VERIFIED | library bug (prelude) | `Specification/basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/compiler_tests/XXXSeqMidpointRungO.fss` | climb batch 6b rung O | At c124c6b65 the splits are `Library/CompilerLibrary.fss:361`, `:375`, `:385`, `:393`, `:402`, `:412`, each under "Danger of overflow here", and `#` is `lo : (lo+sz-1)` (`:444`). `seq(1073741824:1073741826)` raises in `countedseqloop` (`:375`), where walk counts 3; so do ranges near the minimum and the parallel form. `#` is gated by `ProjectFortress/compiler_tests/XXXSeqHashBoundsRungO.fss`. Fix: the switch-over; the prelude's text is not repaired (P-38). Its overflow-free `floorAverage` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:746-747`) shows a split without `lo+hi`. full text: history, row 453 |
+
+### Row 458
+
+its citations written R-N by rewrite-row-citations.py
+
+| 458 | a program's own `p1 ANDCOND p2` of two relational predicates is not a relational predicate under walk: `relational[\ZZ32\](p1 ANDCOND p2)` is `false`, where before climb batch 7 rung H it was `true` | NEGATIVE-VERIFIED | design limit (library) | silent | none | climb batch 7 rung H | The condition's value is unchanged; `filter` still fuses via `andRelCond`, called by `andCondCombine` in `FilterGenerator2` (`Library/FortressLibrary.fss:4514`, `:4516`, `:4556-4566`); `relational` reads a declared arrow type (`Library/Generator2.fss:88-93`). The removed `ANDCOND` on `Generator[\E\] -> RelationalPredicateCondition[\E\]` was legal beside the api's under walk (`OverloadedFunction.java:490-498`) only by `RelationalPredicateCondition[\E\] excludes Condition[\()\]`, which the checker refuses. One generic `ANDCOND` lacks the element type. Probe `explorations/compile-ladder/rung-exclusion-remainder/probes/values/HValues.fss`, in the parent of ab067d9b6; full text: history, row 458 |
+
+### Row 468
+
+its citations written R-N by rewrite-row-citations.py
+
+| 468 | `Generator22D`'s `rects` cannot run under walk: `rectsImpl` halves with `/`, which on `ZZ32` gives a rational, so `array[\Generator[\E\]\](ss0, ss1)` … | FIXED | library bug (library) | `Specification/basic-lib/basic-integers.tex`, "Integers" (`opr /(self, other: ZZ): QQ`); silent on `rects` | `ProjectFortress/tests/Generator22DRects.fss` | climb batch 7 rung A's skeptic | fixed `5e60e356a`; full text: history, row 468 |
+
+### Row 469
+
+its citations written R-N by rewrite-row-citations.py
+
+| 469 | `ArrayList`'s `enlargeLeft[\T\]` and `enlargeRight[\T\]` call `fill[\T\]` with an array of the list's element type `E` | FIXED | library bug (library) | `Specification/appendices/calculi/basic/static.tex`, "Static Semantics" (rule T-Invk) | `ProjectFortress/tests/NumberOrderListDeclarations.fss` | climb batch 7 rung B | fixed a1b5c253d (climb batch 10, rung N); full text: history, row 469 |
+
+### Row 479
+
+its citations written R-N by rewrite-row-citations.py
+
+| 479 | on the compiled path no integer is in any range: `x IN (a:b)` and `x IN (a#n)` are always `false`, so `4 IN (2:6)` and `6 IN (3#4)` print false compiled and true under walk | NEGATIVE-VERIFIED | library bug (prelude) | `Specification/basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/compiler_tests/XXXRangeInRungJ.fss` | climb batch 7R rung J | siblings: 481. The compiler library's `GeneratorZZ32` declares `opr IN(x:ZZ32, self): Boolean = false` (`Library/CompilerLibrary.fss:311` at 052a7c3fe), and its only range object, `FilteredRange` (`:426`), does not override it. The compiled checker picks this `IN` for a `case` guard that is a range, so `case 3 of 2:4 => …` prints its `else` branch where walk matches. The compiler library takes no new declaration (POSITIONS, "The library route"): the one library's `IN` replaces it at the switch-over. full text: history, row 479 |
+
+### Row 481
+
+its citations written R-N by rewrite-row-citations.py
+
+| 481 | on the compiled path a range's `=` is identity: `(1:3) = (1#3)` and `(3:1) = (5:4)` print `false` compiled and `true` under walk; a range equals only itself | NEGATIVE-VERIFIED | library bug (prelude) | `Specification/basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/compiler_tests/XXXRangeEqRungJ.fss` | climb batch 7R rung J's skeptic | siblings: 479. The compiler library's `GeneratorZZ32` extends `Equality[\GeneratorZZ32\]` (`Library/CompilerLibrary.fsi:111`, `.fss:301` at c124c6b65), whose `=` is `self === other` (`Library/CompilerAlgebra.fss:26`), and no range object overrides it. The test asserts `(1:3) = (1#3)`, `(3:1) = (5:4)` and `NOT ((2:4) = (2:5))`; walk passes all three, the compiled run stops at the first. That `r = r` is `true` compiled is measured but not gated. The compiler library takes no new declaration (POSITIONS, "The library route"): the one library's `=` replaces it at the switch-over. full text: history, row 481 |
+
+### Row 483
+
+its citations written R-N by rewrite-row-citations.py
+
+| 483 | under `walk`, `UniformDistribution[\T\]` returns `ZZ32` values as a declared `T` for any `T` | FIXED | library bug (library) | silent | `ProjectFortress/tests/XXXUniformDistributionRangeType.fss` | climb batch 7R rung J's skeptic | fixed 0ae526b31 (climb batch 8, rung M); full text: history, row 483 |
+
+### Row 485
+
+its citations written R-N by rewrite-row-citations.py
+
+| 485 | the specification does not say whether a `nat` parameter may be a component of a range | FIXED | design limit (specification) | `Specification/basic/expressions/ranges.tex`, "Ranges"; `Specification/basic/trait-parameters.tex`, "Nat and Int Parameters" | none | climb batch 7R rung U | fixed f54ffac90 (climb batch N, rung T); full text: history, row 485 |
+
+### Row 503
+
+its citations written R-N by rewrite-row-citations.py
+
+| 503 | six tuple shifts of the one library's ranges of rank 2 and 3 add or subtract the whole shift tuple where one component was meant | FIXED | library bug (library) | silent | `ProjectFortress/tests/RangeTupleShiftWalk.fss` | climb batch 3.5 rung I's judge | fixed 631fb867e (climb batch 9, rung R); full text: history, row 503 |
+
+### Row 514
+
+its citations written R-N by rewrite-row-citations.py
+
+| 514 | the compiled path has no strided range: `seq(0:10:3)` is refused by the checker, "(ZZ32, ZZ32)->Range is not applicable to an argument of type (Range, NaturalNumeral[\1,10,3\])", while walk runs it (4 elements) | NEGATIVE-VERIFIED | library gap vs spec (prelude) | `Specification/basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/compiler_tests/XXXStridedRangeRungT.fss` | climb batch N rung T | siblings: 661, 71, 74, 314. The compiler library declares `opr :(lo:ZZ32, hi:ZZ32)` and `opr #(lo:ZZ32, sz:ZZ32)` only (`Library/CompilerLibrary.fsi:171-172`, at c124c6b65), so `0:10:3` parses as `(0:10):3`; with a `nat` stride `0:10:n` the same. The one library declares the strided `:` at `Range[\ZZ32\]`, which is no generator, so the checker refuses `seq(a:b:c)` against it too (row 661). The test is a `compile` `.test` pinned by `compile_err_contains`. Workaround: a `#` or `:` range and a stride computed in the body. full text: history, row 514 |
+
+### Row 522
+
+its citations written R-N by rewrite-row-citations.py
+
+| 522 | under walk, a strided range whose elements all fit raises `IntegerOverflow` at construction when a difference of its bounds leaves `ZZ32`: `MAX:MIN:1` (empty), `MIN:MAX:3` and `0:MIN:MIN` (two elements) raise | NEGATIVE-VERIFIED | library bug (library) | `Specification/basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/tests/XXXStridedSpanWalk.fss` | climb batch 6.5b rung E and its skeptic | In `Library/RangeInternals.fss` at c124c6b65: `imposeStride` computes `dist = r-l` before it tests the stride's sign (`:1045-1055`, `:1048`); `ScalarRange.check()` computes `(l-r) MOD str` (`:195-202`, `:199`), which `fullScalarRange` (`:1713-1719`) reaches for every stride, 1 included; by reading, `StridedFullScalarRange.size`'s `right.get-left.get` (`:1458-1460`) overflows on a nonempty span beyond `ZZ32` whose size fits. Fix, without leaving `ZZ32` and keeping the checked operators (POSITIONS, "Fixed-width overflow raises `IntegerOverflow` under `walk`"): sign before distance; divisibility without `l-r`, stride `MIN` included; size split at zero. full text: history, row 522 |
+
+### Row 554
+
+its citations written R-N by rewrite-row-citations.py
+
+| 554 | the api's `PossibleReductionPair[\R\]` extends `Condition[\SomeReductionPair[\R\]\]`, its component `Condition[\PossibleReductionPair[\R\]\]` | FIXED | library bug (library) | `Specification/basic/components/apis.tex`, "Component and API Identity" | `ProjectFortress/tests/LibraryOverloadFamilies.fss` | plan-7b probe P1 | fixed 070ef39e5 (climb batch 7b, rung L); full text: history, row 554 |
+
+### Row 580
+
+its citations written R-N by rewrite-row-citations.py
+
+| 580 | under the compiled checker over the one library, a numeral `IN` a range built with `#` or `:` is refused as an ambiguous coercion | FIXED | library gap vs spec (library) | `Specification/advanced/overloading.tex`, "Meet Rule"; `Specification/basic/conversions-coercions.tex`, "Coercion Resolution" | `ProjectFortress/tests/RangeDeclarations.fss` | climb batch 8 rung Q's second skeptic | fixed 631fb867e (climb batch 9, rung R); full text: history, row 580 |
+
+### Row 586
+
+its citations written R-N by rewrite-row-citations.py
+
+| 586 | `UniformDistribution`'s `min` and `max` call `range.lower` and `range.upper`, which only `CompactFullRange` declares | FIXED | library bug (library) | silent | `ProjectFortress/tests/UniformDistributionStridedRange.fss` | climb batch 8 rung M's skeptic | fixed 631fb867e (climb batch 9, rung R); full text: history, row 586 |
+
+### Row 599
+
+its citations written R-N by rewrite-row-citations.py
+
+| 599 | the range types of rank 2 and 3 have no type for a bounded range of their rank, so fifteen range declarations cannot declare what their bodies build, … | FIXED | design limit (library) | silent | `ProjectFortress/tests/RangeBoundedEveryForward.fss` | climb batch 9 rung R | fixed `b872d65a1`; Fixed by climb batch 11 rung L (`d451dba04`, `b28e3e7e1`): `BoundedRange2D` and `BoundedRange3D`; 14 of the 15 sites gone in the distance stage, and the two stops answer (`ProjectFortress/tests/RangeBoundedEveryForward.fss`). Left: `FullRange.narrowToRange(other: OpenRange[\I\])`, row 654.; full text: history, row 599 |
+
+### Row 600
+
+its citations written R-N by rewrite-row-citations.py
+
+| 600 | the generic range bodies compare values of the range's index type `I`, for which the one library declares no `PCMP`, `SCMP`, `<` or `>`, so the … | FIXED | library bug (library) | silent | `ProjectFortress/tests/RangeKindBodies.fss` | climb batch 9 rung R | fixed `b872d65a1`; Fixed by climb batch 11 rung L: `CMP`, the four `FORWARD_CMP` families and the compact size at the `ZZ32` kinds of rank 1 to 3; 11 of the 18 sites gone (`ProjectFortress/tests/RangeKindBodies.fss`). Left: `checkSelection`, row 655; `TrivialOpenRange`, row 656.; full text: history, row 600 |
+
+### Row 601
+
+its citations written R-N by rewrite-row-citations.py
+
+| 601 | `#0`, `#(0,n)` and `#(0,n,m)` answer an empty full range, not the extent range their declarations name, and the rank-2 and rank-3 forms write its … | FIXED | library bug (library) | `Specification/basic/expressions/ranges.tex`, "Ranges" (gives `#s` only as an implicit subscript range of rank 1) | `ProjectFortress/tests/RangeDeclarations.fss` | climb batch 9 rung R | fixed `b872d65a1`; Fixed by climb batch 11 rung L: the bounds in order and the declared types `RangeWithExtent[\…\]`; `\|#(0,3)\|` is 0 (`ProjectFortress/tests/RangeDeclarations.fss:112-114`), `#(0,3)` is empty, and narrowing `(0,0):(5,5)` to it answers it where it raised `IndexOutOfBounds` (`:115-116`).; full text: history, row 601 |
+
+### Row 602
+
+its citations written R-N by rewrite-row-citations.py
+
+| 602 | `StridedFullRange3D` defines neither `shiftLeft` nor `shiftRight` | FIXED | library bug (library) | `Specification/basic/objects.tex`, "Object Declarations" | `ProjectFortress/tests/StridedRange3DShiftWalk.fss` | climb batch 9 rung R's skeptic | fixed a1b5c253d (climb batch 10, rung N); full text: history, row 602 |
+
+### Row 603
+
+its citations written R-N by rewrite-row-citations.py
+
+| 603 | `SimpleMappedSeqIndexed`, the map of the full sequential ranges, is not a `MappedGenerator`, so its `reverse` is `Indexed`'s: `seq(0:6:2).map(fn x => … | FIXED | library bug (library) | silent | `ProjectFortress/tests/RangeDeclarations.fss` | climb batch 9 rung R's skeptic | fixed `b465ba04a`; full text: history, row 603 |
+
+### Row 608
+
+its citations written R-N by rewrite-row-citations.py
+
+| 608 | `ImmutableArray1`'s `opr[r: Range[\ZZ32\]]` reads `r'.lower`, which `FullRange[\ZZ32\]` does not declare: the compiled checker over the one library … | FIXED | library bug (library) | silent | `ProjectFortress/tests/ImmutableArrayRangeSubscript.fss` | climb batch 9 rung S and its skeptic | fixed `abe8b0342`; r'.left.get (climb batch 12 rung R); full text: history, row 608 |
+
+### Row 609
+
+its citations written R-N by rewrite-row-citations.py
+
+| 609 | an implicit strided range `:b:c` used as a subscript is completed by counting back from `b` in steps of `c`, not as `l:b:c`: under walk `<\|a,b,c,d,e,f\|>[:3:2]` is `<\|b, d\|>` and `"abcdef"[:3:2]` is `bd` | NEGATIVE-VERIFIED | library bug (library) | `Specification/basic/expressions/ranges.tex`, "Ranges" (the implicit range `:b:c` is treated as `l:b:c`) | `ProjectFortress/tests/XXXSubscriptImplicitStridedRange.fss` | climb batch 9 rung S's skeptic | `RightScalarRange`'s `opr IN` tests `stride DIVIDES (r-n)` and `atMost` builds `r-(n-1)str` up to `r` (`Library/RangeInternals.fss:873-877` at c124c6b65), so `(0#6).narrowToRange(:3:2)` is `[1,3]` where `0:3:2`, the indices 0 and 2, is meant; an array's `[:3:2]` gives its elements 1 and 3. String inherits the completion through `self.bounds.narrowToRange(r0)` in its `opr[r0]` (`Library/FortressLibrary.fss:4383`). Workaround: write the left end, `[0:3:2]`. Repair, in `RangeInternals`: complete `:b:c` from the left end of the axis it subscripts. full text: history, row 609 |
+
+### Row 628
+
+its citations written R-N by rewrite-row-citations.py
+
+| 628 | the reductions' `Any` and `AnyMaybe` devices, which the compiled checker refuses, keep walk's reductions running where walk erases an unwritten static … | FIXED | design limit (library) | `Specification/basic/expressions/if.tex`, "If Expressions"; `Specification/basic/expressions/reductions.tex`, "Summations and Other Reduction Expressions" | `ProjectFortress/tests/UnwrittenBigOperatorsWalk.fss` | climb batch 10 rung G | fixed `aadd02f23`; simpleJoin(a:R, b:R): R, every lift(r: R) and the lifted type Maybe[\R\] in the two traits, LiftedCommutativeMonoidReduction, the identity-less big operators and Set's BIG INTERSECTION; the distance stage's 13 sites gone, 207 to 194 on the rung's tree (climb batch 12 rung G); full text: history, row 628 |
+
+### Row 629
+
+its citations written R-N by rewrite-row-citations.py
+
+| 629 | library code reads a size or an index from a value typed `Generator`, which declares neither, and `Indexed`'s default `indexValuePairs` answers a … | FIXED | design limit (library) | `Specification/advanced/parallelism-locality/defining-generators.tex`, "Use and Definition of Generators" | `ProjectFortress/tests/GeneratorSize.fss` | climb batch 10 rung G | fixed `8f90e1e8c`; climb batch 13 rung G, under item 45's default (ways 1, 3 and 6): `Generator`'s counted `opr \|self\|`, `cond` as one reduction carrying each part's ends, and `SimpleIndexValuePairs` for the default pairs; the nine sites are gone; two walk answers change, `cond` on a reversed indexed value and the default pairs of a value indexed from 5 (`compile-ladder/rung-generator-size/SKEPTIC.md`); full text: history, row 629 |
+
+### Row 630
+
+its citations written R-N by rewrite-row-citations.py
+
+| 630 | the identities' fallback answers a numeral where `T` is expected: `additiveIdentity`'s `else => 0` and `multiplicativeIdentity`'s `else => 1`, for a `T` that is none of the eight number types | DUPLICATE | library gap vs spec (library) | `Specification-1.0-frozen/advanced-lib/algebraic-constraints.tex:772-797`, "Operators and Their Properties" | `explorations/compile-ladder/rung-generator-slips/REPORT.md` | climb batch 10 rung G | duplicate of row 436; full text: history, row 630 |
+
+### Row 631
+
+its citations written R-N by rewrite-row-citations.py
+
+| 631 | `embiggen` unwraps its reduction's `Any` to `T`: `Comprehension[\T,T,Any,Any\](fn (x) => x, MIMapReduceReduction[\T\](j,z), fn (x) => x)` passes `fn x … | FIXED | design limit (library) | `Specification/basic/functions.tex`, "Function Applications" | `ProjectFortress/tests/WordCountSmall.fss` | climb batch 10 rung G | fixed `2b1cd8e63`; climb batch 17 rung L (cdd25b95d on its branch), with the distance stage's per-site list (`:3715` gone), `MapTest` and `UnwrittenBigOperatorsWalk`: in the library's own shape, `embiggen[\T\](j:(T,T)->T, z:T): BigReduction[\T,T\] = BigReduction[\T,T\](MapReduceReduction[\T\](j,z))`, as `BIG MINNUM` is written; `Map`'s, `IntMap`'s and `PrefixMap`'s nullary `BIG UNION` and `BIG UPLUS` retyped in component and api. `MIMapReduceReduction` stays, unused by the library.; full text: history, row 631 |
+
+### Row 632
+
+its citations written R-N by rewrite-row-citations.py
+
+| 632 | `__bigOperator2`'s fused arm answers `I0` where `O0` is declared: under `outer':BigOperator[\I0,I0,I0,L0\]` the arm returns `(outer'.unwrap)(...)`, an … | FIXED | design limit (library) | `Specification/basic/expressions/typecase.tex`, "Typecase Expressions" | `explorations/coordinator/tools/distance/run.sh` | climb batch 10 rung G | fixed `bd00ad997`; full text: history, row 632 |
+
+### Row 636
+
+its citations written R-N by rewrite-row-citations.py
+
+| 636 | `AnyList`'s `\|\|`, `addLeft`, `addRight` and the list comprehension's unwrap read their argument as a list or a covariant collection of an unknown … | FIXED | design limit (library) | silent | `ProjectFortress/compiler_tests/OpenTypeChecker.test` | climb batch 10 rung N | fixed `24db899fa`; climb batch 17 rung A (b6cb13000 and c6adc85f1 on its branch): the clause made live (opened at a call by the checker, bound at load by walk), with `AnyList`'s `addLeft`, `addRight` and the comprehension's unwrap respelled; the distance's `List.fss:88`, `:89`, `:90` and `:179` are gone (49 to 45 on the rung's tree); walk's element types are unchanged (`AnyListElementTypeWalk`).; full text: history, row 636 |
+
+### Row 645
+
+its citations written R-N by rewrite-row-citations.py
+
+| 645 | under walk, an empty reduction with a generator clause list and no static argument, the value of a function declared with a type other than `ZZ32`, takes `ZZ32`'s identity: `emptyRSum(n: ZZ32): RR64 = SUM[j <- 0#n] (j / 2.0)` gives `0 : Int` at `n = 0`, not `RR64`'s `0.0` | FIXED | implementation gap (walk) | `basic/expressions/reductions.tex`, "Summations and Other Reduction Expressions" | `ProjectFortress/tests/UnwrittenEmptyFloatSumWalk.fss` | climb batch 11 rung W | fixed `20474c144`; climb batch 15 rung B (branch 5dad832f3, way 7): the declared `RR64` instantiates `SUM` at `RR64`. `XXXUnwrittenEmptyFloatSumWalk` promoted to `UnwrittenEmptyFloatSumWalk`. Without a declared type the empty reduction still takes `ZZ32`'s identity: row 716; full text: history, row 645 |
+
+### Row 654
+
+its citations written R-N by rewrite-row-citations.py
+
+| 654 | `FullRange.narrowToRange(other: OpenRange[\I\])` declares `FullRange[\I\]` and answers `self INTERSECTION other`, which the one library types … | FIXED | library bug (library) | silent | `ProjectFortress/tests/RangeNarrowKinds.fss` | climb batch 11 rung L | fixed `abe8b0342`; a full range narrowed to an open one at rank 1 to 3 (climb batch 12 rung R); full text: history, row 654 |
+
+### Row 655
+
+its citations written R-N by rewrite-row-citations.py
+
+| 655 | `checkSelection`, the bounds check behind `narrowToRange`, compares its ranges' bounds with `>` and `<` on the index type `I`, which declares neither, … | FIXED | library bug (library) | silent | `ProjectFortress/tests/RangeNarrowKinds.fss` | climb batch 11 rung L | fixed `abe8b0342`; each moved body at rank 1 to 3 (climb batch 12 rung R); full text: history, row 655 |
+
+### Row 656
+
+its citations written R-N by rewrite-row-citations.py
+
+| 656 | `TrivialOpenRange`'s `truncL`, `truncR`, `every`, `imposeStride` and `atMost` apply `#`, `:` and `::` to an `Any` and declare ranges over `Any`, which … | FIXED | design limit (library) | silent | `ProjectFortress/tests/TrivialOpenRangeTruncLStop.test` | climb batch 11 rung L | fixed `abe8b0342`; under Q49's default way (a), fail bodies; the four sibling stop tests gate it too (climb batch 12 rung R); full text: history, row 656 |
+
+### Row 657
+
+its citations written R-N by rewrite-row-citations.py
+
+| 657 | `narrowToRange` of a range of rank 2 or 3 checks the other range's bounds in lexicographic order, so `((0,0):(9,9)).narrowToRange((2,-1):(5,5))` … | FIXED | library bug (library) | silent | `ProjectFortress/tests/RangeKindBodies.fss` | climb batch 11 rung L | fixed `abe8b0342`; under Q50, corner by corner with PCMP; ArrayRangeCornerBounds gates it at the arrays' range subscripts and subarrays (climb batch 12 rung R); full text: history, row 657 |
+
+### Row 661
+
+its citations written R-N by rewrite-row-citations.py
+
+| 661 | against the one library a strided range `a:b:c` is declared `Range[\ZZ32\]`, which is no generator, so the compiled checker refuses `seq(a:b:c)` where walk runs it: 'Could not check call to function seq ... not applicable to an argument of type Range[\ZZ32\]' | NEGATIVE-VERIFIED | library gap vs spec (library) | `basic/expressions/ranges.tex`, "Ranges" | none | climb batch 12 rung S | siblings: 514. `opr :[\I\](r: Range[\I\], stride:I): Range[\I\]` (`Library/FortressLibrary.fsi:2421` at c124c6b65), under the team's comment that a `FullRange` form "doesn't obey the subtyping rule"; `Range` extends no `Generator` (`:2189`), while walk builds a strided full range, which `RangeInternals` gives `seq`. Measured at `SUFFIX_SUM` (`explorations/compile-ladder/gate/distance-sites.tsv` at f9d3ec826), now written over `seq((0 # (\|x\| - 1)).reverse)` (`Library/FortressLibrary.fss:4944`); `Library/Shuffle.fss:23` writes one outside the distance's units. No program compiles against the one library yet. Workaround, for stride -1: `seq((0 # n).reverse)`. |
+
+### Row 662
+
+its citations written R-N by rewrite-row-citations.py
+
+| 662 | under walk, `Set`'s `BIG UNION` and `BIG INTERSECTION` with a generator clause list and no static argument stop at their first element: `R` is left … | FIXED | implementation gap (walk) | `basic/expressions/reductions.tex`, "Summations and Other Reduction Expressions" | `ProjectFortress/tests/UnwrittenSetBigOperatorsWalk.fss` | climb batch 12 probe P2 and rung G | fixed `20474c144`; climb batch 15 rung B (branch 5dad832f3): `BIG UNION` and `BIG INTERSECTION` are instantiated at their elements' join, `R = ZZ32`. `XXXUnwrittenSetBigOperatorsWalk` promoted to `UnwrittenSetBigOperatorsWalk`. With no element `R` stays open (`EmptySet[\OPEN\]`); full text: history, row 662 |
+
+### Row 663
+
+its citations written R-N by rewrite-row-citations.py
+
+| 663 | under walk, a tuple of values is not below a tuple type over a self-bounded type parameter that nothing fixed when overloads are compared: in a `Holder[\OPEN\]`, `pick((1, 2))` runs `pick(x: Any)` beside `pick(x: (T,T))`, while a lone `one(x: (T,T))` runs | CONTESTED | implementation gap (walk) | silent | `ProjectFortress/tests/OpenTupleDispatchWalk.fss` | climb batch 12 rung G's skeptic | siblings: 825. Unsettled: the `revival-inference` callout of `basic/inference.tex` says the open parameter admits every value where walk checks a value against that type, and nothing of a tuple or generic type that holds it; F-143 records the rule. The library holds no such pair: `AssociativeReduction`'s abstract `simpleJoin` is typed at `R` (F-144). A probe measured it with methods: `sj(a: (T,T), b: (T,T))` beside an inherited abstract `sj(a: Any, b: Any): Any` is not chosen for two pairs (`compile-ladder/rung-walk-open-param/REPORT.md`, section 5). Workaround: write the static argument. |
+
+### Row 674
+
+its citations written R-N by rewrite-row-citations.py
+
+| 674 | the api's advice for an `Indexed`'s range subscript, `(bounds())[r]` "to narrow and bounds check the range r", reads `r` as positions from 0: with … | FIXED | library bug (library) | silent | none | climb batch 13 rung G's skeptic | fixed `b465ba04a`; a comment: its advice now reads self.bounds.narrowToRange(r); full text: history, row 674 |
+
+### Row 703
+
+its citations written R-N by rewrite-row-citations.py
+
+| 703 | under walk, `__bigOperator`'s local `body` cannot take its parameter's type `I`, as the compiled checker asks of the untyped `body(i)` (the count's … | FIXED | implementation gap (walk) | `basic/expressions/comprehensions.tex`, "Comprehensions" | `ProjectFortress/tests/UnwrittenListMapComprehensionWalk.fss` | climb batch 14 rung L | fixed `20474c144`; climb batch 15 rung B (branch 5dad832f3), P-48 by the coordinator's call, the walk probe's way 6 + 7: `body(i: I): L` at `Library/FortressLibrary.fss:1314`; walk instantiates an unwritten clause form's big operator by its declared type, its elements' join or its bound, so no element meets `BottomType`. The test is green on the base, red on the base's walk with only the line typed ('body param 1 (i:BOTTOM)'), green after; full text: history, row 703 |
+
+### Row 716
+
+its citations written R-N by rewrite-row-citations.py
+
+| 716 | under walk, an empty reduction or comprehension with no static argument, whose value no declared type directs, is instantiated at its big operator's bound: `e = SUM[j <- 0#0] (j / 2.0)` is `0 : Int`, not `RR64`'s `0.0`, and `<\| 2 k \| k <- 0#0 \|>` is a `List[\Any\]`, not a `List[\ZZ32\]` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/reductions.tex`, "Summations and Other Reduction Expressions" | `ProjectFortress/tests/XXXUnwrittenEmptyFloatSumUntypedWalk.fss` | climb batch 15 rung B | siblings: 731, 825. With no declared type and no element, `SUM`'s F-bounded `T` stays open (F-143) and `additiveIdentity`'s typecase takes its first clause, `() -> ZZ32` (`Library/FortressLibrary.fss:3395` at c124c6b65); a list comprehension's `T` takes its bound `Any`. The desugaring by the type `N` gives `SUM[\RR64\]` and `BIG <\|[\ZZ32\]\|>`; walk has no static type for `N` there. `UnwrittenComprehensionElementsWalk` pins the list half, `List[\Any\]`, as walk's answer. Workaround: write the static argument, or declare the value's type. |
+
+### Row 718
+
+its citations written R-N by rewrite-row-citations.py
+
+| 718 | under walk, a reduction with no static argument over a user big operator whose declared result is its own trait, not `BigReduction`, `Comprehension` … | FIXED | implementation gap (walk) | `basic/expressions/reductions.tex`, "Summations and Other Reduction Expressions" | `ProjectFortress/tests/UserBigOperatorResultTraitWalk.fss` | climb batch 15 rung B's skeptic | fixed `9879d4386`; climb batch 16 rung W (branch `0be28a5a6`): resultArgOf reads the BigReduction, Comprehension or BigOperator a declared result extends, its static arguments substituted; XXXUserBigOperatorResultTraitWalk promoted to UserBigOperatorResultTraitWalk; full text: history, row 718 |
+
+### Row 719
+
+its citations written R-N by rewrite-row-citations.py
+
+| 719 | under walk, a comprehension over a long sequential generator overflows the stack at the suites' 32 MB: `<\| i MOD 7 \| i <- seq(0#50000) \|>` dies with `StackOverflowError` | NEGATIVE-VERIFIED | library bug (library) | `basic/expressions/comprehensions.tex`, "Comprehensions" | none | climb batch 15 rung B's skeptic | siblings: 20. `JAVA_FLAGS='-Xmx768m -Xss32m' bin/fortress` on a program with `ys = <\| i MOD 7 \| i <- seq(0#50000) \|>` prints 'Caused by: java.lang.StackOverflowError' at ee1aa1a95. By reading: the sequential range joins left to right (`Library/RangeInternals.fss:1357-1367`), so `CVReduction`'s join, `APPCOV` (`Library/CovariantCollection.fss:146-149`), builds a chain of `Append` nodes as deep as the list, which `cata` and `dirtyIAF` then recurse down (`:138-143`). A sum over the same generator runs (`UnwrittenSequentialReductionWalk`). Workaround: the parallel generator `0#50000`. |
+
+### Row 824
+
+its citations written R-N by rewrite-row-citations.py
+
+| 824 | under walk, a pure list's range subscript at a stride other than 1 answers a list of its elements' run-time types: for `l = <\|[\Shape\] Circle, … | FIXED | library bug (library) | `basic/expressions/comprehensions.tex`, "Comprehensions" | `ProjectFortress/tests/PureListStridedSubscriptObjectsWalk.fss` | climb batch 22 rung R | fixed `b465ba04a`; full text: history, row 824 |
+
+### Row 1008
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1008 | under walk, a reduction that writes no static argument is not instantiated by the declared type of a method's return, a field, a top-level variable or an assigned variable, as the checker instantiates it: `meth(): RR64 = SUM[j <- 0#4] huge(j)` over `ZZ32` elements of 2^30 raises `IntegerOverflow` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/reductions.tex`, "Summations and Other Reduction Expressions" | `ProjectFortress/tests/XXXReductionDeclaredTypeMethodWalk.fss` | climb batch 32 rung C | siblings: 716, 717. Walk reads a declared type only at a local variable and a top-level or local function's return type (F-228), where the sum gives 4.294967296E9; elsewhere it sums at its elements' join, `ZZ32`, and converts after. The checker gives the reduction its expected type in each of these places and sums in `RR64` (`reductionApplication`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:634` at e5c519a425). A call's argument is summed in the body's type on both. Under walk a getter, a field and an assignment overflow too, and a top-level variable stops the load. Workaround: write `SUM[\RR64\]`. |
+
+### Row 49
+
+its citations written R-N by rewrite-row-citations.py
+
+| 49 | an array literal with no declared type is not built into an array under walk: an untyped binding fails with `Can't infer element type for array construction`, and a literal in argument position is passed on as a paste, an `IUOTuple` never built into an array | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/expressions/aggregate.tex`, "Array Expressions" | `ProjectFortress/tests/XXXArrayLiteralArgRungC.fss` | ours, run-c3, climb batch 3 rung C | siblings: 104, 142. `LHSEvaluator.forLValue` builds the array only from a declared type; with none it reports the error, the join of the element types left as a comment (`LHSEvaluator.java:140-145`, at c124c6b65). `Evaluator.forArrayElements` returns the paste, an `IUOTuple` (`Evaluator.java:854-861`), so `3 - [1 2]` fails dispatch with `(1,2): (ZZ32,ZZ32)`. `RR64` elements fail as a user type's do. The specification types the literal `Arrayk[\T, 0, n0, …, 0, nk-1\]` (`Array1` to `Array3` in the library), `T` the union of the element types. Workaround: a literal-sized type, `x: ZZ32[2] = [1 2]` or `sc: Vector[\RR64,3\] = [1.0 2.0 3.0]`. full text: history, row 49 |
+
+### Row 51
+
+its citations written R-N by rewrite-row-citations.py
+
+| 51 | the diagonal factory `matrix[\T,n,m\](v)` writes a literal integer `0` off the diagonal | DUPLICATE | library bug (library) | silent on a numeral's relation to the integer types (`Specification/basic/expressions/literals.tex`, "Literals", in a note) | none | ours | duplicate of row 437. Probe `explorations/libvector-probes/p14_value_matrix.fss`, in the parent of `e879b6a44`. full text: history, row 51 |
+
+### Row 54
+
+its citations written R-N by rewrite-row-citations.py
+
+| 54 | slices and views (`v[4:7]`, `m[1,:]`, `m[:,j]`, `m[(a,b)#(c,d)]`) are zero-copy views but extend `Array1`/`Array2`, never `Vector`/`Matrix`, so no vector or matrix operator applies to them | NEGATIVE-VERIFIED | design limit (library) | `Specification-1.0-frozen/basic/expressions/ranges.tex:18-19, 78-80`, "Ranges" | none | ours | The views are `__SimpleSubArray1` (`Library/FortressLibrary.fss:2506`), `SubArray2` (`:2811`), `Col` and `Row` (`:2833`, `:2844`), each extending only `Array1` or `Array2`. The probe printed `row is NOT an AnyVector`; row 226 shows the same at runtime sizes. Workarounds: `.copy()` (allocates), or a user view object extending `Vector` (row 55). Probe `explorations/matrix-ad-probes/p03.fss`, in the parent of `e879b6a44`. |
+
+### Row 55
+
+its citations written R-N by rewrite-row-citations.py
+
+| 55 | a ~6-line user object extending `Vector[\RR64,k\]` keeps both the zero-copy view and the vector algebra, legally, since `Vector` has no `comprises` clause | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/traits.tex:231-235`, "Trait Declarations" | none | ours | Output: `VecView IS an AnyVector`; `s DOT s = 126.0`; writes reach the base. The claim holds under the 2012 reading of `comprises` (`Specification/basic/traits.tex`, "Trait Declarations"): a trait with no clause still admits any extender. Probe `explorations/matrix-ad-probes/p13.fss`, in the parent of `e879b6a44`. full text: history, row 55 |
+
+### Row 56
+
+its citations written R-N by rewrite-row-citations.py
+
+| 56 | pair-of-ranges (`m[r0,r1]`) and mixed index-and-range (`m[i,r]`, `m[r,j]`) subscripts on a matrix are shipped commented out, so these reads fail dispatch | NEGATIVE-VERIFIED | implementation gap (library) | `Specification-1.0-frozen/basic/expressions/ranges.tex:18-19`, "Ranges" | none | ours | siblings: 169. `Failed to find any matching overload, args = (1: ZZ32, CompactFullParScalarRange…)`. The dead code is in `Array2` (`Library/FortressLibrary.fss:2653`): `:2701-2717` (the pair-of-ranges block) and `:2720-2722`, `:2724-2726` (the two mixed forms); `m[:, j]` and `m[i, :]` are live (`:2719`, `:2723`). These are reads; the assignment side is row 169. Workaround: a user subscript operator such as `opr [_: TrivialOpenRange, c: Range[\ZZ32\]]` (row 110). Probe `explorations/matrix-ad-probes/p03.fss`, in the parent of `e879b6a44`. full text: history, row 56 |
+
+### Row 57
+
+its citations written R-N by rewrite-row-citations.py
+
+| 57 | runtime-sized shapes need no `nat` gymnastics: `array[\T\](n)` / `array[\T\](n,m)` yield objects that dispatch as `Vector`/`Matrix` | POSITIVE-VERIFIED | — | `Specification/basic/trait-parameters.tex`, "Nat and Int Parameters" | none | ours | Cost: the static type is `Array[\RR64,ZZ32\]` and must be spelled out everywhere, because `type` aliases are unimplemented (row 18). Second probe: `explorations/libvector-probes/p22_runtime_sized.fss`. Probe `explorations/matrix-ad-probes/p07.fss`, in the parent of `e879b6a44`. |
+
+### Row 104
+
+its citations written R-N by rewrite-row-citations.py
+
+| 104 | an array literal assigned to a variable declared with a runtime-sized type (`Array[\RR64,ZZ32\]`, `Array[\RR64,(ZZ32,ZZ32)\]`) evaluates without error and leaves the variable **unbound** | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/expressions/aggregate.tex`, "Array Expressions" | none | run-b | siblings: 49, 142. The statement after the declaration prints, then the first *use* gives `undefined variable [w]`. `LHSEvaluator.forLValue`'s `if`-chain (`LHSEvaluator.java:178-202`) has no arm for `Array[\E,I\]` and stores nothing. `explorations/gap-ledger-probes/g19.fss` shows it swallowing even a paste that succeeds with a literal-sized type (row 107). Workaround: a literal size (`Vector[\RR64,2\]`, `RR64[2]`, `Array1[\RR64,0,2\]`) or `array[\RR64\](n).fill(…)`. Other probe: `explorations/run-b/probes/c02e_pasting_variants.fss`. Probe `explorations/run-b/probes/c02f_silent_unbound.fss`, in the parent of `ed6dafb52`. |
+
+### Row 106
+
+its citations written R-N by rewrite-row-citations.py
+
+| 106 | a paste whose block grid has a single row **or** a single column of matrix elements always fails the extent check: `[ A B ]`, `[ A ; B ]`, `[ h1 h2 h3 h4 ]`, square blocks included | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/expressions/aggregate.tex`, "Array Expressions" | none | run-b, run-b2, run-c3 | siblings: 107. `Element at [0] has extent 2 along axis 1 but an earlier element has length 0`. `IUOTuple.finish` fills `extents` with `-1` for no constraint (`IUOTuple.java:116-122`, at c124c6b65) but leaves `extentSums` at zero (`:113`); an axis outside `extents.length` takes the `extentSums` branch (`:199-205`), whose `current < 0` guard never fires. `[a b c]` of three matrices fails alike, untyped or `Array[\Any,ZZ32\]`. Workaround: `tabulate` over an index map; for matrices, `array[\Any\](n)` with puts or varargs (row 130). Probes `explorations/run-b2/probes/g1d_paste1.fss` and `explorations/run-b2/probes/g1d_hcat.fss`, in the parent of `22ea0cd90`. full text: history, row 106 |
+
+### Row 107
+
+its citations written R-N by rewrite-row-citations.py
+
+| 107 | a two-dimensional grid of non-square blocks pastes into an uncaught Java `ArrayIndexOutOfBoundsException`, while the same grid of **square** blocks pastes correctly | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/expressions/aggregate.tex`, "Array Expressions" | none | run-b2 | siblings: 106. The square half works: `[ a b ; c d ]` of 2×2 blocks gives the right 4×4 matrix (`explorations/run-b2/probes/g1d_paste4.fss`); with 3×4 blocks, `java.lang.ArrayIndexOutOfBoundsException` from `AtomicArray.get`, with no Fortress-level diagnostic. `IndexedArrayWrapper` swaps the first two indices on every access (`IndexedArrayWrapper.java:54` and `:79`, both commented `This "fixes" the row-column confusion in pasted arrays`), so a block is read transposed: the swap cancels for square blocks and runs off the end otherwise. Probe `explorations/run-b2/probes/g1d_paste3.fss`, in the parent of `22ea0cd90`. |
+
+### Row 108
+
+its citations written R-N by rewrite-row-citations.py
+
+| 108 | matrix unpasting is not implemented, in either spelling | NEGATIVE-VERIFIED | design limit (parser) | `Specification/basic/matrix-unpasting.tex`, "Matrix Unpasting" | none | run-b, run-b2 | `Matrix unpasting is not yet implemented.` (`ProjectFortress/src/com/sun/fortress/parser/LocalDecl.rats:241`) for `[ q1 q2 q3 q4 ] = Q` and for the extent-annotated `[ A[2 BY 2] B[2 BY 2] ; C[2 BY 2] D[2 BY 2] ] = Q`. The specification's own note (`Matrix unpasting is not yet supported.`) makes it a design limit, as for row 26. Workaround: build each block with `tabulate` (or `fill`) over an index map, as `explorations/run-b2/probes/g1d_hcat.fss` does. Probes `explorations/run-b/probes/c02_pasting.fss`, in the parent of `ed6dafb52`, and `explorations/run-b2/probes/g1d_unpaste1.fss`, `explorations/run-b2/probes/g1d_unpaste2.fss`, in the parent of `22ea0cd90`. full text: history, row 108 |
+
+### Row 109
+
+its citations written R-N by rewrite-row-citations.py
+
+| 109 | `Matrix` has no elementwise product, though `Vector` has `pmul` | FIXED | library gap vs spec (library) | silent | `ProjectFortress/tests/VectorMatrixCastsWalk.fss` | run-b | fixed `b465ba04a`; full text: history, row 109 |
+
+### Row 110
+
+its citations written R-N by rewrite-row-citations.py
+
+| 110 | a user object may declare `opr [_: TrivialOpenRange, c: Range[\ZZ32\]]` and be called as `Q[:, c]`, with `c.lower`, `c.upper` and `\|c\|` giving the bounds | POSITIVE-VERIFIED | — | `Specification/advanced/subscripting.tex`, "Subscripting Operator Method Declarations" | none | run-b | Output: `(2) Q[:, 1#2] = columns [1,2]`; `(4) range 2#3: lower 2  upper 4  \|c\| = 3`. It is the column-block spelling the shipped library does not provide (row 56). `c.lower` is reached by dynamic lookup; the declared `Range[\ZZ32\]` does not provide it. Probe `explorations/run-b/probes/c16_model_spellings.fss`, cases (2) and (4), in the parent of `ed6dafb52`. |
+
+### Row 142
+
+its citations written R-N by rewrite-row-citations.py
+
+| 142 | a typed array literal as a **top-level** declaration is bound as a tuple: `shp: Vector[\ZZ32,9\] = [27 16 27 …]` fails with `Type mismatch binding … | FIXED | implementation gap (walk) | `Specification/basic/expressions/aggregate.tex`, "Array Expressions"; `Specification/basic/variables.tex`, "Top-Level Variable Declarations" | `ProjectFortress/tests/TopLevelArrayLiteral.fss` | run-c | fixed `d58333512`; full text: history, row 142 |
+
+### Row 150
+
+its citations written R-N by rewrite-row-citations.py
+
+| 150 | a six-line object extending `Matrix[\RR64,r,c\]` over a slice of a `Vector`, its shape from `reflect(rows)`/`reflect(cols)` through a hoisted generic, is a full `Matrix`: the product in both spellings, `.t()`, `+`, scaling, `map`, `ivmap`, and writes reach the vector | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/traits.tex:231-235`, "Trait Declarations" | none | run-c | The hoisted generic is the library's own idiom (`Library/FortressLibrary.fss:2114-2126`). `a DOT b` and `a b` agree (`28.0 31.0 / 100.0 112.0`), `.t()` and the user `^T` of row 149 agree, `p[5] after a[1,2] := 55.0 : 55.0` shows the write reaching the vector, and `Block`, a sub-block view, writes through two levels. Row 55 at rank 2 and runtime shapes. Needs `import NatReflect.{...}` for `N[\n\]` (`N is undefined.` otherwise). `-` and `assign` are exercised by `explorations/run-c/src/MicroGptFlat.fss` (row 152), whose every parameter access and gradient write goes through such a view. Probe `explorations/run-c/probes/p01_views.fss`, in the parent of `4ebf80aec`. full text: history, row 150 |
+
+### Row 169
+
+its citations written R-N by rewrite-row-citations.py
+
+| 169 | a rank-2 indexed assignment takes two scalar indices only: `out[i, 0#cols] := y`, a vector into a row, fails with `Failed to find any matching overload, args = (__DefaultVector[\RR64,3\],1: ZZ32,CompactFullParScalarRange[\ZZ32\])` | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification/basic/expressions/ranges.tex`, "Ranges" | none | run-c3 | siblings: 56. The candidates the message lists are all `_[_]:=` methods (`Library/FortressLibrary.fss:2127`, `:2226`, `:2228`, `:2689`, in an order that varies between runs); none takes an index and a range. The commented-out blocks of row 56 (`:2701-2717`, `:2720-2722`, `:2724-2726`) declare reads only, so restoring them would not give this assignment. Workaround: a row view and `assign`, `Row(out, i).assign(y)` (row 170). Probe `explorations/run-c3/probes/lift_c3.fss`, in the parent of `a0a0c7c99`. full text: history, row 169 |
+
+### Row 170
+
+its citations written R-N by rewrite-row-citations.py
+
+| 170 | a vector is written into row *i* of a matrix by `Row(out, i).assign(y)`, and a matrix into a view of a flat vector by `view(g, i).assign(m)`: `assign` goes through the view's `put`, so the write reaches the base | POSITIVE-VERIFIED | — | silent | `explorations/run-c3/src/MicroGptFlat.fss:44-48` | run-c3 | `assign(v:T):T = do for i <- zeroIndices() do put(i,v.get(i)) end`, in `trait StandardMutableArrayType` (`Library/FortressLibrary.fss:2173-2178`). Output `(c2) [0#4,0#3]` with row 1 `1.0 2.0 3.0` and every other row zero: `Row[\4,3\](out, 1).assign(y)` wrote the vector into the row. The user view objects of row 150 inherit `assign`, which makes a row lift and the nine-block gradient flattener `flat` writable without any range subscript (row 169). Probe `explorations/run-c3/probes/lift_c2.fss`, in the parent of `a0a0c7c99`. full text: history, row 170 |
+
+### Row 199
+
+its citations written R-N by rewrite-row-citations.py
+
+| 199 | an APL library on a flat `RR64` carrier cannot hold a nested array: the retired first library's `AplArr` holds `RR64` elements, so a boxed element needs a new representation and every library function written again against it | NEGATIVE-BOUNDED | design limit (library) | silent | none | apl rung 2 | siblings: 219. Measured on `explorations/apl/v1/base` at `0ff5eae27~1`; the current `explorations/apl/base/AplCore.fss` has no `AplArr`, and its nested arrays meet row 219's wall instead. A trait with number and box variants over a parallel carrier gives the book's framed display (Ex 9's frame exactly, Ex 34 `(⊂1 1)⊃m` → `5 6 8`, Ex 35 `⊃m` → `1 2 3`). The price: 1 trait + 2 variants + 1 carrier replace 1 carrier, and all 65 functions of the retired `AplCore.fss` retyped, so the 13 nested examples stay SKIP in that commit's `explorations/apl/v1/rung-2/Rung2.out`. Probe `explorations/apl/v1-probes/p15_box.fss`, in the parent of `1ee3b0bc5`. full text: history, row 199 |
+
+### Row 224
+
+its citations written R-N by rewrite-row-citations.py
+
+| 224 | an array passed as a `Vector` or `Matrix` parameter is mutable through it: `v.put(i,x)` and `m.put((i,j),x)` reach the caller's array, so APL's indexed and selective assignment are in-place puts, with no cell, copy or rebinding | POSITIVE-VERIFIED | — | silent | `explorations/apl/rung-2/s01_ix.fss` | apl rung 2 | `Array[\E,I\]` has `put` and `opr[i]:=` (`Library/FortressLibrary.fsi:1459-1461`), and `Vector` extends `Array1` (`:1602-1603`). `v[3] ← ¯1` expands to `aplIxPut1(v, 3, ¯1)` and the lambda parameter keeps its binding, which removes rung 2b's `AplCell` and v1's `aplSet`/`aplGet`. Narrows rows 206 and 207: the host's one binding form is enough for APL's variables as long as the values are mutable. The paper the APL design follows is silent: it has no mutable state. Output: `s01_ix.out` (a), `s02_lib.out`, `Rung2.out` (Ex 5, 37b, 38, X3-X5), in the parent of `1ee3b0bc5`. full text: history, row 224 |
+
+### Row 226
+
+its citations written R-N by rewrite-row-citations.py
+
+| 226 | a 6-line row view `object AplRow[\nat r, nat c\](base: Matrix[\RR64,r,c\], i: ZZ32) extends Vector[\RR64,c\]` over a runtime-built matrix is an `AnyVector`, keeping the vector algebra the library's own `m[1,:]` loses | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/traits.tex:231-235`, "Trait Declarations" | `explorations/apl/rung-2/s01_ix.fss` | apl rung 2 | The library half is row 54 at runtime sizes: `m[1,:] = [0#3][ 3.0 99.0 5.0 ]` / `m[1,:] is NOT an AnyVector` against `RowView IS an AnyVector` (cases (c), (d)). Row 55 at runtime sizes. `+/m[1;]` and `+/1⌷m` are the shipped `SUM` over a zero-copy row (`Rung2.out` X10, X11), and `m[1;] ← 7 7 7` writes through. Views: `AplRow`, `AplCol`, `aplIxRow`, `aplSquad1` in `explorations/apl/base/AplCore.fss`. Cost: the view aliases where APL copies: after `w ← m[1;]` and `m[1;1] ← 99`, `w` reads `3 99 5` (`explorations/apl/rung-2/s08_alias.fss`), and a vector index, which must copy, then disagrees with it. Outputs in the parent of `1ee3b0bc5`. full text: history, row 226 |
+
+### Row 246
+
+its citations written R-N by rewrite-row-citations.py
+
+| 246 | rank 3 is a full member of the rank dispatch family as `Array3[\RR64,0,a,0,b,0,c\]`, and a plane, a row and the `1 0 2` axis order are six-line view objects, the plane a real `Matrix` that the rank-2 overloads accept | POSITIVE-VERIFIED | — | silent | `explorations/apl/rung-4/u08_plane.fss` | apl rung 4 | There is no rank-3 analogue of `Vector`/`Matrix` (row 292): `array1` and `array2` route numeric elements to `vector`/`matrix` (`Library/FortressLibrary.fss:2442-2447`, `:2802-2807`), `array3` does not (`:3023-3024`); `Rank3` at `:1797`. The rank-3 half of APL rung 4 (display, `≢ ⍴ , ⊃`, reshape, `1 0 2⍉`, elementwise arithmetic, the six comparisons) is 39 declarations over three zips plus `AplPlane`, `AplRow3`, `AplPerm102` (`explorations/apl/base/AplCore.fss`). A view object may not name a parameter after a supertrait method: `t` collides with `Matrix.t()` (row 147). Outputs `u07_rank3.out`, `u08_plane.out`, in the parent of `1ee3b0bc5`. full text: history, row 246 |
+
+### Row 247
+
+its citations written R-N by rewrite-row-citations.py
+
+| 247 | the library's `array3[\T,s0,s1,s2\](f)` declares its function argument as `(ZZ32,ZZ32)->T`, a two-argument function for a three-dimensional fill | FIXED | library bug (library) | `Specification/advanced/parallelism-locality/arrays-distributed.tex`, "Distributed Arrays" | `ProjectFortress/tests/TabulateRungA.fss` | apl rung 4 | fixed f3b62bc83 (climb batch 7, rung A); full text: history, row 247 |
+
+### Row 254
+
+its citations written R-N by rewrite-row-citations.py
+
+| 254 | a mismatched `DOT` product on runtime-built arrays fails as `Failed to find any matching overload`, a `ProgramError` no `catch` clause takes, though the shipped `opr DOT` is APL's inner product in all four rank pairs | NEGATIVE-VERIFIED | implementation gap (walk) | silent | none | apl rung 6 | The forms share their size parameters, so mismatched sizes match none: `Library/FortressLibrary.fsi:1686-1701` (vector), `:1786-1812` (matrix), `Vector.dot` at `:1653`. At c124c6b65, bin/fortress walk T254.fss, `m DOT n` of two `matrix[\RR64,2,3\](1.0)` inside `try ... catch e Exception`, stops with 'Failed to find any matching overload, args = (__DefaultMatrix[\RR64,2,3\],__DefaultMatrix[\RR64,2,3\])', exit 1, and prints neither `caught:` nor `after`. Workaround: a `requires` contract above the `DOT`, which is catchable, as `aplMatMul` does (`explorations/apl/base/AplCore.fss:2216-2232`). Sharpens row 249; `DOT`'s cost is row 256. full text: history, row 254 |
+
+### Row 281
+
+its citations written R-N by rewrite-row-citations.py
+
+| 281 | a complete APL array library (dynamic shape, eleven primitives including a user `BIG` reduction) runs on the walk interpreter as one ordinary component | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/expressions/reductions.tex:24-30`, "Summations and Other Reduction Expressions"; `Specification-1.0-frozen/basic/lexical-structure.tex:1167-1172`, "Operator Tokens" | none | apl feasibility | 130 lines: `value object AplArr(shape: List[\ZZ32\], data: List[\RR64\])` with `IOTA`, monadic and dyadic `RHO`, `+ - × ÷ MAX MIN` elementwise with scalar extension, `⊖`, `^T`, `∘` outer product, `opr BIG APLUS` and `PLUSRED` (`+/`); `PLUSRED IOTA 5` = `15.0`. Display is free: `BIG \|\|\|` per row and `BIG //` per matrix (`Library/FortressLibrary.fss:3513-3528`; row 192). Glyphs not in the host table become operator words (row 7); `⌈ ⌊` cannot be used (row 280). Strand notation cannot be bought: juxtaposed numerals multiply and `opr juxtaposition` cannot be declared for `RR64` (row 282). Probe `explorations/apl-probes/d20_apl.fss`, in the parent of `7c3218956`. full text: history, row 281 |
+
+### Row 292
+
+its citations written R-N by rewrite-row-citations.py
+
+| 292 | rank 3 carries no algebraic trait: `t + t` on two runtime-built rank-3 arrays fails with `Failed to find any matching overload` with no rank-3 candidate, and a rank-3 array is neither an `AnyVector` nor an `AnyMatrix` | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification-1.0-frozen/basic/expressions/aggregate.tex:152-170`, "Array Expressions" | none | run-c4 vocabulary | `Array3` extends `Indexed1`/`Indexed2`/`Indexed3`, `Rank3` and `StandardMutableArrayType`, nothing algebraic, and excludes `AnyAdditiveGroup` (`Library/FortressLibrary.fsi:1824-1834`, whose comment gives the trade); `Vector` and `Matrix` get `+`, `-` and `zero` from `AdditiveGroup`. The specification makes a two-dimensional `Number` array a matrix, and its margin notes ask for two or more dimensions (`aggregate.tex:153`, `:158-161`). Every rank-3 elementwise operator is a user declaration (rows 161, 295). Probes `explorations/run-c4/probes/vocabulary/v01b_rank3plus.fss` and `explorations/run-c4/probes/vocabulary/v01a_libfree.fss`, in the parent of `11bf69c39`. full text: history, row 292 |
+
+### Row 293
+
+its citations written R-N by rewrite-row-citations.py
+
+| 293 | no elementwise `×` reaches `Vector` or `Matrix`, by design: both are declared `excludes { AnyMultiplicativeRing }` because their juxtaposition is the inner product | NEGATIVE-VERIFIED | design limit (library) | `Specification/basic/traits.tex`, "Trait Declarations" | none | run-c4 vocabulary | siblings: 371. Exclusions at `Library/FortressLibrary.fsi:1647`, `:1759`. A carrier extending both `Matrix` and `MultiplicativeRing` is no way out: the compiled checker refuses it, and walk loads it and its inherited `+` fails (row 371). Cause of row 109. Workaround: a top-level `×` (row 161). Probes `explorations/run-c4/probes/vocabulary/v01c_matrix_times.fss`, `explorations/run-c4/probes/vocabulary/v02_ring_excluded.fss` (the carrier), `explorations/run-c4/probes/vocabulary/v02b_ring_juxt.fss`, in the parent of `11bf69c39`. full text: history, row 293 |
+
+### Row 294
+
+its citations written R-N by rewrite-row-citations.py
+
+| 294 | a user carrier extending `Matrix` and a user trait loses its type through the library's algebra: `.t()` and the products return bare library matrices, so a user operator on the carrier fails on a product's result | NEGATIVE-VERIFIED | design limit (library) | silent | none | run-c4 vocabulary | With `replica` overridden to return the carrier, the type survives `map`, `ivmap`, `+` and scalar scaling, but `mul`, `rmul`, `lmul` and `t()` allocate by name, not through `replica`: `mul` begins `res = matrix[\T,s0,s2\]()` (`Library/FortressLibrary.fss:2874-2875`), `rmul`/`lmul` at `:2933-2942`, and `t()` builds a `TransposedMatrix` (`:2943`, `:2955-2971`). Row 161's wrapper alternative quantified: the price is every library operation that allocates, and every value entering from a loader. Workaround: that wrapper. Probe `explorations/run-c4/probes/vocabulary/v03_carrier_shed.fss` (`.out.2` lines 4-5 keep, 6-8 shed), in the parent of `11bf69c39`. full text: history, row 294 |
+
+### Row 437
+
+its citations written R-N by rewrite-row-citations.py
+
+| 437 | **`matrix(v)` is refused under `walk` for an element type with no coercion from `ZZ32` (`NN32`, `NN64`, a user type)**: the off-diagonal numeral `0` … | FIXED | library bug (library) | silent on a numeral's relation to the integer types (`Specification/basic/expressions/literals.tex`, "Literals", in a note) | `ProjectFortress/tests/ArrayElementAlgebra.fss` | climb batch 6 rung F | fixed `749ec523e`; `matrix(v)` writes `v.zero` off the diagonal, the family bounded by `T extends { Number, MultiplicativeRing[\T\] }`, so a user type is outside it; `ArrayElementAlgebra` asserts the zero for `RR32`, `NN32` and `NN64`, and the checker's `OR(IntLiteral,T)` site is off the distance (`explorations/compile-ladder/climb-batch-13b/gate/`); full text: history, row 437 |
+
+### Row 466
+
+its citations written R-N by rewrite-row-citations.py
+
+| 466 | **a second initialization of an array element is silently ignored, and the element keeps its first value**: under walk `a = array[\ZZ32\](2).fill(3); a.fill(4)` leaves `3 3`, and an immutable array's too; so does the compiled `Object[]` store, while the two RR64 stores keep the second | NEGATIVE-VERIFIED | implementation gap (library) | `Specification/advanced/parallelism-locality/arrays-distributed.tex`, "Distributed Arrays" | `ProjectFortress/tests/ArrayInitOnceWalk.fss` | climb batch 7 rung A | `PrimitiveArray.init0` and `PrimImmutableArray.init0` discard the `Boolean` of `init00`, the store's init (`LibraryBuiltin/NativeArray.fss:21-24`, `:31-34` at fe19fdad), since, the team says, validation fails after a failed transaction's init. `AtomicArray.init` and `FortressArrayStore.init` store into an empty element only, also where two compiled transactions init one element: the read of the empty element is recorded, and the later commit aborts (`compiler/runtimeValues/ArrayStoreJUTest.java`). The api says a duplicate signals an error (`Library/FortressLibrary.fsi:1551-1556`). Workaround: `a[i] := v`. full text: history, row 466 |
+
+### Row 664
+
+its citations written R-N by rewrite-row-citations.py
+
+| 664 | the range subscripts of `ImmutableArray1` and `Array1` pass `reflect`'s sizes, typed `NatParam`, to `__subarrayI` and `__subarray`, which take … | FIXED | design limit (library) | silent | `ProjectFortress/compiler_tests/NatOpenChecker.test` | climb batch 12 rung R | fixed `7fd8fddc8`; climb batch 13 rung N (4db778294, 9d323883f): NatReflect's clause restored, and the compiled checker opens a NatParam passed where N[\n\] is expected to the value's own size for that call (fork 3, way 4a); the distance's ten calls of this shape are gone, and Array2's range subscript and shift with them; full text: history, row 664 |
+
+### Row 678
+
+its citations written R-N by rewrite-row-citations.py
+
+| 678 | Array2's row and column extraction passes `self[(b0,i1)#(s0,1)]`, typed by the range subscript's declared `Array[\T,(ZZ32,ZZ32)\]`, to `Col` and … | FIXED | design limit (library) | silent | `ProjectFortress/tests/VectorMatrixCastsWalk.fss` | climb batch 13 rung N | fixed `e487cec2d`; Climb batch 20 rung A (48d809df2), the row's third way: `Col(cast[\Array2[\T,0,s0,0,1\]\](self[(b0,i1)#(s0,1)]))` and `Row(cast[\Array2[\T,0,1,0,s1\]\](self[(i0,b1)#(1,s1)]))` (`Library/FortressLibrary.fss:2707`, `:2711`); the distance's two sites gone on the rung's tree (31 to 11); `VectorMatrixCastsWalk` asserts a matrix's column and row at the eight number types, and at an `Array2` based at (1,1) their type and size; its record folded in 444f37018.; full text: history, row 678 |
+
+### Row 679
+
+its citations written R-N by rewrite-row-citations.py
+
+| 679 | Array2's `offset` answers `oops(...)` in two branches of its `if`, and `oops` is declared `()` though it always fails, so the compiled checker types … | FIXED | library bug (library) | `basic/functions.tex`, "Function Declarations" | `ProjectFortress/tests/Array2SubscriptInBounds.fss` | climb batch 13 rung N | fixed `604d0e23c`; climb batch 14 rung L: Array2's offset in Array1's statement form; the distance stage's site FortressLibrary.fss:2525 is gone; full text: history, row 679 |
+
+### Row 729
+
+its citations written R-N by rewrite-row-citations.py
+
+| 729 | `array1` and `array2` at an element type that is not one of the eight number types, `Number` and `AnyIntegral` among them, give a plain array where the specification makes an array whose elements are a subtype of `Number` a vector or a matrix: `array1[\Number,2\]()` is no `AnyVector` | CONTESTED | library gap vs spec (library) | `basic/expressions/aggregate.tex`, "Array Expressions" | `ProjectFortress/tests/ArrayFactoryAbstractNumber.fss` | climb batch 15 rung L | siblings: 721, 685, 54. Unsettled: the text cannot hold at `Number` under the library's bound `T extends { Number, MultiplicativeRing[\T\] }` on `Vector` and `Matrix` (`Library/FortressLibrary.fsi:1645`, `:1757`; F-151), under which `Vector[\Number,n\]` is not well-formed, and no decision says which gives way (PLAN, L.worker.1). The factories' `typecase` over a witness of their result type builds a vector or a matrix at the eight number types only (`Library/FortressLibrary.fss:2597-2608`, `:2984-2995`); any other element type takes the `else` branch, a plain array. The test pins today's plain array. Views are plain too (row 54). |
+
+### Row 793
+
+its citations written R-N by rewrite-row-citations.py
+
+| 793 | under walk, a column `a[:, j]`, a row `a[i, :]` or a range subscript of an `Array2` based above zero reads the wrong elements: on a 2 by 3 array based … | FIXED | library bug (library) | `basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/tests/Array2SliceAtNonzeroBase.fss` | climb batch 20 rung A | fixed `ff19305cc`; promoted from XXXArray2SliceAtNonzeroBase; full text: history, row 793 |
+
+### Row 794
+
+its citations written R-N by rewrite-row-citations.py
+
+| 794 | under walk, a range subscript or the whole subscript `a[:]` of an `Array3` based above zero reads the wrong elements or raises: on a 2 by 2 by 2 array … | FIXED | library bug (library) | `basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/tests/Array3SliceAtNonzeroBase.fss` | climb batch 20 rung A | fixed `ff19305cc`; promoted from XXXArray3SliceAtNonzeroBase; full text: history, row 794 |
+
+### Row 798
+
+its citations written R-N by rewrite-row-citations.py
+
+| 798 | the library declares no read-only matrix trait: `Array2` extends no `ReadableArray2`, as `Array1` extends `ReadableArray1`, so a read-only matrix such as microGPT's diagonal `Diag` extends the mutable `Matrix` | NEGATIVE-VERIFIED | implementation gap (library) | silent | none | POSITIONS cold read | siblings: 299. At c124c6b65, `Library/FortressLibrary.fsi:1621-1623` has `Array1` extend `ReadableArray1` (`:1575`), and `:1715-1717` has `Array2` extend `Indexed1`, `Indexed2`, `Rank2` and `StandardMutableArrayType` only; `grep -n ReadableArray2 Library/FortressLibrary.fsi` prints nothing. `Diag` is `explorations/run-c4/src/FlatArrays.fss:36`. The immutable-arrays probe sketched another shape, a standalone `ImmutableArray2` (`explorations/perf-probes/immutable-arrays/REPORT.md`, "Decisions", 1). Decided: P-88 wants `ReadableArray2` as a library change, not in the vocabulary. |
+
+### Row 808
+
+its citations written R-N by rewrite-row-citations.py
+
+| 808 | under walk, a range subscript of a shifted `Array2` reads the wrong elements, where a plain one reads right, and a shift of a slice, column, row or … | FIXED | library bug (library) | `basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/tests/Array2ShiftedSlice.fss` | climb batch 21 rung N | fixed `b465ba04a`; full text: history, row 808 |
+
+### Row 932
+
+its citations written R-N by rewrite-row-citations.py
+
+| 932 | under walk, a subscript out of the bounds of a `PrimitiveArray`, `PrimImmutableArray` or `PrimImmutableRR64Array` ends with Java's `ArrayIndexOutOfBoundsException`, not the library's `FailCalled`: the team's design, not a gap | RETIRED | — | silent | none | climb batch 28 rung A | siblings: 939. By the curator's ruling of 2026-11-30, the native array is the library's performance linchpin: its subscript calls `get` and `put` unchecked (`ProjectFortress/LibraryBuiltin/NativeArray.fss:17`, `:19`, `:29`, `:39`), the library checks bounds above it, and an index out of bounds, which those checks should prevent, gets Java's runtime exception. The check of b465ba04a and its test were removed in a2fdc0b4be. Run at a2fdc0b4be: `a = array[\String\](2).fill("x")`, `println(a[5])` under `bin/fortress`: 'java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 2'. |
+
+### Row 939
+
+its citations written R-N by rewrite-row-citations.py
+
+| 939 | under walk, a subscript outside a 0-based native array, a `PrimitiveArray` or a `PrimImmutableArray` such as `System`'s `args`, ends with Java's out-of-bounds exception, not the library's bounds check: the team's design, not a gap | RETIRED | — | silent | none | climb batch 28 rung S skeptic | siblings: 932. The curator's ruling of 2026-11-30 on row 932 covers it: the native arrays' subscript is unchecked by the team's design (`ProjectFortress/LibraryBuiltin/NativeArray.fss:17`, `:29`), and an index out of bounds gets Java's runtime exception. Run at 157323e51: `args[\|args\|]` under `bin/fortress` with four arguments: 'Array index 4 out of bounds, length=4' in an `InterpreterBug`; row 932 holds the run at a2fdc0b4be. |
+
+### Row 1022
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1022 | under walk an array literal bound in a block to a declared array type of another size is not refused: `a: ZZ32[4] = [27 16 27]` binds an array of … | FIXED | implementation gap (walk) | `Specification/basic/variables.tex`, "Local Variable Declarations"; `Specification/basic/expressions/aggregate.tex`, "Array Expressions" | `ProjectFortress/tests/BlockArrayLiteralSize.fss` | climb batch 32 rung B | fixed `6fdfb985d`; full text: history, row 1022 |
+
+### Row 1024
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1024 | under walk a `var` variable declared in a block with an array type and bound to an array literal is bound immutable: `var t: ZZ32[2] = [5 6]` then `t … | FIXED | implementation gap (walk) | `Specification/basic/variables.tex`, "Local Variable Declarations" | `ProjectFortress/tests/ArrayLiteralLocalVar.fss` | climb batch 32 rung B | fixed `6fdfb985d`; full text: history, row 1024 |
+
+### Row 1025
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1025 | under walk an array literal assigned to a variable of an array type is not built into an array: `t := [7 8]` for `var t: ZZ32[2]` stops with `Type mismatch assigning (7,8): (ZZ32,ZZ32) (type (ZZ32,ZZ32)) to t (type Array1[\ZZ32,0,2\])` | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/expressions/aggregate.tex`, "Array Expressions"; `Specification/basic/expressions/bindings.tex`, "Assignments" | `ProjectFortress/tests/XXXArrayLiteralAssigned.fss` | climb batch 32 rung B | siblings: 49, 104, 142. Only a declaration builds the paste: `LHSEvaluator.forLValue` in a block, the variable's cell and `BuildEnvironments.forVarDecl4` at the top level; an assignment compares the paste with the variable's type. The same at a top-level `var` and at a local one. Workaround: bind the literal to an immutable name of the type and assign the name. |
+
+### Row 1105
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1105 | under walk an array literal inside a tuple bound at a tuple type that names an array type is not built: `t: (ZZ32[2], ZZ32) = ([1 2], 3)`, and `(arr, n): (ZZ32[2], ZZ32) = if flag then ([4 5], 6) else ([7 8], 9) end`, stop at load, 'Type mismatch binding ((1,2),3) ...' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/aggregate.tex`, "Array Expressions" | ProjectFortress/tests/XXXTypedTupleArrayLiteralWalk.fss | climb batch 35 rung W skeptic | siblings: 142. Walk builds an array literal only where it is the whole value at an array type (`interpreter/env/LazilyEvaluatedCell.java:71-74`); `Coercions.coerceTuple` (`interpreter/evaluator/values/Coercions.java:317-334`) converts a tuple element by coercion and finds none for an array literal. The tuple binding over an `if` reaches it since its temporary is declared at the names' types (`interpreter/rewrite/DesugarerVisitor.java:878-893`); a tuple binding whose right side is a tuple expression binds each name alone and builds the array. Workaround: bind the array to a name of its own. |
+
+### Row 1161
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1161 | against the one library `Array2`'s `shift` is declared at the unsized `Array[\T,(ZZ32,ZZ32)\]`, which declares no column or row subscript, so the compiled checker refuses `s[:, 2]` for `s = a.shift((1,1))`, which walk runs | NEGATIVE-BOUNDED | design limit (library) | silent | `ProjectFortress/tests/Array2ShiftedSlice.fss` | climb batch 37 review | siblings: 678, 465. `Library/FortressLibrary.fsi:1868` and the component's `Library/FortressLibrary.fss:2982` both answer `Array[\T,(ZZ32,ZZ32)\]`; `Array2`'s `m[:, j]` and `m[i, :]` are declared on `Array2` only (`.fsi:1865-1866`). The gate's step 7 on `85bb399e6a`, under the one library: 'Array2ShiftedSlice.fss:13:9-15: Could not check method invocation Array[\ZZ32,(ZZ32, ZZ32)\]._[_]'. Walk dispatches on the shifted array's run-time type and passes. Not tried: a sized `shift` result. Workaround: none known. |
+
+### Row 1170
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1170 | compiled against the one library, an array's generic method `map` or `ivmap` called through `Array[\E,I\]`, as `a.map[\RR64\](f)` for `a: Array[\RR64,ZZ32\]` holding a `Vector`, dies, 'AbstractMethodError: Receiver class ...__DefaultVector... does not define ... map' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/method-invocation.tex`, "Dotted Method Invocations" | explorations/compile-ladder/plan-38/probes/defects/ArrayMapThroughArrayType.fss | plan-38 ladder probe | siblings: 1140, 1138, 643. The call names `map` at `Array`'s schema (`Library/FortressLibrary.fsi:1628`), and the vector's class has only its narrowed `map` of `Array1` (`:1776`); the same in a generic body over `I extends Index`, and from a program's `Row3View` below `Vector`. Walk prints 1.5 twice. On a `Vector`-typed receiver `map` dies at row 1138 instead. Every elementwise operator of microGPT's vocabulary (`explorations/run-c4/src/FlatArrays.fss:25-32`) meets it. Workaround: the program's own loop. |
+
+### Row 1171
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1171 | compiled against the one library, `w[i,j]` read on a program's object below `Matrix`, as FlatArrays' `PView`, dies, 'NoSuchMethodError: ...PView⟦12,2,3⟧.\=_\{_\}(FZZ32, FZZ32)'; with the verifier off the library's `Matrix` dies alike, and `m[i,j] :=` at `offset` of a pair | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/method-invocation.tex`, "Dotted Method Invocations" | explorations/compile-ladder/plan-38/probes/ladder/V17bViewSized.fss | plan-38 ladder probe | siblings: 992, 1054. The read calls the subscript at the pair's two elements (F-378) on the object's class, which has no such method; the write reaches `Array2`'s `offset(t1:(ZZ32,ZZ32))` (`Library/FortressLibrary.fsi`, `trait Array2`), which `__DefaultMatrix` lacks at the boxed pair, 'AbstractMethodError ... offset(Tuple⟦FZZ32,FZZ32⟧)', as the rehearsal's W15 (`compile-ladder/plan-31/probes/switch-rehearsal.md`). With the verifier on, the library's matrices stop first at row 1054. Walk prints the elements. Workaround: `m.get((i,j))` and `m.put((i,j), x)`, which run. |
+
+### Row 1173
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1173 | compiled, **a call that opens a value of a `comprises { N[\n\] } where [\nat n\]` trait to its size dies at load**: the code generator writes the checker's opened size name into the call's classes. Cases: the factory `array[\ZZ32\](20000)`, `XXXNatOpenRun`, `size(reflect(t))` | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/basic/trait-parameters.tex`, "Nat and Int Parameters" | explorations/coordinator/experiment-2026-11-30-unskilled-fable/probes/reduction/VecLitC.fss | unskilled-fable experiment | siblings: 25, 305, 867. The checker opens the value to a fresh size `n#k` (`Formula.openedSizeName`, F-270), which the code generator writes as a static argument (at a4bca9f38): `__arr1⟦E,n#75⟧` in `FortressLibrary`'s `array` template (`Library/FortressLibrary.fss:2499-2503`), `size⟦n#3⟧` in `XXXNatOpenRun$Opener`. Where it is read sets the message: 'NoClassDefFoundError: n#75$RTTIc' (one library; rank 2 and a `ZZ32` size alike); a `VerifyError`, `NatParamT` not assignable to `Nt⟦n#3⟧`; 'NumberFormatException: n#1' in `MethodInstantiater`. Test: `compiler_tests/XXXNatOpenRun.test`. Walk runs the factory. full text: history, row 1173 |
+
+### Row 1174
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1174 | the compiled checker refuses a rank-2 subscripted assignment `a[p,q] := v` on the unsized `Array[\E,(ZZ32,ZZ32)\]` that `array[\E\](r, c)` answers, 'Could not check method invocation Array[\ZZ32,(ZZ32, ZZ32)\]._[_]:=', though it accepts the read `a[i,j]` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/bindings.tex`, "Assignments"; `basic/types-vals-vars.tex`, "Tuple Types" | explorations/coordinator/experiment-2026-11-30-unskilled-fable/probes/reduction/RowSumRace32.fss | unskilled-fable experiment | siblings: 1161, 1171. Each candidate takes the index pair as one argument, as '(ZZ32, (ZZ32, ZZ32))->() is not applicable to an argument of type (ZZ32, ZZ32, ZZ32)': the call passes the pair's two elements and the value as three. Seen with `FORTRESS_LIBRARY=one` at ad43998a5, `fortress compile RowSumRace32.fss`, line 8, `a[p,q] := 1000 p + q`. The read `SUM[j <- 0#n] a[i,j]` checks (`RowSumRaceC2.fss` compiles). Walk runs the write. Untried workaround: `a.put((p,q), v)`. |
+
+### Row 134
+
+its citations written R-N by rewrite-row-citations.py
+
+| 134 | `Map.union(f, other)` with a three-argument combining function works, including over matrix-valued maps; bare `UNION` keeps the left value | POSITIVE-VERIFIED | — | silent | none | run-b2 | The overlapping key holds the matrix sum, non-overlapping keys pass through, `\|u\| = 3`. The combiner is `(k: String, a: T, b: T) -> T` (`Library/Map.fsi:66`) — the key is passed and may be ignored. A fold of `union` over a list of maps sums many gradient environments, which is how run-b2 builds a parameter record around row 96. Probe `explorations/run-b2/probes/g1e_union.fss`, in the parent of `22ea0cd90`. |
+
+### Row 135
+
+its citations written R-N by rewrite-row-citations.py
+
+| 135 | `BIG UNION` over a generator of maps fails unless the static arguments are given explicitly | FIXED | implementation gap (walk) | `Specification/basic/expressions/reductions.tex`, "Summations and Other Reduction Expressions" | none | run-b2 | fixed `20474c144`; no gated test asserts a BIG UNION over a generator of maps without static arguments; at c124c6b65 the row's probe explorations/run-b2/probes/g1e_bigunion1.fss (in the parent of 22ea0cd90), with an untyped binding c = BIG UNION[ m <- seq(ss) ] m added, prints typed = {a\|->1, b\|->2, c\|->30} and untyped = the same under walk, exit 0; 20474c144 instantiates an unwritten big operator by its value's declared type, else by its elements' join (by reading, not bisected); full text: history, row 135 |
+
+### Row 136
+
+its citations written R-N by rewrite-row-citations.py
+
+| 136 | a `Map` is a generator of `(key, value)` pairs in `for`, in a list comprehension and in a map comprehension, and `dom` is a functional method on it | POSITIVE-VERIFIED | — | `Specification/basic/expressions/comprehensions.tex`, "Comprehensions" | none | run-b2 | `for (k,v) <- seq(e1) do …`, `<\|[\String\] k \| (k,v) <- e1 \|>` and `{[\String,RR64\] k \|-> v[0,0] \| (k,v) <- e1 }` all work; `dom(bu)` prints `{W,b,c}`. `Map` extends `Generator[\(Key,Val)\]` and declares `dom(self)` (`Library/Map.fsi`). The generator is parallel unless wrapped in `seq` (row 111). Probe `explorations/run-b2/probes/g1e_gen.fss`, in the parent of `22ea0cd90`. |
+
+### Row 137
+
+its citations written R-N by rewrite-row-citations.py
+
+| 137 | a user big operator over maps — `BIG MERGE`, reducing a generator of gradient environments by *summing* overlapping values — can be declared, and works | POSITIVE-VERIFIED | — | `Specification/basic/expressions/reductions.tex`, "Summations and Other Reduction Expressions" | none | run-b2 | `W = 11100.0`, `b = 20200.0`, `c = 3000.0` — the summing reduction `BIG UNION` cannot express, because `UNION` keeps the leftmost value. Built exactly as the library builds `BIG UNION` (`Library/Map.fss:197-201`): a nullary `opr BIG MERGE()` plus a generator-taking one delegating to `__bigOperatorSugar`. Consistent with rows 39-41: the two-declaration form is the one that works. Probe `explorations/run-b2/probes/g1e_bigmerge.fss`, in the parent of `22ea0cd90`. |
+
+### Row 138
+
+its citations written R-N by rewrite-row-citations.py
+
+| 138 | `s.indexOf(c)` on a `String` returns a `Maybe[\ZZ32\]`, and the surrounding idioms (`.holds`, `.get`, `getDefault`, `if i <- …`, `IN`, `BIG MIN` over `.indices`) all work | POSITIVE-VERIFIED | — | silent | none | run-b2 | `indexOf('c') = Just(2)`, `.holds = true`, `.get = 2`, `if i <- uchars.indexOf(c)` binds `2`; the absent case prints `Nothing`, `.holds = false`, `getDefault(-1) = -1`. `indexOf(e:E): Maybe[\I\]` is declared on `Indexed[\E,I\]` (`Library/FortressLibrary.fsi:1356-1358`), and `Library/FlatString.fss:101` overrides it for `String`. Note the interaction with row 114: `SEQV` on the result is useless. Probe `explorations/run-b2/probes/g4i_indexof.fss`, in the parent of `22ea0cd90`. |
+
+### Row 192
+
+its citations written R-N by rewrite-row-citations.py
+
+| 192 | Dyalog's matrix display falls out of the library: `BIG \|\|\|` per row, `BIG //` per matrix, each column padded to its own width | POSITIVE-VERIFIED | — | silent | `explorations/apl/base/AplCore.fss` | apl rung 1 | `aplShow` prints `1  2  3  4` / `5  6  7  8` / `9 10 11 12`, character for character the book's output, from a 25-line function with no formatting library; the operators are `Library/FortressLibrary.fss:3513-3528`. Re-verified on the retired first library, from a git worktree of `0ff5eae27~1`: `explorations/apl/v1/rung-1/Rung1.out` there (Ex 14) re-ran as committed; its probes are kept as `explorations/apl/v1-probes/`. full text: history, row 192 |
+
+### Row 321
+
+its citations written R-N by rewrite-row-citations.py
+
+| 321 | **an object declaring or inheriting a zero-argument member `toString` cannot be rendered on the compiled path through the prelude's `Object`: it recurses until the stack overflows**; walk prints its type name, and the one library's `Object`, whose `asString` is `self.ilkName`, does not overflow | NEGATIVE-VERIFIED | implementation gap (runtime) | `Specification/basic-lib/objects.tex`, "Objects" | `ProjectFortress/compiler_tests/XXXFortToStringRungS.test` | repair batch R1; climb batch 3 rung S's second skeptic | The prelude's default `asString` is `jDefaultAsString(self)` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:355`), bound to `defaultAsString`, whose `hasOwnToString` (`ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java:112-122`) answers true, so `a.toString()` reaches `FValue.toString`, `this.asString().toString()` (`compiler/runtimeValues/FValue.java:25-27`). An `asString` over `stringOps.typeName` beside a `toString` member prints the type name (`compiler_tests/AnyNativesIntrinsicCompiled`). Ends with the prelude at the switch-over. Workaround: give the member another name. full text: history, row 321 |
+
+### Row 363
+
+its citations written R-N by rewrite-row-citations.py
+
+| 363 | **`asDebugString` and `asExprString` of an object with no `asString` of its own differ between the paths**: walk prints `a Box: Box` and `no expression for Circ`, the compiled path `Box` and `[no expression for  Circ ]` | NEGATIVE-VERIFIED | implementation gap (prelude) | silent | none | climb batch 3 rung S and its skeptic | Walk's `asDebugString` is article + `ilkName` + `": "` + `asString` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:42-47`); the compiled `Object`'s is `self.asString` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:357`), the article body commented out, lacking a compiled `ilkName`. `asExprString`'s brackets are `CompilerBuiltin.fss:356`, its doubled spaces row 76. `ProjectFortress/not_working_library_tests/Comparison1.fss:33-36` asserts `U.asDebugString = "Unordered"`, which the article form changes. POSITIONS, "What an object with no `asString` prints": the debug marker lives in `asDebugString`. probe and full text: history, row 363 |
+
+### Row 369
+
+its citations written R-N by rewrite-row-citations.py
+
+| 369 | **walk renders a tuple with "," between its elements, where the specification requires ", "**: `println((1, "a"))` prints `(1,a)`, and a seven-element tuple has no rendering: it ends in `CastError` | NEGATIVE-VERIFIED | implementation gap (library) | `Specification/basic-lib/objects.tex`, "Objects" | `ProjectFortress/tests/XXXTupleSeparatorRungS.fss` | climb batch 3 rung S's second skeptic | siblings: 374. `trait String`'s five `opr \|\|` overloads on two- to six-element tuples each write `","` (`Library/FortressLibrary.fss:4680-4688` at 5657631793); `println(a:Any)` is `println("" a)` (`:4804`). Not `FTupleLike.java:60`, a diagnostic's text. Seven elements fall to `opr \|\|(a:String, b:Any)`, `cast[\Object\](b).asString` (`Library/FortressLibrary.fss:4743`), and a tuple is no `Object` (`ProjectFortress/tests/XXXTupleSevenRungS.fss`). Compiled prints `( 1 ,  a )` by juxtaposition (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:471`, row 76); with row 76 repaired it prints `(1, a)`, as the specification requires. full text: history, row 369 |
+
+### Row 374
+
+its citations written R-N by rewrite-row-citations.py
+
+| 374 | **a function value cannot be printed on either path**: `println(inc)` for `inc(x: ZZ32): ZZ32`, and `println(fn (x: ZZ32): ZZ32 => x + 2)`, end in `CastError` under walk, and the compiled checker refuses both calls | NEGATIVE-VERIFIED | implementation gap (library) | `Specification/basic-lib/objects.tex`, "Objects"; `Specification/basic/types-vals-vars.tex`, "Relationships between Types" | `ProjectFortress/tests/XXXFnRenderRungS.fss` | climb batch 3 rung S's skeptic | siblings: 369. Walk: `println(a:Any)` is `println("" a)` (`Library/FortressLibrary.fss:4513` at d4d454f9d), and `opr \|\|(self, b:Any)` (`:4412`) is `cast[\Object\](b).asString`, for the `asString` of `trait Object` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:37-41`), which a function value is not. Compiled: "`Object->()` is not applicable to an argument of type `ZZ32->ZZ32`", from `println(x:Object)` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:460`); that half turns on a conflict: `types-vals-vars.tex` makes arrow types subtypes of `Any` beside `Object`, `objects.tex` makes `Object` the root of all user-constructed objects and functions. full text: history, row 374 |
+
+### Row 606
+
+its citations written R-N by rewrite-row-citations.py
+
+| 606 | **`String`'s `left` and `right` answer the character itself although they declare `Maybe[\Char\]`**: walk prints `a` for `"abc".left`, its ilk `Char` | FIXED | library bug (library) | silent | `ProjectFortress/tests/StringPieces.fss` | climb batch 9 rung S | fixed `74b28e9d4`; Just of the character, item 42 (climb batch 12 rung S); full text: history, row 606 |
+
+### Row 607
+
+its citations written R-N by rewrite-row-citations.py
+
+| 607 | **`FlatString.rangeContains` finds only the first occurrence of the character**: under walk `"abca".rangeContains(3#1, 'a')` answers `false`, and so … | FIXED | library bug (library) | silent | `ProjectFortress/tests/StringPieces.fss` | climb batch 9 rung S | fixed `b465ba04a`; full text: history, row 607 |
+
+### Row 671
+
+its citations written R-N by rewrite-row-citations.py
+
+| 671 | the library's `IntMap` `SYMDIFF` of a many-entry map and a one-entry map keeps only the singleton nearest the other key: under walk `{0,1,2} SYMDIFF … | FIXED | library bug (library) | silent | `ProjectFortress/tests/IntMapSymdiffSingleton.fss` | climb batch 13 rung O | fixed `604d0e23c`; climb batch 14 rung L: the many-entry map is updated at the one-entry map's key (`Library/IntMap.fss:570-572`), both orders asserted; `IntMapSymdiffManyEntry` asserts the same repair reached through two many-entry maps; full text: history, row 671 |
+
+### Row 704
+
+its citations written R-N by rewrite-row-citations.py
+
+| 704 | the library's `IntMap` `UPLUS` of a many-entry map and a one-entry map on a shared key throws no `KeyOverlap` and keeps the many-entry map's value, … | FIXED | library bug (library) | silent | `ProjectFortress/tests/IntMapUplusSingleton.fss` | climb batch 14 rung L's skeptic | fixed `a0f839ad7`; `NodeIM`'s `UPLUS` with a `SingletonIM` is `self.addNew(other)` (`Library/IntMap.fss:520`); both orders throw, for two many-entry maps too (`IntMapUplusManyEntry`), and every `IntMap` comprehension with a repeated key throws (`IntMapComprehensionRepeatedKey`); full text: history, row 704 |
+
+### Row 715
+
+its citations written R-N by rewrite-row-citations.py
+
+| 715 | the library's `IntMap` declares its comprehension operator `opr BIG {\|->[\Val\] }: IntMap[\Val\]` (`Library/IntMap.fsi:82`, `IntMap.fss:732`) while … | FIXED | library bug (library) | `basic/expressions/comprehensions.tex`, "Comprehensions" | `ProjectFortress/tests/IntMapComprehensionTypedWalk.fss` | climb batch 15 rung B (walk probe, section 10) | fixed `20474c144`; climb batch 15 rung B (branch 5dad832f3): declared `Comprehension[\(ZZ64,Val),IntMap[\Val\],AnyCovColl,AnyCovColl\]` as `Map`'s is (`Library/IntMap.fsi:83`, `IntMap.fss:732`), the api importing `CovariantCollection.{AnyCovColl}` (`IntMap.fsi:13`); full text: history, row 715 |
+
+### Row 826
+
+its citations written R-N by rewrite-row-citations.py
+
+| 826 | **under walk, string objects lack members the api's `String` declares**: `CatString`'s `rangeContains`, `FlatString`'s and `EmptyString`'s `balanced`, … | FIXED | library bug (library) | `basic/components/apis.tex`, "Component and API Identity" | `ProjectFortress/tests/StringMembersPromisedWalk.fss` | climb batch 22 rung T | fixed `c8e013faf`; full text: history, row 826 |
+
+### Row 846
+
+its citations written R-N by rewrite-row-citations.py
+
+| 846 | under walk, a native that a program binds over `String` to a glue class receives a non-flat string's type text, not its characters: `env(name: String, d: String)` bound to `StringPrim$GetEnvironment` answers `String` at an unset name and a string made by `\|\|` | NEGATIVE-VERIFIED | implementation gap (walk) | silent | `ProjectFortress/tests/NativeGlueNonFlatStringWalk.fss` | climb batch 23 rung W | siblings: 877, 897. `StringPrim$PrintlnWithThread` receives the same text. The glue's `Util.SS2B` and `S2V` take `v.getString()` (`interpreter/glue/prim/Util.java:254`, `:286`), which `FObject.getString` answers with `type().toString()` (`interpreter/evaluator/values/FObject.java:33-35`), a string object's text being `String` (`interpreter/evaluator/types/FTraitOrObject.java:184-193`); `NativeApp` hands a glue class walk's values as they come (`interpreter/glue/NativeApp.java:175`). A helper bound in a method of the trait `String` would get the same text through `getString()` (`StaticNativeApp.java:294`). Workaround: flatten first, or bind over `FlatString`. full text: history, row 846 |
+
+### Row 861
+
+its citations written R-N by rewrite-row-citations.py
+
+| 861 | walk's `Char` `asExprString` and the compiled path's helper write a character outside ASCII differently: for `char(233)` walk's glue gives `'\'0e9''` … | FIXED | implementation gap (runtime) | silent | `ProjectFortress/tests/NativeHelperFamilyCharWalk.fss` | climb batch 24 | fixed `fc860b655`; settled by P-163, option (d) of the review char-asexprstring-2026-11-06; full text: history, row 861 |
+
+### Row 872
+
+its citations written R-N by rewrite-row-citations.py
+
+| 872 | `Char`'s `asString` of a character past U+FFFF answers the one-character string of its low 16 bits, under walk's glue, the helper … | FIXED | implementation gap (runtime) | silent | `ProjectFortress/tests/CharAsStringSupplementaryWalk.fss` | climb batch 24 rung H | fixed `8eb16ab54`; full text: history, row 872 |
+
+### Row 899
+
+its citations written R-N by rewrite-row-citations.py
+
+| 899 | under walk, `BufferedWriter`'s `asString` stops the run: "Missing value: $under in environment", at `Library/Writer.fss:53:54-57` | FIXED | implementation gap (walk) | silent | `ProjectFortress/tests/NativeHelperWriterWalk.fss` | review io-objects-carrier-2026-11-06 | fixed `c21780408`; full text: history, row 899 |
+
+### Row 900
+
+its citations written R-N by rewrite-row-citations.py
+
+| 900 | under walk, writing a rope (a string past 32 characters made by `\|\|`) to a `FileWriteStream` stops the run: "Unification error: Closure/Constructor … | FIXED | library bug (library) | silent | `ProjectFortress/tests/NativeHelperReaderWalk.fss` | review io-objects-carrier-2026-11-06 | fixed `71d1018d1`; full text: history, row 900 |
+
+### Row 901
+
+its citations written R-N by rewrite-row-citations.py
+
+| 901 | the one library's `FileWriteStream` has no `flush()`, though `Library/File.fsi:131` declares it: under walk `o.flush()` stops the run, "Cannot find … | FIXED | library bug (library) | silent | `ProjectFortress/tests/NativeHelperReaderWalk.fss` | review io-objects-carrier-2026-11-06 | fixed `71d1018d1`; full text: history, row 901 |
+
+### Row 902
+
+its citations written R-N by rewrite-row-citations.py
+
+| 902 | under walk, opening a missing file stops the run with an error that no `catch` sees: `FileReadStream("…/no-such-file.txt")` inside a `try` whose … | FIXED | implementation gap (walk) | `basic/expressions/try.tex`, "Try Expressions" | `ProjectFortress/tests/NativeHelperReaderWalk.fss` | review io-objects-carrier-2026-11-06 | fixed `71d1018d1`; full text: history, row 902 |
+
+### Row 903
+
+its citations written R-N by rewrite-row-citations.py
+
+| 903 | the one library declares no `FileNotFoundException`, which the file helpers raise (`fortress.CompilerBuiltin$FileNotFoundException`, … | FIXED | library gap vs spec (library) | silent | `ProjectFortress/tests/NativeHelperWriterWalk.fss` | review io-objects-carrier-2026-11-06 | fixed `c21780408`; full text: history, row 903 |
+
+### Row 912
+
+its citations written R-N by rewrite-row-citations.py
+
+| 912 | a `String` sizes, indexes, slices and iterates by Java's 16-bit units, not by characters: under walk `"a😀b"`, three characters, has size 4, `s[1]` and `s[2]` are the surrogates U+D83D and U+DE00, a `for` over it gives four `Char`s, and `s[0#2]` ends in a lone surrogate | NEGATIVE-VERIFIED | library gap vs spec (library) | `basic/lexical-structure.tex`, "String Literals" | none | review strings-in-fortress-2026-11-07 | siblings: 872. `FlatString`'s `size` and `get` name `simpleConcatenate.nativeStrlen` and `stringOps.charAt`, Java's `length()` and `charAt` (`Library/FlatString.fss:35-36`, `:83-84`, at 1176c7979); the rope's `get` and the generators rest on them. `indexOf('1F600')` answers 1, a unit index; `reverse` puts U+DE00 before U+D83D. The team's own comment: 'This implementation is incorrect for supplementary characters!' (`nativeHelpers/simpleChar.java:17`). Compiled, the prelude's `JavaString` answers 4, 55357 and 56832 too. `bin/fortress` on `e = "a😀b"` printing `\|e\|` and each `e[i].codePoint`: '4', '97 55357 56832 98'. |
+
+### Row 915
+
+its citations written R-N by rewrite-row-citations.py
+
+| 915 | `\|\|` of a string and a `Char` past U+FFFF keeps only the character's low 16 bits: under walk `"x" \|\| '1F600'` is two units, `x` and U+F600, and … | FIXED | implementation gap (runtime) | `basic/lexical-structure.tex`, "Character Literals" | `ProjectFortress/tests/ConcatenateCharSupplementaryWalk.fss` | review strings-in-fortress-2026-11-07 | fixed `8eb16ab54`; full text: history, row 915 |
+
+### Row 916
+
+its citations written R-N by rewrite-row-citations.py
+
+| 916 | top-level `match(regex:FlatString, some:FlatString)` has no overload over `String`, so walk refuses a rope, a `SubString` or a program's own string at … | FIXED | library gap vs spec (library) | silent | `ProjectFortress/tests/AnyNativesIntrinsicWalk.fss` | review strings-in-fortress-2026-11-07 | fixed `5ae581c4a`; Repaired by match(regex:String, some:String) flattening both arguments by typecase on the pair of asFlatStrings, Library/FortressLibrary.fss:4718-4722, .fsi:2653; its repair settled by the coordinator's rider of 2026-11-07 under the curator's rule of a batch's scope (climb batch 27, fork A6).; full text: history, row 916 |
+
+### Row 927
+
+its citations written R-N by rewrite-row-citations.py
+
+| 927 | a `Char` past U+FFFF written through a `Writer` keeps only its low 16 bits: under walk `w.write(char(128512))` to a file reads back as U+F600, on the … | FIXED | implementation gap (runtime) | `basic/lexical-structure.tex`, "Character Literals" | `ProjectFortress/tests/WriterCharSupplementaryWalk.fss` | climb batch 27 rung W | fixed `8eb16ab54`; full text: history, row 927 |
+
+### Row 931
+
+its citations written R-N by rewrite-row-citations.py
+
+| 931 | a character past U+FFFF in a file reads as two `Char`s, its 16-bit halves: under walk `FileReadStream`'s `readChar` on a file holding U+1F600 answers U+D83D, and `characters()` yields three characters for U+1F600 and a newline, on the glue before the reader moved and on `fileOps.jbrRead` after | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/lexical-structure.tex`, "Character Literals" | XXXReaderCharSupplementaryWalk | climb batch 28 rung R's skeptic | siblings: 927, 912. `jbrRead` (`ProjectFortress/src/com/sun/fortress/nativeHelpers/fileOps.java:45-47`) answers `FortressBufferedReader.read()`, which answers `java.io.BufferedReader.read()`, one 16-bit unit (`compiler/runtimeValues/FortressBufferedReader.java:55-70`), at c00f51c2; the glue's `readChar` did the same (`interpreter/glue/prim/FileReadStream.java:141-149`). A file of a, U+00E9, U+1F600: old and new `uncheckedReadChar` '97 233 55357 56832', `Reader`'s alike; the compiled `jbrRead` the same. Workaround: `readLine`, whose string keeps the pair. |
+
+### Row 945
+
+its citations written R-N by rewrite-row-citations.py
+
+| 945 | each evaluation of a string literal makes a new string object, on both paths, so `"ab" SEQV "ab"` is `false`, and so is `f() SEQV f()` for `f(): … | FIXED | implementation gap (walk) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/tests/StringLiteralIdentityWalk.fss` | review literals-2026-11-08 | fixed `e53480fc6`; the compiled half: ProjectFortress/compiler_tests/StringLiteralIdentityCompiled.test; full text: history, row 945 |
+
+### Row 59
+
+its citations written R-N by rewrite-row-citations.py
+
+| 59 | an update `acc += e` or `acc := acc + e` inside a parallel `for` **silently loses updates** above one thread, on walk and on the compiled path; the specification makes `acc` a reduction variable there, which neither path implements; `atomic do … end` around the update is correct | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/evaluation/reduction.tex`, "Reduction Variables" | explorations/coordinator/experiment-2026-11-30-unskilled-fable/probes/reduction/RowSumRaceC3.fss | ours | siblings: 60. At four threads `s += f(j)` over `0#20000` gave 139326660 to 242258535 against 259990000, compiled on the prelude and on the one library; walk's `RowSumRace.fss` beside it gave 1153969 to 1273379 against 1279800, exact at one thread; `atomic` and `SUM` exact (at ad43998a5). No desugaring tests the conditions: `forFor` makes `g.loop(fn x => body)`. microGPT: no parallel loop of either program writes shared state (`c4-parallelism/audit.md`), and its quick checks agree at 1 and 4 threads. Workaround: `atomic` or a reduction (row 60). full text: history, row 59 |
+
+### Row 61
+
+its citations written R-N by rewrite-row-citations.py
+
+| 61 | `spawn` and `.val()` work under walk | POSITIVE-VERIFIED | — | `Specification/basic/expressions/spawn.tex`, "Spawn Expressions" | none | ours | Run under walk, `t = spawn do 40 + 2 end` then `t.val()` prints `p32 42`. Compiled, the same probe fails (row 82). Probe `explorations/compiler-probes/p32.fss`, in the parent of `c69cb2064`. |
+
+### Row 79
+
+its citations written R-N by rewrite-row-citations.py
+
+| 79 | on the compiled path an integer numeral where nothing fixes a type stays an `IntLiteral`, not P-173's `ZZ32`, so it takes no `ZZ32` clause of a … | FIXED | implementation gap (checker) | `Specification/basic/expressions/literals.tex`, "Literals"; `Specification/basic/conversions-coercions.tex`, "Coercion Resolution" | `ProjectFortress/compiler_tests/LiteralDefaultCompiled.test` | ours | fixed `53a6074ed`; full text: history, row 79 |
+
+### Row 80
+
+its citations written R-N by rewrite-row-citations.py
+
+| 80 | `case x of <int literal>` compiles clean and throws at run time | FIXED | implementation gap (prelude) | `Specification/basic/expressions/case.tex`, "Case Expressions" | none | ours | fixed 54861b62a (ladder rung 6); its test, `ProjectFortress/library_tests/IntLiteralRung6.test`, left with the prelude's `IntLiteral` in a26e74f5c8, which deleted that type; the `IntLiteral` arithmetic family is row 318; closing this row opened row 317; full text: history, row 80 |
+
+### Row 81
+
+its citations written R-N by rewrite-row-citations.py
+
+| 81 | `label` / `exit` is unimplemented in the code generator | FIXED | implementation gap (codegen) | `Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:972`, "Expressions" | `ProjectFortress/compiler_tests/LabelExitCompiled.test` | ours | fixed `3f7fd7281`; full text: history, row 81 |
+
+### Row 111
+
+its citations written R-N by rewrite-row-citations.py
+
+| 111 | `for c <- s` over a `String` is a **parallel, unordered** generator: at one thread it silently prints a string out of order | NEGATIVE-VERIFIED | design limit (library) | `Specification/basic/expressions/for.tex`, "For Loops" | none | run-b2 | At f9d6b40514, one thread, `for ch <- "abcde" do print(ch) end` prints `abcde`, and over the 26 letters `qrstuvwxyzabcdefghijklmnop` (`explorations/compile-ladder/plan-37/triage/slice-5.md`); earlier `"abcde"` printed `edcba`; `for ch <- seq(uchars)` and `for i <- seq(0 # \|uchars\|)` print `abcde`. Specified behaviour (each iteration must be assumed to run in parallel unless every generator is sequential), but a stable order does not look parallel, which is how it slips past a reader. Workaround: wrap the generator in `seq` for any character-level pass (tokenising, building a vocabulary). Row 59's trap family. Probe `explorations/run-b2/probes/g4i_order.fss`, in the parent of `22ea0cd90`. |
+
+### Row 155
+
+its citations written R-N by rewrite-row-citations.py
+
+| 155 | a parallel `for d <- 0#bsz, h <- 0#nHead` whose iterations write disjoint blocks of shared matrices through views, with reads of shared matrices, gives the same results at `FORTRESS_THREADS=4` as at 1 | POSITIVE-VERIFIED | — | `Specification/basic/expressions/for.tex`, "For Loops" | `explorations/run-c/src/MicroGptFlat.fss` | run-c, run-c3 | The attention loops' check at 4 threads against 1 (`explorations/run-c/checks/threads4.txt`, `threads1.txt`): only the header, timing lines and total differ; every loss, gradient, Adam and finite difference agrees to the last digit, 36 PASS, 0 FAIL on both, so the library's parallel `SUM` and product associate alike at both counts. Row 59's race is avoided by construction: nothing accumulates across iterations and `assignInto` writes each cell once. Run C3 adds two shapes, alike at 1 and 4 threads: a whole matrix per iteration into a shared `array[\Any\](bsz nHead)` (`explorations/run-c3/probes/att_b.fss:96-97`), rows written through `Row` views (`lift_c.fss:52`). full text: history, row 155 |
+
+### Row 265
+
+its citations written R-N by rewrite-row-citations.py
+
+| 265 | the APL base's one frame stack races under the language's implicit parallelism: two `aplCall` calls in one parallel group (a tuple's elements, a call's arguments or operands) share it, so at `FORTRESS_THREADS=4` a frame can be read before it is written | NEGATIVE-VERIFIED | design limit (specification) | `Specification/basic/expressions/tuple-expr.tex`, "Tuple Expressions"; `Specification/basic/expressions/operator-app.tex`, "Operator Applications" | none | apl microgpt rung | Design: row 245. `push` writes `fstk[n]`, then `n := n + 1`, outside `atomic` (`explorations/apl/base/AplCore.fss:1158-1163`), and the callee reads the top (`topF`/`topA`/`topO`, `:1165-1167`) inside `aplCall`'s `try` (`:1172-1177`). `¨` over a tuple of three `aplCall1` calls died at 4 threads, `Access to uninitialized element 1 of array PrimitiveArray[\Any,1024\]` (`explorations/apl/microgpt/checks/model_run_threads4.out.0`, `explorations/apl/microgpt/checks/threads4_crash.txt`, in the parent of 1ee3b0bc5); at 1 thread nothing shows. `aplEachT2`, `aplEachT3` (`AplCore.fss:1827-1837`) sequence their calls; the model has no other such group. Workaround: a block. full text: history, row 265 |
+
+### Row 319
+
+its citations written R-N by rewrite-row-citations.py
+
+| 319 | a mutable field of an object is outside the transaction on the compiled path: `atomic do n := n + 1 end` on a field loses updates above one thread, … | FIXED | implementation gap (codegen) | `Specification/basic/expressions/atomic.tex`, "Atomic Expressions"; `Specification/basic/memory-model.tex`, "Programming Discipline" | `ProjectFortress/compiler_tests/AtomicFieldCompiled.test` | ours | fixed `5a076e9bc`; full text: history, row 319 |
+
+### Row 322
+
+its citations written R-N by rewrite-row-citations.py
+
+| 322 | an `atomic do … end` block, a `try … catch` or a `label` block as a call's argument after the first, where the arguments run in order, produces a class that fails verification on the compiled path: `VerifyError`, the stack's size at a branch target | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/basic/expressions/atomic.tex`, "Atomic Expressions"; `Specification/basic/expressions/try.tex`, "Try Expressions" | `ProjectFortress/compiler_tests/XXXAtomicBlockLaterArgument.test` | ours | siblings: 526. `CodeGen.forAtomicBlock`, `forTry` and `forLabel` branch from a handler, which clears the operand stack, to a label reached with the earlier arguments on it, so each is right only on an empty stack. `two(k, atomic do … end)`, `two(k, try boomVal(k) catch e Boom => e.code end)` and `two(k, label out … end out)` fail when the class loads; the test's `bump`, `caught` and `left`. Not met in an arm of a `do … also`, nor in an argument that forks, which runs in a task on an empty stack (`compiler_tests/AtomicEndsArmCompiled`, `TryInArmRungG`). Walk is right. Workaround: bind the block's value in a statement of its own. full text: history, row 322 |
+
+### Row 324
+
+its citations written R-N by rewrite-row-citations.py
+
+| 324 | a Fortress exception thrown out of an `atomic` block leaves the block's writes visible on the compiled path: `atomic do g := 7; throw Boom end`, … | FIXED | implementation gap (codegen) | `Specification/basic/expressions/atomic.tex`, "Atomic Expressions" | `ProjectFortress/compiler_tests/AtomicThrowRevertsCompiled.test` | ours | fixed `594da4129`; full text: history, row 324 |
+
+### Row 340
+
+its citations written R-N by rewrite-row-citations.py
+
+| 340 | a `typecase` that is a function's or method's body, its integer-literal clause values coerced to the declared `ZZ32`, crashes the code generator: 'Error trying to close method scope' | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification-1.0-frozen/basic/expressions/typecase.tex:53-55, 110-111`, "Typecase Expressions" | `ProjectFortress/compiler_tests/XXXTypecaseBodyCoerceRungG.test` | ours (the `Maybe` fork's inference probe) | siblings: 498, 526. Two paths reach the coercion at unlike stacks; ASM's `Frame.merge` fails. Workaround: `do … end` around it. Same crash (walk runs all but the last): an `if` argument coerced to an overloaded method's parameter; a size read in a clause; a named tuple clause spread into a call (`XXXTupleClauseSpreadRungG`); `r = try … end` then `r = -1` (`XXXTryCompareCoerceRungE`); a numeral-valued `try` operand (row 526); a `ZZ32` function's `try` body with a numeral `catch` value; a `label` block whose value joins a numeral with a `ZZ32` (`XXXLabelNumeralValueCompiled`; P-50 gives the numeral the label's type; kin: rows 1014, 1030, 1043; bind it first). full text: history, row 340 |
+
+### Row 351
+
+its citations written R-N by rewrite-row-citations.py
+
+| 351 | a `catch` or `typecase` clause binding cannot be read in the clause body on the compiled path | FIXED | implementation gap (codegen) | `Specification-1.0-frozen/basic/expressions/try.tex:56-60`, "Try Expressions" | `ProjectFortress/compiler_tests/TypecaseBindRungG.test` | climb batch 2 rung B | fixed fd5cb4864 (climb batch 6.5, rung G), at both sites, with `ClauseBindingRungB` and `ArrowClauseBindRungG`; a name bound inside a clause's pattern is row 498, a clause in a `do … also` arm rows 497 and 322; full text: history, row 351 |
+
+### Row 352
+
+its citations written R-N by rewrite-row-citations.py
+
+| 352 | the throws-clause static check is performed on neither path: a functional that throws a checked exception its `throws` clause does not list, and a caller that neither declares nor handles it, are accepted by both | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/exceptions.tex`, "Types of Exceptions" | none | climb batch 2 rung B's skeptic | siblings: 701, 781. The code generator's `canCompile` has the clause test commented out (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:3022` at c124c6b65) and tests it only on objects and traits (`:4383`, `:5302`), unreached: the disambiguator drops their clause (row 781); it belongs in the checker (`scala_src/typechecker`). The harness cannot hold a missing static error as an expected failure. Probe `explorations/compile-ladder/rung-tryatomic/probes/skeptic/SkepThrowsClause.fss`, parent of `ab067d9b6` (`undeclaredThrower(): ZZ32 = throw TryAtomicFailure` beside a declared one, callers undeclared: compile rc=0, both paths print `CAUGHT`). full text: history, row 352 |
+
+### Row 353
+
+its citations written R-N by rewrite-row-citations.py
+
+| 353 | the compiled path cannot compile a `tryatomic` expression: `fortress compile` dies with `CompilerError: Can't compile TryAtomicExpr`, while walk runs it | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/basic/expressions/atomic.tex`, "Atomic Expressions"; `Specification/advanced/parallelism-locality/transactions.tex`, "Abortable Atomicity" | `ProjectFortress/compiler_tests/XXXTryAtomicCodegenRungB.test` | climb batch 2 rung B's skeptic | `CodeGen.java` has no `forTryAtomicExpr`, so the expression falls through `NodeAbstractVisitor_void.forTryAtomicExpr` to `CodeGen.defaultCase` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:1675-1677`, `throw sayWhat(x)`, at c124c6b65), rc=1. Walk: `tryatomic do 1 + 1 end` yields 2, and `tryatomic do n += 1 end` in a `try` commits, `n=1`, at 1 and 4 threads (`explorations/compile-ladder/rung-tryatomic/probes/skeptic/SkepTryAtomicVal.fss` and `explorations/compile-ladder/rung-tryatomic/probes/skeptic/SkepTryAtomicState.fss`, in the parent of `ab067d9b6`). It is all `tests/tryatomicTest.fss` and `tests/nestedTransactions3.fss` wait on. full text: history, row 353 |
+
+### Row 365
+
+its citations written R-N by rewrite-row-citations.py
+
+| 365 | a function with no declared return type whose body is an `if` of two object types fails at class load on the compiled path: `pick(b: Boolean) = if b then Box(1) else Pt(2) end` compiles and dies with `VerifyError: Bad return type` | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/basic/functions.tex`, "Function Declarations"; `Specification-1.0-frozen/basic/expressions/if.tex:66-67`, "If Expressions" | `ProjectFortress/compiler_tests/XXXUnionReturnRungS.test` | climb batch 3 rung S's skeptic | siblings: 367, 695. The method descriptor returns the union class `Union⟦Pt,Box⟧` (`NamingCzar.jvmTypeDesc`'s `forUnionType`, `ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java:1444-1447`, at c124c6b65) while `areturn` has `java/lang/Object` on the stack; where the joined `Object` is returned without a cast was not located. Workaround: declare `: Object`; the program then prints `Box`, `Pt`. Walk runs both. Probes `explorations/compile-ladder/rung-default-rendering/probes/skeptic/SkUnionReturn.fss` and its twin with `: Object`, SkUnionReturnDeclared.fss, in the parent of ab067d9b6. full text: history, row 365 |
+
+### Row 426
+
+its citations written R-N by rewrite-row-citations.py
+
+| 426 | on the compiled path the prelude's `cast[\T\]` never matches | FIXED | implementation gap (codegen) | `Specification-1.0-frozen/basic/expressions/typecase.tex:94-95`, "Typecase Expressions" | `ProjectFortress/compiler_tests/CastBindRungG.test` | ours (the sum-replacement judgement) | fixed fd5cb4864 (climb batch 6.5, rung G), its cause being row 351, with `WitnessIdentityRungG`; a numeral is an `IntLiteral` on the compiled path and correctly fails `cast[\ZZ32\]`; a compiled `SUM` end to end waits for the switch-over; full text: history, row 426 |
+
+### Row 460
+
+its citations written R-N by rewrite-row-citations.py
+
+| 460 | the compiled checker does not narrow a `typecase` variable in the shorthand form, and neither path accepts the binding form `typecase x = e of`: `typecase c of Rel[\E\] => useRel[\E\](c)` is refused, 'not applicable to an argument of type Cond' | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification-1.0-frozen/basic/expressions/typecase.tex:55-62, 88-93, 126-133`, "Typecase Expressions" | none | climb batch 7 rung H | Walk runs the shorthand form on a trait type and an arrow type. `typecase rp = p of` and `typecase (rp, rq) = (p, q) of` are refused by both, 'Variable rp is not defined': the implementation's `typecase` takes an expression (`DelimitedExpr.rats:43`), so `rp = p` is an equality, and has a per-clause `Id :` form (`:237-251`). The binding form's text awaits the pattern-matching proposal (`typecase.tex:15`); it is the curator's question (PLAN, parked, judge-review.1). Fixed half: the compiled run reads the clause-binding form `rp:T =>`, which the library writes (`Library/FortressLibrary.fss:33-37`), since fd5cb4864 (row 351). Probes `TcTrait.fss`, `TcBind.fss`, gone. full text: history, row 460 |
+
+### Row 463
+
+its citations written R-N by rewrite-row-citations.py
+
+| 463 | on the compiled path, `if x <- e then … else … end` is refused, 'Variable __cond is not defined', and `while v <- e do … end` likewise for `__whileCond`, where walk runs both | NEGATIVE-VERIFIED | implementation gap (prelude) | `Specification-1.0-frozen/basic/expressions/if.tex:29-34, 49`, "If Expressions"; `Specification/basic/expressions/while.tex`, "While Loops" | `ProjectFortress/compiler_tests/XXXIfGeneratorClause.test` | climb batch 7 rung H's skeptic | The `while` form's test is `XXXWhileGeneratorClause`. The pre-typecheck desugaring rewrites a generator-binding `if` into a call of `__cond` (`ProjectFortress/src/com/sun/fortress/compiler/desugarer/PreTypeCheckDesugaringVisitor.java:249-289`, at d4d454f9d) and the `while` into a call of `__whileCond` (`:306-317`). The interpreter's library declares both over `Condition[\E\]` (`Library/FortressLibrary.fss:1464-1469`, at 5657631793); the compiler library declares neither. Walk: `Just(3)` as the condition gives 13; the `while` prints `6`. The one library declares both, so the switch-over closes it (P-38). full text: history, row 463 |
+
+### Row 476
+
+its citations written R-N by rewrite-row-citations.py
+
+| 476 | the compiled checker's `case` without a comparison operator asked the trait table for `GeneratorZZ32`, which only the compiler library declares | FIXED | implementation gap (checker) | `Specification-1.0-frozen/basic/expressions/case.tex:47-51`, "Case Expressions" | none | ours (switch-over distance; climb batch 7R rung J) | fixed 3be1fecd7 (climb batch 7R, rung J); no gated test, the probe `CaseProbeJ.fss` gone; a guard typed by a type variable or a union is row 480; full text: history, row 476 |
+
+### Row 477
+
+its citations written R-N by rewrite-row-citations.py
+
+| 477 | the compiled checker types every character literal as `FortressBuiltin.Character`, which only the compiler's builtin declares | FIXED | implementation gap (checker) | `Specification/basic/expressions/literals.tex`, "Literals" | none | ours (the nat zero note; switch-over distance) | fixed 70d5486f9 (climb batch 8, rung O); no gated test; `Types.REGION`, read for an `at` expression (`Misc.scala`), is still undeclared by the compiler library; the specification names the type `Character`, the one library `Char`; full text: history, row 477 |
+
+### Row 480
+
+its citations written R-N by rewrite-row-citations.py
+
+| 480 | in the one-library world the compiled checker's `case` without a comparison operator picks `=`, where the specification gives ∈, for a guard typed by a type variable bounded by a `Contains` or by a union of `Contains` types | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification-1.0-frozen/basic/expressions/case.tex:47-51`, "Case Expressions" | none | climb batch 7R rung J's skeptic | The checker's rule tests `ancestors(tt) + tt` for `Contains` only for a `TraitType` and answers false otherwise (`Functionals.scala:2079-2086`; `Types.java:184-187`; at 5657631793). For `varGuard[\R extends Range[\ZZ32\]\](r: R, x: ZZ32) = case x of r => … end` and a guard `(if b then 1:3 else 5#)` it picks `=`, which applies without error, so such a compiled clause never matches. Walk tests the guard's value (`Evaluator.java:416`) and picks ∈; the compiler's world picks ∈ for the type variable. Fix: answer a type variable through its bounds, a union through all members, an intersection through any. Probes `SkCaseGuards*.fss`, gone. full text: history, row 480 |
+
+### Row 482
+
+its citations written R-N by rewrite-row-citations.py
+
+| 482 | an extremum expression, `case most > of … end`, stops the compiled checker with `java.lang.Error: Not yet implemented`, where walk picks the clause | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification-1.0-frozen/basic/expressions/case.tex:74-115`, "Extremum Expressions" | `ProjectFortress/compiler_tests/XXXExtremumRungJ.test` | climb batch 7R rung J's skeptic | The `case` rule's extremum branch (`Functionals.scala:1413-1420` at c124c6b65) calls `Types.makeTotalOperatorOrder`, whose body is `NI.nyi()` (`Types.java:372-377`), in both worlds; neither library declares a `TotalOperatorOrder`, so fixing that alone fails the rule's subtype test. By reading, `CaseExprDesugarer` throws for a `case` with no condition expression (`CaseExprDesugarer.java:89-92`, on by default), so a fix of the checker alone moves the failure there and the test's key must change with it. `ProjectFortress/tests/caseTest.fss:33-85` runs extremum expressions under walk only. full text: history, row 482 |
+
+### Row 497
+
+its citations written R-N by rewrite-row-citations.py
+
+| 497 | a local declared in a `do … also` arm takes local slot 0 of the task's `compute`, the slot of `this`, so a later read of a variable the arm captured … | FIXED | implementation gap (codegen) | `Specification/basic/expressions/also.tex`, "Parallel Do Expressions"; `Specification/basic/expressions/typecase.tex`, "Typecase Expressions"; `Specification/basic/expressions/try.tex`, "Try Expressions" | `ProjectFortress/compiler_tests/TaskArmLocalSlot.test` | climb batch 6.5 rung G's skeptic | fixed `76b21f498`; full text: history, row 497 |
+
+### Row 498
+
+its citations written R-N by rewrite-row-citations.py
+
+| 498 | a name bound inside a `typecase` clause's pattern, `Leaf(i) => i`, is unbound on both paths: compiled, `NoClassDefFoundError: SkPatternBind$i`; walk, 'undefined variable [i]' | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | climb batch 6.5 rung G's skeptic | siblings: 340. The checker accepts the program and the pattern desugarer keeps the pattern (`ProjectFortress/src/com/sun/fortress/compiler/PatternMatchingDesugarer.scala:668-671`, `checkClause`). The chapter defers patterns to the pattern-matching proposal (`Specification/basic/expressions/typecase.tex:15`). The team's ungated `ProjectFortress/compiler_tests/patternMatching1.fss` has the shape (`:39`). The coercion desugarer's union `typecase` binds such a name too. Probe's old path `explorations/compile-ladder/rung-generic-runtime/probes/skeptic/SkPatternBind.fss`, read from ab067d9b6^. full text: history, row 498 |
+
+### Row 526
+
+its citations written R-N by rewrite-row-citations.py
+
+| 526 | on the compiled path a `try` expression used as an operand or call argument after another value, `"a" \|\| (try f() catch e InvalidRange => "c" end)`, compiles and then fails verification at load, 'Inconsistent stackmap frames' | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification-1.0-frozen/basic/expressions/try.tex:56-64`, "Try Expressions" | `ProjectFortress/compiler_tests/XXXTryOperandRungE.test` | climb batch 6.5b rung E's skeptic | siblings: 322. By reading, consistent with the verifier: `CodeGen.forTry` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:2478`) emits the handler inline and the JVM clears the operand stack at a handler, so the value pushed before the `try` is gone on the `catch` path, which reaches the join with one value where the normal path has two. Also for a `try` that throws nothing; as the first operand it runs. Walk prints `ac`. Workaround: bind the `try` to a local first. Link test: `TryOperandRungELink.test`. full text: history, row 526 |
+
+### Row 558
+
+its citations written R-N by rewrite-row-citations.py
+
+| 558 | under walk, a typecase with no matching clause and no `else` ends the run with a `ProgramError` that `catch e MatchFailure` does not catch | FIXED | implementation gap (walk) | `Specification-1.0-frozen/basic/expressions/typecase.tex:99-100`, "Typecase Expressions" | `ProjectFortress/tests/TypecaseNoMatchWalk.fss` | climb batch 7b rung L's skeptic | fixed 669b77d03 (climb batch 9, rung W); full text: history, row 558 |
+
+### Row 590
+
+its citations written R-N by rewrite-row-citations.py
+
+| 590 | the one library declares `MatchFailure` a `CheckedException`, where the typecase section calls it unchecked | FIXED | library bug (library) | `Specification-1.0-frozen/basic/expressions/typecase.tex:99-100`, "Typecase Expressions" | `ProjectFortress/tests/TypecaseNoMatchUncheckedWalk.fss` | climb batch 9 rung W | fixed a1b5c253d (climb batch 10, rung N); full text: history, row 590 |
+
+### Row 626
+
+its citations written R-N by rewrite-row-citations.py
+
+| 626 | a typecase arm naming, with static arguments, a type that the library in use does not declare crashes the compiled checker, 'Not in the trait table': … | FIXED | implementation gap (checker) | `Specification/basic/declarations.tex`, "Reach and Scope of Declarations" | `ProjectFortress/compiler_tests/XXXTypecaseUndeclaredType.test` | climb batch 10 rung C's first skeptic | fixed `2d22d3a35`; the body of a typecase clause is disambiguated as code outside the clause's type since climb batch 11 rung C (`ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TypeDisambiguator.java`, `forTypecaseClause`): a type name there that names no type is refused, "Nonesuch is undefined.", at its own span, on both paths (`ProjectFortress/compiler_tests/XXXTypecaseBodyUndeclaredType.test`); on 83b1cae78 `y: Nonesuch = x` in an arm's body gave 'Nonesuch is not in the kind env [][][]' at a span of `CompilerBuiltin.fsi` compiled and 'Missing type Nonesuch' at run time under walk.; full text: history, row 626 |
+
+### Row 673
+
+its citations written R-N by rewrite-row-citations.py
+
+| 673 | under walk, an `if` whose clause is an object that is not `Boolean` runs its `else` branch unless the object's type is named `Just`: with `object O … | FIXED | implementation gap (walk) | `basic/expressions/if.tex`, "If Expressions" | `ProjectFortress/tests/IfClauseObjectWalk.test` | climb batch 13 rung G | fixed `9879d4386`; climb batch 16 rung W (branch `0be28a5a6`, the coordinator's call 6): walk's if takes a Boolean by value, a Just as true, a Nothing as false, and refuses every other value; XXXIfClauseObjectWalk promoted to IfClauseObjectWalk, with IfClauseNumberWalk and IfClauseStringWalk; full text: history, row 673 |
+
+### Row 930
+
+its citations written R-N by rewrite-row-citations.py
+
+| 930 | on the compiled path no `catch` sees a raise of `IOFailure` or `FileNotFoundException` by `fileOps` or a `FortressBuffered…` class: … | FIXED | implementation gap (runtime) | `basic/expressions/try.tex`, "Try Expressions" | `ProjectFortress/compiler_tests/FileOpsRaiseCaughtCompiled.test` | climb batch 28 rung R | fixed `70c26e3fd`; full text: history, row 930 |
+
+### Row 933
+
+its citations written R-N by rewrite-row-citations.py
+
+| 933 | on the compiled path, an `atomic` block that reads a variable that it wrote, then commits a nested `atomic` block and reads again, never ends: each … | FIXED | implementation gap (runtime) | `basic/expressions/atomic.tex`, "Atomic Expressions" | `ProjectFortress/compiler_tests/AtomicOwnWriteNestedCompiled.test` | climb batch 28 rung A | fixed `594da4129`; full text: history, row 933 |
+
+### Row 934
+
+its citations written R-N by rewrite-row-citations.py
+
+| 934 | on the compiled path an `atomic` block nested in another in one body hands its abort to the outer block's handler, which starts the outer block again … | FIXED | implementation gap (codegen) | `basic/expressions/atomic.tex`, "Atomic Expressions" | `ProjectFortress/compiler_tests/AtomicNestedSameBodyCompiled.test` | climb batch 28 rung A | fixed `594da4129`; full text: history, row 934 |
+
+### Row 937
+
+its citations written R-N by rewrite-row-citations.py
+
+| 937 | on the compiled path `abort` in an `atomic` block nested in another reruns the outer block, whose first try's write stays: `o := o + 1` in the outer … | FIXED | implementation gap (codegen) | `advanced/parallelism-locality/transactions.tex`, "Abortable Atomicity" | `ProjectFortress/compiler_tests/NestedAtomicAbortCompiled.test` | climb batch 28 rung H's skeptic | fixed `594da4129`; full text: history, row 937 |
+
+### Row 938
+
+its citations written R-N by rewrite-row-citations.py
+
+| 938 | under walk `wait()` and `val()` on a spawned thread that completes abruptly spin forever: on `spawn do 1 DIV z end` neither returns, where `val` … | FIXED | implementation gap (walk) | `basic/evaluation/parallelism.tex`, "Threads and Parallelism" | `ProjectFortress/tests/SpawnAbruptCompletionWalk.fss` | climb batch 28 rung H's skeptic | fixed `7ae58b5ef`; full text: history, row 938 |
+
+### Row 947
+
+its citations written R-N by rewrite-row-citations.py
+
+| 947 | on the compiled path a `do … also` group whose first arm completes abruptly does not wait for its other arms: they run on after the group has … | FIXED | implementation gap (codegen) | `basic/evaluation/parallelism.tex`, "Threads and Parallelism" | `ProjectFortress/compiler_tests/AlsoArmThrowsJoinsCompiled.test` | parallelism review | fixed `76b21f498`; a try around a group in one function joins the arms with the exception-table order of 594da41299, and the test's last case asserts it; full text: history, row 947 |
+
+### Row 949
+
+its citations written R-N by rewrite-row-citations.py
+
+| 949 | on the compiled path the implicit threads of one `atomic` block share its read set, a `Hashtable` that validation iterates unlocked, so a parallel … | FIXED | implementation gap (runtime) | `basic/expressions/atomic.tex`, "Atomic Expressions" | `ProjectFortress/compiler_tests/AtomicSharedReadsCompiled.test` | parallelism review | fixed `594da4129`; full text: history, row 949 |
+
+### Row 950
+
+its citations written R-N by rewrite-row-citations.py
+
+| 950 | on the compiled path a nested `atomic` block validates only its own reads, so it can see a state that no commit made: the outer block reads `x`, its … | FIXED | implementation gap (runtime) | `basic/expressions/atomic.tex`, "Atomic Expressions" | `ProjectFortress/compiler_tests/AtomicNestedViewCompiled.test` | parallelism review | fixed `594da4129`; full text: history, row 950 |
+
+### Row 951
+
+its citations written R-N by rewrite-row-citations.py
+
+| 951 | on the compiled path a call's arguments are evaluated in order, never forked, so a reduction runs its bodies one at a time: the prelude's `gen` passes … | FIXED | implementation gap (codegen) | `basic/evaluation/parallelism.tex`, "Threads and Parallelism" | `ProjectFortress/compiler_tests/CallArgumentsForkCompiled.test` | parallelism review | fixed `76b21f498`; the prelude's gen, which does not fork, is row 982; full text: history, row 951 |
+
+### Row 952
+
+its citations written R-N by rewrite-row-citations.py
+
+| 952 | under walk `tryatomic` inside an `atomic` block runs as plain code of the enclosing transaction, so that block's implicit threads lose updates through it: 400 iterations of `tryatomic do c := c + 1 end` in a parallel `for` inside `atomic` leave 350 to 374 and throw no `TryAtomicFailure` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/atomic.tex`, "Atomic Expressions" | none | parallelism review | `Evaluator.forTryAtomicExpr` evaluates the body directly when a transaction is open (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:205-214`), under the team's 'Why is this? It seems inconsistent ...' (`:210`); the threads share the enclosing transaction (`interpreter/evaluator/tasks/BaseTask.java:35`), and a cell that a transaction itself wrote is read and rewritten without conflict (`interpreter/env/ReferenceCell.java:151`, `:179-180`). By atomic.tex tryatomic acts as atomic does, and nested atomic expressions synchronize implicit threads; with `atomic` in its place, 400. `tests/nestedTransactions3.fss` asserts the flattening. Compiled: row 353. At 157323e5. |
+
+### Row 953
+
+its citations written R-N by rewrite-row-citations.py
+
+| 953 | on the compiled path, until the switch-over, an element of the prelude's `ZZ32Vector` is outside the transaction: 20,000 `atomic do v[k] := v[k] + 1 end` from a parallel `for` leave 19,265 to 19,895 | NEGATIVE-VERIFIED | implementation gap (prelude) | `basic/memory-model.tex`, "Programming Discipline" | none | parallelism review | siblings: 305. `FZZ32Vector` holds a plain `int[]` (`ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FZZ32Vector.java:18`) that `simpleIntVector.putIndexedValue` writes with no transaction check (`ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleIntVector.java:26-29`); a top-level and a local variable updated in the same iterations end exact, 20,000. Three runs at four threads at 157323e5 and at f5aa647de. The prelude goes at the switch-over, but an unboxed store of P-84 has the same shape unless it gets a slot API (P-169). |
+
+### Row 982
+
+its citations written R-N by rewrite-row-citations.py
+
+| 982 | on the compiled path a reduction of the compiler's prelude runs its bodies one at a time: the parallelism analyzer skips every call written in the prelude's files, so the two halves that `gen` passes to `r.join` do not fork; 64 slow `SUM` bodies run at most 1 at once where a parallel `for` runs 4 | NEGATIVE-BOUNDED | implementation gap (codegen) | `basic/evaluation/parallelism.tex`, "Threads and Parallelism" | none | climb batch 30 rung P | siblings: 951. `ParallelismAnalyzer.for_RewriteFnAppOnly` returns where the node's printed form holds `CompilerLibrary` or `CompilerBuiltin` (`compiler/codegen/ParallelismAnalyzer.java:197-203`); a call prints as its span, '_RewriteFnApp at …/Library/CompilerLibrary.fss:387.16', so the test is of the source file's path, and a program under a path that holds either word forks no call either. `SUM[i <- 0#64] slow(i)`: 'SUM of 64 bodies: 2016, at most 1 at once; parallel for: at most 4 at once', 3 of 3 at four threads at ef9bc9d7cd. The same halves written in a program fork (`compiler_tests/CallArgumentsForkCompiled`). The specification allows either. Ends at the switch-over. |
+
+### Row 983
+
+its citations written R-N by rewrite-row-citations.py
+
+| 983 | on the compiled path a task captures every variable in scope that is named as a static parameter in the type of a function its expression calls: `n`, `r` and `v` for every numeral, whose coercion is `coerce[\nat n, nat r, nat v\]`; the extra value is passed to the task and never read | NEGATIVE-BOUNDED | implementation gap (codegen) | silent | none | climb batch 30 rung P's skeptic | siblings: 497. `FreeVariables.forId` collects the name of each `StaticParam` and `IntRef` in a `FnRef`'s arrow type (`compiler/codegen/FreeVariables.java:98`), and `CodeGen.getFreeVars` keeps each that names a variable in scope (`compiler/codegen/CodeGen.java:5563`). An instrumented copy printed 'PROBE Id r', 'forStaticParam', 'forTypeInfo', 'forArrowType', 'forFnRef' for the `1` of `up(k + 1)`. Where the name was the variable a binding declares, `r: ZZ32 = add(up(k), up(k + 1))`, the task read its slot before it was set, 'VerifyError: Bad local variable type'; repaired in `forLocalVarDecl` (`compiler_tests/LocalBindingForkedNumeralCompiled`). What remains costs a constructor argument. |
+
+### Row 984
+
+its citations written R-N by rewrite-row-citations.py
+
+| 984 | on the compiled path a nested `atomic` block is not atomic with respect to a write that another thread of its outer block makes outside a nested block: a nested block that reads `u` twice while an arm of the outer block assigns `u` sees two values | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/expressions/atomic.tex`, "Atomic Expressions" | none | climb batch 30 rung X | siblings: 948. A write in the outer transaction is a put into its write set that moves no clock, a nested read takes the nearest ancestor's write as it is then, and a read validates only when the global lock has moved (`ProjectFortress/src/com/sun/fortress/runtimeSystem/Transaction.java:228-248`, `:286-290` at 13c90e37e). Probe: an outer block with two arms, one calling 3,000 times `atomic do p: ZZ32 = u; q: ZZ32 = u; … end`, the other assigning `u := u + 1` 30,000 times: 'SAW u = 0 then 1355', 1, 0 and 186 such lines in three runs at four threads; walk 0 in two runs. No gated test: the race does not show in every run. |
+
+### Row 987
+
+its citations written R-N by rewrite-row-citations.py
+
+| 987 | on the compiled path the parallelism analyzer counts a call as worth a task by where its function is declared, not by its work: every call of a named function whose declaration starts above the call counts, a recursive call too, and a call of one declared below does not; by reading, not run | CONTESTED | implementation gap (codegen) | `basic/evaluation/parallelism.tex`, "Threads and Parallelism" | none | parallelism review; climb batch 30 rung P's skeptic | siblings: 982, 951. `ParallelismAnalyzer.forFnDeclDoFirst` adds a function's name to the compute-intensive set when the visit reaches its declaration; `forFnDeclOnly` removes the declaration's node, not the name, so no name leaves the set (`compiler/codegen/ParallelismAnalyzer.java:214-226` at d89fc0fda4). A call counts where its function's name is in the set (`:204-209`). A tuple, an operator or an argument tuple forks where two or more elements count (`:125-130`, `:186-192`). So two cheap calls fork, and two costly calls of functions declared later do not. The specification allows either. Open: whether the analyzer is repaired before the switch-over; the curator's. |
+
+### Row 1039
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1039 | an `exit` out of an `atomic` block to an enclosing `label` loses the block's writes on both paths: after `label done`, `atomic do`, `g := 7`, `exit … | FIXED | implementation gap (runtime) | `basic/expressions/atomic.tex`, "Atomic Expressions" | `ProjectFortress/compiler_tests/ExitOutOfAtomicCompiled.test` | climb batch 31 rung L | fixed `e8b20935d`; walk: tests/ExitOutOfAtomicWalk.fss; full text: history, row 1039 |
+
+### Row 1040
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1040 | under walk a `catch` clause of `Exception`, in a `try` between an `exit` and its `label`, takes the exit: the clause's body runs and the label block goes on after the `try`; compiled, the exit passes the clause | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/label.tex`, "Label and Exit" | `ProjectFortress/tests/XXXExitThroughCatchWalk.fss` | climb batch 31 rung L | siblings: 81. `leave(1)` of the test gives 101 for 1 and counts one catch. Walk's `try` offers an exit that passes it to the `catch` clauses as the library's object `LabelException`, an `UncheckedException` (`interpreter/evaluator/Evaluator.java:1453-1456`; `Library/FortressLibrary.fsi:1234`). The specification names no `LabelException`: an exit completes abruptly until its label takes it, and only `finally` clauses run on the way. Compiled, the exit is no `FException`, the only class a `try` catches (`compiler_tests/LabelExitCompiled`, `throughTry`). Workaround: keep the exit out of a `try` that catches `Exception`. |
+
+### Row 1041
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1041 | an `exit` that runs after its `label` block has completed, from a function made in the block and kept, ends a compiled program with an uncaught `LabelExit`; under walk a `try` around the call catches it as `LabelException` | CONTESTED | implementation gap (codegen) | silent | `ProjectFortress/compiler_tests/ExitAfterLabelCompletedCompiled.test` | climb batch 31 rung L | siblings: 81, 1039. The specification is silent on an exit to a label block no longer evaluated. Compiled: 'com.sun.fortress.runtimeSystem.LabelExit: exit from a label block that has completed', status 1; no `catch` takes it. Walk: without a `try`, 'exit from nonexistent label block gone'; `catch e LabelException` takes it (`interpreter/evaluator/Evaluator.java:1456-1459`). Codegen never throws the libraries' `LabelException` (`Library/CompilerLibrary.fss:191`). Such an exit commits the `atomic` blocks it leaves, on both paths, and under walk a `tryatomic` outside `atomic`, where a `try` catches it. Unsettled: whether such an exit is a `LabelException` that a program may catch. |
+
+### Row 1042
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1042 | the paths differ on which evaluation of a `label` block an `exit` leaves where the block is evaluated again inside itself: compiled, the evaluation in which the exit's function was made; under walk, the innermost one running, matched by the label's name | CONTESTED | implementation gap (walk) | `basic/expressions/label.tex`, "Label and Exit" | `ProjectFortress/compiler_tests/LabelEvaluationIdentityCompiled.test` | climb batch 31 rung L | siblings: 81. A recursive `descend` whose body is `label here`: the function `fn () => exit here with 100`, made at depth 2 and called at depth 0, gives 102 compiled and 104 under walk. Walk's `forLabel` takes any exit of its name (`interpreter/evaluator/Evaluator.java:628-645`); `CodeGen.forLabel` gives each evaluation an identity. The specification scopes the target statically, and says that a label completes normally where its body completes abruptly with an exit whose target is its name, which the innermost evaluation's body does. Unsettled: which reading stands; the test asserts the compiled answer. |
+
+### Row 1065
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1065 | under walk a `typecase` arm that is a tuple of a name and a type binds the name to the whole selector, not to its element: `(first, ZZ32) => first` … | FIXED | implementation gap (walk) | silent | `ProjectFortress/tests/TypecaseTupleArmMixedBinderWalk.fss` | climb batch 33 rung D | fixed `6fdfb985d`; full text: history, row 1065 |
+
+### Row 1068
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1068 | under walk, the names of a `typecase` clause's tuple pattern that holds an element given by its type alone are not bound to their elements: `(s: … | FIXED | implementation gap (walk) | `basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/tests/TypecaseTypeOnlyElementWalk.fss` | climb batch 33 rung V's skeptic | fixed `6fdfb985d`; full text: history, row 1068 |
+
+### Row 1078
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1078 | compiled against the one library, `FortressLibrary`'s class fails the JVM's verification as it loads, 'VerifyError: Bad local variable type' in … | FIXED | implementation gap (codegen) | `basic/expressions/label.tex`, "Label and Exit" | `ProjectFortress/compiler_tests/BlockBindingScopeCompiled.test` | the arrays teaching page's workers | fixed `42c9f707d`; full text: history, row 1078 |
+
+### Row 1110
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1110 | under walk an `exit` out of a `tryatomic` block that no `atomic` block encloses, to an enclosing `label`, never reaches the label: … | FIXED | implementation gap (walk) | `basic/expressions/atomic.tex`, "Atomic Expressions" | `ProjectFortress/tests/ExitOutOfTryAtomicWalk.fss` | climb batch 35 rung A | fixed `95e32419c`; full text: history, row 1110 |
+
+### Row 1111
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1111 | under walk an exception thrown out of a `tryatomic` block that no `atomic` block encloses never reaches a `catch` clause around it: … | FIXED | implementation gap (walk) | `basic/expressions/atomic.tex`, "Atomic Expressions" | `ProjectFortress/tests/ThrowOutOfTryAtomicWalk.fss` | climb batch 35 rung A's skeptic | fixed `95e32419c`; full text: history, row 1111 |
+
+### Row 1164
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1164 | under walk a `typecase` clause whose tuple pattern names two elements `_` stops when it is taken, 'Redefinition of Var/value _', where a tuple binding `(_, _) = p` binds no name | NEGATIVE-VERIFIED | implementation gap (walk) | silent | none | climb batch 37b rung W's skeptic | siblings: 143, 1068. `Evaluator.bindByPosition` binds every plain pattern's name, `_` among them, as the old pairing did (`interpreter/evaluator/Evaluator.java:1492-1509`); the same on the base's code. Command: `bin/fortress P.fss` with `typecase p of (_: String, _: ZZ32) => "wild" else => "other" end` for `p = ("w", 1)`. The typecase chapter says nothing of `_` in a pattern. Workaround: give the elements distinct names. |
+
+### Row 1165
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1165 | the compiled checker refuses as unreachable a `typecase` clause whose tuple pattern nests a tuple at an element of static type `Any`: for `a: Any, b: Any`, `typecase (a, b) of (ZZ32, q: (s: String, ZZ32)) => s` is refused, 'is unreachable'; walk takes it for `(3, ("k", 4))` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/compiler_tests/XXXTypecaseNestedTupleUnderAny.test` | climb batch 37b rung W's skeptic | siblings: 1064, 1081. A value of `Any` can be a tuple, so the clause's type meets the selector's; with `b: (Any, Any)` the checker accepts the clause, on the prelude and with `FORTRESS_LIBRARY=one`. Where the checker decides reachability is not traced. Workaround: declare the element at a tuple type. |
+
+### Row 69
+
+its citations written R-N by rewrite-row-citations.py
+
+| 69 | `fortress typecheck` is not an oracle for interpreter programs: it checks against `Library/CompilerLibrary.fsi` | NEGATIVE-VERIFIED | packaging (tools) | silent | none | ours | siblings: 833. `ProjectFortress/src/com/sun/fortress/Shell.java:463-466` (at 5657631793) calls `useCompilerLibraries()` for `typecheck`, so a program that runs under walk gets `Vector is undefined.`. `typecheck-old` (`:475-482`), a dead mode that the switch-over keeps, uses the interpreter library with the Scala checker off and type checking on, so, by reading, a component that reaches the checker stops at 'The Java version of the type checker is gone now.' (`ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java:229`). Probe `explorations/libvector-probes/p30_capstone.fss`, gone. Under `FORTRESS_LIBRARY=one`, `typecheck` reads the one library: `f(i: Index)` passes it. |
+
+### Row 70
+
+its citations written R-N by rewrite-row-citations.py
+
+| 70 | the compiled path works end to end for what `CompilerLibrary` covers, including implicit tuple parallelism and `atomic` | POSITIVE-VERIFIED | — | `Specification/basic/expressions/atomic.tex`, "Atomic Expressions" | none | ours | `p12 200.0`, `p13 10.0`, from probes `explorations/compiler-probes/p12.fss` and `p13.fss` (each a `var acc` declared inside a function), in the parent of c69cb2064. `atomic` on a variable declared at a component's top level is correct too since repair batch R1 (`42d51c47`, test `AtomicTopLevelVar`), in a function body or a loop body. Not covered: as the trailing expression of a `do … also` arm the class does not verify (row 322), and a Fortress exception thrown out of an `atomic` block leaves the block's writes visible (row 324). full text: history, row 70 |
+
+### Row 71
+
+its citations written R-N by rewrite-row-citations.py
+
+| 71 | `import List` fails on the compiled path: the compiler's prelude has no `ZeroIndexed`, `LexicographicOrder`, `Comprehension`, `BigReduction`, `MonoidReduction`, `Indexed`, `ImmutableArray` or `Array`, which `Library/List.fsi` and the `Library/CovariantCollection.fsi` that it imports name | NEGATIVE-VERIFIED | library gap vs spec (prelude) | `Specification/library/optional-libraries.tex`, "List" | none | ours | siblings: 288. The refusals (12 errors, rc=255, `bin/fortress compile ProjectFortress/tests/ListTest.fss` at `cc47b637d`) are raised inside the two apis: `CovariantCollection.fsi`'s first, `ImmutableArray` (`:19`, `:25`), `Array` (`:26`, `:27`), `MonoidReduction` (`:53`), `Comprehension` (`:61`), then `Library/List.fsi`'s `ZeroIndexed` (`:69`), `LexicographicOrder` (`:70`), `Comprehension` (`:116`), `BigReduction` (`:119`), `Indexed` (`:126`) and `MonoidReduction` (`:137`); walk runs the same file to `PASS`. `HasRank` and `Maybe` are declared (`Library/CompilerLibrary.fsi:272`, `:221`). The prelude is deleted at the switch-over. full text: history, row 71 |
+
+### Row 72
+
+its citations written R-N by rewrite-row-citations.py
+
+| 72 | G2 — no generic `array[\T\](n)` | DUPLICATE | library gap vs spec (prelude) | `library/default-libraries.tex`, "FortressLibrary" (subsection Array support, typeset from `Library/FortressLibrary.fsi`) | none | ours | duplicate of row 305; full text: history, row 72 |
+
+### Row 73
+
+its citations written R-N by rewrite-row-citations.py
+
+| 73 | G3 — no `exp` / `log` | FIXED | library gap vs spec (prelude) | `library/default-libraries.tex`, "FortressLibrary" (subsection Numeric hierarchy, typeset from `Library/FortressLibrary.fsi`) | `ProjectFortress/library_tests/RR64FunctionsRungF.test` | ours | fixed b70ed4590 (climb batch 1, rung F); full text: history, row 73 |
+
+### Row 74
+
+its citations written R-N by rewrite-row-citations.py
+
+| 74 | G4 — the compiled path has no generic `BIG` operators over `Generator[\T\]` and no user-declared reductions at arbitrary element types; `SUM` exists only at `ZZ32` over `GeneratorZZ32` | NEGATIVE-VERIFIED | library gap vs spec (prelude) | `Specification/basic/expressions/reductions.tex`, "Summations and Other Reduction Expressions" | none | ours | `Generator[\T\]`-driven `__bigOperator` is missing at library level; open: a `BIG` operator over `Generator[\T\]` at any `T`, and a reduction object that a program declares at its own element type. The prelude has `opr BIG +()` and `opr BIG +(g: GeneratorZZ32)` over the reduction object `ZZ32Addition` (`Library/CompilerLibrary.fsi:178-179`, `:161`, at c124c6b65), the shape of the `BIG MAX` pair beside them (`:181-182`), gated by `ProjectFortress/library_tests/BigSumRung8.test`. `SUM` over a varargs parameter is refused in the checker (row 604). Probe `explorations/compiler-probes/p11.fss`, no longer in the tree. full text: history, row 74 |
+
+### Row 75
+
+its citations written R-N by rewrite-row-citations.py
+
+| 75 | `nanoTime()` has a different type on the two paths, `RR64` compiled and `ZZ64` under walk, so a program that passes its result where a `ZZ64` is expected does not compile | NEGATIVE-VERIFIED | library gap vs spec (prelude) | `library/default-libraries.tex`, "FortressLibrary" (subsection Top-level primitives, typeset from `Library/FortressLibrary.fsi`) | `explorations/tparallel.fss` | ours | Walk runs it; `bin/fortress compile tparallel.fss` refuses its `ms(t0, t1)`, declared over `ZZ64`: `(ZZ64, ZZ64)->ZZ64 is not applicable to an argument of type (RR64, RR64)`. `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:23` declares `nanoTime(): RR64` (body `CompilerBuiltin.fss:352`); `Library/FortressLibrary.fsi:2563` at c124c6b65, from which the specification's section is typeset, declares `ZZ64`. `Library/FortressLibrary.fss:4522`'s `nanoTime():ZZ64` names `simpleLongArith.longNanoTime`, a Java `long`, which the checker reads as `ZZ64`; the prelude's `RR64` declaration is unchanged, so the gap stands until the switch-over deletes the prelude. full text: history, row 75 |
+
+### Row 76
+
+its citations written R-N by rewrite-row-citations.py
+
+| 76 | G6 — string juxtaposition inserts spaces on the compiled path, silently changing almost every program's output | NEGATIVE-VERIFIED | library bug (prelude) | `Specification/basic/operators/operators.tex`, "Operators"; `Specification/basic/expressions/constant.tex`, "Types of Static Expressions" | `ProjectFortress/compiler_tests/XXXJuxtConcatRungS.test` | ours | One token: `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:406` defines `String` juxtaposition as `self \|\|\| b`, the concatenation that inserts a space, where `Library/FortressLibrary.fss:4328-4329` use `\|\|`. Walk `k=5`, compiled `k= 5`. The chapter makes juxtaposition with a string on the left concatenation, `\|\|` with no separator. The ladder file `tests/simplify1.fss`, which the code generator now compiles, prints FAIL by this row: its `joinString(a, b) = a b` answers "cat dog". Link test `ProjectFortress/compiler_tests/JuxtConcatRungSLink.test`; the expected failure goes red on a local fix of the token. Rows 314 and 316 avoid it by writing `\|\|`. full text: history, row 76 |
+
+### Row 304
+
+its citations written R-N by rewrite-row-citations.py
+
+| 304 | the code generator compiles a local function as a closure, but refuses three forms that the specification allows: a local function with static parameters of its own, two local functions of one name in a block, and the `atomic` modifier | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/basic/functions.tex`, "Local Function Declarations" | `ProjectFortress/compiler_tests/XXXLocalFunctionGenericCompiled.test` | ours (kernels probe) | siblings: 701, 865. `CodeGen.forLetFn` throws 'Can't compile a local function with static parameters of its own yet', 'Can't compile overloaded local functions yet' and 'Can't compile a local function with this modifier yet' (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:3588-3592` at d96242f0a), after the checker passes each program. Other reproducers: `XXXLocalFunctionOverloadedCompiled.test`, `XXXLocalFunctionAtomicCompiled.test`. Also refused there: a helper binding (row 865), a contract (row 701). Walk: only without static parameters (row 1020). Workaround: lift the function to component level, or give each overload its own name. |
+
+### Row 305
+
+its citations written R-N by rewrite-row-citations.py
+
+| 305 | the compiled path has no array type: `Array`, `Array1`/`2`/`3` and `Vector` are undefined and there is no generic `array[\T\]` constructor; the prelude ships only `ZZ32Vector` and `StringVector` | NEGATIVE-VERIFIED | library gap vs spec (prelude) | `library/default-libraries.tex`, "FortressLibrary" (subsection Array support, typeset from `Library/FortressLibrary.fsi`) | `explorations/run-c4/src/FlatArrays.fss` | kernels probe | siblings: 310. `fortress compile` of `explorations/run-c4/src/FlatArrays.fss` stops in DISAMBIGUATE (77 errors at `b176a4b79`: `Array is undefined.` 60, `Array3` 11, `Vector` 6), and so do three microGPT-shaped kernels, whose `SQRT`, `^` and `RR64` juxtaposition compile. `array[\RR64\](4)` gives `Function array is not defined.` No minimal shim: `FlatArrays` uses the array protocol (`fill`, `map`, `ivmap`, `t()`, `get`/`put`/`init0`/`replica`, `import NatReflect`), `NativeArray.fss` plus about 1,000 lines of `FortressLibrary` (row 310). Vectors: `CompilerBuiltin.fsi:563`, `:582`. Report `explorations/perf-probes/kernels/REPORT.md`. full text: history, row 305 |
+
+### Row 308
+
+its citations written R-N by rewrite-row-citations.py
+
+| 308 | the compiled checker refuses the interpreter's library made the compiler's prelude: the type checker reports errors in the library's own apis, 92 at 95 locations at the prelude probe | FIXED | library bug (library) | `Specification/basic/traits.tex`, "Trait Declarations" | `explorations/coordinator/tools/distance/run.sh` | prelude probe | fixed `2bff2fe23`; climb batch 22's landing cleared the last: the distance stage reads `#total 0` and `#crash none` over the twelve apis and components under the bound `Any` (F-53; `reviews/phase3-exit/zero-audit.md`, A.1). Under the compile command's bound `Object` they give 685 (row 412, F-289); `List`'s two imports are rows 828 and 829, and the library's other components F-290; full text: history, row 308 |
+
+### Row 309
+
+its citations written R-N by rewrite-row-citations.py
+
+| 309 | `builtinPrimitive` is an interpreter mechanism with no compiled-path counterpart, the only codegen-specific thing in the interpreter's library: … | FIXED | design limit (codegen) | silent | `ProjectFortress/compiler_tests/NativeHelperBindingCompiled.test` | prelude probe | fixed `98b04d371`; full text: history, row 309 |
+
+### Row 310
+
+its citations written R-N by rewrite-row-citations.py
+
+| 310 | plain-Fortress library code passes the compiled path's name resolution and type rules away from `nat` static parameters: C4's `FlatArrays.fsi`, 63 api and 189 component lines with no natives, type-checks with zero errors of its own against the interpreter's prelude | POSITIVE-VERIFIED | — | silent | none | prelude probe | Every error in the run is the prelude's (row 308); `FlatArrays`' only failure is row 307's `nat` crash, from 20 of its 63 api lines and 30 of its 189 component lines, and forced past the api errors the component dies there, before DESUGAR and CODEGEN. So what stops the compiler from using the interpreter's library is the checker, row 307 first and row 308 second, not code generation (row 309). In the compiler's world the same file gives row 305's 77 errors. Probes `explorations/perf-probes/prelude/09-flatarrays-worldflip.out` and `10-flatarrays-dropapi.out`, no longer in the tree; report `explorations/perf-probes/prelude/REPORT.md`. full text: history, row 310 |
+
+### Row 314
+
+its citations written R-N by rewrite-row-citations.py
+
+| 314 | the compiled path's prelude lacks the specification's comparing `assert(x: Any, y: Any, failMsg: Any...)` and its `deny`, declaring them only at `ZZ32`, `String` and `Character`, so a call such as `assert(3 IN C, true, "...")` is refused: `Could not check call to function assert` | NEGATIVE-VERIFIED | implementation gap (prelude) | `library/default-libraries.tex`, "FortressLibrary" (subsection Assertions, typeset from `Library/FortressLibrary.fsi`) | none | ladder rung 4 | siblings: 604. `Library/CompilerLibrary.fsi:45-58` declare `assert` at `(ZZ32, ZZ32)` and `(String, String)`, with or without a message, and at `(Character, Character, String)`, and `deny` at the three-argument shapes; a `(Boolean, Boolean, String)` call, a pair of objects or a second message value is refused, as in the team's four `objectCC_*mutVar*` tests (`explorations/compile-ladder/baseline-2026-09-19/ladder.tsv:315-318`). The `Any` form cannot be copied: `opr ===` over `Any` compares boxes, and a varargs parameter's use is refused there (row 604). Workaround: `assert(3 IN C, "...")` (`:36`). full text: history, row 314 |
+
+### Row 316
+
+its citations written R-N by rewrite-row-citations.py
+
+| 316 | the compiled path's `String` declares `\|\|`, `\|\|\|`, `//` and `juxtaposition` with `self` on the left only, so `1 \|\| "a"` is refused on the compiled path, where walk answers `1a`, and `1 "a"` meets the same one-sided form | NEGATIVE-VERIFIED | implementation gap (prelude) | `basic/operators/juxtameaning.tex`, "Juxtaposition"; `library/default-libraries.tex`, "FortressLibrary" (subsection Ranges, trait `String`, typeset from `Library/FortressLibrary.fsi`) | none | ladder rung 5 | siblings: 76. `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:37-40` declare each as `opr OP(self, b:Object)`: `(String, Object)->String is not applicable to an argument of type (NaturalNumeral[\1,10,1\], String)`. Walk's library has top-level `opr \|\|(a:Any, b:String)` and its kin, as for `juxtaposition`. The compiled `//` puts `makeCharacter(10)` between its operands (`CompilerBuiltin.fss:407`), where walk's `newline` is `lineSeparator` (`Library/String.fss:578`). The prelude goes at the switch-over. Probe `SkCompiledLeft.fss`, never committed: `explorations/compile-ladder/rung-library-meets/SKEPTIC.md` section 5. full text: history, row 316 |
+
+### Row 331
+
+its citations written R-N by rewrite-row-citations.py
+
+| 331 | the compiled prelude declares `Maybe`'s empty case as a non-parametric `Nothing` and refuses the parametric `Nothing[\T\]` that the specification, the one library and the corpus write: 'Unexpected type for a singleton object reference' | NEGATIVE-VERIFIED | library gap vs spec (prelude) | `Specification/basic-lib/convenience.tex`, "Convenience Types"; `Specification/basic/exceptions.tex`, "Information of Exceptions" | none | climb batch 1, rung M | The prelude has `value object Nothing end` and `NothingObject[\T\]`, coerced to `Maybe` (`Library/CompilerLibrary.fsi:221-234` at c124c6b65). Compiled, it stops `ProjectFortress/tests/ExceptionScoping.fss:31` and `oddJuxt.fss:22`. The spellings cannot coexist: beside the bare `Nothing`, `Nothing[\T\]` is 'Incorrect number of static arguments'. Workaround, compiled: write the bare `Nothing` where a `Maybe` is expected. It goes with the prelude at the switch-over (POSITIONS, "`Maybe`'s empty case"). Probes `explorations/compile-ladder/rung-maybe/probes/`, in the parent of ab067d9b6. full text: history, row 331 |
+
+### Row 332
+
+its citations written R-N by rewrite-row-citations.py
+
+| 332 | the one library's `Maybe` has no `isNothing`, which the specification declares on it: under walk `Just[\ZZ32\](7).isNothing` is "Cannot find … | FIXED | library gap vs spec (library) | `Specification/basic-lib/convenience.tex`, "Convenience Types" | `ProjectFortress/tests/MaybeIsNothingWalk.fss` | climb batch 1, rung M's skeptic | fixed `c94f7cefc`; full text: history, row 332 |
+
+### Row 339
+
+its citations written R-N by rewrite-row-citations.py
+
+| 339 | a generic function or object instantiated at the void type `()` compiles and dies at run time with `AbstractMethodError` when a parameter has the static parameter's type, also when dispatch picks a generic overload: `h[\T\](x: T): ZZ32 = 1` called as `h(())` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/types-vals-vars.tex`, "Types in the Fortress Standard Libraries"; `basic/expressions/generators.tex`, "Generators" | none | rung M's skeptic, narrowed by a later probe | siblings: 832. The claim's `h`, compiled, dies so (`explorations/perf-probes/bound-any-compiled/REPORT.md`). The prelude's `Just[\()\](())` dies alike (`Maybe`'s `filter`, `Library/CompilerLibrary.fsi:227`). By `javap`: the closure `id⟦☃⟧` defines `apply(LFVoid;)`; the interface `Arrow⟦☃,☃⟧` declares `apply()`. `NamingCzar` writes `☃` for no parameter and for `()` alike (`ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java:1212`, `:1305-1306`, at c124c6b65); the void cases of `runtimeSystem/InstantiatingClassloader.java:604`, `:1009`, `:1116`, `:1229` add no nullary bridge. Workaround: a parameter not of type `T`, or walk. full text: history, row 339 |
+
+### Row 344
+
+its citations written R-N by rewrite-row-citations.py
+
+| 344 | the compiler prelude declares none of the locality functions the specification names, `shared`, `isShared` and `localize`: `shared(3)` is `3` under walk and refused on the compiled path with `Variable shared is not defined.` | NEGATIVE-VERIFIED | library gap vs spec (prelude) | `Specification/advanced/parallelism-locality/shared-local.tex`, "Shared and Local Data" | none | climb batch 2 rung X's skeptic | The interpreter's library declares them at `Library/FortressLibrary.fsi:45`, `:47`, `:49` (bodies `.fss:65`, `:67`, `:69`). The corpus test `ProjectFortress/compiler_tests/ExportVarRungXApi.fsi` declares a `shared` of its own in an api, which is safe only while the compiler prelude has none: closing this row breaks it. Row 343 is the interpreter's half of the same name. Probe `explorations/compile-ladder/rung-export-var/probes/skeptic/SkKwCall.fss`, no longer in the tree. full text: history, row 344 |
+
+### Row 355
+
+its citations written R-N by rewrite-row-citations.py
+
+| 355 | `Library/PureList.fsi:41` declares `trait List[\E\] extends { Equality[\E\], ZeroIndexed[\E\] }`, which is ill formed: "The static argument E does not … | FIXED | library bug (library) | `Specification/basic/trait-parameters.tex`, "Type Parameters"; `Specification/advanced/overloading.tex`, "Principles of Overloading" | `ProjectFortress/one_library_tests/OneLibraryPureListImport.test` | climb batch 3, rung L | fixed `b465ba04a`; full text: history, row 355 |
+
+### Row 356
+
+its citations written R-N by rewrite-row-citations.py
+
+| 356 | a flat string's `split()` and `splitWithOffsets()` return `Maybe[\Generator[\(ZZ32, String)\]\]`, not a subtype of the api's generator types | FIXED | library bug (library) | `Specification/basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/FlatStringSplit.fss` | climb batch 3, rung L's skeptic | fixed 0ae526b31 (climb batch 8, rung M); full text: history, row 356 |
+
+### Row 367
+
+its citations written R-N by rewrite-row-citations.py
+
+| 367 | the compiled checker cannot type a method call on a receiver whose type is a union: `(if b then Box(1) else Pt(2) end).asString` dies in `fortress compile`, "You should be able to call methods on this type,OR(Pt,Box)but this is not yet implemented." | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/expressions/if.tex`, "If Expressions"; `Specification/basic/types-vals-vars.tex`, "Intersection and Union Types" | `ProjectFortress/compiler_tests/XXXUnionMethodRungS.test` | climb batch 3 rung S, repair round | `traitTypesCallable`'s `SUnionType` case calls `NI.nyi`, a `java.lang.Error` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Common.scala:106-108`). The `if` has the union type, and S ∪ U ≼ T when S ≼ T and U ≼ T, so the receiver is an `Object` and `asString` applies. Workaround: bind the receiver to an `Object`-typed local first. Also met as `pick(true).asString` and as the first error of the ladder file `ProjectFortress/tests/commonSuper.fss`; listed in `explorations/coordinator/map/dormant-code.md:214`. full text: history, row 367 |
+
+### Row 368
+
+its citations written R-N by rewrite-row-citations.py
+
+| 368 | the native-wrapper generator refuses an imported Java class if any of its public methods has a parameter or result type with no Fortress counterpart, and its message names no method | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | climb batch 3 rung S, repair round | siblings: 895, 874. A private method no longer counts: `FortressMethodAdapter.visitMethod` skips a method whose access has `ACC_PRIVATE`, as it skips `<init>`, `<clinit>` and unsayable descriptors (`ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java:257-275`); `compiler_tests/NativeHelperPrivateUnmappedCompiled` binds a helper whose class holds a private `Class<?>` method. A public method with an unmapped type still fails the whole import: `toImplFFFF` throws 'No Fortress type (yet) for foreign Java type descriptor ...', which names the type and not the method it is given (`:295-302`). Workaround: give each public helper a mappable signature. |
+
+### Row 377
+
+its citations written R-N by rewrite-row-citations.py
+
+| 377 | a component that imports the compiler prelude's `stringOps` natives and applies them to fifteen values dies in the code generator, `Error trying to close method scope.`; applied to three values it compiles and runs | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | climb batch 3 rung S's second skeptic | The probe `explorations/compile-ladder/rung-default-rendering/probes/skeptic/Sk2OldNew.fss` (parent of ab067d9b6) passes `stringOps.asString` and `defaultAsString`, imported by `import java`, fifteen values from `ZZ32` to `()`, a tuple and a function. `bin/fortress compile` of it at c124c6b65 stops rc=1 with an instruction dump, thrown at `compiler/codegen/CodeGen.java:2874` from an `ArrayIndexOutOfBoundsException` in `visitMaxs`; without any one of `()`, the tuple, the function, `Nothing` or `None` it still stops, so none alone is the cause. The three-value probe is Sk2NewOne, beside it. full text: history, row 377 |
+
+### Row 442
+
+its citations written R-N by rewrite-row-citations.py
+
+| 442 | the compiled path's prelude lacks conversions and operations the revised number chapters state: `ZZ32` values into `RR64`, `NN32` into `ZZ64`, `RR64`'s `check`/`check_star`, `/` on `ZZ32`, `^` on `ZZ64`, shifts, `GCD` and `LCM` on `NN32`/`NN64` | NEGATIVE-VERIFIED | implementation gap (prelude) | `Specification/basic-lib/numbers.tex`, "Rational Numbers"; `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/compiler_tests/XXXInferPromoteNN32.test` | climb batch 6 rung T's skeptic | siblings: 349. Closes at the switch-over (POSITIONS, "The library route."). `RR64` coerces from the two numeral types and `RR32` only, `RR32` from the two numeral types only, `ZZ64` from `NaturalNumeral` and `ZZ32` only (`LibraryBuiltin/CompilerBuiltin.fsi:401-404`, `:444-446`, `:147-149`): a `ZZ32` value where an `RR64` is expected is refused; write `i.asRR64`. `ZZ`, `ZZ64`, `NN64` lack `asRR64` and `asFloat`; `StandardTotalOrder` (`Library/CompilerAlgebra.fsi:16-22`) lacks `MIN`/`MAX`. Also gated: `XXXNNShiftRungP`, `XXXNNGcdLcmRungP`, `XXXMaxNN32IntoZZ64RungM`. full text: history, row 442 |
+
+### Row 467
+
+its citations written R-N by rewrite-row-citations.py
+
+| 467 | the compiled checker refuses `copy` at `StandardMutableArrayType` by the Meet Rule | FIXED | library gap vs spec (library) | `Specification/advanced/overloading.tex`, "The Meet Rule for Dotted Methods" | `ProjectFortress/tests/LibraryMeetDeclarations.fss` | climb batch 7, rung A's skeptic | fixed 0ae526b31 (climb batch 8, rung M); full text: history, row 467 |
+
+### Row 553
+
+its citations written R-N by rewrite-row-citations.py
+
+| 553 | the one library's `openRangeHelper` declared three overloads told apart only by a thunk's arrow type, which the language calls ambiguous | FIXED | library bug (library) | `Specification/basic/types-vals-vars.tex`, "Arrow Types" | `ProjectFortress/tests/LibraryOverloadFamilies.fss` | `reviews/overloading-judgement.md` section 3.6 | fixed 070ef39e5 (climb batch 7b, rung L); full text: history, row 553 |
+
+### Row 583
+
+its citations written R-N by rewrite-row-citations.py
+
+| 583 | the full sequential scalar ranges inherit two `map`s and the library has no type to declare their meet at | FIXED | library gap vs spec (library) | `Specification/advanced/overloading.tex`, "The Meet Rule for Dotted Methods" | `ProjectFortress/tests/RangeDeclarations.fss` | climb batch 8, rung M | fixed 631fb867e (climb batch 9, rung R); full text: history, row 583 |
+
+### Row 584
+
+its citations written R-N by rewrite-row-citations.py
+
+| 584 | the compiled overloading checker never checks an overloaded operator whose name is not a word of capitals: `opr +(x:A, y:A)` beside `opr +(x:B, y:B)` … | FIXED | implementation gap (checker) | `basic/operators/operators.tex`, "Operators"; `advanced/overloading.tex`, "Overloaded Functional Declarations" | `ProjectFortress/compiler_tests/XXXSymbolicOperatorOverloadUnrelated.test` | climb batch 8, rung M and its skeptic | fixed `108ab82d6`; the stages beside it, on the rung's tree with every operator checked: distance 5, count 3, '#crash none'; full text: history, row 584 |
+
+### Row 585
+
+its citations written R-N by rewrite-row-citations.py
+
+| 585 | `String`'s `\|\|`, `\|\|\|`, `//` and `///` each pair `(a:Any, self)` with `(self, b:Any)`, the shape the specification refuses, which the checker … | FIXED | library bug (library) | `Specification/advanced/overloading.tex`, "The Meet Rule for Functional Methods" | `ProjectFortress/tests/StringConcatenationFamiliesWalk.fss` | climb batch 8, rung M and its skeptic | fixed `557cabb04`; walk values kept; the full-check stage, perf-probes/symbolic-operators-2/run-shadow.sh catch: String's 40 family sites gone, 191 to 5 with climb batch 21's run 1 merged; full text: history, row 585 |
+
+### Row 604
+
+its citations written R-N by rewrite-row-citations.py
+
+| 604 | the compiled checker's varargs: under the compiled library, which declares no `ImmutableArray`, every use of a varargs parameter, in a body, a contract or a function expression, is refused | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/functions.tex`, "Function Declarations", "Function Applications" | `ProjectFortress/compiler_tests/XXXVarargsBodyIterates.test` | ours (climb batch 9, rung S) | siblings: 314. 'The varargs parameter rest is used, whose type ImmutableArray[\ZZ32,ZZ32\] the libraries do not declare.', the `VarRef` rule (`scala_src/typechecker/impls/Misc.scala:629-640` at c124c6b65); it is bound at `ImmutableArray[\T, ZZ32\]` of the library in use (`staticenv/STypeEnv.scala:191-193`). A call with no varargs argument passes (`VarargsNoTrailingArgument`), as do the one library's `assert` calls with five and six (`Library/String.fss:446-447`, `:486`). Also `XXXVarargsParamNotItsElement`, `XXXVarargsContractUse`, `XXXVarargsFunctionExpressionUse`; all four go red at the switch-over, whose library declares `ImmutableArray`. Codegen: F-390. full text: history, row 604 |
+
+### Row 611
+
+its citations written R-N by rewrite-row-citations.py
+
+| 611 | walk's Meet Rule check skips symbolic operators: an object that inherits two functional `\|\|` of overlapping parameter types with no declaration on their meet loads and runs under walk, where the specification refuses it | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "The Meet Rule for Functional Methods" | `ProjectFortress/tests/XXXFunctionalMethodMeetOperator.fss` | climb batch 10, rung W; the test its skeptic | siblings: 342. Walk's check reads an operator only if `NodeUtil.validOp` admits it, a word of capitals (`checkedName`, `interpreter/evaluator/values/OverloadedFunction.java:2071-2075` at c124c6b65), so it skips every symbolic operator; the compiled checker reads every operator and refuses the pair, `XXXFunctionalMethodMeetOperatorChecker`. In the library, `EmptyString` declares the meet (`Library/String.fss:326`). The test's traits exclude `String`, since walk refuses on a cold cache (row 342) a program's functional `\|\|` that can meet `String`'s `opr \|\|(a:String, b:Any)`. Compiled, the test stops at `Vo \|\| 3`: 'Ambiguous coercion in call to operator \|\|'. full text: history, row 611 |
+
+### Row 620
+
+its citations written R-N by rewrite-row-citations.py
+
+| 620 | the compiled checker crashes on a local function whose parameter type is left out: a reference to `body(i): ZZ32 = i + x` stops with "Type is not … | FIXED | implementation gap (checker) | `Specification/basic/functions.tex`, "Local Function Declarations"; `Specification/basic/inference.tex`, "Type Inference" | `ProjectFortress/compiler_tests/XXXLocalFunctionUntypedParam.test` | climb batch 10 rung C and its first skeptic | fixed `2d22d3a35`; the companion `XXXLocalFunctionUntypedParamAndReturn` is keyed on the same refusal, "Missing parameter type for n".; full text: history, row 620 |
+
+### Row 621
+
+its citations written R-N by rewrite-row-citations.py
+
+| 621 | a local function with neither parameter nor return type declared, called in a `for` loop's body, crashes the compiled checker: "TryChecker returned an … | FIXED | implementation gap (checker) | `Specification/basic/functions.tex`, "Local Function Declarations"; `Specification/basic/inference.tex`, "Type Inference" | `ProjectFortress/compiler_tests/XXXLocalFunctionUntypedParamInLoop.test` | climb batch 10 rung C | fixed `2d22d3a35`; full text: history, row 621 |
+
+### Row 622
+
+its citations written R-N by rewrite-row-citations.py
+
+| 622 | `Array3`'s `asString` meets row 621's checker crash, "TryChecker returned an untyped expr" | DUPLICATE | implementation gap (checker) | `Specification/basic/functions.tex`, "Local Function Declarations" | `ProjectFortress/compiler_tests/XXXLocalFunctionUntypedParamInLoop.test` | climb batch 10 rung C | duplicate of row 621; full text: history, row 622 |
+
+### Row 623
+
+its citations written R-N by rewrite-row-citations.py
+
+| 623 | the compiled checker's variance stage crashed on a trait method with a varargs parameter, `OptionUnwrapException` | FIXED | implementation gap (checker) | `Specification/basic/functions.tex`, "Function Declarations" | `ProjectFortress/compiler_tests/VarianceVarargsMethod.test` | climb batch 10 rung C | fixed aa07efb31 (climb batch 10, rung C); full text: history, row 623 |
+
+### Row 624
+
+its citations written R-N by rewrite-row-citations.py
+
+| 624 | the code generator does not compile a function or a method with a varargs parameter: a top-level function stops with "Can't compile VarArgs yet", a … | FIXED | implementation gap (codegen) | `Specification/basic/functions.tex`, "Function Declarations", "Function Applications" | `ProjectFortress/one_library_tests/OneLibraryVarargsCount.test` | climb batch 10 rung C and its first skeptic | fixed `e9bc2ed3e`; under the selection; OneLibraryVarargsOverloaded, OneLibraryVarargsMethod, OneLibraryVarargsOperator and OneLibraryVarargsLocalFunction beside it. Against the compiler's prelude, which declares no ImmutableArray (P-37), the code generator still refuses a varargs declaration, 'Can't compile VarArgs yet: the library in use, CompilerLibrary, declares no ImmutableArray, the type of a varargs parameter' (compiler_tests/XXXVarargsCodeGeneration.test, XXXVarargsMethodCodeGeneration.test). Under the selection, an overloaded varargs method, or a generic varargs function, beside another of its name with as many parameters still stops (row 1086); full text: history, row 624 |
+
+### Row 633
+
+its citations written R-N by rewrite-row-citations.py
+
+| 633 | three library getters invoke the getter `indices` with `()`: `getter indices() = s.indices()` at `Library/Set.fss:154`, `Library/PrefixSet.fss:478` … | FIXED | library bug (library) | `Specification/basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/IndicesGetterCalls.fss` | climb batch 10, rung G's skeptic | fixed `b872d65a1`; Fixed by climb batch 11 rung L, with the sibling `s.generator()` at `Library/CaseInsensitiveString.fss:28` (`ProjectFortress/tests/IndicesGetterCalls.fss`). `PrefixSet`'s getter, now `s.indices`, names a getter `PrefixSet` does not declare: row 658.; full text: history, row 633 |
+
+### Row 638
+
+its citations written R-N by rewrite-row-citations.py
+
+| 638 | the bare constructor `throw ForbiddenException`, which is not an exception value, is left at five sites of the library and three revival tests; … | FIXED | library bug (library) | `Specification/basic/expressions/throw.tex`, "Throw Expressions" | none | climb batch 10, rung N | fixed `b872d65a1`; the library's five throws and the revival's two witnesses pass CallerViolation since b872d65a1; the team's QuickCheckTest.fss:39 keeps a never-called bare throw; no gated program reaches them; full text: history, row 638 |
+
+### Row 650
+
+its citations written R-N by rewrite-row-citations.py
+
+| 650 | the code generator refuses a method declaration with the modifier `override`, "Don't know how to compile this kind of FnDecl", so the team's … | FIXED | implementation gap (codegen) | `Specification/basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/OverrideModifierCodeGeneration.test` | climb batch 11 rung C | fixed `d56eb8a88`; also OverrideBridgesCompiled.test; full text: history, row 650 |
+
+### Row 658
+
+its citations written R-N by rewrite-row-citations.py
+
+| 658 | `PrefixSet` declares no `indices`, so `IndexValuePrefixSetGenerator.indices`, which reads `s.indices`, stops walk on every prefix set | FIXED | library bug (library) | silent | `ProjectFortress/tests/PrefixSetIndices.fss` | climb batch 11 rung L | fixed `abe8b0342`; indices 0 # \|s\| (climb batch 12 rung R); full text: history, row 658 |
+
+### Row 680
+
+its citations written R-N by rewrite-row-citations.py
+
+| 680 | a local function with no written return type whose body calls a member of its group, itself included, stops the compiled checker, the thunks primed without the group: 'TryChecker returned an untyped expr' in a loop body (Array3's asString at `plane(k)`), 'intermediate nodes' elsewhere | FIXED | implementation gap (checker) | `basic/functions.tex`, "Local Function Declarations" | `ProjectFortress/compiler_tests/LocalFunctionSiblingInLoop.test` | climb batch 13 rung N | fixed `e4dabaa0c`; the thunks primed with the group (`impls/Decls.scala:414`), climb batch 15 rung C's line, held by `e75bb538b` for the count stage's time and landed after the walker split (row 730); also `LocalFunctionSiblingCall`; a recursive one now gets the 'reference cycle' refusal (`XXXLocalFunctionRecursiveUntypedReturn`); claim corrected by `explorations/compile-ladder/rung-checker-bounds/REPORT.md` section 10; full text: history, row 680 |
+
+### Row 695
+
+its citations written R-N by rewrite-row-citations.py
+
+| 695 | a compiled default body that returns `self` as its trait's self-type parameter dies at class load, `VerifyError: Bad return type`, where that … | FIXED | implementation gap (codegen) | silent | `ProjectFortress/compiler_tests/SelfTypeReturnSelfRun.test` | self-typed bodies measurement | fixed `6df780a7d`; full text: history, row 695 |
+
+### Row 701
+
+its citations written R-N by rewrite-row-citations.py
+
+| 701 | the code generator refuses a function or method declaration with a contract (`requires`, `ensures`, `invariant`): `forFnDecl` stops with "Don't know how to compile this kind of FnDecl"; walk runs the contract, and a broken `requires` raises `CallerViolation` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/functions.tex`, "Function Contracts" | `ProjectFortress/compiler_tests/XXXFunctionContractCodeGeneration.test` | territory map (spec-to-implementation) | siblings: 304, 352, 650, 781, 867. Guard: `header.getContract().isNone()` in `forFnDecl` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:3023` at c124c6b65); the object and trait guards hold the same condition (`:4384`, `:5303`), which no program reaches, as the disambiguator drops a trait's or object's contract (row 781). A declaration whose own header carries a `where` clause compiles, and nothing is emitted for its constraints, which only the checker enforces (`compiler_tests/WhereBound*Compiled`, `ComprisesWhereFunctionalMethodCompiled`); a `where`-clause variable's call dies (row 867). F-181. |
+
+### Row 732
+
+its citations written R-N by rewrite-row-citations.py
+
+| 732 | the code generator gives an object no forwarder for a method body that it inherits from an imported api's trait that is not first in its extends … | FIXED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/ApiTraitMethodNotFirstCompiled.test` | climb batch 16's Q1 probe | fixed `74f53ec88`; full text: history, row 732 |
+
+### Row 733
+
+its citations written R-N by rewrite-row-citations.py
+
+| 733 | the code generator crashes, 'Not in the trait table: C', on an object whose first supertrait is an imported api's trait and whose later supertrait … | FIXED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/TraitTableApiTraitCompiled.test` | climb batch 16's Q1 probe | fixed `d839b7421`; full text: history, row 733 |
+
+### Row 763
+
+its citations written R-N by rewrite-row-citations.py
+
+| 763 | on the compiled path, a value whose type has a `bool` static argument does not run: `unflagTrue(Flag[\true\](8))`, for `unflagTrue(f: Flag[\true\])` and `object Flag[\bool b\](v: ZZ32)`, compiles and stops at run time, 'NoClassDefFoundError: true$RTTIc' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/trait-parameters.tex`, "Bool Parameters" | `ProjectFortress/compiler_tests/XXXBoolStaticArgRun.test` | climb batch 17 rung W | siblings: 406, 761, 764. The instance `Flag[\true\]` names `true` as a class, where a size takes its descriptor from `RTTIsize.of` (F-129); the code generator gives a `bool` static parameter a type argument (F-36). The same in a method's parameter type and at a generic function's written `[\true\]`, `unflagF[\true\](Flag[\true\](7))`. Not traced further. Walk runs the test's program. |
+
+### Row 783
+
+its citations written R-N by rewrite-row-citations.py
+
+| 783 | generic `Indexed` pairs `opr[i:I]` with `opr[r:Range[\I\]]` and `opr[_:TrivialOpenRange]` over an unbounded index type `I`, invalid at `I = Object` or … | FIXED | library bug (library) | `advanced/overloading.tex`, "Subtype Rule"; `appendices/future.tex`, "Traits and Objects" | `ProjectFortress/tests/TupleIndexBoundWalk.fss` | the symbolic-operator sort probe | fixed `153887360`; the full check's site list: the 124 subscript sites gone, none come, 191 to 67 with rung B alone, 5 merged; full text: history, row 783 |
+
+### Row 784
+
+its citations written R-N by rewrite-row-citations.py
+
+| 784 | five library slips that only the check of symbolic operators sees: the api's six top-level `Vector` and `Matrix` `+` and `-`, which the component … | FIXED | library bug (library) | `advanced/overloading.tex`, "Meet Rule"; `basic/components/source-code.tex`, "Export Statements" | none | the symbolic-operator sort probe | fixed `557cabb04`; the full-check stage, perf-probes/symbolic-operators-2/run-shadow.sh catch: its 11 sites gone (the api's vector and matrix + and - 3, = 4, SubString's and Float's \|_\| 2, Maybe's two meets), 191 to 137 with rung S alone, 5 merged; full text: history, row 784 |
+
+### Row 790
+
+its citations written R-N by rewrite-row-citations.py
+
+| 790 | on the compiled path an object whose `extends` clause lists one trait twice compiles and links, and its class fails to load: `object Twice extends { … | FIXED | implementation gap (codegen) | `basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/DuplicateExtendsEntry.test` | climb batch 19 rung S's skeptic | fixed `e0b8983db`; full text: history, row 790 |
+
+### Row 796
+
+its citations written R-N by rewrite-row-citations.py
+
+| 796 | walk loads a `builtinPrimitive("…")` string only as the name of a glue class: a string that names a static method of `nativeHelpers/`, as P-58 asks of … | FIXED | implementation gap (walk) | silent | `ProjectFortress/tests/NativeHelperBindingWalk.fss` | POSITIONS cold read | fixed `640acb4a1`; full text: history, row 796 |
+
+### Row 812
+
+its citations written R-N by rewrite-row-citations.py
+
+| 812 | the code generator crashes on a generic trait that defines a member of a trait whose `comprises` clause lists a type at a `where`-clause type … | FIXED | implementation gap (codegen) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/ComprisesWhereMemberCompiled.test` | climb batch 21b rung C's skeptic | fixed `5073eb2aa`; full text: history, row 812 |
+
+### Row 819
+
+its citations written R-N by rewrite-row-citations.py
+
+| 819 | a postfix operator applied to a tuple operand stops the code generator, 'Error trying to close method scope', since the call passes the tuple as one … | FIXED | implementation gap (codegen) | `basic/operators/opr-overview.tex`, "Postfix Operators" | `ProjectFortress/compiler_tests/PostfixOperatorTupleOperandCompiled.test` | the code generator's distance probe | fixed `06cd09470`; full text: history, row 819 |
+
+### Row 820
+
+its citations written R-N by rewrite-row-citations.py
+
+| 820 | the code generator stops on a trait or object whose `extends` clause gives a generic trait the static argument `Any`, 'Only handling some static args … | FIXED | implementation gap (codegen) | `basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/ExtendsGenericAtAnyCompiled.test` | the code generator's distance probe | fixed `8833d89c5`; full text: history, row 820 |
+
+### Row 821
+
+its citations written R-N by rewrite-row-citations.py
+
+| 821 | the code generator compiles no `try` with a `forbid` clause: `forTry` throws 'NYI: Forbid clauses are not yet implemented', so the one library's … | FIXED | implementation gap (codegen) | `basic/expressions/try.tex`, "Try Expressions" | `ProjectFortress/compiler_tests/ForbidClauseCompiled.test` | the code generator's distance probe | fixed `8833d89c5`; full text: history, row 821 |
+
+### Row 822
+
+its citations written R-N by rewrite-row-citations.py
+
+| 822 | the code generator stops, 'T is not in the kind env', normalizing a type inside a generic function's `typecase`: the one library's `app[\T,E extends … | FIXED | implementation gap (codegen) | `basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/compiler_tests/TypecaseGenericArmsCompiled.test` | the code generator's distance probe | fixed `5073eb2aa`; the crash came through a typecase tuple pattern's unbound names, bound since (row 1066); full text: history, row 822 |
+
+### Row 823
+
+its citations written R-N by rewrite-row-citations.py
+
+| 823 | the code generator refuses a function declared with the modifier `test`, 'Don't know how to compile this kind of FnDecl', since its modifier guard … | FIXED | implementation gap (codegen) | `basic/tests.tex`, "Tests and Properties" | `ProjectFortress/compiler_tests/TestModifierCompiled.test` | the code generator's distance probe | fixed `8833d89c5`; full text: history, row 823 |
+
+### Row 828
+
+its citations written R-N by rewrite-row-citations.py
+
+| 828 | the compiled checker refuses `Library/CovariantCollection.fss`, which `List` imports and the distance does not check: 12 errors (export 1, return type … | FIXED | library bug (library) | `basic/components/source-code.tex`, "Export Statements"; `basic/objects.tex`, "Field Declarations" | `explorations/coordinator/tools/distance/run.sh` | the phase 3 exit review's zero audit | fixed `96fcd051f`; full text: history, row 828 |
+
+### Row 829
+
+its citations written R-N by rewrite-row-citations.py
+
+| 829 | the compiled export check refuses `Library/OneShotFlag.fss`, which `List` imports and the distance does not check: its `object OneShot( var canTryIt : … | FIXED | library bug (library) | `basic/components/source-code.tex`, "Export Statements" | `ProjectFortress/compiler_tests/ExportVarObjectParameter.test` | the phase 3 exit review's zero audit | fixed `96fcd051f`; full text: history, row 829 |
+
+### Row 832
+
+its citations written R-N by rewrite-row-citations.py
+
+| 832 | on the compiled path, a generic dotted method whose single parameter has a tuple type, written or from a tuple static argument, dies at the call with … | FIXED | implementation gap (codegen) | `basic/expressions/method-invocation.tex`, "Dotted Method Invocations" | `ProjectFortress/compiler_tests/GenericMethodTupleParameterCompiled.test` | the bound-Any compiled probe | fixed `06cd09470`; full text: history, row 832 |
+
+### Row 837
+
+its citations written R-N by rewrite-row-citations.py
+
+| 837 | the compiled checker refuses an object's field declared without a type, 'Must provide type for initializer', and the distance stage, which goes on past the error, then leaves the object unchecked ('Cannot handle (LValue ...'), where the grammar's `FldDecl` lets a field leave out its type | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/objects.tex`, "Field Declarations" | `ProjectFortress/compiler_tests/XXXObjectFieldWithoutType.test` | climb batch 22c rung L | Thrown by `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Thunker.scala:91` (the team's) for an object's `SVarDecl` whose lvalue has no type. `XXXObjectFieldWithoutType`, `object Pair(a: ZZ32, b: ZZ32)` with `sz = a + b`: 'Must provide type for initializer List(sz)' at the field; under walk the program prints PASS, so only the compiled path shows it. The distance stage's 'Cannot handle (LValue ...' was met on `Append` in `Library/CovariantCollection.fss` (row 828), whose field now has its type. Workaround: write the field's type, as `sz: ZZ32 = \|a\| + \|b\|` (`Library/CovariantCollection.fss:135`). PureList's one-library compile stops at `Library/PureList.fss:499`'s `ls`. |
+
+### Row 840
+
+its citations written R-N by rewrite-row-citations.py
+
+| 840 | on the compiled path, a component whose name begins with `Tuple` fails verification at the call of a generic function whose one parameter has a … | FIXED | implementation gap (codegen) | `basic/components/source-code.tex`, "Components" | `ProjectFortress/compiler_tests/TupleNamedComponentGenericParam.test` | climb batch 22c rung B | fixed `06cd09470`; full text: history, row 840 |
+
+### Row 847
+
+its citations written R-N by rewrite-row-citations.py
+
+| 847 | under walk, a `builtinPrimitive` string naming a helper loads in a method of a type that no Java type carries, where no overload fits: `len(): ZZ32` … | FIXED | implementation gap (walk) | `Specification/library/default-libraries.tex`, "FortressBuiltin" | `ProjectFortress/tests/NativeHelperUncarriedSelfWalk.fss` | climb batch 23 rung W's skeptic | fixed `9f65d60e2`; full text: history, row 847 |
+
+### Row 849
+
+its citations written R-N by rewrite-row-citations.py
+
+| 849 | on the compiled path, a `builtinPrimitive` string naming a `nativeHelpers` helper in a declaration with a varargs parameter is not rewritten into a call of the helper: `sumOf(a:ZZ32...):ZZ32` bound to `simpleIntArith.intOverflowingAdd` stops 'Variable builtinPrimitive is not defined.' | CONTESTED | deliberate (parser) | `Specification/library/default-libraries.tex`, "FortressBuiltin" | `ProjectFortress/compiler_tests/XXXNativeHelperVarargsCompiled.test` | climb batch 23's gather | siblings: 865, 884. `BuiltinPrimitiveRewriter.fn` returns such a declaration unchanged (`ProjectFortress/src/com/sun/fortress/compiler/BuiltinPrimitiveRewriter.java:117`, at c124c6b65), as its class comment says (`:30-31`); the revised comment of `builtinPrimitive` has the compiler rewrite every such body (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:14-29`), as P-58 does for every binding; P-58 does not name a varargs declaration, so whether one is rewritten or refused is for the curator. In the one library's world the body stays a call of `builtinPrimitive`, unchecked against the helper. No library binding with a varargs parameter names one. Fix: rewrite or refuse it. |
+
+### Row 864
+
+its citations written R-N by rewrite-row-citations.py
+
+| 864 | under walk, a `builtinPrimitive` helper bound in a dotted method of a generic trait or object that no Java type carries is refused only where an instance's method is made, not at load: a program that makes no instance loads and runs, and one that makes one stops there | NEGATIVE-VERIFIED | implementation gap (walk) | silent | `ProjectFortress/tests/NativeHelperUncarriedSelfGenericObjectWalk.fss` | climb batch 24 rung W | siblings: 847. The check of `self` (`interpreter/glue/StaticNativeApp.java:189-193`, at c124c6b65) runs where a closure is made; an instance's dotted methods get theirs when the instance is made (`interpreter/evaluator/values/MethodClosure.java:36`). The reproducer asserts the load: a program with no instance prints 'loaded'. `println("before"); println(Box[\ZZ32\](3).len())` prints 'before', then stops: 'no Java type carries Box, the type of self.', an `InterpreterBug`. A generic trait's functional method and a method with static parameters of its own are refused at load. Fix: check a generic type's helper bindings where it is declared. |
+
+### Row 865
+
+its citations written R-N by rewrite-row-citations.py
+
+| 865 | on the compiled path, a `builtinPrimitive` string naming a helper in a local function is not rewritten into a helper call: `g(x: ZZ32): ZZ32` bound to `simpleIntArith.intNeg` in a block stops 'Variable builtinPrimitive is not defined.', where walk answers `g(4)` -4 | NEGATIVE-VERIFIED | implementation gap (parser) | `Specification/library/default-libraries.tex`, "FortressBuiltin" | `ProjectFortress/compiler_tests/XXXNativeHelperLocalFunctionCompiled.test` | climb batch 24 rung W's skeptic | siblings: 849, 884. `BuiltinPrimitiveRewriter.rewrite` reaches a component's declarations (`ProjectFortress/src/com/sun/fortress/compiler/BuiltinPrimitiveRewriter.java:59`) and, through `decl`, its traits' and objects' members only (`:75-87`, at c124c6b65), never a body's local declarations; `builtinPrimitive`'s comment has the compiler rewrite the body (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:14-29`). With `g` declared at the top level the same program compiles and prints -4. No library binding is in one. Fix: rewrite such a body too. |
+
+### Row 866
+
+its citations written R-N by rewrite-row-citations.py
+
+| 866 | on the compiled path, a program's object that extends `ZZ32` compiles, and its run dies when the object's class loads: `MyNum + 1`, for `object MyNum … | FIXED | implementation gap (prelude) | `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/compiler_tests/XXXNumberTypeExtendRefusedCompiled.test` | climb batch 24 rung W's skeptic | fixed `75f9f2fbf`; full text: history, row 866 |
+
+### Row 867
+
+its citations written R-N by rewrite-row-citations.py
+
+| 867 | compiled, a call of a function or method whose own `where` clause introduces a `where`-clause variable links and dies, `NoClassDefFoundError` ('wrong name'): `g(O, P)` for `g[\U, V\](u: U, v: V): String where [\nat n\]{U extends {X[\n\]}, V extends {Y[\n\]}}` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/XXXWhereVariableCallCompiled.test` | climb batch 24 rung G's skeptic | siblings: 701, 1173. The call names the instance at the checker's static arguments, `O`, `P` and the inferred `n`, `1`; the template carries the declaration's own static parameters only (`ProjectFortress/src/com/sun/fortress/compiler/codegen/FnNameInfo.java:99` at c124c6b65), so the class loader names the class it makes at `O` and `P`. A method, `Q.m(O)` for `m[\U\](u: U): String where [\nat n\]{U extends {X[\n\]}}` in `object Q`, does the same. Walk runs the function, 'OP'; the method, row 868. Link test: `WhereVariableCallCompiledLink.test`. Workaround: none known. full text: history, row 867 |
+
+### Row 873
+
+its citations written R-N by rewrite-row-citations.py
+
+| 873 | the compiled path's rewrite gives no transfer to an argument declared UnsignedLong, walk's object of NN64, so the checker refuses a binding in value … | FIXED | implementation gap (checker) | silent | `explorations/coordinator/tools/distance/run.sh` | climb batch 25's planner | fixed `f7a33b97b`; full text: history, row 873 |
+
+### Row 874
+
+its citations written R-N by rewrite-row-citations.py
+
+| 874 | in the one library's world the code generator refuses the whole of FortressLibrary and FortressBuiltin at the wrappers of the helper classes their … | FIXED | implementation gap (codegen) | silent | `ProjectFortress/one_library_tests/OneLibraryComponents.test` | climb batch 25's planner | fixed `f6469d96e`; full text: history, row 874 |
+
+### Row 875
+
+its citations written R-N by rewrite-row-citations.py
+
+| 875 | the code generator refuses Library/OneShotFlag.fss's object OneShot, 'Can't compile AtomicExpr', at its method tryOnce, an atomic expression over its … | FIXED | implementation gap (codegen) | basic/expressions/atomic.tex, "Atomic Expressions" | `ProjectFortress/compiler_tests/AtomicExprCompiled.test` | climb batch 25's planner | fixed `5a076e9bc`; full text: history, row 875 |
+
+### Row 877
+
+its citations written R-N by rewrite-row-citations.py
+
+| 877 | under walk, a `builtinPrimitive` helper binding with a parameter declared at a program's own type named `FlatString` or `JavaString` loads, and its call passes the type's name: `slen(x: FlatString): ZZ32` bound to `simpleConcatenate.nativeStrlen`, beside `object FlatString end`, answers 10 | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/library/default-libraries.tex`, "FortressBuiltin" | none | probe of review-queue item 340 | siblings: 847, 846. `StaticNativeApp.javaFor` carries a parameter's declared type by its name, `FlatString` and `JavaString` in `String` (`interpreter/glue/StaticNativeApp.java:67`, at 5657631793); `unbox` takes `v.getString()` (`:290`), which `FObject.getString` answers with the type's name (`interpreter/evaluator/values/FObject.java:33-35`). `bin/fortress` on the program of `explorations/perf-probes/loader-declaring-type/REPORT.md`, section 4, prints 'before', '10', rc=0; the same with `object JavaString`. Workaround: rename the program's type. Fix: read the parameter's type by its declaration, as `javaForSelf(FType)` reads `self`'s (`interpreter/glue/StaticNativeApp.java:130-136`). |
+
+### Row 882
+
+its citations written R-N by rewrite-row-citations.py
+
+| 882 | the natives' rewrite is switched by one static flag that the JVM's newest repository sets, so `fortress parse` and `fortress api`, which make none, rewrite only after a compile in the same JVM: a misspelt helper string parses 'Ok' alone, and after a compile 'builtinPrimitive names no static helper' | NEGATIVE-VERIFIED | implementation gap (parser) | silent | none | climb batch 25 rung U | siblings: 849, 865. `BuiltinPrimitiveRewriter.setEnabled` (`ProjectFortress/src/com/sun/fortress/compiler/BuiltinPrimitiveRewriter.java:46-48`) is called by `Shell.specificRepository` for each repository (`ProjectFortress/src/com/sun/fortress/Shell.java:101-107`); `parse` and `api` parse with none (`Shell.java:561`, `:702`). `bin/fortress junit` of a `parse` and an `api` .test of `f(x: ZZ32): ZZ32` bound to `simpleIntArith.intNegg`: alone 'OK (2 tests)'; after a `compile` .test of a good binding, 'Tests run: 3,  Failures: 2'. A gated test's verdict would hang on the suite's shuffled order, so none pins it. |
+
+### Row 885
+
+its citations written R-N by rewrite-row-citations.py
+
+| 885 | on the compiled path, a binding over `NN32`, `NN64` or `Char` to a helper with two methods of one name and arity gets no transfer, and the checker refuses it: `bazN(n: NN32): JavaString` on `simpleOverload.baz`, 'ZZ32->JavaString is not applicable to an argument of type NN32.', walk prints 'baz -1' | NEGATIVE-VERIFIED | implementation gap (parser) | silent | `ProjectFortress/compiler_tests/XXXNativeHelperOverloadedNN32Compiled.test` | climb batch 25 rung U | siblings: 849. The transfers are composed only where `BuiltinPrimitiveRewriter.soleMethod` finds one method (`ProjectFortress/src/com/sun/fortress/compiler/BuiltinPrimitiveRewriter.java:135-145`, `:196-206`); `simpleOverload.baz` takes a `String` or an `int`. Walk takes the overload whose Java types carry the declared types (F-299). The same declaration over `ZZ32` compiles (`NativeHelperBindingCompiled`). An open limit of the rewrite beside rows 882 to 884 and 886, as F-308 states it. No library binding names an overloaded helper. |
+
+### Row 886
+
+its citations written R-N by rewrite-row-citations.py
+
+| 886 | on the compiled path, the natives' rewrite reads a declared type by its simple name, so a program's own trait `Char` takes the library's character transfer, and the checker refuses the binding by the transfer | NEGATIVE-VERIFIED | implementation gap (parser) | silent | `ProjectFortress/compiler_tests/XXXNativeHelperOwnCharCompiled.test` | climb batch 25 rung U | siblings: 885. `BuiltinPrimitiveRewriter.simpleName` reads a trait type's name only (`ProjectFortress/src/com/sun/fortress/compiler/BuiltinPrimitiveRewriter.java:169-173`, at 046c410c43); `transfer` matches `Char` or `Character` (`:186-188`). `code(c: Char): ZZ32` at `simpleIntArith.intNeg`: 'Character->ZZ32 is not applicable to an argument of type Char.' A refusal is right, as no Java type carries the program's type; the gap is its message, which names the library's transfer. A program's own `UnsignedLong` takes no transfer: 'ZZ64->ZZ64 is not applicable to an argument of type UnsignedLong.' (`ProjectFortress/compiler_tests/XXXNativeHelperOwnUnsignedLongCompiled.test`). |
+
+### Row 888
+
+its citations written R-N by rewrite-row-citations.py
+
+| 888 | on the compiled path a `try` nested in another `try` in one body is matched against the outer `try`'s `catch` clause first: an exception that both … | FIXED | implementation gap (codegen) | `basic/expressions/try.tex`, "Try Expressions" | `ProjectFortress/compiler_tests/NestedTryInnerCatch.test` | climb batch 25 rung C | fixed `594da4129`; full text: history, row 888 |
+
+### Row 889
+
+its citations written R-N by rewrite-row-citations.py
+
+| 889 | the code generator crashes with a `NullPointerException` on a trait or object whose `extends` clause gives a generic trait a tuple static argument … | FIXED | implementation gap (codegen) | `basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/ExtendsGenericAtTupleOfAny.test` | climb batch 25 rung C | fixed `e0b8983db`; full text: history, row 889 |
+
+### Row 891
+
+its citations written R-N by rewrite-row-citations.py
+
+| 891 | on the compiled path a function holding a `try` with a `finally` clause and no `catch` or `forbid` clause, whose block can throw, fails verification at class load: `VerifyError: Bad return type`, the handler's `FException` left on the stack | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/try.tex`, "Try Expressions" | `ProjectFortress/compiler_tests/XXXTryFinallyNoCatch.test` | climb batch 25 rung C's skeptic | siblings: 890. `CodeGen.forTry` installs its handler whatever the clauses, and with neither a `catch` nor a `forbid` clause emits no rethrow, so the handler falls into the `finally` block with the exception on the stack (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:2546-2556` at 5657631793). The verifier: 'Type 'com/sun/fortress/compiler/runtimeValues/FException' (current frame, stack[0]) is not assignable to 'com/sun/fortress/compiler/runtimeValues/FVoid''; walk passes the exception on after the `finally` clause (`tests/TryFinallyNoCatchWalk.fss`). Link test: `compiler_tests/TryFinallyNoCatchLink.test`. Workaround: a `catch` clause, under row 890. |
+
+### Row 892
+
+its citations written R-N by rewrite-row-citations.py
+
+| 892 | neither the compiled checker nor walk refuses a non-test function that calls a function declared `test`, which the tests chapter's note makes a static error: `run()` calling `test t(): () = println("in test")` compiles and runs on the compiled path, and runs under walk | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/tests.tex`, "Tests and Properties" | none | climb batch 25 rung C's skeptic | siblings: 823, 120. No gated test can pass while it shows: an `XXX` compile test of a program that compiles is red ('Saw wrong failure'). The chapter's note: "it is a static error for a non-test to refer to any test". The probe TestCallDiff, never in the tree (`explorations/compile-ladder/rung-codegen-walls/SKEPTIC.md:28`), compiled with `bin/fortress compile` and run with `bin/fortress run TestCallDiff`, prints 'in test', 'DONE', and walk prints the same. |
+
+### Row 895
+
+its citations written R-N by rewrite-row-citations.py
+
+| 895 | checked against the interpreter's prelude, a binding that names any helper of `nativeHelpers/systemOps` stops its component with … | FIXED | implementation gap (checker) | silent | none | climb batch 26 rung T | fixed `8ff5cb7ff`; Closed by climb batch 28's rung S (8ff5cb7ff): System's two strings name stringOps; the checker over System against the one library (WorldFlip -stop check Library/System.fss): '@@PROBE checkApi System -> errors=0', '### rc=0', against the base's 'FortressBuiltin.StringVector is undefined.', 'File System.fss has 1 error.' (compile-ladder/plan-28/PROBES.md, probe 3).; full text: history, row 895 |
+
+### Row 897
+
+its citations written R-N by rewrite-row-citations.py
+
+| 897 | under walk, three glue natives over `Number` cannot read a `QQ`: `random(1/3)` and `atan2(0.5 + 0.5, 1/3)` end the run with 'getFloat not implemented … | FIXED | implementation gap (walk) | silent | `ProjectFortress/tests/NativeHelperRationalArgumentWalk.fss` | review hard-set-natives-2026-11-06 | fixed `e4872ad93`; full text: history, row 897 |
+
+### Row 940
+
+its citations written R-N by rewrite-row-citations.py
+
+| 940 | the code generator stops, 'Not in the trait table: S', at a type assumption of an imported api's trait that declares the called method twice or more: … | FIXED | implementation gap (codegen) | `basic/expressions/type-annotation.tex`, "Type Assumption" | `ProjectFortress/compiler_tests/AsIfApiTraitCompiled.test` | climb batch 28 rung T | fixed `90ee716db`; full text: history, row 940 |
+
+### Row 941
+
+its citations written R-N by rewrite-row-citations.py
+
+| 941 | under walk a call whose arguments are type assumptions stops with an internal error, 'has neither body nor def instanceof Method', where the assumed types choose an abstract functional method, as `tag(O asif S, "d" asif String)` with `S`'s `tag` abstract and the body in `O` | NEGATIVE-BOUNDED | implementation gap (walk) | `basic/expressions/type-annotation.tex`, "Type Assumption" | none | climb batch 28 rung T | siblings: 940. Probe at 157323e51's walk: `trait S abstract tag(self, n: ZZ32): String; abstract tag(self, s: String): String end`, `object O extends S tag(self, n: ZZ32): String = "n"; tag(self, s: String): String = s end`, `run(): () = println(tag(O asif S, "d" asif String))`; `bin/fortress P.fss`: 'InterpreterBug ... ** bug! MethodClosure tag(self:S,s:FortressLibrary.String):FortressLibrary.String ... has neither body nor def instanceof Method', also with `S` in an imported api. The compiled path prints `d`. With `S`'s two methods given bodies walk runs `S`'s. The section does not say what such a call runs where the assumed types choose an abstract declaration. Mechanism not traced. |
+
+### Row 942
+
+its citations written R-N by rewrite-row-citations.py
+
+| 942 | the code generator stops, 'Not in the trait table: B', on an object that declares a functional method beside one of its name that it inherits, with a … | FIXED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/ApiTraitOverloadCompiled.test` | climb batch 28 rung T | fixed `90ee716db`; full text: history, row 942 |
+
+### Row 964
+
+its citations written R-N by rewrite-row-citations.py
+
+| 964 | the code generator stops with a Java `RuntimeException`, 'typcase match failure!', on a `typecase` clause whose tuple pattern binds an element without a type: `typecase p of (x, y: ZZ32) => ...` for `p: (ZZ32, ZZ32)` | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/compiler_tests/XXXTypecasePatternUntypedBinder.test` | climb batch 29 rung C's skeptic | siblings: 498. `CodeGen.getType(TypeOrPattern)` takes a `PlainPattern` only with a type and a `TypePattern`, and throws on any other binding (`compiler/codegen/CodeGen.java:2593-2611` at 5657631793); the checker accepts the clause. The base stops the same way. Workaround: give each binder a type, `(x: ZZ32, y: ZZ32)`. Walk stops on the same clause when it runs, 'typecase match failure!', and runs the workaround (probes on 1609258002's code). Both paths stop so on a nested tuple of names beside a type too, ((a, b), ZZ32) => over p: ((ZZ32, String), ZZ32) (climb batch 33 rung D's skeptic, on 1609258002's code and after). |
+
+### Row 972
+
+its citations written R-N by rewrite-row-citations.py
+
+| 972 | on the compiled path a library component with a generic overloaded top-level function stores its inference cache tables into a class named without its … | FIXED | implementation gap (codegen) | silent | `ProjectFortress/compiler_tests/NumeralStaticDesignCompiled.test` | the static numerals probe | fixed `a26e74f5c`; full text: history, row 972 |
+
+### Row 991
+
+its citations written R-N by rewrite-row-citations.py
+
+| 991 | on the compiled path a value typed by a trait with a `comprises` clause, passed where the one listed object type is expected, fails the JVM's … | FIXED | implementation gap (codegen) | `basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/ComprisesValueAtListedTypeCompiled.test` | climb batch 31's planner | fixed `6df780a7d`; full text: history, row 991 |
+
+### Row 992
+
+its citations written R-N by rewrite-row-citations.py
+
+| 992 | on the compiled path an object that implements, at a tuple type, a method that its generic trait declares over a type parameter fails the JVM's … | FIXED | implementation gap (codegen) | `basic/expressions/method-invocation.tex`, "Dotted Method Invocations" | `ProjectFortress/compiler_tests/TupleIndexMethodCompiled.test` | climb batch 31's planner | fixed `06cd09470`; full text: history, row 992 |
+
+### Row 993
+
+its citations written R-N by rewrite-row-citations.py
+
+| 993 | the one library's `NN32` declares its getters `zero` and `one` at `Number`, wider than the inherited `zero(): I` and `one(): I` at `I = NN32`; the … | FIXED | library bug (library) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXGetterReturnTypeNotSubtype.test` | switch-over rehearsal | fixed `51d6c49eb`; the checker half by the test; the library half, NN32's getters at NN32 (ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:264-265), by the distance stage: 2 return-type errors at those lines with the new checker before their edit, 0 after; full text: history, row 993 |
+
+### Row 994
+
+its citations written R-N by rewrite-row-citations.py
+
+| 994 | the dispatch method of a generic overloaded function of a default library's component names the component's class without the package `fortress`: its … | FIXED | implementation gap (codegen) | silent | `ProjectFortress/one_library_tests/OneLibraryRunStringEquality.test` | switch-over rehearsal | fixed `3a0bae976`; full text: history, row 994 |
+
+### Row 995
+
+its citations written R-N by rewrite-row-citations.py
+
+| 995 | on the compiled path a type that a hand-written class carries, other than an object over a payload class, has two names at run time: its `RTTIc` holds the trait's interface, descriptors the carrier, so a static argument inferred from a value's run-time type makes another instance | NEGATIVE-BOUNDED | implementation gap (codegen) | silent | none | switch-over rehearsal | siblings: 874, 866, 566, 496. An object over a payload class has one name, its RTTI named by the payload class (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:6388-6394`): the prelude's seven number types, and the one library's seven with its `Boolean`, `Char` and `FlatString` (`ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java:637-655` at f3439cf7ce); tests `ComprisesMeetGenericTrait`, `GenericBesidePlainZZ32`. The prelude's `Boolean`, `Character` and `JavaString`, both libraries' readers and writers, and the one library's stores keep two names; no program shows it. First seen switched onto the one library (`plan-31/probes/switch-rehearsal.md`, W12). |
+
+### Row 996
+
+its citations written R-N by rewrite-row-citations.py
+
+| 996 | the order in which the code generator writes a class's methods and a dispatch method's tests follows the JVM's identity hashes, so two compiles of one source can differ in bytes: 18 of `CompilerBuiltin`'s 312 classes differ under another hash mode | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | probe Y | siblings: 430, 990. On 832f7d0d91, compile `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss` cold twice, the second time with `-XX:+UnlockExperimentalVMOptions -XX:hashCode=0`: 18 of 312 classes differ, among them `fortress/CompilerBuiltin$EqualTo` (its `CMP` dispatch tests `Unordered` before `TotalComparison` in one, after in the other); they hold the same methods in another order. Without the flag two compiles of the base's code are equal, 590 of 590 classes; a scratch tree with other code differed from compile to compile (`explorations/compile-ladder/plan-31/probes/probe-y.md`, section 6). No site traced. Climb batch 35's red gate was row 1100's tie in the checker, not this order. |
+
+### Row 1001
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1001 | a local variable declared without an initial value stops the code generator, `OptionUnwrapException`, also in a valid program that assigns before it reads, as `var x: ZZ32` then `x := 3` then `println x` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/variables.tex`, "Local Variable Declarations" | none | spec reader notes of 2026-11-15 | siblings: 1154. `fortress compile` dies, `OptionUnwrapException` at `CodeGen.forLocalVarDecl` (`CodeGen.java:4464` at d9918f9098, `d.getRhs().unwrap()`); the checker accepts the program. Walk runs it and prints 3. The missing definite-assignment check is row 1154. Workaround: give each local variable its initial value where it is declared. full text: history, row 1001 |
+
+### Row 1011
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1011 | on the compiled path, an assignment to a top-level mutable variable made while a later top-level variable is initialised is not seen by a read before its first use: with `var s: String = "init"` and `top: ZZ32 = setIt()`, where `setIt` assigns "set" to `s`, `run` prints `init`; walk `set` | NEGATIVE-BOUNDED | implementation gap (codegen) | `basic/variables.tex`, "Top-Level Variable Declarations" | none | climb batch 32 rung C | siblings: 313, 152. `fortress compile` and `run` of the three declarations, with `after: String = s` after `top` and `run(): () = do println(s); println(after); println(top) end`, print `init`, `init`, `1` at e5c519a425; `bin/fortress` under walk prints `set`, `set`, `1`. With `top` read first in `run`, as `assert(top, 1, "top")` before the read of `s`, the compiled program reads `set`. So the initialiser seems to run at the variable's first read, as a singleton object's field initialiser does (row 313); the component class's initialisation was not read. Workaround: read the initialised variable before the state that its initialiser writes. |
+
+### Row 1013
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1013 | compiled, a functional method of a generic trait named as a value inside the trait and passed at an arrow type links and dies at run time with `NoSuchMethodError`: `useFm(fm, self, x)` in `trait Tr[\T extends Object\]` for `fm(self, x: T): ZZ32` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXFunctionalMethodValueGenericTraitCompiled.test` | climb batch 32 rung C | siblings: 594, 643, 448. The checker accepts the call: the method's arrow type carries the trait's static parameter as a lifted one, which the trait's kind environment binds (`ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:323`). The run, on db352c1776 and at e5c519a425: "NoSuchMethodError: 'FZZ32 X.fm(X$Tr[FZZ32], FZZ32)'", the class names shortened here. Walk was not run. No workaround tried. |
+
+### Row 1014
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1014 | compiled, a numeral that ends a block after a local declaration, in a function declared to return `ZZ32`, links and dies at run time with … | FIXED | implementation gap (codegen) | `basic/expressions/blocks.tex`, "Do Expressions" | `ProjectFortress/compiler_tests/NumeralEndsBlockAfterDeclarationCompiled.test` | climb batch 32 rung C | fixed `d3095ca77`; full text: history, row 1014 |
+
+### Row 1043
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1043 | the compiled checker does not carry a declared type into the body of an atomic expression: `f(): ZZ32 = atomic if c then 1 else 0 end` is refused, … | FIXED | implementation gap (checker) | `basic/expressions/atomic.tex`, "Atomic Expressions" | `ProjectFortress/compiler_tests/AtomicExprNumeralArms.test` | climb batch 31 rung A | fixed `bdee2a4c6`; full text: history, row 1043 |
+
+### Row 1050
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1050 | a compiled function expression or local function that returns `self` at a type that its trait's `comprises` clause lists, or as the trait's self-type … | FIXED | implementation gap (codegen) | `basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/ComprisesValueFromClosureRun.test` | climb batch 31 rung K | fixed `1f6c166b0`; also SelfTypeFromClosureRun, the self-type parameter's form; full text: history, row 1050 |
+
+### Row 1051
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1051 | a compiled conditional with `self` in one arm and a value of the listed type in the other, at a type that the `comprises` clause of self's trait … | FIXED | implementation gap (codegen) | `basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/ComprisesValueAtConditionalArmRun.test` | climb batch 31 rung K | fixed `1f6c166b0`; also SelfTypeArmRun, the self-type parameter's form owed by the record (the conditional of StandardTotalOrder's MIN and MAX), and a case expression's clause; full text: history, row 1051 |
+
+### Row 1052
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1052 | a compiled default body of a trait with a self-type parameter that calls a method on a value of that parameter dies at load, `ClassCircularityError`, … | FIXED | implementation gap (runtime) | `basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/SelfTypeParameterReceiverRun.test` | climb batch 31 rung K | fixed `1f6c166b0`; by reading, not run: a class that the loader generates, such as a generic object's, has no class file, so the loader loads it as before, and a generic object that lists a self-typed trait first may still meet the circularity; no test holds it (F-385); full text: history, row 1052 |
+
+### Row 1053
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1053 | on the compiled path an assignment from outside an object to its `var` field, of a value whose static type is a strict subtype of the field's type, … | FIXED | implementation gap (codegen) | `basic/expressions/bindings.tex`, "Assignments" | `ProjectFortress/compiler_tests/VarFieldAssignedSubtypeRun.test` | climb batch 31 rung K | fixed `08860c527`; full text: history, row 1053 |
+
+### Row 1055
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1055 | on the compiled path an object whose one value parameter has a tuple type dies when it is constructed, `ClassCastException` in its constructor: `Holder((1, 2)).pr` for `object Holder(pr: (ZZ32, ZZ32))`; walk gives the pair | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/objects.tex`, "Object Declarations" | ProjectFortress/compiler_tests/XXXObjectTupleValueParameterCompiled.test | climb batch 31b rung T's skeptic | siblings: 397, 992. 'ClassCastException: class …FZZ32 cannot be cast to class AnyTuple⟦2⟧ … at Holder.<init>(…:4)': the factory passes the pair's elements as two JVM parameters (`compiler/codegen/CodeGen.java:4824` at 647163a9c4, 'if only a single parameter which is a tuple, signature will give them individually'), and the constructor casts the first to the tuple. Alike on the base and after rung T, with `var pr` too. Workaround: a second value parameter, as `object Holder(n: ZZ32, var pr: (ZZ32, ZZ32))`, which runs. |
+
+### Row 1056
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1056 | on the compiled path a generic operator whose one parameter has its type parameter's type, applied to a tuple, compiles and dies at the call, `NoSuchMethodError`: `pr!!` for `opr (x: T)!![\T\] : T = x`, `pr = (1, 2)`; walk gives the pair | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/operators/opr-overview.tex`, "Postfix Operators" | ProjectFortress/compiler_tests/XXXGenericOperatorTupleOperandCompiled.test | climb batch 31b rung T's skeptic | siblings: 819, 832, 339. The call passes the pair's elements (`CodeGen.forOpExpr`, rung T) to `the_function(FZZ32, FZZ32)` of the instance class `postfix !!⟦Tuple⟦FZZ32,FZZ32⟧⟧`, which has no such method; the class loader makes the twin of the elements only for a method that is not static (`runtimeSystem/Instantiater.java:131`). On the base 647163a9c4 the compile stopped instead, 'NegativeArraySizeException: -1' in `ManglingMethodVisitor.visitMaxs`. At a number, `5!!` runs on both. |
+
+### Row 1060
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1060 | compiled, a numeral that ends a block after a local declaration, at a binding without a declared type, keeps its numeral type, so a later conversion … | FIXED | implementation gap (checker) | `basic/expressions/blocks.tex`, "Do Expressions" | `ProjectFortress/compiler_tests/NumeralEndsUntypedBlockCompiled.test` | climb batch 31b rung E | fixed `8979406af`; full text: history, row 1060 |
+
+### Row 1061
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1061 | with the compile command switched onto the one library, a program that names one of its generic traits stops the code generator, 'Not in the trait … | FIXED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/one_library_tests/OneLibraryArray1.test` | climb batch 33's planner | fixed `90ee716db`; full text: history, row 1061 |
+
+### Row 1062
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1062 | a program compiled against the one library under `FORTRESS_LIBRARY=one` does not run: the one library has no jars, and the run dies at its first … | FIXED | implementation gap (codegen) | `basic/programs.tex`, "Programs" | `ProjectFortress/one_library_tests/OneLibraryRunHello.test` | climb batch 33 rung S | fixed `f6469d96e`; full text: history, row 1062 |
+
+### Row 1066
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1066 | the code generator leaves unbound the names of a `typecase` clause's tuple pattern, as `(s: String, n: ZZ32) => s \|\| n.asString`: a read of one … | FIXED | implementation gap (codegen) | `basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/compiler_tests/TypecaseTupleNamesCompiled.test` | climb batch 33 rung V | fixed `5073eb2aa`; full text: history, row 1066 |
+
+### Row 1067
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1067 | a compiled `typecase` clause's name bound at a trait above its selector's object type fails the JVM's verification at a method call on it: `typecase a of x: Shape => x.nm()` for `a: Sq`, `object Sq extends Shape`, alone and in a tuple pattern | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/compiler_tests/XXXTypecaseClauseNameAboveSelector.test` | climb batch 33 rung V's skeptic | siblings: 351, 964. The checker types the name as the meet of the selector's type and the guard, `Sq`, and the call is emitted on `Sq`'s class, but `bindAndGenerateClauseBody` and `bindElementsAndGenerateClauseBody` store the name at the guarding type (`compiler/codegen/CodeGen.java:2676-2684`, `:2696-2721` at 5657631793): 'Type 'Shape' (current frame, stack[0]) is not assignable to 'Sq''. Walk runs it. The base fails so for the single name. Workaround: read the selector itself, whose type already fits. |
+
+### Row 1070
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1070 | a compiled `typecase` with `self` in one arm and a value of the listed type in the other, at a type that the `comprises` clause of self's trait lists, fails the JVM's verification at class load: `typecase x of s: String => self else => R(0, 0) end` at `R` in `trait Q comprises { R }` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/XXXComprisesValueAtTypecaseArmRun.test` | climb batch 33 rung Q | siblings: 1051. 'VerifyError: Bad return type … Q$DefaultTraitMethods.chosen … @37: areturn'. The arms leave the trait's interface and R's class, which the verifier merges to `Object`. The typecase's type is the union of its arms' types, and `CodeGen.castToTypeBelow` (`compiler/codegen/CodeGen.java`) casts a union only where each element is self's type; `forTypecase` casts no arm, where `forIf` casts each. Fails on the base too. The link is clean (`ComprisesValueAtTypecaseArmRunLink`). Workaround: bind `self` at the listed type in the arm, `do r: R = self; r end`. |
+
+### Row 1072
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1072 | the compiled checker refuses a method of a type parameter's bound called on a value typed by that parameter met with a trait: `x'.name()` in a `typecase` arm `x': Marked` over `x: X`, `X extends Shape`, 'No such method AND(Marked,X).name.' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/compiler_tests/XXXTypecaseBinderParameterBound.test` | climb batch 33 rung I, its skeptic | siblings: 822, 540. `traitTypesCallable` keeps an intersection's conjuncts that are trait types before its own case for a type parameter's bounds, so a `VarType` conjunct is dropped (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Common.scala:96-97` at 1609258002). Walk prints 'marked square'. The code generator's owner search (`CodeGen.intersectionMethodOwner`, `traitConjuncts`) keeps to the same conjuncts, so a repair here reaches it too. Workaround: call the method on the selector, `x.name()`, which compiles and runs. |
+
+### Row 1074
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1074 | compiled, a `try` whose block and catch clause end in numerals, at a binding without a declared type, keeps a numeral type and the compile refuses it: … | FIXED | implementation gap (checker) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/compiler_tests/NumeralEndsUntypedTryCompiled.test` | climb batch 33 rung C | fixed `bdee2a4c6`; full text: history, row 1074 |
+
+### Row 1075
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1075 | compiled, a tuple binding without declared types whose right side is a `case` or a `try` whose branches are numeral tuples is refused: `(a, b) = case … | FIXED | implementation gap (checker) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/compiler_tests/NumeralTupleBranchesUntypedCompiled.test` | climb batch 33 rung C | fixed `bdee2a4c6`; full text: history, row 1075 |
+
+### Row 1080
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1080 | on the compiled path a tuple expression written as the argument of a function whose one parameter has type `Any` stops the code generator: `f((k, k))` for `f(x: Any)` ends 'Error trying to close method scope' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/types-vals-vars.tex`, "Tuple Types" | `ProjectFortress/compiler_tests/XXXTupleArgumentAtAnyCompiled.test` | climb batch 33b rung N | siblings: 819, 805. The same on the base's code (c799851472) and on rung N's tree. The tuple bound first, `p: Any = (k, k)` and then `f(p)`, compiles and runs. Walk runs the call. Not traced. |
+
+### Row 1081
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1081 | the compiled checker refuses as unreachable a `typecase` clause whose type the selector's static type excludes, where the specification's `typecase` section names no such static error: for `x: ZZ32`, an object, a clause at a program's trait `Shape` gives 'The typecase clause, Shape, is unreachable.' | CONTESTED | implementation gap (checker) | `basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/compiler_tests/XXXTypecaseArmExcludedRefused.test` | climb batch 33b rung N | siblings: 963, 1064. The section's note answers "No" to making a clause that follows a more specific one a static error; it says nothing of a clause that the selector's type excludes, so the rules do not decide. The program compiled and printed 'integer' on the base's code, where the prelude's `ZZ32` was a trait; walk runs it and prints 'integer'. The test asserts today's refusal. |
+
+### Row 1082
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1082 | on the compiled path a built-in number type named as a value does not compile: `x: Object = ZZ32` stops the code generator, 'Can't compile the number type ZZ32 as a value yet', where the type, a value object without value parameters, is a singleton declaration | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/objects.tex`, "Object Declarations" | `ProjectFortress/compiler_tests/XXXNumberTypeAsValueCompiled.test` | climb batch 33b rung N's skeptic | siblings: 866, 1003. A payload object's class has no field that holds a sole value (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`, `forObjectDeclPrePass`, `isSingletonObject`), so `forVarRef` refuses its name. Before that refusal, at rung N's head f7ad195d7b, the program compiled and its run died, 'NoSuchFieldError: Class fortress.CompilerBuiltin$ZZ32 does not have member field ...FZZ32 ONLY'; on the base's code (c799851472) the checker refused it, 'Variable 'ZZ32' not found.'. Walk answers the type's zero: `ZZ32` prints 0, `RR64` 0.0. Which value the name denotes is not settled. |
+
+### Row 1085
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1085 | a spread argument to a varargs parameter, `f(1, ys...)`, is dropped on both paths: walk and the compiled path call the declaration with the arguments before it only, so `count(1, ys...)` counts 1 where `ys` holds two | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/functions.tex`, "Function Applications" | ProjectFortress/tests/XXXVarargsSpreadArgument.fss | climb batch 33b rung G | siblings: 624. The parser keeps the spread part (`parser/DelimitedExpr.rats:180-186`); walk evaluates only an argument tuple's plain elements (`interpreter/evaluator/Evaluator.java:1471-1473` at c799851472), and the compiled checker's `getArgList` takes only them (`scala_src/typechecker/impls/Functionals.scala:87`), so the code generator never meets one. Under walk the test prints 'FAIL: a ZZ32: 1 =/= a ZZ32: 3'. Workaround: pass the elements as arguments. |
+
+### Row 1086
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1086 | the code generator stops with `OptionUnwrapException` on a varargs declaration beside another of its name with as many parameters, where the declaration is a trait's or object's method or has static parameters: its dispatch method does not read it by the expansion rule | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters" | ProjectFortress/one_library_tests/XXXOneLibraryVarargsMethodOverloaded.test | climb batch 33b rung G | siblings: 624. `CodeGen.partitionByArgCount` expands only a top-level varargs function without static parameters (`OverloadSet.VarargsExpansion.expands`, `ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java:222`), and `partitionByMethodArgCount` none; the unexpanded member reaches `OverloadSet.overloadedParamType` (`:918`, a method) or `sParamTaggedTypeFromParam` (`:912`, a generic function), which unwrap the varargs parameter's absent declared type. Other reproducer: `XXXOneLibraryVarargsGenericOverloaded.test`. Walk runs the method form and refuses the generic form at load. Workaround: give the varargs declaration its own name. |
+
+### Row 1087
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1087 | under the compiler's prelude, a matrix type `RR64[n,n]` at a declared return type crashes the compiled checker, 'Not in the trait table: CompilerLibrary.Array2': the type names an `Array2` that the prelude does not declare | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/declarations.tex`, "Reach and Scope of Declarations" | `ProjectFortress/tests/wrongOverload.fss` | climb batch 33b rung R | siblings: 626. `cd ProjectFortress && ../bin/fortress compile tests/wrongOverload.fss` (the team's walk test; `mkMatrix[\nat n\]() : RR64[n,n]`, `:45`): 'RuntimeException: Not in the trait table: CompilerLibrary.Array2', the file's first error in the compile ladder since its baseline. The name carries its api, so the trait table's search by the prelude's names does not apply (`TraitTable.scala:105`). With `FORTRESS_LIBRARY=one` the checker reaches the program and reports static errors, 'Ill-formed type: Matrix[\N,n,m\]' first. Until the switch-over. |
+
+### Row 1088
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1088 | the code generator stops at a call at an assumption of a generic trait of a method whose parameter has the trait's type parameter, as `stamp(Q asif Tagged[\String\], s asif String)` for `stamp(self, x: T)` in `Tagged[\T\]`: 'Can't find the body that Tagged[\String\] gives stamp at ...' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/type-annotation.tex`, "Type Assumption" | `ProjectFortress/compiler_tests/XXXAsIfGenericTraitParamCompiled.test` | climb batch 33b rung R (skeptic) | siblings: 818, 940. So too a dotted call, `(Q asif Tagged[\String\]).seal(s asif String)`; a method whose parameters do not name `T` compiles. `emitBodyGivenBy` (`CodeGen.java:7291-7316`) finds the body, whose signature differs from the call's; not traced further. The base stops so at a local trait; at an imported api's generic trait it ran the object's override, and since rung R's `hasBodyInItsTrait` it stops so, also at the prelude's `Equality[\T\]`: '... CompilerAlgebra.Equality[\Pt\] gives = at (LSkAsIfPrelude$Pt;)'. Walk prints `Tagged stamp`. |
+
+### Row 1090
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1090 | walk's native strings work only after the object `FlatString`'s name is evaluated, so `FlatString.fss:29` names it as a value, `ignore(FlatString)`; … | FIXED | implementation gap (walk) | silent | `ProjectFortress/tests/NativeStringsReadyAtLoadWalk.fss` | climb batch 34's planner | fixed `3e19933c6`; walk applies a native singleton's constructor as BuildNativeEnvironment.forObjectDecl1 binds it (ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildNativeEnvironment.java:161-163), and Library/FlatString.fss names FlatString as a value no more; with the line gone, nothing in the component names FlatString as a value, so once run 2 writes FlatString over a payload class the compiled path compiles the component without meeting row 1082's refusal there; a program's own ignore(FlatString) still gets it; full text: history, row 1090 |
+
+### Row 1091
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1091 | against the one library a trait's class of default methods holds a method twice with one descriptor, its own and one inherited from a generic trait at … | FIXED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/one_library_tests/OneLibraryVarargsArguments.test` | climb batch 34's planner | fixed `3a0bae976`; also one_library_tests/OneLibraryArr.test and OneLibraryDot.test; its reproducer XXXOneLibraryRunVarargs.test stays an expected failure at row 1098; full text: history, row 1091 |
+
+### Row 1095
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1095 | components of the one library that no stage checks hold getters whose return types are not subtypes of those of the getters they keep from being inherited: `Sparse`'s `indexValuePairs` at `Generator`, and `Random`'s proxies' `left`, `min`, `max`, `right` at `Maybe[\T\]` beside `Maybe[\U\]` | NEGATIVE-VERIFIED | library bug (library) | `advanced/overloading.tex`, "Declarations with Static Parameters" | none | climb batch 34 rung G | siblings: 993. `explorations/coordinator/tools/distance/run.sh` with its components the library's 40 others, at 721bd2b25b: 'For left, the return type of RandomGenWithDistribution[\T,U\]->Maybe[\T\] @ Random.fss:159:5-46 should be a subtype of the return type of Random.RandomGen[\U\]->Maybe[\U\] @ Random.fss:28:5-31:27'; `Library/Sparse.fss:26`, `:124`, `:168`; `Library/Random.fss:159-162`, `:175-178`. Random's objects extend `RandomGen[\U\]` with members at `T`, as their `random(): T`, refused on the base. `Library/PureList.fss:175-177` has the forms, unmeasured: its overloading stage crashes first. Also File.fsi:84's characters (batch 36b's gate, step 7: CovCollTest). |
+
+### Row 1098
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1098 | on the compiled path a call of an api function that its component implements only by a declaration of wider parameter type dies, 'NoSuchMethodError', naming the api's declaration: `println(q)` for `q: QQ` names the one library's `println(a:Number)`, met by `println(a:Any)` | CONTESTED | implementation gap (codegen) | `basic/components/source-code.tex`, "Export Statements" | ProjectFortress/one_library_tests/XXXOneLibraryRunHalf.test | climb batch 34b rung C | siblings: 834, 769. The export check drops an api declaration that another of its overloads covers (`uncoveredDeclarations`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:281-285` at 1f8a67251d); the text asks a set of declarations whose parameter types' union is the exported one's (`source-code.tex:356-361`), a team note beside it a wider one (`:364-369`). Not decided: the text's rule, or the check's with a bridge. `Library/FortressLibrary.fsi:2725-2730` against `.fss:4798-4810`. The prelude too: an api `pick(x: ZZ32)` and `pick(x: Object)`, a component `pick(x: Object)`, `pick(3)` dies; walk prints 1. |
+
+### Row 1099
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1099 | against the one library the class of `FullScalarRange`'s default methods holds `narrowToRange` twice at one descriptor, a bridge for each parent … | FIXED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/one_library_tests/OneLibraryRangeReduction.test` | climb batch 34b rung C | fixed `3a0bae976`; its reproducer XXXOneLibraryRunConditionalReduction.test stays an expected failure at row 1137; full text: history, row 1099 |
+
+### Row 1100
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1100 | compiled, a call on `self` in a trait that comprises one object, of a functional method that both declare, takes the object's arrow where the … | FIXED | implementation gap (checker) | `basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/compiler_tests/ComprisesSelfListedTypeCompiled.test` | climb batch 34b rung C | fixed `da5f70777`; its reproducer compiler_tests/ComprisesSelfAbstractFunctionalMethodCall.test stays and passes; full text: history, row 1100 |
+
+### Row 1101
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1101 | against the one library a compiled generic body's `u.asString`, for `u` of a type parameter bounded by `ZZ32`, dies, 'NoSuchMethodError: … | FIXED | implementation gap (runtime) | `basic/expressions/field-access.tex`, "Dotted Field Accesses" | `ProjectFortress/one_library_tests/OneLibraryRunGenericAsString.test` | climb batch 34b rung C | fixed `4939f0f14`; full text: history, row 1101 |
+
+### Row 1102
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1102 | against the one library a compiled program's uncaught exception is reported with the run time's placeholder, 'FortressException: class … | FIXED | implementation gap (runtime) | silent | `ProjectFortress/one_library_tests/OneLibraryUncaughtRaise.test` | climb batch 34b rung C | fixed `4939f0f14`; the long report: one_library_tests/OneLibraryUncaughtLongFail.test; a throw runs no asString: OneLibraryThrowRunsNoAsString.test, OneLibraryUncaughtAsStringFails.test; full text: history, row 1102 |
+
+### Row 1103
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1103 | on the compiled path an exception object without value parameters that a helper raises is a second instance of the object, so a caught … | FIXED | implementation gap (runtime) | `basic/objects.tex`, "Object Declarations" | `ProjectFortress/one_library_tests/OneLibraryRunHelperRaiseSingleton.test` | climb batch 34b rung C | fixed `4939f0f14`; the prelude: compiler_tests/HelperRaiseSingletonCompiled.test; full text: history, row 1103 |
+
+### Row 1104
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1104 | on the compiled path an object's field declared by a tuple binding whose right side is not a tuple expression fails verification when the object's class loads: `(first, second): (ZZ32, ZZ32) = pairOnce()` in `object Pair()` stores the whole tuple in each field and runs the call once per field | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/objects.tex`, "Field Declarations" | ProjectFortress/compiler_tests/XXXFieldTupleBindingCompiled.test | climb batch 35 rung W skeptic | siblings: 837, 1026. `compiler/codegen/CodeGen.java:5312-5318` (the team's, `a874948ac` `:4340-4346`) takes each field's element only where the right side is a tuple expression of as many elements; any other right side goes whole to each field: 'java.lang.VerifyError: Bad type on operand stack' in `Pair.<init>`, '\=Tuple?...FZZ32,...FZZ32?' not assignable to 'FZZ32'. Walk runs it once (`tests/FieldTupleBindingOnceWalk`). An untyped such field is refused first (row 837). Workaround: bind the call at the top level, then write the field from it. |
+
+### Row 1106
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1106 | the code generator refuses two forms of the modifier `override` that walk runs: an override of or by a method with static parameters of its own, as `override f[\U\](x: U)` over `f(x: ZZ32)`, and one in a generic trait or object whose parameter types or the overridden one's name a static parameter | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXOverrideOverStaticParameterCompiled.test` | climb batch 35 rung O | siblings: 650. `checkOverrideCompilable` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:1204-1213` at c5c2bd6d7a) stops: 'Can't compile an override of or by a method with static parameters of its own yet.', or 'Can't compile an override in a trait or object with static parameters, ...'. A generic method compiles to a closure finder that a bridge does not reach, and at an instance that makes the two parameter types equal, as `G[\Any\]` over `A[\T\]`'s `f(x: T)`, the class held the bridge and the override under one signature: 'ClassFormatError: Duplicate method name'. Second test: `XXXOverrideGenericMethodCompiled`. Walk runs both (`tests/disp1.fss`). |
+
+### Row 1119
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1119 | on the compiled path under the compiler's prelude, `≢` (`NEQV`) takes two values of any type and answers their strict non-equivalence: `Pt(1) ≢ Pt(2)` for a program's `object Pt(x: ZZ32)`, which declares no `≡`, compiles and prints `true` | NEGATIVE-VERIFIED | library gap vs spec (prelude) | `basic-lib/Fortress.NegatedOperators.tex`, "Negated Equivalence Operators" | none | climb batch 35b rung E's skeptic | siblings: 184, 908. The prelude declares `opr NEQV(a:Any, b:Any):Boolean = NOT (a === b)` (`Library/CompilerLibrary.fss:71`, `Library/CompilerLibrary.fsi:31` at 5a59551554); the specification gives `≢` as `¬` of `≡` at a `T extends BinaryPredicate[\T, ≡\]`, and strict non-equivalence the name `NSEQV`. Against the one library the checker refuses the call, 'Could not check call to operator NEQV', and walk stops at it, 'Unification error: Closure/Constructor for NEQV param 1 (a:Boolean) got arg Pt of type Pt'. Probe, not kept: `bin/fortress compile` then `run` of that program, `REACHED` and `true`. Until the switch-over (P-38). |
+
+### Row 1129
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1129 | under the compiler's prelude, the compiled checker crashes, 'head of empty list', on an array literal whose element fails to check, where the one … | FIXED | implementation gap (checker) | silent | `ProjectFortress/compiler_tests/XXXArrayLiteralElementFailsCompiled.test` | suite-compiled probe | fixed `bdee2a4c6`; full text: history, row 1129 |
+
+### Row 1130
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1130 | a compiled call between a generic and a plain declaration depends on the state of the caches: from caches that hold no analyzed entry of the api `Executable`, `f(a, b)` on two `ZZ32` runs `f[\T\](x: T)` over the plain `f(x: ZZ32, y: ZZ32)` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | none | the gate's step 7 under P-103 | siblings: 996. On `4b0e3abd6a`, under the prelude, `tests/OverloadSingleParamUnbounded.fss` compiled into a copy of the caches the library order leaves fails its second assert, 'FAIL: 1 =/= 2; f(a, b) on two ZZ32 values runs the declaration of two parameters' (8 of 8 compiles); after any other program's compile, as `tests/fib.fss`'s, has written `analyzed_cache/Executable-<hash>.tfi`, its compile runs the plain `f` and prints PASS. Walk passes it. No site traced. The gate's step 7 compiles each program from its pristine caches (`explorations/coordinator/tools/suite-compiled/run.sh`) and leaves this program out of its list. |
+
+### Row 1138
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1138 | on the compiled path a narrowing bridge in a generic trait's class forwards to the trait's own method at a descriptor where a parent's binding of a static parameter of the same name replaces the trait's own: a call at the parent's signature dies, 'NoSuchMethodError', as `copy` of a `Vector` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | ProjectFortress/compiler_tests/XXXNarrowingBridgeTargetParameterName.test | climb batch 36 rung C's skeptic | siblings: 1091, 643. `Par[\T extends Par[\T,E\], E\]` gives `tab(f: ZZ32 -> E): T` a body; `Ar[\T\] extends Par[\Ar[\T\], T\]`; `Vc[\T\] extends Ar[\T\]` narrows `tab` to `Vc[\T\]`. Ar's `cp` calls `self.tab` on a `Vco[\ZZ32\]`, and Vc's class of default methods calls `Vc⟦ZZ32⟧.tab(Arrow⟦ZZ32,Ar⟦ZZ32⟧⟧)` answering `Vc⟦Ar⟦ZZ32⟧⟧`, on b5a758846d and after rung C; with Vc's parameter named `U` it runs. `Vector`'s bridge for `StandardMutableArrayType`'s `tabulate` (`Library/FortressLibrary.fss:2576`, `:2791`) does the same. Walk runs both. Workaround: name the trait's parameter apart from the parent's. |
+
+### Row 1140
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1140 | compiled against the one library, a failing `assert` with a message dies, 'AbstractMethodError: Receiver class NativeArray$\=PrimImmutableArray... does not define or inherit an implementation of the resolved method ... map', in place of its `FAIL` line | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/operators/big-opr.tex`, "Big Operators" | none | climb batch 36 review | siblings: 1101, 1102, 1137. The failure's message is built by `BIG \|\|` in `assert` (`Library/FortressLibrary.fss:318` at 61b50cd34), and that call dies. Seen at the gate's step 7: `tests/NumeralCoercionNumberAtCallWalk.fss` under the one library, whose assertion fails for row 1132's reason, 'run exit 1: java.lang.AbstractMethodError' (`explorations/compile-ladder/climb-batch-36/gate/suite-compiled/verdicts.tsv:284`). Command: step 7's `explorations/coordinator/tools/suite-compiled/run.sh`, as the `fortress-repo` skill's `references/gate.md` gives it. Not traced further. |
+
+### Row 1149
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1149 | compiled against the one library, a string subscripted by a left-bounded implicit range, `s[2:]`, compiles and dies at run time, 'AbstractMethodError: Receiver class RangeInternals$LeftScalarRange does not define or inherit ... left()', where walk answers the rest of the string | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/one_library_tests/XXXOneLibraryRunOpenRangeSubscript.test` | climb batch 36b rung F's skeptic | siblings: 1140. `LeftScalarRange` declares `getter left(): Just[\ZZ32\]` (`Library/RangeInternals.fss:682`) where `Range` declares `abstract getter left(): Maybe[\I\]` (`Library/FortressLibrary.fsi:2328`), and `ScalarRangeWithLeft`'s `maxLeft` calls `other.left` (`Library/RangeInternals.fss:672`): the class answers `left()` at `Just` only. The same on the base. `String.beyond`'s `self[(n+1):]` (`Library/FortressLibrary.fss:4672`) meets it, so compiled `strToFloat` dies. Not traced further. Batch 36b's gate, step 7: also tests/StrictEquivalenceRuleWalk.fss, at CompactFullParScalarRange's left(). |
+
+### Row 1154
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1154 | neither path has the definite-assignment check: a read of a local variable declared without an initial value and not yet assigned is accepted by the compiled checker, and under walk `var x: ZZ32` then `println x` ends the run with a Java `NullPointerException` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/bindings.tex`, "Definite Assignment" | none | spec reader notes of 2026-11-15 | siblings: 1001. The compiled checker accepts `var x: ZZ32` then `println x` in `run()`; its compile then stops in the code generator (row 1001). Walk: `var x: ZZ32` then `println x` ends in a `NullPointerException` under `Driver.runProgram`; `x: ZZ32` then `println x` is 'undefined variable [x]', a `ProgramError` (at d9918f9098). The chapter's draft note says 'Definite assignment check is not supported yet.' Split from row 1001. |
+
+### Row 1156
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1156 | the compiled checker types a `try` with a `finally` clause as the join of its block's, its catch clauses' and its finally clause's types, so `x: ZZ32 = try four() catch e Exception => five() finally () end` is refused, 'Right-hand side has type OR((),ZZ32), but declared type is ZZ32.' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/try.tex`, "Try Expressions" | `ProjectFortress/compiler_tests/XXXTryFinallyValueCompiled.test` | climb batch 37 rung K's skeptic | siblings: 890, 891, 1074. `impls/Misc.scala:822-826` (at eaa269f9e7) joins the finally block's type into the `try`'s, as its comment says (`:786`); the text: the finally block's type "must be ()", and the `try` completes "with the provisional value of the try expression". The numeral joins take no `try` with a `finally`, so `x = try 4 catch e Exception => 5 finally println("fin") end` is refused too. Walk prints 4 for both. Workaround: none compiled; put the finally's work after the `try`. |
+
+### Row 1158
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1158 | the code generator crashes with a `NullPointerException` on an `extends` clause that gives a generic trait a tuple or arrow static argument whose element is itself a tuple or an arrow, as `Holder[\((String, ZZ32), ZZ32)\]` or `Holder[\(String -> ZZ32, ZZ32)\]`, which the checker accepts | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/XXXExtendsGenericAtNestedTuple.test` | climb batch 37 rung G's skeptic | siblings: 889. 'Cannot invoke "com.sun.fortress.nodes.IdOrOp.getApiName()" because "id_or_op" is null', alike on the base and after rung G: `CodeGen.generateTypeReference`'s tuple and arrow branches give an element that is neither a trait type, a type variable nor `Any` back to `generateTypeReference` with a null name (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:6758`, `:6787`). Not row 889, whose cause was `Any`: the nested form fails with `String` in place of `Any` too. Workaround: a named trait or object in place of the inner tuple or arrow. |
+
+### Row 1159
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1159 | under the one library, PureList's api declares no range subscript, so the compiled checker types a pure list's `l[0:4:2]` or `l[#]` at `ZeroIndexed`'s: 'Right-hand side has type ZeroIndexed[\ZZ32\], but declared type is PureList.List[\ZZ32\].' | NEGATIVE-VERIFIED | library bug (library) | silent | `ProjectFortress/one_library_tests/XXXOneLibraryPureListRangeSubscript.test` | climb batch 37 rung A | The component declares `opr [n:ZZ32]: E` and `opr [n:Range[\ZZ32\]]: List[\E\]` (`Library/PureList.fss:67-68`); the api's `List` (`Library/PureList.fsi:41-74`) declares neither, so an importer sees `ZeroIndexed`'s range subscript. It shows since row 355's header fix let the api check: on 2aa88f5b6b the gate's compiled-suite runner stops `tests/PureListStridedSubscriptWalk.fss` (2 errors), `tests/PureListStridedSubscriptObjectsWalk.fss` there, and `tests/PureListQuick.fss:90`, `chkPop(li[#],i)`. Walk is not affected. Fix: declare both in the api at the component's headers (the library's api rule). |
+
+### Row 1166
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1166 | on the compiled path a `try` whose block ignores a pair-valued call, `ignore(f())` for `f: () -> (ZZ32, ZZ32)`, then answers a `Boolean`, with a `catch` clause naming `DivisionByZero`, fails the JVM's verification when its class loads: 'Inconsistent stackmap frames at branch target 60' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/try.tex`, "Try Expressions" | `ProjectFortress/one_library_tests/XXXOneLibraryTryIgnorePair.test` | climb batch 37b rung N | siblings: 322, 526, 891. Under the one library, probes of rung N (`bin/fortress compile` and `run`, FORTRESS_LIBRARY=one): the same function with `f: () -> ZZ32` runs, so does `(a, b) = f()` in the `try`, and so does `ignore(f())` of the pair outside a `try`. The failing frame holds the `catch` variable and an `FBoolean` where the join expects `FValue` and `FBoolean`. `tests/DivRemDivModWalk.fss` meets it compiled in its helper `dividesByZero`. Not traced further. |
+
+### Row 1168
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1168 | against the one library the compiled checker refuses `QuickCheck`, a library component that no stage checks: `GenGenerator`'s `generate` answers `Generator[\(K, V)\]` where the `Gen[\Map[\K,V\]\]` it extends declares `Map[\K,V\]`, and `Random`'s types are ill-formed at its bounds | NEGATIVE-VERIFIED | library bug (library) | `advanced/overloading.tex`, "Declarations with Static Parameters" | `ProjectFortress/tests/GenZZPerturbWalk.fss` | climb batch 37b review | siblings: 1095, 1096. Climb batch 37b's gate, step 7, the program under the one library: 15 errors, among them 'For generate, the return type of (QuickCheck.GenGenerator[\(K, V),Map.Map[\K,V\]\], QuickCheck.TestContext)->Generator[\(K, V)\] @ Library/QuickCheck.fsi:112:5-43 should be a subtype of the return type of ... @ Library/QuickCheck.fsi:91:5-96:35', 'Ill-formed type: Random.RandomGen[\U\]' and 'The static argument U does not satisfy the corresponding bound Number.' Row 1095 holds `Random`'s getters. Walk runs the program. |
+
+### Row 179
+
+its citations written R-N by rewrite-row-citations.py
+
+| 179 | whitespace in a grammar production is optional at the use site: a literal space between symbols and an explicit `SPACE` both translate to the nonterminal `w` | POSITIVE-VERIFIED | — | silent | none | apl rung 1 | `nospace⦇5,5⦈` and `nospace⦇ 5 , 5 ⦈` both print `10`, which lets the book's `2 4⍴⍳8` parse against a production written with spaces. `Syntax.rats:343-345` lexes `SPACE`; `ComposingSyntaxDefTranslator.java:147` maps it and a literal space to `w`. The converse is the limit: a sub-grammar cannot require whitespace, so APL strand notation rests on the greediness of `LiteralExpr`, not on `SPACE`. Verified on the retired first library, in a worktree of `0ff5eae27~1`; probe `explorations/apl/v1-probes/p02b_mech.fss`, in the parent of 1ee3b0bc5. full text: history, row 179 |
+
+### Row 180
+
+its citations written R-N by rewrite-row-citations.py
+
+| 180 | one production serves `f/` for **every** function glyph: a glyph-table gap followed by the reduce slash, and the same with `⌿` | POSITIVE-VERIFIED | — | silent | none | apl rung 1 | `redop⦇ +/ 3 ⦈`, `⍳/`, `*/` and `redfi⦇ +⌿ 3 ⦈` all reduce to one call with the glyph's name, so APL's reduce is one rule, not one per glyph, though the `?`-bound gap that would make the slash optional is unimplemented (row 274). Measured on the retired first library; probe `explorations/apl/v1-probes/p02b_mech.fss`, gone. The current base writes one rule per glyph (`explorations/apl/base/AplSyntax.fsi:419-422`). full text: history, row 180 |
+
+### Row 181
+
+its citations written R-N by rewrite-row-citations.py
+
+| 181 | the preparser reads a backtick escape in a grammar production as an opening quote wanting a closing `'` and rejects the api; the macro language's own special characters, APL's `+` and `*` among them, need that escape | NEGATIVE-VERIFIED | implementation gap (parser) | silent | none | apl rung 1 | siblings: 211. `Unmatched delimiter "api".` and ``Unmatched delimiters "`" and "end".`` `PreCompilation.rats:115` puts the backtick in `Opening`; `PreParserState.java:256` pairs it only with `'` or `’`. Inside `⦇ ⦈` it also breaks their pairing. Workaround: an APL glyph above the escape: the preparser cannot tokenise it, its token loop (`PreCompilation.rats:56`, no end-of-file anchor) stops, and `report()` never runs; `explorations/apl/base/AplSyntax.fsi` keeps `⍝` (`:44`) above its first escape (`` `: ``, `:107`). Probes `explorations/apl/v1-probes/p08a_g.fsi` (fails), `p08b_g.fsi` (works), `p08d_g.fsi`, in the parent of 1ee3b0bc5. full text: history, row 181 |
+
+### Row 182
+
+its citations written R-N by rewrite-row-citations.py
+
+| 182 | an `Id` gap cannot be spliced into an **expression** position, parenthesised or bare | DUPLICATE | implementation gap (parser) | `Specification/advanced/domain-specific-languages.tex`, "Support for Domain-Specific Languages" | none | apl rung 1 | duplicate of row 202; full text: history, row 182 |
+
+### Row 183
+
+its citations written R-N by rewrite-row-citations.py
+
+| 183 | an **undelimited** host `Expr` gap swallows any following terminal the host knows as an operator (`≡`, `⋄`, `∘`), because a gap is greedy and Rats never re-enters a nonterminal for a shorter match | NEGATIVE-VERIFIED | design limit (parser) | silent | none | apl rung 1 | siblings: 235. `esc2⦇ v ≡ m ⦈` makes the expander unparsable (`Variable esc2 is not defined`); `apl⦇ ⍎v ≡ 1 4⍴⍎v ⦈` parsed as `aplDy("rho", v EQV (1 4), v)`. In `y4⦇ x:Expr ⋄ y:Expr ⦈` (row 284) the first gap takes `x ⋄ y` as `DIAMOND` (`ProjectFortress/src/com/sun/fortress/parser/Literal.rats:428`), `∘` (`RING`, `:403-405`) likewise, so the rule never matches (`Variable y4 is not defined.`). Workarounds: bracket the gap (`⍎(v)`), or follow it with a sub-language nonterminal or a terminal in no host operator table (`⍎v ⍴ ⍎m` parses). Probes `explorations/apl/v1-probes/p03b_escape.fss`, `explorations/apl/probes-4b/y01_named.fss`, in the parent of 1ee3b0bc5. full text: history, row 183 |
+
+### Row 186
+
+its citations written R-N by rewrite-row-citations.py
+
+| 186 | a template cannot expand to an **assignment** to a gap: no gap on the left of `:=` parses, whether a parenthesised or bare `Expr` gap or an `Id` gap | NEGATIVE-BOUNDED | implementation gap (parser) | silent | none | apl rung 1 | siblings: 196. `MacroError: Could not parse 'do ( <!@#$%^&*<Expr t >*&^%$#@!> ) := …'` with `Syntax Error` at the `:=`; the `Id`-gap spelling gives `Parameter 'text' to the IdOrOp constructor was null`. So APL's `v ← …` can neither bind nor assign a Fortress variable through a gap there. Workaround, verified: expand to a method call, `asgnc⦇ ⍎(c) ← 41 ⦈` → `c.put(41)` on a user object with a `var` field prints `41`; a literal name on the left also assigns (row 205). Probes `explorations/apl/v1-probes/p07_assign.fss`, `p07d_cell.fss`, gone. full text: history, row 186 |
+
+### Row 187
+
+its citations written R-N by rewrite-row-citations.py
+
+| 187 | a `NOT` predicate inside a group under a repetition (`{ NOT ⦈ _ }*`) does not bound the repetition: the generated parser runs to the end of the file and the expander never closes | NEGATIVE-VERIFIED | implementation gap (parser) | silent | none | apl rung 1 | `Error occurred while instantiating and executing a temporary parser: … Syntax Error`, one line past the end of the use site. Sites in `ProjectFortress/src/com/sun/fortress/parser/Syntax.rats`: `:249-265` (`NOT`), `:281-287` (`*`), `:325-326` (groups). Workaround: a right-recursive nonterminal that applies the predicate one character at a time, `NOT ⦈ _ t:AplCmt \| NOT ⦈ _`; it lets `apl⦇ ⍬≡⍴5 ⍝ Does zilde match shape of 5? ⦈` accept the book's comment. Verified on the retired first library, in a worktree of `0ff5eae27~1`; probe `explorations/apl/v1-probes/p09_comment.fss` (works; `.out.0` the failure), in the parent of 1ee3b0bc5. full text: history, row 187 |
+
+### Row 194
+
+its citations written R-N by rewrite-row-citations.py
+
+| 194 | a **bare identifier can be a terminal** of a sub-grammar by **spelling** the name, not by splicing an `Id` gap (row 182): a letter class, then letter-or-digit classes concatenated right-recursively into a `String`, APL's own rule | POSITIVE-VERIFIED | — | silent | none | apl rung 2 | `apl⦇ v ⦈` reads the book's `v` (the retired first library's `AplId`, `AplIdTail`; the current base spells the closed name set `AplName`). The shipped `syntax_abstraction_tests/Xml.fsi:120-133` builds its attribute names so, and `Regex.fsi:141-142`. One class `[A:Za:z0:9]` is wrong: a name is tried before a numeral, so the `9` of `9 2 6` would be read as a name; with it `sel3⌿m` died at `p14_idx.fss:35:45: Syntax Error`, the name stopping at `sel` and `3⌿m` left over. Probes `explorations/apl/v1-probes/p12_name.fss`, `p14_idx.fss`, gone. full text: history, row 194 |
+
+### Row 195
+
+its citations written R-N by rewrite-row-citations.py
+
+| 195 | with the name spelled, **APL's assignment arrow works at user level**: `v ← 9 2 6`, the book's line, has the array as its value, and the binding survives from one `apl⦇ … ⦈` to the next, because the template expands to a call on a workspace object, not to a binding | POSITIVE-VERIFIED | — | silent | none | apl rung 2 | The store is one reference `object` with `var` `List` fields in a component-level binding (`aplWs: AplWs = AplWs()`); `aplSet` returns what it stored, so `a ← b ← 1 2` works. `AplArr` is a `value object`, so indexed assignment rebuilds the array: `v[3] ← ¯1` expands to `aplSet("v", aplIxSet1(aplGet("v"), …))`. A Fortress value enters the workspace through rung 1's escape, `w ← ⍎(hostm)`. Retired first library, worktree of `0ff5eae27~1`; probes `explorations/apl/v1-probes/p11_ws.fss`, `p12_name.fss`, `p14_idx.fss`, in the parent of 1ee3b0bc5. full text: history, row 195 |
+
+### Row 196
+
+its citations written R-N by rewrite-row-citations.py
+
+| 196 | a template cannot expand to a **declaration** with a gap left of `=`: the template parser reads the left of `=` and of `:=` with its `AssignLeft` production, where a gap's text arrives null | NEGATIVE-VERIFIED | implementation gap (parser) | silent | none | apl rung 2 | siblings: 186. `MacroError: Could not parse 'do <!@#$%^&*<Id t >*&^%$#@!> = ( <!@#$%^&*<Expr r >*&^%$#@!> ); …` / `Caused by: java.lang.IllegalArgumentException: Parameter 'text' to the IdOrOp constructor was null` at `TemplateParser3.pNoNewlineExpr$AssignLeft`, wrapped by `parseTemplate` (`ProjectFortress/src/com/sun/fortress/syntax_abstractions/phases/TemplateParser.java:116`). With row 186, no gap may stand left of `=` or `:=`, so APL's `←` is a workspace call (row 195), not a Fortress binding. Probe `explorations/apl/v1-probes/p16_decl.fss`, in the parent of 1ee3b0bc5. full text: history, row 196 |
+
+### Row 197
+
+its citations written R-N by rewrite-row-citations.py
+
+| 197 | a `*`-**repeated gap** spliced with `**` carries a list of any arity into the expansion, so a `;`-separated index list needs no production per arity; **elision** (`m[1;]`) still does, because a bound optional gap is unimplemented (row 274) | POSITIVE-VERIFIED | — | silent | none | apl rung 2 | `ixl⦇ 7[1;2;3] ⦈` → `7 indexed by 3 axes: 1 2 3`, from `b:Num `[ SPACE xs:Sep* SPACE l:Num SPACE `] => <[ lst((b), <\|[\ZZ32\] xs**, (l) \|>) ]>`. Without a bound optional gap (`MacroError: not supported now`, `ComposingSyntaxDefTranslator.java:508-509`) an elided axis would have to become a sentinel value in the array domain, so `explorations/apl/base/AplSyntax.fsi` writes one production per bracket shape, six of them, to keep the sentinel out of `AplArr`. Probe `explorations/apl/v1-probes/p17_ixlist.fss`, gone. full text: history, row 197 |
+
+### Row 198
+
+its citations written R-N by rewrite-row-citations.py
+
+| 198 | an **enclosure and a vector of coordinate vectors in an index position can be absorbed by the grammar**, so APL's scatter indexing runs over a flat numeric carrier: `⊂` is consumed by the production and a list of coordinate vectors becomes a k×rank **matrix** | POSITIVE-VERIFIED | — | silent | `explorations/apl/base/AplSyntax.fsi` | apl rung 2 | `m[⊂1 1]` → `2`, `m[(0 0)(1 1)(2 2)]` → `4 2 3`, `(⊂1 1)⌷n` → two copies of row 179: five of the chapter's examples the goldens label "needs nested arrays" need no nesting, because what is nested is the *index*, not the indexed array. The cost: `⊂` exists only in those positions, not as a function. Grammar `AplAtom`, `AplCoord`; library `explorations/apl/base/AplCore.fss` (`aplPick`, `aplIdxOne`, `aplIdxCons`, `aplScatter`, `aplSquadEncl`). Checks `Rung2.out` (Ex 7, 8, 18, 19, 21), `p13_core.out`, `p14_idx.out`, gone. full text: history, row 198 |
+
+### Row 201
+
+its citations written R-N by rewrite-row-citations.py
+
+| 201 | an `Id` gap **does** work spliced into a **lambda parameter**, the one binding position the design has, and the name is then an ordinary Fortress variable: later sub-language statements read it with no `⍎(…)` escape, and host code in the block reads it as itself | POSITIVE-VERIFIED | — | `Specification/advanced/domain-specific-languages.tex`, "Support for Domain-Specific Languages" | none | apl rung 2b | `qbind⦇ v ← 41 ⋄ v + 1 ⦈` → `42` from `n:Id SPACE ← SPACE e:Q01Num ⋄ SPACE b:Expr => <[ (fn n => b)((e)) ]>`; in `Rung2b.fss`, `v ← 9 2 6 3 5 8 7 4 0 1 ⋄ v[5]` → `8` and `v ← … ⋄ ⍎(aplCellGet(v))` → `9 2 6`. A gap-bound binder is not gensymmed: `generateId` returns the original for a `TemplateGapId` (`Transform.java:115-118`); the shipped `syntax_abstraction_tests/For.fsi:22` binds so. The half of row 182 that works. The paper the chapter defers to agrees (§2; Fig. 3's `fn ia ⇒ …` is its only binding example). Probes `explorations/apl/v1-probes/q01_bind.fss`, `q06_block.fss`, gone. full text: history, row 201 |
+
+### Row 202
+
+its citations written R-N by rewrite-row-citations.py
+
+| 202 | a name can be **read** through an `Id` gap only as a call argument, not as the whole template, parenthesised or juxtaposed, so a sub-language's reference must be one grammar alternative per name, a closed name set | NEGATIVE-VERIFIED | implementation gap (parser) | `Specification/advanced/domain-specific-languages.tex`, "Support for Domain-Specific Languages" | none | apl rung 2b | As the whole template, `Parameter 'text' to the IdOrOp constructor was null` at `TemplateParser4.pExpression$AssignLeft`. Juxtaposed (`<[ q03ref n ]>`), `Parameter 'apiName' to the IdOrOpOrAnonymousName constructor was null`: `Transform.forVarRef` (`Transform.java:122-124`) looks a `VarRef`'s id up in the hygiene environment, never substituting a gap inside it. Parenthesised (row 182, its duplicate): `MacroError: Could not parse '( <!@#$%^&*<Id i >*&^%$#@!> ) + 1 '`; workaround `⍎(v)`. The paper's Fig. 5 substitutes into any term position. Probes `explorations/apl/v1-probes/q02b_g.fsi`, `explorations/apl/v1-probes/q03_g.fsi`, in the parent of 1ee3b0bc5. full text: history, row 202 |
+
+### Row 203
+
+its citations written R-N by rewrite-row-citations.py
+
+| 203 | a terminal that is a **valid identifier becomes a keyword of the whole language**, so writing the name `v` as a terminal to recognise it makes `v` unreadable as a name everywhere, templates included | NEGATIVE-VERIFIED | implementation gap (parser) | silent | none | apl rung 2b | `ItemDisambiguator.java:109-122` makes it a `KeywordSymbol`, and `ParserMaker.java:296-316` adds every keyword of a user grammar to `FORTRESS_KEYWORDS`, after which `Id` excludes it: `MacroError: Could not parse '(v) '`. The template `<[ (v) ]>` alone parses (`q05`), so the production poisons it. A bare `apl` terminal likewise reserves `apl`; `apl⦇` is no identifier, so a `TokenSymbol`. Workaround, verified: a character class, `[v]`, a `CharacterClassSymbol` that reserves nothing. The paper is silent: a terminal is "any sequence of Unicode characters" (§4). Probes `explorations/apl/v1-probes/q04_g.fsi` and the two after it, q05 and q06, in the parent of 1ee3b0bc5. full text: history, row 203 |
+
+### Row 204
+
+its citations written R-N by rewrite-row-citations.py
+
+| 204 | **hygiene is implemented**: a binder written as a literal identifier of a template is gensymmed while the free name of another variant's template is not, so an expander-written preamble cannot bind the names its other templates use | POSITIVE-VERIFIED | — | `Specification/advanced/domain-specific-languages.tex`, "Support for Domain-Specific Languages" | none | apl rung 2b | `Transform.java:110-118`, `SyntaxEnvironment`. A preamble `(fn (v, m) => (blk))(cell(), cell())` leaves the reference templates unbound: `q08_g.fsi:1:2: Variable m is not defined.` / `Variable v is not defined.` The two ends of a name meet only if both come from outside the macro: from a gap (row 201) or from the use site's own declarations (row 206). The paper the chapter defers to agrees: §5.3, "any bindings introduced by a macro are fresh", pattern variables exempt. Probe `explorations/apl/v1-probes/q08_cell.fss`, gone. full text: history, row 204 |
+
+### Row 205
+
+its citations written R-N by rewrite-row-citations.py
+
+| 205 | a template **can** expand to an **assignment** if the left of `:=` is a **literal name** of the template rather than a gap: `<[ do v := (r); v end ]>` assigns an ordinary host `var` | POSITIVE-VERIFIED | — | silent | none | apl rung 2b | `qvar⦇ v ← 41 ⋄ v ⦈` → `41` and `b4. the host reads it directly: v = 2`. The wall of rows 186 and 196 is the gap in `AssignLeft`, not the assignment: a sub-language assigns host variables it names literally, at one production per name per left-hand-side shape, which is why `AplSyntaxB.fsi` prefers a cell object (one production per shape, generic over the name). The paper is silent: Core Fortress has no assignment. Probe `explorations/apl/v1-probes/q09_hostvar.fss` (section b), gone. full text: history, row 205 |
+
+### Row 206
+
+its citations written R-N by rewrite-row-citations.py
+
+| 206 | the **host may declare the sub-language's variables**, and then both sides see them: the sub-language reads and writes them across separate use sites, and the host reads every update without the grammar | POSITIVE-VERIFIED | — | silent | none | apl rung 2b | A reference object with a `var` field and a plain Fortress `var` both work (`Rung2b.fss` part B, 32 checks). The design keeps everything rung 2's workspace had (rebinding, indexed and selective assignment, a name surviving from one `apl⦇ … ⦈` to the next, the book's lines one per block) and adds real scope, a real type and host visibility; its price is row 202's closed name set plus one host declaration per name. The paper is silent: §5.3 and §8.2 never contemplate a name crossing a use-site boundary. Probes `explorations/apl/v1-probes/q09_hostvar.fss`, gone, and `explorations/apl/v1/rung-2b/Rung2b.fss` at `0ff5eae27~1`. full text: history, row 206 |
+
+### Row 207
+
+its citations written R-N by rewrite-row-citations.py
+
+| 207 | on the lambda route a name can be bound **once per block**, and not if the host already has it: a second `←` on the same name, and a host local of the binder's name, are each `Variable v is already declared` | NEGATIVE-VERIFIED | design limit (specification) | `Specification/basic/declarations.tex`, "Reach and Scope of Declarations" | none | apl rung 2b | A limit of the host's scoping, not of the macro system. A second `←` is a nested lambda parameter of that name (at 16:62 of `explorations/apl/v1-probes/q07_rebind.fss`); a host local of the binder's name collides at the use site (at 14:38 of `explorations/apl/v1-probes/q01_bind.fss.0`, output `q01_bind.out.0`). Every indexed assignment (`v[3] ← ¯1`) is a rebinding, `AplArr` being a `value object`. Workaround: the lambda binds a **cell**, so `←` after the first is a `put` and the chapter's assignments all run (Ex 5, 37, 38). The paper is silent: hygiene renames a macro's own binders, and pattern variables are never renamed. Both probes in the parent of 1ee3b0bc5. full text: history, row 207 |
+
+### Row 208
+
+its citations written R-N by rewrite-row-citations.py
+
+| 208 | a sub-language can have **statements**: `⋄` as an ordinary terminal separates them, and so does a **line break** in the production, which becomes the host parser's own required line break `br`, so a `;` works in its place too | POSITIVE-VERIFIED | — | silent | none | apl rung 2b | `apl⦇ m ← 3 3⍴4 1 6 5 2 9 7 8 3` / `     m[1;1] ⦈` → `2`: the book's layout, no separator glyph. A line break in a production becomes `br` (`ComposingSyntaxDefTranslator.java:152-153`), and `br = nl / s semicolon w` (`Spacing.rats:99`). A `⍝` tail spelled `NOT ⦈ _` runs to the closing bracket, so such a comment may follow only a block's last statement; row 227's `AplLn` lifts that. The paper is silent: its calculus has no statements. Retired first library, worktree of `0ff5eae27~1` (`AplbStm` in its `explorations/apl/v1/rung-2b/AplSyntaxB.fsi`); probe `explorations/apl/v1-probes/q06_g.fsi`, in the parent of 1ee3b0bc5. full text: history, row 208 |
+
+### Row 209
+
+its citations written R-N by rewrite-row-citations.py
+
+| 209 | an extension form can be **entered by a keyword and left by the end of the line**, with no closing bracket: `NEWLINE` is an Item of the macro language and `AND NEWLINE` a non-consuming lookahead; newline-terminated and bracketed forms coexist in one grammar | POSITIVE-VERIFIED | — | `Specification/advanced/domain-specific-languages.tex`, "Support for Domain-Specific Languages" | none | apl rung 2b | Two bounds, both NEGATIVE-VERIFIED: a consuming `NEWLINE` eats the host's statement separator, so it may only end a block (`q11b_nlmid.fss:17:12`); neither spelling stands in an argument list (`q11_nlform.fss:19:58`). `aplw SPACE e:Q11E# AND NEWLINE => <[ (e) ]>` reads `aplw 2 3 ⍴ ⍳ 6` as `(2 3 ⍴ (⍳ 6))`. The `#` is needed: a space before `NEWLINE` is `w`, which crosses line breaks (`Spacing.rats:92`). `NEWLINE` (`Syntax.rats:362`) is the literal `"\n"` (`ComposingSyntaxDefTranslator.java:162`); `AND` is `:257`. Paper §3 agrees with the goal. Retired first library, worktree of `0ff5eae27~1`; probes `explorations/apl/v1-probes/q11*`, in the parent of 1ee3b0bc5. full text: history, row 209 |
+
+### Row 210
+
+its citations written R-N by rewrite-row-citations.py
+
+| 210 | a sub-language phrase with **no terminator** silently runs onto the next line whenever that line can extend it, because the optional whitespace `w` that a space between symbols becomes crosses line breaks | NEGATIVE-VERIFIED | design limit (parser) | silent | none | apl rung 2b | siblings: 244. `ProjectFortress/src/com/sun/fortress/parser/Spacing.rats:92` `w = Whitespace*`, which `ComposingSyntaxDefTranslator.java:147-148` emits for a space. `aply 1 2` above `3 4` prints `1 2 3 4` (`explorations/apl/v1-probes/q11_nlform.fss`, in the parent of 1ee3b0bc5). In `apl⦇ ⦈` a next line extends a statement if it starts with a numeral (row 228), a dyadic glyph (238), a dfn's operand (241), or a name under a strand rule over names (253). What separates: `⋄`; a trailing `⍝` comment (row 227); a break above a glyph with no dyadic rule (`⍉`); row 209's `AND NEWLINE`. A regex is safe: a slash closes it. full text: history, row 210 |
+
+### Row 211
+
+its citations written R-N by rewrite-row-citations.py
+
+| 211 | the preparser's delimiter check is dead in every grammar that splices a repeated gap: its token scan stops at the `**` syntax-unfold operator, so the backtick collision of row 181 goes unreported from there on | NEGATIVE-VERIFIED | implementation gap (parser) | silent | none | apl rung 2b | siblings: 181. `PreCompilation.rats:56`, `Program = (Token w)+`, has no end-of-file anchor; `report()` runs only in `closeParser` (`:47-54`). That, not its escape spellings, is why the shipped `ProjectFortress/syntax_abstraction_tests/Regex.fsi`, which backtick-escapes `* + ? { } \| [ ] : #`, is accepted: its line 93, `s1:Slash# e:Element#* s2:Slash# => <[ Regexp(<\|e**\|>) ]>`, disables the check. Workaround: keep a `**` above every escape. The paper is silent: it describes no preparser. Probes `explorations/apl/v1-probes/q10_canary.sh` (one escaped `+`: rejected; the bisect flips at `Regex.fsi:93`) and `q12_regex_pre.out` (`Ok`), in the parent of 1ee3b0bc5. full text: history, row 211 |
+
+### Row 212
+
+its citations written R-N by rewrite-row-citations.py
+
+| 212 | `#` after a grammar symbol deletes the optional-whitespace nonterminal the following space would have inserted; it neither requires nor writes whitespace, so it cannot replace a production's `SPACE` terminals, and nothing can require a space | POSITIVE-VERIFIED | — | silent | `ProjectFortress/syntax_abstraction_tests/Regex.fsi:92-150` | apl rung 2b | `Syntax.rats:330` `Symbol ::= Item hash?` gives a `NoWhitespaceSymbol` (`:409` `hash`); `WhitespaceElimination.java:26-38` drops the following `WhitespaceSymbol`, the `w` that `ComposingSyntaxDefTranslator.java:147` would emit. `SPACE`s are droppable already (row 179). Its uses: gluing a name's characters (`AplId`, `AplNum` in `explorations/apl/base/AplSyntax.fsi`), gluing `¯` to its digits, and (unused) forbidding `m [1]`; `Xml.fsi:120-133` is the other idiom. Probe `explorations/apl/v1-probes/q11_g.fsi`, in the parent of 1ee3b0bc5, is the one case where omitting it breaks the parse. The paper is silent: `#` appears nowhere in it. full text: history, row 212 |
+
+### Row 213
+
+its citations written R-N by rewrite-row-citations.py
+
+| 213 | a **static error inside an expansion is reported against the grammar api**, at its line 1, not at the use site that caused it | NEGATIVE-VERIFIED | implementation gap (parser) | `Specification/advanced/domain-specific-languages.tex`, "Support for Domain-Specific Languages" | none | apl rung 2b | An undefined name's span is in the grammar: `explorations/apl/rung-4/u20_free.fss` with `g`'s binding removed gives `Variable g is not defined.` at `AplSyntax.fsi:1:2`, killing the whole component. A missing rank overload reached through an expansion is a unification error at `AplSyntax.fsi:1:1-107` (`Cannot unify Float … with Vector[\RR64,u\]`), not a dispatch failure at the use site. Run as `explorations/apl/rung-4/REPORT.md`, "How to run", says. The chapter's paper, `research/extracts/growing-a-syntax.md`, disagrees: §1 has syntax errors at use sites refer to the unexpanded use site; a name error is no syntax error, but its span is the definition site. full text: history, row 213 |
+
+### Row 222
+
+its citations written R-N by rewrite-row-citations.py
+
+| 222 | a **template may expand to a host operator application**, prefix or infix, with the operator characters **unescaped** inside `<[ … ]>`: the backtick escape of row 181 is required only for a production's *terminal* | POSITIVE-VERIFIED | — | silent | `explorations/apl/rung-1/r11_gram.fss` | apl redesign | `\| l:AplAtom SPACE \`+ SPACE r:AplE => <[ (l) + (r) ]>`, the terminal escaped and the template not, gives `1 + 1 = 2`; `<[ (l) * (r) ]>` gives `2*10 = 1024`; `<[ ≢ (r) ]>`, `<[ ⊃ (r) ]>`, `<[ - (r) ]>` all expand. `Syntax.rats:406-410` defines the escape for the macro language's own specials; a template body is parsed as Fortress. So a glyph table need not become a string: one production per glyph per arity, and the host's overload resolution does the rest. Row 181's preparser collision still applies to the escapes. The host caret is the exception (row 286). full text: history, row 222 |
+
+### Row 223
+
+its citations written R-N by rewrite-row-citations.py
+
+| 223 | **dyadic `⍴` is the one APL primitive whose result rank is a run-time value** (the length of its left argument), so fixing the rank in the grammar, one production for `r c⍴x` and one for `n⍴x`, makes a **computed** shape unparsable | NEGATIVE-VERIFIED | design limit (library) | silent | `explorations/apl/rung-1/r15_runtimerank.fss` | apl redesign | `apl⦇ ⍎(sh)⍴⍳8 ⦈` gives `Error occurred while instantiating and executing a temporary parser: … (r15_runtimerank.fss:12:45: Syntax Error)`, at column 46 since the grammar grew. The two productions are in `explorations/apl/base/AplSyntax.fsi`. Every `⍴` in chapter 1 has a literal left argument, so rung 1 passes 26 of 26 without it. Repair: see `explorations/apl/rung-1/REPORT.md` (a sum type over the three ranks as row 219's third name family, about 60 lines; a `typecase` at the head of every primitive that can receive it; the loss of the library's free algebra). full text: history, row 223 |
+
+### Row 227
+
+its citations written R-N by rewrite-row-citations.py
+
+| 227 | a sub-language comment may follow a **non-final** statement if its tail is bounded by the end of the line, `NOT ⦈# NOT NEWLINE# _#`, and **every symbol of it needs the `#`** | POSITIVE-VERIFIED | — | silent | `explorations/apl/rung-2/s04_stm.fss` | apl rung 2 | Without the `#`s the optional whitespace between two symbols (`Spacing.rats:92`, `w = Whitespace*`) crosses the line break, the `NOT NEWLINE` looks past the newline, and the comment swallows the statements below it (`s04_stm.fss:21:42: Syntax Error`). A `#` on a `NOT`-prefixed symbol is lifted back out over the predicate (`Syntax.rats:248-254`), so the combination is legal. The rule is `AplLn` in `explorations/apl/base/AplSyntax.fsi`; with it the book's line-by-line commentary survives inside one block. Corrects row 208: only a tail spelled `NOT ⦈ _` runs to the closing bracket. full text: history, row 227 |
+
+### Row 228
+
+its citations written R-N by rewrite-row-citations.py
+
+| 228 | a **line break does not separate statements** when the next line can extend the phrase: `n ← 3 3⍴4 1 6 5 2 9 7 8 3` followed by `1 1⌷n` reads as the one strand `…7 8 3 1 1` | DUPLICATE | design limit (parser) | silent | `explorations/apl/rung-2/Rung2.fss` | apl rung 2 | duplicate of row 210; full text: history, row 228 |
+
+### Row 229
+
+its citations written R-N by rewrite-row-citations.py
+
+| 229 | a use of an expander that **matches no production** is not reported as a syntax error: the bracketed text is left unparsed and the keyword before it is read as an ordinary identifier, `Variable apl is not defined` | NEGATIVE-VERIFIED | implementation gap (parser) | `Specification/advanced/domain-specific-languages.tex`, "Support for Domain-Specific Languages" | `explorations/apl/rung-2/s07_chain.fss` | apl rung 2 | `Variable apl is not defined.` at line 8, columns 51 to 59, for `apl⦇ a ← b ← 1 2 ⋄ a ⦈`: the message names neither the sub-language nor the line that is wrong (row 213 misplaces the span; this one has no syntax error at all). A *partial* match does say `Syntax Error` at the right column (`explorations/apl/rung-2/Rung2.out.0`, in the parent of 1ee3b0bc5). Run as `explorations/apl/rung-2/REPORT.md`, "How to run", says, with `explorations/apl/base` on the source path. The chapter's paper, `research/extracts/growing-a-syntax.md`, disagrees: §1 requires syntax errors at use sites to refer to the unexpanded program at use sites. full text: history, row 229 |
+
+### Row 230
+
+its citations written R-N by rewrite-row-citations.py
+
+| 230 | a **missing rank overload reached through an expansion** surfaces as a host *unification* error against the **grammar api's line 1**, not as a dispatch failure at the use site | DUPLICATE | implementation gap (parser) | `Specification/advanced/domain-specific-languages.tex`, "Support for Domain-Specific Languages" | none | apl rung 2 | duplicate of row 213; full text: history, row 230 |
+
+### Row 232
+
+its citations written R-N by rewrite-row-citations.py
+
+| 232 | the chapter's remaining glyphs are all usable **terminals**: `~ ∊ ∪ ∩ ↑ ↓ ⍋ ⍒ ⍟ ⍪ ≠ ∧ ∨ < >` need no escape, `\|` needs row 181's backtick escape, and `<` `>` do not collide with the template delimiters `<[` `]>`, in a production or inside a template | POSITIVE-VERIFIED | — | silent | `explorations/apl/rung-3/t02_gram.fss` | apl rung 3 | `tst⦇ 5\|13 ⦈` → `3`, `tst⦇ 1 2 3 < 3 2 1 ⦈` → `1 0 0`, with templates spelled `<[ (l) < (r) ]>` and `<[ (l) > (r) ]>`. One rule per glyph in `explorations/apl/rung-3/T02Syn.fsi`; the rung-3 dyadic block of `explorations/apl/base/AplSyntax.fsi`. The `\|` escape works as long as an APL glyph stands above it (row 181). What is not a terminal question is the fixity of the host operator the template names (row 233). full text: history, row 232 |
+
+### Row 235
+
+its citations written R-N by rewrite-row-citations.py
+
+| 235 | a gap is greedy **inside a delimited rule** as well: `( a:AplE SPACE , SPACE b:AplE ) ⍴ r` never matches once the grammar also has a catenate rule, because the first gap parses `a , b` as one catenation and PEG does not retry it shorter | NEGATIVE-VERIFIED | design limit (parser) | silent | `explorations/apl/rung-3/t02_gram.fss` | apl rung 3 | siblings: 183, 287. The closing delimiter is no barrier the gap can see. `explorations/apl/rung-3/T02Syn.fsi:30` (`TExp` gaps) stands above `:32` (`TAtom` gaps), and the reproducer printed `TA gaps: 5 5 5`, the atom rule firing. Run as `explorations/apl/rung-3/REPORT.md`, "How to run", says, with `explorations/apl/base` on the source path. Workaround: atom gaps; `explorations/apl/base/AplSyntax.fsi:212` writes `( SPACE a:AplAtom SPACE , SPACE b:AplAtom SPACE ) SPACE ⍴ SPACE r:AplE`, enough for `(n,NE)⍴x`, the microGPT spelling, but not for `(2+1,3)⍴x`. full text: history, row 235 |
+
+### Row 236
+
+its citations written R-N by rewrite-row-citations.py
+
+| 236 | a rule whose left argument is **parenthesised** must stand **above** the plain rule for the same glyph: below it, `AplAtom`'s own `( AplE )` consumes the parenthesis first and the specialised rule is never reached | NEGATIVE-VERIFIED | design limit (parser) | silent | none | apl rung 3 | siblings: 287. Not a syntax error but a wrong parse that reaches the library: `(2,3)` becomes a vector and `(2,3)⍴5` a plain dyadic `⍴`, so it surfaces as `Failed to find any matching overload, args = (__DefaultVector[\RR64,2\],5.0:RR64)` for `aplReshapeV` against the grammar api (row 230's shape). Reproduce: `explorations/apl/rung-3/t02_gram.fss` with the two `(a,b)⍴` rules of `explorations/apl/rung-3/T02Syn.fsi:30-33` moved below `:34`, the plain `l:TAtom SPACE ⍴` rule (output `t02_gram.out.5`, in the parent of 1ee3b0bc5). Workaround, and the whole fix: rule order; `explorations/apl/base/AplSyntax.fsi:212` stands above the numeral rules at `:220-221`. full text: history, row 236 |
+
+### Row 238
+
+its citations written R-N by rewrite-row-citations.py
+
+| 238 | a line break fails to separate two statements whenever the next line begins with **any dyadic glyph**: `mat ← 3 4⍴3 0 5 …` followed by `⌽mat` reads as one dyadic rotate whose left argument is the strand | DUPLICATE | design limit (parser) | silent | `explorations/apl/rung-3/t06_break.fss` | apl rung 3 | duplicate of row 210; full text: history, row 238 |
+
+### Row 239
+
+its citations written R-N by rewrite-row-citations.py
+
+| 239 | a **use of the expander cannot be an operand of a juxtaposition**: `("" apl⦇ 5 ⦈)` is `Variable apl is not defined`, while the same use parses as a function argument, as the right-hand side of a binding, and as an argument inside a juxtaposition | NEGATIVE-VERIFIED | implementation gap (parser) | silent | none | apl rung 3 | siblings: 229, 287. `explorations/apl/rung-3/t07_juxt.fss` runs the three positions that work; its case (d), `println(("five = " apl⦇ 5 ⦈))`, commented out at `t07_juxt.fss:22`, gave `Variable apl is not defined.` when live (`t07_juxt.out.0`, in the parent of 1ee3b0bc5). Run as `explorations/apl/rung-3/REPORT.md`, "How to run", says. The newline-terminated form cannot stand in an argument list at all (row 209); the bracketed form can, and fails only in a juxtaposition. The diagnostic is row 229's and does not say what is wrong. Workarounds: bind the use first, wrap it in a call, or parenthesise the use itself. full text: history, row 239 |
+
+### Row 241
+
+its citations written R-N by rewrite-row-citations.py
+
+| 241 | a line break does not separate two statements when the next line is the **operand of a dfn** or a named function: a dfn bound on one line and applied on the next is read as one call, the whole next line its argument | DUPLICATE | design limit (parser) | silent | `explorations/apl/rung-4/u19_break.fss` | apl rung 4 | duplicate of row 210; full text: history, row 241 |
+
+### Row 242
+
+its citations written R-N by rewrite-row-citations.py
+
+| 242 | **`_` is not accepted by an `Id` gap**: `_ ← e`, APL's throw-away name, is a Syntax Error where the same line with an ordinary name runs | NEGATIVE-VERIFIED | implementation gap (parser) | `Specification/basic/expressions/blocks.tex`, "Do Expressions" | none | apl rung 4 | `u18_gram.fss:27:34: Syntax Error` for `{a ← 3 3⍴1 ⋄ _ ← {a[1;1] ← 0}⍬ ⋄ a} 0` (`explorations/apl/rung-4/u18_gram.out.1`, in the parent of 1ee3b0bc5); the tracked `u18_gram.fss` has `x` in place of `_`. The reported column is three tokens early: the furthest-failure position. By reading, not run: `Id` (`ProjectFortress/src/com/sun/fortress/parser/Identifier.rats:52-54`) has no `_`, which only `BindId` (`:62-65`) adds. `_` binds in the language proper (`_ = e`), and walk takes it as a lambda parameter (`explorations/apl/rung-4/u01_name.fss`). Workaround: an ordinary name, `x ← {a[1;1] ← 0}⍬` (Ex 23). full text: history, row 242 |
+
+### Row 243
+
+its citations written R-N by rewrite-row-citations.py
+
+| 243 | a name in a template is a **free Fortress identifier**, and an **unbound** one is rejected before anything runs, reported against the grammar api at `AplSyntax.fsi:1:2` rather than at the use site | DUPLICATE | implementation gap (parser) | `Specification/advanced/domain-specific-languages.tex`, "Support for Domain-Specific Languages" | `explorations/apl/rung-4/u20_free.fss` | apl rung 4 | duplicate of row 213; full text: history, row 243 |
+
+### Row 244
+
+its citations written R-N by rewrite-row-citations.py
+
+| 244 | a **line break inside a production's symbol sequence is not optional whitespace**: it is a required line break at the use site, so a rule split across two lines never matches a use written on one | NEGATIVE-VERIFIED | design limit (parser) | silent | none | apl rung 4 | siblings: 210, 208. `ComposingSyntaxDefTranslator.java:147-149` maps `SPACE` and a literal space to `w`; a newline is not one of them and becomes `br` (`:152-153`). Seen with `(a,b,c)⍴x` split between `)` and `SPACE ⍴`, and with the `MyFirstFunction` alternative of `AplFnName` with its `NOT [A:Za:z0:9]` on the next line (`explorations/apl/rung-4/u17_gram.out.0`, `.out.1`, `.out.4`, `Syntax Error` at 51:77 and 70:39 of the failing forms, in the parent of 1ee3b0bc5); both match on one line, as the tracked `u17_gram.fss` has them. Workaround: a long production on one line. The break before `=>` is free: every rule in `explorations/apl/base/AplSyntax.fsi` takes it. full text: history, row 244 |
+
+### Row 250
+
+its citations written R-N by rewrite-row-citations.py
+
+| 250 | **`\` and `.` are plain items of a production and refuse the backtick escape**: neither is one of the macro language's SpecialChars, so `` `\ `` and `` `. `` are Syntax Errors where the bare characters parse and match | NEGATIVE-VERIFIED | design limit (parser) | silent | none | apl rung 5 | `ProjectFortress/src/com/sun/fortress/parser/Syntax.rats:395-398` (`SpecialChars = space / breakline / colon / questionmark / hash / plus / star / opensquare / closesquare / pling / bar / underscore / "{" / "}"`) and `:400` (`EscapedSpecialChars`). `explorations/apl/rung-5/v02_term.fss` runs the bare spellings; with `\` escaped in `explorations/apl/rung-5/V02Syn.fsi:78` it gave `V02Syn.fsi:78:13: Syntax Error`, and with `.` escaped in `:91`, `V02Syn.fsi:91:26` (`v02_term.out.0`, `.out.1`, in the parent of 1ee3b0bc5). Workaround: write `+\`, `∘.×` and `+.×` with the bare character; row 181's glyph-above rule does not apply. `¨ ⍀ ⍣` and `⌷` work as plain items. full text: history, row 250 |
+
+### Row 253
+
+its citations written R-N by rewrite-row-citations.py
+
+| 253 | a line break does not separate two **names** under a strand rule over every APL name (`a:AplName SPACE b:AplName`): two names on consecutive lines merge into one strand and the block loses its last statement | DUPLICATE | design limit (parser) | silent | `explorations/apl/rung-5/v07_tuple.fss` | apl rung 5 | duplicate of row 210; full text: history, row 253 |
+
+### Row 258
+
+its citations written R-N by rewrite-row-citations.py
+
+| 258 | walk accepts a **tuple returned where `Object` is declared**, which the spec does not admit: `¨` over **matrix cells of unequal shape** returns them as a tuple (arity 2, 3 or 9; other lengths refused catchably), which the nine-name destructuring rule binds | CONTESTED | implementation gap (walk) | `Specification-1.0-frozen/basic/types-vals-vars.tex:263-264`, "Tuple Types" | none | apl microgpt rung | `aplTup` declares `Object` and returns a tuple (`explorations/apl/base/AplCore.fss:1726-1731`), and `aplEach` takes it when all cells are matrices (`:1743`): row 252's strand-as-tuple. Unsettled: the specification makes a tuple type a subtype of `Any` alone, the APL base relies on walk's accepting it, and no POSITIONS entry chooses. A vector cell's nested array result stays a `CallerViolation` (`explorations/apl/rung-5/Rung5.fss`, check Y20). An `Any` result kills the family's dispatch (row 240), so `Object` is the one type left. Probes `explorations/apl/microgpt/probes/x03_lib.fss`, `explorations/apl/microgpt/probes/x04_gram.fss`, in the parent of 1ee3b0bc5. full text: history, row 258 |
+
+### Row 260
+
+its citations written R-N by rewrite-row-citations.py
+
+| 260 | a function declared with a **tuple result type** `(RR64, Array[\RR64,ZZ32\])` may have an `apl⦇ … ⦈` block as its whole body, bare or inside `do … end` after host statements, ending in a two-name strand; the block reads a host parameter or local under its own spelling if `AplName` holds it | POSITIVE-VERIFIED | — | silent | `explorations/apl/microgpt/MicroGptApl.fss` | apl microgpt rung | `step` and `adam` in `explorations/apl/microgpt/MicroGptApl.fss` are written so. A host parameter or local read from a block must itself be in the closed name set `AplName`, like any other name (`x02_host.out.0`). Probe `explorations/apl/microgpt/probes/x02_host.fss`, in the parent of 1ee3b0bc5. full text: history, row 260 |
+
+### Row 261
+
+its citations written R-N by rewrite-row-citations.py
+
+| 261 | **nine uses of the expander in one expression do not parse** while eight do, every piece parsing on its own; the reported position is the file's last line, the furthest-failure position, not the offender | NEGATIVE-BOUNDED | implementation gap (parser) | silent | none | apl microgpt rung | Measured by bisection; six nested calls with six blocks also parse. Workaround: bind the pieces to locals, as `x04_gram.fss` binds the nine to nine locals; the component needs at most one block per declaration. Failures in `x04_gram.out.0`, `.out.1`; probe `explorations/apl/microgpt/probes/x04_gram.fss`, in the parent of 1ee3b0bc5. full text: history, row 261 |
+
+### Row 266
+
+its citations written R-N by rewrite-row-citations.py
+
+| 266 | the Fortress syntax-abstraction mechanism runs on this tree: a user `grammar` declared in an api adds a new `Expr` form that a separate component then uses | POSITIVE-VERIFIED | — | `Specification/advanced/domain-specific-languages.tex`, "Support for Domain-Specific Languages" | `ProjectFortress/syntax_abstraction_tests/ForUse.fss` | apl feasibility | `twice⦇ 21 ⦈` → `42`, `twice⦇ 1 + 2 ⦈` → `6`, from `Expr \|:= twice⦇ a:Expr ⦈ => <[ (a) + (a) ]>`. The chapter is a stub citing FOOL'09; the spec's only `grammar` text, `library/apis/FortressSyntax.tex`, shows the native grammars only. Two Rats! parser generations run at run time (about 40 s on a cold parser cache), so a program that uses a grammar needs a JDK with `javac`, and `fortress parse` is the only fast check on a grammar api (row 191). The 21 non-`SXX` `*Use.fss` of the shipped suite's top directory pass; the three `SXX` fail as intended. Probe `explorations/apl-probes/a02_twice.fss`, in the parent of 7c3218956. full text: history, row 266 |
+
+### Row 267
+
+its citations written R-N by rewrite-row-citations.py
+
+| 267 | the specification's only normative declaration form for a domain-specific syntax, `syntax OpenExpander Id CloseExpander = Expr`, is not implemented: `syntax` is not a declaration keyword | NEGATIVE-VERIFIED | implementation gap (parser) | `Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:434-451`, "Simplified Grammar for Application Programmers and Library Writers"; `Specification-1.0-frozen/basic/declarations.tex:113-118`, "Kinds of Declarations" | none | apl feasibility | `syntax twice e end = (e) + (e)` gives `Unmatched delimiters "(" and "end".` and two more unmatched-delimiter errors. No `ExternalSyntax` production or AST node exists under `ProjectFortress/src/` at 052a7c3fe. `declarations.tex` lists `ExternalSyntax` among `Decl`s, footnoted that these declarations introduce no named entities. The form that is implemented, FOOL'09's `grammar … end`, is specified nowhere in this tree but in `ProjectFortress/src/com/sun/fortress/parser/Syntax.rats`. Probe `explorations/apl-probes/b12_spec_syntax_form.fss`, in the parent of 7c3218956. full text: history, row 267 |
+
+### Row 268
+
+its citations written R-N by rewrite-row-citations.py
+
+| 268 | the nine Syntax…Use.fss programs of `ProjectFortress/syntax_abstraction_tests/transformer/` use a dead spelling (`Expr \|Expr:=` with a bare `do … end` transformer) and fail to parse, and the build never runs them | NEGATIVE-VERIFIED | packaging (tests) | silent | `ProjectFortress/syntax_abstraction_tests/transformer/SyntaxHelloWorldUse.fss` | apl feasibility | All nine die in their api with `Syntax Error` (`SyntaxHelloWorld.fsi:18:11`, `SyntaxTest.fsi:20:13`), beside the two `SXX` files that the lister below expects to fail. `parser/Syntax.rats:85-92` fixes `Expr \|:=`, `:148-153` `SyntaxDef ::= SyntaxSymbols => PreTransformerDecl`, `:186-199` the transformer as `<[ … ]>` or `case … of`. `SyntaxAbstractionJUTestAll.java:36` and `:39` list the Use files of the top directory only, and the root `build.xml`'s `testsyntax` (`:1507` at c124c6b65) is reached only from `testNightly` (`:1564`), so no gated suite runs them. Outputs `explorations/apl-probes/existing-tests/b_SyntaxHelloWorldUse.out`, in the parent of 7c3218956. full text: history, row 268 |
+
+### Row 269
+
+its citations written R-N by rewrite-row-citations.py
+
+| 269 | a `grammar` declaration is accepted only in an api, never in a component; the frozen specification's component-level syntax declaration, `ExternalSyntax` (`syntax … = Expr`), is a different form, unimplemented (row 267) | NEGATIVE-VERIFIED | design limit (parser) | `Specification-1.0-frozen/basic/declarations.tex:113-118`, "Kinds of Declarations" | none | apl feasibility | siblings: 267. `ProjectFortress/src/com/sun/fortress/parser/Declaration.rats:42-51` (`Decl`) has no `GrammarDef`; `AbsDecl` (`:70-92`) has it at `:92`. The failure is the preparser's, not a named diagnostic: `Error occurred while instantiating and executing a temporary parser: … (…:8:8: Syntax Error)`. Workaround: ship a sub-language as three files, a grammar api, a stub component exporting it, and the using component, as `explorations/apl/base/AplSyntax.fsi` and `AplCore.fss` do; row 190 adds that the three need not sit in one directory. Probe `explorations/apl-probes/b11_gram_in_component.fss`, in the parent of 7c3218956. full text: history, row 269 |
+
+### Row 270
+
+its citations written R-N by rewrite-row-citations.py
+
+| 270 | free identifiers inside a `<[ … ]>` template resolve at the use site, not in the grammar's api | POSITIVE-VERIFIED | — | silent | none | apl feasibility | `mydouble` is declared only in the using component and `dbl⦇ 21 ⦈` prints `42`. Pattern-variable names, by contrast, are hygienic against template identifiers (the shipped `GrammarCompositionUse{C,D}`, green). So a grammar desugars into library calls without exporting operators across an api boundary, the standing workaround for row 30, and the APL ladder's dispatchers `aplDy`/`aplMon` live in the using component (row 282). Row 204: a binder written in a template is gensymmed; row 243: an unbound free name is a static error against the grammar api's line 1. Probe `explorations/apl-probes/b05_hygiene.fss`, in the parent of 7c3218956. full text: history, row 270 |
+
+### Row 271
+
+its citations written R-N by rewrite-row-citations.py
+
+| 271 | an api that gives one of its own nonterminals an AST type must `import FortressAst.{...}`, or every AST-type annotation in it is undefined, and no diagnostic names the missing import | NEGATIVE-VERIFIED | design limit (parser) | silent | none | apl feasibility | `f01_noast_g.fsi:8:11-13: Expr is undefined.`, once per nonterminal declaration. Nothing in the spec mentions the import; the shipped `ProjectFortress/syntax_abstraction_tests/For.fsi` carries it without saying why. Only apis that declare nonterminals need it: `a02_twice_g.fsi`, which only extends `Expr`, runs without it. Workaround: write the import. Probe `explorations/gap-ledger-probes/apl-merge/f01_noast_g.fsi` (`b06c_repeat_g.fsi` less that one line), in the parent of e879b6a44; the control `explorations/apl-probes/b06c_repeat_g.fsi`, in the parent of 7c3218956. full text: history, row 271 |
+
+### Row 272
+
+its citations written R-N by rewrite-row-citations.py
+
+| 272 | repetition `*`/`+` works and splices into a template with `**`, also into a list literal that writes no static type where its elements are integers | POSITIVE-VERIFIED | — | silent | none | apl feasibility | `sumc⦇ 1 2 3 4 ⦈` → `10` and `sumc⦇ 7 ⦈` → `7` from `<[ sumOf3(<\|[\ZZ32\] (n1), ns** \|>) ]>`. Without `[\ZZ32\]`, `sum⦇ 1 2 3 4 ⦈` gives `10` as well, each element read at its trait (`interpreter/evaluator/types/LanguageTypes.java`); a display of float numerals, a `List[\FloatLiteral\]`, still needs `[\RR64\]` (row 20). Row 197 uses the same splice for an index list of any arity, and names what it cannot carry (an elided axis, row 274). Probes `explorations/apl-probes/b06c_repeat.fss` (typed, works) and `b06a_repeat.fss` (untyped, works), in the parent of 7c3218956. full text: history, row 272 |
+
+### Row 273
+
+its citations written R-N by rewrite-row-citations.py
+
+| 273 | a `*`-bound gap used without the `**` splice crashes the generated parser with a raw Java cast error and no Fortress diagnostic | NEGATIVE-VERIFIED | implementation gap (parser) | silent | none | apl feasibility | siblings: 274. `Error occurred while instantiating and executing a temporary parser: com.sun.fortress.parser.templateparser.TemplateParser15 (class java.util.LinkedList cannot be cast to class com.sun.fortress.nodes.Node …)`. `ComposingSyntaxDefTranslator.java:489-490`, `forListDepth`, returns the raw Java list (`return source;`) with its conversion commented out beneath (`:491-504`), so the generated parser hands a `LinkedList` where a `Node` is expected. Workaround: a repeated gap's one legal use, the typed splice of row 272. Probe `explorations/apl-probes/b06b_repeat.fss`, in the parent of 7c3218956. full text: history, row 273 |
+
+### Row 274
+
+its citations written R-N by rewrite-row-citations.py
+
+| 274 | `?` works on an unbound grammar symbol, but a bound `?` pattern variable (a `Maybe`-typed gap) is unimplemented: `MacroError: not supported now` | NEGATIVE-VERIFIED | implementation gap (parser) | silent | none | apl feasibility | siblings: 273. The unbound form prints `7` with and without the optional symbol; the bound one is `Exception in thread "main" com.sun.fortress.exceptions.MacroError: not supported now`, thrown at `ComposingSyntaxDefTranslator.java:508-509`, `forOptionDepth`, with eleven lines of implementation commented out beneath (`:510-522`). Rows 180 and 197 lean on it: APL's reduce slash cannot be made optional inside one production, and an elided axis (`m[1;]`) needs a production of its own rather than a `Maybe` gap. Probes `explorations/apl-probes/b07a_option.fss` (works) and `explorations/apl-probes/b07b_optvar.fss` (fails), in the parent of 7c3218956. full text: history, row 274 |
+
+### Row 275
+
+its citations written R-N by rewrite-row-citations.py
+
+| 275 | `case g of … end` in a transformer dispatches only on `Cons(h,t)` and `Empty` over a repetition-bound list, never on an AST constructor name | NEGATIVE-VERIFIED | implementation gap (parser) | silent | none | apl feasibility | The `Cons`/`Empty` form prints `exactly one` / `more than one`; dispatching on an `Expr` gap gives `MacroError: … Unrecognized constructor name: IntLiteralExpr`. `TemplateVarRewriter.extendWithCaseBindings` (`:122-147`, the throw at `:145`) and `Transform.matchClause` (`:752-762`, `// Nothing else implemented yet` at `:760`) recognise only `Cons` with two parameters and `Empty` with none. Workaround: carry each glyph as a `String` and dispatch in the using component, as the APL grammar does (row 282). Probe `explorations/apl-probes/b08_caseof.fss`, in the parent of 7c3218956; the failing spelling is quoted in `explorations/apl-probes/REPORT.md` §B. full text: history, row 275 |
+
+### Row 276
+
+its citations written R-N by rewrite-row-citations.py
+
+| 276 | a sub-grammar's terminals and character classes may be any characters, the APL functional-symbol block U+2336-U+237A included, which the host lexer rejects (row 278) | POSITIVE-VERIFIED | — | silent | none | apl feasibility | `Syntax.rats:386-397`: `ItemText` is any `utf16` character but the macro language's special characters; `:369-375`: `CharacterClass` with `CharacterInterval`. Six glyphs, `⍳ ⍴ ⍵ ⍺ ⌽ ⍉`, are told apart as terminals, and the interval `[⍳:⍺]` matches (`:` separates; `-` is ordinary there). A generated Rats! parser matches raw characters and never goes through the Fortress lexer. Row 232 adds the chapter's other glyphs and `<`/`>` beside `<[` `]>`; row 181 the backtick escape the special characters need. Probes `explorations/apl-probes/b09a_glyph.fss` and `b09b_charclass.fss`, in the parent of 7c3218956. full text: history, row 276 |
+
+### Row 277
+
+its citations written R-N by rewrite-row-citations.py
+
+| 277 | `⦇` U+2987 and `⦈` U+2988 are unused in the parser, the operator table, the library and the specification, and so serve as expander delimiters; the mechanism privileges no particular pair | POSITIVE-VERIFIED | — | silent | `explorations/apl/base/AplSyntax.fsi` | apl feasibility | Neither codepoint occurs under `ProjectFortress/src`, `Library/`, `ProjectFortress/syntax_abstraction_tests/` or `Specification/` at 052a7c3fe. An expander's brackets are just `ItemText` (row 276), so any glyph run works that holds none of the macro language's special characters, `space : ? # + * [ ] \| _ { }` and the backtick (`Syntax.rats:395-397`, the literals at `:408-416`). APL's `+` and `+/` therefore need the backtick escape, row 181's trap, and `\` and `.` refuse it (row 250). Probes `explorations/apl-probes/a02_twice_g.fsi` and `e30_aplg.fsi`, in the parent of 7c3218956. full text: history, row 277 |
+
+### Row 282
+
+its citations written R-N by rewrite-row-citations.py
+
+| 282 | a **right-to-left APL sub-language** with strand notation, the real glyphs and `+/` reduce can be added as a user grammar and desugared onto row 281's array library | POSITIVE-VERIFIED | — | silent | `explorations/apl/base/AplSyntax.fsi` | apl feasibility | Five nonterminals, 24 alternatives, no operator declaration; twelve expressions run. `apl⦇ 2 × 3 + 4 ⦈` = `14.0`: the dyadic production takes a strand on the left and the whole rest on the right: no precedence table. `apl⦇ 3 4 ⌈ 4 3 ⦈` = `4.0 4.0`, `⌈` being an unmatched delimiter to the host lexer (row 280); `apl⦇ +/ ⍳ 5 ⦈` = `15.0`. `AplStrand` is right-recursive over `LiteralExpr` and backtracks at the first glyph. Each glyph reduces to a `String` for two dispatchers in the using component (legal by row 270, needed by 275). The seed of rows 179-265, at scale in the reproducer and `AplCore.fss`. Probes `explorations/apl-probes/e30_*`, in the parent of 7c3218956. full text: history, row 282 |
+
+### Row 284
+
+its citations written R-N by rewrite-row-citations.py
+
+| 284 | a host **`Expr` gap swallows a following terminal that is a Fortress operator**: a rule `y⦇ a:Expr ⋄ b:Expr ⦈` never matches because `⋄` is the host's DIAMOND operator | DUPLICATE | design limit (parser) | silent | none | apl rung 4b | duplicate of row 183; full text: history, row 284 |
+
+### Row 285
+
+its citations written R-N by rewrite-row-citations.py
+
+| 285 | a **typed lambda written whole inside one template** works and dispatches: hygiene renames the binder and its references together, and the lambda selects an arrow-typed overload as a hand-written one does; a template-written free identifier naming a typed host function does the same | POSITIVE-VERIFIED | — | `Specification/basic/overloading.tex`, "Applicability to Named Functional Calls" | none | apl rung 4b | `fn (w: Matrix): Matrix => (a) transpose(w)`, passed as an argument, selects an arrow-typed overload of `rows` (a scalar result type the `Vec -> RR64` member, a vector result type the `Vec -> Vec` member); the free identifier resolves at the use site. The negative control holds: a binder in one template and its reference in another is `Y01Syn.fsi:1:2: Variable w is not defined.` Sharpens rows 204, 171 and 270 into one rule: a function crosses a rule boundary only as a name or as a lambda the rule writes whole. The first template in this lineage carrying a full `[\ \]` type parses. Probes `explorations/apl/probes-4b/y02_lambda.fss` to `y04_split.fss`, gone. full text: history, row 285 |
+
+### Row 286
+
+its citations written R-N by rewrite-row-citations.py
+
+| 286 | a **template that writes the host's caret drops its right operand silently**: `<[ (1.0 (l)) ^ (r) ]>` expands to `1.0 (l)` with no diagnostic, so `apl⦇ 10*10 ⦈` is `10.0` and `apl⦇ 2*3 ⦈` is `2.0` | NEGATIVE-VERIFIED | implementation gap (parser) | silent | none | apl rung 4b | In the template translator; `^` is also the exponent and postfix-operator character (rows 133, 144, 158). To reproduce, write the `*` rule at `explorations/apl/mg/AplMgSyntax.fsi:234` as `<[ (1.0 (l)) ^ (r) ]>` and run `explorations/apl/mg/MicroGptApl.fss`. The causal mask was `-10` instead of `-1E10`, moving every loss from the seventh digit (step 1 `3.3659665281147144` against the golden `3.365966947584851`). Workaround: a glue function, `pow` (`explorations/apl/mg/AplMg.fss:37`, `b^e`), as line 234 does. Checks, in the parent of `1ee3b0bc5`: `explorations/apl/mg/checks/model_run.out.1` (the caret), `explorations/apl/mg/checks/model_run.out` (through `pow`). full text: history, row 286 |
+
+### Row 287
+
+its citations written R-N by rewrite-row-citations.py
+
+| 287 | **rule order decides only inside an ordinary nonterminal**: alternatives of one macro bracket name backtrack over the closing bracket, but inside a nonterminal PEG commits to the first alternative that succeeds, so the folded reduction `+/l×r` must stand above the plain `+/v` | NEGATIVE-VERIFIED | design limit (parser) | silent | none | apl rung 4b | siblings: 235, 236. The closing `⦈` is part of each bracket alternative, so a shorter one above a longer one still lets the longer match; inside a nonterminal the caller cannot ask for another parse (row 235's greed). Workaround: put the pair in a nonterminal, the folded rule first. A probe of this must not juxtapose a bare macro bracket as an argument: that use fails on its own (row 239, `Variable s6 is not defined.`). Probe `explorations/apl/probes-4b/y06_fold.fss`, in the parent of 1ee3b0bc5; its record is `explorations/apl/probes-4b/PROBES.md` (y06). full text: history, row 287 |
+
+### Row 288
+
+its citations written R-N by rewrite-row-citations.py
+
+| 288 | a program that imports a user grammar cannot be `fortress compile`d: every grammar api must `import FortressSyntax`, whose api graph reaches the interpreter's library, `FortressLibrary`, so the unit dies at DISAMBIGUATE with 1342 errors before GRAMMAR runs | NEGATIVE-VERIFIED | implementation gap (prelude) | silent | none | grammar-compile probe | siblings: 71, 290, 884. `Library/FortressSyntax.fsi:14` imports `FortressAst`, and `Library/FortressAst.fsi:6` imports `FortressLibrary`, not the compiler's prelude (`WellKnownNames.java:116-129`, at c124c6b65). The mechanism exists: `GraphRepository.java:815-823` macro-parses on both paths, and `PhaseOrder.java:137-147` has GRAMMAR. `import FortressSyntax.{Expression}` alone gives the same 1342. No workaround. A fix needs a compiler-world `FortressAst`/`FortressSyntax`, and the names of `Library/List.fsi` that the compiler's prelude lacks (row 71). Probes `explorations/perf-probes/grammar-compile/`, in the parent of fc89ee7a5. See row 1063 for the selector. full text: history, row 288 |
+
+### Row 289
+
+its citations written R-N by rewrite-row-citations.py
+
+| 289 | with that api graph supplied by probe-only shims, a user grammar compiles to bytecode and runs: Rats! generates a template parser under `fortress compile`, and `fortress run` executes the using program's class | POSITIVE-VERIFIED | — | silent | none | grammar-compile probe | `twicep⦇ 21 ⦈` → `42`, `twicep⦇ 1 + 2 ⦈` → `6`, `rc=0`, through PARSE → GRAMMAR → DISAMBIGUATE → PRETYPECHECKDESUGAR → INTEGERLITERALFOLDING → TYPECHECK → DESUGAR → OVERLOADREWRITE → CODEGEN; the class is 1,121 bytes. The shims `shim/FortressLibrary.fsi` and `shim/List.fsi` shadow `Library/` because `.` comes first on `fortress.source.path`; they are a measuring instrument, near-empty, not a proposal. Row 288 is why they are needed; rows 290 and 291 are what still fails behind them, and the template must write its own parentheses (row 290). Probes `explorations/perf-probes/grammar-compile/shim/TwiceP.fsi` and `a02p_twice.fss`, in the parent of fc89ee7a5. full text: history, row 289 |
+
+### Row 290
+
+its citations written R-N by rewrite-row-citations.py
+
+| 290 | a template's expansion arrives unparenthesized unless the template text writes the parentheses, so under `fortress compile` `println(m⦇ … ⦈)` is `Argument to function must be parenthesized.` for every template that does not wrap itself | NEGATIVE-VERIFIED | implementation gap (parser) | silent | none | grammar-compile probe | `<[ 42 ]>`, `<[ (a) ]>` and `<[ (a) + (a) ]>` fail; `<[ ((a) + (a)) ]>` compiles and prints `42`; bound to a variable (`x: ZZ32 = m1⦇ ⦈`) the unwrapped template compiles; parentheses at the use site, `println((m1⦇ ⦈))`, do not help. Where the expansion loses `isParenthesized` is not located; the checker raises the error at `scala_src/typechecker/impls/Operators.scala:243` (at c124c6b65), against the grammar api's line 1 (row 213). Walk, which does not type-check, misses it. Workaround: every template wraps itself in parentheses. Reachable only behind row 289's shims. Probe `explorations/perf-probes/grammar-compile/shim/MatrixC.fsi`, in the parent of fc89ee7a5. full text: history, row 290 |
+
+### Row 291
+
+its citations written R-N by rewrite-row-citations.py
+
+| 291 | the type checker has no rules for template ASTs: compiled, a template naming a function of the using component crashes the post-typecheck assertion, and a typed lambda written in a template is `Unbound type: ZZ32` | NEGATIVE-VERIFIED | implementation gap (checker) | silent | none | grammar-compile probe | `ClassCastException: scala.runtime.BoxedUnit cannot be cast to AbstractNode` from `STypesUtil.scala:2150` (c124c6b65) ← `ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java:264` ← `:126` ← `TypeCheckPhase.java:43`: a `<[ … ]>` body still holds `OutAfterTypeChecking` nodes. `Unbound type` is `TypeWellFormedChecker.scala:252`, a template's type the disambiguator never entered. `scala_src/typechecker/` has no `TemplateGap` or `_SyntaxTransformation` case. No import fixes it. Both run on walk; rows 270, 282 and 285 hold under walk only. Probes `explorations/perf-probes/grammar-compile/shim/G_*.fsi`, in the parent of fc89ee7a5. full text: history, row 291 |
+
+### Row 702
+
+its citations written R-N by rewrite-row-citations.py
+
+| 702 | every run that imports a grammar leaves its generated Rats! parser, a 5.8 MB `fortress<random>rats` directory in `java.io.tmpdir`, and never deletes … | FIXED | implementation gap (parser) | silent | none | disk-full incident, experiment/env.sh | fixed `e3623bfec`; a unit test of the misc track: ProjectFortress/src/com/sun/fortress/syntax_abstractions/rats/RatsTempDirJUTest.java, which ant testOnly ran on the merged tree, Tests run: 1, Failures: 0; full text: history, row 702 |
+
+### Row 1063
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1063 | under `FORTRESS_LIBRARY=one`, a program that imports a grammar api whose template binds an `Id` gap as a function's parameter, as `fn i => b` for `i:Id`, crashes the compiled checker on the api: 'IllegalArgumentException: Parameter 'apiName' to the IdOrOpOrAnonymousName constructor was null' | NEGATIVE-BOUNDED | implementation gap (checker) | silent | none | climb batch 33 rung S | siblings: 288. The api imports `FortressAst.{...}` and `FortressSyntax.{...}` and declares `grammar Over extends {Expression, Identifier}` with `Expr \|:= over i:Id <- e:Expr do b:Expr end => <[ ((e).loop(fn i => b)) ]>`; the program `run(): () = println("PASS")` imports it. `FORTRESS_LIBRARY=one bin/fortress compile` of it: that message, rc=1, from `SId$.apply` under `TypeWellFormedChecker.check` (`TypeWellFormedChecker.scala:75`) and `StaticChecker.checkApis` (`StaticChecker.java:126`), at 21e155ea9e. Walk prints PASS. A grammar of `<[ e + e ]>` compiles under the selection; `syntax_abstraction_tests/ForUse.fss` crashes so. Without the selection, row 288's errors (1799). |
+
+### Row 63
+
+its citations written R-N by rewrite-row-citations.py
+
+| 63 | Fortify swallows the whole parameter list of the declaration `opr ^(a: T, b: T)` into a superscript | NEGATIVE-VERIFIED | typesetter (tools) | `Specification-1.0-frozen/basic/operators/opr-overview.tex:87-91`, "Superscript Operators" | none | blinded | `g14` renders `\KWD{opr} ^{m\COLON \mathbb{Z}32, …}`. Workaround: `opr ^ (a: T, b: T)` (spaced), or the postfix form (row 64). Probe `explorations/gap-ledger-probes/g14.fss`, output `g14.tex`, in the parent of `e879b6a44`. |
+
+### Row 65
+
+its citations written R-N by rewrite-row-citations.py
+
+| 65 | Fortify typesets `SUM[m <- g] body` as `\sum\limits_{m \leftarrow g}` and `DOT` as `\cdot` | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/basic/lexical-structure.tex:1466-1476`, "Rendering of Fortress Programs" | none | ours, astra, blinded | This is why row 5 (no Unicode `∑`) does not affect the rendered result. Probe `explorations/gap-ledger-probes/g14.fss`, output `g14.tex`, in the parent of `e879b6a44`. |
+
+### Row 66
+
+its citations written R-N by rewrite-row-citations.py
+
+| 66 | Fortify renders a two-character capital-initial name, `M1` or `W1`, in roman, `\TYP{M1}`, where the specification's table renders `M1` as `M_{1}`: it applies the roman rule (b) from two characters, not from more than two | NEGATIVE-VERIFIED | typesetter (tools) | `Specification-1.0-frozen/appendices/rendering.tex:43-47`, `:58-66`, "Rendering of Fortress Identifiers"; `Specification-1.0-frozen/basic/lexical-structure.tex:1520-1530`, "Rendering of Fortress Programs" | none | ours (page-template ledger), run-b2 | `fortress-render-identifier-no-underscores-or-primes` guards case (b) with `(>= (length basename) 2)` (`Fortify/fortify.el:881-884`), so a two-character name never reaches case (c) (`Fortify/fortify.el:885-894`). Rendered as the spec says: `w17` → `w_{17}`, `x17` → `x_{17}`, `ab2` → `\VAR{ab}_2`, `Fred17` → `\TYP{Fred17}` by rule (b), `_Wq` → bold. Workaround: bold `_W1`. Probes `explorations/gap-ledger-probes/g13.fss`, `g28.tic` with their outputs, in the parent of `e879b6a44`; `explorations/run-b2/figures/g1f_render.tic`, in the parent of `22ea0cd90`. full text: history, row 66 |
+
+### Row 118
+
+its citations written R-N by rewrite-row-citations.py
+
+| 118 | function and method contracts are implemented and enforced: `requires`, `ensures … provided …` and `invariant` on one header, with `CallerViolation` and `CalleeViolation` catchable as ordinary exceptions | POSITIVE-VERIFIED | — | `basic/functions.tex`, "Function Contracts"; `basic/traits.tex`, "Method Contracts" | none | run-b2, run-b | `caught CallerViolation from f(-1)`, `caught CalleeViolation from g(5)`, `h(3) = 3   (provided-guard false, ensures skipped)`, and a method `requires { n > 0 }` throwing on the second `pop`. The contract sits after the return type, on the header line (`ProjectFortress/src/com/sun/fortress/parser/NoNewlineHeader.rats:213-215`). The note at the head of `basic/traits.tex` ("Traits") that method contracts are not yet supported is stale, as row 115 says of value traits. Probes `explorations/run-b2/probes/g1b_{ok,requires_bad,catch,method}.fss`, in the parent of `22ea0cd90`; `explorations/run-b/probes/c07_contracts_tests.fss`, in the parent of `ed6dafb52`; full text: history, row 118 |
+
+### Row 119
+
+its citations written R-N by rewrite-row-citations.py
+
+| 119 | a bare `ensures { e }`, the `provided` subclause omitted as the specification's grammar allows, crashes the desugarer | FIXED | implementation gap (walk) | `basic/functions.tex`, "Function Contracts" | `ProjectFortress/tests/EnsuresWithoutProvidedWalk.fss` | run-b2 | fixed `6fdfb985d`; full text: history, row 119 |
+
+### Row 120
+
+its citations written R-N by rewrite-row-citations.py
+
+| 120 | `test` functions run under `fortress test`, in declaration order, and a failing `assert` aborts the run; the `test` modifier also works on a top-level variable and on an object | POSITIVE-VERIFIED | — | `basic/tests.tex`, "Tests and Properties" (its note on the limited form the interpreter supports), "Other Test Constructs" | none | run-b2 | `fortress test g1c_testfn.fss` prints `[testDoubleSmall running]` / `[testDoubleZero running]`; the same file under plain `fortress` runs `run()` only. A failed assert prints `FAIL: double(3) should have been 7` and aborts with `FailCalled` (`Library/FortressLibrary.fss:56`). `test goldenInputs: Range[\ZZ32\] = 0#5` and `test object Golden(v: ZZ32)` both work, the workaround for row 121. Probes `explorations/run-b2/probes/g1c_testfn.fss`, `g1c_testmods.fss`, `g1c_testgen.fss`, `g1c_testfail.fss`, `g1c_plainrun.fss`, in the parent of `22ea0cd90`; full text: history, row 120 |
+
+### Row 121
+
+its citations written R-N by rewrite-row-citations.py
+
+| 121 | the specification's generator form of a test declaration, `test Id[gens] = Expr`, is unimplemented, and fatal to the component whether or not tests are being run | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/tests.tex`, "Test Declarations" | none | run-b2 | `** bug! Not yet implemented: TestDecl at …:10.1`, from `Shell.walkTests` and from `Shell.walk` alike; the production is `ProjectFortress/src/com/sun/fortress/parser/OtherDecl.rats:117`. As an object member it does not even parse: `Syntax Error` at the `[`. Workaround: a `test` function that walks the generator itself, plus `test`-modified golden data (row 120). Probes `explorations/run-b2/probes/g1c_testdecl.fss`, `g1c_testdecl_plain.fss`, `g1c_testdecl_obj.fss`, in the parent of `22ea0cd90`; full text: history, row 121 |
+
+### Row 122
+
+its citations written R-N by rewrite-row-citations.py
+
+| 122 | `property` declarations are unimplemented, at top level and inside an object | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/tests.tex`, "Property Declarations" | none | run-b2, run-b | siblings: 125. At top level, named or not: `** bug! Not yet implemented: PropertyDecl at …:11.1`, from `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/IndexBuilder.scala:189` at c124c6b65. In an object, an uncaught `java.lang.Error: Not yet implemented` from `NI.nyi` at `IndexBuilder.scala:349`, with no source span. Seen under walk, which runs the checker's index builder, and by reading on the compiled path (F-182). Workaround: a Boolean function that a `test` function `assert`s. Probes `explorations/run-b2/probes/g1c_property{,_anon,_plain,_obj}.fss` (parent of `22ea0cd90`), `explorations/run-b/probes/c07_contracts_tests.fss` (parent of `ed6dafb52`); full text: history, row 122 |
+
+### Row 123
+
+its citations written R-N by rewrite-row-citations.py
+
+| 123 | `TestSuite`, the library object the specification devotes a section to, does not ship | NEGATIVE-VERIFIED | library gap vs spec (library) | `basic/tests.tex`, "Test Suites" | none | run-b2 | `Variable TestSuite is not defined.` Not in `Library/FortressLibrary.fss` under any spelling, where the specification says "The convenience object TestSuite is defined in" the library, nor in the compiled path's `CompilerLibrary/`; the error is walk's. The team's draft declares it, `test object TestSuite(testFunctions = {})`, only in `Library/incomplete/basic/Fortress.Standard.fss:52` (api `.fsi:92`), which no build reads. Workaround: the `test` modifier (row 120), which is the harness the interpreter has. Probe `explorations/run-b2/probes/g1c_testsuite.fss`, in the parent of `22ea0cd90`; full text: history, row 123 |
+
+### Row 162
+
+its citations written R-N by rewrite-row-citations.py
+
+| 162 | `fail(msg)` ends the interpreter with exit status 1, after `FAIL: msg`, a `FailCalled` context and the usual Java boilerplate; everything printed before it is flushed | POSITIVE-VERIFIED | — | `library/default-libraries.tex`, "FortressLibrary" (subsection Simple Combinators, typeset from `Library/FortressLibrary.fsi`) | none | run-c2, run-c3 | `(3) about to fail` / `FAIL: checks FAILED` / `FortressLibrary.fss:56:5-23:` / `FailCalled`, exit status 1; run-c3's probe prints `before`, fails, and never reaches its `println "after"`. The body is `Library/FortressLibrary.fss:54-57`, the throw at `:56`. This makes a red check a non-zero exit: both ports end their checks with a verdict line and then `fail(…)` if any comparison failed. Probes `explorations/run-c/probes/q04e_fail.fss`, in the parent of `4ebf80aec`; `explorations/run-c3/probes/g170_fail_exit/ExitFail.fss`, in the parent of `a0a0c7c99`; full text: history, row 162 |
+
+### Row 190
+
+its citations written R-N by rewrite-row-citations.py
+
+| 190 | a grammar api and its stub component may live in a different directory from the component that uses them, but setting `FORTRESS_SOURCE_PATH` replaces the shipped default, which is four entries | POSITIVE-VERIFIED | packaging (tools) | silent | `explorations/apl/v1-probes/REPORT-rung-1.md` | apl rung 1 | `default_repository/configuration:44` sets `fortress.source.path=;.;${_fr}/LibraryBuiltin;${FORTRESS_AUTOHOME}/Library;${_fr}/test_library`, `${_fr}` being `ProjectFortress`; `ProjectFortress/src/com/sun/fortress/Shell.java:1175-1189` prepends only the run file's directory. With `apl/base/` alone: `Could not find an implementation for API FortressLibrary on path …`; with `Library` added, `… for API FortressBuiltin …`. The separator is `File.pathSeparator` (`ProjectFortress/src/com/sun/fortress/useful/Path.java:23`), `:` on Linux, unless the string starts with `;`. Probes `explorations/apl/v1-probes/p05_core.out.0`, `p06_cross.fss`, in the parent of `1ee3b0bc5`; full text: history, row 190 |
+
+### Row 191
+
+its citations written R-N by rewrite-row-citations.py
+
+| 191 | `fortress parse FILE` checks the preparser and parser in about 0.6 s, the only fast check for a grammar api, but always fails on a component that uses an expander, with an empty-message error, because it does not run the syntax-abstraction phase | POSITIVE-VERIFIED | packaging (tools) | silent | `explorations/apl/v1-probes/REPORT-rung-1.md` | apl rung 1 | `ProjectFortress/src/com/sun/fortress/Shell.java:431`. Without it every grammar attempt costs a 20-40 s Rats! regeneration. The reproducer quotes the failure on `Rung1.fss`. Probes `explorations/apl/v1-probes/p08a_pre.out`, `p08b_pre.out`, `p08c_aplsyntax_pre.out`, run on the retired first library (`explorations/apl/v1/base` at `0ff5eae27~1`), in the parent of `1ee3b0bc5`; full text: history, row 191 |
+
+### Row 220
+
+its citations written R-N by rewrite-row-citations.py
+
+| 220 | a `requires` contract on a top-level generic operator fires through a macro expansion as a catchable `CallerViolation`, so APL's LENGTH ERROR and DOMAIN ERROR are contracts on the declarations | POSITIVE-VERIFIED | — | `basic/functions.tex`, "Function Contracts" | `explorations/apl/rung-1/r12_contract.fss` | apl redesign | siblings: 231. `1 2 3×1 2 -> CallerViolation (APL LENGTH ERROR)`, `⍳¯1 -> CallerViolation`, `¯2 3⍴⍳6 -> CallerViolation`. The contracts are on `opr ×`, `opr ÷`, `opr MAX`, `opr MIN`, `opr =`, `opr ≤`, `aplIota`, `aplReshapeV` and `aplReshapeM` in `explorations/apl/base/AplCore.fss`. Limit: the library's own `Vector.+` carries a single `nat`, so `1 2 3+1 2` is a dispatch failure (`Failed to find any matching overload`), and no contract can be attached to a method the program does not own. full text: history, row 220 |
+
+### Row 231
+
+its citations written R-N by rewrite-row-citations.py
+
+| 231 | APL's INDEX ERROR and LENGTH ERROR are `requires` contracts on the indexing functions, firing through the expansion as catchable `CallerViolation`s | POSITIVE-VERIFIED | — | `basic/functions.tex`, "Function Contracts" | `explorations/apl/rung-2/Rung2.fss` | apl rung 2 | siblings: 220. Checks X19 and X20: `v[99]` and `(select/data) ← ¯1 ¯1` with `\|select\| ≠ \|data\|` both end in `CallerViolation`. The contracts are on `aplIx1`, `aplIxPut1`, `aplCompress`, `aplCompressFirst` and `aplSelPut` in `explorations/apl/base/AplCore.fss`. A contract still cannot cover a rank error: `m[1]` on a matrix is row 230's unification error, not an APL `RANK ERROR`. full text: history, row 231 |
+
+### Row 532
+
+its citations written R-N by rewrite-row-citations.py
+
+| 532 | under `walk`, `ProjectFortress/tests/ReflectiveQuickCheckTest.fss` takes from 146 s to 581 s with the machine's load, near the 600-second limit of the … | FIXED | packaging (tools) | silent | none | climb batch 6.5b rung V | fixed `565763179`; count-run.sh's per-test limit is COUNT_RUN_LIMIT seconds, 1200 by default, twice the 581 s measured, and pass.txt records it; checked by a one-test pass at COUNT_RUN_LIMIT=200, 'limit=200s', rc and secs written; no test runs the runner; full text: history, row 532 |
+
+### Row 576
+
+its citations written R-N by rewrite-row-citations.py
+
+| 576 | the two microGPT checks cannot run after the cleaning `1ee3b0bc5` removed their inputs, `explorations/apl/reference/dzaima/docs.txt` and `w/*.txt` | FIXED | packaging (tools) | silent | `explorations/coordinator/tools/mg-run.sh` | climb batch 8 rung Q | fixed 8caa42acd (climb batch 8 review); full text: history, row 576 |
+
+### Row 577
+
+its citations written R-N by rewrite-row-citations.py
+
+| 577 | the distance stage's `#class` rows misattribute errors when an edit shifts library lines, because `classify.py`'s site ranges are fixed lines read on … | FIXED | packaging (tools) | silent | `explorations/coordinator/tools/distance/test_classify.py` | climb batch 8 rung Q | fixed `9d24290fb`; `classify.py` finds its library places by declaration; full text: history, row 577 |
+
+### Row 639
+
+its citations written R-N by rewrite-row-citations.py
+
+| 639 | no interpreter test can hold the message of a failing `assert`, `deny` or `fail`: the harness fails any run whose output or error stream holds "fail" or "FAIL", and `fail` prints `FAIL: ` first | NEGATIVE-VERIFIED | design limit (tests) | silent | none | climb batch 10 rung N | The rule is `ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java:382-385`, at c124c6b65, which exempts a file whose name contains `QuickCheckTest`; `fail` prints `FAIL: ` (`Library/FortressLibrary.fss:55`), and `assert`, `deny` and the arrays' bounds check `oops` (`:1908`) call it. So what a failing check prints is shown by probes only: under walk `assert((1,2), (1,3), "m")` prints 'FAIL: (1,2) =/= (1,3); m' (`explorations/compile-ladder/rung-number-order-slips/REPORT.md` section 7), and `tests/Array2SubscriptInBounds.fss` holds in-bounds subscripts only. Workaround: record a failing check's message by probe lines. full text: history, row 639 |
+
+### Row 781
+
+its citations written R-N by rewrite-row-citations.py
+
+| 781 | the disambiguator drops every trait's and object's `throws` clause and contract, so neither path checks or evaluates them: for `object V(x: ZZ32) requires { x > 0 }`, `V(-1)` is made under walk and compiled, and `requires { 1 + "a" }` typechecks | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/objects.tex`, "Object Declarations" | none | climb batch 18 merged-diff review's repair | siblings: 118, 352, 701. `ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TypeDisambiguator.java:112-113` and `:137-138` at 53ee5dc29 rebuild a trait's and an object's header with `Option.<List<Type>>none()` and `Option.<Contract>none()`, as the team's did (a874948ac `:100-101`, `:125-126`); a function keeps both (`:161-162`). `fortress disambiguate` of `object V(x: String) requires { x.nothere() }` unparses with no contract; `typecheck` of it exits 0; so of `throws { NoSuchThing }`. `v = V(-1); println("made")` prints `made` on both paths. So `Decls.scala:139-142`'s contract check never runs, and row 701's refusal of a contract is never reached. |
+
+### Row 986
+
+its citations written R-N by rewrite-row-citations.py
+
+| 986 | the team demo `Generator2Demo` stops with `IntegerOverflow` on some of its random data: it draws 400 numbers from -5 to 4 and multiplies each prefix, so a run whose first fifty or so numbers hold no zero overflows; the 52 demos then reach 51 ends | NEGATIVE-BOUNDED | design limit (tests) | silent | none | climb batch 30's gather | siblings: 640. `ProjectFortress/demos/Generator2Demo.fss:62` fills `xit` with `\|\\random(10)-5/\|`, and `:121` takes `PROD` of each prefix; the team's arithmetic wrapped, the revival's raises. Seen once in the gather's run of the 52 demos on 594da41299, 'IntegerOverflow' at `Library/FortressLibrary.fss:3634` under 'Applying GGs to Array'; two more runs there and one on the base reached their end. Not the batch's: a walk program that takes `PROD[\Number\]` of a list of sixty `4`s stops with the same error at the same line on the base 9d0147ff9e and on 594da41299. By reading, a run fails where no zero is among the first fifty or so numbers, about one run in 200. Workaround: run it again. |
+
+### Row 1002
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1002 | Fortify sets the static parameters of a postfix operator declaration inside the exponent: `opr (m: Matrix[\RR64,r,c\])^T[\nat r, nat c\]` gives `^{T\llbracket\KWD{nat} r, \KWD{nat} c\rrbracket}` | NEGATIVE-VERIFIED | typesetter (tools) | `Specification-1.0-frozen/basic/operators/opr-overview.tex:87-91`, "Superscript Operators" | explorations/run-c4/src/FlatArrays.fss | microGPT walk-through, notation switch | siblings: 63, 64. Lines 50 and 51 of the reproducer; row 64's form has no static parameters. Run `emacs -batch FILE -l Fortify/fortify.el -l explorations/microgpt-walk/fragments.el -f walk-file` on a copy of the file named FILE.tic and read FILE.tex. Workaround: the walk-through's build moves the parameters out of the exponent (`OVERRIDES` in `explorations/microgpt-walk/notation.py`). |
+
+### Row 1004
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1004 | the expected failure of `tests/XXXAtomicNestedReadsKeptWalk.fss` (row 985) depends on a race: in a run of `ant testSystem` the program can keep every update, print `PASS` and turn the suite red | NEGATIVE-BOUNDED | implementation gap (tests) | silent | none | climb batch 32 rung P | siblings: 985. One run of `ant testSystem` at 285255aa77, four shards at four threads on four cores, load about 5: `interpret …/tests/XXXAtomicNestedReadsKeptWalk`, `PASS`, `Missing expected failure`, the suite's one failure of 832 (`Tests run: 207, Failures: 1`). Three runs of the test alone through `explorations/compile-ladder/rung-inference-walk/harness-one.sh` then gave `Saw expected failure`. The change under test edits only the parser's grammar, which the program's text does not reach. Not tried: the rate of the miss, a longer loop in the test. |
+
+### Row 1045
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1045 | `ProjectFortress/tests/XXXNonValueOfValue.fss`, the team's expected-failure test of an object that is no value object below a value trait, fails … | FIXED | implementation gap (tests) | `basic/traits.tex`, "Value Traits" | `ProjectFortress/tests/NonValueOfValue.fss` | climb batch 31 rung V | fixed `7ae58b5ef`; full text: history, row 1045 |
+
+### Row 1116
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1116 | the team's sweep `testUntil`, and `testCruiseControl`, which `testNightly` runs, take every `*JUTest` class without the one library's selection, so … | FIXED | packaging (tests) | silent | none | climb batch 33 rung S | fixed `e3623bfec`; a build file's edit has no test: build.xml's testUntil and testCruiseControl leave OneLibraryJUTest out; full text: history, row 1116 |
+
+### Row 1162
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1162 | the compiled checker does not bind `outcome` in a function's `ensures` clause: `positive(x: ZZ32): ZZ32 ensures { outcome > 0 provided true } = x` is refused, 'Variable 'outcome' not found', with or without the `provided` part; walk binds it | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/functions.tex`, "Function Contracts" | `ProjectFortress/compiler_tests/XXXEnsuresOutcomeBound.test` | climb batch 37b rung W | siblings: 119, 701, 781. `fortress typecheck` refuses it against the prelude and with `FORTRESS_LIBRARY=one`; `functions.tex:519-522` binds `outcome` implicitly to the return value. The disambiguator puts `outcome` in scope (`scala_src/disambiguator/ExprDisambiguator.scala:552`); where the checker loses it is not traced. Once the checker binds it, the code generator still refuses the contract (row 701). |
+
+### Row 139
+
+its citations written R-N by rewrite-row-citations.py
+
+| 139 | the functional-backprop shape (every node carries a map from its cotangent to the parameter cotangents, sharing summed at fan-out) is exponential in the number of fan-outs along a chain; a tape is linear | POSITIVE-VERIFIED | — | silent | none | run-b | Not a Fortress defect: it is why run-b's engine is a tape, and the two shapes cannot be told apart at depth 1. At residual depths 1, 2, 4, 6, 8, 10: functional 79 / 70 / 197 / 400 / 1617 / 6587 ms per forward+backward, tape 105 / 41 / 62 / 84 / 72 / 77 ms (run-b measured 45/45/135/481/1872/6950 against 53/32/46/75/68/198). Probes `explorations/run-b/probes/s03_functional_depth.fss`, `s03_tape_depth.fss`, in the parent of `ed6dafb52`; full text: history, row 139 |
+
+### Row 154
+
+its citations written R-N by rewrite-row-citations.py
+
+| 154 | the library matrix product costs tens of microseconds per multiply-add under walk, and hand-written products are no faster: at 16K multiply-adds (64x16 . 16x16), 217 ms library, 215 ms juxtaposition, 383 ms a `fill` of `SUM`s, 325 ms a sequential loop | POSITIVE-VERIFIED | design limit (walk) | silent | none | run-c | At 65K, (64x64 . 64x16) is 884 ms library against 1259 ms as a loop, (64x16 . (64x16)^T) 890 against 1098 ms; second of two repetitions, the first up to 2x slower; about 13 us per multiply-add here, Run C's 24 us a uniform host factor. The library product is the fastest spelling, a loop 1.4-1.5x slower, and cost tracks the multiply-add count, not the shape: the library's recursive partition costs per leaf what a `for` costs per iteration. A batch-1 step is about 190K multiply-adds plus the row-wise maps; the check's finite differences, two steps per index, take 855 s at one thread. Probe `explorations/run-c/probes/p05_mmtime.fss`, in the parent of `4ebf80aec`; full text: history, row 154 |
+
+### Row 163
+
+its citations written R-N by rewrite-row-citations.py
+
+| 163 | the attention block as rank-3 views with a batched product computes the same numbers as a loop over (doc, head) block views to the last digit and costs about a third more: 16.8 s against 13.4 s at one thread, 8.0 s against 5.9 s at four | POSITIVE-VERIFIED | design limit (walk) | silent | none | run-c2 | Every read of a product passes one more view level, and a rank-3 `fill` costs more per element than a rank-2 one. Form: `+.×⍤2` as one `opr juxtaposition` over rank 3, `⍉⍤2` a view, `MK+⍤2` one `opr +`, `sm⍤1` the row lift over planes; four documents, three forward-backward repetitions. No variant beats the views (rank-3 / loop, ms): fill-of-sums 21340 / 15463, copied planes 18977 / 14720; only copy-and-fill reassociates (1E-17 to 2E-16), as row 154's `fill` of `SUM`s. Run C2 ships it: four Dyalog lines, six Fortress lines. Probes `explorations/run-c/probes/q03e_heads_rowsb.fss`, `q03_heads`, `q03b`-`q03d`, in the parent of `4ebf80aec`; the `.out` files stay; full text: history, row 163 |
+
+### Row 245
+
+its citations written R-N by rewrite-row-citations.py
+
+| 245 | every APL function value can be a zero-parameter lambda over one mutable frame stack, the only shape that survives nesting: `aplCall(f, ⍺, ⍵)` pushes, calls `f()` and pops, so no name is ever bound | POSITIVE-VERIFIED | — | silent | `explorations/apl/rung-4/u04_frame.fss` | apl rung 4 | So u01's "already declared" cannot arise; `⍺ ⍵ ∇` are frame reads, the default `⍺ ←` a write to the current frame, and APL's rule that `⍺ ⍵` are never inherited comes free. Code: `AplFrames`, `aplCall`, `aplAlpha`, `aplDefaultAlpha` in `explorations/apl/base/AplCore.fss`. Cost (`u21_cost.fss`): `1 {⍺+⍵} 2` against `1+2` is 3.5×, `v {⍺+⍵} v` against `v+v` on 100-element vectors 1.0×, the array work swamping the closure and the push; a re-run under load kept the ratios at twice the times. One stack in one mutable object, so `FORTRESS_THREADS=1` is assumed. Also `u11_lib.fss`, `Rung4.fss`; outputs in the parent of `1ee3b0bc5`; full text: history, row 245 |
+
+### Row 256
+
+its citations written R-N by rewrite-row-citations.py
+
+| 256 | a direct grammar rule that reaches a typed library entry costs 3.8x less than the same function through `aplCall`: 200 products of 16x16 by 16x16 `+.×` take 12.97 s by the direct rule and 49.32 s through `{⍺+⍵}.{⍺×⍵}` | POSITIVE-VERIFIED | — | silent | `explorations/apl/rung-6/w04_cost.fss` | apl rung 6 | The general path pays 2·16^3 = 8192 frame pushes per product: row 245's stack, where the call is per element, not per array, so the array work does not swamp it as on row 245's vectors. It is the argument for the direct rules of rungs 1, 3, 5 and 6. The shipped `DOT` takes 0.69 of a hand-written triple loop's time (`direct (DOT) / hand loop : 0.6865632796514034`). A re-run under load kept the ratios at 1.7× the times: `general / direct` 4.06, `general / hand loop` 2.65 (committed 2.61), `direct (DOT) / hand loop` 0.65. Outputs `w04_cost.out`, `w04_cost.rerun.out`, in the parent of `1ee3b0bc5`; full text: history, row 256 |
+
+### Row 298
+
+its citations written R-N by rewrite-row-citations.py
+
+| 298 | the library's own row view costs five times a six-line user view on a row lift under walk: `m[i,:]` takes 162 ms against 32 ms for a user `RowView` extending `Array1[\RR64,0,c\]`, same function, 64 × 16, and 25 ms with the view extending `Vector` and the library's `DOT` | POSITIVE-VERIFIED | design limit (library) | silent | none | run-c4 vocabulary | `m[i,:]` is a `Row` over a range subarray built by `narrowToRange`, four `reflect`s and two objects, read via two indirections (`Library/FortressLibrary.fss:2330-2337`, `:2363` at `b176a4b79`). User view: `object RowView[\nat r, nat c\](base: Matrix[\RR64,r,c\], i: ZZ32)`. Whole lift family: 3-5× (`Time2.libview.out` against `Time2.out`). The library row also loses the algebra (rows 54, 226), but with a user `opr DOT` over `Array[\RR64,ZZ32\]` (row 296) it suffices for the model's vector functions (`v06_librow.fss`, `v12_dot_array.fss`): the choice is cost, not capability. Probe `explorations/run-c4/probes/vocabulary/v20_rowcost.fss`, in the parent of `11bf69c39`; full text: history, row 298 |
+
+### Row 299
+
+its citations written R-N by rewrite-row-citations.py
+
+| 299 | a diagonal as a `Matrix` view makes `diag(v) m` the library's product, same numbers at 13-54× the cost of a row-scaling `opr juxtaposition(Diag, Matrix)`: 94 against 7 ms at n = 16, 1379-1499 against 22-26 ms at n = 64 (a 27-column right factor) | POSITIVE-VERIFIED | design limit (library) | silent | none | run-c4 vocabulary | `mul` walks n × n × c (`Library/FortressLibrary.fss:2506-2547` at `b176a4b79`) and a diagonal view hides n × n of them (row 154); about 5 % of a batch-4 step. Workaround, the library's pattern: override `mul` on `Diag` (`object Diag[\nat s\](d: Vector[\RR64,s\]) extends Matrix[\RR64,s,s\]` in `explorations/run-c4/src/FlatArrays.fss`, `explorations/apl/mg/FlatArrays2.fss`), since `juxtaposition` and `DOT` forward to it (`:2627-2633` at `405a31b0e`); it costs what the operator did, 14 against 13 ms at n = 16, 52-55 against 52-53 at n = 64 (`explorations/run-c4/probes/vocabulary/diag-override.md`). Probe `v07_diag_matrix.fss` there, in the parent of `11bf69c39`; full text: history, row 299 |
+
+### Row 302
+
+its citations written R-N by rewrite-row-citations.py
+
+| 302 | compiled, the scalar `RR64` loop `bench1` runs 156× primitive Java: boxing is 2.0 % of the gap, the eager `inATransaction` debug message ~34 % | FIXED | implementation gap (runtime) | silent | none | ours (boxing probe) | fixed 53362cb88 (ladder rung 0) and 42d51c474 (repair batch R1, the other twenty-two `debug(` sites); no test, a timing in `explorations/compile-ladder/rung0/REPORT.md`; full text: history, row 302 |
+
+### Row 303
+
+its citations written R-N by rewrite-row-citations.py
+
+| 303 | `bench1` in microGPT's spelling runs 9.7× primitive Java compiled, not 156×; hoisting its float literals, re-parsed per use, is 35.0 % of the gap | FIXED | implementation gap (runtime) | silent | none | ours (kernels probe) | fixed 53362cb88 (ladder rung 0); no test, a timing in `explorations/compile-ladder/rung0/REPORT.md`; full text: history, row 303 |
+
+### Row 306
+
+its citations written R-N by rewrite-row-citations.py
+
+| 306 | over the runtime's own box shape in Java, boxing costs 6.3× (a 4192-element dot product), 6.5× (a 16×16 matrix product) and 2.6× (the `rmsn` row lift) against primitive `double[]`, and the generic array object adds only 9 %, 1.6 % and 4.8 % on top | POSITIVE-VERIFIED | implementation gap (runtime) | silent | none | ours (kernels probe) | The generic array object is `Object[]` behind an interface with a `checkcast` per read, as `array[\RR64\](n)` is. In the scalar loop the boxes cost 1.7×: there they are scalar-replaced, in an array they escape; so the performance roadmap's A1/A2 hold for array-shaped code, not scalar code (rows 302, 303). Walk runs the kernels 5452×, 14376×, 2533× slower than primitive Java: 43.5 % AST walk, 32.3 % environment lookup, 5.2 % run-time dispatch, 0 % number representation; top leaf `StringHashComparer.compare` 12.4 % (row 154's mechanism). Probes `explorations/perf-probes/kernels/java/`, `jfr/`, in the parent of `fc89ee7a5`; full text: history, row 306 |
+
+### Row 370
+
+its citations written R-N by rewrite-row-citations.py
+
+| 370 | the compiled checker spends 86 % of its samples re-instantiating traits' `extends` and `excludes` clauses (`TypeAnalyzer.parents`, `excludesClause`) | FIXED | implementation gap (checker) | silent | none | nat perf follow-up; climb batch 3 rung M | fixed d28cf74d0 (climb batch 3, rung M); no test, a timing in `explorations/compile-ladder/rung-analyzer-memo/REPORT.md`; full text: history, row 370 |
+
+### Row 730
+
+its citations written R-N by rewrite-row-citations.py
+
+| 730 | the generated AST walker's `Walker.walk` was one method of 31,704 bytes of bytecode, past HotSpot's 8,000-byte huge-method limit, so the JVM never compiled it and every phase that walks a tree, the checker's substitutions most, ran it interpreted (`astgen/ScalaAstGenerator.java`) | FIXED | implementation gap (checker) | silent | `ProjectFortress/src/com/sun/fortress/scala_src/nodes/WalkerJUTest.java` | checker speed probe 2 | fixed `a0205c127`, the walker split in order, 30 cases a method, the largest 4,474 bytes; test `testEveryMethodCompilable`, on the base 'Walker.walk is 31704 bytes of bytecode, more than 8000'. Count stage with row 680's line, idle: 911 s before, 352 s after; distance stage 2,375 s and 931 s; tables and output identical; 279,692,861 branches audited, 0 mismatches (`explorations/perf-probes/checker-speed-2/REPORT.md`, sections 2.2, 6 to 8). Still over the limit, 9 of 14,819 samples after: `Misc.checkExprMisc`, `ExprDisambiguator.walk`, `HygienicRenamer.walk`, `NodeReader.readNode`, the parsers' `pCharLiteralContent` |
+
+### Row 1079
+
+its citations written R-N by rewrite-row-citations.py
+
+| 1079 | compiled, `array1[\RR64,n\]` makes the `Array1` classes of all eight number types at each new size `n`, since its `typecase` tests one arm after another, `RR64` last, and each test loads its arm's classes: 269 classes made for the arrays page's `Dot`, 153 for `Arr` | NEGATIVE-BOUNDED | design limit (library) | silent | explorations/reviews/arrays-primer-2026-11-17.md | the arrays teaching page's workers | Seen once, in the page's scratch tree (the reproducer, sections 6 and 11), by the loader's flag `fortress.bytecodes.expanded.directory`, which saves the classes it makes. `array1` (`Library/FortressLibrary.fss:2845-2856`; F-229) tests `__thrower[\Array1[\T,0,s0\]\]` against `() -> Array1[\X,0,s0\]` for the eight number types in turn, `ZZ32` first. `Dot`, over `Array1[\RR64,0,1000\]`, made `Array1⟦X,0,1000⟧` for all eight; `Arr`, at `ZZ32`, only `Array1⟦FZZ32,0,8⟧`. A size is part of an instance class's name, so each new size pays again. Its time is not measured. Not reproducible on main yet, where `Arr` and `Dot` stop at rows 994 and 1091 against the one library. The compiled path only. |

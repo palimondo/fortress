@@ -1,6 +1,6 @@
 <!-- For each of the 27 rows that climb batch 37b's rungs W, L, U and N plan to close, whose defect it is, whose lines the planned fix edits, whether the fix repairs the cause, whether the row named the fix, and any sign of the team's intent on the lines it edits, read from git and the record on 2026-11-30 at 15b7896324, with each row sorted into the classes (a) to (e) of the audit's brief. -->
 
-# Audit of run 2's planned fixes against row 932's kind
+# Audit of run 2's planned fixes against R-932's kind
 
 The plan read is `explorations/coordinator/CLIMB-BATCH-37.md` (section 1, `:161-285`; section 2, `:370-417`; section 3, "Forks the batch takes", `:489-504`, forks W1, L1, U1, N1; section 4, `:634-754`). The rows are those of `explorations/compile-ladder/plan-37/manifest/lists37.py:91-180` (W 7, L 6, U 6, N 8). The rungs' branches were not read. Nothing was built or run.
 
@@ -40,7 +40,7 @@ Abbreviations: T is the team, R the revival, P the port. "cause = fix" means tha
 | 431 | N | T: `obj LSHIFT 32` where a right shift is needed. It was latent at T (a `Long` wraps) and was exposed by R's flat tower (`d846e3644c`); R's `.asZZ64` (`45868b1137`) adds the overflow | R: `QuickCheck.fss:322-324` (`45868b1137`) | cause = fix | yes, "`perturb(obj RSHIFT 32, ...)`"; the plan's fix is that one | **for** the fix: the team's sibling `genZZ64.perturb` shifts right (T `QuickCheck.fss:293`) | (a) | medium-high |
 | 905 | N | R: Appendix I's citations are R's text | R: `changes.tex` citations, each blamed to an R commit | cause = fix | yes, "cites the declaration by name"; the plan's fix is that one | n/a | (b) | high |
 
-## Class (d): row 1006
+## Class (d): R-1006
 
 **The plan.** It deletes the branch of `Evaluator.forOpExpr`'s postfix case that refuses an exponentiation operand, `Evaluator.java:974-977`, together with "the comment's sentence that reads the specification as refusing `a^b!`" (`:966-967`). It says that "the two refusals of that rule (`:1264`, `:1272`) stay" (`CLIMB-BATCH-37.md:641`; fork W1, `:502`).
 
@@ -52,7 +52,7 @@ Abbreviations: T is the team, R the revival, P the port. "cause = fix" means tha
 - The specification, unchanged since the team, makes a static error only of an exponentiation "immediately followed by a subcripting or an exponentiation" (`Specification/basic/operators/juxtameaning.tex:150-151`). The team's comment departs from that sentence, and the triage records this (`plan-37/triage/slice-1.md:68`: "team code of 2012 with a comment at `:963-964` that reads the specification as refusing `a^b!`"). `git log -S'exponentiation is immediately followed'` on the chapter finds only the boundary commit, so no earlier text of the specification with the team's reading was found.
 
 **What the landing should look at in the rung's change.**
-- The plan names `:1272` as a refusal "of that rule". Its message is "followed by a postfix operator", which is row 1006's own form, not the subscript-or-power rule of `:150-151`. If it stays, `n^2!` runs through `forOpExpr` while a postfix after a power in a `MathPrimary` (the `f(x)^y!` path, `:980-981`) is still refused. The landing should check whether the rung kept, removed or reported `:1270-1273`, and whether its test reaches only the `forOpExpr` path.
+- The plan names `:1272` as a refusal "of that rule". Its message is "followed by a postfix operator", which is R-1006's own form, not the subscript-or-power rule of `:150-151`. If it stays, `n^2!` runs through `forOpExpr` while a postfix after a power in a `MathPrimary` (the `f(x)^y!` path, `:980-981`) is still refused. The landing should check whether the rung kept, removed or reported `:1270-1273`, and whether its test reaches only the `forOpExpr` path.
 - The diff should delete only `:974-977` and the comment's sentence `:966-967`, and keep `:964-965` and the team's other comment lines.
 - The record should say that a team comment states the opposite reading, so that the deletion is read as the specification overruling the team's stated intent. It is not the repair of an oversight.
 

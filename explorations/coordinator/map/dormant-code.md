@@ -27,7 +27,7 @@ Path steps 0-6 and the grammar branch are `README.md` §5; ledger rows are `expl
 | Item | What it is | Lines | Why dormant, if said | Design area / step | Judgment |
 |---|---|---|---|---|---|
 | `Library/CompilerLibrary.fsi:168-181` | `trait Condition[\E\]`, the whole 14-method generator-shaped condition protocol | 14 | no comment | compiler prelude; step 2 (route b) | sketch |
-| `Library/CompilerLibrary.fsi:183-198` | `value trait Maybe[\T\]`, `Just`, `NothingObject`, with `coerce` and `SQCAP` | 16 | no comment; `Maybe` is row 71's first named absence | compiler prelude; step 2, ledger 71 | sketch |
+| `Library/CompilerLibrary.fsi:183-198` | `value trait Maybe[\T\]`, `Just`, `NothingObject`, with `coerce` and `SQCAP` | 16 | no comment; `Maybe` is R-71's first named absence | compiler prelude; step 2, ledger 71 | sketch |
 | `Library/CompilerLibrary.fsi:202-204` | `object Nothing end` | 3 | no comment | same | sketch |
 | `Library/CompilerLibrary.fss:257-291` | eight checked/unchecked exception objects (the count read "ten" and named nine; the block held nine and holds eight since rung B of climb batch 2 moved `TryAtomicFailure` out, and the line range was stale before that rung too): `CastError`, `MatchFailure`, `DisjointUnionError`, `APIMissing`, `APINameCollision`, `ExportedAPIMissing`, `HiddenAPIMissing`, `AtomicSpawnSynchronization` (`TryAtomicFailure` was the ninth) | 35 | two of them carry open questions in-line (`(* SetsNotDisjoint? *)`, `(* Should take a spawned thread as an argument *)`) | compiler prelude; step 2 | finished, unwired |
 | `Library/CompilerLibrary.fss:192-196`, `.fsi:71-73` | `object IndexOutOfBounds[\I\](range,index)` with its `asString` | 5 + 3 | needs `Range[\I\]`, which the compiler prelude lacks | compiler prelude; step 2 | finished, unwired |
@@ -70,7 +70,7 @@ Path steps 0-6 and the grammar branch are `README.md` §5; ledger rows are `expl
 | `Library/Format.fss:102-106` | `scientific(number:ZZ32)` widening to the `RR64` case | 5 | no comment | formatting | finished, unwired |
 | `Library/TypeProxy.fsi:14-25` | a live 12-line deprecation note giving the replacement idiom (`typecase fn(): T => throw NotFound of …`) | 12 | "DEPRACATED!" [sic] — the api it heads is still shipped and still imported by `FortressLibrary` and `RangeInternals` | reflection, type matching | superseded |
 
-The two `Maybe` entries and the `Option` operators in `CompilerBuiltin` are one item seen from three files, and they are the same absence the ledger records as row 71 and the same feature `not_working_library_tests/MaybeTest1,2,5,10` and `not_working_compiler_tests/MaybeTest15` reach for (§3.2).
+The two `Maybe` entries and the `Option` operators in `CompilerBuiltin` are one item seen from three files, and they are the same absence the ledger records as R-71 and the same feature `not_working_library_tests/MaybeTest1,2,5,10` and `not_working_compiler_tests/MaybeTest15` reach for (§3.2).
 
 ### 1.2 `Library/incomplete/` and the `*.INCOMPLETE` files
 
@@ -306,7 +306,7 @@ Ten that state a design rather than a chore:
 | `scala_src/overloading/OverloadingJUTest.scala:50-51` | `assertTrue(oa.moreSpecific(a1,a2))` and `assertTrue(oa.typeSafe(a1,a2))` — the only assertions in `testNonGeneric`, which otherwise builds a hierarchy and checks nothing | 2 | no comment; the methods they call are among the five commented-out `satisfiesReturnTypeRule` versions' neighbours (§2.1) | overloading; the return-type rule | finished, unwired |
 | `useful/BATJUTest.java:80-93` | `test8` and `test8Dupes`, 8-element permutation sweeps | 14 | stated: "Too dadgum slow" | collections | finished, unwired |
 | `tests/DivPrecedence.fss:23`, `:26` | `5 DIV 2 DOT 7 + 0 > 0` and `(4 DOT 5 DIV 4) = 8` | 2 | no comment; the live assertions in the same file cover the simpler groupings | precedence and juxtaposition | unknown |
-| `tests/stringJuxt.fss:25,28,31,34` | four assertions that string juxtaposition equals `\|\|` concatenation | 4 | no comment; each sits beside a live assertion against a literal, so the *equivalence* is what is untested — the same equivalence row 76 records as broken on the compiled path | ledger 76 | finished, unwired |
+| `tests/stringJuxt.fss:25,28,31,34` | four assertions that string juxtaposition equals `\|\|` concatenation | 4 | no comment; each sits beside a live assertion against a literal, so the *equivalence* is what is untested — the same equivalence R-76 records as broken on the compiled path | ledger 76 | finished, unwired |
 | `tests/ReflectTest.fss:82` | `meet(b,c) TYPESEQ {d}` | 1 | stated: "(* not working correctly for now *)"; `join` is asserted on the line above | the meet rule; `Papers/Dispatch` | sketch |
 | `tests/CharacterTest.fss:365` | `isValidCodePoint(char(3479)) = false` | 1 | no comment | Unicode | unknown |
 | `tests/vectorOps.fss:22` | `vector[\RR64,5\](3.0)` equals the same vector built by `fill` | 1 | no comment | arrays, equality | unknown |

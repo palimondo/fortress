@@ -7,7 +7,7 @@
 The design is one rule: a numeral converts where it stands, into the declared type, else into the machine default. Six cases get two answers or none; each has a repair.
 
 - Undefined: what "fixes a type". Point 1 lists `Any`; the fork review adds `Object`, `Number` and an unbounded `T` (§1.1); the prototype defaulted at all (probe §1, step 2). Repair: a place fixes a type when its declared type declares a coercion from the numeral type (the eight number types; a program's type by point 4) or is a numeral type; every other type, and no type, takes the default. Then `f(3)` at `Number` is a `ZZ32`, and a tuple at `Any` defaults element by element.
-- Two answers: "by its value" where the value is unknown. Row 946 shows it: a variable of numeral type reads `ZZ32` whatever its value. Inside `coerce(x: RadixPointNumeral)`, `t = x` is such an expression; so is a `nat` used as a value, whose value a template does not know (probe §8). Repair: the default applies to a numeral, a literal after the fold, never to an expression of numeral type; a `nat` used as a value has the type the Draft gives, `NN32` (`trait-parameters.tex:84-86`), or `ZZ32` (P-40), chosen once.
+- Two answers: "by its value" where the value is unknown. R-946 shows it: a variable of numeral type reads `ZZ32` whatever its value. Inside `coerce(x: RadixPointNumeral)`, `t = x` is such an expression; so is a `nat` used as a value, whose value a template does not know (probe §8). Repair: the default applies to a numeral, a literal after the fold, never to an expression of numeral type; a `nat` used as a value has the type the Draft gives, `NN32` (`trait-parameters.tex:84-86`), or `ZZ32` (P-40), chosen once.
 - Two answers: the fold against the fields. Point 4 reads the written numeral's four numbers; point 5 folds `7/2`, `-3` and `0.1 + 0.2` into "one numeral", which has no written form: the prototype made `1/3` a radix-3 numeral (probe §1, step 3), and a negative result has no `nat v`. Repair: the fold yields a constant with a sign, as the Draft's `IntegerConstant[\false, 3+5\]` has one (`constant.tex:49-52`): an integer constant defaults as an integer numeral, a quotient to `QQ`, one with a radix point to `RR64`; a program's coercion sees the four numbers of a written numeral only.
 - Two answers: a static argument that several numerals fix. `<|3000000000, 0.5|>` is a `List[\RR64\]` if each numeral converts exactly into one instantiation, refused if each defaults first (`ZZ64` into `RR64` is written, P-74); an `if` join likewise. Repair: the narrowest default holding every value, `RR64` where any has a radix point, each converting into it exactly: the tie rule's form (`inference.tex:313-317`).
 - Two answers: a program's type with no coercion from the numeral type. The prototype chained default and own coercion (probe §10, decision 3); the Draft says coercion does not chain (`conversions-coercions.tex:407-408`). Repair: refuse, or name the chain as the one exception.
@@ -39,7 +39,7 @@ The design is one rule: a numeral converts where it stands, into the declared ty
 
 ## 5. The test cases
 
-The appendix lists 42 programs with the design's answer, today's, and a mark: [P] the prototype measured it, [W] a review on walk, [R] by reading. Those that separate it from today: `x SEQV z` and `Cell(3)`, where the paths first agree; `"" 2.50` and `NumberPrintTest:16`, printing the double; `q: QQ = y` refused for `y = 0.1`; `g(bigN)` (row 946 closes); `z: ZZ32 = 3000000000`, static where the prototype left it at run time; the own-type cases; `C.8_16` round-tripped, which no path gives; microGPT, no line and no bit changed, by reading only (probe §4.7).
+The appendix lists 42 programs with the design's answer, today's, and a mark: [P] the prototype measured it, [W] a review on walk, [R] by reading. Those that separate it from today: `x SEQV z` and `Cell(3)`, where the paths first agree; `"" 2.50` and `NumberPrintTest:16`, printing the double; `q: QQ = y` refused for `y = 0.1`; `g(bigN)` (R-946 closes); `z: ZZ32 = 3000000000`, static where the prototype left it at run time; the own-type cases; `C.8_16` round-tripped, which no path gives; microGPT, no line and no bit changed, by reading only (probe §4.7).
 
 ## 6. Open for the curator
 
@@ -59,7 +59,7 @@ The appendix lists 42 programs with the design's answer, today's, and a mark: [P
 Marks: [P] the prototype measured it (`literal-default.md` §2, §4.3, §4.4, §6); [W] a review measured it on walk (`literals-2026-11-08.md` §2, `literal-fork` §3.2, probe §6 U1-U5); [R] by reading. "Today" is walk / compiled (the prelude), or the one library's checker where named.
 
 The defaults:
-- `x = 3`: design `ZZ32`. Today walk `ZZ32` (class `Int`, row 364), compiled `IntLiteral`. [P]
+- `x = 3`: design `ZZ32`. Today walk `ZZ32` (class `Int`, R-364), compiled `IntLiteral`. [P]
 - `y = 0.5`: `RR64`. Today `FloatLiteral` on both. [P]
 - `bigN = 3000000000`: `ZZ64`. Today walk `ZZ64`, compiled `IntLiteral`. [P]
 - `Cell(3)`: `Cell[\ZZ32\]`. Today walk `Cell[\Int\]`, compiled `Cell[\IntLiteral\]`. [P]
@@ -67,24 +67,24 @@ The defaults:
 - `<|1, 2, 3|>`: `List[\ZZ32\]`. Today walk `ArrayList[\Int\]`, one library `List[\IntLiteral\]`. [P]
 - `f(3)` at `Any`: `ZZ32`. Today walk `ZZ32`, compiled `IntLiteral`. [P]
 - `3 SEQV z`, `x SEQV z` for `z: ZZ32 = 3`: `true`. Today walk `true`, compiled `false`. [P]
-- `y SEQV w` for `w: RR64 = 0.5`: `true`. Today walk `true` (row 943), compiled `false`. [P]
-- `1/2 = 0.5`: `true`, through `=(QQ, RadixPointNumeral)`. Today walk `false` (row 944). [P as `RR64 = RR64` by the fold; the design's route by reading]
+- `y SEQV w` for `w: RR64 = 0.5`: `true`. Today walk `true` (R-943), compiled `false`. [P]
+- `1/2 = 0.5`: `true`, through `=(QQ, RadixPointNumeral)`. Today walk `false` (R-944). [P as `RR64 = RR64` by the fold; the design's route by reading]
 - `x = 7/2`: `QQ` (sub-choice). Today one library `QQ`; prelude refused. [P gave `RR64`, against the sub-choice]
 - `1 - b`, `b^2` for `b = 0.9`: `RR64`, no tie. Today walk and one library `RR64`; prelude refused. [P]
 - `1.0 s` for `s: ZZ32`: `RR64` by the tie rule. Today `RR64` (F-58 once tied). [P]
 - `3 + 4` at `Any`: `ZZ32` 7. Today compiled `IntLiteral` at run time. [P]
 - `2^40`: `ZZ64`. Today compiled `IntLiteral`. [P]
 - `2147483647 + 1`: `ZZ64` 2147483648 by the fold. Today compiled `IntLiteral` 2147483648 (F-118), walk `IntegerOverflow`. [R]
-- `g(bigN)` for `g` over `ZZ32`, `NN32`, `ZZ64`: `g ZZ64`. Today compiled dies, "Not in range for ZZ32" (row 946). [P]
+- `g(bigN)` for `g` over `ZZ32`, `NN32`, `ZZ64`: `g ZZ64`. Today compiled dies, "Not in range for ZZ32" (R-946). [P]
 - `(3).zero`: `ZZ32`. Today `IntLiteral`. [P]
 
 The typed places:
-- `q: QQ = 0.1`: `1/10` exact. Today refused (row 944). [P, `q: QQ = 0.5`]
-- `r: RR64 = 0.1`: the nearest double, once; `SEQV` a computed equal. Today walk keeps `FloatLiteral` (row 943); compiled rounds two or three times (row 862). [P]
-- `z: ZZ32 = 3000000000`: a static error (point 2). Today compiled run-time error (F-57), walk refused at the binding when run (row 325). [P: run-time error kept]
+- `q: QQ = 0.1`: `1/10` exact. Today refused (R-944). [P, `q: QQ = 0.5`]
+- `r: RR64 = 0.1`: the nearest double, once; `SEQV` a computed equal. Today walk keeps `FloatLiteral` (R-943); compiled rounds two or three times (R-862). [P]
+- `z: ZZ32 = 3000000000`: a static error (point 2). Today compiled run-time error (F-57), walk refused at the binding when run (R-325). [P: run-time error kept]
 - `0.77425264282026984` at `RR64`: `0.7742526428202698`. Today compiled `0.7742526428202697`; walk once. [P]
-- `n: NN32 = 5`: 5. Today walk refused (row 454), compiled converts. [P compiled]
-- `r32: RR32 = 0.1`: one rounding. Today refused on both (row 454). [P compiled; walk two roundings]
+- `n: NN32 = 5`: 5. Today walk refused (R-454), compiled converts. [P compiled]
+- `r32: RR32 = 0.1`: one rounding. Today refused on both (R-454). [P compiled; walk two roundings]
 - `y = 0.1` then `q: QQ = y`: refused (`y` is `RR64`). Today refused (`FloatLiteral`). [P]
 
 A program's own type (`value object CC64`, `Iv`, `BF16`, `Dec`):
@@ -99,11 +99,11 @@ Equivalence by value:
 - `0.1_2 SEQV 0.5`: `true` (both `RR64` 0.5). Today walk `true` by nearest doubles. [R]
 - `0.1 = 0.1_16`: `false` (0.1 against 0.0625). [R]
 - `2.5 SEQV 2.50`: `true`. Today walk `true` but prints apart (E1). [W]
-- `"" 2.50`: `"2.5"`. Today walk `"2.50"`; compiled throws (row 362). [P: `XXXNumeralPrintRungR` prints `2.5`]
+- `"" 2.50`: `"2.5"`. Today walk `"2.50"`; compiled throws (R-362). [P: `XXXNumeralPrintRungR` prints `2.5`]
 - `"" 3.1415926535897932384000000000001` (`NumberPrintTest:16`): `"3.141592653589793"`, the team's assert fails. Today walk passes. [P, walk suite after step 1]
 
 Strings (P-171):
-- `"ab" SEQV "ab"`: `true`. Today `false` on both (row 945). [W]
+- `"ab" SEQV "ab"`: `true`. Today `false` on both (R-945). [W]
 - `("a" || "b") SEQV "ab"`: `true`. Today `false` on both. [W]
 
 microGPT (`MicroGptFlat.fss`, `MicroGptApl.fss`):
@@ -114,11 +114,11 @@ microGPT (`MicroGptFlat.fss`, `MicroGptApl.fss`):
 - No line changes; the bits are unchanged (fork §5.1).
 
 Citations by section:
-- §1: fork §1.1, §3.7, §6.1; probe §1 steps 2-3, §8, §10 decisions 3, 5, 7, §7.1; row 946; `Specification-1.0-frozen/basic/trait-parameters.tex:84-86`; `constant.tex:49-52`; `conversions-coercions.tex:407-408`; `Specification/basic/inference.tex:313-317`; `Specification/basic/objects.tex:51-53`; `lexical-structure.tex:1053-1080`; `Library/Constants.fsi:16-17`; P-40, P-74, P-168, P-171.
+- §1: fork §1.1, §3.7, §6.1; probe §1 steps 2-3, §8, §10 decisions 3, 5, 7, §7.1; R-946; `Specification-1.0-frozen/basic/trait-parameters.tex:84-86`; `constant.tex:49-52`; `conversions-coercions.tex:407-408`; `Specification/basic/inference.tex:313-317`; `Specification/basic/objects.tex:51-53`; `lexical-structure.tex:1053-1080`; `Library/Constants.fsi:16-17`; P-40, P-74, P-168, P-171.
 - §2: P-76, P-172, P-169, P-26, P-165, P-168, P-171, P-49, P-46, P-40; F-57, F-73, F-74, F-79, F-118, F-169, F-262; fork §3.3; probe §4.5; scout's `numeral-names/evidence.md` §1.2, §3, §10; `ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FIntLiteral.java:21-23`.
 - §3: `Specification-1.0-frozen/basic/expressions/literals.tex:25-26`, `:83-129`, `:132-148`, `:163-173`; `constant.tex:44-74`, `:84-87`; `conversions-coercions.tex:98-101`; `variables.tex:75`; `advanced-lib/binary.tex:1601-1602`, `:1637-1640`; `Specification/basic-lib/numbers.tex:43`; `literals.tick:25`; P-25, P-151; fork §6.1.
 - §4: P-165, P-49, P-171, P-74; probe §4.3, §5, §9, §10; `InferO2Pos.fss:18-19`; `Specification/basic/inference.tex:186`; `literals.tex:163-173`; `revival-changes.md`, "Numbers".
-- §5: probe §2, §4.3, §4.4, §4.7, §6; `literals-2026-11-08.md` §2; one-picture, Appendix A; rows 325, 362, 364, 454, 862, 943, 944, 945, 946; F-57, F-58, F-118.
+- §5: probe §2, §4.3, §4.4, §4.7, §6; `literals-2026-11-08.md` §2; one-picture, Appendix A; R-325, R-362, R-364, R-454, R-862, R-943, R-944, R-945, R-946; F-57, F-58, F-118.
 
 ## Summary
 

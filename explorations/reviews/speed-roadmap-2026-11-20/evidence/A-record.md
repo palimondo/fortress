@@ -7,7 +7,7 @@ Read only, at `main` `a62e1e30e6` (2026-11-20). This file reports evidence and m
 ## 1. Boxing and unboxed storage
 
 **Measured**
-- Java models of microGPT's kernels at its sizes: boxing costs 6.3× on a 4,192-element dot product, 6.5× on a 16×16 product and 2.6× on the `rmsn` row lift, against `double[]`. The generic array object (`Object[]` behind an interface, a `checkcast` per read) adds 9 %, 1.6 % and 4.8 %. Medians of 3 fresh JVMs, 2026-09-15 (K §2; row 306; F-11).
+- Java models of microGPT's kernels at its sizes: boxing costs 6.3× on a 4,192-element dot product, 6.5× on a 16×16 product and 2.6× on the `rmsn` row lift, against `double[]`. The generic array object (`Object[]` behind an interface, a `checkcast` per read) adds 9 %, 1.6 % and 4.8 %. Medians of 3 fresh JVMs, 2026-09-15 (K §2; R-306; F-11).
 - In a scalar loop, boxing is at most 4.5 % of a 156× gap, because escape analysis removes the boxes. The fair loop `bench1r` runs compiled at 9.7× primitive Java, 0.4207 s against 0.0434 s, median of 3 (K §1, §4; BX §1: 2 % of the gap).
 - An unboxed store read through a boxing accessor buys nothing. The dot product is 8.9× primitive with it, against 6.4× for boxed storage; the matrix product is 6.6× against 6.2× (AW §3, citing `reviews/array-design-review.md`, Serious 4).
 - A native helper is called through a wrapper that C2 inlines whole. One box per assignment to a mutable variable per iteration remains: 16 B for a `ZZ32`, 24 B for an `RR64`. Seen once, by JFR bytes and not by timing, while the number types were still traits (F-301; HC §3-4). C2 inlines to depth 12 of 16. With the limit lowered to 8, a loop rose from 33 to 96 B an iteration. The depth of the value-object form is not measured (F-302).
@@ -42,19 +42,19 @@ Read only, at `main` `a62e1e30e6` (2026-11-20). This file reports evidence and m
 - Q37, forks 4 to 6: the element width, decision D, and decision A with its ways A1 to A5 (AW §8; PLAN items 13.4-13.6).
 - Q320: whether his words of 2026-09-20 ("specializing in the class loader is the team's direction ... I would try to pursue the team's direction") decide decision A.
 - Q229 and Q230: what "the whole prep" covers.
-- Q509 (D1): does an unboxed store take part in a transaction? The ways are (a) stay outside, (b) a `TXReadDouble` slot API compared by raw bits, or (c) one check per bulk operation (PF, "Questions"; row 953).
+- Q509 (D1): does an unboxed store take part in a transaction? The ways are (a) stay outside, (b) a `TXReadDouble` slot API compared by raw bits, or (c) one check per bulk operation (PF, "Questions"; R-953).
 - PF §5, by reading: the store's volatile access is stronger than the specification needs, and opaque mode would do. This "matters for P-84's `double[]` store".
 - AD §4(b) records a second route: whole-array Java natives, the APL shape. The note marks it "not the team's precedent".
 
 ## 3. The transaction checks around mutable variables
 
 **Measured**
-- Row 641 (NEGATIVE-BOUNDED), from TX §1: medians of 15 pairs, third loop, one thread, at `8f0bc7389`, agreeing with two earlier sessions.
+- R-641 (NEGATIVE-BOUNDED), from TX §1: medians of 15 pairs, third loop, one thread, at `8f0bc7389`, agreeing with two earlier sessions.
   - TxArray: 23.17 ns against 8.39 ns an element. That is 64 %, at 7 checks an element.
   - TxScalar: 20.42 ns against 18.67 ns, 9 % (9 to 15 % across three sessions). TxCell: 16 %.
   - About 1 to 2 ns per check.
   - Not measured: four threads, code inside `atomic`, a `var` field, microGPT, and removing the checks at compile time (TX §5).
-- Before row 302's fix, the eagerly built debug string was 88.9 % of `bench1h` (K §3). The row is fixed (`53362cb88`).
+- Before R-302's fix, the eagerly built debug string was 88.9 % of `bench1h` (K §3). The row is fixed (`53362cb88`).
 - The compiled STM: an uncontended block costs about 210 ns, against 15 ns for a plain update. A contended counter is slower at four threads than at one. Private work speeds up 2.0 to 2.7× on four workers (PF §3.3).
 - Neither model program writes `atomic`, `spawn` or `also`, and no run opens a transaction (AUD §0; PF §6).
 - By reading (TW §3), the library's sequential leaf `generate` has two uncaptured mutable locals. They cost 6 checks an element, and 4 in `loop`'s leaf, before the store's own check on each element read.
@@ -67,7 +67,7 @@ Read only, at `main` `a62e1e30e6` (2026-11-20). This file reports evidence and m
 **Open**
 - PLAN phase 6, line 2: what the specification's `atomic` requires of a variable that no transaction can reach.
 - TW §6, the reviewer's order, not a decision: Way 2 (no check on uncaptured locals, one rung, clears TxArray's); Way 2b with decision B; D2 before Way 3 (one check per call); Ways 4 to 6 held (two versions of each method, a `SwitchPoint`, whole-program analysis). TW §5: Way 3, Way 2b and four threads can be measured now on the prelude, and are not.
-- Q510 (D2, row 948): the compiled path is weakly atomic. Row 984 is the same question for a nested block.
+- Q510 (D2, R-948): the compiled path is weakly atomic. R-984 is the same question for a nested block.
 - Three library blocks exist: `FileSupport.fss:152`, `Lazy.fss:60` and `OneShotFlag.fss:18` (TW, Way 5). Whether microGPT reaches any of them is not traced.
 
 ## 4. Dispatch, casts and helper calls
@@ -75,7 +75,7 @@ Read only, at `main` `a62e1e30e6` (2026-11-20). This file reports evidence and m
 **Measured**
 - In the `bench1h` profile, closure and trait dispatch is 0.8 %, integer index boxing 2.3 % and the generator 6.3 % (K §3).
 - The dispatcher, the interface call and the springboard are free once inlined, but they spend 4 to 5 of the 16 inline frames (HC §6).
-- A diagonal pushed through the general product costs 13 to 54× a row scaling (row 299).
+- A diagonal pushed through the general product costs 13 to 54× a row scaling (R-299).
 
 **Decided**
 - P-58: every native binding is a `builtinPrimitive` naming a static helper. HC §6 finds that the form needs no change for phase 6.
@@ -105,7 +105,7 @@ Read only, at `main` `a62e1e30e6` (2026-11-20). This file reports evidence and m
 **Open**
 - Q500: the grain's value, to be measured on compiled reductions at one and four threads.
 - Q523: whether `mul` gets a grain now or with the first compiled kernel. The plan review recommends the second (PR §6.1 C).
-- Q501, and row 987 (CONTESTED): the analyzer counts a call by its function's declaration order. Row 982: the prelude's reductions run in sequence until the switch-over.
+- Q501, and R-987 (CONTESTED): the analyzer counts a call by its function's declaration order. R-982: the prelude's reductions run in sequence until the switch-over.
 - Strided ranges still split down to one element (AR §4).
 - `mul`'s contraction axis runs in sequence by the team's choice: "If this were atomic, we could parallelize j-partition" (`Library/FortressLibrary.fss:3135`). C4P §9 notes that a reduction would parallelize it; this is not measured.
 - Regions and locality are all `Global` (C4P §9).
@@ -134,7 +134,7 @@ Read only, at `main` `a62e1e30e6` (2026-11-20). This file reports evidence and m
 **Measured**
 - `double[]` against `float[]` dot and matrix kernels, interleaved in one JVM, two runs at loads 9 and 1.3: no difference beyond noise. The `float` dot product's running sum differs by 4e-6 relative (AW §6). These were scalar loops; no vectors were tried.
 - The parameters take 33 KB as `double[]` and 17 KB as `float[]` (AW §6).
-- A NumPy fp32 run was timed only outside the repository, with no fp64 pair (PC §2, row 4).
+- A NumPy fp32 run was timed only outside the repository, with no fp64 pair (PC §2, R-4).
 
 **Decided**
 - Nothing on the width.
@@ -142,10 +142,10 @@ Read only, at `main` `a62e1e30e6` (2026-11-20). This file reports evidence and m
 - P-172 and P-76: a numeral rounds once into `RR32`. P-84 names `double[]` as the first case.
 
 **Open**
-- Q37 fork 4, ways 5a to 5e (AW §6). 5b needs float32 goldens; the reference script's `dtype=fp32` is in git history only (PC §2). 5e, `RR32` storage with `RR64` sums, is the specification's unbuilt `Extended[\F\]` (`Specification/appendices/future.tex:77-86`). 5d needs type aliases (row 18).
+- Q37 fork 4, ways 5a to 5e (AW §6). 5b needs float32 goldens; the reference script's `dtype=fp32` is in git history only (PC §2). 5e, `RR32` storage with `RR64` sums, is the specification's unbuilt `Extended[\F\]` (`Specification/appendices/future.tex:77-86`). 5d needs type aliases (R-18).
 - Q37: his question "why `RR64` and not `RR32`" is owed an answer; his premise is that language models train at 32 bits at most (AW §6).
 - The check's tolerances, 1e-12 on losses and gradients, fit only `RR64` (`run-c4/src/MicroGptFlatCheck.fss:16-18`; AW §6).
-- Against the prelude, rows 528 and 529: an `RR32` `=` overflows the stack, and `RR32 + RR32` gives an `RR64`.
+- Against the prelude, R-528 and R-529: an `RR32` `=` overflows the stack, and `RR32 + RR32` gives an `RR64`.
 
 ## 8. Numerics: reduction order, NaN, associativity
 
@@ -223,12 +223,12 @@ Read only, at `main` `a62e1e30e6` (2026-11-20). This file reports evidence and m
 ## 12. Where the notes disagree with each other or with the tree
 
 - **RM and BO against later measurements.**
-  - They say compiled code is "7-9x faster than walk" and "roughly a thousand times slower than plain Java on a scalar loop". The later measurements are 45× faster than walk (F-358) and 106× on `bench1r`, and 9.7× of Java on a scalar loop after the two cheap fixes (K §1; rows 302 and 303, FIXED).
+  - They say compiled code is "7-9x faster than walk" and "roughly a thousand times slower than plain Java on a scalar loop". The later measurements are 45× faster than walk (F-358) and 106× on `bench1r`, and 9.7× of Java on a scalar loop after the two cheap fixes (K §1; R-302 and R-303, FIXED).
   - RM's success target, "within 2x of CPython", is replaced by P-7's Java baseline. PC §2 notes that the target was derived, not measured.
 - **RM's stages that later work overtook:** A6 (4,000 lines of reductions in the compiler's library), since P-37 deletes that library; 0.1 (the checker on walk now), which P-12 puts after the switch-over; A2, which became decision A's five open ways; 0.4's value audit, for the number types, by P-178. K's order ("first an `RR64` array type in the compiler library") is overtaken the same way; its two cheap defects are fixed.
 - **C4P §8**, "only mutable variables are transactional ... no per-element cell", is overtaken by batch 28's slot API. The compiled store now checks the transaction on every element access and accesses it volatile (F-333; P-169; the tree).
 - **PF §1.8 and §6** ("no grain size", "reductions will run in sequence") are overtaken by climb batch 30 (F-350, P-175). AR §4 notes that P-175's text was stale on single-element splits.
-- **TX does not cover a `var` field.** Since row 319 closed, a field pays the check too (F-374).
+- **TX does not cover a `var` field.** Since R-319 closed, a field pays the check too (F-374).
 - **F-301 and F-302 were seen when the number types were traits.** P-178 and F-388 changed the box's constructor chain, and neither entry has been measured again.
 - **Two different "baselines" for unboxing.** PR §1.3 calls 3 to 7× "the best that today's representation can reach". F-358 shows that most of the first compiled loop's 100× is not boxing.
 - **The existing `double[]` store.** AR §2 and PR §1.3 say it "exists ... no factory chooses it". The tree shows it is immutable only, with no `put` (`FortressRR64ArrayStore.java`), so it cannot serve the mutable arrays that `fill` writes.
@@ -238,7 +238,7 @@ Read only, at `main` `a62e1e30e6` (2026-11-20). This file reports evidence and m
 ## 13. The handover against the record
 
 **What the handover proposes that the record already measured or decided**
-- **"Keep STM off the hot path."** microGPT opens no transaction (AUD §0). But compiled code checks for one at every mutable access and every element access, outside `atomic` too (row 641; the store). On the "strong-atomicity caveat": the compiled path is weak, so it never takes the lock (row 948), yet it still pays the check. Walk is strong and pays a cell monitor for each element (AUD §0).
+- **"Keep STM off the hot path."** microGPT opens no transaction (AUD §0). But compiled code checks for one at every mutable access and every element access, outside `atomic` too (R-641; the store). On the "strong-atomicity caveat": the compiled path is weak, so it never takes the lock (R-948), yet it still pays the check. Walk is strong and pays a cell monitor for each element (AUD §0).
 - **"Arrays box?"** Yes today (F-333). Unboxing is decided (P-84) but unbuilt; how is open (decision A, Q37).
 - **"Write-once flat arrays."** C4 already has the flat layout, views and fresh activations (C4P §1), with no shared write (AUD §0, §4).
 - **"Threading inside one tiny multiply loses."** Measured: threads gain only from about 128×128 (F-356).

@@ -9,10 +9,10 @@
 6. Curator: none.
 
 ### F-9
-1. Sources: none cited (rows 69, 833; P-12).
+1. Sources: none cited (R-69, R-833; P-12).
 2. Commit: a74f5a2b7; rewritten 8ab10d9de.
 3. Cited by: FACTS none; POSITIONS P-12; skills sources.md:1434.
-4. Exists: Library/CompilerLibrary.fsi found; S/Shell.java found, `useCompilerLibraries` at :377; S/compiler/StaticChecker.java:228-229 found, holds "The Java version of the type checker is gone now." Row 69 NEGATIVE-VERIFIED, agrees (row cites Shell.java:455-457, StaticChecker.java:229; `f(i: Index)` passes under FORTRESS_LIBRARY=one). Row 833 NEGATIVE-VERIFIED, agrees.
+4. Exists: Library/CompilerLibrary.fsi found; S/Shell.java found, `useCompilerLibraries` at :377; S/compiler/StaticChecker.java:228-229 found, holds "The Java version of the type checker is gone now." R-69 NEGATIVE-VERIFIED, agrees (row cites Shell.java:455-457, StaticChecker.java:229; `f(i: Index)` passes under FORTRESS_LIBRARY=one). R-833 NEGATIVE-VERIFIED, agrees.
 5. Said elsewhere: compiler.md:193 "The command chooses the library. Walk and `test` call `Shell.useInterpreterLibraries()`. Every other command calls `useCompilerLibraries()`."; F-289, F-293 name `useCompilerLibraries`.
 6. Curator: none.
 
@@ -20,7 +20,7 @@
 1. Sources: R/perf-probes/kernels/REPORT.md "2. The three microGPT-shaped kernels", "4. What the shares are, for microGPT-shaped code" (ok); R/perf-probes/helper-calls/REPORT.md "4. Where the cost sits" (ok).
 2. Commit: a74f5a2b7.
 3. Cited by: FACTS F-12, F-18, F-358; POSITIONS P-17; skills none.
-4. Exists: row 305 NEGATIVE-VERIFIED ("the compiled path has no array type"), agrees. F-301, F-302 exist.
+4. Exists: R-305 NEGATIVE-VERIFIED ("the compiled path has no array type"), agrees. F-301, F-302 exist.
 5. Said elsewhere: SKILL.md:94 "A number is a boxed object, also inside a specialised class: under either library, an `RR64`'s class extends `FRR64`"; F-18 "stamping alone keeps every number boxed (F-11)".
 6. Curator: none.
 
@@ -52,7 +52,7 @@
 1. Sources: R/compile-ladder/rung-forked-arguments/REPORT.md "What changed and why", "Points to report reached" (ok). Spec: Specification/basic/expressions/for.tex (36 lines, cites :28-32), tuple-expr.tex (24 lines, cites :23-24), operator-app.tex (90), evaluation/parallelism.tex (168; :88-90 holds "a Fortress implementation may choose to serialize portions of any group of implicit threads") all found.
 2. Commit: a74f5a2b7; rewritten 8ab10d9de; d89fc0fda (batch 30).
 3. Cited by: FACTS none; POSITIONS none; skills none.
-4. Exists: S/compiler/codegen/ParallelismAnalyzer.java, S/interpreter/evaluator/tasks/TupleTask.java found; Library/RangeInternals.fss:1498-1585 is the strided `generate` (found); row 982 NEGATIVE-BOUNDED, agrees; row 987 CONTESTED, agrees ("by reading, not run"). `FORTRESS_LOOP_CHUNK`, `forkIfProfitable`: not grepped.
+4. Exists: S/compiler/codegen/ParallelismAnalyzer.java, S/interpreter/evaluator/tasks/TupleTask.java found; Library/RangeInternals.fss:1498-1585 is the strided `generate` (found); R-982 NEGATIVE-BOUNDED, agrees; R-987 CONTESTED, agrees ("by reading, not run"). `FORTRESS_LOOP_CHUNK`, `forkIfProfitable`: not grepped.
 5. Said elsewhere: SKILL.md:111 "Fortress evaluates in parallel by default, not in Java's left-to-right order. The iterations of a `for` loop, the elements of a tuple..."; F-350 says the same on arguments and joins.
 6. Curator: none.
 
@@ -60,7 +60,7 @@
 1. Sources: none cited; spec Specification/basic/trait-parameters.tex:96 "These parameters are instantiated at runtime with numeric values." (found).
 2. Commit: a74f5a2b7; rewritten 8ab10d9de.
 3. Cited by: FACTS F-40; POSITIONS none; skills none.
-4. Exists: row 214 POSITIVE-VERIFIED agrees; row 23 NEGATIVE-VERIFIED agrees (`T[n]` refuses, `T[3]` takes); row 254 NEGATIVE-VERIFIED agrees ("ProgramError no catch clause takes").
+4. Exists: R-214 POSITIVE-VERIFIED agrees; R-23 NEGATIVE-VERIFIED agrees (`T[n]` refuses, `T[3]` takes); R-254 NEGATIVE-VERIFIED agrees ("ProgramError no catch clause takes").
 5. Said elsewhere: F-154 "the stop reads "Failed to find any matching overload"... It is a `ProgramError`"; F-343 same message for another call.
 6. Curator: none.
 
@@ -68,15 +68,15 @@
 1. Sources: R/compile-ladder/rung-maybe/REPORT.md "5. The decision"; R/reviews/spec-refused-examples.md "What was found" (E4 at :65) (both ok). Doc cited: Specification-1.0-frozen/basic-lib/convenience.tex:40 found; the line there is a TeX comment, `%object Nothing extends Maybe[\T\] excludes Just[\T\] where {T extends Object}`.
 2. Commit: a74f5a2b7; rewritten 6823d52b6 (2026-10-13 19:03Z).
 3. Cited by: FACTS none; POSITIONS none (P-90 named in the entry text only); skills none.
-4. Exists: row 17 FIXED (3924e7ec3); its notes: both paths refuse the covariance idiom, "T is undefined", spec marks it "Not allowed" (P-97). F-21 says "as row 17 holds for a trait", agrees in substance.
-5. Said elsewhere: F-184 "So a bare `Nothing` compiles only against the compiled prelude's own `Nothing` (row 331, P-90)."
+4. Exists: R-17 FIXED (3924e7ec3); its notes: both paths refuse the covariance idiom, "T is undefined", spec marks it "Not allowed" (P-97). F-21 says "as R-17 holds for a trait", agrees in substance.
+5. Said elsewhere: F-184 "So a bare `Nothing` compiles only against the compiled prelude's own `Nothing` (R-331, P-90)."
 6. Curator: history block 2026-10-22 12:37Z "status and planning references deleted, at the curator's word of 2026-10-22" (no quote of his words).
 
 ### F-22
 1. Sources: R/compile-ladder/rung-export-var/REPORT.md "The measurement that separates them" (ok).
 2. Commit: a74f5a2b7; rewritten 4e4b80253.
 3. Cited by: FACTS none; POSITIONS none; skills none.
-4. Exists: CT/XXXExportVarRungXLinked.test and .fss found; S/linker/Linker.java found (`whoIsImplementingMyAPI` not grepped). Row 320 NEGATIVE-VERIFIED, agrees.
+4. Exists: CT/XXXExportVarRungXLinked.test and .fss found; S/linker/Linker.java found (`whoIsImplementingMyAPI` not grepped). R-320 NEGATIVE-VERIFIED, agrees.
 5. Said elsewhere: compiler.md:166 "An api and the component that implements it must have the same name. If there is none, the link fails ("Could not find an implementation for API")".
 6. Curator: none.
 
@@ -84,7 +84,7 @@
 1. Sources: R/compile-ladder/rung-library-comments/REPORT.md "6. Defects measured, and their homes" (ok; D1 at :229).
 2. Commit: a74f5a2b7; rewritten c2b4e2c95.
 3. Cited by: FACTS none; POSITIONS none; skills none.
-4. Exists: row 359 NEGATIVE-BOUNDED, agrees (span runs to end of following comments).
+4. Exists: R-359 NEGATIVE-BOUNDED, agrees (span runs to end of following comments).
 5. Said elsewhere: library.md:62 "A comment after a declaration that ends in an expression or a type becomes part of that declaration's source span. It also becomes part of the unambiguous name made from..."
 6. Curator: none.
 
@@ -92,7 +92,7 @@
 1. Sources: R/compile-ladder/rung-int-semantics-walk/REPORT.md "4.1 The catchable throw, measured first" (ok).
 2. Commit: a74f5a2b7; rewritten d6faad28f; 11 history blocks, last 2026-11 (file :9392).
 3. Cited by: FACTS F-306, F-312; POSITIONS none; skills sources.md:933, :1012, :1026, :1521.
-4. Exists: T/IntSemanticsRungI.fss, NativeHelperRaiseWalk.fss, and ZZ32, ZZ64, ZZ, NN32, NN64 `<type>DivisionByZeroWalk.fss` and `RemainderByZeroWalk.fss`: all 12 found. Row 347 FIXED, agrees. F-299, F-306, F-308, F-312, F-336 exist.
+4. Exists: T/IntSemanticsRungI.fss, NativeHelperRaiseWalk.fss, and ZZ32, ZZ64, ZZ, NN32, NN64 `<type>DivisionByZeroWalk.fss` and `RemainderByZeroWalk.fss`: all 12 found. R-347 FIXED, agrees. F-299, F-306, F-308, F-312, F-336 exist.
 5. Said elsewhere: interpreter.md:143 "A glue class raises a Fortress exception that a `catch` sees by throwing a `FortressError` that holds the exception's object. `ZZ32.overflow()`..."; F-299 "raises a helper's `fortress.<Api>$<Name>` as the library's `<Name>`".
 6. Curator: none.
 
@@ -100,39 +100,39 @@
 1. Sources: R/compile-ladder/rung-generic-runtime/REPORT.md "1. What is fixed", "12. Decisions, each with the ways not taken" (ok).
 2. Commit: a74f5a2b7.
 3. Cited by: FACTS none; POSITIONS none; skills none.
-4. Exists: CT/FirstLoadThreadsRungG.fss and .test found. Row 417 FIXED, agrees.
-5. Said elsewhere: compiler.md:102 "The revival has changed it for sizes, for the lock on a class's first load (ledger row 417)"; compiler.md:232 "do the four-thread atomic runs (`gate.md`)".
+4. Exists: CT/FirstLoadThreadsRungG.fss and .test found. R-417 FIXED, agrees.
+5. Said elsewhere: compiler.md:102 "The revival has changed it for sizes, for the lock on a class's first load (ledger R-417)"; compiler.md:232 "do the four-thread atomic runs (`gate.md`)".
 6. Curator: none.
 
 ### F-26
-1. Sources: R/compile-ladder/rung-walk-dispatch/REPORT.md "5.1 Dispatch on declared domains (answer 9; defect 1)", "5.2 Rung K's inference, and the converted call dispatched again...", "5.5 Row 478: the cache key gains the bounds" (ok).
+1. Sources: R/compile-ladder/rung-walk-dispatch/REPORT.md "5.1 Dispatch on declared domains (answer 9; defect 1)", "5.2 Rung K's inference, and the converted call dispatched again...", "5.5 R-478: the cache key gains the bounds" (ok).
 2. Commit: a74f5a2b7; rewritten 8f7e183d4.
 3. Cited by: FACTS none; POSITIONS P-45 (named in the entry); skills sources.md:711, :712, :721, :723, :792, :1606, :1651, :1652.
-4. Exists: T/DispatchDeclaredDomain.fss, DispatchConvertedAgain.fss found. Row 1134 NEGATIVE-VERIFIED, agrees (trait's dropped, object's kept). Row 478 FIXED (8f7e183d4); entry's "where clauses differ ... (row 478)" agrees with the row's note that a `where` clause is not in the cache key.
+4. Exists: T/DispatchDeclaredDomain.fss, DispatchConvertedAgain.fss found. R-1134 NEGATIVE-VERIFIED, agrees (trait's dropped, object's kept). R-478 FIXED (8f7e183d4); entry's "where clauses differ ... (R-478)" agrees with the row's note that a `where` clause is not in the cache key.
 5. Said elsewhere: interpreter.md:61 and :68 "At load, it does not check two functional methods of a generic trait or object on their declared domains. It compares them at each call"; F-27, F-252, F-253 on declared domains.
 6. Curator: none.
 
 ### F-27
-1. Sources: R/compile-ladder/rung-walk-dispatch/REPORT.md "5.3 The load check for a generic declaration beside a plain one...", "5.4 Row 492's walk half: covering declarations read through the `comprises` clauses..." (ok). Names research/extracts/ParkPOPL2019-extract.md (found).
+1. Sources: R/compile-ladder/rung-walk-dispatch/REPORT.md "5.3 The load check for a generic declaration beside a plain one...", "5.4 R-492's walk half: covering declarations read through the `comprises` clauses..." (ok). Names research/extracts/ParkPOPL2019-extract.md (found).
 2. Commit: a74f5a2b7.
 3. Cited by: FACTS F-159, F-257; POSITIONS none (P-46, P-60 in text); skills none.
-4. Exists: T/ComprisesMeetWalk.fss found; GenericBesidePlain* found only under CT/ (GenericBesidePlainZZ32.fss, GenericBesidePlainStaticLink.test, GenericBesidePlainInvalidSetCallType.fss), none under T/. Row 539 NEGATIVE-VERIFIED, agrees.
-5. Said elsewhere: interpreter.md:61 "It accepts them if `comprises` clauses cover the overlap"; interpreter.md:70 "It refuses a pair whose overlap it finds only through an instance of a supertype, also where a third declaration covers the overlap (ledger row 539)."
+4. Exists: T/ComprisesMeetWalk.fss found; GenericBesidePlain* found only under CT/ (GenericBesidePlainZZ32.fss, GenericBesidePlainStaticLink.test, GenericBesidePlainInvalidSetCallType.fss), none under T/. R-539 NEGATIVE-VERIFIED, agrees.
+5. Said elsewhere: interpreter.md:61 "It accepts them if `comprises` clauses cover the overlap"; interpreter.md:70 "It refuses a pair whose overlap it finds only through an instance of a supertype, also where a third declaration covers the overlap (ledger R-539)."
 6. Curator: none.
 
 ### F-28
 1. Sources: R/compile-ladder/rung-walk-dispatch/REPORT.md "3. Precedent search" (ok; the entry also says section 3).
 2. Commit: a74f5a2b7; rewritten 8f7e183d4.
 3. Cited by: FACTS none; POSITIONS none; skills none.
-4. Exists: T/GenericReturningAny.fss found; S/interpreter/evaluator/MakeInferenceSpecific.java found. Row 157 FIXED, agrees.
-5. Said elsewhere: rung report section "5.6 Row 157: `forAnyType`"; no skill or FACTS sentence found by grep of `forAnyType|MakeInferenceSpecific`.
+4. Exists: T/GenericReturningAny.fss found; S/interpreter/evaluator/MakeInferenceSpecific.java found. R-157 FIXED, agrees.
+5. Said elsewhere: rung report section "5.6 R-157: `forAnyType`"; no skill or FACTS sentence found by grep of `forAnyType|MakeInferenceSpecific`.
 6. Curator: none.
 
 ### F-29
-1. Sources: R/compile-ladder/rung-walk-load-check/REPORT.md "5. Row 551: the closure check" (ok). Spec: Specification/basic/traits.tex found.
+1. Sources: R/compile-ladder/rung-walk-load-check/REPORT.md "5. R-551: the closure check" (ok). Spec: Specification/basic/traits.tex found.
 2. Commit: a74f5a2b7; clarity pass 2026-10-22 12:03Z.
 3. Cited by: FACTS F-7, F-102; POSITIONS none; skills none.
-4. Exists: T/ComprisesUnlistedExtender.fss+.test, ComprisesGenericChildUnlistedExtender.fss+.test found; XXX tests of rows 487, 551, 597, 598: XXXComprisesGenericChildAcrossComponents, XXXComprisesLibraryTraitUnlistedExtender, XXXComprisesObjectExpressionUnlisted, XXXComprisesListedTypeExtendsEachInstance found. Rows 487, 551, 595, 596, 597, 598 all NEGATIVE-VERIFIED, agree.
+4. Exists: T/ComprisesUnlistedExtender.fss+.test, ComprisesGenericChildUnlistedExtender.fss+.test found; XXX tests of R-487, R-551, R-597, R-598: XXXComprisesGenericChildAcrossComponents, XXXComprisesLibraryTraitUnlistedExtender, XXXComprisesObjectExpressionUnlisted, XXXComprisesListedTypeExtendsEachInstance found. R-487, R-551, R-595, R-596, R-597, R-598 all NEGATIVE-VERIFIED, agree.
 5. Said elsewhere: revival-changes.md:30 "A `comprises` clause speaks of values (P-60)."; F-7 names F-29 for `comprises` clauses; interpreter.md "What walk checks" (not quoted).
 6. Curator: none.
 
@@ -140,7 +140,7 @@
 1. Sources: R/reviews/library-scalar-extension-review.md "Change 1" (not run); R/compile-ladder/rung-library-comments/REPORT.md "4. The specification, comment by comment" (ok).
 2. Commit: 16bbe6072d (2026-10-22, "clarity chunks f9 to f12"); history 2026-10-22 12:06Z.
 3. Cited by: FACTS F-119; POSITIONS none; skills sources.md:824, :836.
-4. Exists: R/apl/mg/elemwise_nat_probe.fss found. Row 341 FIXED (entry: C4 "dropped" the pair, agrees); row 342 NEGATIVE-VERIFIED, agrees (cache entry written before the check; row cites ComponentWrapper.java:112).
+4. Exists: R/apl/mg/elemwise_nat_probe.fss found. R-341 FIXED (entry: C4 "dropped" the pair, agrees); R-342 NEGATIVE-VERIFIED, agrees (cache entry written before the check; row cites ComponentWrapper.java:112).
 5. Said elsewhere: F-119 "Walk checks such overloads against the library's only on a cold cache (F-269)"; interpreter.md:158 cold/warm cache times only.
 6. Curator: block 2026-10-22 12:37Z "status and planning references deleted, at the curator's word of 2026-10-22".
 
@@ -180,7 +180,7 @@
 1. Sources: R/compile-ladder/rung-forked-arguments/REPORT.md "What changed and why", "Points to report reached"; R/reviews/batch-30-review.md "2. The three forks..." (ok).
 2. Commit: 76b21f4981 (2026-11-10); rewritten d89fc0fda.
 3. Cited by: FACTS F-19, F-356; POSITIONS P-175; skills sources.md:1284, :1288, :1295.
-4. Exists: S/runtimeSystem/BaseTask.java:113-131 holds the arm-join comment and `joinIfForked` (:117) agrees. Library/RangeInternals.fss:20 `private grainSize: ZZ32 = 16`, :1320 and :1337 use it, agrees. CT/AlsoArmThrowsJoinsCompiled, CT/CallArgumentsForkCompiled found; T/ParRangeGrainWalk.fss found. Row 982 NEGATIVE-BOUNDED agrees. R/run-c4/src/MicroGptFlat.fss:17 `(16, 16, 4, 4, 27, 26)` agrees with "16, 16, 4 and 4".
+4. Exists: S/runtimeSystem/BaseTask.java:113-131 holds the arm-join comment and `joinIfForked` (:117) agrees. Library/RangeInternals.fss:20 `private grainSize: ZZ32 = 16`, :1320 and :1337 use it, agrees. CT/AlsoArmThrowsJoinsCompiled, CT/CallArgumentsForkCompiled found; T/ParRangeGrainWalk.fss found. R-982 NEGATIVE-BOUNDED agrees. R/run-c4/src/MicroGptFlat.fss:17 `(16, 16, 4, 4, 27, 26)` agrees with "16, 16, 4 and 4".
 5. Said elsewhere: compiler.md:140 "To fork is to run as tasks that can run at once. A call's arguments and an operator's operands fork, as the rule says, where two or more of them are calls"; F-19 repeats the join and fork points.
 6. Curator: none.
 
@@ -188,7 +188,7 @@
 1. Sources: R/compile-ladder/rung-compiled-transaction/REPORT.md "What changed and why" (ok).
 2. Commit: 594da41299 (2026-11-10); rewritten 2026-11-23 12:59Z (batch 35 review).
 3. Cited by: FACTS none (F-401 is cited by it); POSITIONS none; skills none.
-4. Exists: Transaction.java:228-367 (file 372 lines; :228 `TXReadLocation`) and BaseTask.java:295-322 (`leaveTransaction` at :295) agree. DRIFT: CodeGen.java:2148-2180 `forAtomicBlock` is now `forAtomicBlockHelper` :2142 and `forAtomicBlock` :2155; `forTry` is :2485 (entry says :2490-2494). Tests found: CT/AtomicOwnWriteNestedCompiled, AtomicNestedSameBodyCompiled, NestedAtomicAbortCompiled, AtomicNestedViewCompiled, AtomicSharedReadsCompiled, AtomicThrowRevertsCompiled, AtomicNestedReadsKeptCompiled, NestedTryInnerCatch; ArrayStoreJUTest is at S/compiler/runtimeValues/ArrayStoreJUTest.java (not under T/). Row 984 NEGATIVE-VERIFIED agrees.
+4. Exists: Transaction.java:228-367 (file 372 lines; :228 `TXReadLocation`) and BaseTask.java:295-322 (`leaveTransaction` at :295) agree. DRIFT: CodeGen.java:2148-2180 `forAtomicBlock` is now `forAtomicBlockHelper` :2142 and `forAtomicBlock` :2155; `forTry` is :2485 (entry says :2490-2494). Tests found: CT/AtomicOwnWriteNestedCompiled, AtomicNestedSameBodyCompiled, NestedAtomicAbortCompiled, AtomicNestedViewCompiled, AtomicSharedReadsCompiled, AtomicThrowRevertsCompiled, AtomicNestedReadsKeptCompiled, NestedTryInnerCatch; ArrayStoreJUTest is at S/compiler/runtimeValues/ArrayStoreJUTest.java (not under T/). R-984 NEGATIVE-VERIFIED agrees.
 5. Said elsewhere: F-401 "Compiled, the block's handler `BaseTask.leaveTransaction` commits on a `LabelExit`"; compiler.md:141 and :232 touch atomic, no restatement.
 6. Curator: none.
 
@@ -220,7 +220,7 @@
 1. Sources: R/compile-ladder/plan-31/probes/switch-rehearsal.md "5. One timing"; R/reviews/plan-review-2026-11-10.md "7.3 What the first compiled timing says, and what it cannot say"; R/java-baseline/REPORT.md "7. The rehearsal's loop" (all ok).
 2. Commit: 5064f7f80b (2026-11-13).
 3. Cited by: FACTS none; POSITIONS none; skills none.
-4. Exists: row 641 NEGATIVE-BOUNDED, agrees (row: transaction check 9 to 15% of a scalar accumulator loop). F-352 (the scratch tree) exists, FACTS.md:34 region.
+4. Exists: R-641 NEGATIVE-BOUNDED, agrees (row: transaction check 9 to 15% of a scalar accumulator loop). F-352 (the scratch tree) exists, FACTS.md:34 region.
 5. Said elsewhere: F-11 (6.3×, 6.5× boxing); F-12 (the same loop's costs); F-352 cites the switch-rehearsal sections 2 and 4.
 6. Curator: none.
 
@@ -228,6 +228,6 @@
 1. Sources: R/compile-ladder/rung-flatstring-name/REPORT.md "1. What changed and why" (ok).
 2. Commit: 3e19933c65 (2026-11-20).
 3. Cited by: FACTS none; POSITIONS none; skills none.
-4. Exists: S/interpreter/evaluator/BuildNativeEnvironment.java:161-163 and BuildEnvironments.java:531-533 agree (both apply the `NativeConstructor` with empty args); Library/FlatString.fss found; Library/Reflect.fss:365-367 comment and `emptyCollection: ReflectCollection = ReflectCollection()` agree; T/NativeStringsReadyAtLoadWalk.fss found. Row 1082 NEGATIVE-VERIFIED agrees.
+4. Exists: S/interpreter/evaluator/BuildNativeEnvironment.java:161-163 and BuildEnvironments.java:531-533 agree (both apply the `NativeConstructor` with empty args); Library/FlatString.fss found; Library/Reflect.fss:365-367 comment and `emptyCollection: ReflectCollection = ReflectCollection()` agree; T/NativeStringsReadyAtLoadWalk.fss found. R-1082 NEGATIVE-VERIFIED agrees.
 5. Said elsewhere: grep of the skills and FACTS for "native singleton", "NativeStringsReady", "registers ... constructor" found no other place.
 6. Curator: none.

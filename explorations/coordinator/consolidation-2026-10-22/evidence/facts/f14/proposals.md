@@ -19,14 +19,14 @@ The clean text of each entry is in `clean.txt` and `proposals.apply`, word for w
 
 **Meaning:** unchanged in its claims; scope corrected, and two claims moved to F-?1 and F-?2.
 - The old title said that every pair of two generic functions is read on its declared domains. The code reads again only a pair that the parameter check refuses (OF, `completeOverloadingCheck`, `!distinct && !overloadOk()`), and returns `NOT_READ` for a varargs pair or lists of different lengths (OF:897). The new title says "where the parameter-by-parameter check refuses". The pair that the check passes by order is F-?1's.
-- The row 416 limit now sits on the parameter check, where the assessment found it true, and is bounded to two plain declarations, row 416's own pair. Whether the declared-domain reading now loads a generic pair so typed is F-155's open question (below).
-- Fix round: the whole-type reading's condition, "where neither declaration has a `where` clause of its own" (row 787), which the first round dropped, is restored. The ordered pair's No Duplicates reading is named, so that the scope reads one way. "Parameter lists of different lengths" is dropped from this entry, since such a pair is never compared (`completeOverloadingCheck`, `:376-381`); F-257 keeps the source's list.
+- The R-416 limit now sits on the parameter check, where the assessment found it true, and is bounded to two plain declarations, R-416's own pair. Whether the declared-domain reading now loads a generic pair so typed is F-155's open question (below).
+- Fix round: the whole-type reading's condition, "where neither declaration has a `where` clause of its own" (R-787), which the first round dropped, is restored. The ordered pair's No Duplicates reading is named, so that the scope reads one way. "Parameter lists of different lengths" is dropped from this entry, since such a pair is never compared (`completeOverloadingCheck`, `:376-381`); F-257 keeps the source's list.
 
 **Sources:**
 - Definition of a declaration with static parameters of its own: `ownGeneric`'s comment, ER/REPORT.md section 1, third point; OF:2401-2410.
 - Sentences 3 and 4 (the check, then the reading again): GP/REPORT.md section 1; OF `validOnDeclaredDomains`, `genericPairValid`.
-- Row 416 sentence: the old text; row 416's cell (`Tg[\3\]`, `Tg[\4\]`).
-- Meet Rule sentence: the old text (row 539); F-258.
+- R-416 sentence: the old text; R-416's cell (`Tg[\3\]`, `Tg[\4\]`).
+- Meet Rule sentence: the old text (R-539); F-258.
 - Varargs sentence: OF:897 (`genericPairValid`), OF `validOnDeclaredDomains` (`hasRest`, sizes); TB/REPORT.md section 3.
 - Call sentence: the old text (F-253, F-26).
 - Gates and detail: the old text; GP/REPORT.md section 5.
@@ -40,7 +40,7 @@ The clean text of each entry is in `clean.txt` and `proposals.apply`, word for w
 **Sources:**
 - Title and sentences 1 to 3: GP/REPORT.md section 1, second point ("reads a type parameter `T` as strictly below its bound"); the old F-252 text.
 - The `h` example: GP/REPORT.md section 5, table row "`h[\T extends Number\](x: T, y: T)` beside `h(x: Number, y: Number)`": "refused, 'fails because their parameter lists have the same types'".
-- Row 759 sentence: the old F-252 text; ER/REPORT.md section 5, table row "mine: row 759".
+- R-759 sentence: the old F-252 text; ER/REPORT.md section 5, table row "mine: R-759".
 - Gates: the old F-252 text; TB/REPORT.md section 3's table.
 
 ## F-?2, new: the Return Type Rule at every instance
@@ -54,7 +54,7 @@ The clean text of each entry is in `clean.txt` and `proposals.apply`, word for w
 
 ## F-253
 
-**Meaning:** unchanged; the title widened to match the body. The old title named only a dotted call. The body also covered an inherited generic functional method, which is called as a function (row 765; TB/REPORT.md section 1). The new title says "a call of a generic method". Fix round: the trait's method environment is restored as the place where the bounds are read, and the dotted method's choice is said with its outcome, the inner one (MS/REPORT.md section 1, part B).
+**Meaning:** unchanged; the title widened to match the body. The old title named only a dotted call. The body also covered an inherited generic functional method, which is called as a function (R-765; TB/REPORT.md section 1). The new title says "a call of a generic method". Fix round: the trait's method environment is restored as the place where the bounds are read, and the dotted method's choice is said with its outcome, the inner one (MS/REPORT.md section 1, part B).
 
 **Sources:**
 - Title, sentences 1 and 2: the old text; MS/REPORT.md sections 1 and 2.
@@ -67,18 +67,18 @@ The clean text of each entry is in `clean.txt` and `proposals.apply`, word for w
 
 **Meaning:** unchanged. "Which pairs load is unchanged" compared the code with the code before the rung. TB/REPORT.md section 1 gives its basis: the new message is raised only for pairs that were refused before. The new sentence, "The message does not decide which pairs load", states that as a present property. Fix round: the reading's condition, the parameter check's refusal, is restored (`:530-531`), with the ordered pair's No Duplicates reading (`:538`). One item of the source's list of pairs not read is added: a pair that raises an error while its instances are read (TB/REPORT.md section 3).
 
-**Question for the curator** (it needs a run): row 416 stays in the list of valid pairs that walk refuses. Its own pair is plain and is still refused. Whether its generic form, F-155's `h` pair, still is refused is the same walk run as F-252's question.
+**Question for the curator** (it needs a run): R-416 stays in the list of valid pairs that walk refuses. Its own pair is plain and is still refused. Whether its generic form, F-155's `h` pair, still is refused is the same walk run as F-252's question.
 
 **Sources:**
 - Sentence 2 (which pairs are read): OF `validOnDeclaredDomains` (both own, or own beside a declaration that is not generic).
 - The three messages: TB/REPORT.md section 1, "The message"; OF `ruleFailure`.
-- "not found" sentence: the old text; rows 539, 550, 416 and 779, each a valid pair that walk refuses (their ledger cells).
+- "not found" sentence: the old text; R-539, R-550, R-416 and R-779, each a valid pair that walk refuses (their ledger cells).
 - Pairs not read: TB/REPORT.md section 3, last paragraphs; `XXXGenericOverload2` for the explicit instantiation.
 - Gates: the old text.
 
 ## F-258
 
-**Meaning:** unchanged, with two corrections the assessment asked for. The 691-meet count is now bounded to its one measurement (ER/REPORT.md section 7, "An instrumented copy"). Row 787's pair is now named by its shape: it excludes only when read whole, and its bounds do not exclude (row 787's cell). Fix round: the generic constructor is excepted from walk's reading, since `domainsExcludeTogether` takes only generic functions (`:937-940`; `GenericConstructor.java:33`). F-252's definition would otherwise have widened it. Each row's class is given.
+**Meaning:** unchanged, with two corrections the assessment asked for. The 691-meet count is now bounded to its one measurement (ER/REPORT.md section 7, "An instrumented copy"). R-787's pair is now named by its shape: it excludes only when read whole, and its bounds do not exclude (R-787's cell). Fix round: the generic constructor is excepted from walk's reading, since `domainsExcludeTogether` takes only generic functions (`:937-940`; `GenericConstructor.java:33`). F-252's definition would otherwise have widened it. Each row's class is given.
 
 **Sources:**
 - Title and sentences 1 and 2: the old text; ER/REPORT.md section 1.
@@ -86,7 +86,7 @@ The clean text of each entry is in `clean.txt` and `proposals.apply`, word for w
 - Sentences 4 and 5 (walk's limits): ER/REPORT.md section 1 ("Where clauses, varargs and parameter lists of different lengths are not read"); OF `excludesAtMeet`'s comment ("A comprises clause is not read").
 - Sentence 6 (the checker): ER/REPORT.md section 1, second point.
 - Sentence 7 (691): ER/REPORT.md section 7.
-- The three differences: rows 786, 787 and 788, their cells.
+- The three differences: R-786, R-787 and R-788, their cells.
 - Gates: the old text.
 
 ## F-259
@@ -116,9 +116,9 @@ The clean text of each entry is in `clean.txt` and `proposals.apply`, word for w
 
 **Sources:**
 - Title, sentences 1 and 2: `Library/FortressLibrary.fsi:1777-1800`.
-- Sentences 3 and 4 (the overload message, the uncatchable stop): `apl/mg/NOTES-swap.md`, the mismatch probe, the table and "The failure is terminal"; row 254.
+- Sentences 3 and 4 (the overload message, the uncatchable stop): `apl/mg/NOTES-swap.md`, the mismatch probe, the table and "The failure is terminal"; R-254.
 - Sentence 5 (`pick`): the same section, case 7 and "The diagnostic is better".
-- Evidence sentence: row 254; the probe's case 1.
+- Evidence sentence: R-254; the probe's case 1.
 
 ## F-156
 
@@ -126,8 +126,8 @@ The clean text of each entry is in `clean.txt` and `proposals.apply`, word for w
 
 **Sources:**
 - Title: `run-c4/probes/vocabulary/REPORT.md`, "The short answer" and question 5; the assessment's grep of `Library/FortressLibrary.fsi`.
-- Plane sentence: the report's table, row 28 (`plane(t: Array3[…], p)`, a `PlaneView extends Matrix`).
-- Consequence sentence: question 5 and table rows 23, 26, 28, 35, 36 and 38.
+- Plane sentence: the report's table, R-28 (`plane(t: Array3[…], p)`, a `PlaneView extends Matrix`).
+- Consequence sentence: question 5 and table R-23, R-26, R-28, R-35, R-36 and R-38.
 
 ## F-?4, new: the comment's authorship
 
@@ -141,7 +141,7 @@ The clean text of each entry is in `clean.txt` and `proposals.apply`, word for w
 ## F-157
 
 **Meaning:** the two costs bounded to their measurements, with one correction. "The library's operators" are narrowed to the two that forward to `mul`, juxtaposition and `DOT` between matrices, as the probe names them. Fix round, two corrections:
-- The ratio at n = 64 is now the measured 58 to 63. Row 299 and the record said 54, which no measurement gives (`diag-override.md`, "Timings against row 299").
+- The ratio at n = 64 is now the measured 58 to 63. R-299 and the record said 54, which no measurement gives (`diag-override.md`, "Timings against R-299").
 - The idiom regains its condition, a view of a runtime shape, and its source, `reviews/c4-flatarrays-review.md` section 1, which the record accepted. The first round's question to the curator is withdrawn.
 
 The override is scoped to walk, where alone it was measured.
@@ -149,10 +149,10 @@ The override is scoped to walk, where alone it was measured.
 **Sources:**
 - Title: `reviews/c4-flatarrays-review.md` section 1 ("That is the language's own idiom for a runtime-shaped view"); `Library/FortressLibrary.fss:2943` (`TransposedMatrix`).
 - Sentences 1 and 2 (the override): `diag-override.md`, opening paragraph ("Interpreter path only") and "Result".
-- Sentences 3 to 5 (the costs): rows 298 and 299, their cells (162 against 32 ms, 64 × 16; both at `b176a4b79`); `diag-override.md`, "Timings against row 299" (63× in v07, 58× Time2 against Time1); the vocabulary report's question 3 (the row lift, `(out[i,:]).assign(f(m[i,:]))`).
+- Sentences 3 to 5 (the costs): R-298 and R-299, their cells (162 against 32 ms, 64 × 16; both at `b176a4b79`); `diag-override.md`, "Timings against R-299" (63× in v07, 58× Time2 against Time1); the vocabulary report's question 3 (the row lift, `(out[i,:]).assign(f(m[i,:]))`).
 
 ## Across the chunk
 
 - **Pointers to repoint after the apply.** F-238 points to F-252 for the Return Type Rule at every instance; that claim is now F-?2. F-83 points to F-259 for "`FlatString`'s api states its component's header", and F-245 to F-259 for "`FlatString`'s api pair"; F-259 no longer holds that line, and F-246 does. These entries are outside this chunk.
-- **One run decides three points.** A walk run of `h[\I\](a: Array[\RR64,I\])` beside `h[\J\](a: Array[\ZZ32,J\])` settles F-155, F-252's row 416 sentence, and row 416's place in F-257's list.
+- **One run decides three points.** A walk run of `h[\I\](a: Array[\RR64,I\])` beside `h[\J\](a: Array[\ZZ32,J\])` settles F-155, F-252's R-416 sentence, and R-416's place in F-257's list.
 - **Decision not taken: merge F-238 into F-252.** F-238 holds the declared-domain reading for the pairs whose exclusion walk withdrew, a subset of F-252's pairs. The alternatives: merge it now; or keep it, since it also holds the withdrawal rule that F-252 does not. F-238 is outside this chunk.

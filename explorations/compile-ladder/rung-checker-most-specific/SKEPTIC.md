@@ -43,7 +43,7 @@ The branch `top.forall(ofThisUnit)` of `head` (`ProjectFortress/src/com/sun/fort
       new compiled: 'SkTieGenExclMain.fss:5:39-41:' 'Ambiguous call to function f: of the declarations applicable to an argument of type X, none is more specific than every other: T->ZZ32; T->String.'
       walk old and new: 'PASS'
 
-The ground form (`SkTieExcl`, `SkTieExclMain`, the same without static parameters) compiles on both codes in both layouts: `tieType` types it by the intersection, as on the base. Fork K3 makes a tie that the rules leave a static error; `Specification/basic/overloading.tex`, "Overloading Resolution", chooses an arbitrary declaration at run time and says nothing of the static call; which side is right is the curator's question the worker already put, and this is new evidence for it. Not repaired: the specification does not settle it and the worker argues for the exception. Recorded (home 3): `compiler_tests/GenericTieInUnitFirstByPlace` (today's behaviour: twelve such pairs of the unit, each call taking the first declared) and the row 1136 in `record.md`; and `compiler_tests/XXXGenericTieImportedAmbiguous`, the error through an api, which no gated test reached before (the worker's census: "no program reaches the new error").
+The ground form (`SkTieExcl`, `SkTieExclMain`, the same without static parameters) compiles on both codes in both layouts: `tieType` types it by the intersection, as on the base. Fork K3 makes a tie that the rules leave a static error; `Specification/basic/overloading.tex`, "Overloading Resolution", chooses an arbitrary declaration at run time and says nothing of the static call; which side is right is the curator's question the worker already put, and this is new evidence for it. Not repaired: the specification does not settle it and the worker argues for the exception. Recorded (home 3): `compiler_tests/GenericTieInUnitFirstByPlace` (today's behaviour: twelve such pairs of the unit, each call taking the first declared) and the R-1136 in `record.md`; and `compiler_tests/XXXGenericTieImportedAmbiguous`, the error through an api, which no gated test reached before (the worker's census: "no program reaches the new error").
 
     echo "Expected failure: XXXGenericTieImportedAmbiguous.test is red on the base: its program compiles, so the harness reports 'Saw wrong failure. compile', ..."
     old-fortress.sh /home/user/fortress-wsuite .../old-caches-t2 junit .../XXXGenericTieImportedAmbiguous.test
@@ -56,9 +56,9 @@ The ground form (`SkTieExcl`, `SkTieExclMain`, the same without static parameter
 
 The first run of the api test echoed the wrong form ("'Expected failure or exception, saw none'"); the harness reported 'Saw wrong failure', which `tests-writing.md` gives for an `XXX` compile test whose program compiles; the call after echoed the right form, above. The first form of the unit test called each `f` under its return type's context, where the attempt with the context takes the `ZZ32` declaration alone, and passed on the base; the calls now bind `r = fK(x)` first, and the run above fails on the base.
 
-### 4.2 Row 879, which the change repairs, is not in the record
+### 4.2 R-879, which the change repairs, is not in the record
 
-Row 879 (CONTESTED): "the compiled checker reads `self` as `C[\X\] & X` in the signatures of a trait whose `comprises` clause lists its own type parameter ... Open: plain trait (P-146) or intersection." K1 answers it, and its probe's program changes:
+R-879 (CONTESTED): "the compiled checker reads `self` as `C[\X\] & X` in the signatures of a trait whose `comprises` clause lists its own type parameter ... Open: plain trait (P-146) or intersection." K1 answers it, and its probe's program changes:
 
     SelfCmpTieClause (explorations/perf-probes/self-type-idiom/REPORT.md, section 3.2)
       old compiled: 'the return type of ((PartOrd[\A\] & {A}), A)->Res @ SelfCmpTieClause.fss:7:3-8:1 should be a subtype of the' ... 'File SelfCmpTieClause.fss has 2 errors.'
@@ -73,9 +73,9 @@ Home 1: `compiler_tests/ComprisesOwnParameterNarrowedReturn` (`2fe64f262a`), the
 
 The link's JVM on the base gave the call's face of the same defect ('Function body has type Res'), the compile's the Return Type Rule's.
 
-### 4.3 Row 1047, which the change repairs, is not in the record
+### 4.3 R-1047, which the change repairs, is not in the record
 
-Row 1047 (NEGATIVE-BOUNDED): the static type of a call of an invalid set of `g[\T\](x: T): T` beside `g(x: Circle): String` depends on what the JVM compiled before. Its two programs from `explorations/compile-ladder/rung-return-rule-object/REPORT.md`, "Defects":
+R-1047 (NEGATIVE-BOUNDED): the static type of a call of an invalid set of `g[\T\](x: T): T` beside `g(x: Circle): String` depends on what the JVM compiled before. Its two programs from `explorations/compile-ladder/rung-return-rule-object/REPORT.md`, "Defects":
 
     old: fortress junit LeakB.test: 'Right-hand side has type String, but declared type is Circle.'
     old: fortress junit LeakA.test LeakB.test: 'the return type of Circle->String @ LeakB.fss:7:1-32 should be a subtype of the'
@@ -98,7 +98,7 @@ The first form bound each call at `String`, under which the base too took the pl
 
 - The new ambiguity message prints each declared arrow without its static parameters: 'T->ZZ32; T->String' names two declarations that differ only in their bounds (section 4.1's output).
 - `place` orders two files by their path's spelling, so between a library declaration and a program's own the order follows where the program lies; it is the same in every run of one layout, which K4 asks.
-- The failure-mode question: the change turns no loud failure into a quiet value. Row 1046's crash becomes the declared answer; row 528's stack overflow at `c = 0` becomes a static refusal; row 770's refusal moves from the overloading check to the export check. The one quiet choice is 4.1's, which the base made too, by the JVM's hashes.
+- The failure-mode question: the change turns no loud failure into a quiet value. R-1046's crash becomes the declared answer; R-528's stack overflow at `c = 0` becomes a static refusal; R-770's refusal moves from the overloading check to the export check. The one quiet choice is 4.1's, which the base made too, by the JVM's hashes.
 
 ## 5. The reserved points, one program each on both codes
 
@@ -116,17 +116,17 @@ All at `FORTRESS_THREADS=1`; the change has no mutable state, field or atomic bl
 | `SkSelfDotted` (dotted `g()`, `h(k)` in `Q` and `R`, called on `self`) | 'PASS' | 'PASS' | 'viaSelf  105', 'PASS' | the same |
 | `SkSelfTypedComprisesT` (`trait Mon[\T\] comprises T`, `Num`'s `twice` at `Num`) | 'PASS' | 'PASS' | 'Right-hand side has type Mon[\Num\], but declared type is Num.' | 'b  6  c  9', 'PASS' |
 | `SkGenericDotted` (six objects' generic dotted pairs on a `Box`; the specification's `describe`) | 'PASS' | 'PASS' | 'n  6', 'circle   circle   generic', 'PASS' | the same |
-| `SkCoverRunnableGeneric`, `...Right` (row 543's family with a generic declaration below `V` that may run) | 'PASS' | 'PASS' | 'Invalid overloading of choose' (row 546); the second 'Right-hand side has type LeftResult' | the same |
+| `SkCoverRunnableGeneric`, `...Right` (R-543's family with a generic declaration below `V` that may run) | 'PASS' | 'PASS' | 'Invalid overloading of choose' (R-546); the second 'Right-hand side has type LeftResult' | the same |
 | `SkCoverMain` with the api `SkCoverFam` (the same family through an api) | 'PASS' | 'PASS' | 'Invalid overloading of choose in API SkCoverFam' | the same |
 | `SkTieExcl`, `SkTieExclMain` (ground pair at excluding traits, one unit and through an api) | 'PASS' | 'PASS' | 'PASS' | 'PASS' |
 | `SkTieGenExcl`, `SkTieGenExclMain` | 'PASS' | 'PASS' | 'PASS', 'PASS' | 'PASS'; 'Ambiguous call to function f' (4.1) |
-| `SelfCmpTieClause` (row 879) | not run | not run | 2 errors (4.2) | 'PASS' |
+| `SelfCmpTieClause` (R-879) | not run | not run | 2 errors (4.2) | 'PASS' |
 
 In two JVM hash modes, `JAVA_FLAGS` with `-XX:+UnlockExperimentalVMOptions -XX:hashCode=0` and `=2`, private caches each: `GenericTiesDeclaredCompiled` old 'FAIL:  5 =/= 12' and 'FAIL:  0 =/= 12', new 'PASS' in both; `OverloadGenericObjectTwoParams` old 'V is not in the kind env [][][]' in both, new 'PASS'; `ComprisesSelfAbstractFunctionalMethodCall` 'PASS' on both codes in both modes; `SkSelfTwoArg` and `SkGenericDotted` as in the table.
 
 ## 7. Homes, the ledger and the sibling sites
 
-The worker's homes stand (REPORT.md, "Defects and their homes"). Mine: 4.1 home 3 (`GenericTieInUnitFirstByPlace`, 1136) with the error's own test `XXXGenericTieImportedAmbiguous`; 4.2 and 4.3 home 1. `ledger.py find` on "tie", "hash* order", "comprises self", "most specific" and `--cites` the three edited source files found rows 879 and 1047 beside the worker's; rows 1071 (a getter on `self`, the body's meet), 1113 (a getter's `min`), 391 (coercion) and 547, read and not run, I found no reason to think changed. The worker's four rewritten rows pass `ledger.py check --rows`; 1136 passes it but for its number cell.
+The worker's homes stand (REPORT.md, "Defects and their homes"). Mine: 4.1 home 3 (`GenericTieInUnitFirstByPlace`, 1136) with the error's own test `XXXGenericTieImportedAmbiguous`; 4.2 and 4.3 home 1. `ledger.py find` on "tie", "hash* order", "comprises self", "most specific" and `--cites` the three edited source files found R-879 and R-1047 beside the worker's; R-1071 (a getter on `self`, the body's meet), 1113 (a getter's `min`), 391 (coercion) and 547, read and not run, I found no reason to think changed. The worker's four rewritten rows pass `ledger.py check --rows`; 1136 passes it but for its number cell.
 
 The report's provenance lines open to what they claim (`REPAIR-gate.md:41-51`, `overloading.tex:353-372`, `var-ref.tex:53-54`, `FunctionalMethod.java:153-166` and `CodeGen.java:8255` at b5a758846d, `CoercionOracle.scala:85-88`). No new name competes with another in `ProjectFortress/compiler_tests/`, `ProjectFortress/tests/` or `ProjectFortress/src/com/sun/fortress/`.
 

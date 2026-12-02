@@ -1,12 +1,12 @@
-<!-- Probe brief for climb batch 21's preparation, 2026-10-22, about 23:50 UTC, at the curator's word to start the probes before the weekly reset: the walk values that walk's half of conditional extension (row 774) moves. -->
+<!-- Probe brief for climb batch 21's preparation, 2026-10-22, about 23:50 UTC, at the curator's word to start the probes before the weekly reset: the walk values that walk's half of conditional extension (R-774) moves. -->
 
 # Probe: what moves under walk when walk reads an `extends` entry's `where` clause
 
 ## The problem
 
-Under conditional extension, a trait or object extends a type under a `where` clause, and is that type only where the clause holds. The compiled checker reads it so. Walk does not: it reads such an entry as holding at every instance (gap-ledger row 774; walk's code skips the clause, `Constructor.boundsUnread` and its comment, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:725-737`). The library's `List` extends its lexicographic order only where its element type is totally ordered, so walk still gives a list of floats a `<` that the checker refuses.
+Under conditional extension, a trait or object extends a type under a `where` clause, and is that type only where the clause holds. The compiled checker reads it so. Walk does not: it reads such an entry as holding at every instance (gap-ledger R-774; walk's code skips the clause, `Constructor.boundsUnread` and its comment, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Constructor.java:725-737`). The library's `List` extends its lexicographic order only where its element type is totally ordered, so walk still gives a list of floats a `<` that the checker refuses.
 
-Climb batch 20 held row 774's fix until a probe measures the walk values that the fix moves (`explorations/coordinator/CLIMB-BATCH-20.md`, section 4, fork 19).
+Climb batch 20 held R-774's fix until a probe measures the walk values that the fix moves (`explorations/coordinator/CLIMB-BATCH-20.md`, section 4, fork 19).
 
 ## What to measure
 
@@ -17,7 +17,7 @@ Climb batch 20 held row 774's fix until a probe measures the walk values that th
 
 ## What is on record
 
-- `explorations/coordinator/tools/facts-extract.sh 'F-255' 'P-151' 'P-154'` prints the entries this probe needs; read rows 773 and 774 with the queries of the `fortress-repo` skill's records part.
+- `explorations/coordinator/tools/facts-extract.sh 'F-255' 'P-151' 'P-154'` prints the entries this probe needs; read R-773 and R-774 with the queries of the `fortress-repo` skill's records part.
 - The compiled checker's half: `explorations/compile-ladder/rung-checker-conditional-extension/REPORT.md`.
 - Take climb batch 20's gate as passing; do not run the suites on the unchanged tree.
 

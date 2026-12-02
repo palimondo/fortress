@@ -1,7 +1,7 @@
 component FunctionalMethodMeetProvided
 export Executable
 
-(* A type that provides two overlapping functional methods of one name provides a declaration on their meet, or declarations below both that cover it, so the program loads and each call runs its most specific declaration, as do two such methods that no type provides both of (row 544). *)
+(* A type that provides two overlapping functional methods of one name provides a declaration on their meet, or declarations below both that cover it, so the program loads and each call runs its most specific declaration, as do two such methods that no type provides both of (R-544). *)
 
 trait S
   tag(self): ZZ32 = 1

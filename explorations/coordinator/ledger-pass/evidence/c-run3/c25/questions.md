@@ -1,6 +1,6 @@
 # c25: questions for the prober
 
-## Row 77: does the compiled checker still refuse a method call on a closed trait whose method is declared only in the listed types?
+## R-77: does the compiled checker still refuse a method call on a closed trait whose method is declared only in the listed types?
 
 The checker's handling of self types, where clauses and `comprises` clauses changed after the row was written (1c32ccffd, 64fa505c4, 396e4ed8d, 24db899fa), and the row's probe was never re-run.
 
@@ -30,7 +30,7 @@ Command, from the main tree, with the program in a scratch folder D: `cd Project
 - Another refusal: rewrite the claim with the new message.
 - Walk's answer goes into the notes either way (the row names only the compiled path).
 
-## Row 78: does the compiled checker still refuse `tsum(t)` with `t: Tree` and overloads only for `Leaf` and `Node`?
+## R-78: does the compiled checker still refuse `tsum(t)` with `t: Tree` and overloads only for `Leaf` and `Node`?
 
 Program `p10.fss` (from `git show c69cb2064^:explorations/compiler-probes/p10.fss`), compiled path:
 
@@ -52,10 +52,10 @@ end
 Command: `cd ProjectFortress && ../bin/fortress compile D/p10.fss && ../bin/fortress run p10`; also `bin/fortress D/p10.fss`.
 
 - `Leaf->RR64 is not applicable to an argument of type Tree.`: holds; rewrite the probe sentence to `in the parent of c69cb2064`.
-- Prints `p10 3.0`: close as for row 77.
+- Prints `p10 3.0`: close as for R-77.
 - Another message: rewrite the claim with it.
 
-## Row 83 (CONTESTED): does a `nat`-generic function declared in an API's own signature mis-unify on its second instantiation?
+## R-83 (CONTESTED): does a `nat`-generic function declared in an API's own signature mis-unify on its second instantiation?
 
 The row says the one untested case is a `nat` static parameter in the API's own signatures. Three files in a scratch folder D, under walk:
 
@@ -91,7 +91,7 @@ end
 
 Command: `cd D && /home/user/fortress/bin/fortress UseNatApi.fss`. Then the compiled path: `cd /home/user/fortress/ProjectFortress && ../bin/fortress compile D/UseNatApi.fss && ../bin/fortress run UseNatApi`.
 
-- Prints `first 3.0`, `second 10.0`, `first again 3.0` on walk: the last untested case does not reproduce; the row becomes `RETIRED` (a source's claim not reproduced in any form tried), class `—`, reproducer the probe's path once committed, notes naming the three cases tried (rows 132, 151 and this one). That status change is the curator's, as for any `CONTESTED` row: put it to the curator with this run.
+- Prints `first 3.0`, `second 10.0`, `first again 3.0` on walk: the last untested case does not reproduce; the row becomes `RETIRED` (a source's claim not reproduced in any form tried), class `—`, reproducer the probe's path once committed, notes naming the three cases tried (R-132, R-151 and this one). That status change is the curator's, as for any `CONTESTED` row: put it to the curator with this run.
 - A wrong sum or a dispatch failure on the second or third call: the row becomes `NEGATIVE-VERIFIED`, implementation gap (walk), with this program as its probe, its output in the notes.
 - A load or parse error of the api unrelated to `nat`: fix the program, not the row.
 - The compiled run's result goes in the notes either way. Until one of these, the row keeps its line, except that its path `explorations/run-c/probes/api/` should read "in the parent of `4ebf80aec`".

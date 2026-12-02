@@ -8,13 +8,13 @@ The diff against the current part touches five places: `:48`, `:62`, `:89` (now 
 
 ### 1. The departures pointer leads to parts that do not hold the departures, and that contradict edit 1
 
-**Source.** The admission sends each path departure of edits 1 and 2 to the area parts. F-74's row says "row 962 to `interpreter.md`'s departures", and F-140's row says "the departures to `interpreter.md` and `compiler.md`". Its "Elsewhere" list gives the open walk rows "958, 960, 962, 966, 967, 968" and the compiled rows "957, 961, 962 (contested), 963, 964 and 965". F-342 says "a numeral outside a bounded number type's range, or rounding to an infinity, is a static error", and row 967 (NEGATIVE-VERIFIED) says "under walk a numeral that rounds to an infinity at a typed place of `RR32` or `RR64` converts to `Infinity` with no error".
+**Source.** The admission sends each path departure of edits 1 and 2 to the area parts. F-74's row says "R-962 to `interpreter.md`'s departures", and F-140's row says "the departures to `interpreter.md` and `compiler.md`". Its "Elsewhere" list gives the open walk rows "958, 960, 962, 966, 967, 968" and the compiled rows "957, 961, 962 (contested), 963, 964 and 965". F-342 says "a numeral outside a bounded number type's range, or rounding to an infinity, is a static error", and R-967 (NEGATIVE-VERIFIED) says "under walk a numeral that rounds to an infinity at a typed place of `RR32` or `RR64` converts to `Infinity` with no error".
 
-**New text.** `:91`: "`interpreter.md` and `compiler.md` give each path's departures from these rules, with their rows." `:89`: "A numeral outside the type's range is refused: by the checker statically, by walk when it runs." Also `:89`: "A `nat` or `int` parameter used as a value is a `ZZ32`". This is stated for both paths, and row 962 is the exception under walk.
+**New text.** `:91`: "`interpreter.md` and `compiler.md` give each path's departures from these rules, with their rows." `:89`: "A numeral outside the type's range is refused: by the checker statically, by walk when it runs." Also `:89`: "A `nat` or `int` parameter used as a value is a `ZZ32`". This is stated for both paths, and R-962 is the exception under walk.
 
-**The destination.** `interpreter.md` and `compiler.md` cite none of the rows 387, 506, 527, 957, 958, 960, 961, 962, 963, 964, 965, 966, 967 or 968 (grep of both files). `interpreter.md:18-25`, the place the pointer reaches, still lists only closed rows. For example, `:21` reads "Walk refuses `q: QQ = 0.5`, and answers `false` to `1/2 = 0.5` (ledger row 944)". `:25` reads "walk computes arithmetic on numerals, as `3 + 4`, at `ZZ32`, where the checker types it `IntLiteral`". `compiler.md:106` still reads "Each evaluation of a string literal makes a new string object, so `"ab" SEQV "ab"` is `false` (ledger row 945). A test of it asserts `true`, as an `XXX` test."
+**The destination.** `interpreter.md` and `compiler.md` cite none of the R-387, R-506, R-527, R-957, R-958, R-960, R-961, R-962, R-963, R-964, R-965, R-966, R-967 or R-968 (grep of both files). `interpreter.md:18-25`, the place the pointer reaches, still lists only closed rows. For example, `:21` reads "Walk refuses `q: QQ = 0.5`, and answers `false` to `1/2 = 0.5` (ledger R-944)". `:25` reads "walk computes arithmetic on numerals, as `3 + 4`, at `ZZ32`, where the checker types it `IntLiteral`". `compiler.md:106` still reads "Each evaluation of a string literal makes a new string object, so `"ab" SEQV "ab"` is `false` (ledger R-945). A test of it asserts `true`, as an `XXX` test."
 
-**Consequence.** Edit 1 tells a walk worker that an out-of-range numeral is refused. That worker meets `wide: RR32 = 340282356779733661637539395458142568448` printing `Infinity` (row 967), a `nat` size of 2^31 read as a `ZZ64` (row 962), or `u =/= 0` answering `true` for a zero `NN32` (row 966). The pointer then leads to bullets that state the opposite of edit 1, and that ask for `XXX` tests of behaviour that is fixed. The worker either writes expected-failure tests for closed rows or records the open rows a second time. The orientation is correct only once `interpreter.md:18-25` and `compiler.md:106` are rewritten as the admission's "Elsewhere" asks. Install them in the same change, or keep the old pointer's form until then.
+**Consequence.** Edit 1 tells a walk worker that an out-of-range numeral is refused. That worker meets `wide: RR32 = 340282356779733661637539395458142568448` printing `Infinity` (R-967), a `nat` size of 2^31 read as a `ZZ64` (R-962), or `u =/= 0` answering `true` for a zero `NN32` (R-966). The pointer then leads to bullets that state the opposite of edit 1, and that ask for `XXX` tests of behaviour that is fixed. The worker either writes expected-failure tests for closed rows or records the open rows a second time. The orientation is correct only once `interpreter.md:18-25` and `compiler.md:106` are rewritten as the admission's "Elsewhere" asks. Install them in the same change, or keep the old pointer's form until then.
 
 ### 2. The fold's result loses the quotient default, and a comparison's result is not a numeral
 
@@ -74,20 +74,20 @@ The diff against the current part touches five places: `:48`, `:62`, `:89` (now 
 
 ### 9. Two folded rows name destinations that do not hold them
 
-**Source.** F-128's row: "row 387 stays in `interpreter.md`". F-128: "Not converted, as measured: a value other than a numeral at a declared return (row 387; a numeral converts there, F-341)". F-73's row: "`compiler.md` for row 506".
+**Source.** F-128's row: "R-387 stays in `interpreter.md`". F-128: "Not converted, as measured: a value other than a numeral at a declared return (R-387; a numeral converts there, F-341)". F-73's row: "`compiler.md` for R-506".
 
-**New text and destination.** `:89` lists "a declared return type" among the places where a numeral converts. `:95` is unchanged: "Walk converts at a call, a typed binding and an assignment". Neither `interpreter.md` nor `compiler.md` cites row 387 or row 506 (grep), and the old part did not either.
+**New text and destination.** `:89` lists "a declared return type" among the places where a numeral converts. `:95` is unchanged: "Walk converts at a call, a typed binding and an assignment". Neither `interpreter.md` nor `compiler.md` cites R-387 or R-506 (grep), and the old part did not either.
 
-**Consequence.** A walk worker can generalize edit 1's "declared return type" to other values, and expect `f(): ZZ64 = z32` to convert under walk. Row 387 says it does not. This is a small risk, but the place the table names for the caveat is empty.
+**Consequence.** A walk worker can generalize edit 1's "declared return type" to other values, and expect `f(): ZZ64 = z32` to convert under walk. R-387 says it does not. This is a small risk, but the place the table names for the caveat is empty.
 
 ## Not failures
 
 These were checked and found kept:
 
 - Edit 3, at `:48`, matches F-278 ("a numeral at `Index` takes its default, a `ZZ32`, on both paths"), with no P-entry, as the admission asks.
-- Edit 4 deletes the row 943 and 945 sentence. Its example `p + p` from `p: RR64 = 0.25` agrees with F-326 and with `tests/StrictEquivalenceRuleWalk.fss:26-32`.
+- Edit 4 deletes the R-943 and R-945 sentence. Its example `p + p` from `p: RR64 = 0.25` agrees with F-326 and with `tests/StrictEquivalenceRuleWalk.fss:26-32`.
 - The `IntLiteral` rename at `:99` matches P-165.
-- Row 20 is dropped at `:112`, as F-228 asks.
+- R-20 is dropped at `:112`, as F-228 asks.
 - These parts of P-173, F-341, F-342 and F-79 are kept:
   - the numeral types and their place under `Number`;
   - the prelude's names;
@@ -125,4 +125,4 @@ Install the orientation together with their corrections.
 - the 11 rows folded into the edits: F-57, F-74, F-131, F-140, F-73, F-229, F-326, F-128, P-76, P-172 and P-165;
 - F-228's citation-only edit.
 
-Four rows that were not admitted were read only as far as the new pointer at `:91` relies on them: F-340, F-346, F-262, and row 962 by way of F-74 and F-140. There are 9 failures. Failure 1 blocks installing the part alone. Failures 2 to 4 change what a worker does. Failures 5 to 9 are minor.
+Four rows that were not admitted were read only as far as the new pointer at `:91` relies on them: F-340, F-346, F-262, and R-962 by way of F-74 and F-140. There are 9 failures. Failure 1 blocks installing the part alone. Failures 2 to 4 change what a worker does. Failures 5 to 9 are minor.

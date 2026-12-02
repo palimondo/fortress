@@ -32,7 +32,7 @@ Plain: "Later" cannot be shown for this draft. Ground: git. Elsewhere: no.
 **P-12**, walk runs the checker. At issue: "walk runs the checker on its programs"
 Reports: "walk has no case for `CoercionInvocation` …; and F-290's 624 errors stand between the checker and the components walk's programs import" (tenet 9).
 Plain: Bigger than stated: Scala checker on under walk, inserted coercions read, components cleared; unmeasured.
-Ground: code reading (`StaticChecker.java:228-229`), F-290. Elsewhere: F-9, row 833 (0d2206c5f); the entry: no.
+Ground: code reading (`StaticChecker.java:228-229`), F-290. Elsewhere: F-9, R-833 (0d2206c5f); the entry: no.
 
 **P-17**, unboxed doubles. At issue: "cannot box its numbers"
 Reports: "they do not cite `objects.tex:38` or `binary.tex:76-82`, which are the [language] grounds" (tenet 7).

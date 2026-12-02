@@ -43,7 +43,7 @@
 **What it does.**
 - Your fork runs the generic at `ZZ64`, with either kind of bound. So it reaches the library's usual generics.
 - Answer 8 becomes a special case of it, not a second rule.
-- The rule itself never turns a call the chapter's order resolves into an error. One planned call does become an error through another rule: rung R's size refusal meets row 79's `ee(5)`.
+- The rule itself never turns a call the chapter's order resolves into an error. One planned call does become an error through another rule: rung R's size refusal meets R-79's `ee(5)`.
 - Every example the coercion chapter prints gets the same answer as today.
 - It is your idea of 13:51 UTC in a sound form, and it is close to C#'s rule.
 
@@ -53,7 +53,7 @@
 - Two gated tests from rung C and one planned rung Q assertion pin the old order and would be restated.
 - Walk still differs from the compiled path where declared types are abstract, such as inside a generic function's body.
 - A probe of both paths over the tests, demos and microGPT, as probe K did, before any batch.
-- The checker needs an ambiguity check it lacks today. The numeral's default and row 484 already call for one.
+- The checker needs an ambiguity check it lacks today. The numeral's default and R-484 already call for one.
 
 **Found on the way, for rung Q whatever you choose.** After the numeral switch, a numeral is a `Number` but not a `ZZ32`. Under the present order, `x = 0` for a `ZZ32` `x` then runs `Number`'s own `=` (rung F's), whose helper has no case for a numeral. By reading, it would answer wrongly. Probe Q should check it.
 
@@ -99,8 +99,8 @@
 - **Numerals on the compiled path** (its numeral is already the sibling `IntLiteral`): under the rule `op(1, w)` runs the plain arm; `op(1, 2)` the generic at `IntLiteral` (`O2Num`).
 - **The compiled dispatcher.** The call site keeps the static winner and the statically applicable candidates more specific than it whose static parameters the winner's arguments fix (`STypesUtil.scala:1101-1130`). A converted call then dispatches again: the generic chosen at `ZZ64` beside `op(ZZ64, ZZ64)` runs the plain arm (`O2Z64`, rule). The same pair on the stock build dies, "Overloading instanceof match failure" (not on record; `option-2-soundness.md` section 7).
 - **What the stamped `ZZ64` copy costs**: one static load, one conversion, one interface call, no run-time test, nothing unboxed (`option-2-soundness.md` section 6).
-- **The plain analogue on the compiled path** (ledger row 390): `p(x: Wide)`, `p(x: Any)` and a `Narrow` argument die with `NoSuchMethodError`; walk prints `p(Any)`.
-- **Row 484** (`b MAX 1` for a `ZZ64` `b`): walk stops, "Ambiguous coercion"; the checker has no ambiguity check and takes the head of its sorted list (`before-n-questions.md` B.1, B.3; `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:460-463`).
+- **The plain analogue on the compiled path** (ledger R-390): `p(x: Wide)`, `p(x: Any)` and a `Narrow` argument die with `NoSuchMethodError`; walk prints `p(Any)`.
+- **R-484** (`b MAX 1` for a `ZZ64` `b`): walk stops, "Ambiguous coercion"; the checker has no ambiguity check and takes the head of its sorted list (`before-n-questions.md` B.1, B.3; `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:460-463`).
 - **Reach**: no test, demo or microGPT call reaches the fork (`PROBE-K.md:11`, `:17`).
 
 ## 3. What the specification says, under every spelling (read)
@@ -136,7 +136,7 @@ The fork is place 1 feeding back into place 2 (my reading). Option 1 lets the in
 - **The numeral switch meets it** (by reading, for probe Q). The switch's library makes `object IntLiteral extends { Number }` (`explorations/compile-ladder/plan-6.5/probes/numeral/numeral-lib-A0.patch:144`). Under order C, `x = 0` with `x: ZZ32` then has `Number`'s `=` and the `Any` one fitting without conversion, and `ZZ32`'s own `=` only with it. So `Number`'s `=` runs, and `exactValue` of an `IntLiteral` falls to `Ratio(0, 0)`: a wrong answer. Neither the A0 patch nor `distance-triage/variants.py` touches `exactValue` (grep). Under the rule of my reading, concretely typed code reaches `ZZ32`'s own `=`. Inside a generic body, whose static type is a type parameter with no coercions, the compiled path reaches `Number`'s `=` under every rule. So `exactValue` needs an `IntLiteral` case in rung Q whatever is decided here.
 - **The compiler library** declares no `=` on `Number` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:96`); its `IntLiteral` declares its own `=` (`:390`, `:412`).
 - **Generic beside plain**: no library family has a generic arm bounded by a number type beside a plain arm over `Number` or `Any` (`before-n-questions.md` A.3).
-- **Row 484's family**: the library's device is a per-type arm, on `QQ` and `RR64` in the one library and on every number type in the compiler library (`before-n-questions.md` B.2).
+- **R-484's family**: the library's device is a per-type arm, on `QQ` and `RR64` in the one library and on every number type in the compiler library (`before-n-questions.md` B.2).
 
 ## 6. What the peers do, each with its global consequence
 
@@ -204,7 +204,7 @@ The fork is place 1 feeding back into place 2 (my reading). Option 1 lets the in
 
 ## 9. The ways
 
-Each way lists what it does, what it touches in the specification, the checker and walk, its cost, and its interactions with: answer 8's promotion; answer 9's rules (the return-type rule over every instance, the positional rule, walk choosing on declared domains, batch 7b's rung W); a numeral's own type and rung Q; row 388 (a conversion into a declared parameter of a generic); row 484; the Meet Rule; and the compiled dispatcher. "Measured" cites the capture; everything else is by reading.
+Each way lists what it does, what it touches in the specification, the checker and walk, its cost, and its interactions with: answer 8's promotion; answer 9's rules (the return-type rule over every instance, the positional rule, walk choosing on declared domains, batch 7b's rung W); a numeral's own type and rung Q; R-388 (a conversion into a declared parameter of a generic); R-484; the Meet Rule; and the compiled dispatcher. "Measured" cites the capture; everything else is by reading.
 
 ### Way 1. The plain arm: option 1, batch N as built
 
@@ -215,9 +215,9 @@ Each way lists what it does, what it touches in the specification, the checker a
 - **Interactions.**
   - Answer 8: applied only when no other arm fits unconverted.
   - Answer 9: against its text; rung W must not compare on declared domains.
-  - Numerals: `op(1, w)` runs the plain arm (`O2Num`, rule); row 79's `ee(5)` runs the `Any` arm, as rung Q's planned test says; `x = 0` meets `Number`'s `=` (section 5).
-  - Row 388: a generic reachable only by converting a declared parameter loses to any catch-all.
-  - Row 484: unchanged.
+  - Numerals: `op(1, w)` runs the plain arm (`O2Num`, rule); R-79's `ee(5)` runs the `Any` arm, as rung Q's planned test says; `x = 0` meets `Number`'s `=` (section 5).
+  - R-388: a generic reachable only by converting a declared parameter loses to any catch-all.
+  - R-484: unchanged.
   - Meet Rule: unchanged.
   - Dispatcher: unchanged.
 - **Soundness.** Applicability is no longer closed downward, so the specification's promise that the run-time choice is at least as specific fails. The arm splits between the paths for wider static types (measured, `O2Wide`). With return types `T` and `Any`, walk can return a value outside the static type (by reading, section 1).
@@ -233,8 +233,8 @@ Each way lists what it does, what it touches in the specification, the checker a
   - Answer 8: applies to the chosen generic.
   - Answer 9: exactly its order; the return-type rule over every instance makes the converted re-dispatch safe (`O2Z64`); the positional rule is untouched.
   - Numerals: `op(1, w)` runs the generic at `ZZ64`; `ee(5)` the `Any` arm; `x = 0` meets `Number`'s `=`.
-  - Row 388: a generic reachable only by converting a declared parameter loses to a catch-all.
-  - Row 484: unchanged.
+  - R-388: a generic reachable only by converting a declared parameter loses to a catch-all.
+  - R-484: unchanged.
   - Meet Rule: does its job (`O2Meet`).
   - Dispatcher: unchanged.
 - **Limit.** A generic whose bound names the type itself (`Integral[\T\]`, `Equality[\T\]`, `StandardTotalOrder[\T\]`) has no instance that holds a `ZZ32` and a `ZZ64` unconverted, so it enters the coercion phase and loses to a catch-all (measured, `O2FbAny`). Whether the fast arm runs depends on how the bound is written.
@@ -252,21 +252,21 @@ Each way lists what it does, what it touches in the specification, the checker a
 
 - **What.** The rule of my reading, stated in full below. In short: if one candidate's parameter type is `⪯` every other candidate's, it runs, converted; otherwise order C decides.
 - **Specification.** The coercion chapter's resolution section rewritten (`conversions-coercions.tex:470-553`), with the original kept in the S1 form; the static-resolution paragraph extended to say the converted call dispatches on the converted values; the inference chapter states answer 8 as this order on one declaration's instances; the proof appendix scoped: its lemma still covers the fallback. No example changes (section 3).
-- **Checker.** On top of rung I: gather the candidates of both attempts before ranking; drop `moreSpecificCandidate`'s coercion-first test (`STypesUtil.scala:1085-1095`) in favour of the check "is the head `⪯` every other", falling back to today's comparison when it is not; break a tie between equal instantiated types on declared domains (answer 9); add the ambiguity check `checkApplication` lacks (`Functionals.scala:463`), which Q1 and row 484 need anyway. Tens of Scala lines, by reading; not built.
+- **Checker.** On top of rung I: gather the candidates of both attempts before ranking; drop `moreSpecificCandidate`'s coercion-first test (`STypesUtil.scala:1085-1095`) in favour of the check "is the head `⪯` every other", falling back to today's comparison when it is not; break a tie between equal instantiated types on declared domains (answer 9); add the ambiguity check `checkApplication` lacks (`Functionals.scala:463`), which Q1 and R-484 need anyway. Tens of Scala lines, by reading; not built.
 - **Walk.** On top of rung K: compute the converted candidates even when a plain match exists, apply the same test, else today's two passes. Walk's coercion pass already ranks by the specification's relation (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Coercions.java:163-190`). An overloaded method caches nothing (FACTS, rung C), so the extra work is paid per method call; measured by the rung.
 - **Cost.**
   - A probe of both paths over the 422 interpreter tests, the demos, the compiler tests and the two microGPT checks, as probe K did, before a batch is briefed.
   - Two gated tests from rung C that pin order C, restated: `ProjectFortress/tests/CoercionOverloadRungC.fss:45` (`p(NarrowOf(1))` would print `p(Wide)`) and `compiler_tests/XXXCoercionAnyOverloadRungC.fss`.
-  - Rung Q's planned `ee(5)` assertion (row 79). By reading, the `ZZ32` arm becomes the most specific candidate and its size cannot be fixed, so rung R's refusal applies (answer 12): `ee(5)` is then refused like `ee(z)` for a `ZZ32` `z`.
+  - Rung Q's planned `ee(5)` assertion (R-79). By reading, the `ZZ32` arm becomes the most specific candidate and its size cannot be fixed, so rung R's refusal applies (answer 12): `ee(5)` is then refused like `ee(z)` for a `ZZ32` `z`.
   - One library line: `QQ`'s `=/=` removed (its body is the `Any` one's), or a `=/=` per type. Otherwise every integer `z1 =/= z2` converts both sides to `QQ` (section 5).
 - **Interactions.**
   - Answer 8: a corollary (section 1).
   - Answer 9: the return-type rule over every instance keeps the converted re-dispatch safe; the positional rule is untouched; walk's comparison on declared domains is used for ties and in the fallback.
   - Numerals: `op(1, w)` runs the generic at `ZZ64`; `x = 0` runs `ZZ32`'s own `=`; `gg(5, w)` runs the generic, converting the numeral at its declared `ZZ32` parameter (`O2Pos`). A numeral whose targets are incomparable (`ZZ32` and `NN32`) falls back to order C, so beside a catch-all it takes the catch-all; folding Q1's default into the order, as C# does for signed over unsigned, would give `ZZ32`.
-  - Row 388: a generic reachable only by converting a declared parameter beats a wider catch-all.
-  - Row 484: unchanged, since position 1 is incomparable (the inherited `self` is the trait); the library's per-type `MAX` settles it.
+  - R-388: a generic reachable only by converting a declared parameter beats a wider catch-all.
+  - R-484: unchanged, since position 1 is incomparable (the inherited `self` is the trait); the library's per-type `MAX` settles it.
   - Meet Rule: unchanged; it keeps the fallback's coercion phase unique.
-  - Dispatcher: unchanged mechanism. It sends calls to one of two generic arms where order C sent them to a plain arm (`two(z, z)`, `O2Excl`), so the code generator's defect for two generic arms must be fixed first, in batch 7b. Row 390's shape changes, since `p(Wide)` becomes the winner and `p(Any)` leaves the dispatch set; measured by the rung.
+  - Dispatcher: unchanged mechanism. It sends calls to one of two generic arms where order C sent them to a plain arm (`two(z, z)`, `O2Excl`), so the code generator's defect for two generic arms must be fixed first, in batch 7b. R-390's shape changes, since `p(Wide)` becomes the winner and `p(Any)` leaves the dispatch set; measured by the rung.
 - **Soundness.**
   - One answer: the first step's winner is unique, because `⪯` is antisymmetric; the fallback is the specification's order with its proof.
   - Type safety on the compiled path: the conversions are inserted statically and the call dispatches by subtyping, as the specification's coercion phase does.
@@ -282,7 +282,7 @@ Each way lists what it does, what it touches in the specification, the checker a
 ### Way 6. Argument-by-argument betterness (C#'s and C++'s exact form)
 
 - **What.** Compare conversions position by position, and count an incomparable position as neutral (C#), or rank conversion kinds per position (C++: an exact match, then a subtype, then a user conversion).
-- **Interactions.** Row 484: the C# form settles it, since position 2 (`ZZ64` against `QQ`) decides and position 1 is neutral. The fork: the C# form runs the generic at `ZZ64`; the C++ form makes it ambiguous (position 1 favours the unconverted `Any`, position 2 the generic).
+- **Interactions.** R-484: the C# form settles it, since position 2 (`ZZ64` against `QQ`) decides and position 1 is neutral. The fork: the C# form runs the generic at `ZZ64`; the C++ form makes it ambiguous (position 1 favours the unconverted `Any`, position 2 the generic).
 - **Cost.** A second relation beside the chapter's `⪯`, with its own non-transitivity; the proof redone.
 
 ### Way 7. Today's answer kept: no promotion when another arm fits unconverted
@@ -299,14 +299,14 @@ Each way lists what it does, what it touches in the specification, the checker a
 ### Way 9. Numeric promotion before resolution (Java's and C's rule for operators)
 
 - **What.** Before resolving an operator call whose number arguments differ in type, convert them to answer 8's common type, then resolve by order C.
-- **Interactions.** It settles `z = w` (then `ZZ64`'s `=`) and row 484 (`b MAX 1` and `w MAX z` then fit the inherited `MAX` at `ZZ64`).
+- **Interactions.** It settles `z = w` (then `ZZ64`'s `=`) and R-484 (`b MAX 1` and `w MAX z` then fit the inherited `MAX` at `ZZ64`).
 - **Cost.** It breaks a mixed-type operator arm whose second operand is narrower than the first: `QQ`'s `^(self, other: ZZ64)` (`FortressLibrary.fsi:422`), since `q ^ z` would convert `z` to `QQ`, which that arm does not take. It also converts the arguments of any mixed-type operator a program declares, such as `opr OPLUS(a: ZZ32, b: ZZ64)`, so that operator no longer fits its own exact call. And it is a rule for operators only, beside another for calls.
 
 ### Way 10. The library's and the program's own devices (under any way)
 
 - No catch-all beside a fast arm in performance code.
 - A catch-all that promotes and calls again, as Julia's do: `Number`'s `=` could convert to the narrowest common type instead of `QQ`.
-- Per-type arms: row 484's `MIN`, `MAX` and `MINMAX` (`before-n-questions.md` question B, option 1); a `=/=` per type.
+- Per-type arms: R-484's `MIN`, `MAX` and `MINMAX` (`before-n-questions.md` question B, option 1); a `=/=` per type.
 - The written static argument.
 - **Cost.** Library lines; no language change. It does not answer the language question; it composes with ways 1, 2 and 4.
 
@@ -358,7 +358,7 @@ Each way lists what it does, what it touches in the specification, the checker a
 **Conditions I would attach**, whichever way is taken:
 - The checker's missing ambiguity check at the call (`Functionals.scala:463`).
 - An `IntLiteral` case in `exactValue`, or `Number`'s `=` reshaped, in rung Q.
-- The per-type `MIN`, `MAX` and `MINMAX` for row 484 (question B, option 1), since no ordering rule here settles it.
+- The per-type `MIN`, `MAX` and `MINMAX` for R-484 (question B, option 1), since no ordering rule here settles it.
 - Under way 4: `QQ`'s `=/=` removed, the code generator's two-generic defect fixed before a call can reach two generic arms, and a probe of both paths before the batch.
 
 ## What a judge must still decide

@@ -21,8 +21,8 @@ Two points apply to all the entries:
 The coercion from `NN32` into `RR64` is not there yet. `Number`'s `=` turns the exact number into a float with `asFloat` before it compares it with a float. So `=` is not transitive: two different exact numbers can each equal the same float without equalling each other.
 
 **Conditions:** The tower is the one library's. The entry says nothing about the compiler's prelude. The `=` claim is about a mixed float/exact comparison. There are two known failures under walk:
-- a big operator with no static argument over a list of numerals, such as `SUM <|1, 2, 3|>`, is refused (row 432);
-- an empty `SUM` over an additive group that is not a number type dies (row 436; `library.md` says it ends in `CastError`).
+- a big operator with no static argument over a list of numerals, such as `SUM <|1, 2, 3|>`, is refused (R-432);
+- an empty `SUM` over an additive group that is not a number type dies (R-436; `library.md` says it ends in `CastError`).
 
 **Consequence:** A worker must not rely on subtyping between number types. A mixed-type operation goes through a coercion, and only where one is declared. `NN32` into `RR64` cannot be relied on yet. A worker should not use `=` between a float and an exact number where transitivity matters. Under walk, a big operator over a list of numerals needs a static argument.
 
@@ -31,7 +31,7 @@ The coercion from `NN32` into `RR64` is not there yet. `Number`'s `=` turns the 
 **Could not resolve:**
 - "The integer types and `RR64` convert by P-74's coercions": unclear wording. It does not say which pairs or which directions: integer types into `RR64`, among themselves, or both. The rule lives in P-74, which I cannot read. `library.md` says `ZZ32` and numerals go into `RR64` implicitly and `ZZ64` only through `asFloat`, but the entry neither states nor points to that limit. "The integer types" could also include or exclude `IntLiteral`.
 - "`NN32` into `RR64` waits (P-75)": unclear wording. "Waits" could mean the coercion is decided and still to build, or that it waits for the curator's decision.
-- "is refused (row 432)": unclear wording. It does not say whether walk refuses at load or fails at run time, or with what.
+- "is refused (R-432)": unclear wording. It does not say whether walk refuses at load or fails at run time, or with what.
 - "a bare big operator": "bare" presumably means "with no static argument written", by analogy with `library.md`'s `SUM[\ZZ32\]`, but the entry does not say so.
 - Walk gives a numeral "`ZZ32`, `ZZ64` or `ZZ`". The entry does not give the rule (by magnitude, I assume), and F-137 later says walk reads a numeral "as a `ZZ32`". The two read differently (see F-137).
 
@@ -45,9 +45,9 @@ The coercion from `NN32` into `RR64` is not there yet. `Number`'s `=` turns the 
 - the shifts `LSHIFT` and `RSHIFT` (F-125).
 
 **Conditions:** The fact holds under walk. On the compiled path, three things are open:
-- the prelude's ranges at the integer bounds (row 453);
-- `^` (rows 523 to 525);
-- `CHOOSE` (row 521).
+- the prelude's ranges at the integer bounds (R-453);
+- `^` (R-523, R-524, R-525);
+- `CHOOSE` (R-521).
 
 **Consequence:** Under walk, a worker can rely on overflow raising, and must use the wrapping operators, `narrow` or a shift where wrapping is meant. On the compiled path, the worker must not yet rely on it for `^`, `CHOOSE`, or ranges near the bounds.
 
@@ -67,13 +67,13 @@ The coercion from `NN32` into `RR64` is not there yet. `Number`'s `=` turns the 
 
 ## F-133 "The one library's scalar ranges are over `ZZ32` alone."
 
-**Established:** In the interpreter's (one) library, scalar ranges have `ZZ32` bounds only. A range whose bound is `ZZ32`'s minimum or maximum gives correct answers without overflow. On the compiled path, the compiler's library has no strided range (row 514), and its range `IN` and `=` always answer `false` (rows 479, 481). On the one library, the compiled checker gets a `case` wrong when:
+**Established:** In the interpreter's (one) library, scalar ranges have `ZZ32` bounds only. A range whose bound is `ZZ32`'s minimum or maximum gives correct answers without overflow. On the compiled path, the compiler's library has no strided range (R-514), and its range `IN` and `=` always answer `false` (R-479, R-481). On the one library, the compiled checker gets a `case` wrong when:
 - the `case` has no comparison operator;
 - the guard's type is a type variable bounded by a `Contains` type, or by a union of `Contains` types.
 
-There the checker uses `=` where the specification says to use ∈ (row 480).
+There the checker uses `=` where the specification says to use ∈ (R-480).
 
-**Conditions:** Correctness at the `ZZ32` bounds holds in the interpreter's library. One case is open under walk: a strided range whose elements all fit in `ZZ32` raises at construction when the difference of its bounds does not fit in `ZZ32` (row 522).
+**Conditions:** Correctness at the `ZZ32` bounds holds in the interpreter's library. One case is open under walk: a strided range whose elements all fit in `ZZ32` raises at construction when the difference of its bounds does not fit in `ZZ32` (R-522).
 
 **Consequence:**
 - A worker writes ranges over `ZZ32` only, and a wider counter as a `ZZ32` loop that widens its index (`library.md`).
@@ -120,11 +120,11 @@ There the checker uses `=` where the specification says to use ∈ (row 480).
 - the arm has the same number of static parameters as the dispatch method;
 - every static parameter of the dispatch method is a type, not a size or an `opr`.
 
-In other cases the call takes "the old path", and `opr` and `nat` arguments get no such passing (F-45). The arms' kinds are not checked. There is one defect (row 499, two `XXX` tests). Take an arm that is more specific than another but does not line up position by position with the dispatch method. Its test is made at the call's instantiation, so the less specific arm can run. The entry's example is `viaT[\T\](x: T) = f(x)`: called on a `Box`, it runs `f[\T\](x: T)`, not `f[\U\](x: Box[\U\])`. The checker accepts such arms when their return types agree. Two related defects remain, rows 495 and 496:
+In other cases the call takes "the old path", and `opr` and `nat` arguments get no such passing (F-45). The arms' kinds are not checked. There is one defect (R-499, two `XXX` tests). Take an arm that is more specific than another but does not line up position by position with the dispatch method. Its test is made at the call's instantiation, so the less specific arm can run. The entry's example is `viaT[\T\](x: T) = f(x)`: called on a `Box`, it runs `f[\T\](x: T)`, not `f[\U\](x: Box[\U\])`. The checker accepts such arms when their return types agree. Two related defects remain, R-495 and R-496:
 - generic dotted methods;
 - dispatch methods that are not templates.
 
-Both still die with `ClassCastException` when an arm names its static parameters differently from the dispatch method, or when it is dispatched at `ZZ32`, whose run-time name differs from its name in static code. For template dispatch methods, those two defects are fixed (rows 493, 494).
+Both still die with `ClassCastException` when an arm names its static parameters differently from the dispatch method, or when it is dispatched at `ZZ32`, whose run-time name differs from its name in static code. For template dispatch methods, those two defects are fixed (R-493, R-494).
 
 **Conditions:** The compiled path; template dispatch methods; arms with the same number of static parameters, all types. Not dotted methods, not dispatch methods that are not templates, and not size or `opr` static arguments.
 
@@ -151,13 +151,13 @@ Both still die with `ClassCastException` when an arm names its static parameters
 - their coercion targets;
 - the parameter's bounds.
 
-So `ZZ32` with `ZZ64` gives `ZZ64`, and `ZZ64` with `RR64` gives the declared bound. With no narrowest candidate, the parameter takes its bound. Walk starts from the arguments' run-time types. This is a default that waits for the curator's review (review-queue item 85). So when a static type is wider than the value, walk and the compiled path pick different instantiations (row 509).
+So `ZZ32` with `ZZ64` gives `ZZ64`, and `ZZ64` with `RR64` gives the declared bound. With no narrowest candidate, the parameter takes its bound. Walk starts from the arguments' run-time types. This is a default that waits for the curator's review (review-queue item 85). So when a static type is wider than the value, walk and the compiled path pick different instantiations (R-509).
 
 **Conditions:** Under walk. Lone type parameters. Several cases are "not reached":
-- a big operator with no static argument over a list of numerals (row 432);
-- a `nat` parameter used as a value at an `NN32` binding (row 486);
-- a static argument that appears only in the result type, at a typed binding (row 510);
-- varargs or tuple parameters over mixed widths (row 511);
+- a big operator with no static argument over a list of numerals (R-432);
+- a `nat` parameter used as a value at an `NN32` binding (R-486);
+- a static argument that appears only in the result type, at a typed binding (R-510);
+- varargs or tuple parameters over mixed widths (R-511);
 - by reasoning only, not measured: a numeral passed alone for a parameter whose bound `ZZ32` does not satisfy.
 
 **Consequence:** A worker can expect mixed-width calls to instantiate at the widening coercion's target under walk. The worker must not expect walk and the compiled path to agree where static and run-time types differ. The run-time-type rule may change after review.
@@ -182,12 +182,12 @@ So `ZZ32` with `ZZ64` gives `ZZ64`, and `ZZ64` with `RR64` gives the declared bo
 - 0 to 4294967295 for `nat`;
 - `ZZ32`'s range for `int`.
 
-It does so when the size is a literal or a constant folded from literals. Walk refuses such a size when it binds a static parameter to it. The compiled class loader does not check sizes it computes while instantiating a class. So with a size `k + 1`, `next[\4294967295\]()` answers 4294967296 (row 675; F-222). When a size is used as a value, walk gives it type `ZZ32` up to 2^31-1 and `ZZ64` above, with no wrap; the checker types it `IntLiteral`.
+It does so when the size is a literal or a constant folded from literals. Walk refuses such a size when it binds a static parameter to it. The compiled class loader does not check sizes it computes while instantiating a class. So with a size `k + 1`, `next[\4294967295\]()` answers 4294967296 (R-675; F-222). When a size is used as a value, walk gives it type `ZZ32` up to 2^31-1 and `ZZ64` above, with no wrap; the checker types it `IntLiteral`.
 
 **Conditions:**
 - The checker refuses only literal or literal-folded sizes, not sizes computed at instantiation.
 - Walk refuses at the binding.
-- One case is open under walk: an array whose static size is from 2^31 to 2^32-1 dies with a Java `NegativeArraySizeException`, not a Fortress error (row 527).
+- One case is open under walk: an array whose static size is from 2^31 to 2^32-1 dies with a Java `NegativeArraySizeException`, not a Fortress error (R-527).
 
 **Consequence:**
 - A worker must not rely on the compiled path to catch an out-of-range size computed from other sizes.
@@ -211,15 +211,15 @@ It does so when the size is a literal or a constant folded from literals. Walk r
 ## F-141 "Under `walk`, a type parameter that nothing at a call fixes takes its declared bound, and a lone one with no narrowest candidate takes its bound."
 
 **Established:** Under walk, a type parameter that no argument of a call constrains gets its declared bound. A lone parameter (the whole declared type of some argument, F-137) with no narrowest candidate also gets its bound. Some type parameters are bounded by the arguments only from above. This happens because the parameter types mention them only in the domain of a function parameter, as `T` in `g: T -> ZZ32`. Such a parameter gets the meet (greatest lower bound) of its declared bound and the arguments' upper bounds on it. A parameter whose bound names itself (F-bounded) stays open (F-143). A big operator's parameter, where no static argument is written, is fixed first by its value's declared type, or else by the join of its elements (F-228). Two rules are defaults recorded in the walk-instance rung's decision record:
-- **D3** (row 592; review-queue item 80): a parameter mentioned only in the bound of a fixed parameter takes the arguments' type, not its own bound;
+- **D3** (R-592; review-queue item 80): a parameter mentioned only in the bound of a fixed parameter takes the arguments' type, not its own bound;
 - **D5**: a lone parameter whose bound mentions a static parameter keeps the arguments' narrowest common supertype. Whether the specification solves such parameters jointly is review-queue item 4.
 
 Known defects, each with an `XXX` test:
-- two bounds walk cannot meet (row 591);
-- an upper-only bound that mentions another static parameter keeps `BottomType` (row 612);
-- two upper bounds from two function arguments that walk cannot meet fail the call (row 616);
-- an untyped function expression's result (row 587);
-- a generic declaration skipped at dispatch when its arguments have several minimal common supertypes (row 589), whose repair changes which declaration runs.
+- two bounds walk cannot meet (R-591);
+- an upper-only bound that mentions another static parameter keeps `BottomType` (R-612);
+- two upper bounds from two function arguments that walk cannot meet fail the call (R-616);
+- an untyped function expression's result (R-587);
+- a generic declaration skipped at dispatch when its arguments have several minimal common supertypes (R-589), whose repair changes which declaration runs.
 
 **Conditions:** Under walk. D3 and D5 may change after the curator's review. The listed defects are exceptions.
 
@@ -227,7 +227,7 @@ Known defects, each with an `XXX` test:
 - A worker can predict walk's instantiation in these cases.
 - The worker must expect the defects listed.
 - The worker should not build on D3 or D5 as settled.
-- A fix for row 589 changes dispatch results, so it needs care.
+- A fix for R-589 changes dispatch results, so it needs care.
 
 **Evidence:**
 - `tests/Infer*Walk.fss` gates the fact.
@@ -238,7 +238,7 @@ Known defects, each with an `XXX` test:
 - "at a clause form that writes no static argument": unclear wording. "Clause form" is not defined. I read it as the generator-clause form of a big operator (`SUM[i <- ...] e`), as opposed to a call on a list.
 - "a parameter that only a fixed parameter's bound mentions takes the arguments' type": unclear wording. Which arguments' type is not said: the arguments of the call, or the type argument found inside the fixed parameter's instantiation.
 - "keeps the arguments' narrowest common supertype": unclear wording. "Keeps" as against "takes" suggests a contrast with some other rule that is not given.
-- "an untyped function expression's result (row 587)": unclear wording. The defect itself is not stated, only its subject.
+- "an untyped function expression's result (R-587)": unclear wording. The defect itself is not stated, only its subject.
 - "keeps `BottomType`": partly clear. I take it as the skill's `Bottom`, so the parameter ends up as the empty type, but the skill spells it `Bottom`.
 
 ---
@@ -249,7 +249,7 @@ Known defects, each with an `XXX` test:
 - pairs whose parameter types mention a static parameter;
 - pairs provided by a supertype that mentions one.
 
-Symbolic operators are skipped, as the compiled checker skips them. Over them the library breaks the rule at five sites, such as `EmptyString`'s `||` (row 611).
+Symbolic operators are skipped, as the compiled checker skips them. Over them the library breaks the rule at five sites, such as `EmptyString`'s `||` (R-611).
 
 **Conditions:**
 - The check is made at load, under walk.

@@ -5,7 +5,7 @@
 - P-41: match. One door is open. The reader could not tell whether "each number has one descriptor" means one per value or one per number type. The ask he took (09:30:07Z, taken 09:44:10Z, 09-26) means one per value, the 3 of `Vec[\3\]`.
 - P-42: match. The reader's do-line already says "records" where the text says the callout "keeps" `Object`. The `functions` premise is the writer's open question 1, not a drift.
 - P-43: match, on the decision and on the new reason. The reason holds only if he takes the writer's question 1. The reader's doubts, whether the rule forces the flat tower and whether route C is closed, come from its lack of context: the route ask (14:36:56Z, 09-24) and P-95 answer them.
-- P-44: match. The entry gives no reason, and the reader says so. It also asks whether row 487's hole must be fixed. The ask he took (07:49:57Z, taken 08:52:27Z, 09-28) gives both answers.
+- P-44: match. The entry gives no reason, and the reader says so. It also asks whether R-487's hole must be fixed. The ask he took (07:49:57Z, taken 08:52:27Z, 09-28) gives both answers.
 - P-45: drift, small, from a kept sentence. "The library repairs its refused families with its own exclusions" narrows the "own techniques" he took (`excludes` clauses, marker traits, helpers chosen by a type test; 12:01:53Z, taken 12:08:32Z, 09-26), and the reader's do-line narrows with it. The reader also took walk's parity clause as the reason for answer 9 itself, since the entry gives no other.
 - P-46: match. The reader reads the `ZZ64` example as going against the title. The text never says that a generic arm fits on its declared domain, which the decision he took says in so many words (14:52:02Z, taken 19:06:50Z, 09-28). A tighten is recommended.
 - P-47: match. "The family answers at the promoted type" was hard to parse. The case he took is `b MAX 1` answering as `b + 1` does.
@@ -55,13 +55,13 @@ Times are UTC. "His" and "he" are the curator's. The reader noted that "he" has 
 
 ## P-44: `AnyIntegral`'s closure and the 2012 reading of `comprises`
 
-**The reader took away.** Keep `AnyIntegral comprises { ... }` with a `NOT YET` comment. Let the checker accept a generic child of a closed trait when every type it knows below the child is listed. Leave the clause's text and walk alone. Why: not stated. Its doubts: what is "the 2012 way"? Is row 487's hole accepted, or must it be fixed?
+**The reader took away.** Keep `AnyIntegral comprises { ... }` with a `NOT YET` comment. Let the checker accept a generic child of a closed trait when every type it knows below the child is listed. Leave the clause's text and walk alone. Why: not stated. Its doubts: what is "the 2012 way"? Is R-487's hole accepted, or must it be fixed?
 
 **What he decided.** He had already approved the closure, "We are writing not yet and ... whatever [the tracer] recommends, let's do that" (2026-09-21T17:08:18.165Z), to the coordinator's 17:01:34.623Z, "keep, with the comment". Later came "Option 1." (2026-09-28T08:52:27.340Z), after he had read the judgement's section (08:46:46.410Z). That answers the coordinator's 07:49:57.970Z: "Teach the checker the 2012 reading. A generic child of a closed trait is accepted when every type the checker sees under it is listed ... walk untouched ... It adds one ledger row for a gap that every option except the team's 2008 clause shares". The ask gave the reason: "By your decisions of 09-23 and 09-26, the 2012 texts weigh more, and by them the clause is right as written."
 
 **Verdict.** Match. Every clause of the reader's do-line is his option 1. The struck sentence (the three library changes) does not affect the takeaway. The missing Why is a gap in the kept text, not a drift: the title's "the 2012 way" names it, and P-26 holds the principle. The hole is recorded, not to be fixed now. F-72 says "parked for the curator", and that is the ask's "one ledger row".
 
-**Tighten (optional).** Add "Why: the 2012 texts are the team's later word (P-26)", and say that row 487 "records, and parks for him," the hole. Both come from the ask of 07:49:57Z (09-28), which he took at 08:52:27Z.
+**Tighten (optional).** Add "Why: the 2012 texts are the team's later word (P-26)", and say that R-487 "records, and parks for him," the hole. Both come from the ask of 07:49:57Z (09-28), which he took at 08:52:27Z.
 
 ## P-45: overloads may differ in their static parameters (answer 9)
 
@@ -70,7 +70,7 @@ Times are UTC. "His" and "he" are the curator's. The reader noted that "he" has 
 - **The checker.** Keep the three rules, check the Return Type Rule over every instance, and require positional agreement between two generic declarations in the more-specific relation.
 - **Walk.** It dispatches on declared domains, and its load check uses the checker's rules.
 - **The library.** "Fix the library's refused families with exclusions."
-- **Why.** "So that walk and the checker accept the same pairs (row 159)."
+- **Why.** "So that walk and the checker accept the same pairs (R-159)."
 
 Its doubts: the headline against the agreement rule (it presumed that only unrelated overloads may differ); "with no parameter pair required to exclude"; and "otherwise than what?".
 

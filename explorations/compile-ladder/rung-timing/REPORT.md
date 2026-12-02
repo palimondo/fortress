@@ -85,7 +85,7 @@ The alternatives, with what each costs. **(a)** Print the real milliseconds. **(
 
 ### 2. The stored time is not exported through `CompilerLibrary.fsi`
 
-The interpreter does not export its variable either (`FortressLibrary.fsi:2388-2394` lists `nanoTime`, `printTaskTrace`, `recordTime` and `printTime` and no variable), so this follows the precedent; but the brief names ledger row 320 as the reason, and the reason turned out to be sharper than the row records. Three probes, each a full rebuild of the three library components:
+The interpreter does not export its variable either (`FortressLibrary.fsi:2388-2394` lists `nanoTime`, `printTaskTrace`, `recordTime` and `printTime` and no variable), so this follows the precedent; but the brief names ledger R-320 as the reason, and the reason turned out to be sharper than the row records. Three probes, each a full rebuild of the three library components:
 
 `probes/export-variable.txt` — `__globalTimeInformation: RR64` in the api against `__globalTimeInformation: RR64 := 0.0` in the component is refused by the checker, "Unmatched declarations: {(__globalTimeInformation:RR64, due to different mutabilities)}", which is `source-code.tex:340-342` enforced.
 
@@ -95,7 +95,7 @@ The interpreter does not export its variable either (`FortressLibrary.fsi:2388-2
 
 So the export is possible to write and does not work, which settles the decision. The alternative — export it, so that a program could read the recorded time — buys nothing any caller needs and would put a name in the prelude's api that cannot be read.
 
-That third probe also earns an addition to row 320, below.
+That third probe also earns an addition to R-320, below.
 
 ### 3. The parameter type is `Any`, and the corpus requires it
 
@@ -133,13 +133,13 @@ After: `results.tsv`, `raw/` — `crc=0 rrc=0` for all three, compile output emp
 
 ## The ledger row this rung earns
 
-An addition to row 320, not a new row: it is the same defect — a top-level variable exported through an api does not link — in a second failure mode the row does not record, and row 320's closing sentence, "R1's change of the field's descriptor did not regress it", is true only of the shape the row probed.
+An addition to R-320, not a new row: it is the same defect — a top-level variable exported through an api does not link — in a second failure mode the row does not record, and R-320's closing sentence, "R1's change of the field's descriptor did not regress it", is true only of the shape the row probed.
 
-Measured (`probes/export-variable-3.txt`): when the api and the declaring component have the *same* name, which is every prelude api's case, `NamingCzar.jvmClassForToplevelDecl(id, packageAndClassName)` on the importing component's package name lands on the class that does exist, so the run gets past row 320's `NoClassDefFoundError` and dies one step later on the field: `NoSuchFieldError: Class fortress.CompilerLibrary$__globalTimeInformation does not have member field 'com.sun.fortress.compiler.runtimeValues.FRR64 ONLY'`.
+Measured (`probes/export-variable-3.txt`): when the api and the declaring component have the *same* name, which is every prelude api's case, `NamingCzar.jvmClassForToplevelDecl(id, packageAndClassName)` on the importing component's package name lands on the class that does exist, so the run gets past R-320's `NoClassDefFoundError` and dies one step later on the field: `NoSuchFieldError: Class fortress.CompilerLibrary$__globalTimeInformation does not have member field 'com.sun.fortress.compiler.runtimeValues.FRR64 ONLY'`.
 
 Derived from two code sites, both read in the tree. `CodeGen.generateVarDeclInnerClass:5872-5906` gives a *mutable* top-level variable's singleton field the descriptor `NamingCzar.descFortressMutableFValueInternal` — the cell — and an immutable one the declared type's descriptor (`:5878-5881`). `CodeGen.forVarRef`'s fresh-import path `:5953-5971` always builds a plain `VarCodeGen.StaticBinding` with `tyDesc = NamingCzar.jvmTypeDesc(ty, thisApi())` (`:5966-5970`) and never consults the imported declaration's mutability — unlike `addTopLevelVarBinding` twenty lines above it (`:5934-5951`, the branch at `:5945-5950`), which does branch on `lv.isMutable()` and picks `MutableStaticBinding`. So the reader asks for the declared type's descriptor and the emitted field has the cell's.
 
-The fix therefore has two parts, not one: the class name (row 320's half) and the descriptor, which needs the fresh-import path to know the imported declaration's mutability and to emit a `MutableStaticBinding` when it is mutable. That matters for the next batch, where row 320 is the named `.java` candidate and both target programs export a top-level variable from their api (`explorations/apl/mg/MicroGptApl.fsi:18`, `explorations/run-c4/src/MicroGptFlat.fsi:16`); a repair that fixes only the name would move the failure from one exception to the other.
+The fix therefore has two parts, not one: the class name (R-320's half) and the descriptor, which needs the fresh-import path to know the imported declaration's mutability and to emit a `MutableStaticBinding` when it is mutable. That matters for the next batch, where R-320 is the named `.java` candidate and both target programs export a top-level variable from their api (`explorations/apl/mg/MicroGptApl.fsi:18`, `explorations/run-c4/src/MicroGptFlat.fsi:16`); a repair that fixes only the name would move the failure from one exception to the other.
 
 This rung does not repair it: it is a codegen rung in `.java`, batch rule 3 gives this batch's one `.java` slot to rung F, and nothing this rung lands needs it.
 

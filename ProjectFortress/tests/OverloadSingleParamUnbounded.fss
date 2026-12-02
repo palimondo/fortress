@@ -1,7 +1,7 @@
 component OverloadSingleParamUnbounded
 export Executable
 
-(* A functional whose single parameter's type is a naked type parameter declared without an extends clause, whose bound Any is not written, may be overloaded, and each call runs its declaration (row 534). *)
+(* A functional whose single parameter's type is a naked type parameter declared without an extends clause, whose bound Any is not written, may be overloaded, and each call runs its declaration (R-534). *)
 
 f[\T\](x: T): ZZ32 = 1
 f(x: ZZ32, y: ZZ32): ZZ32 = 2

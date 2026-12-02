@@ -125,7 +125,7 @@ Not run: the gather runs the 52 team demos on the merged tree (fork 11), where t
 
 ## Defects and their homes
 
-- On the compiled path, a negated radix-point numeral at a typed binding of `RR32` is refused: `e: RR32 = -0.0` gives 'Right-hand side has type RR64, but declared type is RR32.', where `e: RR32 = 0.0` compiles. Home 3: deferred, the specification silent on a negated numeral's type at `RR32` beyond the coercion rules; it is the compiler prelude's (`FloatLiteral` declares no prefix `-`, `CompilerBuiltin.fsi:479`; `RR32` declares no `-` and no coercion from `RR64`), which the switch-over deletes, a sibling of row 529. Recorded as a note to row 529 (record.md); no gated test, since the program is refused at compile and the prelude goes at the switch-over. Not a defect of this rung's edit; the guard works around it.
+- On the compiled path, a negated radix-point numeral at a typed binding of `RR32` is refused: `e: RR32 = -0.0` gives 'Right-hand side has type RR64, but declared type is RR32.', where `e: RR32 = 0.0` compiles. Home 3: deferred, the specification silent on a negated numeral's type at `RR32` beyond the coercion rules; it is the compiler prelude's (`FloatLiteral` declares no prefix `-`, `CompilerBuiltin.fsi:479`; `RR32` declares no `-` and no coercion from `RR64`), which the switch-over deletes, a sibling of R-529. Recorded as a note to R-529 (record.md); no gated test, since the program is refused at compile and the prelude goes at the switch-over. Not a defect of this rung's edit; the guard works around it.
 - No defect of the five bindings was measured: their values are the glue classes' on both paths.
 
 ## How this run went

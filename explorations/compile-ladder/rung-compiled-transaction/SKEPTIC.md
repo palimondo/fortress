@@ -14,7 +14,7 @@ Verdict: **approved**. The six repairs are right as built, each test was seen fa
 4. **Precedent and sibling sites.** `visitTryCatchBlock` is called by the code generator at three sites (`CodeGen.java:1801`, `:2120`, `:5899`); the two that nest are repaired. `ForkJoinTask` on this JDK copies a joined task's exception through the constructor that takes a `Throwable`: my Java probe printed 'joined in the pool: same object false, names the transaction true, cause is the thrown one true'.
 5. **The tests.** Each exercises its defect; each citation names a file and a section. `AtomicNestedViewCompiled.fss` and `AtomicThrowRevertsCompiled.fss` carried two comment lines each: corrected to one.
 6. **My own programs**, below.
-7. **The three homes.** Rows 933, 934, 937, 888, 324, 949, 950 and row 466's sentence: home 1. The nested transaction's reads handed to its parent had no test: home 1 now, my test. row 984: the worker files it under home 3; `atomic.tex`, "Atomic Expressions", settles it ("an inner atomic expression is atomic with respect to evaluations which occur dynamically outside the inner atomic expression but dynamically inside an enclosing atomic"), so it is a home-2 defect for which no gated test can stay expected-red, since it showed in two of the worker's three runs; a row with reproducer `none` is what the skill leaves for that. It is not a regression: the base validated a read of an ancestor's write at the same moments. Walk's loss of a nested block's reads, which my programs measured: home 2, an `XXX` test and the row 985.
+7. **The three homes.** R-933, R-934, R-937, R-888, R-324, R-949, R-950 and R-466's sentence: home 1. The nested transaction's reads handed to its parent had no test: home 1 now, my test. R-984: the worker files it under home 3; `atomic.tex`, "Atomic Expressions", settles it ("an inner atomic expression is atomic with respect to evaluations which occur dynamically outside the inner atomic expression but dynamically inside an enclosing atomic"), so it is a home-2 defect for which no gated test can stay expected-red, since it showed in two of the worker's three runs; a row with reproducer `none` is what the skill leaves for that. It is not a regression: the base validated a read of an ancestor's write at the same moments. Walk's loss of a nested block's reads, which my programs measured: home 2, an `XXX` test and the R-985.
 8. **The ledger.** `ledger.py find --cites` on the edited files lists 324, 466, 933, 934, 937, 948, 949, 950, 640, 876 and 979; the rung closes or leaves each as record.md says. Nothing of walk's nested reads was on record (`ledger-find` on "walk atomic nested", "walk atomic lost", "nested transaction walk").
 9. **The report.** Its five provenance lines open on what they claim (`transactions.tex:15-19`, `try.tex:54-60`, `FortressTaskRunner.java:121-138`, `:165-170`, `Transaction.java:2`). No sentence of the specification is made false: none speaks of the compiled path. No whole suite is owed after an edit of the code generator and the runtime (the skill's `tests-running.md`, "When to run a whole suite"). The tables: none; the report's runs are those of the worker's head.
 10. **Competing names.** Each new test name has one `.fss`; no `XXXNestedAtomicAbortCompiled` or `XXXNestedTryInnerCatch` is left; `leaveTransaction`, `TXLeave`, `handOver`, `validateReads` and `throwOn` are declared once.
@@ -64,23 +64,23 @@ So the worker's change "found by reading, not measured" is measured: the base lo
    - Passing, on the head: `ONE_JVM=1 explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh skeptic-head ProjectFortress/compiler_tests AtomicNestedReadsKeptCompiled.test AtomicNestedViewCompiled.test AtomicThrowRevertsCompiled.test`: '. run ProjectFortress/compiler_tests/AtomicNestedReadsKeptCompiled (448ms) PASS', 'OK (6 tests)'; directly, 5 of 5 `PASS` at one thread and 5 of 5 at four.
    - The same commit adds `tests/XXXAtomicNestedReadsKeptWalk.fss`, home 2 for walk's defect. Through `harness-one.sh`, as it is: 'FAIL: x = 109 of 1100 after a nested block that wrote nothing, u = 103 of 1100 after a nested block that threw', ' Saw expected failure', 'OK (1 test)', and so in three more runs. Changed for one run so that the outer block reads `x` and `u` itself, then restored: 'PASS', ' Missing expected failure', 'Tests run: 1,  Failures: 1'. `ProjectFortress/tests/` is outside the section's list of files: a point to report.
    - And it leaves `AtomicNestedViewCompiled.fss` and `AtomicThrowRevertsCompiled.fss` one comment line each; both pass in the run above.
-2. **2a46d78ebc, a correction (report and record).** REPORT.md: the two sentences that said the nested reads were not measured and not tested. record.md: finding 8, the test in the FACTS entry's list, and the row 985 (linted with `ledger.py check --rows`: only its number fails).
+2. **2a46d78ebc, a correction (report and record).** REPORT.md: the two sentences that said the nested reads were not measured and not tested. record.md: finding 8, the test in the FACTS entry's list, and the R-985 (linted with `ledger.py check --rows`: only its number fails).
 
 No fix of mine changes Java or Scala, so no build and no suite followed.
 
 ## Where I differ from the worker's account
 
-- row 984's home, as said under check 7.
+- R-984's home, as said under check 7.
 - "Walk's transaction is the reference": for what a nested block's reads cost its outer block, walk is wrong and the compiled path is now right.
 - The report's decision 4 calls the specification silent on handing a nested block's reads outward. On the mechanism it is; on the result it is not: the outer block's read and write of `x` must be one step, and my test asserts that.
 
 ## For the curator
 
-- The worker's two questions stand: row 984, and a nested block whose reads no longer hold as an exception leaves it, which starts again.
-- row 985: walk loses the updates of other blocks where an outer block assigns from what its nested block read. It is a defect of walk on a path this rung may not touch.
+- The worker's two questions stand: R-984, and a nested block whose reads no longer hold as an exception leaves it, which starts again.
+- R-985: walk loses the updates of other blocks where an outer block assigns from what its nested block read. It is a defect of walk on a path this rung may not touch.
 
 ## For the gather
 
-- row 985 goes into section 11 with `ledger.py add`; its line is in record.md.
+- R-985 goes into section 11 with `ledger.py add`; its line is in record.md.
 - `AtomicNestedReadsKeptCompiled` is a test of a race, as the rung's others are: the batch's list of the gate's atomic runs does not name it.
 - `.claude/skills/fortress-repo/references/compiler.md:106` still says the outer `try` is matched first.

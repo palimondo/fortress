@@ -91,15 +91,15 @@ Checks per iteration, read from `javap -c` of the compiled jars (`run.sh` prints
 - JDK: OpenJDK Runtime Environment, build 25.0.4.1+1-1-24.04.4-Ubuntu.
 - `FORTRESS_THREADS=1`. `JAVA_FLAGS`: `-Xmx4g -Xss64m`.
 
-## 4. Against the earlier readings, and what row 302's fix changed
+## 4. Against the earlier readings, and what R-302's fix changed
 
 - **The boxing probe.** `perf-probes/boxing/REPORT.md` § 2 charged this scalar loop's two checks 3.13 s of 9.34 s, in a Java model. That is about 156 ns per iteration, 34 % of the loop.
   - Today the same loop, compiled from Fortress, pays 1.75 ns per iteration for them: 9 % of the loop. In the first timed loop it pays 2.39 ns, 6 %.
   - So the cost per check fell from about 78 ns to about 1 ns.
-- **Row 302's fix.** The fix (`53362cb88`; FACTS, "The eager debug string of `BaseTask.inATransaction()` is fixed") made the check read the `debug` flag before it builds its message. Before the fix, the message was built on every call.
+- **R-302's fix.** The fix (`53362cb88`; FACTS, "The eager debug string of `BaseTask.inATransaction()` is fixed") made the check read the `debug` flag before it builds its message. Before the fix, the message was built on every call.
   - `explorations/compile-ladder/rung0/REPORT.md`, "The four timings", measured that fix on `bench1h`.
   - What the fix left is the body listed in § 2. In the hot loops the JIT inlines that body: `-XX:+PrintInlining` shows `inATransaction (59 bytes) inline (hot)` there.
-- **The size-cost note.** `perf-probes/nat/size-cost.md` § 3 found about 31 ns per element in the sized sum, with six checks per iteration in its loop, and did not split that time. It was measured on 2026-09-24, after row 302's fix.
+- **The size-cost note.** `perf-probes/nat/size-cost.md` § 3 found about 31 ns per element in the sized sum, with six checks per iteration in its loop, and did not split that time. It was measured on 2026-09-24, after R-302's fix.
   - TxArray is that loop's control without the size. Today it takes 23.17 ns per element, and the checks are 14.79 ns of that, 64 %.
   - The loop's six checks are the six that the note counted. With the method's entry and exit and the caller's loop, there are seven per element.
   - The 31 ns and the 23 ns come from different sessions, stacks and rounds: the size-cost stack carried the size patches, and its figure is its second round. The container's speed also varies between sessions (rung 0's report, "Two cautions"). So the two numbers do not show a change in the tree.

@@ -4,7 +4,7 @@
 # minutes instead of the stage's half hour: the apis are not checked with every stage
 # (probe.componentOnly), so only the named components' bodies are. It shows a crash or an
 # error of a library body copied into a component of its own, as Array3AsStringProbe.fss
-# shows row 680. Run from the tree's root, after ant compileAll:
+# shows R-680. Run from the tree's root, after ant compileAll:
 #
 #     explorations/perf-probes/checker-bound-defects/mini-distance.sh <scratch-dir> <file.fss>...
 #

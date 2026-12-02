@@ -1,6 +1,6 @@
-# Climb batch 24, rung W: walk's check of `self`, the loader told the declaring type (row 847)
+# Climb batch 24, rung W: walk's check of `self`, the loader told the declaring type (R-847)
 
-- problem: under walk, a helper string bound in a method of a program's own type loaded, and its call answered the length of the type's name: `Holder.len()` gave 6 (row 847; `explorations/fortress-gap-ledger.md:865`)
+- problem: under walk, a helper string bound in a method of a program's own type loaded, and its call answered the length of the type's name: `Holder.len()` gave 6 (R-847; `explorations/fortress-gap-ledger.md:865`)
 - spec: `Specification/library/default-libraries.tex:37-39`, the `FortressBuiltin` api typeset from `ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:14-29`, whose comment says the interpreter takes "the one whose Java parameter and result types carry the declared types, %self% first" (`FortressBuiltin.fsi:19`)
 - precedent: `StaticNativeApp.find`'s refusal of a declared parameter type that no Java type carries (`ProjectFortress/src/com/sun/fortress/interpreter/glue/StaticNativeApp.java:129`), and the planner's text, `explorations/compile-ladder/plan-24/probes/rung-W.patch:1-147`
 - deviation: under a declaring type, an overload that does not take `self` first is also skipped (`ProjectFortress/src/com/sun/fortress/interpreter/glue/StaticNativeApp.java:147`)
@@ -11,7 +11,7 @@ Branch `wip/rung-natives-self`, cut from `b0f6cd6b7`, with two commits: `aa52279
 
 ## What changed and why
 
-Walk's native loader read a method's `self` only by the helper's Java type. `StaticNativeApp.find` checked a `self` slot only for being a Java type that it carries, because the closures never told `NativeApp.checkAndLoadNative` which type declares the method (row 847). Now:
+Walk's native loader read a method's `self` only by the helper's Java type. `StaticNativeApp.find` checked a `self` slot only for being a Java type that it carries, because the closures never told `NativeApp.checkAndLoadNative` which type declares the method (R-847). Now:
 
 - `MethodClosure`'s two constructors pass their `definer`, and `FunctionalMethod`'s two pass their self type. They go through two new constructors of `FunctionClosure` (`FunctionClosure.java:61-71`) to `NativeApp.checkAndLoadNative(defn, isFunctionalMethod, declarer)` (`NativeApp.java:169`), which hands the type's name to `StaticNativeApp.find(s, defn, declarer)` (`NativeApp.java:201`). The two-argument `checkAndLoadNative` passes no type (`NativeApp.java:164-166`), so a top-level function, a local function and a function expression load as before.
 - `StaticNativeApp.javaForSelf` (`StaticNativeApp.java:81-95`) gives the Java type that carries `self` for a declaring type. It covers `javaFor`'s names except `FlatString`, `JavaString` and `()`, plus the objects `Int`, `Long`, `UnsignedLong`, `Float` and `BigNum`.
@@ -24,7 +24,7 @@ The planner's `rung-W.patch` applied clean. It is the whole change except for tw
    - `JavaString` is declared only in the compiler's prelude (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:52`).
    - `FlatString` is declared in the component `FlatString` (`Library/FlatString.fss:34`), whose name the disambiguator does not reserve for a program.
 
-   On the patch's build, a program's own `object FlatString` or `object JavaString` with `len(): ZZ32` bound to `nativeStrlen` loaded and answered 10: row 847's symptom again. Every other name in the table is a type of `FortressLibrary` or `FortressBuiltin`, and the disambiguator refuses those as names of a program's own types. So `javaForSelf` gives those two names no carrier (`StaticNativeApp.java:88`). No binding in the library is a method of `FlatString` or `JavaString` that names a helper.
+   On the patch's build, a program's own `object FlatString` or `object JavaString` with `len(): ZZ32` bound to `nativeStrlen` loaded and answered 10: R-847's symptom again. Every other name in the table is a type of `FortressLibrary` or `FortressBuiltin`, and the disambiguator refuses those as names of a program's own types. So `javaForSelf` gives those two names no carrier (`StaticNativeApp.java:88`). No binding in the library is a method of `FlatString` or `JavaString` that names a helper.
 
 `javaFor`, the parameter carry, is not changed; rung F changes it.
 
@@ -37,7 +37,7 @@ The tests are in `ProjectFortress/tests/`:
 - `NativeHelperUncarriedSelfFunctionalWalk`: `opr |self| : ZZ32` in `trait Shape` (`FunctionalMethod`'s first constructor).
 - `NativeHelperUncarriedSelfGenericWalk`: `opr |self|` in `trait Shape[\T\]`, called on `Square[\ZZ32\]` (`FunctionalMethodInstance`, then `FunctionalMethod`'s second constructor).
 - `NativeHelperUncarriedSelfFlatStringWalk` and `NativeHelperUncarriedSelfJavaStringWalk`: a program's own `object FlatString` and `object JavaString` with `len()`.
-- `NativeHelperUncarriedSelfGenericObjectWalk`, with no `.test`: a generic `object Box[\T\]` with `len()` bound to the helper and no instance made. It loads and prints 'loaded'. This is row 864's home-3 test (below).
+- `NativeHelperUncarriedSelfGenericObjectWalk`, with no `.test`: a generic `object Box[\T\]` with `len()` bound to the helper and no instance made. It loads and prints 'loaded'. This is R-864's home-3 test (below).
 
 Which constructor each refusal passes through, read from `cd ProjectFortress && ../bin/fortress -debug stacktrace tests/<name>.fss` on the fix:
 
@@ -161,7 +161,7 @@ The precedent is climb batch 23's loader (`640acb4a1`), which refuses a declared
 The ways the tree offers, before the choice:
 
 1. The closure tells the loader the declaring type. Taken; this is fork 4.
-2. A refusal at the call, in `unbox` (`StaticNativeApp.java:225-234`), where the value is not of the Java type's class. Not taken: row 847 asks for a refusal at load.
+2. A refusal at the call, in `unbox` (`StaticNativeApp.java:225-234`), where the value is not of the Java type's class. Not taken: R-847 asks for a refusal at load.
 3. The declaring type read from the syntax tree. Not taken: the tree has no parent links (fork 4).
 4. One table shared with the parameter carry, `javaFor`. Not taken: rung F changes it (fork 4).
 5. The declaring type by identity, not by name. Two forms, neither taken:
@@ -176,13 +176,13 @@ The specification typesets `builtinPrimitive`'s comment (`Specification/library/
 - the interpreter takes "the one whose Java parameter and result types carry the declared types, %self% first";
 - "A string under com.sun.fortress.nativeHelpers that names no such method is an error on both."
 
-The rung makes the first true of `self`: a method's binding takes an overload with `self` first, at the carrier of the declaring type, and no other. The comment does not say when the error is raised. Row 847's fix asks for the load, and row 864 records where walk raises it later. `grep -rn "self" Specification/library/default-libraries.tex | grep -i "native\|builtinPrimitive"` prints nothing: no other passage speaks of a native's `self`.
+The rung makes the first true of `self`: a method's binding takes an overload with `self` first, at the carrier of the declaring type, and no other. The comment does not say when the error is raised. R-847's fix asks for the load, and R-864 records where walk raises it later. `grep -rn "self" Specification/library/default-libraries.tex | grep -i "native\|builtinPrimitive"` prints nothing: no other passage speaks of a native's `self`.
 
 ## Programs run on the old code and the new
 
 Each probe is a program in the worktree's scratch. New code runs with `bin/fortress`; old code runs with `explorations/coordinator/tools/old-fortress.sh /home/user/fortress-base23 <tree>/tmp/rung-natives-self/old-caches`.
 
-**Row 847's shapes.** On the base, by `bin/fortress` before the edit:
+**R-847's shapes.** On the base, by `bin/fortress` before the edit:
 - a trait's dotted method: '6', rc=0;
 - a trait's functional method: '6', rc=0;
 - a generic object's method: 'before' / '11', rc=0 (11 is the length of `Box[\ZZ32\]`).
@@ -233,9 +233,9 @@ The gate on the merged tree is the run that confirms this.
 
 ## Sentences made false
 
-- `Specification/appendices/changes.tex:4493-4498`, in the entry "A native binding that names a static helper", Effect: "The interpreter reads the \KWD{self} of a method only by the helper's Java type, since it is not told the type that declares the method: a helper bound in a method of a type that no Java type carries, as a program's own object, is not refused, and its call passes the object as that Java type reads it, the name of its type to a helper over \TYP{String} (row~847 of the revival's gap ledger)." The gather rewrites it (fork 7). What stays true: a dotted method of a generic trait or object is refused only at its instance (row 864).
-- `explorations/coordinator/FACTS.md:134`, F-299: "It reads a method's `self` only by the helper's Java type, so a binding in a method of a program's own type loads (row 847)." Its citation `NativeApp.java:194-201` is now `:200-207`.
-- `.claude/skills/fortress-repo/references/interpreter.md:103`, "Natives": "Walk does not check `self`. It passes `self` as the helper's first Java parameter, read as that parameter's Java type. So a binding in a method of a program's own type loads, and a `String` parameter receives the type's name (ledger row 847)." The list above it (`:97-101`) lacks the new refusal, 'no Java type carries T, the type of self.', and the self-first rule. `.claude/skills/fortress-repo/references/sources.md:941` gives "`self` not checked" and `XXXNativeHelperUncarriedSelfWalk` as that part's source.
+- `Specification/appendices/changes.tex:4493-4498`, in the entry "A native binding that names a static helper", Effect: "The interpreter reads the \KWD{self} of a method only by the helper's Java type, since it is not told the type that declares the method: a helper bound in a method of a type that no Java type carries, as a program's own object, is not refused, and its call passes the object as that Java type reads it, the name of its type to a helper over \TYP{String} (R-847 of the revival's gap ledger)." The gather rewrites it (fork 7). What stays true: a dotted method of a generic trait or object is refused only at its instance (R-864).
+- `explorations/coordinator/FACTS.md:134`, F-299: "It reads a method's `self` only by the helper's Java type, so a binding in a method of a program's own type loads (R-847)." Its citation `NativeApp.java:194-201` is now `:200-207`.
+- `.claude/skills/fortress-repo/references/interpreter.md:103`, "Natives": "Walk does not check `self`. It passes `self` as the helper's first Java parameter, read as that parameter's Java type. So a binding in a method of a program's own type loads, and a `String` parameter receives the type's name (ledger R-847)." The list above it (`:97-101`) lacks the new refusal, 'no Java type carries T, the type of self.', and the self-first rule. `.claude/skills/fortress-repo/references/sources.md:941` gives "`self` not checked" and `XXXNativeHelperUncarriedSelfWalk` as that part's source.
 - Still true: `FortressBuiltin.fsi:19`, "%self% first", now true of `self` as well; `explorations/coordinator/map/modules-and-phases.md:445`, whose citations `NativeApp.java:194-201` and `:164-223` are now `:200-207` and `:164-229`; `compiler/BuiltinPrimitiveRewriter.java:17`.
 
 ## Points to report
@@ -251,24 +251,24 @@ The gate on the merged tree is the run that confirms this.
 
 1. **The planner's text, with two changes.** Ways not taken: the text as it is, which loads a dotted method's helper without `self` under a declaring type (the control's second row) and a program's own `FlatString` or `JavaString` (the name probes, '10'); a reworked mechanism, of which the patch's is fork 4's default.
 2. **Under a declaring type, only an overload that takes `self` first** (`StaticNativeApp.java:147`). Ways not taken: the patch's `off == 1` guard, which lets a dotted method's helper with no `self` load and fail at its call ('given 1 arguments'); a refusal at the call. Evidence: the controls; none of the merged batch's 12 dotted bindings has such a helper.
-3. **`FlatString` and `JavaString` carry no `self`**, by name. Ways not taken: keeping both, which leaves row 847's symptom for two names; an identity check of the declaring type, by its declaration's file or against the library's environment, which is heavier and depends on the source path or on the order of loading (way 5 above); leaving out only `JavaString`. Cost: a later move of `FlatString`'s five glue bindings (fork 17) onto helpers will meet 'no Java type carries FlatString, the type of self.' and will need that identity check then.
-4. **Tests over every constructor that a program reaches**, each read off the stack trace: the object and trait cases (`MethodClosure`'s first), the functional case (`FunctionalMethod`'s first), the generic case (`FunctionalMethod`'s second), the two names, and row 864's home-3 test. Ways not taken: only the brief's two, which leave `FunctionalMethod`'s lines untested; one trait with both a dotted and a functional method, where only the first refusal is seen. No program reaches `MethodClosure`'s second constructor with a type that no Java type carries (above).
+3. **`FlatString` and `JavaString` carry no `self`**, by name. Ways not taken: keeping both, which leaves R-847's symptom for two names; an identity check of the declaring type, by its declaration's file or against the library's environment, which is heavier and depends on the source path or on the order of loading (way 5 above); leaving out only `JavaString`. Cost: a later move of `FlatString`'s five glue bindings (fork 17) onto helpers will meet 'no Java type carries FlatString, the type of self.' and will need that identity check then.
+4. **Tests over every constructor that a program reaches**, each read off the stack trace: the object and trait cases (`MethodClosure`'s first), the functional case (`FunctionalMethod`'s first), the generic case (`FunctionalMethod`'s second), the two names, and R-864's home-3 test. Ways not taken: only the brief's two, which leave `FunctionalMethod`'s lines untested; one trait with both a dotted and a functional method, where only the first refusal is seen. No program reaches `MethodClosure`'s second constructor with a type that no Java type carries (above).
 5. **The promoted test's key names the helper and the refusal.** Way not taken: the `XXX` file's key, the helper's name only, which a refusal for another reason ('has no overload that fits') would also satisfy.
 6. **The rule's other branches shown by controls on a shadowed `FortressBuiltin.fss`, not by gated tests**, because no program can declare a method in a carried type. Ways not taken: an edit of `ProjectFortress/LibraryBuiltin/` for one run, which the brief's file list excludes; no control.
-7. **Row 864 recorded, not fixed:** home 3, since the specification is silent on when the error is raised. Ways not taken: a check of a generic type's helper bindings where the type is declared, which lies outside the rung's files (`BuildEnvironments.java` or `FTypeGeneric.java`); home 2, which needs the specification to settle the timing.
+7. **R-864 recorded, not fixed:** home 3, since the specification is silent on when the error is raised. Ways not taken: a check of a generic type's helper bindings where the type is declared, which lies outside the rung's files (`BuildEnvironments.java` or `FTypeGeneric.java`); home 2, which needs the specification to settle the timing.
 8. **No stage, no ladder subset, no demos run:** the paths (forks 10 and 8) and the subset's grep, above.
 9. **Both suites run again after the second change**, which made a new code state. The first state's runs are kept above as superseded.
 
 ## Defects and their homes
 
-- **Row 847**, a helper bound in a method of a type that no Java type carries loads: home 1, repaired. Tests: `NativeHelperUncarriedSelfWalk`, `NativeHelperUncarriedSelfTraitWalk`, `NativeHelperUncarriedSelfFunctionalWalk`, `NativeHelperUncarriedSelfGenericWalk`. The gather closes the row.
+- **R-847**, a helper bound in a method of a type that no Java type carries loads: home 1, repaired. Tests: `NativeHelperUncarriedSelfWalk`, `NativeHelperUncarriedSelfTraitWalk`, `NativeHelperUncarriedSelfFunctionalWalk`, `NativeHelperUncarriedSelfGenericWalk`. The gather closes the row.
 - **A program's own `FlatString` or `JavaString`** passed the patch's check (measured on the patch's build, '10'): home 1, repaired. Tests: `NativeHelperUncarriedSelfFlatStringWalk`, `NativeHelperUncarriedSelfJavaStringWalk`. It is a defect of the planner's text, which never landed, so it gets no row.
 - **A dotted method's helper without `self`** loads and fails at its call (old code, the control's second row): home 1, repaired, without a gated test, since no program reaches it without a library edit. The control is its evidence. No binding has this form, so it gets no row.
-- **Row 864**, a dotted method of a generic trait or object is refused only at its instance: home 3, with `NativeHelperUncarriedSelfGenericObjectWalk` (it loads while no instance is made) and the row in `record.md`.
+- **R-864**, a dotted method of a generic trait or object is refused only at its instance: home 3, with `NativeHelperUncarriedSelfGenericObjectWalk` (it loads while no instance is made) and the row in `record.md`.
 
 ## For FACTS
 
-See `record.md`: F-299 rewritten, with its row-847 sentence replaced by the check of `self`.
+See `record.md`: F-299 rewritten, with its R-847 sentence replaced by the check of `self`.
 
 ## Commands
 

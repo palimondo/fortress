@@ -2,7 +2,7 @@
 
 # Climb batch 30: preservation check of the orientation update
 
-Checked: `orientation.md` in this folder against `.claude/skills/fortress-repo/references/revival-changes.md` on `main` and against `admission.md`. A diff of the two texts shows one change, in "Numbers", line 89: the sentence "Walk gives `Infinity` for the second (row 967)." is deleted. Every other byte is the same, so no other rule, condition or path difference of the old part is lost.
+Checked: `orientation.md` in this folder against `.claude/skills/fortress-repo/references/revival-changes.md` on `main` and against `admission.md`. A diff of the two texts shows one change, in "Numbers", line 89: the sentence "Walk gives `Infinity` for the second (R-967)." is deleted. Every other byte is the same, so no other rule, condition or path difference of the old part is lost.
 
 The admitted rule is in the new text, and the path difference is kept (the checker statically, walk at run time). Two failures, both of the kind "the sentence says more, or other, than its source". Both are in the kept sentence, which the deletion now makes cover the infinity case under walk.
 
@@ -28,8 +28,8 @@ The admitted rule is in the new text, and the path difference is kept (the check
 ## Kept, and noted
 
 - The rule of F-341 (and F-57's same correction) is in the new text. The limit to `RR32` and `RR64` is kept by "there", after "with one rounding into `RR64` and `RR32`".
-- Where nothing fixes a type, the new text claims no refusal: "Elsewhere the numeral takes its default ... `RR64` with a radix point". So row 980 (`CONTESTED`) is not contradicted. The row's probe also records that `e: RR64 = -1.5 TIMES 10^400` binds `-Infinity` on both paths, at a typed place. Neither F-341 nor the new text states that case; a worker who meets it should find row 980 before recording a defect.
-- The new text ends the next paragraph with "`interpreter.md` and `compiler.md` give the other departures from these rules." `references/interpreter.md:24` still says: "A numeral that rounds to an infinity at `RR32` or `RR64` gives `Infinity`, with no error (ledger row 967)." Until that line is removed, the skill contradicts itself on this point. `admission.md` names the line under "Outside the orientation, for the skill writer"; it is not the orientation's to fix.
+- Where nothing fixes a type, the new text claims no refusal: "Elsewhere the numeral takes its default ... `RR64` with a radix point". So R-980 (`CONTESTED`) is not contradicted. The row's probe also records that `e: RR64 = -1.5 TIMES 10^400` binds `-Infinity` on both paths, at a typed place. Neither F-341 nor the new text states that case; a worker who meets it should find R-980 before recording a defect.
+- The new text ends the next paragraph with "`interpreter.md` and `compiler.md` give the other departures from these rules." `references/interpreter.md:24` still says: "A numeral that rounds to an infinity at `RR32` or `RR64` gives `Infinity`, with no error (ledger R-967)." Until that line is removed, the skill contradicts itself on this point. `admission.md` names the line under "Outside the orientation, for the skill writer"; it is not the orientation's to fix.
 - The destinations of the findings that were not admitted were not opened: the brief's check in update mode is of the admitted findings.
 
 ## Count

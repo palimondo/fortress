@@ -88,7 +88,7 @@ Line 17 declares six names at once. The left side is a tuple of names and the ri
 No type is written. A numeral without a point is a `ZZ32`, a signed 32-bit integer. A numeral with a point is an `RR64`, a 64-bit float.
 
 !!! limit
-Under walk these tuple bindings work, and your ruling keeps the form. On the compiled path, a tuple binding at the top level whose names are used stops the compile today (the gap ledger's row 988).
+Under walk these tuple bindings work, and your ruling keeps the form. On the compiled path, a tuple binding at the top level whose names are used stops the compile today (the gap ledger's R-988).
 !!!
 
 Line 18 declares six more constants.
@@ -150,7 +150,7 @@ The function `step` is the model. One call of it is one step: it reads a few nam
 The comment says "Pure": `step` changes nothing outside itself. It reads `p` and `b` and the corpus, and it returns two values.
 
 !!! limit
-The type `Array[\RR64,ZZ32\]` does not say how long the vector is. The library has a type that does: `Vector[\RR64,n\]`, where `n` is a size that the type carries. The model's functions take and return the type without a size. One cause is in walk: a function whose type has a size parameter cannot be passed as an argument (the gap ledger's row 156; Part 3 meets it at `rmsn`). Whether the model's arrays get types with sizes is a decision of yours that is still open; the record calls it decision D.
+The type `Array[\RR64,ZZ32\]` does not say how long the vector is. The library has a type that does: `Vector[\RR64,n\]`, where `n` is a size that the type carries. The model's functions take and return the type without a size. One cause is in walk: a function whose type has a size parameter cannot be passed as an argument (the gap ledger's R-156; Part 3 meets it at `rmsn`). Whether the model's arrays get types with sizes is a decision of yours that is still open; the record calls it decision D.
 !!!
 
 The step's first line makes five vectors. A semicolon separates declarations on one line.

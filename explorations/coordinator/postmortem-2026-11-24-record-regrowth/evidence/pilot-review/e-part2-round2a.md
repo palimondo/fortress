@@ -26,15 +26,15 @@ kindOf(peekLone(r))     (* "Marker[Red]": walk runs it at X = Red *)
 
 **Is it news?** No. A generic function that returns `Any` works, as any programmer expects. The crash was a defect, and it is fixed. The 11 missing cases cannot be reached by a program today.
 
-**Is it a defect carried as text?** It carries a fixed defect, row 157, `Any` as a return type stopping walk. The row is closed and its test gates the fix. No row holds the 11 missing cases, and none is needed until walk gets dimensions, which the specification has and the revival has not built.
+**Is it a defect carried as text?** It carries a fixed defect, R-157, `Any` as a return type stopping walk. The row is closed and its test gates the fix. No row holds the 11 missing cases, and none is needed until walk gets dimensions, which the specification has and the revival has not built.
 
 **What a worker does differently with it.** Nothing found. A worker writes a generic that returns `Any` and it runs, with or without the entry.
 
-**Verdict.** Leaves FACTS because its home holds it: row 157 (closed, with its test) and the report on walk's dispatch, section 3, which lists the 11 cases. It leaves 0 of 411 characters. The hand rewrite has 419 characters and the workflow's 622, which adds what the visitor does.
+**Verdict.** Leaves FACTS because its home holds it: R-157 (closed, with its test) and the report on walk's dispatch, section 3, which lists the 11 cases. It leaves 0 of 411 characters. The hand rewrite has 419 characters and the workflow's 622, which adds what the visitor does.
 
 References
 1. FACTS.md, F-28 (411 characters); round 2's F-28 section; the workflow's `final.apply`, F-28.
-2. Ledger row 157: FIXED, reproducer `ProjectFortress/tests/GenericReturningAny.fss`.
+2. Ledger R-157: FIXED, reproducer `ProjectFortress/tests/GenericReturningAny.fss`.
 3. `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/MakeInferenceSpecific.java:51-52` (`defaultCase`, "Missing visitor for"), `:73` (`forAnyType`).
 4. `ProjectFortress/tests/GenericReturningAny.fss`, the `peekLone` and `peekBeside` asserts.
 5. `explorations/compile-ladder/rung-walk-dispatch/REPORT.md` section 3.
@@ -54,15 +54,15 @@ scaleK(b, z)      (* T = RR64, fixed by b; z becomes 3.0 *)
 
 **Is it news?** No. The specification's chapters on coercion and on inference give this result: the argument `b` fixes `T`, and the other argument converts into it. The defect that blocked it is fixed. The sentence on the array operators is a measurement under walk only. No compiled measurement is cited.
 
-**Is it a defect carried as text?** It carries a fixed defect, row 388, a generic function's parameter not converted. The row is closed on both paths, with a test for each path.
+**Is it a defect carried as text?** It carries a fixed defect, R-388, a generic function's parameter not converted. The row is closed on both paths, with a test for each path.
 
 **What a worker does differently with it.** Nothing found. The code that converts the argument is the rule a worker already expects from the specification.
 
-**Verdict.** Leaves FACTS because its home holds it: row 388 and its two tests, and the inference chapter. The array sentence, if the record keeps it, belongs to the entry on arrays, as the sorting map says. It leaves 0 of 621 characters. Both rewrites merge it into F-73, the checker's coercion rule (the workflow keeps it whole in F-51, by its assessment "keep").
+**Verdict.** Leaves FACTS because its home holds it: R-388 and its two tests, and the inference chapter. The array sentence, if the record keeps it, belongs to the entry on arrays, as the sorting map says. It leaves 0 of 621 characters. Both rewrites merge it into F-73, the checker's coercion rule (the workflow keeps it whole in F-51, by its assessment "keep").
 
 References
 1. FACTS.md, F-51 (621 characters); round 2's F-51 section; the workflow's `assessment.md`, "F-51: keep".
-2. Ledger row 388: FIXED; `ProjectFortress/tests/CoercionGenericFnRungC.fss`, `ProjectFortress/compiler_tests/CoercionGenericFnCompiledRungC.test`.
+2. Ledger R-388: FIXED; `ProjectFortress/tests/CoercionGenericFnRungC.fss`, `ProjectFortress/compiler_tests/CoercionGenericFnCompiledRungC.test`.
 3. `ProjectFortress/tests/InferCoercionRungK.fss:19`, `:37-39` (the `scaleK` asserts).
 4. `Specification/basic/inference.tex:76-89`.
 5. `explorations/reviews/numeric-hierarchy-integration-review/row388-container-probe.md`.
@@ -79,16 +79,16 @@ a: BoxK[\ZZ64\] = wrapK(3)    (* walk infers T = ZZ32 from 3, then refuses the b
 
 **Is it news?** Mostly no. The narrowest-type rule is the curator's decision on mixed integer widths and the inference chapter's text. The pointer sentences repeat F-73, the checker's coercion rule, F-137, walk's inference, and F-78, the instance at the bound. The one departure is the walk binding above, which is a defect.
 
-**Is it a defect carried as text?** Yes, for the walk binding: row 510, walk ignores a typed binding when it infers a call's static arguments. The row names the repair: pass the declared type into the call's inference in two walk classes. That is not a one-line fix, and the row says that its timing is the curator's to decide. The row also gives the workaround, `wrapK[\ZZ64\](3)`.
+**Is it a defect carried as text?** Yes, for the walk binding: R-510, walk ignores a typed binding when it infers a call's static arguments. The row names the repair: pass the declared type into the call's inference in two walk classes. That is not a one-line fix, and the row says that its timing is the curator's to decide. The row also gives the workaround, `wrapK[\ZZ64\](3)`.
 
-**What a worker does differently with it.** Write the static argument at such a call under walk; row 510 says this already.
+**What a worker does differently with it.** Write the static argument at such a call under walk; R-510 says this already.
 
-**Verdict.** Leaves FACTS because its homes hold it: the curator's decision on mixed widths, the inference chapter, F-137 for walk, and row 510 for the binding. It leaves 0 of 954 characters. Both rewrites merge it into F-73.
+**Verdict.** Leaves FACTS because its homes hold it: the curator's decision on mixed widths, the inference chapter, F-137 for walk, and R-510 for the binding. It leaves 0 of 954 characters. Both rewrites merge it into F-73.
 
 References
 1. FACTS.md, F-55 (954 characters); round 2's F-55 section; the workflow's `final.apply`, "merge F-55 into F-73".
 2. P-74 (mixed integer widths, the narrowest type on both paths).
-3. Ledger row 510: NEGATIVE-VERIFIED, `ProjectFortress/tests/XXXInferExpectedTypeRungK.fss`; its repair names `LHSEvaluator` and `BuildEnvironments`.
+3. Ledger R-510: NEGATIVE-VERIFIED, `ProjectFortress/tests/XXXInferExpectedTypeRungK.fss`; its repair names `LHSEvaluator` and `BuildEnvironments`.
 4. `Specification/basic/inference.tex:76-104`.
 
 ---
@@ -123,17 +123,17 @@ matOffset(i: ZZ32): ZZ32 = ∑[j <- 0#i] matCount(j)   (* both paths sum at ZZ32
 
 **Is it news?** No. The curator's decision on `SUM` and `PROD` states the rule, the checker's inference from the expected type, and the walk defect below. F-364 holds the checker's inference and F-228 walk's. The `typecase` is how the library carries out the decision.
 
-**Is it a defect carried as text?** The hand rewrite adds row 436: under walk, an empty or filtered `SUM` over an additive group that is not a number type ends in `CastError`, because the fallback clause casts the numeral `0` instead of using the group's `zero`. The row names the repair as the specification's `HasIdentity`, which is a design change, not a one-line fix. The old text does not carry it.
+**Is it a defect carried as text?** The hand rewrite adds R-436: under walk, an empty or filtered `SUM` over an additive group that is not a number type ends in `CastError`, because the fallback clause casts the numeral `0` instead of using the group's `zero`. The row names the repair as the specification's `HasIdentity`, which is a design change, not a one-line fix. The old text does not carry it.
 
 **What a worker does differently with it.** Nothing found beyond the curator's decision, which already tells a worker where to write the static argument.
 
-**Verdict.** Leaves FACTS because its homes hold it: the curator's decision on `SUM` and `PROD`, F-364 for the checker's inference of an unwritten argument, F-228 for walk's, and row 436. It leaves 0 of 1,580 characters. The hand rewrite has 1,520 characters and the workflow's 802.
+**Verdict.** Leaves FACTS because its homes hold it: the curator's decision on `SUM` and `PROD`, F-364 for the checker's inference of an unwritten argument, F-228 for walk's, and R-436. It leaves 0 of 1,580 characters. The hand rewrite has 1,520 characters and the workflow's 802.
 
 References
 1. FACTS.md, F-59 (1,580 characters); round 2's F-59 section; the workflow's `final.apply`, F-59.
-2. P-78 (`SUM` and `PROD`, their identity, the checker's inference, row 436).
+2. P-78 (`SUM` and `PROD`, their identity, the checker's inference, R-436).
 3. `explorations/run-c4/src/MicroGptFlat.fss:38`.
-4. Ledger row 436: NEGATIVE-VERIFIED, `ProjectFortress/tests/XXXEmptyGroupSumRungF.fss`; fallback at `Library/FortressLibrary.fss:3408`, `:3425` (by the row).
+4. Ledger R-436: NEGATIVE-VERIFIED, `ProjectFortress/tests/XXXEmptyGroupSumRungF.fss`; fallback at `Library/FortressLibrary.fss:3408`, `:3425` (by the row).
 5. `explorations/reviews/sum-replacement-judgement.md` section 5.
 
 ---
@@ -175,16 +175,16 @@ pick(a, b)       (* T = ZZ64; a converts *)
 
 **Is it news?** The rule is not. The inference chapter states it: the narrowest type (lines 76 to 89), the instance at the bound where there is none (90 to 104), and the tie as a static error (410 to 413). The chapter says that the checker was built with its text. The three narrow cases are the code's reading of the specification's "most specific element", and the report gives them. The two refusals are departures, and each is a ledger row.
 
-**Is it a defect carried as text?** Yes, two. Row 507: the coercion attempt refuses any call with an untyped function argument, such as `fn x => x`. Row 506: it refuses a call beyond 64 combinations. Each row names its code line and its workaround: type the function's parameter, or write the static arguments. Neither fix is one line. Row 507 needs the argument-inference loop to run inside the coercion attempt, and row 506 needs a search that handles independent parameters one at a time.
+**Is it a defect carried as text?** Yes, two. R-507: the coercion attempt refuses any call with an untyped function argument, such as `fn x => x`. R-506: it refuses a call beyond 64 combinations. Each row names its code line and its workaround: type the function's parameter, or write the static arguments. Neither fix is one line. R-507 needs the argument-inference loop to run inside the coercion attempt, and R-506 needs a search that handles independent parameters one at a time.
 
 **What a worker does differently with it.** Nothing found beyond the chapter and the two rows. A worker who meets "Ambiguous coercion" finds the rule in the chapter.
 
-**Verdict.** Leaves FACTS because its homes hold it: the inference chapter, rows 506 and 507, the curator's decisions on mixed widths and on the order of the checker's attempts, and the report on the checker's inference, section 3.2. Each entry that points to F-73 then points to the chapter. It leaves 0 of 1,450 characters. The hand rewrite, with F-51, the converted narrower argument, and F-55, inference on both paths, merged in, has 1,987 characters and the workflow's 1,541.
+**Verdict.** Leaves FACTS because its homes hold it: the inference chapter, R-506 and R-507, the curator's decisions on mixed widths and on the order of the checker's attempts, and the report on the checker's inference, section 3.2. Each entry that points to F-73 then points to the chapter. It leaves 0 of 1,450 characters. The hand rewrite, with F-51, the converted narrower argument, and F-55, inference on both paths, merged in, has 1,987 characters and the workflow's 1,541.
 
 References
 1. FACTS.md, F-73 (1,450 characters); round 2's F-73 section; the workflow's `final.apply`, F-73.
 2. `Specification/basic/inference.tex:28-36`, `:76-104`, `:410-413`.
-3. Ledger rows 506 (`compiler_tests/XXXInferComboCap.fss`, `Functionals.scala:394`) and 507 (`compiler_tests/XXXInferLambdaArg.fss`, `Functionals.scala:296`, `:305`), both NEGATIVE-VERIFIED.
+3. Ledger R-506 (`compiler_tests/XXXInferComboCap.fss`, `Functionals.scala:394`) and 507 (`compiler_tests/XXXInferLambdaArg.fss`, `Functionals.scala:296`, `:305`), both NEGATIVE-VERIFIED.
 4. P-74, P-49.
 5. `explorations/compile-ladder/rung-inference-checker/REPORT.md` section 3.2, lines 118-130 (the three cases); `compiler_tests/XXXInferAmbiguousCoercion.test`.
 
@@ -202,18 +202,18 @@ m = mk()                   (* T = Any, the bound *)
 
 **Is it news?** The instance at the bound is not: the curator's decision on unfixed type parameters and the inference chapter state it. The order of the four attempts is news. The curator decided the first and the third. A worker chose the second and the fourth, and the inference chapter does not state the order. The record's own rule says that a worker's choice without the curator's word is a fact, and that its entry says so.
 
-**Is it a defect carried as text?** Yes, two, both ledger rows. Row 507, the untyped function argument, explains why the second attempt exists. Row 559: on the compiled path, an instance at an intersection type dies as its class loads, by four routes that the row lists. Walk runs all four. The fix is a run-time class for an intersection type, which is not small.
+**Is it a defect carried as text?** Yes, two, both ledger rows. R-507, the untyped function argument, explains why the second attempt exists. R-559: on the compiled path, an instance at an intersection type dies as its class loads, by four routes that the row lists. Walk runs all four. The fix is a run-time class for an intersection type, which is not small.
 
 **What a worker does differently with it.** A worker who changes which declaration a call runs knows that two of the four attempts are a worker's choice, open to change, and two are the curator's.
 
-**Verdict.** Shrinks to two sentences: "With an expected type, the compiled checker tries a call in four attempts, in this order: subtyping without the expected type, kept when the result converts to it; subtyping with it; coercion with it; coercion without it. The curator decided the first and the third; a worker chose the second and the fourth, and no decision covers them." It keeps 337 of 1,260 characters. The rest goes to the curator's decisions on unfixed parameters and on the order of attempts, rows 507 and 559, and the report. The hand rewrite has 1,522 characters and the workflow's 1,087.
+**Verdict.** Shrinks to two sentences: "With an expected type, the compiled checker tries a call in four attempts, in this order: subtyping without the expected type, kept when the result converts to it; subtyping with it; coercion with it; coercion without it. The curator decided the first and the third; a worker chose the second and the fourth, and no decision covers them." It keeps 337 of 1,260 characters. The rest goes to the curator's decisions on unfixed parameters and on the order of attempts, R-507 and R-559, and the report. The hand rewrite has 1,522 characters and the workflow's 1,087.
 
 References
 1. FACTS.md, F-78 (1,260 characters); round 2's F-78 section; the workflow's `final.apply`, F-78.
 2. P-48 (unfixed parameter at its bound), P-49 (the first and third attempts).
 3. `explorations/compile-ladder/rung-instance-bound/decision-record.md`, D4; the list `attempts` in `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala` (lines 1027-1031 by the workflow's note).
 4. `Specification/basic/inference.tex:90-104`; no statement of the attempt order (`grep -n 'attempt' Specification/basic/inference.tex` prints nothing).
-5. Ledger rows 507, 541 (FIXED) and 559 (NEGATIVE-VERIFIED, `compiler_tests/XXXCoverageReturnInferred.test`).
+5. Ledger R-507, R-541 (FIXED) and 559 (NEGATIVE-VERIFIED, `compiler_tests/XXXCoverageReturnInferred.test`).
 6. `.claude/skills/coordinator/references/record.md`, "What an entry is", on a worker's choice.
 
 ---
@@ -224,16 +224,16 @@ References
 
 **Is it news?** No. It describes lines of library code that are in the tree and that pass the checker. That the repairs follow the library's precedents is how the rung worked, which is history. F-264, the library's cast device, holds the cast's reason: a `typecase` arm cannot show its type.
 
-**Is it a defect carried as text?** It carries a fixed defect, row 632, the fused arm answering the wrong type. The row is closed.
+**Is it a defect carried as text?** It carries a fixed defect, R-632, the fused arm answering the wrong type. The row is closed.
 
 **What a worker does differently with it.** Nothing found. A worker who reads the fused branch sees the cast and the team's comment above it.
 
-**Verdict.** Leaves FACTS because its home holds it: the library's code, row 632, F-264 for the cast device, and the report on the generator slips, section 5, which gives each repair with its precedent. It leaves 0 of 1,351 characters. The hand rewrite has 1,149 characters; the workflow merges it into F-285.
+**Verdict.** Leaves FACTS because its home holds it: the library's code, R-632, F-264 for the cast device, and the report on the generator slips, section 5, which gives each repair with its precedent. It leaves 0 of 1,351 characters. The hand rewrite has 1,149 characters; the workflow merges it into F-285.
 
 References
 1. FACTS.md, F-85 (1,351 characters); round 2's F-85 section; the workflow's `final.apply`, "merge F-85 into F-285".
 2. `Library/FortressLibrary.fss:1666-1670` (the comment and `cast[\O0\]`).
-3. Ledger row 632: FIXED.
+3. Ledger R-632: FIXED.
 4. `explorations/compile-ladder/rung-generator-slips/REPORT.md` sections 5 and 8.
 
 ---
@@ -295,17 +295,17 @@ takesBox64(mk())    (* compiled: T = ZZ64 by the retry; walk: T = Any, and the c
 
 **Is it news?** No for the retry. The curator's decision on the retry states it, with this example, and the inference chapter states it in lines 196 to 210. The chain of three operands is a consequence that a test gates. The walk half is a departure, and it is a ledger row.
 
-**Is it a defect carried as text?** Yes, row 705: under walk, a call written as another call's argument gets no expected type, so `takesBox64(mk())` fails at run time. Walk fixes no static argument by an expected type anywhere (row 510 is its sibling). The fix is the same change as row 510's, not one line. The workaround is `mk[\ZZ64\]()`.
+**Is it a defect carried as text?** Yes, R-705: under walk, a call written as another call's argument gets no expected type, so `takesBox64(mk())` fails at run time. Walk fixes no static argument by an expected type anywhere (R-510 is its sibling). The fix is the same change as R-510's, not one line. The workaround is `mk[\ZZ64\]()`.
 
-**What a worker does differently with it.** Nothing found beyond the decision and row 705.
+**What a worker does differently with it.** Nothing found beyond the decision and R-705.
 
-**Verdict.** Leaves FACTS because its homes hold it: the curator's decision on the retry, the inference chapter, row 705, and the report on the argument context. It leaves 0 of 858 characters. The hand rewrite has 786 characters and the workflow's 983.
+**Verdict.** Leaves FACTS because its homes hold it: the curator's decision on the retry, the inference chapter, R-705, and the report on the argument context. It leaves 0 of 858 characters. The hand rewrite has 786 characters and the workflow's 983.
 
 References
 1. FACTS.md, F-221 (858 characters); round 2's F-221 section; the workflow's `final.apply`, F-221.
 2. P-51 (the retry).
 3. `Specification/basic/inference.tex:196-210`.
-4. Ledger row 705: NEGATIVE-VERIFIED, `ProjectFortress/tests/XXXInferCallArgumentWalk.fss`.
+4. Ledger R-705: NEGATIVE-VERIFIED, `ProjectFortress/tests/XXXInferCallArgumentWalk.fss`.
 5. `ProjectFortress/compiler_tests/InferCallArgumentMultifix.test`, `InferCallArgument*.test`.
 6. `explorations/compile-ladder/rung-argument-context/REPORT.md` sections 1, 5 and 8.
 
@@ -317,16 +317,16 @@ References
 
 **Is it news?** No. It describes declarations that are in the tree and that pass the checker. The curator decided that the fusion stays. The team's commented-out version is no longer in the file: a search for `PossibleReductionPair[\R\]` in the library finds only the trait's own declarations, so a worker cannot restore it by mistake.
 
-**Is it a defect carried as text?** It carries a fixed defect, row 433, the fusion pairs ill-formed to the checker. The row is closed, with its test `GeneratorDeclarations`. The hand rewrite adds row 744 from F-248, the generic `distribute` under walk: under walk, the team's explicit call `r.distribute[\L1\](q)` stops. That row names its code line, and its fix in walk's dispatch of generic methods is not one line.
+**Is it a defect carried as text?** It carries a fixed defect, R-433, the fusion pairs ill-formed to the checker. The row is closed, with its test `GeneratorDeclarations`. The hand rewrite adds R-744 from F-248, the generic `distribute` under walk: under walk, the team's explicit call `r.distribute[\L1\](q)` stops. That row names its code line, and its fix in walk's dispatch of generic methods is not one line.
 
 **What a worker does differently with it.** Nothing found. The code compiles, and the distance stage, which counts the checker's errors in the library, shows none here.
 
-**Verdict.** Leaves FACTS because its home holds it: the library's code, row 433, the curator's decision that the fusion stays, and the two probe reports on `where` clauses and the generic `distribute`. It leaves 0 of 1,054 characters. The hand rewrite, with F-243, the 13 cleared errors, and F-248, the generic `distribute` under walk, merged in, has 1,416 characters and the workflow's 969.
+**Verdict.** Leaves FACTS because its home holds it: the library's code, R-433, the curator's decision that the fusion stays, and the two probe reports on `where` clauses and the generic `distribute`. It leaves 0 of 1,054 characters. The hand rewrite, with F-243, the 13 cleared errors, and F-248, the generic `distribute` under walk, merged in, has 1,416 characters and the workflow's 969.
 
 References
 1. FACTS.md, F-242 (1,054 characters); round 2's F-242 section; the workflow's `final.apply`, F-242.
 2. `Library/FortressLibrary.fss:3505-3520` (`ActualReduction`'s generic `distribute`), `:3704-3707` (the two `where` conditions); `grep -n 'PossibleReductionPair\[\\R\\\]' Library/FortressLibrary.fss` prints only `:3523`, `:3527`, `:3529`, `:3532`, `:3536`.
-3. Ledger rows 433 (FIXED, `ProjectFortress/tests/GeneratorDeclarations.fss`) and 744 (NEGATIVE-VERIFIED, `DottedMethodApplication.java:157`).
+3. Ledger R-433 (FIXED, `ProjectFortress/tests/GeneratorDeclarations.fss`) and 744 (NEGATIVE-VERIFIED, `DottedMethodApplication.java:157`).
 4. P-151 (the fusion stays).
 5. `explorations/perf-probes/where-clauses/REPORT.md` A.1, A.2.1; `explorations/perf-probes/generic-distribute/REPORT.md` sections 3 and 4.
 
@@ -338,7 +338,7 @@ References
 
 **Is it news?** No. It is the history of a count. Each repair it names has its own entry.
 
-**Is it a defect carried as text?** No. It names row 436, the fallback cast's walk defect, but carries no text of it.
+**Is it a defect carried as text?** No. It names R-436, the fallback cast's walk defect, but carries no text of it.
 
 **What a worker does differently with it.** Nothing found. A count of cleared errors at a past batch changes no decision.
 
@@ -361,16 +361,16 @@ m: List[\Shape\] = l[0:4:2]    (* walk: a PureList[\Circle\], and the binding re
 
 **Is it news?** The library's convention is not: it is the curator's decision on `SUM` and `PROD`, and the checker's inference (F-364) makes the written arguments optional. The `PureList` sentence is news, and it is a defect.
 
-**Is it a defect carried as text?** Yes. Row 824: `PureList`'s strided subscript, `<| self[i] | i <- r |>`, writes no static argument, and under walk it answers a list typed at its elements' run-time types. The fix looks like one line, the same as `List`'s: `<|[\E\] self[i] | i <- r |>`. The row itself gives that line as the workaround. This is the same kind of low-hanging fruit as the curator's shifted-array-view case, and the curator's decision on fixing defects as the work goes covers it. The coordinator did not run the change; the row's `XXX` test would show it.
+**Is it a defect carried as text?** Yes. R-824: `PureList`'s strided subscript, `<| self[i] | i <- r |>`, writes no static argument, and under walk it answers a list typed at its elements' run-time types. The fix looks like one line, the same as `List`'s: `<|[\E\] self[i] | i <- r |>`. The row itself gives that line as the workaround. This is the same kind of low-hanging fruit as the curator's shifted-array-view case, and the curator's decision on fixing defects as the work goes covers it. The coordinator did not run the change; the row's `XXX` test would show it.
 
 **What a worker does differently with it.** Nothing found beyond the row. The rest of the entry describes code that a worker reads in the library.
 
-**Verdict.** Leaves FACTS because its homes hold it: the library's code, row 824 for the defect, F-364 for the checker's inference, and the report on the body arguments, sections 3, 5, 7 and 9. Row 824 should be fixed rather than carried. It leaves 0 of 1,681 characters. The hand rewrite, with F-220, `body`'s parameter type, merged in, has 1,131 characters. The workflow's, with F-220 and F-85, the two library repairs, has 1,571.
+**Verdict.** Leaves FACTS because its homes hold it: the library's code, R-824 for the defect, F-364 for the checker's inference, and the report on the body arguments, sections 3, 5, 7 and 9. R-824 should be fixed rather than carried. It leaves 0 of 1,681 characters. The hand rewrite, with F-220, `body`'s parameter type, merged in, has 1,131 characters. The workflow's, with F-220 and F-85, the two library repairs, has 1,571.
 
 References
 1. FACTS.md, F-285 (1,681 characters); round 2's F-285 section; the workflow's `final.apply`, F-285.
 2. `Library/PureList.fss:73` (`<| self[i] | i <- r |>`); `Library/List.fss:151` (`<|[\E\] self[i] | i <- r |>`).
-3. Ledger row 824: NEGATIVE-VERIFIED, `ProjectFortress/tests/XXXPureListStridedSubscriptObjectsWalk.fss`; workaround "write `[\E\]` the same way".
+3. Ledger R-824: NEGATIVE-VERIFIED, `ProjectFortress/tests/XXXPureListStridedSubscriptObjectsWalk.fss`; workaround "write `[\E\]` the same way".
 4. P-78; P-180 (defects fixed as the work goes).
 5. `explorations/compile-ladder/rung-body-arguments/REPORT.md` sections 3, 5, 7 and 9.
 
@@ -381,6 +381,6 @@ References
 - Stays as a fact: none.
 - Shrinks to one or two sentences: one, F-78, the order of the checker's attempts, 337 of 1,260 characters kept.
 - Leaves FACTS because its home holds it: fourteen, 14,111 characters.
-- Leaves once the defect is fixed: none as a verdict, but the one live sentence of F-285, the library's written arguments, is row 824, a one-line fix.
+- Leaves once the defect is fixed: none as a verdict, but the one live sentence of F-285, the library's written arguments, is R-824, a one-line fix.
 
-What remains: 337 of 15,371 characters, 2%. The entries that leave share one trait: each restates a source that the tree already has. The inference chapter is the revival's own text and holds the rules. The curator's decisions hold the choices. A closed ledger row holds a repair. The library's code holds its own lines. The defects that these entries name and that stay open, rows 436, 506, 507, 510, 559, 705, 744 and 824, are each a ledger row with its workaround. Of them, only row 824 looks like a one-line fix.
+What remains: 337 of 15,371 characters, 2%. The entries that leave share one trait: each restates a source that the tree already has. The inference chapter is the revival's own text and holds the rules. The curator's decisions hold the choices. A closed ledger row holds a repair. The library's code holds its own lines. The defects that these entries name and that stay open, R-436, R-506, R-507, R-510, R-559, R-705, R-744 and R-824, are each a ledger row with its workaround. Of them, only R-824 looks like a one-line fix.

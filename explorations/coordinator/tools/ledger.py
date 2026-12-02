@@ -187,7 +187,7 @@ LOCK_NAME = '.ledger.lock'
 
 HEADER = ('#', 'claim', 'status', 'class', 'spec citation', 'reproducer', 'found by', 'notes / workaround')
 CELLS = ('num', 'claim', 'status', 'class', 'spec', 'reproducer', 'found_by', 'notes')
-# A header title to its cell; row 83's table names its notes "why unsettled".
+# A header title to its cell; R-83's table names its notes "why unsettled".
 HEADER_NAMES = dict(zip(HEADER, CELLS), **{'why unsettled': 'notes'})
 
 STATUSES = ('POSITIVE-VERIFIED', 'NEGATIVE-VERIFIED', 'NEGATIVE-BOUNDED', 'CONTESTED', 'RETIRED', 'FIXED', 'DUPLICATE')
@@ -200,7 +200,7 @@ LIMITS = (('row', 1200), ('claim', 300), ('reproducer', 200), ('found_by', 60), 
 HEAD_CLAIM = 150      # of a row's claim that heads and find print
 SHORT_NOTES = 300     # of a row's notes that show --short prints
 FIND_ROWS = 10        # rows find prints without --all
-VACANT = {148}        # never used: run-c's row 148 was merged into row 8
+VACANT = {148}        # never used: run-c's row 148 was merged into R-8
 FROZEN = 'Specification-1.0-frozen/'
 PLACEHOLDERS = ('?', '#', 'N', '')
 TEST_FOLDERS_EXTRA = ('shelltests', 'compiler_regressions', 'long_term_not_working', 'not_passing_yet', 'test_library')
@@ -1285,7 +1285,7 @@ def check_base(base, led, p, new_rows=False):
 # ---------------------------------------------------------------- landing-check
 
 # How a commit message or a FACTS or POSITIONS entry names rows: "R-642", "R-642, R-644 and R-651", and the
-# prose forms before R-N: "row 642", "rows 642, 644 and 651", "gap-ledger row 8"; not "row 314's", a part of the row.
+# prose forms before R-N: "R-642", "R-642, R-644 and R-651", "gap-ledger R-8"; not "R-314's", a part of the row.
 NUMS = r'\d{1,4}(?:(?:,? (?:and|or) |, )\d{1,4})*'
 KEYS = r'R-\d{1,4}(?:(?:,? (?:and|or) |, )R-\d{1,4})*'
 ROWS = r"(?:\b(?:gap-ledger |ledger )?(?:[Rr]ows? (" + NUMS + r")|(?<![\w/?-])(" + KEYS + r")))\b(?![’']s)(?!-\w)"

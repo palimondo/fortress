@@ -12,9 +12,9 @@ The skill never explains Fortress `where` clauses. It does not give their syntax
 
 **Established:** When the compiled checker checks a declaration that has a `where` clause, it treats each constraint `X extends B` in the clause as a bound on `X`. If `X` is a static parameter of the enclosing trait or object, a method that states this condition can use `X` as a `B` inside its body. If `X` is the function's own static parameter, the constraint becomes part of the function's arrow type. Each call is then checked against it, and a call whose inferred static argument breaks it is refused.
 
-**Conditions:** This covers trait constraints only. The checker does not check an explicitly written static argument at a top-level call against the bound: `g[\String\]("s")` is accepted and `g("s")` is refused (gap-ledger row 470). Dotted calls, uses of a type and `comprises` clauses are covered by F-256, not here. The entry is about the compiled checker only and says nothing about walk.
+**Conditions:** This covers trait constraints only. The checker does not check an explicitly written static argument at a top-level call against the bound: `g[\String\]("s")` is accepted and `g("s")` is refused (gap-ledger R-470). Dotted calls, uses of a type and `comprises` clauses are covered by F-256, not here. The entry is about the compiled checker only and says nothing about walk.
 
-**Consequence:** A worker can rely on the checker to refuse an inferred call that breaks a function's own constraint, and to accept a method body that relies on its condition. An accepted call with written static arguments does not prove that the constraint holds (row 470).
+**Consequence:** A worker can rely on the checker to refuse an inferred call that breaks a function's own constraint, and to accept a method body that relies on its condition. An accepted call with written static arguments does not prove that the constraint holds (R-470).
 
 **Evidence:** The tests `compiler_tests/WhereBoundMethodChecker` and `XXXWhereBoundFunctionCall`, and `compile-ladder/rung-library-distribute/REPORT.md` section 1. The library edits that came with the change are listed under F-242 and F-85.
 
@@ -22,7 +22,7 @@ The skill never explains Fortress `where` clauses. It does not give their syntax
 - "`where` clause", "trait constraint": a language concept that the skill lacks (see above).
 - "folds a constraint ... into its arrow": jargon. I read it as "makes the constraint part of the function's arrow type", but the skill never uses "fold" in this sense. The wording is unclear, though readable.
 - "the generic `distribute`", "the method conditions of `SUM`'s fusion pairs", "the identities' `cast`", "the typed `embiggen`": I could not resolve these library names without F-242 and F-85. The skill defines neither "fusion pairs" nor "identities" (of what?). From this sentence I can only tell that related library edits exist somewhere. The wording depends on the record.
-- Which test checks what: the entry does not say whether `XXXWhereBoundFunctionCall` records the hole of row 470 or asserts the refusal of `g("s")`. By `tests-writing.md`, an `XXX` compile test is green only when the compile fails with its message, so it must hold the refusal that happens today. The hole, which compiles, can then only be held by row 470. I had to work this out. The entry also gives no folder for the second test. Unclear wording.
+- Which test checks what: the entry does not say whether `XXXWhereBoundFunctionCall` records the hole of R-470 or asserts the refusal of `g("s")`. By `tests-writing.md`, an `XXX` compile test is green only when the compile fails with its message, so it must hold the refusal that happens today. The hole, which compiles, can then only be held by R-470. I had to work this out. The entry also gives no folder for the second test. Unclear wording.
 - The detail path starts at `compile-ladder/`, without `explorations/`, while F-256 gives a full path. This is minor and resolvable.
 
 ---
@@ -36,9 +36,9 @@ The skill never explains Fortress `where` clauses. It does not give their syntax
 
 `AnyList`'s clause of this kind is now in effect.
 
-**Conditions:** The opening happens only at a call, and only where the checker meets the trait itself. It does not happen where the checker reaches the trait as a parent of the argument's type (row 752). Walk instead binds the variable as a "symbolic type" at load. The measurement was taken on the rung's own tree, so it is a past value, not the current one. There, rewriting `AnyList`'s `addLeft`, `addRight` and "the comprehension's unwrap" lowered the distance from 49 to 45 (row 636's four sites). The checker count and walk's element types did not change.
+**Conditions:** The opening happens only at a call, and only where the checker meets the trait itself. It does not happen where the checker reaches the trait as a parent of the argument's type (R-752). Walk instead binds the variable as a "symbolic type" at load. The measurement was taken on the rung's own tree, so it is a past value, not the current one. There, rewriting `AnyList`'s `addLeft`, `addRight` and "the comprehension's unwrap" lowered the distance from 49 to 45 (R-636's four sites). The checker count and walk's element types did not change.
 
-**Consequence:** Library code can take apart an `AnyList`-like value at a call, and the checker keeps its element type abstract and separate per value. A worker must not expect this where the value's type is only a subtype of the comprising trait (row 752).
+**Consequence:** Library code can take apart an `AnyList`-like value at a call, and the checker keeps its element type abstract and separate per value. A worker must not expect this where the value's type is only a subtype of the comprising trait (R-752).
 
 **Evidence:** The tests `OpenTypeChecker`, `XXXOpenTypeEscapeChecker`, `XXXOpenTypeTwoChecker`, `XXXOpenTypeBoundEvidenceChecker`, `OpenTypeWalk` and `AnyListElementTypeWalk`, and `compile-ladder/rung-anylist-comprises/REPORT.md`.
 
@@ -49,7 +49,7 @@ The skill never explains Fortress `where` clauses. It does not give their syntax
 - "It refuses that type where another type is declared": I read it as "it refuses the new type in a place whose declared type is a different type". Unclear wording.
 - "`AnyList`'s clause is live" (the title): this could mean the checker now reads the clause, or that the clause is now present (not commented out) in the library. Two readings.
 - "respelled": the entry does not say whether the three library sites were rewritten as part of the landed change. It also does not say whether the drop of 4 comes from the rewriting or from the checker change. Two readings. "the comprehension's unwrap": I cannot tell which comprehension or which function is meant.
-- Three sites are named, but they are "row 636's four sites" and the distance falls by four. The entry does not say where the fourth comes from. Unclear wording.
+- Three sites are named, but they are "R-636's four sites" and the distance falls by four. The entry does not say where the fourth comes from. Unclear wording.
 - "binds the variable as a symbolic type at load": the skill does not define "symbolic type" (`interpreter.md` uses it once without a definition), and the entry does not say what this means for walk's behaviour. An implementation concept that I lack.
 - "the shape of Amin and Tate's 2016 unsoundness example": the entry names the shape but does not describe it, and the skill does not cite the paper. I know the paper from training ("Java and Scala's Type Systems are Unsound"). A worker without it must read `XXXOpenTypeBoundEvidenceChecker`.
 - The entry gives no test folders. I take `OpenTypeWalk` and `AnyListElementTypeWalk` to be in `tests/` and the rest in `compiler_tests/`. Minor.
@@ -79,22 +79,22 @@ The skill never explains Fortress `where` clauses. It does not give their syntax
 - with the constraints assumed: the conditional `extends` entry, the value parameters and the members;
 - without them: the static parameters, the declaration's own `where` clause, its `excludes` and `comprises` clauses and its other `extends` entries.
 
-The disambiguator drops every trait's and object's `throws` clause and contract, so neither is ever checked (row 781). An `extends` clause that binds a variable, or that holds a constraint of another kind, is read "as before". Library example: `List` extends `LexicographicOrder[\List[\E\],E\]` only where `E extends StandardTotalOrder[\E\]`.
+The disambiguator drops every trait's and object's `throws` clause and contract, so neither is ever checked (R-781). An `extends` clause that binds a variable, or that holds a constraint of another kind, is read "as before". Library example: `List` extends `LexicographicOrder[\List[\E\],E\]` only where `E extends StandardTotalOrder[\E\]`.
 
 **Conditions:**
-- A member that was checked under the condition can still be called where the condition fails (row 773).
-- Walk and the compiled run time treat the extension as unconditional (row 774).
+- A member that was checked under the condition can still be called where the condition fails (R-773).
+- Walk and the compiled run time treat the extension as unconditional (R-774).
 - Other readers of `extends` in the checker also treat it as unconditional: the inherited `excludes` clauses and the ancestors that the overloading checker sees. No ledger row holds these (report section 10).
 
 The site measurement was taken on the rung's own tree, against climb batch 17's gate: one site, `FortressLibrary.fss:2063`, was cleared, and none was added.
 
-**Consequence:** A worker can declare a conditional parent in the library and expect the checker to refuse a use of the subtype relation where the condition fails. A worker must not rely on that for members (row 773), for walk or the run time (row 774), for `excludes` or for overloading. A type that inherits through a conditional parent compiles (`CondExtendInheritedMember`).
+**Consequence:** A worker can declare a conditional parent in the library and expect the checker to refuse a use of the subtype relation where the condition fails. A worker must not rely on that for members (R-773), for walk or the run time (R-774), for `excludes` or for overloading. A type that inherits through a conditional parent compiles (`CondExtendInheritedMember`).
 
 **Evidence:** The tests `compiler_tests/CondExtendChecker`, `XXXCondExtendRefuseChecker`, `XXXCondExtendUnconditionalEntryChecker`, `XXXCondExtendExcludesChecker`, `XXXCondExtendComprisesChecker`, `XXXCondExtendParamBoundChecker`, `XXXCondExtendExcludesWhereChecker`, `CondExtendInheritedMember` and `tests/XXXConditionalExtensionTypeTestWalk`, and `compile-ladder/rung-checker-conditional-extension/REPORT.md` sections 1, 6 and 10.
 
 **Could not resolve:**
 - "`where` clause of trait constraints only", "a clause that binds a variable", "a constraint that is not a trait constraint": a language concept that the skill lacks. The `List` example gives the shape of a trait constraint but does not show the other kinds.
-- "the members are checked with the constraints holding": this could mean every member of the declaration, or only the members that the conditional parent requires or provides. Two readings. It matters: under the first, any member body may rely on the condition, and row 773 then applies to every member.
+- "the members are checked with the constraints holding": this could mean every member of the declaration, or only the members that the conditional parent requires or provides. Two readings. It matters: under the first, any member body may rely on the condition, and R-773 then applies to every member.
 - "read as before": the entry does not say what the reading before the change was (treated as unconditional, ignored, or refused). Unclear wording. A worker cannot tell how such a clause behaves now.
 - "no ledger row holds them": the entry does not say whether a worker who meets these readers should add a row. Not unclear wording, but the consequence is unstated.
 - "the value parameters": I take these to be an object's constructor parameters, since a trait has none. Minor.
@@ -115,13 +115,13 @@ The site measurement was taken on the rung's own tree, against climb batch 17's 
 
 Not checked:
 - a constraint whose bound names the method's own static parameters or a where-clause variable, at a dotted call or at a use of a type;
-- a static argument written at a top-level call (row 470).
+- a static argument written at a top-level call (R-470).
 
-Walk runs a dotted call that breaks a method's condition (row 777). Walk also mixes up a `comprises` where-clause variable with the same name in another declaration's bound (row 778). No site of the count or the distance moved (F-53 holds the current values).
+Walk runs a dotted call that breaks a method's condition (R-777). Walk also mixes up a `comprises` where-clause variable with the same name in another declaration's bound (R-778). No site of the count or the distance moved (F-53 holds the current values).
 
 **Conditions:** As listed above. Only trait constraints are covered.
 
-**Consequence:** A worker can rely on these refusals in the compiled checker, but not on walk (rows 777 and 778). A worker cannot use a type variable bound in a function's or method's `where` clause at all (both paths refuse it). A worker must not take an accepted call as proof in the unchecked cases.
+**Consequence:** A worker can rely on these refusals in the compiled checker, but not on walk (R-777 and R-778). A worker cannot use a type variable bound in a function's or method's `where` clause at all (both paths refuse it). A worker must not take an accepted call as proof in the unchecked cases.
 
 **Evidence:** The tests `XXXWhereBoundDottedCallChecker`, `WhereVariableBoundCallChecker`, `XXXWhereConstraintTypeUseChecker`, `XXXWhereConstraintExtendsChecker`, `XXXComprisesWhereBoundExtenderChecker`, `OpenTypeWhereConstraintChecker`, `XXXComprisesWhereConstraintExtenderChecker` and `OpenTypeWhereSelfBoundChecker`, and `explorations/compile-ladder/rung-checker-where-checks/REPORT.md` sections 1 and 6, with `SKEPTIC.md` beside it.
 
@@ -141,9 +141,9 @@ Walk runs a dotted call that breaks a method's condition (row 777). Walk also mi
 
 **Conditions:** The pin covers these two macros only. The `JAVA_FLAGS` pin is in `fastTrack` only.
 
-**Consequence:** A worker need not export a thread count for the suites, and should expect the suites (four threads) and the `env.sh` runners (one thread) to differ. The `-Xss` pin must stay: without it, `library_tests/TimingRungT` overflows a stack (row 640).
+**Consequence:** A worker need not export a thread count for the suites, and should expect the suites (four threads) and the `env.sh` runners (one thread) to differ. The `-Xss` pin must stay: without it, `library_tests/TimingRungT` overflows a stack (R-640).
 
-**Evidence:** P-125; row 640 (8 overflows in 12 runs with 1 MB stacks at four threads); `coordinator/process-engineering/build-efficiency.md` section 6.
+**Evidence:** P-125; R-640 (8 overflows in 12 runs with 1 MB stacks at four threads); `coordinator/process-engineering/build-efficiency.md` section 6.
 
 **Could not resolve:**
 - "The gate's other runners, which `env.sh` sets up, run at one thread": `gate.md`'s atomic runs set `FORTRESS_THREADS=4` on each command, and `testSpecData` is not mentioned. The sentence must therefore mean only the scripts that source `env.sh` (the ladder regression), but it reads as if it covered every other runner. Overbroad, unclear wording.

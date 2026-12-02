@@ -8,9 +8,9 @@
 - record.py apply record.apply: pass
 - ledger-clarity/apply.py rows.rewrite: pass
 - ledger.py add, row line 1 of rows.add, in "4. Operators and overloading under walk": pass
-  - row 1139, in "4. Operators and overloading under walk"
+  - R-1139, in "4. Operators and overloading under walk"
 - ledger.py add, row line 2 of rows.add, in "12. The compiled path: constructs, crashes and the switch-over": pass
-  - row 1140, in "12. The compiled path: constructs, crashes and the switch-over"
+  - R-1140, in "12. The compiled path: constructs, crashes and the switch-over"
 - record.py check --base 99035e231: pass
 - ledger.py check: pass
 - ledger.py landing-check b5a758846: pass
@@ -72,9 +72,9 @@ P-174: rewritten
 `python3 /home/user/fortress/explorations/coordinator/tools/record-landing/../ledger-clarity/apply.py /home/user/fortress-landing-36/tmp/rows.JU5dyv --root /home/user/fortress-landing-36`, exit 0.
 
 ```
-row 1136: rewritten (1193 characters); its earlier line is in fortress-gap-ledger-history.md
-row 879: rewritten (660 characters); its earlier line is in fortress-gap-ledger-history.md
-row 779: rewritten (1083 characters); its earlier line is in fortress-gap-ledger-history.md
+R-1136: rewritten (1193 characters); its earlier line is in fortress-gap-ledger-history.md
+R-879: rewritten (660 characters); its earlier line is in fortress-gap-ledger-history.md
+R-779: rewritten (1083 characters); its earlier line is in fortress-gap-ledger-history.md
 apply.py: 3 changes
 
 ```
@@ -84,7 +84,7 @@ apply.py: 3 changes
 `python3 /home/user/fortress-landing-36/explorations/coordinator/tools/ledger.py add /home/user/fortress-landing-36/tmp/adds.n7JjAb/row-1.txt --section 4. Operators and overloading under walk`, exit 0.
 
 ```
-row 1139, in "4. Operators and overloading under walk"
+R-1139, in "4. Operators and overloading under walk"
 rows that cite the same files: 33, 97, 98, 99, 159, 214, 225, 297, 341, 342, 355, 373, 380, 391, 398, 399, 410, 444, 467, 475 and 87 more
 
 ```
@@ -94,7 +94,7 @@ rows that cite the same files: 33, 97, 98, 99, 159, 214, 225, 297, 341, 342, 355
 `python3 /home/user/fortress-landing-36/explorations/coordinator/tools/ledger.py add /home/user/fortress-landing-36/tmp/adds.n7JjAb/row-2.txt --section 12. The compiled path: constructs, crashes and the switch-over`, exit 0.
 
 ```
-row 1140, in "12. The compiled path: constructs, crashes and the switch-over"
+R-1140, in "12. The compiled path: constructs, crashes and the switch-over"
 rows that cite the same files: 25, 30, 37, 44, 53, 54, 56, 58, 75, 76, 100, 120, 123, 140, 150, 160, 162, 169, 170, 174 and 61 more
 
 ```

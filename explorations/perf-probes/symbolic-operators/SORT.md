@@ -23,7 +23,7 @@
 
 Compared site by site with `explorations/compile-ladder/gate/distance-sites.tsv` (the batch 16 gate, 49 errors), with numbers masked:
 - **New: 205 errors.** All come from the overloading check.
-- **Gone: 1 error.** It is the BIG LEXICO "Function body has type TotalComparison" error, which depends on identity hashes (row 737).
+- **Gone: 1 error.** It is the BIG LEXICO "Function body has type TotalComparison" error, which depends on identity hashes (R-737).
 - So 253 = 49 − 1 + 205.
 
 | Family | Earlier probe | Now |
@@ -66,15 +66,15 @@ The declarations are `Indexed` (`FortressLibrary.fsi:1296`, `:1308`, `:1309`), `
 
 | Family | Errors | Kind | The fix in one sentence |
 |---|---|---|---|
-| String's four (`\|\|`, `\|\|\|`, `//`, `///`), row 585 | 40 | known fix | Juxtaposition's device (earlier way J): each family becomes three top-level operators, and String's api states Concatenable's and EmptyString's own `\|\|`. |
-| FlatString's `\|\|` pair, row 726 | 2 | known fix | Drop `opr \|\|(a:FlatString, self)` from `FlatString.fsi:20`, which the component lacks. |
-| EmptyString's `\|\|`, row 611 | 1 | known fix | Add the meet `opr \|\| (self, _:EmptyString): String = self` to EmptyString (`String.fss`), and also to its api when String's four are fixed. |
+| String's four (`\|\|`, `\|\|\|`, `//`, `///`), R-585 | 40 | known fix | Juxtaposition's device (earlier way J): each family becomes three top-level operators, and String's api states Concatenable's and EmptyString's own `\|\|`. |
+| FlatString's `\|\|` pair, R-726 | 2 | known fix | Drop `opr \|\|(a:FlatString, self)` from `FlatString.fsi:20`, which the component lacks. |
+| EmptyString's `\|\|`, R-611 | 1 | known fix | Add the meet `opr \|\| (self, _:EmptyString): String = self` to EmptyString (`String.fss`), and also to its api when String's four are fixed. |
 | `=` | 4 | known fix | Integral declares the meet `opr =(self,b:I):Boolean` (api and component, bodiless like Integral's other operators), and ZZ's api declares `opr =(self, b: ZZ)`, which its component already has. |
 | `\|_\|` | 3 | known fix | Maybe declares the meet `opr \|self\| : ZZ32`; SubString's api states the `opr \|self\|` its component has; Float's `\|self\|` returns `RR64`, not `Number`. |
 | Maybe's subscript | 1 | known fix | Maybe declares the meet `opr [i:ZZ32]:T throws NotFound`, with Condition's body restated in the component. |
 | Vector's and Matrix's top-level `+`/`-` (fancy rule) | 3 | known fix | Delete the api's six top-level Vector and Matrix `+`/`-` (`fsi:1649-1656`, `:1757-1764`), which the component never defines; the traits' own functional methods remain. |
 | Subscripts on generic `Indexed` | 124 | design choice | How a subscript overload over an unbounded index type `I` is to be typed. The team's own text calls the pair "not really a valid overloading". |
-| `^` | 21 | design choice | This is P1's open question (what a negative power gives). Under the E or Z library text, plus row 445's `AnyIntegral` exponent in the api and Float's meet `opr ^(self, b:RR64)`, all 21 clear. |
+| `^` | 21 | design choice | This is P1's open question (what a negative power gives). Under the E or Z library text, plus R-445's `AnyIntegral` exponent in the api and Float's meet `opr ^(self, b:RR64)`, all 21 clear. |
 | Arrays' scalar `+`/`-` beside AdditiveGroup's | 6 | design choice | Either Vector and Matrix stop being AdditiveGroups, or the checker uses self-type parameters in overload checks, or the scalar extension goes. |
 | The export check's 2 (outside the 205) | 2 | unclear | When the export check reads symbolic names it lists as missing declarations that api and component spell alike, word operators included. This looks like a fault of the check, not of the library. |
 
@@ -102,14 +102,14 @@ In the export messages only the order of entries changed, and FlatString's expor
 
 **String's four (40).**
 - The pairs are `(a:Any, self)` beside `(self, b:Any)` in String, at `FortressLibrary.fsi:2494-2514` and `.fss:4397-4429`, reported in 10 places.
-- The library's own way is rung M's device for juxtaposition: three top-level operators, `fss:4457`. The text's own shape is to move only `(a:Any, self)`, which the checker refuses (row 545).
+- The library's own way is rung M's device for juxtaposition: three top-level operators, `fss:4457`. The text's own shape is to move only `(a:Any, self)`, which the checker refuses (R-545).
 - My patch is the earlier probe's way J without F and without the conversion: 13 members leave String in the api and in the component, 12 top-level declarations enter, and String's api gains 5 lines. That is +46/−28 in 3 files.
 - Of PLAN item 38's three forms, J/JC is the only one that needs neither a checker change (JH) nor a change in what kind of string walk builds (JCp). The conversion C is a separate question (F-246).
 - Walk keeps every value. My `tmp/probe/OpProbe.fss` prints 39 identical lines on base and patch, among them `"s"||"t"`, `5||"s"`, `e||e` (EmptyString), `(1,2)|||"s"`, `//` and `///`, each with the same kind and depth.
 - Walk refuses one program differently. `XXXFunctionalMethodMeetOperator` is now refused at load as "first parameters a:[String,Any] and self:[T,ZZ32] are unrelated" (the new `FortressLibrary.fss:4457` beside the program's `||` on a trait that does not exclude String). The test's keys no longer hold. As the earlier probe found, the same refusal now meets any program that declares one of the four as a functional method of such a trait.
 
 **FlatString's pair (2).**
-- `FlatString.fsi:17` and `:20` are the same parameter types at two self positions (row 726), and the component lacks `:20`.
+- `FlatString.fsi:17` and `:20` are the same parameter types at two self positions (R-726), and the component lacks `:20`.
 - Patch: 1 line removed. Walk could never run the removed declaration.
 
 **EmptyString (1).**
@@ -155,7 +155,7 @@ In the export messages only the order of entries changed, and FlatString's expor
 **`^` (21): a design choice.**
 - MultiplicativeRing's api `^(self, other:ZZ64): T` (`fsi:283`) sits beside each integer type's `^(self, b:AnyIntegral):RR64` (`:472`, `:524`, `FortressBuiltin.fsi:110`, `:167`), beside Float's (`FortressBuiltin.fss:156-161`), plus the 5 component return-type errors.
 - Of the 21, 16 involve integer types and need the integer power typed at its own type. That forces P1's question, what a negative power gives.
-- The other 5 (RR32's 2 and Float's 3) clear with row 445's `AnyIntegral` in the api plus Float's meet, 4 lines. But P1's R and X contracts give the ring a different exponent, so even those lines are not independent of the contract.
+- The other 5 (RR32's 2 and Float's 3) clear with R-445's `AnyIntegral` in the api plus Float's meet, 4 lines. But P1's R and X contracts give the ring a different exponent, so even those lines are not independent of the contract.
 - **Measured:** P1's E/Z text plus the 4 lines (+33/−29 in 4 files) clears all 21, with nothing new.
 - **Walk.** The E/Z library text alone, without P1's natives, changes nothing: the whole folder gives the same result, and the 40 power tests pass apart from ReflectTest. Walk's values come from the natives. P1 measured that the E and Z natives move only the three team tests with `10^(-k)`.
 
@@ -238,7 +238,7 @@ All in gitignored `tmp/` under `/home/user/fortress-probe-opsort`:
    - SubString's api missing `|self|`.
    - Float's `|self|: Number`.
    - Maybe without the meets.
-4. For row 584's notes: the count on today's tree is 205, not 200. The +5 come from rung K, `c23b85fdc`.
+4. For R-584's notes: the count on today's tree is 205, not 200. The +5 come from rung K, `c23b85fdc`.
 
 ## For FACTS
 

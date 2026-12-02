@@ -1,6 +1,6 @@
 # Rung O, second skeptic: approved, with required corrections
 
-*The gather of climb batch 8 corrected the provisional row numbers to the final ones, each two higher: 559 to 568 are rows 561 to 570. The second skeptic's recommended rows R1 to R4 are rows 571 to 574.*
+*The gather of climb batch 8 corrected the provisional row numbers to the final ones, each two higher: 559 to 568 are R-561, R-562, R-563, R-564, R-565, R-566, R-567, R-568, R-569, R-570. The second skeptic's recommended rows R1 to R4 are R-571, R-572, R-573, R-574.*
 
 **Verdict: approved, with the required corrections of section 9.** Both grounds of my first refusal are repaired and gated, each repair is seen failing before its edit and passing after, and the change does what the judge's ruling says and nothing else. The per-provider check now reads every functional method a component's type inherits from an api, and it compares the meet without the self parameter wherever it sits. My own programs of both shapes give the verdicts the specification gives.
 
@@ -37,7 +37,7 @@ The repair's seven new tests, through `bash explorations/compile-ladder/climb-ba
 | `XXXFunctionalMethodMeetSelfSecondNoMeet` (guard) | "Saw expected failure" | "Saw expected failure" | "Saw expected failure" |
 | `XXXFunctionalMethodMeetJoinOfClosedTraits` (the memo) | clean compile, "Saw failure, but did not satisfy compile_err_contains; expected / Invalid overloading of side in trait Join", "Tests run: 1,  Failures: 1" | "Saw expected failure" | "Invalid overloading of side in trait Join:", "Saw expected failure" |
 | `InheritedFunctionalMethodStaticParamSameName` (`typecheck`) | "Invalid overloading of gen in trait Pair: ... [\R extends Object\](Gen[\Pair[\R\]\], Pair[\R\], Pair[\R\]->R)->R", "Tests run: 1,  Failures: 1" | "OK (1 test)" | ". typecheck ... OK", "OK (1 test)" |
-| `XXXFunctionalMethodMeetObjectExpression` (row 570) | "Invalid overloading of pick in component XXXFunctionalMethodMeetObjectExpression", "Saw failure, but did not satisfy compile_exception_contains", "Tests run: 1,  Failures: 1" | "OK Saw expected exception" | "OK Saw expected exception", "OK (1 test)" |
+| `XXXFunctionalMethodMeetObjectExpression` (R-570) | "Invalid overloading of pick in component XXXFunctionalMethodMeetObjectExpression", "Saw failure, but did not satisfy compile_exception_contains", "Tests run: 1,  Failures: 1" | "OK Saw expected exception" | "OK Saw expected exception", "OK (1 test)" |
 
 That is what the report quotes, in every cell.
 - Finding 1's test fails on the pre-repair head and passes on the repair; so does finding 2's.
@@ -68,7 +68,7 @@ These are the report's claims.
 
 | program | what it is | walk | compiled, base | compiled, pre-repair | compiled, head | verdict |
 |---|---|---|---|---|---|---|
-| `SkMidUse` (api `SkMidApi`) | object extends two api traits, `pick(n: ZZ32, self, s: String)`, no meet | `a` | api refused (function rule) | runs `a` | "Invalid overloading of pick in trait Z" | compiled right (Meet Rule for Functional Methods); walk is row 544 |
+| `SkMidUse` (api `SkMidApi`) | object extends two api traits, `pick(n: ZZ32, self, s: String)`, no meet | `a` | api refused (function rule) | runs `a` | "Invalid overloading of pick in trait Z" | compiled right (Meet Rule for Functional Methods); walk is R-544 |
 | `SkMidUseMeet` | the same with the object's own `pick` | `z`, `a` | api refused | `z`, `a` | `z`, `a` | agree |
 | `SkMidMix` | api trait beside a local trait, no meet | `a` | api refused | crash "Not in the trait table: Fa" | refused "in trait Z" | compiled right |
 | `SkMidMixMeet` | the same with the meet | `a`, `z` | (not run) | (not run) | `a`, `z` | agree |
@@ -128,7 +128,7 @@ What decides the failure:
 
 So the defect needs the self parameter after the first position and a meet narrower than each inherited declaration in a different parameter.
 
-This is a code-generation defect that the rung's correct acceptance newly reaches. It belongs with rows 564 to 566, which the worker homed the same way, but it is not among them. A program the checker accepts that then fails JVM verification at run time has its home in 2 (the shared prefix), and the test is owed in this batch.
+This is a code-generation defect that the rung's correct acceptance newly reaches. It belongs with R-564, R-565, R-566, which the worker homed the same way, but it is not among them. A program the checker accepts that then fails JVM verification at run time has its home in 2 (the shared prefix), and the test is owed in this batch.
 
 I wrote the pair, under names by topic, in `tmp/rung-overloading-checker/skeptic/r2/jt/`:
 - `XXXFunctionalMethodMeetNarrowedSelfNotFirst.fss`: one comment line, `println("REACHED")`, then two asserts citing `overloading.tex` sections "Meet Rule" and "Overloading Resolution", then `PASS`;
@@ -153,7 +153,7 @@ The decision is to leave a component's own abstract functional methods unread by
 The object need not declare its own, and that is what `SkAbsConc` shows:
 - `A` declares an abstract `pick(self)`, `B` a concrete one, and `object O extends { A, B } end` declares none;
 - it compiles on the base, the pre-repair and the head, and every run prints `b`, `b`, the second for `x: A = O`;
-- walk stops with an `InterpreterBug`, picking `A`'s abstract declaration (row 100's mechanism).
+- walk stops with an `InterpreterBug`, picking `A`'s abstract declaration (R-100's mechanism).
 
 **What the specification says.** The program is invalid twice over:
 - `O` inherits `A`'s abstract method and "any object inheriting an abstract method must define a body expression for the method" (`Specification/basic/traits.tex:571`);
@@ -169,7 +169,7 @@ The object need not declare its own, and that is what `SkAbsConc` shows:
 
 `SkAbsTrait` is the case decision 1 does make safe: two abstract declarations, and an object below that declares its own. It runs `o` on the base and the head; the specification refuses `Z`, but no call is ambiguous at run time.
 
-Home: no gated test can hold an over-acceptance by the compiled checker, since an XXX compile test demands a refusal that the checker does not give. So the row alone is its home, as row 487's is. Required correction 3 and recommended row R2.
+Home: no gated test can hold an over-acceptance by the compiled checker, since an XXX compile test demands a refusal that the checker does not give. So the row alone is its home, as R-487's is. Required correction 3 and recommended row R2.
 
 ## 5. Finding C: an older code-generation defect, self last (home 2, owed)
 
@@ -232,7 +232,7 @@ Both take a `Functional`, before the replacer and the capture renaming. `without
   - Two messages claim what that section does not say: `FunctionalMethodMeetInheritedFromApi.fss:13` and `FunctionalMethodMeetSelfSecond.fss:21`, "an object that provides one ... declaration runs that declaration". That is `Specification/basic/overloading.tex`, section "Overloading Resolution" (`:303-305`). Required correction 5.
   - `XXXFunctionalMethodMeetObjectExpression` keys on today's code-generation stop, the only failure today's run shows. It goes red when the checker refuses (seen on the base) or when code generation passes.
 - **Competing declarations (check 7).** Each of the sixteen new or promoted components is declared once across `ProjectFortress/tests/` and every `*_tests/` directory, and the api twice, as an api and as its component. The two names that required corrections 1 and 2 would add are declared nowhere. `ownStaticParamsApart`, `functionalMethodsAtOnePosition`, `staticParamsInScope`, `declaredInUnit` and `withoutSelf` occur only in `OverloadingChecker.scala`, and `withClauseParams` only in `TypeAnalyzer.scala`, over `ProjectFortress/src/com/sun/fortress/`.
-- **record.md (check 8).** The ledger notes cite existing rows 556, 557, 477, 546, 547, 545, 375 and 544, and renumber nothing. The new rows 561 to 570 are provisional, which is the gather's to number. I checked their statements against my runs:
+- **record.md (check 8).** The ledger notes cite existing R-556, R-557, R-477, R-546, R-547, R-545, R-375 and R-544, and renumber nothing. The new R-561, R-562, R-563, R-564, R-565, R-566, R-567, R-568, R-569, R-570 are provisional, which is the gather's to number. I checked their statements against my runs:
   - 568's base and head behaviour (`SkFmUse*`);
   - 569's (`SkSelfAtOne`, `SkInAtOne`, the base's refusal of `FunctionalMethodMeetSelfSecond`);
   - 562's base failure (the table above);
@@ -241,7 +241,7 @@ Both take a `Functional`, before the replacer and the capture renaming. `without
 
   The base memo key is at `:452` and the base `isMeet` call at `:516`, as cited. The FACTS entry overstates in one sentence (section 4; required correction 3).
 - **The three homes (check 9).**
-  - **Home 1.** I ran each and saw it pass: `FunctionalMethodMeetPerProvider`, `FunctionalMethodMeetSelfSecond`, `XXXFunctionalMethodMeetInheritedFromApi`, `GenericTraitExcludesKindEnv`, `InheritedMethodStaticParamSameName`, `InheritedFunctionalMethodStaticParamSameName` and `XXXFunctionalMethodMeetJoinOfClosedTraits`. Row 477's home is the distance stage, whose `#crash` rows have no `Character` row (`tmp/rung-overloading-checker/distance-repair/distance.txt`).
+  - **Home 1.** I ran each and saw it pass: `FunctionalMethodMeetPerProvider`, `FunctionalMethodMeetSelfSecond`, `XXXFunctionalMethodMeetInheritedFromApi`, `GenericTraitExcludesKindEnv`, `InheritedMethodStaticParamSameName`, `InheritedFunctionalMethodStaticParamSameName` and `XXXFunctionalMethodMeetJoinOfClosedTraits`. R-477's home is the distance stage, whose `#crash` rows have no `Character` row (`tmp/rung-overloading-checker/distance-repair/distance.txt`).
   - **Home 2.** These are XXX-named with `.test` files the harness treats as expected failures; the tracks ran them green at `0a3350fa2`, and I ran `XXXComprisesMeetGenericTrait` and `XXXFunctionalMethodMeetObjectExpression` myself:
     - `XXXInheritedAbstractMethodStaticParamSameName`;
     - `XXXComprisesMeetGenericFunctions`;
@@ -260,8 +260,8 @@ Both take a `Functional`, before the replacer and the capture renaming. `without
 
   These are the report's figures. The befores are batch 7b's landed tables; `git log b0eb41516..493b4076f -- Library/ ProjectFortress/src/ ProjectFortress/LibraryBuiltin/` printed nothing in the first judgement.
 - **The ledger and the sibling sites (check 11).**
-  - I searched the ledger for "abstract", "neither body", "Duplicate method", "ClassFormatError", "self position" and "selfPosition". Row 100 is walk's choice of an inherited abstract declaration (the mechanism of walk's crash on `SkAbsConc`), and row 405 is walk's untyped parameters. No row covers findings A, B or C or the message.
-  - Row 544 covers walk's acceptance of `SkMidUse`, `SkMidMix` and `SkGenUse`.
+  - I searched the ledger for "abstract", "neither body", "Duplicate method", "ClassFormatError", "self position" and "selfPosition". R-100 is walk's choice of an inherited abstract declaration (the mechanism of walk's crash on `SkAbsConc`), and R-405 is walk's untyped parameters. No row covers findings A, B or C or the message.
+  - R-544 covers walk's acceptance of `SkMidUse`, `SkMidMix` and `SkGenUse`.
   - The sibling sites of the repaired self-first defect are counted in section 6.
 - **Decisions (check 12).**
   - **"The specification stays the standard."** Followed: the rule as built is the text's. Where the build departs from the text, the report says so: a component's own abstract declarations, and object expressions.
@@ -273,12 +273,12 @@ Both take a `Functional`, before the replacer and the capture renaming. `without
 
 ## 8. Stops met, as the rung stands
 
-- **"A compiled test whose verdict changes other than by O's intent"**, read with the record's "the expected failures of rows 543 and 546" keeping their verdict. `ProjectFortress/compiler_tests/XXXComprisesMeetGenericTrait.test:1-3` moved from a compile refusal to a run-stage `ClassCastException`, since the Meet Rule for Functional Methods makes the program valid. Reversible; lifted by POSITIONS, "Reversible stops do not hold a batch." (`explorations/coordinator/POSITIONS.md:98`).
-- **"The Meet Rule dropped for a type that provides both functional methods", an object expression.** `OverloadingChecker.scala:331` (the per-provider loop visits declared traits and objects only) with `:534` (the top level accepts the pair). `XXXFunctionalMethodMeetObjectExpression.fss` is refused on the base and passed by the checker at the head, then stopped by code generation (row 375). Reversible; lifted by the same position.
+- **"A compiled test whose verdict changes other than by O's intent"**, read with the record's "the expected failures of R-543 and R-546" keeping their verdict. `ProjectFortress/compiler_tests/XXXComprisesMeetGenericTrait.test:1-3` moved from a compile refusal to a run-stage `ClassCastException`, since the Meet Rule for Functional Methods makes the program valid. Reversible; lifted by POSITIONS, "Reversible stops do not hold a batch." (`explorations/coordinator/POSITIONS.md:98`).
+- **"The Meet Rule dropped for a type that provides both functional methods", an object expression.** `OverloadingChecker.scala:331` (the per-provider loop visits declared traits and objects only) with `:534` (the top level accepts the pair). `XXXFunctionalMethodMeetObjectExpression.fss` is refused on the base and passed by the checker at the head, then stopped by code generation (R-375). Reversible; lifted by the same position.
 - **Finding 1's form of that stop** (a component's type inheriting both declarations from an api) was met at `10d1e672b` and is no longer met: `XXXFunctionalMethodMeetInheritedFromApi` and my `SkMidUse`, `SkMidMix` and `SkGenUse` are refused at the head.
 - **Not met:**
   - `SkAbsConc` is accepted by the base too, so no rule was dropped.
-  - Row 545's family is refused as on the base (`SkMixedTop`).
+  - R-545's family is refused as on the base (`SkMixedTop`).
   - There is no library edit, and no file of rung I's: `TypeAnalyzer.scala`'s edit is `pExcInner` and a private helper.
 
 ## 9. Required corrections (for the commit stage)
@@ -288,7 +288,7 @@ Both take a `Functional`, before the replacer and the capture renaming. `without
    - `FunctionalMethodMeetNarrowedSelfNotFirstLink.test` (`link`);
    - `XXXFunctionalMethodMeetNarrowedSelfNotFirst.test` (`run`, `run_out_does_not_contain=REACHED`).
 
-   They are shown through the harness in section 3. Open recommended row R1 and name it beside rows 564 to 566 in the report's defect homes and the record.
+   They are shown through the harness in section 3. Open recommended row R1 and name it beside R-564, R-565, R-566 in the report's defect homes and the record.
 2. **Finding C's home 2.** Add the three files of `tmp/rung-overloading-checker/skeptic/r2/jt2/`:
    - `XXXFunctionalMethodOverloadSelfLast.fss`;
    - `FunctionalMethodOverloadSelfLastLink.test` (`link`);
@@ -315,9 +315,9 @@ Both take a `Functional`, before the replacer and the capture renaming. `without
 - **R2.** The compiled checkers accept an object that inherits an abstract functional method from one trait and a concrete one of the same name and parameter types from another, declaring none of its own, and run the concrete one: `SkAbsConc`, `b`, `b` on the base and since rung O, the second for a call typed by the abstract declaration's trait.
   - The abstract-method checker counts the inherited concrete declaration as the implementation (`AbstractMethodChecker.scala:90-103`).
   - The per-provider check reads no component-own abstract functional method (`OverloadingChecker.scala:139-141`), though it reads abstract dotted methods (`:169-171`; the dotted twin `SkAbsConcDot` is refused "Invalid overloading of m in trait O").
-  - Walk: `InterpreterBug ... MethodClosure pick(self:A) ... has neither body nor def`, row 100's mechanism.
+  - Walk: `InterpreterBug ... MethodClosure pick(self:A) ... has neither body nor def`, R-100's mechanism.
 
-  Specification: `Specification/basic/traits.tex:571` ("any object inheriting an abstract method must define a body expression for the method"); the Meet Rule for Functional Methods with "provides" (`traits.tex:528-529`). Home: the row alone, as row 487's, since no XXX compile test can hold an over-acceptance. Checker defect.
+  Specification: `Specification/basic/traits.tex:571` ("any object inheriting an abstract method must define a body expression for the method"); the Meet Rule for Functional Methods with "provides" (`traits.tex:528-529`). Home: the row alone, as R-487's, since no XXX compile test can hold an over-acceptance. Checker defect.
 - **R3.** The compiled call of a functional method with self last, overloaded in an object by its own declarations beside an inherited one, casts an argument to the wrong parameter type. `SkNarrowLastOld` prints `REACHED`, `C1`, then "ClassCastException: class SkNarrowLastOld$C cannot be cast to class SkNarrowLastOld$N1" on the call whose one applicable declaration is `C0`, on the base and since rung O. Walk prints `C1`, `C0`. The program is valid (`Specification/basic/overloading.tex`, section "Overloading Resolution"). Home 2: the pair of required correction 2. Codegen defect, older than climb batch 8.
 - **R4.** The compiled checker's "There are multiple declarations of f with the same parameter type" message prints the domain without its first element, so for a functional method whose self is not first it names the self type in place of the first parameter (`OverloadingChecker.scala:423`, `makeDomainFromArrow(at, isMethod)`). `SkDupSelfSecond` gives "(B)" in the trait and "(N1, B)" at the top level, on the base and the head. Message defect; the specification is silent on messages; the row alone, quoting the two lines.
 
@@ -334,7 +334,7 @@ Both take a `Functional`, before the replacer and the capture renaming. `without
 
 # Rung O, first skeptic: refused
 
-**Verdict: refused.** The one thing that must change: the per-provider check, which now carries the Meet Rule for Functional Methods alone, must judge every trait or object that provides both declarations, at every self position. As built it skips the declarations a component's type inherits from an api, so a program the base refused now compiles and runs with no meet (finding 1), and it misjudges the meet when the self parameter is not first, so a type that declares its own meet is refused (finding 2). Each gets a home before the second skeptic: repaired with an assertion seen failing on the base, or an XXX test with a ledger row and the stop listed. The rest of the rung checks out: the three tests fail on the base and pass at the head as quoted, the capture and row 557 fixes give the verdicts the specification gives, row 477's crash rows are gone, and the tables match the report.
+**Verdict: refused.** The one thing that must change: the per-provider check, which now carries the Meet Rule for Functional Methods alone, must judge every trait or object that provides both declarations, at every self position. As built it skips the declarations a component's type inherits from an api, so a program the base refused now compiles and runs with no meet (finding 1), and it misjudges the meet when the self parameter is not first, so a type that declares its own meet is refused (finding 2). Each gets a home before the second skeptic: repaired with an assertion seen failing on the base, or an XXX test with a ledger row and the stop listed. The rest of the rung checks out: the three tests fail on the base and pass at the head as quoted, the capture and R-557 fixes give the verdicts the specification gives, R-477's crash rows are gone, and the tables match the report.
 
 Tree: the branch `wip/rung-overloading-checker` at `10d1e672b`, base `493b4076f`, the test-only commit `573381500`. I built each state myself (`ant compileAll`, `global.map` restored, caches wiped, the library-order rebuild), the base twice and the head twice. My programs are under `tmp/rung-overloading-checker/skeptic/`. Below, "probe.sh" means `bin/fortress compile X.fss` then `bin/fortress run X` with the component's cache entries removed first, and "walk" means `bin/fortress X.fss`. Everything ran at one thread: the rung touches no mutable state, field, atomic block or write into a library's state.
 
@@ -353,7 +353,7 @@ My program, `api/SkFmApi.fsi` with `.fss`: `trait Fa  pick(self): String end` an
   ```
 - **Head** (`10d1e672b`, `apirun.sh head`). The api compiles, as the text allows. `SkFmUse` compiles and its run prints `a` (rc=0).
 - **The same declarations in one component** (`SkFmLocal.fss`) are refused at the head: "Invalid overloading of pick in trait Z: Fa->String ... and Fb->String".
-- **What the specification says.** The program is invalid: `Z` provides both declarations and no declaration on their meet (`Specification/advanced/overloading.tex`, "Meet Rule", the Meet Rule for Functional Methods; "provides", `Specification/basic/traits.tex:528-529`). Walk prints `a` (row 544's walk defect).
+- **What the specification says.** The program is invalid: `Z` provides both declarations and no declaration on their meet (`Specification/advanced/overloading.tex`, "Meet Rule", the Meet Rule for Functional Methods; "provides", `Specification/basic/traits.tex:528-529`). Walk prints `a` (R-544's walk defect).
 - **The failure mode, loud to quiet.** `api/SkFmUse3.fss` binds `x: Fa = Z` and `y: Fb = Z` and prints `pick(x) " " pick(y)`. At the head it compiles, and the run prints `a   a` (walk prints `a a`). A call whose static type is `Fb` runs `Fa`'s declaration. The base refused the family at compile time; the head chooses `Fa`'s declaration silently.
 - **The hole is older than the rung.** Its two-api form, `Fa` and `Fb` in two apis (`api/SkFmUse2.fss`, `apirun2.sh`), compiles and runs `a` on the base and on the head. On the base nothing refused it either: the top-level set of `SkFmUse2` holds no `pick`, and its per-provider check drops both declarations. The rung's relaxation widens the hole to the one-api case, which the base refused.
 
@@ -459,28 +459,28 @@ The hit still depends on hash order, so the gate's whole-suite JVM may differ on
 
 ## 5. Stops met
 
-- **"A compiled test whose verdict changes other than by this rung's intent".** The worker named this one. `ProjectFortress/compiler_tests/XXXComprisesMeetGenericTrait.test:1-3`: row 546's expected failure moved from a compile-stage refusal to a run-stage `ClassCastException`, against the record's "the expected failures of rows 543 and 546" keeping their verdict. I agree with the worker's reading. Under the Meet Rule for Functional Methods the program is valid: `V[\X\]`, the only type that provides both, provides its own `tag`. The new verdict is the specification's, and the run-time failure has its home-2 test. Reversible.
+- **"A compiled test whose verdict changes other than by this rung's intent".** The worker named this one. `ProjectFortress/compiler_tests/XXXComprisesMeetGenericTrait.test:1-3`: R-546's expected failure moved from a compile-stage refusal to a run-stage `ClassCastException`, against the record's "the expected failures of R-543 and R-546" keeping their verdict. I agree with the worker's reading. Under the Meet Rule for Functional Methods the program is valid: `V[\X\]`, the only type that provides both, provides its own `tag`. The new verdict is the specification's, and the run-time failure has its home-2 test. Reversible.
 - **"The Meet Rule dropped for a type that provides both functional methods".** The worker did not name this one. `OverloadingChecker.scala:137-139` with `:523`: `SkFmUse` (finding 1) is refused on the base and compiles and runs at the head, with `Z` checked nowhere. Reversible, but it is a defect, and I refuse on it.
 
 ## 6. The diff against the specification (check 4)
 
-- **The top-level relaxation** (`:523`, `:548-557`): two functional methods at one self position, with `!isMethod`. It matches the rule's first condition, `i = j`. A function beside a functional method is untouched. `probes/SkMixedTop.fss` is refused the same on the base and the head, "Invalid overloading of tag in component SkMixedTop: (T & {V, W})->ZZ32 ... and S->ZZ32", and walk refuses it ("first parameters s:[S] and self:[T] are unrelated"): row 545 unchanged. `probes/SkUnrelatedOnly.fss` (two unrelated traits, no type providing both) is refused on the base and runs `A B` at the head; walk prints `AB`.
-- **The per-provider check still refuses a provider that lacks the meet.** `probes/SkNoMeetTwoParams.fss` (self first) and `probes/SkNoMeetSelfAtOne.fss` (self second) are refused at the head, "Invalid overloading of pick in trait D". Walk prints `A` for both (row 544). The check is sound where it reads; findings 1 and 2 are about what it does not read and how it compares.
+- **The top-level relaxation** (`:523`, `:548-557`): two functional methods at one self position, with `!isMethod`. It matches the rule's first condition, `i = j`. A function beside a functional method is untouched. `probes/SkMixedTop.fss` is refused the same on the base and the head, "Invalid overloading of tag in component SkMixedTop: (T & {V, W})->ZZ32 ... and S->ZZ32", and walk refuses it ("first parameters s:[S] and self:[T] are unrelated"): R-545 unchanged. `probes/SkUnrelatedOnly.fss` (two unrelated traits, no type providing both) is refused on the base and runs `A B` at the head; walk prints `AB`.
+- **The per-provider check still refuses a provider that lacks the meet.** `probes/SkNoMeetTwoParams.fss` (self first) and `probes/SkNoMeetSelfAtOne.fss` (self second) are refused at the head, "Invalid overloading of pick in trait D". Walk prints `A` for both (R-544). The check is sound where it reads; findings 1 and 2 are about what it does not read and how it compares.
 - **The `implemented` filter** (`:149-154`) drops an abstract declaration only when a strict subtype's declaration has an equivalent arrow, self included. That is narrower than the specification's inheritance rule, which compares parameter types without self (`Specification/basic/traits.tex:520-527`), and harmless where the Subtype Rule settles the rest.
 - **The capture** (`:173-191`, called at `:142` and `:162`): only clashing names are renamed, before the replacer, to the first free `R$n`. Both branches are verified against renamed copies:
   - Dotted, the worker's test.
   - Functional method, mine: `probes/SkCapFmGen.fss`, `Gen[\E\].gen[\R\](self, x: E, f: E -> R)` inherited by `Pair[\R\] extends Gen[\Pair[\R\]\]`, which declares `gen[\G\]`.
     - Base: "Invalid overloading of gen in trait Pair: ... [\R extends Object\](Gen[\Pair[\R\]\], Pair[\R\], Pair[\R\]->R)->R".
-    - Head: the checker passes and code generation stops with "java.util.zip.ZipException: duplicate entry", the same verdict the renamed copy `SkCapFmGenRenamed` (`gen[\Q\]`) gives on the base and the head. That is row 565's defect.
+    - Head: the checker passes and code generation stops with "java.util.zip.ZipException: duplicate entry", the same verdict the renamed copy `SkCapFmGenRenamed` (`gen[\Q\]`) gives on the base and the head. That is R-565's defect.
     - Walk: "Missing type G" for both.
   - The functional-method branch has no gated assertion (required correction 3).
   - `probes/SkCapCall.fss` calls an inherited generic method through `h: Holder[\ZZ32\]`, where `Holder[\R\] extends Box[\R\]` and the method is `mapIt[\R\]`. It compiles and prints `v 5` (walk `v5`), as its renamed copy does. The `STypesUtil.inheritedMethods` site shows no capture at a call.
 - **The memo** (`:481-486`, `:497-498`, `:328`, `:362`): the key holds everything `validOverloadingInner` reads. A valid answer is reused only under equal arrows, signature sets, `isMethod` and static parameters in scope. AST equality is structural (`nodes/ArrowType.java:96-111`).
-- **Row 557** (`TypeAnalyzer.scala:438`, `:760-774`): the reciprocal entry's free parameters are read as rigid variables. That can only miss an exclusion, never invent one, and the forward clause finds it (`excludesClause` is transitive, `:776-791`). My variant `probes/SkKindEnvSub.fss` has a two-parameter `Rg[\I, J\] excludes { Txt0 }`, and the function's second parameter is a subtrait `Txt1` of the excluded `Txt0`.
+- **R-557** (`TypeAnalyzer.scala:438`, `:760-774`): the reciprocal entry's free parameters are read as rigid variables. That can only miss an exclusion, never invent one, and the forward clause finds it (`excludesClause` is transitive, `:776-791`). My variant `probes/SkKindEnvSub.fss` has a two-parameter `Rg[\I, J\] excludes { Txt0 }`, and the function's second parameter is a subtrait `Txt1` of the excluded `Txt0`.
   - Base: "I is not in the kind env [][][]".
   - Head: compiles and prints `true`, `false`.
   - Walk: `true`, `false`.
-- **Row 477** (`Types.java:65`, `:79`, `:86`): `Shell` switches `WellKnownNames` before `Types` (`Shell.java:375-376`, `:384-385`). The worker's after-table has no `Character` row; the four other crash rows remain. The six new errors are in bodies the crashes hid (`String.fss:325-331`, `FortressLibrary.fss:4309`, `:4325`): `assert` on two strings, and `ZZ32->ZZ32` applied to an `RR64`. None of them names `Char`. `probes/SkCharLit.fss` (compiler world) prints `q` and `char  q` on the base and the head; walk prints `char q`. The extra space is row 76.
+- **R-477** (`Types.java:65`, `:79`, `:86`): `Shell` switches `WellKnownNames` before `Types` (`Shell.java:375-376`, `:384-385`). The worker's after-table has no `Character` row; the four other crash rows remain. The six new errors are in bodies the crashes hid (`String.fss:325-331`, `FortressLibrary.fss:4309`, `:4325`): `assert` on two strings, and `ZZ32->ZZ32` applied to an `RR64`. None of them names `Char`. `probes/SkCharLit.fss` (compiler world) prints `q` and `char  q` on the base and the head; walk prints `char q`. The extra space is R-76.
 
 ## 7. The rest of the checks
 
@@ -501,7 +501,7 @@ The hit still depends on hash order, so the gate's whole-suite JVM may differ on
   - Both match the report's 89 and 568.
   - Before: the landed `climb-batch-7b/gate/checker-count.txt` 59 and `distance.txt` 598. `git log b0eb41516..493b4076f -- Library/ ProjectFortress/src/ ProjectFortress/LibraryBuiltin/` prints nothing.
   - Both stages must run again after the repair.
-- **Ledger and sibling sites (check 11).** No existing row covers finding 1 or finding 2: I searched for "isMeet", "self position", "functional method" and "api". Row 544 is walk's acceptance in both. Row 547's shape is `SkBetween`'s; my one-JVM base run did not reproduce its acceptance with the worker's program. The worker's provisional rows 561 to 567 are new. Row 21 is walk's generic-method inference, near 567 but not it.
+- **Ledger and sibling sites (check 11).** No existing row covers finding 1 or finding 2: I searched for "isMeet", "self position", "functional method" and "api". R-544 is walk's acceptance in both. R-547's shape is `SkBetween`'s; my one-JVM base run did not reproduce its acceptance with the worker's program. The worker's provisional R-561, R-562, R-563, R-564, R-565, R-566, R-567 are new. R-21 is walk's generic-method inference, near 567 but not it.
 - **Decisions (check 12).**
   - "The specification stays the standard": followed in what the rung reads. The rule as built still departs from the text in findings 1 and 2.
   - "The library route.": no prelude declaration.
@@ -515,17 +515,17 @@ The hit still depends on hash order, so the gate's whole-suite JVM may differ on
 | `SkSelfAtZero` | C, A | refused at top level | C, A | agree; specification valid |
 | `SkSelfAtOne` | C, A | refused, top level and trait C | refused in trait C | specification against compiled: finding 2 |
 | `SkInAtOne` | true | refused, both | refused in trait C | finding 2 |
-| `SkNoMeetTwoParams`, `SkNoMeetSelfAtOne` | A | refused, both | refused in trait D | compiled right; walk is row 544 |
+| `SkNoMeetTwoParams`, `SkNoMeetSelfAtOne` | A | refused, both | refused in trait D | compiled right; walk is R-544 |
 | `SkUnrelatedOnly` | AB | refused at top level | A B | agree; specification valid |
 | `SkFmUse` (one api) | a | refused in the api | runs `a` | compiled head wrong: finding 1 |
 | `SkFmUse2` (two apis) | a | runs `a` | runs `a` | both wrong, pre-existing |
 | `SkFmUse3` | a a | refused in the api | `a   a` | loud to quiet |
 | `SkFmLocal` | a | refused, both | refused in trait Z | compiled right |
-| `SkCapFmGen`, renamed | Missing type G | refused (captured), renamed ZipException | ZipException, both | capture fixed; row 565 |
+| `SkCapFmGen`, renamed | Missing type G | refused (captured), renamed ZipException | ZipException, both | capture fixed; R-565 |
 | `SkCapDot`, `SkCapCall`, renamed | v5 | v 5 | v 5 | unchanged controls |
 | `SkKindEnvSub` | true, false | I is not in the kind env | true, false | agree |
-| `SkCharLit` | q, char q | q, char  q | q, char  q | unchanged; row 76 |
-| `SkMixedTop` | refused | refused | refused | unchanged; row 545 |
+| `SkCharLit` | q, char q | q, char  q | q, char  q | unchanged; R-76 |
+| `SkMixedTop` | refused | refused | refused | unchanged; R-545 |
 | `SkBetween`, `SkBetweenC` | B | memo on accepted, off refused | refused both | memo fixed; finding in section 4 |
 
 ## 9. Required corrections (besides the refusal's one thing)

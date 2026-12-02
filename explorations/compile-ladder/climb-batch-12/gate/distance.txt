@@ -13,10 +13,10 @@
 #class	R3	2	return type: other declared-type slips
 #class	X1	3	export: component against api
 #class	Z1	11	sizes: arithmetic on nat static arguments
-#class	F1	4	reductions: fusion pairs' bound (row 433)
+#class	F1	4	reductions: fusion pairs' bound (R-433)
 #class	I3	3	integers in generic code: a numeral where a type parameter is expected
 #class	S1	29	self type: a generic trait's self is not its type parameter
-#class	R4	1	StandardMinMax's (T,T) slip in bodies (row 421)
+#class	R4	1	StandardMinMax's (T,T) slip in bodies (R-421)
 #class	V1	25	arrays: element type bounded by Number, which declares no arithmetic
 #class	V2	28	arrays: a sized array's body or factory (sizes lost in joins and factories)
 #class	G1	18	generic code with no bound compares its values (tuples' <, CMP; LexicographicOrder)

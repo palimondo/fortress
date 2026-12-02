@@ -1,6 +1,6 @@
 # Skeptic: rung X, the comprises clause in the 2012 reading (climb batch 7C, rung-spec-comprises)
 
-*Note added at the gather: the rung's provisional rows 488 and 489, as this file cites them, are the ledger's rows 491 and 492; rung Y's rows are 487 to 490.*
+*Note added at the gather: the rung's provisional R-488 and R-489, as this file cites them, are the ledger's R-491 and R-492; rung Y's rows are 487 to 490.*
 
 **Verdict: approved, with required corrections.** The edit does what the decision asks, in the S1 form, and the text states rung Y's rule for every shape I measured under a shadow of Y's edit. One sentence of the new normative text is broader than the decision: read literally, it admits a `where`-clause variable in a listed type's static arguments, which the later Types chapter excludes, the entry's own Rationale denies and both paths refuse (correction 1). The other corrections are wording and record fixes. Nothing here contradicts a decision of Pavol's.
 
@@ -66,8 +66,8 @@ X adds no test. The two re-anchored tests change only the line numbers in their 
   - `TypeHierarchyChecker.scala:191-240`, `:254-266`, Y's.
   - `TypeAnalyzer.scala:152-157` (subtyping by coverage) and `:441-447` (a closed trait excludes what excludes every listed type), both value-level and consistent with the new text.
   - `ExclusionOracle.scala:251-275` (closed types).
-  - `ExportChecker.scala:721-738` (the ellipsis, row 354).
-  - The interpreter's `FType.java:283`, walk's exclusion test (row 407).
+  - `ExportChecker.scala:721-738` (the ellipsis, R-354).
+  - The interpreter's `FType.java:283`, walk's exclusion test (R-407).
 - No site states a rule the new text contradicts.
 
 ## 8. The record
@@ -77,10 +77,10 @@ X adds no test. The two re-anchored tests change only the line numbers in their 
   - `:220-222` is `:225-227`, `:193-194` is `:198-199`, `:236-241` is `:269-274`.
   - `:525-531` is `:585-591`, `:446-448` is `:506-508`.
   - The base's numbering: `:299-313` is `:327-341`, `:262-279` is `:290-307`, `:241-246` is `:269-274`; `:160-162` is unmoved.
-  - All are equal. Rows 22, 53, 55, 77, 150, 226, 354, 356, 357, 371, 372, 380, 397, 405, 406, 414, 115, 118 and 459 cite what the notes say they cite (`grep` of `explorations/fortress-gap-ledger.md`).
+  - All are equal. R-22, R-53, R-55, R-77, R-150, R-226, R-354, R-356, R-357, R-371, R-372, R-380, R-397, R-405, R-406, R-414, R-115, R-118 and R-459 cite what the notes say they cite (`grep` of `explorations/fortress-gap-ledger.md`).
   - One `traits.tex` citation outside the table is not named, the Astra comparison's `traits.tex:228-235` ("Disagreements resolved", item 7, now in `explorations/fortress-gap-ledger-history.md`); the record's general sentence on the Working Draft's numbering covers it.
 - The FACTS entry: the new entry is true as written. The correction to "The tower closure of `02d09a39f` has no spelling the compiler's checker accepts" says the rendered text "refuses an extender the clause does not list unless it is a trait with static parameters whose every extender is below a listed type, `:241-248`". The text also admits an unlisted extender below a listed type, and a trait with a clause of its own (`traits.tex:241-244`; `SkThroughOwnClause`). Correction 7.
-- Rows 488 and 489 are checkable from their probes. My measurements strengthen both (recommended rows).
+- R-488 and R-489 are checkable from their probes. My measurements strengthen both (recommended rows).
 
 ## 9. The differentials (one thread; the rung writes no state)
 
@@ -92,24 +92,24 @@ All on this tree (`a30516fa3`, the base's checker and interpreter), `FORTRESS_TH
 | `SkGenSameParams` (`G[\X\] extends T[\X\]`, parameters all `T`'s) | PASS | refused | accepted; PASS | allowed (D2) | agree after Y; the judgement's narrower words would refuse it |
 | `SkExtraParam` (`T[\X\]`; `G[\X, Y\]`) | PASS | refused | accepted; PASS | allowed (S4) | agree after Y |
 | `SkThroughOwnClause` (listed types extend `T` through `M`) | PASS | accepted; PASS | accepted; PASS | allowed (D1) | agree; the old note's "explicitly" would refuse it |
-| `SkGenNoExtender` | PASS | refused | refused | refused ("at least one") | walk diverges; the specification settles it against walk, row 22 |
-| `SkGenOneUnlisted` | "ObjZ is a T and not an A" | refused | refused | refused | the same, row 22 |
-| `SkGenObject` (`object Obj[\X\] extends T`) | "Obj[ZZ32] is a T and not an A" | refused (and "Obj[\X\] excludes T but it extends T") | refused | refused | the same, row 22 |
-| `SkInstanceWrongArg` (`FooS extends Foo[\String\]`, listed `Foo[\ZZ32\]`) | "FooS is a T and not a Foo[ZZ32]" | refused | refused | refused | the same, row 22 |
+| `SkGenNoExtender` | PASS | refused | refused | refused ("at least one") | walk diverges; the specification settles it against walk, R-22 |
+| `SkGenOneUnlisted` | "ObjZ is a T and not an A" | refused | refused | refused | the same, R-22 |
+| `SkGenObject` (`object Obj[\X\] extends T`) | "Obj[ZZ32] is a T and not an A" | refused (and "Obj[\X\] excludes T but it extends T") | refused | refused | the same, R-22 |
+| `SkInstanceWrongArg` (`FooS extends Foo[\String\]`, listed `Foo[\ZZ32\]`) | "FooS is a T and not a Foo[ZZ32]" | refused | refused | refused | the same, R-22 |
 | `SkWhereListed` (`comprises { Foo[\I\] } where [\I\]`) | "I is undefined" | "I is undefined" | "I is undefined" | allowed as worded; excluded by the decision's content | correction 1 |
-| `SkMeetSingle` (`S comprises {V}`, `T comprises {V}`, `f(S)`, `f(T)`, `f(V)`) | refused at load, "unrelated ... no excluding pair" | "Invalid overloading of f" | the same | valid (`types-vals-vars.tex:583-588`, `overloading.tex:258-262`) | both paths against the specification: row 489, a smaller reproducer |
-| `SkBetweenAssign` (`G[\X\] extends {S, T}`, `object H extends {G[\ZZ32\], V}`, `v: V = g`) | PASS | refused (G not eligible; the assignment) | refused, only "Right-hand side has type G[\ZZ32\], but declared type is V" | unsettled (P1) | row 488, measured |
+| `SkMeetSingle` (`S comprises {V}`, `T comprises {V}`, `f(S)`, `f(T)`, `f(V)`) | refused at load, "unrelated ... no excluding pair" | "Invalid overloading of f" | the same | valid (`types-vals-vars.tex:583-588`, `overloading.tex:258-262`) | both paths against the specification: R-489, a smaller reproducer |
+| `SkBetweenAssign` (`G[\X\] extends {S, T}`, `object H extends {G[\ZZ32\], V}`, `v: V = g`) | PASS | refused (G not eligible; the assignment) | refused, only "Right-hand side has type G[\ZZ32\], but declared type is V" | unsettled (P1) | R-488, measured |
 | the rung's `BetweenTwoClosed` and `MeetExample`, typechecked only (`probes/skeptic/between-narrow.txt`) | — | G not eligible (twice); "Invalid overloading" | G accepted, then "Invalid overloading of f"; MeetExample unchanged | — | the worker's "by reading" claim holds |
 
-In the four divergences marked row 22, the specification settles against the interpreter, and row 22 already records that walk never checks `comprises` (`explorations/fortress-gap-ledger.md` row 22). No new row is owed. `SkBetweenAssign` is P1's question on the compiled path once Y lands. The checker holds `G[\ZZ32\]` a subtype of `S` and `T` and not of `V`, against "any subtype of both S and T must be a subtype of V" (`Specification/basic/types-vals-vars.tex:602-604`). Walk's value-level answer agrees with the coverage reading. The specification is now unsettled there, as the rung reported (row 488).
+In the four divergences marked R-22, the specification settles against the interpreter, and R-22 already records that walk never checks `comprises` (`explorations/fortress-gap-ledger.md` R-22). No new row is owed. `SkBetweenAssign` is P1's question on the compiled path once Y lands. The checker holds `G[\ZZ32\]` a subtype of `S` and `T` and not of `V`, against "any subtype of both S and T must be a subtype of V" (`Specification/basic/types-vals-vars.tex:602-604`). Walk's value-level answer agrees with the coverage reading. The specification is now unsettled there, as the rung reported (R-488).
 
 ## 10. The failure-mode question, the count, the homes
 
 - No loud failure becomes a quiet value: the rung edits prose. Y's edit turns the checker's "not eligible" error into acceptance for exactly the shapes the text allows (the table).
 - The count: X declares none and names no table (`CLIMB-BATCH-7C.md:155`); nothing to compare.
 - The homes:
-  - Row 489 is home 2 by the rung's own reasoning. Its `XXX` tests are owed and not written, because the manifest gives X "no source and no test assertion" (`CLIMB-BATCH-7C.md:487`) and its files exclude a new test (`:151`). The worker was right not to write them; the three-homes rule and the rung's files conflict here, and no rung is named to write them (for Pavol).
-  - Row 488 is home 3 with a committed probe; now measured (`SkBetweenAssign`).
+  - R-489 is home 2 by the rung's own reasoning. Its `XXX` tests are owed and not written, because the manifest gives X "no source and no test assertion" (`CLIMB-BATCH-7C.md:487`) and its files exclude a new test (`:151`). The worker was right not to write them; the three-homes rule and the rung's files conflict here, and no rung is named to write them (for Pavol).
+  - R-488 is home 3 with a committed probe; now measured (`SkBetweenAssign`).
   - The stale citations are record defects, not language ones.
 
 ## 11. Stops met
@@ -137,15 +137,15 @@ In the four divergences marked row 22, the specification settles against the int
 
 ## 13. Recommended rows
 
-- Row 488, provisional: replace "by reading" with the measurement.
-  - Under the shadow of Y's rule, `BetweenTwoClosed`'s `G` passes the hierarchy check and the program stops at row 489's overloading refusal (`probes/skeptic/between-narrow.txt`).
+- R-488, provisional: replace "by reading" with the measurement.
+  - Under the shadow of Y's rule, `BetweenTwoClosed`'s `G` passes the hierarchy check and the program stops at R-489's overloading refusal (`probes/skeptic/between-narrow.txt`).
   - `probes/skeptic/SkBetweenAssign.fss` shows the type-level consequence without overloading: `v: V = g` is refused, "Right-hand side has type G[\ZZ32\], but declared type is V", while walk runs it (`SkBetweenAssign.txt`).
-- Row 489, provisional: add `probes/skeptic/SkMeetSingle.fss` as the smallest reproducer. With one listed type in each clause and no `excludes`, both paths still refuse `f(S)`, `f(T)`, `f(V)` (`SkMeetSingle.txt`), so neither path uses the clauses to find a meet at all.
+- R-489, provisional: add `probes/skeptic/SkMeetSingle.fss` as the smallest reproducer. With one listed type in each clause and no `excludes`, both paths still refuse `f(S)`, `f(T)`, `f(V)` (`SkMeetSingle.txt`), so neither path uses the clauses to find a meet at all.
 
 ## 14. For Pavol
 
 - Correction 1 settles the team's own "not yet" spelling, `comprises Integral[\I\] where [\I\]` (`Library/FortressLibrary.fsi:434`, `:885`; `Library/FortressLibrary.fss:1479`), as not a valid clause, as the Types chapter's reading does. The batch record lists the `where` spelling as not a choice of this batch (`CLIMB-BATCH-7C.md:210`), and the text as written admits it by omission. Evidence: `Specification/basic/traits.tex:238-240`; `Specification/basic/trait-parameters.tex:312-315`; `Documentation/Specification/Prose/Language/types.tick:277-279`; `probes/skeptic/SkWhereListed.txt`.
-- Row 489's two `XXX` tests (home 2) are owed with no rung to write them: the manifest gives X no test assertion, and the meet rule's library work is batch 8's. Evidence: `CLIMB-BATCH-7C.md:151`, `:487`; `probes/between/MeetExample.txt`; `probes/skeptic/SkMeetSingle.txt`.
+- R-489's two `XXX` tests (home 2) are owed with no rung to write them: the manifest gives X no test assertion, and the meet rule's library work is batch 8's. Evidence: `CLIMB-BATCH-7C.md:151`, `:487`; `probes/between/MeetExample.txt`; `probes/skeptic/SkMeetSingle.txt`.
 - Once Y lands, P1's question is live on the compiled path, not only by reading. The checker holds `G[\ZZ32\]` below `S` and `T` and not below `V`, against `Specification/basic/types-vals-vars.tex:602-604`. Evidence: `probes/skeptic/SkBetweenAssign.txt`.
 
 ## 15. Tracked paths

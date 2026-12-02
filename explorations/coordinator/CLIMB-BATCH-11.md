@@ -9,7 +9,7 @@
 - **Walk** is the interpreter. It runs a program without static types. The **compiled path** checks a program's types with the **checker**, then makes JVM bytecode.
 - **The one library** is the interpreter's library (`Library/`, `ProjectFortress/LibraryBuiltin/`). At the **switch-over** the compiled path takes it over and the compiler's own small library is deleted.
 - **The distance** is the number of errors the checker reports when it checks the one library. Each error has a **site** (a file and a line) and a **class** (the distance stage's grouping by cause, such as `S1` or `OT`, "other body errors"). Phase 3 of the plan brings the distance to a true zero, so that the switch-over can happen.
-- **The count** is the older, narrower measure, the checker's errors on the one library's api files. It is 1: `isLeftZero` (row 582).
+- **The count** is the older, narrower measure, the checker's errors on the one library's api files. It is 1: `isLeftZero` (R-582).
 - A **row** is an entry of the gap ledger, the project's list of known defects, cited by number. An **item** is a numbered question in PLAN's list "Pavol's answers".
 - A **rung** is one fix, built by one worker in its own copy of the tree and checked by a second worker. A **batch** is a few rungs, merged and tested together by the **gate** (every suite once) and landed at once.
 - **Test first.** Every fix starts with a test that shows the defect, seen failing before the edit and passing after. An **expected failure** is a test named `XXX…` that passes while the defect is there; when the fix lands it is **promoted**, renamed by `git mv` to a plain name.
@@ -22,18 +22,18 @@
   - 36, the ranges: items 39 to 41, yours, unanswered (question Q3 below);
   - 30, the self-typed bodies: a list of ways and a judgement first (your answer to batch 8's Q2; Q5 below);
   - 18, the tuple comparisons: item 43, yours;
-  - 13, row 560's second part: item 36 (Q2 below);
-  - 32 under batch 10's rung G's rows and row 627: row 628 13, row 629 9 (item 45), row 630 2, row 631 1, row 632 1 (item 46), row 627 6;
-  - 12 under batch 10's rung N's rows: `QQ`'s power and `strToFloat` 5 (rows 438, 441, 445), row 635 2 (item 44), row 636 4, row 637 1;
-  - 17 others: row 433 6, row 425 4, `isLeftZero` 2 (row 582), row 606 2 (item 42), row 585 3 (item 38).
-- So most of what is left waits on a decision, not on work. This batch reaches 17 sites with no answer from you, 20 with Q2, and 56 with Q2 and Q3. The rest waits on the arrays (95), the self-typed judgement (30), your other open items (43 sites, section 2's last list), `where` clauses (12) and row 425's rewriting (4), and row 628 (13) builds on this batch's walk rung.
+  - 13, R-560's second part: item 36 (Q2 below);
+  - 32 under batch 10's rung G's rows and R-627: R-628 13, R-629 9 (item 45), R-630 2, R-631 1, R-632 1 (item 46), R-627 6;
+  - 12 under batch 10's rung N's rows: `QQ`'s power and `strToFloat` 5 (R-438, R-441, R-445), R-635 2 (item 44), R-636 4, R-637 1;
+  - 17 others: R-433 6, R-425 4, `isLeftZero` 2 (R-582), R-606 2 (item 42), R-585 3 (item 38).
+- So most of what is left waits on a decision, not on work. This batch reaches 17 sites with no answer from you, 20 with Q2, and 56 with Q2 and Q3. The rest waits on the arrays (95), the self-typed judgement (30), your other open items (43 sites, section 2's last list), `where` clauses (12) and R-425's rewriting (4), and R-628 (13) builds on this batch's walk rung.
 
 ### The rungs, two sentences each
 
-- **W, walk.** Under your yes to Q1 (P1), walk leaves open a type parameter whose bound names itself when nothing at a call fixes it, so `SUM[i <- 1#100] i` with no type written runs again: row 424 closes, the specification's five red examples and the walk smoke test `explorations/claude_demo.fss` run, and the examples' run joins the gate. With or without Q1, walk stops running a declaration that a trait overrides (row 614) and checks the Meet Rule on object expressions (row 618); the distance does not move, since the checker does not read walk, and the compiled path still refuses the unwritten reduction (row 425).
-- **C, the checker's overloading and export defects.** The checker stops refusing four valid programs and stops accepting one invalid one (rows 610, 617, 625, 637; row 619), reports an undeclared type in a `typecase` arm instead of crashing (row 626), and gains row 463's two owed tests; under your yes to Q4, the three crashes on local functions with untyped parameters become a message (rows 620 to 622). One site moves (row 637, `List`'s export check); the other rows are test programs, not library sites.
-- **E, the checker's expected type and a captured parameter.** The checker passes the type the text gives into an `if` without `else`, a block's last expression after a local declaration and a call by loose juxtaposition, and, under Q2, a `typecase` branch (item 36), and it keeps a method's own static parameter apart from the caller's at a method call (row 627): 16 sites, 19 under Q2. The self-typed bodies and row 425's four sites do not move.
-- **L, the library: the ranges, only under Q3, and three slips.** Under your answers to items 39 to 41, the range types of rank 2 and 3 get the type or device you choose, the generic range bodies compare their indices by the way you choose, and a zero extent answers an empty range: up to 36 sites. With them, three getters stop being called with `()` and five `throw ForbiddenException` get their argument (rows 633, 638, no site); without Q3 the rung does not run, and those two rows wait for batch 12's library rung.
+- **W, walk.** Under your yes to Q1 (P1), walk leaves open a type parameter whose bound names itself when nothing at a call fixes it, so `SUM[i <- 1#100] i` with no type written runs again: R-424 closes, the specification's five red examples and the walk smoke test `explorations/claude_demo.fss` run, and the examples' run joins the gate. With or without Q1, walk stops running a declaration that a trait overrides (R-614) and checks the Meet Rule on object expressions (R-618); the distance does not move, since the checker does not read walk, and the compiled path still refuses the unwritten reduction (R-425).
+- **C, the checker's overloading and export defects.** The checker stops refusing four valid programs and stops accepting one invalid one (R-610, R-617, R-625, R-637; R-619), reports an undeclared type in a `typecase` arm instead of crashing (R-626), and gains R-463's two owed tests; under your yes to Q4, the three crashes on local functions with untyped parameters become a message (R-620, R-621, R-622). One site moves (R-637, `List`'s export check); the other rows are test programs, not library sites.
+- **E, the checker's expected type and a captured parameter.** The checker passes the type the text gives into an `if` without `else`, a block's last expression after a local declaration and a call by loose juxtaposition, and, under Q2, a `typecase` branch (item 36), and it keeps a method's own static parameter apart from the caller's at a method call (R-627): 16 sites, 19 under Q2. The self-typed bodies and R-425's four sites do not move.
+- **L, the library: the ranges, only under Q3, and three slips.** Under your answers to items 39 to 41, the range types of rank 2 and 3 get the type or device you choose, the generic range bodies compare their indices by the way you choose, and a zero extent answers an empty range: up to 36 sites. With them, three getters stop being called with `()` and five `throw ForbiddenException` get their argument (R-633, R-638, no site); without Q3 the rung does not run, and those two rows wait for batch 12's library rung.
 
 ### What the batch leaves out, and why (section 4 gives each home)
 
@@ -41,15 +41,15 @@
 - The self-typed bodies, 30: no list of ways is on file yet (Q5).
 - The ranges, 36, unless you answer Q3.
 - The sites under your other open items (items 38, 42 to 46, the negative power, `isLeftZero`, one team test line): 43 sites, listed at the end of section 2.
-- Row 628, 13 sites: its repair types the reductions at their element type, which walk can run only once rung W has landed, and a rung may not build on another rung of its own batch (PLAN, "The principle for the batches").
-- `where` clauses (rows 433, 630, 636; 12 sites) and the checker's rewriting of a reduction by its element type (row 425; 4 sites): language and checker work no batch has planned.
+- R-628, 13 sites: its repair types the reductions at their element type, which walk can run only once rung W has landed, and a rung may not build on another rung of its own batch (PLAN, "The principle for the batches").
+- `where` clauses (R-433, R-630, R-636; 12 sites) and the checker's rewriting of a reduction by its element type (R-425; 4 sites): language and checker work no batch has planned.
 
 ### Before the batch runs
 
 - The redesigned workflow, then batch 11 (POSITIONS, "The order of the work after batch 10.").
 - Your answers to Q1 to Q4, or the defaults they name.
 - The two microGPT walk checks on the landed tree `ec718967a`. They have not run since batch 10 landed: the session's permission check refused the commit stage's `mg-run.sh`, and the way through is your word, a manual approval for one run or an allow rule (PLAN, "Climb batch 10, listed for his review", its last entry; `reviews/batch-10-review.md` finding 1). Batch 10's library edits have no model check until then.
-- `classify.py` reading its ranges by declaration (row 577; `reviews/batch-10-review.md` finding 7; PLAN, batch 11's line) is not built. This record counts by the review's groups and by row, not by the stage's classes, so it does not need it; but the gate's class table will misfile moved sites again until it is.
+- `classify.py` reading its ranges by declaration (R-577; `reviews/batch-10-review.md` finding 7; PLAN, batch 11's line) is not built. This record counts by the review's groups and by row, not by the stage's classes, so it does not need it; but the gate's class table will misfile moved sites again until it is.
 
 ### Cost
 
@@ -61,37 +61,37 @@
 
 ### Q1. Probe P1: under walk, is a type parameter whose bound names itself, and that nothing at a call fixes, left open (way 11)?
 
-- **Blocks:** rung W's main part. Without a yes, W builds rows 614 and 618 only.
+- **Blocks:** rung W's main part. Without a yes, W builds R-614 and R-618 only.
 - **On file:** the top-tier judgement `reviews/p1-judgement.md` (2026-10-08), with the probe `compile-ladder/plan-9/probes/P1.md`. The short form follows.
 - **Terms.** A type parameter is a hole a type fills, `T` in `SUM[\T\]`; its bound is the widest type allowed in the hole. An F-bound names the parameter itself, `T extends AdditiveGroup[\T\]`: `T` must be a type whose `+` takes a `T` and gives a `T`. The clause form `SUM[i <- 1#100] i` calls `SUM()` before any element exists, so nothing fixes `T`.
 - **Type theory.** An F-bound has many solutions and no largest one, so your rule, "takes its bound, never `Bottom`", has no bound to take. The paper the rule comes from leaves this case out (`research/extracts/ParkPOPL2019-extract.md:282-285`).
-- **Today.** Walk gives `T` the type `Bottom`, which holds no value, and the reduction refuses the first element. The checker takes the bound and refuses the call (row 425).
+- **Today.** Walk gives `T` the type `Bottom`, which holds no value, and the reduction refuses the first element. The checker takes the bound and refuses the call (R-425).
 - **The specification.** A reduction is rewritten by the type `N` of its elements, `SUM[\N\]` (`Specification/advanced/parallelism-locality/defining-generators.tex:154-164`); the inference chapter lists this case as not yet described (`Specification/basic/inference.tex:246-249`).
 - **The library's own way.** Keep the parameter out of the way and let the elements' own types do the work: `simpleJoin(a: Any, b: Any)`, the comprehensions' `AnyCovColl` (the judgement, step 5).
 - **The peers.** C# and Rust refuse; Java keeps the hole abstract; Scala takes `Nothing`, walk's `Bottom`; Julia, the dynamic peer, reads the type from the elements (step 6).
-- **The commits.** Your answer 7 (the one library's `SUM` and `PROD` typed, without the `Number` catch-all; POSITIONS, "`SUM` and `PROD` without the `Number` catch-all (answer 7)") removed the catch-all (`d846e3644`), and the 21 team demos that ran before all stopped, 18 of them at this row (row 424's note); batch 9's rung W (`669b77d03`) gave a plain bound its bound and kept a big operator's parameters at `Bottom` (its decision D2).
+- **The commits.** Your answer 7 (the one library's `SUM` and `PROD` typed, without the `Number` catch-all; POSITIONS, "`SUM` and `PROD` without the `Number` catch-all (answer 7)") removed the catch-all (`d846e3644`), and the 21 team demos that ran before all stopped, 18 of them at this row (R-424's note); batch 9's rung W (`669b77d03`) gave a plain bound its bound and kept a big operator's parameters at `Bottom` (its decision D2).
 - **The derivation.** The letter of your rule cannot apply; its spirit, never refuse every value, does. "The specification's examples join the gate at zero red", not respelled, rules out writing the type and refusing.
 - **The ways** (the probe's numbers; the sizes are the judgement's, by the probe's patches): 1, a `ZZ32` default, one edit in `instanceOf`, breaks every sum of floats; 9, `Any`, one block in `instanceOf` of about 20 lines, runs everything but makes a set comprehension's collection a `NodeSet[\Any\]`, which by the judgement's reading a declared `Set[\ZZ32\]` refuses; 10, the bound read without `T`, about 60 lines, as 9 and dependent on how placeholder traits are written; 11, left open, about 60 lines in five interpreter files, runs everything and keeps today's types; 12, refuse, about 25 lines, leaves the examples red and refuses the library's own `upto`; 2 to 8 are not fixes or are ruled out by your decisions.
 - **Recommendation** (the judgement's): way 11.
 - **A yes commits you to:** rung W's P1 half, about 60 Java lines in five interpreter files, no library or model line; two passages of the specification in the S1 form (a labelled callout at the passage and an entry with its reason in Appendix I; POSITIONS, "The S1 form"); `ant testSpecData` in the gate at zero red; the 18 demos and the smoke test run once and reported, none edited; a walk type named `OPEN` that a program can see where it prints such a type; one new row, an empty unwritten reduction over a type other than `ZZ32` getting `ZZ32`'s identity (`0 : Int` for an empty sum of `RR64`).
 - **Not covered by the yes:** D2's case, a big operator's plain-bounded parameters (the judgement's section 5); it stays out of this batch (section 4).
-- **Default:** if you give no answer, W builds rows 614 and 618 only; the P1 half, the five examples' run and the gate's new stage wait for your yes. The judgement asks for a yes.
+- **Default:** if you give no answer, W builds R-614 and R-618 only; the P1 half, the five examples' run and the gate's new stage wait for your yes. The judgement asks for a yes.
 
 ### Q2. Item 36: does a `typecase` branch pass the enclosing expected type to its call? And do you confirm the plan's reading of the other three contexts?
 
 - **Blocks:** 3 of rung E's 19 sites; and, if you do not confirm the reading, all 13 of item 36's.
-- **On file:** PLAN item 36, narrowed by batch 8's review (`reviews/batch-8-review.md` section 2, "The 11 are less of a question than item 36 says", and finding 2): the text answers three of the four contexts, so they are "new work for a checker rung, not a fork", and "what is left for him is the `typecase` face at most". Row 560, the ledger row that records these 13 sites, still says in its note that the whole second part is yours, and the inference chapter lists all four as not described, so a word from you settles which reading stands. No top-tier judgement is on file; none is needed for the three contexts the text answers.
+- **On file:** PLAN item 36, narrowed by batch 8's review (`reviews/batch-8-review.md` section 2, "The 11 are less of a question than item 36 says", and finding 2): the text answers three of the four contexts, so they are "new work for a checker rung, not a fork", and "what is left for him is the `typecase` face at most". R-560, the ledger row that records these 13 sites, still says in its note that the whole second part is yours, and the inference chapter lists all four as not described, so a word from you settles which reading stands. No top-tier judgement is on file; none is needed for the three contexts the text answers.
 - **Terms.** The expected type is the type a context requires of an expression, such as the declared type of the variable it is assigned to. A result-only type parameter appears only in a function's return type, as `T` in `fail[\T\](s: String): T`; only the expected type can fix it. A `typecase` chooses a branch by the run-time type of a value.
 - **Type theory.** A checker that passes the required type down into an expression's parts (bidirectional checking) gives each part the type the whole requires. Where no type reaches the call, the result-only parameter takes its bound, `Any`, and an `if` without `else`, whose clauses must have type `()`, then has a clause of type `Any`.
-- **Today.** Walk runs all 13 sites. The checker refuses them, for example "An 'if' clause without corresponding 'else' has type Any instead of type ()" (`Library/FortressLibrary.fss:295`). Before batch 8 the same shapes compiled and then failed JVM verification at load (row 560).
-- **The specification.** An `if` without `else`: "then every clause must have type ()" (`Specification/basic/expressions/if.tex:67-68`). A block: "the value and type of this expression are the value and type of the expression block as a whole" (`blocks.tex:54-57`). A loose juxtaposition: the static arguments "are statically inferred from the context of the function call" (`var-ref.tex:35-40`, row 455's reading). A `typecase`: its type is "the union of types of all right-hand sides" (`typecase.tex:110-111`), which by reading gives each branch the enclosing expected type. The inference chapter's list of contexts (`Specification/basic/inference.tex:128-136`) names none of the four, and its list of what it does not yet describe names all four (`:254-258`).
+- **Today.** Walk runs all 13 sites. The checker refuses them, for example "An 'if' clause without corresponding 'else' has type Any instead of type ()" (`Library/FortressLibrary.fss:295`). Before batch 8 the same shapes compiled and then failed JVM verification at load (R-560).
+- **The specification.** An `if` without `else`: "then every clause must have type ()" (`Specification/basic/expressions/if.tex:67-68`). A block: "the value and type of this expression are the value and type of the expression block as a whole" (`blocks.tex:54-57`). A loose juxtaposition: the static arguments "are statically inferred from the context of the function call" (`var-ref.tex:35-40`, R-455's reading). A `typecase`: its type is "the union of types of all right-hand sides" (`typecase.tex:110-111`), which by reading gives each branch the enclosing expected type. The inference chapter's list of contexts (`Specification/basic/inference.tex:128-136`) names none of the four, and its list of what it does not yet describe names all four (`:254-258`).
 - **The library's own way.** The library calls `fail` or `builtinPrimitive` in all four positions, 13 sites; the checker accepted them by binding `Bottom` until batch 8, which your instance rule forbids.
 - **The peers.** No survey is on file. By reading, bidirectional checkers, Scala's among them, pass the required type into a conditional's branches and a block's last expression.
 - **The commits.** Batch N's rung T wrote the inference chapter's context list (`f54ffac90`); batch 8's rung I made a result-only parameter take its bound (`f3032eed8`); batch 10's rung N dropped the written `Object` bounds (`a1b5c253d`), which left these 13.
 - **The derivation.** "A type parameter the arguments do not fix takes its bound, never `Bottom`" and "The specification stays the standard": the checker must pass in the type the text requires. It touches the specification and the checker, so it reaches you (POSITIONS, "Which decisions taken inside the work reach Pavol, and how.").
 - **The ways.**
   1. All four contexts, the `typecase` branch by the union rule. Touches `impls/Misc.scala` and `impls/Operators.scala` of the checker, the chapter's two lists and its Appendix I entry. Clears 13 sites.
-  2. The three contexts the text answers; the `typecase` branch left with row 560. The same two files but the `typecase` case; the chapter's lists without it. Clears 10.
+  2. The three contexts the text answers; the `typecase` branch left with R-560. The same two files but the `typecase` case; the chapter's lists without it. Clears 10.
   3. None: the 13 stay, pinned by `compiler_tests/XXXInferResultOnlyNoContext`.
   4. Rejected: the library writes the type at each call, `fail[\()\](…)`. It routes round a checker gap, which the library's practice forbids (POSITIONS, "The library's own practice is the standard.").
   The costs of 1 and 2 are unmeasured; no probe ran.
@@ -101,11 +101,11 @@
 ### Q3. The ranges' 36 sites: items 39, 40 and 41
 
 - **Blocks:** rung L. Without an answer, L does not run.
-- **Why they are held.** Batch 9's rung R repaired the ranges' Meet Rule pairs and slips and left 36 sites under rows 599 to 601. Each needed a choice its brief did not give it: two design forks "for Pavol" and one repair that changes a value walk prints, a stop reserved for you (`compile-ladder/rung-range-meets/REPORT.md` section 6 and decision 2; its `SKEPTIC.md` section 8, "For Pavol"). Batch 9's gather filed them as items 39 to 41, each "needed before the switch-over" for phase 3's distance. Batch 10's record left them out as yours (`CLIMB-BATCH-10.md` section 1), and batch 10's review counts them unchanged. No answer is on record.
+- **Why they are held.** Batch 9's rung R repaired the ranges' Meet Rule pairs and slips and left 36 sites under R-599, R-600, R-601. Each needed a choice its brief did not give it: two design forks "for Pavol" and one repair that changes a value walk prints, a stop reserved for you (`compile-ladder/rung-range-meets/REPORT.md` section 6 and decision 2; its `SKEPTIC.md` section 8, "For Pavol"). Batch 9's gather filed them as items 39 to 41, each "needed before the switch-over" for phase 3's distance. Batch 10's record left them out as yours (`CLIMB-BATCH-10.md` section 1), and batch 10's review counts them unchanged. No answer is on record.
 - **What was asked** (PLAN items 39 to 41, in short):
-  - 39, row 599, 15 sites: the range types of rank 2 and 3 have no type for "a bounded range of that rank", so fifteen declarations cannot declare what their bodies build, and two programs stop walk. Either a `BoundedRange2D`/`BoundedRange3D` trait, or a `cast` in each body, as the `CAP` meets now have. No default.
-  - 40, row 600, 18 sites: the generic range bodies compare indices of their type parameter `I` (`checkSelection`, `Range.CMP`, `FORWARD_CMP`, `CompactFullRange`'s `|self|`, `TrivialOpenRange`). Move the bodies to the `ZZ32` types of rank 1 to 3; declare generic `PCMP` and `SCMP`; or compare through a bound. No default.
-  - 41, row 601, 3 sites: `#0`, `#(0,n)` and `#(0,n,m)` answer an empty full range where an extent range is declared, and the rank-2 and rank-3 forms write its bounds out of order, so `|#(0,3)|` is 1. Repairing the order makes it 0, a value walk prints. The declared type could become `RangeWithExtent[\…\]` (with `opr #`'s), or a zero extent could answer an empty extent range. Default: left, today's values pinned by `ProjectFortress/tests/RangeDeclarations.fss:112-113`.
+  - 39, R-599, 15 sites: the range types of rank 2 and 3 have no type for "a bounded range of that rank", so fifteen declarations cannot declare what their bodies build, and two programs stop walk. Either a `BoundedRange2D`/`BoundedRange3D` trait, or a `cast` in each body, as the `CAP` meets now have. No default.
+  - 40, R-600, 18 sites: the generic range bodies compare indices of their type parameter `I` (`checkSelection`, `Range.CMP`, `FORWARD_CMP`, `CompactFullRange`'s `|self|`, `TrivialOpenRange`). Move the bodies to the `ZZ32` types of rank 1 to 3; declare generic `PCMP` and `SCMP`; or compare through a bound. No default.
+  - 41, R-601, 3 sites: `#0`, `#(0,n)` and `#(0,n,m)` answer an empty full range where an extent range is declared, and the rank-2 and rank-3 forms write its bounds out of order, so `|#(0,3)|` is 1. Repairing the order makes it 0, a value walk prints. The declared type could become `RangeWithExtent[\…\]` (with `opr #`'s), or a zero extent could answer an empty extent range. Default: left, today's values pinned by `ProjectFortress/tests/RangeDeclarations.fss:112-113`.
 - **No judgement is needed by the Fable rule:** the three touch the library alone, since the specification describes no range of rank 2. The rung's lists are the ways; item 40's are not weighed.
 - **Terms.** A range is a set of indices: `0#4` is four indices from 0, `0:3` the indices 0 to 3. Its rank is its number of dimensions; a range of rank 2 indexes a matrix by pairs `(ZZ32, ZZ32)`. Its kind says which ends are known: full (both), left, right, extent (a count), open. `BoundedScalarRange` is the library's type for a rank-1 range with both ends known. `CAP` intersects two ranges. `PCMP` and `SCMP` compare two indices (product and lexicographic order).
 - **Type theory.** A declared return type must cover what the body builds. With no named type for "bounded, rank 2", a method that builds one declares something wider and its callers lose the knowledge, or the body casts (39). Generic code may apply an operator to a value of a type parameter only if the parameter's bound declares it; here `I` has no bound, so the checker refuses `PCMP` on `I`, while walk finds the `ZZ32` or tuple version at run time (40). A declared type must cover every value the body can answer (41).
@@ -119,22 +119,22 @@
   - 39: (a) `BoundedRange2D` and `BoundedRange3D`, each the meet of the rank's range trait and its `BoundedRange`, as `BoundedScalarRange` is: two api types and six `extends` clauses; clears the 15 sites and lets the six casts go. (b) A `cast` in each body: no new type; whether it ends walk's two stops is unmeasured. Recommendation: (a).
   - 40: (a) the bodies moved to the `ZZ32` kinds of rank 1 to 3, the generic traits declaring them abstract, in the way batch 7R gave the scalar ranges their `ZZ32` types; (b) generic `PCMP` and `SCMP` beside the `ZZ32` and tuple ones; (c) a bound on `I` that declares the comparisons. By reading, (c) cannot cover ranks 2 and 3, since their index type is a tuple and a tuple type extends no trait. Recommendation: (a), or a short measurement of (a) and (b) first if you want their costs.
   - 41: (a) the order repaired, `|#(0,3)|` 1 to 0, and the declared types widened to what the bodies answer (`RangeWithExtent[\…\]`, with `opr #`'s); (b) the order repaired, and a zero extent answering an empty extent range, the declared type kept; (c) left. Recommendation: (a), the library's repair of a declared type; (b) if you prefer no api change, though whether the library has an empty extent range is unmeasured.
-- **Default:** if you give no answer, rung L does not run: the 36 sites stay under their rows, rows 633 and 638 go to batch 12's library rung, and item 41 keeps today's values, pinned by `ProjectFortress/tests/RangeDeclarations.fss:112-113`.
+- **Default:** if you give no answer, rung L does not run: the 36 sites stay under their rows, R-633 and R-638 go to batch 12's library rung, and item 41 keeps today's values, pinned by `ProjectFortress/tests/RangeDeclarations.fss:112-113`.
 
 ### Q4. Item 47: should a local function whose parameter type is left out be refused with a message, as at top level, instead of crashing the checker?
 
-- **Blocks:** rows 620 to 622 in rung C. The three crashes hide what lies behind three library declarations.
+- **Blocks:** R-620, R-621, R-622 in rung C. The three crashes hide what lies behind three library declarations.
 - **On file:** PLAN item 47; batch 10's rung C, its decision 9 with three candidates (`compile-ladder/rung-checker-defects/REPORT.md` section 12 and decision 9; `JUDGE.md` section 2). No ways note or judgement beyond them.
 - **Terms.** A local function is a function declared inside a body, as `body(i) = …` inside `__bigOperator`. Its parameter type is left out when written `i`, not `i: ZZ32`; so is a function expression's, `fn (i) => …`.
 - **Type theory.** A left-out type is found either by inference over its uses, or from the function type the context expects (a function expression passed where `ZZ32 -> ()` is expected gets `i: ZZ32`). Without either, the type is unknown and the checker must refuse.
-- **Today.** Walk runs them. The checker crashes three ways: "Type is not inferred", "TryChecker returned an untyped expr", "Result of typechecking still contains intermediate nodes" (rows 620 to 622; `distance.txt`, the three `#crash` rows at `Library/FortressLibrary.fss:1302-1306`, `:2492-2606`, `:2865-2978`). At top level or in a method it refuses the same omission, "Missing parameter type for x" (row 405; `scala_src/typechecker/staticenv/STypeEnv.scala:193`).
+- **Today.** Walk runs them. The checker crashes three ways: "Type is not inferred", "TryChecker returned an untyped expr", "Result of typechecking still contains intermediate nodes" (R-620, R-621, R-622; `distance.txt`, the three `#crash` rows at `Library/FortressLibrary.fss:1302-1306`, `:2492-2606`, `:2865-2978`). At top level or in a method it refuses the same omission, "Missing parameter type for x" (R-405; `scala_src/typechecker/staticenv/STypeEnv.scala:193`).
 - **The specification.** The components chapter says inference runs over every construct that still has a left-out type (`Specification/basic/components/type-inference.tex:44-45`); the inference chapter leaves that inference undescribed (`Specification/basic/inference.tex:24`, `:261`).
 - **The library's own way.** The library leaves the type out in these three declarations; walk never needs it.
 - **The peers.** No survey is on file. By reading, Java and Scala find a lambda's parameter type from the expected function type and refuse when there is none.
 - **The commits.** Batch 10's rung C (`aa07efb31`) kept the crashes as expected failures, `compiler_tests/XXXLocalFunctionUntypedParam`, `…AndReturn`, `…InLoop`, under its stop "a crash repaired by catching it without the error the text gives".
-- **The derivation.** A crash is no answer the text gives. The refusal departs from the components chapter, as row 405's top-level refusal already does without a passage of the specification saying so (a grep of `Specification/` for row 405 and its message finds none), so it would be recorded in the S1 form (POSITIONS, "Every change to the specification is recorded with its reason.").
+- **The derivation.** A crash is no answer the text gives. The refusal departs from the components chapter, as R-405's top-level refusal already does without a passage of the specification saying so (a grep of `Specification/` for R-405 and its message finds none), so it would be recorded in the S1 form (POSITIONS, "Every change to the specification is recorded with its reason.").
 - **The ways** (rung C's three):
-  1. The refusal "Missing parameter type for i" for the local form. Small. The three crash rows become three errors; what lies behind them stays hidden until the types are known. A callout at `type-inference.tex:44-45` and an Appendix I entry, naming row 405 too.
+  1. The refusal "Missing parameter type for i" for the local form. Small. The three crash rows become three errors; what lies behind them stays hidden until the types are known. A callout at `type-inference.tex:44-45` and an Appendix I entry, naming R-405 too.
   2. Inference of the left-out types: the repair, a checker project the text leaves undescribed. Not a rung.
   3. Left as expected failures: the default.
 - **Recommendation:** way 1, the planner's own and unmeasured; rung C, its skeptics and its judge recommended none (`compile-ladder/rung-checker-defects/REPORT.md`, decision 9; `JUDGE.md` section 2). It turns a crash into a message and records a departure that already exists at top level.
@@ -145,7 +145,7 @@
 - **What they are.** A self-typed trait is a generic trait whose parameter stands for the type itself, `trait Integral[\I extends Integral[\I\]\]`. Its bodies return `self` where the declared type says `I`, as `floor(self): I = self`. The checker types `self` as `Integral[\I\]`, not as `I`, and refuses the body. Walk runs them.
 - **The sites.** Three families on the landed list: the orders' and `AdditiveGroup`'s bodies (`Library/FortressLibrary.fss:223-360`), `Integral`'s (`:685-721`) and `StandardMutableArrayType`'s (`:2175-2187`). The stage files 28 under `S1` and 2 under `R4`; the review counts them together.
 - **Why they wait.** Your answer to batch 8's Q2: "the class waits until there is better information" (`CLIMB-BATCH-8.md` Q2, answered 2026-10-02). No list of ways is on file. What is on file covers parts:
-  - the `comprises` judgement's way 3, `Integral[\I\] comprises I` with a six-line walk edit for row 407's stack overflow, which reaches `Integral`'s 8 at most and was never measured on the distance (`reviews/anyintegral-comprises-judgement.md`, way 3 and section 4);
+  - the `comprises` judgement's way 3, `Integral[\I\] comprises I` with a six-line walk edit for R-407's stack overflow, which reaches `Integral`'s 8 at most and was never measured on the distance (`reviews/anyintegral-comprises-judgement.md`, way 3 and section 4);
   - route C's device, `comprises T` on all eight self-typed traits, which overflowed the checker (FACTS, "Route C built whole as a shadow"; POSITIONS, "The exclusion rule stays and the tower is flat (route A).");
   - the 2012 patents' forest rule, read as a checker rule, in a shadow only (`reviews/mie-probes/patents-forest-rule.md`); and the survey's note that Cecil, C#, Swift and Scala flatten the self-typed algebra (`reviews/mie-probes/literature.md`).
 - **What it needs before you can decide.** It touches the specification, the library and both paths, so:
@@ -157,17 +157,17 @@
 ### Questions on file that this batch does not need
 
 Each is yours, with its sites and where it is asked. None blocks batch 11; each adds sites to a later batch.
-- Item 38: when the checker checks symbolic operators, and which device `String`'s four operator families take (row 585, 3 sites; row 611, walk's side).
-- Item 42: `String`'s `left` and `right` (row 606, 2 sites).
-- Item 43: the tuple comparisons and `LexicographicOrder` (row 634, 18 sites).
-- Item 44: `QQ`'s `ceiling` and `truncate` (row 635, 2 sites).
-- Item 45: a size or index read from a `Generator` (row 629, 9 sites).
-- Item 46: `__bigOperator2`'s fused arm (row 632, 1 site).
-- The negative power of an integer (row 441, with rows 438 and 445; PLAN, "Raised by climb batch 6's rung T, the number chapters"): 5 sites wait on it.
-- Row 582, `isLeftZero`: the count's one error, 2 sites of the distance.
-- Row 631, `embiggen`: its typed form changes a declared type in the team's test `ProjectFortress/tests/WordCountSmall.fss:76`, a team test line (1 site).
-- D5's reach (batch 9's rung W's decision D5: under walk a lone type parameter whose bound mentions another static parameter keeps the arguments' common supertype where the chapter gives the bound) and row 591's entry (walk has no intersection type, so a parameter with two bounds it cannot meet stays at `Bottom`) (PLAN, "Climb batch 9, listed for his review"): rows 612 and 616 wait on them.
-- Row 615's reading of "overridden" (walk counts as not inherited only what a type's own `override` declarations override) and decision W2 (batch 10's rung W: the traits chapter's clause on equal parameter types read at the same self position) (PLAN, "Climb batch 10, listed for his review"): as landed; rung W's row 614 repair follows the landed reading.
+- Item 38: when the checker checks symbolic operators, and which device `String`'s four operator families take (R-585, 3 sites; R-611, walk's side).
+- Item 42: `String`'s `left` and `right` (R-606, 2 sites).
+- Item 43: the tuple comparisons and `LexicographicOrder` (R-634, 18 sites).
+- Item 44: `QQ`'s `ceiling` and `truncate` (R-635, 2 sites).
+- Item 45: a size or index read from a `Generator` (R-629, 9 sites).
+- Item 46: `__bigOperator2`'s fused arm (R-632, 1 site).
+- The negative power of an integer (R-441, with R-438 and R-445; PLAN, "Raised by climb batch 6's rung T, the number chapters"): 5 sites wait on it.
+- R-582, `isLeftZero`: the count's one error, 2 sites of the distance.
+- R-631, `embiggen`: its typed form changes a declared type in the team's test `ProjectFortress/tests/WordCountSmall.fss:76`, a team test line (1 site).
+- D5's reach (batch 9's rung W's decision D5: under walk a lone type parameter whose bound mentions another static parameter keeps the arguments' common supertype where the chapter gives the bound) and R-591's entry (walk has no intersection type, so a parameter with two bounds it cannot meet stays at `Bottom`) (PLAN, "Climb batch 9, listed for his review"): R-612 and R-616 wait on them.
+- R-615's reading of "overridden" (walk counts as not inherited only what a type's own `override` declarations override) and decision W2 (batch 10's rung W: the traits chapter's clause on equal parameter types read at the same self position) (PLAN, "Climb batch 10, listed for his review"): as landed; rung W's R-614 repair follows the landed reading.
 
 ## 3. The rungs
 
@@ -178,26 +178,26 @@ Line numbers are on `ec718967a`. Site counts are by reading the landed per-site 
 **The answers this rung follows.** The curator's answers on record (POSITIONS, "The order of the work after batch 10."): Q1 yes, way 11, so every paragraph and bullet marked "under Q1" applies. Where this section says "you" or "your", it means the curator.
 
 **Rows.**
-- Under Q1: row 424's F-bounded half closes. One new row opens with its expected failure: an empty unwritten reduction over a type other than `ZZ32` gets `ZZ32`'s identity. Notes: row 628 unblocked for a later library rung; row 555's F-bounded form unchanged (there the arguments fix `T`); D2's entry gains the open candidate.
-- Always: row 614 (walk runs a declaration that a trait's `override` declaration overrides: with `trait W extends S` overriding `S`'s `tag` and `dot`, `object Wo extends W` runs `S`'s; the row's fix drops overridden inherited declarations when a trait's members are gathered) and row 618 (walk does not check an object expression that provides two overlapping functional methods with no declaration on their meet, `object extends { A, B } end`, and runs one of them; its load check visits declared traits and objects only, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java:1206-1213`; the checker's half of the same rule is row 570, section 4).
+- Under Q1: R-424's F-bounded half closes. One new row opens with its expected failure: an empty unwritten reduction over a type other than `ZZ32` gets `ZZ32`'s identity. Notes: R-628 unblocked for a later library rung; R-555's F-bounded form unchanged (there the arguments fix `T`); D2's entry gains the open candidate.
+- Always: R-614 (walk runs a declaration that a trait's `override` declaration overrides: with `trait W extends S` overriding `S`'s `tag` and `dot`, `object Wo extends W` runs `S`'s; the row's fix drops overridden inherited declarations when a trait's members are gathered) and R-618 (walk does not check an object expression that provides two overlapping functional methods with no declaration on their meet, `object extends { A, B } end`, and runs one of them; its load check visits declared traits and objects only, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java:1206-1213`; the checker's half of the same rule is R-570, section 4).
 
 **Distance classes.** None. The count and distance stages do not read walk (FACTS, "The checker-count and distance stages read only the compiler's phases …"). What moves is walk: under Q1, the five red examples of `ant testSpecData` (FACTS, "`ant testSpecData` runs 130 of the specification's 133 extracted examples …"), the smoke test, and by the probe 14 of the 18 team demos (`P1.md`).
 
 **Files.** Under `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/`:
 - under Q1, the probe's `plan-9/probes/P1-open.patch`, re-read on this base (the judgement, section 3): `EvaluatorBase.java` (`instanceOf`'s F-bounded block), `types/BottomType.java` (the open type), `types/FType.java` (the `subtypeOf` fallback), `Evaluator.java` (three checks) and `LHSEvaluator.java` (one check);
-- row 614: where walk gathers a trait's members, named in the rung's report;
-- row 618: `BuildEnvironments.java` (`checkFunctionalMethodMeets`), `values/OverloadedFunction.java` (`FunctionalMethodMeets`) and where walk builds an object expression's type;
+- R-614: where walk gathers a trait's members, named in the rung's report;
+- R-618: `BuildEnvironments.java` (`checkFunctionalMethodMeets`), `values/OverloadedFunction.java` (`FunctionalMethodMeets`) and where walk builds an object expression's type;
 - new and promoted files in `ProjectFortress/tests/`.
 - Not: the library, the checker, the test harness.
 
 **Tests, first.**
 - Under Q1 (the judgement, section 3): `ProjectFortress/tests/XXXUnwrittenSumRungF.fss` promoted to a name by topic (`emptySum(0)` is 0, `SUM[j <- 0#4] j` is 6, `PROD[j <- 1#3] j` is 6). One new test of the open parameter, every value asserted: `SUM[j <- 0#4] (j / 2.0)` is 3.0; `PROD[j <- 1#0] j` is 1; `BIG MIN[j <- 0#4] (j - 2)` is -2 and `BIG MAX` 1; a set comprehension bound to a variable declared `Set[\ZZ32\]`, and its size; `mk()` of an F-bounded `mk[\T extends Cmp[\T\]\]` and its result used; `"ab.c".upto('.')`. One new expected failure for the empty reduction, `emptyRSum(0)` asserted to be 0.0, with its new row. `BIG MINMAX[i <- 0#4] i` measured first, then gated as a plain test or an expected failure.
-- Row 614: `ProjectFortress/tests/XXXOverrideInTraitWalk.fss` promoted.
-- Row 618: `ProjectFortress/tests/XXXFunctionalMethodMeetObjectExpressionWalk.fss` and its `.test` key promoted, the refusal at load named (`load_exception_contains=Invalid overloading of pick`).
-- Keep their verdicts: the team's `simpleSum.fss`, `setSum.fss` and `disp0.fss`; `FunctionalMethodOverrideOtherPathWalk.fss` (row 615's pin); the expected failures of rows 591, 592, 612 and 616, and without Q1's yes `XXXUnwrittenSumRungF.fss`.
+- R-614: `ProjectFortress/tests/XXXOverrideInTraitWalk.fss` promoted.
+- R-618: `ProjectFortress/tests/XXXFunctionalMethodMeetObjectExpressionWalk.fss` and its `.test` key promoted, the refusal at load named (`load_exception_contains=Invalid overloading of pick`).
+- Keep their verdicts: the team's `simpleSum.fss`, `setSum.fss` and `disp0.fss`; `FunctionalMethodOverrideOtherPathWalk.fss` (R-615's pin); the expected failures of R-591, R-592, R-612 and R-616, and without Q1's yes `XXXUnwrittenSumRungF.fss`.
 - After the edit: the interpreter suite once. Under Q1, `ant testSpecData` once, and R10's read (R10 is your decision that the team's demos are not respelled, "Let's not touch them"): the 18 demos and `explorations/claude_demo.fss` each run once under walk, the verdict and first error line reported, none edited (POSITIONS, "The team demos that write no static argument for a generic reduction").
 
-**Specification.** Under Q1, as the judgement words it (section 3): the interpreter's box in "The Static Arguments of a Call" (`Specification/basic/inference.tex:276-300`), the revision note on reductions (`Specification/basic/expressions/reductions.tex:27-44`), and their Appendix I entries "Reductions whose element type nothing fixes" (`Specification/appendices/changes.tex:1004`) and "The inference of a call's static arguments" (`:1575`), its interpreter sentences. Rows 614 and 618: none found; no passage names either row, and the Meet Rule's text already covers object expressions (`Specification/advanced/overloading.tex`, section "Meet Rule").
+**Specification.** Under Q1, as the judgement words it (section 3): the interpreter's box in "The Static Arguments of a Call" (`Specification/basic/inference.tex:276-300`), the revision note on reductions (`Specification/basic/expressions/reductions.tex:27-44`), and their Appendix I entries "Reductions whose element type nothing fixes" (`Specification/appendices/changes.tex:1004`) and "The inference of a call's static arguments" (`:1575`), its interpreter sentences. R-614 and R-618: none found; no passage names either row, and the Meet Rule's text already covers object expressions (`Specification/advanced/overloading.tex`, section "Meet Rule").
 
 **Overlaps by file.**
 - No other rung edits walk.
@@ -207,96 +207,96 @@ Line numbers are on `ec718967a`. Site counts are by reading the landed per-site 
 
 **At the landing, under Q1.** The walk example of the skill returns to `explorations/claude_demo.fss` (PLAN, batch 11's line; now the skill's `references/interpreter.md:43`), at your word to the skill writer.
 
-### C. The checker: overloading, export, a crash in the disambiguator, and row 463's tests
+### C. The checker: overloading, export, a crash in the disambiguator, and R-463's tests
 
-**The answers this rung follows.** The curator's answers on record (POSITIONS, "The order of the work after batch 10."): Q4 yes, way 1, so rows 620 to 622 are this rung's and every line marked "under Q4" applies.
+**The answers this rung follows.** The curator's answers on record (POSITIONS, "The order of the work after batch 10."): Q4 yes, way 1, so R-620, R-621, R-622 are this rung's and every line marked "under Q4" applies.
 
 **Rows.**
-- Row 610: the checker reads every functional method a supertype declares as provided, so it refuses the team's `tests/disp0.fss` and any `override` that widens a parameter. Fix area: `STypesUtil.gatherMethods` (`ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:1602-1620`) and `OverloadingChecker.toFunctionalMethodArrows` (`scala_src/typechecker/OverloadingChecker.scala:135-157`).
-- Row 617: the per-provider cover counts the self position; the fix gives `coversOverlap` the arrows without self (`OverloadingChecker.scala:618` against `:587-589`).
-- Row 619: an overloaded dotted method whose single parameter is written bounded by `Any` is accepted and the run dies with `ClassCastException`; `checkBoundAny` (`OverloadingChecker.scala:487-493`) refuses only the top-level form.
-- Row 625: a renamed parameter's bound is left naming the object's parameter; the fix renames every own parameter's bound in `domainApart` (`scala_src/typechecker/AbstractMethodChecker.scala:141`) and `ownStaticParamsApart` (`OverloadingChecker.scala:200`) together.
-- Row 637: the export check requires an api declaration for a component trait's private abstract method; the fix skips private members in `allAbstractsMadePublic` (`scala_src/typechecker/ExportChecker.scala:746-758`).
-- Row 626: a `typecase` arm naming with static arguments a type the library does not declare crashes the checker, "Not in the trait table"; the fix reports the undeclared name in the disambiguator (`ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TypeDisambiguator.java:234-238`, `:376-380`).
-- Row 463, tests only: the compiled path refuses a generator binding as an `if` or `while` clause, "Variable __cond is not defined", where walk runs it. The fix, declaring `__cond` in the compiler's prelude, is ruled out (POSITIONS, "The library route."), so the tests are its home until the switch-over (PLAN, review-routed.1, the item batch 10's merged-diff review routed to the next rung that owns `compiler_tests/`).
-- Under Q4: rows 620 to 622.
+- R-610: the checker reads every functional method a supertype declares as provided, so it refuses the team's `tests/disp0.fss` and any `override` that widens a parameter. Fix area: `STypesUtil.gatherMethods` (`ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:1602-1620`) and `OverloadingChecker.toFunctionalMethodArrows` (`scala_src/typechecker/OverloadingChecker.scala:135-157`).
+- R-617: the per-provider cover counts the self position; the fix gives `coversOverlap` the arrows without self (`OverloadingChecker.scala:618` against `:587-589`).
+- R-619: an overloaded dotted method whose single parameter is written bounded by `Any` is accepted and the run dies with `ClassCastException`; `checkBoundAny` (`OverloadingChecker.scala:487-493`) refuses only the top-level form.
+- R-625: a renamed parameter's bound is left naming the object's parameter; the fix renames every own parameter's bound in `domainApart` (`scala_src/typechecker/AbstractMethodChecker.scala:141`) and `ownStaticParamsApart` (`OverloadingChecker.scala:200`) together.
+- R-637: the export check requires an api declaration for a component trait's private abstract method; the fix skips private members in `allAbstractsMadePublic` (`scala_src/typechecker/ExportChecker.scala:746-758`).
+- R-626: a `typecase` arm naming with static arguments a type the library does not declare crashes the checker, "Not in the trait table"; the fix reports the undeclared name in the disambiguator (`ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TypeDisambiguator.java:234-238`, `:376-380`).
+- R-463, tests only: the compiled path refuses a generator binding as an `if` or `while` clause, "Variable __cond is not defined", where walk runs it. The fix, declaring `__cond` in the compiler's prelude, is ruled out (POSITIONS, "The library route."), so the tests are its home until the switch-over (PLAN, review-routed.1, the item batch 10's merged-diff review routed to the next rung that owns `compiler_tests/`).
+- Under Q4: R-620, R-621, R-622.
 
-**Distance classes.** X1, 1 site: `List.fss:12`, the export check (row 637). The other rows have no site on the one library; their programs are tests. Under Q4 the three crash rows become three refusals and what lies behind them stays hidden, so the distance may rise by about 3.
+**Distance classes.** X1, 1 site: `List.fss:12`, the export check (R-637). The other rows have no site on the one library; their programs are tests. Under Q4 the three crash rows become three refusals and what lies behind them stays hidden, so the distance may rise by about 3.
 
 **Files.** `scala_src/useful/STypesUtil.scala` (`gatherMethods`); `scala_src/typechecker/OverloadingChecker.scala`, `AbstractMethodChecker.scala`, `ExportChecker.scala`; `compiler/disambiguator/TypeDisambiguator.java`; under Q4, the files the trace names among `nodes_util/NodeUtil.java:339`, `scala_src/typechecker/staticenv/STypeEnv.scala`, `scala_src/typechecker/STypeChecker.scala` and `compiler/StaticChecker.java`; new and promoted files in `ProjectFortress/compiler_tests/`. Not: the library, walk, the checker's inference (E's).
 
 **Tests, first** (each through `junit.sh` on the base):
 - Promoted to plain names by topic, each with the key that the fix makes right: `XXXOverrideFunctionalMethodWiden` (610; `disp0`'s program compiling and printing, as batch 10's record asked, `run_out_contains=f PASS`), `XXXFunctionalMethodMeetCoverWithoutSelf` (617; compiles), `XXXOverloadDottedSingleParamBoundAny` with `OverloadDottedSingleParamBoundAnyLink.test` (619; refused with the restriction's message), `XXXInheritedAbstractMethodBoundSameName` (625; compiles), `XXXTypecaseUndeclaredType` (626; refused with the disambiguator's message, not crashing), `XXXExportPrivateAbstractMember` (637; compiles).
-- Row 463: two new expected failures over the compiler library's `Maybe` and `Just` (`Library/CompilerLibrary.fsi:223-224`), one per clause, keyed `compile_err_contains=` on "Variable __cond is not defined" and "Variable __whileCond is not defined.", each shown through `junit.sh`, both named in the row.
+- R-463: two new expected failures over the compiler library's `Maybe` and `Just` (`Library/CompilerLibrary.fsi:223-224`), one per clause, keyed `compile_err_contains=` on "Variable __cond is not defined" and "Variable __whileCond is not defined.", each shown through `junit.sh`, both named in the row.
 - Under Q4: `XXXLocalFunctionUntypedParam`, `XXXLocalFunctionUntypedParamAndReturn` and `XXXLocalFunctionUntypedParamInLoop` become refusals keyed on "Missing parameter type for".
 - Keep their verdicts: batch 10's `InheritedAbstractMethodStaticParamSameName`, `InheritedAbstractOperatorTraitParamSameName`, `FieldBesideInheritedGetter`, the Meet Rule and coverage tests; the ladder's 85 files.
 - After the edit: the compiler and library test tracks once; the count and distance stages once.
 
-**Specification.** A grep of `Specification/` for these rows' numbers finds none. Appendix I's entry "The implicit bound of a type parameter" already says the checker applies the restriction to a bound written `Any` (`Specification/appendices/changes.tex:2202-2203`); row 619's fix makes that true of dotted methods, so the text stays. Under Q4: a callout at `Specification/basic/components/type-inference.tex:44-45` and a new Appendix I entry, naming row 405's top-level refusal as well.
+**Specification.** A grep of `Specification/` for these rows' numbers finds none. Appendix I's entry "The implicit bound of a type parameter" already says the checker applies the restriction to a bound written `Any` (`Specification/appendices/changes.tex:2202-2203`); R-619's fix makes that true of dotted methods, so the text stays. Under Q4: a callout at `Specification/basic/components/type-inference.tex:44-45` and a new Appendix I entry, naming R-405's top-level refusal as well.
 
 **Overlaps by file.**
-- `STypesUtil.scala`: E too, if row 627's trace leads there; different declarations.
+- `STypesUtil.scala`: E too, if R-627's trace leads there; different declarations.
 - `ProjectFortress/compiler_tests/`: E adds distinct files.
 - `Specification/appendices/changes.tex`: under Q4, a new entry of C's own.
 
-### E. The checker: the expected type the text gives (item 36), and a method's own static parameter at a method call (row 627)
+### E. The checker: the expected type the text gives (item 36), and a method's own static parameter at a method call (R-627)
 
 **The answers this rung follows.** The curator's answers on record (POSITIONS, "The order of the work after batch 10."): Q2 yes to both parts, so all four contexts are this rung's, the `typecase` branch by the union rule (way 1), and every line marked "under Q2" applies.
 
 **Rows.**
-- Row 560's second part (item 36), 13 sites. Without Q2's first part, all 13 wait; without its `typecase` part, 3 stay with the row.
-- Row 627, 6 sites: at a method call, a generic method's own static parameter captures the caller's parameter of the same name, so `g.mp[\(ZZ32,G)\](…)` inside `pairUp[\G\]` is refused and the same body with the caller's parameter named `H` checks. Its siblings at two other sites, rows 561 and 563, are fixed; the row's fix renames the method's own static parameters before substituting, as `OverloadingChecker.scala:181-202` does for row 561. The site of the substitution is not located.
+- R-560's second part (item 36), 13 sites. Without Q2's first part, all 13 wait; without its `typecase` part, 3 stay with the row.
+- R-627, 6 sites: at a method call, a generic method's own static parameter captures the caller's parameter of the same name, so `g.mp[\(ZZ32,G)\](…)` inside `pairUp[\G\]` is refused and the same body with the caller's parameter named `H` checks. Its siblings at two other sites, R-561 and R-563, are fixed; the row's fix renames the method's own static parameters before substituting, as `OverloadingChecker.scala:181-202` does for R-561. The site of the substitution is not located.
 
 **Distance classes.** All 19 are `OT`, by reading `classify.py`'s rules against the messages (`explorations/coordinator/tools/distance/classify.py`, `RULES`): none matches them.
 - Item 36, an `if` without `else`: `Library/FortressLibrary.fss:295`, `:300`, `:305`, `:323`, `:4403`; `Library/RangeInternals.fss:157`, `:158`.
 - Item 36, a block's last expression after a local declaration: `FortressLibrary.fss:2083`; `Library/List.fss:458`.
 - Item 36, a loose juxtaposition: `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:35`.
 - Item 36, a `typecase` branch (under Q2): `FortressLibrary.fss:1094` (`Contains`'s `MATCH`), `:3974` (`FullRange.narrowToRange`); `Library/String.fss:431`.
-- Row 627: `FortressBuiltin.fss:587` (`Boolean`'s `cross`); `List.fss:94`, `:103`, `:106` (`app`, `addL`, `addR`); `FortressLibrary.fss:1417` (`Condition`'s `cross`), `:1516` (`Just`'s `cross`).
+- R-627: `FortressBuiltin.fss:587` (`Boolean`'s `cross`); `List.fss:94`, `:103`, `:106` (`app`, `addL`, `addR`); `FortressLibrary.fss:1417` (`Condition`'s `cross`), `:1516` (`Just`'s `cross`).
 
-**Files.** `scala_src/typechecker/impls/Misc.scala` (the `if` without `else` at `:582`, the block at `:411-421`, the `typecase` at `:657`); `impls/Operators.scala` (juxtaposition, `:76-100`); `impls/Functionals.scala` (the method call at `:946`) and the file where the trace finds row 627's substitution; new and rewritten files in `ProjectFortress/compiler_tests/`. Not: the library, walk, the overloading checker (C's).
+**Files.** `scala_src/typechecker/impls/Misc.scala` (the `if` without `else` at `:582`, the block at `:411-421`, the `typecase` at `:657`); `impls/Operators.scala` (juxtaposition, `:76-100`); `impls/Functionals.scala` (the method call at `:946`) and the file where the trace finds R-627's substitution; new and rewritten files in `ProjectFortress/compiler_tests/`. Not: the library, walk, the overloading checker (C's).
 
 **Tests, first.**
-- Item 36: `compiler_tests/XXXInferResultOnlyNoContext`, which pins the refusal of an `if` without `else`, rewritten as a passing test by topic. One new test by topic for each other context, a program the text allows and the base refuses: a block whose last call follows a local declaration; a loose juxtaposition (the split of `XXXInferContextDrops`, next); under Q2, a `typecase` branch. `compiler_tests/XXXInferContextDrops` holds a loose juxtaposition (`wrapV 3`) beside two calls passed as arguments of another call (`takesBox64(wrapT(3))`, `takesBox64(mk())`), a context outside item 36's four, which the inference chapter lists as not yet described (`inference.tex:254-255`) though batch N's rung I read `var-ref.tex:35-40` as settling it too (`compile-ladder/rung-inference-checker/REPORT.md:461`): split it, the juxtaposition a passing test by topic, the two arguments kept as an expected failure under row 455, not E's to clear.
-- Row 627: `compiler_tests/XXXMethodStaticArgReceiverSameName` promoted.
+- Item 36: `compiler_tests/XXXInferResultOnlyNoContext`, which pins the refusal of an `if` without `else`, rewritten as a passing test by topic. One new test by topic for each other context, a program the text allows and the base refuses: a block whose last call follows a local declaration; a loose juxtaposition (the split of `XXXInferContextDrops`, next); under Q2, a `typecase` branch. `compiler_tests/XXXInferContextDrops` holds a loose juxtaposition (`wrapV 3`) beside two calls passed as arguments of another call (`takesBox64(wrapT(3))`, `takesBox64(mk())`), a context outside item 36's four, which the inference chapter lists as not yet described (`inference.tex:254-255`) though batch N's rung I read `var-ref.tex:35-40` as settling it too (`compile-ladder/rung-inference-checker/REPORT.md:461`): split it, the juxtaposition a passing test by topic, the two arguments kept as an expected failure under R-455, not E's to clear.
+- R-627: `compiler_tests/XXXMethodStaticArgReceiverSameName` promoted.
 - Keep their verdicts: the inference tests of batches N, 8 and 10, `InferDependentBound` and `InferBigOperatorUnwritten` among them; the ladder's 85 files.
 - After the edit: the compiler and library test tracks once; the count and distance stages once.
 
-**Specification.** In the inference chapter, the list of contexts with an expected type (`Specification/basic/inference.tex:128-136`) gains the three contexts, and under Q2 the `typecase` branch; the "not yet described" item (`:254-258`) loses them; a new Appendix I entry of E's own, in the S1 form, records the change with its reason, the two lists' original sentences and row 560. E does not edit the entry "The inference of a call's static arguments" (`changes.tex:1575`), which W amends. Row 627: none; no passage names the capture.
+**Specification.** In the inference chapter, the list of contexts with an expected type (`Specification/basic/inference.tex:128-136`) gains the three contexts, and under Q2 the `typecase` branch; the "not yet described" item (`:254-258`) loses them; a new Appendix I entry of E's own, in the S1 form, records the change with its reason, the two lists' original sentences and R-560. E does not edit the entry "The inference of a call's static arguments" (`changes.tex:1575`), which W amends. R-627: none; no passage names the capture.
 
 **Overlaps by file.**
 - `inference.tex`: W, other passages; `changes.tex`: W amends two existing entries, E adds one of its own (W's section above).
-- `STypesUtil.scala` with C, if row 627's trace leads there; different declarations.
+- `STypesUtil.scala` with C, if R-627's trace leads there; different declarations.
 - `ProjectFortress/compiler_tests/`: C adds distinct files.
-- No edit overlap with L, but two of E's sites sit in L's sections (`RangeInternals.fss:157-158` in `ScalarRange.check`; `FortressLibrary.fss:3974-3980` in `FullRange.narrowToRange(other: Range[\I\])`, whose sibling overload `narrowToRange(other: OpenRange[\I\])` at `:3973` is row 599's site and L's): L leaves those two declarations alone, and the gate measures both rungs on the merged tree.
+- No edit overlap with L, but two of E's sites sit in L's sections (`RangeInternals.fss:157-158` in `ScalarRange.check`; `FortressLibrary.fss:3974-3980` in `FullRange.narrowToRange(other: Range[\I\])`, whose sibling overload `narrowToRange(other: OpenRange[\I\])` at `:3973` is R-599's site and L's): L leaves those two declarations alone, and the gate measures both rungs on the merged tree.
 
 ### L. The library: the ranges under your answers to items 39 to 41, and three slips
 
 **The answers this rung follows.** The curator's answers on record (POSITIONS, "The order of the work after batch 10."): Q3 takes the recommended readings, item 39 way (a), `BoundedRange2D` and `BoundedRange3D`; item 40 way (a), the bodies moved to the `ZZ32` kinds of rank 1 to 3; item 41 way (a), the bounds' order repaired so that `|#(0,3)|` is 0 and the declared types widened to `RangeWithExtent[\...\]`. So the rung runs, and every line marked "under Q3" or "under item 41" applies, the value change of item 41 among them. Where this section says "you" or "your", it means the curator.
 
-Runs only if you answer Q3. Without it, rows 633 and 638 wait for batch 12's library rung, with row 628.
+Runs only if you answer Q3. Without it, R-633 and R-638 wait for batch 12's library rung, with R-628.
 
 **Rows.**
-- Under Q3: rows 599 (item 39), 600 (item 40) and 601 (item 41), as section 2 gives them.
-- Row 633: three getters invoke the getter `indices` with `()`, against "A getter method must be invoked with the field access syntax" (`Specification/basic/traits.tex`, section "Method Declarations"): `Library/Set.fss:154`, `Library/PrefixSet.fss:478`, `Library/CaseInsensitiveString.fss:27`. The repair is `s.indices`.
-- Row 638: the bare constructor `throw ForbiddenException`, not an exception value, at `Library/QuickCheck.fss:743`, `:757`, `Library/Reflect.fss:376`, `:380` and `Library/ReflectiveQuickCheck.fss:181`, and as type witnesses in the revival's `ProjectFortress/tests/InferUnfixedBoundWalk.fss:8` and `XXXInferSeveralBoundsWalk.fss:10`. The repair is batch 10's rung N's for `FortressLibrary`'s two: `ForbiddenException` with its chain.
-- A correction to row 638: of the three tests it calls the revival's, `ProjectFortress/tests/QuickCheckTest.fss:39` is the team's (the file since 2010 by `git log --follow`; the line a boundary commit of 2012-07-19 by `git blame`), not the revival's; the row's text and PLAN's batch-10 line on row 638 say "three revival tests", and are the coordinator's to correct. L leaves that line; it is a witness never called.
+- Under Q3: R-599 (item 39), 600 (item 40) and 601 (item 41), as section 2 gives them.
+- R-633: three getters invoke the getter `indices` with `()`, against "A getter method must be invoked with the field access syntax" (`Specification/basic/traits.tex`, section "Method Declarations"): `Library/Set.fss:154`, `Library/PrefixSet.fss:478`, `Library/CaseInsensitiveString.fss:27`. The repair is `s.indices`.
+- R-638: the bare constructor `throw ForbiddenException`, not an exception value, at `Library/QuickCheck.fss:743`, `:757`, `Library/Reflect.fss:376`, `:380` and `Library/ReflectiveQuickCheck.fss:181`, and as type witnesses in the revival's `ProjectFortress/tests/InferUnfixedBoundWalk.fss:8` and `XXXInferSeveralBoundsWalk.fss:10`. The repair is batch 10's rung N's for `FortressLibrary`'s two: `ForbiddenException` with its chain.
+- A correction to R-638: of the three tests it calls the revival's, `ProjectFortress/tests/QuickCheckTest.fss:39` is the team's (the file since 2010 by `git log --follow`; the line a boundary commit of 2012-07-19 by `git blame`), not the revival's; the row's text and PLAN's batch-10 line on R-638 say "three revival tests", and are the coordinator's to correct. L leaves that line; it is a witness never called.
 
-**Distance classes.** Under Q3, up to 36 sites: row 599 15, row 600 18, row 601 3 (their lines at `fa14a190c` in `compile-ladder/rung-range-meets/REPORT.md` section 6). The stage files them under `RG`, `I1` and `OT`, by line ranges that are stale (row 577), so the rows, not the classes, are the measure. Rows 633 and 638: none; the stages do not read those components.
+**Distance classes.** Under Q3, up to 36 sites: R-599 15, R-600 18, R-601 3 (their lines at `fa14a190c` in `compile-ladder/rung-range-meets/REPORT.md` section 6). The stage files them under `RG`, `I1` and `OT`, by line ranges that are stale (R-577), so the rows, not the classes, are the measure. R-633 and R-638: none; the stages do not read those components.
 
 **Files.**
-- Under Q3: `Library/RangeInternals.fsi` and `.fss`, but `ScalarRange.check` (E's sites); the ranges section of `Library/FortressLibrary.fsi` (`:2154-2411`) and `.fss` (`:3796-4172`), but `FullRange.narrowToRange(other: Range[\I\])` (`:3974-3980`, E's site); the sibling overload `narrowToRange(other: OpenRange[\I\])` at `:3973` is row 599's and L's.
+- Under Q3: `Library/RangeInternals.fsi` and `.fss`, but `ScalarRange.check` (E's sites); the ranges section of `Library/FortressLibrary.fsi` (`:2154-2411`) and `.fss` (`:3796-4172`), but `FullRange.narrowToRange(other: Range[\I\])` (`:3974-3980`, E's site); the sibling overload `narrowToRange(other: OpenRange[\I\])` at `:3973` is R-599's and L's.
 - `Library/Set.fss`, `Library/PrefixSet.fss`, `Library/CaseInsensitiveString.fss`; `Library/QuickCheck.fss`, `Library/Reflect.fss`, `Library/ReflectiveQuickCheck.fss`; the two revival test witnesses above; new tests in `ProjectFortress/tests/`.
 - Not: any other section of `FortressLibrary`; the checker; walk; the team's test lines.
 
 **Tests, first.**
-- Row 599 under item 39: one new walk test of the two runs that stop today, `((0,0)#).every(-1,-1)` and `((5,5)#).flip().forward()`, each value asserted, failing on the base.
-- Rows 599 and 600: the count and distance stages are the failing-then-passing test, before from batch 10's landed tables, after once on the rung's tree, read by row. Beside them, one walk test calling each repaired body with today's value, passing before and after.
-- Row 601 under item 41: if you allow the value change, the two pins of today's values in the revival's `ProjectFortress/tests/RangeDeclarations.fss:112-113` (batch 9's rung R, `631fb867e`) change to the new values, each with its before and after listed for you; if not, they stay.
-- Rows 633 and 638: one walk test calling `indices` on a `Set`, a `PrefixSet` and a `CaseInsensitiveString` with today's values, passing before and after. Row 638's throws are reached by no gated program, by the row's reading, so the row stays their record.
+- R-599 under item 39: one new walk test of the two runs that stop today, `((0,0)#).every(-1,-1)` and `((5,5)#).flip().forward()`, each value asserted, failing on the base.
+- R-599 and R-600: the count and distance stages are the failing-then-passing test, before from batch 10's landed tables, after once on the rung's tree, read by row. Beside them, one walk test calling each repaired body with today's value, passing before and after.
+- R-601 under item 41: if you allow the value change, the two pins of today's values in the revival's `ProjectFortress/tests/RangeDeclarations.fss:112-113` (batch 9's rung R, `631fb867e`) change to the new values, each with its before and after listed for you; if not, they stay.
+- R-633 and R-638: one walk test calling `indices` on a `Set`, a `PrefixSet` and a `CaseInsensitiveString` with today's values, passing before and after. R-638's throws are reached by no gated program, by the row's reading, so the row stays their record.
 - After the edit: the interpreter suite once, since walk reads the library.
 
-**Specification.** Under Q3: none found. The text describes no range of rank 2 (rung R's report, section 6), and Part IV of the specification is rendered from the api files, so new api types reach it when the PDF is rebuilt. Rows 633 and 638: none; the edits make the library agree with the getter rule and with `Specification/basic/expressions/throw.tex`, section "Throw Expressions".
+**Specification.** Under Q3: none found. The text describes no range of rank 2 (rung R's report, section 6), and Part IV of the specification is rendered from the api files, so new api types reach it when the PDF is rebuilt. R-633 and R-638: none; the edits make the library agree with the getter rule and with `Specification/basic/expressions/throw.tex`, section "Throw Expressions".
 
 **Overlaps by file.**
 - No other rung edits the library.
@@ -313,23 +313,23 @@ Runs only if you answer Q3. Without it, rows 633 and 638 wait for batch 12's lib
 - **The arrays, about 95 sites** (the stage's three array classes V1, V2 and Z1, 71 among them, the array support section's and `FortressLibrary`'s two export errors): the array questions after the switch-over (your answer to batch 8's Q4; PLAN item 15 and phase 5).
 - **The self-typed bodies, 30 sites:** a ways worker, a top-tier judgement, your answer, a later batch (Q5).
 - **The ranges, 36 sites,** unless you answer Q3: items 39 to 41.
-- **Your other open items, 43 sites:** items 38, 42 to 46, the negative power (row 441), `isLeftZero` (row 582) and row 631's team test line, section 2's last list.
-- **Row 628, 13 sites:** the reductions' `simpleJoin(a: Any, b: Any)`, `AnyMaybe` and `lift(r: Any)` typed at their element type. It needs walk's open parameter to keep the reductions running, so it is batch 12's library rung, after W lands (the P1 judgement, section 3, "The records"; row 628).
-- **`where` clauses, 12 sites:** row 433 (6), row 636 (4), row 630 (2; the specification's `HasIdentity`), with `Maybe`'s bare `Nothing` (POSITIONS, "`Maybe`'s empty case"); no batch named (PLAN, phase 3, the `where`-clause line).
-- **Row 425, 4 sites:** the checker's rewriting of a reduction by its element type, `SUM[\N\]`, a checker project before the switch-over, not a rung (the P1 judgement, section 5).
-- **Rows 612 and 616:** D5's question and row 591's (PLAN, batch 11's line).
+- **Your other open items, 43 sites:** items 38, 42 to 46, the negative power (R-441), `isLeftZero` (R-582) and R-631's team test line, section 2's last list.
+- **R-628, 13 sites:** the reductions' `simpleJoin(a: Any, b: Any)`, `AnyMaybe` and `lift(r: Any)` typed at their element type. It needs walk's open parameter to keep the reductions running, so it is batch 12's library rung, after W lands (the P1 judgement, section 3, "The records"; R-628).
+- **`where` clauses, 12 sites:** R-433 (6), R-636 (4), R-630 (2; the specification's `HasIdentity`), with `Maybe`'s bare `Nothing` (POSITIONS, "`Maybe`'s empty case"); no batch named (PLAN, phase 3, the `where`-clause line).
+- **R-425, 4 sites:** the checker's rewriting of a reduction by its element type, `SUM[\N\]`, a checker project before the switch-over, not a rung (the P1 judgement, section 5).
+- **R-612 and R-616:** D5's question and R-591's (PLAN, batch 11's line).
 - **D2's case,** a big operator's plain-bounded parameters left at `Bottom`: the next walk rung, after a first measurement and your word on D2's entry (the P1 judgement, section 5).
-- **Row 555's F-bounded form:** stays open with its row; there the arguments fix `T`, and the question is walk's join (the P1 judgement, section 5).
-- **The compiled path's varargs:** the refusal under the compiled library goes with the switch-over (row 604's entry); code generation is row 624, phase 5.
-- **Row 570, the checker's half of row 618:** the compiled overloading checker checks no object expression per provider, so the pair that W's row 618 repair makes walk refuse at load still passes the checker; code generation stops on every object expression first (row 375), so no compiled program runs it. Its fix needs the trait table to hold object expressions, or the team's plan of lifting them into named objects (row 597's checker note); PLAN names no rung for it (batch 8's list only). A checker defect, not a code-generation row.
-- **Phase 4 and 5 work:** the natives rungs, Q-walk (walk's half of the numeral switch), the code-generation rows (559, 564, 565, 566, 571, 573, 594, 624), the compiled dispatcher's return type (PLAN, phases 4 and 5).
+- **R-555's F-bounded form:** stays open with its row; there the arguments fix `T`, and the question is walk's join (the P1 judgement, section 5).
+- **The compiled path's varargs:** the refusal under the compiled library goes with the switch-over (R-604's entry); code generation is R-624, phase 5.
+- **R-570, the checker's half of R-618:** the compiled overloading checker checks no object expression per provider, so the pair that W's R-618 repair makes walk refuse at load still passes the checker; code generation stops on every object expression first (R-375), so no compiled program runs it. Its fix needs the trait table to hold object expressions, or the team's plan of lifting them into named objects (R-597's checker note); PLAN names no rung for it (batch 8's list only). A checker defect, not a code-generation row.
+- **Phase 4 and 5 work:** the natives rungs, Q-walk (walk's half of the numeral switch), the code-generation rows (R-559, R-564, R-565, R-566, R-571, R-573, R-594, R-624), the compiled dispatcher's return type (PLAN, phases 4 and 5).
 
 **What PLAN gives batch 11, and where each goes** (PLAN, phase 3 item 9):
 - P1's judgement: W, under Q1.
-- Rows 610, 617, 619 and 625, "the next checker rung": C.
-- Row 638, "the next library rung's slips": L, under Q3; else batch 12.
-- review-routed.1, row 463's owed compiled tests: C.
-- Rows 612 and 616: out, waiting on D5's and row 591's entries.
+- R-610, R-617, R-619 and R-625, "the next checker rung": C.
+- R-638, "the next library rung's slips": L, under Q3; else batch 12.
+- review-routed.1, R-463's owed compiled tests: C.
+- R-612 and R-616: out, waiting on D5's and R-591's entries.
 - `classify.py` by declaration: not built; this record does not depend on it (section 1, "Before the batch runs").
 - The walk example back to `explorations/claude_demo.fss`: at W's landing, under Q1.
 
@@ -348,11 +348,11 @@ Each block gives the fields of one rung's manifest entry. "Its test is the stage
 - **its test is the stage:** no
 - **writes state:** no
 - **joins the gate:** `testSpecData`
-- **blurb:** walk leaves open an F-bounded type parameter that nothing at a call fixes (Q1, way 11; row 424's F-bounded half), so the unwritten `SUM`, the specification's five red examples and the smoke test run; walk stops running a declaration a trait overrides (row 614) and checks the Meet Rule on object expressions (row 618); the inference chapter's box on walk and the reductions note in the S1 form; Java under `interpreter/evaluator/`.
+- **blurb:** walk leaves open an F-bounded type parameter that nothing at a call fixes (Q1, way 11; R-424's F-bounded half), so the unwritten `SUM`, the specification's five red examples and the smoke test run; walk stops running a declaration a trait overrides (R-614) and checks the Meet Rule on object expressions (R-618); the inference chapter's box on walk and the reductions note in the S1 form; Java under `interpreter/evaluator/`.
 - **points to report:**
   - An interpreter test whose verdict changes other than by the rung's intent: each with its before and after.
   - A library type or a team test that walk now refuses at load.
-  - A change to which declaration walk runs for a set it loads today, beyond the overridden declarations of row 614.
+  - A change to which declaration walk runs for a set it loads today, beyond the overridden declarations of R-614.
   - Each place a program can now print the open type `OPEN`.
   - The empty unwritten reduction over a type other than `ZZ32` that gets `ZZ32`'s identity: its new row and expected failure.
   - Each of the 18 demos and the smoke test, its verdict and first error line.
@@ -367,7 +367,7 @@ Each block gives the fields of one rung's manifest entry. "Its test is the stage
 - **its test is the stage:** no
 - **writes state:** no
 - **joins the gate:** none
-- **blurb:** the compiled checker stops refusing four valid programs and accepting one invalid one (rows 610, 617, 625, 637; row 619), reports an undeclared type in a `typecase` arm instead of crashing (row 626), and gains row 463's two owed tests; under Q4 (yes, way 1) a local function whose parameter type is left out is refused with "Missing parameter type for" instead of crashing (rows 620 to 622), with a callout and an Appendix I entry; Scala under `scala_src/` and Java in `compiler/disambiguator/`.
+- **blurb:** the compiled checker stops refusing four valid programs and accepting one invalid one (R-610, R-617, R-625, R-637; R-619), reports an undeclared type in a `typecase` arm instead of crashing (R-626), and gains R-463's two owed tests; under Q4 (yes, way 1) a local function whose parameter type is left out is refused with "Missing parameter type for" instead of crashing (R-620, R-621, R-622), with a callout and an Appendix I entry; Scala under `scala_src/` and Java in `compiler/disambiguator/`.
 - **points to report:**
   - A compiled test whose verdict changes other than by the rung's intent.
   - A program the text allows that the checker now refuses, or one the text refuses that it now accepts, outside the rung's rows.
@@ -383,11 +383,11 @@ Each block gives the fields of one rung's manifest entry. "Its test is the stage
 - **its test is the stage:** no
 - **writes state:** no
 - **joins the gate:** none
-- **blurb:** the compiled checker passes the type the text gives into an `if` without `else`, a block's last expression after a local declaration, a loose juxtaposition and a `typecase` branch (item 36 under Q2, row 560's second part, 13 sites), and keeps a method's own static parameter apart from the caller's at a method call (row 627, 6 sites); the inference chapter's two lists and an Appendix I entry of its own; Scala under `scala_src/typechecker/`.
+- **blurb:** the compiled checker passes the type the text gives into an `if` without `else`, a block's last expression after a local declaration, a loose juxtaposition and a `typecase` branch (item 36 under Q2, R-560's second part, 13 sites), and keeps a method's own static parameter apart from the caller's at a method call (R-627, 6 sites); the inference chapter's two lists and an Appendix I entry of its own; Scala under `scala_src/typechecker/`.
 - **points to report:**
   - A compiled test whose verdict changes other than by the rung's intent.
-  - A program the text allows that the checker now refuses, or one the text refuses that it now accepts, outside item 36's four contexts and row 627.
-  - The argument face of `XXXInferContextDrops` (row 455) cleared or changed.
+  - A program the text allows that the checker now refuses, or one the text refuses that it now accepts, outside item 36's four contexts and R-627.
+  - The argument face of `XXXInferContextDrops` (R-455) cleared or changed.
   - Normative text changed beyond the inference chapter's two lists and the rung's own Appendix I entry.
   - A library or walk edit.
 
@@ -398,7 +398,7 @@ Each block gives the fields of one rung's manifest entry. "Its test is the stage
 - **its test is the stage:** yes
 - **writes state:** no
 - **joins the gate:** none
-- **blurb:** the one library's ranges under Q3's answers: `BoundedRange2D` and `BoundedRange3D` (item 39, row 599), the generic bodies' comparisons moved to the `ZZ32` kinds (item 40, row 600), the bounds' order repaired and the declared types widened (item 41, row 601), up to 36 sites; three getters called without `()` (row 633) and five `throw ForbiddenException` given their argument (row 638); library declarations only.
+- **blurb:** the one library's ranges under Q3's answers: `BoundedRange2D` and `BoundedRange3D` (item 39, R-599), the generic bodies' comparisons moved to the `ZZ32` kinds (item 40, R-600), the bounds' order repaired and the declared types widened (item 41, R-601), up to 36 sites; three getters called without `()` (R-633) and five `throw ForbiddenException` given their argument (R-638); library declarations only.
 - **points to report:**
   - A value walk prints that changes, each with its before and after: item 41's `|#(0,3)|` from 1 to 0 and the two pins in `ProjectFortress/tests/RangeDeclarations.fss:112-113` among them, and any other.
   - A new api type beyond `BoundedRange2D` and `BoundedRange3D`, or a team declaration removed.
@@ -427,10 +427,10 @@ The launch: `Workflow({scriptPath: 'explorations/coordinator/climb-batch-workflo
 The comparands are batch 10's `summary.txt`, `checker-count.txt` (1) and `distance.txt` (253), with `distance-sites.tsv`.
 - `testSystem`: the comparand's sum (516) plus the files W and L add; a promotion moves nothing.
 - `testFast`: the compiler track 1,043 plus the cases C and E add; the library track 86, the othercompiler track 263 and the misc track unchanged.
-- `testSpecData`, a step the gate gains with W: every example green, the five of row 424 among them; its row is new in the summary and from this batch on every gate runs it.
+- `testSpecData`, a step the gate gains with W: every example green, the five of R-424 among them; its row is new in the summary and from this batch on every gate runs it.
 - The four-thread atomic runs, 42 lines: unchanged.
 - The ladder: no rung declares a move.
-- The checker count and the distance: reported, never red. By reading, E clears 19 sites, L up to 36 and C one (row 637); Q4's three refusals may add about 3 errors and uncover more; W moves neither. The distance near 200, the count 1 (`isLeftZero`, row 582).
+- The checker count and the distance: reported, never red. By reading, E clears 19 sites, L up to 36 and C one (R-637); Q4's three refusals may add about 3 errors and uncover more; W moves neither. The distance near 200, the count 1 (`isLeftZero`, R-582).
 - A repair after the review or the gate reruns the gate only when it changed a path the gate reads (`ProjectFortress/` but test files, `Library/`, `build.xml`).
 
 ### The ledger
@@ -439,4 +439,4 @@ New rows go into `explorations/fortress-gap-ledger.md` only through `ledger.py a
 
 ### After the landing
 
-The coordinator: the landing report; the routing of every item for the curator into PLAN; FACTS consolidated; the walk example of the skill moved back to `explorations/claude_demo.fss` at the curator's word to the skill writer (section 3, W); row 638's note and PLAN's batch-10 line on "three revival tests" corrected (section 3, L); row 560's note against PLAN item 36 now that Q2 is answered; the combined post-batch review, which reports this batch's measures against batches 8 to 10 as `process-engineering/batch-redesign.md`, "The measures", defines them.
+The coordinator: the landing report; the routing of every item for the curator into PLAN; FACTS consolidated; the walk example of the skill moved back to `explorations/claude_demo.fss` at the curator's word to the skill writer (section 3, W); R-638's note and PLAN's batch-10 line on "three revival tests" corrected (section 3, L); R-560's note against PLAN item 36 now that Q2 is answered; the combined post-batch review, which reports this batch's measures against batches 8 to 10 as `process-engineering/batch-redesign.md`, "The measures", defines them.

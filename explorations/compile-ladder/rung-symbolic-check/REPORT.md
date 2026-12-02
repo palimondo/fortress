@@ -1,8 +1,8 @@
-<!-- Climb batch 21b, rung C (rung-symbolic-check): the compiled checker's overloading check reads every symbolic operator (P-155, row 584), with the AnyList crash, the double count of an api's operator set, the import's except clause and the prelude's invalid = repaired; worker's report. -->
+<!-- Climb batch 21b, rung C (rung-symbolic-check): the compiled checker's overloading check reads every symbolic operator (P-155, R-584), with the AnyList crash, the double count of an api's operator set, the import's except clause and the prelude's invalid = repaired; worker's report. -->
 
 # Rung C: the full check of symbolic operators
 
-- problem: the full-check stage's crash and row 584's skip: `explorations/perf-probes/symbolic-operators-2/REPORT.md:28-32` (the shadow) and `:55-71` (the crash, 'E is not in the kind env'); P-155 (`explorations/coordinator/POSITIONS.md:66`).
+- problem: the full-check stage's crash and R-584's skip: `explorations/perf-probes/symbolic-operators-2/REPORT.md:28-32` (the shadow) and `:55-71` (the crash, 'E is not in the kind env'); P-155 (`explorations/coordinator/POSITIONS.md:66`).
 - spec: `Specification/advanced/overloading.tex:98-101` ("If a pair of overloaded declarations satisfies any one of the three rules, it is considered a valid overloading") and `Specification/basic/operators/intro.tex:23-25` ("Just as functions or methods may be overloaded ..., so operators may have overloaded declarations of the same fixity"); `Specification/basic/components/source-code.tex:248-258` (a name is imported on demand only if it is "neither listed in the except clause nor explicitly imported", and "The set of all declarations that are declared or imported ... must satisfy the overloading rules").
 - precedent: `explorations/perf-probes/symbolic-operators-2/checker-full-check.patch:1-69` (`isCheckedName`, without its catch wrappers); `explorations/compile-ladder/plan-21/probes/prelude-full-check.patch:1-125` (once per api; the prelude's `GeneratorZZ32`); for the self type read outside its trait, `ProjectFortress/src/com/sun/fortress/compiler/index/FunctionalMethod.java:41-67` (a signature keeps the trait type where the self type lists what only the body may read) and `ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala:1014-1020` (`condition`: a variable that the kind environment does not bind is read as unbound, a read of the context).
 - deviation: the three on-demand import loops go through one helper, `importsOnDemand` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:248-256`), which also honours the import's `except` clause, a fault that the planner's patch kept (`excepts.contains` of a function value, always false), at three sites, not the patch's two: `OverloadingChecker.scala:291`, `:318`, `:349`.
@@ -17,19 +17,19 @@ The commits, in order:
 - `6ab88ee29`: test (5).
 - `d239634a3`: test (5b).
 - `d0d93ce06`: test (2b).
-- `a1e3de058`: the change itself: the check, the import loops, the crash, the prelude, and row 775's test.
+- `a1e3de058`: the change itself: the check, the import loops, the crash, the prelude, and R-775's test.
 - `4fb3242fa`: the speed pass.
 - `fe33191f7`: Appendix I.
-- `ed4782762`: row 611's checker-half test.
+- `ed4782762`: R-611's checker-half test.
 
-`744845ec4`'s message calls `XXXNoDuplicatesRuleSelfPositionsOperator` a team test. It is the revival's (`59b1d0a4d`, row 726), as `6ab88ee29`'s message corrects.
+`744845ec4`'s message calls `XXXNoDuplicatesRuleSelfPositionsOperator` a team test. It is the revival's (`59b1d0a4d`, R-726), as `6ab88ee29`'s message corrects.
 
 ## 1. What changed and why
 
-- **The check.** Three loops of `checkOverloading` now read `isCheckedName` (`:766-773`): the top-level loop (`OverloadingChecker.scala:270`), the trait check's provided methods (`:396`) and its overriding return types (`:405`). `isCheckedName` admits every `SOp`, and an identifier as `isDeclaredName` admits it. `isDeclaredName` itself is unchanged (`:760-764`; fork 13). The export check reads it (`ExportChecker.scala:275`), so row 782 stays latent.
-- **The double count (fork 14, row 810).** Each on-demand import loop added an api's declarations once for each name of the api whose text was the operator's. So an api with a prefix and an infix `-` added its `-` twice, and the duplicate check refused each declaration against itself. `importsOnDemand` answers once per api.
-- **The except clause (row 811).** The same loops tested `excepts.contains((m:IdOrOp) => m.getText.equals(text))`. That asks a list of names whether it holds a function value, which is always false. So the check still read a name that `except` leaves out, for identifiers too, on the base. `importsOnDemand` reads the clause.
-- **The crash (row 809).** A trait whose `comprises` clause lists a type at a type `where`-clause variable types `self` as the trait met with the listed types, `AnyC & C[\E\]` (`ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/SelfParamDisambiguator.scala:63-81`). Outside the trait, the kind environment binds no `E`. There the crash ran this way:
+- **The check.** Three loops of `checkOverloading` now read `isCheckedName` (`:766-773`): the top-level loop (`OverloadingChecker.scala:270`), the trait check's provided methods (`:396`) and its overriding return types (`:405`). `isCheckedName` admits every `SOp`, and an identifier as `isDeclaredName` admits it. `isDeclaredName` itself is unchanged (`:760-764`; fork 13). The export check reads it (`ExportChecker.scala:275`), so R-782 stays latent.
+- **The double count (fork 14, R-810).** Each on-demand import loop added an api's declarations once for each name of the api whose text was the operator's. So an api with a prefix and an infix `-` added its `-` twice, and the duplicate check refused each declaration against itself. `importsOnDemand` answers once per api.
+- **The except clause (R-811).** The same loops tested `excepts.contains((m:IdOrOp) => m.getText.equals(text))`. That asks a list of names whether it holds a function value, which is always false. So the check still read a name that `except` leaves out, for identifiers too, on the base. `importsOnDemand` reads the clause.
+- **The crash (R-809).** A trait whose `comprises` clause lists a type at a type `where`-clause variable types `self` as the trait met with the listed types, `AnyC & C[\E\]` (`ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/SelfParamDisambiguator.scala:63-81`). Outside the trait, the kind environment binds no `E`. There the crash ran this way:
   - `removeSelf` built the intersection;
   - the intersection case of `pSubInner` asked whether its members exclude each other (`TypeAnalyzer.scala:154-155`);
   - `checkCC` met `AnyC`'s clause, and `checkP` compared `E` with the clause's opened variable;
@@ -37,10 +37,10 @@ The commits, in order:
 
   `selfComprised` reads no listed type where the trait's `where`-clause variable is unbound in the analyzer. The trait comprises its listed types at every value of the variable, so the trait type holds the same values. Inside the trait, the body's analyzer binds the variable (`Decls.scala:89`, through `KindEnv.extend` with the trait's `where` clause). There the comprised list stays, so `AnyList`'s `||` body still reads `self` as a `List[\E\]`.
 - **The prelude (fork 15).** The planner's measured repair, taken as it is. `GeneratorZZ32` extends `Equality[\GeneratorZZ32\]` and also excludes `Number`, `Character` and `String`. The always-false top-level `=` leaves both api and component. No declaration is added.
-- **Row 726's pair (fork 18).** Its expected failure keeps its name, in the form of every refusal test of `compiler_tests/` (fork 33). Its key becomes the checker's refusal.
-- **Row 611's checker half.** A compiled refusal test: an object that inherits two functional `||` with no declaration on their meet.
+- **R-726's pair (fork 18).** Its expected failure keeps its name, in the form of every refusal test of `compiler_tests/` (fork 33). Its key becomes the checker's refusal.
+- **R-611's checker half.** A compiled refusal test: an object that inherits two functional `||` with no declaration on their meet.
 - **The speed pass (P-148).** `validOverloadingInner` now first tests whether two functional methods stand at one self position, a test that reads no type, and then the two specificity tests. The answer is the same OR of the same tests.
-- **Appendix I.** One Effect sentence said that the checker checks no operator whose name is not a word of capitals. It now says that the checker checks every operator, and it names walk's Meet Rule check as reading no symbolic operator (row 611) (`Specification/appendices/changes.tex:2918-2923`).
+- **Appendix I.** One Effect sentence said that the checker checks no operator whose name is not a word of capitals. It now says that the checker checks every operator, and it names walk's Meet Rule check as reading no symbolic operator (R-611) (`Specification/appendices/changes.tex:2918-2923`).
 
 ## 2. The tests: their failing runs and their passing run
 
@@ -50,11 +50,11 @@ The commits, in order:
 | (2) `compiler_tests/ComprisesWhereFunctionalMethodChecker` | the probe's `AnyC`/`C` program, with a call from outside | 'E is not in the kind env' | typechecks |
 | (2b) `compiler_tests/XXXComprisesWhereFunctionalMethodBounds` | the second path: rung X's bounds reading in the exclusion test | 'E is not in the kind env' | 'Invalid overloading of cat ...' |
 | (3) `compiler_tests/OperatorPrefixInfixImport` (+ `OperatorPrefixInfixApi.fsi/.fss`) | the double count, a guard | links, runs PASS | links, runs PASS |
-| (4) `compiler_tests/XXXNoDuplicatesRuleSelfPositionsOperator` (key changed) | row 726's pair | the code generator's 'Likely bug ...': red | 'There are multiple declarations of \|\|' |
+| (4) `compiler_tests/XXXNoDuplicatesRuleSelfPositionsOperator` (key changed) | R-726's pair | the code generator's 'Likely bug ...': red | 'There are multiple declarations of \|\|' |
 | (5) `compiler_tests/ImportExceptOverload` (+ api) | an excepted name beside the component's own declaration | 'There are multiple declarations of pick' | links, runs PASS |
 | (5b) `compiler_tests/ImportExceptByName` (+ api) | the by-name loop's except | 'There are multiple declarations of pick' | links, runs PASS |
-| `compiler_tests/ComprisesWhereOverrideChecker` | row 775's program: dotted and functional overrides | 'F is not in the kind env' (old code) | typechecks |
-| `compiler_tests/XXXFunctionalMethodMeetOperatorChecker` | row 611's shape, checker half | compiles (old code): red | 'Invalid overloading of \|\| in object Vo' |
+| `compiler_tests/ComprisesWhereOverrideChecker` | R-775's program: dotted and functional overrides | 'F is not in the kind env' (old code) | typechecks |
+| `compiler_tests/XXXFunctionalMethodMeetOperatorChecker` | R-611's shape, checker half | compiles (old code): red | 'Invalid overloading of \|\| in object Vo' |
 
 **Failing, on the base's code, before the edit was built in the tree.** `ONE_JVM=1 explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh base ProjectFortress/compiler_tests XXXSymbolicOperatorOverloadUnrelated.test ComprisesWhereFunctionalMethodChecker.test OperatorPrefixInfixImport.test XXXNoDuplicatesRuleSelfPositionsOperator.test` (20:18:57Z):
 
@@ -64,7 +64,7 @@ The commits, in order:
     . run ProjectFortress/compiler_tests/OperatorPrefixInfixImport (432ms) PASS
     Tests run: 5,  Failures: 3,  Errors: 0
 
-Row 726's test in that run: 'Likely bug in static analysis, apparently malformed overload set not rejected for', 'Saw failure, but did not satisfy compile_err_contains; expected', 'There are multiple declarations of ||'.
+R-726's test in that run: 'Likely bug in static analysis, apparently malformed overload set not rejected for', 'Saw failure, but did not satisfy compile_err_contains; expected', 'There are multiple declarations of ||'.
 
 The other base runs:
 - Test (5), `junit.sh base5 ... ImportExceptOverload.test` (20:24:28Z): 'There are multiple declarations of pick with the same parameter type: ImportExceptOverloadApi.P', 'Tests run: 2,  Failures: 2'.
@@ -82,7 +82,7 @@ Two tests were written after the build and seen failing on the old code, `explor
 **The guard (3), refused by the check without the double count's fix.** The loops-only checker was compiled into a scratch folder ahead of the build (compiler.md, "Testing an edit here"). `Shell compile compiler_tests/OperatorPrefixInfixImport.fss` printed 'OperatorPrefixInfixApi.fsi:6:3-7:1:' twice, 'There are multiple declarations of - with the same parameter type: (OperatorPrefixInfixApi.Pt, OperatorPrefixInfixApi.Pt)', 'File OperatorPrefixInfixImport.fss has 1 error.'
 
 **Passing, after the last change of code** (`4fb3242fa`, built; the tree at `fe33191f7`):
-- `ONE_JVM=1 explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh final ProjectFortress/compiler_tests`, over the eight tests above (all but row 611's), `RangeEqRungJLink.test` and `XXXRangeEqRungJ.test` (21:18:25Z): 'OK (13 tests)'.
+- `ONE_JVM=1 explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh final ProjectFortress/compiler_tests`, over the eight tests above (all but R-611's), `RangeEqRungJLink.test` and `XXXRangeEqRungJ.test` (21:18:25Z): 'OK (13 tests)'.
 - `junit.sh final611 ... XXXFunctionalMethodMeetOperatorChecker.test` (21:31:01Z): 'Saw expected failure', 'OK (1 test)'.
 - `ant testQuick`: section 5.
 
@@ -109,11 +109,11 @@ Two tests were written after the build and seen failing on the old code, `explor
 
 - **The probe's program** (`AnyC`, `C`): old, 'E is not in the kind env [E$1 -> KindBinding(E$1,E$1 extends Object)][][][]'; new, it typechecks.
 - **The probe's program with a call from outside**: old, 'E is not in the kind env [][][]' through `CoercionOracle.moreSpecific`; new, it typechecks.
-- **Row 775's program**: a functional and a dotted `lt` overriding `Ord[\P[\E\]\]`'s, in `trait P[\E\] ... comprises { S[\E, F\] } where [\F extends Object\]`. Old: 'F is not in the kind env [E$2 ...][T$1 ...][][]' and 'F is not in the kind env [E -> KindBinding(E,E extends Object)][][]'. New: both typecheck. So row 775 closes, with `ComprisesWhereOverrideChecker`.
+- **R-775's program**: a functional and a dotted `lt` overriding `Ord[\P[\E\]\]`'s, in `trait P[\E\] ... comprises { S[\E, F\] } where [\F extends Object\]`. Old: 'F is not in the kind env [E$2 ...][T$1 ...][][]' and 'F is not in the kind env [E -> KindBinding(E,E extends Object)][][]'. New: both typecheck. So R-775 closes, with `ComprisesWhereOverrideChecker`.
 - **The except shape on identifiers** (`MYOP` excepted from an api and declared by the component): old, 'There are multiple declarations of MYOP with the same parameter type: ExceptApi.P'.
 - **A prefix and an infix `-` imported by name** from one api, beside another api's `-` on demand: old and new both accept it, with no error. The by-name loop looks the imported name up in the second api and finds nothing, so that shape does not reach the loop's double count.
 - **A range's `=`, compiled**: old, `r = r` false, `(1:3) = (1#3)` false, `(2:4) = (2:5)` false; new, `true`, `false`, `false`. `Equality`'s identity stands in place of the always-false `=`.
-- **Row 611's shape without its call**: old compiles it; new refuses it, 'Invalid overloading of || in object Vo'. With the call, both stop at the call first: 'Ambiguous coercion in call to operator ||'.
+- **R-611's shape without its call**: old compiles it; new refuses it, 'Invalid overloading of || in object Vo'. With the call, both stop at the call first: 'Ambiguous coercion in call to operator ||'.
 - **Under walk**: `ImportExceptOverload`, `ImportExceptByName`, `OperatorPrefixInfixImport` and `ComprisesWhereFunctionalMethodChecker` each print `PASS`. The defects of this rung are the compiled path's.
 - **The three ladder files that rose against the baseline** (section 5), on the old code: `NatReflectTest` compiles and fails at run, and `genericTest1` and `genericTest2` compile and print `pass`, as on the new code. These moves predate this rung.
 
@@ -171,22 +171,22 @@ The overloading chapter applies its rules to every functional declaration, opera
 
 ## 8. Sentences made false
 
-- `Specification/appendices/changes.tex:2918-2921`, in Appendix I's entry "Overloading with static parameters", its Effect: "It checks no overloading of an operator whose name is not a word of capitals (row~584 ...): two declarations of such an operator with the same parameter type pass it, and only its code generator refuses them, as a malformed overload set (row~726)." This rung corrects it (`fe33191f7`).
-- F-245's title, "the checker as built skips these operators (row 584)", and its body's account of the full check as a shadow stage. The stock stages are now the full check.
-- Row 584's claim (the check never reads an operator not named by a word of capitals) and row 726's claim (the checker does not check the pair, and the code generator stops on it). Both are false now.
-- Row 611's notes, "the checker's skip is row 584". The checker's half is done.
-- Row 481's claim, "every range equality is `false`". A compiled `r = r` is now `true`.
+- `Specification/appendices/changes.tex:2918-2921`, in Appendix I's entry "Overloading with static parameters", its Effect: "It checks no overloading of an operator whose name is not a word of capitals (R-584 ...): two declarations of such an operator with the same parameter type pass it, and only its code generator refuses them, as a malformed overload set (R-726)." This rung corrects it (`fe33191f7`).
+- F-245's title, "the checker as built skips these operators (R-584)", and its body's account of the full check as a shadow stage. The stock stages are now the full check.
+- R-584's claim (the check never reads an operator not named by a word of capitals) and R-726's claim (the checker does not check the pair, and the code generator stops on it). Both are false now.
+- R-611's notes, "the checker's skip is R-584". The checker's half is done.
+- R-481's claim, "every range equality is `false`". A compiled `r = r` is now `true`.
 - A source comment of walk, which this rung does not edit: `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:1894-1895`, "The names checked are those the compiled checker checks (OverloadingChecker.isDeclaredName)". The compiled checker's overloading check now reads `isCheckedName`, while walk's `checkedName` (`:1990-1994`) still reads `NodeUtil.validOp`.
-- F-80's title, "unless their name is a symbol", and its sentence "Unchecked: ... every operator whose name is a symbol, such as `+`, `<`, `||` or a subscript, since the checker skips them (row 584; F-245 measures what the skip hides)" (`explorations/coordinator/FACTS.md:74`).
-- F-81's sentence "The checker skips operators whose names are symbols (row 584); checked, their pairs give the errors of F-245." (`explorations/coordinator/FACTS.md:75`).
-- F-223's sentence "It checks no symbolic operator (row 584); such a pair passes it and stops the code generator (row 726)." and its "the checker's departure by `XXXNoDuplicatesRuleSelfPositionsOperator`", which is now the checker's refusal (`explorations/coordinator/FACTS.md:219`).
+- F-80's title, "unless their name is a symbol", and its sentence "Unchecked: ... every operator whose name is a symbol, such as `+`, `<`, `||` or a subscript, since the checker skips them (R-584; F-245 measures what the skip hides)" (`explorations/coordinator/FACTS.md:74`).
+- F-81's sentence "The checker skips operators whose names are symbols (R-584); checked, their pairs give the errors of F-245." (`explorations/coordinator/FACTS.md:75`).
+- F-223's sentence "It checks no symbolic operator (R-584); such a pair passes it and stops the code generator (R-726)." and its "the checker's departure by `XXXNoDuplicatesRuleSelfPositionsOperator`", which is now the checker's refusal (`explorations/coordinator/FACTS.md:219`).
 - P-155's sentence "Today its overloading check reads an operator only if its name is a word of capitals, such as `MAX`, so `+`, `^`, `||`, the subscripts and the other symbolic operators pass unchecked." (`explorations/coordinator/POSITIONS.md:66`), a decision's text, for the curator.
 - No other sentence of the specification. No `\revision` or `\note{}` box, and no sentence of the main text, says that the checker skips symbolic operators: `grep -rn -i "symbolic operator\|word of capital\|584" Specification/ --include=*.tex` finds only `changes.tex:2918`, `:4053` and `:4181`. The last two describe the probe's and rung X's measurements under the full check, and stay true. The front matter's paragraph (`Specification/fortress/preamble.tex:54-63`) is unaffected.
 
 ## 9. Decisions, each with the ways not taken
 
 1. **The probe's shadow, taken as it is** (fork 13): every `SOp` in the three loops, through a new `isCheckedName`; `isDeclaredName` unchanged.
-   - Not taken: changing `isDeclaredName` itself, which would turn on row 782's export matching; admitting only some operators.
+   - Not taken: changing `isDeclaredName` itself, which would turn on R-782's export matching; admitting only some operators.
    - Evidence: P-155; fork 13; the export check's caller (`ExportChecker.scala:275`).
 2. **The double count fixed once per api, through one helper, at all three loops** (fork 14).
    - Not taken: the planner's two inline sites, which leave the third loop with the same fault; deduplicating the set afterwards (the fault is a declaration read twice, not its symptom).
@@ -195,22 +195,22 @@ The overloading chapter applies its rules to every functional declaration, opera
    - Not taken: keeping the always-false test in the rewritten condition and filing a row (home 2 or 3), which would carry a known fault forward in lines that this rung rewrites; repairing it in a later rung.
    - Evidence: `excepts.contains((m:IdOrOp) => ...)` at `a874948ac`'s `OverloadingChecker.scala:193`, `:227`, `:265`; the base's refusals of tests (5) and (5b); `source-code.tex:248-258`.
    - No component that the stages read has an `except` clause (`Library/` has four, in `FortressAst`, `PrefixMap`, `PrefixSet` and `Relation`), so the stages cannot move by it, and testQuick's tracks did not.
-4. **The crash repaired in the analyzer's reading of the self type (`selfComprised`), not in the overloading checker** (row 809). Not taken:
+4. **The crash repaired in the analyzer's reading of the self type (`selfComprised`), not in the overloading checker** (R-809). Not taken:
    - (b) opening the variable. It reads a declaration's domain as one unknown instance, so `List[\E'\]` would not lie below `AnyList & List[\E#1\]`, and each reading of the same signature would differ from the last.
    - (c) the signature's self type made plain in `FunctionalMethod.parameters()`, the `_selfFromBound` precedent. It leaves rung X's exclusion arrows reading the declaration's own parameters, its `TraitSelfType` among them, so it moves the crash onto that path (`OverloadingChecker.scala:561-569`); and it leaves the call path's `removeSelf` unrepaired.
    - (d) the overloading checker's analyzer extended with the trait's `where` bindings, which fixes neither the call path nor another trait's variable.
    - (e) the disambiguator's self type without the listed types, which `AnyList`'s `||` body needs (`List.fss:88`, `app(self, f)` with `a: List[\E\]`).
-   - Evidence: the traces of section 3; tests (2) and (2b); row 775's program cleared.
+   - Evidence: the traces of section 3; tests (2) and (2b); R-775's program cleared.
 5. **The unbound test reads the kind environment by name**, as `condition` and `withClauseParams` do (`TypeAnalyzer.scala:1014-1020`, `:1045-1055`), and counts as a read of the context. A variable of the same name bound by another declaration, such as an extender's own parameter `E`, reads as bound, as on the base.
    - Not taken: a test of the binding's identity, which the kind environment does not keep.
 6. **`withBounds` reads the self type as `removeSelf` does.**
    - Not taken: leaving it, which keeps the second path's crash (test (2b)).
 7. **The prelude: the planner's repair as measured** (fork 15).
    - Not taken: the `=` out alone, which leaves ranges with no `=` so that `RangeEqRungJLink` fails (CLIMB-BATCH-21.md, section 4); the `extends` without the three new exclusions, which was not measured. The measured text is taken, and its three exclusions state what a range is.
-8. **Row 726's test respelled, its name kept** (forks 16 and 18). A refusal test in `compiler_tests/` needs the `XXX` prefix, as its siblings `XXXNoDuplicatesRuleSelfPositions` and `XXXNoDuplicatesRuleSelfPositionsPlain` have it; its key becomes the checker's message.
+8. **R-726's test respelled, its name kept** (forks 16 and 18). A refusal test in `compiler_tests/` needs the `XXX` prefix, as its siblings `XXXNoDuplicatesRuleSelfPositions` and `XXXNoDuplicatesRuleSelfPositionsPlain` have it; its key becomes the checker's message.
    - Not taken: a plain name, which the harness reports red for any refusal (`FileTests.java:395-410`).
 9. **Test (1) is a compile refusal test whose key names the component**, so that the refusal is the pair's and not another unit's.
-10. **Row 611's checker half gets a gated compiled test**, `XXXFunctionalMethodMeetOperatorChecker`.
+10. **R-611's checker half gets a gated compiled test**, `XXXFunctionalMethodMeetOperatorChecker`.
     - Not taken: a note alone.
 11. **The speed pass: one reorder.** Not taken:
     - skipping the Return Type Rule where specificity failed: it reads `subEDsolution` on unnormalized domains, where `lteq` reads normalized ones, and the two are not shown equal;
@@ -229,7 +229,7 @@ The overloading chapter applies its rules to every functional declaration, opera
   - `Library/CompilerLibrary.fss:314`, before `opr =(left:GeneratorZZ32, right:GeneratorZZ32): Boolean = false`, after: gone, with its blank line.
 
   A compiled range's `r = r` is now `true`.
-- **Compiled tests whose verdict changes** (fork 16): row 726's `XXXNoDuplicatesRuleSelfPositionsOperator`.
+- **Compiled tests whose verdict changes** (fork 16): R-726's `XXXNoDuplicatesRuleSelfPositionsOperator`.
   - Before: 'Saw expected failure' on the code generator's 'Likely bug in static analysis, apparently malformed overload set not rejected'.
   - After: 'Saw expected failure' on the checker's 'There are multiple declarations of || with the same parameter type: (S)', by the No Duplicates Rule wherever `self` stands (`revival-changes.md`, "Two functional methods with equivalent parameter types are duplicates").
   - Its key changed: `compile_err_contains=There are multiple declarations of ||`.
@@ -237,24 +237,24 @@ The overloading chapter applies its rules to every functional declaration, opera
 - **The stock tables, before and after.** The count 3 to 3 and the distance 5 to 5, with the same five sites and the export error's 43 entries; no site came. The three units' `||` checks find nothing (section 5).
 - **The count stage's seconds.** Base 120.2 s, change 107.5 s, pass 94.3 s; a later pair, base 84.4 s and pass 96.8 s. Base, change and pass give the same results (section 6).
 - **The new rows and their tests**, all three closed by this rung's commits:
-  - row 809, the crash: `ComprisesWhereFunctionalMethodChecker`, `XXXComprisesWhereFunctionalMethodBounds`;
-  - row 810, the double count: `OperatorPrefixInfixImport` and the prelude's library order;
-  - row 811, the ignored except clause: `ImportExceptOverload`, `ImportExceptByName`.
+  - R-809, the crash: `ComprisesWhereFunctionalMethodChecker`, `XXXComprisesWhereFunctionalMethodBounds`;
+  - R-810, the double count: `OperatorPrefixInfixImport` and the prelude's library order;
+  - R-811, the ignored except clause: `ImportExceptOverload`, `ImportExceptByName`.
 - **Every sentence made false**: section 8.
 - **A ladder file or microGPT component whose phase or first error changes**: none.
 - **Files edited beyond those named**: `ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala:470-471` (the crash's second path), and the tests' helper apis in `compiler_tests/`. No edit of the interpreter's library or of walk.
-- **A defect repaired beyond the brief's list**: the ignored except clause (row 811).
+- **A defect repaired beyond the brief's list**: the ignored except clause (R-811).
 
 ## 11. Defects and their homes
 
-- **Row 584** (the skip): home 1, repaired; test (1) and the stages.
-- **row 809** (the crash on a `where`-clause comprises trait's functional method read outside it, at the overloading check, at a call and in the bounds reading): home 1; tests (2) and (2b).
-- **Row 775** (its sibling at an override): home 1, its program cleared; `ComprisesWhereOverrideChecker`.
-- **row 810** (the double count): home 1; test (3) and the prelude's library order.
-- **row 811** (the except clause ignored): home 1; tests (5) and (5b).
-- **Row 726** (the pair at two `self` positions): home 1; test (4).
-- **Row 611**: its checker half repaired, home 1 (`XXXFunctionalMethodMeetOperatorChecker`); its walk half stays home 2 (fork 17).
-- **Row 481** (the range `=`): stays home 2, with `XXXRangeEqRungJ` still an expected failure ('FAIL:  ranges.tex, section "Ranges"'); its claim is rewritten (record.md).
+- **R-584** (the skip): home 1, repaired; test (1) and the stages.
+- **R-809** (the crash on a `where`-clause comprises trait's functional method read outside it, at the overloading check, at a call and in the bounds reading): home 1; tests (2) and (2b).
+- **R-775** (its sibling at an override): home 1, its program cleared; `ComprisesWhereOverrideChecker`.
+- **R-810** (the double count): home 1; test (3) and the prelude's library order.
+- **R-811** (the except clause ignored): home 1; tests (5) and (5b).
+- **R-726** (the pair at two `self` positions): home 1; test (4).
+- **R-611**: its checker half repaired, home 1 (`XXXFunctionalMethodMeetOperatorChecker`); its walk half stays home 2 (fork 17).
+- **R-481** (the range `=`): stays home 2, with `XXXRangeEqRungJ` still an expected failure ('FAIL:  ranges.tex, section "Ranges"'); its claim is rewritten (record.md).
 - **Walk's stale comment** (section 8): no defect of behaviour; listed for the next edit of that file.
 
 ## 12. For FACTS
@@ -265,7 +265,7 @@ The overloading chapter applies its rules to every functional declaration, opera
   - Test: `XXXSymbolicOperatorOverloadUnrelated`; the stages ('#total 5', '#crash none').
   - Detail: section 5.
 - **The fact.** Outside its trait, the checker reads a self type as the trait type where the trait's `comprises` clause lists types at a `where`-clause variable.
-  - What it means: `AnyList`'s `||` and row 775's shape are checked without the kind-environment crash.
+  - What it means: `AnyList`'s `||` and R-775's shape are checked without the kind-environment crash.
   - Tests: `ComprisesWhereFunctionalMethodChecker`, `XXXComprisesWhereFunctionalMethodBounds`, `ComprisesWhereOverrideChecker`.
   - Detail: sections 1 and 3.
 

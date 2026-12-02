@@ -45,19 +45,19 @@ Fails by criterion: scope 5, present meaning 3, evidence 6, comprehension 7, own
 - **Evidence: F**, for the last sentence only. Section 2.6 is headed "Read from the code, not measured", and it describes a case that the compiled path does not have. Quote: as under scope. The rest of the entry is supported. `NatRtDot.test` checks the four outputs (i) 3, (ii) -1, (iii) 3, (iv) -1 -1. Section 3 traces the check to `OverloadSet`'s test for a variable in two invariant positions. Walk prints the same values (`r6-walk.txt`).
 - **Comprehension: P.** With the test beside it, a reader can restate "in both directions" and "the catch-all's signature".
 - **Ownership: F.** The descriptor sentence is about F-129's subject ("Each number has one descriptor"), not about the check on a shared size. Quote: "A size made by `array[E](n)` gets one descriptor per number from `RTTIsize.of`."
-- **Consistency: P.** F-129, F-38 and row 411 agree with it.
+- **Consistency: P.** F-129, F-38 and R-411 agree with it.
 - **Disposition: reorganize.** Drop the `array[E](n)` sentence, or move it to F-129 and mark it there as a reading of a future case. Bound the title to a size that two parameters share, in `DOT`'s shape, as `NatRtDot` gates it.
 
 ## F-42, the checker's early return, and an untyped local parameter
 
 - **Scope: P.** `StaticChecker` returns before `OverloadingChecker` when an earlier stage has reported an error (`StaticChecker.java:268-279`). The checker refuses an untyped parameter of a local function at `STypeEnv.scala:75`, and one of a top-level function at `:200`.
 - **Present meaning: P.**
-- **Evidence: P.** Rows 620 and 621 are FIXED (`2d22d3a35`) and name their tests. `compiler_tests/XXXLocalFunctionUntypedParam.test` checks for "Missing parameter type for i". The subsection of Appendix I, "The type of a parameter that a declaration leaves out" (`appendices/changes.tex:3750`), supports the sentence on the specification. Note for the rewrite: the cited `zero.md` section 1 describes the crash that the refusal replaced. The note states the early return at its head (lines 17-19). The refusal's detail is in rows 620 and 621 and in `rung-checker-overloading/decision-record.md`.
+- **Evidence: P.** R-620 and R-621 are FIXED (`2d22d3a35`) and name their tests. `compiler_tests/XXXLocalFunctionUntypedParam.test` checks for "Missing parameter type for i". The subsection of Appendix I, "The type of a parameter that a declaration leaves out" (`appendices/changes.tex:3750`), supports the sentence on the specification. Note for the rewrite: the cited `zero.md` section 1 describes the crash that the refusal replaced. The note states the early return at its head (lines 17-19). The refusal's detail is in R-620 and R-621 and in `rung-checker-overloading/decision-record.md`.
 - **Comprehension: F.**
   - "A count" does not say which count. The early return hides errors only from the checker count. The distance stage runs every stage of every unit, whatever the earlier stages reported (`tools/distance/run.sh`, header). Quote: "so clearing an early error can raise a count (F-53)".
-  - The row pointer reads as if it gave the top-level case. Rows 620 and 621 are the local case; row 405 is the top-level case (Appendix I). Quote: "as at top level (rows 620, 621)".
+  - The row pointer reads as if it gave the top-level case. R-620 and R-621 are the local case; R-405 is the top-level case (Appendix I). Quote: "as at top level (R-620, R-621)".
 - **Ownership: F.** The entry holds two claims that change apart. The early return changes if the order of `StaticChecker`'s stages changes. The refusal changes when inference of parameter types is built. Quote: the title, "A unit's earlier error hides its overloading and return-type checks, and the checker refuses a local function's parameter left untyped."
-- **Consistency: P.** Appendix I, rows 620 and 621, and F-53 agree with it.
+- **Consistency: P.** Appendix I, R-620 and R-621, and F-53 agree with it.
 - **Disposition: reorganize.** Split the entry in two. In the first entry, name the checker count as the count that can rise, and say that the distance does not hide these errors. In the second, name the test, the rows and the subsection of Appendix I.
 
 ## F-43, the overloading checker's memo
@@ -73,15 +73,15 @@ Fails by criterion: scope 5, present meaning 3, evidence 6, comprehension 7, own
 
 - **Scope: P.** The distance has no exclusion error (F-53's classes are X1, BR and OT).
 - **Present meaning: P.**
-- **Evidence: F.** The cited sections 1 and 2 hold the rule and the checker's reliance on it. The checker uses the rule at `OverloadingOracle.scala:81-105`, and with the rule relaxed `ProbeMIEPick` dies with `IncompatibleClassChangeError`. Section 5 tells where the rule refused the library before route A: 61 errors at 23 declarations, on 2026-09-22. It does not hold the three declarations by which the library meets the rule now, or the distance's zero exclusion errors. Those are in the library (`FortressLibrary.fsi:121-123`, `:959`; `FortressLibrary.fss:4861-4867`), in rows 458 and 461, and in F-53. Quote: "Detail: `reviews/multiple-instantiation-exclusion.md` sections 1, 2 and 5."
+- **Evidence: F.** The cited sections 1 and 2 hold the rule and the checker's reliance on it. The checker uses the rule at `OverloadingOracle.scala:81-105`, and with the rule relaxed `ProbeMIEPick` dies with `IncompatibleClassChangeError`. Section 5 tells where the rule refused the library before route A: 61 errors at 23 declarations, on 2026-09-22. It does not hold the three declarations by which the library meets the rule now, or the distance's zero exclusion errors. Those are in the library (`FortressLibrary.fsi:121-123`, `:959`; `FortressLibrary.fss:4861-4867`), in R-458 and R-461, and in F-53. Quote: "Detail: `reviews/multiple-instantiation-exclusion.md` sections 1, 2 and 5."
 - **Comprehension: F.**
   - The entry does not say which supertypes it means. They are `Comparison` and `StandardMinMax[\TotalComparison\]`.
-  - The row pointer misleads. Row 461 is a walk failure of `BIG MIN` and `BIG MAX`, now FIXED, which the change of supertypes caused. It is not the change itself.
+  - The row pointer misleads. R-461 is a walk failure of `BIG MIN` and `BIG MAX`, now FIXED, which the change of supertypes caused. It is not the change itself.
   - "`AnyMaybe` extending `AnyUniqueItem` alone" does not say what it extends alone, in place of what.
-  - Quote: "The library meets it through `TotalComparison`'s supertypes (row 461), `AnyMaybe` extending `AnyUniqueItem` alone".
+  - Quote: "The library meets it through `TotalComparison`'s supertypes (R-461), `AnyMaybe` extending `AnyUniqueItem` alone".
 - **Ownership: P.**
-- **Consistency: F.** F-48 and F-167 state that the checker does not refuse two boolean arguments, or a static parameter beside another argument (rows 406 and 414). F-44 says that the checker enforces the rule, with no limit and no pointer to those entries. Quote: "The compiled checker enforces the designers' "multiple instantiation exclusion" and relies on it".
-- **Disposition: reword.** Point to F-48 for the kinds of argument that the rule compares. Name the supertypes, and what `AnyMaybe` no longer extends. Give row 461 its subject, or move it to the history. Cite F-53 and the library lines for "meets it".
+- **Consistency: F.** F-48 and F-167 state that the checker does not refuse two boolean arguments, or a static parameter beside another argument (R-406 and R-414). F-44 says that the checker enforces the rule, with no limit and no pointer to those entries. Quote: "The compiled checker enforces the designers' "multiple instantiation exclusion" and relies on it".
+- **Disposition: reword.** Point to F-48 for the kinds of argument that the rule compares. Name the supertypes, and what `AnyMaybe` no longer extends. Give R-461 its subject, or move it to the history. Cite F-53 and the library lines for "meets it".
 
 ## F-45, the prices of dropping the exclusion rule
 
@@ -94,10 +94,10 @@ Fails by criterion: scope 5, present meaning 3, evidence 6, comprehension 7, own
   - "F-46 closes it" reads as if an entry closed the hole. Route C closes it, and F-46 describes route C.
   - Quotes: "no published work resolves double membership under run-time dispatch"; "lets a self-typed generic stand at several instantiations along a chain, but alone it leaves the specialisation hole open; F-46 closes it."
 - **Ownership: F.**
-  - The entry restates F-136's subject: the call is built for template dispatchers, and rows 495 and 496 remain.
+  - The entry restates F-136's subject: the call is built for template dispatchers, and R-495 and R-496 remain.
   - "These prices decided P-43" tells where the ruling came from. History and P-43 own that, and P-43's own "Why" gives other reasons.
-  - Quotes: "F-136 builds that call for template dispatchers; generic dotted methods, other dispatchers, and `opr` and `nat` arguments lack it (rows 495, 496)"; "These prices decided P-43."
-- **Consistency: P.** F-136 and rows 495 and 496 agree with it. P-43 gives other reasons, but it does not contradict the entry.
+  - Quotes: "F-136 builds that call for template dispatchers; generic dotted methods, other dispatchers, and `opr` and `nat` arguments lack it (R-495, R-496)"; "These prices decided P-43."
+- **Consistency: P.** F-136 and R-495 and R-496 agree with it. P-43 gives other reasons, but it does not contradict the entry.
 - **Disposition: reorganize.** Keep the two findings: what dispatchers would need, and what the published work does not resolve. Point to F-136 for what is built, and move the `opr` and `nat` remainder there. Define the hole once. Cite the patents note for the forest rule.
 
 ## F-46, route C
@@ -132,48 +132,48 @@ Fails by criterion: scope 5, present meaning 3, evidence 6, comprehension 7, own
 - **Ownership: P.**
 - **Consistency: F.**
   - P-95 keeps the original text "so that route C stays open", and the note says that the tower's text would read differently under route C. The entry says that route C rescues none of the examples.
-  - F-167 makes an exception: `Nothing[\String\]` does not run on the compiled prelude (row 331, open). The entry says that the alternatives run on both paths. It does not say that its alternatives are user programs over the compiled prelude, which is a different scope.
+  - F-167 makes an exception: `Nothing[\String\]` does not run on the compiled prelude (R-331, open). The entry says that the alternatives run on both paths. It does not say that its alternatives are user programs over the compiled prelude, which is a different scope.
   - Quote: "a parametric object with a factory, or a widening function, runs in their place on both paths."
 - **Disposition: reword.** Bound the route C sentence to the where-clause examples, `Nothing` and E8, and mark it as an inference. Repoint "F-167 lists them" to the list's source. Name the path that refuses a generic coercion.
 
 ## F-48, what the checker's exclusion rule compares, and two other checks
 
 - **Scope: P.** Each clause holds:
-  - `cP` compares two type arguments, and two sizes only when both are literals (`TypeAnalyzer.scala:539-544`, "Todo: Handle bool args"). Rows 406 and 414 are open.
+  - `cP` compares two type arguments, and two sizes only when both are literals (`TypeAnalyzer.scala:539-544`, "Todo: Handle bool args"). R-406 and R-414 are open.
   - The abstract-method check matches an inherited abstract method to a concrete one by name, `meth2.name == meth.name`, and does not first replace an operator argument (`AbstractMethodChecker.scala:100-101`; by reading).
   - The code generator throws at `CodeGen.java:5805`.
 - **Present meaning: P.**
-- **Evidence: F.** `XXXNatExcludeChecker` gates only the refusal of two literal sizes (row 402). It checks for "Types Vec[\3\] and Vec[\4\] exclude each other". The claims on the operator argument and on `Any` rest on the judgement's probes (`OprSingle`, `OprInstancesOplus`, `AltEveryContra`; sections 4 and 9). They have no ledger row and no test: the judgement's candidate rows 3 and 5 were never entered in the ledger. The entry reads as if one test gated all of it. Quote: "Gated by `compiler_tests/XXXNatExcludeChecker`."
+- **Evidence: F.** `XXXNatExcludeChecker` gates only the refusal of two literal sizes (R-402). It checks for "Types Vec[\3\] and Vec[\4\] exclude each other". The claims on the operator argument and on `Any` rest on the judgement's probes (`OprSingle`, `OprInstancesOplus`, `AltEveryContra`; sections 4 and 9). They have no ledger row and no test: the judgement's candidate R-3 and R-5 were never entered in the ledger. The entry reads as if one test gated all of it. Quote: "Gated by `compiler_tests/XXXNatExcludeChecker`."
 - **Comprehension: P.**
 - **Ownership: F.** The entry holds three claims that change apart: the kinds of argument that the exclusion rule compares, the abstract-method check, and the code generator's handling of an `extends` clause. Quotes: the title, "The compiled checker's exclusion rule compares type arguments and literal sizes only, and its abstract-method check does not substitute an operator argument."; "The code generator throws on `Any` as a static argument in an `extends` clause."
-- **Consistency: P.** F-167 (rows 406 and 414) and F-39 agree with it.
-- **Disposition: reorganize.** Split the entry by claim. Give each claim its own kind of evidence: the test for row 402, and the probes, unentered in the ledger, for the other two. Narrow gap 2 below.
+- **Consistency: P.** F-167 (R-406 and R-414) and F-39 agree with it.
+- **Disposition: reorganize.** Split the entry by claim. Give each claim its own kind of evidence: the test for R-402, and the probes, unentered in the ledger, for the other two. Narrow gap 2 below.
 
 ## F-49, a value form beside a function form under walk
 
 - **Scope: P.** Section 2 measured walk's choice. With `E = Any`, walk tabulates a function argument (`c[1] = 11`). It also measured the checker's refusal under `Any` (`FillBoxAny`).
-- **Present meaning: F.** `copy` is now declared on the meet. It is abstract in `StandardImmutableArrayType` and `StandardMutableArrayType` (`FortressLibrary.fsi:1518`, `:1528`), since row 467 was fixed (`0ae526b31`). Quote: "as `copy` is".
-- **Evidence: F.** Section 2 does not hold the sentence on the diamond. The note's "Way 0" says the opposite of its second half: "the library's `copy` pattern would put them in each leaf trait instead; either satisfies the Meet Rule". Row 467 and F-158 support the sentence. In row 467, now FIXED, the checker refused `copy` that only the leaves declared. Quote: "declared in the leaves alone, as `copy` is, it does not."
+- **Present meaning: F.** `copy` is now declared on the meet. It is abstract in `StandardImmutableArrayType` and `StandardMutableArrayType` (`FortressLibrary.fsi:1518`, `:1528`), since R-467 was fixed (`0ae526b31`). Quote: "as `copy` is".
+- **Evidence: F.** Section 2 does not hold the sentence on the diamond. The note's "Way 0" says the opposite of its second half: "the library's `copy` pattern would put them in each leaf trait instead; either satisfies the Meet Rule". R-467 and F-158 support the sentence. In R-467, now FIXED, the checker refused `copy` that only the leaves declared. Quote: "declared in the leaves alone, as `copy` is, it does not."
 - **Comprehension: P.**
-- **Ownership: F.** The diamond sentence is about F-158's subject: "A method declared only in each leaf leaves the meet refused by the checker's Meet Rule, so `copy` is declared on the meet too (row 467)". Quote: "Declared where the array diamond meets, the pair clears the diamond's refusals; declared in the leaves alone, as `copy` is, it does not."
-- **Consistency: F.** On `copy`, the entry disagrees with F-158 and with row 467. Quote: "as `copy` is".
+- **Ownership: F.** The diamond sentence is about F-158's subject: "A method declared only in each leaf leaves the meet refused by the checker's Meet Rule, so `copy` is declared on the meet too (R-467)". Quote: "Declared where the array diamond meets, the pair clears the diamond's refusals; declared in the leaves alone, as `copy` is, it does not."
+- **Consistency: F.** On `copy`, the entry disagrees with F-158 and with R-467. Quote: "as `copy` is".
 - **Disposition: reorganize.** Drop the diamond sentence, since F-158 owns it. Keep the finding on walk and the checker.
 
 ## F-50, overloads that differ in static parameters, on the compiled checker
 
-- **Scope: F.** The title says that the checker refuses only the pairs that it cannot prove unambiguous. By its Return Type Rule and its positional rule (F-75), it also refuses pairs that the paper accepts. Row 542 is a generic declaration beside a plain one on an object domain. Row 539 is the paper's own valid example (P-45). Quote: "refuses only the pairs it cannot prove unambiguous."
+- **Scope: F.** The title says that the checker refuses only the pairs that it cannot prove unambiguous. By its Return Type Rule and its positional rule (F-75), it also refuses pairs that the paper accepts. R-542 is a generic declaration beside a plain one on an object domain. R-539 is the paper's own valid example (P-45). Quote: "refuses only the pairs it cannot prove unambiguous."
 - **Present meaning: P.**
-- **Evidence: P.** The note's sections 2.2 and 2.3 hold the refusals over open traits and in the `CAP` shape, and defects 3 and 4. Rows 584, 537 and 400 hold the rest.
-- **Comprehension: F.** "Unbound" has no clear head. Row 400 means two things. Walk runs the arm with its size parameter unbound. The checker drops the arm when the size is in its parameter type, and refuses the call when the size is in no parameter type (F-69). Quote: "Walk runs an arm whose size the call leaves unfixed, unbound, where the checker refuses the call or drops the arm (row 400)."
-- **Ownership: F.** Three of its defects are owned elsewhere. P-155 and F-245 own row 584. F-174 and Appendix I own row 537. F-69 owns the checker's half of row 400. Quotes: "It never checks a pair of symbolic operators (row 584). Two generic arms on a bare type variable fail compiled (row 537)."
-- **Consistency: F.** As under scope, F-75 and row 542 refuse pairs that the paper accepts, and the entry does not state that different scope. Quote: as under scope.
-- **Disposition: reorganize.** Bound "only" to the ambiguity side, and point to F-75 for the return-type and positional refusals. Point to the owners of rows 584, 537 and 400 in place of restating them.
+- **Evidence: P.** The note's sections 2.2 and 2.3 hold the refusals over open traits and in the `CAP` shape, and defects 3 and 4. R-584, R-537 and R-400 hold the rest.
+- **Comprehension: F.** "Unbound" has no clear head. R-400 means two things. Walk runs the arm with its size parameter unbound. The checker drops the arm when the size is in its parameter type, and refuses the call when the size is in no parameter type (F-69). Quote: "Walk runs an arm whose size the call leaves unfixed, unbound, where the checker refuses the call or drops the arm (R-400)."
+- **Ownership: F.** Three of its defects are owned elsewhere. P-155 and F-245 own R-584. F-174 and Appendix I own R-537. F-69 owns the checker's half of R-400. Quotes: "It never checks a pair of symbolic operators (R-584). Two generic arms on a bare type variable fail compiled (R-537)."
+- **Consistency: F.** As under scope, F-75 and R-542 refuse pairs that the paper accepts, and the entry does not state that different scope. Quote: as under scope.
+- **Disposition: reorganize.** Bound "only" to the ambiguity side, and point to F-75 for the return-type and positional refusals. Point to the owners of R-584, R-537 and R-400 in place of restating them.
 
 ## F-51, conversion of an argument whose type variable another argument fixes
 
 - **Scope: F.** `tests/InferCoercionRungK.fss` gates the array-scalar `+`, `-`, `MIN` and `MAX` on `array[\RR64\](2)`, which is an `Array[\RR64,ZZ32\]`. It also gates the matrix-scalar juxtaposition and `DOT`. It calls no `Vector`-scalar operator (`FortressLibrary.fss:2619-2630`). Quote: "So under walk the library's vector and matrix operators take a `ZZ32` scalar with `RR64` elements."
 - **Present meaning: P.**
-- **Evidence: P.** `InferCoercionRungK` checks `scaleK(b, 3)` = "3.0 : RR64". `InferCoercionShapes` checks `scale(bL, 3)` and `scale(bL, z)` at `ZZ64`. Row 388 is FIXED. The probe note exists.
+- **Evidence: P.** `InferCoercionRungK` checks `scaleK(b, 3)` = "3.0 : RR64". `InferCoercionShapes` checks `scale(bL, 3)` and `scale(bL, z)` at `ZZ64`. R-388 is FIXED. The probe note exists.
 - **Comprehension: P.** **Ownership: P.**
 - **Consistency: P.** F-73, F-137 and P-46 agree with it.
 - **Disposition: reword.** Say "array-scalar and matrix-scalar operators", or name the operators that the test gates.
@@ -181,4 +181,4 @@ Fails by criterion: scope 5, present meaning 3, evidence 6, comprehension 7, own
 ## Narrow gaps
 
 1. F-40: nobody has measured the built design's load size or its hot loop. Its rung measured only the lookup at the dispatcher's literal leaf (`rung-size-runtime/REPORT.md` section 12). The rewrite can bound the entry to the measurement of designs A and B without this gap closed.
-2. F-48: the judgement's candidate rows 3 and 5 have no ledger row and no test. Row 3 is the operator argument in the abstract-method check. Row 5 is `Any` as a static argument in an `extends` clause. F-48 is the only place in the record that holds them. By reading, both still hold at `8c99c2413` (`AbstractMethodChecker.scala:100-101`; `CodeGen.java:5805`). Whether to enter the rows is the coordinator's call.
+2. F-48: the judgement's candidate R-3 and R-5 have no ledger row and no test. R-3 is the operator argument in the abstract-method check. R-5 is `Any` as a static argument in an `extends` clause. F-48 is the only place in the record that holds them. By reading, both still hold at `8c99c2413` (`AbstractMethodChecker.scala:100-101`; `CodeGen.java:5805`). Whether to enter the rows is the coordinator's call.

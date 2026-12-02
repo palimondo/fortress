@@ -46,7 +46,7 @@ Context before = `compactMetadata.preTokens`. Context after = the first API call
 - context before: **273551 tokens**
 - summary that followed: 16659 chars (record at 2026-09-19T06:38:20.976Z)
 - context at the first API call after (2026-09-19T06:54:47.554Z): **74346 tokens** (input 2, cache read 0, cache creation 74344)
-- first message Pavol typed after: 2026-09-19T06:54:03.430Z — I have insufficient context to take these decisions. Uh, I haven't located the candidate in row 321. I assume you mean in Fortress Gap Badger, but I couldn't fi
+- first message Pavol typed after: 2026-09-19T06:54:03.430Z — I have insufficient context to take these decisions. Uh, I haven't located the candidate in R-321. I assume you mean in Fortress Gap Badger, but I couldn't fi
 - first tool calls after:
     - 2026-09-19T06:54:50.054Z Bash: Show repo state and coordinator file sizes :: git status --short | head && git log --oneline -3 && git branch -a | head -20 && ls   (result 1572 chars)
     - 2026-09-19T06:55:00.450Z Bash: Read the coordinator plan, positions, readme and index :: cat explorations/coordinator/PLAN.md && echo ======POSITIONS && cat expl  (result 2164 chars)
@@ -54,9 +54,9 @@ Context before = `compactMetadata.preTokens`. Context after = the first API call
     - 2026-09-19T06:55:05.752Z Bash: Read next-climb plan, its directory and POSITIONS :: cat explorations/coordinator/next-climb.md && echo ====DIR && ls -la explorat  (result 2109 chars)
     - 2026-09-19T06:55:07.954Z Bash: Read the next-climb proposal in full :: cat explorations/coordinator/next-climb.md  (result 2109 chars)
     - 2026-09-19T06:55:11.429Z Read: /home/user/fortress/explorations/coordinator/next-climb.md  (result 33795 chars)
-    - 2026-09-19T06:55:16.473Z Bash: Locate ledger row 321 and the ledger file :: grep -rn "^| *321\|^321\|row 321\|\b321\b" explorations/microgpt-port.md explorations  (result 18985 chars)
-    - 2026-09-19T06:55:46.861Z Bash: Check ledger rows 319-328 as folded into the gap ledger :: echo ====LEDGER321 && grep -n "^| 321 " explorations/fortress-gap-ledge  (result 5631 chars)
-    - 2026-09-19T06:56:04.100Z Bash: Check row 321 notes and every thread-count statement in R1's record and the gate :: echo ====321NOTES && sed -n 332p explorations/  (result 13076 chars)
+    - 2026-09-19T06:55:16.473Z Bash: Locate ledger R-321 and the ledger file :: grep -rn "^| *321\|^321\|R-321\|\b321\b" explorations/microgpt-port.md explorations  (result 18985 chars)
+    - 2026-09-19T06:55:46.861Z Bash: Check ledger R-319, R-320, R-321, R-322, R-323, R-324, R-325, R-326, R-327, R-328 as folded into the gap ledger :: echo ====LEDGER321 && grep -n "^| 321 " explorations/fortress-gap-ledge  (result 5631 chars)
+    - 2026-09-19T06:56:04.100Z Bash: Check R-321 notes and every thread-count statement in R1's record and the gate :: echo ====321NOTES && sed -n 332p explorations/  (result 13076 chars)
     - 2026-09-19T06:56:27.262Z Bash: Read FACTS.md section headings and its tail :: echo ====FACTS-HEADINGS && grep -n "^## \|^# " explorations/coordinator/FACTS.md &&  (result 23585 chars)
 
 ## 2026-09-19T09:47:25.333Z  IN RANGE

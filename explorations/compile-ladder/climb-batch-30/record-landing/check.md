@@ -17,8 +17,8 @@ Pass. Weight none; not touched.
 ### C3, F-19
 Fail, fidelity (low).
 - Passage: "F-350 gives the calls that the analyzer does not mark, and the joins."
-- Source: F-350 as applied names one kind of such call, "The analyzer marks no call written in the prelude's files ... (row 982)". The other kind, a call of a function declared later in the file, is in no entry: it is this run's new row 987 (C24; `mech-1.md`, "row 987"). So the pointer promises more than F-350 holds.
-- Correction: "F-350 gives the joins; rows 982 and 987 hold the calls that the analyzer does not mark, those written in the prelude's files and those of a function declared later in the file."
+- Source: F-350 as applied names one kind of such call, "The analyzer marks no call written in the prelude's files ... (R-982)". The other kind, a call of a function declared later in the file, is in no entry: it is this run's new R-987 (C24; `mech-1.md`, "R-987"). So the pointer promises more than F-350 holds.
+- Correction: "F-350 gives the joins; R-982 and R-987 hold the calls that the analyzer does not mark, those written in the prelude's files and those of a function declared later in the file."
 
 The rest passes: "chunks of at most 16 elements" agrees with `Library/RangeInternals.fss:1321`, `:1338` (`0 <= (hi DOTMINUS lo) < grainSize`), and `:1498-1585` is the strided range's `generate` and `loop`, as RECORD.md's "Points to report", P, has them.
 
@@ -43,13 +43,13 @@ Pass. "(a probe, no test)" is the skeptic's `SkChain` (`compile-ladder/rung-nume
 Pass. "splits only a range of more than `grainSize`, 16, elements" agrees with the code and with the review's finding 1 ("Only a range of 17 or more splits"). "By reading, not run" is the review's own bound, and the Detail names its section. The widths are at `MicroGptFlat.fss:17`. The growth, +330, is the sentence that C8 owes.
 
 ### C9, F-351
-Pass. The title states two facts of the body. The seven closed rows left; row 984 keeps its words.
+Pass. The title states two facts of the body. The seven closed rows left; R-984 keeps its words.
 
 ### C10, F-57
-Pass. Ground: rows.md, row 967, FIXED; the review, section 1, rung N, "Walk".
+Pass. Ground: rows.md, R-967, FIXED; the review, section 1, rung N, "Walk".
 
 ### C11, F-341
-Pass. The clause on the infinity, the sentence on the load check with row 981, the six tests and the report's section are what C11 owes; row 981 as the ledger holds it agrees ("refuses the same type in an `extends` clause or as a static argument at load"). The growth, +532, holds nothing else.
+Pass. The clause on the infinity, the sentence on the load check with R-981, the six tests and the report's section are what C11 owes; R-981 as the ledger holds it agrees ("refuses the same type in an `extends` clause or as a static argument at load"). The growth, +532, holds nothing else.
 
 ### C12, F-283
 Pass.
@@ -71,23 +71,23 @@ Pass. `InstantiatingClassloader.java:2897-2919` is `:2969-2991`.
 
 ### C18, P-175
 Pass.
-- Before: "and splits down to single elements (`Library/RangeInternals.fss:1308-1342`); the code generator evaluates a call's arguments in order (F-19, row 951), under the team's comment "Why isn't this parallel???" (`compiler/codegen/CodeGen.java:7068`), so every `SUM`, `DOT` and `BIG MAX` of microGPT would run its bodies one at a time once compiled programs run the one library." and "which the compiled path does not do (`CodeGen.genParallelExprs` joins on the normal path only, row 947; ... section 7.1)."
+- Before: "and splits down to single elements (`Library/RangeInternals.fss:1308-1342`); the code generator evaluates a call's arguments in order (F-19, R-951), under the team's comment "Why isn't this parallel???" (`compiler/codegen/CodeGen.java:7068`), so every `SUM`, `DOT` and `BIG MAX` of microGPT would run its bodies one at a time once compiled programs run the one library." and "which the compiled path does not do (`CodeGen.genParallelExprs` joins on the normal path only, R-947; ... section 7.1)."
 - After: "and split down to single elements when he decided (`Library/RangeInternals.fss:1312-1350`); the code generator evaluated a call's arguments in order, under the team's comment "Why isn't this parallel???", so every `SUM`, `DOT` and `BIG MAX` of microGPT would have run its bodies one at a time once compiled programs ran the one library." and "which the compiled path did not do then (`CodeGen.genParallelExprs` joined on the normal path only; ... section 7.1); F-350 gives what the tree does now."
 - What he decided (the title), where it applies and what it requires ("The split stops at a chunk that runs efficiently in sequence", "It needs a group of forked arms to join every arm before it completes abruptly") are the same words before and after. The four clauses that the tree made false are in the past, and nothing says that the tree now meets the requirement, so C22's two questions stay open.
 
 ### C19, P-174
 Pass.
-- Before: "Rows 960 and 974 hold where the tree departs: the digit count of `00.5`, and walk running a numeral type written as a static argument or as a type that an object or a trait extends."
-- After: "Rows 960 and 981 hold where the tree departs: the digit count of `00.5`, and walk running a numeral type written in a `comprises` clause."
-- The decision, its reach and its requirement are untouched; row 981's claim is those words.
+- Before: "R-960 and R-974 hold where the tree departs: the digit count of `00.5`, and walk running a numeral type written as a static argument or as a type that an object or a trait extends."
+- After: "R-960 and R-981 hold where the tree departs: the digit count of `00.5`, and walk running a numeral type written in a `comprises` clause."
+- The decision, its reach and its requirement are untouched; R-981's claim is those words.
 
 ### C20, P-176
 Pass.
-- Before: "Rows 957 and 971 hold where the tree departs: a place whose type names a type parameter, and a coercion that spawns a task."
-- After: "Row 957 holds where the tree departs: a place whose type names a type parameter."
+- Before: "R-957 and R-971 hold where the tree departs: a place whose type names a type parameter, and a coercion that spawns a task."
+- After: "R-957 holds where the tree departs: a place whose type names a type parameter."
 - "filled when the class loads" and "walk runs that coercion at the place's first evaluation" stand as he worded them.
 
-### C24, row 987
+### C24, R-987
 Pass. The claim and the notes hold what the skeptic of rung P wrote under "Which calls count" and what the parallelism review holds on every named call; "by reading, not run" is its bound; `ledger.py add` and `ledger.py check` pass. The status, `CONTESTED` against `NEGATIVE-BOUNDED`, is the writer's decision not taken, for the coordinator.
 
 ## Changes of weight none or with no writer
@@ -128,27 +128,27 @@ Pass.
 
 ### C37, PLAN:106
 Fail, fidelity.
-- Passage: "A local, a `typecase` or a `try` in a `do … also` arm or in a forked argument compiles since climb batch 30's rung P (row 497, closed)".
+- Passage: "A local, a `typecase` or a `try` in a `do … also` arm or in a forked argument compiles since climb batch 30's rung P (R-497, closed)".
 - Source: F-134 as it stands, "a local and a `try` with a named `catch` clause compile (`compiler_tests/TaskArmLocalSlot`, `TryInArmRungG`); a named `typecase` clause there has no gated test", and PLAN's own review-routed.1 line (C60), which owes that test to rung Y. The line says of the `typecase` more than its evidence, and the old line did not name it.
-- Correction: "A local or a `try` in a `do … also` arm or in a forked argument compiles since climb batch 30's rung P (row 497, closed; F-134); a named `typecase` clause there has no gated test, which rung Y adds ("Climb batch 30, listed for his review", review-routed.1)".
+- Correction: "A local or a `try` in a `do … also` arm or in a forked argument compiles since climb batch 30's rung P (R-497, closed; F-134); a named `typecase` clause there has no gated test, which rung Y adds ("Climb batch 30, listed for his review", review-routed.1)".
 
 ### C38, PLAN:119
-Pass, with C39's correction: its "the analyzer's judgement ... with its two defects" takes "row 987".
+Pass, with C39's correction: its "the analyzer's judgement ... with its two defects" takes "R-987".
 
 ### C39, the three parked lines
 Fail, coverage.
 - Passage: "The parallelism analyzer's two defects, for the first batch after the switch-over ... Review-queue item 501."
-- Source: `owed.md`, C39, "the analyzer's line states its row and finding 3's question"; `mech-1.md`, "row 987, in "11. Parallelism, exceptions and control flow""; the routing report, "The analyzer's row has no number yet". The line names no row, so the row has no home in PLAN by its number.
+- Source: `owed.md`, C39, "the analyzer's line states its row and finding 3's question"; `mech-1.md`, "R-987, in "11. Parallelism, exceptions and control flow""; the routing report, "The analyzer's row has no number yet". The line names no row, so the row has no home in PLAN by its number.
 - Cause: the routing writer wrote before `rows.add` was applied.
-- Correction: open the line with "Row 987:", and put "row 987" into PLAN's phase 6 line (C38) and into item 501's "Home" (C51).
+- Correction: open the line with "R-987:", and put "R-987" into PLAN's phase 6 line (C38) and into item 501's "Home" (C51).
 
-The lines of rows 983 and 640 pass.
+The lines of R-983 and R-640 pass.
 
 ### C40, item 74 moved
 Pass. Built by `594da41299`; the group line went with it.
 
 ### C41, item 408 to (a)
-Pass. By the closed row 933 and its commit, under "Answered by a landed fix or a closed row", not as his answer.
+Pass. By the closed R-933 and its commit, under "Answered by a landed fix or a closed row", not as his answer.
 
 ### C42, item 76 moved
 Pass. His go of 07:4x UTC on 2026-11-10, read at `BOOT.md` of `4f66eaab35`, line 13.
@@ -178,7 +178,7 @@ Pass. Open, told, default as landed, "No answer of his is on record". Its move t
 Pass. Ways, costs and the bound "by reading" are the review's finding 1 (`reviews/batch-30-review.md:208-211`).
 
 ### C51, item 501
-Pass, with C39's correction: its "Home" takes row 987.
+Pass, with C39's correction: its "Home" takes R-987.
 
 ### C52, PLAN:769
 Pass.
@@ -214,10 +214,10 @@ Pass.
 Pass. The ways are those of the parallelism review's "Questions for the curator", D1 and D2 (`:366-375`); each says "No default on record" and "not yet asked".
 
 ### C64, item 85 and item 511
-Pass. Row 876 as the ledger holds it; "No default on record".
+Pass. R-876 as the ledger holds it; "No default on record".
 
 ### C65, C66, item 413
-Pass. Built by `594da41299`; rows 934, 937 and 888 closed.
+Pass. Built by `594da41299`; R-934, R-937 and R-888 closed.
 
 ### C67, item 418
 Pass. Open in (c), told; the default is named as what rung X landed by fork X5, with the other way; no word of his is claimed.
@@ -235,7 +235,7 @@ Pass.
 Pass.
 
 ### C73, C74, item 493
-Pass. By row 974 and `f36a651243`; item 503 holds what stands.
+Pass. By R-974 and `f36a651243`; item 503 holds what stands.
 
 ### C75, item 495
 Fail, fidelity.
@@ -267,7 +267,7 @@ Pass. `MainWrapper.java:94` sets the arguments, `:30-46` and `:95` initialize th
 
 No check fails. The lines that give information:
 
-- `words-subset.py`, exit 1: P-175, P-174 and P-176 each add words. Cause: C18, C19 and C20 put sentences in the past and name row 981 and F-350; none is a cut-only change, and `cut-only.txt` is empty. The added words are those of the passages quoted above.
+- `words-subset.py`, exit 1: P-175, P-174 and P-176 each add words. Cause: C18, C19 and C20 put sentences in the past and name R-981 and F-350; none is a cut-only change, and `cut-only.txt` is empty. The added words are those of the passages quoted above.
 - `lengths.py`: F-283 (+10) is C12's pointer; F-341 (+532) is C11's two facts with their tests; F-348 (+135) is C6's two facts; F-350 (+330) is C8's sentence. Each is what its change owes.
 - `plan-moves.py`, LOOK PLAN.md:84: it names item 91, in (a), among open ones. C34: the line already marks the item closed, so it stays.
 - `plan-moves.py`, LOOK PLAN.md:204: commit `40302280cd` names the finding. C88: that commit is before the base and left the question to the curator, so the line stays.

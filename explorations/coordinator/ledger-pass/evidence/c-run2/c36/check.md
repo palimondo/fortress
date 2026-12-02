@@ -6,17 +6,17 @@ mech.py: `MECH: 9 lines, 0 failing, every check passes.` No closes, duplicates, 
 `Compilation.rats:45-49` holds the message at the base; no commit touches it; probe path read from history.
 
 ## 112 (keep): pass
-No commit touches the cited files; the probes are read from history; row 115 still states the trait rule.
+No commit touches the cited files; the probes are read from history; R-115 still states the trait rule.
 
 ## 122 (rewrite): fail
 - Class. Passage: `implementation gap (walk)`. Source: both sites are in the shared index builder, `scala_src/typechecker/IndexBuilder.scala:189` (`case d:PropertyDecl => bug("Not yet implemented: " + d)`) and `:349` (`NI.nyi`); FACTS F-182: "in the index builder that both paths run". The cold reader could not tell whether the gap is walk's or the checker's; a worker would look in `interpreter/`. Correction: class `implementation gap (checker)`, and in the notes "Seen under walk, which runs the checker's index builder; by reading, the compiled path stops there too (F-182)."
-- Otherwise pass: `:189` and `:349` read as cited; dropped `OtherDecl.rats:132` has a home (history, row 122); 125 named as sibling.
+- Otherwise pass: `:189` and `:349` read as cited; dropped `OtherDecl.rats:132` has a home (history, R-122); 125 named as sibling.
 
 ## 124 (rewrite): pass
 `NodeUtil.java:1561-1566` emits the message inside `checkMembers`, called from the parser (`TraitObject.rats:129`, `:214`), so `(parser)` holds. The three probe tokens are kept in the brace path. Dropped sentence has its home in history.
 
 ## 125 (rewrite): fail
-- Fidelity of the workaround. Passage: "Workaround: put a property before the methods." Source: a property before the methods passes `checkMembers` (`NodeUtil.java:1561-1566`) but then stops in the index builder (`IndexBuilder.scala:189` top level, `:349` in an object; row 122), so no property declaration runs anywhere; the cold reader also asked what counts as green after a fix. Correction: "Workaround: none while row 122 stands; a property before the methods passes this check and then stops as row 122 records."
+- Fidelity of the workaround. Passage: "Workaround: put a property before the methods." Source: a property before the methods passes `checkMembers` (`NodeUtil.java:1561-1566`) but then stops in the index builder (`IndexBuilder.scala:189` top level, `:349` in an object; R-122), so no property declaration runs anywhere; the cold reader also asked what counts as green after a fix. Correction: "Workaround: none while R-122 stands; a property before the methods passes this check and then stops as R-122 records."
 - Otherwise pass: `isFieldLike` includes `d instanceof PropertyDecl` (`NodeUtil.java:1533`); siblings 124, 122.
 
 ## 354 (rewrite): fail
@@ -24,7 +24,7 @@ No commit touches the cited files; the probes are read from history; row 115 sti
 - Otherwise pass: `:338-341` is `if ( isApi && NodeUtil.isComprisesEllipses(si.ast) )` with the quoted message; `Compiled3.q.fsi:12-15` is `trait T comprises { O, ... }` / `object O extends T`; `XXX3q.test` asserts the refusal at `:14`; `XXX10p.test` exists; REPORT.md exists and holds `comprisesContains` (home of the dropped token and the repair parts); the workaround matches F-64 (refusal only for an api).
 
 ## 357 (rewrite): pass
-Re-pins hold (`IntMap.fsi:20-22`, `:64`, `IntMap.fss:26`, `run.sh:76`); "waits on row 354" matches the new 354. Reproducer `none` with the capture's old path, as the template allows.
+Re-pins hold (`IntMap.fsi:20-22`, `:64`, `IntMap.fss:26`, `run.sh:76`); "waits on R-354" matches the new 354. Reproducer `none` with the capture's old path, as the template allows.
 
 ## 762 (rewrite): pass
 `Constructor.java:216` calls `SingleFcn.createSymbolicInstantiation`; `SingleFcn.java:215` is `st.setExtendsAndExcludes(eval_type.getFTypeListFromList(oext), null)` inside it (starts `:163`); neither file changed between 3aea3da53 and the base. 870 added as sibling.

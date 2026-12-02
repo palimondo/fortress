@@ -27,7 +27,7 @@ Evidence for the coordinator's numerics plan. This digest recommends nothing.
   - A numeral or narrower argument for a declared `ZZ64` or `RR64` parameter of a generic function is refused on both paths, and converted when the static argument is written.
   - A generic call over `ZZ64` and a numeral, or `ZZ64` and `ZZ32`, fails on both. Walk infers `AnyIntegral` (shown in its error). The checker's join is the union `OR(ZZ64,IntLiteral)`, shown on the unbounded `pick`; `twice` is only reported not applicable. Either way the call then fails an `Integral[\T\]` bound, or passes as a union where the bound allows one: `l#3` gives `CompactFullRange[\OR(ZZ64,IntLiteral)\]`.
   - A numeral inside a body generic over `Integral[\T\]` (`x + 1`) is refused by the checker and runs under walk. Under walk the result has a third type when `T` is `NN32`: an `NN32` plus a numeral is a `ZZ64`.
-  - A clause-form big operator or a no-argument generic binds `Bottom` **[record]**: rows 424, 425 and 447.
+  - A clause-form big operator or a no-argument generic binds `Bottom` **[record]**: R-424, R-425 and R-447.
   - The library's range factories rely on walk's join through `0 asif ZZ32` ("to ensure that the result type is at least ZZ32", `RangeInternals.fss:1420-1421`). On the flat tower, `0#l` with `l: ZZ64` yields `Int` elements, and `u#unsigned(3)` yields `NN32`, then `Long`.
 
 ## 1. The specification (`Specification/`, July 2012 draft plus revival revisions) [read]
@@ -57,7 +57,7 @@ Evidence for the coordinator's numerics plan. This digest recommends nothing.
 - Revival revisions that point at the empty chapter:
   - `basic-lib/basic-integers.tex:61-65`: "A generic call or a range over two different integer types is to infer the narrowest type that both coerce into, by a rule to be written into \chapref{type-inference} together with its implementation; until then such a call writes its static argument, as in f[\ZZ64\](a, b)." This is answer 8, the promotion rule.
   - `basic/trait-parameters.tex:478-485`: `Empty` "needs the element type written at each use until the static arguments of a generic object can be inferred".
-  - `basic/expressions/reductions.tex:27-44`: the desugaring of a reduction "is directed by type … Neither implementation directs it by type yet … each take `BottomType` for it" (rows 424 and 425). The type-directed rule itself is `advanced/parallelism-locality/defining-generators.tex:147-157` (`SUM[\N\]`, `SumReduction[\N\]` for the type N of the expression).
+  - `basic/expressions/reductions.tex:27-44`: the desugaring of a reduction "is directed by type … Neither implementation directs it by type yet … each take `BottomType` for it" (R-424 and R-425). The type-directed rule itself is `advanced/parallelism-locality/defining-generators.tex:147-157` (`SUM[\N\]`, `SumReduction[\N\]` for the type N of the expression).
 
 ### 1.3 Coercion at a call and in a typed binding; a generic callee; a type-parameter target
 
@@ -71,7 +71,7 @@ Evidence for the coordinator's numerics plan. This digest recommends nothing.
   - It is defined with substitutability, "T ≼ U iff T <: U or T ⇝ U". A declaration f(Ps) is applicable with coercion if Cs ≼ Ps.
   - `:455-457`: "the only difference between applicability and applicability with coercion is that substitutability is used instead of subtyping".
   - The definition names no static parameters. The only statement on a generic callee is `overloading.tex:173-175`: infer first, then check applicability. **Nothing says whether inference may use substitutability; the chapter that would say is empty.**
-- **Resolution** (`:472-480`, `:533-553`): a declaration applicable without coercion is chosen first; otherwise "the coercion that yields the most specific type is chosen". `:584-587`: "coercion is resolved statically … the statically chosen coercion is applied at run time". The ZZ32/ZZ64/ZZ128 example (`:567-582`) is refused by both paths as written (row 394).
+- **Resolution** (`:472-480`, `:533-553`): a declaration applicable without coercion is chosen first; otherwise "the coercion that yields the most specific type is chosen". `:584-587`: "coercion is resolved statically … the statically chosen coercion is applied at run time". The ZZ32/ZZ64/ZZ128 example (`:567-582`) is refused by both paths as written (R-394).
 - **Coercions with static parameters** (`:209-238`): the `where {T widens or coerces S}` clause, with the example `trait Vector[\T extends Number\] coerce[\S extends Number\](x: Vector[\S\]) where {T widens or coerces S}`. Coercions are not inherited (`:241-263`).
 - **Widening** (`:806-848`) is the one place where the text uses the expected type U to re-choose a declaration: "discard all declarations whose return types are not subtypes of U". The chapter's opening note says "Widening and where clauses are not yet supported" (`:15`), and `:922-923` says "Future versions of this specification will include tables of coercions".
 
@@ -140,7 +140,7 @@ Evidence for the coordinator's numerics plan. This digest recommends nothing.
 - **[measured] What an unconstrained type parameter becomes** (`BBottomCk.check.txt`):
   - With a bound, `mkB[\T extends Integral[\T\]\](): BoxT[\T\]` and `etB[\T extends …\](x: ZZ32): BoxT[\T\]` give `BoxT[\BottomType\]`.
   - With no bound, `mk[\T\]()` and `et[\T\](z)` give "Could not infer static argument T without context".
-  - **[record]** On the compile path proper, which gives every empty `extends` clause the bound `Object` (row 412), `et[\T\](x: ZZ32): BoxT[\T\]` binds `BottomType`, compiles, and dies loading `java/lang/Object$RTTIc` (row 447). The no-argument big operators bind `Bottom` (row 425).
+  - **[record]** On the compile path proper, which gives every empty `extends` clause the bound `Object` (R-412), `et[\T\](x: ZZ32): BoxT[\T\]` binds `BottomType`, compiles, and dies loading `java/lang/Object$RTTIc` (R-447). The no-argument big operators bind `Bottom` (R-425).
 
 ### 3.3 Whether the expected type is used [read, measured]
 
@@ -160,7 +160,7 @@ Evidence for the coordinator's numerics plan. This digest recommends nothing.
     - `a: BoxT[\ZZ64\] = mk()` gives "Could not infer static argument T without context".
     - A return type fails the same way: `b08(): BoxT[\ZZ64\] = wrapT(3)` gives "Function body has type BoxT[\IntLiteral\]".
     - So does an enclosing call's parameter: `takesBox64(wrapT(3))` is "not applicable to an argument of type BoxT[\IntLiteral\]", and `takesBox64(mk())` gives "without context".
-    - **[record]** Row 21 (rung R's skeptic): "neither path uses a declared type as context to fix a static argument".
+    - **[record]** R-21 (rung R's skeptic): "neither path uses a declared type as context to fix a static argument".
   - **At a method invocation and an operator the context is used:**
     - `a: BoxT[\ZZ64\] = Fac.mk()` is accepted, with T fixed to `ZZ64`. The untyped `v = Fac.mk()` gives "without context".
     - Used, the context can refuse a numeral: `a: BoxT[\ZZ64\] = Fac.wrap(3)` gives "`[\T\]T->BoxT[\T\]` is not applicable to an argument of type IntLiteral". So do the prefix operator `BOXOF 3` and the infix `3 OPLUS 4` under the same binding.
@@ -183,7 +183,7 @@ Evidence for the coordinator's numerics plan. This digest recommends nothing.
   - In a generic function whose static argument is inferred, a numeral for a declared `ZZ64` or `RR64` parameter is refused: `scale64(BoxT[\String\](2), 3)` is "not applicable to an argument of type (BoxT[\String\], IntLiteral)", and likewise `scaleR`.
   - A `ZZ32` variable for the `ZZ64` parameter is refused likewise.
   - With the static argument written, `scale64[\String\](BoxT[\String\](2), 3)` is accepted, and the coercion is built.
-  - **For a declared `ZZ32` parameter the numeral passes by subtyping**, because the one library's `IntLiteral` extends `ZZ32`: `scaleT(BoxT[\String\](2), 3)` is accepted (`BGenCk2.check.txt:a06`). With the compiler library's `IntLiteral` the same shape is refused (row 401, measured there).
+  - **For a declared `ZZ32` parameter the numeral passes by subtyping**, because the one library's `IntLiteral` extends `ZZ32`: `scaleT(BoxT[\String\](2), 3)` is accepted (`BGenCk2.check.txt:a06`). With the compiler library's `IntLiteral` the same shape is refused (R-401, measured there).
   - A numeral in a generic body: in `inc[\T extends Integral[\T\]\](x: T): T = x + 1`, `x + 1` is refused. The error lists "(Integral[\I\], I)->I is not applicable to an argument of type (T, IntLiteral)" beside every number type's `+` (`BGenCk.check.txt`; full list in `work/check-BGenCk.full.txt:17-31`).
   - Non-generic promotion by coercion resolution does happen: `u + 1` with `u: NN32` is `ZZ64`, and so is `1 + u` (`BRangeCk.check.txt`).
 
@@ -203,7 +203,7 @@ Evidence for the coordinator's numerics plan. This digest recommends nothing.
   - up to `INT_MAX`: `FInt`, a `ZZ32`;
   - up to `LONG_MAX`: `FLong`, a `ZZ64`;
   - above that: `FBigNum`, a `ZZ`.
-  - Only a value below `LONG_MIN` stays an `FIntLiteral`. By reading, no source numeral reaches it: a numeral is nonnegative, and `-` is an operator (row 338).
+  - Only a value below `LONG_MIN` stays an `FIntLiteral`. By reading, no source numeral reaches it: a numeral is nonnegative, and `-` is an operator (R-338).
 - **[measured]** (`BNumeralKinds.walk.txt`):
   - `3` is `3 : Int`, `3000000000` is `Long` and `100000000000000000000` is `BigNum`. `1.5` is `1.5 : FloatLiteral`.
   - `3 + 4` is `Int`, `1.5 + 2.5` is `Float`, `1 - 0.85` is `0.15000000000000002 : Float`, `1.0 3` is `3.0 : Float`, and `hd = 4; 1.0 hd` is `4.0 : Float`.
@@ -229,12 +229,12 @@ Evidence for the coordinator's numerics plan. This digest recommends nothing.
   - `twice(3, 4)` is `7 : Int`. `pick(l, 3)` is `5 : Long`, the bound being `Any`.
   - `inc(l)` is `6 : Long`, `inc(5)` is `6 : Int` and `inc(big(5))` is `6 : BigNum`.
 - **[record]** Also on file:
-  - A generic method's own static argument is not inferred (row 21).
-  - A generic object constructor infers from the run-time class: `Cell(3)` is `Cell[\Int\]` under walk and `Cell[\IntLiteral\]` compiled (row 364).
-  - A list literal takes its element type from its elements' run-time class (rows 20 and 432).
-  - A no-argument generic erases to `BOTTOM` (row 424).
+  - A generic method's own static argument is not inferred (R-21).
+  - A generic object constructor infers from the run-time class: `Cell(3)` is `Cell[\Int\]` under walk and `Cell[\IntLiteral\]` compiled (R-364).
+  - A list literal takes its element type from its elements' run-time class (R-20 and R-432).
+  - A no-argument generic erases to `BOTTOM` (R-424).
 
-### 4.3 Rung C's coercion at dispatch meets a generic callee (rows 388, 389) [read, measured]
+### 4.3 Rung C's coercion at dispatch meets a generic callee (R-388, R-389) [read, measured]
 
 - **The three kinds of type check** that convert (FACTS "Under `walk`, the interpreter converts by coercion…"):
   - `NonPrimitive.typecheckParams` (`values/NonPrimitive.java:134-194`; conversion `:169-176`) and `buildEnvFromParams` (`:255-270`);
@@ -244,33 +244,33 @@ Evidence for the coordinator's numerics plan. This digest recommends nothing.
   - The coercion pass skips every generic arm: `if (sfn instanceof GenericFunctionOrMethod) continue;` (`OverloadedFunction.java:826`).
   - For a single generic function, inference unifies each argument with its declared type first (`EvaluatorBase.java:171`, `:176`). "Cannot unify" stops the call before `typecheckParams` could convert.
   - `Coercions.liftedCoercions` finds a target's lifted `coerce_` only for an `FTraitOrObject` (`values/Coercions.java:36-42`), so after instantiation the target is concrete and is never the type parameter.
-  - A generic trait's lifted coercion is itself inferred (`Coercions.java:55-63`) and throws (row 389).
+  - A generic trait's lifted coercion is itself inferred (`Coercions.java:55-63`) and throws (R-389).
 - **[measured]** (`BwI8`, `BwI9`, `BwI10`, `BwI11`, `BwI12`):
   - `scale64(BoxT[\String\](2), 3)` gives "Cannot unify Int … with FortressLibrary.ZZ64 … abm=T=(String,Any)". `scaleR(…, 3)` gives the same with `RR64`, and `scale64(…, z)` the same with `z: ZZ32`.
   - `scale64[\String\](…, 3)`, written, is `3 : Long`: the conversion runs.
   - `scaleT(…, 3)`, a `ZZ32` parameter, is `3 : Int`.
-  - These are row 388's shape reached by a numeral. On the checker the same five calls split the same way (§3.4).
+  - These are R-388's shape reached by a numeral. On the checker the same five calls split the same way (§3.4).
 - **[measured] Inside a generic body** operators dispatch on run-time values with rung C's conversion, and the declared return `T` is not checked:
   - `inc(u: NN32)` returns `6 : Long`, from a function declared to return `T` = `NN32` (`BwG4IncNN32.walk.txt`). The checker gives the call the type `NN32` (`BGenCk.check.txt`).
   - `u + 1` is `6 : Long` (`BwB8NNplus.walk.txt`).
-  - The return check is switched off: `if (true || t.typeMatch(x)) return x;` (`values/Simple_fcn.java:42-45`; row 387).
+  - The return check is switched off: `if (true || t.typeMatch(x)) return x;` (`values/Simple_fcn.java:42-45`; R-387).
 
 ## 5. The compiler library (`Library/CompilerLibrary.fsi/.fss`, `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi/.fss`) [read]
 
 - **`IntLiteral`** (`CompilerBuiltin.fsi:390-428`) is a trait under `Number` that excludes every integer type.
-  - It has six abstract getters, `asZZ32`, `asZZ64`, `asNN32`, `asZZ`, `asNN64` and `asRR64`, and its own arithmetic and comparison family. That family was partly stubbed and partly repaired (rows 80 and 318).
+  - It has six abstract getters, `asZZ32`, `asZZ64`, `asNN32`, `asZZ`, `asNN64` and `asRR64`, and its own arithmetic and comparison family. That family was partly stubbed and partly repaired (R-80 and R-318).
 - **What converts from `IntLiteral`**, each by a getter:
   - `ZZ` (`fsi:103-104`; body `fss:518`, `= x.asZZ`);
   - `ZZ64` (`fsi:147-148`; `fss:579`, `= x.asZZ64`);
   - `ZZ32` (`fsi:210-211`; `fss:664`);
   - `NN32` (`fsi:273-274`; `fss:755`);
   - `NN64` (`fsi:332-333`; `fss:820`).
-  - `RR64` does not (row 442).
-- **`FloatLiteral`**, `trait FloatLiteral excludes {RR32, RR64}` (`fsi:479-482`), has the getters `asRR32` and `asRR64`. Only `RR64` (`fsi:433-434`; `fss:932`) and `RR32` (`fsi:475-476`; `fss:993`) coerce from it. `ZZ32` does not coerce into `RR64` either (row 442).
+  - `RR64` does not (R-442).
+- **`FloatLiteral`**, `trait FloatLiteral excludes {RR32, RR64}` (`fsi:479-482`), has the getters `asRR32` and `asRR64`. Only `RR64` (`fsi:433-434`; `fss:932`) and `RR32` (`fsi:475-476`; `fss:993`) coerce from it. `ZZ32` does not coerce into `RR64` either (R-442).
 - **No declaration there is generic over a number bound.** Every static parameter in `CompilerLibrary`, `CompilerAlgebra` and `CompilerBuiltin` is `extends Any` or unbounded, apart from the algebra traits (grep). So no numeral meets a type variable in the compiler library.
 - **Ranges** are `opr :(lo:ZZ32, hi:ZZ32): Range` and `opr #(lo:ZZ32, sz:ZZ32): Range` (`CompilerLibrary.fsi:173-174`), with `trait Range extends GeneratorZZ32` (`:143`). They are non-generic, so a numeral bound converts by `ZZ32`'s coercion.
 - **Big operators** take no static argument and are over `ZZ32` only: `opr BIG +(): ReductionZZ32`, `opr BIG +(g: GeneratorZZ32): ZZ32`, `opr BIG MAX()` and `opr BIG MAX(g: GeneratorZZ32)` (`:180-184`).
-- **`cast[\T extends Any\](x: Any): T`** (`CompilerLibrary.fsi:28`; body `fss:39-43`, a `typecase` on `T`) never matches on the compiled run (row 426).
+- **`cast[\T extends Any\](x: Any): T`** (`CompilerLibrary.fsi:28`; body `fss:39-43`, a `typecase` on `T`) never matches on the compiled run (R-426).
 - The library's own note on `assert` (`CompilerLibrary.fsi:39-44`): "an %Any% parameter suppresses the coercion from %IntLiteral% that a call such as %assert(n, 4)% needs".
 
 ## 6. The one library (`Library/*.fss/.fsi`, `ProjectFortress/LibraryBuiltin/FortressBuiltin.*`)
@@ -294,8 +294,8 @@ Evidence for the coordinator's numerics plan. This digest recommends nothing.
   - 20 are the range factories (`:3888-3964`), whose only numerals are the `0 asif ZZ32` device (§6.2).
   - `trait Integral` (`:644`) has `(self MOD 2) = 0` in `even` (`:658`) and `big(1)` (`:650`).
   - `trait Matrix` has index numerals only (`:2612`, `:2630`, `:2644-2647`).
-  - `matrix(v)` puts `else 0` off the diagonal (`:2718`; rows 51 and 437).
-  - `additiveIdentity` and `multiplicativeIdentity` (`:3107-3131`) have witness branches and the `else => 0`/`else => 1` fallbacks (row 436).
+  - `matrix(v)` puts `else 0` off the diagonal (`:2718`; R-51 and R-437).
+  - `additiveIdentity` and `multiplicativeIdentity` (`:3107-3131`) have witness branches and the `else => 0`/`else => 1` fallbacks (R-436).
 - **In `RangeInternals.fss`** the numerals mostly meet `I` directly:
   - strides and bounds: `LeftScalarRange[\I\](x,1)` (`:1441`), `lo+ex-1` (`:1423`), `OpenScalarRange[\I\](1)` (`:368`, `:1483`);
   - `atOrAboveGoingUp`'s `stride-1` (`:38-39`).
@@ -305,16 +305,16 @@ Evidence for the coordinator's numerics plan. This digest recommends nothing.
 - **The `zero` and `one` getters.**
   - Declared: `AdditiveGroup.zero(): T` (`FortressLibrary.fsi:256`), `MultiplicativeRing.one(): T` (`:269`, abstract), and `Integral` (`:432-433`).
   - Bodies: `AdditiveGroup` `getter zero(): T = self - self` (`fss:332`); `RR64` `0.0`/`1.0` (`:384-385`); `QQ` (`:553-554`); `ZZ32` `0`/`1` (`:691-692`); `ZZ64` `widen(0)`/`widen(1)` (`:765-766`); `ZZ` `self.zero + 1` (`:918-920`); `IntLiteral` `big(0)`/`big(1)` (`FortressBuiltin.fss:471-472`).
-  - They need an element in hand (row 436).
+  - They need an element in hand (R-436).
   - **[measured]** `x + x.one`: walk `incOne(l)` is `6 : Long` and `incOne(u)` is `6 : NN32`, the right type (`BwD1One`, `BwD6OneNN`). The checker accepts it (`BDevCk.check.txt`, no error at `:13`).
 - **The `() -> T` witness `typecase`.**
   - Sites: `array1` (`fss:2342-2346`), `array2` (`:2702-2706`), `__thrower[\T\](): T = throw ForbiddenException` (`:2339`), `additiveIdentity`/`multiplicativeIdentity` (`:3102-3131`).
   - **[measured]** A user copy returning `cast[\T\](widen(1))` and friends: walk `incWit(l)` is `6 : Long` and `incWit(u)` is `6 : NN32` (`BwD4Wit`, `BwD7WitNN`). The checker accepts it.
-  - **[record]** The compiled run chooses the branch right (`WitnessComp2`), but a branch value through `cast[\T\]` throws (row 426).
+  - **[record]** The compiled run chooses the branch right (`WitnessComp2`), but a branch value through `cast[\T\]` throws (R-426).
   - **[measured]** The checker refuses the copied thrower body: "'throw' can only throw objects of Exception type. This expression is of type Exception->ForbiddenException" (`BDevCk.check.txt`). The library's own `__thrower` has that body.
 - **`cast[\T\]`** (`fss:33-37`, a `typecase` that does not convert).
   - **[measured]** Walk: `x + cast[\T\](1)` with `T` = `ZZ64` gives `CastError` at `FortressLibrary.fss:36` (`BwD2Cast.walk.txt`). The checker accepts it.
-  - **[record]** On the compiled run it never matches (row 426).
+  - **[record]** On the compiled run it never matches (R-426).
 - **`asif`.** **[measured]** `x + (1 asif T)`: walk gives "Type of expression, Int, not a subtype of ZZ64" (`BwD3Asif`), and the checker gives "Expression has type IntLiteral, but assumed type is T" (`BDevCk.check.txt:15`).
 - **`widen`** is a functional method to `ZZ64`: `ZZ32` (`fsi:540`), `ZZ64` (`:590`) and `ZZ` (`:604`); `NN32`'s goes to `NN64` (`FortressBuiltin.fsi`). It names a fixed type, not `T`.
   - **[measured]** `x + widen(1)`: walk `6 : Long` for `T` = `ZZ64` only (`BwD5Widen`); the checker refuses it: "(T, ZZ64)".
@@ -335,12 +335,12 @@ The programs are `explorations/run-c4/src/` and `explorations/apl/mg/`; the APL 
 
 - **Untyped top-level tuples.** `(nEmbd, …, bosId) = (16, …, 26)` and `(epsilon, lr0, beta1, beta2, epsilon_A, nSteps) = (10.0^(-5), 0.01, 0.85, 0.99, 10.0^(-8), 1000)` (`MicroGptFlat.fss:17-18`; APL twin `MicroGptApl.fss:26-27`).
   - Walk binds `Int` and `FloatLiteral`. The checker binds `IntLiteral` and `FloatLiteral` (**[measured]** `BNumeralKindsCk`: `hd = 4` is `IntLiteral`, `b1 = 0.85` is `FloatLiteral`).
-  - Row 175 records the walk half as "each with its literal's type (ZZ32, RR64)".
+  - R-175 records the walk half as "each with its literal's type (ZZ32, RR64)".
 - **A float numeral times an integer:**
   - `SQRT (1.0 headDim)` (`MicroGptFlat.fss:59`, `:66`), which the APL grammar writes as `SQRT (1.0 (l))` (`AplMgSyntax.fsi:232`);
   - `1.0 s` (`MicroGptFlat.fss:82`; `MicroGptApl.fss:112`);
   - `1.0 corpus.length(d)` (`MicroGptFlatCheck.fss:38`, `:72`; APL `:40`, `:74`).
-  - These need `RR64`'s coercion from `ZZ32` (one library `fsi:290`). **[measured]** Both paths give `RR64`/`Float`. The compiler library has no such coercion (row 442).
+  - These need `RR64`'s coercion from `ZZ32` (one library `fsi:290`). **[measured]** Both paths give `RR64`/`Float`. The compiler library has no such coercion (R-442).
 - **An integer numeral minus a float:** `1 - beta1`, `1 - beta2`, `1 - beta1^t` (`MicroGptFlat.fss:77-79`); the APL `(1-B1)` expands to `(1) - (B1)` (`MicroGptApl.fss:106`; `AplMgSyntax.fsi:246`). **[measured]** Both paths give `RR64`.
 - **An `RR64` over an integer:** `(1.0 s) / nSteps` (`:82`). Here `nSteps` is `IntLiteral` on the checker and `Int` under walk.
 - **A numeral against `ZZ64`:** `(nanoTime() - t0) DIV 1000000` (`MicroGptFlat.fss:95`; checks `:59`, `:65`, `:95`; APL `:124`). **[measured]** Both paths give `ZZ64`/`Long`.
@@ -355,7 +355,7 @@ The programs are `explorations/run-c4/src/` and `explorations/apl/mg/`; the APL 
 - **Numeral-typed variables passed to generic (`nat`) functions with declared `ZZ32` parameters:**
   - C4: `heads(m, blockSize, nHead, headDim)` and `unheads(t, nHead)` (`MicroGptFlat.fss:54-55`, over `heads[\nat br, nat bc\](…, p: ZZ32, nh: ZZ32, k: ZZ32)`, `FlatArrays.fss:93`); `onehot(tg, vocabSize)`, `onehot(ids, vocabSize)` and `onehot(pos, blockSize)` (`:63`, `:70`, over `onehot[\nat k\](ks, width: ZZ32)`, `FlatArrays.fss:174`).
   - APL: `heads(m, Blk, Nh, Hd)` and `unheads(t, Nh)` (`MicroGptApl.fss:80-81`); the `1+⍳Blk` shape reaches `opr +[\I\](s: ZZ32, a: Array[\ZZ32,I\])` (`AplMg.fss:35`) with the numeral `1`.
-  - On the checker these variables are `IntLiteral`. **[measured]** The analogue `scaleT(BoxT[\String\](2), 3)` passes against the one library by subtyping. **[record]** It is refused with the compiler library's `IntLiteral` (row 401).
+  - On the checker these variables are `IntLiteral`. **[measured]** The analogue `scaleT(BoxT[\String\](2), 3)` passes against the one library by subtyping. **[record]** It is refused with the compiler library's `IntLiteral` (R-401).
 - **No numeral in either program meets a type variable.** The generic-in-element declarations (`gather[\T extends Number, …\]`, `FlatArrays.fss:169`; `ravel`, `AplMg.fss:12`) have no numeral in their bodies.
 
 ### 7.2 Where each program stops on the compiled path today [record]
@@ -372,7 +372,7 @@ The programs are `explorations/run-c4/src/` and `explorations/apl/mg/`; the APL 
   - The checker's constraint is "argType <: domain" (`STypesUtil.scala:936`), and walk's is `unify` (`EvaluatorBase.java:171-176`).
   - So a numeral argument fixes `T` to the numeral's own type: `IntLiteral` on the checker (`idt(3)`, `pick(3, 4)`) and `Int` under walk.
   - A `ZZ32` bound or `F`-bound is met only through `IntLiteral <: ZZ32` in the one library. The ancestor heuristic finds it (`Formula.scala:528-541`; `inc(5)`, `twice(3, 4)` both `ZZ32`, **[measured]**).
-- **The same subtyping masks row 401 on the one library.** A numeral passes to a declared `ZZ32` parameter of a generic by subtyping (**[measured]** `a06`). The compiler library's `IntLiteral` is not a `ZZ32`, so there the same call is refused (**[record]** row 401).
+- **The same subtyping masks R-401 on the one library.** A numeral passes to a declared `ZZ32` parameter of a generic by subtyping (**[measured]** `a06`). The compiler library's `IntLiteral` is not a `ZZ32`, so there the same call is refused (**[record]** R-401).
   - By reading: a numeral type that is no longer a subtype of `ZZ32` reaches every such call through `checkApplicableWithInference`. That covers §7.1's `heads`, `unheads`, `onehot` and the APL `+`, and the range factories' `0#3` shape.
 - **Mixed widths.**
   - Walk joins to `AnyIntegral` (**[measured]** I1, I2), and the checker unions to `OR(ZZ64, …)` (**[measured]** `twice`, `pick`, ranges). Neither consults the coercions between the widths.
@@ -385,10 +385,10 @@ The programs are `explorations/run-c4/src/` and `explorations/apl/mg/`; the APL 
   - Walk has none; the typed binding converts after the call (**[measured]** I5-I7).
 - **A numeral inside generic code never becomes `T` by coercion.** The specification: a type parameter has no coercions (`conversions-coercions.tex:363-365`). The checker: no coercion to a non-trait (`CoercionOracle.scala:92`, `:154`). Walk converts on the run-time value, so its result can have a type the declaration does not state (**[measured]** `inc(u)` gives `Long`).
   - Only the element-in-hand getters (`x.one`) and the witness `typecase` produce a `T` on both walk and the checker (**[measured]**).
-  - The witness's `cast` branch values fail on the compiled run (row 426). `cast` and `asif` do not convert (**[measured]**).
+  - The witness's `cast` branch values fail on the compiled run (R-426). `cast` and `asif` do not convert (**[measured]**).
 - **Unconstrained parameters.**
-  - The checker gives `BottomType` when the parameter has a bound, and "without context" when it has none (**[measured]** `BBottomCk`). The compile path gives every empty `extends` clause the bound `Object` (row 412), so it takes the `Bottom` branch (rows 425, 447).
-  - Walk gives `BOTTOM` (`EvaluatorBase.java:245`; row 424). The specification's only word is the open question at `inference.tex:24-25`.
+  - The checker gives `BottomType` when the parameter has a bound, and "without context" when it has none (**[measured]** `BBottomCk`). The compile path gives every empty `extends` clause the bound `Object` (R-412), so it takes the `Bottom` branch (R-425, R-447).
+  - Walk gives `BOTTOM` (`EvaluatorBase.java:245`; R-424). The specification's only word is the open question at `inference.tex:24-25`.
 
 ## 9. Ledger rows (`explorations/fortress-gap-ledger.md`) by defect kind
 
@@ -418,7 +418,7 @@ A row's state is its status column plus what its notes say; "XXX" names the expe
 ### 9.2 A coercion not applied, applied on one path only, or impossible because the target is a type parameter
 
 - 19: coercion declarations were ignored. Closed for walk by batch 4 rung C (`b628871a2`); the compiled path had them.
-- 51: `matrix[\T,n,m\](v)` writes an integer `0` off the diagonal. Open; row 437 is its flat-tower form.
+- 51: `matrix[\T,n,m\](v)` writes an integer `0` off the diagonal. Open; R-437 is its flat-tower form.
 - 146: a `ZZ64` bound to a numeral held a `ZZ32`. Fixed at the typed binding by `d846e3644` (rung F); the declared-return position is open under 387.
 - 318: the compiler library's `IntLiteral` arithmetic family suppresses the coercion to `ZZ32`/`ZZ64`. Repaired for four of the family; the rest open.
 - 340: a `typecase` body whose value needs the `IntLiteral`-to-`ZZ32` coercion crashes code generation, while walk runs it. Open.
@@ -453,7 +453,7 @@ A row's state is its status column plus what its notes say; "XXX" names the expe
 ### 9.4 Adjacent rows, outside the three kinds, named so they are not missed
 
 - 175: POSITIVE-VERIFIED: untyped bindings take "their literal's type (`ZZ32`, `RR64`)" under walk; the checker gives `IntLiteral`/`FloatLiteral` (**[measured]**).
-- 295: an element-generic operator over `Number` took an integer into an `RR64` slot before rung F and refuses it now (row 388).
+- 295: an element-generic operator over `Number` took an integer into an `RR64` slot before rung F and refuses it now (R-388).
 - 360: a radix-point numeral is rounded as a double on both paths, not as the rational it denotes.
 - 361: walk throws `NumberFormatException` on `2.5_10`.
 - 362: the compiled path throws `NullPointerException` rendering a float numeral.
@@ -462,7 +462,7 @@ A row's state is its status column plus what its notes say; "XXX" names the expe
 - 435: `RR32`'s natives die on any other number.
 - 449: `HeapShakedown`'s `Ratio` reaches an `asif RR64` because walk does not check a declared return type.
 - Not in the ledger:
-  - The generic object referenced without its static arguments (FACTS "A generic object referenced without its static arguments …"; its consequence is row 331).
+  - The generic object referenced without its static arguments (FACTS "A generic object referenced without its static arguments …"; its consequence is R-331).
   - **[measured, no row found by grep]** A numeral into `NN32`, `NN64` or `RR32` at a typed binding is refused on both paths against the one library, where `literals.tex:146-148` has the libraries define coercions from numerals to integers.
   - **[measured]** The checker drops the expected type at `f(x)` but uses it at methods and operators.
   - **[measured]** Walk's ranges change element type: `0#l` gives `Int`, and `u#unsigned(3)` gives `NN32` then `Long`.

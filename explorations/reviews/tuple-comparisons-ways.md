@@ -1,4 +1,4 @@
-<!-- Every way to type the one library's tuple comparisons and `LexicographicOrder`, whose bodies compare values of an unbounded type parameter (PLAN item 43, ledger row 634, class G1, 18 of the 153 sites of the distance), written 2026-10-09 by an Opus ways worker reading only, for a Fable judge who recommends one way to Pavol. Base: `main` at `0bf0c0a4c`, whose `Library/`, `ProjectFortress/` and `Specification/` are those of `32b88cd3b`, climb batch 12's landing, at which the per-site list was taken (`git diff --stat 32b88cd3b 0bf0c0a4c -- Library ProjectFortress Specification` is empty). Nothing built, run or measured; the peers' pages for Haskell, Rust, Scala and Swift read on 2026-10-09, Julia and C++ from the worker's knowledge, marked. Cited and not re-gathered: `coordinator/PLAN.md` item 43; `compile-ladder/rung-number-order-slips/REPORT.md` section 5 (its probe `ProbeTuples`); ledger row 634; FACTS, "The specification's own declaration of `Nothing` compiles on neither path ..." and the codegen line after it; POSITIONS, "The library's own practice is the standard." and "The implicit bound of an unbounded type parameter is `Any`". -->
+<!-- Every way to type the one library's tuple comparisons and `LexicographicOrder`, whose bodies compare values of an unbounded type parameter (PLAN item 43, ledger R-634, class G1, 18 of the 153 sites of the distance), written 2026-10-09 by an Opus ways worker reading only, for a Fable judge who recommends one way to Pavol. Base: `main` at `0bf0c0a4c`, whose `Library/`, `ProjectFortress/` and `Specification/` are those of `32b88cd3b`, climb batch 12's landing, at which the per-site list was taken (`git diff --stat 32b88cd3b 0bf0c0a4c -- Library ProjectFortress Specification` is empty). Nothing built, run or measured; the peers' pages for Haskell, Rust, Scala and Swift read on 2026-10-09, Julia and C++ from the worker's knowledge, marked. Cited and not re-gathered: `coordinator/PLAN.md` item 43; `compile-ladder/rung-number-order-slips/REPORT.md` section 5 (its probe `ProbeTuples`); ledger R-634; FACTS, "The specification's own declaration of `Nothing` compiles on neither path ..." and the codegen line after it; POSITIONS, "The library's own practice is the standard." and "The implicit bound of an unbounded type parameter is `Any`". -->
 
 # Tuple comparisons and `LexicographicOrder`: every way
 
@@ -106,7 +106,7 @@ Each way gives what it changes in the library, the checker, walk and the specifi
 - *Checker*: subtyping, ancestors, inherited-method lookup, the exclusion rule and the Meet Rule must all hold under a condition. Today the kind environment takes a `where` clause's new variables and drops its constraints (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala:117-127`).
 - *Walk*: it must read the condition at dispatch. How walk reads an extends entry's clause is not on record.
 - *Code generator*: it refuses a header's `where` clause (FACTS, the codegen line; `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:5027` at this base). What it does with an extends entry's clause is not on record. The class loader makes one class per instantiation, so it could choose a list class's interfaces per element type.
-- *Specification*: the text gives a trait-level `where` clause only (`traits.tex:128-156`; `trait-parameters.tex:295-480`). Conditional extension needs a section in the S1 form with an Appendix I entry, and the front matter's list of unsupported features (`preamble.tex:95`) changes. POSITIONS puts `where` clauses that bind in an extends clause behind a gate ("`Maybe`'s empty case": "future work gated on `where` clauses ... not attempted before that gate opens"). PLAN's `where`-clause line already names "item 43's first way" with rows 433, 636 and 436 (`coordinator/PLAN.md:112`).
+- *Specification*: the text gives a trait-level `where` clause only (`traits.tex:128-156`; `trait-parameters.tex:295-480`). Conditional extension needs a section in the S1 form with an Appendix I entry, and the front matter's list of unsupported features (`preamble.tex:95`) changes. POSITIONS puts `where` clauses that bind in an extends clause behind a gate ("`Maybe`'s empty case": "future work gated on `where` clauses ... not attempted before that gate opens"). PLAN's `where`-clause line already names "item 43's first way" with R-433, R-636 and R-436 (`coordinator/PLAN.md:112`).
 
 **Effect.**
 - *Clears*: S-e, 1. With 1a for tuples, 18.
@@ -124,7 +124,7 @@ Each way gives what it changes in the library, the checker, walk and the specifi
 - *Walk*: its symbolic instantiation ignores `where` clauses ("TODO This is not quite right ...", `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FGenericFunction.java:49-51`).
 - *Code generator*: it refuses the declaration (FACTS).
 - *Specification*: the semantics of a member constraint on an enclosing parameter, in the S1 form.
-- *Row 433*: its `SumReduction[\T\]`'s `distribute(r: MaxReduction[\T\])`, which needs `T extends StandardMax[\T\]` (`Library/FortressLibrary.fss:3278-3281`), has the same shape. The construct would serve it.
+- *R-433*: its `SumReduction[\T\]`'s `distribute(r: MaxReduction[\T\])`, which needs `T extends StandardMax[\T\]` (`Library/FortressLibrary.fss:3278-3281`), has the same shape. The construct would serve it.
 
 **Effect.**
 - *Clears*: S-e, 1, with the supertype resolved.
@@ -171,10 +171,10 @@ The tuple operators and `LexicographicOrder` call it; programs get no catch-all.
 - *Checker, walk, specification*: none.
 - *Clears*: 18 under 6a's conditions. Tuples of unordered elements still typecheck statically, as the team's unbounded headers intend today.
 - *Walk values*: none of the pins.
-- *Risk*: on the compiled path, the dispatch method must choose among F-bounded generic arms at run time. Row 537's two-generic dispatcher defect is gated for phase 5 (POSITIONS, "Conversions never change which declaration runs.").
+- *Risk*: on the compiled path, the dispatch method must choose among F-bounded generic arms at run time. R-537's two-generic dispatcher defect is gated for phase 5 (POSITIONS, "Conversions never change which declaration runs.").
 - *One measurement*: compile and run one probe that calls the helper at `((1,2),3)`, `1.5` and `"a"`.
 
-**6c. A variant.** A `typecase` that enumerates the library's ordered types, the `additiveIdentity` device (row 436). It loses every program's own ordered types.
+**6c. A variant.** A `typecase` that enumerates the library's ordered types, the `additiveIdentity` device (R-436). It loses every program's own ordered types.
 
 ### Way 7. Monomorphic tuple comparisons at concrete element types
 
@@ -215,7 +215,7 @@ The text is silent on tuples (`opr-overview.tex:276-295`; the skeptic and judge 
 
 ### Way 11. Leave them
 
-- Row 634 stays, pinned by `NumberOrderListDeclarations.fss`, and the 18 stay in the distance. Phase 3's true zero is not reached at these sites until a later construct, such as PLAN's `where`-clause line, opens.
+- R-634 stays, pinned by `NumberOrderListDeclarations.fss`, and the 18 stay in the distance. Phase 3's true zero is not reached at these sites until a later construct, such as PLAN's `where`-clause line, opens.
 - *Walk values*: none.
 
 ## 3. The nine steps, in short
@@ -294,7 +294,7 @@ The text is silent on tuples (`opr-overview.tex:276-295`; the skeptic and judge 
 
 *The worker's reading, not a recommendation.*
 - For tuples, the choice is between keeping what walk compares and keeping what the checker can prove.
-- Way 6b keeps every pinned value and clears all 18 with the library's own device for `=`, at the cost of a run-time check on the compiled path, row 537's risk.
+- Way 6b keeps every pinned value and clears all 18 with the library's own device for `=`, at the cost of a run-time check on the compiled path, R-537's risk.
 - Way 1a is Swift's answer and the team's own for `PCMP`. It clears 17 cleanly but changes two pins.
 - For lists, way 3 is the only one that gives the specification's sentence its meaning, a list ordered exactly when its elements are, and it is what the team said it wished to build. It cannot land before the `where`-clause line.
 - So a split reading, 1a or 6b for tuples now and 3 for lists with the `where` clauses, would leave S-e's one site until then.

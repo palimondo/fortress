@@ -23,7 +23,7 @@ What I found.
   - The chapter on variables does not. It gives three forms, and the one with `var` has a type. It says: "mutable variables are declared and initialized either by `:=` or ... with the modifier `var`", and both of those forms carry a type.
   - The team's parser also refuses it on purpose. The line of code has a comment that says the type is required.
   - So two of the team's three sources ask for the type. This touches lines 88 to 90 of the model. I think this one is yours to decide. Until you do, the repair should not be built. The other two repairs of the same worker are not affected.
-- **One repair is planned wider than it can be built: a table written as a literal at the top of the program, without a type.** With a type, as `shp: ZZ32[3] = [27 16 27]`, the plan is sound, and that is the form that the model's diff uses. Without a type, the plan says "do what a function body does". But in a function body today, the untyped form stops with an error (row 49). I ran it. So the untyped half has no working form to copy. The coordinator must cut it or widen the repair.
+- **One repair is planned wider than it can be built: a table written as a literal at the top of the program, without a type.** With a type, as `shp: ZZ32[3] = [27 16 27]`, the plan is sound, and that is the form that the model's diff uses. Without a type, the plan says "do what a function body does". But in a function body today, the untyped form stops with an error (R-49). I ran it. So the untyped half has no working form to copy. The coordinator must cut it or widen the repair.
 - **The sum's type (`SUM` without `[\ZZ32\]`).** The plan says that the type checker will take the declared type first and the type of the summed expression second, as the interpreter does, and that this does not bend your decision P-78. I checked P-78 and its history. That holds. One limit: the interpreter reads a declared type only at a local variable and at a function's return type. In other places the two could sum in different types. The worker should report those places.
 - **The plan's sentence on the sum's type is from our revised specification, not from the team's.** The team's text allows the short form and does not say which type it sums in.
 - **Array comprehensions, the form `[(i, j) ↦ e | ...]`, are rightly left out.** The team's text gives no rule for the array's size, and marks the form "not yet supported". One thing the plan missed: the team's overview shows two examples and says that each "describes a 3 × 3 array". So the team's examples take the size from the ranges. That supports way (c) of the plan's question to you.
@@ -35,15 +35,15 @@ What I changed in the plan. Twelve small corrections: one line number, one row n
 
 ## Findings that would change a decision of the curator's
 
-### 1. Row 177, `var p = e`: the team's chapter and the team's check both ask for the type
+### 1. R-177, `var p = e`: the team's chapter and the team's check both ask for the type
 
-- The record: fork P2, "`var p = e` takes the type of `e` ... The reason: `LocalVarDecl ::= [var] VarMayTypes = Expr`", and row 177's class, "implementation gap (parser)".
+- The record: fork P2, "`var p = e` takes the type of `e` ... The reason: `LocalVarDecl ::= [var] VarMayTypes = Expr`", and R-177's class, "implementation gap (parser)".
 - The appendix has the production (`Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:1125-1126`).
 - The chapter does not. Its prose gives three forms, `id: Type = expr`, `id = expr` and `var id: Type = expr`, with `[var] id: Type := expr`, and sums up: "immutable variables are declared and initialized by `=` and mutable variables are declared and initialized either by `:=` or by declaring them according to the third form above with the modifier `var`" (`Specification-1.0-frozen/basic/variables.tex:57-96`). Its grammar of a local declaration gives the untyped form no `var`: `LocalVarWoTypes = Expr` against `[var] LocalVarWTypes InitVal` (`:174-181`). `Specification/basic/variables.tex` is the same text, line for line.
 - The code: `forLocalVarDeclOnly` carries the comment "variable declaration without a body expression or ... a mutable variable ... type is required" (`ProjectFortress/src/com/sun/fortress/parser_util/SyntaxChecker.java:178-181`). The refusal is written, not an omission.
 - So this is a conflict between two of the team's texts, with the team's code on the chapter's side. By the `coordinator` skill's rule it is consequential: the record does not settle it, the principles split (the appendix against the chapter and the code), and it shapes model lines 88 to 90 and the helper file's line 182.
 - The record's briefing key for rung P, SPEC `basic/variables.tex#Local Variable Declarations` (check), "the local declaration's forms", shows the worker and the skeptic the text that does not give the form.
-- What it needs: the curator's word, or rung P without its step 2. Rows 133 and 5 stand without it. The measure is then 12 to 6.
+- What it needs: the curator's word, or rung P without its step 2. R-133 and R-5 stand without it. The measure is then 12 to 6.
 - I changed no design. I added one sentence of fact to fork P2 (change 7 below).
 
 ### 2. The array comprehension's size: the overview's examples take it from the generators
@@ -51,7 +51,7 @@ What I changed in the plan. Twelve small corrections: one line number, one row n
 - The record's question to the curator said: "The specification's text does not say how large the array is", and of way (c): "It is a rule of ours".
 - The desugaring gives no size, as the record says (`Specification/advanced/parallelism-locality/defining-generators.tex:241-266`, "copied from F1.0β").
 - The overview says of `[(x,y) = 0 | x ← {0,1,2}, y ← {0,1,2}]` that it "describes a 3 × 3 array", and of a second example "a 3 × 3 identity matrix" (`Specification/preliminaries/overview.tex:976`, `:991`; the same lines in `Specification-1.0-frozen/`).
-- So leaving row 50 out holds: the text has no rule, two notations, and the team's note "Array comprehensions are not yet supported" (`comprehensions.tex:15`). But way (c) is not only ours: the team's examples read so. This weighs on the curator's choice between (b) and (c).
+- So leaving R-50 out holds: the text has no rule, two notations, and the team's note "Array comprehensions are not yet supported" (`comprehensions.tex:15`). But way (c) is not only ours: the team's examples read so. This weighs on the curator's choice between (b) and (c).
 - Changed in place (change 5).
 
 ## Points for the coordinator to decide
@@ -59,11 +59,11 @@ What I changed in the plan. Twelve small corrections: one line number, one row n
 ### 3. Rung B's untyped half has nothing to copy
 
 - The record: "In a function body the same literal is built"; fork B1, "An untyped array literal at the top level is the array that the same literal is in a function body"; step 1 asks for "the untyped forms of both, with the same values and the type that the literal has in a body".
-- On the base, in a function body, `shp = [27 16 27]` and `m = [27 16; 16 16; 27 16]` each stop: "Can't infer element type for array construction" (my programs `B49.fss` and `B49b.fss`, scratch, run once under walk). That is row 49, which the record lists as "a sibling" that stays.
-- So by B1 the untyped top-level literal would answer row 49's error in place of today's tuple of tuples. Step 1's untyped test cannot pass unless B also repairs row 49, which is a wider rung with a rule to choose (the element type of an untyped literal).
+- On the base, in a function body, `shp = [27 16 27]` and `m = [27 16; 16 16; 27 16]` each stop: "Can't infer element type for array construction" (my programs `B49.fss` and `B49b.fss`, scratch, run once under walk). That is R-49, which the record lists as "a sibling" that stays.
+- So by B1 the untyped top-level literal would answer R-49's error in place of today's tuple of tuples. Step 1's untyped test cannot pass unless B also repairs R-49, which is a wider rung with a rule to choose (the element type of an untyped literal).
 - The typed half is sound, and it is the half that the model's diff uses (`matName: String[9]`, `matShape: ZZ32[9,2]`).
-- The ways: cut the untyped forms from B's step 1 and say that the top level then meets row 49's error; or add row 49 to B. I corrected the three sentences of fact (change 3) and left step 1 and B1 as they are.
-- Fork P3 called the same error "a row of its own if no row holds it". Row 49 holds it (change 2).
+- The ways: cut the untyped forms from B's step 1 and say that the top level then meets R-49's error; or add R-49 to B. I corrected the three sentences of fact (change 3) and left step 1 and B1 as they are.
+- Fork P3 called the same error "a row of its own if no row holds it". R-49 holds it (change 2).
 
 ### 4. Fork C1, "one answer on both paths", holds only where walk reads a declared type
 
@@ -90,45 +90,45 @@ What I changed in the plan. Twelve small corrections: one line number, one row n
 
 ### 8. Smaller points
 
-- Row 731's own text names the library's sites at `Library/FortressLibrary.fss:4410`, `:4416`; F-285 has them at `:4580`, `:4586`. Rung C's step 3 sends the worker to "the library's three sites that row 731 names". The row's line numbers are old.
-- The specification's sentences that rung C changes cite row 425, which is row 731's duplicate. The worker should carry the number over.
-- Rung P's files do not name `parser/DelimitedExpr.rats`, which also builds accumulators (`:304`, `:312`, the comprehension forms). Row 5's repair may not need it.
+- R-731's own text names the library's sites at `Library/FortressLibrary.fss:4410`, `:4416`; F-285 has them at `:4580`, `:4586`. Rung C's step 3 sends the worker to "the library's three sites that R-731 names". The row's line numbers are old.
+- The specification's sentences that rung C changes cite R-425, which is R-731's duplicate. The worker should carry the number over.
+- Rung P's files do not name `parser/DelimitedExpr.rats`, which also builds accumulators (`:304`, `:312`, the comprehension forms). R-5's repair may not need it.
 - PROBES, section 4, gives walk's refusal at `Evaluator.java:1322-1326`; it ends at `:1327`.
 
 ## The reproducers
 
 Each ran once, in `/home/user/fortress-check32`, seeded from the base build. Each failed as the record says.
 
-- Row 133, `P133.fss`: `P133Api.fsi:3:1: Syntax Error`.
-- Row 177, `P177.fss` under walk and `C177.fss` compiled: `4:9: The type of p is required.`
-- Row 5, `P5.fss`: `Operator prefix SUM is not defined.`; `P5c.fss`: `Operator prefix PROD is not defined.`
-- Row 84, `P84.fss` under walk and `C84.fss` compiled: `4:38: Syntax Error`.
-- Row 158, `P158.fss` and `P158b.fss` under walk: "a function argument should not be immediately followed by a non-expression element"; `C158` compiled and ran: `104`.
-- Row 156, `P156.fss`: "Unification error ... got arg half ... of type null"; `P156b.fss`: `[0#3][ 4.0 4.0 4.0 ]`.
-- Row 142, `P142.fss`: "Type mismatch binding (27,16,27)"; `P142b.fss`: "Non-object receiver"; `P142c.fss`: `64 wpe`.
-- Row 731, `P731b.fss` compiled: one error, "is not applicable to an argument of type ()".
-- Row 758, `P758.fss` compiled: `F is not in the kind env [][][]`.
-- Row 50, `P50.fss`, `P50b.fss`: `Variable i is not defined.`
+- R-133, `P133.fss`: `P133Api.fsi:3:1: Syntax Error`.
+- R-177, `P177.fss` under walk and `C177.fss` compiled: `4:9: The type of p is required.`
+- R-5, `P5.fss`: `Operator prefix SUM is not defined.`; `P5c.fss`: `Operator prefix PROD is not defined.`
+- R-84, `P84.fss` under walk and `C84.fss` compiled: `4:38: Syntax Error`.
+- R-158, `P158.fss` and `P158b.fss` under walk: "a function argument should not be immediately followed by a non-expression element"; `C158` compiled and ran: `104`.
+- R-156, `P156.fss`: "Unification error ... got arg half ... of type null"; `P156b.fss`: `[0#3][ 4.0 4.0 4.0 ]`.
+- R-142, `P142.fss`: "Type mismatch binding (27,16,27)"; `P142b.fss`: "Non-object receiver"; `P142c.fss`: `64 wpe`.
+- R-731, `P731b.fss` compiled: one error, "is not applicable to an argument of type ()".
+- R-758, `P758.fss` compiled: `F is not in the kind env [][][]`.
+- R-50, `P50.fss`, `P50b.fss`: `Variable i is not defined.`
 
 ## Each form against the team's unrevised text
 
-- Row 133, a postfix operator in an api: allowed. `opr AbsValParam (Op | ExponentOp | ^)` (`Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:737-738`).
-- Row 177, `var p = e`: the appendix allows it; the chapter and the code do not (finding 1).
-- Row 5, the signs for sum and product: allowed. `Accumulator ::= ∑ | ∏ | BIG (Encloser | Op)` (`concrete-syntax.tex:1245`; `basic/expressions/reductions.tex:20`), and in an operator's declaration (`:739-740`).
-- Row 84, a superscript after a dotted access: allowed. `Primary ::= Primary.Id | Primary ^ Exponent | Primary ExponentOp` (`concrete-syntax.tex:947-952`), and "A tight juxtaposition is always left-associated if it contains any dot" (`basic/operators/juxtameaning.tex:130`).
-- Row 158, a superscript after a parenthesised call: allowed. The static error is for an argument "immediately followed by a non-expression element" (`juxtameaning.tex:159-160`).
-- Row 731, a reduction without its static argument: allowed, `Accumulator [StaticArgs] ...` (`reductions.tex:16-18`). The team's text does not say at which type it sums; "for the type N of the expression" is the revised text's.
-- Rows 758 and 156, a generic function as a value: allowed as a form; its inference is not described (finding 6).
-- Row 142, an array literal at the top level: allowed. "Array element expressions are enclosed in brackets" and the type's short form (`basic/expressions/aggregate.tex:120`, `:136`); the top-level declaration takes any expression.
+- R-133, a postfix operator in an api: allowed. `opr AbsValParam (Op | ExponentOp | ^)` (`Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:737-738`).
+- R-177, `var p = e`: the appendix allows it; the chapter and the code do not (finding 1).
+- R-5, the signs for sum and product: allowed. `Accumulator ::= ∑ | ∏ | BIG (Encloser | Op)` (`concrete-syntax.tex:1245`; `basic/expressions/reductions.tex:20`), and in an operator's declaration (`:739-740`).
+- R-84, a superscript after a dotted access: allowed. `Primary ::= Primary.Id | Primary ^ Exponent | Primary ExponentOp` (`concrete-syntax.tex:947-952`), and "A tight juxtaposition is always left-associated if it contains any dot" (`basic/operators/juxtameaning.tex:130`).
+- R-158, a superscript after a parenthesised call: allowed. The static error is for an argument "immediately followed by a non-expression element" (`juxtameaning.tex:159-160`).
+- R-731, a reduction without its static argument: allowed, `Accumulator [StaticArgs] ...` (`reductions.tex:16-18`). The team's text does not say at which type it sums; "for the type N of the expression" is the revised text's.
+- R-758 and R-156, a generic function as a value: allowed as a form; its inference is not described (finding 6).
+- R-142, an array literal at the top level: allowed. "Array element expressions are enclosed in brackets" and the type's short form (`basic/expressions/aggregate.tex:120`, `:136`); the top-level declaration takes any expression.
 
-Where the record departs from the review's section 1: it adds the product's sign to row 5; it puts rows 731 and 758 in one rung where the review counts two or three; it leaves out rows 140, 141, 292, 54, 307 and 50, each with its home; and it takes row 177 as a gap, as the review does.
+Where the record departs from the review's section 1: it adds the product's sign to R-5; it puts R-731 and R-758 in one rung where the review counts two or three; it leaves out R-140, R-141, R-292, R-54, R-307 and R-50, each with its home; and it takes R-177 as a gap, as the review does.
 
 ## Each rung against the decisions on record
 
-- **P-78 and rung C.** P-78: "A reduction written with generators writes its static argument where nothing at the call fixes the element type", the refusal "(row 731, a gap of the checker)", and "Row 731's workaround is to write it in every clause form". Its history shows the gap and the workaround entering on 2026-10-22 (the blocks of 12:37Z and 22:14Z), the second "applied at the curator's word ... without his review of each change". The repair removes the workaround's need and bends nothing. The record's claim holds.
+- **P-78 and rung C.** P-78: "A reduction written with generators writes its static argument where nothing at the call fixes the element type", the refusal "(R-731, a gap of the checker)", and "R-731's workaround is to write it in every clause form". Its history shows the gap and the workaround entering on 2026-10-22 (the blocks of 12:37Z and 22:14Z), the second "applied at the curator's word ... without his review of each change". The repair removes the workaround's need and bends nothing. The record's claim holds.
 - **P-48.** A parameter that nothing fixes takes its bound. Rung C acts only where the bound gives no instance, and its "Reserved points" keep every call that is accepted today. Holds.
 - **Fork C1 and F-228.** The order, the declared type and then the elements, is walk's as landed. See finding 4 for its reach.
-- **P-87 and P-9.** No rung edits `explorations/run-c4/` or `explorations/apl/`. Each diff is shown, and rung F's diff is said to be decision D's. Holds. The record's "For the record-landing workflow" gave P-87 a sub-item on row 731 that it does not have (change 6).
+- **P-87 and P-9.** No rung edits `explorations/run-c4/` or `explorations/apl/`. Each diff is shown, and rung F's diff is said to be decision D's. Holds. The record's "For the record-landing workflow" gave P-87 a sub-item on R-731 that it does not have (change 6).
 - **P-173 and P-174.** The numerals in the reproducers stand at places that fix a type or take the default (`var p = 3` a `ZZ32`; `[27 16 27]` under `ZZ32[3]`). Nothing writes a numeral type. Holds.
 
 ## The forks
@@ -136,11 +136,11 @@ Where the record departs from the review's section 1: it adds the product's sign
 By the rule of the `coordinator` skill's `SKILL.md`, "The curator's role and decisions".
 
 - R1, one run of five rungs: not consequential. A choice of process that can be undone.
-- R2, row 758 as rung C's second step: not consequential. The same.
-- R3, row 50 left out: the question is the curator's, as the record says. Leaving it out builds nothing.
+- R2, R-758 as rung C's second step: not consequential. The same.
+- R3, R-50 left out: the question is the curator's, as the record says. Leaving it out builds nothing.
 - P1, the two signs as accumulators: not consequential. The team's grammar gives it, and no file of the tree uses either sign as an operator of its own.
 - **P2, `var p = e`: consequential** (finding 1). The team's texts split, and it shapes model lines.
-- P3, the untyped mutable local with an array literal: not consequential. Row 49 holds it.
+- P3, the untyped mutable local with an array literal: not consequential. R-49 holds it.
 - S1, a superscript after any dotted primary: not consequential. The team's sentence gives it.
 - S2, `f(x)^T` stays an error: not consequential. The team's rule.
 - C1, the declared type first: not consequential. It builds walk's landed rule (F-228) and keeps P-78. Finding 4 is a point to report.
@@ -150,25 +150,25 @@ By the rule of the `coordinator` skill's `SKILL.md`, "The curator's role and dec
 
 ## The merge, and climb batch 31
 
-- **The five rungs.** P and S share `parser/Expression.rats` in productions that do not touch (`:380-680` and `:685-720`); row 5's repair may need the order of the expression grammar outside `:685-720`, and P's section keeps it out of S's lines. S edits `Evaluator.java`; F edits `EvaluatorBase.java` and the function values; B edits `BuildEnvironments.java` and `LHSEvaluator.java`; C alone edits `scala_src/` and the specification. No two rungs edit one declaration. The gather can merge them.
+- **The five rungs.** P and S share `parser/Expression.rats` in productions that do not touch (`:380-680` and `:685-720`); R-5's repair may need the order of the expression grammar outside `:685-720`, and P's section keeps it out of S's lines. S edits `Evaluator.java`; F edits `EvaluatorBase.java` and the function values; B edits `BuildEnvironments.java` and `LHSEvaluator.java`; C alone edits `scala_src/` and the specification. No two rungs edit one declaration. The gather can merge them.
 - **One behaviour two ways:** only finding 5, across the two paths.
 - **Climb batch 31.** Shared: `Functionals.scala` (its rung N, the choice of a declaration for a call with a numeral; this batch's rung C, the static arguments of a reduction and of a function reference); walk's `OverloadedFunction.java` (N's `bestMatchForNumerals`; rung F only for an overloaded name as a value); and the specification's `appendices/changes.tex`, at different entries (added to the record, change 8). Batch 31's record gives rung N the whole of `Functionals.scala` "and what it calls", not the three functions that this record names; the split by function is this planner's reading.
 - **The order.** Neither order needs a rung planned again. The second batch needs a new base build and its line citations read again, as both records say. If climb batch 31 lands first, rung C's "Not" list is read against what N edited.
 
 ## The measure
 
-- The boxed gaps: sections 1.1 to 1.12 of the review give 12 that are gaps and open (rows 988, 156, 133, 142, 731, 307, 292, 158, 989, 177, 140 with 141, and 5). Seven close, 5 stay. With finding 1, six close and 6 stay.
+- The boxed gaps: sections 1.1 to 1.12 of the review give 12 that are gaps and open (R-988, R-156, R-133, R-142, R-731, R-307, R-292, R-158, R-989, R-177, R-140 with 141, and 5). Seven close, 5 stay. With finding 1, six close and 6 stay.
 - The model: lines 21 to 24, 27, 28, 30, 34, 37 to 41, 43, 45, 52, 70 and 88 to 90 are 20 of 98. Each is as the record says. Line 45 holds no `reflect`; it calls the helper file's `view`, whose line 64 does.
 - The helper file: lines 47 to 51, 64, 95, 108, 142, 148, 154, 160, 181 and 182 are 14 of 190. Each is as the record says.
-- Outside the count, and shaped by an open gap or rewritten by a diff: line 29 (`mask`, row 50), line 51 (the unsized arrays of `step`; the review's section 1.2 is headed "Lines 27 to 34 and 51") and line 42 (rung B's diff rewrites it). The record now says so.
+- Outside the count, and shaped by an open gap or rewritten by a diff: line 29 (`mask`, R-50), line 51 (the unsized arrays of `step`; the review's section 1.2 is headed "Lines 27 to 34 and 51") and line 42 (rung B's diff rewrites it). The record now says so.
 
 ## Changes made to the record
 
 1. Fork S1's citation, `juxtameaning.tex:128-129`, is `:130-131`.
-2. Fork P3 and "Rows filed by plan": the untyped local with an array literal is row 49's, not a row to file.
-3. Rung B's blurb, its mission and its briefing reason for row 49: the literal is built in a function body only with a declared type.
+2. Fork P3 and "Rows filed by plan": the untyped local with an array literal is R-49's, not a row to file.
+3. Rung B's blurb, its mission and its briefing reason for R-49: the literal is built in a function body only with a declared type.
 4. Fork C1: "the specification's plain sentence" is the revised text's (`reductions.tex:27-29`, the box `revival-reductions`), not the Working Draft's.
-5. The question on row 50 and fork R3: the overview's two examples name a size.
+5. The question on R-50 and fork R3: the overview's two examples name a size.
 6. "For the record-landing workflow": P-87 names no row; the quoted sentence is `PLAN.md:106`'s.
 7. Fork P2: one sentence that the production is the appendix's, and that the chapter and the check differ.
 8. "What it shares with climb batch 31": `appendices/changes.tex`.
@@ -187,8 +187,8 @@ By the rule of the `coordinator` skill's `SKILL.md`, "The curator's role and dec
 
 The coordinator ruled on findings 1 and 3 to 5 and on the curator's words on 2026-11-15, and the record, the lists and the block were brought in line. The sections above describe the record as it was checked.
 
-- Row 177 is out of rung P, which is rows 133 and 5. Forks P2 and P3 left section 3, and `var p = e` is a question for the curator in section 2. The measure is 12 to 6; after the diffs, 4 lines of the model and 4 of the helper file stay shaped.
-- Rung B builds the typed literal only. An untyped literal is row 49's, in a function body too, and is left out.
+- R-177 is out of rung P, which is R-133 and R-5. Forks P2 and P3 left section 3, and `var p = e` is a question for the curator in section 2. The measure is 12 to 6; after the diffs, 4 lines of the model and 4 of the helper file stay shaped.
+- Rung B builds the typed literal only. An untyped literal is R-49's, in a function body too, and is left out.
 - Fork C1 names where the two paths answer alike and where they would differ, and rung C reports each such place.
 - Rung C's step 2 stays. Rung F's test changed: it asserts only programs that the checker accepts after rung C, and the two cases that the checker refuses are runs to report, because walk runs them only for want of static types.
 - The curator's words replace "You asked for the notation's gaps to come first".
@@ -244,7 +244,7 @@ What I changed in the record.
 
 1. **Rung F's rule names a typed variable, and its sites are rung B's.** F's step 1: a generic function "passed where a parameter or a typed variable of arrow type receives it is instantiated at that arrow type". Under walk a typed local is bound in `LHSEvaluator.forLValue` (`:212-228`) and a typed top-level variable in `BuildEnvironments.forVarDecl4` (`:750-790`), both B's, through `Coercions.coerce`, N's. None of F's listed tests binds a typed variable; rung C's test does, compiled. With change 3, F reports such a need and does not edit there. If the typed variable must work under walk in this batch, it needs an owner.
 2. **Rung N has no "reported, not built" sentence for C's declarations.** C's `checkApplicableWithInference` holds three places that handle numerals (`:198`, `:279`, `:287-290`). N's "Not" list keeps N out of them. I read that N can build its rule in the attempts of `typedApplicationOfChecked` and in `checkApplicable`, both its own. If N's worker finds otherwise, its section does not say what to do, as C's does.
-3. **Where row 731 stops today.** The record's example of what C must not edit is the retry's call (`:787-789`). The reduction's check stops earlier: `typedApplication` returns at `partitionArgs` (`:703`), N's, because the inner call `BIG +()` has no type (`rung-argument-context/REPORT.md`, section 5). C does not need that line: see "Whether C can close its rows".
+3. **Where R-731 stops today.** The record's example of what C must not edit is the retry's call (`:787-789`). The reduction's check stops earlier: `typedApplication` returns at `partitionArgs` (`:703`), N's, because the inner call `BIG +()` has no type (`rung-argument-context/REPORT.md`, section 5). C does not need that line: see "Whether C can close its rows".
 4. **`basic/inference.tex`.** The record gives the file to C alone. Its section "A Numeral Whose Conversions Tie" (`:302-345`) states the numeral's tie. N's section names no sentence of it, so N only reports a sentence there that its rule makes false. C's edit is in "The Static Arguments of a Call" (`:45`), apart from it.
 5. **The record's own line in `INDEX.md`** (`:644`) still says "with no go". It is outside the paths that this check may edit.
 6. **Before the launch.** `git status --porcelain` in the main tree is not empty: another worker has uncommitted files under `explorations/microgpt-walk/`. The base build's status shows `?? .base-ready`; the seed accepts it. A seeded worktree takes 357 MB today, not 206 MB. Free space fell by 0.14 G during this check.
@@ -274,8 +274,8 @@ None.
 
 Yes, by reading.
 
-- **Row 731.** The desugarer makes a reduction the call `__bigOperator(BIG +(), fn ...)` (`compiler/desugarer/PreTypeCheckDesugaringVisitor.java:402-415`). The checker meets it in the function application's arm (`Functionals.scala:1520`), which is C's. There C can give the inner operator call its static argument, from the expected type or the body, before it calls `typedApplicationOfArg`. The inner call is then typed as a written one is today. The harder half is the body's type, since the body is a function expression that is not yet checked; it stays inside C's arm or a new member.
-- **Row 758.** The crash is in `TypeAnalyzer.staticParam`, C's alone. Once the subtype test of a generic arrow no longer crashes, no attempt is kept, and the retry's call that already stands in `typedApplicationOfChecked` (`:788-789`) runs C's `retypedApplication`. C's `retypable` (`:955`) decides which arguments it checks again, and C's reference arm (`:1464`) instantiates the reference at the expected arrow type.
+- **R-731.** The desugarer makes a reduction the call `__bigOperator(BIG +(), fn ...)` (`compiler/desugarer/PreTypeCheckDesugaringVisitor.java:402-415`). The checker meets it in the function application's arm (`Functionals.scala:1520`), which is C's. There C can give the inner operator call its static argument, from the expected type or the body, before it calls `typedApplicationOfArg`. The inner call is then typed as a written one is today. The harder half is the body's type, since the body is a function expression that is not yet checked; it stays inside C's arm or a new member.
+- **R-758.** The crash is in `TypeAnalyzer.staticParam`, C's alone. Once the subtype test of a generic arrow no longer crashes, no attempt is kept, and the retry's call that already stands in `typedApplicationOfChecked` (`:788-789`) runs C's `retypedApplication`. C's `retypable` (`:955`) decides which arguments it checks again, and C's reference arm (`:1464`) instantiates the reference at the expected arrow type.
 
 ### The manifest
 
@@ -287,7 +287,7 @@ Yes, by reading.
 ### The forks, the measure, the gate, the disk and the cost
 
 - **The forks.** W is consequential by the skill's rule, since it reads P-59 anew; it can be undone, and it is named to the curator. N1 to N4, D1 and D2 are not consequential, as climb batch 31's check sorted them (its section 5.5); N2 is P-46's own sentence, "where two are not ordered, the one that the default fits".
-- **The measure.** The twelve boxed gaps are rows 988, 156, 133, 142, 731, 307, 292, 158, 989, 177, 140 with 141, and 5. Eight close: 156, 133, 142, 731, 158 and 5 by the five rungs, 989 by N and 988 by D. Four stay: 307, 292, 140 with 141, and 177.
+- **The measure.** The twelve boxed gaps are R-988, R-156, R-133, R-142, R-731, R-307, R-292, R-158, R-989, R-177, R-140 with 141, and 5. Eight close: 156, 133, 142, 731, 158 and 5 by the five rungs, 989 by N and 988 by D. Four stay: 307, 292, 140 with 141, and 177.
 - **The gate.** The new tests in "The gate, and what it should show" are those of the seven sections. No rung adds an atomic run: the spliced script's lists hold the tracked script's 22 programs. The specification is built once, for C's and N's text.
 - **The disk floor.** The script computes 1.5 G for each of 7 rungs and 4 G: 14.5 G (`DISK_FLOOR_G`).
 - **The cost.** The workers' figures sum to 3.0M and the four groups to 6.2M. The expected minutes sum to 1,390; the five-rung record gave 7 hours for 1,010, so about 10 hours follows.

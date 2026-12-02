@@ -1,6 +1,6 @@
-# Climb batch 35, rung A: an exit out of an atomic block keeps the block's writes, on both paths (row 1039)
+# Climb batch 35, rung A: an exit out of an atomic block keeps the block's writes, on both paths (R-1039)
 
-- problem: an exit out of an `atomic` block to an enclosing `label` lost the block's writes on both paths, as the batch's probes measured on the base: `explorations/compile-ladder/plan-35/probes/fixes-35.md:19` (walk) and `:43` (compiled); ledger row 1039.
+- problem: an exit out of an `atomic` block to an enclosing `label` lost the block's writes on both paths, as the batch's probes measured on the base: `explorations/compile-ladder/plan-35/probes/fixes-35.md:19` (walk) and `:43` (compiled); ledger R-1039.
 - spec: `Specification/basic/expressions/atomic.tex:59-63`, section "Atomic Expressions": "If it completes abruptly by exiting to an enclosing \KWD{label} expression, writes within the block are retained and become visible to other threads."
 - precedent: the commit at a normal end of the same block, on each path: `BaseTask.endTransaction` (`ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java:210-221`) and the commit in `FortressTaskRunner.doItOnce` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/tasks/FortressTaskRunner.java:125-131`); and the shape of `leaveTransaction`'s own branch for `TXLeave`, whose stale abort takes the abort path (`BaseTask.java:310-316`).
 - deviation: none from the specification. From the precedent: the compiled exit's commit runs in the block's handler, after the task's transaction is set back to the parent (`BaseTask.java:302`), where `endTransaction` sets it after the commit; the commit uses only the transaction object, so the order changes nothing it does.
@@ -10,7 +10,7 @@ One launch of the worker role worked this rung: the worktree did not exist when 
 
 ## What changed and why
 
-Commits on `wip/rung-exit-out-of-atomic`: `eb2f652487` (the tests and the fix), `8bd7cfcf0a` (the expected failure of a sibling defect, row 1110), and the commit that adds this report and `record.md`.
+Commits on `wip/rung-exit-out-of-atomic`: `eb2f652487` (the tests and the fix), `8bd7cfcf0a` (the expected failure of a sibling defect, R-1110), and the commit that adds this report and `record.md`.
 
 - Compiled (`BaseTask.leaveTransaction`, `BaseTask.java:284-323`). Every compiled `atomic` block's handler takes every throwable of its body or its commit and calls `leaveTransaction` (`CodeGen.forAtomicBlock`, `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:2148-2181`, unchanged). An exit is a thrown `LabelExit` (F-373). `leaveTransaction` now commits the block's transaction when what leaves is a `LabelExit` (`BaseTask.java:303-309`): `transaction.TXCommit()` and `ftr.recordEndTransaction()`, the two calls of `endTransaction`. A commit that fails throws `TransactionAbortException`, which the branch takes as `t`, and the existing abort code then runs the block again where the abort names this transaction, or throws it on to the block of the ancestor that it names (`BaseTask.java:317-322`), as at a normal end, where the commit's abort reaches the same handler. Any other exception still goes through `TXLeave` and discards the writes (`:310-316`). The exit is thrown on after a commit that succeeds, so the label's handler takes it as before. A nested block's commit hands its reads and writes to its parent (`Transaction.TXCommit`, `ProjectFortress/src/com/sun/fortress/runtimeSystem/Transaction.java:302-307`), so an exit that leaves a nested block and its outer one commits the inner into the outer, then the outer.
 - Walk (`FortressTaskRunner.doItOnce`, `FortressTaskRunner.java:122-148`). Walk runs an atomic block in `doItOnce`, which committed only after a normal end and gave the transaction up uncommitted in its `finally`, so the cells kept the block's writes under a transaction that stayed active and was then aborted by the next reader (`interpreter/env/ReferenceCell.java`, `getValue`). A `catch (LabelException exit)` now commits as the normal end does and throws the exit on (`:133-141`); a commit that fails aborts the transaction and throws `AbortedException`, so that `doIt` runs the block again, as at a normal end. `NamedLabelException`, walk's exit with a target, extends `LabelException`. `forAtomicExpr` and `forTryAtomicExpr` both run `doItOnce` (`interpreter/evaluator/Evaluator.java:189`, `:216`).
@@ -91,7 +91,7 @@ What a failed commit does, measured: the compiled test run five times at four th
 
 So the contended exits abort and run again 93 to 291 times a run, and every one of the 1000 writes is kept once. The tally counts retries only at `recordEndTransaction`, which the exit's commit now calls. In this program the body reads `count` and writes it, then exits, so an abort comes at the read's validation or at the exit's commit (`Transaction.handOver`, whose global lock fails when another block committed after the snapshot, and whose validation then finds the read stale).
 
-## Row 1041, run once after the fix
+## R-1041, run once after the fix
 
 Its behaviour stays on both paths. `ONE_JVM=1 explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh row1041 ProjectFortress/compiler_tests ExitAfterLabelCompletedCompiled.test`, on `eb2f652487`:
 
@@ -126,7 +126,7 @@ One consequence reaches the row's question: such an exit, run inside an atomic b
     caught LabelException
     w = 5
 
-Compiled, by reading: `leaveTransaction` commits for every `LabelExit`, and the exit then ends the program, as row 1041 says. This goes to the curator with item 562 (forCurator).
+Compiled, by reading: `leaveTransaction` commits for every `LabelExit`, and the exit then ends the program, as R-1041 says. This goes to the curator with item 562 (forCurator).
 
 ## Where the fix belongs, and the precedent search
 
@@ -141,7 +141,7 @@ The ways the implementation offers, with the one chosen (also under Decisions):
 
 ## What the specification settles
 
-`atomic.tex:59-63`: an exit retains the block's writes; an uncaught exception discards writes to objects allocated before the block, and variables revert. The second half stays as it was on both paths (`AtomicThrowRevertsCompiled` in the atomic runs; walk, the probe below). Nested blocks (`atomic.tex:72-75`) are atomic with respect to their enclosing block, so an inner commit hands its writes to the outer transaction, which the nested case asserts. `atomic.tex:46-48`: `tryatomic` "acts exactly like" `atomic` except where it throws `TryAtomicFailure`, which settles row 1110. `label.tex` (section "Label and Exit") says nothing of transactions.
+`atomic.tex:59-63`: an exit retains the block's writes; an uncaught exception discards writes to objects allocated before the block, and variables revert. The second half stays as it was on both paths (`AtomicThrowRevertsCompiled` in the atomic runs; walk, the probe below). Nested blocks (`atomic.tex:72-75`) are atomic with respect to their enclosing block, so an inner commit hands its writes to the outer transaction, which the nested case asserts. `atomic.tex:46-48`: `tryatomic` "acts exactly like" `atomic` except where it throws `TryAtomicFailure`, which settles R-1110. `label.tex` (section "Label and Exit") says nothing of transactions.
 
 ## Programs run old against new
 
@@ -177,11 +177,11 @@ Each under walk at `FORTRESS_THREADS=1`, the old code through `/home/user/fortre
 
         Exception in thread "main" java.lang.RuntimeException: java.lang.RuntimeException: .../ExitOutOfTryAtomicProbe.fss:10:7-15: exit from nonexistent label block done
 
-   This is row 1110 (below). Compiled, the same program stops at the code generator, 'Can't compile TryAtomicExpr at ...' (row 353; `bin/fortress compile` with a private caches folder).
+   This is R-1110 (below). Compiled, the same program stops at the code generator, 'Can't compile TryAtomicExpr at ...' (R-353; `bin/fortress compile` with a private caches folder).
 
 ## Suites and stages
 
-- Walk's suite, once, on `eb2f652487`: `ant testSystem`, `BUILD SUCCESSFUL`, `Total time: 5 minutes 30 seconds`; the four shards `Tests run: 214`, `228`, `216`, `221`, each `Failures: 0, Errors: 0`, 879 in all, the count of the last landed gate's four `system-*` rows (223 + 221 + 218 + 217, `explorations/compile-ladder/climb-batch-34b/gate/summary.txt`). No test failed. `tests/XXXAtomicNestedReadsKeptWalk.fss` (row 1004) kept its expected failure. The new `tests/XXXExitOutOfTryAtomicWalk.fss` was added after this run; it is a test file that the gate's suite will run.
+- Walk's suite, once, on `eb2f652487`: `ant testSystem`, `BUILD SUCCESSFUL`, `Total time: 5 minutes 30 seconds`; the four shards `Tests run: 214`, `228`, `216`, `221`, each `Failures: 0, Errors: 0`, 879 in all, the count of the last landed gate's four `system-*` rows (223 + 221 + 218 + 217, `explorations/compile-ladder/climb-batch-34b/gate/summary.txt`). No test failed. `tests/XXXAtomicNestedReadsKeptWalk.fss` (R-1004) kept its expected failure. The new `tests/XXXExitOutOfTryAtomicWalk.fss` was added after this run; it is a test file that the gate's suite will run.
 - The unit test that calls the edited handler, once, on `7581635293` (code of `eb2f652487`): `ant testOnly -DtestPattern=ArrayStoreJUTest`, `Tests run: 8, Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESSFUL`.
 - The four-thread atomic runs (`gate.md`, "The atomic runs"), on `eb2f652487`, from `ProjectFortress/`: 72 lines, every one `PASS`, 24 programs three times each, e.g. `# atomic AtomicThrowRevertsCompiled run1 threads=4 PASS`, `# atomic nestedTransactions2 run3 threads=4 PASS`; no FAIL, NO-PASS, COMPILE-FAILED or TIMEOUT-TWICE.
 - The checker count and the distance: not run. The section names none (STAGE_BLIND). The paths the rung changes (`git diff --name-only 13f4fdea75`): `ProjectFortress/compiler_tests/ExitOutOfAtomicCompiled.fss`, `.test`, `ExitOutOfAtomicCompiledLink.test`, the deleted `XXXExitOutOfAtomicCompiled.fss` and `.test`, `ProjectFortress/tests/ExitOutOfAtomicWalk.fss`, `XXXExitOutOfTryAtomicWalk.fss`, the deleted `XXXExitOutOfAtomicWalk.fss`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/tasks/FortressTaskRunner.java`, `ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java`, and this folder. All but `BaseTask.java` are under the paths where neither stage can move; `BaseTask.java` is the compiled runtime, which runs only inside a compiled program's tasks, and neither stage runs a program: both run the checker over the interpreter's library.
@@ -190,7 +190,7 @@ Each under walk at `FORTRESS_THREADS=1`, the old code through `/home/user/fortre
 ## Sentences made false
 
 - The specification: none. `grep -rn '~1039' Specification --include=*.tex` prints nothing; `grep -rn '1039\|1041' Specification --include=*.tex` prints nothing; no Appendix I effect, `\revision` or `\note{}` of `atomic.tex`, `label.tex` or `transactions.tex` says what either path does with an exit out of an atomic block (`grep -n 'revision\|note{' Specification/basic/expressions/atomic.tex Specification/basic/expressions/label.tex` prints only `atomic.tex:15`, on modifiers).
-- Outside the specification, for the gather: F-373's "Four limits stand, each with its test: an exit out of an `atomic` block loses the block's writes (row 1039); ..." (`explorations/coordinator/FACTS.md:280`); the skill's "An `exit` out of an `atomic` block loses the block's writes, on both paths (ledger row 1039). Set a flag in the block, and exit after the block." (`.claude/skills/fortress-repo/SKILL.md:126`); review-queue item 561, "Who builds the exit out of an `atomic` block (row 1039)?", whose other way this rung takes (`explorations/coordinator/review-queue.md:1737`).
+- Outside the specification, for the gather: F-373's "Four limits stand, each with its test: an exit out of an `atomic` block loses the block's writes (R-1039); ..." (`explorations/coordinator/FACTS.md:280`); the skill's "An `exit` out of an `atomic` block loses the block's writes, on both paths (ledger R-1039). Set a flag in the block, and exit after the block." (`.claude/skills/fortress-repo/SKILL.md:126`); review-queue item 561, "Who builds the exit out of an `atomic` block (R-1039)?", whose other way this rung takes (`explorations/coordinator/review-queue.md:1737`).
 
 ## Points to report reached
 
@@ -198,7 +198,7 @@ Each under walk at `FORTRESS_THREADS=1`, the old code through `/home/user/fortre
 2. The two expected failures promoted, and the nested case, each failing on the base and passing after, at one thread and at four: above, "The tests". Reversible.
 3. The four-thread atomic runs on the final tree: 72 of 72 `PASS` on `eb2f652487`. Reversible.
 4. Walk's suite: no test failed after the change (879 tests, 0 failures, `ant testSystem` on `eb2f652487`). Reversible.
-5. The files edited, for STAGE_BLIND: `ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java` and `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/tasks/FortressTaskRunner.java`, the two the section names, and the tests. No file beyond those named; one test beyond the section's, `tests/XXXExitOutOfTryAtomicWalk.fss`, the home of row 1110. Reversible.
+5. The files edited, for STAGE_BLIND: `ProjectFortress/src/com/sun/fortress/runtimeSystem/BaseTask.java` and `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/tasks/FortressTaskRunner.java`, the two the section names, and the tests. No file beyond those named; one test beyond the section's, `tests/XXXExitOutOfTryAtomicWalk.fss`, the home of R-1110. Reversible.
 
 No step taken that cannot be undone or that acts against a decision on record.
 
@@ -210,14 +210,14 @@ No step taken that cannot be undone or that acts against a decision on record.
 4. The compiled exit's commit also calls `recordEndTransaction`, as `endTransaction` does, so the retry count that sets the back-off starts again after a block that committed. Way not taken: leave it, as the exception path does. Evidence: `BaseTask.java:210-221`; it changes only the statistics and the back-off.
 5. A contended case in both tests, 1000 parallel exits out of a block that increments one counter, beside the section's nested case: it shows a failed commit run again. Way not taken: the nested case alone, which never aborts. Evidence: the retry counts; `tests-writing.md` asks a longer range than 16 under walk for parallelism.
 6. The nested case seen failing on the base by one-run variants with the earlier assertions deleted, since the libraries' `assert` stops at the first failure (`Library/FortressLibrary.fss:308-319`, `Library/CompilerLibrary.fss:102-105`). Way not taken: reorder the assertions, which changes the expected failure the section quotes.
-7. Walk's exit out of `tryatomic` is recorded, not repaired: an `XXX` test and row 1110. Way not taken: a rethrow in `Evaluator.forTryAtomicExpr`, a file the section does not name and that rung W edits. Evidence: the probe above; `Evaluator.java:229-231`.
+7. Walk's exit out of `tryatomic` is recorded, not repaired: an `XXX` test and R-1110. Way not taken: a rethrow in `Evaluator.forTryAtomicExpr`, a file the section does not name and that rung W edits. Evidence: the probe above; `Evaluator.java:229-231`.
 8. The rung's ladder subset is the 8 ladder programs that hold an `atomic` block. Way not taken: the label programs of the ladder's corpus (`objectCC_label`, `LabelTest`, `exitType`, `labelExit`), whose first errors name a label, the checker or a missing name, none what this rung touched.
 9. No decision of the curator names the mechanism; the rung builds fork A1's default (`explorations/coordinator/CLIMB-BATCH-35.md:452`).
 
 ## Defects and their homes
 
-- Row 1039, an exit out of an atomic block loses the block's writes, on both paths: home 1, repaired; `tests/ExitOutOfAtomicWalk.fss` and `compiler_tests/ExitOutOfAtomicCompiled` assert it. The row closes.
-- Row 1110, under walk an exit out of a `tryatomic` block that no `atomic` block encloses never reaches its label: home 2, deferred, the specification settles it (`atomic.tex:46-48`); `tests/XXXExitOutOfTryAtomicWalk.fss`, shown green as an expected failure and red with `atomic` in place of `tryatomic` for one run:
+- R-1039, an exit out of an atomic block loses the block's writes, on both paths: home 1, repaired; `tests/ExitOutOfAtomicWalk.fss` and `compiler_tests/ExitOutOfAtomicCompiled` assert it. The row closes.
+- R-1110, under walk an exit out of a `tryatomic` block that no `atomic` block encloses never reaches its label: home 2, deferred, the specification settles it (`atomic.tex:46-48`); `tests/XXXExitOutOfTryAtomicWalk.fss`, shown green as an expected failure and red with `atomic` in place of `tryatomic` for one run:
 
         echo "Expected failure: the harness reports XXXExitOutOfTryAtomicWalk green, 'Saw expected failure', ..."
         . interpret tmp/rung-exit-out-of-atomic/h-xxx/tests/XXXExitOutOfTryAtomicWalk
@@ -230,8 +230,8 @@ No step taken that cannot be undone or that acts against a decision on record.
         FAILURES!!!
         Tests run: 1,  Failures: 1,  Errors: 0
 
-  Compiled, the program meets row 353's wall.
-- The exit after its label block has completed, inside an atomic block, now commits that block: no defect on its own; a consequence for row 1041, whose question is the curator's (item 562). A note on row 1041 records it.
+  Compiled, the program meets R-353's wall.
+- The exit after its label block has completed, inside an atomic block, now commits that block: no defect on its own; a consequence for R-1041, whose question is the curator's (item 562). A note on R-1041 records it.
 
 ## Commands worked out
 

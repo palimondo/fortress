@@ -1,4 +1,4 @@
-(* Row 685: the bounded factory called with an unbounded caller's type parameter, as array1 calls vector. *)
+(* R-685: the bounded factory called with an unbounded caller's type parameter, as array1 calls vector. *)
 component FactoryUnboundedCaller
 export Executable
 trait R[\T extends R[\T\]\] end

@@ -3,7 +3,7 @@
 problem: with the operators admitted, the export check lists the 157 top-level operator declarations of the twelve apis as missing, through the span key that the index also files each one under, and behind them 9 headers differ between api and component (`explorations/reviews/phase3-exit/zero-audit.md:88-116`); the planner's check alone lists exactly the 9 (`explorations/coordinator/CLIMB-BATCH-22c.md:334-336`)
 spec: a component provides declarations "that \emph{satisfies} every top-level declaration in any API that it exports" (`Specification/basic/components/source-code.tex:312-314`), with no exception for operators (no line of "Export Statements", `:288-434`, names one); a top-level function declaration is satisfied by declarations "the union of whose parameter types is the parameter type of the exported declaration, and each of whose return types is a subtype of the return type of the exported declaration" (`:355-360`)
 precedent: the overloading check's admission of every operator, `isCheckedName` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:770-773`, read at `:270`, `:396`, `:405`); for the headers, the component's `getter bounds():CompactFullRange[\ZZ32\] = sized1Range(b0,s0)` (`Library/FortressLibrary.fss:2355`), the team's api `opr BIG //[\T\](g: Generator[\T\]): String` (`Library/FortressLibrary.fsi:2142`) and `import CovariantCollection.{AnyCovColl}` (`Library/IntMap.fsi:13`, `Library/PrefixSet.fsi:33`)
-deviation: an operator is matched at its api declaration's own header, as every named function already was, where the text accepts a component declaration whose return type is a subtype (`Specification/basic/components/source-code.tex:355-360`; the check's `existsMatching`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:431-437`; row 834)
+deviation: an operator is matched at its api declaration's own header, as every named function already was, where the text accepts a component declaration whose return type is a subtype (`Specification/basic/components/source-code.tex:355-360`; the check's `existsMatching`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:431-437`; R-834)
 deviation: the speed pass restates `coverOverloading`'s cover test in the export check, since the brief leaves `OverloadingChecker.scala` untouched (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:608-621` against `OverloadingChecker.scala:843-867`)
 deviation: the index's second key stays for its other readers, and the check reads past it (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/IndexBuilder.scala:444-446`)
 historical: `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala` (first edit `:275`), `Library/FortressLibrary.fsi` (`:2128`), `Library/FortressLibrary.fss` (`:4164`), `Library/List.fsi` (`:14`)
@@ -12,7 +12,7 @@ The branch is `wip/rung-export-operators`: the change with its two tests at `504
 
 ## 1. What changed and why
 
-**The export check.** Its loop over an api's functions admitted a name only by `isDeclaredName` (`ExportChecker.scala:274-275` at `c3c22817c`, the team's, 2012). That function takes an operator only when its name is a word of capitals, so no symbolic operator's header was ever compared (row 782). Admitting every operator is not enough on its own. `IndexBuilder.buildFunction` files each function twice: under its name, and under an unambiguous name made from its span (`IndexBuilder.scala:444-446`, the team's). An operator's span key is an `Op` that `isCheckedName` admits, and no component holds it, so every operator would be listed missing (the zero audit's shadow (a): 157 such entries). The loop now reads
+**The export check.** Its loop over an api's functions admitted a name only by `isDeclaredName` (`ExportChecker.scala:274-275` at `c3c22817c`, the team's, 2012). That function takes an operator only when its name is a word of capitals, so no symbolic operator's header was ever compared (R-782). Admitting every operator is not enough on its own. `IndexBuilder.buildFunction` files each function twice: under its name, and under an unambiguous name made from its span (`IndexBuilder.scala:444-446`, the team's). An operator's span key is an `Op` that `isCheckedName` admits, and no component holds it, so every operator would be listed missing (the zero audit's shadow (a): 157 such entries). The loop now reads
 
     if overloadingChecker.isCheckedName(f) && isDeclarationName(fnsInAPI, f) ) {
 
@@ -28,7 +28,7 @@ The branch is `wip/rung-export-operators`: the change with its two tests at `504
 ## 2. The tests: their failure on the base and their pass
 
 Two compiled tests in `ProjectFortress/compiler_tests/`, each an api with its component:
-- **`XXXExportOperatorHeader`.** The api declares `trait A`, `object B extends A` and `opr #(a: String, b: String): A`. The component declares the same types and `opr #(a: String, b: String): B = B`. The `.test` file: `compile`, `compile_err_contains=does not define all declarations`. The test asserts the text's answer, that a narrower return satisfies (`source-code.tex:355-360`), and it records the check's refusal at the api's header (row 834). Before the change, the check never compared it.
+- **`XXXExportOperatorHeader`.** The api declares `trait A`, `object B extends A` and `opr #(a: String, b: String): A`. The component declares the same types and `opr #(a: String, b: String): B = B`. The `.test` file: `compile`, `compile_err_contains=does not define all declarations`. The test asserts the text's answer, that a narrower return satisfies (`source-code.tex:355-360`), and it records the check's refusal at the api's header (R-834). Before the change, the check never compared it.
 - **`ExportOperatorMatch`**, a guard of the double key. The api declares `opr #(a: String, b: String): String`. The component declares the same, `= a || b`, and its `run()` asserts that `"x" # "y"` is `"xy"`. The `.test` file: `link`, `run`, `run_out_contains=PASS`.
 
 The failing run, on the base's code (the worktree seeded from the base build, before my edit was built; 2026-10-29T23:11:46Z):
@@ -96,7 +96,7 @@ The ways for the speed pass are in section 5.2.
 
 The text asks that every top-level declaration of an exported api be satisfied (`source-code.tex:312-314`), and "Export Statements" names no exception for operators anywhere (`:288-434`). So reading them is the text's rule, and P-155, read to cover the export check (the batch record's question 2, answered option 1), decides it.
 
-On the return type, the text and the check disagree. A top-level function declaration "is satisfied by a set of ... declarations ... each of whose return types is a subtype of the return type of the exported declaration" (`:355-360`), and a method likewise (`:399-404`). The check asks for the api's own header, return type included (`existsMatching`, `ExportChecker.scala:431-437`, the team's). It has done so for every named function, and now does so for operators too. No decision says which side holds: this is question 4, whose default is the check's rule, with row 834 `CONTESTED`. The 9 lines satisfy both rules, so the library depends on neither. There is no edit of the text in this batch.
+On the return type, the text and the check disagree. A top-level function declaration "is satisfied by a set of ... declarations ... each of whose return types is a subtype of the return type of the exported declaration" (`:355-360`), and a method likewise (`:399-404`). The check asks for the api's own header, return type included (`existsMatching`, `ExportChecker.scala:431-437`, the team's). It has done so for every named function, and now does so for operators too. No decision says which side holds: this is question 4, whose default is the check's rule, with R-834 `CONTESTED`. The 9 lines satisfy both rules, so the library depends on neither. There is no edit of the text in this batch.
 
 ## 5. The stages
 
@@ -243,7 +243,7 @@ None of the 23 is among the gate's 85, so I ran the same compiles on the old cod
     same   testTest1.fss   typecheck | Component testTest1 exports API Executable
     same   IntMapTest.fss  disambiguate | ImmutableArray is undefined.
 
-No phase moved. The 20 files that import `List` keep their phase but change their first error. `List`'s api now imports `CovariantCollection`, whose api names `ImmutableArray`, `Array`, `MonoidReduction` and `Comprehension`, all of which the compiler's prelude lacks. So `ListTest` reports 11 errors where it reported 6 (row 71's mechanism; its rewrite is in `record.md`). The other three files are unchanged.
+No phase moved. The 20 files that import `List` keep their phase but change their first error. `List`'s api now imports `CovariantCollection`, whose api names `ImmutableArray`, `Array`, `MonoidReduction` and `Comprehension`, all of which the compiler's prelude lacks. So `ListTest` reports 11 errors where it reported 6 (R-71's mechanism; its rewrite is in `record.md`). The other three files are unchanged.
 
 The demos: the brief gives them to the gather, on the merged tree. MicroGPT: not asked.
 
@@ -269,10 +269,10 @@ No sentence of the text states the old headers (`grep -rn 'BIG ||\|CompactFull' 
 In the record and the code, for the gather:
 - F-287: "and the export check reads none of them" and "The check skips every symbolic name" (`explorations/coordinator/FACTS.md:122`). Its "9 differ" holds of the base only.
 - F-282: "it skips every top-level operator (F-287)" (`FACTS.md:119`).
-- F-281: "the export check still reads `isDeclaredName`, so it skips every top-level operator and hides 9 differences between the api and its component (row 782; F-287)" (`FACTS.md:118`).
+- F-281: "the export check still reads `isDeclaredName`, so it skips every top-level operator and hides 9 differences between the api and its component (R-782; F-287)" (`FACTS.md:118`).
 - P-155 (`explorations/coordinator/POSITIONS.md:66`): "The team's overloading check, and its export check, ... read an operator only if its name is a word of capitals" describes the team's checks and stays true of them. Its "Both checks must read them" is now built for both.
-- Rows 782 and 827, which close.
-- Row 71's notes, "The refusals (six errors ...) are raised inside `Library/List.fsi` itself: `ZeroIndexed` first (`:67`) ...". These are now false in their count, their first error and their lines (the rewrite is in `record.md`).
+- R-782 and R-827, which close.
+- R-71's notes, "The refusals (six errors ...) are raised inside `Library/List.fsi` itself: `ZeroIndexed` first (`:67`) ...". These are now false in their count, their first error and their lines (the rewrite is in `record.md`).
 - The comment in `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala:768-769`, "the export check reads isDeclaredName itself", in a file the brief leaves untouched.
 
 ## 9. Decisions
@@ -288,15 +288,15 @@ In the record and the code, for the gather:
 4. **`testQuick` once, on the final code**, after the pass, and not also on `5046b1619`. The skill's `tests-running.md` asks for one run after the last edit of code. The pass changed which tests the cover test runs but no answer (the audit), and the change's own tests ran on both code states (section 2).
 5. **The `pass` run as the post-edit count**, with no second run of the count stage on the same code (the skill: no repeat without a change of code).
 6. **The ladder subset compared with the old code**, run beside it. None of its files is in the landed `ladder.tsv`, and the baseline's `ladder.tsv` dates from 2026-09-19, with landings since: its first errors ('LexicographicOrder is undefined.') already differ from the base's ('ZeroIndexed is undefined.').
-7. **Row 71 rewritten whole** rather than given a note: its notes' error count, first error and lines are false after the change.
-8. **row 834's "found by"** is "climb batch 22c's planner", who raised question 4. Its reproducer is this rung's `XXXExportOperatorHeader`, as the brief gives it.
+7. **R-71 rewritten whole** rather than given a note: its notes' error count, first error and lines are false after the change.
+8. **R-834's "found by"** is "climb batch 22c's planner", who raised question 4. Its reproducer is this rung's `XXXExportOperatorHeader`, as the brief gives it.
 
 ## 10. Defects, each with its home
 
-- **Row 782, the skip and the double key.** Home 1: my change repairs it. `XXXExportOperatorHeader` shows that an operator's header is now compared, and `ExportOperatorMatch` that it is compared only under its declared name. The gather closes the row with `5046b1619`, its test `XXXExportOperatorHeader`.
-- **Row 827, the 9 headers.** Home 1: the library lines. Its test is the distance stage (section 5.3). The gather closes it with `5046b1619`.
-- **row 834, the check's header against the text's subtype rule.** Home 3: the conflict is open (question 4). `XXXExportOperatorHeader` asserts today's refusal and turns red when a narrower return is accepted. The row is in `record.md`.
-- **Row 71's errors moved.** Not a new defect: this is its gap as it stands now, written as the row's rewrite in `record.md`.
+- **R-782, the skip and the double key.** Home 1: my change repairs it. `XXXExportOperatorHeader` shows that an operator's header is now compared, and `ExportOperatorMatch` that it is compared only under its declared name. The gather closes the row with `5046b1619`, its test `XXXExportOperatorHeader`.
+- **R-827, the 9 headers.** Home 1: the library lines. Its test is the distance stage (section 5.3). The gather closes it with `5046b1619`.
+- **R-834, the check's header against the text's subtype rule.** Home 3: the conflict is open (question 4). `XXXExportOperatorHeader` asserts today's refusal and turns red when a narrower return is accepted. The row is in `record.md`.
+- **R-71's errors moved.** Not a new defect: this is its gap as it stands now, written as the row's rewrite in `record.md`.
 
 ## 11. Points to report
 
@@ -312,7 +312,7 @@ In the record and the code, for the gather:
 
   Part IV renders both apis (`Specification/library/default-libraries.tex:27`, `optional-libraries.tex:24`); no sentence needs an edit.
 - **Walk values that move, and test verdicts that change**: no walk test's verdict changed (683 and 130, no failure). No compiled test's verdict changed beyond my two new tests (1,318, 86 and 263, no failure). I did not compare walk's outputs run by run, since the brief does not ask it.
-- **The new row 834, and rows 782's and 827's closes**: in `record.md`.
+- **The new R-834, and R-782's and 827's closes**: in `record.md`.
 - **Every sentence made false**: section 8.
 - **A file edited beyond those named**: the speed pass edits `ExportChecker.scala` beyond the loop's admission and `isDeclarationName`, in the loop's two calls (`:278-282`) and the new `uncoveredDeclarations` (`:608-621`). No other file is edited beyond those named, and `IndexBuilder.scala` is not edited.
 - **The ladder subset**: no phase moved, and 20 first errors moved through `List`'s new import (section 6).
@@ -346,4 +346,4 @@ No other test file, api or component declares the two test names, in `ProjectFor
 
 ## 15. Questions for the curator
 
-None new. Question 4 (a narrower return type in the component) stays open as row 834, built at its default, the check's rule.
+None new. Question 4 (a narrower return type in the component) stays open as R-834, built at its default, the check's rule.

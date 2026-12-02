@@ -12,7 +12,7 @@ Ground: the judge's reasoning only. Elsewhere: no.
 **P-12**, walk runs the checker. At issue: "walk runs the checker on its programs"
 Reports: "walk has no case for `CoercionInvocation` …; and F-290's 624 errors stand between the checker and the components walk's programs import" (tenet 9).
 Plain: Bigger than stated: Scala checker on under walk, inserted coercions read, components cleared; unmeasured.
-Ground: code reading (`StaticChecker.java:228-229`), F-290. Elsewhere: F-9, row 833 (0d2206c5f); the entry: no.
+Ground: code reading (`StaticChecker.java:228-229`), F-290. Elsewhere: F-9, R-833 (0d2206c5f); the entry: no.
 
 **P-17**, unboxed doubles. At issue: "cannot box its numbers"
 Reports: "they do not cite `objects.tex:38` or `binary.tex:76-82`, which are the [language] grounds" (tenet 7).
@@ -59,7 +59,7 @@ Ground: the judge's reasoning; his caution of 2026-10-26 07:30:36. Old reader: s
 **P-37** (c), the premise. At issue: "the compiled path reads the interpreter's library with it"
 Reports: "the premise is unmeasured, not refuted … F-34 and [the phase 3 exit judgement's] two phase-4 zeros are now the answer, and the entry should carry it" (tenet 3).
 Plain: The library is shown to check, not to run, compiled.
-Ground: F-34 (52 refusals); his doubt of 2026-09-20 15:18:35. Elsewhere: F-34, F-291, rows 339, 832 (0d2206c5f); the entry: no.
+Ground: F-34 (52 refusals); his doubt of 2026-09-20 15:18:35. Elsewhere: F-34, F-291, R-339, R-832 (0d2206c5f); the entry: no.
 
 **P-37** (d), three files. At issue: "`CompilerLibrary`, `CompilerBuiltin` and `CompilerAlgebra`"
 Reports: "names three files, so that `CompilerSystem` falls outside its letter" (trap key, scenario 4).
@@ -76,7 +76,7 @@ Ground: `types-vals-vars.tex:136`, `:215-216` against `types.tick:232-238`; his 
 **P-42** (b), the departure. At issue: "which ends the departure"
 Reports: "the switch-over ends nothing by itself; `Shell.java:372` does, and no step named it (F-289, 685 errors under the command's setting)" (§4).
 Plain: False: one line holds `Object` (Steele's 2012 setting for one path); no plan step flips it. `()` and tuple-typed dotted methods fail under either bound too.
-Ground: `Shell.java:371-386`; Steele's 91e71e62e, c61723f61, afb02f41d (2012-05-28 to 30). Elsewhere: F-289, F-291, rows 412, 339, 832 (0d2206c5f); rung B of climb batch 22c. The claim also stands in the specification's callout (`trait-parameters.tex:62-65`) and the skill's `compiler.md`.
+Ground: `Shell.java:371-386`; Steele's 91e71e62e, c61723f61, afb02f41d (2012-05-28 to 30). Elsewhere: F-289, F-291, R-412, R-339, R-832 (0d2206c5f); rung B of climb batch 22c. The claim also stands in the specification's callout (`trait-parameters.tex:62-65`) and the skill's `compiler.md`.
 
 **P-42** (c), grounds missing. At issue: "The specification states the bound `Any`"
 Reports: "(1) cite POPL 2019, the [Working Draft's] instantiation sentence and the library's practice as the grounds" (§7).
@@ -167,9 +167,9 @@ Reports: "a library draft whose first commit in git is the root snapshot `5a6840
 Plain: "Later" cannot be shown for this draft. Ground: git. Elsewhere: no.
 
 **P-155**, symbolic operators. At issue: "checks the overloads of symbolic operators"
-Reports: "Row 782: the export check reads top-level symbolic operators (P-155 read to cover the export check …)" (§5, rung 2).
+Reports: "R-782: the export check reads top-level symbolic operators (P-155 read to cover the export check …)" (§5, rung 2).
 Plain: The entry speaks of the overloading check; the batch reads it as covering the export check. His yes is open.
-Ground: dialogue §6; row 782. Elsewhere: BOOT.md ask 1; climb batch 22c, question 2; F-287.
+Ground: dialogue §6; R-782. Elsewhere: BOOT.md ask 1; climb batch 22c, question 2; F-287.
 
 **P-156**, `Index`. Why P-42's example is stale (P-42 (d)).
 
@@ -183,4 +183,4 @@ Ground: `Specification/basic/components/source-code.tex:372-385`; the team's che
 **P-158** (b), the date. At issue: "export check of 2012 enforces it"
 Reports: "the count is Sukyoung Ryu's, `ac0d41de0`, 2009-05-08; `5a68404fd` and `a9c625b1e` of 2012 are parentless snapshots" (rewrite note, "Still owed").
 Plain: False date: the member count is of 2009-03-10.
-Ground: commit edb516dba (sukyoungryu). Elsewhere: row 816 (60aaeb6bb); the entry: no.
+Ground: commit edb516dba (sukyoungryu). Elsewhere: R-816 (60aaeb6bb); the entry: no.

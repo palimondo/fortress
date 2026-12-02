@@ -17,8 +17,8 @@ v
 m ← 3 3⍴4 1 6 5 2 9 7 8 3 ⍝ a 3×3 matrix
 m
 ]BOXING 7
-m[1;1]  ⍝ Row 1, col 1
-m[1;]   ⍝ Row 1
+m[1;1]  ⍝ R-1, col 1
+m[1;]   ⍝ R-1
 m[;1]   ⍝ Col 1
 ⎕←'@@CELL 7'
 m[⊂1 1] ⍝ Centre
@@ -33,11 +33,11 @@ m[1;1] ⍝ Note the returned enclosure.
 ⎕←'@@CELL 11'
 ⎕ ← m ← 3 3⍴(1 2 3)(3 2 1)(4 5 6)(5 3 1)(5 6 8)(7 1 2)(4 3 9)(3 7 6)(4 5 1)
 ⎕←'@@CELL 12'
-1⌷m       ⍝ Row 1
+1⌷m       ⍝ R-1
 ⎕←'@@CELL 13'
 1 1⌷m     ⍝ Cell 1 1
 ⎕←'@@CELL 14'
-(⊂1 2)⌷m  ⍝ Rows 1 and 2
+(⊂1 2)⌷m  ⍝ R-1 and R-2
 ⎕←'@@CELL 15'
 2⌷[1]m
 ⎕←'@@CELL 16'
@@ -51,7 +51,7 @@ n[(0 0)(1 1)(2 2)] ⍝ Three points along the main diagonal
 ⎕←'@@CELL 20'
 1 1⌷n ⍝ Centre
 ⎕←'@@CELL 21'
-(⊂1 1)⌷n ⍝ Repeat row 1
+(⊂1 1)⌷n ⍝ Repeat R-1
 ⎕←'@@CELL 22'
 I←⌷⍨∘⊃⍨⍤0 99 ⍝ Sane indexing
 ⎕←'@@CELL 23'

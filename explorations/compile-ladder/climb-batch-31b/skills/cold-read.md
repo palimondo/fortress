@@ -19,12 +19,12 @@ Output: none. Exit status 0. No lint hits.
 - "Traits and objects" (lines 32, 34, 44, 70).
   - `override` widens. To replace an inherited method at its own parameter types, I declare it again without `override`. The checker refuses this redeclaration when an object reaches a generic self-typed trait's method along two paths. The text gives no way around it.
   - The checker stops looking for a cover at the same limits as walk. The text does not say what the checker does at those limits.
-  - Row 1051. If a type extends `StandardTotalOrder` and must run compiled, I give it its own `MIN` and `MAX`. The text does not say whether the type meets the interpreter's library's shape before the switch-over.
-  - Comparing tuples longer than three falls back to `SEQV` (row 923). This is unsettled, so I do not assert it in a plain test.
+  - R-1051. If a type extends `StandardTotalOrder` and must run compiled, I give it its own `MIN` and `MAX`. The text does not say whether the type meets the interpreter's library's shape before the switch-over.
+  - Comparing tuples longer than three falls back to `SEQV` (R-923). This is unsettled, so I do not assert it in a plain test.
 - "Static parameters, `where` clauses and sizes" (line 91). A call of `reflect` runs only under walk, also after the switch-over. I write no compiled call of it.
 - "Numbers" (lines 95, 97, 99, 118).
   - I never extend a number type in a program. I declare my own number type below `Number`.
-  - Walk refuses `object Mine extends ZZ32` at load. On the compiled path, the checker accepts it and the class dies at load (rows 1003, 866).
+  - Walk refuses `object Mine extends ZZ32` at load. On the compiled path, the checker accepts it and the class dies at load (R-1003, R-866).
   - `Int`, `Long`, `Float`, `BigNum` and `UnsignedLong` do not exist. An arm at one of them catches every value. I replace each one with a revived type. "In that order" can mean the matching of names or the order of the arms (flag R9).
   - The prelude's numeral design is no longer a limit that ends at the switch-over.
   - Line 118 lost only a sentence that moved to line 95. Nothing changes for me there.
@@ -39,19 +39,19 @@ Output: none. Exit status 0. No lint hits.
     - For an object's method overloaded at a pair and at another type, I use two method names.
     - For an object whose only value parameter is a pair, I add a second value parameter. Which kind of parameter is unclear (flag C2).
     - For a generic operator applied to a pair, the text gives no way around it.
-  - A block that ends in a numeral and is bound to an untyped variable keeps the numeral's own type. I declare the variable's type. The old item on function bodies (rows 1014, 1030) is gone, so I no longer guard those cases.
+  - A block that ends in a numeral and is bound to an untyped variable keeps the numeral's own type. I declare the variable's type. The old item on function bodies (R-1014, R-1030) is gone, so I no longer guard those cases.
 
 ### interpreter.md
 
 - "What walk checks" (lines 80-84).
-  - Row 1044 now applies to every number type except `QQ`.
+  - R-1044 now applies to every number type except `QQ`.
   - Walk refuses a valid Return Type Rule pair over a program's own trait that comprises one object. This item cites no row.
-  - Walk refuses a generic result tuple that holds the type parameter (row 1058).
-  - Walk loads `f(x: Number): ZZ32` beside `f(x: ZZ64): String`, which the checker refuses (row 697).
-  - For generic dotted methods of one name with different numbers of parameters, I use two names (row 1057).
+  - Walk refuses a generic result tuple that holds the type parameter (R-1058).
+  - Walk loads `f(x: Number): ZZ32` beside `f(x: ZZ64): String`, which the checker refuses (R-697).
+  - For generic dotted methods of one name with different numbers of parameters, I use two names (R-1057).
 - "Natives" (lines 124-147).
   - `self` is carried only for the types in the one list that remains. The number types' own methods carry `self` directly, with no objects such as `Int` between.
-  - A program's object that extends `JavaBufferedWriter` fails at the call (row 928). I extend `WriteStream` instead, but the skill never says what that is.
+  - A program's object that extends `JavaBufferedWriter` fails at the call (R-928). I extend `WriteStream` instead, but the skill never says what that is.
   - The overflow example is now `ZZ32.overflow()` in `ZZ32.java`.
 
 ### library.md
@@ -62,7 +62,7 @@ Output: none. Exit status 0. No lint hits.
 
 - compiler.md:107: "Read a `VerifyError` at a tuple parameter with this in mind" names no step. The "still" in "Three tuple forms still fail" is history (flag C1).
 - revival-changes.md:95: "The record calls this design route A, and still calls the number types 'the tower'" is kept. It stops a worker from misreading the record's words. It is not repair history.
-- No other changed passage holds repair history. The removals, such as "row 923 holds the question", the file-and-line citation at line 44 and the `Float` object, take out detail that is no longer true.
+- No other changed passage holds repair history. The removals, such as "R-923 holds the question", the file-and-line citation at line 44 and the `Float` object, take out detail that is no longer true.
 
 ## 3. The flags
 
@@ -80,11 +80,11 @@ Output: none. Exit status 0. No lint hits.
 - Confidence: low.
 - Fix: restate. "Declare the trait `excludes { Number }`, or, where the trait itself extends `Number`, `excludes { HasRank }`, the trait that arrays extend."
 
-**R3. Line 32.** "The checker refuses such a redeclaration where an object reaches the method of a generic self-typed trait along two paths (row 1037)."
+**R3. Line 32.** "The checker refuses such a redeclaration where an object reaches the method of a generic self-typed trait along two paths (R-1037)."
 - Kind: a gotcha the passage leaves out.
 - Problem: A worker who follows the sentence before it ("declare it again without `override`") can hit this refusal. Nothing here gives a way around it or says what "along two paths" means. "Self-typed" is defined only four lines below. `compiler.md`, "The checker's gaps", gives the form and the test rule, but this sentence does not point there.
 - Confidence: low.
-- Fix: restate. "The checker refuses such a redeclaration where an object inherits the method of a generic self-typed trait both from that trait and from a trait below it that declares the method again (row 1037; `compiler.md`, "The checker's gaps", says how to test it)."
+- Fix: restate. "The checker refuses such a redeclaration where an object inherits the method of a generic self-typed trait both from that trait and from a trait below it that declares the method again (R-1037; `compiler.md`, "The checker's gaps", says how to test it)."
 
 **R4. Line 34.** "Walk and the checker stop the search for a cover at the same limits, which `interpreter.md`, "What walk checks", gives."
 - Kind: a sentence that reads two ways.
@@ -100,7 +100,7 @@ Output: none. Exit status 0. No lint hits.
 
 **R6. Line 91.** "Such a call runs only under walk, also after the switch-over."
 - Kind: a gotcha the passage leaves out.
-- Problem: The edit removed the sentence that said what a compiled call does before the switch-over. A worker writing a compiled `XXX` test of `reflect` today cannot tell which failure to expect: a link failure, or the JVM verification failure that the next sentences describe (row 307).
+- Problem: The edit removed the sentence that said what a compiled call does before the switch-over. A worker writing a compiled `XXX` test of `reflect` today cannot tell which failure to expect: a link failure, or the JVM verification failure that the next sentences describe (R-307).
 - Confidence: low.
 - Fix: restate. "Such a call runs only under walk, also after the switch-over. Until the switch-over, a compiled call of `reflect` fails with <the failure>; after it, the call fails the JVM's verification." The writer fills in the failure.
 
@@ -110,7 +110,7 @@ Output: none. Exit status 0. No lint hits.
 - Confidence: medium.
 - Fix: restate. "In the interpreter's library, seven are value objects (P-178): ... Do not extend a number type in a program: declare your own number type below `Number` (P-160)." Then add one sentence saying what each path does with a type that extends `QQ`.
 
-**R8. Line 97.** "As a type, each is undefined: 'Float is undefined.' As a `typecase` arm, each takes every value, without a message (row 959)."
+**R8. Line 97.** "As a type, each is undefined: 'Float is undefined.' As a `typecase` arm, each takes every value, without a message (R-959)."
 - Kind: a claim that a worker could not check.
 - Problem: Neither sentence names a path. A worker writing a walk test or a compiled test cannot tell which path prints 'Float is undefined.', or on which path an arm at `Int` takes every value.
 - Confidence: medium.
@@ -130,33 +130,33 @@ Output: none. Exit status 0. No lint hits.
 - Confidence: medium.
 - Fix: restate. "A parameter of a declared tuple type is one JVM parameter for each element (F-378). So a method descriptor in a `VerifyError` lists one parameter for each element of a tuple parameter. Count the elements when you match the descriptor to the Fortress declaration. These three tuple forms fail:" If no such step is meant, delete the second sentence and "still".
 
-**C2. Line 109.** "an object whose one value parameter is a pair dies in its constructor with `ClassCastException` (ledger row 1055). Give the object a second value parameter;"
+**C2. Line 109.** "an object whose one value parameter is a pair dies in its constructor with `ClassCastException` (ledger R-1055). Give the object a second value parameter;"
 - Kind: a sentence that reads two ways.
 - Problem: A worker cannot tell which fix is meant. One reading is to split the pair into its two elements as two value parameters. The other is to add an unused parameter beside the pair.
 - Confidence: medium.
 - Fix: restate with the meant form. For example: "Give the pair's elements as two value parameters, as `object P(a: ZZ32, b: ZZ32)` in place of `object P(p: (ZZ32, ZZ32))`." Or: "Add a second value parameter beside the pair, of any type."
 
-**C3. Line 110.** "a generic operator over a type parameter, applied to a pair, dies at the call with `NoSuchMethodError` (ledger row 1056)."
+**C3. Line 110.** "a generic operator over a type parameter, applied to a pair, dies at the call with `NoSuchMethodError` (ledger R-1056)."
 - Kind: a gotcha the passage leaves out.
 - Problem: Its two siblings each give a way around. This item gives none, so a worker whose code needs the form has no instruction. "Applied to a pair" also does not say whether one operand is a pair, or whether the type parameter is fixed at a pair type.
 - Confidence: medium.
-- Fix: restate with an example and a way around. For example: "a generic operator, as `opr ⊕[\T\](a: T, b: T)`, applied to pairs, as `(1, 2) ⊕ (3, 4)`, dies at the call with `NoSuchMethodError` (ledger row 1056). <The way around>."
+- Fix: restate with an example and a way around. For example: "a generic operator, as `opr ⊕[\T\](a: T, b: T)`, applied to pairs, as `(1, 2) ⊕ (3, 4)`, dies at the call with `NoSuchMethodError` (ledger R-1056). <The way around>."
 
-**C4. Line 117.** "A block that ends in a numeral after a local declaration, bound to a variable without a declared type, keeps the numeral's own type. A later conversion of the variable dies at run time, with `NoClassDefFoundError: fortress/CompilerBuiltin$v` (ledger row 1060)."
+**C4. Line 117.** "A block that ends in a numeral after a local declaration, bound to a variable without a declared type, keeps the numeral's own type. A later conversion of the variable dies at run time, with `NoClassDefFoundError: fortress/CompilerBuiltin$v` (ledger R-1060)."
 - Kind: a sentence that reads two ways.
 - Problem: "Bound to a variable without a declared type" can attach to the local declaration or to the block. "A later conversion" does not say which uses convert: a typed binding, a call's argument, or an operator. So a worker cannot tell which programs are at risk, or where to put the type.
 - Confidence: medium.
-- Fix: restate. "Where a block ends in a numeral after a local declaration, and the block's value is bound to a variable without a declared type, the variable keeps the numeral's own type. A later use that converts the variable, as <the uses>, dies at run time, with `NoClassDefFoundError: fortress/CompilerBuiltin$v` (ledger row 1060). Declare the variable's type."
+- Fix: restate. "Where a block ends in a numeral after a local declaration, and the block's value is bound to a variable without a declared type, the variable keeps the numeral's own type. A later use that converts the variable, as <the uses>, dies at run time, with `NoClassDefFoundError: fortress/CompilerBuiltin$v` (ledger R-1060). Declare the variable's type."
 
 ### interpreter.md
 
 **I1. Line 81.** "So it refuses a valid pair over a program's own trait that comprises one object, as `pickFirst[\T extends Number\](a: T, b: T): T` beside `pickFirst(a: Mine, b: Mine): Mine`, where `Mine` extends `Number` and comprises one object."
 - Kind: a claim that a worker could not check.
-- Problem: Every other departure in this list cites a ledger row, and the edit removed this item's row 550. `revival-changes.md` line 7 uses a row to mark an unsettled behaviour. Without one, a worker cannot tell whether the record holds this defect. It may assert walk's refusal in a plain test, or search the ledger and write a duplicate row.
+- Problem: Every other departure in this list cites a ledger row, and the edit removed this item's R-550. `revival-changes.md` line 7 uses a row to mark an unsettled behaviour. Without one, a worker cannot tell whether the record holds this defect. It may assert walk's refusal in a plain test, or search the ledger and write a duplicate row.
 - Confidence: medium.
 - Fix: restate with the row that holds the case: "... and comprises one object (ledger row N)." If no row holds it, the writer opens one or says so.
 
-**I2. Line 82.** "It refuses a valid pair where the generic declaration's result is a tuple that holds its type parameter, ... 'fails the Return Type Rule' (ledger row 1058)."
+**I2. Line 82.** "It refuses a valid pair where the generic declaration's result is a tuple that holds its type parameter, ... 'fails the Return Type Rule' (ledger R-1058)."
 - Kind: a gotcha the passage leaves out.
 - Problem: The item gives no form that walk loads. The same section says that a library edit which adds an overload can stop every program at load. A worker adding such a pair to the library meets that stop with no instruction.
 - Confidence: low.
@@ -166,7 +166,7 @@ Output: none. Exit status 0. No lint hits.
 - Kind: a sentence that reads two ways.
 - Problem: "Is an object type" does not say whether that is in one list or in both. In the example, `Number` (a trait) stands against `ZZ64` (an object). "Also an object below the other's type" is a fragment that reads like a second condition. A worker cannot predict which other pairs walk loads.
 - Confidence: medium.
-- Fix: restate, if this is the meaning: "It reads an object type as excluding every other type at the same position, a supertype of the object included. So it loads two declarations whose parameter lists differ only at positions where one of them is an object type: `f(x: Number): ZZ32` beside `f(x: ZZ64): String` loads, which the checker refuses (ledger row 697)."
+- Fix: restate, if this is the meaning: "It reads an object type as excluding every other type at the same position, a supertype of the object included. So it loads two declarations whose parameter lists differ only at positions where one of them is an object type: `f(x: Number): ZZ32` beside `f(x: ZZ64): String` loads, which the checker refuses (ledger R-697)."
 
 **I4. Line 135.** "The binding is in a method of a type that carries no `self`, as a program's own object:"
 - Kind: a sentence that reads two ways.

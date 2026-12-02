@@ -6,32 +6,32 @@
 
 ### 1. The count 1 to 1 and the distance 340 to 253, by class and by rung edit
 
-The landed per-site lists (`explorations/compile-ladder/gate/distance-sites.tsv` at `cec70988b` and at `ec718967a`), read site by site. Each after-site's line was mapped back to the base `9c9e823d5` through a line diff of its library file against `aa07efb31` (whose `Library/` and `ProjectFortress/LibraryBuiltin/` are those of the landing), and both lists were classed with the stage's own `classify.py` at base lines, so that a moved line does not move a site between classes (row 577). Scripts in the scratchpad, `rev10/sites.py` and `rev10/group.py`.
+The landed per-site lists (`explorations/compile-ladder/gate/distance-sites.tsv` at `cec70988b` and at `ec718967a`), read site by site. Each after-site's line was mapped back to the base `9c9e823d5` through a line diff of its library file against `aa07efb31` (whose `Library/` and `ProjectFortress/LibraryBuiltin/` are those of the landing), and both lists were classed with the stage's own `classify.py` at base lines, so that a moved line does not move a site between classes (R-577). Scripts in the scratchpad, `rev10/sites.py` and `rev10/group.py`.
 
-**The count, 1 to 1.** The table is identical to batch 9's (`compile-ladder/climb-batch-10/gate/checker-count.txt`): `FortressLibrary 2`, the `isLeftZero` pair printed twice (row 582, Pavol's), `#crash none`, the shadow matching. No rung declared a move and none occurred.
+**The count, 1 to 1.** The table is identical to batch 9's (`compile-ladder/climb-batch-10/gate/checker-count.txt`): `FortressLibrary 2`, the `isLeftZero` pair printed twice (R-582, Pavol's), `#crash none`, the shadow matching. No rung declared a move and none occurred.
 
 **The distance, 340 to 253: 91 sites gone, 4 new, 32 still erring with a changed message.**
 - By rung edit, on the merged tree:
-  - Rung N: 44 gone, 3 new. Item 20's drop cleared all 18 of row 560's first part (`Writer.fss` 8, `FortressLibrary.fss` 6, `FortressBuiltin.fss` 3, `NativeArray.fss` 1), as the record expected. Its 25 repairs cleared OT 12, NM 7, X1 3, I2 2 and I3 1. `List.fss:150` (row 425's class) is respelled at `:146`, its comprehension's parameter now taking `Any`, one gone and one new. The two other new sites are `assert`'s and `deny`'s `if` without `else` (`FortressLibrary.fss:305`, `:323` on the landed tree), item 36's kind, which appear only on the merged tree, where N's half and C's half of the old `:306` and `:316` errors both cleared (by reading: the old sites erred inside those `if` bodies).
-  - Rung G: 30 gone (OT 13, NM 9, BR 3, MB 3, GF 2), 1 new: row 632's fused arm (`:1315` at the base, `:1332` landed), uncovered by the repair of the arm's call. Its own tree measured the same 340 to 311.
-  - Rung C: 17 gone, none new. Row 563's renaming cleared the four abstract-method sites (`NoReductionPair`'s `generate` and the `+` of `__DefaultVector`, `__DefaultMatrix` and `TransposedMatrix`, D1 4). Row 604's varargs cleared 13: `String.fss`'s seven `assert` and `deny` calls, `Stream`'s `print`/`println` pair (CV 2) and export (X1 1), `List.fss:176`, and the `BIG ||` halves of `:306` and `:316` (BR 2).
+  - Rung N: 44 gone, 3 new. Item 20's drop cleared all 18 of R-560's first part (`Writer.fss` 8, `FortressLibrary.fss` 6, `FortressBuiltin.fss` 3, `NativeArray.fss` 1), as the record expected. Its 25 repairs cleared OT 12, NM 7, X1 3, I2 2 and I3 1. `List.fss:150` (R-425's class) is respelled at `:146`, its comprehension's parameter now taking `Any`, one gone and one new. The two other new sites are `assert`'s and `deny`'s `if` without `else` (`FortressLibrary.fss:305`, `:323` on the landed tree), item 36's kind, which appear only on the merged tree, where N's half and C's half of the old `:306` and `:316` errors both cleared (by reading: the old sites erred inside those `if` bodies).
+  - Rung G: 30 gone (OT 13, NM 9, BR 3, MB 3, GF 2), 1 new: R-632's fused arm (`:1315` at the base, `:1332` landed), uncovered by the repair of the arm's call. Its own tree measured the same 340 to 311.
+  - Rung C: 17 gone, none new. R-563's renaming cleared the four abstract-method sites (`NoReductionPair`'s `generate` and the `+` of `__DefaultVector`, `__DefaultMatrix` and `TransposedMatrix`, D1 4). R-604's varargs cleared 13: `String.fss`'s seven `assert` and `deny` calls, `Stream`'s `print`/`println` pair (CV 2) and export (X1 1), `List.fss:176`, and the `BIG ||` halves of `:306` and `:316` (BR 2).
   - Rung W: none, and none possible; it edited only paths the stages do not read (FACTS, "The checker-count and distance stages read only the compiler's phases").
-  - Row 488's family did not move on the merged tree: no BR site is new. It moved +3 on C's own tree and +3 on N's (new body sites at `FortressLibrary.fss:130`, `:1600` and others), and G's written return types on five big operators removed three of its seats (`rung-generator-slips/REPORT.md` section 9).
-  - Arithmetic: 340 − 44 − 30 − 17 + 3 + 1 = 253. The rungs' own trees sum to −83 (C −14, G −29, N −40); those counts carry row 488's moves on C's and N's trees and miss the two item-36 sites, so the merged −87 is the figure.
-- By class, at base lines: OT −48, NM −16, BR −5, D1 −4, X1 −4, MB −3, CV −2, GF −2, I2 −2, I3 −1. None of the 32 changed-message sites changed class; ten are row 560's second part reading `Any` where it read `Object`, the rest line numbers inside messages and the two `BIG MIN[\T\]()` calls now naming the one-argument candidate's return type as `T`.
+  - R-488's family did not move on the merged tree: no BR site is new. It moved +3 on C's own tree and +3 on N's (new body sites at `FortressLibrary.fss:130`, `:1600` and others), and G's written return types on five big operators removed three of its seats (`rung-generator-slips/REPORT.md` section 9).
+  - Arithmetic: 340 − 44 − 30 − 17 + 3 + 1 = 253. The rungs' own trees sum to −83 (C −14, G −29, N −40); those counts carry R-488's moves on C's and N's trees and miss the two item-36 sites, so the merged −87 is the figure.
+- By class, at base lines: OT −48, NM −16, BR −5, D1 −4, X1 −4, MB −3, CV −2, GF −2, I2 −2, I3 −1. None of the 32 changed-message sites changed class; ten are R-560's second part reading `Any` where it read `Object`, the rest line numbers inside messages and the two `BIG MIN[\T\]()` calls now naming the one-argument candidate's return type as `T`.
 - By kind: abstract-method 12 to 8 (C), typecheck 280 to 201, export 8 to 4 (N 3, C 1); overloading 2, return-type 2 and wellformed 36 unchanged.
-- **The stage's class table misfiles five sites again (row 577).** It prints I1 5 to 3, V1 28 to 27 and OT 145 to 100; by site it is I1 5 to 5, V1 28 to 28 and OT 145 to 97. N's 17 lines and G's one above them moved four sites out of `classify.py`'s fixed ranges (base `:3955`, `:3956`, `:3966` out of `ANYINTEGRAL_FL`, `:2714` out of `VECMAT_FL`) and one in (`:3880`, now `:3898`). The stale `TUPLECMP_FL` still files the 18 tuple-comparison sites under OT, so the table shows no G1 row, as in batch 9.
-- Crash rows 4 to 3: `Stream`'s variance stage is gone (row 623, fixed by C); the other three are the same declarations at moved lines (rows 620 to 622, item 47).
+- **The stage's class table misfiles five sites again (R-577).** It prints I1 5 to 3, V1 28 to 27 and OT 145 to 100; by site it is I1 5 to 5, V1 28 to 28 and OT 145 to 97. N's 17 lines and G's one above them moved four sites out of `classify.py`'s fixed ranges (base `:3955`, `:3956`, `:3966` out of `ANYINTEGRAL_FL`, `:2714` out of `VECMAT_FL`) and one in (`:3880`, now `:3898`). The stale `TUPLECMP_FL` still files the 18 tuple-comparison sites under OT, so the table shows no G1 row, as in batch 9.
+- Crash rows 4 to 3: `Stream`'s variance stage is gone (R-623, fixed by C); the other three are the same declarations at moved lines (R-620, R-621, R-622, item 47).
 
 **What is left of the 253**, each group by its home (`rev10/group.py`; the groups sum to 253):
 - The arrays: V1, V2 and Z1 71, the array support, vectors and matrices by line 22, `FortressLibrary`'s two export errors: about 95. The array questions after the switch-over (batch 8's Q4).
-- The ranges' 36 under rows 599 to 601 (items 39 to 41), unchanged.
-- The self-typed bodies and row 421's slip, S1 and R4 30 (the table prints S1 28 and R4 2): a list of ways and a top-tier judgement first (batch 8's Q2).
-- The tuple comparisons and `LexicographicOrder`, 18 (row 634, item 43).
-- Row 560's second part, 13: the 11 the record named and the two unmasked above (item 36).
-- G's rows: 628 (13), 629 (9, item 45), 630 (2), 631 (1), 632 (1, item 46); and row 627's capture, 6 (G 2, N 4).
-- N's rows: `QQ`'s power and `strToFloat` 5 (rows 438, 441, 445), `QQ`'s `ceiling` and `truncate` 2 (row 635, item 44), `AnyList` 4 (row 636), `List`'s export 1 (row 637).
-- Row 433's six (`where` clauses), row 425's class 4, `isLeftZero` 2, `String`'s `left` and `right` 2 (row 606, item 42), `String`'s symbolic families 3 (row 585, item 38).
+- The ranges' 36 under R-599, R-600, R-601 (items 39 to 41), unchanged.
+- The self-typed bodies and R-421's slip, S1 and R4 30 (the table prints S1 28 and R4 2): a list of ways and a top-tier judgement first (batch 8's Q2).
+- The tuple comparisons and `LexicographicOrder`, 18 (R-634, item 43).
+- R-560's second part, 13: the 11 the record named and the two unmasked above (item 36).
+- G's rows: 628 (13), 629 (9, item 45), 630 (2), 631 (1), 632 (1, item 46); and R-627's capture, 6 (G 2, N 4).
+- N's rows: `QQ`'s power and `strToFloat` 5 (R-438, R-441, R-445), `QQ`'s `ceiling` and `truncate` 2 (R-635, item 44), `AnyList` 4 (R-636), `List`'s export 1 (R-637).
+- R-433's six (`where` clauses), R-425's class 4, `isLeftZero` 2, `String`'s `left` and `right` 2 (R-606, item 42), `String`'s symbolic families 3 (R-585, item 38).
 - The three crash rows still hide whatever lies behind `__bigOperator`'s local function and `Array2`'s and `Array3`'s `asString`.
 
 ### 2. The cost by role, tokens counted as writes only
@@ -128,7 +128,7 @@ Counted from the 21 transcripts: every `ant compileAll`, whole-suite run and sta
 
 **Rung C: a real defect of the rung's change.**
 - The first pass bound a varargs parameter to the team's `ImmutableArray[\T, ZZ32\]` and guarded only a declared function's body. Under the compiled library, which declares no `ImmutableArray`, a contract or a function expression that used the parameter crashed the checker, "Not in the trait table: CompilerLibrary.ImmutableArray", where the base gave an error; against the record's "A crash is never the checker's answer" (`CLIMB-BATCH-10.md:144`).
-- The judge moved the refusal into the `VarRef` rule, the one place a variable's type is read (`impls/Misc.scala:628-639`), which covers every binding site and makes the four refusal tests depend on the binding (J1). The repair also opened the skeptic's four measured defects with home-2 tests (rows 624 to 626 and 620's third form).
+- The judge moved the refusal into the `VarRef` rule, the one place a variable's type is read (`impls/Misc.scala:628-639`), which covers every binding site and makes the four refusal tests depend on the binding (J1). The repair also opened the skeptic's four measured defects with home-2 tests (R-624, R-625, R-626 and R-620's third form).
 - Cost: judge 0.23M, repair 0.24M, second skeptic 0.17M, 0.65M, 53 minutes (08:55 to 09:48), the last 11 of them after every other chain had ended (09:37). It is content risk (a) below.
 
 **Rung G: real, and no code.**
@@ -141,25 +141,25 @@ Counted from the 21 transcripts: every `ant compileAll`, whole-suite run and sta
 
 The blind design with six implementers (`coordinator/process-engineering/design-batch10-blind-*.md`, committed at `f7d66bcd4` at 08:26, from the content brief alone; no agent of the run saw it) named two risks for the post-batch review (`process-engineering/README.md`, pending item 1). Both held, and both were met by the way the designer proposed.
 
-**(a) Row 604's positive compiled varargs test needs `ImmutableArray`, which the compiler's prelude does not declare.**
+**(a) R-604's positive compiled varargs test needs `ImmutableArray`, which the compiler's prelude does not declare.**
 - The landed positive tests do not run compiled, and none uses the parameter. `VarargsNoTrailingArgument`, `VarargsArgumentCounts` (none to six varargs arguments), `VarargsNumeralArguments`, `VarargsMethodCall`, `VarargsExportMethod` and `VarianceVarargsMethod` are `typecheck` tests: the harness runs `fortress typecheck` only (`FileTests.java:1161-1176`), so they assert applicability and stop before code generation.
-- Code generation refuses every varargs function: "Can't compile VarArgs yet" for a function (`XXXVarargsCodeGeneration`) and an `OptionUnwrapException` for a trait method (`XXXVarargsMethodCodeGeneration`); row 624.
+- Code generation refuses every varargs function: "Can't compile VarArgs yet" for a function (`XXXVarargsCodeGeneration`) and an `OptionUnwrapException` for a trait method (`XXXVarargsMethodCodeGeneration`); R-624.
 - A program that uses the parameter is refused under the compiled library with a message naming the type, "The varargs parameter rest is used, whose type ImmutableArray[\ZZ32,ZZ32\] the libraries do not declare." (`impls/Misc.scala:628-639`), in a body, a contract or a function expression: four expected failures keyed on that message (`XXXVarargsBodyIterates`, the specification's own kind of program; `XXXVarargsParamNotItsElement`; `XXXVarargsContractUse`; `XXXVarargsFunctionExpressionUse`). Because the refusal's condition is the binding's type, these four hold the binding, by reading (JUDGE J1).
 - The body typed as the sequence is shown only under the one library, which declares `ImmutableArray` (`Library/FortressLibrary.fsi:1548-1550`): by the distance, whose 13 varargs sites cleared. No passing test holds it.
-- So the compiled path refuses programs the text allows, until the switch-over; the specification's box says so (`Specification/basic/functions.tex:183-195`), row 604's status names the open part (`c14bbce87`), and it is on Pavol's list ("Under the compiled library, which declares no `ImmutableArray` ..."). The designer's proposal was the same: hold the third face by a `compile_err_contains` test of `k(rest: String...): String = rest` and report the blocker.
+- So the compiled path refuses programs the text allows, until the switch-over; the specification's box says so (`Specification/basic/functions.tex:183-195`), R-604's status names the open part (`c14bbce87`), and it is on Pavol's list ("Under the compiled library, which declares no `ImmutableArray` ..."). The designer's proposal was the same: hold the third face by a `compile_err_contains` test of `k(rest: String...): String = rest` and report the blocker.
 - The record did not see it. It named the team's `ImmutableArray` for the parameter and asked C for "a varargs parameter used as a sequence in its body, the program the specification's examples allow" as a passing test (`CLIMB-BATCH-10.md`, rung C, "The test, first"), without checking that the compiler's library declares the type. C's worker met the wall on its first test run on the edit (about 05:55); its partial guard is what the refusal was about.
 
 **(b) W's new load check has the shape of `String`'s `||`, `|||`, `//` and `///` families, which must keep loading.**
-- They keep loading. W's check reads only the names the compiled checker reads, `checkedName` beside `isDeclaredName` (`interpreter/evaluator/values/OverloadedFunction.java:1176`, `:1237-1241`; `OverloadingChecker.scala:650-653`). `NodeUtil.validOp` admits a name of capitals and underscores and eight words (`NodeUtil.java:1463-1483`): `||` and `//` fail its doubled-character test, `|||` and `///` its character test. So every symbolic operator is skipped, as the checker skips it (row 584).
+- They keep loading. W's check reads only the names the compiled checker reads, `checkedName` beside `isDeclaredName` (`interpreter/evaluator/values/OverloadedFunction.java:1176`, `:1237-1241`; `OverloadingChecker.scala:650-653`). `NodeUtil.validOp` admits a name of capitals and underscores and eight words (`NodeUtil.java:1463-1483`): `||` and `//` fail its doubled-character test, `|||` and `///` its character test. So every symbolic operator is skipped, as the checker skips it (R-584).
 - Measured, not only read: W's suite run on its final code had 509 tests green and no library type or team test refused at load (`rung-walk-meet/REPORT.md` section 5.2); the gate's `testSystem` is green at 516.
 - Without the skip the check would still not pair the four families' own `(a:Any, self)` and `(self, b:Any)` declarations, which sit in one type with self at different positions; the check pairs declarations of different providers with self at one position. W's logging build at 07:36, which read every name over the whole library (`bin/fortress Hello.fss`), listed five refusals and none of those pairs.
-- **W's provisional row on the five library symbolic-operator sites** was W-b, now **row 611**: walk's and the checker's Meet Rule checks skip symbolic operators, and over them the rule breaks at five library sites, `EmptyString`'s own `opr ||(self, String)` beside `Concatenable`'s `opr ||(self, EmptyString)` with no declaration on their meet (`Library/String.fss:275-325`, `:33-37`), and `|self|` in `CompactFullRange2D` and `CompactFullRange3D`, each provided from `CompactFullRange` and from `FullRange2D`/`FullRange3D` and `DelegatedIndexed` with none of their own (`Library/RangeInternals.fss:1130-1156`, `:1161-1190`; the logged list has four lines for these two objects). The rung gave it home 3, the row alone; its skeptic showed a user-level program can hold it, and the gather placed `tests/XXXFunctionalMethodMeetOperator.fss` (`load_exception_contains=Invalid overloading of ||`, red on a stand-in). Its repair waits on item 38 (row 585), whose PLAN entry now names all five sites.
+- **W's provisional row on the five library symbolic-operator sites** was W-b, now **R-611**: walk's and the checker's Meet Rule checks skip symbolic operators, and over them the rule breaks at five library sites, `EmptyString`'s own `opr ||(self, String)` beside `Concatenable`'s `opr ||(self, EmptyString)` with no declaration on their meet (`Library/String.fss:275-325`, `:33-37`), and `|self|` in `CompactFullRange2D` and `CompactFullRange3D`, each provided from `CompactFullRange` and from `FullRange2D`/`FullRange3D` and `DelegatedIndexed` with none of their own (`Library/RangeInternals.fss:1130-1156`, `:1161-1190`; the logged list has four lines for these two objects). The rung gave it home 3, the row alone; its skeptic showed a user-level program can hold it, and the gather placed `tests/XXXFunctionalMethodMeetOperator.fss` (`load_exception_contains=Invalid overloading of ||`, red on a stand-in). Its repair waits on item 38 (R-585), whose PLAN entry now names all five sites.
 - The record anticipated this one (its W section: the checker "has never judged `String`'s four symbolic families ... by this rule", and a library type refused at load is a stop); the designer proposed the same skip.
 
 ### 6. The tail: gather, review, gate, commit
 
-- **The gather** (0.49M, 36 minutes) applied N, G, W, C with no conflict, re-anchored the citations later rungs moved, made W's six required corrections itself, placed ten tests (rows 610, 611, 615 to 619, 627, 637), each run on the merged tree and on a stand-in, and mapped 51 item ids to PLAN entries with none unrouted.
-- **The merged-diff review** (0.42M, 19 minutes) found no blocking code, fixed six record findings in `c14bbce87` (ledger pipes, row 604's status, row 488's note, two FACTS sentences, a PLAN entry), and routed one item (row 463's owed compiled test, PLAN review-routed.1). Batch 9's 0.39M judge-and-repair loop did not recur; no specification sentence was wrong this time, so batch 9's measure 2 was not exercised.
+- **The gather** (0.49M, 36 minutes) applied N, G, W, C with no conflict, re-anchored the citations later rungs moved, made W's six required corrections itself, placed ten tests (R-610, R-611, R-615, R-616, R-617, R-618, R-619, R-627, R-637), each run on the merged tree and on a stand-in, and mapped 51 item ids to PLAN entries with none unrouted.
+- **The merged-diff review** (0.42M, 19 minutes) found no blocking code, fixed six record findings in `c14bbce87` (ledger pipes, R-604's status, R-488's note, two FACTS sentences, a PLAN entry), and routed one item (R-463's owed compiled test, PLAN review-routed.1). Batch 9's 0.39M judge-and-repair loop did not recur; no specification sentence was wrong this time, so batch 9's measure 2 was not exercised.
 - **The gate** ran once, green, and its tables are the "after" above.
 - **The commit** (0.15M) filled 26 hash placeholders, copied the gate's outputs, wrote FACTS' landed figures (batch 9's finding 6, now built: FACTS' "The true distance to the switch-over" reads 253), rebuilt the specification and pushed.
 - **The two microGPT programs under walk were never run.** The commit role's step 4 (`climb-batch-workflow.js:2161`) starts `explorations/coordinator/tools/mg-run.sh` in the background for "the landing report or the post-batch review" to read; a safety check refused the command because the script runs `rm -rf` on its private cache directories (`mg-run.sh:16`). The commit agent said so in its result and did not route around it. `tmp/gate-batch-10/microgpt-walk.txt` does not exist, and the boot note written after the landing (`e7462efb7`) does not carry it. Batch 9's commit stage ran both, 40 of 40. Batch 10's library edits (N's numbers, orderings and `List`; G's generators and reductions) are the kind the model's walk run is there to catch, so this is the one check of the landed tree still owed. This review was told to run no stage and did not run it.
@@ -172,7 +172,7 @@ As in `reviews/batch-9-review.md`: for each rung, `git show` first; then its `RE
 
 ### The verdicts
 
-- **Rung W, walk's Meet Rule for functional methods, the naked `Any` and a parameter bounded from above: in the spirit**, with its scope narrowed as the checker's (symbolic operators, generic providers, object expressions), one stop met (row 612) that is not on Pavol's list, and its "provides" read by the traits chapter where the checker reads every supertype.
+- **Rung W, walk's Meet Rule for functional methods, the naked `Any` and a parameter bounded from above: in the spirit**, with its scope narrowed as the checker's (symbolic operators, generic providers, object expressions), one stop met (R-612) that is not on Pavol's list, and its "provides" read by the traits chapter where the checker reads every supertype.
 - **Rung C, the compiled checker's defects: in the spirit after its refusal.** The varargs type is the team's, and under the compiled library every use is refused with a message, listed; three crash rows traced and left for item 47.
 - **Rung G, the generators, `Maybe` and the reductions: in the spirit.** Six walk stops now answer, one ill-typed program now refused, both listed.
 - **Rung N, the numbers, orderings, `List` and natives, with item 20's drop: in the spirit, made so by its refusal.** The drop is the team's text byte for byte; three walk values changed by repairs of named sites, listed.
@@ -183,16 +183,16 @@ As in `reviews/batch-9-review.md`: for each rung, `git show` first; then its `RE
 - `OverloadedFunction.FunctionalMethodMeets` (`interpreter/evaluator/values/OverloadedFunction.java:1144` on) run from `BuildEnvironments.checkComprisesClauses` (`BuildEnvironments.java:1071`, `:1206`) over every trait and object without static parameters of every component: two functional methods of one name from different providers, self at one position, neither below the other nor excluding, need a provided declaration on the meet or provided declarations that cover it. "Provides" is the traits chapter's inheritance, an `override` overriding what is below it.
 - `finishInitializingSecondPart` refuses an overloaded single parameter written bounded by `Any`, in the checker's words (`OverloadedFunction.java:257`).
 - `EvaluatorBase.boundedOnlyAbove` (`:202`, called at `:450`, `:783`): a type parameter the declared parameter types mention only in arrow domains an odd number deep takes its interval's upper end where the lower is `BottomType`.
-- The D5 pin (`tests/InferLoneBoundMentionsParamWalk.fss`, row 613); the inference box, the reductions callout and two Appendix I entries in the S1 form; 13 interpreter and 7 compiled test files added and three expected failures promoted, the gather's among them.
+- The D5 pin (`tests/InferLoneBoundMentionsParamWalk.fss`, R-613); the inference box, the reductions callout and two Appendix I entries in the S1 form; 13 interpreter and 7 compiled test files added and three expected failures promoted, the gather's among them.
 
-**Standard 1.** The Meet Rule for Functional Methods per providing type and its covering declarations follow `Specification/advanced/overloading.tex`, section "Meet Rule"; "provides" follows `basic/traits.tex`, section "Method Declarations", which makes walk accept the team's `disp0`, where the checker refuses it (row 610). The naked `Any` is a written `Any` only, as the callout states. Row 588 takes the intersection of the upper bounds, the chapter's and the paper's rule. Where walk still departs, each case has a row and a gated test: a bound mentioning another parameter keeps `BottomType` (row 612), two upper bounds walk cannot meet fail with a unification error (row 616, a pre-existing sibling the skeptic measured), object expressions are not checked (row 618), symbolic operators are skipped (row 611).
+**Standard 1.** The Meet Rule for Functional Methods per providing type and its covering declarations follow `Specification/advanced/overloading.tex`, section "Meet Rule"; "provides" follows `basic/traits.tex`, section "Method Declarations", which makes walk accept the team's `disp0`, where the checker refuses it (R-610). The naked `Any` is a written `Any` only, as the callout states. R-588 takes the intersection of the upper bounds, the chapter's and the paper's rule. Where walk still departs, each case has a row and a gated test: a bound mentioning another parameter keeps `BottomType` (R-612), two upper bounds walk cannot meet fail with a unification error (R-616, a pre-existing sibling the skeptic measured), object expressions are not checked (R-618), symbolic operators are skipped (R-611).
 
 **Standard 2.** The devices are the team's: `overlapPieces` and `someBelow` for the cover, `checkBoundAny`'s condition, `isDeclaredName`'s names, the bounding interval's upper end as `MakeInferenceSpecific` clamps a contravariant parameter. The team's object-level check in `Constructor.finishInitializing` was not extended; the gather's reading says why it could not serve (self dropped, no trait).
 
 **Standard 3.**
 - "Conversions never change which declaration runs": no set walk loads today runs another declaration. The rung's own test asserted walk's numeral departure as the text's answer; corrected at the gather and listed (the numeral entry).
-- The stop "a parameter nothing fixes bound to anything but its declared bound" was met on part of the work (row 612, and row 591's form `co2B`), reversible, in the review's `stopsMet`, and not in "Climb batch 10, listed for his review" (Part 3). N's and G's stops met are there.
-- Decision W2 (the equal-parameter clause read at self's position) and the reading of "overridden" (row 615, a diamond walk now refuses, as the checker does) are listed.
+- The stop "a parameter nothing fixes bound to anything but its declared bound" was met on part of the work (R-612, and R-591's form `co2B`), reversible, in the review's `stopsMet`, and not in "Climb batch 10, listed for his review" (Part 3). N's and G's stops met are there.
+- Decision W2 (the equal-parameter clause read at self's position) and the reading of "overridden" (R-615, a diamond walk now refuses, as the checker does) are listed.
 - No library type and no team test refused at load: held (section 5).
 - P1 was not answered before the launch, and its half was not built, as the answers line said.
 
@@ -201,21 +201,21 @@ As in `reviews/batch-9-review.md`: for each rung, `git show` first; then its `RE
 ### Rung C, `aa07efb31`
 
 **What landed.**
-- Row 563: the abstract-method checker renames an inherited method's own static parameters apart (`AbstractMethodChecker.scala`), rung O's device.
-- Row 593: the solver takes a bound mentioning another variable at that variable's solution (`Formula.scala:561-583`), a self-mentioning bound still left out.
-- Row 604: applicability by the expansion rule, the varargs slot in the arrow's domain (`STypesUtil.scala`), the binding `ImmutableArray[\T, ZZ32\]` (`STypeEnv.scala:184-186`), the refusal in the `VarRef` rule, the export check's varargs slots, a dotted varargs call in `FnNameInfo.java`.
-- Row 605: fields bound over inherited methods in object declarations and expressions. Row 574: the message without self at its position (the overloading checker's only change). Row 597's checker half: object expressions read against every closed trait above them (`TypeHierarchyChecker.scala:62`, `:66-99`). Crash 4: the variance stage reads a varargs parameter (row 623).
+- R-563: the abstract-method checker renames an inherited method's own static parameters apart (`AbstractMethodChecker.scala`), rung O's device.
+- R-593: the solver takes a bound mentioning another variable at that variable's solution (`Formula.scala:561-583`), a self-mentioning bound still left out.
+- R-604: applicability by the expansion rule, the varargs slot in the arrow's domain (`STypesUtil.scala`), the binding `ImmutableArray[\T, ZZ32\]` (`STypeEnv.scala:184-186`), the refusal in the `VarRef` rule, the export check's varargs slots, a dotted varargs call in `FnNameInfo.java`.
+- R-605: fields bound over inherited methods in object declarations and expressions. R-574: the message without self at its position (the overloading checker's only change). R-597's checker half: object expressions read against every closed trait above them (`TypeHierarchyChecker.scala:62`, `:66-99`). Crash 4: the variance stage reads a varargs parameter (R-623).
 - `Specification/basic/functions.tex`'s box and Appendix I's "The type of a varargs parameter"; the closed-trait Effect extended; 47 compiled test files added and four expected failures promoted.
 
-**Standard 1.** Each row follows its section: `traits.tex` "Method Declarations" (563), `inference.tex` "The Static Arguments of a Call" (593), `functions.tex` "Function Applications" and `overloading.tex`'s varargs expansion (604), `objects.tex` "Field Declarations" (605), `traits.tex` "Trait Declarations" (597). The text's `HeapSequence[\T\]` is kept with a box; both implementations give `ImmutableArray`, which no compiler library declares, so the compiled path refuses programs the text allows (section 5). The three local-function crashes stay crashes: the text leaves the inference of omitted types undescribed, and giving them row 405's refusal is the record's reserved stop, now item 47.
+**Standard 1.** Each row follows its section: `traits.tex` "Method Declarations" (563), `inference.tex` "The Static Arguments of a Call" (593), `functions.tex` "Function Applications" and `overloading.tex`'s varargs expansion (604), `objects.tex` "Field Declarations" (605), `traits.tex` "Trait Declarations" (597). The text's `HeapSequence[\T\]` is kept with a box; both implementations give `ImmutableArray`, which no compiler library declares, so the compiled path refuses programs the text allows (section 5). The three local-function crashes stay crashes: the text leaves the inference of omitted types undescribed, and giving them R-405's refusal is the record's reserved stop, now item 47.
 
 **Standard 2.** The team's own `makeVarargsParamType` and its TODO, `signal` then `return expr` as the function-expression rule refuses, `everyKnownSubtypeListed`'s reading for object expressions, rung O's renaming.
 
 **Standard 3.**
 - "The type group's late positions outweigh the early text" for the type; "The library route.": nothing added to the compiler's prelude.
-- No overloading rule, positional rule or coverage check changed: `OverloadingChecker.scala`'s diff is row 574's message alone.
+- No overloading rule, positional rule or coverage check changed: `OverloadingChecker.scala`'s diff is R-574's message alone.
 - Nine files beyond the section's list, each where its defect sits (listed; the judge did not read them as a stop).
-- Row 625, row 563's dependent-bound sibling, left by the judge's decision J2 for a rung that may edit the overloading checker, listed.
+- R-625, R-563's dependent-bound sibling, left by the judge's decision J2 for a rung that may edit the overloading checker, listed.
 
 **Verdict: in the spirit after its refusal.**
 
@@ -228,22 +228,22 @@ As in `reviews/batch-9-review.md`: for each rung, `git show` first; then its `RE
 **Standard 2.** Each repair names its library precedent (`REPORT.md` section 5). The five big operators' return types were taken from the api.
 
 **Standard 3.**
-- "The library's own practice", "`Maybe`'s empty case" (row 433's six left for `where` clauses), answer 7 (the identities' fallback left, row 630): held.
+- "The library's own practice", "`Maybe`'s empty case" (R-433's six left for `where` clauses), answer 7 (the identities' fallback left, R-630): held.
 - The stop on walk's values met by six stops now answering and one ill-typed program now refused; the judge kept both, listed.
-- Two sites left because only the checker can repair them (row 627), listed; `__bigOperator2`'s fused arm left for Pavol (item 46).
+- Two sites left because only the checker can repair them (R-627), listed; `__bigOperator2`'s fused arm left for Pavol (item 46).
 
 **Verdict: in the spirit.**
 
 ### Rung N, `a1b5c253d`
 
-**What landed.** Item 20's three bounds back to the text before `de22fd928` (`fail`, `builtinPrimitive`, `List`'s nullary comprehension); `MatchFailure` unchecked (row 590); `StridedFullRange3D`'s shifts (row 602); 25 slips: `assert` and `deny` reading an `Any` by a named `typecase`, `shouldRaise` deciding after its `try`, `simplestRationalBetween`, `Integral.even`, `NN64.signed`, `partition` over `ZZ32`, `__thrower`, `List`'s api and bodies, `FortressBuiltin`'s and `Writer`'s exports.
+**What landed.** Item 20's three bounds back to the text before `de22fd928` (`fail`, `builtinPrimitive`, `List`'s nullary comprehension); `MatchFailure` unchecked (R-590); `StridedFullRange3D`'s shifts (R-602); 25 slips: `assert` and `deny` reading an `Any` by a named `typecase`, `shouldRaise` deciding after its `try`, `simplestRationalBetween`, `Integral.even`, `NN64.signed`, `partition` over `ZZ32`, `__thrower`, `List`'s api and bodies, `FortressBuiltin`'s and `Writer`'s exports.
 
-**Standard 1.** Row 590 follows `typecase.tex` and the compiler library; row 602 `objects.tex`; `shouldRaise`, which no section names, follows the specification's `ensureApplicationFails` after the refusal.
+**Standard 1.** R-590 follows `typecase.tex` and the compiler library; R-602 `objects.tex`; `shouldRaise`, which no section names, follows the specification's `ensureApplicationFails` after the refusal.
 
 **Standard 2.** The drop is the team's text byte for byte; `typecase` reading an `Any` as `cast` does; `ForbiddenException` with a chain as `throw.tex` requires.
 
 **Standard 3.**
-- Pavol's answer on item 20, built; the 18 sites cleared as expected; row 560's second part now reads `Any` and grew to 13 on the merged tree (section 1).
+- Pavol's answer on item 20, built; the 18 sites cleared as expected; R-560's second part now reads `Any` and grew to 13 on the merged tree (section 1).
 - "The implicit bound of an unbounded type parameter is `Any`": `assert` and `deny` keep `x: Any`.
 - "Scalar ranges are over `ZZ32` only" makes `partition` at a `ZZ64` refused where it answered.
 - The stop on walk's values met three times (`shouldRaise` with nothing raised, `assert` and `deny` on non-objects, `partition` at `ZZ64`), kept by the judge on a tension inside the record (`CLIMB-BATCH-10.md:244` against `:230`, `:232`), listed.
@@ -254,9 +254,9 @@ As in `reviews/batch-9-review.md`: for each rung, `git show` first; then its `RE
 ### The global questions
 
 - **What "go" promised, against what landed** (`CLIMB-BATCH-10.md` section 1, "What 'go' commits you to"):
-  - Rows 544, 534 and 588 close: held. Row 424 under P1: not built, as P1 did not land in time.
-  - Rows 563, 593, 604, 605 and 574 close, 597 half, four crash rows get rows: held; row 604 with its open part under the compiled library; the crashes are rows 620 to 623, one fixed.
-  - Rows 560 (first part), 590 and 602 close: held, and 345, 439 and 469 with them.
+  - R-544, R-534 and R-588 close: held. R-424 under P1: not built, as P1 did not land in time.
+  - R-563, R-593, R-604, R-605 and R-574 close, 597 half, four crash rows get rows: held; R-604 with its open part under the compiled library; the crashes are R-620, R-621, R-622, R-623, one fixed.
+  - R-560 (first part), 590 and 602 close: held, and 345, 439 and 469 with them.
   - No model line, team test line or rule of the specification changes: held. Every test file changed is the revival's (76 added, nine promoted, one link test re-keyed); the specification changed in the named boxes, the callout and Appendix I.
 - **Built twice.** No: W is walk's, C the checker's, G and N the library's disjoint sections; the review confirmed no declaration shared.
 - **The library's way.** Yes in G and N; the team's own devices in W and C.
@@ -270,8 +270,8 @@ Ranked by what they cost or risk next. Each gives its home.
 3. **The record named a type for the compiled path without checking the compiler's library.** Severity: C's refusal, 0.65M, and the record's rung C test list asked for a passing test that cannot pass. Home: the manual's "Preparing a batch record": every type the record names for the compiled path is grepped in `Library/Compiler*.fs?` and `ProjectFortress/LibraryBuiltin/Compiler*.fs?`. The blind designer found it from the content brief.
 4. **A partial stage run on final code, against the written rule.** G, 734 s, about 5 minutes of the critical path (section 3). Home: the prefix's line (`climb-batch-workflow.js:1039`), narrowed for a library rung whose test is the stage (`testIsStage`): no development run of the driver at all; the full stage once after the last edit.
 5. **A stop met is missing from Pavol's list, and six new rows have no PLAN line.** Part 3. Home: PLAN, "Climb batch 10, listed for his review", and the checker and library lines; the gather's step that maps items to entries reads `stopsMet` too.
-6. **Row 560's second part is 13 sites on the landed list, not the 11 its note says** (section 1). Home: row 560's note and item 36's text.
-7. **The class table misfiles five sites and hides G1** (row 577, batch 9's measure 5, unbuilt). Home: the tools line on row 577, before batch 11's record is drafted class by class.
+6. **R-560's second part is 13 sites on the landed list, not the 11 its note says** (section 1). Home: R-560's note and item 36's text.
+7. **The class table misfiles five sites and hides G1** (R-577, batch 9's measure 5, unbuilt). Home: the tools line on R-577, before batch 11's record is drafted class by class.
 8. **Phase 3's lines and the handover are stale.** Part 3. Home: PLAN phase 3 and the handover's first section.
 
 ## Part 2. Process measures
@@ -280,7 +280,7 @@ Ranked by what they cost or risk next. Each gives its home.
 
 - The Fortress change: 17 source files (3 of walk, 11 of the checker's Scala, `Types.java`, `NodeUtil.java`, `FnNameInfo.java`), 8 library files, 4 specification files and the rebuilt PDF, and 76 test files added (16 in `tests/`, 60 in `compiler_tests/`; 44 of them `XXX`), nine expected failures promoted to plain names, one link test re-keyed.
 - Beside it: 12 reports (four `REPORT.md`, four `SKEPTIC.md`, three `JUDGE.md`, W's decision record), the gather's `RECORD.md`, the gate's tables and the per-site list.
-- Four live records edited: FACTS, PLAN, the ledger (rows 610 to 639 opened, 13 rows closed and row 623 opened fixed) and the handover's batch paragraphs.
+- Four live records edited: FACTS, PLAN, the ledger (rows 610 to 639 opened, 13 rows closed and R-623 opened fixed) and the handover's batch paragraphs.
 - Nothing else: no capture, log or probe. Tests are named by topic.
 
 ### Test first, read from the transcripts (the skeptics' checks, confirmed)
@@ -297,10 +297,10 @@ Numbered on from `batch-9-review.md`'s 271. "Found by" names the first to catch 
 
 Found inside the batch:
 - **The change wrong.** 272, N's `shouldRaise` passing silently (skeptic N); 273, C's binding crashing the checker in contracts and function expressions (skeptic C). Repaired before landing.
-- **A new rule's effect on a sibling path.** 274, W's first reading of "provides" refusing the team's `disp0` (worker W, its suite run); 275, W's check over symbolic operators refusing five library sites (worker W, row 611); 276, W refusing a diamond override (skeptic W, row 615); 277, C's row 604 unmasking a varargs trait method's code-generation crash (skeptic C, row 624); 278, G's `z:R` refusing an ill-typed program walk ran (skeptic G); 279, N's three walk value changes (skeptic N); 280, C's renaming leaving a dependent bound captured (skeptic C, row 625).
-- **The team's own code, found by the rungs' probes.** 281, the checker's "provides" (row 610, worker W); 282, its cover counting self (row 617, skeptic W); 283, its dotted naked `Any` (row 619, skeptic W); 284, walk's object expressions (row 618, skeptic W); 285, walk's two upper bounds (row 616, skeptic W); 286, walk's override in a trait (row 614, worker W); 287, the method-invocation capture (row 627, workers N and G); 288, the export check's private abstract member (row 637, worker N); 289, a typecase arm naming an undeclared type (row 626, skeptic C); 290, the third local-function crash (row 620, skeptic C); 291, getters invoked with `()` (row 633, skeptic G); 292, `__whileCond` missing from the compiled prelude (row 463, skeptic G); 293, the bare `throw ForbiddenException` (row 638, worker N); 294, `AnyList`'s readings (row 636, worker N); 295, the tuples and `QQ` (rows 634, 635, worker N); 296, the reductions' devices and the `Generator`'s size (rows 628 to 632, worker G).
-- **A premise of the record that does not hold.** 297, the compiled library declares no `ImmutableArray` (worker C); 298, the record's stop on walk values in tension with its own directions (judge N) and silent on ill-typed programs (judge G); 299, the record's list of text made false missing Appendix I's "Passages not yet revised" sentence (skeptic W); 300, row 433's note that `Generator2Test` takes the fused path (skeptic G).
-- **Text or a record claiming more than the paths do.** 301, W's box and Effect on two upper bounds, its "no code implemented the object level", its numeral test (skeptic W); 302, G's "no value changes" and "five stops" (skeptic G); 303, C's body-type test asserting the guard (skeptic C); 304, FACTS' crash count, row 604's status, row 488's note and FACTS' residue list (the review).
+- **A new rule's effect on a sibling path.** 274, W's first reading of "provides" refusing the team's `disp0` (worker W, its suite run); 275, W's check over symbolic operators refusing five library sites (worker W, R-611); 276, W refusing a diamond override (skeptic W, R-615); 277, C's R-604 unmasking a varargs trait method's code-generation crash (skeptic C, R-624); 278, G's `z:R` refusing an ill-typed program walk ran (skeptic G); 279, N's three walk value changes (skeptic N); 280, C's renaming leaving a dependent bound captured (skeptic C, R-625).
+- **The team's own code, found by the rungs' probes.** 281, the checker's "provides" (R-610, worker W); 282, its cover counting self (R-617, skeptic W); 283, its dotted naked `Any` (R-619, skeptic W); 284, walk's object expressions (R-618, skeptic W); 285, walk's two upper bounds (R-616, skeptic W); 286, walk's override in a trait (R-614, worker W); 287, the method-invocation capture (R-627, workers N and G); 288, the export check's private abstract member (R-637, worker N); 289, a typecase arm naming an undeclared type (R-626, skeptic C); 290, the third local-function crash (R-620, skeptic C); 291, getters invoked with `()` (R-633, skeptic G); 292, `__whileCond` missing from the compiled prelude (R-463, skeptic G); 293, the bare `throw ForbiddenException` (R-638, worker N); 294, `AnyList`'s readings (R-636, worker N); 295, the tuples and `QQ` (R-634, R-635, worker N); 296, the reductions' devices and the `Generator`'s size (R-628, R-629, R-630, R-631, R-632, worker G).
+- **A premise of the record that does not hold.** 297, the compiled library declares no `ImmutableArray` (worker C); 298, the record's stop on walk values in tension with its own directions (judge N) and silent on ill-typed programs (judge G); 299, the record's list of text made false missing Appendix I's "Passages not yet revised" sentence (skeptic W); 300, R-433's note that `Generator2Test` takes the fused path (skeptic G).
+- **Text or a record claiming more than the paths do.** 301, W's box and Effect on two upper bounds, its "no code implemented the object level", its numeral test (skeptic W); 302, G's "no value changes" and "five stops" (skeptic G); 303, C's body-type test asserting the guard (skeptic C); 304, FACTS' crash count, R-604's status, R-488's note and FACTS' residue list (the review).
 - **Test first.** 305, C's two tests above (skeptic C).
 - **Provenance and citations.** 306, N's `:253` line and two test messages, C's `:19`, `:184-186` and `TypeDisambiguator` lines (skeptics N and C, second skeptic C).
 - **Process.** 307, G's partial stage run (skeptic G); 308, C's tracks and stages twice (skeptic C); 309, the harness refusing report writes again (N's worker, skeptic and judge; the repairs' reports); 310, unescaped pipes in three ledger rows (the review).
@@ -308,8 +308,8 @@ Found inside the batch:
 Found by this review:
 - 311, the microGPT walk runs not run and carried nowhere (section 6).
 - 312, G's refusal for a test-only finding (section 4).
-- 313, W's stop met missing from Pavol's list; rows 612, 616, 619, 624, 636 and 638 without a PLAN line (Part 3).
-- 314, row 560's second part at 13 sites, not 11 (section 1).
+- 313, W's stop met missing from Pavol's list; R-612, R-616, R-619, R-624, R-636 and R-638 without a PLAN line (Part 3).
+- 314, R-560's second part at 13 sites, not 11 (section 1).
 - 315, the class table's five misfiled sites and hidden G1 (section 1).
 - 316, PLAN phase 3's stale lines and the handover's first section (Part 3).
 
@@ -318,7 +318,7 @@ Found by this review:
 - **Found inside the batch** (272 to 310): 39 in 4 rungs, 9.75 a rung, against batch 9's 31 (7.75) and batch 8's 30.
 - **By kind:** the team's own code 16, a new rule on a sibling path 7, text or record 4, a premise 4, process 4, the change wrong 2, test first 1, provenance 1.
 - **Who caught them:** first skeptics 24, workers 12, the review 2, judges 1. The second skeptics, confined to the repair, found nothing new but two citations.
-- **Landed.** No wrong value. Known costs landed as rows and listed: the compiled refusal of every varargs use, the skipped symbolic operators (row 611), walk's departures (rows 612, 616, 618), N's three and G's seven walk value changes.
+- **Landed.** No wrong value. Known costs landed as rows and listed: the compiled refusal of every varargs use, the skipped symbolic operators (R-611), walk's departures (R-612, R-616, R-618), N's three and G's seven walk value changes.
 - **Severity.** Nothing touches a line of the model or blocks the switch-over. The worst caught in the tree were 272 and 273. The worst still open is the model run not made on the landed tree (311).
 
 ### Re-measuring what the record held
@@ -334,37 +334,37 @@ Found by this review:
 3. **A record greps the compiler's library for every type it names for the compiled path.** Evidence: section 5 (a). Cost: one grep per rung while the record is prepared.
 4. **A library rung whose test is the stage runs no development driver.** Evidence: section 3. Cost: one sentence of the prefix. Saves about 12 minutes of the machine.
 5. **The gather lists every `stopsMet` entry for Pavol and opens a PLAN line for every row it opens.** Evidence: Part 3, as in batch 9's Part 3. Cost: one step of the gather.
-6. **`classify.py` by declaration** (row 577). Evidence: section 1, twice now. Cost: a tool change, before the next record.
+6. **`classify.py` by declaration** (R-577). Evidence: section 1, twice now. Cost: a tool change, before the next record.
 
 Batch 9's measures, as this run shows them: 1 (narrowed refusal grounds) worked for W, approved with six corrections the gather made, where batch 9's W was refused for the same kind of findings (about 0.7M then, none now), and not for G (measure 2 above); 3 (the text a change makes false) caught most and missed one sentence, which W's skeptic found and the gather fixed without a loop; 4 (no partial run) was broken once; 6 (FACTS' figures) worked; 2 and 7 were not exercised; 5 is unbuilt.
 
-**What the batch spent against what it changed.** 6.26M written and 5 h 33 min bought walk's Meet Rule for functional methods per providing type and the naked-`Any` restriction at load (rows 544, 534), a parameter bounded from above at its bound (row 588), the compiled checker's six defects of batches 8 and 9 (rows 563, 593, 604, 605, 574, 597's half) and `Stream`'s variance crash, item 20's drop (row 560's first part), rows 590, 602, 345, 439 and 469, 55 library slips repaired in the library's own spelling, eight declarations that stopped walk now answering (G's six, row 602's two shifts), 76 new test files, and the distance 340 to 253, with no model line, team test line or overloading rule changed. It also opened 30 rows (610 to 639), left the compiled path refusing every use of a varargs parameter until the switch-over, and changed ten walk values, all listed. About 0.4M (6%) went where a cheaper route existed by this batch's own rules, G's refusal, against batch 9's 1.3M (19%); C's 0.65M followed from a premise the record did not check, and how much of it a grep would have saved is not measurable. The repeated machine time fell from about 23 minutes to about 13 (G's partial run and the gate's build).
+**What the batch spent against what it changed.** 6.26M written and 5 h 33 min bought walk's Meet Rule for functional methods per providing type and the naked-`Any` restriction at load (R-544, R-534), a parameter bounded from above at its bound (R-588), the compiled checker's six defects of batches 8 and 9 (R-563, R-593, R-604, R-605, R-574, R-597's half) and `Stream`'s variance crash, item 20's drop (R-560's first part), R-590, R-602, R-345, R-439 and R-469, R-55 library slips repaired in the library's own spelling, eight declarations that stopped walk now answering (G's six, R-602's two shifts), 76 new test files, and the distance 340 to 253, with no model line, team test line or overloading rule changed. It also opened 30 rows (610 to 639), left the compiled path refusing every use of a varargs parameter until the switch-over, and changed ten walk values, all listed. About 0.4M (6%) went where a cheaper route existed by this batch's own rules, G's refusal, against batch 9's 1.3M (19%); C's 0.65M followed from a premise the record did not check, and how much of it a grep would have saved is not measurable. The repeated machine time fell from about 23 minutes to about 13 (G's partial run and the gate's build).
 
 ## Part 3. Routing
 
 Checked against `main` at `e7462efb7`, whose `PLAN.md` and ledger are those of the landing.
 
-**Items for Pavol.** The gather mapped 51 item ids to PLAN entries (the journal's `pavolItems`; with the review's, 34 entry names, a few naming one entry two ways), `pavolUnrouted` empty; the review added review-routed.1. I read each named entry: items 43 to 47 (`PLAN.md:242-252`), item 38's sentence on row 611 (`:230`), the D5 entry with row 613 (`:536`), the rung T entry with N's two sites (`:342`), and the 24 entries of "Climb batch 10, listed for his review" (`:563-590`). Every one is there. Missing:
-- **W's stop met**, "a parameter nothing fixes bound to anything but its declared bound", on row 612 (and row 591's form): in the review's `stopsMet`, lifted by POSITIONS, and on no list for Pavol, where N's and G's stops met each have an entry. W's report put it under "Stops" and not under "For Pavol", and the gather mapped only the report's own items.
+**Items for Pavol.** The gather mapped 51 item ids to PLAN entries (the journal's `pavolItems`; with the review's, 34 entry names, a few naming one entry two ways), `pavolUnrouted` empty; the review added review-routed.1. I read each named entry: items 43 to 47 (`PLAN.md:242-252`), item 38's sentence on R-611 (`:230`), the D5 entry with R-613 (`:536`), the rung T entry with N's two sites (`:342`), and the 24 entries of "Climb batch 10, listed for his review" (`:563-590`). Every one is there. Missing:
+- **W's stop met**, "a parameter nothing fixes bound to anything but its declared bound", on R-612 (and R-591's form): in the review's `stopsMet`, lifted by POSITIONS, and on no list for Pavol, where N's and G's stops met each have an entry. W's report put it under "Stops" and not under "For Pavol", and the gather mapped only the report's own items.
 
 **Rows the batch opened, 610 to 639.**
 - In PLAN's entries or items: 610, 611, 613, 614, 615, 617, 618, 620, 621 and 622 (item 47), 625, 626, 627, 628, 629, 630, 631, 632, 633, 634, 635, 637, 639; 623 is fixed.
 - No line in PLAN:
   - 612, a parameter bounded only from above whose bound mentions another static parameter keeps `BottomType` under walk (W's stop met): beside the D5 entry, as Pavol's;
-  - 616, walk failing on two upper bounds it cannot meet: beside row 591's entry, its sibling;
-  - 619, the compiled checker accepting an overloaded dotted method written bounded by `Any`, the run then dying: the next checker rung, with rows 610 and 617;
-  - 624, code generation refusing every varargs function and crashing on a varargs trait method: phase 5's code-generation list, with rows 559, 564, 565 and 594;
-  - 636, `AnyList`'s readings of an unknown element type, "a checker and language change": the `where`-clause line, with row 433 and `Maybe`'s empty case;
+  - 616, walk failing on two upper bounds it cannot meet: beside R-591's entry, its sibling;
+  - 619, the compiled checker accepting an overloaded dotted method written bounded by `Any`, the run then dying: the next checker rung, with R-610 and R-617;
+  - 624, code generation refusing every varargs function and crashing on a varargs trait method: phase 5's code-generation list, with R-559, R-564, R-565 and R-594;
+  - 636, `AnyList`'s readings of an unknown element type, "a checker and language change": the `where`-clause line, with R-433 and `Maybe`'s empty case;
   - 638, the bare `throw ForbiddenException` at five library sites and three tests: the next library rung's slips.
 
 **Lines the batch made stale.**
 - Phase 3 has no line for batch 10 and none for batch 11 (`PLAN.md:61-111`).
-- Item 6's walk-rung line for row 544 still says "the repair is not built and goes to batch 10's record" (`:95`); its checker-rung lines for rows 563, 574, 593 and 605 (`:102-105`) carry no "fixed by climb batch 10's rung C".
+- Item 6's walk-rung line for R-544 still says "the repair is not built and goes to batch 10's record" (`:95`); its checker-rung lines for R-563, R-574, R-593 and R-605 (`:102-105`) carry no "fixed by climb batch 10's rung C".
 - Item 7's P1 line says "being probed now ... for batch 10's record" (`:107`); P1 landed (`fd2c6ea10`) and its judgement waits for batch 11's record. Its row 602 line says "for the next library rung" (`:108`); N fixed it.
 - The handover's first section still says the last landing is climb batch 7b and the checker reports 59 errors (`microgpt-run-c-handover.md:15` and its opening paragraph), stale since batch 8, as batch 9's review noted.
-- Row 560's note says 11 sites remain in its second part; the landed list has 13.
+- R-560's note says 11 sites remain in its second part; the landed list has 13.
 
-**Script, manual and tool items.** Measures 1, 2, 4 and 5: the script. Measure 3: the manual's "Preparing a batch record". Measure 6: the tools line, already PLAN's (row 577). None has a PLAN line yet but measure 6.
+**Script, manual and tool items.** Measures 1, 2, 4 and 5: the script. Measure 3: the manual's "Preparing a batch record". Measure 6: the tools line, already PLAN's (R-577). None has a PLAN line yet but measure 6.
 
 **The checker-count check.** Every new or risen row of `compile-ladder/climb-batch-10/gate/checker-count.txt` against batch 9's:
 - No row is new and none rose: the same twelve apis, the table byte for byte the same. `#total 1`, `#locations 2`, `#crash none`.
@@ -395,4 +395,4 @@ Checked against `main` at `e7462efb7`, whose `PLAN.md` and ledger are those of t
 - Left: arrays about 95, ranges 36, self-typed bodies 30, tuple comparisons 18 (item 43), 13 waiting on item 36, about 60 one-offs with rows.
 - The blind designer's two risks:
   - compiled varargs programs that use the parameter are refused with a message until the switch-over;
-  - `String`'s four operator families still load: walk skips symbolic operators, as the checker does (row 611).
+  - `String`'s four operator families still load: walk skips symbolic operators, as the checker does (R-611).

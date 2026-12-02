@@ -40,7 +40,7 @@ interpreter.md, "What walk checks" (line 57). By default, nothing changes. "By d
 
 library.md, "Designing a change" (line 33). Same as interpreter.md. "By default" suggests a third way to see the checker's refusals of a library edit, which the list at lines 51-54 does not hold.
 
-revival-changes.md, "Traits and objects", self-typed traits (line 41). I would return `self` at `X` from a conditional, a `case`, a function expression or a local function. In a `typecase` that gives `self` in one arm and another value in another, I would bind `self` first. I could not tell whether this rule holds at `X`, or only at a type that a `comprises` clause lists. On row 1052 I would do nothing: the text gives no action.
+revival-changes.md, "Traits and objects", self-typed traits (line 41). I would return `self` at `X` from a conditional, a `case`, a function expression or a local function. In a `typecase` that gives `self` in one arm and another value in another, I would bind `self` first. I could not tell whether this rule holds at `X`, or only at a type that a `comprises` clause lists. On R-1052 I would do nothing: the text gives no action.
 
 revival-changes.md, line 43. The new row number changes no action.
 
@@ -111,7 +111,7 @@ C1. Line 32.
 C2. Line 74.
 - Passage: "(F-385)".
 - Kind: a record entry named as the source of a claim.
-- Problem: the number gives only provenance, and the sentence after it already sends a worker that investigates the class loader to rows 408 and 559.
+- Problem: the number gives only provenance, and the sentence after it already sends a worker that investigates the class loader to R-408 and R-559.
 - Confidence: low.
 - Fix: delete "(F-385)".
 
@@ -141,21 +141,21 @@ C6. Line 129.
 - Kind: a term not defined where it is used.
 - Problem: line 128 calls the same thing a "binder", and "a clause's name" can read as a label of the clause, so a worker must rebuild the example to know what fails.
 - Confidence: medium.
-- Fix: restate: "Where a `typecase` clause types its binder at a trait above the selector's object type, a method call on the binder fails the JVM's verification, as `typecase a of x: Shape => x.nm()` for `a: Sq` and `object Sq extends Shape` (ledger row 1067)."
+- Fix: restate: "Where a `typecase` clause types its binder at a trait above the selector's object type, a method call on the binder fails the JVM's verification, as `typecase a of x: Shape => x.nm()` for `a: Sq` and `object Sq extends Shape` (ledger R-1067)."
 
 C7. Line 130.
-- Passage: "The checker refuses a method of a type parameter's bound, called on a clause's name whose type meets that parameter with a trait: `x'.name()` in an arm `x': Marked` over `x: X`, `X extends Shape` (ledger row 1072)."
+- Passage: "The checker refuses a method of a type parameter's bound, called on a clause's name whose type meets that parameter with a trait: `x'.name()` in an arm `x': Marked` over `x: X`, `X extends Shape` (ledger R-1072)."
 - Kind: a sentence that reads two ways.
 - Problem: the sentence packs the rule, an undefined verb ("meets") and a compressed example into one line, so a worker cannot tell which call is refused without rebuilding the program.
 - Confidence: medium.
-- Fix: restate: "In a `typecase` over a value `x` of a type parameter `X`, as `X extends Shape`, a clause `x': Marked =>` gives its binder `x'` the type `X & Marked`. The checker refuses a call on `x'` of a method of `X`'s bound, as `x'.name()` for a method `name` of `Shape` (ledger row 1072). Call it on the selector, as `x.name()`."
+- Fix: restate: "In a `typecase` over a value `x` of a type parameter `X`, as `X extends Shape`, a clause `x': Marked =>` gives its binder `x'` the type `X & Marked`. The checker refuses a call on `x'` of a method of `X`'s bound, as `x'.name()` for a method `name` of `Shape` (ledger R-1072). Call it on the selector, as `x.name()`."
 
 C8. Line 132.
 - Passage: "A function expression whose type is an intersection dies when its closure is made".
 - Kind: a claim that a worker could not check.
 - Problem: a worker cannot tell which of its function expressions have an intersection type, so it cannot obey "Write none".
 - Confidence: medium.
-- Fix: restate with one example of the form, taken from the test of ledger row 559, as "A function expression whose type is an intersection, as `<example>`, dies when its closure is made".
+- Fix: restate with one example of the form, taken from the test of ledger R-559, as "A function expression whose type is an intersection, as `<example>`, dies when its closure is made".
 
 ### references/interpreter.md
 
@@ -178,18 +178,18 @@ L1. Line 33.
 ### references/revival-changes.md
 
 R1. Line 41.
-- Passage: "One shape fails the JVM's verification when its class loads: a `typecase` with `self` in one arm and another value in the other (row 1070). The row's test returns `self` at `R`, the type that its trait's `comprises { R }` lists. In that arm, bind `self` at the returned type, as `do r: R = self; r end`."
+- Passage: "One shape fails the JVM's verification when its class loads: a `typecase` with `self` in one arm and another value in the other (R-1070). The row's test returns `self` at `R`, the type that its trait's `comprises { R }` lists. In that arm, bind `self` at the returned type, as `do r: R = self; r end`."
 - Kind: a sentence that reads two ways, and a test named as the source of a rule.
 - Problem: by lines 38-39, a trait with `comprises { R }` is not self-typed, so a worker cannot tell whether the failure holds at `X` in a self-typed trait, or only at a type that a `comprises` clause lists.
 - Confidence: high.
-- Fix: delete "The row's test returns ... lists." and state the shape at its real scope. If it holds at `X`: "One shape fails the JVM's verification when its class loads: a `typecase` that gives `self` in one arm and another value in another (row 1070). In that arm, bind `self` at the result type first, as `do s: X = self; s end`." If it holds only at a listed type, move the rule to `compiler.md`, "Traps of the compiled path", beside the `comprises` trap of ledger row 1071.
+- Fix: delete "The row's test returns ... lists." and state the shape at its real scope. If it holds at `X`: "One shape fails the JVM's verification when its class loads: a `typecase` that gives `self` in one arm and another value in another (R-1070). In that arm, bind `self` at the result type first, as `do s: X = self; s end`." If it holds only at a listed type, move the rule to `compiler.md`, "Traps of the compiled path", beside the `comprises` trap of ledger R-1071.
 
 R2. Line 41.
-- Passage: "For a generic object that lists `T` first in its `extends` clause, no test runs such a body, and it may fail when the class loads (row 1052)."
+- Passage: "For a generic object that lists `T` first in its `extends` clause, no test runs such a body, and it may fail when the class loads (R-1052)."
 - Kind: a claim that a worker could not check.
 - Problem: "may fail" gives no action, and the earlier fix (declare the method in `T` without a body) is gone, so a worker does not know whether to write such a body.
 - Confidence: medium.
-- Fix: restate: "For a generic object that lists `T` first in its `extends` clause, no test covers such a body (row 1052). Before a compiled program relies on one, write a compiled test of it."
+- Fix: restate: "For a generic object that lists `T` first in its `extends` clause, no test covers such a body (R-1052). Before a compiled program relies on one, write a compiled test of it."
 
 R3. Line 41.
 - Passage: "also from an arm of a conditional or a `case` expression, a function expression or a local function".
@@ -199,11 +199,11 @@ R3. Line 41.
 - Fix: delete the clause, so the sentence reads "A compiled body of `T` that returns `self` at `X` runs."
 
 R4. Line 91.
-- Passage: "An undefined name in a tuple arm still binds on both paths, with no message (row 1064)."
+- Passage: "An undefined name in a tuple arm still binds on both paths, with no message (R-1064)."
 - Kind: a sentence that reads two ways.
 - Problem: "binds" can mean that the arm matches or that the name becomes a variable, and "with no message" clashes with the next sentence, where the compiled checker refuses the arm with a message.
 - Confidence: medium.
-- Fix: restate: "In a tuple arm, an undefined name is read as a binder that takes any element, and no message names it undefined (row 1064)."
+- Fix: restate: "In a tuple arm, an undefined name is read as a binder that takes any element, and no message names it undefined (R-1064)."
 
 R5. Line 91.
 - Passage: "Write an arm over every value as `x: Any =>`, not as the team's `x =>`."
@@ -270,8 +270,8 @@ W2. Line 52.
 - A worker on walk misses that walk also stops on an untyped tuple binder in a `typecase`, because the rule is only in the compiled part: `references/compiler.md`, line 128.
 - A worker runs `FORTRESS_LIBRARY=one fortress typecheck` as a check of a walk program or of a library edit, a use that no part states or bounds: `references/interpreter.md`, line 57, and `references/library.md`, line 33.
 - A worker applies the `typecase` fix for `self` at `X` when the row holds at a listed type, or the reverse: `references/revival-changes.md`, line 41.
-- A worker writes the body of row 1052 with no warning that it should test it first, because the old fix is gone and no new action replaces it: `references/revival-changes.md`, line 41.
-- A worker meets the checker's refusal of rows 1074 and 1075 and cannot match it, because no message is quoted: `references/compiler.md`, line 117.
+- A worker writes the body of R-1052 with no warning that it should test it first, because the old fix is gone and no new action replaces it: `references/revival-changes.md`, line 41.
+- A worker meets the checker's refusal of R-1074 and R-1075 and cannot match it, because no message is quoted: `references/compiler.md`, line 117.
 
 ## 6. The count
 

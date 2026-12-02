@@ -1,12 +1,12 @@
-<!-- Row 488's probe, before batch N: is the trait table's clause cache (fortress.analyzer.clauses.cache, TraitTable.scala:81-97) the cause of the compiled checker's errors in big operators' bodies that move with its earlier queries? Asked by the batch 7C review's finding 4 (reviews/batch-7C-review.md:109-114) and PLAN.md's "Work that can start now" (PLAN.md:191 at 581356f32); ledger row 488. For the coordinator, then the planner of batch N, whose rung I works in the compiled checker. Written 2026-09-28 from 17:20 to 20:05 UTC by an Opus worker on main, 7a9d6fb73 at the start (batch 6.5's fd5cb4864 and 581356f32 landed on main while it ran; the runs that count predate their effect, runs.txt). The gate's own tools, one JVM at a time, no ant, no tracked file touched outside explorations/reviews/row-488-probe.md and explorations/reviews/row-488-probe/. -->
+<!-- R-488's probe, before batch N: is the trait table's clause cache (fortress.analyzer.clauses.cache, TraitTable.scala:81-97) the cause of the compiled checker's errors in big operators' bodies that move with its earlier queries? Asked by the batch 7C review's finding 4 (reviews/batch-7C-review.md:109-114) and PLAN.md's "Work that can start now" (PLAN.md:191 at 581356f32); ledger R-488. For the coordinator, then the planner of batch N, whose rung I works in the compiled checker. Written 2026-09-28 from 17:20 to 20:05 UTC by an Opus worker on main, 7a9d6fb73 at the start (batch 6.5's fd5cb4864 and 581356f32 landed on main while it ran; the runs that count predate their effect, runs.txt). The gate's own tools, one JVM at a time, no ant, no tracked file touched outside explorations/reviews/row-488-probe.md and explorations/reviews/row-488-probe/. -->
 
-# Row 488's probe: the trait table's clause cache, on and off
+# R-488's probe: the trait table's clause cache, on and off
 
 ## The answer
 
 1. No, on the landed build. With the clause cache off, the distance stage gives the same 626 errors as with it on and as batch 7C's gate, site for site. The count stage gives the same 75, line for line.
 2. All three sites read the same both ways. The error at `Library/FortressLibrary.fss:1535` is there, `:304` and `:314` keep the landed spelling, and the `Comprehension` site stays at `:3416`. If the cache were the cause, the cache-off list would be the no-queries list, and it is not.
-3. So row 488's history dependence lives outside the trait table's two memos. The base build's half of the test was stopped when batch 6.5 changed the library under it; by reading, the memo gives the same answers there too. With the cache off the runs took 4,718 s and 1,149 s, against 801 s and 112 s with it.
+3. So R-488's history dependence lives outside the trait table's two memos. The base build's half of the test was stopped when batch 6.5 changed the library under it; by reading, the memo gives the same answers there too. With the cache off the runs took 4,718 s and 1,149 s, against 801 s and 112 s with it.
 
 ## What was run
 
@@ -25,12 +25,12 @@ The runs, in order (`row-488-probe/runs.txt` has each run's full machine line an
 
 Where I departed from the brief:
 - **The two copies.** The tracked count tool cannot finish with the cache off, which is run 2. The skeptic's cache-off rate, 50 declarations in 30 minutes, put the distance tool's 5,400-second cap at risk. The two copies' diffs are in `runs.txt`. In the event, run 4 would have fitted under the tracked cap at this load.
-- **Whole stages, not three declarations.** PLAN.md's line names "the declarations of row 488's three sites". I ran whole stages, as the brief asks. The variable under test is what the checker queried earlier, and a run restricted to three declarations would change that. The tools have no declaration filter either, and the per-declaration counts still give the three sites' declarations.
+- **Whole stages, not three declarations.** PLAN.md's line names "the declarations of R-488's three sites". I ran whole stages, as the brief asks. The variable under test is what the checker queried earlier, and a run restricted to three declarations would change that. The tools have no declaration filter either, and the per-declaration counts still give the three sites' declarations.
 - **A sixth run, stopped.** I started the distance stage with the base's `TypeHierarchyChecker` and the cache off, the other half of the test. It would show whether the base's own list moves with the cache. I stopped it before its first component declaration: batch 6.5's `fd5cb4864` had rewritten `Library/FortressLibrary.fss` in this tree at 19:28 UTC, and the build was recompiled at 19:47 while the run went on. Neither change touched runs 1 to 5, and `runs.txt` gives the evidence.
 
 ## Site by site
 
-The four sites that row 488 names (the three the review names, plus the `Comprehension` site the same edit moved). The lines are errors.py's, from each run's per-site list.
+The four sites that R-488 names (the three the review names, plus the `Comprehension` site the same edit moved). The lines are errors.py's, from each run's per-site list.
 - **Without the queries.** This is the skeptic's broad form: the landed hierarchy verdicts without `everyKnownSubtypeListed`'s subtype queries. The base's list is this list plus the two H2 errors (`rung-comprises-checker/probes/skeptic/distance-attribution.txt`).
 - **The other three columns** are the 7C gate and today's two runs.
 
@@ -45,7 +45,7 @@ The four sites that row 488 names (the three the review names, plus the `Compreh
 - **The sorted per-site lists.** The gate's list, today's cache-on list and today's cache-off list all hash to `f9f0f402377252b3`: 626 errors plus the header line. That is also the hash of the rung's post-edit run and the skeptic's landed run. Diffing each of today's lists against the gate's, before the scratch was deleted, gave nothing.
 - **The no-queries list.** The broad form's list is rebuilt from the gate's list and the skeptic's diff, and it hashes to `fcbfd744395f02e1`, the skeptic's own hash for it. So the list the cache would have produced if it were the cause was in hand, and the cache-off run did not produce it.
 - **The tables.** Today's two tables are identical except for their `#seconds` and `#machine` rows (`distance-on.txt`, `distance-off.txt`). The same holds against the gate's `distance.txt`, and errors.py's tallies agree too.
-- **Per declaration.** The error counts of all 647 declaration records (639 checked, 8 crashed), in the order checked, are identical with the cache on and off (`distance-decls.tsv`). Row 488's sites are `FortressLibrary`'s declarations 35, 38 and 89, and 290 and 294 for the `Comprehension` pair. With the cache off, declaration 89 (`:1534-1535`) had already counted its one error 24 minutes into the run.
+- **Per declaration.** The error counts of all 647 declaration records (639 checked, 8 crashed), in the order checked, are identical with the cache on and off (`distance-decls.tsv`). R-488's sites are `FortressLibrary`'s declarations 35, 38 and 89, and 290 and 294 for the `Comprehension` pair. With the cache off, declaration 89 (`:1534-1535`) had already counted its one error 24 minutes into the run.
 
 **The count stage.**
 - The two tables, `count-on.txt` and `count-off.txt`, are identical: `#total 75`, `FortressLibrary` 132, `RangeInternals` 18, no crash.
@@ -56,8 +56,8 @@ The four sites that row 488 names (the three the review names, plus the `Compreh
 
 ## What it means for batch N's rung I
 
-- **Rung I may edit `TraitTable.scala`** for its coercion lookup without owing row 488 anything about the memo. The memo stays on. Switching it off is no control for anything: it changes no answer, and it makes the count stage outrun its own cap.
-- **Row 488 stays open, with its mechanism unknown, and the effect is real.**
+- **Rung I may edit `TraitTable.scala`** for its coercion lookup without owing R-488 anything about the memo. The memo stays on. Switching it off is no control for anything: it changes no answer, and it makes the count stage outrun its own cap.
+- **R-488 stays open, with its mechanism unknown, and the effect is real.**
   - It is caused: the hierarchy pass's extra queries produce it (the skeptic's three builds).
   - It is deterministic: five runs of the landed build now agree site for site. They are the rung's post-edit run, the skeptic's landed run, the 7C gate, and today's two runs, one of them with the cache off.
   - Rung I's inference adds subtype queries of its own. So after rung I's edit, a move in the BR family or its neighbours is the edit's until shown otherwise.
@@ -68,7 +68,7 @@ The four sites that row 488 names (the three the review names, plus the `Compreh
   - The schema analyzer's memos (`fortress.schema.subtype.cache`, `TypeSchemaAnalyzer.scala:53`, `:90`, `:148`).
   - These memos belong to each analyzer instance, not to the trait table. The open question is whether the hierarchy pass queries the same instance that the body check later reads.
   - The technique used here tests each one: the whole distance stage once per switch turned off, with the lists compared. The stage takes about 13 minutes on an idle machine.
-  - This belongs to row 488's repair on batch 8's line, unless the planner wants the mechanism before N.
+  - This belongs to R-488's repair on batch 8's line, unless the planner wants the mechanism before N.
 - **The unrun half.** This probe shows that the cache does not produce the landed build's moves. It does not show that the base build's list is free of the cache.
   - By reading, it is, up to source positions.
     - `parents` and `excludesClause` read only the trait table and the key (`TypeAnalyzer.scala:721-723`, `:735-740`, `:760-775`).
@@ -80,4 +80,4 @@ The four sites that row 488 names (the three the review names, plus the `Compreh
 
 This is for the coordinator; this probe edits neither file.
 - **FACTS.md:70** (at 581356f32; :69 when the review cited it). The line's "no answer of the checker changed" now has a distance-stage measurement behind it: this probe, 626 errors site for site. Its timings describe the tree of 2026-09-23. On today's tree the count stage takes 112 s with the cache and 1,149 s without, and the distance stage's `FortressLibrary` takes 515 s with it and 3,836 s without, at the loads in `runs.txt`.
-- **Row 488.** The candidate cause, the memos keyed by `TraitType`, is ruled out on the landed build. The sentence "A stage run with `-Dfortress.analyzer.clauses.cache=false` on both builds would settle it" is answered for the landed build, with the base build's half open as above.
+- **R-488.** The candidate cause, the memos keyed by `TraitType`, is ruled out on the landed build. The sentence "A stage run with `-Dfortress.analyzer.clauses.cache=false` on both builds would settle it" is answered for the landed build, with the base build's half open as above.

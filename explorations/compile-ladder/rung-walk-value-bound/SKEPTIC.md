@@ -11,7 +11,7 @@ Head judged: a51547fd6e (code fcdf7bc2da). Head after the fixes: 6b4c26456f, bef
 5. **The tests.** Each file has one comment line; each citation names a file and a section that exists (inference.tex "The Static Arguments of a Call", traits.tex "Value Traits", var-ref.tex "Identifier References", overloading.tex "Declarations with Static Parameters"). The guard without a return type asserts a pair that the rule accepts (the body is a `ZZ32`).
 6. **The names the rung adds**: `plainInsideGeneric`, `returnRuleAtObjectArguments`, `writesReturnType`, `differAtObjects` and the six test names each occur in one file only.
 7. **The report's cited lines**, each opened with `sed -n`. One was wrong (fix 2). The others say what the report claims.
-8. **The ledger.** Row 788 already holds the cause of one pair my programs met (below). Rows 697 and 785 are as the report reads them.
+8. **The ledger.** R-788 already holds the cause of one pair my programs met (below). R-697 and R-785 are as the report reads them.
 
 ## My programs
 
@@ -35,9 +35,9 @@ All under `tmp/rung-walk-value-bound/skeptic/`, each run under walk on the rung'
 | SkH, SkJ: a functional method without a return type, and one of a generic object, beside a generic function | `method`, `3` | the same |
 | SkP: `lab(a: Ob) = 7` beside `lab[\T\](a: T): String` | `PASS` | `PASS` |
 
-SkE and SkD's `mix` are valid: the second argument is a `Lo` itself, so every instance that applies has `T` at or above `Lo`. SkM, SkI and SkN are invalid by the rule's letter (the instance at `Any` applies to an `Ob` and returns `Any`'s instance; `Bx[\Ob\]` is not below `Bx[\Any\]`), and the compiled checker refuses each. SkG is an invalid pair that still loads: its cause is row 788's, an object type over a static parameter read as excluding, before the shortcut is reached; the rung does not change it and the row stands. SkP is row 1044's kind.
+SkE and SkD's `mix` are valid: the second argument is a `Lo` itself, so every instance that applies has `T` at or above `Lo`. SkM, SkI and SkN are invalid by the rule's letter (the instance at `Any` applies to an `Ob` and returns `Any`'s instance; `Bx[\Ob\]` is not below `Bx[\Any\]`), and the compiled checker refuses each. SkG is an invalid pair that still loads: its cause is R-788's, an object type over a static parameter read as excluding, before the shortcut is reached; the rung does not change it and the row stands. SkP is R-1044's kind.
 
-**The compiled path.** The diff touches no file of the compiled path, so the base build's result stands for both. `old-fortress.sh ... compile`: SkM, SkN and SkP are refused ('the return type of Ob->Any ... should be a subtype of the'), SkO (`sel(a: Ob, b: Ob): Ob`) is refused, which is row 542 and rung X's; SkT and SkV compile. SkS, the value-bound program at a program's own value object, compiles and runs on the base build: `3`, `4`, `PASS`, as the rung's walk prints. On the rung's build `fortress run SkS` stops with `NoSuchMethodError` on `fortress.CompilerBuiltin.coerce_ZZ32`: the worker's build emptied the worktree's caches and no library order was run after it, which a walk rung does not need; I ran none, as the brief asks.
+**The compiled path.** The diff touches no file of the compiled path, so the base build's result stands for both. `old-fortress.sh ... compile`: SkM, SkN and SkP are refused ('the return type of Ob->Any ... should be a subtype of the'), SkO (`sel(a: Ob, b: Ob): Ob`) is refused, which is R-542 and rung X's; SkT and SkV compile. SkS, the value-bound program at a program's own value object, compiles and runs on the base build: `3`, `4`, `PASS`, as the rung's walk prints. On the rung's build `fortress run SkS` stops with `NoSuchMethodError` on `fortress.CompilerBuiltin.coerce_ZZ32`: the worker's build emptied the worktree's caches and no library order was run after it, which a walk rung does not need; I ran none, as the brief asks.
 
 ## The reserved points, each by a program
 
@@ -56,7 +56,7 @@ Both are corrections; no code changed, so nothing was built and no suite was run
        Tests run: 2,  Failures: 2,  Errors: 0
 
    Passing on the head: `explorations/compile-ladder/rung-inference-walk/harness-one.sh $PWD/tmp/rung-walk-value-bound/skeptic/h1 ProjectFortress/tests/GenericBesidePlainEveryInstanceWalk.fss ProjectFortress/tests/OverloadedGenericValueBoundWalk.fss`: `PASS`, `PASS`, 'OK (2 tests)'. record.md's finding 1 is narrowed to an overloaded function, finding 3 counts four kinds of pair, and the FACTS entry states the static-argument clause and names the two tests. Settled by: the Return Type Rule (Specification/advanced/overloading.tex:555-559) and that section's paragraph on instantiation exclusion.
-2. **6b4c26456f, the Effect and a citation.** `Specification/appendices/changes.tex:2718-2720`: the Effect of `revival-expected-contexts`, to which the edited box points, named row 1019 alone for the places where walk keeps a generic function; it now names the declared return type and the field of an object, row 1036, in the box's words. The worker listed it for the curator and did not edit it because the section names the box alone; it argues nothing for the old sentence. Settled by the section's step 3 ('name the declared return type and the field of an object beside the immutable top-level variable') and row 1036. The path is outside the section's files and is a point to report. REPORT.md's problem line cited `number-object-merge.md:110`, obstacle 4; obstacles 5 and 6 are lines 111 and 112.
+2. **6b4c26456f, the Effect and a citation.** `Specification/appendices/changes.tex:2718-2720`: the Effect of `revival-expected-contexts`, to which the edited box points, named R-1019 alone for the places where walk keeps a generic function; it now names the declared return type and the field of an object, R-1036, in the box's words. The worker listed it for the curator and did not edit it because the section names the box alone; it argues nothing for the old sentence. Settled by the section's step 3 ('name the declared return type and the field of an object beside the immutable top-level variable') and R-1036. The path is outside the section's files and is a point to report. REPORT.md's problem line cited `number-object-merge.md:110`, obstacle 4; obstacles 5 and 6 are lines 111 and 112.
 
 ## Where I differ from the worker's account
 
@@ -66,7 +66,7 @@ Both are corrections; no code changed, so nothing was built and no suite was run
 
 ## The three homes
 
-Rows 997 and 998: home 1, the worker's two tests, with the two of fix 1. Rows 550 and 1036 and row 1044: home 2, their `XXX` tests, each seen green as an expected failure in the worker's runs. row 1045: home 3, a row; the refusal is held by `NonValueBelowValueTypeWalk`. SkG's pair: row 788, with its test.
+R-997 and R-998: home 1, the worker's two tests, with the two of fix 1. R-550 and R-1036 and R-1044: home 2, their `XXX` tests, each seen green as an expected failure in the worker's runs. R-1045: home 3, a row; the refusal is held by `NonValueBelowValueTypeWalk`. SkG's pair: R-788, with its test.
 
 ## The failure-mode question
 
@@ -74,4 +74,4 @@ Three loud failures become quiet. A type parameter below a value type no longer 
 
 ## For the curator
 
-The worker's two questions stand: whether walk should refuse at an object type a more specific declaration that writes no return type (row 1044), and what becomes of the team's `XXXNonValueOfValue.fss` (row 1045). Its third, the Effect at changes.tex, is answered by fix 2.
+The worker's two questions stand: whether walk should refuse at an object type a more specific declaration that writes no return type (R-1044), and what becomes of the team's `XXXNonValueOfValue.fss` (R-1045). Its third, the Effect at changes.tex, is answered by fix 2.

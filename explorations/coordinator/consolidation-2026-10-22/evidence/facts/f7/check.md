@@ -2,7 +2,7 @@
 
 # FACTS chunk f7: the check
 
-Read on `main` at `772a5a2af`. Sources: `facts-extract.sh 'F-N'` and `'history:F-N'` for each entry; `assessment.md`; the report sections each entry cites; ledger rows 355, 561, 627, 661, 686, 687, 689, 690, 695, 710, 711, 712 and 713; P-53, P-54, P-146, F-53, F-151, F-228 and F-264; review-queue items 212 and 234; and the code and tests named below. I ran no build and no test. Every code claim below is from reading the code.
+Read on `main` at `772a5a2af`. Sources: `facts-extract.sh 'F-N'` and `'history:F-N'` for each entry; `assessment.md`; the report sections each entry cites; ledger R-355, R-561, R-627, R-661, R-686, R-687, R-689, R-690, R-695, R-710, R-711, R-712 and R-713; P-53, P-54, P-146, F-53, F-151, F-228 and F-264; review-queue items 212 and 234; and the code and tests named below. I ran no build and no test. Every code claim below is from reading the code.
 
 ## F-90
 
@@ -23,7 +23,7 @@ Everything else holds:
 - the `also do` blocks (`:2872-2912`);
 - `TransposedMatrix`'s three bodies (`:2951-2953`);
 - `SUFFIX_SUM` (`:4896`);
-- row 661: NEGATIVE-VERIFIED, and its claim is the sentence's "a strided range `a:b:c` is declared `Range[\ZZ32\]`, which is no generator, so the compiled checker refuses `seq(a:b:c)`" (`Library/FortressLibrary.fsi:2412`).
+- R-661: NEGATIVE-VERIFIED, and its claim is the sentence's "a strided range `a:b:c` is declared `Range[\ZZ32\]`, which is no generator, so the compiled checker refuses `seq(a:b:c)`" (`Library/FortressLibrary.fsi:2412`).
 
 ### Comprehension
 
@@ -35,7 +35,7 @@ The cold reader's account matches the sources except where the entry is silent:
 - the range forms;
 - the gate.
 
-The reader also saw failure 1: "Nothing named fails if the checker stops accepting them." The reader's consequence, "write a `#` range and `.reverse`", is row 661's own workaround.
+The reader also saw failure 1: "Nothing named fails if the checker stops accepting them." The reader's consequence, "write a `#` range and `.reverse`", is R-661's own workaround.
 
 ### Failures by class
 
@@ -81,14 +81,14 @@ The rest of the reader's account matches.
 
    That widening is the coordinator's default, not P-146's ruling. It is in the report's header, "deviation: the self parameter is also read through a bound naming a self-typed trait that the trait extends at it (the coordinator's default)", and in review-queue item 212, "Default: as built". The record's text of 2026-10-14 06:09Z kept it: "a type parameter `X` bounded by the trait at its own parameters, or by a self-typed trait that the trait extends at `X`". Read with the narrow definition, "refuses an extender at another type" seems to refuse the team's `Containment` mixins, which the code accepts. Review-queue item 234 raises this very misreading for P-146.
 2. **The distance count of 29 is not the distance's fall.** The rewrite says "when it landed it cleared 29 sites of the distance, one measurement". Report section 4 has "DISTANCE DOWN 85 -> 55 (-30)", made up of S1 29 → 0, R4 1 → 0, BR −1 and OT +1. The 29 are class S1, the self-typed bodies (section 10: "the distance stage the 29 sites"). The cold reader read "the distance dropped by 29". Stating it as one measurement is right, as the assessment asks.
-3. **Row 695's condition is unclear, and its status is missing.** The rewrite says: "A compiled body that returns `self` fails verification when the parameter is an object type (row 695)". The row is about a default body that returns `self` as the trait's self-type parameter, and it "dies at class load with `VerifyError`". It is "Reached since F-225, at an object-typed `S` only". Its status is NEGATIVE-BOUNDED, an open defect, which the entry does not say.
+3. **R-695's condition is unclear, and its status is missing.** The rewrite says: "A compiled body that returns `self` fails verification when the parameter is an object type (R-695)". The row is about a default body that returns `self` as the trait's self-type parameter, and it "dies at class load with `VerifyError`". It is "Reached since F-225, at an object-typed `S` only". Its status is NEGATIVE-BOUNDED, an open defect, which the entry does not say.
 
 The rest holds:
 - the `comprises` condition, restored (`SelfParamDisambiguator.scala:77-83`; the team's case, `Some(comprises@_::_)`, is already at `5a68404fd`);
 - the example `object Bad extends Integral[\ZZ32\]` (P-146);
 - P-146's exception, `Integral`'s `numerator`;
 - walk;
-- rows 710 and 355, both NEGATIVE-VERIFIED.
+- R-710 and R-355, both NEGATIVE-VERIFIED.
 
 ### Comprehension
 
@@ -96,8 +96,8 @@ The rest holds:
 - The reader was unsure of the following:
   - "keeps the signatures plain";
   - "sites";
-  - "the parameter" in row 695;
-  - whether rows 710 and 355 are accepted effects or defects owed;
+  - "the parameter" in R-695;
+  - whether R-710 and R-355 are accepted effects or defects owed;
   - the meaning of `comprises {...}`.
 - From the narrow definition, the reader concluded "A worker can rely on `self: X` inside the body of a self-typed trait". That holds, but the reader cannot know that it also holds for the mixin form.
 
@@ -105,11 +105,11 @@ The rest holds:
 
 - **Uncertain fidelity, settled by the code and the review queue** (failure 1). Add: "It also takes a parameter bounded by a self-typed trait that the trait extends at that parameter, as the team's `Containment` mixins are: a default of the coordinator's, waiting for the curator's review (review-queue item 212)."
 - **Wording** (failure 2, and the reader's "sites"): "When it landed, the distance stage's self-type class fell from 29 errors to 0 (the distance from 85 to 55), one measurement on that tree." The skill defines the distance as errors. It does not define "sites".
-- **Wording** (failure 3): "A compiled default body that returns `self` dies at class load with a `VerifyError` when the trait's self-type parameter is an object type, as in `object Pt(…) extends Shape[\Pt\]`: an open defect (row 695)."
+- **Wording** (failure 3): "A compiled default body that returns `self` dies at class load with a `VerifyError` when the trait's self-type parameter is an object type, as in `object Pt(…) extends Shape[\Pt\]`: an open defect (R-695)."
 - **Wording**:
   - "the methods' signatures keep `self` at the plain trait type `C[\X\]`" (P-146; the 06:09Z text: "each functional method's signature keeps `C[\X\]`");
   - "types `self` in the method bodies as `C[\X\] & X`";
-  - "it refuses, rightly, two team declarations, each an open row: the demo `trips.fss`'s `generator` (row 710) and `PureList`'s `List` (row 355)" (both are classed "library bug").
+  - "it refuses, rightly, two team declarations, each an open row: the demo `trips.fss`'s `generator` (R-710) and `PureList`'s `List` (R-355)" (both are classed "library bug").
 - **Concept: a `comprises` clause that lists only `...`, an open list.** It belongs in the `fortress-repo` core, "Traits and objects, no classes", beside `comprises {A, B}`. It is missing from `concepts.md`.
 
 ## F-226
@@ -117,14 +117,14 @@ The rest holds:
 ### Fidelity
 
 The meaning is unchanged, and the new detail citations are right:
-- `rung-overloading-checker/REPORT.md` section 6, "The capture", holds row 561's fix;
-- `rung-checker-expected-type/REPORT.md` section 1 holds row 627's `instantiateMethodApart`. It also gives the reason for the last sentence: "The same substitution serves the method environment of a trait's body, so a call by name inside a trait that inherits the method is repaired too".
+- `rung-overloading-checker/REPORT.md` section 6, "The capture", holds R-561's fix;
+- `rung-checker-expected-type/REPORT.md` section 1 holds R-627's `instantiateMethodApart`. It also gives the reason for the last sentence: "The same substitution serves the method environment of a trait's body, so a call by name inside a trait that inherits the method is repaired too".
 
 The tests exist. `InheritedMethodByNameStaticParamSameName` is a `typecheck` test, which fits a claim about the checker. "Get the same renaming" keeps "are repaired alike". `name$i` is the code's form (`STypesUtil.scala:1876`; `typechecker/OverloadingChecker.scala:224-225`).
 
 ### Comprehension
 
-1. **"From its trait's" sends the reader to the wrong trait.** The reader read "from its trait's in the overloading check" as "apart from the static parameters of the method's trait", the declaring trait. The code renames parameters whose names are those of "the trait or object being checked", that is, the inheriting one (`typechecker/OverloadingChecker.scala:214-216`, `env.contains`). Row 561 says the same: "capture the inheriting trait's parameter of the same name". The record's text has the same wording.
+1. **"From its trait's" sends the reader to the wrong trait.** The reader read "from its trait's in the overloading check" as "apart from the static parameters of the method's trait", the declaring trait. The code renames parameters whose names are those of "the trait or object being checked", that is, the inheriting one (`typechecker/OverloadingChecker.scala:214-216`, `env.contains`). R-561 says the same: "capture the inheriting trait's parameter of the same name". The record's text has the same wording.
 2. **"Whose names the arguments mention"** is unclear. These are the static arguments that instantiate the method's declaring trait, read from the receiver's type (`STypesUtil.scala:1850-1853`: "instantiated with its declaring trait's static arguments, each of its own static parameters whose name the arguments mention renamed apart first").
 3. **`name$i`**: the entry does not say what `i` is. It is the least positive integer that gives an unused name (`Iterator.from(1)…find`).
 4. **`commonInheritedMethods`**: the entry gives neither its file nor its role.
@@ -133,7 +133,7 @@ The tests exist. `InheritedMethodByNameStaticParamSameName` is a `typecheck` tes
 ### Failures by class
 
 - **Wording** (1): "from the static parameters of the trait or object that inherits it, in the overloading check".
-- **Wording** (2 to 5): "At a call, `commonInheritedMethods` (`scala_src/useful/STypesUtil.scala`) instantiates each method that the receiver's type inherits at the static arguments of its declaring trait. It first renames each of the method's own static parameters whose name those arguments mention to `name$i`, with `i` the least positive integer that gives an unused name; the checker's messages print that form (row 627). The same function builds the methods that a trait's body sees, so a call of an inherited method by its bare name inside a trait gets the same renaming."
+- **Wording** (2 to 5): "At a call, `commonInheritedMethods` (`scala_src/useful/STypesUtil.scala`) instantiates each method that the receiver's type inherits at the static arguments of its declaring trait. It first renames each of the method's own static parameters whose name those arguments mention to `name$i`, with `i` the least positive integer that gives an unused name; the checker's messages print that form (R-627). The same function builds the methods that a trait's body sees, so a call of an inherited method by its bare name inside a trait gets the same renaming."
 - **Concept: renaming apart.** `concepts.md` already lists it for `references/compiler.md`. The reader understood it.
 
 ## F-227
@@ -146,26 +146,26 @@ The tests exist. `InheritedMethodByNameStaticParamSameName` is a `typecheck` tes
 
 The rest holds:
 - the row statuses: 686, 687, 689, 690 and 711 are FIXED, 712 is NEGATIVE-VERIFIED and 713 is CONTESTED;
-- row 713's unsettled Appendix I question, restored from 14:58Z;
+- R-713's unsettled Appendix I question, restored from 14:58Z;
 - `XXXOverloadTwoBoundsClosedTraitExclusion` pins the refusal (`compile_err_contains=Invalid overloading of f`);
 - the globs match 11 tests.
 
 ### Comprehension
 
 1. **"Against" is ambiguous.** The reader could not tell what "only against a conjunct that names no variable" refers to. The code comment settles it: "A closed trait is replaced by the types its comprises clause lists that no other conjunct excludes, only where that conjunct names no type or inference variable" (`:763-766`).
-2. **The reader generalized the call clause.** The reader's consequence was "Writing two bounds on a parameter, one of them a closed trait, now works under the checker". The exception, row 712, comes in a later sentence, without its status. Row 712 is an open defect: "implementation gap (checker)", with the workaround `h[\T\](x)`.
-3. **"Such a declaration" has no antecedent.** The sentence before it speaks of a call. Row 690 and `ReturnRuleTwoBoundsClosedTrait.fss` describe the overloading: a generic declaration whose parameter has such bounds, beside a declaration on the closed trait, the generic one more specific.
+2. **The reader generalized the call clause.** The reader's consequence was "Writing two bounds on a parameter, one of them a closed trait, now works under the checker". The exception, R-712, comes in a later sentence, without its status. R-712 is an open defect: "implementation gap (checker)", with the workaround `h[\T\](x)`.
+3. **"Such a declaration" has no antecedent.** The sentence before it speaks of a call. R-690 and `ReturnRuleTwoBoundsClosedTrait.fss` describe the overloading: a generic declaration whose parameter has such bounds, beside a declaration on the closed trait, the generic one more specific.
 4. **"Before this change"** names no change.
 5. **"Closed trait"** is not defined in the skill outside the revival part.
 
-The reader read row 713 right: a conflict, not to be "fixed" without the curator.
+The reader read R-713 right: a conflict, not to be "fixed" without the curator.
 
 ### Failures by class
 
 - **Uncertain fidelity, settled by the code** (1), and **wording** (comprehension 1): "The compiled checker replaces a closed trait among an intersection's conjuncts by those of its listed types that no other conjunct excludes, only where that excluding conjunct names no type variable or inference variable (`normConjunct`), so `K ∩ R[\T\]` stays as written."
 - **Wording** (2 and 3): "Below a union, an inference variable takes the whole union as one upper bound, and a type variable is tried through its bound as well as against each member (`pSubInner`, the union cases)."
-- **Wording** (comprehension 2 and 3): "So a call through a parameter bounded by a closed trait and a bound that excludes one of its listed types checks, and a generic declaration so bounded, beside a declaration on the closed trait, is a valid overloading (rows 686, 687, 689, 690 and 711). A call whose argument's type only carries the parameter, `Box[\T\]`, under a ground second bound, stays refused: an open defect (row 712)."
-- **Wording** (comprehension 4): "Before the checker kept such an intersection as written, it accepted, through the expansion, an overloading that it now refuses, on a question that Appendix I lists as not settled (row 713, contested; `compiler_tests/XXXOverloadTwoBoundsClosedTraitExclusion` pins the refusal)."
+- **Wording** (comprehension 2 and 3): "So a call through a parameter bounded by a closed trait and a bound that excludes one of its listed types checks, and a generic declaration so bounded, beside a declaration on the closed trait, is a valid overloading (R-686, R-687, R-689, R-690 and R-711). A call whose argument's type only carries the parameter, `Box[\T\]`, under a ground second bound, stays refused: an open defect (R-712)."
+- **Wording** (comprehension 4): "Before the checker kept such an intersection as written, it accepted, through the expansion, an overloading that it now refuses, on a question that Appendix I lists as not settled (R-713, contested; `compiler_tests/XXXOverloadTwoBoundsClosedTraitExclusion` pins the refusal)."
 - **Optional**: the glob `*TwoBoundsClosedTrait` includes `XXXCallOutsideTwoBoundsClosedTrait`. That test pins a refusal that the 14:58Z text stated and the record dropped: "a call outside the bounds is refused as not applicable".
 - **Concept**: a closed trait, which `concepts.md` already lists for the `fortress-repo` core. The inference variable, "the checker's placeholder for a static argument that it infers", is defined today only in the revival part (`references/revival-changes.md`), which is being replaced, so it belongs in `references/compiler.md`. The reader did not ask for it, but entry and title lean on it.
 
@@ -173,6 +173,6 @@ The reader read row 713 right: a conflict, not to be "fixed" without the curator
 
 - F-90: wording (the gate for the checker's claim; P-54 only partly built; F-264's cast and the bound named; the factory's declared type; the objects' names). Concepts: the `also` block and the range forms, both missing from `concepts.md`.
 - F-220: wording (no evidence named for the checker's claim; the F-228 gloss narrower than F-228; why the typed parameter matters).
-- F-225: uncertain fidelity, settled (the definition drops the mixin widening, the coordinator's default under review, item 212). Wording (the 29 against the distance's −30; row 695's condition and status; signatures; rows 710 and 355 as open rows). Concept: `comprises {...}`.
+- F-225: uncertain fidelity, settled (the definition drops the mixin widening, the coordinator's default under review, item 212). Wording (the 29 against the distance's −30; R-695's condition and status; signatures; R-710 and R-355 as open rows). Concept: `comprises {...}`.
 - F-226: wording ("its trait's" names the wrong trait; which arguments; `name$i`; `commonInheritedMethods`; the premise of "So"). Concept: renaming apart, already listed.
-- F-227: uncertain fidelity, settled (the title broader than `excludedListed`). Wording (which variable takes which union rule; `pSubInner` misplaced; row 712 an open defect, put with the call clause; the Return Type Rule clause's antecedent; "before this change"; the XXX test's folder and assertion). Concepts: a closed trait (listed) and the inference variable.
+- F-227: uncertain fidelity, settled (the title broader than `excludedListed`). Wording (which variable takes which union rule; `pSubInner` misplaced; R-712 an open defect, put with the call clause; the Return Type Rule clause's antecedent; "before this change"; the XXX test's folder and assertion). Concepts: a closed trait (listed) and the inference variable.

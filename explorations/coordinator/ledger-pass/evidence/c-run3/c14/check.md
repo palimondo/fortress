@@ -1,6 +1,6 @@
 # Check, chunk c14 (base c124c6b65)
 
-mech.py: `MECH: 9 lines, 0 failing, every check passes.` No close, no duplicate, no pair; questions.md holds one optional run (row 307), narrow, runnable from the main tree, each outcome mapped to a line.
+mech.py: `MECH: 9 lines, 0 failing, every check passes.` No close, no duplicate, no pair; questions.md holds one optional run (R-307), narrow, runnable from the main tree, each outcome mapped to a line.
 
 ## 304: pass
 `CodeGen.java:3588-3592` holds the three messages at d96242f0a (in the base's history) and at the base; the three XXX tests at the base assert exactly those messages. Siblings fine.
@@ -24,7 +24,7 @@ No cited line; 83b1cae78 is in the base's history; the reproducer and its link t
 No cited line; commits since touch other cited-file paths only for conditional extension and Any bounds, nothing on `bool` RTTI naming; "Not traced further" is stated.
 
 ## 867: pass
-FnNameInfo.java:99 holds; the rung-G story cut; row 749 (FIXED) dropped with home. Cold-read item "the method, row 868" resolves in the ledger (868: walk stops, 'Missing type n'), not a worker blocker.
+FnNameInfo.java:99 holds; the rung-G story cut; R-749 (FIXED) dropped with home. Cold-read item "the method, R-868" resolves in the ledger (868: walk stops, 'Missing type n'), not a worker blocker.
 
 ## 25: pass
 FortressLibrary.fss:2259 holds the `array` line; NatReflect.fsi:22-31, NatReflect.fss:33-35 and :38-40 hold; probes named with `parent of e879b6a44`; NatOpenChecker exists. The dropped `63e420a33` was the old pin. (Cold read's "which path prints `n is undefined.`" was also unsaid in the old line; no evidence in hand to add it.)
@@ -43,7 +43,7 @@ FnNameInfo.java:185-206 (`normalizedSchema`), :168-182 (`boundsFor`, type arg fo
 ## 352: fail
 - Passage: "commented out since 2011 (" and "Probe `explorations/compile-ladder/rung-tryatomic/probes/skeptic/SkepThrowsClause.fss` (... both paths print `CAUGHT`), gone."
 - Source: the brief's "Present" forbids a date; the cold read found no commit to print the probe from. `git log --diff-filter=D c124c6b65 -- <probe>` gives ab067d9b6 ("Cleaning by kind: explorations/compile-ladder").
-- Correction (notes 696 of 700, row 1074): replace "commented out since 2011 (" with "commented out ("; "the check belongs in the checker" with "it belongs in the checker"; "SkepThrowsClause.fss` (" with "SkepThrowsClause.fss`, parent of `ab067d9b6` ("; and "both paths print `CAUGHT`), gone." with "both paths print `CAUGHT`).".
+- Correction (notes 696 of 700, R-1074): replace "commented out since 2011 (" with "commented out ("; "the check belongs in the checker" with "it belongs in the checker"; "SkepThrowsClause.fss` (" with "SkepThrowsClause.fss`, parent of `ab067d9b6` ("; and "both paths print `CAUGHT`), gone." with "both paths print `CAUGHT`).".
 - Otherwise: CodeGen.java:3022 (commented test), :4383, :5302 hold.
 
 ## 781: pass

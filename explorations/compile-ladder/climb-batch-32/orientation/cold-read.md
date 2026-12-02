@@ -33,21 +33,21 @@ numbers are the orientation's.
   abstract declarations count, also for the Meet Rule.
 - A program trait with its own functional `+`, `-`, `MIN` or `MAX` needs `excludes { Number }` or
   `excludes { HasRank }`, or the operator goes in an object.
-- Limits: the checker accepts the last case against the library (row 918); row 780 is walk's.
+- Limits: the checker accepts the last case against the library (R-918); R-780 is walk's.
 - Change in my work: I would have written a trait with `opr +(self, ...)` and read walk's "fails the
   Meet Rule" as a defect of walk.
 
 ### Traits and objects (lines 26-64)
 
-- The checker applies the exclusion rule; walk does not (row 416). I do not copy Working Draft
+- The checker applies the exclusion rule; walk does not (R-416). I do not copy Working Draft
   examples marked "Not allowed".
 - `comprises` speaks of values, not of direct subtypes, so a cover by several declarations serves.
 - `override` only widens. To replace at the same types I redeclare without `override`. In a program
-  for both paths I write no `override` at all (row 650). A Java-style `override` in the library stops
+  for both paths I write no `override` at all (R-650). A Java-style `override` in the library stops
   every walk run.
 - An object must cover each inherited abstract method, by one body or several.
 - In a self-typed trait `self` is `T[\X\]` met with `X`, so no cast is needed; a compiled body that
-  returns `self` still fails verification (row 695).
+  returns `self` still fails verification (R-695).
 - An index parameter is written `I extends Index`, but only in code that walk runs or that is checked
   against the interpreter's library. Only `ZZ32` and tuples of `Index` types are indices.
 - Tuples are ordered only over `StandardPartialOrder` elements; lists only over `StandardTotalOrder`
@@ -64,10 +64,10 @@ numbers are the orientation's.
   both paths, I write the static argument (`mk[\ZZ64\]()`).
 - Three `where` forms exist. Any other `where` on an `extends` entry is silently unconditional. The
   compiled runtime checks no `where` clause, and a `where [\nat n\]` variable on a function dies when
-  compiled (row 867).
+  compiled (R-867).
 - Sizes are equal only by written form after numeral arithmetic. Powers stop at exponent 4096.
 - A run-time size comes from `reflect` in `NatReflect.fsi`, under walk only, also after the
-  switch-over (row 307).
+  switch-over (R-307).
 - Change in my work: I would not rely on a `where` condition to guard compiled code, and would not
   expect `s0 s1` to equal `s1 s0`.
 
@@ -88,7 +88,7 @@ numbers are the orientation's.
   types, `=` is `false` unless a coercion joins the pair; I write `asFloat(x) = y`.
 - `^` on integers answers the base's type; `/` on integers answers a `QQ`; `DIV` truncates.
 - Limits: the compiler's prelude lacks `QQ`, `TIMES`, `isInfinite`, `big`, most getters and most
-  integer powers until the switch-over. Rows 387, 395, 511, 962, 1016, 1017 are departures.
+  integer powers until the switch-over. R-387, R-395, R-511, R-962, R-1016, R-1017 are departures.
 - Change in my work: nearly every numeric test I would write from habit (`2147483647 + 1` to show
   overflow, `7 / 2` for 3, `x = 0.1` then use as `QQ`, a `ZZ64 = RR64` comparison) would be wrong.
 
@@ -98,7 +98,7 @@ numbers are the orientation's.
   expected type; walk from a local variable's type or a top-level or local function's return type,
   else from the join of the elements.
 - Where a method's return type, a field, a top-level variable, a parameter or an assignment gives the
-  type, the paths differ (row 1008): I write the static argument. I write both arguments of
+  type, the paths differ (R-1008): I write the static argument. I write both arguments of
   `BIG MIN_MAX`.
 - A reduction of my own without an identity declares `simpleJoin` at `R`, not at `Any` or untyped. I
   do not copy the team's tests here.
@@ -115,10 +115,9 @@ numbers are the orientation's.
 
 Confidence is that a new worker would stumble, not that the passage is wrong.
 
-1. **Line 81, "Walk and the compiled runtime apply a conditional extension at every instance (row
-   774)."** Reads two ways: they evaluate the condition at each instance (correct behaviour), or they
+1. **Line 81, "Walk and the compiled runtime apply a conditional extension at every instance (R-774)."** Reads two ways: they evaluate the condition at each instance (correct behaviour), or they
    treat the extension as holding at every instance (the condition is ignored). Line 55, "Walk orders
-   every list (row 774)", suggests the second. Say "without its condition". Confidence: high.
+   every list (R-774)", suggests the second. Say "without its condition". Confidence: high.
 2. **Line 68, the `OPEN` example.** "beside `pick(x: Any)`, `pick(x: (T,T))` takes no `(1, 2)`". The
    example shows no bound for `T`, and the call `(1, 2)` would seem to fix `T` at `ZZ32`, so I cannot
    see why `T` is `OPEN` here, or whether this is a load-time comparison or a call. I would not know
@@ -145,11 +144,11 @@ Confidence is that a new worker would stumble, not that the passage is wrong.
    P-157), which suggests sentence scope, but then most sentences in a paragraph are not decisions.
    Confidence: medium.
 9. **Line 17, "and the checker differs from it on others".** Reads as "the checker is right where walk
-   is wrong", or as "the checker also departs". Row 918 (line 24) shows that the checker departs too.
+   is wrong", or as "the checker also departs". R-918 (line 24) shows that the checker departs too.
    Say which path is the verdict where they differ: neither, the rules are. Confidence: medium.
 10. **Lines 93 and 101, numeral at a declared return type under walk.** Line 93 lists a declared
     return type as a place that converts a numeral. Line 101 says walk does not convert at a declared
-    return type (row 387), for "a value other than a numeral". Whether `f(): QQ = 0.1` converts under
+    return type (R-387), for "a value other than a numeral". Whether `f(): QQ = 0.1` converts under
     walk is left to inference. Confidence: medium.
 11. **Line 91, "Until the switch-over, the compiler's prelude follows the same design (P-37)."** The
     opening says this opener marks a limit. Here it marks agreement. Confidence: medium.
@@ -211,7 +210,7 @@ details:
 5. **Line 93, walk's two messages ('Type mismatch binding', 'got arg').** Serves only a test that
    asserts the message. Borderline; `tests-writing.md` or `interpreter.md` may be its place.
 6. **Line 83, "The class loader computes a size without checking its kind, and stops on a negative
-   exponent with a Java exception (row 675)."** A row for someone already in that code. Borderline.
+   exponent with a Java exception (R-675)."** A row for someone already in that code. Borderline.
 7. **Line 50, "`Index` extends only `Any`, so such a tuple is still no `Object`."** Prevents one
    narrow misunderstanding; keep if space allows.
 

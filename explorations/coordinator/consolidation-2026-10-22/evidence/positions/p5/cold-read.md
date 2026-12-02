@@ -61,13 +61,13 @@ No other `where` forms are built. The `SUM`/`MAX`/`MIN` fusion stays. The team's
 
 **Applies:** In the compiled checker and the library. The rationale is that a feature with little support in the team's work is built only where the team left enough design intent, or where it is on the critical path to fast compiled code.
 
-**Requires:** A worker builds no `where` form beyond the three. Members of a conditional extension are checked with the condition holding. (`compiler.md` adds that the code generator still refuses a method with its own `where` clause, which matches row 701 below.)
+**Requires:** A worker builds no `where` form beyond the three. Members of a conditional extension are checked with the condition holding. (`compiler.md` adds that the code generator still refuses a method with its own `where` clause, which matches R-701 below.)
 
 **Unfinished:**
 - moving the rest of `AnyList`'s operations into `List`. Climb batch 17 instead "respelled" them within `AnyList`, a default that waits for the curator (review-queue item 188);
-- scoping the members to the condition: today a member checked under the condition stays callable where it fails (row 773);
-- walk's half of conditional extension (row 774);
-- the code generator's half (row 701), after the switch-over (PLAN, phase 3).
+- scoping the members to the condition: today a member checked under the condition stays callable where it fails (R-773);
+- walk's half of conditional extension (R-774);
+- the code generator's half (R-701), after the switch-over (PLAN, phase 3).
 
 **Could not resolve:**
 - `where [\E\]` in `AnyList comprises List[\E\] where [\E\]`: a `where` clause that only names a static parameter. The skill does not explain this form; I read it as binding `E` for the comprises clause (language concept I lack).
@@ -87,8 +87,8 @@ No other `where` forms are built. The `SUM`/`MAX`/`MIN` fusion stays. The team's
 **Requires:** A worker treats such a pair as excluding and does not demand that some single parameter exclude alone.
 
 **Unfinished:**
-- Walk refuses such a pair at load when one declaration has a `where` clause, though the checker accepts it (row 787).
-- Walk wrongly takes `Box[\T\]` to exclude `Box[\ZZ32\]`, which it equals at `T = ZZ32`. So walk loads a pair that the checker refuses (row 788).
+- Walk refuses such a pair at load when one declaration has a `where` clause, though the checker accepts it (R-787).
+- Walk wrongly takes `Box[\T\]` to exclude `Box[\ZZ32\]`, which it equals at `T = ZZ32`. So walk loads a pair that the checker refuses (R-788).
 
 **Could not resolve:**
 - "existential reduction": the entry shows it only through the example and does not state the general rule. The skill does not define it (language concept I lack). I can follow the example, but not decide a case unlike it.
@@ -104,7 +104,7 @@ No other `where` forms are built. The `SUM`/`MAX`/`MIN` fusion stays. The team's
 **Requires:** A worker must not add a lexicographic order over partial orders, and must not rely on `<` over a list of floats or `QQ` on the compiled path. The pair-of-floats order is not to be generalised.
 
 **Unfinished:**
-- walk's half: walk still orders every list (row 774; PLAN, phase 3, item 19);
+- walk's half: walk still orders every list (R-774; PLAN, phase 3, item 19);
 - a revision note at the two spec sentences that order every list (`advanced-lib/algebraic-constraints.tex:519-522`, `basic/operators/opr-overview.tex:293-295`).
 
 **Could not resolve:**
@@ -124,7 +124,7 @@ No other `where` forms are built. The `SUM`/`MAX`/`MIN` fusion stays. The team's
 - Before each rung, bring each design that the check needs to the curator, with the probe's measurement. The probe is `perf-probes/symbolic-operators-2/REPORT.md`, with two designs: bounding the subscripts' index type so that it excludes ranges, and `+` of a vector and a number beside `+` of two vectors.
 - Do not declare the switch-over with them unchecked.
 
-**Unfinished:** The check and its rungs (row 584; PLAN items 38 and 59).
+**Unfinished:** The check and its rungs (R-584; PLAN items 38 and 59).
 
 **Could not resolve:**
 - "the distance to the switch-over reaches zero": see the list at the top (inferable).
@@ -160,9 +160,9 @@ The peers to compare with are Julia, X10, Swift and Rust.
 
 **Applies:** On the float types (`RR32`, `RR64`). `floor` and `ceiling` are built that way. The rest waits for after the switch-over.
 
-**Requires:** After the switch-over, one library rung does three things. It first counts the interpreter tests whose output changes. It then makes the brackets, `round` and `truncate` return `ZZ`, and tidies the library's own `truncate` and `round` to match. Until then, I infer, a worker leaves the brackets as they are: `ZZ64` under walk and `RR64` compiled (row 330).
+**Requires:** After the switch-over, one library rung does three things. It first counts the interpreter tests whose output changes. It then makes the brackets, `round` and `truncate` return `ZZ`, and tidies the library's own `truncate` and `round` to match. Until then, I infer, a worker leaves the brackets as they are: `ZZ64` under walk and `RR64` compiled (R-330).
 
-**Unfinished:** That library rung (row 330; PLAN, phase 4).
+**Unfinished:** That library rung (R-330; PLAN, phase 4).
 
 **Could not resolve:**
 - "tidies the library's own `truncate` and `round` to match": I cannot tell how these differ from the `round` and `truncate` that the same sentence already makes return `ZZ`. They might be the library's declarations on other types (`QQ`, integers), its internal helper functions, or its call sites (unclear wording).

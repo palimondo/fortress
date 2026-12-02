@@ -1,4 +1,4 @@
-(* Row 1078's shape with the typecase on CMP back, ZZ32 for QQ: against the prelude it compiles, verifies and prints 12 twice. *)
+(* R-1078's shape with the typecase on CMP back, ZZ32 for QQ: against the prelude it compiles, verifies and prints 12 twice. *)
 component LabelLocals4
 export Executable
 pick(a: ZZ32, b: ZZ32): ZZ32 = label done

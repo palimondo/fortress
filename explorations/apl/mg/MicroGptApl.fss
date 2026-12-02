@@ -22,16 +22,16 @@ import System.{...}
    origin 0 is the base's own; the two hyperparameter lines are host, because a
    top level has no rest for a binding to be the body of.  C4:17-18 verbatim
    but for the APL spellings of the names: a word of two or more uppercase
-   letters is a Fortress operator (gaps row 78). *)
+   letters is a Fortress operator (gaps R-78). *)
 (Ne, Blk, Nh, Hd, Vs, Bos) = (16, 16, 4, 4, 27, 26)
 (Eps, Lr0, B1, B2, Epsa, Nsteps) = (10.0^(-5), 0.01, 0.85, 0.99, 10.0^(-8), 1000)
 (corpusPath, weightsDir) = ("../reference/dzaima/docs.txt", "../reference/dzaima/w")
 
 (* ^T on a matrix and on every plane of a rank-3 array, over FlatArrays2's two
    transposes, declared here and not in the vocabulary because an api cannot
-   declare a postfix operator (gaps row 133); C4:23-24 verbatim.  The APL text
+   declare a postfix operator (gaps R-133); C4:23-24 verbatim.  The APL text
    reaches the same two functions through the grammar's ⍉ rule, which writes a
-   call, because ^T may not follow one (rows 144, 158). *)
+   call, because ^T may not follow one (R-144, R-158). *)
 opr (m: Matrix[\RR64,r,c\])^T[\nat r, nat c\]: Matrix[\RR64,c,r\] = transpose(m)
 opr (t: Array3[\RR64,0,a,0,b,0,c\])^T[\nat a, nat b, nat c\]: Array3[\RR64,0,a,0,c,0,b\] = transpose(t)
 

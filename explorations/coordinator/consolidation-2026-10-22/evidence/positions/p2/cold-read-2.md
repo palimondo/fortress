@@ -88,18 +88,18 @@ Read: `clean.txt` (9 entries), with only `CLAUDE.md`, `.claude/skills/fortress-r
 
 Some work has gone in beside that order. Phase 2b, the repair batch from the reviews of landed batches, went in before phase 3, because the curator allowed it on 2026-09-27. Code-generator work continues under either library (P-37). PLAN schedules phase 4's natives alongside phase 3. Progress is in PLAN's "Where we stand".
 
-One decision is still waiting for the curator. Ledger row 320 has two halves. An agent fixed one (mutability across the api) and, without his approval, gated the other as an expected failure (`ProjectFortress/compiler_tests/XXXExportVarRungXLinked`: an api that is implemented by a component of a different name does not link). Review-queue item 36 holds the decision.
+One decision is still waiting for the curator. Ledger R-320 has two halves. An agent fixed one (mutability across the api) and, without his approval, gated the other as an expected failure (`ProjectFortress/compiler_tests/XXXExportVarRungXLinked`: an api that is implemented by a component of a different name does not link). Review-queue item 36 holds the decision.
 
 **Applies:** To the ordering of all work toward compiled microGPT. The named exceptions are 2b, code-generator work and phase 4's natives.
 
 **Requires:** Take work in phase order unless an exception covers it. Check "Where we stand" for the current position.
 
-**Unfinished:** Phases 3 to 6, and the curator's decision on row 320's deferred half.
+**Unfinished:** Phases 3 to 6, and the curator's decision on R-320's deferred half.
 
 **Could not resolve:**
 - The rule for work out of order. The entry lists past exceptions but does not say whether a new exception needs the curator's approval. (unclear wording)
 - "waits for him with the switch-over's design": two readings. Either it is reviewed together with the switch-over's design, or it is part of that design. (unclear wording)
-- What a worker must do about row 320 meanwhile: leave the `XXX` test alone, or not fix that half until item 36 is decided? Not said. (unclear wording)
+- What a worker must do about R-320 meanwhile: leave the `XXX` test alone, or not fix that half until item 36 is decided? Not said. (unclear wording)
 - "mutability across the api": I guess a `var` top-level variable exported through an api, judging by the test's name. The skill does not explain it. (concept I lack)
 - "the array design": a pointer only. `compiler.md` points to the POSITIONS entries "Storage is" and "array design". (pointer, acceptable)
 
@@ -126,17 +126,17 @@ One decision is still waiting for the curator. Ledger row 320 has two halves. An
 ## P-38 The compiler prelude's defects are not repaired: they go with it at the switch-over
 
 **Decided:** The compiler's prelude is not edited to fix five known defects:
-1. Its `Maybe` block writes the empty case as `Nothing` with no type parameter, where the specification and the one library write `Nothing[\T\]` (row 331).
+1. Its `Maybe` block writes the empty case as `Nothing` with no type parameter, where the specification and the one library write `Nothing[\T\]` (R-331).
 2. Its guard `if other = -1 then 0` in `REM` of `ZZ64` and `ZZ32` answers a divisor of -1 before `DIV` can overflow. It sits in the prelude instead of in the six native methods that overflow on -1.
-3. Its wrapping and saturating operators have swapped spellings: its `BOXPLUS` family wraps and its `DOTPLUS` family saturates (row 348). This agrees with `library.md`, where `DOTPLUS` wraps.
-4. Shifting a `ZZ32` by a `ZZ64` count gives a different result from walk (row 381).
-5. It lacks the specification's `shift` (row 383).
+3. Its wrapping and saturating operators have swapped spellings: its `BOXPLUS` family wraps and its `DOTPLUS` family saturates (R-348). This agrees with `library.md`, where `DOTPLUS` wraps.
+4. Shifting a `ZZ32` by a `ZZ64` count gives a different result from walk (R-381).
+5. It lacks the specification's `shift` (R-383).
 
-The `Maybe` block and the `REM` guard stay as they are until the prelude is deleted, and their tests outlive it. At the switch-over, the compiled tests that use the swapped spellings are respelled. Rows 381 and 383 then close with no edit and no rung of their own, because the compiled path reads the interpreter's library and its shifts. `XXXShiftDeclRungI` then turns red (`shift` is defined) and is promoted. After that, a compiled program that names a local or a parameter `shift` is refused, so the switch-over batch counts the gated compiler tests that do.
+The `Maybe` block and the `REM` guard stay as they are until the prelude is deleted, and their tests outlive it. At the switch-over, the compiled tests that use the swapped spellings are respelled. R-381 and R-383 then close with no edit and no rung of their own, because the compiled path reads the interpreter's library and its shifts. `XXXShiftDeclRungI` then turns red (`shift` is defined) and is promoted. After that, a compiled program that names a local or a parameter `shift` is refused, so the switch-over batch counts the gated compiler tests that do.
 
 **Applies:** To the compiler's prelude until it is deleted, and to the switch-over batch.
 
-**Requires:** Do not edit the prelude for these five defects. At the switch-over: respell the tests that use swapped spellings, promote `XXXShiftDeclRungI`, close rows 381 and 383, and count the gated compiler tests that name a local or a parameter `shift`.
+**Requires:** Do not edit the prelude for these five defects. At the switch-over: respell the tests that use swapped spellings, promote `XXXShiftDeclRungI`, close R-381 and R-383, and count the gated compiler tests that name a local or a parameter `shift`.
 
 **Unfinished:** PLAN phase 4.
 

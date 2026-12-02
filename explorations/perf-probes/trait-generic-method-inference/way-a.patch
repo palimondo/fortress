@@ -1,7 +1,7 @@
 From 814c1300c2d6128a1a92dc03c170bffc251dfdf3 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 17 Oct 2026 19:58:12 +0000
-Subject: [PATCH] Probe (rows 766, 765): walk reads a trait's generic method's
+Subject: [PATCH] Probe (R-766, R-765): walk reads a trait's generic method's
  bounds and coercions in the trait's method environment
 
 Edits the original tree (walk only). Under walk, a generic dotted method that a
@@ -17,7 +17,7 @@ boundAtInstances). inferByUnification is unchanged.
 Tests: XXXTraitGenericMethodInference promoted to TraitGenericMethodInference,
 with three more assertions (a bound naming another static parameter, the call
 beside the object's own overload, a bound naming a generic trait's parameter);
-XXXInheritedGenericFunctionalMethodBesidePlain (row 765), which the change also
+XXXInheritedGenericFunctionalMethodBesidePlain (R-765), which the change also
 repairs, promoted to InheritedGenericFunctionalMethodBesidePlain. Both red on
 the base code 5dd54b64b, green on this change. ant testSystem: 157+167+165+160,
 0 failures. Not landed; a probe branch.

@@ -32,7 +32,7 @@ The `asFloat` sentence is optional: the sources hold it (the judgement, "In shor
 - The title: `FortressLibrary.fsi:1616`, `:1736`, and the factories and operators at `:1649-1690`.
 - "`Number` declares no arithmetic": `:286-294`.
 - "`Vector[\Number,n\]` is not well formed": F-229.
-- "The checker accepts a call whose argument carries the caller's type parameter under the same bound": row 686's own words, FIXED by `f237148ac`. F-227 gives its cause.
+- "The checker accepts a call whose argument carries the caller's type parameter under the same bound": R-686's own words, FIXED by `f237148ac`. F-227 gives its cause.
 - "built at the default ..., and waits for his review": PLAN item 13, fork 2, "built at the judgement's default ...; his answer on the bound itself is pending"; review-queue item 31, "It waits for his review", and "The other way: a rule per operation instead of one on the whole type".
 - Dropping P-85 is right. Its three questions do not include the bound.
 
@@ -50,7 +50,7 @@ The cold reader's account matches the source on the bound's two halves, on the p
   > `Vector[\Number,n\]` is ill formed under the bound, so `array1` and `array2` have no arm for `Number`: called there, they give a plain array at run time, not a vector or a matrix (F-229, which names the eight number types that get one).
 
   Source: F-229, whose `typecase` arms are the eight number types, gated by the walk tests `ArrayFactoryNumberTypes` and `ArrayFactoryAbstractNumber`.
-- **"its `comprises` clause is closed"**: a concept the reader lacked. The skill's core says what `comprises` means, but not that this makes a trait closed. `concepts.md` says that the entry defines it, but the entry uses the word without defining it. The concept is not this entry's alone: F-227 and row 686 use "closed trait" too. Define it in the `fortress-repo` core, "Traits and objects, no classes", beside `comprises`: a trait whose `comprises` clause lists every type below it is closed (the judgement's section 0).
+- **"its `comprises` clause is closed"**: a concept the reader lacked. The skill's core says what `comprises` means, but not that this makes a trait closed. `concepts.md` says that the entry defines it, but the entry uses the word without defining it. The concept is not this entry's alone: F-227 and R-686 use "closed trait" too. Define it in the `fortress-repo` core, "Traits and objects, no classes", beside `comprises`: a trait whose `comprises` clause lists every type below it is closed (the judgement's section 0).
 - **"the scalar extension"**: the reader inferred it from the gloss. It is F-119's term too, so if the term stays after Fidelity 1, define it for every worker in `references/library.md`: the eight operators `+`, `-`, `MIN` and `MAX` between an array and a scalar, in both orders.
 - **PLAN and the review queue**: a concept the reader lacked. It is listed in `concepts.md`, for the short orientation.
 - **Which element types meet the bound**: the reader found this missing. An optional sentence: "The eight number types meet it; the numeral type `IntLiteral` does not, since it is a `Number` but no ring." Its source is the judgement, "In short", "What it leaves", and section 2.9, way 4: "it admits every number type but the numeral type". It adds a claim that the record's entry does not hold, so the fix round decides.
@@ -60,9 +60,9 @@ The cold reader's account matches the source on the bound's two halves, on the p
 
 ### Fidelity
 
-**1. The compiled path's negative power (uncertain fidelity, settled against the entry).** Quoted: "The compiled path's own library does not follow these rules: at a negative exponent its power gives 0, or a raw Java exception at a base of 0 (row 441)." Row 441 says: "on `ZZ32` `2^(-1)` is ... `0` compiled, and `0^(-1)` is ... a raw `java.lang.RuntimeException` compiled", and "`jIntExp` casts `Math.pow` to `int` (row 523): a quiet 0 but for bases 0, ±1". The compiled prelude takes a signed exponent only in `ZZ32`'s power (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:267`). `NN32`'s and `NN64`'s powers take unsigned exponents (`:326`, `:385`). The sentence drops "but for bases ±1" and the type, so it lets a reader conclude that `1^(-1)` is 0 when compiled, and the cold reader asked exactly that. P-153 has the same wording, and the record's entry had it before the rewrite. Proposed wording:
+**1. The compiled path's negative power (uncertain fidelity, settled against the entry).** Quoted: "The compiled path's own library does not follow these rules: at a negative exponent its power gives 0, or a raw Java exception at a base of 0 (R-441)." R-441 says: "on `ZZ32` `2^(-1)` is ... `0` compiled, and `0^(-1)` is ... a raw `java.lang.RuntimeException` compiled", and "`jIntExp` casts `Math.pow` to `int` (R-523): a quiet 0 but for bases 0, ±1". The compiled prelude takes a signed exponent only in `ZZ32`'s power (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:267`). `NN32`'s and `NN64`'s powers take unsigned exponents (`:326`, `:385`). The sentence drops "but for bases ±1" and the type, so it lets a reader conclude that `1^(-1)` is 0 when compiled, and the cold reader asked exactly that. P-153 has the same wording, and the record's entry had it before the rewrite. Proposed wording:
 
-> The compiled path's own library does not follow these rules: at a negative exponent its `ZZ32` power gives 0 at every base but 0, 1 and -1, and a raw Java `RuntimeException` at a base of 0 (row 441).
+> The compiled path's own library does not follow these rules: at a negative exponent its `ZZ32` power gives 0 at every base but 0, 1 and -1, and a raw Java `RuntimeException` at a base of 0 (R-441).
 
 **2. The rest holds.**
 - The title is now scoped to declarations in the interpreter's library and to walk's rules. Rung I's report, section 1, lists every integer `^` declared at its base's type, `IntLiteral`'s included (`FortressBuiltin.fsi:213-214`). The natives are in walk.
@@ -72,7 +72,7 @@ The cold reader's account matches the source on the bound's two halves, on the p
 - `QQ`'s exponent: `fsi:431`, `tests/QQPowerExponent.fss`.
 - The fractions: the test's `fractions`.
 - microGPT's one power: the probe's "In short", "Uses", and section 1.6.
-- Rows 441 and 523, as P-153 assigns them.
+- R-441 and R-523, as P-153 assigns them.
 - Dropping "Walk's values moved only at a negative exponent" and "(contract E)" is right. Moving the six sites, `fail[\ZZ32\]`, 44 to 43 and the respelled tests and demos to the note line moves no current property.
 
 ### Comprehension
@@ -80,11 +80,11 @@ The cold reader's account matches the source on the bound's two halves, on the p
 The cold reader's account matches the source on the declared types, walk's rules at the five types, the numeral as `ZZ32`, `QQ`, the fractions, microGPT, and the compiled path's gap with its expected failure. It differs, or stops, at these points:
 
 - **Does the compiled path give `1^(-1)` 0?** This is Fidelity 1. Fix: the wording there.
-- **"the value named `IntLiteral`"**: the reader could not tell what value this is, nor whether its `ZZ32` answer is a defect. So the reader read it as "an exception to the title". In fact the title speaks of declared types, and `IntLiteral`'s power is declared `IntLiteral`. Row 578: "The name `IntLiteral` is the value `FIntLiteral.ZERO`", "No numeral reaches it while walk's numeral is an `Int`", classed "implementation gap (walk)". The test's `numeralType` asserts `lit^3 = 0` and `lit^(-1)` raising `DivisionByZero`. Wording:
+- **"the value named `IntLiteral`"**: the reader could not tell what value this is, nor whether its `ZZ32` answer is a defect. So the reader read it as "an exception to the title". In fact the title speaks of declared types, and `IntLiteral`'s power is declared `IntLiteral`. R-578: "The name `IntLiteral` is the value `FIntLiteral.ZERO`", "No numeral reaches it while walk's numeral is an `Int`", classed "implementation gap (walk)". The test's `numeralType` asserts `lit^3 = 0` and `lit^(-1)` raising `DivisionByZero`. Wording:
 
-  > Under walk the name `IntLiteral` also denotes a value, a zero that no numeral reaches; its power follows the same rules but answers a `ZZ32`, as all its arithmetic does, against its declared `IntLiteral`, a gap of walk (row 578).
+  > Under walk the name `IntLiteral` also denotes a value, a zero that no numeral reaches; its power follows the same rules but answers a `ZZ32`, as all its arithmetic does, against its declared `IntLiteral`, a gap of walk (R-578).
 - **"one beyond 64 bits included"**: the reader could not tell whether this means a type or a value. It is a value: the test's `huge = (big(2))^70`, and rung I's report, section 1, "an exponent beyond 64 bits becomes the long of its sign and parity nearest it". Wording: "with an exponent of any integer type, including a `ZZ` exponent too large for 64 bits, such as 2^70".
-- **"that power's overflow (row 523)"**: the reader could not tell what goes wrong. Wording, from row 523 and P-153: "and that power's overflow, which throws a raw Java exception that no Fortress `catch` sees, or saturates silently (row 523)".
+- **"that power's overflow (R-523)"**: the reader could not tell what goes wrong. Wording, from R-523 and P-153: "and that power's overflow, which throws a raw Java exception that no Fortress `catch` sees, or saturates silently (R-523)".
 - **"the distance stage"**: a concept the reader lacked. It is listed in `concepts.md` for `references/compiler.md`, which is the right place.
 - `QQ` at a base of 0 and a negative exponent: the reader marked it as a gap. The entry claims nothing about it, and nothing needs adding.
 

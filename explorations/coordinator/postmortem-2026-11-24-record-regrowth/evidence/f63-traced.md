@@ -11,7 +11,7 @@
 5. The numbering block names none of its nine earlier texts: the numbering script linked old texts by title, and the title had changed that morning, so only git links F-63 to rung L's first text.
 6. Its four statements (`String`'s `split` pair, `List`'s missing `zip`, `Condition.map`'s return type, `QQ`'s `comprises { ... }`) share only that each is an api line that rung L changed; each answers its own question, and they changed apart.
 7. By the record's six checks it fails ownership, present meaning and comprehension, and its evidence is in part unresolved.
-8. Three of its statements are notes on a past repair or on a worker's choice; only the `QQ` sentence bears on an open defect, row 354, through F-64.
+8. Three of its statements are notes on a past repair or on a worker's choice; only the `QQ` sentence bears on an open defect, R-354, through F-64.
 9. No FACTS or POSITIONS entry, PLAN item, review-queue item, skill or batch brief cites it; one later probe used its `Condition.map` sentence as a precedent, one audit used its `zip` sentence, and the batches since have only moved its line numbers.
 10. In a sample of 40 entries, 2 are of F-63's kind (F-83, F-374), and a third (F-281) adds claims on other subjects from its rung; but 38 of the 40 hold two or more claims that answer different questions, and 24 carry a defect beside the property that their title states.
 11. Today the batch brief asks each rung for "The FACTS.md entry the rung earns", the gather adds it "after the section's last entry", and the record-landing workflow rewrites each entry that it is given as one new line.
@@ -35,8 +35,8 @@ This text is the one that `d52210a046` (2026-11-24 13:54) restored. Chunk checke
 
 - **The batch's brief.** `explorations/coordinator/CLIMB-BATCH-3.md` (commits `f27e82510c`, `a48f9b8b7b`, `0839428f11`), section "L. The library's five plain defects", `:89-103`. It names five api defects with their sites (`:95-99`) and leaves the choices to the rung: for `String`'s pair, "One pair goes; which one is the rung's call" (`:96`); for `List.zip`, "The rung decides between narrowing the api's return type and dropping the redundant declaration" (`:97`); for `Condition.map`, "the api is the wrong one" and the error is "invisible on this rung's own branch" (`:98`); for `QQ`, "`comprises { ... }` → `comprises { AnyIntegral }`" (`:99`). Its test is the gate's count stage, 93 errors before and 102 after (`:101`).
 - **What the brief asked to be recorded.** The rung's prompt is the workflow script, in the last version before the gather's commit, `d610695c0c` (`git show d610695c0c:explorations/coordinator/climb-batch-workflow.js`). At `:472`: "record.md - the record lines the coordinator will fold at merge time: the FACTS.md line or lines this rung earns, the ledger note (which row, and exactly what to append ...), and the handover state line. Write them as finished prose, ready to paste." At `:475` the rung may not edit FACTS itself.
-- **The run.** Workflow run `wf_776d7c2c-6c3`, its worker, skeptic, gather, review and gate agents on Opus (`:38` of that script). The harness refused the worker its `REPORT.md` and `record.md`; it returned them in its structured result (`rung-library-defects/REPORT.md:9`, `:22`). Its result held two FACTS lines (`REPORT.md:102`, `:103`). The first: "Rung L (batch 3) repaired the interpreter library's five plain api defects in Library/{RangeInternals,List,FortressLibrary}.fsi. The count stage reads 93 -> 103 on its own branch ..., not the record's 102, because QQ reads comprises { AnyIntegral, ... } ...". The second is the checker's refusal of a listed `comprises` type, which became row 354 and today's F-64.
-- **The rung's report.** `REPORT.md` was "Written at the landing of climb batch 3 (2026-09-23) from the worker's structured result in run `wf_776d7c2c-6c3` (`rung:L`)" (`REPORT.md:9`), by the coordinating session, commit `02c89bd797`. Its "Defects and their homes" gives each of the five repairs as "home 1, repaired" (`:62-66`); the defects left open went to rows 354 to 358 (`rung-library-defects/record.md:22-34`).
+- **The run.** Workflow run `wf_776d7c2c-6c3`, its worker, skeptic, gather, review and gate agents on Opus (`:38` of that script). The harness refused the worker its `REPORT.md` and `record.md`; it returned them in its structured result (`rung-library-defects/REPORT.md:9`, `:22`). Its result held two FACTS lines (`REPORT.md:102`, `:103`). The first: "Rung L (batch 3) repaired the interpreter library's five plain api defects in Library/{RangeInternals,List,FortressLibrary}.fsi. The count stage reads 93 -> 103 on its own branch ..., not the record's 102, because QQ reads comprises { AnyIntegral, ... } ...". The second is the checker's refusal of a listed `comprises` type, which became R-354 and today's F-64.
+- **The rung's report.** `REPORT.md` was "Written at the landing of climb batch 3 (2026-09-23) from the worker's structured result in run `wf_776d7c2c-6c3` (`rung:L`)" (`REPORT.md:9`), by the coordinating session, commit `02c89bd797`. Its "Defects and their homes" gives each of the five repairs as "home 1, repaired" (`:62-66`); the defects left open went to R-354, R-355, R-356, R-357, R-358 (`rung-library-defects/record.md:22-34`).
 - **The batch's landing report.** `explorations/compile-ladder/climb-batch-3/RECORD.md`, "Rung L" (`:9-23`) and "The landing" (`:122-`), written by the gather and at the landing. It records the curator's "Finish" of 2026-09-23 on the count: "declare 103 and keep `comprises { AnyIntegral, ... }`" (`:13`; also `CLIMB-BATCH-3.md:67`).
 
 ### 1.3 Who wrote the first text, by which instruction
@@ -77,7 +77,7 @@ The pre-numbering history keeps nine earlier texts of the entry (`a74f5a2b7`'s `
 | # | History line | Time (UTC) | By | What changed | Commit that made it |
 |---|---|---|---|---|---|
 | 1 | `:225` | 10-13 17:58 | `record-number.py` | The line got its number. The block names no earlier texts. | `a88e52bf78` (the block names the tool's commit `a74f5a2b7`) |
-| 2 | `:863` | 10-13 18:16 | consolidation chunk F2b | "cut to the form": line numbers, the override reason ("an overriding declaration's return type must be a subtype ...") and "whether the count stage ... refuses it reverted is not measured" cut; row 354 told as "F-64's refusal"; Detail to `REPORT.md`, "What changed". The result said "Declared otherwise, each is an error of the checker on the api." | `55f1a1352d` (the block names `2f105225a`, the 09-24 gardening) |
+| 2 | `:863` | 10-13 18:16 | consolidation chunk F2b | "cut to the form": line numbers, the override reason ("an overriding declaration's return type must be a subtype ...") and "whether the count stage ... refuses it reverted is not measured" cut; R-354 told as "F-64's refusal"; Detail to `REPORT.md`, "What changed". The result said "Declared otherwise, each is an error of the checker on the api." | `55f1a1352d` (the block names `2f105225a`, the 09-24 gardening) |
 | 3 | `:3449` | 10-22 12:03 | the clarity pass | "one correction of evidence": "each is an error" split into measured (pair, `zip`) and read (`Condition.map`, seen only under rung P's relaxation); "The other repairs tried ..." added; `QQ` put in the title; `Condition` named "the sequential generator trait at `:913`". Today's form. | `bb39dbee3c` (none named) |
 | 4 | `:4271` | 10-23 17:27 | climb batch 21's merged-diff review | `:913` → `:915` | `bdf83c1d15` (none named) |
 | 5 | `:4387` | 10-23 22:43 | climb batch 21b's gather | `:915` → `:933`; `:398` → `:399` | `031c38bbcf` (none named) |
@@ -98,7 +98,7 @@ The pre-numbering history keeps nine earlier texts of the entry (`a74f5a2b7`'s `
 - Walk takes no notice of any of them: "the interpreter runs this library with ill-formed bounds, duplicated and covariant declarations and never reports them. ... it uses the component's declarations" (`REPORT.md:74`). So they matter only to the compiled checker.
 - Three (`split`, `zip`, `Condition.map`) were chosen by the export rules, the api agreeing with its component (`REPORT.md:50-52`, citing `Specification/basic/components/source-code.tex:372-384`, `:399-404`). Other entries state that rule in general: F-297 ("The compiled export check asks the component to declare each member its api writes `abstract`, at the api's header"), and F-286, which lists `splitWithOffsets` and `split` among "every member that its component's trait leaves without a body" (`FACTS.md:131`, `:140`). `QQ`'s clause follows the rule on a component-private type (`source-code.tex:386-392`, `REPORT.md:49`).
 - Beside the origin, nothing else joins them. Each answers its own question: which declaration of `String`'s `split` stays; whether `List` declares its own `zip`; what `Condition.map` returns; what `QQ`'s `comprises` lists. They changed apart: `QQ`'s clause twice after the rung (`{ AnyIntegral, ... }` at `REPORT.md:37`; `{ ... }` since `d846e3644c`, `pilot.md:162`); the reason for the abstract pair went stale on 10-30 (`cc47b637d8`, `pilot.md:160`); the cited line of `trait Condition` moved eight times after 10-22.
-- The same work produced, as separate records, F-64 (row 354, the checker's refusal) and rows 355 to 358. Row 355 holds the same `zip` in `Library/PureList.fsi:75`, open (NEGATIVE-VERIFIED); row 357 holds `QQ`'s shape in `Library/IntMap.fsi`, open. F-63 names neither.
+- The same work produced, as separate records, F-64 (R-354, the checker's refusal) and R-355, R-356, R-357, R-358. R-355 holds the same `zip` in `Library/PureList.fsi:75`, open (NEGATIVE-VERIFIED); R-357 holds `QQ`'s shape in `Library/IntMap.fsi`, open. F-63 names neither.
 
 ### 1.7 Who cites F-63, and what has been done with it
 
@@ -143,9 +143,9 @@ By `record.md:52-57`, an unresolved evidence check gives "investigate", and an o
 ### 2.4 Each statement's kind
 
 1. **`String`'s `split` and `splitWithOffsets` once, abstract.** A note on a past repair (family D, `REPORT.md:63`). The present property is F-286's subject, and its general rule F-297's.
-2. **No `zip` in `List`; `ZeroIndexed.zip` serves.** A note on a past repair (family F, `REPORT.md:64`) and a worker's decision: "List.zip is dropped, not narrowed" (`REPORT.md:51`). One later audit used it (1.7). The same `zip` stands in `PureList.fsi:75`, row 355, open, which F-63 does not name.
+2. **No `zip` in `List`; `ZeroIndexed.zip` serves.** A note on a past repair (family F, `REPORT.md:64`) and a worker's decision: "List.zip is dropped, not narrowed" (`REPORT.md:51`). One later audit used it (1.7). The same `zip` stands in `PureList.fsi:75`, R-355, open, which F-63 does not name.
 3. **`Condition.map` returns `Condition[\G\]`.** A worker's decision, against the triage's `SequentialGenerator[\G\]` (`REPORT.md:52`), and a past repair that no gate held at the landing (`climb-batch-3/RECORD.md:22`). One later probe took it as a precedent (1.7).
-4. **`QQ` closed by `comprises { ... }`.** A property of today's api that bears on an open defect: it says why row 354's refusal (F-64) does not fall on `QQ`. Its form is not rung L's (`{ AnyIntegral, ... }`, `REPORT.md:37`), and the brief asked a third form (`{ AnyIntegral }`, `CLIMB-BATCH-3.md:99`). The same shape is open in `IntMap.fsi`, row 357, which F-63 does not name.
+4. **`QQ` closed by `comprises { ... }`.** A property of today's api that bears on an open defect: it says why R-354's refusal (F-64) does not fall on `QQ`. Its form is not rung L's (`{ AnyIntegral, ... }`, `REPORT.md:37`), and the brief asked a third form (`{ AnyIntegral }`, `CLIMB-BATCH-3.md:99`). The same shape is open in `IntMap.fsi`, R-357, which F-63 does not name.
 
 ## 3. How common is it: a sample of 40
 
@@ -153,48 +153,48 @@ By `record.md:52-57`, an unresolved evidence check gives "investigate", and an o
 
 | Entry (line, chars) | Claims | What unites them | Kind |
 |---|---|---|---|
-| F-20 (14, 948) | 4: sizes are run-time values for shape checks; walk takes sizes from an array built at run time; `T[n]` does not unify (row 23); a mismatch is a `ProgramError` no `catch` takes (row 254) | one subject, sizes at run time | P, D |
-| F-28 (22, 413) | 2: walk instantiates a generic returning `Any`; its visitor lacks 11 of 18 type classes | one subject | P (after row 157's fix) |
-| F-351 (30, 1900) | 6: what a transaction records; what validation covers; what an abort names; the handler's acts; a nested commit; the exception-table order; open row 984 | one subject, the compiled transaction | P, D |
+| F-20 (14, 948) | 4: sizes are run-time values for shape checks; walk takes sizes from an array built at run time; `T[n]` does not unify (R-23); a mismatch is a `ProgramError` no `catch` takes (R-254) | one subject, sizes at run time | P, D |
+| F-28 (22, 413) | 2: walk instantiates a generic returning `Any`; its visitor lacks 11 of 18 type classes | one subject | P (after R-157's fix) |
+| F-351 (30, 1900) | 6: what a transaction records; what validation covers; what an abort names; the handler's acts; a nested commit; the exception-table order; open R-984 | one subject, the compiled transaction | P, D |
 | F-35 (40, 1166) | 4: the 9 dead sizes; they check clean; the census of 2026-09-21; the export checker's comparison by length | one subject, the api's dead sizes | P, M |
-| F-43 (48, 705) | 3: the overloading memo hides errors by build; it is on by default; the gate turns it off | one subject, the memo | D (no row cited; row 562, on this memo, is FIXED), P |
-| F-51 (56, 623) | 2: a generic call converts a narrower argument; so the library's array-scalar operators take a `ZZ32` | one subject | P (after row 388's fix) |
+| F-43 (48, 705) | 3: the overloading memo hides errors by build; it is on by default; the gate turns it off | one subject, the memo | D (no row cited; R-562, on this memo, is FIXED), P |
+| F-51 (56, 623) | 2: a generic call converts a narrower argument; so the library's array-scalar operators take a `ZZ32` | one subject | P (after R-388's fix) |
 | F-59 (64, 1582) | 5: the identity from the static argument; the checker's unwritten argument; the plain-bounded case; walk's rule; C4's one sum | one subject; four claims copied from F-364, F-221, F-228, F-285 | P |
-| F-67 (72, 998) | 4: what a size is and size equality; no inferred `bool`; no compared `bool` (row 406); an unknown size refused | one subject, the checker's value parameters | P, D |
-| F-75 (80, 1999) | 5: the two rules and their width; a worker chose the width; the 2011 paper's rule; tuples wrongly refused (row 1048); no pair refused in the library | one subject, the checker's return-type rules | P, W, D, M |
-| F-83 (88, 1375) | 7: no site of the distance in the string components; the rung's repairs follow library forms; where `String` is declared; `String`'s and `FlatString`'s api headers; `rangeContains` (row 607); `[:b:c]` (row 609) | **origin** (`rung-string-slips`) | M, R, P, D |
-| F-91 (96, 604) | 3: `narrowToRange` at the range kinds; checks named by rank (row 416); `(:)`'s cutting fails (P-56) | one subject, range narrowing | P, D |
-| F-227 (104, 1536) | 5: the closed-trait rule; the union rule; the calls that now check; row 712; past accept and refuse, and walk (row 713) | one subject | P, D, R |
+| F-67 (72, 998) | 4: what a size is and size equality; no inferred `bool`; no compared `bool` (R-406); an unknown size refused | one subject, the checker's value parameters | P, D |
+| F-75 (80, 1999) | 5: the two rules and their width; a worker chose the width; the 2011 paper's rule; tuples wrongly refused (R-1048); no pair refused in the library | one subject, the checker's return-type rules | P, W, D, M |
+| F-83 (88, 1375) | 7: no site of the distance in the string components; the rung's repairs follow library forms; where `String` is declared; `String`'s and `FlatString`'s api headers; `rangeContains` (R-607); `[:b:c]` (R-609) | **origin** (`rung-string-slips`) | M, R, P, D |
+| F-91 (96, 604) | 3: `narrowToRange` at the range kinds; checks named by rank (R-416); `(:)`'s cutting fails (P-56) | one subject, range narrowing | P, D |
+| F-227 (104, 1536) | 5: the closed-trait rule; the union rule; the calls that now check; R-712; past accept and refuse, and walk (R-713) | one subject | P, D, R |
 | F-242 (112, 1056) | 3: no site of the distance; how the `where` conditions and the inherited `distribute` cleared them; the team's text moves the errors | one subject, the fusion pairs' errors | R, M |
-| F-256 (120, 2408) | 9: dotted-call applicability; size variables become static parameters; the solver's retry; refused at name binding; a type's own constraint; `comprises` variables; self-naming bounds; three cases not read (row 470); rows 777, 778; no move of the count | one subject, `where` constraints | P, D, M |
-| F-281 (128, 1529) | 5: every operator's overloading checked; the export check reads every operator; on-demand imports and `except` (rows 813, 814); `selfComprised` (row 812); distance and count 0 | one subject, **plus claims on other subjects (imports, a self type) from the same rung** (`rung-symbolic-check`) | P, D, R, M |
+| F-256 (120, 2408) | 9: dotted-call applicability; size variables become static parameters; the solver's retry; refused at name binding; a type's own constraint; `comprises` variables; self-naming bounds; three cases not read (R-470); R-777, R-778; no move of the count | one subject, `where` constraints | P, D, M |
+| F-281 (128, 1529) | 5: every operator's overloading checked; the export check reads every operator; on-demand imports and `except` (R-813, R-814); `selfComprised` (R-812); distance and count 0 | one subject, **plus claims on other subjects (imports, a self type) from the same rung** (`rung-symbolic-check`) | P, D, R, M |
 | F-292 (136, 917) | 3: `ant testQuick` counts on rung B's tree; ten tests respelled; 23 `CompilerSystem` tests pass | one subject, the test tracks under `Any` | M, R |
-| F-306 (144, 1307) | 4: 48 bindings name helpers; `ZZ64`'s wrapping helpers (row 348); `DivisionByZero`; a `ZZ` helper takes only a `ZZ` | one subject, walk's integer natives | R, P |
-| F-314 (152, 1066) | 4: 18 helpers named; a shared Euclid; `nanoTime` read as `ZZ64` (row 75); `CHOOSE` keeps 1 (row 887) | one subject, walk's natives of this set | R, P, D |
+| F-306 (144, 1307) | 4: 48 bindings name helpers; `ZZ64`'s wrapping helpers (R-348); `DivisionByZero`; a `ZZ` helper takes only a `ZZ` | one subject, walk's integer natives | R, P |
+| F-314 (152, 1066) | 4: 18 helpers named; a shared Euclid; `nanoTime` read as `ZZ64` (R-75); `CHOOSE` keeps 1 (R-887) | one subject, walk's natives of this set | R, P, D |
 | F-328 (160, 1004) | 2: walk maps two helper names to its own operations; walk's ilk names | one subject | P |
 | F-338 (168, 585) | 1 | one subject | P |
-| F-376 (176, 1165) | 2: the dispatcher's cast; none where the range is no static parameter (row 699) | one subject | P, D |
-| F-408 (184, 1691) | 4: choice by declared signatures; order of places, departing from P-181 (rows 1136, 1143, 1145); tie rules; what changed for `QQ`'s calls | one subject, the checker's choice of declaration | P, D |
+| F-376 (176, 1165) | 2: the dispatcher's cast; none where the range is no static parameter (R-699) | one subject | P, D |
+| F-408 (184, 1691) | 4: choice by declared signatures; order of places, departing from P-181 (R-1136, R-1143, R-1145); tie rules; what changed for `QQ`'s calls | one subject, the checker's choice of declaration | P, D |
 | F-103 (194, 749) | 2: one `.test` cannot hold compile-then-fail; an `XXX` compile test of a program that compiles is red | one subject | P |
 | F-112 (202, 798) | 2: the corpora cite sections, not lines; one bare line left | one subject | P |
 | F-383 (210, 587) | 2: walk's harness counts a pre-run static error as a refusal at load; a compiled refusal test stays `XXX` | one subject | P |
-| F-123 (220, 1085) | 4: bare type name; a Java class's own `toString`; rows 321, 363; static arguments' rendering | one subject, default rendering | P, D |
-| F-132 (228, 1227) | 3: walk's overflow rule; three exceptions; the compiled path's gaps (rows 453, 523-525) | one subject | P, D |
-| F-140 (236, 1727) | 5: the checker's refusal; walk's refusal; walk reads exactly; the class loader checks none (row 675); rows 527, 962 | one subject, sizes past 32 bits | P, D |
+| F-123 (220, 1085) | 4: bare type name; a Java class's own `toString`; R-321, R-363; static arguments' rendering | one subject, default rendering | P, D |
+| F-132 (228, 1227) | 3: walk's overflow rule; three exceptions; the compiled path's gaps (R-453, R-523, R-524, R-525) | one subject | P, D |
+| F-140 (236, 1727) | 5: the checker's refusal; walk's refusal; walk reads exactly; the class loader checks none (R-675); R-527, R-962 | one subject, sizes past 32 bits | P, D |
 | F-148 (244, 430) | 1 | one subject | P |
-| F-253 (252, 2241) | 5: dotted-call inference; choice among overloads (row 1134); a trait's method reads its bounds; an inherited functional method; the fallback's failure (no row cited) | one subject | P, D |
-| F-274 (260, 1198) | 2: the No Duplicates Rule on equal domains; `Any`-bounded counts, on both paths (row 759) | one subject | P |
-| F-326 (268, 1087) | 3: `SEQV` on both paths; the prelude's `===` (row 908); walk's numerals, literals, tuples (row 923) | one subject | P, D |
+| F-253 (252, 2241) | 5: dotted-call inference; choice among overloads (R-1134); a trait's method reads its bounds; an inherited functional method; the fallback's failure (no row cited) | one subject | P, D |
+| F-274 (260, 1198) | 2: the No Duplicates Rule on equal domains; `Any`-bounded counts, on both paths (R-759) | one subject | P |
+| F-326 (268, 1087) | 3: `SEQV` on both paths; the prelude's `===` (R-908); walk's numerals, literals, tuples (R-923) | one subject | P, D |
 | F-349 (276, 965) | 2: walk's choice by specificity through others; the numeral rule first | one subject | P |
-| F-374 (284, 1770) | 5: a `var` field's cell, a worker's default; the transaction check on every access (row 641); `atomic e` (rows 875, 322, 1043); what a change must do; a value object's `var` field and `SEQV` (row 112) | **origin** (`rung-atomic-expr-field`): the title joins two subjects by "and" | P, W, D, R |
-| F-386 (292, 1431) | 3: the call on the conjunct; the choice of conjunct, by reading; row 1072 | one subject | P, D |
-| F-401 (300, 1336) | 3: an exit commits, both paths; late exits (row 1041); walk's `tryatomic` (rows 1110, 1111) | one subject | P, D |
-| F-154 (310, 967) | 2: shared `nat`s in the products; the stop at dispatch (row 254, also in F-20) | one subject | P, D |
-| F-279 (318, 766) | 2: slices of shifted arrays; the shifted `Array2` (row 808) | one subject | P, D |
+| F-374 (284, 1770) | 5: a `var` field's cell, a worker's default; the transaction check on every access (R-641); `atomic e` (R-875, R-322, R-1043); what a change must do; a value object's `var` field and `SEQV` (R-112) | **origin** (`rung-atomic-expr-field`): the title joins two subjects by "and" | P, W, D, R |
+| F-386 (292, 1431) | 3: the call on the conjunct; the choice of conjunct, by reading; R-1072 | one subject | P, D |
+| F-401 (300, 1336) | 3: an exit commits, both paths; late exits (R-1041); walk's `tryatomic` (R-1110, R-1111) | one subject | P, D |
+| F-154 (310, 967) | 2: shared `nat`s in the products; the stop at dispatch (R-254, also in F-20) | one subject | P, D |
+| F-279 (318, 766) | 2: slices of shifted arrays; the shifted `Array2` (R-808) | one subject | P, D |
 | F-165 (328, 892) | 3: the fork and the graft; the port's one running fix; the `clean-ladder` branch | one subject, the lineage | P |
-| F-173 (336, 1718) | 3: the chapter's rule; the compiled path's departure (row 442); walk's departures (row 587) | one subject | P, D |
+| F-173 (336, 1718) | 3: the chapter's rule; the compiled path's departure (R-442); walk's departures (R-587) | one subject | P, D |
 
-F-63 by the same measure: 4 claims and two sentences of repair history; united by origin (rung L); kinds R, W and P (`QQ`, with row 354).
+F-63 by the same measure: 4 claims and two sentences of repair history; united by origin (rung L); kinds R, W and P (`QQ`, with R-354).
 
 **Totals.**
 
@@ -205,7 +205,7 @@ F-63 by the same measure: 4 claims and two sentences of repair history; united b
 - Over 600 characters: 36 of 40.
 - **F-63's kind, several claims joined only by origin: 2 of 40 (5%); 3 of 40 (7.5%) with F-281.**
 
-Seen in the sample, and not counted above: one subject held by several entries, by rung. F-306 and F-314 hold walk's native helpers for two sets of natives, beside F-312 (`F-306` cites it); F-20 and F-154 both state row 254; F-63 and F-286 both state `String`'s abstract pair. In all FACTS, two titles speak of "the rung's repairs" (F-83, F-85; `grep -c "^- F-.*the rung's repairs" FACTS.md` prints 2).
+Seen in the sample, and not counted above: one subject held by several entries, by rung. F-306 and F-314 hold walk's native helpers for two sets of natives, beside F-312 (`F-306` cites it); F-20 and F-154 both state R-254; F-63 and F-286 both state `String`'s abstract pair. In all FACTS, two titles speak of "the rung's repairs" (F-83, F-85; `grep -c "^- F-.*the rung's repairs" FACTS.md` prints 2).
 
 ## 4. What produces such entries
 

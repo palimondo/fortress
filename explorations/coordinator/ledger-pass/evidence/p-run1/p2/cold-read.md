@@ -1,10 +1,10 @@
-# Cold read: p-run1/p2 (rows 327, 348, 350, 429, 431, 500, 501, 700, 792)
+# Cold read: p-run1/p2 (R-327, R-348, R-350, R-429, R-431, R-500, R-501, R-700, R-792)
 
 Read with `CLAUDE.md`, the `fortress-repo` skill core and its `references/` (records, library, compiler, interpreter, tests-writing, tests-running), nothing else.
 
 General, applies to every row: the skill names the seven status words (`records.md`, "The gap ledger") but defines them only in the row template, which a worker does not hold. I read `NEGATIVE-VERIFIED` as "the gap is confirmed to exist" and `CONTESTED` as "an open question"; neither word says by itself whether to build, wait or leave, so for each row the notes must say it. The Class kinds (`library bug`, `library gap vs spec`, `implementation gap`, `design limit`) are likewise undefined in the skill; I read them from their English. "siblings: N" I read as "related rows", undefined. "full text: history, row N" I read as a pointer to `explorations/fortress-gap-ledger-history.md`.
 
-## Row 327
+## R-327
 
 - **Defect:** `library_tests/ChooseTest3.fss:125` means to test the `ZZ64` choose algorithm at its fast/slow boundary (comment at `:122-123`), but writes `verifyChoose(3037000500+j, 2)`. `j` is `ZZ32`, so the numeral is taken at `ZZ32`, cannot hold it, and wraps to `-1257966796`. The test therefore computes a binomial coefficient of a negative number, and since both sides of each assertion use the same argument it still passes. The boundary goes untested.
 - **Where:** the compiled path (`library_tests/` is the compiler's library's tests, `tests-writing.md`); file `ProjectFortress/library_tests/ChooseTest3.fss:125`. Model of the fix: `library_tests/IntegerChoose2.fss:56`, `:115`.
@@ -16,18 +16,18 @@ General, applies to every row: the skill names the seven status words (`records.
   - Whether walk shows the same wrap: the row names only the compiled measurement. Unclear wording (paths not stated).
   - Class `library bug (tests)`: the area is the test file, the kind says library. Unclear wording, minor.
 
-## Row 348
+## R-348
 
 - **Defect:** the compiler's prelude swaps the specification's spellings on `ZZ32`, `ZZ64`, `NN32`, `NN64`: the BOX operators (`BOXPLUS`, `BOXMINUS`, `BOXDOT`, `BOXCROSS`) wrap and the DOT operators (`DOTPLUS`, `DOTMINUS`, `DOTCROSS`) saturate, where the specification has DOT wrap and BOX saturate (consistent with `library.md`: ∔ ∸ ⨰ wrap). The prelude has no `DOTTIMES` at all. Example: `NN32` max `BOXPLUS 1` is 0, `DOTPLUS 1` is 4294967295.
 - **Where:** compiled path only; `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:587-599` (ZZ64), `:672-684` (ZZ32), `:766-778` (NN32), `:832-844` (NN64), at de6d905f5. Walk's library is already right (`tests/WrapOperatorsRungD.fss`).
 - **Reproduce:** `ProjectFortress/compiler_tests/XXXBoxDotSpellingsRungW.test` (with its `BoxDotSpellingsRungWLink.test`, the run-time `XXX` pair `tests-writing.md` cites).
-- **Status:** leave it. P-38: the compiled tests are respelled at the switch-over (and `compiler.md` forbids editing the prelude); P-73: saturation is a separate step (row 797). The status word alone would suggest a confirmed gap to fix; only the P-38/P-73 note tells a worker not to.
+- **Status:** leave it. P-38: the compiled tests are respelled at the switch-over (and `compiler.md` forbids editing the prelude); P-73: saturation is a separate step (R-797). The status word alone would suggest a confirmed gap to fix; only the P-38/P-73 note tells a worker not to.
 - **Could not resolve:**
   - P-38 and P-73 are cited by number only; their gist is given in a clause, which suffices, but "respell them" could mean the tests change their operators or the tests' expectations change. Unclear wording, minor.
   - `BOXDOT` and `BOXCROSS` wrap, but the row names no DOT counterpart of `BOXDOT`; whether the spec has a `DOTDOT`-like spelling or only `DOTTIMES`/`DOTCROSS` is not said. Language concept (the operator table), not in the skill.
   - "Walk's half is fixed": fixed by the revival or never broken? Unclear wording, minor.
 
-## Row 350
+## R-350
 
 - **Defect:** an `IntegerOverflow` exception carries no value or message on either path, so a handler cannot tell which number overflowed.
 - **Where:** both. Compiled: every throw in `nativeHelpers/simpleIntArith.java`, `simpleLongArith.java` and the unsigned twins (e.g. `simpleIntArith.java:97`) calls the one-argument `Utility.makeFortressException(name)` (`compiler/runtimeValues/Utility.java:45`); the two-argument form at `:28` takes a message. Walk: `interpreter/glue/prim/Int.java:258`, `Int.overflow()`.
@@ -39,30 +39,30 @@ General, applies to every row: the skill names the seven status words (`records.
   - "in the parent of ab067d9b6": means the probe was deleted in ab067d9b6. Readable, but the git step is left to the reader.
   - Class says `(runtime)` while walk's glue is also cited. Minor.
 
-## Row 429
+## R-429
 
 - **Defect:** the one library has no unary ∔ (`DOTPLUS`), no unary `+`, and no unary ⊞ on the integer types. The specification says unary `+` returns its argument, and ⊞ and ∔ do the same (`Specification/basic-lib/basic-integers.tex:391-392`). The library has unary `DOTMINUS` and binary `DOTPLUS` (`Library/FortressLibrary.fsi:561-563`, on `ZZ32`).
 - **Where:** walk's library (the one library): `Library/FortressLibrary.fsi`, `Library/`, `ProjectFortress/LibraryBuiltin/`.
 - **Reproduce:** `grep -rn -E 'opr (\+|DOTPLUS|BOXPLUS|∔|⊞) ?\(self ?\)' Library/ ProjectFortress/LibraryBuiltin/` prints nothing.
-- **Status:** unclear. "P-73 names the binary wrapping operators only" says the decision does not cover the unary ones, which leaves open whether a worker may add unary `+` and ∔ now or must wait. Unary ⊞ waits on saturation (row 797). I would read it as: unary `+`/∔ buildable, ⊞ wait; but the row does not say so.
+- **Status:** unclear. "P-73 names the binary wrapping operators only" says the decision does not cover the unary ones, which leaves open whether a worker may add unary `+` and ∔ now or must wait. Unary ⊞ waits on saturation (R-797). I would read it as: unary `+`/∔ buildable, ⊞ wait; but the row does not say so.
 - **Could not resolve:**
   - "lists on `ZZ`": `ZZ` the arbitrary-precision type, or the integers generally (all five types)? The library citation is on `ZZ32`. Two readings; unclear wording.
   - "⊞ is a saturating spelling": as a unary operator it is the identity, so why it must wait on saturation is not explained. Unclear wording / language concept (the operator families) not in the skill.
   - Whether a unary `+` prefix parses at all, i.e. whether the gap is the library alone or also the grammar. Language concept, not in the skill.
-  - "binary `DOTPLUS` only": `DOTTIMES` is also declared (row 700 uses it), so "only" means only among the plus/minus forms. Unclear wording, minor.
+  - "binary `DOTPLUS` only": `DOTTIMES` is also declared (R-700 uses it), so "only" means only among the plus/minus forms. Unclear wording, minor.
 
-## Row 431
+## R-431
 
 - **Defect:** `genZZ.perturb` in QuickCheck splits a large `ZZ` into 32-bit pieces by shifting it left by 32 where it must shift right, so only the low 32 bits of a big `ZZ` reach the generator. Under walk a random function of a `ZZ` gives the same answer for 2^40+7, 2^50+7 and 2^70+7. The current line `perturb(big(widen(obj) LSHIFT 32), ...)` terminates only because `widen` keeps it in 64 bits; the team's `obj LSHIFT 32` never terminated on a `BigNum` (`OutOfMemoryError` in `BigInteger.shiftLeft`, seen in `ReflectiveQuickCheckTest`).
 - **Where:** walk (the one library); `Library/QuickCheck.fss:322` at de6d905f5.
-- **Reproduce:** no test, probes removed; detail in `explorations/reviews/quickcheck-widen.md`, sections 3 and 7.3. A worker would build a random function of `ZZ` and compare its results at 2^40+7, 2^50+7, 2^70+7 under walk, constructing the values directly since `genZZ.generate` makes nothing beyond 64 bits under walk (row 387).
+- **Reproduce:** no test, probes removed; detail in `explorations/reviews/quickcheck-widen.md`, sections 3 and 7.3. A worker would build a random function of `ZZ` and compare its results at 2^40+7, 2^50+7, 2^70+7 under walk, constructing the values directly since `genZZ.generate` makes nothing beyond 64 bits under walk (R-387).
 - **Status:** build a fix: `perturb(obj RSHIFT 32, ...)`. Warned that it changes every QuickCheck test's generated data.
 - **Could not resolve:**
   - `widen`, `big`, `perturb`, "a random function of a `ZZ`": library names and a QuickCheck concept (generators that build functions from perturbed seeds) not in the skill; readable from context, but what "answers alike" measures needs the source.
   - "changes every QuickCheck test's generated data": whether that is acceptable, or needs expected outputs revisited or a decision, is not said. Unclear wording.
   - Whether the fix should drop `widen`/`big` too (the proposed text drops them). Readable as yes; minor.
 
-## Row 500
+## R-500
 
 - **Defect:** three `property` lines of the specification's integer chapter that use `shift` are wrong: `countBits(shift(x,1)) = countBits(x)` fails for every negative `x` (measured under walk at -1, -2, -3: left side one more), the next line adds 1 to both sides (so it says nothing new), and `countFactorsOfTwo(shift(x,1)) + 1 = 0` is false for every `x`.
 - **Where:** specification only: `Specification/basic-lib/basic-integers.tex:801-802`, `:823` at de6d905f5 (Working Draft `:760-761`, `:782`). No program runs a `property`; the library declares none of `countBits`, `countFactorsOfTwo`, `integerLength`.
@@ -74,7 +74,7 @@ General, applies to every row: the skill names the seven status words (`records.
   - Class `design limit`: undefined; I read "the design (spec text) is wrong, no code to fix". Concept not in the skill.
   - Who decides: the curator (by `exploring.md`, a choice not mine), but the row names no question or queue item.
 
-## Row 501
+## R-501
 
 - **Defect:** the specification lists `GCD` and `LCM` among the idempotent (semilattice) operators, but they are idempotent only on nonnegative integers: `-4 GCD -4` and `-4 LCM -4` give `4` on `ZZ32` and `ZZ64`, on both paths. The results are nonnegative by the integer chapter's own rule.
 - **Where:** specification: `Specification/advanced-lib/algebraic-constraints.tex:1159-1160`; related `Specification/basic-lib/basic-integers.tex:554-560`, `:562-564` (already says "strictly positive integers"). Behaviour under walk on the five integer types: F-316, `tests/IntSemanticsRungI.fss`.
@@ -85,7 +85,7 @@ General, applies to every row: the skill names the seven status words (`records.
   - "the five integer types": I read `ZZ32`, `ZZ64`, `NN32`, `NN64`, `ZZ`; the skill lists these plus others, so the count is inferable but not stated. Minor.
   - "No program gates a passage of the specification": I read "no test can check this", consistent with `tests-writing.md`. Clear enough.
 
-## Row 700
+## R-700
 
 - **Defect:** `LinearCongruential[\N\]` in the library computes `(mult DOTTIMES widen(…)) DOTPLUS add`, which wraps at N's width, and only then reduces `MOD modulus`. For a modulus that does not divide 2^w the wrapped value differs from the true one modulo `modulus`, so `random` and `perturbed` give wrong numbers whenever a step overflows. The library builds it only with modulus 2^48, where it is right.
 - **Where:** walk (the one library); `Library/Random.fss:226` (the object), `:239` (`random`), `:245` (`perturbed`), `:256-257` (the only instance), at de6d905f5.
@@ -97,7 +97,7 @@ General, applies to every row: the skill names the seven status words (`records.
   - `widen(…)`: what it widens to, and why the product still wraps after widening. Library name not in the skill.
   - Siblings 348 and 403: 403 is not described; the link to 348 (prelude has no `DOTTIMES`) suggests the compiled path cannot run this until the switch-over, but the row does not say.
 
-## Row 792
+## R-792
 
 - **Defect:** the integer chapter's listing declares `throws IntegerDivisionByZero` on ÷, `REM`, `MOD`, `DIVREM` and `DIVMOD`, an exception that neither library declares. The operators chapter (`Specification/basic/operators/opr-overview.tex:165`), the completion chapter (`Specification/basic/evaluation/completion.tex:31`) and both libraries (`Library/FortressLibrary.fsi:1138`, `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:747`) name `DivisionByZero`. The specification disagrees with itself.
 - **Where:** specification: `Specification/basic-lib/basic-integers.tex:246-250`, `:460-464`, `:481`. No code path is wrong.

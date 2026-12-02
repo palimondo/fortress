@@ -1,9 +1,9 @@
 # Rung U of climb batch 37b: characters past U+FFFF on both paths, and ZZ's CHOOSE
 
-- problem: ledger rows 925, 924, 872, 915, 927 and 887, each NEGATIVE-VERIFIED with its reproducer; their `XXX` tests and `ProjectFortress/tests/CharAsStringSupplementaryWalk.fss:6-7` at the base 39d7718690.
-- spec: `Specification/basic/lexical-structure.tex:797-931` ("Character Literals", rows 924, 925, 915, 927); `Specification/basic-lib/basic-integers.tex:641-643` (opr CHOOSE, row 887); row 872's row cites none, and the same section rules it, a `Char` "represents an abstract Unicode character" (`lexical-structure.tex:816-818`).
+- problem: ledger R-925, R-924, R-872, R-915, R-927 and R-887, each NEGATIVE-VERIFIED with its reproducer; their `XXX` tests and `ProjectFortress/tests/CharAsStringSupplementaryWalk.fss:6-7` at the base 39d7718690.
+- spec: `Specification/basic/lexical-structure.tex:797-931` ("Character Literals", R-924, R-925, R-915, R-927); `Specification/basic-lib/basic-integers.tex:641-643` (opr CHOOSE, R-887); R-872's row cites none, and the same section rules it, a `Char` "represents an abstract Unicode character" (`lexical-structure.tex:816-818`).
 - precedent: `simpleChar.charToExprString` (`ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleChar.java:23`), which already treats past U+FFFF by code point; `compiler/runtimeValues/FCharacter.java:21-24`, which writes a code point past U+FFFF whole; `simpleIntArith.intOverflowingChoose` (`nativeHelpers/simpleIntArith.java:218`) for CHOOSE's 0.
-- deviation: the four helpers keep today's one 16-bit unit at an invalid code point (fork U1; row 857 lets `char(-1)` exist), where `FCharacter.toString` builds from `int[]`; `ZZ`'s CHOOSE answers 0 at `k < 0` also for a negative `n`, as the brief's rule reads, while a negative `n` with `k >= 0` keeps the loop's answer (review-queue item 333); none else.
+- deviation: the four helpers keep today's one 16-bit unit at an invalid code point (fork U1; R-857 lets `char(-1)` exist), where `FCharacter.toString` builds from `int[]`; `ZZ`'s CHOOSE answers 0 at `k < 0` also for a negative `n`, as the brief's rule reads, while a negative `n` with `k >= 0` keeps the loop's answer (review-queue item 333); none else.
 - historical: `ProjectFortress/src/com/sun/fortress/parser/Literal.rats`, `nodes_util/ExprFactory.java`, `nativeHelpers/simpleChar.java`, `nativeHelpers/simpleConcatenate.java`, `nativeHelpers/fileOps.java`, `nativeHelpers/simpleArbitraryPrecisionArith.java`, `interpreter/evaluator/values/FChar.java`, `Specification/appendices/changes.tex` (each exists at a874948ac; the clone is not shallow).
 
 One launch worked this rung: the worktree did not exist at the start.
@@ -17,19 +17,19 @@ Six rows, one commit each, in the section's order, each test seen failing throug
 | 925 | ca495f18a4 | `parser/Literal.rats`, `CharLiteralContent`: `UnicodeCharLiteralContent` moved from the second choice to after the last name (`:446`), so `UnicodeHexChar`'s `ErrorProduction2` no longer commits on the two hexadecimal digits that eleven names begin with | `tests/CharLiteralShortName.fss` (promoted from `XXXCharLiteralShortName`); `compiler_tests/CharLiteralSupplementaryCompiled` (its last two asserts) |
 | 924 | dce46e7861 | `parser/Literal.rats`, `CharLiteralContent`: a redundant choice and a single-character choice over the new `SupplementaryCharacter` (a high and a low surrogate, `:459-461`), the redundant check against `a1.codePointAt(0)` (`:447-448`), and the error production taking a pair too (`:451`); `nodes_util/ExprFactory.java`, `makeCharLiteralExpr(Span, String)`: a text of one code point reads by `codePointAt(0)`, and the 'character, space, code' form by its first code point (`:694-707`) | `tests/CharLiteralSupplementary.fss` (promoted from `XXXCharLiteralSupplementary`); `compiler_tests/CharLiteralSupplementaryCompiled` |
 | 872 | d68f4aa0c3 | `nativeHelpers/simpleChar.java`, `charToString`, and `interpreter/evaluator/values/FChar.java`, `getString`: `new String(Character.toChars(x))` where `Character.isValidCodePoint(x)`, else today's `(char)` form | `tests/CharAsStringSupplementaryWalk.fss` (rewritten); `compiler_tests/CharAsStringSupplementaryCompiled` |
-| 915 | df6454ddaa | `nativeHelpers/simpleConcatenate.java`, `nativeConcatenateChar`: guarded as row 872's | `tests/ConcatenateCharSupplementaryWalk.fss` (new); `compiler_tests/ConcatenateCharSupplementaryCompiled` |
-| 927 | a077e1ae5c | `nativeHelpers/fileOps.java`, `jbwWriteChar`: `w.write(new String(Character.toChars(c)))` through `FortressBufferedWriter.write(String)`, guarded as row 872's, else `w.write(c)` | `tests/WriterCharSupplementaryWalk.fss` (promoted from `XXXWriterCharSupplementaryWalk`); `compiler_tests/WriterCharSupplementaryCompiled` |
+| 915 | df6454ddaa | `nativeHelpers/simpleConcatenate.java`, `nativeConcatenateChar`: guarded as R-872's | `tests/ConcatenateCharSupplementaryWalk.fss` (new); `compiler_tests/ConcatenateCharSupplementaryCompiled` |
+| 927 | a077e1ae5c | `nativeHelpers/fileOps.java`, `jbwWriteChar`: `w.write(new String(Character.toChars(c)))` through `FortressBufferedWriter.write(String)`, guarded as R-872's, else `w.write(c)` | `tests/WriterCharSupplementaryWalk.fss` (promoted from `XXXWriterCharSupplementaryWalk`); `compiler_tests/WriterCharSupplementaryCompiled` |
 | 887 | a0c67c8125 | `nativeHelpers/simpleArbitraryPrecisionArith.java`, `choose`: returns `BigInteger.ZERO` where `k < 0`, or `n >= 0` and `k > n`, before the loop; the comment above it now says so (`:174-178`) | `tests/ChooseZZOutOfRangeWalk.fss` (promoted from `XXXChooseZZOutOfRangeWalk`); `compiler_tests/ChooseZZOutOfRangeCompiled` |
 
-The build regenerates `parser/Fortress.java`, `parser/preparser/PreFortress.java` and `parser/templateparser/TemplateParser.java` from the grammar; the commits of rows 925 and 924 carry them as the build wrote them. Appendix I's sentence on row 924 is replaced in dce46e7861 (below). The commit of the record files also adds four programs to `explorations/compile-ladder/gate/suite-compiled.tsv` (step 10, below).
+The build regenerates `parser/Fortress.java`, `parser/preparser/PreFortress.java` and `parser/templateparser/TemplateParser.java` from the grammar; the commits of R-925 and R-924 carry them as the build wrote them. Appendix I's sentence on R-924 is replaced in dce46e7861 (below). The commit of the record files also adds four programs to `explorations/compile-ladder/gate/suite-compiled.tsv` (step 10, below).
 
-Rows 927 and 887 were built in one build (build5) and tested on it; their commits are separate and touch separate files. Between d68f4aa0c3 and df6454ddaa, `compiler_tests/NativeHelperFamilyFloatMixedCompiled.fss:76-77` (`sConcatChar(...longI)` against `sConcat(..., cToString(longI))`) does not hold, since row 872 made `charToString` whole before row 915 made `nativeConcatenateChar` whole; it holds again at df6454ddaa and at the head.
+R-927 and R-887 were built in one build (build5) and tested on it; their commits are separate and touch separate files. Between d68f4aa0c3 and df6454ddaa, `compiler_tests/NativeHelperFamilyFloatMixedCompiled.fss:76-77` (`sConcatChar(...longI)` against `sConcat(..., cToString(longI))`) does not hold, since R-872 made `charToString` whole before R-915 made `nativeConcatenateChar` whole; it holds again at df6454ddaa and at the head.
 
 ## The failing runs and the passing runs
 
-Each failing run went through the harness before the row's fix was first built: row 925's on the tree's seeded build of the base; the others on the old code, `/home/user/fortress-base37b` through its `harness-one.sh` (walk) and `explorations/coordinator/tools/old-fortress.sh ... junit` (compiled), as `worktrees.md` gives it.
+Each failing run went through the harness before the row's fix was first built: R-925's on the tree's seeded build of the base; the others on the old code, `/home/user/fortress-base37b` through its `harness-one.sh` (walk) and `explorations/coordinator/tools/old-fortress.sh ... junit` (compiled), as `worktrees.md` gives it.
 
-Row 925, 05:32:16, `explorations/compile-ladder/rung-inference-walk/harness-one.sh $PWD/tmp/rung-characters-past-ffff/h1 ProjectFortress/tests/CharLiteralShortName.fss`:
+R-925, 05:32:16, `explorations/compile-ladder/rung-inference-walk/harness-one.sh $PWD/tmp/rung-characters-past-ffff/h1 ProjectFortress/tests/CharLiteralShortName.fss`:
 
     Expected failure: CharLiteralShortName red: FAILURES!!! with 1 failure, the parser's 'Syntax Error: a hexadecimal character literal has fewer than four hexadecimal digits' at 'BETA'
     tmp/rung-characters-past-ffff/h1/tests/CharLiteralShortName.fss:6:11:
@@ -37,7 +37,7 @@ Row 925, 05:32:16, `explorations/compile-ladder/rung-inference-walk/harness-one.
     FAILURES!!!
     Tests run: 1,  Failures: 1,  Errors: 0
 
-Row 924 walk, 05:35:37, `FORTRESS_HOME=/home/user/fortress-base37b /home/user/fortress-base37b/explorations/compile-ladder/rung-inference-walk/harness-one.sh $PWD/tmp/rung-characters-past-ffff/old-harness $PWD/ProjectFortress/tests/CharLiteralSupplementary.fss`:
+R-924 walk, 05:35:37, `FORTRESS_HOME=/home/user/fortress-base37b /home/user/fortress-base37b/explorations/compile-ladder/rung-inference-walk/harness-one.sh $PWD/tmp/rung-characters-past-ffff/old-harness $PWD/ProjectFortress/tests/CharLiteralSupplementary.fss`:
 
     Expected failure: CharLiteralSupplementary red on the old code: FAILURES!!! with 1 failure, a Syntax Error at the literal '😀' and at '😀 1f600'
     .../old-harness/tests/CharLiteralSupplementary.fss:6:12:
@@ -45,7 +45,7 @@ Row 924 walk, 05:35:37, `FORTRESS_HOME=/home/user/fortress-base37b /home/user/fo
     FAILURES!!!
     Tests run: 1,  Failures: 1,  Errors: 0
 
-Row 924 compiled, 05:39:15, `explorations/coordinator/tools/old-fortress.sh /home/user/fortress-base37b $PWD/tmp/old-caches junit $PWD/ProjectFortress/compiler_tests/CharLiteralSupplementaryCompiled.test`. The parser stops at the first error, so the line names the emoji only, not also `'BETA'` as the expected line said:
+R-924 compiled, 05:39:15, `explorations/coordinator/tools/old-fortress.sh /home/user/fortress-base37b $PWD/tmp/old-caches junit $PWD/ProjectFortress/compiler_tests/CharLiteralSupplementaryCompiled.test`. The parser stops at the first error, so the line names the emoji only, not also `'BETA'` as the expected line said:
 
     Expected failure: CharLiteralSupplementaryCompiled on the old code: FAILURES!!!, its link reports the Syntax Error at '😀' and the hexadecimal error at 'BETA'
         Syntax Error
@@ -53,35 +53,35 @@ Row 924 compiled, 05:39:15, `explorations/coordinator/tools/old-fortress.sh /hom
     FAILURES!!!
     Tests run: 2,  Failures: 2,  Errors: 0
 
-Row 872 walk, 05:40:41, the old code's harness on `tests/CharAsStringSupplementaryWalk.fss`:
+R-872 walk, 05:40:41, the old code's harness on `tests/CharAsStringSupplementaryWalk.fss`:
 
     Expected failure: CharAsStringSupplementaryWalk red on the old code: FAILURES!!! 1 failure, the assertion 'asString of U+10400 is that character' failing with the string of U+0400
     FAIL: J1/0:Ѐ =/= J2/0:𐐀; asString of U+10400 is that character
     FAILURES!!!
     Tests run: 1,  Failures: 1,  Errors: 0
 
-Row 872 compiled, 05:41:05, `old-fortress.sh ... junit .../CharAsStringSupplementaryCompiled.test`:
+R-872 compiled, 05:41:05, `old-fortress.sh ... junit .../CharAsStringSupplementaryCompiled.test`:
 
     Expected failure: CharAsStringSupplementaryCompiled on the old code: FAILURES!!! 1 failure, its run reports the failed assertion 'asString of U+10400 is that character'
     . run .../CharAsStringSupplementaryCompiled (777ms) FAIL:  ? =/= ?; asString of U+10400 is that character
     FAILURES!!!
     Tests run: 2,  Failures: 1,  Errors: 0
 
-Row 915 walk, 05:41:53, the old code's harness on `tests/ConcatenateCharSupplementaryWalk.fss`:
+R-915 walk, 05:41:53, the old code's harness on `tests/ConcatenateCharSupplementaryWalk.fss`:
 
     Expected failure: ConcatenateCharSupplementaryWalk red on the old code: FAILURES!!! 1 failure, 'FAIL: ... x =/= ... x😀; || of a string and U+1F600', the low 16 bits U+F600 appended
     FAIL: J2/0:x =/= J3/0:x😀; || of a string and U+1F600
     FAILURES!!!
     Tests run: 1,  Failures: 1,  Errors: 0
 
-Row 915 compiled, 05:42:06, `old-fortress.sh ... junit .../ConcatenateCharSupplementaryCompiled.test`:
+R-915 compiled, 05:42:06, `old-fortress.sh ... junit .../ConcatenateCharSupplementaryCompiled.test`:
 
     Expected failure: ConcatenateCharSupplementaryCompiled on the old code: FAILURES!!! 1 failure, its run reports the failed assertion '|| of a string and U+1F600'
     . run .../ConcatenateCharSupplementaryCompiled (889ms) FAIL:  x? =/= x?; || of a string and U+1F600
     FAILURES!!!
     Tests run: 2,  Failures: 1,  Errors: 0
 
-Rows 927 and 887 walk, 05:42:22, the old code's harness on `tests/WriterCharSupplementaryWalk.fss tests/ChooseZZOutOfRangeWalk.fss`:
+R-927 and R-887 walk, 05:42:22, the old code's harness on `tests/WriterCharSupplementaryWalk.fss tests/ChooseZZOutOfRangeWalk.fss`:
 
     Expected failure: WriterCharSupplementaryWalk red on the old code: 'FAIL: ... =/= ...😀; the character U+1F600 read back', the file holding U+F600
     Expected failure: ChooseZZOutOfRangeWalk red on the old code: 'FAIL: ...1 =/= ...0; ZZ 3 CHOOSE 5 is 0'
@@ -89,7 +89,7 @@ Rows 927 and 887 walk, 05:42:22, the old code's harness on `tests/WriterCharSupp
     FAIL: J1/0:1 =/= J1/0:0; ZZ 3 CHOOSE 5 is 0
     Tests run: 2,  Failures: 2,  Errors: 0
 
-Rows 927 and 887 compiled, 05:42:57, `old-fortress.sh ... junit .../WriterCharSupplementaryCompiled.test .../ChooseZZOutOfRangeCompiled.test`:
+R-927 and R-887 compiled, 05:42:57, `old-fortress.sh ... junit .../WriterCharSupplementaryCompiled.test .../ChooseZZOutOfRangeCompiled.test`:
 
     Expected failure: WriterCharSupplementaryCompiled on the old code: its run fails the assertion 'the character U+1F600 read back'
     Expected failure: ChooseZZOutOfRangeCompiled on the old code: its run fails the assertion 'ZZ 3 CHOOSE 5 is 0', 1 =/= 0
@@ -129,9 +129,9 @@ The demos and the microGPT checks are the gather's and the commit stage's (brief
 
 ## What the specification settles
 
-- Rows 924 and 925: `lexical-structure.tex`, "Character Literals": "The sequence of enclosed characters may be a single character ..., a sequence of four or more hexadecimal digits ..., a single character as above, followed by a space and ... its code point", "a sequence of ASCII characters that would be converted ... to a single Unicode character"; a literal "represents an abstract Unicode character".
-- Rows 872, 915, 927: the same section's abstract Unicode character; nothing gives a 16-bit reading.
-- Row 887: `basic-integers.tex:641-643`: "it computes the binomial coefficient m CHOOSE n = m!/(n! (m-n)!). If n<0 or n>m, the result is 0." A negative `m` the text leaves to "defined only for natural number types": review-queue item 333.
+- R-924 and R-925: `lexical-structure.tex`, "Character Literals": "The sequence of enclosed characters may be a single character ..., a sequence of four or more hexadecimal digits ..., a single character as above, followed by a space and ... its code point", "a sequence of ASCII characters that would be converted ... to a single Unicode character"; a literal "represents an abstract Unicode character".
+- R-872, R-915, R-927: the same section's abstract Unicode character; nothing gives a 16-bit reading.
+- R-887: `basic-integers.tex:641-643`: "it computes the binomial coefficient m CHOOSE n = m!/(n! (m-n)!). If n<0 or n>m, the result is 0." A negative `m` the text leaves to "defined only for natural number types": review-queue item 333.
 
 ## Old against new
 
@@ -141,7 +141,7 @@ The demos and the microGPT checks are the gather's and the commit stage's (brief
 
 ## Sentences of the specification made false
 
-- `Specification/appendices/changes.tex:5156-5158` (the base's `:5155-5159`), in the entry on `asExprString`, edited by this rung. Before: "The parser departs from the text in one case: it reads a single 16-bit unit as the character of a character literal, so it refuses a character past U+FFFF written as itself, alone or followed by its code (row~924); \VAR{asExprString} writes the code alone there." After: "The parser reads a character past U+FFFF written as itself, alone or followed by its code, as that one character; \VAR{asExprString} writes the code alone there, which reads back as the same character."
+- `Specification/appendices/changes.tex:5156-5158` (the base's `:5155-5159`), in the entry on `asExprString`, edited by this rung. Before: "The parser departs from the text in one case: it reads a single 16-bit unit as the character of a character literal, so it refuses a character past U+FFFF written as itself, alone or followed by its code (R-924); \VAR{asExprString} writes the code alone there." After: "The parser reads a character past U+FFFF written as itself, alone or followed by its code, as that one character; \VAR{asExprString} writes the code alone there, which reads back as the same character."
 - `grep -rn '~925\|~924\|~872\|~915\|~927\|~887' Specification --include=*.tex` printed, on the base, only `changes.tex:5159`, the sentence above, which this rung replaced; on the head it prints nothing. The same entry's sentence "every literal that the parser read before reads as the same character" (`:5151-5152`) stays true, by the sweep above.
 - No other sentence: a grep of `Specification/` for `16-bit`, `U+FFFF`, `supplementary`, `CHOOSE` and the helpers' names finds no claim that the change makes false.
 
@@ -157,7 +157,7 @@ The demos and the microGPT checks are the gather's and the commit stage's (brief
 - Walk's suite, testQuick and the two stages on a0c67c8125: above; the gate's compiled list gains four programs.
 - The sentence of the specification made false: `changes.tex:5156-5158`, above.
 - Open rows that cite a file edited, beyond the section's, each staying for its triage class (`compile-ladder/plan-37/triage/`; fork X3): 200 (medium), 376 (medium), 1120 (decision), 183 (large) cite `parser/Literal.rats`; 693 (medium) `nodes_util/ExprFactory.java`; 857 (decision), 912 (large) `nativeHelpers/simpleChar.java`; 931 (medium) `nativeHelpers/fileOps.java`; and every row citing another entry of `Specification/appendices/changes.tex` (405, 537, 538, 713, 893, 905 and others), outside this rung's clause.
-- Files edited beyond those named: `parser/preparser/PreFortress.java`, generated from the grammar beside the two that the section names; `tests/NativeHelperFloatMixedWalk.fss` and `compiler_tests/NativeHelperFamilyFloatMixedCompiled.fss`, one assertion each, which pinned row 915's low 16 bits; `explorations/compile-ladder/gate/suite-compiled.tsv`, as step 10 of the brief asks.
+- Files edited beyond those named: `parser/preparser/PreFortress.java`, generated from the grammar beside the two that the section names; `tests/NativeHelperFloatMixedWalk.fss` and `compiler_tests/NativeHelperFamilyFloatMixedCompiled.fss`, one assertion each, which pinned R-915's low 16 bits; `explorations/compile-ladder/gate/suite-compiled.tsv`, as step 10 of the brief asks.
 - Reserved points: a model line: none. A character literal of the library or a test that the parser reads otherwise than before: none but the rung's three test files (sweep above). A value of a native helper that changed for a character below U+10000: none (probe above).
 
 None of these holds the push: each is reversible, and none acts against a decision on record.
@@ -167,16 +167,16 @@ None of these holds the push: each is reversible, and none acts against a decisi
 1. The hexadecimal choice of `CharLiteralContent` goes after the last name (`Literal.rats:446`), not just after the eleven names, nor by a lookahead `!(Name)` before `UnicodeCharLiteralContent`, nor by making `ErrorProduction2` fail for a name. Evidence: fork U1 ("the short names are read before a hexadecimal code"); no listed name is all hexadecimal digits, so a code cannot be read as a name, and the sweep shows every literal reading alike.
 2. A surrogate pair is a new production, `SupplementaryCharacter`, used in its own redundant and single-character choices before the one-unit choices, not a change of `_` or of `InvalidCharLiteralContent`. Evidence: Rats' `_` is one Java `char`; the one-unit choices and their `(int) a1` check stay as the team wrote them for the BMP. The error production takes a pair or one unit, so a supplementary character with a wrong code still gets the redundant literal's message.
 3. `makeCharLiteralExpr` reads a one-code-point text by `codePointAt(0)` and the redundant form by its first code point's width, not by a new parser field. Evidence: the brief's way (ExprFactory, "whose n == 2 case today falls to Integer.parseInt"); a two-digit hexadecimal text, which the error production leaves, still falls to `parseInt` as before.
-4. Each helper writes `new String(Character.toChars(x))` where `Character.isValidCodePoint(x)`, and today's form otherwise; not `Character.toString(int)` (which throws on an invalid code point) nor `new String(int[], 0, 1)` as `FCharacter` does (which throws too). Evidence: fork U1; row 857 lets `char(-1)` exist, and the probe shows the old value kept at invalid code points.
+4. Each helper writes `new String(Character.toChars(x))` where `Character.isValidCodePoint(x)`, and today's form otherwise; not `Character.toString(int)` (which throws on an invalid code point) nor `new String(int[], 0, 1)` as `FCharacter` does (which throws too). Evidence: fork U1; R-857 lets `char(-1)` exist, and the probe shows the old value kept at invalid code points.
 5. `jbwWriteChar` writes the string through `FortressBufferedWriter.write(String)`, not a new `write` overload in `FortressBufferedWriter`. Evidence: the brief's way; `FortressBufferedWriter` is runtime code that the section does not name.
 6. `choose` returns 0 at `k < 0` whatever `n`, and at `k > n` only for `n >= 0`. Evidence: fork U1's rule, "0 where `k < 0`, or `n >= 0` and `k > n`"; a negative `n` with `k >= 0` stays review-queue item 333's.
-7. A compiled twin for rows 924 and 925, which the section asks only for 872 and 915, since the parser is a phase both paths run (SKILL.md, "How a program runs"); the twin of rows 927 and 887 binds the helper itself, since the prelude's `Writer` and `ZZ` reach them only through those bindings (`compiler.md`, "Natives").
+7. A compiled twin for R-924 and R-925, which the section asks only for 872 and 915, since the parser is a phase both paths run (SKILL.md, "How a program runs"); the twin of R-927 and R-887 binds the helper itself, since the prelude's `Writer` and `ZZ` reach them only through those bindings (`compiler.md`, "Natives").
 8. `NativeHelperFloatMixedWalk.fss:57-58` and `NativeHelperFamilyFloatMixedCompiled.fss:74-75` are respelled to the whole character, keeping their assertion, not deleted. Evidence: `tests-writing.md`, "keep every assertion".
-9. Rows 927 and 887 share one build and are committed separately; a build per row would have cost a library order each with no other check gained, since their files and tests do not meet.
+9. R-927 and R-887 share one build and are committed separately; a build per row would have cost a library order each with no other check gained, since their files and tests do not meet.
 
 ## Defects and their homes
 
-- Rows 925, 924, 872, 915, 927, 887: home 1, repaired by this change, each with its plain gated test (and compiled twin) named above.
+- R-925, R-924, R-872, R-915, R-927, R-887: home 1, repaired by this change, each with its plain gated test (and compiled twin) named above.
 - No new defect was measured.
 
 ## Commands worked out

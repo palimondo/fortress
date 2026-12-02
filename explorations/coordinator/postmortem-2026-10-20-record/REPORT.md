@@ -53,7 +53,7 @@ Sizes are in characters.
 1. **The provenance audit** asked whether each POSITIONS entry is the curator's decision, faithfully recorded. A trial on ten entries on 10-21 caught P-86, struck at his yes at 23:00; item 31 took its live point. The full run on 75 entries was applied at his word of 08:19 on 10-22. Four entries were struck in all. POSITIONS: 85 entries and 44.4K to 81 and 44.6K.
 2. **The clarity rewrite** made each entry read on its own. POSITIONS: 65 of 71 entries rewritten, 6 held, to 79.8K. FACTS: 198 entries judged by six checks, 13 held, split into 208, 140.1K to 222.8K.
 3. **The scrape** at 12:37 deleted "Built.", "Still to build:" and the pointers to PLAN, the working plan, and to the queue. POSITIONS fell to 74.0K, FACTS to 220.6K.
-4. **The follow-up.** A worker drafted 24 changes to entries that a cold read, by a fresh worker with only the skills, found partly clear. The curator approved none at 16:28, and at 22:12 said "apply all the improvements drafted", without a review of each. 22 decisions changed, two stayed. Three facts now state agents' choices, named by their queue items. Rows 795 to 799 were filed. Items 268 to 276 wait for his later review; no work waits on them. The audit page, version 15, shows each change as a diff. POSITIONS ends at 74.8K, FACTS at 221.4K.
+4. **The follow-up.** A worker drafted 24 changes to entries that a cold read, by a fresh worker with only the skills, found partly clear. The curator approved none at 16:28, and at 22:12 said "apply all the improvements drafted", without a review of each. 22 decisions changed, two stayed. Three facts now state agents' choices, named by their queue items. R-795, R-796, R-797, R-798, R-799 were filed. Items 268 to 276 wait for his later review; no work waits on them. The audit page, version 15, shows each change as a diff. POSITIONS ends at 74.8K, FACTS at 221.4K.
 5. **The orientation.** A Workflow with a check that nothing was lost, cold reads by fresh workers, a quiz and a judge rebuilt the revival part as a short account that every worker reads whole. Installed at 14:08: 74.3K to 15.8K.
 6. **The gap ledger.** A check found about 180 of 439 open rows that need a change. `ledger.py` gained `rewrite` and `landing-check`. A clarity run rewrote 53 of 58 rows; the ledger went from 793 to 798 rows. Item 277 asks whether the compiled type checker still refuses microGPT's `10.0^(-5)`.
 7. **The skills.**
@@ -124,7 +124,7 @@ Sources:
 ## 7. What is still open
 
 - **In the review queue:** item 31, with a probe of whether the team's conditional extension fits, since the curator rejects "add times"; 73 new items, 205 to 277; the held entries: four decisions on his answers, two more, and 13 facts.
-- **Unfiled:** two ledger questions, rows 219 and 555.
+- **Unfiled:** two ledger questions, R-219 and R-555.
 - **Later:** PLAN's consolidation; climb batch 21's preparation, after the reset, whose launch needs his go.
 - **Four asks of the 10-19 post-mortem:** who decides changes to the coordinator skill; `AnyList`'s two methods; a landing page per batch; push notifications that name the batch.
 - **In the boot note:** the repair of 180 stale rows, after the reset; a one-line skill fix, that every ad hoc headless run passes `--session-id`; 11 history blocks; the revival page; two probes' advice; this report's page.

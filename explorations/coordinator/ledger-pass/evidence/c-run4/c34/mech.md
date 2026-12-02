@@ -1,6 +1,6 @@
 # Mechanical check of c34, the writer's files, base c124c6b65
 
-## Row 255, rewritten (966 characters)
+## R-255, rewritten (966 characters)
 - lengths: row 966 of 1,200, claim 191 of 300, notes 688 of 700
 - reproducer `none`: exists
 - citations:
@@ -9,7 +9,7 @@
 - in the old line, not in the new: `AplCore.fss`, `AplCore.fss:1674:20-34: CallerViolation`, `Library/FortressLibrary.fsi`, `w02_lib`
 - every check passes
 
-## Row 436, rewritten (1160 characters)
+## R-436, rewritten (1160 characters)
 - lengths: row 1160 of 1,200, claim 183 of 300, notes 588 of 700
 - reproducer `ProjectFortress/tests/XXXEmptyGroupSumRungF.fss`: exists
 - citations:
@@ -20,7 +20,7 @@
 - in the old line, not in the new: `:3394`, `:3411`, `Library/FortressLibrary.fss:3433`, `coerces`, `compile-ladder/rung-library-distribute/REPORT.md`, `where`
 - every check passes
 
-## Row 481, rewritten (968 characters)
+## R-481, rewritten (968 characters)
 - lengths: row 968 of 1,200, claim 156 of 300, notes 609 of 700
 - reproducer `ProjectFortress/compiler_tests/XXXRangeEqRungJ.fss`: exists
 - citations:
@@ -29,7 +29,7 @@
 - in the old line, not in the new: nothing
 - every check passes
 
-## Row 603, rewritten (1071 characters)
+## R-603, rewritten (1071 characters)
 - lengths: row 1071 of 1,200, claim 256 of 300, notes 668 of 700
 - reproducer `ProjectFortress/tests/RangeDeclarations.fss`: exists
 - citations:
@@ -41,7 +41,7 @@
 - in the old line, not in the new: `:3565-3577`, `:3585-3586`, `:58`, `Library/FortressLibrary.fss:4155-4156`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:733-734`
 - every check passes
 
-## Row 609, rewritten (1046 characters)
+## R-609, rewritten (1046 characters)
 - lengths: row 1046 of 1,200, claim 209 of 300, notes 577 of 700
 - reproducer `ProjectFortress/tests/XXXSubscriptImplicitStridedRange.fss`: exists
 - citations:
@@ -51,7 +51,7 @@
 - in the old line, not in the new: `:715-719`, `Library/FortressLibrary.fss:4214-4221`, `Library/RangeInternals.fss:687-722`
 - every check passes
 
-## Row 659, rewritten (847 characters)
+## R-659, rewritten (847 characters)
 - lengths: row 847 of 1,200, claim 144 of 300, notes 605 of 700
 - reproducer `none`: exists
 - citations:
@@ -60,7 +60,7 @@
 - in the old line, not in the new: `:217`, `Library/RangeInternals.fss:590-591`, `combine2D(BoundedScalarRange, BoundedScalarRange)`, `combine2D(ScalarRange, ScalarRange)`
 - every check passes
 
-## Row 661, rewritten (1049 characters)
+## R-661, rewritten (1049 characters)
 - lengths: row 1049 of 1,200, claim 259 of 300, notes 651 of 700
 - reproducer `none`: exists
 - citations:
@@ -71,7 +71,7 @@
 - in the old line, not in the new: `(0 # n).reverse`, `:2163`, `Library/FortressLibrary.fsi:2391`, `Library/FortressLibrary.fss:4686`
 - every check passes
 
-## Row 799, rewritten (806 characters)
+## R-799, rewritten (806 characters)
 - lengths: row 806 of 1,200, claim 181 of 300, notes 531 of 700
 - reproducer `none`: exists
 - citations:
@@ -80,22 +80,22 @@
 - in the old line, not in the new: `sed -n 55,60p Library/List.fsi`
 - every check passes
 
-## Row 102, closed by d846e3644, test ProjectFortress/tests/FlatTowerRungF.fss
+## R-102, closed by d846e3644, test ProjectFortress/tests/FlatTowerRungF.fss
 - commit: d846e3644 2026-09-27 The one library's number types are siblings under Number, SUM and PROD are typed, and rationals are exact
 - test: ProjectFortress/tests/FlatTowerRungF.fss
 - every check passes
 
 ## Applied on copies of the ledger and its history (apply.py --keep-going)
 
-    applied rewrite 255: row 255: rewritten (966 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 436: row 436: rewritten (1160 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 481: row 481: rewritten (968 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 603: row 603: rewritten (1071 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 609: row 609: rewritten (1046 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 659: row 659: rewritten (847 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 661: row 661: rewritten (1049 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied rewrite 799: row 799: rewritten (806 characters); its earlier line is in fortress-gap-ledger-history.md
-    applied close 102: row 102: FIXED by d846e3644, test ProjectFortress/tests/FlatTowerRungF.fss; its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 255: R-255: rewritten (966 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 436: R-436: rewritten (1160 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 481: R-481: rewritten (968 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 603: R-603: rewritten (1071 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 609: R-609: rewritten (1046 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 659: R-659: rewritten (847 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 661: R-661: rewritten (1049 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied rewrite 799: R-799: rewritten (806 characters); its earlier line is in fortress-gap-ledger-history.md
+    applied close 102: R-102: FIXED by d846e3644, test ProjectFortress/tests/FlatTowerRungF.fss; its earlier line is in fortress-gap-ledger-history.md
     apply.py: 9 applied, 0 already, 0 held
 
 - ledger.py check on the copies: exit 0

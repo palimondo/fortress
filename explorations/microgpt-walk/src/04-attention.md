@@ -3,7 +3,7 @@
 
 ## What attention is for
 
-After the first forward line, row 4 of the matrix `x` holds the embedding of the token ``e`` plus the embedding of position 4. It holds nothing about the tokens before it. To say what follows ``yuhe``, the row needs to know about ``y``, ``u`` and ``h`` too.
+After the first forward line, R-4 of the matrix `x` holds the embedding of the token ``e`` plus the embedding of position 4. It holds nothing about the tokens before it. To say what follows ``yuhe``, the row needs to know about ``y``, ``u`` and ``h`` too.
 
 Almost every line of the forward pass treats each row by itself. A product of the form `x w^T` puts every row through the same matrix, and `rows`, the function of `FlatArrays.fss` from Part 3, applies a function to every row. No number moves from one row to another.
 
@@ -43,7 +43,7 @@ These two lines stand at the top of the function `step`, before the forward pass
 - `h`, short for heads, takes a matrix and returns an array with three indices. The program's comments call such an array a rank-3 array. Its type is `Array[\RR64,(ZZ32,ZZ32,ZZ32)\]`: the index is a triple. It holds several matrices of one size, in a fixed order. Each of these matrices is a plane, and the three indices are the plane, the row and the column.
 - `u`, short for unheads, goes the other way, from a rank-3 array to a matrix.
 
-`h` calls `heads` and `u` calls `unheads`, two functions of `FlatArrays.fss`. A small case shows what they do. The matrix `y` has the rows 1, 2, 3, 4 and 5, 6, 7, 8. The call `heads(y, 2, 2, 2)` asks for 2 positions in a document, 2 heads, and 2 numbers in a head:
+`h` calls `heads` and `u` calls `unheads`, two functions of `FlatArrays.fss`. A small case shows what they do. The matrix `y` has the R-1, R-2, R-3, R-4 and R-5, R-6, R-7, R-8. The call `heads(y, 2, 2, 2)` asks for 2 positions in a document, 2 heads, and 2 numbers in a head:
 
 ```out
 heads(y, 2, 2, 2) (2 x 2 x 2):
@@ -80,7 +80,7 @@ q[3,4..7] = -0.08474197564917962 -0.074962298948664 0.3810366810245596 -0.128891
 qh[1,3,:] = -0.08474197564917962 -0.074962298948664 0.3810366810245596 -0.12889117901497626
 ```
 
-`qh` has 4 planes, 16 rows and 4 columns. Row 3 of plane 0 is the first four numbers of row 3 of `q`: the query of position 3 in head 0. Row 3 of plane 1 is the next four: the query of position 3 in head 1.
+`qh` has 4 planes, 16 rows and 4 columns. R-3 of plane 0 is the first four numbers of R-3 of `q`: the query of position 3 in head 0. R-3 of plane 1 is the next four: the query of position 3 in head 1.
 
 ## The scores
 
@@ -146,7 +146,7 @@ $$
 \end{cases}
 $$
 
-In line 54, `mask + ...` adds this matrix to every plane of the scores. Lines 135 and 136 of `FlatArrays.fss` declare `+` between a matrix and a rank-3 array. After the addition, row 3 of head 0 starts with the four scores as they were, and every later score is near minus 10 to the power 10:
+In line 54, `mask + ...` adds this matrix to every plane of the scores. Lines 135 and 136 of `FlatArrays.fss` declare `+` between a matrix and a rank-3 array. After the addition, R-3 of head 0 starts with the four scores as they were, and every later score is near minus 10 to the power 10:
 
 ```out
 masked[0,3,:] = -0.08175008584960282 0.10605658054206196 -0.13388403927731538 0.07289125011412394 -1.0000000000003387E10 -1.0000000000034449E10
@@ -234,7 +234,7 @@ $$
 - $\c{out}_i$ is row $i$ of a plane of `a vh`.
 - $v_j$ is row $j$ of the same plane of `vh`: a vector of four numbers.
 
-`u` then puts the four planes side by side. `hc` is a matrix of 16 by 16 again: for each position, the four heads' averages, four numbers each. The run printed the first four numbers of its row 3, and they are the numbers above:
+`u` then puts the four planes side by side. `hc` is a matrix of 16 by 16 again: for each position, the four heads' averages, four numbers each. The run printed the first four numbers of its R-3, and they are the numbers above:
 
 ```out
 hc[3,0..3] = -0.26264079565384846 -0.09083065284086174 0.1298847285979956 0.2674161546393012

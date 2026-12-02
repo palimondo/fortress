@@ -2,7 +2,7 @@
 
 # Chunk l4: judgement
 
-Tree: `HEAD` `8a210ee22`. `git diff --stat d4d454f9d HEAD -- ProjectFortress Library Specification explorations/fortress-gap-ledger.md explorations/fortress-gap-ledger-history.md` is empty (`8a210ee22` touches only `explorations/coordinator/BOOT.md`), so the check's reading at `e30e72115` holds, and each row reads in the ledger (`facts-extract.sh 'ledger:N'`) as the assessment quoted it. `python3 explorations/coordinator/tools/ledger.py check --rows explorations/coordinator/ledger-health-2026-10-22/evidence/clarity/l4/final.rewrite`: "10 rows, 0 fail the template". On scratch copies of the ledger and its history (`--ledger`, `--history`), the ten `rewrite` calls and the close of row 638 apply, and `ledger.py check` reports "793 rows, 0 fail the template".
+Tree: `HEAD` `8a210ee22`. `git diff --stat d4d454f9d HEAD -- ProjectFortress Library Specification explorations/fortress-gap-ledger.md explorations/fortress-gap-ledger-history.md` is empty (`8a210ee22` touches only `explorations/coordinator/BOOT.md`), so the check's reading at `e30e72115` holds, and each row reads in the ledger (`facts-extract.sh 'ledger:N'`) as the assessment quoted it. `python3 explorations/coordinator/tools/ledger.py check --rows explorations/coordinator/ledger-health-2026-10-22/evidence/clarity/l4/final.rewrite`: "10 rows, 0 fail the template". On scratch copies of the ledger and its history (`--ledger`, `--history`), the ten `rewrite` calls and the close of R-638 apply, and `ledger.py check` reports "793 rows, 0 fail the template".
 
 Result: 10 rows applied as rewrites (8 as the check passed them, 591 and 653 with the check's corrections), 1 close applied (638), 1 held (555, investigate; it keeps its line). Every sibling that a new line names is open (416, 550, 779, 543, 566, 539, 375, 564, 565, 584, 611, 555, 591, 587, 612, 616, 650, 665, 693: `NEGATIVE-VERIFIED`); the siblings that the new lines drop are closed (159, 373, 552, 618, 544, 424, 492, 610, 614: `FIXED`), by `ledger.py heads`.
 
@@ -11,7 +11,7 @@ Result: 10 rows applied as rewrites (8 as the check passed them, 591 and 653 wit
 | 539 | apply | The check passes it. Spot-checked: `OverloadedFunction.java:1294` opens `matchApart`, `:1171` calls it, `:936` opens `domainsExcludeTogether`, and `ruleFailure`'s MEET text (`:833-837`) is "fails the Meet Rule". The line is exactly 1,200 characters. Applying it settles review-queue item 187 (below). |
 | 546 | apply | The check passes it. Spot-checked: `OverloadingOracle.scala:190` is the guard `if (hs.isEmpty \|\| !ground(fa) \|\| ...) return false`. |
 | 550 | apply | The check passes it. Spot-checked: `OverloadedFunction.java:790` is `if (plainInside) return p.getRange().subtypeOf(g.getRange()) ? ...`, `:1085` opens `returnRuleAtEveryInstance`, and the Return Type text (`:824-831`) is "fails the Return Type Rule". |
-| 555 | hold (investigate) | No rewrite was proposed: the claim rests on `RpFJoin`, whose `Apple` extends two instances of `Cmp`, so only a run of a well-formed program can say what the row should claim. The row keeps its line. `questions.md` gives the run, and the check corrects one of its branches (row 416 is full, so `duplicate --add` is refused): queue item in `queue.md`. |
+| 555 | hold (investigate) | No rewrite was proposed: the claim rests on `RpFJoin`, whose `Apple` extends two instances of `Cmp`, so only a run of a well-formed program can say what the row should claim. The row keeps its line. `questions.md` gives the run, and the check corrects one of its branches (R-416 is full, so `duplicate --add` is refused): queue item in `queue.md`. |
 | 570 | apply | The check passes it. Spot-checked: `OverloadingChecker.scala:367-368` is the `typeConses` loop; `AbstractMethodChecker.scala:217` is the team's comment "the eventual plan is to lift all object expressions to become top-level objects". |
 | 571 | apply | The check passes it. |
 | 585 | apply | The check passes it. Spot-checked: `grep -n 'opr.*(a:Any, self)' Library/FortressLibrary.fsi` prints `2502`, `2510`, `2516`, `2522`; `FortressLibrary.fss:4411` and `:4443` are the first and last of the four families; `:4476-4478` are juxtaposition's three top-level operators. |
@@ -23,9 +23,9 @@ Result: 10 rows applied as rewrites (8 as the check passed them, 591 and 653 wit
 
 ## Closes
 
-One: row 638, `FIXED` by `b872d65a1`, test `none` (`final.closes`).
+One: R-638, `FIXED` by `b872d65a1`, test `none` (`final.closes`).
 
 ## Notes on items already in the queue
 
-- Item 187 (row 539's claim quotes walk's old refusal) is settled once `final.rewrite` is applied: row 539's new claim quotes "fails the Meet Rule".
-- Item 18 (walk's choice when another declaration applies without coercion) is row 589's open choice. Row 589's new line states P-46's sentence beside F-141's "the curator's to decide", as the assessment advised. P-46 reads as making the generic applicable at `T = Fruit`, and so the one to run; whether it settles item 18 is his word, and the item is the place to ask it. No new item is filed for it.
+- Item 187 (R-539's claim quotes walk's old refusal) is settled once `final.rewrite` is applied: R-539's new claim quotes "fails the Meet Rule".
+- Item 18 (walk's choice when another declaration applies without coercion) is R-589's open choice. R-589's new line states P-46's sentence beside F-141's "the curator's to decide", as the assessment advised. P-46 reads as making the generic applicable at `T = Fruit`, and so the one to run; whether it settles item 18 is his word, and the item is the place to ask it. No new item is filed for it.

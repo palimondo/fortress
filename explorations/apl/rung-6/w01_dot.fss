@@ -1,7 +1,7 @@
 (* w01: does the SHIPPED library's DOT do the inner product for us?
    `FortressLibrary.fsi:1508` declares `opr DOT(Vector[\T,n\], Vector[\T,n\]): T`
    and `:1614-1631` the three matrix forms, all with the shared extent as ONE
-   nat -- which is the question: rung 1's row 37 says the nat is inferred from a
+   nat -- which is the question: rung 1's R-37 says the nat is inferred from a
    runtime-built array, but a matrix product needs two DIFFERENT arrays to agree
    on one nat, and nothing at run time checks that.  Also `Vector.dot` as a
    method, and `Matrix.t()` beside it.

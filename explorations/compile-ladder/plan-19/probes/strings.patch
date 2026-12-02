@@ -40,7 +40,7 @@ index 75a2735e1..017aa65c6 100644
                                                        List<TraitTypeWhere> extendsClause) {
 -        if (extendsClause.size() > 0) return extendsClause;
 +        if (extendsClause.size() > 0) {
-+            /* PROBE row 743: a clause that names Any alone extends Object, except Object's own. */
++            /* PROBE R-743: a clause that names Any alone extends Object, except Object's own. */
 +            boolean onlyAny = true;
 +            for (TraitTypeWhere ttw : extendsClause) {
 +                BaseType bt = ttw.getBaseType();

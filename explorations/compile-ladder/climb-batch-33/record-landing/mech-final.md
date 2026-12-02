@@ -68,7 +68,7 @@ P-12: rewritten
 `python3 /home/user/fortress/explorations/coordinator/tools/record-landing/../ledger-clarity/apply.py /home/user/fortress-landing-33/tmp/rows.6sNRUH --root /home/user/fortress-landing-33`, exit 0.
 
 ```
-row 1052: rewritten (639 characters); its earlier line is in fortress-gap-ledger-history.md
+R-1052: rewritten (639 characters); its earlier line is in fortress-gap-ledger-history.md
 apply.py: 1 changes
 
 ```
@@ -231,7 +231,7 @@ plan-moves: 42 lines taken out of PLAN.md; PLAN-history.md gained 60 lines, unde
   gained heading: ### Testing techniques written 2026-09-17 (never put to Pavol for a yes, `postmortem-2026-09-29/archaeology.md` § 6; his position is P-103, "The suite's verdict is the check.")
 LOOK PLAN.md:12, under "Where we stand": list: it names items in (a) among open ones: 371, 372, 512, 515, 577. The line: - **Probed, 2026-11-10 to 2026-11-13; nothing landed.** Eight probes and reviews ran outside any batch, each in scratch or by reading. The rehearsal of the swit
 LOOK PLAN.md:70, under "Phase 4. The switch-over": list: it names items in (a) among open ones: 577. The line: - What the rehearsal met and no other line of this phase holds (F-352; `compile-ladder/plan-31/probes/switch-rehearsal.md`, section 6). Walls that only the swit
-LOOK PLAN.md:71, under "Phase 4. The switch-over": list: it names items in (a) among open ones: 577. The line: - The merge of the five number types with their objects, before the switch-over, on both paths (P-178; row 1003): each of `ZZ32`, `ZZ64`, `ZZ`, `NN64` and `RR64
+LOOK PLAN.md:71, under "Phase 4. The switch-over": list: it names items in (a) among open ones: 577. The line: - The merge of the five number types with their objects, before the switch-over, on both paths (P-178; R-1003): each of `ZZ32`, `ZZ64`, `ZZ`, `NN64` and `RR64
 LOOK PLAN.md:93, under "Phase 4. The switch-over": list: it names items in (a) among open ones: 91. The line: - Q-walk, walk's work in the batch whose step gives walk the checker's static types, after the switch-over (P-12: walk runs the checker and uses the static coer
 LOOK PLAN.md:248, under "Work that can start now, with no decision": finding: a commit names this finding: 40302280cd "Batch script and manual: the commit stage folds F-240's seconds by record.py set; a resume". The line: - Climb batch 23's review, finding 2, the review's proposal: the gather's resume on a dirty tree, against `delegating.md:61`'s stash rule, waits for his yes on 
 LOOK PLAN.md:877, under "Climb batch 31b, listed for his review": list: it names items in (a) among open ones: 519. The line: - Forks T1, O6, O7, E1 and E2 of climb batch 31's record, run 2, taken at the planner's defaults with his go of 2026-11-17 06:39 UTC, which put no question to h

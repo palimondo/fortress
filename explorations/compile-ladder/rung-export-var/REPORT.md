@@ -3,7 +3,7 @@
 problem: `ProjectFortress/compiler_tests/ExportVarRungX.fss:21` (`shared := 23`, refused by the checker and then, once the checker allows it, `NoSuchFieldError` from codegen), measured on the base tree in `probes/gated-tests-preedit.txt:15` and `probes/link-and-walk-preedit.txt:6`
 spec: `Specification/basic/components/source-code.tex:332-343` (an api's top-level variable declaration is satisfied by the component's, with the same mutability) and `Specification/basic/components/initialization.tex:26-30`; for the deferred half `Specification/basic/components/overview.tex:33-35`
 precedent: `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:5935-5952` (`addTopLevelVarBinding`, which branches on mutability) and `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/STypeChecker.scala:307,324,334,356` (the four api-aware name lookups); the api-qualified variable lookup copies `ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TopLevelEnv.java:581-590`
-deviation: the mutable branch of the fresh-import path drops the reference's static args, exactly as `addTopLevelVarBinding:5945-5951` does, because `VarCodeGen.MutableStaticBinding` has no static-args constructor (`codegen/VarCodeGen.java:316-320`); the rung repairs the mutability half of ledger row 320 and does not repair the class-name half, which it measured to be a property of the repository and not of variables
+deviation: the mutable branch of the fresh-import path drops the reference's static args, exactly as `addTopLevelVarBinding:5945-5951` does, because `VarCodeGen.MutableStaticBinding` has no static-args constructor (`codegen/VarCodeGen.java:316-320`); the rung repairs the mutability half of ledger R-320 and does not repair the class-name half, which it measured to be a property of the repository and not of variables
 historical: `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/STypeChecker.scala`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Operators.scala`
 
 ## What the rung landed
@@ -40,7 +40,7 @@ declaration" at `:153` (checker `ExportChecker.scala`, codegen
 `CodeGen.forComponent:1843`), "import" at `:154` (checker
 `disambiguator/ExprDisambiguator.scala`, codegen `forImportNames:3855`, a
 no-op), "import aliasing (`as`, `=>`)" at `:155` -- every implementation column a
-dash, status "absent on both", ledger row 13 -- and "export, linking" at `:156`
+dash, status "absent on both", ledger R-13 -- and "export, linking" at `:156`
 (checker `linker/ApiLinker.scala`, codegen `linker/Linker.java:150`, repository
 `GraphRepository.java`). The fourth row is the one that answers the skeptic's
 `probes/skeptic/SkAlias.fss`: `import SkVarApi.{counter => ctr}` followed by a
@@ -48,7 +48,7 @@ read and an assignment of `ctr` is refused identically by both paths, three
 times each, with "Variable ctr is not defined."
 (`probes/skeptic/skeptic-differentials.txt:20-28`, `:104-111` at one thread and
 `:135-143`, `:219-226` at four), which is the two-path measurement behind that
-row and is appended to ledger row 13 at the gather stage. The defect the
+row and is appended to ledger R-13 at the gather stage. The defect the
 probes measure is not one defect but two, and the rows separate them:
 
 1. **Mutability is lost when a declaration crosses the api boundary.** This is
@@ -89,7 +89,7 @@ entry points. `fortress link P8Main` refuses before codegen -- "Could not find a
 implementation for API P8Api on path" (`link-and-walk-preedit.txt:4-9`) -- and so
 does the **interpreter**: `walk FnMain.fss`, `walk P8Main.fss` and
 `walk P9Main.fss` all print the same message (`:45-60`). So the
-`NoClassDefFoundError` of ledger row 320 is reachable only by hand-compiling each
+`NoClassDefFoundError` of ledger R-320 is reachable only by hand-compiling each
 file with `fortress compile`, which is what R1's probe did; through `link` and
 through `walk` the failure is one clean diagnostic from the repository, on both
 paths. The name coincidence is the *repository's* assumption, not codegen's:
@@ -266,7 +266,7 @@ in the interpreter all along, whenever the name was free. Second, the corpus
 test this rung adds declares `shared` in an api of its own
 (`compiler_tests/ExportVarRungXApi.fsi`), which the compiled path accepts
 **because** its prelude has no `shared` -- so that test is safe only while that
-stays true, and row 344 is where that dependency is written down.
+stays true, and R-344 is where that dependency is written down.
 
 The mechanism the rung read in the interpreter tree is kept, for whoever repairs
 the collision: `BuildApiEnvironment.forVarDecl`
@@ -343,7 +343,7 @@ measure, and it is not what either row claims.
    measured has a specification clause.
 
 One defect measured here has a home the rung could not place in its own corpus:
-the interpreter's "undefined variable [shared]", which is now ledger row 343.
+the interpreter's "undefined variable [shared]", which is now ledger R-343.
 Its gated home is an `XXX*.fss` in `ProjectFortress/tests/`, and the mechanism
 there is real: `FileTests.java:711` hands `s.startsWith("XXX")` to
 `SourceFileTest` as `shouldFail`, and `:384-404` is the same branch pair the
@@ -359,9 +359,9 @@ in that directory. The reason that stands is the last one: the brief forbids
 running `ant testSystem` here, so a new interpreter-corpus test could not be
 verified before landing, and adding it unverified risks turning a shared
 three-rung gate red for something that is not this rung's subject. Instead the
-defect gets ledger row 343, whose notes name the file it belongs in and the
+defect gets ledger R-343, whose notes name the file it belongs in and the
 mechanism that will hold it, and the batch record already reserves an
-interpreter-defect batch (rows 323, 329, 334, 336, 337, 338) for it. The
+interpreter-defect batch (R-323, R-329, R-334, R-336, R-337, R-338) for it. The
 measurements are committed: `probes/link-and-walk-preedit.txt:61-74` and the
 skeptic's `probes/skeptic/skeptic-name-isolation.txt`.
 
@@ -475,7 +475,7 @@ be checked, not the exit code.
 ## What the rung deliberately did not do
 
 - No prelude declaration is changed; `CompilerLibrary` does not export
-  `__globalTimeInformation`; the `atomic` rows 319, 322 and 324 are untouched.
+  `__globalTimeInformation`; the `atomic` R-319, R-322 and R-324 are untouched.
 - `NamingCzar.java` is not edited: no name this rung produces is new, and the
   class name is the deferred half.
 - `STypeEnv.extractVariableBindings`'s unused `api` parameter

@@ -1,8 +1,8 @@
 # Rung K: walk's load check and the harness key for an expected refusal at load
 
-*Row numbers are the final ones, assigned at climb batch 9's gather: the provisional 587 and 588 are rows 595 and 596. The gather made the skeptic's four required corrections here, each marked "(the gather, correction N)".*
+*Row numbers are the final ones, assigned at climb batch 9's gather: the provisional 587 and 588 are R-595 and R-596. The gather made the skeptic's four required corrections here, each marked "(the gather, correction N)".*
 
-problem: walk loads a program whose object extends two closed traits unlisted and runs the first-written of two incomparable declarations, `f(Z)` printing `f(S)` (row 551, `ProjectFortress/tests/ComprisesUnlistedExtender.fss:11`), and refuses a generic beside a plain declaration whose type parameter has two bounds (row 552, `ProjectFortress/tests/GenericBesidePlainTwoBounds.fss:11`)
+problem: walk loads a program whose object extends two closed traits unlisted and runs the first-written of two incomparable declarations, `f(Z)` printing `f(S)` (R-551, `ProjectFortress/tests/ComprisesUnlistedExtender.fss:11`), and refuses a generic beside a plain declaration whose type parameter has two bounds (R-552, `ProjectFortress/tests/GenericBesidePlainTwoBounds.fss:11`)
 spec: a type that explicitly extends a trait with a comprises clause is a subtype of a listed type, or a closed trait of such types, or a trait with static parameters every extender of which is below a listed type, `Specification/basic/traits.tex:235-252`; a declaration with static parameters ranges over its instances, `Specification/advanced/overloading.tex:531-563`
 precedent: the checker's eligibility, `isEligibleToExtend` and `everyKnownSubtypeListed`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala:257-287`; the compiled harness's keys through `generalTestFailed` (`CommandTest.testFailed`) and the `.timing` file beside a test, `ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java:702-703` and `:548` at the base; batch 7b's `overlapPieces`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:901-945` at the base
 deviation: the closure check reads only the main component's clauses, where the text and the checker read the library's too (section 5); an `XXX` file with the key is the expected failure of a refusal, where the compiled harness's `XXX` file with `compile_err_contains` demands the refusal (section 3); the overlap reading reads a type that mentions a static parameter as `Any`, not over its instances, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:767-774`
@@ -13,18 +13,18 @@ historical: `ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.jav
 Walk's test harness reads a key that names a refusal at load. Three things change in walk's load check.
 
 - **The key.** A file `Name.fss` of `ProjectFortress/tests/` names the refusal at load it expects in `Name.test` beside it, in the compiled tests' format: `load_exception_contains=<text>`, or any other `load_` key that `generalTestFailed` reads. A plain test passes when walk refuses the program at load with an exception that meets the key. An `XXX` test is the expected failure of that: it passes when the program loads and runs without an exception and without `fail` or `FAIL` in its output. It fails when walk refuses it as the key names, or when it fails in any other way (`FileTests.java:456-515`, `:835-879`).
-- **Row 552.** The overlap reading of a generic declaration beside a plain one now handles every shape of static parameter:
+- **R-552.** The overlap reading of a generic declaration beside a plain one now handles every shape of static parameter:
   - a type parameter with several bounds is read as the intersection of its bounds;
   - a bound that names a static parameter is left out;
   - a parameter type that mentions a static parameter is read as `Any`;
   - a non-type static parameter is no longer a reason to refuse.
 
   The code is `OverloadedFunction.java:728-778`, with `intersectionPieces` at `:917-976`.
-- **Row 551.** Walk checks at load the comprises clauses of the program's main component against every trait and object of the program, as the traits chapter's 2012 reading and the compiled checker read a clause. The code is `BuildEnvironments.java:1052-1352`. It is called from `Driver.java:227` once every component's types are built, before any overload set is checked.
+- **R-551.** Walk checks at load the comprises clauses of the program's main component against every trait and object of the program, as the traits chapter's 2012 reading and the compiled checker read a clause. The code is `BuildEnvironments.java:1052-1352`. It is called from `Driver.java:227` once every component's types are built, before any overload set is checked.
 - **Tests.** The rung adds:
-  - two plain tests and two refusal tests for rows 551 and 552;
+  - two plain tests and two refusal tests for R-551 and R-552;
   - a guard of the eligible forms;
-  - five expected failures by the key: rows 534, 544 and 549, as the record asks, and rows 22 and 487, for the library's clauses the check does not read.
+  - five expected failures by the key: R-534, R-544 and R-549, as the record asks, and R-22 and R-487, for the library's clauses the check does not read.
 
 Four Java files change: 538 lines added, 28 removed. The checker, the library and the specification are untouched.
 
@@ -40,15 +40,15 @@ Each test was committed alone and seen failing before its edit. The runs below a
         Tests run: 1,  Failures: 1,  Errors: 0
 
 2. `f7731ce05` is the key alone. It was shown both ways on stand-ins before it was committed (section 3).
-3. `88af50016` is row 551's test, `ComprisesUnlistedExtender.fss` with its key. Run on the key's commit (tree `f7731ce05`, walk unchanged):
+3. `88af50016` is R-551's test, `ComprisesUnlistedExtender.fss` with its key. Run on the key's commit (tree `f7731ce05`, walk unchanged):
 
         . interpret .../ComprisesUnlistedExtender
         f(S)
          Missing expected refusal at load
         Tests run: 1,  Failures: 1,  Errors: 0
 
-4. `8c554438a` holds the three expected failures of rows 534, 544 and 549 (section 6).
-5. `c6aa596cd` is `GenericBesidePlainOverlapShapes.fss`, for row 552's other shapes. It was written while the first edit sat uncommitted in the worktree, after that edit had been built (the build at 22:12-22:13, the test at 22:16), so it was seen failing on the base's code before the fix commit but after the fix was built (the gather, correction 4; `SKEPTIC.md` section 1). It was run in the rung's copy of the base (`FORTRESS_HOME=/home/user/fortress-walkload-base bash .../harness-one.sh ...`, tree `fa14a190c`):
+4. `8c554438a` holds the three expected failures of R-534, R-544 and R-549 (section 6).
+5. `c6aa596cd` is `GenericBesidePlainOverlapShapes.fss`, for R-552's other shapes. It was written while the first edit sat uncommitted in the worktree, after that edit had been built (the build at 22:12-22:13, the test at 22:16), so it was seen failing on the base's code before the fix commit but after the fix was built (the gather, correction 4; `SKEPTIC.md` section 1). It was run in the rung's copy of the base (`FORTRESS_HOME=/home/user/fortress-walkload-base bash .../harness-one.sh ...`, tree `fa14a190c`):
 
         . interpret .../GenericBesidePlainOverlapShapes
          UNEXPECTED exception
@@ -56,7 +56,7 @@ Each test was committed alone and seen failing before its edit. The runs below a
         with generic type, at least one pair of parameters must have excluding types
         Tests run: 1,  Failures: 1,  Errors: 0
 
-6. `4b2d97c75` is row 552's edit. It was built once. The two row 552 tests and eleven batch 7b tests of the overlap reading were run on that build; the harness header names tree `c6aa596cd`, whose working tree held exactly this edit:
+6. `4b2d97c75` is R-552's edit. It was built once. The two row 552 tests and eleven batch 7b tests of the overlap reading were run on that build; the harness header names tree `c6aa596cd`, whose working tree held exactly this edit:
 
         . interpret .../GenericBesidePlainOverlapShapes  OK (time = 552ms)
         . interpret .../GenericBesidePlainTwoBounds  OK (time = 188ms)
@@ -76,11 +76,11 @@ Each test was committed alone and seen failing before its edit. The runs below a
         . interpret .../extendNumber  OK (time = 324ms)
         OK (22 tests)
 
-9. `6e192f7f3` adds the guard `ComprisesEligibleExtenders.fss`, which gives `OK (1 test)` on both the base and the edit, and the expected failures of rows 22 and 487 (section 7).
+9. `6e192f7f3` adds the guard `ComprisesEligibleExtenders.fss`, which gives `OK (1 test)` on both the base and the edit, and the expected failures of R-22 and R-487 (section 7).
 
 Builds: six runs of `ant compileAll`, one per code state:
 - the key;
-- row 552;
+- R-552;
 - the closure check four times:
   - first without resolving a `VarType` (walk spells a trait with no static arguments that way in an `extends` clause), so it refused nothing;
   - then reading each component's own clauses, which refused the library's `Reflect` (section 5);
@@ -120,7 +120,7 @@ A failure while the top-level variables are initialized counts as a refusal at l
 
 The key moves the `testSystem` shards. A `Name.test` file is listed beside the `.fss` files and skipped ("Not compiling file ..."), and the gate compares the shards' sum (FACTS, "`testSystem`'s four shards are one suite split by sorted index").
 
-## 4. Row 552: the overlap reading of a generic beside a plain declaration
+## 4. R-552: the overlap reading of a generic beside a plain declaration
 
 **What batch 7b built.** Its lift reads a generic declaration beside a plain one on their declared domains. Where neither domain lies inside the other, it asks that declarations below both cover the overlap (`validOnDeclaredDomains`, `OverloadedFunction.java:693-722`). The overlap was read by instantiating the generic at its bounds. That holds every value of the generic only when each type parameter is a whole parameter type with at most one bound naming no static parameter, and any other generic was refused (`genericOverlapCovered` at the base, `:736-763`).
 
@@ -148,7 +148,7 @@ Programs in `tmp/rung-walk-load-check/p552/`, each run with `bin/fortress P.fss`
 
 The sets that now load are those of the table's first three rows and of `GenericBesidePlainTwoBounds`. With an object instead of a trait in the type parameter's place (`InsideType`, `FBound`), the base already loads them. Its parameter-by-parameter check finds `Box[\T\]` and the object excluding through instantiation exclusion before the lift is reached.
 
-## 5. Row 551: the closure check
+## 5. R-551: the closure check
 
 **What the text says.** `Specification/basic/traits.tex:235-252` (section "Trait Declarations", the 2012 reading since climb batch 7C):
 - every type listed in a `comprises` clause of `T` extends `T`;
@@ -198,7 +198,7 @@ Reading the library's clauses would refuse at load every program that imports `R
 
 Reading them across components would also refuse four team tests whose objects extend the library's `Number` or `Exception` directly (`tests/extendNumber.fss:17`, `tests/extendException.fss:17`, `tests/atomicList.fss:24`, `tests/typeTests.fss:15`), and two demos (`demos/tictactoe.fss:29`, `demos/newtictactoe.fss:26`). The `Enum` lines for all six are in `tmp/rung-walk-load-check/jt/enum-teamtests.log`.
 
-The text refuses each of them, and so does the checker over the one library, though not the compiled run (the gather, correction 2; `SKEPTIC.md` section 5): the compiled prelude's `Number` has no `comprises` clause (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:510`), so row 22's program compiles and runs, printing `Value`, rc=0, and the checker refuses it only over the one library (`Library/FortressLibrary.fss:360-361`). `Number`'s closure is the library's, since the specification's prose gives `Number` no clause (`Specification/basic-lib/numbers.tex`, "siblings under the trait Number"); `Exception`'s is the prose's:
+The text refuses each of them, and so does the checker over the one library, though not the compiled run (the gather, correction 2; `SKEPTIC.md` section 5): the compiled prelude's `Number` has no `comprises` clause (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:510`), so R-22's program compiles and runs, printing `Value`, rc=0, and the checker refuses it only over the one library (`Library/FortressLibrary.fss:360-361`). `Number`'s closure is the library's, since the specification's prose gives `Number` no clause (`Specification/basic-lib/numbers.tex`, "siblings under the trait Number"); `Exception`'s is the prose's:
 - `Number`'s clause is `Library/FortressLibrary.fss:361`;
 - `Exception`'s is `:1620`, with `Specification/basic/exceptions.tex:73-74`: "Every exception is a subtype of either type `CheckedException` or `UncheckedException`".
 
@@ -208,7 +208,7 @@ Refusing a library type or team tests at load is a stop of this rung, and it tur
 
 | program | edit |
 |---|---|
-| row 551's (`ComprisesUnlistedExtender`) | refused, "S has a comprises clause but its immediate subtype Z ..." |
+| R-551's (`ComprisesUnlistedExtender`) | refused, "S has a comprises clause but its immediate subtype Z ..." |
 | `IntegralShape` (`AnyIntegral`'s shape: `I[\X\]` unlisted, extended by the listed `A` and `B`) | loads |
 | `IntegralShapeUnlisted` (and `trait C extends I[\C\]`) | refused, "...; C extends it and is a subtype of none of the types the clause lists" |
 | `GenericChildNoExtender` (an unlisted generic child nothing extends) | refused, "...; no trait or object extends it" |
@@ -225,13 +225,13 @@ Not checked:
 - a clause declared in any component other than the main one;
 - object expressions, which the checker's trait table does not hold either.
 
-## 6. Rows 534, 544 and 549: expected failures by the key
+## 6. R-534, R-544 and R-549: expected failures by the key
 
 Each file asserts the refusal at load the specification settles, and walk loads and runs each today. The named message is walk's own message for the rule where walk has one, so the repair can reuse it, and the checker's otherwise:
 
-- **`XXXOverloadSingleParamBoundAny`** (row 534; `Specification/advanced/overloading.tex`, section "Principles of Overloading", `:134-150`). `f[\T extends Any\](x: T)` beside `f(x: ZZ32, y: ZZ32)`. Key "A functional which takes a single parameter of a parametric type bound by Any", the checker's words (`OverloadingChecker.scala:430-439`); walk has none.
-- **`XXXFunctionalMethodMeetInherited`** (row 544; section "Meet Rule", paragraph "The Meet Rule for Functional Methods", `:469-486`). `trait V extends { S, T }` inherits `tag(self)` from two open traits and has no declaration on their meet. Key "are unrelated (neither subtype, excludes, nor equal) and no excluding pair is present", walk's words for two declarations that overlap with nothing excluding or covering them. The row's own program used closed traits; two open traits are the core.
-- **`XXXGenericBesidePlainSameDomain`** (row 549; sections "Subtype Rule", `:184-201`, and "Declarations with Static Parameters", `:541-563`). `tie[\T extends Wide\](a: T, b: T)` beside `tie(a: Wide, b: Wide)`. Key "fails because their parameter lists have the same types", walk's words for two declarations with equal parameter types.
+- **`XXXOverloadSingleParamBoundAny`** (R-534; `Specification/advanced/overloading.tex`, section "Principles of Overloading", `:134-150`). `f[\T extends Any\](x: T)` beside `f(x: ZZ32, y: ZZ32)`. Key "A functional which takes a single parameter of a parametric type bound by Any", the checker's words (`OverloadingChecker.scala:430-439`); walk has none.
+- **`XXXFunctionalMethodMeetInherited`** (R-544; section "Meet Rule", paragraph "The Meet Rule for Functional Methods", `:469-486`). `trait V extends { S, T }` inherits `tag(self)` from two open traits and has no declaration on their meet. Key "are unrelated (neither subtype, excludes, nor equal) and no excluding pair is present", walk's words for two declarations that overlap with nothing excluding or covering them. The row's own program used closed traits; two open traits are the core.
+- **`XXXGenericBesidePlainSameDomain`** (R-549; sections "Subtype Rule", `:184-201`, and "Declarations with Static Parameters", `:541-563`). `tie[\T extends Wide\](a: T, b: T)` beside `tie(a: Wide, b: Wide)`. Key "fails because their parameter lists have the same types", walk's words for two declarations with equal parameter types.
 
 On the key's commit (tree `88af50016`):
 
@@ -250,10 +250,10 @@ The run:
      Refused at load as its keys name     (three times)
     Tests run: 3,  Failures: 3,  Errors: 0
 
-## 7. Rows 22 and 487: expected failures for the clauses the check does not read
+## 7. R-22 and R-487: expected failures for the clauses the check does not read
 
-- **`XXXComprisesLibraryTraitUnlistedExtender`** is row 22's program, which is also the team test `extendNumber.fss`: `object Value extends Number`. Key "Invalid comprises clause: Number has a comprises clause but its immediate subtype Value is not eligible to extend it". The checker refuses it over the one library only: the compiled run, over the compiled prelude's open `Number` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:510`), prints `Value`, rc=0 (the gather, correction 2).
-- **`XXXComprisesGenericChildAcrossComponents`** is row 487's program: `trait MyIntegral extends Integral[\MyIntegral\]`. Key "... AnyIntegral has a comprises clause but its immediate subtype Integral is not eligible to extend it; MyIntegral extends it and is a subtype of none of the types the clause lists". The check counts a generic child's extenders across the whole program, so it gives this message the day it reads `AnyIntegral`'s clause.
+- **`XXXComprisesLibraryTraitUnlistedExtender`** is R-22's program, which is also the team test `extendNumber.fss`: `object Value extends Number`. Key "Invalid comprises clause: Number has a comprises clause but its immediate subtype Value is not eligible to extend it". The checker refuses it over the one library only: the compiled run, over the compiled prelude's open `Number` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:510`), prints `Value`, rc=0 (the gather, correction 2).
+- **`XXXComprisesGenericChildAcrossComponents`** is R-487's program: `trait MyIntegral extends Integral[\MyIntegral\]`. Key "... AnyIntegral has a comprises clause but its immediate subtype Integral is not eligible to extend it; MyIntegral extends it and is a subtype of none of the types the clause lists". The check counts a generic child's extenders across the whole program, so it gives this message the day it reads `AnyIntegral`'s clause.
 
 Both give `Saw expected failure: loaded and ran, not refused at load` on the edit (tree `524852baf`). Both go red on stand-ins refused with the named text: `Tests run: 4,  Failures: 2`, the two failures being the stand-ins.
 
@@ -288,27 +288,27 @@ The ladder subset was not run either. The compiled path reads none of the change
 
 ## 10. What the specification settles
 
-- **Row 551 and the check:** `Specification/basic/traits.tex:235-252`, read in full above. The eligible forms are the text's; the checker's reading of the generic child (immediate extenders, at least one) is `TypeHierarchyChecker.scala:275-287`.
-- **Row 552:** `Specification/advanced/overloading.tex:531-563`: "A declaration with static parameters is read as one declaration whose parameter type ranges over every instance of it whose static arguments satisfy their bounds". The Meet Rule there asks for "some declaration of the set ... more specific than both and applicable to every call to which both are applicable", which the covering declaration is in each test.
-- **Rows 534, 544 and 549:** the passages of section 6.
-- **Rows 22 and 487, the team tests and `Reflect` of section 5:** `traits.tex:241-248`; for `Exception`, also `Specification/basic/exceptions.tex:58-74`.
+- **R-551 and the check:** `Specification/basic/traits.tex:235-252`, read in full above. The eligible forms are the text's; the checker's reading of the generic child (immediate extenders, at least one) is `TypeHierarchyChecker.scala:275-287`.
+- **R-552:** `Specification/advanced/overloading.tex:531-563`: "A declaration with static parameters is read as one declaration whose parameter type ranges over every instance of it whose static arguments satisfy their bounds". The Meet Rule there asks for "some declaration of the set ... more specific than both and applicable to every call to which both are applicable", which the covering declaration is in each test.
+- **R-534, R-544 and R-549:** the passages of section 6.
+- **R-22 and R-487, the team tests and `Reflect` of section 5:** `traits.tex:241-248`; for `Exception`, also `Specification/basic/exceptions.tex:58-74`.
 
 ## 11. Decisions
 
 1. **The key's form is a `.test` file beside the `.fss`.** Considered: a key in the program's comment, which would make a second comment line in a test (the corpus allows one); a new file extension. Chosen: the compiled tests' own format and evaluator (`StringMap.FromFileProps`, `generalTestFailed` with prefix `load_`). The `.timing` file beside a test is the precedent.
 2. **An `XXX` file with the key passes only when the program loads and runs cleanly.** Considered:
-   - the compiled reading, where an `XXX` file demands the refusal; under it, rows 534, 544 and 549 could not be expected failures;
+   - the compiled reading, where an `XXX` file demands the refusal; under it, R-534, R-544 and R-549 could not be expected failures;
    - "any outcome but the refusal", under which an `XXX` file would stay green on another failure, which is a stop of the record.
 
    Evidence: the stand-ins of section 3.
 3. **"At load" means under `Driver.evalComponent`.** Considered: the message alone, as the compiled keys judge it. But a run-time exception can carry the text (the `FailCalled` stand-in), and walk's load checks all run under `evalComponent`. So does the initialization of the top-level variables (`Driver.java:244`): a failure there counts as a refusal at load, and only a failure in `run` as "Failed after load" (the gather, correction 3; `SKEPTIC.md` section 2, `SkKeyTopInit`).
 4. **The overlap reading over-approximates rather than instantiating symbolically.** Considered: reading a type that mentions a static parameter over symbolic instances. `Any` in its place is sound, since a cover still has to lie inside an instance, and it adds no instance at load. It refuses what it cannot cover.
 5. **The closure check reads declarations, not types.** Considered: walk's types (`FType.subtypeOf`, `getComprises`). A generic declaration has no type until it is instantiated. Instantiating one at symbolic arguments at load registers the functional methods of a generic object's instance among the top-level overloads (`FTraitOrObjectOrGeneric.java:111-123`; only a trait instance with symbolic arguments is marked symbolic, `FTypeTraitInstance.java:50`), which could change which sets load. Reading the declarations is what the checker does.
-6. **The main component's clauses only.** Considered: every clause of the program, as the text and the checker read them; every clause against extenders of its own component. Both refuse the library's `Reflect` (section 5), and the first also four team tests; both meet this rung's stops and turn the gate red. Reading the main component's clauses repairs row 551 for the main component only, and leaves the library's clauses to Pavol. Row 551's scope, "within one" component, is any component: its program inside another component of the user's program still loads under walk and dispatches to `f(S)` (the skeptic's `SkNonMain551`), and so does an object expression that extends both closed traits (`SkObjExpr551`), so row 551 stays open for both, the second also row 597 (the gather, correction 1; `SKEPTIC.md` sections 3 and 8). A third scope, every component outside the library, would refuse neither `Reflect` nor the team tests and close the first case; it was not considered here and goes to Pavol.
+6. **The main component's clauses only.** Considered: every clause of the program, as the text and the checker read them; every clause against extenders of its own component. Both refuse the library's `Reflect` (section 5), and the first also four team tests; both meet this rung's stops and turn the gate red. Reading the main component's clauses repairs R-551 for the main component only, and leaves the library's clauses to Pavol. R-551's scope, "within one" component, is any component: its program inside another component of the user's program still loads under walk and dispatches to `f(S)` (the skeptic's `SkNonMain551`), and so does an object expression that extends both closed traits (`SkObjExpr551`), so R-551 stays open for both, the second also R-597 (the gather, correction 1; `SKEPTIC.md` sections 3 and 8). A third scope, every component outside the library, would refuse neither `Reflect` nor the team tests and close the first case; it was not considered here and goes to Pavol.
 7. **The check runs after the types and before the overload sets.** Considered: placing it in `BuildTopLevelEnvironments`'s third pass, which sees one component. The check needs every component's types and must come before the overload checks that trust a clause.
-8. **The named messages of rows 534, 544 and 549** (section 6): walk's words where walk has the rule, the checker's otherwise.
+8. **The named messages of R-534, R-544 and R-549** (section 6): walk's words where walk has the rule, the checker's otherwise.
 9. **A generic child that nothing extends is refused**, as the text's "at least one trait or object extends it" and the checker's `subs.nonEmpty` read.
-10. **Extra tests.** The guard `ComprisesEligibleExtenders` passes before and after the edit: it is not a failing-first test, it holds the forms the check must load. Row 551's generic-child refusal got its own failing-first test (`0cf9834c1`).
+10. **Extra tests.** The guard `ComprisesEligibleExtenders` passes before and after the edit: it is not a failing-first test, it holds the forms the check must load. R-551's generic-child refusal got its own failing-first test (`0cf9834c1`).
 
 ## 12. For Pavol
 
@@ -321,7 +321,7 @@ The ladder subset was not run either. The compiled path reads none of the change
   - team-test edits: extend `UncheckedException`, and for `extendNumber`, a listed numeric type;
   - then the scope widened at `BuildEnvironments.java:1186`.
 
-  On that day `XXXComprisesLibraryTraitUnlistedExtender` and `XXXComprisesGenericChildAcrossComponents` go red, to be promoted. New rows 595 and 596.
+  On that day `XXXComprisesLibraryTraitUnlistedExtender` and `XXXComprisesGenericChildAcrossComponents` go red, to be promoted. New R-595 and R-596.
 - **The key's form and its `XXX` reading** (section 3).
 - **What the check now refuses, and the sets the overlap reading now loads** (sections 4 and 5).
 
@@ -329,20 +329,20 @@ The ladder subset was not run either. The compiled path reads none of the change
 
 | defect | home | where |
 |---|---|---|
-| row 552, two bounds | 1 | `tests/GenericBesidePlainTwoBounds.fss` (promoted) |
-| row 552's other shapes: a parameter inside a type, an F-bound, a nat parameter | 1 | `tests/GenericBesidePlainOverlapShapes.fss` |
-| row 551, an unlisted extender of the main component's closed traits | 1 | `tests/ComprisesUnlistedExtender.fss` + `.test` |
-| row 551, a generic child with an unlisted extender | 1 | `tests/ComprisesGenericChildUnlistedExtender.fss` + `.test` |
-| row 534 | 2 | `tests/XXXOverloadSingleParamBoundAny.fss` + `.test` |
-| row 544 | 2 | `tests/XXXFunctionalMethodMeetInherited.fss` + `.test` |
-| row 549 | 2 | `tests/XXXGenericBesidePlainSameDomain.fss` + `.test` |
-| row 22, a program's object below none of a library clause's types | 2 | `tests/XXXComprisesLibraryTraitUnlistedExtender.fss` + `.test` |
-| row 487 under walk, a program's extender of a library generic child | 2 | `tests/XXXComprisesGenericChildAcrossComponents.fss` + `.test` |
-| the library's `Reflect[\T\]` below none of `Type`'s listed types | ledger row 595 | settled by the text, but no gated program can show it while the check does not read the library's clauses, and an `XXX` file would assert a broken library; the `Enum` lines of section 5 |
-| four team tests and two demos below none of `Number`'s or `Exception`'s types | ledger row 596 | the programs are team tests; their gate is their own verdict the day the scope widens; the `Enum` lines of section 5 |
-| row 551 in another component of the program than the main one (the skeptic's `SkNonMain551`, added at the gather) | the row alone | row 551 stays open; no file of `tests/` can hold a program of two components |
-| an object expression that extends a closed trait unlisted (the skeptic's `SkObjExpr551`, added at the gather) | 2 | `tests/XXXComprisesObjectExpressionUnlisted.fss` + `.test`, row 597 |
-| a listed type that does not extend each instantiation of a generic closed trait (the skeptic's `SkGenericChildListed`, added at the gather) | 2 | `tests/XXXComprisesListedTypeExtendsEachInstance.fss` + `.test`, row 598 |
+| R-552, two bounds | 1 | `tests/GenericBesidePlainTwoBounds.fss` (promoted) |
+| R-552's other shapes: a parameter inside a type, an F-bound, a nat parameter | 1 | `tests/GenericBesidePlainOverlapShapes.fss` |
+| R-551, an unlisted extender of the main component's closed traits | 1 | `tests/ComprisesUnlistedExtender.fss` + `.test` |
+| R-551, a generic child with an unlisted extender | 1 | `tests/ComprisesGenericChildUnlistedExtender.fss` + `.test` |
+| R-534 | 2 | `tests/XXXOverloadSingleParamBoundAny.fss` + `.test` |
+| R-544 | 2 | `tests/XXXFunctionalMethodMeetInherited.fss` + `.test` |
+| R-549 | 2 | `tests/XXXGenericBesidePlainSameDomain.fss` + `.test` |
+| R-22, a program's object below none of a library clause's types | 2 | `tests/XXXComprisesLibraryTraitUnlistedExtender.fss` + `.test` |
+| R-487 under walk, a program's extender of a library generic child | 2 | `tests/XXXComprisesGenericChildAcrossComponents.fss` + `.test` |
+| the library's `Reflect[\T\]` below none of `Type`'s listed types | ledger R-595 | settled by the text, but no gated program can show it while the check does not read the library's clauses, and an `XXX` file would assert a broken library; the `Enum` lines of section 5 |
+| four team tests and two demos below none of `Number`'s or `Exception`'s types | ledger R-596 | the programs are team tests; their gate is their own verdict the day the scope widens; the `Enum` lines of section 5 |
+| R-551 in another component of the program than the main one (the skeptic's `SkNonMain551`, added at the gather) | the row alone | R-551 stays open; no file of `tests/` can hold a program of two components |
+| an object expression that extends a closed trait unlisted (the skeptic's `SkObjExpr551`, added at the gather) | 2 | `tests/XXXComprisesObjectExpressionUnlisted.fss` + `.test`, R-597 |
+| a listed type that does not extend each instantiation of a generic closed trait (the skeptic's `SkGenericChildListed`, added at the gather) | 2 | `tests/XXXComprisesListedTypeExtendsEachInstance.fss` + `.test`, R-598 |
 
 ## 14. Inherited and not done
 

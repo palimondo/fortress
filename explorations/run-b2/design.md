@@ -16,7 +16,7 @@ Chosen: skelC. Reasons: immutable (no `var` anywhere in the engine), its backwar
 
 ## Spellings settled by the skeletons
 
-- `value` is a reserved word (ledger row 8): the node's value field is `data`.
+- `value` is a reserved word (ledger R-8): the node's value field is `data`.
 - A field holding a closure cannot be applied as `x.f(arg)`: the interpreter treats it as a getter call with one argument too many. A method that applies the field (`pull`) fixes the call site.
 - Getters must precede methods in an object body (interpreter rule).
 - `opr[ij: (ZZ32,ZZ32)]` and `opr[i: ZZ32, j: ZZ32]` are the same overload; keep the pair form, and `A[ij]` spreads the tuple.

@@ -17,7 +17,7 @@ import System.{...}
 (corpusPath, weightsDir) = ("../../apl/reference/dzaima/docs.txt", "../../apl/reference/dzaima/w")
 
 (* ^T on a matrix and on every plane of a rank-3 array, declared here and not
-   in the vocabulary because an API cannot declare a postfix operator (row 133) *)
+   in the vocabulary because an API cannot declare a postfix operator (R-133) *)
 opr (m: Matrix[\RR64,r,c\])^T[\nat r, nat c\]: Matrix[\RR64,c,r\] = transpose(m)
 opr (t: Array3[\RR64,0,a,0,b,0,c\])^T[\nat a, nat b, nat c\]: Array3[\RR64,0,a,0,c,0,b\] = transpose(t)
 

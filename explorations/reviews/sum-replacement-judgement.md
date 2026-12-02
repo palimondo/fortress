@@ -103,7 +103,7 @@ The standard is the library's own practice (POSITIONS 2026-09-19), so this comes
    (`tests/setSum.fss:23`), `BIG STAR[\ZZ32\] [x<-0#10] x` (`tests/simpleBig.fss:37`),
    `BIG CONCAT[\ZZ32\][x <- li, ...]` (`tests/ArrayListQuick.fss:106`,
    `PureListQuick.fss:106`), `BIG UNIONPLUS[\ZZ32\][sd <- snipData]` (`demos/BirdCount*.fss`).
-   Ledger row 135 records the failure when it is not written (`BIG UNION` over maps: "the
+   Ledger R-135 records the failure when it is not written (`BIG UNION` over maps: "the
    reduction's empty element is built at BOTTOM and never unifies with the first real map").
 6. **The specification** desugars a sum by the type `N` of the expression, `SUM[\N\]` with
    `SumReduction[\N\]` (`defining-generators.tex:147-157`); its reduction syntax has "an
@@ -276,7 +276,7 @@ the integer identity comes out, as today; with the argument written each branch 
 right (`zeroOf[\RR64\]() = 0.0`). Bottom is fatal not in the identity but in the reduction
 object: instantiated at Bottom, its `unlift(r: T)` and `join(a: T, b: T)` accept no
 argument (walk checks method arguments at the call), which is exactly why the library's
-own generic reductions keep `T` out of their parameters (§ 3, item 2) and why row 135's
+own generic reductions keep `T` out of their parameters (§ 3, item 2) and why R-135's
 `BIG UNION` fails. A one-line change of walk's erasure from Bottom to the top type was
 tried as a shadow class (`walk-shadow.sh`; `WitnessWalk.shadow.walk.txt`,
 `SumWalk.sum.shadow.walk.txt`): it changed nothing for a plain bound, because the Bottom
@@ -366,7 +366,7 @@ test edits flagged as edits to the team's tests; C4's and the APL program's line
 § 4 A, both tiers at once, so the programs are ready for both paths and the goldens are
 re-measured once; the S1 note in `reductions.tex`. Three ledger rows at the gather: walk's
 erasure of an unwritten static argument to Bottom, which any reduction typed in `T` cannot
-survive (row 135 generalised); the checker's inference of a no-argument generic call, which
+survive (R-135 generalised); the checker's inference of a no-argument generic call, which
 binds Bottom for every generic big operator's clause form; and the compiled path's
 `cast[\T\]`, which never matches. The last two are work before the switch-over.
 
@@ -377,7 +377,7 @@ binds Bottom for every generic big operator's clause form; and the compiled path
    one change, one measurement.
 2. Instead of writing the 32 test lines, a walk rung first: a parameter whose type erased
    to Bottom accepts any argument, so the unwritten clause form runs again for every
-   generic reduction, row 135 included. Unmeasured; the naive erasure tried here broke the
+   generic reduction, R-135 included. Unmeasured; the naive erasure tried here broke the
    self-typed bounds, so the change is in the argument check, not the inference, and its
    gate is the whole interpreter suite. Recommended as later work, not as a condition of
    the rung: the written argument is the team's practice and costs 32 mechanical lines.

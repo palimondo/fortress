@@ -2,7 +2,7 @@
 
 Branch `wip/rung-anylist-comprises`. The worker left it at `fa7f66b44`; the skeptic's first commit, `3654552ca`, put the worker's REPORT.md and record.md on the branch from the run's journal. The skeptic changed no code: every commit after it is a record, a test of a deferred defect, an Appendix I sentence or a citation.
 
-**Verdict: approved.** The change does what the section and P-151 ask: `AnyList`'s clause is live, the checker opens a type `where`-clause variable at a call as it opens a size, walk binds it at load, and row 636's four distance sites are gone with nothing come. The count's results are the base's. The tests were seen failing on the base's code before the edit was built. The skeptic's programs found two deferred defects of the new form and two older defects; each now has its home. No fix is contested.
+**Verdict: approved.** The change does what the section and P-151 ask: `AnyList`'s clause is live, the checker opens a type `where`-clause variable at a call as it opens a size, walk binds it at load, and R-636's four distance sites are gone with nothing come. The count's results are the base's. The tests were seen failing on the base's code before the edit was built. The skeptic's programs found two deferred defects of the new form and two older defects; each now has its home. No fix is contested.
 
 ## What was checked
 
@@ -18,7 +18,7 @@ The count stage, timed once each in one session on an idle machine (4 CPUs, Inte
     user	1m53.190s
 
 - The two tables are equal (`diff` prints nothing), and each equals `explorations/compile-ladder/climb-batch-16/gate/checker-count.txt` and the worker's table of `c6adc85f1`: `#total 39`, `#locations 38`, `#crash none`.
-- The two `run.txt` files, each tree's path replaced by `TREE`, are equal, 178 lines each, and equal the worker's `change2` output. Row 737's error at `FortressLibrary.fss:130` is in both.
+- The two `run.txt` files, each tree's path replaced by `TREE`, are equal, 178 lines each, and equal the worker's `change2` output. R-737's error at `FortressLibrary.fss:130` is in both.
 - The worker's times (base 76.4 s, change 93.4 s, at load 6 to 10) are of the same size as these; on an idle machine the two are within a second.
 - No pass was made (the worker's decision 8). The skeptic has no table of a pass to compare, and none is needed: the pass changed no code.
 
@@ -32,7 +32,7 @@ The distance stage was not run again: the worker's run on `c6adc85f1` was read. 
     ---
     > List.fss:140	Function body has type OR(List.List[\Any\],List.List[\E\]), but declared return type is List.List[\E\].
 
-So row 636's four went, `:146` moved to `:140` by the six removed lines, and no site came: 49 to 45, as `compare.sh` prints ("DISTANCE DOWN   49 -> 45 (-4)", "unit component List 5 -> 1 (-4)").
+So R-636's four went, `:146` moved to `:140` by the six removed lines, and no site came: 49 to 45, as `compare.sh` prints ("DISTANCE DOWN   49 -> 45 (-4)", "unit component List 5 -> 1 (-4)").
 
 ### 2. Test first, in the worker's transcript
 
@@ -86,13 +86,13 @@ Programs under `tmp/rung-anylist-comprises/skeptic/`, run with `old-fortress.sh 
 | `SkBoundArgs` (checker; walk) | the bound `E extends T` at the trait's argument `Number` | "E is undefined." | accepted; walk prints `3` |
 | `SkSelf` (checker; walk) | `count(self)` in the trait | "E is undefined." | accepted; walk prints `1` |
 | `SkDomain` (checker) | a function of one opened `Box` passed where `AnyBox -> ZZ32` is expected | "E is undefined." | refused, "AnyBox->ZZ32->ZZ32 is not applicable to an argument of type Box[\E#3\]->ZZ32." |
-| `SkBoundExtender` (checker; walk) | `object NBox[\E extends Object\] extends AnyNumBox`, listed only at `E extends Number` | "E is undefined." | accepted; walk prints `PASS NBox[\String\]`: row 753, row 754 |
-| `SkMemberInside`, `SkMember` (checker; walk) | a member `getter item(): E` | "E is undefined." | the declaration accepted; walk "Missing type E" at load; an outside call `println(mk().item)` crashes the checker, "E is not in the kind env [][][]": row 755, row 756 |
+| `SkBoundExtender` (checker; walk) | `object NBox[\E extends Object\] extends AnyNumBox`, listed only at `E extends Number` | "E is undefined." | accepted; walk prints `PASS NBox[\String\]`: R-753, R-754 |
+| `SkMemberInside`, `SkMember` (checker; walk) | a member `getter item(): E` | "E is undefined." | the declaration accepted; walk "Missing type E" at load; an outside call `println(mk().item)` crashes the checker, "E is not in the kind env [][][]": R-755, R-756 |
 | `SkMemberNat` (checker; walk) | the size face, `getter me(): Nt[\n\]` | accepted; walk "Missing type n" | the same |
 | `SkLeakTypecase`, `SkLeakTwoBounds`, control `SkTypecaseBare` (walk) | whether `E`, bound in the component's environment for a trait without static parameters, is seen elsewhere | "E is undefined." (control: `kind E E`) | `kind E E`, as the control on both; two traits with `E` at different bounds run: not observed |
-| `SkGenericFnValue` (checker; walk) | a generic function passed as a value, no `where` | crash, "F is not in the kind env [][][]"; walk "Unification error ... of type null" | the same: row 758 |
-| `SkTcThenCompile` (compiled) | `typecheck`, then `compile`, then `run` | compile exits 0, no jar, "Could not load SkTcThenCompile" | the same: row 757 |
-| the worker's `ArrowType`, `ArrowSize` (checker; walk) | row 751 | | accepted; walk "Cannot unify ZZ32->AnyBox", "Cannot unify ZZ32->NatParamT" |
+| `SkGenericFnValue` (checker; walk) | a generic function passed as a value, no `where` | crash, "F is not in the kind env [][][]"; walk "Unification error ... of type null" | the same: R-758 |
+| `SkTcThenCompile` (compiled) | `typecheck`, then `compile`, then `run` | compile exits 0, no jar, "Could not load SkTcThenCompile" | the same: R-757 |
+| the worker's `ArrowType`, `ArrowSize` (checker; walk) | R-751 | | accepted; walk "Cannot unify ZZ32->AnyBox", "Cannot unify ZZ32->NatParamT" |
 
 The commands, for example:
 
@@ -115,12 +115,12 @@ The worker's walk-side reading that the variable, bound in the component's envir
 
 | defect | home |
 |---|---|
-| Row 753: the checker reads a bounded type `where`-clause variable at every type when it checks the extenders, so `SkBoundExtender` is accepted; `traits.tex`, "Trait Declarations", lists the type at every value of the variable, the types below its bound | the row only, reproducer none: a compiled refusal test is red while the declaration is accepted |
-| Row 754: walk's check at load reads it at every type too, and runs the program | home 2: `ProjectFortress/tests/XXXComprisesWhereBoundExtender.fss` and `.test` (`load_exception_contains=Invalid comprises clause`) |
-| Row 755: walk refuses at load a member whose declared type names the variable, of either kind (the size face on the base) | home 2: `ProjectFortress/tests/XXXWhereVariableMemberWalk.fss`; `trait-parameters.tex`, "Where Clauses", lets every static variable of a declaration be a `where`-clause variable |
-| Row 756: the checker crashes at an outside call of a member whose type names a type `where`-clause variable; the size face is accepted | the row only, CONTESTED (the text gives no type for such a call), reproducer none: a crash |
-| Row 757: a compile after a typecheck of the same file writes no jar (older than the rung) | the row only, reproducer none |
-| Row 758: the checker crashes on a generic function passed as a value (older than the rung; walk's face is row 156's message) | the row only, reproducer none: a crash |
+| R-753: the checker reads a bounded type `where`-clause variable at every type when it checks the extenders, so `SkBoundExtender` is accepted; `traits.tex`, "Trait Declarations", lists the type at every value of the variable, the types below its bound | the row only, reproducer none: a compiled refusal test is red while the declaration is accepted |
+| R-754: walk's check at load reads it at every type too, and runs the program | home 2: `ProjectFortress/tests/XXXComprisesWhereBoundExtender.fss` and `.test` (`load_exception_contains=Invalid comprises clause`) |
+| R-755: walk refuses at load a member whose declared type names the variable, of either kind (the size face on the base) | home 2: `ProjectFortress/tests/XXXWhereVariableMemberWalk.fss`; `trait-parameters.tex`, "Where Clauses", lets every static variable of a declaration be a `where`-clause variable |
+| R-756: the checker crashes at an outside call of a member whose type names a type `where`-clause variable; the size face is accepted | the row only, CONTESTED (the text gives no type for such a call), reproducer none: a crash |
+| R-757: a compile after a typecheck of the same file writes no jar (older than the rung) | the row only, reproducer none |
+| R-758: the checker crashes on a generic function passed as a value (older than the rung; walk's face is R-156's message) | the row only, reproducer none: a crash |
 
 The rows are in record.md in the row template; each passes `ledger.py check --rows` with a number for its placeholder. The two `XXX` walk tests through the harness:
 
@@ -140,7 +140,7 @@ The rows are in record.md in the row template; each passes `ledger.py check --ro
 
 ### 8. The ledger
 
-`ledger.py find` for the rung's words (`where member*`, `comprises where`, `Missing type`, `kind env`, `generic function value*`) found no row for the defects above; row 156 is walk's `nat`-generic face of row 758 and is at 1,144 characters, so the new row cites it as a sibling. Rows 636, 682, 701 and 307 are noted as the worker's record.md says.
+`ledger.py find` for the rung's words (`where member*`, `comprises where`, `Missing type`, `kind env`, `generic function value*`) found no row for the defects above; R-156 is walk's `nat`-generic face of R-758 and is at 1,144 characters, so the new row cites it as a sibling. R-636, R-682, R-701 and R-307 are noted as the worker's record.md says.
 
 ### 9. The report and the record
 
@@ -148,8 +148,8 @@ The rows are in record.md in the row template; each passes `ledger.py check --ro
 - REPORT.md's Appendix I lines are moved to the head's (`4525643e4`).
 - record.md's revival change said the variables are in scope in the trait but for its extends clause; the excludes clause is outside too (`a8a89f6b7`, its citation corrected in `899ff2c25`).
 - The FACTS entry, the row notes and the revival change are otherwise true as written. The suites' verdicts, commands and code state are `c6adc85f1`'s, the head's code.
-- The sentences made false: the worker's list (`changes.tex:1480-1486` at the base, F-244's "left two holes", P-151's "Still to build", row 636's note, `List.fsi:56`'s comment). The skeptic reads F-243 as the worker does: its counts are the probe's and hold.
-- The skeptic added two departures to the Effect, in the revision form, as the entry's other departures are written: the extenders read at every type whatever the bound (`Specification/appendices/changes.tex:1492-1495`, `:1510`, rows 753 and 754), and the member whose type names the variable (`:1512-1516`, rows 755 and 756). The specification builds: both `ant` commands "BUILD SUCCESSFUL", no "LaTeX Warning: Reference", "multiply defined" or "Undefined control sequence" in `fortress.log`.
+- The sentences made false: the worker's list (`changes.tex:1480-1486` at the base, F-244's "left two holes", P-151's "Still to build", R-636's note, `List.fsi:56`'s comment). The skeptic reads F-243 as the worker does: its counts are the probe's and hold.
+- The skeptic added two departures to the Effect, in the revision form, as the entry's other departures are written: the extenders read at every type whatever the bound (`Specification/appendices/changes.tex:1492-1495`, `:1510`, R-753 and R-754), and the member whose type names the variable (`:1512-1516`, R-755 and R-756). The specification builds: both `ant` commands "BUILD SUCCESSFUL", no "LaTeX Warning: Reference", "multiply defined" or "Undefined control sequence" in `fortress.log`.
 
 ### 10. Competing declarations
 
@@ -157,8 +157,8 @@ The worker's eight test names, the skeptic's two, `opensTypes`, `registerOpened`
 
 ### 11. The failure-mode question
 
-- `SkBoundExtender`: the base refused the clause, "E is undefined."; both paths now accept an object that the clause lists only below the bound, and walk gives `NBox[\String\]` the type `AnyNumBox`. A loud refusal became a quiet acceptance of a declaration that `traits.tex` refuses (row 753, row 754).
-- `SkMember`: the base's "E is undefined." became a checker crash at the outside call (row 756), loud still.
+- `SkBoundExtender`: the base refused the clause, "E is undefined."; both paths now accept an object that the clause lists only below the bound, and walk gives `NBox[\String\]` the type `AnyNumBox`. A loud refusal became a quiet acceptance of a declaration that `traits.tex` refuses (R-753, R-754).
+- `SkMember`: the base's "E is undefined." became a checker crash at the outside call (R-756), loud still.
 - Nothing else of the rung turns a throw into a value. Walk's comprises check reads an unbounded variable at every type, as the text lists it.
 
 ## Where the skeptic differs from the worker
@@ -172,7 +172,7 @@ The worker's eight test names, the skeptic's two, `opensTypes`, `registerOpened`
 | commit | what | kind |
 |---|---|---|
 | `3654552ca` | the worker's REPORT.md and record.md, from the run's journal | record |
-| `61a532afc` | `XXXComprisesWhereBoundExtender`, `XXXWhereVariableMemberWalk`, rows 753 to 758, the Effect's two departures, the revival change's departures and the handover | correction (home-2 tests, rows, specification) |
+| `61a532afc` | `XXXComprisesWhereBoundExtender`, `XXXWhereVariableMemberWalk`, R-753, R-754, R-755, R-756, R-757, R-758, the Effect's two departures, the revival change's departures and the handover | correction (home-2 tests, rows, specification) |
 | `fc9be34d5` | REPORT.md's false deviation removed | correction (provenance) |
 | `a8a89f6b7`, `899ff2c25` | record.md's scope sentence, and its citation | correction (record) |
 | `4525643e4` | REPORT.md's Appendix I lines | correction (citation) |

@@ -1,4 +1,4 @@
-(* Row 1076 against the prelude: a generic method called on a receiver typed by a type variable stops the code generator, 'ClassCastException: VarType to TraitType'. *)
+(* R-1076 against the prelude: a generic method called on a receiver typed by a type variable stops the code generator, 'ClassCastException: VarType to TraitType'. *)
 component VarRecv
 export Executable
 trait Gen
